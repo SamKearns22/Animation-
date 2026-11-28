@@ -66,10 +66,14 @@ about 33 s.
 | 4 "Nick's head is up my arse..." | Patriot (Nick under him) | 4: side-on outside the wall, the whole swaying tower | wince on "arse", then brisk on "Anyway" | the tower sways slowly; he shifts his seat on "arse" | "arse", "Anyway" |
 | 5 "That's amazing, boys. What's the plan?" | Danny | 5: close-up through the grate at Danny (from outside) | sincerely touched (Sam: Y, 27 Nov) | hands on the bars, face close | "amazing" |
 | 6 "We've been watching your videos, boss..." | Patriot | 6: from behind Danny's head, the Patriot behind the grate | proud, conspiratorial | swaying back and forth, big hand gestures | "videos", "plan", "invisible" (a big wide sweep) |
+| (with 4) | Nick and the six below | 4: the tower, side-on | Nick grimaces under the Patriot's seat; the lower men strain, the bottom man red-faced | knees bent, gripping shins, the stack sways; Nick's head jolts when the Patriot shifts on "arse" | "arse" |
+| (with 6) | Danny | 6: from behind his head | (unseen) | hands on the sill, his head nods slowly, leans in on "invisible" | "plan", "invisible" |
 | (silent) | two officers | 7: the entrance, both facing the camera | blank | only the pupils move, right to left, slowly | the boat's walk |
 | (silent) | 8 PP men in the boat | 8: reverse, they walk left to right in the boat, legs through holes | sheepish, eyes down | shuffling in step, the boat bobbing | - |
 | 7 "Uuuh, what are you doing?" | left officer | 9: reverse, the two officers stare | flat, unimpressed | still; a slight lean | "doing" |
+| (with 7) | right officer | 9: same shot | flat | does not move; one slow blink after "doing" | "doing" |
 | 8 "Oh, uh. Allahu Akbar." | Patriot | 10: reverse, the boat | Sam (27 Nov): "stumbling yet sincere. Like he's trying to play a role he's not used to, all of a sudden": he startles, then earnestly puts on a part | startles (arms jump), then commits: a stiff, over-earnest gesture he thinks fits the role | "Oh" (start), "Akbar" (wave) |
+| (with 8) | the other seven in the boat | 10: the boat | freeze, eyes darting to the officers | stop shuffling mid-step on "Oh"; ask Sam: do they nod along on "Akbar" (my pick: Y, one or two) | "Oh" |
 | (silent) | two officers | 11: reverse, they turn and stare at each other | baffled shock | heads turn to each other, hold | - |
 
 ## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
