@@ -144,9 +144,18 @@ def piece(img, p):
     yield
     near = float(raw['near']) if 'near' in raw else p.d0
     flat = p.it['kind'] in FLAT or 'near' in raw
+    box3 = None
+    if getattr(p, 'turned', False) and p.d0 is not None:   # Patriot 5, 28 Nov (Sam: "Why is the prison on stilts"):
+        d1 = p.d1 if p.d1 is not None else p.d0             # an angled camera's long wall spans every depth, so its
+        if p.it['kind'] == 'grated window':                 # range never ordered it; keep the box and the lens instead
+            d1 = p.d0 + float(p.args.get('deep', 0.45))
+        cm = (r.view or {}).get('camera', {})
+        box3 = dict(box=(p.x0, p.x1, p.z0, p.z1, min(p.d0, d1), max(p.d0, d1)), at=p.cam_at, f=p._f, r=p._r,
+                    L=float(cm.get('lens', 1500.0)), hz=float(cm.get('horizon', 960.0)), c=540.0,
+                    opening=p.it['kind'] in OPENINGS)
     _add(img, _diff(before, img), name=p.it.get('name') or p.it['kind'], owner=p.it.get('name') or p.it['kind'],
          rng=(min(near, p.d0), max(near, p.d1)), flat=flat, surface=p.z1 if flat else None, bottom=p.z0,
-         on=raw.get('on'), text=text, kind=p.it['kind'])
+         on=raw.get('on'), text=text, kind=p.it['kind'], box3=box3)
 
 
 @contextlib.contextmanager
@@ -364,15 +373,80 @@ def _excused(near, far):
     return False
 
 
+ROOMS = {'plan room', 'room'}
+OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
+
+
+def _hit(b3, X, Y):
+    """How far along the lens's line through screen point (X, Y) (1080 x 1920 px) it first meets this piece's box
+    (camera depth, m); None if it misses."""
+    x0, x1, z0, z1, d0, d1 = b3['box']
+    ax, ad, up = b3['at']
+    ux, uz = (X - b3['c']) / b3['L'], -(Y - b3['hz']) / b3['L']
+    o = (ax, up, ad)
+    v = (b3['f'][0] + ux * b3['r'][0], uz, b3['f'][1] + ux * b3['r'][1])   # plan x, z, depth per metre of camera depth
+    lo, hi = 0.05, 1e9
+    for k, (a, b) in enumerate(((x0, x1), (z0, z1), (d0, d1))):
+        a, b = min(a, b) - 0.005, max(a, b) + 0.005
+        if abs(v[k]) < 1e-9:
+            if not a <= o[k] <= b:
+                return None
+            continue
+        t1, t2 = (a - o[k]) / v[k], (b - o[k]) / v[k]
+        lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+        if lo > hi:
+            return None
+    return lo
+
+
+def _turned_faults(items):
+    """Angled cameras: where a later-painted piece covers an earlier one, the lens's line through those pixels is
+    followed to both pieces' boxes; the later one further away there is a fault (a drainpipe in front of a wall painted
+    under it, leaving only its feet: Sam's "stilts"). An opening (a window) over its own wall is never one."""
+    out = []
+    t3 = [(n, it) for n, it in enumerate(items) if it.get('box3')]
+    for i, (na, a) in enumerate(t3):
+        for nb, b in t3[i + 1:]:
+            early, late = (a, b) if na < nb else (b, a)
+            if late.get('kind') in ROOMS or early.get('kind') in ROOMS:
+                continue                             # a room holds what is in it: its box is no single surface
+            if late['box3']['opening'] or early['box3']['opening']:
+                continue
+            lb, eb = late['box3']['box'], early['box3']['box']
+            if abs(lb[2] - eb[3]) < 0.01 or abs(eb[2] - lb[3]) < 0.01:
+                continue                             # one rests on the other (a coping on its wall, a roof on its
+                #                                      cabin): the seam where they meet is no fault
+            (ex0, ey0, ex1, ey1), (lx0, ly0, lx1, ly1) = early['box'], late['box']
+            x0, y0, x1, y1 = max(ex0, lx0), max(ey0, ly0), min(ex1, lx1), min(ey1, ly1)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            em = early['mask'][y0 - ey0:y1 - ey0, x0 - ex0:x1 - ex0]
+            lm = late['mask'][y0 - ly0:y1 - ly0, x0 - lx0:x1 - lx0]
+            ys, xs = np.nonzero(em & lm)
+            if len(ys) * early['k'] ** 2 < MIN_PX:
+                continue
+            pick = np.linspace(0, len(ys) - 1, min(60, len(ys))).astype(int)
+            bad = 0
+            for q in pick:
+                X, Y = (xs[q] + x0) * early['k'], (ys[q] + y0) * early['k']
+                te, tl = _hit(early['box3'], X, Y), _hit(late['box3'], X, Y)
+                if te is not None and tl is not None and tl > te + ORDER_TOL:
+                    bad += 1
+            n = int(len(ys) * bad / len(pick) * early['k'] ** 2)
+            if bad > len(pick) // 2 and n >= MIN_PX:
+                out.append((late, early, n))
+    return out
+
+
 def faults(items, frame, allowed=lambda a, b: False):
     """[(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen."""
     if frame.shape[1] != 1080 and items:
         pass
+    out = _turned_faults(items)
     items = _merge(items)
-    out = []
     for i, a in enumerate(items):
         for b in items[i + 1:]:
-            if a['owner'] == b['owner']:
+            if a['owner'] == b['owner'] or (a.get('box3') and b.get('box3')):
                 continue
             if a['rng'][1] + ORDER_TOL < b['rng'][0]:
                 near, far = a, b
@@ -567,6 +641,32 @@ def readable_faults(film, data, hook=None):
             for (name, what), (t0, t1, share, n) in sorted(worst.items(), key=lambda kv: kv[1][0])]
 
 
+def set_faults(film, view, t=0.0, desc=None):
+    """The cover check on a set alone (Patriot 5, 28 Nov: set stills were never checked, only a film's frames): the
+    view painted while recorded; [(further, nearer, px)]. python3 source/cover.py --set FILM VIEW"""
+    import body as B
+    import places as PL
+    D = desc or PL.load(film)
+    ss, B.SS = B.SS, 1
+    img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 255))
+    begin()
+    try:
+        PL.paint_with(img, D, view, B.Cam(1.0, 540, 960), t, [], layers=('back', 'mid', 'front'))
+    finally:
+        rec = end()
+        B.SS = ss
+    return faults(rec.items, np.asarray(img))
+
+
+if __name__ == '__main__' and len(sys.argv) > 3 and sys.argv[1] == '--set':
+    import cover as _c              # the painter records into the imported module, not this __main__ copy
+    fs = _c.set_faults(sys.argv[2], sys.argv[3])
+    for far, near, n in fs:
+        print(f"{far['name']} drawn over {near['name']}, which is in front of it ({n} px)")
+    print('cover (set): ' + (f'{len(fs)} faults' if fs else 'no faults'))
+    sys.exit(0)
+
+
 if __name__ == '__main__':
     film = importlib.import_module(sys.argv[1])
     for _b in ('body', 'burnham'):
@@ -581,3 +681,4 @@ if __name__ == '__main__':
             print('  no depth:', ', '.join(sorted(blind)))
         for f, n, px in _me.faults(items, fr):
             print(f'  FAULT: {f["name"]} ({f["rng"][0]:.2f} m) drawn over {n["name"]} ({n["rng"][1]:.2f} m): {px} px')
+
