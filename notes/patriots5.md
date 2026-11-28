@@ -116,6 +116,7 @@ Shot board sent (rule 11; rough.py board, then rough.py sent --delivered --board
 | 21 | Every video: Hook Text and the CranbriJoos sign-off; no title by default; MP4 under 50 MB. Sam (27 Nov): "You never need to suggest hook texts to me. Leave that blank until I provide it." | Hook Text (Sam, 28 Nov): "Danny Tommo Prison Break" |
 | 22 | Sound: voices only (the script names no sound effects) | |
 | 23 | Sam, 28 Nov: "avoid uniformity during the tower and boat scenes ... if they're all moving in the exact same way in the exact same time, then it will look robotic"; personalities "a one-word or few-word personality characteristic ... suggest them before you build those movements". Sam Y (28 Nov) to: traits (patriots5_cast FACES trait), Dean trembling at the tower's base driving the sway, each man's own touches in the tower and the boat (listed in Where things stand, Next 1-2). Crowd variety offered to Sam: 28 Nov (chat 11) |  |
+| 24 | Sam, 28 Nov (chat 13): "Please ensure animatic contains predicted subtitles" (the screenplay's lines as subtitles, timed by the estimated beats until Sam records the voices) |  |
 
 ## References as checklists: moved to notes/archive/patriots5-notes.md (chat 12)
 
