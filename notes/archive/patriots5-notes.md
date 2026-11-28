@@ -43,3 +43,17 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 ## Archived by chat 11 (28 Nov): full rows
 | 12 | cast | guard2 | WAS: her build from her own photos | new | - | - | CLOSED 28 Nov: Sam, after chat 10's photo search found no standing woman officer: "Or you could just make another man. I don't really mind". Officer 2 is now a second man (story/patriots5-people.txt guard2: 1.74 m, sandy crop, pale; sheet looked at, two distinct men). No woman, no photo needed. Still to do (Opus): look at him in the shots and rerun the blind judge on the cast sheet |
 | 23 | Sam, 28 Nov (chat 11): "avoid uniformity during the tower and boat scenes. They don't have to be wildly different, but if they're all moving in the exact same way in the exact same time, then it will look robotic." Personalities: "ascribe some of the lads, because I think they will come up in later films, a one-word or few-word personality characteristic ... suggest them before you build those movements." Found: the boat practice gives every man the same step length and speed (only the start differs); the tower sways as one whip, no man moving on his own. SAM Y (28 Nov) to all but the lockstep check ("too specific"; he asked instead for a rule: offer a way to vary any crowd's behaviour, his yes or no either way: wording sent, waiting): Nick long-suffering, Gaz brash and boisterous, Kev over-eager, Wayne sneering and mean, Dean physically weakest, Lee jumpy, Darren dim; Dean at the tower's base, trembling, driving the sway; small touches per man in the tower (Gaz bounces, Wayne sneers up, Kev beams, Lee glances round, Darren faces the yard) and the boat (Gaz overlong strides bumping the man in front, Dean tiny shuffles, Darren a step behind then hurrying, Kev up front, Wayne sneers at the officers, Lee's eyes dart; on "Allahu Akbar" Kev and Darren nod along, Wayne rolls his eyes); each man his own timing and step size |  |
+
+
+# Moved at chat 12 (28 Nov)
+## References as checklists (guides/satire.md): what each photo shows, and whether ours matches (compare.py sheet)
+| reference | what it shows (count, colours, positions, facing, brands, proportions) | ours matches? |
+|---|------|------|
+| migrants/01 (Mirror) | a man wading, white knitted prayer cap, orange life jacket over dark clothes | |
+| migrants/02, 04 (Mirror) | long dark-grey inflatables crowded side-on; people sit on the tubes facing in, orange life jackets on most, dark jackets and hoods | (our boat is orange: Sam) |
+| migrants/03 (Mirror) | landing: red-and-white patterned blankets wrapped round shoulders, hoodies, tracksuit bottoms | |
+| migrants/05 (Mirror) | close: orange life jackets (collar behind the head, straps), black puffer jackets, hoods up | |
+| tower/01-06 (Openverse) | see notes/learn/shoulder-tower/lesson.md | |
+| faces/tommo (6 news photos, who.txt) | Daniel Thomas: dark faded crop, short dark beard with ginger | face tool 85% (note 5) |
+
+| 12 | cast | guard2 | officer 2 a second man (Sam, 28 Nov) | new | - | - | CLOSED; still to do: look at him in the shots |

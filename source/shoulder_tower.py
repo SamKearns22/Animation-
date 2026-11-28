@@ -8,7 +8,12 @@ MAP
                       man's upper chest, his feet at the lower man's belly (photo 01, side-on)
   sway(i, t, ...) ... each tier's lean from upright (radians): the column pivots about the base's feet and every tier
                       follows a little later and a little further (overlapping action)
-  Tower(men) ........ the stack: tiers(t) works out every man's frame, legs and hands; draw(img, cam, t) draws them
+  Tower(men) ........ the stack: tiers(t) works out every man's frame, legs and hands; draw(img, cam, t) draws them.
+                      Not in unison (Sam, 28 Nov: "if they're all moving in the exact same way in the exact same time,
+                      then it will look robotic"): sway_fn(i, t) gives a film its own sway; acts[i](t) each man's own
+                      moves (ACT_KEYS: his own lean on his seat, the base's knee bend, a seat shift, head turn, nod,
+                      roll, face), quantized by the film so each drawing is reused
+  unison_faults(tw) . the check: every man has a move of his own and no two men's own moves keep the same time
   layers ............ each man drawn three times (core; + near leg; + near arm) on his own canvas and split by
                       difference, so the layers interleave between men: upper cores, then lower cores (the lower man's
                       head goes in front of the sitter's belly), then every near leg (over the lower man's neck and
@@ -126,25 +131,38 @@ class CropCam:
         return v * B.SS
 
 
+ACT_KEYS = ('own', 'bend', 'seat', 'head_yaw', 'nod', 'head_roll', 'face')   # 'own' turns his frame only; the rest
+#                                                                              change his drawing (part of its cache key)
+
+
 class Tower:
-    def __init__(self, men, ground, s, top_hands=None):
+    def __init__(self, men, ground, s, top_hands=None, sway_fn=None, acts=None):
         """men: person descriptions, base first. ground: world point under the base's feet. s: scale (as views.person)
         for a 1.78 m man; each man scales by his own height. top_hands(j, frame, t): the top man's arms (else held up
         for balance)."""
         self.men, self.ground, self.s = men, ground, s
         self.top_hands = top_hands
         self.k = [s * m.get('height', 1.78) / 1.78 for m in men]
+        self.sway = sway_fn or sway
+        self.acts = list(acts) if acts else [None] * len(men)
+
+    def act(self, i, t):
+        """Man i's own moves at time t (a dict of ACT_KEYS; {} for none)."""
+        a = self.acts[i]
+        return a(t) if a else {}
 
     # ---------------------------------------------------------------------------------------- the poses
     def frames(self, t):
         """Every man's frame at time t (base first)."""
         fr = []
-        for i in range(len(self.men)):
-            a = sway(i, t)
+        self._acts = [self.act(i, t) for i in range(len(self.men))]
+        for i, ac in enumerate(self._acts):
+            a = self.sway(i, t) + ac.get('own', 0.0)
             if i == 0:
-                fr.append(Frame(self.k[0], (0.0, 928.0 - BEND), self.ground, a))
+                fr.append(Frame(self.k[0], (0.0, 928.0 - ac.get('bend', BEND)), self.ground, a))
             else:
-                fr.append(Frame(self.k[i], (0.0, V.HIP_Y), fr[i - 1].W(seat_at(column_seat())), a))
+                cs, sh = column_seat(), ac.get('seat', (0.0, 0.0))     # sh: he shifts on his seat (lower man's units)
+                fr.append(Frame(self.k[i], (0.0, V.HIP_Y), fr[i - 1].W(seat_at((cs[0] + sh[0], cs[1] + sh[1]))), a))
         return fr
 
     def tiers(self, t):
@@ -156,9 +174,17 @@ class Tower:
             j.update({k: (list(v) if isinstance(v, list) else v) for k, v in sp.get('_dress', {}).items()})
             j['hand'] = {}
             j['lean'] = LEAN
+            ac = self._acts[i]
+            for kk in ('nod', 'head_roll'):
+                if ac.get(kk):
+                    j[kk] = ac[kk]
+            if ac.get('head_yaw') is not None:
+                j['_head_yaw'] = ac['head_yaw']
+            if ac.get('face'):
+                j['_face'] = dict(ac['face'])
             if i == 0:
                 for sd, sg in (('L', -1), ('R', 1)):
-                    j['foot' + sd] = (sg * 70.0, V.ANKLE_Y - BEND, 14.0 + (18.0 if sd == 'L' else -12.0))
+                    j['foot' + sd] = (sg * 70.0, V.ANKLE_Y - ac.get('bend', BEND), 14.0 + (18.0 if sd == 'L' else -12.0))
                     j['knee_pole' + sd] = (0.1 * sg, 0.0, 1.0)
             else:
                 f = fr[i].L(fr[i - 1].W(seat_at(FOOT)))         # the lower man's belly in my own units
@@ -215,9 +241,10 @@ class Tower:
             jj['behind'].add('L')
             jj['hand'] = dict(j.get('hand', {}), L='fist')
         q = dict(sp, bottom=min(sp.get('bottom', V.JACKET), 470))
+        q.update(j.get('_face', {}))                             # his own face this moment (acts: a wince, a beam)
         if key:
             q.update(jacket=KEY[0], shirt=KEY[0], sleeve=KEY[1], trousers=KEY[2], shoe=KEY[3], shoes=KEY[3])
-        V.person(img, cam, nx, ny, k, q, t, 90, jj)
+        V.person(img, cam, nx, ny, k, q, t, 90, jj, head_yaw=j.get('_head_yaw'))
         return img, (nx, ny)
 
     def man_layers(self, i, sp, j, t):
@@ -259,9 +286,11 @@ class Tower:
         n = len(self.men)
         if i == n - 1:
             return None
+        ac = self.act(i, t)
+        mine = tuple((kk, repr(ac[kk])) for kk in ACT_KEYS[1:] if kk in ac)    # his drawing changes with these
         if i in BALANCE_ARMS:
-            return (i, balance(i, t), sway(i, t) < 0 if balance(i, t) > 0 else None)
-        return (i,)
+            return (i, balance(i, t), sway(i, t) < 0 if balance(i, t) > 0 else None) + mine
+        return (i,) + mine
 
     def draw(self, img, cam, t, cache=None):
         """Draw the tower at time t on img (a B.canvas). Returns (frames, joints, knees); self.clips holds the
@@ -353,7 +382,7 @@ def faults(tw, t):
                     tgt_ok = V.reach_ok(j, sd, (j['wr' + sd][0], j['wr' + sd][1], j['wr' + sd][2]), 'grip')
                     if not tgt_ok:
                         out.append(f'{t:.2f}s man {i + 1}: {sd} hand cannot reach the shin')
-    sole = fr[0].W((0.0, 928.0 - BEND))
+    sole = fr[0].W(fr[0].pl)
     if abs(sole[1] - tw.ground[1]) > 1.0:
         out.append(f'{t:.2f}s base off the ground by {sole[1] - tw.ground[1]:.1f}')
     # weight over the feet: every man's middle (his hips; the base: half way up), weighted by his mass (height)
@@ -366,6 +395,42 @@ def faults(tw, t):
     foot = 150.0 * tw.k[0]                    # a shoe's length about the ankle line
     if abs(cx - tw.ground[0]) > foot * 0.5:
         out.append(f'{t:.2f}s weight {cx - tw.ground[0]:+.0f} px off the base\'s feet (limit {foot * 0.5:.0f})')
+    return out
+
+
+def unison_faults(tw, secs=4.0, fps=12, lim=0.8):
+    """Sam, 28 Nov (The Patriot 5, brief row 23): "avoid uniformity during the tower and boat scenes ... if they're all
+    moving in the exact same way in the exact same time, then it will look robotic". Each man's own movement over the
+    clip: how he turns on his seat against the man below (the base: against the ground) and his own moves (acts).
+    Faults: a man with no move of his own, and two men whose own moves keep the same time (correlation over lim)."""
+    n = len(tw.men)
+    feats = []
+    for f in range(int(secs * fps)):
+        t = f / fps
+        fr = tw.frames(t)
+        row = []
+        for i, ac in enumerate(tw._acts):
+            sh = ac.get('seat', (0.0, 0.0))
+            face = ac.get('face') or {}
+            row.append([math.degrees(fr[i].a - (fr[i - 1].a if i else 0.0)) * 4.0, ac.get('bend', BEND) / 4.0,
+                        sh[0] / 4.0, sh[1] / 4.0, (ac.get('head_yaw') or 90.0) / 10.0, ac.get('nod', 0.0) * 10.0,
+                        ac.get('head_roll', 0.0), sum(abs(float(v)) for v in face.values()
+                                                       if isinstance(v, (int, float))) * 10.0])
+        feats.append(row)
+    sig = np.array(feats).transpose(1, 0, 2)                     # man, time, feature
+    sig = sig - sig.mean(axis=1, keepdims=True)
+    flat = sig.reshape(n, -1)
+    out = []
+    size = np.sqrt((flat ** 2).mean(axis=1))
+    for i in range(n):
+        if size[i] < 0.05:
+            out.append(f'man {i + 1}: no move of his own (he only rides the sway)')
+    for i in range(n):
+        for m in range(i + 1, n):
+            if size[i] >= 0.05 and size[m] >= 0.05:
+                c = float(flat[i] @ flat[m] / (np.linalg.norm(flat[i]) * np.linalg.norm(flat[m])))
+                if c > lim:
+                    out.append(f'men {i + 1} and {m + 1} move in unison (their own moves {100 * c:.0f}% alike)')
     return out
 
 

@@ -6,7 +6,7 @@
 #  look is dark brown hair slicked back on top, the sides faded very short; a short full beard, dark brown with ginger;
 #  in prison, the grey tracksuit)
 head: house tommo, hair swept, look detail
-house: hair_c 58 44 38, grey 150 120 104, cap_foot 0.04, top_nape 0.06, quiff 0.0, fade 0.14, cap_in 0.035, flecks 0
+house: hair_c 58 44 38, iris_c 138 96 48, iris_r 0.78, pupil_r 0.34, grey 150 120 104, cap_foot 0.04, top_nape 0.06, quiff 0.0, fade 0.14, cap_in 0.035, flecks 0
 beard: boxed 92 64 48
 outfit: jumper 134 136 140, shirt 134 136 140, no tie, trousers 134 136 140, shoes 236 236 236
 extras: tracksuit
