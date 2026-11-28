@@ -643,7 +643,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         c = grips.hand_centre(j, sd)
         (cx, cy), dc = project(leaned(c, lean), view_deg)
         hx = project(leaned(hc, lean), view_deg)[0][0]
-        if RAISED_OVER and c[1] < hc[1] + 0.8 * hh and abs(cx - hx) < 1.1 * hw + 15 and dc > d_head + 0.3 * hw:
+        # chat 11 (The Patriot 5, shot 6): 'across its width' counts the hand's own size: a palm beside the face whose
+        # circle overlaps the head's edge is in front of it too (it was drawn under the head, half hidden)
+        if RAISED_OVER and c[1] < hc[1] + 0.8 * hh and abs(cx - hx) < 1.1 * hw + 15 + RAISED_HAND_R and dc > d_head + 0.3 * hw:
             arm_over_head(sd)
             grip = j.get('grip') or ()             # what that hand holds stays in it, over the arm: a prop naming
             mine = [d for d in j.get('props', []) if getattr(d, 'side', None) == sd or   # its side, or any plain prop

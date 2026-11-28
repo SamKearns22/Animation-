@@ -17,7 +17,7 @@ thick-set (references/faces/patriot/pick, made by hand).
                       officers, the boat beside the Patriot; sheet 2 the eight men plain and disguised, front, side,
                       back, true heights (python3 source/patriots5_cast.py cast OUT_DIR)
   danny_sill(sp) .... his palms on the window's inner sill (shots 5, 6: the bars are out of reach in the plan)
-  tables: LINES, MOODS, CREW, DISGUISE, COT, SAD
+  tables: LINES, MOODS, CREW, FACES (each man's eyes, brows and age: Sam, 28 Nov), DISGUISE, COT, SAD
 """
 import math
 import os
@@ -81,6 +81,30 @@ CREW = [   # name, height, build (figure, shoulders), jacket, sleeve, trousers, 
     dict(name='Darren', height=1.73, figure='stout', shoulders=170, jacket=(28, 28, 34), sleeve=(28, 28, 34),
          trousers=(24, 24, 28), iris=(110, 130, 150), brow=(176, 120, 84), skin=(248, 210, 192), eye=0.95),
 ]
+# Sam, 28 Nov (chat 11): "Please could you vary the eyes and eyebrows on the characters so that they could be
+# different people and ages". Under the balaclavas only the eyes and brows show, so each man's age and character is
+# carried there: brow thickness, arch, taper and angle, the eye's opening, tilt and size, a heavier lid, greying
+# brows and the age lines round the eyes (crow's feet, bags). FACES: per man, his age (years), the face options
+# (facehouse.person keywords) and measures set outright (the face's eye and brow measures).
+FACES = {
+    'Nick':   dict(age=34, face=dict(brow_thick=0.04, lid=0.2, age_boost=0.6),
+                   meas=dict(eye_open=0.26, brow_slope=0.0)),                      # level, thin brows; calm, narrow
+    'Gaz':    dict(age=52, face=dict(brow_thick=0.07, lid=0.26, age_boost=2.0,
+                                     age=dict(depth={}, strength=dict(crows_feet=0.9, eye_bags=0.9))),
+                   meas=dict(brow_slope=-11.0, eye_open=0.27)),                    # heavy, bushy, sloping; lined
+    'Kev':    dict(age=19, face=dict(brow_thick=0.03, brow_arch=0.04, brow_taper=0.5, age_boost=0.0),
+                   meas=dict(eye_open=0.42, eye_size=0.2)),                        # thin arched brows, wide young eyes
+    'Wayne':  dict(age=44, face=dict(brow_thick=0.07, age_boost=1.0, brow_up=-0.012,
+                                     age=dict(depth={}, strength=dict(eye_bags=0.8, crows_feet=0.6))),
+                   meas=dict(brow_slope=8.0, eye_size=0.165, eye_open=0.27)),      # low straight scowl, small eyes
+    'Dean':   dict(age=63, face=dict(brow_thick=0.075, lid=0.4, age_boost=2.3, brow_c=(176, 172, 166),
+                                     age=dict(depth={}, strength=dict(crows_feet=1.0, eye_bags=1.0))),
+                   meas=dict(eye_tilt=-6.0, eye_open=0.22)),                       # grey bushy brows, drooping lids
+    'Lee':    dict(age=31, face=dict(brow_thick=0.05, brow_arch=0.035, brow_taper=0.75, age_boost=0.4),
+                   meas=dict(eye_tilt=7.0, brow_slope=-2.0)),                      # sharp peaked brows, almond eyes
+    'Darren': dict(age=26, face=dict(brow_thick=0.026, brow_taper=0.5, age_boost=0.0),
+                   meas=dict(eye_open=0.38, eyes_apart=1.4)),                      # sparse ginger brows, round eyes
+}
 HOOD = (34, 34, 38)          # their hoods black too (the protest photos: black hoods up over the face coverings)
 # Brief row 17 (Sam's words, the news photos): the disguise each wears in shot 8. At least two in niqabs; white caps
 # on some; prayer beads in one hand; orange life jackets on all. Sam, 28 Nov: "remove the scarf. Keep life jacket"
@@ -111,8 +135,10 @@ def crew(i, disguised=False, kit=None):
     """Crew man i (0-6: CREW) as (sp, j); disguised: brief row 17's kit over his outfit (DISGUISE)."""
     import views as V
     c = CREW[i]
-    sp = F.person('patriot', 'detail', **dict(LINES, height=c['height'], eye_scale=1.2 * c['eye'],
-                                                 iris_c=c['iris'], brow_c=c['brow']))
+    fc = FACES.get(c['name'], {})
+    sp = F.person('patriot', 'detail', **dict(dict(LINES, height=c['height'], eye_scale=1.2 * c['eye'],
+                                                      iris_c=c['iris'], brow_c=c['brow']), **fc.get('face', {})))
+    sp['kit_house']['meas'] = dict(sp['kit_house']['meas'], **fc.get('meas', {}))   # his own eye and brow shape
     sp.update(BODY)
     sp.update(name=c['name'], jacket=c['jacket'], sleeve=c['sleeve'], trousers=c['trousers'], skin=c['skin'],
               shoulders=c['shoulders'], patches=i % 2 == 0)
@@ -172,16 +198,19 @@ def window_depth(t, bars=4.65):
 # (his body is below the sill, out of sight), behind the bars (never past them: z under 60, the bars 0.15 m out). Each
 # gesture is held, then moved to the next over GESTURE_MOVE s, eased; the beats are laid on Sam's recorded line later.
 GESTURES = {   # (left hand, right hand) targets, torso frame (x across, y down from the neck, z forward); shape
-    # chat 9: over and beside his face (pale hands read on the black balaclava), inside the opening's sides and above
-    # its sill (both hands always in view), never past his own face (z under 55: at the sway's near end his face is
-    # at the bars, so the hands stay behind them)
-    'open':  (((-90, -115, 52), 'palm'), ((90, -115, 52), 'palm')),       # "we've got a plan": palms out, wide
-    'point': (((-95, -100, 45), 'palm'), ((30, -125, 55), 'point')),      # "boss": a finger at Danny
-    'chop':  (((-95, -100, 45), 'palm'), ((75, -215, 50), 'palm')),       # "infiltration": a hand up, chopping down
-    'wide':  (((-115, -185, 48), 'palm'), ((115, -185, 48), 'palm')),     # "completely invisible": spread by his eyes
-    'hush':  (((-95, -100, 45), 'palm'), ((10, -130, 55), 'point')),      # "British authorities": finger to the mask
+    # chat 11 (shot 6's open note: the hands read small and half-hidden): the window shows only his head (his chin at
+    # the sill, the opening barely wider than him), so every gesture happens IN FRONT of his face, where the pale hands
+    # read on the black balaclava: up above the chin, inside the head's width (views RAISED_OVER then draws them over
+    # the head), z 40-55 (in front of his face, behind the bars). A hand not gesturing drops below the sill (out of
+    # sight, holding the man under him). Bigger moves: the chop travels from over his head to his chin.
+    'open':  (((-78, -118, 48), 'palm'), ((78, -118, 48), 'palm')),      # "we've got a plan": both palms out, wide
+    'point': (((-60, 40, 30), 'fist'), ((25, -150, 55), 'point')),       # "boss": a finger at Danny, the other down
+    'chop':  (((-60, 40, 30), 'fist'), ((30, -265, 45), 'palm')),        # "infiltration": a hand up over his head ...
+    'chop2': (((-60, 40, 30), 'fist'), ((20, -105, 55), 'palm')),        # ... chopping down to his chin
+    'wide':  (((-82, -175, 45), 'palm'), ((82, -175, 45), 'palm')),      # "completely invisible": spread by his eyes
+    'hush':  (((-60, 40, 30), 'fist'), ((0, -112, 55), 'point')),        # "British authorities": a finger to the mask
 }
-GESTURE_ORDER = ['open', 'point', 'chop', 'wide', 'hush']
+GESTURE_ORDER = ['open', 'point', 'chop', 'chop2', 'wide', 'hush']
 GESTURE_HOLD, GESTURE_MOVE = 0.9, 0.3
 
 

@@ -382,9 +382,9 @@ def torso_view(img, p, sp, view, seated=False):
         if not sp.get('neck_off'):
             ys = [-80 + 10 * k for k in range(10)]    # chat 9: flaring into the shoulders (views.back_neck)
             ys.append(10)
-            off = [((10 - y) / 90 * nx, y + (10 - y) / 90 * ny) for y in ys]          # a leaning neck: its top moves
-            left = [(o - back_neck(y, nw), yy) for (o, yy), y in zip(off, ys)]
-            right = [(o + back_neck(y, nw), yy) for (o, yy), y in zip(off, ys)]
+            lean_at = [((10 - y) / 90 * nx, y + (10 - y) / 90 * ny) for y in ys]          # a leaning neck: its top moves
+            left = [(o - back_neck(y, nw), yy) for (o, yy), y in zip(lean_at, ys)]
+            right = [(o + back_neck(y, nw), yy) for (o, yy), y in zip(lean_at, ys)]
             p.poly(left + right[::-1], sp.get('neck_c', skin), INK, 2.6)
             if sp.get('neck_shade'):                  # the jaw's shadow on it: the neck sits under the head
                 b0, b1 = back_neck(-80, nw), back_neck(-40, nw) - 2
