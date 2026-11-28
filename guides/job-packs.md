@@ -14,6 +14,9 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 - **Acting notes after the first answers** (rule 74, Sam 28 Nov): once Sam answers the first questions, the next reply
   sends him the acting list in plain words, shot by shot, every person (silent ones too), and the notes get "Acting
   notes sent to Sam: DATE" (handover end stops without it).
+- **A group on screen** (rule 94, Sam 28 Nov): before its movements are built, offer Sam a few ways to vary the group's
+  behaviour (timing, size of moves, small actions, personalities); his yes or no either way; the notes get "Crowd
+  variety offered to Sam: DATE".
 - Only when a shot has a mass crowd, a big vista or wide action: `research/crowds-and-big-action.md` "The lessons"
   (guidelines, not rules; Sam, 13 Nov).
 - Known or new: every person, set, prop, pose and move in the brief goes in the estimate table as KNOWN (a
