@@ -9273,74 +9273,74 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.38,
+   "cost": 3.33,
    "src": "estimate",
    "sid": "session_01GznaATTNKs58VcbXEz76YS",
-   "steps": 106,
-   "hist_k": 314,
+   "steps": 145,
+   "hist_k": 361,
    "kinds": {
-    "film-file search": 10.2,
-    "tool search": 17.6,
-    "whole-file .py read": 0.4,
-    "renders": 2.3,
-    "pictures": 3.7,
-    "app tools (chats, files sent)": 0.7,
-    "small shell commands (listing, moving, copying)": 1.0,
+    "film-file search": 9.6,
+    "tool search": 18.4,
+    "whole-file .py read": 0.3,
+    "renders": 1.6,
+    "pictures": 3.9,
+    "app tools (chats, files sent)": 0.8,
+    "small shell commands (listing, moving, copying)": 0.8,
     "reading kit code": 0.7,
-    "edit results": 4.2,
+    "edit results": 3.0,
     "reading notes": 0.4,
-    "Claude's words (thinking and writing)": 36.3,
-    "start-up reading": 18.3,
-    "messages and reminders": 4.1
+    "Claude's words (thinking and writing)": 38.2,
+    "start-up reading": 18.0,
+    "messages and reminders": 4.3
    },
    "calls": {
-    "film-file search": 20,
-    "tool search": 45,
+    "film-file search": 24,
+    "tool search": 73,
     "whole-file .py read": 1,
     "page.py": 0,
     "routine": 0,
     "renders": 6,
-    "pictures": 13,
-    "other": 18
+    "pictures": 15,
+    "other": 21
    },
    "split": {
-    "usd": 8.6979,
-    "total": 8.6979,
+    "usd": 12.1744,
+    "total": 12.1744,
     "floor_k": 97,
     "blocks": {
-     "Claude's words": 28.3,
-     "carried history": 28.2,
-     "start-up floor": 23.6,
-     "new writes": 19.9
+     "carried history": 33.9,
+     "Claude's words": 26.4,
+     "start-up floor": 22.5,
+     "new writes": 17.2
     },
     "origins": {
-     "Claude's words": 46.9,
-     "start-up floor": 23.6,
-     "result: tool search": 10.8,
-     "result: film-file search": 6.4,
-     "messages and reminders": 5.3,
-     "result: pictures": 4.9,
+     "Claude's words": 47.7,
+     "start-up floor": 22.5,
+     "result: tool search": 10.9,
+     "result: film-file search": 6.0,
+     "messages and reminders": 5.4,
+     "result: pictures": 5.4,
      "Claude's edits": 1.0,
-     "result: other": 0.9,
+     "result: other": 1.0,
      "result: renders": 0.2,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "thinking": 24.8,
-     "start-up reading (rules, tools, first files)": 23.6,
-     "writing code": 10.8,
-     "reading notes": 7.3,
-     "reading kit code": 7.0,
-     "messages and reminders": 5.3,
-     "writing notes": 4.9,
-     "looking at pictures": 4.9,
-     "commands": 4.4,
-     "messages to Sam": 2.4,
-     "reading film code": 1.9,
-     "start-up and handover tools": 1.3,
-     "helper and chat prompts": 0.7,
+     "thinking": 24.5,
+     "start-up reading (rules, tools, first files)": 22.5,
+     "writing code": 11.8,
+     "reading kit code": 7.2,
+     "reading notes": 6.9,
+     "messages and reminders": 5.4,
+     "looking at pictures": 5.4,
+     "writing notes": 5.0,
+     "commands": 4.3,
+     "messages to Sam": 2.6,
+     "reading film code": 1.8,
+     "start-up and handover tools": 1.2,
+     "helper and chat prompts": 0.5,
+     "small shell commands (listing, moving, copying)": 0.5,
      "app tools (chats, files sent)": 0.3,
-     "small shell commands (listing, moving, copying)": 0.3,
      "renders": 0.1
     },
     "leftover": 0.0
@@ -9353,80 +9353,82 @@
      [
       "source/shoulder_tower.py",
       7.4,
-      0.1921
+      0.2439
      ],
      [
       "source/patriots5_cast.py",
       5.0,
-      0.1283
+      0.1634
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/m1.png",
       3.2,
-      0.0751
+      0.0976
      ],
      [
       "notes/patriots5.md",
       2.0,
-      0.049
+      0.0628
      ],
      [
       "story/patriots5-places.txt",
       1.8,
-      0.0469
+      0.0595
      ],
      [
       "notes/learn/shoulder-tower/lesson.md",
       1.7,
-      0.0445
+      0.0564
      ],
      [
       "source/places_rooms.py",
       1.5,
-      0.0377
+      0.0484
      ],
      [
       "source/places.py",
       1.5,
-      0.0366
+      0.047
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/c50.png",
       1.6,
-      0.0353
+      0.0465
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/c2.png",
       1.6,
-      0.0344
+      0.0456
      ],
      [
       "notes/patriots5-sets/grate_still.py",
       1.2,
-      0.0321
+      0.0409
      ],
      [
       "source/places_outside.py",
       0.8,
-      0.0195
+      0.0251
      ]
     ],
-    "base_pct": 21.2
+    "base_pct": 20.8
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 20
+     "no show": 24
     },
     "other": {
-     "other": 28,
+     "other": 51,
      "shared:handover.py": 1,
      "shared:shoulder_tower.py": 1,
      "film notes": 9,
      "shared:places_rooms.py": 1,
      "shared:places.py": 3,
      "shared:places_outside.py": 1,
-     "guides": 1
+     "guides": 1,
+     "shared:cover.py": 2,
+     "shared:kittests_body.py": 3
     },
     "ticked": 0,
     "edited film code": true,
@@ -10015,6 +10017,294 @@
       "^<<<<<<<\\|^>>>>>>>\\|^=======$",
       "",
       53
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "git push origin HEAD:claude/p5-chat13 2>&1 | tail -2; git branch --show-current;",
+      "",
+      150
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "git push origin HEAD:claude/create-claude-md-oe8z4g 2>&1 | tail -1; git status -",
+      "",
+      94
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "^UU",
+      "",
+      26
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "^def ",
+      "",
+      3065
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "def \\|depth\\|near\\|far",
+      "",
+      4399
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "^def faults",
+      "",
+      341
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "sed -n 367,392p cover.py",
+      "",
+      1041
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "^def _excused",
+      "",
+      1452
+     ],
+     [
+      111,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      ", ",
+      "",
+      110
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "^if __name__",
+      "",
+      438
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "^def set_faults\\|^def _turned_faults\\|^def _hit",
+      "",
+      106
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='cover.py'; s=open(p).read() k=s.index(\"\\n\\ndef set_faults(f",
+      "",
+      72
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      516
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='cover.py'; s=open(p).read() s=s.replace(\"\"\" box3 = dict(box",
+      "",
+      30
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      715
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      413
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      817
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -12 import places as PL D=PL.load('patriots5') ps=",
+      "",
+      322
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "    def draw",
+      "",
+      1155
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -8 import places as PL, body as B from PIL import ",
+      "",
+      483
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "^ *p.poly\\|^    if '",
+      "",
+      939
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      376
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "python3 cover.py --set patriots5 tower_side 2>&1 | cut -c1-110 | sort | uniq -c ",
+      "",
+      240
+     ],
+     [
+      127,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "+l[k:]\n    out.append(l)\nnote=[\"# Chat 13 (Sam, 28 Nov: \\\"Why is the prison on s",
+      "",
+      546
+     ],
+     [
+      128,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "x 39.7 to 39.85",
+      "",
+      215
+     ],
+     [
+      130,
+      "film",
+      "before show",
+      "../story/patriots5-places.txt",
+      " in l][0]\nv=v.replace(mug+",
+      "",
+      322
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "notes/sam-notes/patriots5-shot4/n16-after.jpg",
+      "\n    pipe = ",
+      "",
+      173
+     ],
+     [
+      133,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "x 3.95 to 4.07",
+      "",
+      43
+     ],
+     [
+      136,
+      "other",
+      "shared:cover.py",
+      "notes/patriots5.md source/cover.py",
+      "^UU",
+      "",
+      225
+     ],
+     [
+      137,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "^<<<<<<<\\|^=======$\\|^>>>>>>>",
+      "",
+      75
+     ],
+     [
+      138,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "sed -n 34,44p source/kittests_body.py | cut -c1-100",
+      "",
+      871
+     ],
+     [
+      139,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "^def tower_not_in_unison\\|^def blank_backgrounds\\|^def cover_angled_order",
+      "",
+      55
      ]
     ]
    },
