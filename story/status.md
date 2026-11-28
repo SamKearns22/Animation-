@@ -1,3 +1,3 @@
-The Patriot 5: shot 4 built (the tower of eight outside the wall, each man his own moves), movement clip sent 28 Nov.
-A second chat (13b) is building the prison entrance, the boat walk with each man's own stride, and officer 2.
-Next: chat 14 joins the shots into the film file, then the shot board and the offer of a first animatic.
+The Patriot 5: shot 4 finished (tower, filled-in yard, no stilts); chat 13b built the gate, the boat walk and officer 2.
+Chat 14 builds the missing moves (the bunk climb first, as a clip), joins all 11 shots, then the first animatic.
+A scheduled restart at 2:01 am carries chat 14 on if usage runs out.
