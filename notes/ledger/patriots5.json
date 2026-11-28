@@ -7631,6 +7631,114 @@
    "cost": 0.79,
    "notes": 2,
    "repeats": []
+  },
+  {
+   "date": "2026-11-28",
+   "chat": "2df63eac",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.05,
+   "src": "estimate",
+   "sid": "session_01GznaASvCLg1zWsfzKmNivw",
+   "steps": 4,
+   "hist_k": 101,
+   "kinds": {
+    "tool search": 6.4,
+    "reading notes": 5.0,
+    "app tools (chats, files sent)": 5.9,
+    "start-up reading": 64.5,
+    "Claude's words (thinking and writing)": 12.8,
+    "messages and reminders": 5.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 2,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 2
+   },
+   "split": {
+    "usd": 0.1948,
+    "total": 0.1948,
+    "floor_k": 93,
+    "blocks": {
+     "start-up floor": 71.8,
+     "new writes": 15.9,
+     "Claude's words": 11.8,
+     "carried history": 0.5
+    },
+    "origins": {
+     "start-up floor": 71.8,
+     "Claude's words": 14.3,
+     "result: other": 7.7,
+     "messages and reminders": 6.1,
+     "result: tool search": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 71.8,
+     "reading notes": 6.9,
+     "messages and reminders": 6.1,
+     "helper and chat prompts": 5.4,
+     "commands": 3.5,
+     "thinking": 2.8,
+     "messages to Sam": 2.6,
+     "app tools (chats, files sent)": 0.8,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 93,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/patriots5.md",
+      2.0,
+      0.0081
+     ]
+    ],
+    "base_pct": 14.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git branch --show-current && python3 source/handover.py start 01GznaASvCLg1zWsfz",
+      "",
+      6353
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "/home/user/Animation-/notes/patriots5.md",
+      "Where things stand",
+      "",
+      150
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
