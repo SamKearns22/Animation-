@@ -418,21 +418,8 @@ def unison_faults(tw, secs=4.0, fps=12, lim=0.8):
                         ac.get('head_roll', 0.0), ac.get('head_tip', 0.0) / 4.0, sum(abs(float(v)) for v in face.values()
                                                        if isinstance(v, (int, float))) * 10.0])
         feats.append(row)
-    sig = np.array(feats).transpose(1, 0, 2)                     # man, time, feature
-    sig = sig - sig.mean(axis=1, keepdims=True)
-    flat = sig.reshape(n, -1)
-    out = []
-    size = np.sqrt((flat ** 2).mean(axis=1))
-    for i in range(n):
-        if size[i] < 0.05:
-            out.append(f'man {i + 1}: no move of his own (he only rides the sway)')
-    for i in range(n):
-        for m in range(i + 1, n):
-            if size[i] >= 0.05 and size[m] >= 0.05:
-                c = float(flat[i] @ flat[m] / (np.linalg.norm(flat[i]) * np.linalg.norm(flat[m])))
-                if c > lim:
-                    out.append(f'men {i + 1} and {m + 1} move in unison (their own moves {100 * c:.0f}% alike)')
-    return out
+    import unison                                               # Patriot 5 chat 14: the shared check (any crowd)
+    return unison.faults(np.array(feats).transpose(1, 0, 2), lim, 0)   # man, time, feature; same time only
 
 
 # ------------------------------------------------------------------------------------------------ the practice scene

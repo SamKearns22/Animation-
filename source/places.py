@@ -402,9 +402,109 @@ def pieces(desc, view):
     return [Piece(v, it, v['place']['colours']) for it in v['items']]
 
 
+def _box3(p):
+    """A turned piece's box on the plan (x0, x1, z0, z1, d0, d1); None if it has no depth."""
+    if p.d0 is None:
+        return None
+    d1 = p.d1 if p.d1 is not None else p.d0
+    if p.it['kind'] == 'grated window':
+        d1 = p.d0 + float(p.args.get('deep', 0.45))
+    return (min(p.x0, p.x1), max(p.x0, p.x1), min(p.z0, p.z1), max(p.z0, p.z1), min(p.d0, d1), max(p.d0, d1))
+
+
+def _behind(a, b, o):
+    """+1 when box a is further from the lens o (x, z, d) than box b along a plane that parts them (a painted first),
+    -1 the other way, 0 when no plane parts them (one inside the other: a window in its wall) or the planes disagree
+    (then they cannot overlap on screen)."""
+    votes = set()
+    for k in range(3):
+        a0, a1, b0, b1 = a[2 * k], a[2 * k + 1], b[2 * k], b[2 * k + 1]
+        if a1 <= b0 + 1e-3:                      # a below b on this axis: a lens on b's side of the gap sees b
+            if o[k] > b0 - 1e-3:                 # in front; a lens inside the gap sees them apart (no vote)
+                votes.add(1)
+            elif o[k] < a1 + 1e-3:
+                votes.add(-1)
+        elif b1 <= a0 + 1e-3:
+            if o[k] > a0 - 1e-3:
+                votes.add(-1)
+            elif o[k] < b1 + 1e-3:
+                votes.add(1)
+    return votes.pop() if len(votes) == 1 else 0
+
+
+def turned_order(ps):
+    """Patriot 5, 28 Nov (Sam: "Why is the prison on stilts", note 17): on an angled camera a piece's plan depth says
+    nothing about its distance from the lens, so a hand order in the set file was the only fix. Shared since chat 14:
+    the turned pieces with a depth are put far to near by the planes that part their boxes (the lens on one side of a
+    plane sees what is on that side in front); boxes no plane parts (a window in its wall, a room round its contents)
+    keep the file's order. [(key, piece)] in painting order, the keys camera depths falling far to near, so a film's
+    actors slot in by their own depth. Pieces not turned, or with no depth, are not passed in."""
+    n = len(ps)
+    if n == 0:
+        return []
+    o = None
+    boxes = [_box3(p) for p in ps]
+    o = (ps[0].cam_at[0], ps[0].cam_at[2], ps[0].cam_at[1])          # x, z (height), d: the boxes' own axes
+    dist = [ps[i].cam_d(0.5 * (b[0] + b[1]), 0.5 * (b[4] + b[5])) for i, b in enumerate(boxes)]
+    after = [set() for _ in range(n)]                                  # i -> pieces painted after i
+    need = [0] * n
+    for i in range(n):
+        for j in range(i + 1, n):
+            s = _behind(boxes[i], boxes[j], o)
+            oi, oj = ps[i].it['kind'] in _OPENINGS, ps[j].it['kind'] in _OPENINGS
+            if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
+                s = 1 if oj else -1                                    # an opening over the wall it is cut in
+            if s == 0 and ps[i].it['kind'] not in ('plan room', 'room') and ps[j].it['kind'] not in ('plan room', 'room'):
+                if _apart(boxes[i], boxes[j]):
+                    continue                                           # parted, but neither can cover the other
+            a, b = (i, j) if s >= 0 else (j, i)                        # no plane: the file's order
+            if b not in after[a]:
+                after[a].add(b)
+                need[b] += 1
+    out, left = [], set(range(n))
+    while left:
+        ready = [i for i in left if need[i] == 0]
+        i = min(ready) if ready else max(left, key=lambda q: dist[q])  # a loop of three (rare): the furthest first
+        left.discard(i)
+        for b in after[i]:
+            need[b] -= 1
+        out.append(i)
+    keys, k = [], float('inf')
+    for i in out:
+        k = min(k, dist[i])
+        keys.append(k)
+    return [(keys[q], ps[i]) for q, i in enumerate(out)]
+
+
+_OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
+
+
+def _apart(a, b, gap=-1e-3):
+    """Whether two boxes are parted on some axis by more than `gap` m (default: touching counts as parted)."""
+    return any(b[2 * k] - a[2 * k + 1] > gap or a[2 * k] - b[2 * k + 1] > gap for k in range(3))
+
+
+LENS_ORDER = [True]        # kit tests switch it off to remake the old plan-depth order (Sam's "stilts" still)
+
+
+def _reorder(ps):
+    """ps with its turned, depth-given pieces put in turned_order, each in one of the slots they held; the others
+    keep their places."""
+    slots = [k for k, p in enumerate(ps) if p.turned and p.d0 is not None]
+    if len(slots) < 2 or not LENS_ORDER[0]:
+        return ps
+    order = [p for _, p in turned_order([ps[k] for k in slots])]
+    out = list(ps)
+    for k, p in zip(slots, order):
+        out[k] = p
+    return out
+
+
 def painter(desc, view, layer):
     v = desc['views'][view]
     chosen = [p for p in pieces(desc, view) if layer_of(v, p.it) == layer]
+    if 'facing' in v['camera']:
+        chosen = _reorder(chosen)                    # chat 14: an angled camera's pieces by the lens
     if not chosen:
         return None
 
@@ -431,11 +531,18 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     and leaves, so the leaves swinging into the room pass in front of them (rule 5). They clip to the opening."""
     import cover
     v = desc['views'][view]
-    key = (id(desc), view, tuple(layers))
+    key = (id(desc), view, tuple(layers), LENS_ORDER[0])
     if key not in _SORTED:
         ps = [p for p in pieces(desc, view) if layer_of(v, p.it) in layers]
-        _SORTED[key] = ([(depth_of(p.it), p) for p in ps if depth_of(p.it) is not None and 'layer' not in p.it['raw']],
-                        [p for p in ps if depth_of(p.it) is None or 'layer' in p.it['raw']])
+        turned = [p for p in ps if p.turned and p.d0 is not None]       # chat 14: an angled camera's pieces go by
+        if 'facing' in v['camera'] and len(turned) > 1 and LENS_ORDER[0]:                  # the lens (turned_order), layer line or not
+            ids = {id(p) for p in turned}
+            _SORTED[key] = ([(depth_of(p.it), p) for p in ps if id(p) not in ids and depth_of(p.it) is not None
+                             and 'layer' not in p.it['raw']] + turned_order(turned),
+                            [p for p in ps if id(p) not in ids and (depth_of(p.it) is None or 'layer' in p.it['raw'])])
+        else:
+            _SORTED[key] = ([(depth_of(p.it), p) for p in ps if depth_of(p.it) is not None and 'layer' not in p.it['raw']],
+                            [p for p in ps if depth_of(p.it) is None or 'layer' in p.it['raw']])
     deep, rest = _SORTED[key]
     todo = [(d, 0, k, ('piece', p)) for k, (d, p) in enumerate(deep)]
     todo += [(d, 1, k, ('actor', fn)) for k, (d, fn) in enumerate(actors)]

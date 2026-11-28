@@ -91,8 +91,8 @@ camera: up -1.45, horizon 960, lens 1500, at -6.472 6.934, facing 105
 # lens sees past this wing: depth 4.4 to 11.3; a lit window is drawn over the night and nothing hides it), drainpipes.
 # Chat 13 (Sam, 28 Nov: "Why is the prison on stilts"): on this angled camera the deep pieces were painted in the
 # order of their plan depth, not their distance from the lens: the drainpipes went under the wall (only their feet
-# showed) and the far walls over the watchtower's legs. Until the painter orders by the lens (cover.py --set finds
-# it), everything past the ground is on the back layer, written here far to near.
+# showed) and the far walls over the watchtower's legs. Chat 14: the shared painter now orders an angled
+# camera's pieces by the lens (places.turned_order; kittest painter_orders_by_lens), so this file's order no longer matters.
 night sky: x -84 to 84, z -60 to 140, depth 150, moon -160 -120 420 (the night sky: graded, stars, the moon glowing just off the top left corner behind the lens as in shot 5, thin clouds; Sam, 28 Nov: the sky was blank)
 ground: depth 150 to 0, height -5.35, look tarmac, colour 116 114 112 (the yard's tarmac)
 solid: x -2 to 40, z -5.35 to -5.34, depth 7.4 to 7.5, colour 206 184 92, line 0.6 (a painted walkway line)
