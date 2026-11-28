@@ -85,24 +85,25 @@ CREW = [   # name, height, build (figure, shoulders), jacket, sleeve, trousers, 
 # different people and ages". Under the balaclavas only the eyes and brows show, so each man's age and character is
 # carried there: brow thickness, arch, taper and angle, the eye's opening, tilt and size, a heavier lid, greying
 # brows and the age lines round the eyes (crow's feet, bags). FACES: per man, his age (years), the face options
-# (facehouse.person keywords) and measures set outright (the face's eye and brow measures).
+# (facehouse.person keywords) and measures set outright (the face's eye and brow measures). trait: his personality
+# (Sam's Y, 28 Nov: they will come up in later films; it drives his own moves in the tower and the boat).
 FACES = {
-    'Nick':   dict(age=34, face=dict(brow_thick=0.04, lid=0.2, age_boost=0.6),
+    'Nick':   dict(trait='long-suffering', age=34, face=dict(brow_thick=0.04, lid=0.2, age_boost=0.6),
                    meas=dict(eye_open=0.26, brow_slope=0.0)),                      # level, thin brows; calm, narrow
-    'Gaz':    dict(age=52, face=dict(brow_thick=0.07, lid=0.26, age_boost=2.0,
+    'Gaz':    dict(trait='brash and boisterous', age=52, face=dict(brow_thick=0.07, lid=0.26, age_boost=2.0,
                                      age=dict(depth={}, strength=dict(crows_feet=0.9, eye_bags=0.9))),
                    meas=dict(brow_slope=-11.0, eye_open=0.27)),                    # heavy, bushy, sloping; lined
-    'Kev':    dict(age=19, face=dict(brow_thick=0.03, brow_arch=0.04, brow_taper=0.5, age_boost=0.0),
+    'Kev':    dict(trait='over-eager, the keen kid', age=19, face=dict(brow_thick=0.03, brow_arch=0.04, brow_taper=0.5, age_boost=0.0),
                    meas=dict(eye_open=0.42, eye_size=0.2)),                        # thin arched brows, wide young eyes
-    'Wayne':  dict(age=44, face=dict(brow_thick=0.07, age_boost=1.0, brow_up=-0.012,
+    'Wayne':  dict(trait='sneering and mean', age=44, face=dict(brow_thick=0.07, age_boost=1.0, brow_up=-0.012,
                                      age=dict(depth={}, strength=dict(eye_bags=0.8, crows_feet=0.6))),
                    meas=dict(brow_slope=8.0, eye_size=0.165, eye_open=0.27)),      # low straight scowl, small eyes
-    'Dean':   dict(age=63, face=dict(brow_thick=0.075, lid=0.4, age_boost=2.3, brow_c=(176, 172, 166),
+    'Dean':   dict(trait='physically the weakest, knackered', age=63, face=dict(brow_thick=0.075, lid=0.4, age_boost=2.3, brow_c=(176, 172, 166),
                                      age=dict(depth={}, strength=dict(crows_feet=1.0, eye_bags=1.0))),
                    meas=dict(eye_tilt=-6.0, eye_open=0.22)),                       # grey bushy brows, drooping lids
-    'Lee':    dict(age=31, face=dict(brow_thick=0.05, brow_arch=0.035, brow_taper=0.75, age_boost=0.4),
+    'Lee':    dict(trait='jumpy, always checking for officers', age=31, face=dict(brow_thick=0.05, brow_arch=0.035, brow_taper=0.75, age_boost=0.4),
                    meas=dict(eye_tilt=7.0, brow_slope=-2.0)),                      # sharp peaked brows, almond eyes
-    'Darren': dict(age=26, face=dict(brow_thick=0.026, brow_taper=0.5, age_boost=0.0),
+    'Darren': dict(trait='dim, a beat behind everyone', age=26, face=dict(brow_thick=0.026, brow_taper=0.5, age_boost=0.0),
                    meas=dict(eye_open=0.38, eyes_apart=1.4)),                      # sparse ginger brows, round eyes
 }
 HOOD = (34, 34, 38)          # their hoods black too (the protest photos: black hoods up over the face coverings)
