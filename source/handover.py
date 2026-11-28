@@ -19,6 +19,7 @@ MAP
                      against the notes as they stand; a chat with no log falls back to `dump`
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
                      the chat reads in place of the notes file
+  acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
   branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main
                      line, last 7 days) must be merged or named in the notes
   reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search
@@ -407,6 +408,22 @@ def draft_faults(film, notes=None):
         return []
     return ['DRAFT: the notes say an animatic was sent, but animations/drafts/' + slug + '-animatic.mp4 is '
             'not on file (rule P16): save them (finish.py does it for the next one) and push']
+
+
+def acting_sent_faults(film, notes=None):
+    """Rule 74 (Sam, 28 Nov, The Patriot 5: "Please make sure acting notes are provided after the initial questions"):
+    a film whose notes hold an acting list must say it was sent to Sam ("Acting notes sent to Sam: DATE"), in plain
+    words, shot by shot, in the reply after his answers to the first questions (notes/learn/acting-sent/)."""
+    p = notes or os.path.join(ROOT, 'notes', f'{film}.md')
+    if not film or not os.path.exists(p):
+        return []
+    s = open(p, encoding='utf-8').read()
+    m = re.search(r'^## Shots and the acting list.*?(?=^## )', s, re.S | re.M)
+    rows = [l for l in (m.group(0).splitlines() if m else []) if l.startswith('| ') and not l.startswith('| line')]
+    if not rows or re.search(r'acting notes sent to sam', s, re.I):
+        return []
+    return ['ACTING: the notes hold an acting list but no "Acting notes sent to Sam: DATE" line (rule 74, Sam 28 Nov): '
+            'send it to Sam in plain words, shot by shot, after his answers to the first questions, then write the line']
 
 
 def changed_films():
@@ -1297,7 +1314,7 @@ def main(argv):
             film = ledger.film_of(rec)
         nf = opt('--notes')
         checks = [('quick', quick_faults), ('notes', lambda: _run(turns(rec), film, nf)),
-                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
+                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
                   ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)),

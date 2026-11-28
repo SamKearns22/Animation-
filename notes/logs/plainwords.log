@@ -42,3 +42,4 @@
 {"chat": "9fd749a0", "event": "block", "faults": [["word", "handover"], ["word", "blind judge"], ["word", "hook"]], "t": "2026-11-28 13:09"}
 {"chat": "9fd749a0", "event": "block", "faults": [["word", "guard"], ["word", "handover"]], "t": "2026-11-28 13:15"}
 {"chat": "9fd749a0", "event": "block", "faults": [["word", "helpers"]], "t": "2026-11-28 15:18"}
+{"chat": "afe5a152", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've saved the acting notes to the project, on this chat's own branch and on the main line.\n\nWaiting on you for the one question above: should one or two of the other men nod along on \"Allahu Akbar\" in shot 10? My pick is Y.\n\nDone: the acting notes, saved.\nNext: I'm making the Patriot's hand moves in the shot from behind Danny bigger and easier to see. After that comes the outside wall with the tower.", "t": "2026-11-28 21:07"}

@@ -73,8 +73,10 @@ about 33 s.
 | 7 "Uuuh, what are you doing?" | left officer | 9: reverse, the two officers stare | flat, unimpressed | still; a slight lean | "doing" |
 | (with 7) | right officer | 9: same shot | flat | does not move; one slow blink after "doing" | "doing" |
 | 8 "Oh, uh. Allahu Akbar." | Patriot | 10: reverse, the boat | Sam (27 Nov): "stumbling yet sincere. Like he's trying to play a role he's not used to, all of a sudden": he startles, then earnestly puts on a part | startles (arms jump), then commits: a stiff, over-earnest gesture he thinks fits the role | "Oh" (start), "Akbar" (wave) |
-| (with 8) | the other seven in the boat | 10: the boat | freeze, eyes darting to the officers | stop shuffling mid-step on "Oh"; ask Sam: do they nod along on "Akbar" (my pick: Y, one or two) | "Oh" |
-| (silent) | two officers | 11: reverse, they turn and stare at each other | baffled shock | heads turn to each other, hold | - |
+| (with 8) | the other seven in the boat | 10: the boat | freeze, eyes darting to the officers | stop shuffling mid-step on "Oh"; one or two nod along on "Akbar", trying to play the part too (Sam: Y, 28 Nov) | "Oh" |
+| (silent) | two officers | 11: reverse, they stare at each other | baffled shock | Sam, 28 Nov: "Use the pupil-looking method": heads still, only their pupils slide to each other (as shot 7), hold | - |
+
+Acting notes sent to Sam: 28 Nov (chat 11); his answers: shot 10 nod along Y; shot 11 pupils only. Rule 74 now has its check (handover end, notes/learn/acting-sent/).
 
 ## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
 benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py FILM OUT.jpg`)
