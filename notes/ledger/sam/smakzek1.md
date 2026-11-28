@@ -7,3 +7,6 @@ DT's eyes straight-on seem like dark pits. That scene may need illumination of s
 ### 2026-11-28T21:39:09
 Danny's eyes problem traces back to his character sheet, I just wasn't sure about it until now. Definitely not right.
 
+### 2026-11-28T21:39:25
+So it's not to do with the scene but the model
+
