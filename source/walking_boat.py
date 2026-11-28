@@ -3,13 +3,22 @@
 side-on, left to right (The Patriot 5, shot 8; learned in notes/learn/walking-boat/lesson.md).
 
 MAP
-  Boat(men, s, ground_y, x0) .. the boat and its crew: two rows of four, staggered (the near row in front of the far)
+  Boat(men, s, ground_y, x0, styles=, acts=) .. the boat and its crew: two rows of four, staggered (the near row in
+                        front of the far). Not in unison (Sam, 28 Nov: "if they're all moving in the exact same way in
+                        the exact same time, then it will look robotic"): styles[i] each man's own walk (his steps a
+                        second and so his step length, as the boat moves at one speed; foot lift, time on the ground,
+                        hunch, head tip, push); acts[i](t) his own moves (head_yaw, nod, head_roll, tip, hunch, face,
+                        arms). With neither: the old practice boat, everyone the same walk at his own moment.
+  Boat.freeze(t0) ..... the whole crew stops mid-step at t0 (shot 10, "Oh"), easing out over FREEZE_EASE s; the feet
+                        stay planted (the walk's own clock slows, the boat with it)
   Boat.pose(t) ........ every man's walk (moves.gait, each at his own moment: out of step), the boat's height and
                         nose-up/down tip (the best-fit line through the men's pushes, lowered until no leg is stretched),
                         each man's frame (turned with the boat) and his feet on the ground (planted feet stay put)
   Boat.draw(img, t) ... far tube, far row, near row (body + legs), the floor's sag, the torn hole lips, near tube,
                         the near row's hands on the tube. Each man's layers (shoulder_tower's key-colour split) are drawn
                         once per drawing in the step cycle and slid on: the whole boat repeats every cycle
+  unison_faults(bt) ... the check: no two men's movements alike, even a step apart (shared: unison.py)
+  shadow(img, cam, bt, cx, ground_y) . the boat's soft shadow on the ground (for any set)
   faults(bt, t) ....... the joins measured: planted feet still and on the ground, no leg stretched, both thighs inside
                         their hole for the whole stride, every far-row head showing between the near row
   practice: clip(out) / still(out): the practice clip (Kind: practice) on a plain night ground; the joins at full size
@@ -30,6 +39,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import moves as MV            # noqa: E402
+import unison as UN           # noqa: E402  (the shared not-in-unison check)
 import shoulder_tower as ST   # noqa: E402  (the layer split, frames, practice men)
 from ink import INK, curve    # noqa: E402
 
@@ -59,6 +69,8 @@ SHIFT = 0.0                   # m: the crew sits this far back of the boat's mid
 PHASES = (0.00, 0.41, 0.77, 0.18, 0.58, 0.93, 0.29, 0.66)   # each man's moment in his step: out of step
 HEAD_TIP = 14.0               # sheepish: heads bowed (bent_neck), shoulders hunched
 HUNCH = 7.0
+FREEZE_EASE = 0.3             # s: a walk stopping dead still takes a moment (the boat's weight)
+STYLE_KEYS = ('sps', 'phase', 'lift', 'duty', 'hunch', 'tip', 'amp')
 
 
 def _rot(p, a):
@@ -73,12 +85,34 @@ def _dress(sp):
 
 
 class Boat:
-    def __init__(self, men, s, ground_y, x0, speed=None):
+    def __init__(self, men, s, ground_y, x0, speed=None, styles=None, acts=None):
         """men: 8 person descriptions (near row first 4, far row last 4). s: scale for a 1.78 m man (as views.person).
-        ground_y: the near row's ground line (world px). x0: the boat's middle at t=0 (world px)."""
+        ground_y: the near row's ground line (world px). x0: the boat's middle at t=0 (world px). styles: per man a
+        dict of STYLE_KEYS (his own walk); acts: per man a function t -> his own moves (see MAP)."""
         self.men, self.s, self.G, self.x0 = men, s, ground_y, x0
         self.ppm = s * UPM                                     # px per metre at a 1.78 m man's scale
         self.v = (speed or SPS * STEP) * self.ppm              # px a second
+        n = len(men)
+        base = lambda i: dict(sps=SPS, phase=PHASES[i % len(PHASES)], lift=None, duty=None, hunch=HUNCH,
+                              tip=HEAD_TIP, amp=AMP)
+        self.own = styles is not None
+        self.st = [dict(base(i), **(styles[i] if styles else {})) for i in range(n)]
+        # one ground speed for the whole boat: a man with quicker steps takes shorter ones (planted feet stay put)
+        self.step = [self.v / self.ppm / st['sps'] for st in self.st]
+        # each man's hole wide enough for his own stride (the learned 0.23 m half width at the learned 0.25 m step)
+        self.hole = [HOLE + 1.3 * max(0.0, stp - STEP) for stp in self.step]
+        self.kind = []
+        for st in self.st:
+            if st['lift'] is None and st['duty'] is None:
+                self.kind.append(GAIT)
+                continue
+            g = dict(MV.GAITS[GAIT])
+            g.update({k: st[k] for k in ('lift', 'duty') if st[k] is not None})
+            name = f'boat:{g["lift"]}:{g["duty"]}'
+            MV.GAITS.setdefault(name, g)
+            self.kind.append(name)
+        self.acts = list(acts) if acts else [None] * n
+        self.t_freeze = None
         self.tw = ST.Tower(men, (0, 0), s)                     # its renderer: the key-colour layer split
         self.k = self.tw.k
         kmin = min(self.k)
@@ -99,22 +133,42 @@ class Boat:
         self.cache = {}
 
     # ------------------------------------------------------------------------------------------ the motion
+    def freeze(self, t0):
+        """Every man stops mid-step at t0 (shot 10's "Oh"): the walk's clock slows to a stop over FREEZE_EASE s."""
+        self.t_freeze = t0
+        return self
+
+    def clock(self, t):
+        """The walk's own time (s): the film's time until the freeze, then easing to a stop (no jolt)."""
+        t0 = self.t_freeze
+        if t0 is None or t <= t0:
+            return t
+        u = min(1.0, (t - t0) / FREEZE_EASE)
+        return t0 + FREEZE_EASE * (u - u * u / 2.0)
+
     def X(self, t):
-        return self.x0 + self.v * t
+        return self.x0 + self.v * self.clock(t)
+
+    def act(self, i, t):
+        a = self.acts[i]
+        return a(t) if a else {}
 
     def gaits(self, t):
-        return [MV.gait(sp, t + PHASES[i] * 2.0 / SPS, GAIT, stride=STEP * UPM, steps_per_s=SPS)
+        c = self.clock(t)
+        return [MV.gait(sp, c + self.st[i]['phase'] * 2.0 / self.st[i]['sps'], self.kind[i],
+                        stride=self.step[i] * UPM, steps_per_s=self.st[i]['sps'])
                 for i, sp in enumerate(self.men)]
 
     def pose(self, t):
         """(cx, cy, a, js, frames, feet): the boat's middle and tip, and every man's pose in his own frame."""
         gs = self.gaits(t)
         cx = self.X(t)
+        self._acts = [self.act(i, t) for i in range(len(self.men))]
         xs, want, nat = [], [], []
         for i, g in enumerate(gs):
             k = self.k[i]
             nat_hip = self.G - (928 - V.HIP_Y - g['bob']) * k               # highest his legs allow (screen y)
-            hip = self.G - (928 - V.HIP_Y - BEND - AMP * g['bob']) * k      # where he pushes it
+            hip = self.G - (928 - V.HIP_Y - BEND - self.st[i]['amp'] * g['bob']) * k   # where he pushes it
             xs.append(cx + self.u[i])
             want.append(hip - self.vh[i])
             nat.append(nat_hip - self.vh[i])
@@ -138,9 +192,21 @@ class Boat:
                 ft[sd] = w
                 z, y = fr.L(w)
                 j['foot' + sd] = (fx, y, z)
-            self.arms(i, j)
-            j['lean'] = HUNCH
-            j['head_lean'], j['bent_neck'] = HEAD_TIP, True
+            ac = self._acts[i]
+            hunch = self.st[i]['hunch'] + ac.get('hunch', 0.0)
+            self.arms(i, j, hunch)
+            for sd, aim in (ac.get('arms') or {}).items():                  # a film's own arm move (a startle)
+                pt, mode, hand = aim
+                V.arm_to(j, sd, ST.unlean(pt, hunch), mode, hand)
+            j['lean'] = hunch
+            j['head_lean'], j['bent_neck'] = self.st[i]['tip'] + ac.get('tip', 0.0), True
+            for kk in ('nod', 'head_roll'):
+                if ac.get(kk):
+                    j[kk] = ac[kk]
+            if ac.get('head_yaw') is not None:
+                j['_head_yaw'] = ac['head_yaw']
+            if ac.get('face'):
+                j['_face'] = dict(ac['face'])
             js.append(j)
             frames.append(fr)
             feet.append(ft)
@@ -151,7 +217,7 @@ class Boat:
         d = _rot((u, v), a)
         return (cx + d[0], cy + d[1])
 
-    def arms(self, i, j):
+    def arms(self, i, j, hunch=HUNCH):
         """The near row grip the near tube's top with the near hand (drawn over the tube); the far hand and the far
         row's hands rest down inside the boat, hidden by the tube."""
         k = self.k[i]
@@ -162,14 +228,24 @@ class Boat:
         if self.row[i] == 0:
             top = self.vc - self.Rt + self.dE_near_tube                     # the tube's top (px from the floor top)
             y = V.HIP_Y + (top - self.vh[i]) / k - 4.0 - V.ELEV * 200.0     # in his units (the hand is 200 nearer)
-            V.arm_to(j, 'L', ST.unlean((-200.0, y, 95.0), HUNCH), 'down', 'grip')
-            V.arm_to(j, 'R', ST.unlean((120.0, y + 30, 70.0), HUNCH), 'down', 'grip')
+            V.arm_to(j, 'L', ST.unlean((-200.0, y, 95.0), hunch), 'down', 'grip')
+            V.arm_to(j, 'R', ST.unlean((120.0, y + 30, 70.0), hunch), 'down', 'grip')
 
     # ------------------------------------------------------------------------------------------ the drawing
+    def _key(self, i, t):
+        """Which of man i's drawings can be reused at t (None: draw afresh). Only the old boat (one walk for all, no
+        freeze) repeats whole every cycle; a man's own walk turns the boat differently each step, so his feet (in
+        his own frame) differ every frame."""
+        if self.own or self.t_freeze is not None:
+            return None
+        ac = self._acts[i]
+        return (i, round((t * SPS / 2.0) % 1.0 * FPS * 2 / SPS) % int(FPS * 2 / SPS),
+                tuple((kk, repr(ac[kk])) for kk in sorted(ac)))
+
     def layers(self, i, t, j, fr):
-        """Man i's three layers, turned with the boat, and where his hip joint is on them. Reused every cycle."""
-        key = (i, round((t * SPS / 2.0) % 1.0 * FPS * 2 / SPS) % int(FPS * 2 / SPS))
-        L = self.cache.get(key)
+        """Man i's three layers, turned with the boat, and where his hip joint is on them."""
+        key = self._key(i, t)
+        L = self.cache.get(key) if key else None
         if L is None:
             raw = self.tw.man_layers(i, self.men[i], j, t)
             nx, ny = raw['o']
@@ -178,7 +254,8 @@ class Boat:
             deg = -math.degrees(fr.a)
             L = {nm: raw[nm].rotate(deg, resample=Image.BICUBIC, center=pv) for nm in ('core', 'leg', 'arm')}
             L['pv'] = pv
-            self.cache[key] = L
+            if key:
+                self.cache[key] = L
         return L
 
     def tube(self, cx, cy, a, dE, fill, img, cam, detail=True):
@@ -230,7 +307,7 @@ class Boat:
         """Man i's hole, cut in the floor: the dark opening round his thighs, a cut flap folded down at each end of the
         hole and short torn teeth along its front edge (drawn over his legs, so they read as coming out of it)."""
         m, u0 = self.ppm, self.u[i]
-        hw = HOLE * m
+        hw = self.hole[i] * m
         rnd = np.random.default_rng(31 + i)
         p = B.Pen(img, cam)
         sb = self.sag_bottom
@@ -292,7 +369,7 @@ def faults(bt, t, dt=1.0 / 48):
     out = []
     f0, f1 = bt.floor_ends()
     for i in range(len(bt.men)):                   # every hole inside the floor (else the legs come out under the tube)
-        if bt.u[i] - HOLE * bt.ppm < f0 or bt.u[i] + HOLE * bt.ppm > f1:
+        if bt.u[i] - bt.hole[i] * bt.ppm < f0 or bt.u[i] + bt.hole[i] * bt.ppm > f1:
             out.append(f'man {i + 1}: his hole runs past the end of the floor (his legs come out under the tube)')
     cx, cy, a, js, frames, feet = bt.pose(t)
     _, _, _, js2, _, feet2 = bt.pose(t + dt)
@@ -318,10 +395,52 @@ def faults(bt, t, dt=1.0 / 48):
             if kb[1] > vb > hb[1]:
                 ux = hb[0] + (kb[0] - hb[0]) * (vb - hb[1]) / (kb[1] - hb[1])
                 half = 48 * k                                       # the thigh's half width there
-                if abs(ux - bt.u[i]) + half > HOLE * bt.ppm:
-                    out.append(f'{t:.2f}s man {i + 1}: {sd} thigh {abs(ux - bt.u[i]) + half - HOLE * bt.ppm:.0f} px '
+                if abs(ux - bt.u[i]) + half > bt.hole[i] * bt.ppm:
+                    out.append(f'{t:.2f}s man {i + 1}: {sd} thigh {abs(ux - bt.u[i]) + half - bt.hole[i] * bt.ppm:.0f} px '
                                f'outside its hole (through the floor)')
     return out
+
+
+def unison_faults(bt, secs=4.0, fps=FPS, lim=UN.LIM, lag=1.0):
+    """Sam, 28 Nov (brief row 23): no two men in the boat moving "in the exact same way in the exact same time". Each
+    man's movement over the clip (his feet's lift and reach, his bob, his head's turn, nod, roll and tip, his hunch,
+    his eyes), compared with every other man's at every offset up to `lag` s: the same walk a step later is still the
+    same walk (the old boat: one walk for all, each at his own moment, looked like a machine). The freeze is left out:
+    standing still alike is not marching alike."""
+    end = secs if bt.t_freeze is None else min(secs, bt.t_freeze)
+    rows = []
+    for f in range(int(end * fps)):
+        t = f / fps
+        gs = bt.gaits(t)
+        row = []
+        for i, g in enumerate(gs):
+            ac = bt.act(i, t)
+            face = ac.get('face') or {}
+            row.append([(V.ANKLE_Y - g['footL'][1]) / 10.0, (V.ANKLE_Y - g['footR'][1]) / 10.0,
+                        g['footL'][2] / 25.0, g['footR'][2] / 25.0, g['bob'] * bt.st[i]['amp'] / 4.0,
+                        ((ac.get('head_yaw') or 90.0) - 90.0) / 10.0, ac.get('nod', 0.0) * 10.0,
+                        ac.get('head_roll', 0.0), (bt.st[i]['tip'] + ac.get('tip', 0.0)) / 4.0,
+                        (bt.st[i]['hunch'] + ac.get('hunch', 0.0)) / 4.0,
+                        sum(abs(float(v)) for v in face.values() if isinstance(v, (int, float))) * 10.0])
+        rows.append(row)
+    return UN.faults(np.array(rows).transpose(1, 0, 2), lim=lim, max_lag=int(round(lag * fps)))
+
+
+_SHADOW = {}
+
+
+def shadow(img, cam, bt, cx, ground_y=None):
+    """The boat's soft shadow on the ground under it (one sprite per scale, slid along)."""
+    key = (B.SS, round(bt.ppm, 2))
+    sh = _SHADOW.get(key)
+    if sh is None:
+        w, h = int(2.9 * bt.ppm * B.SS), int(0.45 * bt.ppm * B.SS)
+        sh = Image.new('RGBA', (w + 80 * B.SS, h + 80 * B.SS), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).ellipse((40 * B.SS, 40 * B.SS, w + 40 * B.SS, h + 40 * B.SS), (10, 10, 16, 110))
+        sh = sh.filter(ImageFilter.GaussianBlur(18 * B.SS))
+        _SHADOW[key] = sh
+    c = cam.P(cx - SHIFT * bt.ppm, (bt.G if ground_y is None else ground_y) - 0.1 * bt.ppm)
+    img.alpha_composite(*ST._clip(img, sh, (int(c[0] - sh.width / 2), int(c[1] - sh.height / 2))))
 
 
 # ------------------------------------------------------------------------------------------------ the practice scene
@@ -353,24 +472,13 @@ def practice_boat(x0=200.0):
     return Boat(practice_men(), S, GROUND_Y, x0)
 
 
-_SHADOW = {}
-
-
 def scene(img, cam, cx, bt):
     p = B.Pen(img, cam)
     p.poly([(0, 0), (1080, 0), (1080, GROUND_Y - 60), (0, GROUND_Y - 60)], NIGHT, None)
     p.poly([(0, GROUND_Y - 60), (1080, GROUND_Y - 60), (1080, 1920), (0, 1920)], GROUND, None)
     p.poly([(0, GROUND_Y + 160), (1080, GROUND_Y + 160), (1080, 1920), (0, 1920)], GROUND_D, None)
     p.line([(0, GROUND_Y - 60), (1080, GROUND_Y - 60)], (36, 38, 46), 3)
-    sh = _SHADOW.get(B.SS)
-    if sh is None:                         # the boat's soft shadow on the ground (one sprite, slid along)
-        w, h = int(2.9 * bt.ppm * B.SS), int(0.45 * bt.ppm * B.SS)
-        sh = Image.new('RGBA', (w + 80 * B.SS, h + 80 * B.SS), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).ellipse((40 * B.SS, 40 * B.SS, w + 40 * B.SS, h + 40 * B.SS), (10, 10, 16, 110))
-        sh = sh.filter(ImageFilter.GaussianBlur(18 * B.SS))
-        _SHADOW[B.SS] = sh
-    c = cam.P(cx - SHIFT * bt.ppm, GROUND_Y - 0.1 * bt.ppm)
-    img.alpha_composite(*ST._clip(img, sh, (int(c[0] - sh.width / 2), int(c[1] - sh.height / 2))))
+    shadow(img, cam, bt, cx, GROUND_Y)
 
 
 def frame_at(bt, t):

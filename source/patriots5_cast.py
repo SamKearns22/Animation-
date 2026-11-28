@@ -406,8 +406,10 @@ def boat_men():
     """Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
     row first (left to right), the far row after. The far row stands half a place ahead, so its last place is the
     very front of the boat (the boat walks left to right): the Patriot's, with Wayne (the shortest) in front of him in
-    the near row so his head and badges show. The tall men stand in the far row, their heads over the near row."""
-    order = ['Darren', 'Gaz', 'Lee', 'Wayne', 'Kev', 'Nick', 'Dean', 'Patriot']
+    the near row so his head and badges show. The tall men stand in the far row, their heads over the near row.
+    Chat 13b: Kev (over-eager) stands beside the Patriot and Dean (knackered) at the back, so Kev's eager nod on
+    "Akbar" is in shot 10's closer frame."""
+    order = BOAT_ORDER
 
     def kit(name, near):
         # beads only in a hand we see: the near row's near (right) hand on the tube; a far hand is inside the boat,
@@ -427,6 +429,123 @@ def boat_men():
     return [men[n] for n in order]
 
 
+BOAT_ORDER = ['Darren', 'Gaz', 'Lee', 'Wayne', 'Dean', 'Nick', 'Kev', 'Patriot']
+# Each man's own walk in the boat (Sam's Y, 28 Nov: each his own touches from his trait; brief row 23). The boat moves
+# at one speed (BOAT_SPEED), so a man with quicker steps takes shorter ones: sps his steps a second (every man his
+# own: two at one speed read as the same walk a step apart, 85% alike), lift his foot's lift, duty the share of the step his
+# foot is down (a shuffle is long), hunch and tip his shoulders and head (degrees), amp how hard he pushes the boat
+# up each step, phase his moment in it.
+BOAT_SPEED = 0.42             # m/s: sheepish
+BOAT_WALK = {
+    'Darren':  dict(sps=1.65, phase=0.55, lift=38, duty=0.62, hunch=6.0, tip=10.0, amp=2.4),  # dim: plods, gawps
+    'Gaz':     dict(sps=1.5, phase=0.10, lift=54, duty=0.58, hunch=2.0, tip=3.0, amp=3.4),   # brash: big strides
+    'Lee':     dict(sps=2.4, phase=0.80, lift=30, duty=0.56, hunch=9.0, tip=12.0, amp=2.0),  # jumpy: quick steps
+    'Wayne':   dict(sps=1.95, phase=0.30, lift=40, duty=0.60, hunch=5.0, tip=6.0, amp=2.6),   # mean: chin up
+    'Dean':    dict(sps=2.25, phase=0.65, lift=16, duty=0.68, hunch=13.0, tip=20.0, amp=1.8), # knackered: quick shuffle
+    'Nick':    dict(sps=1.4, phase=0.95, lift=28, duty=0.66, hunch=11.0, tip=18.0, amp=2.2), # long-suffering
+    'Kev':     dict(sps=2.1, phase=0.05, lift=50, duty=0.55, hunch=4.0, tip=5.0, amp=3.0),   # keen: bouncy
+    'Patriot': dict(sps=1.8, phase=0.40, lift=42, duty=0.60, hunch=5.0, tip=4.0, amp=2.6),   # leads, eyes front
+}
+
+
+def _bump(t, at, rise=0.12, hold=0.3, fall=0.18):
+    """0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep)."""
+    def ss(u):
+        u = min(1.0, max(0.0, u))
+        return u * u * (3 - 2 * u)
+    return ss((t - at) / rise) * (1 - ss((t - at - rise - hold) / fall))
+
+
+def _q(v, step):
+    return round(v / step) * step
+
+
+def boat_acts(oh=None, akbar=None):
+    """Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
+    shot 10's beats (the acting list): on "Oh" (oh) the walk freezes (Boat.freeze) and each turns his eyes, or head,
+    to the officers, Darren a beat late; on "Akbar" (akbar) Kev nods along eagerly, Lee a few quick nervous nods
+    (Sam's Y, 28 Nov: "one or two nod along on Akbar, trying to play the part too"). The officers are on the lens's
+    side (shots 8 and 10 look from beside them): a head turned to them is head_yaw towards the front view."""
+    def after(t, at, d=0.0):
+        return at is not None and t >= at + d
+
+    def darren(t):                     # a beat behind: looks round at the officers only after the others have
+        a = {}
+        if after(t, oh, 0.55):
+            a['head_yaw'] = 45.0
+            a['face'] = {'look': 0.0}
+        elif _bump(t, 2.2, hold=0.6) > 0.5:          # gawps round at nothing in particular, late, slowly
+            a['head_yaw'] = 45.0
+        if after(t, akbar, 0.5):                     # nods once, late, copying the others
+            a['nod'] = _q(0.5 * _bump(t, akbar + 0.5, rise=0.2, hold=0.1, fall=0.25), 0.1)
+        return a
+
+    def gaz(t):                        # brash: swaggers, head rolling side to side with his big steps
+        a = {'head_roll': _q(4.0 * math.sin(2 * math.pi * t * BOAT_WALK['Gaz']['sps'] / 2.0), 2.0)}
+        if after(t, oh):
+            a = {'face': {'look': 0.8}, 'tip': -2.0}  # caught: chin up, eyes on them, bluffing
+        return a
+
+    def lee(t):                        # jumpy: keeps snapping his head round to check for officers
+        a = {}
+        if any(_bump(t, g, rise=0.06, hold=0.25, fall=0.1) > 0.5 for g in (0.5, 1.9, 3.3, 4.7)):
+            a['head_yaw'] = 45.0
+        if after(t, oh, 0.05):
+            a = {'head_yaw': 45.0, 'face': {'look': 0.0}}
+        if after(t, akbar):                          # quick small nervous nods
+            u = t - akbar
+            if u < 0.9:
+                a['nod'] = _q(0.25 * max(0.0, math.sin(2 * math.pi * u / 0.3)), 0.05)
+        return a
+
+    def wayne(t):                      # mean: sneers about, chin up, narrowed eyes
+        a = {'face': {'lid4': 0.45}}
+        if _bump(t, 1.2, hold=0.9) > 0.5 or after(t, oh, 0.15):
+            a['head_yaw'] = 45.0
+        return a
+
+    def dean(t):                       # knackered: head sinks lower as he goes, a heavy breath now and then
+        a = {'tip': _q(min(6.0, 1.5 * t), 1.5), 'hunch': _q(3.0 * _bump(t, 1.4, rise=0.4, hold=0.1, fall=0.6)
+                                                         + 3.0 * _bump(t, 3.6, rise=0.4, hold=0.1, fall=0.6), 1.0)}
+        if after(t, oh, 0.2):
+            a['face'] = {'look': 0.8}                # too tired to turn his head: only his eyes go
+        return a
+
+    def nick(t):                       # long-suffering: one big sigh, shoulders up and down
+        a = {'hunch': _q(-5.0 * _bump(t, 2.6, rise=0.35, hold=0.15, fall=0.7), 1.0)}
+        if after(t, oh, 0.1):
+            a = {'face': {'look': 0.8}}
+        return a
+
+    def kev(t):                        # over-eager: bobs his head with his own steps, nods hard on "Akbar"
+        a = {'nod': _q(0.12 * max(0.0, math.sin(2 * math.pi * t * BOAT_WALK['Kev']['sps'] / 2.0)), 0.04)}
+        if after(t, oh):
+            a = {'head_yaw': 45.0, 'face': {'look': 0.0}}
+        if after(t, akbar):
+            u = t - akbar
+            a['nod'] = _q(0.6 * max(0.0, math.sin(2 * math.pi * u / 0.5)) if u < 1.5 else 0.0, 0.1)
+        return a
+
+    def patriot(t):                    # leads, eyes front, a little "come on" jerk of the head now and then; on "Oh"
+        a = {'nod': _q(0.3 * (_bump(t, 1.0, 0.1, 0.1, 0.2) + _bump(t, 3.1, 0.1, 0.1, 0.2)), 0.05)}   # his head jolts up
+        if after(t, oh):
+            a = {'head_yaw': 45.0}
+            a['nod'] = _q(-0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
+        return a
+    fns = dict(Darren=darren, Gaz=gaz, Lee=lee, Wayne=wayne, Dean=dean, Nick=nick, Kev=kev, Patriot=patriot)
+    return [fns[n] for n in BOAT_ORDER]
+
+
+def film_boat(s, ground_y, x0, oh=None, akbar=None, men=None):
+    """Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given."""
+    import walking_boat as WB
+    bt = WB.Boat(men or boat_men(), s, ground_y, x0, speed=BOAT_SPEED,
+                 styles=[BOAT_WALK[n] for n in BOAT_ORDER], acts=boat_acts(oh, akbar))
+    if oh is not None:
+        bt.freeze(oh)
+    return bt
+
+
 def tower_men():
     """Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
     head is up my arse"), the Patriot on top at the window."""
@@ -443,7 +562,7 @@ def boat_panel():
     import walking_boat as WB
     install()
     B = WB.B
-    bt = WB.Boat(boat_men(), WB.S, WB.GROUND_Y, 540.0)
+    bt = film_boat(WB.S, WB.GROUND_Y, 540.0)
     ss, B.SS = B.SS, 2
     img = B.canvas(WB.NIGHT)
     cam = B.Cam(1.0, 540, 960)
