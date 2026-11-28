@@ -21,3 +21,6 @@ I think it's important that we avoid uniformity during the tower and boat scenes
 ### 2026-11-28T21:22:59
 Yes, except for the new rule, because it's too specific. I think the rule could instead be changed into when you're building a crowd of people for a reason, you will suggest a way that you can diversify the crowd a little bit with their behaviour and actions. And I can approve or disapprove, and it doesn't matter either way. It's just that the option has been given.
 
+### 2026-11-28T21:26:02
+Verify this works, and then implement.
+
