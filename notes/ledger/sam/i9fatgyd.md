@@ -4,3 +4,8 @@
 They're standing too close together
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-28T22:15:30
+Just the officers 
+
+Work on the blankness behind the boat
+
