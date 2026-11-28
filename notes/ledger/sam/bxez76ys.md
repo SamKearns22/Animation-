@@ -26,3 +26,6 @@ Did we not have similar checks already
 ### 2026-11-28T22:18:02
 Y
 
+### 2026-11-28T22:30:06
+Good. Ready for animatic?
+
