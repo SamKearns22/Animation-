@@ -15,3 +15,6 @@ Thank you, these are great. Please make sure acting notes are provided after the
 Please could you vary the eyes and eyebrows on the characters so that they could be different people and ages? Thank you
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-28T21:18:41
+I think it's important that we avoid uniformity during the tower and boat scenes. They don't have to be wildly different, but if they're all moving in the exact same way in the exact same time, then it will look robotic. You can even ascribe some of the lads, because I think they will come up in later films, a one-word or few-word personality characteristic and include that. So, for example, one of them is more brash and boisterous, another one is physically weaker, one of them is sneering and mean. You don't have to implement these, but if you see an opportunity to do so in a comedic way that doesn't break the scene's tone, then feel free to suggest them before you build those movements.
+
