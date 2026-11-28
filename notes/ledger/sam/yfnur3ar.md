@@ -24,3 +24,6 @@ Yes, except for the new rule, because it's too specific. I think the rule could 
 ### 2026-11-28T21:26:02
 Verify this works, and then implement.
 
+### 2026-11-28T21:26:33
+In the meantime, please continue the important work on the film on this chat or another chat.
+
