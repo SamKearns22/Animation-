@@ -138,4 +138,4 @@ Decisions made: moved to notes/archive/patriots5-notes.md (28 Nov). Kept: Sam 27
 
 Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 27.58% of a week (2026-11-28)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 27.94% of a week (2026-11-28)
