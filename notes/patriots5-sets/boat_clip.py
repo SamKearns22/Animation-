@@ -42,8 +42,9 @@ def frame(view, bt, bg, gy, t):
     img = bg.copy()
     WB.shadow(img, cam, bt, bt.X(t), gy)
     bt.draw(img, cam, t)
-    night = [p for p in PL.pieces(D, view) if p.it['kind'] == 'night'][0]
-    night.draw(img, cam, t)
+    over = [p for p in PL.pieces(D, view) if PL.layer_of(D['views'][view], p.it) == 'over']
+    for p in [p for p in over if p.it['kind'] == 'night'] + [p for p in over if p.it['kind'] != 'night']:
+        p.draw(img, cam, t)                # the night, then what shines through it (lit windows, lamps; chat 13c)
     B.SS = 1
     return img.resize((1080, 1920), Image.LANCZOS).convert('RGB')
 
