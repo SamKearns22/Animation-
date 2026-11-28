@@ -111,7 +111,31 @@ night: colour 140 156 205, layer over (moonlit night)
 # The lens at plan x 0, depth 6.8 (just behind where the officers stand, between them, at their eye level), turned
 # round (facing 180: plan x runs the other way on screen, plan depth 6.8 - d). The boat's path is 5.3 m off; beyond,
 # the forecourt's end, the pavement, the road, the far side's low wall and railings, trees, lamp posts, the moon.
-camera: up 1.5, horizon 820, lens 1500
+camera: up 1.5, horizon 1075, lens 1500
+people: boat 5.3
+sky: x -84 to 84, z -2.6 to 197.4, depth 110, colour night sky (the night sky)
+oval: at 14 46, depth 110, rx 3.2, ry 3.2, colour moon, line 0 (the moon)
+cloud: at -30 40, depth 110, rx 22, ry 3.5, colour night sky * 1.25, seed 60 (a cloud)
+cloud: at 34 58, depth 110, rx 26, ry 4, colour night sky * 1.18, seed 61 (a cloud)
+tree: at -11 0, depth 22, detail 1.12, seed 42, canopy seed 920 (a tree)
+tree: at 6 0, depth 24, detail 1.0, seed 44, canopy seed 930 (a tree)
+tree: at 15 0, depth 21, detail 1.2, seed 45, canopy seed 940 (a tree)
+block: x -30 to 30, z 0 to 0.9, depth 18.5, colour soot, line 2 (the far side's low wall)
+row: x -30 to -29.9, z 0.9 to 2.0, depth 18.45, n 200, pitch 0.3, colour rail, line 1, on the far side's low wall (its railings)
+block: x -30 to 30, z 1.95 to 2.0, depth 18.44, colour rail, line 1, on the far side's low wall (the railings' top bar)
+lamp post: at -7.5 0, depth 17.5 (a lamp post)
+lamp post: at 9.5 0, depth 17.5 (a lamp post)
+ground: depth 18.5 to 9.5, look tarmac (the road)
+ground: depth 9.5 to 7.9, look paving (the pavement)
+ground: depth 7.9 to 0, look tarmac (the forecourt)
+night: colour 140 156 205, layer over (moonlit night)
+
+## view: gate_patriot (shot 10: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b)
+# The same lens place as gate_road (plan x 0, depth 6.8, facing 180), a longer lens (2400) and the frame's middle
+# moved left (centre 340: the lens's axis 200 px left of the picture's middle), so the boat, stopped with its middle
+# on gate_road's centre line (plan x 0), shows its front two thirds: the Patriot at the bow (far row) with Kev beside
+# him and Wayne in front, Lee and Gaz behind; their heads about 1.6 times shot 8's. The same pieces as gate_road.
+camera: up 1.5, horizon 900, lens 2400, centre 340
 people: boat 5.3
 sky: x -84 to 84, z -2.6 to 197.4, depth 110, colour night sky (the night sky)
 oval: at 14 46, depth 110, rx 3.2, ry 3.2, colour moon, line 0 (the moon)

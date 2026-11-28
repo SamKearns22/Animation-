@@ -643,4 +643,4 @@ class LevelCam:
     def of(cls, desc, view):
         """The camera a places file gives a view (its `camera:` line)."""
         v = desc['views'][view]['camera']
-        return cls(v['up'], v['horizon'], v['lens'])
+        return cls(v['up'], v['horizon'], v['lens'], v.get('centre', 540.0))   # chat 13b: a moved centre kept
