@@ -438,3 +438,4 @@ import places_outside   # noqa: E402,F401  (registers the outdoor pieces into KI
 import places_rooms     # noqa: E402,F401  (registers the indoor pieces into KINDS)
 import places_tables    # noqa: E402,F401  (registers the meeting-table pieces into KINDS: Milburn, 17 Nov)
 import places_site    # noqa: E402,F401  (registers the building-site and grand-room pieces: Open Wounds, 23 Nov)
+import places_yard      # noqa: E402,F401  (registers the prison-yard pieces: night sky, razor wire, flood light; Patriot 5, 28 Nov)

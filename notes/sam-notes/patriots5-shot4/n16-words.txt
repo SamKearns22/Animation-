@@ -1,0 +1,2 @@
+Sam, 28 Nov (shot 4, after the tower clip): "The tower is very good. ... ultimately it's the blankness of the yard, distant wall and sky that I'd note"
+Before: n16-blank-before.jpg (largest blank patch 13%). After: n16-after.jpg (6%). Check: source/blankcheck.py; kittest blank_backgrounds.

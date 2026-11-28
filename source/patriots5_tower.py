@@ -242,6 +242,7 @@ def placed():
     pcs = PL.pieces(D, VIEW)
     win = [p for p in pcs if p.it['kind'] == 'grated window' and abs(p.x0 + 0.3) < 1e-6 and abs(p.z0 - 2.05) < 1e-6][0]
     night = [p for p in pcs if p.it['kind'] == 'night'][0]
+    lights = [p for p in pcs if p.it['raw'].get('layer') == 'over' and p.it['kind'] != 'night']   # after the night
     feet = win.cam_xd(0.0, 4.65 + GEOM['wall'])
     face = win.cam_xd(0.0, 4.65)
     gx_, gy = L.p(feet[0], feet[1], YARD)
@@ -254,7 +255,7 @@ def placed():
     PL.paint_with(img, D, VIEW, cam, 0.0, [], layers=('back', 'mid', 'front'))
     B.SS = ss
     _SET.update(set=img, s=ppm * 1.78 * 0.84 / 928.0, ground=(wall_x - GEOM['wall'] * ppm, gy), wall_x=wall_x,
-                sill_y=sill_y, night=night, ppm=ppm)
+                sill_y=sill_y, night=night, lights=lights, ppm=ppm)
     return _SET
 
 
@@ -273,10 +274,37 @@ def frame(t, tw=None, cache=None):
     if inside > 30 * B.SS * B.SS:
         tw.clips.append(f'{t:.2f}s the tower goes {inside // (B.SS * B.SS)} px into the wall')
     img = st['set'].copy()
-    img.alpha_composite(lay.resize((1080, 1920), Image.LANCZOS))
+    small = lay.resize((1080, 1920), Image.LANCZOS)
+    shade(img, small, st)
+    img.alpha_composite(small)
     B.SS = 1
-    st['night'].draw(img, B.Cam(1.0, 540, 960), 0.0)
+    c1 = B.Cam(1.0, 540, 960)
+    st['night'].draw(img, c1, 0.0)
+    for p in st['lights']:                             # the flood lights' glow, over the night (they read as light)
+        p.draw(img, c1, 0.0)
     return img.convert('RGB'), tw
+
+
+SHADOW = (30, 6, 0.32)    # the tower's shadow: px right and down (the moon behind the lens, up to the left), strength
+
+
+def shade(img, tower_lay, st):
+    """Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a
+    dark contact patch under Dean's feet, so the stack stands ON the yard instead of floating over it."""
+    from PIL import ImageDraw, ImageFilter
+    a = tower_lay.getchannel('A')
+    sh = Image.new('L', img.size, 0)
+    sh.paste(a, (SHADOW[0], SHADOW[1]))
+    sh = sh.filter(ImageFilter.GaussianBlur(5))
+    gx, gy = st['ground']
+    w, h = 0.55 * st['ppm'], 0.09 * st['ppm']
+    foot = Image.new('L', img.size, 0)
+    ImageDraw.Draw(foot).ellipse([gx - w * 0.75, gy - h, gx + w * 1.25, gy + h], fill=255)
+    foot = foot.filter(ImageFilter.GaussianBlur(4))
+    k = np.maximum(np.asarray(sh, np.float32) * SHADOW[2], np.asarray(foot, np.float32) * 0.5) / 255.0
+    arr = np.asarray(img).astype(np.float32)
+    arr[..., :3] *= (1 - k)[..., None]
+    img.paste(Image.fromarray(arr.astype(np.uint8), 'RGBA'))
 
 
 def _run(a):
