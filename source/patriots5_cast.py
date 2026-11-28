@@ -181,17 +181,26 @@ NEAR_PAST_BARS = 0.1         # his neck at the sway's near end (m past the bars)
 WOBBLE = (0.03, 3.1)         # the sideways wobble at the top: metres either way, seconds a cycle
 
 
+_TOP = []
+
+
 def top_sway(t, n=8):
-    """The top man's movement at time t (m): (towards the wall +, sideways +)."""
-    import shoulder_tower as ST
-    toward = 1.45 * math.sin(ST.sway(0, t)) + sum(0.6 * math.sin(ST.sway(i, t)) for i in range(1, n))
+    """The top man's movement at time t (m): (towards the wall +, sideways +). Chat 13: shot 4's own tower
+    (patriots5_tower: Dean's knees drive an irregular sway, each man his own moves, the Patriot's seat shift on
+    "arse"), followed at his face, so the window shots (3, 5, 6) move exactly as shot 4 does."""
+    import patriots5_tower as PT
+    if not _TOP:
+        _TOP.append(PT.tower(PT.REF_PPM * 1.78 * 0.84 / 928.0, (400.0, 1834.0)))
+    fr = _TOP[0].frames(t % PT.SECS)
+    toward = (fr[-1].W(PT.FACE_LOCAL)[0] - 400.0) / PT.REF_PPM
     return toward, WOBBLE[0] * math.sin(2 * math.pi * t / WOBBLE[1] + 0.8)
 
 
 def window_depth(t, bars=4.65):
     """The Patriot's plan depth at the window at time t: the near end of the sway puts his neck NEAR_PAST_BARS past
     the bars (his face at them); every other moment is further back by the sway."""
-    near = max(top_sway(k / 50.0)[0] for k in range(200))
+    import patriots5_tower as PT
+    near = max(top_sway(k / 50.0)[0] for k in range(int(PT.SECS * 50)))
     return bars + NEAR_PAST_BARS + (near - top_sway(t)[0])
 
 

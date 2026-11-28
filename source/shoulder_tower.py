@@ -131,7 +131,7 @@ class CropCam:
         return v * B.SS
 
 
-ACT_KEYS = ('own', 'bend', 'seat', 'head_yaw', 'nod', 'head_roll', 'face')   # 'own' turns his frame only; the rest
+ACT_KEYS = ('own', 'bend', 'seat', 'head_yaw', 'nod', 'head_roll', 'face', 'head_tip')   # 'own' turns his frame only; the rest
 #                                                                              change his drawing (part of its cache key)
 
 
@@ -191,8 +191,9 @@ class Tower:
                 for sd, sg in (('L', -1), ('R', 1)):
                     j['foot' + sd] = (sg * LEG_OUT, f[1], f[0])
                     j['knee_pole' + sd] = (0.25 * sg, -KNEE_POLE, 1.0)
-            if i < n - 1:
-                j['head_lean'], j['bent_neck'] = HEAD_TIP, True      # bowed under the seat; the neck bends with it
+            if i < n - 1:                                            # bowed under the seat; the neck bends with it
+                j['head_lean'], j['bent_neck'] = HEAD_TIP + ac.get('head_tip', 0.0), True   # (+ his own: Nick's
+                #                                                      head pressed further under the seat above)
             js.append(j)
         info = []
         for i, j in enumerate(js):
@@ -414,7 +415,7 @@ def unison_faults(tw, secs=4.0, fps=12, lim=0.8):
             face = ac.get('face') or {}
             row.append([math.degrees(fr[i].a - (fr[i - 1].a if i else 0.0)) * 4.0, ac.get('bend', BEND) / 4.0,
                         sh[0] / 4.0, sh[1] / 4.0, (ac.get('head_yaw') or 90.0) / 10.0, ac.get('nod', 0.0) * 10.0,
-                        ac.get('head_roll', 0.0), sum(abs(float(v)) for v in face.values()
+                        ac.get('head_roll', 0.0), ac.get('head_tip', 0.0) / 4.0, sum(abs(float(v)) for v in face.values()
                                                        if isinstance(v, (int, float))) * 10.0])
         feats.append(row)
     sig = np.array(feats).transpose(1, 0, 2)                     # man, time, feature
