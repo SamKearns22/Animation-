@@ -77,3 +77,55 @@ plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dar
 grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45, layer back (the window)
 night: layer over (the night)
 moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.65, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.45, layer over (the moonlight)
+
+# place: prison gate  # (chat 13b, 28 Nov: Blessed's KNOWN gates, story/blessed-places.txt 'gates', reused; night)
+# The plan in metres (x across as shot 7 sees it, depth from the road towards the gate, z up): the gatehouse front at
+# plan depth 9.3 (the arched gate x -1.4 to 1.4, the wicket door in it), the two officers 2.9 m out from it at plan
+# depth 6.4 (the officer, who speaks, at x -0.45: "the one on the left"; officer 2, guard2, at x 0.45: Sam, 28 Nov, on
+# the first still at 0.6 m apart, shoulders touching: "They're standing too close together"), the boat's path
+# across the forecourt at plan depth 1.5, from plan x +4 to -4 (shot 7: their pupils follow it from screen right to
+# left; shots 8 and 10, the reverse, see it walk left to right). Beyond plan depth 0: the pavement, the road, the far
+# kerb's low wall and railings, trees and lamp posts. Moonlit night as shot 5 (night colour 140 156 205). Each view's
+# pieces are in its own camera's metres (the plan minus the camera's place; the reverse turned round).
+colours: soot 88 80 74 | soot dark 66 60 56 | stone 186 160 128 | stone dark 70 64 60 | night sky 52 62 104 | moon 250 248 226 | rail 40 42 48
+
+## view: gate_front (shots 7, 9, 11: the entrance, the two officers facing the camera; chat 13b)
+# The lens at plan x 0, depth 4.6, 1.62 m up (their eye level), facing the gate: the officers 1.8 m off, thigh up,
+# their faces big enough for the pupils to read at phone size (shots 7 and 11 are acted with the pupils alone); the
+# gate 4.7 m off on a wide lens (1100, as Blessed's gates): its stone arch over their heads, the towers either side
+# (chat 13b v1: with the officers 1.4 m from the gate only the timber showed, a brown wall, no gatehouse).
+# The wicket is shut (a closed gate at night; an open one put a black hole behind officer 2's head). The boat passes
+# behind the lens (plan depth 1.5), unseen here.
+camera: up 1.62, horizon 1000, lens 1100
+people: officer 1.8, guard2 1.8
+brick front: x -2.45 to 2.45, z 0 to 9.8, depth 4.7, look gatehouse centre, colour soot dark, inset 0.15, seed 31 (the centre block)
+brick front: x -5.3 to -2.3, z 0 to 12, depth 4.4, look gatehouse, colour soot, seed 19 (the left tower)
+pilaster: x -3 to -2.3, z 1.4 to 11, depth 4.3 (a pilaster)
+brick front: x 2.3 to 5.3, z 0 to 12, depth 4.4, look gatehouse, colour soot, seed 21 (the right tower)
+pilaster: x 2.3 to 3, z 1.4 to 11, depth 4.3 (a pilaster)
+arched gate: x -1.4 to 1.4, z 0 to 4.2, depth 4.68, on the centre block (the arched gate)
+ground: depth 4.7 to 0, look tarmac (the forecourt)
+night: colour 140 156 205, layer over (moonlit night)
+
+## view: gate_road (shots 8, 10: the reverse, the road side, the boat walking left to right; chat 13b)
+# The lens at plan x 0, depth 6.8 (just behind where the officers stand, between them, at their eye level), turned
+# round (facing 180: plan x runs the other way on screen, plan depth 6.8 - d). The boat's path is 5.3 m off; beyond,
+# the forecourt's end, the pavement, the road, the far side's low wall and railings, trees, lamp posts, the moon.
+camera: up 1.5, horizon 820, lens 1500
+people: boat 5.3
+sky: x -84 to 84, z -2.6 to 197.4, depth 110, colour night sky (the night sky)
+oval: at 14 46, depth 110, rx 3.2, ry 3.2, colour moon, line 0 (the moon)
+cloud: at -30 40, depth 110, rx 22, ry 3.5, colour night sky * 1.25, seed 60 (a cloud)
+cloud: at 34 58, depth 110, rx 26, ry 4, colour night sky * 1.18, seed 61 (a cloud)
+tree: at -11 0, depth 22, detail 1.12, seed 42, canopy seed 920 (a tree)
+tree: at 6 0, depth 24, detail 1.0, seed 44, canopy seed 930 (a tree)
+tree: at 15 0, depth 21, detail 1.2, seed 45, canopy seed 940 (a tree)
+block: x -30 to 30, z 0 to 0.9, depth 18.5, colour soot, line 2 (the far side's low wall)
+row: x -30 to -29.9, z 0.9 to 2.0, depth 18.45, n 200, pitch 0.3, colour rail, line 1, on the far side's low wall (its railings)
+block: x -30 to 30, z 1.95 to 2.0, depth 18.44, colour rail, line 1, on the far side's low wall (the railings' top bar)
+lamp post: at -7.5 0, depth 17.5 (a lamp post)
+lamp post: at 9.5 0, depth 17.5 (a lamp post)
+ground: depth 18.5 to 9.5, look tarmac (the road)
+ground: depth 9.5 to 7.9, look paving (the pavement)
+ground: depth 7.9 to 0, look tarmac (the forecourt)
+night: colour 140 156 205, layer over (moonlit night)
