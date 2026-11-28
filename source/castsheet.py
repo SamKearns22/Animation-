@@ -917,6 +917,11 @@ def _same_outlines_any(film, sheet):
 
 
 def judge_faults(film, who=None):
+    """OFF by default (Sam, 28 Nov: \"Shall we get rid of the gender check? ... I can simply check myself\" - Y). The three fresh
+    judges flipped Danny and officer 1 on unchanged drawings and blocked the handover. The measured check (build_faults:
+    hip-to-waist in every view) stays. CAST_JUDGE=1 turns this look back on; castjudge.py still makes the sheet."""
+    if os.environ.get('CAST_JUDGE') != '1':
+        return []
     import json
     import subprocess
     p = os.path.join(ROOT, 'notes', 'judge', f'{film}-cast.json')
