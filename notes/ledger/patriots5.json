@@ -7746,9 +7746,878 @@
    "model": "opus",
    "stage": "sets",
    "round": null,
-   "cost": 1.94,
+   "cost": 2.3,
    "notes": 5,
-   "repeats": []
+   "repeats": [],
+   "src": "estimate",
+   "sid": "session_01GznaASuXAESM1EYFNuR3Ar",
+   "steps": 124,
+   "hist_k": 272,
+   "kinds": {
+    "film-file search": 3.2,
+    "tool search": 19.4,
+    "renders": 1.7,
+    "pictures": 4.5,
+    "reading chat records": 0.3,
+    "running checks and tools": 2.6,
+    "reading notes": 1.2,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "reading kit code": 0.1,
+    "start-up and handover tools": 0.9,
+    "Claude's words (thinking and writing)": 31.0,
+    "start-up reading": 29.3,
+    "messages and reminders": 5.3
+   },
+   "calls": {
+    "film-file search": 6,
+    "tool search": 74,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 13,
+    "other": 25
+   },
+   "split": {
+    "usd": 8.433,
+    "total": 8.433,
+    "floor_k": 97,
+    "blocks": {
+     "start-up floor": 34.9,
+     "carried history": 27.2,
+     "Claude's words": 21.4,
+     "new writes": 16.4
+    },
+    "origins": {
+     "Claude's words": 36.9,
+     "start-up floor": 34.9,
+     "result: tool search": 12.9,
+     "messages and reminders": 6.3,
+     "result: pictures": 5.4,
+     "result: film-file search": 2.5,
+     "result: other": 1.0
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 34.9,
+     "thinking": 13.6,
+     "writing code": 10.9,
+     "commands": 6.3,
+     "messages and reminders": 6.3,
+     "looking at pictures": 5.4,
+     "start-up and handover tools": 4.8,
+     "writing notes": 4.1,
+     "reading notes": 3.7,
+     "reading kit code": 3.6,
+     "messages to Sam": 1.8,
+     "reading film code": 1.8,
+     "running checks and tools": 1.5,
+     "reading chat records": 0.5,
+     "reading guides": 0.4,
+     "helper and chat prompts": 0.3,
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 97,
+    "work_step": 26,
+    "work_pct": 0.6,
+    "reads": [
+     [
+      "notes/patriots5.md",
+      2.8,
+      0.0775
+     ],
+     [
+      "source/handover.py",
+      1.9,
+      0.0506
+     ],
+     [
+      "source/patriots5_cast.py",
+      1.8,
+      0.0501
+     ],
+     [
+      "notes/patriots5-sets/cell-behind-wip-v2.jpg",
+      1.6,
+      0.0462
+     ],
+     [
+      "notes/patriots5-sets/grate_still.py",
+      1.1,
+      0.0317
+     ],
+     [
+      "source/kittests_proposals.py",
+      1.0,
+      0.0262
+     ],
+     [
+      "source/plainwords.py",
+      0.6,
+      0.0169
+     ]
+    ],
+    "base_pct": 25.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 6
+    },
+    "other": {
+     "other": 17,
+     "shared:handover.py": 10,
+     "film notes": 11,
+     "shared:satire_style.py": 1,
+     "shared:plainwords.py": 1,
+     "shared:kittests_proposals.py": 2,
+     "guides": 4,
+     "shared:patriots3_cast.py": 1,
+     "shared:body.py": 1,
+     "shared:views_d.py": 3,
+     "shared:kittests_running.py": 2,
+     "shared:kittests_late_nov.py": 1,
+     "shared:kittests.py": 2,
+     "shared:views_c.py": 5,
+     "shared:limbs.py": 1,
+     "shared:facehouse.py": 2,
+     "shared:facehouse_c.py": 2,
+     "shared:shoulder_tower.py": 2,
+     "shared:ruleproofs.py": 3,
+     "shared:maps.py": 1,
+     "shared:ledger.py": 1,
+     "shared:touch.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      171
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      316
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaASvCLg1zWsfzKmNivw --film patriot",
+      "",
+      13906
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/patriots5.md",
+      "^## ",
+      "",
+      9885
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/patriots5-sets/ source/*.py",
+      "RAISED_OVER",
+      "",
+      2059
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "notes/patriots5-sets/grate_still.py source/patriots5_cast.py",
+      "GESTURE\\|def top_sway\\|def window_depth",
+      "",
+      4396
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "",
+      "^./.git",
+      "",
+      743
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "sed -n 1,40p source/patriots5_cast.py && sed -n 150,240p source/patriots5_cast.p",
+      "",
+      7020
+     ],
+     [
+      10,
+      "other",
+      "shared:satire_style.py",
+      "source/satire_style.py",
+      "def install_circle_hands",
+      "",
+      1922
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/patriots5-sets/grate_still.py",
+      "S=/tmp/claude-0/-home-user-Animation-/afe5a152-fb19-547d-8e9c-1daa79b43e01/scrat",
+      "",
+      469
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/patriots5.md guides/film-quality-rules.md",
+      "acting list\\|rule 74\\|^74\\b\\|| 74 ",
+      "",
+      8918
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-handovers.md notes/archive/patriots5-notes.md notes/logs",
+      "acting",
+      "",
+      2403
+     ],
+     [
+      14,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "argv\\|def main",
+      "",
+      2444
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "python3 - <<'EOF' p='notes/patriots5.md' s=open(p).read() old='| (silent) | two ",
+      "",
+      2208
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git checkout -b claude/p5-chat11 2>&1 | tail -1 && ",
+      "",
+      842
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin && git status -sb | head -1 && git rev-parse HEAD origin/cla",
+      "",
+      168
+     ],
+     [
+      19,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "wc -l source/handover.py && sed -n 1,60p source/handover.py | grep -n \"\" | sed -",
+      "",
+      5448
+     ],
+     [
+      20,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^def \\|faults += \\|faults.extend\\|def end",
+      "",
+      1137
+     ],
+     [
+      21,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "draft_faults(",
+      "",
+      2263
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "source/*.py",
+      "hook_text_never_suggested",
+      "",
+      215
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests*.py",
+      "TESTS\\|^ALL\\|hook_text_never_suggested",
+      "",
+      4094
+     ],
+     [
+      24,
+      "other",
+      "shared:handover.py",
+      "notes/learn/acting-sent notes/patriots5.md notes/learn/acting-sent/bad-1-patriot",
+      "mkdir -p notes/learn/acting-sent && git show bf5f499a:notes/patriots5.md > notes",
+      "",
+      74
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/learn/acting-sent/ notes/patriots5.md",
+      "Acting notes sent",
+      "",
+      83
+     ],
+     [
+      26,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "acting",
+      "",
+      115
+     ],
+     [
+      27,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 8,22p guides/job-packs.md | cut -c1-260",
+      "",
+      1552
+     ],
+     [
+      31,
+      "other",
+      "shared:patriots3_cast.py",
+      "source/patriots3_cast.py",
+      "def scale_for",
+      "",
+      915
+     ],
+     [
+      32,
+      "other",
+      "shared:body.py",
+      "source/body.py source/*.py",
+      "def gesture_hand",
+      "",
+      841
+     ],
+     [
+      35,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 625,665p source/views_d.py",
+      "",
+      2333
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/patriots5_cast.py source/views*.py",
+      "def arm_to",
+      "",
+      2561
+     ],
+     [
+      39,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py notes/patriots5-sets/grate_still.py",
+      "^import os\\|^import",
+      "",
+      101
+     ],
+     [
+      40,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "RAISED_OVER",
+      "",
+      339
+     ],
+     [
+      45,
+      "other",
+      "shared:kittests_running.py",
+      "source/kittests_running.py source/kittests*.py",
+      "RAISED_OVER\\|raised",
+      "",
+      90
+     ],
+     [
+      46,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/kittests.py",
+      "raised\\|RAISED",
+      "",
+      483
+     ],
+     [
+      47,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py --names held_over_or_behind_the_head --ve",
+      "",
+      706
+     ],
+     [
+      48,
+      "other",
+      "shared:views_c.py",
+      "notes/logs/kittest-reds.log notes/logs/broken.md source/views_c.py source/limbs.",
+      "held_over_or_behind",
+      "",
+      336
+     ],
+     [
+      49,
+      "other",
+      "shared:kittests_running.py",
+      "source/kittests_running.py source/views_c.py",
+      "sed -n 300,345p source/kittests_running.py; sed -n 250,268p source/views_c.py",
+      "",
+      3141
+     ],
+     [
+      50,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "File \\",
+      "",
+      1061
+     ],
+     [
+      51,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/limbs.py",
+      "def follow",
+      "",
+      1874
+     ],
+     [
+      52,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py source/*.py",
+      "_BENDS\\|def curve_onto\\|^def _\\w*bend",
+      "",
+      31
+     ],
+     [
+      53,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      " off = \\|off = ",
+      "",
+      614
+     ],
+     [
+      54,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 383,389p source/views_c.py",
+      "",
+      593
+     ],
+     [
+      55,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/kittests.py",
+      "sed -i '385s/ off = \\[/ lean_at = [/; 386s/zip(off, ys)/zip(lean_at, ys)/; 387s/",
+      "",
+      493
+     ],
+     [
+      56,
+      "film",
+      "before show",
+      "source/kittests.py source/patriots5_cast.py",
+      "^CREW\\|^def crew",
+      "",
+      4407
+     ],
+     [
+      57,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "def person",
+      "",
+      5647
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "^def person",
+      "",
+      1970
+     ],
+     [
+      59,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 872,930p source/facehouse_c.py; ls references/faces/patriot/pick; python3",
+      "",
+      6113
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "'lid'\\|brow_thick\\|brow_arch\\|brow_taper\\|kh.get('brow\\|get('lid'\\|'sock'\\|age_b",
+      "",
+      4036
+     ],
+     [
+      61,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse*.py source/facehouse_c.py",
+      "^def caricature",
+      "",
+      3797
+     ],
+     [
+      62,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "^import.* as FA\\|^from .* as FA\\|FA = ",
+      "",
+      31
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "as FA",
+      "",
+      328
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/afe5a152-fb19-547d-8e9c-1daa79b43e01/scrat",
+      "",
+      100
+     ],
+     [
+      66,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "python3 - <<'EOF' p='source/patriots5_cast.py' s=open(p).read() old=\"HOOD = (34,",
+      "",
+      389
+     ],
+     [
+      67,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "python3 - <<'EOF' p='source/patriots5_cast.py' s=open(p).read() old=\"\"\" sp = F.p",
+      "",
+      96
+     ],
+     [
+      71,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 762,795p source/handover.py",
+      "",
+      2190
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "notes/patriots5-sets/crew_eyes.py notes/patriots5-sets/crew-eyes-v1.jpg",
+      "S=/tmp/claude-0/-home-user-Animation-/afe5a152-fb19-547d-8e9c-1daa79b43e01/scrat",
+      "",
+      57
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "notes/patriots5-sets/crew_eyes.py notes/patriots5-sets/crew-eyes-v1.jpg",
+      "sed -i \"s/'Patriot (approved)'/'Patriot'/\" notes/patriots5-sets/crew_eyes.py && ",
+      "",
+      494
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "notes/patriots5-sets/crew_eyes.py notes/patriots5-sets/crew-eyes-v1.jpg",
+      "sed -i '2s/$/\"\"\"/' notes/patriots5-sets/crew_eyes.py && timeout 600 python3 note",
+      "",
+      44
+     ],
+     [
+      80,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/patriots5-sets/crew-eyes-v1.jpg",
+      "^| 12 | cast",
+      "",
+      182
+     ],
+     [
+      83,
+      "other",
+      "shared:shoulder_tower.py",
+      "guides/film-quality-rules.md source/shoulder_tower.py source/patriots2.py",
+      "unison\\|in step\\|robotic\\|same time\\|in sync\\|offset\\|stagger",
+      "",
+      1564
+     ],
+     [
+      84,
+      "other",
+      "shared:shoulder_tower.py",
+      "notes/learn notes/learn/*boat*/*.md source/shoulder_tower.py",
+      "boat|tower",
+      "",
+      1242
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "notes/learn/walking-boat/ notes/learn/walking-boat/*.md",
+      "step\\|phase\\|together\\|each man",
+      "",
+      783
+     ],
+     [
+      86,
+      "other",
+      "film notes",
+      "notes/learn/walking-boat/lesson.md",
+      "sed -n 24,40p notes/learn/walking-boat/lesson.md",
+      "",
+      878
+     ],
+     [
+      88,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| [0-9]\\+ |",
+      "",
+      5
+     ],
+     [
+      89,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "SAM Y (28 Nov) to all",
+      "",
+      1
+     ],
+     [
+      92,
+      "other",
+      "shared:ruleproofs.py",
+      "guides/film-quality-rules.md source/ruleproofs.py",
+      "^| 93 |",
+      "",
+      2367
+     ],
+     [
+      95,
+      "other",
+      "shared:handover.py",
+      "story/status.md source/handover.py",
+      "cat > story/status.md <<'EOF' patriots5 (The Patriot 5): chat 11: acting notes s",
+      "",
+      1595
+     ],
+     [
+      96,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "awk '/^## /{if(n)print w, n; n=$0; w=0} {w+=NF} END{print w, n}' notes/patriots5",
+      "",
+      771
+     ],
+     [
+      97,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "sed -n '/^## Notes/,$p' notes/patriots5.md | cut -c1-200",
+      "",
+      1596
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| 2 | cast sheet",
+      "",
+      300
+     ],
+     [
+      100,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_proposals.py source/touch.py source/ledger.py",
+      "python3 source/maps.py add source/kittests_proposals.py 2>&1 | tail -1; python3 ",
+      "",
+      224
+     ],
+     [
+      102,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/handover.py",
+      "python3 source/ledger.py appcost patriots5 6.90 --restarts 0 2>&1 | tail -1; git",
+      "",
+      586
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "notes/archive/",
+      ".{70}\\b(queue|team of|ten people|protest)\\b.{50}",
+      "",
+      1830
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "notes/archive/",
+      ".{0,80}(the boys|group|crowd|everyone|audience|students|pupils|class|players|lin",
+      "",
+      594
+     ],
+     [
+      110,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/archive/*.md notes/*.md",
+      "GROUP = re.compile",
+      "",
+      780
+     ],
+     [
+      111,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/archive/patriots-4.md notes/patriots-4.md",
+      ".{0,90}players.{0,40}",
+      "",
+      215
+     ],
+     [
+      112,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py notes/learn/crowd-offer/bad-1 source/maps.py source",
+      "cat >> source/kittests_proposals.py <<'EOF' @test def crowd_variety_offered(): \"",
+      "",
+      142
+     ],
+     [
+      113,
+      "other",
+      "shared:ruleproofs.py",
+      "guides/film-quality-rules.md notes/learn/crowd-offer/ source/rule_proofs.json no",
+      "python3 - <<'EOF' import json, re p='guides/film-quality-rules.md' s=open(p).rea",
+      "",
+      142
+     ],
+     [
+      114,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "Acting notes after",
+      "",
+      423
+     ],
+     [
+      115,
+      "other",
+      "shared:ruleproofs.py",
+      "guides/job-packs.md source/ruleproofs.py source/handover.py",
+      "sed -i '16a - **A group on screen** (rule 94, Sam 28 Nov): before its movements ",
+      "",
+      1523
+     ],
+     [
+      116,
+      "other",
+      "shared:touch.py",
+      "source/touch.py notes/patriots5.md notes/learn/crowd-offer",
+      "python3 source/touch.py build | tail -1 && python3 - <<'EOF' p='notes/patriots5.",
+      "",
+      377
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

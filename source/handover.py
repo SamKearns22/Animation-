@@ -20,6 +20,7 @@ MAP
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
                      the chat reads in place of the notes file
   acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
+  crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults)
   branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main
                      line, last 7 days) must be merged or named in the notes
   reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search
@@ -408,6 +409,32 @@ def draft_faults(film, notes=None):
         return []
     return ['DRAFT: the notes say an animatic was sent, but animations/drafts/' + slug + '-animatic.mp4 is '
             'not on file (rule P16): save them (finish.py does it for the next one) and push']
+
+
+NUMS = 'three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|dozens|hundreds|thousands|several|many|[3-9]|[1-9][0-9]+'
+PEOPLE = r'(?:men|women|people|lads|boys|girls|kids|soldiers|officers|police|protesters|guards|workers|fans|students|children)'
+GROUP = re.compile(r"\b(crowds?|marche?s|marchers|mob|gangs?|protests?|protesters|rioters?|riots?|audience|army|choir|children|families|players"
+                   r"|queue of " + PEOPLE + r"|tower of|in a (?:small )?boat|(?:a|the) group|the (?:men|lads|boys|gang|others)\b"
+                   r"|(?:all|the) (?:" + NUMS + r") of them|(?:" + NUMS + r") (?:of them|" + PEOPLE + r")(?! (?:across|wide|long|tall|high)))\b", re.I)
+
+
+def crowd_offer_faults(film, notes=None):
+    """Rule 94 (Sam's Y, 28 Nov, The Patriot 5: "when you're building a crowd of people for a reason, you will suggest
+    a way that you can diversify the crowd a little bit with their behaviour and actions. And I can approve or
+    disapprove"): a film whose brief puts a group on screen must record "Crowd variety offered to Sam: DATE" (the
+    offer made, whatever he answered). Example: notes/learn/crowd-offer/ (The Patriot 5's notes before the offer)."""
+    p = notes or os.path.join(ROOT, 'notes', f'{film}.md')
+    if not film or not os.path.exists(p):
+        return []
+    s = open(p, encoding='utf-8').read()
+    m = re.search(r'^## The brief as a checklist.*?(?=^## )', s, re.S | re.M)
+    hits = sorted({g.group(0).lower() for g in GROUP.finditer(m.group(0) if m else '')})
+    if not hits or re.search(r'crowd variety offered to sam', s, re.I):
+        return []
+    return [f'CROWD: the brief has a group on screen ({", ".join(hits[:4])}) but no "Crowd variety offered to Sam: DATE" '
+            'line (rule 94, Sam 28 Nov): before their movements are built, offer Sam in plain words a few ways to make '
+            'them a little different in what they do and how they move (timing, size of moves, small actions, '
+            'personalities); his yes or no either way; then write the line']
 
 
 def acting_sent_faults(film, notes=None):
@@ -1314,7 +1341,7 @@ def main(argv):
             film = ledger.film_of(rec)
         nf = opt('--notes')
         checks = [('quick', quick_faults), ('notes', lambda: _run(turns(rec), film, nf)),
-                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
+                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
                   ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)),

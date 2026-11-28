@@ -107,7 +107,8 @@
    "status": "partly",
    "tests": [
     "acting_rows_every_shot",
-    "phone_size_poses"
+    "phone_size_poses",
+    "acting_notes_sent"
    ],
    "example": "kittest acting_rows_every_shot: GTA notes before chat 17 (git f5cbaf64^), Sam's note G4-16 \"no acting notes anywhere\" (shot 4 had no lines, so no rows)",
    "notes": "G4-1, G4-16, M8 (face read soft not cross), G58-2",
@@ -1278,6 +1279,15 @@
    "example": "notes/learn/plain-words/bad-7-hook-suggest-27nov.md: the Patriot 5 plan chat's two sentences offering \"Danny Tommo is behind bars\" (Sam, 27 Nov: \"You never need to suggest hook texts to me. Leave that blank until I provide it.\")",
    "notes": "Sam's Y, 27 Nov; check: plainwords.hook_suggested",
    "kind_before": "code"
+  },
+  "94": {
+   "rule": "Crowd variety offered: a group on screen for a reason gets Sam an offer of ways to vary its behaviour, before its movements are built; his yes or no either way.",
+   "anchor": "| 94 | **Crowd variety offered",
+   "status": "proven",
+   "tests": [
+    "crowd_variety_offered"
+   ],
+   "example": "The Patriot 5, 28 Nov: the boat practice gave eight men the same steps at the same speed and the tower swayed as one; Sam: \"if they're all moving in the exact same way in the exact same time, then it will look robotic\"; the notes before the offer (notes/learn/crowd-offer/bad-1) are stopped."
   }
  },
  "_baseline": {
