@@ -9264,6 +9264,553 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-28",
+   "chat": "d81f63c5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.48,
+   "src": "estimate",
+   "sid": "session_01GznaATTNKs58VcbXEz76YS",
+   "steps": 69,
+   "hist_k": 256,
+   "kinds": {
+    "film-file search": 7.9,
+    "tool search": 22.6,
+    "whole-file .py read": 0.7,
+    "renders": 2.4,
+    "pictures": 3.2,
+    "app tools (chats, files sent)": 0.9,
+    "small shell commands (listing, moving, copying)": 1.6,
+    "reading kit code": 1.2,
+    "edit results": 2.4,
+    "Claude's words (thinking and writing)": 33.5,
+    "start-up reading": 19.5,
+    "messages and reminders": 4.1
+   },
+   "calls": {
+    "film-file search": 9,
+    "tool search": 33,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 9,
+    "other": 13
+   },
+   "split": {
+    "usd": 5.4278,
+    "total": 5.4278,
+    "floor_k": 97,
+    "blocks": {
+     "Claude's words": 28.9,
+     "start-up floor": 25.8,
+     "new writes": 23.4,
+     "carried history": 21.9
+    },
+    "origins": {
+     "Claude's words": 44.2,
+     "start-up floor": 25.8,
+     "result: tool search": 11.7,
+     "result: film-file search": 7.3,
+     "messages and reminders": 5.4,
+     "result: pictures": 4.0,
+     "Claude's edits": 0.7,
+     "result: other": 0.7,
+     "result: renders": 0.1,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 25.8,
+     "thinking": 25.1,
+     "writing code": 10.5,
+     "reading notes": 7.8,
+     "reading kit code": 7.5,
+     "messages and reminders": 5.4,
+     "commands": 4.0,
+     "looking at pictures": 4.0,
+     "writing notes": 2.8,
+     "reading film code": 2.3,
+     "messages to Sam": 1.6,
+     "start-up and handover tools": 1.6,
+     "helper and chat prompts": 0.9,
+     "app tools (chats, files sent)": 0.3,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 97,
+    "work_step": 37,
+    "work_pct": 0.83,
+    "reads": [
+     [
+      "source/shoulder_tower.py",
+      7.4,
+      0.143
+     ],
+     [
+      "source/patriots5_cast.py",
+      5.0,
+      0.0951
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/m1.png",
+      3.2,
+      0.0538
+     ],
+     [
+      "notes/patriots5.md",
+      2.0,
+      0.0358
+     ],
+     [
+      "story/patriots5-places.txt",
+      1.8,
+      0.035
+     ],
+     [
+      "notes/learn/shoulder-tower/lesson.md",
+      1.7,
+      0.0333
+     ],
+     [
+      "source/places_rooms.py",
+      1.5,
+      0.0276
+     ],
+     [
+      "source/places.py",
+      1.5,
+      0.0268
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/c50.png",
+      1.6,
+      0.0246
+     ],
+     [
+      "notes/patriots5-sets/grate_still.py",
+      1.2,
+      0.0238
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scratchpad/c2.png",
+      1.6,
+      0.0237
+     ],
+     [
+      "source/places_outside.py",
+      0.8,
+      0.0142
+     ]
+    ],
+    "base_pct": 22.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 9
+    },
+    "other": {
+     "other": 20,
+     "shared:handover.py": 1,
+     "shared:shoulder_tower.py": 1,
+     "film notes": 5,
+     "shared:places_rooms.py": 1,
+     "shared:places.py": 3,
+     "shared:places_outside.py": 1,
+     "guides": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      71
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout -q --detach origin/claude/create-claude-md-oe8z4g && git push --dry",
+      "",
+      10339
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "notes/learn/shoulder-tower/lesson.md source/shoulder_tower.py source/patriots5*.",
+      "git checkout -q -b claude/p5-chat13 && cat notes/learn/shoulder-tower/lesson.md ",
+      "",
+      6754
+     ],
+     [
+      3,
+      "film",
+      "before show",
+      "story/patriots5-places.txt source/shoulder_tower.py",
+      "cat story/patriots5-places.txt; sed -n 1,120p source/shoulder_tower.py",
+      "",
+      14345
+     ],
+     [
+      4,
+      "other",
+      "shared:shoulder_tower.py",
+      "source/shoulder_tower.py",
+      "sed -n 120,564p source/shoulder_tower.py",
+      "",
+      22335
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "source/patriots5_cast.py source/patriots5* notes/patriots5-sets/grate_still.py",
+      "^def \\|^class \\|^[A-Z_]* = ",
+      "",
+      9953
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "sed -n 60,260p source/patriots5_cast.py; sed -n 396,447p source/patriots5_cast.p",
+      "",
+      15011
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^#",
+      "",
+      7239
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/patriots5.md source/places*.py",
+      "outer wall\\|def.*outer\\|'outer wall'",
+      "",
+      3878
+     ],
+     [
+      9,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/places.py",
+      "class LevelCam",
+      "",
+      2897
+     ],
+     [
+      10,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "def cam_xd\\|def cam_d\\|def poly3\\|def sees\\|turned",
+      "",
+      1746
+     ],
+     [
+      11,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places*.py",
+      "@kind('ground\\|@kind('night\\|@kind('sky\\|@kind('grated window\\|@kind('moon\\b\\|@k",
+      "",
+      4160
+     ],
+     [
+      12,
+      "other",
+      "shared:places_outside.py",
+      "source/places_outside.py source/places_rooms.py",
+      "sed -n 160,200p source/places_outside.py; sed -n 620,660p source/places_rooms.py",
+      "",
+      6366
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "sed -n 21,55p notes/patriots5.md | cut -c1-400",
+      "",
+      4017
+     ],
+     [
+      14,
+      "other",
+      "shared:places.py",
+      "source/places.py story/*-places.txt",
+      "def paint_with",
+      "",
+      3008
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "lip\\|LEAN",
+      "",
+      740
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      552
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      545
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      831
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      149
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      181
+     ],
+     [
+      24,
+      "film",
+      "before show",
+      "notes/patriots5.md source/walking_boat.py source/disguise.py story/patriots5-pla",
+      "gatehouse\\|Officer 2\\|note 12\\|| 12 ",
+      "",
+      1056
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && S=/tmp/claude-0/-home-user-Animation-/d81f63c",
+      "",
+      358
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "'nod'\\|\\",
+      "",
+      927
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "nod",
+      "",
+      2702
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "head_tip",
+      "",
+      672
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "../notes/patriots5-sets/*.py",
+      "kind('sky'",
+      "",
+      905
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "(time python3 patriots5_tower.py check) 2>&1 | tail -15 & cd /home/user/Animatio",
+      "",
+      442
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "head_tip', 0.0) / 4",
+      "",
+      180
+     ],
+     [
+      41,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      ")\ntxt=f",
+      "",
+      542
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "^def canvas",
+      "",
+      334
+     ],
+     [
+      45,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "s outside wall)\",\n \"outer wall: x -14 to 40, z -5.35 to 3.3, depth 4.65, colour ",
+      "",
+      262
+     ],
+     [
+      46,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "grated window",
+      "",
+      21
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-58de-a397-ed73ea1c4cd0/scrat",
+      "",
+      210
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "tower_clipping\\|eyes_read_straight_on",
+      "",
+      560
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "tower_clipping\\|eyes_read_straight_on",
+      "",
+      6008
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "notes/learn/shoulder-tower/",
+      "python3 - <<'EOF' p='kittests_body.py'; s=open(p).read() s=s.replace(\"\"\" eyes_re",
+      "",
+      137
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "notes/patriots5-sets/grate_still.py notes/patriots5-sets notes/patriots5-sets/",
+      "cd /home/user/Animation- && S=/tmp/claude-0/-home-user-Animation-/d81f63c5-5055-",
+      "",
+      275
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "sed -n 10,20p notes/patriots5.md | cut -c1-200",
+      "",
+      1852
+     ],
+     [
+      63,
+      "film",
+      "before show",
+      "notes/patriots5.md source/patriots5_tower.py",
+      "\n",
+      "",
+      266
+     ],
+     [
+      64,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "git ls-remote origin claude/create-claude-md-oe8z4g | cut -c1-8; awk '/^## Build",
+      "",
+      861
+     ],
+     [
+      66,
+      "other",
+      "film notes",
+      "story/status.md",
+      "patriot",
+      "",
+      153
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
