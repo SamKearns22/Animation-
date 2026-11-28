@@ -1,0 +1,375 @@
+{
+ "sheet": "notes/judge/patriots5/outlines-v3.jpg",
+ "made_by": "source/castjudge.py",
+ "judges": {
+  "A": [
+   {
+    "n": "1",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "2",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "3",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "4",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "5",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "6",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "7",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "8",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "9",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "10",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "11",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "12",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   }
+  ],
+  "B": [
+   {
+    "n": "1",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "2",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "3",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "4",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "5",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "6",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "7",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "8",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "9",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "10",
+    "said": "man",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "11",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "12",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   }
+  ],
+  "C": [
+   {
+    "n": "1",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "2",
+    "said": "man",
+    "conf": 5,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "3",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "4",
+    "said": "man",
+    "conf": 5,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "5",
+    "said": "woman",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "6",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "7",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "8",
+    "said": "woman",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "9",
+    "said": "woman",
+    "conf": 4,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "10",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "11",
+    "said": "man",
+    "conf": 3,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   },
+   {
+    "n": "12",
+    "said": "woman",
+    "conf": 2,
+    "why": "see judges' lines (helper report, 28 Nov)"
+   }
+  ]
+ },
+ "judge": "3 fresh helpers, none told the cast; each verdict the middle",
+ "verdicts": [
+  {
+   "who": "tommo",
+   "view": "three-quarter",
+   "said": "man",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 3",
+    "man 3",
+    "man 3"
+   ]
+  },
+  {
+   "who": "guard2",
+   "view": "back",
+   "said": "man",
+   "conf": 4,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 4",
+    "man 4",
+    "man 5"
+   ]
+  },
+  {
+   "who": "guard2",
+   "view": "front",
+   "said": "man",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 4",
+    "man 3",
+    "woman 3"
+   ]
+  },
+  {
+   "who": "officer",
+   "view": "back",
+   "said": "man",
+   "conf": 4,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 4",
+    "man 4",
+    "man 5"
+   ]
+  },
+  {
+   "who": "officer",
+   "view": "three-quarter",
+   "said": "woman",
+   "conf": 2,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 3",
+    "woman 2",
+    "woman 4"
+   ]
+  },
+  {
+   "who": "tommo",
+   "view": "back",
+   "said": "woman",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "woman 3",
+    "woman 3",
+    "man 3"
+   ]
+  },
+  {
+   "who": "officer",
+   "view": "seated 3/4",
+   "said": "man",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 3",
+    "man 3",
+    "woman 2"
+   ]
+  },
+  {
+   "who": "officer",
+   "view": "front",
+   "said": "man",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 3",
+    "man 3",
+    "woman 3"
+   ]
+  },
+  {
+   "who": "guard2",
+   "view": "three-quarter",
+   "said": "woman",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "woman 3",
+    "woman 3",
+    "woman 4"
+   ]
+  },
+  {
+   "who": "guard2",
+   "view": "seated 3/4",
+   "said": "man",
+   "conf": 3,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "man 3",
+    "man 4",
+    "man 3"
+   ]
+  },
+  {
+   "who": "tommo",
+   "view": "front",
+   "said": "woman",
+   "conf": 2,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "woman 2",
+    "woman 2",
+    "man 3"
+   ]
+  },
+  {
+   "who": "tommo",
+   "view": "seated 3/4",
+   "said": "woman",
+   "conf": 2,
+   "why": "see judges' lines (helper report, 28 Nov)",
+   "of": [
+    "woman 2",
+    "woman 2",
+    "woman 2"
+   ]
+  }
+ ]
+}

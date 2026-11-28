@@ -11,6 +11,9 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 - When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end: the kit tests; rule 90).
 - Read: `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
   `guides/tiktok-design.md` Hook Text; the film's notes from `notes/_template.md`.
+- **Acting notes after the first answers** (rule 74, Sam 28 Nov): once Sam answers the first questions, the next reply
+  sends him the acting list in plain words, shot by shot, every person (silent ones too), and the notes get "Acting
+  notes sent to Sam: DATE" (handover end stops without it).
 - Only when a shot has a mass crowd, a big vista or wide action: `research/crowds-and-big-action.md` "The lessons"
   (guidelines, not rules; Sam, 13 Nov).
 - Known or new: every person, set, prop, pose and move in the brief goes in the estimate table as KNOWN (a

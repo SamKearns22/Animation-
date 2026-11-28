@@ -891,7 +891,37 @@ def _same_outlines(sheet):
         return a.shape == b.shape and int(np.abs(a - b).max()) == 0
 
 
+def _same_outlines_any(film, sheet):
+    """castjudge.py's outlines redrawn from the current code (its fixed shuffle, the key kept) match the judged sheet
+    pixel for pixel: the judges' record is about this exact picture."""
+    import tempfile
+    import numpy as np
+    from PIL import Image
+    import castjudge
+    if not sheet or not os.path.exists(os.path.join(ROOT, sheet)):
+        return False
+    key = os.path.join(ROOT, 'notes', 'judge', f'{film}-key.json')
+    keep = open(key).read() if os.path.exists(key) else None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = castjudge.sheet(film, os.path.join(tmp, 'o.jpg'))
+            same_key = keep is not None and open(key).read() == keep
+            a = np.asarray(Image.open(os.path.join(ROOT, sheet)).convert('L')).astype(int)
+            b = np.asarray(Image.open(out).convert('L')).astype(int)
+            return same_key and a.shape == b.shape and int(np.abs(a - b).max()) == 0
+    except Exception:
+        return False
+    finally:
+        if keep is not None:
+            open(key, 'w').write(keep)
+
+
 def judge_faults(film, who=None):
+    """OFF by default (Sam, 28 Nov: \"Shall we get rid of the gender check? ... I can simply check myself\" - Y). The three fresh
+    judges flipped Danny and officer 1 on unchanged drawings and blocked the handover. The measured check (build_faults:
+    hip-to-waist in every view) stays. CAST_JUDGE=1 turns this look back on; castjudge.py still makes the sheet."""
+    if os.environ.get('CAST_JUDGE') != '1':
+        return []
     import json
     import subprocess
     p = os.path.join(ROOT, 'notes', 'judge', f'{film}-cast.json')
@@ -910,7 +940,9 @@ def judge_faults(film, who=None):
     out = []
     stale = dirty or (t_rec and t_draw and int(t_draw) > int(t_rec)) or not t_rec
     if stale and t_rec and film == 'brexit-is-done' and _same_outlines(rec.get('sheet')):
-        stale = False     # Open Wounds chat 12: the code changed but the outlines it draws did not, pixel for pixel:
+        stale = False
+    if stale and t_rec and rec.get('made_by') == 'source/castjudge.py' and _same_outlines_any(film, rec.get('sheet')):
+        stale = False     # Patriots 5 chat 6: the same pixel-for-pixel proof for any film judged by castjudge.py     # Open Wounds chat 12: the code changed but the outlines it draws did not, pixel for pixel:
         #                   the judges' record is about this exact picture (a crowd-only change cost 3 judges otherwise)
     if stale:
         out.append(f'JUDGE: the judge\'s record is older than the drawing (or not committed after it): draw the outlines '
@@ -923,9 +955,15 @@ def judge_faults(film, who=None):
     #   (chat 7: Kemi's turned and seated views sat on the line, 3/3/3 one round and 2/2/2 the next on the
     #   same drawing; Sam, shown cast sheet v3: "Y to Kemi, cast sheet is ready"). Bound to the record, so a
     #   later drawing change makes it stale with the rest (above).
+    skip = {(o['who'], o['view']) for o in rec.get('not_in_film', [])}   # Patriots 5 chat 6: a view the film never
+    #   shows (guard2 never sits) is listed with its reason in the record; the fault stays visible as a NOT IN FILM line
     for v in rec['verdicts']:
         sex = cast.get(v['who'], {}).get('sex')
         if (v['who'], v['view']) in sam:
+            continue
+        if (v['who'], v['view']) in skip:
+            if sex and (v['said'] != sex or v['conf'] < JUDGE_MIN):
+                print(f"JUDGE NOT IN FILM: {v['who']} {v['view']} read as {v['said']} ({v['conf']}): kit fault logged")
             continue
         if sex and (v['said'] != sex or v['conf'] < JUDGE_MIN):
             out.append(f"JUDGE: {v['who']} ({sex}) {v['view']}: the blind judge said {v['said']} ({v['conf']} of 5): "

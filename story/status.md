@@ -1,3 +1,3 @@
-patriots5 (The Patriot 5): cast sheets sent (Danny, two officers, the eight men plain and disguised, the boat); 12.75% of a week spent of 15.4%.
-Done: plan; Patriot approved; tower and boat practice clips sent; cast chat 4: Danny's faded hair and stubble, prison tracksuit, poses; 7 crew; the small-boat disguise kit.
-Next: two handover STOPs (officer 2's measured build, the blind judge), then Sam's notes on the cast sheets (Opus medium); then sets.
+patriots5 (The Patriot 5): sets chat 9: shot 1's bed drawn the one physical way for every camera; shot 6 learned the body from behind (thick neck, hands on the ledge) and the Patriot sways and talks with his hands.
+Done: one drawing path for the cell's pieces; shared neck-from-behind and hand-on-ledge tools; 2 new tests.
+Next: chat 10 (Opus high): the Patriot's hands bigger in shot 6, shot 4's wall and tower, the gatehouse, the film file, the shot board.

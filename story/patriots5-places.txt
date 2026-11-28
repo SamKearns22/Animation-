@@ -1,0 +1,79 @@
+# The Patriot 5's places (chat 6, 28 Nov). Each view is a level camera on one plan in metres (x across, depth from the
+# lens, z up); the plan itself is PLAN in source/patriots5.py (rule 1).
+# The cell (Sam's note 10, 28 Nov: a NEW cell, not Blessed's): 2.4 m wide, 4.2 m deep from the lens to the back wall,
+# 2.9 m high, painted brick; the cot along the back wall; a small grated window high above it (sill 2.05 m, 0.6 x
+# 0.5 m, in a 0.45 m wall: a first-floor cell, so the tower's top man reaches it from outside, lesson shoulder-tower);
+# night: the room dark blue, one shaft of moonlight from the window down onto Danny on the cot.
+
+# place: cell
+colours: cell 226 216 190 | cell dark 198 186 160 | cell floor 150 140 124 | steel 176 182 188 | blanket 70 110 76 | mattress 64 96 70
+
+## view: cell_front (shot 1: dead ahead at the cot at the end of the room)
+camera: up 1.3, horizon 860, lens 1500
+people: danny 3.85
+room: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, fill cell, ceiling cell / 255 255 255 0.2, left cell dark, right cell dark * 0.95, back cell, floor cell floor, ceiling line 2.2 (the cell)
+lines: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, n 10, first 0.128, every 0.2816, inset 0.0192, drop 0.0064, colour cell dark, width 1.2 (the brick courses)
+brick marks: x -1.2 to 1.2, z 0 to 2.9, depth 4.2, colour cell, brick width 0.128, brick height 0.0704, n 30, line 0.8, seed 51 (the painted brick)
+block: x -1.2 to 1.2, z 0 to 0.12, depth 4.2, colour cell / 52 92 150 0.35, line 1.6 (the skirting)
+grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45 (the window)
+block: x -1.19 to -0.62, z 1.32 to 1.36, depth 4.19, colour steel, line 1.6 (the shelf)
+block: x -1.1 to -0.98, z 1.36 to 1.46, depth 4.17, colour 230 230 226, line 1.2, on the shelf (a plastic mug)
+block: x -0.9 to -0.74, z 1.36 to 1.6, depth 4.16, colour 150 60 50, line 1.2, on the shelf (a paperback)
+cot along wall: x -0.95 to 0.95, z 0 to 0.45, depth 3.45 to 4.18, frame steel, mattress mattress, blanket blanket, layer back (the cot)
+night: layer over (the night)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.65, travel 0.02 -0.88 -1, floor 0, strength 0.7, layer over (the moonlight)
+
+## view: cell_side (shot 2: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7)
+# The same cell plan in metres (the plan's x, depth from shot 1's lens, z up); the camera stands at plan x -2.62,
+# depth 2.01 (beyond the cell's left wall: the set's removed wall), 3.2 m from Danny, and faces 55 degrees round from
+# shot 1's (towards the cot wall and the right wall), so Danny is seen from the side, the window above and behind him.
+# Chat 8: 75 degrees looked along the wall: the 0.45 m reveal hid the whole sky and grille (true, but no window read)
+# and the cot read end-on with Danny at its far end; at 55 the cot reads broadside and a slice of grille shows.
+# The door wall stands at depth 0.6 (the cell 3.6 m long, as a real single cell).
+camera: up 1.3, horizon 1000, lens 1500, at -2.62 2.01, facing 55
+people: danny 3.2
+plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dark, right cell dark * 0.95, front cell dark * 0.9, floor cell floor, ceiling cell / 255 255 255 0.2, courses back right left front, course colour cell dark, bricks 14, brick colour cell dark, seed 51, layer back (the cell)
+solid: x -2.2 to 1.2, z 0 to 0.12, depth 4.17 to 4.2, colour cell / 52 92 150 0.35, layer back (the skirting, back)
+solid: x 1.17 to 1.2, z 0 to 0.12, depth 0.6 to 4.17, colour cell / 52 92 150 0.35, layer back (the skirting, right)
+grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45, layer back (the window)
+solid: x -1.19 to -0.62, z 1.32 to 1.36, depth 3.97 to 4.19, colour steel, layer back (the shelf)
+solid: x -1.1 to -0.98, z 1.36 to 1.46, depth 4.04 to 4.14, colour 230 230 226, line 1.2, layer back (a plastic mug)
+solid: x -0.9 to -0.74, z 1.36 to 1.6, depth 4.0 to 4.16, colour 150 60 50, line 1.2, layer back (a paperback)
+cot along wall: x -0.95 to 0.95, z 0 to 0.45, depth 3.45 to 4.18, frame steel, mattress mattress, blanket blanket, layer back (the cot)
+night: layer over (the night)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.65, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.45, layer over (the moonlight)
+
+## view: cell_grate_in (shot 3: close-up of the grate and the Patriot, from inside; chat 8)
+# The same cell plan. The lens stands where Danny's eyes are once he is up on the cot (plan x 0, depth 3.5, 2.1 m up:
+# the cot top 0.45 + his eyes 1.63), 0.7 m short of the back wall, looking level at the window: the reveal fills the
+# frame, the outer opening and its bars about 780 px across, the Patriot's head just outside the bars (depth 4.75),
+# his face through the mesh. Nothing of the room but the wall round the window.
+camera: up 2.1, horizon 1150, lens 1500, at 0 3.5, facing 0
+people: patriot 4.75
+plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dark, right cell dark * 0.95, floor cell floor, ceiling cell / 255 255 255 0.2, courses back right left, course colour cell dark, bricks 14, brick colour cell dark, seed 51, layer back (the cell)
+grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45, layer back (the window)
+night: layer over (the night)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.65, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.45, layer over (the moonlight)
+
+## view: cell_grate_out (shot 5: close-up on the grate, looking through at Danny, from outside; chat 8)
+# The same plan from the yard side: the lens where the Patriot's eyes are (plan x 0, depth 5.6, 2.3 m up: 0.95 m out
+# from the wall's outer face at 4.65), turned to face the cell (facing 180: plan x runs the other way on screen).
+# Outside, the moon is behind the lens: the wall and bars face it, so the night here is moonlit (lighter); the cell
+# beyond the opening is dark, Danny's face in the light that comes through. He stands on the cot (top 0.45 m) at
+# depth 4.0, his face at the opening.
+camera: up 2.3, horizon 1060, lens 1500, at 0 5.6, facing 180
+people: danny 4.0
+outer wall: x -3 to 3, z 0 to 4.2, depth 4.65, layer back (the wing's outside wall)
+grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45, inside 60 56 52, layer back (the window)
+night: colour 140 156 205, layer over (moonlit night outside)
+
+## view: cell_behind (shot 6: from behind Danny's head, the Patriot swaying behind the grate; chat 8)
+# The same plan. The lens stands 0.8 m behind Danny's head and a little to his left as we look (plan x 0.25, depth
+# 3.2, 2.15 m up: his eye level up on the cot), turned 10 degrees back towards the window: the back of his head fills
+# the left of the frame, the window and the Patriot beyond it the middle, so neither hides the other.
+camera: up 2.2, horizon 1000, lens 1500, at 0.35 2.75, facing -11
+people: danny 4.0, patriot 4.75
+plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dark, right cell dark * 0.95, floor cell floor, ceiling cell / 255 255 255 0.2, courses back right left, course colour cell dark, bricks 14, brick colour cell dark, seed 51, layer back (the cell)
+grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.45, layer back (the window)
+night: layer over (the night)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.65, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.45, layer over (the moonlight)
