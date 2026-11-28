@@ -4,3 +4,10 @@
 Please could you tell me when you're planning to provide your acting notes?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-28T21:09:27
+11. Use the pupil-looking method.
+
+1. Y
+
+Thank you, these are great. Please make sure acting notes are provided after the initial questions.
+
