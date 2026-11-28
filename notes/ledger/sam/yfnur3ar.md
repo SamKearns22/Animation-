@@ -11,3 +11,7 @@ Please could you tell me when you're planning to provide your acting notes?
 
 Thank you, these are great. Please make sure acting notes are provided after the initial questions.
 
+### 2026-11-28T21:12:24
+Please could you vary the eyes and eyebrows on the characters so that they could be different people and ages? Thank you
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
