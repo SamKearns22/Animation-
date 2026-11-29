@@ -118,7 +118,7 @@ Findings, ranked by what they cost a chat:
   not a stop. Kit test `routine_words` (saved example: GTA animatic chat 46cfe473, 31.5%). Note: 4 of the 9 over the
   line are Sonnet chats that wrote code (proposal-route): the line names them too, which is right (wrong model).
 - Watcher promises added for routine_faults and the two older checks with none (acting_sent_faults, crowd_offer_faults).
-- C1 PAUSED and reverted (29 Nov, 08:58: Sam's word relayed by chat 1 via session_01GznaATLeW8dSRuKsmMj9DX: the add-ons are a small part of the start-up and tied to one of his accounts; chat 1 measures the whole start-up and brings a wider plan). The project block in .claude/settings.json is removed; floor_faults and kit test `startup_floor` stay built but floor_faults is not run at the handover. What was built before the pause: C1 (Sam's Y, 29 Nov 07:44, his "Y" saved in notes/ledger/sam/n1sg4j36.md): .claude/settings.json
+- C1 PAUSED and reverted (29 Nov, 08:58: Sam's word relayed by chat 1 via session_01GznaATLeW8dSRuKsmMj9DX: the add-ons are a small part of the start-up and tied to one of his accounts; chat 1 measures the whole start-up and brings a wider plan). Only chat 2's own five add-on entries are removed from the project deny list; chat 3's C1b entries (app tools, on Sam's "cut the costliest areas", 08:13) are not chat 2's and stay for chat 1 to decide; floor_faults and kit test `startup_floor` stay built but floor_faults is not run at the handover. What was built before the pause: C1 (Sam's Y, 29 Nov 07:44, his "Y" saved in notes/ledger/sam/n1sg4j36.md): .claude/settings.json
   permissions.deny blocks the web fetcher (TinyFish) and the documents tool (Claude Docs) in this project only, by
   their server ids and by the new names (TinyFish, Finish, Claude_Docs). Proof so far: the moment it was saved, this
   chat's tool list dropped both (48 tools). Unproven: the fresh chat's start-up size; the Sonnet chat reads it (FLOOR
@@ -131,15 +131,64 @@ Findings, ranked by what they cost a chat:
 - Handover check, answered: RECORD "pre-flight ran on NAME" is a false alarm (the routine-writing line added to
   job-packs.md names `preflight.py`; no pre-flight ran). COST: get_session gave no usage figure again (no appcost line).
 
+## 5. Chat 3 results (29 Nov, Sonnet)
+- **Start-up size: 95k tokens (FLOOR line), still over 90k** (chat 2: 97k; the block took only 2-3k off).
+- **mcp__ names loaded in this chat's own tool list (always loaded, schemas in the start-up):**
+  - Firecrawl (server c48b1438...): mcp__c48b1438-a19b-4a97-9789-1cac9ceabdff__firecrawl_scrape, __firecrawl_search,
+    __alexandria_library_read, __alexandria_library_search. Named-only (deferred, name list only): firecrawl_agent,
+    _agent_status, _check_crawl_status, _crawl, _credit_usage, _developer_search, _feedback, _gov_search, _interact,
+    _interact_stop, _map, _monitor_* (9), _parse, _research_* (5), _save_skill, _search_feedback, _usage_dashboard,
+    jobs_search, people_company_enrich, people_company_search.
+  - Claude Code Remote (server claude-code-remote), all always loaded, the biggest left: mcp__claude-code-remote__add_repo,
+    archive_session, confirm_repository_trust, create_environment, create_session, create_trigger, delete_trigger,
+    fire_trigger, get_environment, get_event, get_session, get_trigger, interrupt_session, list_computer_folders,
+    list_environments, list_events, list_repos, list_sessions, list_triggers, read_documentation, register_repo_root,
+    request_computer_folder, request_credential, send_later, send_message, set_session_tags, set_session_title,
+    subscribe_pr_activity, switch_environment, unarchive_session, unsubscribe_pr_activity, unwatch_url,
+    update_environment, update_trigger, watch_url (35).
+  - **Still loaded: Firecrawl and Claude Code Remote.** TinyFish (server 193aa71a...) and Claude Docs (1a59c906...)
+    tools are gone, but their long "MCP Server Instructions" text is still in the opening message: the deny list removes
+    tools, not the instruction text. Sam kept Firecrawl on. Claude Code Remote is needed (chats open the next chat with it).
+  - Settings not changed (as told). Not added to the deny list: Remote is how chats chain; Firecrawl is Sam's.
+- **Next film comparison: not possible yet.** No chat in notes/ledger is dated after 29 Nov (newest rows 29 Nov:
+  patriots5, proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps
+  before first work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
+- **Handover check, settled:** FLOOR 95k = the above (the check asks to deny "an add-on back"; none came back, the two
+  blocked stay blocked, the rest are the two kept on purpose; the check's wording fits only a returned add-on, so this
+  FLOOR line stays until Sam decides on Remote/Firecrawl). COST: get_session shows only context_usage, no cost_usd, so
+  no appcost line can be written (same as chat 2).
+- **Branches named (not merged; logs and old work, none for R16):** trusting-babbage-a1n892 (plain-words example +
+  log), festive-archimedes-c2uemp (chainguard/plainwords logs), lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o,
+  upbeat-dirac-w16tn9 (logs, a settled waiting list), gta-v5-sound-draft (unrouted proposals), gta-chat46-build and
+  gta-chat31 (GTA logs, leanout.py), dreamy-fermi-vkhutz (gta_story_post.py).
+
+- **Added on resume (29 Nov, same chat):** the add-ons came back under new names in this chat's start-up: Firecrawl as
+  mcp__Firecrawl__* (4 always loaded, 31 by name), and the instruction text of "Finish" (TinyFish) and "Claude_Docs"
+  is in the start-up again. So the block may not hold for the new names (the FLOOR line's "may have a new name").
+  Not changed (told not to). For Sam to decide: add Finish and Claude_Docs by their new names to the project block.
+- Branch also named: admiring-galileo-3oorwx (source/handcheck.py, kittests_late_nov.py; not R16's, left for its own job).
+
+- **C1b built (Sam, 29 Nov, "drastically cut the areas that cost most"):** the project block list in .claude/settings.json
+  now also removes the app tools no film or chat-chain step uses: Artifact (3), plugin/skill suggesters, ScheduleWakeup,
+  connector/registry search, DesignSync, and 24 Claude Code Remote tools (triggers, environments, computer folders,
+  credentials, PR watching, tags, titles, interrupt, unarchive, send_later). Kept: SendUserFile (clips), create_session,
+  get_session, list_events, list_sessions, send_message, add_repo, register_repo_root, archive_session, read_documentation,
+  Firecrawl (Sam's picture search). Expected saving: the tool descriptions are the biggest block (~68k, app's); Artifact
+  and these ~24 are roughly 12-18k of it (estimate, not measured). Proof so far: the tools left this chat's list the
+  moment it was saved. Unproven: the next fresh chat's FLOOR line. Test: kittest startup_floor extended (green).
+  If a chat needs one back: remove its name from the list for that chat only.
+
 ## Where things stand
 - **Locked by Sam:** no film touched; add-on settings unchanged until Sam's wider plan (C1 paused).
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
   check; Every rule and fix is for all films.
 - **Done (29 Nov, chat 2):** C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
   once and green (section 4). The "unexplained" reminders were mostly a counting fault, now fixed.
-- **Next:** Sonnet chat: once the next film has chats on record, compare its cost per chat with 1.9% of a week and the
-  start card's steps-to-first-work (ledger start.work_step) with 17-40 before. C1 paused: chat 1 brings Sam a wider start-up plan.
+- **Next:** (chat 3 found no new film yet, section 5) Sonnet chat: once a film has chats dated after 29 Nov, compare its cost per chat with 1.9% of a week and the
+  start card's steps-to-first-work (ledger start.work_step) with 17-40 before. C1 paused (chat 2 note, section 4).
 - **Needs Sam:** nothing.
 - **Read:** guides/job-packs.md, A tool job; this file's section 4.
 - **Open rule requests:** none.
 - **For Claude:** stepcost.py split(), stepcost.routine_words_fault, handover.start_card, handover.routine_faults, handover.floor_faults; ledgers notes/ledger/*.json.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.98% of a week (2026-11-29)
