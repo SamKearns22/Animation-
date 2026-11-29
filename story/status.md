@@ -1,3 +1,3 @@
-The Patriot 5: pre-flight down from 20 faults to 1; the checks now judge what is really on screen (shared fix).
-Next: chat 18 (Opus, medium) fixes the last boat overlap, pre-flight to a pass, then chat 19 (Sonnet) renders the animatic.
-Needs Sam: notes on the climb clip and the animatic; the dark-walls answer.
+patriots5: chat 18 fixed the overlap check's records for the boat; one overlap at shots 8/10 still open.
+Next: chat 19 (Opus) finishes it and the full pre-flight, then the animatic on Sonnet.
+Needs Sam: notes on the climb clip, the eyes sheet and the gate stills.

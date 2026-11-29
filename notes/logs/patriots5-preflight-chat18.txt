@@ -1,0 +1,9 @@
+skipped (the film has no effects, props; HAS): real sizes (props)
+exceptions: 1 (every one in the report file)
+WARNING: 12 new or changed thing(s) never on a rough (rule 11): person tommo, person officer, person guard2, place cell_front, place cell_side, place cell_grate_in, place cell_grate_out, place cell_behind ...: python3 source/rough.py sheet patriots5 OUT.jpg, send it, then `sent`
+the kits hand the checks 7 input(s) (python3 source/kitinputs.py patriots5 lists them)
+shared checks: 4 fault(s)
+info: shots over 8 s (fine when chosen): 6 9.2 s
+quick check (--text): 1 fault(s)
+ + 1 shown on the last quick check, unchanged, still faults (said once: drawing)
+(no pass stamp: the render still needs the full pre-flight)
