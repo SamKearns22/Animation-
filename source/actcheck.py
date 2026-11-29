@@ -24,6 +24,7 @@ MAP
 
     python3 source/actcheck.py FILM                 every ACT_ROWS row of the film
     python3 source/actcheck.py FILM SHOT WHO [KIND]  one row (the whole shot)
+  gate ............. gate(name): finish.py stops an animatic unless the last full run was on this code, all PASS
 """
 import importlib
 import os
@@ -160,6 +161,40 @@ def faults(film):
     return [row_fault(film, *r) for r in getattr(film, 'ACT_ROWS', [])]
 
 
+STAMPS = os.path.join(os.path.dirname(HERE), 'notes', 'passes')
+
+
+def _stamp_path(name):
+    return os.path.join(STAMPS, f'{name.replace("_", "-")}-acting.json')
+
+
+def write_stamp(name, lines):
+    import film_engine
+    os.makedirs(STAMPS, exist_ok=True)
+    import json
+    with open(_stamp_path(name), 'w') as fh:
+        json.dump({'code': film_engine.code_hash(), 'lines': lines}, fh)
+
+
+def gate(name):
+    """The animatic's stop (Sam was told, 29 Nov: weak acting stops an animatic): None when the last full actcheck
+    ran on this code and every row PASSED; else why not. A film with no ACT_ROWS is not stopped (no acting list);
+    COULD NOT TEST is a stop."""
+    film = importlib.import_module(name)
+    if not getattr(film, 'ACT_ROWS', None):
+        return None
+    import json
+    import film_engine
+    p = _stamp_path(name)
+    if not os.path.exists(p):
+        return f'the acting check has not run: python3 source/actcheck.py {name} (about 10 min)'
+    st = json.load(open(p))
+    if st.get('code') != film_engine.code_hash():
+        return f'the acting check ran on older code: python3 source/actcheck.py {name} (about 10 min)'
+    bad = [x for x in st.get('lines', []) if not x.startswith('PASS')]
+    return ('weak acting (actcheck): ' + ' | '.join(b[:160] for b in bad)) if bad else None
+
+
 def main(argv):
     film = importlib.import_module(argv[0])
     if len(argv) >= 3:
@@ -169,8 +204,9 @@ def main(argv):
     if not out:
         print(f'COULD NOT TEST: {argv[0]} has no ACT_ROWS (one per acting-list row: shot, who, talk|react)')
         return 1
+    write_stamp(argv[0], out)
     print('\n'.join(out))
-    return 1 if any(o.startswith('FAULT') for o in out) else 0
+    return 1 if any(not o.startswith('PASS') for o in out) else 0
 
 
 if __name__ == '__main__':

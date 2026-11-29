@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## patriots5.py (574 lines)
+## patriots5.py (639 lines)
 - 43: HERE (data)
 - 52: CAST (data)
 - 58: NAME (data)
@@ -19,70 +19,74 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 74: POP (data)
 - 75: BLINK9 (data)
 - 76: LINES (data)
-- 92: SHOT_MARKS (data)
-- 94: SHOT_CAST (data)
-- 98: ALLOWED_POPS (data)
-- 100: HOOK (data)
-- 101: KEEP_CLEAR (data)
-- 105: `scene_of` 
-- 113: `shot_of` 
-- 117: `_seg` 
-- 122: `_bump` 
-- 128: TRACK (data)
-- 134: `word_at` Film time line n reaches `word` (its syllables spread evenly over the stand-in time).
-- 143: `mouth_at` 'v:SHAPE' while who is speaking at film time t, else None.
-- 151: HEAD_LIFE (data)
-- 154: `head_life` Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
-- 173: NOD3 (data)
-- 174: OH (data)
-- 175: AKBAR (data)
-- 176: INVISIBLE (data)
-- 179: EYES6 (data)
-- 187: EYE_MOVE (data)
-- 188: BAR_HAND (data)
-- 191: `eyes6` The Patriot's eyes in shot 6 at shot time u (EYES6, eased; blinks from head_life stay on top).
-- 198: GEST6 (data)
-- 204: D (data)
-- 205: _PCS (data)
-- 208: `pieces` 
-- 214: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
-- 221: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u
-- 232: `_drawer` 
-- 238: NECK_AT_SILL (data)
-- 241: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
-- 251: `danny_seated` 
-- 263: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
-- 283: `sill_want` Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he
-- 295: `sill_hands` The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle
-- 308: `_patriot_sp` 
-- 316: HOLD_HEAD (data)
-- 319: `shot1` Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
-- 346: `_hold_head` The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath
-- 369: `shot2` 
-- 387: `shot3` 
-- 397: _TW (data)
-- 400: `shot4` 
-- 408: TOUCHED (data)
-- 411: `shot5` 
-- 422: `shot6` 
-- 435: OFFICERS (data)
-- 436: OFF_D (data)
-- 439: `officers` 
-- 462: `shot7` 
-- 469: `shot9` 
-- 482: `shot11` 
-- 490: _BOAT (data)
-- 493: `boat` 
-- 504: `shot8` 
-- 508: PUSH10 (data)
-- 511: `shot10` Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut.
-- 521: SHOT_FN (data)
-- 525: `picture` 
-- 530: `frame_image` 
-- 535: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
-- 540: `final` 
-- 548: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
-- 558: `main` 
+- 94: ACT_ROWS (data)
+- 96: SHOT_MARKS (data)
+- 98: SHOT_CAST (data)
+- 102: ALLOWED_POPS (data)
+- 104: HOOK (data)
+- 105: KEEP_CLEAR (data)
+- 109: `scene_of` 
+- 117: `shot_of` 
+- 121: `_seg` 
+- 126: `_bump` 
+- 132: TRACK (data)
+- 138: `word_at` Film time line n reaches `word` (its syllables spread evenly over the stand-in time).
+- 147: `mouth_at` 'v:SHAPE' while who is speaking at film time t, else None.
+- 155: HEAD_LIFE (data)
+- 158: `head_life` Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
+- 177: NOD3 (data)
+- 178: OH (data)
+- 179: AKBAR (data)
+- 180: INVISIBLE (data)
+- 183: EYES6 (data)
+- 191: EYE_MOVE (data)
+- 192: BAR_HAND (data)
+- 195: `eyes6` The Patriot's eyes in shot 6 at shot time u (EYES6, eased; blinks from head_life stay on top).
+- 202: GEST6 (data)
+- 208: D (data)
+- 209: _PCS (data)
+- 212: `pieces` 
+- 218: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
+- 225: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u
+- 236: `_drawer` 
+- 242: NECK_AT_SILL (data)
+- 245: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
+- 255: `danny_seated` 
+- 267: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
+- 287: `sill_want` Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he
+- 299: `sill_hands` The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle
+- 312: `_patriot_sp` 
+- 320: HOLD_HEAD (data)
+- 323: `shot1` Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
+- 375: MOON_LIFT (data)
+- 378: `moon_on` Note 25 (Sam, 29 Nov): "increase brightness of moonlight around P so viewer can see him clearer": a soft
+- 393: `_startle` Note 24: Danny jumps out of his skin: shoulders up round his ears, both hands fly up off his lap, fingers
+- 411: `_hold_head` The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath
+- 434: `shot2` 
+- 452: `shot3` 
+- 462: _TW (data)
+- 465: `shot4` 
+- 473: TOUCHED (data)
+- 476: `shot5` 
+- 487: `shot6` 
+- 500: OFFICERS (data)
+- 501: OFF_D (data)
+- 504: `officers` 
+- 527: `shot7` 
+- 534: `shot9` 
+- 547: `shot11` 
+- 555: _BOAT (data)
+- 558: `boat` 
+- 569: `shot8` 
+- 573: PUSH10 (data)
+- 576: `shot10` Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut.
+- 586: SHOT_FN (data)
+- 590: `picture` 
+- 595: `frame_image` 
+- 600: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
+- 605: `final` 
+- 613: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
+- 623: `main` 
 
 ## patriots5_cast.py (767 lines)
 - 28: HERE (data)

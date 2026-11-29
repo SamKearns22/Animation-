@@ -235,6 +235,11 @@ def main():
         why = kitstamps.finish_gate()             # ones run first
         if why:
             __import__('override').refuse('finish REFUSED (kit tests): ' + why)
+    if not final:                                 # Sam, 29 Nov (weak acting): an animatic is stopped while the
+        import actcheck                           # acting check has not passed on this code (COULD NOT TEST stops too)
+        why = actcheck.gate(name[0])
+        if why:
+            __import__('override').refuse('finish REFUSED (acting, rule 74): ' + why)
     film = load_film(name[0])
     if not hasattr(film, 'caption_at'):
         sys.exit(f'finish REFUSED (rule 62): {name[0]}.py has no caption_at(t), so the film would go out with no '

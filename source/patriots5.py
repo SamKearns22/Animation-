@@ -252,7 +252,8 @@ def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
 
 
-def danny_seated(view, t, lean, head_dy, face, pose=None):
+def danny_seated(view, t, lean, head_dy, face, pose=None, head_turn=0.0):
+    """head_turn: degrees the head turns from the body (note 24: he looks about with his head, not only his eyes)."""
     import stepup as SU
     sp, j, R, heading, feet, planted = PCell.seated(face, lean, head_dy)
     if pose:
@@ -261,7 +262,8 @@ def danny_seated(view, t, lean, head_dy, face, pose=None):
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
     j['chair_draw'] = lambda *a, **k: None
     cam = B.Cam(1.0, 540, 960)
-    return (lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j)), R[0], R[1]
+    hy = yaw + head_turn if head_turn else None
+    return (lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j, head_yaw=hy)), R[0], R[1]
 
 
 def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
@@ -317,6 +319,7 @@ def _patriot_sp(mood, t, extra=None):
 
 
 # ================================================================================================= shot 1
+LOOK_TURN = 32.0                                          # note 24: degrees the head turns as his eyes look about
 HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
 
 
@@ -357,7 +360,8 @@ def shot1(t):
         else:
             face['mouth'] = 'v:etc'                          # lips still apart as he looks about
     draw, rx, rd = danny_seated('cell_front', t, lean, head, face,
-                                pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt))
+                                pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt),
+                                head_turn=LOOK_TURN * look if jolt > 0.05 else 0.0)   # note 24: the head turns with the eyes
     actors = [(draw, rx, rd)]
     if u >= POP:                                             # his head pops up from below the sill, overshoots
         k = _seg(u, POP, POP + 0.14)
