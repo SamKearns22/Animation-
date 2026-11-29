@@ -9,3 +9,7 @@ To reply, call the send_message tool of the Claude Code Remote MCP server with s
 </cross-session-message>
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-29T17:52:43
+In the tower scene, the Patriot should be looking into the window rather than looking down
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
