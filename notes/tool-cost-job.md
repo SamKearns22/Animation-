@@ -68,3 +68,8 @@ body and arm over the wall, the drainpipe), in 35 s, the close-up on the hand wh
 - fn.py: ~10 grep-then-sed pairs become one step, and ~40% less code text = **~$0.45**
 - **Total ~$1.45 of a typical $7-9 fixing chat (about 15-20%)**, if chats use the tools; quality unchanged (same checks,
   full size kept wherever two things meet).
+
+## Sam's answers (29 Nov, chat 2)
+- Measure the add-ons' share of the start-up reading: dropped. This chat started at 54k tokens against ~100k for the
+  morning's fixing chats (the R16 job's add-on block, very likely); the next film's chats confirm it.
+- "Chats hand over before a long wait instead of staying open": Sam said N. Do not ask again.
