@@ -108,3 +108,5 @@ Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 - Chat 15 handover answers: RECORD: pre-flight was not run in chat 15 (its record is empty for that reason); it is chat 16's first step. READ: chat 16 renders the animatic (no notes to fix), so its pack is "Checks and animatic", not the fix pack. Shot board (rule 11): not sent; Sam has seen every view as stills (chats 7-13c) and said "Proceed" to the animatic, so chat 16 makes the board (rough.py board) and marks it sent with the animatic only if pre-flight insists.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 42.26% of a week (2026-11-29)
+
+finder reach: linecheck.py, patriots5_tower.py, places_rooms.py, shoulder_tower.py, walking_boat.py (chat 17: no note from Sam; pre-flight faults in the shared checks, found by following the check's records from cover.py, which the finder is not built to reach)
