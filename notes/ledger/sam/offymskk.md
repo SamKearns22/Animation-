@@ -23,3 +23,6 @@ If you implemented all of your suggestions, what would be the effect on the para
 ### 2026-11-29T23:50:33
 If you accomplish this work, please tell me whether the following statements would be true. Every check is useful, tested, and verified. Every check we do has a purpose and a place. Every check we do is as cost efficient as it can possibly be. Every check we do is as quick as it can possibly be.
 
+### 2026-11-29T23:51:35
+How can you bring the work you're proposing more in line with the statements I just made?
+
