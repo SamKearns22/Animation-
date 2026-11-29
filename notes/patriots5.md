@@ -126,5 +126,7 @@ Decisions made: moved to notes/archive/patriots5-notes.md (28 Nov). Kept: Sam 27
 
 Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 37.74% of a week (2026-11-29)
 - Chat 15 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 37.74% of a week (2026-11-29)
+- Chat 15 handover answers: RECORD: pre-flight was not run in chat 15 (its record is empty for that reason); it is chat 16's first step. READ: chat 16 renders the animatic (no notes to fix), so its pack is "Checks and animatic", not the fix pack. Shot board (rule 11): not sent; Sam has seen every view as stills (chats 7-13c) and said "Proceed" to the animatic, so chat 16 makes the board (rough.py board) and marks it sent with the animatic only if pre-flight insists.
