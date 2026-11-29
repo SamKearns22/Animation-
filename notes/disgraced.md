@@ -67,7 +67,6 @@ Open until answered. Hook Text: Sam provides it (not asked for any wording).
 Open rule requests: none.
 Branches named, not merged (they hold only log files or other films' work, nothing for this film): claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/instructions-cleanup-ch2, claude/cool-mccarthy-iu3mp2, claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.1% of a week (2026-11-29)
 
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
@@ -101,3 +100,5 @@ Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikime
 | 8 "Really, really good broadcaster." | Huw | single | quietly proud | one slow nod | "good" |
 
 Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tiredness only in the last part (shots 7-8). Acting list rows changed to match.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.99% of a week (2026-11-29)
