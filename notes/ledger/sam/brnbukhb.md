@@ -71,3 +71,6 @@ Y.
 ### 2026-11-29T22:29:38
 How long? It's been 27 mins
 
+### 2026-11-29T22:30:29
+Continue. Not sure why render time for animatics has ballooned so much.
+
