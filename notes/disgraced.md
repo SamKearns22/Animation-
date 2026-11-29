@@ -37,10 +37,15 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 Open until answered. Hook Text: Sam provides it (not asked for any wording).
 
 ## Where things stand
-Done: brief, Plan, Sam's answers (29 Nov), override (kit-test wait and handover check skipped, logged), Huw Edwards face started (77%). Next: Sonnet, wait for Sam's answers, then acting list, people and room drawn alone. Needs Sam: the questions message; his voice recordings; the Hook Text.
-Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Huw right.
-
-Screenplay and title: given 29 Nov 2026 (the film's start: kit tests, rule 90)
+- **Rules that bite next:** 74 (acting list ticked before the animatic), 89 (fresh-eye critique of new drawings, not run yet), 24 (costs against the estimate).
+- **Done:** Plan (14.7%), Sam's answers, Huw face (pick B), cast, living room (places kit, 3 views), two-shot turned to camera (Sam), acting list (Sam: journalist not tired until the last part), performance layer `source/disgraced.py` (`state`, `frame_at`, `clip`) on STAND-IN line times: mouths, blinks, nods, journalist's shaping hands ('shape', move to shared), lean-in and slump.
+- **Spent against the estimate:** chat 2 about 1.3% of the week (cast+sets+moves partly); estimate 14.7%.
+- **Next (Sonnet, medium):** look at the performance as a viewer (phone size, then full size on hands and chairs), run the fresh-eye critique of the two people (critique.py), fix, then offer Sam an animatic (needs his takes for timing: words.py; Hook Text is Sam's, ask if none).
+- **Needs Sam:** his voice recordings; the Hook Text (he provides). Line 8 plan: the silence on the two-shot, "Really, really good broadcaster" on Huw alone, then back to the two-shot (Sam said "both").
+- **Read:** job-packs Build + Checks and animatic; satire.md Before every render.
+- **Open rule requests:** rule on finding photos of real people myself (Sam's yes pending, notes/learn/photos/).
+- **Locked by Sam:** every script line and its order; opening two-shot returned to for "say it with me"; journalist LEFT, Huw RIGHT; cameras two (both turned to camera), huw, jour; Huw is Huw Edwards (Huw, not Hugh).
+- **For Claude:** `python3 source/disgraced.py frame OUT.jpg T` / `clip OUT.mp4 T0 T1` / `stills DIR`; people story/disgraced-people.txt; room story/disgraced-places.txt; face pick references/faces/huw-edwards/pick (B); shared pose 'armchair, head level'. Red shared kit tests are not this film's.
 
 ## Kit found at the start
 (kitfilm begin, 29 Nov: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
