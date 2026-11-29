@@ -168,6 +168,16 @@ Findings, ranked by what they cost a chat:
   Not changed (told not to). For Sam to decide: add Finish and Claude_Docs by their new names to the project block.
 - Branch also named: admiring-galileo-3oorwx (source/handcheck.py, kittests_late_nov.py; not R16's, left for its own job).
 
+- **C1b built (Sam, 29 Nov, "drastically cut the areas that cost most"):** the project block list in .claude/settings.json
+  now also removes the app tools no film or chat-chain step uses: Artifact (3), plugin/skill suggesters, ScheduleWakeup,
+  connector/registry search, DesignSync, and 24 Claude Code Remote tools (triggers, environments, computer folders,
+  credentials, PR watching, tags, titles, interrupt, unarchive, send_later). Kept: SendUserFile (clips), create_session,
+  get_session, list_events, list_sessions, send_message, add_repo, register_repo_root, archive_session, read_documentation,
+  Firecrawl (Sam's picture search). Expected saving: the tool descriptions are the biggest block (~68k, app's); Artifact
+  and these ~24 are roughly 12-18k of it (estimate, not measured). Proof so far: the tools left this chat's list the
+  moment it was saved. Unproven: the next fresh chat's FLOOR line. Test: kittest startup_floor extended (green).
+  If a chat needs one back: remove its name from the list for that chat only.
+
 ## Where things stand
 - **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working

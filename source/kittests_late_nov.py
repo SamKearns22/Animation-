@@ -1541,4 +1541,14 @@ def startup_floor():
         open(p, 'w').write('{"hooks": {}}')
         if not any('block' in f for f in handover.floor_faults(floor_k=85, settings=p)):
             out.append('a settings file without the block not named')
+    # Sam, 29 Nov: "drastically cut the areas that cost most": the unused app tools are blocked here too
+    sj = J.load(open(os.path.join(os.path.dirname(HERE), '.claude', 'settings.json')))['permissions']['deny']
+    for need in ('Artifact', 'mcp__claude-code-remote__create_trigger', 'mcp__claude-code-remote__create_environment',
+                 'mcp__Finish', 'mcp__Claude_Docs'):
+        if need not in sj:
+            out.append(f'{need} not on the project block list')
+    for keep in ('SendUserFile', 'mcp__claude-code-remote__create_session', 'mcp__claude-code-remote__get_session',
+                 'mcp__claude-code-remote__add_repo'):
+        if keep in sj:
+            out.append(f'{keep} must stay available (clips, chat chain)')
     return not out, '; '.join(out) or 'a 97k start and a missing block named; an 85k start passes'
