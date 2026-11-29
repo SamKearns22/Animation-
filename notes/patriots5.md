@@ -14,7 +14,7 @@ The joke (Sam): The Patriot and his crew of balaclava'd PP men try to break Tomm
 - **Next:** on Sam's Y to animatic 6: Sonnet: `final animations/drafts/patriots5-animatic-clean.mp4 --small --redo 1 --redo 2 --redo 6 --redo 8 --redo 10`, critique (rule 89), finish.py, send. Up to three critique rounds were not run on the clips (clips only); the critique runs on the animatic.
 - **Needs Sam:** Y/N animatic 6; the officers' eyes (1 = a little bigger (pick), 2 = keep).
 - **Read:** the checks-and-animatic pack in guides/job-packs.md.
-- **Open rule requests:** none. Still to build (noted in rows 17-20): a reach-lands-in-the-middle picture check; 'does the named action read' in the critique list; a face-changes-per-phrase check; 'where is each mover going' on the brief list. Move to shared: boat_clip.path and zoom_crop (row 20). Branches named, not merged: as chat 19.
+- **Open rule requests:** none. Still to build (noted in rows 17-20): a reach-lands-in-the-middle picture check; 'does the named action read' in the critique list; a face-changes-per-phrase check; 'where is each mover going' on the brief list. Move to shared: boat_clip.path and zoom_crop (row 20). Branches named, not merged (old, logs or unrelated): claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31. Quick check did not finish in 10 min this chat: the animatic render's picture checks cover it.
 - **For Claude:** python3 source/patriots5.py final OUT --small [--redo SHOT]; python3 source/page.py patriots5 show "the note" --shot S --at T --who W.
 
 ## Plan extras (rules 24-26): moved to notes/archive/patriots5-notes.md (chat 16)
@@ -108,11 +108,11 @@ Decisions made: moved to notes/archive/patriots5-notes.md (28 Nov). Kept: Sam 27
 
 Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 
-- Chat 15 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
 
-- Chat 15 handover answers: RECORD: pre-flight was not run in chat 15 (its record is empty for that reason); it is chat 16's first step. READ: chat 16 renders the animatic (no notes to fix), so its pack is "Checks and animatic", not the fix pack. Shot board (rule 11): not sent; Sam has seen every view as stills (chats 7-13c) and said "Proceed" to the animatic, so chat 16 makes the board (rough.py board) and marks it sent with the animatic only if pre-flight insists.
 
 
 finder reach: linecheck.py, patriots5_tower.py, places_rooms.py, shoulder_tower.py, walking_boat.py (chat 17: no note from Sam; pre-flight faults in the shared checks, found by following the check's records from cover.py, which the finder is not built to reach)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 43.53% of a week (2026-11-29)
+- Chat 20 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 43.84% of a week (2026-11-29)

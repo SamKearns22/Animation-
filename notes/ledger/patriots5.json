@@ -13909,6 +13909,10 @@
   {
    "date": "2026-11-29",
    "spent": 43.53
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 43.84
   }
  ],
  "notes_tags": {
@@ -13916,10 +13920,10 @@
   "13": "-",
   "14": "-",
   "16": "blankcheck existed (shot 4) but a practice clip runs no checks and the gate stills never went through it",
-  "17": "pending: why no check saw it (a reach should land on the target's centre)",
-  "18": "pending",
-  "19": "pending",
-  "20": "pending"
+  "17": "why missed: shot 2 posed the reach by joint angles (danny_sill lerp), never by contact, so no check measured where the palms landed; and he stood 0.4 m back, right of the window from this camera",
+  "18": "why missed: no check asks whether an action reads as the feeling the script names (the critique was skipped on animatic 5, and a deep forward lean seen front on squashes the flat body, which no check measures)",
+  "19": "why missed: the eyes held one face for 9 s (brow_up 0.02, lid4 0.25 constant) and no check asks whether a speaker's face changes with his phrases; the free hand often sat at the window's edge, half hidden",
+  "20": "why missed: the boat's path was planned as a crossing with no destination; no check asks where a moving thing is going and whether the shot shows it arriving there (the gate is on the lens's side, so 'towards the gate' means nearer, not further right)"
  },
  "critique": {
   "passes": [
