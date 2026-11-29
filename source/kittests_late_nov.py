@@ -1461,3 +1461,69 @@ def hand_check_box_over_the_edge():
     except Exception as e:
         return False, f'a box over the edge stops the check: {e}'
     return True, 'a box hanging over the frame edge is clipped, no crash'
+
+
+@test
+def drawn_frames_are_kept():
+    """Sam's Y, 29 Nov (the patriots5 animatic crashed at frame ~340 in a check and the re-run drew all 557 again, 27
+    minutes twice): a made-up 12-frame film crashes while drawing; the re-run on the same code draws ONLY the frames
+    that were not finished; a named faulty frame (--redo-frames) is drawn alone; changed drawing code draws all."""
+    import tempfile
+    import numpy as np
+    from PIL import Image
+    import film_engine as E
+    from mossad_audio import write_wav
+    d = tempfile.mkdtemp()
+    calls = os.path.join(d, 'calls')
+    os.makedirs(calls)
+    state = {'crash': True}
+
+    def pic(t):
+        i = int(round(t * 12))
+        open(os.path.join(calls, f'{len(os.listdir(calls)):03d}-{i}'), 'w').close()
+        if state['crash'] and i == 7:
+            raise RuntimeError('a check broke on frame 7')
+        return Image.new('RGB', (216, 384), (150 + i, 190, 225))
+
+    def go(fake_code=None):
+        for f in os.listdir(calls):
+            os.remove(os.path.join(calls, f))
+        old = E._code_print
+        if fake_code:
+            E._code_print = lambda: fake_code
+        try:
+            E.render('kittest-keep', os.path.join(d, 'k.mp4'), size=(216, 384), ss=1, fps=12, dur=1.0, picture=pic,
+                     overlay=lambda im, t: im, shot_of=lambda t: 'a', sound=lambda: np.zeros(48000, np.float32),
+                     write_wav=write_wav, set_ss=lambda v: None, crf=1, preset='ultrafast', stamp=False, lock=False,
+                     look=False)
+        finally:
+            E._code_print = old
+        return sorted(int(f.split('-')[1]) for f in os.listdir(calls))
+
+    real = os.environ.get('FILM_CACHE')
+    saved_argv = list(sys.argv)
+    os.environ['FILM_CACHE'] = d
+    try:
+        try:
+            go()
+        except Exception:
+            pass
+        cache = os.path.join(d, 'kittest-keep-216x384-ss1')
+        done = sorted(int(f[:4]) for f in os.listdir(cache) if f.endswith('.code'))
+        state['crash'] = False
+        again = go()
+        redrawn_done = [i for i in again if i in done]
+        only_missing = sorted(again) == [i for i in range(12) if i not in done]
+        sys.argv = saved_argv + ['--redo-frames', '3']
+        one = go()
+        sys.argv = list(saved_argv)
+        changed = go('other-code')
+    finally:
+        sys.argv = saved_argv
+        if real is None:
+            os.environ.pop('FILM_CACHE', None)
+        else:
+            os.environ['FILM_CACHE'] = real
+    ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and len(changed) == 12
+    return ok, (f'crash left {len(done)} frames kept; re-run drew {again}; one named frame drew {one}; '
+                f'changed code drew {len(changed)}')
