@@ -27,3 +27,8 @@ They look great. Continue the build
 ### 2026-11-29T20:30:34
 Yes on all but make them in the same position on the wide shot which currently has them side on instead of 'documentary style' conversation showing themselves towards the camera, as you have done correctly in the individual shots
 
+### 2026-11-29T20:33:16
+1. Not tired yet, save that for the last part
+
+Otherwise good
+
