@@ -600,8 +600,9 @@ def draw(img, p, sp, t, view, hx, hy):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
         brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick)
         nose(p, f, L, skin, prof)
-        fm, Lm = mouth_frame(f, L)                            # the lips on the teeth's arch (Sam 29 Nov, note 1)
-        mouth(p, fm, Lm, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))
+        fm, Lm = mouth_frame(f, L)            # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
+        mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
+        #                                       the talking shapes "look fine, you don't need to change that")
     P.hair(img, p, f, L, sp)
     if not sp.get('ears_hidden'):                             # long hair falls over them (Sam, 11 Nov: ears
         ear(p, f, skin)                                       # drawn on top of the hair)
@@ -670,58 +671,11 @@ def brows(p, f, L, col, raise_, frown, thick=0.05):
         p.poly(curve(f.pts([(sgn * u, v) for u, v in uv]), 3), col, None)
 
 
-class Wrapped:
-    """A pen that carries a feature designed front-on (person units, centred on 0, 0) round the turned head: every
-    point goes through the face's own frame f at (u0 + x / H, v0 + y / H), its edges cut every `step` units first so
-    a straight lip line bends with the cheek. The near half stays long, the far half shortens towards the far cheek,
-    as the eyes, brows and resting lips already do.
-
-    Why (Disgraced, Sam 29 Nov; the same fault on May in Open Wounds): "I really don't like the static lips on our 3/4
-    animation figures. They are long and weird." The talking shapes were drawn flat, front-on, then squashed by ONE
-    amount about one point (squashed()): both halves the same length, the mouth a sticker that did not turn with the
-    face, every shape the same width as a front mouth. No check measured a turned mouth's halves (mouth_seen_faults
-    and kittest turned_mouth_wraps now do)."""
-
-    def __init__(self, p, f, u0, v0, step=2.0):
-        self.p, self.f, self.u0, self.v0, self.step = p, f, u0, v0, step
-
-    def __getattr__(self, k):
-        return getattr(self.p, k)
-
-    def _dense(self, pts, closed):
-        q = [tuple(map(float, v[:2])) for v in pts]
-        if closed and q:
-            q = q + [q[0]]
-        out = []
-        for (x0, y0), (x1, y1) in zip(q, q[1:]):
-            n = max(1, int(math.hypot(x1 - x0, y1 - y0) / self.step))
-            out += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
-        if not closed and q:
-            out.append(q[-1])
-        return out
-
-    def _map(self, pts):
-        return [self.f(self.u0 + x / H, self.v0 + y / H) for x, y in pts]
-
-    def poly(self, pts, fill, line=INK, lw=4, *a, **k):
-        return self.p.poly(self._map(self._dense(pts, True)), fill, line, lw, *a, **k)
-
-    def line(self, pts, colr=INK, lw=4, *a, **k):
-        return self.p.line(self._map(self._dense(pts, False)), colr, lw, *a, **k)
-
-    def ell(self, cx, cy, rx, ry, fill, line=INK, lw=4, rot=0, n=40):
-        c, s = math.cos(rot), math.sin(rot)
-        pts = [(cx + rx * math.cos(a) * c - ry * math.sin(a) * s, cy + rx * math.cos(a) * s + ry * math.sin(a) * c)
-               for a in np.linspace(0, 2 * math.pi, max(12, n // 2), endpoint=False)]
-        return self.p.poly(self._map(pts), fill, line, lw)
-
-
-MOUTH_DY = -6.0                  # the talking shape's centre above the lips' parting line (person units), as before
 ARCH = 0.10                      # the mouth's corners sit this far behind its middle (face heights): the lips wrap
 #                                  the teeth's arch, so on a turned face the far corner tucks in behind the cheek
-TURN_MW = 0.27                   # a turned face's resting lips no wider than this (face heights): about the talking
-#                                  shapes' width (mouths.draw, 44 units of 172), so the mouth never grows long between
-#                                  words; the measured width (Huw 0.38) stays on the front face
+TURN_MW = 0.20                   # a turned face's CLOSED lips no wider than this (face heights; Huw measured 0.38):
+#                                  Sam 29 Nov, on the closed mouths: "the lips just seem a bit long". 0.27, 0.23 and
+#                                  0.20 tried side by side on both men; the front keeps the measured width
 
 
 class Arch:
@@ -752,12 +706,15 @@ def mouth_frame(f, L):
 
 
 def mouth(p, f, L, sp, lip_c, rest):
-    """A turned face's mouth: a talking shape (mouths.draw) carried round the head on the face's own frame (Wrapped:
-    the far half shorter, bending with the cheek), else rest() (its own lips, already drawn through f)."""
+    """A turned face's mouth: a talking shape (mouths.draw) narrowed round the head, else rest() (its own closed lips,
+    drawn on the arch frame: mouth_frame)."""
     m = sp.get('mouth', 'rest')
     if isinstance(m, str) and m.startswith('v:') and m != 'v:rest':
         import mouths
-        mouths.draw(Wrapped(p, f, 0.0, L['lip13'] + MOUTH_DY / H), dict(sp, lips=True, lip_c=lip_c), 0.0, 0.0, m[2:])
+        u = -L['mw'] * 0.22 * f.s                             # the mouth's middle, nearer the corner we see
+        cx, my2 = f(u, L['lip13'])
+        with squashed(p, cx, max(0.4, f.k(u, L['lip13']))):
+            mouths.draw(p, dict(sp, lips=True, lip_c=lip_c), cx, my2 - 6, m[2:])
         return True
     rest()
     return False

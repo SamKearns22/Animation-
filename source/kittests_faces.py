@@ -611,8 +611,8 @@ def turned_mouth_not_long():
     """Rule 30, a repeat note (Sam, 29 Nov, Disgraced: "I really don't like the static lips on our 3/4 animation
     figures -- it was the same with May in Open Wounds. They are long and weird."). The turned head carried the
     front's measured lip width onto the turned face, flat: Huw's resting lips ran 46% across his face, the far corner
-    3% from the far cheek's edge. turnhead.mouth_frame (the teeth's arch, TURN_MW) and Wrapped (talking shapes carried
-    round the head) fix it; turnhead.mouth_seen_faults sees it. Fails on the old drawing, passes on the new."""
+    3% from the far cheek's edge. turnhead.mouth_frame (the closed lips on the teeth's arch, no wider than TURN_MW) fixes
+    it (the talking shapes Sam likes are unchanged); turnhead.mouth_seen_faults sees it. Fails on the old drawing, passes on the new."""
     import disgraced as D
     import turnhead as TH
     new = D.mouth_faults()
@@ -652,3 +652,21 @@ def turned_eyes_on_target():
         got[name] = filmkit.check_eyelines(allow=D.LOOK_AWAY)
     ok = not got['new'] and any('eyes turned away' in x for x in got['old'])
     return ok, f'new: {got["new"][:1] or "no fault"}; old: {got["old"][:1] or "not caught"}'
+
+
+@test
+def new_film_on_sitting_body():
+    """Disgraced (Sam, 29 Nov, on the knee lumps: "The sitting issue shouldn't be there -- that's why we have the
+    sitting kit"): a new film's named people sit on the sitting kit's body tool (seat_solid 'body') from the start;
+    films with a people file before 29 Nov keep theirs. Fails when Disgraced is treated as an old film (as it was)."""
+    import people
+    now = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
+    keep = people.BEFORE_BODY
+    people.BEFORE_BODY = keep + ('disgraced',)
+    try:
+        old = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
+    finally:
+        people.BEFORE_BODY = keep
+    mil = {w: sp.get('seat_solid') for w, sp in people.load('milburn').items()}
+    ok = set(now.values()) == {'body'} and set(old.values()) == {None} and set(mil.values()) == {None}
+    return ok, f'Disgraced now {now}; as an old film {old}; Milburn (posted) {set(mil.values())}'

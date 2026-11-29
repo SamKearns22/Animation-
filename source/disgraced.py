@@ -250,6 +250,10 @@ def audits(step=0.25):
     for i in range(int(DUR / step)):
         frame_at(i * step)
     faults = filmkit.check_eyelines(allow=LOOK_AWAY)
+    seat = C.seat_for('armchair')
+    seat = seat() if callable(seat) else seat
+    for who in ('huw', 'journalist'):
+        faults += [f'HANDS: {who}: {f}' for f in C.armrest_end_faults(seat, C.spec_armrests_level(_setup()['P'][who], seat))]
     return faults + mouth_faults()
 
 
