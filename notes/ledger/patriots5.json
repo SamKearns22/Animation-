@@ -12138,6 +12138,882 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "4cfa720a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.22,
+   "src": "estimate",
+   "sid": "session_01GznaASUGcsxhzG2zyc4Hrv",
+   "steps": 124,
+   "hist_k": 280,
+   "kinds": {
+    "film-file search": 9.5,
+    "tool search": 15.9,
+    "whole-file .py read": 0.9,
+    "renders": 2.1,
+    "pictures": 3.8,
+    "reading chat records": 0.6,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "edit results": 3.8,
+    "running checks and tools": 2.1,
+    "reading notes": 0.8,
+    "reading kit code": 0.2,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 33.5,
+    "start-up reading": 23.8,
+    "messages and reminders": 1.4
+   },
+   "calls": {
+    "film-file search": 23,
+    "tool search": 55,
+    "whole-file .py read": 2,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 15,
+    "other": 28
+   },
+   "split": {
+    "usd": 8.1366,
+    "total": 8.1366,
+    "floor_k": 97,
+    "blocks": {
+     "start-up floor": 29.2,
+     "carried history": 27.8,
+     "Claude's words": 25.1,
+     "new writes": 18.0
+    },
+    "origins": {
+     "Claude's words": 41.2,
+     "start-up floor": 29.2,
+     "result: tool search": 13.4,
+     "result: film-file search": 7.3,
+     "result: pictures": 3.5,
+     "messages and reminders": 1.7,
+     "Claude's edits": 1.6,
+     "result: whole-file .py read": 1.3,
+     "result: other": 0.6,
+     "result: renders": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 29.2,
+     "thinking": 16.8,
+     "writing code": 14.2,
+     "reading kit code": 7.2,
+     "commands": 5.8,
+     "reading notes": 5.4,
+     "reading film code": 4.5,
+     "looking at pictures": 3.5,
+     "writing notes": 3.0,
+     "start-up and handover tools": 2.8,
+     "messages to Sam": 2.6,
+     "messages and reminders": 1.7,
+     "renders": 1.7,
+     "running checks and tools": 0.6,
+     "reading chat records": 0.4,
+     "helper and chat prompts": 0.3,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 97,
+    "work_step": 16,
+    "work_pct": 0.25,
+    "reads": [
+     [
+      "source/patriots5_cell.py",
+      2.8,
+      0.0784
+     ],
+     [
+      "notes/patriots5.md",
+      1.2,
+      0.0335
+     ],
+     [
+      "source/patriots5_cast.py",
+      1.2,
+      0.0332
+     ],
+     [
+      "source/patriots5_tower.py",
+      1.2,
+      0.0332
+     ],
+     [
+      "notes/patriots5-sets/gate_still.py",
+      1.0,
+      0.0278
+     ],
+     [
+      "notes/patriots5-sets/boat_clip.py",
+      1.0,
+      0.0278
+     ],
+     [
+      "notes/patriots5-sets/cell_still.py",
+      0.6,
+      0.0177
+     ],
+     [
+      "notes/patriots5-sets/view_still.py",
+      0.6,
+      0.0177
+     ],
+     [
+      "notes/patriots5-sets/grate_still.py",
+      0.6,
+      0.0177
+     ]
+    ],
+    "base_pct": 26.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 23
+    },
+    "other": {
+     "other": 5,
+     "shared:handover.py": 5,
+     "film notes": 8,
+     "shared:walking_boat.py": 2,
+     "shared:satire_template.py": 1,
+     "guides": 1,
+     "shared:milburn.py": 5,
+     "shared:film_engine.py": 2,
+     "shared:mouths.py": 2,
+     "shared:subtitles.py": 1,
+     "shared:preflight.py": 1,
+     "shared:views.py": 6,
+     "shared:acting_rig.py": 1,
+     "shared:sitting_c.py": 1,
+     "shared:moves.py": 1,
+     "shared:places_rooms.py": 5,
+     "shared:kittests.py": 1,
+     "shared:finish.py": 1,
+     "shared:people_parts.py": 1,
+     "shared:faces.py": 1,
+     "shared:kittests_body.py": 2,
+     "shared:headlife.py": 1,
+     "shared:views_d.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      175
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git branch --show-current; git checkout --detach origin/claude/create-claude-md-",
+      "",
+      9315
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaATNxAVNz3TNadp2eZN --film patriot",
+      "",
+      6599
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "/root/.claude/projects/-home-user-Animation-/4cfa720a-da06-516b-b8c8-64c9a2d2a1e",
+      "f=/root/.claude/projects/-home-user-Animation-/4cfa720a-da06-516b-b8c8-64c9a2d2a",
+      "",
+      990
+     ],
+     [
+      5,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "dump",
+      "",
+      558
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py /root/.claude/projects/-home-user-Animation-/4cfa720a-da06-51",
+      "python3 source/handover.py dump /root/.claude/projects/-home-user-Animation-/4cf",
+      "",
+      48
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/patriots5.md guides/job-packs.md",
+      "^## \\|^### ",
+      "",
+      1873
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "sed -n 56,90p notes/patriots5.md",
+      "",
+      4728
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "source/patriots5* notes/patriots5-sets/*.py source/patriots5*.py source/patriots",
+      "ls source/patriots5* notes/patriots5-sets/*.py; wc -l source/patriots5*.py notes",
+      "",
+      3038
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/patriots5_cell.py",
+      "sed -n 60,240p source/patriots5_cell.py",
+      "",
+      8146
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "notes/patriots5-sets/gate_still.py notes/patriots5-sets/boat_clip.py source/patr",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      7987
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/patriots5_cast.py source/patriots5_tower.py",
+      "sed -n 432,560p source/patriots5_cast.py; head -40 source/patriots5_tower.py",
+      "",
+      9606
+     ],
+     [
+      15,
+      "other",
+      "shared:walking_boat.py",
+      "notes/patriots5.md source/walking_boat.py",
+      "startle\\|arms jump\\|akbar",
+      "",
+      2709
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "story/patriots5-places.txt guides/kit-catalogue.md",
+      "^\\[view\\|^view\\|views",
+      "",
+      530
+     ],
+     [
+      17,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "^def \\|^class ",
+      "",
+      5762
+     ],
+     [
+      18,
+      "other",
+      "guides",
+      "source/*.py guides/job-packs.md",
+      "paint_with\\|PL.painter",
+      "",
+      781
+     ],
+     [
+      19,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py source/brexit_is_done.py",
+      "head -70 source/milburn.py; wc -l source/milburn.py source/brexit_is_done.py; gi",
+      "",
+      4372
+     ],
+     [
+      20,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py",
+      "^def \\|^# =====",
+      "",
+      5207
+     ],
+     [
+      21,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py source/film_engine.py",
+      "^def render",
+      "",
+      8083
+     ],
+     [
+      22,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "picture(\\|resize\\|set_ss\\|size\\|lock\\|preflight",
+      "",
+      1226
+     ],
+     [
+      23,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "^def _frame",
+      "",
+      3345
+     ],
+     [
+      24,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py source/film_engine.py",
+      "sed -n 264,300p source/milburn.py; sed -n 220,240p source/film_engine.py",
+      "",
+      2967
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "source/patriots5_tower.py",
+      "BEATS\\|^def \\|SECS",
+      "",
+      1885
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "sed -n 42,64p source/patriots5_cast.py; sed -n 176,272p source/patriots5_cast.py",
+      "",
+      7443
+     ],
+     [
+      27,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py",
+      "sed -n 153,262p source/milburn.py",
+      "",
+      6406
+     ],
+     [
+      28,
+      "other",
+      "shared:mouths.py",
+      "source/mouths.py source/subtitles.py source/figure.py",
+      "^def ",
+      "",
+      1478
+     ],
+     [
+      29,
+      "other",
+      "shared:mouths.py",
+      "source/mouths.py source/subtitles.py",
+      "sed -n 94,140p source/mouths.py; sed -n 99,110p source/subtitles.py; sed -n 246,",
+      "",
+      3351
+     ],
+     [
+      30,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py source/finish.py",
+      "caption_at\\|def \\|soundtrack\\|silent",
+      "",
+      3651
+     ],
+     [
+      31,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "getattr(\\(mod\\|main\\|film\\|m\\|F\\), '[A-Za-z_]*'",
+      "",
+      450
+     ],
+     [
+      32,
+      "other",
+      "shared:views.py",
+      "source/views.py source/people_parts.py",
+      "j\\.get('[a-z_]*'",
+      "",
+      558
+     ],
+     [
+      33,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "^def person",
+      "",
+      31
+     ],
+     [
+      34,
+      "other",
+      "shared:views.py",
+      "source/views.py source/people_parts.py source/body.py",
+      "def person",
+      "",
+      30
+     ],
+     [
+      36,
+      "other",
+      "shared:views.py",
+      "source/*.py source/views.py source/people_parts.py source/body.py source/figure.",
+      "^def person\\b\\|^def person(",
+      "",
+      976
+     ],
+     [
+      37,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py source/milburn",
+      "^person\\|person = \\|^def person\\|import.*person",
+      "",
+      753
+     ],
+     [
+      38,
+      "other",
+      "shared:acting_rig.py",
+      "source/acting_rig.py source/acting.py",
+      "j.get(\\|j\\[",
+      "",
+      245
+     ],
+     [
+      39,
+      "other",
+      "shared:sitting_c.py",
+      "source/sitting_c.py source/moves.py source/views*.py source/people_parts*.py sou",
+      "shrug",
+      "",
+      510
+     ],
+     [
+      40,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/views.py",
+      "'sh_dy'\\|sh_lift\\|shoulder_dy\\|'shL'\\|'shR'",
+      "",
+      1293
+     ],
+     [
+      41,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "blockers",
+      "",
+      1077
+     ],
+     [
+      42,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "sed -n 760,838p source/places_rooms.py",
+      "",
+      4253
+     ],
+     [
+      43,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py",
+      "sed -n 1,30p source/walking_boat.py; sed -n 180,235p source/walking_boat.py",
+      "",
+      5354
+     ],
+     [
+      44,
+      "film",
+      "before show",
+      "source/walking_boat.py source/patriots5_cast.py",
+      "self.row\\b\\|self.row =\\|row = ",
+      "",
+      1698
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "notes/patriots5-sets/boat_clip.py",
+      "S=/tmp/claude-0/-home-user-Animation-/4cfa720a-da06-516b-b8c8-64c9a2d2a1e7/scrat",
+      "",
+      192
+     ],
+     [
+      51,
+      "film",
+      "before show",
+      "source/patriots5_cast.py notes/patriots5-sets/boat_clip.py",
+      "the role: up",
+      "",
+      224
+     ],
+     [
+      53,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --names boat_not_in_unison 2>&1 | tail -4",
+      "",
+      75
+     ],
+     [
+      56,
+      "film",
+      "before show",
+      "story/patriots5-places.txt",
+      "cot\\|mattress\\|pillow\\|blanket",
+      "",
+      1421
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import places as PL D=PL.lo",
+      "",
+      808
+     ],
+     [
+      58,
+      "film",
+      "before show",
+      "source/patriots5_tower.py",
+      "^def frame",
+      "",
+      2488
+     ],
+     [
+      59,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/preflight.py source/cover.py",
+      "KEEP_CLEAR\\|SHOT_MARKS",
+      "",
+      915
+     ],
+     [
+      62,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "_lean_in\\|lean=lean",
+      "",
+      267
+     ],
+     [
+      63,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "^/tmp",
+      "",
+      769
+     ],
+     [
+      64,
+      "film",
+      "before show",
+      "source/patriots5.py source/patriots5_cell.py",
+      "^/tmp",
+      "",
+      254
+     ],
+     [
+      73,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "'look'\\|look =",
+      "",
+      31
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "source/*.py",
+      "get('look'",
+      "",
+      875
+     ],
+     [
+      75,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 60,95p source/faces.py",
+      "",
+      1799
+     ],
+     [
+      79,
+      "film",
+      "before show",
+      "story/patriots5-people.txt source/people_parts.py",
+      "officer\\|guard2",
+      "",
+      182
+     ],
+     [
+      80,
+      "film",
+      "before show",
+      "story/patriots5-people.txt source/people_parts.py",
+      "def front_head",
+      "",
+      1452
+     ],
+     [
+      81,
+      "film",
+      "before show",
+      "source/patriots5_cast.py source/patriots5.py",
+      "^TRACK\\|^def word_at\\|^def talk_nod",
+      "",
+      66
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "source/kittests*.py source/*.py",
+      "^def stepup_feet_planted\\|^def boat_not_in_unison",
+      "",
+      4632
+     ],
+     [
+      90,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "MAP\\|moon_on\\|^  ",
+      "",
+      776
+     ],
+     [
+      91,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "sed -n 1,18p source/places_rooms.py; tail -5 source/places_rooms.py",
+      "",
+      1879
+     ],
+     [
+      92,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "python3 - <<'EOF' p='source/patriots5.py' s=open(p).read() a=s.index('def _openi",
+      "",
+      243
+     ],
+     [
+      93,
+      "film",
+      "before show",
+      "source/places_rooms.py source/patriots5.py",
+      ", ",
+      "",
+      161
+     ],
+     [
+      95,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "sed -n 735,760p source/places_rooms.py",
+      "",
+      1682
+     ],
+     [
+      99,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "^def \\|^@test",
+      "",
+      980
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py notes/patriots5-sets/grate_still.py source/stepup.py sou",
+      "cat >> source/kittests_body.py <<'EOF' @test def window_head_shadows_moonbeam():",
+      "",
+      85
+     ],
+     [
+      101,
+      "film",
+      "before show",
+      "source/kittests_body.py source/patriots5.py source/kittests.py",
+      "cat >> source/kittests_body.py <<'EOF' @test def patriots5_film_timed(): \"\"\"Patr",
+      "",
+      77
+     ],
+     [
+      102,
+      "film",
+      "before show",
+      "source/patriots5_cell.py notes/patriots5.md",
+      "python3 - <<'EOF' p='source/patriots5_cell.py' s=open(p).read() s=s.replace(\"\"\" ",
+      "",
+      1789
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| 1 | \\|^| 13 | ",
+      "",
+      143
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^+",
+      "",
+      126
+     ],
+     [
+      109,
+      "other",
+      "shared:views.py",
+      "source/views.py source/people_parts.py source/people.py source/headlife.py notes",
+      "head_life",
+      "",
+      699
+     ],
+     [
+      110,
+      "other",
+      "shared:headlife.py",
+      "source/headlife.py source/figure.py source/body.py source/views_*.py notes/patri",
+      "def \\|return",
+      "",
+      410
+     ],
+     [
+      111,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py notes/patriots5.md",
+      "sed -n 540,556p source/views_d.py; sed -n 116,122p notes/patriots5.md | cut -c1-",
+      "",
+      2066
+     ],
+     [
+      112,
+      "film",
+      "before show",
+      "notes/patriots5.md source/patriots5.py",
+      "s\\n                      balaclava hides his mouth, so his head carries the talk",
+      "",
+      581
+     ],
+     [
+      113,
+      "film",
+      "before show",
+      "source/patriots5.py notes/patriots5.md source/kittests.py",
+      "python3 - <<'EOF' p='source/patriots5.py' s=open(p).read() a=s.index('def talk_n",
+      "",
+      215
+     ],
+     [
+      116,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| [0-9]* | ",
+      "",
+      1436
+     ],
+     [
+      117,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| 2 | cast sheet",
+      "",
+      3421
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "awk '/^## Notes/{p=1} p' notes/patriots5.md | awk '{print NF\": \"substr($0,1,100)",
+      "",
+      822
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "ticked chat 15",
+      "",
+      26
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
