@@ -1,0 +1,224 @@
+{
+ "title": "huw-edwards",
+ "fronts": [
+  "references/faces/huw-edwards/02-front-sky.jpg",
+  "references/faces/huw-edwards/03-front-bbc-interview.jpg",
+  "references/faces/huw-edwards/05-front-bbc-story.jpg",
+  "references/faces/huw-edwards/06-front-guardian.jpg",
+  "references/faces/huw-edwards/07-wiki-thumb-2023.jpg"
+ ],
+ "tq": [],
+ "unsure": [
+  "philtrum",
+  "nose_wide",
+  "lip_low"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.1107,
+   "crows_feet": 0.1238,
+   "eye_bags": 0.2887,
+   "forehead": 0.0804,
+   "marionette": 0.0904,
+   "cheek_hollow": 0.0248
+  },
+  "strength": {
+   "nasolabial": 1.02,
+   "crows_feet": 1.25,
+   "eye_bags": 1.25,
+   "forehead": 0.69,
+   "marionette": 0.86,
+   "cheek_hollow": 0.11
+  },
+  "rank": {
+   "nasolabial": "8 of 14",
+   "crows_feet": "14 of 14",
+   "eye_bags": "14 of 14",
+   "forehead": "12 of 14",
+   "marionette": "9 of 14",
+   "cheek_hollow": "11 of 14"
+  },
+  "age": "62",
+  "age_factor": 1.14,
+  "fold_out": 0.107
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.77,
+  "sock": 0.55,
+  "iris_r": 1.33,
+  "pupil_r": 0.57,
+  "iris": [
+   61,
+   37,
+   40
+  ],
+  "shade": 0.26
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   225,
+   170,
+   169
+  ],
+  "hair": [
+   179,
+   165,
+   179
+  ],
+  "lip": [
+   217,
+   93,
+   113
+  ],
+  "brow": [
+   110,
+   65,
+   72
+  ],
+  "cloth": [
+   7,
+   11,
+   25
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a long gap from nose to lip, a wide nose, a thin lower lip (as the photo)",
+   "measures": {
+    "face_wide": 0.9616832513272416,
+    "jaw_wide": 0.7380090054853776,
+    "forehead_wide": 0.9426249108248621,
+    "eyes_apart": 1.1211648530728047,
+    "eye_size": 0.1803685739590617,
+    "eye_open": 0.2534533679190599,
+    "eye_tilt": 0.028892061263555036,
+    "brow_high": 0.32763240280264233,
+    "brow_slope": -4.24450690219775,
+    "nose_long": 0.41105124023034206,
+    "nose_wide": 0.9103521234585017,
+    "mouth_wide": 0.9012918347177732,
+    "lip_top": -0.053075665644258974,
+    "lip_low": -0.037474002265143774,
+    "philtrum": 0.23385666703881097,
+    "chin_long": 0.4455938834915715
+   },
+   "score": 85.85532899249617,
+   "good": 4,
+   "timid": 7,
+   "wrong": 0,
+   "rank": "1 of 15",
+   "pass": true
+  },
+  "B": {
+   "what": "philtrum half as far, nose wide half as far, lip low half as far",
+   "measures": {
+    "face_wide": 0.875676321626372,
+    "jaw_wide": 0.7704614592152996,
+    "forehead_wide": 0.949075005355211,
+    "eyes_apart": 1.3166339298395302,
+    "eye_size": 0.17815898129662286,
+    "eye_open": 0.18736445521570175,
+    "eye_tilt": 5.502784780564099,
+    "brow_high": 0.37377277726805347,
+    "brow_slope": -2.835586222633342,
+    "nose_long": 0.4289441705600909,
+    "nose_wide": 0.7637774830168282,
+    "mouth_wide": 1.0609826602168608,
+    "lip_top": 0.036191785881747096,
+    "lip_low": 0.05497850448853592,
+    "philtrum": 0.1665786105197358,
+    "chin_long": 0.3578707812877525
+   },
+   "score": 87.44641994850278,
+   "good": 3,
+   "timid": 8,
+   "wrong": 0,
+   "rank": "1 of 15",
+   "pass": true
+  },
+  "C": {
+   "what": "philtrum further, nose wide further, lip low further",
+   "measures": {
+    "face_wide": 0.9131619854307289,
+    "jaw_wide": 0.7833839608302618,
+    "forehead_wide": 0.8893592987125445,
+    "eyes_apart": 1.2658593737507686,
+    "eye_size": 0.17111637422597362,
+    "eye_open": 0.17681787745768443,
+    "eye_tilt": -2.7943285472587123,
+    "brow_high": 0.18245972959467627,
+    "brow_slope": -6.822328470351996,
+    "nose_long": 0.3967090057737856,
+    "nose_wide": 0.9334206791494812,
+    "mouth_wide": 1.020832300672878,
+    "lip_top": -0.05978450876150146,
+    "lip_low": -0.08471330520094161,
+    "philtrum": 0.24652083378104928,
+    "chin_long": 0.40467784927833544
+   },
+   "score": 78.23949867940365,
+   "good": 7,
+   "timid": 4,
+   "wrong": 0,
+   "rank": "2 of 15",
+   "pass": false
+  }
+ },
+ "card": {
+  "face_wide": 0.01,
+  "jaw_wide": -0.66,
+  "forehead_wide": 0.4,
+  "eyes_apart": -0.18,
+  "eye_size": -0.68,
+  "eye_open": -0.2,
+  "eye_tilt": 0.53,
+  "brow_high": -0.2,
+  "brow_slope": 0.9,
+  "nose_long": -0.19,
+  "nose_wide": 0.96,
+  "mouth_wide": 0.62,
+  "lip_top": -1.62,
+  "lip_low": -0.93,
+  "philtrum": 1.23,
+  "chin_long": 0.72
+ },
+ "shapes_card": {
+  "hair_top": 0.47982898650905603,
+  "hair_wide": 1.192154314140801,
+  "hairline": 0.23757741938038715,
+  "fringe": 0.049211841599384853,
+  "hair_rgb": [
+   186,
+   167,
+   183
+  ],
+  "hair_below_ears": -0.08925400775667444,
+  "skin_rgb": [
+   235,
+   174,
+   171
+  ],
+  "beard": 0.16,
+  "moustache": 0.19,
+  "glasses": 0.0,
+  "skin_face": [
+   220,
+   157,
+   156
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face",
+ "picked": "B",
+ "picked_by": "Sonnet (chat 2, 29 Nov): likeness 87%, line-up 1 of 15; Sam said \"go ahead and do the characters\""
+}

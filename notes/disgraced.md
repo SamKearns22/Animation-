@@ -2,22 +2,22 @@
 Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus only where Sonnet truly cannot, named first. Brief from Sam, 29 Nov (chat 1). Hook Text: not given yet (Sam provides it; never suggest one).
 
 ## Brief checklist (Sam's words, every detail)
-- [ ] Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcaster Hugh Edwards (convicted); he won't say the word "paedophile", keeps steering to his legacy as a broadcaster.
-- [ ] Set: Hugh Edwards' living room, upper-middle-class, nice.
-- [ ] Channel 4 journalist (he) LEFT, in an armchair; Hugh RIGHT, in an equally nice chair.
+- [ ] Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcaster Huw Edwards (convicted); he won't say the word "paedophile", keeps steering to his legacy as a broadcaster.
+- [ ] Set: Huw Edwards' living room, upper-middle-class, nice.
+- [ ] Channel 4 journalist (he) LEFT, in an armchair; Huw RIGHT, in an equally nice chair.
 - [ ] Shot 1: two-shot, both of them. Journalist: "Would you describe yourself as a paedophile?"
-- [ ] Shot 2: cut to Hugh. "Yes, I am a broadcaster."
+- [ ] Shot 2: cut to Huw. "Yes, I am a broadcaster."
 - [ ] Shot 3: cut to journalist. "That's not what I asked you." (Sam's correction: "what", not "why")
-- [ ] Shot 4: cut to Hugh. "Oh, I'm sorry, could you repeat that?"
+- [ ] Shot 4: cut to Huw. "Oh, I'm sorry, could you repeat that?"
 - [x] (Sam 29 Nov: camera = journalist alone) Journalist: "I asked you whether you consider yourself a paedophile." (Plan: decide which camera; ask Sam if unclear)
-- [ ] Hugh appears to consider. "I would describe my legacy in the media as successful and accomplished."
-- [ ] Return to the opening two-shot. Exasperated journalist, hands shaping the words: "Okay, Hugh, say it with me. I," Hugh: "I." / "Am." "Am." / "A." "A." / "Paedophile." Hugh: "Broadcaster."
-- [ ] Small silence. Hugh: "Really, really good broadcaster."
+- [ ] Huw appears to consider. "I would describe my legacy in the media as successful and accomplished."
+- [ ] Return to the opening two-shot. Exasperated journalist, hands shaping the words: "Okay, Huw, say it with me. I," Huw: "I." / "Am." "Am." / "A." "A." / "Paedophile." Huw: "Broadcaster."
+- [ ] Small silence. Huw: "Really, really good broadcaster."
 - [ ] Sam records every voice. Voices only, no sound effects.
 
 ## Plan (Sonnet, chat 2, 29 Nov)
-**Staging (one room, one set, three cameras; cameras are Sam's locked shots).** Hugh's living room: warm panelled wall, bookshelves with framed awards, a lamp, a window, a rug. Journalist's armchair LEFT and Hugh's equal armchair RIGHT, angled a little towards each other, seen from the side so each sits in three-quarter view (a view flat drawings carry well; rule "views the drawing can carry").
-Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Hugh single (medium, facing left); C = journalist single (medium, facing right). Shots: 1 A "Would you describe yourself..." | 2 B "Yes, I am a broadcaster." | 3 C "That's not what I asked you." | 4 B "Oh, I'm sorry, could you repeat that?" | 5 C "I asked you whether you consider yourself a paedophile." (pick: camera C, his own line; Sam to confirm) | 6 B "I would describe my legacy..." (the considering look) | 7 A "Okay, Hugh, say it with me..." through "Broadcaster." | 8 B or A: the silence and "Really, really good broadcaster." (pick: B, close on Hugh; Sam to confirm). Lengths come from Sam's recordings.
+**Staging (one room, one set, three cameras; cameras are Sam's locked shots).** Huw's living room: warm panelled wall, bookshelves with framed awards, a lamp, a window, a rug. Journalist's armchair LEFT and Huw's equal armchair RIGHT, angled a little towards each other, seen from the side so each sits in three-quarter view (a view flat drawings carry well; rule "views the drawing can carry").
+Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Huw single (medium, facing left); C = journalist single (medium, facing right). Shots: 1 A "Would you describe yourself..." | 2 B "Yes, I am a broadcaster." | 3 C "That's not what I asked you." | 4 B "Oh, I'm sorry, could you repeat that?" | 5 C "I asked you whether you consider yourself a paedophile." (pick: camera C, his own line; Sam to confirm) | 6 B "I would describe my legacy..." (the considering look) | 7 A "Okay, Huw, say it with me..." through "Broadcaster." | 8 B or A: the silence and "Really, really good broadcaster." (pick: B, close on Huw; Sam to confirm). Lengths come from Sam's recordings.
 **Sonnet challenge:** everything stays on Sonnet. No part needs Opus yet. Honest risk (Statement Two): drawing people sitting in armchairs with talking hands is new for the project (the learn-first item for armchairs). If a drawn pose fails the fresh-eye critique twice, hand to Opus naming that pose, never work around it.
 **Kit found (KNOWN):** `sitting.py` armchair seat and seated poses; `views.py` seated lower body; `places.py` / `prepper_set.py` living-room pieces (sofa, armchair, window); `people.py` people from a description; `moves` and `words.py` (word times from Sam's takes; mouth shapes from them).
 
@@ -25,7 +25,7 @@ Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Hu
 | thing | KNOWN or NEW | stage | est % | measured from |
 |---|---|---|---|---|
 | Two seated people (armchair poses, faces, clothes) | people KNOWN kit; their heads NEW | cast | 3.0 | unmeasured; nearest: Islamocommunism cast 6.98 (a bigger cast) |
-| Journalist's hands shaping "I / Am / A" and Hugh's mimic | NEW | cast | in cast | unmeasured |
+| Journalist's hands shaping "I / Am / A" and Huw's mimic | NEW | cast | in cast | unmeasured |
 | Living room painted for 3 cameras | places kit KNOWN; this room NEW | sets | 3.2 | Islamocommunism sets 3.19 |
 | Shot board | KNOWN | board | 2.0 | Islamocommunism board 2.03 |
 | Moves + animatic | KNOWN kit (sitting, gesture, idle, words) | animatic1 | 2.0 | unmeasured |
@@ -38,23 +38,23 @@ Open until answered. Hook Text: Sam provides it (not asked for any wording).
 
 ## Where things stand
 Done: brief, Plan, Sam's answers (29 Nov), override (kit-test wait and handover check skipped, logged), Huw Edwards face started (77%). Next: Sonnet, wait for Sam's answers, then acting list, people and room drawn alone. Needs Sam: the questions message; his voice recordings; the Hook Text.
-Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Hugh right.
+Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Huw right.
 
 Screenplay and title: given 29 Nov 2026 (the film's start: kit tests, rule 90)
 
 ## Kit found at the start
 (kitfilm begin, 29 Nov: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
 - "Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcast": White House north front, flat painting for one locked camera (Islamocommunism):  [`source/islamocommunism_set.py` (`paint(t)`; `SHIFT`; `HOOK`]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
-- "Set: Hugh Edwards' living room, upper-middle-class, nice.": Places from a description (the places kit; ranking item 5, 14 Nov; APPROVED FOR  [`source/places.py` (`parse`, `load`, `install`, `set_boxes`,]; London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]
-- "Channel 4 journalist (he) LEFT, in an armchair; Hugh RIGHT, in an equa": Curved-back wooden armchair (3D, any angle), blue spotlight pool and shadow [`source/newsdesk_props.py` (`round_chair`, `pool`, `shadow`)]; Israeli TV news studio (invented channel): round floor graphic, huge curved ring [`source/newsdesk_set.py`]
+- "Set: Huw Edwards' living room, upper-middle-class, nice.": Places from a description (the places kit; ranking item 5, 14 Nov; APPROVED FOR  [`source/places.py` (`parse`, `load`, `install`, `set_boxes`,]; London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]
+- "Channel 4 journalist (he) LEFT, in an armchair; Huw RIGHT, in an equa": Curved-back wooden armchair (3D, any angle), blue spotlight pool and shadow [`source/newsdesk_props.py` (`round_chair`, `pool`, `shadow`)]; Israeli TV news studio (invented channel): round floor graphic, huge curved ring [`source/newsdesk_set.py`]
 - "Shot 1: two-shot, both of them. Journalist: "Would you describe yourse": A round reads a page, not a film (ranking item 6): one page per film (every film [`python3 source/page.py FILM show "note words"`; `page.py FI]
-- "Shot 2: cut to Hugh. "Yes, I am a broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Shot 2: cut to Huw. "Yes, I am a broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
 - "Shot 3: cut to journalist. "That's not what I asked you." (Sam's corre": People from a description (the people kit; ranking item 4, 14 Nov; APPROVED FOR  [`source/people.py` (`parse`, `load`, `crowds`, `crowd_person]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
-- "Shot 4: cut to Hugh. "Oh, I'm sorry, could you repeat that?"": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Shot 4: cut to Huw. "Oh, I'm sorry, could you repeat that?"": nothing in the kit fits: NEW (or a plain moment, nothing to build)
 - "Journalist: "I asked you whether you consider yourself a paedophile." ": London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
-- "Hugh appears to consider. "I would describe my legacy in the media as ": Anime Cortana as a flat hologram (see-through blue, scan lines, slight glow: Sam [`source/halo_cast.py` (`cortana`, `hologram`; poses appear, ]
+- "Huw appears to consider. "I would describe my legacy in the media as ": Anime Cortana as a flat hologram (see-through blue, scan lines, slight glow: Sam [`source/halo_cast.py` (`cortana`, `hologram`; poses appear, ]
 - "Return to the opening two-shot. Exasperated journalist, hands shaping ": Humpback whale (one model in metres, drawn flat in house style from ANY view and [`source/whale.py` (`draw(cam, pose, pattern, t, flap, beat, ]; Seated lower body as one shape (R7, 25 Nov; Sam's "No bum/circular knees"): the  [`source/views.py` (`seated_lower`, `seated_knee_over`, `r7_o]
-- "Small silence. Hugh: "Really, really good broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Small silence. Huw: "Really, really good broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
 - "Sam records every voice. Voices only, no sound effects.": The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
 
 
@@ -66,9 +66,11 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
-1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Hugh alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Hugh is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
+1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Huw alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Huw is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
 Room list: panelled wall; two matching armchairs; bookshelves; framed awards and a golden microphone trophy; a framed photo of him at a news desk; a clock; a lamp; a window with curtains; a rug; a side table with tea things; a small Channel 4 camera and boom mic at the edge only if the two-shot has room (ask).
 
 ## Huw Edwards face (chat 2): one front photo filed (Sky News, references/faces/huw-edwards/02-front-sky.jpg); Wikimedia and BBC refused (one failed try each, stopped). facepick: hair piece swept (short, combed back, grey), no beard, no glasses; best likeness 77% after 12 rounds, line-up NOT first: one photo is too few. Need 2+ more front/three-quarter photos from Sam (or a site permission). Sheet: references/faces/huw-edwards/facepick-sheet.jpg.
 
 Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikimedia thumbnail; found and downloaded by me after Sam's note: notes/learn/photos/). facepick: swept grey hair, no beard/glasses, best likeness 78%, line-up still NOT first: the head needs tuning in the cast stage (jaw wide, lips, long chin).
+
+## Cast (chat 2, 29 Nov): Huw (face pick B, 87%, first of 15 in the line-up; navy jacket over white open shirt) and the journalist (invented, dark hair, clean-shaven, grey jacket, pale blue shirt), people file story/disgraced-people.txt. Sheet: notes/disgraced-cast-seated.jpg (both in armchairs, 5 views). Fixed on my own look: the armchair pose's head tipped back from the side (new shared pose 'armchair, head level', kittest armchair_head_level, example notes/learn/seated/); the journalist's stubble read as a beard, so none. Open: the fresh-eye critique of the two drawn alone (rule 89) not run yet; kit's wrist check says hands +19 units above the armrest (also on the old pose; the hands-rest check passes); six shared kit tests red from the film-start run (early_move_size, head_moves_not_comic, movers_never_meet_head_on, side_by_side_out_of_reach, turned_heads_for_anyone, window_seen_through): not this film's.
