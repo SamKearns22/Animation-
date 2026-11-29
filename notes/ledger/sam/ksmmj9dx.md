@@ -12,3 +12,6 @@ Explain how you would fix what it is.
 ### 2026-11-29T07:33:00
 What model would produce best results
 
+### 2026-11-29T07:33:27
+Predicted cost of this step
+
