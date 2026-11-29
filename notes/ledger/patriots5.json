@@ -14730,79 +14730,81 @@
    "model": "opus",
    "stage": "notes",
    "round": null,
-   "cost": 2.05,
+   "cost": 2.32,
    "notes": 13,
    "repeats": [
     "29: P's arm fading into his head | a frame-by-frame look at the arm, not one still: on_face's hidden-behind-head test dropped it in most frames",
     "24: startle too cartoony | none yet: no check compares a face's strength with the house's natural range"
    ],
-   "steps": 110,
-   "hist_k": 200,
+   "steps": 162,
+   "hist_k": 258,
    "kinds": {
-    "film-file search": 17.8,
-    "tool search": 11.7,
-    "page.py": 2.1,
-    "renders": 2.5,
-    "pictures": 6.7,
-    "reading notes": 0.9,
-    "small shell commands (listing, moving, copying)": 2.1,
-    "running checks and tools": 1.6,
-    "app tools (chats, files sent)": 0.3,
+    "film-file search": 13.2,
+    "tool search": 12.1,
+    "page.py": 1.7,
+    "renders": 3.6,
+    "pictures": 7.4,
+    "reading notes": 1.1,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "running checks and tools": 1.0,
+    "app tools (chats, files sent)": 0.8,
     "reading files outside the project (scratch, logs)": 0.1,
-    "Claude's words (thinking and writing)": 33.6,
-    "start-up reading": 20.0,
-    "messages and reminders": 0.7
+    "Claude's words (thinking and writing)": 35.7,
+    "start-up reading": 18.5,
+    "messages and reminders": 3.5
    },
    "calls": {
-    "film-file search": 31,
-    "tool search": 37,
+    "film-file search": 33,
+    "tool search": 57,
     "whole-file .py read": 0,
     "page.py": 4,
     "routine": 0,
-    "renders": 5,
-    "pictures": 18,
-    "other": 17
+    "renders": 13,
+    "pictures": 24,
+    "other": 24
    },
    "split": {
-    "usd": 5.276,
-    "total": 5.276,
+    "usd": 8.4812,
+    "total": 8.4812,
     "floor_k": 58,
     "blocks": {
-     "carried history": 27.2,
-     "Claude's words": 26.0,
-     "start-up floor": 25.3,
-     "new writes": 21.6
+     "carried history": 36.0,
+     "Claude's words": 22.9,
+     "start-up floor": 22.1,
+     "new writes": 18.9
     },
     "origins": {
-     "Claude's words": 42.6,
-     "start-up floor": 25.3,
-     "result: film-file search": 10.7,
-     "result: tool search": 9.9,
-     "result: pictures": 5.7,
-     "result: page.py": 2.5,
-     "result: other": 2.0,
-     "messages and reminders": 0.9,
-     "result: renders": 0.4
+     "Claude's words": 42.7,
+     "start-up floor": 22.1,
+     "result: film-file search": 10.0,
+     "result: tool search": 9.4,
+     "result: pictures": 6.6,
+     "messages and reminders": 4.2,
+     "result: page.py": 2.1,
+     "result: other": 2.1,
+     "result: renders": 0.5
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 25.3,
-     "writing code": 16.6,
-     "thinking": 12.4,
-     "commands": 9.7,
-     "start-up and handover tools": 6.5,
-     "reading film code": 5.7,
-     "looking at pictures": 5.7,
-     "reading notes": 4.7,
+     "start-up reading (rules, tools, first files)": 22.1,
+     "writing code": 16.2,
+     "thinking": 11.8,
+     "commands": 10.1,
+     "looking at pictures": 6.6,
+     "start-up and handover tools": 5.6,
+     "reading film code": 5.2,
+     "reading notes": 4.4,
      "reading kit code": 3.9,
      "writing notes": 2.6,
-     "renders": 1.9,
-     "running checks and tools": 1.6,
-     "messages to Sam": 1.3,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "tool lookups": 0.5,
-     "small shell commands (listing, moving, copying)": 0.4,
-     "background-job notices": 0.2,
-     "the app's notices and reminders": 0.1,
+     "the app's notices and reminders": 2.4,
+     "renders": 1.8,
+     "running checks and tools": 1.8,
+     "messages to Sam": 1.7,
+     "our hooks (start-up, checks after each step)": 1.1,
+     "background-job notices": 0.7,
+     "tool lookups": 0.7,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "helper and chat prompts": 0.2,
+     "app tools (chats, files sent)": 0.2,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -14815,31 +14817,872 @@
      [
       "source/actcheck.py",
       3.0,
-      0.0803
+      0.1088
      ],
      [
       "source/film_engine.py",
       1.4,
-      0.0376
+      0.0511
      ],
      [
       "source/finish.py",
       1.2,
-      0.0318
+      0.0431
      ],
      [
       "guides/fix-pack.md",
       0.8,
-      0.0216
+      0.0292
      ],
      [
       "notes/learn/acting-weak/README.md",
       0.8,
-      0.0216
+      0.0292
      ]
     ],
-    "base_pct": 21.6
-   }
+    "base_pct": 19.9
+   },
+   "src": "estimate",
+   "sid": "session_01GznaAUL6JK9wF8VxKFrqG5",
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 14,
+     "after show": 19
+    },
+    "other": {
+     "other": 20,
+     "shared:handover.py": 3,
+     "shared:actcheck.py": 1,
+     "shared:finish.py": 1,
+     "shared:film_engine.py": 2,
+     "shared:kittests_proposals.py": 1,
+     "shared:kittests.py": 2,
+     "shared:views.py": 3,
+     "shared:still.py": 4,
+     "shared:places_rooms.py": 6,
+     "shared:views_d.py": 5,
+     "shared:shoulder_tower.py": 4,
+     "film notes": 3,
+     "shared:notesteps.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch --show-current && git push -u origin HEAD 2>&",
+      "",
+      263
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout -b claude/patriots5-chat23 && git push -u origin claude/patriots5-c",
+      "",
+      14571
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/fix-pack.md notes/learn/acting-weak/README.md",
+      "python3 source/handover.py start session_01GznaASzxLSpx9XSgTYFeu5 --film patriot",
+      "",
+      5939
+     ],
+     [
+      5,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py source/finish.py",
+      "def \\|animatic",
+      "",
+      2608
+     ],
+     [
+      6,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/*.py source/patriots",
+      "picture check\\|PICTURE_CHECKS\\|picture_checks",
+      "",
+      4823
+     ],
+     [
+      7,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 325,345p source/film_engine.py; sed -n 398,430p source/film_engine.py",
+      "",
+      3282
+     ],
+     [
+      8,
+      "film",
+      "miss",
+      "source/actcheck.py source/patriots5.py",
+      "ACT_ROWS",
+      "",
+      5311
+     ],
+     [
+      9,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 78,122p source/film_engine.py",
+      "",
+      2496
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "acting_carries_list",
+      "",
+      208
+     ],
+     [
+      12,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "acting_carries_list\\|^TESTS\\|^ALL",
+      "",
+      2738
+     ],
+     [
+      14,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "names\\|proposals\\|import",
+      "",
+      186
+     ],
+     [
+      15,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --names acting_stops_animatic,acting_carries_list 2>&",
+      "",
+      99
+     ],
+     [
+      17,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "sed -n 255,375p source/patriots5.py",
+      "",
+      6621
+     ],
+     [
+      18,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "head_yaw",
+      "",
+      31
+     ],
+     [
+      19,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "^def person",
+      "",
+      31
+     ],
+     [
+      20,
+      "film",
+      "miss",
+      "source/views*.py source/*.py source/patriots5.py",
+      "def person",
+      "",
+      795
+     ],
+     [
+      21,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "said\\b\\|LINES\\[0\\]",
+      "",
+      244
+     ],
+     [
+      22,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 source/still.py patriots5 3.65 --after 2>&1 | tail -3; python3 source/st",
+      "",
+      91
+     ],
+     [
+      26,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "for t in 3.65 4.0 4.2; do python3 source/still.py patriots5 $t --box 380,180,540",
+      "",
+      137
+     ],
+     [
+      29,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "for t in 3.65 4.0 4.2; do python3 source/still.py patriots5 $t --box 400,700,680",
+      "",
+      137
+     ],
+     [
+      31,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "box\\|size\\|usage",
+      "",
+      298
+     ],
+     [
+      36,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "^def shot3\\|^def shot5\\|^def shot6\\|^def shot10\\|^def shot4\\|^def shot[0-9]",
+      "",
+      1155
+     ],
+     [
+      37,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "sed -n 245,254p source/patriots5.py; sed -n 456,530p source/patriots5.py",
+      "",
+      3935
+     ],
+     [
+      41,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/patriots5*.py source/places/patriots5*",
+      "grated",
+      "",
+      4479
+     ],
+     [
+      42,
+      "other",
+      "shared:places_rooms.py",
+      "source/patriots5*.py source/places_rooms.py",
+      "deep",
+      "",
+      744
+     ],
+     [
+      43,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "grated window",
+      "",
+      1125
+     ],
+     [
+      44,
+      "film",
+      "miss",
+      "source/patriots5*.py story/patriots5-places.txt",
+      "4\\.65\\|0\\.45\\|4\\.2\\b",
+      "",
+      5519
+     ],
+     [
+      45,
+      "film",
+      "miss",
+      "story/patriots5-places.txt source/patriots5_tower.py",
+      "4\\.65\\|0\\.45\\|4\\.7\\|4\\.75\\|4\\.8",
+      "",
+      10357
+     ],
+     [
+      46,
+      "film",
+      "miss",
+      "story/patriots5-places.txt source/patriots5_cast.py source/patriots5_tower.py so",
+      "4\\.65",
+      "",
+      529
+     ],
+     [
+      47,
+      "film",
+      "miss",
+      "story/patriots5-places.txt story/patriots5-shots.json",
+      "^+",
+      "",
+      810
+     ],
+     [
+      48,
+      "film",
+      "miss",
+      "story/patriots5-shots.json story/patriots5-page-shared.md story/patriots5-page.m",
+      "NOD3\\|def top_sway",
+      "",
+      1191
+     ],
+     [
+      49,
+      "film",
+      "miss",
+      "source/patriots5.py source/patriots5_cast.py",
+      "^def _drawer",
+      "",
+      3919
+     ],
+     [
+      50,
+      "film",
+      "miss",
+      "source/places_rooms.py source/patriots5.py",
+      "bars",
+      "",
+      1985
+     ],
+     [
+      51,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "bar",
+      "",
+      570
+     ],
+     [
+      52,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "a\\['bars'\\]",
+      "",
+      1060
+     ],
+     [
+      53,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "tilt\\|head_yaw",
+      "",
+      411
+     ],
+     [
+      54,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views.py",
+      "j\\.get('[a-z_]*'",
+      "",
+      225
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import still from PIL import",
+      "",
+      413
+     ],
+     [
+      57,
+      "film",
+      "after show",
+      "source/patriots5.py /home/user/Animation-/source/patriots5.py",
+      "sed -i \"s/ j, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='cust",
+      "",
+      101
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "source/patriots5*.py",
+      "0\\.07 +",
+      "",
+      266
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "WIN_X",
+      "",
+      424
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540",
+      "",
+      159
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import still from PIL import",
+      "",
+      31
+     ],
+     [
+      70,
+      "film",
+      "after show",
+      "source/patriots5_tower.py",
+      "MAP\\|\\.\\.\\.\\.",
+      "",
+      1113
+     ],
+     [
+      71,
+      "film",
+      "after show",
+      "source/patriots5_tower.py",
+      "sed -n 140,215p source/patriots5_tower.py",
+      "",
+      3047
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "source/*.py",
+      "RAISED_HAND",
+      "",
+      434
+     ],
+     [
+      73,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 625,675p source/views_d.py",
+      "",
+      2575
+     ],
+     [
+      76,
+      "film",
+      "after show",
+      "source/patriots5_tower.py",
+      "def act_nick",
+      "",
+      1265
+     ],
+     [
+      77,
+      "film",
+      "after show",
+      "source/patriots5_tower.py source/stacking.py source/*tower*.py",
+      "NICK_TIP\\|head_tip",
+      "",
+      961
+     ],
+     [
+      78,
+      "other",
+      "shared:shoulder_tower.py",
+      "source/shoulder_tower.py",
+      "^HEAD_TIP\\|seat_gap\\|SEAT_\\b\\|def frames",
+      "",
+      2369
+     ],
+     [
+      81,
+      "film",
+      "after show",
+      "source/patriots5_tower.py source/patriots5.py",
+      "^NICK_TIP",
+      "",
+      292
+     ],
+     [
+      84,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "def \\|a\\[",
+      "",
+      624
+     ],
+     [
+      85,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "^@kind('moonbeam'",
+      "",
+      888
+     ],
+     [
+      86,
+      "film",
+      "after show",
+      "source/places_rooms.py story/patriots5-places.txt source/patriots5.py",
+      "bar spread",
+      "",
+      1396
+     ],
+     [
+      87,
+      "film",
+      "after show",
+      "source/patriots5.py source/views.py",
+      "def word_at",
+      "",
+      920
+     ],
+     [
+      88,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "5",
+      "",
+      31
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import still from PIL import",
+      "",
+      12
+     ],
+     [
+      93,
+      "film",
+      "after show",
+      "source/patriots5_cast.py",
+      "GEST\\|'[a-z0-9]*':",
+      "",
+      29
+     ],
+     [
+      94,
+      "film",
+      "after show",
+      "source/patriots5_cast.py",
+      "^GESTURES",
+      "",
+      2084
+     ],
+     [
+      95,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "python3 - <<'EOF' p='source/patriots5.py' s=open(p).read() a=\"\"\" ('watching', -0",
+      "",
+      31
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/notesteps.py source/patriots5.py source/patriots5_cast.py",
+      "^def shot10",
+      "",
+      2286
+     ],
+     [
+      98,
+      "film",
+      "after show",
+      "source/patriots5_cast.py",
+      "sed -n 555,600p source/patriots5_cast.py; python3 -c \" import sys;sys.path.inser",
+      "",
+      2952
+     ],
+     [
+      99,
+      "film",
+      "after show",
+      "source/patriots5_cast.py",
+      "(index, (pose before, pose after, 0..1 eased)) for the Patriot in shot 10 (P10),",
+      "",
+      167
+     ],
+     [
+      100,
+      "film",
+      "after show",
+      "source/patriots5_cast.py",
+      "python3 - <<'EOF' p='source/patriots5_cast.py' s=open(p).read() s=s.replace(\"a =",
+      "",
+      701
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "D=/tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540/scrat",
+      "",
+      961
+     ],
+     [
+      105,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      ",\n'27':",
+      "",
+      2
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "ls -la /tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540/",
+      "",
+      168
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "tail -6 /tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540",
+      "",
+      335
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540; cat ",
+      "",
+      337
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -qm \"Patriots 5 chat 23: logs Co-Authored-By: Claude Opus",
+      "",
+      59
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "rm -rf animations/drafts/clips && git status --short | head -3",
+      "",
+      31
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/archive/",
+      "^## Where things stand",
+      "",
+      218
+     ],
+     [
+      122,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/archive/patriots5-handovers.md story/status.md.new stor",
+      "sed -i 's/^## Plan extras (rules 24-26)/\\n&/' notes/patriots5.md && tail -12 not",
+      "",
+      861
+     ],
+     [
+      123,
+      "other",
+      "shared:handover.py",
+      "story/status.md.new story/status.md source/handover.py",
+      "^ *$",
+      "",
+      701
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Patriots 5 chat 23: handover, status Co-Authored-B",
+      "",
+      59
+     ],
+     [
+      125,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py",
+      "S=/tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540; tail",
+      "",
+      204
+     ],
+     [
+      127,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "def arm_over_head",
+      "",
+      1657
+     ],
+     [
+      128,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views.py",
+      "^from views import\\|^import views\\|RAISED_HAND_R\\b",
+      "",
+      131
+     ],
+     [
+      129,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_d.py",
+      "RAISED_HAND_R\\|RAISED_OVER",
+      "",
+      672
+     ],
+     [
+      130,
+      "film",
+      "after show",
+      "source/patriots5_tower.py",
+      "arm_front",
+      "",
+      226
+     ],
+     [
+      132,
+      "film",
+      "after show",
+      "/home/user/Animation-/source/patriots5_tower.py",
+      "python3 - <<'EOF' p='/home/user/Animation-/source/patriots5_tower.py' s=open(p).",
+      "",
+      31
+     ],
+     [
+      134,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/shoulder_tower.py /home/user/Animation-/source/should",
+      "^GRIP\\b\\|^GRIP =",
+      "",
+      284
+     ],
+     [
+      135,
+      "other",
+      "shared:shoulder_tower.py",
+      "source/shoulder_tower.py",
+      "sed -i 's/ gk = GRIP + (GRIP_STAGGER if hi else -GRIP_STAGGER)/ gk = GRIP - (GRI",
+      "",
+      130
+     ],
+     [
+      136,
+      "other",
+      "shared:shoulder_tower.py",
+      "source/shoulder_tower.py",
+      "sed -i 's/^GRIP_STAGGER = 0.35/GRIP_STAGGER = 0.2/' source/shoulder_tower.py && ",
+      "",
+      130
+     ],
+     [
+      137,
+      "other",
+      "shared:shoulder_tower.py",
+      "source/shoulder_tower.py",
+      "gk = \\|^GRIP_STAGGER",
+      "",
+      209
+     ],
+     [
+      142,
+      "other",
+      "other",
+      "",
+      "patriots5.py final",
+      "",
+      2687
+     ],
+     [
+      146,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit ori",
+      "",
+      186
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "",
+      "done:|Error",
+      "",
+      267
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/946d8179-f8b2-5289-8828-7e6ac53a6540; cat ",
+      "",
+      1776
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A && git commit -qm \"Patriots 5 chat 23: log",
+      "",
+      88
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
