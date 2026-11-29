@@ -248,7 +248,7 @@ def seat_r7(film):
 # fixes were built specifically for Open Wounds ... Implement."): May on the office chair; then (Sam, 26 Nov: "just
 # put those two characters in the scene now as quickly as possible"): Kemi standing on the site, Blair in his
 # armchair. Crowds stay on the house drawing.
-SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair')}
+SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)}   # tommo: Sam, 29 Nov, "not a strong impression of a lap"
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
 #                                                 legs_soft: each leg one soft mass, no crease ticks at a bent knee)

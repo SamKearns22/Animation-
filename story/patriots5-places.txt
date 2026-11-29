@@ -6,7 +6,7 @@
 # night: the room dark blue, one shaft of moonlight from the window down onto Danny on the cot.
 
 # place: cell
-colours: cell 226 216 190 | cell dark 198 186 160 | cell floor 150 140 124 | steel 176 182 188 | blanket 70 110 76 | mattress 64 96 70
+colours: cell 226 216 190 | cell dark 198 186 160 | cell floor 150 140 124 | steel 176 182 188 | blanket 112 108 100 | mattress 64 96 70
 
 ## view: cell_front (shot 1: dead ahead at the cot at the end of the room)
 camera: up 1.3, horizon 860, lens 1500

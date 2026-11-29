@@ -38,7 +38,10 @@ BEAT_HH = 0.45      # a hand beat: the hand end moves this many head-heights wit
 FACE_D = 0.06       # a face change: this share of the head's own drawing changes between samples a third apart
 # The floors, measured (29 Nov) on Sam's good example and his weak notes; see notes/learn/acting-weak/numbers.md.
 # talk: a talking person's hands and face; react: a listener's or a startle's head and body.
-FLOOR = {'talk': dict(beats=1.0, face=0.5),
+# Sam (29 Nov): Patriots 3's scene is the character's energy but "done in a more rudimentary way than what we are
+# capable of now": its numbers (travel 3.66 head-heights a second, beats 0.89, face 0.67) are the least that reads
+# as lively, never the aim. A talking floor sits under it so a fault means clearly weaker than that example.
+FLOOR = {'talk': dict(travel=2.0, beats=0.6, face=0.5),
          'react': dict(head=0.35, face=0.25)}
 
 
@@ -57,7 +60,9 @@ def _parts(items, who):
         ys, xs = np.nonzero(m > 0)
         if not len(xs):
             continue
-        out[part] = dict(box=it['box'], xs=xs + x0, ys=ys + y0, mask=m > 0)
+        if part in out and len(out[part]['xs']) >= len(xs):
+            continue                    # a part drawn twice (a layer split by a cover): keep the larger
+        out[part] = dict(box=it['box'], xs=xs + x0, ys=ys + y0, mask=m > 0, px=np.asarray(it['px']))
     return out
 
 
@@ -84,8 +89,7 @@ def track(film, who, t0, t1, fps=6):
                 r[arm] = (float(a['xs'][i]), float(a['ys'][i]))
         from PIL import Image
         # the face's drawing, not its outline: the head layer's own pixels (eyes, brows, mouth) at a fixed size
-        it = [i for i in items if i['name'] == who + ' head'][0]
-        px = np.asarray(it['px'])[..., :3].mean(axis=2) * (h['mask'])
+        px = h['px'][..., :3].mean(axis=2) * h['mask']
         face = Image.fromarray(px.astype(np.uint8))
         r['face'] = np.asarray(face.convert('L').resize((32, 32))).astype(np.float32) / 255
         rows.append(r)

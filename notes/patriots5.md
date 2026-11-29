@@ -14,7 +14,7 @@ The joke (Sam): The Patriot and his crew of balaclava'd PP men try to break Tomm
 - **Next (Opus medium, a round of notes):** 1) wire actcheck into the animatic's picture checks (I told Sam it stops an animatic with weak acting: make that true, COULD NOT TEST counts as a stop); 2) note 24's look-about: pass a head turn through danny_seated to views.person; 3) notes 26-34 in order (shot 3 eyes/head acting, hands gripping bars while swaying, shorter window recess; shot 4 arm clipping, Nick's head against the Patriot's bottom; shot 5 bars moved to show more Danny, his acting; shot 6 a clear acting idea per phrase; shot 10 the "Jesus Christ lads" energy done well: arcs, eyes darting, gestures on words); each passes actcheck, clip per shot; 4) a full animatic when the clips look right (ask Sam first).
 - **Needs Sam:** his view of the shot 1 clip. Shot 8 read as shot 10 (the "Allahu Akbar" line); ask only if he says otherwise.
 - **Read:** guides/fix-pack.md (a round of notes); notes/learn/acting-weak/README.md.
-- **Open rule requests:** none. Still to build: a left/right knee match in waivers.lap_faults (note 22); a level-front-edge set check (note 23); plus rows 17-20's list. Move to shared: moon_on (patriots5.py), boat_clip.path and zoom_crop. Branches named, not merged: as chat 21's list.
+- **Open rule requests:** none. Still to build: a left/right knee match in waivers.lap_faults (note 22); a level-front-edge set check (note 23); plus rows 17-20's list. Move to shared: moon_on (patriots5.py), boat_clip.path and zoom_crop. Branches named, not merged (old, logs or unrelated): claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31. Finder reach: actcheck.py (new, built here), facehouse_b.py (the shared eye's 'wide' was found from faces.eyes), people.py (the seated body switch, found from solid_seat). Notes file over 4,000 words (5,179): the next chat archives the sent rows 2-20 first.
 - **For Claude:** python3 source/actcheck.py patriots5 (about 10 min, run in the background); python3 source/patriots5.py final OUT --small --span T0 T1 --redo SHOTS; staging.py notframing for a lighting note.
 
 ## Plan extras (rules 24-26): moved to notes/archive/patriots5-notes.md (chat 16)
@@ -129,4 +129,4 @@ finder reach: linecheck.py, patriots5_tower.py, places_rooms.py, shoulder_tower.
 
 - Chat 20 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 46.18% of a week (2026-11-29)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 46.74% of a week (2026-11-29)

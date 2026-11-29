@@ -5080,6 +5080,20 @@
 - 22: PHOTO (data)
 - 25: `faults` 
 
+## actcheck.py (177 lines)
+- 1: (the file) actcheck: does the drawn acting carry the acting list? (Sam, 29 Nov, Patriots 5 notes on animatic 6: "the acting notes you provided earlier in the build have not been convincingly implemented in many scenes. Often, you describe the acting required in context very well in your plan but only get it right when I ask you to take a look at those same notes a second time.") Why it was missed: rule 74's checks proved the acting list was written and sent, and that a talking head moves at all (preflight.head_life_faults); nothing measured the drawing against the list. A head that bobs 2 px passed, so s
+- 34: HERE (data)
+- 37: BEAT_HH (data)
+- 38: FACE_D (data)
+- 44: FLOOR (data)
+- 49: `_parts` 
+- 69: `track` 
+- 100: `energy` 
+- 134: `_shot` 
+- 141: `row_fault` 'PASS ...', 'FAULT ...' or 'COULD NOT TEST ...' for one acting row.
+- 159: `faults` 
+- 163: `main` 
+
 ## add_title.py (111 lines)
 - 1: (the file) Stamp a title card onto a finished video: bold Impact-style capitals (Anton, a free Impact twin) in cranberry red, widened 20%, with a bold black outline, centred a third of the way down. It is on screen from the start, holds for three seconds, then gently fades. The picture and sound are otherwise untouched. Usage: python3 add_title.py IN.mp4 OUT.mp4 "Line one" ["Line two"] [--crf 26 | --bitrate 250k --audio 64k]
 - 17: HERE (data)

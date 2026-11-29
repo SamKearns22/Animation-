@@ -89,6 +89,10 @@ LINES = [   # (who, shot, start and end in the shot): stand-in timing until Sam'
 for _i, _ln in enumerate(LINES):
     _ln.update(start=T0[_ln['shot']] + _ln['at'][0], end=T0[_ln['shot']] + _ln['at'][1], n=_i + 1)
     _ln['_dur'] = _ln['end'] - _ln['start']
+# The acting check's rows (Sam, 29 Nov: "the acting notes ... have not been convincingly implemented"): each acting-
+# list row a person must visibly carry, measured on the drawing by source/actcheck.py (shot, who, talk|react, from, to).
+ACT_ROWS = [('1', 'tommo', 'react', 2.9, 4.1), ('3', 'patriot', 'talk', None, None), ('5', 'tommo', 'talk', None, None),
+            ('6', 'patriot', 'talk', None, None), ('10', 'patriot', 'talk', None, None)]
 SHOT_MARKS = {'1': ['tommo'], '2': [], '3': ['patriot'], '4': [], '5': ['tommo'], '6': [], '7': ['officer', 'guard2'],
               '8': [], '9': ['officer', 'guard2'], '10': [], '11': ['officer', 'guard2']}   # rule 38: who is front on
 SHOT_CAST = {'1': ['tommo', 'patriot'], '2': ['tommo', 'patriot'], '3': ['patriot'], '4': ['patriot'] + [c['name'] for c in
@@ -326,21 +330,82 @@ def shot1(t):
     i, o = SIGH['inhale'], SIGH['exhale']
     up, down = _seg(u, *i), _seg(u, *o)
     hold = 1 - _seg(u, POP - 0.35, POP + 0.25)                 # hands at his head until the pop
-    lean = 9.0 - 3.0 * up + 7.0 * down
-    head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold)
+    # Note 24 (Sam, 29 Nov): "a strong startled reaction when P speaks, jumping out his skin then looking about for
+    # the speaking". jolt: up in a tenth of a second on "Danny?", held, half down; look: eyes left, right, left.
+    said = LINES[0]['start'] - T0['1']
+    jolt = _seg(u, said + 0.04, said + 0.14) * (1 - 0.55 * _seg(u, said + 0.5, said + 0.8))
+    look = _seg(u, said + 0.45, said + 0.6) * (1 - 2 * _seg(u, said + 0.75, said + 0.95)) + \
+        _seg(u, said + 0.95, said + 1.1)
+    lean = 9.0 - 3.0 * up + 7.0 * down - 15.0 * jolt
+    head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold) - 26.0 * jolt
     face = dict(PC.SAD)
     face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.25 * down   # eyes shut on the breath out
     face['brow_up'] = PC.SAD['brow_up'] + 0.02 * up * (1 - down)
-    if o[0] + 0.05 <= u < o[1] - 0.35:
-        face['mouth'] = 'v:O'                                # the breath out
-    draw, rx, rd = danny_seated('cell_front', t, lean, head, face, pose=lambda j: _hold_head(VV, j, up, down, hold))
+    # Note 21 (Sam, 29 Nov): "The sigh is better but requires the mouth action": the lips part on the breath in,
+    # open wide as the breath goes out, close to a loose 'O' and shut as it ends.
+    if i[0] + 0.25 <= u < i[1] - 0.1:
+        face['mouth'] = 'v:etc'                              # the breath in through parted lips
+    elif o[0] <= u < o[0] + 0.45:
+        face['mouth'] = 'v:O'                                # the breath out, round and open
+    elif o[0] + 0.45 <= u < o[1] - 0.2:
+        face['mouth'] = 'v:U'                                # the last of it blown out, lips forward
+    if jolt > 0.05:
+        face.update(lid4=0.0, wide=min(1.0, 1.4 * jolt), brow_up=0.06 * jolt + PC.SAD['brow_up'] * (1 - jolt),
+                    frown=0.0, smile=-0.6, look=look)
+        if u < said + 0.6:
+            face['mouth'] = 'v:O'                            # a gasp
+        else:
+            face['mouth'] = 'v:etc'                          # lips still apart as he looks about
+    draw, rx, rd = danny_seated('cell_front', t, lean, head, face,
+                                pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt))
     actors = [(draw, rx, rd)]
     if u >= POP:                                             # his head pops up from below the sill, overshoots
         k = _seg(u, POP, POP + 0.14)
         nz = 1.70 + (NECK_AT_SILL + 0.05 - 1.70) * k - 0.05 * _seg(u, POP + 0.14, POP + 0.3)
-        sp, j = _patriot_sp('stare', t)
+        # note 25 (Sam, 29 Nov): "Give him wide eyes as he suddenly pops up": wide on the pop, settling a little
+        sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
+        im = cell('cell_front', t, actors)
+        X, ny, s_, _y = _placed('cell_front', sp, j, 0.07 + PC.top_sway(t - T0['4'])[1],
+                                PC.window_depth(t - T0['4']), 0.0, nz)
+        return moon_on(im, X, ny - 150 * s_, 120 * s_, _seg(u, POP - 0.1, POP + 0.1))
     return cell('cell_front', t, actors)
+
+
+MOON_LIFT = 0.7    # note 25: how much the moonlight round the Patriot's head lifts the picture there (0: none)
+
+
+def moon_on(im, cx, cy, r, k=1.0):
+    """Note 25 (Sam, 29 Nov): "increase brightness of moonlight around P so viewer can see him clearer": a soft
+    pool of cold moonlight round (cx, cy), radius r px, lifting what is there (his eyes, his balaclava's folds, the
+    bars) towards the moon's colour rather than painting over it. Shared candidate: any face in a dark window."""
+    if k <= 0:
+        return im
+    a = np.asarray(im.convert('RGB')).astype(np.float32)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    d = np.sqrt(((xx - cx) / (r * 1.25)) ** 2 + ((yy - cy) / r) ** 2)
+    m = (np.clip(1.0 - d, 0.0, 1.0) ** 1.5 * MOON_LIFT * k)[..., None]
+    moon = np.array([200, 214, 240], np.float32)
+    a = a + (moon - a) * m * 0.45 + a * m * 0.6
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def _startle(VV, j, k):
+    """Note 24: Danny jumps out of his skin: shoulders up round his ears, both hands fly up off his lap, fingers
+    spread, to chest height (k 0..1)."""
+    if k <= 0.02:
+        return j
+    for key in ('shL', 'shR'):
+        if key in j:
+            j[key] = (j[key][0], j[key][1] - 22.0 * k, j[key][2])
+    for sd, sg in (('L', -1), ('R', 1)):
+        w0, e0 = tuple(j['wr' + sd]), tuple(j['el' + sd])
+        VV.arm_to(j, sd, (sg * 118.0, -40.0, 70.0), 'down', 'palm')
+        j['wr' + sd] = tuple(a + (b - a) * k for a, b in zip(w0, j['wr' + sd]))
+        j['el' + sd] = tuple(a + (b - a) * k for a, b in zip(e0, j['el' + sd]))
+    if k > 0.4:
+        j['hand'] = dict(j.get('hand', {}), L='palm', R='palm')
+    return j
 
 
 def _hold_head(VV, j, up, down, hold):

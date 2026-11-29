@@ -1,3 +1,4 @@
 # Framing holds (rule 11, lesson staging-stills; source/staging.py). hold/options/pick SHOT EPOCH ...; notframing NOTE EPOCH why
 notframing 16 1795920366 Sam's note is about the empty backdrop behind the boat (a drawing fix: houses, trees, lamps added); cameras and framing untouched
 notframing 20 1795945139 the cameras stay as approved: shot 8's boat walks a new path inside the same frame; shot 10's push-in is Sam's own ask ('zoom in a bit on the Allahu Akbar line'), ending 12% tighter on the approved framing, shown in the clip
+notframing 25 1795961471 about the light on the Patriot's face and his eyes, not the camera: the framing is locked and unchanged

@@ -616,8 +616,11 @@ def cot_along_wall(p, img, cam, a, t):
                 p.poly([P(ex, z1, d0 - 0.01), P(ex, bz, d0 - 0.01), P(ex, bz, d1 - 0.02), P(ex, z1, d1 - 0.02)],
                        dk(a['blanket'], 0.7), INK, 1.6)
     p.poly(top, a['blanket'], INK, 2.0)
-    hang = [P(bx0, bz, d0 - 0.01), P(bx1 + 0.01, bz, d0 - 0.01), P(bx1 + 0.01, zr - 0.06, d0 - 0.015),
-            P((bx0 + bx1) / 2, zr - 0.09, d0 - 0.015), P(bx0, zr - 0.05, d0 - 0.015)]
+    # Sam, 29 Nov (The Patriot 5, shot 1): "the line of the bed where he is sat is not on the same level on left and
+    # right": the hang dropped below the mattress (sagging to the middle) in nearly the mattress's colour, so the
+    # bed's front edge read as stepping down. The hem now ends level with the mattress's own bottom edge.
+    hang = [P(bx0, bz, d0 - 0.01), P(bx1 + 0.01, bz, d0 - 0.01), P(bx1 + 0.01, zr, d0 - 0.015),
+            P(bx0, zr, d0 - 0.015)]
     p.poly(hang, dk(a['blanket'], 0.8), INK, 2.0)
     fx = bx0 + 0.09 if pe == 'left' else bx1 - 0.09                       # the fold's turned-back edge
     p.line([P(fx, bz, d0), P(fx + 0.02, bz, d1 - 0.04)], mix(a['blanket'], (255, 255, 255), 0.3), 2.0)

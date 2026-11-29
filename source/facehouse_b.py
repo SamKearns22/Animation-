@@ -354,7 +354,8 @@ def _head(img, p, sp, t, hx, hy):
     ey = kh['eyes']
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', kh.get('lid', 0.12)), look=FO.look(sp)), tuple(kh.get('iris_c') or ey.get('iris') or (66, 46, 34)), dk(skin, 0.8),
             liner=_eye(kh, 'liner', 2.8) + 1.6 * kh.get('lashes', 0.0), iris_r=kh.get('iris_r', min(1.15, ey.get('iris_r', 0.95))),
-            pupil_r=kh.get('pupil_r', min(0.5, ey.get('pupil_r', 0.42))), scale=_eye(kh, 'eye_scale', 1.0))
+            pupil_r=kh.get('pupil_r', min(0.5, ey.get('pupil_r', 0.42))), scale=_eye(kh, 'eye_scale', 1.0),
+            wide=sp.get('wide', 0.0))   # Sam, 29 Nov (The Patriot 5): "wide eyes as he suddenly pops up": the stare (0..1)
     if kh.get('lashes'):
         lashes(p, FF.eyes, L, sp, kh['lashes'], _eye(kh, 'eye_scale', 1.0))
     FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0), sp.get('frown', 0.0),
