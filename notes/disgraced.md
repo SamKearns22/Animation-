@@ -70,3 +70,5 @@ Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the
 Room list: panelled wall; two matching armchairs; bookshelves; framed awards and a golden microphone trophy; a framed photo of him at a news desk; a clock; a lamp; a window with curtains; a rug; a side table with tea things; a small Channel 4 camera and boom mic at the edge only if the two-shot has room (ask).
 
 ## Huw Edwards face (chat 2): one front photo filed (Sky News, references/faces/huw-edwards/02-front-sky.jpg); Wikimedia and BBC refused (one failed try each, stopped). facepick: hair piece swept (short, combed back, grey), no beard, no glasses; best likeness 77% after 12 rounds, line-up NOT first: one photo is too few. Need 2+ more front/three-quarter photos from Sam (or a site permission). Sheet: references/faces/huw-edwards/facepick-sheet.jpg.
+
+Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikimedia thumbnail; found and downloaded by me after Sam's note: notes/learn/photos/). facepick: swept grey hair, no beard/glasses, best likeness 78%, line-up still NOT first: the head needs tuning in the cast stage (jaw wide, lips, long chin).
