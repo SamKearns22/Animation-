@@ -14578,140 +14578,12 @@
   {
    "date": "2026-11-29",
    "chat": "49874f32",
-   "stage": "auto",
-   "round": null,
-   "notes": 0,
-   "repeats": [],
    "model": "sonnet",
-   "cost": 0.09,
-   "src": "estimate",
-   "sid": "session_01GznaAVFuKDPPmcNuUcYhMr",
-   "steps": 8,
-   "hist_k": 65,
-   "kinds": {
-    "tool search": 9.0,
-    "routine": 2.4,
-    "app tools (chats, files sent)": 0.1,
-    "start-up reading": 79.7,
-    "Claude's words (thinking and writing)": 8.7,
-    "messages and reminders": 0.1
-   },
-   "calls": {
-    "film-file search": 0,
-    "tool search": 6,
-    "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 1
-   },
-   "split": {
-    "usd": 0.3284,
-    "total": 0.3284,
-    "floor_k": 58,
-    "blocks": {
-     "start-up floor": 83.3,
-     "new writes": 8.5,
-     "Claude's words": 7.1,
-     "carried history": 1.1
-    },
-    "origins": {
-     "start-up floor": 83.3,
-     "Claude's words": 9.1,
-     "result: tool search": 7.5,
-     "messages and reminders": 0.1
-    },
-    "named": {
-     "start-up reading (rules, tools, first files)": 83.3,
-     "start-up and handover tools": 5.9,
-     "commands": 4.7,
-     "writing notes": 2.6,
-     "thinking": 1.0,
-     "reading kit code": 0.8,
-     "messages to Sam": 0.8,
-     "reading notes": 0.8,
-     "the app's notices and reminders": 0.1
-    },
-    "leftover": 0.0
-   },
-   "start": {
-    "floor_k": 58,
-    "work_step": 2,
-    "work_pct": 0.07,
-    "reads": [],
-    "base_pct": 12.4
-   },
-   "search": {
-    "show": 0,
-    "film": {
-     "no show": 0
-    },
-    "other": {
-     "shared:handover.py": 1,
-     "film notes": 1,
-     "other": 4
-    },
-    "ticked": 0,
-    "edited film code": true,
-    "list": [
-     [
-      0,
-      "other",
-      "shared:handover.py",
-      "source/handover.py",
-      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
-      "",
-      10445
-     ],
-     [
-      1,
-      "other",
-      "film notes",
-      "notes/patriots5.md",
-      "Where things stand",
-      "",
-      1339
-     ],
-     [
-      3,
-      "other",
-      "other",
-      "",
-      "patriots5.py final",
-      "",
-      701
-     ],
-     [
-      5,
-      "other",
-      "other",
-      "",
-      "patriots5.py final",
-      "",
-      701
-     ],
-     [
-      6,
-      "other",
-      "other",
-      "",
-      "patriots5.py final",
-      "",
-      158
-     ],
-     [
-      7,
-      "other",
-      "other",
-      "",
-      "patriots5.py final",
-      "",
-      267
-     ]
-    ]
-   },
-   "notes_auto": 0
+   "stage": "animatic",
+   "round": null,
+   "cost": 0.34,
+   "notes": 0,
+   "repeats": []
   }
  ],
  "checks": {
@@ -14945,6 +14817,18 @@
   {
    "date": "2026-11-29",
    "spent": 43.84
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 45.93
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 45.93
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 46.18
   }
  ],
  "notes_tags": {
