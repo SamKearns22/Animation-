@@ -13043,7 +13043,101 @@
    "round": null,
    "cost": 0.86,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 60,
+   "hist_k": 162,
+   "kinds": {
+    "film-file search": 0.9,
+    "tool search": 27.6,
+    "page.py": 0.8,
+    "renders": 1.7,
+    "pictures": 0.5,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "tool lookups": 0.1,
+    "start-up reading": 34.4,
+    "Claude's words (thinking and writing)": 28.0,
+    "messages and reminders": 5.0
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 48,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 1,
+    "other": 4
+   },
+   "split": {
+    "usd": 2.8301,
+    "total": 2.8301,
+    "floor_k": 97,
+    "blocks": {
+     "start-up floor": 43.9,
+     "Claude's words": 23.1,
+     "new writes": 18.3,
+     "carried history": 14.7
+    },
+    "origins": {
+     "start-up floor": 43.9,
+     "Claude's words": 35.7,
+     "result: tool search": 12.4,
+     "messages and reminders": 6.4,
+     "result: page.py": 1.1,
+     "result: pictures": 0.3,
+     "result: other": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 43.9,
+     "thinking": 15.4,
+     "reading kit code": 11.0,
+     "commands": 9.7,
+     "writing code": 7.2,
+     "messages and reminders": 6.4,
+     "writing notes": 2.1,
+     "messages to Sam": 1.5,
+     "start-up and handover tools": 1.3,
+     "reading notes": 0.6,
+     "running checks and tools": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "looking at pictures": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 97,
+    "work_step": 26,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/cover.py",
+      2.2,
+      0.0371
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/15c7b59e-fbfe-5049-acb6-949d78a39453/scratchpad/crop40.png",
+      1.6,
+      0.0237
+     ],
+     [
+      "source/page.py",
+      1.0,
+      0.0182
+     ],
+     [
+      "source/walking_boat.py",
+      0.8,
+      0.0138
+     ],
+     [
+      "source/kittests_late_nov.py",
+      0.6,
+      0.0088
+     ]
+    ],
+    "base_pct": 36.7
+   }
   }
  ],
  "checks": {
