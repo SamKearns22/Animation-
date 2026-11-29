@@ -38,7 +38,7 @@ The check: actcheck.py FILM (each ACT_ROWS row against FLOOR); kittest acting_ca
 - Too strong: eyes wider than 0.5 where Sam did not ask (FACE_ASKED: note 25's pop), and wide eyes followed by a
   half-shut lid within 1.5 s (note 44's "drunkenly"). Saved faces Sam judged: face-settings-examples.json
   (kittest face_measure_reads_settings: notes 36 and 44 caught, their fixes pass, note 24's look about counts).
-- Found by it without rendering: shot 10's 'Oh' (patriots5_cast P10) opens to wide 1.0 then 0.8: saucer eyes by
-  Sam's notes 36 and 44. Not changed: asked Sam (chat 27).
+- Sam asked for wide eyes in two places (FACE_ASKED): note 25 (shot 1's pop) and note 43 (shot 10, 'Oh' to 'Um').
+  Everywhere else, eyes past 0.5 are a fault.
 - Not yet known: whether the face floors (talk 0.5/s, react 0.25/s, set for the pixel measure) suit the new units;
   the whole-film actcheck (about 25 min) tells, on Sam's yes.
