@@ -670,3 +670,28 @@ def new_film_on_sitting_body():
     mil = {w: sp.get('seat_solid') for w, sp in people.load('milburn').items()}
     ok = set(now.values()) == {'body'} and set(old.values()) == {None} and set(mil.values()) == {None}
     return ok, f'Disgraced now {now}; as an old film {old}; Milburn (posted) {set(mil.values())}'
+
+
+@test
+def room_is_one_room():
+    """Disgraced (Sam, 29 Nov: "Too much blank wall and floor in the wide shot, and also the bookcase isn't lined up
+    with how we see the bookcase when we see Huw close up"; then "the rug ... looks like a vertical block that
+    they're standing on"). disgraced.room_faults: each single's back-wall pieces where the two-shot's line of sight
+    puts them, no plain patch over 20% of a view, a rug laid flat. The room before (notes/learn/disgraced-room/
+    places-before.txt) fails; the room now passes."""
+    import disgraced as D
+    import places as PL
+    new = D.room_faults()
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    txt = open(os.path.join(root, 'notes', 'learn', 'disgraced-room', 'places-before.txt')).read()
+    real = PL.load
+    PL.load = lambda film: PL.parse(txt)
+    D._S.clear()
+    try:
+        old = D.room_faults(PL.parse(txt))
+    finally:
+        PL.load = real
+        D._S.clear()
+    ok = not new and any('bookcase' in x for x in old) and any('plain patch' in x for x in old) \
+        and any('upright band' in x for x in old)
+    return ok, f'now: {new[:1] or "no fault"}; before: {len(old)} faults, e.g. {old[:1]}'
