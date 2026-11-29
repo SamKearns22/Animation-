@@ -1,0 +1,105 @@
+{
+ "film": "disgraced",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-11-29",
+   "chat": "6babd794",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.1,
+   "src": "estimate",
+   "sid": "session_01GznaATGavWEjxLyhhndj73",
+   "steps": 5,
+   "hist_k": 61,
+   "kinds": {
+    "tool search": 6.0,
+    "reading notes": 11.7,
+    "app tools (chats, files sent)": 3.2,
+    "start-up reading": 56.7,
+    "Claude's words (thinking and writing)": 22.1,
+    "messages and reminders": 0.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 1,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 3
+   },
+   "split": {
+    "usd": 0.3802,
+    "total": 0.3802,
+    "floor_k": 56,
+    "blocks": {
+     "start-up floor": 68.4,
+     "Claude's words": 20.6,
+     "new writes": 10.5,
+     "carried history": 0.5
+    },
+    "origins": {
+     "start-up floor": 68.4,
+     "Claude's words": 26.7,
+     "result: tool search": 3.1,
+     "result: other": 1.4,
+     "messages and reminders": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 68.4,
+     "writing code": 9.9,
+     "thinking": 5.9,
+     "commands": 5.4,
+     "reading notes": 3.8,
+     "helper and chat prompts": 3.7,
+     "messages to Sam": 1.8,
+     "app tools (chats, files sent)": 0.7,
+     "background-job notices": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": 2,
+    "work_pct": 0.08,
+    "reads": [
+     [
+      "story/status.md",
+      0.7,
+      0.006
+     ]
+    ],
+    "base_pct": 10.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "story/status.md guides/job-packs.md",
+      "^#",
+      "",
+      2831
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
