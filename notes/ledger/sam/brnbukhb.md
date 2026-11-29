@@ -99,3 +99,6 @@ Detail
 ### 2026-11-29T23:24:06
 Do we have rules like these two already? So we can fold them into something that exists, or do they need to be created from scratch?
 
+### 2026-11-29T23:24:35
+Can I just ask, what do you mean doing it by hand? Because you don't have a hand.
+
