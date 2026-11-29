@@ -1304,3 +1304,43 @@ def patriots5_film_timed():
     elif up['R'][0][1] > -150:
         bad.append('hands not up on "Akbar"')
     return not bad, '; '.join(bad) or f'{len(F.SHOTS)} shots, {len(F.LINES)} lines in their shots, {F.DUR} s'
+
+
+@test
+def light_from_behind_not_face():
+    """Patriot 5 note 39 (Sam, 29 Nov: "He is not producing light, but the light needs to be coming from around
+    him"): a figure in a night window lit by the moon behind him (places_rooms.moon_behind): the light added just
+    outside his outline beats the light added inside his face, and nothing outside the window opening changes.
+    Saved fault: the old moon_on pool centred on his face (notes/learn/moon-from-face/), redrawn here; it must fail."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    import patriots5 as F, places_rooms as PR
+    t = 3.4
+    sp, j = F._patriot_sp('stare', t)
+    act = [F.patriot_at_window('cell_front', t, sp, j)]
+    off = PR.night_room(F.D, 'cell_front', t, act)
+    on = PR.night_room(F.D, 'cell_front', t, act, backlight=1.0)
+    hole = PR.opening_mask(F.D, 'cell_front') > 128
+    one = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    act[0][0](one)
+    sil = np.asarray(one)[..., 3] > 128
+    face = (np.asarray(Image.fromarray((sil * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(25))) > 128) & hole
+    near = np.asarray(Image.fromarray((sil * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(41))) > 128
+    ring = near & ~sil & hole
+
+    def judge(img):
+        d = np.asarray(img).astype(float).sum(axis=2) - np.asarray(off).astype(float).sum(axis=2)
+        inside, round_ = d[face].mean(), d[ring].mean()
+        spill = int((np.abs(d[~hole]) > 6).sum())
+        return round_ > 1.5 * inside and spill == 0, f'round {round_:.0f} face {inside:.0f} spill {spill}'
+
+    ok, msg = judge(on)
+    a = np.asarray(off).astype(np.float32)                    # the saved fault: the old pool on his face
+    X, ny, s_, _ = F._placed('cell_front', sp, j, F.WIN_X + F.PC.top_sway(t - F.T0['4'])[1],
+                             F.PC.window_depth(t - F.T0['4']), 0.0, F.NECK_AT_SILL)
+    cx, cy, r = X, ny - 150 * s_, 120 * s_
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    m = (np.clip(1.0 - np.sqrt(((xx - cx) / (r * 1.25)) ** 2 + ((yy - cy) / r) ** 2), 0, 1) ** 1.5 * 0.7)[..., None]
+    old = Image.fromarray(np.clip(a + (np.array([200, 214, 240]) - a) * m * 0.45 + a * m * 0.6, 0, 255).astype(np.uint8))
+    bad, bmsg = judge(old)
+    return ok and not bad, f'now: {msg}; old pool: {bmsg}'

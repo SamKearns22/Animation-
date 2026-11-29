@@ -1000,6 +1000,45 @@ def solid(p, img, cam, a, t):
 
 
 # ------------------------------------------------------------------------------------------ a night room with people
+MOON_RGB = np.array([200, 214, 240], np.float32)
+MOON_HALO_PX = 46          # how far round a backlit figure the moonlit sky glows (px at 1080 wide)
+MOON_RIM_PX = 5            # the width of the cold edge of light on the figure's outline
+
+
+def moon_behind(img, sil, hole, k=1.0):
+    """A figure outside a window with the moon BEHIND them (The Patriot 5, note 39, Sam 29 Nov: "He is not producing
+    light, but the light needs to be coming from around him"). sil: the figure's alpha (0-255); hole: the window's
+    opening (opening_mask). Three parts, all physical: (1) the night sky in the opening glows round the figure's
+    outline, brightest next to it (the moon just behind the head), never on the wall; (2) a thin cold rim on the
+    outline, strongest on top (the moon is high); (3) the front, turned away from the moon, gets only an even faint
+    lift so the eyes read, never a pool centred on the face. Returns the new picture (same mode as img)."""
+    from PIL import ImageFilter
+    if k <= 0 or sil.max() == 0:
+        return img
+    mode = img.mode
+    rgb = np.asarray(img.convert('RGB')).astype(np.float32)
+    s = sil.astype(np.float32) / 255.0
+    h = hole.astype(np.float32) / 255.0
+    r = MOON_HALO_PX * img.size[0] / 1080.0
+    blur = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))) / 255.0
+    halo = np.clip(blur * 2.2, 0, 1) * (1 - s) * h * k
+    er = max(1, int(round(MOON_RIM_PX * img.size[0] / 1080.0)))
+    inner = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(2 * er + 1))) / 255.0
+    below = np.zeros_like(s)
+    below[er * 2:] = s[:-er * 2]                         # the figure moved down: its top edge is where this is empty
+    top = np.clip(s - below, 0, 1)
+    rim = np.clip((s - inner) * 0.55 + top * 0.6, 0, 1) * h * k       # only what shows through the opening
+    m = (halo * 0.55)[..., None]
+    rgb = rgb + (MOON_RGB - rgb) * m
+    rgb = rgb + (MOON_RGB - rgb) * (rim * 0.7)[..., None]
+    sh = s * h * k
+    rgb = rgb + (MOON_RGB - rgb) * (sh * 0.10)[..., None] + rgb * (sh * 0.18)[..., None]
+    out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+    if mode == 'RGBA':
+        out = out.convert('RGBA')
+    return out
+
+
 def opening_mask(D, view, size=(1080, 1920), kind_name='grated window'):
     """A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it
     (The Patriot 5, chat 15)."""
@@ -1017,7 +1056,7 @@ def opening_mask(D, view, size=(1080, 1920), kind_name='grated window'):
     return m
 
 
-def night_room(D, view, t, actors, size=(1080, 1920), shadows=True):
+def night_room(D, view, t, actors, size=(1080, 1920), shadows=True, backlight=0.0):
     """A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors:
     [(draw(im), plan x, plan depth)]. Whoever is beyond the window's wall is drawn through the opening (paint_with's
     `beyond`); whoever is in the room is drawn over the set, under the room's night, lit by the moonbeam (moon_on),
@@ -1062,6 +1101,13 @@ def night_room(D, view, t, actors, size=(1080, 1920), shadows=True):
         mb.draw(img, cam, t)
         mb.args['blockers'] = []
     cover.repaint_since(n_far, img, pre_far)            # the check's record takes the night's colours (chat 17)
+    if backlight > 0 and far:                            # The Patriot 5 note 39: the moon behind whoever is outside
+        hole = opening_mask(D, view, size)
+        for fn, cd in far:
+            one = Image.new('RGBA', size, (0, 0, 0, 0))
+            with cover.unseen():
+                fn(one)
+            img = moon_behind(img, np.asarray(one)[..., 3], hole, backlight)
     if near:
         pre_near = lay.copy()
         pcs['night'].draw(lay, cam, t)

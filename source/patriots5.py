@@ -215,11 +215,11 @@ def pieces(view):
     return _PCS[view]
 
 
-def cell(view, t, actors):
+def cell(view, t, actors, backlight=0.0):
     """One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
-    plan depth)]."""
+    plan depth)]. backlight: the moon behind whoever is outside the window (note 39; places_rooms.moon_behind)."""
     B.SS = 1
-    return PR.night_room(D, view, t, actors)
+    return PR.night_room(D, view, t, actors, backlight=backlight)
 
 
 def _placed(view, sp, j, px, pd, facing, nz):
@@ -374,29 +374,9 @@ def shot1(t):
         # note 25 (Sam, 29 Nov): "Give him wide eyes as he suddenly pops up": wide on the pop, settling a little
         sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
-        im = cell('cell_front', t, actors)
-        X, ny, s_, _y = _placed('cell_front', sp, j, WIN_X + PC.top_sway(t - T0['4'])[1],
-                                PC.window_depth(t - T0['4']), 0.0, nz)
-        return moon_on(im, X, ny - 150 * s_, 120 * s_, _seg(u, POP - 0.1, POP + 0.1))
+        # note 39 (Sam, 29 Nov): the light comes from the moon behind him, round his outline, never from his face
+        return cell('cell_front', t, actors, backlight=_seg(u, POP - 0.1, POP + 0.1))
     return cell('cell_front', t, actors)
-
-
-MOON_LIFT = 0.7    # note 25: how much the moonlight round the Patriot's head lifts the picture there (0: none)
-
-
-def moon_on(im, cx, cy, r, k=1.0):
-    """Note 25 (Sam, 29 Nov): "increase brightness of moonlight around P so viewer can see him clearer": a soft
-    pool of cold moonlight round (cx, cy), radius r px, lifting what is there (his eyes, his balaclava's folds, the
-    bars) towards the moon's colour rather than painting over it. Shared candidate: any face in a dark window."""
-    if k <= 0:
-        return im
-    a = np.asarray(im.convert('RGB')).astype(np.float32)
-    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
-    d = np.sqrt(((xx - cx) / (r * 1.25)) ** 2 + ((yy - cy) / r) ** 2)
-    m = (np.clip(1.0 - d, 0.0, 1.0) ** 1.5 * MOON_LIFT * k)[..., None]
-    moon = np.array([200, 214, 240], np.float32)
-    a = a + (moon - a) * m * 0.45 + a * m * 0.6
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def _startle(VV, j, k):
