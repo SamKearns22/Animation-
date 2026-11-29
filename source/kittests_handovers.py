@@ -953,3 +953,18 @@ def head_view_installs_idempotent():
             m.install()
     return len(V.TURNED_HEADS) == d0 and V.head_view is hv, (f'turned-head kits {d0} -> {len(V.TURNED_HEADS)} after 5 '
                                                               f'more rounds of installs; head_view kept: {V.head_view is hv}')
+
+
+@test
+def armchair_head_level():
+    """Disgraced chat 2 (29 Nov, my own look at the drawings; example: notes/learn/seated/armchair-head-tipped-back-29nov.jpg):
+    seen from the side the armrests pose's head tipped back with the body's 17 degree lean, so the man looked at the
+    ceiling. The head's net tilt (body lean plus head_lean) must stay within 8 degrees of level in 'armchair, head
+    level'; the old pose (net 17) is caught."""
+    import sitting as SIT
+    seat = SIT.seat_for('armchair')
+    if callable(seat):
+        seat = seat()
+    net = lambda s: abs(s['lean'] + s.get('head_lean', 0.0))
+    old, new = net(SIT.spec_armrests({}, seat)), net(SIT.spec_armrests_level({}, seat))
+    return old > 8 and new <= 8, f'old net tilt {old:.0f}, new {new:.0f}'

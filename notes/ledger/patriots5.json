@@ -17472,7 +17472,142 @@
    "round": null,
    "cost": 1.88,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 96,
+   "hist_k": 224,
+   "kinds": {
+    "film-file search": 10.6,
+    "tool search": 20.1,
+    "whole-file .py read": 0.6,
+    "page.py": 1.4,
+    "renders": 1.3,
+    "pictures": 6.4,
+    "reading chat records": 4.4,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "reading kit code": 0.7,
+    "running checks and tools": 1.7,
+    "reading notes": 0.2,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 35.7,
+    "start-up reading": 15.3,
+    "messages and reminders": 1.1
+   },
+   "calls": {
+    "film-file search": 16,
+    "tool search": 51,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 13,
+    "other": 19
+   },
+   "split": {
+    "usd": 5.8459,
+    "total": 5.8459,
+    "floor_k": 58,
+    "blocks": {
+     "Claude's words": 29.7,
+     "carried history": 26.9,
+     "new writes": 22.7,
+     "start-up floor": 20.7
+    },
+    "origins": {
+     "Claude's words": 48.3,
+     "start-up floor": 20.7,
+     "result: tool search": 10.7,
+     "result: other": 7.8,
+     "result: pictures": 5.4,
+     "result: film-file search": 4.5,
+     "messages and reminders": 1.5,
+     "result: page.py": 0.8,
+     "result: whole-file .py read": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.7,
+     "thinking": 19.3,
+     "writing code": 18.0,
+     "commands": 7.5,
+     "reading chat records": 6.6,
+     "reading kit code": 6.1,
+     "looking at pictures": 5.4,
+     "start-up and handover tools": 3.6,
+     "reading film code": 3.2,
+     "reading notes": 2.4,
+     "writing notes": 2.3,
+     "running checks and tools": 1.5,
+     "our hooks (start-up, checks after each step)": 1.3,
+     "messages to Sam": 1.1,
+     "tool lookups": 0.5,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "the app's notices and reminders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 32,
+    "work_pct": 0.49,
+    "reads": [
+     [
+      "source/patriots5_tower.py",
+      4.4,
+      0.0979
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/c26/2026-11-29T190210.075910Z_e_use_int_mes_con0_con0.png",
+      1.6,
+      0.0361
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/c26/2026-11-29T185748.289272Z_e_use_int_mes_con0_con0.png",
+      1.6,
+      0.0361
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/before_small.jpg",
+      1.6,
+      0.0338
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/s0.png",
+      1.6,
+      0.033
+     ],
+     [
+      "source/shoulder_tower.py",
+      1.4,
+      0.0326
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/try1.png",
+      1.6,
+      0.0321
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/try2.png",
+      1.6,
+      0.0315
+     ],
+     [
+      "source/page.py",
+      0.9,
+      0.022
+     ],
+     [
+      "source/views_d.py",
+      0.9,
+      0.0198
+     ],
+     [
+      "source/notesteps.py",
+      0.4,
+      0.0091
+     ]
+    ],
+    "base_pct": 17.3
+   }
   }
  ],
  "checks": {
@@ -17734,10 +17869,6 @@
   {
    "date": "2026-11-29",
    "spent": 51.39
-  },
-  {
-   "date": "2026-11-29",
-   "spent": 56.48
   }
  ],
  "notes_tags": {
@@ -17763,11 +17894,7 @@
   "38": "the tower's grips were one mirrored rule (GRIP) for both hands",
   "39": "moon_on (note 25) brightened a pool centred on his face (it even spilled on the wall under the window); no check asked where light comes from",
   "40": "why the first fix failed: chat 23 took his RIGHT arm as the near one, but from this side the rig sees the LEFT as near: the far arm was forced over his face in every frame, and the real near arm, never lowered, swung across his face twice in the sway (14.0-14.4 s, 16.7-16.9 s). Why the checks missed it: the body check judges people against each other and props, not an arm against its own face; the tower's own checks (heads in bodies, feet on heads, the wall) never looked at arms, and nothing printed their findings",
-  "41": "chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys, 0.2 s moves, _q rounding stepped every frame) to beat actcheck's floor: the check's numbers drove the acting",
-  "42": "his head simply followed his 38-degree lean into the wall, so his face pointed down the wall; no check asks where a face points against what it should look at",
-  "43": "to find: why note 39's fix (moon behind him, rim glow) still reads as light from his head: find the first fix's fault before changing",
-  "44": "to find",
-  "45": "chat 23 pressed it against the seat, but the tower check measured only overlap, not WHICH SIDE of the Patriot the head is on from this camera"
+  "41": "chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys, 0.2 s moves, _q rounding stepped every frame) to beat actcheck's floor: the check's numbers drove the acting"
  },
  "critique": {
   "passes": [

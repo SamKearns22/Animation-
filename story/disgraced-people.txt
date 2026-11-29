@@ -1,0 +1,12 @@
+# The cast of the film (29 Nov, chat 2); Huw face from the face tool, pick B.
+
+# huw: Huw Edwards at home (photos: swept grey hair, no beard, no glasses; navy cardigan over a white open-collar shirt, as in the BBC court photo)
+head: house huw-edwards, hair swept, look detail
+outfit: suit 28 36 78, shirt white, no tie, open collar, trousers 52 56 70, shoes 60 44 32
+body: 1.80 m, man
+
+# journalist: the Channel 4 journalist (invented, 30s, short dark hair, light stubble; grey jacket, pale blue shirt open at the neck, no tie)
+hair: side, 44 34 30
+skin: pink
+outfit: suit 96 100 108, shirt 168 196 222, no tie, open collar, trousers 44 46 54, shoes 40 34 30
+body: 1.78 m, man

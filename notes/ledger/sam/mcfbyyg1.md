@@ -21,3 +21,6 @@ This is something you keep doing, giving up with photos. It shouldn't be difficu
 ### 2026-11-29T19:53:37
 It's Huw, not Hugh. Go ahead and do the characters.
 
+### 2026-11-29T20:25:08
+They look great. Continue the build
+
