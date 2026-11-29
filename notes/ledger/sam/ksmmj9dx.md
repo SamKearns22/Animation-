@@ -30,3 +30,6 @@ Here are your latest ideas for hitting your target
 ### 2026-11-29T08:55:41
 The startup measuring job turned off some connectors that are related only to this particular account. I'm currently running 3 pro accounts because of the cost problem. So it hasn't actually affected the majority of the 80,000 words that you labelled as a problem.
 
+### 2026-11-29T08:57:05
+Please tell the Opus chat that you opened to tackle the rest of the text, as it seems to get confused when I ask it to, but you are describing a very particular problem that it is not aware of.
+
