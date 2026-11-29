@@ -2,6 +2,12 @@
 
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Each waits until Sam names it. No chat starts one, opens a chat for one, or asks Sam about one until then.
+- **R16, NUMBER 1 of the reserve jobs (Sam, 29 Nov: "Reserve job, make it number 1"): trim the start-up reading and Claude's own writing.**
+  Why: the 29 Nov cost report found no saving per chat yet (about 1.9% of a week per chat, as before the fixes). Every
+  chat reads about 80-85k tokens before it does anything (17-30% of a chat); hand searching of notes and kit code is
+  16-25%; Claude's own thinking and writing 28-44%. Job: first measure what the start-up reading is made of, then trim
+  it, then test each trim with the kit tests; check it against the next film's cost per chat. Opus, high effort;
+  through the proposal route first. Waits until Sam names it, like the others, but is listed first.
 - **R1. Body shapes (Sam, 23 Nov):** "I do think we need multiple body shapes in our kit, maybe 6 for male and
   female." Several builds in the people kit (about six for men, six for women), each in every view, seated and
   standing, with its own clothes cut. Starts from the woman's body if Open Wounds adopts it
