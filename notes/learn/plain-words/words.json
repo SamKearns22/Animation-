@@ -31,7 +31,14 @@
   "cast sheet",
   "proposal route",
   "blind judge",
-  "helpers"
+  "helpers",
+  "eyes"
  ],
- "learned": []
+ "learned": [
+  {
+   "word": "eyes",
+   "from": "bad-9-auto-29nov.md",
+   "t": "2026-11-29 23:23"
+  }
+ ]
 }
