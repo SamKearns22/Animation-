@@ -5,9 +5,9 @@ gives, nothing else of the guides unless a note names a rule (then only that rul
 `grep -n '^| 41 ' guides/film-quality-rules.md`). Aim: **12-20 steps a note** (the check included) (was ~35; every step re-reads the
 whole chat, so steps are the cost).
 
-## Locked by Sam
-The film's notes carry a "Locked by Sam" line: the script, shot order and lengths, every camera and framing, and
-what happens in each shot. Fix the drawing, never the shot. If a view seems not to work, say what the project would
+## Approved shots stay as they are
+The script, shot order and lengths, every camera and framing, and what happens in each shot are Sam's and do not
+change (no "Locked by Sam" line is written anywhere any more: Sam, 29 Nov). Fix the drawing, never the shot. If a view seems not to work, say what the project would
 need to learn to draw it, before asking Sam.
 
 ## Rules that bite (by number; the row only if you need the detail)

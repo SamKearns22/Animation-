@@ -17,8 +17,6 @@ each shot.** When a drawing is wrong, fix the drawing. Never change a camera, fr
 or avoid a fault, even if the view is hard to draw. If a view seems not to work, first say in plain words **what the
 project would need to learn** to draw that shot or movement well (a new way of drawing, a tool, a reference, a test),
 and start learning it; only then, if it still can't be done, ask Sam, with any alternative as a numbered question.
-**Every handover has a "Locked by Sam" line** naming the cameras and beats that must not move. It stays in the
-notes, never in messages to me ("it doesn't help me", Sam 23 Nov).
 
 # Seeing like Sam (read first, every chat; Sam's Y, 21 Nov)
 
