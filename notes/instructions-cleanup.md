@@ -10,7 +10,7 @@ Kind: tool job. Parent: chat session_01GznaAT8iQsLBfrwhEzbCf5 (Sam: "Do 1."). Th
 | 3 | Each rule cut to one or two lines; history, dates, full checks and the two history tables to guides/rule-history.md | yes (all 76 rule numbers kept, check types unchanged) |
 | 4 | Light trim of the job packs | yes (the find-code line once, not three times; "moved from" labels to the history) |
 | 5 | No rule or test removed; readers pointed at the new places (sentences.py FILES and dates table, ruleproofs anchors, watcher switches) | yes |
-| 6 | Draft on its own branch, sent to Sam with word counts; main line only after his Y | branch claude/instructions-cleanup-ch2; waiting for Sam's Y |
+| 6 | Draft on its own branch, sent to Sam with word counts; main line only after his Y | branch claude/instructions-cleanup-ch2; Sam: Y (29 Nov); chat 3 makes it live |
 
 Locked by Sam: no film content changes; every rule and test is kept.
 
@@ -18,7 +18,7 @@ Locked by Sam: no film content changes; every rule and test is kept.
 - Rules that bite next: 86 (nothing goes live before Sam's Y), 30, 19.
 - Done: the one-page draft, the short rulebook, guides/rule-history.md, the readers updated; kit tests and handover check run (results in the chat 2 reply).
 - Next (Sonnet): on Sam's Y, merge claude/instructions-cleanup-ch2 into the main line and push; on N, his changes first (Opus, medium).
-- Needs Sam: Y or N to make the one-page instructions live.
+- Needs Sam: nothing (Sam: Y, 29 Nov, to make it live).
 - Read: this file only.
 - Open rule requests: none.
 - For Claude: source/sentences.py FILES and tag_rows; source/ruleproofs.py moved_part, claude_anchors; source/watcher.py SWITCHES.
