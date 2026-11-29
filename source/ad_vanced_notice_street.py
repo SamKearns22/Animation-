@@ -518,11 +518,6 @@ def man_body():
     return LY.lie(MAN, 'ball', MAN_AT[0], MAN_AT[1], 180.0)
 
 
-def man_faults():
-    k, surf = man_body()
-    return LY.contact_faults(k, MAN, 'ball', surf, 'the man on the ground')
-
-
 # ---------------------------------------------------------------------------------------------- the beating
 def hit_times(off, t0=-3.0, t1=60.0):
     n0 = math.floor((t0 - off) / PERIOD)
