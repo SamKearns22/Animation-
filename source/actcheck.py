@@ -19,7 +19,10 @@ MAP
                      second, counted once per move), hand travel a second, head travel, face changes (the head's own
                      drawing changing inside its box: eyes, brows, mouth)
   rows 150 ......... ROWS in the film (ACT_ROWS: (shot, who, kind, t0, t1) shot-relative, kind 'talk' or 'react');
-                     faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19)
+                     face_step(), face_faults() .. the face from the settings the drawing used (views_d.face_settings, recorded by
+                     cover): a change is the settings moving FACE_UNIT; saucer eyes (WIDE_MAX) where Sam did not ask
+                     for them (the film's FACE_ASKED), and wide eyes then a half-shut droop (Sam's notes 36, 44)
+  faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19)
   example .......... notes/learn/acting-weak/ (Sam's 29 Nov words; the measured numbers of the good and weak shots)
 
     python3 source/actcheck.py FILM                 every ACT_ROWS row of the film
@@ -63,7 +66,8 @@ def _parts(items, who):
             continue
         if part in out and len(out[part]['xs']) >= len(xs):
             continue                    # a part drawn twice (a layer split by a cover): keep the larger
-        out[part] = dict(box=it['box'], xs=xs + x0, ys=ys + y0, mask=m > 0, px=np.asarray(it['px']))
+        out[part] = dict(box=it['box'], xs=xs + x0, ys=ys + y0, mask=m > 0, px=np.asarray(it['px']),
+                         face=it.get('face'))
     return out
 
 
@@ -106,6 +110,7 @@ def track(film, who, t0, t1, fps=6):
         px = h['px'][..., :3].mean(axis=2) * h['mask']
         face = Image.fromarray(px.astype(np.uint8))
         r['face'] = np.asarray(face.convert('L').resize((32, 32))).astype(np.float32) / 255
+        r['set'] = h.get('face')                # the face's settings as drawn (views_d.face_settings), when recorded
         rows.append(r)
     return rows
 
@@ -136,12 +141,67 @@ def energy(rows, fps=6):
     head = sum(np.hypot(rows[i]['head'][0] - rows[i - 1]['head'][0], rows[i]['head'][1] - rows[i - 1]['head'][1])
                for i in range(1, len(rows))) / hh
     faces, changing = 0, False
+    by_set = all(r.get('set') for r in rows)    # chat 27: read from the settings the drawing used, when recorded
     for i in range(step, len(rows)):
-        d = float(np.abs(rows[i]['face'] - rows[i - step]['face']).mean())
-        if d > FACE_D and not changing:
+        if by_set:
+            ch = face_step(rows[i - step]['set'], rows[i]['set']) >= 1.0
+        else:                                   # (people drawn outside the people kit: the head's pixels)
+            ch = float(np.abs(rows[i]['face'] - rows[i - step]['face']).mean()) > FACE_D
+        if ch and not changing:
             faces += 1
-        changing = d > FACE_D
+        changing = ch
     return dict(beats=beats / span, travel=travel / span, head=head / span, face=faces / span, span=span)
+
+
+# ------------------------------------------------------------------------------------------------ the face
+# Chat 27 (Sam: "I'll trust you with this face check"): a face is scored from the settings the code draws it with,
+# not from its pixels. The pixel measure saw a hand pass a face as acting, a real 45-degree head turn as 0.035 and
+# eyes behind a mask as almost nothing, and the only faces it passed were saucer-eyed (Sam's notes 36 and 44).
+# FACE_UNIT: how far each setting moves to make one face change on its own (a third of a second apart); changes add
+# up, so a brow lift with a small turn counts too. The talking mouth's shapes (visemes, 'v:...') are speech, never
+# a change; a new mouth shape that is not speech (a gasp, a grin) is one.
+FACE_UNIT = dict(head_yaw=30.0, nod=0.3, roll=10.0, tip=20.0, wide=0.25, lid4=0.25, look=0.5, look_v=0.5,
+                 brow_up=0.02, frown=0.03, smile=0.4, anger=0.4)
+FACE_REST = dict(lid4=0.12)
+WIDE_MAX = 0.5     # eyes wider than this are saucers: Sam, note 36 (Danny's startle at 1.0: "too cartoony") and note
+#                    44 (shot 3 at 0.8: "far too big ... psycho"); 0.35 passed both. Allowed only where Sam asked for
+#                    wide eyes (the film's FACE_ASKED: note 25, the Patriot's pop in shot 1)
+DROOP = (0.4, 0.7)  # a half-shut lid (neither open nor squeezed shut): after saucer eyes within SWING s it reads as
+SWING = 1.5         # "closes them drunkenly 1 second afterwards" (note 44); 0.85 (eyes screwed shut) is a choice
+
+
+def _fv(f, k):
+    v = f.get(k, FACE_REST.get(k, 0.0))
+    return float(v) if isinstance(v, (int, float)) else (1.0 if v is True else 0.0)
+
+
+def face_step(a, b):
+    """How far the face moved from settings a to b, in face changes (1.0 = one change)."""
+    d = sum(abs(_fv(b, k) - _fv(a, k)) / u for k, u in FACE_UNIT.items())
+    ma, mb = str(a.get('mouth', 'rest')), str(b.get('mouth', 'rest'))
+    if ma != mb and not (ma.startswith('v:') or mb.startswith('v:')):
+        d += 1.0
+    return d
+
+
+def face_faults(rows, asked=()):
+    """Faces too strong for this film's look, from the settings: saucer eyes (WIDE_MAX) outside a span Sam asked
+    for (asked: (t0, t1) film times), and saucer eyes followed by a half-shut droop within SWING s (note 44)."""
+    rows = [r for r in rows if r and r.get('set')]
+    out, last_wide = [], None
+    for r in rows:
+        t, f = r['t'], r['set']
+        ok = any(a <= t <= b for a, b in asked)
+        if _fv(f, 'wide') > WIDE_MAX:
+            last_wide = t
+            if not ok:
+                out.append(f"{t:.2f}s saucer eyes (wide {_fv(f, 'wide'):.2f}, most {WIDE_MAX}: Sam's notes 36, 44)")
+        lid = _fv(f, 'lid4')
+        if last_wide is not None and 0 < t - last_wide <= SWING and DROOP[0] <= lid <= DROOP[1] and not f.get('blink'):
+            out.append(f'{t:.2f}s eyes wide then half shut {t - last_wide:.1f} s later (lid {lid:.2f}): "closes them '
+                       f'drunkenly" (note 44)')
+            last_wide = None
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ rows
@@ -157,11 +217,16 @@ def row_fault(film, shot, who, kind, t0=None, t1=None):
     a, b = _shot(film, shot)
     lo = a + (t0 if t0 is not None else 0.15)
     hi = a + (t1 if t1 is not None else b - a - 0.15)
-    e = energy(track(film, who, lo, hi))
+    rows = track(film, who, lo, hi)
+    e = energy(rows)
     tag = f'shot {shot} {who} ({kind}, {lo - a:.1f}-{hi - a:.1f} s)'
     if e is None:
         return f'COULD NOT TEST {tag}: {who} not recorded (drawn outside the people kit?)'
     nums = ', '.join(f'{k} {v:.2f}/s' for k, v in e.items() if k != 'span')
+    asked = [(t0_, t1_) for s_, w_, t0_, t1_, _why in getattr(film, 'FACE_ASKED', []) if w_ == who]
+    strong = face_faults(rows, asked)
+    if strong:
+        return f'FAULT {tag}: face too strong: ' + '; '.join(strong[:3]) + f' (all: {nums})'
     low = [k for k, v in FLOOR[kind].items() if e[k] < v]
     if low:
         return (f'FAULT {tag}: weak acting: ' + ', '.join(f'{k} {e[k]:.2f}/s under {FLOOR[kind][k]}' for k in low)

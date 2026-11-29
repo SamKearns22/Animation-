@@ -99,6 +99,8 @@ SHOT_CAST = {'1': ['tommo', 'patriot'], '2': ['tommo', 'patriot'], '3': ['patrio
              PC.CREW], '5': ['tommo'], '6': ['patriot', 'tommo'], '7': ['officer', 'guard2'],
              '8': ['patriot'] + [c['name'] for c in PC.CREW], '9': ['officer', 'guard2'],
              '10': ['patriot'] + [c['name'] for c in PC.CREW], '11': ['officer', 'guard2']}
+FACE_ASKED = [('1', 'patriot', POP - 0.1, POP + 1.5, 'note 25 (Sam, 29 Nov): "Give him wide eyes as he suddenly pops '
+               'up"; they settle after 0.9 s')]   # actcheck.face_faults: saucer eyes allowed only where Sam asked
 ALLOWED_POPS = [('patriot', POP - 0.1, POP + 0.25, 'his head rises into the window from behind the sill, hidden by the '
                  'wall below it (the screenplay beat; seen frame by frame, chat 17)')]
 HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0})   # Sam's words (28 Nov); above the window (KEEP_CLEAR)

@@ -287,6 +287,18 @@ BENT_NECK = {'side': ([(-26, -80), (24, -80), (34, 8), (-30, 8)]),
              'three': ([(-26.2, -130), (36.7, -130), (46, 10), (-20, 10)])}
 
 
+FACE_KEYS = ('wide', 'lid4', 'look', 'look_v', 'brow_up', 'frown', 'smile', 'mouth', 'blink', 'anger')
+
+
+def face_settings(sp, head_yaw, nod=0.0, roll=0.0, tip=0.0):
+    """The face as the code draws it (Patriots 5 chat 27, actcheck's face measure; Sam's notes 24, 36, 44): the house
+    face's settings (eyes wide, lid, look, brows, frown, smile, mouth, blink) and the head's turn (degrees), nod, roll
+    and tip, for whoever records the drawing (cover's 'head' tap)."""
+    f = {k: sp[k] for k in FACE_KEYS if k in sp}
+    f.update(head_yaw=float(head_yaw or 0.0), nod=float(nod or 0.0), roll=float(roll or 0.0), tip=float(tip or 0.0))
+    return f
+
+
 class _Px:
     """A pen frame for points already on the canvas."""
     def __init__(self, s):
@@ -576,8 +588,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         hair_was = None
     limbs.HEAD[0] += 1
     try:
-        if TAP[0]:
-            TAP[0]('head', img)
+        if TAP[0]:                                # the face's settings as drawn (actcheck's face measure: the acting
+            TAP[0]('head', img, face=face_settings(sp_draw, yaw if head_yaw is None else head_yaw, nod, roll,
+                                                   j.get('head_lean', 0.0)))   # read from them, not from pixels)
         head_view(img, head_pen, sp_draw, t, hv, hdx, -150.0 + sp_draw['head_dy'])
         if TAP[0]:
             TAP[0]('head_end', img)
