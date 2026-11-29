@@ -107,8 +107,8 @@ Findings, ranked by what they cost a chat:
   check (each cut comes with its kit test); Every rule and fix is for all films.
 - **Done (29 Nov):** Part 1: start-up measured item by item (this chat, exact total 98,070), 8 chats over four stages
   ranked from the ledgers; cuts C1-C5 proposed with Lost/Added/test. Nothing cut.
-- **Next:** chat 2 (Opus medium): build C2 start card, C3 shorter routine writing, C4 reminders split (Sam's Y, 29 Nov), each with its kit test run once; then C1 only on Sam's Y to the plan below. Then a Sonnet chat compares the next film's cost per chat with 1.9%.
-- **Needs Sam:** Y/N on C1 as re-planned (29 Nov): he uses the add-ons elsewhere, so not off on his account; hide TinyFish and Claude Docs in this project only, make Firecrawl's tools load only when named, test on a fresh chat's floor first.
+- **Next:** chat 2 (Opus medium): build C2 start card, C3 shorter routine writing, C4 reminders split (Sam's Y, 29 Nov), each with its kit test run once; then C1 (Sam's Y, 29 Nov, passed to chat 2 session_01GznaAUKd1uo6yqCLVQB2Xq). Then a Sonnet chat compares the next film's cost per chat with 1.9%.
+- **Needs Sam:** nothing now; C1 Y given 29 Nov (project only; test on a fresh chat's floor first).
 - **Read:** guides/job-packs.md, A tool job; this file's sections 2 and 3.
 - **Open rule requests:** none.
 - **For Claude:** ledgers notes/ledger/*.json chats[].start and .split.named; reminders split: stepcost.py split(); start card: handover.py start.
