@@ -1,0 +1,15 @@
+{
+ "about": "Faces Sam judged, as the settings the code drew them with (chat 27, actcheck.face_step / face_faults; kittest face_measure_reads_settings). Times are seconds; each list is the face at a sixth of a second apart.",
+ "note36_danny_startle_chat22": {"sam": "N24: shocked face too cartoony", "verdict": "fault",
+   "faces": [{"t": 2.9}, {"t": 3.05, "wide": 1.0, "brow_up": 0.06, "mouth": "O"}, {"t": 3.2, "wide": 1.0, "brow_up": 0.06, "mouth": "O"}, {"t": 3.35, "wide": 1.0, "brow_up": 0.06, "mouth": "O"}, {"t": 3.5, "wide": 0.9, "brow_up": 0.05}]},
+ "note36_danny_startle_now": {"sam": "(chat 23's fix: eyes a touch wide 0.35, brows 0.03, lips parted)", "verdict": "pass",
+   "faces": [{"t": 2.9}, {"t": 3.05, "wide": 0.35, "brow_up": 0.03, "mouth": "etc"}, {"t": 3.2, "wide": 0.35, "brow_up": 0.03, "mouth": "etc"}, {"t": 3.35, "wide": 0.35, "brow_up": 0.03, "mouth": "etc"}, {"t": 3.5, "wide": 0.3, "brow_up": 0.03}]},
+ "note44_patriot_shot3_chat25": {"sam": "he opens his eyes far too big and then sort of closes them drunkenly 1 second afterwards ... psycho", "verdict": "fault",
+   "faces": [{"t": 0.3, "brow_up": 0.075, "lid4": 0.0, "wide": 0.8, "mouth": "v:AI"}, {"t": 0.47, "brow_up": 0.075, "lid4": 0.0, "wide": 0.8}, {"t": 0.63, "brow_up": 0.06, "lid4": 0.0, "wide": 0.6}, {"t": 0.8, "brow_up": 0.04, "lid4": 0.3}, {"t": 0.97, "brow_up": 0.03, "lid4": 0.5, "mouth": "v:E"}, {"t": 1.13, "lid4": 0.5}, {"t": 1.3, "lid4": 0.5}]},
+ "note44_patriot_shot3_now": {"sam": "(chat 26's fix: eyes lifted 0.35 and stay open)", "verdict": "pass",
+   "faces": [{"t": 0.3, "brow_up": 0.075, "lid4": 0.0, "wide": 0.35, "mouth": "v:AI"}, {"t": 0.47, "brow_up": 0.075, "lid4": 0.0, "wide": 0.35}, {"t": 0.63, "brow_up": 0.06, "lid4": 0.0, "wide": 0.3}, {"t": 0.8, "brow_up": 0.04, "lid4": 0.1}, {"t": 0.97, "brow_up": 0.03, "lid4": 0.1, "mouth": "v:E"}, {"t": 1.13, "lid4": 0.1}, {"t": 1.3, "lid4": 0.1}]},
+ "note24_danny_look_about": {"sam": "looking about for the speaking (chat 25: a 45-degree head turn with the eyes; the pixel measure scored it 0.035, under its 0.06)", "verdict": "acting",
+   "faces": [{"t": 3.4, "head_yaw": 0, "look": 0}, {"t": 3.57, "head_yaw": 0, "look": 0}, {"t": 3.73, "head_yaw": -45, "look": -0.8}, {"t": 3.9, "head_yaw": -45, "look": -0.8}, {"t": 4.07, "head_yaw": 0, "look": 0.2}, {"t": 4.23, "head_yaw": 45, "look": 0.8}, {"t": 4.4, "head_yaw": 45, "look": 0.8}]},
+ "talking_mouth_only": {"sam": "(a face that only talks: the mouth's speech shapes are not acting)", "verdict": "still",
+   "faces": [{"t": 0, "mouth": "v:AI"}, {"t": 0.17, "mouth": "v:E"}, {"t": 0.33, "mouth": "v:O"}, {"t": 0.5, "mouth": "v:MBP"}, {"t": 0.67, "mouth": "v:AI"}, {"t": 0.83, "mouth": "v:E"}, {"t": 1.0, "mouth": "v:O"}]}
+}

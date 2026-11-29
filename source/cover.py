@@ -343,6 +343,7 @@ def _tap(stage, img, **kw):
         P['body'] = _diff(P['snap'], img)
     elif stage == 'head':
         P['snap'] = img.copy()
+        P['face'] = kw.get('face')               # the face's settings (views_d.face_settings): actcheck reads them
     elif stage == 'head_end':
         if P['body'] is not None:              # the body, less whatever an arm painted (an arm drawn behind it)
             bb, m, px = P['body']
@@ -355,7 +356,7 @@ def _tap(stage, img, **kw):
             _add(img, (bb, m, px), name=f'{who} body', owner=who, rng=(d - TORSO, d + TORSO), flat=False,
                  surface=None, bottom=None, on=None, text='', kind='person')
         _add(img, _diff(P['snap'], img), name=f'{who} head', owner=who, rng=(d - 0.1, d + 0.1), flat=False,
-             surface=None, bottom=None, on=None, text='', kind='person')
+             surface=None, bottom=None, on=None, text='', kind='person', face=P.get('face'))
         r.person = None
 
 

@@ -29,3 +29,16 @@ The check: actcheck.py FILM (each ACT_ROWS row against FLOOR); kittest acting_ca
   "spasmodic ... very AI generated". The floor is a least for a talking person, never a reason to twitch; in a
   window the size of a head, travel is capped by what the frame shows (shot 6 reached 1.07 with every gesture
   visible).
+
+## Chat 27 (29 Nov): the face measure reads the drawing's settings (Sam: "I'll trust you with this face check")
+- views_d.face_settings records each face as drawn (eyes wide, lid, look, brows, frown, smile, mouth, blink; the
+  head's turn, nod, roll, tip); cover keeps it on the head's record; actcheck.face_step scores a change when the
+  settings move FACE_UNIT between samples a third of a second apart (a 30-degree turn, a 0.02 brow lift, a 0.25 eye
+  opening: each one change on its own, smaller moves add up). Speech mouth shapes never count.
+- Too strong: eyes wider than 0.5 where Sam did not ask (FACE_ASKED: note 25's pop), and wide eyes followed by a
+  half-shut lid within 1.5 s (note 44's "drunkenly"). Saved faces Sam judged: face-settings-examples.json
+  (kittest face_measure_reads_settings: notes 36 and 44 caught, their fixes pass, note 24's look about counts).
+- Sam asked for wide eyes in two places (FACE_ASKED): note 25 (shot 1's pop) and note 43 (shot 10, 'Oh' to 'Um').
+  Everywhere else, eyes past 0.5 are a fault.
+- Not yet known: whether the face floors (talk 0.5/s, react 0.25/s, set for the pixel measure) suit the new units;
+  the whole-film actcheck (about 25 min) tells, on Sam's yes.
