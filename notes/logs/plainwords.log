@@ -55,3 +55,4 @@
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-11-29 05:15"}
 {"chat": "439cd39a", "event": "block", "faults": [["code", "TinyFish"]], "t": "2026-11-29 07:40"}
 {"chat": "37924a16", "event": "block", "faults": [["word", "guard"]], "t": "2026-11-29 07:53"}
+{"chat": "cb7be13a", "event": "block", "faults": [["code", "`mcpclaude-code-remote*`"], ["code", "`get_session`"], ["file", "notes/r16-startup-trim.md"], ["code", "`claude/create-claude-md-oe8z4g`"], ["code", "`claude/r16-chat3`"]], "t": "2026-11-29 07:55"}
