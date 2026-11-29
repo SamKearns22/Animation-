@@ -1,0 +1,16 @@
+skipped (the film has no effects, props; HAS): real sizes (props)
+exceptions: 1 (every one in the report file)
+WARNING: 12 new or changed thing(s) never on a rough (rule 11): person tommo, person officer, person guard2, place cell_front, place cell_side, place cell_grate_in, place cell_grate_out, place cell_behind ...: python3 source/rough.py sheet patriots5 OUT.jpg, send it, then `sent`
+the kits hand the checks 7 input(s) (python3 source/kitinputs.py patriots5 lists them)
+shared checks: 7 fault(s)
+info: shots over 8 s (fine when chosen): 6 9.2 s
+quick check (--text): 4 fault(s)
+ - 11.50 s (shot 4): the yard's tarmac (150.00 m away) is drawn over the wing's outside wall: pale stock brick, so the men's black reads against it (45.48 m, nearer): passes through it on screen (2 of 186 frames checked, up to 64 px)
+ - 17.00 s (shot 5): tommo body (1.48 m away) is drawn over the wing's outside wall: the same pale stock brick as shot 4 (0.95 m, nearer): passes through it on screen (12 of 186 frames checked, up to 217 px)
+ - 17.00 s (shot 5): tommo head (1.50 m away) is drawn over the wing's outside wall: the same pale stock brick as shot 4 (0.95 m, nearer): passes through it on screen (12 of 186 frames checked, up to 25242 px)
+ - 32.00 s (shot 8): Dean body (6.20 m away) is drawn over Gaz armR (5.97 m, nearer): passes through it on screen (35 of 186 frames checked, up to 719 px)
+(no pass stamp: the render still needs the full pre-flight)
+
+real	20m31.580s
+user	74m46.109s
+sys	1m55.150s

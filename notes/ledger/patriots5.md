@@ -114,4 +114,4 @@ A new chat's start and re-learning cost 20% of the film (8.44% of a week over 20
 - Danny built from another man's photos | whophotos: each photo's caption must name the person
 
 ## Checks (runs, faults, by kind)
-- quick check: 1 runs, 20 faults (drawing 9, SHOT CAST 7, guard2 1, kit inputs 1, officer 1, other 1)
+- quick check: 2 runs, 24 faults (drawing 13, SHOT CAST 7, guard2 1, kit inputs 1, officer 1, other 1)

@@ -1,3 +1,3 @@
-The Patriot 5: all 11 shots joined (source/patriots5.py, 46 s on stand-in times), every move in, brief rows ticked.
-Next: chat 16 (Sonnet) pre-flight and the first animatic with the Hook Text, sign-off and predicted subtitles.
+The Patriot 5: pre-flight down from 20 faults to 1; the checks now judge what is really on screen (shared fix).
+Next: chat 18 (Opus, medium) fixes the last boat overlap, pre-flight to a pass, then chat 19 (Sonnet) renders the animatic.
 Needs Sam: notes on the climb clip and the animatic; the dark-walls answer.

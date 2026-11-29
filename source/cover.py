@@ -251,7 +251,7 @@ def piece(img, p):
     if box3 is not None:                                    # chat 17: the lens's depths of its corners (a long wall
         try:                                                # seen side-on runs from near to far, never one depth)
             ds = [p.cam_d(x, d) for x in (p.x0, p.x1) for d in box3['box'][4:]]
-            rng = (min(ds), max(ds))
+            rng = (min(min(ds), rng[0]), max(max(ds), rng[1]))   # (never narrower than the plan's own range)
         except Exception:
             pass
     _add(img, _diff(before, img), name=p.it.get('name') or p.it['kind'], owner=p.it.get('name') or p.it['kind'],
@@ -539,7 +539,12 @@ def _turned_faults(items):
     return out
 
 
-def _ray_over(pc, ot, frame):
+def ND_dilate(m):
+    from scipy import ndimage
+    return ndimage.binary_dilation(m, iterations=6)
+
+
+def _ray_over(pc, ot, frame, holes=()):
     """Pixels where `ot` (someone, at their depth range) shows over the angled piece `pc` although the lens's line
     there meets the piece nearer than them (a man drawn over the part of a side-on wall in front of him)."""
     x0, y0 = max(pc['box'][0], ot['box'][0]), max(pc['box'][1], ot['box'][1])
@@ -556,6 +561,12 @@ def _ray_over(pc, ot, frame):
     f = frame[y0:y1, x0:x1, :3].astype(np.int16)
     shows = mp & mo & (po[..., 3] > 245) & (np.abs(f - po[..., :3]).max(-1) <= 6) & \
         (np.abs(pp[..., :3] - po[..., :3]).max(-1) > 40)
+    for h in holes:                                   # seen through a window or door: the wall's hole, not the wall
+        hx0, hy0 = max(x0, h['box'][0]), max(y0, h['box'][1])
+        hx1, hy1 = min(x1, h['box'][2]), min(y1, h['box'][3])
+        if hx1 > hx0 and hy1 > hy0:
+            hm = ND_dilate(h['mask'][hy0 - h['box'][1]:hy1 - h['box'][1], hx0 - h['box'][0]:hx1 - h['box'][0]])
+            shows[hy0 - y0:hy1 - y0, hx0 - x0:hx1 - x0] &= ~hm
     ys, xs = np.nonzero(shows)
     if len(ys) * pc['k'] ** 2 < MIN_PX:
         return 0
@@ -574,14 +585,16 @@ def faults(items, frame, allowed=lambda a, b: False):
         pass
     out = _turned_faults(items)
     items = _merge(items)
+    holes = [o for o in items if o.get('box3') and o['box3']['opening']]
     for i, a in enumerate(items):
         for b in items[i + 1:]:
             if a['owner'] == b['owner'] or (a.get('box3') and b.get('box3')):
                 continue
             if bool(a.get('box3')) != bool(b.get('box3')):      # chat 17: an angled piece against someone: its depth
                 pc_, ot = (a, b) if a.get('box3') else (b, a)    # where they overlap, along the lens's line
-                if not (pc_['box3']['opening'] or pc_.get('kind') in ROOMS or _excused(pc_, ot) or allowed(pc_, ot)):
-                    n = _ray_over(pc_, ot, frame)
+                if ot.get('kind') == 'person' and not ot.get('through') and not (    # people in the open only
+                        pc_['box3']['opening'] or pc_.get('kind') in ROOMS or _excused(pc_, ot) or allowed(pc_, ot)):
+                    n = _ray_over(pc_, ot, frame, holes)
                     if n >= MIN_PX:
                         out.append((ot, pc_, n))
                         continue                             # (the depth ranges below judge the other way round)

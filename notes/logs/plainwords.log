@@ -48,3 +48,5 @@
 {"chat": "d81f63c5", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-28 22:04"}
 {"chat": "ad0e0384", "event": "block", "faults": [["word", "main line"]], "t": "2026-11-28 22:24"}
 {"chat": "5c26f47c", "event": "block", "faults": [["word", "pre-flight"], ["word", "hook"]], "t": "2026-11-29 02:56"}
+{"chat": "a4fe8a81", "event": "let-through", "faults": [["word", "pre-flight"]], "reply": "Pre-flight is still running; I'll pick up when it reports.", "t": "2026-11-29 03:54"}
+{"chat": "a4fe8a81", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 04:19"}
