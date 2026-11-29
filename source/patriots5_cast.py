@@ -519,7 +519,7 @@ P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow
 # actcheck (chat 25, travel 1.59): the hands bounce on each syllable of "Al-la-hu" and punch up twice on "Ak-bar!",
 # before the held pose (the right hand, a beat behind, takes every other one): seconds from "Akbar"
 PUMP10 = (-0.85, -0.65, -0.45, -0.25, 0.05, 0.15, 0.35, 0.45)   # left, right, left, ... (each hand: [i::2])
-PUMP10_UP = 70.0
+PUMP10_UP = 110.0
 
 
 def _p10(t, oh, akbar):
