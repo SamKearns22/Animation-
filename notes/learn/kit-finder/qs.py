@@ -19,3 +19,15 @@ Q1=[("draw a room's pieces from an angled camera turned to face a direction","pl
 ("the room's walls, floor and window openings from a plan in metres","places"),
 ("a famous person's face from photos","face")]
 Q2=[("three blind judges pick who a cartoon head is","castjudge"),("a hand's box going past the edge of the frame","handcheck"),("the old bald default head on people in a test","people"),("a wall's true depth range when judging clipping","cover"),("the hook text in a white box at the start","hook"),("which hair piece fits a real person's photos","facepick"),("the shot board: every shot as a rough frame","rough")]
+# Q3 (R16 chat 5, 29 Nov): 10 NEW building questions, written and committed BEFORE the word-form, whole-description
+# and same-meaning changes to page.find, so the change is judged on questions it was not tuned on.
+Q3=[("a man's fingers gripping the handle of a mug he is holding","grips"),
+("mouth shapes so the lips match the recorded voice","mouths"),
+("a woman lying flat asleep on a sofa","lying_flat"),
+("legs bent at the knee when someone sits in a chair","solid_seat"),
+("a gangster leans out of the car window and fires back","leanout"),
+("drawing a beard and moustache from photos of the politician","beardkit"),
+("words of the dialogue shown along the bottom of the screen long enough to read","subtitles"),
+("the wolf's jump is over too fast for anyone to notice it","readtime"),
+("his face turned three quarters to the side still has to look like him","turnhead"),
+("riding a donkey into the village","mounts")]
