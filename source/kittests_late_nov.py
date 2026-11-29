@@ -932,6 +932,16 @@ def faults_said_once():
 
 
 @test
+def one_wait_per_render():
+    """One wait per render (Sam's Y, 29 Nov; saved example notes/learn/waiting-checks/sam-29nov.md: three "still
+    drawing, frame 384 of 557" messages in a row): waitcheck.py catches the repeats and lets progress, a finish and a
+    failure through."""
+    import waitcheck
+    bad = waitcheck.selftest()
+    return (not bad), '; '.join(bad) or "Sam's three messages: 2 repeats caught; progress, finish, failure pass"
+
+
+@test
 def planning_asks_once():
     """Check audit B4 (Sam's Y, 26 Nov; saved example: notes/ledger/brexit-is-done/checks.jsonl, where 'the film has
     no PLAN', 'no BENCHMARK' and 'no audits' printed on 4 runs each, never answered): the paperwork asks become rows of
