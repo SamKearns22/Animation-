@@ -226,9 +226,11 @@ def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
 
 
-def danny_seated(view, t, lean, head_dy, face):
+def danny_seated(view, t, lean, head_dy, face, pose=None):
     import stepup as SU
     sp, j, R, heading, feet, planted = PCell.seated(face, lean, head_dy)
+    if pose:
+        j = pose(j)
     room = SU.Room(D, view, sp['height'])
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
     j['chair_draw'] = lambda *a, **k: None
@@ -289,24 +291,56 @@ def _patriot_sp(mood, t, extra=None):
 
 
 # ================================================================================================= shot 1
+HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
+
+
 def shot1(t):
+    """Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
+    (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath
+    shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into
+    the hands; the hands go back to his lap before "Danny?" (shot 2 starts there)."""
+    import views as VV
     u = t - T0['1']
     i, o = SIGH['inhale'], SIGH['exhale']
     up, down = _seg(u, *i), _seg(u, *o)
-    lean = 16.0 - 8.0 * up + 12.0 * down                     # the chest lifts on the breath in, then sinks lower
-    head = 14.0 - 10.0 * up + 14.0 * down
+    hold = 1 - _seg(u, POP - 0.35, POP + 0.25)                 # hands at his head until the pop
+    lean = 9.0 - 3.0 * up + 7.0 * down
+    head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold)
     face = dict(PC.SAD)
-    face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.15 * down   # eyes nearly shut on the breath
+    face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.25 * down   # eyes shut on the breath out
     face['brow_up'] = PC.SAD['brow_up'] + 0.02 * up * (1 - down)
     if o[0] + 0.05 <= u < o[1] - 0.35:
         face['mouth'] = 'v:O'                                # the breath out
-    actors = [danny_seated('cell_front', t, lean, head, face)]
+    draw, rx, rd = danny_seated('cell_front', t, lean, head, face, pose=lambda j: _hold_head(VV, j, up, down, hold))
+    actors = [(draw, rx, rd)]
     if u >= POP:                                             # his head pops up from below the sill, overshoots
         k = _seg(u, POP, POP + 0.14)
         nz = 1.70 + (NECK_AT_SILL + 0.05 - 1.70) * k - 0.05 * _seg(u, POP + 0.14, POP + 0.3)
         sp, j = _patriot_sp('stare', t)
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
     return cell('cell_front', t, actors)
+
+
+def _hold_head(VV, j, up, down, hold):
+    """The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath
+    out (the sigh reads in them); hands at his cheekbones while hold is 1, back to the lap as it falls to 0."""
+    sh = -12.0 * up * (1 - down) + 7.0 * down
+    for key in ('shL', 'shR'):
+        if key in j:
+            j[key] = (j[key][0], j[key][1] + sh, j[key][2])
+    if hold <= 0:
+        return j
+    lap = {sd: tuple(j['wr' + sd]) for sd in 'LR'}
+    el0 = {sd: tuple(j['el' + sd]) for sd in 'LR'}
+    sink = -14.0 * down                                      # the hands stay at his cheeks as the head goes down into them
+    for sd, sg in (('L', -1), ('R', 1)):
+        VV.arm_to(j, sd, (sg * HOLD_HEAD['x'], HOLD_HEAD['y'] + sink - 0.4 * sh, HOLD_HEAD['z']), (0.55, 1.0, 0.6), 'palm')   # elbows down, out, forward to the knees
+        if hold < 1:
+            j['wr' + sd] = tuple(a + (b - a) * hold for a, b in zip(lap[sd], j['wr' + sd]))
+            j['el' + sd] = tuple(a + (b - a) * hold for a, b in zip(el0[sd], j['el' + sd]))
+    if hold > 0.5:
+        j['hand'] = dict(j.get('hand', {}), L='palm', R='palm')
+    return j
 
 
 # ================================================================================================= shot 2
