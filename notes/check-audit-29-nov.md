@@ -46,3 +46,13 @@ missing (how a head moves, who is a woman, lost background action), ranked from 
 Sam's own words; 5 merge four reports; 6 merge three model stops; 7 delete ~15 empty watcher entries; 8 merge two
 finder tests, give the four red tests a saved copy, drop three stale stamp lines; 9 archive five old films' checks;
 10 cost-row chat ids. Dropped from the first list: "move all 60 film-only checks to shared" (only ones that can recur).
+
+---
+## Stage 1 result: report cards (29 Nov)
+Tool: source/checkcards.py -> notes/checks/cards.tsv (331 checks; the 284 kit tests are the proofs, not cards). Kit test
+check_cards_cover_every_check passed. Verdicts: ok 127, no kit test found 98, no label 80, not found by the index 26
+(checks inside "parts" files; the index cannot see them yet).
+Caveats: "no kit test found" means no call path or name in any kit test; a test that runs a whole command may still
+cover it. Only Open Wounds has per-check catch records, so false-alarm shares are for that film only. Times exist only
+for kit tests, not for each check.
+Nothing was changed or deleted in Stage 1.

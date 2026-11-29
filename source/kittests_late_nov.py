@@ -1690,3 +1690,19 @@ def fn_one_def():
     fn.py prints exactly the def, numbered, capped at 80 lines with the sed line for the rest."""
     import fn
     return fn.test()
+
+
+@test
+def check_cards_cover_every_check():
+    """Check audit stage 1 (Sam's Y, 29 Nov: every check gets a report card). Saved example: notes/checks/audit.tsv, 617
+    rows. checkcards.cards gives one card per check (kit tests excluded), each with a verdict of ok, NO TEST, NO LABEL
+    or NOT FOUND; every hook is judged by its promise (never 'NOT FOUND'), and a check with no kit test at all comes
+    out NO TEST rather than ok."""
+    import checkcards
+    rows = checkcards.cards()
+    kinds = {r[0] for r in rows}
+    assert 'kit test' not in kinds and len(rows) > 300, (len(rows), kinds)
+    assert all(r[-1] in ('ok', 'NO TEST', 'NO LABEL', 'NOT FOUND') for r in rows)
+    assert not [r for r in rows if r[0] == 'hook' and r[-1] == 'NOT FOUND'], 'a hook with no promise'
+    assert any(r[-1] == 'NO TEST' for r in rows), 'every check ok: the card is not looking'
+    return True, f'{len(rows)} cards; hooks all judged by their promise; some checks honestly NO TEST'
