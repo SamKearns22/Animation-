@@ -9,7 +9,7 @@ Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus on
 - [ ] Shot 2: cut to Hugh. "Yes, I am a broadcaster."
 - [ ] Shot 3: cut to journalist. "That's not what I asked you." (Sam's correction: "what", not "why")
 - [ ] Shot 4: cut to Hugh. "Oh, I'm sorry, could you repeat that?"
-- [ ] Journalist: "I asked you whether you consider yourself a paedophile." (Plan: decide which camera; ask Sam if unclear)
+- [x] (Sam 29 Nov: camera = journalist alone) Journalist: "I asked you whether you consider yourself a paedophile." (Plan: decide which camera; ask Sam if unclear)
 - [ ] Hugh appears to consider. "I would describe my legacy in the media as successful and accomplished."
 - [ ] Return to the opening two-shot. Exasperated journalist, hands shaping the words: "Okay, Hugh, say it with me. I," Hugh: "I." / "Am." "Am." / "A." "A." / "Paedophile." Hugh: "Broadcaster."
 - [ ] Small silence. Hugh: "Really, really good broadcaster."
@@ -63,3 +63,8 @@ Open rule requests: none.
 Branches named, not merged (they hold only log files or other films' work, nothing for this film): claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/instructions-cleanup-ch2, claude/cool-mccarthy-iu3mp2, claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.1% of a week (2026-11-29)
+
+## Sam's answers (29 Nov, chat 2)
+Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
+1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Hugh alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Hugh is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
+Room list: panelled wall; two matching armchairs; bookshelves; framed awards and a golden microphone trophy; a framed photo of him at a news desk; a clock; a lamp; a window with curtains; a rug; a side table with tea things; a small Channel 4 camera and boom mic at the edge only if the two-shot has room (ask).
