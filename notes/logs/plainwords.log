@@ -71,3 +71,5 @@
 {"chat": "946d8179", "event": "block", "faults": [["word", "drawing tools"]], "t": "2026-11-29 15:24"}
 {"chat": "946d8179", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything from this chat is saved, including on the main line.\n\nDone: your notes 24, 29 and 30 are fixed and their clips are in the chat.\nNext: chat 24 runs the acting check on the latest drawings, then waits for your notes on the clips.", "t": "2026-11-29 15:27"}
 {"chat": "e65a0dbf", "event": "block", "faults": [["word", "drawing tools"], ["word", "body check"]], "t": "2026-11-29 18:06"}
+{"chat": "f0130aa5", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 18:03"}
+{"chat": "f0130aa5", "event": "block", "faults": [["chatlong", "long chat"]], "t": "2026-11-29 18:06"}
