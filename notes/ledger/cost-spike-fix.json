@@ -6413,6 +6413,235 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "54620259",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.19,
+   "src": "estimate",
+   "sid": "session_01GznaATLeW8dSRuKsmMj9DX",
+   "steps": 10,
+   "hist_k": 126,
+   "kinds": {
+    "tool search": 18.5,
+    "start-up reading": 65.2,
+    "Claude's words (thinking and writing)": 14.2,
+    "messages and reminders": 2.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 10,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.6882,
+    "total": 0.6882,
+    "floor_k": 93,
+    "blocks": {
+     "start-up floor": 66.9,
+     "new writes": 19.2,
+     "Claude's words": 12.0,
+     "carried history": 1.9
+    },
+    "origins": {
+     "start-up floor": 66.9,
+     "result: tool search": 16.4,
+     "Claude's words": 14.6,
+     "messages and reminders": 2.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 66.9,
+     "reading notes": 13.8,
+     "thinking": 5.1,
+     "messages to Sam": 3.3,
+     "running checks and tools": 2.6,
+     "writing notes": 2.5,
+     "commands": 2.3,
+     "messages and reminders": 2.2,
+     "writing code": 1.4
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 93,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/ledger/patriots5.md",
+      3.8,
+      0.0167
+     ],
+     [
+      "notes/patriots5.md",
+      2.7,
+      0.0116
+     ],
+     [
+      "notes/cost-line-to-sam.txt",
+      1.7,
+      0.0075
+     ],
+     [
+      "notes/cost-spike-fix.md",
+      1.4,
+      0.0063
+     ],
+     [
+      "notes/logs/notesteps.log",
+      0.8,
+      0.0035
+     ],
+     [
+      "source/costline.py",
+      0.7,
+      0.003
+     ],
+     [
+      "notes/real-cost-answer.md",
+      0.7,
+      0.0029
+     ],
+     [
+      "notes/cost-fixes.md",
+      0.7,
+      0.0029
+     ],
+     [
+      "notes/ledger/app-check.tsv",
+      0.4,
+      0.0018
+     ],
+     [
+      "notes/ledger/cost-spike-fix.md",
+      0.0,
+      0.0001
+     ],
+     [
+      "notes/ledger/cost-job.md",
+      0.0,
+      0.0001
+     ]
+    ],
+    "base_pct": 12.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 2,
+     "film notes": 6,
+     "shared:notesteps.py": 1,
+     "shared:costline.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "notes/logs notes/*.md",
+      "cost",
+      "",
+      5219
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/cost-spike-fix.md notes/cost-fixes.md notes/cost-diagnosis.md notes/real-c",
+      "wc -w notes/cost-spike-fix.md notes/cost-fixes.md notes/cost-diagnosis.md notes/",
+      "",
+      7663
+     ],
+     [
+      2,
+      "other",
+      "shared:notesteps.py",
+      "notes/cost-spike-fix.md notes/ledger source/notesteps.py",
+      "^## ",
+      "",
+      1770
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/cost-spike-fix.md notes/ledger/app-check.tsv notes/logs/notesteps.log note",
+      "patriot|grand|islamo|open|blessed|milburn",
+      "",
+      4822
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/real-cost-answer.md notes/cost-fixes.md",
+      "sed -n 1,60p notes/real-cost-answer.md; sed -n 1,40p notes/cost-fixes.md",
+      "",
+      5230
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/ledger/patriots5.md notes/ledger/",
+      "cat notes/ledger/patriots5.md | head -80; echo ======; for f in islamocommunism ",
+      "",
+      15143
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/patriots5.md notes/ledger/patriots5.json",
+      "^\\||Estimate|Forecast",
+      "",
+      10770
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/ledger/ notes/ledger/patriots5.json notes/logs/notesteps.log",
+      "python3 - <<'E' import json,statistics as S,re for f in ['milburn','blessed','gr",
+      "",
+      1570
+     ],
+     [
+      8,
+      "other",
+      "shared:costline.py",
+      "notes/ledger/ notes/cost-line-to-sam.txt source/costline.py",
+      "python3 - <<'E' import json for f in ['brexit-is-done','grand-theft-autism','pat",
+      "",
+      5792
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/ledger/cost-spike-fix.md notes/ledger/cost-job.md notes/ledger/patriots5.j",
+      "sed -n 5p notes/ledger/cost-spike-fix.md; sed -n 5p notes/ledger/cost-job.md; py",
+      "",
+      176
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
