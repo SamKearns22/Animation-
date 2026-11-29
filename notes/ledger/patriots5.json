@@ -16863,60 +16863,77 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.11,
+   "cost": 0.38,
    "src": "estimate",
    "sid": "session_01GznaAUqpDKLgfLRHMgDBhc",
-   "steps": 8,
-   "hist_k": 83,
+   "steps": 61,
+   "hist_k": 125,
    "kinds": {
-    "film-file search": 1.7,
-    "tool search": 7.7,
-    "routine": 1.9,
-    "start-up reading": 66.9,
-    "messages and reminders": 14.8,
-    "Claude's words (thinking and writing)": 7.0
+    "film-file search": 6.1,
+    "tool search": 12.1,
+    "page.py": 2.9,
+    "routine": 1.0,
+    "renders": 2.3,
+    "pictures": 2.7,
+    "app tools (chats, files sent)": 1.4,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "start-up reading": 34.7,
+    "Claude's words (thinking and writing)": 26.4,
+    "messages and reminders": 9.6
    },
    "calls": {
-    "film-file search": 1,
-    "tool search": 5,
+    "film-file search": 8,
+    "tool search": 25,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 3,
     "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 0
+    "renders": 4,
+    "pictures": 11,
+    "other": 4
    },
    "split": {
-    "usd": 0.4029,
-    "total": 0.4029,
+    "usd": 1.3985,
+    "total": 1.3985,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 68.1,
-     "new writes": 24.8,
-     "Claude's words": 5.7,
-     "carried history": 1.4
+     "start-up floor": 41.7,
+     "Claude's words": 22.4,
+     "new writes": 19.1,
+     "carried history": 16.8
     },
     "origins": {
-     "start-up floor": 68.1,
-     "messages and reminders": 15.1,
-     "result: tool search": 7.2,
-     "Claude's words": 7.1,
-     "result: routine": 2.3,
-     "result: film-file search": 0.2
+     "start-up floor": 41.7,
+     "Claude's words": 31.7,
+     "messages and reminders": 11.5,
+     "result: tool search": 7.5,
+     "result: film-file search": 2.1,
+     "result: page.py": 1.8,
+     "result: pictures": 1.8,
+     "result: routine": 1.5,
+     "result: other": 0.4,
+     "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 68.1,
-     "the app's notices and reminders": 14.2,
-     "start-up and handover tools": 6.1,
-     "commands": 5.4,
-     "renders": 2.5,
-     "thinking": 1.0,
-     "our hooks (start-up, checks after each step)": 0.9,
-     "messages to Sam": 0.8,
-     "reading notes": 0.5,
-     "small shell commands (listing, moving, copying)": 0.4,
-     "git and saving": 0.2,
-     "background-job notices": 0.1
+     "start-up reading (rules, tools, first files)": 41.7,
+     "commands": 10.7,
+     "the app's notices and reminders": 9.4,
+     "thinking": 8.7,
+     "start-up and handover tools": 5.6,
+     "writing code": 5.0,
+     "messages to Sam": 3.9,
+     "writing notes": 3.4,
+     "reading film code": 1.8,
+     "looking at pictures": 1.8,
+     "renders": 1.7,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "our hooks (start-up, checks after each step)": 1.1,
+     "reading kit code": 1.1,
+     "background-job notices": 0.7,
+     "running checks and tools": 0.4,
+     "git and saving": 0.4,
+     "reading notes": 0.4,
+     "app tools (chats, files sent)": 0.3,
+     "messages from Sam": 0.2
     },
     "leftover": 0.0
    },
@@ -16925,20 +16942,24 @@
     "work_step": 3,
     "work_pct": 0.08,
     "reads": [],
-    "base_pct": 10.1
+    "base_pct": 25.0
    },
    "search": {
-    "show": 0,
+    "show": 3,
     "film": {
-     "no show": 1
+     "before show": 1,
+     "miss": 6,
+     "after show": 1
     },
     "other": {
-     "other": 2,
+     "other": 10,
      "shared:handover.py": 1,
-     "film notes": 2
+     "film notes": 5,
+     "shared:still.py": 5,
+     "shared:places_rooms.py": 4
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -16993,6 +17014,249 @@
       "S=/tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb8/scrat",
       "",
       695
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb8/scrat",
+      "",
+      1326
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb8/scrat",
+      "",
+      1088
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "final .*p5-shot6",
+      "",
+      888
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git log --oneline origin/claude/create-claude-md-o",
+      "",
+      276
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "git merge --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2 && git ",
+      "",
+      262
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      75
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "git add -A notes && git commit -q -m \"Plain-words example saved from Sam's 'I do",
+      "",
+      150
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| 4[0-9]",
+      "",
+      186
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "python3 - <<'E' p='notes/patriots5.md' L=open(p).read().split('\\n') new=[ '| 43 ",
+      "",
+      74
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit origin",
+      "",
+      140
+     ],
+     [
+      19,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "S=/tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb8/scrat",
+      "",
+      45
+     ],
+     [
+      21,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "for t in 2.0 4.0; do python3 source/still.py patriots5 $t --box 100,100,200,180 ",
+      "",
+      91
+     ],
+     [
+      24,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 source/still.py patriots5 4.0 --box 100,100,210,190 2>&1 | tail -1; pyth",
+      "",
+      91
+     ],
+     [
+      26,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/patriots5*.py",
+      "moon_behind\\|backlight",
+      "",
+      742
+     ],
+     [
+      27,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "sed -n 1000,1058p source/places_rooms.py; sed -n 1095,1115p source/places_rooms.",
+      "",
+      4185
+     ],
+     [
+      28,
+      "film",
+      "miss",
+      "source/patriots5.py source/places_rooms.py",
+      "POP =",
+      "",
+      1127
+     ],
+     [
+      29,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "MOON_SKY\\|MOON_HALO_PX =",
+      "",
+      462
+     ],
+     [
+      30,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/still.py",
+      "sed -i 's| m = (halo \\* 0.55 + h \\* k \\* MOON_SKY)\\[..., None\\] \\* (1 - s\\[..., ",
+      "",
+      150
+     ],
+     [
+      32,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 source/still.py patriots5 4.0 --box 400,380,680,620 2>&1|tail -1",
+      "",
+      45
+     ],
+     [
+      36,
+      "film",
+      "after show",
+      "source/places_rooms.py source/patriots5.py",
+      "python3 - <<'E' p='source/places_rooms.py' s=open(p).read() old=\"\"\" if backlight",
+      "",
+      1053
+     ],
+     [
+      40,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "ACT3\\|def shot3",
+      "",
+      247
+     ],
+     [
+      41,
+      "film",
+      "miss",
+      "source/patriots5.py",
+      "sed -n 462,520p source/patriots5.py | cut -c1-190",
+      "",
+      4042
+     ],
+     [
+      43,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import patriots5 as P;print(",
+      "",
+      167
+     ],
+     [
+      47,
+      "film",
+      "miss",
+      "source/patriots5_tower.py",
+      "seat\\|SEAT\\|NICK\\|lean\\|LEAN",
+      "",
+      2281
+     ],
+     [
+      48,
+      "film",
+      "miss",
+      "source/patriots5_tower.py source/views*.py source/shoulder_tower.py",
+      "'seat'\\|\\",
+      "",
+      2412
+     ],
+     [
+      49,
+      "film",
+      "miss",
+      "source/patriots5_tower.py source/still.py",
+      ",1)\nopen(p,'w').write(s)\nE\npython3 source/still.py patriots5 12.5 2>&1|tail -1; ",
+      "",
+      46
+     ],
+     [
+      55,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "python3 - <<'E' p='notes/patriots5.md' s=open(p).read() s=s.replace(\"chat 26: op",
+      "",
+      48
      ]
     ]
    },
