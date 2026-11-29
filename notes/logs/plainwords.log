@@ -73,3 +73,4 @@
 {"chat": "e65a0dbf", "event": "block", "faults": [["word", "drawing tools"], ["word", "body check"]], "t": "2026-11-29 18:06"}
 {"chat": "f0130aa5", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 18:03"}
 {"chat": "f0130aa5", "event": "block", "faults": [["chatlong", "long chat"]], "t": "2026-11-29 18:06"}
+{"chat": "71436874", "event": "let-through", "faults": [["word", "main line"]], "reply": "Saved and pushed to the draft branch only (not the main line). Still waiting on the automatic tests.", "t": "2026-11-29 18:19"}
