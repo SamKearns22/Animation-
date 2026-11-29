@@ -43,8 +43,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Reference photos and reporting (full network access since 12 Nov):** I send 2-3 when I have them; otherwise search
   once, slowly, 3 per place at most: **news pages and press photo galleries first** (Al Jazeera galleries, AP, Reuters,
   euronews, dpa, local papers), free libraries (Wikimedia, Geograph, Openverse, Pexels, Unsplash) only when the news
-  has nothing. **One failed try per source, then stop** and give me one numbered list of what to find, which angle and
-  why.
+  has nothing. **One failed try per source, then the NEXT source** (Sam, 29 Nov, twice: "the internet is flooded with photos of these people"): for a real person find 4+ front or three-quarter photos myself from at least 6 different sources (image search first, then news, wire and press sites, then free libraries; plain honest downloads, never posing as a browser) before ever asking Sam; only after all six fail, one numbered list of what to find, which angle and why. Example: notes/learn/photos/.
 - **A site that refuses (Sam's Y, 25 Nov: "Always ask for permissions when a site fails like that and I'll happily
   grant it"):** when a site refuses me (a download blocked, "too many requests", a login needed), I ask Sam straight
   away, in one numbered question, what would let it through (a permission, a key, or another site), instead of giving
