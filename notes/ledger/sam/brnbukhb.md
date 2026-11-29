@@ -25,3 +25,6 @@ Akbar scene:
 ### 2026-11-29T19:11:57
 Please do the work on this chat
 
+### 2026-11-29T19:27:19
+In those images the arm is clipping through the torso, why
+
