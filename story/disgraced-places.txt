@@ -1,0 +1,52 @@
+# Disgraced: Huw Edwards' living room (places kit; chat 2, 29 Nov). Every piece in metres (x across, depth from the lens,
+# z up); each view is one locked camera. Upper-middle-class and nice (Sam): sage walls, cream panelling, a big window with
+# curtains, a bookcase of books and awards, a framed photo, a rug and a side table. Armchairs and people are the sitting kit's.
+
+# place: living room
+colours: wall 124 142 124 | dado 236 228 212 | floor 138 100 72 | rug 150 58 54 | rug line 222 186 124 | oak 176 128 84 | oak dark 120 82 52 | oak light 214 168 118 | chair red 150 40 40 | curtain 168 120 70 | curtain dark 130 88 52
+
+## view: two (shots 1 and 7: the opening two-shot, both in profile to us, the journalist left, Huw right)
+camera: up 1.15, horizon 900, lens 1500
+people: journalist 3.5, huw 3.5
+block: x -6 to 6, z 0 to 6, depth 5.2, colour wall, line 0 (the wall)
+block: x -6 to 6, z -9 to 0, depth 5.2, colour floor, line 0 (the floor)
+block: x -6 to 6, z 0 to 0.95, depth 5.19, colour dado, line 1.6 (the panelled dado)
+block: x -6 to 6, z 0.93 to 1.0, depth 5.18, colour oak, line 1.2 (the dado rail)
+window: x -1.95 to -0.45, z 0.9 to 2.55, depth 5.15, seed 3 (the big window behind the journalist)
+curtain: x -2.45 to -1.95, z 0.4 to 2.8, depth 5.1, colour curtain, dark curtain dark, folds 4, tie 0.55, seed 5 (the left curtain)
+curtain: x -0.45 to 0.05, z 0.4 to 2.8, depth 5.1, colour curtain, dark curtain dark, folds 4, tie 0.55, seed 6 (the right curtain)
+block: x 0.25 to 0.62, z 1.55 to 1.95, depth 5.14, colour oak dark, line 1.6 (a framed award certificate, frame)
+block: x 0.28 to 0.59, z 1.58 to 1.92, depth 5.13, colour dado, line 1 (the certificate)
+block: x 0.7 to 1.07, z 1.55 to 1.95, depth 5.14, colour oak dark, line 1.6 (a framed award certificate, frame)
+block: x 0.73 to 1.04, z 1.58 to 1.92, depth 5.13, colour dado, line 1 (the certificate)
+block: x 0.25 to 0.62, z 2.05 to 2.45, depth 5.14, colour oak dark, line 1.6 (a framed award certificate, frame)
+block: x 0.28 to 0.59, z 2.0799999999999996 to 2.4200000000000004, depth 5.13, colour dado, line 1 (the certificate)
+block: x 0.7 to 1.07, z 2.05 to 2.45, depth 5.14, colour oak dark, line 1.6 (a framed award certificate, frame)
+block: x 0.73 to 1.04, z 2.0799999999999996 to 2.4200000000000004, depth 5.13, colour dado, line 1 (the certificate)
+bookcase: x 1.1 to 3.0, z 0 to 2.5, depth 5.1, bays 2, seed 1 (the bookcase of books and awards behind Huw)
+carpet: x -2.4 to 2.4, z -3.4 to -0.2, depth 4.0, colour rug, lines rug line, first 0.16, every 0.28 (the rug)
+block: x -0.2 to 0.2, z 0 to 0.5, depth 3.9, colour oak, line 1.6 (the side table behind and between the chairs)
+tumbler: at -0.08 0.5, depth 3.85, seed 7 (a tea cup)
+tumbler: at 0.08 0.5, depth 3.85, seed 8 (a tea cup)
+
+## view: huw (shots 2, 4, 6, 8: Huw alone, medium, facing screen-left, the bookcase behind him)
+camera: up 1.15, horizon 900, lens 1500
+people: huw 1.7
+block: x -6 to 6, z 0 to 6, depth 3.3, colour wall, line 0 (the wall)
+block: x -6 to 6, z -9 to 0, depth 3.3, colour floor, line 0 (the floor)
+block: x -6 to 6, z 0 to 0.95, depth 3.29, colour dado, line 1.6 (the panelled dado)
+block: x -6 to 6, z 0.93 to 1.0, depth 3.28, colour oak, line 1.2 (the dado rail)
+bookcase: x -0.85 to 1.35, z 0 to 2.5, depth 3.2, bays 2, seed 1 (the bookcase of books and awards behind Huw)
+block: x -1.2 to -0.95, z 1.5 to 1.9, depth 3.24, colour oak dark, line 1.6 (a framed award certificate, frame)
+block: x -1.18 to -0.97, z 1.53 to 1.87, depth 3.23, colour dado, line 1, (the certificate)
+
+## view: jour (shots 3 and 5: the journalist alone, medium, facing screen-right, the window behind him)
+camera: up 1.15, horizon 900, lens 1500
+people: journalist 1.7
+block: x -6 to 6, z 0 to 6, depth 3.3, colour wall, line 0 (the wall)
+block: x -6 to 6, z -9 to 0, depth 3.3, colour floor, line 0 (the floor)
+block: x -6 to 6, z 0 to 0.95, depth 3.29, colour dado, line 1.6 (the panelled dado)
+block: x -6 to 6, z 0.93 to 1.0, depth 3.28, colour oak, line 1.2 (the dado rail)
+window: x -0.75 to 0.75, z 0.9 to 2.6, depth 3.25, seed 3 (the big window behind the journalist)
+curtain: x -1.25 to -0.8, z 0.4 to 2.8, depth 3.2, colour curtain, dark curtain dark, folds 4, tie 0.55, seed 5 (the left curtain)
+curtain: x 0.8 to 1.25, z 0.4 to 2.8, depth 3.2, colour curtain, dark curtain dark, folds 4, tie 0.55, seed 6 (the right curtain)

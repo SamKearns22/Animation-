@@ -88,3 +88,4 @@
 {"chat": "e8d3a9d2", "event": "block", "faults": [["word", "main line"]], "t": "2026-11-29 19:56"}
 {"chat": "ea7cb424", "event": "block", "faults": [["word", "main line"], ["word", "hook"]], "t": "2026-11-29 19:52"}
 {"chat": "ea7cb424", "event": "let-through", "faults": [["word", "hook"]], "reply": "- Saved to GitHub, in the one shared copy every later chat starts from.\n\nNext, still on Sonnet: I draw Hugh's head and the journalist's head, each on its own, once I have your voice recordings and the Hook Text (the line of text that opens the video, which you write).", "t": "2026-11-29 19:52"}
+{"chat": "ea7cb424", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 19:56"}
