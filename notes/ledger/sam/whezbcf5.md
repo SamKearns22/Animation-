@@ -15,3 +15,6 @@ I don't think I can afford to build these films on Opus High anymore. It's just 
 ### 2026-11-29T18:08:42
 What about the guide and rulebook?
 
+### 2026-11-29T18:10:02
+Do 1.
+
