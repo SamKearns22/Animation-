@@ -71,6 +71,10 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
 - Read: `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
 - Bite: 59, 67, 14, 89 (the critique gate), 75. Tools: `preflight.py NAME OUT --text`, then in full; `finish.py`.
+- **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
+  `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
+  lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
+  over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
 - The sign-off, moved from CLAUDE.md word for word (startup fixes 4, 16 Nov): **Every video
   ends with the CranbriJoos sign-off** (the beaver sipping from the carton, my slurp, 1.6 s): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
@@ -85,6 +89,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 ## Final and posting (Sonnet)
 - Read: `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
 - Bite: 70, 75, 52, 47, 37. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
+- Routine writing as in Checks and animatic (R16): chained commands, no written-out thinking, notes in the handover's words.
 - The day a film is posted: add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push` (its bookmark
   at the save its final video came from). The handover check refuses a video in `animations/` that no film lists.
 - The day a film is posted (Sam, 27 Nov: "check back in on what you just said and ensure that it is true"): the first

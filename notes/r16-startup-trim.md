@@ -101,14 +101,40 @@ Findings, ranked by what they cost a chat:
 
 - Sam's answers (29 Nov): C2 "Okay", C3 Y, C4 Y. C1: "I use them on other parts of the app and I only ever use them here for image searching. Can they not just be used contextually rather than always being acknowledged when not planning to be used." Plan given to him: project-only settings (a deny rule for the TinyFish and Claude Docs tools, and the app's load-tools-only-when-named setting for Firecrawl), tested by measuring a fresh chat's floor; unproven until that test, said so to Sam.
 
+## 4. Built (chat 2, 29 Nov; Opus medium)
+- C4 done: `stepcost.split` names "messages and reminders" by source: messages from Sam, the opening message, our
+  hooks, background-job notices, the app's notices. Found while building: the app saves a copy of its whole
+  instructions (~81k tokens) and its tool list into the chat record and never re-sends them; they were being counted
+  as messages. That is most of the 11-37% "not yet explained" (and the 42-46% on some Sonnet chats). They are now not
+  counted. Older ledger rows keep their old figure; new chats get the split. Kit test `reminders_split_by_source`
+  (made-up chat tests/r16-reminders-chat.jsonl; fails on the old counting, checked).
+- C2 done: the start card. `handover.py start` now prints the job pack's section and the notes sections the Read line
+  names, word for word, and for each code name on "For Claude" the file and line numbers (touch.py index); a name
+  not found says NOT FOUND. Kit test `start_card_steps` on two saved starts (tests/start-card/): cost-spike chat 3 ->
+  chat d251ebda (28 steps reading facehouse, facepick, people) and R16 chat 1 -> this chat. For Claude lines should
+  name `module.function` or `FILE.py command` so the card can find them.
+- C3 done: routine writing rule in guides/job-packs.md (Checks and animatic; Final points to it). The handover check
+  names a Sonnet chat whose own words are over 1.25 x the Sonnet median (19.3% now, 22 chats): `ROUTINE WORDS:` line,
+  not a stop. Kit test `routine_words` (saved example: GTA animatic chat 46cfe473, 31.5%). Note: 4 of the 9 over the
+  line are Sonnet chats that wrote code (proposal-route): the line names them too, which is right (wrong model).
+- Watcher promises added for routine_faults and the two older checks with none (acting_sent_faults, crowd_offer_faults).
+- C1 not built: no Y from Sam yet. When he says Y: the add-ons came back mid-chat 1 under new names (Firecrawl,
+  Claude_Docs, Finish), so a project deny rule must match the tool names (mcp__<server>__*) as this chat sees them,
+  not the old ids; test on a fresh chat's floor (startup_floor kit test, under 90k).
+- Chainguard did not misfire this chat (it read the R16 handover: Opus).
+- Branches named (same nine as chat 1, logs and old work; none for R16).
+- Handover check, answered: RECORD "pre-flight ran on NAME" is a false alarm (the routine-writing line added to
+  job-packs.md names `preflight.py`; no pre-flight ran). COST: get_session gave no usage figure again (no appcost line).
+
 ## Where things stand
-- **Locked by Sam:** no film touched; R16 cuts wait for his Y on each.
+- **Locked by Sam:** no film touched; C1 waits for his Y.
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
-  check (each cut comes with its kit test); Every rule and fix is for all films.
-- **Done (29 Nov):** Part 1: start-up measured item by item (this chat, exact total 98,070), 8 chats over four stages
-  ranked from the ledgers; cuts C1-C5 proposed with Lost/Added/test. Nothing cut.
-- **Next:** chat 2 (Opus medium): build C2 start card, C3 shorter routine writing, C4 reminders split (Sam's Y, 29 Nov), each with its kit test run once; then C1 only on Sam's Y to the plan below. Then a Sonnet chat compares the next film's cost per chat with 1.9%.
-- **Needs Sam:** Y/N on C1 as re-planned (29 Nov): he uses the add-ons elsewhere, so not off on his account; hide TinyFish and Claude Docs in this project only, make Firecrawl's tools load only when named, test on a fresh chat's floor first.
-- **Read:** guides/job-packs.md, A tool job; this file's sections 2 and 3.
+  check; Every rule and fix is for all films.
+- **Done (29 Nov, chat 2):** C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
+  once and green (section 4). The "unexplained" reminders were mostly a counting fault, now fixed.
+- **Next:** Sonnet chat: once the next film has chats on record, compare its cost per chat with 1.9% of a week and the
+  start card's steps-to-first-work (ledger start.work_step) with 17-40 before; C1 only on Sam's Y (Opus medium).
+- **Needs Sam:** Y/N on C1: hide two unused web add-ons in this project only, Firecrawl's tools only when named.
+- **Read:** guides/job-packs.md, A tool job; this file's section 4.
 - **Open rule requests:** none.
-- **For Claude:** ledgers notes/ledger/*.json chats[].start and .split.named; reminders split: stepcost.py split(); start card: handover.py start.
+- **For Claude:** stepcost.py split(), stepcost.routine_words_fault, handover.start_card, handover.routine_faults; ledgers notes/ledger/*.json.
