@@ -145,5 +145,14 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "deny": [
+      "mcp__193aa71a-e1ba-4374-927d-ae293678fa1e",
+      "mcp__TinyFish",
+      "mcp__Finish",
+      "mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c",
+      "mcp__Claude_Docs"
+    ]
   }
 }

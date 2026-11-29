@@ -1517,3 +1517,27 @@ def routine_words():
     if stepcost.routine_words_fault({'thinking': 90}, rows=[('f', 'c', 10)] * 3):
         out.append('named with under 5 Sonnet chats on record')
     return not out, '; '.join(out) or 'the wordy animatic chat named, the lean one not'
+
+
+@test
+def startup_floor():
+    """R16 C1 (Sam's Y, 29 Nov): two add-ons no film uses are blocked in this project only. Saved example of the
+    harm: from 28 Nov every chat started on 93-98k tokens of reading (ledger patriots5.json: ad0e0384 98k, bbfec426
+    97k) against 83-85k before, the add-ons being the only new items (notes/r16-startup-trim.md section 1). The check
+    names a 97k start and a missing block, and passes an 85k start with the block in place."""
+    import json as J
+    import tempfile
+    import handover
+    out = []
+    d = J.load(open(os.path.join(os.path.dirname(HERE), 'notes', 'ledger', 'patriots5.json')))
+    fk = {c['chat']: (c.get('start') or {}).get('floor_k') for c in d['chats']}
+    if not any(f.startswith('FLOOR: this chat started') for f in handover.floor_faults(floor_k=fk.get('bbfec426'))):
+        out.append(f'bbfec426 ({fk.get("bbfec426")}k) not named')
+    if handover.floor_faults(floor_k=85):
+        out.append(f'85k with the block named: {handover.floor_faults(floor_k=85)}')
+    with tempfile.TemporaryDirectory() as t:
+        p = os.path.join(t, 's.json')
+        open(p, 'w').write('{"hooks": {}}')
+        if not any('block' in f for f in handover.floor_faults(floor_k=85, settings=p)):
+            out.append('a settings file without the block not named')
+    return not out, '; '.join(out) or 'a 97k start and a missing block named; an 85k start passes'

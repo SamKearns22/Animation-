@@ -21,6 +21,7 @@ MAP
                      the chat reads in place of the notes file
   start_card() ..... in start (R16 C2, 29 Nov): the pack section and notes sections the Read line names, and the
                      file:lines of each code name on "For Claude" (touch.py index); kittest start_card_steps
+  floor ............ in end (R16 C1): the project block on two unused add-ons, and a start-up over 90k (floor_faults)
   routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults)
   acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
   crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults)
@@ -1079,6 +1080,33 @@ def routine_faults(rec):
     return [f] if f else []
 
 
+FLOOR_K = 90          # R16 C1 (Sam's Y, 29 Nov): a chat's start-up reading, k tokens; 93-98k with every add-on on
+FLOOR_DENY = ('mcp__193aa71a-e1ba-4374-927d-ae293678fa1e', 'mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c')
+
+
+def floor_faults(rec=None, floor_k=None, settings=None):
+    """R16 C1: the two add-ons no film uses (a web fetcher and a documents tool) are blocked in this project only
+    (.claude/settings.json permissions.deny; Sam keeps them elsewhere in the app). A FLOOR line when the block is gone,
+    or when this chat's start-up reading is over FLOOR_K (an add-on came back, perhaps under a new name)."""
+    out = []
+    settings = settings or os.path.join(ROOT, '.claude', 'settings.json')
+    try:
+        deny = json.load(open(settings, encoding='utf-8')).get('permissions', {}).get('deny', [])
+    except Exception:
+        deny = []
+    miss = [d for d in FLOOR_DENY if d not in deny]
+    if miss:
+        out.append(f'FLOOR: the project block on unused add-ons is missing ({", ".join(miss)}) in .claude/settings.json (R16 C1)')
+    if floor_k is None and rec and os.path.exists(rec):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stepcost
+        floor_k = (stepcost.start(rec) or {}).get('floor_k')
+    if floor_k and floor_k > FLOOR_K:
+        out.append(f'FLOOR: this chat started on {floor_k}k tokens of reading (limit {FLOOR_K}k): an add-on is back '
+                   '(it may have a new name): list the mcp__ names in the start-up and add them to the project deny list')
+    return out
+
+
 def size_faults(film, notes=None):
     """Status check (Sam, 21 Nov: "everything needs checking"): CLAUDE.md "Reading little" keeps a film's notes under
     4,000 words, and "The handover" keeps ONE "Where things stand" of 15 lines at most. Nothing checked either: by
@@ -1473,7 +1501,7 @@ def main(argv):
                   ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
-                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),
+                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)), ('floor', lambda: floor_faults(rec)),
                   ('ledger', lambda: ledger_faults(film, rec)), ('push', lambda: push_faults(rec)),
                   ('tag', lambda: tag_faults(film, nf)), ('record', lambda: record_faults(rec)),
                   ('rule', rule_faults), ('shared', shared_faults), ('reach', reach_faults), ('kittest', lambda: kittest_gate_faults(film=film)),
