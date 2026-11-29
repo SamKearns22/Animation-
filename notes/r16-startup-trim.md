@@ -178,20 +178,18 @@ Findings, ranked by what they cost a chat:
   moment it was saved. Unproven: the next fresh chat's FLOOR line. Test: kittest startup_floor extended (green).
   If a chat needs one back: remove its name from the list for that chat only.
 
-## Where things stand
-- **Locked by Sam:** no film touched; add-on settings unchanged until Sam's wider plan (C1 paused).
-- **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
-  check; Every rule and fix is for all films.
-- **Done (29 Nov, chat 2):** C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
-  once and green (section 4). The "unexplained" reminders were mostly a counting fault, now fixed.
-- **Next:** (chat 3 found no new film yet, section 5) Sonnet chat: once a film has chats dated after 29 Nov, compare its cost per chat with 1.9% of a week and the
-  start card's steps-to-first-work (ledger start.work_step) with 17-40 before. C1 paused (chat 2 note, section 4).
-- **Needs Sam:** nothing.
-- **Read:** guides/job-packs.md, A tool job; this file's section 4.
-- **Open rule requests:** none.
-- **For Claude:** stepcost.py split(), stepcost.routine_words_fault, handover.start_card, handover.routine_faults, handover.floor_faults; ledgers notes/ledger/*.json.
+- Branch claude/admiring-galileo-3oorwx (Patriot 5's animatic chat, running now): named, not merged; not R16 work. App cost again none from get_session.
+- Test chats session_01GznaATUV3YzsRd62wEVpy5, session_01GznaAVJfFbot3yq8NJ4Hph, session_01GznaARczTmQ5Je67wVbmJB: done (each replied OK); archive when Sam allows.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.98% of a week (2026-11-29)
+## Where things stand
+- **Locked by Sam:** no film touched; nothing beyond C2-C4 and the main line's tool blocks without his Y.
+- **Rules that bite next:** back-end proposals explained plainly; No rule without a working check; Every fix for all films.
+- **Done (chat 1, 29 Nov):** start-up measured on three fresh chats (93k -> 55k with the project tool blocks); Patriot 5 cost model by stage and cause; levers measured or marked unproven (section 6). Chat 2 built C2-C4; C1 paused.
+- **Next:** on Sam's answers: Opus medium adds the extra blocks (Q1) and, if Y, the shorter-chat rule (Q2) and the stage forecast (Q3), each with its kit test; the next film's chats then measure floor, steps and cost per chat against 1.9% (Sonnet).
+- **Needs Sam:** Q1 extra tool blocks Y/N; Q2 chats of about 75 steps on the next film Y/N; Q3 a stage cost forecast at planning Y/N.
+- **Read:** guides/job-packs.md, A tool job; this file, section 6.
+- **Open rule requests:** Q2 would change CLAUDE.md "Chat size" (Sam's rule): exact wording to him before writing.
+- **For Claude:** test chats and branches in section 6; .claude/settings.json permissions.deny; ledger.py, stepcost.py.
 
 ## 6. Chat 1 again: the whole start-up measured, and a cost model of The Patriot 5 (29 Nov, Opus high)
 Asked by the parent chat session_01GznaATLeW8dSRuKsmMj9DX, relaying Sam (twice): break down the whole start-up,
@@ -252,3 +250,5 @@ Chat 17 (2.38) was mostly making checks follow the drawing (20 pre-flight faults
 15% allows 9-11 chats; Patriot 5 took 24. What the project would need to learn or have (Statement Two): a film whose
 pieces already exist (the kit catalogue covers the brief before the plan), stills right before Sam sees them, checks
 that do not misjudge drawings. These are not proven; each needs a film to test on.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.76% of a week (2026-11-29)
