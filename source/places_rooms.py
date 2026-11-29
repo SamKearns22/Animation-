@@ -1001,11 +1001,12 @@ def solid(p, img, cam, a, t):
 
 # ------------------------------------------------------------------------------------------ a night room with people
 MOON_RGB = np.array([200, 214, 240], np.float32)
-MOON_HALO_PX = 46          # how far round a backlit figure the moonlit sky glows (px at 1080 wide)
+MOON_HALO_PX = 70          # how far round a backlit figure the moonlit sky glows (px at 1080 wide)
+MOON_SKY = 0.55            # note 43 (Sam, 29 Nov): the whole opening is bright moonlit sky; he is dark against it
 MOON_RIM_PX = 5            # the width of the cold edge of light on the figure's outline
 
 
-def moon_behind(img, sil, hole, k=1.0):
+def moon_behind(img, sil, hole, k=1.0, sky_only=False):
     """A figure outside a window with the moon BEHIND them (The Patriot 5, note 39, Sam 29 Nov: "He is not producing
     light, but the light needs to be coming from around him"). sil: the figure's alpha (0-255); hole: the window's
     opening (opening_mask). Three parts, all physical: (1) the night sky in the opening glows round the figure's
@@ -1018,6 +1019,8 @@ def moon_behind(img, sil, hole, k=1.0):
     mode = img.mode
     rgb = np.asarray(img.convert('RGB')).astype(np.float32)
     s = sil.astype(np.float32) / 255.0
+    if sky_only:
+        s = s * 0
     h = hole.astype(np.float32) / 255.0
     r = MOON_HALO_PX * img.size[0] / 1080.0
     blur = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))) / 255.0
@@ -1028,11 +1031,11 @@ def moon_behind(img, sil, hole, k=1.0):
     below[er * 2:] = s[:-er * 2]                         # the figure moved down: its top edge is where this is empty
     top = np.clip(s - below, 0, 1)
     rim = np.clip((s - inner) * 0.55 + top * 0.6, 0, 1) * h * k       # only what shows through the opening
-    m = (halo * 0.55)[..., None]
+    m = (halo * 0.55 + h * k * MOON_SKY * (1 - s))[..., None]   # note 43: the WHOLE opening glows with the moon, not him
     rgb = rgb + (MOON_RGB - rgb) * m
     rgb = rgb + (MOON_RGB - rgb) * (rim * 0.7)[..., None]
     sh = s * h * k
-    rgb = rgb + (MOON_RGB - rgb) * (sh * 0.10)[..., None] + rgb * (sh * 0.18)[..., None]
+    rgb = rgb + (MOON_RGB - rgb) * (sh * 0.02)[..., None] + rgb * (sh * 0.04)[..., None]
     out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
     if mode == 'RGBA':
         out = out.convert('RGBA')
@@ -1101,6 +1104,9 @@ def night_room(D, view, t, actors, size=(1080, 1920), shadows=True, backlight=0.
         mb.draw(img, cam, t)
         mb.args['blockers'] = []
     cover.repaint_since(n_far, img, pre_far)            # the check's record takes the night's colours (chat 17)
+    if backlight > 0 and not far:                        # note 43: the opening is moonlit sky before anyone is in it
+        hole = opening_mask(D, view, size)
+        img = moon_behind(img, np.zeros((size[1], size[0]), np.uint8) + 1, hole, backlight, sky_only=True)
     if backlight > 0 and far:                            # The Patriot 5 note 39: the moon behind whoever is outside
         hole = opening_mask(D, view, size)
         for fn, cd in far:

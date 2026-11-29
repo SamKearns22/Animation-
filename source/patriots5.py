@@ -399,8 +399,8 @@ def shot1(t):
         sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
         # note 39 (Sam, 29 Nov): the light comes from the moon behind him, round his outline, never from his face
-        return cell('cell_front', t, actors, backlight=_seg(u, POP - 0.1, POP + 0.1))
-    return cell('cell_front', t, actors)
+        return cell('cell_front', t, actors, backlight=0.8 + 0.2 * _seg(u, POP - 0.1, POP + 0.1))
+    return cell('cell_front', t, actors, backlight=0.8)
 
 
 def _startle(VV, j, k):
