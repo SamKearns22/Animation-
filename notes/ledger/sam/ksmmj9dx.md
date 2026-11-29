@@ -33,3 +33,6 @@ The startup measuring job turned off some connectors that are related only to th
 ### 2026-11-29T08:57:05
 Please tell the Opus chat that you opened to tackle the rest of the text, as it seems to get confused when I ask it to, but you are describing a very particular problem that it is not aware of.
 
+### 2026-11-29T08:58:09
+Also asked the Opus chat to analyze the ideas I've just passed to you for effectiveness. The cost chats that you are checking in on and have analyzed today promised roughly a third saving on every film from its work, and you've told me it hasn't delivered that. So I really need to understand why this just isn't happening, and if it's impossible, you need to tell me that.
+
