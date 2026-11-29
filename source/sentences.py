@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """MAP (startup fixes change 4, Sam's Y, 16 Nov): no CLAUDE.md sentence is ever lost.
 
-Text may leave CLAUDE.md only word for word: to the rulebook (guides/film-quality-rules.md) or a pack
-(guides/job-packs.md). A dated tag such as "(Sam, 13 Nov)" may leave its sentence only if the rulebook's
-"Dates moved from CLAUDE.md" table holds a row: the sentence's first words | the tag, word for word.
+Text may leave CLAUDE.md only word for word: to the rulebook (guides/film-quality-rules.md), a pack
+(guides/job-packs.md) or the rule history (guides/rule-history.md, 29 Nov: rule history moved there). A dated tag such
+as "(Sam, 13 Nov)" may leave its sentence only if a "Dates moved from CLAUDE.md" table (in the rule history since 29
+Nov; the rulebook's is still read) holds a row: the sentence's first words | the tag, word for word.
 
   split(text) ........ CLAUDE.md -> sentences (bullets, headers, '. ' ends; whitespace and ** ignored)
   lost(old, files) ... the old sentences found in none of the new files (after moved tags are taken out)
@@ -21,7 +22,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['CLAUDE.md', 'guides/film-quality-rules.md', 'guides/job-packs.md']
+FILES = ['CLAUDE.md', 'guides/film-quality-rules.md', 'guides/job-packs.md', 'guides/rule-history.md']
 TAGS_HEADER = 'Dates moved from CLAUDE.md'
 
 
@@ -77,7 +78,8 @@ def tag_rows(rulebook):
     return rows
 
 
-SAM_REWORDED = {   # sentences Sam himself rewrote (his words now stand in their place): never "lost"
+SAM_REWORDED = {
+    'One wait per render; never check on it repeatedly.': 'Sam\'s Y, 29 Nov: "One wait per render (Sam\'s Y, 29 Nov): one long wait ends when the render does ..."',   # sentences Sam himself rewrote (his words now stand in their place): never "lost"
     'The chain stops only at the budget stop (rule 24)': 'Sam\'s answer 2 on the check audit (26 Nov, notes/check-audit.md Q5): the budget stop is deleted, so the chain line drops it',
     'One question at a time (Sam, 26 Nov, "1.': 'withdrawn: written in by mistake (R8 chat 1 misread Sam\'s "1. Y"); Sam\'s '
                                                   'answer was N (26 Nov): every open decision stays in one message',
@@ -135,7 +137,7 @@ def lost(old, files):
     """old: the old CLAUDE.md text; files: {path: new text}. Returns the old sentences not found word for word
     (a sentence Sam himself rewrote, SAM_REWORDED, is not lost: his new words stand in its place)."""
     body = ''.join(corpus(t) for t in files.values())
-    rows = tag_rows(files.get('guides/film-quality-rules.md', ''))
+    rows = tag_rows(files.get('guides/film-quality-rules.md', '') + '\n' + files.get('guides/rule-history.md', ''))
     miss = []
     for s in split(old):
         if s in body or any(s.startswith(k) for k in {**SAM_REWORDED, **MERGED_23NOV}):

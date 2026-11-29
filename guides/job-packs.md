@@ -6,11 +6,15 @@ by number (`grep -n '^| 41 ' guides/film-quality-rules.md`), a kit piece by name
 guides/kit-catalogue.md`), only when a note or a fault names it. The whole rulebook, satire.md or the catalogue is
 never read end to end in a film chat. Each pack's "Bite" rules are the ones its stage breaks most.
 
+Every pack: the rulebook's "Working with Sam" (word for word from CLAUDE.md) has a part for each stage; the pack names
+it. `guides/rule-history.md` is read only when a rule is being changed.
+**Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
+
 ## Plan (Opus, high): the brief, staging, questions, the estimate
-- **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
+- **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - When Sam gives the screenplay and title: `python3 source/kitfilm.py begin FILM` (the film's start: the kit tests run in the background; rule 90). It also writes "Kit found at the start" into the notes (B3, 27 Nov): the catalogue's rows per brief line, and the face tool started for each real person whose front photos are filed as `references/faces/NAME/NN-front-WHERE.jpg` and named in the brief (no brief yet: `kitfilm.py lookups FILM` once it is written). File a new person's photos there before `begin`.
 - When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end: the kit tests; rule 90).
-- Read: `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
+- Read: the rulebook's Working with Sam, "For planning and building"; `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
   `guides/tiktok-design.md` Hook Text; the film's notes from `notes/_template.md`.
 - **Acting notes after the first answers** (rule 74, Sam 28 Nov): once Sam answers the first questions, the next reply
   sends him the acting list in plain words, shot by shot, every person (silent ones too), and the notes get "Acting
@@ -36,7 +40,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
   the photo; put it right with the file's `skin:` / `beard: boxed C` lines.
 - Each stage's end: `ledger.py stage FILM NAME` also keeps that stage's steps (for comparing films later).
 - Bite: 24, 74, 1, 38, 8, 11. Tools: `ledger.py estimate`, `plan.py`, `catalogue.py`, `rough.py board` (then `sent --board`).
-- Moved from CLAUDE.md word for word (startup fixes 4, 16 Nov): **Reference photos and reporting (full network access since 12 Nov):** I send 2-3 when I have them; otherwise search
+- **Reference photos and reporting (full network access since 12 Nov):** I send 2-3 when I have them; otherwise search
   once, slowly, 3 per place at most: **news pages and press photo galleries first** (Al Jazeera galleries, AP, Reuters,
   euronews, dpa, local papers), free libraries (Wikimedia, Geograph, Openverse, Pexels, Unsplash) only when the news
   has nothing. **One failed try per source, then stop** and give me one numbered list of what to find, which angle and
@@ -48,8 +52,8 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
   the app's page-reading helper (web-fetch) first. Saved example: notes/learn/site-refusal/r7-chat1.md.
 
 ## Build (Opus, high for new things; medium from a clear plan)
-- **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
-- Read: `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
+- **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
+- Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
 - Bite: 41, 89, 3, 28, 61, 83. Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
@@ -61,6 +65,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 - **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note marked
   (`notesteps.py note`), found (`page.py show`), its functions' users and kit tests asked (`touch.py NAME`), the
   RERUN line run; it replaces reading the rest of this pack for a fixing chat.
+- Read also: the rulebook's Working with Sam, "For clips, animatics and finals" (clips, Hold, critique-fix rounds).
 - Read: the notes printout `handover.py start --film` gives (Where things stand and the unticked notes; startup-fixes 3), not the file; then, for each note, ONE look at the code:
   `python3 source/page.py FILM show "note words"` (~40 numbered lines of the functions it touches). No greps or sed
   ranges on film files first; only if `show` misses, `page.py FILM find` or a second `show` in the thing's own words.
@@ -71,13 +76,13 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
   is refused until then (lesson staging-stills; a wrongly flagged note: `staging.py notframing FILM N "why"`).
 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
-- Read: `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
+- Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
 - Bite: 59, 67, 14, 89 (the critique gate), 75. Tools: `preflight.py NAME OUT --text`, then in full; `finish.py`.
 - **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
   over a quarter above the Sonnet median (`ROUTINE WORDS:` line; kittest `routine_words`).
-- The sign-off, moved from CLAUDE.md word for word (startup fixes 4, 16 Nov): **Every video
+- **Every video
   ends with the CranbriJoos sign-off** (the beaver sipping from the carton, my slurp, 1.6 s): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
   `HOOK`), from the clean render in `source/data/`.
@@ -89,7 +94,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
   who-is-where view) and tells Sam only the real ones. Evidence: notes/seeing-test/flags-checked.md.
 
 ## Final and posting (Sonnet)
-- Read: `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
+- Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
 - Bite: 70, 75, 52, 47, 37. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
 - Routine writing as in Checks and animatic (R16): chained commands, no written-out thinking, notes in the handover's words.
 - The day a film is posted: add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push` (its bookmark
@@ -100,13 +105,12 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
   until the notes carry "## Estimate checked" (estimate_faults).
 
 ### My accounts (Sam, 26 Oct)
-(Moved from CLAUDE.md word for word, startup fixes 4, 16 Nov.)
 - Channel and brand name on every platform: **CranbriJoos**. TikTok (main platform): `www.tiktok.com/@cranbrijoos`.
 - YouTube Shorts is the second platform: same name and profile picture (`profile/cranbrijoos-tiktok-1080-eyes-open.png`,
   the beaver's face); every Short's description and pinned comment points back to the TikTok link.
 
 ## A tool job (Opus, high to design; medium to build)
-- **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
+- **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
 - Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).
 - An essential tool also gets its line in `source/toolhealth.py` TOOLS: a plain promise, a reach test worked out from the project now, a real-use test on last week's records (R14).
@@ -116,7 +120,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 - First reply says the default tool (the start check prints the line); another tool only with its reason (Sam, 26 Nov).
 - Bite: 87, 30, the proposal route.
 
-## Film types (moved from CLAUDE.md, 10 Nov; the rules unchanged)
+## Film types
 - **Satire-style film** (the TikTok series, beyond two people talking): `guides/satire.md`, always starting from
   `source/satire_template.py`, and the rulebook. `guides/best-practice.md` Part 2 only for a scene satire.md doesn't cover.
 - **Motion-led films** (stunts, action): a quick animatic early, after the cast sheet.
