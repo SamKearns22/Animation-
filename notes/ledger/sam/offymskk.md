@@ -12,3 +12,8 @@ Is this the most comprehensive plan you can think of for the parameters I've lai
 ### 2026-11-29T23:41:48
 Y and revise recommendations, explain them very clearly too
 
+### 2026-11-29T23:46:08
+Of the 124 rules in the rulebook, only 54 have a working check behind them. 27 could be built but haven't been. 24 can't be checked yet.
+
+In the past, I've made a rule review where every rule has to have a working check to enforce them, and you told me that, and then we ran a task where you ensured that every rule did and said it had been done. So this is surprising news to me.
+
