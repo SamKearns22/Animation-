@@ -245,7 +245,7 @@ def gesture_at(t, order=None, beats=None):
     return a, b, u * u * (3 - 2 * u)
 
 
-def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.0):
+def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.0, bump=(0.0, 0.0, 0.0)):
     """The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
     free='L' or 'R' (note 19): only that hand talks (a left one takes each gesture's right-hand move, mirrored); the
     other is left to the caller (a fist on a bar). narrow: the talking hand's distance across from his middle scaled,
@@ -269,6 +269,7 @@ def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.
         if a != b and math.dist(pa, pb) > 60:   # chat 17 (pre-flight, 21.46 s: the straight line from 'open' down to the fist
             arc = math.sin(math.pi * u)   # folded his elbow across his chest): a hand travels on an arc out to his
             tgt = (tgt[0] + (-1 if sd == 'L' else 1) * ARC_OUT * arc, tgt[1], tgt[2] + ARC_FWD * arc)   # side
+        tgt = (tgt[0] + (-1 if sd == 'L' else 1) * bump[0], tgt[1] + bump[1], tgt[2] + bump[2])   # the word's beat
         shape = sa if u < 0.5 else sb
         # elbows out: hands inside his shoulders' width (the rig's check: an elbow never folds across the chest)
         V.arm_to(j, sd, tgt, 'out', shape)

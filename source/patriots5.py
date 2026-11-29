@@ -144,6 +144,14 @@ def word_at(n, word):
     return ln['start'] + ln['_dur'] * sum(syl[:k]) / sum(syl)
 
 
+def word_times(n, shot):
+    """Shot-relative start of every word of line n (for moves.word_beat: the hands beat on the words)."""
+    ln = LINES[n - 1]
+    words = ln['text'].split()
+    syl = [mouths._syllables(w) for w in words]
+    return [ln['start'] - T0[shot] + ln['_dur'] * sum(syl[:k]) / sum(syl) for k in range(len(words))]
+
+
 def mouth_at(who, t):
     """'v:SHAPE' while who is speaking at film time t, else None."""
     if who not in TRACK:
@@ -200,8 +208,17 @@ def eyes6(u):
     e = _seg(u, EYES6[k][0], EYES6[k][0] + EYE_MOVE)
     return {key: a.get(key, 0.0) + (b.get(key, 0.0) - a.get(key, 0.0)) * e for key in set(a) | set(b)}
 GEST6 = [(0.0, 'open')] + [(word_at(6, w) - T0['6'] + d, g) for w, d, g in (   # shot 6's hands, each on its word
-    ('your', -0.1, 'point'), ('boss', 0.1, 'open'), ('plan', -0.25, 'temple'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
-    ('invisible', -0.1, 'wide'), ('authorities', -0.15, 'hush'))]
+    ('We', -0.1, 'open'), ('watching', -0.1, 'temple'), ('your', -0.1, 'point'), ('boss', 0.1, 'open'),
+    ('got', -0.1, 'point'), ('plan', -0.25, 'temple'), ('come', -0.1, 'open'), ('infiltration', -0.45, 'chop'),
+    ('infiltration', 0.0, 'chop2'), ('completely', -0.1, 'open'), ('invisible', -0.1, 'wide'),
+    ('authorities', -0.15, 'hush'))]
+# actcheck (chat 25: travel 0.24, beats 0.11 against Patriots 3's energy): a new gesture on nearly every phrase, the
+# talking hand beats on every word (moves.word_beat), and on the two-handed words ('open', 'wide') his bar hand lets
+# go to join in, back to the bar after
+BEAT6 = (0.0, -85.0, 12.0)           # torso units the talking hand lifts on each word (out, up, forward)
+NARROW6 = 0.35   # chat 25: the window is barely wider than his head (seen at full size): any hand further out than
+                 # this is behind the wall, so every gesture is made in front of his face
+TWO6 = ('open', 'wide')
 
 
 # ================================================================================================= cell drawing
@@ -325,7 +342,8 @@ def _patriot_sp(mood, t, extra=None):
 
 # ================================================================================================= shot 1
 STARTLE_WIDE, STARTLE_BROW = 0.35, 0.03                 # note 24 again: a held-back start (was 1.0 and 0.06)
-LOOK_TURN = 32.0                                          # note 24: degrees the head turns as his eyes look about
+LOOK_TURN = 45.0                                          # note 24: degrees the head turns as his eyes look about
+LOOK_UP = 14.0          # actcheck (chat 25, head 0.31): on the last look his head tips up to the window, puzzled
 HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
 
 
@@ -347,6 +365,8 @@ def shot1(t):
         _seg(u, said + 0.95, said + 1.1)
     lean = 9.0 - 3.0 * up + 7.0 * down - 15.0 * jolt
     head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold) - 26.0 * jolt
+    upward = _seg(u, said + 0.95, said + 1.15)                   # the last look: up, towards the voice
+    head -= LOOK_UP * upward
     face = dict(PC.SAD)
     face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.25 * down   # eyes shut on the breath out
     face['brow_up'] = PC.SAD['brow_up'] + 0.02 * up * (1 - down)
@@ -364,6 +384,10 @@ def shot1(t):
         face.update(lid4=0.0, wide=STARTLE_WIDE * jolt, brow_up=STARTLE_BROW * jolt + PC.SAD['brow_up'] * (1 - jolt),
                     frown=0.0, smile=-0.25, look=look)
         face['mouth'] = 'v:etc'                              # lips parted (the gasp, then as he looks about)
+        searching = _seg(u, said + 0.45, said + 0.65)        # then puzzled as he searches: brows knit, lips shut
+        if searching > 0.5:
+            face.update(frown=0.0, brow_up=PC.SAD['brow_up'] + 0.02 * searching, wide=0.0)   # searching, open, not cross
+            face['mouth'] = 'v:MBP' if upward < 0.5 else 'v:etc'
     draw, rx, rd = danny_seated('cell_front', t, lean, head, face,
                                 pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt),
                                 head_turn=LOOK_TURN * look if jolt > 0.05 else 0.0)   # note 24: the head turns with the eyes
@@ -448,10 +472,15 @@ ACT3 = [(0.0, dict(brow_up=0.04, lid4=0.0, look=-0.9), -14.0, 0.0),        # ris
         (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.8), 0.0, -0.08),  # "Yeah!"
         (NOD3 + 0.1, dict(brow_up=0.03, lid4=0.2, look=0.0), 0.0, 0.0),    # the nod on "boss"
         (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.02, lid4=0.5, look=0.3, lopsided=0.6), 10.0, 0.14),  # proud
-        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.5), -24.0, 0.0),   # a glance back: anyone coming?
+        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.5), -45.0, 0.0),   # a look back: anyone coming?
         (2.05, dict(brow_up=0.04, lid4=0.1, look=0.2), 0.0, 0.05)]               # back to Danny, eager
 BAR_X = 0.2                                                 # the outer bars, either side of his face (window x)
 BAR_Z = (2.3, 2.26)                                         # his fists' height on them (left, right: not a mirror)
+# actcheck (chat 25: travel 0.19, beats 0): the fists stay on the bars (note 27) but act: they jump up the bars as he
+# hauls himself up on "Yeah" (HAUL3 m), and on "it's us" the right one lets go for a little wave, then grips again
+YEAH3 = word_at(3, 'Yeah') - T0['3']
+HAUL3 = 0.09
+WAVE3 = (word_at(3, 'it') - T0['3'], 1.55)
 
 
 def act3(u):
@@ -476,9 +505,20 @@ def shot3(t):
     X, neck_y, s, yaw = _placed(view, sp, j, px, pd, 0.0, NECK_AT_SILL)
     L = PL.LevelCam.of(D, view)
     win = pieces(view)['grated window']
-    want = {sd: L.p(*win.cam_xd(sg * BAR_X, win.d0 + WALL), BAR_Z[k]) for k, (sd, sg) in enumerate((('L', -1), ('R', 1)))}
+    haul = _seg(u, YEAH3 - 0.1, YEAH3 + 0.05)                   # "Yeah!": both fists jump up the bars, the right first
+    haul_r = _seg(u, YEAH3 - 0.15, YEAH3)
+    zs = (BAR_Z[0] + HAUL3 * haul, BAR_Z[1] + HAUL3 * haul_r)
+    want = {sd: L.p(*win.cam_xd(sg * BAR_X, win.d0 + WALL), zs[k]) for k, (sd, sg) in enumerate((('L', -1), ('R', 1)))}
     cam = B.Cam(1.0, 540, 960)
     j, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, j, want, pole='out')
+    w = _seg(u, WAVE3[0] - 0.15, WAVE3[0]) * (1 - _seg(u, WAVE3[1], WAVE3[1] + 0.15))
+    if w > 0.01:                                                # "it's us": the right hand lets go, a little wave
+        jw = dict(j)                                            # beside his face, then grips the bar again
+        V.arm_to(jw, 'R', (75.0 + 38.0 * math.sin(2 * math.pi * 3.2 * (u - WAVE3[0])), -150.0, 60.0), 'out', 'palm')
+        for key in ('elR', 'wrR'):
+            j[key] = tuple(a + (b - a) * w for a, b in zip(j[key], jw[key]))
+        if w > 0.5:
+            j['hand'] = dict(j.get('hand', {}), R='palm')
     return cell(view, t, [(_drawer(X, neck_y, s, sp, yaw, j, t, head_turn=turn), px, pd)])
 
 
@@ -500,6 +540,8 @@ TOUCHED = dict(smile=0.4, brow_up=0.03, frown=-0.02, lid4=0.1)      # sincerely 
 
 
 # Note 32 (Sam, 29 Nov: "weak acting on DT"): "That's amazing, boys. What's the plan?" sincerely touched, then eager.
+# Chat 25 (actcheck, travel 0.89): the rubbing hands were below the sill, hidden by the wall: now at his chin, and
+# "the plan?" asks with palms up and out (every hand move above the sill, where the grate shows it).
 # (shot time, hands: None on the sill or {side: (torso point, shape)}, face, lean m, head turn, head roll)
 _W5 = {w: word_at(5, w) - T0['5'] for w in ('amazing', 'boys', 'What', 'plan')}
 ACT5 = [(0.0, None, dict(TOUCHED, lid4=0.0, brow_up=0.05), 0.0, 0.0, 0.0),                       # wide, taking it in
@@ -509,19 +551,20 @@ ACT5 = [(0.0, None, dict(TOUCHED, lid4=0.0, brow_up=0.05), 0.0, 0.0, 0.0),      
          dict(TOUCHED, brow_up=0.06, lid4=0.25, smile=0.8), 0.03, 0.0, -0.12),              # a slow shake of the head
         (_W5['boys'] - 0.15, {'L': ((-150.0, -120.0, 95.0), 'palm'), 'R': ((150.0, -120.0, 95.0), 'palm')},   # palms
          dict(TOUCHED, brow_up=0.05, lid4=0.1, smile=0.9), 0.0, 0.0, 0.0),                  # open out: "boys!"
-        (_W5['What'] - 0.05, {'L': ((-22.0, -95.0, 120.0), 'palm'), 'R': ((22.0, -95.0, 120.0), 'palm')},     # hands
+        (_W5['What'] - 0.05, {'L': ((-22.0, -140.0, 120.0), 'palm'), 'R': ((22.0, -140.0, 120.0), 'palm')},   # hands
          dict(brow_up=0.02, lid4=0.35, smile=0.5, look=0.3), 0.06, 12.0, 0.0),              # together, rubbing: eager
-        (_W5['plan'] - 0.1, {'L': ((-30.0, -105.0, 125.0), 'palm'), 'R': ((14.0, -88.0, 125.0), 'palm')},
-         dict(brow_up=0.065, lid4=0.0, smile=0.6, look=0.0), 0.1, 0.0, -0.1),              # leans in: "the plan?"
+        (_W5['plan'] - 0.1, {'L': ((-165.0, -125.0, 95.0), 'palm'), 'R': ((150.0, -105.0, 95.0), 'palm')},
+         dict(brow_up=0.075, lid4=0.0, smile=0.6, look=0.0), 0.1, 0.0, -0.1),              # leans in, palms up: "plan?"
         (2.6, None, dict(brow_up=0.05, lid4=0.0, smile=0.5), 0.08, 0.0, -0.06)]           # back on the sill, waiting
 ACT5_MOVE = 0.2
+BEAT5 = (40.0, -85.0, 15.0)        # torso units a hand lifts on its word (out, up, forward)
 
 
 def _act5(u):
     k = max([i for i, r in enumerate(ACT5) if r[0] <= u] or [0])
     a, b = ACT5[max(0, k - 1)], ACT5[k]
     e = _seg(u, b[0], b[0] + ACT5_MOVE)
-    rub = 6.0 * math.sin(2 * math.pi * 5 * u) if ACT5[4][0] + 0.15 < u < ACT5[5][0] else 0.0
+    rub = 14.0 * math.sin(2 * math.pi * 4 * u) if ACT5[4][0] + 0.15 < u < ACT5[5][0] else 0.0
     return a, b, e, rub
 
 
@@ -533,6 +576,9 @@ def shot5(t):
     if m:
         face['mouth'] = m
     mix = lambda i: a[i] + (b[i] - a[i]) * e
+    import moves as MV                    # actcheck (chat 25, travel 0.82): his hands beat on his words, the two
+    wt = word_times(5, '5')               # hands alternating, so they talk, not just hold each pose
+    beat = {'R': MV.word_beat(u, wt, every=2), 'L': MV.word_beat(u, wt[1:], every=2)}
 
     def pose(j):
         def solved(h):
@@ -540,7 +586,8 @@ def shot5(t):
                 return j
             jj = dict(j)
             for sd, (pt, shape) in h.items():
-                pt = (pt[0] + (rub if sd == 'R' else -rub), pt[1], pt[2])
+                bx, by, bz = BEAT5[0] * beat[sd], BEAT5[1] * beat[sd], BEAT5[2] * beat[sd]
+                pt = (pt[0] + (rub if sd == 'R' else -rub) + (bx if sd == 'R' else -bx), pt[1] + by, pt[2] + bz)
                 V.arm_to(jj, sd, pt, 'out', shape)
             return jj
         ja, jb = solved(a[1]), solved(b[1])
@@ -568,9 +615,22 @@ DANNY6_X, PAT6_DX = -0.1, 0.06
 
 def shot6(t):
     u = t - T0['6']
-    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=0.55)   # the free hand talks in front
-    sp.update(eyes6(u))                                              # of his face, inside the window                                              # note 19: his eyes act each phrase
-    V.arm_to(j, 'L', BAR_HAND[0], 'out', BAR_HAND[1])                # one fist on a bar, the free hand talks
+    import moves as MV
+    words = word_times(6, '6')
+    k = MV.word_beat(u, words, every=2)                           # the stressed words, flowing (note 41)
+    bump = tuple(c * k for c in BEAT6)
+    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=NARROW6, bump=bump)   # the free hand talks
+    sp.update(eyes6(u))                                              # in front of his face (note 19: eyes act)
+    ga, gb, ge = PC.gesture_at(u, beats=GEST6)
+    w = (ga in TWO6) + ((gb in TWO6) - (ga in TWO6)) * ge            # 1: both hands talk; 0: the left on its bar
+    if w > 0.01:
+        la, lb = PC.GESTURES[ga][0], PC.GESTURES[gb][0]
+        lt = tuple((la[0][i] + (lb[0][i] - la[0][i]) * ge) * (NARROW6 if i == 0 else 1.0) for i in range(3))
+        lt = (lt[0] - bump[0], lt[1] + bump[1], lt[2] + bump[2])
+        tgt = tuple(BAR_HAND[0][i] + (lt[i] - BAR_HAND[0][i]) * w for i in range(3))
+        V.arm_to(j, 'L', tgt, 'out', 'palm' if w > 0.5 else BAR_HAND[1])
+    else:
+        V.arm_to(j, 'L', BAR_HAND[0], 'out', BAR_HAND[1])            # one fist on a bar, the free hand talks
     sp['head_life'] = head_life('patriot')
     nod = 0.18 * max(0.0, math.sin(2 * math.pi * (u - 1.0) / 2.6)) if 1.0 < u < 6.2 else 0.0   # slow nods
     lean = 0.06 * _seg(u, INVISIBLE - 0.3, INVISIBLE + 0.3)          # m nearer the window on "invisible"

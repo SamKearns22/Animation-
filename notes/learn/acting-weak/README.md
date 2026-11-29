@@ -17,3 +17,15 @@ Saved tracks (source/actcheck.py track(): each part's place per sixth of a secon
 Measured live (not saved): animatic 6 shot 6, the Patriot: travel 0.26, beats 0.22, face 0.00.
 
 The check: actcheck.py FILM (each ACT_ROWS row against FLOOR); kittest acting_carries_list.
+
+## Chat 25 (29 Nov): what the check can and cannot see
+- Fixed: an arm cut by the frame's edge (shot 3's close-up) was measured at the edge, so his fists never moved for
+  the check (actcheck.hand_end; kittest acting_hand_in_closeup).
+- Cannot see yet: face changes. The good example's face events (0.15-0.20) are his HANDS passing over a bare face,
+  not expressions; a real 45-degree head turn on Danny scores 0.035, the Patriot's eyes behind the mask 0.01-0.04,
+  under the 0.06 floor. Making faces pass it means the saucer-eyed faces Sam rejected (note 36). Needed first: a
+  face measure read from the face settings the code draws (eyes, brows, mouth, head turn), tested on Sam's notes.
+- Sam's note 41 (shot 10, chat 24's clip): chasing the hand-travel floor with a pose every 0.2 s looked
+  "spasmodic ... very AI generated". The floor is a least for a talking person, never a reason to twitch; in a
+  window the size of a head, travel is capped by what the frame shows (shot 6 reached 1.07 with every gesture
+  visible).
