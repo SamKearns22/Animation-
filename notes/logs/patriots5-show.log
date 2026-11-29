@@ -7,3 +7,4 @@
 2026-11-29T11:11:32	-	-	places.py:435	why is the prison on stilts	HyntKx79	places.py,cover.py,preflight.py,stepcost.py,figure.py,rap.py,kittests_body.py
 2026-11-29T14:05:38	1	3.0	patriots5.py:319	Danny sigh seated startle when the Patriot speaks, moonlight, pop up wide eyes	SgTYFeu5	patriots5.py,patriots5_cast.py,patriots5_cell.py,patriots5-places.txt,patriots4_cast.py
 2026-11-29T14:30:38	1	3.5	moves.py:882	look about head turn danny_seated head_yaw	VxKFrqG5	moves.py,patriots5.py,patriots5_cell.py,patriots5_cast.py,acting.py,figure.py,head3d_film.py,lying.py,series.py
+2026-11-29T14:32:57	3	1.5	patriots5_cast.py:200	Patriot at window talking shot 3 sway bars window depth	VxKFrqG5	patriots5_cast.py,patriots5.py,patriots5_tower.py,patriots5-places.txt

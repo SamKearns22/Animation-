@@ -243,8 +243,8 @@ def placed():
     win = [p for p in pcs if p.it['kind'] == 'grated window' and abs(p.x0 + 0.3) < 1e-6 and abs(p.z0 - 2.05) < 1e-6][0]
     night = [p for p in pcs if p.it['kind'] == 'night'][0]
     lights = [p for p in pcs if p.it['raw'].get('layer') == 'over' and p.it['kind'] != 'night']   # after the night
-    feet = win.cam_xd(0.0, 4.65 + GEOM['wall'])
-    face = win.cam_xd(0.0, 4.65)
+    feet = win.cam_xd(0.0, 4.5 + GEOM['wall'])        # note 28: the outer face at 4.5 (a 0.3 m wall)
+    face = win.cam_xd(0.0, 4.5)
     gx_, gy = L.p(feet[0], feet[1], YARD)
     wall_x, sill_y = L.p(face[0], face[1], 2.11)       # the outer opening's bottom edge (the set's sill)
     neck_y = L.p(face[0], face[1], 2.06)[1]

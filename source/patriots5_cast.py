@@ -197,7 +197,7 @@ def top_sway(t, n=8):
     return toward, WOBBLE[0] * math.sin(2 * math.pi * t / WOBBLE[1] + 0.8)
 
 
-def window_depth(t, bars=4.65):
+def window_depth(t, bars=4.5):     # note 28: the wall 0.3 m thick (was 0.45)
     """The Patriot's plan depth at the window at time t: the near end of the sway puts his neck NEAR_PAST_BARS past
     the bars (his face at them); every other moment is further back by the sway."""
     import patriots5_tower as PT

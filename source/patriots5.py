@@ -233,12 +233,15 @@ def _placed(view, sp, j, px, pd, facing, nz):
     return X, neck_y, s, yaw
 
 
-def _drawer(X, neck_y, s, sp, yaw, j, t=0.0):
+def _drawer(X, neck_y, s, sp, yaw, j, t=0.0, head_turn=0.0):
     cam = B.Cam(1.0, 540, 960)
-    return lambda im: V.person(im, cam, X, neck_y, s, dict(sp, full=True, pose='custom'), t, yaw, j)
+    hy = yaw + head_turn if head_turn else None
+    return lambda im: V.person(im, cam, X, neck_y, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=hy)
 
 
 # ================================================================================================= people
+WIN_X = 0.0                          # note 27: his face centred between the bars, a fist on each (was 0.07)
+WALL = 0.3                           # note 28: the cell wall's thickness (m; the set's 'deep', was 0.45)
 NECK_AT_SILL = 2.06                  # the Patriot's neck (m): his chin just over the outer sill (chat 8)
 
 
@@ -247,7 +250,7 @@ def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
     the window shots so they agree), his face at the bars at the sway's near end."""
     tt = t - T0['4']
     toward, side = PC.top_sway(tt)
-    px, pd = 0.07 + side, PC.window_depth(tt)
+    px, pd = WIN_X + side, PC.window_depth(tt)
     X, neck_y, s, yaw = _placed(view, sp, j, px, pd, 0.0, nz)
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
 
@@ -370,7 +373,7 @@ def shot1(t):
         sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
         im = cell('cell_front', t, actors)
-        X, ny, s_, _y = _placed('cell_front', sp, j, 0.07 + PC.top_sway(t - T0['4'])[1],
+        X, ny, s_, _y = _placed('cell_front', sp, j, WIN_X + PC.top_sway(t - T0['4'])[1],
                                 PC.window_depth(t - T0['4']), 0.0, nz)
         return moon_on(im, X, ny - 150 * s_, 120 * s_, _seg(u, POP - 0.1, POP + 0.1))
     return cell('cell_front', t, actors)
@@ -453,13 +456,48 @@ def shot2(t):
 
 
 # ================================================================================================= shot 3
+# Notes 26-27 (Sam, 29 Nov, shot 3): "No visible acting from P. A lot of his character is conveyed with eye and head
+# movements." "Hands should hold onto bars as he wobbles and sways." Patriots 3's energy, drawn better: eyes dart
+# (checking nobody is coming), the brows pop on "Yeah", a big nod on "boss", the head cocks with a proud squint on
+# "it's us", then a glance back over his shoulder; his fists stay wrapped round the outer bars (contact by screen)
+# while the tower sways him, so his arms take up the sway. (shot time, face, head turn degrees, head roll)
+ACT3 = [(0.0, dict(brow_up=0.04, lid4=0.0, look=-0.9), -14.0, 0.0),        # rising into view, eyes darting left
+        (0.18, dict(brow_up=0.04, lid4=0.0, look=0.9), 12.0, 0.0),         # ... and right
+        (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.8), 0.0, -0.08),  # "Yeah!"
+        (NOD3 + 0.1, dict(brow_up=0.03, lid4=0.2, look=0.0), 0.0, 0.0),    # the nod on "boss"
+        (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.02, lid4=0.5, look=0.3, lopsided=0.6), 10.0, 0.14),  # proud
+        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.5), -24.0, 0.0),   # a glance back: anyone coming?
+        (2.05, dict(brow_up=0.04, lid4=0.1, look=0.2), 0.0, 0.05)]               # back to Danny, eager
+BAR_X = 0.15                                                # the outer bars, either side of his face (window x)
+BAR_Z = (2.3, 2.26)                                         # his fists' height on them (left, right: not a mirror)
+
+
+def act3(u):
+    k = max([i for i, r in enumerate(ACT3) if r[0] <= u] or [0])
+    a, b = ACT3[max(0, k - 1)], ACT3[k]
+    e = _seg(u, b[0], b[0] + 0.14)
+    face = {key: a[1].get(key, 0.0) + (b[1].get(key, 0.0) - a[1].get(key, 0.0)) * e for key in set(a[1]) | set(b[1])}
+    return face, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e
+
+
 def shot3(t):
     u = t - T0['3']
-    sp, j = _patriot_sp('rest', t, dict(brow_up=0.03, lid4=0.0))     # eager
+    face, turn, roll = act3(u)
+    sp, j = _patriot_sp('rest', t, face)
     for sd, sg in (('L', -1), ('R', 1)):                             # fists at the bars, beside his face
-        V.arm_to(j, sd, (sg * 100.0, -55.0, 55.0), 'out', 'fist')
-    j['nod'] = j.get('nod', 0.0) + 0.35 * _bump(u, NOD3, 0.1, 0.08, 0.2) - 0.12 * _bump(u, NOD3 + 0.4, 0.1, 0.05, 0.2)
-    return cell('cell_grate_in', t, [patriot_at_window('cell_grate_in', t, sp, j)])
+        V.arm_to(j, sd, (sg * 100.0, -110.0, 55.0), 'out', 'fist')
+    j['nod'] = j.get('nod', 0.0) + 0.45 * _bump(u, NOD3, 0.1, 0.08, 0.2) - 0.15 * _bump(u, NOD3 + 0.4, 0.1, 0.05, 0.2)
+    j['head_roll'] = roll
+    view = 'cell_grate_in'
+    tt = t - T0['4']
+    px, pd = WIN_X + PC.top_sway(tt)[1], PC.window_depth(tt)
+    X, neck_y, s, yaw = _placed(view, sp, j, px, pd, 0.0, NECK_AT_SILL)
+    L = PL.LevelCam.of(D, view)
+    win = pieces(view)['grated window']
+    want = {sd: L.p(*win.cam_xd(sg * BAR_X, win.d0 + WALL), BAR_Z[k]) for k, (sd, sg) in enumerate((('L', -1), ('R', 1)))}
+    cam = B.Cam(1.0, 540, 960)
+    j, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, j, want, pole='out')
+    return cell(view, t, [(_drawer(X, neck_y, s, sp, yaw, j, t, head_turn=turn), px, pd)])
 
 
 # ================================================================================================= shot 4
