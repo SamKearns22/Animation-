@@ -17,3 +17,6 @@ Of the 124 rules in the rulebook, only 54 have a working check behind them. 27 c
 
 In the past, I've made a rule review where every rule has to have a working check to enforce them, and you told me that, and then we ran a task where you ensured that every rule did and said it had been done. So this is surprising news to me.
 
+### 2026-11-29T23:48:24
+If you implemented all of your suggestions, what would be the effect on the parameters I've given you?
+
