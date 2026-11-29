@@ -40,3 +40,7 @@ It shouldn't be angled backwards, it should be angled forwards and up.
 ### 2026-11-29T19:50:08
 1. Yes, that was the original ask. This should have been a really easy fix. Stay in this chat.
 
+### 2026-11-29T20:27:47
+Tell
+Me what is wrong here
+
