@@ -102,3 +102,4 @@ Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikime
 Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tiredness only in the last part (shots 7-8). Acting list rows changed to match.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.99% of a week (2026-11-29)
+Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test run skipped for this ask; skipped: handover.py end (kit tests). Red shared tests from the start run stay listed in notes.
