@@ -695,3 +695,22 @@ def room_is_one_room():
     ok = not new and any('bookcase' in x for x in old) and any('plain patch' in x for x in old) \
         and any('upright band' in x for x in old)
     return ok, f'now: {new[:1] or "no fault"}; before: {len(old)} faults, e.g. {old[:1]}'
+
+
+@test
+def no_quick_looks():
+    """Sam, 29 Nov: "you may as well delete quick looks and keep animatics, they seem to not be quick". No film's code
+    offers a whole-film quick look (Disgraced's `clip` command made them), and no quick-look video is kept: a whole
+    film is seen as the animatic (finish.py, subtitled). Caught on the old Disgraced code (its clip command)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def faults(src):
+        out = []
+        if re.search(r"^def clip\(|sys\.argv\[1:2\] == \['clip'\]", src, re.M):
+            out.append('disgraced.py still offers the clip (quick look) command')
+        for d in ('animations', os.path.join('animations', 'drafts')):
+            out += [f'{d}/{f}' for f in os.listdir(os.path.join(root, d)) if 'quicklook' in f or 'quick-look' in f]
+        return out
+    now = faults(open(os.path.join(root, 'source', 'disgraced.py')).read())
+    old = faults("def clip(out, t0, t1, fps=12, small=True):\n    pass\n")
+    return not now and any('clip' in x for x in old), f'now: {now or "none"}; the old code: {old[:1]}'

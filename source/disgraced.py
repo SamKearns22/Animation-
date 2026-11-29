@@ -8,7 +8,8 @@ MAP
   stills ................ the three views: python3 source/disgraced.py stills OUT_DIR
   LINES, SHOTS .......... the script on STAND-IN times (no takes yet; retime from Sam's takes: words.py)
   state(who, t) ......... one person's pose, mouth, blink, eyes at t (acting list: notes/disgraced.md)
-  frame_at(t) ........... the picture at t; clip OUT T0 T1: python3 source/disgraced.py clip OUT.mp4 T0 T1
+  frame_at(t) ........... the picture at t (no quick looks, Sam 29 Nov: whole-film looks are animatics only, finish.py)
+  caption_at(t) ......... the subtitle at t (rule 62)
 """
 import os
 import sys
@@ -76,6 +77,12 @@ def _pose(sp, name, beat=0.0, target=None):
 
 
 _moves.pose = _pose
+
+
+def caption_at(t):
+    """The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw)."""
+    import subtitles as SUB
+    return SUB.caption_at(LINES, t)
 
 
 def view_of(t):
@@ -338,26 +345,9 @@ def mouth_faults():
     return out
 
 
-def clip(out, t0, t1, fps=12, small=True):
-    import subprocess
-    import tempfile
-    tmp = tempfile.mkdtemp()
-    n = int(round((t1 - t0) * fps))
-    for i in range(n):
-        im = frame_at(t0 + i / fps)
-        if small:
-            im = im.resize((540, 960))
-        im.save(os.path.join(tmp, f'f{i:04d}.jpg'), quality=85)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(tmp, 'f%04d.jpg'),
-                    '-pix_fmt', 'yuv420p', '-c:v', 'libx264', out], check=True)
-    print(out)
-
-
 if __name__ == '__main__':
     if sys.argv[1:2] == ['stills']:
         stills(sys.argv[2])
-    elif sys.argv[1:2] == ['clip']:
-        clip(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
     elif sys.argv[1:2] == ['frame']:
         frame_at(float(sys.argv[3])).save(sys.argv[2], quality=90)
     else:
