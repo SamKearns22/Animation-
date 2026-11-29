@@ -32,3 +32,17 @@ fault that taught it), about 120 shared drawing checks, 60 checks that live insi
 5. Move the 60 film-only checks into the shared tools as films finish (the hand-over already demands it).
 6. Name the cost line what it is, a recorder not a check, and fix the real gap: 43 of 185 cost rows lack a chat id.
 Kept on purpose: the seated-leg checks (apart_faults, seated_example_faults) because that work is not closed.
+
+---
+## Deeper pass (after Sam's Y) and revised recommendations
+Evidence: Open Wounds' flags (24 answered: 20 meant/fine, 4 real; the depth-order check alone printed 270 lines in
+13 runs); rule_proofs.json (124 rules: 54 proven, 14 partly, 5 taste, 27 buildable but not built, 24 cannot yet);
+kit-test stamps (172 of 287 under 1 s; 10 slow ones about 17 min; critique's 11 tests all instant, merging gains
+nothing); 22 of the last 40 saves on the shared copy were only self-written logs; the plain-words checker blocked
+77 replies, 117 of its flags single words ("guard", "hook", "eyes"); five older films (russiadent, poker_mon,
+shocking, elder_swindon, patriots2) hold 27 checks no other code uses.
+Order of value: 1 meant-marks for depth/doorway flags; 2 auto-save of logs; 3 build the checks Sam's notes show
+missing (how a head moves, who is a woman, lost background action), ranked from his notes; 4 plain-words list learns
+Sam's own words; 5 merge four reports; 6 merge three model stops; 7 delete ~15 empty watcher entries; 8 merge two
+finder tests, give the four red tests a saved copy, drop three stale stamp lines; 9 archive five old films' checks;
+10 cost-row chat ids. Dropped from the first list: "move all 60 film-only checks to shared" (only ones that can recur).
