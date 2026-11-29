@@ -20,3 +20,6 @@ In the past, I've made a rule review where every rule has to have a working chec
 ### 2026-11-29T23:48:24
 If you implemented all of your suggestions, what would be the effect on the parameters I've given you?
 
+### 2026-11-29T23:50:33
+If you accomplish this work, please tell me whether the following statements would be true. Every check is useful, tested, and verified. Every check we do has a purpose and a place. Every check we do is as cost efficient as it can possibly be. Every check we do is as quick as it can possibly be.
+
