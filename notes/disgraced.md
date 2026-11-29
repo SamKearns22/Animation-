@@ -103,3 +103,9 @@ Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tir
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.99% of a week (2026-11-29)
 Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test run skipped for this ask; skipped: handover.py end (kit tests). Red shared tests from the start run stay listed in notes.
+
+## Chat 3 (29 Nov, Sonnet): critique of the two people, stuck points
+- Looked at stills and moving frames; critique run twice (rule 89: hunt 1 then hunt 2, no third). Fixed: shaping hands spread wider (journalist now reaches toward Huw), slump after "Broadcaster" deeper (lean -10, head drops). `picture(t)` added to source/disgraced.py so critique.py can draw frames. Mouth faults were false alarms (Huw's narrowest sound; closed M on "Am").
+- STUCK, still faulted after hunt 2 (not fixed; the sheet goes to Sam, no third hunt): (1) shaping still reads one-armed from the two-shot side-on angle: needs a both-hands-forward pose tested at the turned angle; (2) slump barely differs from upright at phone size: needs a bigger body change (shoulders, chin down); (3) hands on armrests read as balls outside the arm (kit wrist check +19 units): chair-arm contact fix; (4) legs read as round knee blobs: thigh drawing in the sitting kit; (5) Huw's face "too timid" vs photo: Sam's pick B stays, his call.
+- Locked by Sam: every script line and order; two-shot, huw, jour cameras as drawn; journalist LEFT, Huw RIGHT.
+- Hit the 5-hour usage limit mid-hunt-2 (resets 10pm UTC); no animatic offered yet.
