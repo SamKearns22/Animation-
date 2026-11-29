@@ -20678,6 +20678,189 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "7305a7fa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.12,
+   "src": "estimate",
+   "sid": "session_01GznaARyNKEq5txAXshzRwk",
+   "steps": 10,
+   "hist_k": 72,
+   "kinds": {
+    "tool search": 12.5,
+    "renders": 9.2,
+    "start-up reading": 56.8,
+    "Claude's words (thinking and writing)": 21.4,
+    "messages and reminders": 0.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 8,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.4329,
+    "total": 0.4329,
+    "floor_k": 58,
+    "blocks": {
+     "start-up floor": 65.7,
+     "Claude's words": 19.5,
+     "new writes": 13.5,
+     "carried history": 1.4
+    },
+    "origins": {
+     "start-up floor": 65.7,
+     "Claude's words": 24.8,
+     "result: tool search": 9.3,
+     "messages and reminders": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 65.7,
+     "writing code": 11.1,
+     "commands": 6.6,
+     "thinking": 4.7,
+     "reading kit code": 3.5,
+     "reading chat records": 2.5,
+     "messages to Sam": 2.4,
+     "reading notes": 2.3,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "renders": 0.2,
+     "reading files outside the project (scratch, logs)": 0.2,
+     "background-job notices": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 7,
+    "work_pct": 0.1,
+    "reads": [
+     [
+      "source/stepcost.py",
+      1.5,
+      0.0066
+     ],
+     [
+      "source/kittests_late_nov.py",
+      1.4,
+      0.006
+     ],
+     [
+      "tests/stepcost-transcript.jsonl",
+      0.7,
+      0.0031
+     ],
+     [
+      "source/kittests_proposals.py",
+      0.7,
+      0.0029
+     ]
+    ],
+    "base_pct": 12.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 3,
+     "film notes": 1,
+     "shared:stepcost.py": 1,
+     "shared:kittests_late_nov.py": 2,
+     "shared:waitcheck.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "One wait per render|wait_render|waiting loop",
+      "",
+      284
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git branch --show-current && ls source | head -50 && ls tests kittest* 2>/dev/nu",
+      "",
+      894
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "/home/user/Animation-",
+      "One wait per render|wait per render",
+      "",
+      2363
+     ],
+     [
+      3,
+      "other",
+      "other",
+      ".claude/hooks",
+      "kittest|stepcost|waitcheck|renderwait|guard",
+      "",
+      348
+     ],
+     [
+      4,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py source/kittests_late_nov.py",
+      "^def \\|^TESTS\\|stepcost",
+      "",
+      5826
+     ],
+     [
+      5,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/*.py source/stepcost.py",
+      "faults_said_once\\|never_blame_long_chats",
+      "",
+      5588
+     ],
+     [
+      6,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/kittests_proposals.py source/kittests.py note",
+      "kittests_late_nov",
+      "",
+      5440
+     ],
+     [
+      9,
+      "other",
+      "shared:waitcheck.py",
+      "source/waitcheck.py source/kittests_late_nov.py notes/learn/waiting-checks",
+      "git add CLAUDE.md source/waitcheck.py source/kittests_late_nov.py notes/learn/wa",
+      "",
+      283
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
