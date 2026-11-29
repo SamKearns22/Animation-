@@ -33,3 +33,6 @@ Can you show me in an image
 ### 2026-11-29T19:02:00
 You haven't changed anything in that picture? I've circled where under the butt is
 
+### 2026-11-29T19:02:50
+Yes you obviously need to redraw it to make it work.
+
