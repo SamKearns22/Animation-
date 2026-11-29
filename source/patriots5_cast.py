@@ -514,12 +514,13 @@ P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow
        ('oh', 0.35, _LOW10, dict(_WIDE10, look=-1.0), -25.0, -0.1, 0.28),
        ('oh', 0.7, _LOW10, dict(_WIDE10, look=1.0), 25.0, -0.1, 0.32),
        # "Allahu Akbar": straight at the camera, the right fist up into the air. His
-       # right is the far side: the arm rises behind his head, the fist above it (in front, it crossed his face); the left stays low
-       ('akbar', -0.95, {'L': _LOW10['L'], 'R': ((70.0, -360.0, -90.0), 'fist')},
+       # right is the far side: the arm goes forwards and up past his
+       # head (behind it, so his face stays clear), the fist up in front above his brow (Sam: "forwards and up"); the left stays low
+       ('akbar', -0.95, {'L': _LOW10['L'], 'R': ((70.0, -380.0, 110.0), 'fist')},
         dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.75),
-       ('akbar', -0.2, {'L': _LOW10['L'], 'R': ((70.0, -420.0, -110.0), 'fist')},                  # up on "Akbar"
+       ('akbar', -0.2, {'L': _LOW10['L'], 'R': ((70.0, -440.0, 140.0), 'fist')},                  # up on "Akbar"
         dict(brow_up=0.05, lid4=0.1, frown=0.04, look=0.0), TO_CAMERA10, 0.1, 0.3),
-       ('akbar', 0.1, {'L': _LOW10['L'], 'R': ((70.0, -405.0, -100.0), 'fist')},                  # settles, held
+       ('akbar', 0.1, {'L': _LOW10['L'], 'R': ((70.0, -425.0, 130.0), 'fist')},                  # settles, held
         dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.3)]
 P10_STAGGER = 0.1        # the right hand starts this share of each move after the left
 
