@@ -53,3 +53,4 @@
 {"chat": "15c7b59e", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've saved both fixes to the overlap check to GitHub, on this chat's own branch and on the main line. Nothing is stuck. The only thing left is the full pre-flight, which is still running, and I'll pick up as soon as it ends.", "t": "2026-11-29 04:52"}
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 05:04"}
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-11-29 05:15"}
+{"chat": "439cd39a", "event": "block", "faults": [["code", "TinyFish"]], "t": "2026-11-29 07:40"}
