@@ -16854,6 +16854,149 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "4e7b2c25",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.11,
+   "src": "estimate",
+   "sid": "session_01GznaAUqpDKLgfLRHMgDBhc",
+   "steps": 8,
+   "hist_k": 83,
+   "kinds": {
+    "film-file search": 1.7,
+    "tool search": 7.7,
+    "routine": 1.9,
+    "start-up reading": 66.9,
+    "messages and reminders": 14.8,
+    "Claude's words (thinking and writing)": 7.0
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 5,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.4029,
+    "total": 0.4029,
+    "floor_k": 58,
+    "blocks": {
+     "start-up floor": 68.1,
+     "new writes": 24.8,
+     "Claude's words": 5.7,
+     "carried history": 1.4
+    },
+    "origins": {
+     "start-up floor": 68.1,
+     "messages and reminders": 15.1,
+     "result: tool search": 7.2,
+     "Claude's words": 7.1,
+     "result: routine": 2.3,
+     "result: film-file search": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 68.1,
+     "the app's notices and reminders": 14.2,
+     "start-up and handover tools": 6.1,
+     "commands": 5.4,
+     "renders": 2.5,
+     "thinking": 1.0,
+     "our hooks (start-up, checks after each step)": 0.9,
+     "messages to Sam": 0.8,
+     "reading notes": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "git and saving": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 3,
+    "work_pct": 0.08,
+    "reads": [],
+    "base_pct": 10.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "other": 2,
+     "shared:handover.py": 1,
+     "film notes": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      334
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/patriots5.md",
+      "Where things stand",
+      "",
+      15106
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/learn/acting-weak/README.md",
+      "chat 25",
+      "",
+      57
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/learn/acting-weak/README.md",
+      "sed -n 21,80p notes/learn/acting-weak/README.md",
+      "",
+      1028
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "mkdir -p /tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb",
+      "",
+      681
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/4e7b2c25-2333-55b3-933f-d206bc6f4eb8/scrat",
+      "",
+      695
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
