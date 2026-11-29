@@ -149,9 +149,9 @@ def state(who, t):
         lean_in = max(_trap(t, L[4]['start'] - .3, L[4]['start'], L[4]['end'], L[4]['end'] + .6),
                       _trap(t, L[6]['start'] - .3, L[6]['start'], L[12]['end'], L[12]['end'] + .8))
         slump = _trap(t, L[12]['end'], L[12]['end'] + 1.5, DUR + 5, DUR + 6)
-        base['lean'] = base['lean'] + 7.0 * lean_in - 10.0 * slump
-        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in + 6.0 * slump
-        base['head_dy'] = base.get('head_dy', 0.0) + 14.0 * slump
+        base['lean'] = base['lean'] + 7.0 * lean_in - 18.0 * slump
+        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in + 12.0 * slump
+        base['head_dy'] = base.get('head_dy', 0.0) + 26.0 * slump
         sp['mood'] = 'neutral'
     else:
         nod = 0.0

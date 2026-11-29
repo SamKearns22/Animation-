@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## disgraced.py (242 lines)
+## disgraced.py (243 lines)
 - 16: HERE (data)
 - 24: FILM (data)
 - 25: SHOT_VIEWS (data)
@@ -23,9 +23,9 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 127: `stills` 
 - 134: `_line` 
 - 138: `state` (sp, joints, head_yaw) for 'j' or 'h' at t (the acting list in notes/disgraced.md).
-- 190: `frame_at` 
-- 214: `clip` 
-- 240: `picture` the critique tool asks a film for its frame by this name
+- 191: `frame_at` 
+- 215: `clip` 
+- 241: `picture` the critique tool asks a film for its frame by this name
 
 ## disgraced-people.txt (2 people; a note on a person changes their lines)
 - 3: huw (Huw Edwards at home (photos: swept grey hair, no beard, no glasses; navy cardigan over a white open-collar shirt, as in the BBC court photo)): head: house huw-edwards, hair swept, look detail; outfit: suit , shirt white, no tie, open collar, trousers , shoes ; body: , man

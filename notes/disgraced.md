@@ -110,3 +110,5 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 - Hit the 5-hour usage limit mid-hunt-2 (resets 10pm UTC); no animatic offered yet.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.36% of a week (2026-11-29)
+
+- Chat 3, after Sam said to carry on: slump made bigger (lean -18, head drop 26, tilt 12): reads at phone size now. Tried the hand drop 22 -> 42 on the armrest: no visible change, left at 22. Still open: one-armed shaping at the side-on angle, knee blobs, Huw's face. Stopped at 35 steps on the hands note (the step counter).
