@@ -149,6 +149,13 @@ finder reach: toolhealth.py (tool job: the finder's health check, named by its o
 file meant. Branch claude/vigilant-mendel-jstxim: another chat's live work (one wait per render, waitcheck), pushed by
 that chat itself; not merged here. No app cost figure (get_session has no usage figure).
 
+Sam (29 Nov, after section 9): "Y" (the reminder stays a warning). Then: "Why only 22/27?" Answered, nothing changed:
+2 of the 5 misses are fair answers the key did not accept (people_famous for "a famous person's face"; nametest for
+"three blind judges"); 3 are real: stepup (stepping/step, foot/feet, bed/bunk: only a final s is folded), facepick
+("hair piece" at character 645 of its MAP, past the 600 read), views.hands_onto (right words, outranked by other
+films' hands-on-armrest code). Plan offered: word endings, whole descriptions, a short same-meaning list for building
+words, a fresh 10-question test written before the change; real notes must stay 12/12. Waiting for his Y.
+
 ## Where things stand
 - **Locked by Sam:** no film touched; nothing beyond C2-C4 and the main line's tool blocks without his Y.
 - **Rules that bite next:** 86 (back-end proposals explained plainly), 13 (no rule without a working check), 85 (cost watch).
