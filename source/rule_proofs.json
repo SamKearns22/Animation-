@@ -1033,6 +1033,7 @@
   },
   "N20": {
    "rule": "One wait per render, a push notification when it's done, and how long it took.",
+   "anchor": "One wait per render (Sam's Y, 29 Nov):",
    "status": "proven",
    "tests": [
     "handover_status_checks"

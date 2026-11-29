@@ -20,3 +20,19 @@ Continue the work here for now.
 So one thing you can do to get Nick's head under his ass is Nick could be using his head to propel the Patriot that final few inches rather than his shoulders. Does that make sense? So the Patriot is effectively sitting on Nick's head rather than his shoulders.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-29T18:57:24
+Y
+
+### 2026-11-29T19:00:07
+I'll trust you with this face check. I don't really understand but go for it :)
+
+### 2026-11-29T19:00:14
+Can you show me in an image
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-11-29T19:02:00
+You haven't changed anything in that picture? I've circled where under the butt is
+
+### 2026-11-29T19:02:50
+Yes you obviously need to redraw it to make it work.
+

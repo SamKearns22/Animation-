@@ -13,3 +13,15 @@ To reply, call the send_message tool of the Claude Code Remote MCP server with s
 In the tower scene, the Patriot should be looking into the window rather than looking down
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-29T19:10:46
+Akbar scene:
+
+"Oh!" - eyes go wide and 'caught in the act'
+
+"Um" - looks left and right, eyes still wide
+
+"Allahu Akbar" - looks directly at camera, raises right hand in the air, as though making a political statement
+
+### 2026-11-29T19:11:57
+Please do the work on this chat
+

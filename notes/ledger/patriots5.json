@@ -15813,81 +15813,84 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.11,
+   "cost": 2.76,
    "src": "estimate",
    "sid": "session_01GznaARJ3BTuzWRbrNBUKHB",
-   "steps": 142,
-   "hist_k": 249,
+   "steps": 152,
+   "hist_k": 259,
    "kinds": {
-    "film-file search": 4.0,
-    "tool search": 24.4,
-    "whole-file .py read": 0.3,
-    "page.py": 0.8,
-    "renders": 0.6,
-    "pictures": 7.6,
-    "app tools (chats, files sent)": 0.5,
-    "small shell commands (listing, moving, copying)": 2.1,
+    "film-file search": 3.2,
+    "tool search": 19.4,
+    "whole-file .py read": 0.2,
+    "page.py": 0.7,
+    "renders": 0.7,
+    "pictures": 6.2,
+    "app tools (chats, files sent)": 0.9,
+    "small shell commands (listing, moving, copying)": 1.6,
     "tool lookups": 0.2,
-    "reading kit code": 1.9,
+    "reading kit code": 1.4,
     "reading chat records": 0.1,
     "running checks and tools": 0.3,
     "reading notes": 0.2,
-    "Claude's words (thinking and writing)": 35.8,
-    "start-up reading": 17.0,
-    "messages and reminders": 4.3
+    "Claude's words (thinking and writing)": 31.6,
+    "start-up reading": 14.7,
+    "memory lapses (re-paying for the whole chat after a gap)": 14.6,
+    "messages and reminders": 4.1
    },
    "calls": {
     "film-file search": 8,
-    "tool search": 85,
+    "tool search": 88,
     "whole-file .py read": 1,
     "page.py": 2,
     "routine": 0,
-    "renders": 6,
+    "renders": 7,
     "pictures": 24,
-    "other": 27
+    "other": 30
    },
    "split": {
-    "usd": 7.7227,
-    "total": 7.7227,
+    "usd": 10.1159,
+    "total": 10.1159,
     "floor_k": 58,
     "blocks": {
-     "carried history": 33.2,
-     "Claude's words": 25.2,
-     "start-up floor": 21.8,
-     "new writes": 19.8
+     "new writes": 33.4,
+     "carried history": 28.5,
+     "Claude's words": 20.4,
+     "start-up floor": 17.7
     },
     "origins": {
-     "Claude's words": 45.9,
-     "start-up floor": 21.8,
-     "result: tool search": 12.6,
-     "result: pictures": 6.7,
-     "result: film-file search": 5.6,
-     "messages and reminders": 5.5,
-     "result: page.py": 1.1,
-     "result: other": 0.7
+     "Claude's words": 38.0,
+     "start-up floor": 17.7,
+     "cache re-write": 17.5,
+     "result: tool search": 10.3,
+     "result: pictures": 5.5,
+     "messages and reminders": 4.9,
+     "result: film-file search": 4.5,
+     "result: page.py": 0.9,
+     "result: other": 0.8
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 21.8,
-     "writing code": 16.6,
-     "thinking": 15.1,
-     "commands": 10.4,
-     "looking at pictures": 6.7,
-     "reading kit code": 6.6,
-     "git and saving": 3.9,
-     "the app's notices and reminders": 3.2,
-     "start-up and handover tools": 3.0,
-     "messages to Sam": 1.8,
+     "start-up reading (rules, tools, first files)": 17.7,
+     "memory lapses (re-paying for the whole chat)": 17.5,
+     "writing code": 13.1,
+     "thinking": 12.1,
+     "commands": 8.4,
+     "looking at pictures": 5.5,
+     "reading kit code": 5.4,
+     "git and saving": 3.1,
+     "the app's notices and reminders": 2.7,
+     "start-up and handover tools": 2.4,
      "writing notes": 1.8,
-     "our hooks (start-up, checks after each step)": 1.7,
-     "running checks and tools": 1.7,
-     "reading film code": 1.5,
-     "reading notes": 1.4,
-     "small shell commands (listing, moving, copying)": 1.2,
-     "background-job notices": 0.7,
-     "renders": 0.4,
-     "helper and chat prompts": 0.3,
-     "app tools (chats, files sent)": 0.2,
-     "reading chat records": 0.2
+     "messages to Sam": 1.8,
+     "our hooks (start-up, checks after each step)": 1.6,
+     "running checks and tools": 1.4,
+     "reading film code": 1.2,
+     "reading notes": 1.2,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "helper and chat prompts": 0.7,
+     "background-job notices": 0.6,
+     "app tools (chats, files sent)": 0.3,
+     "renders": 0.3,
+     "reading chat records": 0.1
     },
     "leftover": 0.0
    },
@@ -15899,92 +15902,92 @@
      [
       "/root/.cache/stills/patriots5-3.40.png",
       3.2,
-      0.0985
+      0.1042
      ],
      [
       "/root/.cache/stills/patriots5-3.20.png",
       1.6,
-      0.0502
+      0.0531
      ],
      [
       "source/page.py",
       1.7,
-      0.0493
+      0.0523
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1.png",
       1.6,
-      0.0482
+      0.0511
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1b.png",
       1.6,
-      0.0453
+      0.0482
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1c.png",
       1.6,
-      0.0448
+      0.0476
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/t4.png",
       1.6,
-      0.0419
+      0.0448
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet0.png",
       1.6,
-      0.0413
+      0.0442
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet1.png",
       1.6,
-      0.0413
+      0.0442
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet2.png",
       1.6,
-      0.0413
+      0.0442
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet3.png",
       1.6,
-      0.0413
+      0.0442
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/zoom.png",
       1.6,
-      0.0407
+      0.0436
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/b4z.png",
       1.6,
-      0.039
+      0.0419
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/g.png",
       1.6,
-      0.0364
+      0.0393
      ],
      [
       "source/patriots5.py",
       1.1,
-      0.0361
+      0.0382
      ],
      [
       "guides/fix-pack.md",
       0.8,
-      0.0263
+      0.0277
      ],
      [
       "notes/learn/acting-weak/README.md",
       0.8,
-      0.0263
+      0.0277
      ],
      [
       "source/kittests.py",
       0.1,
-      0.0016
+      0.0017
      ],
      [
       "../notes/learn/moon-from-face/README.md",
@@ -15992,7 +15995,7 @@
       0.0005
      ]
     ],
-    "base_pct": 19.3
+    "base_pct": 15.7
    },
    "search": {
     "show": 2,
@@ -16002,9 +16005,9 @@
      "after show": 4
     },
     "other": {
-     "other": 56,
+     "other": 58,
      "shared:handover.py": 2,
-     "film notes": 8,
+     "film notes": 9,
      "shared:still.py": 3,
      "shared:kittests.py": 8,
      "shared:notesteps.py": 2,
@@ -16850,6 +16853,33 @@
       "python3 source/notesteps.py report 2>&1 | tail -4; echo \"Patriots 5 chat 25 to S",
       "",
       596
+     ],
+     [
+      155,
+      "other",
+      "other",
+      "notes/*.tsv",
+      "appcost",
+      "",
+      67
+     ],
+     [
+      156,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv notes/ledger/app-check.tsv",
+      "tail -1 notes/ledger/app-costs.tsv; tail -1 notes/ledger/app-check.tsv; sed -i '",
+      "",
+      184
+     ],
+     [
+      158,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      92
      ]
     ]
    },

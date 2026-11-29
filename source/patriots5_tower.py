@@ -45,6 +45,7 @@ LOOK_IN_TIP = -20.0    # note 42 (Sam, 29 Nov: "the Patriot should be looking in
 LOOK_IN_EYES = -0.5    # and his eyes look a little up into the cell (look_v: -1 up)
 TOP_LEAN = 38.0        # the Patriot leans in to the window (his face past the bowed heads below: they stay off the wall)
 NEAR_DROP = 70.0       # note 29: his near hand (the rig's left, NEAR_SIDE) grips the sill's front edge this far (his units) below the far one, so the arm passes under his chin, never across his face
+PAT_SEAT = (0.0, 0.0)  # note 45 (Sam, 29 Nov): the Patriot sits ON Nick's head, not his shoulders (lower man's units)
 NICK_TIP = -25.0       # note 30 (Sam, 29 Nov: "Put Nick's head right up against P's butt"): his head upright, pressed up into the seat (was 20: bowed forward, out from under it)
 FAR_DROP = 30.0        # note 40: the far hand this much lower on the sill's edge, so it shows past his cheek, not at his eye
 NEAR_SIDE = 'L'        # note 40 (Sam, 29 Nov, the third arm note): from this side the rig sees his LEFT arm as the near
@@ -144,6 +145,7 @@ def act_patriot(t):  # shifts his seat on "arse" (back, then wriggles forward), 
     face['look_v'] = LOOK_IN_EYES                                     # note 42: eyes into the cell
     if talking:
         face['mouth'] = 'v:AI'
+    seat = (seat[0] + PAT_SEAT[0], seat[1] + PAT_SEAT[1])
     return dict(seat=seat, nod=-0.2 if w <= t < w + 0.2 else 0.0, face=face)
 
 

@@ -73,4 +73,11 @@
 {"chat": "e65a0dbf", "event": "block", "faults": [["word", "drawing tools"], ["word", "body check"]], "t": "2026-11-29 18:06"}
 {"chat": "4e7b2c25", "event": "let-through", "faults": [["word", "main line"]], "reply": "The three saved commits are now on GitHub, on this chat's branch and on the main line. The main line had moved on, so I merged it in first.\n\nThe four clips are above, and I'm waiting for your answer on question 1 and your notes on the clips.", "t": "2026-11-29 18:26"}
 {"chat": "6babd794", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 18:37"}
-{"chat": "ea7cb424", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 19:23"}
+{"chat": "4e7b2c25", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is committed and pushed to GitHub, on this chat's branch and on the main line.\n\nI'm waiting for your Y or N on building note 45 (Nick's head under the Patriot) in this chat. I'm also waiting for your answer on the face measure.", "t": "2026-11-29 18:39"}
+{"chat": "4e7b2c25", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is pushed to GitHub, on this chat's branch and on the main line.\n\nI'm waiting on your Y or N: should I fix the tower first (my pick) and then hand the face check to a fresh Opus chat?", "t": "2026-11-29 19:00"}
+{"chat": "f0130aa5", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 18:03"}
+{"chat": "f0130aa5", "event": "block", "faults": [["chatlong", "long chat"]], "t": "2026-11-29 18:06"}
+{"chat": "71436874", "event": "let-through", "faults": [["word", "main line"]], "reply": "Saved and pushed to the draft branch only (not the main line). Still waiting on the automatic tests.", "t": "2026-11-29 18:19"}
+{"chat": "7305a7fa", "event": "block", "faults": [["word", "main line"]], "t": "2026-11-29 11:33"}
+{"chat": "025c5827", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 19:17"}
+{"chat": "025c5827", "event": "block", "faults": [["word", "main line"], ["word", "handover"]], "t": "2026-11-29 19:18"}
