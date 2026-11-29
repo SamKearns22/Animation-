@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## patriots5.py (476 lines)
+## patriots5.py (574 lines)
 - 43: HERE (data)
 - 52: CAST (data)
 - 58: NAME (data)
@@ -14,66 +14,77 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 63: _LEN (data)
 - 69: DUR (data)
 - 70: T0 (data)
-- 72: SIGH (data)
-- 73: POP (data)
-- 74: BLINK9 (data)
-- 75: LINES (data)
-- 91: SHOT_MARKS (data)
-- 93: SHOT_CAST (data)
-- 97: HOOK (data)
-- 98: KEEP_CLEAR (data)
-- 102: `scene_of` 
-- 110: `shot_of` 
-- 114: `_seg` 
-- 119: `_bump` 
-- 125: TRACK (data)
-- 131: `word_at` Film time line n reaches `word` (its syllables spread evenly over the stand-in time).
-- 140: `mouth_at` 'v:SHAPE' while who is speaking at film time t, else None.
-- 148: HEAD_LIFE (data)
-- 151: `head_life` Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
-- 170: NOD3 (data)
-- 171: OH (data)
-- 172: AKBAR (data)
-- 173: INVISIBLE (data)
-- 174: GEST6 (data)
-- 180: D (data)
-- 181: _PCS (data)
-- 184: `pieces` 
-- 190: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
-- 197: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u
-- 208: `_drawer` 
-- 214: NECK_AT_SILL (data)
-- 217: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
-- 227: `danny_seated` 
-- 237: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
-- 257: `_patriot_sp` 
-- 265: `shot1` 
-- 286: `shot2` 
-- 301: `shot3` 
-- 311: _TW (data)
-- 314: `shot4` 
-- 322: TOUCHED (data)
-- 325: `shot5` 
-- 336: `shot6` 
-- 348: OFFICERS (data)
-- 349: OFF_D (data)
-- 352: `officers` 
-- 375: `shot7` 
-- 382: `shot9` 
-- 395: `shot11` 
-- 403: _BOAT (data)
-- 406: `boat` 
-- 417: `shot8` 
-- 421: `shot10` 
-- 426: SHOT_FN (data)
-- 430: `picture` 
-- 435: `frame_image` 
-- 440: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
-- 445: `final` 
-- 453: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
-- 460: `main` 
+- 71: SHOT_LEN (data)
+- 73: SIGH (data)
+- 74: POP (data)
+- 75: BLINK9 (data)
+- 76: LINES (data)
+- 92: SHOT_MARKS (data)
+- 94: SHOT_CAST (data)
+- 98: ALLOWED_POPS (data)
+- 100: HOOK (data)
+- 101: KEEP_CLEAR (data)
+- 105: `scene_of` 
+- 113: `shot_of` 
+- 117: `_seg` 
+- 122: `_bump` 
+- 128: TRACK (data)
+- 134: `word_at` Film time line n reaches `word` (its syllables spread evenly over the stand-in time).
+- 143: `mouth_at` 'v:SHAPE' while who is speaking at film time t, else None.
+- 151: HEAD_LIFE (data)
+- 154: `head_life` Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
+- 173: NOD3 (data)
+- 174: OH (data)
+- 175: AKBAR (data)
+- 176: INVISIBLE (data)
+- 179: EYES6 (data)
+- 187: EYE_MOVE (data)
+- 188: BAR_HAND (data)
+- 191: `eyes6` The Patriot's eyes in shot 6 at shot time u (EYES6, eased; blinks from head_life stay on top).
+- 198: GEST6 (data)
+- 204: D (data)
+- 205: _PCS (data)
+- 208: `pieces` 
+- 214: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
+- 221: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u
+- 232: `_drawer` 
+- 238: NECK_AT_SILL (data)
+- 241: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
+- 251: `danny_seated` 
+- 263: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
+- 283: `sill_want` Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he
+- 295: `sill_hands` The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle
+- 308: `_patriot_sp` 
+- 316: HOLD_HEAD (data)
+- 319: `shot1` Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
+- 346: `_hold_head` The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath
+- 369: `shot2` 
+- 387: `shot3` 
+- 397: _TW (data)
+- 400: `shot4` 
+- 408: TOUCHED (data)
+- 411: `shot5` 
+- 422: `shot6` 
+- 435: OFFICERS (data)
+- 436: OFF_D (data)
+- 439: `officers` 
+- 462: `shot7` 
+- 469: `shot9` 
+- 482: `shot11` 
+- 490: _BOAT (data)
+- 493: `boat` 
+- 504: `shot8` 
+- 508: PUSH10 (data)
+- 511: `shot10` Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut.
+- 521: SHOT_FN (data)
+- 525: `picture` 
+- 530: `frame_image` 
+- 535: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
+- 540: `final` 
+- 548: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
+- 558: `main` 
 
-## patriots5_cast.py (749 lines)
+## patriots5_cast.py (767 lines)
 - 28: HERE (data)
 - 37: LINES (data)
 - 39: BODY (data)
@@ -92,58 +103,59 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 188: `top_sway` The top man's movement at time t (m): (towards the wall +, sideways +). Chat 13: shot 4's own tower
 - 200: `window_depth` The Patriot's plan depth at the window at time t: the near end of the sway puts his neck NEAR_PAST_BARS past
 - 211: GESTURES (data)
-- 224: GESTURE_ORDER (data)
-- 228: `gesture_at` (name before, name after, 0..1 eased) at time t through the gesture list; beats [(time, name)] (chat 15):
-- 246: `patriot_talk` The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
-- 260: `patriot_disguised` 
-- 266: _READY (data)
-- 269: `install` 
-- 280: `draw` 
-- 286: `sheet` 
-- 338: COT (data)
-- 339: SAD (data)
-- 340: BARS (data)
-- 343: `danny_slumped` Shot 1: on the cot's edge, leaning forward, hands in his lap, head dropped.
-- 354: `danny_window` Shots 2, 5, 6: standing on the bunk, a fist round a bar of the grate either side of his face.
-- 364: `danny_sill` Shots 5 and 6 (chat 8): up on the cot on his toes, both palms flat on the window's inner sill (the cell plan:
-- 376: `_grate` The cell window's bars at his fists (body frame: fists at +-82 across, 150 up, 130 forward).
-- 399: `_crop` 
-- 407: `_carry` The man as the boat and the tower take him: his clothes and kit ride in sp['_dress'] (they rebuild his pose).
-- 414: `boat_men` Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
-- 441: BOAT_ORDER (data)
-- 447: BOAT_SPEED (data)
-- 448: BOAT_WALK (data)
-- 460: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
-- 468: `_q` 
-- 472: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
-- 565: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
-- 575: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
-- 585: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow
-- 601: `cast_sheets` 
-- 711: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
+- 225: GESTURE_ORDER (data)
+- 230: `gesture_at` (name before, name after, 0..1 eased) at time t through the gesture list; beats [(time, name)] (chat 15):
+- 248: `patriot_talk` The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
+- 278: `patriot_disguised` 
+- 284: _READY (data)
+- 287: `install` 
+- 298: `draw` 
+- 304: `sheet` 
+- 356: COT (data)
+- 357: SAD (data)
+- 358: BARS (data)
+- 361: `danny_slumped` Shot 1: on the cot's edge, leaning forward, hands in his lap, head dropped.
+- 372: `danny_window` Shots 2, 5, 6: standing on the bunk, a fist round a bar of the grate either side of his face.
+- 382: `danny_sill` Shots 5 and 6 (chat 8): up on the cot on his toes, both palms flat on the window's inner sill (the cell plan:
+- 394: `_grate` The cell window's bars at his fists (body frame: fists at +-82 across, 150 up, 130 forward).
+- 417: `_crop` 
+- 425: `_carry` The man as the boat and the tower take him: his clothes and kit ride in sp['_dress'] (they rebuild his pose).
+- 432: `boat_men` Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
+- 459: BOAT_ORDER (data)
+- 465: BOAT_SPEED (data)
+- 466: BOAT_WALK (data)
+- 478: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
+- 486: `_q` 
+- 490: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
+- 583: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
+- 593: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
+- 603: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow
+- 619: `cast_sheets` 
+- 729: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
 
-## patriots5_cell.py (265 lines)
+## patriots5_cell.py (268 lines)
 - 18: HERE (data)
 - 24: FPS (data)
 - 26: BEATS (data)
 - 27: CAM_FACING_COT (data)
 - 28: SEAT_R (data)
-- 29: COT_TOP (data)
-- 30: _C (data)
-- 33: `_seg` 
-- 38: `_cast` 
-- 48: `_rot` Plan point p turned a degrees about R.
-- 55: `_fwd` 
-- 59: `_face` 
-- 74: `_seated_spec` 
-- 81: `seated` Shot 1 (chat 15): Danny on the cot as climb(0) has him (the same seat, feet and hips), his lean (degrees
-- 104: `climb` 
-- 182: `frame` 
-- 215: `ankles` The drawn ankles on screen (None for a lifted foot): for stepup.slides.
-- 236: `clip` 
-- 249: `check` 
+- 29: SILL_R (data)
+- 31: COT_TOP (data)
+- 32: _C (data)
+- 35: `_seg` 
+- 40: `_cast` 
+- 50: `_rot` Plan point p turned a degrees about R.
+- 57: `_fwd` 
+- 61: `_face` 
+- 76: `_seated_spec` 
+- 83: `seated` Shot 1 (chat 15): Danny on the cot as climb(0) has him (the same seat, feet and hips), his lean (degrees
+- 106: `climb` 
+- 185: `frame` 
+- 218: `ankles` The drawn ankles on screen (None for a lifted foot): for stepup.slides.
+- 239: `clip` 
+- 252: `check` 
 
-## patriots5_tower.py (363 lines)
+## patriots5_tower.py (367 lines)
 - 36: HERE (data)
 - 40: SECS (data)
 - 41: FPS (data)
@@ -179,13 +191,13 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 228: _SET (data)
 - 231: `placed` Where the tower stands on the screen, from the set (contact by screen: the feet on the yard at their depth,
 - 262: `frame` Shot 4 at time t (1080 x 1920 RGB). tw.clips afterwards: the tower's checks (heads in bodies, a shoe on a head
-- 288: SHADOW (data)
-- 291: `shade` Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a
-- 310: `_run` 
-- 322: `clip` The shot as an mp4 (12 drawings a second shown at 24; each man's drawings reused while only the sway turns
-- 338: `unison` 
-- 343: `joins` 
-- 348: `main` 
+- 292: SHADOW (data)
+- 295: `shade` Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a
+- 314: `_run` 
+- 326: `clip` The shot as an mp4 (12 drawings a second shown at 24; each man's drawings reused while only the sway turns
+- 342: `unison` 
+- 347: `joins` 
+- 352: `main` 
 
 ## patriots5-people.txt (3 people; a note on a person changes their lines)
 - 3: tommo (Danny Tommo): head: house tommo, hair swept, look detail; house: hair_c , iris_c , iris_r , pupil_r , grey , cap_foot , top_nape , quiff , fade , cap_in , flecks ; beard: boxed ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: tracksuit; body: , man, hem
@@ -601,4 +613,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 495: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (the lamp lit)
 - 496: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (its light on the pavement)
 
-(The shared code this film uses, 144 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 362 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)

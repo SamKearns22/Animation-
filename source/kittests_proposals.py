@@ -432,9 +432,11 @@ def code_finder_replay():
 def finder_reaches_shared_nod():
     """R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the code finder searches the shared
     kit a film imports, not only the film's own files: chat 39's note 26, "It's not a nod, it's a head-bob", must show
-    views.py's nod drawing (Pitched / NOD_DEG) with its lines; other films' code stays out of the reach."""
+    views.py's nod drawing (Pitched / NOD_DEG) with its lines; other films' code stays out of the film's own reach (the
+    part a round of notes ranks first). R16 (Sam, 29 Nov): the whole project is searched too, after that reach."""
     import page
-    reach = {os.path.basename(f) for f in page.files('brexit-is-done')}
+    page.files('brexit-is-done')
+    reach = set(page.files.reach)
     out = page.show('brexit-is-done', "It's not a nod, it's a head-bob.", 40)
     nod = [h for h, rows in out if rows and re.match(r'views(_[a-z])?\.py', h) and re.search(r'Pitched|Rolled|NOD_', h + ' '.join(t for _, t in rows))]
     bad = (['views.py not in the reach'] if 'views.py' not in reach else []) + \

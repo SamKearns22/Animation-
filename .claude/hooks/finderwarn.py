@@ -24,6 +24,12 @@ SAY = ("FINDER: this is a hand search of {film}'s code and this chat has not use
        "look first with ONE step: python3 source/page.py {film} show \"the note's words\" --shot SHOT --at SECONDS "
        "--who WHO (about 40 lines, the functions it touches). Building something new may search on purpose; then "
        "carry on.")
+# R16 (Sam, 29 Nov: hand searching should no longer be necessary): the finder now reaches every file in source/, so a
+# hand search of the shared kit or checks gets its own one line too (once a chat), pointing at the same one step
+SAY_KIT = ("FINDER: this is a hand search of the shared code and this chat has not used the code finder yet. It reaches "
+           "every file in source/ (kit, checks, other films, tests): python3 source/page.py FILM find \"what you "
+           "need, in plain words\" (FILM: the film you work on, or any new name before a film has code) gives FILE:LINE "
+           "best first; `show` instead of `find` prints the code itself. Then open only those lines.")
 
 
 def film_re():
@@ -47,7 +53,7 @@ def decide(inp, state_dir=STATE):
         st.update(json.load(open(sp)))
     except (OSError, ValueError):
         pass
-    if st['warned']:
+    if st['warned'] and st.get('warned_kit'):
         return None
     try:
         with open(path, 'rb') as f:
@@ -72,7 +78,13 @@ def decide(inp, state_dir=STATE):
         st['shown'] = True
     out = None
     fr = film_re()
-    if not st['shown'] and stepcost.kind_of(name, tin, fr) == 'film-file search':
+    kind = stepcost.kind_of(name, tin, fr)
+    where = ' '.join(str(tin.get(k, '')) for k in ('command', 'path', 'glob', 'pattern', 'file_path'))
+    if not st['shown'] and not st.get('warned_kit') and kind == 'tool search' and (
+            re.search(r'source/\w*', where) or str(tin.get('path', '')).rstrip('/').endswith('source')):
+        st['warned_kit'] = True
+        out = {'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': SAY_KIT}}
+    elif not st['shown'] and not st['warned'] and kind == 'film-file search':
         where = ' '.join(str(tin.get(k, '')) for k in ('command', 'path', 'glob', 'pattern', 'file_path'))
         film = fr.search(where).group(1).replace('_', '-')
         st['warned'] = True
@@ -113,11 +125,19 @@ def test():
                 for n, i in calls]
     grep = ('Bash', {'command': 'grep -n "def flag" source/protest_tiers.py'})
     shared = ('Bash', {'command': 'grep -n "def arm" source/moves.py'})
-    r = run('a', [shared, grep, grep])
-    if r[0] or not r[1] or r[2]:
-        bad.append(f'no show: want quiet on a shared tool, one line at the first film search, then quiet; got {r}')
-    if any(run('b', [grep, grep], has_show=True)):
+    guide = ('Bash', {'command': 'grep -n "Plan" guides/job-packs.md'})
+    r = run('a', [guide, shared, shared, grep, grep])
+    kit = lambda x: bool(x) and 'shared code' in x['hookSpecificOutput']['additionalContext']
+    if r[0] or not kit(r[1]) or r[2] or not r[3] or kit(r[3]) or r[4]:
+        bad.append(f'no show: want quiet on a guide, one kit line at the first shared-code search, one film line at the '
+                   f'first film search, then quiet; got {r}')
+    if any(run('b', [grep, shared, grep], has_show=True)):
         bad.append('warned after a show call')
+    p = os.path.join(d, 'c.jsonl')
+    open(p, 'w').write(json.dumps({'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Bash',
+                       'input': {'command': 'python3 source/page.py newfilm find "a tower of men"'}}]}}) + '\n')
+    if decide({'tool_name': shared[0], 'tool_input': shared[1], 'transcript_path': p}, os.path.join(d, 'st')):
+        bad.append('warned after a find call (find counts as using the finder)')
     print('finderwarn test: ' + ('OK' if not bad else 'FAILED: ' + '; '.join(bad)))
     return 1 if bad else 0
 

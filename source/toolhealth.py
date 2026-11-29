@@ -346,10 +346,15 @@ def finder_reach(R):
         have = set(fs)
         for f in sorted((R.closures.get(film) if 'closures' in R.__dict__ else closure(film)) - have - tools):
             gaps.append(f'{f} (the {film} drawing code uses it)')
+        # R16 (Sam, 29 Nov: "I was assured the code lookup could now reach 100% of the project"): the yardstick was
+        # only the files a film already loads, so it said 'ok' with 214 of 362 files out of reach (checks run from
+        # outside, kit not yet used, a new film's whole kit). Now every file in source/ is the yardstick.
+        allf = R.all_files if 'all_files' in R.__dict__ else {os.path.basename(x) for x in glob.glob(os.path.join(HERE, '*.py'))}
+        for f in sorted(allf - have):
+            gaps.append(f'{f} (in the project; {film}\'s lookup cannot see it)')
     if gaps:
         return 'partly', f'it does not search {gaps[0]}' + (f' and {len(gaps) - 1} more' if len(gaps) > 1 else '')
-    return 'ok', ('it searches every file the films load, by import or by name ('
-                  + ', '.join(f'{k}: {len(v)} files' for k, v in R.page_files.items()) + ')')
+    return 'ok', ('it searches every file in the project (' + ', '.join(f'{k}: {len(v)} files' for k, v in R.page_files.items()) + ')')
 
 
 def _edits_by_session(R):
@@ -376,7 +381,10 @@ def finder_use(R, show_fn=None):
     edits, tools, cases = _edits_by_session(R), _tools(), []
     for sid, calls in R.shows.items():
         for t, film, pts, note in calls:
-            ed = {f for te, f in edits.get(sid, []) if te[:19] >= t[:19] and f not in tools}
+            # R16 (29 Nov): a kit test or still.py is never the drawing fix (the finder's own trial runs edited only
+            # those, and 9 of 12 'notes' were such trials); with them out, only real fixes are replayed
+            ed = {f for te, f in edits.get(sid, []) if te[:19] >= t[:19] and f not in tools
+                  and not f.startswith('kittests') and f != 'still.py'}
             if ed and note and film in R.page_files:
                 cases.append((t, film, note, ed))
     cases = sorted(cases)[-REPLAY_MAX:]
@@ -396,6 +404,8 @@ def finderwarn_reach(R):
     import finderwarn
     pat = finderwarn.film_re()
     shared = sorted({f for fs in R.page_files.values() for f in fs if not pat.search('source/' + f)})
+    if shared and getattr(finderwarn, 'SAY_KIT', None):    # R16: a hand search of shared code gets its own line
+        return 'ok', f'it watches the film\'s code and the shared code ({_plural(len(shared), "shared file")}) the finder covers'
     if shared:
         return 'partly', (f'it reminds a chat only when it hand-searches a film\'s own code, not the shared drawing '
                           f'code the finder now covers ({_plural(len(shared), "file")}, e.g. {shared[0]})')
