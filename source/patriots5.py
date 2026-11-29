@@ -490,6 +490,8 @@ def shot4(t):
     import patriots5_tower as PT
     img, tw = PT.frame(t - T0['4'], _TW.get('tw'))
     _TW['tw'] = tw
+    for c in tw.clips:         # note 40 (Sam: "find out why the clipping tools aren't picking up on it"): the tower's
+        print(f'tower check FAULT: {c}', file=sys.stderr)   # own checks ran on every drawing but nothing printed them
     return img
 
 

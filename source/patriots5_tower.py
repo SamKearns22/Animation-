@@ -41,8 +41,9 @@ SECS = 6.0
 FPS = 12
 BEATS = dict(start=0.3, arse=1.45, horrible=2.3, anyway=3.6, out=5.3)   # until Sam's recording sets them
 TOP_LEAN = 38.0        # the Patriot leans in to the window (his face past the bowed heads below: they stay off the wall)
-NEAR_DROP = 70.0       # note 29: his near (right) hand grips the sill's front edge this far (his units) below the far one, so the arm passes under his chin, never across his face
+NEAR_DROP = 70.0       # note 29: his near hand (the rig's left, NEAR_SIDE) grips the sill's front edge this far (his units) below the far one, so the arm passes under his chin, never across his face
 NICK_TIP = -25.0       # note 30 (Sam, 29 Nov: "Put Nick's head right up against P's butt"): his head upright, pressed up into the seat (was 20: bowed forward, out from under it)
+FAR_DROP = 30.0        # note 40: the far hand this much lower on the sill's edge, so it shows past his cheek, not at his eye
 NEAR_SIDE = 'L'        # note 40 (Sam, 29 Nov, the third arm note): from this side the rig sees his LEFT arm as the near
 #                        one (views_d's shoulder depths); chat 23 took the right as near, so the far arm was forced over
 #                        his face in every frame and the near one, never lowered, swung across it twice in the sway
@@ -172,7 +173,7 @@ def tower(s, ground, wall_x=None, sill_y=None):
             if wall_x is None:
                 V.arm_to(j, sd, (sg * 60.0, 300.0, 120.0), 'out', 'fist')
             else:
-                lip = fr.L((wall_x - 10.0 * s * 3, sill_y - 4.0 + (NEAR_DROP * s if sd == NEAR_SIDE else 0.0)))
+                lip = fr.L((wall_x - 10.0 * s * 3, sill_y - 4.0 + (NEAR_DROP * s if sd == NEAR_SIDE else FAR_DROP * s)))
                 V.arm_to(j, sd, ST.unlean((sg * 70.0, lip[1], lip[0]), TOP_LEAN), 'out', 'palm')
         if wall_x is not None:      # note 29 (Sam, 29 Nov: "Fix P arm clipping"): his near arm reaches past
             j['arm_front'] = (NEAR_SIDE,)   # his chin to the sill: drawn over the head in every frame, a pale edge on it
