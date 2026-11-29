@@ -34,8 +34,14 @@ import facehouse as F                         # noqa: E402
 import patriots3_cast as P3                   # noqa: E402  (his clothes; it also hangs the badges and cargo pockets)
 import people_parts as PP                     # noqa: E402
 
+# Note 46 (Sam, 29 Nov): "the eyes of P and some of the other members of his crew are too big ... doll-like, a bit
+# chibi. Doesn't match DT or the guards." Side by side at one size (heads drawn at 1.6), his eyes were 1.6x Danny's
+# width (eye_scale 1.2 on the house head; Danny's measured head draws smaller eyes at the same 1.2) and the crew's up
+# to 2x (1.2 x each man's own 0.95-1.3). Now Danny's width; the earlier Patriot films' dark pupils (patriots4_cast
+# patriot_eyes: white almond, small black pupil), not pale blue irises. Checked by kittest crew_eyes_match_danny.
+EYE = 0.75
 LINES = dict(hair='bald', outfit=('jumper', P3.JACKET), height=1.78, dome=-0.33, dome_wide=0.42, head=False,
-             balaclava=True, eye_scale=1.2, liner=3.0)
+             balaclava=True, eye_scale=EYE, liner=3.0, iris_c=(52, 40, 34))
 BODY = dict(sleeve=P3.SLEEVE, trousers=P3.COMBAT, shoe=(22, 20, 22), shoulders=168, bottom=500, patches=True,
             belly=True, cargo=True, neck_c=F.BALA, neck_w=1.2, figure='stout', name='Patriot',
             collar='band')   # the stand collar a band in the jacket's black, every view (note 4)
@@ -94,7 +100,7 @@ FACES = {
                                      age=dict(depth={}, strength=dict(crows_feet=0.9, eye_bags=0.9))),
                    meas=dict(brow_slope=-11.0, eye_open=0.27)),                    # heavy, bushy, sloping; lined
     'Kev':    dict(trait='over-eager, the keen kid', age=19, face=dict(brow_thick=0.03, brow_arch=0.04, brow_taper=0.5, age_boost=0.0),
-                   meas=dict(eye_open=0.42, eye_size=0.2)),                        # thin arched brows, wide young eyes
+                   meas=dict(eye_open=0.34)),                                      # thin arched brows, wide young eyes (note 46: not saucers)
     'Wayne':  dict(trait='sneering and mean', age=44, face=dict(brow_thick=0.07, age_boost=1.0, brow_up=-0.012,
                                      age=dict(depth={}, strength=dict(eye_bags=0.8, crows_feet=0.6))),
                    meas=dict(brow_slope=8.0, eye_size=0.165, eye_open=0.27)),      # low straight scowl, small eyes
@@ -104,7 +110,7 @@ FACES = {
     'Lee':    dict(trait='jumpy, always checking for officers', age=31, face=dict(brow_thick=0.05, brow_arch=0.035, brow_taper=0.75, age_boost=0.4),
                    meas=dict(eye_tilt=7.0, brow_slope=-2.0)),                      # sharp peaked brows, almond eyes
     'Darren': dict(trait='dim, a beat behind everyone', age=26, face=dict(brow_thick=0.026, brow_taper=0.5, age_boost=0.0),
-                   meas=dict(eye_open=0.38, eyes_apart=1.4)),                      # sparse ginger brows, round eyes
+                   meas=dict(eye_open=0.33, eyes_apart=1.4)),                      # sparse ginger brows, round eyes
 }
 HOOD = (34, 34, 38)          # their hoods black too (the protest photos: black hoods up over the face coverings)
 # Brief row 17 (Sam's words, the news photos): the disguise each wears in shot 8. At least two in niqabs; white caps
@@ -137,7 +143,7 @@ def crew(i, disguised=False, kit=None):
     import views as V
     c = CREW[i]
     fc = FACES.get(c['name'], {})
-    sp = F.person('patriot', 'detail', **dict(dict(LINES, height=c['height'], eye_scale=1.2 * c['eye'],
+    sp = F.person('patriot', 'detail', **dict(dict(LINES, height=c['height'], eye_scale=EYE * (1 + 0.4 * (c['eye'] - 1)),
                                                       iris_c=c['iris'], brow_c=c['brow']), **fc.get('face', {})))
     sp['kit_house']['meas'] = dict(sp['kit_house']['meas'], **fc.get('meas', {}))   # his own eye and brow shape
     sp.update(BODY)
