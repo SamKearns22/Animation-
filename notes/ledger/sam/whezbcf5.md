@@ -9,3 +9,6 @@ I don't think I can afford to build these films on Opus High anymore. It's just 
 3. Are you sure that is more economical than the cost-watch and handover scheme you designed.
 4. We honestly have so many tests now that I can't fathom the consequences of doing that.
 
+### 2026-11-29T18:07:48
+.How would you fix the instructions? That is obviously an insane load to carry.
+
