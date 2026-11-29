@@ -36,3 +36,6 @@ Please tell the Opus chat that you opened to tackle the rest of the text, as it 
 ### 2026-11-29T08:58:09
 Also asked the Opus chat to analyze the ideas I've just passed to you for effectiveness. The cost chats that you are checking in on and have analyzed today promised roughly a third saving on every film from its work, and you've told me it hasn't delivered that. So I really need to understand why this just isn't happening, and if it's impossible, you need to tell me that.
 
+### 2026-11-29T09:01:37
+Saving cost isn't about just cutting, it's also about doing what we already do in more efficient and intelligent ways with better tools, processes, and learnings. So please send that over to the Opus chat and come up with a functioning, thorough plan on how to reach 15% whilst maintaining quality. And please do not tell me anything that you aren't sure is going to work. We've done this so many times now, and I need solutions, actual solutions.
+
