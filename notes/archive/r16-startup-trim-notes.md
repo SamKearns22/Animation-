@@ -1,0 +1,126 @@
+# R16 start-up trim: finished notes (moved from notes/r16-startup-trim.md)
+
+
+## 1. What a chat reads before its first step (this chat, 29 Nov: 98,070 tokens, exact, from its own record)
+Sizes from the chat record in characters; tokens at about 3.7 characters a token for prose and 2.5 for tool names
+(checked against this chat's own steps). Tool descriptions are not in the record: they are the remainder.
+
+| Item | Chars | ~Tokens | Who controls it |
+|---|---|---|---|
+| The app's own tool descriptions (chats, artifacts, shell, files, ~70 tools) | not recorded | ~68,000 | the app (Anthropic) |
+| The app's own instructions (system prompt) | 17,259 | ~4,700 | the app |
+| Firecrawl web connector (4 loaded tools, notes, 30 names) | ~20,000 | ~6,400 | Sam (connector) |
+| Skill list: built-in skills | 7,400 | ~2,000 | the app |
+| Skill list: "anthropic-skills" pack (pdf, docx, pptx, browsers ...) | 9,502 | ~2,500 | Sam's account |
+| TinyFish web connector (notes + 45 names) | 5,852 | ~1,900 | Sam (connector) |
+| Claude Docs connector (notes + 3 tools) | ~4,200 | ~1,300 | Sam (connector) |
+| Helper list (agents; ours are critic and namer, ~600 chars) | 5,513 | ~1,500 | the app (+ ours) |
+| **CLAUDE.md** | 18,871 | **~5,100** | **us** |
+| Start-up hook (branch list) | 1,081 | ~300 | us |
+| The handover message that opened the chat | 1,756 | ~500 | us |
+| Date, model, environment notes | ~2,000 | ~600 | the app |
+
+**Ours is about 6,000 of 98,000 (6%).** The jump from 83-85k (before 28 Nov, every chat in the 01J1JB7 family) to
+93-98k (from 28 Nov, the 01Gzna family; Sonnet 83k -> 93k) is about 12,000 tokens, which matches the three web
+connectors plus the anthropic-skills pack arriving: they are the only new items in the list.
+
+Then the start ritual each chat runs (measured): `handover.py start` prints 7,951 chars (~2,200 tokens); the job-pack
+section 800-4,500 chars (~200-1,200); the film's Where things stand ~2,900 chars (~800); status 222 chars. ~4,000 tokens.
+
+## 2. What the start-up costs, in the ledgers (8 chats, four stages)
+| Chat | Stage, model | Steps | % of week | Floor k | Floor share of chat | Steps to first work | % of week before work | Read before work (k) |
+|---|---|---|---|---|---|---|---|---|
+| P5 plan | plan, Opus | 204 | 3.84 | 83 | 21.8% | 5 | 0.10 | 2 |
+| P5 notes | notes, Opus | 88 | 1.90 | 83 | 25.8% | 40 | 0.62 | 33 (old film code, pictures) |
+| P5 sets | sets, Opus | 124 | 2.30 | 97 | 25.7% | 26 | 0.60 | 11 |
+| P5 chat 14 | build, Opus | 114 | 2.48 | 97 | 21.9% | 18 | 0.29 | 8 |
+| P5 fix | fix, Opus | 60 | 0.86 | 97 | 36.7% | 26 | 0.38 | 6 |
+| P5 places | build, Opus | 42 | 0.68 | 98 | 29.2% | 17 | 0.32 | 12 |
+| cost-spike tool | tool, Opus | 121 | 2.29 | 85 | 22.5% | 28 | 0.44 | 25 (face code) |
+| P5 animatic | routine, Sonnet | 4 | 0.05 | 93 | 14.5% | - | - | 2 |
+
+Patriot 5, all 20 recorded chats, share of cost: start-up reading 22.6%; thinking 17.6%; writing code 11.3%; messages
+and reminders 11.0% (37.5% in chat 14, 23.6% in the plan chat: not yet explained); reading kit code 7.6%; commands
+5.8%; reading notes 4.5%; pictures 4.4%; writing notes 3.3%; messages to Sam 1.7%.
+
+Findings, ranked by what they cost a chat:
+1. **Claude's own words, 35-40%** (thinking, code, commands, notes). The biggest share we control.
+2. **Getting going: 17-40 steps and 0.3-0.6% of a week per Opus chat (15-30% of it) before the first real change.**
+   The rules read in that time are small (~4k); the rest is hunting in kit code and pictures the handover could name.
+3. **The start-up floor, ~22% of a chat**, but 94% of it is the app's and the account's, not ours. The 28 Nov
+   connectors add ~12k tokens to every step of every chat: ~2.5-3% of each chat (~0.05% of a week; ~1% a film).
+4. **Messages and reminders, 11% (up to 37%)**: unexplained; measure before cutting anything.
+5. CLAUDE.md, 5k tokens: halving it saves ~0.5% of a chat. Smallest lever, highest risk (rules fall out of view).
+
+## 3. Proposed cuts (for Sam's Y; nothing built)
+- C1. Turn off the unused web connectors (Sam, in claude.ai settings, Connectors): TinyFish and Claude Docs (no film
+  uses them; ~3,200 tokens a step); Firecrawl too only if he agrees reference photos can come through the built-in web
+  search (~6,400 more). Lost: those tools in every chat (Firecrawl is used for reference photos at planning).
+  Added: ~3-9k fewer tokens on every step. Test: kit test `startup_floor` reads each chat's floor from the ledger and
+  flags a chat over 90k (catches a connector coming back) and a planning chat that needed photos and had no web tool.
+- C2. A start card: `handover.py start` prints, in one step, the pack section, the handover and the exact functions
+  and lines the next step touches (from touch.py's index, named on the "For Claude" line). Lost: nothing; the chat
+  still opens files the card does not name. Added: aim 17-40 -> under 10 steps before first work (~0.2% of a week a
+  chat). Test: kit test `start_card_steps` replays saved starts (P5 notes, cost-spike tool) and fails if the card
+  misses a file that chat went on to edit; the ledger's work_step is compared over the next film.
+- C3. Shorter routine writing: on Sonnet routine stages one command per step (pre-flight + render + finish chained),
+  no thinking written out for routine steps, notes lines in the handover's own words (no restating). Lost: some
+  visible working on routine steps. Added: aim a fifth less of Claude's words there. Test: kit test
+  `routine_words` flags a routine chat whose words share is over its film's median; plain-words check unchanged.
+- C4. Measure the reminders first: split "messages and reminders" by source (Sam, the app's notices, our hooks,
+  background-job notices) in stepcost.py. Lost: nothing. Added: knowing what the 11-37% is before cutting.
+  Test: kit test on a made-up chat with one of each kind.
+- C5 (not recommended now). Move the handover and file-size detail out of CLAUDE.md into the job packs (~1.5k tokens).
+  Lost: those rules seen at every step. Added: ~0.3% of a chat. Test: kit test `rule_anchor` checks each rule's key
+  phrase is still in CLAUDE.md or in the pack the handover names.
+
+## 5. Chat 3 results (29 Nov, Sonnet)
+- **Start-up size: 95k tokens (FLOOR line), still over 90k** (chat 2: 97k; the block took only 2-3k off).
+- **mcp__ names loaded in this chat's own tool list (always loaded, schemas in the start-up):**
+  - Firecrawl (server c48b1438...): mcp__c48b1438-a19b-4a97-9789-1cac9ceabdff__firecrawl_scrape, __firecrawl_search,
+    __alexandria_library_read, __alexandria_library_search. Named-only (deferred, name list only): firecrawl_agent,
+    _agent_status, _check_crawl_status, _crawl, _credit_usage, _developer_search, _feedback, _gov_search, _interact,
+    _interact_stop, _map, _monitor_* (9), _parse, _research_* (5), _save_skill, _search_feedback, _usage_dashboard,
+    jobs_search, people_company_enrich, people_company_search.
+  - Claude Code Remote (server claude-code-remote), all always loaded, the biggest left: mcp__claude-code-remote__add_repo,
+    archive_session, confirm_repository_trust, create_environment, create_session, create_trigger, delete_trigger,
+    fire_trigger, get_environment, get_event, get_session, get_trigger, interrupt_session, list_computer_folders,
+    list_environments, list_events, list_repos, list_sessions, list_triggers, read_documentation, register_repo_root,
+    request_computer_folder, request_credential, send_later, send_message, set_session_tags, set_session_title,
+    subscribe_pr_activity, switch_environment, unarchive_session, unsubscribe_pr_activity, unwatch_url,
+    update_environment, update_trigger, watch_url (35).
+  - **Still loaded: Firecrawl and Claude Code Remote.** TinyFish (server 193aa71a...) and Claude Docs (1a59c906...)
+    tools are gone, but their long "MCP Server Instructions" text is still in the opening message: the deny list removes
+    tools, not the instruction text. Sam kept Firecrawl on. Claude Code Remote is needed (chats open the next chat with it).
+  - Settings not changed (as told). Not added to the deny list: Remote is how chats chain; Firecrawl is Sam's.
+- **Next film comparison: not possible yet.** No chat in notes/ledger is dated after 29 Nov (newest rows 29 Nov:
+  patriots5, proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps
+  before first work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
+- **Handover check, settled:** FLOOR 95k = the above (the check asks to deny "an add-on back"; none came back, the two
+  blocked stay blocked, the rest are the two kept on purpose; the check's wording fits only a returned add-on, so this
+  FLOOR line stays until Sam decides on Remote/Firecrawl). COST: get_session shows only context_usage, no cost_usd, so
+  no appcost line can be written (same as chat 2).
+- **Branches named (not merged; logs and old work, none for R16):** trusting-babbage-a1n892 (plain-words example +
+  log), festive-archimedes-c2uemp (chainguard/plainwords logs), lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o,
+  upbeat-dirac-w16tn9 (logs, a settled waiting list), gta-v5-sound-draft (unrouted proposals), gta-chat46-build and
+  gta-chat31 (GTA logs, leanout.py), dreamy-fermi-vkhutz (gta_story_post.py).
+
+- **Added on resume (29 Nov, same chat):** the add-ons came back under new names in this chat's start-up: Firecrawl as
+  mcp__Firecrawl__* (4 always loaded, 31 by name), and the instruction text of "Finish" (TinyFish) and "Claude_Docs"
+  is in the start-up again. So the block may not hold for the new names (the FLOOR line's "may have a new name").
+  Not changed (told not to). For Sam to decide: add Finish and Claude_Docs by their new names to the project block.
+- Branch also named: admiring-galileo-3oorwx (source/handcheck.py, kittests_late_nov.py; not R16's, left for its own job).
+
+- **C1b built (Sam, 29 Nov, "drastically cut the areas that cost most"):** the project block list in .claude/settings.json
+  now also removes the app tools no film or chat-chain step uses: Artifact (3), plugin/skill suggesters, ScheduleWakeup,
+  connector/registry search, DesignSync, and 24 Claude Code Remote tools (triggers, environments, computer folders,
+  credentials, PR watching, tags, titles, interrupt, unarchive, send_later). Kept: SendUserFile (clips), create_session,
+  get_session, list_events, list_sessions, send_message, add_repo, register_repo_root, archive_session, read_documentation,
+  Firecrawl (Sam's picture search). Expected saving: the tool descriptions are the biggest block (~68k, app's); Artifact
+  and these ~24 are roughly 12-18k of it (estimate, not measured). Proof so far: the tools left this chat's list the
+  moment it was saved. Unproven: the next fresh chat's FLOOR line. Test: kittest startup_floor extended (green).
+  If a chat needs one back: remove its name from the list for that chat only.
+
+- Branch claude/admiring-galileo-3oorwx (Patriot 5's animatic chat, running now): named, not merged; not R16 work. App cost again none from get_session.
+- Test chats session_01GznaATUV3YzsRd62wEVpy5, session_01GznaAVJfFbot3yq8NJ4Hph, session_01GznaARczTmQ5Je67wVbmJB: done (each replied OK); archive when Sam allows.
+
