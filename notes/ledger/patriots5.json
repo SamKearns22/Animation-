@@ -15803,75 +15803,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.8,
+   "cost": 1.08,
    "src": "estimate",
    "sid": "session_01GznaARATXBtNFEo9kU5kgU",
-   "steps": 53,
-   "hist_k": 138,
+   "steps": 73,
+   "hist_k": 160,
    "kinds": {
-    "film-file search": 14.1,
-    "tool search": 12.6,
-    "whole-file .py read": 1.9,
-    "page.py": 1.1,
-    "pictures": 1.6,
-    "reading chat records": 0.4,
-    "small shell commands (listing, moving, copying)": 0.8,
-    "reading notes": 0.4,
-    "running checks and tools": 7.7,
-    "reading film code": 0.3,
-    "Claude's words (thinking and writing)": 31.7,
-    "start-up reading": 26.6,
-    "messages and reminders": 0.8
+    "film-file search": 13.9,
+    "tool search": 11.0,
+    "whole-file .py read": 2.1,
+    "page.py": 0.8,
+    "pictures": 2.8,
+    "reading chat records": 0.3,
+    "small shell commands (listing, moving, copying)": 1.5,
+    "reading notes": 0.3,
+    "running checks and tools": 8.8,
+    "reading film code": 0.2,
+    "reading kit code": 0.1,
+    "Claude's words (thinking and writing)": 33.6,
+    "start-up reading": 23.5,
+    "messages and reminders": 1.0
    },
    "calls": {
-    "film-file search": 17,
-    "tool search": 19,
-    "whole-file .py read": 1,
+    "film-file search": 20,
+    "tool search": 22,
+    "whole-file .py read": 2,
     "page.py": 1,
     "routine": 0,
     "renders": 0,
-    "pictures": 4,
-    "other": 11
+    "pictures": 9,
+    "other": 20
    },
    "split": {
-    "usd": 2.9159,
-    "total": 2.9159,
+    "usd": 3.9407,
+    "total": 3.9407,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 34.8,
-     "Claude's words": 27.8,
-     "new writes": 21.9,
-     "carried history": 15.5
+     "start-up floor": 31.1,
+     "Claude's words": 28.5,
+     "new writes": 20.8,
+     "carried history": 19.7
     },
     "origins": {
-     "Claude's words": 41.4,
-     "start-up floor": 34.8,
-     "result: film-file search": 13.8,
-     "result: tool search": 6.5,
-     "result: pictures": 1.2,
-     "messages and reminders": 1.0,
-     "result: other": 0.9,
-     "result: whole-file .py read": 0.2,
+     "Claude's words": 44.5,
+     "start-up floor": 31.1,
+     "result: film-file search": 13.1,
+     "result: tool search": 6.1,
+     "result: pictures": 2.2,
+     "result: other": 1.3,
+     "messages and reminders": 1.3,
+     "result: whole-file .py read": 0.1,
      "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 34.8,
-     "thinking": 20.7,
-     "writing code": 14.1,
-     "reading film code": 13.0,
-     "commands": 5.3,
-     "start-up and handover tools": 2.9,
+     "start-up reading (rules, tools, first files)": 31.1,
+     "thinking": 21.9,
+     "writing code": 14.7,
+     "reading film code": 12.3,
+     "commands": 6.4,
      "reading kit code": 2.9,
-     "reading notes": 1.3,
-     "looking at pictures": 1.2,
-     "messages to Sam": 1.0,
+     "start-up and handover tools": 2.6,
+     "looking at pictures": 2.2,
+     "reading notes": 1.2,
+     "messages to Sam": 1.2,
      "our hooks (start-up, checks after each step)": 0.7,
-     "running checks and tools": 0.6,
-     "reading chat records": 0.6,
-     "writing notes": 0.5,
-     "the app's notices and reminders": 0.2,
-     "background-job notices": 0.1,
-     "small shell commands (listing, moving, copying)": 0.1
+     "running checks and tools": 0.7,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "reading chat records": 0.5,
+     "background-job notices": 0.4,
+     "writing notes": 0.4,
+     "the app's notices and reminders": 0.1
     },
     "leftover": 0.0
    },
@@ -15883,65 +15884,65 @@
      [
       "source/patriots5.py",
       10.2,
-      0.1575
+      0.1944
      ],
      [
       "source/actcheck.py",
       2.7,
-      0.0431
+      0.0528
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/face3.png",
       1.6,
-      0.0243
+      0.0301
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/sheet3.jpg",
       1.6,
-      0.0235
+      0.0292
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/goodfaces.png",
       1.6,
-      0.0223
+      0.0281
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/sheet6.jpg",
       1.6,
-      0.0214
+      0.0272
      ],
      [
       "source/patriots5_cast.py",
       1.2,
-      0.0153
+      0.0198
      ],
      [
       "notes/learn/acting-weak/README.md",
       0.4,
-      0.0057
+      0.0071
      ],
      [
       "source/moves.py",
       0.2,
-      0.0029
+      0.0038
      ],
      [
       "notes/learn/acting-weak/numbers.md",
       0.0,
-      0.0007
+      0.0009
      ]
     ],
-    "base_pct": 18.8
+    "base_pct": 19.2
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 8,
      "miss": 4,
-     "after show": 5
+     "after show": 8
     },
     "other": {
-     "other": 6,
+     "other": 9,
      "shared:handover.py": 1,
      "shared:actcheck.py": 3,
      "film notes": 3,
@@ -16275,6 +16276,60 @@
       "python3 -c \" import sys;sys.path.insert(0,'source');import patriots5 as P for t ",
       "",
       2
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "git add -A source/ && git commit -qm \"Patriots 5 chat 25: stronger acting in sho",
+      "",
+      56
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "source/patriots5.py source/faces*.py source/views.py",
+      "lopsided=0.6 \\* searching",
+      "",
+      530
+     ],
+     [
+      63,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "searching, open, not cross",
+      "",
+      1240
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scrat",
+      "",
+      874
+     ],
+     [
+      70,
+      "film",
+      "after show",
+      "source/patriots5.py source/patriots5_cast.py source/actcheck.py",
+      "NARROW6\\|PUMP10_UP = \\|BEAT5 = \\|beat = {'R'",
+      "",
+      645
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "patriots5.py stills",
+      "",
+      31
      ]
     ]
    },
