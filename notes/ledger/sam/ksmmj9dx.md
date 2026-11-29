@@ -9,3 +9,6 @@ Reserve job, make it number 1
 ### 2026-11-29T07:32:10
 Explain how you would fix what it is.
 
+### 2026-11-29T07:33:00
+What model would produce best results
+
