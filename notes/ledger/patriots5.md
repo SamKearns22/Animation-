@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 15.4% of a week; spent 57.71% (+42.31); 33 chats, 0 rounds, 44 notes, 4 repeated.**
+**Estimate 15.4% of a week; spent 58.01% (+42.61); 33 chats, 0 rounds, 44 notes, 4 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -50,7 +50,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-11-29 | 946d8179 | est | opus | notes |  | 2.32 |  | 13 | 2 |
 | 2026-11-29 | b6b52669 | est | sonnet | auto |  | 0.08 |  | 0 | 0 |
 | 2026-11-29 | 9c00928c | est | opus | acting check fixes |  | 1.29 |  | 0 | 0 |
-| 2026-11-29 | e65a0dbf | est | opus | auto |  | 4.06 |  | 0 | 0 |
+| 2026-11-29 | e65a0dbf | est | opus | auto |  | 4.36 |  | 0 | 0 |
 | 2026-11-29 | 4e7b2c25 | est | sonnet | auto |  | 0.38 |  | 0 | 0 |
 | 2026-11-29 | a8e3001d | est | opus | notes |  | 1.88 |  | 0 | 0 |
 
@@ -80,7 +80,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-11-29 49e915d3 (notes): 38 steps, history 117k at the end; start-up reading 33.2%, Claude's words (thinking and writing) 27.9%, tool search 19.9%, edit results 5.2%, renders 4.7%, film-file search 3.7%, pictures 2.3%, reading kit code 1%, messages and reminders 0.8%, reading chat records 0.7%, page.py 0.6%
 - 2026-11-29 946d8179 (notes): 162 steps, history 258k at the end; Claude's words (thinking and writing) 35.7%, start-up reading 18.5%, film-file search 13.2%, tool search 12.1%, pictures 7.4%, renders 3.6%, messages and reminders 3.5%, page.py 1.7%, small shell commands (listing, moving, copying) 1.3%, reading notes 1.1%, running checks and tools 1%, app tools (chats, files sent) 0.8%, reading files outside the project (scratch, logs) 0.1%
 - 2026-11-29 b6b52669 (auto): 5 steps, history 63k at the end; start-up reading 88.5%, tool search 6.3%, Claude's words (thinking and writing) 3.6%, app tools (chats, files sent) 0.9%, messages and reminders 0.7%
-- 2026-11-29 e65a0dbf (auto): 212 steps, history 329k at the end; Claude's words (thinking and writing) 35.4%, tool search 19.8%, start-up reading 13.6%, memory lapses (re-paying for the whole chat after a gap) 10%, pictures 7.1%, messages and reminders 5.4%, film-file search 3.3%, app tools (chats, files sent) 1.3%, small shell commands (listing, moving, copying) 1.1%, reading kit code 1%, renders 0.7%, page.py 0.6%, running checks and tools 0.2%, whole-file .py read 0.1%, routine 0.1%, tool lookups 0.1%, reading chat records 0.1%, reading notes 0.1%
+- 2026-11-29 e65a0dbf (auto): 229 steps, history 339k at the end; Claude's words (thinking and writing) 35.4%, tool search 19.2%, start-up reading 13.6%, memory lapses (re-paying for the whole chat after a gap) 9.4%, pictures 7%, messages and reminders 6.8%, film-file search 3.2%, app tools (chats, files sent) 1.4%, small shell commands (listing, moving, copying) 1%, reading kit code 0.9%, renders 0.7%, page.py 0.6%, routine 0.2%, running checks and tools 0.2%, whole-file .py read 0.1%, tool lookups 0.1%, reading chat records 0.1%, reading notes 0.1%
 - 2026-11-29 4e7b2c25 (auto): 61 steps, history 125k at the end; start-up reading 34.7%, Claude's words (thinking and writing) 26.4%, tool search 12.1%, messages and reminders 9.6%, film-file search 6.1%, page.py 2.9%, pictures 2.7%, renders 2.3%, app tools (chats, files sent) 1.4%, routine 1%, small shell commands (listing, moving, copying) 0.8%
 - 2026-11-29 a8e3001d (notes): 96 steps, history 224k at the end; Claude's words (thinking and writing) 35.7%, tool search 20.1%, start-up reading 15.3%, film-file search 10.6%, pictures 6.4%, reading chat records 4.4%, running checks and tools 1.7%, page.py 1.4%, renders 1.3%, messages and reminders 1.1%, reading kit code 0.7%, whole-file .py read 0.6%, small shell commands (listing, moving, copying) 0.6%, reading notes 0.2%, app tools (chats, files sent) 0.2%
 
@@ -110,7 +110,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-11-29 49e915d3 (notes): start-up floor 40.3%, Claude's words 24.7%, new writes 23.6%, carried history 11.5%. Biggest origins: start-up floor 40.3%, Claude's words 33.8%, result: tool search 14.3%. Leftover 0%
 - 2026-11-29 946d8179 (notes): carried history 36%, Claude's words 22.9%, start-up floor 22.1%, new writes 18.9%. Biggest origins: Claude's words 42.7%, start-up floor 22.1%, result: film-file search 10%. Leftover 0%
 - 2026-11-29 b6b52669 (auto): start-up floor 89.1%, new writes 7.6%, Claude's words 2.9%, carried history 0.5%. Biggest origins: start-up floor 89.1%, result: tool search 5.8%, Claude's words 3.6%. Leftover 0%
-- 2026-11-29 e65a0dbf (auto): carried history 36.5%, new writes 26.5%, Claude's words 20.7%, start-up floor 16.3%. Biggest origins: Claude's words 42.3%, start-up floor 16.3%, cache re-write 11.9%. Leftover 0%
+- 2026-11-29 e65a0dbf (auto): carried history 39.1%, new writes 25.2%, Claude's words 20%, start-up floor 15.7%. Biggest origins: Claude's words 41.9%, start-up floor 16.1%, cache re-write 11.1%. Leftover 0%
 - 2026-11-29 4e7b2c25 (auto): start-up floor 41.7%, Claude's words 22.4%, new writes 19.1%, carried history 16.8%. Biggest origins: start-up floor 41.7%, Claude's words 31.7%, messages and reminders 11.5%. Leftover 0%
 - 2026-11-29 a8e3001d (notes): Claude's words 29.7%, carried history 26.9%, new writes 22.7%, start-up floor 20.7%. Biggest origins: Claude's words 48.3%, start-up floor 20.7%, result: tool search 10.7%. Leftover 0%
 
@@ -141,7 +141,7 @@ A new chat's start and re-learning cost 20% of the film (11.40% of a week over 2
 - 2026-11-29 49e915d3: step-1 context 56k; first real work at step 29 (0.46% of a week); read before it: guides/fix-pack.md 1.7k, /tmp/claude-0/-home-user-Animation-/49e915d3-a30e-5088-bce4-ba03962186cb/scratchpad/a6/sheet.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/49e915d3-a30e-5088-bce4-ba03962186cb/scratchpad/p3/p3sheet.jpg 1.6k, source/patriots5.py 1.4k, notes/patriots5.md 1.2k, source/cover.py 1.5k
 - 2026-11-29 946d8179: step-1 context 58k; first real work at step 11 (0.16% of a week); read before it: source/actcheck.py 3k, source/film_engine.py 1.4k, source/finish.py 1.2k, guides/fix-pack.md 0.8k, notes/learn/acting-weak/README.md 0.8k
 - 2026-11-29 b6b52669: step-1 context 57k; first real work at step None (None% of a week); read before it: 
-- 2026-11-29 e65a0dbf: step-1 context 58k; first real work at step 82 (1.15% of a week); read before it: /root/.cache/stills/patriots5-3.40.png 3.2k, /root/.cache/stills/patriots5-3.20.png 1.6k, source/page.py 1.7k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1.png 1.6k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1b.png 1.6k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1c.png 1.6k
+- 2026-11-29 e65a0dbf: step-1 context 58k; first real work at step 82 (1.15% of a week); read before it: /root/.cache/stills/patriots5-3.40.png 3.2k, source/page.py 1.7k, /root/.cache/stills/patriots5-3.20.png 1.6k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1.png 1.6k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1b.png 1.6k, /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1c.png 1.6k
 - 2026-11-29 4e7b2c25: step-1 context 58k; first real work at step 3 (0.08% of a week); read before it: 
 - 2026-11-29 a8e3001d: step-1 context 58k; first real work at step 32 (0.49% of a week); read before it: source/patriots5_tower.py 4.4k, /tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/c26/2026-11-29T190210.075910Z_e_use_int_mes_con0_con0.png 1.6k, /tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/c26/2026-11-29T185748.289272Z_e_use_int_mes_con0_con0.png 1.6k, /tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/before_small.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/a8e3001d-a958-5fb8-8d4f-5c75495d869f/scratchpad/s0.png 1.6k, source/shoulder_tower.py 1.4k
 
