@@ -87,3 +87,4 @@
 {"chat": "ea7cb424", "event": "let-through", "faults": [["word", "main line"], ["word", "hook"]], "reply": "Saved and pushed to the main line again, and nothing is left uncommitted.\n\nI'm still waiting on your photos of Huw Edwards, your voice recordings and the Hook Text.", "t": "2026-11-29 19:38"}
 {"chat": "ea7cb424", "event": "block", "faults": [["word", "main line"], ["word", "hook"]], "t": "2026-11-29 19:52"}
 {"chat": "ea7cb424", "event": "let-through", "faults": [["word", "hook"]], "reply": "- Saved to GitHub, in the one shared copy every later chat starts from.\n\nNext, still on Sonnet: I draw Hugh's head and the journalist's head, each on its own, once I have your voice recordings and the Hook Text (the line of text that opens the video, which you write).", "t": "2026-11-29 19:52"}
+{"chat": "ea7cb424", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 19:56"}
