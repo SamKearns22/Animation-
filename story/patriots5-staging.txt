@@ -3,3 +3,4 @@ notframing 16 1795920366 Sam's note is about the empty backdrop behind the boat 
 notframing 20 1795945139 the cameras stay as approved: shot 8's boat walks a new path inside the same frame; shot 10's push-in is Sam's own ask ('zoom in a bit on the Allahu Akbar line'), ending 12% tighter on the approved framing, shown in the clip
 notframing 25 1795961471 about the light on the Patriot's face and his eyes, not the camera: the framing is locked and unchanged
 notframing 43 1795980270 acting only: eyes, head turn to camera and a raised fist; the camera and framing are unchanged
+notframing 44 1795995542 lighting only: the moon's light the same in every view of the cell; no camera, framing or staging changed
