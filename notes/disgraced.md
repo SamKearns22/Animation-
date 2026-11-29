@@ -37,7 +37,7 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 Open until answered. Hook Text: Sam provides it (not asked for any wording).
 
 ## Where things stand
-Done: brief saved (chat 1); Plan written, kit tests started (chat 2). Next: Sonnet, wait for Sam's answers, then acting list, people and room drawn alone. Needs Sam: the questions message; his voice recordings; the Hook Text.
+Done: brief, Plan, Sam's answers (29 Nov), override (kit-test wait and handover check skipped, logged), Huw Edwards face started (77%). Next: Sonnet, wait for Sam's answers, then acting list, people and room drawn alone. Needs Sam: the questions message; his voice recordings; the Hook Text.
 Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Hugh right.
 
 Screenplay and title: given 29 Nov 2026 (the film's start: kit tests, rule 90)
@@ -68,3 +68,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
 1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Hugh alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Hugh is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
 Room list: panelled wall; two matching armchairs; bookshelves; framed awards and a golden microphone trophy; a framed photo of him at a news desk; a clock; a lamp; a window with curtains; a rug; a side table with tea things; a small Channel 4 camera and boom mic at the edge only if the two-shot has room (ask).
+
+## Huw Edwards face (chat 2): one front photo filed (Sky News, references/faces/huw-edwards/02-front-sky.jpg); Wikimedia and BBC refused (one failed try each, stopped). facepick: hair piece swept (short, combed back, grey), no beard, no glasses; best likeness 77% after 12 rounds, line-up NOT first: one photo is too few. Need 2+ more front/three-quarter photos from Sam (or a site permission). Sheet: references/faces/huw-edwards/facepick-sheet.jpg.
