@@ -370,10 +370,15 @@ class Tower:
                 self.clips.append(f'{t:.2f}s man {i + 1}\'s head {100 * over / area:.0f}% inside man {i + 2}\'s body')
         for i in getattr(self, 'on_head', ()):   # Patriots 5 note 45 (Sam, 29 Nov: "Nick's head is still on the wrong
             h = _world(img, *masks[i]['head'])     # side of the Patriot"): a man who carries the one above ON HIS HEAD
-            xs = np.nonzero(h.any(0))[0]           # has that man's seat over his head as the camera sees it, not
-            if len(xs):                            # beside it (the overlap check above saw only how much, not where)
+            from scipy import ndimage              # has that man's seat over his head as the camera sees it, not
+            lab, nl = ndimage.label(h)             # beside it (the overlap check above saw only how much, not where).
+            if nl:                                 # The head mask holds his bare hands too: the largest blob is the head
+                h = lab == (1 + int(np.argmax(ndimage.sum(h, lab, range(1, nl + 1)))))
+            xs = np.nonzero(h.any(0))[0]
+            if len(xs):
                 cx, w = (xs[0] + xs[-1]) / 2.0, float(xs[-1] - xs[0] + 1)
                 off = (cx - cam.P(*fr[i + 1].pw)[0]) / w
+                if os.environ.get("TOWER_DEBUG"): print("on_head", t, cx, w, cam.P(*fr[i + 1].pw), off)
                 if abs(off) > SEAT_ON_HEAD:
                     self.clips.append(f'{t:.2f}s man {i + 1}\'s head is {abs(off):.1f} head widths to the '
                                       f'{"right" if off > 0 else "left"} of man {i + 2}\'s seat, not under it')
