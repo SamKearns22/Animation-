@@ -22,3 +22,15 @@ Locked by Sam: no film content changes; every rule and test is kept.
 - Read: this file only.
 - Open rule requests: none.
 - For Claude: source/sentences.py FILES and tag_rows; source/ruleproofs.py moved_part, claude_anchors; source/watcher.py SWITCHES.
+
+
+## Branches named (chat 2)
+- Merged: claude/cool-mccarthy-iu3mp2 (the plain-words log only).
+- claude/vigilant-mendel-jstxim: real work (a new check that repeated "still waiting" messages are a fault, waitcheck.py and its kittest) and a CLAUDE.md edit; not merged here because it would clash with the draft; the chat that makes the draft live merges it first and moves its CLAUDE.md line into the new places word for word.
+- Logs or settings only, left for their own jobs: claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz.
+
+## Test results (chat 2)
+- Sentence check, rule proofs, tool watcher: pass. Full kit tests: all pass except 6 drawing and movement tests (turned_heads_for_anyone, head_moves_not_comic, early_move_size, movers_never_meet_head_on, side_by_side_out_of_reach, window_seen_through) that fail the same way on the untouched main line: not caused by this change; left for their own fix job.
+- RECORD line from the handover check: no pre-flight was run by this chat (the kit tests run pre-flight on test films); nothing to save.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.18% of a week (2026-11-29)
