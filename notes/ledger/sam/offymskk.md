@@ -9,3 +9,6 @@ Open Wounds is posted and closed
 ### 2026-11-29T23:41:09
 Is this the most comprehensive plan you can think of for the parameters I've laid out or are these just the easy answers?
 
+### 2026-11-29T23:41:48
+Y and revise recommendations, explain them very clearly too
+
