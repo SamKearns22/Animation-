@@ -160,71 +160,37 @@ to chat 5 (this chat at amber, 117 steps).
 ## Where things stand
 - **Locked by Sam:** no film touched; the reminder stays a warning (his Y); notes rounds' lookup must keep 12 of 12 real notes.
 - **Rules that bite next:** 30 (a note given before: the why first), 13 (no rule without a working check), 86 (back-end proposals in plain words).
-- **Done (chat 4, 29 Nov):** sections 8-9: causes of planning and building steps; the code lookup reaches 362 of 362 files (building questions 10 -> 22 of 27, real notes 12/12, kittest finder_reaches_whole_project); why 22/27 answered (2 fair answers the key refused, 3 real misses: word endings, descriptions cut at 600 characters, other films' hand code outranking views.hands_onto).
-- **Next:** chat 5 (Opus medium: building from a clear plan, Sam's Y 29 Nov): first write 10 NEW building questions with their answer files into notes/learn/kit-finder/qs.py as Q3 and commit them BEFORE any change; then in page.py find(..., 'all') only: 1 word endings folded (ing, ed, es, feet/foot), 2 whole file and def descriptions read (no 600/240 cut) in the shared map, 3 a short same-meaning list for building words (bed bunk cot, hands palms, climb step) beside SAME; 4 report Q1+Q2 and Q3 top-3 scores; real notes (toolhealth finder_use) must stay 12/12 and kittests round_page, code_finder_replay, finder_reaches_whole_project, finder_reaches_shared_nod, places_from_a_description, finder_knows_sams_words must pass; raise the kittest bar to the new score. Then tell Sam the numbers in plain words.
-- **Needs Sam:** questions 2 and 3 of chat 4's first message (picture checks before he sees stills; every camera roughed out in planning).
-- **Read:** guides/job-packs.md, A tool job; this file, sections 8-9 and the lines under them.
+- **Done (chat 5, 29 Nov):** section 10: whole-project find folds word endings, reads whole descriptions (past the old cut at half weight), widens building words; old 27 questions 22 -> 22, 10 new ones (written first) 3 -> 6; real notes 12 of 12 (the replay had slipped to 9 of 12 on chat 4's own trials; fixed, kittest finder_use_skips_trials); 7 kit tests pass.
+- **Next:** none until Sam answers; then the chat that gets his answers carries them (Opus high: planning the still gate / rough cameras, section 8 causes B and C).
+- **Needs Sam:** questions 2 and 3 of chat 4's first message (picture checks before he sees stills; every camera roughed out in planning), not asked again.
+- **Read:** guides/job-packs.md, A tool job; this file, sections 8-10.
 - **Open rule requests:** none.
-- **For Claude:** page.py find()/files()/_codemap()/show(); notes/learn/kit-finder/replay_page.py (run it); toolhealth.finder_use; no app cost figure on record for chat 4.
+- **For Claude:** page.py _stem/_head/BUILD_SAME/TAIL in find(..., 'all'); toolhealth BOOKKEEPING; patriots5-page.md is 55% of its code (brexit 17%), unchanged by chat 5: older than this job, a later tool job's.
 
-## 6. Chat 1 again: the whole start-up measured, and a cost model of The Patriot 5 (29 Nov, Opus high)
-Asked by the parent chat session_01GznaATLeW8dSRuKsmMj9DX, relaying Sam (twice): break down the whole start-up,
-model a film's cost by stage, measure each lever, sum only measured savings, say plainly if 15% is out of reach.
+## 10. Word forms, whole descriptions, building words (chat 5, 29 Nov, Opus medium)
+Sam's words carried from chat 4: "This job has been run multiple times." "Before we go onto anything else, this needs to be assured."
+**Fair test first:** 10 new building questions (qs.py Q3), each with its answer file, committed (903ecfe6) before any
+code change. Old finder on them: 3 of 10 in the top 3.
+**Measured, each change alone (scratch replay of the real scoring):** word endings: Q3 3 -> 6, old 27 22 -> 21;
+same-meaning words: Q3 3 -> 4, old 22; whole descriptions at full weight: old 22 -> 17 (long files matched
+everything), length-scaled instead: worse (15-17). Kept: all three, the words past the old 600/240 cut at half
+weight: **old 27: 22 (first 20: 18, held-out 7: 4), new 10: 6.** Tuning stopped there so Q3 stays a fair test.
+Misses left: castjudge, handcheck, facepick, face, places (old); mouths, lying_flat, solid_seat, subtitles, readtime
+(new; readtime's question names the wolf, so the wolf film wins, a fair miss).
+**Real notes:** toolhealth said 9 of 12 with the old finder and the new alike: 4 of the 12 were chat 4 typing Sam's
+old notes in as trials, then changing stepcost.py (measures chats, draws nothing). Fixed (all films): files that
+measure chats count as tools (toolhealth BOOKKEEPING); a lookup inside a kit test is not logged as a note. Now 12 of
+12. Kittest finder_use_skips_trials fails on the old code naming all 4 faults, passes now.
+**Kit tests:** round_page, code_finder_replay, finder_reaches_whole_project (bar raised: 22 of 27 and 6 of 10),
+finder_reaches_shared_nod, places_from_a_description, finder_knows_sams_words, finder_use_skips_trials: pass.
+The notes page a round reads is unchanged (only the shared map, never read whole, grew).
+**Honest limit:** it matches words, not meaning: a question in words no description uses still misses.
 
-**Start-up, measured on three fresh test chats (Sonnet, prompt "reply OK", first-step usage, 29 Nov 08:59-09:02):**
-| Chat | Settings | First-step tokens |
-|---|---|---|
-| session_01GznaATUV3YzsRd62wEVpy5 | main line (chat 3's C1b: 36 unused app tools blocked) | **55,442** |
-| session_01GznaAVJfFbot3yq8NJ4Hph | branch claude/r16-floor-deny: a different block list (adds Claude Docs, TinyFish, NotebookEdit, worktrees, Cron; leaves the environment tools, set_session_title, interrupt_session, connector tools) | 58,759 |
-| session_01GznaARczTmQ5Je67wVbmJB | branch claude/r16-floor-all: that list + ENABLE_TOOL_SEARCH=true + enabledPlugins anthropic-skills off | 58,031 |
-Before any block: Sonnet chats on record 93k (01Gzna family, 28-29 Nov), Opus 97-98k. **Measured: the floor fell
-from ~93k to ~55k (-40%).** The environment tools (create/update/switch/get/list_environment) are the heaviest
-single group: the list without them came out 3.3k higher despite also blocking the two add-ons. Load-tools-when-named
-plus skills-pack-off saved only 0.7k: the skills pack setting most likely did not take; the skills list (~4.5k) could
-not be hidden from the project (Sam's idea 3: not possible from here, measured).
-Proof the app obeys project blocks: when this chat checked out the trial branch, the app removed the blocked tools
-from this chat live ("Denied by a permission rule").
-Test branches claude/r16-floor-deny and claude/r16-floor-all: test only, never to merge.
-
-**The Patriot 5 by stage (24 chats, 2,042 steps, 43.53% of a week; plan 15.4%):**
-| Stage | Chats | Steps | % of week | Planned |
-|---|---|---|---|---|
-| Learning new pieces before the plan (Patriot redraw, tower, walking boat) | 5 | 429 | 8.91 | 0 |
-| Plan | 1 | 204 | 3.84 | (in cast) |
-| Cast, sets, stills and Sam's notes on them (chats 6-13c) | 12 | 1,086 | 22.51 | 5.9 (cast+sets+board) |
-| Moves and joining the film (14-15) | 2 | 238 | 4.70 | 5.0 |
-| Pre-flight and its fixes (16-18) | 3 | ~60+ | 3.42 | ~0.5 |
-| Animatic (Sonnet) | 1 | 25 | 0.15 | 0.5 |
-By cause (whole film): start-up floor 21.1%, carried history 27.5%, new writes 21.9%, Claude's words 21.8%, rest 7.7%.
-Chat 17 (2.38) was mostly making checks follow the drawing (20 pre-flight faults, most false alarms).
-
-**Levers, each with how it was measured:**
-1. Floor cut (blocks already on the main line): measured 93-98k -> 55k. At 120-step chats, floor + carried cost per
-   step falls 22% (records' history growth, median 1.6k a step; project prices); those two are 48.6% of the film ->
-   **about 10% of a film's cost, measured on fresh chats, arithmetic on the records.** Proof on a real film: the next
-   chats' floor_k in the ledger (FLOOR line).
-2. Shorter chats: computed, not proven. Cheapest length with the new floor is 75 steps (if a chat re-learns ~20 steps)
-   or 60 (if the start card cuts re-learning to ~8): 7-14% less overhead per step than 120 -> 3-7% of a film.
-   Needs: the start card's re-learning steps measured on the next film (ledger work_step).
-3. Sam's idea 1, fewer steps (batched commands, no file opened before the start card names it): not yet proven;
-   the records cannot tell which steps could have been merged. Needs: count steps per chat on the next film against
-   Patriot 5's median (the start card is built; C2).
-4. Sam's idea 2, less written reasoning on routine steps: measured ceiling is small. Sonnet routine chats were 1.17 of
-   43.53 (2.7%); halving their words saves under 1% of a film. Lowering effort on Opus building chats risks the
-   drawing: not proposed.
-5. Sam's idea 3, hide unused skills: measured, cannot be done from the project (0.7k at most with the settings tried;
-   whole list ~4.5k = ~8% of the new floor, ~1.7% of a chat if it ever could be).
-6. Catching faults earlier: pre-flight fixes cost 3.42 (7.9%); about two thirds was checks misjudging the drawing
-   (chat 17's own log). Not yet proven: needs pre-flight run on set stills during building (as the cover check now
-   does), measured on the next film's pre-flight chat count.
-7. Less new building per film: the 8.91 learning chats and much of the 22.51 stills stage built shared pieces
-   (walking boat, tower, bunk climb, night room, painter order, new checks). Not measured exactly: the records do
-   not split building from film work.
-
-**Sum of what is measured: about 10% of a film's cost (lever 1).** Patriot 5 at 43.5% would have been about 39%.
-**15% is not reachable by token savings: short by about 24 points.** At about 1.4-1.7% a chat after the floor cut,
-15% allows 9-11 chats; Patriot 5 took 24. What the project would need to learn or have (Statement Two): a film whose
-pieces already exist (the kit catalogue covers the brief before the plan), stills right before Sam sees them, checks
-that do not misjudge drawings. These are not proven; each needs a film to test on.
+Handover check answered (chat 5):
+finder reach: page.py (tool job: the finder's own code, named by the job itself, not a film note)
+finder reach: toolhealth.py (tool job: the real-notes replay, found from its own printed 9 of 12, not a film note)
+Branch claude/animation-acting-notes-dpbmzg: another chat's live patriots5 work (Sam's 15 notes, actcheck), 19 min old, pushed by that chat itself; not merged here.
+Branches claude/r16-floor-deny and claude/r16-floor-all: chat 1's start-up test settings (section 6, archived), never to merge.
+No app cost figure: get_session (no id) has no usage figure (only context and worker_epoch 1).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.26% of a week (2026-11-29)

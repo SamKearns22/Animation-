@@ -4,7 +4,7 @@ here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import page
 exec(open(os.path.join(here, 'qs.py')).read())
 film = sys.argv[1] if len(sys.argv) > 1 else 'patriots5'
-for name, Q in (('first 20', Q1), ('held-out 7', Q2)):
+for name, Q in (('first 20', Q1), ('held-out 7', Q2), ('new 10 (Q3)', Q3)):
     t1 = t3 = 0
     for q, want in Q:
         with contextlib.redirect_stdout(io.StringIO()):

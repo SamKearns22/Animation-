@@ -310,7 +310,12 @@ def _tools():
     """The project's own tools (the watcher's list of systems, the hooks): a note on a film never lands in these, so
     the finder need not point to them."""
     import watcher
-    return {k.split()[0] for k in watcher.PROMISES} | {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, '.claude', 'hooks', '*.py'))} | {'kittests.py', 'hookran.py'}
+    return {k.split()[0] for k in watcher.PROMISES} | {os.path.basename(f) for f in glob.glob(os.path.join(ROOT, '.claude', 'hooks', '*.py'))} | {'kittests.py', 'hookran.py'} | BOOKKEEPING
+
+
+# R16 chat 5: the files that measure chats (steps, cost, charts), not drawings. Chat 4 replayed Sam's old notes to
+# test the finder, then changed stepcost.py: 4 of the 12 'real notes' were those trials and 3 of them 'missed'.
+BOOKKEEPING = {'stepcost.py', 'costline.py', 'costbreak.py', 'metrics_data.py', 'metrics_chart.py', 'notesteps.py'}
 
 
 def closure(film):
