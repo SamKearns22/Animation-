@@ -26,3 +26,6 @@
 - 17.00 s (shot 5): tommo head (1.50 m away) is drawn over the wing's outside wall: the same pale stock brick as shot 4 (0.95 m, nearer): passes through it on screen (12 of 186 frames checked, up to 25242 px)
 - 32.00 s (shot 8): Dean body (6.20 m away) is drawn over Gaz armR (5.97 m, nearer): passes through it on screen (35 of 186 frames checked, up to 719 px)
 
+== quick check (2026-11-29): 1 fault(s)
+- 32.00 s (shot 8): Dean body (6.20 m away) is drawn over Gaz armR (5.97 m, nearer): passes through it on screen (35 of 186 frames checked, up to 719 px)
+

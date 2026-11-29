@@ -384,7 +384,9 @@ def _arm(p, j2, side, sp, *a, **k):
                 c = r.view['camera']           # the arm's lowest point as a height above the floor (level camera)
                 ymax = bb[1] + int(np.nonzero(m.any(1))[0].max())
                 bottom = c['up'] - (ymax - c['horizon']) * ds[2] / c['lens']
-            P['arms'].append((bb, m))
+            if P['body'] is not None:         # patriots5 chat 18: only an arm painted after the body (over it) is cut
+                P['arms'].append((bb, m))     # from it; a far arm drawn behind is covered by it (Gaz's life jacket over
+                                              # his far arm was left to the arm, so Dean's orange 'showed' over it)
             _add(p.img, (bb, m, px), name=f'{P["who"]} arm{side}', owner=P['who'], rng=(min(ds) - HAND, max(ds)),
                  flat=False, surface=None, bottom=bottom, on=None, text='', kind='person')
     return _ORIG_ARM[0](p, j2, side, sp, *a, **k)

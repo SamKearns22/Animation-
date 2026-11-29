@@ -13436,11 +13436,11 @@
  ],
  "checks": {
   "quick check": {
-   "runs": 2,
-   "faults": 24,
+   "runs": 3,
+   "faults": 25,
    "kinds": {
     "SHOT CAST": 7,
-    "drawing": 13,
+    "drawing": 14,
     "guard2": 1,
     "kit inputs": 1,
     "officer": 1,
@@ -13637,6 +13637,10 @@
   {
    "date": "2026-11-29",
    "spent": 42.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 42.99
   }
  ],
  "notes_tags": {
