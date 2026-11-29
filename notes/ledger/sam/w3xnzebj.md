@@ -10,3 +10,7 @@ It stopped because usage ran out. You may have been succeeding.
 ### 2026-11-29T22:08:35
 I don't think you were failing, proceed here
 
+### 2026-11-29T22:10:26
+Y. Please update our permenant communication rules to remove the 'locked by Sam'
+Section, I don't need it and I've asked it to be removed before
+
