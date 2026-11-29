@@ -102,3 +102,6 @@ Do we have rules like these two already? So we can fold them into something that
 ### 2026-11-29T23:24:35
 Can I just ask, what do you mean doing it by hand? Because you don't have a hand.
 
+### 2026-11-29T23:25:14
+Yeah, okay.
+
