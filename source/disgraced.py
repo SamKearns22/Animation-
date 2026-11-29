@@ -6,6 +6,9 @@ both seated in the sitting kit's 'armchair, head level'. Voices, timing and move
 MAP
   frame(view, who_at) ... one view painted with the people seated: [(who, x metres, depth metres, turn degrees)]
   stills ................ the three views: python3 source/disgraced.py stills OUT_DIR
+  LINES, SHOTS .......... the script on STAND-IN times (no takes yet; retime from Sam's takes: words.py)
+  state(who, t) ......... one person's pose, mouth, blink, eyes at t (acting list: notes/disgraced.md)
+  frame_at(t) ........... the picture at t; clip OUT T0 T1: python3 source/disgraced.py clip OUT.mp4 T0 T1
 """
 import os
 import sys
@@ -22,6 +25,72 @@ FILM = 'disgraced'
 SHOT_VIEWS = {'two': [('journalist', -0.75, 3.5, 65), ('huw', 0.75, 3.5, -65)],
               'huw': [('huw', 0.0, 1.7, -65)], 'jour': [('journalist', 0.0, 1.7, 65)]}
 _S = {}
+import math                # noqa: E402
+import figure as F         # noqa: E402
+import mouths              # noqa: E402
+
+# ---- the script on stand-in times (about 2.6 words a second; Sam's takes replace them). 'who': j journalist, h Huw
+LINES = [
+    dict(who='j', text='Would you describe yourself as a paedophile?', start=0.4, end=3.4),
+    dict(who='h', text='Yes, I am a broadcaster.', start=3.9, end=5.5),
+    dict(who='j', text="That's not what I asked you.", start=6.0, end=7.5),
+    dict(who='h', text="Oh, I'm sorry, could you repeat that?", start=8.0, end=10.0),
+    dict(who='j', text='I asked you whether you consider yourself a paedophile.', start=10.5, end=13.7),
+    dict(who='h', text='I would describe my legacy in the media as successful and accomplished.', start=14.3, end=19.4),
+    dict(who='j', text='Okay, Huw, say it with me. I,', start=20.0, end=23.0),
+    dict(who='h', text='I.', start=23.3, end=23.8),
+    dict(who='j', text='Am.', start=24.2, end=24.7),
+    dict(who='h', text='Am.', start=25.0, end=25.5),
+    dict(who='j', text='A.', start=25.9, end=26.3),
+    dict(who='h', text='A.', start=26.6, end=27.0),
+    dict(who='j', text='Paedophile.', start=27.5, end=28.5),
+    dict(who='h', text='Broadcaster.', start=28.9, end=29.9),
+    dict(who='h', text='Really, really good broadcaster.', start=32.6, end=35.0),
+]
+# the cuts: 1 two, 2 huw, 3 jour, 4 huw, 5 jour, 6 huw, 7 two (to the silence), 8 huw (the line), then back to the two
+SHOTS = [('two', 0.0, 3.8), ('huw', 3.8, 5.9), ('jour', 5.9, 7.9), ('huw', 7.9, 10.4), ('jour', 10.4, 14.2),
+         ('huw', 14.2, 19.9), ('two', 19.9, 32.2), ('huw', 32.2, 35.4), ('two', 35.4, 37.0)]
+DUR = 37.0
+WHO = {'j': 'journalist', 'h': 'huw'}
+TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
+             for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])])] for w in 'jh'}
+BLINKS = {w: F.blinks(7 if w == 'j' else 11, 0.5, DUR, talking=True) for w in 'jh'}
+
+
+import moves as _moves    # noqa: E402
+_orig_pose = _moves.pose
+
+
+def _pose(sp, name, beat=0.0, target=None):
+    """'shape': both open hands up in front at chest height, a small chop down on each word (the journalist
+    shaping the words for Huw; no kit gesture raises both hands there, so it is added here: move to shared)."""
+    if name != 'shape':
+        return _orig_pose(sp, name, beat, target)
+    g = _orig_pose(sp, 'palm_open', beat, target)
+    dy = 28.0 * beat
+    g.update(wrL=(-95, 185 + dy, 215), elL=(-175, 250, 40), wrR=(95, 185 + dy, 215), elR=(175, 250, 40))
+    g['hand'] = {'L': 'palm', 'R': 'palm'}
+    return g
+
+
+_moves.pose = _pose
+
+
+def view_of(t):
+    return next((s[0] for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1][0])
+
+
+def _trap(t, a, b, c, d):
+    """0 -> 1 -> 0: up from a to b, held to c, down to d."""
+    if t <= a or t >= d:
+        return 0.0
+    if t < b:
+        return (t - a) / (b - a)
+    return 1.0 if t <= c else (d - t) / (d - c)
+
+
+def _say(who, t):
+    return any(ln['who'] == who and ln['start'] <= t <= ln['end'] for ln in LINES)
 
 
 def _setup():
@@ -62,8 +131,107 @@ def stills(out_dir):
         print(os.path.join(out_dir, f'still-{v}.jpg'))
 
 
+def _line(i):
+    return LINES[i]
+
+
+def state(who, t):
+    """(sp, joints, head_yaw) for 'j' or 'h' at t (the acting list in notes/disgraced.md)."""
+    s_ = _setup()
+    sp = dict(s_['P'][WHO[who]])
+    seat = C.seat_for('armchair')
+    seat = seat() if callable(seat) else seat
+    base = C.spec_armrests_level(sp, seat)
+    L = LINES
+    me = who == 'j'
+    # body: the journalist leans in on lines 5 and 7 (0-based 4, 6) and slumps in the last part; Huw nods on his lines
+    if me:
+        lean_in = max(_trap(t, L[4]['start'] - .3, L[4]['start'], L[4]['end'], L[4]['end'] + .6),
+                      _trap(t, L[6]['start'] - .3, L[6]['start'], L[12]['end'], L[12]['end'] + .8))
+        slump = _trap(t, L[12]['end'], L[12]['end'] + 1.5, DUR + 5, DUR + 6)
+        base['lean'] = base['lean'] + 7.0 * lean_in - 4.0 * slump
+        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in
+        sp['mood'] = 'neutral'
+    else:
+        nod = 0.0
+        for i in (1, 7, 8, 9, 14):                    # slow nods on "broadcaster", the copied words, the last line
+            ln = L[i]
+            u = (t - ln['start']) / max(0.4, ln['end'] - ln['start'])
+            if 0 <= u <= 1:
+                nod += math.sin(math.pi * u) * (6.0 if i in (1, 14) else 3.0)
+        base['head_dy'] = base.get('head_dy', 0.0) + nod * 2.0
+        sp['mood'] = 'smile' if t < 3.8 or L[14]['start'] - .5 < t else 'neutral'
+    j = C.realize(sp, seat, C.idle(base, t, 3 if me else 5, talking=_say(who, t)))
+    # hands: the journalist shapes each word of "I, am, a" with open hands; Huw lifts a hand on "repeat"
+    g, beat = 0.0, 0.5
+    if me:
+        for i in (6, 8, 10):
+            u = (t - L[i]['start']) / (L[i]['end'] - L[i]['start'])
+            if 0 <= u <= 1:
+                beat = math.sin(math.pi * u)
+            g = max(g, _trap(t, L[i]['start'] - .25, L[i]['start'] + .05, L[i]['end'] - .1, L[i]['end'] + .25))
+        if g == 0.0:
+            g = 0.35 * _trap(t, L[6]['start'] + 1.0, L[6]['start'] + 1.4, L[6]['end'] - .3, L[6]['end'])   # "say it with me"
+        name = 'shape'
+    else:
+        g = 0.8 * _trap(t, L[3]['start'] + .8, L[3]['start'] + 1.2, L[3]['end'] - .3, L[3]['end'] + .2)
+        name = 'palm_open'
+    if g > 0.01:
+        j = C.gesture(sp, seat, name, beat, base=base, t=t, seed=3 if me else 5, amount=min(1.0, g))
+    shape = mouths.at(TRACK[who], t)
+    sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
+    sp['blink'] = F.blinking(t, BLINKS[who])
+    sp['look'] = 0.6 if me else -0.6
+    if not me and L[5]['start'] + .6 < t < L[5]['start'] + 2.2:       # "I would describe..." the considering look
+        sp['look'], sp['gaze_dy'] = -0.3, -3.5
+    return sp, j
+
+
+def frame_at(t):
+    s_ = _setup()
+    B, D = s_['B'], s_['D']
+    view = view_of(t)
+    img = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
+    cam = B.Cam(1.0, 540, 960)
+    for layer in ('back', 'mid'):
+        f = PL.painter(D, view, layer)
+        if f:
+            f(img, cam, t)
+    v = D['views'][view]['camera']
+    for who, x, d, yaw in SHOT_VIEWS[view]:
+        w = 'j' if who == 'journalist' else 'h'
+        sp, j = state(w, t)
+        ppm = v['lens'] / d
+        k = ppm * 0.00152
+        ny = v['horizon'] + v['up'] * ppm - 928 * k
+        V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+    f = PL.painter(D, view, 'front')
+    if f:
+        f(img, cam, t)
+    return img.convert('RGB')
+
+
+def clip(out, t0, t1, fps=12, small=True):
+    import subprocess
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    n = int(round((t1 - t0) * fps))
+    for i in range(n):
+        im = frame_at(t0 + i / fps)
+        if small:
+            im = im.resize((540, 960))
+        im.save(os.path.join(tmp, f'f{i:04d}.jpg'), quality=85)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(tmp, 'f%04d.jpg'),
+                    '-pix_fmt', 'yuv420p', '-c:v', 'libx264', out], check=True)
+    print(out)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['stills']:
         stills(sys.argv[2])
+    elif sys.argv[1:2] == ['clip']:
+        clip(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
+    elif sys.argv[1:2] == ['frame']:
+        frame_at(float(sys.argv[3])).save(sys.argv[2], quality=90)
     else:
         raise SystemExit(__doc__)
