@@ -124,3 +124,65 @@ Findings, ranked by what they cost a chat:
 - Branch claude/admiring-galileo-3oorwx (Patriot 5's animatic chat, running now): named, not merged; not R16 work. App cost again none from get_session.
 - Test chats session_01GznaATUV3YzsRd62wEVpy5, session_01GznaAVJfFbot3yq8NJ4Hph, session_01GznaARczTmQ5Je67wVbmJB: done (each replied OK); archive when Sam allows.
 
+
+## 6. Chat 1 again: the whole start-up measured, and a cost model of The Patriot 5 (29 Nov, Opus high)
+Asked by the parent chat session_01GznaATLeW8dSRuKsmMj9DX, relaying Sam (twice): break down the whole start-up,
+model a film's cost by stage, measure each lever, sum only measured savings, say plainly if 15% is out of reach.
+
+**Start-up, measured on three fresh test chats (Sonnet, prompt "reply OK", first-step usage, 29 Nov 08:59-09:02):**
+| Chat | Settings | First-step tokens |
+|---|---|---|
+| session_01GznaATUV3YzsRd62wEVpy5 | main line (chat 3's C1b: 36 unused app tools blocked) | **55,442** |
+| session_01GznaAVJfFbot3yq8NJ4Hph | branch claude/r16-floor-deny: a different block list (adds Claude Docs, TinyFish, NotebookEdit, worktrees, Cron; leaves the environment tools, set_session_title, interrupt_session, connector tools) | 58,759 |
+| session_01GznaARczTmQ5Je67wVbmJB | branch claude/r16-floor-all: that list + ENABLE_TOOL_SEARCH=true + enabledPlugins anthropic-skills off | 58,031 |
+Before any block: Sonnet chats on record 93k (01Gzna family, 28-29 Nov), Opus 97-98k. **Measured: the floor fell
+from ~93k to ~55k (-40%).** The environment tools (create/update/switch/get/list_environment) are the heaviest
+single group: the list without them came out 3.3k higher despite also blocking the two add-ons. Load-tools-when-named
+plus skills-pack-off saved only 0.7k: the skills pack setting most likely did not take; the skills list (~4.5k) could
+not be hidden from the project (Sam's idea 3: not possible from here, measured).
+Proof the app obeys project blocks: when this chat checked out the trial branch, the app removed the blocked tools
+from this chat live ("Denied by a permission rule").
+Test branches claude/r16-floor-deny and claude/r16-floor-all: test only, never to merge.
+
+**The Patriot 5 by stage (24 chats, 2,042 steps, 43.53% of a week; plan 15.4%):**
+| Stage | Chats | Steps | % of week | Planned |
+|---|---|---|---|---|
+| Learning new pieces before the plan (Patriot redraw, tower, walking boat) | 5 | 429 | 8.91 | 0 |
+| Plan | 1 | 204 | 3.84 | (in cast) |
+| Cast, sets, stills and Sam's notes on them (chats 6-13c) | 12 | 1,086 | 22.51 | 5.9 (cast+sets+board) |
+| Moves and joining the film (14-15) | 2 | 238 | 4.70 | 5.0 |
+| Pre-flight and its fixes (16-18) | 3 | ~60+ | 3.42 | ~0.5 |
+| Animatic (Sonnet) | 1 | 25 | 0.15 | 0.5 |
+By cause (whole film): start-up floor 21.1%, carried history 27.5%, new writes 21.9%, Claude's words 21.8%, rest 7.7%.
+Chat 17 (2.38) was mostly making checks follow the drawing (20 pre-flight faults, most false alarms).
+
+**Levers, each with how it was measured:**
+1. Floor cut (blocks already on the main line): measured 93-98k -> 55k. At 120-step chats, floor + carried cost per
+   step falls 22% (records' history growth, median 1.6k a step; project prices); those two are 48.6% of the film ->
+   **about 10% of a film's cost, measured on fresh chats, arithmetic on the records.** Proof on a real film: the next
+   chats' floor_k in the ledger (FLOOR line).
+2. Shorter chats: computed, not proven. Cheapest length with the new floor is 75 steps (if a chat re-learns ~20 steps)
+   or 60 (if the start card cuts re-learning to ~8): 7-14% less overhead per step than 120 -> 3-7% of a film.
+   Needs: the start card's re-learning steps measured on the next film (ledger work_step).
+3. Sam's idea 1, fewer steps (batched commands, no file opened before the start card names it): not yet proven;
+   the records cannot tell which steps could have been merged. Needs: count steps per chat on the next film against
+   Patriot 5's median (the start card is built; C2).
+4. Sam's idea 2, less written reasoning on routine steps: measured ceiling is small. Sonnet routine chats were 1.17 of
+   43.53 (2.7%); halving their words saves under 1% of a film. Lowering effort on Opus building chats risks the
+   drawing: not proposed.
+5. Sam's idea 3, hide unused skills: measured, cannot be done from the project (0.7k at most with the settings tried;
+   whole list ~4.5k = ~8% of the new floor, ~1.7% of a chat if it ever could be).
+6. Catching faults earlier: pre-flight fixes cost 3.42 (7.9%); about two thirds was checks misjudging the drawing
+   (chat 17's own log). Not yet proven: needs pre-flight run on set stills during building (as the cover check now
+   does), measured on the next film's pre-flight chat count.
+7. Less new building per film: the 8.91 learning chats and much of the 22.51 stills stage built shared pieces
+   (walking boat, tower, bunk climb, night room, painter order, new checks). Not measured exactly: the records do
+   not split building from film work.
+
+**Sum of what is measured: about 10% of a film's cost (lever 1).** Patriot 5 at 43.5% would have been about 39%.
+**15% is not reachable by token savings: short by about 24 points.** At about 1.4-1.7% a chat after the floor cut,
+15% allows 9-11 chats; Patriot 5 took 24. What the project would need to learn or have (Statement Two): a film whose
+pieces already exist (the kit catalogue covers the brief before the plan), stills right before Sam sees them, checks
+that do not misjudge drawings. These are not proven; each needs a film to test on.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.26% of a week (2026-11-29)

@@ -917,11 +917,1111 @@
    "model": "opus",
    "stage": "tool",
    "round": null,
-   "cost": 1.8,
+   "cost": 2.5,
    "notes": 1,
    "repeats": [
     "the code lookup reaches 100% of the project | a reach check measured against every file, not the film's imports (kittest finder_reaches_whole_project)"
-   ]
+   ],
+   "src": "estimate",
+   "sid": "session_01GznaAV3UTF2zjFHyntKx79",
+   "steps": 116,
+   "hist_k": 248,
+   "kinds": {
+    "tool search": 17.4,
+    "page.py": 12.0,
+    "reading notes": 1.7,
+    "reading chat records": 2.1,
+    "running checks and tools": 0.5,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.1,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "Claude's words (thinking and writing)": 32.4,
+    "memory lapses (re-paying for the whole chat after a gap)": 17.7,
+    "start-up reading": 12.8,
+    "messages and reminders": 3.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 61,
+    "whole-file .py read": 0,
+    "page.py": 36,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 16
+   },
+   "split": {
+    "usd": 9.1677,
+    "total": 9.1677,
+    "floor_k": 58,
+    "blocks": {
+     "new writes": 37.8,
+     "carried history": 24.1,
+     "Claude's words": 22.8,
+     "start-up floor": 15.3
+    },
+    "origins": {
+     "Claude's words": 38.7,
+     "cache re-write": 21.2,
+     "start-up floor": 15.3,
+     "result: tool search": 11.8,
+     "result: other": 5.6,
+     "messages and reminders": 3.7,
+     "result: page.py": 3.6
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 21.2,
+     "thinking": 15.8,
+     "start-up reading (rules, tools, first files)": 15.3,
+     "writing code": 11.9,
+     "reading notes": 7.6,
+     "commands": 5.5,
+     "start-up and handover tools": 4.7,
+     "reading chat records": 4.2,
+     "writing notes": 4.0,
+     "the app's notices and reminders": 3.2,
+     "reading kit code": 2.8,
+     "messages to Sam": 1.6,
+     "running checks and tools": 0.8,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "background-job notices": 0.1,
+     "tool lookups": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 30,
+    "work_pct": 0.47,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      1.3,
+      0.0331
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0275
+     ],
+     [
+      "notes/r16-startup-trim.md",
+      1.0,
+      0.0271
+     ],
+     [
+      "source/stepcost.py",
+      1.0,
+      0.0261
+     ],
+     [
+      "source/page.py",
+      0.9,
+      0.0209
+     ],
+     [
+      "notes/archive/patriots5-kit-found.md",
+      0.6,
+      0.0157
+     ],
+     [
+      "source/catalogue.py",
+      0.6,
+      0.0143
+     ],
+     [
+      "source/still.py",
+      0.4,
+      0.0106
+     ],
+     [
+      "notes/ledger/patriots5/checks.jsonl",
+      0.2,
+      0.0059
+     ]
+    ],
+    "base_pct": 13.3
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 15,
+     "shared:handover.py": 5,
+     "film notes": 8,
+     "guides": 2,
+     "shared:stepcost.py": 2,
+     "shared:catalogue.py": 2,
+     "shared:kittests.py": 7,
+     "shared:rough.py": 1,
+     "shared:toolhealth.py": 11,
+     "shared:finderwarn.py": 1,
+     "shared:kittests_health.py": 4,
+     "shared:kittests_proposals.py": 2,
+     "shared:kittests_handovers.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      460
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAUrA4434FeN1Sg4J36 --film r16-sta",
+      "",
+      3811
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/r16-startup-trim.md",
+      "^#",
+      "",
+      3965
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md guides/job-packs.md",
+      "A tool job",
+      "",
+      3870
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/job-packs.md notes/ledger/patriots5.json",
+      "sed -n 9,40p guides/job-packs.md; python3 -c \" import json;d=json.load(open('not",
+      "",
+      3963
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "source/*.py",
+      "'tool search'\\|\\",
+      "",
+      1623
+     ],
+     [
+      8,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py /.claude/projects/ notes/ledger/",
+      "sed -n 1,40p source/stepcost.py; ls ~/.claude/projects/ 2>/dev/null | head; ls n",
+      "",
+      3853
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/archive/patriots5-handovers.md notes/patriots5.md notes/ledg",
+      "ls notes/ledger/ | grep -i patri; wc -w notes/archive/patriots5-handovers.md not",
+      "",
+      1459
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/ledger/patriots5/ notes/ledger/patriots5.json",
+      "ls notes/ledger/patriots5/ | head; python3 -c \" import json;d=json.load(open('no",
+      "",
+      1218
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-handovers.md",
+      "^#\\|^- \\*\\*Done\\|^\\*\\*Done\\|Done (",
+      "",
+      14583
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^#",
+      "",
+      9647
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/archive/ notes/archive/patriots5-notes.md",
+      "^| *[0-9]\\+ *|",
+      "",
+      6320
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/ledger/patriots5/checks.jsonl notes/logs source/*.py",
+      "list_events\\|transcript",
+      "",
+      937
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "source/*.py",
+      "git log --since=2026-11-27 --until=2026-11-29T16:00 --diff-filter=A --name-only ",
+      "",
+      1002
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "source/*.py",
+      "patriot",
+      "",
+      189
+     ],
+     [
+      21,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-kit-found.md notes/ledger/patriots5.json",
+      "wc -w notes/archive/patriots5-kit-found.md; head -c 2500 notes/archive/patriots5",
+      "",
+      2546
+     ],
+     [
+      22,
+      "other",
+      "shared:catalogue.py",
+      "notes/ledger/patriots5.json guides/kit-catalogue.md source/catalogue.py",
+      "^def \\|^    \\\"\\\"\\\"",
+      "",
+      5399
+     ],
+     [
+      24,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/rough.py",
+      "sent\\|gate\\|stillcheck\\|sheetcheck",
+      "",
+      2366
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/-home-user-Animation-/726efac6-563b-537b-97fe-8f60f98e4d1",
+      "",
+      1235
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/*.py",
+      "SHOT_CAST",
+      "",
+      518
+     ],
+     [
+      31,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "usage\\|python3\\|--",
+      "",
+      106
+     ],
+     [
+      32,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sys.argv\\|argv\\[",
+      "",
+      682
+     ],
+     [
+      33,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py --names collar_band_every_view,rib_hem_in",
+      "",
+      144
+     ],
+     [
+      34,
+      "other",
+      "shared:rough.py",
+      "source/kittests*.py source/rough.py",
+      "whophotos",
+      "",
+      1993
+     ],
+     [
+      35,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-notes.md",
+      "NEW\\b",
+      "",
+      4506
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "patriot",
+      "",
+      2670
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "/.claude/projects/-home-user-Animation-/*.jsonl notes/ledger/patriots5.json",
+      "f=$(ls -t ~/.claude/projects/-home-user-Animation-/*.jsonl | head -1); python3 -",
+      "",
+      754
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"R16 chat 4: why Patriot 5 planning and building to",
+      "",
+      2012
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "notes/*.md notes/archive/*.md",
+      "100%",
+      "",
+      594
+     ],
+     [
+      51,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "page",
+      "",
+      1762
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/toolhealth.py",
+      "code finder\\|finder reminder\\|film page",
+      "",
+      656
+     ],
+     [
+      63,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 365,412p source/toolhealth.py",
+      "",
+      2845
+     ],
+     [
+      64,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^class \\|^def _edits_by_session\\|^def _tools\\|def __init__",
+      "",
+      126
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -30 import sys, os; sys.path.insert(0,'source'); i",
+      "",
+      2283
+     ],
+     [
+      66,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/finderwarn.py",
+      "python3 - <<'EOF' p='source/toolhealth.py'; s=open(p).read() old=\"\"\" ed = {f for",
+      "",
+      63
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "source/*.py .claude/settings.json",
+      "^def film_re",
+      "",
+      551
+     ],
+     [
+      68,
+      "other",
+      "shared:finderwarn.py",
+      ".claude/hooks/finderwarn.py .claude/settings.json",
+      "^\\s*$",
+      "",
+      4811
+     ],
+     [
+      69,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py .claude/hooks/finderwarn.py",
+      "^SHOW",
+      "",
+      1446
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py",
+      "^TESTS\\|TESTS = \\|^def _reg\\|@test\\|register",
+      "",
+      1869
+     ],
+     [
+      72,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^def finder_reach",
+      "",
+      1810
+     ],
+     [
+      73,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^import",
+      "",
+      45
+     ],
+     [
+      74,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "timeout 300 python3 source/toolhealth.py 2>&1 | tail -20 | cut -c1-260",
+      "",
+      231
+     ],
+     [
+      75,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 380,392p source/toolhealth.py",
+      "",
+      831
+     ],
+     [
+      76,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "code finder\\|finder reminder\\|film page",
+      "",
+      232
+     ],
+     [
+      79,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "S=/tmp/claude-0/-home-user-Animation-/726efac6-563b-537b-97fe-8f60f98e4d10/scrat",
+      "",
+      120
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/-home-user-Animation-/726efac6-563b-537b-97fe-8f60f98e4d10/s",
+      "",
+      883
+     ],
+     [
+      87,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py notes/learn/kit-finder/qs.py /home/user/Animation-/sou",
+      "^HERE\\|^ROOT",
+      "",
+      260
+     ],
+     [
+      88,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py /home/user/Animation-/source/kittests_health.py source",
+      "sed -i \"s/ import glob, io, contextlib\\n import page/X/\" source/kittests_health.",
+      "",
+      86
+     ],
+     [
+      89,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/kittests_health.py S/oldtree/notes/learn/kit-finder ",
+      "fail\\|pass",
+      "",
+      120
+     ],
+     [
+      90,
+      "other",
+      "shared:kittests_health.py",
+      "/home/user/Animation-/source/kittests_health.py source/toolhealth.py source/kitt",
+      "fail\\|pass",
+      "",
+      472
+     ],
+     [
+      91,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 1500 python3 source/kittests.py --changed 2>&1 | tail -12 | cut -c1-300",
+      "",
+      1287
+     ],
+     [
+      93,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py",
+      "sed -n 432,460p source/kittests_proposals.py",
+      "",
+      2112
+     ],
+     [
+      94,
+      "other",
+      "shared:kittests_proposals.py",
+      "/home/user/Animation-/source/kittests_proposals.py source/kittests.py",
+      "FAIL\\|kittests:",
+      "",
+      679
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py source/kittests*.py",
+      "def code_finder_replay",
+      "",
+      1696
+     ],
+     [
+      96,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL\\|kittests:",
+      "",
+      88
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py .claude/hooks/finderwarn.py source/toolhealth.py",
+      "FAIL\\|kittests:",
+      "",
+      417
+     ],
+     [
+      101,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      507
+     ],
+     [
+      104,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^ *$",
+      "",
+      2070
+     ],
+     [
+      107,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 395,412p source/handover.py",
+      "",
+      1412
+     ],
+     [
+      108,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^ *$",
+      "",
+      735
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "/home/user/Animation-/notes/r16-startup-trim.md",
+      "python3 - <<'EOF' p='/home/user/Animation-/notes/r16-startup-trim.md'; s=open(p)",
+      "",
+      8
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "40b02d9d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.67,
+   "src": "estimate",
+   "sid": "session_01GznaATzLuMp5PMwuX5b2ZJ",
+   "steps": 57,
+   "hist_k": 125,
+   "kinds": {
+    "tool search": 16.3,
+    "whole-file .py read": 0.7,
+    "page.py": 18.9,
+    "reading kit code": 3.6,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "app tools (chats, files sent)": 0.4,
+    "reading chat records": 0.4,
+    "reading notes": 0.1,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 33.8,
+    "start-up reading": 23.9,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 31,
+    "whole-file .py read": 1,
+    "page.py": 17,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 10
+   },
+   "split": {
+    "usd": 2.4469,
+    "total": 2.4469,
+    "floor_k": 58,
+    "blocks": {
+     "start-up floor": 32.1,
+     "Claude's words": 30.1,
+     "new writes": 22.0,
+     "carried history": 15.8
+    },
+    "origins": {
+     "Claude's words": 45.4,
+     "start-up floor": 32.1,
+     "result: tool search": 10.2,
+     "result: page.py": 7.1,
+     "result: other": 4.0,
+     "messages and reminders": 1.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 32.1,
+     "writing code": 18.2,
+     "thinking": 12.4,
+     "start-up and handover tools": 7.2,
+     "commands": 7.0,
+     "reading kit code": 6.2,
+     "writing notes": 5.3,
+     "reading notes": 4.7,
+     "messages to Sam": 2.5,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "running checks and tools": 0.8,
+     "background-job notices": 0.7,
+     "reading chat records": 0.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.2,
+     "tool lookups": 0.2,
+     "the app's notices and reminders": 0.2,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 6,
+    "work_pct": 0.1,
+    "reads": [
+     [
+      "notes/r16-startup-trim.md",
+      1.9,
+      0.0341
+     ],
+     [
+      "notes/learn/kit-finder/qs.py",
+      0.4,
+      0.0065
+     ],
+     [
+      "notes/learn/kit-finder/replay_page.py",
+      0.4,
+      0.0065
+     ]
+    ],
+    "base_pct": 24.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 5,
+     "film notes": 5,
+     "other": 7,
+     "shared:toolhealth.py": 6,
+     "shared:kittests.py": 3,
+     "shared:kittests_health.py": 3,
+     "shared:stepcost.py": 1,
+     "shared:touch.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status -sb | head -3 && git remote -v | head -1 && git push --dry-run origin",
+      "",
+      4165
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md",
+      "create-claude|^\\*",
+      "",
+      3393
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md",
+      "git log --oneline bd1b92b7..origin/claude/create-claude-md-oe8z4g | wc -l; git m",
+      "",
+      7786
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "sleep 100; cat /tmp/claude-0/-home-user-Animation-/40b02d9d-19dc-5773-966f-407dd",
+      "",
+      391
+     ],
+     [
+      13,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "def finder_use",
+      "",
+      669
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 -c \" import sys;sys.path.insert(0,'source');import toolhealt",
+      "",
+      419
+     ],
+     [
+      15,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "def main\\|argv\\|R = \\|R=",
+      "",
+      81
+     ],
+     [
+      16,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 667,680p source/toolhealth.py; sed -n 709,725p source/toolhealth.py; cat ",
+      "",
+      1163
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "head -8 /tmp/claude-0/-home-user-Animation-/40b02d9d-19dc-5773-966f-407dd3e390cd",
+      "",
+      495
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests.py",
+      "source/kittests*.py source/kittests.py",
+      "finder_reaches_whole_project",
+      "",
+      376
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py",
+      "sed -n 124,175p source/kittests_health.py",
+      "",
+      3505
+     ],
+     [
+      24,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_health.py'; s=open(p).read() s=s.replace(\"\"",
+      "",
+      1974
+     ],
+     [
+      25,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 1500 python3 source/kittests.py round_page code_finder_replay finder_rea",
+      "",
+      267
+     ],
+     [
+      27,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 1500 python3 source/kittests.py --names round_page,code_finder_replay,fi",
+      "",
+      267
+     ],
+     [
+      28,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "timeout 900 python3 source/toolhealth.py finder 2>&1 | tail -6",
+      "",
+      68
+     ],
+     [
+      29,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "timeout 900 python3 source/toolhealth.py finder --why 2>&1 | tail -8",
+      "",
+      377
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/-home-user-Animation-/40b02d9d-19dc-5773-966f-407dd3e390cd/s",
+      "",
+      332
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "^/home",
+      "",
+      2501
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "tail -12 /tmp/claude-0/-home-user-Animation-/40b02d9d-19dc-5773-966f-407dd3e390c",
+      "",
+      2042
+     ],
+     [
+      36,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 324,345p source/toolhealth.py",
+      "",
+      839
+     ],
+     [
+      38,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "head -c 600 source/stepcost.py; echo; git log --format='%h %ad %s' --date=format",
+      "",
+      1074
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "source/*.py",
+      "import stepcost\\|stepcost\\.",
+      "",
+      1254
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests*.py",
+      "_health_rec",
+      "",
+      3720
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "story/patriots5-page.md source/kittests*.py",
+      "def round_page",
+      "",
+      334
+     ],
+     [
+      47,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "(timeout 300 python3 source/touch.py build 2>&1 | tail -1) ; git log --format='%",
+      "",
+      299
+     ],
+     [
+      50,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "finder reach",
+      "",
+      763
+     ],
+     [
+      51,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 785,802p source/handover.py",
+      "",
+      923
+     ],
+     [
+      52,
+      "other",
+      "shared:handover.py",
+      "notes/logs/*-show.log notes/logs/ notes/r16-startup-trim.md notes/archive/r16-st",
+      "wuX5b2ZJ",
+      "",
+      878
+     ],
+     [
+      53,
+      "other",
+      "shared:handover.py",
+      "notes/r16-startup-trim.md source/handover.py",
+      "python3 - <<'EOF' p='notes/r16-startup-trim.md'; s=open(p).read() s=s.replace(\"N",
+      "",
+      542
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "story/status.md",
+      "r16\\|R16",
+      "",
+      153
+     ],
+     [
+      56,
+      "other",
+      "film notes",
+      "story/status.md",
+      "cat > story/status.md <<'EOF' R16: the code lookup now understands word endings ",
+      "",
+      398
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -973,6 +2073,26 @@
   {
    "date": "2026-11-29",
    "spent": 3.56
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 4.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 4.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 4.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 4.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 4.26
   }
  ]
 }

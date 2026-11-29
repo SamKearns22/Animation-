@@ -167,12 +167,12 @@ def _codemap(src, long=True):
     out, tree = [], ast.parse(src)
     doc = ' '.join((ast.get_docstring(tree) or '').split())   # R16: the file's own opening words (its MAP), searched too
     if doc and long:
-        out.append(f'- 1: (the file) {re.sub(r"^MAP ", "", doc)[:600]}')
+        out.append(f'- 1: (the file) {re.sub(r"^MAP ", "", doc)}')   # R16 chat 5: whole, no 600 cut
     for n in tree.body:
         if isinstance(n, (ast.FunctionDef, ast.ClassDef)):
             full = (ast.get_docstring(n) or '').strip()
             doc = full.split('\n')[0][:110]
-            more = ' '.join(full.split())[len(doc):240].strip()      # R16: the rest, for a whole-project find only
+            more = ' '.join(full.split())[len(doc):].strip()   # R16: the rest (whole since chat 5), whole-project find only
             doc += f' ¦ {more}' if more and long else ''
             out.append(f'- {n.lineno}: `{"class " if isinstance(n, ast.ClassDef) else ""}{n.name}` {doc}')
         elif isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id.isupper():
@@ -208,6 +208,47 @@ SAME = {'wrinkle': 'age line crease crow nasolabial', 'older': 'age line', 'youn
         'mouth': 'lip mouth', 'smirk': 'smile lip', 'teeth': 'grin teeth', 'thick': 'line width weight'}
 
 
+# R16 chat 5: building words that mean the same thing (each word in a group stands for all of them). Used by the
+# whole-project find only (scope 'all'), on the note's side, after word endings are folded; SAME above is Sam's words.
+BUILD_SAME = ['bed bunk cot mattress', 'hand palm finger', 'climb step stepup', 'sit seat seated chair sofa',
+              'lie lying flat asleep', 'walk stride gait', 'head face', 'shirt top jumper', 'trouser leg',
+              'wall room set', 'outside yard street', 'photo picture', 'voice lip sync', 'grip hold holding grab',
+              'cup mug glass', 'car van truck', 'gun pistol rifle shoot fire', 'beard moustache stubble',
+              'horse donkey pony ride']
+IRREG = {'feet': 'foot', 'men': 'man', 'women': 'woman', 'teeth': 'tooth', 'children': 'child', 'knives': 'knife',
+         'mice': 'mouse', 'geese': 'goose', 'people': 'person'}
+
+
+def _stem(w):
+    """R16 chat 5: one form for a word's endings, so stepping/step/stepped, planted/plant, feet/foot meet. Applied
+    the same to the note and the code (whole-project find only), so an odd stem on both sides still matches."""
+    w = IRREG.get(w, w)
+    if w.endswith('ing') and len(w) >= 6:
+        w = w[:-3]
+    elif w.endswith('ed') and len(w) >= 5:
+        w = w[:-2]
+    elif w.endswith('ies') and len(w) >= 5:
+        w = w[:-3] + 'y'
+    if len(w) >= 4 and w[-1] == w[-2] and w[-1] not in 'lsz':
+        w = w[:-1]                                   # stepp -> step, gripp -> grip, sitt -> sit
+    if w.endswith('e') and len(w) >= 4:
+        w = w[:-1]                                   # ride/riding -> rid, move/moved -> mov
+    return w
+
+
+def _stems(ws):
+    return {_stem(w) for w in ws}
+
+
+def _build_words(s):
+    """A building question's words for the whole-project find: Sam's SAME, endings folded, then BUILD_SAME."""
+    w = _stems(_note_words(s))
+    for g in _BUILD_GROUPS:
+        if w & g:
+            w |= g
+    return w
+
+
 def _note_words(s):
     """A note's words plus the code's words for the same things (SAME)."""
     w = _words(s)
@@ -222,6 +263,9 @@ STOP = set('the and with for not but his her its are was one two too from that t
            'just still more less very then than when where should could would can has have had all any him she they '
            # bookkeeping words: the code's comments are full of "Sam, 13 Nov, note 18, chat 5", which never name a thing
            'sam oct nov dec jan note animatic chat brief round warning again'.split())
+
+
+_BUILD_GROUPS = [_stems(_words(g)) for g in BUILD_SAME]
 
 
 def page_path(film):
@@ -243,20 +287,35 @@ def stale(film):
     return any(os.path.getmtime(f) > os.path.getmtime(p) for f in src)
 
 
+TAIL = 0.5
+
+
+def _head(txt):
+    """The part of a map line read at full weight: a file's first 600 characters, a def's first 240 (the cut before
+    R16 chat 5); the rest is read too, at TAIL."""
+    if txt.startswith('(the file)'):
+        return txt[:611]
+    if ' ¦ ' in txt:
+        a, b = txt.split(' ¦ ', 1)
+        return a + ' ¦ ' + b[:max(0, 240 - len(a))]
+    return txt
+
+
 def find(film, note, n=5, scope='film'):
     """A note's words against the map: [(score, FILE:LINE, what)], best first.
     scope 'film' (show, a round of Sam's notes): the film's own files, the kit they import and its story lists,
     scored as before R16 (how many of the note's words a def's first doc line holds), so a round finds what it did.
     scope 'all' (R16, Sam 29 Nov: the lookup must reach 100% of the project): every file in source/; rarer words count
-    more, a word in the def's or the file's name counts double, each file's opening MAP and more of each docstring
-    are searched; outside the film's reach a hit counts 1 (the kit; 0.7 lost 2 of 27 building questions), 0.5
+    more, a word in the def's or the file's name counts double, each file's whole MAP and each whole docstring are
+    searched (past the old cut at half weight), word endings are folded (_stem) and building words widened
+    (BUILD_SAME); outside the film's reach a hit counts 1 (the kit; 0.7 lost 2 of 27 building questions), 0.5
     (other films), 0.4 (tests)."""
     p = page_path(film)
     if stale(film):
         build(film)
     files(film)                                  # sets files.reach for this film (stale() may have run another)
     near = files.reach | {os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'story', f'{names(film)[1]}-*.txt'))}
-    want, cur, grp, rows = _note_words(note), '', '', []
+    want, cur, grp, rows = (_note_words(note) if scope == 'film' else _build_words(note)), '', '', []
     if not want:
         return []
     for ln in [x for q in (p, shared_path(film)) for x in open(q, encoding='utf-8')]:
@@ -282,26 +341,31 @@ def find(film, note, n=5, scope='film'):
                     rows.append((sc, f'{cur}:{m.group(1)}', (grp + ': ' + short)[:100]))
             continue
         name = re.findall(r'`(?:class )?(\w+)`', txt)
-        rows.append((cur, m.group(1), grp, txt.replace(' ¦ ', ' '), _words((grp + ' ' + txt).replace('_', ' ')),
-                     _words(' '.join(name).replace('_', ' ') + ' ' + re.sub(r'\.\w+$', '', cur).replace('_', ' '))))
+        head = _head(txt)
+        w = _stems(_words((grp + ' ' + head).replace('_', ' ')))
+        rows.append((cur, m.group(1), grp, txt.replace(' ¦ ', ' '), w,
+                     _stems(_words(' '.join(name).replace('_', ' ') + ' ' + re.sub(r'\.\w+$', '', cur).replace('_', ' '))),
+                     _stems(_words(txt.replace('_', ' '))) - w))
     mine = {os.path.basename(f) for f in own_files(film)}
     if scope == 'film':
         return sorted(rows, key=lambda h: (-h[0], h[1].split(':')[0] not in mine))[:n]
-    key = ('df', p, os.path.getmtime(p), len(rows))
+    key = ('df', p, os.path.getmtime(p), len(rows), 'stem+tail')
     if key not in _CACHE:
         df = {}
         for r in rows:
-            for w in r[4] | r[5]:
+            for w in r[4] | r[5] | r[6]:
                 df[w] = df.get(w, 0) + 1
         _CACHE[key] = df
     df, N = _CACHE[key], max(len(rows), 1)
     others = {m + '.py' for m in _film_mods()} - mine
     hits = []
-    for cur, ln, grp, txt, w, nw in rows:
-        got = want & (w | nw)
+    for cur, ln, grp, txt, w, nw, tail in rows:
+        got = want & (w | nw | tail)
         if not got:
             continue
-        score = sum(math.log(1 + N / df.get(x, 1)) * (2 if x in nw else 1) for x in got)
+        # R16 chat 5: a word only in the long rest of a description counts half (whole at full weight: 22 -> 17 of 27
+        # building questions, long files matched everything; at half: 22 of 27 kept, the new 10 went 3 -> 6)
+        score = sum(math.log(1 + N / df.get(x, 1)) * (2 if x in nw else 1 if x in w else TAIL) for x in got)
         # R16: the film and the kit it uses keep the lead (last week's 12 real notes: 12 of 12 with the old reach,
         # 8 of 12 when the whole project counted the same); the rest of the kit, other films and the tests only win
         # when they match clearly better (what a build needs that the film has not used yet)
@@ -425,6 +489,8 @@ def _at(txt):
 
 def _log(film, note, shot, at, res):
     from datetime import datetime
+    if os.environ.get('KITTESTS_RUNNING'):        # R16 chat 5: a kit test's lookup is not a real note (finder_use)
+        return
     d = os.path.join(ROOT, 'notes', 'logs')
     os.makedirs(d, exist_ok=True)
     top = res[0][0].split()[0] if res else '-'

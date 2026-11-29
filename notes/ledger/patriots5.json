@@ -14595,7 +14595,134 @@
    "notes": 15,
    "repeats": [
     "acting list not carried into the drawing (note 35; shots 3, 5, 6, 10) | actcheck (built chat 22)"
-   ]
+   ],
+   "steps": 38,
+   "hist_k": 117,
+   "kinds": {
+    "film-file search": 3.7,
+    "tool search": 19.9,
+    "page.py": 0.6,
+    "renders": 4.7,
+    "pictures": 2.3,
+    "reading chat records": 0.7,
+    "reading kit code": 1.0,
+    "edit results": 5.2,
+    "start-up reading": 33.2,
+    "Claude's words (thinking and writing)": 27.9,
+    "messages and reminders": 0.8
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 24,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 3,
+    "other": 3
+   },
+   "split": {
+    "usd": 2.0595,
+    "total": 2.0595,
+    "floor_k": 56,
+    "blocks": {
+     "start-up floor": 40.3,
+     "Claude's words": 24.7,
+     "new writes": 23.6,
+     "carried history": 11.5
+    },
+    "origins": {
+     "start-up floor": 40.3,
+     "Claude's words": 33.8,
+     "result: tool search": 14.3,
+     "result: film-file search": 4.8,
+     "result: pictures": 3.4,
+     "result: other": 1.2,
+     "messages and reminders": 1.0,
+     "Claude's edits": 1.0,
+     "result: renders": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 40.3,
+     "writing code": 12.4,
+     "thinking": 11.9,
+     "reading notes": 6.8,
+     "commands": 6.8,
+     "start-up and handover tools": 5.0,
+     "reading kit code": 3.5,
+     "looking at pictures": 3.4,
+     "reading film code": 2.4,
+     "writing notes": 1.9,
+     "messages to Sam": 1.7,
+     "reading chat records": 1.0,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "reading files outside the project (scratch, logs)": 0.6,
+     "renders": 0.2,
+     "the app's notices and reminders": 0.2,
+     "running checks and tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": 29,
+    "work_pct": 0.46,
+    "reads": [
+     [
+      "guides/fix-pack.md",
+      1.7,
+      0.0235
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/49e915d3-a30e-5088-bce4-ba03962186cb/scratchpad/a6/sheet.jpg",
+      1.6,
+      0.02
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/49e915d3-a30e-5088-bce4-ba03962186cb/scratchpad/p3/p3sheet.jpg",
+      1.6,
+      0.0186
+     ],
+     [
+      "source/patriots5.py",
+      1.4,
+      0.0182
+     ],
+     [
+      "notes/patriots5.md",
+      1.2,
+      0.016
+     ],
+     [
+      "source/cover.py",
+      1.5,
+      0.015
+     ],
+     [
+      "source/acting.py",
+      1.3,
+      0.0142
+     ],
+     [
+      "source/views_d.py",
+      0.6,
+      0.0063
+     ],
+     [
+      "story/status.md",
+      0.4,
+      0.0055
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/49e915d3-a30e-5088-bce4-ba03962186cb/scratchpad/p3sheet.jpg",
+      0.0,
+      0.0002
+     ]
+    ],
+    "base_pct": 18.3
+   }
   }
  ],
  "checks": {
