@@ -245,7 +245,7 @@ def gesture_at(t, order=None, beats=None):
     return a, b, u * u * (3 - 2 * u)
 
 
-def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.0):
+def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.0, bump=(0.0, 0.0, 0.0)):
     """The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
     free='L' or 'R' (note 19): only that hand talks (a left one takes each gesture's right-hand move, mirrored); the
     other is left to the caller (a fist on a bar). narrow: the talking hand's distance across from his middle scaled,
@@ -269,6 +269,7 @@ def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.
         if a != b and math.dist(pa, pb) > 60:   # chat 17 (pre-flight, 21.46 s: the straight line from 'open' down to the fist
             arc = math.sin(math.pi * u)   # folded his elbow across his chest): a hand travels on an arc out to his
             tgt = (tgt[0] + (-1 if sd == 'L' else 1) * ARC_OUT * arc, tgt[1], tgt[2] + ARC_FWD * arc)   # side
+        tgt = (tgt[0] + (-1 if sd == 'L' else 1) * bump[0], tgt[1] + bump[1], tgt[2] + bump[2])   # the word's beat
         shape = sa if u < 0.5 else sb
         # elbows out: hands inside his shoulders' width (the rig's check: an elbow never folds across the chest)
         V.arm_to(j, sd, tgt, 'out', shape)
@@ -515,6 +516,12 @@ P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow
         dict(brow_up=0.02, lid4=0.35, look=-1.0, lopsided=0.5), -20.0, 0.1)]                     # a sly look back
 
 
+# actcheck (chat 25, travel 1.59): the hands bounce on each syllable of "Al-la-hu" and punch up twice on "Ak-bar!",
+# before the held pose (the right hand, a beat behind, takes every other one): seconds from "Akbar"
+PUMP10 = (-0.85, -0.65, -0.45, -0.25, 0.05, 0.15, 0.35, 0.45)   # left, right, left, ... (each hand: [i::2])
+PUMP10_UP = 70.0
+
+
 def _p10(t, oh, akbar):
     """(index, (pose before, pose after, 0..1 eased)) for the Patriot in shot 10 (P10), each move over 0.2 s."""
     ts = [(oh if w == 'oh' else akbar) + d for w, d, *_ in P10]
@@ -598,6 +605,7 @@ def boat_acts(oh=None, akbar=None):
             # hand moving on an arc (staggered: the left leads), eyes darting between the officers and his crew:
             # "Oh" caught, palms out; "uh" a finger up, eyes up, stalling; "Allahu" palms up, presenting; "Akbar" both
             # hands thrust up over his head, eyes shut tight (committing), held; then a sly glance: did it work?
+            import moves as MV
             k, (pa, pb, e) = _p10(t, oh, akbar)
             a = {'head_yaw': 45.0 + pa[2] + (pb[2] - pa[2]) * e}
             a['nod'] = _q(pa[3] + (pb[3] - pa[3]) * e - 0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
@@ -610,6 +618,8 @@ def boat_acts(oh=None, akbar=None):
                 arc = 4 * ee * (1 - ee)                                          # out and forward at mid-move
                 p = tuple(q0 + (q1 - q0) * ee for q0, q1 in zip(p0[0], p1[0]))
                 p = (p[0] + (-1 if sd == 'L' else 1) * 30.0 * arc, p[1], p[2] + 25.0 * arc)
+                pump = MV.word_beat(t, [akbar + d for d in PUMP10[i::2]] if akbar is not None else [], fall=0.2)
+                p = (p[0] + (-1 if sd == 'L' else 1) * 20.0 * pump, p[1] - PUMP10_UP * pump, p[2] + 20.0 * pump)
                 arms[sd] = (tuple(_q(v, 6.0) for v in p), 'out', p1[1] if ee > 0.5 else p0[1])
             a['arms'] = arms
         return a

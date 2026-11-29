@@ -14,7 +14,7 @@ darting).
 
 MAP
   sample 40 ........ track(film, who, t0, t1, fps): per time, each part's box, centre and far point (the hand end of
-                     an arm: the arm pixel furthest from the body's centre) and a small grey copy of the head (the face)
+                     an arm: hand_end, the arm pixel furthest from the body's centre, or from the frame edge cutting it) and a small grey copy of the head (the face)
   measure 90 ....... energy(track): hand beats a second (a hand moving more than BEAT_HH head-heights in a third of a
                      second, counted once per move), hand travel a second, head travel, face changes (the head's own
                      drawing changing inside its box: eyes, brows, mouth)
@@ -67,6 +67,20 @@ def _parts(items, who):
     return out
 
 
+def hand_end(xs, ys, bc, fw, fh):
+    """The hand end of an arm's pixels: the pixel furthest from the body's centre bc; but an arm cut by the frame's
+    edge (a close-up: the shoulder off the picture) has its root at that edge, so its hand end is the pixel furthest
+    from where it leaves the frame (chat 25: in Patriots 5's shot 3 close-up the old rule measured the frame's edge,
+    so the Patriot's fists on the bars, and any move of them, were never seen)."""
+    edge = (xs <= 0) | (ys <= 0) | (xs >= fw - 1) | (ys >= fh - 1)
+    if edge.sum() >= 3:
+        rx, ry = xs[edge].mean(), ys[edge].mean()
+    else:
+        rx, ry = bc
+    i = int(np.argmax((xs - rx) ** 2 + (ys - ry) ** 2))
+    return (float(xs[i]), float(ys[i]))
+
+
 def track(film, who, t0, t1, fps=6):
     import cover
     rows = []
@@ -82,12 +96,11 @@ def track(film, who, t0, t1, fps=6):
         r = dict(t=float(t), hh=hh, head=(h['xs'].mean(), h['ys'].mean()))
         body = p.get('body')
         bc = (body['xs'].mean(), body['ys'].mean()) if body else r['head']
+        fh, fw = _fr.shape[:2]
         for arm in ('armL', 'armR'):
             if arm in p:
                 a = p[arm]
-                d = (a['xs'] - bc[0]) ** 2 + (a['ys'] - bc[1]) ** 2
-                i = int(np.argmax(d))
-                r[arm] = (float(a['xs'][i]), float(a['ys'][i]))
+                r[arm] = hand_end(a['xs'], a['ys'], bc, fw, fh)
         from PIL import Image
         # the face's drawing, not its outline: the head layer's own pixels (eyes, brows, mouth) at a fixed size
         px = h['px'][..., :3].mean(axis=2) * h['mask']
