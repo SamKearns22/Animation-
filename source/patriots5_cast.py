@@ -514,13 +514,14 @@ P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow
        ('oh', 0.35, _LOW10, dict(_WIDE10, look=-1.0), -25.0, -0.1, 0.28),
        ('oh', 0.7, _LOW10, dict(_WIDE10, look=1.0), 25.0, -0.1, 0.32),
        # "Allahu Akbar": straight at the camera, the right fist up into the air. His
-       # right is the far side: drawn in front of him, from his
-       # shoulder forwards and up, the fist clear in front of his face (Sam's pick, 29 Nov: "forwards and up"); the left stays low
-       ('akbar', -0.95, {'L': _LOW10['L'], 'R': ((40.0, -280.0, 320.0), 'fist')},
+       # right is the far side: forwards and up. It is his FAR arm:
+       # drawn behind his body it comes out from behind his chest and rises clear in front of his face (drawn over his
+       # body it grew out of the middle of his chest, Sam 29 Nov); the left stays low
+       ('akbar', -0.95, {'L': _LOW10['L'], 'R': ((60.0, -300.0, 380.0), 'fist')},
         dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.75),
-       ('akbar', -0.2, {'L': _LOW10['L'], 'R': ((40.0, -330.0, 350.0), 'fist')},                  # up on "Akbar"
+       ('akbar', -0.2, {'L': _LOW10['L'], 'R': ((60.0, -350.0, 400.0), 'fist')},                  # up on "Akbar"
         dict(brow_up=0.05, lid4=0.1, frown=0.04, look=0.0), TO_CAMERA10, 0.1, 0.3),
-       ('akbar', 0.1, {'L': _LOW10['L'], 'R': ((40.0, -315.0, 340.0), 'fist')},                  # settles, held
+       ('akbar', 0.1, {'L': _LOW10['L'], 'R': ((60.0, -335.0, 392.0), 'fist')},                  # settles, held
         dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.3)]
 P10_STAGGER = 0.1        # the right hand starts this share of each move after the left
 
@@ -635,8 +636,8 @@ def boat_acts(oh=None, akbar=None):
                 p = (p[0] + (-1 if sd == 'L' else 1) * 25.0 * arc, p[1], p[2] + 20.0 * arc)
                 arms[sd] = (p, 'out', p1[1] if ee > 0.5 else p0[1])
             a['arms'] = arms
-            if akbar is not None and t >= akbar - 0.95 + 0.2:   # note 43: the raised right arm, in front of him
-                a['arm_front'] = ('R',)
+            arms.pop('L', None)          # note 43 (Sam, 29 Nov: the left arm was stuck flat down his vest): his near
+            #                              hand keeps its grip on the boat's edge the whole line
         return a
     fns = dict(Darren=darren, Gaz=gaz, Lee=lee, Wayne=wayne, Dean=dean, Nick=nick, Kev=kev, Patriot=patriot)
     return [fns[n] for n in BOAT_ORDER]
