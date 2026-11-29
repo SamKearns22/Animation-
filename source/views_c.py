@@ -159,6 +159,13 @@ class Pitched:
 WHITE = (250, 250, 248)                       # the whites of the eyes, in every head the kit draws
 
 
+def _is_white(fill):
+    """An eye's white: WHITE or within a shade of it. The house head (faces.eye) paints (250, 250, 247): the recorder
+    asked for WHITE exactly and so never saw a house head's eyes, front or turned (Disgraced, Sam 29 Nov: "make sure
+    Huw is actually looking at the person": the look check had no pupils to measure)."""
+    return all(abs(int(a) - b) <= 3 for a, b in zip(fill[:3], WHITE))
+
+
 def _split_long(pts, most=10.0):
     """A closed outline with every edge longer than `most` head units cut into equal pieces (never shorter than
     most/2, so the line's joins stay as they were drawn)."""
@@ -208,7 +215,7 @@ class Eyes(B.Pen):
         if fill is None or len(fill) < 3:
             return
         q = np.array([self.pen.cam.P(*v) for v in pts], float)
-        if tuple(fill[:3]) == WHITE:
+        if _is_white(fill):
             self._white = q
         elif self._white is not None and line is None and tuple(fill[:3]) == tuple(INK[:3]):
             w = self._white

@@ -603,3 +603,52 @@ print(' '.join(map(str, out)))
         return False, f'did not draw: {r.stderr[-300:]}'
     ok = all(x < 20 for x in new) and sum(x > 300 for x in old) >= 4
     return ok, f'lighter-box px with the band {new}; without (Patriots 3 look) {old}'
+
+
+# ------------------------------------------------------------------------------------------------ Disgraced, 29 Nov
+@test
+def turned_mouth_not_long():
+    """Rule 30, a repeat note (Sam, 29 Nov, Disgraced: "I really don't like the static lips on our 3/4 animation
+    figures -- it was the same with May in Open Wounds. They are long and weird."). The turned head carried the
+    front's measured lip width onto the turned face, flat: Huw's resting lips ran 46% across his face, the far corner
+    3% from the far cheek's edge. turnhead.mouth_frame (the teeth's arch, TURN_MW) and Wrapped (talking shapes carried
+    round the head) fix it; turnhead.mouth_seen_faults sees it. Fails on the old drawing, passes on the new."""
+    import disgraced as D
+    import turnhead as TH
+    new = D.mouth_faults()
+    keep = TH.mouth_frame
+    TH.mouth_frame = lambda f, L: (f, L)                     # before 29 Nov: the face's own frame, the measured width
+    try:
+        old = D.mouth_faults()
+    finally:
+        TH.mouth_frame = keep
+    return not new and len(old) >= 2, f'new: {new[:1] or "no fault"}; old: {len(old)} fault(s), e.g. {old[:1]}'
+
+
+@test
+def turned_eyes_on_target():
+    """Rule 43 and Disgraced note 2 (Sam, 29 Nov: "make sure that Huw is actually looking at the person he's
+    interacting with"). The look check took a turned face's side alone, never its pupils, and the eye recorder never
+    saw a house head's eyes (their white is (250, 250, 247), it asked for 248 exactly): Huw's head turned to the
+    journalist passed with his pupils pushed the other way. Fails on his old look (-0.6), passes on the fixed one."""
+    import disgraced as D
+    import filmkit
+    real = D.state
+
+    def old(w, t):
+        sp, j = real(w, t)
+        if w == 'h' and sp['look'] == 0.3:
+            sp['look'] = -0.6
+        return sp, j
+    got = {}
+    for name, st in (('new', real), ('old', old)):
+        D.state = st
+        filmkit.EYES.clear()
+        try:
+            for i in range(24):
+                D.frame_at(i * 0.25)
+        finally:
+            D.state = real
+        got[name] = filmkit.check_eyelines(allow=D.LOOK_AWAY)
+    ok = not got['new'] and any('eyes turned away' in x for x in got['old'])
+    return ok, f'new: {got["new"][:1] or "no fault"}; old: {got["old"][:1] or "not caught"}'

@@ -68,7 +68,9 @@ def _pose(sp, name, beat=0.0, target=None):
         return _orig_pose(sp, name, beat, target)
     g = _orig_pose(sp, 'palm_open', beat, target)
     dy = 45.0 * beat
-    g.update(wrL=(-150, 150 + dy, 300), elL=(-210, 250, 60), wrR=(150, 150 + dy, 300), elR=(210, 250, 60))
+    # both hands out in front of the chest, side by side (chat 4: from the two-shot's turned angle the old near hand
+    # sat tucked on his chest and read as nothing: "one-armed", critique hunts 1-2; four poses tried side by side)
+    g.update(wrL=(-60, 170 + dy, 360), elL=(-190, 280, 150), wrR=(130, 170 + dy, 340), elR=(220, 280, 130))
     g['hand'] = {'L': 'palm', 'R': 'palm'}
     return g
 
@@ -161,7 +163,11 @@ def state(who, t):
             if 0 <= u <= 1:
                 nod += math.sin(math.pi * u) * (6.0 if i in (1, 14) else 3.0)
         base['head_dy'] = base.get('head_dy', 0.0) + nod * 2.0
-        sp['mood'] = 'smile' if t < 3.8 or L[14]['start'] - .5 < t else 'neutral'
+        # the lips' own channel (sp['mood'] is read by no head kit: the lips never moved, Sam's "static lips"):
+        # a closed-lip smirk, one corner up, when he is pleased with himself (acting list: line 1 listening, the
+        # end of the legacy line, the silence and the last line)
+        sp['smirk'] = 0.6 * max(_trap(t, -1, 0, 3.4, 3.9), _trap(t, L[5]['end'] - .2, L[5]['end'] + .2, 20.6, 21.0),
+                                _trap(t, L[13]['end'], L[13]['end'] + .6, DUR + 5, DUR + 6))
     j = C.realize(sp, seat, C.idle(base, t, 3 if me else 5, talking=_say(who, t)))
     # hands: the journalist shapes each word of "I, am, a" with open hands; Huw lifts a hand on "repeat"
     g, beat = 0.0, 0.5
@@ -182,9 +188,13 @@ def state(who, t):
     shape = mouths.at(TRACK[who], t)
     sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     sp['blink'] = F.blinking(t, BLINKS[who])
-    sp['look'] = 0.6 if me else -0.6
+    # eyes on the other person. The turned head reads look in its OWN frame (+ towards where the face points;
+    # the kit adds 0.3 for that), not on screen: Huw's -0.6 put his pupils on the far side, away from the journalist
+    # (measured +0.11 on screen, the journalist on his left; Sam 29 Nov, note 2: "make sure Huw is actually looking
+    # at the person he's interacting with"). Both faces point at each other, so both look the same way: +0.3.
+    sp['look'] = 0.3
     if not me and L[5]['start'] + .6 < t < L[5]['start'] + 2.2:       # "I would describe..." the considering look
-        sp['look'], sp['gaze_dy'] = -0.3, -3.5
+        sp['look'], sp['gaze_dy'] = -0.6, -1.6                       # up and away from him (face frame), then back
     return sp, j
 
 
@@ -205,11 +215,72 @@ def frame_at(t):
         ppm = v['lens'] / d
         k = ppm * 0.00152
         ny = v['horizon'] + v['up'] * ppm - 928 * k
-        V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+        j2 = V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+        _eyeline(w, t, view, 540 + x * ppm, ny, j2)
     f = PL.painter(D, view, 'front')
     if f:
         f(img, cam, t)
     return img.convert('RGB')
+
+
+# rule 43: who each one looks at, and where that is from each camera (views' yaw: + screen right). Two-shot: the
+# other chair straight across (90); a single: the other one just off the frame's edge beside the lens, as the
+# chairs are turned (65). The considering look on line 6 is away on purpose (acting list).
+AIM = {('two', 'j'): 90.0, ('two', 'h'): -90.0, ('jour', 'j'): 65.0, ('huw', 'h'): -65.0}
+LOOK_AWAY = [('huw', LINES[5]['start'] + .5, LINES[5]['start'] + 2.3, 'acting list line 6: eyes drift up as if '
+              'thinking, then settle on him')]
+
+
+def _eyeline(w, t, view, x, y, j2):
+    import filmkit
+    if (view, w) not in AIM:
+        return
+    other = 'huw' if w == 'j' else 'journalist'
+    aim = AIM[(view, w)]
+    filmkit.eyeline(WHO[w], t, (x, y), (math.copysign(1, aim), 0.0), (x + 1000 * math.copysign(1, aim), y),
+                    aim=aim, drawn=j2 if isinstance(j2, dict) else None, at=other)
+
+
+def audits(step=0.25):
+    """Pre-flight's film audit (preflight.py calls it): the eyelines on every quarter second (rule 43, now
+    measuring turned faces' pupils: Sam 29 Nov, note 2) and the turned mouths at rest, one per shot and person
+    (turnhead.mouth_seen_faults: Sam 29 Nov, note 1). Returns faults."""
+    import filmkit
+    filmkit.EYES.clear()
+    for i in range(int(DUR / step)):
+        frame_at(i * step)
+    faults = filmkit.check_eyelines(allow=LOOK_AWAY)
+    return faults + mouth_faults()
+
+
+def mouth_faults():
+    """Each person's closed mouth in each shot they are in, drawn with and without it (turnhead.mouth_seen_faults)."""
+    import numpy as np
+    import turnhead as TH
+    out, real_state, real_mouth = [], state, TH.mouth
+    for view, a, b in SHOTS:
+        t = (a + b) / 2
+        for who, x, d, yaw in SHOT_VIEWS[view]:
+            w = 'j' if who == 'journalist' else 'h'
+
+            def st(w2, t2, w=w):
+                sp, j = real_state(w2, t2)
+                sp['blink'] = False
+                if w2 == w:
+                    sp['mouth'] = 'set'
+                return sp, j
+            globals()['state'] = st
+            try:
+                with_m = np.asarray(frame_at(t))
+                TH.mouth = lambda p, f, L, sp, lip_c, rest, _w=WHO[w]: (False if sp.get('who') == _w or
+                                                                         _w in str(sp.get('name', '')).lower() else
+                                                                         real_mouth(p, f, L, sp, lip_c, rest))
+                without = np.asarray(frame_at(t))
+            finally:
+                globals()['state'], TH.mouth = real_state, real_mouth
+            faults, _ = TH.mouth_seen_faults(with_m, without, facing_right=yaw > 0)
+            out += [f'MOUTH: {who} in {view} at {t:.1f} s: {f} (rule 30, Sam 29 Nov)' for f in faults]
+    return out
 
 
 def clip(out, t0, t1, fps=12, small=True):
