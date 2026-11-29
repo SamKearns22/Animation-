@@ -13,3 +13,6 @@ Could you explain a bit more about the face measure that you're talking about? I
 ### 2026-11-29T18:30:38
 Shot one. The lighting still isn't making sense because the light is still coming from the character's head as a source. I just think that area needs to be brighter with moonlight. And then the patriot raises his head and there's just a bit more illumination around him so we can see him better. It doesn't make any sense for his head to be producing light in any way, which is what I told you before. In shot 3, he opens his eyes psycho-wide and then sort of closes them drunkenly 1 second afterwards, and it looks really weird and confusing. Also in shot 3, I had asked you to put Nick's head beneath the Patriot's ass to make the joke work that Nick's head is up my ass, but Nick's head is still on the wrong side of the Patriot. Can you do that? Is that a problem?
 
+### 2026-11-29T18:31:11
+Continue the work here for now.
+
