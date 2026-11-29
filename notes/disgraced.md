@@ -82,15 +82,17 @@ Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikime
 ## Acting list (rule 74; sent to Sam 29 Nov; "Acting notes sent to Sam: 29 Nov")
 | line | who | shot and why | face | body | lands on |
 |---|---|---|---|---|---|
-| 1 "Would you describe yourself as a paedophile?" | journalist | two-shot: sets the room and the two men | steady, tired, professional, eyes on Huw | still, hands on armrests, a small lean towards Huw | "paedophile" |
+| 1 "Would you describe yourself as a paedophile?" | journalist | two-shot: sets the room and the two men | steady, alert, professional, eyes on Huw (not tired: Sam 29 Nov) | still, hands on armrests, a small lean towards Huw | "paedophile" |
 | 1 (silent) | Huw | two-shot | pleasant, composed, a hint of a smile | still, relaxed, chin up | |
 | 2 "Yes, I am a broadcaster." | Huw | single: the evasion is the joke | smugly sincere, eyes straight at the journalist | chin up, slow nod on "broadcaster" | "broadcaster" |
-| 3 "That's not what I asked you." | journalist | single: the reaction | tired, patient, one brow up | small head shake | "not" |
+| 3 "That's not what I asked you." | journalist | single: the reaction | calm, patient, one brow up (not tired) | small head shake | "not" |
 | 4 "Oh, I'm sorry, could you repeat that?" | Huw | single | stalling act, innocent eyes, a small blink | head tilts, a hand lifts off the armrest and back | "repeat" |
 | 5 "I asked you whether you consider yourself a paedophile." | journalist | single (Sam's pick) | firm, slower, more weight | leans in | "paedophile" |
 | 6 "I would describe my legacy... successful and accomplished." | Huw | single: the considering look | eyes drift up and to the side as if thinking, then settle, proud | chin lifts a little | "successful", "accomplished" |
-| 7 "Okay, Huw, say it with me. I," | journalist | two-shot (return) | exasperated, cracking | both hands up shaping each word, one beat per word | "I" |
+| 7 "Okay, Huw, say it with me. I," | journalist | two-shot (return) | first real exasperation, tiredness starts here (Sam: tired only in the last part) | both hands up shaping each word, one beat per word | "I" |
 | 7 "I." / "Am." / "A." | Huw | two-shot | eager, obedient, then blank | copies with a small nod per word | each word |
 | 7 "Paedophile." / "Broadcaster." | journalist then Huw | two-shot | journalist: pleading; Huw: calm | journalist's hands drop; Huw's chin up | "Broadcaster" |
 | 8 silence ~2 s | both | Huw single then two-shot (Sam: both) | journalist: defeated; Huw: looks at him, quietly proud | journalist slumps a little | |
 | 8 "Really, really good broadcaster." | Huw | single | quietly proud | one slow nod | "good" |
+
+Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tiredness only in the last part (shots 7-8). Acting list rows changed to match.
