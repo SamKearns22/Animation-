@@ -55,3 +55,6 @@
 2026-11-29T21:18+00:00	e65a0dbf	sam	Override
 2026-11-29T21:19+00:00	e65a0dbf	skipped	model guard (finish.py on claude-opus-5-5)
 2026-11-29T22:01+00:00	e65a0dbf	skipped	model guard (finish.py on claude-opus-5-5)
+2026-11-29T22:59+00:00	e65a0dbf	sam	Override
+2026-11-29T22:59+00:00	e65a0dbf	skipped	model guard (finish.py on claude-opus-5-5)
+2026-11-29T22:59+00:00	e65a0dbf	skipped	finish REFUSED (acting, rule 74): the acting check ran on older code: python3 source/actcheck.py patriots5 (about 10 min)

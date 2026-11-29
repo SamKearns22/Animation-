@@ -68,3 +68,40 @@ We now have systems in place for saving as you go. So why restart
 ### 2026-11-29T22:13:37
 Y.
 
+### 2026-11-29T22:29:38
+How long? It's been 27 mins
+
+### 2026-11-29T22:30:29
+Continue. Not sure why render time for animatics has ballooned so much.
+
+### 2026-11-29T22:57:14
+It's been 55 mins
+
+### 2026-11-29T22:59:29
+Override
+
+### 2026-11-29T23:16:59
+Almost ready.
+
+1. The lighting in shot 1 is good now. But it is inconsistent with the lighting in following shots in the same location. All different lighting styles. Make 1 the main style and apply consistency.
+
+2. Shot 1 DT doesn't flow into shot 2 anymore -- have shot 2 pick up from exactly where DT leaves off in 1 and give him some energy and speed as he moves up.
+
+3. I've decided that the eyes of P and some of the other members of his crew are too big and don't match the style of our other characters and recent films. Please look at how the character is drawn in previous Patriot films with eye shape colour and expressions and implement to the new drawing style accurately. They look too large at the moment, doll-like, a bit chibi. Doesn't match DT or the guards.
+
+### 2026-11-29T23:23:20
+Explain 1 in deta
+
+### 2026-11-29T23:23:41
+Detail
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-11-29T23:24:06
+Do we have rules like these two already? So we can fold them into something that exists, or do they need to be created from scratch?
+
+### 2026-11-29T23:24:35
+Can I just ask, what do you mean doing it by hand? Because you don't have a hand.
+
+### 2026-11-29T23:25:14
+Yeah, okay.
+

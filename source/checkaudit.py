@@ -148,7 +148,8 @@ def should_have_caught(root=ROOT):
         hdr = None
         for line in open(p, encoding='utf-8', errors='replace'):
             if line.startswith('|') and 'should have caught' in line.lower():
-                hdr = [x.strip().lower() for x in line.strip().strip('|').split('|')]
+                h = [x.strip().lower() for x in line.strip().strip('|').split('|')]
+                hdr = h if 'should have caught' in h else None   # a prose row that mentions it is no header
                 continue
             if hdr and line.startswith('|') and not line.startswith('|-'):
                 cells = [x.strip() for x in line.strip().strip('|').split('|')]

@@ -1,0 +1,19 @@
+# Sam's messages, chat cse_01GznaATrDWFXvhkoFFymSKK (handover.py log)
+
+### 2026-11-29T23:35:18
+Run an audit on all automated checks (every category of check) across the entire animation project. Find out where they can be combined or streamlined to be more cost effective, intelligent, useful and time saving. Delete those that serve no purpose.
+
+### 2026-11-29T23:40:27
+Open Wounds is posted and closed
+
+### 2026-11-29T23:41:09
+Is this the most comprehensive plan you can think of for the parameters I've laid out or are these just the easy answers?
+
+### 2026-11-29T23:41:48
+Y and revise recommendations, explain them very clearly too
+
+### 2026-11-29T23:46:08
+Of the 124 rules in the rulebook, only 54 have a working check behind them. 27 could be built but haven't been. 24 can't be checked yet.
+
+In the past, I've made a rule review where every rule has to have a working check to enforce them, and you told me that, and then we ran a task where you ensured that every rule did and said it had been done. So this is surprising news to me.
+
