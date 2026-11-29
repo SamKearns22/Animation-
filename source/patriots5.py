@@ -173,8 +173,29 @@ NOD3 = word_at(3, 'boss') - T0['3']                          # shot 3: the nod o
 OH = LINES[7]['start'] - T0['10']                            # shot 10: "Oh": the startle, the boat freezes
 AKBAR = word_at(8, 'Akbar') - T0['10']                       # ... "Akbar": his hands go up, the nods
 INVISIBLE = word_at(6, 'invisible') - T0['6']                # shot 6: Danny leans in
+# note 19 (Sam, 29 Nov: "more expression with the Patriot's eyes ... check Patriots 3"): his eyes act each phrase
+# (shot-relative time, the face from there on; eased over EYE_MOVE s): look -1..1 is his pupils left..right
+EYES6 = [(0.0, dict(brow_up=0.03, lid4=0.05, look=0.0)),                             # eager, proud
+         (word_at(6, 'watching') - T0['6'], dict(brow_up=0.055, lid4=0.0, look=0.0)),  # wide: "we've been watching"
+         (word_at(6, 'plan') - T0['6'] - 0.2, dict(brow_up=-0.01, lid4=0.4, look=0.0)),   # the squint: "a plan"
+         (word_at(6, 'means') - T0['6'] - 0.3, dict(brow_up=0.0, lid4=0.3, look=-0.8)),   # a glance left ...
+         (word_at(6, 'means') - T0['6'] + 0.15, dict(brow_up=0.0, lid4=0.3, look=0.8)),   # ... and right
+         (word_at(6, 'infiltration') - T0['6'], dict(brow_up=-0.015, lid4=0.45, look=0.0)),   # narrow, sly
+         (INVISIBLE - 0.1, dict(brow_up=0.065, lid4=0.0, look=0.0)),                      # wide: "invisible"
+         (word_at(6, 'authorities') - T0['6'] - 0.2, dict(brow_up=0.01, lid4=0.4, look=0.5, lopsided=0.5))]   # knowing
+EYE_MOVE = 0.18
+BAR_HAND = ((-100.0, -55.0, 55.0), 'fist')                   # shot 6: his left fist round a bar (shot 3's grip)
+
+
+def eyes6(u):
+    """The Patriot's eyes in shot 6 at shot time u (EYES6, eased; blinks from head_life stay on top)."""
+    k = max([i for i, (a, _) in enumerate(EYES6) if a <= u] or [0])
+    a = EYES6[k - 1][1] if k > 0 else EYES6[0][1]
+    b = EYES6[k][1]
+    e = _seg(u, EYES6[k][0], EYES6[k][0] + EYE_MOVE)
+    return {key: a.get(key, 0.0) + (b.get(key, 0.0) - a.get(key, 0.0)) * e for key in set(a) | set(b)}
 GEST6 = [(0.0, 'open')] + [(word_at(6, w) - T0['6'] + d, g) for w, d, g in (   # shot 6's hands, each on its word
-    ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
+    ('watching', -0.1, 'temple'), ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
     ('invisible', -0.1, 'wide'), ('authorities', -0.15, 'hush'))]
 
 
@@ -399,8 +420,9 @@ def shot5(t):
 
 def shot6(t):
     u = t - T0['6']
-    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6)
-    sp.update(brow_up=0.02, lid4=0.25)                               # proud, conspiratorial
+    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=0.55)   # the free hand talks in front
+    sp.update(eyes6(u))                                              # of his face, inside the window                                              # note 19: his eyes act each phrase
+    V.arm_to(j, 'L', BAR_HAND[0], 'out', BAR_HAND[1])                # one fist on a bar, the free hand talks
     sp['head_life'] = head_life('patriot')
     nod = 0.18 * max(0.0, math.sin(2 * math.pi * (u - 1.0) / 2.6)) if 1.0 < u < 6.2 else 0.0   # slow nods
     lean = 0.06 * _seg(u, INVISIBLE - 0.3, INVISIBLE + 0.3)          # m nearer the window on "invisible"

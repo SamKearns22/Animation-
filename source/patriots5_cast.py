@@ -220,6 +220,7 @@ GESTURES = {   # (left hand, right hand) targets, torso frame (x across, y down 
     'chop2': (((-60, 40, 30), 'fist'), ((20, -105, 55), 'palm')),        # ... chopping down to his chin
     'wide':  (((-82, -175, 45), 'palm'), ((82, -175, 45), 'palm')),      # "completely invisible": spread by his eyes
     'hush':  (((-60, 40, 30), 'fist'), ((0, -112, 55), 'point')),        # "British authorities": a finger to the mask
+    'temple': (((-60, 40, 30), 'fist'), ((70, -205, 40), 'point')),      # "watching your videos": a tap at his temple
 }
 GESTURE_ORDER = ['open', 'point', 'chop', 'chop2', 'wide', 'hush']
 GESTURE_HOLD, GESTURE_MOVE = 0.9, 0.3
@@ -244,13 +245,26 @@ def gesture_at(t, order=None, beats=None):
     return a, b, u * u * (3 - 2 * u)
 
 
-def patriot_talk(t, mood='talking', order=None, beats=None):
-    """The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it)."""
+def patriot_talk(t, mood='talking', order=None, beats=None, free=None, narrow=1.0):
+    """The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
+    free='L' or 'R' (note 19): only that hand talks (a left one takes each gesture's right-hand move, mirrored); the
+    other is left to the caller (a fist on a bar). narrow: the talking hand's distance across from his middle scaled,
+    to keep it in front of his face inside a narrow window."""
     import views as V
     sp, j = patriot(mood)
     a, b, u = gesture_at(t, order, beats)
+
+    def pair(name):
+        g = GESTURES[name]
+        (p, sh) = g[1]
+        r = ((p[0] * narrow, p[1], p[2]), sh)
+        if free == 'L':
+            return (((-r[0][0], p[1], p[2]), sh), g[1])
+        return (g[0], r) if free == 'R' else g
     for k, sd in enumerate(('L', 'R')):
-        (pa, sa), (pb, sb) = GESTURES[a][k], GESTURES[b][k]
+        if free and sd != free:
+            continue
+        (pa, sa), (pb, sb) = pair(a)[k], pair(b)[k]
         tgt = tuple(pa[i] + (pb[i] - pa[i]) * u for i in range(3))
         if a != b and math.dist(pa, pb) > 60:   # chat 17 (pre-flight, 21.46 s: the straight line from 'open' down to the fist
             arc = math.sin(math.pi * u)   # folded his elbow across his chest): a hand travels on an arc out to his
