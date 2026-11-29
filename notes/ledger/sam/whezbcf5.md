@@ -3,3 +3,9 @@
 ### 2026-11-29T18:03:07
 I don't think I can afford to build these films on Opus High anymore. It's just become so expensive, triple the costs per film from the project's beginning. I don't know what to do.
 
+### 2026-11-29T18:05:55
+1. What will be the implications 
+2. How long are current instructions?
+3. Are you sure that is more economical than the cost-watch and handover scheme you designed.
+4. We honestly have so many tests now that I can't fathom the consequences of doing that.
+
