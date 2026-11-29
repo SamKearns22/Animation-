@@ -1,0 +1,113 @@
+# R16: trim the start-up reading and Claude's own writing (Sam's "Do it", 29 Nov)
+
+Kind: tool job (shared, every film). No film, shot, camera or beat touched. Part 1 only (measure, propose); nothing
+cut before Sam's Y.
+
+## Brief checklist (Sam's asks)
+- [x] 1. Measure what a chat reads at start, item by item, for 4-5 recent chats from different stages.
+- [x] 2. Rank the items; propose cuts, each with what is lost, what is gained, and the kit test that would catch harm.
+- [x] 3. Report to Sam in plain words, numbered questions, a Lost:/Added: line each. Nothing cut before his Y.
+
+## Estimate
+Predicted 2-4% of a week. This chat: about 45 steps, Opus.
+
+## 1. What a chat reads before its first step (this chat, 29 Nov: 98,070 tokens, exact, from its own record)
+Sizes from the chat record in characters; tokens at about 3.7 characters a token for prose and 2.5 for tool names
+(checked against this chat's own steps). Tool descriptions are not in the record: they are the remainder.
+
+| Item | Chars | ~Tokens | Who controls it |
+|---|---|---|---|
+| The app's own tool descriptions (chats, artifacts, shell, files, ~70 tools) | not recorded | ~68,000 | the app (Anthropic) |
+| The app's own instructions (system prompt) | 17,259 | ~4,700 | the app |
+| Firecrawl web connector (4 loaded tools, notes, 30 names) | ~20,000 | ~6,400 | Sam (connector) |
+| Skill list: built-in skills | 7,400 | ~2,000 | the app |
+| Skill list: "anthropic-skills" pack (pdf, docx, pptx, browsers ...) | 9,502 | ~2,500 | Sam's account |
+| TinyFish web connector (notes + 45 names) | 5,852 | ~1,900 | Sam (connector) |
+| Claude Docs connector (notes + 3 tools) | ~4,200 | ~1,300 | Sam (connector) |
+| Helper list (agents; ours are critic and namer, ~600 chars) | 5,513 | ~1,500 | the app (+ ours) |
+| **CLAUDE.md** | 18,871 | **~5,100** | **us** |
+| Start-up hook (branch list) | 1,081 | ~300 | us |
+| The handover message that opened the chat | 1,756 | ~500 | us |
+| Date, model, environment notes | ~2,000 | ~600 | the app |
+
+**Ours is about 6,000 of 98,000 (6%).** The jump from 83-85k (before 28 Nov, every chat in the 01J1JB7 family) to
+93-98k (from 28 Nov, the 01Gzna family; Sonnet 83k -> 93k) is about 12,000 tokens, which matches the three web
+connectors plus the anthropic-skills pack arriving: they are the only new items in the list.
+
+Then the start ritual each chat runs (measured): `handover.py start` prints 7,951 chars (~2,200 tokens); the job-pack
+section 800-4,500 chars (~200-1,200); the film's Where things stand ~2,900 chars (~800); status 222 chars. ~4,000 tokens.
+
+## 2. What the start-up costs, in the ledgers (8 chats, four stages)
+| Chat | Stage, model | Steps | % of week | Floor k | Floor share of chat | Steps to first work | % of week before work | Read before work (k) |
+|---|---|---|---|---|---|---|---|---|
+| P5 plan | plan, Opus | 204 | 3.84 | 83 | 21.8% | 5 | 0.10 | 2 |
+| P5 notes | notes, Opus | 88 | 1.90 | 83 | 25.8% | 40 | 0.62 | 33 (old film code, pictures) |
+| P5 sets | sets, Opus | 124 | 2.30 | 97 | 25.7% | 26 | 0.60 | 11 |
+| P5 chat 14 | build, Opus | 114 | 2.48 | 97 | 21.9% | 18 | 0.29 | 8 |
+| P5 fix | fix, Opus | 60 | 0.86 | 97 | 36.7% | 26 | 0.38 | 6 |
+| P5 places | build, Opus | 42 | 0.68 | 98 | 29.2% | 17 | 0.32 | 12 |
+| cost-spike tool | tool, Opus | 121 | 2.29 | 85 | 22.5% | 28 | 0.44 | 25 (face code) |
+| P5 animatic | routine, Sonnet | 4 | 0.05 | 93 | 14.5% | - | - | 2 |
+
+Patriot 5, all 20 recorded chats, share of cost: start-up reading 22.6%; thinking 17.6%; writing code 11.3%; messages
+and reminders 11.0% (37.5% in chat 14, 23.6% in the plan chat: not yet explained); reading kit code 7.6%; commands
+5.8%; reading notes 4.5%; pictures 4.4%; writing notes 3.3%; messages to Sam 1.7%.
+
+Findings, ranked by what they cost a chat:
+1. **Claude's own words, 35-40%** (thinking, code, commands, notes). The biggest share we control.
+2. **Getting going: 17-40 steps and 0.3-0.6% of a week per Opus chat (15-30% of it) before the first real change.**
+   The rules read in that time are small (~4k); the rest is hunting in kit code and pictures the handover could name.
+3. **The start-up floor, ~22% of a chat**, but 94% of it is the app's and the account's, not ours. The 28 Nov
+   connectors add ~12k tokens to every step of every chat: ~2.5-3% of each chat (~0.05% of a week; ~1% a film).
+4. **Messages and reminders, 11% (up to 37%)**: unexplained; measure before cutting anything.
+5. CLAUDE.md, 5k tokens: halving it saves ~0.5% of a chat. Smallest lever, highest risk (rules fall out of view).
+
+## 3. Proposed cuts (for Sam's Y; nothing built)
+- C1. Turn off the unused web connectors (Sam, in claude.ai settings, Connectors): TinyFish and Claude Docs (no film
+  uses them; ~3,200 tokens a step); Firecrawl too only if he agrees reference photos can come through the built-in web
+  search (~6,400 more). Lost: those tools in every chat (Firecrawl is used for reference photos at planning).
+  Added: ~3-9k fewer tokens on every step. Test: kit test `startup_floor` reads each chat's floor from the ledger and
+  flags a chat over 90k (catches a connector coming back) and a planning chat that needed photos and had no web tool.
+- C2. A start card: `handover.py start` prints, in one step, the pack section, the handover and the exact functions
+  and lines the next step touches (from touch.py's index, named on the "For Claude" line). Lost: nothing; the chat
+  still opens files the card does not name. Added: aim 17-40 -> under 10 steps before first work (~0.2% of a week a
+  chat). Test: kit test `start_card_steps` replays saved starts (P5 notes, cost-spike tool) and fails if the card
+  misses a file that chat went on to edit; the ledger's work_step is compared over the next film.
+- C3. Shorter routine writing: on Sonnet routine stages one command per step (pre-flight + render + finish chained),
+  no thinking written out for routine steps, notes lines in the handover's own words (no restating). Lost: some
+  visible working on routine steps. Added: aim a fifth less of Claude's words there. Test: kit test
+  `routine_words` flags a routine chat whose words share is over its film's median; plain-words check unchanged.
+- C4. Measure the reminders first: split "messages and reminders" by source (Sam, the app's notices, our hooks,
+  background-job notices) in stepcost.py. Lost: nothing. Added: knowing what the 11-37% is before cutting.
+  Test: kit test on a made-up chat with one of each kind.
+- C5 (not recommended now). Move the handover and file-size detail out of CLAUDE.md into the job packs (~1.5k tokens).
+  Lost: those rules seen at every step. Added: ~0.3% of a chat. Test: kit test `rule_anchor` checks each rule's key
+  phrase is still in CLAUDE.md or in the pack the handover names.
+
+## Open
+- Guard misfire (not a slip): measuring `handover.py start` with Patriot 5's last chat as parent made chainguard tell
+  this chat to stop and hand to Sonnet (the Patriot 5 handover's Next). This chat is R16 on Opus high (the job's
+  own line); carried on. A fix for Part 2: chainguard should read the job the chat was opened for, not the film
+  named to a measuring run.
+- This chat's own waste: one look at an earlier chat's system events cost ~11k tokens (whole command texts are
+  echoed). Lesson for the fix pack: read other chats with kinds ["assistant"], limit 10.
+- story/status.md not changed: it holds Patriot 5's status, and its animatic chat is running now.
+
+- Branches named, not merged (logs or old work, none for R16): claude/trusting-babbage-a1n892 (a plain-words example,
+  bad-8-auto-29nov.md: the plain-words owner merges it), claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build,
+  claude/dreamy-fermi-vkhutz, claude/gta-chat31.
+- App cost: get_session gave no usage figure for this chat (external_metadata has none), so no appcost line.
+
+## Where things stand
+- **Locked by Sam:** no film touched; R16 cuts wait for his Y on each.
+- **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
+  check (each cut comes with its kit test); Every rule and fix is for all films.
+- **Done (29 Nov):** Part 1: start-up measured item by item (this chat, exact total 98,070), 8 chats over four stages
+  ranked from the ledgers; cuts C1-C5 proposed with Lost/Added/test. Nothing cut.
+- **Next:** after Sam's Y: Opus medium builds the cuts he picked (C2, C3, C4 in code; C1 is his own setting), each
+  with its kit test run once; then a Sonnet chat compares the next film's cost per chat with 1.9%.
+- **Needs Sam:** Y/N on C1 (and whether Firecrawl stays), C2, C3, C4; C5 left out unless he asks.
+- **Read:** guides/job-packs.md, A tool job; this file's sections 2 and 3.
+- **Open rule requests:** none.
+- **For Claude:** ledgers notes/ledger/*.json chats[].start and .split.named; reminders split: stepcost.py split(); start card: handover.py start.
