@@ -1,3 +1,3 @@
-The Patriot 5: shot 4 finished (tower, filled-in yard, no stilts); chat 13b built the gate, the boat walk and officer 2.
-Chat 14 builds the missing moves (the bunk climb first, as a clip), joins all 11 shots, then the first animatic.
-A scheduled restart at 2:01 am carries chat 14 on if usage runs out.
+The Patriot 5: chat 14 made the angled-camera drawing order shared and built the bunk climb (practice clip sent).
+Chat 15 (Opus) builds the other missing moves and joins all 11 shots; then Sonnet makes the first animatic.
+Waiting on Sam: notes on the climb clip, shot 4, eyes sheet, gate stills; the dark cell walls question.

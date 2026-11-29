@@ -11475,13 +11475,20 @@
   {
    "date": "2026-11-28",
    "spent": 35.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 35.26
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 35.26
   }
  ],
  "notes_tags": {
   "2": "none: the shoulder join (limbs.py, the arm fading into the body near the shoulder) assumes the sleeve is the jacket's cloth; a grey sleeve on a black body fades as a smear",
   "13": "-",
   "14": "-",
-  "15": "-",
   "16": "blankcheck existed (shot 4) but a practice clip runs no checks and the gate stills never went through it"
  },
  "critique": {

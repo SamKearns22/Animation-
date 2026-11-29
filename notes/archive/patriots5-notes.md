@@ -57,3 +57,5 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 | faces/tommo (6 news photos, who.txt) | Daniel Thomas: dark faded crop, short dark beard with ginger | face tool 85% (note 5) |
 
 | 12 | cast | guard2 | officer 2 a second man (Sam, 28 Nov) | new | - | - | CLOSED; still to do: look at him in the shots |
+
+| 15 | cast | Danny | Sam, 28 Nov: "DT's eyes straight-on seem like dark pits. That scene may need illumination of some kind coming from the back of the cell." Then: "Danny's eyes problem traces back to his character sheet, I just wasn't sure about it until now. Definitely not right ... So it's not to do with the scene but the model" | approved: Sam, 28 Nov, "Y" | - | - | chat 12: fixed in his model (see Where things stand); no check measured an eye's white, now eyesread (examples notes/sam-notes/patriots5-cast/n15-*) |
