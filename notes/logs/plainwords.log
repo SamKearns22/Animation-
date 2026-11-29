@@ -66,3 +66,4 @@
 {"chat": "49e915d3", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 13:54"}
 {"chat": "726efac6", "event": "block", "faults": [["word", "guard"]], "t": "2026-11-29 11:37"}
 {"chat": "726efac6", "event": "block", "faults": [["word", "handover"], ["word", "blind judge"]], "t": "2026-11-29 13:50"}
+{"chat": "946d8179", "event": "block", "faults": [["word", "body check"]], "t": "2026-11-29 14:55"}
