@@ -183,7 +183,13 @@
       "mcp__claude-code-remote__set_session_tags",
       "mcp__claude-code-remote__set_session_title",
       "mcp__claude-code-remote__unarchive_session",
-      "mcp__claude-code-remote__interrupt_session"
+      "mcp__claude-code-remote__interrupt_session",
+      "NotebookEdit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "CronCreate",
+      "CronDelete",
+      "CronList"
     ]
   }
 }

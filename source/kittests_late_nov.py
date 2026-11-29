@@ -1649,11 +1649,11 @@ def startup_floor():
     # Sam, 29 Nov: "drastically cut the areas that cost most": the unused app tools are blocked here too
     sj = J.load(open(os.path.join(os.path.dirname(HERE), '.claude', 'settings.json')))['permissions']['deny']
     for need in ('Artifact', 'mcp__claude-code-remote__create_trigger', 'mcp__claude-code-remote__create_environment',
-                 'mcp__Finish', 'mcp__Claude_Docs'):
+                 'NotebookEdit', 'EnterWorktree', 'CronCreate'):   # Sam's Y, 29 Nov (more unused tools); add-ons paused
         if need not in sj:
             out.append(f'{need} not on the project block list')
     for keep in ('SendUserFile', 'mcp__claude-code-remote__create_session', 'mcp__claude-code-remote__get_session',
-                 'mcp__claude-code-remote__add_repo'):
+                 'mcp__claude-code-remote__add_repo', 'mcp__Firecrawl'):
         if keep in sj:
             out.append(f'{keep} must stay available (clips, chat chain)')
     return not out, '; '.join(out) or 'a 97k start and a missing block named; an 85k start passes'
