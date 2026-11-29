@@ -269,7 +269,7 @@ def danny_seated(view, t, lean, head_dy, face, pose=None, head_turn=0.0):
     return (lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j, head_yaw=hy)), R[0], R[1]
 
 
-def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
+def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0, pose=None, head_turn=0.0):
     """Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
     his head and shoulders that many metres nearer the window (the palms stay put on the sill)."""
     L = PL.LevelCam.of(D, view)
@@ -286,7 +286,9 @@ def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
     j, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, j, want)
     if nod:
         j['nod'] = nod
-    return _drawer(X, neck_y, s, sp, yaw, j, t), px, 4.0 + lean
+    if pose:                                       # shot 5 (note 32): the hands leave the sill to act
+        j = pose(j)
+    return _drawer(X, neck_y, s, sp, yaw, j, t, head_turn=head_turn), px, 4.0 + lean
 
 
 def sill_want(view, px, s, away=False):
@@ -468,7 +470,7 @@ ACT3 = [(0.0, dict(brow_up=0.04, lid4=0.0, look=-0.9), -14.0, 0.0),        # ris
         (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.02, lid4=0.5, look=0.3, lopsided=0.6), 10.0, 0.14),  # proud
         (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.5), -24.0, 0.0),   # a glance back: anyone coming?
         (2.05, dict(brow_up=0.04, lid4=0.1, look=0.2), 0.0, 0.05)]               # back to Danny, eager
-BAR_X = 0.15                                                # the outer bars, either side of his face (window x)
+BAR_X = 0.2                                                 # the outer bars, either side of his face (window x)
 BAR_Z = (2.3, 2.26)                                         # his fists' height on them (left, right: not a mirror)
 
 
@@ -515,12 +517,60 @@ def shot4(t):
 TOUCHED = dict(smile=0.4, brow_up=0.03, frown=-0.02, lid4=0.1)      # sincerely touched (Sam: Y, 27 Nov)
 
 
+# Note 32 (Sam, 29 Nov: "weak acting on DT"): "That's amazing, boys. What's the plan?" sincerely touched, then eager.
+# (shot time, hands: None on the sill or {side: (torso point, shape)}, face, lean m, head turn, head roll)
+_W5 = {w: word_at(5, w) - T0['5'] for w in ('amazing', 'boys', 'What', 'plan')}
+ACT5 = [(0.0, None, dict(TOUCHED, lid4=0.0, brow_up=0.05), 0.0, 0.0, 0.0),                       # wide, taking it in
+        (_W5['amazing'] - 0.2, {'L': ((-62.0, -150.0, 70.0), 'palm'), 'R': ((62.0, -150.0, 70.0), 'palm')},  # hands to
+         dict(TOUCHED, brow_up=0.075, lid4=0.0, smile=0.7, wide=0.5), 0.03, 0.0, 0.12),     # his cheeks, moved
+        (_W5['amazing'] + 0.35, {'L': ((-62.0, -150.0, 70.0), 'palm'), 'R': ((62.0, -150.0, 70.0), 'palm')},
+         dict(TOUCHED, brow_up=0.06, lid4=0.25, smile=0.8), 0.03, 0.0, -0.12),              # a slow shake of the head
+        (_W5['boys'] - 0.15, {'L': ((-150.0, -120.0, 95.0), 'palm'), 'R': ((150.0, -120.0, 95.0), 'palm')},   # palms
+         dict(TOUCHED, brow_up=0.05, lid4=0.1, smile=0.9), 0.0, 0.0, 0.0),                  # open out: "boys!"
+        (_W5['What'] - 0.05, {'L': ((-22.0, -95.0, 120.0), 'palm'), 'R': ((22.0, -95.0, 120.0), 'palm')},     # hands
+         dict(brow_up=0.02, lid4=0.35, smile=0.5, look=0.3), 0.06, 12.0, 0.0),              # together, rubbing: eager
+        (_W5['plan'] - 0.1, {'L': ((-30.0, -105.0, 125.0), 'palm'), 'R': ((14.0, -88.0, 125.0), 'palm')},
+         dict(brow_up=0.065, lid4=0.0, smile=0.6, look=0.0), 0.1, 0.0, -0.1),              # leans in: "the plan?"
+        (2.6, None, dict(brow_up=0.05, lid4=0.0, smile=0.5), 0.08, 0.0, -0.06)]           # back on the sill, waiting
+ACT5_MOVE = 0.2
+
+
+def _act5(u):
+    k = max([i for i, r in enumerate(ACT5) if r[0] <= u] or [0])
+    a, b = ACT5[max(0, k - 1)], ACT5[k]
+    e = _seg(u, b[0], b[0] + ACT5_MOVE)
+    rub = 6.0 * math.sin(2 * math.pi * 5 * u) if ACT5[4][0] + 0.15 < u < ACT5[5][0] else 0.0
+    return a, b, e, rub
+
+
 def shot5(t):
-    face = dict(TOUCHED)
+    u = t - T0['5']
+    a, b, e, rub = _act5(u)
+    face = {key: a[2].get(key, 0.0) + (b[2].get(key, 0.0) - a[2].get(key, 0.0)) * e for key in set(a[2]) | set(b[2])}
     m = mouth_at('tommo', t)
     if m:
         face['mouth'] = m
-    return cell('cell_grate_out', t, [danny_at_sill('cell_grate_out', t, face)])
+    mix = lambda i: a[i] + (b[i] - a[i]) * e
+
+    def pose(j):
+        def solved(h):
+            if h is None:
+                return j
+            jj = dict(j)
+            for sd, (pt, shape) in h.items():
+                pt = (pt[0] + (rub if sd == 'R' else -rub), pt[1], pt[2])
+                V.arm_to(jj, sd, pt, 'out', shape)
+            return jj
+        ja, jb = solved(a[1]), solved(b[1])
+        out = dict(j)
+        for key in ('elL', 'elR', 'wrL', 'wrR'):
+            if key in ja and key in jb:
+                out[key] = tuple(p + (q - p) * e for p, q in zip(ja[key], jb[key]))
+        out['hand'] = dict((jb if e > 0.5 else ja).get('hand', j.get('hand', {})))
+        out['head_roll'] = mix(5)
+        return out
+    return cell('cell_grate_out', t, [danny_at_sill('cell_grate_out', t, face, lean=mix(3), pose=pose,
+                                                    head_turn=mix(4))])
 
 
 # ================================================================================================= shot 6

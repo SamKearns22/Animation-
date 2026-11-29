@@ -626,11 +626,20 @@ def cot_along_wall(p, img, cam, a, t):
     p.line([P(fx, bz, d0), P(fx + 0.02, bz, d1 - 0.04)], mix(a['blanket'], (255, 255, 255), 0.3), 2.0)
 
 
+def bar_x(x0, x1, nb, k, a):
+    """The k-th of nb upright bars across an opening x0..x1, evenly spaced, then spread from the middle by
+    'bar spread' (Patriots 5 note 31, Sam 29 Nov: "move location of bars so we get to see more of DT": two bars
+    spread wide leave a face clear between them)."""
+    mid = (x0 + x1) / 2
+    return mid + (x0 + (x1 - x0) * (k + 1) / (nb + 1) - mid) * a.get('bar spread', 1.0)
+
+
 @kind('grated window', params={'frame': 'c', 'sky': 'c', 'reveal': 'c', 'sill': 'c', 'bars': 'n', 'bar': 'c',
-                               'mesh': 'c', 'deep': 'n', 'mesh pitch': 'n', 'moon': 'n', 'inside': 'c'},
+                               'mesh': 'c', 'deep': 'n', 'mesh pitch': 'n', 'moon': 'n', 'inside': 'c',
+                               'bar spread': 'n'},
       defaults={'frame': (150, 156, 164), 'sky': (40, 58, 110), 'reveal': (226, 216, 190), 'sill': (206, 196, 170),
                 'bars': 3, 'bar': (70, 74, 80), 'mesh': (120, 126, 134), 'deep': 0.45, 'mesh pitch': 0.045,
-                'moon': 1, 'inside': (120, 112, 96)}, plan=True)
+                'moon': 1, 'inside': (120, 112, 96), 'bar spread': 1.0}, plan=True)
 def grated_window(p, img, cam, a, t):
     """(A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at
     an angle never paint over the wall beside it; nothing when the lens is behind the wall.)"""
@@ -714,7 +723,7 @@ def _grated_window(p, img, cam, a, t, outside=False):
     def bars_():
         nb = int(a['bars'])                                # the bars, upright at the outer face
         for k in range(nb):
-            xx = x0 + (x1 - x0) * (k + 1) / (nb + 1)
+            xx = bar_x(x0, x1, nb, k, a)
             p.poly([P(xx - 0.012, z0 + 0.06, D), P(xx + 0.012, z0 + 0.06, D), P(xx + 0.012, z1, D),
                     P(xx - 0.012, z1, D)], a['bar'], INK, 1.2)
         p.poly([P(x0, z1 - 0.03, D), P(x1, z1 - 0.03, D), P(x1, z1, D), P(x0, z1, D)], a['bar'], INK, 1.2)
@@ -754,9 +763,9 @@ def night(p, img, cam, a, t):
 
 
 @kind('moonbeam', params={'travel': 'nums', 'floor': 'n', 'strength': 'n', 'haze': 'n', 'bars': 'n', 'blur': 'n',
-                          'pool': 'n', 'lit': 'n', 'wall': 'n'},
+                          'pool': 'n', 'lit': 'n', 'wall': 'n', 'bar spread': 'n'},
       defaults={'travel': (0.0, -0.5, -1.0), 'floor': 0.0, 'strength': 0.55, 'haze': 0.16, 'bars': 3, 'blur': 0.03,
-                'pool': 1.0, 'lit': 0.0, 'wall': 0.0}, overall=True, plan=True)
+                'pool': 1.0, 'lit': 0.0, 'wall': 0.0, 'bar spread': 1.0}, overall=True, plan=True)
 def moonbeam(p, img, cam, a, t):
     """One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
     the light travels `travel` (x, depth, z per metre) until it meets the level `floor` (m: the cot's top, the floor).
@@ -791,7 +800,7 @@ def moonbeam(p, img, cam, a, t):
     bars = Image.new('L', (W, H), 255)
     bd = ImageDraw.Draw(bars)
     for k in range(nb):
-        xx = x0 + (x1 - x0) * (k + 1) / (nb + 1)
+        xx = bar_x(x0, x1, nb, k, a)
         q = [(xx - 0.014, z0), (xx + 0.014, z0), (xx + 0.014, z1), (xx - 0.014, z1)]
         bd.polygon([scr(x, z, d) for x, z in q] + [scr(*land(x, z)) for x, z in q[::-1]], fill=70)
     blur = max(1.0, a['blur'] * ppm(d) * cam.k if hasattr(cam, 'k') else a['blur'] * ppm(d))
