@@ -13184,7 +13184,20 @@
    "notes_auto": 0
   }
  ],
- "checks": {},
+ "checks": {
+  "quick check": {
+   "runs": 1,
+   "faults": 20,
+   "kinds": {
+    "SHOT CAST": 7,
+    "drawing": 9,
+    "guard2": 1,
+    "kit inputs": 1,
+    "officer": 1,
+    "other": 1
+   }
+  }
+ },
  "stages": [
   {
    "name": "cast",
