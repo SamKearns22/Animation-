@@ -17,6 +17,8 @@ MAP
   split() ...... cost-other change 1 (Sam's Y, 19 Nov): every dollar by block (start-up floor, carried history, new
                  writes, Claude's words, helpers) and by origin (which kind of tool result, Claude's own words or
                  edits, messages and reminders, cache re-write, the floor), exact: the parts add to the chat's bill;
+                 messages and reminders are named by source (_msg_source, R16 C4: Sam, the opening message,
+                 our hooks, background-job notices, the app's notices; the app's own records are not counted);
                  'unexplained' (leftover) is only growth with nothing arriving. Number to beat: leftover under 5% on
                  every chat of the next film; three chats within 5% of the app's figure
   thing_of() / wrote_of()  cost audit (Sam, 21 Nov): every call's result and every piece of Claude's output gets a plain
@@ -322,17 +324,57 @@ OTHER_NAMES = {"Claude's words": "Claude's words (thinking and writing)", 'start
 BLOCKS = ['start-up floor', 'carried history', 'new writes', "Claude's words", 'helpers']
 
 
+# R16 C4 (Sam's Y, 29 Nov): "messages and reminders" split by where each line came from. The app's own records
+# (a saved copy of the instructions, the deferred-tool list) are written to the transcript but never sent to Claude
+# again: before this split they were counted, which is most of the 11-37% that was "not yet explained".
+RECORDS = {'prompt_snapshot', 'deferred_tools_record'}
+SOURCES = {'sam': 'messages from Sam', 'opening': 'the message that opened the chat',
+           'hooks': 'our hooks (start-up, checks after each step)', 'jobs': 'background-job notices',
+           'app': "the app's notices and reminders"}
+_JOB = re.compile(r'<task-notification>|\[SYSTEM NOTIFICATION|background (?:task|job|command)|has (?:completed|finished|exited)', re.I)
+_HOOK = re.compile(r'hook (?:success|feedback|output|error|blocking)|<user-prompt-submit-hook>|\b(?:PreToolUse|PostToolUse|Stop|SessionStart|UserPromptSubmit):', re.I)
+_APP = re.compile(r'^\s*(?:<system-reminder>|<command-|Caveat:|\[Request interrupted)')
+
+
+def _msg_source(d, first=False):
+    """(source, rough tokens) a non-tool line adds to the chat, 4 characters a token; source is a SOURCES key.
+    first: no message from a person yet, so a plain one is the opening message (Sam's, or the chat before's handover)."""
+    m = d.get('message')
+    if d.get('type') == 'attachment':
+        a = d.get('attachment') or {}
+        ty = a.get('type', '') if isinstance(a, dict) else ''
+        if ty in RECORDS:
+            return None, 0
+        t = len(json.dumps(a)) / 4
+        if ty.startswith('hook') or (isinstance(a, dict) and a.get('hookName')):
+            return 'hooks', t
+        if 'task' in ty or 'queued' in ty or _JOB.search(json.dumps(a)[:400]):
+            return 'jobs', t
+        return 'app', t
+    if d.get('type') == 'system':
+        txt = json.dumps(d.get('content') or '')
+        return ('hooks' if _HOOK.search(txt) else 'jobs' if _JOB.search(txt[:400]) else 'app'), len(txt) / 4
+    if not isinstance(m, dict):
+        return None, 0
+    c = m.get('content')
+    texts = [c] if isinstance(c, str) else [b.get('text', '') or '' for b in c or []
+                                             if isinstance(b, dict) and b.get('type') == 'text']
+    t = sum(len(x) for x in texts) / 4
+    if not t:
+        return None, 0
+    x = ' '.join(texts)
+    if _HOOK.search(x[:300]):
+        return 'hooks', t
+    if _JOB.search(x[:400]):
+        return 'jobs', t
+    if d.get('isMeta') or _APP.search(x) or d.get('type') != 'user':
+        return 'app', t
+    return ('opening' if first else 'sam'), t
+
+
 def _msg_tokens(d):
     """Rough tokens a non-tool line adds to the chat (Sam's message, a reminder, a hook's output): 4 characters each."""
-    m = d.get('message')
-    if isinstance(m, dict):
-        c = m.get('content')
-        if isinstance(c, str):
-            return len(c) / 4
-        return sum(len(b.get('text', '') or '') / 4 for b in c or [] if isinstance(b, dict) and b.get('type') == 'text')
-    if d.get('type') in ('attachment', 'system'):
-        return len(json.dumps(d.get('attachment') or d.get('content') or '')) / 4
-    return 0
+    return _msg_source(d)[1]
 
 
 NAMED_COARSE = {'start-up floor': 'start-up reading (rules, tools, first files)', 'cache re-write': 'memory lapses (re-paying for the whole chat)',
@@ -407,7 +449,7 @@ def split(path, film=None, helpers=True):
     Returns usd (main chat), floor_k (step-1 context), blocks and origins in $ and %, leftover %."""
     film_re = _film_paths(film)
     steps, byid = [], {}                  # step: dict(u, price, arr={origin: est tokens}, edits=tokens of edit input)
-    pend = {}
+    pend, said = {}, False
     for raw in open(path, encoding='utf-8', errors='replace'):
         try:
             d = json.loads(raw)
@@ -446,9 +488,11 @@ def split(path, film=None, helpers=True):
                         k = 'pictures|looking at pictures'
                     o = 'result: ' + k
                     pend[o] = pend.get(o, 0) + _result_tokens(b)
-        t = _msg_tokens(d)
+        src, t = _msg_source(d, first=not said)
         if t:
-            pend['messages and reminders'] = pend.get('messages and reminders', 0) + t
+            said = said or src in ('sam', 'opening')
+            o = 'messages and reminders|' + SOURCES[src]
+            pend[o] = pend.get(o, 0) + t
     if not steps:
         return None
     blocks = dict.fromkeys(BLOCKS, 0.0)
@@ -547,6 +591,49 @@ def split(path, film=None, helpers=True):
             + steps[0]['u'].get('cache_creation_input_tokens', 0) + steps[0]['u'].get('input_tokens', 0)) // 1000,
             'blocks': pc(blocks), 'origins': pc(origins), 'named': pc(named),
             'leftover': round(100 * origins.get('unexplained', 0) / total, 1) if total else 0.0}
+
+
+# R16 C3 (Sam's Y, 29 Nov): shorter routine writing. Claude's own words on a routine (Sonnet) chat: thinking,
+# commands, notes, code, messages, prompts. A routine chat whose words share is over a quarter above the median of
+# every Sonnet chat on record is named at the handover (saved example: Grand Theft Autism's animatic chat 46cfe473,
+# 31.5% against a median near 17%: one command a step, thinking written out on routine steps, notes restated).
+WORDS = ('thinking', 'commands', 'writing notes', 'writing code', 'messages to Sam', 'helper and chat prompts')
+ROUTINE_MARGIN = 1.25
+
+
+def words_share(named):
+    """% of a chat's bill that is Claude's own words (WORDS), from split()['named']."""
+    return round(sum(v for k, v in (named or {}).items() if k in WORDS or k.startswith("Claude's words")), 1)
+
+
+def routine_rows(ledger_dir=None):
+    """[(film, chat, words share)] for every Sonnet chat on record with a named split."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(ledger_dir or os.path.join(ROOT, 'notes', 'ledger'), '*.json'))):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        for c in d.get('chats', []):
+            n = (c.get('split') or {}).get('named')
+            if n and 'sonnet' in str(c.get('model', '')).lower():
+                out.append((os.path.basename(f)[:-5], c.get('chat'), words_share(n)))
+    return out
+
+
+def routine_words_fault(named, rows=None):
+    """One line if a routine chat's words share is over ROUTINE_MARGIN x the Sonnet median, else ''."""
+    rows = routine_rows() if rows is None else rows
+    vals = sorted(r[2] for r in rows)
+    if len(vals) < 5:
+        return ''
+    med = vals[len(vals) // 2]
+    w = words_share(named)
+    if w > ROUTINE_MARGIN * med:
+        return (f"ROUTINE WORDS: Claude's own words were {w:g}% of this routine chat (Sonnet median {med:g}%, limit "
+                f"{ROUTINE_MARGIN * med:.1f}%): chain routine commands into one step, write no thinking on routine "
+                "steps, put notes in the handover's own words (guides/job-packs.md, Checks and animatic)")
+    return ''
 
 
 def split_line(sp):

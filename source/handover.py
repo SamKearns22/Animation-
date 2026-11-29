@@ -19,6 +19,10 @@ MAP
                      against the notes as they stand; a chat with no log falls back to `dump`
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
                      the chat reads in place of the notes file
+  start_card() ..... in start (R16 C2, 29 Nov): the pack section and notes sections the Read line names, and the
+                     file:lines of each code name on "For Claude" (touch.py index); kittest start_card_steps
+  floor ............ R16 C1, PAUSED (29 Nov): floor_faults is built and kit-tested but not run at the end until Sam's wider plan
+  routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults)
   acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
   crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults)
   branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main
@@ -271,6 +275,111 @@ def open_notes(notes_path):
     for s, rows in out:
         text += f'\n\n## Unticked: {s[:80]}\n' + '\n'.join(rows)
     return text + ('' if out else '\n\n## Unticked: none')
+
+
+CARD_LINES = 60                                            # a section printed on the start card, at most
+
+
+def _sections(text, level=2):
+    """{heading text: body} for every heading of a markdown file (level 2 and 3)."""
+    out, cur = {}, None
+    for ln in text.split('\n'):
+        m = re.match(r'(#{2,3}) (.+)', ln)
+        if m:
+            cur = m.group(2).strip()
+            out[cur] = []
+            continue
+        if cur is not None:
+            out[cur].append(ln)
+    return {k: '\n'.join(v).strip() for k, v in out.items()}
+
+
+def _stand_line(notes_text, label):
+    """The text of one Where-things-stand line ('Read', 'For Claude'), joined over its wrapped lines."""
+    stand = notes_text[notes_text.find('Where things stand'):] if 'Where things stand' in notes_text else notes_text
+    m = re.search(r'(?m)^- \*{0,2}' + re.escape(label) + r':?\*{0,2}:?(.*(?:\n {2,}.*)*)', stand)
+    return re.sub(r'\s+', ' ', m.group(1)).strip() if m else ''
+
+
+def _code_names(line):
+    """'stepcost.py split(); facehouse.hair_fit/stubble, handover.py start' -> [(module, name or path, kind)];
+    kind 'def' (look it up), 'cmd' (a word after FILE.py: its def, else its branch in main), 'file' (a path or glob).
+    Only modules that are files in source/ count, so plain words are never taken for code."""
+    out, seen = [], set()
+    have = lambda m: os.path.exists(os.path.join(ROOT, 'source', m + '.py'))
+    for path in re.findall(r'(?:notes|guides|story|tests)/[\w*./-]*\w', line):
+        out.append((path, '', 'file'))
+    for m in re.finditer(r'(?<![\w/.])([a-z_]\w*)\.py[ ]+([a-z_]\w*)(\(\))?', line):
+        if have(m.group(1)):
+            out.append((m.group(1), m.group(2), 'def' if m.group(3) else 'cmd'))
+    for m in re.finditer(r'(?<![\w/.])([a-z_]\w*)\.((?!py\b|md\b|json\b)[A-Za-z_]\w*(?:/[A-Za-z_]\w*)*)', line):
+        if have(m.group(1)):
+            out += [(m.group(1), n, 'def') for n in m.group(2).split('/')]
+    return [x for x in out if not (x in seen or seen.add(x))]
+
+
+def start_card(notes_path, packs=None, idx=None):
+    """R16 C2, the start card (Sam's "Okay", 29 Nov): in the one start step, the job pack's section and the notes'
+    sections the handover's Read line names, word for word, and for each code name on its "For Claude" line the
+    file and line numbers to open (from touch.py's index), so the next chat's first real step is the work itself.
+    A name not found is said, never dropped. Returns the card's lines."""
+    text = open(notes_path, encoding='utf-8').read()
+    read, forc = _stand_line(text, 'Read'), _stand_line(text, 'For Claude')
+    out = []
+    packs = packs or os.path.join(ROOT, 'guides', 'job-packs.md')
+    if read and os.path.exists(packs):
+        for head, body in _sections(open(packs, encoding='utf-8').read()).items():
+            short = head.split(' (')[0].split(':')[0].strip()
+            if short and re.search(r'(?i)(?<![\w])' + re.escape(short) + r'(?![\w])', read):
+                out.append(f'START CARD, pack: guides/job-packs.md "{head}"')
+                out += body.split('\n')[:CARD_LINES]
+    secs = _sections(text)
+    nums = []
+    for m in re.finditer(r'(?i)sections? ([\d ,and]+)', read):
+        nums += re.findall(r'\d+', m.group(1))
+    quoted = re.findall(r'"([^"]+)"', read)
+    for head, body in secs.items():
+        if re.match(r'(?i)where things stand', head):
+            continue
+        if any(re.match(re.escape(n) + r'\.', head) for n in nums) or any(q.lower() in head.lower() for q in quoted):
+            out.append(f'START CARD, notes: {os.path.relpath(notes_path, ROOT)} "{head}"')
+            out += body.split('\n')[:CARD_LINES]
+    names = _code_names(forc)
+    if names:
+        if idx is None:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import touch
+            idx = touch.load()
+        defs = idx['defs']
+        out.append('START CARD, code to open (file:first-last line, read only these lines):')
+        for mod, n, kind in names:
+            if kind == 'file':
+                import glob
+                hits = glob.glob(os.path.join(ROOT, mod))
+                out.append(f'  {mod}: {len(hits)} file(s)' if hits else f'  {mod}: NOT FOUND')
+                continue
+            ids = [i for i in defs if i == f'{mod}.{n}' or i.startswith(f'{mod}.') and i.endswith('.' + n)
+                   or re.match(re.escape(mod) + r'(_\w+)?\.' + re.escape(n) + '$', i)]
+            if kind == 'cmd' or not ids:
+                f = os.path.join(ROOT, 'source', mod + '.py')
+                hit = None
+                if os.path.exists(f):
+                    for k, ln in enumerate(open(f, encoding='utf-8'), 1):
+                        if re.search(r"(cmd|argv\[\d\]|a\[0\]|what)\s*==\s*'" + re.escape(n) + "'", ln):
+                            hit = k
+                            break
+                if hit:
+                    out.append(f'  source/{mod}.py:{hit} the "{n}" command')
+                    continue
+                if not ids:
+                    near = [i for i in defs if i.startswith(mod) and n.lower() in i.rsplit('.', 1)[1].lower()][:3]
+                    out.append(f'  {mod} {n}: NOT FOUND' + (f' (near: {", ".join(near)})' if near else ''))
+                    continue
+            for i in sorted(ids, key=len)[:2]:
+                d = defs[i]
+                out.append(f"  {d['file']}:{d['line']}-{d.get('end', d['line'])} {i.split('.', 1)[1]}"
+                           + (f" ({d['doc'][:70]})" if d.get('doc') else ''))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ the checks
@@ -950,6 +1059,54 @@ def cost_faults(film, notes=None):
         return [f'COST: the cost line could not be recorded ({e})']
 
 
+def routine_faults(rec):
+    """R16 C3 (Sam's Y, 29 Nov): a routine (Sonnet) chat whose own words are over a quarter above the Sonnet median
+    is named at its handover, with the three ways to write less (stepcost.routine_words_fault)."""
+    if not rec or not os.path.exists(rec):
+        return []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import stepcost
+    model = ''
+    for raw in open(rec, encoding='utf-8', errors='replace'):
+        if '"model"' in raw and '"assistant"' in raw:
+            try:
+                model = json.loads(raw)['message'].get('model', '')
+            except Exception:
+                continue
+    if 'sonnet' not in model.lower():
+        return []
+    sp = stepcost.split(rec)
+    f = sp and stepcost.routine_words_fault(sp.get('named'))
+    return [f] if f else []
+
+
+FLOOR_K = 90          # R16 C1 (Sam's Y, 29 Nov): a chat's start-up reading, k tokens; 93-98k with every add-on on
+FLOOR_DENY = ('mcp__193aa71a-e1ba-4374-927d-ae293678fa1e', 'mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c')
+
+
+def floor_faults(rec=None, floor_k=None, settings=None):
+    """R16 C1: the two add-ons no film uses (a web fetcher and a documents tool) are blocked in this project only
+    (.claude/settings.json permissions.deny; Sam keeps them elsewhere in the app). A FLOOR line when the block is gone,
+    or when this chat's start-up reading is over FLOOR_K (an add-on came back, perhaps under a new name)."""
+    out = []
+    settings = settings or os.path.join(ROOT, '.claude', 'settings.json')
+    try:
+        deny = json.load(open(settings, encoding='utf-8')).get('permissions', {}).get('deny', [])
+    except Exception:
+        deny = []
+    miss = [d for d in FLOOR_DENY if d not in deny]
+    if miss:
+        out.append(f'FLOOR: the project block on unused add-ons is missing ({", ".join(miss)}) in .claude/settings.json (R16 C1)')
+    if floor_k is None and rec and os.path.exists(rec):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stepcost
+        floor_k = (stepcost.start(rec) or {}).get('floor_k')
+    if floor_k and floor_k > FLOOR_K:
+        out.append(f'FLOOR: this chat started on {floor_k}k tokens of reading (limit {FLOOR_K}k): an add-on is back '
+                   '(it may have a new name): list the mcp__ names in the start-up and add them to the project deny list')
+    return out
+
+
 def size_faults(film, notes=None):
     """Status check (Sam, 21 Nov: "everything needs checking"): CLAUDE.md "Reading little" keeps a film's notes under
     4,000 words, and "The handover" keeps ONE "Where things stand" of 15 lines at most. Nothing checked either: by
@@ -1344,7 +1501,7 @@ def main(argv):
                   ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
-                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)),
+                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),
                   ('ledger', lambda: ledger_faults(film, rec)), ('push', lambda: push_faults(rec)),
                   ('tag', lambda: tag_faults(film, nf)), ('record', lambda: record_faults(rec)),
                   ('rule', rule_faults), ('shared', shared_faults), ('reach', reach_faults), ('kittest', lambda: kittest_gate_faults(film=film)),
@@ -1401,6 +1558,11 @@ def main(argv):
         if nf and os.path.exists(nf):                            # startup-fixes 3: read this, not the whole file
             print(f'handover: the notes to read ({os.path.relpath(nf, ROOT)}; nothing else of it unless a note names it):')
             print(open_notes(nf))
+            try:                                                 # R16 C2: the start card
+                for ln in start_card(nf):
+                    print(ln)
+            except Exception as e:
+                print(f'BROKEN (start card): {e}')
         if opt('--film'):                                        # Sam's Y, 15 Nov: chats 29/31 grepped instead
             print(f'handover: for each note, look at the code with ONE step: python3 source/page.py {opt("--film")} '
                   'show "the note\'s words" --shot SHOT --at SECONDS --who WHO (shot, time and who from the notes table; ~40 lines, '
