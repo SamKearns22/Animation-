@@ -45,47 +45,56 @@
 - 208: D (data)
 - 209: _PCS (data)
 - 212: `pieces` 
-- 218: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x, ¦ plan depth)].
+- 218: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x, ¦ plan depth)]. backlight: the moon behind whoever is outside the window (note 39; places_rooms.moon_behind).
 - 225: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u ¦ p.
 - 236: `_drawer` 
-- 242: NECK_AT_SILL (data)
-- 245: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through ¦ the window shots so they agree), his face at the bars at the sway's near end.
-- 255: `danny_seated` 
-- 267: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean: ¦ his head and shoulders that many metres nearer the window (the palms stay put on the sill).
-- 287: `sill_want` Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he ¦ faces the wall with his back to the lens (shot 2), so his left hand is on the screen's left.
-- 299: `sill_hands` The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle ¦ (contact by screen) as k goes 0 -> 1.
-- 312: `_patriot_sp` 
-- 320: HOLD_HEAD (data)
-- 323: `shot1` Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean ¦ (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into the hands; the hands go back to his lap before "Danny?" (shot 2 starts there).
-- 375: MOON_LIFT (data)
-- 378: `moon_on` Note 25 (Sam, 29 Nov): "increase brightness of moonlight around P so viewer can see him clearer": a soft ¦ pool of cold moonlight round (cx, cy), radius r px, lifting what is there (his eyes, his balaclava's folds, the bars) towards the moon's colour rather than painting over it. Shared candidate: any face in a dark window.
-- 393: `_startle` Note 24: Danny jumps out of his skin: shoulders up round his ears, both hands fly up off his lap, fingers ¦ spread, to chest height (k 0..1).
-- 411: `_hold_head` The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath ¦ out (the sigh reads in them); hands at his cheekbones while hold is 1, back to the lap as it falls to 0.
-- 434: `shot2` 
-- 452: `shot3` 
-- 462: _TW (data)
-- 465: `shot4` 
-- 473: TOUCHED (data)
-- 476: `shot5` 
-- 487: `shot6` 
-- 500: OFFICERS (data)
-- 501: OFF_D (data)
-- 504: `officers` 
-- 527: `shot7` 
-- 534: `shot9` 
-- 547: `shot11` 
-- 555: _BOAT (data)
-- 558: `boat` 
-- 569: `shot8` 
-- 573: PUSH10 (data)
-- 576: `shot10` Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut.
-- 586: SHOT_FN (data)
-- 590: `picture` 
-- 595: `frame_image` 
-- 600: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
-- 605: `final` 
-- 613: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times ¦ (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles").
-- 623: `main` 
+- 243: WIN_X (data)
+- 244: WALL (data)
+- 245: NECK_AT_SILL (data)
+- 248: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through ¦ the window shots so they agree), his face at the bars at the sway's near end.
+- 258: `danny_seated` head_turn: degrees the head turns from the body (note 24: he looks about with his head, not only his eyes).
+- 272: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean: ¦ his head and shoulders that many metres nearer the window (the palms stay put on the sill).
+- 294: `sill_want` Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he ¦ faces the wall with his back to the lens (shot 2), so his left hand is on the screen's left.
+- 306: `sill_hands` The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle ¦ (contact by screen) as k goes 0 -> 1.
+- 319: `_patriot_sp` 
+- 328: LOOK_TURN (data)
+- 329: HOLD_HEAD (data)
+- 332: `shot1` Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean ¦ (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into the hands; the hands go back to his lap before "Danny?" (shot 2 starts there).
+- 382: `_startle` Note 24: Danny jumps out of his skin: shoulders up round his ears, both hands fly up off his lap, fingers ¦ spread, to chest height (k 0..1).
+- 400: `_hold_head` The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath ¦ out (the sigh reads in them); hands at his cheekbones while hold is 1, back to the lap as it falls to 0.
+- 423: `shot2` 
+- 446: ACT3 (data)
+- 453: BAR_X (data)
+- 454: BAR_Z (data)
+- 457: `act3` 
+- 465: `shot3` 
+- 486: _TW (data)
+- 489: `shot4` 
+- 497: TOUCHED (data)
+- 502: _W5 (data)
+- 503: ACT5 (data)
+- 515: ACT5_MOVE (data)
+- 518: `_act5` 
+- 526: `shot5` 
+- 567: `shot6` 
+- 580: OFFICERS (data)
+- 581: OFF_D (data)
+- 584: `officers` 
+- 607: `shot7` 
+- 614: `shot9` 
+- 627: `shot11` 
+- 635: _BOAT (data)
+- 638: `boat` 
+- 649: `shot8` 
+- 653: PUSH10 (data)
+- 656: `shot10` Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut.
+- 666: SHOT_FN (data)
+- 670: `picture` 
+- 675: `frame_image` 
+- 680: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
+- 685: `final` 
+- 693: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times ¦ (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles").
+- 703: `main` 
 
 ## +patriots5_cast.py (more of the same file, for a whole-project find)
 - 1: (the file) The Patriot 5 (Sam, 27 Nov: "run The Patriot character through our new drawing style"): the Patriot on the house head (facehouse: the measured head, house eyes and brows, the turned views) under the house balaclava (facehouse_d), on the people kit's body, in The Patriots' own clothes (patriots3_cast: the black jacket with grey sleeves, stand collar, zip and ribbed hem, the belly, the PP and doodle badges, the poppy, olive combat trousers with cargo pockets, black boots). No photos: he is fictional and masked; his face under the knit is the average face pushed thick-set (references/faces/patriot/pick, made by hand). patriot(mood) ..... his person (sp) and pose (j), ready for views.person; mood: MOODS key draw(img, cam, x, y, s, sp, j, yaw) .. one drawing of him sheet(OUT) ........ every view full length on one floor at 1.78 m, beside a 1.75 m person, the five turns of his head large, his moods large (python3 source/patriots5_cast.py sheet OUT.jpg) crew(i, disguised) the seven more men (CREW: Nick and six), plain or in brief row 17's disguise (DISGUISE, source/disguise.py); grey_man() the grey test man; patriot_disguised(mood) cast_sheets(OUT_DIR) the cast sheet (cast chat 4, 28 Nov): sheet 1 Danny (front, side, back; slumped on the cot, at the window bars from outside, the side and behind; his head turned beside his photo), the two officers, the boat beside the Patriot; sheet 2 the eight men plain and disguised, front, side, back, true heights (python3 source/patriots5_cast.py cast OUT_DIR) danny_sill(sp) .... his palms on the window's inner sill (shots 5, 6: the bars are out of reach in the plan) tables: LINES, MOODS, CREW, FACES (each man's eyes, brows and age: Sam, 28 Nov), DISGUISE, COT, SAD
@@ -130,12 +139,16 @@
 - 466: BOAT_WALK (data)
 - 478: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
 - 486: `_q` 
-- 490: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and ¦ shot 10's beats (the acting list): on "Oh" (oh) the walk freezes (Boat.freeze) and each turns his eyes, or head, to the officers, Darren a beat late; on "Akbar" (akbar) Kev nods along eagerly, Lee a few quick nervous nods (Sam's Y, 28 Nov: "one or two nod along on Akbar, trying to play the part too"). The officers are on the lens's side (shots 8 and 10 look from beside them): a head turned to them is head_yaw towards the front view.
-- 583: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
-- 593: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's ¦ head is up my arse"), the Patriot on top at the window.
-- 603: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow ¦ (Sam, 28 Nov: "Include The Patriot in the boat, at the front, not outside it").
-- 619: `cast_sheets` 
-- 729: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
+- 490: `_seg01` 
+- 495: _REST10 (data)
+- 497: P10 (data)
+- 518: `_p10` (index, (pose before, pose after, 0..1 eased)) for the Patriot in shot 10 (P10), each move over 0.2 s.
+- 526: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and ¦ shot 10's beats (the acting list): on "Oh" (oh) the walk freezes (Boat.freeze) and each turns his eyes, or head, to the officers, Darren a beat late; on "Akbar" (akbar) Kev nods along eagerly, Lee a few quick nervous nods (Sam's Y, 28 Nov: "one or two nod along on Akbar, trying to play the part too"). The officers are on the lens's side (shots 8 and 10 look from beside them): a head turned to them is head_yaw towards the front view.
+- 620: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
+- 630: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's ¦ head is up my arse"), the Patriot on top at the window.
+- 640: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow ¦ (Sam, 28 Nov: "Include The Patriot in the boat, at the front, not outside it").
+- 656: `cast_sheets` 
+- 766: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
 
 ## +patriots5_cell.py (more of the same file, for a whole-project find)
 - 1: (the file) The Patriot 5, the cell shots' moves (chat 14). climb(t) ............ shot 2 (Sam's brief row 5: "Danny look up, react with surprise, and climb atop the bunk"): Danny's face, pose and feet at t s: seated downcast, looks up on "Boys?", stands (the sitting kit's quick rise, feet planted), turns to the wall in two small steps, steps up onto the cot (right foot first, a hand to the wall), up on his toes, palms on the sill (danny_sill). Returns (sp, j, R, heading, feet, planted) for stepup.place. seated(face, lean, head_dy) .. shot 1 (chat 15): Danny on the cot as climb(0) has him, the lean and head drop given (the sigh); climb's tuple for stepup.place BEATS ............... the times (estimates: voices not recorded) frame(view, t) ...... one drawing of the cell view with Danny (the moon through the window, his shadow) python3 source/patriots5_cell.py clip OUT.mp4 [VIEW] [SECS] | still OUT.jpg T [VIEW] | check
@@ -167,43 +180,44 @@
 - 41: FPS (data)
 - 42: BEATS (data)
 - 43: TOP_LEAN (data)
-- 44: NICK_TIP (data)
-- 45: FACE_GAP (data)
-- 46: REF_PPM (data)
-- 50: `_step` A value held from each (time, value) step to the next.
-- 59: DEAN_KNEES (data)
-- 63: `base_sway` The base's lean (radians, + towards the wall): two slow swings of unrelated periods (never in step, so the ¦ sway never repeats) and a small lurch forward each time Dean's knees give, dying away.
-- 73: LAGS (data)
-- 76: `film_sway` 
-- 81: `_pulse` 1 inside any (start) + dur window, else 0.
-- 86: RED_EYES (data)
-- 89: `act_dean` 
-- 93: `act_gaz` 
-- 98: `act_darren` 
-- 105: `act_lee` 
-- 110: `act_kev` 
-- 115: `act_wayne` 
-- 120: `act_nick` 
-- 129: `act_patriot` 
-- 141: ACTS (data)
-- 145: _MEN (data)
-- 148: `men` 
-- 158: `tower` The film's tower at scale s (views.person's, for a 1.78 m man) with the base's feet at ground (screen px). ¦ wall_x, sill_y: the window's outer sill edge on screen, where the Patriot's hands rest (None: held low, for measuring).
-- 183: `measure` The geometry in metres (base's feet at 0): the wall's offset (the Patriot's face front at the sway's nearest, ¦ plus FACE_GAP) and the top man's neck height then. His face front is measured once from a drawing (his own units), then followed through every frame.
-- 221: GEOM (data)
-- 222: FACE_LOCAL (data)
-- 226: VIEW (data)
-- 227: YARD (data)
-- 228: _SET (data)
-- 231: `placed` Where the tower stands on the screen, from the set (contact by screen: the feet on the yard at their depth, ¦ the Patriot's neck at the chin-on-sill height and his face at the bars where the set draws them). Returns dict(set=the set's picture, s, ground, wall_x, sill_y, night).
-- 262: `frame` Shot 4 at time t (1080 x 1920 RGB). tw.clips afterwards: the tower's checks (heads in bodies, a shoe on a head ¦ , anything through the wall).
-- 292: SHADOW (data)
-- 295: `shade` Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a ¦ dark contact patch under Dean's feet, so the stack stands ON the yard instead of floating over it.
-- 314: `_run` 
-- 326: `clip` The shot as an mp4 (12 drawings a second shown at 24; each man's drawings reused while only the sway turns ¦ them; the frames split across 4 processors). Returns every check's findings.
-- 342: `unison` 
-- 347: `joins` 
-- 352: `main` 
+- 44: NEAR_DROP (data)
+- 45: NICK_TIP (data)
+- 46: FACE_GAP (data)
+- 47: REF_PPM (data)
+- 51: `_step` A value held from each (time, value) step to the next.
+- 60: DEAN_KNEES (data)
+- 64: `base_sway` The base's lean (radians, + towards the wall): two slow swings of unrelated periods (never in step, so the ¦ sway never repeats) and a small lurch forward each time Dean's knees give, dying away.
+- 74: LAGS (data)
+- 77: `film_sway` 
+- 82: `_pulse` 1 inside any (start) + dur window, else 0.
+- 87: RED_EYES (data)
+- 90: `act_dean` 
+- 94: `act_gaz` 
+- 99: `act_darren` 
+- 106: `act_lee` 
+- 111: `act_kev` 
+- 116: `act_wayne` 
+- 121: `act_nick` 
+- 130: `act_patriot` 
+- 142: ACTS (data)
+- 146: _MEN (data)
+- 149: `men` 
+- 159: `tower` The film's tower at scale s (views.person's, for a 1.78 m man) with the base's feet at ground (screen px). ¦ wall_x, sill_y: the window's outer sill edge on screen, where the Patriot's hands rest (None: held low, for measuring).
+- 186: `measure` The geometry in metres (base's feet at 0): the wall's offset (the Patriot's face front at the sway's nearest, ¦ plus FACE_GAP) and the top man's neck height then. His face front is measured once from a drawing (his own units), then followed through every frame.
+- 224: GEOM (data)
+- 225: FACE_LOCAL (data)
+- 229: VIEW (data)
+- 230: YARD (data)
+- 231: _SET (data)
+- 234: `placed` Where the tower stands on the screen, from the set (contact by screen: the feet on the yard at their depth, ¦ the Patriot's neck at the chin-on-sill height and his face at the bars where the set draws them). Returns dict(set=the set's picture, s, ground, wall_x, sill_y, night).
+- 265: `frame` Shot 4 at time t (1080 x 1920 RGB). tw.clips afterwards: the tower's checks (heads in bodies, a shoe on a head ¦ , anything through the wall).
+- 295: SHADOW (data)
+- 298: `shade` Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a ¦ dark contact patch under Dean's feet, so the stack stands ON the yard instead of floating over it.
+- 317: `_run` 
+- 329: `clip` The shot as an mp4 (12 drawings a second shown at 24; each man's drawings reused while only the sway turns ¦ them; the frames split across 4 processors). Returns every check's findings.
+- 345: `unison` 
+- 350: `joins` 
+- 355: `main` 
 
 ## acting.py (1345 lines)
 - 1: (the file) Moves from the acting list (ranking item 7; overnight chat 7, 14 Nov). A film's moves are plain lines in `story/FILM-moves.txt`, one block per shot, each block one row of the acting list (rule 74): who, the line, the word the move lands on, the face and the body. This kit turns each block into the pose the film draws (views.person's joints, plus mark and yaw when the person walks), timed to the voice. Closest before it: moves.py (gaits, keyed poses), blessed.py's arm_keys/_bump (lifted here unchanged), perform.py. What is new: the moves are words, not code; a hand place, a body move or a gait written once is in the library for every film; `check` ties each block to its acting-list row (the word it lands on). No film imports this until Sam approves the kit (overnight run, answer 2). THE LANGUAGE (story/FILM-moves.txt; '#' starts a comment) gait NAME: like walk, sps 1.8, step 0.5, swing 0.42, bend 0.25, lean -3 a gait (moves.GAITS) by its numbers place NAME: sw+300, 40, 150, out, palm a hand place for the RIGHT hand (the left is mirrored): x (sw = the shoulders' half-width; 0.55sw allowed), y down, z forward; elbow pole (a word or 'pole 1 0.8 0.3'); hand shape. PLACES has the library's. body NAME: lean 7, roll 5 a body move: channels per unit (lean, nod, roll, dip, bob, head_dy); 'lean 2.5 shifts 81 0.8 1.4' = filmkit.shifts idle life (seed, hold) ## SHOT: WHO, line N, lands on "WORD" starts a block (lands on: a quoted word or a beat name) row: ... the acting-list row, as words (read by people, not the kit) like: SHOT the same block as another shot (oath2 = oath) face: MOOD, shades on | gaze -0.6 from A to B | MOOD2 from A the face column (the film's moods) walk: GAIT from X D to X D on PLACE, over S|auto, phase P, settle W | settle A to B, still from T, chest C, sway A [at STEPS_PER_S] linear from A to B; mixed into the stance over the settle; the head rolls L: / R: / both: KEY | KEY ... a hand through timed keys; KEY = 'PLACE at T', 'PLACE from T to T' (held), 'rest at T' (where the stance puts it); a second line for the same hand lies over the first from its first key on ('rest' = the first's) body: MOVE [AMOUNT] [with CH V, CH V] from A to B[, rise R, fall F] up and back down (a bump) body: MOVE [AMOUNT] ... from A over D eased up, then held body: MOVE [AMOUNT] ... except from A to B[, rise R, fall F] held, down only between A and B holds L|R: PROP [between A and B, ...] a thing in the hand (the film's PROPS: beads, bible ...) stance: seated | upright on SEAT, lap 0.4 | slump on SEAT [, yaw Y] [, with EXTRA] (chat 8) the base pose: moves.seated, or the sitting kit on the film's seat (lean and hands go into its spec); EXTRA is something the film draws with it (van seat) keys CH [from T]: V at T | V at T a channel eased through values (first line for a channel sets it, a second adds); 'from T': only after T. CH: lean, nod, roll, head_dy, shoulders (sh/arms ride, lean follows), head_yaw, and the eyes: look, gaze, lid, head_dx (moved onto the face), focus (-1 screen left .. 1 right: where a front-on listener looks; the eyes lead by 0.17 s, the face's slide and tilt follow: focus, not turn; focus.py) idle: CH A sine P | CH A shifts SEED H0 H1 | CH A pulse P W [, quiet while MOVE] life that is always on face: ..., head down 8 | gaze V eased from A over D | blink off|shut from A to B | MOOD while MOVE above X walk: ... facing -90, turns 0 at T, still bob from T, settle T to T (times allowed), sway 0 place NAME: hw+22, ... , world x in head half-widths; 'world': placed after the lean (unleaned) code: FN (why) a one-off move left in the film's code, named (jury, cot, Walliams) ## SHOT: WHO ... a second person in a shot is the block 'SHOT.WHO' (oath.judge) TIMES: "word" (the block's line says it), a beat in the film's timeline (s2, hollow, bang), end (the line's last word), cut / start (the shot's), landed (the walk's end), min(A, B), +/- seconds; a bare number is seconds into the shot. python3 source/acting.py check FILM every block parses; each lands on a move within 0.3 s (rule 74); every acting-list row in the film's notes has a block, landing on the row's word (check_list, chat 8) python3 source/acting.py replicate FILM OUT_DIR the finished film's frames beside the same frames with the kit's moves swapped in (nothing in the film changes); one sheet, scores MAP library 70 | parse 120 | times 410 | hands 455 | body 545 | pose 590 | films 840 | check, replicate 965 | main 1117
@@ -3492,7 +3506,7 @@
 - 402: `gavel` A gavel resting (its head's middle is the point; angle: the handle's direction in degrees, 0 = left). Not ¦ drawn while `lifted` (from, to seconds): someone holds it then.
 - 415: `glass_screen` A glass screen (a dock's): faint glass, slanting pale shines (pairs of x across the top, in metres), steel ¦ uprights (x in metres) and a top rail.
 
-## places_rooms.py (1063 lines)
+## places_rooms.py (1118 lines)
 - 1: (the file) The places kit's indoor pieces (ranking item 5; overnight chat 5c, 14 Nov): rooms seen from inside (walls, ceiling and floor running from the back wall to the picture's corners), ruled lines (brick courses, floor ribs, lino joints, tiles), brick marks, strokes and studs, washes, glows and a TV's flicker; a vehicle's cell (its moulded seat, a vent, a CCTV sticker, a window onto a street going by, the open door leaf by the lens), a prison cell (a barred window, a steel basin and toilet, a shelf, a pinboard, a bed along the wall, the open cell door onto the landing), a cot seen from above and its blanket, wall PIN phones under hoods and pinned notices, an association room (a cork noticeboard, a caged clock, a door with wired glass, a pool table) and a TV on a wall bracket showing a feed. Lifted unchanged in look from Blessed's van, cell, cot_top, phone, tvroom and tv (blessed_sets.py) and made general: each piece draws in its own units from its front face's top-left (or its point) at its REF px per metre. Registered into places_parts.KINDS (places_parts imports this file at its end). A camera looking straight down (cot_top) is described as a level camera on the floor: x across, z up the screen, depth the height above the floor (the arithmetic is the same). Map: helpers 30 | rooms, lines, bricks 45 | strokes, studs, light 120 | the van 185 | the cell 245 | the cot from above 355 | the phone room 385 | the association room 430 | the TV 500 | opening_mask(D, view), night_room(D, view, t, actors): a night room with people in it and outside its window, moonlit, their shadows in the beam (end of file; The Patriot 5, chat 15)
 - 30: STEEL (data)
 - 31: CANVAS (data)
@@ -3540,17 +3554,22 @@
 - 521: `_D` 
 - 527: `_box` A box in metres (x across, z up, d from the lens: d0 near, d1 far): its front face and, where the camera sees ¦ them, its top (camera above it), its left or right side (the box beside the lens's line). With a turned camera (pc.turned, chat 7) each face listed is drawn only where the lens is on its outer side, and 'back' (the d1 face) may be listed too; drawn far faces first.
 - 560: `cot_along_wall` A prison cot standing along a wall, seen in true depth from anywhere in the room (x: its ends, z: the floor to ¦ the mattress top, depth: its near side to its far side, against the wall). A steel tube frame on four legs, a side rail under the mattress, a thin green mattress, a flat pillow at `pillow end`, a green blanket folded over the other part of the mattress from `blanket from` (0 the pillow end, 1 the far end).
-- 634: `grated_window` (A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at ¦ an angle never paint over the wall beside it; nothing when the lens is behind the wall.)
-- 663: `_grated_window` A small cell window high in a thick wall, in true depth (x, z: the opening on the room's face of the wall, ¦ depth: that face; `deep`: the wall's thickness). The sky at the outer face (night blue, the moon's glow), steel bars at the outer face, a steel mesh grille just inside them, the reveal's sides, top and sloping sill running back to it in perspective (the lens sees the sides it faces).
-- 748: `night` Night over the whole picture (over the cast too, so set and people share one light): every colour multiplied ¦ by `colour` (R G B), the dark blue of a room lit only from outside.
-- 760: `moonbeam` One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth: ¦ the light travels `travel` (x, depth, z per metre) until it meets the level `floor` (m: the cot's top, the floor). A faint haze fills the shaft; where it lands (the pool) it lifts what it falls on back towards full colour, with the bars' shadows across it. On the set the shaft's own screen shape is mostly air (the wall behind it is not lit), so `lit` is 0 there; a film paints the people standing IN the shaft on their own layer and calls moon_on(layer, piece) to light them by the shaft (lit, no haze, no pool). Drawn over the night (layer over).
-- 817: `_cast_shadow` Where a person (their layer's alpha, standing at depth bd) blocks the moonlight on the level `fl`: each of ¦ their pixels taken back to the world (a flat figure at depth bd), carried along the light down to the level, and put back on the screen; filled and softened. 0-1 per pixel.
-- 848: `moon_on` Light a layer of people standing in a moonbeam piece's shaft (their own layer, already under the night). The ¦ light comes from the window BEHIND and above them, so it falls on what faces up and back: a rim along the tops of the head, shoulders, arms and lap (`rim`, `rim_px` deep at full size), the side facing us only faintly (`lit`, light bounced off the room); the bars' shadows across both; no haze and no pool (those are the set's).
-- 885: `plan_room` A box room seen from inside, in the plan's metres (x: its left and right walls, z: floor to ceiling, depth: it ¦ s front and back walls). Each surface with a colour is drawn where the lens is inside it; `courses` names the walls ruled with brick courses (`first` m down from the ceiling, `every` m apart), and `bricks` scatters that many painted bricks over each of them (the house's brick patches).
-- 951: `outer_wall` Patriots 5 chat 8 (shots 4 and 5): a building's outside face in true depth (x, z: its extent; depth: the ¦ face, seen from beyond it, the lens at a greater depth), sooty brick ruled in courses `every` m with patches of brick; a window on it ('grated window', listed after) draws its own opening over the face.
-- 982: `solid` A plain box in true depth (a shelf, a mug, a paperback, a step): every face the lens sees, far ones first.
-- 994: `opening_mask` A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it ¦ (The Patriot 5, chat 15).
-- 1011: `night_room` A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors: ¦ [(draw(im), plan x, plan depth)]. Whoever is beyond the window's wall is drawn through the opening (paint_with's `beyond`); whoever is in the room is drawn over the set, under the room's night, lit by the moonbeam (moon_on), the first of them casting their shadow in its light. Rule 5: a person outside the window stands in the moonlight's way, so the part of them seen in the opening blocks it too (their shadow in the beam and the pool); shadows=False leaves that out (the fault's saved example: kittest window_head_shadows_moonbeam).
+- 629: `bar_x` The k-th of nb upright bars across an opening x0..x1, evenly spaced, then spread from the middle by ¦ 'bar spread' (Patriots 5 note 31, Sam 29 Nov: "move location of bars so we get to see more of DT": two bars spread wide leave a face clear between them).
+- 643: `grated_window` (A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at ¦ an angle never paint over the wall beside it; nothing when the lens is behind the wall.)
+- 672: `_grated_window` A small cell window high in a thick wall, in true depth (x, z: the opening on the room's face of the wall, ¦ depth: that face; `deep`: the wall's thickness). The sky at the outer face (night blue, the moon's glow), steel bars at the outer face, a steel mesh grille just inside them, the reveal's sides, top and sloping sill running back to it in perspective (the lens sees the sides it faces).
+- 757: `night` Night over the whole picture (over the cast too, so set and people share one light): every colour multiplied ¦ by `colour` (R G B), the dark blue of a room lit only from outside.
+- 769: `moonbeam` One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth: ¦ the light travels `travel` (x, depth, z per metre) until it meets the level `floor` (m: the cot's top, the floor). A faint haze fills the shaft; where it lands (the pool) it lifts what it falls on back towards full colour, with the bars' shadows across it. On the set the shaft's own screen shape is mostly air (the wall behind it is not lit), so `lit` is 0 there; a film paints the people standing IN the shaft on their own layer and calls moon_on(layer, piece) to light them by the shaft (lit, no haze, no pool). Drawn over the night (layer over).
+- 826: `_cast_shadow` Where a person (their layer's alpha, standing at depth bd) blocks the moonlight on the level `fl`: each of ¦ their pixels taken back to the world (a flat figure at depth bd), carried along the light down to the level, and put back on the screen; filled and softened. 0-1 per pixel.
+- 857: `moon_on` Light a layer of people standing in a moonbeam piece's shaft (their own layer, already under the night). The ¦ light comes from the window BEHIND and above them, so it falls on what faces up and back: a rim along the tops of the head, shoulders, arms and lap (`rim`, `rim_px` deep at full size), the side facing us only faintly (`lit`, light bounced off the room); the bars' shadows across both; no haze and no pool (those are the set's).
+- 894: `plan_room` A box room seen from inside, in the plan's metres (x: its left and right walls, z: floor to ceiling, depth: it ¦ s front and back walls). Each surface with a colour is drawn where the lens is inside it; `courses` names the walls ruled with brick courses (`first` m down from the ceiling, `every` m apart), and `bricks` scatters that many painted bricks over each of them (the house's brick patches).
+- 960: `outer_wall` Patriots 5 chat 8 (shots 4 and 5): a building's outside face in true depth (x, z: its extent; depth: the ¦ face, seen from beyond it, the lens at a greater depth), sooty brick ruled in courses `every` m with patches of brick; a window on it ('grated window', listed after) draws its own opening over the face.
+- 991: `solid` A plain box in true depth (a shelf, a mug, a paperback, a step): every face the lens sees, far ones first.
+- 1003: MOON_RGB (data)
+- 1004: MOON_HALO_PX (data)
+- 1005: MOON_RIM_PX (data)
+- 1008: `moon_behind` A figure outside a window with the moon BEHIND them (The Patriot 5, note 39, Sam 29 Nov: "He is not producing ¦ light, but the light needs to be coming from around him"). sil: the figure's alpha (0-255); hole: the window's opening (opening_mask). Three parts, all physical: (1) the night sky in the opening glows round the figure's outline, brightest next to it (the moon just behind the head), never on the wall; (2) a thin cold rim on the outline, strongest on top (the moon is high); (3) the front, turned away from the moon, gets only an even faint lift so the eyes read, never a pool centred on the face. Returns the new picture (same mode as img).
+- 1042: `opening_mask` A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it ¦ (The Patriot 5, chat 15).
+- 1059: `night_room` A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors: ¦ [(draw(im), plan x, plan depth)]. Whoever is beyond the window's wall is drawn through the opening (paint_with's `beyond`); whoever is in the room is drawn over the set, under the room's night, lit by the moonbeam (moon_on), the first of them casting their shadow in its light. Rule 5: a person outside the window stands in the moonlight's way, so the part of them seen in the opening blocks it too (their shadow in the beam and the pool); shadows=False leaves that out (the fault's saved example: kittest window_head_shadows_moonbeam).
 
 ## places_site.py (596 lines)
 - 1: (the file) The places kit's building-site and grand-room pieces (Open Wounds chat 5, 23 Nov; shared: every film can use them by name in its story/FILM-places.txt). Registered into places_parts.KINDS (imported at that file's end). Every piece here has ref None (lines at the house width at any distance) and draws in screen units through a['piece'] (Lp(x, d, z) for any point in metres, so a piece can have depth: scaffolding, a door that swings). Sizes are real (sizes from the references: UK tube-and-fitting scaffold, 2 m bays, 1.3 m deep, guard rails at 1.0 and 0.5 m, toe boards 0.15 m; storeys 3.2 m; Heras panels 3.5 x 2.0 m; an 8-yard skip 3.7 x 1.7 x 1.2 m). Outside: dirt, skyline, concrete frame, scaffold (part back / part front: people stand between), pipe stack, pipe, tower crane, heras fence, skip, portacabin, hoarding, cone, pallet, heap Inside: bookcase (Ad-Vanced Notice's book drawing made general), double doors (thrown open at `open at` s, a bounce off the stops, the lit corridor beyond), chandelier Map: helpers 40 | dirt, skyline 60 | the frame 120 | scaffold 175 | pipes, crane 250 | site dressing 320 | bookcase 400 | doors 450 | chandelier 510
@@ -4217,7 +4236,7 @@
 - 674: `solids_faults` What rule 5 needs and a film lacks, said out loud (never skipped in silence).
 - 689: `sketch` Each shot's camera on the plain set (plain_room), the portals at work, on one sheet.
 
-## shoulder_tower.py (560 lines)
+## shoulder_tower.py (565 lines)
 - 1: (the file) shoulder_tower: people stacked on each other's shoulders, side-on, swaying (The Patriot 5, shot 4; learned in notes/learn/shoulder-tower/lesson.md, Sam 27 Nov: "you will have to learn this pose"). MAP SEAT, KNEE, FOOT .. where a sitter rests on the man below, in the LOWER man's own units (neck base 0,0; x forward, y down): his hips just behind and above the lower man's neck, his knees in front of the lower man's upper chest, his feet at the lower man's belly (photo 01, side-on) sway(i, t, ...) ... each tier's lean from upright (radians): the column pivots about the base's feet and every tier follows a little later and a little further (overlapping action) Tower(men) ........ the stack: tiers(t) works out every man's frame, legs and hands; draw(img, cam, t) draws them. Not in unison (Sam, 28 Nov: "if they're all moving in the exact same way in the exact same time, then it will look robotic"): sway_fn(i, t) gives a film its own sway; acts[i](t) each man's own moves (ACT_KEYS: his own lean on his seat, the base's knee bend, a seat shift, head turn, nod, roll, face), quantized by the film so each drawing is reused unison_faults(tw) . the check: every man has a move of his own and no two men's own moves keep the same time layers ............ each man drawn three times (core; + near leg; + near arm) on his own canvas and split by difference, so the layers interleave between men: upper cores, then lower cores (the lower man's head goes in front of the sitter's belly), then every near leg (over the lower man's neck and chest), then every near arm (the lower man's hand over the sitter's shin). Each man's layers turn about his pivot (the base: his feet; the rest: their hips) by his sway faults(tw, t) ..... the joins measured: base soles on the ground, hips on the shoulders, hands on the shins, the stack's weight over the base's feet, no leg stretched practice(out) ..... the grey practice clip (Kind: practice): eight men against a wall with a window; still(out): the joins at full size python3 source/shoulder_tower.py clip OUT.mp4 [--secs 4] [--n 8] python3 source/shoulder_tower.py still OUT.png python3 source/shoulder_tower.py check
 - 40: HERE (data)
 - 48: SEAT_UP (data)
@@ -4225,42 +4244,43 @@
 - 50: KNEE_POLE (data)
 - 51: FOOT (data)
 - 53: LEG_OUT (data)
-- 54: GRIP (data)
-- 55: BEND (data)
-- 56: HEAD_TIP (data)
-- 57: BALANCE_ARMS (data)
-- 59: TOP_LEAN (data)
-- 60: LEAN (data)
-- 62: CLIP_LIMIT (data)
-- 63: KEY (data)
-- 66: `column_seat` The seat's place behind the lower man's neck that keeps the column straight: his lean brings his neck ¦ forward by exactly this, so each man's hips sit over the hips below (the weight stays over the base's feet).
-- 72: `seat_at` A point given in the lower man's upright units (forward, down from the neck), carried by his lean.
-- 78: `unlean` A hand target seen in his own (leaned) units, back in the torso's frame before the lean (arm_to takes that).
-- 86: `balance` How far man i's near hand is out (0 on the shin .. 1 thrown out), eased, near the sway's far ends.
-- 96: `sway` Tier i's lean from upright (radians, + forward): the base's lean about his feet, each tier above a little late ¦ r and further (a whip, not a stick). amp 0.016 rad at the base: the top man moves about 0.2 m either way.
-- 102: `_rot` 
-- 107: `class Frame` A man's own units (neck base 0,0; x forward, y down) -> world, turned by `a` about his pivot.
-- 121: `class CropCam` A small canvas of its own (one man's layer): world units are pixels at zoom 1.
-- 134: ACT_KEYS (data)
-- 138: `class Tower` 
-- 358: `_world` A turned mask placed on the frame (a boolean array the frame's size).
-- 366: `_clip` alpha_composite needs the layer inside the image: crop what falls outside.
-- 377: `faults` The joins, measured in world units: base soles on the ground, each sitter's hips on the shoulders, each hand o ¦ n its shin, no leg stretched, the stack's weight over the base's feet (a foot's length either way).
-- 410: `unison_faults` Sam, 28 Nov (The Patriot 5, brief row 23): "avoid uniformity during the tower and boat scenes ... if they're a ¦ ll moving in the exact same way in the exact same time, then it will look robotic". Each man's own movement over the clip: how he turns on his seat against the man below (the base: against the ground) and his own moves (acts). Faults: a man with no move of his own, and two men whose own moves keep the same time (correlation over lim).
-- 434: WALL (data)
-- 435: WALL_D (data)
-- 436: NIGHT (data)
-- 437: GROUND (data)
-- 438: CELL (data)
-- 441: `practice_men` 
-- 455: `scene` Night outside a prison wall seen edge-on (cut through at the window): the wall a band on the right, the cell's ¦ dark through the window opening, bars seen end-on.
-- 477: INK_W (data)
-- 480: `practice_tower` 
-- 496: `sill_of` The window sill: at the top man's chest when he sits upright (his head and shoulders in the opening).
-- 501: `frame_at` 
-- 516: `clip` The practice clip: 12 drawings a second, each man's drawings reused while only the sway turns them, the frames ¦ split in runs across the processors. Returns the joins' and the clipping check's findings.
-- 534: `_run` 
-- 544: `main` 
+- 54: GRIP_STAGGER (data)
+- 55: GRIP (data)
+- 56: BEND (data)
+- 57: HEAD_TIP (data)
+- 58: BALANCE_ARMS (data)
+- 60: TOP_LEAN (data)
+- 61: LEAN (data)
+- 63: CLIP_LIMIT (data)
+- 64: KEY (data)
+- 67: `column_seat` The seat's place behind the lower man's neck that keeps the column straight: his lean brings his neck ¦ forward by exactly this, so each man's hips sit over the hips below (the weight stays over the base's feet).
+- 73: `seat_at` A point given in the lower man's upright units (forward, down from the neck), carried by his lean.
+- 79: `unlean` A hand target seen in his own (leaned) units, back in the torso's frame before the lean (arm_to takes that).
+- 87: `balance` How far man i's near hand is out (0 on the shin .. 1 thrown out), eased, near the sway's far ends.
+- 97: `sway` Tier i's lean from upright (radians, + forward): the base's lean about his feet, each tier above a little late ¦ r and further (a whip, not a stick). amp 0.016 rad at the base: the top man moves about 0.2 m either way.
+- 103: `_rot` 
+- 108: `class Frame` A man's own units (neck base 0,0; x forward, y down) -> world, turned by `a` about his pivot.
+- 122: `class CropCam` A small canvas of its own (one man's layer): world units are pixels at zoom 1.
+- 135: ACT_KEYS (data)
+- 139: `class Tower` 
+- 363: `_world` A turned mask placed on the frame (a boolean array the frame's size).
+- 371: `_clip` alpha_composite needs the layer inside the image: crop what falls outside.
+- 382: `faults` The joins, measured in world units: base soles on the ground, each sitter's hips on the shoulders, each hand o ¦ n its shin, no leg stretched, the stack's weight over the base's feet (a foot's length either way).
+- 415: `unison_faults` Sam, 28 Nov (The Patriot 5, brief row 23): "avoid uniformity during the tower and boat scenes ... if they're a ¦ ll moving in the exact same way in the exact same time, then it will look robotic". Each man's own movement over the clip: how he turns on his seat against the man below (the base: against the ground) and his own moves (acts). Faults: a man with no move of his own, and two men whose own moves keep the same time (correlation over lim).
+- 439: WALL (data)
+- 440: WALL_D (data)
+- 441: NIGHT (data)
+- 442: GROUND (data)
+- 443: CELL (data)
+- 446: `practice_men` 
+- 460: `scene` Night outside a prison wall seen edge-on (cut through at the window): the wall a band on the right, the cell's ¦ dark through the window opening, bars seen end-on.
+- 482: INK_W (data)
+- 485: `practice_tower` 
+- 501: `sill_of` The window sill: at the top man's chest when he sits upright (his head and shoulders in the opening).
+- 506: `frame_at` 
+- 521: `clip` The practice clip: 12 drawings a second, each man's drawings reused while only the sway turns them, the frames ¦ split in runs across the processors. Returns the joins' and the clipping check's findings.
+- 539: `_run` 
+- 549: `main` 
 
 ## sitting.py (313 lines)
 - 1: (the file) sitting: the sitting kit (Sam, 7 Nov: "the full gamut of sitting animation"; plan in notes/sitting-kit.md). PARTS: one module in 3 files (cost-spike fix 5c; parts.py runs them inside sitting, so setters reach all): sitting_b.py (specs); sitting_c.py (checks). Import sitting, never a part; touch.py NAME gives the file and line. MAP - Seat, Desk: the seat and desk measured once (person units: 1 unit = 1.52 mm; floor at 928 below the standing neck). Kinds: office (swivels, reclines), armchair (low, deep, arms, the cushion gives), stool (no back). Each draws itself from all five views, split into what is beyond the person ('pre') and what is nearer ('mid'). - Spec -> realize(): a pose is a few numbers (lean, lift off the seat, forward travel dz, feet on the floor, each hand's target in the body's frame, resting arms laid on a surface). Moves interpolate specs, never joints, so the arms are solved fresh each drawing and keep their length. - POSES: upright (hands on thighs), hands_folded (forearms on the desk; Vance, line 1), lean_in (elbows on the desk, hands together), lean_back (chair reclined, hands behind the head), lean_back_belly, armrests (armchair). - MOVES (12 drawings a second; DUR): stand_up, sit_down (and a 'plonk'), lean_back_move, idle (the moving hold), gesture (any moves.pose gesture from the seat). - PART 2 (8 Nov): legs placed by their ankles (spec 'ankle', 'on' = what each foot rests on). POSES add cross, knee over knee; cross, ankle on knee; feet up; perch, chair edge; perch, desk corner (Seat('desk')); slump. MOVES add cross_legs (and uncross: u played backwards), feet_up_move, feet_down_move ('snap'), scoot_to_perch, slump_move ('collapse'), swivel (draw him at spec['yaw'], head at spec['head_yaw']; the desk stays put). part2_moves() lists them. - CHECKS: check_frame (hips on the seat, feet on their surface, legs reach and bend the right way, resting arms on their surface, the chair follows the lean) with check_legs (nothing through the seat, desk or other leg) and check_back (back on, or clear of, the chair back); check_no_sink (rule 80), check_balance, check_desk_still; run over every pose and move by audit(). - python3 source/sitting.py sheet OUT.jpg [2] | refs OUT.jpg [2] | clips OUT_DIR | clips2 OUT.mp4 | audit Front on (rule 38) the knees and lap show: realize() sets j['lap'] and views.leg draws the thigh over the shin with a round knee (rule 80). Old films keep moves.seated; new films use this kit.
@@ -4771,7 +4791,7 @@
 - 769: `faults` Everything here but the prop test (that runs on pre-flight's drawing pass).
 - 774: `main` 
 
-## views.py (450 lines)
+## views.py (451 lines)
 - 1: (the file) views: anyone from any angle, posed on a hidden 3D skeleton (the satire package's people; see guides/archive/movement-system-plan.md and guides/reference-pack.md). PARTS: one module in 4 files (cost-spike fix 5c; parts.py runs them inside views, so setters reach all): views_b.py (R7: the seated lower body); views_c.py (torso views); views_d.py (head views). Import views, never a part; touch.py NAME gives the file and line. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) back_neck() .... Half width of the neck seen from behind at body height y (y -80 the top, 10 the coll blend() ........ snap() ......... Nearest drawn view (degrees 0-180) for an angle (0 = facing us, 90 = facing right, - project() ...... A body point seen from the camera, the body facing `yaw` degrees: (screen x, y) and leaned() ....... An upper-body point tipped forward by `lean` degrees about the hips (head goes forwa _sub() ......... _add() ......... _mul() ......... _dot() ......... _unit() ........ ik3() .......... Two bones from `root` towards `target` (lengths l1, l2): the middle joint bends towa reach_ok() ..... Can the hand reach `target` without stretching? (for the checks) arm_to() ....... Put a hand's contact point (fist, palm, point...: figure.HAND) on `target` (torso fr aim() .......... Point at `target` (torso frame): the arm nearly straight along the line from the sho standing() ..... Standing relaxed: feet a little apart, arms hanging just in front of the body, hands set_arm() ...... Arm joints from angles (both bones keep the rig's lengths): swing brings the upper a tube() ......... One smooth limb through the points (rounded at each joint), tapering through `widths _hull() ........ knee_of() ...... _woman_leg() ... _woman_knee() .. A bent leg's knee and ankle widths over a man's (seated, kneeling): a woman's slimme _hip_out() ..... How far out (screen x, body units) a woman's thigh top is drawn from its joint: WOMA _thigh_edges() .. The standing legs' outer edges (left, right) at height y on screen (body.trouser_sea knee_cap() ..... A bent knee seen end-on (seated, the thigh at the lens): the thigh's rounded end, no seat_bottom() .. A seated person's bottom: the trousers' seat resting on the chair, rounded at the ba hands_onto() ... Contact by screen (Patriots 5 chat 9, shot 6: from close behind Danny his palms 'on tables: HERE, VIEWS, M_PER_UNIT, ELEV, _E, HIGH, HIP_Y, BACK_NECK, HC_HOOK, JACKET, SHORT_TOP_RISE, SEAT_DROP tables: LONG_HAIR, BALD, RAISED_OVER, RAISED_HAND_R, POLES, WOMAN_LEGS, WOMAN_LEG, WOMAN_THIGH_IN, WOMAN_HIP_OUT, WOMAN_STANCE tables: WOMAN_SHOE, WOMAN_LEG_TURNED - Five real drawings per person, facing right: 'front', 'three' (three-quarter), 'side' (profile), 'three_back', 'back'; facing left is the same drawing mirrored. A turn swaps drawings (the standard is a straight 180 pop). The side and back views are worked out from the front design: hair by kind (short, long, bald), beard by kind, clothes by outfit, all in the person's own colours (Sam: logical from what we see from the front). - Arms and legs come from a skeleton in 3D (x across the body, y down, z forward): say where a hand or foot goes and the elbow or knee is solved (two bones, the rig's lengths). The camera sits a little above, so nearer points sit a little lower (ELEV): perspective inside the figure as well as on the floor (stage.py). - `lean` tips the upper body forward (+) or back (-) about the hips: runs, rising from a chair, punches, falls. - Limbs on the far side are drawn behind the body; `behind` puts an arm behind it on purpose (hands behind the back). The joints dict ("a pose"): hipL/R, footL/R, shL/R, elL/R, wrL/R (3D), plus bob (the whole body lower, +), lean (degrees), head_dy, hand {'L': shape, 'R': shape} ('fist', 'palm', 'gun', 'none' for a hidden hand), behind (set), props (list of draw(p, j2d) callables), body_props (draw(p, view, sp): clothing in the torso's frame), head_props (draw(p, view, sp, hx, hy): worn on the head), seated (bool: the chair is drawn).
 - 62: HERE (data)
 - 70: VIEWS (data)
@@ -4791,38 +4811,38 @@
 - 100: `blend` 
 - 104: `snap` Nearest drawn view (degrees 0-180) for an angle (0 = facing us, 90 = facing right, -90 = left, 180 = away), ¦ and whether it is mirrored (facing left).
 - 112: RAISED_OVER (data)
-- 113: RAISED_HAND_R (data)
-- 116: `project` A body point seen from the camera, the body facing `yaw` degrees: (screen x, y) and depth (+ = nearer).
-- 124: `leaned` An upper-body point tipped forward by `lean` degrees about the hips (head goes forward and down).
-- 135: `_sub` 
-- 139: `_add` 
-- 143: `_mul` 
-- 147: `_dot` 
-- 151: `_unit` 
-- 156: `ik3` Two bones from `root` towards `target` (lengths l1, l2): the middle joint bends towards `pole` (a direction). ¦ The end stops at full reach if the target is too far. Returns (middle, end).
-- 171: POLES (data)
-- 175: `reach_ok` Can the hand reach `target` without stretching? (for the checks)
-- 181: `arm_to` Put a hand's contact point (fist, palm, point...: figure.HAND) on `target` (torso frame, before any lean). ¦ `pole`: which way the elbow points ('out', 'down', 'back', 'front', 'up', 'in'), mirrored for the left arm.
-- 195: `aim` Point at `target` (torso frame): the arm nearly straight along the line from the shoulder, so the finger aims ¦ at it (Patriots 4 note 6: "the pointing must look like pointing"; a bent elbow aims the finger at the sky).
-- 203: `standing` Standing relaxed: feet a little apart, arms hanging just in front of the body, hands loose fists.
-- 235: `set_arm` Arm joints from angles (both bones keep the rig's lengths): swing brings the upper arm forward (+) or back.
-- 249: `tube` One smooth limb through the points (rounded at each joint), tapering through `widths`.
-- 267: `_hull` 
-- 286: `knee_of` 
-- 309: WOMAN_LEGS (data)
-- 310: WOMAN_LEG (data)
-- 311: WOMAN_THIGH_IN (data)
-- 312: WOMAN_HIP_OUT (data)
-- 315: WOMAN_STANCE (data)
-- 316: WOMAN_SHOE (data)
-- 319: WOMAN_LEG_TURNED (data)
-- 322: `_woman_leg` 
-- 327: `_woman_knee` A bent leg's knee and ankle widths over a man's (seated, kneeling): a woman's slimmer, as WOMAN_LEG.
-- 332: `_hip_out` How far out (screen x, body units) a woman's thigh top is drawn from its joint: WOMAN_HIP_OUT, less as the ¦ hips turn (none from the side, where they overlap).
-- 340: `_thigh_edges` The standing legs' outer edges (left, right) at height y on screen (body.trouser_seat), or None. gap: also ¦ the space between them (its left and right edge), or None where they overlap.
-- 363: `knee_cap` A bent knee seen end-on (seated, the thigh at the lens): the thigh's rounded end, not a ball. Filled with no ¦ ring, then outlined only on the far side from the hip (the cap's silhouette), so the thigh and the knee read as one limb (Sam, 24 Nov, Open Wounds: "circular knees"; the full ring drew a ball stuck on the leg).
-- 378: `seat_bottom` A seated person's bottom: the trousers' seat resting on the chair, rounded at the back, flat where it sits. ¦ Drawn before the legs and the torso, so only its rounded back and underside show past the thighs and the hem (Sam, 24 Nov, Open Wounds: "No bum": the jacket's square hem met the seat with nothing under it).
-- 405: `hands_onto` Contact by screen (Patriots 5 chat 9, shot 6: from close behind Danny his palms 'on the sill' floated in the ¦ air as raised hands; the rig draws a body flat at one scale while the set is in true perspective, so a 3D target on the sill does not land on the drawn sill). want: {side: (world x, y)} where the set draws the thing the hand rests on (the hand's centre). Each hand's 3D target (torso frame) is moved, keeping its reach forward, until the drawn hand lands there (within a pixel); returns the pose and {side: miss in world px}. Kittest hands_onto_lands.
+- 114: RAISED_HAND_R (data)
+- 117: `project` A body point seen from the camera, the body facing `yaw` degrees: (screen x, y) and depth (+ = nearer).
+- 125: `leaned` An upper-body point tipped forward by `lean` degrees about the hips (head goes forward and down).
+- 136: `_sub` 
+- 140: `_add` 
+- 144: `_mul` 
+- 148: `_dot` 
+- 152: `_unit` 
+- 157: `ik3` Two bones from `root` towards `target` (lengths l1, l2): the middle joint bends towards `pole` (a direction). ¦ The end stops at full reach if the target is too far. Returns (middle, end).
+- 172: POLES (data)
+- 176: `reach_ok` Can the hand reach `target` without stretching? (for the checks)
+- 182: `arm_to` Put a hand's contact point (fist, palm, point...: figure.HAND) on `target` (torso frame, before any lean). ¦ `pole`: which way the elbow points ('out', 'down', 'back', 'front', 'up', 'in'), mirrored for the left arm.
+- 196: `aim` Point at `target` (torso frame): the arm nearly straight along the line from the shoulder, so the finger aims ¦ at it (Patriots 4 note 6: "the pointing must look like pointing"; a bent elbow aims the finger at the sky).
+- 204: `standing` Standing relaxed: feet a little apart, arms hanging just in front of the body, hands loose fists.
+- 236: `set_arm` Arm joints from angles (both bones keep the rig's lengths): swing brings the upper arm forward (+) or back.
+- 250: `tube` One smooth limb through the points (rounded at each joint), tapering through `widths`.
+- 268: `_hull` 
+- 287: `knee_of` 
+- 310: WOMAN_LEGS (data)
+- 311: WOMAN_LEG (data)
+- 312: WOMAN_THIGH_IN (data)
+- 313: WOMAN_HIP_OUT (data)
+- 316: WOMAN_STANCE (data)
+- 317: WOMAN_SHOE (data)
+- 320: WOMAN_LEG_TURNED (data)
+- 323: `_woman_leg` 
+- 328: `_woman_knee` A bent leg's knee and ankle widths over a man's (seated, kneeling): a woman's slimmer, as WOMAN_LEG.
+- 333: `_hip_out` How far out (screen x, body units) a woman's thigh top is drawn from its joint: WOMAN_HIP_OUT, less as the ¦ hips turn (none from the side, where they overlap).
+- 341: `_thigh_edges` The standing legs' outer edges (left, right) at height y on screen (body.trouser_seat), or None. gap: also ¦ the space between them (its left and right edge), or None where they overlap.
+- 364: `knee_cap` A bent knee seen end-on (seated, the thigh at the lens): the thigh's rounded end, not a ball. Filled with no ¦ ring, then outlined only on the far side from the hip (the cap's silhouette), so the thigh and the knee read as one limb (Sam, 24 Nov, Open Wounds: "circular knees"; the full ring drew a ball stuck on the leg).
+- 379: `seat_bottom` A seated person's bottom: the trousers' seat resting on the chair, rounded at the back, flat where it sits. ¦ Drawn before the legs and the torso, so only its rounded back and underside show past the thighs and the hem (Sam, 24 Nov, Open Wounds: "No bum": the jacket's square hem met the seat with nothing under it).
+- 406: `hands_onto` Contact by screen (Patriots 5 chat 9, shot 6: from close behind Danny his palms 'on the sill' floated in the ¦ air as raised hands; the rig draws a body flat at one scale while the set is in true perspective, so a 3D target on the sill does not land on the drawn sill). want: {side: (world x, y)} where the set draws the thing the hand rests on (the hand's centre). Each hand's 3D target (torso frame) is moved, keeping its reach forward, until the drawn hand lands there (within a pixel); returns the pose and {side: miss in world px}. Kittest hands_onto_lands.
 
 ## views_b.py (746 lines)
 - 1: (the file) PART OF views.py (cost-spike fix 5c): runs inside views (one module, parts.py); import views, never this file. It holds the old views.py lines 438-1141: R7: the seated lower body. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) r7_on() ............ The new seated lower body for this drawing? (seated on a lap, a new film, a drawn vi _r7_sizes() ........ _frame() ........... Two unit vectors across a limb running along u: `side` (nearest the body's x) and `v _limb3() ........... Sample points of a tapered limb from a to b (elliptical rings: radii ra -> rb, each _r7_hull() ......... The projected outline of a set of tagged 3D points: [(x, y)], [tag] (convex, counter _r7_outline() ...... The projected outline of one limb's samples (22 to a ring, as _limb3 lays them): see _r7_arch() ......... _r7_calf() ......... _r7_parts() ........ One leg's 3D samples: the thigh (hip to knee; from t0 along it, its cut end open) an _r7_bottom() ....... The bottom: a rounded mass about the hip joints, flat where it sits on the seat, spr _r7_seat() ......... The seat's top in the body frame: the sitting kit's own seat (its surface), else 40 _r7_union() ........ Several projected parts drawn as ONE shape: every outline first (twice as wide), the _r7_leg_over() ..... One leg's own edges over the shape: its shin outlined, then the front of its thigh ( _r7_off_shin() ..... The stretches of a knee's edge not lying over its own shin (the convex outline hs): seated_lower() ..... R7: everything of a seated person below the waist (the bottom, thighs, knees, shins, r7_back_face() ..... R7 chat 14 (Sam, 26 Nov, Kemi side: "Back of bum clips slightly into chair in side-o _r7_col() .......... One leg's cloth colour: in shadow, a crossed leg's under leg (from any side), or the seated_knee_over() .. R7, after the jacket: a knee (or a crossed top leg from t0) nearer than the jacket's leg() .............. One leg, hip to shoe. `from_u` > 0 starts the thigh that far along it (a crossed leg shoe() ............. One shoe at the ankle (the end of leg(); R7 draws the seated legs itself and calls t _r7_frame() ........ The shoe's frame with the toe angle turning the WHOLE shoe (sole and all) about the _r7_shoe() ......... A leather shoe from any angle (new films): the upper's hull (low at the toe, high at _covered() ......... A tube drawer for a leg in shorts: the leg drawn bare (skin), then the cloth over it _trainer() ......... A trainer from any angle: a hull through the shoe's points (low at the toe, high at shoe_frame() ....... The shoe's own frame at the ankle: (dx across, dy down to the sole at 36, dz along t check_arm3() ....... The arm checker for skeleton arms, in 3D (on screen an arm pointing at the camera is hand() ............. The hand at the end of an arm ('glove': gloved hands, a colour); while handcheck pro _no_arm() .......... solid_seat mode 'whole': the arms and hands are in the solid body. arm() .............. An arm and its hand; a short-sleeved top (sp['short_sleeve']): the bare arm, then th sleeve_colour() .... The sleeve's fill. A dark sleeve of the jacket's own cloth is lifted a little (Open sleeved_arm() ...... bangles() .......... Bangles and bracelets round the wrist (her, GTA chat 9; Sam: "both arms"): thin gold _ring() ............ chair() ............ A plain office chair at knee height for anyone seated: `under` = the parts behind an tables: SEATED_R7_VIEWS, R7, R7_CAP, R7_SPREAD, R7_END_ON, R7_CLOTH, R7_HIPS, R7_ARCH, R7_CALF, R7_FAR, R7_LAP tables: R7_TURNED, BACK_INK, KIT_LEG, R7_SHOE, PROBE, BANGLES
@@ -4916,7 +4936,7 @@
 - 617: `_span` The outline's left and right edges at height y (None above or below it).
 - 626: `class WrapPen` A pen that draws a piece designed on the FRONT torso (or, face='back', on the back as seen from behind) round ¦ the turned torso: each point of the front goes round a body whose edges are the turned torso's own outline (torso_outline), so the piece sits where the drawn body is. Three-quarter and behind: a round body, its front centre where the drawing puts it (the shirt's V, the back seam); the far side goes out of sight round the edge. The side: the house's profile, front pieces pressed into a strip just inside the chest's front edge (as the house's own side tie and shirt), the far half hidden. A shape wholly out of sight is not drawn.
 
-## views_d.py (659 lines)
+## views_d.py (676 lines)
 - 1: (the file) PART OF views.py (cost-spike fix 5c): runs inside views (one module, parts.py); import views, never this file. It holds the old views.py lines 1832-2397: head views. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _hair() ........... (top colour, clipped-side colour, kind, length below the ear), from the person's fro _beard_col() ...... _sits() ........... Seated, for rule 80's lap check: the pose says so, or the body is down a seat's drop head_view() ....... The head for each view: the first kit in TURNED_HEADS that draws this person, else t plain_head_view() .. The head for each view, facing right. 'front' is the library's own head; the others person() .......... Draw someone facing `yaw` degrees (snapped to the nearest drawn view), neck base at class _Px ......... A pen frame for points already on the canvas. _bent_neck() ...... bent_neck_fault() .. The check for Sam's 27 Nov note ("the neck is separated from the head"): one person _person() ......... tables: TURNED_HEADS, NOT_MINE, TAP, BENT_NECK
 - 19: `_hair` (top colour, clipped-side colour, kind, length below the ear), from the person's front design.
 - 28: `_beard_col` 
@@ -15559,7 +15579,7 @@
 - 516: `empty_pick_fault` A filter that runs nothing must not read as green (replay test, 27 Nov: `--touching` on an older copy ran 0 ¦ tests and printed "all passed"). names: the tests a filter asked for (None: no filter); pick: what will run.
 - 529: `main` python3 source/kittests.py [WORD] [--stale] [--names a,b] [--touching NAME] [--changed [REF]]: --touching runs ¦ the kit tests whose calls reach NAME, --changed those reaching the functions edited since HEAD (source/touch.py). WORD runs the tests whose name holds it; --stale only the tests whose files changed since their last green (source/kitstamps.py, Sam's pick 1, 25 Nov). Every green test leaves a stamp of the files it read in notes/kittest-stamps.tsv.
 
-## kittests_body.py (1306 lines)
+## kittests_body.py (1346 lines)
 - 1: (the file) kittests_body: kit tests on the human-body check and the checks of 24-26 Nov. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) body_check_shot4_v4() ....... GTA shot 4, version 4 (Sam, 20 Nov: "Utterly inhuman ... It really worries me that t body_check_curled_v4() ...... Rule 41 (GTA v4 notes 6 and 15, Sam 20 Nov: "Limbs, neck, torso, all curled around e body_check_back_view() ...... GTA v3 F1, F5, F7 (chat 27; changed chat 28 after Sam, 21 Nov: "a great shot but a b tools_switched_on() ......... Sam, 21 Nov: "Why are tools built then not enabled? Keeps happening. Please ensure t castsheet_only_when_cast_changed() .. Check audit B5 (Sam's Y, 26 Nov): the cast check at handover runs only for a new or handover_status_checks() .... Status chat (Sam, 21 Nov: "everything needs step by step checking, fixing, testing") crowd_head_installed() ...... Sam, 26 Nov (pose-test chat 1, saved example notes/learn/pose-test/sheet-keyframes.j nod_reads_on_screen() ....... Open Wounds chat 32 (saved example: the fresh-eye review, notes/ledger/brexit-is-don head_moves_not_comic() ...... Open Wounds chat 37 (saved example: Sam's note 23.1, 26 Nov, notes/ledger/sam/s3zjpz chase_order_stuck() ......... Open Wounds chat 37 (saved example: Sam's note 23.4, 26 Nov: "The wolves and guests early_move_size() ........... Open Wounds chat 35 (Sam's Y, 26 Nov; saved example: notes/ledger/brexit-is-done/che camera_measured_on_background() .. Open Wounds chat 35 (saved example: notes/ledger/brexit-is-done/checks.jsonl, pre-fl hand_rests_on_thigh() ....... Open Wounds chat 32 (saved example: round-27.txt, "both ball hands sit loose at the pop_carried_off_edge() ...... Open Wounds chat 32 (saved example: pre-flight, notes/ledger/brexit-is-done/round-0. words_from_takes() .......... Chat 29 of Open Wounds (26 Nov; saved example: Sam's Kemi.m4a and Kemi_2.m4a, which crowd_pool() ................ Sam, 26 Nov (crowd pool chat 1: "Open up the crowd pack to all of the combinations t practice_mode() ............. Sam, 26 Nov ("override all checks and produce it"; "advise whether you want to run a body_send_gate() ............ Change 1 (Sam's Y, 20 Nov): a video made since the gate reaches Sam only with a body body_check_headless() ....... GTA chat 20 (rule 30): the lean-out sheet showed pose K2 from three-quarter front wi dearest_things_named() ...... Cost audit (Sam, 21 Nov: "audit every last thing done in order to find the most expe rule_proofs_gate() .......... Lesson 7 (rule-needs-check, Sam's option 1, 22 Nov): "no rule without a working chec staging_stills_milburn_replay() .. Lesson staging-stills (Sam's option 1, 22 Nov): no shot moves before Sam has seen it staging_stills_note_finder() .. Lesson staging-stills: the note finder (staging.FRAMING, on Sam's words) finds every acting_rows_every_shot() .... Rule 74 (Sam, 20 Nov, GTA shot 4 note 16: "no acting notes anywhere"): the gate aske named_lines_shared_inputs_milburn() .. named-lines change 3 (Sam's Y, 23 Nov): the kits hand the checks what they need from move_to_shared_catches_film_fixes() .. named-lines change 3's stop, the check of CLAUDE.md "Every rule and fix is for all f kittest_red_twice_stops_handover() .. named-lines change 4 (Sam's Y, 23 Nov), on chain A's gate: a kit test red at two han plan_places_apart_and_flat_floors() .. named-lines change 3: plan.py treats rooms no opening joins as separate places (Milb bent_neck_joined() .......... Sam, 27 Nov (The Patriot 5, shoulder tower practice; saved example notes/learn/shoul tower_clipping() ............ Sam, 27 Nov (shoulder tower practice; saved example notes/learn/shoulder-tower/note- tower_not_in_unison() ....... Sam, 28 Nov (The Patriot 5, brief row 23; saved example: the practice tower, notes/l cover_angled_order() ........ Sam, 28 Nov (The Patriot 5 shot 4; saved example notes/sam-notes/patriots5-shot4/n16 painter_orders_by_lens() .... Patriot 5 chat 14 (note 17's move-to-shared line; Sam, 28 Nov: "Why is the prison on blank_backgrounds() ......... Sam, 28 Nov (The Patriot 5 shot 4, note 16; saved examples notes/sam-notes/patriots5 eyes_read_straight_on() ..... Sam, 28 Nov (The Patriot 5, note 15; saved examples notes/sam-notes/patriots5-cast/n walking_boat_joins() ........ The walking boat (Patriot 5 shot 8 practice, 27 Nov; notes/learn/walking-boat/): leg boat_not_in_unison() ........ Sam, 28 Nov (The Patriot 5, brief row 23): "avoid uniformity during the tower and bo real_person_photos_named() .. A real person's photos are OF that person (whophotos, Patriot 5, 28 Nov; Sam: "You a disguise_worn_over() ........ The small-boat disguise (Patriot 5 cast chat 4, 28 Nov; source/disguise.py): (1) the cast_judge_any_film() ....... The blind judge's outlines for any film (source/castjudge.py, Patriot 5 chat 6; the stepup_feet_planted() ....... Patriot 5 chat 14 (brief row 5, shot 2: Danny climbs onto his bunk; source/stepup.py window_head_shadows_moonbeam() Patriot 5 chat 15 (rule 5): a head outside a moonlit window shadows the pool patriots5_film_timed() ...... Patriot 5 chat 15: the eleven shots end to end, each line in its shot, the startle Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
 - 62: `body_check_shot4_v4` GTA shot 4, version 4 (Sam, 20 Nov: "Utterly inhuman ... It really worries me that this wasn't caught"): the ¦ body check (humancheck.py) must catch the right arm out of Jason's back and the gun drawn off its target in the old version, pass the pose gallery's three former false flags (arms folded and microphone from three-quarter back, cup sipping three-quarter front). Shot 3 of that same version had real crossed forearms (Lucia off the wheel, the middle passenger's hands on the wrong sides; seen on the picture 21 Nov): the check must flag exactly those, and nothing else there.
 - 92: `body_check_curled_v4` Rule 41 (GTA v4 notes 6 and 15, Sam 20 Nov: "Limbs, neck, torso, all curled around each other and in the wrong ¦ place. Utterly inhuman", "the horror show in reverse"): both frames passed every check until 23 Nov. The body check must now flag Jason at Sam's two stills (1.00 s: the near arm straight back behind his shoulders, 'reach'; 4.92 s: his hand behind his back, the forearm end-on as a stump, 'stub'), and pass the gallery poses that a first draft of the stump test wrongly flagged (patting the air from behind, the phone at the ear from three-quarter) plus every gallery pose from the front and side. About 1 minute.
@@ -15604,6 +15624,7 @@
 - 1243: `stepup_feet_planted` Patriot 5 chat 14 (brief row 5, shot 2: Danny climbs onto his bunk; source/stepup.py): a body turned on the sp ¦ ot in its own frame slides its feet over the floor (views.person draws the feet about the neck). stepup.slides must flag that turn (the standing pose turned 180 degrees in the side view, feet left in the body frame) and pass the climb, whose feet are room points the body is solved to.
 - 1266: `window_head_shadows_moonbeam` Patriot 5 chat 15 (rule 5, shot 1: the Patriot's head pops up in the moonlit window): someone outside a ¦ window stands in the moonlight's way, so the shadow of what shows in the opening falls in the beam's pool on the floor. Saved example of the fault: the old window stills (notes/patriots5-sets/grate_still.py) drew him through the opening with the pool untouched (places_rooms.night_room with shadows=False). night_room must darken the pool under his head, and only there (nothing else in the picture changes).
 - 1286: `patriots5_film_timed` Patriot 5 chat 15 (source/patriots5.py joins the eleven shots on stand-in times): the shots run end to end, ¦ every line sits inside its own shot (a subtitle never runs over a cut), shot 6's gestures land in order on their words, and shot 10's Patriot startles on "Oh" (his hands jump out of the boat: the acting list's "arms jump"; saved fault: chat 13b's boat, where only his head turned) and puts his hands up on "Akbar".
+- 1310: `light_from_behind_not_face` Patriot 5 note 39 (Sam, 29 Nov: "He is not producing light, but the light needs to be coming from around ¦ him"): a figure in a night window lit by the moon behind him (places_rooms.moon_behind): the light added just outside his outline beats the light added inside his face, and nothing outside the window opening changes. Saved fault: the old moon_on pool centred on his face (notes/learn/moon-from-face/), redrawn here; it must fail.
 
 ## kittests_drawing.py (775 lines)
 - 1: (the file) kittests_drawing: kit tests on the drawing kit: one source for every view, hands (41), poses (42), looks (43), the kit lessons, rules 57, 59, 60. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) turned_parts_kept() ......... Milburn (Sam, 17 Nov: "our 3/4 characters still look like shit"): turned, the thin l hands_round_the_head() ...... Patriots 3 note 21: the Loader's binocular pose from behind (shot 2) hid both hands: hands_in_sleeves() .......... Patriots 3 note 18: the flap poses' hands pushed back into the sleeves (21.9-26 s). pose_gallery() .............. Rule 42: every gallery pose passes the hand check from every view except those its A looks_at_the_shot_camera() .. Patriots 3 note 11: the Loader's profile at the Gunner (41-42.6 s) read as looking a head_turns_its_own_way() .... Kit lesson 1 (Patriots 3): a front-on body's head could only turn the way the body's push_in_keeps_the_view() .... Kit lesson 2 (Patriots 3): sets.Cam.yaw_of used the camera's own right, so a push-in tilt_at_chest_height() ...... Kit lesson 3 (Patriots 3): lying.stand measured the camera's tilt at the floor, so c held_prop_through_the_camera() .. Kit lesson 4 (Patriots 3): held 3D props drawn through the real camera with the hand nostamp_in_the_template() ... Rule 47 / Build list item 5: `--nostamp` is a standard option of satire_template.py' order_flip_mid_shot() ....... Rule 57 (Flying Whales note 16): a smoke column sent behind the rig at one instant i near_thing_after_the_haze() .. Rule 57 (critic bench, Remakes note 73): a near flower box drawn before the haze is townsfolk_not_in_the_house_walls() .. Rule 13 (critic bench, Remakes note 68): S11's townsfolk as Sam saw them (two in the hiss_heard_only_between_lines() .. Rule S3 (Flying Whales): speech full of "s" sounds is not hiss; noise in the gaps be could_not_test_cover() ...... could-not-test (Sam's pick 1, 22 Nov): the clipping check is fed by the drawing itse could_not_test_readable() ... could-not-test (3): a name card the render drew under the caption is a fault; one cl named_lines_each_answered() .. named-lines change 2 (Sam's Y, 23 Nov; rule 59): Milburn's 61 lines went past every named_lines_body_each_answered() .. named-lines change 2 (Sam's Y, 23 Nov): the body check's whole list was named with o turned_curves() ............. R7 chat 10 (Sam, 25 Nov, examples/sam-25nov-may-too-curvaceous.png: "Way too curvace jacket_under_hem() .......... R7 chat 10 (Sam, 25 Nov, side view: "Is this bottom purple section supposed to be th short_top_hem() ............. R7 chat 13 (Sam, 26 Nov, on learn-sheet-kemi.jpg front: "Kemi's jacket is behaving l leg_tone() .................. R7 chat 14 (Sam, 26 Nov, note 1: "In 3/4 pose the legs are different colour"; exampl back_clip() ................. R7 chat 14 (Sam, 26 Nov, note 5: "Back of bum clips slightly into chair in side-on p stray_ink() ................. R7 chat 14 (Sam, 26 Nov, note 2: "Stray horizontal line on butt"; examples/sam-26nov shoe_shapes() ............... R7 chat 10 (Sam, 26 Nov: "Shoes clipping on 3/4 view", "Confused shoe shapes on side legs_apart_spread() ......... R7 chat 11 (Sam, 26 Nov, on 'upright, apart': "Those legs are sort of spread ... a b jacket_triangle() ........... R7 chat 11 (Sam, 26 Nov: "her purple jacket dips inward in a triangle, rather than h solid_crop_same() ........... Speed (Sam's Y, 26 Nov: "A 10 second clip taking 15 mins is unsustainable"): the sea fold_stub() ................. Open Wounds chat 27 (May on the seated body tool, shot 1): a fold line inside her ba wolf_house_line() ........... Open Wounds note 16 (Sam, 26 Nov, animatic: "the line work on the wolves is very thi Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
@@ -15818,7 +15839,7 @@
 - 1627: `startup_floor` R16 C1 (Sam's Y, 29 Nov): two add-ons no film uses are blocked in this project only. Saved example of the ¦ harm: from 28 Nov every chat started on 93-98k tokens of reading (ledger patriots5.json: ad0e0384 98k, bbfec426 97k) against 83-85k before, the add-ons being the only new items (notes/r16-startup-trim.md section 1). The check names a 97k start and a missing block, and passes an 85k start with the block in place.
 
 ## kittests_proposals.py (574 lines)
-- 1: (the file) kittests_proposals: kit tests on the proposal route and the code finder. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) proposal_route_hook() ....... The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a guard_one_correction() ...... guard-film-questions Change 1, the check for Sam's rule "One message, never twice" ( takes_loads_no_film() ....... takes.py (the shared voice clean-up for every film) loads no finished film's file: i guard_labelled_list() ....... guard-film-questions Learn step 2: the guard's 51 real stops (15-23 Nov), each label plain_check_fields() ........ CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check C never_blame_long_chats() .... Sam, 26 Nov (Open Wounds chat 39): "Stop telling me chats are long unless you are ad plain_words_every_message() .. CLAUDE.md "Checked on every message" (Sam, 26 Nov; R8 chat 2): the every-message pla code_finder_replay() ........ The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py sh finder_reaches_shared_nod() .. R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the co finder_reach_end_check() .... R12 part 2: handover end flags a chat that used the finder and then edited code it c hook_text_never_suggested() .. Sam, 27 Nov (The Patriot 5): "You never need to suggest hook texts to me. Leave that acting_notes_sent() ......... Rule 74 (Sam, 28 Nov, The Patriot 5): "Please make sure acting notes are provided af acting_stops_animatic() ..... finish.py stops an animatic while the acting check has not passed on this code acting_carries_list() ....... Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in t crowd_variety_offered() ..... Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
+- 1: (the file) kittests_proposals: kit tests on the proposal route and the code finder. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) proposal_route_hook() ....... The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a guard_one_correction() ...... guard-film-questions Change 1, the check for Sam's rule "One message, never twice" ( takes_loads_no_film() ....... takes.py (the shared voice clean-up for every film) loads no finished film's file: i guard_labelled_list() ....... guard-film-questions Learn step 2: the guard's 51 real stops (15-23 Nov), each label plain_check_fields() ........ CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check C never_blame_long_chats() .... Sam, 26 Nov (Open Wounds chat 39): "Stop telling me chats are long unless you are ad plain_words_every_message() .. CLAUDE.md "Checked on every message" (Sam, 26 Nov; R8 chat 2): the every-message pla code_finder_replay() ........ The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py sh finder_reaches_shared_nod() .. R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the co finder_reach_end_check() .... R12 part 2: handover end flags a chat that used the finder and then edited code it c hook_text_never_suggested() .. Sam, 27 Nov (The Patriot 5): "You never need to suggest hook texts to me. Leave that acting_notes_sent() ......... Rule 74 (Sam, 28 Nov, The Patriot 5): "Please make sure acting notes are provided af acting_carries_list() ....... Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in t acting_stops_animatic() ..... Sam was told (29 Nov, The Patriot 5) that weak acting stops an animatic: finish.py's crowd_variety_offered() ..... Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
 - 34: `proposal_route_hook` The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a judge's verdict, passes o ¦ ne with it, passes routine Y/N, never blocks twice.
 - 168: `guard_one_correction` guard-film-questions Change 1, the check for Sam's rule "One message, never twice" (22 Nov): every block is lo ¦ gged in full; the block tells the chat Sam has read the reply and asks for one "Correction:" line; on the retry only the text after the block is judged: a right correction is cleared (no let-through), a full resend is logged as one.
 - 277: `takes_loads_no_film` takes.py (the shared voice clean-up for every film) loads no finished film's file: its cleaning comes from the ¦ shared audiokit.py (23 Nov, chain B chat 3; freeze count 21 -> 20).

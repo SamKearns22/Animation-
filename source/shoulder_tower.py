@@ -250,7 +250,13 @@ class Tower:
         q.update(j.get('_face', {}))                             # his own face this moment (acts: a wince, a beam)
         if key:
             q.update(jacket=KEY[0], shirt=KEY[0], sleeve=KEY[1], trousers=KEY[2], shoe=KEY[3], shoes=KEY[3])
-        V.person(img, cam, nx, ny, k, q, t, 90, jj, head_yaw=j.get('_head_yaw'))
+        j2 = V.person(img, cam, nx, ny, k, q, t, 90, jj, head_yaw=j.get('_head_yaw'))
+        bad = ((j2 or {}).get('_drawn') or {}).get('far_over_face')
+        if bad:                                # Patriots 5 note 40: the check said "clean" on n29b (it looked only at
+            msg = f'{t:.2f}s the far arm ({bad}) drawn over its own face'   # heads in bodies, feet on heads, the wall)
+            self._pending = getattr(self, '_pending', [])
+            if msg not in self._pending:
+                self._pending.append(msg)
         return img, (nx, ny)
 
     def man_layers(self, i, sp, j, t):
@@ -336,7 +342,7 @@ class Tower:
             img.alpha_composite(*_clip(img, *parts[i][1]))
         for i in range(n):
             img.alpha_composite(*_clip(img, *parts[i][2]))
-        self.clips = []
+        self.clips, self._pending = list(getattr(self, '_pending', [])), []   # note 40's arm faults, found while drawing
         self.alpha = np.zeros((img.height, img.width), bool)     # where the tower is (the wall check reads it)
         for i in range(n):
             for lay, off in parts[i]:

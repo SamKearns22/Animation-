@@ -558,6 +558,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
                         held_over_back=rear and held and not held_behind and bool(reach) and
                         not (under and len(under) == len(j.get('props', []))),
                         seated=_sits(j), lap=bool(j.get('lap')))   # rule 80 (waivers.lap_faults)
+    j2['_drawn']['far_arm'] = arms_far[0]         # Patriots 5 note 40: which arm this view took as far (the tower's check)
     # Protest Tiers A25 (Sam, 16 Nov): an arm raised over long hair sank into it with a soft blur (the sleeve's top
     # faded to join a body the hair now covers). The hair is never an arm's body, and what the head paints is kept
     # (hair_box/hair_was) so an arm drawn over the head afterwards is whole (outline, no fade) where it crosses it.
@@ -622,7 +623,10 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
 
     for draw in j.get('head_props', []) + HEAD_WEAR:   # worn on the head (a cap, a helmet, curls; the kit's hats)
         draw(B.Pen(img, up_head), hv, sp_draw, hdx, -150.0 + sp_draw['head_dy'])
-    for sd in sorted(j.get('arm_front', ())):     # Patriots 5 note 29 (Sam, 29 Nov, given twice: "P's head and right
+    for sd in sorted(j.get('arm_front', ())):
+        if sd == arms_far[0]:                     # Patriots 5 note 40 (Sam, 29 Nov: "This time it is the left arm
+            j2['_drawn']['far_over_face'] = sd    # clipping through"): an arm forced in front of the head must be the
+        #                                           near one from this view; the far one over the face is the fault     # Patriots 5 note 29 (Sam, 29 Nov, given twice: "P's head and right
         # arm still clipping ... make sure right arm does not fade into head"): an arm the film says is in front of the
         # head is drawn over it in EVERY frame (on_face's 'hidden beyond the head' test dropped it in most frames),
         # with a thin pale edge where it crosses the figure, so a dark sleeve never melts into a dark head

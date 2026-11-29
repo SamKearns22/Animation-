@@ -1344,3 +1344,22 @@ def light_from_behind_not_face():
     old = Image.fromarray(np.clip(a + (np.array([200, 214, 240]) - a) * m * 0.45 + a * m * 0.6, 0, 255).astype(np.uint8))
     bad, bmsg = judge(old)
     return ok and not bad, f'now: {msg}; old pool: {bmsg}'
+
+
+@test
+def far_arm_stays_far():
+    """Patriot 5 note 40 (Sam, 29 Nov, the third arm note on shot 4: "This time it is the left arm clipping through,
+    and it happens twice. Please check and find out why the clipping tools aren't picking up on it"). From this side
+    the rig sees the Patriot's LEFT arm as the near one; chat 23 forced the RIGHT (far) arm over his head in every
+    frame (j['arm_front']) and left the near one unlowered to swing across his face in the sway. Saved fault: chat 23's
+    side (patriots5_tower.NEAR_SIDE 'R'): the tower's check must name it; with the near side, none."""
+    import patriots5 as F, patriots5_tower as PT
+    found = {}
+    try:
+        for side in ('R', 'L'):
+            PT.NEAR_SIDE = side
+            _, tw = PT.frame(14.23 - F.T0['4'], None)
+            found[side] = [c for c in tw.clips if 'far arm' in c]
+    finally:
+        PT.NEAR_SIDE = 'L'
+    return bool(found['R']) and not found['L'], f"chat 23's side: {len(found['R'])} caught; now: {found['L']}"
