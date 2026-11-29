@@ -221,7 +221,8 @@ OFF = {                    # a tool deliberately not switched on, and why (a cha
     'bench_move.py': 'the test-space tool for learning solid-body moves (Sam, chat 32): run by hand by each bench chat '
                      '(named in the film handover and notes/bench/learn-step.md); joins a job pack when the skill passes',
 }
-SWITCHES = ('.claude/settings.json', '.claude/hooks/setup.sh', 'source/handover.py', 'guides/job-packs.md', 'CLAUDE.md')
+SWITCHES = ('.claude/settings.json', '.claude/hooks/setup.sh', 'source/handover.py', 'guides/job-packs.md', 'CLAUDE.md',
+            'guides/film-quality-rules.md')   # 29 Nov: most of CLAUDE.md moved there word for word
 
 
 def _read(rel, text=None):
