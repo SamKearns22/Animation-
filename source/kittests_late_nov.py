@@ -1706,3 +1706,28 @@ def check_cards_cover_every_check():
     assert not [r for r in rows if r[0] == 'hook' and r[-1] == 'NOT FOUND'], 'a hook with no promise'
     assert any(r[-1] == 'NO TEST' for r in rows), 'every check ok: the card is not looking'
     return True, f'{len(rows)} cards; hooks all judged by their promise; some checks honestly NO TEST'
+
+
+@test
+def check_record_times_each_check():
+    """Check audit stage 1 (Sam's Y, 29 Nov: "quick" needs real numbers per check). Saved example: notes/ledger/*/checks.jsonl
+    rows had no time. ledger.record now writes 'secs': the gap since the run's previous check ended. Two checks
+    recorded 0.3 s apart in one run: the second row's secs is 0.3 or more, every row has the key."""
+    import json, tempfile, time, ledger
+    old = (ledger.DIR, os.environ.get('CHECK_FILM'))
+    d = tempfile.mkdtemp()
+    ledger.DIR = d
+    os.environ['CHECK_FILM'] = 'timefilm'
+    try:
+        ledger.record('alpha', [], ())
+        time.sleep(0.3)
+        ledger.record('beta', ['beta: a fault'], ())
+        rows = [json.loads(x) for x in open(os.path.join(d, 'timefilm', 'checks.jsonl'))]
+    finally:
+        ledger.DIR = old[0]
+        if old[1] is None:
+            os.environ.pop('CHECK_FILM', None)
+        else:
+            os.environ['CHECK_FILM'] = old[1]
+    ok = len(rows) == 2 and all('secs' in r for r in rows) and rows[1]['secs'] >= 0.3
+    return ok, 'rows ' + ', '.join('%s %.1fs' % (r['check'], r['secs']) for r in rows)

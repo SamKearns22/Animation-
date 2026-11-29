@@ -56,3 +56,18 @@ Caveats: "no kit test found" means no call path or name in any kit test; a test 
 cover it. Only Open Wounds has per-check catch records, so false-alarm shares are for that film only. Times exist only
 for kit tests, not for each check.
 Nothing was changed or deleted in Stage 1.
+
+## Stage 1, part 2 (29 Nov, after Sam's note on recording)
+- Per-check records exist for 6 films (Open Wounds 112 lines, Milburn 22, Patriots 5 12, Flying Whales 10, Halo 8,
+  Remakes 5); my first statement "only Open Wounds" was wrong in degree. Disgraced has none (pre-flight not yet run
+  on it), Grand Theft Autism predates the record (20 Nov). Recording is automatic once a film name is known.
+- The gap: the record holds what each check SAID, not whether it was real or meant; that verdict lives by hand in the
+  notes tables (Open Wounds: 20 of 24 answered flags meant, 4 real). So "what each check caught" cannot be counted
+  automatically for other films.
+- Done: each record line now carries 'secs' (the time since the run's previous check ended); kit test
+  check_record_times_each_check passed; faults_said_once still passes.
+- Sort of the 98 checks with no test: 25 rulebook rows (stage 3 builds them); 29 film-only (22 belong to five
+  finished films: archive; 7 others keep until their film is posted); about 12 shared checks the index finds no
+  caller for (unreliable: it wrongly lists viewchecks.layer_faults, which does run; each must be confirmed by running
+  a film's pre-flight before any retirement); about 30 that run but have no saved example (add one from the fault
+  each was built for; docstrings name the note or rule).
