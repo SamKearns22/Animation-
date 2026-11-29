@@ -1,0 +1,105 @@
+{
+ "round": 29,
+ "stage": "animatic",
+ "notes": [],
+ "panels": [
+  {
+   "t": 1.3,
+   "is": "Danny Tommo sighing, head in his hands, seen dead ahead in his cell (shot 1, locked)",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 3.0,
+   "is": "Danny Tommo at the cell window, palms on the middle of the window (shot 1)",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 6.0,
+   "is": "Danny Tommo and the Patriot seen from the side at the window (shot 2, locked)",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 9.8,
+   "is": "Close-up of the Patriot at the grate seen from inside (shot 3)",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 13.5,
+   "is": "Side-on outside the prison, the tower of men (shot 4)",
+   "parts": "AP",
+   "set": "tower",
+   "refs": []
+  },
+  {
+   "t": 18.4,
+   "is": "Close-up through the grate at Danny Tommo (shot 5)",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 22.0,
+   "is": "The Patriot at the window talking, seen from behind Danny's head (shot 6): eyes and free hand acting per phrase",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 27.0,
+   "is": "Same shot 6, later phrase ('invisible', 'authorities')",
+   "parts": "AP",
+   "set": "cell",
+   "refs": []
+  },
+  {
+   "t": 30.5,
+   "is": "The prison entrance with two officers (shot 7)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  },
+  {
+   "t": 33.0,
+   "is": "The boat crew starting their walk, side-on (shot 8)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  },
+  {
+   "t": 36.5,
+   "is": "The boat crew arriving diagonally forward, in front of the gate (shot 8 end)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  },
+  {
+   "t": 38.5,
+   "is": "The officers turn (shot 9)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  },
+  {
+   "t": 42.0,
+   "is": "The Patriot pushing in on 'Allahu Akbar' (shot 10)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  },
+  {
+   "t": 45.0,
+   "is": "Final shot (shot 11)",
+   "parts": "AP",
+   "set": "gate",
+   "refs": []
+  }
+ ]
+}

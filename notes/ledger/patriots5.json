@@ -14982,6 +14982,30 @@
      "5 P7: how legs pass through the boat floor; a close crop of the boat bottom would show it.",
      "5 P10: whether the front man touches or overlaps the Patriot."
     ]
+   },
+   {
+    "round": 29,
+    "pass": 1,
+    "stage": "animatic",
+    "date": "2026-11-29",
+    "hunt": 1,
+    "faults": 11,
+    "cant_tell": 2,
+    "open": [
+     "2 A1 P2: Danny stands with hands clasped in front, away from the window. The brief wants palms on the window.",
+     "3 A1: only Danny is in the picture. The Patriot is missing, and Danny is not at the window. The brief wants both at the window from the side.",
+     "12 A1: the officers face front exactly as in panel 9. Only the left officer's mouth is open, so nobody turns.",
+     "11 A1: the crew is still side-on, with no gate and no diagonal approach. It looks like panel 10 moved along.",
+     "13 A1: the shot shows the whole crew and boat, with no single Patriot pushing in. It is also murky.",
+     "1-2 P7: smeared grey blobs sit on the floor well below Danny's feet and read as ghost shadows. His feet and legs against the bed do not read as standing or sitt",
+     "10-11,13 P1: no crew hand can be seen gripping the boat. The boat edge covers the arms, so it seems to float beside the men.",
+     "13 P11: at far left, two black hoods merge into one oversized black mass. One man's olive trousers do not match the others.",
+     "4,7-8 P12: the Patriot talks, but his mouth is hidden behind mesh or the frame. Nothing shows who is speaking.",
+     "3 S6 P8: the bed has an extra offset slab, unlike the one bed in panels 1-2. The window has no bars or mesh, unlike the barred window in panels 1-2.",
+     "7-8 P8: the window is a floating box that does not match the wall's perspective. Danny's raised hand rests on its edge with no clear contact.",
+     "5 P5: whether the climbing men grip the wall. A close crop of their hands and feet would show it.",
+     "14 P14: the officers' eyes look half-shut. A full-size face crop would show it."
+    ]
    }
   ],
   "lines": {
@@ -14994,15 +15018,15 @@
     "false": 0
    },
    "P1": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P2": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P7": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "O5": {
@@ -15014,7 +15038,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 3,
+    "faults": 8,
     "false": 0
    },
    "P13": {
@@ -15023,6 +15047,22 @@
    },
    "O1": {
     "faults": 1,
+    "false": 0
+   },
+   "P11": {
+    "faults": 1,
+    "false": 0
+   },
+   "P12": {
+    "faults": 1,
+    "false": 0
+   },
+   "S6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P8": {
+    "faults": 2,
     "false": 0
    }
   }

@@ -1,0 +1,46 @@
+== critique, round 29 pass 1 (2026-11-29): 11 fault(s), 2 can't tell
+-- look.md --
+1: Bearded man in grey prison clothes stands in cell, hands covering face, distressed; light beam, bed.
+2: Same bearded man stands hands clasped in front, sad, looking down; cell, light beam.
+3: Side view of bearded man standing by bed in cell, calm, shelf with red book.
+4: Close view of eyes behind mesh wire window, dim blue light.
+5: Line of black-clad masked figures climbing up prison wall at night, stars.
+6: Bearded man's face behind barred, mesh cage window, worried.
+7: Back of a man's head and grey jacket, hand raised at small mesh window, light beams.
+8: Same back view at window, hand raised, face behind mesh, slightly shifted.
+9: Two guards in white shirts and ties stand before arched wooden doors, neutral.
+10: Night street, masked people in orange life vests carry orange inflatable boat, lit windows, moon.
+11: Same night street, masked carriers with orange boat, shifted slightly.
+12: Two guards before arched doors, left guard mouth open surprised, right neutral.
+13: Close on masked people in orange vests carrying orange boat past trees, night.
+14: Two guards in white shirts and ties stand before arched doors, blank faces, dark.
+-- result.md --
+## Faults
+FAULT A1 P2 [2]: Danny stands with hands clasped in front, away from the window. The brief wants palms on the window.
+FAULT A1 [3]: only Danny is in the picture. The Patriot is missing, and Danny is not at the window. The brief wants both at the window from the side.
+FAULT A1 [12]: the officers face front exactly as in panel 9. Only the left officer's mouth is open, so nobody turns.
+FAULT A1 [11]: the crew is still side-on, with no gate and no diagonal approach. It looks like panel 10 moved along.
+FAULT A1 [13]: the shot shows the whole crew and boat, with no single Patriot pushing in. It is also murky.
+FAULT P7 [1, 2]: smeared grey blobs sit on the floor well below Danny's feet and read as ghost shadows. His feet and legs against the bed do not read as standing or sitting.
+FAULT P1 [10, 11, 13]: no crew hand can be seen gripping the boat. The boat edge covers the arms, so it seems to float beside the men.
+FAULT P11 [13]: at far left, two black hoods merge into one oversized black mass. One man's olive trousers do not match the others.
+FAULT P12 [4, 7, 8]: the Patriot talks, but his mouth is hidden behind mesh or the frame. Nothing shows who is speaking.
+FAULT S6 P8 [3]: the bed has an extra offset slab, unlike the one bed in panels 1-2. The window has no bars or mesh, unlike the barred window in panels 1-2.
+FAULT P8 [7, 8]: the window is a floating box that does not match the wall's perspective. Danny's raised hand rests on its edge with no clear contact.
+CAN'T TELL P5 [5]: whether the climbing men grip the wall. A close crop of their hands and feet would show it.
+CAN'T TELL A4 [all]: no Hook Text frame was supplied. Send that frame.
+CAN'T TELL P14 [14]: the officers' eyes look half-shut. A full-size face crop would show it.
+
+## Checked
+1-14
+
+## Cold look
+I named panel 2 as "hands clasped, sad" and did not flag that the brief wants palms on the window. I named panel 3 as only Danny and did not flag the missing Patriot. I called 11 "shifted slightly" and missed the diagonal requirement. I called 12 the same as 9 and missed that the officers do not turn. I did not notice the hidden mouths.
+
+## Not on the list
+- Blurry ghost smudges under characters. Suggested line: every shadow or glow on the floor touches the feet and has a clean edge.
+- Panels 13 and 14 are so dark that faces are hard to read. Suggested line: faces keep readable contrast at phone size.
+- The same room differs between shots (bed, window). Suggested line: every fixed object in a set matches across all its panels.
+- Several crew hoods overlap into one blob. Suggested line: each head in a crowd reads as a separate head.
+- A hand next to a frame edge shows no touch. Suggested line: a hand on a frame edge shows contact (fingers visible, shadow, or overlap).
+
