@@ -13018,170 +13018,12 @@
   {
    "date": "2026-11-29",
    "chat": "5c26f47c",
-   "stage": "auto",
-   "round": null,
-   "notes": 0,
-   "repeats": [],
    "model": "sonnet",
-   "cost": 0.16,
-   "src": "estimate",
-   "sid": "session_01GznaATsVu4oZBAeTF14pYH",
-   "steps": 11,
-   "hist_k": 108,
-   "kinds": {
-    "tool search": 7.6,
-    "pictures": 1.6,
-    "app tools (chats, files sent)": 0.5,
-    "git and saving": 0.3,
-    "start-up reading": 82.3,
-    "Claude's words (thinking and writing)": 7.3,
-    "messages and reminders": 0.4
-   },
-   "calls": {
-    "film-file search": 0,
-    "tool search": 8,
-    "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 0,
-    "renders": 0,
-    "pictures": 1,
-    "other": 2
-   },
-   "split": {
-    "usd": 0.5731,
-    "total": 0.5731,
-    "floor_k": 97,
-    "blocks": {
-     "start-up floor": 85.3,
-     "new writes": 7.7,
-     "Claude's words": 6.0,
-     "carried history": 1.0
-    },
-    "origins": {
-     "start-up floor": 85.3,
-     "Claude's words": 7.6,
-     "result: tool search": 5.3,
-     "result: pictures": 1.3,
-     "messages and reminders": 0.4
-    },
-    "named": {
-     "start-up reading (rules, tools, first files)": 85.3,
-     "commands": 5.2,
-     "start-up and handover tools": 2.5,
-     "running checks and tools": 2.2,
-     "looking at pictures": 1.3,
-     "thinking": 1.2,
-     "messages to Sam": 1.2,
-     "reading guides": 0.4,
-     "messages and reminders": 0.4,
-     "reading kit code": 0.2
-    },
-    "leftover": 0.0
-   },
-   "start": {
-    "floor_k": 97,
-    "work_step": null,
-    "work_pct": null,
-    "reads": [
-     [
-      "/tmp/claude-0/pf/board.jpg",
-      1.6,
-      0.0069
-     ]
-    ],
-    "base_pct": 17.1
-   },
-   "search": {
-    "show": 0,
-    "film": {
-     "no show": 0
-    },
-    "other": {
-     "other": 1,
-     "shared:handover.py": 1,
-     "guides": 1,
-     "shared:preflight.py": 1,
-     "shared:rough.py": 3,
-     "shared:staging.py": 1
-    },
-    "ticked": 0,
-    "edited film code": false,
-    "list": [
-     [
-      0,
-      "other",
-      "other",
-      "",
-      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
-      "",
-      187
-     ],
-     [
-      1,
-      "other",
-      "shared:handover.py",
-      "source/handover.py",
-      "git checkout -q --detach origin/claude/create-claude-md-oe8z4g && git checkout -",
-      "",
-      7414
-     ],
-     [
-      2,
-      "other",
-      "guides",
-      "guides/job-packs.md",
-      "Checks and animatic",
-      "",
-      1322
-     ],
-     [
-      3,
-      "other",
-      "shared:preflight.py",
-      "source/preflight.py",
-      "mkdir -p /tmp/claude-0/pf && (time python3 source/preflight.py patriots5 /tmp/cl",
-      "",
-      660
-     ],
-     [
-      4,
-      "other",
-      "shared:rough.py",
-      "guides/preflight.md notes/patriots5.md source/rough.py",
-      "rule 11\\|board",
-      "",
-      5179
-     ],
-     [
-      5,
-      "other",
-      "shared:rough.py",
-      "source/rough.py",
-      "mkdir -p animations/drafts && python3 source/rough.py board patriots5 /tmp/claud",
-      "",
-      445
-     ],
-     [
-      8,
-      "other",
-      "shared:rough.py",
-      "source/rough.py source/preflight.py",
-      "python3 source/rough.py sent patriots5 /tmp/claude-0/pf/board.jpg --delivered --",
-      "",
-      1158
-     ],
-     [
-      9,
-      "other",
-      "shared:staging.py",
-      "source/staging.py source/preflight.py",
-      "python3 source/staging.py notframing patriots5 16 \"Sam's note is about the empty",
-      "",
-      570
-     ]
-    ]
-   },
-   "notes_auto": 0
+   "stage": "preflight",
+   "round": null,
+   "cost": 0.18,
+   "notes": 0,
+   "repeats": []
   }
  ],
  "checks": {
@@ -13371,6 +13213,14 @@
   {
    "date": "2026-11-29",
    "spent": 37.74
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 40.12
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 40.14
   }
  ],
  "notes_tags": {

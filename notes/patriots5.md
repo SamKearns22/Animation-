@@ -13,37 +13,11 @@ The joke (Sam): The Patriot and his crew of balaclava'd PP men try to break Tomm
 - **Done (chat 15, 29 Nov):** Next 1: the missing moves: Danny's sigh (shot 1), the Patriot's head pop with an overshoot (1) and his nod on "boss" (3), the officers' pupils right to left (7), the stare with the line, a slight lean and the other's slow blink (9), the Patriot's startle (hands jump out of the boat on "Oh") and his stiff hands-up on "Akbar" (10, patriots5_cast.boat_acts), pupils to each other (11); shot 6's gestures now land on their words (gesture_at beats). Next 2: source/patriots5.py (MAP) joins all 11 shots, 46.4 s on stand-in times (about 3 words a second), silent, caption_at for the predicted subtitles, HOOK "Danny Tommo Prison Break" (0-3 s, above the window). Shared: places_rooms.night_room (people in and outside a moonlit window; the head outside shadows the moonlight on the floor, rule 5), patriots5_cell.seated. Kittests window_head_shadows_moonbeam, patriots5_film_timed (both pass). Next 3: brief rows 1-24 ticked. No Sam notes on the climb clip yet.
 - **Next:** chat 17 (Opus, medium: fixing drawings, then hand to Sonnet for the animatic). Chat 16 ran pre-flight (log notes/logs/patriots5-preflight-chat16.txt, 15 min): 20 faults, no pass stamp. Fix or answer: (a) shot 4: the 7 boat men "never on screen" (check if the tower climb draws them; if it does, the check is wrong, fix the check); (b) the Patriot drawn through the wall/pipe in shot 4 (11-11.5 s) and through the cell in shot 1 (2.75 s) and his left arm over Tommo's head in shot 6 (20 s); (c) shot 10, a front door drawn over the Patriot (40 s); (d) the Patriot's left arm elbow folded back at 21.46 s (shot 6); (e) pop-in of the Patriot at 2.5-2.76 s in shot 1 (ALLOWED_POPS with why, or fix); (f) officers/guard2 outline gaps. Then re-run pre-flight to a pass; then chat 18 (Sonnet): python3 source/patriots5.py final animations/drafts/patriots5-animatic-clean.mp4 --small, finish.py with the Hook Text, the sign-off and the predicted subtitles, send with its size, plus the one numbered question on the officers' eyes (1 = make the two officers' eyes a little bigger (pick), 2 = keep). Shot board (rule 11) sent chat 16; note 16 marked not framing.
 - **Needs Sam:** his notes on the climb clip and the animatic; his word on shot 4 still v3, the men's eyes sheet and the gate stills v2; whether the night cell shots' large plain dark walls read as blank to him (asked 28 Nov; wait, never ask again). He records the voices.
-- **Read:** guides/job-packs.md, Checks and animatic; source/patriots5.py MAP only.
+- **Read:** guides/fix-pack.md; source/patriots5.py MAP only; the pre-flight log notes/logs/patriots5-preflight-chat16.txt.
 - **Open rule requests:** none. Branches named, not merged (old, unrelated): claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31, claude/festive-archimedes-c2uemp (logs only); claude/p5-chat9-savetest (empty, delete when allowed).
 - **For Claude:** python3 source/patriots5.py stills DIR T [T ...] | final OUT.mp4 [--small] [--span T0 T1]; SHOTS and LINES at the top (stand-in times: Sam's takes replace them, word_at moves every beat with them); shot N is shotN(t); cell views via PR.night_room; boat shots via notes/patriots5-sets/boat_clip.py setup/frame. A still takes about 7 s.
 
-## Plan extras (rules 24-26, 54, 55): ambition estimate as a table, one row per new build and risky move, each with
-its own share of a week and, for anything split into parts, how its ending looks and which parts the camera sees
-break; eyelines and holds per shot; every sound effect (what, when, needed by); bleeped words (said, or a gap left?)
-
-Rows priced from notes/ledger; the estimate's notes and risks: notes/archive/patriots5-notes.md (chat 15).
-
-| thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
-|---|---|---|---|---|---|---|
-| The Patriot, redesigned | KNOWN once the sister chat pushes (patriots3_cast PATRIOT, new style) | front, side, behind, three-quarter; balaclava, PP badges | cast | 0 here (sister chat's own cost) | - | |
-| 7 more PP men (Nick and six) | NEW: crowd-pack or made-up house heads with balaclava=True (shared, facehouse_d) and neck_c; untested on a crowd | must read as 8 different men at phone size | cast | 1 | Milburn sets/props rows (people-file variants) | |
-| Islamic religious clothes over the outfits (skull caps, checked headscarves, robes, beads) | NEW outfit extras | worn over balaclava and jacket; front and side; turn with the body | cast | 1 | unmeasured | |
-| Danny Tommo (real person) | NEW likeness (face tool from Sam's photos) | front, side, from behind (shot 6), seated slumped, standing on the bunk | cast | 1.5 | Brexit Is Done cast row (3 likenesses, 9.5 planned): about a third | |
-| Two prison officers | KNOWN (story/blessed-people.txt officer, guard2) | front and side, eyes that track | cast | 0.2 | known | |
-| Cell, evening, moonlight: front, side, up at the grate, from behind Danny | KNOWN pieces (places kit prison cell: barred window, bed, brick) in new views | one plan, 4 cameras; window above the cot; night light | sets | 1 | Milburn sets 1.8 | |
-| Outside the cell wall at night (brick wall, the grate, ground), close-up through the grate | NEW view from the same plan | the tower stands against it; the grate seen both sides | sets | 0.8 | unmeasured | |
-| Prison entrance (gatehouse) | KNOWN (story/blessed-places.txt gates) | guards' side and the boat's side (reverse angles) | sets | 0.4 | known | |
-| The small boat (the Patriots 2 inflatable, ORANGE: Sam 27 Nov) with 8 leg holes | KNOWN boat (patriots2 shot_dinghy), NEW holes and legs | side-on, walking; 16 legs in step | moves | 1.5 | unmeasured | |
-| The tower of men on shoulders, swaying (risky) | NEW pose | each sits on the shoulders below, hands on heads; the whole stack bends as one | moves | 2 | unmeasured | |
-| Danny climbs onto the bunk (risky) | NEW move | a knee up, weight onto the mattress, stands under the window | moves | 0.8 | unmeasured | |
-| Patriot's big hand gestures, swaying at the grate | KNOWN (pose gallery: flapping, pointing) | seen through bars from behind Danny | moves | 0.3 | known | |
-| Guards' eyes following right to left; the stare at each other | KNOWN (face kit gaze keys) | pupils only, then heads turn | moves | 0.2 | known | |
-| The Patriot startles | KNOWN (acting kit 'start') | inside the boat, arms jump | moves | 0.2 | known | |
-| Shot board | KNOWN (rough.py board) | 11 shots | board | 1 | Brexit Is Done board 2 | |
-| First animatic | KNOWN | | animatic1 | 0.5 | Milburn 0.4 | |
-| Notes rounds (two) | | | round | 2 | Milburn round 2.6 | |
-| Final and posting | KNOWN | | final | 1 | Brexit Is Done final 1 + post 2, halved for a shorter film | |
-| **Total** | | | | **15.4** | | |
+## Plan extras (rules 24-26): moved to notes/archive/patriots5-notes.md (chat 16)
 
 ## Shots and the acting list (rule 74; ask first, write second: open tones are "ask Sam")
 Length: 66 spoken words, about 20 s at Sam's pace, plus the silent beats (sigh, climb, eyes, boat walk, last stare):
@@ -70,7 +44,7 @@ about 33 s.
 
 Acting notes sent to Sam: 28 Nov (chat 11); his answers: shot 10 nod along Y; shot 11 pupils only. Rule 74 now has its check (handover end, notes/learn/acting-sent/).
 
-## The world (rule 1): the cell plan, the rehearsal clips sent (tower, boat, climb) and the shot board line: moved to notes/archive/patriots5-notes.md (chat 15); the plan itself is story/patriots5-places.txt. Shot board sent (rule 11): not yet.
+## The world (rule 1): the cell plan, the rehearsal clips sent (tower, boat, climb) and the shot board line: moved to notes/archive/patriots5-notes.md (chat 15); the plan itself is story/patriots5-places.txt. Shot board sent (rule 11): chat 16.
 
 ## The brief as a checklist (CLAUDE.md, 18 Oct): every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
@@ -131,5 +105,6 @@ Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 
 - Chat 15 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 37.74% of a week (2026-11-29)
 - Chat 15 handover answers: RECORD: pre-flight was not run in chat 15 (its record is empty for that reason); it is chat 16's first step. READ: chat 16 renders the animatic (no notes to fix), so its pack is "Checks and animatic", not the fix pack. Shot board (rule 11): not sent; Sam has seen every view as stills (chats 7-13c) and said "Proceed" to the animatic, so chat 16 makes the board (rough.py board) and marks it sent with the animatic only if pre-flight insists.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 40.14% of a week (2026-11-29)
