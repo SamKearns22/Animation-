@@ -1288,6 +1288,19 @@
     "crowd_variety_offered"
    ],
    "example": "The Patriot 5, 28 Nov: the boat practice gave eight men the same steps at the same speed and the tower swayed as one; Sam: \"if they're all moving in the exact same way in the exact same time, then it will look robotic\"; the notes before the offer (notes/learn/crowd-offer/bad-1) are stopped."
+  },
+  "95": {
+   "rule": "Drawn frames are kept: a crash, a stop or a re-run of unchanged code never costs a drawn frame.",
+   "status": "proven",
+   "tests": [
+    "drawn_frames_are_kept",
+    "hand_check_box_over_the_edge"
+   ],
+   "example": "kittest drawn_frames_are_kept: Sam, 29 Nov (Patriots 5 animatic): a crash in a check at frame ~340 of 557 and the re-run drew all 557 again (27 min twice); the test crashes a 12-frame film mid-way and the re-run draws only the missing frame, one named frame alone, all on changed code",
+   "notes": "limit: a change to a check's own code still redraws",
+   "rank": 99,
+   "kind_before": "code",
+   "done": "29 Nov (Patriots 5 chat 19)"
   }
  },
  "_baseline": {

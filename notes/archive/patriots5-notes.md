@@ -114,3 +114,12 @@ Rows priced from notes/ledger; the estimate's notes and risks: notes/archive/pat
 | Final and posting | KNOWN | | final | 1 | Brexit Is Done final 1 + post 2, halved for a shorter film | |
 | **Total** | | | | **15.4** | | |
 
+
+
+## Notes rows settled, moved chat 20
+
+
+
+## Chat 15 records, moved chat 20
+- Chat 15 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
+- Chat 15 handover answers: RECORD: pre-flight was not run in chat 15 (its record is empty for that reason); it is chat 16's first step. READ: chat 16 renders the animatic (no notes to fix), so its pack is "Checks and animatic", not the fix pack. Shot board (rule 11): not sent; Sam has seen every view as stills (chats 7-13c) and said "Proceed" to the animatic, so chat 16 makes the board (rough.py board) and marks it sent with the animatic only if pre-flight insists.

@@ -68,6 +68,7 @@ for _n, _d in _LEN:
     _t += _d
 DUR = round(_t, 3)
 T0 = {n: a for n, a, _ in SHOTS}
+SHOT_LEN = {n: b - a for n, a, b in SHOTS}
 # shot-relative beats (estimates until Sam records)
 SIGH = dict(inhale=(0.3, 1.3), exhale=(1.3, 2.5))           # shot 1: the breath in, then out and down
 POP = 2.55                                                   # shot 1: his head pops up into the window
@@ -173,8 +174,29 @@ NOD3 = word_at(3, 'boss') - T0['3']                          # shot 3: the nod o
 OH = LINES[7]['start'] - T0['10']                            # shot 10: "Oh": the startle, the boat freezes
 AKBAR = word_at(8, 'Akbar') - T0['10']                       # ... "Akbar": his hands go up, the nods
 INVISIBLE = word_at(6, 'invisible') - T0['6']                # shot 6: Danny leans in
+# note 19 (Sam, 29 Nov: "more expression with the Patriot's eyes ... check Patriots 3"): his eyes act each phrase
+# (shot-relative time, the face from there on; eased over EYE_MOVE s): look -1..1 is his pupils left..right
+EYES6 = [(0.0, dict(brow_up=0.03, lid4=0.05, look=0.0)),                             # eager, proud
+         (word_at(6, 'watching') - T0['6'], dict(brow_up=0.055, lid4=0.0, look=0.0)),  # wide: "we've been watching"
+         (word_at(6, 'plan') - T0['6'] - 0.2, dict(brow_up=-0.01, lid4=0.4, look=0.0)),   # the squint: "a plan"
+         (word_at(6, 'means') - T0['6'] - 0.3, dict(brow_up=0.0, lid4=0.3, look=-0.8)),   # a glance left ...
+         (word_at(6, 'means') - T0['6'] + 0.15, dict(brow_up=0.0, lid4=0.3, look=0.8)),   # ... and right
+         (word_at(6, 'infiltration') - T0['6'], dict(brow_up=-0.015, lid4=0.45, look=0.0)),   # narrow, sly
+         (INVISIBLE - 0.1, dict(brow_up=0.065, lid4=0.0, look=0.0)),                      # wide: "invisible"
+         (word_at(6, 'authorities') - T0['6'] - 0.2, dict(brow_up=0.01, lid4=0.4, look=0.5, lopsided=0.5))]   # knowing
+EYE_MOVE = 0.18
+BAR_HAND = ((-100.0, -55.0, 55.0), 'fist')                   # shot 6: his left fist round a bar (shot 3's grip)
+
+
+def eyes6(u):
+    """The Patriot's eyes in shot 6 at shot time u (EYES6, eased; blinks from head_life stay on top)."""
+    k = max([i for i, (a, _) in enumerate(EYES6) if a <= u] or [0])
+    a = EYES6[k - 1][1] if k > 0 else EYES6[0][1]
+    b = EYES6[k][1]
+    e = _seg(u, EYES6[k][0], EYES6[k][0] + EYE_MOVE)
+    return {key: a.get(key, 0.0) + (b.get(key, 0.0) - a.get(key, 0.0)) * e for key in set(a) | set(b)}
 GEST6 = [(0.0, 'open')] + [(word_at(6, w) - T0['6'] + d, g) for w, d, g in (   # shot 6's hands, each on its word
-    ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
+    ('watching', -0.1, 'temple'), ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
     ('invisible', -0.1, 'wide'), ('authorities', -0.15, 'hush'))]
 
 
@@ -226,9 +248,11 @@ def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
 
 
-def danny_seated(view, t, lean, head_dy, face):
+def danny_seated(view, t, lean, head_dy, face, pose=None):
     import stepup as SU
     sp, j, R, heading, feet, planted = PCell.seated(face, lean, head_dy)
+    if pose:
+        j = pose(j)
     room = SU.Room(D, view, sp['height'])
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
     j['chair_draw'] = lambda *a, **k: None
@@ -256,6 +280,31 @@ def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, 4.0 + lean
 
 
+def sill_want(view, px, s, away=False):
+    """Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he
+    faces the wall with his back to the lens (shot 2), so his left hand is on the screen's left."""
+    L = PL.LevelCam.of(D, view)
+    win = pieces(view)['grated window']
+    want = {}
+    for sd, sg in (('L', 1), ('R', -1)) if away else (('L', -1), ('R', 1)):
+        sx_, sy_ = L.p(*win.cam_xd(px - sg * 0.17, win.d0 + 0.1), win.z0)
+        want[sd] = (sx_, sy_ - 0.6 * 26 * s)
+    return want
+
+
+def sill_hands(view, cam, X, neck_y, s, sp, yaw, j, px, k=1.0):
+    """The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle
+    (contact by screen) as k goes 0 -> 1."""
+    jt, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, dict(j), sill_want(view, px, s, away=True), pole='out')
+    out = dict(j)
+    for key in ('elL', 'elR', 'wrL', 'wrR'):
+        if key in jt and key in j:
+            out[key] = tuple(a + (b - a) * k for a, b in zip(j[key], jt[key]))
+    if k > 0.5:
+        out['hand'] = dict(jt.get('hand', j.get('hand', {})))
+    return out
+
+
 def _patriot_sp(mood, t, extra=None):
     sp, j = PC.patriot(mood)
     sp.update(extra or {})
@@ -264,24 +313,56 @@ def _patriot_sp(mood, t, extra=None):
 
 
 # ================================================================================================= shot 1
+HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
+
+
 def shot1(t):
+    """Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
+    (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath
+    shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into
+    the hands; the hands go back to his lap before "Danny?" (shot 2 starts there)."""
+    import views as VV
     u = t - T0['1']
     i, o = SIGH['inhale'], SIGH['exhale']
     up, down = _seg(u, *i), _seg(u, *o)
-    lean = 16.0 - 8.0 * up + 12.0 * down                     # the chest lifts on the breath in, then sinks lower
-    head = 14.0 - 10.0 * up + 14.0 * down
+    hold = 1 - _seg(u, POP - 0.35, POP + 0.25)                 # hands at his head until the pop
+    lean = 9.0 - 3.0 * up + 7.0 * down
+    head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold)
     face = dict(PC.SAD)
-    face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.15 * down   # eyes nearly shut on the breath
+    face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.25 * down   # eyes shut on the breath out
     face['brow_up'] = PC.SAD['brow_up'] + 0.02 * up * (1 - down)
     if o[0] + 0.05 <= u < o[1] - 0.35:
         face['mouth'] = 'v:O'                                # the breath out
-    actors = [danny_seated('cell_front', t, lean, head, face)]
+    draw, rx, rd = danny_seated('cell_front', t, lean, head, face, pose=lambda j: _hold_head(VV, j, up, down, hold))
+    actors = [(draw, rx, rd)]
     if u >= POP:                                             # his head pops up from below the sill, overshoots
         k = _seg(u, POP, POP + 0.14)
         nz = 1.70 + (NECK_AT_SILL + 0.05 - 1.70) * k - 0.05 * _seg(u, POP + 0.14, POP + 0.3)
         sp, j = _patriot_sp('stare', t)
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
     return cell('cell_front', t, actors)
+
+
+def _hold_head(VV, j, up, down, hold):
+    """The arms of shot 1's sigh on the seated pose j: shoulders up on the breath in, down past rest on the breath
+    out (the sigh reads in them); hands at his cheekbones while hold is 1, back to the lap as it falls to 0."""
+    sh = -12.0 * up * (1 - down) + 7.0 * down
+    for key in ('shL', 'shR'):
+        if key in j:
+            j[key] = (j[key][0], j[key][1] + sh, j[key][2])
+    if hold <= 0:
+        return j
+    lap = {sd: tuple(j['wr' + sd]) for sd in 'LR'}
+    el0 = {sd: tuple(j['el' + sd]) for sd in 'LR'}
+    sink = -14.0 * down                                      # the hands stay at his cheeks as the head goes down into them
+    for sd, sg in (('L', -1), ('R', 1)):
+        VV.arm_to(j, sd, (sg * HOLD_HEAD['x'], HOLD_HEAD['y'] + sink - 0.4 * sh, HOLD_HEAD['z']), (0.55, 1.0, 0.6), 'palm')   # elbows down, out, forward to the knees
+        if hold < 1:
+            j['wr' + sd] = tuple(a + (b - a) * hold for a, b in zip(lap[sd], j['wr' + sd]))
+            j['el' + sd] = tuple(a + (b - a) * hold for a, b in zip(el0[sd], j['el' + sd]))
+    if hold > 0.5:
+        j['hand'] = dict(j.get('hand', {}), L='palm', R='palm')
+    return j
 
 
 # ================================================================================================= shot 2
@@ -294,6 +375,9 @@ def shot2(t):
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
     j['chair_draw'] = lambda *a, **k: None
     cam = B.Cam(1.0, 540, 960)
+    k = _seg(u, PCell.BEATS['step'][0] + 0.3, PCell.BEATS['sill'][1])
+    if k > 0:                                                # note 17: the palms land on the sill's middle by screen
+        j = sill_hands('cell_side', cam, X, neck_y, s, sp, yaw, j, 0.0, k)   # the window's middle
     psp, pj = _patriot_sp('stare', t)
     return cell('cell_side', t, [(lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j), R[0], R[1]),
                                  patriot_at_window('cell_side', t, psp, pj)])
@@ -337,8 +421,9 @@ def shot5(t):
 
 def shot6(t):
     u = t - T0['6']
-    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6)
-    sp.update(brow_up=0.02, lid4=0.25)                               # proud, conspiratorial
+    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=0.55)   # the free hand talks in front
+    sp.update(eyes6(u))                                              # of his face, inside the window                                              # note 19: his eyes act each phrase
+    V.arm_to(j, 'L', BAR_HAND[0], 'out', BAR_HAND[1])                # one fist on a bar, the free hand talks
     sp['head_life'] = head_life('patriot')
     nod = 0.18 * max(0.0, math.sin(2 * math.pi * (u - 1.0) / 2.6)) if 1.0 < u < 6.2 else 0.0   # slow nods
     lean = 0.06 * _seg(u, INVISIBLE - 0.3, INVISIBLE + 0.3)          # m nearer the window on "invisible"
@@ -405,23 +490,31 @@ def shot11(t):
 _BOAT = {}
 
 
-def boat(view, t, oh=None, akbar=None):
+def boat(view, t, oh=None, akbar=None, **kw):
     import boat_clip as BC
     key = (view, oh, akbar)
     if key not in _BOAT:
         _BOAT[key] = BC.setup(view, oh, akbar)
     bt, bg, gy = _BOAT[key]
-    img = BC.frame(view, bt, bg, gy, t)
+    img = BC.frame(view, bt, bg, gy, t, **kw)
     B.SS = 1
     return img
 
 
 def shot8(t):
-    return boat('gate_road', t - T0['8'])
+    return boat('gate_road', t - T0['8'], walk_in=True)      # note 20: diagonally forward to the gate
+
+
+PUSH10 = (word_at(8, 'Allahu') - T0['10'] - 0.1, 1.12, (540.0, 1000.0))   # note 20: start, how far, about where
 
 
 def shot10(t):
-    return boat('gate_patriot', t - T0['10'], OH, AKBAR)
+    """Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut."""
+    u = t - T0['10']
+    a, z, c = PUSH10
+    k = max(0.0, min(1.0, (u - a) / (SHOT_LEN['10'] - a)))
+    k = k * k * (3 - 2 * k) * 0.6 + k * 0.4          # eased in, still moving at the cut
+    return boat('gate_patriot', u, OH, AKBAR, zoom=(1.0 + (z - 1.0) * k, c))
 
 
 # ================================================================================================= picture
@@ -455,8 +548,11 @@ def final(out, small=False, span=None):
 def caption_at(t):
     """The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
     (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles")."""
+    import re
     import subtitles as SUB
-    return SUB.caption_at(LINES, t)
+    c = SUB.caption_at(LINES, t)
+    # Sam, 29 Nov: "Make blood subtitle say b***** (bloody)": the spoken word stays, the subtitle is starred
+    return re.sub(r'\bblood(y)?\b', 'b*****', c) if c else c
 
 
 def main(argv):

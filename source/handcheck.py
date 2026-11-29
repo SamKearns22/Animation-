@@ -284,10 +284,15 @@ def frame_faults(people):
     top = np.full((h, w), -1, np.int16)             # who is on top at each pixel
     for i, pp in enumerate(people):
         x0, y0, x1, y1 = pp['at']
-        top[y0:y1, x0:x1][pp['body']] = i
+        cx0, cy0, cx1, cy1 = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)    # a box may hang over the frame's edge
+        if cx1 > cx0 and cy1 > cy0:
+            top[cy0:cy1, cx0:cx1][pp['body'][cy0 - y0:cy1 - y0, cx0 - x0:cx1 - x0]] = i
     for i, pp in enumerate(people):
         x0, y0, x1, y1 = pp['at']
-        mine = top[y0:y1, x0:x1] == i
+        cx0, cy0, cx1, cy1 = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)
+        mine = np.zeros(pp['body'].shape, bool)
+        if cx1 > cx0 and cy1 > cy0:
+            mine[cy0 - y0:cy1 - y0, cx0 - x0:cx1 - x0] = top[cy0:cy1, cx0:cx1] == i
         first = len(out)
         for sd, a in pp['arms'].items():
             whole = int(a['full'].sum())

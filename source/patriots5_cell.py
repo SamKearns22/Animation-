@@ -25,7 +25,9 @@ FPS = 12
 # shot 2's beats (s): "Boys?" said 0.55-1.0, "Is that you?" 1.9-2.7 (estimates until Sam records)
 BEATS = dict(look=0.35, stand=(0.95, 1.65), turn=(1.7, 2.4), step=(2.45, 3.5), sill=(3.2, 3.75), end=4.4)
 CAM_FACING_COT = 180.0                      # Danny on the cot faces shot 1's lens (-depth)
-SEAT_R = (0.0, 3.80)                        # his hips on the cot (the cot: depth 3.45-4.18, top 0.45)
+SEAT_R = (0.0, 3.80)
+SILL_R = (-0.22, 4.0)                       # up at the window (note 17): his drawn head under its middle from shot 2's
+                                            # side camera (contact by screen: the flat body draws at its neck's depth)                        # his hips on the cot (the cot: depth 3.45-4.18, top 0.45)
 COT_TOP = 0.45
 _C = {}
 
@@ -152,15 +154,16 @@ def climb(t):
     # the step up: right foot onto the cot, weight forward over it, the left follows; a hand to the wall
     s0, s1 = BEATS['step']
     fl, fr = feet['L'], feet['R']
-    up_r = (fr[0], 3.66, COT_TOP)
-    up_l = (fl[0], 3.80, COT_TOP)
+    up_r = (fr[0] + SILL_R[0], SILL_R[1] - 0.14, COT_TOP)                # note 17: he ends where shot 5 has him (depth 4.0),
+    up_l = (fl[0] + SILL_R[0], SILL_R[1], COT_TOP)                       # close under the window, not 0.4 m back from it
     ur = (t - s0) / 0.32
     ul = (t - (s0 + 0.5)) / 0.32
     feet = {'R': __import__('stepup').arc((fr[0], fr[1], 0.0), up_r, ur, 0.07),
             'L': __import__('stepup').arc((fl[0], fl[1], 0.0), up_l, ul, 0.07)}
     planted = tuple(sd for sd, u in (('R', ur), ('L', ul)) if u <= 0 or u >= 1)
     rise = _seg(t, s0 + 0.2, s0 + 0.85)
-    R = (R[0], R[1] + (3.80 - R[1]) * _seg(t, s0 + 0.1, s1))
+    e = _seg(t, s0 + 0.1, s1)
+    R = (R[0] + (SILL_R[0] - R[0]) * e, R[1] + (SILL_R[1] - R[1]) * e)
     j = V.standing(face)
     j['bob'] = -COT_TOP / mpu * rise + 70.0 * math.sin(math.pi * _seg(t, s0 + 0.15, s0 + 0.95))  # knees bent mid-step
     j['lean'] = 22.0 * math.sin(math.pi * _seg(t, s0 + 0.05, s1 - 0.1))

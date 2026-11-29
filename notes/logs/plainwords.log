@@ -53,8 +53,11 @@
 {"chat": "15c7b59e", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've saved both fixes to the overlap check to GitHub, on this chat's own branch and on the main line. Nothing is stuck. The only thing left is the full pre-flight, which is still running, and I'll pick up as soon as it ends.", "t": "2026-11-29 04:52"}
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 05:04"}
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-11-29 05:15"}
+{"chat": "1a065dc0", "event": "let-through", "faults": [["word", "main line"]], "reply": "I committed and pushed the hand-check fix and its test to this chat's branch. I didn't push to the main line yet. I'll do that when the animatic is finished.\n\nThe unfinished render files, the work-in-progress video and its sound, are deliberately left out for now. Two log files that update on their own are also left out.\n\nThe render is still running at about frame 144 of 557. I'll send the animatic when it's done.", "t": "2026-11-29 08:11"}
+{"chat": "1a065dc0", "event": "block", "faults": [["word", "hook"], ["file", "animations/drafts/"], ["word", "main line"]], "t": "2026-11-29 08:57"}
 {"chat": "439cd39a", "event": "block", "faults": [["code", "TinyFish"]], "t": "2026-11-29 07:40"}
 {"chat": "37924a16", "event": "block", "faults": [["word", "guard"]], "t": "2026-11-29 07:53"}
 {"chat": "cb7be13a", "event": "block", "faults": [["code", "`mcpclaude-code-remote*`"], ["code", "`get_session`"], ["file", "notes/r16-startup-trim.md"], ["code", "`claude/create-claude-md-oe8z4g`"], ["code", "`claude/r16-chat3`"]], "t": "2026-11-29 07:55"}
 {"chat": "cb7be13a", "event": "block", "faults": [["word", "watcher"]], "t": "2026-11-29 08:13"}
 {"chat": "cb7be13a", "event": "block", "faults": [["word", "helpers"]], "t": "2026-11-29 08:15"}
+{"chat": "5970f59b", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 10:01"}
