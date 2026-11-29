@@ -158,3 +158,16 @@
 - **Open rule requests:** none. Branches named, not merged (old, logs or unrelated): claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31, claude/festive-archimedes-c2uemp; claude/p5-chat9-savetest (empty).
 - **For Claude:** python3 source/cover.py patriots5 40 (~75 s); the probe that lists who is recorded in a box: cover.record(patriots5, 40.0) then each item's mask and px in the box; preflight: python3 source/preflight.py patriots5 OUTDIR [--text].
 
+
+
+<!-- chat 19 handover, archived chat 20 -->
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Locked by Sam:** all 11 shots as the screenplay sets them (cameras and beats unchanged by notes 17-20): cell dead ahead at the cot; side angle; close-up of the grate from inside; side-on outside with the tower; close-up through the grate at Danny; from behind Danny's head; the entrance with the two officers; the four 180s (boat, officers, Patriot, officers). Note 20's zoom is a push-in on the last line inside shot 11's own camera feel only if Sam's words ("zoom in a bit on the Allahu Akbar line") read as a slow push: ask nothing, do it as a slow push on that shot.
+- **Rules that bite next:** 95 (drawn frames are kept: re-run with --redo SHOT or --redo-frames), 74 (moves against the acting list), 59 (picture checks in the animatic render).
+- **Done (chat 19, 29 Nov):** animatic 5 rendered and sent (24 fps, 1.7 MB, Hook Text, sign-off, subtitles); crash in handcheck.frame_faults (box over the frame edge) fixed; rule 95 and kittests drawn_frames_are_kept, hand_check_box_over_the_edge. Sam: "excellent, really funny"; four notes (rows 17-20 of Notes). Picture checks flagged 63 hand items (HANDS 62, CUT 1: shot 10 Patriot L arm drops back 0.4 s before the cut): advisory, look at them while fixing, never tell Sam unless real.
+- **Next:** Opus, medium effort: notes 17-20, in this order, a short clip per movement note (`final OUT --small --span T0 T1`, no yes needed), then the full animatic on Sam's Y (up to three critique rounds on your own; ask before the animatic). Use --redo SHOT so unchanged shots are kept. Then open the Sonnet chat for animatic, finish.py and sending.
+- **Needs Sam:** the officers' eyes question (1 = a little bigger (pick), 2 = keep), asked 29 Nov; his word on shot 4 still v3, the men's eyes sheet, gate stills v2.
+- **Read:** the notes pack in guides/job-packs.md (a round of notes); patriots 3 film animations/the-patriots-3-vertical.mp4 for the Patriot's eyes and free hand ("Patriots Free" in Sam's dictation).
+- **Open rule requests:** none. Branches named, not merged (old, logs or unrelated): claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31, claude/festive-archimedes-c2uemp.
+- **For Claude:** python3 source/patriots5.py final animations/drafts/patriots5-animatic-clean.mp4 --small [--redo SHOT] [--redo-frames N]; python3 source/page.py patriots5 show "the note" --shot S --at T --who W for each note.
+

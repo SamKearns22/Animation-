@@ -68,6 +68,7 @@ for _n, _d in _LEN:
     _t += _d
 DUR = round(_t, 3)
 T0 = {n: a for n, a, _ in SHOTS}
+SHOT_LEN = {n: b - a for n, a, b in SHOTS}
 # shot-relative beats (estimates until Sam records)
 SIGH = dict(inhale=(0.3, 1.3), exhale=(1.3, 2.5))           # shot 1: the breath in, then out and down
 POP = 2.55                                                   # shot 1: his head pops up into the window
@@ -489,23 +490,31 @@ def shot11(t):
 _BOAT = {}
 
 
-def boat(view, t, oh=None, akbar=None):
+def boat(view, t, oh=None, akbar=None, **kw):
     import boat_clip as BC
     key = (view, oh, akbar)
     if key not in _BOAT:
         _BOAT[key] = BC.setup(view, oh, akbar)
     bt, bg, gy = _BOAT[key]
-    img = BC.frame(view, bt, bg, gy, t)
+    img = BC.frame(view, bt, bg, gy, t, **kw)
     B.SS = 1
     return img
 
 
 def shot8(t):
-    return boat('gate_road', t - T0['8'])
+    return boat('gate_road', t - T0['8'], walk_in=True)      # note 20: diagonally forward to the gate
+
+
+PUSH10 = (word_at(8, 'Allahu') - T0['10'] - 0.1, 1.12, (540.0, 1000.0))   # note 20: start, how far, about where
 
 
 def shot10(t):
-    return boat('gate_patriot', t - T0['10'], OH, AKBAR)
+    """Note 20 (Sam: "zoom in a bit on the Allahu Akbar line"): a slow push-in from "Allahu" to the cut."""
+    u = t - T0['10']
+    a, z, c = PUSH10
+    k = max(0.0, min(1.0, (u - a) / (SHOT_LEN['10'] - a)))
+    k = k * k * (3 - 2 * k) * 0.6 + k * 0.4          # eased in, still moving at the cut
+    return boat('gate_patriot', u, OH, AKBAR, zoom=(1.0 + (z - 1.0) * k, c))
 
 
 # ================================================================================================= picture

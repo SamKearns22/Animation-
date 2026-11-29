@@ -1,3 +1,3 @@
-patriots5: animatic 5 sent; Sam loved it and gave four notes (window contact, the sigh, the Patriot's eyes and free hand, the boat heading for the gate plus a push-in).
-Next: Opus medium chat fixes notes 17-20 with short clips, then a Sonnet chat for the animatic.
-Needs Sam: the officers' eyes question (1 = a little bigger, 2 = keep).
+patriots5: notes 17-20 fixed (window contact, the sigh, the Patriot's eyes and free hand, the boat to the gate plus a push-in); a clip each sent.
+Next: on Sam's Y, a Sonnet chat renders animatic 6, critiques, adds Hook Text and sign-off, sends.
+Needs Sam: Y/N animatic 6; the officers' eyes (1 = a little bigger, 2 = keep).
