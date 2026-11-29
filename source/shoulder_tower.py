@@ -19,6 +19,8 @@ MAP
                       head goes in front of the sitter's belly), then every near leg (over the lower man's neck and
                       chest), then every near arm (the lower man's hand over the sitter's shin). Each man's layers turn
                       about his pivot (the base: his feet; the rest: their hips) by his sway
+  on_head ........... (a Tower setting) the men who carry the one above on their head, not their shoulders (Patriots
+                      5 note 45): draw() then checks the seat above is over that head as the camera sees it
   faults(tw, t) ..... the joins measured: base soles on the ground, hips on the shoulders, hands on the shins,
                       the stack's weight over the base's feet, no leg stretched
   practice(out) ..... the grey practice clip (Kind: practice): eight men against a wall with a window; still(out):
@@ -61,6 +63,9 @@ TOP_LEAN = 30.0           # the top man leans in to look through the window
 LEAN = 18.0                # every man tipped a little forward at the hips, so the seat (behind his neck) comes back over
 #                           his own hips: the column stays straight over the base's feet (SEAT x = -450 sin LEAN)
 CLIP_LIMIT = 0.04         # share of a head allowed to overlap the body above (the seat pressing on it)
+HEAD_SEAT_LIMIT = 0.15    # tw.on_head men: the seat sits ON the head, pressing into it (Nick's wince); deeper than
+#                           this reads as the head inside the body
+SEAT_ON_HEAD = 0.35       # tw.on_head men: how far (head widths) the head's middle may sit from the seat above it
 KEY = ((255, 0, 255), (0, 255, 0), (0, 128, 255), (255, 128, 0))   # mask colours: top, sleeve, trousers, shoes
 
 
@@ -132,7 +137,7 @@ class CropCam:
         return v * B.SS
 
 
-ACT_KEYS = ('own', 'bend', 'seat', 'head_yaw', 'nod', 'head_roll', 'face', 'head_tip')   # 'own' turns his frame only; the rest
+ACT_KEYS = ('own', 'bend', 'seat', 'foot', 'grip', 'thigh', 'head_yaw', 'nod', 'head_roll', 'face', 'head_tip')   # 'own' turns his frame only; the rest
 #                                                                              change his drawing (part of its cache key)
 
 
@@ -188,7 +193,10 @@ class Tower:
                     j['foot' + sd] = (sg * 70.0, V.ANKLE_Y - ac.get('bend', BEND), 14.0 + (18.0 if sd == 'L' else -12.0))
                     j['knee_pole' + sd] = (0.1 * sg, 0.0, 1.0)
             else:
-                f = fr[i].L(fr[i - 1].W(seat_at(FOOT)))         # the lower man's belly in my own units
+                fo = ac.get('foot', (0.0, 0.0))                  # his own: his feet moved on the man below (Patriots 5
+                #                                                  note 45: sat on a head a head's height up, the feet
+                #                                                  rest that much higher, on the chest, or the legs stretch)
+                f = fr[i].L(fr[i - 1].W(seat_at((FOOT[0] + fo[0], FOOT[1] + fo[1]))))   # the lower man's belly, my units
                 for sd, sg in (('L', -1), ('R', 1)):
                     j['foot' + sd] = (sg * LEG_OUT, f[1], f[0])
                     j['knee_pole' + sd] = (0.25 * sg, -KNEE_POLE, 1.0)
@@ -210,8 +218,13 @@ class Tower:
                     # Patriots 5 note 30 (Sam, 29 Nov: "Arms symmetrical throughout and it looks strange"): one hand
                     # grips higher up the shin than the other, the higher side swapping man to man
                     hi = (sd == 'L') == (i % 2 == 0)
-                    gk = GRIP - 0.08 if hi else min(0.97, GRIP + GRIP_STAGGER)
+                    gr = self._acts[i].get('grip', GRIP)         # his own (Patriots 5 note 45: Nick holds nearer
+                    gk = gr - 0.08 if hi else min(0.97, gr + GRIP_STAGGER)   # the knees, the feet being at his chest)
                     g = tuple(kn[sd][c] + (up['foot' + sd][c] - kn[sd][c]) * gk for c in range(3))
+                    th = self._acts[i].get('thigh')              # his own (Patriots 5 note 45): he pushes the man
+                    if th is not None:                           # above up by the thighs (this far from the knee to
+                        g = tuple(kn[sd][c] + (up['hip' + sd][c] - kn[sd][c]) * (th + 0.06 * hi)   # the hip),
+                                  for c in range(3))             # the man sat on his head, the shins by his shoulders
                     w = fr[i].L(fr[i + 1].W((g[2], g[1])))       # that shin point in my units
                     x = g[0] * self.k[i + 1] / self.k[i]
                     grip = unlean((x + sg * 10.0, w[1], w[0] - 6.0), LEAN)
@@ -352,8 +365,18 @@ class Tower:
             h, b = _world(img, *masks[i]['head']), _world(img, *masks[i + 1]['body'])
             area = h.sum()
             over = (h & b).sum()
-            if area and over / area > CLIP_LIMIT:
+            lim = HEAD_SEAT_LIMIT if i in getattr(self, 'on_head', ()) else CLIP_LIMIT
+            if area and over / area > lim:
                 self.clips.append(f'{t:.2f}s man {i + 1}\'s head {100 * over / area:.0f}% inside man {i + 2}\'s body')
+        for i in getattr(self, 'on_head', ()):   # Patriots 5 note 45 (Sam, 29 Nov: "Nick's head is still on the wrong
+            h = _world(img, *masks[i]['head'])     # side of the Patriot"): a man who carries the one above ON HIS HEAD
+            xs = np.nonzero(h.any(0))[0]           # has that man's seat over his head as the camera sees it, not
+            if len(xs):                            # beside it (the overlap check above saw only how much, not where)
+                cx, w = (xs[0] + xs[-1]) / 2.0, float(xs[-1] - xs[0] + 1)
+                off = (cx - cam.P(*fr[i + 1].pw)[0]) / w
+                if abs(off) > SEAT_ON_HEAD:
+                    self.clips.append(f'{t:.2f}s man {i + 1}\'s head is {abs(off):.1f} head widths to the '
+                                      f'{"right" if off > 0 else "left"} of man {i + 2}\'s seat, not under it')
         from PIL import ImageFilter
         for i in range(n):                    # nobody's shoe on, or touching, anybody else's head (reads as a kick)
             hm, ho = masks[i]['head']         # the head grown by a few pixels: a shoe resting on the hair counts
