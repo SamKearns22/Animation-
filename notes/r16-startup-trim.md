@@ -125,6 +125,7 @@ Findings, ranked by what they cost a chat:
   line at every handover over 90k). Firecrawl left on: honest answer, I know no project-only setting that makes one
   add-on's tools load only when named; most of its tools already load that way, 4 are always loaded. Kit test
   `startup_floor` (saved example: Patriot 5 chats at 97-98k). Kept for the main line's C1 note: names, not old ids.
+- FLOOR line at this chat's end (97k) is expected: it started before the block; the next chat is the test.
 - Chainguard did not misfire this chat (it read the R16 handover: Opus).
 - Branches named (same nine as chat 1, logs and old work; none for R16).
 - Handover check, answered: RECORD "pre-flight ran on NAME" is a false alarm (the routine-writing line added to
