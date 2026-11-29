@@ -27,3 +27,6 @@ I believe those checks have been done. I am more concerned about the cost saving
 ### 2026-11-29T19:33:20
 You definitely can't get it to a quarter like you promised
 
+### 2026-11-29T19:34:23
+Do we not already have that data from other films?
+
