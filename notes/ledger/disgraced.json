@@ -1411,5 +1411,86 @@
    "date": "2026-11-29",
    "spent": 0.99
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "moves",
+    "date": "2026-11-29",
+    "hunt": 1,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "1-3 P2 P3: panel 3 - brief says journalist slumped; he sits as upright as in panels 1 and 2, so the beat does not read. The three two-shots are almost the same ",
+     "2 P2: journalist moves only one hand out; brief says shaping the words with both hands.",
+     "4 P2: Huw is meant to be speaking but his mouth is a tiny near-closed line; he reads as calm and listening.",
+     "1-3 P2: in the wide two-shots both faces are a few pixels tall at phone size; the question, listening and slump cannot be seen.",
+     "1-4 P4: Huw's face against the reference. Check sheet says 8 of 11 differences \"too timid\" (nose, both lips, nose-to-lip gap, chin, eyes, jaw). The drawing is a",
+     "4-5 P7: close shots crop both men at the shins or feet; the seat, lap and bottom are hard to see, and the body looks in front of a too-small chair rather than o",
+     "1-3 O4: armchairs and side table are small against the men; the table sits lower than the seated knees.",
+     "5 P4: no reference for the journalist; a reference crop would show it.",
+     "4-5 P1: hands sit as pink balls on the chair arms; a larger crop would show if they touch the wood."
+    ]
+   },
+   {
+    "round": 2,
+    "pass": 1,
+    "stage": "moves",
+    "date": "2026-11-29",
+    "hunt": 1,
+    "faults": 6,
+    "cant_tell": 2,
+    "open": [
+     "1 A1 P2 P6 P1: journalist - the brief says both open hands shape the word \"Am\". Only one arm reaches out and the other hand stays near his chest. It reads as a ",
+     "2 P2: journalist - the brief says he is slumped back. He sits upright with head level and a neutral face, almost the same as panel 1. Panels 1 and 2 are nearly ",
+     "1 P12: journalist - he is saying \"Am\" but his mouth is a closed line.",
+     "2-3 P1: seated men - hands sit beside or outside the armrest and do not clearly touch it. In panel 3 Huw's near hand is outside the chair edge. In panel 2 the j",
+     "1-3 P7: both men - the legs show dark round knee blobs beside or in front of the lap, not thighs. Huw's lap in panel 3 is the clearest case. The seat contact is",
+     "1-3 P4: Huw - the check sheet lists 8 of 10 features as \"too timid: push further\" (nose, lips, chin, eyes, jaw). The face is generic and smooth and has none of ",
+     "2-3 P4: no reference tile is given for either panel, so I can't check the face against the photo. Show a face crop beside the reference.",
+     "3 O4: Huw's head is about 2.5 times the book height, against about 1.6 times in panel 1, so he may look oversized against the shelf. A matching-scale frame woul"
+    ]
+   }
+  ],
+  "lines": {
+   "P2": {
+    "faults": 6,
+    "false": 1
+   },
+   "P3": {
+    "faults": 1,
+    "false": 0
+   },
+   "P4": {
+    "faults": 2,
+    "false": 0
+   },
+   "P7": {
+    "faults": 2,
+    "false": 0
+   },
+   "O4": {
+    "faults": 1,
+    "false": 0
+   },
+   "A1": {
+    "faults": 1,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P1": {
+    "faults": 2,
+    "false": 0
+   },
+   "P12": {
+    "faults": 1,
+    "false": 1
+   }
+  }
+ }
 }

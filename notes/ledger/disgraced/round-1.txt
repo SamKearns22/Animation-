@@ -1,0 +1,32 @@
+== critique, round 1 pass 2 (2026-11-29): 7 fault(s), 2 can't tell
+-- look.md --
+1: Wide room, dark-haired man in grey jacket and grey-haired man in navy suit sit apart in armchairs, talking. No words.
+2: Same wide room and poses, nearly identical to 1; grey-haired man leans slightly, dark-haired man gestures. No words.
+3: Same wide room again, almost unchanged; both seated facing each other, small table between with glasses. No words.
+4: Close-up grey-haired man in navy suit, seated, calm neutral face, bookcase behind, cropped at feet. No words.
+5: Close-up dark-haired man in grey jacket, mouth open speaking, window and curtains behind, cropped at feet. No words.
+-- result.md --
+## Faults
+FAULT P2 P3 [1-3]: panel 3 - brief says journalist slumped; he sits as upright as in panels 1 and 2, so the beat does not read. The three two-shots are almost the same picture.
+FAULT P2 [2]: journalist moves only one hand out; brief says shaping the words with both hands.
+FAULT P2 [4]: Huw is meant to be speaking but his mouth is a tiny near-closed line; he reads as calm and listening.
+FAULT P2 [1-3]: in the wide two-shots both faces are a few pixels tall at phone size; the question, listening and slump cannot be seen.
+FAULT P4 [1-4]: Huw's face against the reference. Check sheet says 8 of 11 differences "too timid" (nose, both lips, nose-to-lip gap, chin, eyes, jaw). The drawing is a soft pink face with small features. Hair is a lilac-grey cap, not the reference's silver swept hair.
+FAULT P7 [4, 5]: close shots crop both men at the shins or feet; the seat, lap and bottom are hard to see, and the body looks in front of a too-small chair rather than on it.
+FAULT O4 [1-3]: armchairs and side table are small against the men; the table sits lower than the seated knees.
+CAN'T TELL P4 [5]: no reference for the journalist; a reference crop would show it.
+CAN'T TELL P1 [4, 5]: hands sit as pink balls on the chair arms; a larger crop would show if they touch the wood.
+
+## Checked
+1-5
+
+## Cold look
+look.md for panel 4 says "calm neutral face" and so missed that he is meant to be speaking. For panel 2 I said "gestures" and did not catch that only one hand moved. For panel 3 I said "almost unchanged", which is the fault, but I did not tie it to the slump. I could not name who the older man is, as required.
+
+## Not on the list
+- Panel 5 shows curtains on both sides of a large window; the two-shot has one curtain and a wider window. suggested line: S6 close shot must keep the same window, curtain and wall as the two-shot.
+- Red carpet in the two-shots becomes plain brown floor in 4 and 5. suggested line: floor covering matches across shots.
+- Panels 1-3 leave the bottom third as empty red floor while the faces are tiny. suggested line: faces fill enough of the frame at phone size.
+- Huw's chair is cut by the right edge in 1-3. suggested line: no person or chair cropped by the frame edge in a wide shot.
+- Panel 4 wall picture is cut at the left edge. suggested line: no set piece half cut off at the border.
+

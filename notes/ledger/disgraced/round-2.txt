@@ -1,0 +1,28 @@
+== critique, round 2 pass 1 (2026-11-29): 6 fault(s), 2 can't tell
+-- look.md --
+1: Wide room, dark-haired man in grey suit and grey-haired man in navy suit sit facing, calm. No words.
+2: Same wide room, nearly identical to panel 1, two men seated in red armchairs, calm. No words.
+3: Close shot of grey-haired man in navy suit, mouth open speaking, bookshelf behind, cheerful. No words.
+-- result.md --
+## Faults
+FAULT A1 P2 P6 P1 [1]: journalist - the brief says both open hands shape the word "Am". Only one arm reaches out and the other hand stays near his chest. It reads as a casual gesture, not shaping a word, and this was the director's earlier note.
+FAULT P2 [2]: journalist - the brief says he is slumped back. He sits upright with head level and a neutral face, almost the same as panel 1. Panels 1 and 2 are nearly the same picture, so nothing shows the beat changing.
+FAULT P12 [1]: journalist - he is saying "Am" but his mouth is a closed line.
+FAULT P1 [2, 3]: seated men - hands sit beside or outside the armrest and do not clearly touch it. In panel 3 Huw's near hand is outside the chair edge. In panel 2 the journalist's hands hang at the chair sides.
+FAULT P7 [1-3]: both men - the legs show dark round knee blobs beside or in front of the lap, not thighs. Huw's lap in panel 3 is the clearest case. The seat contact is unclear.
+FAULT P4 [1-3]: Huw - the check sheet lists 8 of 10 features as "too timid: push further" (nose, lips, chin, eyes, jaw). The face is generic and smooth and has none of the photo's forehead lines or heavy eyes. This holds on panels 2 and 3, which have no reference tile.
+CAN'T TELL P4 [2, 3]: no reference tile is given for either panel, so I can't check the face against the photo. Show a face crop beside the reference.
+CAN'T TELL O4 [3]: Huw's head is about 2.5 times the book height, against about 1.6 times in panel 1, so he may look oversized against the shelf. A matching-scale frame would show it.
+
+## Checked
+1-3
+
+## Cold look
+I wrote "calm" for panel 1 and named no hand action. That missed that the "Am" shaping is not readable, which is the brief's core beat (A1). I called panels 1 and 2 "nearly identical" but did not flag that panel 2's slump is missing. I saw no text, which fits the brief, since "Am" is a spoken word.
+
+## Not on the list
+- Panels 1 and 2 show the same pose, so the beat change does not read; suggested line: each pair of consecutive panels differs visibly in pose or expression.
+- Panel 3 is a flat, wide-open cheerful smile that no beat asks for; suggested line: the mouth shape and expression match the feeling the line of dialogue calls for.
+- The gaze of both men in the two-shots is not on each other; suggested line: eyelines meet across the gap between the two people.
+- The big empty red rug fills the bottom third of panels 1 and 2; suggested line: the frame's space is spent on the people and action.
+
