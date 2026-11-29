@@ -1534,9 +1534,11 @@ def startup_floor():
     fk = {c['chat']: (c.get('start') or {}).get('floor_k') for c in d['chats']}
     if not any(f.startswith('FLOOR: this chat started') for f in handover.floor_faults(floor_k=fk.get('bbfec426'))):
         out.append(f'bbfec426 ({fk.get("bbfec426")}k) not named')
-    if handover.floor_faults(floor_k=85):
-        out.append(f'85k with the block named: {handover.floor_faults(floor_k=85)}')
     with tempfile.TemporaryDirectory() as t:
+        good = os.path.join(t, 'good.json')
+        J.dump({'permissions': {'deny': list(handover.FLOOR_DENY)}}, open(good, 'w'))
+        if handover.floor_faults(floor_k=85, settings=good):
+            out.append(f'85k with the block named: {handover.floor_faults(floor_k=85, settings=good)}')
         p = os.path.join(t, 's.json')
         open(p, 'w').write('{"hooks": {}}')
         if not any('block' in f for f in handover.floor_faults(floor_k=85, settings=p)):

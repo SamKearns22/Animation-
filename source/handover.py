@@ -21,7 +21,7 @@ MAP
                      the chat reads in place of the notes file
   start_card() ..... in start (R16 C2, 29 Nov): the pack section and notes sections the Read line names, and the
                      file:lines of each code name on "For Claude" (touch.py index); kittest start_card_steps
-  floor ............ in end (R16 C1): the project block on two unused add-ons, and a start-up over 90k (floor_faults)
+  floor ............ R16 C1, PAUSED (29 Nov): floor_faults is built and kit-tested but not run at the end until Sam's wider plan
   routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults)
   acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
   crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults)
@@ -1501,7 +1501,7 @@ def main(argv):
                   ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
-                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)), ('floor', lambda: floor_faults(rec)),
+                  ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),
                   ('ledger', lambda: ledger_faults(film, rec)), ('push', lambda: push_faults(rec)),
                   ('tag', lambda: tag_faults(film, nf)), ('record', lambda: record_faults(rec)),
                   ('rule', rule_faults), ('shared', shared_faults), ('reach', reach_faults), ('kittest', lambda: kittest_gate_faults(film=film)),

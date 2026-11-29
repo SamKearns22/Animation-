@@ -118,7 +118,7 @@ Findings, ranked by what they cost a chat:
   not a stop. Kit test `routine_words` (saved example: GTA animatic chat 46cfe473, 31.5%). Note: 4 of the 9 over the
   line are Sonnet chats that wrote code (proposal-route): the line names them too, which is right (wrong model).
 - Watcher promises added for routine_faults and the two older checks with none (acting_sent_faults, crowd_offer_faults).
-- C1 built (Sam's Y, 29 Nov 07:44, his "Y" saved in notes/ledger/sam/n1sg4j36.md): .claude/settings.json
+- C1 PAUSED and reverted (29 Nov, 08:58: Sam's word relayed by chat 1 via session_01GznaATLeW8dSRuKsmMj9DX: the add-ons are a small part of the start-up and tied to one of his accounts; chat 1 measures the whole start-up and brings a wider plan). The project block in .claude/settings.json is removed; floor_faults and kit test `startup_floor` stay built but floor_faults is not run at the handover. What was built before the pause: C1 (Sam's Y, 29 Nov 07:44, his "Y" saved in notes/ledger/sam/n1sg4j36.md): .claude/settings.json
   permissions.deny blocks the web fetcher (TinyFish) and the documents tool (Claude Docs) in this project only, by
   their server ids and by the new names (TinyFish, Finish, Claude_Docs). Proof so far: the moment it was saved, this
   chat's tool list dropped both (48 tools). Unproven: the fresh chat's start-up size; the Sonnet chat reads it (FLOOR
@@ -132,13 +132,13 @@ Findings, ranked by what they cost a chat:
   job-packs.md names `preflight.py`; no pre-flight ran). COST: get_session gave no usage figure again (no appcost line).
 
 ## Where things stand
-- **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
+- **Locked by Sam:** no film touched; add-on settings unchanged until Sam's wider plan (C1 paused).
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
   check; Every rule and fix is for all films.
-- **Done (29 Nov, chat 2):** C1 add-on block (project only), C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
+- **Done (29 Nov, chat 2):** C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
   once and green (section 4). The "unexplained" reminders were mostly a counting fault, now fixed.
 - **Next:** Sonnet chat: once the next film has chats on record, compare its cost per chat with 1.9% of a week and the
-  start card's steps-to-first-work (ledger start.work_step) with 17-40 before, and its own start-up size under 90k (C1).
+  start card's steps-to-first-work (ledger start.work_step) with 17-40 before. C1 paused: chat 1 brings Sam a wider start-up plan.
 - **Needs Sam:** nothing.
 - **Read:** guides/job-packs.md, A tool job; this file's section 4.
 - **Open rule requests:** none.
