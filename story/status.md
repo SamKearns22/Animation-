@@ -1,3 +1,3 @@
-The Patriot 5: chat 14 made the angled-camera drawing order shared and built the bunk climb (practice clip sent).
-Chat 15 (Opus) builds the other missing moves and joins all 11 shots; then Sonnet makes the first animatic.
-Waiting on Sam: notes on the climb clip, shot 4, eyes sheet, gate stills; the dark cell walls question.
+The Patriot 5: all 11 shots joined (source/patriots5.py, 46 s on stand-in times), every move in, brief rows ticked.
+Next: chat 16 (Sonnet) pre-flight and the first animatic with the Hook Text, sign-off and predicted subtitles.
+Needs Sam: notes on the climb clip and the animatic; the dark-walls answer.

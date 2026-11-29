@@ -5,6 +5,8 @@
                         kit's quick rise, feet planted), turns to the wall in two small steps, steps up onto the cot
                         (right foot first, a hand to the wall), up on his toes, palms on the sill (danny_sill).
                         Returns (sp, j, R, heading, feet, planted) for stepup.place.
+  seated(face, lean, head_dy) .. shot 1 (chat 15): Danny on the cot as climb(0) has him, the lean and head drop
+                        given (the sigh); climb's tuple for stepup.place
   BEATS ............... the times (estimates: voices not recorded)
   frame(view, t) ...... one drawing of the cell view with Danny (the moon through the window, his shadow)
   python3 source/patriots5_cell.py clip OUT.mp4 [VIEW] [SECS] | still OUT.jpg T [VIEW] | check
@@ -74,6 +76,29 @@ def _seated_spec(sp, seat):
     spec = ST.spec_upright(sp, seat, hands='lap')
     spec['lean'] = 16.0
     return spec
+
+
+def seated(face, lean=16.0, head_dy=14.0, head_lean=0.0):
+    """Shot 1 (chat 15): Danny on the cot as climb(0) has him (the same seat, feet and hips), his lean (degrees
+    forward) and head drop (his units) given: the sigh moves them. Hands stay in his lap (the kit solves them for
+    the lean). Returns climb's tuple for stepup.place."""
+    import sitting as ST
+    import patriots5_cast as PC
+    sp = _cast()
+    face = dict(sp, **face)
+    mpu = sp['height'] * 0.84 / 928.0
+    seat = ST.Seat('stool', **PC.COT)
+    start = _seated_spec(sp, seat)
+    j0 = ST.realize(sp, seat, start)
+    fz = {sd: j0['foot' + sd][2] + j0.get('dz', 0.0) for sd in 'LR'}
+    f0 = {sd: (SEAT_R[0] + j0['foot' + sd][0] * mpu, SEAT_R[1] - fz[sd] * mpu, 0.0) for sd in 'LR'}
+    spec = dict(start, lean=lean)
+    j = ST.realize(sp, seat, spec)
+    j['dz'] = j.get('dz', 0.0) * ((sum(fz.values()) / 2 - 6.0) / 144.0)
+    j['head_dy'] = j.get('head_dy', 0) + head_dy
+    j['head_lean'] = head_lean
+    j['chair_draw'], j['mid'], j['pre'] = (lambda *a, **k: None), [], []
+    return face, j, SEAT_R, CAM_FACING_COT, f0, ('L', 'R')
 
 
 def climb(t):

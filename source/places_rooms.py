@@ -14,7 +14,9 @@ A camera looking straight down (cot_top) is described as a level camera on the f
 depth the height above the floor (the arithmetic is the same).
 
 Map: helpers 30 | rooms, lines, bricks 45 | strokes, studs, light 120 | the van 185 | the cell 245 |
-     the cot from above 355 | the phone room 385 | the association room 430 | the TV 500
+     the cot from above 355 | the phone room 385 | the association room 430 | the TV 500 |
+     opening_mask(D, view), night_room(D, view, t, actors): a night room with people in it and outside its window,
+     moonlit, their shadows in the beam (end of file; The Patriot 5, chat 15)
 """
 import math
 import random
@@ -979,3 +981,67 @@ def solid(p, img, cam, a, t):
     f = [n for n, ok in (('front', cd < pc.d0), ('top', cz > pc.z1), ('left', cx < pc.x0), ('right', cx > pc.x1))
          if ok and n in a['faces']]
     _box(p, P, pc.x0, pc.x1, pc.z0, pc.z1, pc.d0, pc.d1, a['colour'], a['line'], ' '.join(f))
+
+
+# ------------------------------------------------------------------------------------------ a night room with people
+def opening_mask(D, view, size=(1080, 1920), kind_name='grated window'):
+    """A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it
+    (The Patriot 5, chat 15)."""
+    import places as PL
+    L = PL.LevelCam.of(D, view)
+    win = {p.it['kind']: p for p in PL.pieces(D, view)}[kind_name]
+    m = None
+    for d in (win.d0, win.d0 + win.args['deep']):
+        im = Image.new('L', size, 0)
+        q = [L.p(*win.cam_xd(x, d), z) for x, z in ((win.x0, win.z0), (win.x1, win.z0), (win.x1, win.z1),
+                                                    (win.x0, win.z1))]
+        ImageDraw.Draw(im).polygon([tuple(p) for p in q], fill=255)
+        a = np.asarray(im)
+        m = a if m is None else np.minimum(m, a)
+    return m
+
+
+def night_room(D, view, t, actors, size=(1080, 1920), shadows=True):
+    """A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors:
+    [(draw(im), plan x, plan depth)]. Whoever is beyond the window's wall is drawn through the opening (paint_with's
+    `beyond`); whoever is in the room is drawn over the set, under the room's night, lit by the moonbeam (moon_on),
+    the first of them casting their shadow in its light. Rule 5: a person outside the window stands in the moonlight's
+    way, so the part of them seen in the opening blocks it too (their shadow in the beam and the pool); shadows=False
+    leaves that out (the fault's saved example: kittest window_head_shadows_moonbeam)."""
+    import body as B
+    import places as PL
+    pcs = {p.it['kind']: p for p in PL.pieces(D, view)}
+    win = pcs['grated window']
+    img = Image.new('RGBA', size, (255, 255, 255, 255))
+    B.SS = size[0] / 1080.0                                # the drawing's scale (a 1080-wide picture: 1)
+    cam = B.Cam(1.0, 540, 960)
+    far, near = [], []
+    for fn, px, pd in actors:
+        cd = win.cam_xd(px, pd)[1]
+        beyond = win.cam_d(px, pd) > win.cam_d(0.0, win.d0 + win.args['deep'] / 2)
+        (far if beyond else near).append((fn, cd))
+    PL.paint_with(img, D, view, cam, t, [], layers=('back', 'mid', 'front'), beyond=[f for f, _ in far])
+    lay = Image.new('RGBA', size, (0, 0, 0, 0))
+    for fn, _ in near:
+        fn(lay)
+    pcs['night'].draw(img, cam, t)
+    if 'moonbeam' in pcs:
+        mb = pcs['moonbeam']
+        blk = [(np.asarray(lay)[..., 3], cd - 0.1) for _, cd in near[:1]]
+        if far and shadows:
+            hole = opening_mask(D, view, size)
+            for fn, cd in far:
+                one = Image.new('RGBA', size, (0, 0, 0, 0))
+                fn(one)
+                a = np.minimum(np.asarray(one)[..., 3], hole)
+                if a.max() > 0:
+                    blk.append((a, cd))
+        mb.args['blockers'] = blk
+        mb.draw(img, cam, t)
+        mb.args['blockers'] = []
+    if near:
+        pcs['night'].draw(lay, cam, t)
+        if 'moonbeam' in pcs:
+            moon_on(lay, pcs['moonbeam'], cam, t)
+        img.alpha_composite(lay)
+    return img.convert('RGB')

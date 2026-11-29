@@ -9,24 +9,19 @@ The joke (Sam): The Patriot and his crew of balaclava'd PP men try to break Tomm
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Locked by Sam:** all 11 shots as the screenplay sets them: cell dead ahead at the cot; side angle; close-up of the grate from inside; side-on outside with the tower; close-up through the grate at Danny; from behind Danny's head (camera as chat 8 drew it); the entrance with the two officers; the four 180s (boat, officers, Patriot, officers).
-- **Rules that bite next:** 61 (a film file opens with a MAP; read only the lines a note touches), 74 (moves checked against the acting list before every animatic), 5 (feet planted, nothing through anything: the climb's feet are room points).
-- **Done (chat 14, 28-29 Nov):** Next 0: the shared painter orders an angled camera's pieces far to near by the lens (places.turned_order: planes that part their boxes; an opening over its wall; nested boxes keep the file order); every view of this film cover-clean, tower_side now right whatever its file order; kittest painter_orders_by_lens (Sam's stilts order flagged with it off); shoulder_tower's unison check now calls the shared unison.faults. Next 1, the bunk climb (shot 2, brief row 5): new shared source/stepup.py (a views body placed in a places room with its feet as room points; a flipped drawing's legs swap sides; each foot lands exactly; slides check; kittest stepup_feet_planted) and source/patriots5_cell.py climb(t) (seated downcast, looks up on "Boys?", the sitting kit's quick rise over planted feet, a two-step turn to the wall, right foot up onto the cot, the left follows, up on his toes, palms to the sill); practice clip notes/patriots5-sets/bunk-climb-v1.mp4 sent to Sam (4.3 s, no voice).
-- **Next:** chat 15 (Opus, high: building). 1. The other missing moves, each on the acting list: Danny's deep sigh (shot 1), the Patriot's head popping up (1) and his nod (3), the officers' pupils following the boat (7), the stare (9), the Patriot's startle and the nods on "Akbar" (10), the pupils to each other (11), with chat 13b's gate views and boat. Fold Sam's notes on the climb clip in first if he gives any. 2. source/patriots5.py (MAP first) joining all 11 shots, timings from the acting list (estimates), the climb from patriots5_cell.climb. 3. Tick every brief row (rows 1-24); then hand over to Sonnet for the first animatic: finish.py with the Hook Text "Danny Tommo Prison Break", the CranbriJoos sign-off and predicted subtitles (row 24, Sam 28 Nov), sent to Sam.
-- **Needs Sam:** his notes on the climb clip; his word on shot 4 still v3, the men's eyes sheet and the gate stills v2; whether the night cell shots' large plain dark walls read as blank to him (asked 28 Nov; wait, never ask again). He records the voices.
-- **Read:** guides/job-packs.md, Build; brief rows 1-24 (ticks); 'Shots and the acting list'; story/patriots5-places.txt; source/patriots5_cell.py and source/patriots5_tower.py MAPs.
+- **Rules that bite next:** 59 (pre-flight passes before the animatic renders), 62 (subtitles: the predicted ones, row 24), 74 (moves against the acting list).
+- **Done (chat 15, 29 Nov):** Next 1: the missing moves: Danny's sigh (shot 1), the Patriot's head pop with an overshoot (1) and his nod on "boss" (3), the officers' pupils right to left (7), the stare with the line, a slight lean and the other's slow blink (9), the Patriot's startle (hands jump out of the boat on "Oh") and his stiff hands-up on "Akbar" (10, patriots5_cast.boat_acts), pupils to each other (11); shot 6's gestures now land on their words (gesture_at beats). Next 2: source/patriots5.py (MAP) joins all 11 shots, 46.4 s on stand-in times (about 3 words a second), silent, caption_at for the predicted subtitles, HOOK "Danny Tommo Prison Break" (0-3 s, above the window). Shared: places_rooms.night_room (people in and outside a moonlit window; the head outside shadows the moonlight on the floor, rule 5), patriots5_cell.seated. Kittests window_head_shadows_moonbeam, patriots5_film_timed (both pass). Next 3: brief rows 1-24 ticked. No Sam notes on the climb clip yet.
+- **Next:** chat 16 (Sonnet: routine, the animatic). One line to Sam naming the checks (pre-flight is required for any animatic: rule 59); pre-flight: python3 source/preflight.py patriots5 OUT_DIR, fix or answer each fault (a fault needing a drawing change: open an Opus medium chat for it); render python3 source/patriots5.py final animations/drafts/patriots5-animatic-clean.mp4 --small; finish.py with the Hook Text, the CranbriJoos sign-off and the subtitles (guides/job-packs.md, Checks and animatic); send to Sam with its size; push. With it, one numbered question: the officers' eye movements (shots 7, 11) are small at phone size even with the pupils in the eyes' corners; 1 = make the two officers' eyes a little bigger (pick), 2 = keep as is.
+- **Needs Sam:** his notes on the climb clip and the animatic; his word on shot 4 still v3, the men's eyes sheet and the gate stills v2; whether the night cell shots' large plain dark walls read as blank to him (asked 28 Nov; wait, never ask again). He records the voices.
+- **Read:** guides/job-packs.md, Checks and animatic; source/patriots5.py MAP only.
 - **Open rule requests:** none. Branches named, not merged (old, unrelated): claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31, claude/festive-archimedes-c2uemp (logs only); claude/p5-chat9-savetest (empty, delete when allowed).
-- **Carried from chat 13:** Sam's "send another queued job to a second chat" was done (chats 13b, 13c); his "what notes would I give on this scene, aside from the tower" was answered in chat 13 (note 16 came of it).
-- **For Claude:** climb: python3 source/patriots5_cell.py clip OUT [VIEW] [SECS] | still OUT T | check (feet slides); BEATS holds the shot 2 times; stepup.place(room, j, R, heading, feet, planted). Shot 4: python3 source/patriots5_tower.py still OUT [T] | clip OUT | check. Gate: notes/patriots5-sets/gate_still.py, boat_clip.py VIEW OUT SECS [OH AKBAR]; patriots5_cast.film_boat. Window stills: grate_still.py. Kit tests use B.SS = 1.
+- **For Claude:** python3 source/patriots5.py stills DIR T [T ...] | final OUT.mp4 [--small] [--span T0 T1]; SHOTS and LINES at the top (stand-in times: Sam's takes replace them, word_at moves every beat with them); shot N is shotN(t); cell views via PR.night_room; boat shots via notes/patriots5-sets/boat_clip.py setup/frame. A still takes about 7 s.
 
 ## Plan extras (rules 24-26, 54, 55): ambition estimate as a table, one row per new build and risky move, each with
 its own share of a week and, for anything split into parts, how its ending looks and which parts the camera sees
 break; eyelines and holds per shot; every sound effect (what, when, needed by); bleeped words (said, or a gap left?)
 
-Rows: KNOWN or NEW, priced from notes/ledger (template: notes/_template.md).
-
-First line: about 40% of this estimate is unmeasured (the tower of men, the boat walk with legs, the climb onto the
-bunk, the religious clothes have no past cost); the rest is from Brexit Is Done's and Milburn's stage rows in
-notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
+Rows priced from notes/ledger; the estimate's notes and risks: notes/archive/patriots5-notes.md (chat 15).
 
 | thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|
@@ -49,9 +44,6 @@ notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x ov
 | Notes rounds (two) | | | round | 2 | Milburn round 2.6 | |
 | Final and posting | KNOWN | | final | 1 | Brexit Is Done final 1 + post 2, halved for a shorter film | |
 | **Total** | | | | **15.4** | | |
-
-Rehearsal clips first (rule 8): the swaying tower, the boat walk, the climb onto the bunk: 2-3 s practice clips each,
-before the rest is built.
 
 ## Shots and the acting list (rule 74; ask first, write second: open tones are "ask Sam")
 Length: 66 spoken words, about 20 s at Sam's pace, plus the silent beats (sigh, climb, eyes, boat walk, last stare):
@@ -78,44 +70,39 @@ about 33 s.
 
 Acting notes sent to Sam: 28 Nov (chat 11); his answers: shot 10 nod along Y; shot 11 pupils only. Rule 74 now has its check (handover end, notes/learn/acting-sent/).
 
-## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
-benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py FILM OUT.jpg`)
-
-The cell plan (chat 6, rule 1): 2.4 m wide (x -1.2 to 1.2), the back wall 4.2 m from shot 1's lens, 2.9 m high; the cot x -0.95 to 0.95, depth 3.45-4.18, top 0.45 m; the window x -0.3 to 0.3, sill 2.05, head 2.55, wall 0.45 m thick (outer face 4.65): a first-floor cell (lesson shoulder-tower: the top man's head about 6 m up outside); the moon travels 0.02 across, -0.88 towards the lens per metre down (lands on the floor in front of the cot); Danny sits at x 0, depth 3.85. Every other view of the cell is this plan with another camera.
-
-Rehearsal clips sent (rule 8): the shoulder tower, practice v1 and v2, 27 Nov (notes/learn/shoulder-tower/); the walking boat: chat 3 (session_01J1JB7Xctbsw7fYYqMC2yQM); the climb onto the bunk: bunk-climb-v1.mp4, chat 14 (29 Nov).
-
-Shot board sent (rule 11; rough.py board, then rough.py sent --delivered --board): not yet.
+## The world (rule 1): the cell plan, the rehearsal clips sent (tower, boat, climb) and the shot board line: moved to notes/archive/patriots5-notes.md (chat 15); the plan itself is story/patriots5-places.txt. Shot board sent (rule 11): not yet.
 
 ## The brief as a checklist (CLAUDE.md, 18 Oct): every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word: wording, asterisk and bleep counts, positions, colours, props) | done? |
 |---|------|------|
 | 0a | Sam, 27 Nov: "run The Patriot character through our new drawing style to bring him up to speed" | approved: Sam, 27 Nov, on sheet v3 (collar band): "Looks good" |
 | 0b | Sam, 27 Nov: "Start a new film file/ledger for The Patriot 5. I am still writing the screenplay." | yes |
-| 1 | Shot 1: "We are in a British Prison cell. It is evening. We look dead ahead at the cot at the end of the room." | |
-| 2 | Shot 1: "Danny Tommo is in the process of sighing deeply, downcast." | |
-| 3 | Shot 1: "Above him, a grated window, letting in moonlight." | |
-| 4 | Shot 1: "The Patriot's head appears suddenly at the window." Line: "Danny?" | |
-| 5 | Shot 2: "From a side angle, we see Danny look up, react with surprise, and climb atop the bunk." Line (Danny): "Boys? Is that you?" | |
-| 6 | Shot 3: "Close up of the grate and the Patriot." Line (Patriot): "Yeah, boss, it's us." | |
-| 7 | Shot 4 (Sam, 27 Nov: all eight in the tower, Y; "This is the hardest thing in this film to pull off so you will have to learn this pose. It has been used in animation plenty." Lesson: notes/learn/shoulder-tower/lesson.md): "the side on view but on the other side of the wall. There's a tower of Patriot Platform people sitting on each other's shoulders to reach the cell window." | |
-| 8 | Shot 4: "The tower is swaying slightly back and forth." | |
-| 9 | Shot 4 line (Patriot): "Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you out." (Sam wrote "blood"; he records it, his take decides) | |
-| 10 | Shot 5: "Close up on grate looking through at Danny." Line (Danny): "That's amazing, boys. What's the plan?" | |
-| 11 | Shot 6: "We see from behind Danny's head. The Patriot is swaying back and forth behind the gr[ate]." | |
-| 12 | Shot 6: "He is exaggerating with his hands." Line (Patriot): "We've been watching your videos, boss. We've got a plan. We've come up with a means of infiltration that's completely invisible to British authorities." | |
-| 13 | Cut to shot 7: "Prison entrance. Two prison officers are looking forward at the camera, watching something from the right move slowly to the left with their pupils." | |
-| 14 | Shot 8 (180): "The patriot platform boys are walking from left to right, eight of them, in a small boat (see patriots 2)." Sam (27 Nov): the Patriots 2 inflatable, "but let's make it orange." | |
-| 15 | Shot 8: "They have clearly cut holes in the boat so their legs can come through and they can pilot it with their legs." | |
-| 16 | Shot 8: "They are sheepishly coming up towards the guards." | |
-| 17 | Shot 8: "They have a variety of Islamic religious gear wrapped over their usual stupid balaclava fascist outfits." Sam (27 Nov, N to my first mix): "The joke is that they are clueless fascists and most of patriot platform's hatred is directed towards Muslims. This needs to be accurate for the joke to land. It is a joke that targets them, not the Muslims". Sam (27 Nov, on the mosque-wear list): "Please base these clothes on migrants/small boat people rather than locals"; "Absolutely, yes. At least two of them" (black face veils, niqabs, over the balaclavas). Plan from the news photos (references/patriots-5/migrants): orange life jackets over dark puffer jackets and hoodies; a red-and-white patterned blanket round the shoulders on some; white knitted prayer caps on top of the balaclavas on some; at least two in black niqabs; prayer beads in one hand; no writing anywhere | |
-| 18 | Shot 9 (180): "The guards stare. The one on the left goes: uuuh, what are you doing?" | |
-| 19 | Shot 10 (180): "The Patriot startles, clearly not expecting to be seen." Line: "Oh, uh. Allahu Akbar." Sam (27 Nov): "Make the Allahu Akbar stumbling yet sincere. Like he's trying to play a role he's not used to, all of a sudden" | |
-| 20 | Shot 11 (180): "The guards just stare at each other in baffled shock." | |
+| 1 | Shot 1: "We are in a British Prison cell. It is evening. We look dead ahead at the cot at the end of the room." | ticked chat 15: shot1, cell_front |
+| 2 | Shot 1: "Danny Tommo is in the process of sighing deeply, downcast." | ticked chat 15: SIGH 0.3-2.5 s |
+| 3 | Shot 1: "Above him, a grated window, letting in moonlight." | ticked chat 15: window and moonbeam |
+| 4 | Shot 1: "The Patriot's head appears suddenly at the window." Line: "Danny?" | ticked chat 15: POP 2.55 s; his head shadows the moonlight (kittest) |
+| 5 | Shot 2: "From a side angle, we see Danny look up, react with surprise, and climb atop the bunk." Line (Danny): "Boys? Is that you?" | ticked chat 15: climb (chat 14); his head in the window |
+| 6 | Shot 3: "Close up of the grate and the Patriot." Line (Patriot): "Yeah, boss, it's us." | ticked chat 15: fists at the bars, nod on "boss" |
+| 7 | Shot 4 (Sam, 27 Nov: all eight in the tower, Y; "This is the hardest thing in this film to pull off so you will have to learn this pose. It has been used in animation plenty." Lesson: notes/learn/shoulder-tower/lesson.md): "the side on view but on the other side of the wall. There's a tower of Patriot Platform people sitting on each other's shoulders to reach the cell window." | ticked chat 15: patriots5_tower |
+| 8 | Shot 4: "The tower is swaying slightly back and forth." | ticked chat 15: tower sway, also at the window |
+| 9 | Shot 4 line (Patriot): "Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you out." (Sam wrote "blood"; he records it, his take decides) | ticked chat 15: line 4 on the tower beats |
+| 10 | Shot 5: "Close up on grate looking through at Danny." Line (Danny): "That's amazing, boys. What's the plan?" | ticked chat 15: shot5, touched, talking |
+| 11 | Shot 6: "We see from behind Danny's head. The Patriot is swaying back and forth behind the gr[ate]." | ticked chat 15: shot6, the sway |
+| 12 | Shot 6: "He is exaggerating with his hands." Line (Patriot): "We've been watching your videos, boss. We've got a plan. We've come up with a means of infiltration that's completely invisible to British authorities." | ticked chat 15: GEST6 on his words; Danny nods, leans in on "invisible" |
+| 13 | Cut to shot 7: "Prison entrance. Two prison officers are looking forward at the camera, watching something from the right move slowly to the left with their pupils." | ticked chat 15: pupils right to left |
+| 14 | Shot 8 (180): "The patriot platform boys are walking from left to right, eight of them, in a small boat (see patriots 2)." Sam (27 Nov): the Patriots 2 inflatable, "but let's make it orange." | ticked chat 15: gate_road boat |
+| 15 | Shot 8: "They have clearly cut holes in the boat so their legs can come through and they can pilot it with their legs." | ticked chat 15: walking_boat |
+| 16 | Shot 8: "They are sheepishly coming up towards the guards." | ticked chat 15: BOAT_WALK |
+| 17 | Shot 8: "They have a variety of Islamic religious gear wrapped over their usual stupid balaclava fascist outfits." Sam (27 Nov, N to my first mix): "The joke is that they are clueless fascists and most of patriot platform's hatred is directed towards Muslims. This needs to be accurate for the joke to land. It is a joke that targets them, not the Muslims". Sam (27 Nov, on the mosque-wear list): "Please base these clothes on migrants/small boat people rather than locals"; "Absolutely, yes. At least two of them" (black face veils, niqabs, over the balaclavas). Plan from the news photos (references/patriots-5/migrants): orange life jackets over dark puffer jackets and hoodies; a red-and-white patterned blanket round the shoulders on some; white knitted prayer caps on top of the balaclavas on some; at least two in black niqabs; prayer beads in one hand; no writing anywhere | ticked chat 15: disguises (Sam's Y) |
+| 18 | Shot 9 (180): "The guards stare. The one on the left goes: uuuh, what are you doing?" | ticked chat 15: line, lean, the slow blink |
+| 19 | Shot 10 (180): "The Patriot startles, clearly not expecting to be seen." Line: "Oh, uh. Allahu Akbar." Sam (27 Nov): "Make the Allahu Akbar stumbling yet sincere. Like he's trying to play a role he's not used to, all of a sudden" | ticked chat 15: hands jump on "Oh", stiffly up on "Akbar"; nods (kittest patriots5_film_timed) |
+| 20 | Shot 11 (180): "The guards just stare at each other in baffled shock." | ticked chat 15: pupils to each other, held |
 | 21 | Every video: Hook Text and the CranbriJoos sign-off; no title by default; MP4 under 50 MB. Sam (27 Nov): "You never need to suggest hook texts to me. Leave that blank until I provide it." | Hook Text (Sam, 28 Nov): "Danny Tommo Prison Break" |
-| 22 | Sound: voices only (the script names no sound effects) | |
-| 23 | Sam, 28 Nov: "avoid uniformity during the tower and boat scenes ... if they're all moving in the exact same way in the exact same time, then it will look robotic"; personalities "a one-word or few-word personality characteristic ... suggest them before you build those movements". Sam Y (28 Nov) to: traits (patriots5_cast FACES trait), Dean trembling at the tower's base driving the sway, each man's own touches in the tower and the boat (listed in Where things stand, Next 1-2). Crowd variety offered to Sam: 28 Nov (chat 11) |  |
-| 24 | Sam, 28 Nov (chat 13): "Please ensure animatic contains predicted subtitles" (the screenplay's lines as subtitles, timed by the estimated beats until Sam records the voices) |  |
+| 22 | Sound: voices only (the script names no sound effects) | ticked chat 15: silent until Sam records |
+| 23 | Sam, 28 Nov: "avoid uniformity during the tower and boat scenes ... if they're all moving in the exact same way in the exact same time, then it will look robotic"; personalities "a one-word or few-word personality characteristic ... suggest them before you build those movements". Sam Y (28 Nov) to: traits (patriots5_cast FACES trait), Dean trembling at the tower's base driving the sway, each man's own touches in the tower and the boat (listed in Where things stand, Next 1-2). Crowd variety offered to Sam: 28 Nov (chat 11) | ticked chat 15: each his own (kittests) |
+| 24 | Sam, 28 Nov (chat 13): "Please ensure animatic contains predicted subtitles" (the screenplay's lines as subtitles, timed by the estimated beats until Sam records the voices) | ticked chat 15: caption_at, stand-in times |
+| 25 | Planning: the acting list, one row per line (rule 74) | done: 'Shots and the acting list' (sent to Sam 28 Nov, chat 11) |
+| 26 | Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" line (rule 8) | done: the tower, the walking boat, the bunk climb (Rehearsal clips sent, under The world) |
 
 ## References as checklists: moved to notes/archive/patriots5-notes.md (chat 12)
 
@@ -139,4 +126,5 @@ Decisions made: moved to notes/archive/patriots5-notes.md (28 Nov). Kept: Sam 27
 
 Screenplay and title: given 27 Nov 2026 (the film's start: kit tests, rule 90)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 35.26% of a week (2026-11-29)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 37.74% of a week (2026-11-29)
+- Chat 15 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.

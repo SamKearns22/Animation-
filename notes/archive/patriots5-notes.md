@@ -59,3 +59,27 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 | 12 | cast | guard2 | officer 2 a second man (Sam, 28 Nov) | new | - | - | CLOSED; still to do: look at him in the shots |
 
 | 15 | cast | Danny | Sam, 28 Nov: "DT's eyes straight-on seem like dark pits. That scene may need illumination of some kind coming from the back of the cell." Then: "Danny's eyes problem traces back to his character sheet, I just wasn't sure about it until now. Definitely not right ... So it's not to do with the scene but the model" | approved: Sam, 28 Nov, "Y" | - | - | chat 12: fixed in his model (see Where things stand); no check measured an eye's white, now eyesread (examples notes/sam-notes/patriots5-cast/n15-*) |
+
+
+# Moved from the notes in chat 15 (29 Nov), finished or fixed
+
+Rows: KNOWN or NEW, priced from notes/ledger (template: notes/_template.md).
+
+First line: about 40% of this estimate is unmeasured (the tower of men, the boat walk with legs, the climb onto the
+bunk, the religious clothes have no past cost); the rest is from Brexit Is Done's and Milburn's stage rows in
+notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
+
+
+Rehearsal clips first (rule 8): the swaying tower, the boat walk, the climb onto the bunk: 2-3 s practice clips each,
+before the rest is built.
+
+
+## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
+benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py FILM OUT.jpg`)
+
+The cell plan (chat 6, rule 1): 2.4 m wide (x -1.2 to 1.2), the back wall 4.2 m from shot 1's lens, 2.9 m high; the cot x -0.95 to 0.95, depth 3.45-4.18, top 0.45 m; the window x -0.3 to 0.3, sill 2.05, head 2.55, wall 0.45 m thick (outer face 4.65): a first-floor cell (lesson shoulder-tower: the top man's head about 6 m up outside); the moon travels 0.02 across, -0.88 towards the lens per metre down (lands on the floor in front of the cot); Danny sits at x 0, depth 3.85. Every other view of the cell is this plan with another camera.
+
+Rehearsal clips sent (rule 8): the shoulder tower, practice v1 and v2, 27 Nov (notes/learn/shoulder-tower/); the walking boat: chat 3 (session_01J1JB7Xctbsw7fYYqMC2yQM); the climb onto the bunk: bunk-climb-v1.mp4, chat 14 (29 Nov).
+
+Shot board sent (rule 11; rough.py board, then rough.py sent --delivered --board): not yet.
+

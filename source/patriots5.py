@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""The Patriot 5: the film (chat 15, 29 Nov): all eleven shots joined, timed by estimate until Sam records the voices.
+Danny Tommo sighs in his cell; the Patriot's head pops up at the window; the tower of eight outside; the plan; the
+walking boat in its disguises at the prison gate; "Allahu Akbar"; the officers stare.
+
+MAP (rule 61)
+  setup ............. NAME, FILM, NOTES, HAS, FPS, LINES (stand-in times: about 3 words a second), SHOTS
+                      [(shot, t0, t1)], DUR, SHOT_CAST, HOOK and KEEP_CLEAR (Sam's Hook Text, 28 Nov), scene_of(t)
+  lips .............. TRACK (mouths.track on the stand-in times), mouth_at(who, t), word_at(n, word); HEAD_LIFE /
+                      head_life(who): each speaker's head tilts and nods on their lines (rule 74; the Patriot's balaclava
+                      hides his mouth, so his head carries the talk)
+  cell drawing ...... cell(view, t, actors): any cell view with people: who stands beyond the wall is drawn through
+                      the window (paint_with's `beyond`), who is in the room over the set, in its night and moonlight;
+                      the Patriot's head in the window blocks the moonbeam (his shadow in the pool; rule 5)
+  people ............ patriot_at_window(t, ...) (on the tower: its sway, every window shot), danny_seated(t),
+                      danny_at_sill(view, t, ...) (palms onto the sill as the set draws it)
+  shot 1 ............ shot1(t): cell_front; Danny's deep sigh (SIGH), the Patriot's head pops up (POP), "Danny?"
+  shot 2 ............ shot2(t): cell_side; patriots5_cell.climb (look up, stand, climb onto the cot), the Patriot's
+                      head in the window
+  shot 3 ............ shot3(t): cell_grate_in; the Patriot, eager, nods on "boss", fists at the bars
+  shot 4 ............ shot4(t): patriots5_tower.frame (the swaying tower, side-on)
+  shot 5 ............ shot5(t): cell_grate_out; Danny at the sill, sincerely touched
+  shot 6 ............ shot6(t): cell_behind; the Patriot's talking hands (patriots5_cast.patriot_talk), Danny's slow
+                      nods and his lean in on "invisible"
+  shots 7, 9, 11 .... officers(t, look, ...): gate_front, the two officers: 7 their pupils follow the boat right to
+                      left; 9 the stare, "Uuuh, what are you doing?" (a slight lean), the other one slow blink; 11
+                      their pupils slide to each other (Sam: "the pupil-looking method")
+  shots 8, 10 ....... boat(view, t, oh, akbar): notes/patriots5-sets/boat_clip.py (gate_road: the crossing;
+                      gate_patriot: frozen on "Oh", the Patriot's startle and his stiff hands-up on "Akbar", the nods)
+  picture ........... picture(t) -> the clean frame (no captions, no Hook Text: finish.py adds those)
+  sound, render ..... soundtrack() (silent until Sam records), final(out, small, span), caption_at(t)
+
+    python3 source/patriots5.py stills OUT_DIR T [T ...]
+    python3 source/patriots5.py final OUT.mp4 [--small] [--span T0 T1]
+"""
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'notes', 'patriots5-sets'))
+import people as PK                  # noqa: E402
+import places as PL                  # noqa: E402
+import places_rooms as PR            # noqa: E402
+import patriots5_cast as PC          # noqa: E402
+import patriots5_cell as PCell       # noqa: E402
+
+CAST = PK.install(PK.load('patriots5'))
+PC.install()
+B, V = PC.PP.B, PC.PP.V
+W, H = 1080, 1920
+
+# ================================================================================================= setup
+NAME = 'patriots5'
+FILM = 'patriots5'
+NOTES = os.path.join(os.path.dirname(HERE), 'notes', 'patriots5.md')
+HAS = {'people', 'rooms', 'voices'}
+FPS = 12
+_LEN = [('1', 4.2), ('2', PCell.BEATS['end']), ('3', 2.3), ('4', 6.0), ('5', 2.9), ('6', 9.2), ('7', 3.0),
+        ('8', 5.0), ('9', 3.0), ('10', 3.6), ('11', 2.8)]
+SHOTS, _t = [], 0.0
+for _n, _d in _LEN:
+    SHOTS.append((_n, round(_t, 3), round(_t + _d, 3)))
+    _t += _d
+DUR = round(_t, 3)
+T0 = {n: a for n, a, _ in SHOTS}
+# shot-relative beats (estimates until Sam records)
+SIGH = dict(inhale=(0.3, 1.3), exhale=(1.3, 2.5))           # shot 1: the breath in, then out and down
+POP = 2.55                                                   # shot 1: his head pops up into the window
+BLINK9 = 2.25                                                # shot 9: the other officer's one slow blink after "doing"
+LINES = [   # (who, shot, start and end in the shot): stand-in timing until Sam's recordings
+    dict(who='patriot', shot='1', text='Danny?', at=(3.0, 3.5)),
+    dict(who='tommo', shot='2', text='Boys? Is that you?', at=(0.55, 2.7)),
+    dict(who='patriot', shot='3', text="Yeah, boss, it's us.", at=(0.3, 1.5)),
+    dict(who='patriot', shot='4', text="Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you "
+                                       "out.", at=(0.3, 5.6)),
+    dict(who='tommo', shot='5', text="That's amazing, boys. What's the plan?", at=(0.3, 2.4)),
+    dict(who='patriot', shot='6', text="We've been watching your videos, boss. We've got a plan. We've come up with a "
+                                       "means of infiltration that's completely invisible to British authorities.",
+         at=(0.3, 8.7)),
+    dict(who='officer', shot='9', text='Uuuh, what are you doing?', at=(0.4, 2.0)),
+    dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.5, 2.6)),
+]
+for _i, _ln in enumerate(LINES):
+    _ln.update(start=T0[_ln['shot']] + _ln['at'][0], end=T0[_ln['shot']] + _ln['at'][1], n=_i + 1)
+    _ln['_dur'] = _ln['end'] - _ln['start']
+SHOT_MARKS = {'1': ['tommo'], '2': [], '3': ['patriot'], '4': [], '5': ['tommo'], '6': [], '7': ['officer', 'guard2'],
+              '8': [], '9': ['officer', 'guard2'], '10': [], '11': ['officer', 'guard2']}   # rule 38: who is front on
+SHOT_CAST = {'1': ['tommo', 'patriot'], '2': ['tommo', 'patriot'], '3': ['patriot'], '4': ['patriot'] + [c['name'] for c in
+             PC.CREW], '5': ['tommo'], '6': ['patriot', 'tommo'], '7': ['officer', 'guard2'],
+             '8': ['patriot'] + [c['name'] for c in PC.CREW], '9': ['officer', 'guard2'],
+             '10': ['patriot'] + [c['name'] for c in PC.CREW], '11': ['officer', 'guard2']}
+HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0})   # Sam's words (28 Nov); above the window (KEEP_CLEAR)
+KEEP_CLEAR = [("the cell window (the Patriot's head pops up in it)",
+               lambda t: (330, 560, 750, 900) if t < SHOTS[0][2] else None)]
+
+
+def scene_of(t):
+    for n, t0, t1 in SHOTS:
+        if t < t1:
+            return n, t - t0
+    n, t0, _ = SHOTS[-1]
+    return n, t - t0
+
+
+def shot_of(t):
+    return scene_of(t)[0]
+
+
+def _seg(t, a, b):
+    u = max(0.0, min(1.0, (t - a) / (b - a)))
+    return u * u * (3 - 2 * u)
+
+
+def _bump(t, at, rise=0.12, hold=0.2, fall=0.2):
+    return _seg(t, at, at + rise) * (1 - _seg(t, at + rise + hold, at + rise + hold + fall))
+
+
+# ================================================================================================= lips
+import mouths                        # noqa: E402
+TRACK = {}
+for _ln in LINES:
+    TRACK.setdefault(_ln['who'], []).extend((a + _ln['start'], b + _ln['start'], sh) for a, b, sh in
+                                            mouths.track(_ln['text'], [(0.0, _ln['_dur'])]))
+
+
+def word_at(n, word):
+    """Film time line n reaches `word` (its syllables spread evenly over the stand-in time)."""
+    ln = LINES[n - 1]
+    words = ln['text'].split()
+    k = next(i for i, w in enumerate(words) if w.strip(',.?!').startswith(word))
+    syl = [mouths._syllables(w) for w in words]
+    return ln['start'] + ln['_dur'] * sum(syl[:k]) / sum(syl)
+
+
+def mouth_at(who, t):
+    """'v:SHAPE' while who is speaking at film time t, else None."""
+    if who not in TRACK:
+        return None
+    s = mouths.at(TRACK[who], t)
+    return None if s == 'rest' else 'v:' + s
+
+
+HEAD_LIFE = {}
+
+
+def head_life(who):
+    """Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
+    give the loudness), in film time."""
+    if who not in HEAD_LIFE:
+        import headlife
+        n = int(DUR * FPS) + 2
+        env = np.zeros(n)
+        for a, b, sh in TRACK.get(who, ()):
+            if sh != 'rest':
+                env[int(a * FPS):int(b * FPS) + 1] = 0.6
+        HEAD_LIFE[who] = headlife.HeadLife(env, 0.0, fps=FPS, seed=31 + len(HEAD_LIFE))
+    return HEAD_LIFE[who]
+
+
+for _w in TRACK:                     # rule 74: filled at load, so the checks see it
+    head_life(_w)
+
+
+# the beats on the words (shot-relative; move with the stand-in times, and with Sam's takes once laid in)
+NOD3 = word_at(3, 'boss') - T0['3']                          # shot 3: the nod on "boss"
+OH = LINES[7]['start'] - T0['10']                            # shot 10: "Oh": the startle, the boat freezes
+AKBAR = word_at(8, 'Akbar') - T0['10']                       # ... "Akbar": his hands go up, the nods
+INVISIBLE = word_at(6, 'invisible') - T0['6']                # shot 6: Danny leans in
+GEST6 = [(0.0, 'open')] + [(word_at(6, w) - T0['6'] + d, g) for w, d, g in (   # shot 6's hands, each on its word
+    ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
+    ('invisible', -0.1, 'wide'), ('authorities', -0.15, 'hush'))]
+
+
+# ================================================================================================= cell drawing
+D = PL.load(FILM)
+_PCS = {}
+
+
+def pieces(view):
+    if view not in _PCS:
+        _PCS[view] = {p.it['kind']: p for p in PL.pieces(D, view)}
+    return _PCS[view]
+
+
+def cell(view, t, actors):
+    """One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
+    plan depth)]."""
+    B.SS = 1
+    return PR.night_room(D, view, t, actors)
+
+
+def _placed(view, sp, j, px, pd, facing, nz):
+    """A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m up."""
+    L = PL.LevelCam.of(D, view)
+    win = pieces(view)['grated window']
+    cx, cd = win.cam_xd(px, pd)
+    yaw = (D['views'][view]['camera'].get('facing', 0.0) - facing) % 360
+    s = L.ppm(cd) * sp['height'] * 0.84 / 928.0
+    X, neck_y = L.p(cx, cd, nz)
+    return X, neck_y, s, yaw
+
+
+def _drawer(X, neck_y, s, sp, yaw, j, t=0.0):
+    cam = B.Cam(1.0, 540, 960)
+    return lambda im: V.person(im, cam, X, neck_y, s, dict(sp, full=True, pose='custom'), t, yaw, j)
+
+
+# ================================================================================================= people
+NECK_AT_SILL = 2.06                  # the Patriot's neck (m): his chin just over the outer sill (chat 8)
+
+
+def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
+    """The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
+    the window shots so they agree), his face at the bars at the sway's near end."""
+    tt = t - T0['4']
+    toward, side = PC.top_sway(tt)
+    px, pd = 0.07 + side, PC.window_depth(tt)
+    X, neck_y, s, yaw = _placed(view, sp, j, px, pd, 0.0, nz)
+    return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
+
+
+def danny_seated(view, t, lean, head_dy, face):
+    import stepup as SU
+    sp, j, R, heading, feet, planted = PCell.seated(face, lean, head_dy)
+    room = SU.Room(D, view, sp['height'])
+    X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
+    j['chair_draw'] = lambda *a, **k: None
+    cam = B.Cam(1.0, 540, 960)
+    return (lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j)), R[0], R[1]
+
+
+def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
+    """Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
+    his head and shoulders that many metres nearer the window (the palms stay put on the sill)."""
+    L = PL.LevelCam.of(D, view)
+    win = pieces(view)['grated window']
+    sp = dict(CAST['tommo'], **face)
+    sp['head_life'] = head_life('tommo')
+    j = PC.danny_sill(sp)
+    X, neck_y, s, yaw = _placed(view, sp, j, px, 4.0 + lean, 180.0, 2.0)
+    want = {}
+    for sd, sg in (('L', -1), ('R', 1)):
+        sx_, sy_ = L.p(*win.cam_xd(px - sg * 0.17, win.d0 + 0.1), win.z0)
+        want[sd] = (sx_, sy_ - 0.6 * 26 * s)
+    cam = B.Cam(1.0, 540, 960)
+    j, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, j, want)
+    if nod:
+        j['nod'] = nod
+    return _drawer(X, neck_y, s, sp, yaw, j, t), px, 4.0 + lean
+
+
+def _patriot_sp(mood, t, extra=None):
+    sp, j = PC.patriot(mood)
+    sp.update(extra or {})
+    sp['head_life'] = head_life('patriot')
+    return sp, j
+
+
+# ================================================================================================= shot 1
+def shot1(t):
+    u = t - T0['1']
+    i, o = SIGH['inhale'], SIGH['exhale']
+    up, down = _seg(u, *i), _seg(u, *o)
+    lean = 16.0 - 8.0 * up + 12.0 * down                     # the chest lifts on the breath in, then sinks lower
+    head = 14.0 - 10.0 * up + 14.0 * down
+    face = dict(PC.SAD)
+    face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.15 * down   # eyes nearly shut on the breath
+    face['brow_up'] = PC.SAD['brow_up'] + 0.02 * up * (1 - down)
+    if o[0] + 0.05 <= u < o[1] - 0.35:
+        face['mouth'] = 'v:O'                                # the breath out
+    actors = [danny_seated('cell_front', t, lean, head, face)]
+    if u >= POP:                                             # his head pops up from below the sill, overshoots
+        k = _seg(u, POP, POP + 0.14)
+        nz = 1.70 + (NECK_AT_SILL + 0.05 - 1.70) * k - 0.05 * _seg(u, POP + 0.14, POP + 0.3)
+        sp, j = _patriot_sp('stare', t)
+        actors.append(patriot_at_window('cell_front', t, sp, j, nz))
+    return cell('cell_front', t, actors)
+
+
+# ================================================================================================= shot 2
+def shot2(t):
+    import stepup as SU
+    u = t - T0['2']
+    sp, j, R, heading, feet, planted = PCell.climb(u)
+    sp['head_life'] = head_life('tommo')
+    room = SU.Room(D, 'cell_side', sp['height'])
+    X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
+    j['chair_draw'] = lambda *a, **k: None
+    cam = B.Cam(1.0, 540, 960)
+    psp, pj = _patriot_sp('stare', t)
+    return cell('cell_side', t, [(lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j), R[0], R[1]),
+                                 patriot_at_window('cell_side', t, psp, pj)])
+
+
+# ================================================================================================= shot 3
+def shot3(t):
+    u = t - T0['3']
+    sp, j = _patriot_sp('rest', t, dict(brow_up=0.03, lid4=0.0))     # eager
+    for sd, sg in (('L', -1), ('R', 1)):                             # fists at the bars, beside his face
+        V.arm_to(j, sd, (sg * 100.0, -55.0, 55.0), 'out', 'fist')
+    j['nod'] = j.get('nod', 0.0) + 0.35 * _bump(u, NOD3, 0.1, 0.08, 0.2) - 0.12 * _bump(u, NOD3 + 0.4, 0.1, 0.05, 0.2)
+    return cell('cell_grate_in', t, [patriot_at_window('cell_grate_in', t, sp, j)])
+
+
+# ================================================================================================= shot 4
+_TW = {}
+
+
+def shot4(t):
+    import patriots5_tower as PT
+    img, tw = PT.frame(t - T0['4'], _TW.get('tw'))
+    _TW['tw'] = tw
+    return img
+
+
+# ================================================================================================= shot 5
+TOUCHED = dict(smile=0.4, brow_up=0.03, frown=-0.02, lid4=0.1)      # sincerely touched (Sam: Y, 27 Nov)
+
+
+def shot5(t):
+    face = dict(TOUCHED)
+    m = mouth_at('tommo', t)
+    if m:
+        face['mouth'] = m
+    return cell('cell_grate_out', t, [danny_at_sill('cell_grate_out', t, face)])
+
+
+# ================================================================================================= shot 6
+
+
+def shot6(t):
+    u = t - T0['6']
+    sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6)
+    sp.update(brow_up=0.02, lid4=0.25)                               # proud, conspiratorial
+    sp['head_life'] = head_life('patriot')
+    nod = 0.18 * max(0.0, math.sin(2 * math.pi * (u - 1.0) / 2.6)) if 1.0 < u < 6.2 else 0.0   # slow nods
+    lean = 0.06 * _seg(u, INVISIBLE - 0.3, INVISIBLE + 0.3)          # m nearer the window on "invisible"
+    d = danny_at_sill('cell_behind', t, dict(TOUCHED, smile=0.2), nod=round(nod / 0.04) * 0.04, lean=lean)
+    return cell('cell_behind', t, [patriot_at_window('cell_behind', t, sp, j), d])
+
+
+# ================================================================================================= shots 7, 9, 11
+OFFICERS = (('officer', -0.45), ('guard2', 0.45))   # (who, plan x): the one on the left speaks (shot 9)
+OFF_D = 1.8                                          # m from gate_front's lens (chat 13b)
+
+
+def officers(t, looks, faces=None, leans=None):
+    view = 'gate_front'
+    L = PL.LevelCam.of(D, view)
+    acts = []
+    for k, (who, x) in enumerate(OFFICERS):
+        sp = dict(CAST[who], full=True, pose='custom', look=looks[k], head_life=head_life(who))
+        sp.update((faces or [{}, {}])[k])
+        s = L.ppm(OFF_D) * sp['height'] * 0.84 / 928.0
+        X, foot_y = L.p(x, OFF_D, 0.0)
+        j = V.standing(sp)
+        if leans and leans[k]:
+            j['lean'] = leans[k]
+        cam = B.Cam(1.0, 540, 960)
+        acts.append((OFF_D, (lambda X, foot_y, s, sp, j: lambda im: V.person(im, cam, X, foot_y - 928.0 * s, s, sp,
+                                                                                t, 0.0, j))(X, foot_y, s, sp, j)))
+    img = Image.new('RGBA', (W, H), (255, 255, 255, 255))
+    B.SS = 1
+    cam = B.Cam(1.0, 540, 960)
+    PL.paint_with(img, D, view, cam, t, acts, layers=('back', 'mid', 'front'))
+    pieces(view)['night'].draw(img, cam, t)
+    return img.convert('RGB')
+
+
+def shot7(t):
+    u = t - T0['7']
+    k = _seg(u, 0.3, 2.8)                    # the boat passes behind the lens: right to left, slowly
+    look = round((1.6 - 1.3 * k) / 0.05) * 0.05      # (+-1.8: the pupils in the eyes' corners)
+    return officers(t, (look, look))
+
+
+def shot9(t):
+    u = t - T0['9']
+    f0 = dict(lid4=0.3, smile=-0.3)          # flat, unimpressed
+    m = mouth_at('officer', t)
+    if m:
+        f0['mouth'] = m
+    f1 = dict(lid4=0.3, smile=-0.2)
+    if BLINK9 <= u < BLINK9 + 0.42:
+        f1['blink'] = True
+    lean = 4.0 * _seg(u, 0.3, 0.9)           # a slight lean in as he asks
+    return officers(t, (0.0, 0.0), (f0, f1), (lean, 0.0))
+
+
+def shot11(t):
+    u = t - T0['11']
+    k = _seg(u, 0.25, 0.75)                  # heads still, only the pupils slide to each other; held
+    shock = dict(brow_up=0.045, lid4=0.0, smile=-0.4)
+    return officers(t, (round(1.8 * k / 0.05) * 0.05, -round(1.8 * k / 0.05) * 0.05), (shock, dict(shock)))
+
+
+# ================================================================================================= shots 8, 10
+_BOAT = {}
+
+
+def boat(view, t, oh=None, akbar=None):
+    import boat_clip as BC
+    key = (view, oh, akbar)
+    if key not in _BOAT:
+        _BOAT[key] = BC.setup(view, oh, akbar)
+    bt, bg, gy = _BOAT[key]
+    img = BC.frame(view, bt, bg, gy, t)
+    B.SS = 1
+    return img
+
+
+def shot8(t):
+    return boat('gate_road', t - T0['8'])
+
+
+def shot10(t):
+    return boat('gate_patriot', t - T0['10'], OH, AKBAR)
+
+
+# ================================================================================================= picture
+SHOT_FN = {'1': shot1, '2': shot2, '3': shot3, '4': shot4, '5': shot5, '6': shot6, '7': shot7, '8': shot8,
+           '9': shot9, '10': shot10, '11': shot11}
+
+
+def picture(t):
+    img = SHOT_FN[shot_of(t)](t)
+    return img.convert('RGB') if img.size == (W, H) else img.resize((W, H), Image.LANCZOS).convert('RGB')
+
+
+def frame_image(t):
+    return picture(t)
+
+
+# ================================================================================================= sound and render
+def soundtrack():
+    """Silent until Sam records the voices (the subtitles carry the lines in the animatic)."""
+    return np.zeros(int((DUR + 0.3) * 48000))
+
+
+def final(out, small=False, span=None):
+    import film_engine as E
+    import mossad_audio as MA
+    E.render(NAME, out, size=(540, 960) if small else (1080, 1920), ss=1, fps=FPS, dur=DUR,
+             picture=picture, overlay=lambda img, t: img, shot_of=shot_of, sound=soundtrack, write_wav=MA.write_wav,
+             set_ss=lambda v: setattr(B, 'SS', 1), crf=26 if small else 20, span=span)
+
+
+def caption_at(t):
+    """The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
+    (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles")."""
+    import subtitles as SUB
+    return SUB.caption_at(LINES, t)
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == 'final':
+        a = argv
+        final(a[2], '--small' in a, (float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2]))
+              if '--span' in a else None)
+    elif len(argv) >= 3 and argv[1] == 'stills':
+        os.makedirs(argv[2], exist_ok=True)
+        for v in argv[3:]:
+            p = os.path.join(argv[2], f'patriots5-{float(v):05.2f}.jpg')
+            picture(float(v)).save(p, quality=88)
+            print(p)
+    else:
+        print(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv)

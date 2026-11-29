@@ -224,8 +224,16 @@ GESTURE_ORDER = ['open', 'point', 'chop', 'chop2', 'wide', 'hush']
 GESTURE_HOLD, GESTURE_MOVE = 0.9, 0.3
 
 
-def gesture_at(t, order=None):
-    """(name before, name after, 0..1 eased) at time t through the gesture list."""
+def gesture_at(t, order=None, beats=None):
+    """(name before, name after, 0..1 eased) at time t through the gesture list; beats [(time, name)] (chat 15):
+    each gesture lands at its own time (on its word), moving there over the GESTURE_MOVE s before it."""
+    if beats:
+        k = max([i for i, (a, _) in enumerate(beats) if a <= t] or [0])
+        if k + 1 >= len(beats):
+            return beats[k][1], beats[k][1], 0.0
+        a1 = beats[k + 1][0]
+        u = max(0.0, min(1.0, (t - (a1 - GESTURE_MOVE)) / GESTURE_MOVE))
+        return beats[k][1], beats[k + 1][1], u * u * (3 - 2 * u)
     order = order or GESTURE_ORDER
     step = GESTURE_HOLD + GESTURE_MOVE
     k = int(t // step)
@@ -234,11 +242,11 @@ def gesture_at(t, order=None):
     return a, b, u * u * (3 - 2 * u)
 
 
-def patriot_talk(t, mood='talking', order=None):
+def patriot_talk(t, mood='talking', order=None, beats=None):
     """The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it)."""
     import views as V
     sp, j = patriot(mood)
-    a, b, u = gesture_at(t, order)
+    a, b, u = gesture_at(t, order, beats)
     for k, sd in enumerate(('L', 'R')):
         (pa, sa), (pb, sb) = GESTURES[a][k], GESTURES[b][k]
         tgt = tuple(pa[i] + (pb[i] - pa[i]) * u for i in range(3))
@@ -531,6 +539,23 @@ def boat_acts(oh=None, akbar=None):
         if after(t, oh):
             a = {'head_yaw': 45.0}
             a['nod'] = _q(-0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
+            # chat 15 (acting list, shot 10: "startles (arms jump), then commits: a stiff, over-earnest gesture he
+            # thinks fits the role"; Sam: "stumbling yet sincere"): on "Oh" both hands jump up from inside the boat
+            # out in front of his chest, palms out (caught), and sink back; on "Akbar" he puts on the part: both hands
+            # raised stiffly up over his head, palms open, held too long (trying too hard). Side-on (shots 8, 10) a
+            # hand beside the head hides against it: the hands go out in front and up, staggered so both read
+            jump = _bump(t, oh, rise=0.07, hold=0.25, fall=0.35)
+            role = _bump(t, akbar, rise=0.22, hold=0.9, fall=0.4) if akbar is not None else 0.0
+            if jump > 0.05 or role > 0.05:
+                rest = {'L': (-60.0, 380.0, 60.0), 'R': (60.0, 380.0, 60.0)}     # down inside the boat (hidden)
+                up = {'L': (-90.0, 40.0, 210.0), 'R': (90.0, 0.0, 250.0)}        # the startle: out in front, high
+                ear = {'L': (-80.0, -230.0, 290.0), 'R': (80.0, -280.0, 330.0)}   # the role: up and out in front
+                arms = {}
+                for sd in 'LR':
+                    p = tuple(r + (u - r) * jump for r, u in zip(rest[sd], up[sd]))
+                    p = tuple(q + (e - q) * role for q, e in zip(p, ear[sd]))
+                    arms[sd] = (tuple(_q(v, 6.0) for v in p), 'out', 'palm' if max(jump, role) > 0.4 else 'fist')
+                a['arms'] = arms
         return a
     fns = dict(Darren=darren, Gaz=gaz, Lee=lee, Wayne=wayne, Dean=dean, Nick=nick, Kev=kev, Patriot=patriot)
     return [fns[n] for n in BOAT_ORDER]
