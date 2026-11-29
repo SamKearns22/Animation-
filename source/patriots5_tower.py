@@ -40,6 +40,9 @@ import shoulder_tower as ST   # noqa: E402
 SECS = 6.0
 FPS = 12
 BEATS = dict(start=0.3, arse=1.45, horrible=2.3, anyway=3.6, out=5.3)   # until Sam's recording sets them
+LOOK_IN_TIP = -20.0    # note 42 (Sam, 29 Nov: "the Patriot should be looking into the window rather than looking down"):
+#                        degrees his neck bends back against his lean, so his face points level through the bars
+LOOK_IN_EYES = -0.5    # and his eyes look a little up into the cell (look_v: -1 up)
 TOP_LEAN = 38.0        # the Patriot leans in to the window (his face past the bowed heads below: they stay off the wall)
 NEAR_DROP = 70.0       # note 29: his near hand (the rig's left, NEAR_SIDE) grips the sill's front edge this far (his units) below the far one, so the arm passes under his chin, never across his face
 NICK_TIP = -25.0       # note 30 (Sam, 29 Nov: "Put Nick's head right up against P's butt"): his head upright, pressed up into the seat (was 20: bowed forward, out from under it)
@@ -138,6 +141,7 @@ def act_patriot(t):  # shifts his seat on "arse" (back, then wriggles forward), 
     face = (dict(frown=0.04, lid4=0.5) if a <= t < a + 0.7 else          # the wince: short (Nick's lasts)
             dict(brow_up=0.03, smile=-0.6) if a + 0.7 <= t < w else        # "It's blood horrible": disgusted
             dict(brow_up=0.02) if t >= w else {})                          # "Anyway": brisk
+    face['look_v'] = LOOK_IN_EYES                                     # note 42: eyes into the cell
     if talking:
         face['mouth'] = 'v:AI'
     return dict(seat=seat, nod=-0.2 if w <= t < w + 0.2 else 0.0, face=face)
@@ -169,6 +173,7 @@ def tower(s, ground, wall_x=None, sill_y=None):
 
     def top_hands(j, fr, t):
         j['lean'] = TOP_LEAN
+        j['head_lean'], j['bent_neck'] = LOOK_IN_TIP, True   # note 42: looking in, not down
         for sd, sg in (('L', -1), ('R', 1)):
             if wall_x is None:
                 V.arm_to(j, sd, (sg * 60.0, 300.0, 120.0), 'out', 'fist')
@@ -225,8 +230,8 @@ def measure():
 
 # measure()'s numbers (python3 source/patriots5_tower.py measure): the wall's outer face this far (m) from the base's
 # feet towards the wall; the Patriot's neck this high (m) above the yard at the sway's nearest
-GEOM = dict(wall=0.909, neck=7.409)
-FACE_LOCAL = (499.87, -89.73)   # the Patriot's face front in his own units (measure()'s face_local)
+GEOM = dict(wall=0.809, neck=7.409)    # note 42: re-measured with his head tipped back (was wall 0.909)
+FACE_LOCAL = (438.43, -68.84)   # the Patriot's face front in his own units (measure()'s face_local)
 
 
 # ------------------------------------------------------------------------------------------------ the shot
