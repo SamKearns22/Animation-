@@ -15,6 +15,44 @@ Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus on
 - [ ] Small silence. Hugh: "Really, really good broadcaster."
 - [ ] Sam records every voice. Voices only, no sound effects.
 
+## Plan (Sonnet, chat 2, 29 Nov)
+**Staging (one room, one set, three cameras; cameras are Sam's locked shots).** Hugh's living room: warm panelled wall, bookshelves with framed awards, a lamp, a window, a rug. Journalist's armchair LEFT and Hugh's equal armchair RIGHT, angled a little towards each other, seen from the side so each sits in three-quarter view (a view flat drawings carry well; rule "views the drawing can carry").
+Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Hugh single (medium, facing left); C = journalist single (medium, facing right). Shots: 1 A "Would you describe yourself..." | 2 B "Yes, I am a broadcaster." | 3 C "That's not what I asked you." | 4 B "Oh, I'm sorry, could you repeat that?" | 5 C "I asked you whether you consider yourself a paedophile." (pick: camera C, his own line; Sam to confirm) | 6 B "I would describe my legacy..." (the considering look) | 7 A "Okay, Hugh, say it with me..." through "Broadcaster." | 8 B or A: the silence and "Really, really good broadcaster." (pick: B, close on Hugh; Sam to confirm). Lengths come from Sam's recordings.
+**Sonnet challenge:** everything stays on Sonnet. No part needs Opus yet. Honest risk (Statement Two): drawing people sitting in armchairs with talking hands is new for the project (the learn-first item for armchairs). If a drawn pose fails the fresh-eye critique twice, hand to Opus naming that pose, never work around it.
+**Kit found (KNOWN):** `sitting.py` armchair seat and seated poses; `views.py` seated lower body; `places.py` / `prepper_set.py` living-room pieces (sofa, armchair, window); `people.py` people from a description; `moves` and `words.py` (word times from Sam's takes; mouth shapes from them).
+
+## Estimate (% of a week; cap 15%; nearest measured past cost named; no padding)
+| thing | KNOWN or NEW | stage | est % | measured from |
+|---|---|---|---|---|
+| Two seated people (armchair poses, faces, clothes) | people KNOWN kit; their heads NEW | cast | 3.0 | unmeasured; nearest: Islamocommunism cast 6.98 (a bigger cast) |
+| Journalist's hands shaping "I / Am / A" and Hugh's mimic | NEW | cast | in cast | unmeasured |
+| Living room painted for 3 cameras | places kit KNOWN; this room NEW | sets | 3.2 | Islamocommunism sets 3.19 |
+| Shot board | KNOWN | board | 2.0 | Islamocommunism board 2.03 |
+| Moves + animatic | KNOWN kit (sitting, gesture, idle, words) | animatic1 | 2.0 | unmeasured |
+| One notes round | KNOWN | round | 3.5 | Islamocommunism notes 4.21 |
+| Final render and send | KNOWN | final | 1.0 | unmeasured |
+Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; if it runs over I say so first.
+
+## Questions for Sam (one message; sent chat 2)
+Open until answered. Hook Text: Sam provides it (not asked for any wording).
+
 ## Where things stand
-Done: brief saved (chat 1). Next: Sonnet, Plan stage (Sam asked for Sonnet wherever possible): staging, estimate, questions; kit tests at film start.
+Done: brief saved (chat 1); Plan written, kit tests started (chat 2). Next: Sonnet, wait for Sam's answers, then acting list, people and room drawn alone. Needs Sam: the questions message; his voice recordings; the Hook Text.
 Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Hugh right.
+
+Screenplay and title: given 29 Nov 2026 (the film's start: kit tests, rule 90)
+
+## Kit found at the start
+(kitfilm begin, 29 Nov: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
+- "Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcast": White House north front, flat painting for one locked camera (Islamocommunism):  [`source/islamocommunism_set.py` (`paint(t)`; `SHIFT`; `HOOK`]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
+- "Set: Hugh Edwards' living room, upper-middle-class, nice.": Places from a description (the places kit; ranking item 5, 14 Nov; APPROVED FOR  [`source/places.py` (`parse`, `load`, `install`, `set_boxes`,]; London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]
+- "Channel 4 journalist (he) LEFT, in an armchair; Hugh RIGHT, in an equa": Curved-back wooden armchair (3D, any angle), blue spotlight pool and shadow [`source/newsdesk_props.py` (`round_chair`, `pool`, `shadow`)]; Israeli TV news studio (invented channel): round floor graphic, huge curved ring [`source/newsdesk_set.py`]
+- "Shot 1: two-shot, both of them. Journalist: "Would you describe yourse": A round reads a page, not a film (ranking item 6): one page per film (every film [`python3 source/page.py FILM show "note words"`; `page.py FI]
+- "Shot 2: cut to Hugh. "Yes, I am a broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Shot 3: cut to journalist. "That's not what I asked you." (Sam's corre": People from a description (the people kit; ranking item 4, 14 Nov; APPROVED FOR  [`source/people.py` (`parse`, `load`, `crowds`, `crowd_person]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
+- "Shot 4: cut to Hugh. "Oh, I'm sorry, could you repeat that?"": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Journalist: "I asked you whether you consider yourself a paedophile." ": London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
+- "Hugh appears to consider. "I would describe my legacy in the media as ": Anime Cortana as a flat hologram (see-through blue, scan lines, slight glow: Sam [`source/halo_cast.py` (`cortana`, `hologram`; poses appear, ]
+- "Return to the opening two-shot. Exasperated journalist, hands shaping ": Humpback whale (one model in metres, drawn flat in house style from ANY view and [`source/whale.py` (`draw(cam, pose, pattern, t, flap, beat, ]; Seated lower body as one shape (R7, 25 Nov; Sam's "No bum/circular knees"): the  [`source/views.py` (`seated_lower`, `seated_knee_over`, `r7_o]
+- "Small silence. Hugh: "Really, really good broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
+- "Sam records every voice. Voices only, no sound effects.": The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
