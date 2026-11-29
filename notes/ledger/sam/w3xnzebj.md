@@ -21,3 +21,6 @@ Please note that I really don't like the static lips on our 3/4 animation figure
 
 Please make sure that Huw is actually looking at the person he's interacting with.
 
+### 2026-11-29T22:28:42
+Ask that chat to fix the listed faults
+
