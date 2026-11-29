@@ -61,3 +61,5 @@
 {"chat": "cb7be13a", "event": "block", "faults": [["word", "watcher"]], "t": "2026-11-29 08:13"}
 {"chat": "cb7be13a", "event": "block", "faults": [["word", "helpers"]], "t": "2026-11-29 08:15"}
 {"chat": "5970f59b", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 10:01"}
+{"chat": "49874f32", "event": "block", "faults": [["file", "finish.py"], ["word", "critique"]], "t": "2026-11-29 11:05"}
+{"chat": "49874f32", "event": "let-through", "faults": [["word", "main line"]], "reply": "The notes are saved to the main line. The animatic is still drawing, and I'll carry on once it finishes.", "t": "2026-11-29 11:16"}
