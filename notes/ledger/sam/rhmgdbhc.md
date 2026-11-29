@@ -30,3 +30,6 @@ I'll trust you with this face check. I don't really understand but go for it :)
 Can you show me in an image
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-29T19:02:00
+You haven't changed anything in that picture? I've circled where under the butt is
+
