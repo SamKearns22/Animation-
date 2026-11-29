@@ -67,8 +67,8 @@ def _pose(sp, name, beat=0.0, target=None):
     if name != 'shape':
         return _orig_pose(sp, name, beat, target)
     g = _orig_pose(sp, 'palm_open', beat, target)
-    dy = 28.0 * beat
-    g.update(wrL=(-95, 185 + dy, 215), elL=(-175, 250, 40), wrR=(95, 185 + dy, 215), elR=(175, 250, 40))
+    dy = 45.0 * beat
+    g.update(wrL=(-150, 150 + dy, 300), elL=(-210, 250, 60), wrR=(150, 150 + dy, 300), elR=(210, 250, 60))
     g['hand'] = {'L': 'palm', 'R': 'palm'}
     return g
 
@@ -149,8 +149,9 @@ def state(who, t):
         lean_in = max(_trap(t, L[4]['start'] - .3, L[4]['start'], L[4]['end'], L[4]['end'] + .6),
                       _trap(t, L[6]['start'] - .3, L[6]['start'], L[12]['end'], L[12]['end'] + .8))
         slump = _trap(t, L[12]['end'], L[12]['end'] + 1.5, DUR + 5, DUR + 6)
-        base['lean'] = base['lean'] + 7.0 * lean_in - 4.0 * slump
-        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in
+        base['lean'] = base['lean'] + 7.0 * lean_in - 18.0 * slump
+        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in + 12.0 * slump
+        base['head_dy'] = base.get('head_dy', 0.0) + 26.0 * slump
         sp['mood'] = 'neutral'
     else:
         nod = 0.0
@@ -235,3 +236,8 @@ if __name__ == '__main__':
         frame_at(float(sys.argv[3])).save(sys.argv[2], quality=90)
     else:
         raise SystemExit(__doc__)
+
+
+def picture(t):
+    """the critique tool asks a film for its frame by this name"""
+    return frame_at(t)

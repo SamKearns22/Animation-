@@ -67,7 +67,6 @@ Open until answered. Hook Text: Sam provides it (not asked for any wording).
 Open rule requests: none.
 Branches named, not merged (they hold only log files or other films' work, nothing for this film): claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/instructions-cleanup-ch2, claude/cool-mccarthy-iu3mp2, claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.1% of a week (2026-11-29)
 
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
@@ -101,3 +100,15 @@ Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikime
 | 8 "Really, really good broadcaster." | Huw | single | quietly proud | one slow nod | "good" |
 
 Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tiredness only in the last part (shots 7-8). Acting list rows changed to match.
+
+Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test run skipped for this ask; skipped: handover.py end (kit tests). Red shared tests from the start run stay listed in notes.
+
+## Chat 3 (29 Nov, Sonnet): critique of the two people, stuck points
+- Looked at stills and moving frames; critique run twice (rule 89: hunt 1 then hunt 2, no third). Fixed: shaping hands spread wider (journalist now reaches toward Huw), slump after "Broadcaster" deeper (lean -10, head drops). `picture(t)` added to source/disgraced.py so critique.py can draw frames. Mouth faults were false alarms (Huw's narrowest sound; closed M on "Am").
+- STUCK, still faulted after hunt 2 (not fixed; the sheet goes to Sam, no third hunt): (1) shaping still reads one-armed from the two-shot side-on angle: needs a both-hands-forward pose tested at the turned angle; (2) slump barely differs from upright at phone size: needs a bigger body change (shoulders, chin down); (3) hands on armrests read as balls outside the arm (kit wrist check +19 units): chair-arm contact fix; (4) legs read as round knee blobs: thigh drawing in the sitting kit; (5) Huw's face "too timid" vs photo: Sam's pick B stays, his call.
+- Locked by Sam: every script line and order; two-shot, huw, jour cameras as drawn; journalist LEFT, Huw RIGHT.
+- Hit the 5-hour usage limit mid-hunt-2 (resets 10pm UTC); no animatic offered yet.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.36% of a week (2026-11-29)
+
+- Chat 3, after Sam said to carry on: slump made bigger (lean -18, head drop 26, tilt 12): reads at phone size now. Tried the hand drop 22 -> 42 on the armrest: no visible change, left at 22. Still open: one-armed shaping at the side-on angle, knee blobs, Huw's face. Stopped at 35 steps on the hands note (the step counter).

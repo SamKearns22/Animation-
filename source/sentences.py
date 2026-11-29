@@ -92,8 +92,6 @@ SAM_REWORDED = {
     # Locked line out of messages, "it doesn't help me"), their current words stand in CLAUDE.md today; the 26 Nov ones
     # are his pose-test chat 1 words ("No, I don't think we need to run it through the proposal step"; "advise
     # whether you want to run a certain suite of checks"; "It doesn't have to be perfect").
-    'Every handover has a "Locked by Sam" line naming the cameras and beats that must not move':
-        'the same sentence, now "... It stays in the notes, never in messages to me" (Sam, 23 Nov)',
     '"Just go"': '"Just go" (or any override) skips waiting for my yes ... (Sam\'s Override pick, 23 Nov)',
     'No check sheet before an animatic unless I ask':
         '"No check sheet before an animatic unless I ask: render the animatic and send it" (checks advised, Sam 26 Nov)',

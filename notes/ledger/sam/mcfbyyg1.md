@@ -35,3 +35,9 @@ Otherwise good
 ### 2026-11-29T21:13:36
 Continue film build
 
+### 2026-11-29T21:23:39
+Override
+
+### 2026-11-29T22:01:19
+3. You have that rule already
+
