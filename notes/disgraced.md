@@ -1,5 +1,5 @@
 # Disgraced (short satire film) — notes
-Kind: film. Brief from Sam, 29 Nov (chat 1). Hook Text: not given yet (Sam provides it; never suggest one).
+Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus only where Sonnet truly cannot, named first. Brief from Sam, 29 Nov (chat 1). Hook Text: not given yet (Sam provides it; never suggest one).
 
 ## Brief checklist (Sam's words, every detail)
 - [ ] Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcaster Hugh Edwards (convicted); he won't say the word "paedophile", keeps steering to his legacy as a broadcaster.
@@ -16,5 +16,5 @@ Kind: film. Brief from Sam, 29 Nov (chat 1). Hook Text: not given yet (Sam provi
 - [ ] Sam records every voice. Voices only, no sound effects.
 
 ## Where things stand
-Done: brief saved (chat 1, Sonnet-level intake). Next: Opus high, Plan stage (guides/job-packs.md "Plan"): staging, estimate, questions; kit tests at film start.
+Done: brief saved (chat 1). Next: Sonnet, Plan stage (Sam asked for Sonnet wherever possible): staging, estimate, questions; kit tests at film start.
 Locked by Sam: the script lines above and their order; opening two-shot returned to for the "say it with me" exchange; journalist left, Hugh right.
