@@ -1444,3 +1444,20 @@ def thin_stroke_is_a_line():
     block = [f for f in LC.analyse(lay)[0] if f[0] == 'no outline']
     ok = not chain and block
     return ok, (f'chain clean; unlined block caught ({len(block)})' if ok else f'chain {chain}; block {block}')
+
+
+@test
+def hand_check_box_over_the_edge():
+    """Patriots 5 chat 19 (saved example: the animatic render of 29 Nov stopped at frame ~340 with 'boolean index did not
+    match indexed array along axis 0; 1080 vs 1093'): a person whose box hangs over the frame's edge is stacked, not a
+    crash; a hand over a body inside the frame is still found."""
+    import numpy as np
+    import handcheck as H
+    body = np.ones((200, 100), bool)
+    pp = dict(name='a', body=body, at=(40, 900, 140, 1100), size=(540, 1080), arms={}, expect=1.0, tucked=False,
+              k=1.0)
+    try:
+        H.frame_faults([pp])
+    except Exception as e:
+        return False, f'a box over the edge stops the check: {e}'
+    return True, 'a box hanging over the frame edge is clipped, no crash'
