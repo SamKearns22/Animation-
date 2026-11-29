@@ -18,3 +18,12 @@ Predicted cost of this step
 ### 2026-11-29T07:34:18
 Do it
 
+### 2026-11-29T08:54:51
+Here is the real plan. I haven't started any of it.
+
+	1. 	Cut the steps per chat. Each step re-reads everything, so I'd run several commands in one step and open no file before the start card names it. My aim is a fifth fewer steps on every chat. I'd test it against the first film that has chats on record.
+	2. 	Cut Claude's own thinking. I'd put routine and fix chats on lower effort, and stop writing out reasoning for steps that are only filing or sending. Planning and new builds stay on high effort, so quality isn't cut.
+	3. 	Switch off the built-in skills for pictures, documents, spreadsheets and the browser. None of them is used for the films. This is the 4k-per-step item from my last message.
+
+Here are your latest ideas for hitting your target
+
