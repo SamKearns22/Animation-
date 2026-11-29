@@ -96,3 +96,6 @@ Explain 1 in deta
 Detail
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-29T23:24:06
+Do we have rules like these two already? So we can fold them into something that exists, or do they need to be created from scratch?
+
