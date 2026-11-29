@@ -108,76 +108,77 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.89,
+   "cost": 1.15,
    "src": "estimate",
    "sid": "session_01GznaASTHqdipQHmcFBYyg1",
-   "steps": 115,
-   "hist_k": 231,
+   "steps": 137,
+   "hist_k": 261,
    "kinds": {
-    "film-file search": 5.8,
-    "tool search": 21.1,
-    "page.py": 0.6,
-    "renders": 2.5,
-    "pictures": 4.2,
-    "reading chat records": 0.3,
-    "app tools (chats, files sent)": 5.0,
-    "small shell commands (listing, moving, copying)": 1.5,
-    "Claude's words (thinking and writing)": 32.5,
-    "start-up reading": 19.7,
-    "messages and reminders": 6.8
+    "film-file search": 4.8,
+    "tool search": 19.9,
+    "page.py": 0.5,
+    "renders": 5.1,
+    "pictures": 5.4,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 4.8,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "Claude's words (thinking and writing)": 34.2,
+    "start-up reading": 17.5,
+    "messages and reminders": 6.3
    },
    "calls": {
-    "film-file search": 10,
-    "tool search": 73,
+    "film-file search": 11,
+    "tool search": 84,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
-    "renders": 3,
-    "pictures": 11,
-    "other": 15
+    "renders": 9,
+    "pictures": 16,
+    "other": 16
    },
    "split": {
-    "usd": 3.2545,
-    "total": 3.2545,
+    "usd": 4.1958,
+    "total": 4.1958,
     "floor_k": 58,
     "blocks": {
-     "carried history": 30.7,
-     "Claude's words": 24.7,
-     "start-up floor": 23.3,
-     "new writes": 21.2
+     "carried history": 33.7,
+     "Claude's words": 25.8,
+     "start-up floor": 21.2,
+     "new writes": 19.3
     },
     "origins": {
-     "Claude's words": 38.5,
-     "start-up floor": 23.3,
-     "result: tool search": 16.8,
-     "messages and reminders": 8.0,
-     "result: other": 7.6,
-     "result: pictures": 4.3,
+     "Claude's words": 41.6,
+     "start-up floor": 21.2,
+     "result: tool search": 16.3,
+     "messages and reminders": 7.6,
+     "result: other": 7.1,
+     "result: pictures": 4.8,
      "result: renders": 0.5,
      "result: film-file search": 0.5,
      "result: page.py": 0.4
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 23.3,
-     "thinking": 11.8,
-     "commands": 11.6,
-     "app tools (chats, files sent)": 6.7,
-     "the app's notices and reminders": 6.6,
-     "writing code": 6.4,
-     "writing notes": 5.5,
-     "reading notes": 4.6,
-     "running checks and tools": 4.5,
-     "looking at pictures": 4.3,
-     "reading kit code": 3.9,
-     "start-up and handover tools": 3.6,
-     "messages to Sam": 3.2,
-     "our hooks (start-up, checks after each step)": 1.1,
+     "start-up reading (rules, tools, first files)": 21.2,
+     "thinking": 12.9,
+     "commands": 10.5,
+     "writing code": 8.6,
+     "app tools (chats, files sent)": 6.3,
+     "writing notes": 6.1,
+     "the app's notices and reminders": 6.0,
+     "looking at pictures": 4.8,
+     "reading notes": 4.4,
+     "running checks and tools": 4.2,
+     "reading kit code": 4.1,
+     "messages to Sam": 3.5,
+     "start-up and handover tools": 3.3,
+     "our hooks (start-up, checks after each step)": 1.2,
      "small shell commands (listing, moving, copying)": 1.0,
-     "reading chat records": 0.7,
-     "renders": 0.4,
+     "reading chat records": 0.6,
+     "renders": 0.5,
      "background-job notices": 0.3,
      "reading guides": 0.3,
-     "git and saving": 0.1
+     "git and saving": 0.1,
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -189,77 +190,77 @@
      [
       "guides/job-packs.md",
       2.9,
-      0.0433
+      0.0496
      ],
      [
       "notes/_template.md",
       1.5,
-      0.0229
+      0.0263
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0206
+      0.0237
      ],
      [
       "/home/user/Animation-/references/faces/huw-edwards/02-front-sky.jpg",
       1.6,
-      0.0197
+      0.0232
      ],
      [
       "/tmp/claude-0/fp/m.jpg",
       1.6,
-      0.0163
+      0.0198
      ],
      [
       "/home/user/Animation-/references/faces/huw-edwards/facepick-sheet.jpg",
       1.6,
-      0.015
+      0.0186
      ],
      [
       "source/people.py",
       1.2,
-      0.0107
+      0.0134
      ],
      [
       "source/satire_template.py",
       1.2,
-      0.0107
+      0.0134
      ],
      [
       "source/facepick.py",
       1.1,
-      0.0101
+      0.0124
      ],
      [
       "source/facehouse.py",
       0.9,
-      0.0087
+      0.0108
      ],
      [
       "notes/disgraced.md",
       0.6,
-      0.0085
+      0.0098
      ],
      [
       "guides/kit-catalogue.md",
       0.5,
-      0.0075
+      0.0087
      ],
      [
       "notes/logs/kittests-last.log",
       0.5,
-      0.007
+      0.0081
      ],
      [
       "story/brexit-is-done-people.txt",
       0.6,
-      0.0056
+      0.0069
      ],
      [
       "notes/ledger/islamocommunism.md",
       0.2,
-      0.0027
+      0.0031
      ],
      [
       "notes/learn/photos/sam-29nov-dont-ask-for-photos.md",
@@ -267,29 +268,29 @@
       0.0001
      ]
     ],
-    "base_pct": 20.4
+    "base_pct": 18.8
    },
    "search": {
     "show": 2,
     "film": {
      "before show": 0,
      "miss": 5,
-     "after show": 5
+     "after show": 6
     },
     "other": {
-     "film notes": 8,
+     "film notes": 9,
      "shared:handover.py": 2,
      "shared:kitfilm.py": 1,
      "shared:catalogue.py": 1,
      "shared:ledger.py": 3,
-     "shared:sitting.py": 1,
-     "other": 27,
+     "shared:sitting.py": 2,
+     "other": 34,
      "shared:facepick.py": 7,
      "shared:facehouse.py": 2,
      "shared:people.py": 1,
      "shared:midterminal_set.py": 1,
      "shared:sitting_c.py": 2,
-     "shared:sitting_b.py": 2,
+     "shared:sitting_b.py": 4,
      "shared:kittests.py": 1,
      "shared:kittests_handovers.py": 2,
      "shared:satire_template.py": 2,
@@ -1045,6 +1046,114 @@
       "after show",
       "story/disgraced-places.txt",
       "python3 - <<'EOF' p='story/disgraced-places.txt' s=open(p).read() i=s.index('## ",
+      "",
+      31
+     ],
+     [
+      118,
+      "film",
+      "after show",
+      "notes/disgraced.md source/disgraced.py",
+      "python3 - <<'EOF' p='notes/disgraced.md' s=open(p).read() s+=''' ## Sam's answer",
+      "",
+      31
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "python3 - <<'EOF' p='notes/disgraced.md' s=open(p).read() s=s.replace(\"steady, t",
+      "",
+      31
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "source/audio",
+      "disgrac|huw",
+      "",
+      43
+     ],
+     [
+      122,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/islamocommunism.py",
+      "^def idle\\|^def gesture\\|^def interp\\|^def blend\\|^def realize\\|^def moving_hold",
+      "",
+      2069
+     ],
+     [
+      123,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/moves*.py",
+      "^GESTURES\\|def pose(",
+      "",
+      2932
+     ],
+     [
+      125,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py source/figure.py source/views.py source/views*.py",
+      "def seat_for",
+      "",
+      788
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/sheet.py <<'EOF' import sys; sys.path.insert(0,'/home/user",
+      "",
+      31
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "timeout 118 python3 /tmp/claude-0/s/sheet.py /tmp/claude-0/s/act2.jpg 21.0 24.4 ",
+      "",
+      31
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | grep -v WARN | cut -c1-200 import sys; sys.path.insert(",
+      "",
+      613
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | grep -v WARN | cut -c1-400 import sys; sys.path.insert(",
+      "",
+      234
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "handover.py end",
+      "",
+      87
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Disgraced: save working files\" -q; git fetch -q or",
       "",
       31
      ]
