@@ -108,124 +108,195 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.15,
+   "cost": 0.59,
    "src": "estimate",
    "sid": "session_01GznaASTHqdipQHmcFBYyg1",
-   "steps": 23,
-   "hist_k": 102,
+   "steps": 87,
+   "hist_k": 184,
    "kinds": {
-    "tool search": 26.7,
-    "renders": 5.2,
-    "tool lookups": 0.2,
-    "reading chat records": 0.6,
-    "start-up reading": 33.8,
-    "Claude's words (thinking and writing)": 24.2,
-    "messages and reminders": 9.1
+    "film-file search": 2.4,
+    "tool search": 21.4,
+    "page.py": 0.8,
+    "renders": 1.6,
+    "pictures": 3.6,
+    "tool lookups": 0.1,
+    "reading chat records": 0.3,
+    "git and saving": 0.1,
+    "app tools (chats, files sent)": 5.7,
+    "small shell commands (listing, moving, copying)": 2.2,
+    "Claude's words (thinking and writing)": 30.3,
+    "start-up reading": 24.0,
+    "messages and reminders": 7.4
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 20,
+    "film-file search": 6,
+    "tool search": 56,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 2,
     "routine": 0,
     "renders": 1,
-    "pictures": 0,
-    "other": 2
+    "pictures": 7,
+    "other": 14
    },
    "split": {
-    "usd": 0.5642,
-    "total": 0.5642,
+    "usd": 2.172,
+    "total": 2.172,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 39.8,
-     "new writes": 31.2,
-     "Claude's words": 21.6,
-     "carried history": 7.4
+     "start-up floor": 27.5,
+     "carried history": 26.6,
+     "new writes": 23.1,
+     "Claude's words": 22.9
     },
     "origins": {
-     "start-up floor": 39.8,
-     "Claude's words": 28.5,
-     "result: tool search": 18.6,
-     "messages and reminders": 10.7,
-     "result: other": 1.4,
-     "result: renders": 1.0
+     "Claude's words": 34.7,
+     "start-up floor": 27.5,
+     "result: tool search": 15.3,
+     "result: other": 8.6,
+     "messages and reminders": 8.5,
+     "result: pictures": 4.0,
+     "result: renders": 0.6,
+     "result: film-file search": 0.4,
+     "result: page.py": 0.4
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 39.8,
-     "commands": 11.0,
-     "the app's notices and reminders": 10.1,
-     "running checks and tools": 8.6,
-     "thinking": 7.8,
-     "start-up and handover tools": 6.6,
-     "writing notes": 6.0,
-     "reading notes": 4.3,
-     "messages to Sam": 2.2,
-     "writing code": 1.5,
-     "reading chat records": 1.3,
-     "our hooks (start-up, checks after each step)": 0.5,
-     "background-job notices": 0.1
+     "start-up reading (rules, tools, first files)": 27.5,
+     "commands": 13.2,
+     "thinking": 8.4,
+     "app tools (chats, files sent)": 7.5,
+     "the app's notices and reminders": 7.2,
+     "running checks and tools": 5.3,
+     "writing notes": 5.0,
+     "writing code": 4.3,
+     "start-up and handover tools": 4.3,
+     "reading notes": 4.2,
+     "looking at pictures": 4.0,
+     "messages to Sam": 3.8,
+     "reading kit code": 1.9,
+     "our hooks (start-up, checks after each step)": 0.9,
+     "reading chat records": 0.8,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "renders": 0.4,
+     "background-job notices": 0.3,
+     "git and saving": 0.2,
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 58,
-    "work_step": null,
-    "work_pct": null,
+    "work_step": 65,
+    "work_pct": 0.43,
     "reads": [
      [
       "guides/job-packs.md",
       2.9,
-      0.0169
+      0.0352
      ],
      [
       "notes/_template.md",
       1.5,
-      0.0088
+      0.0186
      ],
      [
       "guides/satire.md",
       1.4,
-      0.0076
+      0.0166
+     ],
+     [
+      "/home/user/Animation-/references/faces/huw-edwards/02-front-sky.jpg",
+      1.6,
+      0.0152
+     ],
+     [
+      "/tmp/claude-0/fp/m.jpg",
+      1.6,
+      0.0118
+     ],
+     [
+      "/home/user/Animation-/references/faces/huw-edwards/facepick-sheet.jpg",
+      1.6,
+      0.0106
+     ],
+     [
+      "source/people.py",
+      1.2,
+      0.0074
+     ],
+     [
+      "source/satire_template.py",
+      1.2,
+      0.0074
+     ],
+     [
+      "source/facepick.py",
+      1.1,
+      0.0071
      ],
      [
       "notes/disgraced.md",
       0.6,
-      0.0034
+      0.007
      ],
      [
       "guides/kit-catalogue.md",
       0.5,
-      0.0029
+      0.0061
+     ],
+     [
+      "source/facehouse.py",
+      0.9,
+      0.0061
      ],
      [
       "notes/logs/kittests-last.log",
       0.5,
-      0.0024
+      0.0056
+     ],
+     [
+      "story/brexit-is-done-people.txt",
+      0.6,
+      0.004
      ],
      [
       "notes/ledger/islamocommunism.md",
       0.2,
-      0.001
+      0.0022
+     ],
+     [
+      "notes/learn/photos/sam-29nov-dont-ask-for-photos.md",
+      0.0,
+      0.0001
      ]
     ],
-    "base_pct": 22.7
+    "base_pct": 23.0
    },
    "search": {
-    "show": 0,
+    "show": 2,
     "film": {
-     "no show": 0
+     "before show": 0,
+     "miss": 5,
+     "after show": 1
     },
     "other": {
-     "film notes": 4,
+     "film notes": 8,
      "shared:handover.py": 2,
      "shared:kitfilm.py": 1,
      "shared:catalogue.py": 1,
      "shared:ledger.py": 3,
      "shared:sitting.py": 1,
-     "other": 8
+     "other": 23,
+     "shared:facepick.py": 7,
+     "shared:facehouse.py": 2,
+     "shared:people.py": 1,
+     "shared:midterminal_set.py": 1,
+     "shared:sitting_c.py": 1,
+     "shared:sitting_b.py": 2,
+     "shared:kittests.py": 1,
+     "shared:kittests_handovers.py": 2
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -406,6 +477,384 @@
       "handover.py end",
       "",
       611
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "git add -A notes && git commit -qm \"Disgraced: plan notes, branches named\" && gi",
+      "",
+      208
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/ledger/app-check.tsv notes/logs/handover-end.log notes/logs/plainwords.log",
+      "for f in notes/ledger/app-check.tsv notes/logs/handover-end.log notes/logs/plain",
+      "",
+      147
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "python3 - <<'EOF' p='notes/disgraced.md' s=open(p).read() s=s.replace(\"- [ ] Jou",
+      "",
+      88
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "rm 01-front-wikimedia.jpg && head -c 300 /dev/null; ls; cd /home/user/Animation-",
+      "",
+      19
+     ],
+     [
+      31,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "mkdir -p /tmp/claude-0/fp && timeout 110 python3 source/facepick.py huw-edwards ",
+      "",
+      140
+     ],
+     [
+      32,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "echo \"Huw Edwards, former BBC newsreader (the real person the film's Hugh is dra",
+      "",
+      143
+     ],
+     [
+      33,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "echo \"name: Huw Edwards / Hugh Edwards\" > references/faces/huw-edwards/who.txt &",
+      "",
+      89
+     ],
+     [
+      34,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "printf \"name: Huw Edwards / Hugh Edwards\\n02-front-sky.jpg: Huw Edwards, front o",
+      "",
+      1039
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "facepick.py huw",
+      "",
+      701
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "WARN|Traceback|File \\",
+      "",
+      901
+     ],
+     [
+      38,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "mkdir -p references/faces/huw-edwards && cp /tmp/claude-0/fp/out/huw-edwards-she",
+      "",
+      14
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A notes references story source 2>/dev/nu",
+      "",
+      155
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cut -c1-300 /tmp/claude-0/-home-user-Animation-/ea7cb424-c785-5362-9d82-1552c496",
+      "",
+      1269
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Disgraced: save working files\" ; git fetch -q orig",
+      "",
+      31
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "head -c 400 03-front-wikimedia-2023.jpg; echo; ls -la 05* 2>&1 | head -2",
+      "",
+      451
+     ],
+     [
+      51,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "WARN|Trace|File \\",
+      "",
+      91
+     ],
+     [
+      52,
+      "other",
+      "shared:facepick.py",
+      "notes/learn/ source/facepick.py",
+      "facepick.py huw",
+      "",
+      396
+     ],
+     [
+      53,
+      "other",
+      "film notes",
+      "notes/learn/photos notes/learn/photos/sam-29nov-dont-ask-for-photos.md guides/jo",
+      "cp /tmp/claude-0/fp/out/huw-edwards-sheet.jpg references/faces/huw-edwards/facep",
+      "",
+      31
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "notes/disgraced.md story/brexit-is-done-people.txt",
+      "WARN",
+      "",
+      2338
+     ],
+     [
+      55,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py source/data source/facehouse.py",
+      "facehouse|house",
+      "",
+      4246
+     ],
+     [
+      57,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/people.py notes/brexit-is-done.md",
+      "facehouse|house",
+      "",
+      603
+     ],
+     [
+      58,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "sed -n 1,40p source/facehouse.py | cut -c1-220; ls references/faces/may/pick; py",
+      "",
+      3786
+     ],
+     [
+      60,
+      "other",
+      "shared:people.py",
+      "source/people.py story/grand-theft-autism-people.txt source/satire_template.py",
+      "^# \\|^head:",
+      "",
+      9546
+     ],
+     [
+      61,
+      "film",
+      "miss",
+      "story/disgraced-people.txt source/people.py",
+      "cat > story/disgraced-people.txt <<'EOF' # Disgraced: the cast (29 Nov, chat 2).",
+      "",
+      562
+     ],
+     [
+      62,
+      "film",
+      "miss",
+      "story/disgraced-people.txt source/people.py",
+      "sed -i 's/^skin: light/skin: pink/' story/disgraced-people.txt && (timeout 110 p",
+      "",
+      389
+     ],
+     [
+      63,
+      "film",
+      "miss",
+      "story/disgraced-people.txt source/people.py",
+      "sed -i '1s/.*/# The cast of the film (29 Nov, chat 2); Huw face from the face to",
+      "",
+      93
+     ],
+     [
+      65,
+      "film",
+      "miss",
+      "story/disgraced-people.txt guides/pose-gallery.md source/posegallery.py",
+      "armchair",
+      "",
+      1410
+     ],
+     [
+      67,
+      "other",
+      "shared:midterminal_set.py",
+      "source/sitting*.py source/midterminal_set.py",
+      "def sheet\\|def refs\\|def draw_seated\\|def render\\|def figure\\|people.install\\|de",
+      "",
+      1478
+     ],
+     [
+      68,
+      "other",
+      "shared:sitting_c.py",
+      "source/sitting_c.py",
+      "sed -n 424,500p source/sitting_c.py | cut -c1-190",
+      "",
+      3647
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s && cat > /tmp/claude-0/s/seated.py <<'EOF' import sys; ",
+      "",
+      469
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "sed -i 's/import people, sitting, sitting_c as C/import people, sitting as C/' /",
+      "",
+      158
+     ],
+     [
+      72,
+      "film",
+      "miss",
+      "story/disgraced-people.txt source/sitting*.py source/sitting_b.py",
+      "'armchair'",
+      "",
+      1282
+     ],
+     [
+      73,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/views*.py",
+      "def spec_armrests",
+      "",
+      3055
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/hl.py <<'EOF' import sys; sys.path.insert(0,'/home/user/An",
+      "",
+      65
+     ],
+     [
+      76,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py",
+      "s 17 degree lean, so the man looked at the ceiling): the same pose, head turned ",
+      "",
+      384
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/'armchair')/'armchair, head level')/\" /tmp/claude-0/s/seated.py && tim",
+      "",
+      334
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "timeout 100 python3 -c \" import sys; sys.path.insert(0,'source') import sitting ",
+      "",
+      258
+     ],
+     [
+      80,
+      "other",
+      "shared:kittests.py",
+      "source/kittests*.py source/kittests.py",
+      "armchair\\|def sitting\\|'sitting",
+      "",
+      481
+     ],
+     [
+      81,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py",
+      "def test\\|TESTS\\|register\\|import",
+      "",
+      1481
+     ],
+     [
+      82,
+      "other",
+      "shared:kittests_handovers.py",
+      "notes/learn/seated notes/learn/seated/armchair-head-tipped-back-29nov.jpg source",
+      "s head tipped back with the body",
+      "",
+      172
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import kittests_handovers a",
+      "",
+      32
+     ],
+     [
+      84,
+      "film",
+      "after show",
+      "notes/disgraced-cast-seated.jpg notes/disgraced-huw-face.jpg notes/disgraced.md ",
+      "armchair, head level",
+      "",
+      38
      ]
     ]
    },
