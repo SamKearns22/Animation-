@@ -487,6 +487,42 @@ def _q(v, step):
     return round(v / step) * step
 
 
+def _seg01(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+_REST10 = ((-60.0, 380.0, 60.0), 'fist')
+# shot 10's Patriot (note 34): (time after "Oh" or from "Akbar", {side: (torso point, shape)}, face, head yaw +, nod)
+P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow_up=0.0), 0.0, 0.0),
+       ('oh', 0.08, {'L': ((-90.0, 40.0, 210.0), 'palm'), 'R': ((90.0, 0.0, 250.0), 'palm')},      # caught: palms out
+        dict(brow_up=0.08, lid4=0.0, wide=1.0, look=1.0), 0.0, -0.2),
+       ('oh', 0.3, {'L': ((-90.0, 40.0, 210.0), 'palm'), 'R': ((90.0, 0.0, 250.0), 'palm')},
+        dict(brow_up=0.08, lid4=0.0, wide=1.0, look=-1.0), -25.0, 0.0),                          # eyes dart to the crew
+        ('oh', 0.55, {'L': ((-40.0, 120.0, 150.0), 'fist'), 'R': ((70.0, -250.0, 230.0), 'point')},  # "uh": a finger up,
+        dict(brow_up=0.05, lid4=0.2, look=0.6, lopsided=0.6), 10.0, -0.25),                      # eyes up, stalling
+        ('akbar', -0.95, {'L': ((-130.0, -40.0, 260.0), 'palm'), 'R': ((130.0, -70.0, 280.0), 'palm')},   # "Allahu":
+        dict(brow_up=0.06, lid4=0.1, look=1.0), 0.0, 0.2),                                       # palms up, presenting
+        ('akbar', -0.45, {'L': ((-150.0, -60.0, 240.0), 'palm'), 'R': ((150.0, -90.0, 260.0), 'palm')},
+        dict(brow_up=0.07, lid4=0.0, look=-0.8), -15.0, -0.15),                                  # a glance at the crew
+        ('akbar', -0.1, {'L': ((-80.0, -230.0, 290.0), 'palm'), 'R': ((80.0, -280.0, 330.0), 'palm')},    # "Akbar!":
+        dict(brow_up=0.09, lid4=0.85, smile=0.3), 5.0, 0.3),                                     # up, eyes shut tight
+        ('akbar', 0.75, {'L': ((-95.0, -250.0, 290.0), 'palm'), 'R': ((95.0, -300.0, 330.0), 'palm')},
+        dict(brow_up=0.09, lid4=0.85, smile=0.3), 5.0, 0.3),                                     # held, too long
+        ('akbar', 1.05, {'L': ((-95.0, -250.0, 290.0), 'palm'), 'R': ((95.0, -300.0, 330.0), 'palm')},
+        dict(brow_up=-0.01, lid4=0.45, look=1.0, lopsided=0.5), 0.0, 0.0),                       # one eye open: did
+        ('akbar', 1.35, {'L': ((-70.0, -150.0, 270.0), 'palm'), 'R': ((95.0, -300.0, 330.0), 'palm')},    # it work?
+        dict(brow_up=0.02, lid4=0.35, look=-1.0, lopsided=0.5), -20.0, 0.1)]                     # a sly look back
+
+
+def _p10(t, oh, akbar):
+    """(index, (pose before, pose after, 0..1 eased)) for the Patriot in shot 10 (P10), each move over 0.2 s."""
+    ts = [(oh if w == 'oh' else akbar) + d for w, d, *_ in P10]
+    k = max([i for i, x in enumerate(ts) if x <= t] or [0])
+    a, b = P10[max(0, k - 1)][2:], P10[k][2:]
+    return k, (a, b, _seg01((t - ts[k]) / 0.2))
+
+
 def boat_acts(oh=None, akbar=None):
     """Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
     shot 10's beats (the acting list): on "Oh" (oh) the walk freezes (Boat.freeze) and each turns his eyes, or head,
@@ -556,25 +592,26 @@ def boat_acts(oh=None, akbar=None):
     def patriot(t):                    # leads, eyes front, a little "come on" jerk of the head now and then; on "Oh"
         a = {'nod': _q(0.3 * (_bump(t, 1.0, 0.1, 0.1, 0.2) + _bump(t, 3.1, 0.1, 0.1, 0.2)), 0.05)}   # his head jolts up
         if after(t, oh):
-            a = {'head_yaw': 45.0}
-            a['nod'] = _q(-0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
-            # chat 15 (acting list, shot 10: "startles (arms jump), then commits: a stiff, over-earnest gesture he
-            # thinks fits the role"; Sam: "stumbling yet sincere"): on "Oh" both hands jump up from inside the boat
-            # out in front of his chest, palms out (caught), and sink back; on "Akbar" he puts on the part: both hands
-            # raised stiffly up over his head, palms open, held too long (trying too hard). Side-on (shots 8, 10) a
-            # hand beside the head hides against it: the hands go out in front and up, staggered so both read
-            jump = _bump(t, oh, rise=0.07, hold=0.25, fall=0.35)
-            role = _bump(t, akbar, rise=0.22, hold=0.9, fall=0.4) if akbar is not None else 0.0
-            if jump > 0.05 or role > 0.05:
-                rest = {'L': (-60.0, 380.0, 60.0), 'R': (60.0, 380.0, 60.0)}     # down inside the boat (hidden)
-                up = {'L': (-90.0, 40.0, 210.0), 'R': (90.0, 0.0, 250.0)}        # the startle: out in front, high
-                ear = {'L': (-80.0, -230.0, 290.0), 'R': (80.0, -280.0, 330.0)}   # the role: up and out in front
-                arms = {}
-                for sd in 'LR':
-                    p = tuple(r + (u - r) * jump for r, u in zip(rest[sd], up[sd]))
-                    p = tuple(q + (e - q) * role for q, e in zip(p, ear[sd]))
-                    arms[sd] = (tuple(_q(v, 6.0) for v in p), 'out', 'palm' if max(jump, role) > 0.4 else 'fist')
-                a['arms'] = arms
+            # note 34 (Sam, 29 Nov: "Weak acting on P. Look at the 'Jesus Christ lads' scene from Patriots 3 ... his
+            # comic exaggerated hand and eye movements"; then "done in a more rudimentary way than what we are capable
+            # of now"): the energy, drawn better. A new pose on every word (about two a second, as Patriots 3), each
+            # hand moving on an arc (staggered: the left leads), eyes darting between the officers and his crew:
+            # "Oh" caught, palms out; "uh" a finger up, eyes up, stalling; "Allahu" palms up, presenting; "Akbar" both
+            # hands thrust up over his head, eyes shut tight (committing), held; then a sly glance: did it work?
+            k, (pa, pb, e) = _p10(t, oh, akbar)
+            a = {'head_yaw': 45.0 + pa[2] + (pb[2] - pa[2]) * e}
+            a['nod'] = _q(pa[3] + (pb[3] - pa[3]) * e - 0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
+            a['face'] = {kk: pa[1].get(kk, 0.0) + (pb[1].get(kk, 0.0) - pa[1].get(kk, 0.0)) * e
+                         for kk in set(pa[1]) | set(pb[1])}
+            arms = {}
+            for i, sd in enumerate('LR'):
+                ee = _seg01((e - 0.12 * i) / 0.88)                              # the right hand a beat behind
+                p0, p1 = pa[0][sd], pb[0][sd]
+                arc = 4 * ee * (1 - ee)                                          # out and forward at mid-move
+                p = tuple(q0 + (q1 - q0) * ee for q0, q1 in zip(p0[0], p1[0]))
+                p = (p[0] + (-1 if sd == 'L' else 1) * 30.0 * arc, p[1], p[2] + 25.0 * arc)
+                arms[sd] = (tuple(_q(v, 6.0) for v in p), 'out', p1[1] if ee > 0.5 else p0[1])
+            a['arms'] = arms
         return a
     fns = dict(Darren=darren, Gaz=gaz, Lee=lee, Wayne=wayne, Dean=dean, Nick=nick, Kev=kev, Patriot=patriot)
     return [fns[n] for n in BOAT_ORDER]
