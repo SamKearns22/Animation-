@@ -78,7 +78,8 @@ def tag_rows(rulebook):
     return rows
 
 
-SAM_REWORDED = {   # sentences Sam himself rewrote (his words now stand in their place): never "lost"
+SAM_REWORDED = {
+    'One wait per render; never check on it repeatedly.': 'Sam\'s Y, 29 Nov: "One wait per render (Sam\'s Y, 29 Nov): one long wait ends when the render does ..."',   # sentences Sam himself rewrote (his words now stand in their place): never "lost"
     'The chain stops only at the budget stop (rule 24)': 'Sam\'s answer 2 on the check audit (26 Nov, notes/check-audit.md Q5): the budget stop is deleted, so the chain line drops it',
     'One question at a time (Sam, 26 Nov, "1.': 'withdrawn: written in by mistake (R8 chat 1 misread Sam\'s "1. Y"); Sam\'s '
                                                   'answer was N (26 Nov): every open decision stays in one message',
