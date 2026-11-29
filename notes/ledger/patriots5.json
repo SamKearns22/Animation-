@@ -13147,60 +13147,72 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.15,
+   "cost": 0.46,
    "src": "estimate",
    "sid": "session_01GznaATU7y9xtjDfajPw64m",
-   "steps": 25,
-   "hist_k": 120,
+   "steps": 67,
+   "hist_k": 167,
    "kinds": {
-    "tool search": 18.9,
-    "routine": 1.0,
-    "renders": 4.0,
-    "start-up reading": 56.5,
-    "Claude's words (thinking and writing)": 17.5,
-    "messages and reminders": 2.2
+    "tool search": 22.5,
+    "page.py": 2.2,
+    "routine": 0.6,
+    "renders": 6.7,
+    "app tools (chats, files sent)": 0.7,
+    "reading kit code": 0.7,
+    "start-up reading": 35.7,
+    "Claude's words (thinking and writing)": 29.2,
+    "messages and reminders": 1.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 20,
+    "tool search": 47,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 1,
-    "renders": 3,
+    "page.py": 1,
+    "routine": 2,
+    "renders": 8,
     "pictures": 0,
-    "other": 0
+    "other": 4
    },
    "split": {
-    "usd": 0.5596,
-    "total": 0.5596,
+    "usd": 1.6899,
+    "total": 1.6899,
     "floor_k": 93,
     "blocks": {
-     "start-up floor": 60.2,
-     "new writes": 19.0,
-     "Claude's words": 14.3,
-     "carried history": 6.5
+     "start-up floor": 43.3,
+     "Claude's words": 24.6,
+     "new writes": 17.4,
+     "carried history": 14.8
     },
     "origins": {
-     "start-up floor": 60.2,
-     "Claude's words": 18.6,
-     "result: tool search": 15.7,
-     "result: renders": 3.2,
-     "messages and reminders": 2.3,
-     "result: routine": 0.1
+     "start-up floor": 43.3,
+     "Claude's words": 35.4,
+     "result: tool search": 15.8,
+     "result: renders": 2.2,
+     "messages and reminders": 2.1,
+     "result: other": 0.9,
+     "result: routine": 0.2,
+     "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 60.2,
-     "commands": 9.1,
-     "reading kit code": 6.6,
-     "reading notes": 5.3,
-     "start-up and handover tools": 4.5,
-     "thinking": 4.4,
-     "writing code": 3.7,
-     "messages and reminders": 2.3,
-     "small shell commands (listing, moving, copying)": 2.1,
-     "messages to Sam": 1.4,
-     "renders": 0.3,
-     "running checks and tools": 0.1
+     "start-up reading (rules, tools, first files)": 43.3,
+     "writing code": 10.6,
+     "thinking": 10.4,
+     "commands": 8.4,
+     "reading kit code": 7.3,
+     "reading notes": 3.4,
+     "messages to Sam": 2.7,
+     "start-up and handover tools": 2.6,
+     "writing notes": 2.5,
+     "running checks and tools": 2.0,
+     "small shell commands (listing, moving, copying)": 1.9,
+     "renders": 1.7,
+     "background-job notices": 0.9,
+     "helper and chat prompts": 0.7,
+     "our hooks (start-up, checks after each step)": 0.7,
+     "the app's notices and reminders": 0.4,
+     "app tools (chats, files sent)": 0.2,
+     "messages from Sam": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -13212,27 +13224,32 @@
      [
       "story/status.md",
       2.9,
-      0.0177
+      0.0297
      ],
      [
       "guides/job-packs.md",
       0.9,
-      0.0051
+      0.0087
      ]
     ],
-    "base_pct": 40.3
+    "base_pct": 36.7
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 0
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
     },
     "other": {
-     "other": 9,
-     "film notes": 1,
+     "other": 24,
+     "film notes": 2,
      "shared:handover.py": 1,
-     "shared:handcheck.py": 7,
-     "shared:kittests_late_nov.py": 2
+     "shared:handcheck.py": 8,
+     "shared:kittests_late_nov.py": 4,
+     "shared:film_engine.py": 5,
+     "shared:kittests.py": 2,
+     "shared:maps.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -13416,6 +13433,249 @@
       "patriots5.py final",
       "",
       39
+     ],
+     [
+      24,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py source/kittests_late_nov.py notes/ledger/sam/fajpw64m.md",
+      "cd /home/user/Animation-; git add source/handcheck.py source/kittests_late_nov.p",
+      "",
+      274
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv notes/logs/handover-end.log",
+      "cd /home/user/Animation-; git add notes/kittest-stamps.tsv notes/logs/handover-e",
+      "",
+      13
+     ],
+     [
+      26,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cache\\|redo\\|code changed\\|reuse",
+      "",
+      3212
+     ],
+     [
+      27,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "cd /home/user/Animation-; sed -n 155,262p source/film_engine.py; sed -n 316,345p",
+      "",
+      8874
+     ],
+     [
+      28,
+      "other",
+      "shared:film_engine.py",
+      "source/kittests*.py source/film_engine.py",
+      "E.render(\\|film_engine.render\\|\\.render(",
+      "",
+      5229
+     ],
+     [
+      29,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "keyf",
+      "",
+      368
+     ],
+     [
+      30,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/kittests_houseline.py",
+      "cd /home/user/Animation-; python3 - <<'E' p='source/film_engine.py' s=open(p).re",
+      "",
+      3418
+     ],
+     [
+      32,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/film_engine.py",
+      "picture cache",
+      "",
+      954
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'E' 2>&1 | tail -8 import sys; sys.path.in",
+      "",
+      374
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "^picture\\|^frame",
+      "",
+      13
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "^picture\\|^frame",
+      "",
+      332
+     ],
+     [
+      38,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py guides/film-quality-rules.md",
+      "^| 9[0-9]\\|^## ",
+      "",
+      6111
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "patriots5.py final",
+      "",
+      153
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "patriots5.py final",
+      "",
+      41
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "patriots5.py final",
+      "",
+      41
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "patriots5.py final",
+      "",
+      55
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "patriots5.py final",
+      "",
+      1886
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; rm -f animations/drafts/patriots5-animatic-clean.mp4.w",
+      "",
+      74
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g && ",
+      "",
+      218
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "cd /home/user/Animation-; git add notes/logs/plainwords.log; git commit -q -m \"L",
+      "",
+      31
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head; git fetch -q origin claude/",
+      "",
+      261
+     ],
+     [
+      51,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py notes/logs/plainwords.log",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      407
+     ],
+     [
+      52,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py notes/logs/plainwords.log notes/logs/handover-end.lo",
+      "cd /home/user/Animation-; for f in source/kittests_late_nov.py notes/logs/plainw",
+      "",
+      78
+     ],
+     [
+      53,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^| 1[5-9] \\|^| 2[0-9] ",
+      "",
+      2434
+     ],
+     [
+      55,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/film_engine.py source/kittests_late_nov.py source/touch.py",
+      "STOP\\|NOT CARRIED\\|REFUSED",
+      "",
+      361
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "source/rule_proofs.json source/*.py",
+      "rule_proofs",
+      "",
+      1016
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A notes story source guides; git commit -q -m",
+      "",
+      94
      ]
     ]
    },
