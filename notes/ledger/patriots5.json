@@ -14735,7 +14735,111 @@
    "repeats": [
     "29: P's arm fading into his head | a frame-by-frame look at the arm, not one still: on_face's hidden-behind-head test dropped it in most frames",
     "24: startle too cartoony | none yet: no check compares a face's strength with the house's natural range"
-   ]
+   ],
+   "steps": 110,
+   "hist_k": 200,
+   "kinds": {
+    "film-file search": 17.8,
+    "tool search": 11.7,
+    "page.py": 2.1,
+    "renders": 2.5,
+    "pictures": 6.7,
+    "reading notes": 0.9,
+    "small shell commands (listing, moving, copying)": 2.1,
+    "running checks and tools": 1.6,
+    "app tools (chats, files sent)": 0.3,
+    "reading files outside the project (scratch, logs)": 0.1,
+    "Claude's words (thinking and writing)": 33.6,
+    "start-up reading": 20.0,
+    "messages and reminders": 0.7
+   },
+   "calls": {
+    "film-file search": 31,
+    "tool search": 37,
+    "whole-file .py read": 0,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 18,
+    "other": 17
+   },
+   "split": {
+    "usd": 5.276,
+    "total": 5.276,
+    "floor_k": 58,
+    "blocks": {
+     "carried history": 27.2,
+     "Claude's words": 26.0,
+     "start-up floor": 25.3,
+     "new writes": 21.6
+    },
+    "origins": {
+     "Claude's words": 42.6,
+     "start-up floor": 25.3,
+     "result: film-file search": 10.7,
+     "result: tool search": 9.9,
+     "result: pictures": 5.7,
+     "result: page.py": 2.5,
+     "result: other": 2.0,
+     "messages and reminders": 0.9,
+     "result: renders": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 25.3,
+     "writing code": 16.6,
+     "thinking": 12.4,
+     "commands": 9.7,
+     "start-up and handover tools": 6.5,
+     "reading film code": 5.7,
+     "looking at pictures": 5.7,
+     "reading notes": 4.7,
+     "reading kit code": 3.9,
+     "writing notes": 2.6,
+     "renders": 1.9,
+     "running checks and tools": 1.6,
+     "messages to Sam": 1.3,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "tool lookups": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "background-job notices": 0.2,
+     "the app's notices and reminders": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 11,
+    "work_pct": 0.16,
+    "reads": [
+     [
+      "source/actcheck.py",
+      3.0,
+      0.0803
+     ],
+     [
+      "source/film_engine.py",
+      1.4,
+      0.0376
+     ],
+     [
+      "source/finish.py",
+      1.2,
+      0.0318
+     ],
+     [
+      "guides/fix-pack.md",
+      0.8,
+      0.0216
+     ],
+     [
+      "notes/learn/acting-weak/README.md",
+      0.8,
+      0.0216
+     ]
+    ],
+    "base_pct": 21.6
+   }
   }
  ],
  "checks": {
