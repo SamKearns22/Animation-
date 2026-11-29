@@ -6,3 +6,6 @@ Analyse effectiveness of cost saving fixes from recent cost chats so far and rep
 ### 2026-11-29T07:29:25
 Reserve job, make it number 1
 
+### 2026-11-29T07:32:10
+Explain how you would fix what it is.
+
