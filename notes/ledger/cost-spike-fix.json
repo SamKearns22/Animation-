@@ -6725,6 +6725,296 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "f0130aa5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.47,
+   "src": "estimate",
+   "sid": "session_01GznaAT8iQsLBfrwhEzbCf5",
+   "steps": 35,
+   "hist_k": 84,
+   "kinds": {
+    "tool search": 10.4,
+    "app tools (chats, files sent)": 1.7,
+    "reading chat records": 1.0,
+    "start-up reading": 42.9,
+    "Claude's words (thinking and writing)": 24.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 17.0,
+    "messages and reminders": 2.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 18,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 3
+   },
+   "split": {
+    "usd": 1.7103,
+    "total": 1.7103,
+    "floor_k": 56,
+    "blocks": {
+     "start-up floor": 46.0,
+     "new writes": 31.3,
+     "Claude's words": 18.5,
+     "carried history": 4.1
+    },
+    "origins": {
+     "start-up floor": 46.0,
+     "Claude's words": 26.3,
+     "cache re-write": 18.2,
+     "result: tool search": 5.2,
+     "messages and reminders": 2.8,
+     "result: other": 1.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 46.0,
+     "memory lapses (re-paying for the whole chat)": 18.2,
+     "messages to Sam": 9.4,
+     "commands": 8.9,
+     "thinking": 6.1,
+     "reading notes": 3.3,
+     "our hooks (start-up, checks after each step)": 2.4,
+     "helper and chat prompts": 1.8,
+     "reading chat records": 1.3,
+     "reading guides": 1.1,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "app tools (chats, files sent)": 0.2,
+     "messages from Sam": 0.2,
+     "running checks and tools": 0.1,
+     "background-job notices": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/cost-spike-fix.md",
+      2.2,
+      0.0184
+     ],
+     [
+      "source/sentences.py",
+      0.6,
+      0.0069
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      0.7,
+      0.006
+     ],
+     [
+      "source/costbreak.py",
+      0.3,
+      0.0027
+     ],
+     [
+      "source/stepcost.py",
+      0.3,
+      0.0027
+     ],
+     [
+      ".claude/settings.json",
+      0.1,
+      0.0016
+     ]
+    ],
+    "base_pct": 20.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 10,
+     "guides": 3,
+     "shared:sentences.py": 2,
+     "shared:plainwords.py": 1,
+     "shared:costbreak.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git checkout -B claude/cool-mccarthy-iu3mp2 -q; git a",
+      "",
+      136
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md source/kittest*.py .claude/hook",
+      "^def \\|^    def test\\|kittest",
+      "",
+      483
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Log plain-words check Co-Authored-By: Claude Opus ",
+      "",
+      31
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -qm \"Log plain-words check Co-Authored-By: Claude Opus 5.",
+      "",
+      267
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "^|",
+      "",
+      1035
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -qm \"Log plain-words check Co-Authored-By: Claude Opus 5.",
+      "",
+      281
+     ],
+     [
+      6,
+      "other",
+      "shared:sentences.py",
+      "source/*.py .claude/hooks/*.py source/sentences.py",
+      "CLAUDE.md",
+      "",
+      2409
+     ],
+     [
+      7,
+      "other",
+      "shared:plainwords.py",
+      "source/kittests*.py source/plainwords.py source/handover.py .claude/hooks/*.py s",
+      "CLAUDE.md",
+      "",
+      12
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -qm \"Log plain-words check Co-Authored-By: Claude Opus 5.",
+      "",
+      281
+     ],
+     [
+      12,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md guides/rule-history.md /root/.c",
+      "git fetch -q origin claude/create-claude-md-oe8z4g claude/instructions-cleanup-c",
+      "",
+      406
+     ],
+     [
+      13,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py source/kittest*.py source/kittests.py",
+      "git worktree add -q /tmp/claude-0/-home-user-Animation-/f0130aa5-eee9-5cdf-9f5e-",
+      "",
+      611
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "git worktree remove --force /tmp/claude-0/-home-user-Animation-/f0130aa5-eee9-5c",
+      "",
+      282
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -qm \"Log plain-words check Co-Authored-By: Claude Opus 5.",
+      "",
+      281
+     ],
+     [
+      16,
+      "other",
+      "shared:costbreak.py",
+      "notes/logs source/costbreak.py source/stepcost.py",
+      "git pull -q origin claude/create-claude-md-oe8z4g --no-edit 2>&1|tail -1; ls not",
+      "",
+      2462
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "notes/*.md notes/archive/*.md",
+      "costbreak\\|stepcost",
+      "",
+      458
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/cost-spike-fix.md notes/*.md",
+      "read a guide",
+      "",
+      8786
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "notes/ledger notes/ledger/app-costs.tsv",
+      "ls notes/ledger | head -30; head -20 notes/ledger/app-costs.tsv 2>/dev/null || f",
+      "",
+      2953
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv",
+      "^[a-z]",
+      "",
+      552
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

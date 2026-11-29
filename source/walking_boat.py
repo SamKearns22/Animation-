@@ -208,6 +208,8 @@ class Boat:
                 j['_head_yaw'] = ac['head_yaw']
             if ac.get('face'):
                 j['_face'] = dict(ac['face'])
+            if ac.get('arm_front'):              # Patriots 5 note 43: an arm brought round in front of him (his far
+                j['arm_front'] = tuple(ac['arm_front'])   # arm raised across his chest), drawn over body and head
             js.append(j)
             frames.append(fr)
             feet.append(ft)
