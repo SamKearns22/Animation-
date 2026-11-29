@@ -13689,81 +13689,81 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.68,
+   "cost": 2.0,
    "src": "estimate",
    "sid": "session_01GznaARQqy6xzePTng6d1w1",
-   "steps": 123,
-   "hist_k": 202,
+   "steps": 143,
+   "hist_k": 231,
    "kinds": {
-    "film-file search": 13.6,
-    "tool search": 12.4,
-    "page.py": 1.1,
-    "renders": 3.1,
-    "pictures": 7.9,
+    "film-file search": 12.3,
+    "tool search": 12.2,
+    "page.py": 1.0,
+    "renders": 3.2,
+    "pictures": 8.1,
     "reading chat records": 0.4,
-    "app tools (chats, files sent)": 0.8,
+    "app tools (chats, files sent)": 0.9,
     "small shell commands (listing, moving, copying)": 0.2,
-    "running checks and tools": 1.6,
-    "reading notes": 0.5,
+    "running checks and tools": 1.3,
+    "reading notes": 0.4,
     "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 34.6,
-    "start-up reading": 22.0,
-    "messages and reminders": 1.7
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 21.3,
+    "messages and reminders": 3.7
    },
    "calls": {
-    "film-file search": 26,
-    "tool search": 48,
+    "film-file search": 28,
+    "tool search": 55,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
-    "renders": 11,
-    "pictures": 24,
-    "other": 18
+    "renders": 14,
+    "pictures": 27,
+    "other": 20
    },
    "split": {
-    "usd": 6.1395,
-    "total": 6.1395,
+    "usd": 7.3359,
+    "total": 7.3359,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 28.5,
-     "carried history": 27.1,
-     "Claude's words": 25.7,
-     "new writes": 18.8
+     "carried history": 30.5,
+     "start-up floor": 26.7,
+     "Claude's words": 24.0,
+     "new writes": 18.9
     },
     "origins": {
-     "Claude's words": 44.9,
-     "start-up floor": 28.5,
+     "Claude's words": 44.0,
+     "start-up floor": 26.7,
      "result: tool search": 8.3,
-     "result: film-file search": 7.2,
-     "result: pictures": 6.8,
-     "messages and reminders": 2.2,
-     "result: other": 1.1,
+     "result: pictures": 7.1,
+     "result: film-file search": 7.0,
+     "messages and reminders": 4.6,
+     "result: other": 1.3,
      "result: page.py": 0.7,
      "result: renders": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 28.5,
-     "thinking": 15.2,
-     "commands": 11.4,
-     "writing code": 11.1,
-     "looking at pictures": 6.8,
-     "writing notes": 5.5,
-     "reading film code": 5.3,
+     "start-up reading (rules, tools, first files)": 26.7,
+     "thinking": 14.6,
+     "commands": 11.1,
+     "writing code": 10.8,
+     "looking at pictures": 7.1,
+     "writing notes": 5.6,
+     "reading film code": 5.1,
      "start-up and handover tools": 2.5,
-     "running checks and tools": 2.4,
      "reading kit code": 2.3,
-     "messages to Sam": 1.6,
-     "reading guides": 1.6,
+     "running checks and tools": 2.3,
+     "the app's notices and reminders": 2.2,
+     "messages to Sam": 1.8,
      "reading notes": 1.6,
-     "our hooks (start-up, checks after each step)": 1.1,
-     "background-job notices": 0.9,
+     "reading guides": 1.5,
+     "our hooks (start-up, checks after each step)": 1.4,
+     "background-job notices": 1.0,
      "reading chat records": 0.6,
-     "renders": 0.4,
      "tool lookups": 0.4,
-     "small shell commands (listing, moving, copying)": 0.3,
-     "the app's notices and reminders": 0.2,
-     "git and saving": 0.1,
-     "app tools (chats, files sent)": 0.1
+     "renders": 0.4,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "app tools (chats, files sent)": 0.3,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -13775,40 +13775,40 @@
      [
       "source/patriots5.py",
       3.2,
-      0.092
+      0.1036
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/5970f59b-9831-5d3e-b2d6-21eb7f29a42e/scratchpad/n17.jpg",
       1.6,
-      0.0448
+      0.0505
      ],
      [
       "source/page.py",
       0.9,
-      0.0251
+      0.0282
      ],
      [
       "source/still.py",
       0.8,
-      0.0217
+      0.0245
      ],
      [
       "source/patriots5_cell.py",
       0.3,
-      0.0078
+      0.0088
      ]
     ],
-    "base_pct": 20.9
+    "base_pct": 20.3
    },
    "search": {
     "show": 2,
     "film": {
      "before show": 0,
      "miss": 7,
-     "after show": 19
+     "after show": 21
     },
     "other": {
-     "other": 13,
+     "other": 15,
      "shared:handover.py": 2,
      "shared:still.py": 5,
      "shared:views.py": 9,
@@ -13818,7 +13818,8 @@
      "shared:kittests.py": 5,
      "shared:body.py": 2,
      "shared:notesteps.py": 1,
-     "film notes": 5
+     "film notes": 8,
+     "shared:subtitles.py": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -14488,6 +14489,87 @@
       "sed -i 's/^Cost line (recorded every handover/- Chat 20 (29 Nov): the app gave n",
       "",
       106
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A && git commit -qm \"Patriots 5 chat 20: rem",
+      "",
+      583
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit ori",
+      "",
+      1
+     ],
+     [
+      132,
+      "other",
+      "film notes",
+      "notes/patriots5.md story/status.md",
+      "never ask again",
+      "",
+      1
+     ],
+     [
+      133,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "chibi",
+      "",
+      1408
+     ],
+     [
+      134,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "def caption_at",
+      "",
+      945
+     ],
+     [
+      135,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "sed -n 15,31p source/subtitles.py; sed -n 250,262p source/subtitles.py",
+      "",
+      1325
+     ],
+     [
+      136,
+      "film",
+      "after show",
+      "source/patriots5.py",
+      "python3 - <<'EOF' p='source/patriots5.py';s=open(p).read() old=\"\"\" import subtit",
+      "",
+      99
+     ],
+     [
+      137,
+      "other",
+      "film notes",
+      "notes/archive/remakes.md",
+      "chibi",
+      "",
+      135
+     ],
+     [
+      144,
+      "other",
+      "film notes",
+      "notes/patriots5-sets/patriot-eyes-vs-p3-remakes.jpg notes/patriots5.md",
+      "cp /tmp/claude-0/-home-user-Animation-/5970f59b-9831-5d3e-b2d6-21eb7f29a42e/scra",
+      "",
+      1
      ]
     ]
    },
