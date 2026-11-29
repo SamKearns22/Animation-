@@ -110,6 +110,7 @@ def snap(yaw):
 
 
 RAISED_OVER = True     # a hand raised in front of the face is drawn over the head (chat 8; kittests switch it off)
+ARM_EDGE, ARM_EDGE_COLOUR = 5, (128, 134, 150)   # j['arm_front']: the pale edge (px filter size) round an arm drawn over the head
 RAISED_HAND_R = 26     # the house circle hand's radius: a raised hand overlapping the head's edge counts as over it
 
 

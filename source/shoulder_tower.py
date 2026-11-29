@@ -51,6 +51,7 @@ KNEE_POLE = 0.55          # how far up the knee is pushed (thighs forward over t
 FOOT = (15.0, 212.0)      # sitter's ankle: tucked back under the lower man's arm, at the side of his chest (a
 #                           cheerleader's shoulder sit: with our big heads, feet at the belly stood on the head below)
 LEG_OUT = 150.0           # sitter's feet apart: the shins round the outside of the lower man's chest, his own units
+GRIP_STAGGER = 0.17        # the lower hand grips this much nearer the ankle, the higher 0.08 nearer the knee (0: mirrored)
 GRIP = 0.8               # where the lower man holds the shin (0 knee .. 1 ankle)
 BEND = 46.0               # the base's knees bent (soles this far up from a straight stand): the weight shows
 HEAD_TIP = 25.0            # a lower man's head tipped forward by the seat pressing it (degrees)
@@ -206,7 +207,11 @@ class Tower:
             if i < n - 1:
                 up, kn = js[i + 1], info[i + 1]
                 for sd, sg in (('L', -1), ('R', 1)):
-                    g = tuple(kn[sd][c] + (up['foot' + sd][c] - kn[sd][c]) * GRIP for c in range(3))
+                    # Patriots 5 note 30 (Sam, 29 Nov: "Arms symmetrical throughout and it looks strange"): one hand
+                    # grips higher up the shin than the other, the higher side swapping man to man
+                    hi = (sd == 'L') == (i % 2 == 0)
+                    gk = GRIP - 0.08 if hi else min(0.97, GRIP + GRIP_STAGGER)
+                    g = tuple(kn[sd][c] + (up['foot' + sd][c] - kn[sd][c]) * gk for c in range(3))
                     w = fr[i].L(fr[i + 1].W((g[2], g[1])))       # that shin point in my units
                     x = g[0] * self.k[i + 1] / self.k[i]
                     grip = unlean((x + sg * 10.0, w[1], w[0] - 6.0), LEAN)

@@ -324,6 +324,7 @@ def _patriot_sp(mood, t, extra=None):
 
 
 # ================================================================================================= shot 1
+STARTLE_WIDE, STARTLE_BROW = 0.35, 0.03                 # note 24 again: a held-back start (was 1.0 and 0.06)
 LOOK_TURN = 32.0                                          # note 24: degrees the head turns as his eyes look about
 HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
 
@@ -358,12 +359,11 @@ def shot1(t):
     elif o[0] + 0.45 <= u < o[1] - 0.2:
         face['mouth'] = 'v:U'                                # the last of it blown out, lips forward
     if jolt > 0.05:
-        face.update(lid4=0.0, wide=min(1.0, 1.4 * jolt), brow_up=0.06 * jolt + PC.SAD['brow_up'] * (1 - jolt),
-                    frown=0.0, smile=-0.6, look=look)
-        if u < said + 0.6:
-            face['mouth'] = 'v:O'                            # a gasp
-        else:
-            face['mouth'] = 'v:etc'                          # lips still apart as he looks about
+        # Sam, 29 Nov (on the clip): "shocked face too cartoony": a real start, not saucer eyes and a round O: the
+        # lids open a little past rest, the brows lift a little, the lips part
+        face.update(lid4=0.0, wide=STARTLE_WIDE * jolt, brow_up=STARTLE_BROW * jolt + PC.SAD['brow_up'] * (1 - jolt),
+                    frown=0.0, smile=-0.25, look=look)
+        face['mouth'] = 'v:etc'                              # lips parted (the gasp, then as he looks about)
     draw, rx, rd = danny_seated('cell_front', t, lean, head, face,
                                 pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt),
                                 head_turn=LOOK_TURN * look if jolt > 0.05 else 0.0)   # note 24: the head turns with the eyes

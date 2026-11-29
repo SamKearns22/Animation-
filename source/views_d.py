@@ -622,6 +622,23 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
 
     for draw in j.get('head_props', []) + HEAD_WEAR:   # worn on the head (a cap, a helmet, curls; the kit's hats)
         draw(B.Pen(img, up_head), hv, sp_draw, hdx, -150.0 + sp_draw['head_dy'])
+    for sd in sorted(j.get('arm_front', ())):     # Patriots 5 note 29 (Sam, 29 Nov, given twice: "P's head and right
+        # arm still clipping ... make sure right arm does not fade into head"): an arm the film says is in front of the
+        # head is drawn over it in EVERY frame (on_face's 'hidden beyond the head' test dropped it in most frames),
+        # with a thin pale edge where it crosses the figure, so a dark sleeve never melts into a dark head
+        lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        arm(B.Pen(lay, L), j2, sd, sp)
+        if img.mode == 'RGBA':
+            from PIL import ImageFilter as _IF
+            am = lay.getchannel('A')
+            ring = np.asarray(am.filter(_IF.MaxFilter(ARM_EDGE))) > 0
+            under = np.asarray(img.getchannel('A')) > 0
+            edge = ring & ~(np.asarray(am) > 0) & under
+            if edge.any():
+                e = Image.new('RGBA', img.size, ARM_EDGE_COLOUR + (0,))
+                e.putalpha(Image.fromarray((edge * 255).astype(np.uint8)))
+                img.alpha_composite(e)
+        img.alpha_composite(lay)
     for sd in sorted(j.get('on_face', ())):       # a hand touching the face is in front of it, never inside the skull
         if view in ('back', 'three_back') and depth['wr' + sd] < -10:
             continue                               # (from behind, a hand at his face is behind his head: Job G)
