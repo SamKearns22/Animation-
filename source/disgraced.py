@@ -19,7 +19,7 @@ import views as V      # noqa: E402
 from PIL import Image  # noqa: E402
 
 FILM = 'disgraced'
-SHOT_VIEWS = {'two': [('journalist', -0.75, 3.5, 75), ('huw', 0.75, 3.5, -75)],
+SHOT_VIEWS = {'two': [('journalist', -0.75, 3.5, 65), ('huw', 0.75, 3.5, -65)],
               'huw': [('huw', 0.0, 1.7, -65)], 'jour': [('journalist', 0.0, 1.7, 65)]}
 _S = {}
 
