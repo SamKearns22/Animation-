@@ -156,7 +156,7 @@ at session start (`.claude/hooks/setup.sh`).
   **Chat size:** a chat aims at about 100 steps, up to 150 to finish a stage, and never hands over mid-fix. No chat
   ends under about 40 steps, except notes after more than an hour's gap or a whole routine stage on Sonnet.
   No scheduled check-ins unless I ask.
-- **One wait per render;** never check on it repeatedly. **Push notifications** when a render or long job finishes,
+- **One wait per render (Sam's Y, 29 Nov):** one long wait ends when the render does; a wait that times out is restarted without a message; a status line only if something changed (checked: `source/waitcheck.py`, kittest `one_wait_per_render`). Never check on it repeatedly. **Push notifications** when a render or long job finishes,
   fails or needs me, and at every stage end. Say how long each render will take and took.
 
 # Fresh chats and the handover
