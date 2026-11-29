@@ -18419,6 +18419,10 @@
   {
    "date": "2026-11-29",
    "spent": 51.39
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 56.48
   }
  ],
  "notes_tags": {
@@ -18444,7 +18448,11 @@
   "38": "the tower's grips were one mirrored rule (GRIP) for both hands",
   "39": "moon_on (note 25) brightened a pool centred on his face (it even spilled on the wall under the window); no check asked where light comes from",
   "40": "why the first fix failed: chat 23 took his RIGHT arm as the near one, but from this side the rig sees the LEFT as near: the far arm was forced over his face in every frame, and the real near arm, never lowered, swung across his face twice in the sway (14.0-14.4 s, 16.7-16.9 s). Why the checks missed it: the body check judges people against each other and props, not an arm against its own face; the tower's own checks (heads in bodies, feet on heads, the wall) never looked at arms, and nothing printed their findings",
-  "41": "chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys, 0.2 s moves, _q rounding stepped every frame) to beat actcheck's floor: the check's numbers drove the acting"
+  "41": "chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys, 0.2 s moves, _q rounding stepped every frame) to beat actcheck's floor: the check's numbers drove the acting",
+  "42": "his head simply followed his 38-degree lean into the wall, so his face pointed down the wall; no check asks where a face points against what it should look at",
+  "43": "to find: why note 39's fix (moon behind him, rim glow) still reads as light from his head: find the first fix's fault before changing",
+  "44": "to find",
+  "45": "chat 23 pressed it against the seat, but the tower check measured only overlap, not WHICH SIDE of the Patriot the head is on from this camera"
  },
  "critique": {
   "passes": [
