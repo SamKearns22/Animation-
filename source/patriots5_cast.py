@@ -141,7 +141,8 @@ def crew(i, disguised=False, kit=None):
                                                       iris_c=c['iris'], brow_c=c['brow']), **fc.get('face', {})))
     sp['kit_house']['meas'] = dict(sp['kit_house']['meas'], **fc.get('meas', {}))   # his own eye and brow shape
     sp.update(BODY)
-    sp.update(name=c['name'], jacket=c['jacket'], sleeve=c['sleeve'], trousers=c['trousers'], skin=c['skin'],
+    sp.update(name=c['name'], cast=c['name'], jacket=c['jacket'],   # cast: the checks' name for him (who stays 'patriot': his head kit)
+              sleeve=c['sleeve'], trousers=c['trousers'], skin=c['skin'],
               shoulders=c['shoulders'], patches=i % 2 == 0)
     if c['figure']:
         sp['figure'] = c['figure']
@@ -222,6 +223,7 @@ GESTURES = {   # (left hand, right hand) targets, torso frame (x across, y down 
 }
 GESTURE_ORDER = ['open', 'point', 'chop', 'chop2', 'wide', 'hush']
 GESTURE_HOLD, GESTURE_MOVE = 0.9, 0.3
+ARC_OUT, ARC_FWD = 28.0, 12.0    # a moving hand's arc at mid-move: out to his side, forward (torso units)
 
 
 def gesture_at(t, order=None, beats=None):
@@ -250,6 +252,9 @@ def patriot_talk(t, mood='talking', order=None, beats=None):
     for k, sd in enumerate(('L', 'R')):
         (pa, sa), (pb, sb) = GESTURES[a][k], GESTURES[b][k]
         tgt = tuple(pa[i] + (pb[i] - pa[i]) * u for i in range(3))
+        if a != b and math.dist(pa, pb) > 60:   # chat 17 (pre-flight, 21.46 s: the straight line from 'open' down to the fist
+            arc = math.sin(math.pi * u)   # folded his elbow across his chest): a hand travels on an arc out to his
+            tgt = (tgt[0] + (-1 if sd == 'L' else 1) * ARC_OUT * arc, tgt[1], tgt[2] + ARC_FWD * arc)   # side
         shape = sa if u < 0.5 else sb
         # elbows out: hands inside his shoulders' width (the rig's check: an elbow never folds across the chest)
         V.arm_to(j, sd, tgt, 'out', shape)

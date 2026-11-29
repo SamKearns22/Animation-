@@ -268,6 +268,8 @@ def frame(t, tw=None, cache=None):
     B.SS = 2
     lay = Image.new('RGBA', (1080 * 2, 1920 * 2), (0, 0, 0, 0))
     cam = B.Cam(1.0, 540, 960)
+    import cover
+    n_men = cover.mark()
     tw.draw(lay, cam, t, cache)
     x0 = int(cam.P(st['wall_x'] + 4, 0)[0])            # nothing past the wall's face (the palms rest on its lip)
     inside = int(tw.alpha[:, x0:].sum())
@@ -279,9 +281,11 @@ def frame(t, tw=None, cache=None):
     img.alpha_composite(small)
     B.SS = 1
     c1 = B.Cam(1.0, 540, 960)
+    pre = img.copy()
     st['night'].draw(img, c1, 0.0)
     for p in st['lights']:                             # the flood lights' glow, over the night (they read as light)
         p.draw(img, c1, 0.0)
+    cover.repaint_since(n_men, img, pre)                    # the check sees the men in the night's colours (chat 17)
     return img.convert('RGB'), tw
 
 

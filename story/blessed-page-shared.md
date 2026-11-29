@@ -671,54 +671,61 @@
 - 66: `for_sam` The plain line for Sam: the film's cost so far against the plan, the last chat's cost, where most of it went.
 - 81: `faults` For handover.py end: the line is recorded here; for a film Sam asked to see (Sam's Y, 28 Nov), the line to put
 
-## cover.py (684 lines)
+## cover.py (821 lines)
 - 32: HERE (data)
 - 35: LENS (data)
 - 36: ORDER_TOL (data)
-- 37: MIN_PX (data)
-- 38: FLAT (data)
-- 39: REST (data)
-- 40: TORSO (data)
-- 41: HAND (data)
-- 42: TEXT_KINDS (data)
-- 46: `class _Rec` 
-- 58: REC (data)
-- 61: `recording` 
-- 65: `begin` 
-- 75: `end` 
-- 89: `view` 
-- 94: `_diff` (box, mask, pixels) of what changed between two images of one size; None if nothing did.
-- 108: THROUGH (data)
-- 112: `through` Whoever is drawn inside is seen through an opening (a doorway) and clipped to it by the painter: the wall and
-- 125: `_add` 
-- 135: `piece` One places piece painted onto img (places.painter calls this).
-- 162: `thing` A film's own set piece drawn by hand, at its depth (metres from the lens).
-- 176: `person` A film's own person at `depth` m from the lens. Drawn by the people kit (views.person), the arms are split off
-- 199: `_tap` views.person's tap: start, mid (the body drawn so far), head/head_end. Each arm is recorded by _arm (drawn
-- 261: _ORIG_ARM (data)
-- 264: `_arm` views.arm while recording: the arm drawn alone on a clear layer too, so its own pixels are known even where
-- 293: `_merge` The same thing recorded twice in a frame (a layer painted again) becomes one, its masks joined.
-- 315: `_over` Pixels where b shows over a in the frame (and a over b): only pixels where their colours differ count.
-- 352: `_solid` m eroded by n pixels: what is left of a mask once thin lines and edges are taken off.
-- 364: `_excused` A flat thing lying on a surface (papers, a folder) under something resting on or above that surface: the
-- 376: ROOMS (data)
-- 377: OPENINGS (data)
-- 380: `_hit` How far along the lens's line through screen point (X, Y) (1080 x 1920 px) it first meets this piece's box
-- 402: `_turned_faults` Angled cameras: where a later-painted piece covers an earlier one, the lens's line through those pixels is
-- 441: `faults` [(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen.
-- 466: `class _Part` 
-- 476: `picture_fn` 
-- 483: `record` (records, frame as an array, blind people) for film time t.
-- 495: `survey_record` kitinputs' survey: who is drawn at t (screen box, scale, yaw, depth), the places view painted, and every
-- 510: `_one` 
-- 518: `_one_at` 
-- 528: `cover_faults` (faults, untested): the clipping check on the recorded drawing; untested names the shots where people were
-- 565: `read_boxes` For the render (film_engine records each drawing in 'read' mode): [(name, x0, y0, x1, y1)] at 1080 x 1920,
-- 576: `keep_clear` 
-- 588: SIDE (data)
-- 589: COVERED (data)
-- 592: `readable_faults` Captions (as finish.py draws them) and the Hook Text against each listed thing's box on the frames the render
-- 644: `set_faults` The cover check on a set alone (Patriot 5, 28 Nov: set stills were never checked, only a film's frames): the
+- 37: REACH (data)
+- 39: MIN_PX (data)
+- 40: FLAT (data)
+- 41: REST (data)
+- 42: TORSO (data)
+- 43: HAND (data)
+- 44: TEXT_KINDS (data)
+- 48: `class _Rec` 
+- 60: REC (data)
+- 63: `recording` 
+- 67: `begin` 
+- 77: `end` 
+- 91: `view` 
+- 96: `_diff` (box, mask, pixels) of what changed between two images of one size; None if nothing did.
+- 110: THROUGH (data)
+- 114: `through` Whoever is drawn inside is seen through an opening (a doorway) and clipped to it by the painter: the wall and
+- 127: `repaint_since` Everything recorded since mark() n was then tinted on `img` (a night, a light over the whole layer; `before`: 
+- 153: `unseen` Whatever is drawn inside never reaches the picture (a scratch layer: a shadow's shape, a measuring pass), so i
+- 165: `mark` How many things are recorded so far (pass to clip_since after drawing through an opening).
+- 170: `clip_since` Everything recorded since mark() n was later cut to `mask` (an L image or array the picture's size, 255 kept) 
+- 187: `place_since` Things recorded (n0 to n1) on a sheet of their own that the painter then turned by deg about center and placed
+- 219: `_add` 
+- 229: `piece` One places piece painted onto img (places.painter calls this).
+- 263: `thing` A film's own set piece drawn by hand, at its depth (metres from the lens).
+- 277: `person` A film's own person at `depth` m from the lens. Drawn by the people kit (views.person), the arms are split off
+- 300: `_tap` views.person's tap: start, mid (the body drawn so far), head/head_end. Each arm is recorded by _arm (drawn
+- 362: _ORIG_ARM (data)
+- 365: `_arm` views.arm while recording: the arm drawn alone on a clear layer too, so its own pixels are known even where
+- 394: `_merge` The same thing recorded twice in a frame (a layer painted again) becomes one, its masks joined.
+- 416: `_over` Pixels where b shows over a in the frame (and a over b): only pixels where their colours differ count.
+- 453: `_solid` m eroded by n pixels: what is left of a mask once thin lines and edges are taken off.
+- 465: `_excused` A flat thing lying on a surface (papers, a folder) under something resting on or above that surface: the
+- 477: ROOMS (data)
+- 478: OPENINGS (data)
+- 481: `_hit` How far along the lens's line through screen point (X, Y) (1080 x 1920 px) it first meets this piece's box
+- 503: `_turned_faults` Angled cameras: where a later-painted piece covers an earlier one, the lens's line through those pixels is
+- 542: `_ray_over` Pixels where `ot` (someone, at their depth range) shows over the angled piece `pc` although the lens's line
+- 571: `faults` [(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen.
+- 603: `class _Part` 
+- 613: `picture_fn` 
+- 620: `record` (records, frame as an array, blind people) for film time t.
+- 632: `survey_record` kitinputs' survey: who is drawn at t (screen box, scale, yaw, depth), the places view painted, and every
+- 647: `_one` 
+- 655: `_one_at` 
+- 665: `cover_faults` (faults, untested): the clipping check on the recorded drawing; untested names the shots where people were
+- 702: `read_boxes` For the render (film_engine records each drawing in 'read' mode): [(name, x0, y0, x1, y1)] at 1080 x 1920,
+- 713: `keep_clear` 
+- 725: SIDE (data)
+- 726: COVERED (data)
+- 729: `readable_faults` Captions (as finish.py draws them) and the Hook Text against each listed thing's box on the frames the render
+- 781: `set_faults` The cover check on a set alone (Patriot 5, 28 Nov: set stills were never checked, only a film's frames): the
 
 ## critique.py (959 lines)
 - 64: HERE (data)
@@ -2080,13 +2087,13 @@
 - 529: `parts` Stretches of the film (seconds from, to), back to back, each with its own sound, as a quick look.
 - 557: `main` 
 
-## linecheck.py (135 lines)
+## linecheck.py (140 lines)
 - 23: HERE (data)
 - 25: RUN (data)
 - 26: EDGE (data)
 - 27: STEP (data)
 - 30: `analyse` (faults as (kind, x, y, detail), a mask of the faulty pixels) for one subject on a clear layer.
-- 91: `faults` 
+- 96: `faults` 
 
 ## lying.py (381 lines)
 - 72: HERE (data)
@@ -3210,62 +3217,64 @@
 - 402: `gavel` A gavel resting (its head's middle is the point; angle: the handle's direction in degrees, 0 = left). Not
 - 415: `glass_screen` A glass screen (a dock's): faint glass, slanting pale shines (pairs of x across the top, in metres), steel
 
-## places_rooms.py (981 lines)
-- 28: STEEL (data)
-- 29: CANVAS (data)
-- 32: `_soft` A soft light or shade wash over a box (Blessed's `soft`): no outline.
-- 46: `room` A room seen from inside: x, z give the back wall (its face); the side walls, ceiling and floor run from its
-- 68: `lines` Ruled lines across a face (brick courses, a van floor's ribs, lino joints, floor tiles): n of them, the first
-- 79: `brick_marks` Painted brick: scattered patches of a few bricks over the face (the house's brick, never a ruled grid).
-- 89: `stroke` A painted line from its point to `to` (through `via`): a seam, a rail, a pipe; `core` an ink line along it.
-- 99: `studs` Round studs (rivets, bolts) at the points given (metres).
-- 109: `oval` A flat oval (a ceiling light seen from below, a round plate), its middle the point.
-- 115: `wash` A light over the whole picture (dim cold light in a van): a flat tint, colour R G B and its strength A.
-- 122: `glow` A soft oval of light over its box (a TV's glow on a wall, a passing street light), sliding `sweep` to the
-- 131: `flicker` A TV's light on everyone (over the cast): the room gone blue-dark and a cool glow from above the lens, its
-- 142: VAN_W (data)
-- 143: VAN_D (data)
-- 147: `cctv_sticker` A square yellow CCTV warning sticker with a camera on it.
-- 156: `vent` An air vent: a plate with slats across it.
-- 165: `street_window` A small tinted window in a side wall (its near top corner `slant` higher than the far one) with a street's
-- 189: `moulded_seat` A moulded plastic bench seat across a wall: its top `top` deep, its front flaring out `flare` at the floor.
-- 198: `door_leaf` An open steel door right by the lens, seen from inside (a van's cubicle): its near edge the box's right side,
-- 214: CELL (data)
-- 215: CELL_D (data)
-- 216: MATT (data)
-- 217: BLANKET (data)
-- 218: DOOR_BLUE (data)
-- 225: `barred_window` A cell window high in a wall: the sky, a strip of the yard's grass, steel bars, a sill under it.
-- 238: `basin` A steel wall basin (x, z: its rim's front), its bowl tapering below, a tap behind.
-- 247: `toilet` A steel prison toilet without a seat (its rim's middle the point).
-- 257: `shelf` A shelf-desk on a wall, one bracket leg under it.
-- 264: `pinboard` A small pinboard with three sheets on it (a letter, a yellow form, a photo).
-- 272: `_blanket` Blessed note 17: a prison blanket thrown over the near two-thirds of the mattress, its edge turned down in a
-- 296: `prison_bed` A metal-framed bed along a room's left wall, seen from the door end (x, z: its top-left corner, the far
-- 314: `cell_door` A cell's steel door standing open on the right-hand wall (x, z: the box round it), the landing beyond: its
-- 333: `cot_from_above` A cot seen from straight above (x, z: the mattress): the steel frame round it, the thin mattress, a flat
-- 348: `blanket_from_above` A blanket over someone lying on a cot, seen from above (x, z: the mattress; stand it nearer the lens than
-- 367: `pin_phone` A prison PIN phone on the wall under its blue acoustic hood (x, z: the hood's box): the hood's back, cheeks
-- 405: `notice` A notice pinned to a wall: a sheet, a heading scaled to its width, ruled lines of text, a red drawing pin.
-- 419: `noticeboard` A cork noticeboard with sheets pinned on it in rows of four (white, yellow, blue), each with lines of text.
-- 434: `caged_clock` A wall clock behind a steel cage (an institution's), its middle the point.
-- 445: `wired_door` A plain steel door with a panel of wired glass in its top half.
-- 456: `pool_table` A pub pool table seen from its long side, a little from above (x, z: its box): a solid wooden cabinet to the
-- 480: `wall_tv` A TV on a wall bracket (x, z: the set): the wall plate and its bolts, the arm, the set, the picture (the
-- 515: NIGHT (data)
-- 516: MOON (data)
-- 519: `_D` 
-- 525: `_box` A box in metres (x across, z up, d from the lens: d0 near, d1 far): its front face and, where the camera sees
-- 558: `cot_along_wall` A prison cot standing along a wall, seen in true depth from anywhere in the room (x: its ends, z: the floor to
-- 629: `grated_window` (A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at
-- 654: `_grated_window` A small cell window high in a thick wall, in true depth (x, z: the opening on the room's face of the wall,
-- 739: `night` Night over the whole picture (over the cast too, so set and people share one light): every colour multiplied
-- 751: `moonbeam` One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
-- 808: `_cast_shadow` Where a person (their layer's alpha, standing at depth bd) blocks the moonlight on the level `fl`: each of
-- 839: `moon_on` Light a layer of people standing in a moonbeam piece's shaft (their own layer, already under the night). The
-- 876: `plan_room` A box room seen from inside, in the plan's metres (x: its left and right walls, z: floor to ceiling, depth: it
-- 942: `outer_wall` Patriots 5 chat 8 (shots 4 and 5): a building's outside face in true depth (x, z: its extent; depth: the
-- 973: `solid` A plain box in true depth (a shelf, a mug, a paperback, a step): every face the lens sees, far ones first.
+## places_rooms.py (1060 lines)
+- 30: STEEL (data)
+- 31: CANVAS (data)
+- 34: `_soft` A soft light or shade wash over a box (Blessed's `soft`): no outline.
+- 48: `room` A room seen from inside: x, z give the back wall (its face); the side walls, ceiling and floor run from its
+- 70: `lines` Ruled lines across a face (brick courses, a van floor's ribs, lino joints, floor tiles): n of them, the first
+- 81: `brick_marks` Painted brick: scattered patches of a few bricks over the face (the house's brick, never a ruled grid).
+- 91: `stroke` A painted line from its point to `to` (through `via`): a seam, a rail, a pipe; `core` an ink line along it.
+- 101: `studs` Round studs (rivets, bolts) at the points given (metres).
+- 111: `oval` A flat oval (a ceiling light seen from below, a round plate), its middle the point.
+- 117: `wash` A light over the whole picture (dim cold light in a van): a flat tint, colour R G B and its strength A.
+- 124: `glow` A soft oval of light over its box (a TV's glow on a wall, a passing street light), sliding `sweep` to the
+- 133: `flicker` A TV's light on everyone (over the cast): the room gone blue-dark and a cool glow from above the lens, its
+- 144: VAN_W (data)
+- 145: VAN_D (data)
+- 149: `cctv_sticker` A square yellow CCTV warning sticker with a camera on it.
+- 158: `vent` An air vent: a plate with slats across it.
+- 167: `street_window` A small tinted window in a side wall (its near top corner `slant` higher than the far one) with a street's
+- 191: `moulded_seat` A moulded plastic bench seat across a wall: its top `top` deep, its front flaring out `flare` at the floor.
+- 200: `door_leaf` An open steel door right by the lens, seen from inside (a van's cubicle): its near edge the box's right side,
+- 216: CELL (data)
+- 217: CELL_D (data)
+- 218: MATT (data)
+- 219: BLANKET (data)
+- 220: DOOR_BLUE (data)
+- 227: `barred_window` A cell window high in a wall: the sky, a strip of the yard's grass, steel bars, a sill under it.
+- 240: `basin` A steel wall basin (x, z: its rim's front), its bowl tapering below, a tap behind.
+- 249: `toilet` A steel prison toilet without a seat (its rim's middle the point).
+- 259: `shelf` A shelf-desk on a wall, one bracket leg under it.
+- 266: `pinboard` A small pinboard with three sheets on it (a letter, a yellow form, a photo).
+- 274: `_blanket` Blessed note 17: a prison blanket thrown over the near two-thirds of the mattress, its edge turned down in a
+- 298: `prison_bed` A metal-framed bed along a room's left wall, seen from the door end (x, z: its top-left corner, the far
+- 316: `cell_door` A cell's steel door standing open on the right-hand wall (x, z: the box round it), the landing beyond: its
+- 335: `cot_from_above` A cot seen from straight above (x, z: the mattress): the steel frame round it, the thin mattress, a flat
+- 350: `blanket_from_above` A blanket over someone lying on a cot, seen from above (x, z: the mattress; stand it nearer the lens than
+- 369: `pin_phone` A prison PIN phone on the wall under its blue acoustic hood (x, z: the hood's box): the hood's back, cheeks
+- 407: `notice` A notice pinned to a wall: a sheet, a heading scaled to its width, ruled lines of text, a red drawing pin.
+- 421: `noticeboard` A cork noticeboard with sheets pinned on it in rows of four (white, yellow, blue), each with lines of text.
+- 436: `caged_clock` A wall clock behind a steel cage (an institution's), its middle the point.
+- 447: `wired_door` A plain steel door with a panel of wired glass in its top half.
+- 458: `pool_table` A pub pool table seen from its long side, a little from above (x, z: its box): a solid wooden cabinet to the
+- 482: `wall_tv` A TV on a wall bracket (x, z: the set): the wall plate and its bolts, the arm, the set, the picture (the
+- 517: NIGHT (data)
+- 518: MOON (data)
+- 521: `_D` 
+- 527: `_box` A box in metres (x across, z up, d from the lens: d0 near, d1 far): its front face and, where the camera sees
+- 560: `cot_along_wall` A prison cot standing along a wall, seen in true depth from anywhere in the room (x: its ends, z: the floor to
+- 631: `grated_window` (A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at
+- 660: `_grated_window` A small cell window high in a thick wall, in true depth (x, z: the opening on the room's face of the wall,
+- 745: `night` Night over the whole picture (over the cast too, so set and people share one light): every colour multiplied
+- 757: `moonbeam` One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
+- 814: `_cast_shadow` Where a person (their layer's alpha, standing at depth bd) blocks the moonlight on the level `fl`: each of
+- 845: `moon_on` Light a layer of people standing in a moonbeam piece's shaft (their own layer, already under the night). The
+- 882: `plan_room` A box room seen from inside, in the plan's metres (x: its left and right walls, z: floor to ceiling, depth: it
+- 948: `outer_wall` Patriots 5 chat 8 (shots 4 and 5): a building's outside face in true depth (x, z: its extent; depth: the
+- 979: `solid` A plain box in true depth (a shelf, a mug, a paperback, a step): every face the lens sees, far ones first.
+- 991: `opening_mask` A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it
+- 1008: `night_room` A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors:
 
 ## places_site.py (596 lines)
 - 28: BOARD (data)

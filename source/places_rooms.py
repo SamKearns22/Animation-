@@ -642,12 +642,16 @@ def grated_window(p, img, cam, a, t):
         return
     import body as B
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    _grated_window(B.Pen(lay, cam), lay, cam, a, t, outside)
+    import cover
+    n0 = cover.mark()
+    with cover.through():                               # who stands outside is seen through the opening (cover.py)
+        _grated_window(B.Pen(lay, cam), lay, cam, a, t, outside)
     fd, zb = (D, pc.z0 + 0.06) if outside else (pc.d0, pc.z0)
     hole = pc.poly3([(pc.x0, zb, fd), (pc.x1, zb, fd), (pc.x1, pc.z1, fd), (pc.x0, pc.z1, fd)])
     m = Image.new('L', img.size, 0)
     ImageDraw.Draw(m).polygon([cam.P(*q) for q in hole], fill=255)
     m = m.filter(ImageFilter.MaxFilter(5))             # its ink outline stays
+    cover.clip_since(n0, m)                            # the check sees them cut to the opening too (chat 17)
     al = np.minimum(np.asarray(lay)[..., 3], np.asarray(m))
     lay.putalpha(Image.fromarray(al))
     img.alpha_composite(lay)
@@ -1020,10 +1024,14 @@ def night_room(D, view, t, actors, size=(1080, 1920), shadows=True):
         cd = win.cam_xd(px, pd)[1]
         beyond = win.cam_d(px, pd) > win.cam_d(0.0, win.d0 + win.args['deep'] / 2)
         (far if beyond else near).append((fn, cd))
+    import cover
+    n_far = cover.mark()
     PL.paint_with(img, D, view, cam, t, [], layers=('back', 'mid', 'front'), beyond=[f for f, _ in far])
     lay = Image.new('RGBA', size, (0, 0, 0, 0))
+    n_near = cover.mark()
     for fn, _ in near:
         fn(lay)
+    pre_far = img.copy()
     pcs['night'].draw(img, cam, t)
     if 'moonbeam' in pcs:
         mb = pcs['moonbeam']
@@ -1032,16 +1040,21 @@ def night_room(D, view, t, actors, size=(1080, 1920), shadows=True):
             hole = opening_mask(D, view, size)
             for fn, cd in far:
                 one = Image.new('RGBA', size, (0, 0, 0, 0))
-                fn(one)
+                import cover
+                with cover.unseen():                   # a scratch drawing for the shadow's shape, never on screen
+                    fn(one)
                 a = np.minimum(np.asarray(one)[..., 3], hole)
                 if a.max() > 0:
                     blk.append((a, cd))
         mb.args['blockers'] = blk
         mb.draw(img, cam, t)
         mb.args['blockers'] = []
+    cover.repaint_since(n_far, img, pre_far)            # the check's record takes the night's colours (chat 17)
     if near:
+        pre_near = lay.copy()
         pcs['night'].draw(lay, cam, t)
         if 'moonbeam' in pcs:
             moon_on(lay, pcs['moonbeam'], cam, t)
+        cover.repaint_since(n_near, lay, pre_near)
         img.alpha_composite(lay)
     return img.convert('RGB')

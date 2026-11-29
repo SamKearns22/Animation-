@@ -1,0 +1,4709 @@
+# patriots5: the shared code this film uses (R12: the kit and checks it imports). Never read whole: show/find search it with the page and point to the lines.
+
+
+## acting.py (1345 lines)
+- 62: HERE (data)
+- 64: ROOT (data)
+- 73: PLACES (data)
+- 121: RAISED (data)
+- 128: `behind_points` Faults: each pointing hand place a film's moves file uses with the hand behind the body.
+- 152: BODY (data)
+- 167: SHAKES (data)
+- 174: SIZE_PX (data)
+- 175: SIZE_PX_BIG (data)
+- 176: BIG_MOVES (data)
+- 177: SIZED (data)
+- 178: _PX_CURVE (data)
+- 179: _KS (data)
+- 182: `px_curve` [(k, px)]: how far (px on the 1080 x 1920 frame) the eyes move for k times the move's table amount on a person
+- 215: `screen_amount` The amount (the move's first channel's units, as a moves file writes it) that moves the eyes SIZE_PX[size]
+- 227: CHANNELS (data)
+- 228: SWAY (data)
+- 231: `ease` 
+- 235: `ramp` 
+- 242: HEAD_MIN (data)
+- 246: `bump` 
+- 251: `_num` 
+- 255: `_split_time` 'heart from "feeling" to "mate" -0.35' -> words before the first time word, then the time parts.
+- 260: `parse` The moves file -> {'gaits', 'places', 'body', 'shots': {shot: block}}. A block is a dict of its lines.
+- 322: `block_key` A shot's first block is keyed by the shot ('van'); anyone else in it by 'shot.who' ('oath.judge').
+- 329: `_stance` 'seated' | 'standing' | 'upright on SEAT, lap 0.4' | 'slump on SEAT' (SEAT: the film's seats).
+- 343: `_keyline` 'keys CH: V at T | V at T' (eased between, held outside); 'keys CH from T: ...' applies only after T.
+- 353: `_idle` 'CH A sine P' (a slow swing, P seconds a cycle), 'CH A shifts SEED H0 H1' (filmkit.shifts weight shifts),
+- 367: `_gait` 
+- 377: `_place` 
+- 390: `_channels` 
+- 401: `_face` 
+- 432: `_walk` 
+- 460: `_num_or_time` 
+- 467: `_key` 
+- 478: `_body` 
+- 502: `_holds` 
+- 512: `lines` The moves file for the page (page.py): (line number, 'SHOT (WHO): the line') for every line in a block, so a
+- 530: `gist` A moves line without its times, for the page: 'gates2 (brand): R: messiah | hair | hair back | rest'.
+- 539: `load` 
+- 545: `class Clock` Resolves the language's times for one block at one shot: words through the film's word_at, beats from T.
+- 589: `_contact` 
+- 594: `_rest_spec` 
+- 602: `_arm` 
+- 611: `arm_keys` The hand on `side` through timed keys [(t, spec)]: spec = (target, pole, shape), or None for the hand where `j
+- 643: `place` A named hand place for `side` as an arm spec. 'wide fist' = the place 'wide' with a fist.
+- 662: `unlean` A point where it should end up AFTER the body leans `lean` degrees, in the torso frame before the lean.
+- 670: `_elbows_on_rests` A seated gesture from an armrest or desk: the elbow stays on the surface it rested on (never sinks into it;
+- 690: `hand_keys` 
+- 702: `body_value` {channel: value} of one body move at t (and its 0..1 curve, with_u).
+- 733: `dip` Down at the knees by `amt` person units, feet kept on the floor, knees opening a little (blessed._dip).
+- 746: `install_gaits` 
+- 753: `block_for` 
+- 761: `walk_time` 
+- 767: EYES (data)
+- 768: EYES_LEAD (data)
+- 769: ALIAS (data)
+- 772: `_keys_at` A number eased between timed keys [(t, value)], held before the first and after the last (blessed._keys).
+- 782: `_idle_value` 
+- 793: `channels` The block's channel values at t: (set, add, curve) -- `keys` lines set a channel (a second line for the same
+- 819: `_realize_seated` The sitting kit's stances ('upright on SEAT', 'slump on SEAT'): lean and hands go into its spec.
+- 841: `SEATED_KINDS` The stances the sitting kit realizes: upright, slump, and any of its named poses (sitting.POSES).
+- 847: `pose` (mark or None, yaw, joints) for the block of `shot` (or 'shot.who') at film time t. Eye channels (look, gaze,
+- 942: `clock_for` 
+- 947: `face` (mood, shades, gaze) of the block's face line at t.
+- 967: `face_extras` The face line's other parts at t: {'blink': False/True, 'lid4': .., 'head_dy': +..} (blink off/shut windows,
+- 982: `person` (face and look, mark, yaw, joints, head yaw) for one block: what the film's person(shot, who, t) returns.
+- 1016: `channel` One channel of a block at t (a hook: gates2_head, guard_eyes).
+- 1025: `_blessed` Blessed's side of the kit: its timeline, words, places and the things its people hold.
+- 1055: `_blessed_sp` A Blessed person's build and face for a mood (what brand_sp and the shots' dict(CAST, **face(..)) make).
+- 1069: `_milburn` Milburn's side of the kit: stand-in timing until Sam records; nobody walks, holds or sits on a kit seat (his
+- 1081: `_brexit` Open Wounds' side of the kit (chat 14): stand-in timing until Sam records; May and Blair on the sitting kit's
+- 1096: FILMS (data)
+- 1097: FRAMES (data)
+- 1101: `film_side` 
+- 1105: `install` Swap the film's pose functions for the kit's (returns the originals, to put back).
+- 1170: `uninstall` 
+- 1176: `check` Faults in plain words: a block that does not read, a time that does not resolve, a block whose acting-list
+- 1217: ROW_ID (data)
+- 1220: `acting_rows` The acting-list table in a film's notes ('## The acting list ...'): [(id, who, lands on, row text)].
+- 1234: `check_list` The acting list itself against the moves file (rule 74): every row with someone moving has a block (matched
+- 1278: `_differ` 
+- 1285: `replicate` The finished film's frames beside the same frames with the kit's moves swapped in. One labelled sheet; a score
+- 1318: `picture` One film frame with the kit's moves in (the catalogue's tile: catalogue.py).
+- 1328: `main` 
+
+## agelines.py (313 lines)
+- 32: LINES (data)
+- 36: `measure` Each crease's depth in one photo. crop: the segmentation crop (PIL); mask: its labels (3 face skin, 5 glasses,
+- 144: `measure_photo` measure() on a photo file (the face the likeness check would use).
+- 160: CACHE (data)
+- 163: `cached` measure_photo with a cache by file and date (the line-up's photos are measured once).
+- 186: LO (data)
+- 187: HI (data)
+- 190: `age_factor` The person's age (public record, given with --says age=N) scales every line: a photo's light can deepen a
+- 199: `strength` 0..1.25 per line from the person's depths (LO -> 0, HI -> 1). others: the line-up's depths, only to say
+- 209: `rank` Per line: how many of the others' depths this person's beats, as 'n of m'.
+- 219: `person` The age lines for one person: the median depth over their front photos, the strength against the line-up,
+- 238: `draw` The age lines on a front head (patriots4_cast's Face f and layout L), after the nose and before the lips.
+
+## arm3d_film.py (276 lines)
+- 33: HERE (data)
+- 41: THICK (data)
+- 42: SHOULDER_FADE (data)
+- 43: CREASE (data)
+- 44: SHOULDER_IN (data)
+- 47: `clamp` Points behind the plane through p (normal n, the side kept) pressed onto it: a straight, clean cut.
+- 54: `_cap` Close each open end (the shoulder and wrist cuts) with a fan to its middle: no hollow tube from any side.
+- 84: `_u` 
+- 89: `_perp` 
+- 95: `arm_mesh` (V, tris, w_upper, w_fore, joints) in MakeHuman space (decimetres).
+- 141: `_maps` The three linear maps (3x3, origin MH -> origin world) for the trunk, upper arm and forearm.
+- 180: `pose` The arm's points in the world (metres) and its triangles.
+- 192: `draw` The arm onto img (RGBA, full size). Returns the drawn box or None.
+- 235: `_poses` 
+- 242: `sheet` 
+
+## audiokit.py (244 lines)
+- 25: SR (data)
+- 26: MAX_CUT_DB (data)
+- 29: `lufs` Integrated loudness (ITU-R BS.1770-4, mono), in LUFS.
+- 45: `dehum` 
+- 58: `denoise` Gentle spectral noise reduction, learnt from the quietest tenth of the recording.
+- 76: `smooth_tail` After the last voiced sound of a piece, the hiss of its final "s" or "k" only ever dies away: in several takes
+- 115: `pauses` Where the speech starts and stops: (start, end) of each stretch of talk, in seconds.
+- 142: MASTER_LUFS (data)
+- 143: MAX_LIMIT_DB (data)
+- 144: POLISH (data)
+- 147: `gentle_level` Even out loud and soft words the way a studio does: the volume eases down only on stretches more than `above` 
+- 167: `even_out` Long loud stretches (an explosion, a run of shouting) eased toward the rest of the film: wherever the level ov
+- 188: `smooth_limit` A last guard on the few bursts left over (at most 3 dB of them): the volume eases down over 10 ms just ahead o
+- 205: `master` The whole film's sound: levelled gently, set to -16 LUFS (or quieter if the loudest burst would need more than
+- 216: `bed` A background bed (growls, crowd, rain) under the voice, for any film (Open Wounds note 17, Sam 26 Nov: "a
+
+## audit.py (545 lines)
+- 77: HERE (data)
+- 82: U (data)
+- 83: SOLE (data)
+- 84: SUB (data)
+- 85: EDGE (data)
+- 86: JUMP (data)
+- 87: FRAME (data)
+- 88: LAST_ROSTER (data)
+- 92: `class Thing` One person or prop at one moment: a name, its solids, and which drawing it is (a full figure, a far one).
+- 108: `class Recorder` Runs a film's own picture code with the drawing switched off: patch() swaps a drawing function for one that
+- 134: `_unit` 
+- 140: `placed` Someone's solids from their views.py pose j, standing at floor point (x, z) (metres; y up) facing (fx, fz),
+- 178: `simple` A simple far figure's solids (no arms): body, head, and legs (folded forward when sitting on the ground).
+- 192: `card_from` A flat card from its corners (any three in order: a, a + u, ..., a + v).
+- 199: `_project` World points (N x 3) -> screen x, y and depth; None if the camera can't be read (then all counts as seen).
+- 213: `_screen_boxes` Each box's (lo, hi) as seen: on screen at all, wholly inside the frame (away from its edge), and its screen bo
+- 235: `_hit` 
+- 239: `_contact_ok` The ALLOWED_CONTACTS entry that covers this contact (None: a fault). An entry's optional sixth item caps how
+- 251: `_pop_ok` 
+- 256: `_group` 
+- 261: `_pair_overlaps` Every pair of solids (one from each) passing into each other: [(part a, part b, depth, middle point)].
+- 274: `run` Both tests over the film (or a stretch of it). Returns the faults: dicts with 'what', 't', 'names', 'text'.
+- 368: `_collisions` Overlaps tested at neighbouring moments joined into spans: one fault per pair per span.
+- 387: `_pops` 
+- 425: `_roster` Who is on screen in each shot, grouped (CROWD x 812 (far 790, full 22), ARV x 14, ...).
+- 453: `report` 
+- 472: HEAD (data)
+- 476: `check_lines` 
+- 480: `check` For a film's audits() (preflight.py): the faults as lines ('AUDIT: KIND: text').
+- 485: `sheet` A small frame at each fault, with the things involved outlined in red (one combined sheet).
+- 523: `main` 
+
+## beardkit.py (766 lines)
+- 48: HERE (data)
+- 51: NOSE (data)
+- 52: SKIN_AT (data)
+- 53: STD_EYE_CHIN (data)
+- 63: V_NAMES (data)
+- 66: `v_anchors` 
+- 70: `b_of_v` 
+- 79: `v_of_b` 
+- 88: `cartoon_edge` The cartoon face's half-width at height v (from patriots4's outline).
+- 103: `uv_of_ab` 
+- 114: `ab_of_uv` 
+- 125: `standard_face` The face turned level and scaled so the eye line to chin is STD_EYE_CHIN pixels; its points moved with it.
+- 147: `hair_score` 0..1 per pixel: how surely it is hair (differs from the clean skin in colour and is grainy).
+- 195: `class PhotoFrame` Photo pixels of the anchored frame (a, b) on one standard face.
+- 241: `grid_of` The hair score on the (a, b) grid, both halves (right, left), each cell the mean over a small window; and the
+- 262: `shapes_of` Outlines of the hair on the whole face (the right half's grid mirrored onto the left), each with its holes
+- 298: `analyse` 
+- 471: LEVELS (data)
+- 475: `level` 
+- 479: `moustache_depth` How far the moustache reaches up from the upper lip's top (b = 2) towards the nose's base (b = 1).
+- 488: `reads` What the photos show, in plain words, for Sam to confirm or correct (each line a switch for --says).
+- 513: `load` 
+- 518: `_col` 
+- 522: `_inside` 
+- 531: `_tufted` A closed outline as a row of small sharp tufts (Vance's approved beard): the ring is resampled at even
+- 562: `draw` Draw the facial hair on a face (patriots4 frame f, layout L) in house style. Call after the face's skin and
+- 650: `empty_face` The beard on an empty face (skin, ears, nose, lips) in the house style, for the check sheet.
+- 687: `class _BigFace` A plain front-on frame for the check sheet: u, v to pixels.
+- 701: `check_sheet` 
+
+## bench_draw.py (563 lines)
+- 27: HERE (data)
+- 31: INK (data)
+- 33: CAM4_0 (data)
+- 36: `colours` 
+- 45: `_box` 
+- 53: `_rod` 
+- 68: `_ball` 
+- 82: `hand_balls` The house circle hand (satire_style: centre 12 units past the wrist along the forearm, radius 26 units,
+- 94: `gun_mesh` The pistol (gun3d_film's blocks) with its grip in the gun hand, laid flat on his chest along k.aim.
+- 111: `scene` [(points (N,3) car frame, tris (M,3), part name per tri, object name)]
+- 137: `_proj` 
+- 148: `_fill` One object's triangles into the buffers, in order (speed-up step 5, chat 40): the same sums, in the same
+- 190: `raster` Depth (metres along the lens), part index and object index per dot (scale: supersampling). attrs: per-point
+- 224: `_raster_py` Depth (metres along the lens), part index and object index per dot (scale: supersampling). attrs: per-point
+- 279: PART_NAMES (data)
+- 284: PRINT_COLS (data)
+- 286: PRINT_ON (data)
+- 287: PRINT_PX (data)
+- 288: PRINT_AT (data)
+- 291: GUN_PARTS (data)
+- 292: PART_IX (data)
+- 293: INK_PART (data)
+- 295: _PRINT (data)
+- 298: `_print_tex` The print as a part-index picture (people_parts._leonida drawn through a pen that writes part numbers).
+- 329: `print_parts` Part index of the print at each rest point (front of the chest only), or -1.
+- 340: `ink` House outlines: a dot is ink where its neighbour (within `width`) is another object or part, or where the
+- 363: `crossings` Body points inside the car's solid boxes (the window's opening and the cabin's air are free), and the
+- 403: `compose` 
+- 417: `house_head` The house head (views.head_view as lying_flat draws seated Jason), alone on a clear layer: the full drawing
+- 452: `lay_head` The house head layer over img where nothing nearer than the head's depth is drawn (the roof rail in front
+- 468: `still` 
+- 494: `_subdiv` Each triangle into four (midpoints); points P and per-point values A follow.
+- 512: `export_blender` The same scene for Blender, in Blender's axes (car x, z, y): one OBJ per object kind with a material per
+
+## bench_pose.py (281 lines)
+- 23: HERE (data)
+- 27: MAN (data)
+- 28: PARTS (data)
+- 30: CHAIN (data)
+- 38: `_u` 
+- 43: `_align` The shortest rotation taking direction a to direction b.
+- 54: _REST (data)
+- 57: `jason_mesh` 
+- 84: GROUPS (data)
+- 87: `_group` 
+- 99: `part_at` The house clothes decided per dot from its rest-body point (rest: (N,3) MakeHuman decimetres) and its bone
+- 131: `_parts` House clothes on the rest body (MakeHuman decimetres, y up, face +z; pelvis 2.1, shoulders 7.1, head top
+- 162: `posed` The body on house skeleton k (lying.Body in the car's frame). Returns points (N,3) metres car frame, tris,
+- 219: `rest_attrs` 
+- 223: `car_window` The test space's car (Tulip numbers, gta_cars): boxes (name, part, lo, hi) in the car's frame. Only what
+- 240: `windscreen_frame` The windscreen's frame and the A pillars as thin solid rods (base z 0.80 at y 0.95 to roof front z 0.30 at
+- 252: `write_obj` 
+
+## benchmark.py (118 lines)
+- 25: HERE (data)
+- 26: ROOT (data)
+- 28: FONT (data)
+- 32: `_ref_path` 
+- 39: `faults` Rule 3's faults as lines (empty when every place is benchmarked and every item decided).
+- 63: `sheet` One sheet: a row per place with our frame, up to three references and the list, each item ticked or crossed.
+- 109: `main` 
+
+## body.py (892 lines)
+- 25: HERE (data)
+- 27: HEM (data)
+- 28: SANS (data)
+- 29: ANTON (data)
+- 30: CRANBERRY (data)
+- 31: OFFWHITE (data)
+- 34: PALE (data)
+- 35: PINK (data)
+- 36: OLIVE (data)
+- 37: BROWN (data)
+- 38: DEEP (data)
+- 39: NAVY (data)
+- 40: CHARCOAL (data)
+- 43: GOLD (data)
+- 46: `class Cam` World units are output pixels (1080 x 1920) at zoom 1; (cx, cy) is the world point at frame centre.
+- 58: `class Local` A person's own coordinates (neck base at 0, 0; head width about 150) placed into the world.
+- 71: `class Pen` Flat fills with clean black outlines. Line widths grow more slowly than the drawing, so small
+- 98: `canvas` 
+- 102: `gradient` A radial wash (the conference backdrop's magenta glow into deep red), filling a world box.
+- 121: `shade` 
+- 125: `text` Lettering in world units (backdrop slogans, banners).
+- 141: `dk` 
+- 145: `lt` 
+- 149: `wrap` 
+- 162: `title_lines` The title at the account's standard size: each line's capitals `cap` px tall (Listening & Learning's
+- 185: `head_outline` 
+- 194: `plain_hair_back` 
+- 210: `hair_front` 
+- 276: `beard` 
+- 311: `mouth_by_level` Pick a mouth shape from how loud the voice is right now: shut, then opening, then the full shout.
+- 322: `mouth` 
+- 362: `face` 
+- 446: `plain_head` The engine's plain head: tools' test people (a film's people come from the people kit: HEADS).
+- 463: `class Rot` A person's local frame, turned about a pivot (to tilt the head).
+- 477: `tilted` Draw a head part turned about the neck by sp['tilt'] (radians), so heads can tilt and sway (from Mossad).
+- 491: HAIR_BEHIND (data)
+- 494: `head` A look's own head (HEADS), else the plain head, turned by sp['tilt'].
+- 500: `hair_back` The plain head's hair behind the head; a look with its own head draws its own (HEADS).
+- 508: `hand` 
+- 512: ARM_TOP (data)
+- 515: `ink_units` The body's outline thickness in the person's own units (Pen.w grows slower than the drawing).
+- 525: FIGS (data)
+- 545: FIG_HEM (data)
+- 546: WOMEN_FIGS (data)
+- 549: `fig_half` The build's half width at height y (None: the house body's, as front_outline draws it). `hem`: the width at
+- 564: SEAT_HEM (data)
+- 565: SEAT_BACK_CORNER (data)
+- 568: `seat_hem` The hem width a person's outline ends on (None: the build's own).
+- 573: `trouser_seat` A short jacket: the body's outline below the jacket's hem painted in the trousers (the seat), its top edge the
+- 637: `_chaikin` Corners cut (n times), the ends kept: a smooth side from a few measured heights.
+- 648: `front_outline` The body's outline seen from the front (or the back): the collar, each shoulder sloping down and rounding over
+- 679: WOMAN_V (data)
+- 682: `_top_y` The body outline's top edge (the collar and the shoulder's slope) at x: the highest crossing above y 60.
+- 691: `_womans_neckline` 
+- 708: `plain_torso` 
+- 766: LAP_OPEN (data)
+- 771: `lap_open` Seated, knees apart, front view: the jacket's two front panels part below the button and curve away to the hem
+- 787: `torso` The body in its outfit, then the look's own torso pieces (TORSOS).
+- 795: `arms` Arm poses. front=False draws what sits behind the body, front=True what sits in front.
+- 817: `finger` One finger from point a in direction d.
+- 827: `pose_arms` 
+- 863: `person` Draw one person with the neck base at world (x, y) and scale s.
+- 879: `_house` The house limbs (limbs.py: one tube from shoulder to wrist, joined to the body's outline; legs curved through
+
+## branches.py (140 lines)
+- 28: HERE (data)
+- 29: ROOT (data)
+- 30: MAIN (data)
+- 31: DAYS (data)
+- 32: SKIP (data)
+- 35: `_git` 
+- 39: `fetch` Every branch tip, and the main line's history back DAYS + 2 days (a shallow copy otherwise knows only its
+- 54: `_blobs` Every file version (blob id) the given history ever held: work whose last version is here has been merged.
+- 60: `scan` [(branch, age in days, commit count, [files])] for branches with recent work held nowhere here, newest first.
+- 102: `line` 
+- 109: `unsettled` Listed branches (fresh scan) neither merged here nor named in the notes: the handover's refusal.
+- 115: `main` 
+
+## burnham.py (165 lines)
+- 39: HERE (data)
+- 41: HEM (data)
+- 42: SANS (data)
+- 43: ANTON (data)
+- 44: CRANBERRY (data)
+- 45: OFFWHITE (data)
+- 48: PALE (data)
+- 49: PINK (data)
+- 50: OLIVE (data)
+- 51: BROWN (data)
+- 52: DEEP (data)
+- 53: NAVY (data)
+- 54: CHARCOAL (data)
+- 55: FUR (data)
+- 56: FUR_D (data)
+- 57: FUR_L (data)
+- 58: STEEL (data)
+- 59: STEEL_D (data)
+- 60: LEATHER (data)
+- 61: CLOAK (data)
+- 62: GOLD (data)
+- 67: `class Cam` World units are output pixels (1080 x 1920) at zoom 1; (cx, cy) is the world point at frame centre.
+- 79: `class Local` A person's own coordinates (neck base at 0, 0; head width about 150) placed into the world.
+- 92: `class Pen` Flat fills with clean black outlines. Line widths grow more slowly than the drawing, so small
+- 119: `canvas` 
+- 123: `gradient` A radial wash (the conference backdrop's magenta glow into deep red), filling a world box.
+- 142: `shade` 
+- 146: `text` Lettering in world units (backdrop slogans, banners).
+
+## burnham_b.py (814 lines)
+- 40: `bee` Manchester's worker bee, as a brooch: a gold disc with a striped bee on it.
+- 51: `dk` 
+- 55: `lt` 
+- 59: `armour` One knight's kit. Pieces: helmet (bascinet, sallet or kettle hat, visor raised so the face shows),
+- 69: `helmet` 
+- 101: `crown` Our own crown: a bronze-gold circlet with upright points and a garnet at the front.
+- 125: `gorget` A steel collar of three overlapping lames round the neck.
+- 132: `pauldrons` Curved plates capping each shoulder: one dome with its lames scored across it (big pauldrons reach
+- 150: `steel_arm` A plate arm: rerebrace, a couter at the elbow (with a fan-shaped wing), a vambrace.
+- 166: `head_outline` 
+- 175: `hair_back` 
+- 191: `hair_front` 
+- 257: `beard` 
+- 292: `mouth_by_level` Pick a mouth shape from how loud the voice is right now: shut, then opening, then the full shout.
+- 303: `mouth` 
+- 336: `face` 
+- 420: `head` 
+- 440: `hand` 
+- 444: `arm` A sleeve from shoulder to elbow to wrist, drawn as two tapered pieces and a round elbow.
+- 460: `sword` A plain longsword held upright: steel blade, dark cross-guard, leather grip.
+- 475: `fur_mantle` A heavy fur collar over the shoulders, its lower edge in soft tufts.
+- 496: `torso` 
+- 601: `arms` Arm poses. front=False draws what sits behind the body, front=True what sits in front.
+- 630: `finger` One finger from point a in direction d.
+- 640: `gesture_hand` Hands that talk: a fist, an open palm, an accusing finger, a raised finger, air quotes, or a sword.
+- 675: `pose_arms` 
+- 718: `legs` 
+- 730: `person` Draw one person with the neck base at world (x, y) and scale s.
+- 744: BURNHAM (data)
+- 747: MINISTERS (data)
+- 760: KNIGHTS (data)
+- 773: MINISTER_ARMOUR (data)
+- 783: `armoured` 
+- 791: KING (data)
+- 794: `attendee` A random conference-goer, suited or casual (or, later, in furs).
+
+## burnham_c.py (565 lines)
+- 36: `backdrop` The stage wall: a magenta glow into deep red, HOPE AGAIN in big off-white capitals.
+- 45: `heraldic_bee` Manchester's worker bee, as a banner charge: gold and black, wings spread.
+- 66: `great_banner` A long cloth banner on a pole: deep crimson, a gold border, a swallowtail end, the bee in the middle.
+- 86: `lectern` 
+- 96: `rise` 0 while seated, 1 once on their feet (half a second to get up).
+- 101: `heads_from_behind` The audience seen from behind: rows of heads and shoulders, some hands up clapping (or swords).
+- 153: `clip` Paste a layer onto the picture, but only inside a world box (a screen, a window).
+- 164: `hall` The conference arena from the back: roof rigging, the big screen, banners, the far stage.
+- 225: `wrap` 
+- 238: `caption` Speech: bold white letters with a black outline, wrapped to 800 px, centred on x = 480.
+- 248: `shout` A shout: big Anton capitals, white, heavy outline, inside the safe area.
+- 264: `title_lines` The title at the account's standard size: each line's capitals `cap` px tall (Listening & Learning's
+- 287: `title` The cranberry-red title card, drawn fresh at full size, centred, top edge at 330 px, 720 px wide at most.
+- 309: LINE (data)
+- 313: `shot_stage` 
+- 341: WAVES_HALL (data)
+- 342: STAND_ROW (data)
+- 345: `shot_hall` 
+- 353: `shot_front_row` 
+- 384: `front_row_bg` The hall behind the front row, softly out of focus: suits clapping, or later furs and swords.
+- 398: `stage_lip` 
+- 406: `shot_miliband` The front row again: Miliband, in plate, gets to his feet and bellows. His neighbours clap on in suits.
+- 430: `shot_front_swords` From the stage: the whole hall in furs and plate, swords up, the front row in their own armour.
+- 452: `shot_knight` 
+- 479: `shot_king` Burnham in furs on the stage, lit from one side; zoom 0 = chest up, 1 = the final close-up.
+- 499: `sp_turn` A slow look to his left, a hold, then a slow look to his right.
+- 507: BOARD (data)
+- 522: `finish` 
+- 526: `main` 
+- 553: `_house_limbs` The house style is always on (Sam, 21 Oct: 'no future boxy arms in our videos'): the smooth arms and legs
+
+## burnham_film.py (541 lines)
+- 59: HERE (data)
+- 60: FPS (data)
+- 61: SR (data)
+- 62: SHOUT (data)
+- 65: LINE_FILE (data)
+- 66: SHOUT_FILE (data)
+- 67: SHOUTS (data)
+- 71: PIECES (data)
+- 72: CAPTIONS (data)
+- 79: SHOTS (data)
+- 81: SHOUT_AT (data)
+- 82: STARTS (data)
+- 83: DUR (data)
+- 84: CHANT_AT (data)
+- 85: BG_CHANT (data)
+- 88: `shout_len` 
+- 93: `load` Any sound file -> mono floats at 48 kHz.
+- 101: `speech` His line as the film plays it: the recording's pieces back to back, each untouched.
+- 114: `level_track` How loud his voice is at each frame (0-1), to move his mouth.
+- 122: LEVELS (data)
+- 125: `mouth_for` 
+- 139: HIP_R (data)
+- 140: ANDY (data)
+- 150: ANDY_LOOK (data)
+- 152: REST (data)
+- 153: SALUTES (data)
+- 161: `lerp` 
+- 165: `keyed` Hold each pose until just before the next, then move smoothly into it.
+- 187: `andy_arms` 
+- 195: `salute` At rest until the shout, then up into their salute, pumping while they shout.
+- 201: SHOUT_LV (data)
+- 204: `shout_level` How loud a shout is, u seconds after it starts (0-1), for the mouth.
+- 220: `chant_level` 
+- 224: `frame_image` 
+- 262: `render_frame` 
+- 273: `place` 
+- 281: `onepole_lp` 
+- 287: `bandnoise` 
+- 295: `reverb` A big hall: the dry sound plus a long, dark, decaying tail.
+- 310: `clap` 
+- 317: `applause` density(t) -> how many people are clapping at time t (each about 4.5 claps a second).
+- 333: `clink` Steel on steel.
+- 344: `drum` 
+- 353: `resonate` 
+- 359: `ensemble` A section of bowed or blown voices: each note doubled by slightly out-of-tune players.
+- 372: `choir` Low men's voices on a long 'aah'.
+- 386: `timpani` 
+- 395: `swell` 
+- 399: `regal` Original music for the close-up: ominous and royal, something huge and dangerous on its way.
+- 448: `normal` 
+- 452: `soundtrack` Voices exactly as recorded (only turned up or down); clapping; swords; the battle at the end.
+- 500: `write_wav` 
+- 508: `render` 
+- 529: `main` 
+
+## camfeel.py (220 lines)
+- 23: HERE (data)
+- 26: FAST (data)
+- 29: JERK (data)
+- 31: STILL (data)
+- 32: FELT (data)
+- 33: CUT (data)
+- 35: W (data)
+- 38: `_cam` What the check can read of whatever the film's cam_for(t) returns: ('2d', zoom, centre x, centre y) for B.Cam
+- 53: `_shot_at` 
+- 57: `sample` [(shot, [(t, camera), ...])] in film order, one entry per shot; None if the film has no readable camera.
+- 80: `_step` How the picture changes from camera a to camera b: (doublings of size, frame widths slid).
+- 96: `_speeds` Per step: (t, zoom speed in doublings/s, pan speed in frame widths/s).
+- 106: `moves` Each run of moving steps in a shot: dict(shot, t0, t1, kind, top, start, stop, at) (speeds in the units above)
+- 129: _SHARP (data)
+- 132: `sharp_spans` The times the acting list marks sharp: [(t0, t1, row text)]. A row marks the shots it names (a SHOTS name as a
+- 154: `faults` Rule 72: a camera move faster than FAST, or one that starts or stops suddenly (JERK), with no acting list row
+- 167: `_faults` 
+- 201: `main` 
+
+## castjudge.py (97 lines)
+- 14: HERE (data)
+- 15: ROOT (data)
+- 17: VIEWS (data)
+- 20: `sheet` 
+- 70: `record` Middle verdict of the judges per figure (by confidence signed by sex: man +, woman -), as castsheet reads.
+
+## castsheet.py (1076 lines)
+- 32: HERE (data)
+- 34: ROOT (data)
+- 35: BG (data)
+- 36: LIMIT (data)
+- 39: `class EdgeFault` 
+- 44: `_setup` 
+- 58: `draw` One person at `yaw`, full figure, on a big white tile; returns (RGB array, box (x0, y0, x1, y1)).
+- 70: `box` 
+- 78: `touches` 
+- 83: `pair` Front and three-quarter at one scale: [(array, box)], refused if either touches its tile's edge.
+- 95: `palette` The front's main colours inside its box (k-means on its non-white pixels), ink left out.
+- 110: `measures` For each colour: its top and bottom as heights over the box's FOOT (the feet, or the head crop's cut line:
+- 135: `compare` Faults between a front (array, box) and a three-quarter (array, box) of the same person at one scale.
+- 165: `match` 
+- 180: `_head` The head and shoulders: the figure's top down to 0.3 of its height (the hat, hair and collar).
+- 192: `sheet` 
+- 242: BOXES (data)
+- 245: `_refs` A reference photo per person: the people file's comment names it (`references/FILM/NAME*.jpg`).
+- 258: SELFTEST (data)
+- 259: CASES (data)
+- 267: `selftest` 
+- 314: SHAPE_VIEWS (data)
+- 315: BANDS (data)
+- 318: `_width_at` 
+- 326: `torso_shape` Chest, waist and hip widths of the person's torso in a view (body units), as the drawing makes it.
+- 337: `reads_as` 
+- 341: `front_widths` Bust, waist, hip over the outer shoulder (the arm tops: 2 (sw + 20.5)), at the measuring step's heights.
+- 350: `_measured` 
+- 356: `build_faults` One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build
+- 399: CROTCH_MAX (data)
+- 402: `crotch_line` An RGB picture of a standing figure's legs on white (feet at the bottom): the ink line running up from the
+- 438: `crotch_faults` Every standing person front and back: the line up from the crotch (crotch_line) under CROTCH_MAX.
+- 466: TEETH_MIN (data)
+- 470: `teeth_share` The teeth's share of the open mouth in an RGB picture (None: no open mouth).
+- 488: `doubled_points` A closed curve through the same point twice in a row overshoots into a spike (Sam's note 11, chat 7: "a stray
+- 503: R7_TEST_TROUSERS (data)
+- 504: R7_BOTTOM_SHARE (data)
+- 505: R7_EXAMPLES (data)
+- 511: R7_EXAMPLE_INK (data)
+- 516: `_near` 
+- 520: BALL_ROUND (data)
+- 523: `ball_knees` Trouser-coloured patches shut inside an ink ring and round: a knee drawn as a ball.
+- 545: `cloth` The trousers in a picture in each tone the kit draws them: their own colour, the far or under leg in shadow
+- 557: `no_bottom` The jacket's hem with no bottom under it: along the hem, the share of its width where the next thing below
+- 638: `unmark` Sam's pen marks taken off a marked picture: each marked pixel takes the nearest unmarked one's colour.
+- 647: R7_TONE (data)
+- 650: `leg_tones` The cloth's tones in a picture: [(brightness as a share of the trousers', share of the cloth's pixels)], the
+- 667: `one_tone` Two legs or the lap in one flat tone (R7 judges, chat 3: "the far leg merges with the near leg: one dark
+- 679: `seated_look` The faults a viewer would see in one seated picture (an RGB array). tones: the view shows two legs overlapping
+- 698: `seated_example_faults` The seated look run on each saved example (R7_EXAMPLES): every one must be caught.
+- 711: R7_POSES (data)
+- 712: R7_YAWS (data)
+- 715: `seated_look_faults` Every cast member drawn seated (R7_POSES, from the front, three-quarter both ways and the side), each picture
+- 766: `seated_faults` Every cast member seated (three-quarter both ways, the sitting kit's upright, which crosses a woman's legs):
+- 836: `teeth_faults` 
+- 862: JUDGE_MIN (data)
+- 863: JUDGES (data)
+- 866: JUDGE_FILES (data)
+- 870: `_same_outlines` Redraw the judge's outline sheet from the current drawing code (notes/learn/kemi-build/judge.py, its fixed
+- 894: `_same_outlines_any` castjudge.py's outlines redrawn from the current code (its fixed shuffle, the key kept) match the judged sheet
+- 919: `judge_faults` OFF by default (Sam, 28 Nov: "Shall we get rid of the gender check? ... I can simply check myself" - Y). The t
+- 974: `_n5_picture` The saved n5 picture's own front figure: hip over waist of its silhouette (the head and feet left out by the
+- 990: `build_selftest` Trusted only when it catches Sam's notes 5 and 7 and passes Lucia (a woman) and Blair (a man).
+
+## catalogue.py (246 lines)
+- 34: HERE (data)
+- 36: FONT (data)
+- 37: TILE (data)
+- 40: ENTRIES (data)
+- 94: SECTIONS (data)
+- 97: `draw_one` Draw entry k to the file `out` (run in a process of its own).
+- 132: `_tile` 
+- 150: `sheet` 
+- 186: `faults` Each entry's file exists (a catalogue that points at nothing is worse than none).
+- 193: SAME (data)
+- 200: STOP (data)
+- 211: `_words` 
+- 215: `find` The kit catalogue's rows that best match plain words: [(score, what it is, where it lives)]; only rows scoring
+
+## checkreplay.py (315 lines)
+- 27: ROOT (data)
+- 28: OUT (data)
+- 29: PREFIX (data)
+- 30: SKIP (data)
+- 31: LINE (data)
+- 32: NUM (data)
+- 35: `git` 
+- 39: `branches` 
+- 51: `_film_files` 
+- 59: `overlay` A throwaway copy of the main line with the film's files as BRANCH left them. Returns its folder.
+- 74: TIMED (data)
+- 77: `head` The check a fault line belongs to: the words before the first ':' (a quoted bit and a bracket dropped, counts
+- 90: `parse` Fault lines -> {check: [fault, ...]}.
+- 100: `regroup` Old records were grouped before change 3; group their lines again by today's head().
+- 108: `broken` change 3: a run is broken only when it listed no fault at all and crashed or timed out. Before, any run whose
+- 115: `_key` 
+- 119: `run` 
+- 148: `table` 
+- 196: `test` 
+
+## clipcheck.py (509 lines)
+- 82: HERE (data)
+- 86: U (data)
+- 87: SOLE (data)
+- 88: TOUCH (data)
+- 89: ORDER_TOL (data)
+- 90: SPEED (data)
+- 91: SCREEN (data)
+- 94: `class Solid` kind 'capsule' (a line from a to b, radius r; a sphere when a == b), 'box' (corners a, b) or 'card' (a flat
+- 111: `capsule` 
+- 115: `sphere` 
+- 119: `box` 
+- 123: `card` 
+- 128: `bounds` The box (lo, hi) round a solid.
+- 139: `_seg_seg` The shortest distance between two segments (Ericson, Real-Time Collision Detection 5.1.9).
+- 163: `_seg_box` Distance from a segment to a box (sampled along the segment: plenty for people-sized things).
+- 173: `_card_dist` Distance from each point (N x 3) to card c's rectangle (its middle sheet, before its thickness).
+- 183: `_card_grid` 
+- 188: `_seg_pts` 
+- 193: `_box_dist` 
+- 198: `overlap` How far two solids pass into each other (metres; <= 0 means apart, the gap between them).
+- 220: `person_solids` A person's solids from their views.py pose: j is the joints (person units: x across, y down from the neck, z
+- 260: `_match` 
+- 264: `_allowed` 
+- 271: `_times` 
+- 277: `_shot` 
+- 281: `solid_faults` Pass-throughs: the first time each pair of owners overlaps (the parts and how deep).
+- 299: `motion_faults` Teleports (a part faster than it can move), contacts that never touch, stumbles that stop, pushes the wrong wa
+- 354: `_alpha` 
+- 362: `order_faults` Drawing order on screen, and swaps front to back that make a part jump between frames.
+- 413: `flip_faults` Rule 57: nothing flips from in front to behind (or back) between two frames of a shot unless planned. Checks
+- 441: `haze_faults` Rule 57's draw order, the haze (critic bench, 14 Nov; Remakes note 73: the near flower box was drawn before
+- 470: `in_shot_faults` 
+- 489: `run` 
+
+## collars.py (53 lines)
+- 10: INK (data)
+- 13: `_arc` A shallow curve from (x0, y_end) to (x1, y_end) through (mid, y_mid): a ring's near edge.
+- 22: `stand_band` Draw the band. opening: x of the fastening on the near side (None: centre front; back views have none).
+
+## costline.py (100 lines)
+- 24: DIR (data)
+- 25: ROOT (data)
+- 27: MARK (data)
+- 29: `line` 'film so far X% of a week'.
+- 36: `record` Record the line (ledger + notes), quietly. Returns None (nothing is ever shown).
+- 54: SHOW_FILE (data)
+- 57: `shown` Films Sam asked to see the cost line for after every chat (one name a line in notes/cost-line-to-sam.txt).
+- 66: `for_sam` The plain line for Sam: the film's cost so far against the plan, the last chat's cost, where most of it went.
+- 81: `faults` For handover.py end: the line is recorded here; for a film Sam asked to see (Sam's Y, 28 Nov), the line to put
+
+## cover.py (706 lines)
+- 32: HERE (data)
+- 35: LENS (data)
+- 36: ORDER_TOL (data)
+- 37: MIN_PX (data)
+- 38: FLAT (data)
+- 39: REST (data)
+- 40: TORSO (data)
+- 41: HAND (data)
+- 42: TEXT_KINDS (data)
+- 46: `class _Rec` 
+- 58: REC (data)
+- 61: `recording` 
+- 65: `begin` 
+- 75: `end` 
+- 89: `view` 
+- 94: `_diff` (box, mask, pixels) of what changed between two images of one size; None if nothing did.
+- 108: THROUGH (data)
+- 112: `through` Whoever is drawn inside is seen through an opening (a doorway) and clipped to it by the painter: the wall and
+- 125: `mark` How many things are recorded so far (pass to clip_since after drawing through an opening).
+- 130: `clip_since` Everything recorded since mark() n was later cut to `mask` (an L image or array the picture's size, 255 kept) 
+- 147: `_add` 
+- 157: `piece` One places piece painted onto img (places.painter calls this).
+- 184: `thing` A film's own set piece drawn by hand, at its depth (metres from the lens).
+- 198: `person` A film's own person at `depth` m from the lens. Drawn by the people kit (views.person), the arms are split off
+- 221: `_tap` views.person's tap: start, mid (the body drawn so far), head/head_end. Each arm is recorded by _arm (drawn
+- 283: _ORIG_ARM (data)
+- 286: `_arm` views.arm while recording: the arm drawn alone on a clear layer too, so its own pixels are known even where
+- 315: `_merge` The same thing recorded twice in a frame (a layer painted again) becomes one, its masks joined.
+- 337: `_over` Pixels where b shows over a in the frame (and a over b): only pixels where their colours differ count.
+- 374: `_solid` m eroded by n pixels: what is left of a mask once thin lines and edges are taken off.
+- 386: `_excused` A flat thing lying on a surface (papers, a folder) under something resting on or above that surface: the
+- 398: ROOMS (data)
+- 399: OPENINGS (data)
+- 402: `_hit` How far along the lens's line through screen point (X, Y) (1080 x 1920 px) it first meets this piece's box
+- 424: `_turned_faults` Angled cameras: where a later-painted piece covers an earlier one, the lens's line through those pixels is
+- 463: `faults` [(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen.
+- 488: `class _Part` 
+- 498: `picture_fn` 
+- 505: `record` (records, frame as an array, blind people) for film time t.
+- 517: `survey_record` kitinputs' survey: who is drawn at t (screen box, scale, yaw, depth), the places view painted, and every
+- 532: `_one` 
+- 540: `_one_at` 
+- 550: `cover_faults` (faults, untested): the clipping check on the recorded drawing; untested names the shots where people were
+- 587: `read_boxes` For the render (film_engine records each drawing in 'read' mode): [(name, x0, y0, x1, y1)] at 1080 x 1920,
+- 598: `keep_clear` 
+- 610: SIDE (data)
+- 611: COVERED (data)
+- 614: `readable_faults` Captions (as finish.py draws them) and the Hook Text against each listed thing's box on the frames the render
+- 666: `set_faults` The cover check on a set alone (Patriot 5, 28 Nov: set stills were never checked, only a film's frames): the
+
+## critique.py (959 lines)
+- 64: HERE (data)
+- 65: ROOT (data)
+- 67: PACKS (data)
+- 68: CHECKLIST (data)
+- 69: PARTS (data)
+- 70: OPENING (data)
+- 78: HELPER (data)
+- 79: READ_ONLY (data)
+- 80: LINE_RE (data)
+- 83: `_font` 
+- 92: `lines` {id: (section letter, text without Tool)} in file order.
+- 102: `checklist_for` checklist.md for the helper: section A plus the parts asked, nothing for Claude.
+- 120: `applies` The line ids the helper must answer on this panel: A plus its parts.
+- 128: `_frame` 
+- 133: `_panel` 
+- 138: `people_boxes` [(name, screen box)] of every person on screen at t, from the film's scene(t) and cam_for(t) (audit.py's
+- 153: `closeups` Sam, 14 Nov (critic bench: Blessed 4 -> 7 caught with them): every person in a full-frame panel gets a detail
+- 200: `_numbered` 
+- 210: `look_sheets` 1-look.jpg (and 1-look-2.jpg...): numbers only, frames 270 px, details 540 px, rows at most 1080 px wide.
+- 238: `_row` 
+- 248: `check_sheet` check.jpg (check-2.jpg...): each panel (left, numbered) beside its references at the same height.
+- 275: `set_sheet` sets.jpg, line S6 (critic bench, 14 Nov; Remakes note 75: a banner behind Link in one wall shot and not the
+- 308: `_film_module` The film's code by its ledger name (protest-tiers -> protest_tiers). A film with no single module (its stages 
+- 318: `before_dir` 
+- 322: `before` Save the frames each note touches, before any fix (step 5 of the design).
+- 333: `pairs` beforeafter.jpg: one row per note: Sam's marked picture (if sent), before, after: the same box, same scale.
+- 363: `hunts` (recorded passes of this round and stage, pack folders here made for it and never recorded).
+- 376: `third_hunt` Rule 89 (Sam, 11 Nov): two hunts a stage, each ONE pack for the whole stage. The reason to refuse, or None.
+- 389: `_next_pass` The next pass number: past the pack folders here AND the ledger's recorded passes (chat 16, protest-tiers:
+- 399: `brief_md` 
+- 420: STEP1 (data)
+- 431: STEP2 (data)
+- 456: NOTES_PART (data)
+- 463: `agent_line` The one line the chat hands to the Agent tool: the lightest kind that sees pictures AND writes its answer.
+- 472: `pack` 
+- 525: `_nums` '1, 4-6' -> [1, 4, 5, 6]
+- 533: `_span` [1, 2, 3, 5] -> '1-3,5'
+- 544: FAULT_RE (data)
+- 548: `parse` result.md -> {'panels': {n: {id: ('ok'|'FAULT'|"CAN'T TELL", words)}}, 'sections': set of headings,
+- 597: `check_answer` The reasons record refuses (empty: whole). look.md before result.md; every panel looked at; every line that
+- 633: `record` 
+- 672: LIBRARY (data)
+- 673: LIB_HEAD (data)
+- 676: `library` Job J: a clean pass files each panel marked "new": NAME (a person, prop, set or move built for this film) in
+- 701: `false_alarm` 
+- 713: `_last` 
+- 723: `status` (ok, line) for pre-flight: the round's last pass has no FAULT, or it was hunt 2 and its faults are `fixed`.
+- 740: `checks_line` Job C 1 (Sam, 13 Nov): every critique fault still open, as the ready "Checks:" line for Sam's message (CLAUDE.
+- 753: `fixed` Hunt 2's faults were fixed as one list: say what changed. Hunt 1's faults are checked by hunt 2 instead.
+- 778: `_name` 
+- 794: `_ycc` 
+- 800: `palette` Lines for each main colour of ours (at least `share` of what is not its plain background) that under `seen` of
+- 829: `palette_faults` 
+- 839: FAULTY (data)
+- 840: FINE (data)
+- 843: `_run` (exit code, the output's fault lines only): rule 19, the rest is never printed.
+- 854: `redo` Draw, check, and ONE sheet of only the changed panels. Returns (changed panel numbers, fault lines, sheets).
+- 895: `where` Every named thing per shot, from the film's draw_order(t), sampled every frame; flags a thing that starts or
+- 931: `main` 
+
+## dearest.py (253 lines)
+- 32: ROOT (data)
+- 36: PROPS (data)
+- 37: OLD (data)
+- 48: STATEMENT_1 (data)
+- 52: `named_of` One row -> {thing: % of a week}; the parts add up to the row's cost.
+- 63: `_search_thing` An older row's search entry [step, film/other, where, files, pattern, ...] -> a named thing.
+- 75: `_old_parts` An older row (before 21 Nov) has only the coarse split. Its search results are shared out over the searches it
+- 94: `rows_for` 
+- 108: `rank` [(thing, % of a week, chats touched)], dearest first, and the total.
+- 120: `report` 
+- 138: `suggestions` The five named things to put to Sam, numbered as --open takes them.
+- 144: `open_top` Each thing Sam picked opens as a proposal (step 1 of the route: problem and facts only).
+- 181: `_open_already` A dearest proposal on the same thing still open (the week's ranking never doubles the film-end one).
+- 190: `test` 
+- 234: `main` 
+
+## disguise.py (262 lines)
+- 23: HERE (data)
+- 30: ORANGE (data)
+- 31: STRAP (data)
+- 32: VIEWS (data)
+- 36: `_clip_y` The polygon cut to the band y0 <= y <= y1 (Sutherland-Hodgman on two horizontal lines).
+- 53: `_grow` Each point pushed d away from the polygon's middle (a vest is thicker than the cloth under it).
+- 65: `_span` (left, right) of the polygon at height y.
+- 75: `life_jacket` 
+- 130: `puffer` The quilting: stitched bands across the body, bowed a little (each band puffs out).
+- 143: `hood` A hoodie's hood lying back: a soft roll round the back of the neck, its edge showing over the shoulders.
+- 159: `blanket` Head prop (drawn after the arms): the blanket over both shoulders and round the upper arms to the elbows,
+- 184: `_patterned` A piece of the blanket: the shape, then white bands and a zig-zag across it, kept inside.
+- 219: `beads` Prayer beads hanging from one fist: a loop of small beads, a longer marker bead and a short tassel.
+- 235: `dress` kit: dict of what this person wears (life, puffer, hood, blanket, beads, niqab, kufi). The head pieces go on
+
+## ed.py (477 lines)
+- 42: HERE (data)
+- 44: DUR (data)
+- 45: AUDIO (data)
+- 46: FONT (data)
+- 47: _WD (data)
+- 50: INK (data)
+- 51: SKIN (data)
+- 52: SKIN_D (data)
+- 53: GINGER (data)
+- 54: GINGER_D (data)
+- 55: LILAC (data)
+- 56: LILAC_D (data)
+- 57: TROUSER (data)
+- 58: TATS (data)
+- 61: `smooth` 
+- 66: `speaking` 
+- 73: `class Cam` Slow push-in from the middle of the stadium towards his face.
+- 87: `class Pen` 
+- 109: `glow` A soft pool of light.
+- 119: `spotlight` A single cold spotlight falling from the rig above onto him.
+- 129: `stage` 
+- 146: `audience` Below the stage lip: a dark sea of heads, a few phone screens glowing.
+- 165: `mouth_shape` 
+- 172: HARD (data)
+- 176: `soft` A painted shadow or highlight: one flat, hard-edged shape (ed.HARD); blurred only when ed.HARD is False, on a
+- 204: `bent_check` A check (or stripes) printed on cloth round a body, not flat on the screen (Job K, proposal 4: a flat grid
+- 233: `curve` Catmull-Rom through the points, CLOSED (the end joins back to the start): for shapes with an outline (a face,
+- 247: `open_curve` Catmull-Rom through the points, end to end, stopping at the last point: for limbs, antennae, tails, wires and
+- 261: `oval` 
+- 265: `ed` Drawn in the later deadpan style: real proportions, almond eyes with small pupils, fine lines, soft shading.
+- 405: `subtitle` 
+- 430: `render` 
+- 448: `main` 
+
+## facehouse.py (382 lines)
+- 100: HERE (data)
+- 102: ROOT (data)
+- 108: `curve` The closed curve, through each point once: ink.curve drops repeats itself now (R8 A4, 27 Nov).
+- 118: `pick_dir` Where a face's pick lives: Sam's pick (references/faces/NAME/pick), or `src`, facepick's own folder while he
+- 124: `pick_file` 
+- 128: `load` Sam's pick: its tuned measures, colours, glasses, age-line strengths and eyes; `variant` A, B or C draws that
+- 140: TV (data)
+- 143: `_skin_rows` One front photo's face, row by row: the face-skin's half width at each TV row and the chin's foot, in the
+- 165: `trace` The face's outline traced off the person's front photos (Sam, chat 9: "looking at your face on references
+- 183: `overlay` Each front photo with the traced outline (yellow) and the house outline it replaces (thin blue) laid over.
+- 211: HOUSE_SKIN (data)
+- 222: HV (data)
+- 223: OVAL (data)
+- 227: `_poly_halfw` A closed outline's half width at each row (nan where it does not reach).
+- 240: `_head_rows` One front photo's head, in the house's face units (0 the mesh's forehead point, 1 its chin, upright): per HV
+- 291: EAR (data)
+- 294: `_canon_oval` The average face's edge (MediaPipe's canonical face), half width per HV row in the same face units.
+- 303: `measure_head` The head's whole shape off the person's front photos (chat 16), saved into the pick as 'head': per row the
+- 330: `head_overlay` Each front photo with the drawn head laid over: the face outline (yellow) and the hair's edge (cyan).
+
+## facehouse_b.py (971 lines)
+- 51: `_photo_brows` One front photo's brows: each brow's MIDDLE LINE over the eye's middle above the upper lid (159 / 386), and
+- 98: SHARP (data)
+- 101: `browcheck` The drawn brows against the person's own (chat 10, Sam on Kemi: "her eyebrows are really far from her eyes";
+- 165: `house_tone` The photo's colour moved k of the way to the nearest house skin tone at the same lightness (the house is
+- 180: LOOKS (data)
+- 185: EYE_OPEN_MIN (data)
+- 187: LID0 (data)
+- 190: `face_layout` The layout the head is drawn on: the pick's measures, the brows kept their measured height above the lid AS
+- 212: `_cheek` The face's widest half width from the temples to the jaw (the cheeks), from (v, half width) rows.
+- 217: `feature_scale` Chat 17: the face's width against its features. The features are laid out on the pick's face_wide; the drawn
+- 235: SHAPE_PUSH (data)
+- 239: PROP_ROWS (data)
+- 240: SQUARE (data)
+- 243: `proportions` The drawn head's proportion factors from the person's card (z-scores against real faces, likeness.py): the
+- 257: `_smooth` 
+- 262: `drawn_head` The measured head (measure_head()) as the drawing uses it: rows (v, face half width, silhouette half width),
+- 289: SKIN_BIAS (data)
+- 295: HEAD_EYES (data)
+- 296: EYE_OPEN_HEAD (data)
+- 299: `_sil` The head's measured silhouette (hair and skin) half width at row v.
+- 305: `_brow_gap` The drawn brow's middle line over the eye's middle, above the drawn upper lid, in eye widths.
+- 315: `_peak` Where the brow peaks (eye widths out from the eye's middle): the photos' own (browcheck()) where measured.
+- 321: `house_head` The people kit's head part 'house': sp['kit_house'] holds the pick (load()), the look and the hair piece.
+- 330: `_head` 
+- 401: `_focus_room` How far the far eye, brow and lens may slide under focus: the outline's half width at the eye line less the
+- 414: `ears` The house ears (FA.ears); `ear_k` in the person's lines (Milburn chat 5, McFadden's): bigger, standing out
+- 427: `_ear_L` The ears sit on the face's edge: the measured head's own (chat 17: on the house width they hid behind the
+- 433: `_eye` The person's own eye line (eye_scale, liner), else the measured head's (HEAD_EYES), else the house's.
+- 440: `stubble` A measured beard as the house draws stubble (blessed_walliams.beard made general, chat 13): a shade of the
+- 475: SHORT_BEARD (data)
+- 479: `beard` The pick's beard: a solid short full beard where its lines say style 'short' (new picks since B1), else the
+- 485: `short_beard` B1 (replay test 2, Sam's Y, 27 Nov: El-Sayed's beard drawn as stubble with skin through it read grey-brown at
+- 555: `lashes` Long dark lashes along each upper lid, longest at the outer corner (chat 8: Burnham's, the cartoonists' cue);
+- 571: `sockets` The socket shade (the test's, kept for the 'detail' look): one flat crescent of darker skin under the brow,
+- 584: `_swept_shapes` The swept hair's pieces in face units: the two clipped sides, the cap (tufted top and fringe) and the light.
+- 611: `_swept_measured` Chat 16: the swept hair on the head's measured shape: the cap's outer edge the photos' silhouette from the
+- 656: `class _Squeeze` A face frame whose rows above `v0` are squeezed by k towards it (the house hair's strokes on a shallower or
+- 675: `_swept_strokes` The strokes brushed up and over, the light on the quiff, the grey flecks (the look 'detail').
+- 697: `swept` Short, thick hair brushed up and over to our right into a low quiff (Walliams' hand-made hair, made general):
+- 708: `bald_shapes` Milburn chat 5 (McFadden): a bald crown, the hair a short clipped fringe at each side from the temple
+- 722: `bald` The bald piece: the side fringes (bald_shapes) and a soft shine high on the dome, to our left.
+- 735: `bob_shapes` Brexit Is Done (23 Nov, May): a short layered bob. The mass from a full crown down both sides over the tops of
+- 765: `_bob_strokes` The layers: strokes from the parting sweeping across the fringe and down each side, alternating light and dark
+- 787: `bob` 
+- 793: `earrings` Pearl studs at the lobes (`pearls` in the person's lines), drawn over the hair; turned, only the `near` side's
+- 805: `hard_hat` Brexit Is Done (23 Nov, Kemi on site): a white safety helmet sat on the hair, its brim at the forehead
+- 823: `_hard_hat_parts` 
+- 834: `turned_hat` The helmet from any turned view: a shell over the head's rings (each ring 1.18 times out, an ellipsoid from
+- 890: `back_shapes` Brexit Is Done (23 Nov, Blair): grey hair brushed straight back off a high forehead, the temples receded
+- 912: `_round_strokes` The hair's strokes on the side and back of a turned head, drawn on the hair's own surface (turnhead.hair_point
+- 953: `_back_strokes` Combed straight back: strokes from the hairline up over the crown, fanning to the sides.
+- 966: `back` 
+
+## facehouse_c.py (1236 lines)
+- 54: `pick_hair` The hair Sam picked, measured off the pick's picture (facepick traced it from the photos; chat 7, K1: the
+- 88: `face_outline` The face's outline (fractions, crown first, round by our right): the house's (PP._outline, from the measured
+- 132: `_face_u` The face outline's half width at row v (our right side).
+- 139: VJ (data)
+- 140: VS (data)
+- 143: `_hair` The braids' shape: the measured hair (pick_hair) or, without one, a round cap; kept per head.
+- 164: `_out` 
+- 168: `_resample` A path resampled to n points evenly along its length.
+- 176: `_crown_paths` The crown's two edges (our right side), each from the parting to the curtain's top at VJ, resampled to the
+- 189: `_edges` A curtain's inner and outer edge (our right side) at each row VS: the inner edge on the cheek and jaw's ink
+- 200: `_band` Plaits as bands across a strip whose edges are P(0) and P(1) (P(a) a path from top to bottom): a dark line
+- 225: `_looks` 
+- 231: `braids_behind` Behind the face: the plaits that fall behind the neck (the photos: dark between the curtains, never the
+- 255: `braids` Box braids, all one piece over the face (K2, Sam 14 Nov: "her plaits go all the way to the top ... always the
+- 285: `_strands` Long straight hair's strands (B2): n long lines down a strip whose edges are P(0) and P(1) (P(a) a path from
+- 296: `_long_tones` 
+- 302: `_long_tips` The straight cut across a curtain's foot, from its outer corner a to its inner corner b: a few short points.
+- 308: `long_hair` B2 (replay test 2, Sam's Y, 27 Nov: Ocasio-Cortez came out in May's bob; no piece for long straight hair).
+- 332: `glasses` The measured frames (face tool: each lens's centre, width, top and bottom in eye widths) in house ink: a
+- 368: `age_lines` The measured age lines (agelines' strengths) drawn the house way, the hand-made Walliams' smile folds and
+- 420: HAIR (data)
+- 423: `hair_fit` Replay test 2 (Sam's Y, 27 Nov): Ocasio-Cortez's long straight hair has no piece, and the plan only found out 
+- 437: TURN_PROF (data)
+- 445: `class _Screen` A frame that leaves points as they are: _band() drawn on paths already on screen (a curtain seen turned).
+- 451: `_turn_key` 
+- 457: `_turn_mood` 
+- 465: `_turn_mouth` 
+- 475: `_turn_face` 
+- 482: `_turn_over` 
+- 488: `_turn_hair` 
+- 503: `hair_shell` The front hair piece's outline as half widths row by row [(v, half width)], crown down to `upto`: the turned
+- 522: `_turn_hair0` 
+- 564: `_turned_braids` The plaits from three-quarter, the side and behind: the crown's mass (the front's crown band carried round)
+- 648: NECKS (data)
+- 652: `_long_turned` B2 turned, hunt 2 (rule 89 critique r1: from behind the long hair read as a HOOD, a band across the crown
+- 804: `_outside` draw(pen) kept OUTSIDE the head's outline (poly, head units): what hangs behind the far cheek.
+- 818: `_turn_widths` The face's half widths the turned views go round on: the measured head's drawn outline (chat 17: the turned
+- 825: `_turn_person` 
+- 843: `install_turned` Once: a house head's turned views (three-quarter, side, three-quarter behind, behind) through its own turnhead
+- 864: `caricature` The caricaturist's push (chat 8, Sam: "we are allowed to play with face shapes in the house style"): each
+- 872: `person` The engine's person (views.person) for one picked face in one look, on the people kit's body; `src` and
+- 911: CAST (data)
+- 934: `install` 
+- 942: `dome_faults` Rule 49's head-shape step (Milburn note 4, 17 Nov: Pat McFadden's bald dome passed the likeness test at 62% an
+- 973: `line_faults` Brexit Is Done note 21 (Sam, 26 Nov): "Kemi, the lines around her mouth and eyes make her look less like the
+- 1000: `doll_faults` Brexit Is Done note 20 (Sam, 26 Nov): "make sure Tony matches the house style: if you look at previous
+- 1040: `draw` One head and shoulders, front on, on white: the people kit's person with the house head. `lines`: the
+- 1064: `turns` Each person turned (front, three-quarter, side, three-quarter behind, behind), head and shoulders, big enough
+- 1097: `compare` The whole-head sheet (chat 16): two front photos, a head Sam knows (`beside`: a people-file entry such as
+- 1162: `sheet` The design sheet: each person's front photo, the face tool's pick as Sam chose it, then each house look; the
+- 1208: KEPT (data)
+- 1218: `_fit` 
+
+## facehouse_d.py (287 lines)
+- 25: `_talk_level` How far his jaw is open behind the knit (0 shut .. 1 wide), from the mouth shape the film gives him.
+- 34: `_slot_uv` The eye opening in face units: a soft-cornered band from above the brows to under the eyes, out past the
+- 51: `_knit` outer, slot: polygons in pen units (slot may be None); ribs(pen) draws the ribs; mouth: a polygon of the jaw
+- 109: `_mouth_uv` The jaw working under the knit: a soft dark hollow over the mouth, taller as it opens.
+- 116: `balaclava_front` 
+- 141: `balaclava_turned` 
+- 197: `_veil_uv` The niqab's outline in face units: over the crown a little above the knit, down past the ears, flaring onto
+- 205: `niqab_front` 
+- 219: `niqab_turned` 
+- 242: `kufi_front` The cap follows the knit's own crown (the balaclava's top curve), a touch bigger, down to a third of the way
+- 260: `kufi_turned` The head's turned outline above the cap's foot, pushed out a little from the head's middle: it hugs the
+
+## facepick.py (1059 lines)
+- 58: HERE (data)
+- 64: FONT (data)
+- 65: KEYS (data)
+- 66: GAIN (data)
+- 67: ROUNDS (data)
+- 68: POP (data)
+- 69: SC (data)
+- 75: `_split` 
+- 82: `card` The card (likeness.analyse on the front photos) and the measures it is unsure of, most distinctive first.
+- 94: `photo_frame` The first front photo's segmentation crop and the affine that takes the cartoon face's (u, v) into it:
+- 113: `_uv_to_photo` 2x3 matrix: canvas pixel (X, Y) -> segmentation crop pixel, for this head's layout L.
+- 131: `_warp` A 0/1 mask from the photo's segmentation, laid on the canvas and smoothed into a flat shape.
+- 141: `traced` The masks the head is built on: hair (this person's own, not a neighbour's), body skin, clothes, glasses.
+- 151: SKIN_BAND (data)
+- 154: `face_skin` The photo's skin colour (raw): B4 (replay test 2, Sam's Y, 27 Nov: El-Sayed came out pale; the four small
+- 175: `colours` Flat house colours measured from the photo: skin (face_skin: the whole face; whole=False the old cheek
+- 205: `_tone` A photo colour made flat: lifted, and its saturation scaled (likeness._flat always adds 15%, which turns
+- 213: `_eye_photo` One front photo's eyes: the dark share of the eye opening (iris and lash shadow: hooded, dark eyes read near
+- 240: `eye_look` How dark and deep-set the eyes read, from every front photo (the median), as the extras draw them after the
+- 259: `_sockets` The socket shade: a flat crescent of darker skin from the upper lid up to under the brow (house style: one
+- 273: `_hair_tones` The hair's colours: the top's (its mean, so salt-and-pepper reads as the grey it is, not black) and, when
+- 292: `_strands` A few strand lines in the hair's mass above the face: arcs following the hair's outline a little inside
+- 316: `braid_score` How braided the photo's hair is: the fine light-dark ripple inside the hair below the eyes (each braid's
+- 333: BRAID_FINE (data)
+- 337: `braided` Braided hair: the ripple strong against the hair's brightness spread (braid_score over 0.45) AND strong in
+- 344: `_braids` Braids, house style: below the brows, columns of small stacked chevrons down the hair (each a plait); over
+- 374: `_ink_edge` The ink line round a flat shape: the mask grown by a line's width, minus itself.
+- 381: `_paint` 
+- 390: `class Cam` 
+- 398: `_grey_sides` Greying temples: the lighter colour blended in softly over both sides of the hair below the temples (the
+- 412: `_face_mask` 
+- 418: `draw_head` One head, front on, on a white canvas: traced shoulders, neck and hair; the measured face; then (extras)
+- 492: `glasses_of` Each lens's frame from the photo's accessory mask, as a box relative to its eye (in eye widths), or None.
+- 516: `draw_glasses` Thick flat frames (house style): a rounded box round each eye, sized and placed in the CARTOON's eye widths
+- 543: `_devs` 
+- 551: `verdict` likeness.check's own verdict, worked out here on the same numbers (so the tuning aims at what is judged):
+- 575: `response` How the drawing answers each of its 16 settings (once per person, ~16 s): the average head drawn and
+- 601: `_solve` The settings (in spreads) whose predicted reading J x + off best meets the target, with nothing predicted
+- 624: `tune` A small search, judged by verdict() exactly as the check judges (the face finder reads cartoons jumpily: a
+- 689: `_font` 
+- 693: `_face_tile` 
+- 704: `_head_tile` The head cut the way the photo tiles are: padded round a face box, so sizes compare. All three heads share
+- 717: `_phone` How a tile looks on a phone with the face this many pixels tall in a 1920-tall video (then enlarged x2
+- 725: `house_heads` A, B and C drawn the house way (facehouse, chat 13): what a film will draw, so Sam picks the head he will
+- 739: `sheet` 
+- 797: GENERIC (data)
+- 800: THINGS (data)
+- 803: `_who` Who a reference photo shows: a faces pack's folder name, a likeness folder's letter, else the first name in
+- 819: `_others` Other people's front photos from EVERY film's references (any '*front*' photo: the faces packs, the
+- 835: `make` 
+- 937: ROOT (data)
+- 940: `_rel` A photo argument stored from the project's top folder, so redraw works from any folder (Burnham's pick held
+- 948: `_find` 
+- 955: BEARD_MIN (data)
+- 958: `_beard_word` What the pick keeps of the beard for the house head (facehouse.beard): its colour, how much of the lower
+- 978: `_beard` The beard from every front photo. beardkit keeps what matches its FIRST photo, so a shaven first photo drops
+- 992: `redraw` The picked heads drawn again from NAME-pick.json's measures with today's extras (glasses, beard, age lines,
+- 1016: `_check` likeness.check's own verdict on the clean head (as rule 49 runs it), read back from its printout.
+- 1038: `_says` 
+
+## faces.py (374 lines)
+- 20: `blend` 
+- 24: `dk` 
+- 28: `clip_convex` The part of a shape inside a convex window (Sutherland-Hodgman): an iris kept inside its eye.
+- 58: `eye` One opening between two lids, the iris cut to it (no line ever crosses the white). st: lid (0 open .. 1 shut),
+- 91: `talk_or` 
+- 99: AVG (data)
+- 104: MEASURED (data)
+- 105: PUSH (data)
+- 106: TUNE (data)
+- 109: `target` The measures to draw: the person's, pushed further from the middle (or the middle itself, for the twin).
+- 117: `layout` Where everything goes, as fractions of the face height H (forehead top 0 .. chin 1; x from the middle),
+- 143: H (data)
+- 146: `class Face` Turns the layout's fractions into the person's units: x across from the face's middle, y down from the top of
+- 166: `outline_uv` The head's outline (fractions), round from the left temple over the crown and down to the chin.
+- 176: `eyes` Both eyes (traitors_cast.eye: one opening between two lids, the iris cut to it). wide (0..1): the stare.
+- 188: `brow_uv` One brow's outline (our right side, x from the face's middle) in the layout's fractions. arch bends the two
+- 204: `brows` Filled brows from inner to outer end at the measured height and slope. raise_ lifts them (surprise);
+- 214: LOPSIDED (data)
+- 217: `lop` A face a touch uneven, for INVENTED people only (a likeness head stays as measured): sp['lopsided'] True for
+- 225: `nose` The bridge as one line down one side, the tip and the nostril wings at the measured width.
+- 239: `lips` Closed lips at the measured width and fullness; talking shapes from mouths.draw (the series' lip sync).
+- 275: SMIRK_UP (data)
+- 276: V_SKIN (data)
+- 277: V_LIP (data)
+- 280: `ears` 
+- 289: `tufts` A hair edge: the polyline resampled every `step` and every other point pushed `amp` to one side (out=+1 to the
+- 310: `inside` Point in polygon (ray casting).
+- 320: `house_mouth` His mouths for the moods: 'soft' (closed, corners up a little, earnest), 'grin' (open, top teeth, corners
+
+## figure.py (494 lines)
+- 68: SHOULDER_Y (data)
+- 69: WAIST_Y (data)
+- 70: CROTCH_Y (data)
+- 71: KNEE_Y (data)
+- 72: SOLE_Y (data)
+- 73: UPPER (data)
+- 74: FORE (data)
+- 75: HAND (data)
+- 78: TOL_LONG (data)
+- 79: TOL_SHORT (data)
+- 80: ELBOW_MAX (data)
+- 81: SEAT_TO_HIP (data)
+- 84: `class FigureError` 
+- 88: _ALLOW (data)
+- 89: LOG (data)
+- 90: CONTEXT (data)
+- 94: `allow` A deliberate break of the body rules, by name (a cartoon stretch, a gag). Checks warn instead of stopping.
+- 103: MEANT (data)
+- 104: MEANT_KINDS (data)
+- 105: NEVER_MEANT (data)
+- 109: `meant` Say what the scene draws on purpose, where it is drawn: the hand check reads it and prints a fitting flag as
+- 124: `meant_for` The reason a fault of this kind is meant, from marks [(kinds, why)], or None.
+- 135: SIDE_ON (data)
+- 137: NEVER_ALLOWED (data)
+- 140: `named` A fault Sam chose to have NAMED on the animatic, not stopping it (ARM_FOLD_NAMED): kept for pre-flight's
+- 150: `fail` 
+- 163: `report` Each distinct fault once, with how often it happened and where it first did.
+- 175: `_norm` 
+- 180: `class Rig` One person's skeleton in their own units. sp: the burnham person spec (shoulders, hh).
+- 309: `audit_arm` Measure one drawn arm against the rig (for arms typed by hand or made by other code).
+- 334: _GUARDED (data)
+- 337: `guard` Wrap burnham's arm drawing so every arm drawn in the film is measured (strict: a bad arm stops the render).
+- 353: `check_feet_on` A standing person's soles must be on the floor (world units): person_y is the neck base, s the scale.
+- 360: `check_seated` A seated person's hips sit on the seat (world units).
+- 367: `check_on` A contact point (a fingertip, a hand on a rail) must land inside box (x0, y0, x1, y1), world units.
+- 374: `check_apart` Set pieces that must stay separate never overlap. items: {name: (x0, y0, x1, y1)}.
+- 387: `ease` Slow in, slow out (0-1).
+- 393: `anticipate` A move with a small opposite movement first (anticipation): dips to -back, then eases to 1.
+- 401: `overshoot` Arrives a touch past the pose and settles back (follow-through).
+- 407: `blinks` Irregular blink start times between t0 and t1 (8-21 a minute at rest, more when talking or emotional).
+- 420: `blinking` Closed for about two drawings at 12 fps (a spontaneous blink is 100-400 ms; the lid shuts faster than it opens
+- 425: `breath` The chest and shoulders rising with breathing (12-20 breaths a minute at rest): an offset in his units.
+- 430: `saccade` Gaze that jumps (eyes move in one drawing, never eased): keys = [(time, look)] -> the look at time t.
+- 439: `eyes_then_head` A glance: the eyes jump at t0; the head follows over ~0.3 s, a beat later; returns (look, turn).
+- 445: `walk` A walk with no sliding feet: (phase for burnham walking legs, bob in his units, stride in world units).
+- 455: `look_at` The burnham 'look' (-1 to 1) for eyes pointing at a person or thing at target_x (world units).
+- 461: `sheet` Every standard pose on the series' person, drawn and checked (and one bad, hand-typed arm, caught).
+
+## film_engine.py (438 lines)
+- 39: _JOB (data)
+- 40: HERE (data)
+- 41: PASSES (data)
+- 45: HOUSE_LOOK (data)
+- 48: `look_faults` Rule S7, for pre-flight: the house look is the engine's alone (a film never lays its own paper, so it goes on
+- 66: `code_hash` One fingerprint of all the code (source/ and its folders): any change to any file changes it, so a pass stamp
+- 79: `write_pass` Pre-flight's stamp (rule 59): the code it ran on, how many faults it found, and whether the picture checks
+- 95: `untested_fault` could-not-test (Sam's pick 1, 22 Nov): a check that could not test the film (clipcheck's COULD NOT TEST) is a
+- 110: `read_pass` 
+- 119: `lock_fault` Rule 59: why an animatic or final render may not start (None: it may). A render that ran on past a failed
+- 144: _CHECK (data)
+- 147: `_checked` The picture, drawn with pre-flight's probes; (picture, record). A drawing the figure guard stops is a black
+- 158: `_code_print` A fingerprint of every loaded module in source/ (the film, its kit, this engine): the cache's 'what changed'.
+- 172: `_frame` 
+- 253: `stamp` The film time and shot in the top-left corner (inside TikTok's top bar, never over the picture's action).
+- 267: `render` picture(t) -> image without captions or title; overlay(img, t) -> img with them; shot_of(t) -> shot name;
+- 416: `print_subtitles` 
+- 429: `check_mouths` track: [(t0, t1, shape)] in film time; windows: [(start, end)] when someone speaks. Returns faults.
+
+## filmkit.py (650 lines)
+- 65: `_mask` 
+- 70: `_touches_edge` 
+- 74: `_parts` 
+- 81: `silhouette_audit` actors: {name: (times, draw)} where draw(t) returns that character ALONE on a transparent RGBA picture.
+- 107: ONLY_FRAMES (data)
+- 108: _SIL (data)
+- 111: `_silhouette_one` 
+- 116: `_silhouette_actor` One body's faults (see silhouette_audit).
+- 165: `_ease` 
+- 176: `_mix` 
+- 182: `class Beats` Any action as named beats. Beats([(t, 'set-up', pose), (t, 'wind-up', pose, 'smooth'), (t, 'contact', pose,
+- 221: `angle_deg` The angle at joint b between a-b and c-b, in degrees (180 = straight).
+- 228: `inside` Is the point inside the polygon (even-odd rule)?
+- 239: `check_joints` Generic body rules for any pose given as {name: (x, y)}. Each rule is a tuple:
+- 279: EYES (data)
+- 280: READS (data)
+- 284: SAME (data)
+- 287: `eyeline` Called while drawing: where a character's eyes are, which way they look (x, y: the pupils' offset) and what th
+- 302: `drawn_look` How a drawn face looks: (view, side: +1 screen right / -1 left / 0 straight out), from its view, its mirror an
+- 317: `look_fault` What is wrong with a face drawn as g (drawn_look) when its target is aim degrees round (None: nothing).
+- 338: `_fault` The look fault of one logged look measured from its drawing (None: fine, or not measurable).
+- 347: `check_eyelines` Everyone looks at whoever they are dealing with (twice a fighter stared at nothing). Returns faults. Looks log
+- 387: `meets` Stretches where two people are meant to look at each other (each logged with at= the other), merged:
+- 410: `look_sheet` The check sheet for rule 43: one frame from the middle of each stretch where eyes should meet, each face's
+- 445: `voice_over_bed` A bed under the talking (growls, crowd, rain; Open Wounds note 17): every heard word of every line at least
+- 454: `voice_balance` The voice must sit clearly above everything else (crowd, music, effects) wherever someone speaks: at least
+- 470: `title_clear` The title must not cover any character. title_layer: the title alone on a transparent RGBA picture;
+- 484: `_rms_db` 
+- 488: `hiss_check` A steady hiss is a FAULT, never a question: white noise laid under a film as "room tone" comes up with the
+- 517: `sound_questions` Things in the sound that are usually mistakes but may be meant, as QUESTIONS for Sam (never fixed without him)
+- 556: `shifts` Idle life without a looping wobble: holds a small pose (a head tilt, a lean), then every 1.4-2.6 s moves quick
+- 569: `glance` Where someone looks, from a plan [(time, target), ...]: the eyes JUMP to each new target on one frame (and the
+- 579: `onset` When a sound effect really starts: the first moment its loudness reaches frac of its loudest (in seconds).
+- 587: `place` Add a sound effect so that its real start (onset) lands exactly at `at` seconds.
+- 597: `probe_marks` Things that change the world and must STAY changed (a hand smear on a podium, a broken window, blood on a
+- 615: `visible_spots` Floor spots (X, Z) whose point at height y is on screen in EVERY camera in cams (objects with
+
+## focus.py (216 lines)
+- 32: TILT (data)
+- 33: LOOK (data)
+- 35: EYES (data)
+- 36: BROW_UP (data)
+- 38: MOUTH (data)
+- 39: LINES (data)
+- 40: EARS (data)
+- 45: `amounts` (focus, tilt in degrees, turn) for a person's spec; all zero when they look straight out.
+- 53: `look` The eyes' sideways look with the focus added (the pupils lead).
+- 60: `class Piece` A face mapper (f(u, v) -> pixels, f.pts) that slides one part of the face as a whole: du across, plus a
+- 86: `class Focus` The pieces of one front head, for one frame. Off (focus 0, no tilt): every piece IS the head's Face.
+- 137: `class ByHeight` Small marks drawn anywhere on the face (piercings): each goes with the piece at its height.
+- 155: BOX (data)
+- 158: `_cast` 
+- 167: `bust` One person in a medium shot, drawn the way films draw them, at this focus; the head-and-shoulders box,
+- 180: `sheet` Each person at focus left, 0, right, at about the size a medium shot shows on a phone (the sheet is a
+
+## freeze.py (471 lines)
+- 52: HERE (data)
+- 53: ROOT (data)
+- 54: REG (data)
+- 55: BASE (data)
+- 56: DATA (data)
+- 57: SCRATCH (data)
+- 61: FILM (data)
+- 69: `sh` 
+- 73: `load` 
+- 77: `tagname` 
+- 81: `cmd_list` 
+- 90: `cmd_tag` 
+- 108: `fetch_tags` A fresh clone has the branches freeze/NAME but no tags: turn them back into the bookmarks film/NAME.
+- 113: `worktree` The saved copy, in its own folder (never the live project).
+- 135: FRAME (data)
+- 145: `draw` One picture at film time t from the saved copy. Returns the folder used.
+- 187: `film_frame` A finished film's own picture at time t, drawn from its saved copy (never the live code), cached for the day.
+- 204: `duration` 
+- 208: `cmd_recut` 
+- 218: `_grey` 
+- 224: `video_frames` The posted video's frames, small, from the copy saved with the bookmark.
+- 237: `compare` How near the redrawn picture is to the posted video: best match over the film's length, and where it was.
+- 248: `side_by_side` Left: drawn again from the saved copy. Right: the posted video where it matches best.
+- 266: `cmd_check` 
+- 300: MEASURE_SWAPS (data)
+- 319: `static_loads` Kit files that load a finished film's file directly (imports and named strings), and the old films the people
+- 364: `measure` 
+- 375: `count_faults` For the handover check: a rise in any count is a fault; a fall is welcome (use --lower to keep it).
+- 392: `bookmark_faults` Every film in the registry has its bookmark, on the save the registry names; a finished video in animations/
+- 414: SHELVED (data)
+- 417: `drift_baseline` How far live code is from a posted film (a share of pixels). The first reading becomes the line it may not cro
+- 427: `cmd_count` 
+- 446: `main` 
+
+## grips.py (251 lines)
+- 40: HERE (data)
+- 47: HOVER (data)
+- 48: SINK (data)
+- 49: JUMP (data)
+- 51: REAR (data)
+- 54: `_ray_hits` Does the ray from body-frame point c towards the camera cross the upright oval (rx, rz) round (cx, cz)?
+- 66: `hidden_by` 'torso', 'head' or None: what of his own body hides the body-frame point c from this view.
+- 86: `hand_centre` 
+- 93: `held` Hold a prop drawn by `draw(p, j2)` in the hand on `side` (already placed): see the module's note.
+- 123: `c_on_face` A hand up at the face (a phone at the ear, a cup at the lips) is drawn over the face when in front of it.
+- 129: `class Table` A table in the person's own frame: its top `h` metres off the floor, the near edge `z0` units in front of
+- 172: `on_table` Rest a hand on the table top at `x`: the contact point on the surface, the table drawn in the right order for
+- 192: `contact_point` 
+- 197: `contact_faults` [(side, kind, text)] for every contact noted in j['contacts'] (see the module's note).
+- 219: `grip` A hand onto a grip point (a gun's receiver, a handle): placed, and noted so contact_faults checks it.
+- 227: `class Carry` A prop passed between owners over time. `owners`: [(t, owner)], each owner a function t -> the prop's
+
+## gta_cars.py (1361 lines)
+- 31: HERE (data)
+- 37: ROOT (data)
+- 38: REFS (data)
+- 39: BOLD (data)
+- 42: TULIP_RED (data)
+- 43: TULIP_FADE (data)
+- 44: TULIP_DEEP (data)
+- 45: STRIPE (data)
+- 46: STRIPE_EDGE (data)
+- 47: STRIPE_SHINE (data)
+- 48: TULIP_SHINE (data)
+- 49: VINYL (data)
+- 50: CHROME (data)
+- 51: CHROME_DK (data)
+- 52: GLASS (data)
+- 53: GLASS_HI (data)
+- 54: CABIN (data)
+- 55: TYRE (data)
+- 56: STEEL (data)
+- 57: GRILLE (data)
+- 58: COP_WHITE (data)
+- 59: COP_BLUE (data)
+- 60: COP_BLACK (data)
+- 61: RED_LAMP (data)
+- 62: RED_LIT (data)
+- 63: BLUE_LAMP (data)
+- 64: BLUE_LIT (data)
+- 65: AMBER (data)
+- 66: LIGHT (data)
+- 67: EPS (data)
+- 71: SPECS (data)
+- 93: `class Car` One car at one moment. pos (x, z) on the road, yaw in degrees (0 = north, 90 = east, the sets' handedness),
+- 123: `local_pt` A world point in the car's own frame (the inverse of Car.body_pt).
+- 136: `solid_at` Which solid part of the car the world point w is inside, or None (outside, or in the cabin's air). The cabin
+- 179: `_stations` 
+- 194: `_profile` 
+- 199: `_interp` 
+- 209: `top_y` 
+- 213: `half_w` 
+- 218: `shade` 
+- 225: `_outward` 
+- 234: `_solid` local_faces: [(pts, colour, tag)] -> world Faces, shaded, each with its normal (convex: no sorting needed).
+- 247: `_body` 
+- 266: `_house_pts` 
+- 277: `_house` 
+- 292: `class Decal` A flat shape laid on the car (car frame points, already on the surface); n_local is the surface's way out.
+- 301: `_side_pt` 
+- 305: `_top_pt` 
+- 309: `_end_z` 
+- 314: `_ring2` 
+- 319: `_arch` 
+- 330: `arch_mask` Where a near-side wheel may show (canvas mask, 255): its arch in the body's side, open down to the road (GTA
+- 369: `_ragged` A worn stripe edge: never ruler-straight.
+- 378: `_tulip_decals` 
+- 472: `dk_` 
+- 476: `_house_decals` Windows on the glass house: screen, back screen, side windows (hardtop: a thin chrome divider; the cruiser:
+- 509: `_cop_decals` 
+- 561: `_crumple` The crumpled front: dark folds across the buckled bonnet and the pushed-in nose, one lamp smashed.
+- 586: `_cracks` The windscreen crazed: a white star of cracks round the bullet hole, in front of the driver.
+- 632: `class Part` A small solid fixed to one face of the body: drawn after the body when that face is seen, before it if not.
+- 639: `_box` 
+- 652: `_parts` 
+- 713: `flash` The light bar's beat: red and blue take turns, each a quick double flash (about 2.5 a second).
+- 724: `_wheel` 
+- 761: `glow` A soft pool of light round a frame point (1080 x 1920 units), added on top.
+- 775: `_coeffs` Perspective coefficients mapping the output (dst quad) back to the picture (src quad).
+- 785: `paste_quad` Lay a picture on four frame points (1080 x 1920 units, picture corners TL, TR, BR, BL).
+- 799: `_text_pic` 
+- 808: `_decal_draw` 
+- 841: `_draw_faces` 
+- 847: `shadow` The soft dark pool under the car, on the road (follows the car, not its lean).
+- 867: `seat_people` The default people seen through the glass: dark heads and shoulders in the seats (the film passes its own
+- 881: `draw_car` The whole car through `cam` at time t. inside(layer, cam, car) paints what is seen through the glass.
+- 975: `cover_masks` What of the car stands between the lens and the point `ref` (someone leaning out of it, or sat in it), as two
+- 1056: SKIRT (data)
+- 1059: `solid_faces` The car's solid faces as this camera sees them, as the drawing shows them: [(world pts, holes)] where holes
+- 1107: `solid_depth` Per dot, how far along the lens the nearest solid of the car is (np.inf where none): the car's own depth
+- 1160: `_seal` Fill thin gaps between the car's faces (critic r50-p1 / Sam's note 14: Jason's shoes and shorts' hems showed
+- 1188: `_house_ids` 
+- 1192: `glass_tint` A layer of the glass colour with the given alpha (a float array, 0-255): laid over what is behind a pane.
+- 1199: `_through_glass` What is seen through the windows: painted into its own layer, kept only inside the seen glass, a little
+- 1273: `_ground` A plain road under the cars for the sheet (the film paints its own streets).
+- 1280: `views` (label, kind, camera pos, look-at, focal, car state) for the sheet: the angles the film's shots use.
+- 1296: `_ref` 
+- 1305: `render` 
+- 1325: `sheet` Every view on one sheet, cropped to the car (each frame is a full 9:16 picture), game pictures underneath.
+
+## gta_cast.py (160 lines)
+- 17: HERE (data)
+- 18: ROOT (data)
+- 25: FILM (data)
+- 26: REFS (data)
+- 27: _CAST (data)
+- 30: `cast` The three people, installed on the engine once (views.person draws them).
+- 40: `draw` One person with the neck base at (x, y) in pixels, s pixels per rig unit (soles 928 units below).
+- 47: `bust` One person from the waist up, large (the windscreen's framing).
+- 57: `_font` 
+- 61: REF_OF (data)
+- 63: FIGURE_OF (data)
+- 66: CROPS (data)
+- 72: `_ref` 
+- 80: `sheet` Rule 38 and 89: one row each: front, side and back at true heights (one scale for all three people), the
+- 121: `panels` One picture per person for the critique (rule 89): front, side, back at true height beside the bust.
+- 143: `busts` 
+
+## gun3d_film.py (121 lines)
+- 27: HERE (data)
+- 32: UNIT (data)
+- 33: GRIP (data)
+- 37: COLS (data)
+- 38: PARTS (data)
+- 50: `_prism` A convex outline extruded +-hw across, with its own points for every face (sharp edges keep their lines).
+- 70: `mesh` 
+- 81: `draw` The pistol onto img. Returns its drawn box or None.
+- 100: `sheet` 
+
+## hand3d_film.py (197 lines)
+- 30: HERE (data)
+- 37: MAN (data)
+- 38: EDGE_X (data)
+- 39: AA (data)
+- 40: WRIST_KEEP (data)
+- 43: `_u` 
+- 49: `_mesh` (V, tris, wrist, fore_dir) in the pose's own frame (metres): anchor at 0, A = +x, B = +y.
+- 85: `frame_of` 
+- 91: `paint` Any mesh already in the world (W: points, metres) drawn through the film's camera in the flat look onto a
+- 136: `draw` The hand onto img at world point `anchor`, its A axis along world A, B along world B (see _mesh).
+- 173: FADE (data)
+- 176: `test` 
+
+## handcheck.py (766 lines)
+- 68: HERE (data)
+- 76: KEYS (data)
+- 77: PROP_HAND (data)
+- 79: SEEN (data)
+- 80: SHOWN (data)
+- 83: HELD (data)
+- 84: OVER (data)
+- 85: NEAR (data)
+- 86: EXPECT (data)
+- 88: FRAME (data)
+- 89: FOUND (data)
+- 90: ACTIVE (data)
+- 91: INSTALLED (data)
+- 94: `_key` 
+- 103: `_draw` views.person without any wrapper (the probe must not be logged by the other checks).
+- 115: `probe` Draw one person again, alone, sleeves and hands keyed; note what shows. args: views.person's arguments.
+- 257: `_part` The other person's body, in this person's box.
+- 268: `_seen` An arm is seen when a real stretch of it shows: a hand's worth of sleeve, reaching past the shoulder by over
+- 278: `frame_faults` Every fault in one frame, from the probes in drawing order.
+- 334: FLOAT (data)
+- 335: BENT (data)
+- 336: READ (data)
+- 337: FINGER (data)
+- 340: `_hand_centre` The circle hand's centre in the body frame: 12 units past the wrist along the forearm (satire_style).
+- 347: `_torso_in` How deep (x, y, z) is inside the torso (under 1: inside the oval; None: above or below the torso).
+- 354: `behind_torso` Is the body-frame point c hidden by the torso from this view? (the ray from it to the camera crosses the oval)
+- 371: `body_faults` Job G (9 Nov): faults the hand-visibility test let through (the pose gallery passed all of them as OK).
+- 426: CHIN (data)
+- 427: UNDER (data)
+- 430: `head_faults` Rule 41 (Sam, 14 Nov, Protest Tiers note 1: the phone held up behind the head, its arm lost behind it; the
+- 485: SEAM (data)
+- 488: PROP_SHOWN (data)
+- 489: TOUCH (data)
+- 492: `held_faults` Job G (chat 3): a hand meets what it holds ON THE PICTURE, not only in 3D (grips.contact_faults). The prop
+- 514: `seam_faults` Rule 81 (Sam, 7-8 Nov, Ad-Vanced Notice notes 14-17; by hand until Job G, failed four times): the arm and body
+- 565: `install` Probe everyone views.person draws (after the other checks' own wrappers). Safe to call twice.
+- 590: `begin` 
+- 595: `end` The frame is drawn: its faults, noted (and returned).
+- 606: `_allowed` 
+- 622: `summary` The faults, one line per run of frames (who, which arm, what kind): 'HANDS: ...'.
+- 650: `meant_lines` Flags the drawing marked as meant (figure.meant), one short line per person, arm and reason: printed with the
+- 663: `sheet` Each fault's first frame, cropped round the person, the probe's hands circled, labelled.
+- 699: _FILM (data)
+- 702: `_one` 
+- 719: `run` Every Nth frame of the film (or of span), on all processor cores; returns the summary rows.
+- 740: `main` 
+
+## handover.py (1431 lines)
+- 51: ROOT (data)
+- 52: LOGDIR (data)
+- 53: NOT_SAM (data)
+- 55: STOP (data)
+- 64: `_text` 
+- 72: `_is_sam` 
+- 77: `sam_messages` [(iso time, text)] of Sam's typed messages in one source: a chat record (.jsonl), a list_events result saved
+- 84: `turns` 
+- 143: `_stem` 
+- 150: `_num` 
+- 154: `words` Content words (stemmed) and number tokens (times, ranges: they count double, as anchors).
+- 162: `asks` Each sentence of Sam's message (and each half of a 'but') with 2+ content words is one ask; short answers
+- 176: DONE (data)
+- 179: `_norm` 
+- 183: `carried` The notes line that carries this ask, or None. It names the note's number (when it has one) and holds half the
+- 219: `note_lines` The notes file (a path, .gz too) as lines to search: each bullet or table row, continuation lines joined on.
+- 235: TICKED (data)
+- 238: `open_notes` startup-fixes 3 (Sam, 16 Nov): what a chat reads of the notes at start, in place of the whole file (~3.6k
+- 277: `check` Faults, one line each, for a chat's turns tr against the film's notes lines. old: the notes lines as they were
+- 309: `_film_notes` 
+- 316: `notes_before` The film's notes lines as they stood just before `when` (ISO time), from git; None if git has no copy.
+- 329: `_run` 
+- 335: ROUTINE (data)
+- 337: BUILDING (data)
+- 340: `model_faults` Each job on its own model (Sam, 15 Nov: chat 30 ran a fix AND the animatic render on Opus; the 10 Nov rule
+- 359: `kept_report_faults` Chat 22 (Sam, 26 Nov): a clean render was pushed without its body-check report, so the next chat's send gate
+- 400: `draft_faults` Rule P16 (Sam, 15 Nov: animatic 2 was lost with its chat, so a 3-second fix meant a 30-minute redraw): once a 
+- 414: NUMS (data)
+- 415: PEOPLE (data)
+- 416: GROUP (data)
+- 421: `crowd_offer_faults` Rule 94 (Sam's Y, 28 Nov, The Patriot 5: "when you're building a crowd of people for a reason, you will sugges
+- 440: `acting_sent_faults` Rule 74 (Sam, 28 Nov, The Patriot 5: "Please make sure acting notes are provided after the initial questions")
+- 456: `changed_films` Film modules (source/NAME.py with SHOTS) whose code this chat changed: uncommitted, or committed on this branc
+- 473: `quick_faults` Late-faults change 1 (Sam's 1, 16 Nov; notes/proposals/late-faults.md): a chat that changed a film's code runs
+- 505: `end_stamp` `end` ran in this chat: one line in notes/logs/handover-end.log, so the next chat's `start` can tell. With
+- 515: `unrouted_faults` The proposal route (Sam, 15 Nov): a change put to Sam that the Stop hook blocked once and then let through
+- 526: `rule_faults` Lesson 7 step 2 (Sam's option 1): no rule without a working check. A new rule (rulebook row or CLAUDE.md
+- 537: CHECK_FIX (data)
+- 541: KITREDS (data)
+- 542: KITLOG (data)
+- 545: `_film_prefixes` Each film's code-file prefixes: its name (grand_theft_autism) and its initials (gta), from its notes file.
+- 561: `film_check_fixes` [(file, film, line)]: added lines of a unified diff that write a check's input or a check in one film's code.
+- 580: `_keep_notes` The film's notes file, live or archived (a finished film's code can still be changed), or None.
+- 589: `shared_faults` The "move to shared" stop (named-lines change 3; Sam, 23 Nov: "rules need to be constructed that they work in
+- 627: `_since_last_end` The time of the last handover end by another chat (shared_faults' window), else '1 day ago'.
+- 636: `_edited_source` source/*.py files THIS chat changed since then: its own commits (the Claude-Session line names the chat; work
+- 652: REACH_FREE (data)
+- 655: `reach_faults` R12 (Sam, 26 Nov, Open Wounds chat 39: "It should cover everything in the project that we use!!"): in a chat
+- 707: `_kit_stale` 
+- 714: `_kit_run` Run only these kit tests now, on this chat's final code; the result to kitlog. False when it could not finish.
+- 725: `_kit_busy` 
+- 729: `kittest_gate_faults` named-lines change 4 (Sam's Y, 23 Nov), on chain A's gate: a kit test red at this handover and at the one
+- 803: CASTSTAMPS (data)
+- 806: `castsheet_faults` Open Wounds chat 6 (Sam's notes 5 and 7): every woman in a new film's cast reads as a woman in every turned
+- 831: `_safe` Lesson 7 step 3, fail closed: a handover check that cannot run stops the handover; it is never skipped.
+- 839: `branch_faults` startup-fixes 2 (Sam's Y, 16 Nov): CLAUDE.md "merge or name every branch the start lists". A fresh scan
+- 855: TAG (data)
+- 856: SAW (data)
+- 859: `note_tags` check-catches change 2 (Sam's Y, 20 Nov): Sam's numbered notes (the "## Notes" table) as {number: tag}, the
+- 888: `class _NoFilm` 
+- 892: `tag_faults` change 2: the handover refuses while any of Sam's notes lacks "should have caught: CHECK / none"; the tags and
+- 920: `record_faults` check-catches change 1 (Sam's Y, 20 Nov): this chat ran pre-flight but the check record holds nothing from it.
+- 943: `cost_faults` Job 2 (Sam, 19 Nov): the cost line is recorded at every handover, quietly (costline.py; never shown, Sam 26 No
+- 953: `size_faults` Status check (Sam, 21 Nov: "everything needs checking"): CLAUDE.md "Reading little" keeps a film's notes under
+- 986: `push_faults` Status check (Sam, 21 Nov): CLAUDE.md "Models and chats": push notifications when a render or long job
+- 1006: `ledger_faults` Status check (Sam, 21 Nov): the budget tracker's record of notes, repeated notes and finished stages. On Grand
+- 1032: `freeze_faults` One route to the kit (Sam's Y, 20 Nov): old-film files loaded, steps swapped and the like may never rise;
+- 1043: `sentence_faults` startup fixes 4 (Sam's Y, 16 Nov): no CLAUDE.md sentence lost; text leaves only word for word (sentences.py).
+- 1052: `report` 
+- 1066: `this_record` 
+- 1072: `_not_typed` True when the chat record shows this prompt came from a parent chat's seed, a task notice or a peer.
+- 1096: TYPED (data)
+- 1097: ROBOT (data)
+- 1100: `log_hook` UserPromptSubmit: hand Sam's message to a background step that saves it to notes/ledger/sam/CHAT.md and
+- 1117: `_late` 
+- 1152: POSE_JOB (data)
+- 1153: POSE_SAY (data)
+- 1158: `pose_job_lines` pose-kit-format C3 as Sam changed it (26 Nov: "No hard stop on handover. Just tell me you're using the default
+- 1173: LEARN_FIRST (data)
+- 1178: `pose_families` The families in guides/pose-kits.md, The Learn-First rule: (name, proven, words, to learn).
+- 1192: `learn_first_lines` Rule 91 (the Learn-First rule): every pose family the job names (the film's brief checklist, Where things
+- 1220: `next_model` The model the film notes' Next line gives the next chat: the first model named on it ('' when none).
+- 1230: `chain_model_lines` Cost-spike fix 6 (Sam's Y, 27 Nov; the animatic chat that switched to Opus partway): this chat should run on
+- 1251: `appcost_faults` Cost-spike fix 7: the app's own cost figure for this chat is on record (ledger.py appcost).
+- 1257: FIXING (data)
+- 1260: `fixpack_faults` Cost-spike fix 4 (Sam's Y, 27 Nov): a handover whose Next is a fixing chat names the one-page fix pack
+- 1277: `nocheck_faults` Fix pack step 4 (Sam's Y, 27 Nov: "find why nobody saw it, and fix or add the test", on every note): a row of
+- 1296: `estimate_faults` Sam (27 Nov): "The next time I say a film is posted and closed (not Open Wounds) check back in on what you jus
+- 1313: `touch_faults` Cost-spike fix 1 and 5 (Sam's Y, 27 Nov): the who-uses-this index (source/touch.py) is fresh and can read ever
+- 1321: `main` 
+
+## hands3d.py (563 lines)
+- 55: INK (data)
+- 56: HAND_BONES (data)
+- 57: ARM_BONES (data)
+- 59: WOMAN (data)
+- 63: `body` 
+- 69: `part_faces` Faces of the body moved mostly by the given bones on one side.
+- 80: `finger_pose` x: 8 finger bends (base, middle for fingers 2-5; the tip joint follows the middle at 0.7) and 4 thumb
+- 95: `palm_frame` The palm's frame in MakeHuman space: x along the middle metacarpal (towards the fingers), y out of the back
+- 114: `place` The rigid move taking the palm frame onto the prop frame: palm_x (fingers' direction), palm_back (out of
+- 125: `bone_points` Sample points along the finger and thumb bones, moved into the prop frame (metres).
+- 138: `solve` Bend the fingers and thumb to hold a box-shaped prop (prop_box = (half w, half h, back z, front z)): the
+- 188: `hand_mesh` The posed hand and forearm, subdivided, in the prop frame (metres). Returns (V, tris, kind) where kind
+- 208: `nail_meshes` The nails (MakeHuman's mesh has none: they are only painted on its skin texture). Each sits on the back of
+- 239: `render` Draw meshes [(V, tris, colours per kind, id)] in our flat style onto an RGBA layer of `size`.
+- 323: `_no_specks` Drop ink bits too short to be a line: a lone dot or dash no longer than 3 line widths (GTA chat 30: dots by
+- 336: _KIND (data)
+- 337: _FIELD (data)
+- 340: `kind_of` 
+- 344: `mesh_entry` A mesh for render(): the colour of each triangle comes from its vertices' kind (skin or sleeve).
+- 350: `box_mesh` A box with rounded corners seen from the front (the phone): a rounded rectangle extruded from zb to zf.
+- 366: PHONE (data)
+- 367: SKIN (data)
+- 370: CACHE (data)
+- 374: `cached` Solved poses are kept in source/data/hands3d_cache.json (small), keyed by everything that shapes them.
+- 386: `phone_grip` One hand holding the phone from below, as people type with both thumbs: the palm under the phone's lower
+- 403: `phone_hands` Both hands holding the phone, as an RGBA layer (the phone itself is not drawn: it only hides what is
+- 417: RELAXED (data)
+- 420: `phone_hand` One hand of the phone grip, drawn whole on its own layer. relax (0-1): the grip letting go (fingers and
+- 434: `phone_hand_back` One hand of the same phone grip as phone_hand, seen from the other side: from in front of the person, looking
+- 457: `slab_mesh` A plain box from corner to corner (a podium's top, a table edge), for hiding what is behind it.
+- 465: `edge_grab` A hand slapped flat on the front of a panel (a podium), the fingers hooked over its top edge, seen from the
+- 481: `mic_fist` A hand closed round a hand microphone, the forearm ending in a clean cartoon cut `cut` metres from the
+
+## head3d_film.py (168 lines)
+- 28: HERE (data)
+- 37: NECK_CUT (data)
+- 42: HAIR_Z (data)
+- 43: HAIR_Y (data)
+- 47: `_u` 
+- 52: `_perp` 
+- 56: `hair_of` > 0 where a point (MakeHuman, decimetres) is under the buzz cut, < 0 skin (face, ears, neck): a smooth value,
+- 68: `head_mesh` 
+- 83: `pose` The head's points in the world (metres): MakeHuman's (left, up, front) onto the skeleton head's.
+- 93: `_roll_to` Turn the points about the lens's axis through centre so the head's up lands along up_px on screen (the house
+- 117: `draw` The head onto img (RGBA, full size). neck_px, height_px: 1080-wide frame pixels; up_px: the drawn head's up on
+- 143: `sheet` 
+
+## headlife.py (103 lines)
+- 22: FPS (data)
+- 25: `envelope` 
+- 33: `accents` Drawing numbers where the voice lands on a stress: the loudest drawing within +-3, well above the speech's
+- 49: `phrase_starts` Drawings where speech starts again after at least `quiet` silent drawings (a quarter of a second).
+- 60: `class HeadLife` 
+- 102: `from_voice` 
+
+## hook_text.py (205 lines)
+- 26: HERE (data)
+- 27: FONT (data)
+- 28: NOTO (data)
+- 29: FF (data)
+- 33: `emoji_img` An emoji as a picture (Google's Noto emoji, in source/fonts/emoji/<hex>.png): TikTok Sans has no emoji.
+- 48: `_rows` The words in n balanced rows (the widest row as short as it can be).
+- 62: `card` `width`: the card's widest row (at 1080 wide) when it sits beside someone (Netan-Yahoo!): up to three rows.
+- 137: `_pop_frames` The card's pop-in (rule 75) as numbered frames in tmp: it grows from 60% past full size and settles, about
+- 159: `main` 
+
+## hookcheck.py (67 lines)
+- 19: HERE (data)
+- 24: `hook_box` Where the Hook Text's white boxes sit on the frame (x0, y0, x1, y1).
+- 32: `plan_faults` Rule 75: the Hook Text is planned at the first animatic: the film's HOOK (text and place) and KEEP_CLEAR
+- 44: `faults` 
+
+## hookran.py (38 lines)
+- 13: DIR (data)
+- 16: `ran` 
+- 28: `since` When this machine began keeping marks (a chat older than that cannot be judged on its start-up steps).
+- 33: `last` When the step last ran on this machine (seconds since 1970), or None.
+
+## housestyle.py (55 lines)
+- 11: NEEDS (data)
+- 20: `faults` 
+- 38: `eye_faults` Rule S5 (tool job, 11 Nov): a film's own cast files that draw a pupil must cut it to the eye's outline
+
+## humancheck.py (565 lines)
+- 44: HERE (data)
+- 47: START (data)
+- 48: ON (data)
+- 49: _ENTRIES (data)
+- 50: _AIMS (data)
+- 51: _BUSY (data)
+- 52: AIM_DEG (data)
+- 53: MIN_PX (data)
+- 56: `_hook` 
+- 69: `install` 
+- 80: `asked` Checks on request (Sam, 26 Nov: "advise whether you want to run a certain suite of checks ... sometimes I just
+- 87: `is_final` A finished film for posting: in animations/ (not drafts), not an animatic or clip. Only these are held at the
+- 100: `frame_begin` 
+- 111: `aim` A fired gun as drawn, in canvas pixels: muzzle (x, y), barrel direction (dx, dy), target (x, y).
+- 116: `frame_end` 
+- 155: `_surface` The torso's surface depths (nearest, farthest) along the screen line through this joint, the torso an ellipse
+- 172: `_order` 
+- 214: `_crossed` Both forearms drawn crossing each other, each hand over on the other arm's side (GTA v4 note 1 and v7 note 1,
+- 237: `_joined` 
+- 271: STRETCH (data)
+- 274: BACK_DEG (data)
+- 275: HEAD_BACK_DEG (data)
+- 276: BIG_SKEL (data)
+- 278: BIG_FLAT (data)
+- 280: FIG_UNITS (data)
+- 283: `_backview` A person turned away from the lens, big in frame and on screen, must be DRAWN to read from behind (Sam, 21 Nov
+- 328: `_limbs` The drawn arm's proportions (GTA v7 notes 4 and 10, "a gross distended sausage", "the forearm folds back into 
+- 366: BACK_REACH (data)
+- 367: STUB (data)
+- 370: `_reach` Flat people (rule 41; GTA v4 notes 6 and 15, Sam 20 Nov: "Limbs, neck, torso, all curled around each other and
+- 406: `_lying` 
+- 416: `class Writer` Collects one clip's faults: one line per person and kind (first time, how many drawings).
+- 456: `_side` 
+- 460: `_save` 
+- 465: `load` 
+- 472: `copy_record` finish.py: the finished video carries its clean render's record (faults, names, critique).
+- 479: `send_faults` Why this video may not go to Sam yet ([] = it may).
+- 497: `sendgate` PreToolUse hook (SendUserFile): exit 2 with the reasons when a video may not go to Sam yet.
+- 517: `main` 
+
+## ink.py (158 lines)
+- 13: INK (data)
+- 14: HARD (data)
+- 18: `smooth` 
+- 23: `soft` A painted shadow or highlight: one flat, hard-edged shape (ink.HARD); blurred only when ink.HARD is False, on 
+- 51: `bent_check` A check (or stripes) printed on cloth round a body, not flat on the screen (Job K, proposal 4: a flat grid
+- 80: `once` The points of a closed outline with no point twice in a row, the last not the first again (see curve).
+- 91: `curve` Catmull-Rom through the points, CLOSED (the end joins back to the start): for shapes with an outline (a face,
+- 108: `open_curve` Catmull-Rom through the points, end to end, stopping at the last point: for limbs, antennae, tails, wires and
+- 122: `oval` 
+- 126: `class Pen` A plain pen on a camera with P (point) and S (size): polygons, ellipses and lines in INK.
+- 149: `glaze` A drawer whose see-through fills (soft shadows, wet shine) blend onto what is already painted (Open Wounds cha
+
+## kit.py (240 lines)
+- 32: INK (data)
+- 36: `contact_shadow` A flat shadow where something meets the ground (world units): x, y the contact point, w its width.
+- 51: `feet_shadow` The shadow under a standing burnham person (x, y the neck base, s the scale): one soft pool under both shoes.
+- 59: HAND_OFFSETS (data)
+- 62: `_frame` 
+- 69: `hand` The extra hand shapes (person's own units). Returns True if drawn here (else burnham draws its own).
+- 135: `install` Teach burnham's hands the shapes above, and the figure rig their contact offsets.
+- 151: `follow` Follow-through for things hanging off a moving body (lanyards, scarves, ponytails, ropes, a dangling sign).
+- 167: `idle_sway` A gentle drift for anything hanging when the body is still (keeps a held pose alive).
+- 172: `dangle` A hanging strap or rope from top, swung by angle (radians, 0 = straight down), with an optional tag
+- 186: `sheet` 
+
+## kitchecks.py (866 lines)
+- 86: HERE (data)
+- 89: CLEAR (data)
+- 90: STILL (data)
+- 91: REST (data)
+- 92: MOVED (data)
+- 93: MAX_TURN (data)
+- 94: SINK (data)
+- 95: SINK_U (data)
+- 96: FLOAT_U (data)
+- 97: SURFACES (data)
+- 99: HAND_ON (data)
+- 103: `_flat_surface` 
+- 107: `_hit` 
+- 111: `_in` 
+- 115: `_figure` A person or creature (or the part of one in shot: a hand), not a prop.
+- 120: `_hands` 
+- 124: `_gap` The nearest a solid comes to a thing (metres; negative: inside it).
+- 132: `class SceneChecks` touches, held and resting, fed one frame at a time by audit.run (things: {name: Thing}, cam).
+- 318: DRAWN (data)
+- 319: POSES (data)
+- 322: _INSTALLED (data)
+- 325: `install` Log every views.py person drawn (their view, head turn and what they hold), for facing(). Patches views.person
+- 373: `facing` Rule 13 (Prepper notes 11, 12, 16): from DRAWN records, a head turned past 95 degrees from its body, or a held
+- 388: LOOK_KEYS (data)
+- 392: `look` What someone looks like, as one string (everything that tells two people apart at a glance; not the name).
+- 397: `copies` Job K (Sam: Y, 10 Nov): two people in one frame with the same look are one copy pasted twice (the ICE
+- 419: SAMENESS_ON (data)
+- 420: SAME_BEFORE (data)
+- 421: SAME_CAP (data)
+- 424: BALD_CAP (data)
+- 425: SKIN_GROUPS (data)
+- 430: `_col` 
+- 437: `traits` What makes a crowd look varied or the same: hat colour (None bare-headed), hair, top, skin.
+- 446: `skin_group` 
+- 453: `same_faults` One crowd's (or one frame's) people: the share caps and the place's skin mix. Strings.
+- 491: `crowd_list_faults` Every crowd the film can make, member by member: CROWDS and the people kit's crowds (no drawing).
+- 520: `in_step` Three or more people drawn in one moving pose frame after frame (the march where every arm swings together).
+- 542: `sameness` The share caps per drawn frame (8 or more people) and neighbours in step; once per kind.
+- 557: `mouths` Rule 13 (Sam's notes 5, 15, 45: a face with no mouth, three times in one film): everyone whose face is on scre
+- 570: `_rest_record` For rests(): where each elbow and wrist is (body frame, y down, after the lean) and the tops of the surfaces
+- 611: `rests` Rule 78 on flat films, from DRAWN records: each RESTS arm whose surface is 'desk', 'armrest', 'seat' or a
+- 690: `_unit_m` 
+- 696: `marks` Every mark (bullet hole, scorch) sits on a real surface: within 3 cm of a wall piece or a THING, or on a room'
+- 721: `sounds` A sound tied to a thing (SOUND_SOURCES) plays only with the thing in frame, and once per hit (Prepper note 23)
+- 740: `run` The list checks, and the facing check on drawing records (pre-flight passes its own; else every 2nd frame is
+- 764: CUT_TAIL (data)
+- 768: `_rest_gap` How far an arm's wrist is from where it hangs at rest (views.standing), in arm lengths; None if unknown.
+- 781: `cut_rests` Rule 72 (Job L; was by hand on the check sheet): from the drawing pass, a standing person's arm that is clearl
+- 819: FACE_MIN (data)
+- 822: `faces` Rule 50 (Job L; was by hand): every name in the film's FAMOUS list gets at least one drawn frame with the face
+- 857: `main` 
+
+## kitfilm.py (380 lines)
+- 38: HERE (data)
+- 39: ROOT (data)
+- 40: FILMS (data)
+- 41: START_STALE (data)
+- 42: MAJOR (data)
+- 43: ANIMATIC_GATE (data)
+- 47: `sid_now` 
+- 51: `rows` 
+- 58: `_add` 
+- 65: `_norm` 
+- 69: `first_chat` The film's first chat: no start row yet, or the start row is this chat's own. No film (a tool job): False.
+- 78: `started_here` handover end: this chat wrote a film's start row at its start (so it is that film's first chat). Needs no film
+- 85: `_stale_names` 
+- 92: `_health` R14 (Sam, 26 Nov): the tool health report runs beside the kit tests, one plain line per tool for Sam.
+- 102: `at_start` handover.py start. Returns the lines to print. In the film's first chat: the start row and the background run.
+- 140: BEGUN (data)
+- 143: `begun` True when the film's notes say Sam gave the screenplay and title (the film's start, Sam 26 Nov).
+- 152: `begin` Sam gave the screenplay and title in this chat: the start line in the notes, the start row, the run.
+- 174: KIT_FOUND (data)
+- 175: FACES (data)
+- 178: `brief_lines` The film's brief checklist rows (its notes' section whose heading names the brief and a checklist: bullets
+- 205: `people_filed` [(name, front photos, picked)] for each person filed under references/faces whose folder name is a word of the
+- 225: `lookups` The kit looked up for a new film (B3): written under KIT_FOUND in its notes; the face tool started in the
+- 253: `_face_bg` 
+- 258: `face_result` The background face tool run (B3): facepick on the person's front photos, then one line in the notes: the
+- 275: `lessons` Sam asked for the film's lessons (the film's end): run the stale kit tests now and write the 'end' row.
+- 290: `practice` A practice job (a test clip, a learn job): its notes file has a line 'Kind: practice' (Sam, 26 Nov). No kit
+- 300: `_launch` 
+- 305: `never_green` Tests with no stamp line at all: a new tool's own kit test (run once at its chat's handover).
+- 314: `made_stale` The tests stale now that were not stale at this chat's start (None when the start list is not this chat's).
+- 328: `major_line` handover end: '' or one plain line suggesting a full kit check to Sam (his Y runs it).
+- 342: `setup_faults` Rule 90's check on the start-up hook: no kit run when a machine starts (the old fault: every chat ran them).
+- 350: `final_row` 
+- 355: `main` 
+
+## kitinputs.py (522 lines)
+- 44: HERE (data)
+- 46: ROOT (data)
+- 47: SURVEY_FPS (data)
+- 48: MIN_PER_SHOT (data)
+- 49: EDGE (data)
+- 50: THUMB (data)
+- 51: _CACHE (data)
+- 55: `_times` 
+- 64: `_one` 
+- 80: `survey` [record] in film order, one per sample (see the MAP); cached for the run.
+- 101: `roster` 
+- 111: `_at_edge` 
+- 115: `pop_faults` Rule 6 from the drawing: within a shot, someone on screen in one sample and gone in the next (or the other way
+- 154: `shot_views` {shot: (view name, camera, people depths, place)} for shots painted from ONE places view in every sample.
+- 167: `facing_of` Plan degrees (0 north, 90 east) for a person drawn at `yaw` through a level camera looking north (the places
+- 174: `plan` (the film's PLAN with what the kits add, the lines saying what was added). None if the film has no PLAN.
+- 220: FREE_BAND (data)
+- 226: `_shift_zoom` How the picture moved from a to b: (dx, dy) in thumb px and a zoom, by phase correlation over a few zooms.
+- 259: `class _Cam2` What camfeel reads of a 2D camera: zoom and centre (frame pixels).
+- 265: `cam_track` {shot: [(t, zoom, cx, cy)]}: the camera as the frames show it, each shot starting at (1, 540, 960).
+- 286: `cam_for` 
+- 305: `class Screen` A JOKE_PROPS `at` measured from the drawing: (x, y, height px) of the piece's box at its nearest sample.
+- 315: `joke_props` 
+- 324: `_places` 
+- 333: `_span` 
+- 341: `prop_sizes` 
+- 361: `outfit` Each kit person's top hem as views.person draws it (their `hem`, else the kit's JACKET), standing.
+- 373: `line_subjects` Each kit person alone, at the largest size the film draws them (the survey's scale; 1.26 if never seen).
+- 409: `class Film` The film as the checks see it: its own inputs first, the kits' where it has none.
+- 420: `alone_audit` The general audit (house style) from a film's ALONE = {name: (t0, t1, draw)}: draw(t) paints that one person
+- 436: `fill` (Film, lines said, faults): what the kits hand the checks, ONLY where the film gave nothing.
+- 489: `main` 
+- 501: `_test` 
+
+## kitstamps.py (846 lines)
+- 75: HERE (data)
+- 76: ROOT (data)
+- 77: RECORD (data)
+- 78: KITTESTS (data)
+- 81: `kit_files` kittests.py and its topic files (kittests_*.py, split out 27 Nov): one set, as if one file.
+- 84: ALL (data)
+- 85: ALL_DIRS (data)
+- 86: KEEP (data)
+- 87: SKIP_PARTS (data)
+- 88: HARNESS (data)
+- 95: `_is_harness` 
+- 100: `setup_tag` Python and the drawing libraries' versions: a green on another setup is not a green here (verdict F4).
+- 113: `_rel` 
+- 125: `_file_hash` 
+- 140: _FN_SRC (data)
+- 143: `_fn_sources` The kit test files' top-level functions (kittests.py and its topic files), each with its own lines (decorator
+- 165: `_all_hash` 
+- 179: GIT_READS (data)
+- 183: `git_item` A git command a test ran on the project, as one record item; its stamp is what the command shows now.
+- 190: `_git_hash` 
+- 201: `item_hash` 
+- 217: `stamp` 
+- 225: `_from_importer` A folder listed by Python's own package finder (importlib.metadata looking for installed libraries), not by
+- 232: `class Tracer` Watches one test at a time. start(); run the test; reads = stop().
+- 437: _REAL_LISTDIR (data)
+- 438: _SELF (data)
+- 443: CHILD_SITE (data)
+- 467: _ONE (data)
+- 470: `tracer` The one tracer of this process (it patches open/import/listing once; a second would wrap them twice).
+- 477: `traced` Run fn inside the running test, traced on its own: (fn's result, its reads). The outer test's record is
+- 497: `_families` A module kept in parts (parts.py, cost-spike fix 5c) is one module: reading any of its files reads them all, s
+- 514: `_one_step_out` The project modules and functions each read file holds by name (a constant, a compiled function).
+- 543: `_rows` 
+- 555: `write_green` results: [(name, reads, secs)] for tests that passed. Appends, then keeps the newest KEEP lines per test.
+- 584: `stale` (stale names in the order given, {name: last known seconds}). A test is fresh when one of its green lines,
+- 603: `test_names` 
+- 607: `estimate` 
+- 614: `say_minutes` 
+- 619: `run_stale` Run the stale kit tests now (kittests.py --stale), the result to notes/logs/kittests-last.log.
+- 628: `finish_gate` Change 2 (Sam's pick 1, 25 Nov): no animatic or final on files a kit test has not passed on. The stale tests
+- 657: `_chats` The last DAYS of commits, grouped by the chat that made them (its Claude-Session line): files changed, and
+- 698: `_shared` The path rule's idea of shared: under source/ (not a film's own code), .claude/hooks/, guides/kit-*.md.
+- 708: `_film_prefixes` 
+- 718: `replay` 
+- 782: `_hits` What in a test's reads a set of changed files (and changed kittests.py functions) touches. A folder read
+- 798: `_git_args` 
+- 804: `_minus` 
+- 810: `main` 
+
+## landmarks.py (47 lines)
+- 12: LANDMARKS (data)
+- 14: RULES (data)
+- 22: HEIGHTS_OK (data)
+- 25: `draw` 
+- 32: `faults` 
+
+## leanout.py (849 lines)
+- 40: HERE (data)
+- 48: WIN_X (data)
+- 49: TARGET (data)
+- 51: OPEN (data)
+- 56: `_v` 
+- 60: `_u` 
+- 65: `_key` A key pose: the spine (pelvis, neck), where the chest faces (fwd), where the face looks, the arms {side:
+- 104: `pose` A key pose for this person (their shoulders set the arms' roots).
+- 136: K1_HAND_R (data)
+- 137: K1_POLE_R (data)
+- 140: `seated` K1, seated, with the right hand (window side) anywhere: shots 5-8 draw Jason on this same skeleton so the cut
+- 156: KEYS (data)
+- 157: FIRE (data)
+- 158: SLOW (data)
+- 160: _SHOTS0 (data)
+- 161: SHOTS (data)
+- 163: _WOB0 (data)
+- 165: WOB (data)
+- 166: _TIMES0 (data)
+- 170: TIMES (data)
+- 171: _CACHE (data)
+- 174: `_ease` 
+- 178: `at` Jason's skeleton at t seconds into shot 4: the keys of TIMES, eased in-betweens (lying.blend: joints slide,
+- 219: HOLD (data)
+- 220: LIFT (data)
+- 224: `_elbow_over_sill` The free hand braced on the door top keeps its elbow above the sill (Sam, chat 22: "elbow above it"). Chat 30,
+- 240: `_hump` 
+- 246: `_clear_arms` An in-between whose arm passes through the car (the gun arm swinging up past the roof edge, chat 20): that arm
+- 269: GUN (data)
+- 272: HAND3D (data)
+- 275: HAND3D_SCALE (data)
+- 276: HAND3D_WRIST (data)
+- 277: BODY3D (data)
+- 280: HEAD3D_H (data)
+- 283: `_gun_down` 
+- 287: `gun_fist` The gun hand as a real fist: (anchor = the grip's middle, A up the grip, B out of the back of the hand), with
+- 302: FIST_AT (data)
+- 305: `gun_pts` The pistol in the car frame: (hand, muzzle), the barrel along the forearm. With real hands, the pistol sits
+- 324: `door_hand` The free hand on the door top: (anchor = its wrist, A the fingers' way: out over the door's outer edge, B up
+- 334: `draw_gun` 
+- 380: `car_faults` Bone samples inside the car's solid parts (the passenger's window open): [(joint pair, part)].
+- 421: HAND_R (data)
+- 422: ARM_R (data)
+- 423: FRAME_PARTS (data)
+- 426: `car_frame` The car's side round the open window, as a guide on the pose sheet (door top, pillars, roof edge).
+- 441: `seat` 
+- 448: `to_world` A car-frame skeleton put in the world with the car (gta_cars.Car.body_pt: its place, turn and lean).
+- 465: _BONES (data)
+- 469: _GIRTH (data)
+- 470: IN_CABIN (data)
+- 473: `_cover` Per pixel, what of the car is in front of the part of him drawn there: (solid, glass) float masks 0..1. Each
+- 580: `flash` The muzzle flash at the muzzle on the shot's frame: a flat star, white heart (house look: one outline).
+- 601: `film_layer` Jason in shot 4 at t: the move (at), put in the moving car, drawn with the house's flat pieces through the
+- 644: FILM_FAULTS (data)
+- 647: `class _nothing` 
+- 655: `class _real_hands` While Jason is drawn: an arm whose hand is 'h3dL' / 'h3dR' ends in the real hand (hand3d_film) at its place
+- 712: VIEWS5 (data)
+- 716: `view_cam` A camera at eye height round the body (0: ahead of the car looking back at him; 90: outside his window).
+- 724: `draw_view` One view: (picture, faults).
+- 761: `_door_over` Seen from outside, the door (below the sill) is in front of his knees and seat: drawn over them.
+- 769: `sheet` 
+- 810: `strip` The move as a strip: a frame every `step` seconds from each view in `views` (the shot's camera sides), and eve
+
+## ledger.py (1188 lines)
+- 55: ROOT (data)
+- 56: DIR (data)
+- 57: CURRENT (data)
+- 60: `_paths` 
+- 69: `load` 
+- 77: `store` 
+- 84: `current` 
+- 92: `round_file` 
+- 98: `append` 
+- 103: RUN (data)
+- 104: _WARNED (data)
+- 105: WHOLE (data)
+- 108: `check_film` check-catches change 1 (Sam's Y, 20 Nov): the film a check is saved under, with NO marker file needed: the fil
+- 123: `record` Called by report.summarise for every check. Saves the full list into the round file and counts each check's
+- 169: `checkruns` The record as runs, oldest first, in checkreplay's shape: {'runs': [{'branch': RUN, 'ran': [checks],
+- 187: `record_since` Lines saved for FILM at or after SINCE (an ISO time, UTC).
+- 192: `chat_cost` This chat's id, cost (% of a week) and model, from the cost watch.
+- 203: SKIP (data)
+- 206: PROCESS (data)
+- 207: NAMED (data)
+- 210: `_jobs` {job: times named} in text: notes/NAME.md or source/NAME*.py with a notes file; notes/proposals/... = PROCESS.
+- 225: `_task` The chat's task: its first typed message (the seed from the last chat's handover, or Sam's own).
+- 242: `film_of` The film or job this chat worked on, in this order: (0) the film its task names with --film NAME; (1) a task (
+- 268: `auto` Stop hook: this chat's running cost into its film's ledger (one row per chat, replaced as it grows); committed
+- 317: `drop_elsewhere` One chat, one ledger (Sam, 16 Nov): this chat's estimate rows under any other film are taken out, here and on
+- 351: `same_row` One chat's row twice: the same app session id, or the same transcript id.
+- 356: `better` Of two rows for one chat: the app's real figure, else the larger running cost; measures kept from either.
+- 371: `_pct` 
+- 377: `merge_row` Puts one row into a ledger: replaces the same chat's row (never an app row by an estimate), or adds it.
+- 396: `union` Two copies of one film's ledger as one: every chat's row once (merge_row); everything else is a's (never
+- 406: `_ledger_updates` to_main updates for one film: its .json changed by change(d) on the main line's copy, its .md written from it.
+- 421: `push_row` This chat's row onto the main line as its own commit (mainline.to_main); the chat's HEAD is never pushed.
+- 445: `_branch_ledgers` Every ledger file on every branch tip: {path: [text, ...]}, each distinct copy once.
+- 460: `_tsv_union` app-costs.tsv: a's lines, then b's rows for sessions a lacks.
+- 468: `_main_ids` {sid or transcript id: ledger path} for every row on the main line, any film (a chat filed under another
+- 488: `_claim` Chats on no main-line ledger but under two films on the branches go to the copy with the larger running cost
+- 507: `_elsewhere` A filter for rows held on the main line under another film's ledger.
+- 512: `missing` Rows held on some branch but not on the main line: {path: [chat, ...]} (`audit`; 0 is the aim at film end).
+- 541: `gather` One-off (startup-fixes 1): every row stranded on a branch onto the main line, each chat once (matched on the
+- 584: `mergefile` git's merge driver for the ledger (.gitattributes): rows from both sides, each chat once; .md written from
+- 602: NOT_A_NOTE (data)
+- 603: STOP (data)
+- 608: `_words` 
+- 612: `count_notes` Sam's notes in this chat, counted from his own typed messages (the chat record): each numbered item is one
+- 646: `_put_measure` stepcost's figures onto a ledger row: steps, history at the end (k tokens), each kind's share of the chat (%).
+- 657: `this_sid` This chat's id in the app ('session_...'), from the cloud session's environment; None elsewhere.
+- 663: APP (data)
+- 666: `app_import` The real record: app-costs.tsv rows (film, session, created, title, cost_usd, ...) become each film's rows
+- 703: CHECK (data)
+- 704: GAP (data)
+- 707: `estimate_parts` This chat's own estimate in dollars, split: the main chat, its helpers (critique and other agents), and other
+- 724: `appcost` Cost-spike fix 7 (Sam's Y, 27 Nov; chat 36: estimated $4.71, the app said $12.50): at a chat's end the app's
+- 760: `appcost_faults` handover.py end: a cloud chat with no app figure recorded (ledger.py appcost) is a fault.
+- 773: `appcost_test` The fault, saved as an example: chat 36 (Brexit, 26 Nov) was estimated at $4.71 and the app said $12.50.
+- 797: `parse_stages` 'cast 2, sets 2.5, round 1.5' -> [{'name': 'cast', 'pct': 2.0, 'done': None}, ...]
+- 808: `mark_stage` The first open planned stage of that name is done, at today's spend; a stage not in the plan is added, done,
+- 829: `compare_line` Rule 24 (Sam, 13 Nov): after the film, one line: its real cost against the last three films' (ledgers with an
+- 852: `totals` 
+- 860: `coldstart` cold-start change (Sam's Y, 19 Nov): the film-end line. Each chat's start (its cost up to the first real work)
+- 894: `render` 
+- 950: KEEP_DIRS (data)
+- 951: BIG_MB (data)
+- 954: `kept` Rule 37 (Job L; was by hand): every sound and reference file goes on GitHub; one over about BIG_MB stays off
+- 976: `kept_lines` 
+- 983: SESS (data)
+- 986: `film_sessions` The chats a film's own handovers name as its chats: every "where things stand (chat N, ..., session_X)" line i
+- 999: `misfiled` [(other ledger, row)] for the film's own chats (film_sessions) whose estimate row sits under another ledger
+- 1019: `rebook` Move every misfiled row to the film's own ledger (taken out of the other, on the main line too); a row already
+- 1042: `_cut` 
+- 1048: `main` 
+
+## likeness.py (1014 lines)
+- 83: HERE (data)
+- 84: MODELS (data)
+- 85: SANS (data)
+- 86: SANS_R (data)
+- 87: URLS (data)
+- 95: OVAL (data)
+- 97: LIPS_OUT (data)
+- 98: LIPS_IN (data)
+- 99: EYE_R (data)
+- 100: EYE_L (data)
+- 101: BROW_R (data)
+- 102: BROW_L (data)
+- 105: `_d` 
+- 109: `_eye_w` 
+- 113: `_ipd` 
+- 118: `_ang` Rise from a to b in degrees (y up), mirrored so both sides read the same way.
+- 125: MEASURES (data)
+- 146: NOTICE (data)
+- 150: `_model` 
+- 158: _CACHE (data)
+- 161: `_landmarker` 
+- 171: `canonical` The average face (MediaPipe's canonical model, centimetres, y up, z towards us).
+- 180: `_detect` 
+- 194: `_boxes` Face boxes (x, y, w, h) from OpenCV's YuNet detector, which finds small faces in big photos; the photo is
+- 213: `find_faces` Every face in the photo: points in the photo's pixels (x, y, depth), the expression scores, the face box.
+- 252: `pick_face` 
+- 264: `frontal` The face turned to look straight at us and scaled onto the average face (centimetres, y up).
+- 280: `measure` 
+- 284: AVERAGE (data)
+- 287: `baseline` The average real face and how much faces vary, measured on every usable face in references/ and refs/
+- 304: `is_smiling` 
+- 309: `out_of_100` 'wider than 93 in 100 faces' from a difference in spreads.
+- 314: `differences` Each measure against real faces, in spreads (0 = the middle of the crowd, 1 = more than about 84 in 100
+- 332: `build_average` Measure every face in references/ and refs/ (turned under 25 degrees, at least 40 pixels) and keep the
+- 366: `_segmenter` 
+- 375: `segment` Hair, face skin and accessories round one face: a crop twice the face's size, each pixel labelled
+- 389: `big_shapes` What reads first at phone size: hair (outline, volume, fringe, colour), beard, glasses, skin colour.
+- 449: `_own_region` Only the hair touching this face's top (a neighbour's hair in the crop is dropped).
+- 465: `describe_shapes` 
+- 496: `_name_col` 
+- 507: `analyse` Measure one person over one or more photos.
+- 550: `push_words` 
+- 555: `card` 
+- 623: INK (data)
+- 626: `_flat` A photo colour made flat for the house style: a little cleaner and lighter.
+- 633: `_dk` 
+- 637: `_smooth` 
+- 643: `head` A front-on head in the house style (flat fills, black outlines, hands-off), drawn from the measured face with
+- 814: `_mix` 
+- 818: `_fit2d` The 2D similarity (turn, scale, shift) taking src points onto dst.
+- 833: `_outline` The biggest region's outer edge, in order (a simple border walk on a coarse grid).
+- 862: `check` 
+- 979: `_opts` 
+
+## limbs.py (582 lines)
+- 48: HERE (data)
+- 52: INK (data)
+- 53: RIM_ON (data)
+- 54: DARK_RIM (data)
+- 57: `_lit` 
+- 59: LENS (data)
+- 61: NOJOIN (data)
+- 62: KEEP_OVER (data)
+- 64: HEAD (data)
+- 68: WRIST (data)
+- 70: AUDIT_FRAME (data)
+- 72: `_resample` 
+- 82: `_normals` 
+- 87: `_inside` 
+- 96: `_big` A piece big enough to be the body (a torso is over 200 units tall and 80 wide); a head, collar or pocket the
+- 103: `_smooth` 
+- 108: `class _Shifted` A camera whose picture starts at (x0, y0) of the real one: an arm drawn on its own small rectangle.
+- 121: `_who` The same person's pen, even when the film makes a fresh one to redraw an arm on top, and through the frames
+- 134: `_shade` The film's shading (a dark band: hard-edged, or blurred when ink.HARD is False), kept inside the shape already
+- 155: `_arm_spine` 
+- 179: `_fillet` One outline from the collar over the shoulder and down the arm (Ad-Vanced Notice note 14, rule 80): the
+- 222: `install` Swap the people library's arms and legs for the new shapes. Returns a function that puts the old ones back.
+- 399: `patriots_frame` The Patriots' frame at t without title and captions, drawn by the film's own code.
+- 421: `still` 
+- 443: `_arm_near` The rig's arm, but with the elbow on whichever of its two possible sides is nearer to where it was a frame ago
+- 465: `cryminister_fixes` 
+- 519: `_part_frame` 
+- 526: _PARTS (data)
+- 529: `parts` Stretches of the film (seconds from, to), back to back, each with its own sound, as a quick look.
+- 557: `main` 
+
+## linecheck.py (135 lines)
+- 23: HERE (data)
+- 25: RUN (data)
+- 26: EDGE (data)
+- 27: STEP (data)
+- 30: `analyse` (faults as (kind, x, y, detail), a mask of the faulty pixels) for one subject on a clear layer.
+- 91: `faults` 
+
+## lying.py (381 lines)
+- 72: HERE (data)
+- 84: M (data)
+- 87: NECK_HEAD (data)
+- 88: SOLE_C (data)
+- 91: `_v` 
+- 95: `_unit` 
+- 100: `ease` 
+- 106: POINTS (data)
+- 108: DIRS (data)
+- 111: `class Body` One person's 3D skeleton in metres (world: y up). Points: POINTS; unit directions: DIRS (hup / hfwd the
+- 119: `limb` Two bones (metres) from root towards target, the middle joint bending towards `pole`: (middle, end).
+- 125: `_thigh_r` The thigh's radius at the hip and the knee (fuller under a gown).
+- 130: `_limb_clear` limb(), but a joint never in the floor: the elbow or knee is turned up off it (its bend lifted) until it
+- 144: `_build` A Body from its spine, its right-hand direction X, the head's directions and the limbs: arms = {side:
+- 179: `_head_down` The head let down onto the floor (or up off it): turned about the neck until it just rests on it.
+- 197: `face_down` Flat on their face: the cheek on the floor (head turned to one side), one arm flung past the head, the
+- 211: `on_back` Flat on the back, looking up a little to one side: arms flung out bent at the elbow, one knee up with the
+- 225: `curled` On the side, curled up: knees drawn up towards the chest, the lower arm out under the head, the upper arm
+- 240: `slump` Collapsed sitting against a wall (the wall behind, at x = -0.17): the back on it, the head dropped forward
+- 254: `ball` Curled into a ball on the right side, guarding the head (Ad-Vanced Notice, the man on the ground, Sam's note
+- 269: POSES (data)
+- 270: RESTS (data)
+- 275: WALL_RESTS (data)
+- 276: SLUMP_WALL (data)
+- 279: `mirror` The same pose the other way round (left and right swapped, z negated): lying on the other side.
+- 289: `place_body` A pose's frame put into the room: turned `yaw` degrees about the vertical (0: its head towards +x... as
+- 302: `blend` In between two skeletons (u 0..1): points slide, directions turn; the elbows and knees are solved again, so
+- 336: `from_views` A views.py pose (person units, the torso frame, lean about the hips) as a 3D Body standing at floor point
+
+## lying_b.py (886 lines)
+- 47: NC (data)
+- 50: `class Part` 
+- 76: `_frame` 
+- 81: `parts` The body's volumes: [Part] (a 'group' melts its parts into one smooth shape: the torso).
+- 146: `split_part` A round cone cut across at u (0 at a .. 1 at b): two parts (base names, the side kept), the cut end of each
+- 159: `moved` Copies of parts turned by rotation matrix R about `centre`, then moved by `shift` (metres): a rigid piece.
+- 172: `lowest` How far the lowest part of these sits above the floor (metres; < 0: through it).
+- 178: `rot` Rotation matrix about a unit axis (Rodrigues).
+- 186: ADJ (data)
+- 193: `_adjacent` Two parts joined on the body (no line where they meet): the same side's arm and forearm, etc.
+- 207: `_pd` 
+- 247: `_sd` 
+- 266: `_march` 
+- 288: `_under` For points on a surface (floor, wall): 1 where the body is within `reach` metres over it along its normal.
+- 302: `_pd_v` 
+- 337: `_sd_v` 
+- 359: `_march_v` 
+- 385: `_under_v` 
+- 402: `class _TexCam` 
+- 413: TEX_PPU (data)
+- 414: _TEX (data)
+- 417: `_head_tex` The library's head drawing (front: burnham.head; back: views' back of the head) on a texture, line weights
+- 442: `_sample` Texture colours (RGBA float) at person-unit points (u across, v down) from the head's centre.
+- 450: `_colours` 
+- 459: `_ray_dirs` 
+- 470: `_bbox` 
+- 488: `_lw` The house line weight (Pen.w for lw 2.6) for a body this many frame pixels per metre.
+- 494: `shadow` The flat contact shadow on each surface [(point, normal, (lo, hi) bounds in x/z or None)] where the body
+- 529: `draw` Draw the Body k through cam (sets.Cam) in the house style (Job I, Sam 10 Nov: the flat rig's own torso,
+- 540: `draw_volumes` Draw the Body k through cam (sets.Cam) as one body: traced volumes, one outline, flat fills, the
+- 608: `_disk` 
+- 615: `_paint` Each traced point's colour and colour region (r, g, b, region): the part's material, its clothes details,
+- 704: `surfaces_of` The surfaces a placed pose rests on: [(name, point, normal)] (the floor; the wall behind a slump).
+- 714: `settle` Rest the body on its surfaces: moved along each surface's normal (floor first) so its lowest part just
+- 725: `_rests` What a pose rests on the floor with (left and right swapped when it lies the other way round).
+- 731: SOFT (data)
+- 734: ENDS (data)
+- 738: `rest` Rest a placed pose on its surfaces: the trunk (every resting part but the hands and feet) moved along the
+- 768: `lie` A lying pose ready to draw: built, placed at floor point (x, z) turned `yaw`, settled onto the floor (and a
+- 779: `contact_faults` What rests where it should (within 1.5 cm) and nothing through a surface (more than 0.5 cm), in words.
+- 803: NECK_MIN (data)
+- 804: HANG (data)
+- 805: PROP (data)
+- 806: CROSS (data)
+- 807: HELD_ARMS (data)
+- 810: `_out` How far point p lies outside part q (metres, near enough; < 0: inside).
+- 821: `body_faults` Sam's lying notes as checks, in words: (1) a neck shows (at least NECK_MIN of it outside the head, chest
+- 872: `solids` The body for the collision audit (clipcheck capsules; the torso as 'body', so audit's position tracks it).
+
+## lying_c.py (340 lines)
+- 22: `fall` Falling backwards, in stages: moves.fall's knees buckling and drop onto the hips (the flat drawing, best
+- 39: `_brace` Going over backwards, the arms reach the floor before the back does (Open Wounds chat 16: the fallen worker's
+- 75: `place` Where a flat person standing at floor point (x, z) goes on screen through a 3D camera: (Xf, Yf) the floor poin
+- 94: `stand` Someone standing (or sitting: any views pose) at floor point (x, z), seen through a 3D camera at its real
+- 116: ROWS (data)
+- 118: COLS (data)
+- 120: CAST (data)
+- 121: SPOTS (data)
+- 122: SLUMP_SPOTS (data)
+- 123: STAND_SPOTS (data)
+- 126: `_cam_for` 
+- 137: `_fit` The camera slid (never turned) and zoomed so the points fill the middle square of the frame.
+- 151: `_room` 
+- 164: `_cast` 
+- 173: `panel` One test picture: the three people in one pose, from one camera height (1080 x 1080 crop of the frame).
+- 225: `old_frame` Poker Mon's finished film at 20.0 s: the two players face down on the table (note 89's version, the one
+- 237: `sheet` 
+- 281: LVIEWS (data)
+- 284: GALLERY_AVOID (data)
+- 287: `gallery` Every lying pose from every view (LVIEWS: three camera heights, the head four ways), each person, both
+- 303: `check` Every pose for every test person: contacts; and the fall's hand-over: the body's centre and every joint
+
+## lying_flat.py (632 lines)
+- 27: HERE (data)
+- 34: BACKS (data)
+- 35: HEAD_TILT (data)
+- 36: _N (data)
+- 37: HC_HOOK (data)
+- 41: `class _Cam` Drawing units -> frame pixels. `ox, oy, k` name the person (limbs joins an arm only to its own body).
+- 51: `class ScreenCam` Frame coordinates divided by s: limbs drawn between projected joints, widths in person units.
+- 57: `class AffCam` The rig's own drawing coordinates (neck at 0, 0; person units) through an affine map onto the frame.
+- 68: `class HeadCam` The head drawing at the rig's size, turned about the neck base: never squashed (a head looks round from
+- 81: HEAD_VD (data)
+- 83: `_unit` 
+- 89: `frame` The trunk's axes: X (to its right shoulder), up (pelvis to neck), fwd (its front).
+- 98: `yaw_seen` views' yaw (0 facing us, 90 facing right, 180 away) of a body whose axes are X, fwd, seen from direction d.
+- 103: `_proj` 
+- 107: `_torso_fit` The affine map (A, t) from the rig's torso drawing to the frame, by least squares on the neck, shoulders,
+- 132: `_limb_piece` One limb as ONE shape (Sam, 10 Nov: legs "clipping and not one fluid part"): the thigh and shin as tapered
+- 173: `_leg` One piece from hip to ankle, one outline (Sam, 10 Nov). `front`: the knee is nearer than the trunk, so the
+- 195: `_shoe` The shoe: the rig's shoe box (56 wide, 36 ankle to sole, heel 28 behind to toe 92 ahead) in 3D, its outline;
+- 213: PERSP (data)
+- 216: `_arm` 
+- 241: `_head` The rig's head, turned about the neck base towards the projected head; its view from where the face points.
+- 298: `_neck` The neck, bending from the collar to the head (Sam, 11 Nov, lying 14 and 18: drawn as one rigid block turned
+- 327: `_collar` The shirt collar and the jacket's collar seen from behind, wrapped round the neck's foot and turned with it
+- 346: `_head_draw` 
+- 353: `_sat` Sitting up (the trunk upright, the thighs forward along the floor): slumped against a wall.
+- 359: `class Slump` The shirt of a body slumped sitting (Sam, 11 Nov, lying 16: "the shirt drawn as a stiff box"): the standing
+- 436: `face_up_away` True when the camera sees a face turned up to the ceiling from beyond the shoulders (Sam, 10 Nov, 'on the back
+- 446: `draw` Draw the lying Body k through cam (sets.Cam) in the house style. Returns {joint: frame point}.
+- 543: ROLLED (data)
+- 546: `numbers` Each panel's number in a black disc at its top right corner (Sam answers by number).
+- 556: `sheet` Vance standing (the flat rig, front and side) beside his lying versions: before (the 3D volumes) and now.
+
+## mainline.py (75 lines)
+- 20: ROOT (data)
+- 21: MAIN (data)
+- 24: `_git` 
+- 29: `to_main` updates: {path relative to the repo: fn(old text or None) -> new text (None: leave it)}.
+- 69: `config` The ledger merge driver, for this copy (git keeps drivers out of the repo; .gitattributes names it).
+
+## maps.py (258 lines)
+- 28: HERE (data)
+- 29: ROOT (data)
+- 30: DIRS (data)
+- 31: BIG (data)
+- 32: TAG (data)
+- 35: `_files` 
+- 44: `_doc_node` 
+- 52: `has_map` 
+- 60: `missing` 
+- 69: `_clean` 
+- 73: `entries` 
+- 86: `make` The MAP lines for one file's code: one line per def and class (names only, no line numbers: those move with
+- 108: `add` Writes the MAP into one file's opening docstring, after its first paragraph (so it sits in the first lines,
+- 160: `_strip_doc` The code without its opening docstring (to prove adding a MAP changes nothing else).
+- 166: `out_of_date` Files whose generated MAP no longer lists the same names as the code.
+- 190: `faults` 
+- 197: `test` The fault, saved as an example: chat 30 opened a 3,000-line film file with no MAP and read it in ranges
+- 240: `main` 
+
+## mesh_sdf.py (275 lines)
+- 22: `catmull_clark` One step of Catmull-Clark subdivision of a quad mesh (faces: list of 4-index lists; triangles are
+- 81: `triangulate` 
+- 89: `vertex_normals` 
+- 98: `_closest_on_tri` Closest point on triangle abc to p, with barycentric weights (Ericson, Real-Time Collision Detection).
+- 136: `_band` 
+- 163: `_bary` Barycentric weights of the point on triangle abc closest to p (the same method as _closest_on_tri, in
+- 202: `_band_parallel` _band, run on all cores: the grid is cut into slabs along z and each slab takes the triangles that
+- 248: `mesh_to_sdf` Signed distance grid (inside negative) of the mesh over the box lo..hi.
+
+## mhuman.py (427 lines)
+- 39: MH_REPO (data)
+- 40: MH_DIR (data)
+- 43: `data_dir` MakeHuman's data folder, downloaded (about 140 MB) the first time it is needed.
+- 70: `load_base` Vertices (N,3) and the quads/triangles of each face group of base.obj.
+- 85: `load_target` 
+- 96: `add_target` 
+- 107: `macro_values` 
+- 134: `apply_macros` Add every macro target, each weighted by the product of the values named in its filename.
+- 152: `apply_details` details: {'nose/nose-point-width-decr': 0.3, ...} - the regional face and body sliders.
+- 161: `class Skeleton` 
+- 245: `bone_matrix` 
+- 256: `axis_angle` 
+- 267: `face_units` {unit name: {bone: 3x3 local rotation}} read from MakeHuman's facial pose units.
+- 310: `euler_static` Rotation for static-axis euler angles applied in `order` (first letter first).
+- 322: `blend_units` Blend unit poses: each slerped from rest by its weight, then multiplied (additive blending).
+- 332: `rot_power` The rotation R scaled by w along its own axis (slerp from identity).
+- 344: `bone_ends` Head and tail of bone b after the pose M (from pose_matrices).
+- 351: `solve_grip` Find finger and thumb bends and a handle axis such that the palm and fingers wrap a cylinder of radius
+
+## model_body.py (467 lines)
+- 32: HERE (data)
+- 39: INK (data)
+- 40: EASE_JACKET (data)
+- 41: SLOTS (data)
+- 42: HIDE (data)
+- 44: _R (data)
+- 47: `_u` 
+- 52: `_slot` MakeHuman bone -> slot (its side letter is MakeHuman's: .L at +x).
+- 71: `rest` 
+- 111: `_aim` Affine (M, from, to): rest segment a0->b0 onto a1->b1, uniform scale s0 across, stretched along.
+- 119: `pose` World points of the posed body (and the rest points for painting): each slot aimed and stretched.
+- 174: `real_skeleton` The kit's pose on the measured body's OWN lengths (the kit draws short legs and a long trunk): the trunk, neck
+- 249: PART_NAMES (data)
+- 251: PIX (data)
+- 254: `suit_parts` A suit per dot from its rest point: the jacket over trunk and arms, open at the front (his: open all the way
+- 292: `colours` 
+- 300: `_tris_of_face` 
+- 310: `mesh_of_parts` 
+- 324: `set_solids` Every piece of furniture the set stands in the room, from its own faces (so the solids ARE what is drawn),
+- 345: `box` 
+- 350: `ball` 
+- 354: `flute_mesh` The film's flute (islamocommunism.flute, units about the hand, h 150) as a solid of turning: foot, stem,
+- 398: `raster` objs: [(P, T, part index per tri, name)]. Depth, part, object and the person's rest attributes per dot.
+- 416: `ink` House outlines on the drawn things only: an object or part change, or a depth fold, on the nearer side; never
+- 437: `world_of` 
+- 447: `crossings` Body points inside a box-like solid (its faces' bounding box shrunk 1 cm): (points, solid).
+
+## mossad.py (1431 lines)
+- 105: HERE (data)
+- 106: FPS (data)
+- 107: SR (data)
+- 108: TITLE (data)
+- 111: WOOD (data)
+- 112: WOOD_D (data)
+- 113: WHITE (data)
+- 114: WALL (data)
+- 115: TILE (data)
+- 116: PLANT (data)
+- 117: PLANT_D (data)
+- 118: FLAG_BLUE (data)
+- 119: CHROME (data)
+- 120: CHROME_D (data)
+- 121: APRON (data)
+- 122: BLUE_HAIR (data)
+- 123: NAVY_LIGHT (data)
+- 124: COAT (data)
+- 125: SUIT (data)
+- 126: BUZZ (data)
+- 132: LINES (data)
+- 151: SHOTS (data)
+- 153: FLASH (data)
+- 154: RATTLE (data)
+- 155: BANG (data)
+- 156: BLACK_AT (data)
+- 157: DUR (data)
+- 158: SIP (data)
+- 161: `_clip_level` Loudness envelopes (100 a second) of each placed clip, from the cleaned recordings.
+- 172: _LV (data)
+- 175: `level` How loud this person's voice is at film time t (0-1); the mouth opens a frame ahead of the sound.
+- 187: `talk_mouth` 
+- 193: `blinking` 
+- 201: `face` 
+- 240: `mouth` 
+- 266: `beard` 
+- 285: `hair_back` 
+- 303: `hair_front` 
+- 358: `torso` 
+- 387: `tilted` Draw a head part turned about the neck by sp['tilt'] (radians), so heads can tilt and sway.
+- 404: `crown_mark` Coffee Queens' made-up sign: a small three-point crown.
+- 410: `flag` The national flag as printed on the cups: white, two blue stripes, the blue star in outline.
+- 426: `takeaway_cup` A large takeaway cup (bottom centre at x, y), white, printed with the flag.
+- 440: `cup_stack` A stack of 12 oz takeaway cups, upside down (wide end down) and nested; the rim of each cup shows as a
+- 460: `espresso_cup` 
+- 471: `croissant` 
+- 479: `croissant_stand` A two-tier stand of croissants under a glass dome; bottom centre at x, y.
+- 493: `card_machine` A generic card machine on its little dock (no maker's name); bottom centre at x, y.
+- 509: `biscuits` A small stand of neatly packaged, upmarket biscuits (plain made-up packs).
+- 525: `tablet` The ordering tablet on its stand; bottom centre at x, y.
+- 544: `plant` A potted plant, base centre at x, y.
+- 563: `pendant` 
+- 572: CUSTOMER (data)
+- 576: CUST2 (data)
+- 578: CASHIER (data)
+- 581: BARISTA (data)
+- 584: STUDENT (data)
+- 587: PATRON2 (data)
+- 591: `arm_t` An arm in a T-shirt: a short sleeve, then bare arm to the wrist.
+- 598: `buzzer` A café's handheld order pager, held upright: a black rounded block the size of a chunky phone, a row of
+- 623: `customer2` The man waiting behind him: T-shirt, buzzer on his palm. Neutral; glances about; pleased at the end.
+- 664: `customer` 
+- 677: `cashier` Bright customer service throughout, with the acting in her face: serious for the right to defend itself (then
+- 721: `barista` At the machine, half turned to it. Busy; then steaming milk frantically.
+- 768: `student` Typing frantically, hunched over his laptop.
+- 777: `patron2` Relaxing over an espresso; in the last moment before the bang, he calmly sips.
+- 798: WIN (data)
+- 799: FLOOR_Y (data)
+- 800: COUNTER_Y (data)
+- 801: POS (data)
+- 805: `street` Through the window: the building across the road, the road, the near pavement; now and then someone passes.
+- 852: `front_room` 
+- 877: `chair` A plush white armchair; seat front centre at x, y.
+- 893: `shins` A seated person's lower legs: knees at the seat's front edge, feet on the floor.
+- 904: `seating` The low white table before the window, two plush chairs either side; the student and the man in navy.
+- 936: `front_counter` The counter from the staff side: wood top, the white under-counter shelves; croissants left, card machine and
+- 950: `cashier_back` The cashier from behind, at the very left of the establishing shot: blue waves, apron bow, white shirt.
+- 976: BACK_COUNTER_Y (data)
+- 977: BPOS (data)
+- 980: `back_room` 
+- 1020: `machine` An industrial three-group espresso machine, cups warming on top, steam wands, milk jugs.
+- 1045: `back_counter` The counter from the customer's side: wood slat front; card machine and biscuits left, croissants right,
+- 1063: CAMS (data)
+- 1066: `explosion` The bang: a hard white flash, a ragged fireball rolling into dark smoke, black plastic flying, a jolt.
+- 1109: `frame_image` 
+- 1162: `place` 
+- 1171: `band` 
+- 1176: `murmur` A café's soft murmur: a few people chatting at other tables, far off. Each voice is made like speech (a
+- 1208: `clink` 
+- 1215: `keys` The student's laptop: soft clicks in frantic bursts.
+- 1230: `machine_hiss` The espresso machine working: a pump's hum and a soft hiss.
+- 1238: `steam` The steam wand screaming into a jug of milk: a whistle that wavers and gurgles.
+- 1249: `street_hum` 
+- 1253: `car_pass` 
+- 1260: `buzz` The order buzzer's vibrating buzz and its rattle against his palm.
+- 1273: `boom` A short, punchy, slightly muffled bang: a deep thump with a crack on top. Not a war-film bomb.
+- 1287: `limiter` Keep the peaks (measured between samples too) under the ceiling, smoothly.
+- 1299: `soundtrack` 
+- 1341: `render_frame` 
+- 1347: `render` 
+- 1371: BOARD (data)
+- 1375: `closeup` A close look at one part of the set (the cups, the buzzer), for the storyboard.
+- 1386: `sheet` 
+- 1404: `main` 
+
+## mossad_audio.py (528 lines)
+- 60: HERE (data)
+- 61: FILES (data)
+- 63: LINE_LUFS (data)
+- 64: MAX_CUT_DB (data)
+- 67: `lufs` Integrated loudness (ITU-R BS.1770-4, mono), in LUFS.
+- 83: `true_peak_db` The highest peak, measured between the samples too (4x oversampled), in dBTP.
+- 88: `dehum` 
+- 101: WHISTLE_DB (data)
+- 105: `debird` Bird whistles out: in each moment, any pitch between 4 and 10 kHz standing WHISTLE_DB above the smoothed
+- 127: LOW_BIRDS (data)
+- 130: `debird_low` Birds at 2.4-4 kHz (Patriots 4, note 31: debird's 4 kHz floor missed Claudia's, wavy lines at 3-4 kHz running
+- 156: `denoise` Gentle spectral noise reduction, learnt from the quietest tenth of the recording.
+- 174: `edges` A short fade at the very start and end of a recording so it never clicks.
+- 186: MASTER_LUFS (data)
+- 187: MAX_LIMIT_DB (data)
+- 190: `gentle_level` Even out loud and soft words the way a studio does: the volume eases down only on stretches more than `above` 
+- 212: `even_out` Long loud stretches (an explosion, a run of shouting) eased toward the rest of the film: wherever the level ov
+- 233: `smooth_limit` A last guard on the few bursts left over (at most 3 dB of them): the volume eases down over 10 ms just ahead o
+- 252: `master` The whole film's sound: levelled gently, set to -16 LUFS (or quieter if the loudest burst would need more than
+- 263: `limit_check` Faults for the plan checks: limiting deeper than 3 dB anywhere (it sounds like crackle on a phone).
+- 272: `limit_db` How hard the limiting pressed anywhere (dB): the most that `after` sits below `before` over 10 ms.
+- 282: `smooth_tail` After the last voiced sound of a piece, the hiss of its final "s" or "k" only ever dies away: in several takes
+- 321: CACHE (data)
+- 324: RESTORE_TAIL (data)
+- 327: `restore_tail` The last consonant back: where the clean-up (smooth_tail, denoise) pressed the hiss or burst of a final "k" or
+- 357: POLISH (data)
+- 358: WARMTH_DB (data)
+- 359: EDGE_TARGET (data)
+- 360: EDGE_CUT (data)
+- 361: SHELF_DB (data)
+- 362: DEESS_MAX_DB (data)
+- 365: `_bands` (edge, hiss): the 2-5 kHz band and the 6-16 kHz band, each against the 200-1000 Hz body, in dB.
+- 375: `polish` The softer voice: one smooth tone curve (warmth up, the 2-5 kHz edge and the high treble eased; the edge
+- 407: `line` A recording, cleaned and set to the shared line loudness.
+- 423: `noise_floor_db` 
+- 429: `pauses` Where the speech starts and stops: (start, end) of each stretch of talk, in seconds.
+- 452: `speech` The stretches of real speech: phrases (pauses) whose loudness reaches min_level of the recording's loudest
+- 463: `split_at` Split one stretch of speech in two at the quietest moment nearest `share` of the way through (0-1).
+- 477: `gate` Keep only the speech: each phrase from a hair before to a hair after, with short fades, and true silence
+- 493: `write_wav` 
+- 501: `main` 
+
+## mounts.py (675 lines)
+- 43: HERE (data)
+- 52: M (data)
+- 53: FH (data)
+- 60: GAITS (data)
+- 74: RIDING (data)
+- 80: LEGS (data)
+- 83: COATS (data)
+- 88: KINDS (data)
+- 94: BODY (data)
+- 99: POLL (data)
+- 100: NECK_PIVOT (data)
+- 101: CENTRE (data)
+- 102: SEAT (data)
+- 103: STIRRUP (data)
+- 104: SHOULDER (data)
+- 105: HIP (data)
+- 106: ROOT (data)
+- 107: FRONT (data)
+- 108: HIND (data)
+- 109: HEAD_LEN (data)
+- 112: `_rot` 
+- 118: `_ik` 2D two-bone: the middle joint on the `pole` side (a direction). Returns (middle, stretched?).
+- 133: `_ease` 
+- 137: `class Frame` Horse frame -> world: x forward, y down, ground at 0, scaled like a person (flip: facing left).
+- 153: `_tube` A tapering limb through the points, outlined (a hoof or a strand of tail on the same pen).
+- 170: `class Mount` 
+- 514: `check` Every gait sampled finely: planted hooves never slide on the ground, no leg stretches, the rider reaches.
+- 549: GROUND_Y (data)
+- 550: SCALE (data)
+- 551: SECTIONS (data)
+- 560: `scene` A field that slides past: sky, far hills (slow), grass, fence posts and tufts (at the ground's speed).
+- 588: `frame` 
+- 613: `picture` One still for the kit catalogue's sheet: the mount cantering with a rider.
+- 618: `reel_frame` 
+- 629: `reel` 
+- 645: `sheet` Each gait across one row: n drawings through one stride (cropped to the horse).
+
+## mouths.py (280 lines)
+- 32: SHAPES (data)
+- 37: `_letters_to_shapes` A word's sounds as mouth shapes, from its spelling (rough English rules, good enough for a cartoon).
+- 86: `_syllables` 
+- 94: `track` [(t0, t1, shape)] for one line: text spread over the speech stretches (seconds from the line's start, as the
+- 141: `loudness_open` 0-1 mouth openness, `rate` a second, from a recording's loudness (film-quality-rules 65): for a speaker with n
+- 154: `at` 
+- 162: `draw` One mouth shape in the series' flat style, centred at (fx, my) in the person's units (burnham.mouth's place).
+- 233: `install` Teach burnham's mouth to draw 'v:SHAPE' (e.g. sp['mouth'] = 'v:AI'); every other mouth is left as it was.
+- 251: `sheet` Every shape on a face, labelled, and one line's track as a strip under it.
+
+## moves.py (945 lines)
+- 77: HERE (data)
+- 84: FPS (data)
+- 87: `ease` 
+- 92: `fast_in` 
+- 97: `lerp` 
+- 103: `mix_poses` A pose part-way between two poses (joints, bob, lean, head_dy); hands, props and flags from the nearer one.
+- 112: `keyed` A pose from timed key poses [(time, pose)]: held until the next key's move, which takes `curve` ('ease', 'fast
+- 127: GAITS (data)
+- 143: `front_run_arms` A gait('front_run') pose seen from the front: the elbows tucked in at the ribs swinging back and forth, the
+- 164: `speed` 
+- 169: RUN_SWEEP (data)
+- 173: `open_back` After gait(): each arm swung back opens its elbow (a sprinter's back arm trails; the bend comes back as it swi
+- 197: `gait` A pose `t` seconds into a gait. Feet planted on the floor slide back exactly as fast as the body moves on.
+- 274: `head_on` Two movers going opposite ways who meet across the frame less than `gap` m apart in depth (Open Wounds chat 13
+- 297: `within_reach` Two people of different groups closer on screen than an arm's reach (`reach` m at the nearer one's size), so a
+- 319: `along` (x, d, dx, dd) `dist` metres along a path of (x, d) floor points, or None past its end.
+- 330: `chase_movers` A chase table [(runner, start s, path [(x, d)], chaser, its lag s)] as head_on / within_reach want it:
+- 341: `kicked` A loose thing lying on the floor (a tray, a can, a hat) that movers' feet reach: it skids away along the
+- 374: `trodden` The check for kicked(): a mover's feet within `reach` m of a loose thing on the floor while it stays put for t
+- 394: `footfalls` The moments each foot lands (for footsteps, if the script asks for them).
+- 406: `travel` Someone walking (or running) along `path`, a list of (X, Z) floor points in metres, starting at `start`
+- 426: `pace` Pacing: walk from a to b, stand for turn_hold seconds, a straight 180 (the standard turn: a pop to the other
+- 441: `_phone` 
+- 453: `phone_at_ear` A phone held to the ear (Job G chat 3; Sam's note: the phone sat on top of his head and the arm wrapped over
+- 475: `_paper` 
+- 484: `_mug` 
+- 490: `cup` A takeaway coffee cup held in a round hand (the hand drawn again over it, fingers round the front).
+- 502: `_held` 
+- 507: `hold_cup` Put the cup in a hand already placed (shape 'grip'); `face`: the hand is at the face, drawn over it.
+- 514: `_mic` 
+- 520: `_pen` 
+- 525: `_bag` 
+- 531: `_clutch` Arms folded (Sam, Terfwarts note 9): each hand clutches the other upper arm, its outer half showing past the
+- 548: `pose` A standing style, gesture or holding pose. `beat` (0-1) drives a gesture's stroke (a chop, a wag);
+- 645: POSES (data)
+- 653: READS_FROM_BEHIND (data)
+- 659: `reads_from_behind` 
+- 664: `seated` Seated on a knee-height chair: hips on the seat, thighs level, shins down, feet flat on the floor.
+- 677: `stand_up` Rising from the chair, u 0-1 (about 1.6-2 s): (1) lean forward to 35 degrees (to 18%), (2) the hips leave the
+- 698: `sit_down` Sitting down is rising in reverse: reach back, lower with the trunk leaning forward, settle back.
+- 704: `punch` A straight punch landing at t_hit on `target` (torso frame: forward z). Guard, wind-up (pulled back), the
+- 719: `kick` A front kick: chamber the knee, snap the foot out at `height`, hold, recover. Leans back for balance.
+- 736: `_sword` 
+- 749: `sword` An overhead sword swing: raised behind the head, cut down and across, held, recovered. The blade is laid
+- 771: `hit_react` Taking a blow: nothing moves until the contact (stage rule); then the head snaps away from the force, the body
+- 788: `fall` Falling down after a blow, in stages (never a plank tipping over): knees buckle (0.25 s), down onto the
+- 815: `driving` Seated at the wheel, hands at ten to two, small steering moves; the film draws the car and slides the world.
+- 838: `car_in` Getting into a car, u 0-1 (about 2.5 s, best side-on with the car drawn by the film): hand to the door, the
+- 853: `car_out` Getting out is getting in reversed: near leg out, a hand on the frame, head ducks, he rises and steps clear.
+- 859: `check_feet` track: [(t, side, world X, world Z, planted)] for one person. A planted foot must stay put on the floor.
+- 874: `check_facing` samples: [(t, yaw, direction of travel in degrees or None)]. Body and face point the way they go.
+- 882: `check_head` samples: [(t, body yaw, head yaw)]: the head never turns more than about 90 degrees from the body.
+- 890: `check_strike` The fist or foot actually reaches the target on the contact frame.
+- 897: `check_reaction` 
+- 903: `check_on_floor` 
+- 909: `check_gait` The gait's numbers stay within the references: one foot always down in a walk, a float in a run.
+- 925: `audit` Checks every move in the library on its own (run by preflight for any film that uses moves).
+
+## movesize.py (180 lines)
+- 38: HERE (data)
+- 41: MIN_PX (data)
+- 44: HEAD_MOVES (data)
+- 50: MAX_PX (data)
+- 54: `_eyes_at` 
+- 65: `faults` 
+- 115: SMALL (data)
+- 119: `_sig` One head move's words, as the moves file gives them: changed words, a new move.
+- 125: `_seen_path` 
+- 129: `wording` One line per acting-list row whose words make a head move small or curt.
+- 143: `early` The head moves new or changed since the last early check, measured now; then the 'small/curt' lines.
+
+## musiccheck.py (101 lines)
+- 19: SR (data)
+- 20: HOP (data)
+- 21: WIN (data)
+- 22: SEARCH (data)
+- 25: `_audio` 
+- 34: `_spec` 
+- 44: `_find` Where `probe` best matches inside `ref` (which starts r0 s into its recording): (seconds, score 0-1).
+- 59: `_length` 
+- 68: `faults` 
+
+## nametest.py (100 lines)
+- 26: `_tile` 
+- 31: `_neutral` The helper's folder: a random name under review/np (face tool chat 6: a pack folder named after the person
+- 38: `_helper_dir` 
+- 43: `pack` 
+- 78: `score` 
+
+## notesteps.py (194 lines)
+- 27: HERE (data)
+- 28: ROOT (data)
+- 29: STATE (data)
+- 30: LOG (data)
+- 32: MARK (data)
+- 33: DONE (data)
+- 34: SHOW (data)
+- 36: SAY_ASK (data)
+- 38: SAY_STOP (data)
+- 43: `_load` 
+- 52: `_close` 
+- 65: `step` One tool call -> the message to show the chat, or None.
+- 95: `stage_steps` Replay test 2 (Sam's Y, 27 Nov: "steps counted per stage and saved for good"): this chat's steps since its
+- 114: `report` 
+- 130: `test` The fault, saved as an example: a round like chat 30's (four notes, ~35 steps each, nobody told). Replayed
+- 170: `main` 
+
+## parts.py (245 lines)
+- 33: HERE (data)
+- 34: PART_RE (data)
+- 35: INCL_RE (data)
+- 38: `include` Run each part (source/NAME.py, beside the calling module) inside g, the calling module's globals.
+- 50: `parent` 'views' for a part of views.py, else None.
+- 61: `_names` 
+- 65: `family` [module file, part files in order] for a split module (from the module or any of its parts); else [path].
+- 79: `joined` The split module's text as one file again: each include line replaced by its parts' text (each part's own
+- 96: SECTION (data)
+- 97: LIMIT (data)
+- 100: `split` Cut source/MOD.py into parts at its own top-level section lines. The module keeps its opening (docstring,
+- 186: `test` kittest parts_one_namespace. The fault it guards: a plain split (`from views_arms import *`) gives moved code 
+
+## patriots3_cast.py (1052 lines)
+- 82: HERE (data)
+- 100: M (data)
+- 101: U (data)
+- 106: COMBAT (data)
+- 107: P_SKIN (data)
+- 110: NET (data)
+- 112: STEEL_BTN (data)
+- 115: TAB_SILVER (data)
+- 116: CANVAS (data)
+- 117: CANISTER (data)
+- 118: BREAD (data)
+- 119: FELT (data)
+- 122: PATRIOT (data)
+- 126: GUNNER (data)
+- 131: LOADER (data)
+- 135: CAST (data)
+- 136: HEIGHTS (data)
+- 137: OUTFIT (data)
+- 140: `scale_for` A person's drawing scale for their real height (the skeleton is a 1.75 m person).
+- 146: `_helmet_outline` The M40 helmet's silhouette and its inner lines for one view (facing right): the dome, the short visor just ov
+- 204: `_net` A camouflage net over the dome: chords between points on its (convex) outline, crossing as a loose diamond
+- 227: `stahlhelm` The M40 steel helmet (refs german-1, -2, -6; mg42-1): field grey, matt; a camouflage net on the Gunner's.
+- 246: `_talking` 
+- 254: `_span` Where a vertical line at x enters and leaves a closed shape: (top, bottom), or None if it misses.
+- 263: `_grow` 
+- 267: `_ribs` The knit's ribs: vertical lines inside the shape, broken where a hole (the eye slot) crosses them.
+- 286: `balaclava` The Patriot's black knitted balaclava (as in The Patriots): ribbed, over the whole head and the ears, an eye s
+- 348: `_box` (left, right) edges of the torso at height y in each view's own drawing (views.torso_view / burnham.torso).
+- 364: `patriot_jacket` His black jacket (The Patriots): a stand collar, the zip, a ribbed hem; the belly under it (front: a curve and
+- 438: `poppy` A remembrance poppy pinned to the jacket: a green leaf behind, four lumpy red petals, a black centre.
+- 453: `_eagle` The breast eagle as a plain bird: spread wings over a small blank roundel (drawn without any emblem).
+- 465: `_pocket` A pleated patch pocket with a scalloped flap.
+- 475: `tunic` The field-grey tunic over the plain torso: collar (dark, with the collar tabs, on the older tunic), buttons,
+- 527: `_ystraps` 
+- 551: `_triple_pouch` A triple rifle-ammo pouch on the belt: three rounded leather boxes side by side.
+- 560: `kit` The belt (black leather, the steel buckle) and what hangs from it, per soldier.
+- 608: `_canister` The gas-mask canister: a ribbed field-grey cylinder hanging at the back of the hip.
+- 617: `_bread_bag` The bread bag with the felt-covered canteen strapped to it.
+- 629: FROM_BEHIND (data)
+- 632: `_arm` 
+- 642: `_patch_under_forearm` The badge is sewn on the upper arm, so a forearm folded up in front of it (flapping with the hands up by
+- 666: `_leg` 
+- 706: `dress` 
+- 718: `outfit` 
+- 725: `person` Draw one of the cast (scale s is for a 1.75 m person: their own height is applied here).
+- 735: FACES (data)
+- 743: `sheet` The Patriot, the Gunner and the Loader: every view (front, three-quarter, side, three-quarter back, back) on o
+- 793: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 806: `class Spot` Where a person stands: X, Z in metres; their height sets their unit size.
+- 824: `_v` 
+- 828: `_unit` 
+- 833: `class Gun` The MG42 placed in the world: `butt` (the butt plate's centre on the bore line), `aim` (unit, world).
+- 852: BOX_C (data)
+- 856: MG42_PARTS (data)
+- 869: `_section` The outline of a part's cross-section at centre c (world), the part running along d (a world direction in
+- 880: `_hull2` 
+- 884: `mg42_solids` Each part as (name, colour, two section outlines in world metres, centre).
+- 894: `_bipod` The bipod: hinged under the jacket near the muzzle, its two legs splayed down to the sill.
+- 904: `draw_mg42` The MG42 drawn through a person's frame (to_body: world -> their body units; yaw: the view's degrees): each pa
+- 937: `_vents` The oval cooling slots along the jacket, on the side facing the camera (dark: the barrel shows through).
+- 959: `belt_path` A smooth sagging path through world points (a Catmull-Rom curve, open).
+- 974: `draw_belt` The ammo belt: black links along the path, a brass round at each link (bullet forward along `along`, the gun's
+- 1010: `draw_box` The steel ammo box (Patronenkasten 34, olive, 27 x 10 x 19 cm), its centre-bottom at world c.
+- 1027: `cases` Spent cases falling from under the receiver while it fires: one every 1/rate s, each falling under gravity
+
+## peepee.py (813 lines)
+- 67: HERE (data)
+- 68: FPS (data)
+- 69: SR (data)
+- 71: BALA (data)
+- 72: JACKET (data)
+- 73: SLEEVE (data)
+- 74: COMBAT (data)
+- 75: EYE_SKIN (data)
+- 76: CAMEL (data)
+- 77: SCARF (data)
+- 78: AUBURN (data)
+- 79: HIVIS (data)
+- 80: RED (data)
+- 85: LINES (data)
+- 95: SHOTS (data)
+- 96: BLACK_AT (data)
+- 97: DUR (data)
+- 98: TITLE (data)
+- 101: ENV (data)
+- 104: `envelope` The loudness of a stretch of recording, 100 times a second, 0-1.
+- 114: `level` How loud this person's voice is now (0-1), from the recording.
+- 126: REST (data)
+- 127: HIP_L (data)
+- 128: HIP_R (data)
+- 129: THUMB (data)
+- 130: JERK (data)
+- 131: MIC (data)
+- 132: FLAP (data)
+- 133: TEMPLE (data)
+- 134: JAB (data)
+- 135: PRO_ARMS (data)
+- 142: JABS (data)
+- 145: `pro_state` 
+- 176: `rep_state` 
+- 188: REPORTER (data)
+- 196: LIP (data)
+- 200: `mouth_lips` 
+- 211: `face_lashes` 
+- 225: `class Rot` A person's local frame, turned about a pivot (to tilt the head).
+- 239: `ctext` Lettering centred on (x, y), in the given frame's units, optionally turned.
+- 251: `patch` A round sew-on badge on the upper arm.
+- 294: `hand` 
+- 321: `flag` A St George flag streaming in the wind from a pole top at (x0, y0).
+- 336: `protester` The masked protester (or one of his mates). Neck base at world (x, y).
+- 419: `mic` The reporter's microphone in her fist, pointing at target (her own units), with its BBQ flag.
+- 460: `reporter` 
+- 468: VIEWS (data)
+- 471: `class Ground` 
+- 482: `sky` 
+- 493: `car` 
+- 515: `background` 
+- 572: `stuck` The Border Force officer and a family with suitcases, stuck behind the blockade.
+- 604: FAMILY_SP (data)
+- 614: MATE (data)
+- 618: `mates` 
+- 625: `gulls` 
+- 640: WHERE (data)
+- 643: MATES (data)
+- 644: CAMS (data)
+- 647: `caption` 
+- 662: `frame_image` 
+- 694: `place` 
+- 701: `gull_call` 
+- 714: `engines` 
+- 727: `wind` 
+- 735: `horn` 
+- 743: `soundtrack` 
+- 764: `write_wav` 
+- 772: `render_frame` 
+- 778: `render` 
+- 799: `main` 
+
+## people.py (1390 lines)
+- 72: HERE (data)
+- 74: ROOT (data)
+- 77: COLOURS (data)
+- 82: HAIR_STYLES (data)
+- 84: FAMOUS_HAIR (data)
+- 85: BEHIND (data)
+- 88: OUTFITS (data)
+- 89: DEFAULTS (data)
+- 94: STEPS (data)
+- 96: STEP (data)
+- 99: `class DescriptionError` 
+- 104: `colour` 
+- 114: `_num` 
+- 121: `parse` The film's people file -> {who: description dict} in the order written.
+- 151: CYCLE (data)
+- 152: WHEN (data)
+- 155: `_formula` '3i+s' -> (3, 1): member i of a crowd takes item (3i + s) of a list (s: the shot's seed).
+- 167: `_crowd_line` A crowd's own lines, kept to apply per member: 'FACT (3i+s): item; item; ...' (member i takes one item) and
+- 197: KIT_HATS_ALL (data)
+- 199: SKIN_TONES (data)
+- 202: MIXES (data)
+- 209: TOPS (data)
+- 212: LEGS (data)
+- 213: SHOES (data)
+- 214: HATS (data)
+- 216: FACES (data)
+- 218: MEN_HAIR (data)
+- 219: WOMEN_HAIR (data)
+- 220: WOMEN (data)
+- 221: SAID (data)
+- 224: BEFORE_DEFAULTS (data)
+- 231: BEFORE_SEX (data)
+- 237: BEFORE_SEATED (data)
+- 241: `seat_r7` Does this film draw seated people with R7's lower body? (every film not in BEFORE_SEATED)
+- 251: SEAT_BODY (data)
+- 252: BODY_SPEC (data)
+- 253: STAND_BODY (data)
+- 257: `seat_body` Put one person on the seated body tool, with the spec Sam passed (R7 chat 10/15: the turned torso hangs
+- 266: SEXED (data)
+- 268: BODY_KEYS (data)
+- 271: `_sexed` The woman's body for a person marked `woman`: what the body line leaves unsaid comes from SEXED.
+- 281: `_said` The facts a crowd's own lines give (plain, cycled or per 'when'): the defaults leave these alone.
+- 293: `_pick` 
+- 298: `varied` Member i's defaults for what the crowd's lines leave unsaid (EPR's mix; the same member in every shot).
+- 374: BEFORE_POOL (data)
+- 377: POOL_SKINS (data)
+- 380: POOL_HAIR (data)
+- 386: POOL_HAIR_C (data)
+- 393: POOL_GREYS (data)
+- 394: POOL_FACES (data)
+- 396: POOL_TOPS (data)
+- 408: POOL_LEGS (data)
+- 411: POOL_SHOES (data)
+- 413: POOL_LIPS (data)
+- 414: POOL_PLACES (data)
+- 418: POOL_DRESS (data)
+- 422: `pool_varied` Member i's look from the pooled pack (what the crowd's lines leave unsaid), the same member in every shot.
+- 506: `pooled` One person from the pooled pack with no people file: member i of a bare pooled crowd at this place (a test
+- 514: `member` Crowd member i (s: the shot's seed; job: what the film has them doing) -> their own description.
+- 538: `_fact` 
+- 803: TAILORING (data)
+- 807: `person` One description -> the engine's person dict (views.person), with its face card in 'kit_face'.
+- 866: `_house` A face tool pick on the house head (facehouse.person): the pick's face, colours and age lines; the hair piece,
+- 910: `colour_faults` Replay test 2 (Sam's Y, 27 Nov): El-Sayed came out pale-skinned with a grey beard (the face tool read a lit
+- 931: `_colour_lines` 
+- 947: `_famous` A measured head (people_famous): the likeness card, the beard, the curls, the moods, from the lines.
+- 963: `people_file` 
+- 967: `load` The film's people file -> {who: engine person} (crowds apart: crowds()).
+- 991: `crowds` The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i. A film built before the
+- 1004: `crowd_person` Crowd member i as the engine's person (their own look; the film adds what they are doing).
+- 1019: `_extras` 
+- 1033: `turned` Each torso piece in the turned views (chat 15: one outfit in every view): 'back', its drawing seen from behind
+- 1049: `pieces` The torso pieces this look wears, in the order drawn: the open collar (the outfit's), then the extras.
+- 1057: WORN_OVER (data)
+- 1060: TURNED_ON (data)
+- 1061: FILM_TURNED (data)
+- 1062: DREW (data)
+- 1065: `kit_torso_view` views.TORSO_EXTRAS: this look's torso pieces in a turned view.
+- 1083: `_head_parts` 
+- 1093: EXTRAS (data)
+- 1095: HEAD_PARTS (data)
+- 1098: `head_faults` Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"):
+- 1111: `install` Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person).
+- 1139: `kit_head` The look's own head: a head extra (the wig), a measured or named part, or the invented front face.
+- 1148: `kit_torso` The look's torso pieces, in the order written (open collar, open shirt, crucifix, scarf...); none: the plain
+- 1158: `faults` Blessed's notes 5, 13, 15, 45 (a repeated note): a face on the house head draws no mouth at rest. Everyone the
+- 1169: YAWS (data)
+- 1172: `sheet` Every person in the people file at five turns (front, three-quarter, side, three-quarter behind, behind) at
+- 1211: `cast_sheet` The catalogue's tile: the kit's test cast (Blessed's invented people).
+- 1221: FRAMES (data)
+- 1224: KEEP (data)
+- 1227: `_film_people` The film's own dicts for each person in its people file, found by name (film-specific: a small table).
+- 1257: `_differ` 
+- 1263: FROZEN_DRIFT (data)
+- 1264: FROZEN_FILMS (data)
+- 1267: `replicate` Render the finished frames, swap the kit's people in, render the same frames again; one labelled sheet of
+- 1358: `PT_WHO` Who the new turned-head route draws that the film drew plain (invented faces; crowds were already turned).
+- 1364: `lines` Each person's description, one page line each, for page.py (a note on a person changes these lines, not
+
+## people_famous.py (590 lines)
+- 22: ROOT (data)
+- 23: SHADES (data)
+- 24: SCARF (data)
+- 30: MOODS (data)
+- 46: `look_of` 
+- 52: `full_beard` 
+- 109: `curls` A curly edge: the polyline cut into bumps `step` long, each bulging `amp` to one side (out=+1 left of the
+- 127: `waves` A loose wavy edge (his curls are big waves, not ringlets): the polyline resampled every `step` and pushed
+- 153: `curls_hair` His hair (face fractions). Loose (b01-b07): a high hairline, swept back off the forehead, flat-ish on top, the
+- 194: `_texture` Wave strands inside a hair shape: short S-curves falling down the hair, light and grey (his grey streaks).
+- 214: `_top_strokes` 
+- 229: `bun` The topknot on the crown (sketch b08): a round knot of curls, a band, a few ends.
+- 241: `shades` Aviator sunglasses (ref 02, b06, b07, b09): two big black teardrop lenses in a heavy black frame, a straight
+- 260: `tears` u None: the old streak and drop. u given (Blessed note 41: streaks read as snot): only a drop, squeezed out
+- 278: `deep_set` Deep-set eyes (b01-b03): a shadow under each brow, over the eye, and a soft bag line below.
+- 290: `open_mouth` 'grin' (the showman's beam, top teeth), 'gasp' (amazed: an open O), 'cry' (open, corners pulled down).
+- 319: `_look_clamp` N11: a look past 1 (eyes to the corners) is kept; an ordinary one is clamped as before.
+- 324: `_scr` 
+- 330: `_turned_long` His curls from the side and behind: hanging from the back of the skull, over the ear and the nape, down past
+- 362: `_turned_hair` 
+- 377: `hair_back` Behind the head: the big curly mass down past the shoulders (loose), or nothing (the topknot).
+- 391: `_card` The likeness card's measures, pushed and tuned, registered once under the face's own key.
+- 403: `layout` 
+- 407: `famous_head` 
+- 412: `_famous_head` 
+- 462: `_mood` 
+- 470: `_rest` 
+- 478: `register` This face's turned head (turnhead), once per face key; its colours from the description.
+- 490: `open_shirt` The open white shirt's deep V and chest hair.
+- 499: `crucifix` 
+- 505: `scarf` A long white scarf hanging both sides, fringed (front on; turned: the film's body prop for now).
+- 517: `zip_top` A tracksuit top: the collar round the neck and the zip down to the hem.
+- 525: `_rib_hem` A tracksuit top's ribbed waistband: a darker band across the hem with a few ribs (Patriots 5, Danny).
+- 537: `hem_half` Half the width of the front torso's outline at height y (person units), as body.plain_torso draws it.
+- 549: `tracksuit_top` A tracksuit top (Patriots 5, Danny's prison greys): the zip top with a ribbed waistband at the hem.
+- 555: `tracksuit_back` 
+- 560: `scarf_back` The scarf from behind (face tool chat 15): round the back of the neck, its two ends gone over the shoulders.
+- 566: `zip_back` The tracksuit top from behind (chat 15): its collar round the neck, as the front's (Patriots 5 chat 9: as wide
+- 575: `install` Once: the hair behind famous heads (hung per person by people.install: B.HAIR_BEHIND), and their turned views 
+
+## people_hats.py (118 lines)
+- 18: B (data)
+- 19: V (data)
+- 20: _BOX (data)
+- 21: _VIEW_YAW (data)
+- 22: _DK (data)
+- 25: `head_box` (left, right, top) of the bare head as drawn in this view, in person units from the head centre (measured once
+- 45: `beanie` A knitted beanie pulled down to the brow, a turned-up cuff; colour sp['hat_c'].
+- 64: `cap` A baseball cap in sp['hat_c']: a round crown, the peak forward (side: out over the brow; back: the strap gap).
+- 92: `hardhat` A site hard hat in sp['hat_c']: a high dome over the crown with a raised ridge down the middle, a brim all rou
+- 114: `draw` views.HEAD_WEAR: the kit's hat on a crowd member who has one (never over a film's own headwear).
+
+## people_parts.py (1333 lines)
+- 23: LONG_STYLES (data)
+- 26: `gaze` This film's gaze_dy is a share of the eye's half-height (-1 up .. 1 down); traitors_cast.eye takes drawing uni
+- 34: HEAD_K (data)
+- 37: `class _Big` While drawing his head, the face height (patriots4's and turnhead's H) is HEAD_K times the house size.
+- 47: `_lift` The head's anchor moved up so the bigger face grows upwards: the chin drops only a little onto the neck.
+- 59: TRUE_SKULL (data)
+- 60: SKULL_CROWN (data)
+- 61: BARE (data)
+- 64: `bare_skull` 
+- 68: `_dome_outline` _outline with its top replaced by the skull's round dome: turnhead's crown (a near-circle to the temples),
+- 80: `_outline` FA.outline_uv without its fold: that list runs out to the upper-left temple and back and repeats the left
+- 93: `_press_cap` 
+- 101: `robe_torso` The red robe's black-trimmed front, white bands at the throat, a black sash over the shoulder.
+- 112: `officer_torso` HMPPS officer: white shirt, black tie, black epaulettes, a black belt with a key chain.
+- 131: `robe_back` The robe from behind (face tool chat 15: one outfit in every view): the black sash coming over the shoulder
+- 138: `officer_back` HMPPS officer from behind (chat 15): the black belt all round, the black epaulettes on the shoulders.
+- 147: `open_collar` The open shirt collar at the neck's foot (face tool chat 9, Sam: "look closely at the neckline"; an outfit
+- 159: `open_collar_three` The open collar from three-quarter (face tool chat 12, Sam: "Kemi's correct outfit is replaced by her
+- 172: `collar_torso` The open collar on the front torso, as an outfit piece (the neck's foot at the house's -11).
+- 177: `collar_three` 
+- 181: WIG_K (data)
+- 184: `wig_head` The library's head (bald under the wig) with a short white bench wig: rows of rolled curls over the crown,
+- 210: `face_layout` 
+- 217: `_lop_brows` Job K 5 (Sam: Y, 11 Nov): an invented face may be a touch uneven (sp['lopsided']): our left brow higher. The
+- 224: `front_head` An invented face, front on (blessed_cast's inmate head, lifted): the face card is sp['kit_face'].
+- 232: `_front_head` 
+- 341: `_all_seen` 
+- 345: `face_detail` Eye bags, the smile folds, a chin dimple. 'soft' (GTA, 20 Nov: a young, pretty face): no eye bags, the smile
+- 366: `pencil` A pencil moustache: one thin line above the lip.
+- 373: `crop_cap` 
+- 380: `crop_front` A short crop: a low straight hairline, the skull's shape, its texture in short strokes.
+- 392: `buzz_front` A buzz cut (GTA chat 9, Jason; Sam: "his hair should be a buzz"): the crop's cap hugging the skull, the skin
+- 407: SILVER (data)
+- 410: `_bead` One silver ball: ink rim, a white glint up-left (reads as metal at phone size).
+- 416: `piercings` `piercings: brow, lip, nose` (any of them; bare `piercings` = all three), silver, front head (Milburn note 2):
+- 449: `_hair_mass` The hair seen round and below the head from the front (drawn before the face): a bob to the jaw, long hair
+- 494: `messy_bun` A big messy bun of curls piled high on the crown (her, GTA chat 9): overlapping lumps of curls, loops of
+- 515: `_rr` A radius in face units as the picture's x and y radii.
+- 520: `messy_front` Her curls swept up to the bun (GTA chat 9): curly texture over the crown, and loose ringlets falling by
+- 541: `_strand` One wavy strand of hair: a thick ribbon with a dark edge and a lighter line along it.
+- 548: `_streaked_mass` Milburn note 1 (Sam, 17 Nov: "blue and purple as different strands, not a single block"): the curly mass
+- 564: `streaked_front` The hair over the forehead as short wavy strands in both colours (the fringe of the streaked mass).
+- 578: `_shag_dims` 
+- 583: `_jag` A choppy edge from x0 to x1: tips and notches at uneven spacing and depth (note 3 r1: even teeth read as a
+- 598: `shag_mass` The shag behind and round the head: crown, cheeks wider, two curtains to the shoulders, the neck between.
+- 626: `shag_front` Over the forehead: dark roots on the crown, a heavy choppy fringe to the brows (a chunk of the second colour
+- 657: `_hair_front` The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass,
+- 728: `_glasses` Thin-framed glasses round both eyes, a bridge across the nose; thick: heavy rectangular frames (Milburn).
+- 753: `flowers_torso` A woollen jumper's knitted flowers: small five-petal flowers in a loose grid down the front (or back).
+- 768: `crest_torso` A football shirt: white trim round the collar and a small crest on the wearer's left chest.
+- 780: `skirt_torso` A full, flared ('blooming') skirt from the waist to just below the knee, with soft folds (Milburn, 17 Nov).
+- 794: `_inside` Half the torso's width at height y (the body tapers from the shoulders to a hem at 0.85), padded in.
+- 801: `palms_torso` A dark shirt's palm-leaf print (Jason, GTA): long pointed leaves with a mid-rib, two tones, in a loose
+- 827: `biker_torso` A black leather biker jacket worn open (Lucia, GTA): a white vest top between wide lapels with silver
+- 861: `biker_back` The biker jacket from behind: its collar round the neck and a yoke seam across the shoulders.
+- 868: `class _Scaled` A pen that scales and moves every point (a small picture drawn bigger: the unicorn).
+- 883: `unicorn_torso` A jumper's knitted unicorn being sick rainbows (her, GTA): a white unicorn head in profile on the chest, gold
+- 912: `scoop_torso` A fitted top with a wide scoop neck (Lucia in the game's first hours): bare skin to the scoop, a soft line
+- 924: `headphones_torso` Big over-ear headphones resting round the neck (her, GTA), from the front: the 3D prop at yaw 0.
+- 929: `headphones_back` 
+- 933: PHONES_YAW (data)
+- 936: `headphones_view` 
+- 940: `headphones_over_neck` views.HEAD_WEAR: seen from behind (or three-quarter behind) the band round the back of the neck is nearer
+- 948: `headphones3d` The headphones as one solid 3D prop round the neck (Sam, GTA chat 9: "drawn on in 2D ... it needs to be a 3D
+- 1098: VEST (data)
+- 1105: `_vest_kind` 
+- 1109: `_top_y` The highest point of the outline straight above x (the shoulder's top there).
+- 1118: `_bez` 
+- 1123: `vest_outline` The top's outline on the front (or back) body: the scoop, a strap over each shoulder, the armhole curving down
+- 1142: `vest_torso` The sleeveless top on the front; Jason's vest carries its LEONIDA sunset print and his thin silver chain,
+- 1172: `_leonida` The vest's print (Sam's key art): a setting sun in bands, a palm, LEONIDA in a hand-drawn line above.
+- 1201: `class _Flip` A pen mirrored about x = cx (the print drawn so it reads the right way on a mirrored drawing).
+- 1216: _GLYPH (data)
+- 1223: `vest_back` The top seen from behind: the same straps and armholes, a shallow neck.
+- 1228: `vest_side` The top in profile: the side of the body below the armhole, which rises in a U to the strap at the chest's
+- 1247: `workwear_torso` Brexit Is Done (23 Nov, Kemi on site; Sam's photo): a two-tone work jacket over the outfit's own (navy)
+- 1293: BLOUSE_STRIPES (data)
+- 1296: `pattern_torso` Brexit Is Done chat 2 (May's interview photo; Sam on cast v1: she must read clearly as a woman at full
+
+## people_turned.py (351 lines)
+- 24: STYLES (data)
+- 38: TURNED (data)
+- 41: HIDES_EARS (data)
+- 45: `_layout` 
+- 52: `_cap` 
+- 59: `_crown` The skull's crown: the hair's outer size (-0.42), or a bare skull's own lower dome (people_parts.TRUE_SKULL,
+- 65: `_profile` 
+- 70: LIFT (data)
+- 72: CHIN_V (data)
+- 76: `_shine` A bare skull's gentle shine, on the dome where it faces us most (the visible arc's middle).
+- 85: `_hair` 
+- 171: STRAIGHT (data)
+- 172: OWN_FRONT (data)
+- 181: `_own_front` The front head's own hair-over-the-face piece drawn on the turned head (shag: fringe, roots, the blue chunk,
+- 196: `_mood` The eyes and brows from the person's own face channels (one source: the front's lid4, look, squint, blink,
+- 206: `_rest` 
+- 211: `_marks` Stubble, a boxed beard, freckles (people_parts' front-face pieces) on the turned face, kept inside the head.
+- 239: `sp2_faithful` 
+- 243: `seen` A mark at front-design (u, v) shows only where that part of the head faces us (TurnFace.k), so a far-side
+- 249: `_over` 
+- 255: `look` This look's turned head: its key and what it is built from (the same look always gets the same Person).
+- 265: `register` One turnhead Person per look; key= lets a check key it another way (replicate: the film's way).
+- 281: FAITHFUL (data)
+- 282: ON (data)
+- 283: KEYED (data)
+- 287: `install` Once: an invented kit face's turned views through its own turnhead Person, at the house's bigger head size (no
+- 309: PARTS (data)
+- 312: `_head_png` 
+- 324: `lost_parts` One source, enforced (proposal three-quarter-people, 18 Nov): every face-card part a kit person has must chang
+
+## people_walliams.py (307 lines)
+- 12: KEY (data)
+- 20: HERE (data)
+- 39: MOODS (data)
+- 66: `_lay` By eye on w02, w06, w07 (the measures put the mouth just under the nose to make the long chin): the nose base
+- 78: SHAVE (data)
+- 79: LOW (data)
+- 82: `outline` His big face: temples a little in, full round cheeks, a wide heavy jaw, a long, broad, rounded chin.
+- 95: SKIN (data)
+- 96: HAIR (data)
+- 97: HAIR_L (data)
+- 98: HAIR_GREY (data)
+- 99: BROW (data)
+- 100: IRIS (data)
+- 101: LIP (data)
+- 105: BD_MID (data)
+- 106: BD_LIGHT (data)
+- 107: BD_MOUST (data)
+- 108: BD_GRAIN (data)
+- 109: STUBBLE (data)
+- 113: `beard` Short and two-tone (w02, w07, w10), Brand's way: a grey band along the jaw that turns white over the chin,
+- 155: `hair` Chat 4 (13 Nov), by eye on w02, w06, w09: short, thick and dark, brushed UP at the front into a low, wide
+- 182: `long_nose` A broad nose, straight bridge and a round tip (w02, w06): the tip's ball and the wings, P4's nostrils.
+- 192: `smirk_lines` The deep lines from the nose wings round the mouth corners, and the round cheeks over them (w02, w06, w09);
+- 207: `smirk` His closed-lip smirk (w02, w06, w09): the line a broad U, both corners lifted and tucked into the cheeks; a
+- 228: `crinkles` Small eyes that half-smile: bags under each eye and crow's feet at the outer corners.
+- 248: `mouth` 'grimace' (scared: wide and flat, the corners pulled out and down, both rows of teeth), 'gasp' (an open O).
+- 270: `walliams_head` 
+- 275: `_head` 
+
+## places.py (753 lines)
+- 42: HERE (data)
+- 44: ROOT (data)
+- 47: `class DescriptionError` 
+- 52: NUM (data)
+- 55: `_nums` 
+- 61: `parse` {'places': {name: {colours, views}}, 'views': {view: {place, camera, people, items}}}
+- 153: GENERIC (data)
+- 158: `_check` 
+- 170: `places_file` 
+- 174: `load` 
+- 180: `colour` 
+- 203: `level` 
+- 216: `depth_of` 
+- 224: `layer_of` back (behind everyone), mid (between the view's people), front (nearer than all of them); overall pieces
+- 240: `_range` 
+- 251: `class Piece` One placed piece: its kind's look, its metres turned into the kind's own drawing units (local px at the kind's
+- 400: `pieces` 
+- 405: `_box3` A turned piece's box on the plan (x0, x1, z0, z1, d0, d1); None if it has no depth.
+- 415: `_behind` +1 when box a is further from the lens o (x, z, d) than box b along a plane that parts them (a painted first),
+- 435: `turned_order` Patriot 5, 28 Nov (Sam: "Why is the prison on stilts", note 17): on an angled camera a piece's plan depth says
+- 479: _OPENINGS (data)
+- 482: `_apart` Whether two boxes are parted on some axis by more than `gap` m (default: touching counts as parted).
+- 487: LENS_ORDER (data)
+- 490: `_reorder` ps with its turned, depth-given pieces put in turned_order, each in one of the slots they held; the others
+- 503: `painter` 
+- 521: _SORTED (data)
+- 524: `paint_with` A view's pieces in `layers` and the film's actors painted together, far to near (Open Wounds, 24 Nov: a man on
+- 565: `install` The film's BACK, MID and FRONT tables (the painters it calls) filled from the description.
+- 577: EDGE (data)
+- 581: `set_boxes` Rule 83's boxes from the pieces themselves (no hand-made list): (VIEW NAME, screen box), each view laid
+- 615: `_differ` 
+- 621: FRAMES (data)
+- 626: `_film_sets` 
+- 633: `replicate` Each described view's finished painting (bare, no cast) beside the kit's, then the film's frames with the kit'
+- 683: `picture` One view painted by the kit alone (no cast): the catalogue's tile (catalogue.py).
+- 697: `lines` The places file for the page: (line number, 'VIEW: KIND (NAME)') for every piece, so a note on a place finds
+- 719: `main` 
+- 737: `class LevelCam` A level camera: height `up` m, horizon row, lens px; x across, d forward from the lens, z up (metres).
+
+## places_outside.py (394 lines)
+- 22: `_L` (piece, Lp(x, d, z) -> own units, ppm(d) in own units)
+- 28: `_face` 
+- 33: `_box` 
+- 40: `sky` The sky: a flat colour band (stand it far off, a hundred metres or more, so it sits behind everything).
+- 47: `cloud` A flat scalloped cloud (its middle is the point).
+- 53: FRONT_LOOKS (data)
+- 65: `brick_front` A flat brick front (a building, a pier, a tower): the colour, its outline, scattered brick patches (inset
+- 81: `window_grid` Rows of windows across a front (ribbon windows, shop glazing): centres from x's start to its end every
+- 107: `entrance` A dark entrance recess with glass doors (centres in `doors`, 2 cm in front of it), each with its middle
+- 121: SIGN_LOOKS (data)
+- 129: `sign_board` A sign board (a fascia band, a sign on two posts down to the ground): its lettering scaled to an exact
+- 148: `small_sign` A small sign on a wall (a red 'no entry' plate), its middle the point.
+- 155: GROUND_LOOKS (data)
+- 166: `ground` Level ground across the whole picture from its far depth to its near one (0: the picture's foot), at
+- 205: `planted_wall` A low brick wall with a coping, a bed of shrubs behind it (`bed` m back; shrubs from `shrubs` first, every,
+- 223: `steps` A flight of steps going up and away from the lens: x across, z from the foot to the top, depth the first
+- 238: `stair_rail` A handrail up a flight (x where it runs; depth from the flight's foot to its top; z its rise), `height` m
+- 258: `tree` A street tree (the point: the trunk's foot): a trunk `height` m to the crown, four scalloped clumps of
+- 274: `lamp_post` A tall street lamp (the point: its foot): a slim grey post and a lamp head reaching left.
+- 285: `bollard` A painted bollard (the point: its foot).
+- 295: STONE (data)
+- 296: STONE_D (data)
+- 301: `pilaster` A rusticated stone pilaster (big dark blocks, a deeper course every other one) on a plinth with a cap; the
+- 319: `arched_window` A tall round-headed window: a stone surround and hood, a red-brown frame, small panes, a sill, a keystone.
+- 346: `arched_gate` A stone round arch over a timber double gate (x: the opening; z: ground to the arch's spring): a surround
+
+## places_parts.py (441 lines)
+- 24: HERE (data)
+- 29: KINDS (data)
+- 32: `kind` 
+- 39: `_lc` 
+- 46: `block` A flat coloured face with the house outline (a rail, a ledge, a dado, a band of floor, a strip of wall).
+- 56: `row` n blocks the size of the first, each `pitch` along (bench seats, a strip of panels).
+- 65: `panels` Tall light-wood wall panels (Blessed's courtroom, the sketches' vertical strokes): each its own width and
+- 82: `carpet` A band of carpet with a few long pile lines across it.
+- 93: `royal_arms` The royal arms (every English Crown Court has them), simplified: a quartered shield in a blue garter, a crown,
+- 126: `_beast` A supporter of the arms, rearing and facing the shield (sg -1: the lion, left; +1: the unicorn, right).
+- 162: `clock` A plain wall clock: white face, twelve ticks, hands at ten past twelve.
+- 174: DOOR_LOOKS (data)
+- 182: `door` A panelled wooden door, shut: two raised panels and a round knob.
+- 193: CHAIR_LOOKS (data)
+- 201: `chair_back` A tall buttoned leather chair back seen from the front (the judge's): its face, a darker seat panel, buttons.
+- 218: `bench` The judge's bench: a long pale-oak desk front in raised panels (one per 1.7 m at REF), a ledge, papers.
+- 237: `microphone` A courtroom microphone on a thin curved stalk, from its base (the piece's point) to its tip.
+- 248: `witness_box` The witness box seen from inside the court, its near corner at the left: the pale-oak front and ledge (over
+- 264: `book` A closed book lying on a ledge (the oath Bible), seen from a little above; the point is its near left corner.
+- 270: WINDOW_FRAME (data)
+- 277: `window` A window: the frame, the glass, glazing bars, a blind part-way down (blind: the share drawn), a sill.
+- 283: `window_box` The house window in a box (own units): frame, glass, glazing bars, a blind `blind` of the way down, a sill.
+- 298: `bricks_in` Brick texture without a ruled grid (the house's: Blessed's `bricks`): scattered patches of a few bricks, each
+- 317: PANELLED_LOOKS (data)
+- 336: `panelled` A long wooden front in raised panels with a ledge along its top (a bench back, a box front, a dock's base).
+- 364: `notepad` A notepad lying on a ledge, seen from a little above (its near left corner is the point); a pen on it.
+- 375: `water_jug` A glass water jug with two tumblers either side, standing on a ledge (the point: the jug's foot, middle).
+- 386: `papers` A sheet of paper lying on a desk, seen from a little above (the point: its near left corner).
+- 393: `gavel_block` The round sound block under a gavel: a thick disc of dark wood, its top and its side.
+- 402: `gavel` A gavel resting (its head's middle is the point; angle: the handle's direction in degrees, 0 = left). Not
+- 415: `glass_screen` A glass screen (a dock's): faint glass, slanting pale shines (pairs of x across the top, in metres), steel
+
+## places_rooms.py (1051 lines)
+- 30: STEEL (data)
+- 31: CANVAS (data)
+- 34: `_soft` A soft light or shade wash over a box (Blessed's `soft`): no outline.
+- 48: `room` A room seen from inside: x, z give the back wall (its face); the side walls, ceiling and floor run from its
+- 70: `lines` Ruled lines across a face (brick courses, a van floor's ribs, lino joints, floor tiles): n of them, the first
+- 81: `brick_marks` Painted brick: scattered patches of a few bricks over the face (the house's brick, never a ruled grid).
+- 91: `stroke` A painted line from its point to `to` (through `via`): a seam, a rail, a pipe; `core` an ink line along it.
+- 101: `studs` Round studs (rivets, bolts) at the points given (metres).
+- 111: `oval` A flat oval (a ceiling light seen from below, a round plate), its middle the point.
+- 117: `wash` A light over the whole picture (dim cold light in a van): a flat tint, colour R G B and its strength A.
+- 124: `glow` A soft oval of light over its box (a TV's glow on a wall, a passing street light), sliding `sweep` to the
+- 133: `flicker` A TV's light on everyone (over the cast): the room gone blue-dark and a cool glow from above the lens, its
+- 144: VAN_W (data)
+- 145: VAN_D (data)
+- 149: `cctv_sticker` A square yellow CCTV warning sticker with a camera on it.
+- 158: `vent` An air vent: a plate with slats across it.
+- 167: `street_window` A small tinted window in a side wall (its near top corner `slant` higher than the far one) with a street's
+- 191: `moulded_seat` A moulded plastic bench seat across a wall: its top `top` deep, its front flaring out `flare` at the floor.
+- 200: `door_leaf` An open steel door right by the lens, seen from inside (a van's cubicle): its near edge the box's right side,
+- 216: CELL (data)
+- 217: CELL_D (data)
+- 218: MATT (data)
+- 219: BLANKET (data)
+- 220: DOOR_BLUE (data)
+- 227: `barred_window` A cell window high in a wall: the sky, a strip of the yard's grass, steel bars, a sill under it.
+- 240: `basin` A steel wall basin (x, z: its rim's front), its bowl tapering below, a tap behind.
+- 249: `toilet` A steel prison toilet without a seat (its rim's middle the point).
+- 259: `shelf` A shelf-desk on a wall, one bracket leg under it.
+- 266: `pinboard` A small pinboard with three sheets on it (a letter, a yellow form, a photo).
+- 274: `_blanket` Blessed note 17: a prison blanket thrown over the near two-thirds of the mattress, its edge turned down in a
+- 298: `prison_bed` A metal-framed bed along a room's left wall, seen from the door end (x, z: its top-left corner, the far
+- 316: `cell_door` A cell's steel door standing open on the right-hand wall (x, z: the box round it), the landing beyond: its
+- 335: `cot_from_above` A cot seen from straight above (x, z: the mattress): the steel frame round it, the thin mattress, a flat
+- 350: `blanket_from_above` A blanket over someone lying on a cot, seen from above (x, z: the mattress; stand it nearer the lens than
+- 369: `pin_phone` A prison PIN phone on the wall under its blue acoustic hood (x, z: the hood's box): the hood's back, cheeks
+- 407: `notice` A notice pinned to a wall: a sheet, a heading scaled to its width, ruled lines of text, a red drawing pin.
+- 421: `noticeboard` A cork noticeboard with sheets pinned on it in rows of four (white, yellow, blue), each with lines of text.
+- 436: `caged_clock` A wall clock behind a steel cage (an institution's), its middle the point.
+- 447: `wired_door` A plain steel door with a panel of wired glass in its top half.
+- 458: `pool_table` A pub pool table seen from its long side, a little from above (x, z: its box): a solid wooden cabinet to the
+- 482: `wall_tv` A TV on a wall bracket (x, z: the set): the wall plate and its bolts, the arm, the set, the picture (the
+- 517: NIGHT (data)
+- 518: MOON (data)
+- 521: `_D` 
+- 527: `_box` A box in metres (x across, z up, d from the lens: d0 near, d1 far): its front face and, where the camera sees
+- 560: `cot_along_wall` A prison cot standing along a wall, seen in true depth from anywhere in the room (x: its ends, z: the floor to
+- 631: `grated_window` (A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at
+- 660: `_grated_window` A small cell window high in a thick wall, in true depth (x, z: the opening on the room's face of the wall,
+- 745: `night` Night over the whole picture (over the cast too, so set and people share one light): every colour multiplied
+- 757: `moonbeam` One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
+- 814: `_cast_shadow` Where a person (their layer's alpha, standing at depth bd) blocks the moonlight on the level `fl`: each of
+- 845: `moon_on` Light a layer of people standing in a moonbeam piece's shaft (their own layer, already under the night). The
+- 882: `plan_room` A box room seen from inside, in the plan's metres (x: its left and right walls, z: floor to ceiling, depth: it
+- 948: `outer_wall` Patriots 5 chat 8 (shots 4 and 5): a building's outside face in true depth (x, z: its extent; depth: the
+- 979: `solid` A plain box in true depth (a shelf, a mug, a paperback, a step): every face the lens sees, far ones first.
+- 991: `opening_mask` A window's opening on screen (0-255): inside both faces of its wall, so what can be seen, or lit, through it
+- 1008: `night_room` A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors:
+
+## places_site.py (596 lines)
+- 28: BOARD (data)
+- 32: `_L` 
+- 37: `_face` 
+- 42: `_w` A line as wide as `metres` at this depth, never thinner than `lo` px (so it still reads).
+- 51: `dirt` A dusty building-site ground from its far depth to its near one: flat dust, darker and paler patches, tyre rut
+- 93: `skyline` A far grey town and industry along the horizon (as Kemi's photo): low blocks, chimneys, a gasholder, a tower;
+- 121: `concrete_frame` A building's bare concrete frame under construction: slab edges every storey, square columns every bay, the
+- 172: `scaffold` Tube-and-board scaffolding along a face, in two parts so its people stand between them: 'back' (the inner
+- 234: `pipe_stack` Big concrete pipes stacked in a pyramid, ends to the lens (the rim, the dark bore, a pale inside edge), chocke
+- 253: `pipe` A pipe from its point to `to` (a drain run down the face, an end sticking out of a slab): an inked tube, the
+- 270: `tower_crane` A tower crane far behind (as the site photos): a lattice mast from x (its width) up to z, a jib `jib` m to the
+- 303: `heras_fence` Temporary mesh fence panels (3.5 m x 2 m) on concrete feet along x at its depth.
+- 321: `skip` A builder's skip, side on (3.7 m long, 1.2 m high; sloped ends), heaped with rubble and timber.
+- 339: `portacabin` A site cabin on blocks: ribbed walls, two windows with grilles, a door with steps.
+- 356: `hoarding` A site hoarding: painted plywood panels with dark joints (blue, as the site photos).
+- 366: `cone` A traffic cone (0.75 m): orange, one white band, a black square foot.
+- 377: `pallet` Concrete blocks stacked on a timber pallet (x and z: the stack's face).
+- 394: `heap` A heap of sand or spoil: a lumpy mound across x, z1 high, a shaded side.
+- 409: BOOKS (data)
+- 411: GOLD (data)
+- 416: `bookcase` Floor-to-cornice oak bookcases packed with leather books (Ad-Vanced Notice's study, made general): `bays`
+- 466: `door_angle` How far each leaf has swung (degrees): shut before `at`, thrown open over `swing` s (fast, eased out), hitting
+- 480: `_beyond` Whoever is in the space beyond an opening (paint_with's `beyond`), drawn on their own layer and clipped to the
+- 503: `double_doors` A pair of tall panelled doors in a moulded architrave; from `open at` s they are thrown open into the room
+- 573: `chandelier` A brass chandelier hanging from the ceiling at its point: the chain (`drop` m), a ring of candle arms seen fro
+
+## places_tables.py (410 lines)
+- 35: `_flat` The four corners of a flat rectangle at height z from depth d0 (far) to d1 (near), in the piece's units.
+- 44: `table_top` A table's top from across it: the cloth in perspective, a few soft lighter streaks of nap running away from
+- 64: `curtain` A hanging curtain: `folds` deep folds (a lit face, a shaded face each), a damask pattern of small diamonds and
+- 109: `tumbler` A cut-glass water tumbler standing on a table (the point: its foot, middle; about 8 cm across, 10 cm tall):
+- 128: `name_card` A white folded name card standing on a table, its face to the camera (the point: its foot, middle; 6 cm tall),
+- 145: `folder` A leather folder lying flat on a table (the official red despatch folder): `x A to B, z TOP, depth FAR` with
+- 171: `fireplace` A marble chimneypiece standing on the floor against the wall (`x A to B, z 0 to TOP`): two jambs, a frieze wit
+- 226: `mantel_clock` (Milburn, Sam 18 Nov) A bracket clock standing on a mantel (the point: its foot, middle; 26 cm wide, 34 cm
+- 250: `candlestick` (Milburn, Sam 18 Nov) A tall gilt candelabrum on a mantel (the point: its foot, middle; 12 cm wide, 42 cm
+- 271: `portrait` An old oil portrait in a deep gilt frame, after Sam's reference (Sir Robert Walpole, the first prime minister:
+- 356: `tall_glass` A tall glass of sparkling water on a table (the point: its foot, middle; 7 cm across, 16 cm tall): the water
+- 382: `can` A drinks can standing on a table (the point: its foot, middle; 6.6 cm across, 12 cm tall): its colour, a
+- 399: `coaster` A round coaster lying flat on a table (Milburn note 10): `at X Z, depth D` its middle, `width W` across in
+
+## places_yard.py (120 lines)
+- 25: `night_sky` The sky graded top to horizon, stars, a moon's glow (it stands behind everything: depth 150 or more).
+- 62: `razor_wire` Coils along the run from (x0, depth0) to (x1, depth1), resting on height z0 (a wall top): each loop a circle
+- 89: `flood_light` A security light on a pole (x, depth; z from the ground to the lamp). glow 1: only its light: a halo round the
+
+## plainwords.py (294 lines)
+- 33: ROOT (data)
+- 34: EX (data)
+- 35: WORDS (data)
+- 36: LET_LOG (data)
+- 37: STATE (data)
+- 39: FILE_RE (data)
+- 42: CODE_RE (data)
+- 43: LABEL_RE (data)
+- 44: URL_RE (data)
+- 46: LABEL_OK (data)
+- 47: CODE_OK (data)
+- 49: EXPLAIN_RE (data)
+- 51: CONFUSED_RE (data)
+- 56: `words` 
+- 64: `_sentences` Sentences, one per line piece; markdown marks dropped, so '**kit tests**' reads as 'kit tests'.
+- 76: `skip_line` 
+- 81: `explained` True when the sentence explains the word right where it is used.
+- 89: `faults` 
+- 120: HOOK_RE (data)
+- 121: SUGGEST_RE (data)
+- 123: NO_SUGGEST_RE (data)
+- 124: QUOTED_RE (data)
+- 127: `hook_suggested` True when the sentence offers Sam a wording for the Hook Text (opening caption).
+- 139: CHAT_LONG_RE (data)
+- 143: OWN_TOOL_RE (data)
+- 147: `say` 
+- 155: `block_reason` 
+- 163: `_log` 
+- 170: `_last_reply` The chat's last reply text (all text blocks of the last assistant turn, after Sam's last real message).
+- 190: `hook` 
+- 215: `_terms` Terms a confusing message leaned on: its flagged project words and labels, and quoted or bold phrases.
+- 225: `learn` Sam's "I don't understand" / "explain": save the message he replied to, and add its terms to the list.
+- 252: `example_text` 
+- 257: `score` {name: (expected, faults)} over the saved examples: bad-* must fail, good-* must pass.
+- 267: `main` 
+
+## plan.py (446 lines)
+- 55: HERE (data)
+- 57: FONT (data)
+- 58: PASSAGE (data)
+- 61: `class Plan` The film's plan read the same way whether it is a module or a dict.
+- 102: `of` The film's Plan, or None.
+- 110: `tilt` How far a thing is turned off the plan's axes (degrees, -45 to 45): its size is given along x and z as it
+- 116: `footprint` A thing's plan footprint as an axis box (x0, z0, x1, z1).
+- 125: `corners` A thing's four plan corners.
+- 135: `_in_poly` 
+- 143: `_pt_seg` 
+- 151: `_poly_dist` From a plan point to a polygon's outline; 0 inside it.
+- 158: `gap` The true plan gap between two THINGS in metres (0 when they meet or overlap): turned boxes by their corners,
+- 174: `heights` 
+- 179: `_overlap` 
+- 183: `_passage_box` The floor area just either side of a doorway that must be kept clear to walk through.
+- 190: FLAT (data)
+- 193: `places_apart` {room: group}: rooms joined by openings share a group; a room no opening joins to another is a place apart
+- 209: `faults` Rule 1: the plan exists, joins up, and every shot reads from it. Returns faults as lines.
+- 311: `front_faults` Rule 38: each person faces the lens within about 25 degrees, unless the film lists that shot and mark in
+- 343: `sketch` The plan from above, to show Sam: rooms (floor colours from LOOKS), walls with their openings, doors and their
+- 435: `main` 
+
+## planning.py (122 lines)
+- 21: HERE (data)
+- 22: ROOT (data)
+- 23: HEAD (data)
+- 26: ASKS (data)
+- 38: `key_of` The planning ask a check line is, or None.
+- 46: `_section` 
+- 54: `rows` {key: answer} for every planning row in the brief checklist ('' = unanswered).
+- 69: `add_rows` Write the missing planning rows at the end of the brief checklist table (once).
+- 88: `route` (the lines left, the one planning line or None, the stop lines). Each planning ask in `lines` becomes a row of
+- 109: `main` 
+
+## posecheck.py (444 lines)
+- 57: HERE (data)
+- 59: ROOT (data)
+- 61: BASE (data)
+- 62: TAGS (data)
+- 63: FRAME (data)
+- 64: INSTALLED (data)
+- 65: ON (data)
+- 66: _GALLERY (data)
+- 69: `gallery` What guides/pose-gallery.md lists: {'standing': {kit name: row name}, 'sitting': {names}, 'lying': {names}}.
+- 90: `view_label` The gallery's name for a facing (degrees, as views.person takes it).
+- 99: `_tag` 
+- 105: `_note` 
+- 111: `seen` views.person is drawing `joints` facing `yaw`: a named pose's view checked against its gallery row.
+- 145: `lying_drawn` lying.draw is drawing body `k`: its pose is in the gallery, and Sam's lying notes hold (lying.body_faults).
+- 166: `take` This frame's findings (and forget them); with t, also the facing check of films with no rooms plan.
+- 177: MARKS (data)
+- 178: SHOT_OF (data)
+- 179: OK_TURN (data)
+- 180: FACING (data)
+- 181: ALIAS (data)
+- 182: HIT (data)
+- 183: TURN_MAX (data)
+- 184: LOOK_W (data)
+- 185: LOOKED (data)
+- 186: BEFORE (data)
+- 187: UNSEEN (data)
+- 190: `set_marks` Every film with people: its SHOT_MARKS are checked here on the drawing pass (rule 38). Until 19 Nov only films
+- 207: `_facing_faults` 
+- 227: `unmatched` SHOT_MARKS labels never matched to anyone drawn in their shot (the drawing-pass check could not test them).
+- 232: `shot_marks` 
+- 240: `acting_moves` The acting list's body moves: [(key 'who, shot', body, lands)]; a body '(not seen)' or blank is skipped.
+- 256: `unseen_named` Gallery rows the film's code names whose 'from' cell says not yet looked at by eye: [row name].
+- 269: `looked` Keys with a 'Pose looked at:' line in the notes (lowercase).
+- 274: `gate_faults` Pre-flight's refusals (strings) for a film's code text, notes text, HAS and SHOT_MARKS.
+- 292: `_film_files` 
+- 298: `_notes_of` 
+- 306: `look` One sheet: each frame at phone size, labelled with its time and shot.
+- 334: `seen_record` Write the 'Pose looked at:' line into the notes' Record (after the sheet was looked at).
+- 356: `_swap` Point every module's reference to `real` at `new` (as handcheck.install does).
+- 367: `install` Tag the named poses and watch views.person and lying.draw. Safe to call twice.
+- 412: `_main` 
+
+## posegallery.py (419 lines)
+- 46: HERE (data)
+- 54: MODEL (data)
+- 56: VIEWS (data)
+- 58: BG (data)
+- 61: `_sw` 
+- 66: `arms_folded` Forearms level across the chest, the right over the left, hands tucked (moves.pose; hidden on purpose).
+- 72: `hands_up` Hands up (surrender, "don't shoot"): both palms up beside the head, elbows bent out and down.
+- 81: `pointing` Pointing at something with the right hand, the left on the hip (moves.pose 'point').
+- 87: `binoculars` Field binoculars to the eyes, a hand on each barrel, elbows out (Patriots 3's Loader, shot 2; hands moved out
+- 98: `_binoculars` 6x30 binoculars at the eyes: two barrels out from the face (end on from the front: two dark lenses); unseen
+- 126: `salute` The salute (Patriots 3, refs salute-1, -2): the right arm straight out, forward and up, the hand flat; k eases
+- 143: `rifle` Hands on a gun: a rifle held across the body at port arms, the right hand at the grip by the hip, the left on
+- 170: FLAPS (data)
+- 176: `flapping` Flapping the arms ("keep it down!"): 'up' (hands high and wide) or 'pat' (patting the air down); key them in
+- 185: `palms_together` Hands pressed together at the chest, fingers up (Patriots 4, Bash moved, refs 07-08): the two circle hands mee
+- 194: `hands_on_table` Both hands resting on a table edge in front (Patriots 4, refs 03, 09): the palms flat at the table's height
+- 204: `hands_on_table_drawn` Both palms on a table drawn with him (Job G, grips.Table): the same numbers place the hands and draw the table
+- 215: `_kit` 
+- 220: `point_both` Both arms flung out, a finger pointing each way (Patriots 4, the Patriot's "Traitors.": one at each of the
+- 229: GALLERY (data)
+- 261: AVOID (data)
+- 291: `pose` A gallery pose by name, for this person.
+- 297: `test` Draw one pose from every view with the hand and body checks on: [(view name, picture, faults)]. The last entry
+- 322: `box` The box round everything drawn in a picture.
+- 329: `tiles` Each view cropped round itself (no arm runs off the sheet), all at one scale so the views compare.
+- 337: `_wrap` Words in lines no wider than `width` pixels (a word too long alone is cut to fit).
+- 356: `main` 
+
+## preflight.py (771 lines)
+- 72: ROOT (data)
+- 73: SAFE (data)
+- 74: KINDS (data)
+- 75: SKIP_WHY (data)
+- 83: MAX_SHOT (data)
+- 86: _FILM (data)
+- 87: _FPS (data)
+- 90: _TURNED (data)
+- 93: `install_probes` The picture checks' probes, put in before any drawing worker is started (pre-flight --pictures, and the
+- 113: `probe` Draw one frame (draw(t)) with the probes on. Returns (the picture or None, what the checks need).
+- 147: `_check_frame` 
+- 151: `_turn_frame` 
+- 157: TURN_SAMPLES (data)
+- 160: `turn_sample` Rule 38 (C1, front-on focus, 19 Nov): before the animatic, three frames of every shot with people marks are
+- 188: `picture_faults` The faults from the drawing pass (recs: probe()'s records, one a frame), and who is seen turned. Shared by
+- 262: `_notes_file` 
+- 269: `notes_path` The film's notes; a finished film's are in notes/archive/ (2 Nov: every film before then is archived).
+- 276: `gates` Rule 14: what stops pre-flight before it starts: a blank row in the brief checklist, rule 11's shot board
+- 311: `acting_shot_faults` Rule 74 (Sam, 20 Nov, GTA shot 4: "no acting notes anywhere"): every shot gets acting rows, with or without
+- 330: `gate_warnings` Job J: by-hand rules turned into checks, printed (not yet refusing: Sam's numbers decide): rule 74 (an acting
+- 360: `head_life_faults` Rule 74 (Sam, 11 Nov: Remakes' KG and Link talked with still heads although Job K's head acting was in the
+- 387: `cast_faults` Rule 14 / CLAUDE.md (25 Oct): every shot has everyone the brief puts in it, on screen at some point (SHOT_CAST
+- 403: `_sheet_tile` 
+- 417: `_in_child` Run fn(*args) in a forked child and return its result (a list of fault strings): whatever libraries it loads
+- 445: `_text_only` `preflight.py NAME OUT --text` (film-quality-rules 67): after the shared checks, only the subtitles (rows, rea
+- 483: COVER_BEFORE (data)
+- 489: `untested_waived` could-not-test: the COULD NOT TEST lines the notes' "## Exceptions" excuses: a row for the check (clipcheck)
+- 510: `main` 
+
+## prepper_cast.py (712 lines)
+- 57: HERE (data)
+- 73: M (data)
+- 74: WHITE (data)
+- 75: WHITE_D (data)
+- 76: CHINOS (data)
+- 79: TIE (data)
+- 82: SWEAT (data)
+- 85: ANDY (data)
+- 87: WES (data)
+- 90: HEIGHTS (data)
+- 91: PEOPLE (data)
+- 94: FEAR (data)
+- 104: `fear` Andy at fear level 1-6 (fractions blend the numbers): brows, lids, mouth (unless he is talking: the lip sync
+- 122: `_box` 
+- 129: `andy_shirt` The white shirt (Sam, 24 Oct): the top button undone (a V of skin under a pointed collar), a button placket,
+- 175: `wes_rips` Wes's suit after a narrow escape (Sam: torn and dirty, no blood): jagged rips through the jacket with the
+- 219: `wes_head` His likeness (refs wes-1..5): a side parting high on the left, the sides faded short (a paler band over the
+- 233: `sweat` Andy's sweat (brief: small flat beads, not cartoony): a few small round beads on the forehead and temples,
+- 255: `bandana` The minigun's ammo belt worn round Wes's forehead like a bandana (Sam, 24 Oct): brass rounds in black links,
+- 279: `dress` 
+- 293: _ARM (data)
+- 296: `_arm` 
+- 339: `outfit` 
+- 346: `person` 
+- 355: `_frame` A long thing held by two hands: hand `a` at u_a along it, hand `b` at u_b (0 = its back end, 1 = its front).
+- 372: `_fists` The holding hands drawn over a long gun (the sleeves stay under it): a fist at each wrist.
+- 378: `_screen_dir` A direction in the body's own 3D frame (x across, y down, z forward) as drawn in this view: the unit screen
+- 388: `_one_hand` 
+- 395: CROSSBOW (data)
+- 399: `crossbow` The pistol crossbow (ref crossbow): grey-black skeletal stock folded out, a pistol grip with its trigger, the
+- 437: GLOCK_L (data)
+- 440: `glock` The Glock 17 (ref pistols, bottom): a black slide and frame, the angled textured grip in the fist, the trigger
+- 479: `muzzle_flash` A muzzle flash in the flat house style: a lumpy, uneven burst (never a star: Sam, 24 Oct, 'too cartoony'),
+- 501: MACHETE (data)
+- 504: `machete` The oiled machete (ref machete): a long steel blade hooked at the tip, smeared dark with oil and a hard
+- 533: MINIGUN (data)
+- 537: `minigun` The minigun (refs minigun-1, -2): six barrels round a spindle with a clamp ring and a muzzle ring, the motor
+- 607: `tin_held` A tin of beans in the fist (ref beans-tin, the brand dropped): turquoise, a plain cream band, BAKED BEANS.
+- 623: `aim_two_hands` A long gun shouldered (crossbow) or at the hip (minigun): right hand on the grip, left along it; `at` swings
+- 640: `crossbow_aim` `min_k`: the shortest it may be drawn. Seen from behind, pointing away, it is nearly end on (Sam's note 48,
+- 650: `minigun_hip` Wes with the minigun at his hip, braced (feet apart, leaning in): right hand on the spade grip at his hip,
+- 667: `glock_aim` The Glock held out at arm's length, both hands (the left cupping the right), aimed at `at`.
+- 683: `test` 
+
+## prepper_fx.py (795 lines)
+- 57: HERE (data)
+- 63: FLAT (data)
+- 64: G (data)
+- 66: CREAM (data)
+- 67: BEAN (data)
+- 71: CAP (data)
+- 75: SPARK_B (data)
+- 78: STEEL (data)
+- 81: `_pen` 
+- 86: `_ring` 
+- 91: `_facing_arc` The angle (in the plan) from a point towards the camera: the visible half of a cylinder is centred on it.
+- 96: _TEXT (data)
+- 99: `_label` 
+- 109: `stamp` Lettering laid on a short span from 3D point a to b (its middle line), scaled once (it never pulses).
+- 126: `tin` A tin of beans standing at base point c (x, y, z): 66 mm across, 110 mm tall.
+- 159: `coffee` Sam's note 32 (25 Oct): Andy's coffee on the table in front of the sofa, steaming: a round cork coaster
+- 209: RACK (data)
+- 210: CROCK_AT (data)
+- 213: `dish_rack` A dish rack on the worktop: a low grey wire tray (38 cm along the run), three plates standing up in it (26 cm,
+- 249: `bottle` A 2-litre water bottle at base point c: 105 mm across, 330 mm tall, ribbed, a blue cap, a plain label.
+- 277: `_local` 
+- 286: `crossbow3` The crossbow lying on the island (ref crossbow). Sam's note 27 (25 Oct): it didn't read as a crossbow, so the
+- 323: `machete_floor` The oiled machete lying where Wes dropped it (shot 10 on): a long steel blade hooked at the tip, dark oil smea
+- 340: `minigun3` The minigun lying on the island (refs minigun-1, -2) with its loop of ammo beside it.
+- 371: ALEXA_K (data)
+- 374: `alexa` The Echo Dot (ref alexa): a charcoal fabric ball 100 mm across on a black base, the blue light ring at the
+- 400: `alexa_walker` Its battered remains up on tiny metal rod legs (shot 12): the ball cracked open (a jagged hole, a green circui
+- 431: `kitchen_knife` A sharp kitchen knife held point up: a black handle, a broad steel blade tapering to the point (20 cm).
+- 445: `bolt` A crossbow bolt: a steel point, a black shaft, three bright vanes at the back.
+- 463: `class Piece` A flying piece: launched at t0 from p0 with velocity v0, under gravity, bouncing off the floor (and the
+- 508: `burst` Debris thrown from a hit: n pieces, each its own size, speed and spin (never a matching set), thrown mostly
+- 525: `draw_piece` 
+- 571: `landed_at` When a piece came to rest (seconds), or None.
+- 580: `goop` 
+- 627: `sparks` A spray of sparks for about a third of a second: short hard streaks flying out and falling, each its own
+- 655: `flash` A hard-edged impact or muzzle flash at a world point: a lumpy, uneven flat burst of light facing us (never a
+- 681: `plasma` The plasma bolt: a thick streak from a (its tail) to b (its head), cobalt outside, a pale core, round ends.
+- 700: `tracer` A bullet's streak: a short bright line part way (u, 0..1) along the path from a to b.
+- 714: `blade_arc` The blade's sweep: a crescent along the path its tip took (a few frames), cobalt with a pale edge.
+- 736: `smoke` Flat grey smoke (Sam, 24 Oct): a few lumpy puffs rising, growing and thinning out.
+- 758: `room_flash` The room flashing with the minigun's fire: the whole frame a step lighter for that frame (flat, no glow).
+- 770: `flames` A plasma scorch burning (Sam, 24 Oct): a few flat flame tongues licking up off the mark, flickering, dying dow
+
+## prepper_plan.py (342 lines)
+- 25: HERE (data)
+- 26: CEIL (data)
+- 27: WALL_T (data)
+- 29: ROOMS (data)
+- 36: OPENINGS (data)
+- 49: THINGS (data)
+- 76: PEOPLE (data)
+- 86: ROBOTS (data)
+- 104: CAMS (data)
+- 126: `orbit_pos` Camera on the shot 12 loop, t from 0 to o['seconds']: starts at `start_deg` (-90 = south of the island), goes
+- 133: `smooth` A Catmull-Rom curve through a camera path's points (the camera glides; it never turns a sharp corner).
+- 147: S (data)
+- 149: Z0 (data)
+- 153: `P` 
+- 157: `font` 
+- 162: `sketch` 
+
+## prepper_set.py (1105 lines)
+- 77: HERE (data)
+- 83: FLAT (data)
+- 84: CEIL (data)
+- 85: WT (data)
+- 91: WALL_H (data)
+- 93: SKIRT (data)
+- 106: GLASS (data)
+- 111: BLACK (data)
+- 121: `room_of` 
+- 128: ROOM_WALL (data)
+- 131: `_walls` The room's four walls as (key, a0, a1, fixed, axis, inward normal): axis 'z' = a wall along x at z = fixed.
+- 138: `wpt` A point on a wall: a along it, y up it, `off` towards the room (with the wall's inward normal sign).
+- 146: `_openings_on` 
+- 156: `wall_pieces` The wall rectangles round every opening: (a0, a1, y0, y1).
+- 176: `floor` 
+- 203: `ceiling` 
+- 220: `walls` The room's walls seen from inside it, with every opening left open (what is beyond is already drawn), the
+- 287: `window` A grand window: white frame, mullions and a transom; the glass a faint pale sheen with a few flat streaks (the
+- 347: `decor` What hangs on the walls (the plan's watercolour; switches by the doors; the kitchen's splashback and wall
+- 370: `switch` 
+- 375: `mirror` 
+- 384: `watercolour` The Lake District watercolour (brief: right of the hallway door): a pale gilt frame and white mount; a soft
+- 405: `mark` Something that stays changed (guides/satire.md: anything that changes stays changed): a bullet hole (a dark
+- 431: `outside` The back gardens, seen only through the windows: sky, a lawn, a timber fence, hedges, a tree, and the backs
+- 469: `_thing` 
+- 475: `_yaw_of_facing` The plan's facing (0 = north, 90 = east) as obox's yaw: its front faces +z turned by yaw.
+- 480: `sofa_parts` A cream modern sofa (refs living-1, -2): a long low seat, a back, square arms, three seat cushions and two
+- 504: `armchair_parts` The plush old-world armchair (brief): burgundy velvet wingback, buttoned back, rolled arms, turned walnut feet
+- 533: `coffee_table_parts` 
+- 543: `media_parts` 
+- 554: `cabinet_parts` The drinks cabinet (left of the hallway door): walnut, two glazed doors with bottles and glasses showing
+- 584: `side_table_parts` 
+- 591: `lamp_parts` 
+- 598: `plant_parts` 
+- 614: `stool_parts` A bar stool (ref kitchen-1): a grey upholstered seat with a low back, four thin black legs, a footrest ring.
+- 627: `shaker` A shaker door or drawer front: a recessed centre panel and a brass bar handle.
+- 640: `run_parts` A run of base units with a slate-effect worktop (veined), shaker doors and drawers along its front.
+- 690: `island_parts` The island (refs kitchen-1, -2): deep grey-blue shaker cupboards, a thick slate-effect top overhanging on the
+- 701: `north_units_parts` The north wall's run (left of the hall door, as seen from the island): base units, the worktop with the hob
+- 734: `sink_run_parts` 
+- 740: `tap_parts` 
+- 747: `tall_units_parts` The south wall's tall run: an American fridge-freezer in steel, two built-in ovens one over the other, larder
+- 785: `stairs_parts` The hallway stairs along its north wall, rising east to west: oak treads, white risers, a white balustrade
+- 804: `console_parts` 
+- 810: `pendant_parts` A brass globe pendant on a black cord (ref kitchen-2). Broken (shot 12, Sam 24 Oct): the globe blown away, a
+- 838: `door_leaf` A white four-panel door leaf in its doorway, opened `angle` degrees into its room (0 = shut). Returns its
+- 879: `furniture` Every fixed piece as (name, room, plan footprint (polygon), parts-maker).
+- 917: FURNITURE (data)
+- 918: _PART_CACHE (data)
+- 921: `_parts` 
+- 928: `_seg_hits_poly` Does the plan segment a-b cross (or end inside) the polygon?
+- 949: `_centre` 
+- 953: `order` Items are dicts with 'foot' (plan polygon, or a segment for a door leaf, or a point list for a person's
+- 980: `house` Draw the house through `cam` at time t. `actors`: dicts with 'at' (x, z), 'r' (plan radius), 'draw' (img ->
+- 1048: `_room_centre` 
+- 1053: `_near_opening` 
+- 1067: `cam_of` The plan's camera for a shot (moving shots at time t from 0 to 1 along their path; the loop at t seconds).
+- 1081: `test` 
+
+## propose.py (1001 lines)
+- 64: ROOT (data)
+- 65: PROPS (data)
+- 66: PROMPTS (data)
+- 67: PROMPT_FILES (data)
+- 68: SHAPE (data)
+- 69: READER_MODEL (data)
+- 70: LOCK (data)
+- 71: UNROUTED (data)
+- 72: HELPER (data)
+- 73: MODEL (data)
+- 74: CRITERIA (data)
+- 75: SECTIONS (data)
+- 76: VERDICT (data)
+- 77: HASH_RE (data)
+- 78: SOLUTION_RE (data)
+- 82: `_p` 
+- 86: `_sha` 
+- 93: `_read` 
+- 100: `_state` 
+- 110: `problem_text` The proposal file above its verdict: what the helpers saw (an edit to it after the verdict makes it stale).
+- 115: `hashable` The problem as hashed: without its Status line, so `mark` never makes a verdict stale.
+- 120: `prompts_hash` 
+- 124: `lock_state` ('ok'|'changed'|'none', note).
+- 133: TEMPLATE (data)
+- 148: `new` 
+- 158: `_section` 
+- 163: `record_paths` 
+- 169: `pack_faults` 
+- 189: `helper_line` 
+- 195: `pack` 
+- 210: `judge` 
+- 242: `parse` The judge's file -> dict, or ValueError naming what is missing (a half verdict is never recorded). shape 2
+- 292: FIELDS (data)
+- 293: FIELD_RE (data)
+- 295: PLAIN_OK (data)
+- 296: CODE_RE (data)
+- 304: `code_names` 
+- 308: `shape_faults` Checker A on one option (or one message): [] when it has every field of the rule, in plain shape.
+- 329: SAM_DIR (data)
+- 330: SAM_KNOWS (data)
+- 331: STOP (data)
+- 337: `_words` 
+- 341: `sam_words` Every word Sam has typed himself (his saved messages): a word he uses is a word he knows.
+- 350: `reader_verdict` The blind reader's two files -> {'words', 'unknown', 'wrong', 'pass', 'pass_sam'}. pass = the reader's own
+- 373: P_MARK_RE (data)
+- 376: `who_wrote` 
+- 380: `critiqued` 
+- 385: `_verdict_hash` 
+- 391: `record` 
+- 413: `verdict_ok` (True, parsed) or (False, why).
+- 434: `show` 
+- 446: `fields` One option in the fixed fields -> {'head', 'Problem', 'Steps': [...], 'Why', ..., 'Added'} (missing ones '').
+- 462: `field_text` An option printed with its fields in the rule's order, whatever order the judge wrote them in.
+- 472: `reader` plain-check Change 1 (Sam's answer 2, 23 Nov): the blind reader is ADVICE to the writer, never a gate. First
+- 511: `plain_items` A file's items for checker A: each '### ' block, or else each top-level bold numbered lesson ('1. **...').
+- 518: `plain` Checker A on every item of a file (the end-of-film review's lessons, or any ask): 0 when all pass.
+- 534: `status` 
+- 545: `mark` 
+- 558: ASK_RE (data)
+- 560: CHANGE_RE (data)
+- 564: ROUTINE_RE (data)
+- 566: PROP_RE (data)
+- 569: `questions` Lines that ask Sam to approve something: a question or a Need line carrying a Y/N or choice marker.
+- 580: `is_change` A question asking Sam to approve a change to the system (not a routine film Y/N).
+- 588: `reply_faults` Why this reply may not go to Sam yet ([] when it may). lookup(name) -> (ok, verdict) stands in for verdict_ok
+- 618: `locked_line` Sam, 23 Nov: "Please remove the 'locked by Sam' section of communication as it doesn't help me." The line stay
+- 627: `_real_user` 
+- 636: `last_turn` (the reply's text this turn, proposal names written this turn) from the chat's own record.
+- 670: `log_unrouted` 
+- 683: BLOCKS (data)
+- 684: CORRECTION_RE (data)
+- 687: `_blocks` 
+- 697: `_log_block` 
+- 704: `correction_needs` What a one-line correction must carry for each fault: (fault, the words it needs or '' for any Correction line
+- 713: `block_reason` The block's message (Change 1): Sam has read the reply already, so only a one-line correction is sent.
+- 736: `correction_ok` The retry clears the block: a short answer (at most 3 lines) with a Correction line carrying what each fault
+- 752: `_resent_share` How much of the blocked reply came back in the retry (share of its lines of 16+ characters).
+- 760: `_retry_text` 
+- 768: `hook` 
+- 809: `_mark_answered` A block whose retry has been judged is not judged again (rewrites its line with answered: true).
+- 819: GUARD_LIST (data)
+- 822: `guard_score` guard-film-questions Learn step 2: replay the guard on the labelled list of its real stops (each proposal as i
+- 848: `blocks_report` The full block log in numbers (the measure for guard-film-questions: full repeated replies per chat to 0).
+- 865: SCOPE (data)
+- 868: `review` 
+- 912: `lock` 
+- 924: `unrouted_for` handover.py end: this chat's replies that went to Sam after a block and are not yet settled (lesson 7 step 3,
+- 930: SETTLED (data)
+- 931: CLOSED_FROM (data)
+- 934: `open_letthroughs` Every unsettled let-through since step 3 began, from any chat: finish.py refuses an animatic while one stands.
+- 940: `settle` Settle this chat's let-throughs: 'routed: NAME' (put through the route since) or 'false block: why' (the guard
+- 955: `main` 
+
+## readtime.py (60 lines)
+- 21: SEEN_MIN (data)
+- 22: WINDUP_MIN (data)
+- 23: ACT_MIN (data)
+- 26: `check` 
+- 38: MARGIN (data)
+- 41: `on_screen` A story action inside the frame long enough to be seen (note 28).
+- 54: `faults` 
+
+## report.py (128 lines)
+- 16: `kind` A fault's kind, from how it starts: 'AUDIT: PASSES THROUGH: ...' -> 'AUDIT PASSES THROUGH'; ' 12.30 s: ...' ->
+- 33: _TIME (data)
+- 36: `same_key` A fault with its times, numbers and an extra's number taken out: the same fault on another run or frame.
+- 43: `shown_before` Say once (check audit B1, Sam's Y 26 Nov: 97% of Open Wounds' fault lines were the same fault back unchanged):
+- 63: `group` Rule 19 (Sam, 13 Nov: 137 faults and 356 repeat lines -> about 20): one line per fault, grouped by check, shot
+- 87: `summarise` Print the short summary. A file is written only when there are more faults than the summary shows (Sam, 2 Nov:
+
+## rough.py (775 lines)
+- 43: HERE (data)
+- 44: ROOT (data)
+- 46: BG (data)
+- 50: `_path` 
+- 54: `_blocks` [(name, block text)] for every block that starts with a line matching `head` (its group 1 is the name).
+- 70: `_digest` 
+- 75: `items` {(kind, name): digest} for every person, place view and moves block the film describes.
+- 103: `record_path` 
+- 107: `record` {(kind, name): (digest, date)} of everything already sent on a rough.
+- 118: `new_items` [(kind, name, why)] for what goes on the sheet: never sent ('new'), or changed since ('changed since DATE').
+- 130: `mark_sent` 
+- 144: `gate_faults` The pre-flight's rule 11 line: built things (in the description files) never sent on a rough.
+- 156: `people_tile` The people kit's own sheet for just these people (and these crowds' first members).
+- 175: `place_tile` One view painted by the places kit alone through its camera; blue outlines (1.75 m) at its people's depths.
+- 198: `_standins` 1.75 m outlines where the view's people stand, spread across the frame (the composition, not the cast).
+- 218: `draft_side` A film side for a film with no code yet: every shot 0..8 s, each word or beat a block names gets its own secon
+- 239: `class _Beats` 
+- 248: `class _Skip` 
+- 253: `class _Seats` 
+- 263: `key_times` [(t, label)]: the block's start, the word it lands on and the shot's end always; then the moments most apart
+- 310: `move_tiles` {key: [(image, caption)]} each block's person alone at its key times; a block left as code gets one caption.
+- 354: `sheet` One labelled sheet of everything new or changed; returns (path, [(kind, name, why)]).
+- 427: BOARD_FIELDS (data)
+- 428: SAFE (data)
+- 429: _GRAB (data)
+- 467: `_commit` 
+- 474: `board_rows` {shot: {field: text}} from story/FILM-board.txt: a block per shot ('shot NAME'), one 'field: text' line each.
+- 485: `board_frames` Runs the film's own code (at ROOT, or an older checkout) in its own process: its shots, cast and frames.
+- 501: `board` The shot board: one row per shot, four frames (start, key beat, end, next shot's first) and its plan row.
+- 575: RULE_COMMIT (data)
+- 576: MOVE_BLOCK (data)
+- 579: `_git` 
+- 585: `_story` 
+- 589: `move_blocks` 
+- 594: `first_move` (epoch, where) of the film's first move: the earliest commit adding a block to its moves file; blocks not yet
+- 608: `_board_note` The note beside the picture, so `sent --board` records exactly what was drawn (never a redraw).
+- 623: `board_record_path` 
+- 627: `board_record` [{delivered, drawn, commit, moves, file, shots: {name: (digest, cast)}}] for every board delivered, oldest fir
+- 643: `mark_board_sent` Records the board drawn into OUT as delivered now (its note must exist: draw it with `board` first).
+- 668: `_before_rule` A film begun before rule 11's board (its code already there at RULE_COMMIT, or its notes archived).
+- 677: `board_gate` Rule 11's refusals for the pre-flight (empty: go).
+- 720: `_films` 
+- 725: `main` 
+
+## ruleproofs.py (161 lines)
+- 25: ROOT (data)
+- 26: DATA (data)
+- 27: RULEBOOK (data)
+- 28: CLAUDE (data)
+- 29: KITLOG (data)
+- 30: STATUS (data)
+- 31: NEEDS (data)
+- 34: `load` 
+- 38: `rulebook_ids` Every row id in the rulebook's rule tables (1, 41, S8, L1 ...).
+- 44: `claude_anchors` Every rule-like anchor in CLAUDE.md: its section headings and its bold phrases.
+- 52: `_tests` 
+- 59: `_failed` 
+- 67: `faults` The gate. Each fault is 'rules|plain words'.
+- 102: `counts` 
+- 110: `worst` 
+- 116: `start_line` 
+- 124: `sam_list` 
+- 133: `take_baseline` 
+- 140: `main` 
+
+## satire_style.py (111 lines)
+- 15: OUT (data)
+- 18: `class Cam` 
+- 26: `class Ctx` 
+- 53: `blob` Overlapping lumps drawn as one shape with a single outline round the outside (no seams inside).
+- 63: `limb` A sleeve from a to b with round ends and an outline all the way round.
+- 74: `rough` Hand-cut corners: every point nudged a little (the same each frame), so boxes never look like clip-art.
+- 80: `own_mouth` Call before drawing a mouth of your own over a face (gritted teeth, a grimace): the library's mouth must be of
+- 88: `install_circle_hands` Make every arm drawn by burnham.py end in a plain circle hand; a 'phone' hand gets a phone laid over it; a
+
+## sentences.py (196 lines)
+- 23: ROOT (data)
+- 24: FILES (data)
+- 25: TAGS_HEADER (data)
+- 28: `norm` 
+- 37: `_blocks` 
+- 54: `split` 
+- 64: `corpus` 
+- 68: `tag_rows` 
+- 80: SAM_REWORDED (data)
+- 110: MERGED_23NOV (data)
+- 134: `lost` old: the old CLAUDE.md text; files: {path: new text}. Returns the old sentences not found word for word
+- 152: `_git` 
+- 157: `_at` 
+- 161: `faults` 
+- 177: `main` 
+
+## setcheck.py (107 lines)
+- 31: `faults` 
+- 44: `moving_faults` Every frame from t0 to t1: each mover (who, x, d, (bw, bh)) against each solid thing in feet. Returns faults
+- 69: `film_faults` Pre-flight: rule 13's moving-figure check on any film whose set lists SET_FEET (the film's own, or SET_FEET
+
+## sets.py (717 lines)
+- 75: HERE (data)
+- 80: FLAT (data)
+- 81: WALL_LOOK (data)
+- 82: OUTSIDE_LOOK (data)
+- 83: FLAT_SHARE (data)
+- 89: `_sub` 
+- 93: `_add` 
+- 97: `_mul` 
+- 101: `_dot` 
+- 105: `_cross` 
+- 109: `_norm` 
+- 114: `class Cam` A perspective camera in the house (the plan's handedness: looking north, east is screen right). project()
+- 188: `jit` Hand-cut, never ruler-straight (guides/satire.md, 'The look'): every corner nudged a few millimetres, the same
+- 198: `pen` 
+- 202: `dk` 
+- 206: `lt` 
+- 211: `class Face` A flat polygon with its outward normal (None: always drawn), colour and outline; `extra` draws details laid
+- 229: `rot_y` A local point (x right, y up, z forward) turned to face `yaw` degrees (0 = north, 90 = east).
+- 236: `obox` An oriented box: centre of its base c (x, y, z), size (width x, height y, depth z) in its own frame, turned to
+- 261: `cylinder` An upright cylinder (or an oval one, rz): the side as one silhouette band (flat, the shadow side darker) and
+- 281: `_hull` 
+- 299: `sphere_pts` 
+- 307: `blob3` The silhouette (convex outline) of a 3D point cloud: a round thing seen from anywhere.
+- 316: `draw_parts` Parts (lists of faces), far to near; within a part its seen faces.
+- 331: `_plan` 
+- 336: `walls_of` The room's four walls as ((axis, value), a0, a1, inward normal): axis 'z' = a wall along x at z = value.
+- 343: `wpt` A point on a wall: a along it, y up it, `off` into the room.
+- 349: `wall_pieces` The solid rectangles of one wall round its openings: [(a0, a1, y0, y1, label)]; a piece beside, above or below
+- 369: `thing_box` A THING as obox wants it: base centre, (width, height, depth) in its own frame, yaw (its tilt off the axes).
+- 376: `plain_room` The default painter: a room's floor, ceiling and walls (openings cut, their reveals drawn) in the plan's LOOKS
+- 421: `opening_quad` An opening's four corners in the world (on its wall's plane).
+- 431: `_clip_poly` Sutherland-Hodgman: the part of polygon `subject` inside the convex polygon `clip` (screen points).
+- 462: `_area` 
+- 467: SCREEN (data)
+- 470: `portals` What the camera sees through openings: [(space, opening, screen polygon, depth)], room behind room (up to
+- 503: `house` Draw the set through `cam`: every space seen through an opening first (deepest first), each clipped to its
+- 521: `portal_faults` Rule 2's check on the real picture: in each shot (at `per_shot` moments), every opening on screen shows
+- 585: _STATIC (data)
+- 588: `_excluded` 
+- 592: `_thing_solid` A THING as one solid: an axis box, or (turned off the axes) a rounded box laid as a thick card.
+- 615: `_door_leaf_solid` 
+- 635: `solids` Rule 5: the set's solids at time t as audit Things (kind 'set'): every wall cut round its openings (pieces by
+- 674: `solids_faults` What rule 5 needs and a film lacks, said out loud (never skipped in silence).
+- 689: `sketch` Each shot's camera on the plain set (plain_room), the portals at work, on one sheet.
+
+## shoulder_tower.py (552 lines)
+- 40: HERE (data)
+- 48: SEAT_UP (data)
+- 49: SEAT (data)
+- 50: KNEE_POLE (data)
+- 51: FOOT (data)
+- 53: LEG_OUT (data)
+- 54: GRIP (data)
+- 55: BEND (data)
+- 56: HEAD_TIP (data)
+- 57: BALANCE_ARMS (data)
+- 59: TOP_LEAN (data)
+- 60: LEAN (data)
+- 62: CLIP_LIMIT (data)
+- 63: KEY (data)
+- 66: `column_seat` The seat's place behind the lower man's neck that keeps the column straight: his lean brings his neck
+- 72: `seat_at` A point given in the lower man's upright units (forward, down from the neck), carried by his lean.
+- 78: `unlean` A hand target seen in his own (leaned) units, back in the torso's frame before the lean (arm_to takes that).
+- 86: `balance` How far man i's near hand is out (0 on the shin .. 1 thrown out), eased, near the sway's far ends.
+- 96: `sway` Tier i's lean from upright (radians, + forward): the base's lean about his feet, each tier above a little late
+- 102: `_rot` 
+- 107: `class Frame` A man's own units (neck base 0,0; x forward, y down) -> world, turned by `a` about his pivot.
+- 121: `class CropCam` A small canvas of its own (one man's layer): world units are pixels at zoom 1.
+- 134: ACT_KEYS (data)
+- 138: `class Tower` 
+- 350: `_world` A turned mask placed on the frame (a boolean array the frame's size).
+- 358: `_clip` alpha_composite needs the layer inside the image: crop what falls outside.
+- 369: `faults` The joins, measured in world units: base soles on the ground, each sitter's hips on the shoulders, each hand o
+- 402: `unison_faults` Sam, 28 Nov (The Patriot 5, brief row 23): "avoid uniformity during the tower and boat scenes ... if they're a
+- 426: WALL (data)
+- 427: WALL_D (data)
+- 428: NIGHT (data)
+- 429: GROUND (data)
+- 430: CELL (data)
+- 433: `practice_men` 
+- 447: `scene` Night outside a prison wall seen edge-on (cut through at the window): the wall a band on the right, the cell's
+- 469: INK_W (data)
+- 472: `practice_tower` 
+- 488: `sill_of` The window sill: at the top man's chest when he sits upright (his head and shoulders in the opening).
+- 493: `frame_at` 
+- 508: `clip` The practice clip: 12 drawings a second, each man's drawings reused while only the sway turns them, the frames
+- 526: `_run` 
+- 536: `main` 
+
+## sitting.py (313 lines)
+- 36: HERE (data)
+- 44: FPS (data)
+- 45: SIT (data)
+- 46: FLOOR (data)
+- 47: ANKLE_UP (data)
+- 48: PERCH_SIT (data)
+- 49: ARMREST_DROP (data)
+- 50: SLEEVE (data)
+- 51: DUR (data)
+- 55: `ease` 
+- 60: `lerp` 
+- 64: `seg` 0 before a, 1 after b, eased between.
+- 69: `vlerp` 
+- 73: `rot` A direction tipped forward by `lean` degrees (as views.leaned, without the pivot).
+- 81: `_box` A box in the body's frame (x across, y down, z forward), tipped back `tilt` degrees about the hips (a
+- 97: `_depth` 
+- 101: `class Seat` A seat, measured: `h` its top above the floor, `front` its front edge and `rear` its back edge (z from the
+- 220: `class Desk` A plain desk in front of a seated person: top `h` above the floor (0.71 m), its near edge `front` units in
+- 281: `recline_of` How far the chair back is reclined: the lean back times `give` (1: the back follows the trunk; a slump's
+- 289: `j2yaw` 
+
+## sitting_b.py (916 lines)
+- 56: `_spec` 
+- 65: SIDED (data)
+- 66: SIDED_FLAGS (data)
+- 69: `_default_sided` 
+- 80: `mix` A spec part-way between two (numbers and hand targets eased; a hand's shape from the nearer one).
+- 124: `keyed` A spec from timed keys [(u, spec)], eased between neighbours.
+- 134: `_elbow_on_plane` An elbow lying on the plane y = yp, `U` from the shoulder S and `Fo` from the hand H: the outer of the two
+- 154: `arm_free` A hand at a point in the body's frame (after the lean), the elbow towards `pole` (x as for the right arm).
+- 159: `arm_rest` A forearm lying on a surface (desk, armrest): the hand and the elbow both on it (rule 78).
+- 165: `armrest_faults` Open Wounds note 19 (Sam, 26 Nov: Tony's "hands hover rather than resting on the chair arms"). Why nobody saw
+- 179: `realize` The joints for views.person: hips on the seat (or rising off it), feet on the floor, arms solved.
+- 256: `_thigh_rest` A hand resting on the top of the thigh, `u` of the way to the knee (body frame, seated).
+- 263: `spec_upright` 
+- 314: R7_APART_GAP (data)
+- 315: R7_APART_SHIN (data)
+- 317: R7_APART_OUT (data)
+- 319: R7_STAGGER (data)
+- 320: WOMAN_FEET (data)
+- 321: R7_WOMAN (data)
+- 324: `spec_hands_folded` Forearms on the desk, hands meeting in front (Ad-Vanced Notice line 1: seated upright, hands folded).
+- 332: `spec_lean_in` Elbows on the desk, forearms up, hands together in front of the chin: interested, or scheming.
+- 343: `spec_lean_back` Leaning back, the chair reclined with him: hands cupping the back of the head, elbows wide (smug, in charge),
+- 360: `spec_armrests` Back in an armchair, forearms along the armrests, hands over their ends.
+- 372: POSES (data)
+- 384: `seat_for` 
+- 389: `pose` 
+- 397: R7_CROSS (data)
+- 402: `knees` Where the knees land for a spec (body frame), worked out by drawing nothing.
+- 408: `_chair` A body-frame point in the chair's frame (heights above the floor; z from the seat's hip mark).
+- 413: `_leg_by_knee` A leg placed by where the knee goes (a direction from the hip) and where the shin hangs (a direction from
+- 422: `_ankle_spec` A body-frame ankle as the spec's (x, height above the floor, chair z).
+- 428: `spec_cross_knee` Knee over knee (prim, closed, careful: Pease): the thighs together, the top thigh lying on the lower one
+- 457: `spec_figure_four` Ankle on knee, the "figure four" (cocky, dominant, at ease: Pease): the top ankle on the lower knee, the top
+- 482: `spec_feet_up` Feet up on the desk (ownership, contempt: Pease): the chair pushed back a little and reclined, hands behind
+- 506: `spec_perch` Perched on the chair's front edge (eager, nervous, about to go: Navarro): the hips on the front third of the
+- 524: `spec_perch_desk` Perched on a desk's corner (the casual boss, "let's chat"): standing beside the desk's front end, the left
+- 541: `spec_slump` Slumped (defeated, bored, sulking): the hips slid forward to the seat's front, the back rounded against the
+- 554: `_rise_above` Where along a leg (0-1 the thigh, 1-2 the shin) it rises above a surface at body height `top`.
+- 565: `_shoe_low` How far the shoe's lowest point is below the ankle (views' shoe, toes lifted `toe` degrees).
+- 572: PART1 (data)
+- 584: `spec_downcast` Downcast on a bed's edge (Patriots 5 shot 1, Danny in his cell: "sighing deeply, downcast"): no back to lean
+- 597: `_standing_spec` 
+- 603: `stand_up` Rising from the seat, u 0-1 over DUR['stand_up'] (1.1 s; 'quick' 0.7 s, 'weary' 1.8 s). The feet step back
+- 626: `_no_sink` Lift the hips just enough that the head stays at or above its seated height front on (rule 80): the body
+- 639: `sit_down` Sitting down, u 0-1 over DUR['sit_down'] (1.3 s; 'plonk' 0.55 s, tired; 'careful' 2 s). The bottom leads back
+- 669: `lean_back_move` Upright to leaning back (0.6 s): the shoulders go first, the chair gives, a small rock as it settles; the hand
+- 684: `idle` The moving hold (figure-rig s.6): breathing as a lean (rule 64), a small shift of weight every 4-8 s, hands
+- 707: `gesture` A talking gesture from the seat: any moves.pose gesture's raised arms on top of a seated pose; a hand the
+- 746: `acting_demo` A run of seated gestures [(start, name, length)] over the moving hold (for the test clip and as a pattern).
+- 761: `_path` A point along a few waypoints [(u, point)], eased between each pair.
+- 771: `cross_legs` Crossing the legs (0.7 s; uncross: the same played back over 0.5 s): the weight shifts and the lower foot
+- 796: `feet_up_move` Feet up on the desk (1.5 s): a push back from the desk (the chair rolls), the lean back with the hands going
+- 819: `feet_down_move` Feet down off the desk (0.8 s; 'snap', caught out: 0.4 s): the legs first (the top one, then the other; both
+- 853: `scoot_to_perch` Two small hip shuffles forward to the seat's front edge (0.4 s), leaning in, the hands going to the knees.
+- 867: `slump_move` Slumping (1.5 s slow deflate; 'collapse' 0.4 s, comic): a breath out, the shoulders drop first, the hips
+- 892: `spec_steeple` Upright, fingertips together in front of the chest (the villain's steeple).
+- 899: `swivel` The swivel-chair turn (0.8 s; the villain's reveal): he and the chair turn together, the head a beat ahead
+
+## sitting_c.py (563 lines)
+- 34: `head_y` Where the head's centre lands on screen, front on (person units, the whole body's drop included).
+- 40: `check_frame` Faults in one drawing, in plain words.
+- 101: `shoe_points` The shoe's corners (body frame), as views draws it.
+- 107: `leg_gap` How far a point is from the surface of a leg (or one part of it: 'thigh', 'shin'); - = inside it.
+- 120: `leg_samples` Points along a leg with the leg's half-width there (body frame): the thigh then the shin.
+- 131: `_into_box` How far a ball (centre q, radius r) sinks into a box (x0, x1, y0, y1, z0, z1): > 0 = into it.
+- 140: `_solids` Every solid set piece near the legs, each as (name, box in its own frame, body-to-own-frame, allowance).
+- 158: `check_legs` Part 2's leg checks, in plain words: each foot on what it rests on (floor, desk top, the other knee or leg;
+- 217: `back_gap` The gap between his back and the chair back's face at body height `hb` (before the lean): + = a gap, - =
+- 241: `check_back` Back on the chair back (lean back, feet up, slump: the shoulders touch it), clear of it (a perch), never
+- 261: `check_no_sink` Rule 80: front on, the head never drops below its seated height.
+- 268: `check_balance` The hips are a third of the way up only once the neck is over the feet (side on: no rising on air).
+- 279: `check_feet_planted` A foot on the floor stays put (no sliding) unless it is stepping (lifted).
+- 294: `frames_of` 
+- 299: `audit` Every pose and move in the kit, checked. Returns the faults (empty = clean).
+- 327: `part2_moves` Part 2's moves: (name, seat, u -> spec, length).
+- 345: `check_desk_still` The chair follows the turn, the desk doesn't: a desk corner stays on the same spot on screen while he
+- 363: `audit_part2` 
+- 375: `_setup` 
+- 391: `draw_one` 
+- 401: AVOID (data)
+- 410: REFS (data)
+- 420: REF_VIEW (data)
+- 424: `refsheet` Each pose from its photo's angle (REF_VIEW; else front on) beside its reference photos (rule 76).
+- 452: `sheet` Every pose from the five views, the hand check (rule 41) and the kit's checks under each.
+- 488: `clip` A short clip of one move, front and side by side (12 drawings a second), held a moment at each end.
+- 517: `clips2` Part 2's moves in one small video (front and side; the swivel from the front, the desk staying put),
+- 546: `clips` 
+
+## sizes.py (106 lines)
+- 17: TOL (data)
+- 18: SIZES (data)
+- 58: `check` A fault, or None, for one thing drawn w x h (metres, or pixels with px_per_m).
+- 77: `faults` 
+- 86: `scale_ref` A plain 1.75 m person and a 1 m ruler standing on the floor at x, for a scale sheet: draw any new prop beside
+
+## solid_seat.py (1207 lines)
+- 28: HERE (data)
+- 33: INK (data)
+- 34: SKIRT_BELOW (data)
+- 35: TORSO_FRONT (data)
+- 39: EASE (data)
+- 40: HEM_K (data)
+- 41: KNEE_CLOTH (data)
+- 42: TOUCH (data)
+- 43: PRESS_ROUNDS (data)
+- 44: EDGE_R (data)
+- 45: BOTTOM_FADE (data)
+- 46: SPREAD (data)
+- 47: SPREAD_R (data)
+- 48: SPREAD_FRONT (data)
+- 49: SPREAD_H (data)
+- 50: SINK_MAX (data)
+- 51: NECK_X (data)
+- 52: NECK_LIFT (data)
+- 53: SHOE_HEM (data)
+- 54: HEM_FILL (data)
+- 55: SEAT_TROUSERS (data)
+- 57: HEM_OVERLAP (data)
+- 58: BODY_TOP (data)
+- 60: V_BUTTON (data)
+- 64: ARM_SEAM (data)
+- 65: ARM_X (data)
+- 68: HANG (data)
+- 69: SEAT_BLOCK (data)
+- 70: SEAT_SOFT (data)
+- 71: _REST (data)
+- 72: LAST (data)
+- 73: WHOLE_IX (data)
+- 76: `_u` 
+- 81: `woman` 
+- 86: `build` MakeHuman's build numbers from the kit spec (no new numbers to tune per person: woman/man, age band).
+- 94: `rest` The rest body for this build (cached by build): MakeHuman decimetres, y up, face +z.
+- 135: `_slot` 
+- 148: `_cloth` The trouser shell on the rest body (one closed body still: the same points pushed out): every leg point
+- 175: `_align` 
+- 179: `_hang` A relaxed hanging foot's turn (MakeHuman frame): the rest foot carried onto the posed shin, then turned about
+- 194: `_kit_to_mh` 
+- 198: `pose` Points (N,3) in the kit frame (person units: x across, y down, z forward), triangles, per-point slot weights,
+- 276: `_upper` Mode 'whole' (Sam's pick, 25 Nov, option 2): the trunk, neck and arms of the measured body on the kit's own
+- 320: `hands` The house circle hands as solid balls (kit frame): HAND_OUT past each wrist along the forearm, HAND_R round
+- 334: `_fit_bottom` The seated bottom as big as the one Sam accepted (v4, views._r7_bottom: figure-drawing measures, 12-13 cm behi
+- 357: `_spread` Flesh pressed on a seat keeps its volume: what the cushion pushes up goes out sideways and back (a seated
+- 398: `_legside` +1 for the kit's L leg (MakeHuman .R), -1 for the kit's R leg, 0 for the trunk, per point.
+- 404: `_tube` Distance of pts from leg ks's bone line (kit joints), its place t along hip-knee-ankle (0-2), and that leg's
+- 421: STAND_LEG_GAP (data)
+- 424: `_press_legs` Legs never pass through each other: where they meet, the soft side gives (as the seat presses the bottom
+- 466: `_cushion` Which points are over the seat, and the cushion's top under each (its front edge rounded over EDGE_R).
+- 472: `_seat_y` 
+- 480: SHOE_LINE (data)
+- 481: SHOE_LINE_BODY (data)
+- 485: `_foot_pts` The rest body's points below the ankle line: the foot (the shoe takes its place).
+- 492: `_shoes` Each shoe: the closed hull round that foot's posed points (a smooth shoe: sole, toe cap, heel; the bare
+- 507: `_parts` Clothes per dot from the rest point: shoes below the ankle line, trousers from the waist down, skin above.
+- 517: `draw` The solid lower body into p.img through p.cam (the person's Local), waist down; colours, ink. Keeps the
+- 765: CROP (data)
+- 766: CROP_MARGIN (data)
+- 767: BETWEEN_MIN (data)
+- 768: SPECK (data)
+- 769: SMOOTH_R (data)
+- 772: `_smooth` Each piece of the solid (either leg, the trunk) smoothed in the picture: notches narrower than about 2r filled
+- 802: FOLD_MIN (data)
+- 806: FOLD_LOG (data)
+- 809: `_ink` bench_draw.ink, but a depth jump between two dots of the same `soft` piece (a label above 0) is no line (one
+- 858: `lay_over` After the torso: the legs in front of the torso's front drawn over it (no hand-made list of which part:
+- 888: SHOE_TALL (data)
+- 891: `shoe_faults` R7 chat 10 (Sam, 26 Nov: "Shoes clipping on 3/4 view", "Confused shoe shapes on side view";
+- 924: `checks` The last drawing's faults: seat crossings (points sunk into the cushion past SEAT_SOFT, none by build),
+- 985: `apart_faults` R7 chat 11 (Sam, 26 Nov, on 'upright, apart', examples/sam-26nov-apart-spread-crotch.png): a front view of a
+- 1031: SHORT_TOP_NAVY (data)
+- 1033: SHORT_TOP_DIP (data)
+- 1036: `short_top_faults` R7 chat 13 (Sam, 26 Nov, on learn-sheet-kemi.jpg front: "Kemi's jacket is behaving like a suit jacket at the
+- 1096: FAR_TONE (data)
+- 1097: OVER_HEM (data)
+- 1098: LAST_RUGGED (data)
+- 1099: RUGGED (data)
+- 1102: `_masks` 
+- 1112: `leg_tone_faults` Sam, 26 Nov, note 1 (examples/sam-26nov-kemi-34-far-leg.jpg): "In 3/4 pose the legs are different colour and
+- 1125: `stray_ink` Sam, 26 Nov, notes 2 and 3 ("Stray horizontal line on butt", examples/sam-26nov-kemi-side-bum-line-chair.jpg;
+- 1166: `rugged_faults` Sam, 26 Nov, note 4 (examples/sam-26nov-kemi-apart-crotch-line-knees.jpg): "Front-facing pose knee to calf
+- 1186: `back_clip_faults` Sam, 26 Nov, note 5 (examples/sam-26nov-kemi-side-bum-line-chair.jpg): "Back of bum clips slightly into chair
+
+## staging.py (339 lines)
+- 42: HERE (data)
+- 43: ROOT (data)
+- 48: `_name` 
+- 52: `record_path` 
+- 56: `record` [(kind, key, epoch, fields)] oldest first; fields: note/file/n/pick/words as the kind has them.
+- 81: `_write` 
+- 95: FRAMING (data)
+- 107: `_cells` 
+- 111: `notes_in` [(id, shots text, Sam's words)] from a film's notes: table rows (the column headed 'note' is his words) and
+- 138: `framing_notes` The notes whose words read as framing or staging: [(id, shots text, words)].
+- 143: `shots_named` Which of the film's shots a notes cell names ('4a, 4c', '2-4', '9, 13', 'all'); [] when it names none.
+- 159: `gate` Plain-words refusals for rendering `want` (shot names) of `film`, whose shots are `shots` (in order). now: the
+- 204: `render_gate` film_engine.render's call for a clip: [] for films begun before the board, else gate().
+- 214: `options_sheet` 2-3 framings side by side, each with a big number; option K carries the screenplay's camera line; the foot say
+- 250: `_film_shots` 
+- 259: `main` 
+
+## stepcost.py (953 lines)
+- 39: ROOT (data)
+- 43: KINDS (data)
+- 47: SEARCH_CMDS (data)
+- 48: IMG (data)
+- 49: RENDER (data)
+- 50: COMPACT (data)
+- 53: `_film_paths` 
+- 68: THINGS_START (data)
+- 69: START_RE (data)
+- 72: `_where` 
+- 82: `thing_of` What one tool call's RESULT was, in plain words (the thing it put into the chat).
+- 122: `wrote_of` What one tool call's INPUT was, i.e. what Claude wrote to make it.
+- 139: `_segments` The commands in a shell line (split on && ; || | and newlines), each as its words.
+- 154: `kind_of` One tool call -> its kind.
+- 190: `_result_tokens` Rough tokens a tool result adds: text at 4 characters a token, a picture ~1,600.
+- 204: `_has_image` 
+- 209: `measure` steps, history at the end (tokens), total $ (main chat + helpers) and each kind's share (% of that total).
+- 316: EDIT_TOOLS (data)
+- 319: OTHER_NAMES (data)
+- 322: BLOCKS (data)
+- 325: `_msg_tokens` Rough tokens a non-tool line adds to the chat (Sam's message, a reminder, a hook's output): 4 characters each.
+- 338: NAMED_COARSE (data)
+- 342: `_words_parts` One step's output by what it was: thinking (exact, from the usage), then the visible output shared by the
+- 362: `_shares` Spread an amount over named parts: {'coarse|part': amount x share}.
+- 372: `_helper_name` A helper's kind (critic, namer, general-purpose...) from the record beside it, else 'helpers'.
+- 397: `split` cost-other change 1 (Sam's Y, 19 Nov): every dollar of the main chat by block AND by origin, exactly.
+- 552: `split_line` One line: blocks, then the three biggest origins, then the leftover.
+- 561: FILE_RE (data)
+- 562: CHECK_RE (data)
+- 565: `_real_work` cold-start, figure 2: the chat's first real work: an edit or write outside notes/ (and outside the scratchpad)
+- 582: `_read_files` The files one call reads in (a Read, or a shell cat / sed -n / head / tail): repo paths, short.
+- 599: `start` cold-start change (Sam's Y, 19 Nov): what it cost this chat to get going.
+- 670: SHOW (data)
+- 671: WHY (data)
+- 672: MISS (data)
+- 673: NOTES_RE (data)
+- 676: `_target` Where a search that is not on the film's code looks: 'shared:FILE.py', 'film notes', 'guides', 'other'.
+- 689: `_what` finder-first Learn, step 4 (Sam's Option 1, 18 Nov): the file and the pattern one search asked about, short
+- 704: `_edits_film` 
+- 712: `_ticked` '[x]' lines a call adds to a notes file (approximate: Edit new vs old text; a shell line naming notes/).
+- 723: `search_record` finder-use Learn (Sam's 1, 17 Nov): per chat, in call order: show calls; film-code searches split into before
+- 782: `line` One line for the ledger page.
+- 790: `test` Checks on a real transcript (trimmed) and on this chat's own, when there is one.
+- 919: `_watch_usd` 
+- 933: `_load_fixture_facts` 
+
+## stepup.py (130 lines)
+- 25: `yaw_for` 
+- 29: `class Room` 
+- 50: `_body_xz` 
+- 59: ANKLE_UP (data)
+- 62: `place` j: a views pose (its hips, arms, bob, lean, dz kept). R: the body's root on the plan (x, d) under its hips.
+- 106: `arc` A foot from room point p0 to p1 (x, d, h), u 0-1: it rises first, travels, then sets down (never dragged
+- 120: `slides` track: [(t, {'L': (x, y) or None, ...})] the drawn ankles on screen with None while a foot is lifted. Faults:
+
+## subtitles.py (310 lines)
+- 41: _CACHE (data)
+- 42: HERE (data)
+- 43: FONT (data)
+- 44: SPEED (data)
+- 48: `chunks` [(words, share of the line)]: sentence and comma breaks, then even groups of at most `most` words; a lone last
+- 71: `readable` [(text, start)] made readable (see the top). `end`: when the last piece goes off, seconds into the line.
+- 99: `chunk_times` [(text, start)] for one line, seconds into the line, timed from its recording and made readable.
+- 146: `line_caption` The subtitle on screen `u` seconds into the line.
+- 157: `pieces` [(text, start)] seconds into the line: 3-5 words at a time, each up on the syllable it starts with (the take's
+- 193: `need` Seconds a piece needs on screen in the film's own time, so the delivered file (at `speed`) keeps it up at
+- 199: LATE (data)
+- 202: `fit` Check audit A2 (26 Nov; Open Wounds' captions flagged 'too fast to read' on 9 runs, the kit and the check neve
+- 246: `caption_at` The piece on screen at t (or None): each line's pieces from just before it starts to `tail` after it ends,
+- 257: `_font` 
+- 262: `rows` 
+- 267: `draw` The kit's caption on an RGBA picture or layer: large, lower third, at most two rows, Montserrat Black, white
+- 291: `readable_faults` Rule 62 on the delivered file (rule 70: played at `speed`): each piece at most 5 words and two rows that fit
+
+## takes.py (145 lines)
+- 30: HERE (data)
+- 31: SR (data)
+- 32: PLAYED (data)
+- 33: STRETCHES (data)
+- 34: MIN_GAP (data)
+- 37: `_trim` 
+- 48: `read` Any sound file -> mono floats at 48 kHz (the shared reader: no finished film's file is loaded, freeze.py).
+- 57: `match_tone` The takes made to sound like one session: each nudged towards the average tone, at most 4 dB, no echo.
+- 77: `audio_name` 
+- 81: `clean` takes: {line n: [file names without the prefix]} (source/audio/PREFIX+NAME.m4a). Returns ({n: take},
+- 111: `played` 
+- 115: `stretches` 
+- 119: `plays_shared_loader` Does the film's code play its recordings through mossad_audio.line (the shared loader the voice check reads)?
+- 133: `_test` 
+
+## toolhealth.py (703 lines)
+- 30: HERE (data)
+- 31: ROOT (data)
+- 34: MAIN (data)
+- 35: DAYS (data)
+- 36: OUT (data)
+- 37: RED_K (data)
+- 38: CHAIN_RE (data)
+- 40: NOT_SAM_RE (data)
+- 44: `_git` 
+- 51: `class Rec` The real records, read on first use. Any attribute may be set beforehand (a kittest's saved example).
+- 186: `_plural` 
+- 190: `_real_sam` Sam's own typed messages: not a chat's opening prompt written by the chain, not a system notice.
+- 196: `handover_reach` 
+- 207: `handover_use` What actually happened: a request of Sam's that no notes line carried, which he then had to make again later
+- 239: `costwatch_reach` 
+- 248: `costwatch_use` 
+- 256: `routine_commands` The commands the guides and notes tell a chat to run for a whole-film render or the finishing step, as written
+- 271: `modelguard_reach` 
+- 281: `modelguard_use` An Opus chat whose record counts a routine step: caught if the guard's log refused it in that chat; slipped if
+- 298: `_dyn_imports` source/ modules a file loads by name (__import__('x'), importlib.import_module('x')): the plain import scan
+- 309: `_tools` The project's own tools (the watcher's list of systems, the hooks): a note on a film never lands in these, so
+- 316: `closure` Every source file the film's code loads, worked out here on its own (not with the finder's list): its own
+- 343: `finder_reach` 
+- 355: `_edits_by_session` {session tail: [(iso time, file)]}: code files each chat changed this week (source/*.py).
+- 365: REPLAY_MAX (data)
+- 368: `finder_use` Last week's real notes, asked again of the finder as it is NOW: does it point to a drawing file that chat then
+- 395: `finderwarn_reach` 
+- 405: `finderwarn_use` 
+- 414: `page_reach` 
+- 422: `page_use` 
+- 431: `packs_reach` 
+- 440: `packs_use` 
+- 454: `kittests_reach` 
+- 469: `kittests_use` 
+- 483: `ledger_reach` 
+- 498: `ledger_use` 
+- 506: CHANNELS (data)
+- 511: `plain_reach` 
+- 522: `plain_use` 
+- 540: `save_reach` 
+- 554: `save_use` 
+- 570: `body_reach` 
+- 584: `body_use` 
+- 594: `cast_reach` 
+- 613: `cast_use` 
+- 626: `missing` 
+- 630: TOOLS (data)
+- 647: RANK (data)
+- 650: `_run` 
+- 657: `check` 
+- 668: `line` 
+- 678: `report` 
+- 687: `at_start` A film's start (kitfilm.at_start / begin): the report beside the kit tests, saved for handover start.
+
+## touch.py (759 lines)
+- 40: HERE (data)
+- 41: ROOT (data)
+- 42: CACHE (data)
+- 43: DIRS (data)
+- 44: CHECK_NAME (data)
+- 45: VERSION (data)
+- 49: `_kit` A def in the kit tests (kittests.py or a topic file, kittests_*.py).
+- 54: `_files` 
+- 63: `_mod` 
+- 67: `class _Scope` The names one def uses: resolved (module, name) pairs and name-only attributes.
+- 125: `_locals` Parameters and names assigned inside a def (they shadow module names).
+- 140: `_imports` `import x as y` -> {y: x}; `from x import a as b` -> {b: (x, a)}; only modules in the index.
+- 160: `parse_file` One file -> its defs, its uses and its name-only maybes (plain data, kept in the cache).
+- 251: `_family` [the module's file, its parts] for a module kept in parts (parts.py, cost-spike fix 5c), else [path].
+- 263: `film_modules` A film's own code: a module with a top-level SHOTS (or its stem's sibling), as checkaudit counts it.
+- 275: `build` Every file parsed (or taken from the cache when unchanged) and joined into one index; written to the cache.
+- 368: `load` The index, rebuilt first for any file changed since (only those are parsed again).
+- 379: `_stamp` A file's stamp: its time and size, and for a module kept in parts its family's times too (a part is parsed
+- 386: `_changed` 
+- 393: `stale_faults` For handover.py end: the index is missing or older than the code, or a file cannot be parsed.
+- 413: `lookup` NAME -> (exact defs, near defs). Exact: the whole id, its tail (`head_faults`, `Class.m`) or `mod.name`.
+- 426: HUBS (data)
+- 429: `reach` Every def whose calls lead to target, nearest first: {caller: (depth, via)}. A command's main() (a dispatcher:
+- 449: `tests_for` The kit tests whose calls reach any of targets (a target that is a kit test is its own).
+- 462: `_secs` 
+- 470: `rerun_line` One line: how many kit tests, about how long, and the command (long lists by --touching / --changed).
+- 484: `_where` 
+- 489: `report` The ~20-line answer for one NAME.
+- 554: `module_report` A whole file: its size, which files use it (film and shared apart), its most-used defs, the kit tests reaching
+- 582: `changed_defs` The defs whose lines a diff touched (working tree against `since`), from the diff's own line numbers.
+- 610: `rerun` 
+- 623: `test` The fault it catches, saved as an example: a hand trace of `people.head_faults` (the crowd-head check, Sam
+- 700: `hook` PostToolUse on Edit/Write: after an edit to code, the one RERUN line for everything changed since HEAD, said
+- 722: `main` 
+
+## turnhead.py (742 lines)
+- 35: H (data)
+- 36: NECK (data)
+- 40: `_interp` 
+- 46: `half_widths` The front outline's half width at each height (its right half), from the person's own outline_uv.
+- 56: `class TurnFace` patriots4.Face on a 3D head. PROFILE (face heights, the ear's plane at z = 0, + = towards the face):
+- 192: `squashed` Draw a screen-space feature (an eye, a talking mouth) narrowed by k about x = cx: its pen's camera is swapped
+- 215: `silhouette` The head's outline from the rings: the far edge top to bottom, the bottom row, the near edge back up.
+- 232: `_smoothed` Three-quarter only (face tool chat 12, Sam: "very strange bumps and shapes ... Kemi's chin"): the outline is
+- 253: `inside` Draw `draw(pen)` kept inside the head's outline (a face seen from behind: the beard's far edge, held round
+- 268: `outline` Fill the head in skin and ink its edge, except where the edge only crosses the neck (from the side the neck
+- 302: `ear` The near ear, on the side of the head (the far ear is hidden from 30 degrees round).
+- 318: `nose` The nose from the side and three-quarter: the bridge from between the eyes out to the tip and back under to th
+- 347: `hair_top` The highest row with hair at angle psi (ap: its distance from the face, degrees): none set, no limit. A bald
+- 359: `hair_point` Screen point of the hair's outer surface at angle psi, row v: the skull's ring puffed by 'volume'; with a
+- 387: `hair` The hair as one mass: the person's own front hair shapes (carried round by f) and the back of the head
+- 450: `clipped` Draw `draw(pen)` (hair strokes, a parting) kept inside the hair's shape (mask from hair()), clear of its ink.
+- 468: `neck_over` From behind, the neck is nearer than the jaw: its top drawn again over the head's lower half (up to the nape),
+- 483: `dense` A shape's points every `step` (face fractions), so that held on the far edge it follows the edge's curve.
+- 505: YAW (data)
+- 509: TEMPLATE (data)
+- 523: TEMPLATE_ROWS (data)
+- 526: `fitted` The standard head moved to a person's own front layout L: its rows (crown, brow, eyes, nose, mouth, chin) slid
+- 541: `class Person` What one person's turned head needs from their cast file (front design pieces only they have).
+- 570: PEOPLE (data)
+- 572: GENERIC (data)
+- 575: `register` 
+- 580: `draw` A registered person's head from three-quarter (45), the side (90), three-quarter behind (135) or behind,
+- 612: `install` views.head_view's turned views go to the person's own turned head when they have one; a person with a measured
+- 632: `eyes` A turned face's eyes (traitors_cast.eye, as the front design draws them), each narrowed as it turns; the far o
+- 657: `brows` patriots4.brows on a turned face: the far brow only while it is seen.
+- 672: `mouth` A turned face's mouth: a talking shape (mouths.draw) narrowed round the head, else rest() (its own lips).
+- 686: NAMES (data)
+- 690: `turnaround` The turnaround of exactly these (who, view) pairs: each person's front beside the views a shot needs (pre-flig
+
+## unison.py (62 lines)
+- 20: LIM (data)
+- 21: STILL (data)
+- 24: `_corr` 
+- 29: `alike` The best match of two men's movements (frames, features) at any offset up to max_lag frames, and that offset.
+- 47: `faults` 
+
+## viewchecks.py (794 lines)
+- 63: HERE (data)
+- 65: FONT (data)
+- 66: READABLE (data)
+- 67: BEHIND (data)
+- 71: `_prop_key` One test per person, prop, shot and rough hold (where the wrists are, to 60 units): a machete down at the side
+- 79: `_blank_like` 
+- 88: `turn_faults` Redraw each logged person-with-a-prop alone at every 30 degrees. poses: kitchecks.POSES entries (where, name,
+- 144: `_radial` 
+- 156: `star_fault` A star or regular spikes: the outline's distance from the middle rises and falls in deep, evenly spaced points
+- 178: `lines_fault` Motion lines: three or more thin streaks lying side by side, parallel.
+- 197: `shape_faults` Rule S7: each listed effect drawn alone and its shape tested (the off-style list in guides/satire.md).
+- 221: `_cam_step` How far the camera moves between two frames: (metres, degrees, zoom); None if it can't be read.
+- 229: `cuts` Every cut: (time of the first frame after it, shot before, shot after): a new shot, or the camera jumping (a
+- 254: `direction_faults` Rule 16: across every cut, each mover keeps its screen direction and its side of everyone on screen.
+- 305: `_silhouette` A figure's solids drawn as a mask on screen (each capsule as a run of discs, `grow` times their size).
+- 325: `hide_faults` Rule 17: an effect behind a figure is never drawn over it (robots and creatures too, Prepper note 13).
+- 385: `layer_faults` Rule 17 for any picture painted in layers (practice clips, flat-painted shots): every standing thing is listed
+- 448: `_bone_in` A bone sample belongs to the parts a face rubs out when both its joints do.
+- 453: `_in_poly` 
+- 461: BONES (data)
+- 471: `bone_samples` The body's joints plus points along every bone (thirds), so a limb half through a door is seen, not only its
+- 483: `_hidden_by` The first listed solid the line from the lens to body point q passes through before it gets there (None).
+- 498: OUTLINE_GRID (data)
+- 499: OUTLINE_MIN (data)
+- 502: `_unproject` The world point at camera depth z that the frame point (X, Y) (1080 x 1920 pixels) shows (sets.Cam).
+- 512: `outline_shows` Rule 17, the drawn outline (GTA v7 note 2, Sam 21 Nov, "see through the bonnet to Jason", a repeat of v4 note 
+- 543: GROUND (data)
+- 546: `effect_shows` Rule 17 for effects (GTA v7 note 7, Sam 21 Nov: "hydrant water clips through the car"; 3.33 s, passed by
+- 582: `solid_faults` Rule 17's other half: what layer_faults cannot see (Grand Theft Autism shot 4, chat 11: a body drawn through a
+- 707: `_measure` 
+- 720: `readability_faults` Rule 18: every prop a joke needs is at least READABLE px on screen (of 1920) wherever it is listed.
+- 736: `sheet` Each joke prop at phone size (the whole frame at about a phone's scale), boxed, with its size on screen.
+- 769: `faults` Everything here but the prop test (that runs on pre-flight's drawing pass).
+- 774: `main` 
+
+## views.py (449 lines)
+- 62: HERE (data)
+- 70: VIEWS (data)
+- 72: M_PER_UNIT (data)
+- 73: ELEV (data)
+- 74: _E (data)
+- 75: HIGH (data)
+- 76: HIP_Y (data)
+- 84: BACK_NECK (data)
+- 87: `back_neck` Half width of the neck seen from behind at body height y (y -80 the top, 10 the collar), at neck_w nw.
+- 91: HC_HOOK (data)
+- 92: JACKET (data)
+- 93: SHORT_TOP_RISE (data)
+- 95: SEAT_DROP (data)
+- 96: LONG_HAIR (data)
+- 97: BALD (data)
+- 100: `blend` 
+- 104: `snap` Nearest drawn view (degrees 0-180) for an angle (0 = facing us, 90 = facing right, -90 = left, 180 = away),
+- 112: RAISED_OVER (data)
+- 113: RAISED_HAND_R (data)
+- 116: `project` A body point seen from the camera, the body facing `yaw` degrees: (screen x, y) and depth (+ = nearer).
+- 124: `leaned` An upper-body point tipped forward by `lean` degrees about the hips (head goes forward and down).
+- 135: `_sub` 
+- 139: `_add` 
+- 143: `_mul` 
+- 147: `_dot` 
+- 151: `_unit` 
+- 156: `ik3` Two bones from `root` towards `target` (lengths l1, l2): the middle joint bends towards `pole` (a direction).
+- 171: POLES (data)
+- 175: `reach_ok` Can the hand reach `target` without stretching? (for the checks)
+- 181: `arm_to` Put a hand's contact point (fist, palm, point...: figure.HAND) on `target` (torso frame, before any lean).
+- 195: `aim` Point at `target` (torso frame): the arm nearly straight along the line from the shoulder, so the finger aims
+- 203: `standing` Standing relaxed: feet a little apart, arms hanging just in front of the body, hands loose fists.
+- 235: `set_arm` Arm joints from angles (both bones keep the rig's lengths): swing brings the upper arm forward (+) or back.
+- 249: `tube` One smooth limb through the points (rounded at each joint), tapering through `widths`.
+- 267: `_hull` 
+- 286: `knee_of` 
+- 309: WOMAN_LEGS (data)
+- 310: WOMAN_LEG (data)
+- 311: WOMAN_THIGH_IN (data)
+- 312: WOMAN_HIP_OUT (data)
+- 315: WOMAN_STANCE (data)
+- 316: WOMAN_SHOE (data)
+- 319: WOMAN_LEG_TURNED (data)
+- 322: `_woman_leg` 
+- 327: `_woman_knee` A bent leg's knee and ankle widths over a man's (seated, kneeling): a woman's slimmer, as WOMAN_LEG.
+- 332: `_hip_out` How far out (screen x, body units) a woman's thigh top is drawn from its joint: WOMAN_HIP_OUT, less as the
+- 340: `_thigh_edges` The standing legs' outer edges (left, right) at height y on screen (body.trouser_seat), or None. gap: also
+- 363: `knee_cap` A bent knee seen end-on (seated, the thigh at the lens): the thigh's rounded end, not a ball. Filled with no
+- 378: `seat_bottom` A seated person's bottom: the trousers' seat resting on the chair, rounded at the back, flat where it sits.
+- 405: `hands_onto` Contact by screen (Patriots 5 chat 9, shot 6: from close behind Danny his palms 'on the sill' floated in the
+
+## views_b.py (746 lines)
+- 54: SEATED_R7_VIEWS (data)
+- 55: R7 (data)
+- 57: R7_CAP (data)
+- 59: R7_SPREAD (data)
+- 60: R7_END_ON (data)
+- 64: `r7_on` The new seated lower body for this drawing? (seated on a lap, a new film, a drawn view, trousers). Or the body
+- 73: R7_CLOTH (data)
+- 80: R7_HIPS (data)
+- 83: `_r7_sizes` 
+- 91: `_frame` Two unit vectors across a limb running along u: `side` (nearest the body's x) and `vert` (u x side).
+- 100: `_limb3` Sample points of a tapered limb from a to b (elliptical rings: radii ra -> rb, each (across, up-down)), with
+- 139: `_r7_hull` The projected outline of a set of tagged 3D points: [(x, y)], [tag] (convex, counter-clockwise).
+- 159: `_r7_outline` The projected outline of one limb's samples (22 to a ring, as _limb3 lays them): seen along its side (its axis
+- 182: R7_ARCH (data)
+- 183: R7_CALF (data)
+- 184: R7_FAR (data)
+- 186: R7_LAP (data)
+- 190: `_r7_arch` 
+- 194: `_r7_calf` 
+- 198: `_r7_parts` One leg's 3D samples: the thigh (hip to knee; from t0 along it, its cut end open) and the shin (knee to
+- 212: `_r7_bottom` The bottom: a rounded mass about the hip joints, flat where it sits on the seat, spreading over it.
+- 231: `_r7_seat` The seat's top in the body frame: the sitting kit's own seat (its surface), else 40 under the hip joints.
+- 239: `_r7_union` Several projected parts drawn as ONE shape: every outline first (twice as wide), then every fill over them,
+- 248: `_r7_leg_over` One leg's own edges over the shape: its shin outlined, then the front of its thigh (from t0 to the knee)
+- 300: `_r7_off_shin` The stretches of a knee's edge not lying over its own shin (the convex outline hs): where the thigh's end lies
+- 327: `seated_lower` R7: everything of a seated person below the waist (the bottom, thighs, knees, shins, shoes) as one shape,
+- 349: R7_TURNED (data)
+- 352: BACK_INK (data)
+- 355: `r7_back_face` R7 chat 14 (Sam, 26 Nov, Kemi side: "Back of bum clips slightly into chair in side-on pose";
+- 371: `_r7_col` One leg's cloth colour: in shadow, a crossed leg's under leg (from any side), or the far leg of a turned view.
+- 382: `seated_knee_over` R7, after the jacket: a knee (or a crossed top leg from t0) nearer than the jacket's hem, drawn over it.
+- 389: `leg` One leg, hip to shoe. `from_u` > 0 starts the thigh that far along it (a crossed leg's top thigh drawn again
+- 438: KIT_LEG (data)
+- 442: `shoe` One shoe at the ankle (the end of leg(); R7 draws the seated legs itself and calls this).
+- 465: R7_SHOE (data)
+- 471: `_r7_frame` The shoe's frame with the toe angle turning the WHOLE shoe (sole and all) about the ankle: the old frame moved
+- 485: `_r7_shoe` A leather shoe from any angle (new films): the upper's hull (low at the toe, high at the heel, widest at the
+- 502: `_covered` A tube drawer for a leg in shorts: the leg drawn bare (skin), then the cloth over it from the hip down to
+- 570: `_trainer` A trainer from any angle: a hull through the shoe's points (low at the toe, high at the ankle, widest at the
+- 586: `shoe_frame` The shoe's own frame at the ankle: (dx across, dy down to the sole at 36, dz along to the toe at 92) to the bo
+- 605: `check_arm3` The arm checker for skeleton arms, in 3D (on screen an arm pointing at the camera is rightly short): both bone
+- 626: PROBE (data)
+- 629: `hand` The hand at the end of an arm ('glove': gloved hands, a colour); while handcheck probes, in its key colour, an
+- 638: `_no_arm` solid_seat mode 'whole': the arms and hands are in the solid body.
+- 642: `arm` An arm and its hand; a short-sleeved top (sp['short_sleeve']): the bare arm, then the sleeve over the top of
+- 662: `sleeve_colour` The sleeve's fill. A dark sleeve of the jacket's own cloth is lifted a little (Open Wounds chat 14, critique r
+- 678: `sleeved_arm` 
+- 693: BANGLES (data)
+- 697: `bangles` Bangles and bracelets round the wrist (her, GTA chat 9; Sam: "both arms"): thin gold and silver bands, a
+- 722: `_ring` 
+- 727: `chair` A plain office chair at knee height for anyone seated: `under` = the parts behind and below the person (drawn
+
+## views_c.py (726 lines)
+- 28: `class Tilted` A person's frame seen from a camera tilted down (Build list item 12, 25 Oct): heights squash by `c` towards
+- 45: `class Mirrored` A head's frame flipped about its own centre line (x = cx): the head faces its own way, whichever way the body'
+- 58: `class Rolled` A head's frame tipped `deg` degrees about the top of the neck (pivot) and dropped `dy` units (a nod): the
+- 82: NOD_DEG (data)
+- 85: NOD_PIVOT (data)
+- 86: NOD_DEPTH (data)
+- 87: NOD_FACING (data)
+- 92: _FACE_BOX (data)
+- 95: `face_box` The face's own shape in head units (its largest skin-coloured mark, as the head draws it: hair, hats, braids
+- 118: NOD_SOLID (data)
+- 121: `class Pitched` A head's frame nodded `deg` degrees (chin down: +) about the top of the neck, in 3D (NOD_* above): a nod as
+- 159: WHITE (data)
+- 162: `_split_long` A closed outline with every edge longer than `most` head units cut into equal pieces (never shorter than
+- 172: `class Eyes` A head's pen that notes each eye as it is drawn (the white, then the pupil inside it), in screen pixels, so th
+- 251: `class Lean` The drawing frame of the upper body, tipped by the pose's lean: a side view rotates about the hips; a front
+- 271: `torso_view` The torso for each non-front view, facing right, in the person's own clothes.
+- 407: `_bare_neck` A bare top (vest, tank; people.py sets vest_c): one neck and body, no line across the neck's foot (Sam, GTA
+- 426: HEAD_WEAR (data)
+- 427: TORSO_EXTRAS (data)
+- 430: `torso_outline` The turned torso's outline (torso_view's body), facing right, in the body's units (o: the outline's
+- 453: `_built_outline` A build's turned outline (GTA cast chat, 20 Nov): each side of the house outline below the shoulder scaled by
+- 527: LAST_TURNED (data)
+- 528: CURVE_BUMP (data)
+- 529: CURVE_HIP (data)
+- 534: `turned_curves_fault` R7 chat 10 (Sam, 25 Nov: "Way too curvaceous from this angle. She's Theresa May not a swimsuit model",
+- 562: SEAT_ROUND (data)
+- 565: `_seat_into_thighs` A short jacket's seat (body.trouser_seat), turned: each side's last SEAT_ROUND of the body eased (a quarter
+- 584: TURNED_SIDE (data)
+- 590: TURNED_BUST (data)
+- 591: TURNED_BUST_Y (data)
+- 592: TURNED_BUST_SD (data)
+- 598: `_side_depths` The side view's front and back depth at each height (the turned outline borrows them).
+- 611: `_fig_k` The build's width over the house body's at height y (1 over the shoulders, so the arms still hang there).
+- 617: `_span` The outline's left and right edges at height y (None above or below it).
+- 626: `class WrapPen` A pen that draws a piece designed on the FRONT torso (or, face='back', on the back as seen from behind) round
+
+## views_d.py (659 lines)
+- 19: `_hair` (top colour, clipped-side colour, kind, length below the ear), from the person's front design.
+- 28: `_beard_col` 
+- 34: `_sits` Seated, for rule 80's lap check: the pose says so, or the body is down a seat's drop with the feet out in fron
+- 42: TURNED_HEADS (data)
+- 43: NOT_MINE (data)
+- 46: `head_view` The head for each view: the first kit in TURNED_HEADS that draws this person, else the plain turned head.
+- 57: `plain_head_view` The head for each view, facing right. 'front' is the library's own head; the others are drawn here from the
+- 260: TAP (data)
+- 263: `person` Draw someone facing `yaw` degrees (snapped to the nearest drawn view), neck base at world (x, y), scale s,
+- 286: BENT_NECK (data)
+- 290: `class _Px` A pen frame for points already on the canvas.
+- 302: `_bent_neck` 
+- 314: `bent_neck_fault` The check for Sam's 27 Nov note ("the neck is separated from the head"): one person side-on with the head tipp
+- 348: `_person` 
+
+## voices.py (709 lines)
+- 97: `syllables_in` A rough count of spoken syllables (vowel groups per word, silent final e, numbers as words).
+- 110: ENV_RATE (data)
+- 113: `envelope` The voice's loudness (dB) in the band where vowels are loudest, 200 readings a second, lightly smoothed.
+- 124: `nuclei` The syllables' times (seconds): each a loudness peak at least 3 dB above the dips either side, 80 ms apart,
+- 139: `phrases` The recording's phrases: its stretches of speech joined across gaps under a quarter of a second.
+- 144: `measure` 
+- 154: `similar` 
+- 162: `words_of` The script's words with their syllables and whether a pause may follow (punctuation).
+- 169: `fit` Lay the script's words (in order, every one) over the measured phrases so the syllables match best; a phrase
+- 198: `script_check` One line: its phrases, the syllables heard in each, the script's words laid over them, and the faults.
+- 235: `_norm` 
+- 239: `_match` 
+- 245: `captions` The subtitles as shown: [(t0, t1, text)].
+- 259: `caption_check` 
+- 291: `word_times` When each script word starts, seconds into the recording, from the phrases the words were laid over: a phrase'
+- 312: START_TOL (data)
+- 313: INNER_TOL (data)
+- 316: `caption_start_check` Rule 62's timing (Job L; was by hand): each subtitle piece comes up within 0.3 s of when its first word is sai
+- 356: SWEARS (data)
+- 361: `swears_in` The swear words in a line (rule 26: every swear is bleeped, written out or starred). '[bleep]' is a bleep
+- 368: `bleep_spans` The line's bleeps, (start, end) in the take: 'bleep' (one pair or a list of pairs) or 'bleep_at'.
+- 378: `bleep_check` Rule 26 (Job L; was by hand): every swear in the script has a bleep on that line. Where the bleep sits stays
+- 396: OPENNESS (data)
+- 402: `openness` 
+- 409: `movements` How many times a mouth opens and closes again (by at least SWING) over a run of openness values.
+- 424: `speaker_of` 
+- 433: _FILM (data)
+- 436: `_faces_at` 
+- 440: `faces_over` {name: {frame: mouth}} for the speakers' readable faces (on screen, not turned away, head 12 px or more).
+- 463: `mouth_check` 
+- 559: `_runs` 
+- 570: `prepared` The film's lines with their recordings measured (their own voices, as the film places them). A line with no
+- 601: `audit` Every fault (lines of text), plus notes and the tables behind them.
+- 623: `_film_paths` 
+- 632: `raw_faults` named-lines change 3: a line checked against a raw recording the film does not play is said out loud (its
+- 640: `check` For pre-flight: the faults as lines (no LINES: nothing to check).
+- 648: `report` 
+- 668: `main` 
+
+## waivers.py (329 lines)
+- 33: HERE (data)
+- 38: LIST_NAME (data)
+- 39: NOT_LISTS (data)
+- 42: `_notes` 
+- 48: `rows` The notes' "## Exceptions" table: [(check, who, why, looked)].
+- 62: `_who_matches` 
+- 67: `waived` The row that excuses `who` from `check`, if it has a reason and a full-size look; else None.
+- 75: `_who_of` 
+- 81: `entries` [(setting, who, the entry)] for every exception the film's settings make.
+- 95: `gate_faults` Rule 13 at pre-flight's gate: (faults, listing). Each exception in the film's settings needs a row in the note
+- 116: LOG (data)
+- 117: _HOUSE (data)
+- 120: `install` Log every front head drawn and whether burnham's own head (the house head: no lips at rest) drew it. Wraps the
+- 163: `look_faults` Rule 13 (the house look): when anyone in the film has their own face, nobody's front head is the house head
+- 181: `lap_faults` Rule 80 (Sam, 7 Nov): anyone seated front on (the front or three-quarter view) shows knees and lap (views.py
+- 197: `unseen_faults` Everyone in the film's CAST is drawn through views.person at least once, so the drawing checks (hands, facing,
+- 218: ANSWER_KINDS (data)
+- 219: BLIND (data)
+- 224: `_norm` 
+- 231: `is_blind` A warning whose check could not see the film. SHOT CAST's 'never on screen' is blind when the film has no
+- 240: `answers` {exact words: (why, looked, kind, owner)} for the answered-warning rows, and the faults of rows that are not
+- 261: `split` (answered [(line, row)], left [line]). Blind lines are always left, marked, even when a row answers them.
+- 278: `answered_note` 
+- 283: `todo_rows` The rows to paste into "## Exceptions" and fill (blind ones are not offered: they are cured, not answered).
+- 289: `release` A render held for its picture checks (film_engine) goes under its own name once every line saved beside it
+- 308: `main` 
+
+## walking_boat.py (533 lines)
+- 39: HERE (data)
+- 47: UPM (data)
+- 49: ORANGE (data)
+- 50: ORANGE_D (data)
+- 51: ORANGE_L (data)
+- 52: FLOOR (data)
+- 53: ROPE (data)
+- 54: FLAP (data)
+- 56: FPS (data)
+- 57: SPS (data)
+- 58: STEP (data)
+- 59: GAIT (data)
+- 60: BEND (data)
+- 61: AMP (data)
+- 62: CROTCH (data)
+- 63: ROW_GAP (data)
+- 64: SPACING (data)
+- 65: HOLE (data)
+- 67: SHIFT (data)
+- 69: PHASES (data)
+- 70: HEAD_TIP (data)
+- 71: HUNCH (data)
+- 72: FREEZE_EASE (data)
+- 73: STYLE_KEYS (data)
+- 76: `_rot` 
+- 81: `_dress` The pose extras a film's man brings with him (sp['_dress']: body_props, head_props, props, kit), copied so a
+- 87: `class Boat` 
+- 366: `faults` The joins, measured: a planted foot stays put and on the ground (two moments apart), no leg stretched, both
+- 404: `unison_faults` Sam, 28 Nov (brief row 23): no two men in the boat moving "in the exact same way in the exact same time". Each
+- 429: _SHADOW (data)
+- 432: `shadow` The boat's soft shadow on the ground under it (one sprite per scale, slid along).
+- 447: NIGHT (data)
+- 448: NIGHT_LOW (data)
+- 449: GROUND (data)
+- 450: GROUND_D (data)
+- 453: `practice_men` Eight men from the crowd pack (men only, no peaked caps), between 1.70 and 1.84 m: one boat, one floor.
+- 467: S (data)
+- 468: GROUND_Y (data)
+- 471: `practice_boat` 
+- 475: `scene` 
+- 484: `frame_at` 
+- 493: `_run` 
+- 501: `clip` The practice clip: each worker draws whole step-cycle positions (so its reused layers stay its own).
+- 518: `main` 
+
+## watcher.py (499 lines)
+- 38: ROOT (data)
+- 41: LOGS (data)
+- 42: BROKEN (data)
+- 43: DAYS (data)
+- 44: KITLOG (data)
+- 45: STATE (data)
+- 47: PROMISES (data)
+- 124: `systems` Every system that exists now, found by reading (so a new one is seen without anyone listing it).
+- 150: `unlisted` Systems with no promise, and promises whose proof names a kittest that does not exist.
+- 164: `kit_faults` The kit list (guides/kit-catalogue.md) carries no "NOT for films until Sam approves" on a kit Sam said Y to.
+- 181: `wiring_faults` check audit C5 (Sam's Y, 26 Nov): one check that every switched-on step is wired, points at a real file, and
+- 187: `hook_faults` Every hook command in settings.json points at a file that exists; the watcher itself is wired in.
+- 216: OFF (data)
+- 220: SWITCHES (data)
+- 223: `_read` 
+- 232: `built_tools` Every tool that exists, found from the files: each file in .claude/hooks, and each source or hook tool an
+- 251: `unwired` Tools that exist but nothing switches on: not in a hook command, the start-up script, the handover check, the
+- 278: `ran_faults` A step switched on in .claude/settings.json that has never been seen running on this machine, though its event
+- 331: `_rule_faults` Lesson 7 step 2: a rule whose proof broke (its kittest fails on its saved example) or a new rule with none.
+- 337: `check` 
+- 352: `_put_broken` Add faults to / remove one from notes/logs/broken.md on the main line (in the background).
+- 371: `_main_text` A file as it stands on the main line (fetched by setup.sh at chat start; falls back to this copy).
+- 381: `standing` The open faults on the standing list (main line).
+- 386: `owned` Fault ids already on the list or named in the last 7 days: a later chat is not stopped for them again
+- 397: `stop` Stop hook. Quiet when all holds (but once a day asks for the alive line).
+- 444: `start_lines` For handover.py start: the standing list, systems with no promise, the last kit-test FAILs.
+- 458: `main` 
+
+## whophotos.py (52 lines)
+- 22: PHOTO (data)
+- 25: `faults` 

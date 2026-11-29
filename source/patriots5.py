@@ -5,7 +5,7 @@ walking boat in its disguises at the prison gate; "Allahu Akbar"; the officers s
 
 MAP (rule 61)
   setup ............. NAME, FILM, NOTES, HAS, FPS, LINES (stand-in times: about 3 words a second), SHOTS
-                      [(shot, t0, t1)], DUR, SHOT_CAST, HOOK and KEEP_CLEAR (Sam's Hook Text, 28 Nov), scene_of(t)
+                      [(shot, t0, t1)], DUR, SHOT_CAST, ALLOWED_POPS, HOOK and KEEP_CLEAR (Sam's Hook Text, 28 Nov), scene_of(t)
   lips .............. TRACK (mouths.track on the stand-in times), mouth_at(who, t), word_at(n, word); HEAD_LIFE /
                       head_life(who): each speaker's head tilts and nods on their lines (rule 74; the Patriot's balaclava
                       hides his mouth, so his head carries the talk)
@@ -94,6 +94,8 @@ SHOT_CAST = {'1': ['tommo', 'patriot'], '2': ['tommo', 'patriot'], '3': ['patrio
              PC.CREW], '5': ['tommo'], '6': ['patriot', 'tommo'], '7': ['officer', 'guard2'],
              '8': ['patriot'] + [c['name'] for c in PC.CREW], '9': ['officer', 'guard2'],
              '10': ['patriot'] + [c['name'] for c in PC.CREW], '11': ['officer', 'guard2']}
+ALLOWED_POPS = [('patriot', POP - 0.1, POP + 0.25, 'his head rises into the window from behind the sill, hidden by the '
+                 'wall below it (the screenplay beat; seen frame by frame, chat 17)')]
 HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0})   # Sam's words (28 Nov); above the window (KEEP_CLEAR)
 KEEP_CLEAR = [("the cell window (the Patriot's head pops up in it)",
                lambda t: (330, 560, 750, 900) if t < SHOTS[0][2] else None)]

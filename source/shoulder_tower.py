@@ -300,9 +300,12 @@ class Tower:
         n = len(self.men)
         cache = {} if cache is None else cache
         parts, masks = [], []
-        for i in range(n):
-            key = self._key(i, t)
+        import cover
+        rec = cover.REC[0] is not None                 # the clipping check is recording: every man drawn afresh, so
+        for i in range(n):                             # each is recorded, then turned and placed as he is painted
+            key = None if rec else self._key(i, t)
             L = cache.get(key) if key else None
+            n0 = cover.mark()
             if L is None:
                 L = self.man_layers(i, self.men[i], js[i], t)
                 if key:
@@ -315,6 +318,9 @@ class Tower:
             deg = -math.degrees(fr[i].a)
             off = (int(round(pw[0] - pvx)), int(round(pw[1] - pvy)))
             turn = lambda lay: lay.rotate(deg, resample=Image.BICUBIC, center=(pvx, pvy))
+            if rec:                                    # (patriots5 chat 17: judged on his own sheet before)
+                cover.place_since(n0, cover.mark(), deg, (pvx, pvy), off, img.size,
+                                  (int(img.width / B.SS), int(img.height / B.SS)))
             parts.append([(turn(L[nm]), off) for nm in ('core', 'leg', 'arm')])
             masks.append({nm: (turn(L[nm]), off) for nm in ('head', 'body', 'feet')})
         for i in reversed(range(n)):          # cores: the top man first, so each lower head goes over the sitter

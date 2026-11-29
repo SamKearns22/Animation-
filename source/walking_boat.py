@@ -244,7 +244,8 @@ class Boat:
 
     def layers(self, i, t, j, fr):
         """Man i's three layers, turned with the boat, and where his hip joint is on them."""
-        key = self._key(i, t)
+        import cover
+        key = None if cover.REC[0] is not None else self._key(i, t)   # recorded: drawn afresh (cover.place_since)
         L = self.cache.get(key) if key else None
         if L is None:
             raw = self.tw.man_layers(i, self.men[i], j, t)
@@ -253,7 +254,7 @@ class Boat:
             pv = (nx * B.SS, (ny + V.HIP_Y * k) * B.SS)
             deg = -math.degrees(fr.a)
             L = {nm: raw[nm].rotate(deg, resample=Image.BICUBIC, center=pv) for nm in ('core', 'leg', 'arm')}
-            L['pv'] = pv
+            L['pv'], L['deg'] = pv, deg
             if key:
                 self.cache[key] = L
         return L
@@ -331,10 +332,15 @@ class Boat:
         """The boat and its crew at time t."""
         cx, cy, a, js, frames, feet = self.pose(t)
         lay = []
+        import cover
         for i in range(len(self.men)):
+            n0 = cover.mark()
             L = self.layers(i, t, js[i], frames[i])
             hp = cam.P(*frames[i].pw)
             off = (int(round(hp[0] - L['pv'][0])), int(round(hp[1] + self.dE[i] * B.SS - L['pv'][1])))
+            if cover.REC[0] is not None:         # the check follows him onto the picture (patriots5 chat 17)
+                cover.place_since(n0, cover.mark(), L['deg'], L['pv'], off, img.size,
+                                  (int(img.width / B.SS), int(img.height / B.SS)), ROW_GAP * self.row[i])
             lay.append((L, off))
 
         def put(i, nm):

@@ -1,0 +1,604 @@
+# patriots5: the page a notes round reads (python3 source/page.py patriots5; regenerate after any edit)
+
+Read this, then only the lines a note points to (`page.py FILM find "note words"`).
+
+
+## patriots5.py (476 lines)
+- 43: HERE (data)
+- 52: CAST (data)
+- 58: NAME (data)
+- 59: FILM (data)
+- 60: NOTES (data)
+- 61: HAS (data)
+- 62: FPS (data)
+- 63: _LEN (data)
+- 69: DUR (data)
+- 70: T0 (data)
+- 72: SIGH (data)
+- 73: POP (data)
+- 74: BLINK9 (data)
+- 75: LINES (data)
+- 91: SHOT_MARKS (data)
+- 93: SHOT_CAST (data)
+- 97: HOOK (data)
+- 98: KEEP_CLEAR (data)
+- 102: `scene_of` 
+- 110: `shot_of` 
+- 114: `_seg` 
+- 119: `_bump` 
+- 125: TRACK (data)
+- 131: `word_at` Film time line n reaches `word` (its syllables spread evenly over the stand-in time).
+- 140: `mouth_at` 'v:SHAPE' while who is speaking at film time t, else None.
+- 148: HEAD_LIFE (data)
+- 151: `head_life` Rule 74: who's head tilts and nods on their own lines (headlife, from the stand-in syllables until Sam's takes
+- 170: NOD3 (data)
+- 171: OH (data)
+- 172: AKBAR (data)
+- 173: INVISIBLE (data)
+- 174: GEST6 (data)
+- 180: D (data)
+- 181: _PCS (data)
+- 184: `pieces` 
+- 190: `cell` One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
+- 197: `_placed` A standing person (no feet shown) at plan (px, pd), facing on the plan (0: towards shot 1's lens), neck nz m u
+- 208: `_drawer` 
+- 214: NECK_AT_SILL (data)
+- 217: `patriot_at_window` The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
+- 227: `danny_seated` 
+- 237: `danny_at_sill` Up on the cot on his toes, palms onto the inner sill as the set draws it (chat 9's contact by screen); lean:
+- 257: `_patriot_sp` 
+- 265: `shot1` 
+- 286: `shot2` 
+- 301: `shot3` 
+- 311: _TW (data)
+- 314: `shot4` 
+- 322: TOUCHED (data)
+- 325: `shot5` 
+- 336: `shot6` 
+- 348: OFFICERS (data)
+- 349: OFF_D (data)
+- 352: `officers` 
+- 375: `shot7` 
+- 382: `shot9` 
+- 395: `shot11` 
+- 403: _BOAT (data)
+- 406: `boat` 
+- 417: `shot8` 
+- 421: `shot10` 
+- 426: SHOT_FN (data)
+- 430: `picture` 
+- 435: `frame_image` 
+- 440: `soundtrack` Silent until Sam records the voices (the subtitles carry the lines in the animatic).
+- 445: `final` 
+- 453: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
+- 460: `main` 
+
+## patriots5_cast.py (749 lines)
+- 28: HERE (data)
+- 37: LINES (data)
+- 39: BODY (data)
+- 42: MOODS (data)
+- 51: `patriot` 
+- 65: CREW (data)
+- 90: FACES (data)
+- 109: HOOD (data)
+- 113: DISGUISE (data)
+- 123: `_jacket_in` The Patriot's jacket drawn in another man's shade (patriots3_cast reads its colour from JACKET).
+- 135: `crew` Crew man i (0-6: CREW) as (sp, j); disguised: brief row 17's kit over his outfit (DISGUISE).
+- 162: `grey_man` A plain grey test man under the house balaclava (rule 89: people in tests are the crowd pack or grey).
+- 180: NEAR_PAST_BARS (data)
+- 182: WOBBLE (data)
+- 185: _TOP (data)
+- 188: `top_sway` The top man's movement at time t (m): (towards the wall +, sideways +). Chat 13: shot 4's own tower
+- 200: `window_depth` The Patriot's plan depth at the window at time t: the near end of the sway puts his neck NEAR_PAST_BARS past
+- 211: GESTURES (data)
+- 224: GESTURE_ORDER (data)
+- 228: `gesture_at` (name before, name after, 0..1 eased) at time t through the gesture list; beats [(time, name)] (chat 15):
+- 246: `patriot_talk` The Patriot at the window, talking with his hands at time t (shot 6; the same in 3 and 5 if they need it).
+- 260: `patriot_disguised` 
+- 266: _READY (data)
+- 269: `install` 
+- 280: `draw` 
+- 286: `sheet` 
+- 338: COT (data)
+- 339: SAD (data)
+- 340: BARS (data)
+- 343: `danny_slumped` Shot 1: on the cot's edge, leaning forward, hands in his lap, head dropped.
+- 354: `danny_window` Shots 2, 5, 6: standing on the bunk, a fist round a bar of the grate either side of his face.
+- 364: `danny_sill` Shots 5 and 6 (chat 8): up on the cot on his toes, both palms flat on the window's inner sill (the cell plan:
+- 376: `_grate` The cell window's bars at his fists (body frame: fists at +-82 across, 150 up, 130 forward).
+- 399: `_crop` 
+- 407: `_carry` The man as the boat and the tower take him: his clothes and kit ride in sp['_dress'] (they rebuild his pose).
+- 414: `boat_men` Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
+- 441: BOAT_ORDER (data)
+- 447: BOAT_SPEED (data)
+- 448: BOAT_WALK (data)
+- 460: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
+- 468: `_q` 
+- 472: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
+- 565: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
+- 575: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
+- 585: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow
+- 601: `cast_sheets` 
+- 711: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
+
+## patriots5_cell.py (265 lines)
+- 18: HERE (data)
+- 24: FPS (data)
+- 26: BEATS (data)
+- 27: CAM_FACING_COT (data)
+- 28: SEAT_R (data)
+- 29: COT_TOP (data)
+- 30: _C (data)
+- 33: `_seg` 
+- 38: `_cast` 
+- 48: `_rot` Plan point p turned a degrees about R.
+- 55: `_fwd` 
+- 59: `_face` 
+- 74: `_seated_spec` 
+- 81: `seated` Shot 1 (chat 15): Danny on the cot as climb(0) has him (the same seat, feet and hips), his lean (degrees
+- 104: `climb` 
+- 182: `frame` 
+- 215: `ankles` The drawn ankles on screen (None for a lifted foot): for stepup.slides.
+- 236: `clip` 
+- 249: `check` 
+
+## patriots5_tower.py (363 lines)
+- 36: HERE (data)
+- 40: SECS (data)
+- 41: FPS (data)
+- 42: BEATS (data)
+- 43: TOP_LEAN (data)
+- 44: NICK_TIP (data)
+- 45: FACE_GAP (data)
+- 46: REF_PPM (data)
+- 50: `_step` A value held from each (time, value) step to the next.
+- 59: DEAN_KNEES (data)
+- 63: `base_sway` The base's lean (radians, + towards the wall): two slow swings of unrelated periods (never in step, so the
+- 73: LAGS (data)
+- 76: `film_sway` 
+- 81: `_pulse` 1 inside any (start) + dur window, else 0.
+- 86: RED_EYES (data)
+- 89: `act_dean` 
+- 93: `act_gaz` 
+- 98: `act_darren` 
+- 105: `act_lee` 
+- 110: `act_kev` 
+- 115: `act_wayne` 
+- 120: `act_nick` 
+- 129: `act_patriot` 
+- 141: ACTS (data)
+- 145: _MEN (data)
+- 148: `men` 
+- 158: `tower` The film's tower at scale s (views.person's, for a 1.78 m man) with the base's feet at ground (screen px).
+- 183: `measure` The geometry in metres (base's feet at 0): the wall's offset (the Patriot's face front at the sway's nearest,
+- 221: GEOM (data)
+- 222: FACE_LOCAL (data)
+- 226: VIEW (data)
+- 227: YARD (data)
+- 228: _SET (data)
+- 231: `placed` Where the tower stands on the screen, from the set (contact by screen: the feet on the yard at their depth,
+- 262: `frame` Shot 4 at time t (1080 x 1920 RGB). tw.clips afterwards: the tower's checks (heads in bodies, a shoe on a head
+- 288: SHADOW (data)
+- 291: `shade` Sam, 28 Nov (rule 5: things have weight): the tower's soft shadow cast on the wall and yard behind it, and a
+- 310: `_run` 
+- 322: `clip` The shot as an mp4 (12 drawings a second shown at 24; each man's drawings reused while only the sway turns
+- 338: `unison` 
+- 343: `joins` 
+- 348: `main` 
+
+## patriots5-people.txt (3 people; a note on a person changes their lines)
+- 3: tommo (Danny Tommo): head: house tommo, hair swept, look detail; house: hair_c , iris_c , iris_r , pupil_r , grey , cap_foot , top_nape , quiff , fade , cap_in , flecks ; beard: boxed ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: tracksuit; body: , man, hem
+- 15: officer (Prison officer (Blessed's)): body: , man, shoulders , head x , hem ; skin: hair: crop, ; face: face_wide , jaw_wide , nose_wide , mouth_wide , brow_high ; eyes: lips: brows: , width ; outfit: jumper , shirt , tie , trousers , shoes ; extras: officer
+- 23: guard (Prison officer (Sam, Nov: "make another man": Blessed's officer kit, a different man)): body: , man, shoulders , head x , hem ; skin: hair: crop, ; face: face_wide , jaw_wide , nose_wide , mouth_wide , brow_high ; eyes: lips: brows: , width ; outfit: jumper , shirt , tie , trousers , shoes ; extras: officer
+
+## patriots5-places.txt (398 pieces; a note on a place changes its line: open that line)
+### cell_front (shot 1
+- 14: dead ahead at the cot at the end of the room): room (the cell)
+- 15: dead ahead at the cot at the end of the room): lines (the brick courses)
+- 16: dead ahead at the cot at the end of the room): brick marks (the painted brick)
+- 17: dead ahead at the cot at the end of the room): block (the skirting)
+- 18: dead ahead at the cot at the end of the room): the window
+- 19: dead ahead at the cot at the end of the room): block (the shelf)
+- 20: dead ahead at the cot at the end of the room): block (a plastic mug)
+- 21: dead ahead at the cot at the end of the room): block (a paperback)
+- 22: dead ahead at the cot at the end of the room): cot along wall (the cot)
+- 23: dead ahead at the cot at the end of the room): the night
+- 24: dead ahead at the cot at the end of the room): moonbeam (the moonlight)
+### cell_side (shot 2
+- 35: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): plan room (the cell)
+- 36: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): solid (the skirting, back)
+- 37: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): solid (the skirting, right)
+- 38: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): the window
+- 39: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): solid (the shelf)
+- 40: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): solid (a paperback)
+- 41: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): solid (a plastic mug: after the paperback, it is nearer this lens; chat 13, cover --set)
+- 42: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): cot along wall (the cot)
+- 43: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): the night
+- 44: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7): moonbeam (the moonlight)
+### cell_grate_in (shot 3
+- 53: close-up of the grate and the Patriot, from inside; chat 8): plan room (the cell)
+- 54: close-up of the grate and the Patriot, from inside; chat 8): the window
+- 55: close-up of the grate and the Patriot, from inside; chat 8): the night
+- 56: close-up of the grate and the Patriot, from inside; chat 8): moonbeam (the moonlight)
+### cell_grate_out (shot 5
+- 66: close-up on the grate, looking through at Danny, from outside; chat 8): the wing's outside wall: the same pale stock brick as shot 4
+- 67: close-up on the grate, looking through at Danny, from outside; chat 8): the window
+- 68: close-up on the grate, looking through at Danny, from outside; chat 8): moonlit night outside
+### cell_behind (shot 6
+- 76: from behind Danny's head, the Patriot swaying behind the grate; chat 8): plan room (the cell)
+- 77: from behind Danny's head, the Patriot swaying behind the grate; chat 8): the window
+- 78: from behind Danny's head, the Patriot swaying behind the grate; chat 8): the night
+- 79: from behind Danny's head, the Patriot swaying behind the grate; chat 8): moonbeam (the moonlight)
+### tower_side (shot 4
+- 96: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): the night sky: graded, stars, the moon glowing just off the top left corner behind the lens as in shot 5, thin clouds; Sam, 28 Nov: the sky was blank
+- 97: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): ground (the yard's tarmac)
+- 98: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a painted walkway line)
+- 99: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (its other line)
+- 100: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (the next wing, beyond the far wall)
+- 101: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (its coping)
+- 102: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 103: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 104: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 105: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 106: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 107: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a dark window)
+- 108: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (the yard's far wall)
+- 109: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): razor wire along the far wall's top
+- 110: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a watchtower leg)
+- 111: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a watchtower leg)
+- 112: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a watchtower leg)
+- 113: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a watchtower leg)
+- 114: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (the watchtower's cabin)
+- 115: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (its window band)
+- 116: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (its roof)
+- 117: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): flood light (another)
+- 118: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a flood light on its pole: on the back layer after the far wall, which the depth order would otherwise paint over it
+- 119: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): the wing's outside wall: pale stock brick, so the men's black reads against it
+- 120: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (the coping along the top)
+- 121: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 122: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 123: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 124: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 125: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 126: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 127: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 128: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 129: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 130: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 131: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 132: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 133: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 134: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 135: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 136: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 137: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 138: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 139: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 140: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 141: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 142: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 143: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 144: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 145: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 146: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 147: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 148: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 149: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 150: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 151: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 152: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 153: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 154: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 155: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 156: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 157: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 158: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 159: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 160: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 161: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 162: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 163: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 164: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 165: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 166: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 167: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 168: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): a cell window
+- 169: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 170: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 171: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 172: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 173: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 174: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 175: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a drainpipe)
+- 176: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a lit window: drawn over the night, it glows)
+- 177: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): solid (a lit window: drawn over the night, it glows)
+- 178: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): moonlit night outside
+- 179: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): its light
+- 180: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): its light
+- 181: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13): flood light (the watchtower's lamp)
+### gate_front (shots 7, 9, 11
+- 202: the entrance, the two officers facing the camera; chat 13b): brick front (the centre block)
+- 203: the entrance, the two officers facing the camera; chat 13b): brick front (the left tower)
+- 204: the entrance, the two officers facing the camera; chat 13b): a pilaster
+- 205: the entrance, the two officers facing the camera; chat 13b): brick front (the right tower)
+- 206: the entrance, the two officers facing the camera; chat 13b): a pilaster
+- 207: the entrance, the two officers facing the camera; chat 13b): the arched gate
+- 208: the entrance, the two officers facing the camera; chat 13b): ground (the forecourt)
+- 209: the entrance, the two officers facing the camera; chat 13b): moonlit night
+### gate_road (shots 8, 10
+- 217: the reverse, the road side, the boat walking left to right; chat 13b): the night sky
+- 218: the reverse, the road side, the boat walking left to right; chat 13b): oval (the moon)
+- 219: the reverse, the road side, the boat walking left to right; chat 13b): a cloud
+- 220: the reverse, the road side, the boat walking left to right; chat 13b): a cloud
+- 221: the reverse, the road side, the boat walking left to right; chat 13b): skyline (the far town)
+- 222: the reverse, the road side, the boat walking left to right; chat 13b): brick front (the terraced houses across the road)
+- 223: the reverse, the road side, the boat walking left to right; chat 13b): solid (their slate roof)
+- 224: the reverse, the road side, the boat walking left to right; chat 13b): a lamp post
+- 225: the reverse, the road side, the boat walking left to right; chat 13b): a lamp post
+- 226: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 227: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 228: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 229: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 230: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 231: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 232: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 233: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 234: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 235: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 236: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 237: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 238: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 239: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 240: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 241: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 242: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 243: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 244: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 245: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 246: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 247: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 248: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 249: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 250: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 251: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 252: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 253: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 254: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 255: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 256: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 257: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 258: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 259: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 260: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 261: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 262: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 263: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 264: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 265: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 266: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 267: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 268: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 269: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 270: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 271: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 272: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 273: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 274: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 275: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 276: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 277: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 278: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 279: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 280: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 281: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 282: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 283: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 284: the reverse, the road side, the boat walking left to right; chat 13b): solid (a party wall)
+- 285: the reverse, the road side, the boat walking left to right; chat 13b): solid (a chimney stack)
+- 286: the reverse, the road side, the boat walking left to right; chat 13b): solid (a front door)
+- 287: the reverse, the road side, the boat walking left to right; chat 13b): solid (a downstairs window)
+- 288: the reverse, the road side, the boat walking left to right; chat 13b): solid (an upstairs window)
+- 289: the reverse, the road side, the boat walking left to right; chat 13b): a high cloud
+- 290: the reverse, the road side, the boat walking left to right; chat 13b): a high cloud
+- 291: the reverse, the road side, the boat walking left to right; chat 13b): a cloud over the roofs
+- 292: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 293: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 294: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 295: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 296: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 297: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 298: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 299: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 300: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 301: the reverse, the road side, the boat walking left to right; chat 13b): solid (the road's white centre line)
+- 302: the reverse, the road side, the boat walking left to right; chat 13b): solid (double yellow lines)
+- 303: the reverse, the road side, the boat walking left to right; chat 13b): solid (double yellow lines)
+- 304: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 305: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 306: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 307: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 308: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 309: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 310: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 311: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 312: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 313: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 314: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 315: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 316: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 317: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 318: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 319: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 320: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 321: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 322: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 323: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 324: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 325: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 326: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 327: the reverse, the road side, the boat walking left to right; chat 13b): solid (the forecourt's give-way line, dashed)
+- 328: the reverse, the road side, the boat walking left to right; chat 13b): a tree in a front garden
+- 329: the reverse, the road side, the boat walking left to right; chat 13b): a tree
+- 330: the reverse, the road side, the boat walking left to right; chat 13b): a tree
+- 331: the reverse, the road side, the boat walking left to right; chat 13b): a tree
+- 332: the reverse, the road side, the boat walking left to right; chat 13b): a tree
+- 333: the reverse, the road side, the boat walking left to right; chat 13b): block (the far side's low wall)
+- 334: the reverse, the road side, the boat walking left to right; chat 13b): row (its railings)
+- 335: the reverse, the road side, the boat walking left to right; chat 13b): block (the railings' top bar)
+- 336: the reverse, the road side, the boat walking left to right; chat 13b): ground (the road)
+- 337: the reverse, the road side, the boat walking left to right; chat 13b): ground (the pavement)
+- 338: the reverse, the road side, the boat walking left to right; chat 13b): ground (the forecourt)
+- 339: the reverse, the road side, the boat walking left to right; chat 13b): moonlit night
+- 340: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 341: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 342: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 343: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 344: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 345: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 346: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 347: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 348: the reverse, the road side, the boat walking left to right; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 349: the reverse, the road side, the boat walking left to right; chat 13b): glow (the lamp lit)
+- 350: the reverse, the road side, the boat walking left to right; chat 13b): glow (its light on the pavement)
+- 351: the reverse, the road side, the boat walking left to right; chat 13b): glow (the lamp lit)
+- 352: the reverse, the road side, the boat walking left to right; chat 13b): glow (its light on the pavement)
+### gate_patriot (shot 10
+- 361: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): the night sky
+- 362: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): oval (the moon)
+- 363: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a cloud
+- 364: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a cloud
+- 365: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): skyline (the far town)
+- 366: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): brick front (the terraced houses across the road)
+- 367: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (their slate roof)
+- 368: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a lamp post
+- 369: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a lamp post
+- 370: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 371: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 372: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 373: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 374: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 375: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 376: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 377: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 378: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 379: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 380: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 381: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 382: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 383: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 384: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 385: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 386: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 387: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 388: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 389: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 390: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 391: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 392: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 393: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 394: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 395: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 396: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 397: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 398: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 399: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 400: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 401: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 402: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 403: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 404: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 405: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 406: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 407: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 408: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 409: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 410: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 411: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 412: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 413: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 414: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 415: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 416: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 417: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 418: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 419: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 420: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 421: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 422: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 423: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 424: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 425: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 426: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 427: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 428: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a party wall)
+- 429: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a chimney stack)
+- 430: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a front door)
+- 431: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a downstairs window)
+- 432: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (an upstairs window)
+- 433: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a high cloud
+- 434: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a high cloud
+- 435: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a cloud over the roofs
+- 436: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 437: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 438: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 439: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 440: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 441: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 442: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 443: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 444: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 445: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the road's white centre line)
+- 446: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (double yellow lines)
+- 447: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (double yellow lines)
+- 448: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 449: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 450: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 451: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 452: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 453: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 454: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 455: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 456: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 457: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 458: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 459: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 460: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 461: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 462: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 463: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 464: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 465: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 466: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 467: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 468: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 469: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 470: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 471: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (the forecourt's give-way line, dashed)
+- 472: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a tree in a front garden
+- 473: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a tree
+- 474: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a tree
+- 475: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a tree
+- 476: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): a tree
+- 477: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): block (the far side's low wall)
+- 478: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): row (its railings)
+- 479: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): block (the railings' top bar)
+- 480: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): ground (the road)
+- 481: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): ground (the pavement)
+- 482: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): ground (the forecourt)
+- 483: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): moonlit night
+- 484: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 485: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 486: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 487: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 488: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 489: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 490: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 491: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 492: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): solid (a lit window: drawn over the night, it glows)
+- 493: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (the lamp lit)
+- 494: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (its light on the pavement)
+- 495: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (the lamp lit)
+- 496: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (its light on the pavement)
+
+(The shared code this film uses, 144 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)

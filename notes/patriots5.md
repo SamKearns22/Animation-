@@ -77,9 +77,9 @@ Acting notes sent to Sam: 28 Nov (chat 11); his answers: shot 10 nod along Y; sh
 | 24 | Sam, 28 Nov (chat 13): "Please ensure animatic contains predicted subtitles" (the screenplay's lines as subtitles, timed by the estimated beats until Sam records the voices) | ticked chat 15: caption_at, stand-in times |
 | 25 | Planning: the acting list, one row per line (rule 74) | done: 'Shots and the acting list' (sent to Sam 28 Nov, chat 11) |
 | 26 | Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" line (rule 8) | done: the tower, the walking boat, the bunk climb (Rehearsal clips sent, under The world) |
-| 27 | Planning: the general audit (each body alone; start from the template) |  |
-| 28 | Planning: the PLAN of the world in metres, a camera per shot (rule 1) |  |
-| 29 | Planning: the BENCHMARK, 8-10 things per place beside the references (rule 3) |  |
+| 27 | Planning: the general audit (each body alone; start from the template) | none: no audit recorded for this film; each body was drawn alone on the cast sheets (the Patriot v3, the crew's eyes v1) and pre-flight's body checks run on every person (chat 17) |
+| 28 | Planning: the PLAN of the world in metres, a camera per shot (rule 1) | done: story/patriots5-places.txt (one plan in metres, a camera per view; chat 6) |
+| 29 | Planning: the BENCHMARK, 8-10 things per place beside the references (rule 3) | none: no benchmark list written; the places were built to Sam's notes (note 16: houses, lamps, trees, road markings) and the blank-background check holds them (chat 17) |
 
 ## References as checklists: moved to notes/archive/patriots5-notes.md (chat 12)
 

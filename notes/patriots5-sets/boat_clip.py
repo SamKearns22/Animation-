@@ -43,10 +43,15 @@ def frame(view, bt, bg, gy, t):
     WB.shadow(img, cam, bt, bt.X(t), gy)
     bt.draw(img, cam, t)
     over = [p for p in PL.pieces(D, view) if PL.layer_of(D['views'][view], p.it) == 'over']
+    import cover
+    pre = img.copy()
     for p in [p for p in over if p.it['kind'] == 'night'] + [p for p in over if p.it['kind'] != 'night']:
         p.draw(img, cam, t)                # the night, then what shines through it (lit windows, lamps; chat 13c)
     B.SS = 1
-    return img.resize((1080, 1920), Image.LANCZOS).convert('RGB')
+    out = img.resize((1080, 1920), Image.LANCZOS)
+    if cover.REC[0] is not None:           # the clipping check sees everything in the night's colours (chat 17)
+        cover.repaint_since(0, out, pre.resize((1080, 1920), Image.LANCZOS))
+    return out.convert('RGB')
 
 
 def _run(a):

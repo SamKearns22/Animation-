@@ -34,6 +34,8 @@ sys.path.insert(0, HERE)
 
 LENS = 1500.0           # px: the places kit's usual lens, for depth read from drawn size when no view is painted
 ORDER_TOL = 0.05        # m: depths closer than this are side by side (clipcheck's ORDER_TOL)
+REACH = 0.4              # m: a person's limbs reach this far in front of their recorded depth (a seat's edge
+#                          under the knees is no fault; an angled piece only counts when nearer than that)
 MIN_PX = 60             # px at 1080 x 1920: a further thing showing over a nearer one by fewer is noise (edges)
 FLAT = {'papers', 'coaster', 'folder', 'table top', 'rug', 'mat', 'floor'}   # lie on a surface (plus any kind with `near`)
 REST = 0.15             # m: how far below a surface a hand resting on it reaches on screen (a cartoon hand is big)
@@ -122,6 +124,98 @@ def through():
         THROUGH[0] = was
 
 
+def repaint_since(n, img, before):
+    """Everything recorded since mark() n was then tinted on `img` (a night, a light over the whole layer; `before`: the
+    same layer just before): carry the tint over to each record's own colours, so the check compares like with like
+    (patriots5 chat 17: Danny's skin under the night matched the Patriot's untinted sleeve, and his arm hidden behind
+    Danny's head was judged drawn over it). The tint is read per pixel as after / before (a difference where dark), so
+    two overlapping things keep their own colours."""
+    r = REC[0]
+    if r is None:
+        return
+    a = np.asarray(img.convert('RGBA'))[..., :3].astype(np.float32)
+    b = np.asarray(before.convert('RGBA'))[..., :3].astype(np.float32)
+    for it in r.items[n:]:
+        if it.get('size') != img.size:
+            continue
+        x0, y0, x1, y1 = it['box']
+        A, Bf = a[y0:y1, x0:x1], b[y0:y1, x0:x1]
+        old = it['px'][..., :3].astype(np.float32)
+        ratio = np.clip(A / np.maximum(Bf, 1.0), 0.0, 2.0)
+        new = np.where(Bf >= 12, old * ratio, old + (A - Bf))
+        px = it['px'].copy()
+        m = it['mask']
+        px[..., :3][m] = np.clip(new, 0, 255).astype(np.uint8)[m]
+        it['px'] = px
+
+
+@contextlib.contextmanager
+def unseen():
+    """Whatever is drawn inside never reaches the picture (a scratch layer: a shadow's shape, a measuring pass), so it
+    is not recorded (patriots5 chat 17: the Patriot drawn again for his moonlight shadow was judged as drawn over Danny's
+    head)."""
+    was = REC[0]
+    REC[0] = None
+    try:
+        yield
+    finally:
+        REC[0] = was
+
+
+def mark():
+    """How many things are recorded so far (pass to clip_since after drawing through an opening)."""
+    return len(REC[0].items) if REC[0] is not None else 0
+
+
+def clip_since(n, mask):
+    """Everything recorded since mark() n was later cut to `mask` (an L image or array the picture's size, 255 kept) by
+    the painter: cut the record the same way, so the check judges what is really on screen (patriots5 chat 17: the
+    Patriot's arm, clipped to the cell window, was judged as drawn over the room and Danny's head)."""
+    r = REC[0]
+    if r is None:
+        return
+    M = np.asarray(mask) > 127
+    keep = []
+    for it in r.items[n:]:
+        x0, y0, x1, y1 = it['box']
+        m = it['mask'] & M[y0:y1, x0:x1]
+        if m.any():
+            keep.append(dict(it, mask=m))
+    r.items[n:] = keep
+
+
+def place_since(n0, n1, deg, center, off, frame_size, out_size=None, deeper=0.0):
+    """Things recorded (n0 to n1) on a sheet of their own that the painter then turned by deg about center and placed
+    at off on the picture (the shoulder tower's men): turn and place the record the same way (patriots5 chat 17: the
+    tower's men were judged on their own sheets, every box in the wrong place)."""
+    r = REC[0]
+    if r is None:
+        return
+    keep = []
+    for it in r.items[n0:n1]:
+        W, H = it['size']
+        x0, y0, x1, y1 = it['box']
+        m = Image.new('L', (W, H), 0)
+        m.paste(Image.fromarray((it['mask'] * 255).astype(np.uint8)), (x0, y0))
+        px = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        px.paste(Image.fromarray(it['px'].astype(np.uint8)), (x0, y0))
+        m = m.rotate(deg, resample=Image.NEAREST, center=center)
+        px = px.rotate(deg, resample=Image.NEAREST, center=center)
+        world = Image.new('L', frame_size, 0)
+        world.paste(m, off)
+        wp = Image.new('RGBA', frame_size, (0, 0, 0, 0))
+        wp.paste(px, off)
+        if out_size is not None and out_size != frame_size:     # drawn large, then shrunk onto the picture
+            world, wp = world.resize(out_size, Image.BILINEAR), wp.resize(out_size, Image.BILINEAR)
+        bb = world.getbbox()
+        if bb is None:
+            continue
+        keep.append(dict(it, box=bb, mask=np.asarray(world.crop(bb)) > 127, px=np.asarray(wp.crop(bb)).copy(),
+                         rng=(it['rng'][0] + deeper, it['rng'][1] + deeper),   # deeper: m further than drawn (a far row)
+                         k=1080.0 / (out_size or frame_size)[0], size=out_size or frame_size))
+    r.items[n0:n1] = keep
+
+
 def _add(img, rec, **kw):
     if rec is None:
         return
@@ -153,8 +247,15 @@ def piece(img, p):
         box3 = dict(box=(p.x0, p.x1, p.z0, p.z1, min(p.d0, d1), max(p.d0, d1)), at=p.cam_at, f=p._f, r=p._r,
                     L=float(cm.get('lens', 1500.0)), hz=float(cm.get('horizon', 960.0)), c=540.0,
                     opening=p.it['kind'] in OPENINGS)
+    rng = (min(near, p.d0), max(near, p.d1))
+    if box3 is not None:                                    # chat 17: the lens's depths of its corners (a long wall
+        try:                                                # seen side-on runs from near to far, never one depth)
+            ds = [p.cam_d(x, d) for x in (p.x0, p.x1) for d in box3['box'][4:]]
+            rng = (min(ds), max(ds))
+        except Exception:
+            pass
     _add(img, _diff(before, img), name=p.it.get('name') or p.it['kind'], owner=p.it.get('name') or p.it['kind'],
-         rng=(min(near, p.d0), max(near, p.d1)), flat=flat, surface=p.z1 if flat else None, bottom=p.z0,
+         rng=rng, flat=flat, surface=p.z1 if flat else None, bottom=p.z0,
          on=raw.get('on'), text=text, kind=p.it['kind'], box3=box3)
 
 
@@ -204,7 +305,7 @@ def _tap(stage, img, **kw):
         return
     if stage == 'start':
         sp = kw['sp']
-        who = getattr(r, 'alias', None) or sp.get('who') or sp.get('name') or 'someone'
+        who = getattr(r, 'alias', None) or sp.get('cast') or sp.get('who') or sp.get('name') or 'someone'   # cast: a person drawn from another's description (patriots5 chat 17: seven crew men all recorded as 'patriot')
         d = None
         if who in r.depths:
             d = r.depths[who]
@@ -438,6 +539,35 @@ def _turned_faults(items):
     return out
 
 
+def _ray_over(pc, ot, frame):
+    """Pixels where `ot` (someone, at their depth range) shows over the angled piece `pc` although the lens's line
+    there meets the piece nearer than them (a man drawn over the part of a side-on wall in front of him)."""
+    x0, y0 = max(pc['box'][0], ot['box'][0]), max(pc['box'][1], ot['box'][1])
+    x1, y1 = min(pc['box'][2], ot['box'][2]), min(pc['box'][3], ot['box'][3])
+    if x1 <= x0 or y1 <= y0:
+        return 0
+
+    def cut(r):
+        sx, sy = x0 - r['box'][0], y0 - r['box'][1]
+        return (r['mask'][sy:sy + y1 - y0, sx:sx + x1 - x0],
+                r['px'][sy:sy + y1 - y0, sx:sx + x1 - x0].astype(np.int16))
+    mp, pp = cut(pc)
+    mo, po = cut(ot)
+    f = frame[y0:y1, x0:x1, :3].astype(np.int16)
+    shows = mp & mo & (po[..., 3] > 245) & (np.abs(f - po[..., :3]).max(-1) <= 6) & \
+        (np.abs(pp[..., :3] - po[..., :3]).max(-1) > 40)
+    ys, xs = np.nonzero(shows)
+    if len(ys) * pc['k'] ** 2 < MIN_PX:
+        return 0
+    pick = np.linspace(0, len(ys) - 1, min(60, len(ys))).astype(int)
+    bad = 0
+    for q in pick:
+        d = _hit(pc['box3'], (xs[q] + x0) * pc['k'], (ys[q] + y0) * pc['k'])
+        if d is not None and d + REACH < ot['rng'][0]:
+            bad += 1
+    return int(len(ys) * bad / len(pick) * pc['k'] ** 2) if bad > len(pick) // 2 else 0
+
+
 def faults(items, frame, allowed=lambda a, b: False):
     """[(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen."""
     if frame.shape[1] != 1080 and items:
@@ -448,6 +578,13 @@ def faults(items, frame, allowed=lambda a, b: False):
         for b in items[i + 1:]:
             if a['owner'] == b['owner'] or (a.get('box3') and b.get('box3')):
                 continue
+            if bool(a.get('box3')) != bool(b.get('box3')):      # chat 17: an angled piece against someone: its depth
+                pc_, ot = (a, b) if a.get('box3') else (b, a)    # where they overlap, along the lens's line
+                if not (pc_['box3']['opening'] or pc_.get('kind') in ROOMS or _excused(pc_, ot) or allowed(pc_, ot)):
+                    n = _ray_over(pc_, ot, frame)
+                    if n >= MIN_PX:
+                        out.append((ot, pc_, n))
+                        continue                             # (the depth ranges below judge the other way round)
             if a['rng'][1] + ORDER_TOL < b['rng'][0]:
                 near, far = a, b
             elif b['rng'][1] + ORDER_TOL < a['rng'][0]:

@@ -40,6 +40,11 @@ def analyse(img):
     edge = alpha & ~ND.binary_erosion(alpha, iterations=1)       # 1. the outside edge
     edge[:2], edge[-2:], edge[:, :2], edge[:, -2:] = False, False, False, False   # (cut off by the canvas: not an edge)
     gap = edge & ~near_ink
+    # a thin stroke standing out from the shape (a key or whistle chain, a lanyard, a strap drawn as a line) is a line
+    # itself, whatever its colour: its edge needs no outline (Blessed's officer and The Patriot 5's two officers,
+    # chat 17: both chains flagged; the first film excused it by hand in LINE_OK)
+    thin = alpha & ~ND.binary_opening(alpha, iterations=3)
+    gap &= ~ND.binary_dilation(thin, iterations=2)
     lab, n = ND.label(gap, structure=np.ones((3, 3)))
     for i, sl in enumerate(ND.find_objects(lab), 1):
         size = int((lab[sl] == i).sum())

@@ -1357,3 +1357,81 @@ def hands_onto_lands():
     B.SS = ss
     ok = all(v is not None and v < 1.5 for v in after.values()) and max(before.values()) > 10
     return ok, f'first try missed by {max(before.values()):.0f} px; after: {max(after.values()):.1f} px'
+
+
+@test
+def checks_follow_the_drawing():
+    """Patriots 5 chat 17 (saved example: notes/logs/patriots5-preflight-chat16.txt, 20 faults): the clipping check
+    judged what never reached the screen. (1) the seven crew men were recorded as 'patriot' (the Patriot's description
+    reused), so shots 4, 8 and 10 'never showed' them; (2) the Patriot seen through the cell window was judged
+    unclipped, and a second, hidden drawing of him (the moonlight shadow's shape) as if on screen; (3) the night tint
+    over everything made Danny's skin match his sleeve; (4) the tower's and the boat's men were judged on their own
+    sheets, unturned and unplaced; (5) a side-on wall had one depth. Each now follows the drawing; a far thing painted
+    over a nearer one is still caught (synthetic), and a person shown over the near part of an angled wall is caught."""
+    import numpy as np
+    import cover as C
+    from PIL import Image
+    out = []
+    # the record follows the picture: synthetic records, a far grey square painted over a near red one
+    fr = np.zeros((1920, 1080, 3), np.uint8)
+    fr[100:200, 100:200] = (200, 200, 200)
+    def it(name, rng, col, box):
+        x0, y0, x1, y1 = box
+        px = np.zeros((y1 - y0, x1 - x0, 4), np.uint8)
+        px[...] = col + (255,)
+        return dict(name=name, owner=name, rng=rng, mask=np.ones((y1 - y0, x1 - x0), bool), px=px, box=box, k=1.0,
+                    size=(1080, 1920),
+                    kind='person', flat=False, surface=None, bottom=None, on=None, text='', through=False)
+    near, far = it('near man', (1.0, 1.2), (220, 30, 30), (100, 100, 200, 200)), \
+        it('far door', (9.0, 9.0), (200, 200, 200), (100, 100, 200, 200))
+    if not C.faults([near, far], fr):
+        out.append('a far thing painted over a nearer one was missed')
+    # the night tint carried over keeps each its own colour (not the frame's)
+    REC = C.REC[0]
+    try:
+        C.REC[0] = type('R', (), {'items': [near]})()
+        before = Image.new('RGBA', (1080, 1920), (220, 30, 30, 255))
+        after = Image.new('RGBA', (1080, 1920), (110, 15, 15, 255))
+        C.repaint_since(0, after, before)
+        if abs(int(near['px'][0, 0, 0]) - 110) > 2:
+            out.append(f'the night tint not carried over: {near["px"][0, 0, :3]}')
+        # clipped to an opening: the record is cut the same way
+        m = np.zeros((1920, 1080), np.uint8)
+        m[100:150, 100:200] = 255
+        C.clip_since(0, m)
+        if int(C.REC[0].items[0]['mask'].sum()) != 50 * 100:
+            out.append('the clip to the opening not followed')
+    finally:
+        C.REC[0] = REC
+    # the crew under their own names, and nothing missing from the shots the brief puts them in
+    import patriots5 as F
+    r = C.survey_record(F, F.T0['4'] + 1.0)
+    names = {p.get('who') for p in r['people']}
+    miss = [c['name'] for c in F.PC.CREW if c['name'] not in names]
+    if miss:
+        out.append(f'shot 4: crew not recorded under their names: {miss}')
+    # the chat 16 frames: no false fault left (shot 1 window, shot 4 tower and wall, shot 6 behind Danny, shot 10)
+    for t in (2.75, 11.0, 20.0, 40.0):
+        items, frame, _ = C.record(F, t)
+        bad = [f'{a["name"]} over {b["name"]}' for a, b, n in C.faults(items, frame)]
+        if bad:
+            out.append(f'{t} s: {bad[:3]}')
+    return (not out), ('; '.join(out) or 'crew named; window, night, tower and boat followed; a real overlap still caught')
+
+
+@test
+def thin_stroke_is_a_line():
+    """Patriots 5 chat 17 (saved example: pre-flight chat 16, 'officer: no outline at (647, 886)': the whistle chain,
+    as Blessed's officer's key chain, excused there by hand): a thin stroke standing out from a shape is a line
+    itself; a broad shape with no outline is still caught."""
+    import linecheck as LC
+    from PIL import Image, ImageDraw
+    lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rectangle([300, 300, 700, 900], fill=(30, 30, 40, 255), outline=(0, 0, 0, 255), width=4)
+    d.line([(700, 400), (780, 600), (760, 700)], fill=(200, 200, 205, 255), width=3)     # the chain: a grey line
+    chain = [f for f in LC.analyse(lay)[0] if f[0] == 'no outline']
+    d.rectangle([300, 1000, 700, 1300], fill=(230, 200, 60, 255))                         # a block with no outline
+    block = [f for f in LC.analyse(lay)[0] if f[0] == 'no outline']
+    ok = not chain and block
+    return ok, (f'chain clean; unlined block caught ({len(block)})' if ok else f'chain {chain}; block {block}')
