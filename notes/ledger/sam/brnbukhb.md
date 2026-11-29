@@ -47,3 +47,6 @@ Me what is wrong here
 ### 2026-11-29T20:28:19
 So you have gotten a simple arm raise wrong five times in a row.
 
+### 2026-11-29T20:28:48
+Y and propose how you will ensure situations like this won't happen again
+
