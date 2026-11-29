@@ -28,3 +28,6 @@ Please do the work on this chat
 ### 2026-11-29T19:27:19
 In those images the arm is clipping through the torso, why
 
+### 2026-11-29T19:29:44
+I dont think you need to do any of that. You can just raise the arm into the pose.
+
