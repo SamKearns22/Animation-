@@ -369,6 +369,14 @@ def spec_armrests(sp, seat):
     return _spec(lean=-17.0, arms=arms, back_on='shoulders', feet={'L': (-74, 285.0), 'R': (74, 285.0)})
 
 
+def spec_armrests_level(sp, seat):
+    """Armchair, head carried level (Disgraced chat 2, 29 Nov: seen from the side the armrests pose's head tipped
+    back with the body's 17 degree lean, so the man looked at the ceiling): the same pose, head turned back up to level."""
+    s = spec_armrests(sp, seat)
+    s['head_lean'] = 12.0
+    return s
+
+
 POSES = {
     'upright': (lambda sp, seat: spec_upright(sp, seat), 'office'),
     'upright, apart': (lambda sp, seat: spec_upright(sp, seat, apart=True), 'office'),   # R7 chat 10, Sam
@@ -377,6 +385,7 @@ POSES = {
     'lean back': (lambda sp, seat: spec_lean_back(sp, seat, 'head'), 'office'),
     'lean back, belly': (lambda sp, seat: spec_lean_back(sp, seat, 'belly', 14.0), 'office'),
     'armchair': (spec_armrests, 'armchair'),
+    'armchair, head level': (spec_armrests_level, 'armchair'),
     'stool': (lambda sp, seat: spec_upright(sp, seat), 'stool'),
 }
 

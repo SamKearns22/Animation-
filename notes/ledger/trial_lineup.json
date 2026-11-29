@@ -21,6 +21,652 @@
    "repeats": [],
    "model": "opus",
    "cost": 1.56
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "e8d3a9d2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.41,
+   "src": "estimate",
+   "sid": "session_01GznaASeM62CVKDBiM3HNJw",
+   "steps": 102,
+   "hist_k": 197,
+   "kinds": {
+    "tool search": 15.8,
+    "whole-file .py read": 3.0,
+    "page.py": 1.6,
+    "pictures": 1.0,
+    "reading chat records": 9.9,
+    "reading kit code": 0.7,
+    "small shell commands (listing, moving, copying)": 1.4,
+    "running checks and tools": 2.1,
+    "edit results": 6.2,
+    "reading notes": 0.3,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 33.1,
+    "start-up reading": 24.1,
+    "messages and reminders": 0.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 52,
+    "whole-file .py read": 4,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 2,
+    "other": 42
+   },
+   "split": {
+    "usd": 5.1489,
+    "total": 5.1489,
+    "floor_k": 54,
+    "blocks": {
+     "start-up floor": 27.5,
+     "carried history": 25.7,
+     "Claude's words": 24.4,
+     "new writes": 22.3
+    },
+    "origins": {
+     "Claude's words": 37.8,
+     "start-up floor": 27.5,
+     "result: other": 15.2,
+     "result: tool search": 13.2,
+     "result: whole-file .py read": 2.1,
+     "Claude's edits": 1.6,
+     "result: pictures": 1.2,
+     "messages and reminders": 0.7,
+     "result: page.py": 0.6
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 27.5,
+     "writing code": 13.3,
+     "thinking": 13.2,
+     "reading chat records": 12.7,
+     "reading kit code": 8.9,
+     "commands": 8.1,
+     "reading notes": 5.0,
+     "messages to Sam": 2.9,
+     "writing notes": 1.9,
+     "start-up and handover tools": 1.8,
+     "running checks and tools": 1.3,
+     "looking at pictures": 1.2,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "the app's notices and reminders": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.2,
+     "background-job notices": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 69,
+    "work_pct": 0.9,
+    "reads": [
+     [
+      "source/cover.py",
+      3.2,
+      0.0485
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      1.4,
+      0.0364
+     ],
+     [
+      "source/kittests_late_nov.py",
+      2.0,
+      0.0283
+     ],
+     [
+      "source/still.py",
+      1.7,
+      0.0276
+     ],
+     [
+      "source/dearest.py",
+      0.8,
+      0.019
+     ],
+     [
+      "source/stepcost.py",
+      0.7,
+      0.017
+     ],
+     [
+      "source/costbreak.py",
+      0.5,
+      0.0136
+     ],
+     [
+      "source/kittests_drawing.py",
+      0.8,
+      0.0117
+     ],
+     [
+      "source/touch.py",
+      0.7,
+      0.0106
+     ],
+     [
+      "source/linecheck.py",
+      0.4,
+      0.006
+     ],
+     [
+      ".claude/hooks/costwatch.py",
+      0.1,
+      0.0013
+     ]
+    ],
+    "base_pct": 19.1
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 10,
+     "film notes": 2,
+     "shared:costbreak.py": 1,
+     "shared:stepcost.py": 3,
+     "shared:dearest.py": 1,
+     "shared:handover.py": 10,
+     "shared:costwatch.py": 2,
+     "shared:still.py": 2,
+     "shared:cover.py": 4,
+     "shared:linecheck.py": 1,
+     "shared:touch.py": 1,
+     "shared:fn.py": 3,
+     "shared:kittests_late_nov.py": 3,
+     "shared:kittests_drawing.py": 1,
+     "shared:look.py": 3,
+     "shared:kittests.py": 3,
+     "shared:kittests_health.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      171
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout -q --detach origin/claude/create-claude-md-oe8z4g && git checkout -",
+      "",
+      415
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/logs/plainwords.log guides/job-packs.md notes/tool-cost-job.md",
+      "tool cost\\|tool-cost",
+      "",
+      114
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv notes/ledger/ notes/*.md",
+      "tool cost",
+      "",
+      5716
+     ],
+     [
+      4,
+      "other",
+      "shared:costbreak.py",
+      "source/costbreak.py source/stepcost.py",
+      "head -30 source/costbreak.py; echo ----; head -30 source/stepcost.py",
+      "",
+      4314
+     ],
+     [
+      5,
+      "other",
+      "shared:stepcost.py",
+      "source/*.py /.claude/projects/ source/stepcost.py",
+      "list_events",
+      "",
+      163
+     ],
+     [
+      6,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "list_events\\|def main\\|argv\\|events",
+      "",
+      105
+     ],
+     [
+      7,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "sed -n 1025,1120p source/stepcost.py",
+      "",
+      382
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/ledger/patriots5/ notes/ledger/patriots5.md",
+      "tool\\|picture",
+      "",
+      11240
+     ],
+     [
+      9,
+      "other",
+      "shared:dearest.py",
+      "source/dearest.py notes/logs",
+      "sed -n 1,40p source/dearest.py | head -40; ls notes/logs | head -50",
+      "",
+      3119
+     ],
+     [
+      11,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/stepcost.py",
+      "list_events",
+      "",
+      866
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/e8d3a9d2-4e54-5684-8e65-88bd446601ee/scrat",
+      "",
+      3482
+     ],
+     [
+      34,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py",
+      "PRICE\\|price\\|WEEK",
+      "",
+      1065
+     ],
+     [
+      35,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py",
+      "sed -n 20,25p .claude/hooks/costwatch.py",
+      "",
+      260
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/e8d3a9d2-4e54-5684-8e65-88bd446601ee/scrat",
+      "",
+      317
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/e8d3a9d2-4e54-5684-8e65-88bd446601ee/scrat",
+      "",
+      1806
+     ],
+     [
+      50,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "\"command\": \"python3 source/handover.py start[^\"]*",
+      "",
+      291
+     ],
+     [
+      53,
+      "other",
+      "shared:still.py",
+      "source/still*.py source/look*.py source/still.py",
+      "ls source/still*.py source/look*.py 2>&1; sed -n 1,45p source/still.py",
+      "",
+      2183
+     ],
+     [
+      54,
+      "other",
+      "shared:still.py",
+      "source/still.py source/kittests*.py",
+      "still",
+      "",
+      4567
+     ],
+     [
+      58,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 628,716p source/cover.py; sed -n 1,30p source/cover.py | head -30",
+      "",
+      5679
+     ],
+     [
+      59,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 396,454p source/cover.py; sed -n 584,627p source/cover.py",
+      "",
+      5121
+     ],
+     [
+      60,
+      "other",
+      "shared:linecheck.py",
+      "source/linecheck.py",
+      "^$",
+      "",
+      1584
+     ],
+     [
+      62,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "^def \\|argv\\|'-n'",
+      "",
+      1333
+     ],
+     [
+      63,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/look.py source/*.py source/patriots5.py source/clipcheck.py",
+      "class FigureError",
+      "",
+      605
+     ],
+     [
+      64,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/kittests.py",
+      "^def kt_\\|^TESTS\\|^def \\|register",
+      "",
+      3299
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/kittests*.py source/kittests_*.py source/kitt",
+      "routine_words\\|startup_floor",
+      "",
+      4573
+     ],
+     [
+      66,
+      "other",
+      "shared:cover.py",
+      "source/kittests*.py source/cover.py",
+      "cover.person(\\|C.person(\\|types.ModuleType",
+      "",
+      1917
+     ],
+     [
+      67,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "sed -n 340,400p source/kittests_drawing.py",
+      "",
+      3365
+     ],
+     [
+      69,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/look.py",
+      "blind",
+      "",
+      811
+     ],
+     [
+      71,
+      "other",
+      "shared:look.py",
+      "source/look.py",
+      "W=/tmp/claude-0/-home-user-Animation-/e8d3a9d2-4e54-5684-8e65-88bd446601ee/scrat",
+      "",
+      1209
+     ],
+     [
+      73,
+      "other",
+      "shared:look.py",
+      "source/look.py",
+      "\\",
+      "",
+      363
+     ],
+     [
+      76,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/stepcost.py",
+      "def split",
+      "",
+      627
+     ],
+     [
+      77,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/cover.py",
+      "python3 source/fn.py stepcost.split | wc -l; sed -n 466,469p source/cover.py | h",
+      "",
+      140
+     ],
+     [
+      78,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "FINDER MISSED",
+      "",
+      253
+     ],
+     [
+      79,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 795,815p source/handover.py; sed -n 1492,1560p source/handover.py",
+      "",
+      6329
+     ],
+     [
+      80,
+      "other",
+      "shared:handover.py",
+      "source/*.py source/handover.py",
+      "reach_faults\\|FINDER MISSED\\|FINDER REACH",
+      "",
+      1253
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "\"hookName\":\"[^\"]*\\|\"hook_event_name\":\"[^\"]*\\|additionalContext\\|system-reminder\\",
+      "",
+      27
+     ],
+     [
+      83,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py notes/tool-cost-job.md source/maps.py source/kittest",
+      "cat >> source/kittests_late_nov.py <<'EOF' @test def look_one_step(): \"\"\"Tool co",
+      "",
+      113
+     ],
+     [
+      84,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_late_nov.py",
+      "'--names'\\|--names",
+      "",
+      469
+     ],
+     [
+      85,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py --names look_one_step,fn_one_def 2>&1 | t",
+      "",
+      82
+     ],
+     [
+      86,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py --changed 2>&1 | tail -5; timeout 900 pyt",
+      "",
+      372
+     ],
+     [
+      88,
+      "other",
+      "shared:handover.py",
+      "source/kittests*.py source/handover.py source/kittests.py",
+      "fix-pack",
+      "",
+      80
+     ],
+     [
+      89,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py",
+      "fix-pack",
+      "",
+      490
+     ],
+     [
+      90,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests.py",
+      "sed -n 1226,1232p source/kittests_health.py; timeout 300 python3 source/kittests",
+      "",
+      399
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "tool\\|cost",
+      "",
+      134
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "git worktree remove --force /tmp/claude-0/-home-user-Animation-/e8d3a9d2-4e54-56",
+      "",
+      140
+     ],
+     [
+      94,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/tool-cost-job.md",
+      "timeout 600 python3 source/handover.py end --film tool-cost-job --notes notes/to",
+      "",
+      2258
+     ],
+     [
+      95,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/tool-cost-job.md",
+      "^BRANCH",
+      "",
+      824
+     ],
+     [
+      96,
+      "other",
+      "shared:handover.py",
+      "notes/tool-cost-job.md guides/fix-pack.md source/handover.py",
+      "^PUSH\\|^COST",
+      "",
+      251
+     ],
+     [
+      98,
+      "other",
+      "shared:handover.py",
+      "notes/tool-cost-job.md source/handover.py",
+      "python3 - <<'E' p='notes/tool-cost-job.md'; s=open(p).read() a=s.index('- **Not ",
+      "",
+      539
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Tool cost job chat 2: look.py (draw, check, small ",
+      "",
+      1703
+     ],
+     [
+      100,
+      "other",
+      "shared:look.py",
+      "notes/logs/plainwords.log notes/tool-cost-job.md source/look.py source/fn.py",
+      "^<<<<<<<\\|^>>>>>>>",
+      "",
+      290
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

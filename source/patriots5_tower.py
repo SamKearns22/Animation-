@@ -45,8 +45,18 @@ LOOK_IN_TIP = -20.0    # note 42 (Sam, 29 Nov: "the Patriot should be looking in
 LOOK_IN_EYES = -0.5    # and his eyes look a little up into the cell (look_v: -1 up)
 TOP_LEAN = 38.0        # the Patriot leans in to the window (his face past the bowed heads below: they stay off the wall)
 NEAR_DROP = 70.0       # note 29: his near hand (the rig's left, NEAR_SIDE) grips the sill's front edge this far (his units) below the far one, so the arm passes under his chin, never across his face
-PAT_SEAT = (0.0, 0.0)  # note 45 (Sam, 29 Nov): the Patriot sits ON Nick's head, not his shoulders (lower man's units)
-NICK_TIP = -25.0       # note 30 (Sam, 29 Nov: "Put Nick's head right up against P's butt"): his head upright, pressed up into the seat (was 20: bowed forward, out from under it)
+PAT_SEAT = (-30.0, -180.0)   # note 45 (Sam, 29 Nov: "put Nick's head beneath the Patriot's ass"; Nick's head, not his
+#                        shoulders, carries him the last inches): the Patriot sits ON Nick's head, his seat raised a head's
+#                        height and a little back over it (lower man's units). Higher folds Nick's arms too tight
+#                        (his grip rides up the Patriot's shins)
+PAT_FOOT = (0.0, -100.0)  # note 45: raised a head's height, his feet rest this much higher on Nick (his chest, not his
+#                        belly), or his legs stretch 17% past their length (the joins check, chat 27)
+NICK_THIGH = 0.35      # note 45 (Sam: Nick's head carries him the last inches): Nick's hands push up under the
+#                        Patriot's thighs this far from the knee towards the hip; holding the shins, which hang past his
+#                        shoulders now, folded his elbows shut
+NICK_TIP = -70.0       # note 45 (note 30 given twice): Nick's head tipped BACK on his neck (45 degrees past upright), so
+#                        from this camera it sits under the Patriot's backside, the camera side of him, its crown under
+#                        the seat and his face turned up (was -25: upright, the head on the wall side, by his stomach)
 FAR_DROP = 30.0        # note 40: the far hand this much lower on the sill's edge, so it shows past his cheek, not at his eye
 NEAR_SIDE = 'L'        # note 40 (Sam, 29 Nov, the third arm note): from this side the rig sees his LEFT arm as the near
 #                        one (views_d's shoulder depths); chat 23 took the right as near, so the far arm was forced over
@@ -131,7 +141,7 @@ def act_nick(t):    # winces and jolts on "arse" (the Patriot shifts his seat on
     a, w = BEATS['arse'], BEATS['anyway']
     jolt = 1.0 if a <= t < a + 0.25 else 0.0
     wince = 1.0 if a <= t < a + 0.6 or w + 0.05 <= t < w + 0.6 else 0.0
-    return dict(head_tip=NICK_TIP + 10.0 * jolt, nod=0.15 * jolt,
+    return dict(head_tip=NICK_TIP + 10.0 * jolt, nod=0.15 * jolt, thigh=NICK_THIGH,
                 face=dict(lid4=0.6 + 0.35 * wince, frown=0.05 * wince))
 
 
@@ -146,7 +156,7 @@ def act_patriot(t):  # shifts his seat on "arse" (back, then wriggles forward), 
     if talking:
         face['mouth'] = 'v:AI'
     seat = (seat[0] + PAT_SEAT[0], seat[1] + PAT_SEAT[1])
-    return dict(seat=seat, nod=-0.2 if w <= t < w + 0.2 else 0.0, face=face)
+    return dict(seat=seat, foot=PAT_FOOT, nod=-0.2 if w <= t < w + 0.2 else 0.0, face=face)
 
 
 ACTS = [act_dean, act_gaz, act_darren, act_lee, act_kev, act_wayne, act_nick, act_patriot]   # PC.tower_men() order
@@ -185,6 +195,7 @@ def tower(s, ground, wall_x=None, sill_y=None):
         if wall_x is not None:      # note 29 (Sam, 29 Nov: "Fix P arm clipping"): his near arm reaches past
             j['arm_front'] = (NEAR_SIDE,)   # his chin to the sill: drawn over the head in every frame, a pale edge on it
     tw.top_hands = top_hands
+    tw.on_head = (6,)           # note 45: Nick carries the Patriot on his head (the check: the seat over it)
     big = tw._canvas            # the Patriot leans far in: his canvas wider so his head is never cut
 
     def canvas(k):
@@ -208,10 +219,11 @@ def measure():
     fr, js, info = tw.draw(img, cam, 0.0)
     a = np.asarray(img.convert('L')) < 250
     nk = fr[-1].W((0.0, 0.0))
-    rows = a[int(nk[1] - 0.55 * REF_PPM):int(nk[1] + 0.02 * REF_PPM)]
+    top = max(0, int(nk[1] - 0.55 * REF_PPM))       # (note 45's taller tower reaches the canvas's top)
+    rows = a[top:int(nk[1] + 0.02 * REF_PPM)]
     ys, xs = np.nonzero(rows)
     k = xs.argmax()
-    face_w = (float(xs[k]), float(ys[k] + int(nk[1] - 0.55 * REF_PPM)))
+    face_w = (float(xs[k]), float(ys[k] + top))
     face_l = fr[-1].L(face_w)
     lower = []                    # every lower man's furthest point towards the wall (heads, knees), for clearance
     for i in range(len(fr) - 1):
@@ -232,13 +244,15 @@ def measure():
 
 # measure()'s numbers (python3 source/patriots5_tower.py measure): the wall's outer face this far (m) from the base's
 # feet towards the wall; the Patriot's neck this high (m) above the yard at the sway's nearest
-GEOM = dict(wall=0.809, neck=7.409)    # note 42: re-measured with his head tipped back (was wall 0.909)
-FACE_LOCAL = (438.43, -68.84)   # the Patriot's face front in his own units (measure()'s face_local)
+GEOM = dict(wall=0.859, neck=7.712)    # note 45: re-measured with the Patriot sat on Nick's head (was 0.809, 7.409)
+FACE_LOCAL = (438.02, -68.37)   # the Patriot's face front in his own units (measure()'s face_local)
 
 
 # ------------------------------------------------------------------------------------------------ the shot
 VIEW = 'tower_side'
-YARD = 2.06 - GEOM['neck']                # the yard's level on the plan (m; the cell floor 0)
+YARD = -5.35                              # the yard's level on the plan (m; the cell floor 0): the set's tarmac.
+#                                           Was 2.06 - GEOM['neck']; note 45's seat on Nick's head adds a head's height,
+#                                           so the tower's scale (placed: ppm) takes it, feet on the yard, chin on the sill
 _SET = {}
 
 
