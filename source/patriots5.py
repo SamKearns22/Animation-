@@ -399,8 +399,8 @@ def shot1(t):
         sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
         actors.append(patriot_at_window('cell_front', t, sp, j, nz))
         # note 39 (Sam, 29 Nov): the light comes from the moon behind him, round his outline, never from his face
-        return cell('cell_front', t, actors, backlight=_seg(u, POP - 0.1, POP + 0.1))
-    return cell('cell_front', t, actors)
+        return cell('cell_front', t, actors, backlight=0.8 + 0.2 * _seg(u, POP - 0.1, POP + 0.1))
+    return cell('cell_front', t, actors, backlight=0.8)
 
 
 def _startle(VV, j, k):
@@ -469,10 +469,10 @@ def shot2(t):
 # while the tower sways him, so his arms take up the sway. (shot time, face, head turn degrees, head roll)
 ACT3 = [(0.0, dict(brow_up=0.04, lid4=0.0, look=-0.9), -14.0, 0.0),        # rising into view, eyes darting left
         (0.18, dict(brow_up=0.04, lid4=0.0, look=0.9), 12.0, 0.0),         # ... and right
-        (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.8), 0.0, -0.08),  # "Yeah!"
-        (NOD3 + 0.1, dict(brow_up=0.03, lid4=0.2, look=0.0), 0.0, 0.0),    # the nod on "boss"
-        (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.02, lid4=0.5, look=0.3, lopsided=0.6), 10.0, 0.14),  # proud
-        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.5), -45.0, 0.0),   # a look back: anyone coming?
+        (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.35), 0.0, -0.08),  # "Yeah!" (note 44: eyes lifted, not psycho-wide)
+        (NOD3 + 0.1, dict(brow_up=0.04, lid4=0.0, look=0.0, wide=0.2), 0.0, 0.0),    # the nod on "boss"
+        (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.04, lid4=0.0, look=0.3, wide=0.1, lopsided=0.6), 10.0, 0.14),  # proud, eyes stay open (note 44: a half-shut squint read drunk)
+        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.3), -45.0, 0.0),   # a look back: anyone coming?
         (2.05, dict(brow_up=0.04, lid4=0.1, look=0.2), 0.0, 0.05)]               # back to Danny, eager
 BAR_X = 0.2                                                 # the outer bars, either side of his face (window x)
 BAR_Z = (2.3, 2.26)                                         # his fists' height on them (left, right: not a mirror)
