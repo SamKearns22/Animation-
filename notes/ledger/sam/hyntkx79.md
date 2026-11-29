@@ -5,3 +5,6 @@
 
 Before we go onto anything else, this needs to be assured.
 
+### 2026-11-29T13:47:44
+Y. Why only 22/27?
+
