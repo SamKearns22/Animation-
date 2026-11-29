@@ -99,6 +99,8 @@ SHOT_CAST = {'1': ['tommo', 'patriot'], '2': ['tommo', 'patriot'], '3': ['patrio
              PC.CREW], '5': ['tommo'], '6': ['patriot', 'tommo'], '7': ['officer', 'guard2'],
              '8': ['patriot'] + [c['name'] for c in PC.CREW], '9': ['officer', 'guard2'],
              '10': ['patriot'] + [c['name'] for c in PC.CREW], '11': ['officer', 'guard2']}
+FACE_ASKED = [('1', 'patriot', POP - 0.1, POP + 1.5, 'note 25 (Sam, 29 Nov): "Give him wide eyes as he suddenly pops '
+               'up"; they settle after 0.9 s')]   # actcheck.face_faults: saucer eyes allowed only where Sam asked
 ALLOWED_POPS = [('patriot', POP - 0.1, POP + 0.25, 'his head rises into the window from behind the sill, hidden by the '
                  'wall below it (the screenplay beat; seen frame by frame, chat 17)')]
 HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0})   # Sam's words (28 Nov); above the window (KEEP_CLEAR)
@@ -184,6 +186,8 @@ for _w in TRACK:                     # rule 74: filled at load, so the checks se
 # the beats on the words (shot-relative; move with the stand-in times, and with Sam's takes once laid in)
 NOD3 = word_at(3, 'boss') - T0['3']                          # shot 3: the nod on "boss"
 OH = LINES[7]['start'] - T0['10']                            # shot 10: "Oh": the startle, the boat freezes
+FACE_ASKED.append(('10', 'patriot', LINES[7]['start'] - 0.1, LINES[7]['start'] + 0.75 * (LINES[7]['end'] - LINES[7]['start']),
+                   'note 43 (shot 10, Sam, 29 Nov): "\'Oh!\' - eyes go wide ... \'Um\' - eyes still wide" (to Allahu)'))
 AKBAR = word_at(8, 'Akbar') - T0['10']                       # ... "Akbar": his hands go up, the nods
 INVISIBLE = word_at(6, 'invisible') - T0['6']                # shot 6: Danny leans in
 # note 19 (Sam, 29 Nov: "more expression with the Patriot's eyes ... check Patriots 3"): his eyes act each phrase

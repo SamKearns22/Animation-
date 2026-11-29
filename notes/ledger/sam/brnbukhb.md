@@ -31,3 +31,12 @@ In those images the arm is clipping through the torso, why
 ### 2026-11-29T19:29:44
 I dont think you need to do any of that. You can just raise the arm into the pose.
 
+### 2026-11-29T19:38:38
+Come on.
+
+### 2026-11-29T19:46:39
+It shouldn't be angled backwards, it should be angled forwards and up.
+
+### 2026-11-29T19:50:08
+1. Yes, that was the original ask. This should have been a really easy fix. Stay in this chat.
+
