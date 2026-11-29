@@ -41,7 +41,7 @@ SECS = 6.0
 FPS = 12
 BEATS = dict(start=0.3, arse=1.45, horrible=2.3, anyway=3.6, out=5.3)   # until Sam's recording sets them
 TOP_LEAN = 38.0        # the Patriot leans in to the window (his face past the bowed heads below: they stay off the wall)
-NICK_TIP = 20.0        # Nick's head pressed further under the Patriot's seat ("Nick's head is up my arse")
+NICK_TIP = -25.0       # note 30 (Sam, 29 Nov: "Put Nick's head right up against P's butt"): his head upright, pressed up into the seat (was 20: bowed forward, out from under it)
 FACE_GAP = 0.01        # the Patriot's face this far off the bars at the sway's nearest (m)
 REF_PPM = 1500 / 6.7   # the scale the geometry is measured at (px a metre)
 
@@ -170,6 +170,8 @@ def tower(s, ground, wall_x=None, sill_y=None):
             else:
                 lip = fr.L((wall_x - 10.0 * s * 3, sill_y - 4.0))
                 V.arm_to(j, sd, ST.unlean((sg * 70.0, lip[1], lip[0]), TOP_LEAN), 'out', 'palm')
+        if wall_x is not None:      # note 29 (Sam, 29 Nov: "Fix P arm clipping"): his near (right) arm reaches past
+            j['on_face'] = ('R',)   # his chin to the sill: drawn over the head, shoulder to palm (it came out of his chin)
     tw.top_hands = top_hands
     big = tw._canvas            # the Patriot leans far in: his canvas wider so his head is never cut
 
