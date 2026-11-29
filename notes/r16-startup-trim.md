@@ -162,6 +162,12 @@ Findings, ranked by what they cost a chat:
   upbeat-dirac-w16tn9 (logs, a settled waiting list), gta-v5-sound-draft (unrouted proposals), gta-chat46-build and
   gta-chat31 (GTA logs, leanout.py), dreamy-fermi-vkhutz (gta_story_post.py).
 
+- **Added on resume (29 Nov, same chat):** the add-ons came back under new names in this chat's start-up: Firecrawl as
+  mcp__Firecrawl__* (4 always loaded, 31 by name), and the instruction text of "Finish" (TinyFish) and "Claude_Docs"
+  is in the start-up again. So the block may not hold for the new names (the FLOOR line's "may have a new name").
+  Not changed (told not to). For Sam to decide: add Finish and Claude_Docs by their new names to the project block.
+- Branch also named: admiring-galileo-3oorwx (source/handcheck.py, kittests_late_nov.py; not R16's, left for its own job).
+
 ## Where things stand
 - **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
