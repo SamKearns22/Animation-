@@ -516,12 +516,6 @@ P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow
         dict(brow_up=0.02, lid4=0.35, look=-1.0, lopsided=0.5), -20.0, 0.1)]                     # a sly look back
 
 
-# actcheck (chat 25, travel 1.59): the hands bounce on each syllable of "Al-la-hu" and punch up twice on "Ak-bar!",
-# before the held pose (the right hand, a beat behind, takes every other one): seconds from "Akbar"
-PUMP10 = (-0.85, -0.65, -0.45, -0.25, 0.05, 0.15, 0.35, 0.45)   # left, right, left, ... (each hand: [i::2])
-PUMP10_UP = 110.0
-
-
 def _p10(t, oh, akbar):
     """(index, (pose before, pose after, 0..1 eased)) for the Patriot in shot 10 (P10), each move over 0.2 s."""
     ts = [(oh if w == 'oh' else akbar) + d for w, d, *_ in P10]
@@ -605,7 +599,6 @@ def boat_acts(oh=None, akbar=None):
             # hand moving on an arc (staggered: the left leads), eyes darting between the officers and his crew:
             # "Oh" caught, palms out; "uh" a finger up, eyes up, stalling; "Allahu" palms up, presenting; "Akbar" both
             # hands thrust up over his head, eyes shut tight (committing), held; then a sly glance: did it work?
-            import moves as MV
             k, (pa, pb, e) = _p10(t, oh, akbar)
             a = {'head_yaw': 45.0 + pa[2] + (pb[2] - pa[2]) * e}
             a['nod'] = _q(pa[3] + (pb[3] - pa[3]) * e - 0.35 * _bump(t, oh, rise=0.06, hold=0.12, fall=0.3), 0.05)
@@ -618,8 +611,6 @@ def boat_acts(oh=None, akbar=None):
                 arc = 4 * ee * (1 - ee)                                          # out and forward at mid-move
                 p = tuple(q0 + (q1 - q0) * ee for q0, q1 in zip(p0[0], p1[0]))
                 p = (p[0] + (-1 if sd == 'L' else 1) * 30.0 * arc, p[1], p[2] + 25.0 * arc)
-                pump = MV.word_beat(t, [akbar + d for d in PUMP10[i::2]] if akbar is not None else [], fall=0.2)
-                p = (p[0] + (-1 if sd == 'L' else 1) * 20.0 * pump, p[1] - PUMP10_UP * pump, p[2] + 20.0 * pump)
                 arms[sd] = (tuple(_q(v, 6.0) for v in p), 'out', p1[1] if ee > 0.5 else p0[1])
             a['arms'] = arms
         return a

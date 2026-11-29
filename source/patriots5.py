@@ -596,7 +596,7 @@ def shot5(t):
     mix = lambda i: a[i] + (b[i] - a[i]) * e
     import moves as MV                    # actcheck (chat 25, travel 0.82): his hands beat on his words, the two
     wt = word_times(5, '5')               # hands alternating, so they talk, not just hold each pose
-    beat = {'R': MV.word_beat(u, wt), 'L': MV.word_beat(u, wt[1:] + [wt[0]], every=2)}
+    beat = {'R': MV.word_beat(u, wt, every=2), 'L': MV.word_beat(u, wt[1:], every=2)}
 
     def pose(j):
         def solved(h):
@@ -635,7 +635,7 @@ def shot6(t):
     u = t - T0['6']
     import moves as MV
     words = word_times(6, '6')
-    k = MV.word_beat(u, words)
+    k = MV.word_beat(u, words, every=2)                           # the stressed words, flowing (note 41)
     bump = tuple(c * k for c in BEAT6)
     sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=NARROW6, bump=bump)   # the free hand talks
     sp.update(eyes6(u))                                              # in front of his face (note 19: eyes act)

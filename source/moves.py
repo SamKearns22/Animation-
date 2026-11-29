@@ -110,11 +110,13 @@ def mix_poses(a, b, u):
     return out
 
 
-def word_beat(t, times, rise=0.07, fall=0.26, every=1):
+def word_beat(t, times, rise=0.14, fall=0.4, every=1):
     """Talking hands (Sam, 29 Nov, Patriots 5: "comic exaggerated hand and eye movements", the energy of Patriots 3's
     "Jesus Christ, lads"): 0..1, a quick lift on each word's start in times (every n-th word, alternating with
     every=2), up in `rise` s and back over `fall` s. Add it to a talking hand's target (an emphasis beat) so hands
-    move on the words, never hang still while the line runs (actcheck's hand beats and travel)."""
+    move on the words, never hang still while the line runs (actcheck's hand beats and travel). Sam, 29 Nov (note 41,
+    a pose snapped every 0.2 s): "spasmodic ... far too fast ... looks very AI generated": beat the stressed words
+    only (every=2 or a chosen list), eased in and out, never every syllable."""
     k = 0.0
     for i, a in enumerate(times):
         if i % every:
