@@ -23,7 +23,9 @@ need to learn to draw it, before asking Sam.
    At 12 steps you are asked to say in one line what is stuck; at 20, stop the note: finish only an edit already
    made (its clip, the commit), write what is stuck in the film's notes and report it with the round.
 2. **Find the code** (1 step): `python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO`
-   (~40 numbered lines of the functions it touches). No grep or sed on film files first.
+   (~40 numbered lines of the functions it touches). No grep or sed on film files first. A function you already
+   know by name (kit or film): `python3 source/fn.py MODULE.NAME [MORE ...]` prints exactly that def, numbered, in one
+   step (never grep for its line and then sed a range: two steps and ~2x the text; tool cost job, 29 Nov).
 3. **Before changing a function, ask who else uses it** (1 step each, ~10 lines):
    `python3 source/touch.py NAME` (or `MODULE.NAME`): where it is, what calls it (film code and shared code apart),
    the checks it feeds and the kit tests that reach it, with the one command to rerun them. `touch.py "find WORD"`
@@ -35,8 +37,11 @@ need to learn to draw it, before asking Sam.
 5. **Edit** (1-3 steps). A RERUN line over about a minute runs in the background: start the next note and read the
    result once when it ends (savings 3; no step spent waiting or checking on it). Only failures print (savings 4). After an edit to code the chat is told one line: `After this edit: ... RERUN (N kit tests,
    about T): python3 source/kittests.py --names ...` (or `--changed`). Run that line, not the whole suite.
-6. **Look** (1-2 steps): Sam's own frame from the last render with the new one beside it, in one step: the LOOK
-   line `page.py show --at` prints (`still.py FILM T --box ... --after`); or a short clip (`final OUT --small --span T0 T1`); as a viewer at phone size first, then every point where two things meet at full size.
+6. **Look** (2 steps: the command, then open its picture): `python3 source/look.py FILM T [T ...] [--before]
+   [--box X0,Y0,X1,Y1]` draws each time once, runs the one-frame checks (cover, the drawing's own) on that drawing,
+   prints only faults, and writes one small picture: the frame at phone size, then every meeting point at full size
+   (`--before` adds Sam's frame from the last render; `--full` whole frames full size). Never draw stills and crop
+   them by hand, nor write a probe of the cover check (tool cost job, 29 Nov: 3-4 steps a look before). Or a short clip (`final OUT --small --span T0 T1`); as a viewer at phone size first, then every point where two things meet at full size.
 7. **Close it**: one line in the notes table ("8: fixed - the whale now knocks the helideck away. Check: X now catches it. Clip sent."), plus
    "Lost:" / "Added:" lines for anything taken away or added.
 
