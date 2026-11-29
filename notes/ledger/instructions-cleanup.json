@@ -1,0 +1,27 @@
+{
+ "film": "instructions-cleanup",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-11-29",
+   "chat": "71436874",
+   "model": "opus",
+   "stage": "tool",
+   "round": null,
+   "cost": 1.18,
+   "notes": 0,
+   "repeats": []
+  }
+ ],
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-11-29",
+   "spent": 1.18
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 1.18
+  }
+ ]
+}

@@ -75,3 +75,6 @@
 {"chat": "6babd794", "event": "block", "faults": [["word", "hook"]], "t": "2026-11-29 18:37"}
 {"chat": "4e7b2c25", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is committed and pushed to GitHub, on this chat's branch and on the main line.\n\nI'm waiting for your Y or N on building note 45 (Nick's head under the Patriot) in this chat. I'm also waiting for your answer on the face measure.", "t": "2026-11-29 18:39"}
 {"chat": "4e7b2c25", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is pushed to GitHub, on this chat's branch and on the main line.\n\nI'm waiting on your Y or N: should I fix the tower first (my pick) and then hand the face check to a fresh Opus chat?", "t": "2026-11-29 19:00"}
+{"chat": "f0130aa5", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 18:03"}
+{"chat": "f0130aa5", "event": "block", "faults": [["chatlong", "long chat"]], "t": "2026-11-29 18:06"}
+{"chat": "71436874", "event": "let-through", "faults": [["word", "main line"]], "reply": "Saved and pushed to the draft branch only (not the main line). Still waiting on the automatic tests.", "t": "2026-11-29 18:19"}

@@ -41,9 +41,24 @@ def rulebook_ids(text=None):
     return sorted(set(re.findall(r'^\| *([0-9]{1,3}|[A-Z][0-9]{1,2}) *\|', text, re.M)))
 
 
+WITH_SAM = '## Working with Sam, word for word from CLAUDE.md'
+
+
+def moved_part(book=None):
+    """The rulebook's word-for-word copy of the CLAUDE.md rules moved there on 29 Nov (Sam's Y: a one-page CLAUDE.md).
+    Its headings and bold phrases are CLAUDE.md anchors still, so a new rule written there needs its entry too."""
+    book = book if book is not None else open(RULEBOOK, encoding='utf-8').read()
+    i = book.find(WITH_SAM)
+    if i < 0:
+        return ''
+    body = book[i:].split('\n', 1)[1] if '\n' in book[i:] else ''
+    m = re.search(r'^## ', body, re.M)
+    return body[:m.start()] if m else body
+
+
 def claude_anchors(text=None):
-    """Every rule-like anchor in CLAUDE.md: its section headings and its bold phrases."""
-    text = text if text is not None else open(CLAUDE, encoding='utf-8').read()
+    """Every rule-like anchor in CLAUDE.md (and in the rulebook's part moved from it): section headings, bold phrases."""
+    text = text if text is not None else open(CLAUDE, encoding='utf-8').read() + '\n' + moved_part()
     heads = [h.strip() for h in re.findall(r'^#+ (.+)$', text, re.M)]
     bold = [b.strip() for b in re.findall(r'\*\*(.+?)\*\*', text, re.S)]
     return sorted(set(heads + [' '.join(b.split()) for b in bold]))
