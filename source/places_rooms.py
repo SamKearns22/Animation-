@@ -763,9 +763,9 @@ def night(p, img, cam, a, t):
 
 
 @kind('moonbeam', params={'travel': 'nums', 'floor': 'n', 'strength': 'n', 'haze': 'n', 'bars': 'n', 'blur': 'n',
-                          'pool': 'n', 'lit': 'n', 'wall': 'n', 'bar spread': 'n'},
+                          'pool': 'n', 'lit': 'n', 'wall': 'n', 'bar spread': 'n', 'behind': 'n'},
       defaults={'travel': (0.0, -0.5, -1.0), 'floor': 0.0, 'strength': 0.55, 'haze': 0.16, 'bars': 3, 'blur': 0.03,
-                'pool': 1.0, 'lit': 0.0, 'wall': 0.0, 'bar spread': 1.0}, overall=True, plan=True)
+                'pool': 1.0, 'lit': 0.0, 'wall': 0.0, 'bar spread': 1.0, 'behind': 0.0}, overall=True, plan=True)
 def moonbeam(p, img, cam, a, t):
     """One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
     the light travels `travel` (x, depth, z per metre) until it meets the level `floor` (m: the cot's top, the floor).
@@ -778,11 +778,22 @@ def moonbeam(p, img, cam, a, t):
     tx, td, tz = a['travel']
     fl = a['floor']
 
+    NEAR = 0.3                                          # m: nothing nearer the lens than this is drawn
+
     def land(x, z):
         k = (z - fl) / -tz
-        return x + tx * k, z + tz * k, d + td * k
+        q = (x + tx * k, z + tz * k, d + td * k)
+        # The Patriot 5 note 44 (Sam, 29 Nov): from behind Danny (shot 6) the light lands BEHIND the lens; put on the
+        # screen as it was, the patch turned inside out and lit the whole back wall (the room 70% brighter than shot
+        # 1). The light is cut where it passes the lens: past that it is out of the picture.
+        c0, c1 = pc.cam_d(x, d), pc.cam_d(q[0], q[2])
+        if c1 < NEAR <= c0:
+            f = (c0 - NEAR) / (c0 - c1)
+            q = (x + (q[0] - x) * f, z + (q[1] - z) * f, d + (q[2] - d) * f)
+        return q
     win = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
     near = [land(x, z) for x, z in win]
+    pool_seen = all(pc.cam_d(q[0], q[2]) >= NEAR - 1e-6 and abs(q[1] - fl) < 1e-6 for q in near)
     scr = lambda x, z, dd: cam.P(*P(x, z, dd))
     W, H = img.size
     shaft = Image.new('L', (W, H), 0)
@@ -795,7 +806,8 @@ def moonbeam(p, img, cam, a, t):
     hull = ConvexHull(np.array(pts))
     dr.polygon([tuple(pts[i]) for i in hull.vertices], fill=255)
     pool = Image.new('L', (W, H), 0)
-    ImageDraw.Draw(pool).polygon([scr(*q) for q in near], fill=255)
+    if pool_seen:                                       # a pool wholly or partly behind the lens is not in the picture
+        ImageDraw.Draw(pool).polygon([scr(*q) for q in near], fill=255)
     nb = int(a['bars'])                                 # the bars' shadows across the light
     bars = Image.new('L', (W, H), 255)
     bd = ImageDraw.Draw(bars)
@@ -1059,7 +1071,7 @@ def opening_mask(D, view, size=(1080, 1920), kind_name='grated window'):
     return m
 
 
-def night_room(D, view, t, actors, size=(1080, 1920), shadows=True, backlight=0.0):
+def night_room(D, view, t, actors, size=(1080, 1920), shadows=True, backlight=None):
     """A room view at night with people (The Patriot 5, chat 15; grate_still's way made general). actors:
     [(draw(im), plan x, plan depth)]. Whoever is beyond the window's wall is drawn through the opening (paint_with's
     `beyond`); whoever is in the room is drawn over the set, under the room's night, lit by the moonbeam (moon_on),
@@ -1104,6 +1116,8 @@ def night_room(D, view, t, actors, size=(1080, 1920), shadows=True, backlight=0.
         mb.draw(img, cam, t)
         mb.args['blockers'] = []
     cover.repaint_since(n_far, img, pre_far)            # the check's record takes the night's colours (chat 17)
+    if backlight is None:                                # The Patriot 5 note 44: the moon behind the window is the
+        backlight = pcs['moonbeam'].args['behind'] if 'moonbeam' in pcs else 0.0   # PLACE's light, every view alike
     if backlight > 0 and not far:                        # note 43: the opening is moonlit sky before anyone is in it
         hole = opening_mask(D, view, size)
         img = moon_behind(img, np.zeros((size[1], size[0]), np.uint8) + 1, hole, backlight, sky_only=True)

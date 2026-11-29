@@ -236,9 +236,10 @@ def pieces(view):
     return _PCS[view]
 
 
-def cell(view, t, actors, backlight=0.0):
+def cell(view, t, actors, backlight=None):
     """One cell view with people at film time t (the shared places_rooms.night_room). actors: [(draw(im), plan x,
-    plan depth)]. backlight: the moon behind whoever is outside the window (note 39; places_rooms.moon_behind)."""
+    plan depth)]. backlight: the moon behind whoever is outside the window (note 39; places_rooms.moon_behind); None:
+    the place's own (its moonbeam's 'behind', note 44: one light in every view of the cell)."""
     B.SS = 1
     return PR.night_room(D, view, t, actors, backlight=backlight)
 
