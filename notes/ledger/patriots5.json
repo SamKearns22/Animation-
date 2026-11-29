@@ -15813,34 +15813,34 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 4.36,
+   "cost": 4.62,
    "src": "estimate",
    "sid": "session_01GznaARJ3BTuzWRbrNBUKHB",
-   "steps": 229,
-   "hist_k": 339,
+   "steps": 242,
+   "hist_k": 345,
    "kinds": {
-    "film-file search": 3.2,
-    "tool search": 19.2,
+    "film-file search": 3.0,
+    "tool search": 18.6,
     "whole-file .py read": 0.1,
-    "page.py": 0.6,
+    "page.py": 0.5,
     "routine": 0.2,
-    "renders": 0.7,
-    "pictures": 7.0,
-    "app tools (chats, files sent)": 1.4,
+    "renders": 0.6,
+    "pictures": 6.6,
+    "app tools (chats, files sent)": 1.3,
     "small shell commands (listing, moving, copying)": 1.0,
     "tool lookups": 0.1,
     "reading kit code": 0.9,
     "reading chat records": 0.1,
     "running checks and tools": 0.2,
     "reading notes": 0.1,
-    "Claude's words (thinking and writing)": 35.4,
-    "start-up reading": 13.6,
-    "memory lapses (re-paying for the whole chat after a gap)": 9.4,
-    "messages and reminders": 6.8
+    "Claude's words (thinking and writing)": 36.2,
+    "start-up reading": 13.0,
+    "memory lapses (re-paying for the whole chat after a gap)": 9.0,
+    "messages and reminders": 8.6
    },
    "calls": {
     "film-file search": 14,
-    "tool search": 126,
+    "tool search": 136,
     "whole-file .py read": 1,
     "page.py": 2,
     "routine": 3,
@@ -15849,50 +15849,51 @@
     "other": 38
    },
    "split": {
-    "usd": 15.9601,
-    "total": 15.9601,
+    "usd": 16.9028,
+    "total": 16.9028,
     "floor_k": 58,
     "blocks": {
-     "carried history": 39.1,
-     "new writes": 25.2,
-     "Claude's words": 20.0,
-     "start-up floor": 15.7
+     "carried history": 41.6,
+     "new writes": 24.1,
+     "Claude's words": 19.4,
+     "start-up floor": 14.9
     },
     "origins": {
-     "Claude's words": 41.9,
-     "start-up floor": 16.1,
-     "cache re-write": 11.1,
-     "result: tool search": 10.2,
-     "messages and reminders": 8.1,
-     "result: pictures": 6.3,
-     "result: film-file search": 4.2,
+     "Claude's words": 42.4,
+     "start-up floor": 15.2,
+     "cache re-write": 10.5,
+     "messages and reminders": 10.1,
+     "result: tool search": 10.0,
+     "result: pictures": 6.0,
+     "result: film-file search": 3.9,
      "result: other": 1.1,
-     "result: page.py": 0.8,
+     "result: page.py": 0.7,
+     "result: routine": 0.1,
      "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 16.1,
-     "writing code": 13.7,
-     "thinking": 13.4,
-     "memory lapses (re-paying for the whole chat)": 11.1,
-     "commands": 9.3,
-     "looking at pictures": 6.3,
-     "reading kit code": 5.5,
-     "our hooks (start-up, checks after each step)": 4.0,
-     "the app's notices and reminders": 3.4,
-     "messages to Sam": 2.8,
-     "git and saving": 2.7,
-     "start-up and handover tools": 2.1,
-     "writing notes": 2.0,
-     "running checks and tools": 1.5,
+     "start-up reading (rules, tools, first files)": 15.2,
+     "thinking": 13.3,
+     "writing code": 13.1,
+     "memory lapses (re-paying for the whole chat)": 10.5,
+     "commands": 10.5,
+     "looking at pictures": 6.0,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "reading kit code": 5.4,
+     "the app's notices and reminders": 3.3,
+     "messages to Sam": 3.0,
+     "git and saving": 2.6,
+     "start-up and handover tools": 2.0,
+     "writing notes": 1.9,
+     "running checks and tools": 1.4,
      "reading notes": 1.1,
-     "reading film code": 1.1,
+     "reading film code": 1.0,
      "small shell commands (listing, moving, copying)": 1.0,
      "helper and chat prompts": 0.8,
      "background-job notices": 0.7,
-     "app tools (chats, files sent)": 0.7,
+     "app tools (chats, files sent)": 0.6,
      "renders": 0.5,
-     "reading chat records": 0.2
+     "reading chat records": 0.1
     },
     "leftover": 0.0
    },
@@ -15997,7 +15998,7 @@
       0.0007
      ]
     ],
-    "base_pct": 15.1
+    "base_pct": 15.0
    },
    "search": {
     "show": 2,
@@ -16007,7 +16008,7 @@
      "after show": 10
     },
     "other": {
-     "other": 89,
+     "other": 99,
      "shared:handover.py": 2,
      "film notes": 11,
      "shared:still.py": 3,
@@ -17280,6 +17281,96 @@
       "patriots5.py final",
       "",
       7
+     ],
+     [
+      230,
+      "other",
+      "other",
+      "notes/logs",
+      "git add notes/logs && git commit -qm \"Logs (chat 25: override, model guard, plai",
+      "",
+      165
+     ],
+     [
+      231,
+      "other",
+      "other",
+      "source/data/patriots5",
+      "patriots5.py final|finish.py source/data/patriots5",
+      "",
+      13
+     ],
+     [
+      232,
+      "other",
+      "other",
+      "source/data/patriots5",
+      "patriots5.py final|finish.py source/data/patriots5",
+      "",
+      611
+     ],
+     [
+      233,
+      "other",
+      "other",
+      "",
+      "cd /root/.cache/filmcache/patriots5-540x960-ss1 && ls | wc -l; find . -newer /tm",
+      "",
+      65
+     ],
+     [
+      234,
+      "other",
+      "other",
+      "",
+      "cd /root/.cache/filmcache/patriots5-540x960-ss1 && ls -t | head -3; ls | sed 's/",
+      "",
+      171
+     ],
+     [
+      235,
+      "other",
+      "other",
+      "source/data/patriots5",
+      "patriots5.py final|finish.py source/data/patriots5",
+      "",
+      9
+     ],
+     [
+      236,
+      "other",
+      "other",
+      "source/data/patriots5",
+      "patriots5.py final|finish.py source/data/patriots5",
+      "",
+      9
+     ],
+     [
+      237,
+      "other",
+      "other",
+      "source/data/patriots5",
+      "patriots5.py final|finish.py source/data/patriots5",
+      "",
+      611
+     ],
+     [
+      238,
+      "other",
+      "other",
+      "",
+      "patriots5.py final|finish.py",
+      "",
+      315
+     ],
+     [
+      239,
+      "other",
+      "other",
+      "",
+      "python3 source/(patriots5|finish)",
+      "",
+      461
      ]
     ]
    },
