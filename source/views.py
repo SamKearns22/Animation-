@@ -441,7 +441,8 @@ def hands_onto(cam, x, y, s, sp, yaw, j, want, pole='down', shape='palm', rounds
                 continue
             ex, ey = want[sd][0] - got[sd][0], want[sd][1] - got[sd][1]
             miss[sd] = math.hypot(ex, ey)
-            sx = -1.0 if 90 < abs(((yaw + 180) % 360) - 180) else 1.0   # from behind, the body's x runs right to left
+            vd, mir = snap(yaw)                         # from behind, the body's x runs right to left; a mirrored
+            sx = (-1.0 if vd > 90 else 1.0) * (-1.0 if mir and vd not in (0, 180) else 1.0)   # 3/4 view flips it back
             tgt[sd][0] += sx * ex / (s * cam.z)
             tgt[sd][1] += ey / (s * cam.z)
         if all(m is not None and m < 1.0 for m in miss.values()):

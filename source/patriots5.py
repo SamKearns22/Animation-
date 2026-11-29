@@ -256,6 +256,31 @@ def danny_at_sill(view, t, face, px=-0.02, nod=0.0, lean=0.0):
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, 4.0 + lean
 
 
+def sill_want(view, px, s, away=False):
+    """Where each palm lands on the inner sill (screen): the window's middle +-0.17 m, just into the room. away: he
+    faces the wall with his back to the lens (shot 2), so his left hand is on the screen's left."""
+    L = PL.LevelCam.of(D, view)
+    win = pieces(view)['grated window']
+    want = {}
+    for sd, sg in (('L', 1), ('R', -1)) if away else (('L', -1), ('R', 1)):
+        sx_, sy_ = L.p(*win.cam_xd(px - sg * 0.17, win.d0 + 0.1), win.z0)
+        want[sd] = (sx_, sy_ - 0.6 * 26 * s)
+    return want
+
+
+def sill_hands(view, cam, X, neck_y, s, sp, yaw, j, px, k=1.0):
+    """The reach to the sill (note 17, shot 2): the hands move from their pose j to the palms on the sill's middle
+    (contact by screen) as k goes 0 -> 1."""
+    jt, _ = V.hands_onto(cam, X, neck_y, s, dict(sp, full=True, pose='custom'), yaw, dict(j), sill_want(view, px, s, away=True), pole='out')
+    out = dict(j)
+    for key in ('elL', 'elR', 'wrL', 'wrR'):
+        if key in jt and key in j:
+            out[key] = tuple(a + (b - a) * k for a, b in zip(j[key], jt[key]))
+    if k > 0.5:
+        out['hand'] = dict(jt.get('hand', j.get('hand', {})))
+    return out
+
+
 def _patriot_sp(mood, t, extra=None):
     sp, j = PC.patriot(mood)
     sp.update(extra or {})
@@ -294,6 +319,9 @@ def shot2(t):
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
     j['chair_draw'] = lambda *a, **k: None
     cam = B.Cam(1.0, 540, 960)
+    k = _seg(u, PCell.BEATS['step'][0] + 0.3, PCell.BEATS['sill'][1])
+    if k > 0:                                                # note 17: the palms land on the sill's middle by screen
+        j = sill_hands('cell_side', cam, X, neck_y, s, sp, yaw, j, 0.0, k)   # the window's middle
     psp, pj = _patriot_sp('stare', t)
     return cell('cell_side', t, [(lambda im: V.person(im, cam, X, neck_y, s, sp, t, yaw, j), R[0], R[1]),
                                  patriot_at_window('cell_side', t, psp, pj)])
