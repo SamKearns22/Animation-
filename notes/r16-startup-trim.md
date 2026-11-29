@@ -132,17 +132,35 @@ Findings, ranked by what they cost a chat:
   job-packs.md names `preflight.py`; no pre-flight ran). COST: get_session gave no usage figure again (no appcost line).
 
 ## 5. Chat 3 results (29 Nov, Sonnet)
-- **Start-up size: 95k tokens (FLOOR line), still over 90k.** The block took only about 2-3k off (chat 2: 97k). Add-ons
-  still loaded in this chat's own tool list: (a) Firecrawl (mcp__c48b1438...: firecrawl_scrape, firecrawl_search,
-  alexandria_library_read, alexandria_library_search always loaded; ~30 more by name only); (b) claude-code-remote
-  (mcp__claude-code-remote__*, ~30 tools always loaded: sessions, triggers, environment, repos) - the biggest left;
-  (c) the full long instruction text of TinyFish and Claude Docs still sits in the opening message even though their
-  tools are gone. Settings not changed (as told). The ~81k app instructions are the bulk and are not ours to trim.
-- **Next film comparison: not possible yet.** No chat in notes/ledger is dated after 29 Nov (newest rows 29 Nov: patriots5,
-  proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps before first
-  work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
-- Branches: same nine as before (logs and old work), none for this job.
-- Handover check: FLOOR 95k (answered above); COST: get_session again shows no cost_usd (only context_usage), so no appcost line.
+- **Start-up size: 95k tokens (FLOOR line), still over 90k** (chat 2: 97k; the block took only 2-3k off).
+- **mcp__ names loaded in this chat's own tool list (always loaded, schemas in the start-up):**
+  - Firecrawl (server c48b1438...): mcp__c48b1438-a19b-4a97-9789-1cac9ceabdff__firecrawl_scrape, __firecrawl_search,
+    __alexandria_library_read, __alexandria_library_search. Named-only (deferred, name list only): firecrawl_agent,
+    _agent_status, _check_crawl_status, _crawl, _credit_usage, _developer_search, _feedback, _gov_search, _interact,
+    _interact_stop, _map, _monitor_* (9), _parse, _research_* (5), _save_skill, _search_feedback, _usage_dashboard,
+    jobs_search, people_company_enrich, people_company_search.
+  - Claude Code Remote (server claude-code-remote), all always loaded, the biggest left: mcp__claude-code-remote__add_repo,
+    archive_session, confirm_repository_trust, create_environment, create_session, create_trigger, delete_trigger,
+    fire_trigger, get_environment, get_event, get_session, get_trigger, interrupt_session, list_computer_folders,
+    list_environments, list_events, list_repos, list_sessions, list_triggers, read_documentation, register_repo_root,
+    request_computer_folder, request_credential, send_later, send_message, set_session_tags, set_session_title,
+    subscribe_pr_activity, switch_environment, unarchive_session, unsubscribe_pr_activity, unwatch_url,
+    update_environment, update_trigger, watch_url (35).
+  - **Still loaded: Firecrawl and Claude Code Remote.** TinyFish (server 193aa71a...) and Claude Docs (1a59c906...)
+    tools are gone, but their long "MCP Server Instructions" text is still in the opening message: the deny list removes
+    tools, not the instruction text. Sam kept Firecrawl on. Claude Code Remote is needed (chats open the next chat with it).
+  - Settings not changed (as told). Not added to the deny list: Remote is how chats chain; Firecrawl is Sam's.
+- **Next film comparison: not possible yet.** No chat in notes/ledger is dated after 29 Nov (newest rows 29 Nov:
+  patriots5, proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps
+  before first work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
+- **Handover check, settled:** FLOOR 95k = the above (the check asks to deny "an add-on back"; none came back, the two
+  blocked stay blocked, the rest are the two kept on purpose; the check's wording fits only a returned add-on, so this
+  FLOOR line stays until Sam decides on Remote/Firecrawl). COST: get_session shows only context_usage, no cost_usd, so
+  no appcost line can be written (same as chat 2).
+- **Branches named (not merged; logs and old work, none for R16):** trusting-babbage-a1n892 (plain-words example +
+  log), festive-archimedes-c2uemp (chainguard/plainwords logs), lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o,
+  upbeat-dirac-w16tn9 (logs, a settled waiting list), gta-v5-sound-draft (unrouted proposals), gta-chat46-build and
+  gta-chat31 (GTA logs, leanout.py), dreamy-fermi-vkhutz (gta_story_post.py).
 
 ## Where things stand
 - **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
@@ -157,4 +175,4 @@ Findings, ranked by what they cost a chat:
 - **Open rule requests:** none.
 - **For Claude:** stepcost.py split(), stepcost.routine_words_fault, handover.start_card, handover.routine_faults, handover.floor_faults; ledgers notes/ledger/*.json.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.83% of a week (2026-11-29)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.98% of a week (2026-11-29)
