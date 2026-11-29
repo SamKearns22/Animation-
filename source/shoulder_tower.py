@@ -65,7 +65,8 @@ LEAN = 18.0                # every man tipped a little forward at the hips, so t
 CLIP_LIMIT = 0.04         # share of a head allowed to overlap the body above (the seat pressing on it)
 HEAD_SEAT_LIMIT = 0.15    # tw.on_head men: the seat sits ON the head, pressing into it (Nick's wince); deeper than
 #                           this reads as the head inside the body
-SEAT_ON_HEAD = 0.35       # tw.on_head men: how far (head widths) the head's middle may sit from the seat above it
+SEAT_ON_HEAD = 0.25       # tw.on_head men: how far (head widths) the head's middle may sit from the seat above it
+#                           (chat 27: note 45's pose 0.13-0.19 across the shot; chat 23's rejected pose 0.33-0.35)
 KEY = ((255, 0, 255), (0, 255, 0), (0, 128, 255), (255, 128, 0))   # mask colours: top, sleeve, trousers, shoes
 
 
@@ -378,7 +379,6 @@ class Tower:
             if len(xs):
                 cx, w = (xs[0] + xs[-1]) / 2.0, float(xs[-1] - xs[0] + 1)
                 off = (cx - cam.P(*fr[i + 1].pw)[0]) / w
-                if os.environ.get("TOWER_DEBUG"): print("on_head", t, cx, w, cam.P(*fr[i + 1].pw), off)
                 if abs(off) > SEAT_ON_HEAD:
                     self.clips.append(f'{t:.2f}s man {i + 1}\'s head is {abs(off):.1f} head widths to the '
                                       f'{"right" if off > 0 else "left"} of man {i + 2}\'s seat, not under it')
