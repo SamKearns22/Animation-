@@ -14,3 +14,10 @@ I don't think you were failing, proceed here
 Y. Please update our permenant communication rules to remove the 'locked by Sam'
 Section, I don't need it and I've asked it to be removed before
 
+### 2026-11-29T22:27:25
+You may now pass this to an Opus High chat to analyse and make improvements on visuals and acting note implementation.
+
+Please note that I really don't like the static lips on our 3/4 animation figures -- it was the same with May in Open Wounds. They are long and weird.
+
+Please make sure that Huw is actually looking at the person he's interacting with.
+
