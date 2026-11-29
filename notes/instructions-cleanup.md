@@ -16,9 +16,9 @@ Locked by Sam: no film content changes; every rule and test is kept.
 
 ## Where things stand
 - Rules that bite next: 86 (nothing goes live before Sam's Y), 30, 19.
-- Done: the one-page draft, the short rulebook, guides/rule-history.md, the readers updated; kit tests and handover check run (results in the chat 2 reply).
-- Next (Sonnet): on Sam's Y, merge claude/instructions-cleanup-ch2 into the main line and push; on N, his changes first (Opus, medium).
-- Needs Sam: nothing (Sam: Y, 29 Nov, to make it live).
+- Done: the one-page instructions are live on the main line (chat 3): both branches merged, the waiting-message rule kept word for word in the rulebook, its proof entry and reword allowance added; sentence check, rule proofs and the two named kit tests pass.
+- Next: nothing; the job is finished.
+- Needs Sam: nothing.
 - Read: this file only.
 - Open rule requests: none.
 - For Claude: source/sentences.py FILES and tag_rows; source/ruleproofs.py moved_part, claude_anchors; source/watcher.py SWITCHES.
