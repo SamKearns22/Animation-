@@ -27,6 +27,7 @@ MAP
     python3 source/walking_boat.py still OUT.png [t]
     python3 source/walking_boat.py check
 """
+import contextlib
 import math
 import os
 import subprocess
@@ -342,6 +343,11 @@ class Boat:
                 cover.place_since(n0, cover.mark(), L['deg'], L['pv'], off, img.size,
                                   (int(img.width / B.SS), int(img.height / B.SS)), ROW_GAP * self.row[i])
             lay.append((L, off))
+        mid = []                                 # the near row's depth, as recorded (for the tubes below)
+        if cover.REC[0] is not None:
+            mid = [sum(it['rng']) / 2 for it in cover.REC[0].items
+                   if it.get('kind') == 'person' and it['name'].endswith(' body')]
+        d_row = min(mid) if mid else None
 
         def put(i, nm):
             L, off = lay[i]
@@ -349,7 +355,19 @@ class Boat:
         n = len(self.men)
         far = [i for i in range(n) if self.row[i] == 1]
         near = [i for i in range(n) if self.row[i] == 0]
-        self.tube(cx, cy, a, self.dE_far_tube, ORANGE_D, img, cam, detail=False)
+        def rec_tube(nm, d):                     # patriots5 chat 18: the check knew nothing of the boat, so the near
+            if d_row is None:                    # tube's orange over Gaz's far arm was read as Dean's orange body
+                return contextlib.nullcontext()
+            @contextlib.contextmanager
+            def rec():
+                n0 = cover.mark()
+                with cover.thing(img, nm, d - 0.15, d + 0.15):
+                    yield
+                cover.place_since(n0, cover.mark(), 0.0, (0, 0), (0, 0), img.size,   # drawn large: shrunk as the men
+                                  (int(img.width / B.SS), int(img.height / B.SS)))
+            return rec()
+        with rec_tube("the boat's far side", None if d_row is None else d_row + ROW_GAP + 0.35):
+            self.tube(cx, cy, a, self.dE_far_tube, ORANGE_D, img, cam, detail=False)
         for i in far:
             put(i, 'core')
         for i in far:
@@ -362,7 +380,8 @@ class Boat:
         self.floor(cx, cy + 0.0, a, img, cam)
         for i in near:
             self.lip(i, cx, cy, a, img, cam)
-        self.tube(cx, cy, a, self.dE_near_tube, ORANGE, img, cam)
+        with rec_tube("the boat's near side", None if d_row is None else d_row - 0.35):
+            self.tube(cx, cy, a, self.dE_near_tube, ORANGE, img, cam)
         for i in near:
             put(i, 'arm')
         return cx, cy, a, js, frames, feet

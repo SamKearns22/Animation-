@@ -1415,6 +1415,13 @@ def checks_follow_the_drawing():
     # the chat 16 frames: no false fault left (shot 1 window, shot 4 tower and wall, shot 6 behind Danny, shot 10)
     for t in (2.75, 11.0, 20.0, 40.0):
         items, frame, _ = C.record(F, t)
+        if t == 40.0:          # chat 18: the boat's men recorded once each (no key-colour copies), the boat itself too
+            from collections import Counter
+            twice = [k for k, v in Counter(i['name'] for i in items if i.get('kind') == 'person').items() if v > 1]
+            if twice:
+                out.append(f'40 s: recorded more than once: {twice[:4]}')
+            if "the boat's near side" not in {i['name'] for i in items}:
+                out.append("40 s: the boat's near side not recorded")
         bad = [f'{a["name"]} over {b["name"]}' for a, b, n in C.faults(items, frame)]
         if bad:
             out.append(f'{t} s: {bad[:3]}')

@@ -253,13 +253,15 @@ class Tower:
         clipping check: his head (and hat) and his body. The layer masks come from renders in flat key colours (a
         near leg over the far leg, or a sleeve over a jacket of the same colour, would otherwise leave only
         outlines); the pixels from the real renders."""
+        import cover
         k = self.k[i]
         R = lambda **kw: np.asarray(self._render(sp, j, k, t=t, **kw)[0])
-        core, (nx, ny) = self._render(sp, j, k, legs='far', near_arm=False, t=t)
-        k0 = R(legs='none', near_arm=False, key=True)
-        k1 = R(legs='near', near_arm=False, key=True)
-        k2 = R(legs='none', near_arm=True, key=True)
-        leg_px = R(legs='near', near_arm=False)
+        with cover.unseen():       # patriots5 chat 18: only the whole man (arm_px) is recorded for the clipping check;
+            core, (nx, ny) = self._render(sp, j, k, legs='far', near_arm=False, t=t)   # the part and key-colour
+            k0 = R(legs='none', near_arm=False, key=True)                  # renders (flat green, purple) never
+            k1 = R(legs='near', near_arm=False, key=True)                  # reach the picture, and judged as six
+            k2 = R(legs='none', near_arm=True, key=True)                   # copies of him they put Dean over Gaz
+            leg_px = R(legs='near', near_arm=False)
         arm_px = R(legs='both', near_arm=True)
         m_leg = np.any(k0 != k1, axis=2, keepdims=True)
         m_arm = np.any(k0 != k2, axis=2, keepdims=True)
