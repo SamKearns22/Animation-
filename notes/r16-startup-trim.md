@@ -142,7 +142,7 @@ Findings, ranked by what they cost a chat:
   proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps before first
   work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
 - Branches: same nine as before (logs and old work), none for this job.
-- Handover check: COST line only (get_session has no usage figure; no appcost line recorded).
+- Handover check: FLOOR 95k (answered above); COST: get_session again shows no cost_usd (only context_usage), so no appcost line.
 
 ## Where things stand
 - **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
