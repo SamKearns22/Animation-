@@ -181,12 +181,20 @@ Findings, ranked by what they cost a chat:
 - Branch claude/admiring-galileo-3oorwx (Patriot 5's animatic chat, running now): named, not merged; not R16 work. App cost again none from get_session.
 - Test chats session_01GznaATUV3YzsRd62wEVpy5, session_01GznaAVJfFbot3yq8NJ4Hph, session_01GznaARczTmQ5Je67wVbmJB: done (each replied OK); archive when Sam allows.
 
+## 7. Sam's answers (29 Nov, after the cost model)
+- Q1 Y: six more unused tools blocked in .claude/settings.json (NotebookEdit, EnterWorktree, ExitWorktree, CronCreate,
+  CronDelete, CronList); kit test startup_floor now checks them and that Firecrawl stays allowed (passes). The add-ons
+  stay unblocked (C1 paused). Saving measured by the next fresh chat's floor.
+- Q2, Q3: Sam: "2 and 3 seem just to be about forecasting and therefore aren't effective." Dropped.
+- New ask: "Build a plan for cost reducing in the build stage via more intelligent and organised working" + "And the
+  planning stage." Handed to chat 4 (Opus high, planning), section 6 as its data.
+
 ## Where things stand
 - **Locked by Sam:** no film touched; nothing beyond C2-C4 and the main line's tool blocks without his Y.
 - **Rules that bite next:** back-end proposals explained plainly; No rule without a working check; Every fix for all films.
 - **Done (chat 1, 29 Nov):** start-up measured on three fresh chats (93k -> 55k with the project tool blocks); Patriot 5 cost model by stage and cause; levers measured or marked unproven (section 6). Chat 2 built C2-C4; C1 paused.
-- **Next:** on Sam's answers: Opus medium adds the extra blocks (Q1) and, if Y, the shorter-chat rule (Q2) and the stage forecast (Q3), each with its kit test; the next film's chats then measure floor, steps and cost per chat against 1.9% (Sonnet).
-- **Needs Sam:** Q1 extra tool blocks Y/N; Q2 chats of about 75 steps on the next film Y/N; Q3 a stage cost forecast at planning Y/N.
+- **Next:** chat 4 (Opus high: planning a new way of working): a plan to cut the cost of the planning and building stages by working smarter (section 7), measured on Patriot 5's records, only what is shown to work, reported to Sam with numbered questions; nothing changed before his Y.
+- **Needs Sam:** his answers to chat 4's plan.
 - **Read:** guides/job-packs.md, A tool job; this file, section 6.
 - **Open rule requests:** Q2 would change CLAUDE.md "Chat size" (Sam's rule): exact wording to him before writing.
 - **For Claude:** test chats and branches in section 6; .claude/settings.json permissions.deny; ledger.py, stepcost.py.
