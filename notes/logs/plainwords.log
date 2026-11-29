@@ -54,3 +54,4 @@
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-29 05:04"}
 {"chat": "15c7b59e", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-11-29 05:15"}
 {"chat": "439cd39a", "event": "block", "faults": [["code", "TinyFish"]], "t": "2026-11-29 07:40"}
+{"chat": "37924a16", "event": "block", "faults": [["word", "guard"]], "t": "2026-11-29 07:53"}
