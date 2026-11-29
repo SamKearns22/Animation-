@@ -24,3 +24,6 @@ Are you happy with the results of the job
 ### 2026-11-29T19:31:43
 I believe those checks have been done. I am more concerned about the cost savings.
 
+### 2026-11-29T19:33:20
+You definitely can't get it to a quarter like you promised
+
