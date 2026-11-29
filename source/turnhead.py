@@ -600,7 +600,9 @@ def draw(img, p, sp, t, view, hx, hy):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
         brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick)
         nose(p, f, L, skin, prof)
-        mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, f, L, sp, fx, my))
+        fm, Lm = mouth_frame(f, L)            # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
+        mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
+        #                                       the talking shapes "look fine, you don't need to change that")
     P.hair(img, p, f, L, sp)
     if not sp.get('ears_hidden'):                             # long hair falls over them (Sam, 11 Nov: ears
         ear(p, f, skin)                                       # drawn on top of the hair)
@@ -669,8 +671,43 @@ def brows(p, f, L, col, raise_, frown, thick=0.05):
         p.poly(curve(f.pts([(sgn * u, v) for u, v in uv]), 3), col, None)
 
 
+ARCH = 0.10                      # the mouth's corners sit this far behind its middle (face heights): the lips wrap
+#                                  the teeth's arch, so on a turned face the far corner tucks in behind the cheek
+TURN_MW = 0.20                   # a turned face's CLOSED lips no wider than this (face heights; Huw measured 0.38):
+#                                  Sam 29 Nov, on the closed mouths: "the lips just seem a bit long". 0.27, 0.23 and
+#                                  0.20 tried side by side on both men; the front keeps the measured width
+
+
+class Arch:
+    """The face's frame for the mouth: f, with each point set back by the teeth's arch (ARCH at the corners, none
+    in the middle), so the lips turn with the head as a real mouth does; everything else passes through to f."""
+
+    def __init__(self, f, half_w, depth=ARCH):
+        self.f, self.hw, self.depth = f, max(half_w, 1e-3), depth
+
+    def __getattr__(self, k):
+        return getattr(self.f, k)
+
+    def at(self, u, v, dz=0.0, clamp=True):
+        r = min(1.4, abs(u) / self.hw)
+        return self.f.at(u, v, dz - self.depth * r * r, clamp)
+
+    def __call__(self, u, v):
+        return self.at(u, v)
+
+    def pts(self, uvs):
+        return [self(u, v) for u, v in uvs]
+
+
+def mouth_frame(f, L):
+    """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW."""
+    Lm = dict(L, mw=min(L['mw'], TURN_MW))
+    return Arch(f, Lm['mw'] / 2), Lm
+
+
 def mouth(p, f, L, sp, lip_c, rest):
-    """A turned face's mouth: a talking shape (mouths.draw) narrowed round the head, else rest() (its own lips)."""
+    """A turned face's mouth: a talking shape (mouths.draw) narrowed round the head, else rest() (its own closed lips,
+    drawn on the arch frame: mouth_frame)."""
     m = sp.get('mouth', 'rest')
     if isinstance(m, str) and m.startswith('v:') and m != 'v:rest':
         import mouths
@@ -681,6 +718,41 @@ def mouth(p, f, L, sp, lip_c, rest):
         return True
     rest()
     return False
+
+
+def mouth_seen_faults(with_mouth, without, facing_right=True):
+    """Rule 30 (Sam's repeat note, 29 Nov: "the static lips on our 3/4 animation figures ... long and weird", May in
+    Open Wounds, then Huw and the journalist): a turned face's mouth measured as a viewer sees it, from two pictures
+    of the same head (RGB arrays) drawn with and without its mouth (the mouth is what differs) and the face's skin
+    across the mouth's row. Faults: the mouth longer than LONG_MAX of the face across there, or its far corner within
+    FAR_GAP of the face's width of the far cheek's edge (the lips running round to the silhouette: a front mouth's
+    width carried onto a turned face). Measured on the old drawing: Huw's resting lips 42% of the face, the far
+    corner 7% from the edge; fixed (Arch, TURN_MW): 30% and 17%. -> (faults, numbers)."""
+    a, b = np.asarray(with_mouth, int)[..., :3], np.asarray(without, int)[..., :3]
+    m = np.abs(a - b).sum(2) > 40
+    ys, xs = np.where(m)
+    if len(xs) < 20:
+        return [], {}
+    x0, x1 = int(xs.min()), int(xs.max())
+    row, mid = int(np.median(ys)), (x0 + x1) // 2
+    skin = np.where(np.abs(b[row] - b[row, mid]).sum(1) < 30)[0]
+    skin = skin[np.abs(skin - mid) < 400]
+    if not len(skin):
+        return [], {}
+    face = float(skin.max() - skin.min())
+    gap = float(skin.max() - x1) if facing_right else float(x0 - skin.min())
+    nums = dict(long=(x1 - x0) / face, far_gap=gap / face)
+    out = []
+    if nums['long'] > LONG_MAX:
+        out.append(f'turned mouth too long: {nums["long"]:.0%} of the face across (over {LONG_MAX:.0%})')
+    if nums['far_gap'] < FAR_GAP:
+        out.append(f'turned mouth runs round to the far cheek: its far corner {nums["far_gap"]:.0%} of the face '
+                   f'from the edge (under {FAR_GAP:.0%})')
+    return out, nums
+
+
+LONG_MAX = 0.36                  # a turned mouth no longer than this of the face across at its row
+FAR_GAP = 0.12                   # and its far corner at least this of the face in from the far cheek's edge
 
 
 NAMES = {'front': 'front', 'three': 'three-quarter', 'side': 'side', 'three_back': 'three-quarter behind',

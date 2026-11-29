@@ -176,6 +176,18 @@ def armrest_faults(seat, a, s='R'):
             f'(Sam, note 19, "hover rather than resting")']
 
 
+def armrest_end_faults(seat, spec, back=40.0):
+    """Disgraced chat 4 (Sam 29 Nov: "hands on the chair arms that read as pink balls beside the armrest"). Why
+    armrest_faults passed it: it measures the hand's height on the arm, never where along it; a round hand over the
+    arm's very front end hangs off its corner from any turned camera. A resting hand sits at least `back` units back
+    from the arm's front end."""
+    if not getattr(seat, 'arms', None):
+        return []
+    return [f'{s} hand hangs off the armrest\'s front end: {seat.front - a["hand"][2]:.0f} units back (at least '
+            f'{back:.0f}; Disgraced, Sam 29 Nov)' for s, a in sorted((spec.get('arms') or {}).items())
+            if a.get('rest') is not None and seat.front - a['hand'][2] < back]
+
+
 def realize(sp, seat, spec, lap=True):
     """The joints for views.person: hips on the seat (or rising off it), feet on the floor, arms solved."""
     j = V.standing(sp)
@@ -374,7 +386,17 @@ def spec_armrests_level(sp, seat):
     back with the body's 17 degree lean, so the man looked at the ceiling): the same pose, head turned back up to level."""
     s = spec_armrests(sp, seat)
     s['head_lean'] = 12.0
+    # Disgraced chat 4 (critique hunts 1-2, Sam 29 Nov: "hands on the chair arms that read as pink balls beside the
+    # armrest"): from a camera turned 65 degrees the hand over the arm's FRONT END hangs off its corner, half outside
+    # the arm's shape. Moved back along the top (ARM_BACK) and a little down onto it: the round hand sits inside the
+    # arm's outline, the forearm along it, and reads as resting there (four places tried side by side).
+    for a in s['arms'].values():
+        x, y, z = a['hand']
+        a['hand'] = (x + 8.0, y + 6.0, z - ARM_BACK)
     return s
+
+
+ARM_BACK = 70.0                  # 'armchair, head level': the resting hand this far back from the arm's front end
 
 
 POSES = {
