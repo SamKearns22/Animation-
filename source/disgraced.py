@@ -235,3 +235,8 @@ if __name__ == '__main__':
         frame_at(float(sys.argv[3])).save(sys.argv[2], quality=90)
     else:
         raise SystemExit(__doc__)
+
+
+def picture(t):
+    """the critique tool asks a film for its frame by this name"""
+    return frame_at(t)
