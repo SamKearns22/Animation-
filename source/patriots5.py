@@ -200,7 +200,7 @@ def eyes6(u):
     e = _seg(u, EYES6[k][0], EYES6[k][0] + EYE_MOVE)
     return {key: a.get(key, 0.0) + (b.get(key, 0.0) - a.get(key, 0.0)) * e for key in set(a) | set(b)}
 GEST6 = [(0.0, 'open')] + [(word_at(6, w) - T0['6'] + d, g) for w, d, g in (   # shot 6's hands, each on its word
-    ('watching', -0.1, 'temple'), ('boss', -0.1, 'point'), ('plan', -0.1, 'open'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
+    ('your', -0.1, 'point'), ('boss', 0.1, 'open'), ('plan', -0.25, 'temple'), ('infiltration', -0.45, 'chop'), ('infiltration', 0.0, 'chop2'),
     ('invisible', -0.1, 'wide'), ('authorities', -0.15, 'hush'))]
 
 
@@ -245,12 +245,12 @@ WALL = 0.3                           # note 28: the cell wall's thickness (m; th
 NECK_AT_SILL = 2.06                  # the Patriot's neck (m): his chin just over the outer sill (chat 8)
 
 
-def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL):
+def patriot_at_window(view, t, sp, j, nz=NECK_AT_SILL, dx=0.0):
     """The Patriot on top of the tower at film time t: the tower's own sway (shot 4's, its clock running on through
     the window shots so they agree), his face at the bars at the sway's near end."""
     tt = t - T0['4']
     toward, side = PC.top_sway(tt)
-    px, pd = WIN_X + side, PC.window_depth(tt)
+    px, pd = WIN_X + dx + side, PC.window_depth(tt)
     X, neck_y, s, yaw = _placed(view, sp, j, px, pd, 0.0, nz)
     return _drawer(X, neck_y, s, sp, yaw, j, t), px, pd
 
@@ -576,6 +576,14 @@ def shot5(t):
 # ================================================================================================= shot 6
 
 
+# note 33 (Sam, 29 Nov: "not clear what P is conveying with his acting"): Danny's head hid half the Patriot's face and
+# his talking hand; Danny stands a little left (his palms still on the sill) and the Patriot a little right, so the
+# whole face and every gesture show beside Danny's head (the camera unchanged); each gesture says its words: a point at
+# Danny on "your videos", palms open on "boss", a tap at the temple on "a plan", the chop on "infiltration", spread
+# hands on "invisible", a finger to the mask on "authorities"
+DANNY6_X, PAT6_DX = -0.1, 0.06
+
+
 def shot6(t):
     u = t - T0['6']
     sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=0.55)   # the free hand talks in front
@@ -584,8 +592,8 @@ def shot6(t):
     sp['head_life'] = head_life('patriot')
     nod = 0.18 * max(0.0, math.sin(2 * math.pi * (u - 1.0) / 2.6)) if 1.0 < u < 6.2 else 0.0   # slow nods
     lean = 0.06 * _seg(u, INVISIBLE - 0.3, INVISIBLE + 0.3)          # m nearer the window on "invisible"
-    d = danny_at_sill('cell_behind', t, dict(TOUCHED, smile=0.2), nod=round(nod / 0.04) * 0.04, lean=lean)
-    return cell('cell_behind', t, [patriot_at_window('cell_behind', t, sp, j), d])
+    d = danny_at_sill('cell_behind', t, dict(TOUCHED, smile=0.2), px=DANNY6_X, nod=round(nod / 0.04) * 0.04, lean=lean)
+    return cell('cell_behind', t, [patriot_at_window('cell_behind', t, sp, j, dx=PAT6_DX), d])
 
 
 # ================================================================================================= shots 7, 9, 11
