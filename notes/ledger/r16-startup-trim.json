@@ -520,5 +520,15 @@
    "notes_auto": 0
   }
  ],
- "checks": {}
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-11-29",
+   "spent": 0.83
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 0.83
+  }
+ ]
 }

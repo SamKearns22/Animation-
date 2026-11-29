@@ -131,15 +131,30 @@ Findings, ranked by what they cost a chat:
 - Handover check, answered: RECORD "pre-flight ran on NAME" is a false alarm (the routine-writing line added to
   job-packs.md names `preflight.py`; no pre-flight ran). COST: get_session gave no usage figure again (no appcost line).
 
+## 5. Chat 3 results (29 Nov, Sonnet)
+- **Start-up size: 95k tokens (FLOOR line), still over 90k.** The block took only about 2-3k off (chat 2: 97k). Add-ons
+  still loaded in this chat's own tool list: (a) Firecrawl (mcp__c48b1438...: firecrawl_scrape, firecrawl_search,
+  alexandria_library_read, alexandria_library_search always loaded; ~30 more by name only); (b) claude-code-remote
+  (mcp__claude-code-remote__*, ~30 tools always loaded: sessions, triggers, environment, repos) - the biggest left;
+  (c) the full long instruction text of TinyFish and Claude Docs still sits in the opening message even though their
+  tools are gone. Settings not changed (as told). The ~81k app instructions are the bulk and are not ours to trim.
+- **Next film comparison: not possible yet.** No chat in notes/ledger is dated after 29 Nov (newest rows 29 Nov: patriots5,
+  proposal-route, cost-spike-fix, this job). Nothing to compare for cost per chat (1.9% of a week), steps before first
+  work (17-40 before) or the messages-and-reminders split. Not waiting; no check-ins scheduled.
+- Branches: same nine as before (logs and old work), none for this job.
+- Handover check: COST line only (get_session has no usage figure; no appcost line recorded).
+
 ## Where things stand
 - **Locked by Sam:** no film touched; Firecrawl stays on (Sam uses it for pictures).
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
   check; Every rule and fix is for all films.
 - **Done (29 Nov, chat 2):** C1 add-on block (project only), C2 start card, C3 routine writing, C4 reminders split built, each with its kit test, run
   once and green (section 4). The "unexplained" reminders were mostly a counting fault, now fixed.
-- **Next:** Sonnet chat: once the next film has chats on record, compare its cost per chat with 1.9% of a week and the
+- **Next:** (chat 3 found no new film yet, section 5) Sonnet chat: once a film has chats dated after 29 Nov, compare its cost per chat with 1.9% of a week and the
   start card's steps-to-first-work (ledger start.work_step) with 17-40 before, and its own start-up size under 90k (C1).
 - **Needs Sam:** nothing.
 - **Read:** guides/job-packs.md, A tool job; this file's section 4.
 - **Open rule requests:** none.
 - **For Claude:** stepcost.py split(), stepcost.routine_words_fault, handover.start_card, handover.routine_faults, handover.floor_faults; ledgers notes/ledger/*.json.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.83% of a week (2026-11-29)
