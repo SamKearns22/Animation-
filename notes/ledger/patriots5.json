@@ -15804,6 +15804,1056 @@
    "cost": 1.29,
    "notes": 0,
    "repeats": []
+  },
+  {
+   "date": "2026-11-29",
+   "chat": "e65a0dbf",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.11,
+   "src": "estimate",
+   "sid": "session_01GznaARJ3BTuzWRbrNBUKHB",
+   "steps": 142,
+   "hist_k": 249,
+   "kinds": {
+    "film-file search": 4.0,
+    "tool search": 24.4,
+    "whole-file .py read": 0.3,
+    "page.py": 0.8,
+    "renders": 0.6,
+    "pictures": 7.6,
+    "app tools (chats, files sent)": 0.5,
+    "small shell commands (listing, moving, copying)": 2.1,
+    "tool lookups": 0.2,
+    "reading kit code": 1.9,
+    "reading chat records": 0.1,
+    "running checks and tools": 0.3,
+    "reading notes": 0.2,
+    "Claude's words (thinking and writing)": 35.8,
+    "start-up reading": 17.0,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 8,
+    "tool search": 85,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 24,
+    "other": 27
+   },
+   "split": {
+    "usd": 7.7227,
+    "total": 7.7227,
+    "floor_k": 58,
+    "blocks": {
+     "carried history": 33.2,
+     "Claude's words": 25.2,
+     "start-up floor": 21.8,
+     "new writes": 19.8
+    },
+    "origins": {
+     "Claude's words": 45.9,
+     "start-up floor": 21.8,
+     "result: tool search": 12.6,
+     "result: pictures": 6.7,
+     "result: film-file search": 5.6,
+     "messages and reminders": 5.5,
+     "result: page.py": 1.1,
+     "result: other": 0.7
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 21.8,
+     "writing code": 16.6,
+     "thinking": 15.1,
+     "commands": 10.4,
+     "looking at pictures": 6.7,
+     "reading kit code": 6.6,
+     "git and saving": 3.9,
+     "the app's notices and reminders": 3.2,
+     "start-up and handover tools": 3.0,
+     "messages to Sam": 1.8,
+     "writing notes": 1.8,
+     "our hooks (start-up, checks after each step)": 1.7,
+     "running checks and tools": 1.7,
+     "reading film code": 1.5,
+     "reading notes": 1.4,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "background-job notices": 0.7,
+     "renders": 0.4,
+     "helper and chat prompts": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "reading chat records": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 82,
+    "work_pct": 1.15,
+    "reads": [
+     [
+      "/root/.cache/stills/patriots5-3.40.png",
+      3.2,
+      0.0985
+     ],
+     [
+      "/root/.cache/stills/patriots5-3.20.png",
+      1.6,
+      0.0502
+     ],
+     [
+      "source/page.py",
+      1.7,
+      0.0493
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1.png",
+      1.6,
+      0.0482
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1b.png",
+      1.6,
+      0.0453
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/s1c.png",
+      1.6,
+      0.0448
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/t4.png",
+      1.6,
+      0.0419
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet0.png",
+      1.6,
+      0.0413
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet1.png",
+      1.6,
+      0.0413
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet2.png",
+      1.6,
+      0.0413
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/a_sheet3.png",
+      1.6,
+      0.0413
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/zoom.png",
+      1.6,
+      0.0407
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/b4z.png",
+      1.6,
+      0.039
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scratchpad/g.png",
+      1.6,
+      0.0364
+     ],
+     [
+      "source/patriots5.py",
+      1.1,
+      0.0361
+     ],
+     [
+      "guides/fix-pack.md",
+      0.8,
+      0.0263
+     ],
+     [
+      "notes/learn/acting-weak/README.md",
+      0.8,
+      0.0263
+     ],
+     [
+      "source/kittests.py",
+      0.1,
+      0.0016
+     ],
+     [
+      "../notes/learn/moon-from-face/README.md",
+      0.0,
+      0.0005
+     ]
+    ],
+    "base_pct": 19.3
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 2,
+     "miss": 2,
+     "after show": 4
+    },
+    "other": {
+     "other": 56,
+     "shared:handover.py": 2,
+     "film notes": 8,
+     "shared:still.py": 3,
+     "shared:kittests.py": 8,
+     "shared:notesteps.py": 2,
+     "shared:actcheck.py": 5,
+     "shared:maps.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch --show-current && git log --oneline -3 && git",
+      "",
+      480
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/patriots5-chat25 claude/create-claude-md-oe8z4g && gi",
+      "",
+      1020
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "source/patriots5.py source/patriots5_cast.py notes/patriots5.md",
+      "git checkout -q -b claude/patriots5-chat25-notes && git push -q -u origin claude",
+      "",
+      18763
+     ],
+     [
+      3,
+      "film",
+      "before show",
+      "source/patriots5_cast.py source/patriots5.py",
+      "shot10\\|P10\\|def shot",
+      "",
+      3943
+     ],
+     [
+      5,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAUL6JK9wF8VxKFrqG5 --film patriot",
+      "",
+      11486
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "guides/fix-pack.md notes/learn/acting-weak/README.md",
+      "wc -w guides/fix-pack.md notes/learn/acting-weak/README.md && cat guides/fix-pac",
+      "",
+      6506
+     ],
+     [
+      8,
+      "film",
+      "miss",
+      "source/patriots5.py source/*.py",
+      "moon_on(",
+      "",
+      2402
+     ],
+     [
+      9,
+      "film",
+      "miss",
+      "source/patriots5.py source/still.py",
+      "sed -n 355,381p source/patriots5.py; python3 source/still.py patriots5 3.2 2>&1 ",
+      "",
+      2135
+     ],
+     [
+      12,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 source/still.py patriots5 3.4 --box 330,330,750,620 --after 2>&1 | tail ",
+      "",
+      45
+     ],
+     [
+      14,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "def frame_image\\|^W\\b\\|^H\\b\\|^W, H\\|SIZE",
+      "",
+      956
+     ],
+     [
+      15,
+      "other",
+      "shared:still.py",
+      "source/still.py",
+      "python3 source/still.py patriots5 3.4 --box 380,300,700,640 --after 2>&1 | tail ",
+      "",
+      45
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "^def cell\\b\\|^def cell(\\|^def patriot_at_window\\|^def _drawer",
+      "",
+      2740
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import patriots5 as P from PIL import Image import numpy as np win ",
+      "",
+      4101
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "def night_room",
+      "",
+      944
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "sed -n 1030,1075p places_rooms.py",
+      "",
+      1851
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "^def opening_mask",
+      "",
+      1190
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "moon_on\\|MOON_LIFT",
+      "",
+      322
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "P5\\?\\.moon_on\\|patriots5.moon_on\\|MOON_LIFT",
+      "",
+      103
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "^def kt_\\|^@kit\\|^def test_",
+      "",
+      1951
+     ],
+     [
+      33,
+      "other",
+      "shared:kittests.py",
+      "../notes/learn/moon-from-face ../notes/learn/moon-from-face/bad-patriots5-shot1-",
+      "mkdir -p ../notes/learn/moon-from-face && cp /tmp/claude-0/-home-user-Animation-",
+      "",
+      69
+     ],
+     [
+      34,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --help 2>&1 | head -12",
+      "",
+      35
+     ],
+     [
+      35,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "names\\|only\\|argv",
+      "",
+      233
+     ],
+     [
+      36,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "'--names'\\|--names\\|sys.argv",
+      "",
+      666
+     ],
+     [
+      37,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py --names light_from_behind_not_face,window",
+      "",
+      432
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && python3 -c \" import patriots5 as P ks=sorted(",
+      "",
+      2650
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/s",
+      "",
+      48
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "arm_front",
+      "",
+      414
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "sed -n 160,182p patriots5_tower.py; sed -n 570,660p views_d.py",
+      "",
+      6957
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "behind = \\|'behind'\\]\\|j.get('behind\\|arms_behind\\|behind_head",
+      "",
+      1458
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "depth = \\|depth\\[",
+      "",
+      636
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "def frame",
+      "",
+      313
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "_drawn\\|self.drawn\\|V.person(",
+      "",
+      422
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "sed -n 240,258p shoulder_tower.py",
+      "",
+      1252
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "^FAR_BEHIND",
+      "",
+      144
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "^FAR_ARM_GUARD\\|^RAISED_OVER",
+      "",
+      1570
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "^FAR_ARM_GUARD",
+      "",
+      136
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "arm(p, j2\\|arm_over_head(\\|arms_far\\[",
+      "",
+      2020
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "):\"\nnew=\"    behind = set(j.get(",
+      "",
+      1763
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "far_arm'\\] = \\|\\['far_arm'\\]",
+      "",
+      1297
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "sed -i '384d' views_d.py && sed -n 556,560p views_d.py",
+      "",
+      529
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "sed -i \"560a\\\\ j2['_drawn']['far_arm'] = arms_far[0] # Patriots 5 note 40: which",
+      "",
+      703
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cat >> kittests_body.py <<'EOF' @test def far_arm_stays_far(): \"\"\"Patriot 5 note",
+      "",
+      205
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && sed -n 268,300p shoulder_tower.py",
+      "",
+      2274
+     ],
+     [
+      73,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation-/source && git checkout shoulder_tower.py && python3 - <",
+      "",
+      239
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "clips = \\|self.clips",
+      "",
+      671
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "sed -n 326,346p shoulder_tower.py",
+      "",
+      1341
+     ],
+     [
+      76,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 - <<'EOF' p='shoulder_tower.py'; s=open(p).read() s=s.replace(\"\"\" if bad",
+      "",
+      211
+     ],
+     [
+      78,
+      "other",
+      "shared:notesteps.py",
+      "../source/notesteps.py",
+      "^P10\\|^def _p10\\|^_REST10\\|^def boat_acts\\|^def _q\\|^def _bump",
+      "",
+      3941
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "def patriot(t)",
+      "",
+      3242
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "boat_acts(\\|oh=\\|akbar=",
+      "",
+      458
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "def shot10",
+      "",
+      458
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "oh",
+      "",
+      1715
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/tas",
+      "",
+      31
+     ],
+     [
+      85,
+      "other",
+      "film notes",
+      "guides/job-packs.md guides/fix-pack.md notes/patriots5.md",
+      "\\-\\-span",
+      "",
+      1635
+     ],
+     [
+      86,
+      "other",
+      "film notes",
+      "source/*.py notes/patriots5.md",
+      "'--span'",
+      "",
+      2957
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Patriots 5 notes 40-41: tower near arm is the rig'",
+      "",
+      2
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "^FAR_DROP\\|^NEAR_DROP",
+      "",
+      505
+     ],
+     [
+      97,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py notes/passes/patriots5-acting.json",
+      "usage\\|python3\\|--shot\\|ROW",
+      "",
+      1921
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "real",
+      "",
+      888
+     ],
+     [
+      103,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py",
+      "patriots5.py final",
+      "",
+      204
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "\\.clips",
+      "",
+      191
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "^import sys",
+      "",
+      140
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "tower check",
+      "",
+      309
+     ],
+     [
+      107,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/learn/moon-from-face/",
+      "not just with clips, but with how you thought through the problem and what you'v",
+      "",
+      1
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Patriots 5 notes 39-41 closed in the notes; tower ",
+      "",
+      326
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "PUMP10\\|word_beat",
+      "",
+      335
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "actcheck.py patriots5",
+      "",
+      44
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "tower check",
+      "",
+      9
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "actcheck.py patriots5",
+      "",
+      31
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "actcheck",
+      "",
+      190
+     ],
+     [
+      117,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py",
+      "sys.argv\\|def main\\|def faults\\|def row_measure\\|def measure",
+      "",
+      78
+     ],
+     [
+      118,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py",
+      "sed -n 173,224p source/actcheck.py",
+      "",
+      1878
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "actcheck.py patriots5",
+      "",
+      31
+     ],
+     [
+      120,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py",
+      "tower check",
+      "",
+      24
+     ],
+     [
+      122,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py end --film patriots5 2>&1 | tail -25",
+      "",
+      701
+     ],
+     [
+      123,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^- \\*\\*",
+      "",
+      1929
+     ],
+     [
+      124,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/archive/patriots5-handovers.md story/status.md.tmp stor",
+      "python3 - <<'EOF' p='notes/patriots5.md'; L=open(p).read().split('\\n') old='\\n'.",
+      "",
+      1020
+     ],
+     [
+      125,
+      "other",
+      "film notes",
+      "story/status.md",
+      "printf '%s\\n' \"Patriots 5: chat 25 fixed notes 39-41 (moonlight from behind, tow",
+      "",
+      31
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "handover.py end",
+      "",
+      1574
+     ],
+     [
+      127,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_body.py source/touch.py",
+      "python3 source/maps.py add source/kittests_body.py 2>&1 | tail -1; timeout 300 p",
+      "",
+      1742
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "sed -i '17s/$/ Handover check (chat 25): notes 5,808 words: archive rows 21-25 o",
+      "",
+      84
+     ],
+     [
+      131,
+      "film",
+      "after show",
+      "notes/patriots5.md source/notesteps.py source/patriots5_tower.py",
+      "Patriot\\|nod\\|look",
+      "",
+      2346
+     ],
+     [
+      132,
+      "film",
+      "after show",
+      "source/patriots5_tower.py source/shoulder_tower.py",
+      "'nod'\\|head_tip\\|\\['look'\\]\\|look=",
+      "",
+      1455
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "'(look_up|look_y|look_v|gaze_up|up_look)'",
+      "",
+      469
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "'look_y'\\|'look_v'\\|'look_up'",
+      "",
+      2079
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      458
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "^GEOM\\|^FACE_LOCAL",
+      "",
+      547
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "^GEOM\\|^FACE_LOCAL",
+      "",
+      426
+     ],
+     [
+      142,
+      "film",
+      "after show",
+      "source/patriots5.py source/kittests.py",
+      "tower check FAULT: .*man 7",
+      "",
+      267
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Patriots 5 note 42: the Patriot looks into the win",
+      "",
+      417
+     ],
+     [
+      148,
+      "film",
+      "after show",
+      "source/patriots5_tower.py source/places_rooms.py",
+      "LOOK_IN_TIP\\|moon_behind",
+      "",
+      237
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/e65a0dbf-6f9b-53c4-a157-ba4b881d93ae/scra",
+      "",
+      277
+     ],
+     [
+      151,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/plainwords.py",
+      "python3 source/notesteps.py report 2>&1 | tail -4; echo \"Patriots 5 chat 25 to S",
+      "",
+      596
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
