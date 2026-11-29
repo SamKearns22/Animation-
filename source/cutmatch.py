@@ -12,6 +12,12 @@ named by place, with a marked picture.
 
     python3 source/cutmatch.py FILM_MODULE [--out DIR]     e.g. gta_film (needs SHOTS, FPS, frame_image(t))
     import cutmatch; cutmatch.faults(module, out_dir)       -> ['cut 4->5 (22.30 s): ...', ...]
+
+A NEW camera at the cut (The Patriot 5 note 45, Sam 29 Nov: "Shot 1 DT doesn't flow into shot 2 anymore -- have shot 2
+pick up from exactly where DT leaves off in 1"): the pictures cannot be compared, so each person drawn on both sides
+(views.person) is compared by pose (lean, head, shoulders, elbows, wrists) and face (eyes, brows, lids, smile). This
+was the gap: one chat changed shot 1's end and the check judged only same-camera cuts. A cut where a jump is meant
+(a time jump) is named in the film's CUT_JUMPS (the shot after the cut).
 """
 import importlib
 import os
@@ -65,6 +71,8 @@ def check_cut(frame_image, t_cut, fps, label, out=None):
     if not same:
         return [], False
     bad = cut > JUMP * move + FLOOR
+    if bad.mean() > 0.5:      # The Patriot 5 (29 Nov): two dark cell views have alike ceilings, so the top band called a
+        return [], False      # new camera the same; a glitch moves a part of the picture, never most of it
     faults = []
     if bad.any():
         rows, cols = np.nonzero(bad)
@@ -90,6 +98,53 @@ def check_cut(frame_image, t_cut, fps, label, out=None):
     return faults, True
 
 
+POSE = ('lean', 'head_dy', 'head_lean', 'bob', 'shL', 'shR', 'elL', 'elR', 'wrL', 'wrR')
+FACE = ('wide', 'brow_up', 'lid4', 'smile', 'frown', 'look')
+POSE_TOL = 12.0          # drawing units (a head is about 150) or degrees: what a viewer reads as the same pose
+FACE_TOL = 0.08
+
+
+def _num(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return (float(v),)
+    if isinstance(v, tuple) and all(isinstance(a, (int, float)) for a in v):
+        return tuple(float(a) for a in v)
+    return None
+
+
+def record(film, t):
+    """{who: (pose, face)} for everyone the film draws at t (views.person's calls, the picture thrown away)."""
+    import views as V
+    seen = {}
+    old = V.person
+
+    def spy(img, cam, x, y, s, sp, tt, yaw, joints=None, *a, **k):
+        who = sp.get('who') or sp.get('name') or '?'
+        j = joints or {}
+        seen[who] = ({key: _num(j[key]) for key in POSE if key in j and _num(j[key]) is not None},
+                     {key: _num(sp[key]) for key in FACE if key in sp and _num(sp[key]) is not None})
+        return old(img, cam, x, y, s, sp, tt, yaw, joints, *a, **k)
+    V.person = spy
+    try:
+        film.frame_image(t)
+    finally:
+        V.person = old
+    return seen
+
+
+def compare(a, b):
+    """The parts of one person's pose and face that jump between two records: [(part, size)]."""
+    out = []
+    for i, tol in ((0, POSE_TOL), (1, FACE_TOL)):
+        for key in set(a[i]) & set(b[i]):
+            d = max(abs(p - q) for p, q in zip(a[i][key], b[i][key]))
+            if d > tol:
+                out.append((key, round(d, 2)))
+    return sorted(out, key=lambda kv: -kv[1] / (POSE_TOL if kv[0] in POSE else FACE_TOL))
+
+
 def faults(mod, out=None, only=None):
     res = []
     shots = mod.SHOTS
@@ -99,6 +154,13 @@ def faults(mod, out=None, only=None):
         if only and lab not in only:
             continue
         f, same = check_cut(mod.frame_image, sb, fps, lab, out)
+        if nb not in set(getattr(mod, 'CUT_JUMPS', ())):     # every cut: a person's pose, whatever the camera
+            before, after = record(mod, sb - 1.0 / fps), record(mod, sb)
+            for who in sorted(set(before) & set(after)):
+                jumps = compare(before[who], after[who])
+                if jumps:
+                    f.append(f'{lab} ({sb:.2f} s): {who} does not carry on from where shot '
+                             f'{na.split()[-1]} left them: ' + ', '.join(f'{k} {v}' for k, v in jumps[:6]))
         res += f
         if not f:
             print(f'cutmatch: {lab} ({sb:.2f} s): ' + ('same camera, clean' if same else 'a new camera (a real cut)'))

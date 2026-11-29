@@ -352,13 +352,10 @@ LOOK_UP = 14.0          # actcheck (chat 25, head 0.31): on the last look his he
 HOLD_HEAD = dict(x=64.0, y=-92.0, z=50.0)                 # note 18: the palms at his cheekbones (torso frame)
 
 
-def shot1(t):
-    """Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
-    (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath
-    shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into
-    the hands; the hands go back to his lap before "Danny?" (shot 2 starts there)."""
+def danny1(u):
+    """Danny in shot 1 at u seconds: (lean, head drop, face, pose(j), head turn). Note 45 (Sam, 29 Nov): shot 2
+    starts from exactly this at the cut (danny1(shot 1's length)), so the two are one drawing, never two copies."""
     import views as VV
-    u = t - T0['1']
     i, o = SIGH['inhale'], SIGH['exhale']
     up, down = _seg(u, *i), _seg(u, *o)
     hold = 1 - _seg(u, POP - 0.35, POP + 0.25)                 # hands at his head until the pop
@@ -393,9 +390,19 @@ def shot1(t):
         if searching > 0.5:
             face.update(frown=0.0, brow_up=PC.SAD['brow_up'] + 0.02 * searching, wide=0.0)   # searching, open, not cross
             face['mouth'] = 'v:MBP' if upward < 0.5 else 'v:etc'
-    draw, rx, rd = danny_seated('cell_front', t, lean, head, face,
-                                pose=lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt),
-                                head_turn=LOOK_TURN * look if jolt > 0.05 else 0.0)   # note 24: the head turns with the eyes
+    pose = lambda j: _startle(VV, _hold_head(VV, j, up, down, hold), jolt)
+    return lean, head, face, pose, (LOOK_TURN * look if jolt > 0.05 else 0.0)
+
+
+def shot1(t):
+    """Note 18 (Sam, 29 Nov): the sigh front on, his head held in his hands, sighing downwards. Little forward lean
+    (a deep lean from the front squashes the flat body: "compressing into itself ... cardboard cutout"); the breath
+    shows in the shoulders (up on the breath in, down past rest on the long breath out) and the head sinking into
+    the hands; the hands go back to his lap before "Danny?" (shot 2 starts there)."""
+    import views as VV
+    u = t - T0['1']
+    lean, head, face, pose, turn = danny1(u)
+    draw, rx, rd = danny_seated('cell_front', t, lean, head, face, pose=pose, head_turn=turn)
     actors = [(draw, rx, rd)]
     if u >= POP:                                             # his head pops up from below the sill, overshoots
         k = _seg(u, POP, POP + 0.14)
@@ -453,6 +460,22 @@ def shot2(t):
     import stepup as SU
     u = t - T0['2']
     sp, j, R, heading, feet, planted = PCell.climb(u)
+    # Note 45 (Sam, 29 Nov): "have shot 2 pick up from exactly where DT leaves off in 1 and give him some energy and
+    # speed as he moves up": the cut starts on shot 1's last drawing of him (pose, head, hands, face), and the quick
+    # rise (BEATS 'stand') carries him out of it; checked by cut_match (cutmatch.py) at every cut he spans.
+    a0 = PCell.BEATS['stand'][0]
+    w = _seg(u, a0 - 0.1, a0 + 0.25)
+    if w < 1:
+        import moves as MV
+        l1, h1, f1, pose1, _ = danny1(T0['2'] - T0['1'])
+        f1, j1 = PCell.seated(f1, l1, h1)[:2]
+        j1 = pose1(j1)
+        j = MV.mix_poses(j1, j, w)
+        m = _seg(u, 0.0, a0 + 0.1)                           # the face: only its settings (numbers), never colours
+        sp = dict(sp, **{k: v + (sp[k] - v) * m for k, v in f1.items() if k in sp and type(v) is float
+                         and type(sp[k]) in (float, int)})
+        if m < 0.5 and 'mouth' in f1:
+            sp['mouth'] = f1['mouth']
     sp['head_life'] = head_life('tommo')
     room = SU.Room(D, 'cell_side', sp['height'])
     X, neck_y, s, yaw, j = SU.place(room, j, R, heading, feet, planted)
