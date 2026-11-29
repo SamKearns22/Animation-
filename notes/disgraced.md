@@ -56,3 +56,10 @@ Screenplay and title: given 29 Nov 2026 (the film's start: kit tests, rule 90)
 - "Return to the opening two-shot. Exasperated journalist, hands shaping ": Humpback whale (one model in metres, drawn flat in house style from ANY view and [`source/whale.py` (`draw(cam, pose, pattern, t, flap, beat, ]; Seated lower body as one shape (R7, 25 Nov; Sam's "No bum/circular knees"): the  [`source/views.py` (`seated_lower`, `seated_knee_over`, `r7_o]
 - "Small silence. Hugh: "Really, really good broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
 - "Sam records every voice. Voices only, no sound effects.": The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
+
+
+## Handover extras (chat 2)
+Open rule requests: none.
+Branches named, not merged (they hold only log files or other films' work, nothing for this film): claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/instructions-cleanup-ch2, claude/cool-mccarthy-iu3mp2, claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.1% of a week (2026-11-29)
