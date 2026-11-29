@@ -548,8 +548,11 @@ def final(out, small=False, span=None):
 def caption_at(t):
     """The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
     (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles")."""
+    import re
     import subtitles as SUB
-    return SUB.caption_at(LINES, t)
+    c = SUB.caption_at(LINES, t)
+    # Sam, 29 Nov: "Make blood subtitle say b***** (bloody)": the spoken word stays, the subtitle is starred
+    return re.sub(r'\bblood(y)?\b', 'b*****', c) if c else c
 
 
 def main(argv):
