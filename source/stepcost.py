@@ -754,7 +754,7 @@ def start(path, film=None):
             'base_pct': round(100 * base / total, 1) if total else 0.0}
 
 
-SHOW = re.compile(r'(?:^|[;&|\n(]\s*)(?:cd \S+ && )?python3?\s+\S*page\.py\s+[\w-]+\s+show\b')    # a finder call (page.py FILM show ...)
+SHOW = re.compile(r'(?:^|[;&|\n(]\s*)(?:cd \S+ && )?python3?\s+\S*page\.py\s+[\w-]+\s+(?:show|find)\b')    # a finder call (page.py FILM show/find ...; find counts too, R16)
 WHY = 120                                           # characters Claude wrote just before a search: its reason
 MISS = 10                                            # film searches within 10 calls after a show: the show missed
 NOTES_RE = re.compile(r'notes/[\w./-]*\.md')

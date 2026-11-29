@@ -119,12 +119,43 @@ reach (6 of 9 of Sam's still faults). With section 6's floor cut (~10%), Patriot
 points over 15%. Statement Two: what would close it is not yet known; the next film built this way, measured by its
 ledger, is the test.
 
+## 9. The code lookup made to reach the whole project (chat 4, 29 Nov, Sam's word)
+Sam (29 Nov), his words: "This job has been run multiple times. On the 27th I was assured the code lookup could now
+reach 100% of the project and that hand searching was no longer necessary. Before we go onto anything else, this needs
+to be assured." A note given before (rule 30): why the first fix failed, then the fix.
+**Why it failed:** R12 (26 Nov) made page.files reach only what a film's code imports (148 of 362 files for Patriot 5;
+none for a new film with no code); checks run from outside (blankcheck, eyesread, whophotos, unison) and kit not yet
+used stayed hidden. R14's health check measured reach against that same import list, so it said "working". Its
+real-use test was mostly the finder's own trial runs (9 of 12 "fixes" were kit tests and still.py). No pack told
+planning or building chats to use the finder; its reminder fired only on film-code searches. Patriot 5: 1,269 of 1,968
+planning and building calls were hand searches; page.py used 4 times.
+**Fixed (all films):** page.files reaches every file in source/ (362 of 362; a new film too); find(..., 'all') (the
+CLI `find`) searches it with rarer words weighted, the def's and file's names double, each file's MAP and more of each
+docstring (kept out of the notes page, which stays under 15%); show keeps a notes round's old ranking on the film and
+its kit and lists up to 3 hits from the rest of the project ("elsewhere in the project"), still under 45 lines.
+toolhealth: reach measured against every file; real-use counts only real drawing fixes. finderwarn: one line at the
+first hand search of shared code too; `find` counts as using the finder. job-packs: Plan, Build and A tool job open
+with "Find code in ONE step". **Measured:** building questions 10 -> 22 of 27 in the top 3; last week's 12 real notes
+12 of 12 (unchanged); Sam's note 15 now leads to eyesread. Kittest finder_reaches_whole_project: fails on the old
+finder naming each fault (214 out of reach, 362 for a new film, 10/27, note 15), passes now; the 10 tests touching
+the change pass (4 min).
+**Not done (Sam's call):** the reminder warns, it does not stop a hand search (his 17 Nov pick); 6 of 29 notes rounds
+this week still searched by hand. Asked whether it should stop the search instead.
+
+Handover check answered (chat 4):
+finder reach: page.py (tool job: the finder's own code, reached from the tool health line, not a film note)
+finder reach: toolhealth.py (tool job: the finder's health check, named by its own printed line)
+ NOT SENT "picture before it was sent to you": my words about Sam's stills, no
+file meant. Branch claude/vigilant-mendel-jstxim: another chat's live work (one wait per render, waitcheck), pushed by
+that chat itself; not merged here. No app cost figure (get_session has no usage figure).
+
 ## Where things stand
 - **Locked by Sam:** no film touched; nothing beyond C2-C4 and the main line's tool blocks without his Y.
 - **Rules that bite next:** 86 (back-end proposals explained plainly), 13 (no rule without a working check), 85 (cost watch).
 - **Done (chat 4, 29 Nov):** section 8: three causes of planning and building steps found in Patriot 5's records (hunting for code, still faults Sam caught that checks now catch, new camera views priced as free); finder replay 10 -> 21 of 27 (notes/learn/kit-finder/); 12 still-fault kit tests pass; no saving proven yet in % of a week.
-- **Next:** on Sam's Y, a building chat (Opus medium: building from a clear plan) builds what he picked: 1 the finder over all shared files, 2 the still gate, 3 the plan's rough of every camera (a job-pack and template change); each with its kit test. Without a Y, nothing.
-- **Needs Sam:** Y/N to the three changes in chat 4's message.
+- **Done too (Sam's word, 29 Nov):** change 1, the lookup over the whole project, built and tested (section 9).
+- **Next:** on Sam's Y, a building chat (Opus medium: building from a clear plan) builds 2 the still checks before Sam and 3 the plan's rough of every camera; each with its kit test. Without a Y, nothing.
+- **Needs Sam:** Y/N to changes 2 and 3; Y/N to the reminder stopping a hand search (section 9).
 - **Read:** guides/job-packs.md, A tool job; this file, section 8.
 - **Open rule requests:** Q2 of section 6 (chat size) dropped by Sam; none open.
 - **For Claude:** no app cost figure for chat 4 (get_session has no usage in external_metadata; appcost not recorded). Push sent at handover. page.py files()/find(), rough.py board, cover.py --set, blankcheck, eyesread, whophotos; prototype notes/learn/kit-finder/kitfind_proto.py.
@@ -189,4 +220,4 @@ Chat 17 (2.38) was mostly making checks follow the drawing (20 pre-flight faults
 pieces already exist (the kit catalogue covers the brief before the plan), stills right before Sam sees them, checks
 that do not misjudge drawings. These are not proven; each needs a film to test on.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.76% of a week (2026-11-29)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.56% of a week (2026-11-29)

@@ -1,3 +1,7 @@
 2026-11-29T03:10:13	6	20.0	cover.py:130	patriot arm drawn over Danny's head	QPH8R2zi	cover.py,patriots5_cast.py,patriots5.py,views_d.py
 2026-11-29T04:21:18	8	40.0	patriots5_cast.py:418	Dean body drawn over Gaz armR	6tJxZP6a	patriots5_cast.py,patriots5_tower.py,body.py
 2026-11-29T09:11:40	1	2.7	faces.py:117	when Tomo goes to the window make contact with the middle of the window, misses it by a bit	Tng6d1w1	faces.py,patriots5_tower.py,patriots5_cast.py,patriots5.py
+2026-11-29T11:02:43	-	-	shoulder_tower.py:441	men stacked on shoulders, a tower	HyntKx79	shoulder_tower.py,patriots5_cast.py,patriots5_tower.py
+2026-11-29T11:11:24	-	-	patriots5_cast.py:90	Danny's eyes straight-on seem like dark pits	HyntKx79	patriots5_cast.py,patriots5.py,facehouse_c.py,facepick.py,eyesread.py,kittests_body.py,gta_opener.py
+2026-11-29T11:11:28	-	-	patriots5.py:490	the blankness behind the boat	HyntKx79	patriots5.py,patriots5_cast.py
+2026-11-29T11:11:32	-	-	places.py:435	why is the prison on stilts	HyntKx79	places.py,cover.py,preflight.py,stepcost.py,figure.py,rap.py,kittests_body.py

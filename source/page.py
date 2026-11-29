@@ -44,7 +44,8 @@ People (item 4, 14 Nov): the page carries each person's description from story/F
 story/FILM-places.txt (its line number, view, kind and name), so a note on a place finds its line. Moves (item 7, chat 7): one line per move from story/FILM-moves.txt
 (shot, who, the line), so a note on a move finds its line.
 """
-import glob, os, re, subprocess, sys
+import glob
+import math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -102,7 +103,17 @@ def files(film):
             if m not in seen and m not in others:
                 seen.add(m); todo += parts.family(os.path.join(HERE, m + '.py'))   # its parts' imports are followed too
     shared = sorted(os.path.join(HERE, m + '.py') for m in seen - {os.path.basename(f)[:-3] for f in mine} - {'page'})
-    return mine + [x for f in shared for x in parts.family(f)]
+    reach = mine + [x for f in shared for x in parts.family(f)]
+    files.reach = {os.path.basename(f) for f in reach}       # find(): the film and its kit come first (R16)
+    # R16 (Sam, 29 Nov: "I was assured the code lookup could now reach 100% of the project"): every other file too, so a
+    # check run from outside (blankcheck, eyesread, whophotos), kit the film has not used yet, and a new film with no
+    # code at all are found in one step. Order: the film, what it imports, the rest of the kit, other films, the tests
+    # (find() weighs the last two down, so the film and its kit still win a tie).
+    got = set(reach)
+    rest = [f for f in sorted(glob.glob(os.path.join(HERE, '*.py'))) if f not in got]
+    kind = lambda f: 2 if os.path.basename(f).startswith('kittests') or f == os.path.abspath(__file__) else \
+        1 if os.path.basename(f)[:-3] in others else 0
+    return reach + sorted(rest, key=lambda f: (kind(f), f))
 
 
 def tokens(text):
@@ -119,8 +130,12 @@ def build(film):
     for f in files(film):
         src = open(f, encoding='utf-8').read()
         code += src if f in mine else ''          # the saving printed is against the film's own code, as before
-        sec = f'\n## {os.path.basename(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src))
-        (parts if f in mine else shared).append(sec)
+        if f in mine:                             # R16: the page a round reads keeps the short lines (under 15%);
+            parts.append(f'\n## {os.path.basename(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src, False)))
+            shared.append(f'\n## +{os.path.basename(f)} (more of the same file, for a whole-project find)\n' +
+                          '\n'.join(_codemap(src)))   # the long lines go to the map nobody reads whole
+        else:
+            shared.append(f'\n## {os.path.basename(f)} ({src.count(chr(10))} lines)\n' + '\n'.join(_codemap(src)))
     import people                                 # item 4: each person's description lines (story/FILM-people.txt)
     ppl = people.lines(film)
     if ppl:
@@ -145,14 +160,20 @@ def build(film):
     return out, tokens(page), tokens(code)
 
 
-def _codemap(src):
+def _codemap(src, long=True):
     """codemap.py's lines, made here (one process for ~110 files): every top-level def and class with its line and
     first docstring line, and each UPPER-CASE table."""
     import ast
-    out = []
-    for n in ast.parse(src).body:
+    out, tree = [], ast.parse(src)
+    doc = ' '.join((ast.get_docstring(tree) or '').split())   # R16: the file's own opening words (its MAP), searched too
+    if doc and long:
+        out.append(f'- 1: (the file) {re.sub(r"^MAP ", "", doc)[:600]}')
+    for n in tree.body:
         if isinstance(n, (ast.FunctionDef, ast.ClassDef)):
-            doc = (ast.get_docstring(n) or '').strip().split('\n')[0][:110]
+            full = (ast.get_docstring(n) or '').strip()
+            doc = full.split('\n')[0][:110]
+            more = ' '.join(full.split())[len(doc):240].strip()      # R16: the rest, for a whole-project find only
+            doc += f' ¦ {more}' if more and long else ''
             out.append(f'- {n.lineno}: `{"class " if isinstance(n, ast.ClassDef) else ""}{n.name}` {doc}')
         elif isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id.isupper():
             out.append(f'- {n.lineno}: {n.targets[0].id} (data)')
@@ -222,22 +243,70 @@ def stale(film):
     return any(os.path.getmtime(f) > os.path.getmtime(p) for f in src)
 
 
-def find(film, note, n=5):
+def find(film, note, n=5, scope='film'):
+    """A note's words against the map: [(score, FILE:LINE, what)], best first.
+    scope 'film' (show, a round of Sam's notes): the film's own files, the kit they import and its story lists,
+    scored as before R16 (how many of the note's words a def's first doc line holds), so a round finds what it did.
+    scope 'all' (R16, Sam 29 Nov: the lookup must reach 100% of the project): every file in source/; rarer words count
+    more, a word in the def's or the file's name counts double, each file's opening MAP and more of each docstring
+    are searched; outside the film's reach a hit counts 1 (the kit; 0.7 lost 2 of 27 building questions), 0.5
+    (other films), 0.4 (tests)."""
     p = page_path(film)
     if stale(film):
         build(film)
-    want, cur, grp, hits = _note_words(note), '', '', []
+    files(film)                                  # sets files.reach for this film (stale() may have run another)
+    near = files.reach | {os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'story', f'{names(film)[1]}-*.txt'))}
+    want, cur, grp, rows = _note_words(note), '', '', []
+    if not want:
+        return []
     for ln in [x for q in (p, shared_path(film)) for x in open(q, encoding='utf-8')]:
         if ln.startswith('## '):
             cur, grp = ln[3:].split()[0], ''
         if ln.startswith('### '):
             grp = ln[4:]
         m = re.match(r'- (\d+): (.*)', ln)
-        if m and want:
-            score = len(want & _words((grp + ' ' + m.group(2)).replace('_', ' ')))
-            if score:
-                hits.append((score, f'{cur}:{m.group(1)}', (grp + ': ' + m.group(2))[:100]))
+        if not m:
+            continue
+        txt = m.group(2)
+        if scope == 'film' and cur.startswith('+'):
+            continue
+        if scope != 'film':
+            if not cur.startswith('+') and cur in {os.path.basename(f) for f in own_files(film)}:
+                continue
+            cur = cur.lstrip('+')
+        if scope == 'film':
+            if cur in near and not txt.startswith('(the file)'):
+                short = txt.split(' ¦ ')[0]
+                sc = len(want & _words((grp + ' ' + short).replace('_', ' ')))
+                if sc:
+                    rows.append((sc, f'{cur}:{m.group(1)}', (grp + ': ' + short)[:100]))
+            continue
+        name = re.findall(r'`(?:class )?(\w+)`', txt)
+        rows.append((cur, m.group(1), grp, txt.replace(' ¦ ', ' '), _words((grp + ' ' + txt).replace('_', ' ')),
+                     _words(' '.join(name).replace('_', ' ') + ' ' + re.sub(r'\.\w+$', '', cur).replace('_', ' '))))
     mine = {os.path.basename(f) for f in own_files(film)}
+    if scope == 'film':
+        return sorted(rows, key=lambda h: (-h[0], h[1].split(':')[0] not in mine))[:n]
+    key = ('df', p, os.path.getmtime(p), len(rows))
+    if key not in _CACHE:
+        df = {}
+        for r in rows:
+            for w in r[4] | r[5]:
+                df[w] = df.get(w, 0) + 1
+        _CACHE[key] = df
+    df, N = _CACHE[key], max(len(rows), 1)
+    others = {m + '.py' for m in _film_mods()} - mine
+    hits = []
+    for cur, ln, grp, txt, w, nw in rows:
+        got = want & (w | nw)
+        if not got:
+            continue
+        score = sum(math.log(1 + N / df.get(x, 1)) * (2 if x in nw else 1) for x in got)
+        # R16: the film and the kit it uses keep the lead (last week's 12 real notes: 12 of 12 with the old reach,
+        # 8 of 12 when the whole project counted the same); the rest of the kit, other films and the tests only win
+        # when they match clearly better (what a build needs that the film has not used yet)
+        score *= 1 if cur in near else 0.4 if cur.startswith('kittests') or cur == 'page.py' else 0.5 if cur in others else 1
+        hits.append((round(score, 2), f'{cur}:{ln}', (grp + ': ' + txt)[:100] if grp else txt[:100]))
     return sorted(hits, key=lambda h: (-h[0], h[1].split(':')[0] not in mine))[:n]
 
 
@@ -282,7 +351,7 @@ def _deep(film, want, seen):
     or, when the note asks for more or less of something, a table's key holds one of its words. -> [(0, where, name)]."""
     size, things = (want & SIZE) or not show.gate, want - SIZE
     out = []
-    for f in files(film):
+    for f in [x for x in files(film) if os.path.basename(x) in files.reach]:   # R16: the film's reach, as before
         lines, defs, blocks, lw = _parsed(f)
         for ln, (end, name) in {**blocks, **defs}.items():
             where = f'{os.path.basename(f)}:{ln}'
@@ -372,7 +441,7 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
     note's words (one line either side). Runners-up get their first lines; the rest are listed as FILE:LINE.
     shot/at (the notes table's columns) add a second count: defs named for the shot, lines naming it in quotes."""
     want = _note_words(note)
-    hits = find(film, note, 12)
+    hits = find(film, note, 12, 'film')
     sh, msg = _shot_of(film, shot, at) if (shot or at is not None) else ([], '')
     show.msg = msg
     quoted = re.compile('|'.join(rf"""['"]{re.escape(n)}['"]""" for n in sh)) if sh else None
@@ -442,6 +511,16 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
                 take = sorted((sorted(k for k in must if ln <= k <= end) + rest)[:room])
         out.append((f'{where}  {what}', [(k, lines[k - 1]) for k in take]))
         left -= len(take) + 1
+    # R16: the rest of the project is reached too: its best matches outside the film's reach, listed (never opened)
+    shown = {w for h, _ in out for w in [h.split()[1] if h.startswith('also') else h.split()[0]]}
+    proj = [h for h in find(film, note, 10, 'all') if h[1].split(':')[0] not in files.reach and h[1] not in shown][:3]
+    size = lambda: sum(len(r) + 1 for _, r in out)
+    for sc, where, what in proj:                  # each takes the place of the film's last listed runner-up if needed,
+        while size() + 1 > budget + 4 and any(h.startswith('also') and '(elsewhere' not in h for h, _ in out):
+            out.pop(max(i for i, (h, _) in enumerate(out) if h.startswith('also') and '(elsewhere' not in h))
+        if size() + 1 > budget + 4:               # so the answer stays under budget + 5 lines (bar: <45 at 40)
+            break
+        out.append((f'also {where}  (elsewhere in the project) {what[:80]}', []))
     return out
 
 
@@ -481,7 +560,7 @@ def main(a):
         return 0
     if len(a) > 2 and a[1] == 'find':
         n = int(a[a.index('-n') + 1]) if '-n' in a else 5
-        for s, where, what in find(a[0], a[2], n):
+        for s, where, what in find(a[0], a[2], n, 'film' if '--film' in a else 'all'):   # R16: the whole project
             print(f'{where}  ({s}) {what}')
         return 0
     out, pg, code = build(a[0])
