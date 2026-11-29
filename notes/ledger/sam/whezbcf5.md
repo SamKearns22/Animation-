@@ -30,3 +30,6 @@ You definitely can't get it to a quarter like you promised
 ### 2026-11-29T19:34:23
 Do we not already have that data from other films?
 
+### 2026-11-29T19:36:05
+Can we clean up the drawing tools or improve them to be cheaper?
+
