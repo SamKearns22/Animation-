@@ -500,31 +500,27 @@ _REST10 = ((-60.0, 380.0, 60.0), 'fist')
 # 23's ten keys snapped every 0.2-0.3 s to beat actcheck's numbers. Now choreographed from the line, "stumbling yet
 # sincere" (Sam, 27 Nov): five held poses, each move eased in and out, a small move the other way before each big
 # one (anticipation), an overshoot that settles after it (follow-through), the right hand a beat behind the left.
-_UP10 = {'L': ((-85.0, -255.0, 290.0), 'palm'), 'R': ((90.0, -300.0, 330.0), 'palm')}      # "Akbar": the hands up
+# Note 43 (Sam, 29 Nov, the line beat by beat): "'Oh!' - eyes go wide and 'caught in the act'. 'Um' - looks left
+# and right, eyes still wide. 'Allahu Akbar' - looks directly at camera, raises right hand in the air, as though making
+# a political statement." The moves stay held and eased (note 41).
+TO_CAMERA10 = -45.0      # head yaw (added to his 45) that faces him straight at the camera
+_LOW10 = {'L': ((-70.0, 330.0, 90.0), 'fist'), 'R': ((70.0, 330.0, 90.0), 'fist')}             # hands low, frozen
+_WIDE10 = dict(brow_up=0.09, lid4=0.0, wide=1.0)
 P10 = [('oh', 0.0, {'L': _REST10, 'R': ((60.0, 380.0, 60.0), 'fist')}, dict(brow_up=0.0), 0.0, 0.0, 0.2),
-       # "Oh": caught. Up to his chest, palms out, a little too far, eyes wide on the officers, head back
-       ('oh', 0.0, {'L': ((-95.0, 20.0, 220.0), 'palm'), 'R': ((95.0, -20.0, 260.0), 'palm')},
-        dict(brow_up=0.08, lid4=0.0, wide=1.0, look=1.0), 0.0, -0.2, 0.32),
-       ('oh', 0.32, {'L': ((-90.0, 45.0, 205.0), 'palm'), 'R': ((90.0, 10.0, 245.0), 'palm')},    # settles
-        dict(brow_up=0.07, lid4=0.0, wide=0.8, look=1.0), 0.0, -0.12, 0.2),
-       # "uh": stalling. The right hand drifts to his chin, a finger up; the left sinks; eyes off to the crew, thinking
-       ('oh', 0.45, {'L': ((-60.0, 200.0, 140.0), 'fist'), 'R': ((60.0, -150.0, 200.0), 'point')},
-        dict(brow_up=0.05, lid4=0.25, look=-0.6, lopsided=0.6), 10.0, -0.25, 0.45),
-       # the idea arrives: a small gathering breath down before the rise (anticipation)
-       ('akbar', -1.0, {'L': ((-90.0, 150.0, 180.0), 'palm'), 'R': ((95.0, 120.0, 200.0), 'palm')},
-        dict(brow_up=0.04, lid4=0.1, look=1.0), 0.0, 0.1, 0.22),
-       # "Allahu": a slow, sincere rise, palms up, opening out, presenting it to the officers
-       ('akbar', -0.75, {'L': ((-145.0, -60.0, 245.0), 'palm'), 'R': ((150.0, -85.0, 265.0), 'palm')},
-        dict(brow_up=0.07, lid4=0.0, look=1.0), 0.0, 0.15, 0.6),
-       # "Akbar!": the commit: up over his head, a touch past, eyes shut tight, chin up
-       ('akbar', -0.12, {'L': ((-80.0, -290.0, 300.0), 'palm'), 'R': ((85.0, -335.0, 340.0), 'palm')},
-        dict(brow_up=0.09, lid4=0.85, smile=0.3), 5.0, 0.35, 0.34),
-       ('akbar', 0.22, _UP10, dict(brow_up=0.09, lid4=0.85, smile=0.3), 5.0, 0.3, 0.3),        # settles, held
-       ('akbar', 0.52, {'L': ((-88.0, -245.0, 290.0), 'palm'), 'R': ((93.0, -290.0, 330.0), 'palm')},   # held on,
-        dict(brow_up=0.09, lid4=0.85, smile=0.3), 5.0, 0.28, 0.55),                             # sinking a hair
-       # then one eye opens: did it work? A sly look back at his crew, the hands drifting down a little
-       ('akbar', 1.05, {'L': ((-75.0, -170.0, 275.0), 'palm'), 'R': ((95.0, -270.0, 325.0), 'palm')},
-        dict(brow_up=0.0, lid4=0.45, look=-1.0, lopsided=0.5), -20.0, 0.1, 0.5)]
+       # "Oh!": caught in the act: eyes wide, a small start back, the hands jump a little and freeze
+       ('oh', 0.0, _LOW10, dict(_WIDE10, look=1.0), 0.0, -0.25, 0.2),
+       ('oh', 0.2, _LOW10, dict(_WIDE10, look=1.0), 0.0, -0.15, 0.2),                            # settles, frozen
+       # "Um": looks left, then right, eyes still wide (his head with them)
+       ('oh', 0.35, _LOW10, dict(_WIDE10, look=-1.0), -25.0, -0.1, 0.28),
+       ('oh', 0.7, _LOW10, dict(_WIDE10, look=1.0), 25.0, -0.1, 0.32),
+       # "Allahu Akbar": straight at the camera, the right fist up into the air, across his chest towards the camera
+       # and up (his right shoulder is the far one from this side: straight up, the arm hid behind his head); the left stays low
+       ('akbar', -0.95, {'L': _LOW10['L'], 'R': ((-30.0, -330.0, 290.0), 'fist')},
+        dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.75),
+       ('akbar', -0.2, {'L': _LOW10['L'], 'R': ((-35.0, -380.0, 310.0), 'fist')},                  # up on "Akbar"
+        dict(brow_up=0.05, lid4=0.1, frown=0.04, look=0.0), TO_CAMERA10, 0.1, 0.3),
+       ('akbar', 0.1, {'L': _LOW10['L'], 'R': ((-32.0, -365.0, 300.0), 'fist')},                  # settles, held
+        dict(brow_up=0.04, lid4=0.15, frown=0.03, look=0.0), TO_CAMERA10, 0.05, 0.3)]
 P10_STAGGER = 0.1        # the right hand starts this share of each move after the left
 
 
@@ -638,6 +634,8 @@ def boat_acts(oh=None, akbar=None):
                 p = (p[0] + (-1 if sd == 'L' else 1) * 25.0 * arc, p[1], p[2] + 20.0 * arc)
                 arms[sd] = (p, 'out', p1[1] if ee > 0.5 else p0[1])
             a['arms'] = arms
+            if t >= akbar - 0.95 + 0.25 and akbar is not None:   # note 43: the right fist, up across his chest, in front
+                a['arm_front'] = ('R',)
         return a
     fns = dict(Darren=darren, Gaz=gaz, Lee=lee, Wayne=wayne, Dean=dean, Nick=nick, Kev=kev, Patriot=patriot)
     return [fns[n] for n in BOAT_ORDER]

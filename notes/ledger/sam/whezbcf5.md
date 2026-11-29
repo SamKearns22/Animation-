@@ -18,3 +18,21 @@ What about the guide and rulebook?
 ### 2026-11-29T18:10:02
 Do 1.
 
+### 2026-11-29T19:22:28
+Are you happy with the results of the job
+
+### 2026-11-29T19:31:43
+I believe those checks have been done. I am more concerned about the cost savings.
+
+### 2026-11-29T19:33:20
+You definitely can't get it to a quarter like you promised
+
+### 2026-11-29T19:34:23
+Do we not already have that data from other films?
+
+### 2026-11-29T19:36:05
+Can we clean up the drawing tools or improve them to be cheaper?
+
+### 2026-11-29T19:36:48
+Y
+
