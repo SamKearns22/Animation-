@@ -112,3 +112,11 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.36% of a week (2026-11-29)
 
 - Chat 3, after Sam said to carry on: slump made bigger (lean -18, head drop 26, tilt 12): reads at phone size now. Tried the hand drop 22 -> 42 on the armrest: no visible change, left at 22. Still open: one-armed shaping at the side-on angle, knee blobs, Huw's face. Stopped at 35 steps on the hands note (the step counter).
+
+## Next chat (Opus, high), from Sam 29 Nov
+- **Stage:** analyse and improve the visuals and the acting; implement the notes below. Branch to start from: claude/disgraced-chat3 (newest work; also pushed to the main line).
+- **Sam's new notes:** (1) Sam dislikes the static lips on three-quarter-view figures: they look long and weird; same fault as May in Open Wounds. Why did no check see it? Fix the seeing (rule 30: a repeat note), then the drawing, for both people, in the shared kit. (2) Huw must actually look at the person he is talking with (his eyes now drift; the journalist too, check both).
+- **Still open from the critique (hunts 1 and 2 used):** one-armed shaping hands at the side-on angle, knee blobs on the legs, hands on chair arms read as balls, Huw's face too timid against the photo (Sam's pick B: his call). Slump now reads (lean -18).
+- **Animatic:** silent quick look sent (animations/disgraced-animatic-quicklook.mp4), stand-in timing. Waiting on Sam: his voice takes, the on-screen opening words (his, never suggested), and Y/N on the every-frame watch.
+- **Rule change today:** Sam removed the "Locked by Sam" line from the permanent rules; do not write it in notes any more. The approved-shots rule itself stays.
+- **Handover end** refuses: 147 faults, from other films (Terfwarts, Traitors: move-to-shared lines), not this film's.
