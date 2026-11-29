@@ -99,15 +99,16 @@ Findings, ranked by what they cost a chat:
   claude/dreamy-fermi-vkhutz, claude/gta-chat31.
 - App cost: get_session gave no usage figure for this chat (external_metadata has none), so no appcost line.
 
+- Sam's answers (29 Nov): C2 "Okay", C3 Y, C4 Y. C1: "I use them on other parts of the app and I only ever use them here for image searching. Can they not just be used contextually rather than always being acknowledged when not planning to be used." Plan given to him: project-only settings (a deny rule for the TinyFish and Claude Docs tools, and the app's load-tools-only-when-named setting for Firecrawl), tested by measuring a fresh chat's floor; unproven until that test, said so to Sam.
+
 ## Where things stand
 - **Locked by Sam:** no film touched; R16 cuts wait for his Y on each.
 - **Rules that bite next:** back-end proposals explained plainly (CLAUDE.md, Messages to me); No rule without a working
   check (each cut comes with its kit test); Every rule and fix is for all films.
 - **Done (29 Nov):** Part 1: start-up measured item by item (this chat, exact total 98,070), 8 chats over four stages
   ranked from the ledgers; cuts C1-C5 proposed with Lost/Added/test. Nothing cut.
-- **Next:** after Sam's Y: Opus medium builds the cuts he picked (C2, C3, C4 in code; C1 is his own setting), each
-  with its kit test run once; then a Sonnet chat compares the next film's cost per chat with 1.9%.
-- **Needs Sam:** Y/N on C1 (and whether Firecrawl stays), C2, C3, C4; C5 left out unless he asks.
+- **Next:** chat 2 (Opus medium): build C2 start card, C3 shorter routine writing, C4 reminders split (Sam's Y, 29 Nov), each with its kit test run once; then C1 only on Sam's Y to the plan below. Then a Sonnet chat compares the next film's cost per chat with 1.9%.
+- **Needs Sam:** Y/N on C1 as re-planned (29 Nov): he uses the add-ons elsewhere, so not off on his account; hide TinyFish and Claude Docs in this project only, make Firecrawl's tools load only when named, test on a fresh chat's floor first.
 - **Read:** guides/job-packs.md, A tool job; this file's sections 2 and 3.
 - **Open rule requests:** none.
 - **For Claude:** ledgers notes/ledger/*.json chats[].start and .split.named; reminders split: stepcost.py split(); start card: handover.py start.
