@@ -1,6 +1,6 @@
 {
  "film": "disgraced",
- "estimate": null,
+ "estimate": 14.7,
  "chats": [
   {
    "date": "2026-11-29",
@@ -101,5 +101,37 @@
    "notes_auto": 0
   }
  ],
- "checks": {}
+ "checks": {},
+ "stages": [
+  {
+   "name": "cast",
+   "pct": 3.0,
+   "done": null
+  },
+  {
+   "name": "sets",
+   "pct": 3.2,
+   "done": null
+  },
+  {
+   "name": "board",
+   "pct": 2.0,
+   "done": null
+  },
+  {
+   "name": "animatic1",
+   "pct": 2.0,
+   "done": null
+  },
+  {
+   "name": "round",
+   "pct": 3.5,
+   "done": null
+  },
+  {
+   "name": "final",
+   "pct": 1.0,
+   "done": null
+  }
+ ]
 }
