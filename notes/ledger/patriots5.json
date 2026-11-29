@@ -16061,6 +16061,10 @@
   {
    "date": "2026-11-29",
    "spent": 51.18
+  },
+  {
+   "date": "2026-11-29",
+   "spent": 51.39
   }
  ],
  "notes_tags": {
@@ -16084,9 +16088,9 @@
   "36": "the startle was tuned for phone-size reading only; no check compares a face's strength with a natural range",
   "37": "why the first fix failed: I checked one still; in most frames on_face's 'hand beyond the head' test dropped the arm, and where drawn, a black sleeve on a black balaclava with black ink melted in",
   "38": "the tower's grips were one mirrored rule (GRIP) for both hands",
-  "39": "to find: moon_on (note 25) brightens a pool centred on his face, so the face itself glows",
-  "40": "to find: chat 23 fixed only the right arm (arm_front, NEAR_DROP); the left (far) arm was not looked at frame by frame; and the body check said \"clean\" on n29b, so it misses an arm through a head/body",
-  "41": "to find: chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys in 3 s, 0.2 s moves, _q stepping) to beat actcheck's floor: the check's numbers drove the acting instead of the words"
+  "39": "moon_on (note 25) brightened a pool centred on his face (it even spilled on the wall under the window); no check asked where light comes from",
+  "40": "why the first fix failed: chat 23 took his RIGHT arm as the near one, but from this side the rig sees the LEFT as near: the far arm was forced over his face in every frame, and the real near arm, never lowered, swung across his face twice in the sway (14.0-14.4 s, 16.7-16.9 s). Why the checks missed it: the body check judges people against each other and props, not an arm against its own face; the tower's own checks (heads in bodies, feet on heads, the wall) never looked at arms, and nothing printed their findings",
+  "41": "chat 23's P10 snapped to a new pose every 0.2-0.3 s (ten keys, 0.2 s moves, _q rounding stepped every frame) to beat actcheck's floor: the check's numbers drove the acting"
  },
  "critique": {
   "passes": [
