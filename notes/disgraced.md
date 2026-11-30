@@ -120,9 +120,15 @@ Archived (finished sections): notes/archive/disgraced-notes.md
 - Hands: shaping on the chest, both seen (places 'shape near/far', 'chop near/far': four tried; straight out read as one arm pointing at Huw); Huw's 'offer' on "repeat" (three tried); 'plead'.
 - Face sheet for Sam: review/disgraced-faces-30nov.jpg (sent). Honest weak spots: in the two-shot the faces are small, so the body carries it; Huw's thinking glance (line 6) reads more aside than up.
 - Found, not fixed: the chat-4 animatic plays the film about 8% fast (clean render 444 frames at 12 a second = 37.0 s; the animatic's film part about 33.9 s before the sign-off): look at finish.py before the next animatic.
-- Other film: acting.face_faults flags Open Wounds' May mood 'composed' as a blank face (brexit_is_done.MOODS): for that film's next chat.
+- Other film: acting.face_faults flags Open Wounds' May mood 'composed' as a blank face; Sam (30 Nov): Open Wounds is finished and closed, so nothing to do (add brexit_is_done to acting.BEFORE_MOVES_KIT-style exemptions only if its pre-flight is ever run again).
 - Next (this film): the animatic with the new acting once Sam answers on the sheet (fix the speed first); Sam's takes still awaited.
 
 - Handover items named (chat 5): branch claude/patriots5-animatic8 (Patriots 5's live chat: its stamps and logs; not this film's, not merged); the other branches as chat 4 named them. The chat-4 drafts (animatic, clean) have no body-check report: the rulebook runs the body check only when Sam asks (BODYCHECK=1); the next animatic replaces them. App cost figure for this chat was read early (the app showed $1.76 at 10:18, before most of the work): treat the ledger's estimate as the truer figure.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 12.13% of a week (2026-11-30)
+
+## Chat 6 brief (Sam, 30 Nov: "Produce animatic.")
+- Sam's Y to the animatic with the new acting (face sheet review/disgraced-faces-30nov.jpg sent in chat 5). Silent (no takes yet), subtitles, the sign-off, opening words blank (Sam's, never suggested).
+- First: the speed fault: chat 4's animatic squeezed the 37.0 s film into about 33.9 s (finish.py; animations/drafts/disgraced-animatic.mp4, 848 frames at 24 a second incl. the sign-off; clean render 444 at 12 = 37.0 s). Find why (rule 70's 1.1x delivery speed is the first suspect: is 1.1x meant for animatics?), fix it in finish.py if it is a fault, with a kittest, and say which in plain words.
+- Then render the whole film (frame_at in parallel on 4 processors, about 20 min; render into source/data/disgraced/), make the animatic with finish.py, watch it at phone size (faces in the two-shot, the hands, the slump, Huw's thinking glance), send it in the chat, push.
+- Checks before sending: python3 source/acting.py check disgraced; python3 -c "import acting; print(acting.face_faults('disgraced'))"; python3 source/movesize.py disgraced; pre-flight as chat 4 ran it.
