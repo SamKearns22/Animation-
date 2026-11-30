@@ -150,7 +150,7 @@ def state(who, t):
     sp = dict(s_['P'][WHO[who]])
     seat = C.seat_for('armchair')
     seat = seat() if callable(seat) else seat
-    base = C.spec_armrests_level(sp, seat)
+    base = C.POSES[SEAT_POSE][0](sp, seat)
     L = LINES
     me = who == 'j'
     # body: the journalist leans in on lines 5 and 7 (0-based 4, 6) and slumps in the last part; Huw nods on his lines
@@ -248,101 +248,18 @@ def _eyeline(w, t, view, x, y, j2):
                     aim=aim, drawn=j2 if isinstance(j2, dict) else None, at=other)
 
 
-def audits(step=0.25):
-    """Pre-flight's film audit (preflight.py calls it): the eyelines on every quarter second (rule 43, now
-    measuring turned faces' pupils: Sam 29 Nov, note 2) and the turned mouths at rest, one per shot and person
-    (turnhead.mouth_seen_faults: Sam 29 Nov, note 1). Returns faults."""
-    import filmkit
-    filmkit.EYES.clear()
-    for i in range(int(DUR / step)):
-        frame_at(i * step)
-    faults = filmkit.check_eyelines(allow=LOOK_AWAY)
-    seat = C.seat_for('armchair')
-    seat = seat() if callable(seat) else seat
-    for who in ('huw', 'journalist'):
-        faults += [f'HANDS: {who}: {f}' for f in C.armrest_end_faults(seat, C.spec_armrests_level(_setup()['P'][who], seat))]
-    return faults + room_faults() + mouth_faults()
-
-
 # ONE ROOM (Sam 29 Nov: "the bookcase isn't lined up with how we see the bookcase when we see Huw close up"): each
 # single sees the wall straight behind its person where the two-shot's line of sight through them lands (Huw at
 # 0.75 m across, 3.5 m out, the wall at 5.2: 0.75 x 5.2 / 3.5 = 1.11), so single x = room x - ROOM_SHIFT[view].
-ROOM_SHIFT = {'huw': 0.75 * 5.2 / 3.5, 'jour': -0.75 * 5.2 / 3.5}
-BLANK_MAX = 0.20     # no one plain patch over this share of any view (Sam 29 Nov: "too much blank wall and floor in the
-#                      wide shot": the old wide's sage wall was one patch of 29%; now 14%)
-
-
-def _x(it):
-    a, _, b = it['raw']['x'].partition(' to ')
-    return float(a), float(b)
-
-
-def room_faults(D=None):
-    """The room's three views as ONE room (Sam's three notes on the room, 29 Nov). Faults: a back-wall piece named
-    in a single and in the two-shot at a different place (more than 5 cm after ROOM_SHIFT); a view whose biggest
-    plain patch is over BLANK_MAX; a rug drawn as an upright band ('carpet': "it looks like a vertical block that
-    they're standing on"; a floor covering is a flat 'table top' at floor height, in perspective)."""
-    import numpy as np
-    import cv2
-    D = D or PL.load(FILM)
-    out = []
-    wide = {it['name']: it for it in D['views']['two']['items'] if it.get('name') and 'x' in it['raw']}
-    for view, shift in ROOM_SHIFT.items():
-        for it in D['views'][view]['items']:
-            w = wide.get(it.get('name'))
-            if not w or 'x' not in it['raw'] or abs(float(w['raw']['depth']) - 5.2) > 0.2:
-                continue                                    # the back wall's own pieces only
-            (a, b), (c, d) = _x(it), _x(w)
-            if d - c >= 6.0:
-                continue                                    # a band past both edges (wall, dado, cornice): no place
-            if abs(a + shift - c) > 0.05 or abs(b + shift - d) > 0.05:
-                out.append(f'ROOM: {it["name"]} in the {view} single at room x {a + shift:.2f} to {b + shift:.2f}, in '
-                           f'the two-shot at {c:.2f} to {d:.2f} (one room: Sam 29 Nov)')
-    for view in D['views']:
-        out += [f'ROOM: {it["name"]} in {view} is an upright band (carpet): a rug lies flat (table top at z 0; Sam '
-                f'29 Nov)' for it in D['views'][view]['items'] if it['kind'] == 'carpet']
-        img = frame(view)
-        a = np.asarray(img.resize((270, 480))).astype(int) // 6
-        key = a[..., 0] * 10000 + a[..., 1] * 100 + a[..., 2]
-        big = 0
-        for k in np.unique(key):
-            n, _, st, _ = cv2.connectedComponentsWithStats((key == k).astype(np.uint8), 4)
-            if n > 1:
-                big = max(big, int(st[1:, cv2.CC_STAT_AREA].max()))
-        if big / (270 * 480) > BLANK_MAX:
-            out.append(f'ROOM: the {view} view has one plain patch of {big / (270 * 480):.0%} of the picture (over '
-                       f'{BLANK_MAX:.0%}: "too much blank wall and floor", Sam 29 Nov)')
-    return out
-
-
-def mouth_faults():
-    """Each person's closed mouth in each shot they are in, drawn with and without it (turnhead.mouth_seen_faults)."""
-    import numpy as np
-    import turnhead as TH
-    out, real_state, real_mouth = [], state, TH.mouth
-    for view, a, b in SHOTS:
-        t = (a + b) / 2
-        for who, x, d, yaw in SHOT_VIEWS[view]:
-            w = 'j' if who == 'journalist' else 'h'
-
-            def st(w2, t2, w=w):
-                sp, j = real_state(w2, t2)
-                sp['blink'] = False
-                if w2 == w:
-                    sp['mouth'] = 'set'
-                return sp, j
-            globals()['state'] = st
-            try:
-                with_m = np.asarray(frame_at(t))
-                TH.mouth = lambda p, f, L, sp, lip_c, rest, _w=WHO[w]: (False if sp.get('who') == _w or
-                                                                         _w in str(sp.get('name', '')).lower() else
-                                                                         real_mouth(p, f, L, sp, lip_c, rest))
-                without = np.asarray(frame_at(t))
-            finally:
-                globals()['state'], TH.mouth = real_state, real_mouth
-            faults, _ = TH.mouth_seen_faults(with_m, without, facing_right=yaw > 0)
-            out += [f'MOUTH: {who} in {view} at {t:.1f} s: {f} (rule 30, Sam 29 Nov)' for f in faults]
-    return out
+ROOM_SHIFT = {'huw': 0.75 * 5.2 / 3.5, 'jour': -0.75 * 5.2 / 3.5}    # read by seenchecks.rooms (pre-flight)
+# rule 75: what the opening words (Sam's Hook Text) and the subtitles must never cover: each face, per camera,
+# measured from the drawn frames (chat 4) with a margin
+FACES = {('two', 'journalist'): (80, 740, 300, 930), ('two', 'huw'): (780, 740, 1010, 930),
+         ('huw', 'huw'): (370, 610, 770, 1020), ('jour', 'journalist'): (330, 610, 730, 1020)}
+KEEP_CLEAR = [(f'{who} face', (lambda t, who=who: next((b for (v, w), b in FACES.items()
+                                                        if w == who and v == view_of(t)), None)))
+              for who in ('journalist', 'huw')]
+SEAT_POSE = 'armchair, head level'     # both seated in it (seenchecks.armrests: hands on the arms, not off the end)
 
 
 if __name__ == '__main__':

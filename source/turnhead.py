@@ -21,6 +21,8 @@ drawing (the head's outline, the nose's bridge, the ear, the back of the hair) i
     neck_over(p, f, view, skin)               from behind, the neck drawn again over the jaw (standing only)
     register(Person(...)); install(views)     any person with a front design turns (built when a shot needs it)
     squashed(p, cx, k)                        a pen that narrows a screen-drawn feature (an eye, a talking mouth)
+    mouth_frame(f, L) / Arch                  a turned face's CLOSED lips on the teeth's arch, no wider than TURN_MW
+    mouth_seen_faults(with, without)          a turned closed mouth seen too long or running to the far cheek (Sam 29 Nov)
 
 Map: rings 38 | frame 54 | outline 206 | features 271 | hair 315 | people 420 (register, draw, install, fitted)
 """
@@ -720,7 +722,7 @@ def mouth(p, f, L, sp, lip_c, rest):
     return False
 
 
-def mouth_seen_faults(with_mouth, without, facing_right=True):
+def mouth_seen_faults(with_mouth, without, facing_right=None):
     """Rule 30 (Sam's repeat note, 29 Nov: "the static lips on our 3/4 animation figures ... long and weird", May in
     Open Wounds, then Huw and the journalist): a turned face's mouth measured as a viewer sees it, from two pictures
     of the same head (RGB arrays) drawn with and without its mouth (the mouth is what differs) and the face's skin
@@ -740,7 +742,8 @@ def mouth_seen_faults(with_mouth, without, facing_right=True):
     if not len(skin):
         return [], {}
     face = float(skin.max() - skin.min())
-    gap = float(skin.max() - x1) if facing_right else float(x0 - skin.min())
+    gaps = (float(skin.max() - x1), float(x0 - skin.min()))     # the near corner is always well in from its edge,
+    gap = gaps[0] if facing_right is True else gaps[1] if facing_right is False else min(gaps)   # so the nearer one is the far
     nums = dict(long=(x1 - x0) / face, far_gap=gap / face)
     out = []
     if nums['long'] > LONG_MAX:

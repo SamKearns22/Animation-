@@ -74,6 +74,8 @@ def scan(root=None, remote='origin', days=DAYS, now=None):
         if not ln.strip():
             continue
         ref, when = ln.rsplit(' ', 1)
+        if '/' not in ref:                                # the remote's HEAD pointer shows as the bare 'origin'
+            continue
         name = ref.split('/', 1)[1]
         if name in (MAIN, 'HEAD') or int(when) < since:   # a branch with recent own commits has a recent tip
             continue
