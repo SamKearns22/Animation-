@@ -109,6 +109,12 @@
 {"chat": "07df0078", "event": "block", "faults": [["word", "finder"]], "t": "2026-11-29 23:59"}
 {"chat": "07df0078", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-11-30 00:04"}
 {"chat": "1ea51afe", "event": "block", "faults": [["word", "eyes"], ["word", "kit"], ["word", "main line"]], "t": "2026-11-30 05:56"}
+{"chat": "6656e9da", "event": "let-through", "faults": [["word", "handover"]], "reply": "The push went through. The last commit was only the handover log saving your message, and nothing else is waiting to be pushed.\n\nThe render is still going, at frame 432 of 557. I'll carry on when it finishes.", "t": "2026-11-30 10:53"}
+{"chat": "6656e9da", "event": "block", "faults": [["word", "eyes"], ["word", "main line"]], "t": "2026-11-30 11:34"}
 {"chat": "8e81bc8c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 10:12"}
 {"chat": "8e81bc8c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 10:14"}
 {"chat": "4f6751af", "event": "block", "faults": [["word", "body check"]], "t": "2026-11-30 11:37"}
+{"chat": "f31ecd5c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 12:05"}
+{"chat": "f31ecd5c", "event": "let-through", "faults": [["word", "eyes"]], "reply": "Changed line in note 49: when he says an important word and moves his hands, the Patriot opens his eyes a bit wider for a moment, but never as wide as the stare you said looked weird.", "t": "2026-11-30 12:06"}
+{"chat": "f31ecd5c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 12:08"}
+{"chat": "f31ecd5c", "event": "let-through", "faults": [["word", "eyes"]], "reply": "Changed line: when the Patriot says \"plan\" through the cell window, he half-closes his eyes for a moment, a sly look that shows he's plotting something.", "t": "2026-11-30 12:08"}

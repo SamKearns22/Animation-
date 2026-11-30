@@ -194,7 +194,7 @@ INVISIBLE = word_at(6, 'invisible') - T0['6']                # shot 6: Danny lea
 # (shot-relative time, the face from there on; eased over EYE_MOVE s): look -1..1 is his pupils left..right
 EYES6 = [(0.0, dict(brow_up=0.03, lid4=0.05, look=0.0)),                             # eager, proud
          (word_at(6, 'watching') - T0['6'], dict(brow_up=0.055, lid4=0.0, look=0.0)),  # wide: "we've been watching"
-         (word_at(6, 'plan') - T0['6'] - 0.2, dict(brow_up=-0.01, lid4=0.4, look=0.0)),   # the squint: "a plan"
+         (word_at(6, 'plan') - T0['6'] - 0.2, dict(brow_up=-0.01, lid4=0.4, look=0.0, sly=1.0)),   # "a plan": conspiratorial narrowing (Sam, 30 Nov)
          (word_at(6, 'means') - T0['6'] - 0.3, dict(brow_up=0.0, lid4=0.3, look=-0.8)),   # a glance left ...
          (word_at(6, 'means') - T0['6'] + 0.15, dict(brow_up=0.0, lid4=0.3, look=0.8)),   # ... and right
          (word_at(6, 'infiltration') - T0['6'], dict(brow_up=-0.015, lid4=0.45, look=0.0)),   # narrow, sly
@@ -649,6 +649,7 @@ def shot6(t):
     bump = tuple(c * k for c in BEAT6)
     sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=NARROW6, bump=bump)   # the free hand talks
     sp.update(eyes6(u))                                              # in front of his face (note 19: eyes act)
+    sp['wide'] = max(sp.get('wide', 0.0), PC.EYE_REST + (PC.EYE_MID - PC.EYE_REST) * k)   # note 49: eyes widen with the hand beats
     ga, gb, ge = PC.gesture_at(u, beats=GEST6)
     w = (ga in TWO6) + ((gb in TWO6) - (ga in TWO6)) * ge            # 1: both hands talk; 0: the left on its bar
     if w > 0.01:

@@ -291,6 +291,36 @@ def patriot_disguised(mood='rest', kit=None):
 _READY = []
 
 
+# Note 49 (Sam, 30 Nov, animatic 8): "his neutral eyes here are too closed and need to be open a little bit more. He
+# should only squint to that level if he's expressing hatred or distaste, like when he fires the machine gun in
+# Patriots 3. He emphasises lines by moving his hands and widening his eyes ... you made them really wide and really
+# weird. Find the middle ground." One rule for every drawing of him (the head itself applies it, so no shot can
+# forget): the upper lid never comes down unless the film marks hatred (sp['hate']); his resting eyes a touch open
+# (EYE_REST); a stare no wider than EYE_MID (the saucer 1.0 is gone). Checked by kittest patriot_eyes_open.
+EYE_REST = 0.15         # the resting eye's lift (faces.eyes 'wide': the opening's height x1.08, no lid)
+EYE_MID = 0.55          # the widest he goes, on stressed words and surprise (between note 44's 0.35 and the saucer 1.0)
+EYE_HATE_LID = 0.45     # the squint, for hatred or distaste only
+EYE_SLY_LID = 0.3       # Sam, 30 Nov: "a conspiratorial eye narrowing on 'plan' sounds good": sp['sly'] (0..1, eased)
+
+
+def patriot_eyes(sp):
+    """The Patriot's eye opening by note 49's rule (a new sp; others' unchanged)."""
+    if sp.get('name') != 'Patriot':
+        return sp
+    sp = dict(sp)
+    if sp.get('hate'):
+        sp['lid4'], sp['wide'] = max(sp.get('lid4', 0.0), EYE_HATE_LID), 0.0
+        return sp
+    sly = max(0.0, min(1.0, float(sp.get('sly', 0.0))))
+    sp['lid4'] = EYE_SLY_LID * sly
+    sp['wide'] = min(EYE_MID, max(EYE_REST, sp.get('wide', 0.0))) * (1 - sly)
+    return sp
+
+
+def _patriot_head(img, p, sp, t, hx, hy):
+    return F.house_head(img, p, patriot_eyes(sp), t, hx, hy)
+
+
 def install():
     if _READY:
         return
@@ -298,7 +328,7 @@ def install():
     install_circle_hands(PP.B)
     TC = F.install()
     F.install_turned()
-    TC.HEADS['patriot'] = F.house_head
+    TC.HEADS['patriot'] = _patriot_head
     _READY.append(TC)
 
 
