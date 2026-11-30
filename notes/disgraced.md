@@ -107,3 +107,4 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 - Branches named (logs and settings only, nothing of Huwbris's): claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 16.45% of a week (2026-11-30)
+- Cost: the session reports no app cost figure (no usage in its record), so none filed. The rest of the end check's list is the film's own open work (board, Hook plan, pose looks, animatic reports), left for its next chat.
