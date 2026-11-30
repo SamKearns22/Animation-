@@ -55,3 +55,6 @@ I would like for the journalist during his first line to show a bit more journal
 ### 2026-11-30T16:15:31
 Sorry. The line is "Yes. I would describe myself as a broadcaster."
 
+### 2026-11-30T16:39:41
+There's a sort of audio hush around many of the lines, especially around the I am bit. Anyway, there's a little bit of audio interference, low level hushing. I wonder if you're capable of finding and removing that.
+
