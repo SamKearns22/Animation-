@@ -872,6 +872,33 @@ def side_hair_one_area():
 
 
 @test
+def side_hair_edge_inked():
+    """Disgraced S2 (Sam, 30 Nov stills: "small amount of lining absence plus one small stray line" by Huw's ear).
+    The side piece's face-side line was cut from its point list, which folds when turned, so it stopped short of the
+    cap. Down Huw's side hair on his single (4.5 s), every row where the hair meets skin on its face side must have
+    ink at that border (within 4 px); at most one row may miss."""
+    from collections import Counter
+    import numpy as np
+    import disgraced as D
+    im = np.asarray(D.frame_at(4.5)).astype(int)
+    g = np.array(Counter(map(tuple, im[720:800, 780:830].reshape(-1, 3))).most_common(1)[0][0])
+    miss, n = [], 0
+    for y in range(680, 800, 2):
+        r = im[y, 700:850]
+        hair = np.nonzero(abs(r - g).sum(1) < 30)[0]
+        if len(hair) < 5 or hair.min() < 8:
+            continue
+        xl = hair.min()
+        out = r[xl - 8]
+        if out.sum() < 300 or abs(out - g).sum() < 60:        # not skin beside it (ink, background, the cap)
+            continue
+        n += 1
+        if not (r[xl - 5:xl + 2].sum(1) < 200).any():
+            miss.append(y)
+    return n >= 10 and len(miss) <= 1, f'{len(miss)} of {n} hair/skin border rows without ink {miss[:6]}'
+
+
+@test
 def huw_closed_mouth_level():
     """Disgraced note 4, a repeat lips note (Sam, 30 Nov: Huw's resting lip "has an angle so he looks like he is
     biting his lip", then "really poor with strange angles and flaps of skin above it"). The one-sided smirk lifted
