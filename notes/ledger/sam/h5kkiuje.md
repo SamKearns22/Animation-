@@ -34,3 +34,6 @@ Fix and rerender animatic.
 
 Then final render.
 
+### 2026-11-30T14:39:59
+Final eyebrow raise raises too far and blends into the hair
+
