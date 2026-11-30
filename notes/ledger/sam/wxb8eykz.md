@@ -3,3 +3,46 @@
 ### 2026-11-30T19:53:40
 This is the error screen caused by the recent DWP hacking incident. I want to turn this precise screen into a character. It is a large widescreen screen of this image (with a thin black surrounding like a laptop) with satire-style human arms and legs. It would emote entirely by moving itself back and forth for speaking, and with its arms and legs.
 
+### 2026-11-30T20:11:14
+Title: DWP’d.
+
+The real event: The Department of Work and Pensions website was taken down by an AI driven cyberattack.
+
+The satire: The DWP website itself is going through the antagonistic disability benefit interview the DWP is famous for at a Jobcentre plus.
+
+The location: Jobcentre plus desk. On the right, the DWP work coach. On the left, a anthrapamorthised version of the DWP error screen.
+
+WC: Work coach. Middle aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her.
+
+DWP: Our poor beleaguered screen character. Sad, broken, pleading to be taken seriously.
+
+Script:
+
+WC: So you describe yourself as disabled and you want to make a claim.
+
+DWP: I’m the victim of a serious cyber attack.
+
+WC: Alright, so I’m gonna ask you some questions about your capabilities, okay? (She begins to type) Can you access your home page?
+
+DWP: Well, I can—
+
+WC: Are you able to clear your cache?
+
+DWP: That’s not really the problem—
+
+WC: Do you offer people the choice of accepting or denying cookies and are you able to reach across a table and grab a cookie if required?
+
+DWP: I am very damaged.
+
+WC: Okay, well based on what you’ve told me you aren’t eligible for support Mr .Gov, alright?
+
+DWP: (Proffering a piece of paper) I have a note from my Cybersecurity Officer.
+
+WC: (taking it with distaste) Alright, thank you. (She drops it into the waste paper bin by the side of the desk without looking at it). I’ve added it to your journal.
+
+***
+
+1. Give it casual shirt and trousers along the legs and arms.
+2. 3 but make sure it maintains 'eye contact' with the person it speaks to
+3. Y
+
