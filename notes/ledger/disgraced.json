@@ -4801,15 +4801,54 @@
      "6 P11: no neck shows under the raised chin; full-size crop needed",
      "2-3,6 P14: eye shine and pupils at full size"
     ]
+   },
+   {
+    "round": 1,
+    "pass": 3,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 6,
+    "cant_tell": 0,
+    "open": [
+     "2 P12 P2: journalist alone - his mouth is a closed thin line while he says \"That's not what I asked\"; the line is not spoken on screen.",
+     "4 P2: journalist alone - sits upright as in panel 2, not leaning in; the raised ball hand does not clearly point at Huw.",
+     "6 P2: Huw alone - small round \"o\" mouth and lowered eyes read as calm or whistling, not smug; no sign of nodding (head level, same as panel 3).",
+     "7 P2: final two-shot - journalist sits upright, not slumped, and no raised eyebrow can be seen at phone size.",
+     "3 P1: Huw's left hand (viewer's left) is a ball floating above the armrest, not touching it, and the arm looks like a wedge from the shoulder.",
+     "2-4,6 P7: close shots - the chair front and armrests are drawn over the lap, so no thighs or bottom show on the seat; the legs come out below or beside the chai"
+    ]
+   },
+   {
+    "round": 2,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 8,
+    "cant_tell": 3,
+    "open": [
+     "6 P2: Huw's face is a small round \"o\" mouth with half-shut eyes and chin up. It reads as whistling or mild surprise, not smug.",
+     "4 P2: the journalist sits upright with a blank calm face. He is not leaning in. The raised hand points off to his own side, not towards Huw.",
+     "7 P2: the journalist sits upright with a neutral face and level brows. Nothing is slumped and no eyebrow is raised.",
+     "2-4,6 P8: in the two-shot the journalist faces right and Huw faces left. In every close-up each man squares up to the lens, in a front-facing chair, with eyes n",
+     "2 P12: the journalist's mouth is a closed line while he says \"That's not what I asked\".",
+     "3 P1: Huw's hand on the viewer's left hangs in the air beside the chair, with no armrest under it.",
+     "2-4,6 P7: seated close-ups show no lap or thigh. The near armrest block lies across the hips, and legs come out sideways or under it. The bottom is not on the s",
+     "4 P3: the raised arm is a single tapering wedge with no visible elbow and a very short forearm.",
+     "5 P12: Huw should be moving his mouth as he copies the words. At this size I can't see it. A close crop of his face would show it.",
+     "5 P5: a slow zoom can't be judged from one still. I need the first and last frame.",
+     "1-7 P4: every panel says \"no reference\". Hair, face and colouring can only be compared between panels, and no reference was supplied."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 9,
+    "faults": 16,
     "false": 1
    },
    "P3": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P4": {
@@ -4817,7 +4856,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 4,
+    "faults": 6,
     "false": 0
    },
    "O4": {
@@ -4833,11 +4872,11 @@
     "false": 0
    },
    "P1": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "P12": {
-    "faults": 1,
+    "faults": 3,
     "false": 1
    },
    "O5": {
@@ -4845,7 +4884,7 @@
     "false": 0
    },
    "P8": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "A2": {

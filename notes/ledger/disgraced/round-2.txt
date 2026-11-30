@@ -26,3 +26,39 @@ I wrote "calm" for panel 1 and named no hand action. That missed that the "Am" s
 - The gaze of both men in the two-shots is not on each other; suggested line: eyelines meet across the gap between the two people.
 - The big empty red rug fills the bottom third of panels 1 and 2; suggested line: the frame's space is spent on the people and action.
 
+== critique, round 2 pass 2 (2026-11-30): 8 fault(s), 3 can't tell
+-- look.md --
+1: Wide room: dark-haired man in grey jacket, grey-haired man in navy suit, armchairs, chandelier, bookcase; both talking.
+2: Close dark-haired man in grey jacket, angry frowning brows, seated, window and curtains behind; no words.
+3: Close grey-haired man in navy suit, mouth open, worried raised brows, seated, bookcase behind; no words.
+4: Dark-haired man in grey jacket, calm face, one raised hand, window behind; no words.
+5: Wide room again: both men seated, dark-haired man hand raised, grey-haired man looking down; no words.
+6: Close grey-haired man in navy suit, small round mouth, eyes closed-ish, bookcase behind; no words.
+7: Wide room: both men seated facing each other, smaller in frame, chandelier above; no words.
+-- result.md --
+## Faults
+FAULT P2 [6]: Huw's face is a small round "o" mouth with half-shut eyes and chin up. It reads as whistling or mild surprise, not smug.
+FAULT P2 [4]: the journalist sits upright with a blank calm face. He is not leaning in. The raised hand points off to his own side, not towards Huw.
+FAULT P2 [7]: the journalist sits upright with a neutral face and level brows. Nothing is slumped and no eyebrow is raised.
+FAULT P8 [2, 3, 4, 6]: in the two-shot the journalist faces right and Huw faces left. In every close-up each man squares up to the lens, in a front-facing chair, with eyes near the lens. Neither looks or turns to the other, so the cut loses the eyeline.
+FAULT P12 [2]: the journalist's mouth is a closed line while he says "That's not what I asked".
+FAULT P1 [3]: Huw's hand on the viewer's left hangs in the air beside the chair, with no armrest under it.
+FAULT P7 [2, 3, 4, 6]: seated close-ups show no lap or thigh. The near armrest block lies across the hips, and legs come out sideways or under it. The bottom is not on the seat, and in 6 the torso floats above it.
+FAULT P3 [4]: the raised arm is a single tapering wedge with no visible elbow and a very short forearm.
+
+CAN'T TELL P12 [5]: Huw should be moving his mouth as he copies the words. At this size I can't see it. A close crop of his face would show it.
+CAN'T TELL P5 [5]: a slow zoom can't be judged from one still. I need the first and last frame.
+CAN'T TELL P4 [1-7]: every panel says "no reference". Hair, face and colouring can only be compared between panels, and no reference was supplied.
+
+## Checked
+1-7
+
+## Cold look
+Panel 4: I wrote "calm face, one raised hand" and missed that he is not leaning in, which is the brief's point. Panel 6: I read the face as an odd round mouth, not smug. Panel 7: I saw no slump and no raised eyebrow. Panel 5: I saw only "hand raised, looking down", with no sign of copying. A viewer would miss these beats.
+
+## Not on the list
+- Panels 2 and 4 have nearly the same pose and background, so they read as a freeze. Suggested line: consecutive close-ups of one person differ clearly in pose, not only in one hand.
+- In panel 3 the bookcase's centre upright runs straight through Huw's head and neck. Suggested line: no background line runs through or touches a head or neck.
+- In panel 6 a painting is cut in half at the left frame edge. Suggested line: no prop is cropped awkwardly at the frame edge.
+- Panel 7 is a smaller, more distant crop than panels 1 and 5 although it is the same shot kind. Suggested line: same shot kind keeps the same scale unless the brief gives a zoom.
+

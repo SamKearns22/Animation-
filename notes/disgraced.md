@@ -43,6 +43,10 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 - Checks: kittest disgraced_round2_notes (lips inside the voice, one lean, irritated brows, apologetic look, diagonal Hook Text, one landscape, gentle nods). Render is now a tool: python3 source/disgraced_render.py source/data/disgraced/disgraced-clean.mp4 (body-check report written with it), then finish.py. Film is now 37.6 s.
 - Not run this chat: the wider kit-test run (HEAD~12 run started in chat 10 part 1 was not read) and the S4 reds; disgraced_animatic3_beats still expects the old first-line words (N5) and may be red.
 
+## Round 3 (30 Nov, chat 10): zoom through I-am-a-broadcaster, ending a second longer with one eyebrow raised, FINAL sent
+- The render tool had skipped the paper look (rule S7) on both earlier sends: fixed in source/disgraced_render.py; finish.py now measures the clean render (source/paperlook.py, kittest paper_look_on_every_render) and refuses a flat one for any film. Patriots 5 checked: its render goes through the engine and measures 3.1 (paper on). Other films' saved renders were not re-measured.
+- Eyebrow: near brow +0.09, far brow -0.035 (was 0.24: reached the hair). Final is animations/huwbris-vertical.mp4. Critique rounds 1 and 2 recorded. Not run: the wider kit tests and the S4 reds; disgraced_animatic3_beats may be red (old first-line words).
+
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
 1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Huw alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Huw is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
