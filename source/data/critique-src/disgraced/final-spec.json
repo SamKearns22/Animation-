@@ -1,0 +1,56 @@
+{
+ "round": 1,
+ "stage": "animatic",
+ "notes": [],
+ "panels": [
+  {
+   "t": 1.5,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "Opening two-shot: the journalist (left) asks Huw (right) a question, both seated in armchairs"
+  },
+  {
+   "t": 6.74,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "The journalist alone, irritated, saying \"That's not what I asked\""
+  },
+  {
+   "t": 8.97,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "Huw alone, apologetic and concerned, saying \"Oh, I'm sorry\""
+  },
+  {
+   "t": 12.02,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "The journalist alone, leaning in, gesturing towards Huw"
+  },
+  {
+   "t": 28.0,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "Closing two-shot slowly zooming in as Huw copies the journalist's words"
+  },
+  {
+   "t": 34.54,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "Huw alone, smug and nodding, saying \"A really, really good broadcaster\""
+  },
+  {
+   "t": 37.34,
+   "parts": "AP",
+   "set": "living room",
+   "refs": [],
+   "is": "Final two-shot: the journalist slumped, one eyebrow raised at Huw"
+  }
+ ]
+}

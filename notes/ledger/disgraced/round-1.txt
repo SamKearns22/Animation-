@@ -30,3 +30,37 @@ look.md for panel 4 says "calm neutral face" and so missed that he is meant to b
 - Huw's chair is cut by the right edge in 1-3. suggested line: no person or chair cropped by the frame edge in a wide shot.
 - Panel 4 wall picture is cut at the left edge. suggested line: no set piece half cut off at the border.
 
+== critique, round 1 pass 4 (2026-11-30): 2 fault(s), 4 can't tell
+-- look.md --
+1: Wide room, two armchairs, young dark-haired man talking, grey-haired man listening, two glasses on table. No words.
+2: Young man in grey jacket, frowning, angry, in armchair by window, hand on knee. No words.
+3: Grey-haired man in navy suit, mouth open, worried or pleading, gesturing, bookcase behind. No words.
+4: Young man, calm face, raised hand, armchair by window; chair back looks detached. No words.
+5: Wide room again, young man gesturing, older man seated, glasses on table. No words.
+6: Grey-haired man, mouth small and round, blank look, seated, big chair in front. No words.
+7: Wide room, both men seated, young man leaning, older man still; chairs and glasses visible. No words.
+-- result.md --
+## Faults
+FAULT P2 P6 P4: journalist sits upright with a calm face and a raised ball hand beside his shoulder - brief says leaning in, gesturing towards Huw; nothing points at Huw
+FAULT P2 P6: Huw's face is blank, pursed and half-lidded - brief says smug and nodding
+FAULT P2 P7: journalist sits upright, not slumped; no raised eyebrow reads
+FAULT P12 P2: journalist's mouth is a closed line while saying "That's not what I asked"
+FAULT P7 [3, 4, 6]: close-up seats - legs come out behind the front armrest block at a different slant from the torso, no thigh or lap, a cube sits where the lap should be, chair legs end as thin stubs in mid-air; the same on panel 2
+FAULT P8 A2 [4, 6]: chair back sits as a separate floating slab beside the body, not joined to the seat
+CAN'T TELL P12 [5]: Huw's mouth at two-shot size; a close crop of his face would show whether it moves as he copies
+CAN'T TELL P8 [3, 6]: whether Huw's chair faces the way it does in the wide shots (back to the right); chair beside the wide shot would show it
+CAN'T TELL P11 [6]: no neck shows under the raised chin; full-size crop needed
+CAN'T TELL P14 [2, 3, 6]: eye shine and pupils at full size
+
+## Checked
+1-7
+
+## Cold look
+Wrong or missed: panel 4 I saw no lean (brief says leaning in); panel 5 I took the journalist as the gesturer, not Huw copying; panel 6 I read "blank", not smug, so the brief's feeling is missing; panel 7 I saw no slump or eyebrow. Correct: panel 2 anger, panel 3 worry.
+
+## Not on the list
+- Same-shot scale: panel 7 is wider than panel 5, though 5 zooms in; suggested line: "panels of one shot keep a scale that fits the camera move".
+- Eyelines: journalist should face right and Huw left across the cut; panel 4 faces front; suggested line: "in every close-up the face turns towards the other person".
+- Stray ticks at panel edges (right edge of panels 2 and 4); suggested line: "no stray marks at panel edges".
+- Armrest blocks cover the lap; suggested line: "chair reads as seat, back and arms from every view".
+

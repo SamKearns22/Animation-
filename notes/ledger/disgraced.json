@@ -4610,6 +4610,23 @@
      "1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif",
      "1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table."
     ]
+   },
+   {
+    "round": 1,
+    "pass": 4,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 2,
+    "cant_tell": 4,
+    "open": [
+     "3-4,6 P7: close-up seats - legs come out behind the front armrest block at a different slant from the torso, no thigh or lap, a cube sits where the lap should b",
+     "4,6 P8 A2: chair back sits as a separate floating slab beside the body, not joined to the seat",
+     "5 P12: Huw's mouth at two-shot size; a close crop of his face would show whether it moves as he copies",
+     "3,6 P8: whether Huw's chair faces the way it does in the wide shots (back to the right); chair beside the wide shot would show it",
+     "6 P11: no neck shows under the raised chin; full-size crop needed",
+     "2-3,6 P14: eye shine and pupils at full size"
+    ]
    }
   ],
   "lines": {
@@ -4626,7 +4643,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "O4": {
@@ -4650,6 +4667,14 @@
     "false": 1
    },
    "O5": {
+    "faults": 1,
+    "false": 0
+   },
+   "P8": {
+    "faults": 1,
+    "false": 0
+   },
+   "A2": {
     "faults": 1,
     "false": 0
    }
