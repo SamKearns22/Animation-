@@ -13,3 +13,6 @@ There needs to be some stylistic similarity between the two character's lips. Th
 ### 2026-11-30T12:01:26
 However, I do like the clean line style and shape, I just think it needs a little bit of 'lip'
 
+### 2026-11-30T12:03:20
+This is really good for Huw. It has the clear line style but also shows some lip.
+
