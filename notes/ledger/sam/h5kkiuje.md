@@ -62,3 +62,7 @@ There's a sort of audio hush around many of the lines, especially around the I a
 For the record, I also don't see any of the changes you made with the journalist's face. It seems to have had no demonstrable impact whatsoever, so I'm a little confused about that.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T16:41:03
+But frankly, I am definitely posting this at 5 o'clock, and that's in 20 minutes. So concentrate on the audio, and if there's nothing you can do in the face and get it rendered in that time, then we're just going to have to leave it.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
