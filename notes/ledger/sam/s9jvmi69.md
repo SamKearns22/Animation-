@@ -3,3 +3,6 @@
 ### 2026-11-30T10:09:47
 Please post Disgraced acting notes and then describe the acting shown in Animatic 2.
 
+### 2026-11-30T10:13:27
+How would you make facial expressions act in this film?
+
