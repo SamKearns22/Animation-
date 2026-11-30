@@ -213,7 +213,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 109: body: chin up house s
 - 110: idle: roll shifts
 ### 8 (huw)
-- 113: row: 8 "A really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chin 
+- 113: row: 8 "A really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chi
 ### huw
 - 114: stance: armchair head level on armchair
 - 115: face: self-satisfied blink shut good good
