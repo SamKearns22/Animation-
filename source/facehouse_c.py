@@ -550,8 +550,14 @@ def _turn_hair0(img, p, f, L, sp):
             TH.hair(img, p, f, [], mid, dict(f.prof, hair_low=kh.get('top_low', -0.16) + kh['fade'],
                                              nape=kh.get('top_nape', 0.12) + kh['fade'], volume=0.02), 0)
         if yaw <= 90 and not kh.get('fade'):                     # (faded: the clip hugs the skull, no side pieces)
+            # Disgraced chat 7 (Sam's note 3: "the side of Huw's hair around the ear has two competing drawing
+            # areas: combine them into one"): the side piece is the same grey as the clipped sides under it, but its
+            # whole outline was inked, so its back edge drew a second shape inside the hair. Now one area: filled
+            # without ink, and inked only along its edge against the face (its inner side) and its foot.
             for sd in sh['sides']:
-                p.poly(curve(f.pts(sd), 2), sh['grey'], INK, 2.2)
+                pts = f.pts(sd)
+                p.poly(curve(pts, 2), sh['grey'], None)
+                p.line(curve(pts[6:], 2), INK, 2.2)
         top = dict(f.prof, hair_low=kh.get('top_low', -0.16), nape=kh.get('top_nape', 0.12), volume=0.03)   # the thick
         #     dark top over the crown, down the back (Patriots 5: 'top_nape' shorter for a faded back and sides)
         fronts = [f.pts(TH.dense(curve(sh['cap'], 2)))] if yaw <= 90 else []
