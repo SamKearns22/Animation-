@@ -120,6 +120,10 @@ def check_film():
     return current()[0]
 
 
+_LAST_T = [None]
+_START_M = __import__('time').monotonic()
+
+
 def record(title, faults, notes=()):
     """Called by report.summarise for every check. Saves the full list into the round file and counts each check's
     faults by kind, so the audit can say which checks caught things and which never fired. change 1: also one line
@@ -143,6 +147,10 @@ def record(title, faults, notes=()):
         name = re.sub(r'\s*\(.*\)$', '', title)
         os.makedirs(_paths(film)[2], exist_ok=True)   # the run lines first: they need nothing else to work
         t, run = datetime.now(timezone.utc).isoformat(timespec='seconds'), os.environ.get('CHECK_RUN') or RUN
+        import time as _time                          # secs: the gap since the run's previous check ended = this check's own time
+        now_m = _time.monotonic()
+        secs = round(now_m - (_LAST_T[0] if _LAST_T[0] is not None else _START_M), 1)
+        _LAST_T[0] = now_m
         parts = {name: faults}
         if name in WHOLE:                             # pre-flight's one list: each check under its own name
             import checkreplay
@@ -152,6 +160,7 @@ def record(title, faults, notes=()):
         with open(os.path.join(_paths(film)[2], 'checks.jsonl'), 'a', encoding='utf-8') as f:
             for k, v in parts.items():
                 f.write(json.dumps({'t': t, 'run': run, 'check': k, 'of': name,
+                                    'secs': secs if k == name else 0.0,
                                     'faults': [str(x)[:200] for x in v]}) + '\n')
         append(film, rnd, body)
         d = load(film)

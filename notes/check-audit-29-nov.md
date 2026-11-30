@@ -46,3 +46,28 @@ missing (how a head moves, who is a woman, lost background action), ranked from 
 Sam's own words; 5 merge four reports; 6 merge three model stops; 7 delete ~15 empty watcher entries; 8 merge two
 finder tests, give the four red tests a saved copy, drop three stale stamp lines; 9 archive five old films' checks;
 10 cost-row chat ids. Dropped from the first list: "move all 60 film-only checks to shared" (only ones that can recur).
+
+---
+## Stage 1 result: report cards (29 Nov)
+Tool: source/checkcards.py -> notes/checks/cards.tsv (331 checks; the 284 kit tests are the proofs, not cards). Kit test
+check_cards_cover_every_check passed. Verdicts: ok 127, no kit test found 98, no label 80, not found by the index 26
+(checks inside "parts" files; the index cannot see them yet).
+Caveats: "no kit test found" means no call path or name in any kit test; a test that runs a whole command may still
+cover it. Only Open Wounds has per-check catch records, so false-alarm shares are for that film only. Times exist only
+for kit tests, not for each check.
+Nothing was changed or deleted in Stage 1.
+
+## Stage 1, part 2 (29 Nov, after Sam's note on recording)
+- Per-check records exist for 6 films (Open Wounds 112 lines, Milburn 22, Patriots 5 12, Flying Whales 10, Halo 8,
+  Remakes 5); my first statement "only Open Wounds" was wrong in degree. Disgraced has none (pre-flight not yet run
+  on it), Grand Theft Autism predates the record (20 Nov). Recording is automatic once a film name is known.
+- The gap: the record holds what each check SAID, not whether it was real or meant; that verdict lives by hand in the
+  notes tables (Open Wounds: 20 of 24 answered flags meant, 4 real). So "what each check caught" cannot be counted
+  automatically for other films.
+- Done: each record line now carries 'secs' (the time since the run's previous check ended); kit test
+  check_record_times_each_check passed; faults_said_once still passes.
+- Sort of the 98 checks with no test: 25 rulebook rows (stage 3 builds them); 29 film-only (22 belong to five
+  finished films: archive; 7 others keep until their film is posted); about 12 shared checks the index finds no
+  caller for (unreliable: it wrongly lists viewchecks.layer_faults, which does run; each must be confirmed by running
+  a film's pre-flight before any retirement); about 30 that run but have no saved example (add one from the fault
+  each was built for; docstrings name the note or rule).
