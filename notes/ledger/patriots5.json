@@ -18432,6 +18432,14 @@
   {
    "date": "2026-11-30",
    "spent": 60.97
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 61.13
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 61.13
   }
  ],
  "notes_tags": {
@@ -18464,8 +18472,8 @@
   "45": "chat 23 pressed it against the seat, but the tower check measured only overlap, not WHICH SIDE of the Patriot the head is on from this camera",
   "46": "eye_scale 1.2 on the house head under the balaclava (Danny's measured head draws smaller eyes at the same 1.2), the crew x their own 0.95-1.3; pale blue irises where the earlier films had small black pupils; no check put the cast's eyes beside Danny's",
   "47": "the bars and mesh are one size both sides, but the moonlit-sky glow (note 43) was painted over the whole opening, bars included: from inside they read thin and pale, from outside dark and bold; no check looked at the grate against the sky",
-  "48": "to find: the pale edge round his head and arms (views ARM_EDGE, note 37, and the moon rim of note 39) reads as a ghostly glow and spills past the window onto the wall; no check looked for light outside the opening",
-  "49": "the neutral lid is half down; the only wide pose was the saucer (note 36, too cartoony)"
+  "48": "places_rooms.moon_behind drew a halo round his outline and a pale rim cut from his WHOLE drawing (the arms the sill hides too), masked by the opening, whose mask takes in the sill's top: pale outlines on the wall. light_from_behind_not_face judged shot 1 only, WANTED a glow round him, and counted spill only outside that opening",
+  "49": "each shot set his lids itself: a 0.3-0.45 'sly' squint on ordinary lines (shot 6 'plan', 'infiltration', 'authorities'; shot 10 Akbar 0.15), the saucer 1.0 on 'Oh' and the shot 1 pop; no check measured his eyes"
  },
  "critique": {
   "passes": [
@@ -18581,6 +18589,14 @@
   {
    "at": "2026-11-29T02:38+00:00",
    "faults": 6
+  },
+  {
+   "at": "2026-11-30T12:04+00:00",
+   "faults": 17
+  },
+  {
+   "at": "2026-11-30T12:04+00:00",
+   "faults": 17
   }
  ]
 }
