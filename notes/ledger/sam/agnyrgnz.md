@@ -11,3 +11,6 @@ Show me sign off at 0.5 and 1 second using the last 3 seconds of Huwbris
 ### 2026-11-30T19:13:21
 Which other social media judge heavily on this metric
 
+### 2026-11-30T19:14:27
+Okay. Make sign offs 1 second from now on starting with Patriots 5.
+
