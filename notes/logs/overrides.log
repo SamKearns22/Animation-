@@ -63,3 +63,5 @@
 2026-11-30T11:52+00:00	f31ecd5c	sam	Patriots 5, chat 30 (Opus). Read CLAUDE.md, then run: python3 source/handover.py start <this session id> --film patriots5. The notes' Next line is written for you: fix Sam's notes 48 (remove the ghostly glow round the Patriot, which also spills onto the walls; first find why no check flagged it) and
 2026-11-30T12:06+00:00	ce362db3	sam	Patriots 5, chat 31 (Sonnet): render animatic 9. Read CLAUDE.md, then run: python3 source/handover.py start <this session id> --film patriots5. Notes 48 (no glow round the Patriot) and 49 (his eyes more open) were fixed in chat 30 and are on the main line. Follow the notes' line "Animatic 9 (Sonnet
 2026-11-30T14:24+00:00	ce362db3	sam	Override all checks. Most of the film won't have changed from last time. This shouldn't take the time it's taking
+2026-11-30T14:33+00:00	ce362db3	sam	Override
+2026-11-30T14:33+00:00	ce362db3	skipped	finish REFUSED (acting, rule 74): the acting check ran on older code: python3 source/actcheck.py patriots5 (about 10 min)
