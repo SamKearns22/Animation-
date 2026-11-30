@@ -19214,6 +19214,269 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "09614017",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.36,
+   "src": "estimate",
+   "sid": "session_01GznaAUs7rJybCQm6NcZeEA",
+   "steps": 26,
+   "hist_k": 91,
+   "kinds": {
+    "film-file search": 5.7,
+    "tool search": 16.8,
+    "renders": 2.7,
+    "pictures": 8.5,
+    "reading notes": 0.6,
+    "app tools (chats, files sent)": 0.4,
+    "start-up reading": 41.4,
+    "Claude's words (thinking and writing)": 22.9,
+    "messages and reminders": 1.0
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 13,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 7,
+    "other": 2
+   },
+   "split": {
+    "usd": 1.3184,
+    "total": 1.3184,
+    "floor_k": 50,
+    "blocks": {
+     "start-up floor": 47.6,
+     "new writes": 25.1,
+     "Claude's words": 19.6,
+     "carried history": 7.7
+    },
+    "origins": {
+     "start-up floor": 47.6,
+     "Claude's words": 26.3,
+     "result: tool search": 14.3,
+     "result: pictures": 7.8,
+     "result: film-file search": 1.9,
+     "messages and reminders": 1.1,
+     "result: other": 0.9
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 47.6,
+     "commands": 11.0,
+     "reading chat records": 9.6,
+     "thinking": 8.3,
+     "looking at pictures": 7.8,
+     "writing notes": 4.6,
+     "reading notes": 4.1,
+     "messages to Sam": 2.0,
+     "small shell commands (listing, moving, copying)": 1.6,
+     "reading film code": 1.1,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "writing code": 0.4,
+     "renders": 0.4,
+     "reading kit code": 0.3,
+     "the app's notices and reminders": 0.2,
+     "background-job notices": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 50,
+    "work_step": 11,
+    "work_pct": 0.2,
+    "reads": [
+     [
+      "/root/.claude/projects/-home-user-Animation-/09614017-ae20-52c1-a826-15c627f4cb4a/tool-results/bop7rfnur.txt",
+      6.6,
+      0.0776
+     ],
+     [
+      "notes/patriots5.md",
+      0.5,
+      0.0062
+     ],
+     [
+      "notes/next-chat-prompt.md",
+      0.2,
+      0.0019
+     ],
+     [
+      "notes/ledger/sam/m6nczeea.md",
+      0.2,
+      0.0019
+     ]
+    ],
+    "base_pct": 17.1
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 3
+    },
+    "other": {
+     "other": 7,
+     "film notes": 5,
+     "shared:faces.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "notes/handover*",
+      "cd /home/user/Animation-; git status | head -5; ls; ls notes | head -50; cat not",
+      "",
+      1122
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/next-chat-prompt.md notes/patriots5.md notes/ledger/sam/m6nczeea.md",
+      "cd /home/user/Animation-; cat notes/next-chat-prompt.md | head -60; echo ----; w",
+      "",
+      1228
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "wide.eye\\|wide eye\\|eyes open wide\\|eye acting",
+      "",
+      850
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "/root/.claude/projects/-home-user-Animation-/09614017-ae20-52c1-a826-15c627f4cb4",
+      "wide\\|eye",
+      "",
+      26356
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/ledger/sam/ notes/ledger/sam/*",
+      "eye",
+      "",
+      409
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/ledger/sam/*",
+      "patriots 3\\|patriots3\\|patriot 3",
+      "",
+      1709
+     ],
+     [
+      7,
+      "film",
+      "before show",
+      "source/patriots5_cast.py",
+      "def patriot_eyes",
+      "",
+      3113
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ls -la animations/drafts/ | grep -i patriot | head; ls",
+      "",
+      1288
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "patriots3\\|patriots-3",
+      "",
+      858
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "source/patriots3*.py story/*.md",
+      "jesus christ",
+      "",
+      3682
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "shot\\|'t0'\\|start",
+      "",
+      1034
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 -c \" import sys; sys.path.insert(0,'source') i",
+      "",
+      206
+     ],
+     [
+      24,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "def eyes",
+      "",
+      760
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "notes/patriots5.md source/patriots5.py",
+      "Danny?",
+      "",
+      1524
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "^- \\*\\*Next (Opus, after animatic 9)",
+      "",
+      80
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "notes/patriots5.md notes/ledger/sam/m6nczeea.md",
+      "cd /home/user/Animation-; python3 - <<'EOF' p='notes/patriots5.md' s=open(p).rea",
+      "",
+      247
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
