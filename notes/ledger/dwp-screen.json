@@ -1,7 +1,367 @@
 {
  "film": "dwp-screen",
  "estimate": null,
- "chats": [],
+ "chats": [
+  {
+   "date": "2026-11-30",
+   "chat": "587745b5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.79,
+   "src": "estimate",
+   "sid": "session_01GznaATy5k9YRd3wXb8eykz",
+   "steps": 45,
+   "hist_k": 137,
+   "kinds": {
+    "film-file search": 7.7,
+    "tool search": 17.9,
+    "page.py": 1.6,
+    "renders": 7.3,
+    "pictures": 4.0,
+    "edit results": 7.5,
+    "helper results": 0.6,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 34.9,
+    "start-up reading": 16.0,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 6,
+    "tool search": 18,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 6,
+    "other": 6
+   },
+   "split": {
+    "usd": 2.6031,
+    "total": 2.6031,
+    "floor_k": 53,
+    "blocks": {
+     "Claude's words": 36.4,
+     "new writes": 25.8,
+     "start-up floor": 23.6,
+     "carried history": 14.1
+    },
+    "origins": {
+     "Claude's words": 51.4,
+     "start-up floor": 23.6,
+     "result: tool search": 13.0,
+     "result: pictures": 6.1,
+     "Claude's edits": 2.1,
+     "result: page.py": 1.2,
+     "result: film-file search": 1.1,
+     "messages and reminders": 0.8,
+     "result: renders": 0.5,
+     "result: other": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.6,
+     "writing code": 21.7,
+     "thinking": 21.4,
+     "commands": 6.9,
+     "reading kit code": 6.8,
+     "looking at pictures": 6.1,
+     "reading guides": 4.7,
+     "messages to Sam": 2.9,
+     "running checks and tools": 1.8,
+     "start-up and handover tools": 1.5,
+     "renders": 0.7,
+     "helper and chat prompts": 0.6,
+     "background-job notices": 0.5,
+     "reading notes": 0.3,
+     "the app's notices and reminders": 0.2,
+     "helper results": 0.1,
+     "our hooks (start-up, checks after each step)": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 17,
+    "work_pct": 0.3,
+    "reads": [
+     [
+      "source/limbs.py",
+      3.7,
+      0.0525
+     ],
+     [
+      "guides/job-packs.md",
+      2.2,
+      0.0341
+     ],
+     [
+      "guides/satire.md",
+      1.0,
+      0.0142
+     ],
+     [
+      "guides/figure-rig.md",
+      1.0,
+      0.0142
+     ],
+     [
+      "source/body.py",
+      1.0,
+      0.0139
+     ],
+     [
+      "source/satire_style.py",
+      0.6,
+      0.0083
+     ]
+    ],
+    "base_pct": 16.3
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 6
+    },
+    "other": {
+     "other": 2,
+     "guides": 4,
+     "shared:branches.py": 1,
+     "shared:body.py": 5,
+     "shared:limbs.py": 1,
+     "shared:views_b.py": 1,
+     "shared:figure.py": 1,
+     "shared:critique.py": 3
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "notes/handover*",
+      "git status | head -3 && ls && ls guides notes | head -50 && cat notes/handover* ",
+      "",
+      1073
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      1573
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 1,62p guides/job-packs.md; sed -n 111,160p guides/job-packs.md",
+      "",
+      8856
+     ],
+     [
+      4,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py 2>&1 | head -20",
+      "",
+      1476
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/figure-rig.md guides/satire.md guides/film-quality-rules.md",
+      "^#",
+      "",
+      2437
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/satire.md guides/figure-rig.md",
+      "sed -n 12,43p guides/satire.md; sed -n 82,94p guides/satire.md; sed -n 135,152p ",
+      "",
+      7776
+     ],
+     [
+      8,
+      "other",
+      "shared:body.py",
+      "source/body.py source/limbs.py",
+      "^def \\|^MAP\\|^    [a-z_]*()",
+      "",
+      1546
+     ],
+     [
+      9,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 4,56p source/limbs.py; sed -n 222,300p source/limbs.py",
+      "",
+      8134
+     ],
+     [
+      10,
+      "other",
+      "shared:body.py",
+      "source/body.py source/burnham.py source/limbs.py",
+      "^def legs\\|^def arm\\|^class Pen\\|^class Cam\\|^def shoe\\|^    def P\\b\\|^    def S",
+      "",
+      6837
+     ],
+     [
+      11,
+      "other",
+      "shared:body.py",
+      "source/body.py source/satire_style.py",
+      "sed -n 40,120p source/body.py; sed -n 88,140p source/satire_style.py",
+      "",
+      4852
+     ],
+     [
+      12,
+      "other",
+      "shared:body.py",
+      "source/body.py source/satire_style.py",
+      "^W\\b\\|^W,\\|^SS\\|^H\\b\\|^SKIN\\|^OUT\\|^INK",
+      "",
+      1004
+     ],
+     [
+      13,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "^def leg\\b\\|^def leg(\\|^def shoe",
+      "",
+      3464
+     ],
+     [
+      14,
+      "other",
+      "shared:body.py",
+      "source/body.py source/satire_style.py source/burnham.py source/limbs.py source/f",
+      "^SKIN\\|^[A-Z_]*SKIN[A-Z_]* =",
+      "",
+      1985
+     ],
+     [
+      15,
+      "other",
+      "shared:figure.py",
+      "source/figure.py source/body.py source/burnham.py source/satire_template.py",
+      "^UPPER\\|^FORE\\|^TOL",
+      "",
+      292
+     ],
+     [
+      22,
+      "film",
+      "after show",
+      "source/dwp_screen.py source/critique.py",
+      ",",
+      "",
+      1400
+     ],
+     [
+      23,
+      "film",
+      "after show",
+      "source/dwp_screen.py source/critique.py",
+      "+s[b:]\ns=s.replace(",
+      "",
+      2594
+     ],
+     [
+      24,
+      "film",
+      "after show",
+      "source/dwp_screen.py source/critique.py",
+      "mkdir -p review/dwp-screen && timeout 300 python3 source/dwp_screen.py sheet rev",
+      "",
+      787
+     ],
+     [
+      26,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/dwp-screen/r1-p1/result.md source/critique.py source/data/c",
+      "cat source/data/critique/dwp-screen/r1-p1/result.md; python3 source/critique.py ",
+      "",
+      3144
+     ],
+     [
+      29,
+      "film",
+      "after show",
+      "source/dwp_screen.py",
+      "        return {'front': ([c(0, 0, 1), c(1, 0, 1), c(1, 1, 1), c(0, 1, 1)], (0, ",
+      "",
+      105
+     ],
+     [
+      32,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "python3 source/critique.py false dwp-screen \"A2 page colour\" \"the real page is w",
+      "",
+      507
+     ],
+     [
+      34,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/dwp-screen/r1-p2/result.md source/critique.py source/data/c",
+      "sed -n '/## Faults/,/## Checked/p' source/data/critique/dwp-screen/r1-p2/result.",
+      "",
+      1630
+     ],
+     [
+      35,
+      "film",
+      "after show",
+      "source/dwp_screen.py source/critique.py",
+      "sed -i \"s/B.arm(p, sh, el, wr, SKIN, w=27)/B.arm(p, sh, el, wr, SKIN, w=31) # w=",
+      "",
+      851
+     ],
+     [
+      41,
+      "film",
+      "after show",
+      "notes/dwp-screen.md source/dwp_screen.py source/data/critique/dwp-screen notes/l",
+      "cat > notes/dwp-screen.md <<'EOF' # The DWP error screen (character), started 30",
+      "",
+      302
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      91
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
  "checks": {},
  "critique": {
   "passes": [
