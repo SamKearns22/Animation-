@@ -10,3 +10,6 @@ Yes, on closer inspection Huw's lip is really poor with strangle angles and flap
 ### 2026-11-30T12:00:57
 There needs to be some stylistic similarity between the two character's lips. The version of Huw's you're suggesting, the line, wouldn't match the journalist's as there's no 'lip' part.
 
+### 2026-11-30T12:01:26
+However, I do like the clean line style and shape, I just think it needs a little bit of 'lip'
+
