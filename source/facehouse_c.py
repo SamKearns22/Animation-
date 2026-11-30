@@ -520,6 +520,35 @@ def hair_shell(cap, step=0.02, upto=0.1):
     return out
 
 
+def skin_edge_ink(img, p, pts, fill, lw, tol=40):
+    """Ink a just-filled hair piece (pts, filled with `fill`) only along its border where it meets skin: pixels just
+    outside it that are neither the hair's colour nor dark ink. No ink inside the hair, none ending loose in it
+    (Disgraced chat 9, Sam's S2). Drawn under whatever is drawn later (the cap covers its top)."""
+    import cv2
+    from PIL import Image
+    import body as B
+    base = p.pen if hasattr(p, 'pen') else p
+    layer = Image.new('L', img.size, 0)
+    B.Pen(layer, base.cam).poly(pts, 255, None)
+    m = np.asarray(layer) > 127
+    if not m.any():
+        return
+    w = base.w(lw)
+    k = np.ones((3, 3), np.uint8)
+    mu = m.astype(np.uint8)
+    ring = cv2.dilate(mu, k, iterations=2).astype(bool) & ~m          # just outside the piece
+    rgb = np.asarray(img.convert('RGB')).astype(np.int16)
+    far = np.abs(rgb - np.array(fill[:3], np.int16)).sum(2) > tol    # not the hair's own grey
+    lum = rgb.mean(2) > 90                                            # not ink
+    skin = ring & far & lum
+    d = cv2.distanceTransform((~skin).astype(np.uint8), cv2.DIST_L2, 3)   # each pixel's distance from skin:
+    a = (m & (d <= w + 0.5)).astype(np.float32)                      # one even width, corners included
+    a = cv2.GaussianBlur(a, (3, 3), 0.7)                             # soft as the pen's lines
+    ink = Image.new('RGBA', img.size, tuple(INK[:3]) + (0,))
+    ink.putalpha(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)))
+    img.alpha_composite(ink)
+
+
 def _turn_hair0(img, p, f, L, sp):
     import turnhead as TH
     kh, hc = sp['kit_house'], sp['hair_c']
@@ -554,10 +583,13 @@ def _turn_hair0(img, p, f, L, sp):
             # areas: combine them into one"): the side piece is the same grey as the clipped sides under it, but its
             # whole outline was inked, so its back edge drew a second shape inside the hair. Now one area: filled
             # without ink, and inked only along its edge against the face (its inner side) and its foot.
+            # Disgraced chat 9 (Sam's S2: "lining absence plus one small stray line" by Huw's ear): turned, the
+            # piece's points fold (outer and inner edges cross), so a slice of them either stopped short of the cap
+            # (a gap) or ran inside the hair (a stray tick). Now inked by PIXELS: only where its fill meets skin.
             for sd in sh['sides']:
-                pts = f.pts(sd)
-                p.poly(curve(pts, 2), sh['grey'], None)
-                p.line(curve(pts[6:], 2), INK, 2.2)
+                pts = curve(f.pts(sd), 2)
+                p.poly(pts, sh['grey'], None)
+                skin_edge_ink(img, p, pts, sh['grey'], 2.2)
         top = dict(f.prof, hair_low=kh.get('top_low', -0.16), nape=kh.get('top_nape', 0.12), volume=0.03)   # the thick
         #     dark top over the crown, down the back (Patriots 5: 'top_nape' shorter for a faded back and sides)
         fronts = [f.pts(TH.dense(curve(sh['cap'], 2)))] if yaw <= 90 else []
