@@ -113,7 +113,7 @@ idle: roll 1 shifts 69 1.0 1.8
 row: 8 "Really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chin well up, a slow nod, eyes closing with pleasure on "good"
 stance: armchair, head level on armchair
 face: self-satisfied, blink shut from "good" +0.05 to "good" +0.6
-body: chin up house 1.6 from start over 0.4
+body: chin up big from start over 0.4
 body: nod house from "good" -0.05 to "good" +0.8, rise 0.35, fall 0.4
 body: tilt 1.5 from "Really" to "broadcaster" +0.3, rise 0.3, fall 0.35
 idle: roll 1 shifts 70 1.0 1.8

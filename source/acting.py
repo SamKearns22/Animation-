@@ -222,8 +222,16 @@ def screen_amount(move, size, sp, s, yaw=0.0, table=None):
     cur = px_curve(move, sp, yaw, table)
     for (k0, p0), (k1, p1) in zip(cur, cur[1:]):
         if p0 <= want <= p1:
-            return f0 * (k0 + (k1 - k0) * (want - p0) / max(1e-9, p1 - p0))
-    return f0 * (cur[0][0] if want < cur[0][1] else cur[-1][0])
+            return min(f0 * (k0 + (k1 - k0) * (want - p0) / max(1e-9, p1 - p0)), TIP_BACK_MAX.get(move, 1e9))
+    return min(f0 * (cur[0][0] if want < cur[0][1] else cur[-1][0]), TIP_BACK_MAX.get(move, 1e9))
+
+
+# Disgraced chat 7 (Sam's note 7: "Huw's neck goes too long when he looks up"): lifting the chin barely moves the
+# eyes, so sizing a chin up by the eyes' travel tipped a small far figure (the two-shot) back 11.6 degrees, the jaw
+# lifting off a stretched neck (and 5.5-6 degrees on his close-ups, Sam: "a bit too much neck" later too). 3.5
+# degrees reads as a lift with the jaw still near the collar (compared at 0, 3, 4, 6 on his last line): the amount (nod units, views_c.NOD_DEG 2.9
+# degrees each) never goes past it, however far the camera is.
+TIP_BACK_MAX = {'chin up': 3.5 / 2.9, 'preen': 3.5 / 2.9}
 CHANNELS = ('lean', 'nod', 'roll', 'dip', 'bob', 'head_dy')
 SWAY = 3.5                     # the swagger's head roll towards each planted foot (degrees)
 
