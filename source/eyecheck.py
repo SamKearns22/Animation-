@@ -123,7 +123,7 @@ def _eyes(img):
     return out
 
 
-def head(extra=None):
+def head(extra=None, box=(380, 380, 700, 470)):
     import patriots5_cast as PC
     import people_parts as PP
     PC.install()
@@ -143,7 +143,7 @@ def head(extra=None):
     img = Image.new('RGBA', (1080, 1920), (120, 120, 120, 255))
     V.person(img, B.Cam(1.0, 540, 960), 540, 700, 1.6, sp, 0.0, 0, j)
     B.SS = ss
-    return img.crop((380, 380, 700, 470))           # the eye slot of the balaclava (no other white there)
+    return img.crop(box)                            # (default) the eye slot of the balaclava (no other white there)
 
 
 def faults():
