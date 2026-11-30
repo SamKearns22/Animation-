@@ -16,7 +16,7 @@ place shape far: 140, 120, 170, down, palm       # word (chat 5: both hands at t
 place chop near: 30, 165, 180, down, palm        # ... chopped down on the word
 place chop far: 140, 165, 170, down, palm
 place plead: 120, 150, 200, down, palm           # both hands out in front, open, begging him to say it
-place indicate: 120, 210, 185, pole 0.9 1.0 -0.3, palm         # the journalist: the hand nearest Huw lifts and opens out towards him on "you" (Sam, N8)
+place indicate: 120, 120, 180, pole 1 1 -0.4, palm   # S3 (chat 10): elbow low and bent, hand above the glasses; the journalist: the hand nearest Huw lifts and opens out towards him on "you" (Sam, N8)
 place offer: 100, 230, 200, out, palm             # Huw: one hand lifts off the arm, palm open ("could you repeat that?")
 body sink back: lean -18, head_dy 26, roll 4             # the journalist sinks back into the chair, beaten
 

@@ -4267,23 +4267,64 @@
      "2-3 P4: no reference tile is given for either panel, so I can't check the face against the photo. Show a face crop beside the reference.",
      "3 O4: Huw's head is about 2.5 times the book height, against about 1.6 times in panel 1, so he may look oversized against the shelf. A matching-scale frame woul"
     ]
+   },
+   {
+    "round": 3,
+    "pass": 1,
+    "stage": "story",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 6,
+    "cant_tell": 1,
+    "open": [
+     "1-4,6,8,10,12 P4: Huw - reference has wide open eyes, heavy straight brows, a lined, heavy face and short white hair; ours has half-closed lids, thin brows, smo",
+     "5,7,9,11 P4: journalist - hair shape, face lines and jaw change between frames (7 has cheek lines, 9 and 11 a different fringe), so he is not one fixed person.",
+     "1-4,6,8,10,12 P2: Huw's face is smug and sleepy, not composed. No chin lift on the last word: 4 and 12 show only a small head tilt. Faces in 1-4 are too small f",
+     "2,7 P3: journalist's reaching arm is one straight rod from shoulder to hand, with no elbow bend, and it ends on the glass without holding it.",
+     "1-12 O5: glasses sit on the very rim of a tiny table, beside the lamp base, and look to hover or sit in mid-air. In 5 and 9 the glasses are at different heights",
+     "1-12 P7: seated men sink behind the chair front. No thighs or lap show, and legs drop straight down from under the chair arm. They do not sit on a seat.",
+     "5,7,9,11 P1: does the journalist's hand rest on the armrest or hover over it? A close crop of the hand and armrest would show it."
+    ]
+   },
+   {
+    "round": 3,
+    "pass": 2,
+    "stage": "story",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 4,
+    "cant_tell": 2,
+    "open": [
+     "1-4,6,8,10,12 P2: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not \"pleasant, slightly smug\". His eyes also do not clear",
+     "1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif",
+     "1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table.",
+     "3-4,9,11 P2: journalist - on the question his hand is back down and resting. The brief wants the hand lifted, elbow bent, open towards Huw on \"you\". Only panels",
+     "4,12 P2: Huw lifting his chin on the last word. A picture of panel 4 beside panel 1 at the same crop, with the chin line marked, would show it.",
+     "5-12 P14: pupil and iris inside the lid line. The lids cover the eyes at this size, so a bigger crop of each eye would show it."
+    ],
+    "fixed": "S3 gesture: elbow low and bent, hand above the glasses (place indicate)",
+    "left": [
+     "1-4,6,8,10,12 P2: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not \"pleasant, slightly smug\". His eyes also do not clear",
+     "1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif",
+     "1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 6,
+    "faults": 9,
     "false": 1
    },
    "P3": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 5,
     "false": 0
    },
    "P7": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "O4": {
@@ -4299,12 +4340,16 @@
     "false": 0
    },
    "P1": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P12": {
     "faults": 1,
     "false": 1
+   },
+   "O5": {
+    "faults": 1,
+    "false": 0
    }
   }
  },
