@@ -23,7 +23,8 @@ import views as V      # noqa: E402
 from PIL import Image  # noqa: E402
 
 FILM = 'disgraced'
-SHOT_VIEWS = {'two': [('journalist', -0.75, 3.5, 65), ('huw', 0.75, 3.5, -65)],
+# Sam's note 2 (chat 7): the chairs a little closer (0.75 -> 0.55 m either side; their feet stay 0.1 m apart) so Huw clears TikTok's buttons
+SHOT_VIEWS = {'two': [('journalist', -0.55, 3.5, 65), ('huw', 0.55, 3.5, -65)],
               'huw': [('huw', 0.0, 1.7, -65)], 'jour': [('journalist', 0.0, 1.7, 65)]}
 _S = {}
 import math                # noqa: E402
@@ -244,12 +245,26 @@ def state(who, t):
 DRAWN = {}     # who -> views.person's return for the last frame drawn (movesize, rule 92)
 
 
+# Sam's note 6 (chat 7): a slow zoom in through shot 1 (the opening two-shot), eased in and out, about the faces' height
+ZOOM = dict(shot='1', z0=1.0, z1=1.05, cy=860)
+
+
+def zoom_at(t):
+    """The camera's zoom at t (1.0 outside shot 1): eased from z0 to z1 over the shot."""
+    if shot_at(t) != ZOOM['shot']:
+        return 1.0
+    a, b = SPAN[ZOOM['shot']]
+    u = max(0.0, min(1.0, (t - a) / (b - a)))
+    return ZOOM['z0'] + (ZOOM['z1'] - ZOOM['z0']) * (3 * u * u - 2 * u * u * u)
+
+
 def frame_at(t):
     s_ = _setup()
     B, D = s_['B'], s_['D']
     view = view_of(t)
     img = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
-    cam = B.Cam(1.0, 540, 960)
+    z = zoom_at(t)
+    cam = B.Cam(z, 540, ZOOM['cy'] + (960 - ZOOM['cy']) / z)     # the faces' height held still as it zooms
     for layer in ('back', 'mid'):
         f = PL.painter(D, view, layer)
         if f:
@@ -294,7 +309,7 @@ def _eyeline(w, t, view, x, y, j2):
 ROOM_SHIFT = {'huw': 0.75 * 5.2 / 3.5, 'jour': -0.75 * 5.2 / 3.5}    # read by seenchecks.rooms (pre-flight)
 # rule 75: what the opening words (Sam's Hook Text) and the subtitles must never cover: each face, per camera,
 # measured from the drawn frames (chat 4) with a margin
-FACES = {('two', 'journalist'): (80, 740, 300, 930), ('two', 'huw'): (780, 740, 1010, 930),
+FACES = {('two', 'journalist'): (150, 720, 390, 940), ('two', 'huw'): (690, 720, 940, 940),   # chat 7: closer chairs, the zoom
          ('huw', 'huw'): (370, 610, 770, 1020), ('jour', 'journalist'): (330, 610, 730, 1020)}
 KEEP_CLEAR = [(f'{who} face', (lambda t, who=who: next((b for (v, w), b in FACES.items()
                                                         if w == who and v == view_of(t)), None)))
