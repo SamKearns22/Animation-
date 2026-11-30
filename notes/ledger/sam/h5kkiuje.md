@@ -69,3 +69,8 @@ But frankly, I am definitely posting this at 5 o'clock, and that's in 20 minutes
 ### 2026-11-30T17:00:03
 I believe that we have an automatic process that the dialogue lines go through for audio fixing. Were they used in this scenario?
 
+### 2026-11-30T17:08:36
+Y.
+
+The fact this film ran without them might have made our work redundant. Very annoying as those have always been automatic as soon as the dialogue is posted. I don't know what changed or when.
+
