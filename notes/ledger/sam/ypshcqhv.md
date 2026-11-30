@@ -15,3 +15,6 @@ How long
 ### 2026-11-30T13:50:42
 Why taking so long
 
+### 2026-11-30T14:22:39
+Why is Huwbris quick to render but this is slow
+
