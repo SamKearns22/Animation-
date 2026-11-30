@@ -159,14 +159,20 @@ def _view(p, yaw):
     a = math.radians(yaw)
     X, depth = x * math.cos(a) + z * math.sin(a), z * math.cos(a) - x * math.sin(a)
     k = F / (F - depth) if abs(math.cos(a)) > 0.8 else 1.0   # near side-on: flat (the rock shows as a tilt)
-    return (X * k, PIVOT[0] + (y - PIVOT[0]) * k), depth
+    # the house camera looks down a little (views._E, 0.14): nearer points sit lower, as the sitting kit draws them
+    return (X * k, PIVOT[0] + (y + _elev() * depth - PIVOT[0]) * k), depth
+
+
+def _elev():
+    import views
+    return views._E[0]
 
 
 def _flat(p, yaw):
     """_view without perspective."""
     x, y, z = p
     a = math.radians(yaw)
-    return (x * math.cos(a) + z * math.sin(a), y)
+    return (x * math.cos(a) + z * math.sin(a), y + _elev() * (z * math.cos(a) - x * math.sin(a)))
 
 
 def _hull(pts):
@@ -227,8 +233,29 @@ def _pose_note(sx):         # holding the note out to her with both hands (line 
     return (sx * (HW - 14), 250, 0), (sx * (HW + 60), 380, 80), (sx * (HW + 200), 330, 220)   # out to her (far hand)
 
 
-LAP = BOT + 92               # the seat's top: the thighs (half width 48) lie on it, the lid's edge on them
-SEAT_H = 230                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
+# The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
+# is the body: it stands over the hips (z 0), its bottom edge on top of the kit's bottom (hips - R7 rise 70), so the
+# thighs come forward IN FRONT of the screen and the lap shows (sat mid-lap, the lid hid the lap: legs read standing).
+SEAT_SP = dict(trousers=TROUSERS, shoe=SHOE, seat_r7=True, figure='man')
+LAP_DY, LAP_DZ = BOT + 70 - 450, 0
+_JOINTS = []
+
+
+def seated_joints():
+    if not _JOINTS:
+        import sitting as S
+        j = S.pose(dict(SEAT_SP), 'upright')
+        for k, v in list(j.items()):                     # every 3D POINT of the pose, moved under the lid; never the
+            # knee poles: they are directions (which way a knee bends); moved, the knees bent down to the floor
+            if (isinstance(v, tuple) and len(v) == 3 and not k.startswith('knee_pole')
+                    and all(isinstance(c, (int, float)) for c in v)):
+                j[k] = (v[0], v[1] + LAP_DY, v[2] + LAP_DZ)
+        _JOINTS.append(j)
+    return _JOINTS[0]
+
+
+LAP = 508 + LAP_DY          # the seat's top (the kit's seat under the hips: hips 450 + R7 drop 58)
+SEAT_H = 242                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
 FRONT_POSES = {'chest'}      # arms that cross in front of the screen: drawn after it
 
 POSES = {'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
@@ -281,10 +308,16 @@ class Rig:
                            tuple(b - n * (w1 - 2.5)), tuple(a - n * (w0 - 2.5) + d * 0.02)], TROUSERS, None)
 
     def _seated_leg(self, p, sx):
-        hip, knee, ankle = (_view(q, self.yaw)[0] for q in self._leg3(sx))
-        self._tube(p, knee, ankle, 38, 27)                # the shin hangs from the knee
-        self._shoe(p, sx)
-        self._tube(p, hip, knee, 48, 40, cap_b=True)      # the thigh over it, ending in the round knee
+        """Sam, 30 Nov: "Please ensure it has legs/butt/lower body compliant with our up to date sitting kit". The
+        sitting kit's own seated lower body (views.seated_lower, R7: the bottom on the seat, thighs flat on it, the
+        knee the thigh's round end, shins, shoes, one outline), on the kit's 'upright' pose, moved so the lid's bottom
+        edge stands on the middle of the lap. Both legs at once (the first call)."""
+        if sx != -1:
+            return
+        import views as V
+        j = seated_joints()
+        order = 'RL' if math.sin(math.radians(self.yaw)) > 0 else 'LR'     # far leg first
+        V.seated_lower(p, j, self.yaw, SEAT_SP, order)
 
     def _shoe(self, p, sx):
         ax, ay, az = self._leg3(sx)[2]
@@ -298,12 +331,13 @@ class Rig:
         front to the floor and back along it. The big screen hides the back rest."""
         y0, fl = LAP, LAP + SEAT_H
         V = lambda x, y, z: _view((x, y, z), self.yaw)[0]          # noqa: E731
+        z0, z1 = LAP_DZ - 100, LAP_DZ + 200                         # the seat under the bottom and thighs
         for sx in (1, -1):                                          # far tube first
             x = sx * 120
-            B.Pen.line(p, [V(x, y0 + 14, 230), V(x, y0 + 60, 250), V(x, fl - 4, 240), V(x, fl - 4, -60)], INK, 9.5)
-            B.Pen.line(p, [V(x, y0 + 14, 230), V(x, y0 + 60, 250), V(x, fl - 4, 240), V(x, fl - 4, -60)],
-                       (196, 200, 206), 6.0)
-        seat = [V(x, y, z) for x in (-140, 140) for y in (y0 - 6, y0 + 22) for z in (-40, 250)]
+            tube = [V(x, y0 + 14, z1 - 10), V(x, y0 + 60, z1 + 10), V(x, fl - 4, z1), V(x, fl - 4, z0 - 40)]
+            B.Pen.line(p, tube, INK, 9.5)
+            B.Pen.line(p, tube, (196, 200, 206), 6.0)
+        seat = [V(x, y, z) for x in (-140, 140) for y in (y0, y0 + 26) for z in (z0, z1)]
         B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in seat]), (62, 98, 176), INK, 2.4)
 
     def _leg(self, p, sx):
@@ -402,20 +436,26 @@ class Rig:
                 self._chair(p)
             if 45 <= self.yaw % 360 <= 135:               # side view (facing our right): far arm, legs, lid, near arm
                 self._arm(p, 1)                    # (its +x side is the far one from this side)
-                for sx in (1, -1):
-                    self._leg(p, sx)
+                if not self.seated:
+                    for sx in (1, -1):
+                        self._leg(p, sx)
                 self._lid(p)
+                if self.seated:
+                    self._leg(p, -1)
                 self._arm(p, -1)
                 if self.pose_r in FRONT_POSES:     # far arm crossing in front of the screen: over it, after
                     self._arm(p, 1)
             else:                                  # front and back: legs, then arms tucked behind the lid's sides
                 for sx in (-1, 1):
-                    self._leg(p, sx)
+                    if not self.seated:
+                        self._leg(p, sx)
                 front = [sx for sx in (-1, 1) if (self.pose_r if sx > 0 else self.pose) in FRONT_POSES]
                 for sx in (-1, 1):
                     if sx not in front:
                         self._arm(p, sx)
                 self._lid(p)
+                if self.seated:                    # the lap comes forward in front of the screen
+                    self._leg(p, -1)
                 for sx in front:
                     self._arm(p, sx)
         finally:

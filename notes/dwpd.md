@@ -79,6 +79,16 @@ monitor, the bin on her far side. Singles front-on (rule 38), each looking just 
 
 Rehearsal clips sent: the talking-rock test, 30 Nov (review/dwp-screen/talk-test.mp4); the note-into-bin clip comes after the board.
 
+## Sam's notes on the seated screen (30 Nov)
+S1 (close-up of my hand-built legs): "Please ensure it has legs/butt/lower body compliant with our up to date sitting
+kit." S2: "The legs are broken in every way and are not fine." FIXED: the legs are now the sitting kit's own
+(views.seated_lower on sitting.pose 'upright'), the lid stands over the hips like a body, the lap in front.
+Why nobody saw it: the kit search at the start listed "Seated lower body as one shape (R7)" and I built my own legs
+anyway, then judged them by eye ("reads seated"). The second break: moving the kit's pose under the screen also moved
+the knee poles (directions, not points), so the knees bent to the floor. Lessons: (1) a body part the catalogue
+already has is never hand-built (rule 28); (2) only points are moved, never directions; (3) before sending a seated
+drawing, compare it side by side with the kit's own seated person at the same view.
+
 ## Sam's answers (30 Nov): Y to all
 1 the coach looks at the screen once, on "Mr .Gov"; 2 "I am very damaged" quiet and sincere; 3 the page never changes;
 4 the note is handwritten, lines too small to read; 5 shots as planned plus a two-shot before the questions (1b).
