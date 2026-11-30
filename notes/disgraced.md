@@ -94,7 +94,9 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 - Then resend stills of S1-S3 only (before/after), as chat 7 did (review/disgraced-chat7/ for the sheet style).
 
 ## Handover (chat 7 end, 30 Nov)
+- Branches named (logs, settings and other films' files only; nothing of Disgraced's): claude/patriots5-animatic8, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. Chat 7's own branch: claude/disgraced-chat7 (same as the main line).
+- Cost: film 15.2% of a week against the 14.7% estimate (cap 15%): told to Sam at handover.
 - Next (Opus, medium): chat 8 fixes S1-S3 above, sends stills; then (Sonnet, medium) the animatic 4 (render recipe in chat 6's handover; finish.py --film disgraced), every-frame watch offer first. If Sam has notes on the stills instead: Opus, medium.
 - Open: animatic body-check report never written; pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file over 4,000 words.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 15.02% of a week (2026-11-30)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 15.2% of a week (2026-11-30)
