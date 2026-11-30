@@ -4,3 +4,5 @@ notframing 20 1795945139 the cameras stay as approved: shot 8's boat walks a new
 notframing 25 1795961471 about the light on the Patriot's face and his eyes, not the camera: the framing is locked and unchanged
 notframing 43 1795980270 acting only: eyes, head turn to camera and a raised fist; the camera and framing are unchanged
 notframing 44 1795995542 lighting only: the moon's light the same in every view of the cell; no camera, framing or staging changed
+notframing 47 1796043924 about how the window bars are lit against the sky, not the camera or framing
+notframing 49 1796043924 about how open his eyes are, not the camera or framing
