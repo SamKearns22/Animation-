@@ -271,7 +271,10 @@ def follow_card(text):
         import hook_text
         with tempfile.TemporaryDirectory() as tmp:
             png = os.path.join(tmp, 'card.png')
-            hook_text.card(W, H, text, 400, png, size=72, x_mid=440, width=700)
+            if len(text) > 60:       # a long line (Huwbris, Sam 30 Nov round 2: "increase the size of end text so it's legible"):
+                hook_text.card(W, H, text, 400, png, size=66, x_mid=470, width=840, max_rows=4)   # wider, four rows, bigger letters
+            else:
+                hook_text.card(W, H, text, 400, png, size=72, x_mid=440, width=700)
             c = Image.open(png).convert('RGBA')
             c = c.crop(c.getbbox()).rotate(CARD_TILT, expand=True, resample=Image.BICUBIC)
         pad = 24

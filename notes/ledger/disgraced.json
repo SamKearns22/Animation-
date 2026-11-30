@@ -3542,775 +3542,14 @@
   {
    "date": "2026-11-30",
    "chat": "10e8be0c",
-   "stage": "auto",
-   "round": null,
-   "notes": 0,
-   "repeats": [],
    "model": "opus",
-   "cost": 1.14,
-   "src": "estimate",
-   "sid": "session_01GznaAT7wmzX5eQRF1XphH6",
-   "steps": 96,
-   "hist_k": 168,
-   "kinds": {
-    "film-file search": 9.7,
-    "tool search": 17.3,
-    "page.py": 1.1,
-    "renders": 0.5,
-    "pictures": 2.4,
-    "app tools (chats, files sent)": 0.8,
-    "tool lookups": 0.1,
-    "small shell commands (listing, moving, copying)": 2.5,
-    "running checks and tools": 1.3,
-    "reading chat records": 0.4,
-    "edit results": 0.8,
-    "reading notes": 0.2,
-    "reading film code": 0.2,
-    "Claude's words (thinking and writing)": 32.9,
-    "start-up reading": 20.5,
-    "messages and reminders": 9.4
-   },
-   "calls": {
-    "film-file search": 18,
-    "tool search": 52,
-    "whole-file .py read": 0,
-    "page.py": 2,
-    "routine": 0,
-    "renders": 1,
-    "pictures": 6,
-    "other": 19
-   },
-   "split": {
-    "usd": 4.1866,
-    "total": 4.1866,
-    "floor_k": 53,
-    "blocks": {
-     "carried history": 26.9,
-     "start-up floor": 25.6,
-     "Claude's words": 25.5,
-     "new writes": 22.0
-    },
-    "origins": {
-     "Claude's words": 41.2,
-     "start-up floor": 25.6,
-     "messages and reminders": 11.8,
-     "result: tool search": 11.4,
-     "result: film-file search": 3.8,
-     "result: pictures": 2.3,
-     "result: other": 2.1,
-     "result: page.py": 1.1,
-     "result: renders": 0.4,
-     "Claude's edits": 0.3
-    },
-    "named": {
-     "start-up reading (rules, tools, first files)": 25.6,
-     "thinking": 12.8,
-     "commands": 12.1,
-     "writing code": 11.0,
-     "the app's notices and reminders": 10.4,
-     "reading notes": 4.8,
-     "reading kit code": 3.9,
-     "start-up and handover tools": 3.3,
-     "messages to Sam": 2.9,
-     "writing notes": 2.6,
-     "looking at pictures": 2.3,
-     "small shell commands (listing, moving, copying)": 2.1,
-     "renders": 1.8,
-     "running checks and tools": 1.3,
-     "our hooks (start-up, checks after each step)": 1.2,
-     "reading chat records": 0.6,
-     "reading film code": 0.4,
-     "app tools (chats, files sent)": 0.4,
-     "background-job notices": 0.2,
-     "git and saving": 0.2,
-     "messages from Sam": 0.1
-    },
-    "leftover": 0.0
-   },
-   "start": {
-    "floor_k": 53,
-    "work_step": 39,
-    "work_pct": 0.45,
-    "reads": [
-     [
-      "guides/fix-pack.md",
-      2.6,
-      0.063
-     ],
-     [
-      "source/facehouse_c.py",
-      1.6,
-      0.0374
-     ],
-     [
-      "source/page.py",
-      1.1,
-      0.0253
-     ]
-    ],
-    "base_pct": 21.9
-   },
-   "search": {
-    "show": 2,
-    "film": {
-     "before show": 0,
-     "miss": 5,
-     "after show": 13
-    },
-    "other": {
-     "shared:handover.py": 1,
-     "shared:words.py": 7,
-     "other": 18,
-     "film notes": 3,
-     "shared:people_turned.py": 1,
-     "shared:facehouse_c.py": 4,
-     "shared:turnhead.py": 1,
-     "shared:look.py": 3,
-     "shared:notesteps.py": 1,
-     "shared:facehouse.py": 1,
-     "shared:fn.py": 1,
-     "shared:kittests_faces.py": 2,
-     "shared:kittests.py": 3,
-     "shared:openwounds.py": 1,
-     "shared:finish.py": 4,
-     "shared:follow_line.py": 1
-    },
-    "ticked": 1,
-    "edited film code": true,
-    "list": [
-     [
-      0,
-      "other",
-      "shared:handover.py",
-      "source/handover.py",
-      "python3 source/handover.py start session_01GznaARv4dHtayQEyJ4VJbL --film disgrac",
-      "",
-      9883
-     ],
-     [
-      1,
-      "other",
-      "shared:words.py",
-      "source/audio/ source/words.py source/audio/disgraced-j*.m4a source/audio/disgrac",
-      "ls source/audio/ | grep disgraced; git status --short | head; git branch --show-",
-      "",
-      2209
-     ],
-     [
-      2,
-      "other",
-      "other",
-      "",
-      "whisper|vosk|speech|ctranslate|torch|transformers",
-      "",
-      448
-     ],
-     [
-      4,
-      "other",
-      "other",
-      "source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a",
-      "for f in source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a; do d=$(ffp",
-      "",
-      503
-     ],
-     [
-      5,
-      "other",
-      "film notes",
-      "guides/fix-pack.md notes/disgraced.md",
-      "S2\\|S3",
-      "",
-      10483
-     ],
-     [
-      7,
-      "other",
-      "shared:people_turned.py",
-      "source/facehouse*.py source/people_turned.py",
-      "\\[6:\\]",
-      "",
-      132
-     ],
-     [
-      8,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py",
-      "sed -n 500,600p source/facehouse_c.py",
-      "",
-      6364
-     ],
-     [
-      9,
-      "other",
-      "shared:turnhead.py",
-      "source/turnhead.py",
-      "def poly\\|def line\\|class \\|def __init__\\|self.s\\b\\|self.k =\\|scale",
-      "",
-      2200
-     ],
-     [
-      10,
-      "film",
-      "miss",
-      "notes/disgraced.md source/disgraced.py",
-      "S2\\b\\|hair-gap\\|--at",
-      "",
-      3290
-     ],
-     [
-      11,
-      "other",
-      "shared:look.py",
-      "source/look.py",
-      "python3 source/look.py disgraced 4.5 2>&1 | tail -8",
-      "",
-      611
-     ],
-     [
-      13,
-      "other",
-      "other",
-      "",
-      "curl -sI https://huggingface.co 2>&1 | head -1; curl -sI https://cdn-lfs.hf.co 2",
-      "",
-      247
-     ],
-     [
-      18,
-      "other",
-      "other",
-      "",
-      "D=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      2126
-     ],
-     [
-      19,
-      "other",
-      "shared:words.py",
-      "/home/user/Animation-/source/words.py",
-      "model\\|WhisperModel\\|def hear",
-      "",
-      740
-     ],
-     [
-      20,
-      "other",
-      "shared:words.py",
-      "source/words.py",
-      "^MODEL",
-      "",
-      21
-     ],
-     [
-      21,
-      "other",
-      "shared:words.py",
-      "source/words.py source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a",
-      "^import\\|^from",
-      "",
-      934
-     ],
-     [
-      23,
-      "other",
-      "other",
-      "",
-      "git status --short | head; git branch --show-current",
-      "",
-      392
-     ],
-     [
-      24,
-      "other",
-      "other",
-      "notes/logs source/audio",
-      "git add -A notes/logs source/audio && git commit -qm \"Huwbris chat 9: the words ",
-      "",
-      1883
-     ],
-     [
-      25,
-      "other",
-      "other",
-      "",
-      "403\\|push",
-      "",
-      687
-     ],
-     [
-      27,
-      "other",
-      "other",
-      "",
-      "git checkout -q -b claude/huwbris-chat9 && git push -u origin claude/huwbris-cha",
-      "",
-      274
-     ],
-     [
-      28,
-      "other",
-      "other",
-      "",
-      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -3; git",
-      "",
-      122
-     ],
-     [
-      29,
-      "other",
-      "shared:words.py",
-      "/root/.claude/uploads/10e8be0c-c965-529d-9bfb-7c08f2060c59/cf968ffb-New_Recordin",
-      "cp \"/root/.claude/uploads/10e8be0c-c965-529d-9bfb-7c08f2060c59/cf968ffb-New_Reco",
-      "",
-      68
-     ],
-     [
-      30,
-      "other",
-      "film notes",
-      "notes/disgraced.md source/audio",
-      "python3 - <<'EOF' p='notes/disgraced.md'; s=open(p).read() s=s.replace(\"MISSING:",
-      "",
-      31
-     ],
-     [
-      31,
-      "film",
-      "after show",
-      "source/disgraced.py notes/disgraced.md",
-      "consider yourself",
-      "",
-      1544
-     ],
-     [
-      32,
-      "film",
-      "after show",
-      "notes/disgraced.md source/disgraced.py",
-      "python3 - <<'EOF' p='notes/disgraced.md'; s=open(p).read() s=s.replace('j3 NEW \"",
-      "",
-      74
-     ],
-     [
-      33,
-      "other",
-      "other",
-      "",
-      "git pull -q --no-rebase --no-edit origin claude/create-claude-md-oe8z4g 2>&1|tai",
-      "",
-      53
-     ],
-     [
-      34,
-      "film",
-      "after show",
-      "source/disgraced.py story/*disgraced* notes/disgraced.md",
-      "eally, really good",
-      "",
-      1013
-     ],
-     [
-      35,
-      "film",
-      "after show",
-      "source/disgraced.py story/disgraced-moves.txt story/disgraced-page.md notes/disg",
-      "sed -i \"s/'Really, really good broadcaster.'/'A really, really good broadcaster.",
-      "",
-      109
-     ],
-     [
-      36,
-      "other",
-      "other",
-      "",
-      "git pull -q --no-rebase --no-edit origin claude/create-claude-md-oe8z4g 2>&1|tai",
-      "",
-      53
-     ],
-     [
-      37,
-      "other",
-      "shared:notesteps.py",
-      "source/notesteps.py source/facehouse_c.py source/body.py",
-      "^import\\|^from\\|^INK",
-      "",
-      639
-     ],
-     [
-      38,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py",
-      "import\\|INK",
-      "",
-      127
-     ],
-     [
-      39,
-      "other",
-      "shared:facehouse.py",
-      "source/facehouse.py",
-      "^import\\|^from\\|^INK\\|^SS",
-      "",
-      689
-     ],
-     [
-      42,
-      "other",
-      "shared:look.py",
-      "source/look.py",
-      "timeout 600 python3 source/look.py disgraced 4.5 --before 2>&1 | tail -8",
-      "",
-      606
-     ],
-     [
-      44,
-      "other",
-      "shared:look.py",
-      "source/look.py",
-      "timeout 600 python3 source/look.py disgraced 4.5 --before --box 700,620,880,880 ",
-      "",
-      235
-     ],
-     [
-      48,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py source/look.py",
-      "python3 - <<'EOF' p='source/facehouse_c.py'; s=open(p).read() old=\"\"\" band = m &",
-      "",
-      85
-     ],
-     [
-      51,
-      "other",
-      "shared:fn.py",
-      "source/fn.py",
-      "python3 source/fn.py kittests_faces.side_hair_one_area 2>&1 | head -60",
-      "",
-      1400
-     ],
-     [
-      52,
-      "other",
-      "shared:kittests_faces.py",
-      "source/kittests_faces.py source/kittests.py",
-      "python3 - <<'EOF' p='source/kittests_faces.py'; s=open(p).read() anchor=\" return",
-      "",
-      69
-     ],
-     [
-      53,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py source/*.py",
-      "side_hair_one_area",
-      "",
-      235
-     ],
-     [
-      54,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "names",
-      "",
-      531
-     ],
-     [
-      55,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "timeout 900 python3 source/kittests.py --names side_hair_edge_inked,side_hair_on",
-      "",
-      98
-     ],
-     [
-      56,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py source/kittests.py",
-      "git stash push -q source/facehouse_c.py && timeout 900 python3 source/kittests.p",
-      "",
-      349
-     ],
-     [
-      59,
-      "film",
-      "after show",
-      "source/notesteps.py story/disgraced-moves.txt",
-      "indicate\\|^row: 1\\|^shot\\|^# ",
-      "",
-      2030
-     ],
-     [
-      60,
-      "film",
-      "after show",
-      "story/disgraced-moves.txt source/acting.py",
-      "place NAME\\|'place'\\|place .*: x\\|pole",
-      "",
-      2198
-     ],
-     [
-      61,
-      "film",
-      "after show",
-      "source/views.py story/disgraced-moves.txt",
-      "POLES = ",
-      "",
-      1231
-     ],
-     [
-      62,
-      "film",
-      "after show",
-      "story/disgraced-moves.txt source/look.py",
-      "^place indicate",
-      "",
-      801
-     ],
-     [
-      67,
-      "film",
-      "miss",
-      "source/disgraced.py source/acting.py",
-      "^def ",
-      "",
-      1256
-     ],
-     [
-      68,
-      "film",
-      "miss",
-      "source/disgraced.py",
-      "sed -n 239,261p source/disgraced.py; timeout 300 python3 -c \" import sys;sys.pat",
-      "",
-      1126
-     ],
-     [
-      69,
-      "other",
-      "other",
-      "",
-      "timeout 300 python3 -c \" import sys,math;sys.path.insert(0,'source');import disg",
-      "",
-      411
-     ],
-     [
-      70,
-      "film",
-      "miss",
-      "source/kittests_faces.py source/kittests.py story/disgraced-moves.txt",
-      "fail\\|pass",
-      "",
-      260
-     ],
-     [
-      71,
-      "other",
-      "shared:kittests_faces.py",
-      "source/kittests_faces.py",
-      "python3 - <<'EOF' p='source/kittests_faces.py'; s=open(p).read() i=s.index(' sid",
-      "",
-      1166
-     ],
-     [
-      72,
-      "other",
-      "film notes",
-      "notes/disgraced.md",
-      "S=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      115
-     ],
-     [
-      74,
-      "other",
-      "other",
-      "",
-      "git pull -q --no-rebase --no-edit origin claude/create-claude-md-oe8z4g 2>&1|tai",
-      "",
-      53
-     ],
-     [
-      75,
-      "other",
-      "shared:words.py",
-      "source/words.py",
-      "^def \\|sys.argv\\|cmd ==",
-      "",
-      1426
-     ],
-     [
-      76,
-      "film",
-      "miss",
-      "source/disgraced.py notes/disgraced.md",
-      "animatic\\|finish.py",
-      "",
-      5453
-     ],
-     [
-      77,
-      "other",
-      "shared:words.py",
-      "source/*.py source/words.py",
-      "words.times\\|import words\\|W.track\\|words.track",
-      "",
-      505
-     ],
-     [
-      78,
-      "other",
-      "shared:openwounds.py",
-      "source/openwounds.py",
-      "words\\.\\|W\\.\\|\\.m4a\\|audio\\|TAKES\\|def soundtrack\\|amix\\|adelay",
-      "",
-      53
-     ],
-     [
-      79,
-      "other",
-      "shared:finish.py",
-      "source/finish.py",
-      "audio\\|voice\\|--film\\|def main\\|argv",
-      "",
-      1123
-     ],
-     [
-      80,
-      "other",
-      "shared:finish.py",
-      "source/*.py source/finish.py",
-      "def build_voice\\|def voice_track\\|adelay",
-      "",
-      819
-     ],
-     [
-      82,
-      "film",
-      "after show",
-      "source/disgraced.py",
-      "TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who']",
-      "",
-      827
-     ],
-     [
-      83,
-      "film",
-      "after show",
-      "source/disgraced.py",
-      "TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who']",
-      "",
-      759
-     ],
-     [
-      84,
-      "other",
-      "other",
-      "",
-      "S=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      2
-     ],
-     [
-      85,
-      "film",
-      "after show",
-      "source/disgraced.py",
-      "Sam's takes laid on the film's clock (each trimmed to its words, a breath either",
-      "",
-      136
-     ],
-     [
-      86,
-      "other",
-      "other",
-      "",
-      "S=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      6
-     ],
-     [
-      87,
-      "other",
-      "other",
-      "",
-      "S=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      267
-     ],
-     [
-      88,
-      "film",
-      "after show",
-      "notes/disgraced.md notes/archive/disgraced-notes.md source/disgraced.py",
-      "finish.py",
-      "",
-      1753
-     ],
-     [
-      89,
-      "other",
-      "shared:finish.py",
-      "notes/disgraced.md source/finish.py",
-      "def film_hook",
-      "",
-      534
-     ],
-     [
-      90,
-      "other",
-      "shared:finish.py",
-      "source/finish.py source/*.py",
-      "sign.off\\|signoff\\|SIGN\\|END_TEXT\\|outro",
-      "",
-      1842
-     ],
-     [
-      91,
-      "other",
-      "shared:follow_line.py",
-      "story/follow-lines.md story/follow source/follow_line.py",
-      "disgraced\\|huwbris\\|^## \\|^- ",
-      "",
-      914
-     ],
-     [
-      92,
-      "film",
-      "after show",
-      "story/follow-lines.md source/disgraced.py source/follow_line.py",
-      "Follow\\|line_for",
-      "",
-      309
-     ],
-     [
-      94,
-      "other",
-      "other",
-      "",
-      "S=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
-      "",
-      553
-     ],
-     [
-      96,
-      "other",
-      "other",
-      "",
-      "[k]ittests",
-      "",
-      1
-     ]
-    ]
-   },
-   "notes_auto": 0
+   "stage": "fix",
+   "round": null,
+   "cost": 1.28,
+   "notes": 4,
+   "repeats": [
+    "the take j3 called new | match takes to the film's full script LINES, not the unticked brief list"
+   ]
   },
   {
    "date": "2026-11-30",
@@ -4792,6 +4031,407 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "3c73831e",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.51,
+   "src": "estimate",
+   "sid": "session_01GznaATwT1tMiwoH5KKiUJE",
+   "steps": 51,
+   "hist_k": 189,
+   "kinds": {
+    "film-file search": 6.4,
+    "tool search": 18.3,
+    "whole-file .py read": 2.3,
+    "routine": 1.1,
+    "renders": 4.9,
+    "pictures": 6.5,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "app tools (chats, files sent)": 2.4,
+    "reading kit code": 2.5,
+    "reading notes": 1.2,
+    "Claude's words (thinking and writing)": 33.0,
+    "start-up reading": 14.7,
+    "messages and reminders": 5.6
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 26,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 3,
+    "renders": 6,
+    "pictures": 7,
+    "other": 8
+   },
+   "split": {
+    "usd": 1.8598,
+    "total": 1.8598,
+    "floor_k": 53,
+    "blocks": {
+     "Claude's words": 31.4,
+     "new writes": 29.3,
+     "carried history": 19.8,
+     "start-up floor": 19.5
+    },
+    "origins": {
+     "Claude's words": 43.6,
+     "start-up floor": 19.5,
+     "result: tool search": 12.2,
+     "messages and reminders": 7.4,
+     "result: film-file search": 6.5,
+     "result: pictures": 5.4,
+     "result: whole-file .py read": 4.3,
+     "result: renders": 0.6,
+     "result: other": 0.4,
+     "result: routine": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.5,
+     "thinking": 19.4,
+     "writing code": 11.0,
+     "commands": 7.8,
+     "renders": 6.9,
+     "the app's notices and reminders": 6.5,
+     "reading film code": 5.5,
+     "looking at pictures": 5.4,
+     "reading kit code": 4.4,
+     "writing notes": 3.9,
+     "reading guides": 3.6,
+     "start-up and handover tools": 2.6,
+     "messages to Sam": 1.5,
+     "our hooks (start-up, checks after each step)": 0.7,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "reading notes": 0.2,
+     "messages from Sam": 0.2,
+     "running checks and tools": 0.1,
+     "git and saving": 0.1,
+     "background-job notices": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 15,
+    "work_pct": 0.12,
+    "reads": [
+     [
+      "source/disgraced.py",
+      5.5,
+      0.0416
+     ],
+     [
+      "guides/fix-pack.md",
+      2.1,
+      0.0162
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/3c73831e-f539-56d1-97be-943adec77184/scratchpad/sheet.png",
+      1.6,
+      0.0138
+     ]
+    ],
+    "base_pct": 14.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 16,
+     "shared:kittests.py": 2,
+     "shared:hook_text.py": 1,
+     "guides": 1,
+     "shared:finish.py": 1,
+     "shared:signoff.py": 2,
+     "film notes": 1,
+     "shared:cover.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/disgraced.md",
+      "Next (Sonnet, medium), chat 10",
+      "",
+      13795
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && ls -la data/disgraced/disgraced-clean.mp4* &&",
+      "",
+      1415
+     ],
+     [
+      5,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(nohup python3 source/kittests.py --changed HEAD~6 > /tmp/claude-0/-home-user-An",
+      "",
+      139
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "git branch --show-current; git add animations/drafts/disgraced-* && git commit -",
+      "",
+      408
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "git status | head -3; git fetch -q origin claude/create-claude-md-oe8z4g && git ",
+      "",
+      146
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "git rebase -q FETCH_HEAD 2>&1 | tail -3; git push -q origin HEAD:claude/create-c",
+      "",
+      89
+     ],
+     [
+      10,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(nohup python3 source/kittests.py --changed HEAD~12 > /tmp/claude-0/-home-user-A",
+      "",
+      101
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/disgraced.py guides/fix-pack.md",
+      "^def \\|^[A-Z_]* *=",
+      "",
+      8410
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "story/disgraced-moves.txt story/disgraced-places.txt source/finish.py",
+      "hook\\|HOOK\\|diagonal\\|end_text\\|endtext\\|Follow",
+      "",
+      20204
+     ],
+     [
+      14,
+      "other",
+      "shared:hook_text.py",
+      "source/hook_text.py guides/film-quality-rules.md source/finish.py",
+      "tilt\\|x'",
+      "",
+      3960
+     ],
+     [
+      15,
+      "other",
+      "guides",
+      "source/*.py source/hook_text guides/*.md",
+      "tilt",
+      "",
+      5514
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/disgraced_story.py source/places.py",
+      "frame\\|picture",
+      "",
+      7039
+     ],
+     [
+      17,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "legacy dragged",
+      "",
+      349
+     ],
+     [
+      18,
+      "other",
+      "shared:signoff.py",
+      "source/signoff.py source/finish.py story/follow-lines.md",
+      "def \\|size\\|font",
+      "",
+      7730
+     ],
+     [
+      19,
+      "other",
+      "shared:signoff.py",
+      "source/signoff.py source/hook_text.py guides/film-quality-rules.md",
+      "follow",
+      "",
+      8650
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "^def track",
+      "",
+      4456
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' s=open('disgraced.py').read() a=\"\"\" on, off = speech_span(take_p",
+      "",
+      2103
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "painting\\|landscape\\|'window'\\|def _window\\|garden",
+      "",
+      1942
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "^@kind",
+      "",
+      7225
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "^def quad\\|^def wob\\|^def mix\\|^def dk\\|^INK\\|^OAK",
+      "",
+      1722
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "'house'\\|'big'\\|'small'\\|SIZES\\|sizes",
+      "",
+      977
+     ],
+     [
+      34,
+      "film",
+      "before show",
+      "story/disgraced-moves.txt source/disgraced.py",
+      "^row: 4\\|^## 4",
+      "",
+      927
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/3c73831e-f539-56d1-97be-943adec77184/scrat",
+      "",
+      149
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' s=open('hook_text.py').read() s=s.replace(\"def card(w, h, text, ",
+      "",
+      31
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "../notes/disgraced.md",
+      "disgraced",
+      "",
+      1748
+     ],
+     [
+      40,
+      "other",
+      "shared:cover.py",
+      "notes/disgraced.md source/data/disgraced/ source/render*.py source/film_render*.",
+      "def write_side_no_text",
+      "",
+      2854
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "disgraced",
+      "",
+      875
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "def disgraced_animatic3_beats",
+      "",
+      2239
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "sed -n 940,1010p kittests_faces.py",
+      "",
+      4012
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "wrote\\|Error\\|Traceback",
+      "",
+      121
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -4883,6 +4523,10 @@
   {
    "date": "2026-11-30",
    "spent": 16.45
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 18.06
   }
  ],
  "critique": {

@@ -61,6 +61,7 @@ TAKES = ['j1', 'h1', 'j2', 'h8', 'j3', 'h2', 'j4', 'h3', 'j5', 'h4', 'j6', 'h5',
 SAID = {0: 'Huw, would you describe yourself as a paedophile?', 2: "That's not what I asked.",       # the takes' words
         4: 'I asked you if you consider yourself a paedophile.'}                                    # where they differ
 OVERLAP_AFTER = 0.5
+FINAL_EXTRA = 1.0     # Sam, round 3 note 2: "extend the final section by a second" (the journalist raises an eyebrow at Huw)
 HEARD = {}     # line index -> [(start, end, word)] on the film's clock
 
 
@@ -69,20 +70,51 @@ def take_path(i):
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', f'disgraced-{TAKES[i]}.m4a')
 
 
+# Sam's notes 5, 7, 8 (30 Nov, round 2): the speech-to-text puts a one-word take's word across the whole file (a quiet
+# half second before the word is said included), so the lips ran early and past the word, and it heard "Am" as "M",
+# "A" as "Uh", "Paedophile." as "Peter Farrell." (a second word's mouth after the real one ended). Now every take's
+# words are fitted inside where the voice is actually loud (speech_span), and a one-word take carries the script's word.
+SCRIPT_WORD = {7: 'I.', 8: 'Am.', 9: 'Am.', 10: 'A.', 11: 'A.', 12: 'Paedophile.'}    # line index -> the word said
+
+
+def speech_span(path, floor=0.06):
+    """(onset, offset) in seconds of the take's file where the voice is louder than `floor` of its peak (50 ms steps)."""
+    import subprocess
+    import numpy as np
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'])
+    y = np.frombuffer(raw, np.float32)
+    env = [float(np.sqrt((y[k:k + 800] ** 2).mean())) for k in range(0, len(y) - 800, 800)]
+    live = [k * 0.05 for k, e in enumerate(env) if e > floor * max(env)]
+    return live[0], live[-1] + 0.05
+
+
+def take_len(i):
+    import subprocess
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                          take_path(i)]))
+
+
 def _retime():
     global DUR
     import words as WD
     old = [(ln['start'], ln['end']) for ln in LINES]
     for i, ln in enumerate(LINES):
         ws = WD.times(take_path(i))
-        a0, a1 = ws[0][0], ws[-1][1]
+        a0, a1 = ws[0][0], ws[-1][1]            # where the line sits on the film's clock stays as Sam approved it
+        on, off = speech_span(take_path(i))     # ... only the lips are fitted to the voice
+        if i in SCRIPT_WORD:
+            ws = [(on, off, SCRIPT_WORD[i])]
+        else:
+            ws = [(max(a, on - 0.03) if k == 0 else a, min(b, off + 0.03) if k == len(ws) - 1 else b, w)
+                  for k, (a, b, w) in enumerate(ws)]
         if i == 0:
             st = old[0][0]
         elif i == 13:                                    # N9: Huw's "Broadcaster." over the end of "Paedophile."
             st = LINES[12]['start'] + OVERLAP_AFTER
         else:
             prev_end = max(x['end'] for x in LINES[:i])
-            st = prev_end + max(0.25, old[i][0] - max(e for _, e in old[:i]))
+            gap = 1.2 if i == 14 else old[i][0] - max(e for _, e in old[:i])    # note 2: the silence before the last line 3.6 -> 1.2 s
+            st = prev_end + max(0.25, gap)
         ln.update(start=round(st, 3), end=round(st + a1 - a0, 3), take=TAKES[i], take_from=a0, take_to=a1)
         ln['text'] = SAID.get(i, ln['text'])
         HEARD[i] = [(st + x - a0, st + y - a0, w) for x, y, w in ws]
@@ -96,7 +128,8 @@ def _retime():
                 return y0 + (y1 - y0) * (t - x0) / (x1 - x0 or 1)
         return t
     SHOTS[:] = [(n, round(remap(t0), 3), round(remap(t1), 3)) for n, t0, t1 in SHOTS]
-    DUR = round(end_new, 3)
+    DUR = round(end_new + FINAL_EXTRA, 3)      # round 3 note 2: the final two-shot a second longer
+    SHOTS[-1] = (SHOTS[-1][0], SHOTS[-1][1], DUR)
 
 
 _retime()
@@ -215,6 +248,13 @@ MOODS = {
     'alert': dict(lid4=0.0, brow_up=0.012, corners=0.0),
     'sceptical': dict(lid4=0.18, frown=0.035, squint=0.25, corners=-0.35),             # Huw's evasion lands
     'patient': dict(lid4=0.14, brow_up=0.03, frown=0.0, corners=-0.25, squint=0.15),  # "That's not what I asked you"
+    # round 2 (Sam, 30 Nov): note 9 "more slanted irritated eyebrows" on "That's not what I asked": the inner ends of the brows driven
+    # well down (frown +, three times the sceptical look), the brows low, lids narrowed; note 6: Huw's "Oh, I'm sorry" apologetic and
+    # concerned (inner ends up, worried; lids a little down; mouth corners down; no smirk)
+    'irritated': dict(lid4=0.2, brow_up=0.0, frown=0.11, squint=0.35, corners=-0.6),
+    'apologetic': dict(lid4=0.12, brow_up=0.055, frown=-0.06, corners=-0.6, squint=0.0),
+    # round 3 note 2: the journalist's last look at Huw, one eyebrow cocked (the near brow high), lids heavy, mouth down
+    'cocked brow': dict(lid4=0.3, brow_up=(0.13, -0.01), frown=0.0, corners=-0.8),
     'firm': dict(lid4=0.12, frown=0.055, squint=0.3, corners=-0.6),                     # the line again, harder
     'disbelief': dict(lid4=0.0, brow_up=0.05, frown=-0.015, corners=-0.7),             # "legacy ... accomplished"
     'exasperated': dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6),           # "Okay, Huw, say it with me"
@@ -314,13 +354,20 @@ DRAWN = {}     # who -> views.person's return for the last frame drawn (movesize
 ZOOM = dict(shot='1', z0=1.0, z1=1.05, cy=860)
 
 
+# Sam's round 3 note 1 (30 Nov): "slow zoom in during I, am, a, broadcaster": a second, slower zoom in the closing two-shot (shot 7)
+# from just before Huw's first "I." to just after "Broadcaster.", eased in and out, then held to the cut
+def _zoom_spans():
+    return [(ZOOM['shot'], SPAN[ZOOM['shot']][0], SPAN[ZOOM['shot']][1], ZOOM['z0'], ZOOM['z1']),
+            ('7', HEARD[6][-1][0] - 0.3, HEARD[13][-1][1] + 0.3, 1.0, 1.09)]
+
+
 def zoom_at(t):
-    """The camera's zoom at t (1.0 outside shot 1): eased from z0 to z1 over the shot."""
-    if shot_at(t) != ZOOM['shot']:
-        return 1.0
-    a, b = SPAN[ZOOM['shot']]
-    u = max(0.0, min(1.0, (t - a) / (b - a)))
-    return ZOOM['z0'] + (ZOOM['z1'] - ZOOM['z0']) * (3 * u * u - 2 * u * u * u)
+    """The camera's zoom at t (1.0 outside the zooming shots): eased from z0 to z1 over the span, held after it in its shot."""
+    for shot, a, b, z0, z1 in _zoom_spans():
+        if shot_at(t) == shot and t >= a:
+            u = max(0.0, min(1.0, (t - a) / (b - a)))
+            return z0 + (z1 - z0) * (3 * u * u - 2 * u * u * u)
+    return 1.0
 
 
 def frame_at(t):
@@ -402,14 +449,15 @@ def voice_track(out):
     import subprocess
     args, parts = [], []
     for i, ln in enumerate(LINES):
-        a0, a1 = max(0.0, ln['take_from'] - 0.08), ln['take_to'] + 0.2
+        a0 = max(0.0, ln['take_from'] - 0.08)
+        a1 = min(take_len(i), ln['take_to'] + 0.5)           # note 4: "accomplished" was cut 0.2 s after its word, mid-sound; keep the voice's own tail
         ms = int(round((ln['start'] - (ln['take_from'] - a0)) * 1000))
         args += ['-i', take_path(i)]
         parts.append(f'[{i}:a]atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono,'
-                     f'loudnorm=I=-18:TP=-2,afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.05:.3f}:d=0.05,adelay={ms}[v{i}]')
+                     f'loudnorm=I=-18:TP=-2,afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.15:.3f}:d=0.15,adelay={ms}[v{i}]')
     mix = ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,apad,atrim=0:{DUR}[out]'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args + ['-filter_complex', ';'.join(parts + [mix]),
                     '-map', '[out]', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', out], check=True)
     return out
 
-HOOK = ('Huw Edwards GRILLED', {'y': 330, 'until': 3.6})   # Sam's Hook Text (30 Nov, his words and capitals); above the heads
+HOOK = ('Huw Edwards GRILLED', {'y': 560, 'x': 540, 'tilt': -7, 'until': 3.3})   # Sam's Hook Text (30 Nov, his words and capitals); above the heads
