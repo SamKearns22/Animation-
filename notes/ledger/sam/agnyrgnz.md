@@ -8,3 +8,6 @@ One of the main metrics on TikTok is watched full video. Could it be possible th
 ### 2026-11-30T19:11:10
 Show me sign off at 0.5 and 1 second using the last 3 seconds of Huwbris
 
+### 2026-11-30T19:13:21
+Which other social media judge heavily on this metric
+
