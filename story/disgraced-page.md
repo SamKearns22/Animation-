@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## disgraced.py (243 lines)
+## disgraced.py (318 lines)
 - 16: HERE (data)
 - 24: FILM (data)
 - 25: SHOT_VIEWS (data)
@@ -15,17 +15,22 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 55: TRACK (data)
 - 57: BLINKS (data)
 - 64: `_pose` 'shape': both open hands up in front at chest height, a small chop down on each word (the journalist
-- 79: `view_of` 
-- 83: `_trap` 0 -> 1 -> 0: up from a to b, held to c, down to d.
-- 92: `_say` 
-- 96: `_setup` 
-- 105: `frame` 
-- 127: `stills` 
-- 134: `_line` 
-- 138: `state` (sp, joints, head_yaw) for 'j' or 'h' at t (the acting list in notes/disgraced.md).
-- 191: `frame_at` 
-- 215: `clip` 
-- 241: `picture` the critique tool asks a film for its frame by this name
+- 81: `view_of` 
+- 85: `_trap` 0 -> 1 -> 0: up from a to b, held to c, down to d.
+- 94: `_say` 
+- 98: `_setup` 
+- 107: `frame` 
+- 129: `stills` 
+- 136: `_line` 
+- 140: `state` (sp, joints, head_yaw) for 'j' or 'h' at t (the acting list in notes/disgraced.md).
+- 201: `frame_at` 
+- 229: AIM (data)
+- 230: LOOK_AWAY (data)
+- 234: `_eyeline` 
+- 244: `audits` Pre-flight's film audit (preflight.py calls it): the eyelines on every quarter second (rule 43, now
+- 260: `mouth_faults` Each person's closed mouth in each shot they are in, drawn with and without it (turnhead.mouth_seen_faults).
+- 290: `clip` 
+- 316: `picture` the critique tool asks a film for its frame by this name
 
 ## disgraced-people.txt (2 people; a note on a person changes their lines)
 - 3: huw (Huw Edwards at home (photos: swept grey hair, no beard, no glasses; navy cardigan over a white open-collar shirt, as in the BBC court photo)): head: house huw-edwards, hair swept, look detail; outfit: suit , shirt white, no tie, open collar, trousers , shoes ; body: , man

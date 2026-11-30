@@ -18039,7 +18039,118 @@
    "notes": 4,
    "repeats": [
     "45: the cut stopped matching | a pose comparison across cuts of any camera (cutmatch now)"
-   ]
+   ],
+   "steps": 99,
+   "hist_k": 189,
+   "kinds": {
+    "film-file search": 14.8,
+    "tool search": 13.9,
+    "page.py": 1.5,
+    "renders": 1.6,
+    "pictures": 5.0,
+    "reading notes": 1.9,
+    "small shell commands (listing, moving, copying)": 2.5,
+    "edit results": 1.0,
+    "running checks and tools": 0.4,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 33.6,
+    "start-up reading": 21.8,
+    "messages and reminders": 1.8
+   },
+   "calls": {
+    "film-file search": 28,
+    "tool search": 31,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 7,
+    "pictures": 15,
+    "other": 17
+   },
+   "split": {
+    "usd": 5.1572,
+    "total": 5.1572,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 27.1,
+     "start-up floor": 26.9,
+     "Claude's words": 25.0,
+     "new writes": 21.0
+    },
+    "origins": {
+     "Claude's words": 41.5,
+     "start-up floor": 26.9,
+     "result: tool search": 12.2,
+     "result: film-file search": 8.5,
+     "result: pictures": 4.0,
+     "messages and reminders": 2.2,
+     "result: other": 2.1,
+     "result: page.py": 1.9,
+     "Claude's edits": 0.5,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 26.9,
+     "writing code": 15.9,
+     "thinking": 15.2,
+     "commands": 7.5,
+     "start-up and handover tools": 7.5,
+     "running checks and tools": 6.9,
+     "reading notes": 4.8,
+     "looking at pictures": 4.0,
+     "reading film code": 2.3,
+     "writing notes": 2.0,
+     "reading kit code": 1.9,
+     "messages to Sam": 1.5,
+     "the app's notices and reminders": 1.1,
+     "our hooks (start-up, checks after each step)": 1.0,
+     "tool lookups": 0.5,
+     "renders": 0.3,
+     "reading guides": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "background-job notices": 0.2,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 21,
+    "work_pct": 0.35,
+    "reads": [
+     [
+      "source/places_rooms.py",
+      2.2,
+      0.0513
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/435f048c-955a-508a-ba66-f605199cee1b/scratchpad/five.png",
+      1.6,
+      0.0379
+     ],
+     [
+      "guides/fix-pack.md",
+      0.8,
+      0.0207
+     ],
+     [
+      "notes/learn/arm-raise/README.md",
+      0.8,
+      0.0207
+     ],
+     [
+      "source/page.py",
+      0.8,
+      0.0193
+     ],
+     [
+      "story/patriots5-places.txt",
+      0.4,
+      0.0094
+     ]
+    ],
+    "base_pct": 18.5
+   }
   }
  ],
  "checks": {

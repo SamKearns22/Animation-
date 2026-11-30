@@ -89,3 +89,19 @@ Almost ready.
 
 3. I've decided that the eyes of P and some of the other members of his crew are too big and don't match the style of our other characters and recent films. Please look at how the character is drawn in previous Patriot films with eye shape colour and expressions and implement to the new drawing style accurately. They look too large at the moment, doll-like, a bit chibi. Doesn't match DT or the guards.
 
+### 2026-11-29T23:23:20
+Explain 1 in deta
+
+### 2026-11-29T23:23:41
+Detail
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-11-29T23:24:06
+Do we have rules like these two already? So we can fold them into something that exists, or do they need to be created from scratch?
+
+### 2026-11-29T23:24:35
+Can I just ask, what do you mean doing it by hand? Because you don't have a hand.
+
+### 2026-11-29T23:25:14
+Yeah, okay.
+

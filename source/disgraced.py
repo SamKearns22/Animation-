@@ -8,7 +8,8 @@ MAP
   stills ................ the three views: python3 source/disgraced.py stills OUT_DIR
   LINES, SHOTS .......... the script on STAND-IN times (no takes yet; retime from Sam's takes: words.py)
   state(who, t) ......... one person's pose, mouth, blink, eyes at t (acting list: notes/disgraced.md)
-  frame_at(t) ........... the picture at t; clip OUT T0 T1: python3 source/disgraced.py clip OUT.mp4 T0 T1
+  frame_at(t) ........... the picture at t (no quick looks, Sam 29 Nov: whole-film looks are animatics only, finish.py)
+  caption_at(t) ......... the subtitle at t (rule 62)
 """
 import os
 import sys
@@ -68,12 +69,20 @@ def _pose(sp, name, beat=0.0, target=None):
         return _orig_pose(sp, name, beat, target)
     g = _orig_pose(sp, 'palm_open', beat, target)
     dy = 45.0 * beat
-    g.update(wrL=(-150, 150 + dy, 300), elL=(-210, 250, 60), wrR=(150, 150 + dy, 300), elR=(210, 250, 60))
+    # both hands out in front of the chest, side by side (chat 4: from the two-shot's turned angle the old near hand
+    # sat tucked on his chest and read as nothing: "one-armed", critique hunts 1-2; four poses tried side by side)
+    g.update(wrL=(-60, 170 + dy, 360), elL=(-190, 280, 150), wrR=(130, 170 + dy, 340), elR=(220, 280, 130))
     g['hand'] = {'L': 'palm', 'R': 'palm'}
     return g
 
 
 _moves.pose = _pose
+
+
+def caption_at(t):
+    """The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw)."""
+    import subtitles as SUB
+    return SUB.caption_at(LINES, t)
 
 
 def view_of(t):
@@ -141,7 +150,7 @@ def state(who, t):
     sp = dict(s_['P'][WHO[who]])
     seat = C.seat_for('armchair')
     seat = seat() if callable(seat) else seat
-    base = C.spec_armrests_level(sp, seat)
+    base = C.POSES[SEAT_POSE][0](sp, seat)
     L = LINES
     me = who == 'j'
     # body: the journalist leans in on lines 5 and 7 (0-based 4, 6) and slumps in the last part; Huw nods on his lines
@@ -161,7 +170,11 @@ def state(who, t):
             if 0 <= u <= 1:
                 nod += math.sin(math.pi * u) * (6.0 if i in (1, 14) else 3.0)
         base['head_dy'] = base.get('head_dy', 0.0) + nod * 2.0
-        sp['mood'] = 'smile' if t < 3.8 or L[14]['start'] - .5 < t else 'neutral'
+        # the lips' own channel (sp['mood'] is read by no head kit: the lips never moved, Sam's "static lips"):
+        # a closed-lip smirk, one corner up, when he is pleased with himself (acting list: line 1 listening, the
+        # end of the legacy line, the silence and the last line)
+        sp['smirk'] = 0.6 * max(_trap(t, -1, 0, 3.4, 3.9), _trap(t, L[5]['end'] - .2, L[5]['end'] + .2, 20.6, 21.0),
+                                _trap(t, L[13]['end'], L[13]['end'] + .6, DUR + 5, DUR + 6))
     j = C.realize(sp, seat, C.idle(base, t, 3 if me else 5, talking=_say(who, t)))
     # hands: the journalist shapes each word of "I, am, a" with open hands; Huw lifts a hand on "repeat"
     g, beat = 0.0, 0.5
@@ -182,9 +195,13 @@ def state(who, t):
     shape = mouths.at(TRACK[who], t)
     sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     sp['blink'] = F.blinking(t, BLINKS[who])
-    sp['look'] = 0.6 if me else -0.6
+    # eyes on the other person. The turned head reads look in its OWN frame (+ towards where the face points;
+    # the kit adds 0.3 for that), not on screen: Huw's -0.6 put his pupils on the far side, away from the journalist
+    # (measured +0.11 on screen, the journalist on his left; Sam 29 Nov, note 2: "make sure Huw is actually looking
+    # at the person he's interacting with"). Both faces point at each other, so both look the same way: +0.3.
+    sp['look'] = 0.3
     if not me and L[5]['start'] + .6 < t < L[5]['start'] + 2.2:       # "I would describe..." the considering look
-        sp['look'], sp['gaze_dy'] = -0.3, -3.5
+        sp['look'], sp['gaze_dy'] = -0.6, -1.6                       # up and away from him (face frame), then back
     return sp, j
 
 
@@ -205,33 +222,49 @@ def frame_at(t):
         ppm = v['lens'] / d
         k = ppm * 0.00152
         ny = v['horizon'] + v['up'] * ppm - 928 * k
-        V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+        j2 = V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+        _eyeline(w, t, view, 540 + x * ppm, ny, j2)
     f = PL.painter(D, view, 'front')
     if f:
         f(img, cam, t)
     return img.convert('RGB')
 
 
-def clip(out, t0, t1, fps=12, small=True):
-    import subprocess
-    import tempfile
-    tmp = tempfile.mkdtemp()
-    n = int(round((t1 - t0) * fps))
-    for i in range(n):
-        im = frame_at(t0 + i / fps)
-        if small:
-            im = im.resize((540, 960))
-        im.save(os.path.join(tmp, f'f{i:04d}.jpg'), quality=85)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(tmp, 'f%04d.jpg'),
-                    '-pix_fmt', 'yuv420p', '-c:v', 'libx264', out], check=True)
-    print(out)
+# rule 43: who each one looks at, and where that is from each camera (views' yaw: + screen right). Two-shot: the
+# other chair straight across (90); a single: the other one just off the frame's edge beside the lens, as the
+# chairs are turned (65). The considering look on line 6 is away on purpose (acting list).
+AIM = {('two', 'j'): 90.0, ('two', 'h'): -90.0, ('jour', 'j'): 65.0, ('huw', 'h'): -65.0}
+LOOK_AWAY = [('huw', LINES[5]['start'] + .5, LINES[5]['start'] + 2.3, 'acting list line 6: eyes drift up as if '
+              'thinking, then settle on him')]
+
+
+def _eyeline(w, t, view, x, y, j2):
+    import filmkit
+    if (view, w) not in AIM:
+        return
+    other = 'huw' if w == 'j' else 'journalist'
+    aim = AIM[(view, w)]
+    filmkit.eyeline(WHO[w], t, (x, y), (math.copysign(1, aim), 0.0), (x + 1000 * math.copysign(1, aim), y),
+                    aim=aim, drawn=j2 if isinstance(j2, dict) else None, at=other)
+
+
+# ONE ROOM (Sam 29 Nov: "the bookcase isn't lined up with how we see the bookcase when we see Huw close up"): each
+# single sees the wall straight behind its person where the two-shot's line of sight through them lands (Huw at
+# 0.75 m across, 3.5 m out, the wall at 5.2: 0.75 x 5.2 / 3.5 = 1.11), so single x = room x - ROOM_SHIFT[view].
+ROOM_SHIFT = {'huw': 0.75 * 5.2 / 3.5, 'jour': -0.75 * 5.2 / 3.5}    # read by seenchecks.rooms (pre-flight)
+# rule 75: what the opening words (Sam's Hook Text) and the subtitles must never cover: each face, per camera,
+# measured from the drawn frames (chat 4) with a margin
+FACES = {('two', 'journalist'): (80, 740, 300, 930), ('two', 'huw'): (780, 740, 1010, 930),
+         ('huw', 'huw'): (370, 610, 770, 1020), ('jour', 'journalist'): (330, 610, 730, 1020)}
+KEEP_CLEAR = [(f'{who} face', (lambda t, who=who: next((b for (v, w), b in FACES.items()
+                                                        if w == who and v == view_of(t)), None)))
+              for who in ('journalist', 'huw')]
+SEAT_POSE = 'armchair, head level'     # both seated in it (seenchecks.armrests: hands on the arms, not off the end)
 
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['stills']:
         stills(sys.argv[2])
-    elif sys.argv[1:2] == ['clip']:
-        clip(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
     elif sys.argv[1:2] == ['frame']:
         frame_at(float(sys.argv[3])).save(sys.argv[2], quality=90)
     else:

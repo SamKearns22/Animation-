@@ -249,6 +249,12 @@ def seat_r7(film):
 # put those two characters in the scene now as quickly as possible"): Kemi standing on the site, Blair in his
 # armchair. Crowds stay on the house drawing.
 SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)}   # tommo: Sam, 29 Nov, "not a strong impression of a lap"
+# Every NEW film's named people are on the body tool from the start (Disgraced, Sam 29 Nov, on the knee lumps: "The
+# sitting issue shouldn't be there -- that's why we have the sitting kit"). Why it was missed: the body tool (Sam's
+# default for new poses since 26 Nov) was switched on film by film in SEAT_BODY, nothing put a new film on it, and no
+# check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
+# a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
+BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
 #                                                 legs_soft: each leg one soft mass, no crease ticks at a bent knee)
@@ -983,6 +989,9 @@ def load(film):
             sp['seat_r7'] = True
     for who in SEAT_BODY.get(film, ()):          # the body tool, person by person
         seat_body(out[who])
+    if film not in BEFORE_BODY and seat_r7(film):  # a new film: everyone named on the body tool (BEFORE_BODY above)
+        for sp in out.values():
+            seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
     return out

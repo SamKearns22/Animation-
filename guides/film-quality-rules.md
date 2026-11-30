@@ -200,6 +200,9 @@ _For clips, animatics and finals:_
 ### Asking me before you go on
 - **Before any full render, offer an animatic** (a quick, lower-quality whole film) and wait for my Y or N. **Ask
   before a final render and wait for a clear yes**; "fix this before the final" is not a go-ahead.
+- **No quick looks; animatics only (Sam, 29 Nov):** "To be honest you may as well delete quick looks and keep
+  animatics, they seem to not be quick." A whole-film look is always the animatic (finish.py, with subtitles); never
+  a silent stand-in render of the whole film (kittest `no_quick_looks`). Short movement clips stay as below.
 - **Every animatic carries the Hook Text and the CranbriJoos sign-off**, made as the final is (`finish.py` on its
   clean render); a check sheet, when I ask for one, shows the Hook Text frame.
 - **The Hook Text is mine (Sam, 27 Nov):** "You never need to suggest hook texts to me. Leave that blank until I

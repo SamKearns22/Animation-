@@ -55,13 +55,3 @@ class Stage:
             x, y, s = self.place(a.X, a.Z)
             kit.contact_shadow(img, cam, x, y + F.SOLE_Y * s + (a.pose or {}).get('bob', 0.0) * 0 , 300 * s)
             V.person(img, cam, x, y, s, a.sp, a.t, a.yaw, a.pose, a.head_yaw)
-
-    def check_horizon(self, X, Z, eye_m=1.52, tol=6):
-        """With the camera at eye height, a standing person's eyes sit on the horizon line (perspective is right)."""
-        r = self.room
-        if abs(r.Y - eye_m) > 0.05:
-            return []
-        hx, hy = r.P(0, r.Y, 1e6 if r.facing == 'front' else -1e6)
-        x, y, s = self.place(X, Z)
-        eyes = y - 150 * s
-        return [] if abs(eyes - hy) <= tol * max(1.0, s) else [f'eyes at {eyes:.0f}, horizon at {hy:.0f}: not on one floor']
