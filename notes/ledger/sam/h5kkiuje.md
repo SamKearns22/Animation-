@@ -74,3 +74,6 @@ Y.
 
 The fact this film ran without them might have made our work redundant. Very annoying as those have always been automatic as soon as the dialogue is posted. I don't know what changed or when.
 
+### 2026-11-30T17:10:08
+Apply the usual  audio process quickly, I might have to take down the video and repost it.
+
