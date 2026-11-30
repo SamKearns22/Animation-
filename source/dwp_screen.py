@@ -30,6 +30,8 @@ from ink import curve     # noqa: E402
 INK = (20, 16, 16)
 SKIN = (233, 187, 152)
 SHOE = (22, 20, 22)
+SHIRT = (164, 192, 220)        # a faded blue casual shirt (Sam, 30 Nov: 'casual shirt and trousers')
+TROUSERS = (178, 162, 130)     # stone-coloured chinos
 BEZEL = (14, 14, 16)
 LID_BACK = (58, 60, 66)        # the back of the lid: dark grey metal
 LID_EDGE = (96, 98, 106)     # the lid's thin edges: lighter metal, so side-on it reads as a slab, not a pole
@@ -156,8 +158,15 @@ def _view(p, yaw):
     x, y, z = p
     a = math.radians(yaw)
     X, depth = x * math.cos(a) + z * math.sin(a), z * math.cos(a) - x * math.sin(a)
-    k = F / (F - depth) if yaw % 180 == 0 else 1.0   # side-on: flat (the rock shows as a tilt there)
+    k = F / (F - depth) if abs(math.cos(a)) > 0.8 else 1.0   # near side-on: flat (the rock shows as a tilt)
     return (X * k, PIVOT[0] + (y - PIVOT[0]) * k), depth
+
+
+def _flat(p, yaw):
+    """_view without perspective."""
+    x, y, z = p
+    a = math.radians(yaw)
+    return (x * math.cos(a) + z * math.sin(a), y)
 
 
 def _hull(pts):
@@ -229,7 +238,12 @@ class Rig:
 
     def _arm3(self, sx):
         pose = POSES[self.pose_r if sx > 0 else self.pose]
-        return [_rot_lid(q, self.lean) for q in pose(sx)]
+        sh, el, wr = (np.array(q, float) for q in pose(sx))
+        # one true arm length in every pose (upper 188, forearm 152: under the rig's 210 / 170 with room for the
+        # perspective of a hand reaching towards us); the poses give only the directions
+        el = sh + (el - sh) / np.linalg.norm(el - sh) * 188
+        wr = el + (wr - el) / max(np.linalg.norm(wr - el), 1e-9) * 152
+        return [_rot_lid(tuple(q), self.lean) for q in (sh, el, wr)]
 
     def _leg3(self, sx):
         o = self.stance
@@ -246,10 +260,10 @@ class Rig:
         left, right = spine + n * hw[:, None], spine - n * hw[:, None]
         # the top of the leg is rounded (a hip under the lid's thin bottom edge): side-on the thigh is wider than
         # the lid is thick, and a flat-cut top showed beside it
-        B.Pen.poly(p, [tuple(v) for v in np.vstack([left, right[::-1]])], SKIN, INK, 2.6)
+        B.Pen.poly(p, [tuple(v) for v in np.vstack([left, right[::-1]])], TROUSERS, INK, 2.6)
         c0, r = spine[0], hw[0] - 1
         arc = [tuple(c0 + r * np.array([math.cos(t), math.sin(t)])) for t in np.linspace(math.pi, 2 * math.pi, 16)]
-        B.Pen.poly(p, arc + [tuple(c0 + (r, 3)), tuple(c0 + (-r, 3))], SKIN, None)
+        B.Pen.poly(p, arc + [tuple(c0 + (r, 3)), tuple(c0 + (-r, 3))], TROUSERS, None)
         B.Pen.line(p, [tuple(c0 + (-hw[0], 0))] + arc + [tuple(c0 + (hw[0], 0))], INK, 2.6)
         # the shoe: a box from the ankle forward (towards where the screen faces), seen from this view
         ax, ay, az = self._leg3(sx)[2]
@@ -259,8 +273,15 @@ class Rig:
         B.Pen.poly(p, curve(hull, 3), SHOE, INK, 2.4)
 
     def _arm(self, p, sx):
-        sh, el, wr = (_view(q, self.yaw)[0] for q in self._arm3(sx))
-        B.arm(p, sh, el, wr, SKIN, w=31)   # w=27 read thin beside the house legs (hunt 2)
+        # the arm takes the perspective of its shoulder only (one scale for the whole arm): the strong perspective
+        # that makes the rock read on the lid stretched hands reaching towards us past the arm check (forearm 182)
+        j3 = self._arm3(sx)
+        sh = _view(j3[0], self.yaw)[0]
+        depth = _view(j3[0], self.yaw)[1]
+        k = F / (F - depth) if abs(math.cos(math.radians(self.yaw))) > 0.8 else 1.0
+        f0 = _flat(j3[0], self.yaw)
+        el, wr = (tuple(a + (b - c) * k for a, b, c in zip(sh, _flat(q, self.yaw), f0)) for q in j3[1:])
+        B.arm(p, sh, el, wr, SHIRT, w=31)   # w=27 read thin beside the house legs (hunt 2)
         B.gesture_hand(p, el, wr, 'open', SKIN)
 
     def _faces(self):
@@ -342,9 +363,11 @@ def sheet(out):
     cells += [(f'{n}  talking rock, front', Rig(0, LEAN[n])) for n in (1, 3, 6)]
     cells += [(f'{n}  talking rock, three-quarter', Rig(62, LEAN[n])) for n in (1, 3, 6)]
     cells += [("Shrug: 'what can I do?'", Rig(0, 6, 'open')), ("Hands up: 'hacked!'", Rig(0, -6, 'up')),
-              ('Fists on corners: indignant', Rig(0, 0, 'hips', stance=14))]
+              ('Fists on corners: indignant', Rig(0, 0, 'hips', stance=14)),
+              ("'Eye contact': turned to her, talking", Rig(22, LEAN[3])), ('Same, between words', Rig(22, 0)),
+              ("Pleading to her: 'I am very damaged'", Rig(22, LEAN[6], 'open'))]
     cw, ch = 760, 900
-    img = Image.new('RGBA', (cw * 3, ch * 4 + 60), (238, 234, 226, 255))
+    img = Image.new('RGBA', (cw * 3, ch * 5 + 60), (238, 234, 226, 255))
     d = ImageDraw.Draw(img)
     ft = _font('Bold', 44)
     d.text((24, 14), 'The DWP error screen: cast sheet (talking = rocking; arms and legs act)', font=ft, fill=INK)
