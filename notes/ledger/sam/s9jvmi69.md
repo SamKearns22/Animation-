@@ -16,3 +16,8 @@ Please learn from the Andy-Pat-Milburn scenes from Milburn for an example of goo
 And physical acting
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T10:52:08
+Open wounds is finished and closed.
+
+Produce animatic.
+
