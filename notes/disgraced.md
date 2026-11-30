@@ -139,20 +139,20 @@ Archived (finished sections): notes/archive/disgraced-notes.md
 
 ## Sam's notes on animatic 3 (30 Nov, chat 6) — chat 7 (Opus, medium) fixes these, then sends STILLS of each change (not a video)
 General:
-- [ ] N1 Collars of both men: one half is good, the other has shirt colour bleeding into the neck area. Fix both.
-- [ ] N2 Bring the two chairs a little closer together (small amount) so both fit inside the phone screen; Huw is currently hidden by the TikTok buttons. Cameras/framing stay locked: move the chairs/people only.
-- [ ] N3 Side of Huw's hair around the ear has two competing drawing areas: combine them into one.
-- [ ] N4 Huw's new resting lip is better but has an angle so he looks like he is biting his lip: level it.
+- [x] N1 Collars of both men: one half is good, the other has shirt colour bleeding into the neck area. Fix both.
+- [x] N2 Bring the two chairs a little closer together (small amount) so both fit inside the phone screen; Huw is currently hidden by the TikTok buttons. Cameras/framing stay locked: move the chairs/people only.
+- [x] N3 Side of Huw's hair around the ear has two competing drawing areas: combine them into one.
+- [x] N4 Huw's new resting lip is better but has an angle so he looks like he is biting his lip: level it.
 Shot 1:
-- [ ] N5 First line changes to "Huw, do you describe yourself ..." (rest of the line as before: "as a paedophile?"). Sam's new words; update LINES/subtitles.
-- [ ] N6 Add a slow zoom in during shot 1 (the two-shot). (Sam's own request: a camera move, allowed.)
-- [ ] N7 Huw's neck goes too long when he looks up: minor fix so it looks natural.
-- [ ] N8 Journalist: small arm gesture towards Huw on "you", gently indicating him.
+- [x] N5 First line changes to "Huw, do you describe yourself ..." (rest of the line as before: "as a paedophile?"). Sam's new words; update LINES/subtitles.
+- [x] N6 Add a slow zoom in during shot 1 (the two-shot). (Sam's own request: a camera move, allowed.)
+- [x] N7 Huw's neck goes too long when he looks up: minor fix so it looks natural.
+- [x] N8 Journalist: small arm gesture towards Huw on "you", gently indicating him.
 Later lines:
-- [ ] N9 Huw says "Broadcaster." half a second AFTER the journalist says "Paedophile." so they nearly overlap. Both subtitles on screen at once, Huw's beneath the journalist's.
-- [ ] N10 Huw even more smug and self-satisfied on his final line ("Really, really good broadcaster.").
+- [x] N9 Huw says "Broadcaster." half a second AFTER the journalist says "Paedophile." so they nearly overlap. Both subtitles on screen at once, Huw's beneath the journalist's.
+- [x] N10 Huw even more smug and self-satisfied on his final line ("Really, really good broadcaster.").
 Set:
-- [ ] N11 Window exterior: simple details, the impression of a nice garden and a fence, and gentle clouds above.
+- [x] N11 Window exterior: simple details, the impression of a nice garden and a fence, and gentle clouds above.
 Sam's last ask: once fixed, send stills of the changes.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 12.22% of a week (2026-11-30)
@@ -167,3 +167,13 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - N1 collars: done. The far collar flap was a thin strip standing up the neck; now a collar point lying on the jacket (shared kit, people_parts.open_collar_three). Check: kittest far_collar_flap_lies_flat (old drawing 4.0 and 6.3 times taller than wide; new 1.9).
 - N3 Huw's side hair: done. The side piece was inked all round inside the grey side hair; now one area, inked only against the face (facehouse_c). Check: kittest side_hair_one_area (old 15 of 20 rows had a line inside).
 - N4 Huw's lip (repeat lips note, rule 30: why the first fix failed: chat 5 gave Huw a one-sided smirk; on his turned face the lifted far corner wrapped round the cheek and folded into a hook, read as biting; the upper lip a thin near-skin wedge, "flaps of skin"). Now `rest_line` (faces.lips, Huw only via disgraced.face_sp): one clean level line, slim lips in lip colour tapering to the corners, the far end trimmed where it would fold or tick up. Sam mid-chat: "This is really good for Huw. It has the clear line style but also shows some lip." (keep exactly this; a fuller version was stopped by Sam).
+- N2 chairs 0.75 -> 0.55 m either side (feet still 0.1 m apart; closer and they meet). Huw's head now ends at x 903 (was 989), 934 at the end of the zoom; his right arm and chair arm still under the buttons. Singles' backgrounds left as they were (ROOM_SHIFT still from 0.75: the wall behind each single is 0.3 m off true; unseen). Kittest two_shot_clear_of_buttons.
+- N6 slow zoom: disgraced.ZOOM, 1.0 -> 1.05 eased over shot 1, held at the faces' height.
+- N5, N8, N9, N10: new first line; journalist's near hand lifts out towards Huw on "you" (moves file `indicate`); "Broadcaster." starts 0.5 s after "Paedophile." with both subtitles stacked (subtitles: a caption with a line break draws two rows; body.wrap); Huw's last line mood `self-satisfied`. Kittest disgraced_animatic3_beats (also N11).
+- N7 neck: chin lifts were sized by the eyes' travel (two-shot 11.6 degrees, close-ups 5.5-6); now never past 3.5 degrees, shared kit acting.TIP_BACK_MAX, whole film (Sam: "apply your fix throughout"). Kittest chin_up_never_stretches_neck.
+- N11 window: places kit window `garden 1` (clouds, trees, wooden fence, shrubs, lawn, held inside the glass).
+- Stills sent to Sam: review/disgraced-chat7/ (11 sheets, before and after).
+
+## Handover (chat 7 end, 30 Nov)
+- Next (Sonnet, medium), on Sam's yes to the stills: the animatic 4 (render recipe in chat 6's handover; finish.py --film disgraced), every-frame watch offer first. If Sam has notes on the stills instead: Opus, medium.
+- Open: animatic body-check report never written; pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file over 4,000 words.
