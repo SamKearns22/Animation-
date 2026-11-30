@@ -106,3 +106,9 @@ Sam mid-chat (29 Nov): "it's specifically the mouths when they're closed that I 
 Archived (finished sections): notes/archive/disgraced-notes.md
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-30)
+
+## Chat 5 (30 Nov, Opus): Sam asked for the acting list and a description of the acting in "Animatic 2"
+- Only one Disgraced animatic exists (chat 4's, animations/drafts/disgraced-animatic.mp4; the earlier quick look was deleted), so that one was described. Watched at 5 frames a second, faces and hands cropped.
+- Shown and matching the list: both men's eyes on each other throughout; Huw's raised brows and closed smirk on line 2; the journalist's two hands out on "Okay, Huw, say it with me / I / Am / A"; his slump back from "Broadcaster" to the end.
+- Planned but NOT visible: Huw's slow nod on "broadcaster" (2) and on "good" (8); the journalist's head shake and one-brow lift (3); Huw's hand lifting off the armrest (4: both hands stay down); the journalist's lean in (5); Huw's thinking glance up and away (6: too small to read at phone size) and his chin lift; Huw's copying nods per word (7: his face is too small in the two-shot to read any); the journalist's hands are already down and upright on "Paedophile" (no pleading). These are the next acting fixes (rule 74 list against the picture).
+- Branches the start listed: same stray logs and settings files named in chat 4's handover; not this film's, not merged.
