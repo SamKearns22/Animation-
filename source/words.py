@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 
-MODEL = 'small.en'
+MODEL = os.environ.get('WORDS_MODEL', 'small.en')   # chat 9 (Huwbris): a local copy when huggingface.co is refused
 _M = []
 
 
