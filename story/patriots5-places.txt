@@ -21,7 +21,7 @@ block: x -1.1 to -0.98, z 1.36 to 1.46, depth 4.17, colour 230 230 226, line 1.2
 block: x -0.9 to -0.74, z 1.36 to 1.6, depth 4.16, colour 150 60 50, line 1.2, on the shelf (a paperback)
 cot along wall: x -0.95 to 0.95, z 0 to 0.45, depth 3.45 to 4.18, frame steel, mattress mattress, blanket blanket, layer back (the cot)
 night: layer over (the night)
-moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, bars 2, bar spread 2, layer over (the moonlight)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, behind 0.8, bars 2, bar spread 2, layer over (the moonlight)
 
 ## view: cell_side (shot 2: from a side angle, Danny looks up, reacts, climbs atop the bunk; chat 7)
 # The same cell plan in metres (the plan's x, depth from shot 1's lens, z up); the camera stands at plan x -2.62,
@@ -41,7 +41,7 @@ solid: x -0.9 to -0.74, z 1.36 to 1.6, depth 4.0 to 4.16, colour 150 60 50, line
 solid: x -1.1 to -0.98, z 1.36 to 1.46, depth 4.04 to 4.14, colour 230 230 226, line 1.2, layer back (a plastic mug: after the paperback, it is nearer this lens; chat 13, cover --set)
 cot along wall: x -0.95 to 0.95, z 0 to 0.45, depth 3.45 to 4.18, frame steel, mattress mattress, blanket blanket, layer back (the cot)
 night: layer over (the night)
-moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, bars 2, bar spread 2, layer over (the moonlight)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, behind 0.8, bars 2, bar spread 2, layer over (the moonlight)
 
 ## view: cell_grate_in (shot 3: close-up of the grate and the Patriot, from inside; chat 8)
 # The same cell plan. The lens stands where Danny's eyes are once he is up on the cot (plan x 0, depth 3.5, 2.1 m up:
@@ -53,7 +53,7 @@ people: patriot 4.6
 plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dark, right cell dark * 0.95, floor cell floor, ceiling cell / 255 255 255 0.2, courses back right left, course colour cell dark, bricks 14, brick colour cell dark, seed 51, layer back (the cell)
 grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.3, bars 2, bar spread 2, layer back (the window)
 night: layer over (the night)
-moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, bars 2, bar spread 2, layer over (the moonlight)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, behind 0.8, bars 2, bar spread 2, layer over (the moonlight)
 
 ## view: cell_grate_out (shot 5: close-up on the grate, looking through at Danny, from outside; chat 8)
 # The same plan from the yard side: the lens where the Patriot's eyes are (plan x 0, depth 5.6, 2.3 m up: 0.95 m out
@@ -65,7 +65,7 @@ camera: up 2.3, horizon 1060, lens 1500, at 0 5.6, facing 180
 people: danny 4.0
 outer wall: x -3 to 3, z 0 to 4.2, depth 4.5, colour 178 164 140, course colour 160 146 122, every 0.6, layer back (the wing's outside wall: the same pale stock brick as shot 4)
 grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.3, bars 2, bar spread 2, inside 60 56 52, layer back (the window)
-night: colour 140 156 205, layer over (moonlit night outside)
+night: colour 112 136 206, layer over (moonlit night outside: the inside night's blue, lifted by the moon; note 44)
 
 ## view: cell_behind (shot 6: from behind Danny's head, the Patriot swaying behind the grate; chat 8)
 # The same plan. The lens stands 0.8 m behind Danny's head and a little to his left as we look (plan x 0.25, depth
@@ -76,7 +76,7 @@ people: danny 4.0, patriot 4.6
 plan room: x -1.2 to 1.2, z 0 to 2.9, depth 0.6 to 4.2, back cell, left cell dark, right cell dark * 0.95, floor cell floor, ceiling cell / 255 255 255 0.2, courses back right left, course colour cell dark, bricks 14, brick colour cell dark, seed 51, layer back (the cell)
 grated window: x -0.3 to 0.3, z 2.05 to 2.55, depth 4.2, deep 0.3, bars 2, bar spread 2, layer back (the window)
 night: layer over (the night)
-moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, bars 2, bar spread 2, layer over (the moonlight)
+moonbeam: x -0.3 to 0.3, z 2.11 to 2.55, depth 4.5, travel 0.02 -0.88 -1, floor 0, strength 0.7, wall 0.3, behind 0.8, bars 2, bar spread 2, layer over (the moonlight)
 
 ## view: tower_side (shot 4: side-on outside the wall, the tower of eight swaying, the Patriot's face at the bars; chat 13)
 # The same plan from the yard: the yard 5.35 m below the cell floor (the measured tower: the Patriot's neck 7.41 m
@@ -175,7 +175,7 @@ solid: x 30.95 to 31.07, z -5.35 to 3.3, depth 4.5 to 4.62, colour 74 76 82, lin
 solid: x 36.35 to 36.47, z -5.35 to 3.3, depth 4.5 to 4.62, colour 74 76 82, line 1.2, layer back (a drainpipe)
 solid: x 45.96 to 46, z -4.60 to -4.05, depth 5.30 to 5.90, colour 236 206 128, line 1, layer over (a lit window: drawn over the night, it glows)
 solid: x 45.96 to 46, z -4.60 to -4.05, depth 8.40 to 9.00, colour 236 206 128, line 1, layer over (a lit window: drawn over the night, it glows)
-night: colour 140 156 205, layer over (moonlit night outside)
+night: colour 112 136 206, layer over (moonlit night outside: the same night as shot 5 at this window; note 44)
 flood light: x 14, z -5.35 to 1.6, depth 8.45, glow 1, layer over (its light)
 flood light: x 26, z -5.35 to 1.6, depth 8.45, glow 1, layer over (its light)
 flood light: x 38.4, z -5.35 to 3.0, depth 9.4, glow 1, reach 3, layer over (the watchtower's lamp)

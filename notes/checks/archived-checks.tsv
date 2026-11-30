@@ -1,0 +1,23 @@
+# check (module.name)	film	reason (Sam, 30 Nov: archive; code stays in the film file so a rebuild still works)
+elder_swindon.traffic_faults	elder_swindon	moved to the shared tools: source/passcheck.py
+elder_swindon.van_faults	elder_swindon	moved to the shared tools: source/passcheck.py
+elder_swindon.check_sheet	elder_swindon	covered by a shared check; finished film (Sam, 30 Nov)
+patriots2.check_apart	patriots2	covered by a shared check; finished film (Sam, 30 Nov)
+patriots2.check_on_keys	patriots2	moved to the shared tools: source/passcheck.py
+poker_mon.hit_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.lying_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.crater_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.table_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.clearance_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.hands_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+poker_mon.contact_check	poker_mon	covered by a shared check; finished film (Sam, 30 Nov)
+russiadent.check_plan	russiadent	Russia Dent checks not needed (Sam, 30 Nov)
+russiadent.check_outfits	russiadent	the crowd pack covers it (Sam, 30 Nov)
+russiadent.check_crowd	russiadent	Russia Dent checks not needed (Sam, 30 Nov)
+russiadent.check_neck	russiadent	moved to the shared tools: source/passcheck.py
+russiadent.check_mouths	russiadent	Russia Dent checks not needed (Sam, 30 Nov)
+russiadent.check_closeups_seen_in_wides	russiadent	Russia Dent checks not needed (Sam, 30 Nov)
+russiadent.audit_specs	russiadent	Russia Dent checks not needed (Sam, 30 Nov)
+shocking.collision_faults	shocking	covered by a shared check; finished film (Sam, 30 Nov)
+shocking.layering_faults	shocking	covered by a shared check; finished film (Sam, 30 Nov)
+shocking.item_faults	shocking	covered by a shared check; finished film (Sam, 30 Nov)

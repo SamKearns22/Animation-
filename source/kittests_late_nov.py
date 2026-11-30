@@ -1733,3 +1733,35 @@ def check_record_times_each_check():
             os.environ['CHECK_FILM'] = old[1]
     ok = len(rows) == 2 and all('secs' in r for r in rows) and rows[1]['secs'] >= 0.3
     return ok, 'rows ' + ', '.join('%s %.1fs' % (r['check'], r['secs']) for r in rows)
+
+
+@test
+def pass_checks_catch_their_faults():
+    """Check audit (Sam's Y, 30 Nov): three film-only checks moved to every film. Saved examples are drawn from each
+    check's own note: Elder Swindon's cars driving through each other (animatic 2), Patriots 2's typing fingertip off the
+    keyboard, Russia Dent's neck base outside the body (head floating). Each must flag the fault and stay quiet on the
+    fixed version."""
+    import passcheck as P
+    bad = {0: [(0, 0, 0, 4.5, 1.8), (2.0, 0.5, 0, 4.5, 1.8)]}
+    good = {0: [(0, 0, 0, 4.5, 1.8), (6.0, 0.5, 0, 4.5, 1.8)]}
+    turned = {0: [(0, 0, 0, 4.5, 1.8), (3.0, 2.3, 45, 4.5, 1.8)]}      # touching only when the turn is read
+    a = P.boxes_pass(bad), P.boxes_pass(good), P.boxes_pass(turned)
+    k = P.fingers_on_keys({'left': (100, 50)}, (0, 0, 80, 40)), P.fingers_on_keys({'left': (40, 20)}, (0, 0, 80, 40))
+    body = [(0, 0), (100, 0), (100, 100), (0, 100)]
+    n = P.neck_in_body([(40, 60), (60, 60), (60, 120), (40, 120)], body), P.neck_in_body([(40, 40), (60, 40), (60, 90), (40, 90)], body)
+    ok = (a[0] and not a[1] and a[2] and k[0] and not k[1] and n[0] and not n[1])
+    return ok, f'cars {len(a[0])}/{len(a[1])}/{len(a[2])}, keys {len(k[0])}/{len(k[1])}, neck {len(n[0])}/{len(n[1])}'
+
+
+@test
+def verdicts_counted_from_notes():
+    """Check audit (Sam's Y, 30 Nov: each flag's answer counted automatically). Saved example: Open Wounds' notes
+    (notes/brexit-is-done.md): its answered flags are mostly meant (20) and some real; checkverdicts.rows reads each row's
+    first cell as the check and its second-last cell as the answer, and a pass-through line counts under the layers check."""
+    import checkverdicts as V
+    r = V.rows(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'notes', 'brexit-is-done.md'))
+    c = V.by_check()
+    meant = sum(v['meant'] for v in c.values())
+    real = sum(v['real'] for v in c.values())
+    ok = len(r) >= 20 and meant >= 15 and real >= 3 and 'layers (drawn over)' in c
+    return ok, f'{len(r)} rows on Open Wounds; all films: {real} real, {meant} meant'

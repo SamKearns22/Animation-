@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import touch  # noqa: E402
+import checkverdicts  # noqa: E402
 
 SKIP = {'kit test', 'kit tests per film'}
 
@@ -80,14 +81,23 @@ def _rule_row(name):
 NAMED = re.compile(r'\b(rule\s+\d+|Sam,? \d+ \w+|Sam\'s (?:note|Y)|note \d+|lesson \d+)', re.I)
 
 
+def _archived():
+    p = os.path.join(ROOT, 'notes', 'checks', 'archived-checks.tsv')
+    if not os.path.exists(p):
+        return set()
+    return {l.split('\t')[0] for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')}
+
+
 def cards():
     idx = touch.load()
     secs, by_rule, said = _secs(), _rules(), _said()
+    ver = checkverdicts.by_check()
+    gone = _archived()
     rows = []
     for line in open(os.path.join(ROOT, 'notes', 'checks', 'audit.tsv'), encoding='utf-8').read().splitlines()[1:]:
         p = line.split('\t') + [''] * 8
         kind, name, where, doc = p[0], p[1], p[2], p[7]
-        if kind in SKIP:
+        if kind in SKIP or name in gone:
             continue
         ex, near = touch.lookup(idx, name)
         tests = {}
@@ -116,7 +126,10 @@ def cards():
         v = 'NO TEST' if not tests else ('NO LABEL' if not rules else 'ok')
         if not ex:
             v = 'NOT FOUND'
-        rows.append((kind, name, where, ','.join(list(tests)[:3]) or 'none', f'{slow:.0f}', ','.join(rules[:4]) or 'none', str(sd), v))
+        vv = {k: v for k, v in ver.items() if k and k in name.lower().replace('_', ' ')}
+        real = sum(x['real'] for x in vv.values())
+        meant = sum(x['meant'] for x in vv.values())
+        rows.append((kind, name, where, ','.join(list(tests)[:3]) or 'none', f'{slow:.0f}', ','.join(rules[:4]) or 'none', str(sd), f'{real}/{meant}', v))
     return rows
 
 
@@ -124,7 +137,7 @@ def main(argv):
     rows = cards()
     out = os.path.join(ROOT, 'notes', 'checks', 'cards.tsv')
     with open(out, 'w', encoding='utf-8') as f:
-        f.write('kind\tcheck\twhere\tkit tests that reach it\tslowest s\tserves\tfault lines on record\tverdict\n')
+        f.write('kind\tcheck\twhere\tkit tests that reach it\tslowest s\tserves\tfault lines on record\treal/meant answered\tverdict\n')
         for r in rows:
             f.write('\t'.join(r) + '\n')
     c = collections.Counter(r[-1] for r in rows)

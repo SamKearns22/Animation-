@@ -71,3 +71,15 @@ Nothing was changed or deleted in Stage 1.
   caller for (unreliable: it wrongly lists viewchecks.layer_faults, which does run; each must be confirmed by running
   a film's pre-flight before any retirement); about 30 that run but have no saved example (add one from the fault
   each was built for; docstrings name the note or rule).
+
+## 30 Nov: Sam's answer ("go ahead; no Russia Dent checks; the crowd pack covers rule 2; the rest can stay; continue")
+- Moved to shared (source/passcheck.py, kittest pass_checks_catch_their_faults): boxes_pass (cars/vans/bikes), fingers_on_keys,
+  neck_in_body. Not moved: Russia Dent's close-up-seen-in-wide (not needed), dressed-alike (the crowd pack covers it).
+- Archived (notes/checks/archived-checks.tsv, 22 checks of five finished films; code stays in the film files so a rebuild
+  works; cards skip them).
+- What each check caught, from the notes (source/checkverdicts.py, kittest verdicts_counted_from_notes): 20 meant and 11 real
+  across every film's answered flags; cards.tsv has a real/meant column.
+- Found: ten shared checks nothing ever calls (figure.check_feet_on, check_seated, check_on; moves.check_feet, check_facing,
+  check_head, check_strike, check_reaction, check_on_floor; solid_seat.rugged_faults). The index's "no caller" list was
+  wrong for aliased calls (viewchecks.layer_faults runs as VC.layer_faults); these ten are confirmed by a plain search.
+- Not mine, seen on the way: the rule gate refuses CLAUDE.md's new rule "No quick looks; animatics only" (no proof entry).
