@@ -31,3 +31,6 @@ Override all checks. Most of the film won't have changed from last time. This sh
 ### 2026-11-30T14:25:16
 Why two renders
 
+### 2026-11-30T14:25:46
+Update on progress regularly
+
