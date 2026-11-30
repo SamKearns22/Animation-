@@ -38,3 +38,6 @@ I had hoped that all future films from Open Wounds would be recording what each 
 ### 2026-11-30T00:00:22
 Are the 22 checks just for those films, or are they checks that should have been implemented into the entire project and weren't?
 
+### 2026-11-30T00:01:58
+Yes, go ahead with your work, but we don't need the resident film check, and we already have a crowd pack that deals with rule number 2, but the rest can stay. Yeah, continue with all your work.
+
