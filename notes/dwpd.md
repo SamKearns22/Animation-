@@ -89,6 +89,17 @@ the knee poles (directions, not points), so the knees bent to the floor. Lessons
 already has is never hand-built (rule 28); (2) only points are moved, never directions; (3) before sending a seated
 drawing, compare it side by side with the kit's own seated person at the same view.
 
+S3 (30 Nov, Sam's close-up of seated-test-2, "Explain why this is fine"): it is NOT fine; I sent it as fixed after
+judging at phone size only (Seeing like Sam point 1 skipped). Faults, all open, FIRST JOB of the next chat:
+ a. the R7 bottom shows as a lump left of the thighs (no torso hides it: the lid is thin);
+ b. a stray line across the near thigh and a triangle of seat between the thighs (thighs not joined);
+ c. the far knee hangs lower than the near one, like a dropped bag (knees not level);
+ d. shoes are shapeless black blobs;
+ e. the chair's front tube and the legs cross confusingly (what is in front of what).
+Order: draw the kit's own seated person (sitting.pose 'upright', views.person) at yaw 35 beside the screen, same
+scale; faults the kit also has are fixed IN THE KIT (kittest); mine (a: hide or trim the bottom behind the lid's
+depth; c: level knees) fixed in dwp_screen; then look at every meeting point at full size before any send.
+
 ## Sam's answers (30 Nov): Y to all
 1 the coach looks at the screen once, on "Mr .Gov"; 2 "I am very damaged" quiet and sincere; 3 the page never changes;
 4 the note is handwritten, lines too small to read; 5 shots as planned plus a two-shot before the questions (1b).
