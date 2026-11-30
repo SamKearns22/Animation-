@@ -7,3 +7,6 @@ Why kit test?
 ### 2026-11-30T11:56:10
 Yes, on closer inspection Huw's lip is really poor with strangle angles and flaps of skin above it
 
+### 2026-11-30T12:00:57
+There needs to be some stylistic similarity between the two character's lips. The version of Huw's you're suggesting, the line, wouldn't match the journalist's as there's no 'lip' part.
+
