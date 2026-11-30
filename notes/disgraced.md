@@ -132,3 +132,8 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - First: the speed fault: chat 4's animatic squeezed the 37.0 s film into about 33.9 s (finish.py; animations/drafts/disgraced-animatic.mp4, 848 frames at 24 a second incl. the sign-off; clean render 444 at 12 = 37.0 s). Find why (rule 70's 1.1x delivery speed is the first suspect: is 1.1x meant for animatics?), fix it in finish.py if it is a fault, with a kittest, and say which in plain words.
 - Then render the whole film (frame_at in parallel on 4 processors, about 20 min; render into source/data/disgraced/), make the animatic with finish.py, watch it at phone size (faces in the two-shot, the hands, the slump, Huw's thinking glance), send it in the chat, push.
 - Checks before sending: python3 source/acting.py check disgraced; python3 -c "import acting; print(acting.face_faults('disgraced'))"; python3 source/movesize.py disgraced; pre-flight as chat 4 ran it.
+
+## Handover (chat 6, 30 Nov)
+- Speed: not a fault. Rule 70 is Sam's (11 Nov): every animatic and final plays at 1.1x, so 37.0 s becomes 33.6 s plus the 1.6 s sign-off (35.3 s). finish.py unchanged.
+- Whole film re-rendered (444 frames, 4 processors, about 10 min) and finished: animations/drafts/disgraced-animatic.mp4 sent. Silent, subtitles, sign-off, opening words blank.
+- Not done: full pre-flight still refuses on paperwork (shot board, HOOK plan, SHOT_MARKS, phone-size looks at each move); acting.py check, face_faults and movesize passed. Taking Sam's notes next.
