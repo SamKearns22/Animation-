@@ -18781,54 +18781,77 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.04,
+   "cost": 0.32,
    "src": "estimate",
    "sid": "session_01GznaAVKZKdDbAGYpshCqHv",
-   "steps": 4,
-   "hist_k": 59,
+   "steps": 71,
+   "hist_k": 109,
    "kinds": {
-    "tool search": 16.5,
-    "routine": 3.9,
-    "start-up reading": 63.0,
-    "Claude's words (thinking and writing)": 14.9,
-    "messages and reminders": 1.7
+    "film-file search": 2.8,
+    "tool search": 13.9,
+    "routine": 2.9,
+    "renders": 2.5,
+    "pictures": 0.9,
+    "app tools (chats, files sent)": 1.8,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "start-up reading": 33.6,
+    "Claude's words (thinking and writing)": 27.7,
+    "messages and reminders": 13.5,
+    "memory lapses (re-paying for the whole chat after a gap)": 0.1
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 2,
+    "film-file search": 5,
+    "tool search": 32,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 0
+    "routine": 3,
+    "renders": 4,
+    "pictures": 1,
+    "other": 3
    },
    "split": {
-    "usd": 0.137,
-    "total": 0.137,
+    "usd": 1.1617,
+    "total": 1.1617,
     "floor_k": 53,
     "blocks": {
-     "start-up floor": 69.3,
-     "new writes": 17.1,
-     "Claude's words": 13.0,
-     "carried history": 0.5
+     "start-up floor": 39.1,
+     "Claude's words": 22.1,
+     "new writes": 19.4,
+     "carried history": 19.4
     },
     "origins": {
-     "start-up floor": 69.3,
-     "Claude's words": 16.4,
-     "result: tool search": 12.0,
-     "messages and reminders": 1.9,
-     "result: routine": 0.3
+     "start-up floor": 39.1,
+     "Claude's words": 32.3,
+     "messages and reminders": 15.7,
+     "result: tool search": 7.6,
+     "result: other": 2.4,
+     "result: film-file search": 1.3,
+     "result: pictures": 0.8,
+     "result: renders": 0.4,
+     "result: routine": 0.3,
+     "cache re-write": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 69.3,
-     "reading chat records": 10.4,
-     "commands": 8.3,
-     "thinking": 7.4,
-     "our hooks (start-up, checks after each step)": 1.9,
-     "start-up and handover tools": 1.6,
-     "messages to Sam": 0.7,
-     "renders": 0.3
+     "start-up reading (rules, tools, first files)": 39.1,
+     "commands": 16.8,
+     "the app's notices and reminders": 10.8,
+     "thinking": 8.7,
+     "messages to Sam": 6.4,
+     "our hooks (start-up, checks after each step)": 3.4,
+     "reading chat records": 3.2,
+     "app tools (chats, files sent)": 2.4,
+     "renders": 1.7,
+     "reading kit code": 1.6,
+     "background-job notices": 1.4,
+     "reading notes": 1.3,
+     "looking at pictures": 0.8,
+     "running checks and tools": 0.6,
+     "start-up and handover tools": 0.5,
+     "git and saving": 0.4,
+     "writing code": 0.4,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "memory lapses (re-paying for the whole chat)": 0.1,
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -18837,16 +18860,20 @@
     "work_step": 3,
     "work_pct": 0.04,
     "reads": [],
-    "base_pct": 11.7
+    "base_pct": 32.3
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 0
+     "no show": 5
     },
     "other": {
      "shared:handover.py": 1,
-     "film notes": 1
+     "film notes": 3,
+     "other": 23,
+     "shared:staging.py": 1,
+     "shared:override.py": 3,
+     "shared:preflight.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -18868,6 +18895,321 @@
       "opus|sonnet|Animatic 9",
       "",
       8409
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git status --short && git add notes/logs/overrides.log && git commit -q -m \"Log ",
+      "",
+      159
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "pgrep -af patriots5.py | head -3; tail -3 /tmp/claude-0/render9.log; git fetch -",
+      "",
+      603
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "git stash -q 2>/dev/null; git rebase FETCH_HEAD 2>&1 | tail -1; git push origin ",
+      "",
+      128
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "plan",
+      "",
+      1832
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "pgrep -af patriots5.py | head -3; git log --oneline -1; git status --short | hea",
+      "",
+      99
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/logs",
+      "git add notes/logs && git commit -q -m \"Logs from chat 31 Co-Authored-By: Claude",
+      "",
+      67
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "git rebase --abort; git status --short | head -3; git checkout -q --detach FETCH",
+      "",
+      43
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      28
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "git add notes/logs/plainwords.log && git commit -q -m \"Plain-words log, chat 31 ",
+      "",
+      74
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "git rebase --abort; git checkout -q --detach FETCH_HEAD; git status --short | he",
+      "",
+      43
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      1111
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "notes/logs source/patriots5.py",
+      "span",
+      "",
+      885
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/patriots5.md",
+      "notframing\\|staging",
+      "",
+      1500
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "mkdir -p /tmp/claude-0/r && for a in \"s1 0 10.9\" \"s6 19.8 29.0\" \"s10 40.0 43.6\";",
+      "",
+      1033
+     ],
+     [
+      20,
+      "other",
+      "shared:staging.py",
+      "notes/patriots5.md source/staging.py",
+      "^| 47 ",
+      "",
+      1568
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "note [0-9]* on shot [0-9]*",
+      "",
+      163
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A story notes 2>/dev/null; git commit -q -m ",
+      "",
+      159
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/r && for s in s1 s6 s10; do echo $s; tail -c 120 $s.log | tr '\\",
+      "",
+      231
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "source/patriots5.py",
+      "for a in \"s1 0 10.9\" \"s6 19.8 29.0\" \"s10 40.0 43.6\"; do set -- $a; setsid nohup ",
+      "",
+      571
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A notes story 2>/dev/null; git commit -q ",
+      "",
+      160
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/r && for s in s1 s6 s10; do echo -n \"$s: \"; tail -c 100 $s.log ",
+      "",
+      97
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/r && for s in s1 s6 s10; do echo -n \"$s: \"; tail -c 100 $s.log ",
+      "",
+      151
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/r && for s in s6 s10; do echo -n \"$s: \"; tail -c 100 $s.log | t",
+      "",
+      108
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "git add -A notes story 2>/dev/null; git commit -q -m \"Logs, chat 31 Co-Authored-",
+      "",
+      67
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "git rebase --abort; git status --short | head -3; git log --oneline -1; pgrep -f",
+      "",
+      26
+     ],
+     [
+      34,
+      "film",
+      "before show",
+      "source/patriots5.py source/render*.py source/finish.py",
+      "override\\|--nocheck\\|no-check\\|PICTURE_CHECK\\|picture checks",
+      "",
+      1041
+     ],
+     [
+      35,
+      "other",
+      "shared:override.py",
+      "source/override.py source/*.py",
+      "picture checks: on",
+      "",
+      2575
+     ],
+     [
+      36,
+      "other",
+      "shared:override.py",
+      "source/override.py source/film_engine.py",
+      "python3 source/override.py status 2>&1 | tail -2; sed -n 325,345p source/film_en",
+      "",
+      1190
+     ],
+     [
+      37,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/*.py",
+      "def install_probes",
+      "",
+      1222
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      161
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git add notes/logs/overrides.log && git commit -q -m \"Override log Co-Authored-B",
+      "",
+      87
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "for s in s6 s10; do echo -n \"$s: \"; tail -c 60 /tmp/claude-0/r/$s.log | tr '\\r' ",
+      "",
+      64
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git add -A notes story; git commit -q -m \"Logs Co-",
+      "",
+      92
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/r && ls -la *.mp4; tail -c 150 s6.log; tail -c 150 s10.log; pgr",
+      "",
+      757
+     ],
+     [
+      47,
+      "other",
+      "shared:override.py",
+      "source/override.py",
+      "python3 source/override.py status 2>&1 | tail -2",
+      "",
+      20
      ]
     ]
    },
