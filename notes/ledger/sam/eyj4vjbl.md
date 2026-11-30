@@ -12,3 +12,7 @@ End text: Follow to have your legacy dragged through the mud by unscrupulous hat
 
 Once done with notes
 
+### 2026-11-30T12:56:34
+You absolutely can download the speech to text, you used it in the last film
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
