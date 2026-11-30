@@ -33,7 +33,7 @@ import mouths              # noqa: E402
 
 # ---- the script on stand-in times (about 2.6 words a second; Sam's takes replace them). 'who': j journalist, h Huw
 LINES = [
-    dict(who='j', text='Would you describe yourself as a paedophile?', start=0.4, end=3.4),
+    dict(who='j', text='Huw, do you describe yourself as a paedophile?', start=0.4, end=3.4),   # Sam's words, chat 7 (N5)
     dict(who='h', text='Yes, I am a broadcaster.', start=3.9, end=5.5),
     dict(who='j', text="That's not what I asked you.", start=6.0, end=7.5),
     dict(who='h', text="Oh, I'm sorry, could you repeat that?", start=8.0, end=10.0),
@@ -46,7 +46,7 @@ LINES = [
     dict(who='j', text='A.', start=25.9, end=26.3),
     dict(who='h', text='A.', start=26.6, end=27.0),
     dict(who='j', text='Paedophile.', start=27.5, end=28.5),
-    dict(who='h', text='Broadcaster.', start=28.9, end=29.9),
+    dict(who='h', text='Broadcaster.', start=28.0, end=29.0),   # N9: half a second after "Paedophile." starts, nearly over it
     dict(who='h', text='Really, really good broadcaster.', start=32.6, end=35.0),
 ]
 # the cuts: 1 two, 2 huw, 3 jour, 4 huw, 5 jour, 6 huw, 7 two (to the silence), 8 huw (the line), then back to the two
@@ -80,9 +80,16 @@ def _pose(sp, name, beat=0.0, target=None):
 _moves.pose = _pose
 
 
+OVERLAP = (12, 13)     # N9 (Sam, chat 7): "Paedophile." and "Broadcaster." nearly overlap: both subtitles on screen
+
+
 def caption_at(t):
-    """The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw)."""
+    """The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw). While
+    Huw's "Broadcaster." runs over the journalist's "Paedophile." both show, Huw's on the row beneath (Sam, N9)."""
     import subtitles as SUB
+    a, b = (LINES[i] for i in OVERLAP)
+    if b['start'] - 0.05 <= t < b['end'] + 0.45:
+        return a['text'] + '\n' + b['text']
     return SUB.caption_at(LINES, t)
 
 
@@ -176,6 +183,9 @@ MOODS = {
     'eager': dict(lid4=0.0, brow_up=0.045, corners=0.6),                               # copying each word
     'calm': dict(lid4=0.28, brow_up=0.012, corners=0.45, smirk=0.4),                   # "Broadcaster."
     'quietly proud': dict(lid4=0.34, brow_up=0.02, corners=0.8, smirk=0.5, squint=0.4),
+    # N10 (Sam, chat 7): "even more smug and self-satisfied" on his last line: heavy lids, brows lifted, the widest
+    # pleased corners, the cheeks pushed up (squint)
+    'self-satisfied': dict(lid4=0.5, brow_up=0.045, corners=1.0, squint=0.55),
 }
 
 

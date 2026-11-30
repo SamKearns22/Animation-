@@ -147,6 +147,8 @@ def lt(c, k=1.25):
 
 
 def wrap(s, font, maxw):
+    if '\n' in s:                     # a caption of two speakers' lines (Disgraced N9): each on its own row(s)
+        return [r for part in s.split('\n') for r in wrap(part, font, maxw)]
     rows, cur = [], ''
     for w in s.split():
         trial = (cur + ' ' + w).strip()
