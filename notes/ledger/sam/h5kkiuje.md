@@ -27,3 +27,10 @@
 
 Fix and rerender animatic.
 
+### 2026-11-30T14:07:36
+1. Slow zoom in during I, am, a, broadcaster.
+
+2. Extend the final section by a second and have the journalist raise his eyebrow at Huw.
+
+Then final render.
+
