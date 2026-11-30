@@ -130,3 +130,4 @@
 {"chat": "3c73831e", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-11-30 16:30"}
 {"chat": "d14e58ff", "event": "let-through", "faults": [["word", "main line"]], "reply": "I pushed the latest log and test-stamp files to the main line. The render is still going, so there's no film to send yet. I'll check the frames and send it when it finishes.", "t": "2026-11-30 16:22"}
 {"chat": "d14e58ff", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've pushed everything to the main line, including the render's check records. A log file clashed with a newer copy, and I kept both versions' lines. The acting check is still running. I'll finish the film once it's done.", "t": "2026-11-30 17:29"}
+{"chat": "d14e58ff", "event": "block", "faults": [["word", "eyes"], ["file", "source/data/patriots5-clean.mp4"], ["word", "main line"]], "t": "2026-11-30 17:41"}
