@@ -34,7 +34,7 @@ import mouths              # noqa: E402
 # ---- the script on stand-in times (about 2.6 words a second; Sam's takes replace them). 'who': j journalist, h Huw
 LINES = [
     dict(who='j', text='Huw, do you describe yourself as a paedophile?', start=0.4, end=3.4),   # Sam's words, chat 7 (N5)
-    dict(who='h', text='Yes, I am a broadcaster.', start=3.9, end=5.5),
+    dict(who='h', text='Yes. I would describe myself as a broadcaster.', start=3.9, end=5.5),
     dict(who='j', text="That's not what I asked you.", start=6.0, end=7.5),
     dict(who='h', text="Oh, I'm sorry, could you repeat that?", start=8.0, end=10.0),
     dict(who='j', text='I asked you whether you consider yourself a paedophile.', start=10.5, end=13.7),
@@ -246,6 +246,9 @@ MOODS = {
     'neutral': dict(),
     # the journalist: alert and professional (1-6), then tired only in the last part (Sam 29 Nov)
     'alert': dict(lid4=0.0, brow_up=0.012, corners=0.0),
+    # round 4 (Sam, 30 Nov): the journalist's first line "a bit more journalistic curiosity ... asking sincerely": brows lifted,
+    # their inner ends up (earnest), lids wide open, a small interested lift of the mouth corners
+    'curious': dict(lid4=0.0, brow_up=0.07, frown=-0.008, corners=0.3),
     'sceptical': dict(lid4=0.18, frown=0.035, squint=0.25, corners=-0.35),             # Huw's evasion lands
     'patient': dict(lid4=0.14, brow_up=0.03, frown=0.0, corners=-0.25, squint=0.15),  # "That's not what I asked you"
     # round 2 (Sam, 30 Nov): note 9 "more slanted irritated eyebrows" on "That's not what I asked": the inner ends of the brows driven

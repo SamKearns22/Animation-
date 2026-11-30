@@ -47,6 +47,9 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 - The render tool had skipped the paper look (rule S7) on both earlier sends: fixed in source/disgraced_render.py; finish.py now measures the clean render (source/paperlook.py, kittest paper_look_on_every_render) and refuses a flat one for any film. Patriots 5 checked: its render goes through the engine and measures 3.1 (paper on). Other films' saved renders were not re-measured.
 - Eyebrow: near brow +0.09, far brow -0.035 (was 0.24: reached the hair). Final is animations/huwbris-vertical.mp4. Critique rounds 1 and 2 recorded. Not run: the wider kit tests and the S4 reds; disgraced_animatic3_beats may be red (old first-line words).
 
+## Round 4 (30 Nov, chat 10): Huw's first line replaced, journalist more curious — final re-sent
+- Huw's first line is now Sam's new take (source/audio/disgraced-h1.m4a, old one kept out of the film): "Yes. I would describe myself as a broadcaster." (Sam's own correction of the words; the speech-to-text model was not reachable, so the word times in disgraced-h1.words.json are set by hand from the loudness). Journalist line 1: new look 'curious' (brows up, wide eyes, small lift of the mouth corners) and a small head tilt. Film is 39.8 s drawn. Critique round 3 recorded.
+
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
 1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Huw alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Huw is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."

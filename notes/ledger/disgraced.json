@@ -4948,11 +4948,30 @@
      "5 P5: a slow zoom can't be judged from one still. I need the first and last frame.",
      "1-7 P4: every panel says \"no reference\". Hair, face and colouring can only be compared between panels, and no reference was supplied."
     ]
+   },
+   {
+    "round": 3,
+    "pass": 3,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 5,
+    "cant_tell": 3,
+    "open": [
+     "2-3 A1 P2: whole frame - the brief says the journalist speaks in 2 and Huw in 3, but 2 shows the gray-haired man (Huw, right of the two-shot) and 3 shows the da",
+     "3-4 A1: window - dark green blobs in the hedge with white specks read as pairs of eyes watching from outside.",
+     "2-4,6-7 P2: faces and bodies - 2 is calm, not irritated. 3 has angry V-brows where \"apologetic and concerned\" is wanted. 4 is upright, blank, no lean, no gestur",
+     "2-3 P12: mouth - closed while the line \"That's not what I asked\" (2) and \"Oh, I'm sorry\" (3) is spoken.",
+     "2-4,6 P7: seat - no lap or thighs read, feet are cut off, and the body is offset from the legs (2 and 6 legs come out far left of the torso; 3 and 4 torso leans",
+     "1,5 P5: the zoom - a close frame at the end of the zoom, to see the move and Huw's mouth copying words.",
+     "2-4,6 P14: full-size eye crops; pupils are too small on this sheet.",
+     "1,5,7 P1: full-size crops of hands near the table and glasses."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 16,
+    "faults": 18,
     "false": 1
    },
    "P3": {
@@ -4964,7 +4983,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 6,
+    "faults": 7,
     "false": 0
    },
    "O4": {
@@ -4972,7 +4991,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 1,
+    "faults": 3,
     "false": 0
    },
    "P6": {
@@ -4984,7 +5003,7 @@
     "false": 0
    },
    "P12": {
-    "faults": 3,
+    "faults": 4,
     "false": 1
    },
    "O5": {

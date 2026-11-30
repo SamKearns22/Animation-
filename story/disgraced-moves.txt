@@ -6,7 +6,7 @@
 # sizes them to read at the camera's distance (the hand-written nods before moved the eyes 2-4 px and never read).
 # Stand-in timing until Sam records: the words spread over each line by their length (disgraced.word_at).
 # Shots: 1 two, 2 huw, 3 jour, 4 huw, 5 jour, 6 huw, 7 two, 8 huw, 9 two. Beats sN = line N's start.
-# Lines: 1 j "Huw, do you..."  2 h "Yes, I am a broadcaster."  3 j "That's not what I asked you."  4 h "Oh, I'm sorry..."
+# Lines: 1 j "Huw, do you..."  2 h "Yes. I would describe myself as a broadcaster."  3 j "That's not what I asked you."  4 h "Oh, I'm sorry..."
 #   5 j "I asked you whether..."  6 h "I would describe my legacy..."  7 j "Okay, Huw, say it with me. I,"  8 h "I."
 #   9 j "Am."  10 h "Am."  11 j "A."  12 h "A."  13 j "Paedophile."  14 h "Broadcaster."  15 h "Really, really..."
 
@@ -23,7 +23,8 @@ body sink back: lean -18, head_dy 26, roll 4             # the journalist sinks 
 ## 1: journalist, line 1, lands on "paedophile"
 row: 1 "Huw, do you describe yourself as a paedophile?" | alert, professional, eyes on Huw (not tired) | a small lean towards Huw; on "you" a small open-hand gesture towards him (Sam, N8), else hands on the armrests
 stance: armchair, head level on armchair
-face: alert | sceptical from end +0.15
+face: curious | sceptical from end +0.15
+body: tilt 1.5 from "would" -0.1 to "paedophile" -0.1, rise 0.35, fall 0.3
 body: lean house from start +0.2 over 0.6
 body: nod house from "paedophile" -0.05 to "paedophile" +0.45, rise 0.2, fall 0.25
 idle: roll 1.2 shifts 61 0.9 1.6
@@ -37,12 +38,12 @@ body: chin up house from "paedophile" +0.2 over 0.5
 idle: roll 1 shifts 62 1.0 1.8
 
 ## 2: huw, line 2, lands on "broadcaster"
-row: 2 "Yes, I am a broadcaster." | smugly sincere, eyes straight at the journalist | chin up, slow nod on "broadcaster"
+row: 2 "Yes. I would describe myself as a broadcaster." | smugly sincere, eyes straight at the journalist | chin up, slow nod on "broadcaster"
 stance: armchair, head level on armchair
 face: smug
 body: chin up house from start over 0.3
 body: nod house from "broadcaster" -0.05 to "broadcaster" +0.7, rise 0.3, fall 0.35
-body: tilt 1.2 from "Yes" -0.1 to "am" +0.3, rise 0.2, fall 0.3
+body: tilt 1.2 from "Yes" -0.1 to "myself" +0.3, rise 0.2, fall 0.3
 idle: roll 1 shifts 63 1.0 1.8
 
 ## 3: journalist, line 3, lands on "not"
