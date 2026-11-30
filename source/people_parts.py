@@ -170,9 +170,14 @@ def open_collar_three(p, sp, nw, skin, sc, yc=-11.0):
     # far flap (Disgraced chat 7, Sam's note 1: "the other has shirt colour bleeding into the neck area"): it was the
     # near flap squashed to 0.55, a tall strip standing up the neck's far side from above its foot down to the V. Now
     # its inner edge IS the skin V's far edge (it never lies on the neck's skin) and it lies outward over the far lapel,
-    # foreshortened.
-    p.poly([(nr + 2, yc + 10), (o + 6, 50), (o + 16, 52), (nr + 34, yc + 14), (nr + 30, yc + 6)], sc, INK, 2.0)
-    p.line([(o + 6, 50), (o + 2, 58)], INK, 2.0)
+    # foreshortened. Chat 8 (Sam's repeat note S1: "small amount of white bleed on Huw collar upper and right"): its
+    # inner edge started 2 units off the V's edge and its top sat low, so slivers of the shirt front showed between
+    # the flap's ink and the skin and above its top; now both inner points lie ON the V's far edge (1 unit into the
+    # skin, under the ink) and the top starts higher (check: far_collar_flap_no_bleed).
+    def on_v(y):                                            # the skin V's far edge, (nr, yc-2) to (o+4, 56), at y
+        return nr + (o + 4 - nr) * (y - (yc - 2)) / (58 - yc) - 1
+    p.poly([(on_v(yc + 2), yc + 2), (on_v(52), 52), (o + 16, 54), (nr + 34, yc + 10), (nr + 28, yc)], sc, INK, 2.0)
+    p.line([(on_v(52), 52), (o + 2, 58)], INK, 2.0)
 
 
 def collar_torso(img, p, sp, t):

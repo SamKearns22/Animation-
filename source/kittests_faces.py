@@ -797,6 +797,56 @@ def far_collar_flap_lies_flat():
 
 
 @test
+def far_collar_flap_no_bleed():
+    """Disgraced S1 (Sam, 30 Nov, a repeat of note 1: "small amount of white bleed on Huw collar upper and right";
+    his crop notes/learn/disgraced/sam-collar-bleed-30nov.jpg). far_collar_flap_lies_flat measured only the flap's
+    shape, never what shows OUTSIDE its ink: its inner edge sat 2 units off the skin V and its top low, so slivers of
+    shirt white showed beside and above it. With the far flap filled in a marker colour, no shirt-white pixel may lie
+    within 7 px of it except the shirt front below its foot, on both singles and the two-shot (each flap apart).
+    Caught on chat 7's drawing (107 px on Huw's single)."""
+    import numpy as np
+    from scipy import ndimage as nd
+    import people_parts as PP
+    import disgraced as D
+    mark = (255, 0, 255)
+    orig = PP.open_collar_three
+
+    class Px:
+        def __init__(s, p, sc):
+            s.p, s.sc, s.n = p, sc, 0
+
+        def poly(s, pts, fill, *a, **k):
+            if fill == s.sc:
+                s.n += 1
+                fill = mark if s.n == 2 else fill
+            return s.p.poly(pts, fill, *a, **k)
+
+        def __getattr__(s, k):
+            return getattr(s.p, k)
+
+    out = []
+    PP.open_collar_three = lambda p, sp, nw, skin, sc, *a, **k: orig(Px(p, sc), sp, nw, skin, sc, *a, **k)
+    try:
+        for name, t in (('huw single', 4.5), ('journalist single', 6.5), ('two-shot', 1.0)):
+            im = np.asarray(D.frame_at(t)).astype(int)
+            m = abs(im - mark).sum(2) < 60
+            white = im.min(2) > 235
+            lab, n = nd.label(nd.binary_closing(m, iterations=2))
+            for i in range(1, n + 1):
+                f = (lab == i) & m
+                ys = np.nonzero(f)[0]
+                if len(ys) < 40:
+                    continue
+                b = nd.binary_dilation(f, iterations=7) & ~f & white
+                b[int(ys.max() - 0.15 * np.ptp(ys)):] = False       # the shirt front below the flap's foot
+                if b.sum() > 12:
+                    out.append(f'{name}: {int(b.sum())} px of shirt white beside a far collar flap')
+    finally:
+        PP.open_collar_three = orig
+    return not out, '; '.join(out) or 'no shirt white beside either far flap'
+
+
+@test
 def side_hair_one_area():
     """Disgraced note 3 (Sam, 30 Nov, animatic 3: "the side of Huw's hair around the ear has two competing drawing
     areas: combine them into one"). The turned swept hair's side piece was inked all round, so its back edge drew a

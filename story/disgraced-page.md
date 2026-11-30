@@ -3,46 +3,49 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## disgraced.py (313 lines)
+## disgraced.py (341 lines)
 - 17: HERE (data)
 - 25: FILM (data)
-- 26: SHOT_VIEWS (data)
-- 28: _S (data)
-- 34: LINES (data)
-- 52: SHOTS (data)
-- 54: DUR (data)
-- 55: WHO (data)
-- 56: TRACK (data)
-- 58: BLINKS (data)
-- 65: `_pose` 'shape': both open hands up in front at chest height, a small chop down on each word (the journalist
-- 82: `caption_at` The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw).
-- 88: `view_of` 
-- 92: `_trap` 0 -> 1 -> 0: up from a to b, held to c, down to d.
-- 101: `_say` 
-- 105: `_setup` 
-- 114: `frame` 
-- 136: `stills` 
-- 143: `_line` 
-- 152: SHOT_ID (data)
-- 153: SPAN (data)
-- 154: T (data)
-- 157: MOODS (data)
-- 181: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by their
-- 198: `face_sp` The moves kit's seam: who's build with the face for a mood, lips on their own lines, blinks; eyes on the
-- 211: `screen_s` views.person's scale for who in shot (the moves kit sizes head moves from it: R8 A3).
-- 218: _MOVES (data)
-- 221: `shot_at` 
-- 225: `state` (sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md).
-- 241: DRAWN (data)
-- 244: `frame_at` 
-- 273: AIM (data)
-- 274: LOOK_AWAY (data)
-- 278: `_eyeline` 
-- 291: ROOM_SHIFT (data)
-- 294: FACES (data)
-- 296: KEEP_CLEAR (data)
-- 299: SEAT_POSE (data)
-- 311: `picture` the critique tool asks a film for its frame by this name
+- 27: SHOT_VIEWS (data)
+- 29: _S (data)
+- 35: LINES (data)
+- 53: SHOTS (data)
+- 55: DUR (data)
+- 56: WHO (data)
+- 57: TRACK (data)
+- 59: BLINKS (data)
+- 66: `_pose` 'shape': both open hands up in front at chest height, a small chop down on each word (the journalist
+- 83: OVERLAP (data)
+- 86: `caption_at` The subtitle on screen at t (rule 62: on every animatic and final; the kit's style, subtitles.draw). While
+- 96: `view_of` 
+- 100: `_trap` 0 -> 1 -> 0: up from a to b, held to c, down to d.
+- 109: `_say` 
+- 113: `_setup` 
+- 122: `frame` 
+- 144: `stills` 
+- 151: `_line` 
+- 160: SHOT_ID (data)
+- 161: SPAN (data)
+- 162: T (data)
+- 165: MOODS (data)
+- 192: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by their
+- 209: `face_sp` The moves kit's seam: who's build with the face for a mood, lips on their own lines, blinks; eyes on the
+- 225: `screen_s` views.person's scale for who in shot (the moves kit sizes head moves from it: R8 A3).
+- 232: _MOVES (data)
+- 235: `shot_at` 
+- 239: `state` (sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md).
+- 255: DRAWN (data)
+- 259: ZOOM (data)
+- 262: `zoom_at` The camera's zoom at t (1.0 outside shot 1): eased from z0 to z1 over the shot.
+- 271: `frame_at` 
+- 301: AIM (data)
+- 302: LOOK_AWAY (data)
+- 306: `_eyeline` 
+- 319: ROOM_SHIFT (data)
+- 322: FACES (data)
+- 324: KEEP_CLEAR (data)
+- 327: SEAT_POSE (data)
+- 339: `picture` the critique tool asks a film for its frame by this name
 
 ## disgraced-people.txt (2 people; a note on a person changes their lines)
 - 3: huw (Huw Edwards at home (photos: swept grey hair, no beard, no glasses; navy cardigan over a white open-collar shirt, as in the BBC court photo)): head: house huw-edwards, hair swept, look detail; outfit: suit , shirt white, no tie, open collar, trousers , shoes ; body: , man
@@ -59,7 +62,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 25: the opening two-shot, both turned to camera, the journalist left, Huw right): lines (the floorboards)
 - 26: the opening two-shot, both turned to camera, the journalist left, Huw right): block (the panelled dado)
 - 27: the opening two-shot, both turned to camera, the journalist left, Huw right): block (the dado rail)
-- 28: the opening two-shot, both turned to camera, the journalist left, Huw right): the big window behind the journalist
+- 28: the opening two-shot, both turned to camera, the journalist left, Huw right): the big window behind the journalist; a garden outside, Sam N11
 - 29: the opening two-shot, both turned to camera, the journalist left, Huw right): the left curtain
 - 30: the opening two-shot, both turned to camera, the journalist left, Huw right): the right curtain
 - 31: the opening two-shot, both turned to camera, the journalist left, Huw right): block (the pelmet over the window)
@@ -109,7 +112,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 84: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): lines (the floorboards)
 - 85: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): block (the panelled dado)
 - 86: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): block (the dado rail)
-- 87: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): the big window behind the journalist
+- 87: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): the big window behind the journalist; a garden outside, Sam N11
 - 88: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): the left curtain
 - 89: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): the right curtain
 - 90: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): block (the pelmet over the window)
@@ -119,117 +122,118 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 94: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): table top (the rug's gold line)
 - 95: the journalist alone, medium, facing screen-right; the wall behind him: room x + 1.11): table top (the rug)
 
-## disgraced-moves.txt (87 lines; a note on a move changes its line: open that line)
+## disgraced-moves.txt (88 lines; a note on a move changes its line: open that line)
 ### 1 (journalist)
-- 23: row: 1 "Would you describe yourself as a paedophile?" | alert, professional, eyes on
+- 24: row: 1 "Huw, do you describe yourself as a paedophile?" | alert, professional, eyes 
 ### journalist
-- 24: stance: armchair head level on armchair
-- 25: face: alert | sceptical end
-- 26: body: lean house start
-- 27: body: nod house paedophile paedophile
-- 28: idle: roll shifts
+- 25: stance: armchair head level on armchair
+- 26: face: alert | sceptical end
+- 27: body: lean house start
+- 28: body: nod house paedophile paedophile
+- 29: idle: roll shifts
+- 30: R: rest start | indicate you you | rest yourself
 ### 1 (huw)
-- 31: row: 1 (Huw, silent) | pleasant, composed, a hint of a smile; listening | still, relaxed, c
+- 33: row: 1 (Huw, silent) | pleasant, composed, a hint of a smile; listening | still, relaxed, c
 ### huw
-- 32: stance: armchair head level on armchair
-- 33: face: composed blink shut paedophile paedophile | smug end
-- 34: body: chin up house paedophile
-- 35: idle: roll shifts
+- 34: stance: armchair head level on armchair
+- 35: face: composed blink shut paedophile paedophile | smug end
+- 36: body: chin up house paedophile
+- 37: idle: roll shifts
 ### 2 (huw)
-- 38: row: 2 "Yes, I am a broadcaster." | smugly sincere, eyes straight at the journalist | chin 
+- 40: row: 2 "Yes, I am a broadcaster." | smugly sincere, eyes straight at the journalist | chin 
 ### huw
-- 39: stance: armchair head level on armchair
-- 40: face: smug
-- 41: body: chin up house start
-- 42: body: nod house broadcaster broadcaster
-- 43: body: tilt Yes am
-- 44: idle: roll shifts
+- 41: stance: armchair head level on armchair
+- 42: face: smug
+- 43: body: chin up house start
+- 44: body: nod house broadcaster broadcaster
+- 45: body: tilt Yes am
+- 46: idle: roll shifts
 ### 3 (journalist)
-- 47: row: 3 "That's not what I asked you." | calm, patient, brows up (not tired) | small 
+- 49: row: 3 "That's not what I asked you." | calm, patient, brows up (not tired) | small 
 ### journalist
-- 48: stance: armchair head level on armchair
-- 49: face: sceptical | patient That's
-- 50: body: head shake not
-- 51: body: lean house start
-- 52: idle: roll shifts
+- 50: stance: armchair head level on armchair
+- 51: face: sceptical | patient That's
+- 52: body: head shake not
+- 53: body: lean house start
+- 54: idle: roll shifts
 ### 4 (huw)
-- 55: row: 4 "Oh, I'm sorry, could you repeat that?" | stalling act, innocent eyes, a small blink
+- 57: row: 4 "Oh, I'm sorry, could you repeat that?" | stalling act, innocent eyes, a small blink
 ### huw
-- 56: stance: armchair head level on armchair
-- 57: face: innocent blink shut sorry sorry
-- 58: R: rest start | offer could end | rest end
-- 59: body: tilt Oh end
-- 60: body: nod house repeat repeat
-- 61: idle: roll shifts
+- 58: stance: armchair head level on armchair
+- 59: face: innocent blink shut sorry sorry
+- 60: R: rest start | offer could end | rest end
+- 61: body: tilt Oh end
+- 62: body: nod house repeat repeat
+- 63: idle: roll shifts
 ### 5 (journalist)
-- 64: row: 5 "I asked you whether you consider yourself a paedophile." | firm, slower, mor
+- 66: row: 5 "I asked you whether you consider yourself a paedophile." | firm, slower, mor
 ### journalist
-- 65: stance: armchair head level on armchair
-- 66: face: patient | firm asked
-- 67: body: lean big start
-- 68: body: nod house asked asked
-- 69: body: nod house paedophile paedophile
-- 70: idle: roll shifts
+- 67: stance: armchair head level on armchair
+- 68: face: patient | firm asked
+- 69: body: lean big start
+- 70: body: nod house asked asked
+- 71: body: nod house paedophile paedophile
+- 72: idle: roll shifts
 ### 6 (huw)
-- 73: row: 6 "I would describe my legacy in the media as successful and accomplished." | eyes dri
+- 75: row: 6 "I would describe my legacy in the media as successful and accomplished." | eyes dri
 ### huw
-- 74: stance: armchair head level on armchair
-- 75: face: thinking | proud legacy | quietly proud accomplished
-- 76: keys look: start | start | legacy | legacy
-- 77: keys gaze: start | start | legacy | legacy
-- 78: body: tilt start legacy
-- 79: body: chin up house media
-- 80: body: nod house successful successful
-- 81: body: nod house accomplished accomplished
-- 82: idle: roll shifts
+- 76: stance: armchair head level on armchair
+- 77: face: thinking | proud legacy | quietly proud accomplished
+- 78: keys look: start | start | legacy | legacy
+- 79: keys gaze: start | start | legacy | legacy
+- 80: body: tilt start legacy
+- 81: body: chin up house media
+- 82: body: nod house successful successful
+- 83: body: nod house accomplished accomplished
+- 84: idle: roll shifts
 ### 7 (journalist)
-- 85: row: 7 "Okay, Huw, say it with me. I," / "Am." / "A." / "Paedophile." | exasperated 
+- 87: row: 7 "Okay, Huw, say it with me. I," / "Am." / "A." / "Paedophile." | exasperated 
 ### journalist
-- 86: stance: armchair head level on armchair
-- 87: face: disbelief | exasperated Okay | coaxing say | pleading s | defeated s
-- 88: L: rest start | shape near say I | chop near I | shape near I s | chop near s | shape near s s | 
-- 89: R: rest start | shape far say I | chop far I | shape far I s | chop far s | shape far s s | chop 
-- 90: body: head shake Okay
-- 91: body: lean big say s
-- 92: body: nod house I I
-- 93: body: nod house s s
-- 94: body: nod house s s
+- 88: stance: armchair head level on armchair
+- 89: face: disbelief | exasperated Okay | coaxing say | pleading s | defeated s
+- 90: L: rest start | shape near say I | chop near I | shape near I s | chop near s | shape near s s | 
+- 91: R: rest start | shape far say I | chop far I | shape far I s | chop far s | shape far s s | chop 
+- 92: body: head shake Okay
+- 93: body: lean big say s
+- 94: body: nod house I I
 - 95: body: nod house s s
-- 96: body: sink back s
-- 97: idle: roll shifts
+- 96: body: nod house s s
+- 97: body: nod house s s
+- 98: body: sink back s
+- 99: idle: roll shifts
 ### 7 (huw)
-- 100: row: 7 "I." / "Am." / "A." / "Broadcaster." | eager, obedient, then calm on "Broadcaster" |
+- 102: row: 7 "I." / "Am." / "A." / "Broadcaster." | eager, obedient, then calm on "Broadcaster" |
 ### huw
-- 101: stance: armchair head level on armchair
-- 102: face: smug | eager s | calm s | quietly proud s
-- 103: body: nod house s s
-- 104: body: nod house s s
+- 103: stance: armchair head level on armchair
+- 104: face: smug | eager s | calm s | quietly proud s
 - 105: body: nod house s s
-- 106: body: lean house s s
-- 107: body: chin up house s
-- 108: idle: roll shifts
+- 106: body: nod house s s
+- 107: body: nod house s s
+- 108: body: lean house s s
+- 109: body: chin up house s
+- 110: idle: roll shifts
 ### 8 (huw)
-- 111: row: 8 "Really, really good broadcaster." | quietly proud | one slow nod
+- 113: row: 8 "Really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chin 
 ### huw
-- 112: stance: armchair head level on armchair
-- 113: face: quietly proud
-- 114: body: chin up house start
-- 115: body: nod house good good
-- 116: body: tilt Really broadcaster
-- 117: idle: roll shifts
+- 114: stance: armchair head level on armchair
+- 115: face: self-satisfied blink shut good good
+- 116: body: chin up big start
+- 117: body: nod house good good
+- 118: body: tilt Really broadcaster
+- 119: idle: roll shifts
 ### 9 (huw)
-- 120: row: 8 (end, two-shot) | Huw quietly proud, the journalist beaten | still
+- 122: row: 8 (end, two-shot) | Huw quietly proud, the journalist beaten | still
 ### huw
-- 121: stance: armchair head level on armchair
-- 122: face: quietly proud
-- 123: body: chin up house start
-- 124: idle: roll shifts
+- 123: stance: armchair head level on armchair
+- 124: face: quietly proud
+- 125: body: chin up house start
+- 126: idle: roll shifts
 ### 9 (journalist)
-- 127: row: 8 (end, two-shot) | defeated | slumped back in the chair
+- 129: row: 8 (end, two-shot) | defeated | slumped back in the chair
 ### journalist
-- 128: stance: armchair head level on armchair
-- 129: face: defeated
-- 130: body: sink back start
-- 131: idle: roll shifts
+- 130: stance: armchair head level on armchair
+- 131: face: defeated
+- 132: body: sink back start
+- 133: idle: roll shifts
 
 (The shared code this film uses, 371 files, is mapped in story/disgraced-page-shared.md: show and find search it too; do not read it whole.)
