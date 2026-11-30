@@ -4311,6 +4311,487 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "483490c4",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.78,
+   "src": "estimate",
+   "sid": "session_01GznaAUXtxThWTJQe2d9ccU",
+   "steps": 50,
+   "hist_k": 134,
+   "kinds": {
+    "film-file search": 10.2,
+    "tool search": 18.1,
+    "page.py": 0.8,
+    "renders": 2.9,
+    "pictures": 3.4,
+    "edit results": 1.5,
+    "reading chat records": 0.3,
+    "app tools (chats, files sent)": 0.3,
+    "helper results": 0.5,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "start-up reading": 32.3,
+    "Claude's words (thinking and writing)": 27.8,
+    "messages and reminders": 1.0
+   },
+   "calls": {
+    "film-file search": 10,
+    "tool search": 25,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 4,
+    "other": 7
+   },
+   "split": {
+    "usd": 2.4933,
+    "total": 2.4933,
+    "floor_k": 51,
+    "blocks": {
+     "start-up floor": 34.7,
+     "new writes": 26.6,
+     "Claude's words": 20.6,
+     "carried history": 18.2
+    },
+    "origins": {
+     "start-up floor": 34.7,
+     "Claude's words": 29.9,
+     "result: tool search": 16.7,
+     "result: film-file search": 6.9,
+     "result: pictures": 6.4,
+     "result: renders": 2.5,
+     "messages and reminders": 1.1,
+     "result: other": 0.8,
+     "Claude's edits": 0.8,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 34.7,
+     "reading notes": 11.4,
+     "writing code": 10.8,
+     "thinking": 9.9,
+     "commands": 7.8,
+     "looking at pictures": 6.4,
+     "reading kit code": 4.5,
+     "start-up and handover tools": 3.8,
+     "reading guides": 2.3,
+     "running checks and tools": 2.2,
+     "reading film code": 2.2,
+     "messages to Sam": 1.5,
+     "helper and chat prompts": 0.6,
+     "reading chat records": 0.6,
+     "background-job notices": 0.5,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "the app's notices and reminders": 0.2,
+     "app tools (chats, files sent)": 0.1,
+     "helper results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 51,
+    "work_step": 15,
+    "work_pct": 0.31,
+    "reads": [
+     [
+      "source/disgraced.py",
+      3.1,
+      0.047
+     ],
+     [
+      "notes/disgraced.md",
+      2.7,
+      0.0428
+     ],
+     [
+      "guides/job-packs.md",
+      1.8,
+      0.0291
+     ],
+     [
+      "notes/ledger/sam/qe2d9ccu.md",
+      1.8,
+      0.0291
+     ],
+     [
+      "source/gta_delight_story.py",
+      1.5,
+      0.0248
+     ],
+     [
+      "story/disgraced-moves.txt",
+      1.5,
+      0.0234
+     ],
+     [
+      "source/words.py",
+      1.2,
+      0.0173
+     ],
+     [
+      "source/takes.py",
+      0.6,
+      0.0089
+     ],
+     [
+      "source/acting.py",
+      0.3,
+      0.0041
+     ],
+     [
+      "source/audio/disgraced-j1.words.json",
+      0.2,
+      0.003
+     ]
+    ],
+    "base_pct": 18.2
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 4,
+     "after show": 6
+    },
+    "other": {
+     "guides": 2,
+     "film notes": 3,
+     "shared:gta_delight_story.py": 1,
+     "shared:words.py": 2,
+     "other": 3,
+     "shared:acting.py": 2,
+     "shared:freeze.py": 1,
+     "shared:critique.py": 10,
+     "shared:views.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      1655
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/ledger/sam/qe2d9ccu.md",
+      "sed -n 1,140p guides/job-packs.md; cat notes/ledger/sam/qe2d9ccu.md; ls notes | ",
+      "",
+      14120
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "notes/*.md source/*.py",
+      "story post",
+      "",
+      3697
+     ],
+     [
+      3,
+      "other",
+      "shared:gta_delight_story.py",
+      "source/gta_delight_story.py guides/film-quality-rules.md guides/tiktok-design.md",
+      "story",
+      "",
+      6159
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "disgr|huw",
+      "",
+      10880
+     ],
+     [
+      7,
+      "film",
+      "miss",
+      "source/disgraced.py",
+      "def \\|chin\\|TIP_BACK\\|neck",
+      "",
+      5071
+     ],
+     [
+      8,
+      "film",
+      "miss",
+      "source/disgraced.py story/disgraced-moves.txt",
+      "sed -n 151,305p source/disgraced.py; cat story/disgraced-moves.txt 2>/dev/null |",
+      "",
+      12327
+     ],
+     [
+      9,
+      "other",
+      "shared:words.py",
+      "source/audio source/data source/words.py source/takes.py",
+      "disgr|words",
+      "",
+      4765
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "source/audio/disgraced-j1.words.json source/data/disgraced source/audio/disgrace",
+      "cat source/audio/disgraced-j1.words.json; echo; ls source/data/disgraced | head;",
+      "",
+      802
+     ],
+     [
+      11,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/words.py source/takes.py source/hook_text.py",
+      "def film_side\\|word_at\\|def at_word\\|def track",
+      "",
+      3165
+     ],
+     [
+      12,
+      "other",
+      "shared:words.py",
+      "source/words.py source/takes.py source/mouths.py",
+      "^SR\\|def _trim\\|def read",
+      "",
+      2317
+     ],
+     [
+      13,
+      "film",
+      "miss",
+      "source/acting.py source/disgraced.py",
+      "sed -n 1128,1150p source/acting.py; sed -n 86,125p source/disgraced.py; ls anima",
+      "",
+      2269
+     ],
+     [
+      15,
+      "film",
+      "miss",
+      "source/disgraced_story.py",
+      "S=/tmp/claude-0/-home-user-Animation-/483490c4-5f2f-5f72-abf7-2a89f74684d3/scrat",
+      "",
+      27
+     ],
+     [
+      17,
+      "film",
+      "after show",
+      "source/disgraced_story.py",
+      "time python3 source/disgraced_story.py animations/huwbris-story.mp4 2>&1 | tail ",
+      "",
+      154
+     ],
+     [
+      20,
+      "film",
+      "after show",
+      "notes/disgraced.md source/disgraced_story.py. source/handover.py",
+      "cat >> notes/disgraced.md <<'EOF' ## Story post (chat 10, 30 Nov): animations/hu",
+      "",
+      4825
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "grand-theft\\|gta",
+      "",
+      257
+     ],
+     [
+      22,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "tag\\|save",
+      "",
+      1323
+     ],
+     [
+      23,
+      "film",
+      "after show",
+      "source/disgraced_story.py notes/disgraced.md notes/ledger/sam/qe2d9ccu.md source",
+      "git add source/disgraced_story.py animations/huwbris-story.mp4* notes/disgraced.",
+      "",
+      211
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "notes/disgraced.md source/data/freeze/films.json",
+      "echo \"- Cost: the session reports no app cost figure (no usage in its record), s",
+      "",
+      308
+     ],
+     [
+      27,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "python3 source/critique.py 2>&1 | sed -n 1,40p",
+      "",
+      3639
+     ],
+     [
+      28,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/ source/critique.py",
+      "def pack",
+      "",
+      899
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "source/data/critique-src/grand-theft-autism/v5clip-spec.json source/data/critiqu",
+      "cat source/data/critique-src/grand-theft-autism/v5clip-spec.json | head -60; ls ",
+      "",
+      3772
+     ],
+     [
+      30,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique-src/*/ source/data/critique",
+      "\"round\": [0-9]*",
+      "",
+      262
+     ],
+     [
+      31,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/disgraced/story source/critique.py",
+      "D=source/data/critique-src/disgraced/story && mkdir -p $D && FF=$(python3 -c \"im",
+      "",
+      1378
+     ],
+     [
+      32,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "'people'\\|\\",
+      "",
+      476
+     ],
+     [
+      33,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/disgraced/story source/data/critique-src/disgraced/stor",
+      "A2 (colour)",
+      "",
+      425
+     ],
+     [
+      35,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/disgraced/r3-p1 source/critique.py",
+      "P=source/data/critique/disgraced/r3-p1 && cat $P/result.md | head -60; python3 s",
+      "",
+      3357
+     ],
+     [
+      38,
+      "other",
+      "shared:acting.py",
+      "story/*-moves.txt source/acting.py",
+      "^place\\b",
+      "",
+      900
+     ],
+     [
+      39,
+      "other",
+      "shared:views.py",
+      "source/views.py source/acting.py",
+      "POLES\\s*=",
+      "",
+      1331
+     ],
+     [
+      40,
+      "film",
+      "after show",
+      "story/disgraced-moves.txt",
+      "^place indicate",
+      "",
+      182
+     ],
+     [
+      42,
+      "film",
+      "after show",
+      "story/disgraced-moves.txt source/disgraced_story.py source/humancheck.py source/",
+      "^place indicate",
+      "",
+      444
+     ],
+     [
+      43,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/disgraced/story source/data/critique-src/disgraced/stor",
+      "A2 (colour)\\|S6",
+      "",
+      307
+     ],
+     [
+      45,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/disgraced/r3-p2 source/critique.py",
+      "P=source/data/critique/disgraced/r3-p2 && sed -n '/## Faults/,/## Checked/p' $P/",
+      "",
+      1398
+     ],
+     [
+      46,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/humancheck.py source/data/critique/disgraced/r3-p2",
+      "python3 source/critique.py fixed disgraced \"S3 gesture: elbow low and bent, hand",
+      "",
+      891
+     ],
+     [
+      47,
+      "film",
+      "after show",
+      "notes/disgraced.md story/disgraced-moves.txt source/data",
+      "cat >> notes/disgraced.md <<'EOF' - S3 (chat 10): gesture fixed for the whole fi",
+      "",
+      40
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -4444,23 +4925,64 @@
      "2-3 P4: no reference tile is given for either panel, so I can't check the face against the photo. Show a face crop beside the reference.",
      "3 O4: Huw's head is about 2.5 times the book height, against about 1.6 times in panel 1, so he may look oversized against the shelf. A matching-scale frame woul"
     ]
+   },
+   {
+    "round": 3,
+    "pass": 1,
+    "stage": "story",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 6,
+    "cant_tell": 1,
+    "open": [
+     "1-4,6,8,10,12 P4: Huw - reference has wide open eyes, heavy straight brows, a lined, heavy face and short white hair; ours has half-closed lids, thin brows, smo",
+     "5,7,9,11 P4: journalist - hair shape, face lines and jaw change between frames (7 has cheek lines, 9 and 11 a different fringe), so he is not one fixed person.",
+     "1-4,6,8,10,12 P2: Huw's face is smug and sleepy, not composed. No chin lift on the last word: 4 and 12 show only a small head tilt. Faces in 1-4 are too small f",
+     "2,7 P3: journalist's reaching arm is one straight rod from shoulder to hand, with no elbow bend, and it ends on the glass without holding it.",
+     "1-12 O5: glasses sit on the very rim of a tiny table, beside the lamp base, and look to hover or sit in mid-air. In 5 and 9 the glasses are at different heights",
+     "1-12 P7: seated men sink behind the chair front. No thighs or lap show, and legs drop straight down from under the chair arm. They do not sit on a seat.",
+     "5,7,9,11 P1: does the journalist's hand rest on the armrest or hover over it? A close crop of the hand and armrest would show it."
+    ]
+   },
+   {
+    "round": 3,
+    "pass": 2,
+    "stage": "story",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 4,
+    "cant_tell": 2,
+    "open": [
+     "1-4,6,8,10,12 P2: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not \"pleasant, slightly smug\". His eyes also do not clear",
+     "1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif",
+     "1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table.",
+     "3-4,9,11 P2: journalist - on the question his hand is back down and resting. The brief wants the hand lifted, elbow bent, open towards Huw on \"you\". Only panels",
+     "4,12 P2: Huw lifting his chin on the last word. A picture of panel 4 beside panel 1 at the same crop, with the chin line marked, would show it.",
+     "5-12 P14: pupil and iris inside the lid line. The lids cover the eyes at this size, so a bigger crop of each eye would show it."
+    ],
+    "fixed": "S3 gesture: elbow low and bent, hand above the glasses (place indicate)",
+    "left": [
+     "1-4,6,8,10,12 P2: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not \"pleasant, slightly smug\". His eyes also do not clear",
+     "1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif",
+     "1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 6,
+    "faults": 9,
     "false": 1
    },
    "P3": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 5,
     "false": 0
    },
    "P7": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "O4": {
@@ -4476,12 +4998,16 @@
     "false": 0
    },
    "P1": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P12": {
     "faults": 1,
     "false": 1
+   },
+   "O5": {
+    "faults": 1,
+    "false": 0
    }
   }
  },

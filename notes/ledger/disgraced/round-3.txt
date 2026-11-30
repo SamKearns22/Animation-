@@ -1,0 +1,73 @@
+== critique, round 3 pass 1 (2026-11-30): 6 fault(s), 1 can't tell
+-- look.md --
+1: Wide room, two seated men facing, glasses on table, chandelier, caption "Tonight's Film: Huwbris", calm.
+2: Wide room, dark-haired man reaches arm toward table, grey-haired man still, caption "Tonight's Film: Huwbris".
+3: Wide room, both seated still, glasses on table, caption "Tonight's Film: Huwbris", neutral mood.
+4: Wide room, both seated still, caption "Tonight's Film: Huwbris", neutral, slightly stiff.
+5: Close on dark-haired man in grey jacket, mouth slightly open, hand on armrest, glass near.
+6: Grey-haired man in navy jacket, white collar, seated, calm, slight smirk, hands on armrests.
+7: Dark-haired man leans, arm stretched toward glass on table, brows raised, speaking.
+8: Grey-haired man seated, heavy-lidded eyes, impassive, hand on armrest, watching.
+9: Dark-haired man, mouth slightly open, hand on armrest, worried or earnest look.
+10: Grey-haired man, half-closed eyes, faint smile, composed, leaning slightly back.
+11: Dark-haired man speaking, mouth open, hand on armrest, glass on table, tense.
+12: Grey-haired man, eyes half closed, faint smug look, seated, hand on armrest.
+-- result.md --
+## Faults
+FAULT P4 [1-4, 6, 8, 10, 12]: Huw - reference has wide open eyes, heavy straight brows, a lined, heavy face and short white hair; ours has half-closed lids, thin brows, smooth face, grey fringe. Reads as a smirking stranger, not him.
+FAULT P4 [5, 7, 9, 11]: journalist - hair shape, face lines and jaw change between frames (7 has cheek lines, 9 and 11 a different fringe), so he is not one fixed person.
+FAULT P2 [1-4, 6, 8, 10, 12]: Huw's face is smug and sleepy, not composed. No chin lift on the last word: 4 and 12 show only a small head tilt. Faces in 1-4 are too small for a phone to show any feeling.
+FAULT P3 [2, 7]: journalist's reaching arm is one straight rod from shoulder to hand, with no elbow bend, and it ends on the glass without holding it.
+FAULT O5 [1-12]: glasses sit on the very rim of a tiny table, beside the lamp base, and look to hover or sit in mid-air. In 5 and 9 the glasses are at different heights and the table top is barely drawn.
+FAULT P7 [1-12]: seated men sink behind the chair front. No thighs or lap show, and legs drop straight down from under the chair arm. They do not sit on a seat.
+CAN'T TELL P1 [5, 7, 9, 11]: does the journalist's hand rest on the armrest or hover over it? A close crop of the hand and armrest would show it.
+
+## Checked
+1-12
+
+## Cold look
+I read the scene, the caption "Tonight's Film: Huwbris", and the two men right. I wrongly called Huw "calm" and "slight smirk", and so missed that the face fault is in the eyes. I never saw the chin lift and could not name either man as Huw. I called the journalist "worried", which the brief does not ask for. I missed the garbled brief text ("0.5V", "0.5he camera").
+
+## Not on the list
+- The brief text has stray tokens ("0.5V", "0.5he") where words should be; suggested line: brief text is read for broken template fills before checking.
+- Table, lamp and chairs are out of scale (tiny table, big lamp shade); suggested line: furniture size against sitters in a seated scene (O4 covers it only loosely).
+- The camera push-in across 1-4 is barely visible; suggested line: a described camera move shows a clear size change between first and last frame.
+- A reference with a different mood from the brief (angry glare vs "composed"); suggested line: brief and reference agree on expression, or say which wins.
+
+== critique, round 3 pass 2 (2026-11-30): 4 fault(s), 2 can't tell
+-- look.md --
+1: Wide study, two seated men talking, chandelier, label "Tonight's Film: Huwbris", red carpet, bookshelf.
+2: Wide study, dark-haired man gestures with raised hand, grey-haired man still, label "Tonight's Film: Huwbris".
+3: Wide study, both men seated facing each other, label "Tonight's Film: Huwbris", glasses on table.
+4: Wide study, same two men seated, label "Tonight's Film: Huwbris", calm, almost identical to panel 3.
+5: Close dark-haired man, grey jacket, light blue shirt, mouth slightly open, hand resting near table glasses.
+6: Close grey-haired man, navy jacket, white collar, heavy-lidded, neutral, bookshelf behind, hand on armrest.
+7: Dark-haired man raises hand, explaining, earnest, mouth slightly open, lamp and glasses on table.
+8: Grey-haired man, navy jacket, half-closed eyes, unimpressed, still, bookshelf behind.
+9: Dark-haired man, worried or pleading expression, grey jacket, hand low on armrest, glasses on table.
+10: Grey-haired man, skeptical half-lidded stare, slight frown, navy jacket, hand resting on armrest.
+11: Dark-haired man, mouth slightly open, uneasy, hand resting on armrest, window with garden behind.
+12: Grey-haired man, heavy-lidded, smug or bored, navy jacket, still, bookshelf behind.
+-- result.md --
+## Faults
+FAULT P2 [1-4, 6, 8, 10, 12]: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not "pleasant, slightly smug". His eyes also do not clearly look at the journalist.
+FAULT P4 [1-4, 6, 8, 10, 12]: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quiff. Eye openness and hair do not match.
+FAULT P1 [1, 3-5, 9, 11]: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table.
+FAULT P2 [3-4, 9, 11]: journalist - on the question his hand is back down and resting. The brief wants the hand lifted, elbow bent, open towards Huw on "you". Only panels 2 and 7 show it.
+CAN'T TELL P2 [4, 12]: Huw lifting his chin on the last word. A picture of panel 4 beside panel 1 at the same crop, with the chin line marked, would show it.
+CAN'T TELL P14 [5-12]: pupil and iris inside the lid line. The lids cover the eyes at this size, so a bigger crop of each eye would show it.
+
+## Checked
+1-12
+
+## Cold look
+Wrong: I read Huw as bored or unimpressed (panels 8, 10, 12) and the journalist as worried or pleading (9, 11). The brief says pleasant, slightly smug, and a journalist asking a question. That is the P2 fault, not a mistake in my reading. Missed: the journalist's lifted hand on panels 3-4, which is not there.
+
+## Not on the list
+- Wide panels 1-4 - the men are small, with about 40 percent of the frame empty red carpet, so faces and acting are unreadable at phone size. Suggested line: in a wide shot the people fill enough of the frame to read their faces at phone size.
+- The table is tiny next to the chairs and the two glasses. Suggested line: a table is big enough for what stands on it and sits between the people.
+- The lamp shade is a blank cream rectangle that reads as a sign or paper. Suggested line: a lamp shade reads as a lamp at phone size.
+- The push-in is barely visible between panels 1 and 4. Suggested line: a camera move shows a clear size change between first and last frame.
+
+critique, pass 2: faults fixed as one list: S3 gesture: elbow low and bent, hand above the glasses (place indicate); left open: ['1-4,6,8,10,12 P2: Huw - heavy half-closed lids and a flat mouth read as bored, sleepy or contemptuous, not "pleasant, slightly smug". His eyes also do not clear', '1-4,6,8,10,12 P4: Huw - the reference has wide-open eyes, heavy brows and short cropped near-white hair. Ours has narrow sleepy eyes and a thick swept grey quif', '1,3-5,9,11 P1: journalist - his near hand hangs in the air at the end of the armrest, over the gap before the table. It touches neither chair nor table.']
+

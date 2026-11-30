@@ -1,0 +1,122 @@
+{
+ "round": 3,
+ "stage": "story",
+ "panels": [
+  {
+   "img": "source/data/critique-src/disgraced/story/f0.5.jpg",
+   "parts": "APO",
+   "refs": [
+    "source/data/critique-src/disgraced/story/huw-ref.jpg"
+   ],
+   "closeups": true,
+   "is": "Flat cartoon satire, house style (circle hands, simple flat faces and simple seated bodies are the house style). A vertical phone video, a 3.8 s story post: a TV interview in a living room. LEFT, a journalist (dark hair, grey jacket, pale blue shirt) asks 'Huw, would you describe yourself as a paedophile?', his near hand lifting, elbow bent, open towards Huw on 'you'; RIGHT, Huw Edwards (grey hair, navy jacket, white open shirt) listens with a pleasant, slightly smug look and lifts his chin a little on the last word. The camera pushes in slowly. The white boxed words 'Tonight's Film: Huwbris' are the post's title text, on purpose. Frame at 0.5 s.",
+   "people": [
+    {
+     "name": "journalist",
+     "box": [
+      130,
+      720,
+      520,
+      1260
+     ]
+    },
+    {
+     "name": "Huw",
+     "box": [
+      600,
+      740,
+      1000,
+      1260
+     ]
+    }
+   ]
+  },
+  {
+   "img": "source/data/critique-src/disgraced/story/f1.8.jpg",
+   "parts": "APO",
+   "refs": [
+    "source/data/critique-src/disgraced/story/huw-ref.jpg"
+   ],
+   "closeups": true,
+   "is": "Flat cartoon satire, house style (circle hands, simple flat faces and simple seated bodies are the house style). A vertical phone video, a 3.8 s story post: a TV interview in a living room. LEFT, a journalist (dark hair, grey jacket, pale blue shirt) asks 'Huw, would you describe yourself as a paedophile?', his near hand lifting, elbow bent, open towards Huw on 'you'; RIGHT, Huw Edwards (grey hair, navy jacket, white open shirt) listens with a pleasant, slightly smug look and lifts his chin a little on the last word. The camera pushes in slowly. The white boxed words 'Tonight's Film: Huwbris' are the post's title text, on purpose. Frame at 1.8 s.",
+   "people": [
+    {
+     "name": "journalist",
+     "box": [
+      130,
+      720,
+      520,
+      1260
+     ]
+    },
+    {
+     "name": "Huw",
+     "box": [
+      600,
+      740,
+      1000,
+      1260
+     ]
+    }
+   ]
+  },
+  {
+   "img": "source/data/critique-src/disgraced/story/f3.0.jpg",
+   "parts": "APO",
+   "refs": [
+    "source/data/critique-src/disgraced/story/huw-ref.jpg"
+   ],
+   "closeups": true,
+   "is": "Flat cartoon satire, house style (circle hands, simple flat faces and simple seated bodies are the house style). A vertical phone video, a 3.8 s story post: a TV interview in a living room. LEFT, a journalist (dark hair, grey jacket, pale blue shirt) asks 'Huw, would you describe yourself as a paedophile?', his near hand lifting, elbow bent, open towards Huw on 'you'; RIGHT, Huw Edwards (grey hair, navy jacket, white open shirt) listens with a pleasant, slightly smug look and lifts his chin a little on the last word. The camera pushes in slowly. The white boxed words 'Tonight's Film: Huwbris' are the post's title text, on purpose. Frame at 3.0 s.",
+   "people": [
+    {
+     "name": "journalist",
+     "box": [
+      130,
+      720,
+      520,
+      1260
+     ]
+    },
+    {
+     "name": "Huw",
+     "box": [
+      600,
+      740,
+      1000,
+      1260
+     ]
+    }
+   ]
+  },
+  {
+   "img": "source/data/critique-src/disgraced/story/f3.7.jpg",
+   "parts": "APO",
+   "refs": [
+    "source/data/critique-src/disgraced/story/huw-ref.jpg"
+   ],
+   "closeups": true,
+   "is": "Flat cartoon satire, house style (circle hands, simple flat faces and simple seated bodies are the house style). A vertical phone video, a 3.8 s story post: a TV interview in a living room. LEFT, a journalist (dark hair, grey jacket, pale blue shirt) asks 'Huw, would you describe yourself as a paedophile?', his near hand lifting, elbow bent, open towards Huw on 'you'; RIGHT, Huw Edwards (grey hair, navy jacket, white open shirt) listens with a pleasant, slightly smug look and lifts his chin a little on the last word. The camera pushes in slowly. The white boxed words 'Tonight's Film: Huwbris' are the post's title text, on purpose. Frame at 3.7 s.",
+   "people": [
+    {
+     "name": "journalist",
+     "box": [
+      130,
+      720,
+      520,
+      1260
+     ]
+    },
+    {
+     "name": "Huw",
+     "box": [
+      600,
+      740,
+      1000,
+      1260
+     ]
+    }
+   ]
+  }
+ ]
+}
