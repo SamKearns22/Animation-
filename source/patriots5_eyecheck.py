@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""eyecheck: do the Patriot's eyes read open and alive, as in Patriots 3? Measured on the DRAWN picture, not the
+"""patriots5_eyecheck: do the Patriot's eyes read open and alive, as in Patriots 3? Measured on the DRAWN picture, not the
 settings (Patriot 5 note 51, Sam, 30 Nov, animatic 9: "the wide-eye acting ... prevalent in Patriots 3, none of it was
 implemented. The Patriot's eyes are dead and inexpressive"; note 49 given twice). Why 49's check missed it: kittest
 patriot_eyes_open read the numbers (no lid, wide in range), while the drawn eye's dark iris filled the opening's whole
@@ -14,8 +14,8 @@ MAP
   head(extra) ........ the Patriot's head drawn front-on, large, with these face settings (patriots5_cast)
   faults() ........... rest, stress, looking left and right against REF's floors
   ref() .............. re-measure REF on Patriots 3's frame
-    python3 source/eyecheck.py          prints PASS or each fault
-    python3 source/eyecheck.py ref      Patriots 3's numbers
+    python3 source/patriots5_eyecheck.py          prints PASS or each fault
+    python3 source/patriots5_eyecheck.py ref      Patriots 3's numbers
 """
 import os
 import sys

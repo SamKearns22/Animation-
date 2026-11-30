@@ -47,7 +47,7 @@ LINES = dict(hair='bald', outfit=('jumper', P3.JACKET), height=1.78, dome=-0.33,
 # to the opening at 0.95 of its height, so no white ever showed above or below it and the eye read lidded whatever
 # its opening. Patriots 3's eye (21.5-26.3 s): a white eye with a small black dot, white all round, the dot darting to
 # the corners. Now the same: a dot (iris_r = pupil_r 0.36, ink), a lighter upper line (2.4, was 3.0). Checked on the
-# drawn picture by eyecheck.py (white above and below the dot; the dot reaching the corners).
+# drawn picture by patriots5_eyecheck.py (white above and below the dot; the dot reaching the corners).
 BODY = dict(sleeve=P3.SLEEVE, trousers=P3.COMBAT, shoe=(22, 20, 22), shoulders=168, bottom=500, patches=True,
             belly=True, cargo=True, neck_c=F.BALA, neck_w=1.2, figure='stout', name='Patriot',
             collar='band')   # the stand collar a band in the jacket's black, every view (note 4)
