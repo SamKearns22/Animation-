@@ -12,3 +12,6 @@ Checking that you're rubbing
 ### 2026-11-30T13:48:52
 How long
 
+### 2026-11-30T13:50:42
+Why taking so long
+
