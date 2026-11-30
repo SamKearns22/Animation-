@@ -18634,6 +18634,106 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "ce362db3",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.04,
+   "src": "estimate",
+   "sid": "session_01GznaAVKZKdDbAGYpshCqHv",
+   "steps": 4,
+   "hist_k": 59,
+   "kinds": {
+    "tool search": 16.5,
+    "routine": 3.9,
+    "start-up reading": 63.0,
+    "Claude's words (thinking and writing)": 14.9,
+    "messages and reminders": 1.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 2,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.137,
+    "total": 0.137,
+    "floor_k": 53,
+    "blocks": {
+     "start-up floor": 69.3,
+     "new writes": 17.1,
+     "Claude's words": 13.0,
+     "carried history": 0.5
+    },
+    "origins": {
+     "start-up floor": 69.3,
+     "Claude's words": 16.4,
+     "result: tool search": 12.0,
+     "messages and reminders": 1.9,
+     "result: routine": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 69.3,
+     "reading chat records": 10.4,
+     "commands": 8.3,
+     "thinking": 7.4,
+     "our hooks (start-up, checks after each step)": 1.9,
+     "start-up and handover tools": 1.6,
+     "messages to Sam": 0.7,
+     "renders": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 3,
+    "work_pct": 0.04,
+    "reads": [],
+    "base_pct": 11.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head; git checkout --detach origin/claude/create-claude-md-",
+      "",
+      2083
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/patriots5.md /root/.claude/projects/-home-user-Animation-/ce362db3-bf63-57",
+      "opus|sonnet|Animatic 9",
+      "",
+      8409
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
