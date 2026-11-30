@@ -1,0 +1,402 @@
+"""The DWP error screen as a character (Sam, 30 Nov): the real 'Temporary disruption to some DWP online services'
+page (references/dwp-screen/, Sam's four photos) on a big widescreen laptop-style lid with a thin black bezel, with
+the house's human arms (limbs.py tube, circle hands) and legs. It has no face: it acts by rocking itself back and
+forth on its feet (towards us to speak, `lean`) and with its arms and legs.
+
+MAP
+  page() ......... the web page itself, flat, 1600 x 1000 (16:10), drawn once from the photos' text and layout
+  Rig ............ one view of the character: yaw (0 front, 90 side facing right, 180 back), lean (degrees, + = top
+                   towards where the screen faces), arm pose, stance; draw(img, cam) paints it
+  POSES .......... arm poses in the lid's own frame (shoulder, elbow, wrist per side)
+  sheet() ........ the cast sheet (rule 38): front, side, back at one scale, then the talking rock as a numbered
+                   strength row and two arm poses
+
+    python3 source/dwp_screen.py sheet OUT.jpg
+    python3 source/dwp_screen.py talk OUT.mp4     (a silent 5 s movement test: talking rock, shrug, hands up)
+"""
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import body as B          # noqa: E402  (the house limbs and circle hands are installed on import)
+import limbs              # noqa: E402
+from ink import curve     # noqa: E402
+
+INK = (20, 16, 16)
+SKIN = (233, 187, 152)
+SHOE = (22, 20, 22)
+BEZEL = (14, 14, 16)
+LID_BACK = (58, 60, 66)        # the back of the lid: dark grey metal
+LID_EDGE = (96, 98, 106)     # the lid's thin edges: lighter metal, so side-on it reads as a slab, not a pole
+GOV_BLUE = (29, 112, 184)      # GOV.UK's blue (#1d70b8)
+FONT = '/usr/share/fonts/truetype/liberation/LiberationSans-%s.ttf'
+
+# The lid, in the character's own units (a standing person is about 1100 tall in these units)
+HW, TOP, BOT, D = 330, 20, 440, 16          # half width, top, bottom (where the legs come out), half thickness
+INSET = (11, 13, 24)                         # bezel: sides, top, chin (a laptop's thicker bottom edge)
+PIVOT = (BOT, 0.0)                           # the lean turns about the bottom edge, over the hips
+F = 1800.0                                   # how strong the perspective is (distance to the camera)
+
+
+# ------------------------------------------------------------------------------------------------ the page
+def _font(style, size):
+    return ImageFont.truetype(FONT % style, size)
+
+
+def _wrap(d, text, font, width):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=font) > width and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    return lines + [cur]
+
+
+def _crown(d, x, y, s, col):
+    """The GOV.UK crown, simplified: a band, five points with balls, a cross on top."""
+    d.rectangle([x, y + 0.62 * s, x + s, y + 0.8 * s], fill=col)
+    pts = [(x, y + 0.62 * s)]
+    for i, (px, py) in enumerate([(0.0, 0.25), (0.25, 0.42), (0.5, 0.18), (0.75, 0.42), (1.0, 0.25)]):
+        pts += [(x + px * s, y + py * s)]
+        if i < 4:
+            pts += [(x + (px + 0.125) * s, y + 0.5 * s)]
+    pts += [(x + s, y + 0.62 * s)]
+    d.polygon(pts, fill=col)
+    for px, py in [(0.0, 0.25), (0.25, 0.42), (0.75, 0.42), (1.0, 0.25)]:
+        r = 0.06 * s
+        d.ellipse([x + px * s - r, y + py * s - r - r, x + px * s + r, y + py * s + r - r], fill=col)
+    d.rectangle([x + 0.46 * s, y - 0.02 * s, x + 0.54 * s, y + 0.2 * s], fill=col)
+    d.rectangle([x + 0.4 * s, y + 0.04 * s, x + 0.6 * s, y + 0.1 * s], fill=col)
+
+
+_PAGE = []
+
+
+def page():
+    """The page as Sam's photos show it: browser bar, the black GOV.UK header with 'Universal Credit', the blue line,
+    the BETA banner, the heading in two lines and the four paragraphs, word for word, then white page."""
+    if _PAGE:
+        return _PAGE[0]
+    Wp, Hp = 1600, 1000
+    im = Image.new('RGB', (Wp, Hp), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    # browser: a tab strip and the address bar
+    d.rectangle([0, 0, Wp, 34], fill=(222, 225, 230))
+    d.rounded_rectangle([14, 6, 260, 40], 8, fill=(255, 255, 255))
+    d.text((40, 13), 'Service unavailable', font=_font('Regular', 15), fill=(60, 64, 67))
+    d.rectangle([0, 34, Wp, 74], fill=(255, 255, 255))
+    for i, cx in enumerate((22, 50, 78)):
+        d.ellipse([cx - 7, 47, cx + 7, 61], outline=(120, 124, 128), width=2)
+    d.rounded_rectangle([104, 41, Wp - 120, 68], 13, fill=(241, 243, 244))
+    d.text((126, 46), 'universal-credit.service.gov.uk/sign-in', font=_font('Regular', 16), fill=(60, 64, 67))
+    d.line([0, 74, Wp, 74], fill=(210, 212, 216), width=2)
+    # GOV.UK header
+    d.rectangle([0, 75, Wp, 160], fill=(11, 12, 12))
+    _crown(d, 214, 98, 34, (255, 255, 255))
+    d.text((258, 95), 'GOV.UK', font=_font('Bold', 36), fill=(255, 255, 255))
+    d.text((620, 102), 'Universal Credit', font=_font('Bold', 28), fill=(255, 255, 255))
+    d.rectangle([200, 160, Wp - 200, 170], fill=GOV_BLUE)
+    # BETA banner
+    d.rectangle([200, 186, 262, 214], fill=GOV_BLUE)
+    d.text((209, 190), 'BETA', font=_font('Bold', 19), fill=(255, 255, 255))
+    f = _font('Regular', 19)
+    x = 276
+    for part, link in (('This is a new service - your ', False), ('feedback', True),
+                       (' will help us to improve it.', False)):
+        d.text((x, 190), part, font=f, fill=GOV_BLUE if link else (11, 12, 12))
+        w = d.textlength(part, font=f)
+        if link:
+            d.line([x, 213, x + w, 213], fill=GOV_BLUE, width=2)
+        x += w
+    d.line([200, 228, Wp - 200, 228], fill=(177, 180, 182), width=2)
+    # heading
+    fh = _font('Bold', 58)
+    y = 262
+    for line in ('Temporary disruption to some DWP online', 'services'):
+        d.text((200, y), line, font=fh, fill=(11, 12, 12))
+        y += 68
+    # body
+    fb = _font('Regular', 22)
+    y += 40
+    for para in ('We have taken some DWP online services offline as a precaution after we identified a cyber '
+                 'incident affecting our systems.',
+                 'We are working closely with the National Cyber Security Centre and Government Cyber Coordination '
+                 'Centre to investigate and to bring services back online as quickly as possible and to minimise '
+                 'any disruption.',
+                 'Regular benefit and pension payments are not affected and will be paid as normal.',
+                 'If an online service you need is unavailable, please try again later. As always, we will never '
+                 'message you to ask for bank details or ask you to click on links.'):
+        for line in _wrap(d, para, fb, 1050):
+            d.text((200, y), line, font=fb, fill=(11, 12, 12))
+            y += 31
+        y += 26
+    _PAGE.append(im)
+    return im
+
+
+# ------------------------------------------------------------------------------------------------ geometry
+def _rot_lid(p, lean):
+    """A point of the lid (or anything fixed to it: the arms) after the lean about the bottom edge."""
+    x, y, z = p
+    a = math.radians(lean)
+    dy, dz = y - PIVOT[0], z - PIVOT[1]
+    return (x, PIVOT[0] + dy * math.cos(a) + dz * math.sin(a), PIVOT[1] + dz * math.cos(a) - dy * math.sin(a))
+
+
+def _view(p, yaw):
+    """(x, y, z) in the character's frame (z out of the screen) to picture (X, Y) and depth (+ = nearer us)."""
+    x, y, z = p
+    a = math.radians(yaw)
+    X, depth = x * math.cos(a) + z * math.sin(a), z * math.cos(a) - x * math.sin(a)
+    k = F / (F - depth) if yaw % 180 == 0 else 1.0   # side-on: flat (the rock shows as a tilt there)
+    return (X * k, PIVOT[0] + (y - PIVOT[0]) * k), depth
+
+
+def _hull(pts):
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    def half(seq):
+        h = []
+        for q in seq:
+            while len(h) >= 2 and ((h[-1][0] - h[-2][0]) * (q[1] - h[-2][1])
+                                   - (h[-1][1] - h[-2][1]) * (q[0] - h[-2][0])) <= 0:
+                h.pop()
+            h.append(q)
+        return h
+    lo, up = half(pts), half(pts[::-1])
+    return lo[:-1] + up[:-1]
+
+
+def _perspective_coeffs(src, dst):
+    """PIL's PERSPECTIVE data mapping the picture quad dst back onto the page quad src."""
+    A, b = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.append(u)
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y]); b.append(v)
+    return np.linalg.solve(np.array(A, float), np.array(b, float)).tolist()
+
+
+# ------------------------------------------------------------------------------------------------ arm poses
+# per side (sx = -1 our left in the front view, +1 our right): shoulder, elbow, wrist in the lid's frame
+def _pose_down(sx):
+    return (sx * (HW - 14), 250, 0), (sx * (HW + 46), 440, 24), (sx * (HW + 52), 596, 76)
+
+
+def _pose_open(sx):          # palms out at waist height: 'what can I do?'
+    return (sx * (HW - 14), 250, 0), (sx * (HW + 70), 430, 40), (sx * (HW + 210), 360, 80)
+
+
+def _pose_up(sx):            # both hands up beside the top corners: the panicked 'I've been hacked'
+    return (sx * (HW - 14), 230, 0), (sx * (HW + 150), 120, 30), (sx * (HW + 190), -40, 50)
+
+
+def _pose_hips(sx):          # fists on the lid's bottom corners: indignant
+    return (sx * (HW - 14), 250, 0), (sx * (HW + 140), 370, -20), (sx * (HW + 8), 420, 30)
+
+
+# the talking rock's strengths (degrees the lid tips towards us about its bottom edge): Sam picks a number
+LEAN = {1: 5, 2: 10, 3: 14, 4: 18, 5: 22, 6: 26}
+
+POSES = {'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
+
+
+# ------------------------------------------------------------------------------------------------ the character
+class Cam:
+    """Character units to sheet pixels: (ox, oy) is where the character's (0, PIVOT) lands, k the scale."""
+    def __init__(self, ox, oy, k):
+        self.ox, self.oy, self.k, self.s, self.z = ox, oy, k, k, k
+
+    def P(self, x, y):
+        return self.ox + x * self.k, self.oy + (y - PIVOT[0]) * self.k
+
+    def S(self, v):
+        return v * self.k
+
+
+class Rig:
+    def __init__(self, yaw=0, lean=0.0, pose='down', stance=0, pose_r=None):
+        self.yaw, self.lean, self.pose, self.stance = yaw, lean, pose, stance
+        self.pose_r = pose_r or pose
+
+    def _arm3(self, sx):
+        pose = POSES[self.pose_r if sx > 0 else self.pose]
+        return [_rot_lid(q, self.lean) for q in pose(sx)]
+
+    def _leg3(self, sx):
+        o = self.stance
+        return (sx * 62, BOT + 6, 0), (sx * (66 + o * 0.6), BOT + 230, 6), (sx * (62 + o), BOT + 440, 0)
+
+    # one leg: limbs.py's own leg shape (thigh, knee, calf, ankle widths), through the projected joints
+    def _leg(self, p, sx):
+        hip, knee, ankle = (np.array(_view(q, self.yaw)[0]) for q in self._leg3(sx))
+        u = np.linspace(0, 1, 40)[:, None]
+        spine = (1 - u) ** 2 * hip + 2 * (1 - u) * u * (2 * knee - (hip + ankle) / 2) + u ** 2 * ankle
+        s = np.linspace(0, 1, len(spine))
+        hw = np.interp(s, [0, 0.2, 0.48, 0.62, 0.78, 1.0], [50, 48, 37, 39, 34, 27])   # limbs.py's own
+        n = limbs._normals(spine)
+        left, right = spine + n * hw[:, None], spine - n * hw[:, None]
+        # the top of the leg is rounded (a hip under the lid's thin bottom edge): side-on the thigh is wider than
+        # the lid is thick, and a flat-cut top showed beside it
+        B.Pen.poly(p, [tuple(v) for v in np.vstack([left, right[::-1]])], SKIN, INK, 2.6)
+        c0, r = spine[0], hw[0] - 1
+        arc = [tuple(c0 + r * np.array([math.cos(t), math.sin(t)])) for t in np.linspace(math.pi, 2 * math.pi, 16)]
+        B.Pen.poly(p, arc + [tuple(c0 + (r, 3)), tuple(c0 + (-r, 3))], SKIN, None)
+        B.Pen.line(p, [tuple(c0 + (-hw[0], 0))] + arc + [tuple(c0 + (hw[0], 0))], INK, 2.6)
+        # the shoe: a box from the ankle forward (towards where the screen faces), seen from this view
+        ax, ay, az = self._leg3(sx)[2]
+        prof = [(-30, -6), (-30, 34), (92, 34), (100, 24), (86, 8), (40, 0), (14, -10)]   # (along, down): heel to toe
+        pts = [_view((ax + bx, ay + dy, az + dz), self.yaw)[0] for bx in (-26, 26) for dz, dy in prof]
+        hull = _hull([tuple(round(c, 2) for c in q) for q in pts])
+        B.Pen.poly(p, curve(hull, 3), SHOE, INK, 2.4)
+
+    def _arm(self, p, sx):
+        sh, el, wr = (_view(q, self.yaw)[0] for q in self._arm3(sx))
+        B.arm(p, sh, el, wr, SKIN, w=31)   # w=27 read thin beside the house legs (hunt 2)
+        B.gesture_hand(p, el, wr, 'open', SKIN)
+
+    def _faces(self):
+        """The lid's six faces (corners in the character's frame) with their outward directions."""
+        xs, ys, zs = (-HW, HW), (TOP, BOT), (-D, D)
+        c = lambda i, j, k: (xs[i], ys[j], zs[k])          # noqa: E731
+        def rounded(z, flip, r=16):                      # a laptop lid's slightly rounded corners
+            out = []
+            for cx_, cy_, a0 in ((HW - r, TOP + r, -90), (HW - r, BOT - r, 0), (-HW + r, BOT - r, 90),
+                                 (-HW + r, TOP + r, 180)):
+                for a in np.linspace(a0, a0 + 90, 5):
+                    out.append((flip * (cx_ + r * math.cos(math.radians(a))), cy_ + r * math.sin(math.radians(a)), z))
+            return out
+        return {'front': (rounded(D, 1), (0, 0, 1)),
+                'back': (rounded(-D, -1), (0, 0, -1)),
+                'left': ([c(0, 0, 0), c(0, 0, 1), c(0, 1, 1), c(0, 1, 0)], (-1, 0, 0)),
+                'right': ([c(1, 0, 1), c(1, 0, 0), c(1, 1, 0), c(1, 1, 1)], (1, 0, 0)),
+                'top': ([c(0, 0, 0), c(1, 0, 0), c(1, 0, 1), c(0, 0, 1)], (0, -1, 0)),
+                'bottom': ([c(0, 1, 1), c(1, 1, 1), c(1, 1, 0), c(0, 1, 0)], (0, 1, 0))}
+
+    def _lid(self, p):
+        for name, (corners, nrm) in self._faces().items():
+            n3 = _rot_lid(nrm, self.lean)
+            n3 = tuple(a - b for a, b in zip(n3, _rot_lid((0, 0, 0), self.lean)))
+            if _view(n3, self.yaw)[1] - _view((0, 0, 0), self.yaw)[1] <= 0.02:
+                continue                                   # turned away from us
+            pts = [_view(_rot_lid(q, self.lean), self.yaw)[0] for q in corners]
+            col = {'front': BEZEL, 'back': LID_BACK}.get(name, LID_EDGE)
+            B.Pen.poly(p, pts, col, INK, 2.6)
+            if name == 'front':
+                self._screen(p)
+            if name == 'back':                              # a thin hinge line along the bottom of the back
+                y = BOT - 26
+                B.Pen.line(p, [_view(_rot_lid(q, self.lean), self.yaw)[0]
+                               for q in ((HW - 40, y, -D), (-HW + 40, y, -D))], (44, 46, 51), 2.0)
+
+    def _screen(self, p):
+        sx_, st, sb = INSET
+        corners = [(-HW + sx_, TOP + st, D), (HW - sx_, TOP + st, D), (HW - sx_, BOT - sb, D), (-HW + sx_, BOT - sb, D)]
+        dst = [p.cam.P(*_view(_rot_lid(q, self.lean), self.yaw)[0]) for q in corners]
+        pg = page()
+        src = [(0, 0), (pg.width, 0), (pg.width, pg.height), (0, pg.height)]
+        x0, y0 = int(min(x for x, _ in dst)), int(min(y for _, y in dst))
+        x1, y1 = int(max(x for x, _ in dst)) + 1, int(max(y for _, y in dst)) + 1
+        if x1 - x0 < 4 or y1 - y0 < 4:
+            return
+        local = [(x - x0, y - y0) for x, y in dst]
+        warped = pg.transform((x1 - x0, y1 - y0), Image.PERSPECTIVE, _perspective_coeffs(src, local),
+                              Image.BICUBIC).convert('RGBA')
+        m = Image.new('L', warped.size, 0)
+        ImageDraw.Draw(m).polygon(local, fill=255)
+        warped.putalpha(m)
+        p.img.alpha_composite(warped, (x0, y0))
+
+    def draw(self, img, cam):
+        p = B.Pen(img, cam)
+        limbs.NOJOIN[0] = True                     # the arms come from behind the lid's edge, not out of a body
+        try:
+            if 45 <= self.yaw % 360 <= 135:               # side view (facing our right): far arm, legs, lid, near arm
+                self._arm(p, 1)                    # (its +x side is the far one from this side)
+                for sx in (1, -1):
+                    self._leg(p, sx)
+                self._lid(p)
+                self._arm(p, -1)
+            else:                                  # front and back: legs, then arms tucked behind the lid's sides
+                for sx in (-1, 1):
+                    self._leg(p, sx)
+                for sx in (-1, 1):
+                    self._arm(p, sx)
+                self._lid(p)
+        finally:
+            limbs.NOJOIN[0] = False
+
+
+# ------------------------------------------------------------------------------------------------ the sheet
+def sheet(out):
+    k = 0.62
+    cells = [('Front', Rig(0)), ('Side', Rig(90)), ('Back', Rig(180))]
+    cells += [(f'{n}  talking rock, front', Rig(0, LEAN[n])) for n in (1, 3, 6)]
+    cells += [(f'{n}  talking rock, three-quarter', Rig(62, LEAN[n])) for n in (1, 3, 6)]
+    cells += [("Shrug: 'what can I do?'", Rig(0, 6, 'open')), ("Hands up: 'hacked!'", Rig(0, -6, 'up')),
+              ('Fists on corners: indignant', Rig(0, 0, 'hips', stance=14))]
+    cw, ch = 760, 900
+    img = Image.new('RGBA', (cw * 3, ch * 4 + 60), (238, 234, 226, 255))
+    d = ImageDraw.Draw(img)
+    ft = _font('Bold', 44)
+    d.text((24, 14), 'The DWP error screen: cast sheet (talking = rocking; arms and legs act)', font=ft, fill=INK)
+    for i, (label, rig) in enumerate(cells):
+        cx, cy = (i % 3) * cw + cw // 2, 60 + (i // 3) * ch
+        oy = cy + 120 + (BOT - TOP + 60) * k
+        rig.draw(img, Cam(cx, oy, k))
+        d.text((cx - d.textlength(label, font=ft) / 2, cy + ch - 90), label, font=ft, fill=INK)
+        d.line([((i % 3) * cw, cy), ((i % 3) * cw, cy + ch)], fill=(200, 196, 188), width=2)
+    img.convert('RGB').save(out, quality=92)
+    return out
+
+
+if __name__ == '__main__':
+    if len(sys.argv) >= 3 and sys.argv[1] == 'sheet':
+        print(sheet(sys.argv[2]))
+    elif not (len(sys.argv) >= 3 and sys.argv[1] == 'talk'):
+        print(__doc__)
+
+
+# ------------------------------------------------------------------------------------------------ movement test
+def _blend(pa, pb, u):
+    def f(sx):
+        return tuple(tuple(a + (b - a) * u for a, b in zip(qa, qb)) for qa, qb in zip(POSES[pa](sx), POSES[pb](sx)))
+    return f
+
+
+def talk_test(out, seconds=5.0, fps=12):
+    """A silent movement test (540 x 960, drawn on 12s like the films): it talks by rocking in on each burst of
+    words (strength 3, 14 degrees), shrugs 'what can I do?', then throws its hands up."""
+    import subprocess
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    keys = [(0.0, 'down'), (2.2, 'down'), (2.7, 'open'), (3.4, 'open'), (3.9, 'up'), (5.0, 'up')]
+    for i in range(int(seconds * fps)):
+        t = i / fps
+        burst = max(0.0, math.sin(t * 2 * math.pi * 1.6)) * (1.0 if t < 3.6 else 0.3)
+        lean = LEAN[3] * burst - (6 if t > 3.9 else 0)          # in on the words, back again between them
+        for (t0, a), (t1, b) in zip(keys, keys[1:]):
+            if t0 <= t <= t1:
+                u = (t - t0) / (t1 - t0)
+                u = u * u * (3 - 2 * u)
+                break
+        POSES['_now'] = _blend(a, b, u)
+        img = Image.new('RGBA', (1080, 1920), (226, 230, 236, 255))
+        ImageDraw.Draw(img).rectangle([0, 1352, 1080, 1920], fill=(196, 190, 180))   # the floor under its soles
+        Rig(0, lean, '_now').draw(img, Cam(540, 950, 0.85))   # hands up stay in frame
+        img.convert('RGB').resize((540, 960), Image.LANCZOS).save(f'{tmp}/{i:04d}.png')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', f'{tmp}/%04d.png',
+                    '-vf', 'fps=24', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', out], check=True)
+    return out
+
+
+if __name__ == '__main__' and len(sys.argv) >= 3 and sys.argv[1] == 'talk':
+    print(talk_test(sys.argv[2]))

@@ -1,0 +1,118 @@
+{
+ "film": "dwp-screen",
+ "estimate": null,
+ "chats": [],
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 0,
+    "open": [
+     "1,3 A1 O3 P3: side views - the screen is a thin black stick leaning off the arm and leg. It reads as a pole or crutch, not a laptop lid; no lid depth, no bezel,",
+     "3 A1 P3: brief asks for rock 1, 3 and 6; the close side panel shows only 3 and 6. Rock 1 is missing.",
+     "1,3 P7 O5: side views - the lid does not tip about its bottom edge over the legs. The stick springs from the shoulder/arm, hangs unattached above one leg, and t",
+     "1-2 P5: front and pose tiles - arms start from behind the screen's side edges with a step at the bezel. They grow out of no shoulder.",
+     "1 P3: \"Fists on corners\" and \"Hands up\" tiles - arms kink at odd angles with no clear elbow; forearms look broken or stuck on the bezel.",
+     "3 P6: side views - the ball hand hangs at knee height beside a knee ring; it reads as a knee ball, not a hand.",
+     "1-2 A2: screen page - ours is flat white with heavy black type; the photo's page is pale grey-blue with soft grey text and a grey lower band. Ours has no rounde",
+     "1 A2 P2: front tiles for rock 1, 3 and 6 are identical to Front, so the rock cannot be seen from the front.",
+     "1 A1 O1: sheet title and tile labels are far too small to read at phone size."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 9,
+    "cant_tell": 1,
+    "open": [
+     "3 A2 P1: sheet rows - brief asks talking rock 1, 3, 6 from front AND side; the sheet gives front and three-quarter, with no side rocks.",
+     "1 A2 P1: front rock row (1, 3, 6) - the three tiles look the same as the plain front, so the rock strength can't be seen at phone size.",
+     "3 A2 P3: three-quarter tiles - tilt is a sideways lean of the whole screen, not a lid tipping to where it faces; 1 and 3 look almost alike; the screen's bottom ",
+     "3 P8 O1: three-quarter tiles - legs and arms stay square to the viewer while the screen turns, so body and screen point different ways; page text is squashed na",
+     "1,3 O2 P5: three-quarter tiles - the left arm is drawn over the screen edge while the right sits behind it; arms start inside the screen side instead of at a sh",
+     "1 O3: Side tile - the screen edge-on is a thin grey pole with one arm; it doesn't read as the same character. Back tile is a plain dark slab with no detail, rea",
+     "1-2 O5: stray small tick at the top-right corner of the panel 2 picture (also shows at the top-right of panel 2's edge in the sheet).",
+     "1-3 O4: arms are very thin next to thick legs, and hands are tiny; the proportions look off at phone size.",
+     "1-2 A2: page colour is bright white; the reference page is pale blue-grey, and the body text is far smaller and lighter than the photo's.",
+     "1 P1: Fists on corners - whether the fists touch the screen corners; a full-size crop of that tile would show it."
+    ],
+    "fixed": "arms thickened to the house width; side shoe profile; rounded lid corners; thicker lid with lighter edge; stronger front rock; bigger labels; three-quarter rock row",
+    "left": [
+     "3 A2 P1: sheet rows - brief asks talking rock 1, 3, 6 from front AND side; the sheet gives front and three-quarter, with no side rocks.",
+     "3 A2 P3: three-quarter tiles - tilt is a sideways lean of the whole screen, not a lid tipping to where it faces; 1 and 3 look almost alike; the screen's bottom "
+    ]
+   }
+  ],
+  "lines": {
+   "A1": {
+    "faults": 3,
+    "false": 0
+   },
+   "O3": {
+    "faults": 2,
+    "false": 0
+   },
+   "P3": {
+    "faults": 4,
+    "false": 0
+   },
+   "P7": {
+    "faults": 1,
+    "false": 0
+   },
+   "O5": {
+    "faults": 2,
+    "false": 0
+   },
+   "P5": {
+    "faults": 2,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "A2": {
+    "faults": 6,
+    "false": 0
+   },
+   "P2": {
+    "faults": 1,
+    "false": 0
+   },
+   "O1": {
+    "faults": 2,
+    "false": 0
+   },
+   "A2 page colour": {
+    "faults": 0,
+    "false": 1
+   },
+   "P1": {
+    "faults": 2,
+    "false": 0
+   },
+   "P8": {
+    "faults": 1,
+    "false": 0
+   },
+   "O2": {
+    "faults": 1,
+    "false": 0
+   },
+   "O4": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
+}
