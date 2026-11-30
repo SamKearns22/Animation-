@@ -892,6 +892,9 @@ def disgraced_animatic3_beats():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if 'face: self-satisfied' not in open(os.path.join(root, 'story', 'disgraced-moves.txt')).read():
         out.append('N10: the last line does not use it')
+    if s_ := [ln for ln in open(os.path.join(root, 'story', 'disgraced-places.txt')) if ln.startswith('window:')]:
+        if not all('garden 1' in ln for ln in s_):
+            out.append('N11: a window with no garden outside')
     return not out, '; '.join(out) or 'all four kept'
 
 

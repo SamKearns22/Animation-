@@ -271,21 +271,71 @@ WINDOW_FRAME = (200, 196, 186)
 
 
 @kind('window', ref=250, params={'frame': 'c', 'glass': 'c', 'bars': 'n', 'blind': 'n', 'blind colour': 'c',
-                                 'line': 'n'},
+                                 'line': 'n', 'garden': 'n'},
       defaults={'frame': WINDOW_FRAME, 'glass': (186, 204, 214), 'bars': 2, 'blind': 0, 'line': 2.2,
-                'blind colour': (226, 204, 140)})
+                'blind colour': (226, 204, 140), 'garden': 0})
 def window(p, img, cam, a, t):
-    """A window: the frame, the glass, glazing bars, a blind part-way down (blind: the share drawn), a sill."""
+    """A window: the frame, the glass, glazing bars, a blind part-way down (blind: the share drawn), a sill;
+    `garden 1`: a garden seen through it (sky and clouds, trees, a fence, shrubs, a lawn)."""
     window_box(p, (0, 0, a['w'], a['h']), a['frame'], a['glass'], a['seed'], bars=int(a['bars']),
-               blind=a['blind'] or None, blind_colour=a['blind colour'], lw=a['line'])
+               blind=a['blind'] or None, blind_colour=a['blind colour'], lw=a['line'], garden=bool(a['garden']))
 
 
-def window_box(p, box, frame, glass, seed, bars=2, blind=None, blind_colour=(226, 204, 140), lw=2.2):
+def garden_view(p, box, sky, seed):
+    """Disgraced chat 7 (Sam's note 11: "Window exterior: simple details, the impression of a nice garden and a
+    fence, and gentle clouds above"). Inside the glass `box` (own units, y down): soft clouds in the sky, a band of
+    rounded trees, a wooden panel fence with posts, shrubs along its foot and a lawn. Muted and simply drawn (thin
+    lines, few pieces) so it stays behind the people."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    r = random.Random(seed)
+
+    def ell(cx, cy, rx, ry, fill, line=None, lw=1.0):          # an ellipse held inside the glass (never on the frame)
+        pts = [(min(x1, max(x0, cx + rx * math.cos(2 * math.pi * k / 28))),
+                min(y1, max(y0, cy + ry * math.sin(2 * math.pi * k / 28)))) for k in range(28)]
+        p.poly(pts, fill, line, lw)
+    cloud = mix(sky, (255, 255, 255), 0.75)
+    for k in range(3):                                            # gentle clouds: a few overlapping puffs each
+        cx, cy, s = x0 + w * (0.18 + 0.32 * k + r.uniform(-0.05, 0.05)), y0 + h * r.uniform(0.1, 0.24), w * 0.07
+        for dx, dy, rr in ((-1.1, 0.2, 0.7), (0.0, 0.0, 1.0), (1.0, 0.25, 0.75), (0.4, 0.45, 0.6), (-0.5, 0.5, 0.6)):
+            ell(cx + dx * s, cy + dy * s, rr * s * 1.3, rr * s * 0.8, cloud)
+    trees = mix((98, 132, 92), sky, 0.35)
+    ty = y0 + h * 0.56
+    xs = [x0 + w * (k + r.uniform(-0.2, 0.2)) / 6 for k in range(-1, 8)]
+    for x in xs:                                                  # the trees behind the fence: rounded crowns
+        rr = w * r.uniform(0.08, 0.12)
+        ell(x, ty - rr * 0.6, rr, rr * 1.05, trees)
+    fy0, fy1 = y0 + h * 0.58, y0 + h * 0.8
+    fence = (168, 128, 88)
+    p.poly(quad(x0, fy0, x1, fy1), fence, None)                   # a wooden panel fence
+    n = 6
+    for k in range(n + 1):
+        x = x0 + w * k / n
+        p.line([(x, fy0 - h * 0.015), (x, fy1)], dk(fence, 0.72), 2.0)            # the posts
+    for k in range(1, 4):
+        p.line([(x0, fy0 + (fy1 - fy0) * k / 4), (x1, fy0 + (fy1 - fy0) * k / 4)], dk(fence, 0.86), 1.0)   # boards
+    p.line([(x0, fy0), (x1, fy0)], dk(fence, 0.7), 1.4)
+    lawn = (128, 168, 104)
+    p.poly(quad(x0, fy1, x1, y1), lawn, None)
+    shrub = (84, 128, 80)
+    for k in range(5):                                            # shrubs along the fence's foot
+        x = x0 + w * (0.08 + 0.21 * k + r.uniform(-0.03, 0.03))
+        rr = w * r.uniform(0.05, 0.08)
+        ell(x, fy1 - rr * 0.25, rr * 1.3, rr * 0.8, shrub, dk(shrub, 0.8), 1.0)
+        if r.random() < 0.6:                                       # a few flowers
+            for _ in range(3):
+                p.ell(x + r.uniform(-rr, rr), fy1 - rr * r.uniform(0.2, 0.7), 2.2, 2.2,
+                      r.choice([(232, 200, 214), (240, 228, 150), (250, 250, 246)]), None)
+
+
+def window_box(p, box, frame, glass, seed, bars=2, blind=None, blind_colour=(226, 204, 140), lw=2.2, garden=False):
     """The house window in a box (own units): frame, glass, glazing bars, a blind `blind` of the way down, a sill."""
     x0, y0, x1, y1 = box
     p.poly(wob(quad(x0, y0, x1, y1), 1.2, seed), frame, INK, lw)
     m = max(2.0, (x1 - x0) * 0.08)
     p.poly(quad(x0 + m, y0 + m, x1 - m, y1 - m), glass, None)
+    if garden:
+        garden_view(p, (x0 + m, y0 + m, x1 - m, y1 - m), glass, seed)
     if blind:
         p.poly(quad(x0 + m, y0 + m, x1 - m, y0 + m + (y1 - y0 - 2 * m) * blind), blind_colour, None)
     for k in range(1, int(bars)):
