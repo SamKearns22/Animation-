@@ -1011,6 +1011,15 @@ def disgraced_round2_notes():
         out.append('12: not one landscape (seen from each camera) and no empty frames')
     if moves.split('## 8: huw, line 15')[1].count('nod small') < 2:
         out.append('11: no gentle nods on the last line')
+    # round 3 (Sam, 30 Nov): a slow zoom through "I, am, a, broadcaster"; the last two-shot a second longer with one brow cocked
+    z = [D.zoom_at(D.HEARD[13][-1][1] + 0.3), D.zoom_at(D.HEARD[6][-1][0] - 0.4), D.zoom_at(D.HEARD[10][0][0])]
+    if not (z[1] == 1.0 and 1.0 < z[2] < z[0]):
+        out.append(f'R3-1: no slow zoom in through the I, am, a, broadcaster ({z})')
+    if D.SHOTS[-1][2] - D.SHOTS[-1][1] < 2.7:
+        out.append('R3-2: the last two-shot is not a second longer')
+    pair = D.MOODS['cocked brow']['brow_up']
+    if not (isinstance(pair, tuple) and max(pair) - min(pair) >= 0.1) or 'cocked brow' not in moves:
+        out.append('R3-2: no one-brow-raised look at the end')
     return not out, '; '.join(out) or 'all kept'
 
 

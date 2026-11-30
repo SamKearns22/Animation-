@@ -461,7 +461,7 @@ def _turn_mood(sp, f):
     st = dict(lid=sp.get('lid4', kh.get('lid', LID0)), look=min(1.0, sp.get('look', 0.0) + 0.3), squint=0.0,
               closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', -0.2))   # a film's look up or down (Disgraced
     #                                                    line 6, "eyes drift up": before 29 Nov the turned house eyes held one height)
-    return st, (sum(up) / 2 if isinstance(up, tuple) else up), sp.get('frown', 0.0)
+    return st, up, sp.get('frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
 
 
 def _turn_mouth(p, f, L, sp, fx, my):

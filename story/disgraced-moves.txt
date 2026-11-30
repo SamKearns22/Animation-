@@ -130,8 +130,8 @@ body: chin up house from start over 0.3
 idle: roll 1 shifts 71 1.0 1.8
 
 ## 9: journalist
-row: 8 (end, two-shot) | defeated | slumped back in the chair
+row: 8 (end, two-shot) | defeated, then one eyebrow cocked at Huw (Sam, round 3; the shot is a second longer) | slumped back in the chair
 stance: armchair, head level on armchair
-face: defeated
+face: defeated | cocked brow from start +0.45
 body: sink back 1 from start -1 over 0.1
 idle: roll 1 shifts 72 1.0 1.8

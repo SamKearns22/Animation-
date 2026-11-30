@@ -61,6 +61,7 @@ TAKES = ['j1', 'h1', 'j2', 'h8', 'j3', 'h2', 'j4', 'h3', 'j5', 'h4', 'j6', 'h5',
 SAID = {0: 'Huw, would you describe yourself as a paedophile?', 2: "That's not what I asked.",       # the takes' words
         4: 'I asked you if you consider yourself a paedophile.'}                                    # where they differ
 OVERLAP_AFTER = 0.5
+FINAL_EXTRA = 1.0     # Sam, round 3 note 2: "extend the final section by a second" (the journalist raises an eyebrow at Huw)
 HEARD = {}     # line index -> [(start, end, word)] on the film's clock
 
 
@@ -127,7 +128,8 @@ def _retime():
                 return y0 + (y1 - y0) * (t - x0) / (x1 - x0 or 1)
         return t
     SHOTS[:] = [(n, round(remap(t0), 3), round(remap(t1), 3)) for n, t0, t1 in SHOTS]
-    DUR = round(end_new, 3)
+    DUR = round(end_new + FINAL_EXTRA, 3)      # round 3 note 2: the final two-shot a second longer
+    SHOTS[-1] = (SHOTS[-1][0], SHOTS[-1][1], DUR)
 
 
 _retime()
@@ -251,6 +253,8 @@ MOODS = {
     # concerned (inner ends up, worried; lids a little down; mouth corners down; no smirk)
     'irritated': dict(lid4=0.2, brow_up=0.0, frown=0.11, squint=0.35, corners=-0.6),
     'apologetic': dict(lid4=0.12, brow_up=0.055, frown=-0.06, corners=-0.6, squint=0.0),
+    # round 3 note 2: the journalist's last look at Huw, one eyebrow cocked (the near brow high), lids heavy, mouth down
+    'cocked brow': dict(lid4=0.3, brow_up=(0.13, -0.01), frown=0.0, corners=-0.8),
     'firm': dict(lid4=0.12, frown=0.055, squint=0.3, corners=-0.6),                     # the line again, harder
     'disbelief': dict(lid4=0.0, brow_up=0.05, frown=-0.015, corners=-0.7),             # "legacy ... accomplished"
     'exasperated': dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6),           # "Okay, Huw, say it with me"
@@ -350,13 +354,20 @@ DRAWN = {}     # who -> views.person's return for the last frame drawn (movesize
 ZOOM = dict(shot='1', z0=1.0, z1=1.05, cy=860)
 
 
+# Sam's round 3 note 1 (30 Nov): "slow zoom in during I, am, a, broadcaster": a second, slower zoom in the closing two-shot (shot 7)
+# from just before Huw's first "I." to just after "Broadcaster.", eased in and out, then held to the cut
+def _zoom_spans():
+    return [(ZOOM['shot'], SPAN[ZOOM['shot']][0], SPAN[ZOOM['shot']][1], ZOOM['z0'], ZOOM['z1']),
+            ('7', HEARD[6][-1][0] - 0.3, HEARD[13][-1][1] + 0.3, 1.0, 1.09)]
+
+
 def zoom_at(t):
-    """The camera's zoom at t (1.0 outside shot 1): eased from z0 to z1 over the shot."""
-    if shot_at(t) != ZOOM['shot']:
-        return 1.0
-    a, b = SPAN[ZOOM['shot']]
-    u = max(0.0, min(1.0, (t - a) / (b - a)))
-    return ZOOM['z0'] + (ZOOM['z1'] - ZOOM['z0']) * (3 * u * u - 2 * u * u * u)
+    """The camera's zoom at t (1.0 outside the zooming shots): eased from z0 to z1 over the span, held after it in its shot."""
+    for shot, a, b, z0, z1 in _zoom_spans():
+        if shot_at(t) == shot and t >= a:
+            u = max(0.0, min(1.0, (t - a) / (b - a)))
+            return z0 + (z1 - z0) * (3 * u * u - 2 * u * u * u)
+    return 1.0
 
 
 def frame_at(t):
