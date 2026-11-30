@@ -9,3 +9,6 @@ Hello. That is a repeated problem in the project. Please make sure you allocate 
 ### 2026-11-30T11:42:58
 How would you fix the acting?
 
+### 2026-11-30T11:43:42
+Override and publish animatic first
+
