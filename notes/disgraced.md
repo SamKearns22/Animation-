@@ -125,7 +125,6 @@ Archived (finished sections): notes/archive/disgraced-notes.md
 
 - Handover items named (chat 5): branch claude/patriots5-animatic8 (Patriots 5's live chat: its stamps and logs; not this film's, not merged); the other branches as chat 4 named them. The chat-4 drafts (animatic, clean) have no body-check report: the rulebook runs the body check only when Sam asks (BODYCHECK=1); the next animatic replaces them. App cost figure for this chat was read early (the app showed $1.76 at 10:18, before most of the work): treat the ledger's estimate as the truer figure.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 12.13% of a week (2026-11-30)
 
 ## Chat 6 brief (Sam, 30 Nov: "Produce animatic.")
 - Sam's Y to the animatic with the new acting (face sheet review/disgraced-faces-30nov.jpg sent in chat 5). Silent (no takes yet), subtitles, the sign-off, opening words blank (Sam's, never suggested).
@@ -155,3 +154,11 @@ Later lines:
 Set:
 - [ ] N11 Window exterior: simple details, the impression of a nice garden and a fence, and gentle clouds above.
 Sam's last ask: once fixed, send stills of the changes.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 12.22% of a week (2026-11-30)
+
+## Handover (chat 6 end, 30 Nov) — for chat 7
+- Branches named: claude/patriots5-animatic8, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o, upbeat-dirac-w16tn9 hold only logs/settings/other films' files; nothing of Disgraced's.
+- Render recipe that worked (no tool exists): draw frame_at(i/12) for i in 0..443 in 4 parallel processes to JPEGs (about 10 min), ffmpeg them at 12 fps (crf 16, yuv420p) into source/data/disgraced/disgraced-clean.mp4, then `python3 -c "import cover,disgraced; cover.write_side_no_text(disgraced,'data/disgraced/disgraced-clean.mp4',12)"` from source/, then finish.py ... --film disgraced.
+- Open: the animatic's body-check report was never written (send gate may refuse); pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file is over 4,000 words (archive ticked sections). Speed: rule 70's 1.1x is Sam's, not a fault.
+- Sam asked for STILLS of the changes (not a video) once N1-N11 are fixed.
