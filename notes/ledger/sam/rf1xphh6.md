@@ -15,3 +15,6 @@ It is in the script and it's in the animatic
 ### 2026-11-30T13:13:15
 It now says "A really, really good broadcaster."
 
+### 2026-11-30T13:13:45
+Go
+
