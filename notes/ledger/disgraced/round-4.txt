@@ -1,0 +1,37 @@
+== critique, round 4 pass 1 (2026-11-30): 9 fault(s), 4 can't tell
+-- look.md --
+1: Wide room, dark-haired man in grey and grey-haired man in navy sit talking; no words.
+2: Close on grey-haired man in navy suit, armchair, bookshelves; calm, slightly stern face; no words.
+3: Dark-haired young man in grey suit, angry frowning eyebrows, armchair, window and curtains behind; no words.
+4: Same young man, closer, eyebrows less angry, mouth slightly open, looking aside; no words.
+5: Wide room again, both men seated, young man gesturing, glasses on table; no words.
+6: Grey-haired man in navy, mouth open showing teeth, shouting or speaking sharply; no words.
+7: Wide room, both men seated apart, young man hands down, older man leaning; no words.
+-- result.md --
+## Faults
+FAULT P2 P8 [2, 6]: grey-haired man's head and body turn to frame right, away from the journalist, who sits frame left in panels 1, 5, 7. The eyeline is wrong.
+FAULT A1 [2, 3]: brief says journalist in 2 and Huw in 3; 2 shows the grey-haired man and 3 the dark-haired man, so the people are swapped against the brief.
+FAULT P2 [2, 3]: 2 is calm, not irritated. 3 has angry down-slanted brows, not apologetic or concerned.
+FAULT P12 [2, 3]: mouths shut on spoken lines ("That's not what I asked", "Oh, I'm sorry").
+FAULT P2 [4]: journalist sits upright, no lean in, no clear gesture towards Huw.
+FAULT P1 [4]: raised right hand hangs in the air past the chair arm, touching nothing.
+FAULT P2 [6]: wide-open mouth with teeth reads as shouting or singing, not smug nodding. There is no nod.
+FAULT P2 [7]: journalist is not slumped and has no clear single raised eyebrow; both men sit upright. Faces are too small at phone size.
+FAULT P7 [2, 3, 4, 6]: close-ups show no thigh or lap. Trousers drop straight down beside the chair, so the bottom is not on the seat.
+CAN'T TELL P5 [5]: a still cannot show the slow zoom; a first and last frame would. Huw's mouth, copying the words, is also too small to read.
+CAN'T TELL P4 [1-7]: check sheet says "no reference"; a face reference per person would show hair and eye match.
+CAN'T TELL P14 [2, 4, 6]: eyes too small to judge pupil and shine inside the outline; full-size face crops would show it.
+CAN'T TELL P2 [3]: gaze direction of the dark-haired man; a full-size eye crop would show it.
+
+## Checked
+1-7
+
+## Cold look
+Missed: no lean-in or gesture in 4 (wrote only "looking aside"). In 7 I saw no slump and no raised eyebrow, but wrote "older man leaning", wrongly. Named 6 as "shouting or speaking sharply", which is the fault, not smug. Panel 2 and 3 identities I took from hair (grey = Huw), and that contradicts the brief's text. Read no words in the pictures; the brief's quoted lines are not drawn anywhere.
+
+## Not on the list
+- Dark sliver of a picture frame at the right edge of 3 and left edge of 4. suggested line: nothing cut off or stray at any panel edge.
+- 3 and 4 are near-identical except the face, so the cut barely changes. suggested line: consecutive panels of one person differ in pose as the beat says.
+- Tan chair-leg slivers at the bottom of close-ups look like stray marks. suggested line: nothing odd where props are cut by the frame edge.
+- The brief's shot names and beat text disagree on who is on screen. suggested line: the person shown matches the person the beat names.
+

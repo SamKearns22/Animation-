@@ -446,26 +446,28 @@ def picture(t):
     return frame_at(t)
 
 
-# round 5 (Sam, 30 Nov: "a sort of audio hush around many of the lines"): the mixed voices get the rumble cut, the steady room noise
-# lifted out and a soft gate so the hush between words drops (timing unchanged: measured 0.03 s lag against the animatic Sam heard)
-VOICE_CLEAN = 'highpass=f=80,afftdn=nr=14:nf=-55:tn=1,agate=threshold=0.004:ratio=8:attack=4:release=180:range=0.03,alimiter=limit=0.89'
-
-
 def voice_track(out):
-    """Sam's takes laid on the film's clock (each trimmed to its words, a breath either side), mixed to one track
-    DUR long, evened in loudness (chat 9, animatic 4)."""
+    """Sam's takes on the film's clock as one track DUR long, each cleaned by the SHARED cleaner takes.clean (hum and hiss out, cut
+    to the speech, session tone matched, levelled, faded: the way every film's voices are made). Round 5 (Sam, 30 Nov: "a sort of audio
+    hush around many of the lines"): chat 9's own mix levelled the raw files with loudnorm, which lifted each quiet one-word take's room
+    noise by the same 12 dB as the word, and never called the shared cleaner."""
     import subprocess
-    args, parts = [], []
+    import numpy as np
+    import takes as TK
+    voices, cut = TK.clean('disgraced-', {i + 1: [TAKES[i]] for i in range(len(LINES))})
+    mix = np.zeros(int(DUR * TK.SR) + TK.SR)
     for i, ln in enumerate(LINES):
-        a0 = max(0.0, ln['take_from'] - 0.08)
-        a1 = min(take_len(i), ln['take_to'] + 0.5)           # note 4: "accomplished" was cut 0.2 s after its word, mid-sound; keep the voice's own tail
-        ms = int(round((ln['start'] - (ln['take_from'] - a0)) * 1000))
-        args += ['-i', take_path(i)]
-        parts.append(f'[{i}:a]atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono,'
-                     f'loudnorm=I=-18:TP=-2,afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.15:.3f}:d=0.15,adelay={ms}[v{i}]')
-    mix = ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,apad,atrim=0:{DUR}[out]'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args + ['-filter_complex', ';'.join(parts + [mix]),
-                    '-map', '[out]', '-af', VOICE_CLEAN, '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', out], check=True)
+        y = voices[i + 1]
+        at = ln['start'] + (cut[(i + 1, TAKES[i])] - ln['take_from'])     # the file's second take_from lands at the line's start
+        k = max(0, int(round(at * TK.SR)))
+        mix[k:k + len(y)] += y[:max(0, len(mix) - k)]
+    mix = mix[:int(DUR * TK.SR)] * min(1.0, 0.89 / max(1e-6, float(np.abs(mix).max())))
+    raw = out + '.f32'
+    mix.astype(np.float32).tofile(raw)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(TK.SR), '-ac', '1', '-i', raw, '-c:a', 'aac',
+                    '-b:a', '160k', out], check=True)
+    os.remove(raw)
     return out
+
 
 HOOK = ('Huw Edwards GRILLED', {'y': 560, 'x': 540, 'tilt': -7, 'until': 3.3})   # Sam's Hook Text (30 Nov, his words and capitals); above the heads
