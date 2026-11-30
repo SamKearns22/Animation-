@@ -505,5 +505,15 @@
    "brexit-is-done-vertical.mp4": "2c00a7b8"
   },
   "save": "2c00a7b8"
+ },
+ "disgraced": {
+  "module": "disgraced_story",
+  "videos": [
+   "huwbris-story.mp4"
+  ],
+  "saves": {
+   "huwbris-story.mp4": "6648e66f"
+  },
+  "save": "6648e66f"
  }
 }
