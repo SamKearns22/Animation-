@@ -9,3 +9,6 @@ Fix speech to text, I give permissiln
 What new Journo line?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T13:12:28
+It is in the script and it's in the animatic
+
