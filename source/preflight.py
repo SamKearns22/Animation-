@@ -256,6 +256,8 @@ def picture_faults(film, name, recs, fps, new_template=False):
         problems += kitchecks.faces(film, drawn, ask=new_template)   # rule 50: each famous face 240 px tall once
     if hasattr(film, 'audits'):               # the film's general body / movement / marks audit (filmkit.py)
         problems += film.audits()
+    import seenchecks                          # looks, one room, closed turned mouths, hands on chair arms (any film
+    problems += seenchecks.run(film)           # that gives what each needs; Disgraced chat 4, Sam 29 Nov)
     return problems, sorted(heads_seen | set(heads_missing)), flog
 
 

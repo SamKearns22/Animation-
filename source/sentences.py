@@ -79,6 +79,10 @@ def tag_rows(rulebook):
 
 
 SAM_REWORDED = {
+    'Every handover has a "Locked by Sam" line': 'removed by Sam himself (29 Nov): "do not write it in notes any more"; '
+                                                 'the approved-shots rule ("Fix the drawing, never the shot") stays',
+    'It stays in the notes, never in messages to me ("it doesn\'t help me", Sam 23 Nov).': 'the same removed line '
+                                                                                         '(Sam, 29 Nov)',
     'One wait per render; never check on it repeatedly.': 'Sam\'s Y, 29 Nov: "One wait per render (Sam\'s Y, 29 Nov): one long wait ends when the render does ..."',   # sentences Sam himself rewrote (his words now stand in their place): never "lost"
     'The chain stops only at the budget stop (rule 24)': 'Sam\'s answer 2 on the check audit (26 Nov, notes/check-audit.md Q5): the budget stop is deleted, so the chain line drops it',
     'One question at a time (Sam, 26 Nov, "1.': 'withdrawn: written in by mistake (R8 chat 1 misread Sam\'s "1. Y"); Sam\'s '

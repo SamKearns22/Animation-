@@ -13,7 +13,7 @@ views film by film in `story/metrics.md`.
 - [x] Grand Theft Follow — grand_theft_autism (23 Nov; Sam's own line, no "!": Sam 23 Nov)
 - [x] Feed the beaver. Follow 👉 — brexit-is-done (25 Nov)
 - [x] A crow says follow 👉 — patriots5 (29 Nov)
-- [ ] Follow. We ruin the news 👉
+- [x] Follow. We ruin the news 👉 — disgraced (29 Nov)
 - [ ] Don't miss the next one 👉
 - [ ] Follow or the beaver cries 👉
 - [ ] Follow for weekly chaos 👉

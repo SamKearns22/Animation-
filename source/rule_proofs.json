@@ -1302,6 +1302,18 @@
    "rank": 99,
    "kind_before": "code",
    "done": "29 Nov (Patriots 5 chat 19)"
+  },
+  "N38": {
+   "rule": "No quick looks; animatics only (Sam, 29 Nov).",
+   "anchor": "No quick looks; animatics only (Sam, 29 Nov):",
+   "status": "proven",
+   "tests": [
+    "no_quick_looks"
+   ],
+   "example": "kittest no_quick_looks: Disgraced's old code (its `clip` command, which made the silent whole-film quick looks Sam called \"not quick\") is refused; any quick-look video in animations/ or animations/drafts/ is refused",
+   "notes": "Sam 29 Nov: \"you may as well delete quick looks and keep animatics, they seem to not be quick\"",
+   "kind_before": "none",
+   "done": "29 Nov (Disgraced chat 4)"
   }
  },
  "_baseline": {

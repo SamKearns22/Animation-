@@ -7,6 +7,7 @@ each arm and head, the arms at their REAL depth from the pose (shoulder, elbow, 
 Who is in front is then read from the real frame, so whatever order a film composites in, what Sam sees is judged.
 
 MAP
+  write_side_no_text  the render's record for a film drawn by its own frame_at whose sets carry no words
   recording 60     REC: the frame being recorded; view(v) (the places view the painter is on), piece(img, p) (one
                    painted piece), person(img, who, depth) (a film's own person drawn at a known depth), the views tap
   analyse 200      faults(records, frame): a further thing drawn over a nearer one where they overlap on screen;
@@ -739,6 +740,26 @@ def keep_clear(film, t):
 
 
 SIDE = '.readable.json'     # the render's record beside the clean video: each drawing's boxes (finish.py reads it)
+
+
+def write_side_no_text(film, clean, fps):
+    """The render's record for a film drawn frame by frame by its own frame_at (Disgraced, chat 4) whose sets carry
+    NO words (no piece with a text setting): each frame's KEEP_CLEAR boxes only. A set with words is refused: its
+    words' boxes are known only while drawing, so it needs the engine's render (film_engine 'read' mode).
+    python3 source/cover.py --side FILM CLEAN.mp4 FPS"""
+    import json
+    import places as PL
+    import places_parts as PP
+    D = PL.load(film.FILM)
+    words = [f'{v}: {it.get("name") or it["kind"]}' for v in D['views'] for it in D['views'][v]['items']
+             if 's' in (PP.KINDS[it['kind']].get('params') or {}).values()]
+    if words:
+        raise SystemExit(f'cover --side: the set has words ({"; ".join(words[:3])}): render with the engine instead')
+    n = int(round(film.DUR * fps))
+    data = {'fps': fps, 'frames': {str(i): [list(b) for b in keep_clear(film, i / fps)] for i in range(n)}}
+    with open(clean + SIDE, 'w') as fh:
+        json.dump(data, fh)
+    return clean + SIDE
 COVERED = 0.05              # a listed thing with 5% or more of its box under a caption or the Hook Text is a fault
 
 

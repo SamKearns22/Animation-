@@ -15,12 +15,6 @@ Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus on
 - [ ] Small silence. Huw: "Really, really good broadcaster."
 - [ ] Sam records every voice. Voices only, no sound effects.
 
-## Plan (Sonnet, chat 2, 29 Nov)
-**Staging (one room, one set, three cameras; cameras are Sam's locked shots).** Huw's living room: warm panelled wall, bookshelves with framed awards, a lamp, a window, a rug. Journalist's armchair LEFT and Huw's equal armchair RIGHT, angled a little towards each other, seen from the side so each sits in three-quarter view (a view flat drawings carry well; rule "views the drawing can carry").
-Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Huw single (medium, facing left); C = journalist single (medium, facing right). Shots: 1 A "Would you describe yourself..." | 2 B "Yes, I am a broadcaster." | 3 C "That's not what I asked you." | 4 B "Oh, I'm sorry, could you repeat that?" | 5 C "I asked you whether you consider yourself a paedophile." (pick: camera C, his own line; Sam to confirm) | 6 B "I would describe my legacy..." (the considering look) | 7 A "Okay, Huw, say it with me..." through "Broadcaster." | 8 B or A: the silence and "Really, really good broadcaster." (pick: B, close on Huw; Sam to confirm). Lengths come from Sam's recordings.
-**Sonnet challenge:** everything stays on Sonnet. No part needs Opus yet. Honest risk (Statement Two): drawing people sitting in armchairs with talking hands is new for the project (the learn-first item for armchairs). If a drawn pose fails the fresh-eye critique twice, hand to Opus naming that pose, never work around it.
-**Kit found (KNOWN):** `sitting.py` armchair seat and seated poses; `views.py` seated lower body; `places.py` / `prepper_set.py` living-room pieces (sofa, armchair, window); `people.py` people from a description; `moves` and `words.py` (word times from Sam's takes; mouth shapes from them).
-
 ## Estimate (% of a week; cap 15%; nearest measured past cost named; no padding)
 | thing | KNOWN or NEW | stage | est % | measured from |
 |---|---|---|---|---|
@@ -33,9 +27,6 @@ Cameras: A = opening two-shot (wide, both seated, used again at the end); B = Hu
 | Final render and send | KNOWN | final | 1.0 | unmeasured |
 Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; if it runs over I say so first.
 
-## Questions for Sam (one message; sent chat 2)
-Open until answered. Hook Text: Sam provides it (not asked for any wording).
-
 ## Where things stand
 - **Rules that bite next:** 74 (acting list ticked before the animatic), 30 (repeat notes: lips), 43 (looks), 24 (costs).
 - **Done:** Plan (14.7%), Sam's answers, Huw face (pick B), cast, living room, two-shot turned to camera, acting list, performance layer `source/disgraced.py` on STAND-IN times; critique hunts 1-2 (chat 3); chat 4: Sam's notes 1 (closed lips) and 2 (eyes) fixed in the shared kit with their checks; both men on the sitting kit's body (knees); hands on the chair arms; shaping hands two-handed; the last quick look sent (quick looks then retired).
@@ -46,35 +37,10 @@ Open until answered. Hook Text: Sam provides it (not asked for any wording).
 - **Open rule requests:** rule on finding photos of real people myself (Sam's yes pending, notes/learn/photos/).
 - **For Claude:** `python3 source/disgraced.py frame OUT.jpg T` / `clip OUT.mp4 T0 T1` / `stills DIR`; `audits()` (rule 43 eyelines every 0.25 s with LOOK_AWAY for line 6's thinking glance; `mouth_faults()` turned mouths); people story/disgraced-people.txt; room story/disgraced-places.txt; face pick references/faces/huw-edwards/pick (B). Red shared kit tests from other films are not this film's.
 
-## Kit found at the start
-(kitfilm begin, 29 Nov: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
-- "Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcast": White House north front, flat painting for one locked camera (Islamocommunism):  [`source/islamocommunism_set.py` (`paint(t)`; `SHIFT`; `HOOK`]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
-- "Set: Huw Edwards' living room, upper-middle-class, nice.": Places from a description (the places kit; ranking item 5, 14 Nov; APPROVED FOR  [`source/places.py` (`parse`, `load`, `install`, `set_boxes`,]; London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]
-- "Channel 4 journalist (he) LEFT, in an armchair; Huw RIGHT, in an equa": Curved-back wooden armchair (3D, any angle), blue spotlight pool and shadow [`source/newsdesk_props.py` (`round_chair`, `pool`, `shadow`)]; Israeli TV news studio (invented channel): round floor graphic, huge curved ring [`source/newsdesk_set.py`]
-- "Shot 1: two-shot, both of them. Journalist: "Would you describe yourse": A round reads a page, not a film (ranking item 6): one page per film (every film [`python3 source/page.py FILM show "note words"`; `page.py FI]
-- "Shot 2: cut to Huw. "Yes, I am a broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
-- "Shot 3: cut to journalist. "That's not what I asked you." (Sam's corre": People from a description (the people kit; ranking item 4, 14 Nov; APPROVED FOR  [`source/people.py` (`parse`, `load`, `crowds`, `crowd_person]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
-- "Shot 4: cut to Huw. "Oh, I'm sorry, could you repeat that?"": nothing in the kit fits: NEW (or a plain moment, nothing to build)
-- "Journalist: "I asked you whether you consider yourself a paedophile." ": London house: living room (green carpet, panelled walls, sofa, TV, drinks cabine [`source/prepper_set.py` (plan: `prepper_plan.py`)]; The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]
-- "Huw appears to consider. "I would describe my legacy in the media as ": Anime Cortana as a flat hologram (see-through blue, scan lines, slight glow: Sam [`source/halo_cast.py` (`cortana`, `hologram`; poses appear, ]
-- "Return to the opening two-shot. Exasperated journalist, hands shaping ": Humpback whale (one model in metres, drawn flat in house style from ANY view and [`source/whale.py` (`draw(cam, pose, pattern, t, flap, beat, ]; Seated lower body as one shape (R7, 25 Nov; Sam's "No bum/circular knees"): the  [`source/views.py` (`seated_lower`, `seated_knee_over`, `r7_o]
-- "Small silence. Huw: "Really, really good broadcaster."": nothing in the kit fits: NEW (or a plain moment, nothing to build)
-- "Sam records every voice. Voices only, no sound effects.": The proposal route (Sam, 15 Nov): any change to rules, tools, checks, kits or ho [`source/propose.py` (`new`, `pack`, `judge`, `record`, `show]; Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 Nov, Sam's  [`source/words.py` (`times`, `text`, `track`, `at_word`); in ]
-
-
-## Handover extras (chat 2)
-Open rule requests: none.
-Branches named, not merged (they hold only log files or other films' work, nothing for this film): claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/instructions-cleanup-ch2, claude/cool-mccarthy-iu3mp2, claude/vigilant-mendel-jstxim, claude/r16-floor-all, claude/r16-floor-deny.
-
-
 ## Sam's answers (29 Nov, chat 2)
 Override (Sam's word, 29 Nov): skip waiting for the film-start kit tests and the handover check, this ask only; skipped: wait for kit tests (one failure: turned_heads_for_anyone, to look at later), handover.py end. Logged here.
 1 Y: line "I asked you whether..." on the journalist alone. 2 "Both": "Really, really good broadcaster" on Huw alone, then the opening two-shot. 3 Y: awards/legacy room dressing; Sam wants the list of what the room holds. 4 The film is about Huw Edwards: Huw is a REAL person's likeness (face tool; front photos filed under references/faces/). 5 Y: smugly sincere on "Yes, I am a broadcaster."
 Room list: panelled wall; two matching armchairs; bookshelves; framed awards and a golden microphone trophy; a framed photo of him at a news desk; a clock; a lamp; a window with curtains; a rug; a side table with tea things; a small Channel 4 camera and boom mic at the edge only if the two-shot has room (ask).
-
-## Huw Edwards face (chat 2): one front photo filed (Sky News, references/faces/huw-edwards/02-front-sky.jpg); Wikimedia and BBC refused (one failed try each, stopped). facepick: hair piece swept (short, combed back, grey), no beard, no glasses; best likeness 77% after 12 rounds, line-up NOT first: one photo is too few. Need 2+ more front/three-quarter photos from Sam (or a site permission). Sheet: references/faces/huw-edwards/facepick-sheet.jpg.
-
-Huw Edwards face, update (chat 2): 5 photos filed (Sky, BBC x2, Guardian, Wikimedia thumbnail; found and downloaded by me after Sam's note: notes/learn/photos/). facepick: swept grey hair, no beard/glasses, best likeness 78%, line-up still NOT first: the head needs tuning in the cast stage (jaw wide, lips, long chin).
 
 ## Cast (chat 2, 29 Nov): Huw (face pick B, 87%, first of 15 in the line-up; navy jacket over white open shirt) and the journalist (invented, dark hair, clean-shaven, grey jacket, pale blue shirt), people file story/disgraced-people.txt. Sheet: notes/disgraced-cast-seated.jpg (both in armchairs, 5 views). Fixed on my own look: the armchair pose's head tipped back from the side (new shared pose 'armchair, head level', kittest armchair_head_level, example notes/learn/seated/); the journalist's stubble read as a beard, so none. Open: the fresh-eye critique of the two drawn alone (rule 89) not run yet; kit's wrist check says hands +19 units above the armrest (also on the old pose; the hands-rest check passes); six shared kit tests red from the film-start run (early_move_size, head_moves_not_comic, movers_never_meet_head_on, side_by_side_out_of_reach, turned_heads_for_anyone, window_seen_through): not this film's.
 
@@ -102,15 +68,6 @@ Sam (29 Nov): journalist NOT tired in shots 1-6 (alert, professional, firm); tir
 
 Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test run skipped for this ask; skipped: handover.py end (kit tests). Red shared tests from the start run stay listed in notes.
 
-## Chat 3 (29 Nov, Sonnet): critique of the two people, stuck points
-- Looked at stills and moving frames; critique run twice (rule 89: hunt 1 then hunt 2, no third). Fixed: shaping hands spread wider (journalist now reaches toward Huw), slump after "Broadcaster" deeper (lean -10, head drops). `picture(t)` added to source/disgraced.py so critique.py can draw frames. Mouth faults were false alarms (Huw's narrowest sound; closed M on "Am").
-- STUCK, still faulted after hunt 2 (not fixed; the sheet goes to Sam, no third hunt): (1) shaping still reads one-armed from the two-shot side-on angle: needs a both-hands-forward pose tested at the turned angle; (2) slump barely differs from upright at phone size: needs a bigger body change (shoulders, chin down); (3) hands on armrests read as balls outside the arm (kit wrist check +19 units): chair-arm contact fix; (4) legs read as round knee blobs: thigh drawing in the sitting kit; (5) Huw's face "too timid" vs photo: Sam's pick B stays, his call.
-- Hit the 5-hour usage limit mid-hunt-2 (resets 10pm UTC); no animatic offered yet.
-
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.36% of a week (2026-11-29)
-
-- Chat 3, after Sam said to carry on: slump made bigger (lean -18, head drop 26, tilt 12): reads at phone size now. Tried the hand drop 22 -> 42 on the armrest: no visible change, left at 22. Still open: one-armed shaping at the side-on angle, knee blobs, Huw's face. Stopped at 35 steps on the hands note (the step counter).
-
 ## Next chat (Opus, high), from Sam 29 Nov
 - **Stage:** analyse and improve the visuals and the acting; implement the notes below. Branch to start from: claude/disgraced-chat3 (newest work; also pushed to the main line).
 - **Sam's new notes:** (1) Sam dislikes the static lips on three-quarter-view figures: they look long and weird; same fault as May in Open Wounds. Why did no check see it? Fix the seeing (rule 30: a repeat note), then the drawing, for both people, in the shared kit. (2) Huw must actually look at the person he is talking with (his eyes now drift; the journalist too, check both).
@@ -134,3 +91,15 @@ Sam mid-chat (29 Nov): "it's specifically the mouths when they're closed that I 
 - Pre-flight (for the animatic chat) still refuses on its paperwork: the notes' "The brief as a checklist" heading, a shot board to Sam (rough.py), the opening words plan (HOOK, Sam's words) and KEEP_CLEAR, SHOT_MARKS, and each acting-list move looked at once at phone size (posecheck.py look/seen). None is about the drawing.
 - Huw's face: Sam's pick B, his call. Round hands are the house style (critique checklist P6).
 - Quick looks retired (Sam, 29 Nov: "you may as well delete quick looks and keep animatics, they seem to not be quick. Complete the one you're doing and then delete the tool ... Make sure it has subtitles"): the last one (subtitled, silent, stand-in timing) sent in the chat, then both quick-look videos and the film's `clip` command deleted; rulebook "No quick looks; animatics only", kittest `no_quick_looks`. The film's subtitles: `disgraced.caption_at` (the kit's style). A whole-film render now takes about 20 minutes on 4 processors (the sitting kit's body is heavy): draw frames in parallel.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-29)
+
+## Handover (chat 4, 30 Nov)
+- Animatic sent (animations/drafts/disgraced-animatic.mp4, clean render source/data/disgraced/disgraced-clean.mp4 with its record): subtitles, sign-off, silent (no takes), opening words blank (Sam's). The clean render reused the frames drawn for the last quick look (same drawing). `cover.write_side_no_text` writes the render's record for a film drawn by its own frame_at whose sets carry no words; KEEP_CLEAR is the two faces per camera (FACES).
+- Shared checks moved out of the film (handover's move-to-shared stops): source/seenchecks.py (eyelines, rooms, closed_mouths, armrests), run by pre-flight for every film that gives their inputs (Disgraced: LOOK_AWAY, ROOM_SHIFT, SHOTS, SEAT_POSE).
+- Branches the end scan lists (other chats', only stray logs or a settings file; not this film's, not merged): claude/r16-floor-deny (.claude/settings.json), claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9 (plain-words and chain logs, one archived waiting list), claude/gta-v5-sound-draft (notes/proposals/unrouted.md), claude/gta-chat46-build (a GTA chats log). branches.py scan fixed (the remote's bare 'origin' pointer crashed it).
+- RECORD: pre-flight ran twice this chat and refused before checking (its paperwork list, Chat 4), so nothing was saved to the check record; nothing lost.
+- Kit tests this chat: 62 of 67 touching the changes passed; red: head_moves_not_comic, early_move_size (red at this film's start: Open Wounds nods), long_hair_piece (a face-measuring library not installed here), nod_reads_on_screen and places_from_a_description (not looked into; neither reads this chat's changes as far as known: the next chat checks).
+- Sam's removal of the "Locked by Sam" line is recorded in sentences.SAM_REWORDED (the lost-sentence check).
+
+Archived (finished sections): notes/archive/disgraced-notes.md

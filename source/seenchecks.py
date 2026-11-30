@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""MAP  seenchecks: checks that look at a film's DRAWN pictures the way Sam does, for ANY film (moved out of
+Disgraced's own code, chat 4, 29 Nov: the handover's "move to shared" rule). Pre-flight runs run(film) for every
+film; each check runs only when the film gives what it needs, and says nothing otherwise.
+
+  eyelines(film) ....... rule 43 on every quarter second: needs film.frame_at(t) logging filmkit.eyeline(..., aim,
+                         drawn) and film.LOOK_AWAY [(who, t0, t1, why)] (Sam 29 Nov: "make sure that Huw is actually
+                         looking at the person he's interacting with"; filmkit now measures turned faces' pupils)
+  rooms(film) .......... ONE room seen by several cameras: needs film.ROOM_SHIFT {view: metres} (a single's x = the
+                         wide's x - shift) and film.frame(view) (the empty room); also every view's biggest plain patch
+                         (BLANK_MAX) and no rug drawn as an upright band (Sam 29 Nov: "too much blank wall and floor",
+                         "the bookcase isn't lined up", "it looks like a vertical block that they're standing on")
+  closed_mouths(film) .. each turned face's CLOSED mouth in each shot (turnhead.mouth_seen_faults): needs film.SHOTS
+                         [(view, t0, t1)] and film.frame_at (Sam 29 Nov: "specifically the mouths when they're closed
+                         ... The lips just seem a bit long")
+  armrests(film) ....... resting hands not over the chair arm's very end: needs film.SEAT_POSE (a sitting-kit pose
+                         name) and film.FILM's people (Sam 29 Nov: "pink balls beside the armrest")
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+BLANK_MAX = 0.20     # no one plain patch over this share of any view (Disgraced's old wide: 29%; fixed 14%)
+WIDE = 'two'         # the view the singles are measured against (its back wall at WALL metres)
+WALL = 5.2
+
+
+def run(film):
+    return eyelines(film) + rooms(film) + closed_mouths(film) + armrests(film)
+
+
+def eyelines(film, step=0.25):
+    if not hasattr(film, 'LOOK_AWAY') or not hasattr(film, 'frame_at'):
+        return []
+    import filmkit
+    filmkit.EYES.clear()
+    for i in range(int(film.DUR / step)):
+        film.frame_at(i * step)
+    return filmkit.check_eyelines(allow=film.LOOK_AWAY)
+
+
+def _x(it):
+    a, _, b = it['raw']['x'].partition(' to ')
+    return float(a), float(b)
+
+
+def plain_patch(img):
+    """The biggest patch of one flat colour, as a share of the picture (colours within a few levels count as one)."""
+    import numpy as np
+    import cv2
+    a = np.asarray(img.convert('RGB').resize((270, 480))).astype(int) // 6
+    key = a[..., 0] * 10000 + a[..., 1] * 100 + a[..., 2]
+    big = 0
+    for k in np.unique(key):
+        n, _, st, _ = cv2.connectedComponentsWithStats((key == k).astype(np.uint8), 4)
+        if n > 1:
+            big = max(big, int(st[1:, cv2.CC_STAT_AREA].max()))
+    return big / (270 * 480)
+
+
+def rooms(film, D=None):
+    if not hasattr(film, 'ROOM_SHIFT'):
+        return []
+    import places as PL
+    D = D or PL.load(film.FILM)
+    out = []
+    wide = {it['name']: it for it in D['views'][WIDE]['items'] if it.get('name') and 'x' in it['raw']}
+    for view, shift in film.ROOM_SHIFT.items():
+        for it in D['views'][view]['items']:
+            w = wide.get(it.get('name'))
+            if not w or 'x' not in it['raw'] or abs(float(w['raw']['depth']) - WALL) > 0.2:
+                continue                                    # the back wall's own pieces only
+            (a, b), (c, d) = _x(it), _x(w)
+            if d - c >= 6.0:
+                continue                                    # a band past both edges (wall, dado, cornice): no place
+            if abs(a + shift - c) > 0.05 or abs(b + shift - d) > 0.05:
+                out.append(f'ROOM: {it["name"]} in the {view} single at room x {a + shift:.2f} to {b + shift:.2f}, '
+                           f'in the wide at {c:.2f} to {d:.2f} (one room: Sam 29 Nov)')
+    for view in D['views']:
+        out += [f'ROOM: {it["name"]} in {view} is an upright band (carpet): a rug lies flat (table top at z 0; Sam '
+                f'29 Nov)' for it in D['views'][view]['items'] if it['kind'] == 'carpet']
+        share = plain_patch(film.frame(view))
+        if share > BLANK_MAX:
+            out.append(f'ROOM: the {view} view has one plain patch of {share:.0%} of the picture (over {BLANK_MAX:.0%}: '
+                       f'"too much blank wall and floor", Sam 29 Nov)')
+    return out
+
+
+def closed_mouths(film):
+    """Each turned face, mouth closed, drawn with and without its mouth at each shot's middle."""
+    if not hasattr(film, 'SHOTS') or not hasattr(film, 'frame_at'):
+        return []
+    import numpy as np
+    import turnhead as TH
+    real = TH.mouth
+    out = []
+    for view, a, b in film.SHOTS:
+        t = (a + b) / 2
+        names = []
+        TH.mouth = lambda p, f, L, sp, lip_c, rest: (names.append(sp.get('name', '')), real(p, f, L, sp, lip_c, rest))[1]
+        try:
+            film.frame_at(t)
+        finally:
+            TH.mouth = real
+        for name in dict.fromkeys(names):
+            def closed(p, f, L, sp, lip_c, rest, _n=name, _draw=True):
+                if sp.get('name', '') != _n:
+                    return real(p, f, L, sp, lip_c, rest)
+                if _draw:
+                    rest()
+                return False
+            try:
+                TH.mouth = closed
+                with_m = np.asarray(film.frame_at(t))
+                TH.mouth = lambda *a, **k: closed(*a, _draw=False, **k)
+                without = np.asarray(film.frame_at(t))
+            finally:
+                TH.mouth = real
+            faults, _ = TH.mouth_seen_faults(with_m, without)
+            who = name.split(' (')[0]
+            out += [f'MOUTH: {who} in {view} at {t:.1f} s: {f} (rule 30, Sam 29 Nov)' for f in faults]
+    return out
+
+
+def armrests(film):
+    if not hasattr(film, 'SEAT_POSE'):
+        return []
+    import people
+    import sitting as C
+    build, where = C.POSES[film.SEAT_POSE]
+    seat = C.seat_for(where)
+    seat = seat() if callable(seat) else seat
+    return [f'HANDS: {w}: {f}' for w, sp in people.load(film.FILM).items()
+            for f in C.armrest_end_faults(seat, build(sp, seat))]
