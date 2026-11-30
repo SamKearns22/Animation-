@@ -20,3 +20,10 @@ This is really good for Huw. It has the clear line style but also shows some lip
 He does a similar chin lift later on in the film as well, where there's a bit too much neck. So apply your fix throughout.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T12:40:44
+Small amount of white bleed on Huw collar upper and right
+
+Small amount of lining absence on Huw hair plus one small stray line
+
+For the journo gesture on 'you', bend elbow down and gesture towards Huw torso, see reference.
+
