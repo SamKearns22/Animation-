@@ -300,6 +300,7 @@ _READY = []
 EYE_REST = 0.15         # the resting eye's lift (faces.eyes 'wide': the opening's height x1.08, no lid)
 EYE_MID = 0.55          # the widest he goes, on stressed words and surprise (between note 44's 0.35 and the saucer 1.0)
 EYE_HATE_LID = 0.45     # the squint, for hatred or distaste only
+EYE_SLY_LID = 0.3       # Sam, 30 Nov: "a conspiratorial eye narrowing on 'plan' sounds good": sp['sly'] (0..1, eased)
 
 
 def patriot_eyes(sp):
@@ -310,8 +311,9 @@ def patriot_eyes(sp):
     if sp.get('hate'):
         sp['lid4'], sp['wide'] = max(sp.get('lid4', 0.0), EYE_HATE_LID), 0.0
         return sp
-    sp['lid4'] = 0.0
-    sp['wide'] = min(EYE_MID, max(EYE_REST, sp.get('wide', 0.0)))
+    sly = max(0.0, min(1.0, float(sp.get('sly', 0.0))))
+    sp['lid4'] = EYE_SLY_LID * sly
+    sp['wide'] = min(EYE_MID, max(EYE_REST, sp.get('wide', 0.0))) * (1 - sly)
     return sp
 
 

@@ -1445,6 +1445,9 @@ def patriot_eyes_open():
     h = PC.patriot_eyes(dict(sp, hate=True))
     if h['lid4'] < PC.EYE_HATE_LID:
         bad.append('hatred lost its squint')
+    sly = PC.patriot_eyes(dict(sp, sly=1.0))                 # Sam, 30 Nov: the conspiratorial narrowing on 'plan'
+    if not 0 < sly['lid4'] < PC.EYE_HATE_LID:
+        bad.append('the sly narrowing missing or as deep as hatred')
     crew = PC.patriot_eyes(dict(sp, name='Wayne', lid4=0.45))
     if crew['lid4'] != 0.45:
         bad.append('a crewman changed')
