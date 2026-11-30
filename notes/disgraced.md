@@ -106,6 +106,7 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 - Shot 1 exactly (two-shot, slow zoom, Huw's chin up on "paedophile"), no subtitles, Sam's take j1 cleaned (takes.clean) with line 1's lips and beats retimed to its heard words: source/disgraced_story.py. Body check clean. The film itself is unchanged (still on stand-in times; S2-S4 open).
 - Branches named (logs and settings only, nothing of Huwbris's): claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 16.45% of a week (2026-11-30)
 - Cost: the session reports no app cost figure (no usage in its record), so none filed. The rest of the end check's list is the film's own open work (board, Hook plan, pose looks, animatic reports), left for its next chat.
 - S3 (chat 10): gesture fixed for the whole film: place indicate 120, 120, 180, pole 1 1 -0.4, palm (elbow low and bent, hand above the glasses, open towards Huw); seen at full size 1.6-2.4 s; the fresh-eye second look no longer flags the arm. Still to send Sam the film's before/after still. Left open, told Sam: Huw's sleepy lids (smug mood), hair vs photo, journalist's resting hand just off the armrest end.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 18.06% of a week (2026-11-30)
