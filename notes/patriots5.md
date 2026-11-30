@@ -139,4 +139,4 @@ finder reach: linecheck.py, patriots5_tower.py, places_rooms.py, shoulder_tower.
 
 - Chat 20 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 60.26% of a week (2026-11-29)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 60.86% of a week (2026-11-30)
