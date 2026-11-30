@@ -3538,6 +3538,262 @@
    "repeats": [
     "S1 collar white bleed | far_collar_flap_no_bleed (shirt white beside the flap)"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "10e8be0c",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.31,
+   "src": "estimate",
+   "sid": "session_01GznaAT7wmzX5eQRF1XphH6",
+   "steps": 24,
+   "hist_k": 103,
+   "kinds": {
+    "film-file search": 2.2,
+    "tool search": 19.1,
+    "page.py": 1.4,
+    "app tools (chats, files sent)": 0.7,
+    "tool lookups": 0.3,
+    "small shell commands (listing, moving, copying)": 5.4,
+    "running checks and tools": 3.8,
+    "start-up reading": 27.8,
+    "Claude's words (thinking and writing)": 25.4,
+    "messages and reminders": 14.1
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 14,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 7
+   },
+   "split": {
+    "usd": 1.1407,
+    "total": 1.1407,
+    "floor_k": 53,
+    "blocks": {
+     "new writes": 35.2,
+     "start-up floor": 33.2,
+     "Claude's words": 22.2,
+     "carried history": 9.4
+    },
+    "origins": {
+     "start-up floor": 33.2,
+     "Claude's words": 30.3,
+     "messages and reminders": 16.8,
+     "result: tool search": 14.6,
+     "result: other": 2.1,
+     "result: page.py": 1.7,
+     "result: film-file search": 1.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 33.2,
+     "the app's notices and reminders": 16.0,
+     "thinking": 13.1,
+     "commands": 11.7,
+     "start-up and handover tools": 5.6,
+     "reading kit code": 5.2,
+     "reading notes": 5.1,
+     "small shell commands (listing, moving, copying)": 2.8,
+     "writing notes": 2.0,
+     "writing code": 1.9,
+     "messages to Sam": 1.5,
+     "our hooks (start-up, checks after each step)": 0.7,
+     "app tools (chats, files sent)": 0.4,
+     "renders": 0.3,
+     "running checks and tools": 0.2,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "guides/fix-pack.md",
+      2.6,
+      0.029
+     ],
+     [
+      "source/facehouse_c.py",
+      1.6,
+      0.0167
+     ],
+     [
+      "source/page.py",
+      1.1,
+      0.0116
+     ]
+    ],
+    "base_pct": 19.4
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 1,
+     "after show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "shared:words.py": 4,
+     "other": 4,
+     "film notes": 1,
+     "shared:people_turned.py": 1,
+     "shared:facehouse_c.py": 1,
+     "shared:turnhead.py": 1,
+     "shared:look.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaARv4dHtayQEyJ4VJbL --film disgrac",
+      "",
+      9883
+     ],
+     [
+      1,
+      "other",
+      "shared:words.py",
+      "source/audio/ source/words.py source/audio/disgraced-j*.m4a source/audio/disgrac",
+      "ls source/audio/ | grep disgraced; git status --short | head; git branch --show-",
+      "",
+      2209
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "whisper|vosk|speech|ctranslate|torch|transformers",
+      "",
+      448
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a",
+      "for f in source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a; do d=$(ffp",
+      "",
+      503
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/fix-pack.md notes/disgraced.md",
+      "S2\\|S3",
+      "",
+      10483
+     ],
+     [
+      7,
+      "other",
+      "shared:people_turned.py",
+      "source/facehouse*.py source/people_turned.py",
+      "\\[6:\\]",
+      "",
+      132
+     ],
+     [
+      8,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 500,600p source/facehouse_c.py",
+      "",
+      6364
+     ],
+     [
+      9,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def poly\\|def line\\|class \\|def __init__\\|self.s\\b\\|self.k =\\|scale",
+      "",
+      2200
+     ],
+     [
+      10,
+      "film",
+      "miss",
+      "notes/disgraced.md source/disgraced.py",
+      "S2\\b\\|hair-gap\\|--at",
+      "",
+      3290
+     ],
+     [
+      11,
+      "other",
+      "shared:look.py",
+      "source/look.py",
+      "python3 source/look.py disgraced 4.5 2>&1 | tail -8",
+      "",
+      611
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "curl -sI https://huggingface.co 2>&1 | head -1; curl -sI https://cdn-lfs.hf.co 2",
+      "",
+      247
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "D=/tmp/claude-0/-home-user-Animation-/10e8be0c-c965-529d-9bfb-7c08f2060c59/scrat",
+      "",
+      2126
+     ],
+     [
+      19,
+      "other",
+      "shared:words.py",
+      "/home/user/Animation-/source/words.py",
+      "model\\|WhisperModel\\|def hear",
+      "",
+      740
+     ],
+     [
+      20,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "^MODEL",
+      "",
+      21
+     ],
+     [
+      21,
+      "other",
+      "shared:words.py",
+      "source/words.py source/audio/disgraced-j*.m4a source/audio/disgraced-h*.m4a",
+      "^import\\|^from",
+      "",
+      934
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
