@@ -1,332 +1,310 @@
-kind	check	where	kit tests that reach it	slowest s	serves	fault lines on record	verdict
-hook	setup.sh	SessionStart	live hooks	0	the tools are installed and the newest main line is fetched 	0	ok
-hook	costwatch.py	UserPromptSubmit	kittest cost_watch_lines	0	every step of every chat is priced; amber and red are said a	0	ok
-hook	handover.py log	UserPromptSubmit	live saver	0	every message Sam types is saved to notes/ledger/sam/ and pu	0	ok
-hook	override.py prompt	UserPromptSubmit	kittest override_word	0	Sam's typed word "Override" skips the checks between him and	0	ok
-hook	plainwords.py learn	UserPromptSubmit	kittest plain_words_every_message	0	every reply to Sam is read for file names, labels, code and 	0	ok
-hook	ledger.py auto	Stop	kittest cost_rows_reach_the_main_line	0	every chat has a cost row with its steps, kinds and search r	0	ok
-hook	propose.py hook	Stop	kittest guard_one_correction	0	no change is put to Sam without the proposal route; every bl	0	ok
-hook	watcher.py stop	Stop	live hooks	0	every promise here is checked at the end of every reply; a d	0	ok
-hook	plainwords.py hook	Stop	kittest plain_words_every_message	0	every reply to Sam is read for file names, labels, code and 	0	ok
-hook	costwatch.py	PostToolUse	kittest cost_watch_lines	0	every step of every chat is priced; amber and red are said a	0	ok
-hook	notesteps.py	PostToolUse	kittest notes_step_counter	0	a note past 12 steps is asked what is stuck; past 20 it stop	0	ok
-hook	chainguard.py	PostToolUse	kittest chain_model_lock	0	every chat in the chain runs on the model its handover names	0	ok
-hook	finderwarn.py	PostToolUse	live finder	0	a chat that hand-searches a film's code before using the fin	0	ok
-hook	touch.py hook	PostToolUse	kittest touch_index	0	"what uses this, which checks rerun" is answered exactly in 	0	ok
-hook	humancheck.py sendgate	PreToolUse	kittest body_send_gate	0	no clip reaches Sam without a body check record, clean or ea	0	ok
-hook	modelguard.py	PreToolUse	live guard	0	no routine work (finish.py, a whole-film render, a splice) r	0	ok
-hook	triggerguard.py	PreToolUse	kittest scheduled_task_guard	0	no scheduled task starts a fresh chat on each firing (it get	0	ok
-hook	chainguard.py	PreToolUse	kittest chain_model_lock	0	every chat in the chain runs on the model its handover names	0	ok
-shared check	actcheck.face_faults	actcheck.py	kittests_body.face_measure_reads_settings	0	none	0	NO LABEL
-shared check	actcheck.gate	actcheck.py	kittests_proposals.acting_stops_animatic	0	none	0	NO LABEL
-shared check	acting.check_list	acting.py	(named in a kit test)	0	rule 74	0	ok
-film only	ad_vanced_notice.audits	ad_vanced_notice.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py	none	0	none	0	NO TEST
-shared check	audit.check_lines	audit.py	none	0	none	0	NO TEST
-film only	bayeux_story.gate	bayeux_story.py	none	0	none	0	NO TEST
-shared check	beardkit.check_sheet	beardkit.py	kittests_handovers.facepick_beard_from_any_front	0	none	0	NO LABEL
-shared check	bench_move_c.check_frame	bench_move_c.py	none	0	none	0	NOT FOUND
-shared check	bench_move_d.name_faults	bench_move_d.py	none	0	none	0	NOT FOUND
-film only	blessed.gates_wide	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	NO LABEL
-film only	blessed.gates_at	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	Note 46	0	ok
-film only	blessed.gates_close	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	NO LABEL
-film only	blessed.gates2_head	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	Note 49	0	ok
-film only	blessed.touch_faults	blessed.py	(named in a kit test)	0	the who-uses-this index is fresh and every big file opens wi	0	ok
-film only	blessed.furniture_faults	blessed.py	(named in a kit test)	0	Sam, 13 Nov	0	ok
-film only	blessed_cast.eye_faults	blessed_cast.py	(named in a kit test)	0	none	0	NO LABEL
-film only	blessed_cast.mouth_faults	blessed_cast.py	(named in a kit test)	0	none	0	NO LABEL
-film only	blessed_checks.audits	blessed_checks.py	(named in a kit test)	0	none	0	NO LABEL
-film only	blessed_sets.gates	blessed_sets.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	NO LABEL
-cast sheet	castsheet.build_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	NO LABEL
-cast sheet	castsheet.crotch_faults	castsheet.py	kittests_houseline.standing_legs_part_in_the_kit,kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	NO LABEL
-cast sheet	castsheet.seated_example_faults	castsheet.py	kittests_houseline.seated_r7_look	0	none	0	NO LABEL
-cast sheet	castsheet.seated_look_faults	castsheet.py	kittests_houseline.seated_r7_look,kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	NO LABEL
-cast sheet	castsheet.seated_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	NO LABEL
-cast sheet	castsheet.teeth_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	NO LABEL
-cast sheet	castsheet.judge_faults	castsheet.py	kittests_body.cast_judge_any_film,kittests_body.castsheet_only_when_cast_changed	0	Sam, 28 Nov	0	ok
-shared check	checks.check_mother	checks.py	none	0	none	0	NO TEST
-shared check	checks.check_daughter	checks.py	none	0	none	0	NO TEST
-shared check	clipcheck.solid_faults	clipcheck.py	(named in a kit test)	0	none	3	NO LABEL
-shared check	clipcheck.motion_faults	clipcheck.py	none	0	none	3	NO TEST
-shared check	clipcheck.order_faults	clipcheck.py	none	0	none	3	NO TEST
-shared check	clipcheck.flip_faults	clipcheck.py	kittests_drawing.order_flip_mid_shot	0	Rule 57	3	ok
-shared check	clipcheck.haze_faults	clipcheck.py	kittests_drawing.near_thing_after_the_haze	0	Rule 57	3	ok
-shared check	clipcheck.in_shot_faults	clipcheck.py	none	0	none	3	NO TEST
-shared check	cover.cover_faults	cover.py	none	0	none	0	NO TEST
-shared check	cover.readable_faults	cover.py	kittests_drawing.could_not_test_readable	0	none	0	NO LABEL
-shared check	cover.set_faults	cover.py	kittests_body.cover_angled_order,kittests_body.painter_orders_by_lens	0	none	0	NO LABEL
-critique	critique.check_sheet	critique.py	kittests_running.critique_redo_one_command	0	none	3	NO LABEL
-critique	critique.check_answer	critique.py	kittests_running.critique_each_fault_once,kittests_running.critique_record,kittests_handovers.critic_bench_scores	0	none	3	NO LABEL
-critique	critique.palette_faults	critique.py	kittests_running.critique_redo_one_command	0	none	3	NO LABEL
-film only	cryminister.title_check	cryminister.py	none	0	none	0	NO TEST
-film only	cryminister.audits	cryminister.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	cutmatch.check_cut	cutmatch.py	none	0	none	0	NO TEST
-shared check	ed.bent_check	ed.py	none	0	none	0	NO TEST
-film only	elder_swindon.traffic_faults	elder_swindon.py	none	0	none	0	NO TEST
-film only	elder_swindon.van_faults	elder_swindon.py	none	0	none	0	NO TEST
-film only	elder_swindon.audits	elder_swindon.py	(named in a kit test)	0	none	0	NO LABEL
-film only	elder_swindon.check_sheet	elder_swindon.py	none	0	none	0	NO TEST
-shared check	elder_swindon_extras.vehicle_faults	elder_swindon_extras.py	none	0	none	0	NO TEST
-shared check	facehouse_c.dome_faults	facehouse_c.py	none	0	Rule 49	0	NOT FOUND
-shared check	facehouse_c.line_faults	facehouse_c.py	none	0	note 21	0	NOT FOUND
-shared check	facehouse_c.doll_faults	facehouse_c.py	none	0	note 20	0	NOT FOUND
-shared check	figure.audit_arm	figure.py	kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head,kittests_running.held_prop_touches	0	none	0	NO LABEL
-shared check	figure.check_feet_on	figure.py	none	0	none	0	NO TEST
-shared check	figure.check_seated	figure.py	none	0	none	0	NO TEST
-shared check	figure.check_on	figure.py	none	0	none	0	NO TEST
-shared check	figure.check_apart	figure.py	none	0	none	0	NO TEST
-render lock	film_engine.look_faults	film_engine.py	kittests_houseline.house_look_once_in_pairs	0	none	0	NO LABEL
-render lock	film_engine.check_mouths	film_engine.py	none	0	none	0	NO TEST
-shared check	filmkit.silhouette_audit	filmkit.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	filmkit.check_joints	filmkit.py	none	0	none	0	NO TEST
-shared check	filmkit.check_eyelines	filmkit.py	kittests_drawing.looks_at_the_shot_camera,kittests_faces.turned_eyes_on_target	0	none	0	NO LABEL
-shared check	filmkit.hiss_check	filmkit.py	kittests_drawing.hiss_heard_only_between_lines	0	none	0	NO LABEL
-shared check	freeze.cmd_check	freeze.py	none	0	none	0	NO TEST
-shared check	freeze.count_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	NO LABEL
-shared check	freeze.bookmark_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	NO LABEL
-shared check	grips.contact_faults	grips.py	kittests_running.grips_contacts_and_carry,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	none	0	NO LABEL
-film only	halo_no_no.audits	halo_no_no.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	handcheck.frame_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	none	0	NO LABEL
-shared check	handcheck.body_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	none	0	NO LABEL
-shared check	handcheck.head_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	Rule 41	0	ok
-shared check	handcheck.held_faults	handcheck.py	kittests_running.held_prop_touches,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	none	0	NO LABEL
-shared check	handcheck.seam_faults	handcheck.py	kittests_running.shoulder_seam_caught,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	Rule 81	0	ok
-handover	handover.model_faults	handover.py	kittests_health.model_guard_stops_routine_on_opus	0	a Next line never joins Opus work with Sonnet work	0	ok
-handover	handover.kept_report_faults	handover.py	kittest kept_report_travels	0	a kept animatic or clean render has its body-check record be	0	ok
-handover	handover.draft_faults	handover.py	none	0	the latest animatic and its clean render are on GitHub	0	NO TEST
-handover	handover.crowd_offer_faults	handover.py	kittest crowd_variety_offered	0	a crowd built for a reason comes with an offer to Sam to var	0	ok
-handover	handover.acting_sent_faults	handover.py	kittest acting_notes_sent	0	acting notes go to Sam, shot by shot, after his answers to t	0	ok
-handover	handover.quick_faults	handover.py	none	0	handover end runs the quick film checks	0	NO TEST
-handover	handover.unrouted_faults	handover.py	none	0	a change that slipped the proposal route is named at handove	0	NO TEST
-handover	handover.rule_faults	handover.py	kittest rule_proofs_gate	0	no rule without a working check: every rule has its saved ba	0	ok
-handover	handover.shared_faults	handover.py	kittest move_to_shared_catches_film_fixes	0	a check fix written in one film's code stops the handover un	0	ok
-handover	handover.reach_faults	handover.py	kittest finder_reach_end_check	0	a chat that used the code finder and then changed code the f	0	ok
-handover	handover.kittest_gate_faults	handover.py	kittest kittest_red_twice_stops_handover	0	a kit test red at two handovers in a row, or unable to run, 	0	ok
-handover	handover.castsheet_faults	handover.py	kittest womens_builds	0	every woman in a cast is drawn on her own measured build and	0	ok
-handover	handover.branch_faults	handover.py	none	0	every branch with work off the main line is merged or named	0	NO TEST
-handover	handover.tag_faults	handover.py	kittests_late_nov.critique_saw_it_column	0	each of Sam's notes is tagged with the check that should hav	0	ok
-handover	handover.record_faults	handover.py	none	0	a pre-flight run leaves its check record	0	NO TEST
-handover	handover.cost_faults	handover.py	kittest quiet_cost_line	0	the film's cost line is recorded quietly at every handover	0	ok
-handover	handover.routine_faults	handover.py	kittest routine_words	0	a routine (Sonnet) chat that writes over a quarter more than	0	ok
-handover	handover.floor_faults	handover.py	kittest startup_floor	0	two unused add-ons stay blocked in this project and no chat 	0	ok
-handover	handover.size_faults	handover.py	kittest handover_status_checks	0	a film's notes stay under 4,000 words and its handover under	0	ok
-handover	handover.push_faults	handover.py	kittest handover_status_checks	0	every chat sends Sam a push notification at its handover	0	ok
-handover	handover.ledger_faults	handover.py	kittest handover_status_checks	0	every chat logs its stage and Sam's notes; finished stages a	0	ok
-handover	handover.freeze_faults	handover.py	kittest finished_films_keep_their_bookmark	0	old-film loads never rise and every finished film keeps its 	0	ok
-handover	handover.sentence_faults	handover.py	kittest claude_md_sentences_never_lost	0	no CLAUDE.md sentence is lost	0	ok
-handover	handover.appcost_faults	handover.py	kittest app_cost_gap	0	each chat's own app cost figure is recorded beside the estim	0	ok
-handover	handover.fixpack_faults	handover.py	kittest fix_pack_named	0	a fixing chat is told to read the one-page fix pack	0	ok
-handover	handover.nocheck_faults	handover.py	kittest fix_names_its_check	0	a note marked fixed names the check that now catches it, or 	0	ok
-handover	handover.estimate_faults	handover.py	kittest estimate_checked_after_next_film	0	the 27 Nov savings estimate is checked against the next post	0	ok
-handover	handover.touch_faults	handover.py	kittest maps_on_big_files	0	the who-uses-this index is fresh and every big file opens wi	0	ok
-shared check	hookcheck.plan_faults	hookcheck.py	kittests_faces.hook_text_planned	0	Rule 75	34	ok
-shared check	horror_preflight.audit	horror_preflight.py	none	0	none	0	NO TEST
-shared check	housestyle.eye_faults	housestyle.py	kittests_faces.eyes_cut_to_the_outline,kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-body check	humancheck.send_faults	humancheck.py	kittests_body.body_send_gate,kittests_body.practice_mode,kittests_houseline.override_word	0	none	0	NO LABEL
-body check	humancheck.sendgate	humancheck.py	kittests_houseline.override_word	0	none	0	NO LABEL
-shared check	ink.bent_check	ink.py	none	0	none	0	NO TEST
-film only	islamocommunism.audits	islamocommunism.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	kitchecks.same_faults	kitchecks.py	kittests_body.crowd_pool,kittests_health.crowds_varied,kittests_drawing.nostamp_in_the_template	0	none	0	NO LABEL
-shared check	kitchecks.crowd_list_faults	kitchecks.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	NO LABEL
-shared check	kitinputs.pop_faults	kitinputs.py	kittests_body.pop_carried_off_edge,kittests_body.named_lines_shared_inputs_milburn	0	Rule 6	0	ok
-shared check	kitinputs.alone_audit	kitinputs.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	kitstamps.finish_gate	kitstamps.py	kittests_late_nov.kit_tests_rerun_only_what_changed	0	none	0	NO LABEL
-film only	leanout.car_faults	leanout.py	kittests_houseline.bump_test_bench_old_poses,kittests_body.body_check_shot4_v4,kittests_houseline.solid_check_shot4_v7	0	none	0	NO LABEL
-cost	ledger.check_film	ledger.py	kittests_late_nov.faults_said_once,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	Sam's Y	0	ok
-cost	ledger.appcost_faults	ledger.py	kittests_health.app_cost_gap	0	each chat's own app cost figure is recorded beside the estim	0	ok
-shared check	look.frame_faults	look.py	kittests_late_nov.look_one_step	0	none	0	NO LABEL
-shared check	lying_b.contact_faults	lying_b.py	none	0	none	0	NOT FOUND
-shared check	lying_b.body_faults	lying_b.py	none	0	none	0	NOT FOUND
-film only	midterminal.audits	midterminal.py	(named in a kit test)	0	none	0	NO LABEL
-film only	mossad_audio.limit_check	mossad_audio.py	none	0	none	0	NO TEST
-film only	mossad_audio.gate	mossad_audio.py	none	0	none	0	NO TEST
-shared check	moves.check_feet	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_facing	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_head	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_strike	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_reaction	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_on_floor	moves.py	none	0	none	0	NO TEST
-shared check	moves.check_gait	moves.py	none	0	none	0	NO TEST
-shared check	moves.audit	moves.py	none	0	none	0	NO TEST
-film only	netan_yahoo.audits	netan_yahoo.py	(named in a kit test)	0	none	0	NO LABEL
-film only	patriots2.check_apart	patriots2.py	none	0	none	0	NO TEST
-film only	patriots2.check_on_keys	patriots2.py	none	0	none	0	NO TEST
-film only	patriots3.audits	patriots3.py	(named in a kit test)	0	none	0	NO LABEL
-film only	patriots3_fx.lintel_bite	patriots3_fx.py	kittests_drawing.looks_at_the_shot_camera	0	none	0	NO LABEL
-film only	patriots4.audits	patriots4.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	people.colour_faults	people.py	kittests_handovers.rough_of_every_new_thing	0	Sam's Y	0	ok
-shared check	people.head_faults	people.py	kittests_body.crowd_head_installed,kittests_body.crowd_pool,kittests_body.tower_clipping	0	Sam, 26 Nov	0	ok
-shared check	places_outside.arched_gate	places_outside.py	none	0	none	0	NO TEST
-shared check	plan.front_faults	plan.py	kittests_body.named_lines_shared_inputs_milburn,kittests_body.plan_places_apart_and_flat_floors	0	Rule 38	34	ok
-film only	poker_mon.hit_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.lying_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.crater_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.table_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.clearance_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.hands_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.contact_check	poker_mon.py	none	0	Sam, 19 Oct	0	NO TEST
-film only	poker_mon.audits	poker_mon.py	(named in a kit test)	0	none	0	NO LABEL
-film only	polanski.audits	polanski.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	posecheck.gate_faults	posecheck.py	kittests_health.phone_size_poses	0	none	0	NO LABEL
-film only	power_crime.hidden_check	power_crime.py	none	0	Sam, 20 Oct	0	NO TEST
-pre-flight	preflight.picture_faults	preflight.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	NO LABEL
-pre-flight	preflight.gates	preflight.py	none	0	Rule 14	0	NO TEST
-pre-flight	preflight.acting_shot_faults	preflight.py	kittests_body.acting_rows_every_shot	0	Rule 74	0	ok
-pre-flight	preflight.gate_warnings	preflight.py	none	0	rule 74	0	NO TEST
-pre-flight	preflight.head_life_faults	preflight.py	none	0	Rule 74	0	NO TEST
-pre-flight	preflight.cast_faults	preflight.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 14	0	ok
-film only	prepper.audits	prepper.py	(named in a kit test)	0	none	0	NO LABEL
-film only	professional.check_plan	professional.py	none	0	none	34	NO TEST
-proposal route	propose.pack_faults	propose.py	kittests_body.dearest_things_named,kittests_proposals.proposal_route_hook	0	none	0	NO LABEL
-proposal route	propose.shape_faults	propose.py	kittests_proposals.plain_check_fields,kittests_proposals.proposal_route_hook,kittests_body.practice_mode	0	none	0	NO LABEL
-proposal route	propose.reply_faults	propose.py	kittests_body.practice_mode,kittests_proposals.guard_labelled_list,kittests_proposals.guard_one_correction	0	none	0	NO LABEL
-shared check	protest_tiers.crs_guard	protest_tiers.py	none	0	rule 30	0	NO TEST
-shared check	protest_tiers.audits	protest_tiers.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	rough.gate_faults	rough.py	kittests_handovers.rough_of_every_new_thing	0	rule 11	0	ok
-shared check	rough.board_gate	rough.py	kittests_health.board_gate_refusals,kittests_houseline.board_gate_milburn_reverse	0	Rule 11	0	ok
-film only	russiadent.check_plan	russiadent.py	none	0	none	34	NO TEST
-film only	russiadent.check_outfits	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.check_crowd	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.check_neck	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.check_mouths	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.check_closeups_seen_in_wides	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.audit_specs	russiadent.py	none	0	none	0	NO TEST
-film only	russiadent.audits	russiadent.py	(named in a kit test)	0	none	0	NO LABEL
-film only	satire_template.title_check	satire_template.py	none	0	none	0	NO TEST
-film only	satire_template.audits	satire_template.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	setcheck.moving_faults	setcheck.py	kittests_faces.moving_figures_against_the_set,kittests_drawing.townsfolk_not_in_the_house_walls,kittests_faces.moving_figures_per_shot	0	none	0	NO LABEL
-shared check	setcheck.film_faults	setcheck.py	kittests_faces.moving_figures_per_shot	0	rule 13	0	ok
-shared check	sets.portal_faults	sets.py	none	0	Rule 2	0	NO TEST
-shared check	sets.solids_faults	sets.py	none	0	rule 5	0	NO TEST
-film only	shocking.collision_faults	shocking.py	none	0	Sam, 18 Oct	0	NO TEST
-film only	shocking.frame_faults	shocking.py	(named in a kit test)	0	Sam, 18 Oct	0	ok
-film only	shocking.layering_faults	shocking.py	none	0	Sam, 18 Oct	0	NO TEST
-film only	shocking.item_faults	shocking.py	none	0	Sam, 18 Oct	0	NO TEST
-film only	shocking.audits	shocking.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	shoulder_tower.unison_faults	shoulder_tower.py	kittests_body.tower_not_in_unison	0	Sam, 28 Nov	0	ok
-shared check	sitting_b.armrest_faults	sitting_b.py	none	0	note 19	0	NOT FOUND
-shared check	sitting_c.check_frame	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.check_legs	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.check_back	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.check_no_sink	sitting_c.py	none	0	Rule 80	0	NOT FOUND
-shared check	sitting_c.check_balance	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.check_feet_planted	sitting_c.py	none	0	none	34	NOT FOUND
-shared check	sitting_c.audit	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.check_desk_still	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	sitting_c.audit_part2	sitting_c.py	none	0	none	0	NOT FOUND
-shared check	solid_seat.shoe_faults	solid_seat.py	kittests_drawing.shoe_shapes	0	Sam, 26 Nov	0	ok
-shared check	solid_seat.apart_faults	solid_seat.py	kittests_drawing.jacket_triangle,kittests_drawing.legs_apart_spread	0	Sam, 26 Nov	0	ok
-shared check	solid_seat.short_top_faults	solid_seat.py	kittests_drawing.short_top_hem	0	Sam, 26 Nov	0	ok
-shared check	solid_seat.leg_tone_faults	solid_seat.py	kittests_drawing.leg_tone	0	Sam, 26 Nov	0	ok
-shared check	solid_seat.rugged_faults	solid_seat.py	none	0	Sam, 26 Nov	0	NO TEST
-shared check	solid_seat.back_clip_faults	solid_seat.py	kittests_drawing.back_clip	0	Sam, 26 Nov	0	ok
-shared check	staging.gate	staging.py	kittests_body.staging_stills_milburn_replay,kittests_health.board_gate_refusals,kittests_houseline.board_gate_milburn_reverse	0	none	0	NO LABEL
-shared check	staging.render_gate	staging.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	NO LABEL
-shared check	subtitles.readable_faults	subtitles.py	kittests_faces.caption_check_at_delivered_speed,kittests_late_nov.subtitles_fit_where_made	0	Rule 62	0	ok
-film only	terfwarts.audits	terfwarts.py	(named in a kit test)	0	none	0	NO LABEL
-film only	thepark.audits	thepark.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	touch.stale_faults	touch.py	kittests_health.touch_index	0	none	0	NO LABEL
-film only	traitors.audits	traitors.py	(named in a kit test)	0	none	0	NO LABEL
-shared check	viewchecks.turn_faults	viewchecks.py	kittests_health.drawn_angle_every_film,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	none	0	NO LABEL
-shared check	viewchecks.shape_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	viewchecks.direction_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 16	0	ok
-shared check	viewchecks.hide_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 17	0	ok
-shared check	viewchecks.layer_faults	viewchecks.py	none	0	Rule 17	0	NO TEST
-shared check	viewchecks.solid_faults	viewchecks.py	(named in a kit test)	0	Rule 17	0	ok
-shared check	viewchecks.readability_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 18	2	ok
-shared check	views_b.check_arm3	views_b.py	none	0	none	0	NOT FOUND
-shared check	voices.script_check	voices.py	kittests_running.subtitle_starts_on_its_word,kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	voices.caption_check	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	80	NO LABEL
-shared check	voices.caption_start_check	voices.py	kittests_running.subtitle_starts_on_its_word,kittests_body.named_lines_shared_inputs_milburn	0	Rule 62	80	ok
-shared check	voices.bleep_check	voices.py	kittests_running.bleeps_every_swear,kittests_body.named_lines_shared_inputs_milburn	0	Rule 26	0	ok
-shared check	voices.mouth_check	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	voices.audit	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	voices.raw_faults	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	NO LABEL
-shared check	waivers.gate_faults	waivers.py	kittests_faces.exceptions_need_a_written_reason	0	Rule 13	0	ok
-shared check	waivers.look_faults	waivers.py	kittests_faces.house_look_and_lap,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	Rule 13	0	ok
-shared check	waivers.lap_faults	waivers.py	kittests_faces.house_look_and_lap,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	Rule 80	0	ok
-shared check	waivers.unseen_faults	waivers.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	NO LABEL
-shared check	walking_boat.unison_faults	walking_boat.py	kittests_body.boat_not_in_unison	0	Sam, 28 Nov	0	ok
-watcher	watcher.kit_faults	watcher.py	kittests_health.watcher_catches_last_weeks_four	0	none	0	NO LABEL
-watcher	watcher.wiring_faults	watcher.py	none	0	Sam's Y	0	NO TEST
-watcher	watcher.hook_faults	watcher.py	none	0	none	0	NO TEST
-watcher	watcher.ran_faults	watcher.py	kittests_body.tools_switched_on	0	none	0	NO LABEL
-rule (by hand)	rule 1	rulebook	none	0	rule 1	0	NO TEST
-rule	rule 3	rulebook	none	0	rule 3	0	NO TEST
-rule	rule 8	rulebook	none	0	rule 8	0	NO TEST
-rule	rule 10	rulebook	(rule status: judge)	0	rule 10	0	ok
-rule	rule 11	rulebook	shot_board_every_shot,board_gate_refusals,board_gate_milburn_reverse	0	rule 11	0	ok
-rule	rule 14	rulebook	none	0	rule 14	0	NO TEST
-rule	rule 24	rulebook	quiet_cost_line,cost_rows_reach_the_main_line	0	rule 24	0	ok
-rule	rule 26	rulebook	bleeps_every_swear	0	rule 26	0	ok
-rule (by hand)	rule 28	rulebook	none	0	rule 28	0	NO TEST
-rule	rule 38	rulebook	drawn_angle_every_film	0	rule 38	0	ok
-rule	rule 74	rulebook	acting_rows_every_shot,phone_size_poses,acting_notes_sent	0	rule 74	0	ok
-rule (by hand)	rule 86	rulebook	none	0	rule 86	0	NO TEST
-rule	rule 2	rulebook	none	0	rule 2	0	NO TEST
-rule	rule 13	rulebook	exceptions_need_a_written_reason,every_face_has_a_mouth,townsfolk_not_in_the_house_walls	0	rule 13	0	ok
-rule	rule 20	rulebook	held_prop_through_the_camera	0	rule 20	0	ok
-rule	rule 22	rulebook	none	0	rule 22	0	NO TEST
-rule (by hand)	rule 32	rulebook	tilt_at_chest_height,lying_and_pose_checks	0	rule 32	0	ok
-rule	rule 41	rulebook	hands_round_the_head,hands_in_sleeves,pose_gallery	0	rule 41	0	ok
-rule	rule 90	rulebook	kit_tests_per_film	0	rule 90	0	ok
-rule	rule 91	rulebook	learn_first	0	rule 91	0	ok
-rule	rule 92	rulebook	early_move_size	0	rule 92	0	ok
-rule	rule 93	rulebook	none	0	rule 93	0	NO TEST
-rule	rule 94	rulebook	crowd_variety_offered	0	rule 94	0	ok
-rule	rule 95	rulebook	drawn_frames_are_kept,hand_check_box_over_the_edge	0	rule 95	0	ok
-rule	rule 49	rulebook	facepick_extras_after_the_check,facepick_beard_from_any_front,agelines_by_measure_and_age	0	rule 49	0	ok
-rule	rule 50	rulebook	famous_face_size	0	rule 50	0	ok
-rule	rule 63	rulebook	(rule status: judge)	0	rule 63	0	ok
-rule	rule 65	rulebook	none	0	rule 65	0	NO TEST
-rule (by hand)	rule 77	rulebook	facepick_beard_from_any_front	0	rule 77	0	ok
-rule (by hand)	rule 78	rulebook	(rule status: judge)	0	rule 78	0	ok
-rule	rule 80	rulebook	standing_legs_straight_elbows_out,house_look_and_lap	0	rule 80	0	ok
-rule (by hand)	rule 83	rulebook	none	0	rule 83	0	NO TEST
-rule	rule S2	rulebook	grips_contacts_and_carry,held_prop_touches	0	rule S2	0	ok
-rule	rule S5	rulebook	eyes_cut_to_the_outline	0	rule S5	0	ok
-rule	rule S7	rulebook	house_look_once_in_pairs,house_look_and_lap	0	rule S7	0	ok
-rule	rule S8	rulebook	none	0	rule S8	0	NO TEST
-rule	rule S10	rulebook	none	0	rule S10	0	NO TEST
-rule	rule S12	rulebook	womens_builds	0	rule S12	0	ok
-rule	rule L1	rulebook	lying_shirt_and_nape,lying_neck_from_behind,lying_and_pose_checks	0	rule L1	0	ok
-rule	rule 5	rulebook	bump_test_bench_old_poses,solid_check_shot4_v7	0	rule 5	0	ok
-rule	rule 6	rulebook	critique_where_pops	0	rule 6	0	ok
-rule	rule 7	rulebook	none	0	rule 7	0	NO TEST
-rule	rule 16	rulebook	none	0	rule 16	0	NO TEST
-rule	rule 17	rulebook	solid_check_shot4_v7	0	rule 17	0	ok
-rule	rule 18	rulebook	none	0	rule 18	0	NO TEST
-rule	rule 19	rulebook	could_not_test_cover,could_not_test_readable	0	rule 19	0	ok
-rule	rule 57	rulebook	order_flip_mid_shot,near_thing_after_the_haze	0	rule 57	0	ok
-rule	rule 58	rulebook	none	0	rule 58	0	NO TEST
-rule	rule 59	rulebook	render_lock	0	rule 59	0	ok
-rule	rule 62	rulebook	subtitles_readable,subtitle_starts_on_its_word,finish_captions_by_default	0	rule 62	0	ok
-rule	rule 66	rulebook	render_leaves_no_old_file	0	rule 66	0	ok
-rule (by hand)	rule 67	rulebook	none	0	rule 67	0	NO TEST
-rule	rule 70	rulebook	finish_delivers_at_one_point_one,caption_check_at_delivered_speed	0	rule 70	0	ok
-rule (by hand)	rule 72	rulebook	cut_before_the_return,camera_feel	0	rule 72	0	ok
-rule	rule 75	rulebook	hook_text_planned	0	rule 75	0	ok
-rule	rule 85	rulebook	cost_watch_lines	0	rule 85	0	ok
-rule	rule 29	rulebook	none	0	rule 29	0	NO TEST
-rule (by hand)	rule 30	rulebook	dearest_things_named,handover_drops	0	rule 30	0	ok
-rule	rule 37	rulebook	sounds_and_references_kept	0	rule 37	0	ok
-rule	rule 43	rulebook	looks_at_the_shot_camera	0	rule 43	0	ok
-rule	rule 47	rulebook	nostamp_in_the_template	0	rule 47	0	ok
-rule	rule 48	rulebook	none	0	rule 48	0	NO TEST
-rule	rule 52	rulebook	follow_line_on_signoff	0	rule 52	0	ok
-rule	rule 61	rulebook	round_page	0	rule 61	0	ok
-rule (by hand)	rule 87	rulebook	none	0	rule 87	0	NO TEST
-rule (by hand)	rule 88	rulebook	none	0	rule 88	0	NO TEST
-rule	rule 89	rulebook	critique_record,critique_library,critique_closeups	0	rule 89	0	ok
-rule	rule S3	rulebook	hiss_heard_only_between_lines	0	rule S3	0	ok
-rule	rule S4	rulebook	none	0	rule S4	0	NO TEST
-rule	rule S9	rulebook	none	0	rule S9	0	NO TEST
-rule	rule S11	rulebook	none	0	rule S11	0	NO TEST
-rule (by hand)	rule Messages to me	rulebook	none	0	none	0	NOT FOUND
-rule (by hand)	rule Asking me before you go on	rulebook	none	0	none	0	NOT FOUND
-rule	rule Rules are permanent	rulebook	none	0	none	0	NOT FOUND
-rule (by hand)	rule Models and chats	rulebook	none	0	none	0	NOT FOUND
-rule (by hand)	rule The handover	rulebook	none	0	none	0	NOT FOUND
-rule (by hand)	rule Stopped drawings	rulebook	none	0	none	0	NOT FOUND
-rule	rule Drafts kept	rulebook	none	0	none	0	NOT FOUND
-rule (by hand)	rule Making the films	rulebook	none	0	none	0	NOT FOUND
+kind	check	where	kit tests that reach it	slowest s	serves	fault lines on record	real/meant answered	verdict
+hook	setup.sh	SessionStart	live hooks	0	the tools are installed and the newest main line is fetched 	0	0/0	ok
+hook	costwatch.py	UserPromptSubmit	kittest cost_watch_lines	0	every step of every chat is priced; amber and red are said a	0	0/0	ok
+hook	handover.py log	UserPromptSubmit	live saver	0	every message Sam types is saved to notes/ledger/sam/ and pu	0	0/0	ok
+hook	override.py prompt	UserPromptSubmit	kittest override_word	0	Sam's typed word "Override" skips the checks between him and	0	0/0	ok
+hook	plainwords.py learn	UserPromptSubmit	kittest plain_words_every_message	0	every reply to Sam is read for file names, labels, code and 	0	0/0	ok
+hook	ledger.py auto	Stop	kittest cost_rows_reach_the_main_line	0	every chat has a cost row with its steps, kinds and search r	0	0/0	ok
+hook	propose.py hook	Stop	kittest guard_one_correction	0	no change is put to Sam without the proposal route; every bl	0	0/0	ok
+hook	watcher.py stop	Stop	live hooks	0	every promise here is checked at the end of every reply; a d	0	0/0	ok
+hook	plainwords.py hook	Stop	kittest plain_words_every_message	0	every reply to Sam is read for file names, labels, code and 	0	0/0	ok
+hook	costwatch.py	PostToolUse	kittest cost_watch_lines	0	every step of every chat is priced; amber and red are said a	0	0/0	ok
+hook	notesteps.py	PostToolUse	kittest notes_step_counter	0	a note past 12 steps is asked what is stuck; past 20 it stop	0	0/0	ok
+hook	chainguard.py	PostToolUse	kittest chain_model_lock	0	every chat in the chain runs on the model its handover names	0	0/0	ok
+hook	finderwarn.py	PostToolUse	live finder	0	a chat that hand-searches a film's code before using the fin	0	0/0	ok
+hook	touch.py hook	PostToolUse	kittest touch_index	0	"what uses this, which checks rerun" is answered exactly in 	0	0/0	ok
+hook	humancheck.py sendgate	PreToolUse	kittest body_send_gate	0	no clip reaches Sam without a body check record, clean or ea	0	0/0	ok
+hook	modelguard.py	PreToolUse	live guard	0	no routine work (finish.py, a whole-film render, a splice) r	0	0/0	ok
+hook	triggerguard.py	PreToolUse	kittest scheduled_task_guard	0	no scheduled task starts a fresh chat on each firing (it get	0	0/0	ok
+hook	chainguard.py	PreToolUse	kittest chain_model_lock	0	every chat in the chain runs on the model its handover names	0	0/0	ok
+shared check	actcheck.face_faults	actcheck.py	kittests_body.face_measure_reads_settings	0	none	0	0/0	NO LABEL
+shared check	actcheck.gate	actcheck.py	kittests_proposals.acting_stops_animatic	0	none	0	0/0	NO LABEL
+shared check	acting.check_list	acting.py	(named in a kit test)	0	rule 74	0	0/0	ok
+film only	ad_vanced_notice.audits	ad_vanced_notice.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py	none	0	none	0	0/0	NO TEST
+shared check	audit.check_lines	audit.py	none	0	none	0	0/0	NO TEST
+film only	bayeux_story.gate	bayeux_story.py	none	0	none	0	0/0	NO TEST
+shared check	beardkit.check_sheet	beardkit.py	kittests_handovers.facepick_beard_from_any_front	0	none	0	0/0	NO LABEL
+shared check	bench_move_c.check_frame	bench_move_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	bench_move_d.name_faults	bench_move_d.py	none	0	none	0	0/0	NOT FOUND
+film only	blessed.gates_wide	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	0/0	NO LABEL
+film only	blessed.gates_at	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	Note 46	0	0/0	ok
+film only	blessed.gates_close	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	0/0	NO LABEL
+film only	blessed.gates2_head	blessed.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	Note 49	0	0/0	ok
+film only	blessed.touch_faults	blessed.py	(named in a kit test)	0	the who-uses-this index is fresh and every big file opens wi	0	0/0	ok
+film only	blessed.furniture_faults	blessed.py	(named in a kit test)	0	Sam, 13 Nov	0	0/0	ok
+film only	blessed_cast.eye_faults	blessed_cast.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	blessed_cast.mouth_faults	blessed_cast.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	blessed_checks.audits	blessed_checks.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	blessed_sets.gates	blessed_sets.py	kittests_handovers.people_from_a_description,kittests_handovers.places_from_a_description	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.build_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.crotch_faults	castsheet.py	kittests_houseline.standing_legs_part_in_the_kit,kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.seated_example_faults	castsheet.py	kittests_houseline.seated_r7_look	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.seated_look_faults	castsheet.py	kittests_houseline.seated_r7_look,kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.seated_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.teeth_faults	castsheet.py	kittests_body.castsheet_only_when_cast_changed,kittests_handovers.womens_builds	0	none	0	0/0	NO LABEL
+cast sheet	castsheet.judge_faults	castsheet.py	kittests_body.cast_judge_any_film,kittests_body.castsheet_only_when_cast_changed	0	Sam, 28 Nov	0	0/0	ok
+shared check	checks.check_mother	checks.py	none	0	none	0	0/0	NO TEST
+shared check	checks.check_daughter	checks.py	none	0	none	0	0/0	NO TEST
+shared check	clipcheck.solid_faults	clipcheck.py	(named in a kit test)	0	none	3	0/0	NO LABEL
+shared check	clipcheck.motion_faults	clipcheck.py	none	0	none	3	0/0	NO TEST
+shared check	clipcheck.order_faults	clipcheck.py	none	0	none	3	0/0	NO TEST
+shared check	clipcheck.flip_faults	clipcheck.py	kittests_drawing.order_flip_mid_shot	0	Rule 57	3	0/0	ok
+shared check	clipcheck.haze_faults	clipcheck.py	kittests_drawing.near_thing_after_the_haze	0	Rule 57	3	0/0	ok
+shared check	clipcheck.in_shot_faults	clipcheck.py	none	0	none	3	0/0	NO TEST
+shared check	cover.cover_faults	cover.py	none	0	none	0	0/0	NO TEST
+shared check	cover.readable_faults	cover.py	kittests_drawing.could_not_test_readable	0	none	0	0/0	NO LABEL
+shared check	cover.set_faults	cover.py	kittests_body.cover_angled_order,kittests_body.painter_orders_by_lens	0	none	0	0/0	NO LABEL
+critique	critique.check_sheet	critique.py	kittests_running.critique_redo_one_command	0	none	3	0/0	NO LABEL
+critique	critique.check_answer	critique.py	kittests_running.critique_each_fault_once,kittests_running.critique_record,kittests_handovers.critic_bench_scores	0	none	3	0/0	NO LABEL
+critique	critique.palette_faults	critique.py	kittests_running.critique_redo_one_command	0	none	3	0/0	NO LABEL
+film only	cryminister.title_check	cryminister.py	none	0	none	0	0/0	NO TEST
+film only	cryminister.audits	cryminister.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	cutmatch.check_cut	cutmatch.py	none	0	none	0	0/0	NO TEST
+shared check	ed.bent_check	ed.py	none	0	none	0	0/0	NO TEST
+film only	elder_swindon.audits	elder_swindon.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	elder_swindon_extras.vehicle_faults	elder_swindon_extras.py	none	0	none	0	0/0	NO TEST
+shared check	facehouse_c.dome_faults	facehouse_c.py	none	0	Rule 49	0	0/0	NOT FOUND
+shared check	facehouse_c.line_faults	facehouse_c.py	none	0	note 21	0	0/0	NOT FOUND
+shared check	facehouse_c.doll_faults	facehouse_c.py	none	0	note 20	0	0/0	NOT FOUND
+shared check	figure.audit_arm	figure.py	kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head,kittests_running.held_prop_touches	0	none	0	0/0	NO LABEL
+shared check	figure.check_feet_on	figure.py	none	0	none	0	0/0	NO TEST
+shared check	figure.check_seated	figure.py	none	0	none	0	0/0	NO TEST
+shared check	figure.check_on	figure.py	none	0	none	0	0/0	NO TEST
+shared check	figure.check_apart	figure.py	none	0	none	0	0/0	NO TEST
+render lock	film_engine.look_faults	film_engine.py	kittests_houseline.house_look_once_in_pairs	0	none	0	0/0	NO LABEL
+render lock	film_engine.check_mouths	film_engine.py	none	0	none	0	0/0	NO TEST
+shared check	filmkit.silhouette_audit	filmkit.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	filmkit.check_joints	filmkit.py	none	0	none	0	0/0	NO TEST
+shared check	filmkit.check_eyelines	filmkit.py	kittests_drawing.looks_at_the_shot_camera,kittests_faces.turned_eyes_on_target	0	none	0	0/0	NO LABEL
+shared check	filmkit.hiss_check	filmkit.py	kittests_drawing.hiss_heard_only_between_lines	0	none	0	0/0	NO LABEL
+shared check	freeze.cmd_check	freeze.py	none	0	none	0	0/0	NO TEST
+shared check	freeze.count_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	0/0	NO LABEL
+shared check	freeze.bookmark_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	0/0	NO LABEL
+shared check	grips.contact_faults	grips.py	kittests_running.grips_contacts_and_carry,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	none	0	0/0	NO LABEL
+film only	halo_no_no.audits	halo_no_no.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	handcheck.frame_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	none	0	0/0	NO LABEL
+shared check	handcheck.body_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	none	0	7/0	NO LABEL
+shared check	handcheck.head_faults	handcheck.py	kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant,kittests_running.held_over_or_behind_the_head	0	Rule 41	0	0/0	ok
+shared check	handcheck.held_faults	handcheck.py	kittests_running.held_prop_touches,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	none	0	0/0	NO LABEL
+shared check	handcheck.seam_faults	handcheck.py	kittests_running.shoulder_seam_caught,kittests_late_nov.hand_check_box_over_the_edge,kittests_late_nov.checks_read_what_is_meant	0	Rule 81	0	0/0	ok
+handover	handover.model_faults	handover.py	kittests_health.model_guard_stops_routine_on_opus	0	a Next line never joins Opus work with Sonnet work	0	0/0	ok
+handover	handover.kept_report_faults	handover.py	kittest kept_report_travels	0	a kept animatic or clean render has its body-check record be	0	0/0	ok
+handover	handover.draft_faults	handover.py	none	0	the latest animatic and its clean render are on GitHub	0	0/0	NO TEST
+handover	handover.crowd_offer_faults	handover.py	kittest crowd_variety_offered	0	a crowd built for a reason comes with an offer to Sam to var	0	0/0	ok
+handover	handover.acting_sent_faults	handover.py	kittest acting_notes_sent	0	acting notes go to Sam, shot by shot, after his answers to t	0	0/0	ok
+handover	handover.quick_faults	handover.py	none	0	handover end runs the quick film checks	0	0/0	NO TEST
+handover	handover.unrouted_faults	handover.py	none	0	a change that slipped the proposal route is named at handove	0	0/0	NO TEST
+handover	handover.rule_faults	handover.py	kittest rule_proofs_gate	0	no rule without a working check: every rule has its saved ba	0	0/0	ok
+handover	handover.shared_faults	handover.py	kittest move_to_shared_catches_film_fixes	0	a check fix written in one film's code stops the handover un	0	0/0	ok
+handover	handover.reach_faults	handover.py	kittest finder_reach_end_check	0	a chat that used the code finder and then changed code the f	0	0/0	ok
+handover	handover.kittest_gate_faults	handover.py	kittest kittest_red_twice_stops_handover	0	a kit test red at two handovers in a row, or unable to run, 	0	0/0	ok
+handover	handover.castsheet_faults	handover.py	kittest womens_builds	0	every woman in a cast is drawn on her own measured build and	0	0/0	ok
+handover	handover.branch_faults	handover.py	none	0	every branch with work off the main line is merged or named	0	0/0	NO TEST
+handover	handover.tag_faults	handover.py	kittests_late_nov.critique_saw_it_column	0	each of Sam's notes is tagged with the check that should hav	0	0/0	ok
+handover	handover.record_faults	handover.py	none	0	a pre-flight run leaves its check record	0	0/0	NO TEST
+handover	handover.cost_faults	handover.py	kittest quiet_cost_line	0	the film's cost line is recorded quietly at every handover	0	0/0	ok
+handover	handover.routine_faults	handover.py	kittest routine_words	0	a routine (Sonnet) chat that writes over a quarter more than	0	0/0	ok
+handover	handover.floor_faults	handover.py	kittest startup_floor	0	two unused add-ons stay blocked in this project and no chat 	0	0/0	ok
+handover	handover.size_faults	handover.py	kittest handover_status_checks	0	a film's notes stay under 4,000 words and its handover under	0	0/0	ok
+handover	handover.push_faults	handover.py	kittest handover_status_checks	0	every chat sends Sam a push notification at its handover	0	0/0	ok
+handover	handover.ledger_faults	handover.py	kittest handover_status_checks	0	every chat logs its stage and Sam's notes; finished stages a	0	0/0	ok
+handover	handover.freeze_faults	handover.py	kittest finished_films_keep_their_bookmark	0	old-film loads never rise and every finished film keeps its 	0	0/0	ok
+handover	handover.sentence_faults	handover.py	kittest claude_md_sentences_never_lost	0	no CLAUDE.md sentence is lost	0	0/0	ok
+handover	handover.appcost_faults	handover.py	kittest app_cost_gap	0	each chat's own app cost figure is recorded beside the estim	0	0/0	ok
+handover	handover.fixpack_faults	handover.py	kittest fix_pack_named	0	a fixing chat is told to read the one-page fix pack	0	0/0	ok
+handover	handover.nocheck_faults	handover.py	kittest fix_names_its_check	0	a note marked fixed names the check that now catches it, or 	0	0/0	ok
+handover	handover.estimate_faults	handover.py	kittest estimate_checked_after_next_film	0	the 27 Nov savings estimate is checked against the next post	0	0/0	ok
+handover	handover.touch_faults	handover.py	kittest maps_on_big_files	0	the who-uses-this index is fresh and every big file opens wi	0	0/0	ok
+shared check	hookcheck.plan_faults	hookcheck.py	kittests_faces.hook_text_planned	0	Rule 75	34	0/0	ok
+shared check	horror_preflight.audit	horror_preflight.py	none	0	none	0	0/0	NO TEST
+shared check	housestyle.eye_faults	housestyle.py	kittests_faces.eyes_cut_to_the_outline,kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+body check	humancheck.send_faults	humancheck.py	kittests_body.body_send_gate,kittests_body.practice_mode,kittests_houseline.override_word	0	none	0	0/0	NO LABEL
+body check	humancheck.sendgate	humancheck.py	kittests_houseline.override_word	0	none	0	0/0	NO LABEL
+shared check	ink.bent_check	ink.py	none	0	none	0	0/0	NO TEST
+film only	islamocommunism.audits	islamocommunism.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	kitchecks.same_faults	kitchecks.py	kittests_body.crowd_pool,kittests_health.crowds_varied,kittests_drawing.nostamp_in_the_template	0	none	0	0/0	NO LABEL
+shared check	kitchecks.crowd_list_faults	kitchecks.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	0/0	NO LABEL
+shared check	kitinputs.pop_faults	kitinputs.py	kittests_body.pop_carried_off_edge,kittests_body.named_lines_shared_inputs_milburn	0	Rule 6	0	0/0	ok
+shared check	kitinputs.alone_audit	kitinputs.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	kitstamps.finish_gate	kitstamps.py	kittests_late_nov.kit_tests_rerun_only_what_changed	0	none	0	0/0	NO LABEL
+film only	leanout.car_faults	leanout.py	kittests_houseline.bump_test_bench_old_poses,kittests_body.body_check_shot4_v4,kittests_houseline.solid_check_shot4_v7	0	none	0	0/0	NO LABEL
+cost	ledger.check_film	ledger.py	kittests_late_nov.check_record_times_each_check,kittests_late_nov.faults_said_once,kittests_drawing.nostamp_in_the_template	0	Sam's Y	0	0/0	ok
+cost	ledger.appcost_faults	ledger.py	kittests_health.app_cost_gap	0	each chat's own app cost figure is recorded beside the estim	0	0/0	ok
+shared check	look.frame_faults	look.py	kittests_late_nov.look_one_step	0	none	0	0/0	NO LABEL
+shared check	lying_b.contact_faults	lying_b.py	none	0	none	0	0/0	NOT FOUND
+shared check	lying_b.body_faults	lying_b.py	none	0	none	0	7/0	NOT FOUND
+film only	midterminal.audits	midterminal.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	mossad_audio.limit_check	mossad_audio.py	none	0	none	0	0/0	NO TEST
+film only	mossad_audio.gate	mossad_audio.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_feet	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_facing	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_head	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_strike	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_reaction	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_on_floor	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.check_gait	moves.py	none	0	none	0	0/0	NO TEST
+shared check	moves.audit	moves.py	none	0	none	0	0/0	NO TEST
+film only	netan_yahoo.audits	netan_yahoo.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	patriots3.audits	patriots3.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	patriots3_fx.lintel_bite	patriots3_fx.py	kittests_drawing.looks_at_the_shot_camera	0	none	0	0/0	NO LABEL
+film only	patriots4.audits	patriots4.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	people.colour_faults	people.py	kittests_handovers.rough_of_every_new_thing	0	Sam's Y	0	0/0	ok
+shared check	people.head_faults	people.py	kittests_body.crowd_head_installed,kittests_body.crowd_pool,kittests_body.tower_clipping	0	Sam, 26 Nov	0	0/0	ok
+shared check	places_outside.arched_gate	places_outside.py	none	0	none	0	0/0	NO TEST
+shared check	plan.front_faults	plan.py	kittests_body.named_lines_shared_inputs_milburn,kittests_body.plan_places_apart_and_flat_floors	0	Rule 38	34	0/0	ok
+film only	poker_mon.audits	poker_mon.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	polanski.audits	polanski.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	posecheck.gate_faults	posecheck.py	kittests_health.phone_size_poses	0	none	0	0/0	NO LABEL
+film only	power_crime.hidden_check	power_crime.py	none	0	Sam, 20 Oct	0	0/0	NO TEST
+pre-flight	preflight.picture_faults	preflight.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	0/0	NO LABEL
+pre-flight	preflight.gates	preflight.py	none	0	Rule 14	0	0/0	NO TEST
+pre-flight	preflight.acting_shot_faults	preflight.py	kittests_body.acting_rows_every_shot	0	Rule 74	0	0/0	ok
+pre-flight	preflight.gate_warnings	preflight.py	none	0	rule 74	0	0/0	NO TEST
+pre-flight	preflight.head_life_faults	preflight.py	none	0	Rule 74	0	0/0	NO TEST
+pre-flight	preflight.cast_faults	preflight.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 14	0	0/0	ok
+film only	prepper.audits	prepper.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	professional.check_plan	professional.py	none	0	none	34	0/0	NO TEST
+proposal route	propose.pack_faults	propose.py	kittests_body.dearest_things_named,kittests_proposals.proposal_route_hook	0	none	0	0/0	NO LABEL
+proposal route	propose.shape_faults	propose.py	kittests_proposals.plain_check_fields,kittests_proposals.proposal_route_hook,kittests_body.practice_mode	0	none	0	0/0	NO LABEL
+proposal route	propose.reply_faults	propose.py	kittests_body.practice_mode,kittests_proposals.guard_labelled_list,kittests_proposals.guard_one_correction	0	none	0	0/0	NO LABEL
+shared check	protest_tiers.crs_guard	protest_tiers.py	none	0	rule 30	0	0/0	NO TEST
+shared check	protest_tiers.audits	protest_tiers.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	rough.gate_faults	rough.py	kittests_handovers.rough_of_every_new_thing	0	rule 11	0	0/0	ok
+shared check	rough.board_gate	rough.py	kittests_health.board_gate_refusals,kittests_houseline.board_gate_milburn_reverse	0	Rule 11	0	0/0	ok
+film only	russiadent.audits	russiadent.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	satire_template.title_check	satire_template.py	none	0	none	0	0/0	NO TEST
+film only	satire_template.audits	satire_template.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	setcheck.moving_faults	setcheck.py	kittests_faces.moving_figures_against_the_set,kittests_drawing.townsfolk_not_in_the_house_walls,kittests_faces.moving_figures_per_shot	0	none	0	0/0	NO LABEL
+shared check	setcheck.film_faults	setcheck.py	kittests_faces.moving_figures_per_shot	0	rule 13	0	0/0	ok
+shared check	sets.portal_faults	sets.py	none	0	Rule 2	0	0/0	NO TEST
+shared check	sets.solids_faults	sets.py	none	0	rule 5	0	0/0	NO TEST
+film only	shocking.frame_faults	shocking.py	(named in a kit test)	0	Sam, 18 Oct	0	0/0	ok
+film only	shocking.audits	shocking.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	shoulder_tower.unison_faults	shoulder_tower.py	kittests_body.tower_not_in_unison	0	Sam, 28 Nov	0	0/0	ok
+shared check	sitting_b.armrest_faults	sitting_b.py	none	0	note 19	0	0/0	NOT FOUND
+shared check	sitting_c.check_frame	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.check_legs	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.check_back	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.check_no_sink	sitting_c.py	none	0	Rule 80	0	0/0	NOT FOUND
+shared check	sitting_c.check_balance	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.check_feet_planted	sitting_c.py	none	0	none	34	0/0	NOT FOUND
+shared check	sitting_c.audit	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.check_desk_still	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	sitting_c.audit_part2	sitting_c.py	none	0	none	0	0/0	NOT FOUND
+shared check	solid_seat.shoe_faults	solid_seat.py	kittests_drawing.shoe_shapes	0	Sam, 26 Nov	0	0/0	ok
+shared check	solid_seat.apart_faults	solid_seat.py	kittests_drawing.jacket_triangle,kittests_drawing.legs_apart_spread	0	Sam, 26 Nov	0	0/0	ok
+shared check	solid_seat.short_top_faults	solid_seat.py	kittests_drawing.short_top_hem	0	Sam, 26 Nov	0	0/0	ok
+shared check	solid_seat.leg_tone_faults	solid_seat.py	kittests_drawing.leg_tone	0	Sam, 26 Nov	0	0/0	ok
+shared check	solid_seat.rugged_faults	solid_seat.py	none	0	Sam, 26 Nov	0	0/0	NO TEST
+shared check	solid_seat.back_clip_faults	solid_seat.py	kittests_drawing.back_clip	0	Sam, 26 Nov	0	0/0	ok
+shared check	staging.gate	staging.py	kittests_body.staging_stills_milburn_replay,kittests_health.board_gate_refusals,kittests_houseline.board_gate_milburn_reverse	0	none	0	0/0	NO LABEL
+shared check	staging.render_gate	staging.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	0/0	NO LABEL
+shared check	subtitles.readable_faults	subtitles.py	kittests_faces.caption_check_at_delivered_speed,kittests_late_nov.subtitles_fit_where_made	0	Rule 62	0	0/0	ok
+film only	terfwarts.audits	terfwarts.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+film only	thepark.audits	thepark.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	touch.stale_faults	touch.py	kittests_health.touch_index	0	none	0	0/0	NO LABEL
+film only	traitors.audits	traitors.py	(named in a kit test)	0	none	0	0/0	NO LABEL
+shared check	viewchecks.turn_faults	viewchecks.py	kittests_health.drawn_angle_every_film,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	none	0	0/0	NO LABEL
+shared check	viewchecks.shape_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	viewchecks.direction_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 16	0	0/0	ok
+shared check	viewchecks.hide_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 17	0	0/0	ok
+shared check	viewchecks.layer_faults	viewchecks.py	none	0	Rule 17	0	0/0	NO TEST
+shared check	viewchecks.solid_faults	viewchecks.py	(named in a kit test)	0	Rule 17	0	0/0	ok
+shared check	viewchecks.readability_faults	viewchecks.py	kittests_body.named_lines_shared_inputs_milburn	0	Rule 18	2	0/0	ok
+shared check	views_b.check_arm3	views_b.py	none	0	none	0	0/0	NOT FOUND
+shared check	voices.script_check	voices.py	kittests_running.subtitle_starts_on_its_word,kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	voices.caption_check	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	80	0/0	NO LABEL
+shared check	voices.caption_start_check	voices.py	kittests_running.subtitle_starts_on_its_word,kittests_body.named_lines_shared_inputs_milburn	0	Rule 62	80	0/0	ok
+shared check	voices.bleep_check	voices.py	kittests_running.bleeps_every_swear,kittests_body.named_lines_shared_inputs_milburn	0	Rule 26	0	0/0	ok
+shared check	voices.mouth_check	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	voices.audit	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	voices.raw_faults	voices.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
+shared check	waivers.gate_faults	waivers.py	kittests_faces.exceptions_need_a_written_reason	0	Rule 13	0	0/0	ok
+shared check	waivers.look_faults	waivers.py	kittests_faces.house_look_and_lap,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	Rule 13	0	0/0	ok
+shared check	waivers.lap_faults	waivers.py	kittests_faces.house_look_and_lap,kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs	0	Rule 80	0	0/0	ok
+shared check	waivers.unseen_faults	waivers.py	kittests_drawing.nostamp_in_the_template,kittests_houseline.house_look_once_in_pairs,kittests_houseline.render_leaves_no_old_file	0	none	0	0/0	NO LABEL
+shared check	walking_boat.unison_faults	walking_boat.py	kittests_body.boat_not_in_unison	0	Sam, 28 Nov	0	0/0	ok
+watcher	watcher.kit_faults	watcher.py	kittests_health.watcher_catches_last_weeks_four	0	none	0	0/0	NO LABEL
+watcher	watcher.wiring_faults	watcher.py	none	0	Sam's Y	0	0/0	NO TEST
+watcher	watcher.hook_faults	watcher.py	none	0	none	0	0/0	NO TEST
+watcher	watcher.ran_faults	watcher.py	kittests_body.tools_switched_on	0	none	0	0/0	NO LABEL
+rule (by hand)	rule 1	rulebook	none	0	rule 1	0	0/0	NO TEST
+rule	rule 3	rulebook	none	0	rule 3	0	0/0	NO TEST
+rule	rule 8	rulebook	none	0	rule 8	0	0/0	NO TEST
+rule	rule 10	rulebook	(rule status: judge)	0	rule 10	0	0/0	ok
+rule	rule 11	rulebook	shot_board_every_shot,board_gate_refusals,board_gate_milburn_reverse	0	rule 11	0	0/0	ok
+rule	rule 14	rulebook	none	0	rule 14	0	0/0	NO TEST
+rule	rule 24	rulebook	quiet_cost_line,cost_rows_reach_the_main_line	0	rule 24	0	0/0	ok
+rule	rule 26	rulebook	bleeps_every_swear	0	rule 26	0	0/0	ok
+rule (by hand)	rule 28	rulebook	none	0	rule 28	0	0/0	NO TEST
+rule	rule 38	rulebook	drawn_angle_every_film	0	rule 38	0	0/0	ok
+rule	rule 74	rulebook	acting_rows_every_shot,phone_size_poses,acting_notes_sent	0	rule 74	0	0/0	ok
+rule (by hand)	rule 86	rulebook	none	0	rule 86	0	0/0	NO TEST
+rule	rule 2	rulebook	none	0	rule 2	0	0/0	NO TEST
+rule	rule 13	rulebook	exceptions_need_a_written_reason,every_face_has_a_mouth,townsfolk_not_in_the_house_walls	0	rule 13	0	0/0	ok
+rule	rule 20	rulebook	held_prop_through_the_camera	0	rule 20	0	0/0	ok
+rule	rule 22	rulebook	none	0	rule 22	0	0/0	NO TEST
+rule (by hand)	rule 32	rulebook	tilt_at_chest_height,lying_and_pose_checks	0	rule 32	0	0/0	ok
+rule	rule 41	rulebook	hands_round_the_head,hands_in_sleeves,pose_gallery	0	rule 41	0	0/0	ok
+rule	rule 90	rulebook	kit_tests_per_film	0	rule 90	0	0/0	ok
+rule	rule 91	rulebook	learn_first	0	rule 91	0	0/0	ok
+rule	rule 92	rulebook	early_move_size	0	rule 92	0	0/0	ok
+rule	rule 93	rulebook	none	0	rule 93	0	0/0	NO TEST
+rule	rule 94	rulebook	crowd_variety_offered	0	rule 94	0	0/0	ok
+rule	rule 95	rulebook	drawn_frames_are_kept,hand_check_box_over_the_edge	0	rule 95	0	0/0	ok
+rule	rule 49	rulebook	facepick_extras_after_the_check,facepick_beard_from_any_front,agelines_by_measure_and_age	0	rule 49	0	0/0	ok
+rule	rule 50	rulebook	famous_face_size	0	rule 50	0	0/0	ok
+rule	rule 63	rulebook	(rule status: judge)	0	rule 63	0	0/0	ok
+rule	rule 65	rulebook	none	0	rule 65	0	0/0	NO TEST
+rule (by hand)	rule 77	rulebook	facepick_beard_from_any_front	0	rule 77	0	0/0	ok
+rule (by hand)	rule 78	rulebook	(rule status: judge)	0	rule 78	0	0/0	ok
+rule	rule 80	rulebook	standing_legs_straight_elbows_out,house_look_and_lap	0	rule 80	0	0/0	ok
+rule (by hand)	rule 83	rulebook	none	0	rule 83	0	0/0	NO TEST
+rule	rule S2	rulebook	grips_contacts_and_carry,held_prop_touches	0	rule S2	0	0/0	ok
+rule	rule S5	rulebook	eyes_cut_to_the_outline	0	rule S5	0	0/0	ok
+rule	rule S7	rulebook	house_look_once_in_pairs,house_look_and_lap	0	rule S7	0	0/0	ok
+rule	rule S8	rulebook	none	0	rule S8	0	0/0	NO TEST
+rule	rule S10	rulebook	none	0	rule S10	0	0/0	NO TEST
+rule	rule S12	rulebook	womens_builds	0	rule S12	0	0/0	ok
+rule	rule L1	rulebook	lying_shirt_and_nape,lying_neck_from_behind,lying_and_pose_checks	0	rule L1	0	0/0	ok
+rule	rule 5	rulebook	bump_test_bench_old_poses,solid_check_shot4_v7	0	rule 5	0	0/0	ok
+rule	rule 6	rulebook	critique_where_pops	0	rule 6	0	0/0	ok
+rule	rule 7	rulebook	none	0	rule 7	0	0/0	NO TEST
+rule	rule 16	rulebook	none	0	rule 16	0	0/0	NO TEST
+rule	rule 17	rulebook	solid_check_shot4_v7	0	rule 17	0	0/0	ok
+rule	rule 18	rulebook	none	0	rule 18	0	0/0	NO TEST
+rule	rule 19	rulebook	could_not_test_cover,could_not_test_readable	0	rule 19	0	0/0	ok
+rule	rule 57	rulebook	order_flip_mid_shot,near_thing_after_the_haze	0	rule 57	0	0/0	ok
+rule	rule 58	rulebook	none	0	rule 58	0	0/0	NO TEST
+rule	rule 59	rulebook	render_lock	0	rule 59	0	0/0	ok
+rule	rule 62	rulebook	subtitles_readable,subtitle_starts_on_its_word,finish_captions_by_default	0	rule 62	0	0/0	ok
+rule	rule 66	rulebook	render_leaves_no_old_file	0	rule 66	0	0/0	ok
+rule (by hand)	rule 67	rulebook	none	0	rule 67	0	0/0	NO TEST
+rule	rule 70	rulebook	finish_delivers_at_one_point_one,caption_check_at_delivered_speed	0	rule 70	0	0/0	ok
+rule (by hand)	rule 72	rulebook	cut_before_the_return,camera_feel	0	rule 72	0	0/0	ok
+rule	rule 75	rulebook	hook_text_planned	0	rule 75	0	0/0	ok
+rule	rule 85	rulebook	cost_watch_lines	0	rule 85	0	0/0	ok
+rule	rule 29	rulebook	none	0	rule 29	0	0/0	NO TEST
+rule (by hand)	rule 30	rulebook	dearest_things_named,handover_drops	0	rule 30	0	0/0	ok
+rule	rule 37	rulebook	sounds_and_references_kept	0	rule 37	0	0/0	ok
+rule	rule 43	rulebook	looks_at_the_shot_camera	0	rule 43	0	0/0	ok
+rule	rule 47	rulebook	nostamp_in_the_template	0	rule 47	0	0/0	ok
+rule	rule 48	rulebook	none	0	rule 48	0	0/0	NO TEST
+rule	rule 52	rulebook	follow_line_on_signoff	0	rule 52	0	0/0	ok
+rule	rule 61	rulebook	round_page	0	rule 61	0	0/0	ok
+rule (by hand)	rule 87	rulebook	none	0	rule 87	0	0/0	NO TEST
+rule (by hand)	rule 88	rulebook	none	0	rule 88	0	0/0	NO TEST
+rule	rule 89	rulebook	critique_record,critique_library,critique_closeups	0	rule 89	0	0/0	ok
+rule	rule S3	rulebook	hiss_heard_only_between_lines	0	rule S3	0	0/0	ok
+rule	rule S4	rulebook	none	0	rule S4	0	0/0	NO TEST
+rule	rule S9	rulebook	none	0	rule S9	0	0/0	NO TEST
+rule	rule S11	rulebook	none	0	rule S11	0	0/0	NO TEST
+rule (by hand)	rule Messages to me	rulebook	none	0	none	0	0/0	NOT FOUND
+rule (by hand)	rule Asking me before you go on	rulebook	none	0	none	0	0/0	NOT FOUND
+rule	rule Rules are permanent	rulebook	none	0	none	0	0/0	NOT FOUND
+rule (by hand)	rule Models and chats	rulebook	none	0	none	0	0/0	NOT FOUND
+rule (by hand)	rule The handover	rulebook	none	0	none	0	0/0	NOT FOUND
+rule (by hand)	rule Stopped drawings	rulebook	none	0	none	0	0/0	NOT FOUND
+rule	rule Drafts kept	rulebook	none	0	none	0	0/0	NOT FOUND
+rule (by hand)	rule Making the films	rulebook	none	0	none	0	0/0	NOT FOUND
