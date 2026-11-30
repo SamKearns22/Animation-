@@ -66,3 +66,6 @@ For the record, I also don't see any of the changes you made with the journalist
 But frankly, I am definitely posting this at 5 o'clock, and that's in 20 minutes. So concentrate on the audio, and if there's nothing you can do in the face and get it rendered in that time, then we're just going to have to leave it.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T17:00:03
+I believe that we have an automatic process that the dialogue lines go through for audio fixing. Were they used in this scenario?
+
