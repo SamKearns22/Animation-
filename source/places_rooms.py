@@ -1013,19 +1013,14 @@ def solid(p, img, cam, a, t):
 
 # ------------------------------------------------------------------------------------------ a night room with people
 MOON_RGB = np.array([200, 214, 240], np.float32)
-MOON_HALO_PX = 70          # how far round a backlit figure the moonlit sky glows (px at 1080 wide)
 MOON_SKY = 0.55            # note 43 (Sam, 29 Nov): the whole opening is bright moonlit sky; he is dark against it
-MOON_RIM_PX = 5            # the width of the cold edge of light on the figure's outline
 
 
 def moon_behind(img, sil, hole, k=1.0, sky_only=False, sky=None):
     """A figure outside a window with the moon BEHIND them (The Patriot 5, note 39, Sam 29 Nov: "He is not producing
     light, but the light needs to be coming from around him"). sil: the figure's alpha (0-255); hole: the window's
-    opening (opening_mask). Three parts, all physical: (1) the night sky in the opening glows round the figure's
-    outline, brightest next to it (the moon just behind the head), never on the wall; (2) a thin cold rim on the
-    outline, strongest on top (the moon is high); (3) the front, turned away from the moon, gets only an even faint
-    lift so the eyes read, never a pool centred on the face. Returns the new picture (same mode as img)."""
-    from PIL import ImageFilter
+    opening (opening_mask); sky: where the sky shows (sky_mask). The moonlit sky glows evenly wherever it shows; the
+    figure is a dark shape against it (note 48: no halo, no rim). Returns the new picture (same mode as img)."""
     if k <= 0 or sil.max() == 0:
         return img
     mode = img.mode
@@ -1034,25 +1029,14 @@ def moon_behind(img, sil, hole, k=1.0, sky_only=False, sky=None):
     if sky_only:
         s = s * 0
     h = hole.astype(np.float32) / 255.0
-    r = MOON_HALO_PX * img.size[0] / 1080.0
-    blur = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))) / 255.0
-    halo = np.clip(blur * 2.2, 0, 1) * (1 - s) * h * k
-    er = max(1, int(round(MOON_RIM_PX * img.size[0] / 1080.0)))
-    inner = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(2 * er + 1))) / 255.0
-    below = np.zeros_like(s)
-    below[er * 2:] = s[:-er * 2]                         # the figure moved down: its top edge is where this is empty
-    top = np.clip(s - below, 0, 1)
-    rim = np.clip((s - inner) * 0.55 + top * 0.6, 0, 1) * h * k       # only what shows through the opening
-    if sky is not None:      # note 47 (Sam, 30 Nov): only the SKY glows; the bars and mesh against it stay dark and bold
-        hs = sky.astype(np.float32) / 255.0 * h            # (painted over, they read thin and pale from inside: a
-        halo = halo * hs                                   # different, smaller grate than from outside)
-    else:
-        hs = h
-    m = (halo * 0.55 + hs * k * MOON_SKY * (1 - s))[..., None]   # note 43: the WHOLE sky glows with the moon, not him
+    hs = h if sky is None else sky.astype(np.float32) / 255.0 * h   # note 47: only the SKY glows, bars stay dark
+    # note 48 (Sam, 30 Nov: "You've given the patriot a ghostly glow that I haven't asked for ... it's even clipping
+    # through the walls"): no halo hugging his outline and no pale rim on it. The rim was cut from his WHOLE drawing,
+    # the parts the sill hides included, and the opening's mask takes in the sill's top, so pale outlines of his
+    # hidden arms showed on the wall. Now the moon lights the sky alone, evenly; he is a plain dark shape against it,
+    # and nothing is added anywhere but the sky he does not cover (kittest no_glow_round_figure).
+    m = (hs * k * MOON_SKY * (1 - s))[..., None]
     rgb = rgb + (MOON_RGB - rgb) * m
-    rgb = rgb + (MOON_RGB - rgb) * (rim * 0.7)[..., None]
-    sh = s * h * k
-    rgb = rgb + (MOON_RGB - rgb) * (sh * 0.02)[..., None] + rgb * (sh * 0.04)[..., None]
     out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
     if mode == 'RGBA':
         out = out.convert('RGBA')

@@ -649,6 +649,7 @@ def shot6(t):
     bump = tuple(c * k for c in BEAT6)
     sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=NARROW6, bump=bump)   # the free hand talks
     sp.update(eyes6(u))                                              # in front of his face (note 19: eyes act)
+    sp['wide'] = max(sp.get('wide', 0.0), PC.EYE_REST + (PC.EYE_MID - PC.EYE_REST) * k)   # note 49: eyes widen with the hand beats
     ga, gb, ge = PC.gesture_at(u, beats=GEST6)
     w = (ga in TWO6) + ((gb in TWO6) - (ga in TWO6)) * ge            # 1: both hands talk; 0: the left on its bar
     if w > 0.01:
