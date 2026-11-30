@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 14.7% of a week; spent 15.93% (+1.23); 8 chats, 0 rounds, 27 notes, 4 repeated.**
+**Estimate 14.7% of a week; spent 16.14% (+1.44); 8 chats, 0 rounds, 30 notes, 5 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -26,32 +26,30 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-11-30 | 8e81bc8c | est | opus | round |  | 2.26 |  | 2 | 1 |
 | 2026-11-30 | 4f6751af | est | sonnet | animatic |  | 0.17 |  | 11 | 0 |
 | 2026-11-30 | 318d943a | est | opus | fix |  | 2.9 |  | 14 | 3 |
-| 2026-11-30 | 4257ceb0 | est | opus | auto |  | 0.73 |  | 0 | 0 |
+| 2026-11-30 | 4257ceb0 | est | opus | notes |  | 0.94 |  | 3 | 1 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-29 6babd794 (auto): 5 steps, history 61k at the end; start-up reading 56.7%, Claude's words (thinking and writing) 22.1%, reading notes 11.7%, tool search 6%, app tools (chats, files sent) 3.2%, messages and reminders 0.2%
 - 2026-11-29 ea7cb424 (auto): 137 steps, history 261k at the end; Claude's words (thinking and writing) 34.2%, tool search 19.9%, start-up reading 17.5%, messages and reminders 6.3%, pictures 5.4%, renders 5.1%, film-file search 4.8%, app tools (chats, files sent) 4.8%, small shell commands (listing, moving, copying) 1.2%, page.py 0.5%, reading chat records 0.2%
 - 2026-11-29 aa9809b4 (auto): 51 steps, history 134k at the end; Claude's words (thinking and writing) 28.4%, messages and reminders 19.9%, start-up reading 18%, tool search 12.3%, pictures 9.8%, film-file search 3.8%, small shell commands (listing, moving, copying) 2.4%, renders 2.3%, page.py 1.3%, running checks and tools 1.1%, helper results 0.8%
 - 2026-11-30 1ea51afe (auto): 322 steps, history 431k at the end; Claude's words (thinking and writing) 34.3%, messages and reminders 24.7%, tool search 17%, start-up reading 8.3%, pictures 5.4%, film-file search 3.2%, running checks and tools 1.7%, small shell commands (listing, moving, copying) 1.5%, renders 1.1%, app tools (chats, files sent) 0.5%, edit results 0.5%, whole-file .py read 0.4%, page.py 0.3%, routine 0.3%, reading kit code 0.3%, reading notes 0.2%, tool lookups 0.1%
-- 2026-11-30 4257ceb0 (auto): 66 steps, history 135k at the end; Claude's words (thinking and writing) 30.4%, tool search 22.2%, start-up reading 21.9%, pictures 7.2%, messages and reminders 7.1%, small shell commands (listing, moving, copying) 3.7%, page.py 2.4%, whole-file .py read 2.2%, reading kit code 1.6%, app tools (chats, files sent) 1.2%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-11-29 6babd794 (auto): start-up floor 68.4%, Claude's words 20.6%, new writes 10.5%, carried history 0.5%. Biggest origins: start-up floor 68.4%, Claude's words 26.7%, result: tool search 3.1%. Leftover 0%
 - 2026-11-29 ea7cb424 (auto): carried history 33.7%, Claude's words 25.8%, start-up floor 21.2%, new writes 19.3%. Biggest origins: Claude's words 41.6%, start-up floor 21.2%, result: tool search 16.3%. Leftover 0%
 - 2026-11-29 aa9809b4 (auto): carried history 28.6%, new writes 28.3%, Claude's words 23.2%, start-up floor 19.9%. Biggest origins: Claude's words 32.8%, messages and reminders 23%, start-up floor 20.8%. Leftover 0%
 - 2026-11-30 1ea51afe (auto): carried history 52.3%, new writes 23.9%, Claude's words 15.1%, start-up floor 8.7%. Biggest origins: Claude's words 35.9%, messages and reminders 25.9%, result: tool search 19%. Leftover 0%
-- 2026-11-30 4257ceb0 (auto): start-up floor 29.4%, Claude's words 26.8%, new writes 24.2%, carried history 19.6%. Biggest origins: Claude's words 40.9%, start-up floor 29.4%, result: tool search 11.6%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 14% of the film (2.16% of a week over 5 chats: start 2.16, re-learning 0.00; 0.43% a chat; step-1 context re-read is 17% of a chat on average).
+A new chat's start and re-learning cost 9% of the film (1.48% of a week over 4 chats: start 1.48, re-learning 0.00; 0.37% a chat; step-1 context re-read is 15% of a chat on average).
 - 2026-11-29 6babd794: step-1 context 56k; first real work at step 2 (0.08% of a week); read before it: story/status.md 0.7k
 - 2026-11-29 ea7cb424: step-1 context 58k; first real work at step 65 (0.43% of a week); read before it: guides/job-packs.md 2.9k, notes/_template.md 1.5k, guides/satire.md 1.4k, /home/user/Animation-/references/faces/huw-edwards/02-front-sky.jpg 1.6k, /tmp/claude-0/fp/m.jpg 1.6k, /home/user/Animation-/references/faces/huw-edwards/facepick-sheet.jpg 1.6k
 - 2026-11-29 aa9809b4: step-1 context 53k; first real work at step 7 (0.06% of a week); read before it: /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-two.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-huw.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-jour.jpg 1.6k
 - 2026-11-30 1ea51afe: step-1 context 44k; first real work at step 64 (0.91% of a week); read before it: source/turnhead.py 3.9k, /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/faces.jpg 3.2k, source/views_d.py 2.8k, source/faces.py 2.7k, notes/ledger/sam/w3xnzebj.md 2.7k, source/disgraced.py 2.5k
-- 2026-11-30 4257ceb0: step-1 context 53k; first real work at step 62 (0.68% of a week); read before it: /root/.cache/look/look.png 3.2k, /tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/bleed4.5.png 3.2k, source/page.py 1.9k, notes/learn/disgraced/sam-collar-bleed-30nov.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/c45.png 1.6k, source/voices.py 2k
 
 ## Repeated notes (what would have caught them)
 - acting below Milburn's standard: blank faces, unseen nods | acting.face_faults and movesize on the film (it acted outside the moves kit)
 - N4 Huw's lip | a check on the closed mouth's slant and hook (now huw_closed_mouth_level)
 - S1 collar white bleed | shirt colour outside the flap's outline
 - S2 hair edge gap and stray tick | an unbroken inked hair/skin border, no loose ink
+- S1 collar white bleed | far_collar_flap_no_bleed (shirt white beside the flap)
