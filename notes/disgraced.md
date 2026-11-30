@@ -101,4 +101,9 @@ Override (Sam, 29 Nov, chat 2 end): handover check's 41-minute shared kit-test r
 - Next (Opus, medium): chat 8 fixes S1-S3 above, sends stills; then (Sonnet, medium) the animatic 4 (render recipe in chat 6's handover; finish.py --film disgraced), every-frame watch offer first. If Sam has notes on the stills instead: Opus, medium.
 - Open: animatic body-check report never written; pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file over 4,000 words.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 15.93% of a week (2026-11-30)
+
+## Story post (chat 10, 30 Nov): animations/huwbris-story.mp4 (3.8 s), Hook Text "Tonight's Film: Huwbris" (Sam's words)
+- Shot 1 exactly (two-shot, slow zoom, Huw's chin up on "paedophile"), no subtitles, Sam's take j1 cleaned (takes.clean) with line 1's lips and beats retimed to its heard words: source/disgraced_story.py. Body check clean. The film itself is unchanged (still on stand-in times; S2-S4 open).
+- Branches named (logs and settings only, nothing of Huwbris's): claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 16.45% of a week (2026-11-30)
