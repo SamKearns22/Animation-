@@ -216,19 +216,20 @@ def _pose_hips(sx):          # fists on the lid's bottom corners: indignant
 LEAN = {1: 5, 2: 10, 3: 14, 4: 18, 5: 22, 6: 26}
 
 def _pose_lap(sx):          # seated, hands resting on the thighs (drawn in front of the screen)
-    return (sx * (HW - 4), 220, 0), (sx * (HW + 40), 330, 50), (sx * 150, BOT - 14, 190)
+    return (sx * (HW - 14), 230, 0), (sx * (HW + 40), 400, 40), (sx * 150, LAP - 20, 110)   # hands resting on the seat beside the thighs, under the page
 
 
 def _pose_chest(sx):        # both hands pressed to its chest: over the page's middle (line 2, "serious")
-    return (sx * (HW - 4), 230, 0), (sx * (HW + 30), 380, 110), (sx * 70, 260, 120)
+    return (sx * (HW - 4), 250, 0), (sx * (HW + 30), 420, 110), (sx * 90, 370, 120)   # on the page's blank lower half
 
 
 def _pose_note(sx):         # holding the note out to her with both hands (line 10)
-    return (sx * (HW - 4), 250, 0), (sx * (HW - 10), 400, 170), (sx * 60, 330, 330)
+    return (sx * (HW - 14), 250, 0), (sx * (HW + 60), 380, 80), (sx * (HW + 200), 330, 220)   # out to her (far hand)
 
 
+LAP = BOT + 92               # the seat's top: the thighs (half width 48) lie on it, the lid's edge on them
 SEAT_H = 230                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
-FRONT_POSES = {'lap', 'chest', 'note'}      # arms that cross in front of the screen: drawn after it
+FRONT_POSES = {'chest'}      # arms that cross in front of the screen: drawn after it
 
 POSES = {'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
 
@@ -263,11 +264,51 @@ class Rig:
     def _leg3(self, sx):
         o = self.stance
         if self.seated:     # the lid's bottom edge on the seat; thighs forward along the seat, shins down (SEAT_H)
-            return (sx * 62, BOT, 20), (sx * 70, BOT + 6, 220), (sx * 66, BOT + SEAT_H - 34, 236)
+            return (sx * 64, BOT + 44, 10), (sx * 72, BOT + 52, 230), (sx * 68, LAP + SEAT_H - 34, 250)   # the lid stands on its lap
         return (sx * 62, BOT + 6, 0), (sx * (66 + o * 0.6), BOT + 230, 6), (sx * (62 + o), BOT + 440, 0)
 
     # one leg: limbs.py's own leg shape (thigh, knee, calf, ankle widths), through the projected joints
+    def _tube(self, p, a, b, w0, w1, cap_b=False):
+        a, b = np.array(a, float), np.array(b, float)
+        d = b - a
+        L = np.hypot(*d) or 1.0
+        n = np.array([-d[1], d[0]]) / L
+        pts = [a + n * w0, b + n * w1, b - n * w1, a - n * w0]
+        B.Pen.poly(p, [tuple(q) for q in pts], TROUSERS, INK, 2.6)
+        if cap_b:                                         # the round knee: a disc over the joint, outline outside only
+            B.Pen.ell(p, b[0], b[1], w1 + 2, w1 + 2, TROUSERS, INK, 2.6)
+            B.Pen.poly(p, [tuple(a + n * (w0 - 2.5) + d * 0.02), tuple(b + n * (w1 - 2.5)),
+                           tuple(b - n * (w1 - 2.5)), tuple(a - n * (w0 - 2.5) + d * 0.02)], TROUSERS, None)
+
+    def _seated_leg(self, p, sx):
+        hip, knee, ankle = (_view(q, self.yaw)[0] for q in self._leg3(sx))
+        self._tube(p, knee, ankle, 38, 27)                # the shin hangs from the knee
+        self._shoe(p, sx)
+        self._tube(p, hip, knee, 48, 40, cap_b=True)      # the thigh over it, ending in the round knee
+
+    def _shoe(self, p, sx):
+        ax, ay, az = self._leg3(sx)[2]
+        prof = [(-30, -6), (-30, 34), (92, 34), (100, 24), (86, 8), (40, 0), (14, -10)]   # (along, down): heel to toe
+        pts = [_view((ax + bx, ay + dy, az + dz), self.yaw)[0] for bx in (-26, 26) for dz, dy in prof]
+        hull = _hull([tuple(round(c, 2) for c in q) for q in pts])
+        B.Pen.poly(p, curve(hull, 3), SHOE, INK, 2.4)
+
+    def _chair(self, p):
+        """The claimant's blue cantilever chair (Sam's photo 1): blue seat, chrome tube running down from the seat's
+        front to the floor and back along it. The big screen hides the back rest."""
+        y0, fl = LAP, LAP + SEAT_H
+        V = lambda x, y, z: _view((x, y, z), self.yaw)[0]          # noqa: E731
+        for sx in (1, -1):                                          # far tube first
+            x = sx * 120
+            B.Pen.line(p, [V(x, y0 + 14, 230), V(x, y0 + 60, 250), V(x, fl - 4, 240), V(x, fl - 4, -60)], INK, 9.5)
+            B.Pen.line(p, [V(x, y0 + 14, 230), V(x, y0 + 60, 250), V(x, fl - 4, 240), V(x, fl - 4, -60)],
+                       (196, 200, 206), 6.0)
+        seat = [V(x, y, z) for x in (-140, 140) for y in (y0 - 6, y0 + 22) for z in (-40, 250)]
+        B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in seat]), (62, 98, 176), INK, 2.4)
+
     def _leg(self, p, sx):
+        if self.seated:
+            return self._seated_leg(p, sx)
         hip, knee, ankle = (np.array(_view(q, self.yaw)[0]) for q in self._leg3(sx))
         u = np.linspace(0, 1, 40)[:, None]
         spine = (1 - u) ** 2 * hip + 2 * (1 - u) * u * (2 * knee - (hip + ankle) / 2) + u ** 2 * ankle
@@ -357,6 +398,8 @@ class Rig:
         p = B.Pen(img, cam)
         limbs.NOJOIN[0] = True                     # the arms come from behind the lid's edge, not out of a body
         try:
+            if self.seated:
+                self._chair(p)
             if 45 <= self.yaw % 360 <= 135:               # side view (facing our right): far arm, legs, lid, near arm
                 self._arm(p, 1)                    # (its +x side is the far one from this side)
                 for sx in (1, -1):
@@ -450,14 +493,12 @@ if __name__ == '__main__' and len(sys.argv) >= 3 and sys.argv[1] == 'talk':
 
 def seated_test(out):
     """The screen seated on a plain seat block, turned so the page reads (the two-shot's risk: side-on it is a stick)."""
-    tiles = [(35, 0, 'lap', None), (35, LEAN[3], 'chest', None), (35, LEAN[3], 'note', 'lap'), (35, LEAN[6], 'open', None)]
+    tiles = [(35, 0, 'lap', None), (35, LEAN[3], 'chest', None), (35, LEAN[3], 'lap', 'note'), (35, LEAN[6], 'open', None)]
     img = Image.new('RGBA', (700 * len(tiles), 1000), (238, 234, 226, 255))
     for i, (yaw, lean, pose, pose_r) in enumerate(tiles):   # the note in the near hand only: the far one
         # reaching towards her ran end-on to the camera (forearm 48 of 152)
         cam = Cam(350 + 700 * i, 560, 0.62)
         p = B.Pen(img, cam)
-        seat = [_view((x, BOT + 4, z), yaw)[0] for x, z in ((-150, -40), (150, -40), (150, 260), (-150, 260))]
-        B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in seat]), (60, 96, 170), INK, 2.4)
         Rig(yaw, lean, pose, pose_r=pose_r, seated=True).draw(img, cam)
     img.convert('RGB').save(out, quality=90)
     return out
