@@ -64,3 +64,6 @@ Please expend 2% of a week more on this task and then stop, leaving a handover n
 ### 2026-11-30T20:23:03
 We are still on 93% of my week :) maybe I'll just tell you when you're on 95%
 
+### 2026-11-30T20:27:55
+Please ensure it has legs/butt/lower body complaint with our up to date sitting kit
+
