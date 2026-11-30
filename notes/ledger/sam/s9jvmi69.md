@@ -6,3 +6,6 @@ Please post Disgraced acting notes and then describe the acting shown in Animati
 ### 2026-11-30T10:13:27
 How would you make facial expressions act in this film?
 
+### 2026-11-30T10:17:33
+Implement the changes you've suggested in your last few responses.
+
