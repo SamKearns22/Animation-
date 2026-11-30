@@ -254,7 +254,7 @@ MOODS = {
     'irritated': dict(lid4=0.2, brow_up=0.0, frown=0.11, squint=0.35, corners=-0.6),
     'apologetic': dict(lid4=0.12, brow_up=0.055, frown=-0.06, corners=-0.6, squint=0.0),
     # round 3 note 2: the journalist's last look at Huw, one eyebrow cocked (the near brow high), lids heavy, mouth down
-    'cocked brow': dict(lid4=0.3, brow_up=(0.24, -0.02), frown=0.0, corners=-0.8),
+    'cocked brow': dict(lid4=0.3, brow_up=(0.09, -0.035), frown=0.0, corners=-0.8),
     'firm': dict(lid4=0.12, frown=0.055, squint=0.3, corners=-0.6),                     # the line again, harder
     'disbelief': dict(lid4=0.0, brow_up=0.05, frown=-0.015, corners=-0.7),             # "legacy ... accomplished"
     'exasperated': dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6),           # "Okay, Huw, say it with me"

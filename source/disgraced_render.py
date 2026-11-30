@@ -22,7 +22,8 @@ def _draw(i):
     import humancheck as HC
     HC.frame_begin()
     t = i / FPS
-    px = D.frame_at(t).convert('RGB').tobytes()
+    import house_look                       # rule S7: the paper look on every drawing, once, before captions (film_engine does this; this render missed it until Sam asked, 30 Nov)
+    px = house_look.apply(D.frame_at(t)).convert('RGB').tobytes()
     return px, HC.frame_end(t)
 
 
