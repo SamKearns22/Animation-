@@ -6,7 +6,7 @@ both seated in the sitting kit's 'armchair, head level'. Voices, timing and move
 MAP
   frame(view, who_at) ... one view painted with the people seated: [(who, x metres, depth metres, turn degrees)]
   stills ................ the three views: python3 source/disgraced.py stills OUT_DIR
-  LINES, SHOTS .......... the script on STAND-IN times (no takes yet; retime from Sam's takes: words.py)
+  LINES, SHOTS .......... the script retimed to Sam's takes (TAKES, _retime: chat 9); voice_track(out) lays them as one sound
   state(who, t) ......... one person's pose, mouth, blink, eyes at t (acting list: notes/disgraced.md)
   frame_at(t) ........... the picture at t (no quick looks, Sam 29 Nov: whole-film looks are animatics only, finish.py)
   caption_at(t) ......... the subtitle at t (rule 62)
@@ -53,9 +53,56 @@ LINES = [
 SHOTS = [('two', 0.0, 3.8), ('huw', 3.8, 5.9), ('jour', 5.9, 7.9), ('huw', 7.9, 10.4), ('jour', 10.4, 14.2),
          ('huw', 14.2, 19.9), ('two', 19.9, 32.2), ('huw', 32.2, 35.4), ('two', 35.4, 37.0)]
 DUR = 37.0
+
+# ---- Sam's takes (30 Nov; chat 9 heard them, words.py): one per line in script order. The lines are laid one after
+# another with the stand-in's pauses between them (the acting list's beats), "Broadcaster." still 0.5 s after
+# "Paedophile." starts (N9) and the small silence before the last line kept; the cuts move with the lines.
+TAKES = ['j1', 'h1', 'j2', 'h8', 'j3', 'h2', 'j4', 'h3', 'j5', 'h4', 'j6', 'h5', 'j7', 'h6', 'h7']
+SAID = {0: 'Huw, would you describe yourself as a paedophile?', 2: "That's not what I asked.",       # the takes' words
+        4: 'I asked you if you consider yourself a paedophile.'}                                    # where they differ
+OVERLAP_AFTER = 0.5
+HEARD = {}     # line index -> [(start, end, word)] on the film's clock
+
+
+def take_path(i):
+    import os
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', f'disgraced-{TAKES[i]}.m4a')
+
+
+def _retime():
+    global DUR
+    import words as WD
+    old = [(ln['start'], ln['end']) for ln in LINES]
+    for i, ln in enumerate(LINES):
+        ws = WD.times(take_path(i))
+        a0, a1 = ws[0][0], ws[-1][1]
+        if i == 0:
+            st = old[0][0]
+        elif i == 13:                                    # N9: Huw's "Broadcaster." over the end of "Paedophile."
+            st = LINES[12]['start'] + OVERLAP_AFTER
+        else:
+            prev_end = max(x['end'] for x in LINES[:i])
+            st = prev_end + max(0.25, old[i][0] - max(e for _, e in old[:i]))
+        ln.update(start=round(st, 3), end=round(st + a1 - a0, 3), take=TAKES[i], take_from=a0, take_to=a1)
+        ln['text'] = SAID.get(i, ln['text'])
+        HEARD[i] = [(st + x - a0, st + y - a0, w) for x, y, w in ws]
+    anchors = [(0.0, 0.0)] + [(o[0], ln['start']) for o, ln in zip(old, LINES)]
+    end_new = max(ln['end'] for ln in LINES) + (DUR - max(e for _, e in old))
+    anchors.append((DUR, end_new))
+
+    def remap(t):
+        for (x0, y0), (x1, y1) in zip(anchors, anchors[1:]):
+            if x0 <= t <= x1:
+                return y0 + (y1 - y0) * (t - x0) / (x1 - x0 or 1)
+        return t
+    SHOTS[:] = [(n, round(remap(t0), 3), round(remap(t1), 3)) for n, t0, t1 in SHOTS]
+    DUR = round(end_new, 3)
+
+
+_retime()
 WHO = {'j': 'journalist', 'h': 'huw'}
-TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])])] for w in 'jh'}
+import words as _WD          # noqa: E402
+TRACK = {w: sorted(x for i, ln in enumerate(LINES) if ln['who'] == w for x in _WD.track(HEARD[i])) for w in 'jh'}
 BLINKS = {w: F.blinks(7 if w == 'j' else 11, 0.5, DUR, talking=True) for w in 'jh'}
 
 
@@ -193,6 +240,14 @@ def word_at(n, words, k=1):
     """When line n reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by their
     length, as the lips are (mouths.track); Sam's takes replace this."""
     ln = LINES[n - 1]
+    heard = HEARD.get(n - 1, [])                      # Sam's take: the real moment the word is said (chat 9)
+    bare = [w.strip('.,?!').lower() for w in words.split()]
+    seen = 0
+    for i in range(len(heard)):
+        if [x[2].strip('.,?!').lower() for x in heard[i:i + len(bare)]] == bare:
+            seen += 1
+            if seen == k:
+                return heard[i][0]
     ws = ln['text'].split()
     want = words.split()
     lens = [len(w) + 1 for w in ws]
@@ -339,3 +394,22 @@ if __name__ == '__main__':
 def picture(t):
     """the critique tool asks a film for its frame by this name"""
     return frame_at(t)
+
+
+def voice_track(out):
+    """Sam's takes laid on the film's clock (each trimmed to its words, a breath either side), mixed to one track
+    DUR long, evened in loudness (chat 9, animatic 4)."""
+    import subprocess
+    args, parts = [], []
+    for i, ln in enumerate(LINES):
+        a0, a1 = max(0.0, ln['take_from'] - 0.08), ln['take_to'] + 0.2
+        ms = int(round((ln['start'] - (ln['take_from'] - a0)) * 1000))
+        args += ['-i', take_path(i)]
+        parts.append(f'[{i}:a]atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono,'
+                     f'loudnorm=I=-18:TP=-2,afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.05:.3f}:d=0.05,adelay={ms}[v{i}]')
+    mix = ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,apad,atrim=0:{DUR}[out]'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args + ['-filter_complex', ';'.join(parts + [mix]),
+                    '-map', '[out]', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', out], check=True)
+    return out
+
+HOOK = ('Huw Edwards GRILLED', {'y': 330, 'until': 3.6})   # Sam's Hook Text (30 Nov, his words and capitals); above the heads
