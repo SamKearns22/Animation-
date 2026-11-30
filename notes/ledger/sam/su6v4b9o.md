@@ -16,3 +16,7 @@ However, I do like the clean line style and shape, I just think it needs a littl
 ### 2026-11-30T12:03:20
 This is really good for Huw. It has the clear line style but also shows some lip.
 
+### 2026-11-30T12:17:54
+He does a similar chin lift later on in the film as well, where there's a bit too much neck. So apply your fix throughout.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
