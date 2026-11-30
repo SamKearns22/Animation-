@@ -4040,79 +4040,79 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.9,
+   "cost": 1.48,
    "src": "estimate",
    "sid": "session_01GznaATwT1tMiwoH5KKiUJE",
-   "steps": 81,
-   "hist_k": 229,
+   "steps": 108,
+   "hist_k": 258,
    "kinds": {
-    "film-file search": 5.1,
-    "tool search": 19.6,
-    "whole-file .py read": 2.1,
-    "routine": 1.1,
-    "renders": 3.4,
-    "pictures": 7.7,
-    "small shell commands (listing, moving, copying)": 0.8,
-    "app tools (chats, files sent)": 1.8,
-    "reading kit code": 2.2,
-    "reading notes": 1.2,
+    "film-file search": 3.4,
+    "tool search": 15.0,
+    "whole-file .py read": 1.5,
+    "routine": 1.2,
+    "renders": 3.3,
+    "pictures": 5.9,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "app tools (chats, files sent)": 1.2,
+    "reading kit code": 1.4,
+    "reading notes": 0.7,
     "helper results": 0.3,
-    "Claude's words (thinking and writing)": 34.3,
-    "start-up reading": 14.5,
-    "messages and reminders": 5.7
+    "Claude's words (thinking and writing)": 29.0,
+    "messages and reminders": 25.2,
+    "start-up reading": 11.3
    },
    "calls": {
     "film-file search": 4,
-    "tool search": 45,
+    "tool search": 57,
     "whole-file .py read": 1,
     "page.py": 0,
-    "routine": 5,
-    "renders": 7,
-    "pictures": 12,
-    "other": 16
+    "routine": 8,
+    "renders": 12,
+    "pictures": 16,
+    "other": 19
    },
    "split": {
-    "usd": 2.8817,
-    "total": 2.8817,
+    "usd": 4.8026,
+    "total": 4.8026,
     "floor_k": 53,
     "blocks": {
-     "carried history": 29.3,
-     "Claude's words": 28.1,
-     "new writes": 24.5,
-     "start-up floor": 18.2
+     "new writes": 37.9,
+     "carried history": 27.9,
+     "Claude's words": 21.1,
+     "start-up floor": 13.1
     },
     "origins": {
-     "Claude's words": 43.0,
-     "start-up floor": 18.2,
-     "result: tool search": 14.2,
-     "messages and reminders": 7.2,
-     "result: pictures": 6.4,
-     "result: film-file search": 5.9,
-     "result: whole-file .py read": 3.9,
-     "result: renders": 0.6,
-     "result: other": 0.5,
-     "result: routine": 0.2
+     "Claude's words": 33.5,
+     "messages and reminders": 29.1,
+     "start-up floor": 13.1,
+     "result: tool search": 11.1,
+     "result: pictures": 5.0,
+     "result: film-file search": 4.2,
+     "result: whole-file .py read": 2.8,
+     "result: renders": 0.5,
+     "result: other": 0.4,
+     "result: routine": 0.3
     },
     "named": {
-     "thinking": 18.5,
-     "start-up reading (rules, tools, first files)": 18.2,
-     "writing code": 11.5,
-     "commands": 8.3,
-     "reading kit code": 6.4,
-     "looking at pictures": 6.4,
-     "renders": 6.4,
-     "the app's notices and reminders": 6.2,
-     "reading film code": 5.0,
-     "reading guides": 3.9,
-     "writing notes": 2.9,
-     "start-up and handover tools": 2.3,
-     "messages to Sam": 1.5,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "small shell commands (listing, moving, copying)": 0.6,
-     "reading notes": 0.4,
+     "our hooks (start-up, checks after each step)": 22.6,
+     "thinking": 13.4,
+     "start-up reading (rules, tools, first files)": 13.1,
+     "writing code": 9.6,
+     "commands": 6.6,
+     "the app's notices and reminders": 6.0,
+     "reading kit code": 5.4,
+     "looking at pictures": 5.0,
+     "renders": 4.6,
+     "reading film code": 3.6,
+     "reading guides": 2.9,
+     "writing notes": 2.2,
+     "start-up and handover tools": 1.6,
+     "messages to Sam": 1.4,
+     "reading notes": 0.5,
+     "small shell commands (listing, moving, copying)": 0.4,
      "background-job notices": 0.3,
      "helper and chat prompts": 0.3,
-     "messages from Sam": 0.2,
+     "messages from Sam": 0.1,
      "running checks and tools": 0.1,
      "app tools (chats, files sent)": 0.1,
      "git and saving": 0.1
@@ -4127,20 +4127,20 @@
      [
       "source/disgraced.py",
       5.5,
-      0.058
+      0.0689
      ],
      [
       "guides/fix-pack.md",
       2.1,
-      0.0225
+      0.0267
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/3c73831e-f539-56d1-97be-943adec77184/scratchpad/sheet.png",
       1.6,
-      0.0186
+      0.0218
      ]
     ],
-    "base_pct": 14.8
+    "base_pct": 11.9
    },
    "search": {
     "show": 0,
@@ -4149,10 +4149,10 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 32,
+     "other": 43,
      "shared:kittests.py": 2,
      "shared:hook_text.py": 1,
-     "guides": 2,
+     "guides": 3,
      "shared:finish.py": 1,
      "shared:signoff.py": 2,
      "film notes": 2,
@@ -4602,6 +4602,114 @@
       "cd /home/user/Animation- && cp animations/huwbris-vertical.mp4 animations/drafts",
       "",
       19
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "disgraced_render|finish.py|critique.py",
+      "",
+      2764
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "disgraced_render",
+      "",
+      35
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation- && git status --short | head; git add -A && git commit ",
+      "",
+      333
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "../notes/*.md",
+      "film_engine\\|def frame\\|render\\|look",
+      "",
+      3946
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "^def final",
+      "",
+      1565
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && sed -n 226,250p finish.py; sed -n 255,285p fi",
+      "",
+      4335
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "sed -n 415,430p kittests_houseline.py; sed -n 1,12p kittests_houseline.py | cut ",
+      "",
+      2108
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' s=open('kittests_houseline.py').read() new='''@test def paper_lo",
+      "",
+      83
+     ],
+     [
+      108,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md source/data",
+      "paperlook",
+      "",
+      78
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "Agent (general\\|Error\\|Traceback\\|REFUSED",
+      "",
+      103
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "source/data/disgraced",
+      "disgraced_render|finish.py",
+      "",
+      1236
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && python3 paperlook.py ../animations/huwbris-ve",
+      "",
+      541
      ]
     ]
    },
@@ -4801,15 +4909,54 @@
      "6 P11: no neck shows under the raised chin; full-size crop needed",
      "2-3,6 P14: eye shine and pupils at full size"
     ]
+   },
+   {
+    "round": 1,
+    "pass": 3,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 6,
+    "cant_tell": 0,
+    "open": [
+     "2 P12 P2: journalist alone - his mouth is a closed thin line while he says \"That's not what I asked\"; the line is not spoken on screen.",
+     "4 P2: journalist alone - sits upright as in panel 2, not leaning in; the raised ball hand does not clearly point at Huw.",
+     "6 P2: Huw alone - small round \"o\" mouth and lowered eyes read as calm or whistling, not smug; no sign of nodding (head level, same as panel 3).",
+     "7 P2: final two-shot - journalist sits upright, not slumped, and no raised eyebrow can be seen at phone size.",
+     "3 P1: Huw's left hand (viewer's left) is a ball floating above the armrest, not touching it, and the arm looks like a wedge from the shoulder.",
+     "2-4,6 P7: close shots - the chair front and armrests are drawn over the lap, so no thighs or bottom show on the seat; the legs come out below or beside the chai"
+    ]
+   },
+   {
+    "round": 2,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 1,
+    "faults": 8,
+    "cant_tell": 3,
+    "open": [
+     "6 P2: Huw's face is a small round \"o\" mouth with half-shut eyes and chin up. It reads as whistling or mild surprise, not smug.",
+     "4 P2: the journalist sits upright with a blank calm face. He is not leaning in. The raised hand points off to his own side, not towards Huw.",
+     "7 P2: the journalist sits upright with a neutral face and level brows. Nothing is slumped and no eyebrow is raised.",
+     "2-4,6 P8: in the two-shot the journalist faces right and Huw faces left. In every close-up each man squares up to the lens, in a front-facing chair, with eyes n",
+     "2 P12: the journalist's mouth is a closed line while he says \"That's not what I asked\".",
+     "3 P1: Huw's hand on the viewer's left hangs in the air beside the chair, with no armrest under it.",
+     "2-4,6 P7: seated close-ups show no lap or thigh. The near armrest block lies across the hips, and legs come out sideways or under it. The bottom is not on the s",
+     "4 P3: the raised arm is a single tapering wedge with no visible elbow and a very short forearm.",
+     "5 P12: Huw should be moving his mouth as he copies the words. At this size I can't see it. A close crop of his face would show it.",
+     "5 P5: a slow zoom can't be judged from one still. I need the first and last frame.",
+     "1-7 P4: every panel says \"no reference\". Hair, face and colouring can only be compared between panels, and no reference was supplied."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 9,
+    "faults": 16,
     "false": 1
    },
    "P3": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P4": {
@@ -4817,7 +4964,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 4,
+    "faults": 6,
     "false": 0
    },
    "O4": {
@@ -4833,11 +4980,11 @@
     "false": 0
    },
    "P1": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "P12": {
-    "faults": 1,
+    "faults": 3,
     "false": 1
    },
    "O5": {
@@ -4845,7 +4992,7 @@
     "false": 0
    },
    "P8": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "A2": {

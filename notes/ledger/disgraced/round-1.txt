@@ -64,3 +64,39 @@ Wrong or missed: panel 4 I saw no lean (brief says leaning in); panel 5 I took t
 - Stray ticks at panel edges (right edge of panels 2 and 4); suggested line: "no stray marks at panel edges".
 - Armrest blocks cover the lap; suggested line: "chair reads as seat, back and arms from every view".
 
+== critique, round 1 pass 3 (2026-11-30): 6 fault(s), 0 can't tell
+-- look.md --
+1: Wide room, chandelier; young dark-haired man in grey jacket and grey-haired man in navy suit sit facing, talking, calm.
+2: Close on young man in grey jacket, frowning, angry brows, mouth closed, window and curtains behind.
+3: Grey-haired man in navy suit, mouth open, worried raised brows, speaking, leaning toward left, bookshelf behind.
+4: Young man in grey jacket, calm neutral face, hand raised near chest, window behind.
+5: Wide room again, both men seated facing each other, young man gesturing, older man listening, glasses on table.
+6: Grey-haired man in navy suit, small round mouth, eyes shut or lowered, calm, bookshelf behind.
+7: Wide room, both seated apart, small figures, young man looking at older man, older man leaning slightly.
+-- result.md --
+## Faults
+FAULT P12 P2 [2]: journalist alone - his mouth is a closed thin line while he says "That's not what I asked"; the line is not spoken on screen.
+FAULT P2 [4]: journalist alone - sits upright as in panel 2, not leaning in; the raised ball hand does not clearly point at Huw.
+FAULT P2 [6]: Huw alone - small round "o" mouth and lowered eyes read as calm or whistling, not smug; no sign of nodding (head level, same as panel 3).
+FAULT P2 [7]: final two-shot - journalist sits upright, not slumped, and no raised eyebrow can be seen at phone size.
+FAULT P1 [3]: Huw's left hand (viewer's left) is a ball floating above the armrest, not touching it, and the arm looks like a wedge from the shoulder.
+FAULT P7 [2, 3, 4, 6]: close shots - the chair front and armrests are drawn over the lap, so no thighs or bottom show on the seat; the legs come out below or beside the chair and the person looks to sit behind it.
+
+## Checked
+1-7
+
+CAN'T TELL P12 [5]: a frame of Huw copying the journalist, labelled with who speaks, to show his mouth opens (it looks closed here).
+CAN'T TELL P5 [5]: first and last frame of the shot, to show the slow zoom in (one still shows no movement).
+
+## Cold look
+- Panel 4: I saw "hand raised near chest, calm"; missed leaning in and gesturing towards Huw. Reads as a wave or fist.
+- Panel 5: I wrote "young man gesturing", which is not in the picture; the brief's Huw copying shows nowhere.
+- Panel 6: I wrote "calm, eyes shut or lowered"; the brief says smug and nodding, so the acting misses.
+- Panel 7: I wrote "older man leaning slightly"; the brief wants the journalist slumped with one eyebrow raised, which I did not see.
+- Panels 1-3: matched the brief.
+
+## Not on the list
+- Wide shots show chairs angled towards each other; close-ups show each man square to the camera, so the eyeline to the other man is lost. suggested line: in a close shot each person's body and gaze point to the side of the frame where the other person sits in the two-shot.
+- Right edge of panel 4 and left edge of panel 3 show thin cut-off slivers of scenery. suggested line: panel edges show no stray slivers of picture frame, curtain or beam.
+- Close shots drop the table, lamp and glasses, so the room feels different from the wide. suggested line: every close shot keeps at least one prop from the wide shot in view.
+
