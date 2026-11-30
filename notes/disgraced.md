@@ -105,7 +105,6 @@ Sam mid-chat (29 Nov): "it's specifically the mouths when they're closed that I 
 
 Archived (finished sections): notes/archive/disgraced-notes.md
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-30)
 
 ## Chat 5 (30 Nov, Opus): Sam asked for the acting list and a description of the acting in "Animatic 2"
 - Only one Disgraced animatic exists (chat 4's, animations/drafts/disgraced-animatic.mp4; the earlier quick look was deleted), so that one was described. Watched at 5 frames a second, faces and hands cropped.
@@ -123,3 +122,6 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Found, not fixed: the chat-4 animatic plays the film about 8% fast (clean render 444 frames at 12 a second = 37.0 s; the animatic's film part about 33.9 s before the sign-off): look at finish.py before the next animatic.
 - Other film: acting.face_faults flags Open Wounds' May mood 'composed' as a blank face (brexit_is_done.MOODS): for that film's next chat.
 - Next (this film): the animatic with the new acting once Sam answers on the sheet (fix the speed first); Sam's takes still awaited.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.25% of a week (2026-11-30)
+- Handover items named (chat 5): branch claude/patriots5-animatic8 (Patriots 5's live chat: its stamps and logs; not this film's, not merged); the other branches as chat 4 named them. The chat-4 drafts (animatic, clean) have no body-check report: the rulebook runs the body check only when Sam asks (BODYCHECK=1); the next animatic replaces them. App cost figure for this chat was read early (the app showed $1.76 at 10:18, before most of the work): treat the ledger's estimate as the truer figure.
