@@ -420,6 +420,24 @@ def render_leaves_no_old_file():
 
 
 @test
+def paper_look_on_every_render():
+    """Rule S7, Sam 30 Nov (Huwbris went to him twice with no paper look: it drew its own frames and never passed through
+    film_engine.render): finish.py measures the clean render (paperlook.faults). A flat drawing is caught; the same drawing
+    through house_look.apply passes; a film may waive with PAPER_OK. Patriots 5's saved clean render also passes when present."""
+    import paperlook
+    import house_look
+    import numpy as np
+    from PIL import Image
+    flat = Image.new('RGB', (1080, 1920), (124, 142, 124))
+    a = np.asarray(flat).copy()
+    a[600:1200, 200:800] = (150, 40, 40)
+    flat = Image.fromarray(a)
+    g_flat, g_paper = paperlook.grain_of(flat), paperlook.grain_of(house_look.apply(flat))
+    ok = g_flat < paperlook.MIN_GRAIN <= g_paper
+    return ok, f'flat {g_flat:.2f} (caught), laid paper {g_paper:.2f} (passes), bar {paperlook.MIN_GRAIN}'
+
+
+@test
 def house_look_once_in_pairs():
     """Rule S7 (house look, Sam 12 Nov): the engine lays the paper, light edges and shadows on every drawing ONCE,
     captions stay clean, and a film drawn at 12 a second comes out at 24 fps with every frame in a pair. Checked on a

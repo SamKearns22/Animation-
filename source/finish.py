@@ -244,6 +244,10 @@ def main():
     if not hasattr(film, 'caption_at'):
         sys.exit(f'finish REFUSED (rule 62): {name[0]}.py has no caption_at(t), so the film would go out with no '
                  'captions (start from the template: subtitles.caption_at)')
+    import paperlook                              # rule S7 guard (Sam, 30 Nov): the render must carry the paper look
+    why = paperlook.faults(src, film)
+    if why:
+        __import__('override').refuse('finish REFUSED (rule S7): ' + why[0])
     import subtitles as SUB
     hook = ' '.join(rest)
     ftext, fflags = film_hook(film)
