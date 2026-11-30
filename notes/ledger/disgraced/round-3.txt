@@ -105,3 +105,36 @@ I named 2 as calm and 3 as angry, which is right, but I did not say the wrong ma
 - A dark sliver is cut off at the right edge of 3 and the left edge of 4 at window height. suggested line: no half-objects cut by the frame edge.
 - A single frame cannot show a nod, lean or zoom. suggested line: moving beats need a start and end frame.
 
+== critique, round 3 pass 4 (2026-11-30): 6 fault(s), 2 can't tell
+-- look.md --
+1: Wide room; dark-haired man in grey jacket talks, grey-haired man in navy listens; no text.
+2: Close on grey-haired man in navy, armchair, bookshelves; mouth closed, calm, unreadable; no text.
+3: Dark-haired man in grey jacket, angry frown, brows down, window and curtains; no text.
+4: Same man, brows softer, small mouth, looks tired or sad; near-copy of three; no text.
+5: Wide room again; dark-haired man gestures with hand toward table, grey-haired man still; no text.
+6: Grey-haired man speaking, mouth open showing teeth, eyebrows raised, tense or surprised; no text.
+7: Wider room, men smaller and farther apart, both seated, still; no text.
+-- result.md --
+## Faults
+FAULT A1 P2 [2, 3]: panel 2 shows the grey-haired man (Huw, right chair) where the brief wants the irritated journalist; panel 3 shows the dark-haired journalist (angry frown, mouth open) where the brief wants Huw, apologetic. People and feelings are swapped, and the open mouth in 3 is on the wrong speaker (P12 too).
+FAULT P2 [4]: journalist is upright, hands resting, mouth small and flat; the brief wants him leaning in and gesturing at Huw.
+FAULT P2 [6]: Huw reads as open-mouthed and startled (raised brows), not smug and nodding.
+FAULT P2 [7]: journalist sits upright with both brows level; the brief wants him slumped, one eyebrow raised.
+FAULT P2 [3, 4]: journalist looks straight into the lens, not across at Huw (eyeline).
+FAULT P7 [2, 3, 4, 6]: in the close-ups the legs drop straight down beside the chair front. There is no lap, thigh or knee, and no bottom on the seat. The body sits beside the chair, not in it.
+CAN'T TELL P5 [1, 7]: whose mouth is open at wide size, and whether the zoom-in starts; a full-size crop of each face, and a frame from the end of the move, would show it.
+CAN'T TELL P4 [1-7]: no references in the check sheet ("no reference"); faces are consistent with each other only.
+
+## Checked
+1-7
+
+## Cold look
+Right: room, two armchairs, listener and speaker, angry frown in 3, open mouth in 6. Wrong or missed: I never worked out which man is the journalist and which is Huw, so I missed the swap in 2 and 3. I read 4 as "tired or sad" and missed the absent lean and gesture. I read 6 as "tense or surprised", so it does not read smug. I missed that 7 has no slump and no raised eyebrow. I saw no zoom in 5.
+
+## Not on the list
+- Stray brown sliver (a picture-frame edge) at the right edge of 3 and 4. Suggested line: no fragment of another object cuts into a frame edge.
+- 3 and 4 are near-copies, so the cut barely changes. Suggested line: back-to-back shots of one person differ in pose or framing.
+- The brief's shot names (huw, jour) contradict its own descriptions in 2 and 3. Suggested line: the brief's shot name and description name the same person.
+- Panel 5 shows no zoom in a still. Suggested line: a moving shot is checked at its first and last frame.
+- Close-ups are cut off at the chair, so the feet are missing. Suggested line: the framing leaves feet and chair in view or hides the legs on purpose.
+

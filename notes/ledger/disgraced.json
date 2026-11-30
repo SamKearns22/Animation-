@@ -5065,11 +5065,30 @@
      "2-4,6 P14: full-size eye crops; pupils are too small on this sheet.",
      "1,5,7 P1: full-size crops of hands near the table and glasses."
     ]
+   },
+   {
+    "round": 3,
+    "pass": 4,
+    "stage": "animatic",
+    "date": "2026-11-30",
+    "hunt": 2,
+    "faults": 6,
+    "cant_tell": 2,
+    "open": [
+     "2-3 A1 P2: panel 2 shows the grey-haired man (Huw, right chair) where the brief wants the irritated journalist; panel 3 shows the dark-haired journalist (angry ",
+     "4 P2: journalist is upright, hands resting, mouth small and flat; the brief wants him leaning in and gesturing at Huw.",
+     "6 P2: Huw reads as open-mouthed and startled (raised brows), not smug and nodding.",
+     "7 P2: journalist sits upright with both brows level; the brief wants him slumped, one eyebrow raised.",
+     "3-4 P2: journalist looks straight into the lens, not across at Huw (eyeline).",
+     "2-4,6 P7: in the close-ups the legs drop straight down beside the chair front. There is no lap, thigh or knee, and no bottom on the seat. The body sits beside t",
+     "1,7 P5: whose mouth is open at wide size, and whether the zoom-in starts; a full-size crop of each face, and a frame from the end of the move, would show it.",
+     "1-7 P4: no references in the check sheet (\"no reference\"); faces are consistent with each other only."
+    ]
    }
   ],
   "lines": {
    "P2": {
-    "faults": 18,
+    "faults": 23,
     "false": 1
    },
    "P3": {
@@ -5081,7 +5100,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 7,
+    "faults": 8,
     "false": 0
    },
    "O4": {
@@ -5089,7 +5108,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "P6": {

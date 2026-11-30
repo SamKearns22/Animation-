@@ -446,6 +446,11 @@ def picture(t):
     return frame_at(t)
 
 
+# round 5 (Sam, 30 Nov: "a sort of audio hush around many of the lines"): the mixed voices get the rumble cut, the steady room noise
+# lifted out and a soft gate so the hush between words drops (timing unchanged: measured 0.03 s lag against the animatic Sam heard)
+VOICE_CLEAN = 'highpass=f=80,afftdn=nr=14:nf=-55:tn=1,agate=threshold=0.004:ratio=8:attack=4:release=180:range=0.03,alimiter=limit=0.89'
+
+
 def voice_track(out):
     """Sam's takes laid on the film's clock (each trimmed to its words, a breath either side), mixed to one track
     DUR long, evened in loudness (chat 9, animatic 4)."""
@@ -460,7 +465,7 @@ def voice_track(out):
                      f'loudnorm=I=-18:TP=-2,afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.15:.3f}:d=0.15,adelay={ms}[v{i}]')
     mix = ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,apad,atrim=0:{DUR}[out]'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args + ['-filter_complex', ';'.join(parts + [mix]),
-                    '-map', '[out]', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', out], check=True)
+                    '-map', '[out]', '-af', VOICE_CLEAN, '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', out], check=True)
     return out
 
 HOOK = ('Huw Edwards GRILLED', {'y': 560, 'x': 540, 'tilt': -7, 'until': 3.3})   # Sam's Hook Text (30 Nov, his words and capitals); above the heads
