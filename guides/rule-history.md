@@ -117,6 +117,12 @@ the end by section.
 | Drafts kept | P16 (Sam, 15 Nov): the latest animatic (and its clean render when there is one) are kept on GitHub in `animations/drafts/` (the older ones replaced, the whole folder emptied the day the film is posted); a fix to a few seconds is redrawn as a clip and spliced in, never a full redraw | finish.py saves them; handover.py's DRAFT check |
 | Making the films | Start with the Animation- project selected (P13); list all branches at the start, push to the main line at the end (P11); reference photos: 2-3 from Sam, else one slow search, 3 per place at most (P12) | P13 automatic (no cost-watch line means it isn't); the rest by hand |
 
+## Rule 96 (Sam, 30 Nov, Disgraced chat 5, word for word)
+"Please learn from the Andy-Pat-Milburn scenes from Milburn for an example of good acting. That is the minimum
+standard we need for facial acting." Then: "And physical acting". Why no check saw it: Disgraced's moves were
+hand-written in its film code, outside the moves kit, so the size check (rule 92) and the land-on-word check
+(rule 74) never ran on it, and nothing asked whether a face moved beyond its mouth. Check: `acting.face_faults`.
+
 ## Dates moved from CLAUDE.md (startup fixes 4, Sam's Y, 16 Nov; word for word; `source/sentences.py` checks each row)
 | CLAUDE.md rule (its first words) | Its date and history, as it stood in CLAUDE.md |
 |---|---|

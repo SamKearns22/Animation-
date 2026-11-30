@@ -144,65 +144,101 @@ def _line(i):
     return LINES[i]
 
 
-def state(who, t):
-    """(sp, joints, head_yaw) for 'j' or 'h' at t (the acting list in notes/disgraced.md)."""
+# ---- acting (chat 5, Sam 30 Nov: "learn from the Andy-Pat-Milburn scenes ... that is the minimum standard for
+# facial acting", "and physical acting"). As Milburn: a mood per beat that changes ON the words, the listener acting
+# too, big body moves, all in the moves kit (story/disgraced-moves.txt, source/acting.py) so every head move is sized
+# to read at its camera's distance. Before: hand-written here, outside the kit: the nods moved the eyes 2-4 px and
+# never read (chat 5 watch), and brows and lids were never set at all.
+SHOT_ID = [str(i + 1) for i in range(len(SHOTS))]            # 1 two, 2 huw, 3 jour, ... 9 two (the moves file's shots)
+SPAN = {SHOT_ID[i]: (s[1], s[2]) for i, s in enumerate(SHOTS)}
+T = {f's{n}': ln['start'] for n, ln in enumerate(LINES, 1)}   # beats: each line's start (s8 = Huw's first "I.")
+# The house face's channels: smile, corners (closed lips: both corners up + / down -), smirk (one corner up), lid4
+# (upper lid, 0 open), brow_up (raised), frown (+ inner ends down: cross; - inner ends up: worried), squint, look.
+MOODS = {
+    'neutral': dict(),
+    # the journalist: alert and professional (1-6), then tired only in the last part (Sam 29 Nov)
+    'alert': dict(lid4=0.0, brow_up=0.012, corners=0.0),
+    'sceptical': dict(lid4=0.18, frown=0.035, squint=0.25, corners=-0.35),             # Huw's evasion lands
+    'patient': dict(lid4=0.14, brow_up=0.03, frown=0.0, corners=-0.25, squint=0.15),  # "That's not what I asked you"
+    'firm': dict(lid4=0.12, frown=0.055, squint=0.3, corners=-0.6),                     # the line again, harder
+    'disbelief': dict(lid4=0.0, brow_up=0.05, frown=-0.015, corners=-0.7),             # "legacy ... accomplished"
+    'exasperated': dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6),           # "Okay, Huw, say it with me"
+    'coaxing': dict(lid4=0.05, brow_up=0.045, frown=-0.01, corners=0.25),               # each word, hopeful
+    'pleading': dict(lid4=0.0, brow_up=0.055, frown=-0.025, corners=-0.4),              # "Paedophile."
+    'defeated': dict(lid4=0.42, brow_up=0.03, frown=-0.025, corners=-1.0),              # the slump
+    # Huw: pleasant, smug, innocent, proud; never troubled
+    'composed': dict(lid4=0.16, brow_up=0.006, corners=0.35, smirk=0.25),
+    'smug': dict(lid4=0.32, brow_up=0.03, corners=0.4, smirk=0.8, squint=0.2),        # "Yes, I am a broadcaster."
+    'innocent': dict(lid4=0.0, brow_up=0.055, frown=-0.02, corners=0.3),               # "could you repeat that?"
+    'thinking': dict(lid4=0.12, brow_up=0.03, frown=0.03, corners=-0.2, squint=0.3),   # the considering look
+    'proud': dict(lid4=0.3, brow_up=0.02, corners=0.75, squint=0.35),                  # "successful and accomplished"
+    'eager': dict(lid4=0.0, brow_up=0.045, corners=0.6),                               # copying each word
+    'calm': dict(lid4=0.28, brow_up=0.012, corners=0.45, smirk=0.4),                   # "Broadcaster."
+    'quietly proud': dict(lid4=0.34, brow_up=0.02, corners=0.8, smirk=0.5, squint=0.4),
+}
+
+
+def word_at(n, words, k=1):
+    """When line n reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by their
+    length, as the lips are (mouths.track); Sam's takes replace this."""
+    ln = LINES[n - 1]
+    ws = ln['text'].split()
+    want = words.split()
+    lens = [len(w) + 1 for w in ws]
+    tot = float(sum(lens))
+    seen = 0
+    for i in range(len(ws)):
+        if [w.strip('.,?!').lower() for w in ws[i:i + len(want)]] == [w.strip('.,?!').lower() for w in want]:
+            seen += 1
+            if seen == k:
+                return ln['start'] + (ln['end'] - ln['start']) * sum(lens[:i]) / tot
+    raise KeyError(f'line {n} has no {words!r}')
+
+
+def face_sp(shot, who, t, mood, shades=None):
+    """The moves kit's seam: who's build with the face for a mood, lips on their own lines, blinks; eyes on the
+    other man (0.3 in the turned face's own frame: chat 4, Sam's note 2) unless the block keys them away."""
     s_ = _setup()
-    sp = dict(s_['P'][WHO[who]])
-    seat = C.seat_for('armchair')
-    seat = seat() if callable(seat) else seat
-    base = C.POSES[SEAT_POSE][0](sp, seat)
-    L = LINES
-    me = who == 'j'
-    # body: the journalist leans in on lines 5 and 7 (0-based 4, 6) and slumps in the last part; Huw nods on his lines
-    if me:
-        lean_in = max(_trap(t, L[4]['start'] - .3, L[4]['start'], L[4]['end'], L[4]['end'] + .6),
-                      _trap(t, L[6]['start'] - .3, L[6]['start'], L[12]['end'], L[12]['end'] + .8))
-        slump = _trap(t, L[12]['end'], L[12]['end'] + 1.5, DUR + 5, DUR + 6)
-        base['lean'] = base['lean'] + 7.0 * lean_in - 18.0 * slump
-        base['head_lean'] = base.get('head_lean', 0.0) - 2.0 * lean_in + 12.0 * slump
-        base['head_dy'] = base.get('head_dy', 0.0) + 26.0 * slump
-        sp['mood'] = 'neutral'
-    else:
-        nod = 0.0
-        for i in (1, 7, 8, 9, 14):                    # slow nods on "broadcaster", the copied words, the last line
-            ln = L[i]
-            u = (t - ln['start']) / max(0.4, ln['end'] - ln['start'])
-            if 0 <= u <= 1:
-                nod += math.sin(math.pi * u) * (6.0 if i in (1, 14) else 3.0)
-        base['head_dy'] = base.get('head_dy', 0.0) + nod * 2.0
-        # the lips' own channel (sp['mood'] is read by no head kit: the lips never moved, Sam's "static lips"):
-        # a closed-lip smirk, one corner up, when he is pleased with himself (acting list: line 1 listening, the
-        # end of the legacy line, the silence and the last line)
-        sp['smirk'] = 0.6 * max(_trap(t, -1, 0, 3.4, 3.9), _trap(t, L[5]['end'] - .2, L[5]['end'] + .2, 20.6, 21.0),
-                                _trap(t, L[13]['end'], L[13]['end'] + .6, DUR + 5, DUR + 6))
-    j = C.realize(sp, seat, C.idle(base, t, 3 if me else 5, talking=_say(who, t)))
-    # hands: the journalist shapes each word of "I, am, a" with open hands; Huw lifts a hand on "repeat"
-    g, beat = 0.0, 0.5
-    if me:
-        for i in (6, 8, 10):
-            u = (t - L[i]['start']) / (L[i]['end'] - L[i]['start'])
-            if 0 <= u <= 1:
-                beat = math.sin(math.pi * u)
-            g = max(g, _trap(t, L[i]['start'] - .25, L[i]['start'] + .05, L[i]['end'] - .1, L[i]['end'] + .25))
-        if g == 0.0:
-            g = 0.35 * _trap(t, L[6]['start'] + 1.0, L[6]['start'] + 1.4, L[6]['end'] - .3, L[6]['end'])   # "say it with me"
-        name = 'shape'
-    else:
-        g = 0.8 * _trap(t, L[3]['start'] + .8, L[3]['start'] + 1.2, L[3]['end'] - .3, L[3]['end'] + .2)
-        name = 'palm_open'
-    if g > 0.01:
-        j = C.gesture(sp, seat, name, beat, base=base, t=t, seed=3 if me else 5, amount=min(1.0, g))
-    shape = mouths.at(TRACK[who], t)
-    sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
-    sp['blink'] = F.blinking(t, BLINKS[who])
-    # eyes on the other person. The turned head reads look in its OWN frame (+ towards where the face points;
-    # the kit adds 0.3 for that), not on screen: Huw's -0.6 put his pupils on the far side, away from the journalist
-    # (measured +0.11 on screen, the journalist on his left; Sam 29 Nov, note 2: "make sure Huw is actually looking
-    # at the person he's interacting with"). Both faces point at each other, so both look the same way: +0.3.
-    sp['look'] = 0.3
-    if not me and L[5]['start'] + .6 < t < L[5]['start'] + 2.2:       # "I would describe..." the considering look
-        sp['look'], sp['gaze_dy'] = -0.6, -1.6                       # up and away from him (face frame), then back
+    w = 'j' if who == 'journalist' else 'h'
+    d = dict(s_['P'][who], **MOODS[mood])
+    d.setdefault('look', 0.3)
+    shape = mouths.at(TRACK[w], t)
+    d['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
+    d['blink'] = F.blinking(t, BLINKS[w])
+    return d
+
+
+def screen_s(shot, who, t):
+    """views.person's scale for who in shot (the moves kit sizes head moves from it: R8 A3)."""
+    v = _setup()['D']['views'][view_of(SPAN[shot][0])]['camera']
+    d = next(x[2] for x in SHOT_VIEWS[view_of(SPAN[shot][0])] if x[0] == who)
+    return v['lens'] / d * 0.00152
+
+
+_MOVES = {}
+
+
+def shot_at(t):
+    return next((SHOT_ID[i] for i, s in enumerate(SHOTS) if s[1] <= t < s[2]), SHOT_ID[-1])
+
+
+def state(who, t):
+    """(sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md)."""
+    if not _MOVES:
+        import acting as AC
+        _MOVES.update(AC=AC, desc=AC.load(FILM), film=AC.film_side(FILM))
+    m = _MOVES
+    shot = shot_at(t)
+    key = m['AC'].block_key(shot, WHO[who], m['desc']['shots'])
+    if key not in m['desc']['shots']:            # off screen in this shot: drawn by nobody
+        key = next(k for k in m['desc']['shots'] if m['desc']['shots'][k]['who'] == WHO[who])
+    sp, _, _, j, hy = m['AC'].person(m['desc'], m['film'], key, t)
+    if hy is not None:
+        j['_head_yaw'] = hy
     return sp, j
+
+
+DRAWN = {}     # who -> views.person's return for the last frame drawn (movesize, rule 92)
 
 
 def frame_at(t):
@@ -222,7 +258,8 @@ def frame_at(t):
         ppm = v['lens'] / d
         k = ppm * 0.00152
         ny = v['horizon'] + v['up'] * ppm - 928 * k
-        j2 = V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j)
+        j2 = V.person(img, cam, 540 + x * ppm, ny, k, sp, t, float(yaw), j, head_yaw=j.pop('_head_yaw', None))
+        DRAWN[who] = j2                         # movesize measures each head move on screen from this
         _eyeline(w, t, view, 540 + x * ppm, ny, j2)
     f = PL.painter(D, view, 'front')
     if f:

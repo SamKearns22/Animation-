@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 14.7% of a week; spent 9.87% (-4.83); 4 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 14.7% of a week; spent 12.3% (-2.40); 6 chats, 0 rounds, 13 notes, 1 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -23,6 +23,8 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-11-29 | ea7cb424 | est | sonnet | auto |  | 1.15 |  | 0 | 0 |
 | 2026-11-29 | aa9809b4 | est | sonnet | auto |  | 0.39 |  | 0 | 0 |
 | 2026-11-30 | 1ea51afe | est | opus | auto |  | 8.23 |  | 0 | 0 |
+| 2026-11-30 | 8e81bc8c | est | opus | round |  | 2.26 |  | 2 | 1 |
+| 2026-11-30 | 4f6751af | est | sonnet | animatic |  | 0.17 |  | 11 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-29 6babd794 (auto): 5 steps, history 61k at the end; start-up reading 56.7%, Claude's words (thinking and writing) 22.1%, reading notes 11.7%, tool search 6%, app tools (chats, files sent) 3.2%, messages and reminders 0.2%
@@ -37,8 +39,11 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-11-30 1ea51afe (auto): carried history 52.3%, new writes 23.9%, Claude's words 15.1%, start-up floor 8.7%. Biggest origins: Claude's words 35.9%, messages and reminders 25.9%, result: tool search 19%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 15% of the film (1.48% of a week over 4 chats: start 1.48, re-learning 0.00; 0.37% a chat; step-1 context re-read is 15% of a chat on average).
+A new chat's start and re-learning cost 12% of the film (1.48% of a week over 4 chats: start 1.48, re-learning 0.00; 0.37% a chat; step-1 context re-read is 15% of a chat on average).
 - 2026-11-29 6babd794: step-1 context 56k; first real work at step 2 (0.08% of a week); read before it: story/status.md 0.7k
 - 2026-11-29 ea7cb424: step-1 context 58k; first real work at step 65 (0.43% of a week); read before it: guides/job-packs.md 2.9k, notes/_template.md 1.5k, guides/satire.md 1.4k, /home/user/Animation-/references/faces/huw-edwards/02-front-sky.jpg 1.6k, /tmp/claude-0/fp/m.jpg 1.6k, /home/user/Animation-/references/faces/huw-edwards/facepick-sheet.jpg 1.6k
 - 2026-11-29 aa9809b4: step-1 context 53k; first real work at step 7 (0.06% of a week); read before it: /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-two.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-huw.jpg 1.6k, /tmp/claude-0/-home-user-Animation-/aa9809b4-30f0-5aad-85b3-2558ad988429/scratchpad/st/still-jour.jpg 1.6k
 - 2026-11-30 1ea51afe: step-1 context 44k; first real work at step 64 (0.91% of a week); read before it: source/turnhead.py 3.9k, /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/faces.jpg 3.2k, source/views_d.py 2.8k, source/faces.py 2.7k, notes/ledger/sam/w3xnzebj.md 2.7k, source/disgraced.py 2.5k
+
+## Repeated notes (what would have caught them)
+- acting below Milburn's standard: blank faces, unseen nods | acting.face_faults and movesize on the film (it acted outside the moves kit)

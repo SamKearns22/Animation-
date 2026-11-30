@@ -3490,6 +3490,28 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "8e81bc8c",
+   "model": "opus",
+   "stage": "round",
+   "round": null,
+   "cost": 2.26,
+   "notes": 2,
+   "repeats": [
+    "acting below Milburn's standard: blank faces, unseen nods | acting.face_faults and movesize on the film (it acted outside the moves kit)"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "4f6751af",
+   "model": "sonnet",
+   "stage": "animatic",
+   "round": null,
+   "cost": 0.17,
+   "notes": 11,
+   "repeats": []
   }
  ],
  "checks": {},
@@ -3541,6 +3563,22 @@
   {
    "date": "2026-11-30",
    "spent": 1.64
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 10.25
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 12.13
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 12.22
+  },
+  {
+   "date": "2026-11-30",
+   "spent": 12.22
   }
  ],
  "critique": {

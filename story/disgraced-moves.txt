@@ -1,0 +1,131 @@
+# Disgraced's moves, from its acting list (notes/disgraced.md; the moves kit: source/acting.py, its MAP).
+# Chat 5 (Sam, 30 Nov): "learn from the Andy-Pat-Milburn scenes from Milburn ... that is the minimum standard we need
+# for facial acting" and "physical acting". As Milburn's table: a mood for each beat that changes ON the words (the
+# face leads by a drawing or two), the listener acting as much as the talker, big readable body moves (Andy's flung
+# arms and sulk, the fists, the plead), the head working the line. Head moves are written with size words so the kit
+# sizes them to read at the camera's distance (the hand-written nods before moved the eyes 2-4 px and never read).
+# Stand-in timing until Sam records: the words spread over each line by their length (disgraced.word_at).
+# Shots: 1 two, 2 huw, 3 jour, 4 huw, 5 jour, 6 huw, 7 two, 8 huw, 9 two. Beats sN = line N's start.
+# Lines: 1 j "Would you..."  2 h "Yes, I am a broadcaster."  3 j "That's not what I asked you."  4 h "Oh, I'm sorry..."
+#   5 j "I asked you whether..."  6 h "I would describe my legacy..."  7 j "Okay, Huw, say it with me. I,"  8 h "I."
+#   9 j "Am."  10 h "Am."  11 j "A."  12 h "A."  13 j "Paedophile."  14 h "Broadcaster."  15 h "Really, really..."
+
+# --- the library this film adds (right hand; the left mirrors). Seen 65 degrees turned in an armchair.
+place shape near: 30, 120, 180, down, palm       # both open hands up in front of the chest, side by side, shaping a
+place shape far: 140, 120, 170, down, palm       # word (chat 5: both hands at the chest, not out at Huw: straight out read as one arm pointing; 4 tried)
+place chop near: 30, 165, 180, down, palm        # ... chopped down on the word
+place chop far: 140, 165, 170, down, palm
+place plead: 120, 150, 200, down, palm           # both hands out in front, open, begging him to say it
+place offer: 100, 230, 200, out, palm             # Huw: one hand lifts off the arm, palm open ("could you repeat that?")
+body sink back: lean -18, head_dy 26, roll 4             # the journalist sinks back into the chair, beaten
+
+## 1: journalist, line 1, lands on "paedophile"
+row: 1 "Would you describe yourself as a paedophile?" | alert, professional, eyes on Huw (not tired) | a small lean towards Huw; hands on the armrests
+stance: armchair, head level on armchair
+face: alert | sceptical from end +0.15
+body: lean house from start +0.2 over 0.6
+body: nod house from "paedophile" -0.05 to "paedophile" +0.45, rise 0.2, fall 0.25
+idle: roll 1.2 shifts 61 0.9 1.6
+
+## 1: huw, line 1, lands on "paedophile"
+row: 1 (Huw, silent) | pleasant, composed, a hint of a smile; listening | still, relaxed, chin up; a slow blink on "paedophile"
+stance: armchair, head level on armchair
+face: composed, blink shut from "paedophile" +0.1 to "paedophile" +0.45 | smug from end +0.2
+body: chin up house from "paedophile" +0.2 over 0.5
+idle: roll 1 shifts 62 1.0 1.8
+
+## 2: huw, line 2, lands on "broadcaster"
+row: 2 "Yes, I am a broadcaster." | smugly sincere, eyes straight at the journalist | chin up, slow nod on "broadcaster"
+stance: armchair, head level on armchair
+face: smug
+body: chin up house from start over 0.3
+body: nod house from "broadcaster" -0.05 to "broadcaster" +0.7, rise 0.3, fall 0.35
+body: tilt 1.2 from "Yes" -0.1 to "am" +0.3, rise 0.2, fall 0.3
+idle: roll 1 shifts 63 1.0 1.8
+
+## 3: journalist, line 3, lands on "not"
+row: 3 "That's not what I asked you." | calm, patient, brows up (not tired) | small head shake on "not"
+stance: armchair, head level on armchair
+face: sceptical | patient from "That's" -0.1
+body: head shake 1 from "not" -0.1 over 0.8
+body: lean house from start over 0.4
+idle: roll 1.2 shifts 64 0.9 1.6
+
+## 4: huw, line 4, lands on "repeat"
+row: 4 "Oh, I'm sorry, could you repeat that?" | stalling act, innocent eyes, a small blink | head tilts, a hand lifts off the armrest and back
+stance: armchair, head level on armchair
+face: innocent, blink shut from "sorry" -0.05 to "sorry" +0.15
+R: rest at start | offer from "could" -0.15 to end -0.1 | rest at end +0.4
+body: tilt 2.5 from "Oh" -0.1 to end +0.3, rise 0.35, fall 0.4
+body: nod house from "repeat" -0.05 to "repeat" +0.45, rise 0.2, fall 0.25
+idle: roll 1 shifts 65 1.0 1.8
+
+## 5: journalist, line 5, lands on "paedophile"
+row: 5 "I asked you whether you consider yourself a paedophile." | firm, slower, more weight | leans in
+stance: armchair, head level on armchair
+face: patient | firm from "asked" -0.1
+body: lean big from start over 0.8
+body: nod house from "asked" -0.05 to "asked" +0.4, rise 0.2, fall 0.22
+body: nod house from "paedophile" -0.05 to "paedophile" +0.55, rise 0.22, fall 0.3
+idle: roll 1.2 shifts 66 0.9 1.6
+
+## 6: huw, line 6, lands on "successful"
+row: 6 "I would describe my legacy in the media as successful and accomplished." | eyes drift up and to the side as if thinking, then settle, proud | chin lifts a little
+stance: armchair, head level on armchair
+face: thinking | proud from "legacy" +0.1 | quietly proud from "accomplished" +0.2
+keys look: 0.3 at start | -0.9 at start +0.35 | -0.9 at "legacy" -0.1 | 0.3 at "legacy" +0.25
+keys gaze: -0.2 at start | -1.8 at start +0.35 | -1.8 at "legacy" -0.1 | -0.2 at "legacy" +0.25
+body: tilt -2 from start to "legacy" +0.2, rise 0.35, fall 0.3
+body: chin up house from "media" -0.1 over 0.6
+body: nod house from "successful" -0.05 to "successful" +0.45, rise 0.2, fall 0.25
+body: nod house from "accomplished" -0.05 to "accomplished" +0.5, rise 0.2, fall 0.3
+idle: roll 1 shifts 67 1.0 1.8
+
+## 7: journalist, line 7, lands on "I"
+row: 7 "Okay, Huw, say it with me. I," / "Am." / "A." / "Paedophile." | exasperated (tiredness starts here), coaxing on each word, pleading on "Paedophile" | both hands up shaping each word, one beat per word; the hands out pleading on "Paedophile", then drop; slumps after "Broadcaster"
+stance: armchair, head level on armchair
+face: disbelief | exasperated from "Okay" -0.1 | coaxing from "say" -0.1 | pleading from s13 -0.15 | defeated from s14 +0.35
+L: rest at start | shape near from "say" -0.25 to "I" -0.12 | chop near at "I" +0.1 | shape near from "I" +0.3 to s9 -0.1 | chop near at s9 +0.12 | shape near from s9 +0.35 to s11 -0.1 | chop near at s11 +0.12 | shape near from s11 +0.35 to s13 -0.3 | plead from s13 -0.05 to s14 +0.2 | rest at s14 +0.8
+R: rest at start | shape far from "say" -0.25 to "I" -0.12 | chop far at "I" +0.1 | shape far from "I" +0.3 to s9 -0.1 | chop far at s9 +0.12 | shape far from s9 +0.35 to s11 -0.1 | chop far at s11 +0.12 | shape far from s11 +0.35 to s13 -0.3 | plead from s13 -0.05 to s14 +0.2 | rest at s14 +0.8
+body: head shake 0.8 from "Okay" -0.1 over 0.7
+body: lean big from "say" -0.3 to s14 +0.1, rise 0.4, fall 0.5
+body: nod house from "I" -0.05 to "I" +0.35, rise 0.2, fall 0.2
+body: nod house from s9 -0.05 to s9 +0.35, rise 0.2, fall 0.2
+body: nod house from s11 -0.05 to s11 +0.35, rise 0.2, fall 0.2
+body: nod house from s13 -0.05 to s13 +0.5, rise 0.2, fall 0.3
+body: sink back 1 from s14 +0.4 over 1.5
+idle: roll 1.4 shifts 68 0.8 1.4
+
+## 7: huw, line 8, lands on "I"
+row: 7 "I." / "Am." / "A." / "Broadcaster." | eager, obedient, then calm on "Broadcaster" | copies with a nod per word; chin up on "Broadcaster"
+stance: armchair, head level on armchair
+face: smug | eager from s7 +1.6 | calm from s14 -0.15 | quietly proud from s14 +1.4
+body: nod house from s8 -0.05 to s8 +0.45, rise 0.2, fall 0.25
+body: nod house from s10 -0.05 to s10 +0.45, rise 0.2, fall 0.25
+body: nod house from s12 -0.05 to s12 +0.45, rise 0.2, fall 0.25
+body: lean house from s8 -0.3 to s12 +0.6, rise 0.4, fall 0.5
+body: chin up house from s14 -0.1 over 0.5
+idle: roll 1 shifts 69 1.0 1.8
+
+## 8: huw, line 15, lands on "good"
+row: 8 "Really, really good broadcaster." | quietly proud | one slow nod
+stance: armchair, head level on armchair
+face: quietly proud
+body: chin up house from start over 0.3
+body: nod house from "good" -0.05 to "good" +0.8, rise 0.35, fall 0.4
+body: tilt 1.5 from "Really" to "broadcaster" +0.3, rise 0.3, fall 0.35
+idle: roll 1 shifts 70 1.0 1.8
+
+## 9: huw
+row: 8 (end, two-shot) | Huw quietly proud, the journalist beaten | still
+stance: armchair, head level on armchair
+face: quietly proud
+body: chin up house from start over 0.3
+idle: roll 1 shifts 71 1.0 1.8
+
+## 9: journalist
+row: 8 (end, two-shot) | defeated | slumped back in the chair
+stance: armchair, head level on armchair
+face: defeated
+body: sink back 1 from start -1 over 0.1
+idle: roll 1 shifts 72 1.0 1.8

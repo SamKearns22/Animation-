@@ -1314,6 +1314,17 @@
    "notes": "Sam 29 Nov: \"you may as well delete quick looks and keep animatics, they seem to not be quick\"",
    "kind_before": "none",
    "done": "29 Nov (Disgraced chat 4)"
+  },
+  "96": {
+   "rule": "Milburn's table scenes are the minimum for facial and physical acting; a talking film's acting lives in its moves file (Sam, 30 Nov).",
+   "status": "proven",
+   "tests": [
+    "acting_at_milburn_standard"
+   ],
+   "example": "kittest acting_at_milburn_standard: Disgraced's first animatic (no moves file: mouths only, nods of 2-4 px) is refused, and Disgraced with every face set to neutral is refused; Milburn and the new Disgraced pass",
+   "notes": "Sam 30 Nov: \"learn from the Andy-Pat-Milburn scenes from Milburn for an example of good acting. That is the minimum standard we need for facial acting\" / \"And physical acting\"",
+   "kind_before": "none",
+   "done": "30 Nov (Disgraced chat 5)"
   }
  },
  "_baseline": {

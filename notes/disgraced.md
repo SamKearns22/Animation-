@@ -105,4 +105,60 @@ Sam mid-chat (29 Nov): "it's specifically the mouths when they're closed that I 
 
 Archived (finished sections): notes/archive/disgraced-notes.md
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-30)
+
+## Chat 5 (30 Nov, Opus): Sam asked for the acting list and a description of the acting in "Animatic 2"
+- Only one Disgraced animatic exists (chat 4's, animations/drafts/disgraced-animatic.mp4; the earlier quick look was deleted), so that one was described. Watched at 5 frames a second, faces and hands cropped.
+- Shown and matching the list: both men's eyes on each other throughout; Huw's raised brows and closed smirk on line 2; the journalist's two hands out on "Okay, Huw, say it with me / I / Am / A"; his slump back from "Broadcaster" to the end.
+- Planned but NOT visible: Huw's slow nod on "broadcaster" (2) and on "good" (8); the journalist's head shake and one-brow lift (3); Huw's hand lifting off the armrest (4: both hands stay down); the journalist's lean in (5); Huw's thinking glance up and away (6: too small to read at phone size) and his chin lift; Huw's copying nods per word (7: his face is too small in the two-shot to read any); the journalist's hands are already down and upright on "Paedophile" (no pleading). These are the next acting fixes (rule 74 list against the picture).
+- Branches the start listed: same stray logs and settings files named in chat 4's handover; not this film's, not merged.
+
+## Chat 5, part 2 (30 Nov): acting to Milburn's standard (Sam: "the minimum standard ... for facial acting", "And physical acting")
+- Sam asked to implement the acting changes, then: learn from Milburn's Andy-Pat-Milburn table scenes, the minimum for facial and physical acting. Watched them: a named mood per beat changing on the words (Andy furious -> exasperated -> sulky; Pat patient with his eyes on Andy, a slow blink, small nods), brows doing most of the work, big body moves (arms flung up, arms folded and leaning back, the point, fists down, palms up).
+- Why no check saw the blank faces (rule 96, new): the moves were hand-written in disgraced.py, outside the moves kit: no size check (nods moved the eyes 2-4 px), no land-on-word check, and no brow, lid or mouth-corner ever set (only the mouths, blinks, eyes and Huw's smirk). Now: `acting.face_faults` in pre-flight (a talking film acts in its moves file; every block has a face line; no blank mood), kittest `acting_at_milburn_standard`; disgraced records DRAWN so `movesize.py disgraced` measures it.
+- Done: story/disgraced-moves.txt (every acting-list row, both men, listening too); disgraced.py MOODS (16 moods), face_sp, word_at, screen_s, SHOT_ID/SPAN/T, state() from the kit; acting.py `_disgraced` side (shot_names, since SHOTS name views) and stance names with a comma ('armchair, head level on armchair'). Shared kit: faces.lips `corners` (both closed-lip corners up/down, CORNERS_UP 0.03 face heights; smile's 0.004 never read; a new channel so finished films are unchanged).
+- Measured (my own measure, all moves): nods 22-44 px, chin ups 18-23 -> 'small' nods/chin ups now 'house' (rule 92's 22 px); leans 65-105 px. Kit gap for its owner: movesize skips size-worded moves and acting.SIZE_PX 'small' is 12 px, under rule 92's 22.
+- Hands: shaping on the chest, both seen (places 'shape near/far', 'chop near/far': four tried; straight out read as one arm pointing at Huw); Huw's 'offer' on "repeat" (three tried); 'plead'.
+- Face sheet for Sam: review/disgraced-faces-30nov.jpg (sent). Honest weak spots: in the two-shot the faces are small, so the body carries it; Huw's thinking glance (line 6) reads more aside than up.
+- Found, not fixed: the chat-4 animatic plays the film about 8% fast (clean render 444 frames at 12 a second = 37.0 s; the animatic's film part about 33.9 s before the sign-off): look at finish.py before the next animatic.
+- Other film: acting.face_faults flags Open Wounds' May mood 'composed' as a blank face; Sam (30 Nov): Open Wounds is finished and closed, so nothing to do (add brexit_is_done to acting.BEFORE_MOVES_KIT-style exemptions only if its pre-flight is ever run again).
+- Next (this film): the animatic with the new acting once Sam answers on the sheet (fix the speed first); Sam's takes still awaited.
+
+- Handover items named (chat 5): branch claude/patriots5-animatic8 (Patriots 5's live chat: its stamps and logs; not this film's, not merged); the other branches as chat 4 named them. The chat-4 drafts (animatic, clean) have no body-check report: the rulebook runs the body check only when Sam asks (BODYCHECK=1); the next animatic replaces them. App cost figure for this chat was read early (the app showed $1.76 at 10:18, before most of the work): treat the ledger's estimate as the truer figure.
+
+
+## Chat 6 brief (Sam, 30 Nov: "Produce animatic.")
+- Sam's Y to the animatic with the new acting (face sheet review/disgraced-faces-30nov.jpg sent in chat 5). Silent (no takes yet), subtitles, the sign-off, opening words blank (Sam's, never suggested).
+- First: the speed fault: chat 4's animatic squeezed the 37.0 s film into about 33.9 s (finish.py; animations/drafts/disgraced-animatic.mp4, 848 frames at 24 a second incl. the sign-off; clean render 444 at 12 = 37.0 s). Find why (rule 70's 1.1x delivery speed is the first suspect: is 1.1x meant for animatics?), fix it in finish.py if it is a fault, with a kittest, and say which in plain words.
+- Then render the whole film (frame_at in parallel on 4 processors, about 20 min; render into source/data/disgraced/), make the animatic with finish.py, watch it at phone size (faces in the two-shot, the hands, the slump, Huw's thinking glance), send it in the chat, push.
+- Checks before sending: python3 source/acting.py check disgraced; python3 -c "import acting; print(acting.face_faults('disgraced'))"; python3 source/movesize.py disgraced; pre-flight as chat 4 ran it.
+
+## Handover (chat 6, 30 Nov)
+- Speed: not a fault. Rule 70 is Sam's (11 Nov): every animatic and final plays at 1.1x, so 37.0 s becomes 33.6 s plus the 1.6 s sign-off (35.3 s). finish.py unchanged.
+- Whole film re-rendered (444 frames, 4 processors, about 10 min) and finished: animations/drafts/disgraced-animatic.mp4 sent. Silent, subtitles, sign-off, opening words blank.
+- Not done: full pre-flight still refuses on paperwork (shot board, HOOK plan, SHOT_MARKS, phone-size looks at each move); acting.py check, face_faults and movesize passed. Taking Sam's notes next.
+
+## Sam's notes on animatic 3 (30 Nov, chat 6) — chat 7 (Opus, medium) fixes these, then sends STILLS of each change (not a video)
+General:
+- [ ] N1 Collars of both men: one half is good, the other has shirt colour bleeding into the neck area. Fix both.
+- [ ] N2 Bring the two chairs a little closer together (small amount) so both fit inside the phone screen; Huw is currently hidden by the TikTok buttons. Cameras/framing stay locked: move the chairs/people only.
+- [ ] N3 Side of Huw's hair around the ear has two competing drawing areas: combine them into one.
+- [ ] N4 Huw's new resting lip is better but has an angle so he looks like he is biting his lip: level it.
+Shot 1:
+- [ ] N5 First line changes to "Huw, do you describe yourself ..." (rest of the line as before: "as a paedophile?"). Sam's new words; update LINES/subtitles.
+- [ ] N6 Add a slow zoom in during shot 1 (the two-shot). (Sam's own request: a camera move, allowed.)
+- [ ] N7 Huw's neck goes too long when he looks up: minor fix so it looks natural.
+- [ ] N8 Journalist: small arm gesture towards Huw on "you", gently indicating him.
+Later lines:
+- [ ] N9 Huw says "Broadcaster." half a second AFTER the journalist says "Paedophile." so they nearly overlap. Both subtitles on screen at once, Huw's beneath the journalist's.
+- [ ] N10 Huw even more smug and self-satisfied on his final line ("Really, really good broadcaster.").
+Set:
+- [ ] N11 Window exterior: simple details, the impression of a nice garden and a fence, and gentle clouds above.
+Sam's last ask: once fixed, send stills of the changes.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 12.22% of a week (2026-11-30)
+
+## Handover (chat 6 end, 30 Nov) — for chat 7
+- Branches named: claude/patriots5-animatic8, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o, upbeat-dirac-w16tn9 hold only logs/settings/other films' files; nothing of Disgraced's.
+- Render recipe that worked (no tool exists): draw frame_at(i/12) for i in 0..443 in 4 parallel processes to JPEGs (about 10 min), ffmpeg them at 12 fps (crf 16, yuv420p) into source/data/disgraced/disgraced-clean.mp4, then `python3 -c "import cover,disgraced; cover.write_side_no_text(disgraced,'data/disgraced/disgraced-clean.mp4',12)"` from source/, then finish.py ... --film disgraced.
+- Open: the animatic's body-check report was never written (send gate may refuse); pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file is over 4,000 words (archive ticked sections). Speed: rule 70's 1.1x is Sam's, not a fault.
+- Sam asked for STILLS of the changes (not a video) once N1-N11 are fixed.
