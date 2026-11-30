@@ -37,3 +37,6 @@ Then final render.
 ### 2026-11-30T14:39:59
 Final eyebrow raise raises too far and blends into the hair
 
+### 2026-11-30T14:49:10
+Does this film have the same rough paper effect as Milburn, Advanced Notice etc?
+
