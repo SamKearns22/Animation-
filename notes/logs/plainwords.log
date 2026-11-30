@@ -135,3 +135,4 @@
 {"chat": "587745b5", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is now saved to this chat's own branch and to the main line. Nothing has changed since my last message, so questions 1 to 3 there are still open.", "t": "2026-11-30 20:03"}
 {"chat": "587745b5", "event": "block", "faults": [["word", "eyes"], ["word", "hook"]], "t": "2026-11-30 20:15"}
 {"chat": "587745b5", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-30 20:22"}
+{"chat": "587745b5", "event": "block", "faults": [["label", "S1"], ["word", "kit"], ["label", "S2"]], "t": "2026-11-30 20:31"}
