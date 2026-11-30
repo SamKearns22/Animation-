@@ -105,3 +105,4 @@
 {"chat": "07df0078", "event": "let-through", "faults": [["word", "hook"]], "reply": "Only the two flagged lines change:\n\n4. Y/N: stop the plain-words checker from flagging any word you've typed yourself. It stops many of your own words being flagged as too technical. One example is the opening line of each film, which you call the Hook Text.\n8. Y/N: merge two tests of the tool that finds the right drawing code for each of your notes. Also give the four red Open Wounds tests a saved copy of the film's final moves, and clear three stale lines from the test record.", "t": "2026-11-29 23:43"}
 {"chat": "07df0078", "event": "block", "faults": [["word", "handover"], ["word", "eyes"]], "t": "2026-11-29 23:46"}
 {"chat": "07df0078", "event": "block", "faults": [["word", "finder"]], "t": "2026-11-29 23:53"}
+{"chat": "07df0078", "event": "block", "faults": [["word", "finder"]], "t": "2026-11-29 23:59"}
