@@ -4040,82 +4040,81 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 1.48,
+   "cost": 1.74,
    "src": "estimate",
    "sid": "session_01GznaATwT1tMiwoH5KKiUJE",
-   "steps": 108,
-   "hist_k": 258,
+   "steps": 125,
+   "hist_k": 275,
    "kinds": {
-    "film-file search": 3.4,
-    "tool search": 15.0,
-    "whole-file .py read": 1.5,
-    "routine": 1.2,
-    "renders": 3.3,
-    "pictures": 5.9,
+    "film-file search": 3.7,
+    "tool search": 13.9,
+    "whole-file .py read": 1.3,
+    "routine": 1.3,
+    "renders": 3.2,
+    "pictures": 6.1,
     "small shell commands (listing, moving, copying)": 0.5,
     "app tools (chats, files sent)": 1.2,
-    "reading kit code": 1.4,
-    "reading notes": 0.7,
+    "reading kit code": 1.2,
+    "reading notes": 0.6,
     "helper results": 0.3,
-    "Claude's words (thinking and writing)": 29.0,
-    "messages and reminders": 25.2,
-    "start-up reading": 11.3
+    "messages and reminders": 28.5,
+    "Claude's words (thinking and writing)": 28.3,
+    "start-up reading": 9.8
    },
    "calls": {
-    "film-file search": 4,
-    "tool search": 57,
+    "film-file search": 6,
+    "tool search": 66,
     "whole-file .py read": 1,
     "page.py": 0,
-    "routine": 8,
-    "renders": 12,
-    "pictures": 16,
-    "other": 19
+    "routine": 10,
+    "renders": 14,
+    "pictures": 19,
+    "other": 21
    },
    "split": {
-    "usd": 4.8026,
-    "total": 4.8026,
+    "usd": 5.4827,
+    "total": 5.4827,
     "floor_k": 53,
     "blocks": {
-     "new writes": 37.9,
-     "carried history": 27.9,
-     "Claude's words": 21.1,
-     "start-up floor": 13.1
+     "new writes": 34.5,
+     "carried history": 32.7,
+     "Claude's words": 21.3,
+     "start-up floor": 11.5
     },
     "origins": {
-     "Claude's words": 33.5,
-     "messages and reminders": 29.1,
-     "start-up floor": 13.1,
-     "result: tool search": 11.1,
-     "result: pictures": 5.0,
-     "result: film-file search": 4.2,
-     "result: whole-file .py read": 2.8,
+     "messages and reminders": 33.5,
+     "Claude's words": 33.2,
+     "start-up floor": 11.5,
+     "result: tool search": 9.9,
+     "result: pictures": 4.7,
+     "result: film-file search": 3.7,
+     "result: whole-file .py read": 2.4,
      "result: renders": 0.5,
-     "result: other": 0.4,
+     "result: other": 0.3,
      "result: routine": 0.3
     },
     "named": {
-     "our hooks (start-up, checks after each step)": 22.6,
-     "thinking": 13.4,
-     "start-up reading (rules, tools, first files)": 13.1,
-     "writing code": 9.6,
-     "commands": 6.6,
-     "the app's notices and reminders": 6.0,
-     "reading kit code": 5.4,
-     "looking at pictures": 5.0,
-     "renders": 4.6,
-     "reading film code": 3.6,
-     "reading guides": 2.9,
+     "our hooks (start-up, checks after each step)": 27.2,
+     "thinking": 13.1,
+     "start-up reading (rules, tools, first files)": 11.5,
+     "writing code": 9.7,
+     "commands": 6.5,
+     "the app's notices and reminders": 5.8,
+     "reading kit code": 4.8,
+     "looking at pictures": 4.7,
+     "renders": 4.1,
+     "reading film code": 3.1,
+     "reading guides": 2.5,
      "writing notes": 2.2,
-     "start-up and handover tools": 1.6,
      "messages to Sam": 1.4,
+     "start-up and handover tools": 1.4,
      "reading notes": 0.5,
      "small shell commands (listing, moving, copying)": 0.4,
      "background-job notices": 0.3,
      "helper and chat prompts": 0.3,
      "messages from Sam": 0.1,
      "running checks and tools": 0.1,
-     "app tools (chats, files sent)": 0.1,
-     "git and saving": 0.1
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -4140,22 +4139,22 @@
       0.0218
      ]
     ],
-    "base_pct": 11.9
+    "base_pct": 12.1
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 4
+     "no show": 6
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 43,
+     "other": 51,
      "shared:kittests.py": 2,
      "shared:hook_text.py": 1,
      "guides": 3,
      "shared:finish.py": 1,
      "shared:signoff.py": 2,
-     "film notes": 2,
+     "film notes": 3,
      "shared:cover.py": 1,
      "shared:faces.py": 1
     },
@@ -4710,6 +4709,105 @@
       "cd /home/user/Animation-/source && python3 paperlook.py ../animations/huwbris-ve",
       "",
       541
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "/root/.claude/uploads/3c73831e-f539-56d1-97be-943adec77184/",
+      "disgraced-h1\\|disgraced-h8",
+      "",
+      1401
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "/root/.claude/uploads/3c73831e-f539-56d1-97be-943adec77184/7b063980-New_Recordin",
+      "^def _model",
+      "",
+      570
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "^MODEL\\|WORDS_MODEL",
+      "",
+      366
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "notes/*.md source/*.py",
+      "skillninja",
+      "",
+      499
+     ],
+     [
+      122,
+      "film",
+      "before show",
+      "../story/disgraced-moves.txt ../story/*.txt",
+      "Yes, I am",
+      "",
+      698
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "Agent (general\\|Error\\|Traceback\\|REFUSED",
+      "",
+      611
+     ],
+     [
+      127,
+      "film",
+      "before show",
+      "../story/disgraced-moves.txt",
+      "describe myself",
+      "",
+      513
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "sleep 540; tail -c 300 /tmp/claude-0/-home-user-Animation-/3c73831e-f539-56d1-97",
+      "",
+      385
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "",
+      "Agent (general\\|Error\\|Traceback\\|REFUSED",
+      "",
+      31
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "Agent (general\\|Error\\|Traceback\\|REFUSED",
+      "",
+      299
+     ],
+     [
+      135,
+      "other",
+      "film notes",
+      "notes/disgraced.md source/audio/disgraced-h1.m4a",
+      "cd /home/user/Animation- && cp animations/huwbris-vertical.mp4 animations/drafts",
+      "",
+      154
      ]
     ]
    },
