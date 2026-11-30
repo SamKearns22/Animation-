@@ -3526,6 +3526,560 @@
     "S1 collar white bleed | shirt colour outside the flap's outline",
     "S2 hair edge gap and stray tick | an unbroken inked hair/skin border, no loose ink"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "4257ceb0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.73,
+   "src": "estimate",
+   "sid": "session_01GznaARv4dHtayQEyJ4VJbL",
+   "steps": 66,
+   "hist_k": 135,
+   "kinds": {
+    "tool search": 22.2,
+    "whole-file .py read": 2.2,
+    "page.py": 2.4,
+    "pictures": 7.2,
+    "small shell commands (listing, moving, copying)": 3.7,
+    "reading kit code": 1.6,
+    "app tools (chats, files sent)": 1.2,
+    "Claude's words (thinking and writing)": 30.4,
+    "start-up reading": 21.9,
+    "messages and reminders": 7.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 39,
+    "whole-file .py read": 1,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 12,
+    "other": 12
+   },
+   "split": {
+    "usd": 2.6651,
+    "total": 2.6651,
+    "floor_k": 53,
+    "blocks": {
+     "start-up floor": 29.4,
+     "Claude's words": 26.8,
+     "new writes": 24.2,
+     "carried history": 19.6
+    },
+    "origins": {
+     "Claude's words": 40.9,
+     "start-up floor": 29.4,
+     "result: tool search": 11.6,
+     "messages and reminders": 9.6,
+     "result: pictures": 4.8,
+     "result: page.py": 2.3,
+     "result: other": 1.1,
+     "result: whole-file .py read": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 29.4,
+     "thinking": 16.9,
+     "commands": 12.4,
+     "writing code": 8.1,
+     "the app's notices and reminders": 7.7,
+     "looking at pictures": 4.8,
+     "reading kit code": 4.5,
+     "start-up and handover tools": 4.2,
+     "running checks and tools": 3.3,
+     "messages to Sam": 2.2,
+     "reading guides": 1.5,
+     "writing notes": 1.3,
+     "background-job notices": 0.9,
+     "our hooks (start-up, checks after each step)": 0.9,
+     "app tools (chats, files sent)": 0.7,
+     "reading notes": 0.5,
+     "git and saving": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 62,
+    "work_pct": 0.68,
+    "reads": [
+     [
+      "/root/.cache/look/look.png",
+      3.2,
+      0.0584
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/bleed4.5.png",
+      3.2,
+      0.0544
+     ],
+     [
+      "source/page.py",
+      1.9,
+      0.0329
+     ],
+     [
+      "notes/learn/disgraced/sam-collar-bleed-30nov.jpg",
+      1.6,
+      0.0298
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/c45.png",
+      1.6,
+      0.0284
+     ],
+     [
+      "source/voices.py",
+      2.0,
+      0.027
+     ],
+     [
+      "/home/user/Animation-/guides/fix-pack.md",
+      1.4,
+      0.0266
+     ],
+     [
+      "notes/learn/disgraced/sam-hair-gap-30nov.jpg",
+      1.6,
+      0.0252
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/ear.png",
+      1.6,
+      0.0235
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/ear2.png",
+      1.6,
+      0.0226
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/ear3.png",
+      1.6,
+      0.0197
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scratchpad/ear_ba.png",
+      1.6,
+      0.0163
+     ],
+     [
+      "/home/user/Animation-/review/disgraced-chat7/huw-collar-before-after.jpg",
+      1.6,
+      0.0145
+     ],
+     [
+      "source/facehouse_c.py",
+      0.8,
+      0.0126
+     ],
+     [
+      "source/hand3d_film.py",
+      0.5,
+      0.0044
+     ],
+     [
+      "source/words.py",
+      0.2,
+      0.002
+     ],
+     [
+      "source/facehouse_b.py",
+      0.1,
+      0.0016
+     ],
+     [
+      "notes/disgraced.md",
+      0.0,
+      0.0003
+     ]
+    ],
+    "base_pct": 23.5
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 17,
+     "shared:handover.py": 1,
+     "shared:kittests.py": 1,
+     "shared:fn.py": 3,
+     "shared:look.py": 2,
+     "shared:people_parts.py": 1,
+     "shared:facehouse_c.py": 3,
+     "shared:facehouse_b.py": 1,
+     "film notes": 6,
+     "shared:voices.py": 2,
+     "shared:words.py": 1,
+     "shared:hand3d_film.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g -q ",
+      "",
+      133
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAV8ybQGbMesU6V4B9o --film disgrac",
+      "",
+      7097
+     ],
+     [
+      2,
+      "other",
+      "shared:kittests.py",
+      "guides/fix-pack.md source/kittests.py /home/user/Animation-/guides/fix-pack.md",
+      "wc -l guides/fix-pack.md && (timeout 900 python3 source/kittests.py --changed 63",
+      "",
+      5562
+     ],
+     [
+      4,
+      "other",
+      "shared:fn.py",
+      "source/fn.py",
+      "python3 source/fn.py people_parts.open_collar_three kittests_faces.far_collar_fl",
+      "",
+      3667
+     ],
+     [
+      6,
+      "other",
+      "shared:look.py",
+      "source/look.py",
+      "python3 source/look.py disgraced 4.5 2>&1 | tail -15",
+      "",
+      606
+     ],
+     [
+      8,
+      "other",
+      "shared:look.py",
+      "source/look.py",
+      "python3 source/look.py disgraced 4.5 --box 560,1010,680,1130 2>&1 | tail -2",
+      "",
+      235
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "notes/learn/disgraced/sam-collar-bleed-30nov.jpg",
+      "python3 - <<'EOF' s=open('kittests_faces.py').read() anchor=\" return not out, ';",
+      "",
+      179
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "python3 kittests.py --help 2>&1 | head -20; python3 kittests.py --names far_coll",
+      "",
+      131
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "names\\|def test\\b\\|REGISTRY\\|_TESTS",
+      "",
+      1788
+     ],
+     [
+      20,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "python3 kittests.py --names far_collar_flap_no_bleed,far_collar_flap_lies_flat 2",
+      "",
+      349
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "source/*.py",
+      "\\[6:\\]\\|side_hair_one_area",
+      "",
+      698
+     ],
+     [
+      24,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 530,570p source/facehouse_c.py",
+      "",
+      3234
+     ],
+     [
+      25,
+      "other",
+      "shared:fn.py",
+      "source/fn.py",
+      "python3 source/fn.py facehouse_b._swept_shapes | sed -n 1,60p",
+      "",
+      2129
+     ],
+     [
+      26,
+      "other",
+      "shared:fn.py",
+      "source/fn.py",
+      "side\\|sides\\|cap\\b",
+      "",
+      1104
+     ],
+     [
+      27,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 645,652p source/facehouse_b.py",
+      "",
+      415
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "^import\\|^from",
+      "",
+      96
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "^import\\|^from",
+      "",
+      99
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/4257ceb0-5c6a-584e-9b34-e7cb33440c59/scrat",
+      "",
+      1087
+     ],
+     [
+      34,
+      "other",
+      "film notes",
+      "/root/.claude/uploads/4257ceb0-5c6a-584e-9b34-e7cb33440c59/ notes/disgraced.md",
+      "recording\\|voices/\\|audio/",
+      "",
+      361
+     ],
+     [
+      36,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "sed -n 1,40p source/voices.py | head -50; ls sounds/protest-tiers | head",
+      "",
+      2996
+     ],
+     [
+      37,
+      "other",
+      "shared:voices.py",
+      "source/voices.py source/fn.py",
+      "sed -n 40,70p source/voices.py; python3 source/fn.py voices.main | head -40",
+      "",
+      5139
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "source/audio",
+      "ls source/audio | head -20; ls source/audio | wc -l",
+      "",
+      426
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "/root/.claude/uploads/4257ceb0-5c6a-584e-9b34-e7cb33440c59 source/audio/disgrace",
+      "U=/root/.claude/uploads/4257ceb0-5c6a-584e-9b34-e7cb33440c59 && for f in $U/*.m4",
+      "",
+      1518
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "sed -n 1,25p words.py | cut -c1-160",
+      "",
+      1255
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "^\\s*[0-9.]* *-\\|Warn",
+      "",
+      1971
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "pts\\[4:-1\\]",
+      "",
+      611
+     ],
+     [
+      45,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "cd /home/user/Animation- && git diff --stat && git diff source/facehouse_c.py | ",
+      "",
+      1321
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline HEAD..or",
+      "",
+      258
+     ],
+     [
+      47,
+      "other",
+      "film notes",
+      "notes/kittest-stamps.tsv notes/disgraced.md",
+      "S4",
+      "",
+      279
+     ],
+     [
+      48,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "S4",
+      "",
+      1026
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "source/audio/*.words.json",
+      "whisper\\|small.en\\|HF_\\|model",
+      "",
+      31
+     ],
+     [
+      50,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "faster-whisper\\|faster_whisper",
+      "",
+      751
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      ".claude/hooks/setup.sh notes/brexit-is-done.md",
+      "whisper",
+      "",
+      1753
+     ],
+     [
+      56,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "cd /home/user/Animation- && git checkout -- source/facehouse_c.py && git diff --",
+      "",
+      280
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "^(FAIL|kittests:)",
+      "",
+      313
+     ],
+     [
+      59,
+      "other",
+      "shared:hand3d_film.py",
+      "source/hand3d_film.py",
+      "sed -n 1,30p source/hand3d_film.py | cut -c1-180",
+      "",
+      1869
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "^- \\[ \\] S[1-4]\\|Needs Sam:\\|Next (Opus",
+      "",
+      566
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "notes/disgraced.md source/audio/disgraced-j1..j7",
+      "python3 - <<'EOF' p='notes/disgraced.md'; L=open(p).read().split('\\n') L[90]=L[9",
+      "",
+      120
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "^??",
+      "",
+      209
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
