@@ -1,0 +1,29 @@
+# Sam's messages, chat cse_01GznaATwT1tMiwoH5KKiUJE (handover.py log)
+
+### 2026-11-30T13:48:38
+1. Hook text should be our standard diagonal version, please move it further centre 
+
+2. Reduce the silence before the cut to 'a really really good'
+
+3. Increase the size of end text so it's legible 
+
+4. 'Accomplished' audio cuts off jarringly
+
+5. The journalist's mouth keeps moving after he finishes saying paedophile (the last time he says it)
+
+6. Huw should act more apologetic and concerned on 'oh I'm sorry'
+
+7. Mouth movement isn't clear on either character's 'am'
+
+8. Timing on mouth moment on journalist's 'I' needs improvement 
+
+9. More slanted irritated eyebrows for journalist on 'That's now what I asked' line.
+
+10. On 'I asked you' the journalist leans forward a second time, when he had already done so in the previous shot with him. Instead, have him already be in that position and gesture with his arms again like in shot one
+
+11. A really really good broadcaster, have him nod gently as he says it.
+
+12. Remove the two empty picture frames. Replace with one, centralise it and give it a simple but pleasing landscape scene.
+
+Fix and rerender animatic.
+
