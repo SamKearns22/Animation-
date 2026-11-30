@@ -280,6 +280,35 @@ def window(p, img, cam, a, t):
     window_box(p, (0, 0, a['w'], a['h']), a['frame'], a['glass'], a['seed'], bars=int(a['bars']),
                blind=a['blind'] or None, blind_colour=a['blind colour'], lw=a['line'], garden=bool(a['garden']))
 
+@kind('painting', ref=250, params={'frame': 'c', 'line': 'n'}, defaults={'frame': (120, 82, 52), 'line': 2.2})
+def painting(p, img, cam, a, t):
+    """Disgraced (Sam, 30 Nov round 2): one framed landscape on the wall, simply drawn: pale sky, a low sun, two
+    rolling hills, a lake with a lighter line of reflection, a field in front and one round tree. (Replaces the two
+    empty frames.)"""
+    w, h = a['w'], a['h']
+    p.poly(wob(quad(0, 0, w, h), 1.0, a['seed']), a['frame'], INK, a['line'])
+    m = max(3.0, w * 0.07)
+    x0, y0, x1, y1 = m, m, w - m, h - m
+    gw, gh = x1 - x0, y1 - y0
+    p.poly(quad(x0, y0, x1, y1), (222, 226, 214), None)                       # a cream mat's inner edge
+    p.poly(quad(x0 + 2, y0 + 2, x1 - 2, y1 - 2), (190, 212, 224), None)       # sky
+    p.poly(quad(x0 + 2, y0 + 2, x1 - 2, y0 + gh * 0.3), (206, 222, 228), None)
+    p.ell(x0 + gw * 0.72, y0 + gh * 0.3, gw * 0.07, gw * 0.07, (248, 232, 170), None)   # the sun
+    def hill(cx, top, rx, colour):
+        pts = [(min(x1 - 2, max(x0 + 2, cx + rx * math.cos(math.pi * k / 16))),
+                y0 + gh * top + (1 - math.sin(math.pi * k / 16)) * gh * 0.0 - math.sin(math.pi * k / 16) * gh * 0.2)
+               for k in range(0, 17)]
+        p.poly(pts + [(x1 - 2, y0 + gh * 0.66), (x0 + 2, y0 + gh * 0.66)], colour, None)
+    hill(x0 + gw * 0.3, 0.52, gw * 0.55, (140, 164, 150))
+    hill(x0 + gw * 0.78, 0.55, gw * 0.5, (112, 144, 118))
+    p.poly(quad(x0 + 2, y0 + gh * 0.64, x1 - 2, y0 + gh * 0.8), (138, 178, 196), None)    # the lake
+    p.line([(x0 + gw * 0.55, y0 + gh * 0.7), (x0 + gw * 0.85, y0 + gh * 0.7)], (214, 228, 232), 1.6)
+    p.line([(x0 + gw * 0.6, y0 + gh * 0.75), (x0 + gw * 0.78, y0 + gh * 0.75)], (214, 228, 232), 1.2)
+    p.poly(quad(x0 + 2, y0 + gh * 0.8, x1 - 2, y1 - 2), (120, 162, 98), None)             # the field
+    p.line([(x0 + gw * 0.2, y0 + gh * 0.86), (x0 + gw * 0.2, y0 + gh * 0.64)], (96, 70, 48), 2.4)     # a tree
+    p.ell(x0 + gw * 0.2, y0 + gh * 0.58, gw * 0.1, gh * 0.12, (78, 122, 80), (60, 96, 62), 1.0)
+    p.line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], dk(a['frame'], 0.7), 1.2)
+
 
 def garden_view(p, box, sky, seed):
     """Disgraced chat 7 (Sam's note 11: "Window exterior: simple details, the impression of a nice garden and a

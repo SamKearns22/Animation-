@@ -59,11 +59,11 @@ def _rows(d, words, f, n):
     return best[1]
 
 
-def card(w, h, text, y_mid, path, size=74, centre=False, x_mid=None, width=None, tilt=0.0, accent=None):
+def card(w, h, text, y_mid, path, size=74, centre=False, x_mid=None, width=None, tilt=0.0, accent=None, max_rows=None):
     """`width`: the card's widest row (at 1080 wide) when it sits beside someone (Netan-Yahoo!): up to three rows."""
     k = w / 1080
     room_w = (width if width else SAFE_X1 - SAFE_X0 - 80) * k
-    max_rows = 3 if width else 2
+    max_rows = max_rows or (3 if width else 2)     # max_rows: a long sign-off line may take four (Huwbris, Sam 30 Nov round 2)
     text = text.replace('\ufe0f', '')                 # emoji variation selectors: the picture is the emoji
     tail = ''
     while text and ord(text[-1]) > 0x2000:          # trailing emoji are drawn as pictures after the last word

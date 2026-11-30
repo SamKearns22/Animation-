@@ -48,7 +48,7 @@ idle: roll 1 shifts 63 1.0 1.8
 ## 3: journalist, line 3, lands on "not"
 row: 3 "That's not what I asked you." | calm, patient, brows up (not tired) | small head shake on "not"
 stance: armchair, head level on armchair
-face: sceptical | patient from "That's" -0.1
+face: sceptical | irritated from "That's" -0.1
 body: head shake 1 from "not" -0.1 over 0.8
 body: lean house from start over 0.4
 idle: roll 1.2 shifts 64 0.9 1.6
@@ -56,17 +56,19 @@ idle: roll 1.2 shifts 64 0.9 1.6
 ## 4: huw, line 4, lands on "repeat"
 row: 4 "Oh, I'm sorry, could you repeat that?" | stalling act, innocent eyes, a small blink | head tilts, a hand lifts off the armrest and back
 stance: armchair, head level on armchair
-face: innocent, blink shut from "sorry" -0.05 to "sorry" +0.15
+face: apologetic, blink shut from "sorry" -0.05 to "sorry" +0.15 | innocent from "could" -0.1
 R: rest at start | offer from "could" -0.15 to end -0.1 | rest at end +0.4
 body: tilt 2.5 from "Oh" -0.1 to end +0.3, rise 0.35, fall 0.4
+body: bow small from "sorry" -0.15 to "sorry" +0.55, rise 0.25, fall 0.3
 body: nod house from "repeat" -0.05 to "repeat" +0.45, rise 0.2, fall 0.25
 idle: roll 1 shifts 65 1.0 1.8
 
 ## 5: journalist, line 5, lands on "paedophile"
-row: 5 "I asked you whether you consider yourself a paedophile." | firm, slower, more weight | leans in
+row: 5 "I asked you whether you consider yourself a paedophile." | firm, slower, more weight | already leaning in from shot 3 (no second lean: Sam, round 2 note 10); the open hand towards Huw on "you" again, as in shot 1
 stance: armchair, head level on armchair
 face: patient | firm from "asked" -0.1
-body: lean big from start over 0.8
+R: rest at start | indicate from "you" -0.2 to "you" +0.75 | rest at "yourself" +0.6
+body: lean house from start over 0.05
 body: nod house from "asked" -0.05 to "asked" +0.4, rise 0.2, fall 0.22
 body: nod house from "paedophile" -0.05 to "paedophile" +0.55, rise 0.22, fall 0.3
 idle: roll 1.2 shifts 66 0.9 1.6
@@ -114,7 +116,9 @@ row: 8 "A really, really good broadcaster." | self-satisfied, even smugger (Sam,
 stance: armchair, head level on armchair
 face: self-satisfied, blink shut from "good" +0.05 to "good" +0.6
 body: chin up big from start over 0.4
-body: nod house from "good" -0.05 to "good" +0.8, rise 0.35, fall 0.4
+body: nod small from "really" -0.05 to "really" +0.4, rise 0.2, fall 0.25
+body: nod small from "good" -0.05 to "good" +0.5, rise 0.25, fall 0.3
+body: nod small from "broadcaster" -0.05 to "broadcaster" +0.6, rise 0.25, fall 0.35
 body: tilt 1.5 from "Really" to "broadcaster" +0.3, rise 0.3, fall 0.35
 idle: roll 1 shifts 70 1.0 1.8
 
