@@ -58,3 +58,7 @@ Sorry. The line is "Yes. I would describe myself as a broadcaster."
 ### 2026-11-30T16:39:41
 There's a sort of audio hush around many of the lines, especially around the I am bit. Anyway, there's a little bit of audio interference, low level hushing. I wonder if you're capable of finding and removing that.
 
+### 2026-11-30T16:40:20
+For the record, I also don't see any of the changes you made with the journalist's face. It seems to have had no demonstrable impact whatsoever, so I'm a little confused about that.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
