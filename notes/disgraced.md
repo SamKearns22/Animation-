@@ -31,7 +31,7 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 - **Rules that bite next:** 74 (acting list ticked before the animatic), 30 (repeat notes: lips), 43 (looks), 24 (costs).
 - **Done:** Plan (14.7%), Sam's answers, Huw face (pick B), cast, living room, two-shot turned to camera, acting list, performance layer `source/disgraced.py` on STAND-IN times; critique hunts 1-2 (chat 3); chat 4: Sam's notes 1 (closed lips) and 2 (eyes) fixed in the shared kit with their checks; both men on the sitting kit's body (knees); hands on the chair arms; shaping hands two-handed; the last quick look sent (quick looks then retired).
 - **Spent against the estimate:** chats 2-3 about 1.4% of the week; chat 4 see the cost line; estimate 14.7%.
-- **Next (Sonnet, medium):** on Sam's takes: retime LINES from them (words.py), then the animatic (finish.py with Sam's opening words and the sign-off). Before it: `python3 -c "import disgraced; print(disgraced.audits())"` from source/ (eyelines, the room, turned closed mouths, hands on the arms; about 15 min) must print []; then the pre-flight paperwork listed in Chat 4.
+- **Next (Opus, medium), chat 7:** fix Sam's notes on animatic 3 (N1-N11, below), then send stills of each change (not a video).
 - **Needs Sam:** his voice recordings; the on-screen opening words (his, never suggested); Y/N on the every-frame watch.
 - **Read:** job-packs Build + Checks and animatic; satire.md Before every render.
 - **Open rule requests:** rule on finding photos of real people myself (Sam's yes pending, notes/learn/photos/).

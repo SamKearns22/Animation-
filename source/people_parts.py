@@ -164,9 +164,15 @@ def open_collar_three(p, sp, nw, skin, sc, yc=-11.0):
     o = sp.get('v_at', 0.24 * sw)
     nl, nr = -20.0 * nw, 44.0 * nw - 8 * (nw - 1)           # the three-quarter neck's foot, at her neck_w
     p.poly([(nl, yc - 2), (nr, yc - 2), (o + 4, 56), (o - 4, 56)], skin, None)
-    for sg, tx, k in ((-1, nl, 1.0), (1, nr, 0.55)):
-        p.poly([(tx + sg * 1, yc - 3), (o - sg * 1, 62), (o + sg * 22 * k, 70), (tx + sg * 24 * k, 6),
-                (tx + sg * 16 * k, yc - 4)], sc, INK, 2.0)
+    p.poly([(nl, yc - 2), (nl + 12, yc - 2), (o - 4, 56)], skin, None)
+    # near flap: from the neck's foot down and in to the button, its outer edge on the near lapel
+    p.poly([(nl - 1, yc - 3), (o + 1, 62), (o - 22, 70), (nl - 24, 6), (nl - 16, yc - 4)], sc, INK, 2.0)
+    # far flap (Disgraced chat 7, Sam's note 1: "the other has shirt colour bleeding into the neck area"): it was the
+    # near flap squashed to 0.55, a tall strip standing up the neck's far side from above its foot down to the V. Now
+    # its inner edge IS the skin V's far edge (it never lies on the neck's skin) and it lies outward over the far lapel,
+    # foreshortened.
+    p.poly([(nr + 2, yc + 10), (o + 6, 50), (o + 16, 52), (nr + 34, yc + 14), (nr + 30, yc + 6)], sc, INK, 2.0)
+    p.line([(o + 6, 50), (o + 2, 58)], INK, 2.0)
 
 
 def collar_torso(img, p, sp, t):
