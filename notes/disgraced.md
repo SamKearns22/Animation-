@@ -137,3 +137,21 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Speed: not a fault. Rule 70 is Sam's (11 Nov): every animatic and final plays at 1.1x, so 37.0 s becomes 33.6 s plus the 1.6 s sign-off (35.3 s). finish.py unchanged.
 - Whole film re-rendered (444 frames, 4 processors, about 10 min) and finished: animations/drafts/disgraced-animatic.mp4 sent. Silent, subtitles, sign-off, opening words blank.
 - Not done: full pre-flight still refuses on paperwork (shot board, HOOK plan, SHOT_MARKS, phone-size looks at each move); acting.py check, face_faults and movesize passed. Taking Sam's notes next.
+
+## Sam's notes on animatic 3 (30 Nov, chat 6) — chat 7 (Opus, medium) fixes these, then sends STILLS of each change (not a video)
+General:
+- [ ] N1 Collars of both men: one half is good, the other has shirt colour bleeding into the neck area. Fix both.
+- [ ] N2 Bring the two chairs a little closer together (small amount) so both fit inside the phone screen; Huw is currently hidden by the TikTok buttons. Cameras/framing stay locked: move the chairs/people only.
+- [ ] N3 Side of Huw's hair around the ear has two competing drawing areas: combine them into one.
+- [ ] N4 Huw's new resting lip is better but has an angle so he looks like he is biting his lip: level it.
+Shot 1:
+- [ ] N5 First line changes to "Huw, do you describe yourself ..." (rest of the line as before: "as a paedophile?"). Sam's new words; update LINES/subtitles.
+- [ ] N6 Add a slow zoom in during shot 1 (the two-shot). (Sam's own request: a camera move, allowed.)
+- [ ] N7 Huw's neck goes too long when he looks up: minor fix so it looks natural.
+- [ ] N8 Journalist: small arm gesture towards Huw on "you", gently indicating him.
+Later lines:
+- [ ] N9 Huw says "Broadcaster." half a second AFTER the journalist says "Paedophile." so they nearly overlap. Both subtitles on screen at once, Huw's beneath the journalist's.
+- [ ] N10 Huw even more smug and self-satisfied on his final line ("Really, really good broadcaster.").
+Set:
+- [ ] N11 Window exterior: simple details, the impression of a nice garden and a fence, and gentle clouds above.
+Sam's last ask: once fixed, send stills of the changes.
