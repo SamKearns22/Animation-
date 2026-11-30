@@ -46,3 +46,7 @@ WC: (taking it with distaste) Alright, thank you. (She drops it into the waste p
 2. 3 but make sure it maintains 'eye contact' with the person it speaks to
 3. Y
 
+### 2026-11-30T20:13:07
+DWP Jobcentre Plus office reference
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
