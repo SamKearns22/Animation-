@@ -12,3 +12,6 @@ What new Journo line?
 ### 2026-11-30T13:12:28
 It is in the script and it's in the animatic
 
+### 2026-11-30T13:13:15
+It now says "A really, really good broadcaster."
+
