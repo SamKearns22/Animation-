@@ -4040,80 +4040,82 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.51,
+   "cost": 0.9,
    "src": "estimate",
    "sid": "session_01GznaATwT1tMiwoH5KKiUJE",
-   "steps": 51,
-   "hist_k": 189,
+   "steps": 81,
+   "hist_k": 229,
    "kinds": {
-    "film-file search": 6.4,
-    "tool search": 18.3,
-    "whole-file .py read": 2.3,
+    "film-file search": 5.1,
+    "tool search": 19.6,
+    "whole-file .py read": 2.1,
     "routine": 1.1,
-    "renders": 4.9,
-    "pictures": 6.5,
-    "small shell commands (listing, moving, copying)": 1.2,
-    "app tools (chats, files sent)": 2.4,
-    "reading kit code": 2.5,
+    "renders": 3.4,
+    "pictures": 7.7,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "app tools (chats, files sent)": 1.8,
+    "reading kit code": 2.2,
     "reading notes": 1.2,
-    "Claude's words (thinking and writing)": 33.0,
-    "start-up reading": 14.7,
-    "messages and reminders": 5.6
+    "helper results": 0.3,
+    "Claude's words (thinking and writing)": 34.3,
+    "start-up reading": 14.5,
+    "messages and reminders": 5.7
    },
    "calls": {
     "film-file search": 4,
-    "tool search": 26,
+    "tool search": 45,
     "whole-file .py read": 1,
     "page.py": 0,
-    "routine": 3,
-    "renders": 6,
-    "pictures": 7,
-    "other": 8
+    "routine": 5,
+    "renders": 7,
+    "pictures": 12,
+    "other": 16
    },
    "split": {
-    "usd": 1.8598,
-    "total": 1.8598,
+    "usd": 2.8817,
+    "total": 2.8817,
     "floor_k": 53,
     "blocks": {
-     "Claude's words": 31.4,
-     "new writes": 29.3,
-     "carried history": 19.8,
-     "start-up floor": 19.5
+     "carried history": 29.3,
+     "Claude's words": 28.1,
+     "new writes": 24.5,
+     "start-up floor": 18.2
     },
     "origins": {
-     "Claude's words": 43.6,
-     "start-up floor": 19.5,
-     "result: tool search": 12.2,
-     "messages and reminders": 7.4,
-     "result: film-file search": 6.5,
-     "result: pictures": 5.4,
-     "result: whole-file .py read": 4.3,
+     "Claude's words": 43.0,
+     "start-up floor": 18.2,
+     "result: tool search": 14.2,
+     "messages and reminders": 7.2,
+     "result: pictures": 6.4,
+     "result: film-file search": 5.9,
+     "result: whole-file .py read": 3.9,
      "result: renders": 0.6,
-     "result: other": 0.4,
-     "result: routine": 0.1
+     "result: other": 0.5,
+     "result: routine": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 19.5,
-     "thinking": 19.4,
-     "writing code": 11.0,
-     "commands": 7.8,
-     "renders": 6.9,
-     "the app's notices and reminders": 6.5,
-     "reading film code": 5.5,
-     "looking at pictures": 5.4,
-     "reading kit code": 4.4,
-     "writing notes": 3.9,
-     "reading guides": 3.6,
-     "start-up and handover tools": 2.6,
+     "thinking": 18.5,
+     "start-up reading (rules, tools, first files)": 18.2,
+     "writing code": 11.5,
+     "commands": 8.3,
+     "reading kit code": 6.4,
+     "looking at pictures": 6.4,
+     "renders": 6.4,
+     "the app's notices and reminders": 6.2,
+     "reading film code": 5.0,
+     "reading guides": 3.9,
+     "writing notes": 2.9,
+     "start-up and handover tools": 2.3,
      "messages to Sam": 1.5,
-     "our hooks (start-up, checks after each step)": 0.7,
-     "small shell commands (listing, moving, copying)": 0.4,
-     "reading notes": 0.2,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading notes": 0.4,
+     "background-job notices": 0.3,
+     "helper and chat prompts": 0.3,
      "messages from Sam": 0.2,
      "running checks and tools": 0.1,
-     "git and saving": 0.1,
-     "background-job notices": 0.1,
-     "app tools (chats, files sent)": 0.1
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -4125,20 +4127,20 @@
      [
       "source/disgraced.py",
       5.5,
-      0.0416
+      0.058
      ],
      [
       "guides/fix-pack.md",
       2.1,
-      0.0162
+      0.0225
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/3c73831e-f539-56d1-97be-943adec77184/scratchpad/sheet.png",
       1.6,
-      0.0138
+      0.0186
      ]
     ],
-    "base_pct": 14.4
+    "base_pct": 14.8
    },
    "search": {
     "show": 0,
@@ -4147,14 +4149,15 @@
     },
     "other": {
      "shared:handover.py": 1,
-     "other": 16,
+     "other": 32,
      "shared:kittests.py": 2,
      "shared:hook_text.py": 1,
-     "guides": 1,
+     "guides": 2,
      "shared:finish.py": 1,
      "shared:signoff.py": 2,
-     "film notes": 1,
-     "shared:cover.py": 1
+     "film notes": 2,
+     "shared:cover.py": 1,
+     "shared:faces.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -4428,6 +4431,177 @@
       "wrote\\|Error\\|Traceback",
       "",
       121
+     ],
+     [
+      55,
+      "other",
+      "guides",
+      "../guides/film-quality-rules.md",
+      "brow_l\\|brow_r\\|brow_one\\|one brow\\|raised_brow\\|brow_up",
+      "",
+      2523
+     ],
+     [
+      56,
+      "other",
+      "shared:faces.py",
+      "guides/film-quality-rules.md source/faces.py source/facehouse_c.py",
+      "cd /home/user/Animation-/ && sed -n 198,208p guides/film-quality-rules.md | cut ",
+      "",
+      3270
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "_turn_mood\\|FA.brows\\|brows(",
+      "",
+      744
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "sed -n 585,610p turnhead.py; sed -n 655,700p turnhead.py; sed -n 870,885p faceho",
+      "",
+      5387
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "MOODS\\|def _face\\|mood",
+      "",
+      2184
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "D\\.ZOOM\\|disgraced.ZOOM\\|\\.zoom_at\\|ZOOM\\[",
+      "",
+      362
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "sed -n 1,45p finish.py; ls ../animations | head -30",
+      "",
+      4486
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "echo \"I'm now redrawing the whole film with the zoom and the longer ending (abou",
+      "",
+      79
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "wrote\\|Error\\|Traceback",
+      "",
+      121
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && sed -n 1,40p critique.py | head -60",
+      "",
+      3570
+     ],
+     [
+      75,
+      "other",
+      "film notes",
+      "../notes/disgraced.md",
+      "critique",
+      "",
+      1463
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "critiqued\\|rule 89",
+      "",
+      1466
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "cat data/critique-src/patriots5/final-spec.json | head -50; sed -n 480,500p huma",
+      "",
+      2227
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "mkdir -p data/critique-src/disgraced && python3 - <<'E' import json,disgraced as",
+      "",
+      1108
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/critique/disgraced/r1-p3",
+      "cd /home/user/Animation-/source/data/critique/disgraced/r1-p3 && ls; cat result.",
+      "",
+      2433
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "r1-p\\|Agent",
+      "",
+      329
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "sed -n 1,30p data/critique/disgraced/r1-p4/result.md",
+      "",
+      2014
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "python3 critique.py record disgraced data/critique/disgraced/r1-p4 2>&1 | tail -",
+      "",
+      603
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation- && cp animations/huwbris-vertical.mp4 animations/drafts",
+      "",
+      19
      ]
     ]
    },
