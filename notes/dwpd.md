@@ -1,14 +1,19 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand
-- **Rules that bite next:** 11 (shot board before any move), 74 (acting list, sent), 3 (the Jobcentre set against Sam's two photos)
-- **Done:** the screen character (source/dwp_screen.py) with shirt and trousers and the "eye contact" turn; the plan below; acting notes sent.
-- **Next:** cast (work coach from the people kit; the screen seated on the blue claimant chair), the set, then the shot board.
-- **Needs Sam:** the plan's numbered questions (30 Nov message); the recordings; the Hook Text (his, never suggested).
-- **Read:** job-packs Build; satire.md Movement, One set one plan; figure-rig 2-4, 5c.
+## Where things stand (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
+Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
+- **Rules that bite next:** 74 (Sam: "Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them."), 11 (shot board before any move), 41 (arms: every arm ends in a hand; no end-on arm without the lens treatment).
+- **Done:** the screen character (cast sheet passed two critique hunts, sent); shirt and trousers and the turn towards her (sent); plan, shots and acting list (Sam: Y to all, plus shot 1b); estimate 15% recorded.
+- **Next (chat 2, Build, Opus high), in this order:**
+  1. SEATED SCREEN: first try `python3 source/dwp_screen.py seated OUT.jpg` (review/dwp-screen/seated-test.jpg) FAILS, not sent: the seat is hidden; thighs vanish under the lid so it reads as squatting; arms laid over the page hide it and read as hugging the screen; shoulders sit on the page. Learn first (rule 86): how the sitting kit (`source/sitting.py`, `views.seated_lower`, R7) draws a seated lower body and a chair, then sit the lid's bottom edge ON the seat with the thighs coming forward from under it; keep hands off the page (lap hands beside the screen, not in front); chest/note poses only where the page still reads (the headline must stay visible).
+  2. TWO-SHOT RISK: the screen faces the coach, so a camera square to the desk sees it nearly edge-on (a stick). The shots are LOCKED: fix the drawing by placing the camera along the desk end as in Sam's photo 1, so the screen is about 35 degrees off the lens (page readable) and the coach three-quarter; prove it on the shot board (rule 11) before any move.
+  3. SCREEN ACTING CHECK: actcheck.py cannot split the screen into head and arms. Build a measured check from the Rig settings per acting-list row (tip in degrees against LEAN, turn towards her, arm pose change on the word), kittest, run before the first animatic.
+  4. Cast the coach from the people kit (people.py, a description: middle-aged white woman, jobsworth office clothes, lanyard); the set from Sam's photos (references/dwpd/), benchmark rule 3; the bin and the note are NEW props.
+- **Needs Sam:** his recordings of lines 1-12 (reminded: a second of silence after each line, Voice Isolation off); his opening text (never suggest one).
+- **Read:** job-packs Build; satire.md Movement, One set one plan; figure-rig 2-4, 5c; this file.
 - **Lost / Added:** none.
 - **Open rule requests:** none.
-- **For Claude:** character `source/dwp_screen.py` (`Rig(yaw, lean, pose)`, `LEAN`, `POSES`, `sheet`, `talk`). Kit tests at the start skipped by Sam's Override (30 Nov).
+- **For Claude:** `source/dwp_screen.py` MAP: `Rig(yaw, lean, pose, pose_r, seated)`, `LEAN` (Sam picked 3), `POSES` (down, open, up, hips, lap, chest, note), `FRONT_POSES`, `sheet`, `talk`, `seated`. Arms get one perspective scale per shoulder and fixed lengths 188/152 (the arm check). Spent on this film so far: about 2% after the character (Sam capped this chat at 2% more). Kit tests at the start skipped by Sam's Override (30 Nov).
 
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
@@ -43,13 +48,14 @@ Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 11 WC: (taking it with distaste) Alright, thank you. (drops it in the bin without looking)
 12 WC: I've added it to your journal.
 
-## Shots (new film: my staging, for Sam's Y)
+## Shots (Sam's Y, 30 Nov, plus shot 1b: LOCKED)
 Camera across the desk end (as Sam's photo 1): screen on the left in the blue chair, coach on the right behind the
 monitor, the bin on her far side. Singles front-on (rule 38), each looking just off the lens towards the other.
 | shot | lines | camera |
 |---|---|---|
 | 1 | 1-2 | wide two-shot: the whole desk, both seated |
-| 2 | 3 | coach single, typing |
+| 1b | 3 first part ("Alright ... okay?") | wide two-shot again, before the questions (Sam, 30 Nov); she starts typing |
+| 2 | 3 second part ("Can you access your home page?") | coach single, typing |
 | 3 | 4 | screen single |
 | 4 | 5 | coach single |
 | 5 | 6 | screen single |
@@ -71,3 +77,36 @@ monitor, the bin on her far side. Singles front-on (rule 38), each looking just 
 | Board, animatic, one round, final | | | 6.5 |
 
 Rehearsal clips sent: the talking-rock test, 30 Nov (review/dwp-screen/talk-test.mp4); the note-into-bin clip comes after the board.
+
+## Sam's answers (30 Nov): Y to all
+1 the coach looks at the screen once, on "Mr .Gov"; 2 "I am very damaged" quiet and sincere; 3 the page never changes;
+4 the note is handwritten, lines too small to read; 5 shots as planned plus a two-shot before the questions (1b).
+Sam: "Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or
+underdid them." So: every row below is a keyed beat in the film's code (ACT_ROWS for the coach, measured by
+actcheck.py), and the screen, which actcheck cannot split into head and arms, gets its own measured check (BUILD IT:
+each row's tip in degrees, turn towards her, and arm change, against a floor from the sheet's strengths), run before
+the first animatic. Compare every shot with this list line by line before sending; underdone = fault.
+
+## The acting list (rule 74; sent 30 Nov, Sam's Y)
+| line | who | shot and why | face | body | lands on |
+|---|---|---|---|---|---|
+| 1 | coach | two-shot: sets the room | looks at her monitor, never the screen; flat, bored | one hand on the mouse | "claim" |
+| 1 | screen | two-shot | (no face) turned to her | still, hands in lap | - |
+| 2 | screen | two-shot | turned to her | tips in (3), hands pressed to its chest | "serious" |
+| 2 | coach | two-shot | monitor, does not look up | no reaction | - |
+| 3a | coach | two-shot 1b: before the questions | monitor; reciting | starts typing | "Alright" |
+| 3a | screen | two-shot 1b | turned to her | leans forward, hopeful | "questions" |
+| 3b | coach | single | monitor; bored list | typing | "home page" |
+| 4 | screen | single | turned to her | tips in, one hand up to explain; cut off | "Well" |
+| 5 | coach | single | monitor; talks over it | typing | "cache" |
+| 5 | screen | (off) | hand frozen mid-air (seen at the cut back) | - | - |
+| 6 | screen | single | turned to her | small shrug, palms out | "problem" |
+| 7 | coach | single | monitor; same pace all through | typing, no mime | "cookie" |
+| 7 | screen | (two-shot at 9 shows it) | sags back in the chair over the line | - | - |
+| 8 | screen | close-up: the sad beat | turned to her | leans right in (6), both hands open, pleading; quiet and sincere | "very" |
+| 9 | coach | single | ONE look at the screen on "Mr .Gov", then back to the monitor | typing | "Gov" |
+| 10 | screen | two-shot | turned to her | holds the note out across the desk, both hands, tips in | "note" |
+| 11 | coach | two-shot | monitor, never looks at the note | takes it by one corner, finger and thumb; drops it in the bin | "thank you" |
+| 11 | screen | two-shot | - | arms drop | the drop |
+| 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
+| 12 | screen | two-shot | - | still, slumped back | - |

@@ -215,7 +215,22 @@ def _pose_hips(sx):          # fists on the lid's bottom corners: indignant
 # the talking rock's strengths (degrees the lid tips towards us about its bottom edge): Sam picks a number
 LEAN = {1: 5, 2: 10, 3: 14, 4: 18, 5: 22, 6: 26}
 
-POSES = {'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
+def _pose_lap(sx):          # seated, hands resting on the thighs (drawn in front of the screen)
+    return (sx * (HW - 4), 220, 0), (sx * (HW + 40), 330, 50), (sx * 150, BOT - 14, 190)
+
+
+def _pose_chest(sx):        # both hands pressed to its chest: over the page's middle (line 2, "serious")
+    return (sx * (HW - 4), 230, 0), (sx * (HW + 30), 380, 110), (sx * 70, 260, 120)
+
+
+def _pose_note(sx):         # holding the note out to her with both hands (line 10)
+    return (sx * (HW - 4), 250, 0), (sx * (HW - 10), 400, 170), (sx * 60, 330, 330)
+
+
+SEAT_H = 230                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
+FRONT_POSES = {'lap', 'chest', 'note'}      # arms that cross in front of the screen: drawn after it
+
+POSES = {'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
 
 
 # ------------------------------------------------------------------------------------------------ the character
@@ -232,8 +247,8 @@ class Cam:
 
 
 class Rig:
-    def __init__(self, yaw=0, lean=0.0, pose='down', stance=0, pose_r=None):
-        self.yaw, self.lean, self.pose, self.stance = yaw, lean, pose, stance
+    def __init__(self, yaw=0, lean=0.0, pose='down', stance=0, pose_r=None, seated=False):
+        self.yaw, self.lean, self.pose, self.stance, self.seated = yaw, lean, pose, stance, seated
         self.pose_r = pose_r or pose
 
     def _arm3(self, sx):
@@ -247,6 +262,8 @@ class Rig:
 
     def _leg3(self, sx):
         o = self.stance
+        if self.seated:     # the lid's bottom edge on the seat; thighs forward along the seat, shins down (SEAT_H)
+            return (sx * 62, BOT, 20), (sx * 70, BOT + 6, 220), (sx * 66, BOT + SEAT_H - 34, 236)
         return (sx * 62, BOT + 6, 0), (sx * (66 + o * 0.6), BOT + 230, 6), (sx * (62 + o), BOT + 440, 0)
 
     # one leg: limbs.py's own leg shape (thigh, knee, calf, ankle widths), through the projected joints
@@ -346,12 +363,18 @@ class Rig:
                     self._leg(p, sx)
                 self._lid(p)
                 self._arm(p, -1)
+                if self.pose_r in FRONT_POSES:     # far arm crossing in front of the screen: over it, after
+                    self._arm(p, 1)
             else:                                  # front and back: legs, then arms tucked behind the lid's sides
                 for sx in (-1, 1):
                     self._leg(p, sx)
+                front = [sx for sx in (-1, 1) if (self.pose_r if sx > 0 else self.pose) in FRONT_POSES]
                 for sx in (-1, 1):
-                    self._arm(p, sx)
+                    if sx not in front:
+                        self._arm(p, sx)
                 self._lid(p)
+                for sx in front:
+                    self._arm(p, sx)
         finally:
             limbs.NOJOIN[0] = False
 
@@ -384,7 +407,7 @@ def sheet(out):
 if __name__ == '__main__':
     if len(sys.argv) >= 3 and sys.argv[1] == 'sheet':
         print(sheet(sys.argv[2]))
-    elif not (len(sys.argv) >= 3 and sys.argv[1] == 'talk'):
+    elif not (len(sys.argv) >= 3 and sys.argv[1] in ('talk', 'seated')):
         print(__doc__)
 
 
@@ -423,3 +446,22 @@ def talk_test(out, seconds=5.0, fps=12):
 
 if __name__ == '__main__' and len(sys.argv) >= 3 and sys.argv[1] == 'talk':
     print(talk_test(sys.argv[2]))
+
+
+def seated_test(out):
+    """The screen seated on a plain seat block, turned so the page reads (the two-shot's risk: side-on it is a stick)."""
+    tiles = [(35, 0, 'lap', None), (35, LEAN[3], 'chest', None), (35, LEAN[3], 'note', 'lap'), (35, LEAN[6], 'open', None)]
+    img = Image.new('RGBA', (700 * len(tiles), 1000), (238, 234, 226, 255))
+    for i, (yaw, lean, pose, pose_r) in enumerate(tiles):   # the note in the near hand only: the far one
+        # reaching towards her ran end-on to the camera (forearm 48 of 152)
+        cam = Cam(350 + 700 * i, 560, 0.62)
+        p = B.Pen(img, cam)
+        seat = [_view((x, BOT + 4, z), yaw)[0] for x, z in ((-150, -40), (150, -40), (150, 260), (-150, 260))]
+        B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in seat]), (60, 96, 170), INK, 2.4)
+        Rig(yaw, lean, pose, pose_r=pose_r, seated=True).draw(img, cam)
+    img.convert('RGB').save(out, quality=90)
+    return out
+
+
+if __name__ == '__main__' and len(sys.argv) >= 3 and sys.argv[1] == 'seated':
+    print(seated_test(sys.argv[2]))
