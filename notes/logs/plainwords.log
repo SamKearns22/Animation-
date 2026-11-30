@@ -116,3 +116,4 @@
 {"chat": "4f6751af", "event": "block", "faults": [["word", "body check"]], "t": "2026-11-30 11:37"}
 {"chat": "f31ecd5c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 12:05"}
 {"chat": "f31ecd5c", "event": "let-through", "faults": [["word", "eyes"]], "reply": "Changed line in note 49: when he says an important word and moves his hands, the Patriot opens his eyes a bit wider for a moment, but never as wide as the stare you said looked weird.", "t": "2026-11-30 12:06"}
+{"chat": "f31ecd5c", "event": "block", "faults": [["word", "eyes"]], "t": "2026-11-30 12:08"}
