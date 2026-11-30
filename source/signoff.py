@@ -46,7 +46,8 @@ PFP = os.path.join(ROOT, 'profile', 'cranbrijoos-tiktok-1080-eyes-open.png')   #
 FONT = os.path.join(HERE, 'fonts', 'TikTokSans-Bold.woff')
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 FPS, DUR = 12, 2.0
-SPEED = float(os.environ.get('SIGNOFF_SPEED', 1.25))  # 1.25 = the standing 1.6 s (Sam's rule, 2 Nov); 1.0 = the old 2 s
+SPEED = float(os.environ.get('SIGNOFF_SPEED', 2.0))   # 2.0 = the standing 1 s (Sam, 30 Nov, from Patriots 5: fewer swipe away
+# before the end, which costs 'watched full video'); 1.25 = the old 1.6 s; 1.0 = the first 2 s
 OUT_DUR = DUR / SPEED
 W, H = 1080, 1920
 SIZE = 860                                   # the profile picture in the middle of the screen, white all round (Sam)

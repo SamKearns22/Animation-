@@ -602,7 +602,7 @@
    "kind_before": "code + by hand"
   },
   "52": {
-   "rule": "The sign-off lasts 1.6 seconds and carries the next follow line.",
+   "rule": "The sign-off lasts 1 second and carries the next follow line.",
    "status": "proven",
    "tests": [
     "follow_line_on_signoff"

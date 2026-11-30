@@ -392,7 +392,7 @@ def finish_captions_by_default():
 @test
 def finish_delivers_at_one_point_one():
     """Rule 70 (tool job, 11 Nov): 1.1x was done by hand; finish.py now speeds the film after the captions with the
-    voice at its pitch, then adds the Hook Text (still popping at 0.5 s) and the sign-off (still 1.6 s)."""
+    voice at its pitch, then adds the Hook Text (still popping at 0.5 s) and the sign-off (still 1 s)."""
     import subprocess
     import tempfile
     import numpy as np
@@ -411,7 +411,7 @@ def finish_delivers_at_one_point_one():
         x0, y0, x1, y1 = hookcheck.hook_box('Hook here', y=880)
         box = lambda t: _frame(out, t)[y0 // 2 + 4:y1 // 2 - 4, x0 // 2 + 4:x1 // 2 - 4].mean()   # 540 wide: half
         before, after = box(0.35), box(0.85)
-    ok = abs(film_s - 3 / 1.1) < 0.12 and abs(signoff - 1.6) < 0.06 and abs(hz - 440) < 5 and before < 120 < after
+    ok = abs(film_s - 3 / 1.1) < 0.12 and abs(signoff - 1.0) < 0.06 and abs(hz - 440) < 5 and before < 120 < after
     return ok, (f'film {film_s:.2f} s (3 s at 1.1x: {3 / 1.1:.2f}); sign-off {signoff:.2f} s; tone {hz:.0f} Hz; '
                 f'Hook Text box brightness {before:.0f} at 0.35 s, {after:.0f} at 0.85 s')
 

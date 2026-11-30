@@ -102,9 +102,12 @@ No title by default (Sam, 15 Oct); the Hook Text opens the film instead. When Sa
   (Mossad 56%, Cry Minister 47%, The Park 41%); the 50-60 s films sat at 19-35%.
 
 ## Sign-off (Sam, 15 Oct): on every video
-- **1.6 seconds, on every film (Sam, 2 Nov):** the sign-off plays 25% faster than the original 2 s (first used on Halo No-No
-  and Patriots 4); `finish.py` does this by default (`--signoff-speed 1.0` gives the old 2 s only if Sam asks).
-- The last 1.6 seconds of every TikTok video, after the final line: the profile picture in the middle on white, the fire
+- **1 second, on every film from Patriots 5 (Sam, 30 Nov):** twice the speed of the original 2 s, so fewer viewers
+  swipe away before the end ("watched full video" counts only those who reach the last frame; Shorts and Reels judge the
+  same way). Sam chose it from side-by-side tests at 0.5 s and 1 s on the end of Huwbris. `finish.py` does this by
+  default (`--signoff-speed 1.25` gives the old 1.6 s only if Sam asks). Keep follow lines short enough to read in 1 s.
+  (Before: 1.6 s from 2 Nov, Halo No-No and Patriots 4 on.)
+- The last second of every TikTok video, after the final line: the profile picture in the middle on white, the fire
   dancing, the beaver (never blinking) holding a white CranbriJoos carton (red trim, red balloon logo, "Cranbri" larger
   than "Joos"); as Sam's slurp plays his mouth and teeth vanish into a small black O round the straw, his eyes widen,
   and the juice climbs the straw at the pace of the slurp. `source/signoff.py` (clip on its own: `signoff.py clip OUT`).

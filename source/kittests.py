@@ -245,6 +245,7 @@ def _finish_fake(tmp, caption=True):
         fh.write('{"fps": 12, "frames": {}}')
     m = types.ModuleType('kt_film')
     m.FPS, m.DUR, m.HOOK, m.KEEP_CLEAR = 12, 3.0, ('Hook here', {'y': 880}), []
+    m.PAPER_OK = 'a made-up test film, never shown to anyone'   # the paper-look gate (S7, 30 Nov) stands aside
     if caption:
         m.caption_at = lambda t: 'One two three' if 0.2 <= t < 1.5 else None
     sys.modules['kt_film'] = m
