@@ -202,6 +202,9 @@ def face_sp(shot, who, t, mood, shades=None):
     w = 'j' if who == 'journalist' else 'h'
     d = dict(s_['P'][who], **MOODS[mood])
     d.setdefault('look', 0.3)
+    if who == 'huw':                # Sam's note 4 (chat 7): his closed mouth one level line, no lip flap (faces.lips)
+        d['rest_line'] = True
+        d['smirk'] = 0.0
     shape = mouths.at(TRACK[w], t)
     d['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     d['blink'] = F.blinking(t, BLINKS[w])

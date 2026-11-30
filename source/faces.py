@@ -257,7 +257,45 @@ def lips(p, f, L, sp, lip_c, fx_my):
     # half a pixel and never read on a turned face; a separate channel, so finished films keep their mouths.
     cn = max(-1.0, min(1.0, sp.get('corners', 0.0))) * CORNERS_UP
 
+    def rest_line():
+        """Disgraced chat 7 (Sam, 30 Nov, note 4 and after: Huw's closed lip "has an angle so he looks like he is
+        biting his lip", then "really poor with strange angles and flaps of skin above it"). The closed mouth as one
+        soft line, level corner to corner (both corners lifted by `corners` alike; no one-sided smirk), with slim
+        lips either side of it that taper to the corners: no flap above, no pointed ends."""
+        hw = mw / 2 * 0.92
+        ly = l13 - 0.004 * smile - 0.4 * cn                   # level: the corners lift gently
+        mid = l13 + 0.006 + 0.1 * cn                           # pleased: the middle sits a touch below the corners
+        line = curve([(-hw, ly), (-hw * 0.45, mid - 0.001), (0.0, mid), (hw * 0.45, mid - 0.001), (hw, ly)], 6)
+        scr = f.pts(line)
+        # on a turned face the far corner wraps round the cheek and folds back on itself (the old drawing's "biting"
+        # hook): from the middle outwards, keep each half only while it still runs away from the middle on screen
+        c = len(scr) // 2
+        keep = [c]
+        for step in (-1, 1):
+            i, d = c, 0.0
+            while 0 <= i + step < len(scr):
+                dx = scr[i + step][0] - scr[i][0]
+                dy = scr[i + step][1] - scr[i][1]
+                if (d and dx * d <= 0) or abs(dy) > 0.6 * abs(dx):     # folds back, or turns up steeply (a tick)
+                    break
+                d = d or dx
+                i += step
+                keep.append(i)
+        # the lips (Sam, chat 7: "I do like the clean line style and shape, I just think it needs a little bit of
+        # 'lip'", to match the journalist's): a slim upper lip and a fuller lower one in the lip colour, thinly
+        # inked like his, each tapering to nothing at the corners (rounded, no points), over the same kept span
+        ks = sorted(keep)
+        taper = lambda u: max(0.0, 1 - (u / hw) ** 2) ** 0.6           # noqa: E731
+        up = [(u, y - 0.011 * taper(u) + (0.003 if abs(u) < hw * 0.12 else 0.0)) for u, y in (line[i] for i in ks)]
+        lo = [(u, y + 0.02 * taper(u)) for u, y in (line[i] for i in ks)]
+        mid_line = [line[i] for i in ks]
+        p.poly(curve(f.pts(mid_line + up[::-1]), 2), dk(lip_c, 0.86), INK, 1.3)
+        p.poly(curve(f.pts(mid_line + lo[::-1]), 2), lip_c, INK, 1.3)
+        p.line([scr[i] for i in ks], INK, 2.4)
+
     def rest():
+        if sp.get('rest_line'):
+            return rest_line()
         hw = mw / 2
         ry = l13 - 0.004 * sr - SMIRK_UP * k - cn               # the smirking corner
         rx = hw * (1 + 0.1 * k)
