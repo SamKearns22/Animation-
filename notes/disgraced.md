@@ -1,8 +1,8 @@
-# Disgraced (short satire film) — notes
+# Huwbris (short satire film; working name "disgraced" in file names) — notes
 Kind: film. Challenge (Sam, 29 Nov): make as much as possible on Sonnet; Opus only where Sonnet truly cannot, named first. Brief from Sam, 29 Nov (chat 1). Hook Text: not given yet (Sam provides it; never suggest one).
 
 ## Brief checklist (Sam's words, every detail)
-- [ ] Title: Disgraced. Satire: Channel 4 documentary on disgraced broadcaster Huw Edwards (convicted); he won't say the word "paedophile", keeps steering to his legacy as a broadcaster.
+- [ ] Title: Huwbris (Sam, 30 Nov: "Rename the film Huwbris"; was Disgraced). Satire: Channel 4 documentary on disgraced broadcaster Huw Edwards (convicted); he won't say the word "paedophile", keeps steering to his legacy as a broadcaster.
 - [ ] Set: Huw Edwards' living room, upper-middle-class, nice.
 - [ ] Channel 4 journalist (he) LEFT, in an armchair; Huw RIGHT, in an equally nice chair.
 - [ ] Shot 1: two-shot, both of them. Journalist: "Would you describe yourself as a paedophile?"
