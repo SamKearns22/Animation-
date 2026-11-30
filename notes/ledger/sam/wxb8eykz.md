@@ -57,3 +57,7 @@ Override kit test
 ### 2026-11-30T20:18:14
 Y to all the above but have one more 'both of them shot before she goes into the questions'. Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them.
 
+### 2026-11-30T20:20:42
+Please expend 2% of a week more on this task and then stop, leaving a handover note for a different account.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
