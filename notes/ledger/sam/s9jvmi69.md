@@ -1,0 +1,5 @@
+# Sam's messages, chat cse_01GznaASK1VrZqYYs9jvMi69 (handover.py log)
+
+### 2026-11-30T10:09:47
+Please post Disgraced acting notes and then describe the acting shown in Animatic 2.
+
