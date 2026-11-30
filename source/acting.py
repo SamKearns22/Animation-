@@ -328,8 +328,13 @@ def block_key(shot, who, shots=None):
 
 def _stance(rest):
     """'seated' | 'standing' | 'upright on SEAT, lap 0.4' | 'slump on SEAT' (SEAT: the film's seats)."""
-    parts = [p.strip() for p in rest.split(',')]
-    kind, _, seat = parts[0].partition(' on ')
+    if ' on ' in rest and ',' in rest.split(' on ')[0]:     # a sitting-kit pose named with a comma
+        kind0, _, after = rest.partition(' on ')                # ('armchair, head level on armchair': Disgraced)
+        parts = [kind0.strip() + ' on ' + after.split(',')[0].strip()] + [p.strip() for p in after.split(',')[1:]]
+        kind, _, seat = parts[0].partition(' on ')
+    else:
+        parts = [p.strip() for p in rest.split(',')]
+        kind, _, seat = parts[0].partition(' on ')
     d = dict(kind=kind.strip(), seat=seat.strip() or None, lap=None, extras=[])
     for p in parts[1:]:
         if p.startswith('with '):
@@ -1093,7 +1098,21 @@ def _brexit():
         stands_in={})
 
 
-FILMS = {'blessed': _blessed, 'milburn': _milburn, 'brexit-is-done': _brexit}
+def _disgraced():
+    """Disgraced's side of the kit (chat 5): stand-in timing until Sam records; both men in the sitting kit's armchair,
+    turned 65 degrees; the film places them itself (marks unused); head moves sized from each camera's distance."""
+    import disgraced as M
+    import sitting as SIT
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.SPAN[shot],
+        ground=lambda on, x, d: None, props={}, extras={},
+        seats={'armchair': lambda: SIT.seat_for('armchair')},
+        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/disgraced.md', hooks={},
+        stands_in={}, screen_s=M.screen_s, shot_names=M.SHOT_ID)   # its SHOTS name views, not shots
+
+
+FILMS = {'blessed': _blessed, 'milburn': _milburn, 'brexit-is-done': _brexit, 'disgraced': _disgraced}
 FRAMES = {'blessed': [1.0, 2.3, 2.9, 3.6, 4.1, 5.0, 5.6, 6.6, 12.0, 12.6, 14.2, 15.6, 16.8, 18.5, 21.5, 23.9, 26.4,
                       31.0, 34.6, 37.0, 46.2, 48.3, 49.6, 50.3, 51.6, 52.6, 53.5, 54.6, 54.9, 57.0]}
 
@@ -1182,7 +1201,7 @@ def check(film_name):
     faults = []
     for shot in desc['shots']:
         b = block_for(desc, shot)
-        if b['shot'] not in [s for s, _, _ in film['module'].SHOTS]:
+        if b['shot'] not in (film.get('shot_names') or [s for s, _, _ in film['module'].SHOTS]):
             faults.append(f'{shot}: no such shot in the film')
             continue
         if b['code']:
@@ -1212,6 +1231,60 @@ def check(film_name):
         except Exception as e:                                          # noqa: BLE001  any reading fault, in words
             faults.append(f'{shot}: does not read ({e})')
     return faults
+
+
+# Facial and physical acting at Milburn's standard (Sam, 30 Nov, Disgraced chat 5: "learn from the Andy-Pat-Milburn
+# scenes from Milburn for an example of good acting. That is the minimum standard we need for facial acting", "And
+# physical acting"). Disgraced's first animatic acted only with its mouths: its moves were hand-written in the film,
+# outside this kit, so nothing sized a nod (they moved the eyes 2-4 px) and nothing ever set a brow or a lid. Films
+# that had talking lines before this check, without a moves file, are named here and left as they are.
+BEFORE_MOVES_KIT = {'ad_vanced_notice', 'agelines', 'bayeux_story_post', 'cryminister', 'elder_swindon',
+                    'flying_whales', 'focus', 'halo_no_no', 'halo_no_no_retry', 'islamocommunism', 'midterminal',
+                    'mossad', 'netan_yahoo', 'patriots2', 'patriots3', 'patriots4', 'patriots5', 'patriots5_cast',
+                    'peepee', 'poker_mon', 'polanski', 'power_crime', 'prepper', 'professional', 'remakes',
+                    'satire_template', 'shocking', 'strictly_judges', 'terfwarts', 'traitors'}
+FACE_CHANNELS = {'brow_up': 0.01, 'frown': 0.02, 'lid4': 0.12, 'corners': 0.2, 'smile': 0.2, 'smirk': 0.2,
+                 'squint': 0.2}           # the least of each that a viewer sees change on a face
+
+
+def face_faults(module_name, desc=None):
+    """Milburn's standard, as checks: a film with talking lines acts in the moves kit (story/FILM-moves.txt), every
+    on-screen block has a face line, and every mood it uses moves the face beyond the mouth (a brow, a lid, the mouth's
+    corners, a squint: FACE_CHANNELS). (Milburn holds one strong mood through a line, so one mood a line passes.)"""
+    import importlib
+    film_name = module_name.replace('_', '-')
+    try:
+        mod = importlib.import_module(module_name.replace('-', '_'))
+    except Exception:                                      # noqa: BLE001  not a film module
+        return []
+    if not getattr(mod, 'LINES', None) or module_name.replace('-', '_') in BEFORE_MOVES_KIT:
+        return []
+    if desc is None:
+        if not os.path.exists(os.path.join(ROOT, 'story', f'{film_name}-moves.txt')):
+            return [f'ACTING: {film_name} has talking lines but no moves file (story/{film_name}-moves.txt): its '
+                    f'faces and head moves are never sized or set (Milburn is the minimum, Sam 30 Nov)']
+        desc = load(film_name)
+    moods = getattr(mod, 'MOODS', None)
+    if moods is None:
+        return []                                          # a film whose faces the kit does not set (Blessed)
+    out = []
+
+    def blank(m):
+        d = moods.get(m, {})
+        return not any(abs(d.get(c, 0.0)) >= x for c, x in FACE_CHANNELS.items())
+    for key, b in desc['shots'].items():
+        if b['code'] or b['like']:
+            continue
+        if not b['face']:
+            out.append(f'ACTING: {key} ({b["who"]}) has no face line: the face never acts')
+            continue
+        used = [b['face']['mood']] + [m for _, m in b['face']['later']]
+        for m in used:
+            if m not in moods:
+                out.append(f'ACTING: {key} ({b["who"]}) uses the mood {m!r}, which the film does not have')
+            elif blank(m):
+                out.append(f'ACTING: {key} ({b["who"]}): the mood {m!r} moves nothing but the mouth (a blank face)')
+    return out
 
 
 ROW_ID = re.compile(r'^\s*"?(\d+(?: cont\.)?|\([^)]*\)|\w+)')

@@ -252,19 +252,26 @@ def lips(p, f, L, sp, lip_c, fx_my):
     side = -1 if k < 0 else 1                                # turned the other way)
     k = abs(k)
 
+    # corners (Disgraced chat 5, Sam 30 Nov: Milburn's facial acting is the minimum): BOTH closed-lip corners up
+    # (+, pleased, proud) or down (-, tired, defeated) by CORNERS_UP face heights a unit. smile's 0.004 a unit is
+    # half a pixel and never read on a turned face; a separate channel, so finished films keep their mouths.
+    cn = max(-1.0, min(1.0, sp.get('corners', 0.0))) * CORNERS_UP
+
     def rest():
         hw = mw / 2
-        ry = l13 - 0.004 * sr - SMIRK_UP * k                    # the smirking corner
+        ry = l13 - 0.004 * sr - SMIRK_UP * k - cn               # the smirking corner
         rx = hw * (1 + 0.1 * k)
         bl = l17 - 0.012 * k                                    # pressed: the lower lip a little thinner
         pts = (lambda q: f.pts([(side * x, y) for x, y in q])) if k else f.pts
-        top = curve(pts([(-hw, l13 - 0.004 * smile), (-hw * 0.4, l0 + 0.006), (0.0, l0 + 0.012 - 0.004 * k),
-                           (hw * 0.4, l0 + 0.006 - 0.01 * k), (rx, ry), (0.0, l13 + 0.004)]), 3)
-        bot = curve(pts([(-hw, l13 - 0.004 * smile), (0.0, l13 + 0.004), (rx, ry), (hw * 0.5, bl - 0.01 - 0.008 * k),
-                           (0.0, bl), (-hw * 0.5, bl - 0.01)]), 3)
+        ly = l13 - 0.004 * smile - cn                            # the other corner
+        top = curve(pts([(-hw, ly), (-hw * 0.4, l0 + 0.006 - 0.3 * cn), (0.0, l0 + 0.012 - 0.004 * k),
+                           (hw * 0.4, l0 + 0.006 - 0.01 * k - 0.3 * cn), (rx, ry), (0.0, l13 + 0.004)]), 3)
+        bot = curve(pts([(-hw, ly), (0.0, l13 + 0.004), (rx, ry), (hw * 0.5, bl - 0.01 - 0.008 * k - 0.3 * cn),
+                           (0.0, bl), (-hw * 0.5, bl - 0.01 - 0.3 * cn)]), 3)
         p.poly(top, dk(lip_c, 0.86), INK, 1.5)
         p.poly(bot, lip_c, INK, 1.5)
-        p.line(curve(pts([(-hw, l13 - 0.006 * smile), (-hw * 0.3, l13 + 0.004), (hw * 0.3, l13 + 0.004 - 0.008 * k),
+        p.line(curve(pts([(-hw, ly - 0.002 * smile), (-hw * 0.3, l13 + 0.004 - 0.25 * cn),
+                          (hw * 0.3, l13 + 0.004 - 0.008 * k - 0.25 * cn),
                             (rx, ry - 0.002 * k)]), 3), INK, 2.2)
         if k > 0.2:                                             # the crease the pulled corner presses into the cheek
             p.line(curve(pts([(rx + 0.012, ry - 0.018 * k), (rx + 0.02, ry + 0.004), (rx + 0.012, ry + 0.022 * k)]), 3),
@@ -273,6 +280,7 @@ def lips(p, f, L, sp, lip_c, fx_my):
 
 
 SMIRK_UP = 0.04                  # a full smirk's corner lift (face heights): about 8 px on a house head
+CORNERS_UP = 0.03                # both corners' lift at corners 1 (face heights): about 6 px on a house head
 V_SKIN = (232, 178, 152)          # the house mouth's default skin and lip (fair, pink)
 V_LIP = (204, 134, 120)
 
