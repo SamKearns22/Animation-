@@ -1546,6 +1546,1950 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-11-30",
+   "chat": "1ea51afe",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 8.23,
+   "src": "estimate",
+   "sid": "session_01GznaAUh75yDSwhg9FyS8yJ",
+   "steps": 322,
+   "hist_k": 431,
+   "kinds": {
+    "film-file search": 3.2,
+    "tool search": 17.0,
+    "whole-file .py read": 0.4,
+    "page.py": 0.3,
+    "routine": 0.3,
+    "renders": 1.1,
+    "pictures": 5.4,
+    "app tools (chats, files sent)": 0.5,
+    "small shell commands (listing, moving, copying)": 1.5,
+    "reading kit code": 0.3,
+    "edit results": 0.5,
+    "running checks and tools": 1.7,
+    "tool lookups": 0.1,
+    "reading notes": 0.2,
+    "Claude's words (thinking and writing)": 34.3,
+    "messages and reminders": 24.7,
+    "start-up reading": 8.3
+   },
+   "calls": {
+    "film-file search": 21,
+    "tool search": 170,
+    "whole-file .py read": 4,
+    "page.py": 3,
+    "routine": 5,
+    "renders": 16,
+    "pictures": 35,
+    "other": 64
+   },
+   "split": {
+    "usd": 30.1147,
+    "total": 30.1147,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 52.3,
+     "new writes": 23.9,
+     "Claude's words": 15.1,
+     "start-up floor": 8.7
+    },
+    "origins": {
+     "Claude's words": 35.9,
+     "messages and reminders": 25.9,
+     "result: tool search": 19.0,
+     "start-up floor": 8.7,
+     "result: pictures": 5.6,
+     "result: other": 2.3,
+     "result: film-file search": 1.5,
+     "Claude's edits": 0.4,
+     "result: page.py": 0.3,
+     "result: whole-file .py read": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "the app's notices and reminders": 20.1,
+     "thinking": 13.9,
+     "writing code": 11.5,
+     "reading kit code": 11.3,
+     "start-up reading (rules, tools, first files)": 8.7,
+     "commands": 6.6,
+     "looking at pictures": 5.6,
+     "reading notes": 3.6,
+     "background-job notices": 2.9,
+     "our hooks (start-up, checks after each step)": 2.8,
+     "writing notes": 2.8,
+     "running checks and tools": 1.9,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "messages to Sam": 1.5,
+     "start-up and handover tools": 1.2,
+     "reading film code": 1.0,
+     "app tools (chats, files sent)": 0.6,
+     "git and saving": 0.6,
+     "reading guides": 0.6,
+     "renders": 0.5,
+     "tool lookups": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 64,
+    "work_pct": 0.91,
+    "reads": [
+     [
+      "source/turnhead.py",
+      3.9,
+      0.2268
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/faces.jpg",
+      3.2,
+      0.1949
+     ],
+     [
+      "source/views_d.py",
+      2.8,
+      0.1678
+     ],
+     [
+      "source/faces.py",
+      2.7,
+      0.1606
+     ],
+     [
+      "notes/ledger/sam/w3xnzebj.md",
+      2.7,
+      0.1558
+     ],
+     [
+      "source/disgraced.py",
+      2.5,
+      0.1558
+     ],
+     [
+      "source/filmkit.py",
+      1.9,
+      0.1046
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/row.jpg",
+      1.6,
+      0.0983
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/mseq.jpg",
+      1.6,
+      0.0929
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/look.jpg",
+      1.6,
+      0.0908
+     ],
+     [
+      "notes/disgraced.md",
+      1.4,
+      0.0905
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/two.jpg",
+      1.6,
+      0.0903
+     ],
+     [
+      "/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad/jour.jpg",
+      1.6,
+      0.0903
+     ],
+     [
+      "source/facehouse_c.py",
+      1.1,
+      0.0624
+     ],
+     [
+      "source/mouths.py",
+      0.9,
+      0.0536
+     ],
+     [
+      "source/views_c.py",
+      0.9,
+      0.05
+     ]
+    ],
+    "base_pct": 8.5
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 3,
+     "miss": 3,
+     "after show": 15
+    },
+    "other": {
+     "other": 67,
+     "shared:handover.py": 7,
+     "film notes": 9,
+     "shared:faces.py": 4,
+     "shared:views.py": 1,
+     "shared:views_d.py": 7,
+     "shared:facehouse_c.py": 2,
+     "shared:turnhead.py": 13,
+     "shared:filmkit.py": 3,
+     "shared:views_b.py": 5,
+     "shared:views_c.py": 2,
+     "shared:people_turned.py": 2,
+     "shared:patriots3.py": 1,
+     "shared:preflight.py": 2,
+     "shared:halo_no_no.py": 1,
+     "shared:satire_template.py": 1,
+     "shared:kittests_drawing.py": 2,
+     "shared:kittests_faces.py": 6,
+     "shared:kittests.py": 5,
+     "guides": 3,
+     "shared:freeze.py": 2,
+     "shared:sitting_b.py": 1,
+     "shared:people.py": 5,
+     "shared:places.py": 2,
+     "shared:finish.py": 3,
+     "shared:subtitles.py": 1,
+     "shared:ruleproofs.py": 3,
+     "shared:cover.py": 3,
+     "shared:sentences.py": 4,
+     "shared:ledger.py": 1,
+     "shared:branches.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "ls /home/user; cd /home/user && for d in */; do echo \"== $d\"; git -C \"$d\" remote",
+      "",
+      19
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git clone --depth 50 --branch claude/create-claude-md-oe8z4g https://github.com/",
+      "",
+      3397
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "cd /home/user/animation- && git log --oneline -3 && git push --dry-run origin HE",
+      "",
+      485
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "git fetch --depth 50 origin claude/create-claude-md-oe8z4g 2>&1 | tail -1; git s",
+      "",
+      370
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "git merge --ff-only origin/claude/create-claude-md-oe8z4g | tail -1 && git log -",
+      "",
+      344
+     ],
+     [
+      8,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start SESSION --film disgraced 2>&1 | tail -60",
+      "",
+      6906
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "^## ",
+      "",
+      3274
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "sed -n 84,122p notes/disgraced.md",
+      "",
+      5754
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/open-wounds*.md",
+      "lips\\|mouth",
+      "",
+      805
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/archive/*wound*",
+      "open wounds\\|open-wounds",
+      "",
+      282
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/brexit-is-done.md",
+      "lip\\|mouth",
+      "",
+      3955
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/brexit-is-done.md notes/ledger guides/rule-history.md guides/film-quality-",
+      "lips\\|long mouth\\|mouth.*long\\|mouth.*weird",
+      "",
+      4428
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/disgraced.py",
+      "^def \\|^SHOTS\\|^LINES\\|^[A-Z_]* = ",
+      "",
+      1706
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/disgraced.py",
+      "sed -n 1,260p source/disgraced.py",
+      "",
+      10079
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "source/disgraced.py",
+      "S=/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad && fo",
+      "",
+      31
+     ],
+     [
+      24,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/mouths.py",
+      "def \\(draw\\|at\\|track\\)",
+      "",
+      4560
+     ],
+     [
+      25,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "mouth\\|'v:'\\|talk_or\\|tq",
+      "",
+      31
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "source/*.py",
+      "def person",
+      "",
+      336
+     ],
+     [
+      28,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "mouth\\|talk\\|look\\|gaze",
+      "",
+      981
+     ],
+     [
+      29,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 50,80p source/views_d.py; sed -n 125,215p source/views_d.py",
+      "",
+      8730
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import disgraced as D,views_",
+      "",
+      398
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import disgraced as D,views ",
+      "",
+      2856
+     ],
+     [
+      32,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "mouth\\|lips\\|def \\|tq\\|yaw",
+      "",
+      4479
+     ],
+     [
+      33,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/faces.py",
+      "sed -n 440,500p source/facehouse_c.py; sed -n 815,880p source/facehouse_c.py; se",
+      "",
+      8501
+     ],
+     [
+      34,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "mouth",
+      "",
+      1338
+     ],
+     [
+      35,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/mouths.py",
+      "sed -n 185,215p source/turnhead.py; sed -n 590,610p source/turnhead.py; sed -n 6",
+      "",
+      7348
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "notes/ledger/sam/*.md notes/logs",
+      "lips\\|mouth",
+      "",
+      5121
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "notes/brexit-is-done.md notes/archive/brexit* notes/ledger/sam/w3xnzebj.md",
+      "lips\\|mouth",
+      "",
+      10805
+     ],
+     [
+      40,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "^class\\|^def \\|    def ",
+      "",
+      1700
+     ],
+     [
+      41,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 56,190p source/turnhead.py; sed -n 580,670p source/turnhead.py",
+      "",
+      12084
+     ],
+     [
+      42,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "look",
+      "",
+      2657
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "source/*.py",
+      "rule 43\\|def look_faults\\|def gaze",
+      "",
+      1449
+     ],
+     [
+      49,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py",
+      "sed -n 280,420p source/filmkit.py",
+      "",
+      7466
+     ],
+     [
+      50,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views.py",
+      "found\\|'off'",
+      "",
+      236
+     ],
+     [
+      51,
+      "other",
+      "shared:views_b.py",
+      "source/*.py source/views_b.py",
+      "class Eyes",
+      "",
+      1124
+     ],
+     [
+      52,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 172,235p source/views_c.py",
+      "",
+      3605
+     ],
+     [
+      55,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "^def eye",
+      "",
+      288
+     ],
+     [
+      56,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 58,90p source/faces.py",
+      "",
+      1849
+     ],
+     [
+      57,
+      "other",
+      "shared:people_turned.py",
+      "source/views*.py source/people_turned.py source/turnhead.py source/facehouse_c.p",
+      "\\['look'\\]\\|'look':\\|get('look'",
+      "",
+      626
+     ],
+     [
+      58,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views_b.py source/views_a.py source/views.py source/vie",
+      "look",
+      "",
+      889
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "source/views*.py",
+      "class Mirrored",
+      "",
+      4279
+     ],
+     [
+      62,
+      "other",
+      "shared:views_d.py",
+      "source/views*.py source/views_d.py source/faces.py source/body.py",
+      "^WHITE",
+      "",
+      207
+     ],
+     [
+      63,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "^from\\|^import\\|^INK",
+      "",
+      25
+     ],
+     [
+      67,
+      "other",
+      "shared:patriots3.py",
+      "source/patriots3.py source/preflight.py source/film_engine.py",
+      "check_eyelines\\|look_faults",
+      "",
+      2103
+     ],
+     [
+      68,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "eyeline\\|EYES\\|LOOKS:",
+      "",
+      31
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "source/*.py",
+      "check_eyelines",
+      "",
+      211
+     ],
+     [
+      70,
+      "other",
+      "shared:halo_no_no.py",
+      "source/halo_no_no.py source/satire_template.py",
+      "check_eyelines\\|eyeline(",
+      "",
+      1615
+     ],
+     [
+      71,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/preflight.py",
+      "'audit'\\|\\.audit(\\|getattr(mod, 'audit\\|audit",
+      "",
+      2120
+     ],
+     [
+      72,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "^def \\|^    def \\|^TESTS\\|register",
+      "",
+      4845
+     ],
+     [
+      73,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "^H = \\|^H=\\|^KFAR\\|^KMIN\\|^YAW",
+      "",
+      908
+     ],
+     [
+      75,
+      "film",
+      "after show",
+      "story/disgraced-people.txt",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import disgraced as D D._set",
+      "",
+      1330
+     ],
+     [
+      76,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "sed -n 190,215p source/people_turned.py; sed -n 285,320p source/people_turned.py",
+      "",
+      3362
+     ],
+     [
+      77,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/body.py",
+      "def poly\\|def line\\|def ell",
+      "",
+      2894
+     ],
+     [
+      83,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "def lips",
+      "",
+      334
+     ],
+     [
+      85,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "mouth_frame(f, L)",
+      "",
+      144
+     ],
+     [
+      88,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/people.py source/people_parts.py source/facehouse*.py s",
+      "'mood'",
+      "",
+      138
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "source/*.py",
+      "get('mood'\\|\\[.mood.\\]",
+      "",
+      907
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "source/*.py",
+      "drawn_look\\|look_fault(",
+      "",
+      591
+     ],
+     [
+      92,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py",
+      "sed -n 420,440p source/filmkit.py",
+      "",
+      1145
+     ],
+     [
+      93,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py",
+      "^SAME\\|^PUPILS_AWAY",
+      "",
+      236
+     ],
+     [
+      94,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "mouth_turn_faults",
+      "",
+      119
+     ],
+     [
+      95,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -i '682s/mouth_turn_faults/mouth_seen_faults/' source/turnhead.py && sed -n ",
+      "",
+      972
+     ],
+     [
+      97,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -i \"787s/(the lips' middle in the '/(the lips\\\\\\\\' middle in the '/\" source/",
+      "",
+      2315
+     ],
+     [
+      98,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "python3 - <<'EOF' p='source/turnhead.py'; s=open(p).read() old=\"\"\" full = np.whe",
+      "",
+      587
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "^[hj] [a-z]* [^ ]*\\|'mirror': [0-9.]*",
+      "",
+      623
+     ],
+     [
+      102,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "python3 - <<'EOF' p='source/turnhead.py'; s=open(p).read() a=s.index('def mouth_",
+      "",
+      965
+     ],
+     [
+      103,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests.py",
+      "kittests_drawing\\|def run\\|--only\\|argv",
+      "",
+      4402
+     ],
+     [
+      104,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "sed -n 30,60p source/kittests_faces.py; tail -30 source/kittests_faces.py",
+      "",
+      3186
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "pip install -q scipy 2>&1 | grep -v WARNING; python3 -c \" import sys,time;sys.pa",
+      "",
+      5
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import disgraced as D, turnh",
+      "",
+      431
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys,time;sys.path.insert(0,'source');import disgraced as D, ",
+      "",
+      19
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys,time;sys.path.insert(0,'source');import disgraced as D, ",
+      "",
+      472
+     ],
+     [
+      111,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "cat >> source/kittests_faces.py <<'EOF' # --------------------------------------",
+      "",
+      102
+     ],
+     [
+      112,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py faces > /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b",
+      "",
+      256
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "fail\\|passed",
+      "",
+      173
+     ],
+     [
+      117,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/animation- && sed -n 530,575p source/kittests.py",
+      "",
+      2783
+     ],
+     [
+      118,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL\\|kittests:",
+      "",
+      256
+     ],
+     [
+      126,
+      "other",
+      "guides",
+      "guides/*.md",
+      "circle hands\\|round hands\\|ball hands\\|hands.*balls",
+      "",
+      5885
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad",
+      "",
+      360
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^ok\\|passed",
+      "",
+      364
+     ],
+     [
+      137,
+      "film",
+      "after show",
+      "source/disgraced.py",
+      "gaze_dy'\\] = ",
+      "",
+      221
+     ],
+     [
+      139,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "def tag\\|films.json",
+      "",
+      807
+     ],
+     [
+      141,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 390,415p source/freeze.py",
+      "",
+      1255
+     ],
+     [
+      142,
+      "other",
+      "other",
+      "",
+      "animatic\\|clip\\|quick",
+      "",
+      101
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "",
+      "animatic.*mp4\\|mp4.*animatic",
+      "",
+      497
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "",
+      "animations/disgraced-animatic-quicklook",
+      "",
+      418
+     ],
+     [
+      146,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "sed -n 39,50p notes/disgraced.md; sed -n 114,125p notes/disgraced.md",
+      "",
+      3584
+     ],
+     [
+      148,
+      "other",
+      "other",
+      "",
+      "^FAIL\\|kittests:",
+      "",
+      593
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "",
+      "git -c push.negotiate=true push -u origin claude/disgraced-chat4 2>&1 | tail -2",
+      "",
+      152
+     ],
+     [
+      156,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py",
+      "sed -n 160,200p source/sitting_b.py; sed -n 355,372p source/sitting_b.py",
+      "",
+      3532
+     ],
+     [
+      157,
+      "other",
+      "other",
+      "source/views*.py",
+      "shape ==\\|shape in (",
+      "",
+      31
+     ],
+     [
+      160,
+      "other",
+      "other",
+      "source/sitting*.py",
+      "arm_w\\|ARM_W\\|def armchair\\|arms_w",
+      "",
+      1351
+     ],
+     [
+      161,
+      "film",
+      "miss",
+      "source/disgraced.py",
+      "base = C.spec_armrests_level",
+      "",
+      46
+     ],
+     [
+      163,
+      "film",
+      "miss",
+      "source/*.py source/sitting_b.py source/disgraced.py",
+      "armchair, head level",
+      "",
+      8
+     ],
+     [
+      164,
+      "film",
+      "miss",
+      "source/sitting_b.py source/disgraced.py",
+      "\\",
+      "",
+      205
+     ],
+     [
+      166,
+      "film",
+      "after show",
+      "source/turnhead.py source/disgraced.py source/kittests_faces.py notes/disgraced.",
+      "Wrapped\\|MOUTH_DY",
+      "",
+      1367
+     ],
+     [
+      171,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/kittests_faces.py",
+      "Wrapped",
+      "",
+      362
+     ],
+     [
+      172,
+      "other",
+      "other",
+      "",
+      "kittests|disgraced.py",
+      "",
+      1127
+     ],
+     [
+      177,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "def \\|^[A-Z_]* = ",
+      "",
+      1063
+     ],
+     [
+      178,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 64,300p source/views_b.py",
+      "",
+      12239
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "source/views*.py",
+      "_r7_parts(\\|_r7_arch\\b",
+      "",
+      548
+     ],
+     [
+      180,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 327,352p source/views_b.py",
+      "",
+      1586
+     ],
+     [
+      185,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/*.py story/*.txt guides/*.md",
+      "seat_solid",
+      "",
+      1806
+     ],
+     [
+      186,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py guides/kit-catalogue.md",
+      "BODY_SPEC",
+      "",
+      3022
+     ],
+     [
+      187,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py",
+      "SEAT_BODY",
+      "",
+      786
+     ],
+     [
+      191,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def faults",
+      "",
+      2596
+     ],
+     [
+      192,
+      "other",
+      "shared:people.py",
+      "story/*-people.txt source/people.py source/preflight.py source/handover.py",
+      "def seat_r7",
+      "",
+      509
+     ],
+     [
+      193,
+      "other",
+      "other",
+      "source/*.py",
+      "people.faults\\|\\.faults(cast\\|PE.faults",
+      "",
+      31
+     ],
+     [
+      194,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() s=s.replace(\"\"\"SEAT_BOD",
+      "",
+      142
+     ],
+     [
+      195,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "cat >> source/kittests_faces.py <<'EOF' @test def new_film_on_sitting_body(): \"\"",
+      "",
+      129
+     ],
+     [
+      196,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL\\|kittests:",
+      "",
+      256
+     ],
+     [
+      198,
+      "other",
+      "other",
+      "",
+      "cd /home/user/animation-/source && python3 -c \"import disgraced; f=disgraced.aud",
+      "",
+      821
+     ],
+     [
+      199,
+      "film",
+      "after show",
+      "notes/disgraced.md source/disgraced.py",
+      "s arch (far corner tucks in) and no wider than `TURN_MW` 0.20 of the face height",
+      "",
+      31
+     ],
+     [
+      200,
+      "other",
+      "other",
+      "",
+      "import disgraced; f=disgraced.audits",
+      "",
+      256
+     ],
+     [
+      201,
+      "other",
+      "other",
+      "",
+      "git add -A source notes && git commit -q -m \"disgraced chat 4: closed lips only ",
+      "",
+      71
+     ],
+     [
+      202,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/tasks/b6s5pmyq",
+      "",
+      24
+     ],
+     [
+      203,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      60
+     ],
+     [
+      204,
+      "film",
+      "after show",
+      "story/disgraced-page*.md",
+      "git add story/disgraced-page*.md && git commit -q -m \"disgraced: code page refre",
+      "",
+      71
+     ],
+     [
+      208,
+      "other",
+      "other",
+      "source/places*.py",
+      "^    '[a-z_ ]*': \\|^PIECES\\|^def piece_\\|elif kind == '\\|if kind == '",
+      "",
+      2151
+     ],
+     [
+      209,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "KINDS\\|^def _[a-z_]*(",
+      "",
+      4315
+     ],
+     [
+      210,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places_parts as PP fo",
+      "",
+      5699
+     ],
+     [
+      211,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places_parts as PP ks",
+      "",
+      1591
+     ],
+     [
+      212,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places_parts as PP, i",
+      "",
+      5834
+     ],
+     [
+      213,
+      "film",
+      "after show",
+      "story/disgraced-places.txt source/disgraced.py",
+      "s places are in ROOM metres in the two-shot; each single sees the wall straight ",
+      "",
+      180
+     ],
+     [
+      215,
+      "film",
+      "after show",
+      "story/disgraced-places.txt source/disgraced.py",
+      "^/tmp",
+      "",
+      31
+     ],
+     [
+      218,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places_parts as PP, i",
+      "",
+      400
+     ],
+     [
+      219,
+      "other",
+      "other",
+      "source/places*.py",
+      "def table_top\\|def _flat",
+      "",
+      3663
+     ],
+     [
+      220,
+      "film",
+      "after show",
+      "story/disgraced-places.txt",
+      "table top",
+      "",
+      1
+     ],
+     [
+      222,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "S=/tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/scratchpad; time",
+      "",
+      4338
+     ],
+     [
+      223,
+      "other",
+      "other",
+      "",
+      "^FAIL\\|kittests:",
+      "",
+      152
+     ],
+     [
+      225,
+      "film",
+      "after show",
+      "story/disgraced-places.txt source/places.py",
+      "^def load\\|^def parse",
+      "",
+      123
+     ],
+     [
+      226,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 174,185p source/places.py; python3 - <<'EOF' import sys; sys.path.insert(",
+      "",
+      434
+     ],
+     [
+      227,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places as PL d=PL.loa",
+      "",
+      54
+     ],
+     [
+      228,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import places as PL d=PL.loa",
+      "",
+      161
+     ],
+     [
+      231,
+      "other",
+      "shared:kittests_faces.py",
+      "notes/learn/disgraced-room notes/learn/disgraced-room/places-before.txt source/k",
+      "s line of sight\n    puts them, no plain patch over 20% of a view, a rug laid fla",
+      "",
+      12
+     ],
+     [
+      232,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "sed -i \"s/ txt = open(os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'dis",
+      "",
+      181
+     ],
+     [
+      233,
+      "film",
+      "after show",
+      "notes/disgraced.md story/disgraced-places.txt notes/learn/disgraced-room/places-",
+      "s line of sight through its person lands (room x +-1.11): window and curtains ce",
+      "",
+      71
+     ],
+     [
+      234,
+      "other",
+      "other",
+      "",
+      "disgraced.py clip",
+      "",
+      256
+     ],
+     [
+      235,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -2; git ls-remote origin refs/heads/claude/disgraced-chat4",
+      "",
+      141
+     ],
+     [
+      236,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/disgraced-chat4 && git branch -u origin/claude/disgra",
+      "",
+      534
+     ],
+     [
+      237,
+      "other",
+      "other",
+      "",
+      "git -c push.negotiate=true push -u origin claude/disgraced-chat4 2>&1 | tail -1;",
+      "",
+      106
+     ],
+     [
+      238,
+      "other",
+      "other",
+      "",
+      "disgraced.py clip",
+      "",
+      1092
+     ],
+     [
+      239,
+      "other",
+      "other",
+      "",
+      "ls -dt /tmp/tmp* | head -1 | xargs -I{} sh -c 'ls {} | wc -l'",
+      "",
+      3
+     ],
+     [
+      241,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      84
+     ],
+     [
+      242,
+      "other",
+      "film notes",
+      "notes/kittest-stamps.tsv story/blessed-page*.md",
+      "^FAIL\\|kittests:",
+      "",
+      3399
+     ],
+     [
+      243,
+      "other",
+      "guides",
+      "source/*.py notes/*.md",
+      "disgraced.py clip",
+      "",
+      451
+     ],
+     [
+      244,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/film_engine.py source/limbs.py source/daughter.py source",
+      "subtitle",
+      "",
+      2060
+     ],
+     [
+      245,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/subtitles.py",
+      "def caption_at",
+      "",
+      3958
+     ],
+     [
+      246,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "^def pieces",
+      "",
+      1036
+     ],
+     [
+      248,
+      "film",
+      "after show",
+      "guides/film-quality-rules.md guides/job-packs.md source/disgraced.py",
+      "practice clip\\|quick look\\|rehearsal clip",
+      "",
+      1204
+     ],
+     [
+      249,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 195,240p guides/film-quality-rules.md",
+      "",
+      4282
+     ],
+     [
+      250,
+      "other",
+      "shared:handover.py",
+      "guides/rule-history.md source/handover.py",
+      "rule_proof\\|RULES_PROVED\\|def rule_faults",
+      "",
+      495
+     ],
+     [
+      251,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/rule-history.md",
+      "^## \\|^### ",
+      "",
+      3254
+     ],
+     [
+      252,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py source/rule_proofs.json",
+      "sed -n 1,40p source/ruleproofs.py | cut -c1-200; python3 -c \" import json;d=json",
+      "",
+      3250
+     ],
+     [
+      253,
+      "other",
+      "other",
+      "",
+      "disgraced.py clip",
+      "",
+      13
+     ],
+     [
+      258,
+      "other",
+      "other",
+      "",
+      "f0.*jpg$",
+      "",
+      3
+     ],
+     [
+      259,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "quick look\\|quicklook",
+      "",
+      482
+     ],
+     [
+      260,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "the last quick look sent[^.]*",
+      "",
+      273
+     ],
+     [
+      262,
+      "film",
+      "after show",
+      "source/disgraced.py source/kittests_faces.py guides/film-quality-rules.md notes/",
+      "git add source/disgraced.py source/kittests_faces.py guides/film-quality-rules.m",
+      "",
+      71
+     ],
+     [
+      263,
+      "other",
+      "other",
+      "",
+      "tail -2 /tmp/claude-0/-home-user/1ea51afe-3e23-5cce-b20f-84fa52299b3b/tasks/bw59",
+      "",
+      862
+     ],
+     [
+      267,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git rm -q animations/drafts/disgraced-animatic-quicklook.mp4 2>&1; rm -f animati",
+      "",
+      71
+     ],
+     [
+      268,
+      "other",
+      "other",
+      "",
+      "git add -A animations notes source story guides 2>/dev/null; git commit -q -m \"Q",
+      "",
+      200
+     ],
+     [
+      269,
+      "other",
+      "other",
+      "",
+      "git log --oneline -3; git diff --name-only HEAD~1 HEAD | head -20",
+      "",
+      961
+     ],
+     [
+      270,
+      "other",
+      "other",
+      "",
+      "^source/",
+      "",
+      248
+     ],
+     [
+      271,
+      "other",
+      "other",
+      "",
+      "git -c push.negotiate=true push origin claude/disgraced-chat4 2>&1 | tail -1; gi",
+      "",
+      133
+     ],
+     [
+      272,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 3000 python3 source/handover.py end --film disgraced > /tmp/claude-0/-ho",
+      "",
+      256
+     ],
+     [
+      273,
+      "other",
+      "other",
+      "",
+      "^  ",
+      "",
+      4115
+     ],
+     [
+      274,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "MOVE TO SHARED\\|Exceptions\\|stays in film",
+      "",
+      562
+     ],
+     [
+      275,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 695,735p source/handover.py",
+      "",
+      2580
+     ],
+     [
+      276,
+      "film",
+      "after show",
+      "source/preflight.py source/disgraced.py",
+      "^def audits\\|^def room_faults\\|^def mouth_faults\\|^def _x\\|^def clip\\|^ROOM_SHIF",
+      "",
+      1535
+     ],
+     [
+      278,
+      "film",
+      "after show",
+      "source/turnhead.py source/disgraced.py source/preflight.py source/kittests_faces",
+      "mouth_faults\\|room_faults\\|audits",
+      "",
+      147
+     ],
+     [
+      279,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py notes/disgraced.md source/*.py source/kittests.py",
+      "disgraced.audits\\|disgraced; print(disgraced.audits",
+      "",
+      667
+     ],
+     [
+      280,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -n 1,60p source/finish.py | cut -c1-220",
+      "",
+      3998
+     ],
+     [
+      282,
+      "other",
+      "other",
+      "source/*.py",
+      "readable.json",
+      "",
+      331
+     ],
+     [
+      283,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/kittests.py",
+      "sed -n 725,800p source/cover.py; sed -n 236,250p source/kittests.py",
+      "",
+      4558
+     ],
+     [
+      284,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "SIDE\\|def readable\\|def record\\|def text_boxes\\|def boxes_at",
+      "",
+      1785
+     ],
+     [
+      294,
+      "other",
+      "shared:ruleproofs.py",
+      "source/rule_proofs.json source/ruleproofs.py",
+      "def claude_anchors",
+      "",
+      1487
+     ],
+     [
+      295,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py source/rule_proofs.json",
+      "anchor",
+      "",
+      1641
+     ],
+     [
+      297,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py source/handover.py",
+      "SENTENCE lost\\|REMOVED\\|removed_by_sam\\|def lost",
+      "",
+      296
+     ],
+     [
+      298,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py",
+      "sed -n 120,175p source/sentences.py",
+      "",
+      3127
+     ],
+     [
+      299,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py",
+      "^SAM_REWORDED",
+      "",
+      949
+     ],
+     [
+      300,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py",
+      "python3 - <<'EOF' p='source/sentences.py'; s=open(p).read() old=\"SAM_REWORDED = ",
+      "",
+      2
+     ],
+     [
+      302,
+      "film",
+      "after show",
+      "source/kittests_faces.py source/kittests_handovers.py source/sitting_b.py source",
+      "for f in source/kittests_faces.py source/kittests_handovers.py source/sitting_b.",
+      "",
+      772
+     ],
+     [
+      304,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "write_side_no_text",
+      "",
+      741
+     ],
+     [
+      307,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/branches.py",
+      "python3 source/ledger.py appcost disgraced 22.48 --restarts 0 2>&1 | tail -3; py",
+      "",
+      326
+     ],
+     [
+      308,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "sed -n 62,85p source/branches.py; git for-each-ref --format='%(refname:short)' r",
+      "",
+      1646
+     ],
+     [
+      309,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 - <<'EOF' p='source/branches.py'; s=open(p).read() old=\"\"\" ref, when = l",
+      "",
+      870
+     ],
+     [
+      311,
+      "other",
+      "other",
+      "",
+      "git fetch -q --depth 50 origin claude/create-claude-md-oe8z4g && git diff --name",
+      "",
+      458
+     ],
+     [
+      312,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -2; git -c push.negotiate=true push origin claude/disgrace",
+      "",
+      159
+     ],
+     [
+      313,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^  ",
+      "",
+      1918
+     ],
+     [
+      315,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -3; git fetch -q --depth 50 origin claude/create-claude-md",
+      "",
+      225
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
