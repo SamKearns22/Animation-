@@ -41,7 +41,13 @@ import people_parts as PP                     # noqa: E402
 # patriot_eyes: white almond, small black pupil), not pale blue irises. Checked by kittest crew_eyes_match_danny.
 EYE = 0.75
 LINES = dict(hair='bald', outfit=('jumper', P3.JACKET), height=1.78, dome=-0.33, dome_wide=0.42, head=False,
-             balaclava=True, eye_scale=EYE, liner=3.0, iris_c=(52, 40, 34))
+             balaclava=True, eye_scale=EYE, liner=2.4, iris_c=INK, iris_r=0.36, pupil_r=0.36)
+# Note 51 (Sam, 30 Nov, animatic 9; note 49 given twice): "the wide-eye acting ... prevalent in Patriots 3, none of it
+# was implemented. The Patriot's eyes are dead and inexpressive". Why 49's fix failed: the house eye's dark iris was cut
+# to the opening at 0.95 of its height, so no white ever showed above or below it and the eye read lidded whatever
+# its opening. Patriots 3's eye (21.5-26.3 s): a white eye with a small black dot, white all round, the dot darting to
+# the corners. Now the same: a dot (iris_r = pupil_r 0.36, ink), a lighter upper line (2.4, was 3.0). Checked on the
+# drawn picture by eyecheck.py (white above and below the dot; the dot reaching the corners).
 BODY = dict(sleeve=P3.SLEEVE, trousers=P3.COMBAT, shoe=(22, 20, 22), shoulders=168, bottom=500, patches=True,
             belly=True, cargo=True, neck_c=F.BALA, neck_w=1.2, figure='stout', name='Patriot',
             collar='band')   # the stand collar a band in the jacket's black, every view (note 4)
@@ -144,7 +150,8 @@ def crew(i, disguised=False, kit=None):
     c = CREW[i]
     fc = FACES.get(c['name'], {})
     sp = F.person('patriot', 'detail', **dict(dict(LINES, height=c['height'], eye_scale=EYE * (1 + 0.4 * (c['eye'] - 1)),
-                                                      iris_c=c['iris'], brow_c=c['brow']), **fc.get('face', {})))
+                                                      iris_c=c['iris'], brow_c=c['brow'], liner=3.0,   # the crew's eyes as before note 51
+                                                      iris_r=0.95, pupil_r=0.42), **fc.get('face', {})))
     sp['kit_house']['meas'] = dict(sp['kit_house']['meas'], **fc.get('meas', {}))   # his own eye and brow shape
     sp.update(BODY)
     sp.update(name=c['name'], cast=c['name'], jacket=c['jacket'],   # cast: the checks' name for him (who stays 'patriot': his head kit)
@@ -297,8 +304,11 @@ _READY = []
 # weird. Find the middle ground." One rule for every drawing of him (the head itself applies it, so no shot can
 # forget): the upper lid never comes down unless the film marks hatred (sp['hate']); his resting eyes a touch open
 # (EYE_REST); a stare no wider than EYE_MID (the saucer 1.0 is gone). Checked by kittest patriot_eyes_open.
-EYE_REST = 0.15         # the resting eye's lift (faces.eyes 'wide': the opening's height x1.08, no lid)
-EYE_MID = 0.55          # the widest he goes, on stressed words and surprise (between note 44's 0.35 and the saucer 1.0)
+EYE_REST = 0.5          # the resting eye's lift (faces.eyes 'wide': the opening's height x1.28, no lid; note 51, was 0.15)
+EYE_MID = 1.0           # the widest he goes, on stressed words and surprise (x1.55; with the small dot it reads wide,
+#                         not the old saucer: note 51, was 0.55)
+EYE_LOOK = 1.6          # his sideways look reaches the eye's corners as in Patriots 3 (the house moves it 0.38 of the
+#                         half width; the dot is cut to the opening)
 EYE_HATE_LID = 0.45     # the squint, for hatred or distaste only
 EYE_SLY_LID = 0.3       # Sam, 30 Nov: "a conspiratorial eye narrowing on 'plan' sounds good": sp['sly'] (0..1, eased)
 
@@ -311,9 +321,11 @@ def patriot_eyes(sp):
     if sp.get('hate'):
         sp['lid4'], sp['wide'] = max(sp.get('lid4', 0.0), EYE_HATE_LID), 0.0
         return sp
+    sp['look'] = float(sp.get('look', 0.0) or 0.0) * EYE_LOOK
     sly = max(0.0, min(1.0, float(sp.get('sly', 0.0))))
     sp['lid4'] = EYE_SLY_LID * sly
-    sp['wide'] = min(EYE_MID, max(EYE_REST, sp.get('wide', 0.0))) * (1 - sly)
+    k = max(0.0, min(1.0, float(sp.get('wide', 0.0) or 0.0)))     # note 51: the film's 'wide' is HOW MUCH he stresses
+    sp['wide'] = (EYE_REST + (EYE_MID - EYE_REST) * k) * (1 - sly)  # (0 at rest .. 1 his widest), never below rest
     return sp
 
 

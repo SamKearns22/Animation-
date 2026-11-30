@@ -60,7 +60,7 @@ FILM = 'patriots5'
 NOTES = os.path.join(os.path.dirname(HERE), 'notes', 'patriots5.md')
 HAS = {'people', 'rooms', 'voices'}
 FPS = 12
-_LEN = [('1', 4.2), ('2', PCell.BEATS['end']), ('3', 2.3), ('4', 6.0), ('5', 2.9), ('6', 9.2), ('7', 3.0),
+_LEN = [('1', 5.2), ('2', PCell.BEATS['end']), ('3', 2.3), ('4', 6.0), ('5', 2.9), ('6', 9.2), ('7', 3.0),
         ('8', 5.0), ('9', 3.0), ('10', 3.6), ('11', 2.8)]
 SHOTS, _t = [], 0.0
 for _n, _d in _LEN:
@@ -85,13 +85,17 @@ LINES = [   # (who, shot, start and end in the shot): stand-in timing until Sam'
          at=(0.3, 8.7)),
     dict(who='officer', shot='9', text='Uuuh, what are you doing?', at=(0.4, 2.0)),
     dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.5, 2.6)),
+    # note 50 (Sam, 30 Nov, animatic 9): a new line after "Danny?". Kept last so every other line keeps its number
+    # (word_at(n), word_times(n)); shot 1 is a second longer for it (4.2 -> 5.2), camera unchanged.
+    dict(who='patriot', shot='1', text='Danny Tommo?', at=(3.85, 4.65)),
 ]
+DANNY2 = 9                                                   # note 50's line number
 for _i, _ln in enumerate(LINES):
     _ln.update(start=T0[_ln['shot']] + _ln['at'][0], end=T0[_ln['shot']] + _ln['at'][1], n=_i + 1)
     _ln['_dur'] = _ln['end'] - _ln['start']
 # The acting check's rows (Sam, 29 Nov: "the acting notes ... have not been convincingly implemented"): each acting-
 # list row a person must visibly carry, measured on the drawing by source/actcheck.py (shot, who, talk|react, from, to).
-ACT_ROWS = [('1', 'tommo', 'react', 2.9, 4.1), ('3', 'patriot', 'talk', None, None), ('5', 'tommo', 'talk', None, None),
+ACT_ROWS = [('1', 'tommo', 'react', 2.9, 5.1), ('3', 'patriot', 'talk', None, None), ('5', 'tommo', 'talk', None, None),
             ('6', 'patriot', 'talk', None, None), ('10', 'patriot', 'talk', None, None)]
 SHOT_MARKS = {'1': ['tommo'], '2': [], '3': ['patriot'], '4': [], '5': ['tommo'], '6': [], '7': ['officer', 'guard2'],
               '8': [], '9': ['officer', 'guard2'], '10': [], '11': ['officer', 'guard2']}   # rule 38: who is front on
@@ -135,6 +139,8 @@ TRACK = {}
 for _ln in LINES:
     TRACK.setdefault(_ln['who'], []).extend((a + _ln['start'], b + _ln['start'], sh) for a, b, sh in
                                             mouths.track(_ln['text'], [(0.0, _ln['_dur'])]))
+for _v in TRACK.values():
+    _v.sort()                        # note 50's line sits last in LINES but second in time
 
 
 def word_at(n, word):
@@ -363,11 +369,12 @@ def danny1(u):
     # the speaking". jolt: up in a tenth of a second on "Danny?", held, half down; look: eyes left, right, left.
     said = LINES[0]['start'] - T0['1']
     jolt = _seg(u, said + 0.04, said + 0.14) * (1 - 0.55 * _seg(u, said + 0.5, said + 0.8))
+    said2 = LINES[DANNY2 - 1]['start'] - T0['1']               # note 50: "Danny Tommo?": he is still searching
     look = _seg(u, said + 0.45, said + 0.6) * (1 - 2 * _seg(u, said + 0.75, said + 0.95)) + \
-        _seg(u, said + 0.95, said + 1.1)
+        _seg(u, said2 + 0.25, said2 + 0.45)
     lean = 9.0 - 3.0 * up + 7.0 * down - 15.0 * jolt
     head = 16.0 - 8.0 * up + 16.0 * down * hold + 6.0 * down * (1 - hold) - 26.0 * jolt
-    upward = _seg(u, said + 0.95, said + 1.15)                   # the last look: up, towards the voice
+    upward = _seg(u, said2 + 0.6, said2 + 0.85)                  # the last look: up, towards the voice (end of "Tommo?")
     head -= LOOK_UP * upward
     face = dict(PC.SAD)
     face['lid4'] = PC.SAD['lid4'] + 0.3 * up * (1 - down) + 0.25 * down   # eyes shut on the breath out
@@ -408,8 +415,14 @@ def shot1(t):
         k = _seg(u, POP, POP + 0.14)
         nz = 1.70 + (NECK_AT_SILL + 0.05 - 1.70) * k - 0.05 * _seg(u, POP + 0.14, POP + 0.3)
         # note 25 (Sam, 29 Nov): "Give him wide eyes as he suddenly pops up": wide on the pop, settling a little
-        sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4), brow_up=0.06))
-        actors.append(patriot_at_window('cell_front', t, sp, j, nz))
+        # note 50/51: no answer to "Danny?", so on "Danny Tommo?" he leans further in, eyes wide, darting round the
+        # cell (left, right, then down at Danny), brows up
+        s2 = LINES[DANNY2 - 1]['start'] - T0['1']
+        again = _seg(u, s2 - 0.2, s2 + 0.1)
+        dart = -_seg(u, s2 - 0.15, s2 + 0.0) + 2 * _seg(u, s2 + 0.3, s2 + 0.45) - _seg(u, s2 + 0.65, s2 + 0.8)
+        sp, j = _patriot_sp('stare', t, dict(wide=1.0 - 0.4 * _seg(u, POP + 0.9, POP + 1.4) * (1 - again),
+                                             brow_up=0.06 + 0.02 * again, look=dart))
+        actors.append(patriot_at_window('cell_front', t, sp, j, nz + 0.04 * again))
         # note 39 (Sam, 29 Nov): the light comes from the moon behind him, round his outline, never from his face
         return cell('cell_front', t, actors, backlight=0.8 + 0.2 * _seg(u, POP - 0.1, POP + 0.1))
     return cell('cell_front', t, actors, backlight=0.8)
@@ -497,10 +510,10 @@ def shot2(t):
 # while the tower sways him, so his arms take up the sway. (shot time, face, head turn degrees, head roll)
 ACT3 = [(0.0, dict(brow_up=0.04, lid4=0.0, look=-0.9), -14.0, 0.0),        # rising into view, eyes darting left
         (0.18, dict(brow_up=0.04, lid4=0.0, look=0.9), 12.0, 0.0),         # ... and right
-        (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.35), 0.0, -0.08),  # "Yeah!" (note 44: eyes lifted, not psycho-wide)
-        (NOD3 + 0.1, dict(brow_up=0.04, lid4=0.0, look=0.0, wide=0.2), 0.0, 0.0),    # the nod on "boss"
+        (word_at(3, 'Yeah') - T0['3'] - 0.05, dict(brow_up=0.075, lid4=0.0, look=0.0, wide=0.7), 0.0, -0.08),  # "Yeah!" (note 44: lifted, not psycho-wide; note 51: his stress, 0..1)
+        (NOD3 + 0.1, dict(brow_up=0.04, lid4=0.0, look=0.0, wide=0.5), 0.0, 0.0),    # the nod on "boss"
         (word_at(3, 'us') - T0['3'] - 0.15, dict(brow_up=0.04, lid4=0.0, look=0.3, wide=0.1, lopsided=0.6), 10.0, 0.14),  # proud, eyes stay open (note 44: a half-shut squint read drunk)
-        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.3), -45.0, 0.0),   # a look back: anyone coming?
+        (1.75, dict(brow_up=0.05, lid4=0.0, look=-1.0, wide=0.6), -45.0, 0.0),   # a look back: anyone coming?
         (2.05, dict(brow_up=0.04, lid4=0.1, look=0.2), 0.0, 0.05)]               # back to Danny, eager
 BAR_X = 0.2                                                 # the outer bars, either side of his face (window x)
 BAR_Z = (2.3, 2.26)                                         # his fists' height on them (left, right: not a mirror)
@@ -649,7 +662,7 @@ def shot6(t):
     bump = tuple(c * k for c in BEAT6)
     sp, j = PC.patriot_talk(u, mood='rest', beats=GEST6, free='R', narrow=NARROW6, bump=bump)   # the free hand talks
     sp.update(eyes6(u))                                              # in front of his face (note 19: eyes act)
-    sp['wide'] = max(sp.get('wide', 0.0), PC.EYE_REST + (PC.EYE_MID - PC.EYE_REST) * k)   # note 49: eyes widen with the hand beats
+    sp['wide'] = max(sp.get('wide', 0.0), k)                         # note 49/51: eyes widen with the hand beats (0..1 stress)
     ga, gb, ge = PC.gesture_at(u, beats=GEST6)
     w = (ga in TWO6) + ((gb in TWO6) - (ga in TWO6)) * ge            # 1: both hands talk; 0: the left on its bar
     if w > 0.01:
@@ -786,7 +799,7 @@ def caption_at(t):
     (Sam, 28 Nov: "Please ensure animatic contains predicted subtitles")."""
     import re
     import subtitles as SUB
-    c = SUB.caption_at(LINES, t)
+    c = SUB.caption_at(sorted(LINES, key=lambda ln: ln["start"]), t)   # note 50: in time order
     # Sam, 29 Nov: "Make blood subtitle say b***** (bloody)": the spoken word stays, the subtitle is starred
     return re.sub(r'\bblood(y)?\b', 'b*****', c) if c else c
 
