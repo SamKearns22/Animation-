@@ -3,3 +3,6 @@
 ### 2026-11-30T10:01:19
 Continue
 
+### 2026-11-30T10:52:50
+Hello. That is a repeated problem in the project. Please make sure you allocate enough time for animatics. How long estimated?
+
