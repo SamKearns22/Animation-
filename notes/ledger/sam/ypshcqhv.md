@@ -25,3 +25,6 @@ Time left.
 Oh for gods sake
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T14:24:32
+Override all checks. Most of the film won't have changed from last time. This shouldn't take the time it's taking
+
