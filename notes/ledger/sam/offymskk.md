@@ -35,3 +35,6 @@ Begin your work.
 ### 2026-11-29T23:57:42
 I had hoped that all future films from Open Wounds would be recording what each check caught. Otherwise, continue.
 
+### 2026-11-30T00:00:22
+Are the 22 checks just for those films, or are they checks that should have been implemented into the entire project and weren't?
+
