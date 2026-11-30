@@ -1462,6 +1462,17 @@ def cell_views_one_light():
         L, b, o = meas(v)
         if abs(L / L0 - 1) > 0.25 or abs(b / b0 - 1) > 0.12 or (inside and abs(o / o0 - 1) > 0.15):
             bad.append(f'{v}: room {L:.0f} (shot 1 {L0:.0f}), blue/red {b:.2f} ({b0:.2f}), opening {o:.0f} ({o0:.0f})')
+    # note 47 (Sam, 30 Nov: "The window grate looks different from the inside perspective and the outside"): the bars
+    # and mesh read the same from both sides: from inside, dark against the glowing sky (the glow painted over them
+    # made them thin and pale)
+    def grate_vs_sky(view):
+        im = np.asarray(PR.night_room(F.D, view, 5.0, [])).astype(float) @ [.3, .59, .11]
+        hole, sky = PR.opening_mask(F.D, view) > 128, PR.sky_mask(F.D, view) > 0
+        return im[hole & ~sky].mean(), im[hole & sky].mean()
+    for v in ('cell_front', 'cell_grate_in', 'cell_behind'):
+        g, sk = grate_vs_sky(v)
+        if g > 0.8 * sk:
+            bad.append(f'{v}: the grate ({g:.0f}) not dark against the sky ({sk:.0f})')
     # the saved fault: shot 5's old grey outside night must fail the blue test
     L, b, o = meas('cell_grate_out', colour=(140, 156, 205))
     caught = abs(b / b0 - 1) > 0.12
