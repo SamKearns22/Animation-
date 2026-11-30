@@ -52,3 +52,6 @@ Continue
 
 I would like for the journalist during his first line to show a bit more journalistic curiosity around the face, like a bit more, tell me, a bit more asking sincerely. Currently he's looking a bit too blank. Otherwise, we're really, really close to this being done.
 
+### 2026-11-30T16:15:31
+Sorry. The line is "Yes. I would describe myself as a broadcaster."
+
