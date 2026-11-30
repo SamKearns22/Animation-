@@ -92,14 +92,17 @@ Sam mid-chat (29 Nov): "it's specifically the mouths when they're closed that I 
 - Huw's face: Sam's pick B, his call. Round hands are the house style (critique checklist P6).
 - Quick looks retired (Sam, 29 Nov: "you may as well delete quick looks and keep animatics, they seem to not be quick. Complete the one you're doing and then delete the tool ... Make sure it has subtitles"): the last one (subtitled, silent, stand-in timing) sent in the chat, then both quick-look videos and the film's `clip` command deleted; rulebook "No quick looks; animatics only", kittest `no_quick_looks`. The film's subtitles: `disgraced.caption_at` (the kit's style). A whole-film render now takes about 20 minutes on 4 processors (the sitting kit's body is heavy): draw frames in parallel.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-29)
 
 ## Handover (chat 4, 30 Nov)
 - Animatic sent (animations/drafts/disgraced-animatic.mp4, clean render source/data/disgraced/disgraced-clean.mp4 with its record): subtitles, sign-off, silent (no takes), opening words blank (Sam's). The clean render reused the frames drawn for the last quick look (same drawing). `cover.write_side_no_text` writes the render's record for a film drawn by its own frame_at whose sets carry no words; KEEP_CLEAR is the two faces per camera (FACES).
 - Shared checks moved out of the film (handover's move-to-shared stops): source/seenchecks.py (eyelines, rooms, closed_mouths, armrests), run by pre-flight for every film that gives their inputs (Disgraced: LOOK_AWAY, ROOM_SHIFT, SHOTS, SEAT_POSE).
 - Branches the end scan lists (other chats', only stray logs or a settings file; not this film's, not merged): claude/r16-floor-deny (.claude/settings.json), claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9 (plain-words and chain logs, one archived waiting list), claude/gta-v5-sound-draft (notes/proposals/unrouted.md), claude/gta-chat46-build (a GTA chats log). branches.py scan fixed (the remote's bare 'origin' pointer crashed it).
-- RECORD: pre-flight ran twice this chat and refused before checking (its paperwork list, Chat 4), so nothing was saved to the check record; nothing lost.
+- Also named, other chats' (not merged): claude/patriots5-chat29 (that film's live chat: its stamps and logs), claude/optimistic-hopper-u0w6tg (a chain log), claude/r16-floor-all (.claude/settings.json).
+- Body-check report for the animatic: not made (rulebook: the body check runs only when Sam asks, BODYCHECK=1); the animatic was sent in the chat directly.
+- RECORD: pre-flight ran twice this chat (once with a stray "calls" name from the check-record tool's own test, nothing of this film's) and refused before checking (its paperwork list, Chat 4), so nothing was saved to the check record; nothing lost.
 - Kit tests this chat: 62 of 67 touching the changes passed; red: head_moves_not_comic, early_move_size (red at this film's start: Open Wounds nods), long_hair_piece (a face-measuring library not installed here), nod_reads_on_screen and places_from_a_description (not looked into; neither reads this chat's changes as far as known: the next chat checks).
 - Sam's removal of the "Locked by Sam" line is recorded in sentences.SAM_REWORDED (the lost-sentence check).
 
 Archived (finished sections): notes/archive/disgraced-notes.md
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.64% of a week (2026-11-30)
