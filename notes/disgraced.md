@@ -31,7 +31,7 @@ Total 14.7%. Mostly unmeasured, so an honest guess. Quality is not cut to fit; i
 - **Rules that bite next:** 74 (acting list ticked before the animatic), 30 (repeat notes: lips), 43 (looks), 24 (costs).
 - **Done:** Plan (14.7%), Sam's answers, Huw face (pick B), cast, living room, two-shot turned to camera, acting list, performance layer `source/disgraced.py` on STAND-IN times; critique hunts 1-2 (chat 3); chat 4: Sam's notes 1 (closed lips) and 2 (eyes) fixed in the shared kit with their checks; both men on the sitting kit's body (knees); hands on the chair arms; shaping hands two-handed; the last quick look sent (quick looks then retired).
 - **Spent against the estimate:** chats 2-3 about 1.4% of the week; chat 4 see the cost line; estimate 14.7%.
-- **Next (Opus, medium), chat 7:** fix Sam's notes on animatic 3 (N1-N11, below), then send stills of each change (not a video).
+- **Next (Opus, medium), chat 8:** fix Sam's notes on the chat 7 stills (S1-S3, below), then send stills of those changes. Rerun python3 source/kittests.py --changed 63fcf91e first (chat 7 changed shared drawing pieces; its run was not finished at handover).
 - **Needs Sam:** his voice recordings; the on-screen opening words (his, never suggested); Y/N on the every-frame watch.
 - **Read:** job-packs Build + Checks and animatic; satire.md Before every render.
 - **Open rule requests:** rule on finding photos of real people myself (Sam's yes pending, notes/learn/photos/).
@@ -174,6 +174,12 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - N11 window: places kit window `garden 1` (clouds, trees, wooden fence, shrubs, lawn, held inside the glass).
 - Stills sent to Sam: review/disgraced-chat7/ (11 sheets, before and after).
 
+## Sam's notes on the chat 7 stills (30 Nov) — chat 8 (Opus, medium) fixes these (repeat notes: rule 30, why the first fix failed is given)
+- [ ] S1 Huw's collar: "small amount of white bleed on Huw collar upper and right" (his crop: notes/learn/disgraced/sam-collar-bleed-30nov.jpg, the far flap, screen left on Huw). Why chat 7's fix missed it: its check (far_collar_flap_lies_flat) only measured the flap's shape, never whether shirt white shows OUTSIDE the flap's ink outline. Likely cause: the flap's inner edge starts at nr+2 while the skin V's edge is at nr, and its top sits above the jacket's edge, so slivers of the shirt front show. Fix the flap to sit flush on the skin V edge and below the jacket line; check: no shirt-white pixels outside the flap's outline next to it, on both singles and the two-shot.
+- [ ] S2 Huw's hair by the ear: "small amount of lining absence plus one small stray line" (notes/learn/disgraced/sam-hair-gap-30nov.jpg). Why missed: side_hair_one_area counted lines INSIDE the hair, never a missing edge or a stray mark. Cause: the face-side line is drawn from the side piece's points [6:] only, so it stops short of the cap (gap), and a short tick is left where the cap's tufted edge meets it. Fix: run the face-side line all the way up under the cap; remove the tick; check: the hair/skin border is inked along its whole length and no ink ends loose inside the hair.
+- [ ] S3 Journalist's gesture on "you": "bend elbow down and gesture towards Huw's torso", reference notes/learn/disgraced/gesture-reference-palm-up.jpg (elbow low and bent, forearm rising, open palm up, fingers towards Huw). Chat 7's `indicate` place (story/disgraced-moves.txt) is a near-straight arm. Needs the elbow placed low and the hand palm-up (the kit draws hands as round fists here: a palm-up open hand may need learning first; say so to Sam if so).
+- Then resend stills of S1-S3 only (before/after), as chat 7 did (review/disgraced-chat7/ for the sheet style).
+
 ## Handover (chat 7 end, 30 Nov)
-- Next (Sonnet, medium), on Sam's yes to the stills: the animatic 4 (render recipe in chat 6's handover; finish.py --film disgraced), every-frame watch offer first. If Sam has notes on the stills instead: Opus, medium.
+- Next (Opus, medium): chat 8 fixes S1-S3 above, sends stills; then (Sonnet, medium) the animatic 4 (render recipe in chat 6's handover; finish.py --film disgraced), every-frame watch offer first. If Sam has notes on the stills instead: Opus, medium.
 - Open: animatic body-check report never written; pre-flight paperwork still refuses (shot board, HOOK plan, SHOT_MARKS, phone-size looks); notes file over 4,000 words.
