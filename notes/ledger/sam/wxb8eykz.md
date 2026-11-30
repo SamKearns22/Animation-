@@ -54,3 +54,6 @@ DWP Jobcentre Plus office reference
 Override kit test
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-11-30T20:18:14
+Y to all the above but have one more 'both of them shot before she goes into the questions'. Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them.
+
