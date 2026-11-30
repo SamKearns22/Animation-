@@ -110,7 +110,7 @@ body: chin up house from s14 -0.1 over 0.5
 idle: roll 1 shifts 69 1.0 1.8
 
 ## 8: huw, line 15, lands on "good"
-row: 8 "Really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chin well up, a slow nod, eyes closing with pleasure on "good"
+row: 8 "A really, really good broadcaster." | self-satisfied, even smugger (Sam, N10) | chin well up, a slow nod, eyes closing with pleasure on "good"
 stance: armchair, head level on armchair
 face: self-satisfied, blink shut from "good" +0.05 to "good" +0.6
 body: chin up big from start over 0.4

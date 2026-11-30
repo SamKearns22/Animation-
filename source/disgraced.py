@@ -47,7 +47,7 @@ LINES = [
     dict(who='h', text='A.', start=26.6, end=27.0),
     dict(who='j', text='Paedophile.', start=27.5, end=28.5),
     dict(who='h', text='Broadcaster.', start=28.0, end=29.0),   # N9: half a second after "Paedophile." starts, nearly over it
-    dict(who='h', text='Really, really good broadcaster.', start=32.6, end=35.0),
+    dict(who='h', text='A really, really good broadcaster.', start=32.6, end=35.0),
 ]
 # the cuts: 1 two, 2 huw, 3 jour, 4 huw, 5 jour, 6 huw, 7 two (to the silence), 8 huw (the line), then back to the two
 SHOTS = [('two', 0.0, 3.8), ('huw', 3.8, 5.9), ('jour', 5.9, 7.9), ('huw', 7.9, 10.4), ('jour', 10.4, 14.2),
