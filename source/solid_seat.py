@@ -743,6 +743,20 @@ def draw(p, j, yaw, sp, scale=2):
         lay[(ab[..., 4] < hem) & (np.abs(ab[..., 6]) < 0.5), 3] = 0   # waist or bust past the jacket (chat 8: a tab
         #                                         and a notch); never the legs (their tops lie above the hem's line)
         lay[~m, 3] = np.where(edge[~m], lay[~m, 3], 0)
+    if sp.get('cut_top') is not None:           # DWP'd (Sam's note S3a, 2 Dec): a body with no torso (the screen's
+        cut = sp['cut_top']                     # thin lid stands on the hips) ends in a clean waistband at kit y
+        gone = m & (ab[..., 4] < cut)           # cut_top, inked along the cut; the ragged waist of mode 'legs'
+        keep = m & ~gone                        # showed behind the lid as a torn lump
+        rad = max(2, int(round(2.6 * scale)))
+        near = np.zeros_like(gone)
+        for dy in range(-rad, rad + 1):
+            for dx in range(-rad, rad + 1):
+                if dx * dx + dy * dy <= rad * rad:
+                    near |= np.roll(np.roll(gone, dy, 0), dx, 1)
+        lay[gone | (edge & ~m & near), 3] = 0   # the cut part and its outline ring
+        band = keep & near
+        lay[band, :3] = INK
+        lay[band, 3] = 255
     lay_full = np.zeros((FH, FW, 4), np.uint8)  # (shrunk whole, as before: shrinking the box alone moved 6,000 dots'
     lay_full[y0:y1, x0:x1] = lay                #  shades by a little; this step is cheap)
     L = Image.fromarray(lay_full, 'RGBA')

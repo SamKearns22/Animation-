@@ -236,7 +236,7 @@ def _pose_note(sx):         # holding the note out to her with both hands (line 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
 # is the body: it stands over the hips (z 0), its bottom edge on top of the kit's bottom (hips - R7 rise 70), so the
 # thighs come forward IN FRONT of the screen and the lap shows (sat mid-lap, the lid hid the lap: legs read standing).
-SEAT_SP = dict(trousers=TROUSERS, shoe=SHOE, seat_r7=True, figure='man')
+SEAT_SP = dict(trousers=TROUSERS, shoe=SHOE, seat_r7=True, figure='man', seat_solid='legs', skin=SKIN, cut_top=380)
 LAP_DY, LAP_DZ = BOT + 70 - 450, 0
 _JOINTS = []
 
@@ -329,9 +329,11 @@ class Rig:
     def _chair(self, p):
         """The claimant's blue cantilever chair (Sam's photo 1): blue seat, chrome tube running down from the seat's
         front to the floor and back along it. The big screen hides the back rest."""
-        y0, fl = LAP, LAP + SEAT_H
+        import solid_seat as SS                                     # the seat the legs rest on (S3e, 2 Dec: drawn
+        st = seated_joints()['seat']                                # 78 lower, the knees hung over air)
+        y0, fl = SS._seat_y(seated_joints()), LAP + SEAT_H
         V = lambda x, y, z: _view((x, y, z), self.yaw)[0]          # noqa: E731
-        z0, z1 = LAP_DZ - 100, LAP_DZ + 200                         # the seat under the bottom and thighs
+        z0, z1 = LAP_DZ + st.rear, LAP_DZ + st.front + 20                         # the seat under the bottom and thighs
         for sx in (1, -1):                                          # far tube first
             x = sx * 120
             tube = [V(x, y0 + 14, z1 - 10), V(x, y0 + 60, z1 + 10), V(x, fl - 4, z1), V(x, fl - 4, z0 - 40)]

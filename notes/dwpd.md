@@ -16,6 +16,19 @@ Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude
 - **Open rule requests:** none.
 - **For Claude:** `source/dwp_screen.py` MAP: `Rig(yaw, lean, pose, pose_r, seated)`, `LEAN` (Sam picked 3), `POSES` (down, open, up, hips, lap, chest, note), `FRONT_POSES`, `sheet`, `talk`, `seated`. Arms get one perspective scale per shoulder and fixed lengths 188/152 (the arm check). Spent on this film so far: about 2% after the character (Sam capped this chat at 2% more). Kit tests at the start skipped by Sam's Override (30 Nov).
 
+## Chat 2 (2 Dec): the seated legs, still open (S3)
+Sam's remark, 30 Nov: "We are still on 93% of my week :) maybe I'll just tell you when you're on 95%" (he will say when
+the week reaches 95%).
+Why the legs kept failing: the screen sat on the OLD flat seated legs (R7). The up-to-date sitting kit is the solid
+body (solid_seat.py; new films sit on it, kittest new_film_on_sitting_body). Done this chat: SEAT_SP now seat_solid
+'legs' (solid legs: knees level, real shoe shapes: S3c, S3d look fixed); the drawn chair seat moved up 78 to the seat
+the legs actually rest on and spans the kit seat's own depth (S3e). Not yet sent.
+STUCK (S3a, S3b): the solid legs' top is a ragged torn waist, and the bottom shows as a crumpled lump behind the thin
+lid in three-quarter and side views. A clean-cut waistband (solid_seat `cut_top`, kit y 380) was added but changed
+nothing: the per-dot height it tests (ab[..., 4]) is probably not in kit units, or the waist sits below 380.
+To unstick: print ab[..., 4] over the waist dots to find the right units; then cut there with the inked band. Then
+side by side with the kit's own seated person at yaws 0/35/70/90, every meeting point at full size, before sending.
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
