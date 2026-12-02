@@ -40,7 +40,8 @@ just the legs. If the plan covers the refusal, say so to Sam.
 - Sam: "Y all" (2 Dec) to the store plan, and "Mark Patriots 5 as complete and posted": done (bookmarked, drafts cleared,
   notes archived; Huwbris's record now lists its full video). Both redraw from saved copies and match. Estimate checked.
 - Sam's standing change (2 Dec): only the last 5 posted films must redraw (from saved copies); new films never touch old
-  ideas or code. Last 5 (rolling): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Halo No-No (Milburn dropped off).
+  ideas or code. Last 5 (rolling, Sam 2 Dec): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Milburn. NOT Halo No-No: posted
+  30 Oct; its 19 Nov save was a re-finish (I took save dates as posting dates). Registry needs a 'posted' date.
 - Next (chat 2, Opus high): finish the survey (guides section by section, notes, 130 proposals, mounts/sizes/compare/
   housestyle, the kit list's 69 shared rows) into ONE list, notes/tool-audit-list.md (use / store, what replaced it,
   why); send Sam its plain version as a file (he may stop it); then stage 1 of the moves (older films' code and their
