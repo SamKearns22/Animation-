@@ -68,6 +68,7 @@ def _sentences(text):
         if skip_line(line):
             continue
         line = re.sub(r'[*_]{2}', '', line)
+        line = re.sub(r'^\s*(?:[-*•]|\d+[.)])\s+', '', line)   # a list bullet is not a gloss dash
         line = URL_RE.sub('', line)
         out += [s.strip() for s in re.split(r'(?<=[.!?])\s+', line) if s.strip()]
     return out
@@ -78,12 +79,24 @@ def skip_line(line):
     return s.startswith(('for claude', '>', 'checks:'))
 
 
+# Sam, 2 Dec: the check blocked everyday words ("eyes") and well-explained sentences (108 blocks, each one a second
+# message Sam saw). EVERYDAY words are never listed or learned; a sentence that carries a gloss anywhere (a bracket,
+# a dash, a colon, "meaning", "means", "that is", "i.e.", "so ...") counts as explaining its project words.
+EVERYDAY = {'eyes', 'eye', 'mouth', 'mouths', 'hands', 'hand', 'face', 'faces', 'head', 'voice', 'voices', 'hair',
+            'room', 'light', 'shot', 'shots', 'film', 'films', 'line', 'lines', 'note', 'notes', 'text', 'frame',
+            'frames', 'picture', 'pictures', 'chat', 'chats', 'week', 'cost', 'time'}
+GLOSS_RE = re.compile(r'\(|[-–—:]\s|\b(?:meaning|means|that\s+is|i\.e\.|in\s+other\s+words|which\s+(?:is|are|means)|'
+                      r'the\s+\w+(?:\s+\w+){0,4}\s+(?:that|which)\b)', re.I)
+
+
 def explained(sent, w):
-    """True when the sentence explains the word right where it is used."""
+    """True when the sentence explains the word: right after it, or with a gloss anywhere in the sentence."""
     m = re.search(r'\b' + re.escape(w) + r's?\b', sent, re.I)
     if not m:
         return True
-    return bool(EXPLAIN_RE.match(sent[m.end():]))
+    if w.lower() in EVERYDAY:
+        return True
+    return bool(EXPLAIN_RE.match(sent[m.end():])) or bool(GLOSS_RE.search(sent))
 
 
 def faults(text, wordlist=None):
@@ -241,7 +254,7 @@ def learn(stdin=None, sam_text=None, reply=None):
                 f'## The message as sent\n\n{reply.strip()}\n')
     d = words()
     for t in _terms(reply):
-        if t not in [w.lower() for w in d['words']]:
+        if t not in EVERYDAY and t not in [w.lower() for w in d['words']]:
             d['words'].append(t)
             d['learned'].append({'word': t, 'from': os.path.basename(path), 't': time.strftime('%Y-%m-%d %H:%M')})
     json.dump(d, open(WORDS, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

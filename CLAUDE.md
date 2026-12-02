@@ -43,6 +43,9 @@ is in `guides/job-packs.md`.
 # Messages to me
 - **One message, never twice (Sam, 22 Nov):** if a checker stops a reply after Sam has seen it, the resend is only
   the changed line, never the whole message again.
+- **Check the draft before sending (Sam, 2 Dec, permanent):** the plain-words check runs only after Sam has seen a
+  reply, so a block makes him read two. Run `python3 source/plainwords.py check -` on the draft first and fix every
+  flagged word before sending. If a block still comes, send only the changed lines.
 - **Say only what matters.** If you need something, the first line says what ("Need: Y or N for the animatic"); if
   not, there is no first line. **Done / Needs you / Next appear only with something in them.** About 10 lines unless I
   ask for more.
