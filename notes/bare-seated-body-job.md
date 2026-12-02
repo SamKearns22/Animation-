@@ -54,3 +54,17 @@ Look as a viewer at full size at every meeting point before sending (CLAUDE.md, 
   estimate. App cost: the session record carries no cost figure for this chat (get_session: none).
 - Next: Sam's Y/N on the bare sheet; his question 1 (DWP'd's resting hands onto the seat). His answer returns to this
   chat (Opus, medium for notes on it).
+
+## Sam's notes on the sheets (2 Dec), for chat 2 (Opus, medium)
+Sam's words: "Much better. Make sure the waist connects to the screen, currently there is a gap. The butt has a line
+that goes straight up the middle -- not needed."
+- Note 1: DWP'd's screen: the kit's waist top (cut_top = BOT + 4, the capped waist, solid_seat._kit_waist) shows a gap
+  under the lid's bottom edge. Find why the check missed it (rule 30: a new check first, red on the sheet Sam saw:
+  review/kit/dwpd-screen-seated-five-sides.jpg), then close it (the waist meets the lid in every view).
+- Note 2: no line between the buttocks at all (remove the bare-kit cleft labelling in solid_seat.draw, `bot` / `ls`).
+  bare_faults' back-view 'shelf bottom' leaned on that line: give it another measure that still catches Sam's old
+  picture from behind (e.g. the bottom's width at the seat against its widest), so kittest bare_seated_body holds.
+- Chat 1's long test run (kittests.py --changed) was stopped unfinished when the chat handed over: run it again.
+- Not yet on the main line: merge claude/bare-seated-body-kit first, then push both.
+- Still open for Sam: question 1 (DWP'd's resting hands onto the chair seat: my pick Y). Send him the two sheets
+  remade after the notes, with that question.
