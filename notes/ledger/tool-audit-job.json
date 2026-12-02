@@ -18,9 +18,805 @@
    "model": "opus",
    "stage": "tool",
    "round": null,
-   "cost": 1.15,
+   "cost": 1.69,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "src": "estimate",
+   "sid": "session_01U3pKQzoNu26qq9pDqe89wL",
+   "steps": 113,
+   "hist_k": 189,
+   "kinds": {
+    "tool search": 22.8,
+    "whole-file .py read": 2.3,
+    "page.py": 0.3,
+    "renders": 2.4,
+    "pictures": 0.1,
+    "reading notes": 1.0,
+    "reading chat records": 1.1,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "running checks and tools": 2.2,
+    "reading guides": 0.9,
+    "edit results": 0.6,
+    "app tools (chats, files sent)": 0.7,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 30.7,
+    "messages and reminders": 22.6,
+    "start-up reading": 10.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 74,
+    "whole-file .py read": 3,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 1,
+    "other": 23
+   },
+   "split": {
+    "usd": 6.1743,
+    "total": 6.1743,
+    "floor_k": 41,
+    "blocks": {
+     "new writes": 38.4,
+     "carried history": 25.9,
+     "Claude's words": 23.1,
+     "start-up floor": 12.6
+    },
+    "origins": {
+     "Claude's words": 36.8,
+     "messages and reminders": 27.1,
+     "result: tool search": 15.9,
+     "start-up floor": 12.7,
+     "result: other": 6.1,
+     "result: whole-file .py read": 0.9,
+     "result: page.py": 0.2,
+     "Claude's edits": 0.2,
+     "result: renders": 0.1
+    },
+    "named": {
+     "the app's notices and reminders": 18.4,
+     "thinking": 13.1,
+     "start-up reading (rules, tools, first files)": 12.7,
+     "writing code": 10.9,
+     "our hooks (start-up, checks after each step)": 8.6,
+     "commands": 6.9,
+     "reading notes": 5.3,
+     "writing notes": 5.1,
+     "reading guides": 5.0,
+     "reading kit code": 4.1,
+     "running checks and tools": 2.9,
+     "small shell commands (listing, moving, copying)": 2.1,
+     "reading chat records": 1.7,
+     "start-up and handover tools": 1.0,
+     "messages to Sam": 0.8,
+     "tool lookups": 0.4,
+     "app tools (chats, files sent)": 0.2,
+     "renders": 0.2,
+     "git and saving": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 20,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "notes/tool-audit-findings.md",
+      2.2,
+      0.0523
+     ],
+     [
+      "notes/tool-audit-job.md",
+      2.1,
+      0.0472
+     ],
+     [
+      "guides/job-packs.md",
+      0.4,
+      0.0092
+     ]
+    ],
+    "base_pct": 13.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 22,
+     "shared:handover.py": 1,
+     "film notes": 13,
+     "guides": 12,
+     "shared:freeze.py": 8,
+     "shared:touch.py": 1,
+     "shared:acting.py": 2,
+     "shared:regress.py": 1,
+     "shared:dwp_screen.py": 2,
+     "shared:kittests.py": 2,
+     "shared:propose.py": 1,
+     "shared:satire_template.py": 2,
+     "shared:plainwords.py": 2,
+     "shared:toolhealth.py": 1,
+     "shared:kittests_health.py": 1,
+     "shared:catalogue.py": 1,
+     "shared:ledger.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git fetch origin claude/create-claude-md-oe8z4g claude/b",
+      "",
+      334
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout -q --detach origin/claude/create-claude-md-oe8z4g && git log --onel",
+      "",
+      3577
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "git checkout -q -b claude/tool-audit-chat2 && git merge --no-edit origin/claude/",
+      "",
+      325
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      344
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/logs/handover-end.log notes/tool-audit-findings.md",
+      "git diff notes/logs/handover-end.log | head -30; cat notes/tool-audit-findings.m",
+      "",
+      8979
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "notes/logs/handover-end.log notes/logs/plainwords.log notes/logs guides/job-pack",
+      "A tool job",
+      "",
+      122
+     ],
+     [
+      7,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "^(86|13|19)\\b|^\\*\\*(86|13|19)[ .]|^- \\*\\*(86|13|19)|^#+ *(86|13|19)[ .:]",
+      "",
+      1607
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^\\| *(86|13|19|85) *\\|",
+      "",
+      1555
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      "guides/*.md guides/archive guides/yuletide",
+      "wc -l guides/*.md | sort -n | tail -30; ls guides/archive guides/yuletide; ls no",
+      "",
+      1965
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/*.md notes/next-jobs.md",
+      "$n",
+      "",
+      4723
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "notes/proposals notes/sam-notes",
+      "closed store\\|the store\\b\\|attic",
+      "",
+      4981
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bffe2",
+      "cd /root/.claude/projects/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bf",
+      "",
+      1025
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bffe2",
+      "\"text\":\"[^\"]\\{0,700\\}",
+      "",
+      600
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "Last 5\\|Halo No-No\\|Milburn",
+      "",
+      1154
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "git merge --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2; git di",
+      "",
+      1732
+     ],
+     [
+      18,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/*.py source/*/",
+      "python3 source/freeze.py 2>&1 | head -30; ls source | wc -l; ls source/*.py | wc",
+      "",
+      2021
+     ],
+     [
+      19,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "^REG\\|^SHELVED\\|^FILM\\b\\|^HERE\\|^ROOT",
+      "",
+      701
+     ],
+     [
+      20,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/data/freeze/films.json",
+      "sed -n 55,75p source/freeze.py; python3 - <<'EOF' import json r=json.load(open('",
+      "",
+      2908
+     ],
+     [
+      21,
+      "other",
+      "shared:touch.py",
+      "source/touch.py /.claude/touch/",
+      "python3 source/touch.py 2>&1 | head -25; ls ~/.claude/touch/ 2>/dev/null",
+      "",
+      349
+     ],
+     [
+      25,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/catalogue.py source/people.py source/places.py source/ki",
+      "import_module\\|__import__\\|importlib",
+      "",
+      941
+     ],
+     [
+      26,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/catalogue.py",
+      "sed -n 1240,1275p source/acting.py; sed -n 90,115p source/catalogue.py",
+      "",
+      3654
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/*.py",
+      "import_module(\\|__import__(\\|spec_from_file_location\\|runpy\\|exec(open",
+      "",
+      4846
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "for l in kittests_health.py:580 kittests_health.py:625 kittests_running.py:665 p",
+      "",
+      4311
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "notes/kittest-films.tsv",
+      "head -5 notes/kittest-films.tsv; python3 - <<'EOF' import ast,os,json,re SP='/tm",
+      "",
+      2341
+     ],
+     [
+      31,
+      "other",
+      "shared:regress.py",
+      "source/regress.py guides/job-packs.md guides/film-quality-rules.md",
+      "regress",
+      "",
+      963
+     ],
+     [
+      33,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/freeze.py source/kittests.py",
+      "def main\\|argv\\|__main__",
+      "",
+      3795
+     ],
+     [
+      34,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/dwp_screen.py",
+      "__main__",
+      "",
+      735
+     ],
+     [
+      35,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/people.py",
+      "def seated_test\\|def talk_test\\|def sheet",
+      "",
+      904
+     ],
+     [
+      38,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^#\\|^|",
+      "",
+      16229
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "source/*.py",
+      "include(globals()",
+      "",
+      1931
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      ",sorted(bad))\ns1.add(",
+      "",
+      261
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "source/data/*.json source/data/*.txt source/data/freeze",
+      "($P)(\\.py)?",
+      "",
+      2741
+     ],
+     [
+      45,
+      "other",
+      "guides",
+      "",
+      "^#",
+      "",
+      2694
+     ],
+     [
+      48,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "sed -n 95,140p guides/satire.md | cut -c1-220; sed -n 282,299p guides/satire.md ",
+      "",
+      6662
+     ],
+     [
+      49,
+      "other",
+      "guides",
+      "guides/best-practice.md",
+      "kit\\|figure",
+      "",
+      1001
+     ],
+     [
+      50,
+      "other",
+      "shared:propose.py",
+      "notes/proposals notes/proposals/*/ source/propose.py",
+      "ls notes/proposals | head -20; ls notes/proposals | wc -l; ls -d notes/proposals",
+      "",
+      1828
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "tail -c 600 /tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bf",
+      "",
+      6272
+     ],
+     [
+      53,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/voices.py source/signoff.py source/milburn_fore",
+      "import $m\\|from $m\\|$m\\.",
+      "",
+      703
+     ],
+     [
+      54,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/gta_cars.py source/milburn_sets.py source/patri",
+      "mossad\\b\\|import mossad$\\|mossad import\\|^import.*\\bed\\b\\|from ed \\|import ed\\b",
+      "",
+      623
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "python3 - <<'EOF' > /tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-",
+      "",
+      1713
+     ],
+     [
+      57,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md source/strictly_crabs",
+      "strictly_crabs_\\*",
+      "",
+      131
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "head -c 1500 /tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3b",
+      "",
+      1501
+     ],
+     [
+      61,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "python3 - <<'EOF' p='notes/tool-audit-list.md'; s=open(p).read() s=s.replace(\"La",
+      "",
+      399
+     ],
+     [
+      63,
+      "other",
+      "shared:plainwords.py",
+      "notes/tool-audit-list.md source/plainwords.py notes/tool-audit-list-plain.md",
+      "awk -F'|' '/^### A/{a=1} /^### B/{a=0} a && /^\\| `/{print $3}' notes/tool-audit-",
+      "",
+      629
+     ],
+     [
+      64,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "not posted",
+      "",
+      2405
+     ],
+     [
+      65,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "| ? |",
+      "",
+      4
+     ],
+     [
+      66,
+      "other",
+      "shared:plainwords.py",
+      "notes/tool-audit-list-plain.md source/plainwords.py",
+      "sed -i 's/They come from 22$/They come from about/; s/^ older films and tests: B",
+      "",
+      894
+     ],
+     [
+      67,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md notes/tool-audit-list-plain.md",
+      "git add notes/tool-audit-list.md notes/tool-audit-list-plain.md && git commit -q",
+      "",
+      96
+     ],
+     [
+      69,
+      "other",
+      "shared:toolhealth.py",
+      "source/kittests*.py source/toolhealth.py source/handover.py source/*.py",
+      "ENTRIES\\|catalogue\\.",
+      "",
+      1645
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py",
+      "sed -n 1225,1250p source/kittests_health.py | cut -c1-170; sed -n 1480,1500p sou",
+      "",
+      3231
+     ],
+     [
+      71,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/kit-catalogue.md store/guides/kit-catalogue-stored.md",
+      "SP=/tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bffe24/scra",
+      "",
+      147
+     ],
+     [
+      72,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md store/guides/kit-catalogue-stored.md",
+      "Crabs",
+      "",
+      210
+     ],
+     [
+      73,
+      "other",
+      "guides",
+      "store/guides/kit-catalogue-stored.md guides/kit-catalogue.md",
+      "^| ",
+      "",
+      776
+     ],
+     [
+      74,
+      "other",
+      "shared:freeze.py",
+      "notes/tool-audit-list-plain.md notes/tool-audit-list.md source/freeze.py notes/t",
+      ",\n",
+      "",
+      287
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "kittests|python3",
+      "",
+      371
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "nproc; free -g | head -2",
+      "",
+      163
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bffe24/scra",
+      "",
+      50
+     ],
+     [
+      80,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "'check'",
+      "",
+      351
+     ],
+     [
+      82,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "timeout 300 python3 source/freeze.py count 2>&1 | tail -5",
+      "",
+      209
+     ],
+     [
+      85,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md notes/archive",
+      "## Where things stand",
+      "",
+      823
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "PASS\\|FAIL",
+      "",
+      321
+     ],
+     [
+      89,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "STAGES\\s*=",
+      "",
+      166
+     ],
+     [
+      90,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py log tool-audit-job --stage tool --notes 0 2>&1 | tail -",
+      "",
+      136
+     ],
+     [
+      91,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md notes/archive/tool-audit-job-handovers.md notes/tool-aud",
+      "python3 - <<'EOF' p='notes/tool-audit-job.md'; s=open(p).read() a=s.index('## Wh",
+      "",
+      2
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Tool audit stage 1: 55 older-film files and regres",
+      "",
+      1
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git log --oneline -1; SP=/tmp/claude-0/-home-user-Ani",
+      "",
+      1204
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "SP=/tmp/claude-0/-home-user-Animation-/f7fe0241-0004-5821-a195-2ffda3bffe24/scra",
+      "",
+      191
+     ],
+     [
+      97,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py notes/logs notes/archive",
+      "grand-theft-autism.*LOOK\\|grand-theft-autism.*ok ",
+      "",
+      701
+     ],
+     [
+      98,
+      "other",
+      "shared:freeze.py",
+      "story/archive.md source/freeze.py",
+      "posted",
+      "",
+      715
+     ],
+     [
+      99,
+      "other",
+      "film notes",
+      "story/archive.md",
+      "^## ",
+      "",
+      805
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "notes/disgraced.md notes/archive/*milburn* notes/archive/*grand-theft* notes/arc",
+      "posted",
+      "",
+      578
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "notes/disgraced.md source/data/freeze/films.json",
+      "post\\|final",
+      "",
+      877
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "head -c 300 source/data/freeze/films.json; python3 - <<'EOF' import json p='sour",
+      "",
+      404
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Posted dates for the last 5 and Halo No-No in the ",
+      "",
+      119
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
