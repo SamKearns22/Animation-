@@ -25635,6 +25635,170 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-02",
+   "chat": "9c846bef",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.1,
+   "src": "estimate",
+   "sid": "session_01GznaATw6gebYhg9SzFh5J1",
+   "steps": 13,
+   "hist_k": 62,
+   "kinds": {
+    "tool search": 9.2,
+    "renders": 1.7,
+    "app tools (chats, files sent)": 1.0,
+    "start-up reading": 68.5,
+    "Claude's words (thinking and writing)": 17.0,
+    "messages and reminders": 2.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.3722,
+    "total": 0.3722,
+    "floor_k": 52,
+    "blocks": {
+     "start-up floor": 73.2,
+     "Claude's words": 14.3,
+     "new writes": 11.0,
+     "carried history": 1.5
+    },
+    "origins": {
+     "start-up floor": 73.2,
+     "Claude's words": 18.2,
+     "result: tool search": 3.9,
+     "messages and reminders": 2.8,
+     "result: renders": 1.1,
+     "result: other": 0.8
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 73.2,
+     "messages to Sam": 6.8,
+     "commands": 6.0,
+     "writing code": 2.9,
+     "our hooks (start-up, checks after each step)": 2.7,
+     "thinking": 2.6,
+     "reading notes": 1.7,
+     "renders": 1.1,
+     "reading guides": 1.0,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "app tools (chats, files sent)": 0.8,
+     "reading kit code": 0.4
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 52,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/words.py",
+      0.6,
+      0.0025
+     ],
+     [
+      "/home/user/Animation-/notes/sam-notes/patriots5-gate/n16-words.md",
+      0.4,
+      0.002
+     ]
+    ],
+    "base_pct": 16.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 1,
+     "guides": 2,
+     "other": 2,
+     "shared:words.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      1,
+      "other",
+      "film notes",
+      "/root/.claude/uploads/*/*.m4a /home/user/Animation-/notes/sam-notes/patriots5-ga",
+      "cd /tmp/claude-0/-home-user-Animation-/9c846bef-ddb7-543d-b83e-e62eed9fccb0/scra",
+      "",
+      1579
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/*.md",
+      "whisper|vosk|ct2|speech",
+      "",
+      79
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/best-practice.md guides/film-quality-rules.md",
+      "transcri\\|voice note\\|audio",
+      "",
+      1675
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/9c846bef-ddb7-543d-b83e-e62eed9fccb0/scra",
+      "",
+      487
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "whisper\\|WhisperModel",
+      "",
+      1173
+     ],
+     [
+      7,
+      "other",
+      "shared:words.py",
+      "source/words.py notes/brexit-is-done.md",
+      "whisper",
+      "",
+      2418
+     ],
+     [
+      8,
+      "other",
+      "shared:words.py",
+      "source/setup* /root/.claude/uploads/9c846bef-ddb7-543d-b83e-e62eed9fccb0 source/",
+      "whisper\\|small.en\\|WORDS_MODEL",
+      "",
+      349
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
