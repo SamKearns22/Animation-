@@ -764,71 +764,71 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.66,
+   "cost": 1.93,
    "src": "estimate",
    "sid": "session_01U3pKQycUY7vaESpkmQoRkt",
-   "steps": 135,
-   "hist_k": 204,
+   "steps": 153,
+   "hist_k": 222,
    "kinds": {
-    "film-file search": 0.4,
-    "tool search": 24.8,
-    "page.py": 1.8,
-    "renders": 1.3,
-    "pictures": 11.8,
-    "app tools (chats, files sent)": 1.4,
-    "small shell commands (listing, moving, copying)": 1.3,
-    "running checks and tools": 1.4,
-    "Claude's words (thinking and writing)": 32.8,
-    "start-up reading": 21.2,
-    "messages and reminders": 1.9
+    "film-file search": 0.3,
+    "tool search": 24.3,
+    "page.py": 1.7,
+    "renders": 1.4,
+    "pictures": 12.5,
+    "app tools (chats, files sent)": 1.5,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "running checks and tools": 1.3,
+    "Claude's words (thinking and writing)": 33.3,
+    "start-up reading": 20.5,
+    "messages and reminders": 2.0
    },
    "calls": {
     "film-file search": 2,
-    "tool search": 77,
+    "tool search": 89,
     "whole-file .py read": 0,
-    "page.py": 4,
+    "page.py": 5,
     "routine": 0,
-    "renders": 8,
-    "pictures": 27,
-    "other": 25
+    "renders": 10,
+    "pictures": 31,
+    "other": 27
    },
    "split": {
-    "usd": 6.0721,
-    "total": 6.0721,
+    "usd": 7.0767,
+    "total": 7.0767,
     "floor_k": 54,
     "blocks": {
-     "carried history": 32.9,
-     "start-up floor": 25.4,
-     "Claude's words": 22.2,
-     "new writes": 19.4
+     "carried history": 35.5,
+     "start-up floor": 24.3,
+     "Claude's words": 21.5,
+     "new writes": 18.7
     },
     "origins": {
-     "Claude's words": 39.2,
-     "start-up floor": 25.4,
-     "result: tool search": 19.3,
-     "result: pictures": 11.1,
-     "messages and reminders": 2.3,
-     "result: page.py": 1.6,
+     "Claude's words": 39.4,
+     "start-up floor": 24.3,
+     "result: tool search": 19.5,
+     "result: pictures": 11.7,
+     "messages and reminders": 2.4,
+     "result: page.py": 1.5,
      "result: other": 0.9,
-     "result: film-file search": 0.1,
-     "result: renders": 0.1
+     "result: renders": 0.1,
+     "result: film-file search": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 25.4,
-     "writing code": 12.8,
-     "thinking": 12.5,
-     "looking at pictures": 11.1,
-     "commands": 7.6,
-     "reading kit code": 6.0,
-     "start-up and handover tools": 5.6,
-     "reading notes": 3.9,
-     "reading guides": 3.2,
+     "start-up reading (rules, tools, first files)": 24.3,
+     "thinking": 12.3,
+     "writing code": 11.9,
+     "looking at pictures": 11.7,
+     "commands": 7.7,
+     "reading kit code": 6.6,
+     "start-up and handover tools": 5.4,
+     "reading notes": 3.8,
+     "writing notes": 3.7,
+     "reading guides": 3.1,
      "messages to Sam": 2.9,
-     "writing notes": 2.6,
-     "running checks and tools": 2.0,
-     "our hooks (start-up, checks after each step)": 1.5,
-     "helper and chat prompts": 0.8,
+     "running checks and tools": 2.1,
+     "our hooks (start-up, checks after each step)": 1.6,
      "app tools (chats, files sent)": 0.8,
+     "helper and chat prompts": 0.8,
      "the app's notices and reminders": 0.6,
      "renders": 0.2,
      "small shell commands (listing, moving, copying)": 0.2,
@@ -845,68 +845,68 @@
      [
       "notes/dwpd.md",
       2.6,
-      0.0816
+      0.09
      ],
      [
       "source/dwp_screen.py",
       2.1,
-      0.0623
+      0.0691
      ],
      [
       "source/solid_seat.py",
       2.0,
-      0.0578
+      0.0642
      ],
      [
       "/tmp/dw/seated.jpg",
       1.6,
-      0.0485
+      0.0537
      ],
      [
       "notes/next-chat-prompt.md",
       1.4,
-      0.0443
+      0.0488
      ],
      [
       "source/kittests_faces.py",
       1.1,
-      0.031
+      0.0344
      ],
      [
       "guides/kit-catalogue.md",
       1.1,
-      0.031
+      0.0344
      ],
      [
       "source/page.py",
       1.0,
-      0.0305
+      0.0337
      ],
      [
       "source/views_b.py",
       0.4,
-      0.0111
+      0.0123
      ],
      [
       "notes/ledger/sam/pkmqorkt.md",
       0.3,
-      0.0108
+      0.0119
      ],
      [
       "notes/ledger/sam/wxb8eykz.md",
       0.0,
-      0.0006
+      0.0007
      ],
      [
       "notes/ledger/sam/koumxycw.md",
       0.0,
-      0.0006
+      0.0007
      ]
     ],
-    "base_pct": 21.7
+    "base_pct": 21.2
    },
    "search": {
-    "show": 3,
+    "show": 4,
     "film": {
      "before show": 0,
      "miss": 0,
@@ -914,23 +914,25 @@
     },
     "other": {
      "shared:branches.py": 1,
-     "film notes": 6,
+     "film notes": 10,
      "shared:dwp_screen.py": 14,
      "shared:handover.py": 2,
-     "other": 13,
+     "other": 14,
      "shared:solid_seat.py": 6,
      "shared:kittests_faces.py": 3,
      "shared:views_b.py": 3,
      "shared:pose_test.py": 1,
-     "shared:people.py": 3,
+     "shared:people.py": 4,
      "shared:plainwords.py": 2,
      "guides": 2,
-     "shared:notesteps.py": 3,
+     "shared:notesteps.py": 4,
      "shared:film_engine.py": 1,
      "shared:castsheet.py": 4,
      "shared:kittests.py": 7,
      "shared:people_turned.py": 4,
-     "shared:people_famous.py": 2
+     "shared:people_famous.py": 2,
+     "shared:people_parts.py": 3,
+     "shared:agelines.py": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -1643,6 +1645,114 @@
       "other",
       "",
       "python3 -c \" from PIL import Image im=Image.open('/tmp/wc/sheet6.jpg'); im.crop(",
+      "",
+      31
+     ],
+     [
+      143,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/people.py story/*-people.txt",
+      "age\\b\\|'age'\\|wrinkle\\|lines:",
+      "",
+      1268
+     ],
+     [
+      146,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py source/face_avg*.py",
+      "age_lines\\|'lines'\\|eye_bags\\|nasolab\\|crow",
+      "",
+      1929
+     ],
+     [
+      147,
+      "other",
+      "film notes",
+      "story/*-people.txt",
+      "build woman",
+      "",
+      649
+     ],
+     [
+      148,
+      "other",
+      "film notes",
+      "story/grand-theft-autism-people.txt",
+      "build woman",
+      "",
+      622
+     ],
+     [
+      151,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      153,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse*.py source/faces.py",
+      "smile line\\|laugh line\\|nasolabial\\|crow\\|cheek line\\|fold",
+      "",
+      1456
+     ],
+     [
+      155,
+      "other",
+      "shared:agelines.py",
+      "source/agelines.py source/people.py source/people_parts.py",
+      "agelines\\|age_lines\\|'age'",
+      "",
+      2144
+     ],
+     [
+      156,
+      "other",
+      "shared:agelines.py",
+      "source/*.py source/agelines.py",
+      "agelines\\.\\|AL\\.draw\\|import agelines",
+      "",
+      571
+     ],
+     [
+      157,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py source/faces.py",
+      "cheek\\b\\|cheeks\\|'soft'\\|== 'soft'\\|smile_lines\\|mouth_lines",
+      "",
+      1811
+     ],
+     [
+      158,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "sed -n 355,395p source/people_parts.py",
+      "",
+      2138
+     ],
+     [
+      159,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "python3 -c \" from PIL import Image a=Image.open('/tmp/wc/y2.jpg').crop((60,160,9",
+      "",
+      31
+     ],
+     [
+      161,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "python3 -c \" from PIL import Image Image.open('/tmp/wc/y2.jpg').crop((60,160,960",
       "",
       31
      ]
