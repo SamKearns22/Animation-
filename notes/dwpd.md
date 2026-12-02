@@ -1,23 +1,18 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
 ## Where things stand (handover, chat 3, 2 Dec)
-- **Done chat 3:** the coach's bob as one solid 3D haircut (see "Solid bob" near the end); sheet sent
-  (review/dwpd/coach-bob-solid.png); kittest solid_bob passes. Waiting on Sam's look at the sheet.
-- **Next (chat 4, Build, Opus high):** items 2, 3 and 4 of the list below, in this order: the set as a plan in metres
-  from Sam's photos (desk, modesty panel, the blue cantilever chairs, monitor, bin, glass divider; rule 1), the
-  coach seated typing (sitting kit Desk) and the screen seated (SEAT_SP), the camera along the desk end (screen about
-  35 degrees off the lens, coach three-quarter) proven on the shot board before any move (rule 11); then the screen's
-  acting check (item 3). The bare seated body (notes/bare-seated-body-job.md) and the tool audit
-  (notes/tool-audit-job.md) are other chats': leave their files alone.
-- **Branches named (not merged):** claude/tool-audit-chat2 (the tool audit chat's own work in progress; it pushes
-  itself); the log-only branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
-  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
-  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9 (plain-words and chain logs) and claude/r16-floor-all,
-  claude/r16-floor-deny (settings trials): nothing for this film.
-- **Open rule requests:** none.
-- **Needs Sam:** the coach's body shape. The cast check stops the handover: a woman's build must be measured from
-  her photos or approved by Sam, and the coach is invented (no photos). Asked Sam (question 1); his answer goes in
-  references/dwpd/coach-build.json only in his words.
+- **Done chat 3:** the coach's bob as one solid 3D haircut ("Solid bob" near the end); sheet sent
+  (review/dwpd/coach-bob-solid.png); kittest solid_bob passes. Sam's Y to her body shape (references/dwpd/coach-build.json).
+- **Next (chat 4, Build, Opus high):** items 2-4 of the list below: the set as a plan in metres from Sam's photos
+  (desk, modesty panel, blue cantilever chairs, monitor, bin, glass divider; rule 1), the coach seated typing (sitting
+  kit Desk) and the screen seated (SEAT_SP), the camera along the desk end (screen about 35 degrees off the lens, coach
+  three-quarter) proven on the shot board before any move (rule 11); then the screen's acting check (item 3). Leave
+  the bare seated body and tool audit chats' files alone.
+- **Branches named (not merged):** claude/tool-audit-chat2 (that chat's own work); logs only: claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
+  claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
+- **Open rule requests:** none. **Needs Sam:** his recordings of lines 1-12; his opening text (never suggest one).
 
 ## Before (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
 Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
