@@ -21,3 +21,6 @@ So before you've built characters with butts, and this character currently has a
 ### 2026-12-02T18:17:14
 show me seated down legs that you built for Tony from Open Wounds. Just show me the legs and the butt area, the lower body.
 
+### 2026-12-02T18:18:34
+Okay, why can't you take these legs and attach it to the screen? Because they're already built. It's already got the butt. It's already got the full body shape. So why can't you just copy and paste these legs onto the current character?
+
