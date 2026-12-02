@@ -47,3 +47,39 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
 - GitHub copies: 580 branches; 65 are posted-film saves; 136 hold nothing the main line lacks; the scan at 60 days
   lists 422 with something not on the main line, but the copy's history starts 11 Nov, so older branches mostly show
   old versions of files. Not reachable by accident: the start-up lists only the last 7 days.
+
+## Part 2 (2 Dec, after Sam's change: "be able to redraw the last 5 films ... ensure that all future films are not touching old ideas and old code")
+- Last 5 posted (by save date): disgraced (Huwbris, 30 Nov), brexit-is-done (Open Wounds, 27 Nov), grand-theft-autism
+  (23 Nov), halo-no-no (19 Nov re-release), milburn (18 Nov). The 37 before them: rebuild with new tools if ever needed.
+- Whole history now fetched (unshallow): 24 Sep onwards, 8,288 commits.
+- Recorded runs (sys.monitoring, every function that ran; scratch only): full-length frames every 1.5 s of patriots5,
+  brexit_is_done, gta_film (1 frame refused by today's figure check), halo_no_no, milburn, disgraced; dwp_screen seated
+  and talk; people sheet dwpd. Of 198 shared files: 49 run in a film in work, 32 only in the last 5, 117 in none.
+- The 117 split three ways (judged from each file's own description):
+  - chat tools and checks, run as commands not while drawing (keep): actcheck audit branches camfeel castjudge
+    castsheet catalogue checkaudit checkcards checkreplay checkverdicts codemap costbreak costline critique cutmatch
+    dearest eyesread blankcheck finish fn follow_line freeze handover hook_text hookcheck hookran join kitfilm kitinputs
+    kitstamps ledger linecheck look mainline maps movesize musiccheck notesteps override page paperlook passcheck
+    plainwords planning plan posecheck posegallery preflight propose readtime report rough ruleproofs satire_template
+    seeing seenchecks sentences setcheck sheet signoff staging stepcost still toolhealth touch viewchecks voices
+    waitcheck waivers watcher whophotos
+  - build-time tools for a new cast (keep): agelines beardkit nametest wikifetch
+  - not used by any recent film (attic candidates): the Yuletide 3D pencil style (cache character checks clothes
+    graphite hair hat materials mh_lab rig sdf3d props lookbook_check), the pencil styles (pencil pencil_cartoon),
+    the first flat-cartoon polish (kit, landmarks, perform, reel, stage), one-offs and finished test benches
+    (add_title assemble ai_tells_lab bench_blender critbench ll_looks metrics_chart metrics_data ow_room_plan
+    pose_test tiktok_overlay arm3d_film head3d_film held3d), replaced tools (regress -> freeze; round -> look, to
+    confirm). To check before sorting: mounts (the only horse), sizes, compare, housestyle.
+- Old sides of the six old-or-new switches (people.BEFORE_DEFAULTS, BEFORE_SEX, BEFORE_SEATED, BEFORE_BODY,
+  BEFORE_POOL; acting.BEFORE_MOVES_KIT) and people_turned.FAITHFUL: with posted films redrawn from saved copies, only
+  films in work need them; Patriots 5 is the one in work on an old side (BEFORE_BODY).
+- List of ready-made pieces: 136 lines; 62 point into older films' own code (sets, people, props, creatures), 4 into
+  recent films', 69 into the shared kit (2 marked old: R7 legs, the old Patriot head; more follow from the switches).
+- Notes: proposals 923 files in 130 proposals; learn 254 (lessons the checks keep: stay); ledger 490 (cost records:
+  stay, not searched for tools); 60 loose notes, about 26 from finished jobs.
+- Guides: guides/yuletide (6, the old 3D style) and guides/figure-rig.md (the Oct flat-cartoon body system) are old;
+  satire.md, best-practice.md, preflight.md, reference-pack.md mix old and current advice and need a section-by-section
+  read (about 1,800 lines; not done yet).
+- Other folders: references (732; famous faces stay, per-film photos of older films to the attic), concepts and
+  lookbook (old looks: attic), animations (posted videos: stay, not code), prompts/research/review/tests/profile/teaser:
+  small, sorted in the build.
