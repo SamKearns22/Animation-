@@ -76,3 +76,4 @@
 2026-12-02T14:20+00:00	f037b657	skipped	plain-words check: eyes
 2026-12-02T14:33+00:00	f037b657	sam	Override acting check as it is not functional.
 2026-12-02T14:34+00:00	f037b657	skipped	finish REFUSED (acting, rule 74): the acting check ran on older code: python3 source/actcheck.py patriots5 (about 10 min)
+2026-12-02T14:41+00:00	f037b657	sam	Override acting check.
