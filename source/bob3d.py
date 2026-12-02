@@ -225,9 +225,11 @@ def seen_mask(img_size, cam, f, L, head_poly, face_uv):
     pts = S.points()
     W, Hh = img_size
     c0 = cam.P(f.cx, f.top)
-    sc = cam.P(f.cx + TH.H, f.top)[0] - c0[0]
+    sc = abs(cam.P(f.cx + TH.H, f.top)[0] - c0[0])          # a mirrored camera turns the scale's sign round
     x0, y0 = int(max(0, c0[0] - 1.1 * sc)), int(max(0, c0[1] - 0.7 * sc))
     x1, y1 = int(min(W, c0[0] + 1.1 * sc)), int(min(Hh, c0[1] + 1.4 * sc))
+    if x1 - x0 < 2 or y1 - y0 < 2:                             # the head is off the picture: nothing to draw
+        return None
     box = (x0, y0, x1 - x0, y1 - y0)
     hz, _ = _splat(cam, f, pts[:, 0], pts[:, 1], pts[:, 2], box)
     r = max(1, int(round(sc * 0.006)))
@@ -274,7 +276,10 @@ def draw(img, p, f, L, hc, head_poly, face_uv, lw=2.4, strands=True):
     from PIL import Image, ImageDraw
     base = p.pen if hasattr(p, 'pen') else p
     cam = base.cam
-    m, x0, y0, S, hz = seen_mask(img.size, cam, f, L, head_poly, face_uv)
+    got = seen_mask(img.size, cam, f, L, head_poly, face_uv)
+    if got is None:
+        return None
+    m, x0, y0, S, hz = got
     loops = _outline_of(m, x0, y0)
     if not loops:
         return None
@@ -304,7 +309,8 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
     rng = np.random.default_rng(7)
     s_all, c_all = np.sin(np.radians(S.th)), np.cos(np.radians(S.th))
     c0 = cam.P(f.cx, f.top)
-    sc = cam.P(f.cx + TH.H, f.top)[0] - c0[0]
+    sc = cam.P(f.cx + TH.H, f.top)[0] - c0[0]              # across (its sign turns round when mirrored)
+    sv = cam.P(f.cx, f.top + TH.H)[1] - c0[1]              # down
     tol = 0.03
     for th0 in np.arange(-180, 180, 14.0) + rng.uniform(-5, 5, 26):
         j = int(np.argmin(np.abs(((S.th - th0) + 180) % 360 - 180)))
@@ -321,7 +327,7 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
             if S.gone(np.array([x]), np.array([z]), np.array([v]))[0] or v > 0.91:
                 break
             X, Z = f.view(x, z)
-            sx, sy = c0[0] + X * sc, c0[1] + v * sc
+            sx, sy = c0[0] + X * sc, c0[1] + v * sv
             ix, iy = int(round(sx - x0)), int(round(sy - y0))
             ok = 0 <= iy < hz.shape[0] and 0 <= ix < hz.shape[1] and Z >= hz[iy, ix] - tol
             if ok:
