@@ -236,7 +236,17 @@ def _pose_note(sx):         # holding the note out to her with both hands (line 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
 # is the body: it stands over the hips (z 0), its bottom edge on top of the kit's bottom (hips - R7 rise 70), so the
 # thighs come forward IN FRONT of the screen and the lap shows (sat mid-lap, the lid hid the lap: legs read standing).
-SEAT_SP = dict(trousers=TROUSERS, shoe=SHOE, seat_r7=True, figure='man', seat_solid='legs', skin=SKIN, cut_top=380)
+def _seat_sp():
+    """Sam, 2 Dec: "Just take the legs you've built already before for a male character. Spray them this colour. And
+    stick the screen on top where the torso is." Huw's own seated body from Disgraced (passed there, on the solid
+    sitting body), his trousers and shoes in the screen's colours, cut clean at the screen's bottom edge."""
+    import people
+    sp = dict(people.load('disgraced')['huw'])
+    sp.update(trousers=TROUSERS, shoe=SHOE, cut_top=BOT + 4)
+    return sp
+
+
+SEAT_SP = _seat_sp()
 LAP_DY, LAP_DZ = BOT + 70 - 450, 0
 _JOINTS = []
 
