@@ -4,22 +4,22 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 
 **Estimate 19.0% of a week; spent 48.63% (+29.63); 24 chats, 0 rounds, 0 notes, 0 repeated.**
 
-**Forecast: Spent 48.63% of the 19% planned so far; at this rate the film lands at 50.9%.**
+**Stages (tracked quietly):**
 
-| stage | planned % | done | spent at its end |
-|---|---|---|---|
-| plan | 1 | 2026-11-13 | 50.92 |
-| cast | 4 | 2026-11-11 | 2.41 |
-| cast (unplanned) | 0 | 2026-11-11 | 2.41 |
-| sets | 5 | 2026-11-11 | 2.41 |
-| sets (unplanned) | 0 | 2026-11-11 | 7.65 |
-| moves | 1.5 | 2026-11-11 | 10.66 |
-| cast (unplanned) | 0 | 2026-11-11 | 11.19 |
-| animatic1 | 2 | 2026-11-12 | 21.02 |
-| round1 | 2.5 | 2026-11-12 | 31.03 |
-| walliams-face (unplanned) | 0 | 2026-11-13 | 42.61 |
-| round2 | 2.5 | 2026-11-13 | 50.92 |
-| final | 0.5 | 2026-11-13 | 50.92 |
+| stage | planned % | done | spent at its end | steps |
+|---|---|---|---|---|
+| plan | 1 | 2026-11-13 | 50.92 |  |
+| cast | 4 | 2026-11-11 | 2.41 |  |
+| cast (unplanned) | 0 | 2026-11-11 | 2.41 |  |
+| sets | 5 | 2026-11-11 | 2.41 |  |
+| sets (unplanned) | 0 | 2026-11-11 | 7.65 |  |
+| moves | 1.5 | 2026-11-11 | 10.66 |  |
+| cast (unplanned) | 0 | 2026-11-11 | 11.19 |  |
+| animatic1 | 2 | 2026-11-12 | 21.02 |  |
+| round1 | 2.5 | 2026-11-12 | 31.03 |  |
+| walliams-face (unplanned) | 0 | 2026-11-13 | 42.61 |  |
+| round2 | 2.5 | 2026-11-13 | 50.92 |  |
+| final | 0.5 | 2026-11-13 | 50.92 |  |
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 

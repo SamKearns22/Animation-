@@ -5632,7 +5632,88 @@
    "round": null,
    "cost": 2.18,
    "notes": 5,
-   "repeats": []
+   "repeats": [],
+   "steps": 113,
+   "hist_k": 246,
+   "kinds": {
+    "tool search": 16.7,
+    "whole-file .py read": 1.7,
+    "renders": 1.9,
+    "pictures": 6.9,
+    "other": 72.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 45,
+    "whole-file .py read": 4,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 25,
+    "other": 36
+   },
+   "split": {
+    "usd": 6.8036,
+    "total": 6.8036,
+    "floor_k": 97,
+    "blocks": {
+     "start-up floor": 32.8,
+     "carried history": 25.5,
+     "Claude's words": 24.1,
+     "new writes": 17.5
+    },
+    "origins": {
+     "Claude's words": 40.8,
+     "start-up floor": 32.8,
+     "result: tool search": 9.9,
+     "result: pictures": 6.6,
+     "result: other": 6.4,
+     "messages and reminders": 3.2,
+     "result: whole-file .py read": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 32.8,
+     "writing code": 15.0,
+     "thinking": 14.8,
+     "looking at pictures": 6.6,
+     "reading chat records": 6.0,
+     "commands": 5.5,
+     "writing notes": 4.0,
+     "reading kit code": 3.9,
+     "reading notes": 3.3,
+     "messages and reminders": 3.2,
+     "running checks and tools": 1.6,
+     "start-up and handover tools": 1.5,
+     "messages to Sam": 1.5,
+     "app tools (chats, files sent)": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 97,
+    "work_step": 7,
+    "work_pct": 0.16,
+    "reads": [
+     [
+      "story/status.md",
+      1.6,
+      0.0456
+     ],
+     [
+      "notes/ledger/sam/jrc22lv5.md",
+      0.9,
+      0.0257
+     ],
+     [
+      "notes/r7.md",
+      0.9,
+      0.0257
+     ]
+    ],
+    "base_pct": 28.8
+   }
   },
   {
    "date": "2026-11-26",

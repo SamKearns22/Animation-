@@ -299,7 +299,112 @@
    "round": null,
    "cost": 3.63,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 46,
+   "hist_k": 141,
+   "kinds": {
+    "tool search": 18.4,
+    "renders": 6.4,
+    "pictures": 3.1,
+    "other": 72.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 29,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 3,
+    "other": 12
+   },
+   "split": {
+    "usd": 2.1424,
+    "total": 2.1424,
+    "floor_k": 84,
+    "blocks": {
+     "start-up floor": 39.8,
+     "Claude's words": 27.5,
+     "new writes": 21.0,
+     "carried history": 11.7
+    },
+    "origins": {
+     "start-up floor": 39.8,
+     "Claude's words": 39.6,
+     "result: tool search": 9.6,
+     "result: other": 3.6,
+     "messages and reminders": 3.1,
+     "result: pictures": 2.9,
+     "Claude's edits": 1.1,
+     "result: renders": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 39.8,
+     "writing code": 16.1,
+     "thinking": 14.3,
+     "commands": 9.0,
+     "reading kit code": 5.6,
+     "reading notes": 4.6,
+     "messages and reminders": 3.1,
+     "looking at pictures": 2.9,
+     "messages to Sam": 1.2,
+     "reading guides": 0.8,
+     "other commands": 0.8,
+     "running checks and tools": 0.8,
+     "start-up and handover tools": 0.5,
+     "renders": 0.3,
+     "edit results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 84,
+    "work_step": 17,
+    "work_pct": 0.23,
+    "reads": [
+     [
+      "source/seeing.py",
+      3.9,
+      0.058
+     ],
+     [
+      "notes/seeing-test.md",
+      1.0,
+      0.015
+     ],
+     [
+      "notes/seeing-test/scores.md",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/seeing-test/key.md",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/seeing-test/cases.tsv",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/seeing-test/next-prompt.md",
+      0.5,
+      0.0078
+     ],
+     [
+      "notes/seeing-test/findings/plain.md",
+      0.4,
+      0.0055
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/aacaa857-8b43-5a98-ae20-a6f28cdb551d/scratchpad/wt/0945cc85/source/mhuman.py",
+      0.2,
+      0.003
+     ]
+    ],
+    "base_pct": 32.1
+   }
   },
   {
    "date": "2026-11-27",

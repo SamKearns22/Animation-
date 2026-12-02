@@ -67,3 +67,6 @@ A new chat's start and re-learning cost 10% of the film (2.17% of a week over 7 
 - S2 hair edge gap and stray tick | an unbroken inked hair/skin border, no loose ink
 - S1 collar white bleed | far_collar_flap_no_bleed (shirt white beside the flap)
 - the take j3 called new | match takes to the film's full script LINES, not the unticked brief list
+
+## After the film
+disgraced: 20.72% of a week, against the last 3 films' average 62.7% (crowd-pool 2.0, r7 30.94, proposal-route 155.07): 0.3x.
