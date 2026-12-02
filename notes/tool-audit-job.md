@@ -37,32 +37,24 @@ Sam has an open question there: Y = build the refusal of the old seated legs now
 just the legs. If the plan covers the refusal, say so to Sam.
 
 ## Where things stand (chat 1 ends, 2 Dec; branch claude/tool-audit-chat1, also on the main line)
-- Sam: "Y all" (2 Dec) to the new plan below, and "Mark Patriots 5 as complete and posted": done (bookmarked, drafts
-  cleared, notes in notes/archive/patriots5-notes.md; Huwbris's record fixed to list its full video and draw from
-  disgraced.frame_at). Both redraw from their saved copies and match (freeze check). Patriots 5 cost 67% of a week.
-- Sam's standing change (2 Dec): only the last 5 posted films must redraw (from their saved copies); everything older
-  is rebuilt with new tools if ever needed; new films never touch old ideas or old code. Last 5 now (rolling):
-  Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Halo No-No (19 Nov). Milburn dropped off when Patriots 5 posted
-  (told Sam as Lost).
+- Sam: "Y all" (2 Dec) to the store plan, and "Mark Patriots 5 as complete and posted": done (bookmarked, drafts cleared,
+  notes archived; Huwbris's record now lists its full video). Both redraw from saved copies and match. Estimate checked.
+- Sam's standing change (2 Dec): only the last 5 posted films must redraw (from saved copies); new films never touch old
+  ideas or code. Last 5 (rolling): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Halo No-No (Milburn dropped off).
 - Rules that bite next: 86 (every tool a kittest), 13 (checks in the shared kit), 19 (one command, short printout).
-- Next (chat 2, Opus high): finish the survey (guides section by section: satire, best-practice, preflight,
-  reference-pack, figure-rig, tiktok-design, pose-gallery, the rulebook's tool names; notes, 130 proposals settled or
-  open; the 4 files to check: mounts, sizes, compare, housestyle; the 69 shared rows of the kit list) into ONE list,
-  notes/tool-audit-list.md (each thing: use / store, what replaced it, why); send Sam the plain-words version as a file
-  for his eye (he may stop it), then move stage 1 (older films' code + their kit-list rows) into the store with the
-  proof: films in work none now (DWP'd only, not started on film code), kittests pass, last 5 freeze check ok.
-  Then stage 2 (old sides of the switches; Patriots 5 is posted, so BEFORE_BODY's old side goes too), stage 3
-  (unused shared files, guides, pictures, notes), then the guards (finders skip the store, refusal on load, start-up
-  check, Sam's last-5 rule into the rulebook with its check).
-- Needs Sam: nothing now.
-- Named, not this job: branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
-  claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9 (logs/settings only).
-- Open rule requests: Sam's last-5 change (above), into the rulebook with its check when the guards are built.
-- For Claude: recorder = sys.monitoring PY_START (fast; scripts in notes/tool-audit-findings.md "Method", part 2);
-  kittest turned_heads_for_anyone fails on main (DWP'd chat's report).
+- Next (chat 2, Opus high): finish the survey (guides section by section, notes, 130 proposals, mounts/sizes/compare/
+  housestyle, the kit list's 69 shared rows) into ONE list, notes/tool-audit-list.md (use / store, what replaced it,
+  why); send Sam its plain version as a file (he may stop it); then stage 1 of the moves (older films' code and their
+  kit-list rows) with the proof (kittests pass; DWP'd draws the same; last 5 freeze check ok). Later chats: stage 2 (old
+  sides of the six switches; Patriots 5 posted, so BEFORE_BODY goes too), stage 3 (unused shared files, guides,
+  pictures, notes), then the guards (finders skip the store, refusal on load, start-up check, the rule + its check).
+- Named, not this job (logs only): claude/wizardly-fermi-27yl91 claude/optimistic-hopper-u0w6tg claude/r16-floor-all
+  claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
+  claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now.
+- Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
+- For Claude: recorder = sys.monitoring PY_START (findings "Method"); kittest turned_heads_for_anyone fails on main.
 
-## The first plan (sent 2 Dec, REPLACED by the store plan in Where things stand)
+## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
   2 Y finders (catalogue.py find, page.py find, touch.py) never give a registered old item or posted-film code as an
     answer: a last line "OLD: use X", posted films' code only with a word asking for it; R16 reach stays 100%
@@ -79,3 +71,5 @@ just the legs. If the plan covers the refusal, say so to Sam.
     moves to the shelf; never deleted (1%).
   7 Y a start-up / handover-end check: a film in work calling a registered old item is a fault (0.5%).
   8 N GitHub branches: leave (start-up lists only 7 days; deleting is hard to undo).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.88% of a week (2026-12-02)
