@@ -96,10 +96,26 @@ def _hair(img, p, f, L, sp, look):
         PF._turned_long(p, f, hc, st['long'], wavy=not ((own and fc['hair'] in STRAIGHT) or style == 'bob'), bob=style == 'bob')   # a bob is
         # straight all round (DWP'd's coach, 2 Dec: turned, it went into a bushy curly mass)
     cap = _cap(L, st['hl']) if st['hl'] is not None else None
+    if style == 'bob':                                         # DWP'd (Sam, 2 Dec, the three-quarter "is incorrect"):
+        e, c, hl = L['fw'] * 0.5, L['fhw'] * 0.5, st['hl']     # the fringe meets the side hair straight, no hook
+        cap = [(-e - 0.02, 0.36), (-e - 0.03, 0.02), (-e + 0.04, -0.24), (-0.24, -0.4), (0.0, -0.45), (0.24, -0.4),
+               (e - 0.04, -0.24), (e + 0.03, 0.02), (e + 0.02, 0.36), (e - 0.03, 0.34), (c + 0.01, hl + 0.06),
+               (c * 0.7, hl), (0.0, hl - 0.012), (-c * 0.7, hl), (-c - 0.01, hl + 0.06), (-e + 0.03, 0.34)]
     if own:
         cap = OWN_FRONT[fc['hair']](L, fc)
     fronts = [] if cap is None else [f.pts(TH.dense(curve(cap, 2)))]
     prof = TH.PEOPLE[look['key']].build(sp)[1]
+    yaw = math.degrees(f.th)
+    if style == 'bob' and 20 <= yaw < 90:                      # the far side's hair (Sam, 2 Dec: from the front the
+        sil = TH.silhouette(f, 0.02)                           # bob hangs both sides of the face; turned, the far cheek
+        far = [(x, y, v) for x, y, v, part in sil if part == 'far' and st['hl'] <= v <= 0.8]   # showed bare)
+        if far:
+            end = f.top + st['long'] * H
+            v0 = st['hl']
+            outer = [(x + H * (0.015 + 0.05 * min(1.0, max(0.0, (v - v0) / 0.12))), y) for x, y, v in far] + \
+                [(far[-1][0] + H * 0.06, end)]
+            inner = [(far[-1][0] - H * 0.04, end)] + [(x - H * 0.04, y) for x, y, v in far[::-1]]
+            p.poly(curve(outer + inner, 2), hc, INK, 2.4)
     mask = TH.hair(img, p, f, fronts, hc, prof)
     rng = np.random.default_rng(look['strand_seed'])
     yaw = math.degrees(f.th)
