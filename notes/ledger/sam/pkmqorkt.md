@@ -24,3 +24,6 @@ show me seated down legs that you built for Tony from Open Wounds. Just show me 
 ### 2026-12-02T18:18:34
 Okay, why can't you take these legs and attach it to the screen? Because they're already built. It's already got the butt. It's already got the full body shape. So why can't you just copy and paste these legs onto the current character?
 
+### 2026-12-02T18:19:47
+draw the actual body part, draw it without clothes, just draw a model male lower body part sat down that you can use for any conceivable male character that we can rely on, and that we can just attach at will, and then we can put it onto that character and paint it the colours of its clothes.
+
