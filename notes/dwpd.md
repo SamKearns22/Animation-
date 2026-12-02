@@ -37,6 +37,12 @@ and views.seated_lower fell back to the old way with no warning. FIXED (Sam's Y,
 refuses the old flat legs unless the spec carries seat_old (people.load stamps it for BEFORE_BODY films; castsheet's
 old-look check sets it); kittest old_seated_legs_refused (chat 1's spec is refused, Patriots 5's still draws).
 
+Sam, 2 Dec: "Just take the legs you've built already before for a male character. Spray them this colour. And stick
+the screen on top where the torso is. It's not so hard." DONE: SEAT_SP is Huw's own seated body from Disgraced
+(solid body), trousers and shoes recoloured, cut at the lid's bottom edge (cut_top in the pose's moved frame: the
+first try at 380 was above the body and cut nothing). Sent review/dwpd/seated-huw-legs.jpg. Small marks still seen at
+full size: a thin pale line along the waist just under the screen; two ink dots on the thighs (pocket corners?).
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
