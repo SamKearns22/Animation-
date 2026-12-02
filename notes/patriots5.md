@@ -149,3 +149,5 @@ finder reach: linecheck.py, patriots5_tower.py, places_rooms.py, shoulder_tower.
 - Chat 20 (29 Nov): the app gave no cost figure (get_session has no usage in external_metadata), so no appcost line.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 63.94% of a week (2026-11-30)
+
+- **Sam, 2 Dec: the Patriot's six voice takes (source/audio/patriot-voice-2dec/take1-6.m4a, words beside each as .words.json) are for Patriots 5; keep the subtitles already in the film (LINES), do not retype them from the takes.** Take 1 = "Danny?", 2 = "Danny Tommo?", 3 = "Yeah boss, it's us.", 4 = shot 4 line (he says "Nick's ass is up my arse"; subtitle stays as is), 5 = shot 6 line, 6 = "Oh, uh, Allahu Akbar". No retakes. NOT yet laid into the film: next chat times the beats on these takes and offers an animatic first (Sam has not said to render).
