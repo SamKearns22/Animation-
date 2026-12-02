@@ -68,3 +68,6 @@ Then run final render
 ### 2026-12-02T14:39:49
 Why do they need redrawing?
 
+### 2026-12-02T14:40:28
+Time estimate
+
