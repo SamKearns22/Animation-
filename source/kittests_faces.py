@@ -709,6 +709,33 @@ def new_film_on_sitting_body():
 
 
 @test
+def old_seated_legs_refused():
+    """DWP'd (Sam, 2 Dec: "Analyze why you started to use the old style of drawing"): a hand-built character (the
+    screen's own spec, seat_r7 and no seat_solid) fell through to the old flat seated legs with no warning. Now
+    views_b.seated_lower refuses that spec; a posted film's people (people.load stamps seat_old) still draw as before.
+    Fails if the chat-1 DWP'd spec draws, or if a posted film's seated person is refused."""
+    import people
+    import sitting as S
+    import views as V
+    from PIL import Image
+    import body as B
+    sp = dict(trousers=(150, 130, 100), shoe=(30, 30, 30), seat_r7=True, figure='man')   # DWP'd chat 1's SEAT_SP
+    j = S.pose(dict(sp), 'upright')
+    img = Image.new('RGBA', (600, 900), (240, 240, 240, 255))
+    p = B.Pen(img, None) if hasattr(B, 'Pen') else None
+    try:
+        V.seated_lower(p, j, 35, sp, 'LR')
+        new_refused = False
+    except ValueError:
+        new_refused = True
+    except Exception as e:                       # anything else is not the refusal
+        return False, f'hand-built spec raised {type(e).__name__}, not the refusal'
+    old = people.load('patriots5')             # a posted film with people on the old flat legs
+    stamped = any(v.get('seat_r7') for v in old.values()) and all(v.get('seat_old') for v in old.values() if v.get('seat_r7') and not v.get('seat_solid'))
+    return new_refused and stamped, f'hand-built old legs refused: {new_refused}; posted film stamped: {stamped}'
+
+
+@test
 def room_is_one_room():
     """Disgraced (Sam, 29 Nov: "Too much blank wall and floor in the wide shot, and also the bookcase isn't lined up
     with how we see the bookcase when we see Huw close up"; then "the rug ... looks like a vertical block that

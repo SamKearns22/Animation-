@@ -994,6 +994,10 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
+    if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
+        for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
+            if not sp.get('seat_solid'):
+                sp['seat_old'] = True
     return out
 
 

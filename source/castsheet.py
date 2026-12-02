@@ -738,6 +738,8 @@ def seated_look_faults(film, who=None, cast=None, force=False, raw=False):
                     sp = dict(sp0, trousers=R7_TEST_TROUSERS)
                     if force and not raw:
                         sp['seat_r7'] = True
+                    if not sp.get('seat_solid'):
+                        sp['seat_old'] = True       # this check looks at the old flat legs on purpose
                     if raw:
                         sp.pop('seat_r7', None)
                     s_ = 0.5 * sp['height'] / 1.75

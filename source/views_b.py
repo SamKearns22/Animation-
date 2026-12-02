@@ -331,6 +331,11 @@ def seated_lower(p, j, yaw, sp, order, top=None):
         import solid_seat                                   # drawn solid on the same joints (solid_seat.py)
         solid_seat.draw(p, j, yaw, sp)
         return
+    if not sp.get('seat_old'):                              # DWP'd, 2 Dec (Sam: "Analyze why you started to use the
+        raise ValueError(                                   # old style of drawing"): a hand-built spec fell through to
+            'old flat seated legs refused: a new film sits on the solid body; set '   # these old legs with no warning.
+            "seat_solid='body' (a person) or 'legs' (no torso), or seat_old=True for a posted film "
+            '(people.load stamps it for BEFORE_BODY films); kit catalogue, seated lower body')
     col = sp.get('trousers', (40, 40, 46))
     seat_y = _r7_seat(j)
     hulls = [_r7_hull(_r7_bottom(j, sp, seat_y), yaw)[0]]

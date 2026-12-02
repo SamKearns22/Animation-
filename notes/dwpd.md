@@ -33,8 +33,9 @@ Why the old way was used (Sam asked, 2 Dec): (1) the kit finder's top answer for
 flat-legs row, which still said "on for every new film"; the solid body was one line in another section and never
 came up. FIXED: that row now opens "SUPERSEDED for new films" and points to solid_seat. (2) The switch to the solid
 body lives only in the cast-file loader (people.BODY_SPEC), so a hand-built character like the screen never got it,
-and views.seated_lower fell back to the old way with no warning. OPEN: a guard there (a new film drawing old flat
-seated legs is refused, with a kittest that would have caught chat 1).
+and views.seated_lower fell back to the old way with no warning. FIXED (Sam's Y, 2 Dec): views_b.seated_lower now
+refuses the old flat legs unless the spec carries seat_old (people.load stamps it for BEFORE_BODY films; castsheet's
+old-look check sets it); kittest old_seated_legs_refused (chat 1's spec is refused, Patriots 5's still draws).
 
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
