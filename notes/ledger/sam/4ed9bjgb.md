@@ -53,3 +53,6 @@ Delete the code that produces the flat text and only keep the diagonal style so 
 
 Produce full animatic with all changes and give time estimate.
 
+### 2026-12-02T14:33:57
+Override acting check as it is not functional.
+
