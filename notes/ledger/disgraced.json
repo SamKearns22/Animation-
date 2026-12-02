@@ -4840,6 +4840,134 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-02",
+   "chat": "2c5a066f",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.08,
+   "src": "estimate",
+   "sid": "session_01GznaAVMLjAKuubfbP89Tht",
+   "steps": 5,
+   "hist_k": 61,
+   "kinds": {
+    "tool search": 11.4,
+    "start-up reading": 79.6,
+    "Claude's words (thinking and writing)": 9.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 5,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.2898,
+    "total": 0.2898,
+    "floor_k": 51,
+    "blocks": {
+     "start-up floor": 78.9,
+     "new writes": 13.3,
+     "Claude's words": 7.5,
+     "carried history": 0.3
+    },
+    "origins": {
+     "start-up floor": 78.9,
+     "result: tool search": 12.1,
+     "Claude's words": 8.9
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 78.9,
+     "reading notes": 11.5,
+     "writing notes": 2.9,
+     "commands": 2.7,
+     "thinking": 1.8,
+     "messages to Sam": 1.5,
+     "reading files outside the project (scratch, logs)": 0.7
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 51,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/disgraced.md",
+      3.3,
+      0.0132
+     ]
+    ],
+    "base_pct": 7.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 2,
+     "film notes": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "huwbris",
+      "",
+      874
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "/home/user/Animation-/notes/disgraced.md",
+      "animatic",
+      "",
+      2980
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "notes/ledger/sam/*.md notes/ledger/disgraced.json notes/ledger",
+      "huwbris",
+      "",
+      754
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/ledger/disgraced.json notes/disgraced.md",
+      "cd /home/user/Animation-; python3 -c \" import json;d=json.load(open('notes/ledge",
+      "",
+      5127
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/disgraced.md",
+      "huwbris\\|disgraced",
+      "",
+      7983
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
