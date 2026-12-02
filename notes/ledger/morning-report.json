@@ -1552,69 +1552,70 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.97,
+   "cost": 2.26,
    "src": "estimate",
    "sid": "session_01U3pKQyFJKnPWvqSG7LSbMz",
-   "steps": 78,
-   "hist_k": 233,
+   "steps": 93,
+   "hist_k": 257,
    "kinds": {
-    "tool search": 15.1,
+    "tool search": 15.9,
     "renders": 0.1,
     "pictures": 0.4,
     "app tools (chats, files sent)": 16.7,
     "start-up and handover tools": 0.2,
     "tool lookups": 0.2,
-    "running checks and tools": 1.9,
-    "Claude's words (thinking and writing)": 27.2,
-    "memory lapses (re-paying for the whole chat after a gap)": 21.1,
-    "start-up reading": 16.0,
-    "messages and reminders": 1.0
+    "running checks and tools": 2.2,
+    "Claude's words (thinking and writing)": 28.7,
+    "memory lapses (re-paying for the whole chat after a gap)": 18.6,
+    "start-up reading": 15.9,
+    "messages and reminders": 1.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 30,
+    "tool search": 37,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 1,
     "pictures": 0,
-    "other": 34
+    "other": 38
    },
    "split": {
-    "usd": 7.2008,
-    "total": 7.2008,
+    "usd": 8.2536,
+    "total": 8.2536,
     "floor_k": 56,
     "blocks": {
-     "new writes": 41.9,
-     "carried history": 23.4,
-     "Claude's words": 17.7,
-     "start-up floor": 16.9
+     "new writes": 38.9,
+     "carried history": 26.6,
+     "Claude's words": 17.9,
+     "start-up floor": 16.6
     },
     "origins": {
-     "Claude's words": 28.7,
-     "cache re-write": 22.3,
-     "result: tool search": 20.6,
-     "start-up floor": 16.9,
-     "result: other": 10.0,
-     "messages and reminders": 1.1,
-     "result: pictures": 0.4
+     "Claude's words": 29.9,
+     "result: tool search": 21.6,
+     "cache re-write": 19.4,
+     "start-up floor": 16.6,
+     "result: other": 10.7,
+     "messages and reminders": 1.2,
+     "result: pictures": 0.5
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 22.3,
-     "start-up reading (rules, tools, first files)": 16.9,
-     "reading notes": 14.3,
-     "commands": 14.1,
-     "app tools (chats, files sent)": 9.7,
-     "thinking": 9.2,
-     "reading guides": 6.1,
-     "messages to Sam": 2.0,
-     "writing code": 1.5,
+     "memory lapses (re-paying for the whole chat)": 19.4,
+     "start-up reading (rules, tools, first files)": 16.6,
+     "reading notes": 15.0,
+     "commands": 14.6,
+     "app tools (chats, files sent)": 10.5,
+     "thinking": 9.7,
+     "reading guides": 6.2,
+     "messages to Sam": 2.3,
+     "writing code": 1.7,
      "helper and chat prompts": 1.1,
-     "writing notes": 0.7,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "looking at pictures": 0.4,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "writing notes": 0.6,
+     "looking at pictures": 0.5,
      "the app's notices and reminders": 0.4,
      "start-up and handover tools": 0.2,
+     "running checks and tools": 0.2,
      "tool lookups": 0.1,
      "background-job notices": 0.1,
      "git and saving": 0.1
@@ -1629,80 +1630,80 @@
      [
       "guides/film-quality-rules.md",
       8.0,
-      0.1566
+      0.1782
      ],
      [
       "guides/job-packs.md",
       2.0,
-      0.0433
+      0.0488
      ],
      [
       "notes/steps-breakdown.md",
       2.0,
-      0.0433
+      0.0488
      ],
      [
       "guides/preflight.md",
       1.7,
-      0.0334
+      0.0379
      ],
      [
       "guides/fix-pack.md",
       1.7,
-      0.0334
+      0.0379
      ],
      [
       "notes/r16-startup-trim.md",
       1.6,
-      0.0302
+      0.0345
      ],
      [
       "notes/cost-diagnosis.md",
       1.1,
-      0.0211
+      0.0241
      ],
      [
       "notes/r7.md",
       0.9,
-      0.0193
+      0.0218
      ],
      [
       "source/data/freeze/films.json",
       0.7,
-      0.0154
+      0.0174
      ],
      [
       "notes/ledger/blessed.md",
       0.7,
-      0.0154
+      0.0174
      ],
      [
       "notes/critic-bench.tsv",
       0.7,
-      0.0134
+      0.0152
      ],
      [
       "notes/seeing-test/scores.md",
       0.7,
-      0.0134
+      0.0152
      ],
      [
       "notes/proposal-route.md",
       0.5,
-      0.0091
+      0.0104
      ],
      [
       "notes/morning-report.md",
       0.5,
-      0.0091
+      0.0104
      ],
      [
       "notes/real-cost.md",
       0.5,
-      0.0091
+      0.0104
      ]
     ],
-    "base_pct": 10.8
+    "base_pct": 11.3
    },
    "search": {
     "show": 0,
@@ -1710,10 +1711,11 @@
      "no show": 0
     },
     "other": {
-     "guides": 6,
-     "film notes": 10,
-     "other": 13,
-     "shared:ledger.py": 1
+     "guides": 7,
+     "film notes": 11,
+     "other": 15,
+     "shared:ledger.py": 1,
+     "shared:catalogue.py": 3
     },
     "ticked": 0,
     "edited film code": false,
@@ -1987,6 +1989,69 @@
       "cd /home/user/Animation-; git status --short; git add -A notes/logs notes/learn ",
       "",
       142
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "notes/logs notes/learn",
+      "cd /home/user/Animation-; git add -A notes/logs notes/learn 2>/dev/null; git dif",
+      "",
+      65
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "notes/logs notes/learn",
+      "cd /home/user/Animation-; git add -A notes/logs notes/learn 2>/dev/null; git dif",
+      "",
+      65
+     ],
+     [
+      69,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/kit-catalogue.md",
+      "catalogue.py find\\|catalogue find",
+      "",
+      3001
+     ],
+     [
+      70,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py notes/tool-audit-findings.md",
+      "cd /home/user/Animation-; sed -n '/^def _words/,/^def [a-z_]*(/p' source/catalog",
+      "",
+      9968
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-kit-found.md notes/dwpd.md",
+      "Kit found at the start",
+      "",
+      6040
+     ],
+     [
+      72,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/kit-catalogue.md",
+      "^ +[0-9]",
+      "",
+      3466
+     ],
+     [
+      73,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "disgraced\\|huw",
+      "",
+      1094
      ]
     ]
    },
