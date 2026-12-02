@@ -32,3 +32,6 @@ A) Give him wide surprised eyes
 
 Make changes and produce animatic. Override acting check. Luckily most of film produced so shouldn't take long to produce.
 
+### 2026-12-02T14:20:55
+Half the whole wait from standing to facing the window.
+
