@@ -370,6 +370,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     redo_set = {i for i in range(n) if shot_of(i / fps) in redo} | lost
     if stamp is None:
         stamp = bool(span) or size[0] < 1080 and size[1] < 1920
+    if '--nostamp' in sys.argv:                   # the message above promises it (rule 47); a story post carries no corner clock
+        stamp = False
     _JOB.update(code=code, fps=fps, ss=ss, size=size, cache=cache, picture=picture, overlay=overlay, set_ss=set_ss,
                 shot_of=shot_of, stamp=stamp, look=look, check=check, film=main)
     recs, reads = [], {}
