@@ -49,3 +49,8 @@ Look as a viewer at full size at every meeting point before sending (CLAUDE.md, 
   claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny,
   claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
   claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+- Handover check items not this job's (a separate chat is auditing old tools; left for it, untouched here): the
+  film-freeze lines (Disgraced's save, three animations with no film), kittests_faces.py's map, Disgraced's savings
+  estimate. App cost: the session record carries no cost figure for this chat (get_session: none).
+- Next: Sam's Y/N on the bare sheet; his question 1 (DWP'd's resting hands onto the seat). His answer returns to this
+  chat (Opus, medium for notes on it).
