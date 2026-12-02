@@ -12,3 +12,6 @@ Open a new chat. The job of that chat is to run an audit of all of our in-use to
 ### 2026-12-02T17:57:26
 Y
 
+### 2026-12-02T18:12:45
+Hey. Just take the legs you've built already before for a male character. Spray them this colour. And stick the screen on top where the torso is. It's not so hard.
+
