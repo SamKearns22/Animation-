@@ -61,7 +61,7 @@ NOTES = os.path.join(os.path.dirname(HERE), 'notes', 'patriots5.md')
 HAS = {'people', 'rooms', 'voices'}
 FPS = 12
 _LEN = [('1', 5.2), ('2', PCell.BEATS['end']), ('3', 2.3), ('4', 6.0), ('5', 2.9), ('6', 9.2), ('7', 3.0),
-        ('8', 5.0), ('9', 3.0), ('10', 3.6), ('11', 2.8)]
+        ('8', 5.0), ('9', 3.0), ('10', 4.5), ('11', 2.8)]
 SHOTS, _t = [], 0.0
 for _n, _d in _LEN:
     SHOTS.append((_n, round(_t, 3), round(_t + _d, 3)))
@@ -87,7 +87,7 @@ LINES = [
                                        "means of infiltration that's completely invisible to British authorities.",
          at=(0.3, 8.7), audio=_PV + '5'),
     dict(who='officer', shot='9', text='Uuuh, what are you doing?', at=(0.4, 2.0), audio=_GT + '26'),
-    dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.15, 2.6), audio=_PV + '6'),
+    dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.15, 2.6), audio=_PV + '6', cap=1.05),
     # note 50 (Sam, 30 Nov, animatic 9): a new line after "Danny?". Kept last so every other line keeps its number
     # (word_at(n), word_times(n)); shot 1 is a second longer for it (4.2 -> 5.2), camera unchanged.
     dict(who='patriot', shot='1', text='Danny Tommo?', at=(3.75, 4.9), audio=_PV + '2', cap=0.12),
