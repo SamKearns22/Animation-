@@ -1,0 +1,473 @@
+{
+ "film": "process-breakdown",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-02",
+   "chat": "f0aaa9c8",
+   "stage": "process",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.08,
+   "src": "app",
+   "sid": "session_01U3pKR11GWzvQZPkXLbxSJW",
+   "steps": 59,
+   "hist_k": 197,
+   "kinds": {
+    "tool search": 20.8,
+    "renders": 5.3,
+    "reading chat records": 4.6,
+    "app tools (chats, files sent)": 5.6,
+    "tool lookups": 0.1,
+    "start-up and handover tools": 0.7,
+    "reading notes": 1.0,
+    "edit results": 2.5,
+    "running checks and tools": 4.0,
+    "reading kit code": 0.2,
+    "git and saving": 0.1,
+    "Claude's words (thinking and writing)": 40.2,
+    "start-up reading": 13.9,
+    "messages and reminders": 0.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 38,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 0,
+    "other": 23
+   },
+   "split": {
+    "usd": 3.9974,
+    "total": 3.9974,
+    "floor_k": 41,
+    "blocks": {
+     "new writes": 31.2,
+     "Claude's words": 27.5,
+     "carried history": 27.3,
+     "start-up floor": 14.0
+    },
+    "origins": {
+     "Claude's words": 40.5,
+     "result: other": 27.8,
+     "result: tool search": 15.2,
+     "start-up floor": 14.0,
+     "Claude's edits": 1.6,
+     "messages and reminders": 0.9,
+     "result: renders": 0.1
+    },
+    "named": {
+     "app tools (chats, files sent)": 19.2,
+     "writing code": 18.5,
+     "start-up reading (rules, tools, first files)": 14.0,
+     "thinking": 12.2,
+     "start-up and handover tools": 7.9,
+     "reading chat records": 7.3,
+     "commands": 6.7,
+     "writing notes": 3.9,
+     "running checks and tools": 2.8,
+     "reading notes": 1.7,
+     "reading guides": 1.6,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "messages to Sam": 0.7,
+     "reading kit code": 0.6,
+     "tool lookups": 0.5,
+     "background-job notices": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "the app's notices and reminders": 0.3
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 10,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "guides/film-quality-rules.md",
+      1.6,
+      0.0276
+     ],
+     [
+      "guides/job-packs.md",
+      0.6,
+      0.0109
+     ]
+    ],
+    "base_pct": 10.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 7,
+     "shared:ledger.py": 5,
+     "guides": 4,
+     "shared:handover.py": 7,
+     "shared:kitfilm.py": 4,
+     "shared:costbook.py": 2,
+     "film notes": 4,
+     "shared:kittests_health.py": 1,
+     "shared:ruleproofs.py": 2,
+     "shared:touch.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch -q origin cl",
+      "",
+      165
+     ],
+     [
+      1,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/handover.py source/kitfilm.py guides/job-packs.md",
+      "^## \\|^### ",
+      "",
+      2036
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "^## \\|^### ",
+      "",
+      2433
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 1,12p guides/film-quality-rules.md; sed -n 100,120p guides/film-quality-r",
+      "",
+      6241
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "/.claude/projects/*/*.jsonl",
+      "bytes_b64",
+      "",
+      175
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "/root/.claude/projects/-home-user-Animation-/f0aaa9c8-26ed-5c41-8902-1730975c51f",
+      "embedded\\|^#",
+      "",
+      1143
+     ],
+     [
+      11,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "^def \\|^[A-Z_]* = \\|add_parser\\|argv\\[1\\] ==\\|cmd ==",
+      "",
+      7671
+     ],
+     [
+      12,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger notes/ledger/app-costs.tsv notes/ledger/app-check.",
+      "sed -n 666,806p source/ledger.py; ls notes/ledger | head -40; head -3 notes/ledg",
+      "",
+      9269
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "/root/.claude/skills/synced/",
+      "claude\\|account\\|org\\|session",
+      "",
+      5243
+     ],
+     [
+      14,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "appcost\\|def end\\|def main\\|faults += \\|faults.extend\\|\\.extend(.*faults",
+      "",
+      519
+     ],
+     [
+      15,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "sed -n 1400,1415p source/handover.py; sed -n 1478,1560p source/handover.py; sed ",
+      "",
+      9096
+     ],
+     [
+      17,
+      "other",
+      "shared:kitfilm.py",
+      "source/*.py source/kitfilm.py notes/ledger/*.json",
+      "app_cost_gap",
+      "",
+      9700
+     ],
+     [
+      18,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/data/freeze/ notes/kit* source/data/freeze/films.json",
+      "sed -n 120,160p source/kitfilm.py; ls source/data/freeze/ notes/kit* 2>/dev/null",
+      "",
+      2911
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "notes/logs/ notes/logs/*.md notes/logs",
+      "15%",
+      "",
+      545
+     ],
+     [
+      21,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/kittests_health.py source/kittests*.py",
+      "app_cost_gap",
+      "",
+      7204
+     ],
+     [
+      29,
+      "other",
+      "shared:costbook.py",
+      "notes/process-breakdown.md source/costbook.py",
+      "Dec 2, 2026\\|Sam, 2 Dec\\|Effectiveness \u2193",
+      "",
+      686
+     ],
+     [
+      30,
+      "other",
+      "film notes",
+      "notes/process-breakdown.md",
+      "sed -n '/NUMBERS: rebuilt/,$p' notes/process-breakdown.md",
+      "",
+      3189
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/ledger/protest-tiers.json notes/ledger/protest-tiers.md",
+      "Protest",
+      "",
+      1492
+     ],
+     [
+      32,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n '/^def totals/,/^def coldstart/p' source/ledger.py; python3 -c \" import s",
+      "",
+      3189
+     ],
+     [
+      33,
+      "other",
+      "film notes",
+      "notes/process-breakdown.md",
+      "Usage: High.\\*\\* Open Wounds' cast",
+      "",
+      366
+     ],
+     [
+      35,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kitfilm.py source/handover.py",
+      "def lessons",
+      "",
+      1673
+     ],
+     [
+      36,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "sed -n 275,288p source/kitfilm.py",
+      "",
+      643
+     ],
+     [
+      37,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/handover.py source/ledger.py source/kittests_health.py ",
+      "python3 - <<'EOF' p='source/kitfilm.py'; s=open(p).read() old=\"\"\" print('\\\\n'.jo",
+      "",
+      136
+     ],
+     [
+      38,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      1105
+     ],
+     [
+      39,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "handover.py end\\|cost",
+      "",
+      822
+     ],
+     [
+      40,
+      "other",
+      "shared:costbook.py",
+      "guides/film-quality-rules.md guides/job-packs.md notes/process-breakdown.md sour",
+      "^## Final and posting",
+      "",
+      1116
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/process-breakdown.md notes/ledger/kinds.tsv guides/*.m",
+      "appcost",
+      "",
+      262
+     ],
+     [
+      42,
+      "other",
+      "shared:handover.py",
+      "guides/fix-pack.md .claude/hooks/*.py source/handover.py",
+      "appcost",
+      "",
+      245
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "git checkout -q -b claude/process-breakdown-shared && git add -A && git commit -",
+      "",
+      197
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      259
+     ],
+     [
+      48,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/process-breakdown-job.md",
+      "git add -A && git commit -qm \"Process breakdown job: handover Co-Authored-By: Cl",
+      "",
+      1592
+     ],
+     [
+      50,
+      "other",
+      "shared:handover.py",
+      "source/rule_proofs.json source/handover.py",
+      "rule_proofs",
+      "",
+      1666
+     ],
+     [
+      51,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 630,690p source/handover.py",
+      "",
+      3515
+     ],
+     [
+      52,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py source/rule_proofs.json",
+      "^def \\|^MAP\\|claude\\b",
+      "",
+      1589
+     ],
+     [
+      53,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py",
+      "sed -n 59,116p source/ruleproofs.py",
+      "",
+      2987
+     ],
+     [
+      54,
+      "other",
+      "shared:touch.py",
+      "source/rule_proofs.json source/touch.py source/maps.py source/kittests_health.py",
+      "python3 - <<'EOF' import json p='source/rule_proofs.json'; d=json.load(open(p)) ",
+      "",
+      146
+     ],
+     [
+      55,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/process-breakdown-job.md",
+      "git add -A && git commit -qm \"Rule proofs for Sam's two 2 Dec rules; maps and in",
+      "",
+      882
+     ],
+     [
+      56,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "python3 source/touch.py build >/dev/null 2>&1; git add -A; git commit -qm \"Who-u",
+      "",
+      334
+     ]
+    ]
+   },
+   "notes_auto": 0,
+   "usd": 3.95,
+   "account": "C"
+  }
+ ],
+ "checks": {}
+}

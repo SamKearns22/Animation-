@@ -284,6 +284,11 @@ def lessons(film, sid=None, path=None, run_fn=None):
     _add(_norm(film), 'end', sid or sid_now(), path)
     if run_fn is None:
         print('\n'.join(_health(film)))          # R14: the tool report at the film's end too, with its kit tests
+        try:                                     # Sam's Y, 2 Dec: the process breakdown's numbers at each film's end
+            import costbook
+            print('\n'.join(costbook.rebuild()))
+        except Exception as e:
+            print(f'BROKEN (costbook): the process breakdown\'s numbers could not be rebuilt ({e})')
     return ok
 
 

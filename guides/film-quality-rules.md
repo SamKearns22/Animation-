@@ -110,6 +110,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 | Stopped drawings | P17 (15 Nov): an animatic with drawings the figure guard stopped names each one (the error, the seconds, the fix plan) | by hand; the picture checks list them as 'could not be drawn' |
 | Drafts kept | P16 (15 Nov): the latest animatic and its clean render kept in `animations/drafts/`, emptied when the film is posted | finish.py saves them; handover.py's DRAFT check |
 | Making the films | P13, P11, P12 | P13 automatic (no cost-watch line means it isn't); the rest by hand |
+| Process work costed apart; three accounts, one record (Sam, 2 Dec) | process jobs never in a film's 15%; every chat's real cost, stage and account letter | `handover.py end` refuses a chat without the three (`ledger.three_faults`; kittest `chat_cost_three`); `costbook.py` at `kitfilm.py lessons` and weekly from `handover.py start` (kittest `process_numbers_rebuilt`); ratings rechecked by hand |
 
 ## Working with Sam, word for word from CLAUDE.md (moved 29 Nov, Sam's Y; CLAUDE.md keeps the one-page core)
 Each part is moved word for word, under the stage it serves. The core that every chat reads stays in CLAUDE.md
@@ -196,6 +197,14 @@ _For planning and building:_
 - **TikTok** (`guides/tiktok-design.md`): no title by default; Hook Text in TikTok's white-box style. **Every video
   ends with the CranbriJoos sign-off**: the command is in `guides/job-packs.md`, Checks and animatic.
 - **My accounts** (CranbriJoos, TikTok first, YouTube Shorts second): `guides/job-packs.md`, Final and posting.
+- **Process work is costed apart (Sam, 2 Dec):** work on improving the process between films is costed separately
+  and never counts toward a film's 15% of a week. It is filed under its own job (stage "process"), shown on its own
+  line in `notes/process-breakdown.md`, and rebuilt weekly with the films' numbers (`source/costbook.py`).
+- **Three accounts, one record (Sam, 2 Dec):** I work from three Claude accounts (A, B, C, in the order I began using
+  them); only the GitHub project is shared. Before it ends, every chat writes into the cost record its real cost (the
+  app's own figure), its stage (never "auto") and its account letter; the first chat on an account asks me which
+  letter it is, once. At each film's end and weekly, the process breakdown's numbers are rebuilt, the Low/Medium/High
+  ratings rechecked by judgement, and the updated file sent to me in the chat.
 
 _For clips, animatics and finals:_
 

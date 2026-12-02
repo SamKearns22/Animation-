@@ -1,0 +1,51 @@
+# What each cost record is, for source/costbook.py (Sam's Y, 2 Dec). kind: film (a film, its own 15%), process (work on
+# the process between films: costed apart, never part of a film's 15%), other (small leftovers, counted in neither),
+# earlier (before Blessed, 11 Nov). group: the line a process job is added into. A record not listed here is guessed
+# (a film if its notes say "Screenplay and title: given", else process) and named by costbook.py, so a chat adds it.
+# record	kind	title or group
+blessed	film	Blessed
+protest-tiers	film	Protest Tiers
+milburn	film	Milburn
+grand-theft-autism	film	Grand Theft Autism
+brexit-is-done	film	Open Wounds (Brexit Is Done)
+patriots5	film	Patriots 5
+disgraced	film	Disgraced
+dwpd	film	DWPD
+dwp-screen	film	DWPD
+elder-swindon	other	Elder Swindon touch-up
+halo-no-no	other	Halo No No touch-up
+remakes	earlier	Remakes
+proposal-route	process	Proposal route (helpers and a blind judge for every change)
+morning-report	process	Overnight runs and morning reports
+overnight-run	process	Overnight runs and morning reports
+cost-diagnosis	process	Cost investigations
+cost-fixes	process	Cost investigations
+cost-job	process	Cost investigations
+cost-spike-fix	process	Cost investigations
+budget-job	process	Cost investigations
+real-cost	process	Cost investigations
+real-cost-answer	process	Cost investigations
+ranking-list	process	Kit building
+one-route-kit	process	Kit building
+house-look	process	Kit building
+trial_lineup	process	Kit building
+trial_link	process	Kit building
+crowd-pool	process	Kit building
+job-e-measurements	process	Kit building
+bare-seated-body-job	process	Kit building
+bob-3d-job	process	Kit building
+r7	process	Natural seated lower body
+check-audit	process	Check audits and repairs
+check-audit-29-nov	process	Check audits and repairs
+check-repairs	process	Check audits and repairs
+preflight-audit	process	Check audits and repairs
+system-audit-12-nov	process	Check audits and repairs
+tool-audit-job	process	Check audits and repairs
+r16-startup-trim	process	Start-up trim and instructions clean-up
+instructions-cleanup	process	Start-up trim and instructions clean-up
+next-chat-prompt	process	Start-up trim and instructions clean-up
+seeing-test	process	Seeing test
+tool-job	process	Small tool jobs
+tool-job-universal-handover	process	Small tool jobs
+remakes-final-handover	process	Small tool jobs
+process-breakdown	process	Process breakdown and the shared cost record
