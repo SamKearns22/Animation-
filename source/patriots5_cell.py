@@ -24,7 +24,7 @@ from PIL import Image                       # noqa: E402
 FPS = 12
 # shot 2's beats (s): "Boys?" said 0.55-1.0, "Is that you?" 1.9-2.7 (estimates until Sam records)
 BEATS = dict(look=0.1, stand=(0.3, 0.8),   # note 45: up with energy, straight off the cut (was 0.95-1.65)
-             turn=(1.25, 1.6), step=(2.45, 3.5), sill=(3.2, 3.75), end=4.4)
+             turn=(1.25, 1.6), step=(2.45, 3.5), sill=(3.2, 3.75), end=4.13)
 CAM_FACING_COT = 180.0                      # Danny on the cot faces shot 1's lens (-depth)
 SEAT_R = (0.0, 3.80)
 SILL_R = (-0.22, 4.0)                       # up at the window (note 17): his drawn head under its middle from shot 2's

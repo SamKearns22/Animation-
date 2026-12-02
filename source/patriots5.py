@@ -154,7 +154,7 @@ FACE_ASKED = [('1', 'patriot', POP - 0.1, POP + 1.5, 'note 25 (Sam, 29 Nov): "Gi
                'up"; they settle after 0.9 s')]   # actcheck.face_faults: saucer eyes allowed only where Sam asked
 ALLOWED_POPS = [('patriot', POP - 0.1, POP + 0.25, 'his head rises into the window from behind the sill, hidden by the '
                  'wall below it (the screenplay beat; seen frame by frame, chat 17)')]
-HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0, 'tilt': -7})   # Sam's words (28 Nov); the diagonal card (rule 75, Sam 2 Dec); above the window (KEEP_CLEAR)
+HOOK = ('Danny Tommo Prison Break 🇬🇧', {'y': 300, 'until': 3.0, 'tilt': -7})   # Sam's words (28 Nov); the diagonal card (rule 75, Sam 2 Dec); above the window (KEEP_CLEAR)
 KEEP_CLEAR = [("the cell window (the Patriot's head pops up in it)",
                lambda t: (330, 560, 750, 900) if t < SHOTS[0][2] else None)]
 
@@ -839,7 +839,7 @@ def _feet(n, voice):
     f = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'patriots5-2dec-b', 'feet.mp3'))
     a, b = T0['7'], LINES[7]['start']
     x = f[int(10 * SR_A):int(10 * SR_A) + int((b - a) * SR_A)].copy()
-    x *= 10 ** ((-34.0 - 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)) / 20)
+    x *= 10 ** ((-40.0 - 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)) / 20)
     fi, fo = int(0.4 * SR_A), int(0.08 * SR_A)
     x[:fi] *= np.linspace(0, 1, fi)
     x[-fo:] *= np.linspace(1, 0, fo)
