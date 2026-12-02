@@ -54,7 +54,9 @@ turned_heads_for_anyone FAILS on "Vance side and behind unchanged" but failed th
 Sam, 2 Dec: "Could you make this character a bit younger looking, like make her sort of mid-30s? ... the voice I'm
 aiming for the joke, she needs to be a bit younger." DONE: about 35: glossy brown bob (112 76 50), no reading glasses,
 narrower jaw, eyes a little bigger and more open, fuller lower lip, lashes, 'soft' (no eye bags, faint folds); bored
-mouth kept. Sent review/dwpd/coach-younger.jpg. Brief row 6 now reads "mid-30s" (Sam's change).
+mouth kept. Sent review/dwpd/coach-younger.jpg (full figures). OPEN, seen in a large close-up (her singles are close): a dark
+line runs round inside the hair over the fringe (front) and inside the fall (three-quarter, side); a step where the
+hair meets the cheek in the side view. Fix before her singles. Brief row 6 now reads "mid-30s" (Sam's change).
 
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
