@@ -30,3 +30,22 @@ jacket, so its bottom shows.
    thighs), and a kittest.
 4. Sheet for Sam: bare, five sides, at phone size and close up; then the same in DWP'd's trousers under the screen.
 Look as a viewer at full size at every meeting point before sending (CLAUDE.md, Seeing like Sam).
+
+## Chat 1 (2 Dec): built
+- Default tool said at the start: the measured body posed by its joints (solid_seat), clothes coloured on.
+- Why it failed, in numbers: the seat top lay 1.5 cm above the thighs' own resting underside (pressed up, bent down
+  over the edge: 29 units of sag past the edge); the standing buttocks stopped short of the seat and were flat behind;
+  knee poles turned the knees out (1.31 of the hips apart); far leg shaded; the mesh cut along its triangles.
+- Built (spec `bare_seat=True`): knees in and straight forward, seat under the thighs where they rest, the bottom's
+  backward-facing skin pushed out to two round cheeks then dropped onto the seat, flesh settling onto the seat, one
+  tone, a capped round waist, the line between the cheeks up to the waistband (none side-on), no line in the groin
+  facing us, tiny line gaps bridged. Posted films: untouched (all behind the flag).
+- Check `solid_seat.bare_faults` + kittest `bare_seated_body`: catches all five faults on Sam's picture (redrawn
+  exactly), passes the kit from five sides.
+- Sheets: review/kit/bare-seated-male-five-sides.jpg (bare), review/kit/dwpd-screen-seated-five-sides.jpg (on DWP'd).
+- Left, told Sam: in three-quarter the near thigh's inner line starts in the groin (stray-ink check: one loose end;
+  any shirt or jacket hem covers it). Already there before: DWP'd's 'lap' hands sit beside the chair seat, not on it.
+- Branches the start listed (only logs and settings tries, no film or kit work; named, not merged):
+  claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.

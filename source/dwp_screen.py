@@ -243,6 +243,10 @@ def _seat_sp():
     import people
     sp = dict(people.load('disgraced')['huw'])
     sp.update(trousers=TROUSERS, shoe=SHOE, cut_top=BOT + 4)
+    # Sam, 2 Dec (notes/bare-seated-body-job.md): the bare seated male lower body kit, painted its chinos and shoes
+    # (Huw's body drawn bare had a torn waist, a flat shelf bottom, splayed sagging thighs: its shirt is tucked, so the
+    # bottom shows). solid_seat bare_seat; the sheet: source/bare_seat_sheet.py; kittest bare_seated_body
+    sp.update(seat_solid='legs', bare_seat=True)
     return sp
 
 
@@ -260,6 +264,9 @@ def seated_joints():
             if (isinstance(v, tuple) and len(v) == 3 and not k.startswith('knee_pole')
                     and all(isinstance(c, (int, float)) for c in v)):
                 j[k] = (v[0], v[1] + LAP_DY, v[2] + LAP_DZ)
+        if SEAT_SP.get('bare_seat'):                     # the kit's knees together and its seat under the thighs
+            import solid_seat as SS                      # (kit_seat_y: the chair is drawn at the same seat)
+            j = SS.kit_joints(j, SEAT_SP)
         _JOINTS.append(j)
     return _JOINTS[0]
 

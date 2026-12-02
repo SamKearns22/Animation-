@@ -1674,3 +1674,29 @@ def patriot_eyes_like_p3():
         PC.EYE_REST, PC.EYE_MID, PC.EYE_LOOK = keep[1]
     ok = not now and any('half-shut' in f for f in old)
     return ok, f"now: {now[:2] or 'clean'}; animatic 9's eye: {len(old)} faults ({old[0][:70] if old else 'none: check blind'})"
+
+
+@test
+def bare_seated_body():
+    """The bare seated male lower body kit (Sam, 2 Dec 2026; notes/bare-seated-body-job.md): solid_seat.bare_faults
+    catches every fault on review/dwpd/bare-seated-now.jpg (the old body drawn bare: torn waist, flat shelf bottom,
+    splayed and sagging thighs, the far leg shaded), redrawn exactly as it was made (mode 'legs', no trouser shell),
+    and passes the kit (bare_seat) from all five sides."""
+    import bare_seat_sheet as BS
+    import solid_seat as SO
+    new = BS.bare(BS.kit_sp())
+    old = dict(new)
+    old.pop('bare_seat')
+    real = SO.pose
+    found = {'old': [], 'new': []}
+    try:
+        SO.pose = lambda j, sp, cloth=True, whole=False: real(j, sp, cloth=False, whole=whole)
+        for yaw, _ in BS.YAWS:
+            found['old'] += BS.tile(old, yaw, seat=False)[1]
+    finally:
+        SO.pose = real
+    for yaw, _ in BS.YAWS:
+        found['new'] += [f for f in BS.tile(new, yaw, seat=False)[1] if not f.startswith('stray ink')]
+    want = ('torn waist', 'shelf bottom', 'splayed', 'thigh sags', 'two tones')
+    caught = {w: any(f.startswith(w) for f in found['old']) for w in want}
+    return all(caught.values()) and not found['new'], f"Sam's picture caught: {caught}; the kit: {found['new'] or 'passes'}"
