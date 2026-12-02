@@ -68,6 +68,15 @@ They are the top-of-hair mass outline (turnhead.hair inks its own shape) where i
 unstick: draw the top and the fall unlined, then ink only the outer edge of the two together (their joined mask).
 Sent review/dwpd/coach-hair-all-sides.jpg.
 
+Sam, 2 Dec, on the three-quarter view: "This angle is incorrect." Then, on the fix (far-side strip under the top,
+straight fringe edge): "No, it's terrible. Doesn't match at all. Looks weird." HONEST STATE: patching the turned
+haircut piece by piece by eye (top shape, hanging part, a far strip, each per angle) does not carry the front bob
+round. What it needs (rule: say so, do not keep patching): reference photos of a straight bob with a fringe from front,
+three-quarter, side, back three-quarter and back; and the bob built ONCE as a 3D shape (like the solid body) that every
+view is cut from, so the front and the turned views cannot disagree. Then a check: each turned view compared with the
+front for the same parts (fringe line, both side curtains, length to the jaw). The patches from this chat are still in
+people_turned / people_famous (bob only): the next chat decides whether to keep any once the 3D bob exists.
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
