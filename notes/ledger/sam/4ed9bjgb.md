@@ -35,3 +35,7 @@ Make changes and produce animatic. Override acting check. Luckily most of film p
 ### 2026-12-02T14:20:55
 Half the whole wait from standing to facing the window.
 
+### 2026-12-02T14:21:16
+Time estimate for updated animatic
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
