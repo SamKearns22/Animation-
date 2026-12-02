@@ -40,7 +40,11 @@ just the legs. If the plan covers the refusal, say so to Sam.
 - Rules that bite next: 86 (every tool a kittest), 13 (checks in the shared kit), 19 (one command, short printout).
 - Done: the audit (evidence: notes/tool-audit-findings.md); the plan below sent to Sam. Nothing moved or deleted.
   Also: rule_proofs.json W17 for CLAUDE.md's 2 Dec draft-check rule (its missing entry stopped every handover).
-- Needs Sam: Y/N to plan 1-8. His answer returns to this chat, which builds 1-3 first (Opus medium if a new chat).
+- Sam asked (2 Dec): is it complete, newest-best in use, all else archived, from the start, nothing broken? Answered NO
+  (gaps: pairs old/new only where marked; source, guides, notes only; history from 23 Nov only (shallow copy); 2 of 149
+  catalogue rows; no saved-copy check run). Offered: 1 Y full survey (unshallow history, every folder, every job's
+  ways paired, newest Sam-approved picked, ties asked), 2 Y proof before/after every move; plan 1-8 waits on the list.
+- Needs Sam: Y/N to those two, then plan 1-8. His answer returns to this chat, which builds 1-3 first (Opus medium if a new chat).
 - Next: on Y, 1 -> 2 -> 3 (with the DWP'd kittest) -> 4 -> 7, then 5 and 6 (each needs a long check run first).
 - Named, not this job: branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9
   (logs/settings only); handover faults for other jobs: freeze registry lacks huwbris-vertical,
