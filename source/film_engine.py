@@ -350,11 +350,21 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     if '--redo' in sys.argv:
         redo = tuple(redo) + tuple(sys.argv[sys.argv.index('--redo') + 1].split(','))
     code = _code_print()
+    if redo:                                      # Sam, 2 Dec: "--redo SHOT" must mean every OTHER shot is kept as drawn. A frame's
+        for i in range(first, n):                 # stamp names the whole code, so any edit made every frame stale and a 2-shot
+            if shot_of(i / fps) not in redo:      # fix redrew the film (45 min). The caller names what changed; the rest keep
+                base = os.path.join(cache, f'{i:04d}')   # their drawing (stamped again with this code).
+                if os.path.exists(base + '.png') and os.path.exists(base + '.body.json') and os.path.exists(base + '.code'):
+                    with open(base + '.code', 'w') as fh:
+                        fh.write(code)
     lost = set()                                  # --redo-frames 340,341: just those frames drawn again (a faulty frame)
     if '--redo-frames' in sys.argv:
         lost = {int(v) for v in sys.argv[sys.argv.index('--redo-frames') + 1].split(',')}
     reuse = True                                  # every frame decides for itself (its stamp), never the whole cache
     kept = sum(1 for i in range(first, n) if i not in lost and frame_kept(os.path.join(cache, f'{i:04d}.png'), code))
+    if n - first - kept > 0.3 * (n - first) and not redo and not span:      # the check that was missing (Sam, 2 Dec)
+        print(f'WARNING: {n - first - kept} of {n - first} frames will be drawn again (about {(n - first - kept) * 4.7 / 60:.0f} min) '
+              f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
     print(f'picture cache: {kept} of {n - first} frames kept (drawn by this code); {n - first - kept} to draw'
           + (f'; shots {list(redo)} drawn again' if redo else ''), flush=True)
     redo_set = {i for i in range(n) if shot_of(i / fps) in redo} | lost
