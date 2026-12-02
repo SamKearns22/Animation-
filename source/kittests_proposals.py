@@ -379,6 +379,13 @@ def plain_words_every_message():
     for b, (want, fs) in PW.score().items():
         if b.split('-')[1] in ('1', '2') and b.startswith(('bad-1-', 'bad-2-', 'good-1-')) and bool(fs) != (want == 'fail'):
             bad.append(f'{b} did not {want}')
+    # Sam, 2 Dec: everyday words ("eyes") never block; a glossed sentence passes; a bare listed word in a bullet still fails
+    if PW.faults('The eyes were drawn wider.'):
+        bad.append('"eyes" (an everyday word) was blocked')
+    if PW.faults('- The word "hook" (the title text that opens a film) was blocked.'):
+        bad.append('a glossed project word was blocked')
+    if not PW.faults('- "Hook" was blocked 21 times.'):
+        bad.append('a bare project word in a bullet was let through')
     msg = PW.example_text(os.path.join(PW.EX, 'bad-2-two-small-items.md'))
     tmp = tempfile.mkdtemp()
     keep = PW.EX, PW.WORDS, PW.LET_LOG
