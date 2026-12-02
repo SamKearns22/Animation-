@@ -6,3 +6,6 @@ How long did it take to produce final the Huwbris animatic?
 ### 2026-12-02T14:03:03
 You misunderstand my question. How long did it take for you to produce the final animatic of that film from the moment I asked for it to the moment you stopped the process and sent it?
 
+### 2026-12-02T14:04:00
+Not the final render, the last animatic.
+
