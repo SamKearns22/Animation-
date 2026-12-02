@@ -44,3 +44,45 @@ I named panel 2 as "hands clasped, sad" and did not flag that the brief wants pa
 - Several crew hoods overlap into one blob. Suggested line: each head in a crowd reads as a separate head.
 - A hand next to a frame edge shows no touch. Suggested line: a hand on a frame edge shows contact (fingers visible, shadow, or overlap).
 
+== critique, round 29 pass 2 (2026-12-02): 10 fault(s), 2 can't tell
+-- look.md --
+1: Bearded man in grey pyjamas sits on bed, hands at face, worried; masked face faint in window.
+2: Same man sits, hands raised at chest, startled; masked face in barred window above.
+3: Man stands by bed, looking up toward window, light beam; calm, wary.
+4: Close view of window mesh: masked figure's eyes peer through, hands gripping bars outside.
+5: Dark masked figures climb a prison wall in a chain at night, stars above.
+6: Bearded man's face behind window mesh, eyebrows raised, anxious, mouth open slightly.
+7: Back of short-haired man in grey top, raised hand at window; masked face beyond mesh.
+8: Same back view, hand raised at window; masked face with raised goggle-like shapes beyond mesh.
+9: Two guards in light blue shirts and black ties stand before arched wooden gate, neutral.
+10: Night street, moon, trees, lit windows; masked people in orange vests carry orange boat, entering left.
+11: Same street; masked orange-vested group carrying orange boat, centred, walking.
+12: Same two guards before arched gate, unchanged, neutral expressions.
+13: Close on masked people in orange vests carrying orange boat along street, determined.
+14: Closer: masked people in orange vests, boat, one raising a fist, trees behind.
+-- result.md --
+## Faults
+FAULT A1 P2 [2]: the man sits on the bed with fists at his chest. The brief wants him at the window with palms flat on its middle. Nothing reads as a window touch.
+FAULT A1 [1, 2]: the blurred pale shape on the floor under the beam reads as an odd blob or a rude shape, not a patch of light.
+FAULT P7 [1, 2]: seated, only lower legs hang below the bench. No thighs or lap read, and the knees are missing, so he looks pasted onto the bed.
+FAULT A1 [3]: the brief wants Danny and the Patriot together at the window. Danny stands far from it, and the Patriot is only a tiny shape in the window, so the pair is not seen.
+FAULT A1 P14 [8]: the masked face in the window shows two round bumps and a bar, like a cartoon mouse or camera, not eyes and a mouth. It does not read as 'invisible'/'authorities'. Panel 7 is a blank bar over the face.
+FAULT P1 [7, 8]: the raised ball hand sits at the window corner and does not clearly touch the mesh or frame.
+FAULT A1 [12]: identical to panel 9. The officers do not turn.
+FAULT A1 [11]: the crew walk side-on along the street with no gate in view. The brief wants them diagonal and forward in front of the gate.
+FAULT P6 P1 [9, 12]: both officers' hands are hidden behind their belts, so no hands show.
+FAULT P5 P3 [13, 14]: crew arms are hard to separate in the dark mass. One arm in 14 is a thin straight stick at the far right, and one olive leg sits behind the boat out of count with the bodies.
+CAN'T TELL P11 [13, 14]: do the hoods sit on necks? A brighter, bigger single-person crop would show it.
+CAN'T TELL P12 [4, 6, 7, 8]: it is unclear who is speaking when. A frame labelled with the speaker would show it.
+
+## Checked
+1-14
+
+## Cold look
+I read panel 3 as one man looking up and missed that the Patriot should be beside him. I called panel 8's face "goggle-like shapes", which means the face did not read. I read 12 as unchanged, which matches the fault. In 14 I saw a raised fist the brief does not name. I did not identify the two people in 7 as Danny and the Patriot.
+
+## Not on the list
+- Panels 1-8 are very dark and blue, and the faces are murky at phone size. Suggested line: faces keep enough contrast against the background at phone size.
+- The crew in 10-14 all look the same, with no variety in size or pose. Suggested line: a crowd of N people has N distinguishable people.
+- Panel 5's tower of men has no readable grip or support between figures. Suggested line: stacked or climbing figures visibly hold or rest on each other.
+

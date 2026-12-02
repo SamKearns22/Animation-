@@ -20758,6 +20758,29 @@
      "5 P5: whether the climbing men grip the wall. A close crop of their hands and feet would show it.",
      "14 P14: the officers' eyes look half-shut. A full-size face crop would show it."
     ]
+   },
+   {
+    "round": 29,
+    "pass": 2,
+    "stage": "animatic",
+    "date": "2026-12-02",
+    "hunt": 2,
+    "faults": 10,
+    "cant_tell": 2,
+    "open": [
+     "2 A1 P2: the man sits on the bed with fists at his chest. The brief wants him at the window with palms flat on its middle. Nothing reads as a window touch.",
+     "1-2 A1: the blurred pale shape on the floor under the beam reads as an odd blob or a rude shape, not a patch of light.",
+     "1-2 P7: seated, only lower legs hang below the bench. No thighs or lap read, and the knees are missing, so he looks pasted onto the bed.",
+     "3 A1: the brief wants Danny and the Patriot together at the window. Danny stands far from it, and the Patriot is only a tiny shape in the window, so the pair is",
+     "8 A1 P14: the masked face in the window shows two round bumps and a bar, like a cartoon mouse or camera, not eyes and a mouth. It does not read as 'invisible'/'",
+     "7-8 P1: the raised ball hand sits at the window corner and does not clearly touch the mesh or frame.",
+     "12 A1: identical to panel 9. The officers do not turn.",
+     "11 A1: the crew walk side-on along the street with no gate in view. The brief wants them diagonal and forward in front of the gate.",
+     "9,12 P6 P1: both officers' hands are hidden behind their belts, so no hands show.",
+     "13-14 P5 P3: crew arms are hard to separate in the dark mass. One arm in 14 is a thin straight stick at the far right, and one olive leg sits behind the boat ou",
+     "13-14 P11: do the hoods sit on necks? A brighter, bigger single-person crop would show it.",
+     "4,6-8 P12: it is unclear who is speaking when. A frame labelled with the speaker would show it."
+    ]
    }
   ],
   "lines": {
@@ -20770,15 +20793,15 @@
     "false": 0
    },
    "P1": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "P2": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "P7": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "O5": {
@@ -20790,7 +20813,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 8,
+    "faults": 14,
     "false": 0
    },
    "P13": {
@@ -20815,6 +20838,22 @@
    },
    "P8": {
     "faults": 2,
+    "false": 0
+   },
+   "P14": {
+    "faults": 1,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "P3": {
+    "faults": 1,
     "false": 0
    }
   }
