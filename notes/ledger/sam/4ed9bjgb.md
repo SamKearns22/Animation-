@@ -18,3 +18,6 @@ Explain current activity
 ### 2026-12-02T14:06:41
 How long left?
 
+### 2026-12-02T14:07:05
+Override and send animatic.
+
