@@ -15,3 +15,20 @@ At least a second of pause in scene 10
 Explain current activity
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-02T14:06:41
+How long left?
+
+### 2026-12-02T14:07:05
+Override and send animatic.
+
+### 2026-12-02T14:18:38
+@"/root/.claude/uploads/f037b657-8534-5643-bf4f-6b9c274e4f0d/02ad7038-New_Recording_27.m4a" @"/root/.claude/uploads/f037b657-8534-5643-bf4f-6b9c274e4f0d/65bb3ab4-freesound_community-feet-56316.mp3" 1. Danny's sigh audio (new recording 27)
+2. Shuffling feet for boat scene. Start it as soon as we see the guards and finish it when the boat stops.
+3. Crop 'Danny' line as it catches a sharp intake of breath at the beginning.
+4. When Danny gets up and turns around do the following:
+
+A) Give him wide surprised eyes 
+2) reduce the time it takes him to turn towards the window by half (starting at second 6).
+
+Make changes and produce animatic. Override acting check. Luckily most of film produced so shouldn't take long to produce.
+

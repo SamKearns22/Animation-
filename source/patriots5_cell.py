@@ -24,7 +24,7 @@ from PIL import Image                       # noqa: E402
 FPS = 12
 # shot 2's beats (s): "Boys?" said 0.55-1.0, "Is that you?" 1.9-2.7 (estimates until Sam records)
 BEATS = dict(look=0.1, stand=(0.3, 0.8),   # note 45: up with energy, straight off the cut (was 0.95-1.65)
-             turn=(1.7, 2.4), step=(2.45, 3.5), sill=(3.2, 3.75), end=4.4)
+             turn=(0.8, 1.15), step=(2.45, 3.5), sill=(3.2, 3.75), end=4.4)
 CAM_FACING_COT = 180.0                      # Danny on the cot faces shot 1's lens (-depth)
 SEAT_R = (0.0, 3.80)
 SILL_R = (-0.22, 4.0)                       # up at the window (note 17): his drawn head under its middle from shot 2's
@@ -69,6 +69,11 @@ def _face(sp, t):
     sp['brow_up'] = PC.SAD['brow_up'] * (1 - k) + k * (0.055 - 0.02 * hope)
     sp['lid4'] = PC.SAD['lid4'] * (1 - k)
     sp['smile'] = PC.SAD['smile'] * (1 - k) + 0.35 * hope
+    # Sam, 2 Dec: wide surprised eyes as he gets up and turns to the window
+    w = _seg(t, BEATS['stand'][0], BEATS['stand'][0] + 0.15) * (1 - _seg(t, BEATS['turn'][1] + 0.3, BEATS['turn'][1] + 0.8))
+    sp['wide'] = max(sp.get('wide', 0.0), 0.9 * w)
+    sp['brow_up'] = max(sp['brow_up'], 0.075 * w)
+    sp['lid4'] = sp['lid4'] * (1 - w)
     if 0.55 <= t < 1.0 or 1.9 <= t < 2.7:
         sp['mouth'] = 'v:AI' if int(t * 8) % 2 == 0 else 'v:O'
     return sp
@@ -137,7 +142,8 @@ def climb(t):
     head = CAM_FACING_COT + 180.0 * ut
     R = (R_st[0], R_st[1] - 0.09 * ut)                       # a little back off the cot edge as he turns (toes clear)
     feet, planted = {}, []
-    for sd, win in (('L', (b0, b0 + 0.35)), ('R', (b0 + 0.35, b1))):   # one foot at a time: never a hop
+    bm = (b0 + b1) / 2
+    for sd, win in (('L', (b0, bm)), ('R', (bm, b1))):   # one foot at a time: never a hop
         u = max(0.0, min(1.0, (t - win[0]) / (win[1] - win[0])))
         rel = (f0[sd][0] - mid[0], f0[sd][1] - mid[1])
         e = _seg(u, 0, 1)                                     # each foot swings round the root (never through

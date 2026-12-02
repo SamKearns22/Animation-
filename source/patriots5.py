@@ -77,7 +77,8 @@ BLINK9 = 2.25                                                # shot 9: the other
 # pauses inside a take longer than 'cap' seconds are shortened so the line fits its shot (shots are locked).
 _PV, _GT = 'patriot-voice-2dec/take', 'patriots5-guard-tommo/rec'
 LINES = [
-    dict(who='patriot', shot='1', text='Danny?', at=(2.65, 3.6), audio=_PV + '1'),
+    dict(who='patriot', shot='1', text='Danny?', at=(2.65, 3.6), audio=_PV + '1', crop=0.93),   # crop: Sam, 2 Dec: cut the sharp breath before "Danny"
+
     dict(who='tommo', shot='2', text='Boys? Is that you?', at=(0.55, 2.7), audio=_GT + '24'),
     dict(who='patriot', shot='3', text="Yeah, boss, it's us.", at=(0.3, 1.5), audio=_PV + '3'),
     dict(who='patriot', shot='4', text="Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you "
@@ -125,12 +126,16 @@ def _warp(knots, t):
 
 for _i, _ln in enumerate(LINES):
     _v = MA.line(_ln['audio'])
+    if _ln.get('crop'):
+        _v = _v[int(_ln['crop'] * SR_A):].copy()
+        _f = int(0.01 * SR_A)
+        _v[:_f] *= np.linspace(0.0, 1.0, _f)
     _st = MA.pauses(_v, 0.12)
     _v, _kn = _squeeze(_v, _st, _ln.get('cap', 0.35))
     _st = MA.pauses(_v, 0.12)
     _ln['_voice'], _ln['_stretches'], _ln['_voice0'] = _v, _st, _st[0][0]
     _w = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', _ln['audio'] + '.words.json')))['words']
-    _ln['_wt'] = [_warp(_kn, a) - _st[0][0] for a, _, _ in _w]       # each spoken word's start, from his first sound
+    _ln['_wt'] = [max(0.0, _warp(_kn, a - _ln.get('crop', 0.0)) - _st[0][0]) for a, _, _ in _w]       # each spoken word's start, from his first sound
     _ln['_wn'] = len(_w)
     _ln.update(start=T0[_ln['shot']] + _ln['at'][0], n=_i + 1)
     _ln['end'] = _ln['start'] + _st[-1][1] - _st[0][0]
@@ -828,6 +833,24 @@ def frame_image(t):
 
 
 # ================================================================================================= sound and render
+def _feet(n, voice):
+    """The shuffling feet (freesound), from shot 7's start to the boat's stop at "Oh"; a touch quieter under voices."""
+    from burnham_film import load
+    f = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'patriots5-2dec-b', 'feet.mp3'))
+    a, b = T0['7'], LINES[7]['start']
+    x = f[int(10 * SR_A):int(10 * SR_A) + int((b - a) * SR_A)].copy()
+    x *= 10 ** ((-34.0 - 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)) / 20)
+    fi, fo = int(0.4 * SR_A), int(0.08 * SR_A)
+    x[:fi] *= np.linspace(0, 1, fi)
+    x[-fo:] *= np.linspace(1, 0, fo)
+    out = np.zeros(n)
+    s0 = int(a * SR_A)
+    out[s0:s0 + len(x)] = x
+    env = np.convolve(np.abs(voice), np.ones(int(0.2 * SR_A)) / int(0.2 * SR_A), 'same')
+    duck = 1.0 - 0.4 * np.clip(env / (env.max() * 0.3 + 1e-9), 0, 1)       # about 4 dB down while someone speaks
+    return out * duck
+
+
 def soundtrack():
     """Sam's recorded voices (cleaned, levelled, long pauses shortened), mastered; no sound effects."""
     n = int((DUR + 0.3) * SR_A)
@@ -838,6 +861,12 @@ def soundtrack():
         a = max(0, -s0)
         seg = v[a:a + max(0, n - s0 - a)]
         mix[s0 + a:s0 + a + len(seg)] += seg
+    # Sam, 2 Dec: Danny's sigh (his recording) under the breath in shot 1, from 0.25 s so its exhale lands on SIGH
+    sg = MA.line('patriots5-2dec-b/sigh')
+    s0 = int((T0['1'] + 0.25) * SR_A)
+    mix[s0:s0 + len(sg)] += sg
+    # Sam, 2 Dec: shuffling feet from the first sight of the officers (shot 7) until the boat stops (at "Oh")
+    mix += _feet(n, voice=mix.copy())
     mix, _ = MA.master(mix, int(DUR * SR_A))
     return mix
 
