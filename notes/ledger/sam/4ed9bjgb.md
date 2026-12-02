@@ -45,3 +45,6 @@ Why would it redraw all the frames? Thats not how we function.
 ### 2026-12-02T14:23:44
 Please fix the hole in your reasoning the allowed you to skip the saved frames.
 
+### 2026-12-02T14:29:59
+Hello. I've noticed that the opening text is not done in our standard style (diagonal). Why?
+
