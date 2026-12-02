@@ -117,3 +117,6 @@ Story posts shouldn't need checks as they are made from completed films.
 
 Override the problem and then change the rules for story posts.
 
+### 2026-12-02T16:56:51
+Remove signoff, not needed for any story post
+
