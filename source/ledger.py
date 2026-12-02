@@ -11,6 +11,11 @@ MAP
                      into app-costs.tsv and notes/ledger/app-check.tsv beside the estimate (main chat, helpers and
                      other records apart); an estimate more than 25% under it is flagged (chat 36: $4.71 vs $12.50).
                      handover.py end flags a cloud chat with no app figure. Test: appcost_test (kittest app_cost_gap)
+                     Sam's Y, 2 Dec: --stage (STAGES, never 'auto') and the account letter go on the same row;
+                     handover.py end refuses a chat without all three (three_faults; kittest chat_cost_three)
+  account .......... which of Sam's three accounts (A, B, C, in the order he began using them) a chat runs on: kept in
+                     notes/ledger/accounts.tsv against a code from the account id or its email (never the id or
+                     email itself); `account set X` (this account) or `account set X EMAIL` (any account)
   app .............. the REAL record (cost job, 13 Nov): notes/ledger/app-costs.tsv holds each chat's cost from the
                      app (get_session usage.cost_usd, list $); `app` turns it into each film's rows, replacing the
                      estimates for the same chats (and, from a film's first app row on, its estimate rows without a
@@ -697,8 +702,11 @@ def app_import(path=APP):
         for r in rs:
             sid = 'session_' + r[1]
             row = have.get(sid) or {'notes': 0, 'repeats': [], 'round': None}
-            row.update(date=r[2][:10], chat=r[1][-8:], sid=sid, src='app', stage=r[3][:60],
+            row.update(date=r[2][:10], chat=r[1][-8:], sid=sid, src='app',
+                       stage=(r[10] if len(r) > 10 and r[10] else r[3][:60]),
                        model=r[9], cost=round(float(r[4]) / costwatch.WEEK_USD * 100, 2), usd=float(r[4]))
+            if len(r) > 11 and r[11]:
+                row['account'] = r[11]
             if sid in meas and not row.get('steps'):
                 row.update({k: meas[sid][k] for k in ('steps', 'hist_k', 'kinds', 'calls', 'search', 'split', 'start') if k in meas[sid]})
             if sid not in have:
@@ -730,7 +738,8 @@ def estimate_parts(transcript):
             'model': costwatch.fam(st.get('model'))}
 
 
-def appcost(film, usd, transcript=None, sid=None, restarts=0, usage=None, check=CHECK, app=APP, today=None, est=None):
+def appcost(film, usd, transcript=None, sid=None, restarts=0, usage=None, check=CHECK, app=APP, today=None, est=None,
+            stage='', account=''):
     """Cost-spike fix 7 (Sam's Y, 27 Nov; chat 36: estimated $4.71, the app said $12.50): at a chat's end the app's
     own figure (get_session: external_metadata.usage.cost_usd) goes into app-costs.tsv beside the estimate, and the
     chat is flagged when the estimate is more than 25% under it. Helpers and restarts are counted apart, so the gap
@@ -744,12 +753,14 @@ def appcost(film, usd, transcript=None, sid=None, restarts=0, usage=None, check=
     u = usage or {}
     row = [film, sid, day + 'T' + datetime.now().strftime('%H:%M'), 'chat end (appcost)', f'{usd:.3f}',
            f"{u.get('cache_read_tokens', 0) / 1e6:.3f}", f"{u.get('cache_write_tokens', 0) / 1e6:.3f}",
-           f"{u.get('output_tokens', 0) / 1e3:.1f}", '', est['model']]
+           f"{u.get('output_tokens', 0) / 1e3:.1f}", '', est['model'], stage_name(stage) or '', account or '']
     lines = open(app, encoding='utf-8').read().splitlines() if os.path.exists(app) else []
     lines = [ln for ln in lines if ln.startswith('#') or ln.split('\t')[1:2] != [sid]]
     lines.append('\t'.join(row))
     with open(app, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
+    if app == APP and stage_name(stage) and account:      # the film's own row carries the three at once
+        stamp_row(film, 'session_' + sid, usd, stage_name(stage), account, est['model'], day)
     head = '# date\tsession\tfilm\tapp_usd\testimate_usd\tmain\thelpers\trestart_records\trestarts_app\tgap\tflag\n'
     old = open(check, encoding='utf-8').read().splitlines()[1:] if os.path.exists(check) else []
     old = [ln for ln in old if ln.split('\t')[1:2] != [sid]]
@@ -766,17 +777,163 @@ def appcost(film, usd, transcript=None, sid=None, restarts=0, usage=None, check=
     return f'ledger appcost: app ${usd:.2f}, estimate ${total:.2f} ({split}); within {GAP:.0%}'
 
 
-def appcost_faults(sid=None, check=CHECK):
+def appcost_faults(sid=None, check=CHECK, app=APP, three=True):
     """handover.py end: a cloud chat with no app figure recorded (ledger.py appcost) is a fault."""
     sid = (sid or this_sid() or '').replace('session_', '')
     if not sid:
         return []
     rows = open(check, encoding='utf-8').read().splitlines() if os.path.exists(check) else []
-    if any(r.split('\t')[1:2] == [sid] for r in rows):
-        return []
-    return ['COST: this chat has no app cost figure on record (cost-spike fix 7): call get_session (no id), then '
-            'python3 source/ledger.py appcost FILM COST_USD --restarts N (cost_usd from external_metadata.usage, N = '
-            'worker_epoch - 1)']
+    how = ('call get_session (no id), then python3 source/ledger.py appcost FILM COST_USD --stage STAGE --restarts N '
+           f'(cost_usd from external_metadata.usage, N = worker_epoch - 1; STAGE one of: {", ".join(STAGES)})')
+    if not any(r.split('\t')[1:2] == [sid] for r in rows):
+        return ['COST: this chat has no app cost figure on record (cost-spike fix 7, Sam 2 Dec): ' + how]
+    return three_faults(sid, app) if three else []
+
+
+def three_faults(sid, app=APP, acct_file=None):
+    """Sam's Y, 2 Dec (three accounts, one shared project): every chat's cost row carries its real cost, its stage
+    (never 'auto') and its account letter, or the hand-over is refused."""
+    sid = sid.replace('session_', '')
+    rows = [r.split('\t') for r in (open(app, encoding='utf-8').read().splitlines() if os.path.exists(app) else [])
+            if not r.startswith('#')]
+    row = next((r for r in reversed(rows) if r[1:2] == [sid]), None)
+    out = []
+    if not row:
+        return ['COST: this chat\'s app figure is missing from app-costs.tsv: rerun ledger.py appcost']
+    if len(row) < 11 or not stage_name(row[10]):
+        out.append(f'COST (stage): this chat\'s cost row has no stage; rerun ledger.py appcost FILM COST_USD --stage '
+                   f'STAGE (one of: {", ".join(STAGES)}; between-film work is "process")')
+    if len(row) < 12 or row[11] not in LETTERS:
+        letter = account_letter(acct_file)
+        out.append('COST (account): this chat\'s cost row has no account letter; ' + (
+            f'rerun ledger.py appcost (this account is {letter})' if letter else
+            'this account has no letter yet: ask Sam in one plain question which of his three Claude accounts this is '
+            '(A = the one he started with, B = the second, C = the third; name the email the app shows), then '
+            'python3 source/ledger.py account set LETTER, then rerun ledger.py appcost'))
+    return out
+
+
+# Sam's Y, 2 Dec: the stage every chat's cost is filed under. The 14 film stages of notes/process-breakdown.md, and
+# "process" for work on the process between films (costed apart, never part of a film's 15%).
+STAGES = ('script', 'plan', 'acting', 'photos', 'learn', 'cast', 'sets', 'board', 'moves', 'critique', 'preflight',
+          'animatic', 'notes', 'final', 'process')
+STAGE_WORDS = {'planning': 'plan', 'questions': 'plan', 'reference': 'photos', 'refs': 'photos', 'practice': 'learn',
+               'bench': 'learn', 'characters': 'cast', 'props': 'sets', 'shot board': 'board', 'build': 'moves',
+               'movement': 'moves', 'fix': 'notes', 'fixes': 'notes', 'round': 'notes', 'redraw': 'notes',
+               'pre-flight': 'preflight', 'checks': 'preflight', 'animatic1': 'animatic', 'posting': 'final',
+               'lessons': 'final', 'tool': 'process', 'tools': 'process', 'kit': 'process'}
+
+
+def stage_name(word):
+    """One of STAGES for a stage word ('' for none, 'auto' or a word it cannot place)."""
+    w = (word or '').strip().lower()
+    if w in STAGES:
+        return w
+    w = re.sub(r'\d+$', '', w).strip()
+    return w if w in STAGES else STAGE_WORDS.get(w, '')
+
+
+# Which of Sam's three Claude accounts a chat runs on (Sam's Y, 2 Dec). A chat cannot know it by itself and this kind
+# of chat cannot always save a memory note, so the letter is kept here, against a short code made from the account's
+# own id (CLAUDE_CODE_ACCOUNT_UUID, set in every cloud chat); the id itself is never written down.
+ACCOUNTS = os.path.join(DIR, 'accounts.tsv')
+LETTERS = ('A', 'B', 'C')
+
+
+def account_code(uuid=None):
+    import hashlib
+    u = uuid if uuid is not None else os.environ.get('CLAUDE_CODE_ACCOUNT_UUID', '')
+    return hashlib.sha256(u.encode()).hexdigest()[:12] if u else ''
+
+
+def email_code(email=None):
+    """The same kind of code from the account's email (CLAUDE_CODE_USER_EMAIL): Sam named all three accounts by
+    email on 2 Dec, so a chat on an account no chat has run on yet still finds its letter; the email is never kept."""
+    e = (email if email is not None else os.environ.get('CLAUDE_CODE_USER_EMAIL', '')).strip().lower()
+    return account_code('email:' + e) if e else ''
+
+
+def account_letter(path=None, uuid=None, email=None):
+    """This chat's account letter (by the account id's code, else the email's), or '' when not named yet."""
+    codes, path = {c for c in (account_code(uuid), email_code(email)) if c}, path or ACCOUNTS
+    if not codes or not os.path.exists(path):
+        return ''
+    for ln in open(path, encoding='utf-8'):
+        f = ln.rstrip('\n').split('\t')
+        if f[0] in codes and len(f) > 1:
+            return f[1]
+    return ''
+
+
+def account_set(letter, path=None, uuid=None, today=None, email=None):
+    """Sam named an account's letter: kept (one line per code; a later answer replaces it). With email, that
+    account (any of the three) by its email's code; else this chat's own account by its id's code."""
+    letter, path = letter.strip().upper(), path or ACCOUNTS
+    code = email_code(email) if email else account_code(uuid)
+    if letter not in LETTERS or not code:
+        raise ValueError(f'a letter A, B or C, on a cloud chat (got {letter!r}, account code {code!r})')
+    rows = [ln for ln in (open(path, encoding='utf-8').read().splitlines() if os.path.exists(path) else [])
+            if ln.strip() and not ln.startswith('#')]
+    old = [ln for ln in rows if ln.split('\t')[0] != code]
+    mine = {email_code(email) if email else email_code(), account_code(uuid) if not email else ''} - {''}
+    if any(ln.split('\t')[1:2] == [letter] and ln.split('\t')[0] not in mine for ln in old) and \
+            not (account_letter(path, uuid, email if email else None) == letter):
+        raise ValueError(f'letter {letter} is already another account\'s: ask Sam again')
+    head = '# account code (from the account id or its email; neither is written here)\tletter\tnamed on (Sam\'s answer)\n'
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(head + '\n'.join(old + [f'{code}\t{letter}\t{today or date.today()}']) + '\n')
+    return letter
+
+
+def stamp_row(film, sid, usd, stage, account, model, day):
+    """The film's (or job's) own row for this chat: the app's real cost, its stage and account, pushed at once."""
+    sys.path.insert(0, os.path.join(ROOT, '.claude', 'hooks'))
+    import costwatch
+    d = load(film)
+    row = next((c for c in d['chats'] if c.get('sid') == sid), None)
+    if row is None:
+        row = {'date': day, 'chat': sid[-8:], 'round': None, 'notes': 0, 'repeats': []}
+        d['chats'].append(row)
+    row.update(sid=sid, src='app', usd=round(usd, 3), cost=round(usd / costwatch.WEEK_USD * 100, 2), stage=stage,
+               account=account, model=model or row.get('model'))
+    store(d)
+    try:
+        push_row(film, row)
+    except Exception as e:
+        print(f'ledger: row kept here, not yet on the main line ({e})')
+
+
+def three_test():
+    """Sam's Y, 2 Dec: a chat's hand-over is refused without its real cost, its stage (never 'auto') and its
+    account letter; the letter is asked once per account and kept against a code, never the id itself."""
+    import tempfile
+    d = tempfile.mkdtemp()
+    chk, app, acc = (os.path.join(d, x) for x in ('check.tsv', 'app.tsv', 'acc.tsv'))
+    est = {'main': 2.0, 'helpers': 0.0, 'restarts': 0.0, 'model': 'opus'}
+    bad = []
+    if not appcost_faults('session_s1', chk):
+        bad.append('no cost at all passed')
+    appcost('dwpd', 2.1, sid='session_s1', check=chk, app=app, est=est, stage='auto')
+    f = three_faults('session_s1', app, acc)
+    if not any('(stage)' in x for x in f) or not any('ask Sam' in x for x in f):
+        bad.append(f'stage auto / unnamed account not both refused: {f}')
+    if account_set('b', acc, uuid='uuid-two', today='2026-12-02') != 'B' or account_letter(acc, 'uuid-two') != 'B':
+        bad.append('letter not kept')
+    if 'uuid-two' in open(acc).read():
+        bad.append('the account id itself was written down')
+    try:
+        account_set('B', acc, uuid='uuid-three')
+        bad.append('one letter given to two accounts')
+    except ValueError:
+        pass
+    account_set('A', acc, email='First@Example.com', today='2026-12-02')
+    if account_letter(acc, uuid='', email='first@example.com') != 'A' or 'example' in open(acc).read().lower():
+        bad.append('an account named by email not found by its email, or the email written down')
+    appcost('dwpd', 2.1, sid='session_s1', check=chk, app=app, est=est, stage='round 2', account='B')
+    if three_faults('session_s1', app, acc) or stage_name('round 2') != 'notes' or stage_name('auto'):
+        bad.append(f'a full row still refused: {three_faults("session_s1", app, acc)}')
+    return not bad, '; '.join(bad) or ('no cost, stage "auto" and an unnamed account each refused; the letter kept '
+                                       'against a code (never the id); a full row passes')
 
 
 def appcost_test():
@@ -798,7 +955,7 @@ def appcost_test():
     appcost('brexit-is-done', 13.0, sid='session_x36', restarts=5, check=chk, app=app, est=est)  # a later read
     rows = [r for r in open(chk).read().splitlines() if not r.startswith('#')]
     apps = [r for r in open(app).read().splitlines() if not r.startswith('#')]
-    if len(rows) != 2 or len(apps) != 2 or not any('13.000' in r for r in apps) or appcost_faults('x36', chk):
+    if len(rows) != 2 or len(apps) != 2 or not any('13.000' in r for r in apps) or appcost_faults('x36', chk, three=False):
         bad.append(f'rows {rows} / {apps}')
     return not bad, '; '.join(bad) or 'chat 36 flagged (62% under, 5 restarts named); a close one passes; one row a chat'
 
@@ -1080,7 +1237,18 @@ def main():
     p.add_argument('film'); p.add_argument('usd', type=float); p.add_argument('--restarts', type=int, default=0)
     p.add_argument('--read', type=float, default=0); p.add_argument('--write', type=float, default=0)
     p.add_argument('--out', type=float, default=0)
+    p.add_argument('--stage', default='', help='one of: ' + ', '.join(STAGES))
+    p = s.add_parser('account', help='this chat\'s account letter (Sam\'s three accounts); "set X" once per account')
+    p.add_argument('what', nargs='*')
     o = a.parse_args()
+    if o.cmd == 'account':
+        if o.what[:1] == ['set'] and len(o.what) > 2:
+            print(f'ledger account: the account {o.what[2]} is now {account_set(o.what[1], email=o.what[2])}')
+        elif o.what[:1] == ['set'] and len(o.what) > 1:
+            print(f'ledger account: this account is now {account_set(o.what[1])}')
+        else:
+            print(f'ledger account: {account_letter() or "not named yet: ask Sam which letter (A, B or C) this account is"}')
+        return
     if o.cmd == 'coldstart':
         print(coldstart(load(o.film)) or f'ledger coldstart: {o.film} has no start figures yet (recorded from 19 Nov)')
         return
@@ -1093,8 +1261,15 @@ def main():
         return
     if o.cmd == 'appcost':
         import handover
-        print(appcost(o.film, o.usd, handover.this_record(), restarts=o.restarts,
+        if not stage_name(o.stage):
+            print(f'ledger appcost: --stage is needed (one of: {", ".join(STAGES)}); the hand-over check refuses a row '
+                  'without it')
+        acct = account_letter()
+        print(appcost(o.film, o.usd, handover.this_record(), restarts=o.restarts, stage=o.stage, account=acct,
                       usage={'cache_read_tokens': o.read, 'cache_write_tokens': o.write, 'output_tokens': o.out}))
+        if not acct:
+            print('ledger appcost: this account has no letter yet: ask Sam which of his three accounts this is '
+                  '(A first, B second, C third), then ledger.py account set LETTER and rerun appcost')
         return
     if o.cmd == 'app':
         for film, (n, pct) in app_import().items():

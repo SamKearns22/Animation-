@@ -90,6 +90,10 @@ def _hair(img, p, f, L, sp, look):
         _shine(p, f, sp['skin'])
     H = TH.H
     fc = sp['kit_face']
+    if style == 'bob' and fc.get('hair_solid'):                # DWP'd (Sam's 1 Y, 2 Dec): one 3D bob for every view
+        import bob3d
+        bob3d.draw(img, p, f, L, hc, [(x, y) for x, y, _, _ in TH.silhouette(f)], curve(PP._outline(L), 4))
+        return
     own = sp.get('_faithful') and fc['hair'] in OWN_FRONT       # one source: the front's own hairline
     if st.get('long'):
         import people_famous as PF

@@ -68,3 +68,30 @@ that goes straight up the middle -- not needed."
 - Not yet on the main line: merge claude/bare-seated-body-kit first, then push both.
 - Still open for Sam: question 1 (DWP'd's resting hands onto the chair seat: my pick Y). Send him the two sheets
   remade after the notes, with that question.
+
+## Chat 2 (2 Dec): Sam's two notes done
+- Merged claude/bare-seated-body-kit into the main line first (log clashes only: both sides kept). Other branches the
+  start listed: the same logs-and-settings tries as chat 1 named, plus claude/nice-goodall-jm95e6 (a plain-words log only) and claude/tool-audit-chat2 (the separate tool-audit
+  chat's own work: left for it, not merged here).
+- Note 1 (gap under the screen). Why nobody saw it: no check looked at where the legs meet the lid; the legs were cut
+  4 units under the lid's edge, so the waist's rounded top dropped below the edge where the edge runs higher (in
+  perspective). New check `dwp_screen.waist_gap` (the waist's top edge open to the background just under the lid):
+  red on the sheet Sam saw (three-quarter, 5 columns at the sheet's size, 17 close up). Fix: the legs are cut 25 units
+  up inside the lid (`WAIST_INTO`) and the lid laid back over only what it really hides (the waist above its edge, and
+  the body behind its plane; the bottom seen from behind and the lap from the front stay in front):
+  `Rig._seated_under_lid`. Green in all five sides, upright and rocked, at sheet and close-up sizes.
+- Note 2 (line up the middle of the bottom): removed (solid_seat.draw: the bottom is one soft mass). The back view's
+  'shelf bottom' measure is now `_under_fold` (the outline curving back in under the buttocks, share of the width:
+  Sam's old picture 0.00-0.02, the kit 0.04-0.05; limit 0.03). kittest bare_seated_body holds both notes.
+- Sheets remade: review/kit/bare-seated-male-five-sides.jpg (python3 source/bare_seat_sheet.py OUT bare) and
+  review/kit/dwpd-screen-seated-five-sides.jpg (python3 source/bare_seat_sheet.py OUT dwpd, new: reproducible now).
+- Still left, as before: three-quarter's one loose line end in the groin (any hem covers it); question 1 (DWP'd's
+  resting hands onto the seat, my pick Y) asked again.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.5% of a week (2026-12-02)
+- Long test run (kittests.py --changed): 56 passed, 9 failed. All 9 are other films' tests (head nods and sizes,
+  Huw's mouth, Disgraced's animatic beats, the places paintings, one crash on a missing saved copy 'film/blessed');
+  the 8 that ran fail exactly the same on the main line without this chat's changes (run there to compare): already
+  there, not this job's; left for the tool-audit chat. kittest bare_seated_body: passes.
+- App cost: $1.99 (ledger appcost, within 25% of the estimate). Next: Sam's Y/N on both sheets and question 1; his
+  answer returns to this chat.
