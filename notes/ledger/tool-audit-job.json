@@ -1,0 +1,680 @@
+{
+ "film": "tool-audit-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-02",
+   "chat": "50bdc5a7",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.96,
+   "src": "estimate",
+   "sid": "session_01U3pKQy61DsuY45crd5LuMK",
+   "steps": 82,
+   "hist_k": 140,
+   "kinds": {
+    "tool search": 31.0,
+    "whole-file .py read": 1.6,
+    "page.py": 2.8,
+    "renders": 1.1,
+    "reading notes": 0.7,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "start-up and handover tools": 0.3,
+    "tool lookups": 0.2,
+    "edit results": 1.4,
+    "running checks and tools": 2.7,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 35.9,
+    "start-up reading": 20.0,
+    "messages and reminders": 0.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 60,
+    "whole-file .py read": 2,
+    "page.py": 6,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 16
+   },
+   "split": {
+    "usd": 3.5307,
+    "total": 3.5307,
+    "floor_k": 40,
+    "blocks": {
+     "Claude's words": 30.1,
+     "start-up floor": 26.1,
+     "new writes": 22.6,
+     "carried history": 21.1
+    },
+    "origins": {
+     "Claude's words": 46.9,
+     "start-up floor": 26.1,
+     "result: tool search": 20.4,
+     "result: other": 2.5,
+     "result: page.py": 1.3,
+     "result: renders": 1.3,
+     "messages and reminders": 1.1,
+     "Claude's edits": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 26.1,
+     "thinking": 16.6,
+     "writing code": 14.4,
+     "commands": 10.6,
+     "reading notes": 8.9,
+     "running checks and tools": 4.9,
+     "writing notes": 3.8,
+     "start-up and handover tools": 2.7,
+     "reading kit code": 2.2,
+     "reading guides": 2.2,
+     "messages to Sam": 2.0,
+     "renders": 1.5,
+     "small shell commands (listing, moving, copying)": 1.3,
+     "tool lookups": 1.0,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "reading chat records": 0.4,
+     "the app's notices and reminders": 0.4,
+     "git and saving": 0.3,
+     "background-job notices": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 40,
+    "work_step": 8,
+    "work_pct": 0.14,
+    "reads": [
+     [
+      "notes/check-audit.md",
+      1.3,
+      0.0277
+     ],
+     [
+      "guides/job-packs.md",
+      0.9,
+      0.0192
+     ],
+     [
+      "notes/tool-audit-job.md",
+      0.8,
+      0.0187
+     ]
+    ],
+    "base_pct": 16.9
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 20,
+     "film notes": 8,
+     "guides": 8,
+     "shared:freeze.py": 5,
+     "shared:patriots5.py": 3,
+     "shared:touch.py": 5,
+     "shared:places.py": 1,
+     "shared:handover.py": 5,
+     "shared:branches.py": 2,
+     "shared:ruleproofs.py": 2,
+     "shared:maps.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      189
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      311
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md guides/job-packs.md",
+      "^#",
+      "",
+      3393
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 1,12p guides/job-packs.md && sed -n 111,117p guides/job-packs.md && ls &&",
+      "",
+      3505
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/system-audit-12-nov.md notes/check-audit-29-nov.md note",
+      "tool audit",
+      "",
+      5747
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/system-audit-12-nov.md notes/check-audit.md notes/check-audit-29-nov.md no",
+      "^#",
+      "",
+      5147
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^## \\|^### ",
+      "",
+      3054
+     ],
+     [
+      7,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "python3 -c \" import json;d=json.load(open('source/data/freeze/films.json'));prin",
+      "",
+      3432
+     ],
+     [
+      8,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 40,80p source/freeze.py; python3 source/freeze.py list 2>&1 | tail -15; g",
+      "",
+      3036
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/next-chat-prompt.md notes/*.md notes/logs",
+      "head -30 notes/next-chat-prompt.md; ls -t notes/*.md | head -12; ls notes/logs",
+      "",
+      1200
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/*.md .claude/settings.json",
+      "for f in notes/*.md; do echo \"$(git log -1 --format=%cs -- $f) $f\"; done | sort ",
+      "",
+      3006
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      ".claude/settings.json .claude/hooks notes/dwpd.md notes/patriots5.md",
+      "where things stand",
+      "",
+      5729
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      ".claude/hooks/setup.sh notes/dwpd.md notes/patriots5.md guides/job-packs.md",
+      "source/[a-z_0-9]*\\.py",
+      "",
+      368
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/-home-user-Animation-/50bdc5a7-dc6a-54ca-9c6a-83062fdac77b/s",
+      "",
+      3897
+     ],
+     [
+      15,
+      "other",
+      "shared:patriots5.py",
+      "source/patriots5.py source/kit.py source/people.py source/places.py source/*.py",
+      "patriots5_cell\\|subtitles\\|places_rooms",
+      "",
+      2001
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/50bdc5a7-dc6a-54ca-9c6a-83062fdac77b/scra",
+      "",
+      2220
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/logs/notesteps.log notes/logs/*.log notes/ledger notes/ledger/patriots5*",
+      "\\.md$\\|\\.json$",
+      "",
+      674
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "notes/ledger/patriots5.json /.claude/projects",
+      "python3 -c \" import json;d=json.load(open('notes/ledger/patriots5.json'));print(",
+      "",
+      86
+     ],
+     [
+      21,
+      "other",
+      "shared:touch.py",
+      "notes/logs/patriots5-show.log source/touch.py notes/logs/ source/data",
+      "head -4 notes/logs/patriots5-show.log; python3 -c \"import ast;print(ast.get_docs",
+      "",
+      2213
+     ],
+     [
+      22,
+      "other",
+      "shared:touch.py",
+      "source/touch.py /.claude/touch/",
+      "python3 -c \"import ast;d=ast.get_docstring(ast.parse(open('source/touch.py').rea",
+      "",
+      1174
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "/root/.claude/touch/index.json",
+      "python3 -c \" import json;d=json.load(open('/root/.claude/touch/index.json'));pri",
+      "",
+      1293
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/50bdc5a7-dc6a-54ca-9c6a-83062fdac77b/scra",
+      "",
+      98
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "^dead",
+      "",
+      1306
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "^dead",
+      "",
+      1167
+     ],
+     [
+      29,
+      "other",
+      "shared:touch.py",
+      "source/touch.py source/places.py",
+      "^def room\\|places_rooms\\b",
+      "",
+      551
+     ],
+     [
+      30,
+      "other",
+      "shared:places.py",
+      "source/places.py source/*.py source/places_rooms",
+      "import\\|parts\\.",
+      "",
+      990
+     ],
+     [
+      32,
+      "other",
+      "shared:patriots5.py",
+      "source/patriots5.py",
+      "call",
+      "",
+      31
+     ],
+     [
+      33,
+      "other",
+      "shared:patriots5.py",
+      "source/patriots5.py",
+      "^[A-Z_]* = [0-9.]*\\s*#.*\\(length\\|long\\|seconds\\|film\\)",
+      "",
+      97
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/50bdc5a7-dc6a-54ca-9c6a-83062fdac77b/scra",
+      "",
+      267
+     ],
+     [
+      35,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "superseded\\|replaced by\\|retired\\|no longer\\|old way\\|instead of\\|was the\\|poste",
+      "",
+      3001
+     ],
+     [
+      39,
+      "other",
+      "guides",
+      "notes/archive guides/archive notes/*.md",
+      "ls notes/archive | wc -l; ls guides/archive | head; for f in notes/*.md; do prin",
+      "",
+      1954
+     ],
+     [
+      40,
+      "other",
+      "shared:handover.py",
+      "source/*.py .claude/hooks/* guides/*.md source/handover.py",
+      "next-chat-prompt",
+      "",
+      31
+     ],
+     [
+      41,
+      "other",
+      "guides",
+      "guides/*.md guides/archive/*.md source/*.py .claude/hooks/*",
+      "$(basename $g)",
+      "",
+      830
+     ],
+     [
+      43,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "freeze/",
+      "",
+      599
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "timeout 300 git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' 2>&1 | tai",
+      "",
+      7
+     ],
+     [
+      46,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "DAYS\\s*=",
+      "",
+      58
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "timeout 400 python3 -c \" import sys;sys.path.insert(0,'source');import branches ",
+      "",
+      258
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "timeout 400 python3 -c \" import sys,collections;sys.path.insert(0,'source');impo",
+      "",
+      565
+     ],
+     [
+      50,
+      "other",
+      "guides",
+      "guides/*.md notes/*.md source/*.py",
+      "$t\\.py",
+      "",
+      837
+     ],
+     [
+      51,
+      "other",
+      "shared:freeze.py",
+      "guides/*.md source/freeze.py",
+      "round\\.py",
+      "",
+      612
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "ps aux | grep trace.py | grep -v grep | awk '{print $10, $11, $12, $13}'",
+      "",
+      253
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "source/*.py source/kittests",
+      "kept for posted\\|posted films only\\|old films\\|kept for the old\\|finished films ",
+      "",
+      1749
+     ],
+     [
+      55,
+      "other",
+      "shared:freeze.py",
+      "/home/user/Animation-/source/freeze.py /home/user/Animation-/guides/kit-catalogu",
+      "SP=/tmp/claude-0/-home-user-Animation-/50bdc5a7-dc6a-54ca-9c6a-83062fdac77b/scra",
+      "",
+      120
+     ],
+     [
+      57,
+      "other",
+      "shared:freeze.py",
+      "notes/logs/toolhealth.txt notes/kittest-stamps.tsv source/freeze.py",
+      "freeze",
+      "",
+      3686
+     ],
+     [
+      60,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "for n in views.seated_lower moves.seated views.r7_on body.trouser_seat; do pytho",
+      "",
+      1849
+     ],
+     [
+      61,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "[t]race.py",
+      "",
+      1486
+     ],
+     [
+      62,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "end of every chat",
+      "",
+      129
+     ],
+     [
+      63,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 248,262p guides/film-quality-rules.md",
+      "",
+      1400
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "[t]race.py",
+      "",
+      1
+     ],
+     [
+      68,
+      "other",
+      "shared:handover.py",
+      "source/rule_proofs.json source/handover.py",
+      "rule_proofs",
+      "",
+      1626
+     ],
+     [
+      69,
+      "other",
+      "shared:handover.py",
+      "source/rule_proofs.json source/handover.py",
+      "python3 -c \" import json;d=json.load(open('source/rule_proofs.json'));print(list",
+      "",
+      2908
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "source/rule_proofs.json source/kittests*.py",
+      "def plain\\|plainwords",
+      "",
+      6600
+     ],
+     [
+      71,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py",
+      "def faults",
+      "",
+      2422
+     ],
+     [
+      72,
+      "other",
+      "shared:ruleproofs.py",
+      "notes/ledger/sam/ notes/ledger/sam/*.md source/ruleproofs.py",
+      "2 Dec\\|plainwords.py check",
+      "",
+      173
+     ],
+     [
+      73,
+      "other",
+      "guides",
+      "",
+      "git log --since=\"2 days ago\" --format=\"%h %s\" -- CLAUDE.md | head -5; git log -1",
+      "",
+      717
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "source/rule_proofs.json",
+      "git diff source/rule_proofs.json | head -40",
+      "",
+      1592
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md notes/tool-audit-findings.md /home/user/Animation-/notes",
+      "python3 - <<'EOF' p='notes/tool-audit-job.md' s=open(p).read() head,rest=s.split",
+      "",
+      3028
+     ],
+     [
+      81,
+      "other",
+      "shared:handover.py",
+      "notes/tool-audit-job.md notes/tool-audit-findings.md source/rule_proofs.json sou",
+      "^FREEZE",
+      "",
+      1275
+     ],
+     [
+      82,
+      "other",
+      "shared:maps.py",
+      "notes/tool-audit-job.md source/maps.py source/kittests_faces.py source/handover.",
+      "^FREEZE",
+      "",
+      765
+     ],
+     [
+      83,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "python3 source/touch.py build 2>&1 | tail -1; for i in 1 2 3; do git push -q ori",
+      "",
+      212
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}
