@@ -9,3 +9,6 @@ Analyze why you started to use the old style of drawing.
 ### 2026-12-02T17:56:38
 Open a new chat. The job of that chat is to run an audit of all of our in-use tools and to find all of our files and tools and processes that are no longer in use. That job then needs to make a plan on how to systematize that data so that we only use our most up-to-date tools and the rest can't be accidentally searched for.
 
+### 2026-12-02T17:57:26
+Y
+
