@@ -1543,6 +1543,338 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-02",
+   "chat": "71ba08d2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.9,
+   "src": "estimate",
+   "sid": "session_01U3pKQyFJKnPWvqSG7LSbMz",
+   "steps": 36,
+   "hist_k": 198,
+   "kinds": {
+    "tool search": 19.2,
+    "renders": 0.2,
+    "pictures": 0.5,
+    "app tools (chats, files sent)": 27.8,
+    "start-up and handover tools": 0.5,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 30.6,
+    "start-up reading": 20.7,
+    "messages and reminders": 0.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 18,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 17
+   },
+   "split": {
+    "usd": 3.2972,
+    "total": 3.2972,
+    "floor_k": 56,
+    "blocks": {
+     "new writes": 34.6,
+     "Claude's words": 25.6,
+     "start-up floor": 24.4,
+     "carried history": 15.4
+    },
+    "origins": {
+     "Claude's words": 36.1,
+     "result: tool search": 26.2,
+     "start-up floor": 24.4,
+     "result: other": 12.3,
+     "result: pictures": 0.5,
+     "messages and reminders": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 24.4,
+     "commands": 22.6,
+     "reading notes": 18.1,
+     "app tools (chats, files sent)": 12.1,
+     "thinking": 11.5,
+     "reading guides": 8.2,
+     "messages to Sam": 1.0,
+     "writing code": 0.8,
+     "looking at pictures": 0.5,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "writing notes": 0.2,
+     "the app's notices and reminders": 0.2,
+     "start-up and handover tools": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": 18,
+    "work_pct": 0.44,
+    "reads": [
+     [
+      "guides/film-quality-rules.md",
+      8.0,
+      0.0963
+     ],
+     [
+      "guides/job-packs.md",
+      2.0,
+      0.0278
+     ],
+     [
+      "notes/steps-breakdown.md",
+      2.0,
+      0.0278
+     ],
+     [
+      "guides/preflight.md",
+      1.7,
+      0.0207
+     ],
+     [
+      "guides/fix-pack.md",
+      1.7,
+      0.0207
+     ],
+     [
+      "notes/r16-startup-trim.md",
+      1.6,
+      0.0181
+     ],
+     [
+      "notes/cost-diagnosis.md",
+      1.1,
+      0.0126
+     ],
+     [
+      "notes/r7.md",
+      0.9,
+      0.0122
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.7,
+      0.0098
+     ],
+     [
+      "notes/ledger/blessed.md",
+      0.7,
+      0.0098
+     ],
+     [
+      "notes/critic-bench.tsv",
+      0.7,
+      0.0081
+     ],
+     [
+      "notes/seeing-test/scores.md",
+      0.7,
+      0.0081
+     ],
+     [
+      "notes/proposal-route.md",
+      0.5,
+      0.0055
+     ],
+     [
+      "notes/morning-report.md",
+      0.5,
+      0.0055
+     ],
+     [
+      "notes/real-cost.md",
+      0.5,
+      0.0055
+     ]
+    ],
+    "base_pct": 10.7
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 6,
+     "film notes": 9,
+     "other": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      3,
+      "other",
+      "guides",
+      "guides/*.md",
+      "cd /home/user/Animation-; git branch --show-current; ls; ls guides notes source ",
+      "",
+      2930
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/steps-breakdown.md notes/ledger notes/checks notes/sam",
+      "cd /home/user/Animation-; cat guides/job-packs.md; echo ======; head -c 6000 not",
+      "",
+      16371
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/ledger source/data/freeze/films.json notes/ledger/blessed.md",
+      "cd /home/user/Animation-; ls notes/ledger | sed -n '80,200p'; cat source/data/fr",
+      "",
+      5869
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/ledger/*.md",
+      "^\\| 2026-[0-9-]+",
+      "",
+      9032
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/ledger/patriots5.json notes/*.md notes/r7.md",
+      "open wounds",
+      "",
+      3746
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/ledger/*.json notes/ledger/",
+      "open.wounds",
+      "",
+      10991
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/brexit-is-done.md",
+      "Open Wounds",
+      "",
+      2805
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; for f in check-audit check-audit-29-nov session-value ",
+      "",
+      23073
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "guides/preflight.md guides/fix-pack.md guides/film-quality-rules.md",
+      "^#",
+      "",
+      13423
+     ],
+     [
+      12,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; sed -n 1,113p guides/film-quality-rules.md | cut -c1-3",
+      "",
+      19960
+     ],
+     [
+      13,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; sed -n 154,280p guides/film-quality-rules.md | cut -c1",
+      "",
+      11950
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/critic-bench.tsv notes/seeing-test/scores.md notes/archive",
+      "cd /home/user/Animation-; head -20 notes/critic-bench.tsv; echo; cat notes/seein",
+      "",
+      5524
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-notes.md notes/archive/disgraced-notes.md",
+      "seen before\\|repeat",
+      "",
+      7652
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md notes/proposal-route.md notes/morning-report.md notes/",
+      "per pass\\|a pass costs\\|critique.*cost\\|cost.*critique",
+      "",
+      7665
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/cost-diagnosis.md notes/r16-startup-trim.md",
+      "cd /home/user/Animation-; sed -n 25,60p notes/cost-diagnosis.md | cut -c1-400; s",
+      "",
+      8970
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "source/data/freeze/films.json story/status.md",
+      "bless|protest|milburn|gta|grand|brexit|wound|patriot|disgrac|dwp",
+      "",
+      1447
+     ],
+     [
+      21,
+      "other",
+      "guides",
+      ".claude/hooks .claude/settings.json guides/satire.md",
+      "^## \\|^### ",
+      "",
+      3153
+     ],
+     [
+      22,
+      "other",
+      "guides",
+      "guides/satire.md",
+      "cd /home/user/Animation-; sed -n 308,379p guides/satire.md | cut -c1-400",
+      "",
+      7406
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
