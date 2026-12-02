@@ -1335,6 +1335,29 @@
    "notes": "added by the tool audit chat 1 (2 Dec): the rule came in commit 700f1291 without its entry, which stopped every handover",
    "learn": "a step that runs on a reply before Sam sees it; the app gives no such step today, so the chat runs python3 source/plainwords.py check - on its draft by hand",
    "kind_before": "none"
+  },
+  "W-process-apart": {
+   "rule": "Work on improving the process between films is costed separately and never counts toward a film's 15% of a week (Sam, 2 Dec).",
+   "anchor": "Process work is costed apart (Sam, 2 Dec):",
+   "status": "proven",
+   "tests": [
+    "process_numbers_rebuilt"
+   ],
+   "example": "kittest process_numbers_rebuilt: 2 Dec, the process breakdown counted about 3.9 weeks of process jobs beside the films; a film chat's row marked process is taken off the film's total and shown on its own line",
+   "notes": "",
+   "kind_before": "code"
+  },
+  "W-three-accounts": {
+   "rule": "Every chat writes its real cost, its stage (never 'auto') and its account letter into the cost record; numbers rebuilt at each film's end and weekly (Sam, 2 Dec).",
+   "anchor": "Three accounts, one record (Sam, 2 Dec):",
+   "status": "proven",
+   "tests": [
+    "chat_cost_three",
+    "process_numbers_rebuilt"
+   ],
+   "example": "kittest chat_cost_three: 2 Dec, the process breakdown had to guess other accounts' costs and many stages read 'auto'; a row with stage auto and an unnamed account is refused at the hand-over",
+   "notes": "",
+   "kind_before": "code"
   }
  },
  "_baseline": {
