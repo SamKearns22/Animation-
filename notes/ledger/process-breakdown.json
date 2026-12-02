@@ -5,13 +5,13 @@
   {
    "date": "2026-12-02",
    "chat": "f0aaa9c8",
-   "stage": "auto",
+   "stage": "process",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.09,
-   "src": "estimate",
+   "cost": 1.08,
+   "src": "app",
    "sid": "session_01U3pKR11GWzvQZPkXLbxSJW",
    "steps": 59,
    "hist_k": 197,
@@ -464,7 +464,9 @@
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 3.95,
+   "account": "C"
   }
  ],
  "checks": {}
