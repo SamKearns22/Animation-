@@ -252,7 +252,8 @@ def _front_head(img, p, sp, t, hx, hy):
     skin, hc = sp['skin'], sp.get('hair_c', (40, 32, 28))
     fw, fhw = L['fw'], L['fhw']
     e, c = fw * 0.5, fhw * 0.5
-    if fc['hair'] in LONG_STYLES:
+    solid = fc['hair'] == 'bob' and fc.get('hair_solid')      # DWP'd (Sam's 1 Y, 2 Dec): the bob as one 3D haircut,
+    if fc['hair'] in LONG_STYLES and not solid:               # drawn after the face (bob3d), front and turned alike
         _hair_mass(p, f, L, fc, hc)
     if fc['hair'] not in ('bob', 'long', 'curly', 'shag'):
         FA.ears(p, FF.ears, L, skin)
@@ -314,7 +315,9 @@ def _front_head(img, p, sp, t, hx, hy):
     fx, my = FF.mouth(0.0, L['lip13'])
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))
     hl = -0.06
-    if fc['hair'] in LONG_STYLES + ('receding', 'pony'):
+    if solid:
+        solid_bob(img, p, f, L, sp, outl)
+    elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
         _hair_front(p, f, L, fc, hc, skin)
     elif fc['hair'] == 'crop' and fc.get('hair_buzz'):         # GTA chat 9 (Jason): a buzz cut
         buzz_front(p, f, L, hc)
@@ -455,6 +458,16 @@ def piercings(p, f, L, fc, raise_=0.0, frown=0.0, seen=_all_seen):
         p.poly(oval(cx - r * 0.5, cy + r * 0.6, 0.8 * k, 0.8 * k, 6), (255, 255, 255), None)
     if 'nose' in which and seen(L['nw'] * 0.46, L['nose_y'] - 0.04):
         _bead(p, f(L['nw'] * 0.46, L['nose_y'] - 0.04), 2.6 * k * fc.get('stud_k', 1.0))
+
+
+def solid_bob(img, p, f, L, sp, outl):
+    """The front view of the solid bob (bob3d): the same 3D haircut the turned views are cut from, at 0 degrees."""
+    import bob3d
+    import people_turned as PT
+    PT.register(sp)
+    _, prof, widths = TH.PEOPLE[PT.look(sp)['key']].build(sp)
+    tf = bob3d.front_frame(f, L, prof, widths)
+    bob3d.draw(img, p, tf, L, sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4), curve(outl, 4))
 
 
 def _hair_mass(p, f, L, fc, hc):

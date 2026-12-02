@@ -254,6 +254,8 @@ SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)
 # default for new poses since 26 Nov) was switched on film by film in SEAT_BODY, nothing put a new film on it, and no
 # check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
 # a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
+BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5',
+              'protest-tiers')   # films before the solid bob (2 Dec) keep their old bobs
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -994,6 +996,10 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
+    if film not in BEFORE_BOB:                    # DWP'd (Sam's 1 Y, 2 Dec): a new film's bob is the solid 3D bob
+        for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
+            if sp.get('kit_face', {}).get('hair') == 'bob':
+                sp['kit_face']['hair_solid'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):

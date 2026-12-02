@@ -77,6 +77,20 @@ view is cut from, so the front and the turned views cannot disagree. Then a chec
 front for the same parts (fringe line, both side curtains, length to the jaw). The patches from this chat are still in
 people_turned / people_famous (bob only): the next chat decides whether to keep any once the 3D bob exists.
 
+Solid bob (chat 3, 2 Dec, Sam's "1 Y"): DONE. The coach's bob is built ONCE as a 3D haircut round the kit head
+(source/bob3d.py): its sizes read off the people kit's front bob, the hair hanging straight below the temples, the
+side hair's front edge a straight drop in front of the ear; every view (front included) is cut from it and filled and
+inked round once, so front and turned views cannot disagree and no line can sit inside the hair. Every new film's bob
+is solid (people.BEFORE_BOB lists the films before, which keep theirs). The front keeps its shape (under 4% differs:
+the old ring inside the front is gone, the ends finish level and rounded). Check: bob3d.faults (each turned view
+against the front: fringe line height, hair both sides of the face, ends at the same length, no ink or skin inside the
+hair); kittest solid_bob (flags the old bob's faults Sam saw, passes the solid one). Reference photos:
+notes/learn/bob-3d/refs (front x2, side; Wikimedia refused). Sent review/dwpd/coach-bob-solid.png (close-ups at 0, 45,
+90, 135, 180 and the full figures). Chat 2's bob patches (people_turned 'bob' hl 0.15, far strip, laid-again fall;
+people_famous._turned_long bob/over) STAY: only the films before the solid bob draw them (Blessed and Protest Tiers'
+posted bobs are saved films either way). Seen, not hair: from behind three-quarter the far jaw shows as a small flap
+below the hair, and a dark notch at the top of the near shoulder (body kit; were there before).
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist

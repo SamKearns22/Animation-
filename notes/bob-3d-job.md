@@ -1,5 +1,7 @@
 # 3D bob haircut: a kit job, then DWP'd carries on (Sam's 1 Y, 2 Dec 2026)
 
+**DONE (chat 3, 2 Dec):** steps 1-5, see notes/dwpd.md "Solid bob". Next: DWP'd items 2-4.
+
 Sam on the work coach's turned bob: "This angle is incorrect." then "No, it's terrible. Doesn't match at all. Looks
 weird." He chose: learn the bob as a solid 3D shape, then put it on her.
 Kind: kit job (process work, own cost line), then DWP'd Build. Opus, high effort.
