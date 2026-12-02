@@ -3,3 +3,8 @@
 ### 2026-12-02T09:27:08
 Yeah just use the subtitles I already have. These are The Patriot's dialogue in Patriot 5
 
+### 2026-12-02T12:25:17
+@"/root/.claude/uploads/f037b657-8534-5643-bf4f-6b9c274e4f0d/a2c39294-New_Recording_25.m4a" @"/root/.claude/uploads/f037b657-8534-5643-bf4f-6b9c274e4f0d/0be6cd54-New_Recording_26.m4a" @"/root/.claude/uploads/f037b657-8534-5643-bf4f-6b9c274e4f0d/6632fe9d-New_Recording_24.m4a" Guard and Tommo lines.
+
+Include, run through audio cleaning process, implement in animatic
+
