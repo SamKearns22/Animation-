@@ -507,13 +507,28 @@
   "save": "2c00a7b8"
  },
  "disgraced": {
-  "module": "disgraced_story",
+  "module": "disgraced",
+  "fn": "frame_at",
   "videos": [
+   "huwbris-vertical.mp4",
    "huwbris-story.mp4"
   ],
   "saves": {
+   "huwbris-vertical.mp4": "3915f282",
    "huwbris-story.mp4": "0479240c"
   },
-  "save": "0479240c"
+  "save": "3915f282"
+ },
+ "patriots5": {
+  "module": "patriots5",
+  "videos": [
+   "patriots5.mp4",
+   "patriots5-story.mp4"
+  ],
+  "saves": {
+   "patriots5.mp4": "3cb3b544",
+   "patriots5-story.mp4": "819a3cb3"
+  },
+  "save": "3cb3b544"
  }
 }

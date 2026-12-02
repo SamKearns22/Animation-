@@ -178,3 +178,6 @@ A new chat's start and re-learning cost 18% of the film (12.32% of a week over 3
 
 ## Checks (runs, faults, by kind)
 - quick check: 4 runs, 25 faults (drawing 14, SHOT CAST 7, guard2 1, kit inputs 1, officer 1, other 1)
+
+## After the film
+patriots5: 67.14% of a week, against the last 3 films' average 62.7% (crowd-pool 2.0, r7 30.94, proposal-route 155.07): 1.1x.
