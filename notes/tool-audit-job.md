@@ -41,7 +41,6 @@ just the legs. If the plan covers the refusal, say so to Sam.
   notes archived; Huwbris's record now lists its full video). Both redraw from saved copies and match. Estimate checked.
 - Sam's standing change (2 Dec): only the last 5 posted films must redraw (from saved copies); new films never touch old
   ideas or code. Last 5 (rolling): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Halo No-No (Milburn dropped off).
-- Rules that bite next: 86 (every tool a kittest), 13 (checks in the shared kit), 19 (one command, short printout).
 - Next (chat 2, Opus high): finish the survey (guides section by section, notes, 130 proposals, mounts/sizes/compare/
   housestyle, the kit list's 69 shared rows) into ONE list, notes/tool-audit-list.md (use / store, what replaced it,
   why); send Sam its plain version as a file (he may stop it); then stage 1 of the moves (older films' code and their
@@ -52,7 +51,8 @@ just the legs. If the plan covers the refusal, say so to Sam.
   claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
   claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now.
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: recorder = sys.monitoring PY_START (findings "Method"); kittest turned_heads_for_anyone fails on main.
+- For Claude: rules that bite next 86, 13, 19. Branch claude/bare-seated-body-kit (another chat, live 2 Dec: kit list,
+  kittests_body): merge it first in chat 2. Recorder = sys.monitoring PY_START (findings "Method"); kittest turned_heads_for_anyone fails on main.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
@@ -72,4 +72,4 @@ just the legs. If the plan covers the refusal, say so to Sam.
   7 Y a start-up / handover-end check: a film in work calling a registered old item is a fault (0.5%).
   8 N GitHub branches: leave (start-up lists only 7 days; deleting is hard to undo).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.88% of a week (2026-12-02)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.3% of a week (2026-12-02)
