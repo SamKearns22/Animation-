@@ -815,15 +815,12 @@ def draw(p, j, yaw, sp, scale=2):
         pb[(ob == 0) & (pb == BD.PART_IX['trousers'])] = BD.PART_IX['skin']    # the legs below it: skin or tights
         pb[ob == 1] = BD.PART_IX['vest']                                        # (the skirt's own part for the ink)
     ls = np.where(ab[..., 6] > 0.5, 1, np.where(ab[..., 6] < -0.5, 2, 0))
-    if bare:                                    # the bare kit: the two buttocks are two parts, split at the middle by
-        cz = (j['hipL'][2] + j['hipR'][2]) / 2  # where each dot lies (the weights blend across the cleft: no line),
-        cy = (j['hipL'][1] + j['hipR'][1]) / 2  # so the house line runs between them as between the legs (the cleft)
+    if bare:                                    # the bare kit: no line between the buttocks (Sam, 2 Dec, note 2: "The
+        cz = (j['hipL'][2] + j['hipR'][2]) / 2  # butt has a line that goes straight up the middle -- not needed"): the
+        cy = (j['hipL'][1] + j['hipR'][1]) / 2  # bottom is one soft mass, its two cheeks read by their outline
         cx = (j['hipL'][0] + j['hipR'][0]) / 2
         bot = (ob == 0) & (ab[..., 5] < cz - 15) & (ab[..., 4] > sp.get('cut_top', cy - KIT_WAIST) - 4)
-        if abs(math.sin(math.radians(yaw))) > 0.94:   # side on, the line between them lies along the back's own
-            bot[:] = False                      # outline: a double line (close-up, 2 Dec); one buttock shows
-        ls[bot] = np.where(ab[..., 3][bot] < cx, 1, 2)   # up to the waist: the line meets the waistband, never ends
-        #                                         in the open (stray_ink; on clothes it is the trousers' back seam)
+        ls[bot] = 0
         groin = ((ob == 0) & (ab[..., 5] > cz - 15) & (ab[..., 4] < cy + 60) & (ab[..., 5] < cz + 140)
                  & (np.abs(ab[..., 3] - cx) < GROIN_X) & (abs(math.sin(math.radians(yaw))) < 0.34))   # facing us
         ls[groin] = 0                           # no line up into the groin from between the thighs (it ended in the
@@ -1493,7 +1490,8 @@ def back_clip_faults(img, sp):
 # ------------------------------------------------------------------ the bare kit's measured check (Sam, 2 Dec 2026)
 BARE_TOP_ROUGH = 0.6     # the waist top's mean bend per dot (|second difference|, sheet dots): above it the top is torn
 BARE_TUCK = 8.0          # side view: the bottom's outline at the seat at least this far (units) in from its rearmost point
-BARE_CLEFT = 12          # from behind: at least this many dots of the line between the buttocks
+BARE_FOLD = 0.03         # from behind: each side's outline curves in at least this share of the bottom's width below
+                         # its widest, above the parting of the thighs (the old shelf: 0.01; the kit: 0.04)
 BARE_SPLAY = 1.12        # the knees this many times the hip joints' spacing apart (or more): splayed thighs
 BARE_SAG = 20.0          # side view: the thigh's underside this far (person units) lower past the seat's edge than on it
 
@@ -1502,8 +1500,8 @@ def bare_faults(img, sp, j=None, yaw=None):
     """The bare seated body kit's measured check, on the picture just drawn (LAST, from draw; the body alone, no seat
     drawn over it). It would have caught every fault on review/dwpd/bare-seated-now.jpg (kittest bare_seated_body):
       'torn waist'    the top edge jagged (mean bend per dot over the middle of the top);
-      'shelf bottom'  from the side, the bottom not curving in under itself onto the seat; from behind, no line
-                      between two buttocks;
+      'shelf bottom'  from the side, the bottom not curving in under itself onto the seat; from behind, the
+                      outline not curving back in under the buttocks (_under_fold);
       'splayed'       the knees further apart than the hips (3D, the joints drawn);
       'thigh sags'    side view: the thigh's underside over the seat sloping down towards the knee;
       'two tones'     a shadow tone on one leg side by side (leg_tone_faults).
@@ -1549,12 +1547,11 @@ def bare_faults(img, sp, j=None, yaw=None):
             LAST_BARE['tuck'] = tuck
             if tuck < BARE_TUCK:
                 out.append('shelf bottom: only %.0f units of round under the bottom at the seat' % tuck)
-    if abs(yaw) > 120:
-        cleft = L['between'] & (L['zk'] < hz) & (L['ky'] > hy - KIT_WAIST) & (L['ky'] < sy)
-        n = int(ndimage.binary_dilation(cleft, iterations=2).sum())
-        LAST_BARE['cleft'] = n
-        if n < BARE_CLEFT:
-            out.append('shelf bottom: no line between the buttocks from behind')
+    if abs(yaw) > 160:                          # from behind: round buttocks curve back in under themselves where they
+        fold = _under_fold(body)                # meet the thighs (the fold under each cheek); the shelf's sides ran
+        LAST_BARE['fold'] = fold                # straight down to its widest at the bottom edge (Sam, 2 Dec, note 2:
+        if fold < BARE_FOLD:                    # the line between the buttocks, this test's old measure, is gone)
+            out.append('shelf bottom: no curve in under the buttocks from behind (%.3f)' % fold)
     # splay (the joints drawn)
     kL, kR = V.knee_of(j, 'L'), V.knee_of(j, 'R')
     spread = abs(kR[0] - kL[0]) / max(1e-6, abs(j['hipR'][0] - j['hipL'][0]))
@@ -1586,6 +1583,29 @@ def bare_faults(img, sp, j=None, yaw=None):
     if not j.get('cross'):
         out += leg_tone_faults(img, sp)
     return out
+
+
+
+def _under_fold(body):
+    """From behind: how far the outline curves back in under the buttocks, as a share of the bottom's width (the mean of
+    both sides). Rows from the top down to where the thighs part (the silhouette splits in two): on each side, the
+    widest point, then the furthest the outline comes back in below it before the parting."""
+    rows = np.where(body.any(1))[0]
+    split = [bool(np.any(np.diff(np.where(body[r])[0]) > 2)) for r in rows]
+    lefts, rights = [], []
+    for i, r in enumerate(rows):
+        if all(split[i:i + 5]):                 # parted for good (a one-row nick in the outline is not the parting)
+            break
+        xs = np.where(body[r])[0]
+        lefts.append(xs[0])
+        rights.append(xs[-1])
+    if len(lefts) < 10:
+        return 0.0
+    lf, rt = np.array(lefts), np.array(rights)
+    il, ir = int(lf.argmin()), int(rt.argmax())
+    dl = float(lf[il:].max() - lf[il])
+    dr = float(rt[ir] - rt[ir:].min())
+    return (dl + dr) / 2 / max(1.0, float(rt.max() - lf.min()))
 
 
 LAST_BARE = {}
