@@ -65,3 +65,6 @@ Decrease shuffle sound by 50%
 
 Then run final render
 
+### 2026-12-02T14:39:49
+Why do they need redrawing?
+
