@@ -162,3 +162,5 @@ The "Find code" line, given in full in Plan, Build and A tool job (now once, at 
 - "## Film types (moved from CLAUDE.md, 10 Nov; the rules unchanged)" became "## Film types"
 
 | 96 | 2 Dec 2026 (Sam, Patriots 5): "Story posts shouldn't need checks as they are made from completed films." A story post (a scene cut from a finished film, FILM_story) skips the body check record, the critique and the could-not-test gates; the Hook Text place check stays. | `finish.py`, `humancheck.send_faults` |
+
+| 96 (added 2 Dec) | Sam: "Remove signoff, not needed for any story post." `finish.py`: a film name ending `_story` gets no sign-off card and takes no follow line. | `finish.py` |

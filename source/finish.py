@@ -292,7 +292,8 @@ def main():
     if why:
         __import__('override').refuse('finish REFUSED (could-not-test): ' + why)
     import follow_line                            # rule 52: the film's follow line on the sign-off (story/follow-lines.md)
-    follow = follow_line.line_for(name[0])
+    story = name[0].endswith('_story')            # rule 96 (Sam, 2 Dec): a story post carries no sign-off and takes no follow line
+    follow = None if story else follow_line.line_for(name[0])
     with tempfile.TemporaryDirectory() as tmp:
         step = src
         if not has_sound(step):                    # a silent film gets a silent track, so the sign-off's slurp can join on
@@ -311,7 +312,11 @@ def main():
             hooked = os.path.join(tmp, 'hooked.mp4')
             subprocess.run([sys.executable, os.path.join(HERE, 'hook_text.py'), step, hooked, hook] + extra, check=True)
             step = hooked
-        subprocess.run([sys.executable, os.path.join(HERE, 'signoff.py'), 'add', step, dst, follow], check=True)
+        if story:
+            import shutil
+            shutil.copy(step, dst)
+        else:
+            subprocess.run([sys.executable, os.path.join(HERE, 'signoff.py'), 'add', step, dst, follow], check=True)
     sys.path.insert(0, HERE)
     import humancheck                              # the finished video carries its clean render's body check record
     humancheck.copy_record(src, dst)               # (faults, names, critique): the send gate reads it (Change 1)
