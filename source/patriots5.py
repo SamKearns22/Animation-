@@ -73,25 +73,67 @@ SHOT_LEN = {n: b - a for n, a, b in SHOTS}
 SIGH = dict(inhale=(0.3, 1.3), exhale=(1.3, 2.5))           # shot 1: the breath in, then out and down
 POP = 2.55                                                   # shot 1: his head pops up into the window
 BLINK9 = 2.25                                                # shot 9: the other officer's one slow blink after "doing"
-LINES = [   # (who, shot, start and end in the shot): stand-in timing until Sam's recordings
-    dict(who='patriot', shot='1', text='Danny?', at=(3.0, 3.5)),
-    dict(who='tommo', shot='2', text='Boys? Is that you?', at=(0.55, 2.7)),
-    dict(who='patriot', shot='3', text="Yeah, boss, it's us.", at=(0.3, 1.5)),
+# Sam's recordings (2 Dec). 'audio' is the take; 'at' = (when his speech begins in the shot, estimate for the end);
+# pauses inside a take longer than 'cap' seconds are shortened so the line fits its shot (shots are locked).
+_PV, _GT = 'patriot-voice-2dec/take', 'patriots5-guard-tommo/rec'
+LINES = [
+    dict(who='patriot', shot='1', text='Danny?', at=(2.65, 3.6), audio=_PV + '1'),
+    dict(who='tommo', shot='2', text='Boys? Is that you?', at=(0.55, 2.7), audio=_GT + '24'),
+    dict(who='patriot', shot='3', text="Yeah, boss, it's us.", at=(0.3, 1.5), audio=_PV + '3'),
     dict(who='patriot', shot='4', text="Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you "
-                                       "out.", at=(0.3, 5.6)),
-    dict(who='tommo', shot='5', text="That's amazing, boys. What's the plan?", at=(0.3, 2.4)),
+                                       "out.", at=(0.3, 5.6), audio=_PV + '4'),
+    dict(who='tommo', shot='5', text="That's amazing, boys. What's the plan?", at=(0.25, 2.4), audio=_GT + '25'),
     dict(who='patriot', shot='6', text="We've been watching your videos, boss. We've got a plan. We've come up with a "
                                        "means of infiltration that's completely invisible to British authorities.",
-         at=(0.3, 8.7)),
-    dict(who='officer', shot='9', text='Uuuh, what are you doing?', at=(0.4, 2.0)),
-    dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.5, 2.6)),
+         at=(0.3, 8.7), audio=_PV + '5'),
+    dict(who='officer', shot='9', text='Uuuh, what are you doing?', at=(0.4, 2.0), audio=_GT + '26'),
+    dict(who='patriot', shot='10', text='Oh, uh. Allahu Akbar.', at=(0.15, 2.6), audio=_PV + '6'),
     # note 50 (Sam, 30 Nov, animatic 9): a new line after "Danny?". Kept last so every other line keeps its number
     # (word_at(n), word_times(n)); shot 1 is a second longer for it (4.2 -> 5.2), camera unchanged.
-    dict(who='patriot', shot='1', text='Danny Tommo?', at=(3.85, 4.65)),
+    dict(who='patriot', shot='1', text='Danny Tommo?', at=(3.75, 4.9), audio=_PV + '2', cap=0.12),
 ]
 DANNY2 = 9                                                   # note 50's line number
+import json as _json                                         # noqa: E402
+import mossad_audio as MA                                    # noqa: E402
+SR_A = MA.SR
+
+
+def _squeeze(x, stretches, cap):
+    """The take with each pause longer than cap cut down to cap; returns (audio, map of [(raw_t, new_t)] knots)."""
+    parts, knots, pos, new = [], [(0.0, 0.0)], 0.0, 0.0
+    for (a0, b0), (a1, b1) in zip(stretches[:-1], stretches[1:]):
+        gap = a1 - b0
+        if gap > cap:
+            cut_a, cut_b = b0 + cap / 2, a1 - cap / 2        # keep half the cap at each side of the silence
+            seg = x[int(pos * SR_A):int(cut_a * SR_A)]
+            parts.append(seg)
+            new += len(seg) / SR_A
+            knots += [(cut_a, new), (cut_b, new)]
+            pos = cut_b
+    seg = x[int(pos * SR_A):]
+    parts.append(seg)
+    knots.append((len(x) / SR_A, new + len(seg) / SR_A))
+    return np.concatenate(parts), knots
+
+
+def _warp(knots, t):
+    for (r0, n0), (r1, n1) in zip(knots[:-1], knots[1:]):
+        if t <= r1:
+            return n0 + (t - r0) * ((n1 - n0) / (r1 - r0) if r1 > r0 else 0)
+    return knots[-1][1]
+
+
 for _i, _ln in enumerate(LINES):
-    _ln.update(start=T0[_ln['shot']] + _ln['at'][0], end=T0[_ln['shot']] + _ln['at'][1], n=_i + 1)
+    _v = MA.line(_ln['audio'])
+    _st = MA.pauses(_v, 0.12)
+    _v, _kn = _squeeze(_v, _st, _ln.get('cap', 0.35))
+    _st = MA.pauses(_v, 0.12)
+    _ln['_voice'], _ln['_stretches'], _ln['_voice0'] = _v, _st, _st[0][0]
+    _w = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', _ln['audio'] + '.words.json')))['words']
+    _ln['_wt'] = [_warp(_kn, a) - _st[0][0] for a, _, _ in _w]       # each spoken word's start, from his first sound
+    _ln['_wn'] = len(_w)
+    _ln.update(start=T0[_ln['shot']] + _ln['at'][0], n=_i + 1)
+    _ln['end'] = _ln['start'] + _st[-1][1] - _st[0][0]
     _ln['_dur'] = _ln['end'] - _ln['start']
 # The acting check's rows (Sam, 29 Nov: "the acting notes ... have not been convincingly implemented"): each acting-
 # list row a person must visibly carry, measured on the drawing by source/actcheck.py (shot, who, talk|react, from, to).
@@ -137,8 +179,9 @@ def _bump(t, at, rise=0.12, hold=0.2, fall=0.2):
 import mouths                        # noqa: E402
 TRACK = {}
 for _ln in LINES:
+    _s0 = _ln['_stretches'][0][0]
     TRACK.setdefault(_ln['who'], []).extend((a + _ln['start'], b + _ln['start'], sh) for a, b, sh in
-                                            mouths.track(_ln['text'], [(0.0, _ln['_dur'])]))
+                                            mouths.track(_ln['text'], [(a - _s0, b - _s0) for a, b in _ln['_stretches']]))
 for _v in TRACK.values():
     _v.sort()                        # note 50's line sits last in LINES but second in time
 
@@ -148,6 +191,8 @@ def word_at(n, word):
     ln = LINES[n - 1]
     words = ln['text'].split()
     k = next(i for i, w in enumerate(words) if w.strip(',.?!').startswith(word))
+    if ln['_wn'] == len(words):                      # his real word times (Sam's recording)
+        return ln['start'] + ln['_wt'][k]
     syl = [mouths._syllables(w) for w in words]
     return ln['start'] + ln['_dur'] * sum(syl[:k]) / sum(syl)
 
@@ -156,6 +201,8 @@ def word_times(n, shot):
     """Shot-relative start of every word of line n (for moves.word_beat: the hands beat on the words)."""
     ln = LINES[n - 1]
     words = ln['text'].split()
+    if ln['_wn'] == len(words):
+        return [ln['start'] - T0[shot] + w for w in ln['_wt']]
     syl = [mouths._syllables(w) for w in words]
     return [ln['start'] - T0[shot] + ln['_dur'] * sum(syl[:k]) / sum(syl) for k in range(len(words))]
 
@@ -782,8 +829,17 @@ def frame_image(t):
 
 # ================================================================================================= sound and render
 def soundtrack():
-    """Silent until Sam records the voices (the subtitles carry the lines in the animatic)."""
-    return np.zeros(int((DUR + 0.3) * 48000))
+    """Sam's recorded voices (cleaned, levelled, long pauses shortened), mastered; no sound effects."""
+    n = int((DUR + 0.3) * SR_A)
+    mix = np.zeros(n)
+    for ln in LINES:
+        s0 = int((ln['start'] - ln['_voice0']) * SR_A)
+        v = ln['_voice']
+        a = max(0, -s0)
+        seg = v[a:a + max(0, n - s0 - a)]
+        mix[s0 + a:s0 + a + len(seg)] += seg
+    mix, _ = MA.master(mix, int(DUR * SR_A))
+    return mix
 
 
 def final(out, small=False, span=None):
