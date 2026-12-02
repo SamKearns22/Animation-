@@ -42,9 +42,8 @@ just the legs. If the plan covers the refusal, say so to Sam.
   Also: rule_proofs.json W17 for CLAUDE.md's 2 Dec draft-check rule (its missing entry stopped every handover).
 - Needs Sam: Y/N to plan 1-8. His answer returns to this chat, which builds 1-3 first (Opus medium if a new chat).
 - Next: on Y, 1 -> 2 -> 3 (with the DWP'd kittest) -> 4 -> 7, then 5 and 6 (each needs a long check run first).
-- Named, not this job: branches claude/wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny,
-  trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc, jolly-ramanujan-2lcl2o,
-  upbeat-dirac-w16tn9 (logs/settings only); handover faults for other jobs: freeze registry lacks huwbris-vertical,
+- Named, not this job: branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9
+  (logs/settings only); handover faults for other jobs: freeze registry lacks huwbris-vertical,
   patriots5-story, patriots5 videos; kittests_faces MAP stale; Disgraced's savings estimate to check (cost-spike-fix).
 - Open rule requests: none.
 - Cost: get_session gives no app cost figure for this chat (no usage field), so ledger.py appcost could not run; the Stop hook records the estimate.
