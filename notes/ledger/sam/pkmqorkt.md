@@ -33,3 +33,8 @@ Whilst that works, continue on the work
 ### 2026-12-02T18:35:35
 Could you make this character a bit younger looking, like make her sort of mid-30s? Currently I would say she looks kind of in her 50s. But yeah, the voice I'm aiming for the joke, she needs to be a bit younger.
 
+### 2026-12-02T18:55:49
+Y
+
+Make her hair from front on image apply to each side.
+
