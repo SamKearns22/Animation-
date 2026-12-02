@@ -105,6 +105,17 @@ people_famous._turned_long bob/over) STAY: only the films before the solid bob d
 posted bobs are saved films either way). Seen, not hair: from behind three-quarter the far jaw shows as a small flap
 below the hair, and a dark notch at the top of the near shoulder (body kit; were there before).
 
+## Chat 4 (2 Dec): Sam's staging note on the two-shot
+Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
+each turned three-quarter towards the other): "Poor placement. Screen character sits on left in chair, 3/4, coach
+sits on right 3/4, in the middle the desk between them at a side angle, positioning taking into account layout of
+social media screens, Jobcentre plus detailing around them. See reference for similar positioning showing dynamic 3/4
+figure interaction."
+Why it was missed: I worked the two-shot as a true plan (each one facing the other exactly), which forced the coach
+round towards the lens with the screen far behind her, instead of the stage convention Sam's picture shows: both at
+the same distance, each turned halfway between the other and the lens. Lesson for the board check: a two-shot of a
+conversation is the side-by-side three-quarter cheat unless Sam says otherwise, framed inside the app-safe area.
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
