@@ -51,6 +51,13 @@ of the hair in the three-quarter back view; a small notch at ear height on the b
 turned_heads_for_anyone FAILS on "Vance side and behind unchanged" but failed the same before these changes
 (checked with the changes put aside): not this chat's, left for the tool audit chat.
 
+Sam, 2 Dec: "Could you make this character a bit younger looking, like make her sort of mid-30s? ... the voice I'm
+aiming for the joke, she needs to be a bit younger." DONE: about 35: glossy brown bob (112 76 50), no reading glasses,
+narrower jaw, eyes a little bigger and more open, fuller lower lip, lashes, 'soft' (no eye bags, faint folds); bored
+mouth kept. Sent review/dwpd/coach-younger.jpg (full figures). OPEN, seen in a large close-up (her singles are close): a dark
+line runs round inside the hair over the fringe (front) and inside the fall (three-quarter, side); a step where the
+hair meets the cheek in the side view. Fix before her singles. Brief row 6 now reads "mid-30s" (Sam's change).
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
@@ -61,7 +68,7 @@ Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 | 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | |
 | 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | |
 | 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | |
-| 6 | WC: middle-aged white woman, jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
+| 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
 | 7 | DWP: sad, broken, pleading to be taken seriously. | |
 | 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | |
 | 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | |
