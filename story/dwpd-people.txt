@@ -1,8 +1,10 @@
-# coach: The work coach (Sam, 30 Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About 55: greying mousy bob, reading glasses, a plain office blouse under a navy cardigan-coloured jumper look.
+# coach: The work coach (Sam, 30 Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About 35 (Sam, 2 Dec: "make her sort of mid-30s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.
 body: 1.63 m, shoulders 142, head 64 x 96, neck 0.9, hem 470, build woman, arms 28, legs 1.0, woman
-skin: 236 196 172 | hair: bob, 150 128 104
-face: jaw_wide +, face_wide +, chin_long -, eye_open -0.04, brow_high -, mouth_wide -, brow_slope -
-eyes: 96 110 120 | lips: 182 120 116 | brows: 120 100 84, width 3.8, thick 0.05
-glasses: 70 60 56
+skin: 240 202 178 | hair: bob, 112 76 50
+face: jaw_wide -, chin_long -, eye_size 0.02, eye_open 0.02, lip_low +, brow_high -, mouth_wide -
+eyes: 96 110 120 | lips: 196 112 112 | brows: 120 100 84, width 3.8, thick 0.05
+lashes
+soft
 rest smile: -0.3
-outfit: blouse 214 196 204, no tie, trousers 44 48 66, shoes 40 38 40
+outfit: jumper 62 70 104, shirt 236 230 226, no tie, open collar, trousers 92 92 98, shoes 40 38 40
+extras: lanyard

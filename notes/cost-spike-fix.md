@@ -269,3 +269,9 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   own "Kit found" list (written yesterday) is left as it is: its plan stage is past and a live chat holds its notes.
 - Live film watch (The Patriot 5): 4.23% of a week spent over 2 chats against 15.4% estimated; "tool search" (looking
   through kit code and notes by hand) was 20-26% of each chat: the finder tools cover film code, not planning reads.
+
+## Estimate checked (2 Dec, tool audit chat 1: Sam said Patriots 5 is posted)
+- Film cost: did NOT hold for Patriots 5: 67% of a week (40 chats), against Open Wounds' 73%: about 8% off, not the
+  30-40% said. Held for Huwbris: 21% of a week (a two-person talking film). Grand Theft Autism (before the savings): 108%.
+- Notes rounds: partly held: 25 steps a note since 28 Nov (42 notes), against ~35 before and the 16-18 said.
+- Told to Sam plainly in the tool audit chat, 2 Dec.

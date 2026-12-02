@@ -213,3 +213,6 @@ A new chat's start and re-learning cost 15% of the film (10.67% of a week over 4
 ## Checks (runs, faults, by kind)
 - pre-flight: 2 runs, 9 faults (MOVE SIZE 4, critique 2, drawing 1, other 1, CAMERA FEEL 1)
 - quick check: 8 runs, 292 faults (drawing 199, caption 34, other 31, may 8, blair 7, benchmark 4, house style 4, plan 4, kit inputs 1)
+
+## After the film
+brexit-is-done: 73.12% of a week, against the last 3 films' average 62.7% (crowd-pool 2.0, r7 30.94, proposal-route 155.07): 1.2x.

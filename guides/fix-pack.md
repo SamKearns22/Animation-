@@ -56,4 +56,4 @@ need to learn to draw it, before asking Sam.
 ## At the end of the chat
 `python3 source/handover.py end --film FILM` (it now also checks the who-uses-this index and the MAPs), then
 `python3 source/notesteps.py report` (steps per note, for the before/after measure) goes in the handover's Done line,
-and `python3 source/ledger.py appcost FILM COST` with the app's own cost figure (get_session, this chat).
+and `python3 source/ledger.py appcost FILM COST --stage notes` with the app's own cost figure (get_session, this chat).

@@ -1,6 +1,20 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
+## Where things stand (handover, chat 3, 2 Dec)
+- **Done chat 3:** the coach's bob as one solid 3D haircut ("Solid bob" near the end); sheet sent
+  (review/dwpd/coach-bob-solid.png); kittest solid_bob passes. Sam's Y to her body shape (references/dwpd/coach-build.json).
+- **Next (chat 4, Build, Opus high):** items 2-4 of the list below: the set as a plan in metres from Sam's photos
+  (desk, modesty panel, blue cantilever chairs, monitor, bin, glass divider; rule 1), the coach seated typing (sitting
+  kit Desk) and the screen seated (SEAT_SP), the camera along the desk end (screen about 35 degrees off the lens, coach
+  three-quarter) proven on the shot board before any move (rule 11); then the screen's acting check (item 3). Leave
+  the bare seated body and tool audit chats' files alone.
+- **Branches named (not merged):** claude/tool-audit-chat2 (that chat's own work); logs only: claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
+  claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
+- **Open rule requests:** none. **Needs Sam:** his recordings of lines 1-12; his opening text (never suggest one).
+
+## Before (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
 Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
 - **Rules that bite next:** 74 (Sam: "Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them."), 11 (shot board before any move), 41 (arms: every arm ends in a hand; no end-on arm without the lens treatment).
 - **Done:** the screen character (cast sheet passed two critique hunts, sent); shirt and trousers and the turn towards her (sent); plan, shots and acting list (Sam: Y to all, plus shot 1b); estimate 15% recorded.
@@ -16,6 +30,81 @@ Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude
 - **Open rule requests:** none.
 - **For Claude:** `source/dwp_screen.py` MAP: `Rig(yaw, lean, pose, pose_r, seated)`, `LEAN` (Sam picked 3), `POSES` (down, open, up, hips, lap, chest, note), `FRONT_POSES`, `sheet`, `talk`, `seated`. Arms get one perspective scale per shoulder and fixed lengths 188/152 (the arm check). Spent on this film so far: about 2% after the character (Sam capped this chat at 2% more). Kit tests at the start skipped by Sam's Override (30 Nov).
 
+## Chat 2 (2 Dec): the seated legs, still open (S3)
+Sam's remark, 30 Nov: "We are still on 93% of my week :) maybe I'll just tell you when you're on 95%" (he will say when
+the week reaches 95%).
+Why the legs kept failing: the screen sat on the OLD flat seated legs (R7). The up-to-date sitting kit is the solid
+body (solid_seat.py; new films sit on it, kittest new_film_on_sitting_body). Done this chat: SEAT_SP now seat_solid
+'legs' (solid legs: knees level, real shoe shapes: S3c, S3d look fixed); the drawn chair seat moved up 78 to the seat
+the legs actually rest on and spans the kit seat's own depth (S3e). Not yet sent.
+STUCK (S3a, S3b): the solid legs' top is a ragged torn waist, and the bottom shows as a crumpled lump behind the thin
+lid in three-quarter and side views. A clean-cut waistband (solid_seat `cut_top`, kit y 380) was added but changed
+nothing: the per-dot height it tests (ab[..., 4]) is probably not in kit units, or the waist sits below 380.
+To unstick: print ab[..., 4] over the waist dots to find the right units; then cut there with the inked band. Then
+side by side with the kit's own seated person at yaws 0/35/70/90, every meeting point at full size, before sending.
+
+Why the old way was used (Sam asked, 2 Dec): (1) the kit finder's top answer for "seated lower body" was the old
+flat-legs row, which still said "on for every new film"; the solid body was one line in another section and never
+came up. FIXED: that row now opens "SUPERSEDED for new films" and points to solid_seat. (2) The switch to the solid
+body lives only in the cast-file loader (people.BODY_SPEC), so a hand-built character like the screen never got it,
+and views.seated_lower fell back to the old way with no warning. FIXED (Sam's Y, 2 Dec): views_b.seated_lower now
+refuses the old flat legs unless the spec carries seat_old (people.load stamps it for BEFORE_BODY films; castsheet's
+old-look check sets it); kittest old_seated_legs_refused (chat 1's spec is refused, Patriots 5's still draws).
+
+Sam, 2 Dec: "Just take the legs you've built already before for a male character. Spray them this colour. And stick
+the screen on top where the torso is. It's not so hard." DONE: SEAT_SP is Huw's own seated body from Disgraced
+(solid body), trousers and shoes recoloured, cut at the lid's bottom edge (cut_top in the pose's moved frame: the
+first try at 380 was above the body and cut nothing). Sent review/dwpd/seated-huw-legs.jpg. Small marks still seen at
+full size: a thin pale line along the waist just under the screen; two ink dots on the thighs (pocket corners?).
+
+Work coach (chat 2, 2 Dec): FIXED the bob turning into a bushy curly mass (people_turned: a bob's turned fall is
+straight; from behind the fall is laid again over the skull's ring line). FIXED the bib: outfit now a navy jumper over
+a blouse with an open collar, grey trousers. ADDED a lanyard (new kit extra 'lanyard', people_famous.lanyard: teal
+strap, clip, white ID card; front and turned, none from behind). Still seen close up: a faint diagonal line at the top
+of the hair in the three-quarter back view; a small notch at ear height on the bob from behind. Kittests: 7 passed;
+turned_heads_for_anyone FAILS on "Vance side and behind unchanged" but failed the same before these changes
+(checked with the changes put aside): not this chat's, left for the tool audit chat.
+
+Sam, 2 Dec: "Could you make this character a bit younger looking, like make her sort of mid-30s? ... the voice I'm
+aiming for the joke, she needs to be a bit younger." DONE: about 35: glossy brown bob (112 76 50), no reading glasses,
+narrower jaw, eyes a little bigger and more open, fuller lower lip, lashes, 'soft' (no eye bags, faint folds); bored
+mouth kept. Sent review/dwpd/coach-younger.jpg (full figures). OPEN, seen in a large close-up (her singles are close): a dark
+line runs round inside the hair over the fringe (front) and inside the fall (three-quarter, side); a step where the
+hair meets the cheek in the side view. Fix before her singles. Brief row 6 now reads "mid-30s" (Sam's change).
+
+Sam, 2 Dec: "Make her hair from front on image apply to each side." DONE: the bob's turned fall has straight sides
+(no flare, people_famous._turned_long bob=True), ends at the jaw like the front, and the fringe comes down to the
+brows in the turned views (people_turned STYLES 'bob' hl 0.15, was -0.12; also changes Blessed and Protest Tiers'
+turned bobs, posted: their saved films are untouched). The fall is laid again over the hair's top from 30 degrees
+round (its edge inked only below the ear, under 120). STUCK: thin lines still show INSIDE the hair close up (front: a
+ring round inside the bob; three-quarter: a line down the cheek side; back three-quarter: a diagonal at the top).
+They are the top-of-hair mass outline (turnhead.hair inks its own shape) where it lies over the hanging fall. To
+unstick: draw the top and the fall unlined, then ink only the outer edge of the two together (their joined mask).
+Sent review/dwpd/coach-hair-all-sides.jpg.
+
+Sam, 2 Dec, on the three-quarter view: "This angle is incorrect." Then, on the fix (far-side strip under the top,
+straight fringe edge): "No, it's terrible. Doesn't match at all. Looks weird." HONEST STATE: patching the turned
+haircut piece by piece by eye (top shape, hanging part, a far strip, each per angle) does not carry the front bob
+round. What it needs (rule: say so, do not keep patching): reference photos of a straight bob with a fringe from front,
+three-quarter, side, back three-quarter and back; and the bob built ONCE as a 3D shape (like the solid body) that every
+view is cut from, so the front and the turned views cannot disagree. Then a check: each turned view compared with the
+front for the same parts (fringe line, both side curtains, length to the jaw). The patches from this chat are still in
+people_turned / people_famous (bob only): the next chat decides whether to keep any once the 3D bob exists.
+
+Solid bob (chat 3, 2 Dec, Sam's "1 Y"): DONE. The coach's bob is built ONCE as a 3D haircut round the kit head
+(source/bob3d.py): its sizes read off the people kit's front bob, the hair hanging straight below the temples, the
+side hair's front edge a straight drop in front of the ear; every view (front included) is cut from it and filled and
+inked round once, so front and turned views cannot disagree and no line can sit inside the hair. Every new film's bob
+is solid (people.BEFORE_BOB lists the films before, which keep theirs). The front keeps its shape (under 4% differs:
+the old ring inside the front is gone, the ends finish level and rounded). Check: bob3d.faults (each turned view
+against the front: fringe line height, hair both sides of the face, ends at the same length, no ink or skin inside the
+hair); kittest solid_bob (flags the old bob's faults Sam saw, passes the solid one). Reference photos:
+notes/learn/bob-3d/refs (front x2, side; Wikimedia refused). Sent review/dwpd/coach-bob-solid.png (close-ups at 0, 45,
+90, 135, 180 and the full figures). Chat 2's bob patches (people_turned 'bob' hl 0.15, far strip, laid-again fall;
+people_famous._turned_long bob/over) STAY: only the films before the solid bob draw them (Blessed and Protest Tiers'
+posted bobs are saved films either way). Seen, not hair: from behind three-quarter the far jaw shows as a small flap
+below the hair, and a dark notch at the top of the near shoulder (body kit; were there before).
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
@@ -26,7 +115,7 @@ Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 | 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | |
 | 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | |
 | 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | |
-| 6 | WC: middle-aged white woman, jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
+| 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
 | 7 | DWP: sad, broken, pleading to be taken seriously. | |
 | 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | |
 | 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | |
@@ -132,3 +221,5 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 11 | screen | two-shot | - | arms drop | the drop |
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.42% of a week (2026-12-02)

@@ -755,6 +755,1064 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-02",
+   "chat": "4f3a9b8b",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.18,
+   "src": "estimate",
+   "sid": "session_01U3pKQycUY7vaESpkmQoRkt",
+   "steps": 165,
+   "hist_k": 242,
+   "kinds": {
+    "film-file search": 0.3,
+    "tool search": 23.9,
+    "page.py": 1.6,
+    "renders": 1.8,
+    "pictures": 13.9,
+    "app tools (chats, files sent)": 1.4,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "running checks and tools": 1.2,
+    "Claude's words (thinking and writing)": 33.9,
+    "start-up reading": 19.1,
+    "messages and reminders": 1.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 95,
+    "whole-file .py read": 0,
+    "page.py": 5,
+    "routine": 0,
+    "renders": 13,
+    "pictures": 37,
+    "other": 29
+   },
+   "split": {
+    "usd": 7.9889,
+    "total": 7.9889,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 36.2,
+     "start-up floor": 23.0,
+     "Claude's words": 22.2,
+     "new writes": 18.5
+    },
+    "origins": {
+     "Claude's words": 40.8,
+     "start-up floor": 23.0,
+     "result: tool search": 19.0,
+     "result: pictures": 12.2,
+     "messages and reminders": 2.3,
+     "result: page.py": 1.5,
+     "result: other": 0.9,
+     "result: renders": 0.1,
+     "result: film-file search": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.0,
+     "thinking": 13.0,
+     "writing code": 12.8,
+     "looking at pictures": 12.2,
+     "commands": 7.5,
+     "reading kit code": 6.6,
+     "start-up and handover tools": 5.1,
+     "writing notes": 3.8,
+     "reading notes": 3.6,
+     "messages to Sam": 3.0,
+     "reading guides": 2.9,
+     "running checks and tools": 2.2,
+     "our hooks (start-up, checks after each step)": 1.5,
+     "app tools (chats, files sent)": 0.8,
+     "helper and chat prompts": 0.7,
+     "the app's notices and reminders": 0.6,
+     "renders": 0.2,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "background-job notices": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 17,
+    "work_pct": 0.21,
+    "reads": [
+     [
+      "notes/dwpd.md",
+      2.6,
+      0.0956
+     ],
+     [
+      "source/dwp_screen.py",
+      2.1,
+      0.0736
+     ],
+     [
+      "source/solid_seat.py",
+      2.0,
+      0.0684
+     ],
+     [
+      "/tmp/dw/seated.jpg",
+      1.6,
+      0.0572
+     ],
+     [
+      "notes/next-chat-prompt.md",
+      1.4,
+      0.0519
+     ],
+     [
+      "source/kittests_faces.py",
+      1.1,
+      0.0367
+     ],
+     [
+      "guides/kit-catalogue.md",
+      1.1,
+      0.0367
+     ],
+     [
+      "source/page.py",
+      1.0,
+      0.0359
+     ],
+     [
+      "source/views_b.py",
+      0.4,
+      0.0132
+     ],
+     [
+      "notes/ledger/sam/pkmqorkt.md",
+      0.3,
+      0.0126
+     ],
+     [
+      "notes/ledger/sam/wxb8eykz.md",
+      0.0,
+      0.0007
+     ],
+     [
+      "notes/ledger/sam/koumxycw.md",
+      0.0,
+      0.0007
+     ]
+    ],
+    "base_pct": 20.2
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 2
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "film notes": 11,
+     "shared:dwp_screen.py": 14,
+     "shared:handover.py": 2,
+     "other": 15,
+     "shared:solid_seat.py": 6,
+     "shared:kittests_faces.py": 3,
+     "shared:views_b.py": 3,
+     "shared:pose_test.py": 1,
+     "shared:people.py": 4,
+     "shared:plainwords.py": 2,
+     "guides": 2,
+     "shared:notesteps.py": 5,
+     "shared:film_engine.py": 1,
+     "shared:castsheet.py": 4,
+     "shared:kittests.py": 7,
+     "shared:people_turned.py": 6,
+     "shared:people_famous.py": 3,
+     "shared:people_parts.py": 3,
+     "shared:agelines.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git log --oneline -5 && python3 source/branches.py scan ",
+      "",
+      1797
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/ledger/sam/pkmqorkt.md notes/handover*",
+      "DMP",
+      "",
+      1359
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/next-chat-prompt.md notes/dwpd.md",
+      "cat notes/next-chat-prompt.md | head -80; echo ----; wc -l notes/dwpd.md; head -",
+      "",
+      11223
+     ],
+     [
+      4,
+      "other",
+      "shared:dwp_screen.py",
+      "notes/dwpd.md source/dwp_screen.py source/handover.py",
+      "sed -n 120,134p notes/dwpd.md; git log --oneline -15 --all -- notes/dwpd.md sour",
+      "",
+      4749
+     ],
+     [
+      5,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start --film dwpd 2>&1 | head -150",
+      "",
+      343
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/ledger/sam/*.md",
+      "dwp\\|seated",
+      "",
+      1289
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/ledger/sam/wxb8eykz.md notes/ledger/sam/koumxycw.md",
+      "dwp\\|DWP",
+      "",
+      165
+     ],
+     [
+      8,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaATy5k9YRd3wXb8eykz --film dwpd 2>",
+      "",
+      13671
+     ],
+     [
+      9,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "mkdir -p /tmp/dw && time python3 source/dwp_screen.py seated /tmp/dw/seated.jpg ",
+      "",
+      126
+     ],
+     [
+      12,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "def seated\\|def _seated\\|def draw\\|SEAT_H\\s*=\\|LAP\\s*=\\|BOT\\s*=",
+      "",
+      5336
+     ],
+     [
+      14,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/*.py source/solid_seat guides/kit-catalogue.md",
+      "seat_solid",
+      "",
+      6314
+     ],
+     [
+      15,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py guides/kit-catalogue.md source/solid_seat.py",
+      "^def \\|mode",
+      "",
+      8432
+     ],
+     [
+      16,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/solid_seat.py",
+      "sed -n 327,345p source/views_b.py; sed -n 517,535p source/solid_seat.py",
+      "",
+      3039
+     ],
+     [
+      17,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "sed -i \"s/^SEAT_SP = dict(trousers=TROUSERS, shoe=SHOE, seat_r7=True, figure='ma",
+      "",
+      336
+     ],
+     [
+      18,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "SKIN\\s*=",
+      "",
+      45
+     ],
+     [
+      22,
+      "other",
+      "shared:pose_test.py",
+      "source/pose_test.py",
+      "^def ",
+      "",
+      2872
+     ],
+     [
+      24,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^import\\|^from\\|^def _view\\|^F\\s*=\\|^class Cam",
+      "",
+      556
+     ],
+     [
+      27,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/dwp_screen.py",
+      "def _view",
+      "",
+      3185
+     ],
+     [
+      28,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py",
+      "sed -n 696,740p source/solid_seat.py",
+      "",
+      3465
+     ],
+     [
+      29,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/dwp_screen.py",
+      "SEAT_SP = ",
+      "",
+      106
+     ],
+     [
+      31,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "y0, fl = LAP, LAP + SEAT_H\\|z0, z1 = LAP_DZ - 100",
+      "",
+      352
+     ],
+     [
+      37,
+      "other",
+      "shared:dwp_screen.py",
+      "notes/dwpd.md source/dwp_screen.py source/solid_seat.py notes/ledger/sam/pkmqork",
+      "python3 - <<'EOF' p='notes/dwpd.md' s=open(p).read() add=''' ## Chat 2 (2 Dec): ",
+      "",
+      214
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      135
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      96
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "story/dwp-screen-page.md notes/logs/dwp-screen-show.log story/dwp-screen-page-sh",
+      "head -5 story/dwp-screen-page.md; git add notes/logs/dwp-screen-show.log story/d",
+      "",
+      267
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      31
+     ],
+     [
+      43,
+      "other",
+      "shared:people.py",
+      "guides/kit-catalogue.md source/people.py source/catalogue.py notes/dwpd.md",
+      "Seated lower body\\|seat_solid\\|solid_seat",
+      "",
+      3514
+     ],
+     [
+      44,
+      "other",
+      "shared:solid_seat.py",
+      "guides/kit-catalogue.md source/solid_seat.py source/views.py source/catalogue.py",
+      "python3 - <<'EOF' p='guides/kit-catalogue.md' s=open(p).read() old=\"| Seated low",
+      "",
+      427
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/dwpd.md guides/kit-catalogue.md",
+      "\ns=s.replace(\"Kind: film. Acting notes sent\", add+\"\\nKind: film. Acting notes se",
+      "",
+      28
+     ],
+     [
+      46,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py notes/logs/plainwords.log",
+      "cat > /tmp/dw/m2.txt <<'EOF' There were two reasons, and both were faults in how",
+      "",
+      16
+     ],
+     [
+      48,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "create_session\\|open the next chat\\|opening a chat",
+      "",
+      724
+     ],
+     [
+      49,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md notes/check-audit* notes/system",
+      "sed -n 250,268p guides/film-quality-rules.md; sed -n 111,117p guides/job-packs.m",
+      "",
+      2810
+     ],
+     [
+      52,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "printf '%s\\n' \"The new chat is open and working: \\\"Tool audit: in use, out of us",
+      "",
+      16
+     ],
+     [
+      53,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/views_b.py source/people.py source/views*.py",
+      "'film'\\]\\|sp.get('film')\\|\\['film'\\] =",
+      "",
+      1634
+     ],
+     [
+      54,
+      "other",
+      "shared:film_engine.py",
+      "source/views*.py source/film_engine.py source/people.py source/*.py",
+      "CURRENT_FILM\\|views.FILM\\|V.FILM\\b\\|^FILM = ",
+      "",
+      764
+     ],
+     [
+      55,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests.py source/pose_test.py source/*.py",
+      "seat_r7",
+      "",
+      1029
+     ],
+     [
+      56,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests.py",
+      "sed -n 728,745p source/castsheet.py; sed -n 170,180p source/kittests.py; python3",
+      "",
+      1242
+     ],
+     [
+      57,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/people.py source/castsheet.py source/kittests.py source",
+      "^def \\|@test",
+      "",
+      47
+     ],
+     [
+      58,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "usage\\|python3\\|argv",
+      "",
+      339
+     ],
+     [
+      59,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 537,572p source/kittests.py | head -30",
+      "",
+      1749
+     ],
+     [
+      60,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 580 python3 source/kittests.py --changed HEAD 2>&1 | tail -25",
+      "",
+      24
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import kittests as K print(",
+      "",
+      201
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 590 python3 source/kittests.py --names seated_r7_switch,seated_r7_look,n",
+      "",
+      158
+     ],
+     [
+      63,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_faces.py'; s=open(p).read() anchor=\"@test\\n",
+      "",
+      80
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "sed -i \"s/ old = people.load('milburn')\\n/X/\" source/kittests_faces.py && python",
+      "",
+      80
+     ],
+     [
+      66,
+      "other",
+      "shared:views_b.py",
+      "notes/dwpd.md source/views_b.py source/people.py source/castsheet.py source/kitt",
+      "python3 - <<'EOF' p='notes/dwpd.md'; s=open(p).read() old=\"\"\"OPEN: a guard there",
+      "",
+      78
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "git status | head -3; git fetch origin claude/create-claude-md-oe8z4g 2>&1|tail ",
+      "",
+      354
+     ],
+     [
+      69,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^BOT\\s*=",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^BOT\\b\\|^BOT =",
+      "",
+      198
+     ],
+     [
+      72,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "sed -i \"s/seat_solid='legs', skin=SKIN, cut_top=BOT + 4)/seat_solid='body', skin",
+      "",
+      31
+     ],
+     [
+      77,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "python3 - <<'EOF' p='source/dwp_screen.py'; s=open(p).read() old=[l for l in s.s",
+      "",
+      31
+     ],
+     [
+      81,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py notes/dwpd.md source/solid_seat.py",
+      "mkdir -p review/dwpd && python3 source/dwp_screen.py seated review/dwpd/seated-h",
+      "",
+      355
+     ],
+     [
+      82,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/solid_seat.py",
+      "git add -A source/dwp_screen.py source/solid_seat.py notes/ && git commit -qm \"D",
+      "",
+      31
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      86,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import people as P o=P.loa",
+      "",
+      2389
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -5 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      89,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/body.py",
+      "def _setup",
+      "",
+      889
+     ],
+     [
+      90,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py",
+      "python3 source/notesteps.py note \"Show Tony's seated lower body\" >/dev/null 2>&1",
+      "",
+      31
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A -- . ':!review' && git commit -qm \"Logs an",
+      "",
+      27
+     ],
+     [
+      99,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/solid_seat.py",
+      "python3 source/notesteps.py note \"Bare male seated lower body, reusable, recolou",
+      "",
+      1005
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/bare && cat > /tmp/bare/look.py <<'EOF' import sys; sys.path.inser",
+      "",
+      31
+     ],
+     [
+      102,
+      "other",
+      "shared:solid_seat.py",
+      "notes/bare-seated-body-job.md guides/job-packs.md guides/pose-kits.md source/sol",
+      "s build, made by /tmp code: solid_seat.pose\nwith cloth=False, mode ",
+      "",
+      31
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A -- . ':!review' && git commit -qm \"Logs (D",
+      "",
+      151
+     ],
+     [
+      107,
+      "film",
+      "after show",
+      "story/dwpd-people.txt source/people.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      922
+     ],
+     [
+      110,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "bob",
+      "",
+      305
+     ],
+     [
+      111,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "def \\|long\\b",
+      "",
+      4152
+     ],
+     [
+      114,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/people_face*.py source/*.py",
+      "def _turned_long",
+      "",
+      1039
+     ],
+     [
+      117,
+      "other",
+      "shared:people.py",
+      "source/people.py story/*-people.txt",
+      "jumper\\|cardigan\\|'blouse'\\|collar",
+      "",
+      3179
+     ],
+     [
+      120,
+      "film",
+      "after show",
+      "source/people*.py guides/kit-catalogue.md story/dwpd-people.txt",
+      "lanyard",
+      "",
+      31
+     ],
+     [
+      121,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/people.py",
+      "def zip_top",
+      "",
+      3788
+     ],
+     [
+      122,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py",
+      "def crucifix",
+      "",
+      977
+     ],
+     [
+      126,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "'workwear', 'pattern'\\|'tank', 'workwear'",
+      "",
+      96
+     ],
+     [
+      131,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "sed -n 100,170p source/people_turned.py",
+      "",
+      5039
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import kittests as K print",
+      "",
+      313
+     ],
+     [
+      135,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 590 python3 source/kittests.py --names turned_parts_kept,turned_heads_fo",
+      "",
+      582
+     ],
+     [
+      136,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "kittests\\|FAIL",
+      "",
+      471
+     ],
+     [
+      137,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "kittests\\|FAIL",
+      "",
+      470
+     ],
+     [
+      138,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "python3 - <<'EOF' p='notes/dwpd.md'; s=open(p).read() add='''Work coach (chat 2,",
+      "",
+      31
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "python3 -c \" from PIL import Image im=Image.open('/tmp/wc/sheet6.jpg'); im.crop(",
+      "",
+      31
+     ],
+     [
+      143,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/people.py story/*-people.txt",
+      "age\\b\\|'age'\\|wrinkle\\|lines:",
+      "",
+      1268
+     ],
+     [
+      146,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py source/face_avg*.py",
+      "age_lines\\|'lines'\\|eye_bags\\|nasolab\\|crow",
+      "",
+      1929
+     ],
+     [
+      147,
+      "other",
+      "film notes",
+      "story/*-people.txt",
+      "build woman",
+      "",
+      649
+     ],
+     [
+      148,
+      "other",
+      "film notes",
+      "story/grand-theft-autism-people.txt",
+      "build woman",
+      "",
+      622
+     ],
+     [
+      151,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      153,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse*.py source/faces.py",
+      "smile line\\|laugh line\\|nasolabial\\|crow\\|cheek line\\|fold",
+      "",
+      1456
+     ],
+     [
+      155,
+      "other",
+      "shared:agelines.py",
+      "source/agelines.py source/people.py source/people_parts.py",
+      "agelines\\|age_lines\\|'age'",
+      "",
+      2144
+     ],
+     [
+      156,
+      "other",
+      "shared:agelines.py",
+      "source/*.py source/agelines.py",
+      "agelines\\.\\|AL\\.draw\\|import agelines",
+      "",
+      571
+     ],
+     [
+      157,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py source/faces.py",
+      "cheek\\b\\|cheeks\\|'soft'\\|== 'soft'\\|smile_lines\\|mouth_lines",
+      "",
+      1811
+     ],
+     [
+      158,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "sed -n 355,395p source/people_parts.py",
+      "",
+      2138
+     ],
+     [
+      159,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "python3 -c \" from PIL import Image a=Image.open('/tmp/wc/y2.jpg').crop((60,160,9",
+      "",
+      31
+     ],
+     [
+      161,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "python3 -c \" from PIL import Image Image.open('/tmp/wc/y2.jpg').crop((60,160,960",
+      "",
+      31
+     ],
+     [
+      164,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/people_famous.py",
+      "def _turned_long",
+      "",
+      2306
+     ],
+     [
+      169,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      171,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "style == 'bob' and yaw",
+      "",
+      121
+     ],
+     [
+      173,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/people_turned.py",
+      "\nnew=",
+      "",
+      1
+     ],
+     [
+      177,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/turnhead.py",
+      "^import.* as TH\\|^TH\\b\\|import turnhead",
+      "",
+      2603
+     ],
+     [
+      178,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "\ns=s.replace(\"Kind: film. Acting notes sent\", add+\"\\nKind: film. Acting notes se",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -793,6 +1851,20 @@
    "name": "final",
    "pct": 1.0,
    "done": null
+  }
+ ],
+ "cost_log": [
+  {
+   "date": "2026-12-02",
+   "spent": 4.42
+  },
+  {
+   "date": "2026-12-02",
+   "spent": 4.42
+  },
+  {
+   "date": "2026-12-02",
+   "spent": 4.42
   }
  ]
 }

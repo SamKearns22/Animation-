@@ -16250,7 +16250,48 @@
    "notes": 3,
    "repeats": [
     "Jason from behind: tube arm, blob hand, brown-blob head (F1/F5/F7 again) | the back-view check told us to move the camera instead of naming what the drawing lacks"
-   ]
+   ],
+   "steps": 6,
+   "hist_k": 101,
+   "kinds": {
+    "tool search": 11.1,
+    "other": 88.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 4,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.3551,
+    "total": 0.3551,
+    "floor_k": 95,
+    "blocks": {
+     "start-up floor": 76.7,
+     "new writes": 13.1,
+     "Claude's words": 9.7,
+     "carried history": 0.5
+    },
+    "origins": {
+     "start-up floor": 76.7,
+     "Claude's words": 12.2,
+     "result: tool search": 9.5,
+     "messages and reminders": 1.6
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 95,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [],
+    "base_pct": 24.2
+   }
   },
   {
    "date": "2026-11-22",
@@ -24909,7 +24950,100 @@
    "notes": 2,
    "repeats": [
     "neck from behind into the hairline | a full-size look at every head view, and a check that the head drawing is never cut by his own neck"
-   ]
+   ],
+   "steps": 32,
+   "hist_k": 144,
+   "kinds": {
+    "tool search": 16.4,
+    "whole-file .py read": 0.6,
+    "renders": 4.5,
+    "pictures": 3.6,
+    "other": 74.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 18,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 7,
+    "other": 5
+   },
+   "split": {
+    "usd": 2.2638,
+    "total": 2.2638,
+    "floor_k": 96,
+    "blocks": {
+     "start-up floor": 57.6,
+     "Claude's words": 18.4,
+     "new writes": 17.0,
+     "carried history": 7.0
+    },
+    "origins": {
+     "start-up floor": 57.6,
+     "Claude's words": 26.0,
+     "result: tool search": 12.6,
+     "result: pictures": 2.7,
+     "messages and reminders": 0.8,
+     "result: other": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 57.6,
+     "writing code": 9.8,
+     "thinking": 9.7,
+     "reading kit code": 7.8,
+     "commands": 5.2,
+     "looking at pictures": 2.7,
+     "reading notes": 1.6,
+     "other commands": 1.2,
+     "renders": 1.1,
+     "start-up and handover tools": 1.0,
+     "writing notes": 0.9,
+     "messages and reminders": 0.8,
+     "messages to Sam": 0.3,
+     "running checks and tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 96,
+    "work_step": 17,
+    "work_pct": 0.43,
+    "reads": [
+     [
+      "source/bench_move.py",
+      4.0,
+      0.0483
+     ],
+     [
+      "notes/bench/sam-notes/dressed-neck-back-hairline.jpg",
+      1.6,
+      0.0203
+     ],
+     [
+      "notes/bench/sam-notes/dressed-neck-side-jagged.jpg",
+      1.6,
+      0.0203
+     ],
+     [
+      "notes/bench/sam-notes/dressed-head-turn-2s.png",
+      1.6,
+      0.0203
+     ],
+     [
+      "source/bench_draw.py",
+      1.2,
+      0.0148
+     ],
+     [
+      "source/lying_flat.py",
+      0.7,
+      0.0082
+     ]
+    ],
+    "base_pct": 23.7
+   }
   },
   {
    "date": "2026-11-23",
@@ -30097,5 +30231,6 @@
    "at": "2026-11-23T08:37+00:00",
    "faults": 5
   }
- ]
+ ],
+ "compare": "grand-theft-autism: 108.34% of a week, against the last 3 films' average 25.2% (protest-tiers 34.48, milburn 32.85, one-route-kit 8.14): 4.3x. OVER 1.5x: the next chat finds why before any film work."
 }
