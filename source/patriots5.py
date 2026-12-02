@@ -154,7 +154,7 @@ FACE_ASKED = [('1', 'patriot', POP - 0.1, POP + 1.5, 'note 25 (Sam, 29 Nov): "Gi
                'up"; they settle after 0.9 s')]   # actcheck.face_faults: saucer eyes allowed only where Sam asked
 ALLOWED_POPS = [('patriot', POP - 0.1, POP + 0.25, 'his head rises into the window from behind the sill, hidden by the '
                  'wall below it (the screenplay beat; seen frame by frame, chat 17)')]
-HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0})   # Sam's words (28 Nov); above the window (KEEP_CLEAR)
+HOOK = ('Danny Tommo Prison Break', {'y': 300, 'until': 3.0, 'tilt': -7})   # Sam's words (28 Nov); the diagonal card (rule 75, Sam 2 Dec); above the window (KEEP_CLEAR)
 KEEP_CLEAR = [("the cell window (the Patriot's head pops up in it)",
                lambda t: (330, 560, 750, 900) if t < SHOTS[0][2] else None)]
 
