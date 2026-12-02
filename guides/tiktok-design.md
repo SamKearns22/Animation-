@@ -142,5 +142,9 @@ No title by default (Sam, 15 Oct); the Hook Text opens the film instead. When Sa
   (the person, place or news story), said as checked or unchecked. No #animation, #fyp or joke tags, none that give
   away the twist. Sam names the news story with each screenplay (recorded in the brief checklist). Evidence:
   `research/tiktok-posting-research.md` section 7; why (views log): `story/metrics.md`.
+  **Start the candidate list from the film itself (Sam, 2 Dec, Patriots 5: "why did you miss #DannyTommo"):** the first
+  candidates are the names in the Hook Text and the screenplay (the person, the story), searched as tags before any
+  generic UK or comedy tag. Then check each tag's newest posts (the post-search provider; TikTok's own tag pages are
+  closed to the tools): every post carries the tag, the newest are from the last few days, and typical views.
 - Reply to comments in the first hour. Keep the next video ready within 24-48 hours.
 - X gets the original widescreen version.
