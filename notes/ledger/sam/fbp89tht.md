@@ -23,3 +23,6 @@ Analyse why this communication tool is breaking and sending two messages unneces
 ### 2026-12-02T14:19:38
 Y to all, test, make it universal throughout this project.
 
+### 2026-12-02T14:28:15
+I'm not satisfied with the lazy answer about the two animatics. Break down the time difference in actual detail.
+
