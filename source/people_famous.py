@@ -327,7 +327,7 @@ def _scr(f, psi, v):
     return f.cx + float(X) * TH.H, f.top + v * TH.H
 
 
-def _turned_long(p, f, colour, length=1.85, wavy=True):
+def _turned_long(p, f, colour, length=1.85, wavy=True, bob=False, over=False):
     """His curls from the side and behind: hanging from the back of the skull, over the ear and the nape, down past
     the shoulders (v 1.9); from three-quarter front a strip also shows past the far cheek."""
     H = TH.H
@@ -340,13 +340,16 @@ def _turned_long(p, f, colour, length=1.85, wavy=True):
     wv = (lambda pts, sd: waves(pts, 11, 80, out=-1.0, seed=sd, step=5)) if wavy else \
         (lambda pts, sd: waves(pts, 2.5, 220, out=-1.0, seed=sd, step=5))   # straight hair (18 Nov): as the front hangs
     # a full mass of curls, not a narrow band (hunt 1, 12 Nov: from the side it read as a plait)
-    back = [(near[v] - H * (0.06 + 0.3 * max(0.0, v - top_v)), f.top + v * H) for v in vs if v <= 0.75]
+    fl, ff = (0.06, 0.03) if bob else (0.3, 0.12)    # a bob (DWP'd's coach, Sam 2 Dec: "Make her hair from front on
+    #                                                  image apply to each side"): straight sides as from the front, no flare
+    back = [(near[v] - H * (0.06 + fl * max(0.0, v - top_v)), f.top + v * H) for v in vs if v <= 0.75]
     bx = back[-1][0]
-    back += [(bx - H * 0.12, f.top + 1.3 * length / 1.85 * H), (bx - H * 0.04, f.top + length * H)]
+    mid = 0.01 if bob else 0.12
+    back += [(bx - H * mid, f.top + 1.3 * length / 1.85 * H), (bx - H * 0.04, f.top + length * H)]
     if yaw >= 180:
-        front = [(far[v] + H * (0.03 + 0.12 * max(0.0, v - top_v)), f.top + v * H) for v in vs if v <= 0.75]
+        front = [(far[v] + H * (0.03 + ff * max(0.0, v - top_v)), f.top + v * H) for v in vs if v <= 0.75]
         fx_ = front[-1][0]
-        front += [(fx_ + H * 0.08, f.top + 1.3 * length / 1.85 * H), (fx_ + H * 0.02, f.top + length * H)]
+        front += [(fx_ + H * (0.01 if bob else 0.08), f.top + 1.3 * length / 1.85 * H), (fx_ + H * 0.02, f.top + length * H)]
         poly = wv(back, 31) + [(bx + H * 0.1, f.top + (length + 0.07) * H), (fx_ - H * 0.1, f.top + (length + 0.05) * H)] + wv(front, 32)[::-1]
     else:
         ex, ey = _scr(f, -91, 0.42)
@@ -354,6 +357,11 @@ def _turned_long(p, f, colour, length=1.85, wavy=True):
         inner = [(ex + reach + H * 0.02, f.top + length * H), (ex + reach, f.top + 1.1 * H), (ex + reach, ey),
                  (ex + reach * 0.6, f.top + 0.05 * H)]
         poly = wv(back, 31) + [(bx + H * 0.12, f.top + (length + 0.07) * H)] + inner
+    if over and yaw < 180:                          # laid over the hair's top (a bob, DWP'd 2 Dec): its edge inked only
+        p.poly(curve(poly, 2), colour, None)        # where it meets the face (below the ear), never up over the crown
+        edge = wv(back, 31) + [(bx + H * 0.12, f.top + (length + 0.07) * H)] + inner[:3]
+        p.line(curve(edge, 2), INK, 2.4)
+        return
     p.poly(curve(poly, 2), colour, INK, 2.4)
 
 

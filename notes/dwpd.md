@@ -58,6 +58,16 @@ mouth kept. Sent review/dwpd/coach-younger.jpg (full figures). OPEN, seen in a l
 line runs round inside the hair over the fringe (front) and inside the fall (three-quarter, side); a step where the
 hair meets the cheek in the side view. Fix before her singles. Brief row 6 now reads "mid-30s" (Sam's change).
 
+Sam, 2 Dec: "Make her hair from front on image apply to each side." DONE: the bob's turned fall has straight sides
+(no flare, people_famous._turned_long bob=True), ends at the jaw like the front, and the fringe comes down to the
+brows in the turned views (people_turned STYLES 'bob' hl 0.15, was -0.12; also changes Blessed and Protest Tiers'
+turned bobs, posted: their saved films are untouched). The fall is laid again over the hair's top from 30 degrees
+round (its edge inked only below the ear, under 120). STUCK: thin lines still show INSIDE the hair close up (front: a
+ring round inside the bob; three-quarter: a line down the cheek side; back three-quarter: a diagonal at the top).
+They are the top-of-hair mass outline (turnhead.hair inks its own shape) where it lies over the hanging fall. To
+unstick: draw the top and the fall unlined, then ink only the outer edge of the two together (their joined mask).
+Sent review/dwpd/coach-hair-all-sides.jpg.
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
