@@ -15,3 +15,6 @@ Y
 ### 2026-12-02T18:12:45
 Hey. Just take the legs you've built already before for a male character. Spray them this colour. And stick the screen on top where the torso is. It's not so hard.
 
+### 2026-12-02T18:16:36
+So before you've built characters with butts, and this character currently has a melted shape for a butt. So what's going on?
+
