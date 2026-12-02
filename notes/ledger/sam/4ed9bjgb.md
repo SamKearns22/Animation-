@@ -71,3 +71,6 @@ Why do they need redrawing?
 ### 2026-12-02T14:40:28
 Time estimate
 
+### 2026-12-02T14:41:20
+Override acting check.
+
