@@ -14,7 +14,7 @@ the old film's version in the cupboard.
 1. **Now (this chat):** 55 pieces of old films' drawing instructions that nothing current uses. They come from about
    25 older films, tests and trials: Bayeux, Dam, Halo No-No, Netan-Yahoo, the Roadster, Patriots 2 and 4, Bingo Bingo's
    short, Russiadent Evil, The Park, Elder Swindon, Flying Whales and more. Also the old film-checking tool that
-   the saved copies replaced, and the 14 entries in our list of ready-made pieces that point at them (Darth Maul,
+   the saved copies replaced, and the 13 entries in our list of ready-made pieces that point at them (Darth Maul,
    Netanyahu, Matt Damon, Musk in armour, Cortana, the Roadster, the Halo space scenes, the Traitors room, the
    crabs).
 2. **Next:** copy the borrowed pieces into the shared toolbox (above), then the other 88 old-film pieces go in.

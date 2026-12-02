@@ -11,6 +11,16 @@
    "cost": 2.3,
    "notes": 3,
    "repeats": []
+  },
+  {
+   "date": "2026-12-02",
+   "chat": "f7fe0241",
+   "model": "opus",
+   "stage": "tool",
+   "round": null,
+   "cost": 1.15,
+   "notes": 0,
+   "repeats": []
   }
  ],
  "checks": {},
