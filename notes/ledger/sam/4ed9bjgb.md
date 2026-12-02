@@ -39,3 +39,6 @@ Half the whole wait from standing to facing the window.
 Time estimate for updated animatic
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-02T14:21:37
+Why would it redraw all the frames? Thats not how we function.
+
