@@ -14,7 +14,8 @@ MAP
                      Sam's Y, 2 Dec: --stage (STAGES, never 'auto') and the account letter go on the same row;
                      handover.py end refuses a chat without all three (three_faults; kittest chat_cost_three)
   account .......... which of Sam's three accounts (A, B, C, in the order he began using them) a chat runs on: kept in
-                     notes/ledger/accounts.tsv against a code from the account id; `account set X` once per account
+                     notes/ledger/accounts.tsv against a code from the account id or its email (never the id or
+                     email itself); `account set X` (this account) or `account set X EMAIL` (any account)
   app .............. the REAL record (cost job, 13 Nov): notes/ledger/app-costs.tsv holds each chat's cost from the
                      app (get_session usage.cost_usd, list $); `app` turns it into each film's rows, replacing the
                      estimates for the same chats (and, from a film's first app row on, its estimate rows without a
@@ -845,28 +846,40 @@ def account_code(uuid=None):
     return hashlib.sha256(u.encode()).hexdigest()[:12] if u else ''
 
 
-def account_letter(path=None, uuid=None):
-    """This chat's account letter, or '' when this account has not been named yet."""
-    code, path = account_code(uuid), path or ACCOUNTS
-    if not code or not os.path.exists(path):
+def email_code(email=None):
+    """The same kind of code from the account's email (CLAUDE_CODE_USER_EMAIL): Sam named all three accounts by
+    email on 2 Dec, so a chat on an account no chat has run on yet still finds its letter; the email is never kept."""
+    e = (email if email is not None else os.environ.get('CLAUDE_CODE_USER_EMAIL', '')).strip().lower()
+    return account_code('email:' + e) if e else ''
+
+
+def account_letter(path=None, uuid=None, email=None):
+    """This chat's account letter (by the account id's code, else the email's), or '' when not named yet."""
+    codes, path = {c for c in (account_code(uuid), email_code(email)) if c}, path or ACCOUNTS
+    if not codes or not os.path.exists(path):
         return ''
     for ln in open(path, encoding='utf-8'):
         f = ln.rstrip('\n').split('\t')
-        if f[0] == code and len(f) > 1:
+        if f[0] in codes and len(f) > 1:
             return f[1]
     return ''
 
 
-def account_set(letter, path=None, uuid=None, today=None):
-    """Sam named this account's letter: kept (one line per account; a later answer replaces it)."""
-    letter, code, path = letter.strip().upper(), account_code(uuid), path or ACCOUNTS
+def account_set(letter, path=None, uuid=None, today=None, email=None):
+    """Sam named an account's letter: kept (one line per code; a later answer replaces it). With email, that
+    account (any of the three) by its email's code; else this chat's own account by its id's code."""
+    letter, path = letter.strip().upper(), path or ACCOUNTS
+    code = email_code(email) if email else account_code(uuid)
     if letter not in LETTERS or not code:
         raise ValueError(f'a letter A, B or C, on a cloud chat (got {letter!r}, account code {code!r})')
-    old = [ln for ln in (open(path, encoding='utf-8').read().splitlines() if os.path.exists(path) else [])
-           if ln.strip() and not ln.startswith('#') and ln.split('\t')[0] != code]
-    if any(ln.split('\t')[1:2] == [letter] for ln in old):
+    rows = [ln for ln in (open(path, encoding='utf-8').read().splitlines() if os.path.exists(path) else [])
+            if ln.strip() and not ln.startswith('#')]
+    old = [ln for ln in rows if ln.split('\t')[0] != code]
+    mine = {email_code(email) if email else email_code(), account_code(uuid) if not email else ''} - {''}
+    if any(ln.split('\t')[1:2] == [letter] and ln.split('\t')[0] not in mine for ln in old) and \
+            not (account_letter(path, uuid, email if email else None) == letter):
         raise ValueError(f'letter {letter} is already another account\'s: ask Sam again')
-    head = '# account code (from the account id)\tletter\tnamed on (Sam\'s answer)\n'
+    head = '# account code (from the account id or its email; neither is written here)\tletter\tnamed on (Sam\'s answer)\n'
     with open(path, 'w', encoding='utf-8') as f:
         f.write(head + '\n'.join(old + [f'{code}\t{letter}\t{today or date.today()}']) + '\n')
     return letter
@@ -913,6 +926,9 @@ def three_test():
         bad.append('one letter given to two accounts')
     except ValueError:
         pass
+    account_set('A', acc, email='First@Example.com', today='2026-12-02')
+    if account_letter(acc, uuid='', email='first@example.com') != 'A' or 'example' in open(acc).read().lower():
+        bad.append('an account named by email not found by its email, or the email written down')
     appcost('dwpd', 2.1, sid='session_s1', check=chk, app=app, est=est, stage='round 2', account='B')
     if three_faults('session_s1', app, acc) or stage_name('round 2') != 'notes' or stage_name('auto'):
         bad.append(f'a full row still refused: {three_faults("session_s1", app, acc)}')
@@ -1226,7 +1242,9 @@ def main():
     p.add_argument('what', nargs='*')
     o = a.parse_args()
     if o.cmd == 'account':
-        if o.what[:1] == ['set'] and len(o.what) > 1:
+        if o.what[:1] == ['set'] and len(o.what) > 2:
+            print(f'ledger account: the account {o.what[2]} is now {account_set(o.what[1], email=o.what[2])}')
+        elif o.what[:1] == ['set'] and len(o.what) > 1:
             print(f'ledger account: this account is now {account_set(o.what[1])}')
         else:
             print(f'ledger account: {account_letter() or "not named yet: ask Sam which letter (A, B or C) this account is"}')

@@ -469,5 +469,11 @@
    "account": "C"
   }
  ],
- "checks": {}
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-12-02",
+   "spent": 1.08
+  }
+ ]
 }
