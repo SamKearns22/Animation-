@@ -53,6 +53,8 @@ just the legs. If the plan covers the refusal, say so to Sam.
   claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
   claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now (he may stop any part of the list).
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
+- Sam (2 Dec, 23:25 GMT): "set reminder to restart this work at 3:30am on whatever chat it is on": chat 2 holds a
+  timer (best effort; no scheduler tool). Whichever chat holds the work at 03:30 GMT restarts it.
 - For Claude: bite 86, 13, 19; the import map + list scripts are re-made in a few steps from list A/B's method line.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
