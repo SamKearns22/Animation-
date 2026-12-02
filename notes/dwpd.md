@@ -6,12 +6,13 @@
 - **Next (chat 5, Build, Opus high):** on Y: the screen's acting check (tip against LEAN, turn to her, arm change on
   the word, per acting-list row; kittest; before the first animatic); then the moves on the draft clock (the note
   across the desk, the drop into the bin at her right hand); the benchmark for the Jobcentre (rule 3); the set's
-  critique pack; KEEP_CLEAR (faces) and Sam's Hook Text place before the first animatic. On N: his note first.
-  The pose checks (rule 41) start when the moves exist: none is built yet (board stage).
+  critique pack; KEEP_CLEAR and the Hook Text place before the first animatic; pose checks once moves exist.
 - **Branches named (not merged):** claude/tool-audit-chat2 (its own work); logs only: claude/nice-goodall-jm95e6,
   claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892,
   claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
   claude/upbeat-dirac-w16tn9; settings trials: claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
+- **Reminder (Sam, 2 Dec 23:30: "set reminder to restart this work at 3:30am on whatever chat it is on"):** NOT set:
+  every timing tool is on the project's block list and the safety check refused changing it; asked Sam (question 2).
 - **Open rule requests:** none. **Needs Sam:** Y or N on the board; recordings of lines 1-12; his opening text.
 - **For Claude:** people placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped
   view, so her single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads
