@@ -35,3 +35,34 @@ Do not delete or move anything before Sam's Y on the plan. Posted films must sti
 ## Open from the chat that opened this one (DWP'd chat 2)
 Sam has an open question there: Y = build the refusal of the old seated legs now, then the torn top of the legs; N =
 just the legs. If the plan covers the refusal, say so to Sam.
+
+## Where things stand (chat 1, 2 Dec, Opus high; branch claude/tool-audit-chat1, also pushed to the main line)
+- Rules that bite next: 86 (every tool a kittest), 13 (checks in the shared kit), 19 (one command, short printout).
+- Done: the audit (evidence: notes/tool-audit-findings.md); the plan below sent to Sam. Nothing moved or deleted.
+  Also: rule_proofs.json W17 for CLAUDE.md's 2 Dec draft-check rule (its missing entry stopped every handover).
+- Needs Sam: Y/N to plan 1-8. His answer returns to this chat, which builds 1-3 first (Opus medium if a new chat).
+- Next: on Y, 1 -> 2 -> 3 (with the DWP'd kittest) -> 4 -> 7, then 5 and 6 (each needs a long check run first).
+- Named, not this job: branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9
+  (logs/settings only); handover faults for other jobs: freeze registry lacks huwbris-vertical,
+  patriots5-story, patriots5 videos; kittests_faces MAP stale; Disgraced's savings estimate to check (cost-spike-fix).
+- Open rule requests: none.
+- Cost: get_session gives no app cost figure for this chat (no usage field), so ledger.py appcost could not run; the Stop hook records the estimate.
+- For Claude: scratch scripts were the import map + call-index sort; redo from notes/tool-audit-findings.md "Method".
+
+## The plan (sent to Sam 2 Dec; my pick first; % of a week, process work)
+  1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
+  2 Y finders (catalogue.py find, page.py find, touch.py) never give a registered old item or posted-film code as an
+    answer: a last line "OLD: use X", posted films' code only with a word asking for it; R16 reach stays 100%
+    (Sam's Y needed: changes how R16 answers). Kittest: "seated lower body" -> solid_seat first (1%).
+  3 Y each registered old drawing way refuses a film not on its allowed list and names the new one, whoever calls
+    it (covers hand-built characters: dwp_screen.Rig._seated_leg -> views.seated_lower). Kittest: a hand-built
+    seated character in a new film must stop or use the solid body (would have caught DWP'd). Covers the DWP'd
+    chat 2 open question's "refusal": there the answer becomes N (just the legs) (1.5%).
+  4 Y old catalogue rows, finished job notes (~26, each confirmed finished), notes/next-chat-prompt.md -> archive
+    the finders and the search tools skip (an ignore list) (0.5%).
+  5 Y freeze.py check on all 42 posted films first; then the 79 posted-film-only files -> a shelf the finders skip;
+    the 76 with reusable pieces stay, labelled (2%).
+  6 Y a recorded run (functions that actually run: both films' full renders + all kittests) before any unused code
+    moves to the shelf; never deleted (1%).
+  7 Y a start-up / handover-end check: a film in work calling a registered old item is a fault (0.5%).
+  8 N GitHub branches: leave (start-up lists only 7 days; deleting is hard to undo).

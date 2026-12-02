@@ -1325,6 +1325,16 @@
    "notes": "Sam 30 Nov: \"learn from the Andy-Pat-Milburn scenes from Milburn for an example of good acting. That is the minimum standard we need for facial acting\" / \"And physical acting\"",
    "kind_before": "none",
    "done": "30 Nov (Disgraced chat 5)"
+  },
+  "W17": {
+   "rule": "Run the plain-words check on a draft before sending it to Sam; fix every flagged word first.",
+   "anchor": "Check the draft before sending (Sam, 2 Dec, permanent):",
+   "status": "cannot yet",
+   "tests": [],
+   "example": "Sam, 2 Dec (CLAUDE.md): the plain-words check ran only after he had seen a reply, so a block made him read two messages",
+   "notes": "added by the tool audit chat 1 (2 Dec): the rule came in commit 700f1291 without its entry, which stopped every handover",
+   "learn": "a step that runs on a reply before Sam sees it; the app gives no such step today, so the chat runs python3 source/plainwords.py check - on its draft by hand",
+   "kind_before": "none"
   }
  },
  "_baseline": {
