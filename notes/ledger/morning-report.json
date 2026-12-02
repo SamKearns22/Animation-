@@ -1552,70 +1552,72 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.68,
+   "cost": 1.97,
    "src": "estimate",
    "sid": "session_01U3pKQyFJKnPWvqSG7LSbMz",
-   "steps": 60,
-   "hist_k": 216,
+   "steps": 78,
+   "hist_k": 233,
    "kinds": {
-    "tool search": 14.0,
+    "tool search": 15.1,
     "renders": 0.1,
     "pictures": 0.4,
-    "app tools (chats, files sent)": 18.0,
-    "start-up and handover tools": 0.3,
-    "tool lookups": 0.3,
-    "running checks and tools": 1.1,
-    "Claude's words (thinking and writing)": 25.2,
-    "memory lapses (re-paying for the whole chat after a gap)": 24.2,
-    "start-up reading": 15.7,
-    "messages and reminders": 0.8
+    "app tools (chats, files sent)": 16.7,
+    "start-up and handover tools": 0.2,
+    "tool lookups": 0.2,
+    "running checks and tools": 1.9,
+    "Claude's words (thinking and writing)": 27.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 21.1,
+    "start-up reading": 16.0,
+    "messages and reminders": 1.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 23,
+    "tool search": 30,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 1,
     "pictures": 0,
-    "other": 29
+    "other": 34
    },
    "split": {
-    "usd": 6.148,
-    "total": 6.148,
+    "usd": 7.2008,
+    "total": 7.2008,
     "floor_k": 56,
     "blocks": {
-     "new writes": 46.9,
-     "carried history": 18.5,
-     "Claude's words": 17.8,
+     "new writes": 41.9,
+     "carried history": 23.4,
+     "Claude's words": 17.7,
      "start-up floor": 16.9
     },
     "origins": {
-     "Claude's words": 27.2,
-     "cache re-write": 26.1,
-     "result: tool search": 19.0,
+     "Claude's words": 28.7,
+     "cache re-write": 22.3,
+     "result: tool search": 20.6,
      "start-up floor": 16.9,
-     "result: other": 9.5,
-     "messages and reminders": 0.9,
+     "result: other": 10.0,
+     "messages and reminders": 1.1,
      "result: pictures": 0.4
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 26.1,
+     "memory lapses (re-paying for the whole chat)": 22.3,
      "start-up reading (rules, tools, first files)": 16.9,
-     "commands": 14.6,
-     "reading notes": 12.9,
-     "app tools (chats, files sent)": 9.3,
-     "thinking": 8.8,
-     "reading guides": 5.9,
-     "messages to Sam": 1.5,
-     "writing code": 1.4,
-     "helper and chat prompts": 0.8,
-     "our hooks (start-up, checks after each step)": 0.5,
+     "reading notes": 14.3,
+     "commands": 14.1,
+     "app tools (chats, files sent)": 9.7,
+     "thinking": 9.2,
+     "reading guides": 6.1,
+     "messages to Sam": 2.0,
+     "writing code": 1.5,
+     "helper and chat prompts": 1.1,
+     "writing notes": 0.7,
+     "our hooks (start-up, checks after each step)": 0.6,
      "looking at pictures": 0.4,
-     "the app's notices and reminders": 0.3,
+     "the app's notices and reminders": 0.4,
      "start-up and handover tools": 0.2,
      "tool lookups": 0.1,
-     "writing notes": 0.1
+     "background-job notices": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -1627,80 +1629,80 @@
      [
       "guides/film-quality-rules.md",
       8.0,
-      0.1308
+      0.1566
      ],
      [
       "guides/job-packs.md",
       2.0,
-      0.0366
+      0.0433
      ],
      [
       "notes/steps-breakdown.md",
       2.0,
-      0.0366
+      0.0433
      ],
      [
       "guides/preflight.md",
       1.7,
-      0.0279
+      0.0334
      ],
      [
       "guides/fix-pack.md",
       1.7,
-      0.0279
+      0.0334
      ],
      [
       "notes/r16-startup-trim.md",
       1.6,
-      0.025
+      0.0302
      ],
      [
       "notes/cost-diagnosis.md",
       1.1,
-      0.0174
+      0.0211
      ],
      [
       "notes/r7.md",
       0.9,
-      0.0163
+      0.0193
      ],
      [
       "source/data/freeze/films.json",
       0.7,
-      0.013
+      0.0154
      ],
      [
       "notes/ledger/blessed.md",
       0.7,
-      0.013
+      0.0154
      ],
      [
       "notes/critic-bench.tsv",
       0.7,
-      0.0111
+      0.0134
      ],
      [
       "notes/seeing-test/scores.md",
       0.7,
-      0.0111
+      0.0134
      ],
      [
       "notes/proposal-route.md",
       0.5,
-      0.0075
+      0.0091
      ],
      [
       "notes/morning-report.md",
       0.5,
-      0.0075
+      0.0091
      ],
      [
       "notes/real-cost.md",
       0.5,
-      0.0075
+      0.0091
      ]
     ],
-    "base_pct": 9.7
+    "base_pct": 10.8
    },
    "search": {
     "show": 0,
@@ -1709,8 +1711,8 @@
     },
     "other": {
      "guides": 6,
-     "film notes": 9,
-     "other": 7,
+     "film notes": 10,
+     "other": 13,
      "shared:ledger.py": 1
     },
     "ticked": 0,
@@ -1922,6 +1924,69 @@
       "deny\\|docs",
       "",
       95
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git push -q -u origin claude/nice-goodall-jm95e6 2>&1 ",
+      "",
+      65
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv notes/kittest-films.tsv source/kittests*.py",
+      "^def test_\\|^def kt_\\|^@test",
+      "",
+      5953
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "notes/logs notes/kittest-films.tsv",
+      "cd /home/user/Animation-; ls notes/logs | head -30; cat notes/kittest-films.tsv ",
+      "",
+      2282
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "notes/logs/kittest-reds.log notes/logs/toolhealth.txt",
+      "cd /home/user/Animation-; wc -l notes/logs/kittest-reds.log; head -5 notes/logs/",
+      "",
+      3678
+     ],
+     [
+      57,
+      "other",
+      "film notes",
+      "notes/kittest-stamps.tsv notes/archive/check-audit.md",
+      "kit test\\|kittest",
+      "",
+      4679
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short; git push -q -u origin claude/nice-",
+      "",
+      65
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "notes/logs notes/learn",
+      "cd /home/user/Animation-; git status --short; git add -A notes/logs notes/learn ",
+      "",
+      142
      ]
     ]
    },
