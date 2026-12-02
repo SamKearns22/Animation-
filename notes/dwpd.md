@@ -1,9 +1,8 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
 ## Where things stand (handover, chat 4, 2 Dec)
-- **Done chat 4:** the set in metres (dwpd_plan.py, plan check clean) and in 3D (dwpd_set.py); the film code (dwpd.py:
-  draft clock, shots, four cameras); the coach seated typing; the screen seated; Sam's staging note ("Chat 4" below).
-  Shot board sent and recorded (review/dwpd/shot-board.jpg, with review/dwpd/two-shot.jpg). WAITING: his Y or N.
+- **Done chat 4:** the set in metres (dwpd_plan.py, plan check clean) and in 3D (dwpd_set.py); the film (dwpd.py: draft
+  clock, four cameras); both seated; Sam's staging ("Chat 4" below). Board sent (review/dwpd/shot-board.jpg): WAITING.
 - **Next (chat 5, Build, Opus high):** on Y: the screen's acting check (tip against LEAN, turn to her, arm change on
   the word, per acting-list row; kittest; before the first animatic); then the moves on the draft clock (the note
   across the desk, the drop into the bin at her right hand); the benchmark for the Jobcentre (rule 3); the set's
@@ -13,7 +12,7 @@
   claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892,
   claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
   claude/upbeat-dirac-w16tn9; settings trials: claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
-- **Needs Sam:** Y or N on the board; his recordings of lines 1-12; his opening text (never suggest one).
+- **Open rule requests:** none. **Needs Sam:** Y or N on the board; recordings of lines 1-12; his opening text.
 - **For Claude:** people placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped
   view, so her single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads
   turned sizes as it stands (past 45 degrees x and z swap), the drawing reads DESK. Older notes: notes/archive/dwpd-notes.md.
@@ -21,7 +20,7 @@
 ## Exceptions
 | check | who | why | looked at full size |
 |---|---|---|---|
-| THREE_QUARTER_OK | two (coach, screen) | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
+| THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
 
 ## Chat 4 (2 Dec): Sam's staging note on the two-shot
 Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
@@ -42,8 +41,8 @@ Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 | 1 | Title: DWP'd. | |
 | 2 | Real event: the DWP website was taken down by an AI-driven cyberattack. | |
 | 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | |
-| 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | |
-| 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | |
+| 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | built chat 4 (set in metres, 3D); board sent |
+| 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | chat 4: Sam's staging, board sent |
 | 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
 | 7 | DWP: sad, broken, pleading to be taken seriously. | |
 | 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | |
