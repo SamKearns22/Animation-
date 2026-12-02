@@ -56,3 +56,12 @@ Produce full animatic with all changes and give time estimate.
 ### 2026-12-02T14:33:57
 Override acting check as it is not functional.
 
+### 2026-12-02T14:38:22
+Add 🇬🇧 to end of opening hook text
+
+Finish shot 2 on 9.33
+
+Decrease shuffle sound by 50%
+
+Then run final render
+
