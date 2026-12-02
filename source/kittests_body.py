@@ -1682,7 +1682,9 @@ def bare_seated_body():
     """The bare seated male lower body kit (Sam, 2 Dec 2026; notes/bare-seated-body-job.md): solid_seat.bare_faults
     catches every fault on review/dwpd/bare-seated-now.jpg (the old body drawn bare: torn waist, flat shelf bottom,
     splayed and sagging thighs, the far leg shaded), redrawn exactly as it was made (mode 'legs', no trouser shell),
-    and passes the kit (bare_seat) from all five sides."""
+    and passes the kit (bare_seat) from all five sides. From behind its measure is the curve in under the buttocks
+    (Sam's chat 2 note took away the line between them). On DWP'd's screen, dwp_screen.waist_gap catches the gap under
+    the lid on the sheet Sam saw and passes now (five sides, upright and rocked, phone and close-up sizes)."""
     import bare_seat_sheet as BS
     import solid_seat as SO
     new = BS.bare(BS.kit_sp())
@@ -1700,4 +1702,17 @@ def bare_seated_body():
         found['new'] += [f for f in BS.tile(new, yaw, seat=False)[1] if not f.startswith('stray ink')]
     want = ('torn waist', 'shelf bottom', 'splayed', 'thigh sags', 'two tones')
     caught = {w: any(f.startswith(w) for f in found['old']) for w in want}
-    return all(caught.values()) and not found['new'], f"Sam's picture caught: {caught}; the kit: {found['new'] or 'passes'}"
+    # DWP'd's screen on the kit (Sam, 2 Dec, chat 2: "Make sure the waist connects to the screen, currently there is a
+    # gap"): dwp_screen.waist_gap red on the sheet he saw (cut just under the lid, legs drawn over it), green now
+    import dwp_screen as D
+    real_under, real_cut = D.Rig._seated_under_lid, D.SEAT_SP['cut_top']
+    try:
+        D.Rig._seated_under_lid = lambda self, p: (self._lid(p), self._leg(p, -1))
+        D.SEAT_SP['cut_top'] = D.BOT + 4
+        gap_old = sum(D.waist_gap(y, k=0.62)[1] for y, _ in BS.YAWS)
+    finally:
+        D.Rig._seated_under_lid, D.SEAT_SP['cut_top'] = real_under, real_cut
+    gap_new = [f for y, _ in BS.YAWS for lean in (0, D.LEAN[3]) for kk in (0.62, 1.2) for f in D.waist_gap(y, lean, k=kk)[2]]
+    caught['waist gap'] = gap_old > 0
+    return (all(caught.values()) and not found['new'] and not gap_new,
+            f"Sam's pictures caught: {caught}; the kit: {found['new'] or 'passes'}; on the screen: {gap_new or 'meets'}")

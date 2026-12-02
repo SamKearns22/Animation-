@@ -236,13 +236,17 @@ def _pose_note(sx):         # holding the note out to her with both hands (line 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
 # is the body: it stands over the hips (z 0), its bottom edge on top of the kit's bottom (hips - R7 rise 70), so the
 # thighs come forward IN FRONT of the screen and the lap shows (sat mid-lap, the lid hid the lap: legs read standing).
+WAIST_INTO = 25             # the seated legs are cut this far up inside the lid, which is laid back over them
+
+
 def _seat_sp():
     """Sam, 2 Dec: "Just take the legs you've built already before for a male character. Spray them this colour. And
     stick the screen on top where the torso is." Huw's own seated body from Disgraced (passed there, on the solid
     sitting body), his trousers and shoes in the screen's colours, cut clean at the screen's bottom edge."""
     import people
     sp = dict(people.load('disgraced')['huw'])
-    sp.update(trousers=TROUSERS, shoe=SHOE, cut_top=BOT + 4)
+    sp.update(trousers=TROUSERS, shoe=SHOE, cut_top=BOT - WAIST_INTO)   # the waist runs up into the lid (Sam, 2 Dec:
+    # "a gap" under the screen: cut at BOT + 4 its round top dropped below the edge; _seated_under_lid, waist_gap)
     # Sam, 2 Dec (notes/bare-seated-body-job.md): the bare seated male lower body kit, painted its chinos and shoes
     # (Huw's body drawn bare had a torn waist, a flat shelf bottom, splayed sagging thighs: its shirt is tucked, so the
     # bottom shows). solid_seat bare_seat; the sheet: source/bare_seat_sheet.py; kittest bare_seated_body
@@ -447,6 +451,28 @@ class Rig:
         warped.putalpha(m)
         p.img.alpha_composite(warped, (x0, y0))
 
+    def _seated_under_lid(self, p):
+        """The lid, then the seated legs in front of it, the waist reaching up INTO the lid: the legs are cut
+        WAIST_INTO above the lid's bottom edge and the lid laid back over them, so the waist meets the screen along
+        its whole width in every view (Sam, 2 Dec: "Make sure the waist connects to the screen, currently there is a
+        gap": cut just under the edge, the waist's rounded top dropped away from the edge at its sides). Checked:
+        waist_gap."""
+        from scipy import ndimage
+        before = np.asarray(p.img).copy()
+        self._lid(p)
+        lidded = np.asarray(p.img).copy()
+        self._leg(p, -1)
+        sil = ndimage.binary_fill_holes(np.abs(lidded.astype(int) - before).sum(-1) > 0)
+        import solid_seat as SO                 # only what the lid really hides: the waist above its bottom edge (in
+        L = SO.LAST                             # it), and the body behind its plane (z the far side of the lid); the
+        m = L['m']                              # bottom seen from behind, the lap from the front stay over it
+        far = np.cos(math.radians(self.yaw)) * np.where(m, L['zk'], 0) < -D
+        hid = m & ((np.where(m, L['ky'], 1e9) < BOT) | far)
+        under = sil & ndimage.binary_dilation(hid, iterations=max(2, int(round(p.w(2.6)))) + 1)
+        a = np.asarray(p.img).copy()
+        a[under] = lidded[under]
+        p.img.paste(Image.fromarray(a))
+
     def draw(self, img, cam):
         p = B.Pen(img, cam)
         limbs.NOJOIN[0] = True                     # the arms come from behind the lid's edge, not out of a body
@@ -458,9 +484,7 @@ class Rig:
                 if not self.seated:
                     for sx in (1, -1):
                         self._leg(p, sx)
-                self._lid(p)
-                if self.seated:
-                    self._leg(p, -1)
+                self._seated_under_lid(p) if self.seated else self._lid(p)
                 self._arm(p, -1)
                 if self.pose_r in FRONT_POSES:     # far arm crossing in front of the screen: over it, after
                     self._arm(p, 1)
@@ -472,14 +496,62 @@ class Rig:
                 for sx in (-1, 1):
                     if sx not in front:
                         self._arm(p, sx)
-                self._lid(p)
-                if self.seated:                    # the lap comes forward in front of the screen
-                    self._leg(p, -1)
+                self._seated_under_lid(p) if self.seated else self._lid(p)   # the lap comes forward in front
                 for sx in front:
                     self._arm(p, sx)
         finally:
             limbs.NOJOIN[0] = False
 
+
+
+# ------------------------------------------------------------------------------------------------ waist meets the lid
+WAIST_GAP = 2           # picture dots: background showing between the lid's bottom edge and the waist under it
+WAIST_TOP = 20          # units: the waist is the body this close under its cut (cut_top)
+WAIST_BAND = 15         # units: the waist is the legs' dots this close under the lid's edge (the hips below it
+                        # narrow in to the waist on their own: not a gap)
+
+
+def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
+    """Sam, 2 Dec (the five-sides sheet on the bare seated kit): "Make sure the waist connects to the screen,
+    currently there is a gap." Measured on the picture: drawn three times (whole; no legs; no legs and no lid), so the
+    legs and the lid are each known dot by dot. A gap is the waist's top edge (the body within WAIST_TOP of its cut) seen open to the background
+    (background straight above a leg dot that has legs either side) within WAIST_BAND units under the lid's bottom
+    edge: the waist's rounded top showing below the edge. Returns (the deepest gap in dots, how many columns show one,
+    the faults)."""
+    from scipy import ndimage
+
+    def pic(legs=True, lid=True):
+        r = Rig(yaw, lean, pose, seated=True)
+        if not legs:
+            r._seated_leg = lambda p, sx: None
+        if not lid:
+            r._lid = lambda p: None
+        img = Image.new('RGBA', (int(900 * k), int(1100 * k)), (238, 234, 226, 255))
+        r.draw(img, Cam(450 * k, 520 * k, k))
+        return np.asarray(img.convert('RGB')).astype(int)
+    import solid_seat as SO
+    full = pic()
+    L = SO.LAST                                 # the legs' own dots as just drawn: the waist is the body within
+    waist = ndimage.binary_dilation(            # WAIST_TOP units under its cut (the thighs' tops below are not it)
+        L['m'] & (L['ky'] < SEAT_SP.get('cut_top', BOT) + WAIST_TOP), iterations=4)
+    nol, none = pic(legs=False), pic(legs=False, lid=False)
+    leg = np.abs(full - nol).sum(-1) > 40
+    lid = ndimage.binary_fill_holes(np.abs(nol - none).sum(-1) > 40)
+    # the legs' top edge facing up into the open: a leg dot with background straight above it and legs either side
+    # (a side's outline has background beside it, so a waist narrowing up into the lid is no gap)
+    bg = ~leg & ~lid
+    up = np.zeros_like(leg)
+    up[1:-1, 1:-1] = leg[1:-1, 1:-1] & bg[:-2, 1:-1] & leg[1:-1, :-2] & leg[1:-1, 2:]
+    lb = np.where(lid.any(0), lid.shape[0] - 1 - np.argmax(lid[::-1], 0), -1)     # the lid's lowest dot per column
+    yy = np.arange(leg.shape[0])[:, None]
+    near = up & waist & (lb[None, :] >= 0) & (yy > lb[None, :]) & (yy <= lb[None, :] + WAIST_BAND * k)
+    cols = np.where(near.any(0))[0]
+    n = len(cols)
+    depth = int(max((np.where(near[:, x])[0].min() - lb[x] - 1 for x in cols), default=0))
+    if n <= WAIST_GAP:
+        n, depth = 0, 0
+    faults = ['waist gap: %d columns show background under the screen (up to %d dots)' % (n, depth)] if n else []
+    return depth, n, faults
 
 # ------------------------------------------------------------------------------------------------ the sheet
 def sheet(out):

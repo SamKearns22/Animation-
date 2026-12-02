@@ -13,8 +13,9 @@ Colours: the spec's trousers (waist to ankle) and shoe (below); bare() paints bo
   tile(sp, yaw, ...) ..... one view at full frame (1080 x 1920) with a plain seat cushion, the body's own checks run
   sheet(sp, out, ...) .... five sides (front, three-quarter, side, back three-quarter, back), labelled, + the checks
   phone_and_close(...) ... the sheet for Sam: the five sides at phone size over the same five close up
+  dwpd(out) .............. the kit on DWP'd's screen (the claimant chair, hands in its lap), five sides, waist_gap
 
-    python3 source/bare_seat_sheet.py OUT.png [bare|clothes]
+    python3 source/bare_seat_sheet.py OUT.png [bare|clothes|dwpd]
 """
 import math
 import os
@@ -166,9 +167,29 @@ def phone_and_close(sp, out, title):
     return {k: f1[k] + [v for v in f2[k] if v not in f1[k]] for k in f1}
 
 
+def dwpd(out, k=0.62):
+    """The kit on DWP'd (the error screen sat on the claimant chair, hands in its lap): the same five sides, one row,
+    at the cast sheet's scale; each view's waist_gap (the waist meeting the lid's bottom edge)."""
+    import dwp_screen as D
+    page = Image.new('RGB', (700 * len(YAWS), 800), (238, 234, 226))
+    found = {}
+    for i, (yaw, name) in enumerate(YAWS):
+        img = Image.new('RGBA', (700, 800), (238, 234, 226, 255))
+        D.Rig(yaw, 0, 'lap', seated=True).draw(img, D.Cam(350, 420, k))
+        page.paste(img.convert('RGB'), (700 * i, 0))
+        found[name] = D.waist_gap(yaw, k=k)[2] + D.waist_gap(yaw, k=1.2)[2]
+    page.save(out, quality=92)
+    return found
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     look = sys.argv[2] if len(sys.argv) > 2 else 'bare'
+    if look == 'dwpd':
+        for k, v in dwpd(out).items():
+            print(k, v or 'passes')
+        print(out)
+        sys.exit()
     sp = kit_sp()
     if look == 'bare':
         sp = bare(sp)
