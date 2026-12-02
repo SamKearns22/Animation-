@@ -42,3 +42,6 @@ Time estimate for updated animatic
 ### 2026-12-02T14:21:37
 Why would it redraw all the frames? Thats not how we function.
 
+### 2026-12-02T14:23:44
+Please fix the hole in your reasoning the allowed you to skip the saved frames.
+
