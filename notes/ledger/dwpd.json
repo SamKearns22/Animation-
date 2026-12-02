@@ -764,67 +764,70 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.44,
+   "cost": 0.94,
    "src": "estimate",
    "sid": "session_01U3pKQycUY7vaESpkmQoRkt",
-   "steps": 38,
-   "hist_k": 113,
+   "steps": 82,
+   "hist_k": 151,
    "kinds": {
     "tool search": 28.4,
-    "page.py": 2.1,
-    "pictures": 7.8,
-    "app tools (chats, files sent)": 0.5,
-    "small shell commands (listing, moving, copying)": 1.0,
-    "running checks and tools": 2.5,
-    "start-up reading": 31.4,
-    "Claude's words (thinking and writing)": 25.2,
-    "messages and reminders": 1.2
+    "page.py": 2.5,
+    "pictures": 8.7,
+    "app tools (chats, files sent)": 1.1,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "running checks and tools": 1.4,
+    "Claude's words (thinking and writing)": 30.3,
+    "start-up reading": 24.2,
+    "messages and reminders": 1.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 23,
+    "tool search": 53,
     "whole-file .py read": 0,
-    "page.py": 2,
+    "page.py": 3,
     "routine": 0,
     "renders": 0,
-    "pictures": 8,
-    "other": 7
+    "pictures": 14,
+    "other": 15
    },
    "split": {
-    "usd": 1.6109,
-    "total": 1.6109,
+    "usd": 3.4277,
+    "total": 3.4277,
     "floor_k": 54,
     "blocks": {
-     "start-up floor": 36.5,
-     "new writes": 29.4,
-     "Claude's words": 20.8,
-     "carried history": 13.3
+     "start-up floor": 29.8,
+     "carried history": 23.9,
+     "Claude's words": 23.8,
+     "new writes": 22.5
     },
     "origins": {
-     "start-up floor": 36.5,
-     "Claude's words": 29.3,
-     "result: tool search": 22.5,
-     "result: pictures": 7.3,
-     "result: page.py": 2.3,
-     "messages and reminders": 1.4,
-     "result: other": 0.5
+     "Claude's words": 37.3,
+     "start-up floor": 29.8,
+     "result: tool search": 20.1,
+     "result: pictures": 8.1,
+     "messages and reminders": 2.1,
+     "result: page.py": 1.8,
+     "result: other": 0.8
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 36.5,
-     "thinking": 12.9,
-     "start-up and handover tools": 8.9,
-     "looking at pictures": 7.3,
-     "commands": 7.2,
-     "writing code": 5.8,
-     "reading kit code": 5.6,
-     "reading notes": 5.2,
-     "reading guides": 4.7,
-     "writing notes": 1.8,
-     "messages to Sam": 1.6,
-     "our hooks (start-up, checks after each step)": 1.2,
-     "app tools (chats, files sent)": 0.5,
-     "running checks and tools": 0.4,
-     "the app's notices and reminders": 0.2,
+     "start-up reading (rules, tools, first files)": 29.8,
+     "thinking": 12.7,
+     "writing code": 10.6,
+     "looking at pictures": 8.1,
+     "commands": 8.0,
+     "start-up and handover tools": 6.7,
+     "reading kit code": 5.2,
+     "reading notes": 4.3,
+     "reading guides": 3.8,
+     "writing notes": 3.1,
+     "messages to Sam": 2.3,
+     "running checks and tools": 1.7,
+     "our hooks (start-up, checks after each step)": 1.4,
+     "app tools (chats, files sent)": 0.7,
+     "the app's notices and reminders": 0.6,
+     "helper and chat prompts": 0.5,
+     "git and saving": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -837,65 +840,65 @@
      [
       "notes/dwpd.md",
       2.6,
-      0.0364
+      0.0569
      ],
      [
       "source/dwp_screen.py",
       2.1,
-      0.0259
+      0.0424
      ],
      [
       "source/solid_seat.py",
       2.0,
-      0.0236
+      0.0391
      ],
      [
       "/tmp/dw/seated.jpg",
       1.6,
-      0.0206
+      0.0332
      ],
      [
       "notes/next-chat-prompt.md",
       1.4,
-      0.0198
-     ],
-     [
-      "source/page.py",
-      1.0,
-      0.0128
+      0.0309
      ],
      [
       "source/kittests_faces.py",
       1.1,
-      0.0126
+      0.021
      ],
      [
       "guides/kit-catalogue.md",
       1.1,
-      0.0126
+      0.021
+     ],
+     [
+      "source/page.py",
+      1.0,
+      0.0208
      ],
      [
       "notes/ledger/sam/pkmqorkt.md",
       0.3,
-      0.0049
+      0.0075
      ],
      [
       "source/views_b.py",
       0.4,
-      0.0045
+      0.0075
      ],
      [
       "notes/ledger/sam/wxb8eykz.md",
       0.0,
-      0.0003
+      0.0004
      ],
      [
       "notes/ledger/sam/koumxycw.md",
       0.0,
-      0.0003
+      0.0004
      ]
     ],
-    "base_pct": 22.6
+    "base_pct": 23.3
    },
    "search": {
     "show": 2,
@@ -906,14 +909,21 @@
     },
     "other": {
      "shared:branches.py": 1,
-     "film notes": 3,
-     "shared:dwp_screen.py": 8,
+     "film notes": 5,
+     "shared:dwp_screen.py": 14,
      "shared:handover.py": 2,
-     "other": 2,
-     "shared:solid_seat.py": 4,
-     "shared:kittests_faces.py": 1,
-     "shared:views_b.py": 1,
-     "shared:pose_test.py": 1
+     "other": 6,
+     "shared:solid_seat.py": 5,
+     "shared:kittests_faces.py": 3,
+     "shared:views_b.py": 3,
+     "shared:pose_test.py": 1,
+     "shared:people.py": 1,
+     "shared:plainwords.py": 2,
+     "guides": 2,
+     "shared:notesteps.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:castsheet.py": 2,
+     "shared:kittests.py": 4
     },
     "ticked": 0,
     "edited film code": false,
@@ -1124,6 +1134,276 @@
       "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
       "",
       135
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      96
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "story/dwp-screen-page.md notes/logs/dwp-screen-show.log story/dwp-screen-page-sh",
+      "head -5 story/dwp-screen-page.md; git add notes/logs/dwp-screen-show.log story/d",
+      "",
+      267
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      31
+     ],
+     [
+      43,
+      "other",
+      "shared:people.py",
+      "guides/kit-catalogue.md source/people.py source/catalogue.py notes/dwpd.md",
+      "Seated lower body\\|seat_solid\\|solid_seat",
+      "",
+      3514
+     ],
+     [
+      44,
+      "other",
+      "shared:solid_seat.py",
+      "guides/kit-catalogue.md source/solid_seat.py source/views.py source/catalogue.py",
+      "python3 - <<'EOF' p='guides/kit-catalogue.md' s=open(p).read() old=\"| Seated low",
+      "",
+      427
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/dwpd.md guides/kit-catalogue.md",
+      "\ns=s.replace(\"Kind: film. Acting notes sent\", add+\"\\nKind: film. Acting notes se",
+      "",
+      28
+     ],
+     [
+      46,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py notes/logs/plainwords.log",
+      "cat > /tmp/dw/m2.txt <<'EOF' There were two reasons, and both were faults in how",
+      "",
+      16
+     ],
+     [
+      48,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "create_session\\|open the next chat\\|opening a chat",
+      "",
+      724
+     ],
+     [
+      49,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md notes/check-audit* notes/system",
+      "sed -n 250,268p guides/film-quality-rules.md; sed -n 111,117p guides/job-packs.m",
+      "",
+      2810
+     ],
+     [
+      52,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "printf '%s\\n' \"The new chat is open and working: \\\"Tool audit: in use, out of us",
+      "",
+      16
+     ],
+     [
+      53,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/views_b.py source/people.py source/views*.py",
+      "'film'\\]\\|sp.get('film')\\|\\['film'\\] =",
+      "",
+      1634
+     ],
+     [
+      54,
+      "other",
+      "shared:film_engine.py",
+      "source/views*.py source/film_engine.py source/people.py source/*.py",
+      "CURRENT_FILM\\|views.FILM\\|V.FILM\\b\\|^FILM = ",
+      "",
+      764
+     ],
+     [
+      55,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests.py source/pose_test.py source/*.py",
+      "seat_r7",
+      "",
+      1029
+     ],
+     [
+      56,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests.py",
+      "sed -n 728,745p source/castsheet.py; sed -n 170,180p source/kittests.py; python3",
+      "",
+      1242
+     ],
+     [
+      57,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/people.py source/castsheet.py source/kittests.py source",
+      "^def \\|@test",
+      "",
+      47
+     ],
+     [
+      58,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "usage\\|python3\\|argv",
+      "",
+      339
+     ],
+     [
+      59,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 537,572p source/kittests.py | head -30",
+      "",
+      1749
+     ],
+     [
+      60,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 580 python3 source/kittests.py --changed HEAD 2>&1 | tail -25",
+      "",
+      24
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import kittests as K print(",
+      "",
+      201
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 590 python3 source/kittests.py --names seated_r7_switch,seated_r7_look,n",
+      "",
+      158
+     ],
+     [
+      63,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_faces.py'; s=open(p).read() anchor=\"@test\\n",
+      "",
+      80
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "sed -i \"s/ old = people.load('milburn')\\n/X/\" source/kittests_faces.py && python",
+      "",
+      80
+     ],
+     [
+      66,
+      "other",
+      "shared:views_b.py",
+      "notes/dwpd.md source/views_b.py source/people.py source/castsheet.py source/kitt",
+      "python3 - <<'EOF' p='notes/dwpd.md'; s=open(p).read() old=\"\"\"OPEN: a guard there",
+      "",
+      78
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "git status | head -3; git fetch origin claude/create-claude-md-oe8z4g 2>&1|tail ",
+      "",
+      354
+     ],
+     [
+      69,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^BOT\\s*=",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^BOT\\b\\|^BOT =",
+      "",
+      198
+     ],
+     [
+      72,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "sed -i \"s/seat_solid='legs', skin=SKIN, cut_top=BOT + 4)/seat_solid='body', skin",
+      "",
+      31
+     ],
+     [
+      77,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "python3 - <<'EOF' p='source/dwp_screen.py'; s=open(p).read() old=[l for l in s.s",
+      "",
+      31
+     ],
+     [
+      81,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py notes/dwpd.md source/solid_seat.py",
+      "mkdir -p review/dwpd && python3 source/dwp_screen.py seated review/dwpd/seated-h",
+      "",
+      355
+     ],
+     [
+      82,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/solid_seat.py",
+      "git add -A source/dwp_screen.py source/solid_seat.py notes/ && git commit -qm \"D",
+      "",
+      31
      ]
     ]
    },
