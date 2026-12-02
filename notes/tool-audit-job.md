@@ -49,6 +49,9 @@ just the legs. If the plan covers the refusal, say so to Sam.
 - Named, not this job: branches claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9
   (logs/settings only); handover faults for other jobs: freeze registry lacks huwbris-vertical,
   patriots5-story, patriots5 videos; kittests_faces MAP stale; Disgraced's savings estimate to check (cost-spike-fix).
+- From the DWP'd chat (2 Dec): it built the refusal of the old seated legs in new films (views_b.seated_lower, seat_old;
+  kittest old_seated_legs_refused) and people_famous.lanyard: plan 3 builds on these, does not redo them. Kittest
+  turned_heads_for_anyone fails on main ("Vance side and behind unchanged"), before its changes too: on the survey list.
 - Open rule requests: none.
 - Cost: get_session gives no app cost figure for this chat (no usage field), so ledger.py appcost could not run; the Stop hook records the estimate.
 - For Claude: scratch scripts were the import map + call-index sort; redo from notes/tool-audit-findings.md "Method".
