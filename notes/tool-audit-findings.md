@@ -33,7 +33,7 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
   19, ai_tells_lab 15, places_tables 13, moves 12 ...); 38 reached only by posted films; 84 only by kit tests.
   NOT reliable enough to act on: places_rooms.room shows no caller but the places kit picks pieces from tables by
   name. A recorded run (which functions actually run in a full render and the kit tests) must confirm first. A first
-  recording on Patriots 5 was started in chat 1 (scratch only).
+  recording on Patriots 5 was started in chat 1 and stopped unfinished (too slow under recording; nothing kept).
 - Posted films' own files: 155; 79 of them are used by nothing else (not in the catalogue, not loaded by the kit or
   the tests); the other 76 hold reusable pieces (48 named in the catalogue).
 - Notes: notes/next-chat-prompt.md (a start-up message for Open Wounds chat 12, 24 Nov) is stale and read by nothing;
