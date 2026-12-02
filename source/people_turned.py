@@ -93,7 +93,8 @@ def _hair(img, p, f, L, sp, look):
     own = sp.get('_faithful') and fc['hair'] in OWN_FRONT       # one source: the front's own hairline
     if st.get('long'):
         import people_famous as PF
-        PF._turned_long(p, f, hc, st['long'], wavy=not (own and fc['hair'] in STRAIGHT))
+        PF._turned_long(p, f, hc, st['long'], wavy=not ((own and fc['hair'] in STRAIGHT) or style == 'bob'))   # a bob is
+        # straight all round (DWP'd's coach, 2 Dec: turned, it went into a bushy curly mass)
     cap = _cap(L, st['hl']) if st['hl'] is not None else None
     if own:
         cap = OWN_FRONT[fc['hair']](L, fc)
@@ -119,6 +120,10 @@ def _hair(img, p, f, L, sp, look):
         if st.get('parting'):
             pen.line(curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
     TH.clipped(img, p, mask, strands)
+    if style == 'bob' and yaw >= 120:                          # DWP'd's coach (2 Dec): from behind, the skull's hair
+        import people_famous as PF                             # outline showed as a ring inside the bob; the fall
+        PF._turned_long(p, f, hc, st['long'], wavy=False)      # laid again over it is the bob's one back shape
+        TH.clipped(img, p, mask, strands)
     if st.get('pony'):                                         # a ponytail from the back of the head, a band round it
         x, y = bx, f.top + (0.36 if not fc.get('pony_high') else -0.12) * H   # GTA: a high ponytail (Lucia)
         if sp.get('pony_edge') and yaw < 88:                   # crowd pool chat 1: turned less than side-on, the back of
@@ -168,7 +173,7 @@ def _hair(img, p, f, L, sp, look):
     _ = style
 
 
-STRAIGHT = ('long', 'shag')                                    # turned long hair hangs straight, as from the front
+STRAIGHT = ('long', 'shag')                                  # turned long hair hangs straight, as from the front
 OWN_FRONT = {                                                  # kit hair -> its front hairline (the cap, design units)
     'crop': lambda L, fc: PP.crop_cap(L),
     'long': lambda L, fc: PP._press_cap(L, -0.08),

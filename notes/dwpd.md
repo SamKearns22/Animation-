@@ -43,6 +43,14 @@ the screen on top where the torso is. It's not so hard." DONE: SEAT_SP is Huw's 
 first try at 380 was above the body and cut nothing). Sent review/dwpd/seated-huw-legs.jpg. Small marks still seen at
 full size: a thin pale line along the waist just under the screen; two ink dots on the thighs (pocket corners?).
 
+Work coach (chat 2, 2 Dec): FIXED the bob turning into a bushy curly mass (people_turned: a bob's turned fall is
+straight; from behind the fall is laid again over the skull's ring line). FIXED the bib: outfit now a navy jumper over
+a blouse with an open collar, grey trousers. ADDED a lanyard (new kit extra 'lanyard', people_famous.lanyard: teal
+strap, clip, white ID card; front and turned, none from behind). Still seen close up: a faint diagonal line at the top
+of the hair in the three-quarter back view; a small notch at ear height on the bob from behind. Kittests: 7 passed;
+turned_heads_for_anyone FAILS on "Vance side and behind unchanged" but failed the same before these changes
+(checked with the changes put aside): not this chat's, left for the tool audit chat.
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist

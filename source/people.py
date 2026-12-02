@@ -1033,7 +1033,7 @@ def _extras():
     import people_parts as PP
     import people_famous as PF
     return {'wig': ('head', PP.wig_head), 'robe': ('torso', PP.robe_torso), 'officer': ('torso', PP.officer_torso),
-            'open shirt': ('torso', PF.open_shirt), 'crucifix': ('torso', PF.crucifix), 'scarf': ('torso', PF.scarf),
+            'open shirt': ('torso', PF.open_shirt), 'crucifix': ('torso', PF.crucifix), 'lanyard': ('torso', PF.lanyard), 'scarf': ('torso', PF.scarf),
             'zip': ('torso', PF.zip_top), 'tracksuit': ('torso', PF.tracksuit_top), 'open collar': ('torso', PP.collar_torso),
             'flowers': ('torso', PP.flowers_torso), 'crest': ('torso', PP.crest_torso),
             'skirt': ('torso', PP.skirt_torso), 'palms': ('torso', PP.palms_torso),
@@ -1049,7 +1049,7 @@ def turned():
     import people_parts as PP
     import people_famous as PF
     return {'robe': dict(back=PP.robe_back), 'officer': dict(back=PP.officer_back), 'open shirt': dict(back=None),
-            'crucifix': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
+            'crucifix': dict(back=None), 'lanyard': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
             'open collar': dict(back=None, own={'three': PP.collar_three}), 'flowers': dict(back=PP.flowers_torso),
             'crest': dict(back=None), 'skirt': dict(back=PP.skirt_torso), 'palms': dict(back=PP.palms_torso),
             'biker': dict(back=PP.biker_back), 'unicorn': dict(back=None),
@@ -1104,7 +1104,7 @@ def _head_parts():
 
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
-          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern')
+          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard')
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 

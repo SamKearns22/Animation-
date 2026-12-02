@@ -502,6 +502,22 @@ def crucifix(img, p, sp, t):
     p.poly([(-10, 90), (10, 90), (10, 96), (-10, 96)], (200, 200, 206), INK, 1.0)
 
 
+LANYARD = (34, 110, 120)     # a teal office lanyard strap
+
+
+def lanyard(img, p, sp, t):
+    """An office lanyard (DWP'd's work coach, Sam's brief 30 Nov): a flat strap from both sides of the collar down to a
+    clip, and a white ID card on the chest with a photo square and two lines of text (too small to read)."""
+    for sgn in (-1, 1):
+        p.line(curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), INK, 6.0)
+        p.line(curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), LANYARD, 3.8)
+    p.poly([(-4, 134), (4, 134), (4, 146), (-4, 146)], (170, 170, 176), INK, 1.0)          # the clip
+    p.poly([(-22, 146), (22, 146), (22, 206), (-22, 206)], (246, 246, 244), INK, 1.4)      # the card
+    p.poly([(-16, 154), (-2, 154), (-2, 172), (-16, 172)], (150, 160, 176), None)          # the photo
+    for y in (184, 194):
+        p.line([(-14, y), (14, y)], (120, 124, 130), 1.6)
+
+
 def scarf(img, p, sp, t):
     """A long white scarf hanging both sides, fringed (front on; turned: the film's body prop for now)."""
     for sgn in (-1, 1):
