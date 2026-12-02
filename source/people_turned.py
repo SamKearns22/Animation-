@@ -26,7 +26,7 @@ STYLES = {
     'crop': dict(hl=-0.06, prof=dict(hair_low=0.36, nape=0.62, volume=0.015)),
     'bald': dict(hl=None, prof=dict(hair_top=0.4, hair_top_back=0.44, hair_ragged=0.008, hair_low=0.66, nape=0.86)),   # chat 8 (Protest Tiers): the fringe
     # of hair runs down to the neck: ending above it read as a dark band like a blindfold
-    'bob': dict(hl=-0.12, prof=dict(hair_low=0.9, nape=0.95, volume=0.07), long=1.1),
+    'bob': dict(hl=0.15, prof=dict(hair_low=0.9, nape=0.95, volume=0.07), long=1.1),
     'pony': dict(hl=-0.14, prof=dict(hair_low=0.44, nape=0.7, volume=0.02), pony=True),
     'curly': dict(hl=-0.08, prof=dict(hair_low=0.5, nape=0.74, volume=0.12), curls=True),
     'long': dict(hl=-0.14, prof=dict(hair_low=0.6, nape=0.8, volume=0.05), long=1.55),
@@ -93,7 +93,7 @@ def _hair(img, p, f, L, sp, look):
     own = sp.get('_faithful') and fc['hair'] in OWN_FRONT       # one source: the front's own hairline
     if st.get('long'):
         import people_famous as PF
-        PF._turned_long(p, f, hc, st['long'], wavy=not ((own and fc['hair'] in STRAIGHT) or style == 'bob'))   # a bob is
+        PF._turned_long(p, f, hc, st['long'], wavy=not ((own and fc['hair'] in STRAIGHT) or style == 'bob'), bob=style == 'bob')   # a bob is
         # straight all round (DWP'd's coach, 2 Dec: turned, it went into a bushy curly mass)
     cap = _cap(L, st['hl']) if st['hl'] is not None else None
     if own:
@@ -120,9 +120,9 @@ def _hair(img, p, f, L, sp, look):
         if st.get('parting'):
             pen.line(curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
     TH.clipped(img, p, mask, strands)
-    if style == 'bob' and yaw >= 120:                          # DWP'd's coach (2 Dec): from behind, the skull's hair
+    if style == 'bob' and yaw >= 30:                           # DWP'd's coach (2 Dec): from behind, the skull's hair
         import people_famous as PF                             # outline showed as a ring inside the bob; the fall
-        PF._turned_long(p, f, hc, st['long'], wavy=False)      # laid again over it is the bob's one back shape
+        PF._turned_long(p, f, hc, st['long'], wavy=False, bob=True, over=yaw < 120)   # laid again over it is the bob's one back shape
         TH.clipped(img, p, mask, strands)
     if st.get('pony'):                                         # a ponytail from the back of the head, a band round it
         x, y = bx, f.top + (0.36 if not fc.get('pony_high') else -0.12) * H   # GTA: a high ponytail (Lucia)
