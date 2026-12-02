@@ -77,3 +77,5 @@
 2026-12-02T14:33+00:00	f037b657	sam	Override acting check as it is not functional.
 2026-12-02T14:34+00:00	f037b657	skipped	finish REFUSED (acting, rule 74): the acting check ran on older code: python3 source/actcheck.py patriots5 (about 10 min)
 2026-12-02T14:41+00:00	f037b657	sam	Override acting check.
+2026-12-02T16:21+00:00	f037b657	sam	Override
+2026-12-02T16:21+00:00	f037b657	skipped	send guard (body check / rule 89): /home/user/Animation-/animations/patriots5.mp4: no fresh critique of this video (rule 89). Run critique.py pack on its frames, a NEW helper, then: python3 source/humancheck.py critiqued /home/user/Animation-/animations/patriots5.mp4 PACKDIR
