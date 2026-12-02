@@ -44,7 +44,13 @@ just the legs. If the plan covers the refusal, say so to Sam.
   version sent as a file (notes/tool-audit-list-plain.md). Main finding: the template still loads mossad, mossad_audio,
   burnham_film; voices/signoff, people, places, limbs, gta/milburn load old films' code (list B, 88 files).
 - Stage 1 done: 55 older-film files + regress.py -> store/source/; 13 kit list rows + 8 catalogue entries ->
-  store/guides/kit-catalogue-stored.md; store/REGISTER.md. Proof: PROOF_LINE
+  store/guides/kit-catalogue-stored.md; store/REGISTER.md. Proof: kit tests before and after the move the same: 301 pass, the same 13 fail (already failing on the
+  main line before the move: acting_at_milburn_standard, checks_follow_the_drawing, claude_md_sentences_never_lost,
+  disgraced_animatic3_beats, early_move_size, head_moves_not_comic, head_moves_sized_from_distance,
+  huw_closed_mouth_level, movers_never_meet_head_on, nod_reads_on_screen, side_by_side_out_of_reach,
+  turned_heads_for_anyone, window_seen_through: not this job; name them to Sam); DWP'd sheet, seated test and
+  people sheet 0 pixels differ; last 5 freeze check ok (GTA 'LOOK' at 0.4 = a fast chase frame; ok at 0.25 and
+  0.7); freeze count not risen. 'posted' dates added to the films' record (last 5 + Halo No-No).
 - Next (chat 3, Opus high): stage 2 = lift each borrowed piece in list B into a kit file with a kit name (pixel for
   pixel, kittest each), cut the loaders, then B and the old sides of the switches (people.BEFORE_*, acting.BEFORE_MOVES_KIT,
   sitting's moves.seated, people_turned.FAITHFUL, faces' mouth channel) -> store. DWP'd's legs: its own chat first.
