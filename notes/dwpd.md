@@ -1,6 +1,20 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
+## Where things stand (handover, chat 3, 2 Dec)
+- **Done chat 3:** the coach's bob as one solid 3D haircut ("Solid bob" near the end); sheet sent
+  (review/dwpd/coach-bob-solid.png); kittest solid_bob passes. Sam's Y to her body shape (references/dwpd/coach-build.json).
+- **Next (chat 4, Build, Opus high):** items 2-4 of the list below: the set as a plan in metres from Sam's photos
+  (desk, modesty panel, blue cantilever chairs, monitor, bin, glass divider; rule 1), the coach seated typing (sitting
+  kit Desk) and the screen seated (SEAT_SP), the camera along the desk end (screen about 35 degrees off the lens, coach
+  three-quarter) proven on the shot board before any move (rule 11); then the screen's acting check (item 3). Leave
+  the bare seated body and tool audit chats' files alone.
+- **Branches named (not merged):** claude/tool-audit-chat2 (that chat's own work); logs only: claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
+  claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
+- **Open rule requests:** none. **Needs Sam:** his recordings of lines 1-12; his opening text (never suggest one).
+
+## Before (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
 Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
 - **Rules that bite next:** 74 (Sam: "Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them."), 11 (shot board before any move), 41 (arms: every arm ends in a hand; no end-on arm without the lens treatment).
 - **Done:** the screen character (cast sheet passed two critique hunts, sent); shirt and trousers and the turn towards her (sent); plan, shots and acting list (Sam: Y to all, plus shot 1b); estimate 15% recorded.
@@ -76,6 +90,20 @@ three-quarter, side, back three-quarter and back; and the bob built ONCE as a 3D
 view is cut from, so the front and the turned views cannot disagree. Then a check: each turned view compared with the
 front for the same parts (fringe line, both side curtains, length to the jaw). The patches from this chat are still in
 people_turned / people_famous (bob only): the next chat decides whether to keep any once the 3D bob exists.
+
+Solid bob (chat 3, 2 Dec, Sam's "1 Y"): DONE. The coach's bob is built ONCE as a 3D haircut round the kit head
+(source/bob3d.py): its sizes read off the people kit's front bob, the hair hanging straight below the temples, the
+side hair's front edge a straight drop in front of the ear; every view (front included) is cut from it and filled and
+inked round once, so front and turned views cannot disagree and no line can sit inside the hair. Every new film's bob
+is solid (people.BEFORE_BOB lists the films before, which keep theirs). The front keeps its shape (under 4% differs:
+the old ring inside the front is gone, the ends finish level and rounded). Check: bob3d.faults (each turned view
+against the front: fringe line height, hair both sides of the face, ends at the same length, no ink or skin inside the
+hair); kittest solid_bob (flags the old bob's faults Sam saw, passes the solid one). Reference photos:
+notes/learn/bob-3d/refs (front x2, side; Wikimedia refused). Sent review/dwpd/coach-bob-solid.png (close-ups at 0, 45,
+90, 135, 180 and the full figures). Chat 2's bob patches (people_turned 'bob' hl 0.15, far strip, laid-again fall;
+people_famous._turned_long bob/over) STAY: only the films before the solid bob draw them (Blessed and Protest Tiers'
+posted bobs are saved films either way). Seen, not hair: from behind three-quarter the far jaw shows as a small flap
+below the hair, and a dark notch at the top of the near shoulder (body kit; were there before).
 
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
@@ -193,3 +221,5 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 11 | screen | two-shot | - | arms drop | the drop |
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.42% of a week (2026-12-02)
