@@ -8,3 +8,6 @@ Yeah just use the subtitles I already have. These are The Patriot's dialogue in 
 
 Include, run through audio cleaning process, implement in animatic
 
+### 2026-12-02T12:32:34
+At least a second of pause in scene 10
+
