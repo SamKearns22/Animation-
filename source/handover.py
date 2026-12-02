@@ -1554,6 +1554,21 @@ def main(argv):
                 print(ln)
             for ln in learn_first_lines(opt('--film')):   # rule 91, the Learn-First rule
                 print(ln)
+        try:                                                     # Sam's Y, 2 Dec: weekly for process work
+            import costbook
+            ln = costbook.stale_line()
+            if ln:
+                print(ln)
+        except Exception as e:
+            print(f'BROKEN (costbook at start): {e}')
+        try:                                                     # Sam's Y, 2 Dec: the account letter, asked once
+            import ledger
+            if os.environ.get('CLAUDE_CODE_ACCOUNT_UUID') and not ledger.account_letter():
+                print('ACCOUNT: this Claude account has no letter yet. In your first message, ask Sam in one plain '
+                      'question which of his three accounts this is (A the first he used, B the second, C the third; '
+                      'name the email the app shows), then python3 source/ledger.py account set LETTER')
+        except Exception as e:
+            print(f'BROKEN (account letter at start): {e}')
         nf = opt('--notes') or (opt('--film') and os.path.join(ROOT, 'notes', f"{opt('--film')}.md"))
         if nf and os.path.exists(nf):                            # startup-fixes 3: read this, not the whole file
             print(f'handover: the notes to read ({os.path.relpath(nf, ROOT)}; nothing else of it unless a note names it):')
