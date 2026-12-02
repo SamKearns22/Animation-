@@ -18,3 +18,6 @@ Hey. Just take the legs you've built already before for a male character. Spray 
 ### 2026-12-02T18:16:36
 So before you've built characters with butts, and this character currently has a melted shape for a butt. So what's going on?
 
+### 2026-12-02T18:17:14
+show me seated down legs that you built for Tony from Open Wounds. Just show me the legs and the butt area, the lower body.
+
