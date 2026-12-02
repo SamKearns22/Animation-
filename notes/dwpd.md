@@ -29,6 +29,13 @@ nothing: the per-dot height it tests (ab[..., 4]) is probably not in kit units, 
 To unstick: print ab[..., 4] over the waist dots to find the right units; then cut there with the inked band. Then
 side by side with the kit's own seated person at yaws 0/35/70/90, every meeting point at full size, before sending.
 
+Why the old way was used (Sam asked, 2 Dec): (1) the kit finder's top answer for "seated lower body" was the old
+flat-legs row, which still said "on for every new film"; the solid body was one line in another section and never
+came up. FIXED: that row now opens "SUPERSEDED for new films" and points to solid_seat. (2) The switch to the solid
+body lives only in the cast-file loader (people.BODY_SPEC), so a hand-built character like the screen never got it,
+and views.seated_lower fell back to the old way with no warning. OPEN: a guard there (a new film drawing old flat
+seated legs is refused, with a kittest that would have caught chat 1).
+
 Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## Brief as a checklist
