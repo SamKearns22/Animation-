@@ -1,18 +1,27 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 3, 2 Dec)
-- **Done chat 3:** the coach's bob as one solid 3D haircut ("Solid bob" near the end); sheet sent
-  (review/dwpd/coach-bob-solid.png); kittest solid_bob passes. Sam's Y to her body shape (references/dwpd/coach-build.json).
-- **Next (chat 4, Build, Opus high):** items 2-4 of the list below: the set as a plan in metres from Sam's photos
-  (desk, modesty panel, blue cantilever chairs, monitor, bin, glass divider; rule 1), the coach seated typing (sitting
-  kit Desk) and the screen seated (SEAT_SP), the camera along the desk end (screen about 35 degrees off the lens, coach
-  three-quarter) proven on the shot board before any move (rule 11); then the screen's acting check (item 3). Leave
-  the bare seated body and tool audit chats' files alone.
+## Where things stand (handover, chat 4, 2 Dec)
+- **Done chat 4:** the set in metres (source/dwpd_plan.py: desk 1.6 x 0.8, turned 30 degrees; plan check clean) and
+  drawn in 3D (source/dwpd_set.py: perforated panel, chrome leg, blue chairs, monitor, keyboard, frosted divider,
+  carpet tiles, strip lights, blinds, Jobcentre Plus sign, Universal Credit poster, water cooler, bin); the film code
+  (source/dwpd.py: draft clock, SHOTS, four cameras, picture); the coach seated typing (hands on the keyboard: her
+  single's camera is ON her facing line with a long lens, or her hands float); the screen seated. Sam's staging note
+  ("Chat 4" below): side by side, both three-quarter, desk between them. Shot board sent (review/dwpd/shot-board.jpg,
+  recorded) with the full two-shot (review/dwpd/two-shot.jpg). WAITING: Sam's Y or N on the board.
+- **Next (chat 5, Build, Opus high):** on Sam's Y: the screen's acting check (old item 3: tip in degrees against
+  LEAN, turn towards her, arm change on the word, per acting-list row; kittest; run before the first animatic), then
+  the moves on the draft clock (coach typing is in coach_j; the note across the desk, the drop into the bin at her
+  right hand). Not done yet: the benchmark (rule 3) for the Jobcentre (the 8-10 things are in dwpd_set's MAP line),
+  the critique pack for the set. On N: his note first.
 - **Branches named (not merged):** claude/tool-audit-chat2 (that chat's own work); logs only: claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
   claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
-- **Open rule requests:** none. **Needs Sam:** his recordings of lines 1-12; his opening text (never suggest one).
+- **Open rule requests:** none. **Needs Sam:** Y or N on the board; his recordings of lines 1-12; his opening text
+  (never suggest one).
+- **For Claude:** the people are placed from the plan by cam.project of the hips' floor point (k = pixels per metre
+  x 0.00152); the coach is drawn at a snapped view, so any camera far off her facing line misplaces her hands on the
+  3D keyboard. plan.py reads turned sizes "as it stands" (past 45 degrees x and z swap): the drawing reads DESK.
 
 ## Before (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
 Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
