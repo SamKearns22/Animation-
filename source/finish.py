@@ -274,6 +274,8 @@ def main():
         with open(side) as fh:
             rfaults = cover.readable_faults(film, json.load(fh), film.HOOK if hook and (hook, extra) == (ftext, fflags)
                                             and hasattr(film, 'HOOK') else None)
+    elif name[0].endswith('_story'):               # rule 96 (Sam, 2 Dec): a story post is cut from a finished film, no new checks
+        rfaults = []
     else:
         rfaults = [f'readable check: COULD NOT TEST: {os.path.basename(src)} has no record of what it drew '
                    f'({os.path.basename(side)}): render the clean video again with the render tool']
@@ -286,7 +288,7 @@ def main():
     if not rfaults:
         print('readable check: every listed thing clear of the captions and Hook Text, on the frames drawn')
     import film_engine                            # could-not-test (1): a check that could not test stops here even with
-    why = film_engine.untested_fault(name[0])     # --faults-named; only its Exceptions row with Sam's Y lets it by
+    why = None if name[0].endswith('_story') else film_engine.untested_fault(name[0])   # (rule 96: not for a story post)
     if why:
         __import__('override').refuse('finish REFUSED (could-not-test): ' + why)
     import follow_line                            # rule 52: the film's follow line on the sign-off (story/follow-lines.md)

@@ -480,6 +480,8 @@ def send_faults(video):
     """Why this video may not go to Sam yet ([] = it may)."""
     if not os.path.exists(video) or os.path.getmtime(video) < START or not is_final(video):
         return []
+    if os.path.basename(video).endswith('-story.mp4'):      # rule 96 (Sam, 2 Dec): a story post is cut from a finished film
+        return []
     rec = load(video)
     if rec is None:
         return [f'{video}: no body check record. Render it with a writer that runs the body check (film_engine render, '

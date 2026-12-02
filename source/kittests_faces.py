@@ -428,6 +428,25 @@ def caption_check_at_delivered_speed():
 
 
 @test
+def story_post_needs_no_checks():
+    """Rule 96 (Sam, 2 Dec): a story post (FILM-story.mp4, cut from a finished film) is never held by the send gate
+    for a missing body check record or critique; a flat Hook Text is impossible (hook_text.card always tilts)."""
+    import tempfile
+    import humancheck
+    import hook_text
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as tmp:
+        v = os.path.join(tmp, 'x-story.mp4')
+        open(v, 'wb').write(b'0')
+        held = humancheck.send_faults(v)
+        flat, tilted = os.path.join(tmp, 'a.png'), os.path.join(tmp, 'b.png')
+        hook_text.card(1080, 1920, 'Test', 900, flat, tilt=0.0)
+        hook_text.card(1080, 1920, 'Test', 900, tilted, tilt=-7)
+        same = Image.open(flat).tobytes() == Image.open(tilted).tobytes()
+    return not held and same, f'story post held: {held}; flat card equals the diagonal one: {same}'
+
+
+@test
 def follow_line_on_signoff():
     """Rule 52 (Sam, 12 Nov): each film takes the next follow line once and keeps it; finishing stops when the list
     is used up; the card sits top left inside the safe area (x 60-900, below TikTok's tabs at y 310)."""
