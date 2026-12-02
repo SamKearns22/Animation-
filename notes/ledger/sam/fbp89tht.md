@@ -9,3 +9,8 @@ You misunderstand my question. How long did it take for you to produce the final
 ### 2026-12-02T14:04:00
 Not the final render, the last animatic.
 
+### 2026-12-02T14:08:04
+The Patriots 5 animatic has so far taken 1hr and 42 mins to produce.
+
+Please explain the difference in process.
+
