@@ -83,3 +83,12 @@ Change end text to: Real Patriots Follow ➡️
 ### 2026-12-02T16:21:43
 Override
 
+### 2026-12-02T16:22:57
+Hashtag plan for this video.
+
+Verify real data on TikTok hashtags.
+
+Don't recommend things that might be suppressed by algorithm. 
+
+Don't say 'I can't access that data', find a way.
+
