@@ -51,8 +51,7 @@ just the legs. If the plan covers the refusal, say so to Sam.
   claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
   claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now.
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: rules that bite next 86, 13, 19. Branch claude/bare-seated-body-kit (another chat, live 2 Dec: kit list,
-  kittests_body): merge it first in chat 2. Recorder = sys.monitoring PY_START (findings "Method"); kittest turned_heads_for_anyone fails on main.
+- For Claude: bite 86, 13, 19; merge claude/bare-seated-body-kit (live, 2 Dec) first; recorder: findings "Method".
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
