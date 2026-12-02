@@ -27,3 +27,6 @@ Okay, why can't you take these legs and attach it to the screen? Because they're
 ### 2026-12-02T18:19:47
 draw the actual body part, draw it without clothes, just draw a model male lower body part sat down that you can use for any conceivable male character that we can rely on, and that we can just attach at will, and then we can put it onto that character and paint it the colours of its clothes.
 
+### 2026-12-02T18:28:13
+Whilst that works, continue on the work
+
