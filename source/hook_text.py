@@ -59,8 +59,12 @@ def _rows(d, words, f, n):
     return best[1]
 
 
+HOOK_TILT = -7.0                               # the one style: every Hook Text card is this diagonal
+
+
 def card(w, h, text, y_mid, path, size=74, centre=False, x_mid=None, width=None, tilt=0.0, accent=None, max_rows=None):
     """`width`: the card's widest row (at 1080 wide) when it sits beside someone (Netan-Yahoo!): up to three rows."""
+    tilt = HOOK_TILT                               # whatever a caller passes: there is no flat card any more
     k = w / 1080
     room_w = (width if width else SAFE_X1 - SAFE_X0 - 80) * k
     max_rows = max_rows or (3 if width else 2)     # max_rows: a long sign-off line may take four (Huwbris, Sam 30 Nov round 2)
@@ -120,7 +124,7 @@ def card(w, h, text, y_mid, path, size=74, centre=False, x_mid=None, width=None,
             for ch in tail:
                 im.alpha_composite(emoji_img(ch, em), (int(ex), int(top + i * lh + (lh - em) / 2)))
                 ex += em + int(10 * k)
-    if tilt:                                   # --tilt: the sign-off card's diagonal (Sam, 13 Nov), soft shadow
+    if True:                                   # the diagonal card, always (Sam, 18 Nov; 2 Dec: no flat text is possible)
         from PIL import ImageFilter
         box = im.getbbox()
         c = im.crop(box).rotate(tilt, expand=True, resample=Image.BICUBIC)
@@ -174,9 +178,9 @@ def main():
     x_mid = None
     if '--x' in a:
         i = a.index('--x'); x_mid = float(a[i + 1]); del a[i:i + 2]
-    tilt = 0.0
-    if '--tilt' in a:
-        i = a.index('--tilt'); tilt = float(a[i + 1]); del a[i:i + 2]
+    if '--tilt' in a:                          # accepted and ignored: the card is always the one diagonal
+        i = a.index('--tilt'); del a[i:i + 2]
+    tilt = HOOK_TILT
     src, dst, text = a[0], a[1], ' '.join(a[2:])
     probe = subprocess.run([FF, '-i', src], capture_output=True, text=True).stderr
     w, h = next((int(x), int(y)) for t in probe.replace(',', ' ').split() if 'x' in t
