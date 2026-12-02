@@ -14583,7 +14583,63 @@
    "round": null,
    "cost": 0.34,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 8,
+   "hist_k": 65,
+   "kinds": {
+    "tool search": 9.0,
+    "routine": 2.4,
+    "app tools (chats, files sent)": 0.1,
+    "start-up reading": 79.7,
+    "Claude's words (thinking and writing)": 8.7,
+    "messages and reminders": 0.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 6,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.3284,
+    "total": 0.3284,
+    "floor_k": 58,
+    "blocks": {
+     "start-up floor": 83.3,
+     "new writes": 8.5,
+     "Claude's words": 7.1,
+     "carried history": 1.1
+    },
+    "origins": {
+     "start-up floor": 83.3,
+     "Claude's words": 9.1,
+     "result: tool search": 7.5,
+     "messages and reminders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 83.3,
+     "start-up and handover tools": 5.9,
+     "commands": 4.7,
+     "writing notes": 2.6,
+     "thinking": 1.0,
+     "reading kit code": 0.8,
+     "messages to Sam": 0.8,
+     "reading notes": 0.8,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 2,
+    "work_pct": 0.07,
+    "reads": [],
+    "base_pct": 12.4
+   }
   },
   {
    "date": "2026-11-29",
@@ -15803,7 +15859,134 @@
    "round": null,
    "cost": 1.29,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 53,
+   "hist_k": 138,
+   "kinds": {
+    "film-file search": 14.1,
+    "tool search": 12.6,
+    "whole-file .py read": 1.9,
+    "page.py": 1.1,
+    "pictures": 1.6,
+    "reading chat records": 0.4,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "reading notes": 0.4,
+    "running checks and tools": 7.7,
+    "reading film code": 0.3,
+    "Claude's words (thinking and writing)": 31.7,
+    "start-up reading": 26.6,
+    "messages and reminders": 0.8
+   },
+   "calls": {
+    "film-file search": 17,
+    "tool search": 19,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 4,
+    "other": 11
+   },
+   "split": {
+    "usd": 2.9159,
+    "total": 2.9159,
+    "floor_k": 58,
+    "blocks": {
+     "start-up floor": 34.8,
+     "Claude's words": 27.8,
+     "new writes": 21.9,
+     "carried history": 15.5
+    },
+    "origins": {
+     "Claude's words": 41.4,
+     "start-up floor": 34.8,
+     "result: film-file search": 13.8,
+     "result: tool search": 6.5,
+     "result: pictures": 1.2,
+     "messages and reminders": 1.0,
+     "result: other": 0.9,
+     "result: whole-file .py read": 0.2,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 34.8,
+     "thinking": 20.7,
+     "writing code": 14.1,
+     "reading film code": 13.0,
+     "commands": 5.3,
+     "start-up and handover tools": 2.9,
+     "reading kit code": 2.9,
+     "reading notes": 1.3,
+     "looking at pictures": 1.2,
+     "messages to Sam": 1.0,
+     "our hooks (start-up, checks after each step)": 0.7,
+     "running checks and tools": 0.6,
+     "reading chat records": 0.6,
+     "writing notes": 0.5,
+     "the app's notices and reminders": 0.2,
+     "background-job notices": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 58,
+    "work_step": 30,
+    "work_pct": 0.51,
+    "reads": [
+     [
+      "source/patriots5.py",
+      10.2,
+      0.1575
+     ],
+     [
+      "source/actcheck.py",
+      2.7,
+      0.0431
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/face3.png",
+      1.6,
+      0.0243
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/sheet3.jpg",
+      1.6,
+      0.0235
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/goodfaces.png",
+      1.6,
+      0.0223
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/9c00928c-e176-5332-ba8d-0030f7321297/scratchpad/sheet6.jpg",
+      1.6,
+      0.0214
+     ],
+     [
+      "source/patriots5_cast.py",
+      1.2,
+      0.0153
+     ],
+     [
+      "notes/learn/acting-weak/README.md",
+      0.4,
+      0.0057
+     ],
+     [
+      "source/moves.py",
+      0.2,
+      0.0029
+     ],
+     [
+      "notes/learn/acting-weak/numbers.md",
+      0.0,
+      0.0007
+     ]
+    ],
+    "base_pct": 18.8
+   }
   },
   {
    "date": "2026-11-29",
@@ -18162,7 +18345,64 @@
    "notes": 2,
    "repeats": [
     "the Patriot's ghostly glow outside the window | a check for pale light outlining a person outside the opening"
-   ]
+   ],
+   "steps": 8,
+   "hist_k": 80,
+   "kinds": {
+    "film-file search": 0.8,
+    "tool search": 11.6,
+    "app tools (chats, files sent)": 1.1,
+    "messages and reminders": 78.9,
+    "Claude's words (thinking and writing)": 7.6
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 4,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 2
+   },
+   "split": {
+    "usd": 0.3908,
+    "total": 0.3908,
+    "floor_k": 0,
+    "blocks": {
+     "new writes": 82.5,
+     "carried history": 11.3,
+     "Claude's words": 6.2
+    },
+    "origins": {
+     "messages and reminders": 81.6,
+     "result: tool search": 10.1,
+     "Claude's words": 7.9,
+     "result: film-file search": 0.2,
+     "result: other": 0.1
+    },
+    "named": {
+     "our hooks (start-up, checks after each step)": 65.2,
+     "the app's notices and reminders": 16.2,
+     "start-up and handover tools": 9.4,
+     "commands": 4.4,
+     "thinking": 3.1,
+     "reading notes": 0.6,
+     "messages to Sam": 0.4,
+     "renders": 0.2,
+     "messages from Sam": 0.2,
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 0,
+    "work_step": 5,
+    "work_pct": 0.1,
+    "reads": [],
+    "base_pct": 0.0
+   }
   },
   {
    "date": "2026-11-30",
