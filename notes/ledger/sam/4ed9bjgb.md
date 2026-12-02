@@ -48,3 +48,8 @@ Please fix the hole in your reasoning the allowed you to skip the saved frames.
 ### 2026-12-02T14:29:59
 Hello. I've noticed that the opening text is not done in our standard style (diagonal). Why?
 
+### 2026-12-02T14:32:56
+Delete the code that produces the flat text and only keep the diagonal style so this mistake can't be made again.
+
+Produce full animatic with all changes and give time estimate.
+
