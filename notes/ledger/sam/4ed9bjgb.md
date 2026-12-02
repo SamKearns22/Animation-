@@ -112,3 +112,8 @@ Would that get flagged?
 ### 2026-12-02T16:52:32
 Why do you need to redraw it if we've got the final already made?
 
+### 2026-12-02T16:54:12
+Story posts shouldn't need checks as they are made from completed films.
+
+Override the problem and then change the rules for story posts.
+
