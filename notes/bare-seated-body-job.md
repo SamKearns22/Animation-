@@ -30,3 +30,41 @@ jacket, so its bottom shows.
    thighs), and a kittest.
 4. Sheet for Sam: bare, five sides, at phone size and close up; then the same in DWP'd's trousers under the screen.
 Look as a viewer at full size at every meeting point before sending (CLAUDE.md, Seeing like Sam).
+
+## Chat 1 (2 Dec): built
+- Default tool said at the start: the measured body posed by its joints (solid_seat), clothes coloured on.
+- Why it failed, in numbers: the seat top lay 1.5 cm above the thighs' own resting underside (pressed up, bent down
+  over the edge: 29 units of sag past the edge); the standing buttocks stopped short of the seat and were flat behind;
+  knee poles turned the knees out (1.31 of the hips apart); far leg shaded; the mesh cut along its triangles.
+- Built (spec `bare_seat=True`): knees in and straight forward, seat under the thighs where they rest, the bottom's
+  backward-facing skin pushed out to two round cheeks then dropped onto the seat, flesh settling onto the seat, one
+  tone, a capped round waist, the line between the cheeks up to the waistband (none side-on), no line in the groin
+  facing us, tiny line gaps bridged. Posted films: untouched (all behind the flag).
+- Check `solid_seat.bare_faults` + kittest `bare_seated_body`: catches all five faults on Sam's picture (redrawn
+  exactly), passes the kit from five sides.
+- Sheets: review/kit/bare-seated-male-five-sides.jpg (bare), review/kit/dwpd-screen-seated-five-sides.jpg (on DWP'd).
+- Left, told Sam: in three-quarter the near thigh's inner line starts in the groin (stray-ink check: one loose end;
+  any shirt or jacket hem covers it). Already there before: DWP'd's 'lap' hands sit beside the chair seat, not on it.
+- Branches the start listed (only logs and settings tries, no film or kit work; named, not merged):
+  claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+- Handover check items not this job's (a separate chat is auditing old tools; left for it, untouched here): the
+  film-freeze lines (Disgraced's save, three animations with no film), kittests_faces.py's map, Disgraced's savings
+  estimate. App cost: the session record carries no cost figure for this chat (get_session: none).
+- Next: Sam's Y/N on the bare sheet; his question 1 (DWP'd's resting hands onto the seat). His answer returns to this
+  chat (Opus, medium for notes on it).
+
+## Sam's notes on the sheets (2 Dec), for chat 2 (Opus, medium)
+Sam's words: "Much better. Make sure the waist connects to the screen, currently there is a gap. The butt has a line
+that goes straight up the middle -- not needed."
+- Note 1: DWP'd's screen: the kit's waist top (cut_top = BOT + 4, the capped waist, solid_seat._kit_waist) shows a gap
+  under the lid's bottom edge. Find why the check missed it (rule 30: a new check first, red on the sheet Sam saw:
+  review/kit/dwpd-screen-seated-five-sides.jpg), then close it (the waist meets the lid in every view).
+- Note 2: no line between the buttocks at all (remove the bare-kit cleft labelling in solid_seat.draw, `bot` / `ls`).
+  bare_faults' back-view 'shelf bottom' leaned on that line: give it another measure that still catches Sam's old
+  picture from behind (e.g. the bottom's width at the seat against its widest), so kittest bare_seated_body holds.
+- Chat 1's long test run (kittests.py --changed) was stopped unfinished when the chat handed over: run it again.
+- Not yet on the main line: merge claude/bare-seated-body-kit first, then push both.
+- Still open for Sam: question 1 (DWP'd's resting hands onto the chair seat: my pick Y). Send him the two sheets
+  remade after the notes, with that question.
