@@ -38,7 +38,7 @@ def plan_faults(film):
     if not hasattr(film, 'KEEP_CLEAR'):
         out.append('rule 75: no KEEP_CLEAR: list the faces, action and signs the Hook Text must not cover '
                    '[(name, box_at)], so the Hook Text check can run')
-    elif not (film.HOOK[1] or {}).get('tilt'):
+    if hasattr(film, 'HOOK') and not (film.HOOK[1] or {}).get('tilt'):
         out.append('rule 75: the Hook Text is not the diagonal card: add "tilt": -7 to HOOK (Sam, 18 Nov: standard for '
                    'every film; a flat or different tilt only on his say)')
     return out
