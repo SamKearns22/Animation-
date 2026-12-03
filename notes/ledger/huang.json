@@ -10,79 +10,79 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.63,
+   "cost": 2.15,
    "src": "estimate",
    "sid": "session_01U3pKR3HLTWMGAZouS7zLtF",
-   "steps": 114,
-   "hist_k": 225,
+   "steps": 149,
+   "hist_k": 243,
    "kinds": {
-    "film-file search": 0.6,
-    "tool search": 25.7,
-    "whole-file .py read": 0.3,
-    "page.py": 0.6,
-    "renders": 5.3,
-    "pictures": 10.2,
-    "app tools (chats, files sent)": 0.9,
-    "small shell commands (listing, moving, copying)": 0.9,
-    "running checks and tools": 0.9,
+    "film-file search": 0.5,
+    "tool search": 25.2,
+    "whole-file .py read": 0.2,
+    "page.py": 0.5,
+    "renders": 4.2,
+    "pictures": 9.9,
+    "app tools (chats, files sent)": 0.8,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "running checks and tools": 0.7,
     "tool lookups": 0.1,
     "reading chat records": 0.2,
-    "reading notes": 0.2,
-    "Claude's words (thinking and writing)": 33.3,
-    "start-up reading": 20.3,
-    "messages and reminders": 0.5
+    "reading notes": 0.5,
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 20.1,
+    "messages and reminders": 1.0
    },
    "calls": {
     "film-file search": 2,
-    "tool search": 66,
+    "tool search": 81,
     "whole-file .py read": 1,
     "page.py": 1,
     "routine": 0,
     "renders": 17,
     "pictures": 22,
-    "other": 14
+    "other": 20
    },
    "split": {
-    "usd": 5.9509,
-    "total": 5.9509,
+    "usd": 7.869,
+    "total": 7.869,
     "floor_k": 55,
     "blocks": {
-     "carried history": 32.4,
-     "start-up floor": 22.9,
-     "new writes": 22.9,
-     "Claude's words": 21.8
+     "carried history": 38.7,
+     "start-up floor": 21.8,
+     "Claude's words": 20.4,
+     "new writes": 19.1
     },
     "origins": {
-     "Claude's words": 37.6,
-     "result: tool search": 24.6,
-     "start-up floor": 22.9,
-     "result: pictures": 9.8,
-     "result: other": 3.0,
+     "Claude's words": 38.1,
+     "result: tool search": 24.4,
+     "start-up floor": 21.8,
+     "result: pictures": 10.0,
+     "result: other": 3.1,
+     "messages and reminders": 1.1,
      "result: renders": 0.9,
-     "messages and reminders": 0.6,
      "result: page.py": 0.4,
      "result: film-file search": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 22.9,
-     "writing code": 13.8,
+     "start-up reading (rules, tools, first files)": 21.8,
+     "writing code": 13.4,
      "reading kit code": 13.1,
-     "thinking": 12.2,
-     "commands": 10.2,
-     "looking at pictures": 9.8,
-     "reading notes": 4.8,
-     "running checks and tools": 4.3,
-     "small shell commands (listing, moving, copying)": 2.2,
+     "thinking": 11.8,
+     "commands": 10.4,
+     "looking at pictures": 10.0,
+     "reading notes": 4.7,
+     "running checks and tools": 4.2,
+     "messages to Sam": 2.5,
+     "small shell commands (listing, moving, copying)": 2.1,
      "start-up and handover tools": 1.4,
-     "messages to Sam": 1.4,
      "app tools (chats, files sent)": 1.1,
      "renders": 0.8,
+     "tool lookups": 0.6,
      "reading guides": 0.6,
-     "tool lookups": 0.5,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "background-job notices": 0.4,
      "the app's notices and reminders": 0.3,
-     "our hooks (start-up, checks after each step)": 0.3,
-     "reading chat records": 0.2,
-     "background-job notices": 0.1
+     "reading chat records": 0.2
     },
     "leftover": 0.0
    },
@@ -94,105 +94,105 @@
      [
       "source/facehouse_c.py",
       2.5,
-      0.0564
+      0.0721
      ],
      [
       "source/people_famous.py",
       1.9,
-      0.0436
+      0.0553
      ],
      [
       "/tmp/huang/strip.jpg",
       1.6,
-      0.041
+      0.0511
      ],
      [
       "/tmp/huang/strip2.jpg",
       1.6,
-      0.0404
+      0.0505
      ],
      [
       "/tmp/huang/raw/forbes.jpg",
       1.6,
-      0.0399
-     ],
-     [
-      "/home/user/Animation-/references/faces/huang/pick/huang-sheet.jpg",
-      1.6,
-      0.039
+      0.05
      ],
      [
       "source/facehouse.py",
       1.7,
-      0.039
+      0.0495
+     ],
+     [
+      "/home/user/Animation-/references/faces/huang/pick/huang-sheet.jpg",
+      1.6,
+      0.0491
      ],
      [
       "source/facehouse_b.py",
       1.5,
-      0.0343
+      0.0438
      ],
      [
       "source/patriots3_cast.py",
       1.2,
-      0.0294
-     ],
-     [
-      "notes/next-chat-prompt.md",
-      0.9,
-      0.0264
-     ],
-     [
-      "guides/job-packs.md",
-      0.9,
-      0.0264
+      0.0373
      ],
      [
       "source/facepick.py",
       1.0,
-      0.026
+      0.0326
+     ],
+     [
+      "notes/next-chat-prompt.md",
+      0.9,
+      0.0324
+     ],
+     [
+      "guides/job-packs.md",
+      0.9,
+      0.0324
      ],
      [
       "source/people.py",
       1.0,
-      0.0247
+      0.0313
      ],
      [
       "source/castsheet.py",
       1.0,
-      0.0247
+      0.0313
      ],
      [
       "source/people_parts.py",
       1.0,
-      0.0247
+      0.0313
      ],
      [
       "notes/ledger/sam/ous7zltf.md",
       0.6,
-      0.0163
+      0.0201
      ],
      [
       "story/brexit-is-done-people.txt",
       0.6,
-      0.0163
+      0.0201
      ],
      [
       "source/whophotos.py",
       0.4,
-      0.0116
+      0.0144
      ],
      [
       "source/wikifetch.py",
       0.4,
-      0.0116
+      0.0144
      ],
      [
       "notes/learn/photos/sam-29nov-dont-ask-for-photos.md",
       0.2,
-      0.0067
+      0.0083
      ]
     ],
-    "base_pct": 19.1
+    "base_pct": 18.9
    },
    "search": {
     "show": 1,
@@ -206,7 +206,7 @@
      "guides": 1,
      "film notes": 5,
      "shared:catalogue.py": 1,
-     "other": 11,
+     "other": 19,
      "shared:whophotos.py": 2,
      "shared:facepick.py": 1,
      "shared:people.py": 6,
@@ -222,8 +222,8 @@
      "shared:views_c.py": 2,
      "shared:handover.py": 1,
      "shared:freeze.py": 4,
-     "shared:kittests.py": 5,
-     "shared:plainwords.py": 1
+     "shared:kittests.py": 7,
+     "shared:plainwords.py": 6
     },
     "ticked": 0,
     "edited film code": true,
@@ -839,6 +839,141 @@
       "git merge --no-edit -q FETCH_HEAD 2>&1 | tail -3; git status --short | head; git",
       "",
       7
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "notes/logs/kittest-reds.log notes/kittest-stamps.tsv",
+      "grep -c head_moves_sized_from_distance notes/logs/kittest-reds.log; grep head_mo",
+      "",
+      162
+     ],
+     [
+      124,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|FAIL",
+      "",
+      356
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "git add -A notes && git commit -q -m \"Notes: a kit test already failing before t",
+      "",
+      7
+     ],
+     [
+      127,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|FAIL",
+      "",
+      129
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "git push -q origin claude/gracious-noether-h0n34l && echo BRANCH_OK; git status ",
+      "",
+      94
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      521
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      267
+     ],
+     [
+      136,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/huang/msg2.txt <<'EOF' They're the project's automatic checks on the ",
+      "",
+      16
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "",
+      "git add -A notes story && git commit -q -m \"Ledger and test stamps (automatic, p",
+      "",
+      9
+     ],
+     [
+      138,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/huang/msg3.txt <<'EOF' Yes, it's possible, and for most of this build",
+      "",
+      165
+     ],
+     [
+      139,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "sed -i 's/it moves into the shared kit then\\./it moves into the shared drawing c",
+      "",
+      16
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "git add -A notes story && git commit -q -m \"Ledger and test stamps (automatic) C",
+      "",
+      9
+     ],
+     [
+      141,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/huang/msg4.txt <<'EOF' Honest answer first: no tool can be fixed for ",
+      "",
+      125
+     ],
+     [
+      142,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "sed -i 's/The drawing tools read the body plan\\./The code that does the drawing ",
+      "",
+      16
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "",
+      "git add -A notes story && git commit -q -m \"Ledger and test stamps (automatic) C",
+      "",
+      9
      ]
     ]
    },
