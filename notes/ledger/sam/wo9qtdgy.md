@@ -21,3 +21,6 @@ Continue
 ### 2026-12-03T22:14:50
 Go
 
+### 2026-12-03T22:15:10
+For comic timing, I suggest a single forceful throw rather than a big wind up.
+
