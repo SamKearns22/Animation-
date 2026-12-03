@@ -6,14 +6,15 @@ and the face-part test).
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-5: how-tos, face-part fixes, sheets 1-3, the open jaw (README). Chat 6: the Patriot's eyes-only
-  rows, all fifteen, front and turned (mask hole lifts with the brows; his own turned eyes; the smiling eye, faces
-  `cheek`) and the look-alike pairs (nine). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
-- **Spent:** chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
-- **Next:** chat 7 (opened: session_01J1JB7ZYnr85c4UxJmC9yVV; Opus high): Sam's verdicts first if they came (his words with a fail; passed rows into the kit;
-  fix 4 his way; his lids answer); then push apart the pairs I could not tell (README chat 6), sheet again; then
-  gesture clips (step 6).
+  rows (README "Chat 6"). Chat 7: the five look-alike pairs pushed apart (README "Chat 7"); sent out/pairs7-medium.
+- **Spent:** chat 4 $6.73; chat 5 $7.97; chat 6 $9.67 (filed by chat 7, process); chat 7 filed by chat 8.
+- **Next:** Sam's verdicts first if they came (his words with a fail; passed rows into the kit; fix 4 his way; his
+  lids answer); then gesture clips (job step 6).
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug: Y (my pick) or N. 2. woman's brows over her fringe (my
-  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets and the pairs.
+  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets and the pairs (the
+  new pairs sheet replaces chat 6's).
+- **Scheduled:** Sam asked (3 Dec 22:54) for this job to restart at 03:11 London time, 4 Dec, and to keep going until
+  usage runs out: a timed message is set in chat 7.
 - **Read:** this file; the README's chat 6 section; guides/job-packs.md "A tool job".
 - **Open rule requests:** none. **Lost:** none. **Added:** the smiling eye (`cheek` 0 = as before); his turned eyes.
 - **For Claude:** facehouse_d._brow_lift/_slot_uv; facehouse_c._turn_mood; turnhead.eyes; faces.eye cheek;

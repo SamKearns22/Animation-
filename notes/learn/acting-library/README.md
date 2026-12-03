@@ -442,3 +442,23 @@ woman: her brows are under her fringe), defeated/sad (all three), bored/sad (the
 
 **Known, not this job's:** small hooks at the eye hole's lower corners at full size (his film's too; invisible at
 phone size).
+
+## Chat 7 (3 Dec): the look-alike pairs pushed apart (job step 7)
+
+No Sam verdicts reached this chat. The five pairs chat 6 could not tell at the middle distance, each pushed apart by
+its own telling mark from its how-to (feelings.py rows, all three strengths; a "(chat 7: ...)" note on each):
+- **smug / proud:** smug ONE corner well up over a nearly level other, lids half down, eyes slid aside at someone;
+  proud EVEN corners, lids right up, eyes straight out.
+- **bored / sad:** bored's eyes drift SIDEWAYS and level, the mouth flat and pushed to one side (no eyes down, no
+  both-corners-down: those were sad's); sad's eyes DOWN, both corners down, lids only a little down.
+- **pleading / sad:** pleading's eyes WIDE and level on the person (lids up), the mouth less down.
+- **curious / sincere:** curious's eyes OFF to the thing, one brow higher, a lopsided lift, the eyes a touch wider;
+  sincere straight on and even. On the woman (brows under the fringe) the eyes and mouth carry it.
+- **defeated / sad:** defeated's lids HEAVY, brows given up (nearly flat); sad keeps strong worried brows.
+
+**Said plainly (my own look):** at phone size, middle distance, all five now tell apart on all three faces; the
+woman's curious/sincere and defeated/sad are the faintest (her brows: fix 4, Sam's question 2). Every changed face
+looked at full size (close, unshrunk, clear) and the slight and big rows at phone size: no breakage; the face-fault
+check finds nothing on any of the fifteen. Sheet: out/pairs7-medium (sent), out/pairs7-close.
+**Changed for Sam's judging:** sheets 1-3's rows for smug, proud, bored, sad, pleading, curious and defeated (the
+sheets sent before show the old rows).
