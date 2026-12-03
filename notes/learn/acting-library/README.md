@@ -349,3 +349,34 @@ apologetic (Wikimedia refusing fast requests again: one request a minute worked)
 **Learnt from the startled photo:** real brows-up folds the forehead into lines; our faces have no forehead lines,
 so a high brow reads less. A thing to test next (a soft skin-coloured line or two above lifted brows, as the smile
 crease).
+
+## Chat 4 (3 Dec): eyes down, the blank-stare check, forehead lines; emotion sheet 3
+
+**Found on the way (full-size look at sheet 3's first draft), fixed in the shared face** (kit tests in
+source/kittests_faces.py):
+1. **Eyes down never drew on the front face.** people_parts' front face read gaze_dy for UP only (the head tipping up
+   to a TV); down did nothing, so every "eyes down" a feeling or film asked for (sad, defeated, bored, sheepish; the
+   DWP'd coach on her monitor) stayed level from the front, on sheets 1 and 2 as sent. The turned face read the same
+   number as drawing units (a quarter as far). Now both read a share of the eye (people_parts.eyes_dy: -1 up .. 1
+   down, people_famous's way; down stops at DOWN_MAX 1, past it the coloured part sinks under the lid). feelings.py's
+   gaze_dy numbers rescaled to match (3 became 0.6, 4 became 0.8). Test: eyes_look_down (front 5.3 frame dots close
+   at 0.8, before 0; turned 5.4).
+2. **The blank white stare slipped past again** (exasperated's first roll: light lids, eyes up 2.5 on the front's
+   scale, only white showed). Why nobody saw it: chat 2's check knew only "heavy lids with eyes up", and the sheet
+   maker never ran it. actcheck now measures how much of the coloured part shows (iris_shown, from the eye's own
+   drawing; under 30% is a fault) and feelings.py runs it on every row before drawing. Test: blank_stare_caught
+   (both old settings caught, both fixes pass).
+3. **Forehead lines** (learnt from the startled photo): people_parts.forehead_lines, two soft skin-coloured lines
+   above brows lifted past 0.045, full at 0.085, each side following its own brow; front and turned; the fringe
+   covers them as it covers the forehead. Test: forehead_lines_on_lifted_brows. Lifts of 0.045 and under (most
+   passed moods) draw nothing; finished films with higher lifts keep their frozen copies.
+
+**Said plainly:** furious's big was to open the mouth on bared teeth; the lip-sync 'E' read as a grin at full size,
+so big stays a hard-pressed mouth. A shouting mouth (corners dragged down, both rows of teeth) is a thing to learn,
+with startled's dropped jaw (other films drew one-off snarls: prepper.snarl_prop, people_famous 'cry'; none is in the
+shared face). The woman's brows still hide under her fringe (fix 4, Sam's call).
+
+**Sheet 3:** furious, hopeful, defeated, sincere, exasperated (feelings.py; `feelings.py out 3`), front and turned,
+close and medium. Starting points: Milburn's furious, Huw's coaxing (hopeful), defeated and exasperated, Blessed's
+sincere (all passed). Sincere's inner brow ends kept to a touch (more read as worried on the man). Exasperated's roll
+is eyes up and aside with the coloured part showing; the full roll is a moving clip.

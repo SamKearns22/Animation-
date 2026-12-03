@@ -31,6 +31,18 @@ def gaze(L, g):
 
 
 
+def eyes_dy(sp):
+    """Acting learning chat 4 (3 Dec): where the eyes look up or down, a share of the eye's half-height (-1 up .. 1
+    down, people_famous's way), for the front and the turned face alike. Before, the front face drew only UP (eyes
+    down did nothing: every 'eyes down' a film asked for, sad and defeated included, stayed level) and the turned face
+    read the same number as drawing units (about a quarter as far). Down stops at DOWN_MAX: past it the coloured part
+    sinks under the lower lid."""
+    return min(DOWN_MAX, sp.get('gaze_dy', 0.0))
+
+
+DOWN_MAX = 1.0
+
+
 HEAD_K = 1.15        # Sam, 11 Nov (cast sheet): "a small-looking head": his face drawn 15% bigger, grown up from the chin
 
 
@@ -241,6 +253,40 @@ def front_head(img, p, sp, t, hx, hy):
 
 
 CREASE_FROM = 0.15     # squint past this draws the smile's cheek crease (smile_crease)
+LINES_FROM, LINES_FULL = 0.045, 0.085    # brows lifted past this fold the forehead (forehead_lines); full at LINES_FULL
+
+
+def forehead_lines(p, f, L, raise_, thick, skin, seen=None):
+    """Acting learning, chat 4 (3 Dec), learnt from the startled photo (Duchenne's surprise): brows lifted high fold
+    the forehead into lines, and without them a high brow reads less (our faces had none). Past LINES_FROM two soft
+    curves above the brows, darker skin and never ink (as smile_crease), growing to full at LINES_FULL; each side
+    follows its own brow (one brow up: the lines rise on that side). Lifts of 0.045 and under (Huw's 'coaxing', most
+    passed moods) draw nothing; higher passed lifts (Huw's startle 0.07, the Patriot's 0.075) are in finished films,
+    whose frozen copies keep their look. The hair is drawn after, so a fringe covers them as it covers the forehead. seen(u, v): the
+    turned face leaves out what is round the far side."""
+    ups = raise_ if isinstance(raise_, (tuple, list)) else (raise_, raise_)
+    ks = [max(0.0, min(1.0, (u - LINES_FROM) / (LINES_FULL - LINES_FROM))) for u in ups]
+    if max(ks) <= 0.0:
+        return
+    W = L['ecx'] + 0.4 * L['ew']
+    us = [W * x for x in (-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0)]
+    for j, gap in enumerate((0.022, 0.046)):
+        pts, wk = [], []
+        for u in us:
+            a = (u / W + 1) / 2                                    # 0 at our left .. 1 at our right
+            up = ups[0] * (1 - a) + ups[1] * a
+            k = ks[0] * (1 - a) + ks[1] * a
+            top = L['brow_y'] - thick - up                         # the brow's top edge, near enough
+            v = top - gap - 0.008 * (1 - (u / W) ** 2) + 0.006 * (u / W) ** 2
+            if k > 0.05 and (not seen or seen(u, v)):
+                pts.append((u, v))
+                wk.append(k)
+            elif len(pts) >= 2:
+                break
+        if len(pts) < 2:
+            continue
+        k = max(wk) * (1.0 if j == 0 else 0.75)
+        p.line(open_curve(f.pts(pts), 3), dk(skin, 0.88 - 0.1 * k), 1.4 + 1.4 * k)
 
 
 def smile_crease(p, f, L, squint, skin, seen=None):
@@ -314,7 +360,7 @@ def _front_head(img, p, sp, t, hx, hy):
             sgn = 1 if rng.random() < 0.5 else -1
             u, v = sgn * rng.uniform(L['nw'] * 0.4, L['ecx'] + 0.04), rng.uniform(L['eye_y'] + 0.08, L['nose_y'])
             p.poly(oval(*FF.lines(u, v), 2.0, 2.0, 6), dk(skin, 0.74), None)
-    FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, -up), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
+    FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, eyes_dy(sp)), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
             liner=2.6, lashes='lid' if fc.get('lashes') == 'lid' else False,
             wide=max(0.0, min(1.0, sp.get('wide', 0.0))))     # acting learning, chat 2: the stare was ignored here
     smile_crease(p, FF.eyes, L, sp.get('squint', 0.0), skin)
@@ -331,8 +377,9 @@ def _front_head(img, p, sp, t, hx, hy):
         pencil(p, FF.mouth, L, fc)
     if fc.get('glasses'):
         _glasses(p, FF.lens, L, fc['glasses'], fc.get('glasses_thick'))
-    FA.brows(p, FF.brows, L, fc['brow'], fc.get('brow_thick', 0.05 if fc['hair'] != 'side' else 0.04),
-             _lop_brows(sp, sp.get('brow_up', 0.012 * up)), sp.get('frown', 0.0))
+    bt = fc.get('brow_thick', 0.05 if fc['hair'] != 'side' else 0.04)
+    forehead_lines(p, FF.brows, L, sp.get('brow_up', 0.0), bt, skin)      # acting chat 4: high brows fold the forehead
+    FA.brows(p, FF.brows, L, fc['brow'], bt, _lop_brows(sp, sp.get('brow_up', 0.012 * up)), sp.get('frown', 0.0))
     FA.nose(p, FF.nose, L, skin)
     fx, my = FF.mouth(0.0, L['lip13'])
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))

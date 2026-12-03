@@ -224,7 +224,9 @@ def _mood(sp, f):
     if not sp.get('_faithful'):
         return dict(lid=0.1, look=0.3, squint=0.0, closed=False, gaze_dy=-0.2), 0.0, 0.0
     return (dict(lid=sp.get('lid4', 0.1), look=0.3 + sp.get('look', 0.0), squint=sp.get('squint', 0.0),
-                 closed=bool(sp.get('blink')), gaze_dy=sp.get('gaze_dy', -0.2),
+                 closed=bool(sp.get('blink')),
+                 gaze_dy=PP.gaze(f.L, PP.eyes_dy(sp)) if 'gaze_dy' in sp else -0.2,   # acting chat 4: the
+                 #   front's scale (a share of the eye; before: drawing units, a quarter as far)
                  wide=max(0.0, min(1.0, sp.get('wide', 0.0)))),      # acting chat 3: the stare, as the front's
             sp.get('brow_up', 0.0), sp.get('frown', 0.0))
 
@@ -261,6 +263,8 @@ def _marks(pen, f, L, sp):
     if sp2_faithful(sp):                                       # one source: the front's own detail and moustache
         PP.face_detail(pen, f, L, fc, skin, seen=seen(f))
         PP.smile_crease(pen, f, L, sp.get('squint', 0.0), skin, seen=seen(f, TH.KFAR))   # acting chat 3: as the front's
+        PP.forehead_lines(pen, f, L, sp.get('brow_up', 0.0),                              # acting chat 4: as
+                          fc.get('brow_thick', 0.05 if fc['hair'] != 'side' else 0.04), skin, seen=seen(f))   # the front's
         if fc.get('pencil'):
             PP.pencil(pen, f, L, fc)
 
