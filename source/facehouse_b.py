@@ -371,7 +371,9 @@ def _head(img, p, sp, t, hx, hy):
             p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', 1.12), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop')))
     else:
         FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', 0.0), lopsided=None), kh['lip'], (fx, my - 6))
-    if piece == 'swept':
+    if kh.get('cut'):                                     # rule 97 (Sam, 3 Dec): one solid 3D haircut, every view
+        solid_cut_front(img, p, f, L, sp, o)              # cut from it (hair3d); the flat pieces below are older films'
+    elif piece == 'swept':
         swept(p, f, L, hc, kh, lk)
     elif piece == 'bald':
         bald(p, f, L, hc, kh, skin)
