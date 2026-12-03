@@ -36,3 +36,10 @@
    script test (Disgraced's lines and gestures), nothing this chat touched: disgraced_animatic3_beats.
 6. Red in the same run: places_from_a_description (sets differ by ~1% of pixels). No set code was changed in this
    chat; NOT re-run on the old version to prove it was already red (cost): the next chat should check it.
+7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
+   tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
+   not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
+   (4) body plan: explain further (sent). (5) other creatures' body plans only when needed: Y. (6) new pieces in BOTH
+   the shared code and a frozen copy in the film's own files; the code checker must tell shared from film-specific.
+   (7) goal: design so finished films cannot be compromised, making the re-check of old films pointless.
+   Sam asked to synthesise and confirm before starting: summary sent, waiting for his Y.
