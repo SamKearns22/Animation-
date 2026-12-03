@@ -836,7 +836,7 @@ def _kit_busy():
 
 
 def kittest_gate_faults(kitlog=KITLOG, reds_log=KITREDS, sid=None, stale_fn=None, run_fn=None, film=None,
-                        first_fn=None, new_fn=None, busy_fn=None, major_fn=None):
+                        first_fn=None, new_fn=None, busy_fn=None, major_fn=None, marks_path=None):
     """named-lines change 4 (Sam's Y, 23 Nov), on chain A's gate: a kit test red at this handover and at the one
     before it (another chat), or one that could not run (it crashed, or no finished run is on record), stops the
     handover (STOP: closed, never named away). This handover's reds are written to notes/logs/kittest-reds.log.
@@ -888,7 +888,8 @@ def kittest_gate_faults(kitlog=KITLOG, reds_log=KITREDS, sid=None, stale_fn=None
                     'finish, then run end again']
         return ['STOP: KIT TESTS COULD NOT RUN: no finished kit-test run on this machine: run `python3 source/kittests.py '
                 '--stale > notes/logs/kittests-last.log 2>&1`, then end again']
-    fails = re.findall(r'^FAIL (\w+): (.*)$', txt, re.M)
+    import kitmarks                                # tool job (Sam's Y, 2 Dec): every red carries a one-word mark
+    fails = kitmarks.reds(txt)
     crashed = sorted({n for n, d in fails if d.startswith('crashed:')})
     red = sorted({n for n, _ in fails} - set(crashed))
     sid = sid or os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').split('_')[-1] or 'local'
@@ -903,9 +904,19 @@ def kittest_gate_faults(kitlog=KITLOG, reds_log=KITREDS, sid=None, stale_fn=None
         f.write(''.join('\t'.join(r) + '\n' for r in rows[-60:]))
     out += [f'STOP: KIT TEST COULD NOT RUN: {n} (it crashed): a test that cannot run tests nothing; make it run here'
             for n in crashed]
-    out += [f'STOP: KIT TEST RED AT TWO HANDOVERS IN A ROW: {n} (red at {prev[-1][0]} too): fix it (or the tool it '
-            'tests) before handing over' for n in red if n in before]
-    out += [f'KIT TEST RED: {n} (once: red again at the next handover stops it)' for n in red if n not in before]
+    marks = kitmarks.open_marks(path=marks_path)
+    st_of = {n: kitmarks.state(n, marks) for n in red}
+    out += [f'STOP: KIT TEST RED, NOT MARKED: {n}: say what it is: python3 source/kitmarks.py mark {n} '
+            'real|out-of-date|known "owner" "why" (real: fix it before the film goes on)' for n in red if st_of[n] == 'new']
+    out += [f'STOP: KIT TEST RED AT TWO HANDOVERS IN A ROW: {n} (red at {prev[-1][0]} too; marked {st_of[n]}): fix it '
+            '(or the tool it tests) before handing over' for n in red if n in before and st_of[n] in ('real', 'out-of-date')]
+    out += [f'STOP: KNOWN KIT TEST RED LEFT TOO LONG: {n} ({marks[n]["owner"]}\'s, limit {marks[n]["until"]}): fix it, '
+            'or mark it again with why' for n in red if st_of[n] == 'overdue']
+    out += [f'KIT TEST RED: {n} (marked {st_of[n]}: {"fix before the film goes on" if st_of[n] == "real" else "update the test"}'
+            '; red again at the next handover stops it)' for n in red if n not in before and st_of[n] in ('real', 'out-of-date')]
+    kn = [n for n in red if st_of[n] == 'known']
+    if kn:
+        out.append(kitmarks.known_line(kn, marks))
     return out
 
 
@@ -1184,6 +1195,22 @@ def ledger_faults(film, rec=None):
                        f'repeat, find why the first fix failed and log it (ledger.py log {film} --repeat "note | what would '
                        'have caught it"); if not, say so in the notes')
     return out
+
+
+def catalogue_faults(film, rec=None):
+    """Rule 28's check (tool job, 2 Dec; was by hand): at the end of a build chat (stage cast, sets, moves or learn),
+    every set, person, prop, effect or places-kit piece new since the film began has a catalogue row
+    (source/catalogue.py stage_faults; kittest catalogue_rows_before_build_ends)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import catalogue
+    import ledger
+    try:
+        d = ledger.load(film)
+    except Exception:
+        return []
+    sid, chat = ledger.this_sid(), (os.path.basename(rec)[:8] if rec else None)
+    row = next((c for c in d.get('chats') or [] if (sid and c.get('sid') == sid) or (chat and c['chat'] == chat)), None)
+    return catalogue.stage_faults(film, ledger.stage_name((row or {}).get('stage')))
 
 
 def freeze_faults():
@@ -1502,7 +1529,7 @@ def main(argv):
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
                   ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),
-                  ('ledger', lambda: ledger_faults(film, rec)), ('push', lambda: push_faults(rec)),
+                  ('ledger', lambda: ledger_faults(film, rec)), ('catalogue', lambda: catalogue_faults(film, rec)), ('push', lambda: push_faults(rec)),
                   ('tag', lambda: tag_faults(film, nf)), ('record', lambda: record_faults(rec)),
                   ('rule', rule_faults), ('shared', shared_faults), ('reach', reach_faults), ('kittest', lambda: kittest_gate_faults(film=film)),
                   ('castsheet', lambda: castsheet_faults(film)), ('touch', touch_faults),

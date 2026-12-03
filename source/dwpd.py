@@ -142,14 +142,134 @@ def cam_of(name):
     return S.Cam(c['pos'], c['look'], c['focal'])
 
 
-def _screen(img, cam, t, pose='lap', lean=0.0, pose_r=None):
+# ---- the screen's acting (notes "The acting list", screen rows; measured by source/screencheck.py)
+def word_at(line, word):
+    """When a word of a line is said on the clock (draft: words spread evenly over the line)."""
+    L = _L[line]
+    ws = [w.strip('.,?!\u2014-').lower() for w in L['text'].split()]
+    i = next(n for n, w in enumerate(ws) if w == word.lower() or w.endswith(word.lower()))
+    return round(L['start'] + (i + 0.5) / len(ws) * (L['end'] - L['start']), 3)
+
+
+# Each screen row of the acting list as a demand the check measures: lean in degrees at the word (+ in, - back),
+# arms (left, right) arriving on the word, rock = its talking rock on its own line (strength 3, back between words)
+SCREEN_ROWS = [
+    dict(line='1', body='still, hands in lap', still=True, arms=('lap', 'lap')),
+    dict(line='2', lands='serious', tip=3, arms=('chest', 'chest'), rock=True, why='tips in, hands pressed to its chest'),
+    dict(line='3a', lands='questions', tip=2, why='leans forward, hopeful', rest_next=True),
+    dict(line='4', lands='Well', tip=3, arms=('explain', 'lap'), rock=True, why='one hand up to explain'),
+    dict(line='5', frozen=True, why='hand frozen mid-air (seen at the cut back)'),
+    dict(line='6', lands='problem', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
+    dict(line='7', sag=True, why='sags back in the chair over the line'),
+    dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, why='leans right in, both hands open'),
+    dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, why='holds the note out, both hands'),
+    dict(line='11', drop=True, arms=('lap', 'lap'), why='arms drop on the drop'),
+    dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
+]
+ROCK_HZ = 1.6           # the talk test's rock (Sam's Y, 30 Nov): in on a burst of words, back between them
+SAG = -7.0              # degrees back: sagging / slumped in the chair
+ARM_MOVE = 0.45         # seconds an arm change takes, arriving on its word
+# moves that go by way of a third pose: straight from the explaining hand to the shrug, the elbow folds flat halfway
+# (the house arm rule stops a render under 25 degrees); by way of the lap it stays above 45
+VIA = {('explain', 'shrug'): 'lap'}
+
+
+def _move(a, b, u):
+    via = VIA.get((a, b))
+    if not via:
+        return (a, b, u)
+    return (a, via, 2 * u) if u < 0.5 else (via, b, 2 * u - 1)
+
+
+def _ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def _keys():
+    """The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right,
+    seconds), from SCREEN_ROWS; the talking rock goes on top (_rock)."""
+    import dwp_screen as W
+    lean = [(0.0, 0.0, 0.0)]
+    arms = [(0.0, 'lap', 'lap', 0.0)]
+    rocks = []
+    for r in SCREEN_ROWS:
+        L = _L[r['line']]
+        w = word_at(r['line'], r['lands']) if r.get('lands') else None
+        if r.get('rock'):
+            base = W.LEAN[6] - 6 if r.get('tip') == 6 else 0.0
+            lean.append((L['start'], base, 0.5))
+            rocks.append((L['start'], L['end'], w, W.LEAN[r['tip']] - base))
+        elif r.get('tip'):
+            lean.append((w, W.LEAN[r['tip']], 0.8))
+        if r.get('arms') and w is not None:
+            arms.append((w - 0.05, r['arms'][0], r['arms'][1], ARM_MOVE))
+        if r.get('rest_next'):                       # hands back to the lap during the next line (off camera), so
+            nx = list(_L)[list(_L).index(r['line']) + 1]          # the next gesture starts from rest (chest to
+            arms.append((_L[nx]['start'] + 0.8, 'lap', 'lap', 0.6))   # explain direct folds the elbow to 1 degree)
+        if r.get('sag'):
+            lean.append((L['end'], SAG, 0.8 * (L['end'] - L['start'])))
+            arms.append((L['start'] + 0.9, 'lap', 'lap', 0.7))
+        if r.get('drop'):
+            arms.append((DROP + 0.35, 'lap', 'lap', 0.35))
+        if r.get('slump'):
+            lean.append((DROP + 0.8, SAG, 0.8))   # slumps back as its arms drop
+        if r['line'] == '8':                         # after the plea, back upright while she answers (screen off)
+            lean.append((_L['9']['start'] + 0.6, 0.0, 0.6))
+            arms.append((_L['9']['start'] + 0.6, 'lap', 'lap', 0.6))
+    return sorted(lean), sorted(arms, key=lambda a: a[0]), rocks
+
+
+def _rock(t, rocks):
+    for a, b, w, amp in rocks:
+        if a - 0.1 <= t <= b + 0.15:
+            edge = _ease((t - a + 0.1) / 0.25) * _ease((b + 0.15 - t) / 0.25)
+            return amp * max(0.0, math.cos(2 * math.pi * ROCK_HZ * (t - w))) * edge
+    return 0.0
+
+
+def screen_state(t):
+    """What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two)."""
+    if '_keys' not in _S:
+        _S['_keys'] = _keys()
+    lean_k, arm_k, rocks = _S['_keys']
+    v = lean_k[0][1]
+    for t1, val, dur in lean_k[1:]:
+        if t >= t1:
+            v = val
+        elif t > t1 - dur:
+            v = v + (val - v) * _ease((t - (t1 - dur)) / dur)
+            break
+        else:
+            break
+    arm = (arm_k[0][1], arm_k[0][2])
+    for t1, al, ar, dur in arm_k[1:]:
+        if t >= t1:
+            arm = (al, ar)
+        elif t > t1 - dur:
+            u = _ease((t - (t1 - dur)) / dur)
+            arm = tuple(a if a == b else _move(a, b, u) for a, b in zip(arm, (al, ar)))
+            break
+        else:
+            break
+    return dict(lean=round(v + _rock(t, rocks), 3), arms=arm)
+
+
+def screen_rig(cam, t):
+    """The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one)."""
     import dwp_screen as W
     fl, k = cam.project((PL.SCREEN_AT[0], 0.0, PL.SCREEN_AT[1]))
     a = math.radians(PL.SCREEN_FACING)
     yaw = cam.yaw_of((PL.SCREEN_AT[0], 0.0, PL.SCREEN_AT[1]), (math.sin(a), math.cos(a)))
     kk = k * U
     oy = fl[1] - (W.LAP + W.SEAT_H - W.BOT) * kk
-    W.Rig(yaw, lean, pose, pose_r=pose_r, seated=True).draw(img, W.Cam(fl[0], oy, kk))
+    st = screen_state(t)
+    return W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True), W.Cam(fl[0], oy, kk)
+
+
+def _screen(img, cam, t):
+    rig, c = screen_rig(cam, t)
+    rig.draw(img, c)
 
 
 def _coach(img, cam, t, after_body):

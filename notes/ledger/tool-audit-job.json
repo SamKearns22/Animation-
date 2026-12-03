@@ -781,12 +781,1482 @@
   {
    "date": "2026-12-03",
    "chat": "7b73010b",
-   "model": "opus",
    "stage": "process",
    "round": null,
-   "cost": 3.04,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.91,
+   "src": "app",
+   "sid": "session_01U3pKQzB7afbvBLB69seVSu",
+   "steps": 180,
+   "hist_k": 274,
+   "kinds": {
+    "tool search": 33.7,
+    "whole-file .py read": 1.8,
+    "renders": 3.7,
+    "pictures": 0.5,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.5,
+    "running checks and tools": 0.3,
+    "reading notes": 1.3,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "reading kit code": 0.3,
+    "Claude's words (thinking and writing)": 40.0,
+    "start-up reading": 14.7,
+    "messages and reminders": 1.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 143,
+    "whole-file .py read": 5,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 1,
+    "other": 29
+   },
+   "split": {
+    "usd": 10.0254,
+    "total": 10.0254,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 40.3,
+     "Claude's words": 24.1,
+     "new writes": 18.6,
+     "start-up floor": 17.0
+    },
+    "origins": {
+     "Claude's words": 46.4,
+     "result: tool search": 29.3,
+     "start-up floor": 17.0,
+     "result: other": 3.4,
+     "messages and reminders": 2.2,
+     "result: whole-file .py read": 0.9,
+     "result: renders": 0.5,
+     "result: pictures": 0.3
+    },
+    "named": {
+     "reading kit code": 19.1,
+     "start-up reading (rules, tools, first files)": 17.0,
+     "writing code": 16.5,
+     "thinking": 16.0,
+     "commands": 9.9,
+     "reading notes": 7.1,
+     "start-up and handover tools": 2.5,
+     "writing notes": 2.4,
+     "background-job notices": 1.8,
+     "messages to Sam": 1.7,
+     "running checks and tools": 1.3,
+     "tool lookups": 1.3,
+     "reading guides": 1.0,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "renders": 0.8,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "looking at pictures": 0.3,
+     "app tools (chats, files sent)": 0.3,
+     "git and saving": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 29,
+    "work_pct": 0.34,
+    "reads": [
+     [
+      "notes/tool-audit-list.md",
+      4.2,
+      0.1598
+     ],
+     [
+      "notes/tool-audit-findings.md",
+      2.6,
+      0.0994
+     ],
+     [
+      "source/handover.py",
+      2.2,
+      0.0873
+     ],
+     [
+      "source/limbs.py",
+      1.6,
+      0.0584
+     ],
+     [
+      "source/kittests.py",
+      1.1,
+      0.0386
+     ],
+     [
+      "source/kittests_store.py",
+      0.9,
+      0.0336
+     ],
+     [
+      "source/freeze.py",
+      0.7,
+      0.026
+     ],
+     [
+      "notes/logs/handover-end.log",
+      0.1,
+      0.0049
+     ]
+    ],
+    "base_pct": 13.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 28,
+     "shared:handover.py": 7,
+     "film notes": 9,
+     "shared:freeze.py": 6,
+     "shared:kittests_store.py": 8,
+     "shared:kittests.py": 4,
+     "shared:limbs.py": 7,
+     "shared:limbs_trials.py": 1,
+     "shared:people.py": 5,
+     "shared:remakes_sets.py": 3,
+     "shared:ink.py": 3,
+     "shared:places.py": 5,
+     "shared:acting.py": 2,
+     "shared:places_outside.py": 1,
+     "shared:places_parts.py": 1,
+     "shared:body.py": 1,
+     "shared:disgraced.py": 1,
+     "shared:subtitles.py": 1,
+     "shared:press_secretary.py": 1,
+     "shared:audiokit.py": 2,
+     "shared:mossad_audio.py": 2,
+     "shared:burnham_film.py": 1,
+     "shared:gta_cars.py": 1,
+     "shared:milburn.py": 2,
+     "shared:ledger.py": 5,
+     "shared:milburn_voice.py": 2,
+     "shared:gta_opener.py": 1,
+     "shared:flying_whales_sea.py": 4,
+     "shared:patriots5_cast.py": 1,
+     "shared:kittests_health.py": 1,
+     "guides": 4,
+     "shared:dwp_screen.py": 2,
+     "shared:lying_c.py": 2,
+     "shared:lying_flat.py": 3,
+     "shared:lying.py": 1,
+     "shared:ad_vanced_notice_cast.py": 1,
+     "shared:kittests_handovers.py": 1,
+     "shared:whale.py": 1,
+     "shared:flying_whales_fx.py": 1,
+     "shared:gta_rehearse.py": 1,
+     "shared:gta_shots58.py": 2,
+     "shared:gta_film.py": 1,
+     "shared:fxsprites.py": 1,
+     "shared:prepper_fx.py": 2,
+     "shared:burnham.py": 2,
+     "shared:milburn_forest.py": 1,
+     "shared:seascape.py": 1
+    },
+    "ticked": 1,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git fetch origin claude/create-claude-md-oe8z4g 2>&1 | t",
+      "",
+      290
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      113
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQzoNu26qq9pDqe89wL --film tool-au",
+      "",
+      3030
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "REFUSED\\|settle\\|NOT CARRIED",
+      "",
+      1184
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 600,640p source/handover.py && sed -n 1200,1225p source/handover.py && se",
+      "",
+      5619
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/*.py",
+      "MOVE TO SHARED",
+      "",
+      276
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 690,740p source/handover.py",
+      "",
+      3297
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/logs/handover-end.log notes/dwp*.md",
+      "stays in film\\|arm_faults",
+      "",
+      501
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md notes/tool-audit-findings.md",
+      "^#",
+      "",
+      1581
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "sed -n 1,35p notes/tool-audit-list.md && sed -n 98,228p notes/tool-audit-list.md",
+      "",
+      16638
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/tool-audit-findings.md",
+      "sed -n 51,116p notes/tool-audit-findings.md",
+      "",
+      6869
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md notes/tool-audit-findings.md",
+      "method",
+      "",
+      3542
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "& B",
+      "",
+      1736
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "^\\s*(from|import) (blessed|blessed_\\w+|remakes\\w*|cryminister|peepee|press_secre",
+      "",
+      2413
+     ],
+     [
+      15,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/notesteps.py source/stepcost.py",
+      "['\\",
+      "",
+      2549
+     ],
+     [
+      16,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 1,40p source/freeze.py",
+      "",
+      2789
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/kittests*.py source/kittests.py",
+      "def main\\|argv",
+      "",
+      3657
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 530,620p source/kittests.py",
+      "",
+      4214
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import kitstamps,kittests na",
+      "",
+      37
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      166
+     ],
+     [
+      26,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      398
+     ],
+     [
+      27,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 410,440p source/limbs.py; sed -n 550,590p source/limbs.py",
+      "",
+      2589
+     ],
+     [
+      28,
+      "other",
+      "shared:limbs.py",
+      "source/*.py source/limbs.py",
+      "import limbs\\|from limbs",
+      "",
+      2230
+     ],
+     [
+      29,
+      "other",
+      "shared:limbs.py",
+      "source/*.py source/limbs.py",
+      "_arm_near\\|cryminister_fixes\\|patriots_frame\\|limbs\\.still\\|limbs\\.parts\\|LB\\.pa",
+      "",
+      484
+     ],
+     [
+      30,
+      "other",
+      "shared:limbs.py",
+      "source/*.py .claude/settings.json guides/*.md source/limbs.py",
+      "limbs\\.py\\|limbs\\.main\\|'limbs'",
+      "",
+      803
+     ],
+     [
+      31,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 1,47p source/limbs.py; sed -n 395,400p source/limbs.py; sed -n 440,445p s",
+      "",
+      4003
+     ],
+     [
+      32,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py /home/user/Animation-/source/limbs.py",
+      "^# -.* The Patriots",
+      "",
+      31
+     ],
+     [
+      33,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "LENS\\|global",
+      "",
+      794
+     ],
+     [
+      35,
+      "other",
+      "shared:limbs_trials.py",
+      "store/source/limbs_trials.py source/limbs.py",
+      "cp /tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      31
+     ],
+     [
+      39,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1225,1300p source/people.py",
+      "",
+      4173
+     ],
+     [
+      40,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BL\\.\\|BC\\.\\|JY\\.\\|BW\\.\\|blessed\\|replicate\\|_film_people",
+      "",
+      1887
+     ],
+     [
+      41,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py",
+      "replicate\\b\\|\\.replicate(\\|_film_people",
+      "",
+      2435
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "ST\\.\\w\\+\\|BS\\.\\w\\+\\|BL\\.\\w\\+\\|\\bLevel\\b\\|\\bdk(\\|\\bmix(\\|\\bblob(\\|\\bclump(\\|\\bwob",
+      "",
+      603
+     ],
+     [
+      43,
+      "other",
+      "shared:remakes_sets.py",
+      "source/remakes_sets.py source/blessed_sets.py",
+      "^def \\(dk\\|mix\\|blob\\|clump\\|wob\\|quad\\)\\b\\|^class Level\\|^def sign\\b\\|^def gave",
+      "",
+      1705
+     ],
+     [
+      44,
+      "other",
+      "shared:remakes_sets.py",
+      "source/remakes_sets.py source/blessed_sets.py",
+      "sed -n 40,135p source/remakes_sets.py; sed -n 44,80p source/blessed_sets.py; sed",
+      "",
+      7853
+     ],
+     [
+      45,
+      "other",
+      "shared:ink.py",
+      "source/ink.py source/ed.py source/places_parts.py",
+      "^INK\\|^def curve\\|^def open_curve\\|^def oval\\|^from\\|^import",
+      "",
+      864
+     ],
+     [
+      46,
+      "other",
+      "shared:ink.py",
+      "source/ink.py source/ed.py source/places_parts.py",
+      "diff <(sed -n 91,135p source/ink.py) <(sed -n 233,277p source/ed.py) && echo SAM",
+      "",
+      2900
+     ],
+     [
+      47,
+      "other",
+      "shared:ink.py",
+      "source/ink.py source/ed.py",
+      "sed -n 60,125p source/ink.py; sed -n 247,262p source/ed.py",
+      "",
+      4021
+     ],
+     [
+      48,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places_outside.py source/places_parts.py source/places_r",
+      "^from\\|^import\\|^    import\\|^        import\\|^    from",
+      "",
+      3792
+     ],
+     [
+      49,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 176,210p source/places.py; sed -n 612,700p source/places.py | head -90",
+      "",
+      5280
+     ],
+     [
+      50,
+      "other",
+      "shared:acting.py",
+      "source/*.py source/acting.py",
+      "places\\.picture\\|PL\\.picture\\|cast_sheet\\|acting\\.replicate\\|A\\.replicate\\|\\.rep",
+      "",
+      2807
+     ],
+     [
+      52,
+      "other",
+      "shared:remakes_sets.py",
+      "source/remakes_sets.py source/blessed_sets.py source/setparts.py",
+      "^HERE\\|^SANS",
+      "",
+      267
+     ],
+     [
+      54,
+      "other",
+      "shared:places_outside.py",
+      "source/places_outside.py source/places_parts.py source/places.py source/places_r",
+      "remakes_sets\\|blessed_sets\\|BS\\.\\|SP\\.",
+      "",
+      1251
+     ],
+     [
+      55,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places_rooms.py source/places_*.py",
+      "import setparts",
+      "",
+      1436
+     ],
+     [
+      57,
+      "other",
+      "shared:places.py",
+      "source/places.py source/data/places",
+      "def places_file",
+      "",
+      1550
+     ],
+     [
+      58,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "^def places_file",
+      "",
+      1007
+     ],
+     [
+      59,
+      "other",
+      "shared:places.py",
+      "source/places.py story/*-places.txt",
+      "sed -n 503,565p source/places.py; ls story/*-places.txt",
+      "",
+      3672
+     ],
+     [
+      60,
+      "other",
+      "shared:body.py",
+      "source/disgraced*.py source/brexit*.py source/dwp*.py source/body.py",
+      "painter(\\|paint_with(",
+      "",
+      386
+     ],
+     [
+      61,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/body.py",
+      "sed -n 200,215p source/disgraced.py; sed -n 46,60p source/body.py",
+      "",
+      1052
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      ", ",
+      "",
+      48
+     ],
+     [
+      65,
+      "other",
+      "shared:subtitles.py",
+      "source/subtitles.py",
+      "sed -n 110,185p source/subtitles.py",
+      "",
+      3621
+     ],
+     [
+      66,
+      "other",
+      "shared:press_secretary.py",
+      "source/press_secretary.py source/*.py",
+      "def _syllable_beats",
+      "",
+      3032
+     ],
+     [
+      67,
+      "other",
+      "shared:audiokit.py",
+      "source/audiokit.py",
+      "^SR\\|^def \\|^import\\|^from",
+      "",
+      4331
+     ],
+     [
+      68,
+      "other",
+      "shared:mossad_audio.py",
+      "source/mossad_audio.py source/audiokit.py source/subtitles.py",
+      "^SR",
+      "",
+      101
+     ],
+     [
+      69,
+      "other",
+      "shared:mossad_audio.py",
+      "source/mossad_audio.py source/audiokit.py",
+      "^SR\\|SR =",
+      "",
+      137
+     ],
+     [
+      70,
+      "other",
+      "shared:audiokit.py",
+      "source/audiokit.py source/mossad_audio.py",
+      "SR\\b",
+      "",
+      310
+     ],
+     [
+      71,
+      "other",
+      "shared:burnham_film.py",
+      "source/burnham_film.py source/audiokit.py source/subtitles.py",
+      "^SR",
+      "",
+      569
+     ],
+     [
+      72,
+      "other",
+      "shared:gta_cars.py",
+      "source/gta_*.py source/milburn*.py source/gta_cars.py source/gta_rehearse.py sou",
+      "\\bed\\.\\|import ed\\b",
+      "",
+      616
+     ],
+     [
+      73,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py source/milburn_voice.py source/patriots5.py",
+      "\\b$2\\.\\w\\+",
+      "",
+      1408
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "^import\\|^from\\|^    import\\|^    from",
+      "",
+      3117
+     ],
+     [
+      75,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "^def main\\|argv\\[1\\] ==\\|cmd ==",
+      "",
+      747
+     ],
+     [
+      76,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py account 2>&1 | tail -8",
+      "",
+      17
+     ],
+     [
+      77,
+      "other",
+      "shared:milburn_voice.py",
+      "source/milburn_voice.py",
+      "MA\\b\\|load(",
+      "",
+      28
+     ],
+     [
+      78,
+      "other",
+      "shared:milburn.py",
+      "source/milburn.py source/patriots5.py",
+      "MA\\.\\w*",
+      "",
+      2115
+     ],
+     [
+      79,
+      "other",
+      "shared:milburn_voice.py",
+      "source/milburn_voice.py source/milburn.py source/patriots5.py",
+      "mossad_audio\\|burnham_film\\|audiokit",
+      "",
+      841
+     ],
+     [
+      80,
+      "other",
+      "shared:gta_opener.py",
+      "source/gta_opener.py source/whale.py",
+      "\\bS\\.\\w\\+",
+      "",
+      947
+     ],
+     [
+      81,
+      "other",
+      "shared:flying_whales_sea.py",
+      "source/flying_whales_sea.py",
+      "\\bW\\.\\w\\+",
+      "",
+      3804
+     ],
+     [
+      82,
+      "other",
+      "shared:flying_whales_sea.py",
+      "source/flying_whales_sea.py source/whale.py",
+      "\\bW\\.\\w\\+",
+      "",
+      2644
+     ],
+     [
+      84,
+      "other",
+      "shared:patriots5_cast.py",
+      "source/patriots5_cast.py source/milburn_forest.py source/gta_rehearse.py source/",
+      "^import\\|^from",
+      "",
+      3866
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "source/*.py .claude/settings.json",
+      "['\\",
+      "",
+      746
+     ],
+     [
+      87,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/catalogue.py source/kittests_health.py source/kittests_f",
+      "['\\",
+      "",
+      2394
+     ],
+     [
+      88,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests_running.py",
+      "sed -n 586,600p source/kittests_health.py; sed -n 626,640p source/kittests_healt",
+      "",
+      1994
+     ],
+     [
+      89,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/kittests_handovers.py source/kittests_health.py source",
+      "['\\",
+      "",
+      1172
+     ],
+     [
+      90,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md guides/*.md",
+      "\\b$m\\.py",
+      "",
+      2056
+     ],
+     [
+      91,
+      "other",
+      "guides",
+      "store/guides/kit-catalogue-stored.md guides/kit-catalogue.md",
+      "head -12 store/guides/kit-catalogue-stored.md | cut -c1-250; tail -5 store/REGIS",
+      "",
+      4609
+     ],
+     [
+      93,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/audio",
+      "press\\|disgraced-h",
+      "",
+      2848
+     ],
+     [
+      94,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/limbs.py /home/user/Animation-/source/kittests_s",
+      "cat >> source/kittests_store.py <<'EOF' def old_film(name): \"\"\"A finished film's",
+      "",
+      896
+     ],
+     [
+      95,
+      "other",
+      "shared:kittests_store.py",
+      "/home/user/Animation-/source/kittests_store.py source/kittests.py",
+      "PASS|FAIL",
+      "",
+      87
+     ],
+     [
+      96,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py",
+      "^def frame_image",
+      "",
+      427
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/s",
+      "",
+      2808
+     ],
+     [
+      98,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py notes/tool-audit-findings.md",
+      "^def \\w*(",
+      "",
+      879
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "dwp_screen as D",
+      "",
+      832
+     ],
+     [
+      101,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py source/lying_flat.py source/mounts.py",
+      "sed -n 155,180p source/lying_c.py; sed -n 550,570p source/lying_flat.py; sed -n ",
+      "",
+      2763
+     ],
+     [
+      102,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py source/lying_flat.py source/mounts.py",
+      "^import\\|^from\\|^B = \\|^    import",
+      "",
+      1644
+     ],
+     [
+      105,
+      "other",
+      "shared:lying_flat.py",
+      "source/*.py source/lying_flat.py source/lying_c.py",
+      "lying_flat\\|LF\\.sheet\\|\\.sheet(.*who\\|_cast()\\|lying\\.panel\\|L\\.panel\\|mounts\\.f",
+      "",
+      700
+     ],
+     [
+      106,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/mounts.py source/kittests*.py source/preflight.py",
+      "def main\\|argv",
+      "",
+      1553
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      31
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      805
+     ],
+     [
+      112,
+      "other",
+      "shared:ad_vanced_notice_cast.py",
+      "source/ad_vanced_notice_cast.py source/midterminal_cast.py source/blessed_cast.p",
+      "V\\.\\(leg\\|arm\\|torso_view\\|head_view\\|person\\|TURNED_HEADS\\)\\s*=\\|TURNED_HEADS\\[",
+      "",
+      560
+     ],
+     [
+      115,
+      "other",
+      "shared:lying_flat.py",
+      "source/lying_flat.py",
+      "sheet\\|__main__\\|argv",
+      "",
+      1245
+     ],
+     [
+      116,
+      "other",
+      "shared:lying_flat.py",
+      "source/*.py source/lying_flat.py",
+      "ROLLED\\|numbers(",
+      "",
+      31
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/tas",
+      "",
+      184
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "^[RAM] ",
+      "",
+      335
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "^(FAIL|PASS)|kittests:",
+      "",
+      886
+     ],
+     [
+      126,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py",
+      "sed -n 170,240p source/kittests_handovers.py; sed -n 285,310p source/kittests_ha",
+      "",
+      6710
+     ],
+     [
+      127,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1300,1420p source/people.py",
+      "",
+      5230
+     ],
+     [
+      128,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py /.claude/projects/*/",
+      "python3 source/ledger.py estimate --help 2>&1 | head -12; ls -t ~/.claude/projec",
+      "",
+      346
+     ],
+     [
+      129,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/costline.py",
+      "def week_share\\|def chat_cost\\|def cost_of\\|pct_of_week\\|def share",
+      "",
+      37
+     ],
+     [
+      130,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 206,225p source/ledger.py; python3 -c \" import sys;sys.path.insert(0,'sou",
+      "",
+      909
+     ],
+     [
+      131,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py",
+      "BEFORE_DEFAULTS\\|BEFORE_SEX\\|BEFORE_SEATED\\|BEFORE_BODY\\|BEFORE_POOL\\|BEFORE_BOB",
+      "",
+      9246
+     ],
+     [
+      132,
+      "other",
+      "shared:flying_whales_sea.py",
+      "source/flying_whales_sea.py source/whale.py",
+      "^def _rot",
+      "",
+      2273
+     ],
+     [
+      133,
+      "other",
+      "shared:whale.py",
+      "source/whale.py source/flying_whales_fx.py",
+      "HOUSE_LINE",
+      "",
+      2165
+     ],
+     [
+      134,
+      "other",
+      "shared:flying_whales_sea.py",
+      "source/flying_whales_sea.py source/kittests_running.py source/catalogue.py",
+      "^def \\|^[A-Z_]\\+ = \\|^class ",
+      "",
+      1819
+     ],
+     [
+      137,
+      "other",
+      "shared:flying_whales_fx.py",
+      "source/flying_whales_fx.py",
+      "python3 - <<'EOF' import sys; sys.path.insert(0,'/tmp/claude-0/-home-user-Animat",
+      "",
+      1820
+     ],
+     [
+      139,
+      "other",
+      "shared:gta_rehearse.py",
+      "source/gta_rehearse.py source/gta_opener.py",
+      "\\bPC\\b",
+      "",
+      61
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "source/gta_*.py",
+      "\\bPC\\.\\w\\+",
+      "",
+      21
+     ],
+     [
+      142,
+      "other",
+      "shared:gta_shots58.py",
+      "source/gta_shots58.py source/gta_*.py",
+      "\\bPC\\b",
+      "",
+      1127
+     ],
+     [
+      143,
+      "other",
+      "shared:gta_shots58.py",
+      "source/gta_*.py source/kittests*.py source/gta_shots58.py",
+      "\\.PC\\b",
+      "",
+      501
+     ],
+     [
+      144,
+      "other",
+      "shared:gta_film.py",
+      "source/gta_film.py",
+      "SHOTS\\|^DUR",
+      "",
+      419
+     ],
+     [
+      145,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      56
+     ],
+     [
+      146,
+      "other",
+      "other",
+      "",
+      "SP=/tmp/claude-0/-home-user-Animation-/7b73010b-91fd-5eab-a52d-5f432682073f/scra",
+      "",
+      219
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "",
+      "frames.py $SP/base",
+      "",
+      56
+     ],
+     [
+      148,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md source/flying_whales_",
+      "flying_whales_sea.py\\|flying_whales_fx.py",
+      "",
+      881
+     ],
+     [
+      150,
+      "other",
+      "shared:fxsprites.py",
+      "source/fxsprites.py source/gta_rehearse.py",
+      "^def \\(fireball_sprite\\|puffs_sprite\\|fire_sprite\\|lumps_sprite\\|pieces_sprite\\|",
+      "",
+      2376
+     ],
+     [
+      151,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/fxsprites.py source/kittests.py",
+      "^class Puff",
+      "",
+      199
+     ],
+     [
+      152,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/fxsprites.py",
+      "PUFF_COLS\\s*=",
+      "",
+      243
+     ],
+     [
+      153,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^(PASS|FAIL)|Error|kittests:",
+      "",
+      140
+     ],
+     [
+      154,
+      "other",
+      "shared:prepper_fx.py",
+      "source/prepper_fx.py source/prepper_set.py source/milburn_forest.py source/burnh",
+      "^FLAT",
+      "",
+      3793
+     ],
+     [
+      155,
+      "other",
+      "shared:burnham.py",
+      "source/burnham.py source/body.py source/milburn.py source/milburn*.py",
+      "^SS\\b\\|^SS =\\|^W, H\\|^W =\\|^INK",
+      "",
+      703
+     ],
+     [
+      156,
+      "other",
+      "shared:prepper_fx.py",
+      "source/prepper_fx.py source/ed.py source/burnham.py source/flashes.py",
+      "^INK",
+      "",
+      1576
+     ],
+     [
+      157,
+      "other",
+      "shared:burnham.py",
+      "source/burnham.py source/milburn_forest.py",
+      "^INK\\|^from ed import\\|^from ink import",
+      "",
+      291
+     ],
+     [
+      158,
+      "other",
+      "other",
+      "source/milburn*.py",
+      "T_GUN\\s*=",
+      "",
+      289
+     ],
+     [
+      159,
+      "other",
+      "shared:milburn_forest.py",
+      "source/milburn_forest.py",
+      "T_GUN",
+      "",
+      179
+     ],
+     [
+      161,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/kittests.py",
+      "^(PASS|FAIL)|Error|kittests:",
+      "",
+      126
+     ],
+     [
+      162,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/kittests.py",
+      "^(PASS|FAIL)",
+      "",
+      89
+     ],
+     [
+      164,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      388
+     ],
+     [
+      165,
+      "other",
+      "shared:seascape.py",
+      "SP/after/source/seascape.py",
+      "git add -A source store guides && git commit -qm \"Tool audit stage 2: GTA's sea ",
+      "",
+      108
+     ],
+     [
+      166,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL|kittests:",
+      "",
+      398
+     ],
+     [
+      167,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "python3 -c \" import json;d=json.load(open('source/data/freeze/films.json'));prin",
+      "",
+      396
+     ],
+     [
+      168,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "timeout 900 python3 source/freeze.py count --lower 2>&1 | tail -3; git status --",
+      "",
+      200
+     ],
+     [
+      169,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "timeout 3000 python3 source/freeze.py check patriots5 disgraced brexit-is-done g",
+      "",
+      417
+     ],
+     [
+      170,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "timeout 2000 python3 source/freeze.py check grand-theft-autism --at 0.25,0.7 2>&",
+      "",
+      131
+     ],
+     [
+      172,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "^## ",
+      "",
+      321
+     ],
+     [
+      173,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "sed -n 1,56p notes/tool-audit-job.md",
+      "",
+      4762
+     ],
+     [
+      175,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 370,405p source/handover.py",
+      "",
+      1967
+     ],
+     [
+      176,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "^def carried",
+      "",
+      1846
+     ],
+     [
+      177,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md notes/tool-audit-list.md",
+      "Stage 2\\|^2\\. Lift",
+      "",
+      235
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "",
+      "^kittests:",
+      "",
+      208
+     ],
+     [
+      182,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      3233
+     ],
+     [
+      183,
+      "other",
+      "film notes",
+      "story/status.md",
+      "tool.audit",
+      "",
+      31
+     ],
+     [
+      184,
+      "other",
+      "film notes",
+      "story/status.md",
+      "head -20 story/status.md; git log --oneline -3 -- story/status.md",
+      "",
+      680
+     ],
+     [
+      185,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      267
+     ],
+     [
+      186,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      208
+     ]
+    ]
+   },
+   "notes_auto": 0,
+   "usd": 10.64,
+   "account": "C"
   }
  ],
  "checks": {},
