@@ -59,6 +59,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
 - At the end: each new thing that passed the critique gets a row in the catalogue's "Passed the critique".
+- **Every picture for Sam carries the paper look (rule S7, Sam 3 Dec):** `house_look.for_sam` on the whole frame, then crop (a film's `still()`); checks read the clean frame.
 
 ## Notes round (Opus, medium): Sam's notes, fixes, clips
 - **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note marked

@@ -453,6 +453,12 @@ def frame(name='two', t=0.0):
     return img.convert('RGB')
 
 
+def still(name='two', t=0.0):
+    """A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec)."""
+    import house_look
+    return house_look.for_sam(frame(name, t))
+
+
 def picture(t):
     """the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)"""
     return frame(SHOT_CAM[shot_at(t)], t)

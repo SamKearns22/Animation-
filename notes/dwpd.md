@@ -16,6 +16,11 @@
   held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
 
 ## Chat 9: first jobs (from chat 8)
+- **Sam, 3 Dec (permanent rule, S7 extended):** "make sure that the paper filter that we use on our movies is present
+  when you're building, so I can see how it affects the visuals and the colors." Done in chat 8: rulebook S7, rule
+  history, Build pack, `house_look.for_sam`, `dwpd.still()`. Still to build: the check (a picture about to go to Sam
+  measured by paperlook and refused without the look; a kittest that fails on a clean still). Every still sent from
+  now on (the new two-shot first) goes through `dwpd.still()`.
 - **Sam's note (3 Dec, chat 8), FIRST in chat 9: the two-shot framing.** His words: "Please make sure that the desk
   is centralized in the frame. So the desk is in the middle and each character has the same amount of space on
   either side. Not too much empty floor space at the front. If you need to move the background to make that work,
