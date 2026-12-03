@@ -25,3 +25,6 @@ Can the screen please look up hopefully and make its arms freeze on "You have co
 ### 2026-12-03T18:10:27
 have her stop typing when she's giving her verdict at the end, staring right at him at that point. When he holds out the paper, his right arm is bent slightly in the wrong direction, when it needs to be bent in the opposite direction. And also throughout the video, his left arm, as in our left, not his left, sorry, has a stray line at the elbow.
 
+### 2026-12-03T18:10:43
+Make sure that she occasionally blinks as well. Okay, read all of the above messages and get going.
+
