@@ -1,6 +1,7 @@
 """kittests_bob: the solid bob (DWP'd's work coach, Sam's "1 Y", 2 Dec 2026; notes/bob-3d-job.md).
 
 MAP
+  bob_face_tipped() her face shows on a tipped turned head (chat 7)
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
@@ -26,3 +27,36 @@ def solid_bob():
         any('fringe line' in f for f in old)
     ok = caught and not new and d < 0.05
     return ok, f'old bob: {len(old)} faults (caught: {caught}); solid bob: {new or "none"}; front differs {d:.1%}'
+
+
+@test
+def bob_face_tipped():
+    """DWP'd chat 7: her head acting (a 3-degree tip, headlife) on her turned three-quarter head showed the back of
+    the bob over her face in the wide shot (bob3d read the screen scale as upright); nothing looked at a tipped head.
+    In the film's own wide shot her face must keep at least 70% of its untipped skin at tips of -4 .. +4 degrees."""
+    import numpy as np
+    import dwpd as F
+
+    class Tip:
+        def __init__(self, r):
+            self.r = r
+
+        def at_time(self, t):
+            return (self.r, 0.0)
+    real = F.coach_sp
+    skin = np.array(F._setup()['P']['coach']['skin'])
+
+    def face(r):                                 # her head in the wide two-shot (seated, mirrored three-quarter)
+        F.coach_sp = lambda sp, t: dict(real(sp, t), head_life=Tip(r))
+        try:
+            a = np.asarray(F.frame('two', 9.0).crop((640, 560, 840, 760)), int)
+        finally:
+            F.coach_sp = real
+        return int((np.abs(a - skin).sum(-1) < 30).sum())
+    bad = []
+    base = face(0)
+    for r in (-4, -2, 2, 4):
+        n = face(r)
+        if n < 0.7 * base:
+            bad.append(f'tip {r}: face {n} px of {base} untipped')
+    return not bad, '; '.join(bad) or 'her face shows at every tip'

@@ -31,12 +31,13 @@ _S = {}
 # ---- the script on Sam's clock (chat 7): each line's voice is his take, cleaned by the shared takes.clean (hum and
 # hiss out, cut to the speech, tone matched, levelled), its words' times heard by speech-to-text (source/words.py,
 # saved beside each take). His words differ from the script in five lines: the take wins (captions follow the voice,
-# notes "Chat 6"). Line 1 has no take yet (asked Sam): it stays on the draft clock (about 2.6 words a second), silent.
+# notes "Chat 6"; line 1 came last, without the second "you"). A line with no take would fall back to the draft clock
+# (about 2.6 words a second), silent.
 SOUNDS = os.path.join(os.path.dirname(HERE), 'sounds', 'dwpd')
 SR = 48000
 KEYS = ['1', '2', '3a', '3b', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 SCRIPT = [
-    ('coach', 'So you describe yourself as disabled and you want to make a claim.', None),
+    ('coach', 'So you describe yourself as disabled and want to make a claim.', 'Coach_1'),
     ('screen', "I'm the victim of a serious cyber attack.", 'Screen_1'),
     ('coach', "Alright, so I'm gonna ask you some questions about your capabilities, okay?", 'Coach_2'),
     ('coach', 'Can you access your home page?', 'Coach_3'),
