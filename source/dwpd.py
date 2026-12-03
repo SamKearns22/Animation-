@@ -91,6 +91,8 @@ SHOTS = [(n, 0.0 if i == 0 else _C[_ORDER[i - 1]], _C.get(n, DUR)) for i, n in e
 SHOT_CAM = {'1': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
             '3': 'screen', '5': 'screen', '7': 'screen close'}
 SHOT_CAST = {n: (['screen', 'coach'] if SHOT_CAM[n] == 'two' else [SHOT_CAM[n].split()[0]]) for n, _, _ in SHOTS}
+SHOT_MARKS = SHOT_CAST                 # rule 38: who the front-on check looks at, per shot
+KEEP_CLEAR = []                        # no Hook Text in this film (NO_HOOK), nothing for it to cover
 T = {f'l{k}': v['start'] for k, v in _L.items()}
 T['drop'] = DROP
 
