@@ -24,6 +24,12 @@
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,
   claude/r16-floor-deny.
 
+## Chat 14 (3 Dec, account B, Sonnet): Sam's two sound files
+- Sam sent a paper scrunch and a paper-into-bin sound (kept as sounds/dwpd/crunch.mp3 and bin-toss.mp3). Wired in
+  dwpd.PAPER_FX: the scrunch plays over the crumple (CRUMPLE_T, from 0.5 s into the file), the toss's first thump lands
+  just after DROP. Voice-over-bed check passes. Animatic 3 (Sam's chat 13 notes plus these sounds) rendering to
+  animations/dwpd-animatic3.mp4; the screen's acting check was cut off by the usage limit and still needs a run.
+
 ## Chat 13 (3 Dec): Sam's notes on animatic 2
 Sam's words: "Look at the paper pass frame by frame and you'll see irregularities. Make sure the paper is firmly in
 her hand and she's sat fully back before she looks him dead in the screen and crumples it and chucks it hard in the

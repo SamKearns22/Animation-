@@ -748,6 +748,12 @@ TYPING_LAG = 0.25           # she types what he says, a beat behind his first wo
 VOICE_OVER_BED_DB = 12.0
 
 
+# (file, lands at, start inside the file, length, loudness): the scrunch starts as her fist closes and ends as she winds
+# up; the toss's first thump (0.3 s in) lands just after the sheet is let go (Sam sent both files, 3 Dec)
+PAPER_FX = [('crunch.mp3', CRUMPLE_T[0], 0.5, CRUMPLE_T[1] - CRUMPLE_T[0] + 0.25, -26.0),
+            ('bin-toss.mp3', DROP - 0.3 + 0.12, 0.0, 1.18, -27.0)]
+
+
 def soundtrack(stems=False):
     import numpy as np
     import audiokit as AK
@@ -773,6 +779,16 @@ def soundtrack(stems=False):
         seg[-int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
         seg *= 10 ** ((TYPING_LUFS - AK.lufs(src[a:a + m])) / 20)
         i = int((L['start'] + TYPING_LAG) * SR)
+        fx[i:i + len(seg)] += seg[:max(0, n - i)]
+    for name, at, a0, ln, lufs in PAPER_FX:      # Sam's sounds (3 Dec): the scrunch under the crumple, the throw into the bin
+        src = TK.read(os.path.join(os.path.dirname(HERE), 'sounds', 'dwpd', name))
+        a = int(a0 * SR)
+        seg = src[a:a + int(ln * SR)].copy()
+        f = int(min(0.03, ln / 4) * SR)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        seg *= 10 ** ((lufs - AK.lufs(seg)) / 20)
+        i = int(at * SR)
         fx[i:i + len(seg)] += seg[:max(0, n - i)]
     mix, g = AK.master(voice + fx, n)
     return (mix, voice * g, fx * g) if stems else mix
