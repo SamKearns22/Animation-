@@ -5,3 +5,6 @@
 
 Ensure speech-to-text tool is PERMANENTLY installed in this project and we don't have to go rooting for it every time
 
+### 2026-12-03T11:03:32
+@"/root/.claude/uploads/470ca0c7-ccdd-5aba-a1cd-d6d7971fed39/98781b9c-dragon-studio-keyboard-typing-sound-effect-335503.mp3" Typing sound effect for when Screen is giving his answers.
+
