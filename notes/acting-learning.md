@@ -9,7 +9,7 @@ and the face-part test).
   (smug, proud, bored, sad, irritated) sent to Sam; detail in "Chat 2 detail" below and the README.
 - **Spent:** chats 1 and 2: no cost figure in the session record (get_session has no usage); none filed. Chat 2
   about 120 steps.
-- **Next:** chat 3 (Sonnet for sheets, Opus high for new drawing): Sam's verdicts on sheet 1 (his words kept with a
+- **Next:** chat 3 (opened: session_01J1JB7Vy3FvEZErF3B3AmpL; Opus high): Sam's verdicts on sheet 1 (his words kept with a
   fail; passed rows move from feelings.py into the shared kit); sheet 2 (startled, pleading, curious, apologetic,
   sheepish); the turned face's stare and crease; fix 4 when Sam answers.
 - **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheet 1's rows.
