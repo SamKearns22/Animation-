@@ -1184,6 +1184,137 @@
    "repeats": [
     "hair: parting and sweep not reading, an old lady's cut | a check on the hair's direction, the parting's gap and side width, not only its outline"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "yi7wjqx5",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKQysHWvKtg9yi7wjqx5",
+   "src": "app",
+   "usd": 7.64,
+   "cost": 2.09,
+   "stage": "cast",
+   "account": "C",
+   "model": "opus",
+   "steps": 121,
+   "hist_k": 269,
+   "kinds": {
+    "film-file search": 1.9,
+    "tool search": 30.7,
+    "renders": 1.7,
+    "pictures": 3.7,
+    "reading notes": 0.6,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 1.0,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 34.0,
+    "messages and reminders": 20.8,
+    "start-up reading": 4.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 82,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 21,
+    "other": 12
+   },
+   "split": {
+    "usd": 10.1061,
+    "total": 10.1061,
+    "floor_k": 42,
+    "blocks": {
+     "new writes": 32.4,
+     "Claude's words": 31.9,
+     "carried history": 28.7,
+     "start-up floor": 7.0
+    },
+    "origins": {
+     "Claude's words": 49.0,
+     "messages and reminders": 30.0,
+     "result: tool search": 7.6,
+     "start-up floor": 7.1,
+     "result: pictures": 3.7,
+     "result: other": 2.3,
+     "result: film-file search": 0.3,
+     "result: renders": 0.1
+    },
+    "named": {
+     "thinking": 24.7,
+     "the app's notices and reminders": 19.8,
+     "writing code": 18.5,
+     "our hooks (start-up, checks after each step)": 10.1,
+     "start-up reading (rules, tools, first files)": 7.1,
+     "reading kit code": 4.9,
+     "looking at pictures": 3.7,
+     "commands": 3.5,
+     "running checks and tools": 1.3,
+     "messages to Sam": 1.2,
+     "app tools (chats, files sent)": 1.2,
+     "reading notes": 1.1,
+     "writing notes": 1.1,
+     "reading guides": 0.8,
+     "start-up and handover tools": 0.7,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "reading chat records": 0.1,
+     "background-job notices": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 24,
+    "work_pct": 0.39,
+    "reads": [
+     [
+      "source/hair3d.py",
+      7.0,
+      0.1407
+     ],
+     [
+      "notes/huang.md",
+      2.8,
+      0.0603
+     ],
+     [
+      "source/hairfit.py",
+      2.6,
+      0.0505
+     ],
+     [
+      "/tmp/claude-0/s/222391831184/scratchpad/v5.jpg",
+      1.6,
+      0.0309
+     ],
+     [
+      "guides/fix-pack.md",
+      1.5,
+      0.0307
+     ],
+     [
+      "/tmp/claude-0/s/222391831184/scratchpad/photos.jpg",
+      1.6,
+      0.0304
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.02
+     ],
+     [
+      "source/kittests_bob.py",
+      1.1,
+      0.0188
+     ]
+    ],
+    "base_pct": 9.0
+   }
   }
  ],
  "checks": {},
