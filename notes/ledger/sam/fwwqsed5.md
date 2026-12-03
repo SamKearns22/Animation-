@@ -31,3 +31,8 @@ Our process has become too based on checking our work afterwords instead of aimi
 
 Outline a plan to fix this problem, whereby as many useful tests become active part of the tools during the thinking, building and drawing stages, rather than checking things after mistakes have been made. Outline a plan to correct the 'see as Sam does' rule to reflect this change in philosophy. Ensure that you analyse your first set of answers and plans for effectiveness before you go ahead.
 
+### 2026-12-03T22:41:00
+1. Y 2. Y
+
+3. I am unsure what to do with over 300 checks that haven't been used. The question to be answered are 'could this be useful in the future' and 'can this be integrated into the Right First Time tool'? If the answer is n then get rid of them.
+
