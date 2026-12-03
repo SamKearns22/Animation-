@@ -443,7 +443,7 @@ class _quiet:
         self.H.ACTIVE[0] = self.was
 
 
-HAND = 'R'                  # her taking hand: her right (the bin is at her right hand, brief row 13; her left was out of reach)
+HAND = 'L'                  # her taking hand: her left (chat 11: the bin moved to her left so the drop is seen)
 
 
 def _hand_px(cam, x, y, kk, sp, yaw, j, side=None):
