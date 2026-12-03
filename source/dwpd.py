@@ -625,7 +625,9 @@ def _coach_pose(cam, t):
           _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
-        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
+        # her taking arm is her near arm (towards us) the whole time it is on the sheet: always drawn over her body and
+        # head (the picture check, 3 Dec: rising to reach, it was drawn under her head for two drawings)
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND}
     return sp, j, x, y, kk, yaw
 
 
