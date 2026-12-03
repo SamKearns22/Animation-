@@ -642,12 +642,37 @@ def missing(why):
     return lambda R: ('missing', why)
 
 
+def catalogue_reach(R):
+    """The kit list: every file a row names exists, and no film opened since 25 Nov has a build with no row."""
+    sys.path.insert(0, os.path.join(ROOT, 'source'))
+    import catalogue
+    dead = catalogue.faults()
+    if dead:
+        return 'partly', f'{_plural(len(dead), "row")} point at a file that is not there ({dead[0][:80]})'
+    films = sorted({os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, 'notes', '*.md'))
+                    if (catalogue.film_start(os.path.basename(f)[:-3]) or '') >= '2026-11-25'
+                    and glob.glob(os.path.join(ROOT, 'story', os.path.basename(f)[:-3] + '-*.txt'))})   # films only (people or places)
+    gaps = [(f, n) for f in films for _, n in catalogue.unlisted(f)]
+    if gaps:
+        return 'partly', f'{_plural(len(gaps), "new build")} have no row yet (e.g. {gaps[0][1]} for {gaps[0][0]})'
+    return 'ok', f"every row's files exist; {_plural(len(films), 'recent film')} have every build listed"
+
+
+def catalogue_use(R):
+    """The finder's first answer on the saved Patriot 5 start lines and ten plain requests (kittest)."""
+    sys.path.insert(0, os.path.join(ROOT, 'source'))
+    import kittests_health as K
+    ok, msg = K.catalogue_finder_right_first()
+    return ('ok' if ok else 'partly'), msg
+
+
 TOOLS = [
     ('handover', 'The handover', 'nothing Sam says or decides is lost between one chat and the next', handover_reach, handover_use),
     ('costwatch', 'The cost watch', 'every step is priced and a chat hands over in time at amber and red', costwatch_reach, costwatch_use),
     ('modelguard', 'The model guard', 'routine work (finishing, whole-film renders) never runs on the expensive model', modelguard_reach, modelguard_use),
     ('finder', 'The code finder', 'a note finds the code it touches in one step, wherever that code lives', finder_reach, finder_use),
     ('finderwarn', 'The finder reminder', 'a chat that searches code by hand before asking the finder is told at once', finderwarn_reach, finderwarn_use),
+    ('catalogue', 'The kit list search', 'a film\'s start finds what is already built, says plainly when nothing fits, and every new build is listed', catalogue_reach, catalogue_use),
     ('page', 'The film page', 'each film has a short page of its code, so a chat reads the page, not whole files', page_reach, page_use),
     ('packs', 'The job packs', 'each stage reads only its own short reading list, and everything it names exists', packs_reach, packs_use),
     ('kittests', 'Kit tests only when needed', 'the checks on the drawing tools run at a film\'s start and end, and only the ones whose files changed', kittests_reach, kittests_use),
