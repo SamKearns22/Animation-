@@ -280,6 +280,162 @@ def cast_sheet(out, film='huang', who='huang', yaws=(0, 45, 90, 135, 180)):
     return out
 
 
+
+# ---------------------------------------------------------------------------------------------- the cut's four points
+def _rows(m, y0, y1):
+    """Grid rows between face heights y0 and y1 (bridge 0, chin 1)."""
+    return m[int((y0 - GY[0]) * PX):int((y1 - GY[0]) * PX)]
+
+
+def _lines_angle(img, m):
+    """Which way the lines run inside mask m (a picture's strands, or a photo's hair texture): degrees from straight
+    up, + leaning to our right as they rise (the structure tensor: lines lie across the strongest gradient)."""
+    g = cv2.GaussianBlur(cv2.cvtColor(np.ascontiguousarray(img), cv2.COLOR_RGB2GRAY).astype(np.float32), (0, 0), 1.2)
+    gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)
+    jxx, jyy, jxy = (gx * gx)[m].sum(), (gy * gy)[m].sum(), (gx * gy)[m].sum()
+    th = 0.5 * math.atan2(2 * jxy, jxx - jyy)            # the gradient's main way (from screen x)
+    la = math.degrees(th) + 90.0                          # the lines: across it
+    la = (la + 90) % 180 - 90                             # from screen x, -90..90 (screen y points down)
+    return float(-(90 - abs(la)) * np.sign(la) if la else 90.0)
+
+
+def front_measures(hair, skin, img):
+    """His cut's points read off a front view on the grid (a photo or the drawing), face units (bridge 0, chin 1):
+    low_w: the head's widest (hair and skin) from the temples down to the eyes (a round cap full at the sides is
+    widest here); part_step: how far the crest just past the parting stands above the hair beyond it (his right);
+    peak_x: where the top is highest (+: his left); temple_gap: how much lower the hair comes over his left temple
+    than his right (the wave covers one, the other is bare); lines: the strands' lean on the top, degrees from
+    straight up (+: across to his left)."""
+    xs = (np.arange(GW) / PX) + GX[0]
+    width = lambda y: (lambda r: float(np.ptp(xs[r])) if r.any() else 0.0)(_rows(hair | skin, y - 0.02, y + 0.02).any(0))   # noqa: E731
+    cols = hair.any(0)
+    topy = np.where(cols, hair.argmax(0), GH) / PX + GY[0]
+    at = lambda x: float(topy[int((x - GX[0]) * PX)])    # noqa: E731
+    ks = skin.any(0)
+    ky = np.where(ks, skin.argmax(0), GH) / PX + GY[0]
+    line = lambda x: float(np.median(ky[int((x - 0.04 - GX[0]) * PX):int((x + 0.04 - GX[0]) * PX)]))   # noqa: E731
+    forehead = line(0.0)
+    ok = cols & (topy < forehead)
+    peak_x = float(xs[ok][np.argmin(topy[ok])]) if ok.any() else float('nan')
+    beyond = float(np.median([at(x) for x in np.arange(-0.6, -0.44, 0.02)]))
+    crest = float(min(at(x) for x in np.arange(-0.36, -0.04, 0.02)))
+    reg = np.zeros_like(hair)
+    reg[int((forehead - 0.32 - GY[0]) * PX):int((forehead - 0.04 - GY[0]) * PX), int((-0.1 - GX[0]) * PX):int((0.4 - GX[0]) * PX)] = True
+    reg &= cv2.erode(hair.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    bey = np.zeros_like(hair)                             # beyond the parting (his right): the hair falls away
+    bey[int((forehead - 0.3 - GY[0]) * PX):int((forehead + 0.1 - GY[0]) * PX), int((-0.66 - GX[0]) * PX):int((-0.4 - GX[0]) * PX)] = True
+    bey &= cv2.erode(hair.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    return dict(low_w=round(max(width(y) for y in np.arange(-0.35, 0.01, 0.03)), 3),
+                lines_beyond=round(_lines_angle(img, bey), 1) if bey.sum() > 200 else float('nan'),
+                part_step=round(beyond - crest, 3), peak_x=round(peak_x, 3),
+                temple_gap=round(line(0.5) - line(-0.5), 3),
+                lines=round(_lines_angle(img, reg), 1) if reg.sum() > 200 else float('nan'))
+
+
+def _view(sp, yaw):
+    """A drawn view's hair (mask), its parting's dark line, and a face height in pixels."""
+    import hair3d
+    a = _render(sp, yaw)
+    hc = np.array(sp['hair_c'])
+    hm = hair3d._hair_px(a.astype(int), hc)
+    hm = cv2.morphologyEx(hm.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) > 0
+    dark = np.zeros(a.shape[:2], bool)
+    for k in (0.5, 0.42):
+        dark |= np.abs(a.astype(int) - (hc * k).astype(int)).sum(2) < 18
+    dark &= cv2.erode(hm.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0   # inside the hair (the glasses' frames
+    sc = 2.6 * sp['height'] / 1.75 * 928 * 0.155           # (about a face height in pixels at this size)
+    top = int(np.nonzero(hm.any(1))[0].min())             # and only over the top: v5's side hair covered the
+    dark[int(top + 0.4 * sc):] = False                    # glasses' arms, the same grey, and passed on them
+    return a, hm, dark, sc
+
+
+def side_measures(sp):
+    """From the side and behind, face heights: lines: the strands' angle from level over the side of the top (they
+    run back); front_tall: how much higher the hair stands over the front quarter than the back quarter (side view);
+    parting: the longest dark parting line in the three-quarter view on its side; back_low: from behind, how much
+    wider the hair is low (by the ears) than over the top (+: a round cap full low; his is a wedge)."""
+    out = {}
+    a, hm, _, sc = _view(sp, 90)
+    cols = np.nonzero(hm.any(0))[0]
+    x0, x1 = cols.min(), cols.max()
+    topy = np.where(hm.any(0), hm.argmax(0), a.shape[0])
+    q = (x1 - x0) // 4
+    out['front_tall'] = round(float(np.median(topy[x0:x0 + q]) - np.median(topy[x1 - q:x1])) / sc, 3)
+    reg = cv2.erode(hm.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0
+    reg[int(np.median(topy[x0:x1]) + 0.35 * sc):] = False
+    out['lines'] = round(90 - abs(_lines_angle(a, reg)), 1)
+    for yaw, key in ((45, 'parting'), (0, 'parting_front')):   # seen at phone size (a face 60 pixels high): how
+        a, hm, _, sc = _view(sp, yaw)                     # much dark line over the top of the hair still shows (v5
+        f = PHONE_FACE / sc                               # drew a thin parting line that vanished at that size)
+        small = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA).astype(float).mean(2)
+        hs = cv2.resize(hm.astype(np.uint8), None, fx=f, fy=f, interpolation=cv2.INTER_AREA) > 0
+        hs = cv2.erode(hs.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        hs[int(np.nonzero(hs.any(1))[0].min() + 0.4 * PHONE_FACE):] = False
+        out[key] = round(float(((small < 0.75 * np.median(small[hs])) & hs).sum()) / PHONE_FACE, 3)
+    import hair3d                                         # the hair's own thickness off the skull over the sides and
+    got = []                                              # back, below the temples (a round cap: full there)
+    keep = hair3d.Solid
+
+    class Seen(keep):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            got.append(self)
+    hair3d.Solid = Seen
+    try:
+        _render(sp, 90)
+    finally:
+        hair3d.Solid = keep
+    S = got[-1]
+    m = S.inside & (np.abs(S.psi)[None, :] > 75) & (S.vs[:, None] > 0.0)
+    out['side_thick'] = round(float(np.percentile(S.t[m], 90)), 3) if m.any() else 0.0
+    return out
+
+
+PHONE_FACE = 60
+LIMITS = dict(low_w=0.04, parting=0.08, part_step=0.05, lines=30, side_lines=35, peak_x=0.3, temple_gap=0.1,
+              front_tall=0.08, side_thick=0.04)
+
+
+def cut_points(sp, film='huang', renders=None):
+    """Note 20's four points (Sam on cast v5: "a little old lady's haircut", no parting, no swept-back look), each
+    PASS or FAULT, the drawing measured against his front photo on the same grid where the photo can say:
+    (a) tight sides: no wider from the temples to the eyes than the photo (+ low_w), the hair thin off the skull over
+        the sides and back below the temples (side_thick, read on the solid);
+    (b) the parting shows: its dark line still shows at phone size in the three-quarter view (v5 drew a thin parting
+        line that vanished at that size) and the crest past it stands over the hair beyond (part_step);
+    (c) the lines follow the sweep: on the front within `lines` degrees of the photo's lean; from the side, run back;
+    (d) a wedge: taller over the front than the back (front_tall), highest near the photo's place (peak_x), the wave
+        lower over his left temple than his right (temple_gap)."""
+    path = PHOTOS[film][0][0]
+    if path not in _PHOTO_CACHE:
+        _PHOTO_CACHE[path] = photo_hair(os.path.join(ROOT, path))
+    ph, pk, _, pimg = _PHOTO_CACHE[path]
+    renders = renders if renders is not None else {}
+    if 0 not in renders:
+        renders[0] = cartoon_hair(sp, 0)
+    ch, ck, _, cimg = renders[0]
+    P, C = front_measures(ph, pk, pimg), front_measures(ch, ck, cimg)
+    S = side_measures(sp)
+    L = LIMITS
+    pts = {
+        'a tight sides': (C['low_w'] <= P['low_w'] + L['low_w'] and S['side_thick'] <= L['side_thick'],
+                          f"widest from temples to eyes {C['low_w']} (photo {P['low_w']}, at most +{L['low_w']}); "
+                          f"the hair's thickness over the sides and back {S['side_thick']} (at most {L['side_thick']})"),
+        'b the parting shows': (S['parting'] >= L['parting'] and C['part_step'] >= L['part_step'],
+                                f"its dark line at phone size in the three-quarter view {S['parting']} of a face (at "
+                                f"least {L['parting']}; from the front {S['parting_front']}); the crest past it over "
+                                f"the hair beyond {C['part_step']} (photo {P['part_step']}, at least {L['part_step']})"),
+        'c lines follow the sweep': (abs(C['lines'] - P['lines']) <= L['lines'] and abs(S['lines']) <= L['side_lines'],
+                                     f"front lines lean {C['lines']} degrees (photo {P['lines']}, within "
+                                     f"{L['lines']}); side lines {S['lines']} from level (at most {L['side_lines']})"),
+        'd a wedge': (S['front_tall'] >= L['front_tall'] and abs(C['peak_x'] - P['peak_x']) <= L['peak_x']
+                      and C['temple_gap'] >= L['temple_gap'],
+                      f"front taller than back by {S['front_tall']} (at least {L['front_tall']}); highest at "
+                      f"{C['peak_x']} (photo {P['peak_x']}, within {L['peak_x']}); his left temple's hair lower by "
+                      f"{C['temple_gap']} (photo {P['temple_gap']}, at least {L['temple_gap']})"),
+    }
+    return pts, dict(photo=P, drawing=C, side=S)
+
 if __name__ == '__main__':
     import people as PE
     film = sys.argv[1] if len(sys.argv) > 1 else 'huang'
