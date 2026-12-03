@@ -13,6 +13,7 @@
   4. Send Sam cast v2 (with the house paper look: house_look.for_sam) and ask Y/N.
 - After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart.
 - Kit tests red before or outside this chat: notes 4-6.
+- Open rule requests: none (rule 97 written 3 Dec; its proof is planned for chat 2).
 - Branches named, not merged (logs and settings tries only): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
   claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
@@ -45,3 +46,5 @@
    (7) goal: design so finished films cannot be compromised, making the re-check of old films pointless.
    Sam asked to synthesise and confirm before starting: summary sent; Sam: "Y. Make this our standard way of
    building hair for the future. Y to all."
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.93% of a week (2026-12-03)

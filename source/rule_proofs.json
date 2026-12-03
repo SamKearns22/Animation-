@@ -11,7 +11,7 @@
    "kind_before": "code + by hand"
   },
   "3": {
-   "rule": "Before building a place: 8–10 things that make it recognisable, our drawing beside your photos. Real places shown beside their photos before every animatic.",
+   "rule": "Before building a place: 8\u201310 things that make it recognisable, our drawing beside your photos. Real places shown beside their photos before every animatic.",
    "status": "next",
    "tests": [],
    "example": "",
@@ -20,7 +20,7 @@
    "kind_before": "code + judge"
   },
   "8": {
-   "rule": "Rehearse the 3–4 riskiest moves as short clips first; your Showstopper Shots get everything the script implies.",
+   "rule": "Rehearse the 3\u20134 riskiest moves as short clips first; your Showstopper Shots get everything the script implies.",
    "status": "cannot yet",
    "tests": [],
    "example": "",
@@ -425,7 +425,7 @@
    "kind_before": "code"
   },
   "19": {
-   "rule": "Every check ends with pass, fault or “couldn't look”; “couldn't look” stops the animatic.",
+   "rule": "Every check ends with pass, fault or \u201ccouldn't look\u201d; \u201ccouldn't look\u201d stops the animatic.",
    "status": "proven",
    "tests": [
     "could_not_test_cover",
@@ -499,7 +499,7 @@
    "kind_before": "code + by hand"
   },
   "70": {
-   "rule": "Captions, Hook Text and sign-off added at the finishing step; everything delivered at 1.1× speed.",
+   "rule": "Captions, Hook Text and sign-off added at the finishing step; everything delivered at 1.1\u00d7 speed.",
    "status": "proven",
    "tests": [
     "finish_delivers_at_one_point_one",
@@ -737,7 +737,7 @@
    "kind_before": "by hand"
   },
   "W5": {
-   "rule": "“Just go” skips waiting for your yes, never the checks.",
+   "rule": "\u201cJust go\u201d skips waiting for your yes, never the checks.",
    "status": "cannot yet",
    "tests": [],
    "example": "",
@@ -775,7 +775,7 @@
    "kind_before": "code"
   },
   "W9": {
-   "rule": "“I want a rule” means a permanent rule, written in the same chat.",
+   "rule": "\u201cI want a rule\u201d means a permanent rule, written in the same chat.",
    "status": "cannot yet",
    "tests": [],
    "example": "",
@@ -978,7 +978,7 @@
    "kind_before": "none"
   },
   "N14": {
-   "rule": "“Hold” means collect notes and change nothing until you say go.",
+   "rule": "\u201cHold\u201d means collect notes and change nothing until you say go.",
    "status": "cannot yet",
    "tests": [],
    "example": "",
@@ -1100,7 +1100,7 @@
    "tests": [
     "move_to_shared_catches_film_fixes"
    ],
-   "example": "Sam, 23 Nov: \"I would have expected the change on Blessed to apply to all films in the future — rules need to be constructed that they work in this way, they are not film specific.\" Blessed built 7 check inputs in its own code (blessed_checks.py scene, solids, SET_FEET, cam_for, audits; blessed.py touch_faults, furniture_faults); Milburn the cleaned voice takes; GTA car and street solids twice (named-lines/learn.md section 3)",
+   "example": "Sam, 23 Nov: \"I would have expected the change on Blessed to apply to all films in the future \u2014 rules need to be constructed that they work in this way, they are not film specific.\" Blessed built 7 check inputs in its own code (blessed_checks.py scene, solids, SET_FEET, cam_for, audits; blessed.py touch_faults, furniture_faults); Milburn the cleaned voice takes; GTA car and street solids twice (named-lines/learn.md section 3)",
    "notes": "Sam's Y 23 Nov with \"needs testing\"; written by chain B chat 2; proven by chain B chat 3 (23 Nov): the stop catches all 10 on the saved code and lets a Sam-keeps-it row through",
    "kind_before": "new"
   },
@@ -1358,6 +1358,15 @@
    "example": "kittest chat_cost_three: 2 Dec, the process breakdown had to guess other accounts' costs and many stages read 'auto'; a row with stage auto and an unnamed account is refused at the hand-over",
    "notes": "",
    "kind_before": "code"
+  },
+  "97": {
+   "rule": "Hair is built once as a solid 3D haircut round the head; every view is cut from that one shape.",
+   "status": "next",
+   "tests": [],
+   "example": "notes/learn/hair-solid/huang-cast-v1-flat-pieces.jpg",
+   "notes": "Sam, 3 Dec: \"Just like in DWP with the bob, you are clearly using the wrong tool for the hair\"; \"Make this our standard way of building hair for the future.\" The example: Jensen Huang's hair from flat pieces per view (cast v1).",
+   "plan": "chat 2 of the huang film: bob3d's method made general; a kittest that each turned view's hair is cut from the one solid (no per-view piece), run on the v1 example's code path to show it fails there",
+   "kind_before": "by hand"
   }
  },
  "_baseline": {
