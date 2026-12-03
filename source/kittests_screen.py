@@ -6,6 +6,8 @@ MAP
                      read: the pleading hands hanging at the lap, the shrug's hands out of the single's picture, the
                      note held in one hand with the other hidden behind the lid, an explaining hand whose elbow folds under the house rule's 25 degrees, and a
                      row left un-keyed
+  legs_gap_see_through() the gap between the screen's shins stays open (Sam, 3 Dec; solid_seat.painted_faults)
+  shoulder_cap_seen() .. the coach's shoulder caps are caught (handcheck.cap_faults) and gone (Sam, 3 Dec)
 """
 from kittests import test
 
@@ -48,3 +50,62 @@ def screen_acting():
     missed = [k for k, v in caught.items() if not v]
     return not good and not missed, f'drawn rows: {good or "all pass"}; first drafts caught: ' \
         f'{len(caught) - len(missed)} of {len(caught)}' + (f' (missed: {missed})' if missed else '')
+
+
+@test
+def legs_gap_see_through():
+    """DWP'd chat 8 (Sam, 3 Dec: "the gap between the screen character's legs has been filled in the same colour of
+    his trousers. It should be see-through, as there's nothing there"). The bare legs' hole filling (for the mesh's
+    pinholes) filled the closed gap between his shins. solid_seat.painted_faults must flag the old filling (every
+    hole filled) on the two-shot, and pass the drawing now (the gap open)."""
+    import dwpd as F
+    import solid_seat as SS
+    keep = SS.PINHOLE
+    try:
+        SS.PINHOLE = 10 ** 9
+        F.frame('two', 30.0)
+        SS.PINHOLE = keep
+        old = SS.PAINTED[0]
+        was = SS.painted_faults()
+    finally:
+        SS.PINHOLE = keep
+    F.frame('two', 30.0)
+    now = SS.painted_faults()
+    return bool(was) and not now, f'old filling painted {old} dots where no body is (caught: {bool(was)}); now: {now or "clean"}'
+
+
+@test
+def shoulder_cap_seen():
+    """DWP'd chat 8 (Sam, 3 Dec: the coach three-quarter, "a clear barrier between the shoulder and the torso"). Two
+    causes: the desk's 80-odd perforation holes, drawn between her body and her arms, pushed her jumper out of the
+    arm's 80-long memory (limbs.BIG_ONLY), so the near arm joined nothing; and the far arm, drawn behind her, had the
+    jumper's outline run over its shoulder top (dwpd: forward arms drawn over, j['over']). handcheck.cap_faults must
+    catch both old drawings (seam_faults saw only the first) and pass the two-shot now."""
+    import dwpd as F
+    import handcheck as H
+    import limbs
+    H.install()
+    real = F.coach_j
+
+    def run():
+        H.begin()
+        F.frame('two', 30.0)
+        return {(g['side'], g['kind']) for g in H.end(30.0)}
+
+    def behind(t=0.0, typing=None):
+        sp, j = real(t, typing)
+        j['over'] = set()
+        return sp, j
+    try:
+        limbs.BIG_ONLY[0] = False
+        F.coach_j = behind
+        old = run()
+        limbs.BIG_ONLY[0] = True
+        mid = run()
+    finally:
+        limbs.BIG_ONLY[0] = True
+        F.coach_j = real
+    now = run()
+    caps = lambda got: {s for s, k in got if k == 'cap'}       # noqa: E731
+    ok = caps(old) == {'L', 'R'} and caps(mid) == {'R'} and not now
+    return ok, f'old: {sorted(old)}; memory fixed only: {sorted(mid)}; now: {sorted(now) or "clean"}'

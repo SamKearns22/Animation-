@@ -115,14 +115,21 @@ def _window(img, cam, p, o):
 
 
 def _notice(img, cam, p):
-    """The Jobcentre Plus sign and a noticeboard on the north wall (Jobcentre detailing, Sam 2 Dec)."""
+    """The Jobcentre Plus sign and a noticeboard on the north wall (Jobcentre detailing, Sam 2 Dec); placed by the
+    plan (PL.SIGN, PL.BOARD: Sam, 3 Dec, the sign on the right and wholly readable in the two-shot)."""
     z = PL.ROOMS['jobcentre'][3] - 0.02
-    cam.poly(p, [(1.4, 1.55, z), (3.2, 1.55, z), (3.2, 2.05, z), (1.4, 2.05, z)], (250, 250, 248), INK, 2.0)
-    cam.poly(p, [(1.45, 1.6, z), (1.85, 1.6, z), (1.85, 2.0, z), (1.45, 2.0, z)], GREEN, None)
-    _text(img, cam, 'Jobcentre Plus', (1.95, 1.92, z), (3.15, 1.68, z), GREEN)
-    cam.poly(p, [(1.5, 0.95, z), (2.6, 0.95, z), (2.6, 1.45, z), (1.5, 1.45, z)], (186, 150, 106), INK, 2.0)
-    for i, (a, b, c) in enumerate(((1.58, 1.05, (250, 250, 246)), (1.86, 1.12, (240, 236, 170)),
-                                   (2.18, 1.02, (250, 250, 246)))):
+    (x0, x1), (y0, y1) = PL.SIGN['x'], PL.SIGN['y']
+    h = y1 - y0
+    cam.poly(p, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], (250, 250, 248), INK, 2.0)
+    g = h - 0.1
+    cam.poly(p, [(x0 + 0.05, y0 + 0.05, z), (x0 + 0.05 + g, y0 + 0.05, z), (x0 + 0.05 + g, y1 - 0.05, z),
+                 (x0 + 0.05, y1 - 0.05, z)], GREEN, None)
+    _text(img, cam, 'Jobcentre Plus', (x0 + 0.12 + g, y0 + h * 0.8, z), (x1 - 0.04, y0 + h * 0.2, z), GREEN)
+    (bx, _), (by, _) = PL.BOARD['x'], PL.BOARD['y']
+    cam.poly(p, [(bx, by, z), (bx + 1.1, by, z), (bx + 1.1, by + 0.5, z), (bx, by + 0.5, z)], (186, 150, 106), INK, 2.0)
+    for i, (a, b, c) in enumerate(((0.08, 0.1, (250, 250, 246)), (0.36, 0.17, (240, 236, 170)),
+                                   (0.68, 0.07, (250, 250, 246)))):
+        a, b = bx + a, by + b
         cam.poly(p, [(a, b, z - 0.005), (a + 0.24, b, z - 0.005), (a + 0.24, b + 0.3, z - 0.005), (a, b + 0.3, z - 0.005)],
                  c, (120, 110, 90), 1.2)
 

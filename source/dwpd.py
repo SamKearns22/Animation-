@@ -179,6 +179,10 @@ def coach_j(t=0.0, typing=None):
         if base.get(k):
             spec[k] = base[k]
     j = C.realize(sp, seat, spec)
+    # an arm reaching forward in front of her is drawn over the body with the one-outline join (Sam, 3 Dec: "a clear
+    # barrier between the shoulder and the torso"; drawn behind her, the jumper's outline ran over its shoulder top);
+    # an arm back behind her (to the bin) stays behind. Check handcheck.cap_faults
+    j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
     return sp, j
 
 
@@ -237,7 +241,7 @@ def coach_sp(sp, t):
 def cam_of(name):
     import sets as S
     c = PL.CAMS[name]
-    cam = S.Cam(c['pos'], c['look'], c['focal'])
+    cam = S.Cam(c['pos'], c['look'], c['focal'], shake=c.get('shift', (0.0, 0.0)))
     cam.name = name
     return cam
 
@@ -260,7 +264,8 @@ SCREEN_ROWS = [
     dict(line='6', lands='point', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
     dict(line='7', sag=True, why='sags back in the chair over the line'),
     dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, why='leans right in, both hands open'),
-    dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, why='holds the note out, both hands'),
+    dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, rise=True,
+         why='half rises, picks the note up off the desk, holds it out over the desk in both hands'),
     dict(line='11', drop=True, arms=('lap', 'lap'), why='arms drop on the drop'),
     dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
 ]
@@ -270,6 +275,26 @@ ARM_MOVE = 0.45         # seconds an arm change takes, arriving on its word
 # moves that go by way of a third pose: straight from the explaining hand to the shrug, the elbow folds flat halfway
 # (the house arm rule stops a render under 25 degrees); by way of the lap it stays above 45
 VIA = {('explain', 'shrug'): 'lap'}
+# the note (Sam's pick 1, 3 Dec; dwpd_note.py): he half rises as line 10 begins, his far hand picks the note up off
+# the desk and both hands hold it out over the desk on "note"; he leans in further as she takes it on "thank you",
+# stays up, hands out and empty, while she carries it off, and sinks back as it goes into the bin (arms drop on the
+# drop, acting row 11)
+RISE_LEAN = 22.0        # degrees: leaning over the desk, half risen
+NOTE_ROCK = 7.0         # the talking rock on top of the lean (back between words by at least screencheck.ROCK_BACK)
+TAKE_LEAN = 30.0
+RISE_TWIST = 4.0        # degrees the lid turns on its hips towards her as it rises (it faces 30 off her: the staging
+#                         cheat); at 20 and 8 the far arm, reaching in to the page's middle, showed end-on (screencheck squashed)
+
+
+def _note_times():
+    t_note = word_at('10', 'note')
+    rise = (_L['10']['start'] - 0.15, t_note - 0.05)
+    return rise, rise[0] + 0.42, word_at('11', 'thank')
+
+
+RISE, PICK_T, TAKE = _note_times()   # rise (start, end); the far hand on the note; her pinch on its corner
+RELEASE = TAKE + 0.25                # he lets go
+SIT = (DROP - 0.15, DROP + 0.65)     # sinks back into the chair as the note goes in the bin
 
 
 def _move(a, b, u):
@@ -294,14 +319,19 @@ def _keys():
     for r in SCREEN_ROWS:
         L = _L[r['line']]
         w = word_at(r['line'], r['lands']) if r.get('lands') else None
-        if r.get('rock'):
+        if r.get('rock') and r.get('rise'):          # half risen over the desk: leaning in, the rock on top of it
+            lean.append((RISE[1], RISE_LEAN, RISE[1] - RISE[0]))
+            rocks.append((L['start'], L['end'], w, NOTE_ROCK))
+            lean.append((TAKE - 0.05, TAKE_LEAN, 0.7))           # pushes it to her as she reaches
+            arms.append((PICK_T, 'lap', 'pick', PICK_T - RISE[0]))   # the far hand to the note on the desk
+        elif r.get('rock'):
             base = W.LEAN[6] - 6 if r.get('tip') == 6 else 0.0
             lean.append((L['start'], base, 0.5))
             rocks.append((L['start'], L['end'], w, W.LEAN[r['tip']] - base))
         elif r.get('tip'):
             lean.append((w, W.LEAN[r['tip']], 0.8))
         if r.get('arms') and w is not None:
-            arms.append((w - 0.05, r['arms'][0], r['arms'][1], ARM_MOVE))
+            arms.append((w - 0.05, r['arms'][0], r['arms'][1], w - 0.05 - PICK_T if r.get('rise') else ARM_MOVE))
         if r.get('rest_next'):                       # hands back to the lap during the next line (off camera), so
             nx = list(_L)[list(_L).index(r['line']) + 1]          # the next gesture starts from rest (chest to
             arms.append((_L[nx]['start'] + 0.8, 'lap', 'lap', 0.6))   # explain direct folds the elbow to 1 degree)
@@ -350,7 +380,8 @@ def screen_state(t):
             break
         else:
             break
-    return dict(lean=round(v + _rock(t, rocks), 3), arms=arm)
+    up = _ease((t - RISE[0]) / (RISE[1] - RISE[0])) * (1 - _ease((t - SIT[0]) / (SIT[1] - SIT[0])))
+    return dict(lean=round(v + _rock(t, rocks), 3), arms=arm, rise=round(up, 3), twist=round(RISE_TWIST * up, 2))
 
 
 SCREEN_SCALE = 1.5     # Sam, 3 Dec: "increase the size of the screen character ... every aspect of him ... by another
@@ -370,7 +401,12 @@ def screen_rig(cam, t):
     kk = k * U * (SCREEN_SCALE if getattr(cam, 'name', 'two') in SCALE_IN else 1.0)
     oy = fl[1] - (W.LAP + W.SEAT_H - W.BOT) * kk
     st = screen_state(t)
-    return W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True), W.Cam(fl[0], oy, kk)
+    rig = W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True, rise=st['rise'],
+                twist=st['twist'])
+    c = W.Cam(fl[0], oy, kk)
+    import dwpd_note as N
+    N.set_pick(rig, c, cam, t)
+    return rig, c
 
 
 def _screen(img, cam, t):
@@ -401,12 +437,26 @@ def frame(name='two', t=0.0):
     D.divider(img, cam)
     S.draw_parts(img, cam, D.bin_parts())
 
+    import dwpd_note as N
+    rig, rc = screen_rig(cam, t)
+    where, quad = N.state(t, rig, rc, cam)
+
     def desk():
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
+        if where == 'desk':
+            N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
+    if where == 'hook':
+        rig.between = lambda p: N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
     _coach(img, cam, t, desk)
-    _screen(img, cam, t)
+    rig.draw(img, rc)
     return img.convert('RGB')
+
+
+def still(name='two', t=0.0):
+    """A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec)."""
+    import house_look
+    return house_look.for_sam(frame(name, t))
 
 
 def picture(t):
@@ -455,8 +505,101 @@ def soundtrack(stems=False):
     return (mix, voice * g, fx * g) if stems else mix
 
 
+# ---- the two-shot's framing (Sam, 3 Dec: "the desk is in the middle and each character has the same amount of space
+# on either side. Not too much empty floor space at the front ... enough of the job center sign so that the location is
+# immediately recognizable"). Why nobody saw it: no check measured the framing, only that hands stayed in the picture.
+EDGE_EVEN = 30          # frame dots: the room from the frame's left edge to the screen and from the coach to the right edge
+DESK_OFF = 110          # frame dots the desk's middle may sit right of x 540: he is 1.5x her size, so the desk at 540
+#                         would cut his arm off the left edge (measured chat 9; Sam asked, question in the reply)
+FLOOR_FRONT = 560       # frame dots of bare floor below the lowest foot or desk foot at most (was 690)
+EDGES = []              # (left, right) room of every frame framing_faults measured (the even test reads the widest)
+FACE_RIGHT = 900        # the app buttons (guides/tiktok-design.md: the safe area x 60-900)
+
+
+def framing_faults(t):
+    """One line per framing fault of the two-shot at t (measured on each drawing alone, PAD dots of room either side)."""
+    import sets as S
+    import dwpd_set as D
+    PAD = 400
+    _setup()
+    cam = cam_of('two')
+    cam.shake = (cam.shake[0] + PAD, cam.shake[1])
+    W = 1080 + 2 * PAD
+
+    def box(draw):
+        im = Image.new('RGBA', (W, 1920), (0, 0, 0, 0))
+        draw(im)
+        b = im.getchannel('A').getbbox()
+        return (b[0] - PAD, b[1], b[2] - PAD, b[3]), im
+
+    rig, rc = screen_rig(cam, t)
+    s, _ = box(lambda im: rig.draw(im, rc))
+    (c, cim) = box(lambda im: _coach(im, cam, t, lambda: None))
+    d, _ = box(lambda im: D.draw_desk(im, cam))
+    head = cim.getchannel('A').crop((0, c[1], W, c[1] + 130)).getbbox()
+    out = []
+    gl, gr = s[0], 1080 - c[2]
+    EDGES.append((gl, gr))
+    if gl < 60 or gr < 60:
+        out.append(f'framing: a character too near the edge (left {gl}, right {gr} dots; 60 or more)')
+    mid = (d[0] + d[2]) / 2
+    if not 540 <= mid <= 540 + DESK_OFF:
+        out.append(f'framing: the desk\'s middle at x {mid:.0f} (want 540 to {540 + DESK_OFF})')
+    if head[2] - PAD > FACE_RIGHT:
+        out.append(f'framing: her face reaches x {head[2] - PAD} (the app buttons start at {FACE_RIGHT})')
+    low = max(s[3], c[3], d[3])
+    if 1920 - low > FLOOR_FRONT:
+        out.append(f'framing: {1920 - low} dots of empty floor at the front (at most {FLOOR_FRONT})')
+    z = PL.ROOMS['jobcentre'][3] - 0.02
+    (x0, x1), (y0, y1) = PL.SIGN['x'], PL.SIGN['y']
+    cam0 = cam_of('two')
+    pts = [cam0.P((x, y, z)) for x in (x0, x1) for y in (y0, y1)]
+    if min(p[0] for p in pts) < 20 or max(p[0] for p in pts) > 1060:
+        out.append('framing: the Jobcentre Plus sign is not wholly in the picture')
+    if max(p[1] for p in pts) > c[1]:
+        out.append('framing: the Jobcentre Plus sign reaches down behind her head')
+    if (max(p[0] for p in pts) - min(p[0] for p in pts)) * 390 / 1080 < 80:
+        out.append('framing: the Jobcentre Plus sign under 80 dots wide at phone size (its words unreadable)')
+    return out
+
+
+def look_checks(every=None):
+    """Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
+    never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds
+    if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault."""
+    import handcheck as H
+    import solid_seat as SS
+    H.install()
+    ts = [(a + b) / 2 for _, a, b in SHOTS]
+    if every:
+        ts += [i * every for i in range(int(DUR / every) + 1)]
+    ts += [50.9]               # the screen's widest arm in the two-shot (measured chat 9: the framing's left edge)
+    out = []
+    for t in sorted(set(round(x, 2) for x in ts)):
+        H.begin()
+        SS.PAINTED[0] = 0
+        frame(SHOT_CAM[shot_at(t)], t)
+        out += [f"{t:.2f} s shot {shot_at(t)}: {g['who'].split(' (')[0]} {g['side']}: {g['kind']}: {g['text']}"
+                for g in H.end(t)]
+        if 'screen' in SHOT_CAST[shot_at(t)]:
+            out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in SS.painted_faults()]
+        if SHOT_CAM[shot_at(t)] == 'two':
+            out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in framing_faults(t)]
+    if EDGES:
+        gl, gr = min(e[0] for e in EDGES), min(e[1] for e in EDGES)
+        if abs(gl - gr) > EDGE_EVEN:
+            out.append(f'two-shot framing: room to the edges uneven at the widest poses (left {gl}, right {gr} dots; '
+                       f'equal within {EDGE_EVEN})')
+        del EDGES[:]
+    return out
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[:1] == ['looks']:
+        got = look_checks(float(a[1]) if len(a) > 1 else None)
+        print('\n'.join(got) or 'looks: clean (hands, shoulders, legs) in every shot')
+        raise SystemExit(1 if got else 0)
     if a[:1] == ['frame']:
         frame(a[2] if len(a) > 2 else 'two', float(a[3]) if len(a) > 3 else 0.0).save(a[1], quality=90)
     elif a[:1] == ['sound']:
@@ -466,5 +609,5 @@ if __name__ == '__main__':
     elif a[:2] == ['wav', a[1] if len(a) > 1 else '']:
         import audiokit as AK
         AK.write_wav(a[1], soundtrack())
-    else:
+    elif a[:1] != ['looks']:
         raise SystemExit(__doc__)

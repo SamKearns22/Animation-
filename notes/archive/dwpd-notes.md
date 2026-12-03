@@ -114,3 +114,33 @@ Order: draw the kit's own seated person (sitting.pose 'upright', views.person) a
 scale; faults the kit also has are fixed IN THE KIT (kittest); mine (a: hide or trim the bottom behind the lid's
 depth; c: level knees) fixed in dwp_screen; then look at every meeting point at full size before any send.
 
+
+## Chat 6 (3 Dec): Sam's recordings
+- Takes to script lines (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7, Coach_6 = 9,
+  Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10. Coach_1 = 1 (sent 3 Dec;
+  heard: "So you describe yourself as disabled and want to make a claim.", no second "you": the take wins).
+- His words differ from SCRIPT; the take wins (captions follow the voice, as Open Wounds): 6 "That's not really the
+  point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this occasion";
+  11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it, the clock taken
+  from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
+- Sound (Sam, 3 Dec): "Typing sound effect for when Screen is giving his answers." His file: sounds/dwpd/typing.mp3
+  (8.1 s, keyboard typing). It plays under each of the screen's five lines (Screen_1..5), sitting below his voice, cut
+  or looped to each line's length; never under the coach's lines.
+- Speech-to-text (Sam, 3 Dec, "permanently installed"): model and install files in source/data/whisper; words.py
+  `ready` joins and installs with no internet; setup.sh runs it at start. Tested with the download deleted and on an
+  empty install.
+
+
+## Chat 4 (2 Dec): Sam's staging note on the two-shot
+Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
+each turned three-quarter towards the other): "Poor placement. Screen character sits on left in chair, 3/4, coach
+sits on right 3/4, in the middle the desk between them at a side angle, positioning taking into account layout of
+social media screens, Jobcentre plus detailing around them. See reference for similar positioning showing dynamic 3/4
+figure interaction."
+Why it was missed: I worked the two-shot as a true plan (each one facing the other exactly), which forced the coach
+round towards the lens with the screen far behind her, instead of the stage convention Sam's picture shows: both at
+the same distance, each turned halfway between the other and the lens. Lesson for the board check: a two-shot of a
+conversation is the side-by-side three-quarter cheat unless Sam says otherwise, framed inside the app-safe area.
+
+Kind: film. Acting notes sent to Sam: 30 Nov 2026.
+

@@ -49,6 +49,7 @@ def _lit(c):
     return tuple(int(round(v + (w - v) * 0.22)) for v, w in zip(c[:3], (150, 150, 162))) + tuple(c[3:])
 LENS = {}                                                   # {'side': 'L'}: that arm reaches towards the camera
 DRAW, NEXT = [0], [0]   # which person is being drawn (views.person counts up): an arm joins only the body drawn with it
+BIG_ONLY = [True]       # the shapes memory keeps only body-sized pieces (False: everything, as before 3 Dec)
 NOJOIN = [0]            # > 0: an arm drawn whole (round top, full outline), joining no body (views: over long hair)
 KEEP_OVER = set()       # colours of things worn OVER the clothes (disguise.life_jacket's orange): the shoulder join
 #                         never hides the arm over them (Patriots 5: the jacket showed through the upper arm)
@@ -237,9 +238,14 @@ def install(B):
     def poly(self, pts, fill, line=INK, lw=4):
         pts = follow(self, pts)
         if fill is not None and len(pts) >= 6 and not busy:  # remembered, so an arm can find the body it hangs from
-            drawn.append(((_who(self.cam), id(self.img), DRAW[0]), _big(pts) and not HEAD[0],
-                          [self.cam.P(*q) for q in pts]))
-            del drawn[:-80]
+            big = _big(pts) and not HEAD[0]
+            # only the big pieces (the arm looks for nothing else): DWP'd chat 8 (Sam, 3 Dec: "a clear barrier
+            # between the shoulder and the torso"): the desk drawn between her body and her arms (forearms on it)
+            # had 80-odd small perforation holes, which pushed her jumper out of an 80-long memory of everything,
+            # so her far arm joined nothing and kept its round cap. Kittest seam_after_many_shapes
+            if big or not BIG_ONLY[0]:
+                drawn.append(((_who(self.cam), id(self.img), DRAW[0]), big, [self.cam.P(*q) for q in pts]))
+                del drawn[:-80]
         return orig_poly(self, pts, fill, line, lw)
 
     def pline(self, pts, colr=INK, lw=4):

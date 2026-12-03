@@ -156,3 +156,11 @@ def apply(img):
     a = np.asarray(img.convert('RGB'), np.float32) / 255
     a = lay_on_paper(edges(a), LOOK['paper'])
     return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
+def for_sam(img):
+    """Rule S7 while building (Sam, 3 Dec, DWP'd chat 8: "make sure that the paper filter that we use on our movies is
+    present when you're building, so I can see how it affects the visuals and the colors"): every still, crop, board
+    or clip shown to Sam carries the house look. Laid on the WHOLE frame first (the paper's grain and blotches are
+    sized to the frame), then cropped or scaled. The checks keep measuring the clean drawing (they read colours)."""
+    return apply(img)
