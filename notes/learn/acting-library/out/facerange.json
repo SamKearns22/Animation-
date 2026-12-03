@@ -16,7 +16,7 @@
 "close",
 "brows up",
 "{'brow_up': 0.09}",
-38.5
+38.3
 ],
 [
 "close",
@@ -28,19 +28,19 @@
 "close",
 "cross brows",
 "{'frown': 0.05}",
-24.0
+23.7
 ],
 [
 "close",
 "cross brows",
 "{'frown': 0.11}",
-36.6
+36.8
 ],
 [
 "close",
 "cross brows",
 "{'frown': 0.14}",
-31.4
+31.3
 ],
 [
 "close",
@@ -58,37 +58,49 @@
 "close",
 "top lids down",
 "{'lid4': 0.2}",
-2.2
+2.1
 ],
 [
 "close",
 "top lids down",
 "{'lid4': 0.34}",
-4.1
+4.5
 ],
 [
 "close",
 "top lids down",
 "{'lid4': 0.5}",
-7.0
+6.5
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.65}",
+8.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 0.3}",
+3.0
 ],
 [
 "close",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+5.0
 ],
 [
 "close",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+10.0
 ],
 [
 "close",
 "squint",
 "{'squint': 0.35}",
-4.0
+4.5
 ],
 [
 "close",
@@ -100,37 +112,67 @@
 "close",
 "corners up",
 "{'corners': 0.4}",
-5.0
+4.7
 ],
 [
 "close",
 "corners up",
 "{'corners': 1.0}",
-12.4
+11.9
+],
+[
+"close",
+"corners up",
+"{'corners': 1.6}",
+19.4
+],
+[
+"close",
+"corners up",
+"{'corners': 1.8}",
+21.8
 ],
 [
 "close",
 "corners down",
 "{'corners': -0.6}",
-8.0
+6.7
 ],
 [
 "close",
 "corners down",
 "{'corners': -1.0}",
-14.0
+10.8
+],
+[
+"close",
+"corners down",
+"{'corners': -1.6}",
+16.5
 ],
 [
 "close",
 "smirk",
 "{'smirk': 0.5}",
-10.6
+10.1
 ],
 [
 "close",
 "smirk",
 "{'smirk': 0.8}",
-16.6
+16.0
+],
+[
+"close",
+"smirk",
+"{'smirk': 1.0}",
+20.4
+],
+[
+"close",
+"smirk",
+"{'smirk': 1.3}",
+26.5
 ],
 [
 "close",
@@ -142,7 +184,7 @@
 "close",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.5
 ],
 [
 "close",
@@ -166,13 +208,13 @@
 "medium",
 "brows up",
 "{'brow_up': 0.09}",
-19.1
+18.9
 ],
 [
 "medium",
 "one brow up",
 "{'brow_up': (0.0, 0.09)}",
-19.0
+18.8
 ],
 [
 "medium",
@@ -184,115 +226,157 @@
 "medium",
 "cross brows",
 "{'frown': 0.11}",
-18.1
+18.2
 ],
 [
 "medium",
 "cross brows",
 "{'frown': 0.14}",
-15.3
+15.5
 ],
 [
 "medium",
 "worried brows",
 "{'frown': -0.025}",
-5.8
+5.7
 ],
 [
 "medium",
 "worried brows",
 "{'frown': -0.06}",
-10.3
+10.1
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.2}",
-1.0
+1.1
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.34}",
-2.0
+1.6
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.5}",
+3.0
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.65}",
 4.0
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 0.3}",
+1.5
 ],
 [
 "medium",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+2.5
 ],
 [
 "medium",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+5.0
 ],
 [
 "medium",
 "squint",
 "{'squint': 0.35}",
-2.2
+2.0
 ],
 [
 "medium",
 "squint",
 "{'squint': 0.55}",
-4.0
+3.5
 ],
 [
 "medium",
 "corners up",
 "{'corners': 0.4}",
-3.0
+2.5
 ],
 [
 "medium",
 "corners up",
 "{'corners': 1.0}",
-7.0
+6.2
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.6}",
+10.0
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.8}",
+10.9
 ],
 [
 "medium",
 "corners down",
 "{'corners': -0.6}",
-4.2
+3.4
 ],
 [
 "medium",
 "corners down",
 "{'corners': -1.0}",
-6.4
-],
-[
-"medium",
-"smirk",
-"{'smirk': 0.5}",
 5.4
 ],
 [
 "medium",
+"corners down",
+"{'corners': -1.6}",
+8.2
+],
+[
+"medium",
+"smirk",
+"{'smirk': 0.5}",
+4.9
+],
+[
+"medium",
 "smirk",
 "{'smirk': 0.8}",
-8.5
+7.9
+],
+[
+"medium",
+"smirk",
+"{'smirk': 1.0}",
+9.9
+],
+[
+"medium",
+"smirk",
+"{'smirk': 1.3}",
+12.9
 ],
 [
 "medium",
 "old smile",
 "{'smile': 0.45}",
-1.0
+0.5
 ],
 [
 "medium",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.5
 ],
 [
 "medium",
@@ -316,13 +400,13 @@
 "wide",
 "brows up",
 "{'brow_up': 0.09}",
-7.1
+7.6
 ],
 [
 "wide",
 "one brow up",
 "{'brow_up': (0.0, 0.09)}",
-7.1
+7.6
 ],
 [
 "wide",
@@ -334,31 +418,31 @@
 "wide",
 "cross brows",
 "{'frown': 0.11}",
-7.8
+7.6
 ],
 [
 "wide",
 "cross brows",
 "{'frown': 0.14}",
-6.4
+6.3
 ],
 [
 "wide",
 "worried brows",
 "{'frown': -0.025}",
-2.0
+2.5
 ],
 [
 "wide",
 "worried brows",
 "{'frown': -0.06}",
-3.6
+4.5
 ],
 [
 "wide",
 "top lids down",
 "{'lid4': 0.2}",
-1.0
+0.5
 ],
 [
 "wide",
@@ -374,15 +458,27 @@
 ],
 [
 "wide",
+"top lids down",
+"{'lid4': 0.65}",
+1.5
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 0.3}",
+1.0
+],
+[
+"wide",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+1.0
 ],
 [
 "wide",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+2.0
 ],
 [
 "wide",
@@ -394,7 +490,7 @@
 "wide",
 "squint",
 "{'squint': 0.55}",
-1.0
+1.5
 ],
 [
 "wide",
@@ -406,49 +502,79 @@
 "wide",
 "corners up",
 "{'corners': 1.0}",
-2.2
+2.5
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.6}",
+3.8
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.8}",
+4.7
 ],
 [
 "wide",
 "corners down",
 "{'corners': -0.6}",
-2.0
+1.4
 ],
 [
 "wide",
 "corners down",
 "{'corners': -1.0}",
-3.0
+2.2
+],
+[
+"wide",
+"corners down",
+"{'corners': -1.6}",
+3.4
 ],
 [
 "wide",
 "smirk",
 "{'smirk': 0.5}",
-2.2
+2.1
 ],
 [
 "wide",
 "smirk",
 "{'smirk': 0.8}",
-3.6
+3.2
+],
+[
+"wide",
+"smirk",
+"{'smirk': 1.0}",
+4.3
+],
+[
+"wide",
+"smirk",
+"{'smirk': 1.3}",
+5.6
 ],
 [
 "wide",
 "old smile",
 "{'smile': 0.45}",
-1.0
+0.5
 ],
 [
 "wide",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.5
 ],
 [
 "wide",
 "eyes look aside",
 "{'look': 0.5}",
-2.0
+1.6
 ]
 ],
 "journalist": [
@@ -468,13 +594,13 @@
 "close",
 "brows up",
 "{'brow_up': 0.09}",
-43.4
+43.5
 ],
 [
 "close",
 "one brow up",
 "{'brow_up': (0.0, 0.09)}",
-43.0
+43.1
 ],
 [
 "close",
@@ -486,7 +612,7 @@
 "close",
 "cross brows",
 "{'frown': 0.11}",
-41.0
+41.1
 ],
 [
 "close",
@@ -504,37 +630,49 @@
 "close",
 "worried brows",
 "{'frown': -0.06}",
-29.0
+28.5
 ],
 [
 "close",
 "top lids down",
 "{'lid4': 0.2}",
-2.0
+1.5
 ],
 [
 "close",
 "top lids down",
 "{'lid4': 0.34}",
-4.0
+3.5
 ],
 [
 "close",
 "top lids down",
 "{'lid4': 0.5}",
-6.0
+5.0
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.65}",
+7.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 0.3}",
+2.5
 ],
 [
 "close",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+4.5
 ],
 [
 "close",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+8.5
 ],
 [
 "close",
@@ -552,55 +690,85 @@
 "close",
 "corners up",
 "{'corners': 0.4}",
-7.0
+5.2
 ],
 [
 "close",
 "corners up",
 "{'corners': 1.0}",
-12.4
+12.3
+],
+[
+"close",
+"corners up",
+"{'corners': 1.6}",
+19.9
+],
+[
+"close",
+"corners up",
+"{'corners': 1.8}",
+22.8
 ],
 [
 "close",
 "corners down",
 "{'corners': -0.6}",
-8.0
+6.8
 ],
 [
 "close",
 "corners down",
 "{'corners': -1.0}",
-13.0
+11.0
+],
+[
+"close",
+"corners down",
+"{'corners': -1.6}",
+17.1
 ],
 [
 "close",
 "smirk",
 "{'smirk': 0.5}",
-10.3
+10.0
 ],
 [
 "close",
 "smirk",
 "{'smirk': 0.8}",
-16.3
+16.1
+],
+[
+"close",
+"smirk",
+"{'smirk': 1.0}",
+20.2
+],
+[
+"close",
+"smirk",
+"{'smirk': 1.3}",
+26.6
 ],
 [
 "close",
 "old smile",
 "{'smile': 0.45}",
-2.0
+1.0
 ],
 [
 "close",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.5
 ],
 [
 "close",
 "eyes look aside",
 "{'look': 0.5}",
-8.0
+7.5
 ],
 [
 "medium",
@@ -618,31 +786,31 @@
 "medium",
 "brows up",
 "{'brow_up': 0.09}",
-22.0
+21.7
 ],
 [
 "medium",
 "one brow up",
 "{'brow_up': (0.0, 0.09)}",
-22.0
+21.5
 ],
 [
 "medium",
 "cross brows",
 "{'frown': 0.05}",
-12.0
+11.9
 ],
 [
 "medium",
 "cross brows",
 "{'frown': 0.11}",
-19.8
+20.5
 ],
 [
 "medium",
 "cross brows",
 "{'frown': 0.14}",
-23.3
+24.0
 ],
 [
 "medium",
@@ -654,37 +822,49 @@
 "medium",
 "worried brows",
 "{'frown': -0.06}",
-14.0
+14.5
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.2}",
-1.4
+1.1
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.34}",
-2.0
+1.5
 ],
 [
 "medium",
 "top lids down",
 "{'lid4': 0.5}",
-3.0
+2.5
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.65}",
+3.5
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 0.3}",
+1.0
 ],
 [
 "medium",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+2.1
 ],
 [
 "medium",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+4.0
 ],
 [
 "medium",
@@ -702,49 +882,79 @@
 "medium",
 "corners up",
 "{'corners': 0.4}",
-3.0
+2.5
 ],
 [
 "medium",
 "corners up",
 "{'corners': 1.0}",
-6.7
+6.2
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.6}",
+9.6
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.8}",
+11.1
 ],
 [
 "medium",
 "corners down",
 "{'corners': -0.6}",
-4.0
+3.8
 ],
 [
 "medium",
 "corners down",
 "{'corners': -1.0}",
-6.0
+5.8
+],
+[
+"medium",
+"corners down",
+"{'corners': -1.6}",
+8.5
 ],
 [
 "medium",
 "smirk",
 "{'smirk': 0.5}",
-5.4
+4.7
 ],
 [
 "medium",
 "smirk",
 "{'smirk': 0.8}",
-8.5
+7.8
+],
+[
+"medium",
+"smirk",
+"{'smirk': 1.0}",
+9.3
+],
+[
+"medium",
+"smirk",
+"{'smirk': 1.3}",
+12.6
 ],
 [
 "medium",
 "old smile",
 "{'smile': 0.45}",
-1.0
+0.5
 ],
 [
 "medium",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.5
 ],
 [
 "medium",
@@ -786,7 +996,7 @@
 "wide",
 "cross brows",
 "{'frown': 0.11}",
-8.9
+8.5
 ],
 [
 "wide",
@@ -798,25 +1008,25 @@
 "wide",
 "worried brows",
 "{'frown': -0.025}",
-2.2
+2.5
 ],
 [
 "wide",
 "worried brows",
 "{'frown': -0.06}",
-6.1
+6.2
 ],
 [
 "wide",
 "top lids down",
 "{'lid4': 0.2}",
-1.0
+0.7
 ],
 [
 "wide",
 "top lids down",
 "{'lid4': 0.34}",
-1.0
+0.7
 ],
 [
 "wide",
@@ -826,15 +1036,27 @@
 ],
 [
 "wide",
+"top lids down",
+"{'lid4': 0.65}",
+1.5
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 0.3}",
+0.5
+],
+[
+"wide",
 "eyes wide",
 "{'wide': 0.5}",
-0.0
+1.0
 ],
 [
 "wide",
 "eyes wide",
 "{'wide': 1.0}",
-0.0
+2.0
 ],
 [
 "wide",
@@ -852,55 +1074,85 @@
 "wide",
 "corners up",
 "{'corners': 0.4}",
-2.0
+1.4
 ],
 [
 "wide",
 "corners up",
 "{'corners': 1.0}",
-2.8
+2.7
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.6}",
+4.3
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.8}",
+4.7
 ],
 [
 "wide",
 "corners down",
 "{'corners': -0.6}",
-2.0
+1.4
 ],
 [
 "wide",
 "corners down",
 "{'corners': -1.0}",
-3.0
+2.1
+],
+[
+"wide",
+"corners down",
+"{'corners': -1.6}",
+3.4
 ],
 [
 "wide",
 "smirk",
 "{'smirk': 0.5}",
-2.8
+2.2
 ],
 [
 "wide",
 "smirk",
 "{'smirk': 0.8}",
-4.1
+3.4
+],
+[
+"wide",
+"smirk",
+"{'smirk': 1.0}",
+4.5
+],
+[
+"wide",
+"smirk",
+"{'smirk': 1.3}",
+5.6
 ],
 [
 "wide",
 "old smile",
 "{'smile': 0.45}",
-1.0
+0.5
 ],
 [
 "wide",
 "old smile",
 "{'smile': -0.18}",
-1.0
+0.0
 ],
 [
 "wide",
 "eyes look aside",
 "{'look': 0.5}",
-2.0
+1.6
 ]
 ]
 }

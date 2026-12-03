@@ -173,3 +173,4 @@
 {"chat": "678cb4bc", "event": "block", "faults": [["word", "main line"], ["file", "CLAUDE.md"], ["file", "notes/acting-learning-handover.md"], ["word", "handover"]], "t": "2026-12-03 17:11"}
 {"chat": "99ae15ae", "event": "let-through", "faults": [["word", "main line"]], "reply": "The last commit is now pushed to the main line and to this chat's branch.", "t": "2026-12-03 17:29"}
 {"chat": "99ae15ae", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-03 18:02"}
+{"chat": "105f9f64", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-12-03 19:28"}

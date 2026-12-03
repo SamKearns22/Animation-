@@ -260,7 +260,7 @@ part at its "clear" setting, at phone size). Numbers: out/facerange.json. Tool: 
 | old smile (0.45) | 1 / 1 / 1 | 2 / 1 / 1 | never (confirms the weak-smile fault) |
 | eyes look aside (0.5) | 8 / 4 / 2 | 8 / 4 / 2 | close only |
 
-**What this means (faults to fix before any emotion sheet, job step 3):**
+**What this means (faults to fix before any emotion sheet, job step 3; fixes 1-3 done in chat 2, below):**
 1. **Eyes wide does nothing on the shared front face** (people_parts front_head calls faces.eyes without `wide`).
    Startled, furious's glare, pleading and curious all need it. Fix: pass it, then test a top size (Sam's Patriot
    notes: "far too big", "psycho").
@@ -274,3 +274,109 @@ part at its "clear" setting, at phone size). Numbers: out/facerange.json. Tool: 
    the face goes to its big end.
 6. **DWP'd's work coach** is "bored" with the old weak mouth setting (smile -0.18: about 1 dot) and lids at 0.34 (2-4
    dots): on a phone her face is at rest, which is the "blank" risk the acting review named.
+
+## Face-part fixes, chat 2 (3 Dec): what changed and what each part reaches now
+
+Numbers: frame dots, close / medium / wide, woman then man (out/facerange.json, out/facerange.txt). Picture:
+out/face-parts-phone.png. Chat 2 found the tool measured on the double-size drawing (the drawing is made at twice the
+frame and shrunk); chat 1 had halved by hand, so its table above stands. facerange.py now does it itself.
+
+| part (setting) | before | now | reads? (phone-size look) |
+|---|---|---|---|
+| eyes wide (0.5, the top: actcheck WIDE_MAX) | 0 / 0 / 0 | 5 / 2.5 / 1, 4.5 / 2 / 1 | close yes: white shows round the coloured part |
+| eyes wide (1.0, past the top) | 0 | 10 / 5 / 2, 8.5 / 4 / 2 | not used: Sam's "far too big" |
+| top lids down (0.5) | 7 / 3 / 1 | 6.5 / 3 / 1, 5 / 2.5 / 1 | close yes now (a straight, heavier lid); medium faint |
+| top lids down (0.65) | - | 8 / 4 / 1.5, 7 / 3.5 / 1.5 | close yes, medium yes as a shape (the lid cuts the coloured part) |
+| squint (0.55) | 7 / 3.5 / 1.5 | same lines, plus a soft cheek crease | close yes; medium faint |
+| both corners up (1.0 / 1.6 / 1.8) | 12 / 6 / 3 at 1.0 (the old top) | 1.6: 19.5 / 10 / 4; 1.8: 22 / 11 / 5 | close and medium yes |
+| both corners down (-1.0 / -1.6) | 13 / 6 / 3 at -1.0 | -1.6: 16.5 / 8.2 / 3.4, 17 / 8.5 / 3.4 | close yes; medium just short of 10 |
+| smirk (0.8 / 1.0 / 1.3) | 17 / 8 / 3.5 at 0.8 | 1.0: 20 / 10 / 4.5; 1.3: 26.5 / 13 / 5.6 | close and medium yes |
+
+**Said plainly (Statement Two):** at medium size the whole eye is about 15 frame dots tall (7 on a phone), so nothing
+inside it (lids, squint, the stare) can move 10 dots there without making every character's eyes bigger, which would
+change looks Sam approved. In medium shots the eyes help as a shape (a straight heavy lid, white round the coloured
+part); the brows, the mouth and the head carry the feeling. In wide shots no face part reaches 10: the body acts.
+
+What changed in the shared face (kit tests in source/kittests_faces.py):
+1. **The stare** reaches the front face (it was never passed on), and the coloured part keeps its size while the lids
+   open, so white shows (before, where it worked, the whole eye grew: Sam's "far too big", "psycho"). Top: 0.5
+   (actcheck WIDE_MAX, Sam's notes 36, 44). Test: front_face_stare.
+2. **Heavy lids:** past a quarter down the lid's edge becomes a straight cut across the coloured part, drawn
+   heavier; below a quarter nothing changes (every resting face as before). Test: heavy_lid_heavier.
+3. **Squint** adds a soft crease under each eye that rises with it (the real smile's cheek: S1, S6). Front face
+   only so far; the turned face does not draw it yet. Test: smile_crease_shows.
+4. **Mouth corners** run to 1.8 (smile and frown) and the smirk to 1.3; 1 keeps its old size, so every setting Sam
+   passed looks the same. Tops chosen from the full-size look: past 1.8 the upper lip thins to nothing at the
+   corners (a clown grin). Test: mouth_corners_reach_medium.
+5. **Found on the way (full-size look):** the mouth's middle line, the smirk's crease, the nose wings and the face's
+   creases were drawn as closed loops, so each doubled back as a straight extra line: every smile, frown or smirk
+   showed a second flat mouth line, and a big smile opened a gap between the lips. Fixed in the face parts (test
+   face_lines_open); about 210 more such lines elsewhere in the kit are reserve job R17 (notes/next-jobs.md).
+6. **A new check:** eyes rolled up under heavy lids show only white (the first bored sheet's "big"): actcheck flags
+   it (test blank_stare_caught).
+
+Still to do for the face parts: the turned face (three-quarter view) has no stare or smile crease yet; the woman's
+brows under her fringe wait for Sam (fix 4).
+
+## Emotion sheet 1 (3 Dec, chat 2): smug, proud, bored, sad, irritated
+
+Settings: feelings.py (each row starts from a setting Sam passed where there is one). Sheets: out/feelings-close.png,
+out/feelings-medium.png, phone size, woman and man front-on, at rest then slight, clear, big, a real photo first
+where one could be fetched (photos/CREDITS.md). Faces only: the body half of proud and bored comes with the gesture
+clips. Waiting for Sam's pass or fail on each.
+
+## Chat 3 (3 Dec): the turned face's stare, smile crease and smile; emotion sheet 2
+
+**The turned face (three-quarter) now carries what the front got in chat 2** (kit tests in source/kittests_faces.py):
+1. **The stare:** people_turned._mood passes `wide`; turnhead.eyes opens the lids and keeps the coloured part's
+   size (as faces.eyes). wide 0.5 close: 4.5 frame dots (before 0). Test: turned_face_stare.
+2. **The smile crease:** people_turned._marks draws people_parts.smile_crease, the far crease left out while its eye
+   is hidden (smile_crease's new `seen`). Test: turned_smile_crease.
+3. **Found on the way (phone-size look):** on the narrow turned mouth (TURN_MW) a smile only lifted the corners, a
+   steep wedge that read as a pout. A smile now widens the turned mouth (turnhead.SMILE_WIDEN, 0.2 a unit of
+   corners; none at rest or frowning; corners 0.3, the most any passed mood uses, widens it 6%). Test:
+   turned_smile_widens.
+
+**Said plainly:** the mouths are lip-sync shapes; none is a dropped jaw. The round 'oh' is the nearest (a gasp) and
+is startled's big; the toothy shapes read as a laugh or a grin, so pleading stays closed. A real dropped-jaw mouth is
+a thing to learn (a gesture-clip job). **The woman's brows still hide under her fringe** in every row, front and
+turned: her worried, curious and apologetic rows lean on the mouth alone. Waiting for Sam (fix 4).
+
+**Sheet 2:** startled, pleading, curious, apologetic, sheepish (feelings.py; `feelings.py out 2`): out/feelings2-close,
+-medium, and the same with -turned. Photos (photos/CREDITS.md): startled (Duchenne's surprise study) and sheepish; the
+Commons "Startled/Curious/Apologetic Face" files are line drawings, not photos; none found for pleading, curious,
+apologetic (Wikimedia refusing fast requests again: one request a minute worked).
+**Learnt from the startled photo:** real brows-up folds the forehead into lines; our faces have no forehead lines,
+so a high brow reads less. A thing to test next (a soft skin-coloured line or two above lifted brows, as the smile
+crease).
+
+## Chat 4 (3 Dec): eyes down, the blank-stare check, forehead lines; emotion sheet 3
+
+**Found on the way (full-size look at sheet 3's first draft), fixed in the shared face** (kit tests in
+source/kittests_faces.py):
+1. **Eyes down never drew on the front face.** people_parts' front face read gaze_dy for UP only (the head tipping up
+   to a TV); down did nothing, so every "eyes down" a feeling or film asked for (sad, defeated, bored, sheepish; the
+   DWP'd coach on her monitor) stayed level from the front, on sheets 1 and 2 as sent. The turned face read the same
+   number as drawing units (a quarter as far). Now both read a share of the eye (people_parts.eyes_dy: -1 up .. 1
+   down, people_famous's way; down stops at DOWN_MAX 1, past it the coloured part sinks under the lid). feelings.py's
+   gaze_dy numbers rescaled to match (3 became 0.6, 4 became 0.8). Test: eyes_look_down (front 5.3 frame dots close
+   at 0.8, before 0; turned 5.4).
+2. **The blank white stare slipped past again** (exasperated's first roll: light lids, eyes up 2.5 on the front's
+   scale, only white showed). Why nobody saw it: chat 2's check knew only "heavy lids with eyes up", and the sheet
+   maker never ran it. actcheck now measures how much of the coloured part shows (iris_shown, from the eye's own
+   drawing; under 30% is a fault) and feelings.py runs it on every row before drawing. Test: blank_stare_caught
+   (both old settings caught, both fixes pass).
+3. **Forehead lines** (learnt from the startled photo): people_parts.forehead_lines, two soft skin-coloured lines
+   above brows lifted past 0.045, full at 0.085, each side following its own brow; front and turned; the fringe
+   covers them as it covers the forehead. Test: forehead_lines_on_lifted_brows. Lifts of 0.045 and under (most
+   passed moods) draw nothing; finished films with higher lifts keep their frozen copies.
+
+**Said plainly:** furious's big was to open the mouth on bared teeth; the lip-sync 'E' read as a grin at full size,
+so big stays a hard-pressed mouth. A shouting mouth (corners dragged down, both rows of teeth) is a thing to learn,
+with startled's dropped jaw (other films drew one-off snarls: prepper.snarl_prop, people_famous 'cry'; none is in the
+shared face). The woman's brows still hide under her fringe (fix 4, Sam's call).
+
+**Sheet 3:** furious, hopeful, defeated, sincere, exasperated (feelings.py; `feelings.py out 3`), front and turned,
+close and medium. Starting points: Milburn's furious, Huw's coaxing (hopeful), defeated and exasperated, Blessed's
+sincere (all passed). Sincere's inner brow ends kept to a touch (more read as worried on the man). Exasperated's roll
+is eyes up and aside with the coloured part showing; the full roll is a moving clip.

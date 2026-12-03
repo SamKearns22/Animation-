@@ -1,0 +1,2088 @@
+{
+ "film": "acting-learning",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-03",
+   "chat": "176210ab",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.21,
+   "src": "estimate",
+   "sid": "session_01J1JB7XxcGHSMBH2zu1K7Bg",
+   "steps": 144,
+   "hist_k": 242,
+   "kinds": {
+    "tool search": 23.9,
+    "whole-file .py read": 0.8,
+    "page.py": 0.3,
+    "renders": 6.1,
+    "pictures": 3.9,
+    "reading notes": 5.2,
+    "small shell commands (listing, moving, copying)": 4.4,
+    "reading kit code": 1.1,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 0.4,
+    "git and saving": 0.1,
+    "Claude's words (thinking and writing)": 40.9,
+    "start-up reading": 11.7,
+    "messages and reminders": 1.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 85,
+    "whole-file .py read": 2,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 17,
+    "other": 34
+   },
+   "split": {
+    "usd": 8.0715,
+    "total": 8.0715,
+    "floor_k": 41,
+    "blocks": {
+     "carried history": 36.3,
+     "Claude's words": 28.7,
+     "new writes": 19.9,
+     "start-up floor": 15.1
+    },
+    "origins": {
+     "Claude's words": 52.6,
+     "result: tool search": 19.1,
+     "start-up floor": 15.1,
+     "result: other": 7.3,
+     "result: pictures": 3.9,
+     "messages and reminders": 1.3,
+     "result: page.py": 0.3,
+     "result: renders": 0.3
+    },
+    "named": {
+     "thinking": 24.5,
+     "start-up reading (rules, tools, first files)": 15.1,
+     "writing code": 11.2,
+     "commands": 10.1,
+     "reading notes": 8.7,
+     "reading kit code": 7.1,
+     "running checks and tools": 6.6,
+     "writing notes": 5.2,
+     "looking at pictures": 3.9,
+     "small shell commands (listing, moving, copying)": 2.4,
+     "start-up and handover tools": 1.6,
+     "messages to Sam": 1.4,
+     "background-job notices": 0.6,
+     "the app's notices and reminders": 0.5,
+     "helper and chat prompts": 0.3,
+     "renders": 0.3,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "reading chat records": 0.1,
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 34,
+    "work_pct": 0.46,
+    "reads": [
+     [
+      "notes/learn/acting-library/README.md",
+      6.0,
+      0.1966
+     ],
+     [
+      "notes/learn/acting-library/out/facerange.json",
+      1.7,
+      0.0555
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.4,
+      0.0466
+     ],
+     [
+      "notes/acting-learning-handover.md",
+      1.1,
+      0.0366
+     ],
+     [
+      "guides/fix-pack.md",
+      1.1,
+      0.0366
+     ],
+     [
+      "source/actcheck.py",
+      0.8,
+      0.0238
+     ],
+     [
+      "source/freeze.py",
+      0.7,
+      0.0216
+     ],
+     [
+      "source/people_turned.py",
+      0.8,
+      0.0213
+     ],
+     [
+      "notes/acting-learning.md",
+      0.5,
+      0.0173
+     ],
+     [
+      "source/dwpd.py",
+      0.5,
+      0.0161
+     ],
+     [
+      "source/faces.py",
+      0.5,
+      0.0144
+     ],
+     [
+      "source/facehouse_b.py",
+      0.5,
+      0.0141
+     ]
+    ],
+    "base_pct": 13.2
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 23,
+     "shared:branches.py": 2,
+     "film notes": 10,
+     "shared:fn.py": 6,
+     "shared:people_parts.py": 2,
+     "shared:kittests.py": 6,
+     "shared:actcheck.py": 1,
+     "shared:freeze.py": 1,
+     "shared:dwpd.py": 1,
+     "shared:disgraced.py": 3,
+     "shared:faces.py": 9,
+     "shared:body.py": 1,
+     "shared:touch.py": 1,
+     "shared:turnhead.py": 1,
+     "shared:people_turned.py": 1,
+     "shared:facehouse_b.py": 1,
+     "shared:ink.py": 2,
+     "shared:kittests_faces.py": 3,
+     "guides": 1,
+     "shared:wikifetch.py": 4,
+     "shared:kitmarks.py": 1,
+     "shared:kittests_handovers.py": 1,
+     "shared:plainwords.py": 1,
+     "shared:handover.py": 1,
+     "shared:maps.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch -a | head -20 && git log --oneline -3",
+      "",
+      473
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git fetch origin 2>&1 | tail -3; python3 source/branches.py scan 2>&1 | tail -20",
+      "",
+      3526
+     ],
+     [
+      2,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status -sb | head -2; git log --oneline HEAD..origin/claude/create-claude-md",
+      "",
+      1420
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/acting-learning.md notes/learn/acting-library/README.md",
+      "git pull --ff-only -q && git checkout -q -b claude/acting-learning-chat2 && git ",
+      "",
+      178
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "guides/job-packs.md guides/fix-pack.md notes/acting-learning-handover.md",
+      "awk '/^## A tool job/,/^## [^A]/' guides/job-packs.md | head -60; wc -l guides/f",
+      "",
+      1119
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/learn/acting-library/facerange.py",
+      "wc -l notes/learn/acting-library/facerange.py && sed -n 1,200p notes/learn/actin",
+      "",
+      5775
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "notes/learn/acting-library/ notes/learn/acting-library/out notes/learn/acting-li",
+      "facerange",
+      "",
+      318
+     ],
+     [
+      10,
+      "other",
+      "shared:fn.py",
+      "notes/learn/acting-library/out/facerange.json source/fn.py",
+      "head -c 600 notes/learn/acting-library/out/facerange.json; echo; python3 source/",
+      "",
+      6951
+     ],
+     [
+      11,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/fn.py",
+      "^import\\|^from\\|FA =\\|as FA",
+      "",
+      1351
+     ],
+     [
+      12,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/faces.py",
+      "^H *=\\|CORNERS_UP\\|SMIRK_UP",
+      "",
+      9554
+     ],
+     [
+      13,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py source/faces.py",
+      "freeze",
+      "",
+      2092
+     ],
+     [
+      14,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py source/*.py source/kittests*.py",
+      "WIDE_MAX\\s*=",
+      "",
+      3051
+     ],
+     [
+      15,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/kittests.py",
+      "FROZEN_DRIFT",
+      "",
+      2789
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sp_for\\|COACH\\|journalist\\|def main\\|__main__",
+      "",
+      1526
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "source/dwpd*.py source/huwbris*.py source/disgraced*.py",
+      "COACH_FACE\\|kit_face\\|def coach\\|'who'",
+      "",
+      606
+     ],
+     [
+      19,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py",
+      "huwbris\\|disgraced",
+      "",
+      2119
+     ],
+     [
+      20,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/dwpd.py",
+      "def _setup\\|def setup\\|journalist",
+      "",
+      1079
+     ],
+     [
+      21,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/dwpd.py /home/user/Animation-/notes/learn/acting-libr",
+      "FILM\\s*=",
+      "",
+      597
+     ],
+     [
+      22,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 1,50p source/faces.py",
+      "",
+      1935
+     ],
+     [
+      25,
+      "other",
+      "shared:faces.py",
+      "notes/learn/acting-library/out/facerange.json source/faces.py source/people_part",
+      "python3 -c \" import json;d=json.load(open('notes/learn/acting-library/out/facera",
+      "",
+      2526
+     ],
+     [
+      27,
+      "other",
+      "shared:body.py",
+      "notes/learn/acting-library/facerange.py source/body.py",
+      "def canvas",
+      "",
+      1956
+     ],
+     [
+      29,
+      "other",
+      "shared:touch.py",
+      "source/touch.py",
+      "python3 source/touch.py faces.eyes 2>&1 | head -25; python3 source/touch.py face",
+      "",
+      2610
+     ],
+     [
+      30,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/people_parts.py",
+      "turnhead\\|def _turn_head\\|FA.eyes\\|TH\\.\\w*eyes",
+      "",
+      2046
+     ],
+     [
+      31,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py source/*.py",
+      "'wide'\\|wide=\\|squint\\|'corners'\\|smirk\\|lid4",
+      "",
+      950
+     ],
+     [
+      32,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "def eye_st\\|_eye_st\\|eyes_of\\|TH.eye\\|FA.eye(",
+      "",
+      3048
+     ],
+     [
+      33,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse_c.py source/people_famous.py source/peopl",
+      "wide=",
+      "",
+      2028
+     ],
+     [
+      36,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_body.py source/kittests*.py",
+      "^def \\|^from\\|^import",
+      "",
+      4046
+     ],
+     [
+      37,
+      "other",
+      "shared:fn.py",
+      "source/fn.py source/kittests*.py",
+      "smirk_one_corner",
+      "",
+      1971
+     ],
+     [
+      39,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py source/kittests_faces.py",
+      "LID_FLAT_FROM\\|CREASE_FROM",
+      "",
+      2364
+     ],
+     [
+      47,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/fn.py",
+      "sed -n 330,345p source/faces.py; python3 source/fn.py faces.talk_or 2>&1 | head ",
+      "",
+      1435
+     ],
+     [
+      52,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "sed -n 330,375p source/people_parts.py",
+      "",
+      3202
+     ],
+     [
+      57,
+      "other",
+      "shared:ink.py",
+      "source/ink.py",
+      "^def curve\\|^def open_curve",
+      "",
+      1321
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "source/*.py source/kittests*.py source/*check*.py",
+      "line(curve(",
+      "",
+      415
+     ],
+     [
+      59,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py",
+      "line(curve(",
+      "",
+      4585
+     ],
+     [
+      60,
+      "other",
+      "shared:ink.py",
+      "source/ink.py source/faces.py source/people_parts.py",
+      "^from ink\\|^from ink import\\|import ink",
+      "",
+      447
+     ],
+     [
+      61,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py",
+      "python3 - <<'EOF' import re def fix(path, lines): L = open(path).read().split('\\",
+      "",
+      2913
+     ],
+     [
+      68,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "'--names'\\|--names",
+      "",
+      338
+     ],
+     [
+      69,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py --names front_face_stare,heavy_lid_covers",
+      "",
+      785
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "^     ",
+      "",
+      92
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "notes/learn/acting-library/out/facerange.txt",
+      "cat notes/learn/acting-library/out/facerange.txt | head -60; nproc",
+      "",
+      1
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      " --data-urlencode ",
+      "",
+      3315
+     ],
+     [
+      74,
+      "other",
+      "guides",
+      "notes/*.md guides/*.md",
+      "commons\\|wikimedia",
+      "",
+      278
+     ],
+     [
+      76,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "sed -n 1,40p source/wikifetch.py",
+      "",
+      1848
+     ],
+     [
+      78,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/milburn*.py source/fn.py",
+      "^MOODS",
+      "",
+      1198
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "source/views*.py",
+      "def head_view",
+      "",
+      1136
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "source/data/fonts",
+      "dejavu\\|liberation",
+      "",
+      2297
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py",
+      "s ",
+      "",
+      1964
+     ],
+     [
+      82,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "def \\|licen",
+      "",
+      240
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "notes/learn/acting-library/out/facerange.txt",
+      "tail -5 /tmp/claude-0/-home-user-Animation-/176210ab-bdc3-586c-a510-bc2dbca2fe0d",
+      "",
+      98
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "notes/learn/acting-library/out/facerange.txt",
+      "face-parts-phone",
+      "",
+      2949
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/176210ab-bdc3-586c-a510-bc2dbca2fe0d/scr",
+      "",
+      3897
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "chin up proud",
+      "",
+      2624
+     ],
+     [
+      90,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      " ",
+      "",
+      44
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      " /tmp/claude-0/-home-user-Animation-/176210ab-bdc3-586c-a510-bc2dbca2fe0d/scratc",
+      "",
+      323
+     ],
+     [
+      93,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git worktree add -q /tmp/claude-0/-home-user-Animation-/176210ab-bdc3-586c-a510-",
+      "",
+      47
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "^[0-9]",
+      "",
+      1088
+     ],
+     [
+      96,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "python3 source/kitmarks.py mark head_moves_sized_from_distance known \"acting lea",
+      "",
+      79
+     ],
+     [
+      98,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py notes/learn/acting-library/photos",
+      "; do sleep 45; echo ",
+      "",
+      31
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^## \\|^### ",
+      "",
+      6053
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^- \\*\\*R[0-9]*",
+      "",
+      111
+     ],
+     [
+      102,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^- \\*\\*R[0-9]*[^*]\\{0,40\\}",
+      "",
+      143
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "R17",
+      "",
+      116
+     ],
+     [
+      108,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "^FAIL\\|kittests:",
+      "",
+      940
+     ],
+     [
+      109,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git worktree add -q /tmp/claude-0/-home-user-Animation-/176210ab-bdc3-586c-a510-",
+      "",
+      47
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "^[0-9] ",
+      "",
+      317
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "^FAIL\\|kittests:",
+      "",
+      1858
+     ],
+     [
+      117,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py",
+      "\\n",
+      "",
+      2183
+     ],
+     [
+      118,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/kittests.py",
+      "^[-+].*curve",
+      "",
+      689
+     ],
+     [
+      119,
+      "other",
+      "shared:fn.py",
+      "source/fn.py",
+      "python3 source/fn.py kittests_faces.facehouse_whole_head 2>&1 | tail -25",
+      "",
+      81
+     ],
+     [
+      120,
+      "other",
+      "shared:fn.py",
+      "source/*.py source/fn.py",
+      "def facehouse_whole_head",
+      "",
+      128
+     ],
+     [
+      121,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py",
+      "ok =\\|return\\|held\\|turned",
+      "",
+      1140
+     ],
+     [
+      123,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "^     ",
+      "",
+      1264
+     ],
+     [
+      125,
+      "other",
+      "shared:plainwords.py",
+      "notes/learn/acting-library/feelings.py notes/learn/acting-library/out source/pla",
+      "nohup timeout 1800 python3 notes/learn/acting-library/feelings.py notes/learn/ac",
+      "",
+      580
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "cat >> notes/acting-learning.md <<'EOF' ## Branches named at chat 2's start (not",
+      "",
+      190
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "feelings-medium",
+      "",
+      695
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "notes/learn/acting-library/out/feelings-close.png",
+      "^FAIL",
+      "",
+      588
+     ],
+     [
+      132,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/data",
+      "acting",
+      "",
+      5102
+     ],
+     [
+      133,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_faces.py source/touch.py source/branches.py",
+      "python3 source/maps.py add source/kittests_faces.py 2>&1 | tail -1; (python3 sou",
+      "",
+      135
+     ],
+     [
+      136,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/facehouse_c.py source/huang_hair3d.py",
+      "python3 source/maps.py add source/facehouse_c.py source/huang_hair3d.py 2>&1 | t",
+      "",
+      293
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "",
+      "kittests:.*\\(passed\\|failed\\)",
+      "",
+      111
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit ori",
+      "",
+      186
+     ],
+     [
+      140,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/kittests.py",
+      "^     ",
+      "",
+      592
+     ],
+     [
+      141,
+      "other",
+      "film notes",
+      "",
+      "pkill -f \"kittests.py --changed\"; sleep 1; git checkout -- story/ 2>/dev/null; g",
+      "",
+      32
+     ],
+     [
+      142,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "python3 - <<'EOF' p='notes/acting-learning.md'; s=open(p).read() old=\"- Kit run:",
+      "",
+      59
+     ],
+     [
+      147,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "sed -i 's/^- \\*\\*Next:\\*\\* chat 3 (Sonnet for sheets, Opus high for new drawing)",
+      "",
+      222
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "b5da54db",
+   "model": "opus",
+   "stage": "process",
+   "round": null,
+   "cost": 1.04,
+   "notes": 0,
+   "repeats": [],
+   "steps": 76,
+   "hist_k": 149,
+   "kinds": {
+    "tool search": 23.6,
+    "whole-file .py read": 1.0,
+    "page.py": 0.5,
+    "renders": 1.1,
+    "pictures": 9.0,
+    "reading notes": 5.4,
+    "small shell commands (listing, moving, copying)": 2.0,
+    "running checks and tools": 1.0,
+    "reading kit code": 0.7,
+    "app tools (chats, files sent)": 1.9,
+    "reading chat records": 0.2,
+    "Claude's words (thinking and writing)": 34.0,
+    "start-up reading": 17.6,
+    "messages and reminders": 1.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 41,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 12,
+    "other": 30
+   },
+   "split": {
+    "usd": 3.286,
+    "total": 3.286,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 27.7,
+     "new writes": 26.3,
+     "Claude's words": 25.2,
+     "start-up floor": 20.9
+    },
+    "origins": {
+     "Claude's words": 40.4,
+     "result: tool search": 24.6,
+     "start-up floor": 20.9,
+     "result: pictures": 7.1,
+     "result: other": 2.5,
+     "messages and reminders": 2.3,
+     "result: whole-file .py read": 1.7,
+     "result: page.py": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.9,
+     "writing code": 17.1,
+     "reading kit code": 14.1,
+     "thinking": 11.1,
+     "reading notes": 10.4,
+     "commands": 10.3,
+     "looking at pictures": 7.1,
+     "messages to Sam": 1.9,
+     "background-job notices": 1.2,
+     "tool lookups": 1.1,
+     "start-up and handover tools": 0.8,
+     "the app's notices and reminders": 0.8,
+     "reading guides": 0.6,
+     "running checks and tools": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "app tools (chats, files sent)": 0.4,
+     "reading chat records": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 15,
+    "work_pct": 0.18,
+    "reads": [
+     [
+      "source/people_turned.py",
+      2.0,
+      0.0387
+     ],
+     [
+      "notes/acting-learning.md",
+      1.6,
+      0.0333
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      1.5,
+      0.0307
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.4,
+      0.0296
+     ],
+     [
+      "source/people_parts.py",
+      1.5,
+      0.0294
+     ],
+     [
+      "source/turnhead.py",
+      1.2,
+      0.0237
+     ],
+     [
+      "source/faces.py",
+      1.2,
+      0.0237
+     ],
+     [
+      "notes/learn/acting-library/photos/CREDITS.md",
+      0.8,
+      0.0174
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.004
+     ]
+    ],
+    "base_pct": 17.3
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "05886575",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.82,
+   "src": "estimate",
+   "sid": "session_01J1JB7WvGr57xBfWzw2WRmn",
+   "steps": 138,
+   "hist_k": 219,
+   "kinds": {
+    "tool search": 26.7,
+    "page.py": 0.4,
+    "renders": 1.7,
+    "pictures": 6.4,
+    "app tools (chats, files sent)": 1.4,
+    "reading chat records": 1.9,
+    "small shell commands (listing, moving, copying)": 2.6,
+    "reading notes": 1.7,
+    "running checks and tools": 0.7,
+    "tool lookups": 0.1,
+    "reading kit code": 0.1,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 15.6,
+    "messages and reminders": 2.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 85,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 11,
+    "other": 44
+   },
+   "split": {
+    "usd": 6.6487,
+    "total": 6.6487,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 37.6,
+     "Claude's words": 23.6,
+     "new writes": 21.3,
+     "start-up floor": 17.4
+    },
+    "origins": {
+     "Claude's words": 42.7,
+     "result: tool search": 24.3,
+     "start-up floor": 17.4,
+     "result: pictures": 8.3,
+     "result: other": 4.4,
+     "messages and reminders": 2.7,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 17.4,
+     "thinking": 15.0,
+     "writing code": 13.9,
+     "reading kit code": 11.8,
+     "commands": 10.7,
+     "reading notes": 10.3,
+     "looking at pictures": 8.3,
+     "reading chat records": 2.2,
+     "background-job notices": 2.1,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "messages to Sam": 1.4,
+     "writing notes": 1.3,
+     "running checks and tools": 0.9,
+     "tool lookups": 0.9,
+     "start-up and handover tools": 0.6,
+     "helper and chat prompts": 0.4,
+     "the app's notices and reminders": 0.3,
+     "app tools (chats, files sent)": 0.3,
+     "reading guides": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 40,
+    "work_pct": 0.46,
+    "reads": [
+     [
+      "notes/learn/acting-library/README.md",
+      4.2,
+      0.1316
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      2.4,
+      0.0739
+     ],
+     [
+      "source/faces.py",
+      2.5,
+      0.0712
+     ],
+     [
+      "notes/acting-learning.md",
+      1.8,
+      0.0581
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d45/scratchpad/s3/feelings3-close.png",
+      1.6,
+      0.0459
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d45/scratchpad/s3/crop_furious.png",
+      1.6,
+      0.0453
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d45/scratchpad/s3/crop_exasp.png",
+      1.6,
+      0.0445
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.3,
+      0.038
+     ],
+     [
+      "source/mouths.py",
+      0.9,
+      0.0275
+     ],
+     [
+      "source/actcheck.py",
+      0.8,
+      0.0219
+     ],
+     [
+      "source/people_famous.py",
+      0.6,
+      0.0156
+     ],
+     [
+      "source/prepper.py",
+      0.6,
+      0.0156
+     ],
+     [
+      "source/people_parts.py",
+      0.4,
+      0.0115
+     ],
+     [
+      "source/wikifetch.py",
+      0.4,
+      0.0115
+     ],
+     [
+      "notes/learn/acting-library/photos/CREDITS.md",
+      0.4,
+      0.0115
+     ],
+     [
+      "source/turnhead.py",
+      0.3,
+      0.0084
+     ],
+     [
+      "source/people_turned.py",
+      0.3,
+      0.0084
+     ],
+     [
+      "source/dwpd.py",
+      0.3,
+      0.0074
+     ]
+    ],
+    "base_pct": 15.6
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 30,
+     "film notes": 10,
+     "shared:mouths.py": 1,
+     "shared:wikifetch.py": 5,
+     "shared:people_famous.py": 1,
+     "shared:actcheck.py": 2,
+     "shared:faces.py": 2,
+     "shared:people_parts.py": 13,
+     "shared:dwpd.py": 1,
+     "shared:turnhead.py": 3,
+     "shared:kittests_faces.py": 5,
+     "shared:kittests.py": 4,
+     "guides": 2,
+     "shared:handover.py": 2,
+     "shared:maps.py": 1,
+     "shared:house_look.py": 1,
+     "shared:paperlook.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      312
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "git branch --show-current; git push origin HEAD:refs/heads/claude/acting-chat4-t",
+      "",
+      7199
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/README.md",
+      "^## ",
+      "",
+      742
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/README.md",
+      "sed -n 233,351p notes/learn/acting-library/README.md",
+      "",
+      9660
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py",
+      "wc -l notes/learn/acting-library/feelings.py && sed -n 1,400p notes/learn/acting",
+      "",
+      8936
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/README.md",
+      "furious\\|hopeful\\|defeated\\|sincere\\|exasperated",
+      "",
+      7148
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/*.py source/kittests",
+      "'furious'\\|'rage'\\|'coaxing'\\|'defeated'\\|'exasperated'\\|'hopeful'\\|'sincere'",
+      "",
+      3686
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "notes/learn/acting-library/facerange.py",
+      "def \\|mouth\\|SIZES\\|HEADS",
+      "",
+      833
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "notes/learn/acting-library/facerange.py",
+      "sed -n 1,100p notes/learn/acting-library/facerange.py",
+      "",
+      5071
+     ],
+     [
+      17,
+      "other",
+      "shared:mouths.py",
+      "source/mouths.py source/faces.py",
+      "sed -n 1,40p source/mouths.py; sed -n 257,300p source/faces.py; sed -n 398,420p ",
+      "",
+      7425
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py",
+      "s ",
+      "",
+      733
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py",
+      "sed -i 's| python3 notes/learn/acting-library/feelings.py OUT_DIR 2 sheet 2, fro",
+      "",
+      701
+     ],
+     [
+      20,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py notes/learn/acting-library/photos/ notes/learn/acting-librar",
+      "sed -n 1,40p source/wikifetch.py; ls notes/learn/acting-library/photos/; tail -3",
+      "",
+      3171
+     ],
+     [
+      21,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "for q in \"angry man shouting face\" \"furious face portrait\" ; do timeout 100 pyth",
+      "",
+      1103
+     ],
+     [
+      26,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/prepper.py source/people_parts.py source/faces.py",
+      "'v:\\|mouth.startswith\\|def mouth\\b\\|sp.get('mouth'",
+      "",
+      4449
+     ],
+     [
+      28,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py source/faces.py",
+      "blank\\|def ",
+      "",
+      886
+     ],
+     [
+      29,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py source/faces.py",
+      "sed -n 160,212p source/actcheck.py; sed -n 55,110p source/faces.py",
+      "",
+      6397
+     ],
+     [
+      30,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 160,215p source/faces.py",
+      "",
+      3195
+     ],
+     [
+      31,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/turnhead.py",
+      "iris",
+      "",
+      1125
+     ],
+     [
+      32,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "def gaze",
+      "",
+      1717
+     ],
+     [
+      33,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "gaze_dy\\|look_v",
+      "",
+      285
+     ],
+     [
+      34,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "def front_head",
+      "",
+      31
+     ],
+     [
+      35,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "up = max(0.0, -sp.get('gaze_dy'",
+      "",
+      528
+     ],
+     [
+      37,
+      "other",
+      "shared:faces.py",
+      "source/*.py source/faces.py source/people_parts.py source/actcheck",
+      "gaze_dy",
+      "",
+      3280
+     ],
+     [
+      38,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py",
+      "^import\\|^from",
+      "",
+      1144
+     ],
+     [
+      39,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py",
+      "sed -n 636,660p source/turnhead.py; sed -n 215,232p source/people_turned.py",
+      "",
+      2592
+     ],
+     [
+      40,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py",
+      "self.L\\b\\|self.L =",
+      "",
+      409
+     ],
+     [
+      41,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "def gaze\\|^def eyes_dy\\|^DOWN_MAX",
+      "",
+      56
+     ],
+     [
+      43,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "def blank_stare_caught",
+      "",
+      2158
+     ],
+     [
+      44,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "^def test\\|^@test",
+      "",
+      75
+     ],
+     [
+      45,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittest*.py",
+      "run\\|python",
+      "",
+      592
+     ],
+     [
+      46,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "usage\\|python3\\|only\\|-k",
+      "",
+      745
+     ],
+     [
+      47,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py --names blank_stare_caught,eyes_look_down",
+      "",
+      150
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import kittests_faces as K",
+      "",
+      74
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py notes/learn/acting-library/facerange.py",
+      "gaze_dy",
+      "",
+      1218
+     ],
+     [
+      51,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "def search",
+      "",
+      669
+     ],
+     [
+      52,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "for q in \"filetype:bitmap intitle:angry man face\" \"filetype:bitmap intitle:exasp",
+      "",
+      2026
+     ],
+     [
+      59,
+      "other",
+      "shared:wikifetch.py",
+      "source/wikifetch.py",
+      "^ \\|Traceback",
+      "",
+      267
+     ],
+     [
+      61,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py",
+      "people_parts\\|people_turned",
+      "",
+      1187
+     ],
+     [
+      62,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "^## \\|Next\\|Needs Sam",
+      "",
+      855
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "sed -n 3,20p notes/dwpd.md",
+      "",
+      1917
+     ],
+     [
+      66,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "def smile_crease",
+      "",
+      1978
+     ],
+     [
+      67,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/faces.py",
+      "brow_y\\b\\|'brow_y'",
+      "",
+      6656
+     ],
+     [
+      68,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/turnhead.py notes/learn/ac",
+      "FA.brows\\|def brows\\|brow_uv(\\|_brows(",
+      "",
+      641
+     ],
+     [
+      71,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/faces.py",
+      "def brows",
+      "",
+      2430
+     ],
+     [
+      72,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/turnhead.py",
+      "open_curve",
+      "",
+      1938
+     ],
+     [
+      73,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py",
+      "def seen",
+      "",
+      1883
+     ],
+     [
+      77,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "python3 - <<'EOF' f='source/kittests_faces.py' s=open(f).read() anchor=\"@test\\nd",
+      "",
+      225
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "source/*.py",
+      "brow_up['\\",
+      "",
+      752
+     ],
+     [
+      79,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/kittests_faces.py",
+      "git branch -r | grep -c freeze; git branch -r | grep freeze; python3 - <<'EOF' f",
+      "",
+      2392
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "^urllib\\|^$\\|During",
+      "",
+      289
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "^urllib\\|^$\\|During",
+      "",
+      414
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "tail -25 /tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d4",
+      "",
+      105
+     ],
+     [
+      87,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "touching",
+      "",
+      641
+     ],
+     [
+      91,
+      "other",
+      "shared:people_parts.py",
+      "notes/learn/acting-library notes/dwpd.md source/people_parts.py source/people_tu",
+      "git checkout -b claude/acting-chat4 2>&1 | tail -1 && git add -A notes/learn/act",
+      "",
+      813
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "git diff --stat 4937274e8 f6cfdf4e8 | tail -9",
+      "",
+      589
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "wikifetch.py search",
+      "",
+      267
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "^urllib\\|^$\\|During",
+      "",
+      2642
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "pkill -f \"filetype:bitmap\" ; pkill -f \"sleep 65\"; curl -s -m 30 -A \"AnimationRef",
+      "",
+      31
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "curl -s -m 30 -o /dev/null -w \"%{http_code}\\n\" -A \"AnimationReferenceFetcher/1.0",
+      "",
+      404
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "feelings.py",
+      "",
+      267
+     ],
+     [
+      106,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      65
+     ],
+     [
+      107,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 258,290p guides/film-quality-rules.md",
+      "",
+      3420
+     ],
+     [
+      108,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py start session_01J1JB7Vy3FvEZErF3B3AmpL --",
+      "",
+      2764
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "tail -8 /tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d45",
+      "",
+      952
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "notes/learn/acting-library/out notes/learn/acting-library/out/",
+      "S=/tmp/claude-0/-home-user-Animation-/05886575-8f7d-51ae-b7fd-5c735ff64d45/scrat",
+      "",
+      1223
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      267
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      701
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "^(ok|PASS|FAIL)",
+      "",
+      724
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/acting-learning.md notes/learn/acting-library",
+      "git add -A notes/acting-learning.md notes/learn/acting-library && git commit -qm",
+      "",
+      360
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      333
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "^(ok|PASS|pass)",
+      "",
+      54
+     ],
+     [
+      123,
+      "other",
+      "film notes",
+      "notes/acting-learning.md notes/kittest-stamps.tsv",
+      "python3 - <<'EOF' f='notes/acting-learning.md' s=open(f).read() old=\"- Handover ",
+      "",
+      268
+     ],
+     [
+      124,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git rev-parse HEAD origin/",
+      "",
+      1555
+     ],
+     [
+      125,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_faces.py source/touch.py notes/acting-learning.md",
+      "python3 source/maps.py add source/kittests_faces.py 2>&1 | tail -1; timeout 200 ",
+      "",
+      172
+     ],
+     [
+      126,
+      "other",
+      "shared:kittests_faces.py",
+      "notes/acting-learning.md source/kittests_faces.py source/data",
+      "git add -A notes/acting-learning.md source/kittests_faces.py source/data 2>/dev/",
+      "",
+      315
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/ledger/acting-learning.json notes/ledger/acting-learning.md notes/logs/han",
+      "git add -A notes/ledger/acting-learning.json notes/ledger/acting-learning.md not",
+      "",
+      45
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "git log --oneline -1; git rev-parse --short HEAD; git rev-parse --short origin/c",
+      "",
+      68
+     ],
+     [
+      130,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "sed -i 's/- \\*\\*Next:\\*\\* chat 5 (Opus high):/- **Next:** chat 5 (opened: sessio",
+      "",
+      38
+     ],
+     [
+      134,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "grain",
+      "",
+      31
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "no paper look",
+      "",
+      214
+     ],
+     [
+      137,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "def \\|grain",
+      "",
+      860
+     ],
+     [
+      138,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "sed -n 31,37p source/paperlook.py",
+      "",
+      220
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py",
+      "python3 - <<'EOF' f='notes/learn/acting-library/feelings.py' s=open(f).read() ol",
+      "",
+      487
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py notes/learn/acting-library/out/",
+      "FR.BG)",
+      "",
+      209
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-12-03",
+   "spent": 3.11
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 3.25
+  }
+ ]
+}
