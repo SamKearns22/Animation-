@@ -8,7 +8,24 @@ standing instruction ("acting notes nailed first time") is not counted as a note
 Kinds: **a** a limit a tool could have held; **b** wrong method or tool chosen; **c** taste or acting judgement;
 **d** one-off (script change, a wish, a sound file, a brief change).
 
-## Counts
+## Choice or mistake (Sam, 3 Dec: "We do not want artistic choices to be 'fixed'"; sorted first)
+
+Mistake: what was described did not come out right. Choice: Sam's taste and direction, or something he only knew he
+wanted once he saw it. Only mistakes count toward tools, limits and checks; choices never become one.
+
+| | mistakes | of which: tool could have prevented / wrong method / acting not as described / one-off | choices |
+|---|---|---|---|
+| The Patriot 5 | 45 | 26 / 9 / 9 (14 18 19 21 32 33 34 36, 44 second) / 1 (7: put beside the boat for size) | 8 (8 10 24 25 28 30 43 50) |
+| Open Wounds | 22 | 14 / 7 / 1 (20, doll-like) / 0 | 4 (9 17 18, 14 pending) |
+| Huwbris | 22 | 19 / 3 / 0 / 0 | 15 (N5 N6 N8-N11, animatic 4's 2 6 9-12, round 3, round 4 both) |
+| DWP'd | 13 | 7 / 6 / 0 / 0 | 7 (two framing notes, the hard stare and throw, mid-30s, 50% bigger, paper look, typing sound) |
+| **all four** | **102** (counted under a-d above: c's acting misses and P5 7 moved in) | **66 / 25 / 10 / 1** | **34** |
+
+Asked Sam (questions 4-7, picks first): Open Wounds "fight more vigorous" (choice); empty wall and floor (mistake on
+Huwbris, choice on DWP'd where he moved the camera); Huwbris round 4 face and nod asks (choice); The Patriot 5 "move
+the bars so we see more of Danny" (mistake).
+
+## Counts (before the split)
 
 | film | a | b | c | d | notes |
 |---|---|---|---|---|---|
