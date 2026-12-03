@@ -64,14 +64,15 @@ CUTS = {
     # up and over to his left with a wave rolled over the forehead, a little fullness above the ears, an uneven edge
     # (tufts, locks, loose ends) made on the solid; numbers fitted to his hair traced off the photos (hairfit.py)
     'swept_side': dict(
-        edge=[(0, -0.2), (22, -0.18), (38, -0.14), (50, -0.06), (58, 0.04), (66, 0.16), (74, 0.27), (88, 0.3),
+        edge=[(0, -0.25), (14, -0.25), (26, -0.24), (36, -0.21), (44, -0.15), (50, -0.08), (58, 0.04), (66, 0.16), (74, 0.27), (88, 0.3),
               (102, 0.31), (118, 0.42), (145, 0.58), (180, 0.64)],
-        edge_side=[(-60, 0.0), (-30, 0.02), (0, 0.0), (30, 0.04), (55, 0.04), (80, 0.0), (180, 0.0)],
-        top=[(-1.0, 0.025), (-0.5, 0.055), (0.0, 0.1), (0.4, 0.14), (0.7, 0.16), (1.0, 0.15)],
+        edge_side=[(-60, 0.0), (-30, 0.02), (0, 0.0), (30, 0.02), (55, 0.02), (80, 0.0), (180, 0.0)],
+        top=[(-1.0, 0.025), (-0.5, 0.055), (0.0, 0.103), (0.4, 0.15), (0.7, 0.172), (1.0, 0.161)],
         low=[(0, 0.06), (40, 0.05), (70, 0.04), (100, 0.035), (140, 0.025), (180, 0.02)],
-        bumps=[(12, -0.16, 0.04, 30, 0.07), (-80, 0.08, 0.022, 18, 0.08), (80, 0.08, 0.03, 18, 0.08)],
+        bumps=[(12, -0.2, 0.097, 30, 0.07), (-80, 0.08, 0.033, 18, 0.08), (80, 0.08, 0.03, 18, 0.08),
+               (-50, -0.1, 0.02, 15, 0.08)],
         part=(-0.17, 0.035, 0.03), sweep=0.5, tufts=(0.18, 0.025, 7), loose=(14, 0.07, 7), smooth=220,
-        ramp=0.04, fall=3.0, lean=0.12, flow='back'),
+        ramp=0.04, fall=3.0, lean=-0.04, flow='back'),
 }
 
 STEP_V = 0.004
@@ -147,9 +148,10 @@ class Solid:
             edge = edge + _signed(cut['edge_side'], psi)
         tufts = cut.get('tufts')
         if tufts:
-            side = np.clip((np.abs(psi) - 40) / 30, 0, 1)    # the locks' tips reach lower: over the temples, the
-            edge = edge + tufts[1] * _locks(sg * psi, tufts[2]) * side   # ears and the nape (the forehead's edge is
-            #                                                  the wave's own, rolled: never ragged)
+            side = np.clip((np.abs(psi) - 40) / 30, 0, 1) * (1 - 0.6 * np.clip((np.abs(psi) - 120) / 40, 0, 1))
+            #                                                  the locks' tips reach lower: over the temples, the
+            edge = edge + tufts[1] * _locks(sg * psi, tufts[2]) * side   # ears, less at the nape (tidy); the forehead's
+            #                                                  edge is the wave's own, rolled: never ragged
         self.vs = vs = np.arange(v_top, float(edge.max()) + 1e-9, STEP_V)
         X, Z = np.zeros((len(vs), len(psi))), np.zeros((len(vs), len(psi)))
         for i, v in enumerate(vs):
