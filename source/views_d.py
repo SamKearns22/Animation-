@@ -396,6 +396,10 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     behind = set(j.get('behind', set()))
     if view in ('three', 'side', 'three_back'):
         behind.add(arms_far[0])
+    # DWP'd chat 8 (Sam, 3 Dec: "a clear barrier between the shoulder and the torso", the coach three-quarter, both
+    # forearms forward on the desk): the far arm drawn behind her had the jumper's own outline run over the top of its
+    # shoulder. j['over']: arms drawn after the body, with the one-outline join at the shoulder (limbs._fillet)
+    behind -= set(j.get('over', ()))
     if view in ('back', 'three_back'):            # hands in front of him: hidden by his back (Sam); three-quarter back
         behind |= {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10   # too (Job G: palms together
                    and (view == 'three_back' or abs(j2['wr' + sd][0]) < abs(j2['sh' + sd][0]) * 0.75)}

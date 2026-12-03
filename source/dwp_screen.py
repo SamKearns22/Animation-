@@ -283,23 +283,41 @@ def _seat_sp():
 
 SEAT_SP = _seat_sp()
 LAP_DY, LAP_DZ = BOT + 70 - 450, 0
-_JOINTS = []
+_JOINTS = {}
+RISE_U = 0.6        # the half-rise (Sam's pick 1, 3 Dec: the screen half stands to hold the note out over the desk):
+#                     the sitting kit's stand_up at this part, hips up 0.27 m and forward 0.25 m at the film's 1.5x
 
 
-def seated_joints():
-    if not _JOINTS:
+def seated_joints(rise=0.0):
+    """The seated legs under the lid (rise 0), or half risen (rise 1: stand_up at RISE_U; in between, that far
+    along). The floor stays put: the kit's own frame keeps the hips still and moves the floor (bob) and the feet (dz),
+    so here the whole body is moved up by the hips' lift and forward by dz instead. '_off' is (up, forward) in units:
+    the lid rides the hips by it (Rig)."""
+    key = round(float(rise), 3)
+    if key not in _JOINTS:
         import sitting as S
-        j = S.pose(dict(SEAT_SP), 'upright')
+        sp = dict(SEAT_SP)
+        seat = S.seat_for('office')
+        if key <= 0:
+            j = S.pose(sp, 'upright')
+            up = fwd = 0.0
+        else:
+            j = S.realize(sp, seat, S.stand_up(sp, seat, RISE_U * key))
+            up, fwd = seat.bob - j['bob'], j['dz']
+            j['lean'], j['bob'], j['dz'] = 0.0, seat.bob, 0.0     # the lid is the trunk: it leans on its own
         for k, v in list(j.items()):                     # every 3D POINT of the pose, moved under the lid; never the
             # knee poles: they are directions (which way a knee bends); moved, the knees bent down to the floor
             if (isinstance(v, tuple) and len(v) == 3 and not k.startswith('knee_pole')
                     and all(isinstance(c, (int, float)) for c in v)):
-                j[k] = (v[0], v[1] + LAP_DY, v[2] + LAP_DZ)
+                j[k] = (v[0], v[1] + LAP_DY - up, v[2] + LAP_DZ + fwd)
         if SEAT_SP.get('bare_seat'):                     # the kit's knees together and its seat under the thighs
             import solid_seat as SS                      # (kit_seat_y: the chair is drawn at the same seat)
+            if key > 0:
+                j['seat'] = None                         # risen: the thighs have left the seat
             j = SS.kit_joints(j, SEAT_SP)
-        _JOINTS.append(j)
-    return _JOINTS[0]
+        j['_off'] = (up, fwd)
+        _JOINTS[key] = j
+    return _JOINTS[key]
 
 
 LAP = 508 + LAP_DY          # the seat's top (the kit's seat under the hips: hips 450 + R7 drop 58)
@@ -335,9 +353,24 @@ class Cam:
 
 
 class Rig:
-    def __init__(self, yaw=0, lean=0.0, pose='down', stance=0, pose_r=None, seated=False):
+    def __init__(self, yaw=0, lean=0.0, pose='down', stance=0, pose_r=None, seated=False, rise=0.0, twist=0.0,
+                 between=None):
         self.yaw, self.lean, self.pose, self.stance, self.seated = yaw, lean, pose, stance, seated
         self.pose_r = pose_r or pose
+        self.rise, self.twist, self.between = rise, twist, between   # between(p): drawn after the lid, before
+        #                                                             the arms in front of it (the held note)
+        self.up, self.fwd = seated_joints(rise)['_off'] if (seated and rise > 0) else (0.0, 0.0)
+
+    def _rl(self, q):
+        """A point of the lid (or the arms on it) after the lean, carried up and forward on the risen hips, and
+        turned by `twist` degrees about the upright through the hips (towards her as it rises)."""
+        x, y, z = _rot_lid(q, self.lean)
+        y, z = y - self.up, z + self.fwd
+        if self.twist:
+            a = math.radians(self.twist)
+            dz = z - self.fwd
+            x, z = x * math.cos(a) + dz * math.sin(a), self.fwd + dz * math.cos(a) - x * math.sin(a)
+        return (x, y, z)
 
     def _arm3(self, sx):
         pose = pose_of(self.pose_r if sx > 0 else self.pose)
@@ -346,7 +379,7 @@ class Rig:
         # perspective of a hand reaching towards us); the poses give only the directions
         el = sh + (el - sh) / np.linalg.norm(el - sh) * 188
         wr = el + (wr - el) / max(np.linalg.norm(wr - el), 1e-9) * 152
-        return [_rot_lid(tuple(q), self.lean) for q in (sh, el, wr)]
+        return [self._rl(tuple(q)) for q in (sh, el, wr)]
 
     def _leg3(self, sx):
         o = self.stance
@@ -375,9 +408,9 @@ class Rig:
         if sx != -1:
             return
         import views as V
-        j = seated_joints()
+        j = seated_joints(self.rise)
         order = 'RL' if math.sin(math.radians(self.yaw)) > 0 else 'LR'     # far leg first
-        V.seated_lower(p, j, self.yaw, SEAT_SP, order)
+        V.seated_lower(p, j, self.yaw, dict(SEAT_SP, cut_top=SEAT_SP['cut_top'] - self.up), order)
 
     def _shoe(self, p, sx):
         ax, ay, az = self._leg3(sx)[2]
@@ -456,8 +489,8 @@ class Rig:
     def marks(self, cam):
         """Where things land in the picture (for the acting check): the lid's top and bottom centres and each hand
         (L = our left in the front view, R = our right), by the same sums the drawing uses."""
-        out = {k: cam.P(*_view(_rot_lid((0, y, D), self.lean), self.yaw)[0]) for k, y in (('top', TOP), ('bottom', BOT))}
-        out['lid'] = [cam.P(*_view(_rot_lid((x, y, D), self.lean), self.yaw)[0])
+        out = {k: cam.P(*_view(self._rl((0, y, D)), self.yaw)[0]) for k, y in (('top', TOP), ('bottom', BOT))}
+        out['lid'] = [cam.P(*_view(self._rl((x, y, D)), self.yaw)[0])
                       for x, y in ((-HW, TOP), (HW, TOP), (HW, BOT), (-HW, BOT))]
         k = 1.0
         for name, sx in (('L', -1), ('R', 1)):
@@ -489,24 +522,24 @@ class Rig:
 
     def _lid(self, p):
         for name, (corners, nrm) in self._faces().items():
-            n3 = _rot_lid(nrm, self.lean)
-            n3 = tuple(a - b for a, b in zip(n3, _rot_lid((0, 0, 0), self.lean)))
+            n3 = self._rl(nrm)
+            n3 = tuple(a - b for a, b in zip(n3, self._rl((0, 0, 0))))
             if _view(n3, self.yaw)[1] - _view((0, 0, 0), self.yaw)[1] <= 0.02:
                 continue                                   # turned away from us
-            pts = [_view(_rot_lid(q, self.lean), self.yaw)[0] for q in corners]
+            pts = [_view(self._rl(q), self.yaw)[0] for q in corners]
             col = {'front': BEZEL, 'back': LID_BACK}.get(name, LID_EDGE)
             B.Pen.poly(p, pts, col, INK, 2.6)
             if name == 'front':
                 self._screen(p)
             if name == 'back':                              # a thin hinge line along the bottom of the back
                 y = BOT - 26
-                B.Pen.line(p, [_view(_rot_lid(q, self.lean), self.yaw)[0]
+                B.Pen.line(p, [_view(self._rl(q), self.yaw)[0]
                                for q in ((HW - 40, y, -D), (-HW + 40, y, -D))], (44, 46, 51), 2.0)
 
     def _screen(self, p):
         sx_, st, sb = INSET
         corners = [(-HW + sx_, TOP + st, D), (HW - sx_, TOP + st, D), (HW - sx_, BOT - sb, D), (-HW + sx_, BOT - sb, D)]
-        dst = [p.cam.P(*_view(_rot_lid(q, self.lean), self.yaw)[0]) for q in corners]
+        dst = [p.cam.P(*_view(self._rl(q), self.yaw)[0]) for q in corners]
         pg = page()
         src = [(0, 0), (pg.width, 0), (pg.width, pg.height), (0, pg.height)]
         x0, y0 = int(min(x for x, _ in dst)), int(min(y for _, y in dst))
@@ -536,8 +569,8 @@ class Rig:
         import solid_seat as SO                 # only what the lid really hides: the waist above its bottom edge (in
         L = SO.LAST                             # it), and the body behind its plane (z the far side of the lid); the
         m = L['m']                              # bottom seen from behind, the lap from the front stay over it
-        far = np.cos(math.radians(self.yaw)) * np.where(m, L['zk'], 0) < -D
-        hid = m & ((np.where(m, L['ky'], 1e9) < BOT) | far)
+        far = np.cos(math.radians(self.yaw)) * np.where(m, L['zk'] - self.fwd, 0) < -D
+        hid = m & ((np.where(m, L['ky'], 1e9) < BOT - self.up) | far)
         under = sil & ndimage.binary_dilation(hid, iterations=max(2, int(round(p.w(2.6)))) + 1)
         a = np.asarray(p.img).copy()
         a[under] = lidded[under]
@@ -555,6 +588,8 @@ class Rig:
                     for sx in (1, -1):
                         self._leg(p, sx)
                 self._seated_under_lid(p) if self.seated else self._lid(p)
+                if self.between:
+                    self.between(p)
                 self._arm(p, -1)
                 if is_front(self.pose_r):     # far arm crossing in front of the screen: over it, after
                     self._arm(p, 1)
@@ -568,6 +603,8 @@ class Rig:
                     if sx not in front:
                         self._arm(p, sx)
                 self._seated_under_lid(p) if self.seated else self._lid(p)   # the lap comes forward in front
+                if self.between:
+                    self.between(p)
                 for sx in front:
                     self._arm(p, sx)
         finally:

@@ -179,6 +179,10 @@ def coach_j(t=0.0, typing=None):
         if base.get(k):
             spec[k] = base[k]
     j = C.realize(sp, seat, spec)
+    # an arm reaching forward in front of her is drawn over the body with the one-outline join (Sam, 3 Dec: "a clear
+    # barrier between the shoulder and the torso"; drawn behind her, the jumper's outline ran over its shoulder top);
+    # an arm back behind her (to the bin) stays behind. Check handcheck.cap_faults
+    j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
     return sp, j
 
 
@@ -455,8 +459,34 @@ def soundtrack(stems=False):
     return (mix, voice * g, fx * g) if stems else mix
 
 
+def look_checks(every=None):
+    """Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
+    never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds
+    if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault."""
+    import handcheck as H
+    import solid_seat as SS
+    H.install()
+    ts = [(a + b) / 2 for _, a, b in SHOTS]
+    if every:
+        ts += [i * every for i in range(int(DUR / every) + 1)]
+    out = []
+    for t in sorted(set(round(x, 2) for x in ts)):
+        H.begin()
+        SS.PAINTED[0] = 0
+        frame(SHOT_CAM[shot_at(t)], t)
+        out += [f"{t:.2f} s shot {shot_at(t)}: {g['who'].split(' (')[0]} {g['side']}: {g['kind']}: {g['text']}"
+                for g in H.end(t)]
+        if 'screen' in SHOT_CAST[shot_at(t)]:
+            out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in SS.painted_faults()]
+    return out
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[:1] == ['looks']:
+        got = look_checks(float(a[1]) if len(a) > 1 else None)
+        print('\n'.join(got) or 'looks: clean (hands, shoulders, legs) in every shot')
+        raise SystemExit(1 if got else 0)
     if a[:1] == ['frame']:
         frame(a[2] if len(a) > 2 else 'two', float(a[3]) if len(a) > 3 else 0.0).save(a[1], quality=90)
     elif a[:1] == ['sound']:
@@ -466,5 +496,5 @@ if __name__ == '__main__':
     elif a[:2] == ['wav', a[1] if len(a) > 1 else '']:
         import audiokit as AK
         AK.write_wav(a[1], soundtrack())
-    else:
+    elif a[:1] != ['looks']:
         raise SystemExit(__doc__)
