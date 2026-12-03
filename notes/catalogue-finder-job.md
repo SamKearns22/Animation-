@@ -29,3 +29,7 @@ claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9
 
 ## Sam, 3 Dec
 Asked for a reminder to restart this work at 3:30am: a scheduled message is set for this chat, 4 Dec 03:30 London time.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 5.65% of a week (2026-12-03)
+
+## Handover check (3 Dec): the quick-check lines for islamocommunism, patriots3, protest_tiers, rap, remakes, terfwarts and traitors are older films' own, not this job (named here, untouched). Mine fixed: ledger row, app cost, maps, who-uses-this index, push notification.
