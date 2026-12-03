@@ -166,3 +166,4 @@
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-03 16:14"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-12-03 16:18"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["code", "`phone_size_poses`"]], "t": "2026-12-03 16:24"}
+{"chat": "678cb4bc", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've finished saving the acting review, and everything from this chat is now on the main line. The full report is the file I sent above.\n\nThe five questions above are still open.", "t": "2026-12-03 16:36"}
