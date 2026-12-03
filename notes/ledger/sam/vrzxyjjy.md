@@ -17,3 +17,6 @@ Give me this as a handover I can give to another account.
 ### 2026-12-03T17:12:00
 What model
 
+### 2026-12-03T17:12:20
+What setting
+
