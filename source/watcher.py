@@ -94,6 +94,7 @@ PROMISES = {
     'toolhealth.py': ('every essential tool is tested at each film\'s start and end for what it still reaches (computed from the project as it is now) and how it did on the last week\'s real records; one plain line per tool for Sam: working / partly / broken / not built (R14, Sam 26 Nov)', 'kittest tool_health_report'),
     'reach_faults': ('a chat that used the code finder and then changed code the finder cannot see, or never pointed to, is stopped at hand-over (R12)', 'kittest finder_reach_end_check'),
     'kitfilm.py': ('the kit tests run at a film\'s first chat and its final, never at every machine start or handover; a big kit change is suggested to Sam (rule 90, Sam 25 Nov)', 'kittest kit_tests_per_film'),
+    'kitmarks.py': ('every kit-test red carries a one-word mark the next chat sees (real, out of date, or known with an owner and a 7-day limit); an unmarked or overdue red stops the handover (Sam\'s Y, 2 Dec)', 'kittest kit_reds_marked'),
     'kitstamps.py': ('only the kit tests whose files changed run again, and no animatic or final on files a kit test has not passed on (Sam\'s pick 1, 25 Nov)', 'kittest kit_tests_rerun_only_what_changed'),
     'ledger.py': ('every film\'s cost is recorded', 'kittest cost_rows_reach_the_main_line'),
     'page.py': ('a note finds its code in one step', 'live finder'),
@@ -452,6 +453,13 @@ def start_lines():
     out += [f'UNLISTED (watcher): {s} has no promise; add one to source/watcher.py PROMISES and a kittest'
             for s in unlisted()]
     out += [f'UNWIRED (watcher): {f.split("|", 1)[1]}' for f in unwired()]
+    try:                                            # tool job (Sam's Y, 2 Dec): the open kit-test marks
+        import kitmarks
+        ln = kitmarks.start_line()
+        if ln:
+            out.append(ln)
+    except Exception as e:
+        out.append(f'BROKEN (watcher): the kit-test marks could not be read ({e})')
     try:                                            # lesson 7 step 2: where the rules stand, worst first
         import ruleproofs
         out.append(ruleproofs.start_line())

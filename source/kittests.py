@@ -509,7 +509,7 @@ def _mh_one(_):
 # here with @test, in the order they always ran (drawing first, the late-November checks last).
 if __name__ == '__main__':
     sys.modules.setdefault('kittests', sys.modules['__main__'])   # one TESTS list when run as a program
-TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store')
+TOPICS = ('kittests_drawing', 'kittests_houseline', 'kittests_running', 'kittests_faces', 'kittests_handovers', 'kittests_proposals', 'kittests_health', 'kittests_body', 'kittests_late_nov', 'kittests_bob', 'kittests_store', 'kittests_screen')
 for _topic in TOPICS:
     __import__(_topic)
 
@@ -571,7 +571,9 @@ def main():
         print(f'kittests: {len(pick)} stale to run, {fresh} fresh (their files unchanged since a green run); '
               f'about {kitstamps.say_minutes(kitstamps.estimate(st, secs))}', flush=True)
     verbose = '--verbose' in sys.argv or os.environ.get('KITTESTS_VERBOSE') == '1'
-    passed = []
+    passed, known = [], []
+    import kitmarks                                 # tool job (Sam's Y, 2 Dec): each red's one-word mark
+    marks = kitmarks.open_marks()
     tr = kitstamps.tracer()
     bad = 0
     t_all = time.time()
@@ -587,20 +589,34 @@ def main():
         finally:
             reads = tr.stop()
         bad += not ok
+        if ok:
+            passed.append(fn.__name__)
         if ok and not verbose:                      # savings 4 (Sam's go, 27 Nov): a pass costs no lines in the chat;
-            passed.append(fn.__name__)              # every later step re-reads what is printed. --verbose: as before
+            pass                                    # every later step re-reads what is printed. --verbose: as before
+        elif not ok and kitmarks.state(fn.__name__, marks) == 'known' and not verbose:
+            known.append(fn.__name__)               # marked known, in its limit: one count line at the end
         else:
             print(f"{'PASS' if ok else 'FAIL'} {fn.__name__}: {detail}")
             print(f"     ({(fn.__doc__ or '').strip().splitlines()[0]})", flush=True)
+            if not ok:
+                print(kitmarks.fail_note(fn.__name__, marks), flush=True)
         if ok and reads is not None:
             kitstamps.write_green([(fn.__name__, reads, time.time() - t0)])
         elif ok:
             print(f'     (no stamp: a file it read changed while it ran, or this Python cannot trace)')
     took = kitstamps.say_minutes(time.time() - t_all)
     tail = f' ({len(pick)} run in {took}, {fresh} fresh)' if only_stale else f' ({len(pick)} run in {took})'
-    if passed:
+    if passed and not verbose:
         print(f'kittests: {len(passed)} passed' + (f' ({", ".join(passed)})' if len(passed) <= 8 else ''))
-    print('kittests:', ('all passed' if not bad else f'{bad} failed') + tail)
+    if known:
+        print(kitmarks.known_line(known, marks))
+    shut = kitmarks.close_green(passed)
+    if shut:
+        print(f'kittests: marks closed, passing again: {", ".join(shut)}')
+    new_reds = bad - len(known) - sum(kitmarks.state(fn.__name__, marks) != 'new' for fn in pick
+                                      if fn.__name__ not in passed and fn.__name__ not in known)
+    split = f' ({new_reds} new, not marked; {len(known)} known)' if bad and (known or new_reds < bad) else ''
+    print('kittests:', ('all passed' if not bad else f'{bad} failed{split}') + tail)
     sys.exit(1 if bad else 0)
 
 

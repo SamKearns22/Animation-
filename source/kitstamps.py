@@ -647,7 +647,8 @@ def finish_gate(stale_fn=None, run_fn=None):
         return ''
     reds = []
     if log and os.path.exists(log):
-        reds = re.findall(r'^FAIL (\w+): (.*)$', open(log, encoding='utf-8', errors='replace').read(), re.M)
+        import kitmarks
+        reds = kitmarks.reds(open(log, encoding='utf-8', errors='replace').read())
     why = '; '.join(f'{n}: {d[:80]}' for n, d in reds if n in left) or ', '.join(left)
     return (f'{len(left)} kit test(s) without a pass on the current files ({why}): fix them (or the tool they test), '
             'then run finish again (log: notes/logs/kittests-last.log)')
