@@ -14,7 +14,7 @@ Route run about 1.3% of a week (install-route verdict); this chat about 1-2% mor
 
 ## Branches
 claude/gta-v5-sound-draft, claude/gta-chat46-build, claude/dreamy-fermi-vkhutz, claude/gta-chat31: GTA's chats'
-work (named as GTA's by Brexit Is Done, R7 and the proposal-route notes); left for GTA, not this job's.
+work (named as GTA's by Open Wounds, R7 and the proposal-route notes); left for GTA, not this job's.
 claude/model-body-all-chat2: another chain's live chat (0 h old), its own work; left to it.
 End check SENTENCE x4 (commits 34f49840, 0945cc85): earlier chats' CLAUDE.md rewording on Sam's own words, already
 named by the proposal-route and R7 notes; not this chat's (this chat changed no CLAUDE.md line).

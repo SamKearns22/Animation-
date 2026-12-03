@@ -89,7 +89,15 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
   the finished films' bookmarks (freeze.py, chat 3): kept off the main line on purpose, never merged.
 - Watcher UNLISTED (start check): freeze.py, freeze_faults, record_faults, tag_faults have no promise: Change 2 part 2.
 
-## Where things stand (20 Nov, one-route-kit chat 5, Opus high)
+## Where things stand (3 Dec: Sam picked this job before the Huang screenplay, "2")
+- Next: Change 2 part 2 (the list below, under 20 Nov's Next), Opus high, chat 6. Goal (Sam, 3 Dec, Huang note 7
+  point 7): finished films cannot be changed by later work, so the re-check of old films can stop. Measured 3 Dec:
+  43 films bookmarked; kit files loading a film file 8 (from 52); old films reached by the people kit 35 (baseline
+  34: it rose, named on 46aa03b9); dwpd-animatic.mp4 not in films.json. Spent 8.14% of the 12-14% estimate.
+- First: measure what is left (which kit tests and kit files still draw a finished film live, the 35 reached), tell
+  Sam the size in plain words before going past one chat, then do the biggest win first.
+
+## Where things stood (20 Nov, one-route-kit chat 5, Opus high)
 - Rules that bite next: the proposal route (one change per yes), 24 (cost watch), 30.
 - Done: shoulder chips fixed in the kit (body.py, limbs.py) and shown on the jury; Milburn-look check: today's kit
   draws Milburn as posted (only the shoulders differ). Both pictures sent to Sam.

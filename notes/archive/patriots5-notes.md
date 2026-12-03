@@ -66,8 +66,8 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 Rows: KNOWN or NEW, priced from notes/ledger (template: notes/_template.md).
 
 First line: about 40% of this estimate is unmeasured (the tower of men, the boat walk with legs, the climb onto the
-bunk, the religious clothes have no past cost); the rest is from Brexit Is Done's and Milburn's stage rows in
-notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
+bunk, the religious clothes have no past cost); the rest is from Open Wounds' and Milburn's stage rows in
+notes/ledger/. Honest risk: Open Wounds ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
 
 
 Rehearsal clips first (rule 8): the swaying tower, the boat walk, the climb onto the bunk: 2-3 s practice clips each,
@@ -97,7 +97,7 @@ Rows priced from notes/ledger; the estimate's notes and risks: notes/archive/pat
 | The Patriot, redesigned | KNOWN once the sister chat pushes (patriots3_cast PATRIOT, new style) | front, side, behind, three-quarter; balaclava, PP badges | cast | 0 here (sister chat's own cost) | - | |
 | 7 more PP men (Nick and six) | NEW: crowd-pack or made-up house heads with balaclava=True (shared, facehouse_d) and neck_c; untested on a crowd | must read as 8 different men at phone size | cast | 1 | Milburn sets/props rows (people-file variants) | |
 | Islamic religious clothes over the outfits (skull caps, checked headscarves, robes, beads) | NEW outfit extras | worn over balaclava and jacket; front and side; turn with the body | cast | 1 | unmeasured | |
-| Danny Tommo (real person) | NEW likeness (face tool from Sam's photos) | front, side, from behind (shot 6), seated slumped, standing on the bunk | cast | 1.5 | Brexit Is Done cast row (3 likenesses, 9.5 planned): about a third | |
+| Danny Tommo (real person) | NEW likeness (face tool from Sam's photos) | front, side, from behind (shot 6), seated slumped, standing on the bunk | cast | 1.5 | Open Wounds cast row (3 likenesses, 9.5 planned): about a third | |
 | Two prison officers | KNOWN (story/blessed-people.txt officer, guard2) | front and side, eyes that track | cast | 0.2 | known | |
 | Cell, evening, moonlight: front, side, up at the grate, from behind Danny | KNOWN pieces (places kit prison cell: barred window, bed, brick) in new views | one plan, 4 cameras; window above the cot; night light | sets | 1 | Milburn sets 1.8 | |
 | Outside the cell wall at night (brick wall, the grate, ground), close-up through the grate | NEW view from the same plan | the tower stands against it; the grate seen both sides | sets | 0.8 | unmeasured | |
@@ -108,10 +108,10 @@ Rows priced from notes/ledger; the estimate's notes and risks: notes/archive/pat
 | Patriot's big hand gestures, swaying at the grate | KNOWN (pose gallery: flapping, pointing) | seen through bars from behind Danny | moves | 0.3 | known | |
 | Guards' eyes following right to left; the stare at each other | KNOWN (face kit gaze keys) | pupils only, then heads turn | moves | 0.2 | known | |
 | The Patriot startles | KNOWN (acting kit 'start') | inside the boat, arms jump | moves | 0.2 | known | |
-| Shot board | KNOWN (rough.py board) | 11 shots | board | 1 | Brexit Is Done board 2 | |
+| Shot board | KNOWN (rough.py board) | 11 shots | board | 1 | Open Wounds board 2 | |
 | First animatic | KNOWN | | animatic1 | 0.5 | Milburn 0.4 | |
 | Notes rounds (two) | | | round | 2 | Milburn round 2.6 | |
-| Final and posting | KNOWN | | final | 1 | Brexit Is Done final 1 + post 2, halved for a shorter film | |
+| Final and posting | KNOWN | | final | 1 | Open Wounds final 1 + post 2, halved for a shorter film | |
 | **Total** | | | | **15.4** | | |
 
 
@@ -241,7 +241,7 @@ Columns as in notes/_template.md (status, should have caught, critique saw it?: 
 | 2 | cast sheet | back, 3/4 back | "explain the greying out of the sleeves? You did that with Blair too" | seen before (Blair) | none: the shoulder join (limbs.py, the arm fading into the body near the shoulder) assumes the sleeve is the jacket's cloth; a grey sleeve on a black body fades as a smear | no critique | answered; fix waits for Sam's Y (a hard shoulder seam where the sleeve's colour differs from the body's) |
 | 14 | acting | shot 6 | open note: the Patriot's hands small and half-hidden behind the mesh | fixed, not yet sent | - | - | chat 11: every gesture in front of his face inside the window (GESTURES, a chop from over his head to his chin); shared fix: a raised hand overlapping the head's edge is drawn over it (views RAISED_HAND_R); still to do: lay the beats on Sam's recorded line (none recorded yet) |
 | 21 | 1 | the sigh | Sam, 29 Nov (animatic 6): "The sigh is better but requires the mouth action." | open | to find (chat 22) | critique hunt 2 not run | chat 22: fixed: the lips part on the breath in ('etc'), open round on the breath out ('O'), blow out ('U'). Check: actcheck's face measure counts mouth changes (FLOOR react face). Clip patriots5-n21-25-shot1.mp4 |
-| 22 | 1 | seated | "the right knee is drawn incorrectly compared to left. There is not a strong impression of a lap." | open | to find (chat 22) | critique hunt 2 not run | chat 22: fixed: Danny on the solid seated body (people.SEAT_BODY patriots5 tommo; the measured body Sam passed on Brexit is done): both knees the same rounded shape, his hands rest on a lap. Should have caught: waivers.lap_faults only asks that knees show, not that both match; STILL TO BUILD: a left/right knee match in lap_faults. Clip sent |
+| 22 | 1 | seated | "the right knee is drawn incorrectly compared to left. There is not a strong impression of a lap." | open | to find (chat 22) | critique hunt 2 not run | chat 22: fixed: Danny on the solid seated body (people.SEAT_BODY patriots5 tommo; the measured body Sam passed on Open Wounds): both knees the same rounded shape, his hands rest on a lap. Should have caught: waivers.lap_faults only asks that knees show, not that both match; STILL TO BUILD: a left/right knee match in lap_faults. Clip sent |
 | 23 | 1 | the cot | "the line of the bed where he is sat is not on the same level on left and right." | open | to find (chat 22) | critique hunt 2 not run | chat 22: fixed (shared, places_rooms.cot_along_wall): the blanket's hang sagged below the mattress in nearly its green, so the bed's edge stepped down; the hem now ends level with the mattress and the blanket is grey (112 108 100). STILL TO BUILD: a set check that a long front edge is one level line. Clip sent |
 | 24 | 1 | ~3.0 s | "Give DT a strong startled reaction when P speaks, jumping out his skin then looking about for the speaking" | open | to find (chat 22) | critique hunt 2 not run | chat 22: part fixed: on 'Danny?' he jolts up in a tenth of a second (shoulders to his ears, head up, leaning back, both hands fly up to chest height, eyes wide, a gasp), then half settles, eyes left, right, left. chat 23: fixed: his head turns 32 degrees with his eyes (right, then left; danny_seated head_turn -> views.person head_yaw). Clip to send with the shot 1 clip; chat 25: the look about is bigger (head 45 degrees, was 32; tips up to the window on the last look; brows lift as he searches, not cross). actcheck still FAULT: head 0.34 (floor 0.35), face 0 (a full 45-degree head turn scores 0.035 against the face floor's 0.06: see acting-weak README, chat 25) |
 | 25 | 1 | ~2.5 s | "increase brightness of moonlight around P so viewer can see him clearer. Give him wide eyes as he suddenly pops up. This is our first funny moment alongside DT's startlement, our hook moment." | open | to find (chat 22) | critique hunt 2 not run | chat 22: fixed: a soft pool of moonlight on his head (moon_on, MOON_LIFT 0.7; move to shared: any face in a dark window) and wide eyes on the pop (house face 'wide', now in facehouse_b for every film), settling a little after 0.9 s. Clip sent |

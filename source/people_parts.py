@@ -312,7 +312,10 @@ def _front_head(img, p, sp, t, hx, hy):
     L = face_layout(fc)
     up = max(0.0, -sp.get('gaze_dy', 0.0))                 # looking up at the TV: the face tips up a little
     gw = (L['ew'] * (0.86 if fc.get('glasses_thick') else 0.78)) if fc.get('glasses') else L['ew'] * 0.5
-    FF = FO.Focus(FA.Face(hx, hy, down=-0.8 * up), sp, L, L['fw'] * 0.5 - L['ecx'] - gw - 0.012)   # C2 (19 Nov): where
+    base = FA.Face(hx, hy, down=-0.8 * up)
+    if sp.get('jaw', 0.0) > 0:                                # acting chat 5: the dropped jaw moves all under the lips
+        base.jaw = FA.Jaw(L, sp)
+    FF = FO.Focus(base, sp, L, L['fw'] * 0.5 - L['ecx'] - gw - 0.012)   # C2 (19 Nov): where
     #                                                         they look (focus.py); off at focus 0
     f = FF.whole
     skin, hc = sp['skin'], sp.get('hair_c', (40, 32, 28))
@@ -1338,7 +1341,7 @@ def vest_side(img, p, sp, t):
 
 # ---------------------------------------------------------------------------------------------- workwear (hi-vis)
 def workwear_torso(img, p, sp, t):
-    """Brexit Is Done (23 Nov, Kemi on site; Sam's photo): a two-tone work jacket over the outfit's own (navy)
+    """Open Wounds (23 Nov, Kemi on site; Sam's photo): a two-tone work jacket over the outfit's own (navy)
     jacket. Her photo, as Sam's note on cast v1 asked ("the orange is gone from her clothes"): ORANGE over the
     shoulders (a yoke from the collar out to the sleeves, which are the outfit's orange `sleeves`), the chest NAVY,
     an orange band round the waist with a silver reflective stripe, navy below it to the hem; a zip. Colours: `work_c` (orange), the outfit's jacket the navy. Front coordinates; the turned views wrap it
@@ -1387,7 +1390,7 @@ BLOUSE_STRIPES = ((222, 130, 50), (70, 140, 140), (112, 62, 118), (212, 172, 64)
 
 
 def pattern_torso(img, p, sp, t):
-    """Brexit Is Done chat 2 (May's interview photo; Sam on cast v1: she must read clearly as a woman at full
+    """Open Wounds chat 2 (May's interview photo; Sam on cast v1: she must read clearly as a woman at full
     height): the shirt seen in the jacket's opening becomes a patterned silk blouse, wavy vertical stripes in
     `pattern` colours (her photo's orange, teal, plum, mustard, cream, blue). Drawn on its own layer and kept only
     where the shirt's colour already shows, so it follows the lapels and collar in every view (the turned views'

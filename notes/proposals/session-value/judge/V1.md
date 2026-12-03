@@ -4,7 +4,7 @@
 None; the problem file lists gaps but no remedy.
 
 ## Results
-- Films cost far over 15% of a week: Grand Theft Autism 108.3% (58 chats, 23 notes, 4 repeated), Brexit Is Done 42.0%, Milburn 32.9%, Protest Tiers 33.6% (notes/ledger/*.md line 5 or 62). GTA figures are estimates ("est").
+- Films cost far over 15% of a week: Grand Theft Autism 108.3% (58 chats, 23 notes, 4 repeated), Open Wounds 42.0%, Milburn 32.9%, Protest Tiers 33.6% (notes/ledger/*.md line 5 or 62). GTA figures are estimates ("est").
 - Opus carries almost all of it: GTA 50 of 58 chats, 104.3 of 108.3%; Brexit 17 of 18 chats, 41.9 of 42.0% (ledger .json files).
 - Chat starts are 17-19% of a film (0.39-0.48% a chat), mostly the app's own ~80k that this project cannot shrink (ledger start lines; job-e-measurements 1).
 - CLAUDE.md is about 1.3% of a week a film (problem file); halving it saves about 0.6%.

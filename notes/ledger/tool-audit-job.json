@@ -2260,6 +2260,1237 @@
    "notes_auto": 0,
    "usd": 10.64,
    "account": "C"
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "c232f0a5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.91,
+   "src": "estimate",
+   "sid": "session_01U3pKR27CjX8BsXaoXmPmrC",
+   "steps": 163,
+   "hist_k": 292,
+   "kinds": {
+    "tool search": 24.8,
+    "whole-file .py read": 0.9,
+    "page.py": 0.4,
+    "renders": 0.7,
+    "pictures": 0.9,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.2,
+    "running checks and tools": 1.5,
+    "small shell commands (listing, moving, copying)": 1.5,
+    "reading notes": 0.2,
+    "reading kit code": 0.5,
+    "start-up and handover tools": 0.3,
+    "edit results": 2.8,
+    "Claude's words (thinking and writing)": 31.5,
+    "messages and reminders": 28.8,
+    "start-up reading": 4.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 117,
+    "whole-file .py read": 3,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 5,
+    "other": 32
+   },
+   "split": {
+    "usd": 10.6678,
+    "total": 10.6678,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 43.1,
+     "new writes": 28.0,
+     "Claude's words": 23.5,
+     "start-up floor": 5.4
+    },
+    "origins": {
+     "Claude's words": 37.9,
+     "messages and reminders": 34.6,
+     "result: tool search": 18.4,
+     "start-up floor": 5.5,
+     "result: other": 1.3,
+     "result: pictures": 1.1,
+     "Claude's edits": 1.0,
+     "result: page.py": 0.2,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "the app's notices and reminders": 23.9,
+     "writing code": 16.4,
+     "thinking": 13.0,
+     "reading kit code": 12.3,
+     "our hooks (start-up, checks after each step)": 9.8,
+     "commands": 8.1,
+     "start-up reading (rules, tools, first files)": 5.5,
+     "reading notes": 2.1,
+     "small shell commands (listing, moving, copying)": 1.6,
+     "running checks and tools": 1.5,
+     "messages to Sam": 1.4,
+     "start-up and handover tools": 1.1,
+     "looking at pictures": 1.1,
+     "background-job notices": 0.8,
+     "git and saving": 0.7,
+     "tool lookups": 0.4,
+     "reading guides": 0.1,
+     "renders": 0.1,
+     "edit results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 42,
+    "work_pct": 0.5,
+    "reads": [
+     [
+      "source/kittests_handovers.py",
+      5.0,
+      0.0709
+     ],
+     [
+      "source/people.py",
+      3.7,
+      0.0571
+     ],
+     [
+      "notes/tool-audit-findings.md",
+      3.1,
+      0.0558
+     ],
+     [
+      "source/places.py",
+      2.8,
+      0.0361
+     ],
+     [
+      "source/acting.py",
+      2.7,
+      0.0342
+     ],
+     [
+      "source/kittests.py",
+      2.0,
+      0.0282
+     ],
+     [
+      "source/freeze.py",
+      0.8,
+      0.0133
+     ],
+     [
+      "source/kittests_health.py",
+      0.8,
+      0.0106
+     ],
+     [
+      "source/kittests_body.py",
+      0.8,
+      0.0106
+     ],
+     [
+      "notes/tool-audit-list.md",
+      0.5,
+      0.0076
+     ]
+    ],
+    "base_pct": 11.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 31,
+     "shared:handover.py": 3,
+     "film notes": 11,
+     "shared:freeze.py": 8,
+     "shared:seascape.py": 1,
+     "shared:people.py": 14,
+     "shared:kittests.py": 11,
+     "shared:kittests_handovers.py": 4,
+     "shared:dwp_screen.py": 2,
+     "shared:places.py": 6,
+     "shared:acting.py": 4,
+     "shared:blessed_sets.py": 1,
+     "shared:sitting.py": 1,
+     "shared:rough.py": 2,
+     "shared:kittests_store.py": 2,
+     "shared:catalogue.py": 6,
+     "shared:kittests_body.py": 1,
+     "shared:castsheet.py": 3,
+     "shared:kittests_health.py": 2,
+     "shared:kitsaved.py": 3,
+     "shared:people_before.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      175
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      143
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout -b claude/tool-audit-chat4 && git push -u origin claude/tool-audit-",
+      "",
+      5053
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/tool-audit-findings.md notes/tool-audit-list.md",
+      "^#",
+      "",
+      461
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/tool-audit-findings.md",
+      "sed -n 51,171p notes/tool-audit-findings.md",
+      "",
+      12459
+     ],
+     [
+      5,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "python3 source/freeze.py count 2>&1 | tail -40",
+      "",
+      371
+     ],
+     [
+      6,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "old_films_reached_by_people_kit",
+      "",
+      1498
+     ],
+     [
+      7,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 320,372p source/freeze.py && python3 -c \" import sys; sys.path.insert(0,'",
+      "",
+      3069
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "git log --oneline 83b09073..HEAD | head -20 && git diff --stat 83b09073 HEAD -- ",
+      "",
+      184
+     ],
+     [
+      9,
+      "other",
+      "shared:freeze.py",
+      "source/freeze_baseline* notes/freeze* source/freeze.py",
+      "^BASE",
+      "",
+      685
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "git diff --stat 61763743 HEAD -- source | tail -20",
+      "",
+      1252
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scrat",
+      "",
+      589
+     ],
+     [
+      12,
+      "other",
+      "shared:seascape.py",
+      "source/seascape.py source/fxsprites.py",
+      "git diff 61763743 HEAD -- source/seascape.py source/fxsprites.py | head -80",
+      "",
+      4779
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/*.py",
+      "whale",
+      "",
+      6690
+     ],
+     [
+      15,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "blessed\\|BEFORE_",
+      "",
+      2978
+     ],
+     [
+      16,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 215,262p source/people.py && sed -n 375,390p source/people.py && sed -n 9",
+      "",
+      9192
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "switch\\|old side\\|BEFORE_\\|blessed",
+      "",
+      4265
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/tool-audit-list.md",
+      "sed -n 220,228p notes/tool-audit-list.md && sed -n 281,294p notes/tool-audit-lis",
+      "",
+      1972
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "__main__",
+      "",
+      4646
+     ],
+     [
+      21,
+      "other",
+      "shared:kittests.py",
+      "notes/kittest-stamps.tsv source/kittests.py",
+      "S=/tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scrat",
+      "",
+      267
+     ],
+     [
+      26,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1220,1330p source/people.py",
+      "",
+      5641
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def people_from_a_description\\|def places_from_a_description\\|def moves_from_the",
+      "",
+      564
+     ],
+     [
+      28,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py",
+      "sed -n 118,400p source/kittests_handovers.py",
+      "",
+      16667
+     ],
+     [
+      29,
+      "other",
+      "shared:freeze.py",
+      "source/*.py source/kittests source/freeze.py",
+      "BEFORE_MOVES_KIT\\|FAITHFUL\\b",
+      "",
+      2277
+     ],
+     [
+      30,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "def load",
+      "",
+      253
+     ],
+     [
+      31,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "^REG\\|^HERE\\|^ROOT",
+      "",
+      323
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "source/*.py",
+      "'grand-theft-autism'\\|'milburn'\\|'brexit-is-done'\\|'protest-tiers'\\|'blessed'\\|'",
+      "",
+      1117
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      295
+     ],
+     [
+      34,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/dwpd.py source/places.py source/acting.py",
+      "blessed\\|BEFORE_\\|grand-theft\\|milburn\\|brexit",
+      "",
+      1275
+     ],
+     [
+      35,
+      "other",
+      "shared:places.py",
+      "source/places.py source/acting.py",
+      "sed -n 610,720p source/places.py; sed -n 1030,1130p source/acting.py; sed -n 139",
+      "",
+      11965
+     ],
+     [
+      36,
+      "other",
+      "shared:places.py",
+      "source/places.py source/places*.py",
+      "^def \\|^class ",
+      "",
+      3723
+     ],
+     [
+      37,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 503,580p source/places.py; sed -n 737,800p source/places.py",
+      "",
+      5093
+     ],
+     [
+      38,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py source/kittests_health.py source/kittests_body.py s",
+      "sed -n 400,440p source/kittests_handovers.py; sed -n 846,900p source/kittests_ha",
+      "",
+      13359
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^FAIL",
+      "",
+      66
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "tail -c 1500 /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9",
+      "",
+      1499
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "source/*.py",
+      "$w",
+      "",
+      699
+     ],
+     [
+      44,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/handover.py source/toolhealth.py source/views_b.py sourc",
+      "BEFORE_[A-Z]*",
+      "",
+      4978
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "sleep 240; grep -c \"\" /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e4",
+      "",
+      392
+     ],
+     [
+      48,
+      "other",
+      "shared:blessed_sets.py",
+      "source/blessed_sets.py",
+      "^def painting",
+      "",
+      1512
+     ],
+     [
+      52,
+      "other",
+      "film notes",
+      "story/blessed-people.txt story/facetool-people.txt",
+      "^# \\|^body\\|crowd",
+      "",
+      2772
+     ],
+     [
+      53,
+      "other",
+      "film notes",
+      "story/blessed-people.txt",
+      "awk '/^# [a-z_0-9]+:/{who=$2} /^hair:|^lashes|^lips/{print who, $0}' story/bless",
+      "",
+      126
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "story/blessed-people.txt",
+      "sed -n 4,40p story/blessed-people.txt; sed -n 77,93p story/blessed-people.txt; s",
+      "",
+      3438
+     ],
+     [
+      55,
+      "other",
+      "shared:people.py",
+      "story/blessed-people.txt source/people.py",
+      "WOMAN\\|'woman'",
+      "",
+      888
+     ],
+     [
+      56,
+      "other",
+      "shared:people.py",
+      "source/kittests*.py source/*.py source/people.py source/acting.py",
+      "BEFORE_\\|FAITHFUL\\|FROZEN_\\|\\.replicate(\\|places.picture\\|acting.picture\\|cast_s",
+      "",
+      3691
+     ],
+     [
+      57,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests:",
+      "",
+      267
+     ],
+     [
+      58,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py source/faces.py source/people_turned.py source/*.py",
+      "old films\\|moves.seated",
+      "",
+      1940
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "source/*.py",
+      "face_faults\\|BEFORE_MOVES_KIT\\|acting.FILMS\\|film_side(",
+      "",
+      1764
+     ],
+     [
+      60,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/acting.py",
+      "draft",
+      "",
+      1287
+     ],
+     [
+      61,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "sed -n 217,352p source/rough.py",
+      "",
+      5741
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py source/data",
+      "sed -n 1,60p source/kittests_store.py; sed -n 95,115p source/kittests_store.py; ",
+      "",
+      6365
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "source/data",
+      "git ls-files source/data | wc -l; git ls-files source/data | grep -v standin | h",
+      "",
+      1867
+     ],
+     [
+      64,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "source/kittests.py",
+      "",
+      267
+     ],
+     [
+      65,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      44
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "^(PASS|FAIL)",
+      "",
+      356
+     ],
+     [
+      67,
+      "other",
+      "shared:handover.py",
+      "notes/kittest-stamps.tsv story/blessed-page-shared.md story/blessed-page.md note",
+      "kittests.py",
+      "",
+      1337
+     ],
+     [
+      68,
+      "other",
+      "shared:people.py",
+      "source/people.py source/acting.py",
+      "awk 'NR>=1236 && /^def |^[A-Z_]+ = |^# -----/{print NR\": \"$0}' source/people.py ",
+      "",
+      2160
+     ],
+     [
+      69,
+      "other",
+      "shared:people.py",
+      "source/people.py source/acting.py",
+      "sed -n 1286,1400p source/people.py; sed -n 1203,1248p source/acting.py; sed -n 1",
+      "",
+      12784
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "source/*.py",
+      "seat_r7(\\|DREW\\b\\|TURNED_ON\\|FILM_TURNED",
+      "",
+      1647
+     ],
+     [
+      71,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^import\\|^from",
+      "",
+      2227
+     ],
+     [
+      72,
+      "other",
+      "shared:people.py",
+      "source/people.py store/source/people_before.py",
+      "Does this film draw seated people with R7's lower body? Every film does (the old",
+      "",
+      1381
+     ],
+     [
+      73,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py",
+      "SEAT_BODY",
+      "",
+      6498
+     ],
+     [
+      74,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def seat_body",
+      "",
+      610
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "story/blessed-people.txt",
+      "^[-+]",
+      "",
+      327
+     ],
+     [
+      78,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "replicate\\|picture\\|blessed",
+      "",
+      2316
+     ],
+     [
+      79,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      ", ",
+      "",
+      911
+     ],
+     [
+      80,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "blessed\\|replicate",
+      "",
+      83
+     ],
+     [
+      81,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      6062
+     ],
+     [
+      82,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "blessed\\|replicate\\|picture\\|Blessed",
+      "",
+      1407
+     ],
+     [
+      83,
+      "other",
+      "shared:acting.py",
+      "source/acting.py store/source/acting_before.py",
+      "blessed\\|replicate\\|BEFORE",
+      "",
+      1758
+     ],
+     [
+      90,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "def \\|TILES\\|tiles/",
+      "",
+      4164
+     ],
+     [
+      91,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      3604
+     ],
+     [
+      92,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "S=/tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scrat",
+      "",
+      1389
+     ],
+     [
+      95,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/data/catalogue-tiles/",
+      "'fx'\\|kind ==",
+      "",
+      1007
+     ],
+     [
+      96,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      2541
+     ],
+     [
+      100,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/toolhealth.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      2156
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "source/*.py",
+      "load('\\(grand-theft-autism\\|milburn\\|protest-tiers\\|blessed\\)')\\|crowds('\\(grand",
+      "",
+      757
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "source/gta*.py source/grand_theft_autism*.py source/milburn*.py source/protest_t",
+      "people.load\\|P.load(FILM\\|PK.load\\|load(FILM)\\|crowds(FILM",
+      "",
+      444
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "",
+      "for f in grand-theft-autism milburn protest-tiers; do echo \"== $f\"; awk '/^# [a-",
+      "",
+      3197
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "source/*.py source/kittests",
+      "\\(PK\\|people\\|P\\|K\\)\\.\\(load\\|crowds\\)(",
+      "",
+      2266
+     ],
+     [
+      106,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "^FILM = ",
+      "",
+      688
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scr",
+      "",
+      5128
+     ],
+     [
+      108,
+      "other",
+      "shared:people.py",
+      "source/people.py source/hair3d.py",
+      "BEFORE_SOLID_HAIR",
+      "",
+      1467
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git merge -q --ff-only origin/claude/create-claude",
+      "",
+      237
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "git log --oneline -4; git fetch -q origin; git log --oneline -3 origin/claude/cr",
+      "",
+      689
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "source/data",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      1278
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "git diff HEAD origin/claude/create-claude-md-oe8z4g --stat | tail -1; S=/tmp/cla",
+      "",
+      190
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "source/gta_*.py source/grand_theft_autism*.py source/milburn*.py source/protest_",
+      "\\(PK\\|people\\|GC\\.PK\\)\\.\\(load\\|crowds\\)(",
+      "",
+      897
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      191
+     ],
+     [
+      120,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests_faces.py source/kittests_houseline.py so",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      8846
+     ],
+     [
+      121,
+      "other",
+      "shared:castsheet.py",
+      "source/kittests*.py source/castsheet.py",
+      "_setup(\\|CS\\.\\w*('\\|castsheet\\.\\w*('\\|rough\\.\\w*('\\|R\\.\\w*('\\(grand\\|milburn\\|pr",
+      "",
+      804
+     ],
+     [
+      123,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests_houseline.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      2428
+     ],
+     [
+      124,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests_body.py source/kittests_faces.py source/kitt",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      713
+     ],
+     [
+      127,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/rough.py",
+      "blessed\\|Blessed",
+      "",
+      1483
+     ],
+     [
+      128,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/rough.py",
+      "def board_gate",
+      "",
+      1969
+     ],
+     [
+      129,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "HEAD_MIN",
+      "",
+      476
+     ],
+     [
+      131,
+      "other",
+      "shared:kitsaved.py",
+      "source/kitsaved.py source/data/kit-saved",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      829
+     ],
+     [
+      134,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py source/kittests.py",
+      "^@test\\|^def ",
+      "",
+      2389
+     ],
+     [
+      136,
+      "other",
+      "shared:kittests_handovers.py",
+      "source/kittests_handovers.py",
+      "^import\\|^from",
+      "",
+      263
+     ],
+     [
+      137,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_handovers.py",
+      "_moves_same_as_blessed\\|_moves_same",
+      "",
+      600
+     ],
+     [
+      138,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/maps.py",
+      "maps.py",
+      "",
+      528
+     ],
+     [
+      139,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      873
+     ],
+     [
+      141,
+      "other",
+      "shared:kittests_store.py",
+      "source/kittests_store.py",
+      "open(tmp, 'w').write('# ",
+      "",
+      346
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      3838
+     ],
+     [
+      146,
+      "other",
+      "shared:people_before.py",
+      "source/*.py guides/*.md source/people_before.py source/kittests_store.py source/",
+      "replicate\\|BEFORE_SEX\\|BEFORE_POOL\\|BEFORE_BODY\\|BEFORE_SEATED\\|BEFORE_DEFAULTS\\",
+      "",
+      2912
+     ],
+     [
+      147,
+      "other",
+      "shared:people.py",
+      "source/people.py store/source/people_replicate.py store/source/kit_replicate.py ",
+      "replicate[^|]\\{0,160\\}",
+      "",
+      556
+     ],
+     [
+      148,
+      "other",
+      "shared:kitsaved.py",
+      "guides/kit-catalogue.md source/places source/kitsaved.py source/people source/ac",
+      "replicate",
+      "",
+      266
+     ],
+     [
+      149,
+      "other",
+      "shared:kitsaved.py",
+      "source/kitsaved.py guides/kit-catalogue.md",
+      "replicate",
+      "",
+      1
+     ],
+     [
+      150,
+      "other",
+      "shared:kittests.py",
+      "source/.*py source/kittests.py",
+      "^source/.*py$",
+      "",
+      1334
+     ],
+     [
+      151,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      1630
+     ],
+     [
+      152,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3e2f/scra",
+      "",
+      3579
+     ],
+     [
+      153,
+      "other",
+      "other",
+      "",
+      "B=$(git -C /tmp/claude-0/-home-user-Animation-/c232f0a5-6b66-550b-9e41-9b6a4e9b3",
+      "",
+      8
+     ],
+     [
+      155,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "source/kittests.py --names",
+      "",
+      267
+     ],
+     [
+      156,
+      "other",
+      "film notes",
+      "notes/tool-audit-findings.md notes/tool-audit-job.md",
+      "DWP'd sheet\\|seated test\\|people sheet\\|0 pixels differ",
+      "",
+      1260
+     ],
+     [
+      157,
+      "other",
+      "shared:dwp_screen.py",
+      "source/dwp_screen.py source/dwpd.py",
+      "def main\\|argv\\[1\\] ==\\|cmd ==\\|'sheet'\\|'seated'",
+      "",
+      380
+     ],
+     [
+      160,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "^## ",
+      "",
+      820
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "^(PASS|FAIL|KNOWN)",
+      "",
+      196
+     ],
+     [
+      162,
+      "other",
+      "shared:kittests.py",
+      "/home/user/Animation-/source/kittests.py",
+      "print(\\|PASS\\b",
+      "",
+      78
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

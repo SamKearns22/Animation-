@@ -380,3 +380,85 @@ shared face). The woman's brows still hide under her fringe (fix 4, Sam's call).
 close and medium. Starting points: Milburn's furious, Huw's coaxing (hopeful), defeated and exasperated, Blessed's
 sincere (all passed). Sincere's inner brow ends kept to a touch (more read as worried on the man). Exasperated's roll
 is eyes up and aside with the coloured part showing; the full roll is a moving clip.
+
+## Chat 5 (3 Dec): the open jaw: startled's gasp and furious's shout, front and turned
+
+**Learnt from real faces first** (Openverse, slow but it answered; photos/CREDITS.md): a jaw is a hinged bone, so a
+dropped jaw moves the chin, the lower teeth and the lower lip down together and the face gets LONGER; the top teeth
+and the upper lip stay with the skull. A gasp (surprise) is a narrow upright oval, lips soft, only the top teeth's
+edge. A shout (anger) draws the top lip up off the top teeth and the lower lip down off the bottom row, drags the
+corners down (the top lip an arch over a box), opens about as tall as it is wide, the tongue low.
+
+**Built in the shared face** (source/faces.py, people_parts, turnhead, people_turned; kit test open_jaw_mouths):
+1. `jaw` (0..1.3; 1 drops the chin 0.15 face heights: 36 frame dots on a medium shot) and `shout` (0 the gasp, 1
+   the shout). faces.Jaw is one field every point on the face goes through (front Face and turned TurnFace, the
+   turned outline row by row), so the chin, the outline, a beard, stubble and the mouth move as one jaw.
+2. faces.open_mouth draws the opening in the face's own frame (it turns with the head); the lips are a band round it;
+   teeth and tongue are placed inside each column of the opening, so they cannot leave it.
+3. Faults my own full-size look caught on the way, each fixed: the opening far too small next to the photos (the
+   drop nearly doubled); the turned chin notched and the far jaw bulged into a pouch (the field now follows the
+   jaw's hinge evenly and the chin's underside moves with it); the shout's top lip hung down in hooks at the corners
+   (nothing above the lips' bent meeting line moves now); lip flaps and points at the corners (no lip at the corners,
+   no smoothing); the gasp hung from a flat bar (its corners now round down); teeth past the turned far corner; the
+   turned shout a slot at phone size (the turned open mouth is 0.8 of the front's width, the closed lips unchanged).
+4. The kit test would catch: no chin drop past the phone floor, a gasp not upright, a gasp with a bottom row, a
+   shout without both rows, shout corners not below the top lip's middle, tooth white outside the lips (tried: a
+   tooth drawn outside fails it), jaw 0 changing a face. Nothing changes for any face without `jaw`.
+
+**Rows changed** (feelings.py): startled big now jaw 0.8 (was the lip-sync 'oh'); furious big jaw 0.9 with shout 1
+(was a hard-pressed mouth). Sheet: out/jaw5-close, -medium, and the same -turned.
+
+## Chat 6 (3 Dec): the Patriot's eyes-only rows (job step 5) and the look-alike pairs (step 7)
+
+**Under the mask only the eyes and brows act, and four things broke there** (all fixed in the shared kit; kit test
+masked_eyes_act, which fails on the code before this chat for each one):
+1. **Lifted brows vanished under the knit** (a lift past about 0.05: startled, sad, pleading, apologetic). The knit lies
+   on the forehead skin, so the eye hole's top edge now lifts with each brow and with the inner ends of worried brows
+   (facehouse_d._slot_uv; its top edge had only its two corners, so it could not bend: points added along it).
+2. **Turned, his eyes were the wrong eyes:** 1.4x the front's width (note 46's "doll-like" eyes back), everyone's
+   big dark eye instead of his white eye and small dot (note 51), and they never widened or squinted. The turned
+   house head now takes the stare, the squint and a person's own eye size and dot (facehouse_c._turn_mood,
+   turnhead.eyes); only heads whose lines set them (the Patriot and his crew) change.
+3. **His eye rule (note 49) ran on the front only:** patriots5_cast.install now runs it on the turned head too.
+4. **A smile could not show without a mouth.** Learnt from the sources (S1: the cheek raiser comes with a felt smile;
+   rule 2 above): the cheek pushes the lower lid UP into an arch. faces.eye `cheek` (0..1) draws it, with a soft fold
+   under it; the arch stops short of the eye's middle so the dark dot stays in view (at full strength it once hid the
+   dot: a blank shut eye). 0 changes nothing for any face.
+
+**His rows** (feelings.py `patriot`, patriot_eye): every feeling's eyes and brows on his own eye (rest a touch open,
+his stare scale, his look to the corners); the mouth's smile moved into `cheek` (MASK_SMILE 0.45 a unit of corners).
+One change from his film: his top lids come down as the feeling asks (sad, bored, smug, defeated); his film let
+them down only for hatred or a sly look (note 49). Sam's question, chat 6.
+
+**Said plainly (my own look at phone size):** at the medium shot the brows carry him (sad, pleading, apologetic,
+irritated, furious, curious, startled read); proud, hopeful and sincere stay faint, defeated is close to bored.
+Those live in the body (README rule 3), so his gesture clips (step 6) carry them.
+
+**Look-alike pairs** (feelings.py `pairs`; out/pairs6-close, -medium): nine pairs at clear strength on the woman,
+the man and the Patriot. Startled and scared waits (scared is not one of the fifteen). My own read before Sam's:
+too close to tell at the medium shot: smug/proud (both kit faces), pleading/sad (all three), curious/sincere (the
+woman: her brows are under her fringe), defeated/sad (all three), bored/sad (the woman). Clear: irritated/furious
+(by strength), exasperated/irritated, hopeful/pleading, apologetic/sheepish (the man).
+
+**Known, not this job's:** small hooks at the eye hole's lower corners at full size (his film's too; invisible at
+phone size).
+
+## Chat 7 (3 Dec): the look-alike pairs pushed apart (job step 7)
+
+No Sam verdicts reached this chat. The five pairs chat 6 could not tell at the middle distance, each pushed apart by
+its own telling mark from its how-to (feelings.py rows, all three strengths; a "(chat 7: ...)" note on each):
+- **smug / proud:** smug ONE corner well up over a nearly level other, lids half down, eyes slid aside at someone;
+  proud EVEN corners, lids right up, eyes straight out.
+- **bored / sad:** bored's eyes drift SIDEWAYS and level, the mouth flat and pushed to one side (no eyes down, no
+  both-corners-down: those were sad's); sad's eyes DOWN, both corners down, lids only a little down.
+- **pleading / sad:** pleading's eyes WIDE and level on the person (lids up), the mouth less down.
+- **curious / sincere:** curious's eyes OFF to the thing, one brow higher, a lopsided lift, the eyes a touch wider;
+  sincere straight on and even. On the woman (brows under the fringe) the eyes and mouth carry it.
+- **defeated / sad:** defeated's lids HEAVY, brows given up (nearly flat); sad keeps strong worried brows.
+
+**Said plainly (my own look):** at phone size, middle distance, all five now tell apart on all three faces; the
+woman's curious/sincere and defeated/sad are the faintest (her brows: fix 4, Sam's question 2). Every changed face
+looked at full size (close, unshrunk, clear) and the slight and big rows at phone size: no breakage; the face-fault
+check finds nothing on any of the fifteen. Sheet: out/pairs7-medium (sent), out/pairs7-close.
+**Changed for Sam's judging:** sheets 1-3's rows for smug, proud, bored, sad, pleading, curious and defeated (the
+sheets sent before show the old rows).

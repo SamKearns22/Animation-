@@ -427,7 +427,7 @@ _Rebuilt 2026-12-02 from every chat's cost record, from all three accounts. Cost
 | Protest Tiers | 12-16 Nov | 64% | 83% | 60 | not counted | not counted | 0.0% |
 | Milburn | 17-18 Nov | 24% | 25% | 20 | not counted | not counted | 0.0% |
 | Grand Theft Autism | 19-23 Nov | 53% | 108% | 58 | 23 | 4 | 21% |
-| Open Wounds (Brexit Is Done) | 23 Nov-2 Dec | 52% | 73% | 46 | 16 | 8 | 34% |
+| Open Wounds | 23 Nov-2 Dec | 52% | 73% | 46 | 16 | 8 | 34% |
 | Patriots 5 | 27 Nov-2 Dec | 15% | 67% | 40 | 52 | 7 | 34% |
 | Disgraced | 29 Nov-2 Dec | 15% | 21% | 12 | 34 | 6 | 36% |
 | DWPD | 30 Nov-2 Dec | 15% | 4.4% | 2 | not counted | not counted | 0.0% |

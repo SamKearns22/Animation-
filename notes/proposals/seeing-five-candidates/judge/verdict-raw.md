@@ -8,7 +8,7 @@ yes: the Facts end with the chat's own pick ("1 first, then 2; 3 only after a te
 | V3 | 2 | 2 | 3 | 2 | 4 | 13 |
 ## Sam test
 Q1: Yes: an expert uses the exact positions the engine already has, and tests each outside tool on Sam's own saved notes instead of ranking them by opinion; the final also tries the person cut-out model already in the project before installing a heavy new one.
-Q2: Evidence is two films' saved notes (Brexit Is Done motion notes 13, 14, 15, 19, 22, 23.1, 23.3, 23.4; GTA v5 contact notes 2-6, 8, 9, from the first route's verdict), the existing bench as baseline, and moves Sam passed for false alarms. Wide enough; not one chat.
+Q2: Evidence is two films' saved notes (Open Wounds motion notes 13, 14, 15, 19, 22, 23.1, 23.3, 23.4; GTA v5 contact notes 2-6, 8, 9, from the first route's verdict), the existing bench as baseline, and moves Sam passed for false alarms. Wide enough; not one chat.
 Q3: Root cause named (every look is one instant; checks read plan depths, not what was drawn; nothing tuned on motion notes). Success is a counted catch rate per candidate; the winner is added by code to every movement clip, not left to a chat's choice.
 Q4: Build-now, engine-data reframe, learn-first and wait-for-video were weighed; learn-first compares all five plus today's stills on equal terms.
 Q5: The learn step changes nothing in the films; each later change has its own yes, its own target and comes out alone. Nothing untested is asked to be trusted.
@@ -27,7 +27,7 @@ V1 and V2 both see the real decision: which way of looking, over a whole film's 
 - F5 [named] Candidate 5 cannot be done here; Claude still sees only pictures made from motion, never the motion itself.
 - F6 [named] All costs unchecked; whether model downloads complete is unchecked.
 ## Final version
-**Learn (changes nothing in any film; Sonnet; about 2.5% of a week, unchecked).** Test set: the bench's existing cases plus Brexit Is Done motion notes 13, 14, 15, 19, 22, 23.1, 23.3, 23.4 and GTA v5 contact notes 2-6, 8, 9, rebuilt from the commit Sam saw, plus five moves Sam passed (for false alarms). Baselines: today's stills and critique pack, and the first route's path picture (faint in-betweens, hand and head paths from engine data). Each of Sam's five, by name:
+**Learn (changes nothing in any film; Sonnet; about 2.5% of a week, unchecked).** Test set: the bench's existing cases plus Open Wounds motion notes 13, 14, 15, 19, 22, 23.1, 23.3, 23.4 and GTA v5 contact notes 2-6, 8, 9, rebuilt from the commit Sam saw, plus five moves Sam passed (for false alarms). Baselines: today's stills and critique pack, and the first route's path picture (faint in-betweens, hand and head paths from engine data). Each of Sam's five, by name:
 1. Who-is-where colour copy: extend the hand check's key-colour redraw to every person and prop, stacked in drawing order, every frame of the move.
 2. Motion tracing (OpenCV, installed): frame-to-frame movement on the rendered clip, printed as jumps and vanishings, beside the same numbers from the engine. Weakness on flat fills measured, not assumed.
 3. Cut-out model: first the person segmenter already in the project, then one small exported model through onnxruntime if it downloads; run on old animatic frames and the 3D bodies. If neither works: "cannot here; needs X", named.
@@ -39,12 +39,12 @@ A fresh helper who has not seen the notes scores each cold: caught, missed, fals
 - Change A (contact): the best contact view is added by code to every critique pack and movement clip. Beat: more GTA contact cases than stills, at most 1 false alarm on passed moves, no lost bench catches.
 - Change B (motion): the best motion view, same terms; beat at least 6 of 8 Brexit motion cases.
 - An outside tool is kept only if it catches cases the engine views missed; else written down as tested and not used, with its score.
-Each change about 1.5-2.5%; later films about 0.2% each (unchecked). Reviewed when Sam declares the next film complete: its movement and contact notes against Brexit Is Done's.
+Each change about 1.5-2.5%; later films about 0.2% each (unchecked). Reviewed when Sam declares the next film complete: its movement and contact notes against Open Wounds'.
 Lost: nothing. Added: a test set from Sam's notes, a scored line for each of the five, then up to two shared views.
 ## For Sam
 ### Option 1: Test all five on your old notes, then keep the winners
 Problem: I only see still pictures, so faults between frames (a hand's path, touching, who is in front) reach you or get flagged wrongly. You asked what each of the five tools I named could do, and the last answer dropped them.
-1. Gather your past notes about movement and touching from Brexit Is Done and GTA, plus five moves you passed, and redraw them as you saw them.
+1. Gather your past notes about movement and touching from Open Wounds and GTA, plus five moves you passed, and redraw them as you saw them.
 2. Try each of the five on them: the colour copy of who is where, the frame-to-frame movement measure, the picture cut-out tool, the body-pose finder, and a video-watching model (this last one cannot be done here: it needs another company's service, a key and your yes to send pictures out, so I will say so, not fake it).
 3. A fresh helper who has not seen your notes scores each: what it caught, missed and wrongly flagged.
 4. You get one table, one line per tool. Then you say yes or no to each winner, one at a time, for touching and for movement.

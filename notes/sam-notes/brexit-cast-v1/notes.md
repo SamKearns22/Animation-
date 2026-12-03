@@ -1,4 +1,4 @@
-# Sam's notes on cast sheet v1 (23 Nov, Brexit Is Done)
+# Sam's notes on cast sheet v1 (23 Nov, Open Wounds)
 1. "these side images appear cut off?" (n1): my sheet crop cut the three-quarter full bodies in half. Missed: I saw it and let
    it pass as layout. Check to build: the sheet maker refuses a figure whose box touches a tile edge.
 2. Tony: "something is going wrong still with 3/4 views ... not the same person and haircut as presented in the straight

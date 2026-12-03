@@ -303,11 +303,13 @@ def register(sp, key=None):
         fc = sp['kit_face']
         face = (lambda pen, f, L, sp2: _marks(pen, f, L, sp2)) if (fc.get('stub') or fc.get('beard')
                                                                    or fc.get('freckles') or lk['faithful']) else None
-        TH.register(TH.Person(lk['key'], lambda sp2, _sp=sp: _layout(_sp), _crown(lk['style']), 0.4, _profile(lk['style']),
+        P = TH.Person(lk['key'], lambda sp2, _sp=sp: _layout(_sp), _crown(lk['style']), 0.4, _profile(lk['style']),
                               sp['skin'], fc['iris'], fc['brow'], fc['lip'], _mood,
                               lambda p, f, L, sp2, fx, my, _l=fc['lip']: _rest(p, f, L, sp2, fx, my, _l),
                               lambda img, p, f, L, sp2, _lk=lk: _hair(img, p, f, L, sp2, _lk),
-                              face=face, over=_over if fc.get('glasses') else None))
+                              face=face, over=_over if fc.get('glasses') else None)
+        P.open_jaw = True                     # acting chat 5: its mouth (faces.lips) draws the dropped jaw's opening
+        TH.register(P)
     return lk
 
 
