@@ -25,72 +25,78 @@
    "cost": 2.34,
    "src": "app",
    "sid": "session_01U3pKQxdggrgTQPVK6JGvM5",
-   "steps": 123,
-   "hist_k": 253,
+   "steps": 156,
+   "hist_k": 288,
    "kinds": {
-    "film-file search": 1.3,
-    "tool search": 28.5,
-    "whole-file .py read": 1.1,
-    "page.py": 1.4,
-    "pictures": 8.0,
-    "edit results": 4.2,
-    "small shell commands (listing, moving, copying)": 1.2,
-    "reading notes": 0.2,
+    "film-file search": 2.3,
+    "tool search": 26.9,
+    "whole-file .py read": 0.8,
+    "page.py": 1.1,
+    "renders": 0.1,
+    "pictures": 7.9,
+    "edit results": 3.2,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "reading notes": 0.1,
+    "tool lookups": 0.1,
     "reading kit code": 0.3,
-    "app tools (chats, files sent)": 0.1,
-    "Claude's words (thinking and writing)": 39.3,
-    "start-up reading": 12.7,
-    "messages and reminders": 1.8
+    "app tools (chats, files sent)": 0.4,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 40.9,
+    "start-up reading": 12.2,
+    "messages and reminders": 2.4
    },
    "calls": {
-    "film-file search": 5,
-    "tool search": 83,
+    "film-file search": 9,
+    "tool search": 103,
     "whole-file .py read": 3,
     "page.py": 4,
     "routine": 0,
-    "renders": 0,
-    "pictures": 22,
-    "other": 16
+    "renders": 1,
+    "pictures": 25,
+    "other": 23
    },
    "split": {
-    "usd": 7.9703,
-    "total": 7.9703,
+    "usd": 10.3307,
+    "total": 10.3307,
     "floor_k": 41,
     "blocks": {
-     "carried history": 35.1,
-     "Claude's words": 27.9,
-     "new writes": 21.3,
-     "start-up floor": 15.8
+     "carried history": 40.2,
+     "Claude's words": 26.1,
+     "new writes": 19.1,
+     "start-up floor": 14.6
     },
     "origins": {
-     "Claude's words": 48.8,
-     "result: tool search": 21.6,
-     "start-up floor": 15.8,
-     "result: pictures": 7.6,
-     "messages and reminders": 2.2,
-     "Claude's edits": 1.6,
-     "result: film-file search": 1.0,
-     "result: page.py": 0.7,
-     "result: other": 0.7
+     "Claude's words": 49.0,
+     "result: tool search": 21.5,
+     "start-up floor": 14.6,
+     "result: pictures": 7.9,
+     "messages and reminders": 2.9,
+     "Claude's edits": 1.5,
+     "result: film-file search": 0.9,
+     "result: other": 0.9,
+     "result: page.py": 0.7
     },
     "named": {
-     "thinking": 21.9,
-     "writing code": 18.0,
-     "reading kit code": 17.5,
-     "start-up reading (rules, tools, first files)": 15.8,
-     "looking at pictures": 7.6,
+     "thinking": 20.8,
+     "reading kit code": 17.1,
+     "writing code": 16.7,
+     "start-up reading (rules, tools, first files)": 14.6,
+     "looking at pictures": 7.9,
      "commands": 5.6,
-     "messages to Sam": 3.1,
-     "reading notes": 2.7,
-     "writing notes": 1.8,
-     "reading guides": 1.5,
-     "the app's notices and reminders": 1.1,
-     "small shell commands (listing, moving, copying)": 1.0,
-     "background-job notices": 0.8,
-     "start-up and handover tools": 0.7,
+     "writing notes": 3.9,
+     "messages to Sam": 3.3,
+     "reading notes": 2.6,
+     "reading guides": 1.6,
+     "the app's notices and reminders": 1.4,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "start-up and handover tools": 1.1,
+     "background-job notices": 0.9,
+     "our hooks (start-up, checks after each step)": 0.5,
      "tool lookups": 0.3,
-     "our hooks (start-up, checks after each step)": 0.3,
+     "helper and chat prompts": 0.2,
+     "reading chat records": 0.1,
      "renders": 0.1,
+     "app tools (chats, files sent)": 0.1,
      "git and saving": 0.1
     },
     "leftover": 0.0
@@ -103,65 +109,65 @@
      [
       "source/bob3d.py",
       6.0,
-      0.174
+      0.2098
      ],
      [
       "source/facehouse_c.py",
       4.6,
-      0.1266
+      0.1537
      ],
      [
       "source/facehouse_b.py",
       3.3,
-      0.0905
+      0.1104
      ],
      [
       "guides/job-packs.md",
       1.9,
-      0.055
+      0.0661
      ],
      [
       "/home/user/Animation-/review/huang/huang-cast-v1.jpg",
       1.6,
-      0.0448
+      0.0543
      ],
      [
       "/home/user/Animation-/references/faces/huang/03-threequarter-whitehouse2025.jpg",
       1.6,
-      0.0448
+      0.0543
      ],
      [
       "/tmp/claude-0/s/918077101012/scratchpad/old.png",
       1.6,
-      0.0425
+      0.052
      ],
      [
       "notes/huang.md",
       1.2,
-      0.0355
+      0.0426
      ],
      [
       "source/people_parts.py",
       0.7,
-      0.0201
+      0.0243
      ],
      [
       "source/people_turned.py",
       0.7,
-      0.0201
+      0.0243
      ],
      [
       "source/people.py",
       0.7,
-      0.0201
+      0.0243
      ],
      [
       "story/huang-people.txt",
       0.6,
-      0.0189
+      0.0227
      ]
     ],
-    "base_pct": 11.5
+    "base_pct": 11.3
    },
    "search": {
     "show": 0,
