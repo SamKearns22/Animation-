@@ -12,7 +12,8 @@
   claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
   claude/r16-floor-all, claude/r16-floor-deny; claude/kit-test-marks (the tool audit's parallel work, its own chat).
-- **Open rule requests:** none. **Needs Sam:** Y or N on the board; recordings of lines 1-12; his opening text.
+- **Open rule requests:** none. **Needs Sam:** Y or N on the board (asked again, question 1); question 2: dwp_screen.arm_faults
+  stays in the film (the handover's MOVE TO SHARED stop, tool audit chat 2), my pick Y; recordings of lines 1-12; his opening text.
   Reminder (3:30am restart): the tool is back on, but 3:30 had passed when Sam said "Go" (05:30); not set.
 - **For Claude:** see "Chat 5" (screen poses: directions only, the lean swings forward hands down) and "Chat 4".
   Older notes: notes/archive/dwpd-notes.md.
