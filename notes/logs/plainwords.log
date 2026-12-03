@@ -154,3 +154,4 @@
 {"chat": "57a452dc", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-02 19:00"}
 {"chat": "8cc9720a", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is saved to GitHub on the main line and this chat's own line.", "t": "2026-12-02 22:49"}
 {"chat": "71ba08d2", "event": "block", "faults": [["word", "handover"]], "t": "2026-12-02 22:59"}
+{"chat": "36f3f02f", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-12-03 05:36"}
