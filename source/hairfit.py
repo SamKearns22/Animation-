@@ -31,12 +31,16 @@ GX, GY = (-1.3, 1.3), (-1.75, 1.15)
 GW, GH = int((GX[1] - GX[0]) * PX), int((GY[1] - GY[0]) * PX)
 
 PHOTOS = {   # the photo, the drawn turn it is matched with (the film's three-quarter is drawn at 30 degrees, read
-    #          by the face finder as 17: the photos' own 17-22)
+    #          by the face finder as 17: the photos' own 17-22). Left out: a photo whose head tips up or down far
+    #          from the drawing's (Forbes, chin up 16 degrees against the drawing's level head: its hair reads low
+    #          over the eyes and short at the crown; shown on the sheet, never fitted to)
     'huang': [('references/faces/huang/02-front-nvidia.jpg', 0),
-              ('references/faces/huang/04-threequarter-forbes.jpg', 45),
               ('references/faces/huang/01-front-stanford2026.jpg', -45),
               ('references/faces/huang/03-threequarter-whitehouse2025.jpg', -45)],
 }
+
+
+SHOWN = {'huang': [('references/faces/huang/04-threequarter-forbes.jpg', 45)]}   # on Sam's sheet, not fitted
 
 
 def _to_grid(P):
@@ -220,7 +224,7 @@ def cast_sheet(out, film='huang', who='huang', yaws=(0, 45, 90, 135, 180)):
     sp = PE.install(dict(PE.load(film)))[who]
     font = lambda n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), n)   # noqa: E731
     pairs = []
-    for path, yaw in PHOTOS[film]:
+    for path, yaw in PHOTOS[film] + SHOWN.get(film, []):
         _, _, _, pimg = photo_hair(os.path.join(ROOT, path))
         a = _render(sp, yaw)
         paper = np.asarray(house_look.for_sam(Image.fromarray(a)))
