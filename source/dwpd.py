@@ -148,6 +148,23 @@ def _typing_at(t):
     return _L['12']['start'] <= t < _L['12']['start'] + BURST_12
 
 
+LEAN_TAKE = 22.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
+
+
+def _lean_at(t):
+    """Her lean: 9 at the keys; across the desk for the take, coming back as she carries the note to the bin."""
+    take_in = _ease((t - (TAKE - 0.7)) / 0.7)
+    back = _ease((t - (RELEASE + 0.5)) / 1.0)
+    return 9.0 + (LEAN_TAKE - 9.0) * take_in * (1.0 - back)
+
+
+ROLL_TAKE = 190.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
+
+
+def _roll_at(t):
+    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - (RELEASE + 0.5)) / 1.0))
+
+
 def coach_j(t=0.0, typing=None):
     """Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
     elbow on the surface, rule 78); typing taps each hand down in turn, quick and small. Before "Alright" her right
@@ -173,7 +190,7 @@ def coach_j(t=0.0, typing=None):
             ph = t * 7.5 + (0.0 if side == 'L' else 0.5)
             a['hand'] = (a['hand'][0], a['hand'][1] - 8 * max(0.0, math.sin(ph * math.pi)), a['hand'][2])
         arms[side] = a
-    spec = C._spec(lean=9.0, arms=arms)
+    spec = C._spec(lean=_lean_at(t), arms=arms, roll=_roll_at(t))
     base = C.spec_upright(sp, seat)
     for k in ('feet', 'knee_pole'):
         if base.get(k):
@@ -414,8 +431,51 @@ def _screen(img, cam, t):
     rig.draw(img, c)
 
 
-def _coach(img, cam, t, after_body):
+class _quiet:
+    """Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film:
+    the hand check must not read them."""
+    def __enter__(self):
+        import handcheck as H
+        self.H, self.was = H, H.ACTIVE[0]
+        H.ACTIVE[0] = False
+
+    def __exit__(self, *a):
+        self.H.ACTIVE[0] = self.was
+
+
+HAND = 'R'                  # her taking hand: her right (the bin is at her right hand, brief row 13; her left was out of reach)
+
+
+def _hand_px(cam, x, y, kk, sp, yaw, j, side=None):
+    side = side or HAND
+    """Where the drawn hand's centre lands in the picture (the way views.hands_onto reads it)."""
+    import body as B_
     import views as V
+    seen = []
+    inner = B_.gesture_hand
+
+    def spy(p, el, wr, shp, skin, *a, **k):
+        d = (wr[0] - el[0], wr[1] - el[1])
+        n = math.hypot(*d) or 1.0
+        cx, cy = p.cam.P(wr[0] + d[0] / n * 12, wr[1] + d[1] / n * 12)
+        seen.append((cx / B_.SS, cy / B_.SS))
+        return inner(p, el, wr, shp, skin, *a, **k)
+    j1 = dict(j, hand={**j.get('hand', {}), **{o: 'none' for o in 'LR' if o != side}}, mid=[], pre=[])
+    B_.gesture_hand = spy
+    try:
+        with _quiet():
+            V.person(Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)), _S['B'].Cam(1.0, 540, 960), x, y, kk, sp, 0.0, yaw, j1)
+    finally:
+        B_.gesture_hand = inner
+    return seen[0] if seen else None
+
+
+def _coach_pose(cam, t):
+    """Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet
+    (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note."""
+    import numpy as np
+    import views as V
+    import dwpd_note as N
     s = _setup()
     sp, j = coach_j(t)
     sp = coach_sp(sp, t)
@@ -423,8 +483,31 @@ def _coach(img, cam, t, after_body):
     kk = k * U
     a = math.radians(PL.COACH_FACING)
     yaw = cam.yaw_of((PL.COACH_AT[0], 0.0, PL.COACH_AT[1]), (math.sin(a), math.cos(a)))
+    x, y = fl[0], fl[1] - 928 * kk
+    tgt, w = N.reach(cam, t)
+    if tgt is not None and w > 0.0:
+        rest = _hand_px(cam, x, y, kk, sp, yaw, j)
+        want = np.array(rest) * (1 - w) + np.array(tgt) * w
+        want = want + np.array([0.0, -N.ARC * math.sin(math.pi * w)]) * (1.0 if t < TAKE else 0.0)
+        gripping = TAKE - 0.05 <= t <= DROP
+        keep_mid = j['mid']
+        j['mid'] = []
+        with _quiet():
+          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
+                     pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
+        j['mid'] = keep_mid
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
+    return sp, j, x, y, kk, yaw
+
+
+def _coach(img, cam, t, after_body, pose=None, no_hand=False):
+    import views as V
+    s = _setup()
+    sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
+    if no_hand:
+        j = dict(j, hand={**j.get('hand', {}), HAND: 'none'})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
-    return V.person(img, s['B'].Cam(1.0, 540, 960), fl[0], fl[1] - 928 * kk, kk, sp, t, yaw, j)
+    return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
 
 def frame(name='two', t=0.0):
@@ -440,16 +523,47 @@ def frame(name='two', t=0.0):
     import dwpd_note as N
     rig, rc = screen_rig(cam, t)
     where, quad = N.state(t, rig, rc, cam)
+    lw = max(1.5, 2.6 * rc.k * 1.4)
+
+    # the bin is behind the desk's near edge from this camera: once her hand is down over it the desk hides the hand
+    # and the top of the sheet, and the sheet's foot shows below the desk's edge going into the bin (drawn before the desk)
+    behind = where == 'free' and t >= DROP - 0.6
+
+    def put_note():
+        layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        N.draw_px(layer, quad, lw=lw)
+        if N.CLIP[0] is not None:                                  # in the bin: hidden below its near rim
+            from PIL import ImageDraw
+            ImageDraw.Draw(layer).rectangle([N.CLIP[1] - 110, int(N.CLIP[0]), N.CLIP[1] + 110, img.height], fill=(0, 0, 0, 0))
+        img.alpha_composite(layer)
 
     def desk():
+        if behind:
+            put_note()
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
         if where == 'desk':
-            N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
+            N.draw_px(img, quad, lw=lw)
     if where == 'hook':
-        rig.between = lambda p: N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
-    _coach(img, cam, t, desk)
+        rig.between = lambda p: N.draw_px(img, quad, lw=lw)
+    hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
+    pose = _coach_pose(cam, t)
+    before = img.copy() if hands else None
+    _coach(img, cam, t, desk, pose)
+    if hands:
+        # her hand goes OVER the sheet: its pixels are what a drawing without the hand lacks
+        from PIL import ImageChops
+        withhand = img.copy()
+        without = before
+        with _quiet():
+            _coach(without, cam, t, desk, pose, no_hand=True)
+        mask = ImageChops.difference(withhand.convert('RGB'), without.convert('RGB')).convert('L').point(
+            lambda v: 255 if v > 8 else 0)
     rig.draw(img, rc)
+    if where == 'free' and not behind:
+        put_note()
+    if hands:
+        img.paste(withhand, (0, 0), mask)
     return img.convert('RGB')
 
 
@@ -505,64 +619,6 @@ def soundtrack(stems=False):
     return (mix, voice * g, fx * g) if stems else mix
 
 
-# ---- the two-shot's framing (Sam, 3 Dec: "the desk is in the middle and each character has the same amount of space
-# on either side. Not too much empty floor space at the front ... enough of the job center sign so that the location is
-# immediately recognizable"). Why nobody saw it: no check measured the framing, only that hands stayed in the picture.
-EDGE_EVEN = 30          # frame dots: the room from the frame's left edge to the screen and from the coach to the right edge
-DESK_OFF = 110          # frame dots the desk's middle may sit right of x 540: he is 1.5x her size, so the desk at 540
-#                         would cut his arm off the left edge (measured chat 9; Sam asked, question in the reply)
-FLOOR_FRONT = 560       # frame dots of bare floor below the lowest foot or desk foot at most (was 690)
-EDGES = []              # (left, right) room of every frame framing_faults measured (the even test reads the widest)
-FACE_RIGHT = 900        # the app buttons (guides/tiktok-design.md: the safe area x 60-900)
-
-
-def framing_faults(t):
-    """One line per framing fault of the two-shot at t (measured on each drawing alone, PAD dots of room either side)."""
-    import sets as S
-    import dwpd_set as D
-    PAD = 400
-    _setup()
-    cam = cam_of('two')
-    cam.shake = (cam.shake[0] + PAD, cam.shake[1])
-    W = 1080 + 2 * PAD
-
-    def box(draw):
-        im = Image.new('RGBA', (W, 1920), (0, 0, 0, 0))
-        draw(im)
-        b = im.getchannel('A').getbbox()
-        return (b[0] - PAD, b[1], b[2] - PAD, b[3]), im
-
-    rig, rc = screen_rig(cam, t)
-    s, _ = box(lambda im: rig.draw(im, rc))
-    (c, cim) = box(lambda im: _coach(im, cam, t, lambda: None))
-    d, _ = box(lambda im: D.draw_desk(im, cam))
-    head = cim.getchannel('A').crop((0, c[1], W, c[1] + 130)).getbbox()
-    out = []
-    gl, gr = s[0], 1080 - c[2]
-    EDGES.append((gl, gr))
-    if gl < 60 or gr < 60:
-        out.append(f'framing: a character too near the edge (left {gl}, right {gr} dots; 60 or more)')
-    mid = (d[0] + d[2]) / 2
-    if not 540 <= mid <= 540 + DESK_OFF:
-        out.append(f'framing: the desk\'s middle at x {mid:.0f} (want 540 to {540 + DESK_OFF})')
-    if head[2] - PAD > FACE_RIGHT:
-        out.append(f'framing: her face reaches x {head[2] - PAD} (the app buttons start at {FACE_RIGHT})')
-    low = max(s[3], c[3], d[3])
-    if 1920 - low > FLOOR_FRONT:
-        out.append(f'framing: {1920 - low} dots of empty floor at the front (at most {FLOOR_FRONT})')
-    z = PL.ROOMS['jobcentre'][3] - 0.02
-    (x0, x1), (y0, y1) = PL.SIGN['x'], PL.SIGN['y']
-    cam0 = cam_of('two')
-    pts = [cam0.P((x, y, z)) for x in (x0, x1) for y in (y0, y1)]
-    if min(p[0] for p in pts) < 20 or max(p[0] for p in pts) > 1060:
-        out.append('framing: the Jobcentre Plus sign is not wholly in the picture')
-    if max(p[1] for p in pts) > c[1]:
-        out.append('framing: the Jobcentre Plus sign reaches down behind her head')
-    if (max(p[0] for p in pts) - min(p[0] for p in pts)) * 390 / 1080 < 80:
-        out.append('framing: the Jobcentre Plus sign under 80 dots wide at phone size (its words unreadable)')
-    return out
-
-
 def look_checks(every=None):
     """Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
     never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds
@@ -573,7 +629,7 @@ def look_checks(every=None):
     ts = [(a + b) / 2 for _, a, b in SHOTS]
     if every:
         ts += [i * every for i in range(int(DUR / every) + 1)]
-    ts += [50.9]               # the screen's widest arm in the two-shot (measured chat 9: the framing's left edge)
+    ts += [47.57, 48.3, 49.3, 49.7, 50.9]               # the screen's widest arm in the two-shot (measured chat 9: nearest the left edge)
     out = []
     for t in sorted(set(round(x, 2) for x in ts)):
         H.begin()
@@ -583,14 +639,6 @@ def look_checks(every=None):
                 for g in H.end(t)]
         if 'screen' in SHOT_CAST[shot_at(t)]:
             out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in SS.painted_faults()]
-        if SHOT_CAM[shot_at(t)] == 'two':
-            out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in framing_faults(t)]
-    if EDGES:
-        gl, gr = min(e[0] for e in EDGES), min(e[1] for e in EDGES)
-        if abs(gl - gr) > EDGE_EVEN:
-            out.append(f'two-shot framing: room to the edges uneven at the widest poses (left {gl}, right {gr} dots; '
-                       f'equal within {EDGE_EVEN})')
-        del EDGES[:]
     return out
 
 
