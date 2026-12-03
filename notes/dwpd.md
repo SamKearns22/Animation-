@@ -4,7 +4,7 @@
 - **Sam, 3 Dec: Y to the board; Y, arm_faults stays in the film** (Exceptions). Speech-to-text kept in the project.
 - **Done chat 6:** his 12 recordings in sounds/dwpd/, word times saved beside each ("Chat 6" below: which take is
   which line, and where his words differ from SCRIPT: the take wins).
-- **Next (chat 7, Build, Opus high):** the clock from the takes (line 1 on the draft clock until Coach_1 comes); the
+- **Next (chat 7, Build, Opus high):** the clock from the takes (line 1 on the draft clock until Coach_1 comes); the typing sound under the screen's lines ("Chat 6"); the
   moves (note paper in both hands across the desk, her finger-and-thumb take, the drop into the bin at her right
   hand); the coach's ACT_ROWS; the Jobcentre benchmark (rule 3); the set's critique pack; KEEP_CLEAR, HOOK place,
   SHOT_MARKS, brief ticks, pose looks (rule 41) before the first animatic.
@@ -23,6 +23,9 @@
   point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this occasion";
   11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it, the clock taken
   from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
+- Sound (Sam, 3 Dec): "Typing sound effect for when Screen is giving his answers." His file: sounds/dwpd/typing.mp3
+  (8.1 s, keyboard typing). It plays under each of the screen's five lines (Screen_1..5), sitting below his voice, cut
+  or looped to each line's length; never under the coach's lines.
 - Speech-to-text (Sam, 3 Dec, "permanently installed"): model and install files in source/data/whisper; words.py
   `ready` joins and installs with no internet; setup.sh runs it at start. Tested with the download deleted and on an
   empty install.
