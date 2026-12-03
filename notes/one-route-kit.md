@@ -89,13 +89,45 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
   the finished films' bookmarks (freeze.py, chat 3): kept off the main line on purpose, never merged.
 - Watcher UNLISTED (start check): freeze.py, freeze_faults, record_faults, tag_faults have no promise: Change 2 part 2.
 
-## Where things stand (3 Dec: Sam picked this job before the Huang screenplay, "2")
-- Next: Change 2 part 2 (the list below, under 20 Nov's Next), Opus high, chat 6. Goal (Sam, 3 Dec, Huang note 7
-  point 7): finished films cannot be changed by later work, so the re-check of old films can stop. Measured 3 Dec:
-  43 films bookmarked; kit files loading a film file 8 (from 52); old films reached by the people kit 35 (baseline
-  34: it rose, named on 46aa03b9); dwpd-animatic.mp4 not in films.json. Spent 8.14% of the 12-14% estimate.
-- First: measure what is left (which kit tests and kit files still draw a finished film live, the 35 reached), tell
-  Sam the size in plain words before going past one chat, then do the biggest win first.
+## Chat 6 results (3 Dec, Opus high): measured; story posts drawn from the saved copy
+- Measured: 43 films bookmarked. Kit files loading a film file 8 (acting, ai_tells_lab, catalogue, checks, kittests,
+  people, places, reel). Old films reached 35: ALL through Blessed (places.py loads blessed/blessed_sets, people.py
+  blessed/_cast/_jury/_walliams for the Blessed comparison); cut those two and reach is 0. The rise 34 -> 35 is
+  whale.py, through blessed -> blessed_checks -> audit -> ... -> kittests (a tool chain, not drawing): gone with the
+  same cut. 47 kit tests draw 12 finished films live (patriots5 x20, patriots3 x6, remakes, AdVN, milburn, blessed...).
+- OVERLAP: Tool audit chat 4 (session ...R27CjX8BsXaoXmPmrC, running at 22:27) is doing exactly that cut (the
+  Blessed bench, the switches' old sides) and next the kit tests' old subjects and the catalogue tiles. So this job
+  does NOT do them (no double work, no clash); its "next" list is theirs. Branch claude/tool-audit-chat4: theirs, live.
+- Found, not covered by anyone: story posts (rule 96: huwbris, patriots5, gta_delight) draw the finished film from
+  TODAY's code. Huwbris frame 1.5 s: live vs its saved copy differs 0.005% (faces); with the Hook Text card 1.35%
+  (the card changed 2 Dec, Sam: always diagonal).
+- Built: `freeze.py run NAME SCRIPT ARGS` (the film's saved copy + only files ADDED since + LAYERS = today's
+  hook_text.py; media outputs get OUT.frozen.json); `finish.py` refuses a story post of a finished film without that
+  stamp (Override skips); kittest story_post_drawn_in_saved_copy. Proof: Huwbris story frame through `run` = live
+  except the film's own 0.005% drift. Also: an animatic in animations/ is not a finished film (bookmark check skips
+  "-animatic"), so the dwpd-animatic flag is gone.
+- The re-check of the last 5 films from their saved copies after each change can stop: a saved copy cannot change
+  (it is a fixed save); only the computer's picture tools could move it. Run it only when those change.
+- Kit tests (--changed, 12): 11 pass; finished_films_keep_their_bookmark fails only on the 34 -> 35 reach (named
+  above; clears with the tool audit's Blessed cut). Not marked by me: theirs to clear.
+- Branches at the start (named, not merged; none hold this job's work): claude/tool-audit-chat4 (tool audit, live),
+  claude/gifted-cray-7gnb65 (DWP'd's page work, that film's), the rest only logs or settings (wizardly-fermi,
+  optimistic-hopper, r16-floor-all, r16-floor-deny, trusting-babbage, festive-archimedes, lucid-archimedes,
+  jolly-ramanujan, upbeat-dirac: named by the tool audit chat 3 too).
+- Next for this job (one chat, about 2% of a week, after Huang's cast; Sam may say no): a small fix to a finished
+  film (rule 47 splice) drawn in the saved copy with only the film's fixed file from today; film_engine refuses a live
+  render of a finished film. Spent so far: see the cost line.
+
+## Where things stand (3 Dec, one-route-kit chat 6 ends, Opus high)
+- Rules that bite next: the proposal route (one change per yes), 47, 96, 24 (cost watch).
+- Done: measured what is left; story posts of finished films are drawn in the film's saved copy (freeze.py run) and
+  finish.py refuses one that is not; animatics no longer flagged as unbookmarked films.
+- Next: Jensen Huang, chat 6 (Opus high, notes/huang.md: cast v6 with hair version 2, Sam's pick). After the Huang
+  cast: one-route-kit chat 7 (Opus high), small fixes to a finished film drawn in its saved copy (see Chat 6 results).
+- Needs Sam: nothing (told: the fix-route chat comes after the Huang cast unless he says no).
+- Read (chat 7): this file's "Chat 6 results"; source/freeze.py cmd_run, copy_faults; film_engine.render --nostamp.
+- Open rule requests: none found.
+- For Claude: the Blessed cut, kit tests' old subjects and catalogue tiles belong to the tool audit job (chat 4 on it).
 
 ## Where things stood (20 Nov, one-route-kit chat 5, Opus high)
 - Rules that bite next: the proposal route (one change per yes), 24 (cost watch), 30.

@@ -295,6 +295,10 @@ def main():
     why = None if name[0].endswith('_story') else film_engine.untested_fault(name[0])   # (rule 96: not for a story post)
     if why:
         __import__('override').refuse('finish REFUSED (could-not-test): ' + why)
+    if name[0].endswith('_story'):               # one-route-kit chat 6 (Sam, 3 Dec): a finished film is never changed by
+        import freeze                             # later work, so its story post is drawn in its saved copy
+        for f in freeze.copy_faults(name[0], src):
+            __import__('override').refuse('finish REFUSED (finished film kept safe): ' + f)
     import follow_line                            # rule 52: the film's follow line on the sign-off (story/follow-lines.md)
     story = name[0].endswith('_story')            # rule 96 (Sam, 2 Dec): a story post carries no sign-off and takes no follow line
     follow = None if story else follow_line.line_for(name[0])
