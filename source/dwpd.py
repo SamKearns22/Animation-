@@ -431,6 +431,18 @@ def _screen(img, cam, t):
     rig.draw(img, c)
 
 
+class _quiet:
+    """Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film:
+    the hand check must not read them."""
+    def __enter__(self):
+        import handcheck as H
+        self.H, self.was = H, H.ACTIVE[0]
+        H.ACTIVE[0] = False
+
+    def __exit__(self, *a):
+        self.H.ACTIVE[0] = self.was
+
+
 def _hand_px(cam, x, y, kk, sp, yaw, j, side='R'):
     """Where the drawn hand's centre lands in the picture (the way views.hands_onto reads it)."""
     import body as B_
@@ -447,7 +459,8 @@ def _hand_px(cam, x, y, kk, sp, yaw, j, side='R'):
     j1 = dict(j, hand={**j.get('hand', {}), **{o: 'none' for o in 'LR' if o != side}}, mid=[], pre=[])
     B_.gesture_hand = spy
     try:
-        V.person(Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)), _S['B'].Cam(1.0, 540, 960), x, y, kk, sp, 0.0, yaw, j1)
+        with _quiet():
+            V.person(Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)), _S['B'].Cam(1.0, 540, 960), x, y, kk, sp, 0.0, yaw, j1)
     finally:
         B_.gesture_hand = inner
     return seen[0] if seen else None
@@ -475,7 +488,8 @@ def _coach_pose(cam, t):
         gripping = TAKE - 0.05 <= t <= DROP
         keep_mid = j['mid']
         j['mid'] = []
-        _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {'R': tuple(want)},
+        with _quiet():
+          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {'R': tuple(want)},
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
         j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
@@ -537,7 +551,8 @@ def frame(name='two', t=0.0):
         from PIL import ImageChops
         withhand = img.copy()
         without = before
-        _coach(without, cam, t, desk, pose, no_hand=True)
+        with _quiet():
+            _coach(without, cam, t, desk, pose, no_hand=True)
         mask = ImageChops.difference(withhand.convert('RGB'), without.convert('RGB')).convert('L').point(
             lambda v: 255 if v > 8 else 0)
     rig.draw(img, rc)
