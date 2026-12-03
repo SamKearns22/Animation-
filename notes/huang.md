@@ -2,33 +2,21 @@
 
 ## Where things stand (3 Dec, end of chat 2; chat 3 next: Opus, high effort, a new build)
 - Sam on cast v4: "good enough" (catalogue rows written). Asked 1 (hair: do the better hair next?) and 2 (after:
-  screenplay or the frozen-copy job); Sam answered "1" (3 Dec): taken as question 1, answer 1 = do the better hair
-  next. Question 2 still open: ask it again with the hair result, in the same message.
-- Chat 3, in order: make his hair truer to the photos (note 14): (a) loose ends and tufts made ON the solid cut
-  (hair3d), so they turn with his head; (b) the cut's numbers fitted to his hair's outline traced off each photo
-  (front, three-quarter) instead of by eye; (c) a side parting and a sideways sweep with a wave over the forehead,
-  a little fullness above the ears. Check side by side with the photos at one size (as a viewer, phone size first,
-  then full size), every view 0-180, before Sam sees it. Keep the frozen copy (frozen.py freeze huang) and the kit
-  tests solid_haircut, grin_small_same, solid_bob green. Then send Sam cast v5 (house_look.for_sam) and ask Y/N plus
-  question 2. Estimate given to Sam: roughly 3% of a week.
-- Chat 2 built (Opus, high): (1) his hair as ONE solid swept-back 3D cut (source/hair3d.py, CUTS 'swept_back';
-  bob3d's way made general: a haircut = edge, thickness over the top front to back, thickness near the edge; every
-  view, front included, cut from it). His CAST entry: cut='swept_back' (the 'back' piece tweaks dropped).
-  (2) The jacket worn OPEN (people_famous.leather_top): fronts apart collar to hem, the black T-shirt all the way
-  down, the zip's teeth on his left front's edge, its pull at the hem. (3) Frozen copies: source/huang_hair3d.py and
-  source/huang_jacket.py (source/frozen.py freeze/status: the film's own copy vs the shared code, with the shared
-  fingerprint); page.py already counts source/huang_* as the film's own. (4) Cast v2 sent with the paper look:
-  review/huang/huang-cast-v2.jpg. Kittest solid_haircut (rule 97's proof) passes; solid_bob passes.
-- Next: Sam's Y/N on cast v2. On Y: the catalogue rows (hair3d 'swept_back', the open leather jacket, frozen.py).
-  On notes: a notes round (Opus, medium).
-- After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart:
-  the film's drawing routed through its own copies (now the copies are kept, not yet drawn from).
-- Kit tests red before or outside this chat: notes 4-6, 11.
-- Open rule requests: none.
-- Branches named, not merged (logs and settings tries only): claude/wizardly-fermi-27yl91,
+  the screenplay or the frozen-copy job); Sam: "1" = question 1, answer 1. Question 2 still open: ask it again with
+  the hair result, in the same message.
+- Chat 3: his hair truer to the photos (note 14): tufts and loose ends made ON the solid cut (hair3d); the cut's
+  numbers fitted to his hair traced off each photo; a side parting, a sideways sweep, a wave over the forehead, a
+  little fullness above the ears. Compare side by side with the photos (phone size, then full size), every view
+  0-180, before Sam sees it. Keep frozen.py freeze huang and kittests solid_haircut, grin_small_same, solid_bob
+  green. Then cast v5 (house_look.for_sam), Y/N plus question 2. Estimate to Sam: roughly 3% of a week.
+- Chat 2 built: hair3d.py, the open jacket, frozen.py (+ huang_hair3d/jacket/mouth), the grin's look kept small
+  (notes 8-13); cast v4: review/huang/huang-cast-v4.jpg.
+- Kit tests red before this chat: notes 4-6, 11. The finished-films count (freeze.py) reads 35 against a saved 34:
+  the same 35 on 46aa03b9 (before chat 2), so not caused here; its saved count needs a look (not raised here).
+- Branches named, not merged (logs, settings tries, another job's notes): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
   claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9. Merged at the start of chat 2: claude/tender-newton-ocheri (DWP'd notes).
+  claude/upbeat-dirac-w16tn9, claude/acting-learning-chat2. Not this film's: dwpd-animatic.mp4 unregistered (DWP'd's).
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -93,6 +81,9 @@
    building hair for the future. Y to all."
 
 
+| not kit | huang_hair3d.py | this film's frozen copy of hair3d.py (frozen.py); the shared one has its catalogue row |
+| not kit | huang_jacket.py | this film's frozen copy of the open leather jacket (people_famous); the shared one has its row |
+| not kit | huang_mouth.py | this film's frozen copy of the grin (faces.house_mouth); the shared one has its row |
 | kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.08% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 5.78% of a week (2026-12-03)

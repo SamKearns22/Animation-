@@ -433,6 +433,9 @@ def crotch_line(a):
             break
         seg = g[yy, max(0, x - 4):x + 5]
         ink = seg.min() < cloth.mean() - 8 if near(yy, x - 12) and near(yy, x + 12) else False
+        # a LINE is darker than the cloth on both sides of it (Huang chat 2: an open jacket's black T-shirt, a
+        # little darker than his trousers, sat over the legs' parting and read whole as a line 0.51 wide)
+        ink = ink and seg.min() < min(g[yy, max(0, x - 12)], g[yy, min(W - 1, x + 12)]) - 8
         if ink:
             run, miss = run + 1 + miss, 0
         else:
