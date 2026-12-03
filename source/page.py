@@ -249,9 +249,15 @@ def _build_words(s):
     return w
 
 
+# A head that bobs is a nod, never the bob haircut (2 Dec: the new solid bob, bob3d.py, took Sam's note 26, "It's
+# not a nod, it's a head-bob", away from the nod drawing; kittest tool_health_finder_head_bob went red). On the note's
+# side only: 'bob' alone (a hairstyle) is left as it is.
+HEAD_BOB = re.compile(r"\bhead[\s-]*bob\w*|\bbobb(?:ing|ed|les?)\b", re.I)
+
+
 def _note_words(s):
     """A note's words plus the code's words for the same things (SAME)."""
-    w = _words(s)
+    w = _words(HEAD_BOB.sub(' head nod ', s))
     return w | _words(' '.join(SAME[x].replace('_', ' ') for x in w if x in SAME))
 
 

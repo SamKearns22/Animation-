@@ -51,15 +51,27 @@ MAX_PX = {'nod': 18.0, 'nod by': 18.0, 'chin up': 18.0, 'preen': 18.0, 'peer': 1
           'lean in': 70.0, 'lean': 70.0}
 
 
-def _eyes_at(module, who, t):
+def _points_at(module, who, t):
+    """(mid-face point, eyes' middle) as drawn at t; either may be None."""
     module.picture(t)
     d = (module.DRAWN.get(who) or {}).get('_drawn') or {}
     eyes = d.get('eyes') or []
-    if eyes:
-        xs = [e['white'][0] for e in eyes]
-        ys = [e['white'][1] for e in eyes]
-        return sum(xs) / len(xs), sum(ys) / len(ys)
-    return d.get('head_at')           # a house face that does not note its eyes: the head's mid-face point
+    mid = (sum(e['white'][0] for e in eyes) / len(eyes), sum(e['white'][1] for e in eyes) / len(eyes)) if eyes else None
+    return d.get('head_at'), mid
+
+
+def _travel(module, who, t0, t1):
+    """How far the head moved on screen between t0 and t1, the SAME point measured in both frames: the mid-face
+    point when both frames note it (the house sizes, MIN_PX and MAX_PX, were set on it, 26 Nov), else the eyes.
+    Kit-test marks job (2 Dec): from 29 Nov the recorder saw house heads' eyes (views_c._is_white), so a frame with
+    the eyes open was measured at the eyes and a blink frame at the mid-face point, ~45 px away: Kemi's nod at
+    17.55 s read 74 px, 'comically large', from a blink (kittests head_moves_not_comic, early_move_size red)."""
+    h0, e0 = _points_at(module, who, t0)
+    h1, e1 = _points_at(module, who, t1)
+    p0, p1 = (h0, h1) if h0 and h1 else (e0, e1)
+    if p0 is None or p1 is None:
+        return None
+    return math.hypot(p1[0] - p0[0], p1[1] - p0[1])
 
 
 def faults(film_name, shots=None, only=None):
@@ -91,11 +103,10 @@ def faults(film_name, shots=None, only=None):
             before = max(start + 0.01, a - 0.02)
             if not (start <= peak < cut):
                 continue
-            p0, p1 = _eyes_at(module, who, before), _eyes_at(module, who, peak)
-            if p0 is None or p1 is None:
+            px = _travel(module, who, before, peak)
+            if px is None:
                 out.append(f'shot {b["shot"]} {who}: the {m["move"]} at {a:.2f} s: no eyes drawn to measure')
                 continue
-            px = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
             if px < MIN_PX:
                 out.append(f'shot {b["shot"]} {who}: the {m["move"]} at {a:.2f} s moves the head {px:.0f} px '
                            f'(about {px * 390 / 1080:.0f} on a phone): a viewer sees no {m["move"]}; it needs '

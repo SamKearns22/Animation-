@@ -337,7 +337,9 @@ def head_moves_not_comic():
     May's head bobbing, have all become comically large ... THIS IS A MAJOR ERROR"). Chat 32 and 35 drew May's lean in
     at 15 degrees with roll 3 (166 px), her nods at 4.5-5 (28-34 px), Kemi's chin up 3.2 and nods 3.4-4.4 (22-29 px),
     Blair's preen 2.6 and nod 3.0; the check had a floor only. With those amounts every one must be flagged too large;
-    with the film's own amounts none, too small or too large."""
+    with the film's own amounts none, too small or too large. Kit-test marks job (2 Dec): since chat 39 drew a nod as
+    a turn scaled to Sam's approved sizes (26 Nov 22:44, NOD_DEG), Kemi's 3.6 and Blair's 2.6/3.0 draw 10-18 px, so
+    the old amounts that are still too large are May's lean, her three nods and Kemi's chin up: five, each named."""
     import acting as A
     import movesize as MS
     import brexit_is_done as F
@@ -371,7 +373,9 @@ def head_moves_not_comic():
         A.load = real
         F._MOVES.clear()
     big = [x for x in before if 'comically large' in x]
-    return (len(big) >= 6 and not now, f'old amounts: {len(big)} of {len(before)} flagged too large; the film now: {now}')
+    want = ('shot 1 may: the lean in', 'shot 1 may: the nod at 4.', 'shot 1 may: the nod at 5.', 'shot 1 may: the nod at 8.',
+            'shot 2 kemi: the chin up')
+    return (all(any(x.startswith(w) for x in big) for w in want) and not now, f'old amounts: {len(big)} of {len(before)} flagged too large; the film now: {now}')
 
 
 @test
