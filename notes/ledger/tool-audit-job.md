@@ -2,21 +2,25 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate ?% of a week; spent 3.99%; 2 chats, 0 rounds, 3 notes, 0 repeated.**
+**Estimate ?% of a week; spent 5.65%; 3 chats, 0 rounds, 3 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
 | date | chat | source | model | stage | round | cost % | $ | notes | repeated |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | 50bdc5a7 | est | opus | plan |  | 2.3 |  | 3 | 0 |
-| 2026-12-02 | f7fe0241 | est | opus | tool |  | 1.69 |  | 0 | 0 |
+| 2026-12-02 | pDqe89wL | app | opus | process |  | 1.8 | 6.57 | 0 | 0 |
+| 2026-12-03 | a5f57368 | est | opus | auto |  | 1.55 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
-- 2026-12-02 f7fe0241 (tool): 113 steps, history 189k at the end; Claude's words (thinking and writing) 30.7%, tool search 22.8%, messages and reminders 22.6%, start-up reading 10.6%, renders 2.4%, whole-file .py read 2.3%, running checks and tools 2.2%, small shell commands (listing, moving, copying) 1.7%, reading chat records 1.1%, reading notes 1%, reading guides 0.9%, app tools (chats, files sent) 0.7%, edit results 0.6%, page.py 0.3%, pictures 0.1%, tool lookups 0.1%
+- 2026-12-02 pDqe89wL (process): 195 steps, history 269k at the end; messages and reminders 42.9%, Claude's words (thinking and writing) 25.1%, tool search 17.1%, start-up reading 5.3%, renders 1.8%, running checks and tools 1.5%, whole-file .py read 1.3%, small shell commands (listing, moving, copying) 1.1%, reading chat records 0.7%, edit results 0.7%, app tools (chats, files sent) 0.7%, reading notes 0.5%, reading guides 0.4%, pictures 0.2%, page.py 0.1%, tool lookups 0.1%, reading kit code 0.1%
+- 2026-12-03 a5f57368 (auto): 75 steps, history 184k at the end; tool search 30.6%, Claude's words (thinking and writing) 29%, messages and reminders 28.5%, start-up reading 6.2%, running checks and tools 2.5%, renders 1.1%, reading notes 0.9%, whole-file .py read 0.4%, small shell commands (listing, moving, copying) 0.2%, reading kit code 0.2%, app tools (chats, files sent) 0.2%, tool lookups 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
-- 2026-12-02 f7fe0241 (tool): new writes 38.4%, carried history 25.9%, Claude's words 23.1%, start-up floor 12.6%. Biggest origins: Claude's words 36.8%, messages and reminders 27.1%, result: tool search 15.9%. Leftover 0%
+- 2026-12-02 pDqe89wL (process): carried history 38.1%, new writes 36.9%, Claude's words 18.8%, start-up floor 6.1%. Biggest origins: messages and reminders 49.8%, Claude's words 29.1%, result: tool search 10.2%. Leftover 0%
+- 2026-12-03 a5f57368 (auto): new writes 42.3%, Claude's words 26.7%, carried history 22.9%, start-up floor 8.1%. Biggest origins: Claude's words 37.7%, messages and reminders 37%, result: tool search 15.9%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 5% of the film (0.19% of a week over 1 chats: start 0.19, re-learning 0.00; 0.19% a chat; step-1 context re-read is 13% of a chat on average).
-- 2026-12-02 f7fe0241: step-1 context 41k; first real work at step 20 (0.19% of a week); read before it: notes/tool-audit-findings.md 2.2k, notes/tool-audit-job.md 2.1k, guides/job-packs.md 0.4k
+A new chat's start and re-learning cost 6% of the film (0.32% of a week over 2 chats: start 0.31, re-learning 0.01; 0.16% a chat; step-1 context re-read is 11% of a chat on average); checked against the app on 1 chats: measured 3.47% vs app 1.80% (+93%).
+- 2026-12-02 pDqe89wL: step-1 context 41k; first real work at step 20 (0.19% of a week); read before it: notes/tool-audit-findings.md 2.2k, notes/tool-audit-job.md 2.1k, guides/job-packs.md 0.4k
+- 2026-12-03 a5f57368: step-1 context 41k; first real work at step 9 (0.12% of a week); read before it: guides/kit-catalogue.md 4.5k, source/catalogue.py 2.4k, notes/archive/patriots5-kit-found.md 2.1k, source/kitfilm.py 1.7k, notes/tool-audit-job.md 1.3k

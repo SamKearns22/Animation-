@@ -201,36 +201,62 @@ def _perspective_coeffs(src, dst):
 
 
 # ------------------------------------------------------------------------------------------------ arm poses
-# per side (sx = -1 our left in the front view, +1 our right): shoulder, elbow, wrist in the lid's frame
+# per side (sx = -1 our left in the front view, +1 our right): shoulder, elbow, wrist in the lid's frame. Each shoulder
+# sits ON the lid's side edge, its round top against the black side (Sam, 2 Dec: "the arms should come forward and
+# attach to the black screen side itself. Currently they are behind the screen and liable to clip through it"; they
+# started 14 inside the edge, behind the lid). Drawn after the lid when they come towards us (draw); arm_faults
+ARMS_FRONT = True        # from the front the arms are drawn over the lid (False: behind it, as before 2 Dec)
+SH_X = HW + 34             # the arm (w 31: about 70 units across) touches the side with its inner edge, never over the page
+
+
 def _pose_down(sx):
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 46), 440, 24), (sx * (HW + 52), 596, 76)
+    return (sx * SH_X, 250, 0), (sx * (HW + 46), 440, 24), (sx * (HW + 52), 596, 76)
 
 
 def _pose_open(sx):          # palms out at waist height: 'what can I do?'
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 70), 430, 40), (sx * (HW + 210), 360, 80)
+    return (sx * SH_X, 250, 0), (sx * (HW + 70), 430, 40), (sx * (HW + 210), 360, 80)
 
 
 def _pose_up(sx):            # both hands up beside the top corners: the panicked 'I've been hacked'
-    return (sx * (HW - 14), 230, 0), (sx * (HW + 150), 120, 30), (sx * (HW + 190), -40, 50)
+    return (sx * SH_X, 230, 0), (sx * (HW + 150), 120, 30), (sx * (HW + 190), -40, 50)
 
 
 def _pose_hips(sx):          # fists on the lid's bottom corners: indignant
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 140), 370, -20), (sx * (HW + 8), 420, 30)
+    return (sx * SH_X, 250, 0), (sx * (HW + 140), 370, -20), (sx * (HW + 8), 420, 30)
 
 
 # the talking rock's strengths (degrees the lid tips towards us about its bottom edge): Sam picks a number
 LEAN = {1: 5, 2: 10, 3: 14, 4: 18, 5: 22, 6: 26}
 
 def _pose_lap(sx):          # seated, hands resting on the thighs (drawn in front of the screen)
-    return (sx * (HW - 14), 230, 0), (sx * (HW + 40), 400, 40), (sx * 150, LAP - 20, 110)   # hands resting on the seat beside the thighs, under the page
+    return (sx * SH_X, 230, 0), (sx * (HW + 40), 400, 40), (sx * 150, LAP - 20, 110)   # hands resting on the seat beside the thighs, under the page
 
 
 def _pose_chest(sx):        # both hands pressed to its chest: over the page's middle (line 2, "serious")
-    return (sx * (HW - 4), 250, 0), (sx * (HW + 30), 420, 110), (sx * 90, 370, 120)   # on the page's blank lower half
+    return (sx * SH_X, 250, 0), (sx * (HW + 30), 410, 80), (sx * 150, 195, 50)   # flat on the page's middle
 
 
-def _pose_note(sx):         # holding the note out to her with both hands (line 10)
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 60), 380, 80), (sx * (HW + 200), 330, 220)   # out to her (far hand)
+# The singles and the close-up fill the frame with the lid, so a hand out past its side is out of the picture: the
+# gestures there come FORWARD, in front of the page's lower corners, towards her (drawn after the lid)
+def _pose_explain(sx):      # one hand raised beside the lid, palm up, at the page's middle (line 4, "Well, I can-");
+    # the film raises the hand on the side with room in the single (our left)
+    return (sx * SH_X, 250, 0), (sx * (HW + 120), 370, 70), (sx * (HW + 54), 180, 60)
+
+
+def _pose_shrug(sx):        # small shrug, palms up and out: elbows in at its sides, forearms out just past its sides
+    # (held close, not forward: forward, the far hand hid behind the lid; wide, the near one left the single)
+    return (sx * SH_X, 250, 0), (sx * (HW + 20), 420, 30), (sx * (HW + 84), 280, 50)
+
+
+def _pose_plead(sx):        # both hands open, offered forward to her in front of the page's foot (line 8): the
+    # close-up has no room beside the lid, and the 26-degree lean swings forward hands down, so they start high
+    return (sx * SH_X, 250, 0), (sx * 250, 380, 150), (sx * 100, 180, 230)
+
+
+def _pose_note(sx):         # holding the note out to her with both hands (line 10): arms almost straight, the hands
+    # close together in front of the page (a sheet of paper's width apart), forward along its facing, which is her side
+    # (out to the sides, the near hand hid behind the lid in the two-shot and the hands were a metre apart)
+    return (sx * SH_X, 250, 0), (sx * 200, 330, 110), (sx * 60, 300, 200)
 
 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
@@ -277,12 +303,24 @@ def seated_joints():
 
 LAP = 508 + LAP_DY          # the seat's top (the kit's seat under the hips: hips 450 + R7 drop 58)
 SEAT_H = 242                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
-FRONT_POSES = {'chest'}      # arms that cross in front of the screen: drawn after it
+FRONT_POSES = {'chest', 'plead', 'note'}      # arms that cross in front of the screen: drawn after it
 
-POSES = {'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
+POSES = {'explain': _pose_explain, 'shrug': _pose_shrug, 'plead': _pose_plead, 'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
 
 
 # ------------------------------------------------------------------------------------------------ the character
+def pose_of(p):
+    """An arm pose: a name in POSES, or a move between two (from, to, u 0..1) as the film's acting eases them."""
+    return _blend(*p) if isinstance(p, tuple) else POSES[p]
+
+
+def is_front(p):
+    """Does this arm cross in front of the screen (drawn after it)? A move counts as its nearer end."""
+    if isinstance(p, tuple):
+        return (p[1] if p[2] >= 0.5 else p[0]) in FRONT_POSES
+    return p in FRONT_POSES
+
+
 class Cam:
     """Character units to sheet pixels: (ox, oy) is where the character's (0, PIVOT) lands, k the scale."""
     def __init__(self, ox, oy, k):
@@ -301,7 +339,7 @@ class Rig:
         self.pose_r = pose_r or pose
 
     def _arm3(self, sx):
-        pose = POSES[self.pose_r if sx > 0 else self.pose]
+        pose = pose_of(self.pose_r if sx > 0 else self.pose)
         sh, el, wr = (np.array(q, float) for q in pose(sx))
         # one true arm length in every pose (upper 188, forearm 152: under the rig's 210 / 170 with room for the
         # perspective of a hand reaching towards us); the poses give only the directions
@@ -399,6 +437,28 @@ class Rig:
         B.arm(p, sh, el, wr, SHIRT, w=31)   # w=27 read thin beside the house legs (hunt 2)
         B.gesture_hand(p, el, wr, 'open', SKIN)
 
+    def arm_in_front(self, sx):
+        """Is this arm drawn over the lid (so a hand inside its outline still shows)? The same order as draw()."""
+        if 45 <= self.yaw % 360 <= 135:
+            return sx < 0 or is_front(self.pose_r)
+        return (ARMS_FRONT and math.cos(math.radians(self.yaw)) > 0) or is_front(self.pose_r if sx > 0 else self.pose)
+
+    def marks(self, cam):
+        """Where things land in the picture (for the acting check): the lid's top and bottom centres and each hand
+        (L = our left in the front view, R = our right), by the same sums the drawing uses."""
+        out = {k: cam.P(*_view(_rot_lid((0, y, D), self.lean), self.yaw)[0]) for k, y in (('top', TOP), ('bottom', BOT))}
+        out['lid'] = [cam.P(*_view(_rot_lid((x, y, D), self.lean), self.yaw)[0])
+                      for x, y in ((-HW, TOP), (HW, TOP), (HW, BOT), (-HW, BOT))]
+        k = 1.0
+        for name, sx in (('L', -1), ('R', 1)):
+            j3 = self._arm3(sx)
+            sh, depth = _view(j3[0], self.yaw)
+            k = F / (F - depth) if abs(math.cos(math.radians(self.yaw))) > 0.8 else 1.0
+            f0 = _flat(j3[0], self.yaw)
+            wr = tuple(a + (b - c) * k for a, b, c in zip(sh, _flat(j3[2], self.yaw), f0))
+            out[name] = cam.P(*wr)
+        return out
+
     def _faces(self):
         """The lid's six faces (corners in the character's frame) with their outward directions."""
         xs, ys, zs = (-HW, HW), (TOP, BOT), (-D, D)
@@ -486,13 +546,14 @@ class Rig:
                         self._leg(p, sx)
                 self._seated_under_lid(p) if self.seated else self._lid(p)
                 self._arm(p, -1)
-                if self.pose_r in FRONT_POSES:     # far arm crossing in front of the screen: over it, after
+                if is_front(self.pose_r):     # far arm crossing in front of the screen: over it, after
                     self._arm(p, 1)
-            else:                                  # front and back: legs, then arms tucked behind the lid's sides
-                for sx in (-1, 1):
+            else:                                  # front and back: legs, then the arms on the lid's sides (in front
+                for sx in (-1, 1):                 # of it from the front: they come forward; behind it from behind)
                     if not self.seated:
                         self._leg(p, sx)
-                front = [sx for sx in (-1, 1) if (self.pose_r if sx > 0 else self.pose) in FRONT_POSES]
+                facing = ARMS_FRONT and math.cos(math.radians(self.yaw)) > 0
+                front = [sx for sx in (-1, 1) if facing or is_front(self.pose_r if sx > 0 else self.pose)]
                 for sx in (-1, 1):
                     if sx not in front:
                         self._arm(p, sx)
@@ -553,6 +614,42 @@ def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
     faults = ['waist gap: %d columns show background under the screen (up to %d dots)' % (n, depth)] if n else []
     return depth, n, faults
 
+
+def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62):
+    """Sam, 2 Dec: "the arms should come forward and attach to the black screen side itself. Currently they are
+    behind the screen and liable to clip through it." Measured on the picture (drawn with and without arms, with and
+    without the lid): seen from the front half (the page towards us), none of an arm may be hidden behind the lid;
+    from every side, each arm seen must touch the lid (its shoulder on the lid's side, never floating free). Returns
+    the faults."""
+    from scipy import ndimage
+
+    def pic(arms=True, lid=True):
+        r = Rig(yaw, lean, pose, seated=seated)
+        if not arms:
+            r._arm = lambda p, sx: None
+        if not lid:
+            r._lid = lambda p: None
+        img = Image.new('RGBA', (int(1300 * k), int(1300 * k)), (238, 234, 226, 255))
+        r.draw(img, Cam(650 * k, 620 * k, k))
+        return np.asarray(img.convert('RGB')).astype(int)
+    full, noarm, nolid, bare = pic(), pic(arms=False), pic(lid=False), pic(arms=False, lid=False)
+    arm = np.abs(nolid - bare).sum(-1) > 40
+    seen = np.abs(full - noarm).sum(-1) > 40
+    lid = ndimage.binary_fill_holes(np.abs(noarm - bare).sum(-1) > 40)
+    out = []
+    if math.cos(math.radians(yaw)) > 0.2:
+        inner = ndimage.binary_erosion(arm, iterations=4)     # the arm's own fill (its black outline on the black
+        hid = int((inner & ~seen & lid).sum())                # frame changes nothing: not a hidden arm)
+        if hid > 0.01 * max(1, arm.sum()):
+            out.append('arms behind the screen: %d%% of the arms hidden by it' % round(100 * hid / arm.sum()))
+    near = ndimage.binary_dilation(lid, iterations=3)
+    lab, n = ndimage.label(seen)
+    for i in range(1, n + 1):
+        part = lab == i
+        if part.sum() > 200 * k * k and not (part & near).any():
+            out.append('arm off the screen: an arm seen not touching it')
+    return out
+
 # ------------------------------------------------------------------------------------------------ the sheet
 def sheet(out):
     k = 0.62
@@ -588,7 +685,7 @@ if __name__ == '__main__':
 # ------------------------------------------------------------------------------------------------ movement test
 def _blend(pa, pb, u):
     def f(sx):
-        return tuple(tuple(a + (b - a) * u for a, b in zip(qa, qb)) for qa, qb in zip(POSES[pa](sx), POSES[pb](sx)))
+        return tuple(tuple(a + (b - a) * u for a, b in zip(qa, qb)) for qa, qb in zip(pose_of(pa)(sx), pose_of(pb)(sx)))
     return f
 
 

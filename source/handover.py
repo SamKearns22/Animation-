@@ -1197,6 +1197,22 @@ def ledger_faults(film, rec=None):
     return out
 
 
+def catalogue_faults(film, rec=None):
+    """Rule 28's check (tool job, 2 Dec; was by hand): at the end of a build chat (stage cast, sets, moves or learn),
+    every set, person, prop, effect or places-kit piece new since the film began has a catalogue row
+    (source/catalogue.py stage_faults; kittest catalogue_rows_before_build_ends)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import catalogue
+    import ledger
+    try:
+        d = ledger.load(film)
+    except Exception:
+        return []
+    sid, chat = ledger.this_sid(), (os.path.basename(rec)[:8] if rec else None)
+    row = next((c for c in d.get('chats') or [] if (sid and c.get('sid') == sid) or (chat and c['chat'] == chat)), None)
+    return catalogue.stage_faults(film, ledger.stage_name((row or {}).get('stage')))
+
+
 def freeze_faults():
     """One route to the kit (Sam's Y, 20 Nov): old-film files loaded, steps swapped and the like may never rise;
     every finished film keeps its bookmark (source/freeze.py)."""
@@ -1513,7 +1529,7 @@ def main(argv):
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
                   ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),
-                  ('ledger', lambda: ledger_faults(film, rec)), ('push', lambda: push_faults(rec)),
+                  ('ledger', lambda: ledger_faults(film, rec)), ('catalogue', lambda: catalogue_faults(film, rec)), ('push', lambda: push_faults(rec)),
                   ('tag', lambda: tag_faults(film, nf)), ('record', lambda: record_faults(rec)),
                   ('rule', rule_faults), ('shared', shared_faults), ('reach', reach_faults), ('kittest', lambda: kittest_gate_faults(film=film)),
                   ('castsheet', lambda: castsheet_faults(film)), ('touch', touch_faults),

@@ -1591,3 +1591,65 @@ def stage_steps_saved():
         notesteps.STATE = old
     ok = first == 7 and second == 3 and s['done'].get('steps') == 4
     return ok, f'stage 1: {first} (7); stage 2: {second} (3); ledger kept {s["done"].get("steps")} (4)'
+
+
+def _catalogue_cases():
+    return json.load(open(os.path.join(HERE, 'data', 'catalogue-find', 'cases.json'), encoding='utf-8'))
+
+
+def _right_first(C, text, good, path, line=False):
+    """Whether the finder's first answer for `text` is a right one (`good`: a pattern on the answer's row name;
+    ACTING / NOTHING for an acting line or nothing fitting)."""
+    if line:
+        got = C.lookup(text, path=path)
+        best = 'ACTING' if got == 'acting' else \
+            (sorted([r for _, rows in got for r in rows], key=lambda r: -r[0]) or [(0, 'NOTHING', '')])[0][1]
+    else:
+        got = C.answer(text, 1, path=path)
+        best = 'ACTING' if got == 'acting' else (got[0][1] if got else 'NOTHING')
+    return bool(re.search(good, best, re.I)), best
+
+
+@test
+def catalogue_finder_right_first():
+    """Tool job (Sam's Y, 2 Dec): the catalogue finder was good on named things but poor on whole script lines (The
+    Patriot 5's start: a car chase for "sighing", the oil rig for "stare at each other", the whale for the prison
+    officers) and still word-matched ("a woman walking down a street" -> the walking boat; "a man seated in an
+    armchair in a TV studio interview" -> the Oval Office). Now: everyday words for the same thing (SAME), words that
+    point at one row (POINT), rare words count more, one shared word is chance, acting-only lines go to the acting
+    list, short phrases per brief line. Measured on the saved 27 Nov catalogue and Patriot 5 lines (before: 2 of 20
+    right first; 10 requests: 4 of 10); needs 15 of 20 and 9 of 10."""
+    import catalogue as C
+    d = _catalogue_cases()
+    old = os.path.join(HERE, 'data', 'catalogue-find', 'catalogue-27nov.md')
+    p5 = [_right_first(C, t, g, old, line=True) for t, g in d['patriots5_lines']]
+    rq = [_right_first(C, t, g, None) for t, g in d['requests']]
+    n5, nr = sum(ok for ok, _ in p5), sum(ok for ok, _ in rq)
+    miss = [f'"{t[:30]}" -> {b[:30]}' for (t, _), (ok, b) in zip(d['requests'], rq) if not ok]
+    return n5 >= 15 and nr >= 9, f'Patriot 5 lines {n5}/{len(p5)} right first (before {d["before"]["patriots5"]}); ' \
+        f'requests {nr}/{len(rq)} (before {d["before"]["requests"]}); misses: {"; ".join(miss) or "none"}'
+
+
+@test
+def catalogue_rows_before_build_ends():
+    """Rule 28's check (tool job, Sam's Y, 2 Dec; was "by hand"): Disgraced had 0 catalogue rows and The Patriot 5
+    only 3 though both built rooms, people and places-kit pieces. The end of a build chat (handover end, stage cast /
+    sets / moves / learn) now STOPs for each new build with no row. Saved example: The Patriot 5's real new builds
+    against the catalogue as it was this morning (must stop on the shoulder tower, the cell and its pieces) and as it
+    is now (must pass); an excused `| not kit |` row passes; a plan or notes chat is never stopped; every file a row
+    names exists (faults)."""
+    import catalogue as C
+    d = _catalogue_cases()['patriots5_builds']
+    before = open(os.path.join(HERE, 'data', 'catalogue-find', 'catalogue-2dec-before.md'), encoding='utf-8').read()
+    now = open(C.CATALOGUE, encoding='utf-8').read()
+    kw = dict(added=d['added'], kinds=d['kinds'], title='The Patriot 5')
+    was = C.stage_faults('patriots5', 'cast', text=before, notes='', **kw)
+    is_ = C.stage_faults('patriots5', 'cast', text=now, notes='', **kw)
+    excused = C.stage_faults('patriots5', 'sets', text=before, notes='| not kit | moonbeam | test |', **kw)
+    plan = C.stage_faults('patriots5', 'plan', text=before, notes='', **kw)
+    want = ('shoulder_tower', 'moonbeam', 'patriots5-places.txt')
+    caught = all(any(w in f for f in was) for w in want)
+    ok = caught and not is_ and not any('moonbeam' in f for f in excused) and not plan and not C.faults()
+    return ok, f'this morning: {len(was)} stops (shoulder tower, cell, pieces caught: {caught}); now: {len(is_)}; ' \
+        f'excused row honoured: {not any("moonbeam" in f for f in excused)}; plan chat stopped: {bool(plan)}; ' \
+        f'row files missing: {len(C.faults())}'

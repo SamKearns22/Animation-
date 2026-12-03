@@ -460,7 +460,7 @@ Only chats whose stage was written down count here; older chats were often writt
 | Job | Dates | Chats | Cost (share of a week) | In the last 7 days |
 | --- | --- | --- | --- | --- |
 | Proposal route (helpers and a blind judge for every change) | 15-29 Nov | 78 | 155% | 23% |
-| Overnight runs and morning reports | 13 Nov-2 Dec | 31 | 72% | 1.7% |
+| Overnight runs and morning reports | 13 Nov-2 Dec | 31 | 72% | 2.3% |
 | Cost investigations | 11-29 Nov | 24 | 37% | 16% |
 | Kit building | 11 Nov-2 Dec | 19 | 36% | 8.5% |
 | Check audits and repairs | 12 Nov-2 Dec | 17 | 33% | 15% |
@@ -468,8 +468,9 @@ Only chats whose stage was written down count here; older chats were often writt
 | Start-up trim and instructions clean-up | 29 Nov | 7 | 6.4% | 6.4% |
 | Seeing test | 27 Nov | 3 | 5.1% | 5.1% |
 | Small tool jobs | 11 Nov | 3 | 2.0% | - |
+| Process breakdown and the shared cost record | 2 Dec | 1 | 1.1% | 1.1% |
 
-All process work: 377% of a week; 107% in the last 7 days.
+All process work: 379% of a week; 108% in the last 7 days.
 
 ### By account
 
@@ -477,6 +478,7 @@ A, B and C are Sam's three Claude accounts, in the order he began using them.
 
 | Account | Chats | Cost |
 | --- | --- | --- |
-| not recorded | 480 | 832% |
+| C | 1 | 1.1% |
+| not recorded | 480 | 833% |
 
 <!-- /NUMBERS -->
