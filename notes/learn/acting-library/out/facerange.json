@@ -1,0 +1,906 @@
+{
+"coach": [
+[
+"close",
+"brows up",
+"{'brow_up': 0.02}",
+10.0
+],
+[
+"close",
+"brows up",
+"{'brow_up': 0.05}",
+24.0
+],
+[
+"close",
+"brows up",
+"{'brow_up': 0.09}",
+38.5
+],
+[
+"close",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+38.3
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.05}",
+24.0
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.11}",
+36.6
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.14}",
+31.4
+],
+[
+"close",
+"worried brows",
+"{'frown': -0.025}",
+11.4
+],
+[
+"close",
+"worried brows",
+"{'frown': -0.06}",
+21.0
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.2}",
+2.2
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.34}",
+4.1
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.5}",
+7.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"close",
+"squint",
+"{'squint': 0.35}",
+4.0
+],
+[
+"close",
+"squint",
+"{'squint': 0.55}",
+7.0
+],
+[
+"close",
+"corners up",
+"{'corners': 0.4}",
+5.0
+],
+[
+"close",
+"corners up",
+"{'corners': 1.0}",
+12.4
+],
+[
+"close",
+"corners down",
+"{'corners': -0.6}",
+8.0
+],
+[
+"close",
+"corners down",
+"{'corners': -1.0}",
+14.0
+],
+[
+"close",
+"smirk",
+"{'smirk': 0.5}",
+10.6
+],
+[
+"close",
+"smirk",
+"{'smirk': 0.8}",
+16.6
+],
+[
+"close",
+"old smile",
+"{'smile': 0.45}",
+1.0
+],
+[
+"close",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"close",
+"eyes look aside",
+"{'look': 0.5}",
+8.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.02}",
+5.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.05}",
+12.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.09}",
+19.1
+],
+[
+"medium",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+19.0
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.05}",
+12.0
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.11}",
+18.1
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.14}",
+15.3
+],
+[
+"medium",
+"worried brows",
+"{'frown': -0.025}",
+5.8
+],
+[
+"medium",
+"worried brows",
+"{'frown': -0.06}",
+10.3
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.2}",
+1.0
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.34}",
+2.0
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.5}",
+4.0
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"medium",
+"squint",
+"{'squint': 0.35}",
+2.2
+],
+[
+"medium",
+"squint",
+"{'squint': 0.55}",
+4.0
+],
+[
+"medium",
+"corners up",
+"{'corners': 0.4}",
+3.0
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.0}",
+7.0
+],
+[
+"medium",
+"corners down",
+"{'corners': -0.6}",
+4.2
+],
+[
+"medium",
+"corners down",
+"{'corners': -1.0}",
+6.4
+],
+[
+"medium",
+"smirk",
+"{'smirk': 0.5}",
+5.4
+],
+[
+"medium",
+"smirk",
+"{'smirk': 0.8}",
+8.5
+],
+[
+"medium",
+"old smile",
+"{'smile': 0.45}",
+1.0
+],
+[
+"medium",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"medium",
+"eyes look aside",
+"{'look': 0.5}",
+4.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.02}",
+2.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.05}",
+5.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.09}",
+7.1
+],
+[
+"wide",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+7.1
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.05}",
+5.0
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.11}",
+7.8
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.14}",
+6.4
+],
+[
+"wide",
+"worried brows",
+"{'frown': -0.025}",
+2.0
+],
+[
+"wide",
+"worried brows",
+"{'frown': -0.06}",
+3.6
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.2}",
+1.0
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.34}",
+1.0
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.5}",
+1.0
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"wide",
+"squint",
+"{'squint': 0.35}",
+1.0
+],
+[
+"wide",
+"squint",
+"{'squint': 0.55}",
+1.0
+],
+[
+"wide",
+"corners up",
+"{'corners': 0.4}",
+1.0
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.0}",
+2.2
+],
+[
+"wide",
+"corners down",
+"{'corners': -0.6}",
+2.0
+],
+[
+"wide",
+"corners down",
+"{'corners': -1.0}",
+3.0
+],
+[
+"wide",
+"smirk",
+"{'smirk': 0.5}",
+2.2
+],
+[
+"wide",
+"smirk",
+"{'smirk': 0.8}",
+3.6
+],
+[
+"wide",
+"old smile",
+"{'smile': 0.45}",
+1.0
+],
+[
+"wide",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"wide",
+"eyes look aside",
+"{'look': 0.5}",
+2.0
+]
+],
+"journalist": [
+[
+"close",
+"brows up",
+"{'brow_up': 0.02}",
+10.0
+],
+[
+"close",
+"brows up",
+"{'brow_up': 0.05}",
+24.0
+],
+[
+"close",
+"brows up",
+"{'brow_up': 0.09}",
+43.4
+],
+[
+"close",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+43.0
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.05}",
+23.8
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.11}",
+41.0
+],
+[
+"close",
+"cross brows",
+"{'frown': 0.14}",
+48.1
+],
+[
+"close",
+"worried brows",
+"{'frown': -0.025}",
+12.0
+],
+[
+"close",
+"worried brows",
+"{'frown': -0.06}",
+29.0
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.2}",
+2.0
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.34}",
+4.0
+],
+[
+"close",
+"top lids down",
+"{'lid4': 0.5}",
+6.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"close",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"close",
+"squint",
+"{'squint': 0.35}",
+4.0
+],
+[
+"close",
+"squint",
+"{'squint': 0.55}",
+6.0
+],
+[
+"close",
+"corners up",
+"{'corners': 0.4}",
+7.0
+],
+[
+"close",
+"corners up",
+"{'corners': 1.0}",
+12.4
+],
+[
+"close",
+"corners down",
+"{'corners': -0.6}",
+8.0
+],
+[
+"close",
+"corners down",
+"{'corners': -1.0}",
+13.0
+],
+[
+"close",
+"smirk",
+"{'smirk': 0.5}",
+10.3
+],
+[
+"close",
+"smirk",
+"{'smirk': 0.8}",
+16.3
+],
+[
+"close",
+"old smile",
+"{'smile': 0.45}",
+2.0
+],
+[
+"close",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"close",
+"eyes look aside",
+"{'look': 0.5}",
+8.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.02}",
+5.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.05}",
+12.0
+],
+[
+"medium",
+"brows up",
+"{'brow_up': 0.09}",
+22.0
+],
+[
+"medium",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+22.0
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.05}",
+12.0
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.11}",
+19.8
+],
+[
+"medium",
+"cross brows",
+"{'frown': 0.14}",
+23.3
+],
+[
+"medium",
+"worried brows",
+"{'frown': -0.025}",
+6.0
+],
+[
+"medium",
+"worried brows",
+"{'frown': -0.06}",
+14.0
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.2}",
+1.4
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.34}",
+2.0
+],
+[
+"medium",
+"top lids down",
+"{'lid4': 0.5}",
+3.0
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"medium",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"medium",
+"squint",
+"{'squint': 0.35}",
+2.0
+],
+[
+"medium",
+"squint",
+"{'squint': 0.55}",
+3.0
+],
+[
+"medium",
+"corners up",
+"{'corners': 0.4}",
+3.0
+],
+[
+"medium",
+"corners up",
+"{'corners': 1.0}",
+6.7
+],
+[
+"medium",
+"corners down",
+"{'corners': -0.6}",
+4.0
+],
+[
+"medium",
+"corners down",
+"{'corners': -1.0}",
+6.0
+],
+[
+"medium",
+"smirk",
+"{'smirk': 0.5}",
+5.4
+],
+[
+"medium",
+"smirk",
+"{'smirk': 0.8}",
+8.5
+],
+[
+"medium",
+"old smile",
+"{'smile': 0.45}",
+1.0
+],
+[
+"medium",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"medium",
+"eyes look aside",
+"{'look': 0.5}",
+4.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.02}",
+2.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.05}",
+5.0
+],
+[
+"wide",
+"brows up",
+"{'brow_up': 0.09}",
+9.0
+],
+[
+"wide",
+"one brow up",
+"{'brow_up': (0.0, 0.09)}",
+9.0
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.05}",
+5.0
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.11}",
+8.9
+],
+[
+"wide",
+"cross brows",
+"{'frown': 0.14}",
+9.9
+],
+[
+"wide",
+"worried brows",
+"{'frown': -0.025}",
+2.2
+],
+[
+"wide",
+"worried brows",
+"{'frown': -0.06}",
+6.1
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.2}",
+1.0
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.34}",
+1.0
+],
+[
+"wide",
+"top lids down",
+"{'lid4': 0.5}",
+1.0
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 0.5}",
+0.0
+],
+[
+"wide",
+"eyes wide",
+"{'wide': 1.0}",
+0.0
+],
+[
+"wide",
+"squint",
+"{'squint': 0.35}",
+1.0
+],
+[
+"wide",
+"squint",
+"{'squint': 0.55}",
+1.0
+],
+[
+"wide",
+"corners up",
+"{'corners': 0.4}",
+2.0
+],
+[
+"wide",
+"corners up",
+"{'corners': 1.0}",
+2.8
+],
+[
+"wide",
+"corners down",
+"{'corners': -0.6}",
+2.0
+],
+[
+"wide",
+"corners down",
+"{'corners': -1.0}",
+3.0
+],
+[
+"wide",
+"smirk",
+"{'smirk': 0.5}",
+2.8
+],
+[
+"wide",
+"smirk",
+"{'smirk': 0.8}",
+4.1
+],
+[
+"wide",
+"old smile",
+"{'smile': 0.45}",
+1.0
+],
+[
+"wide",
+"old smile",
+"{'smile': -0.18}",
+1.0
+],
+[
+"wide",
+"eyes look aside",
+"{'look': 0.5}",
+2.0
+]
+]
+}
