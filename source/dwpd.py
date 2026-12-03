@@ -154,7 +154,7 @@ LEAN_TAKE = 22.0            # degrees: she leans across the desk to take the not
 def _lean_at(t):
     """Her lean: 9 at the keys; across the desk for the take, coming back as she carries the note to the bin."""
     take_in = _ease((t - (TAKE - 0.7)) / 0.7)
-    back = _ease((t - (RELEASE + 0.1)) / 0.8)
+    back = _ease((t - (RELEASE + 0.5)) / 1.0)
     return 9.0 + (LEAN_TAKE - 9.0) * take_in * (1.0 - back)
 
 
@@ -162,7 +162,7 @@ ROLL_TAKE = 190.0           # units her chair rolls in towards the desk as she r
 
 
 def _roll_at(t):
-    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - (RELEASE + 0.1)) / 0.8))
+    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - (RELEASE + 0.5)) / 1.0))
 
 
 def coach_j(t=0.0, typing=None):
@@ -443,7 +443,11 @@ class _quiet:
         self.H.ACTIVE[0] = self.was
 
 
-def _hand_px(cam, x, y, kk, sp, yaw, j, side='R'):
+HAND = 'R'                  # her taking hand: her right (the bin is at her right hand, brief row 13; her left was out of reach)
+
+
+def _hand_px(cam, x, y, kk, sp, yaw, j, side=None):
+    side = side or HAND
     """Where the drawn hand's centre lands in the picture (the way views.hands_onto reads it)."""
     import body as B_
     import views as V
@@ -489,7 +493,7 @@ def _coach_pose(cam, t):
         keep_mid = j['mid']
         j['mid'] = []
         with _quiet():
-          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {'R': tuple(want)},
+          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
         j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
@@ -501,7 +505,7 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     s = _setup()
     sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
     if no_hand:
-        j = dict(j, hand={**j.get('hand', {}), 'R': 'none'})
+        j = dict(j, hand={**j.get('hand', {}), HAND: 'none'})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
@@ -523,7 +527,7 @@ def frame(name='two', t=0.0):
 
     # the bin is behind the desk's near edge from this camera: once her hand is down over it the desk hides the hand
     # and the top of the sheet, and the sheet's foot shows below the desk's edge going into the bin (drawn before the desk)
-    behind = where == 'free' and t >= DROP - 0.5
+    behind = False
 
     def put_note():
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
@@ -542,7 +546,7 @@ def frame(name='two', t=0.0):
             N.draw_px(img, quad, lw=lw)
     if where == 'hook':
         rig.between = lambda p: N.draw_px(img, quad, lw=lw)
-    hands = TAKE - N.REACH_IN <= t < DROP - 0.5      # her hand is on the sheet, in sight
+    hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
     pose = _coach_pose(cam, t)
     before = img.copy() if hands else None
     _coach(img, cam, t, desk, pose)
