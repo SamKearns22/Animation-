@@ -467,7 +467,7 @@ def _turn_mood(sp, f):
     kh = sp['kit_house']
     up = sp.get('brow_up', 0.0)
     st = dict(lid=sp.get('lid4', kh.get('lid', LID0)), look=min(1.0, sp.get('look', 0.0) + 0.3),
-              squint=sp.get('squint', 0.0), wide=sp.get('wide', 0.0),
+              squint=sp.get('squint', 0.0), wide=sp.get('wide', 0.0), cheek=sp.get('cheek', 0.0),
               closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', -0.2))   # a film's look up or down (Disgraced
     #                                                    line 6, "eyes drift up": before 29 Nov the turned house eyes held one height)
     # Acting learning chat 6: the turned house eye now carries the front's stare and squint (before: squint 0 and no

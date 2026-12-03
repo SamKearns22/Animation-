@@ -1490,3 +1490,59 @@ def open_jaw_mouths():
                         if sides and min(sides) <= top_mid + 2 * B.SS:
                             bad.append(f'{tag} shout: corners not below the top lip\'s middle')
     return not bad, ('; '.join(bad) if bad else 'all pass') + ' | ' + ', '.join(seen)
+
+
+@test
+def masked_eyes_act():
+    """Acting learning chat 6, the Patriot's eyes-only rows (job step 5): under the balaclava only the eyes and brows
+    act, and four things failed there. (1) Brows lifted past about 0.05 slid under the knit and vanished (startled,
+    sad, pleading): the eye hole's top edge now lifts with each brow and with the inner ends (facehouse_d._slot_uv).
+    (2) Turned, his eyes were 1.4x the front's (note 46's "doll-like" eyes back), the big dark eye instead of his
+    white eye and small dot (note 51), and never widened or squinted (facehouse_c._turn_mood; turnhead.eyes).
+    (3) His own eye rule (note 49) ran on the front only (patriots5_cast.install). (4) A smile could not show on an
+    eyes-only face: faces.eye 'cheek' arches the lower lid up; 0 changes nothing. Passes when: his brows keep at
+    least 80% of their resting area at a 0.09 lift and at a worried 0.08, front and turned; the turned eyes' white is
+    widest eye no wider than 1.15x the front's; his film's widest stare grows the turned white by 10% or more; 'cheek' 0.6
+    shrinks his eye white by a quarter or more both ways; 'cheek' 0 leaves a kit face exactly as it was."""
+    import numpy as np
+    import patriots5_cast as P5
+    FR = _facerange()
+    P5.install()
+    sp, _ = P5.patriot('rest')
+    brow = np.array(sp['brow_c'] if 'brow_c' in sp else sp['brows'])
+    white = np.array((250, 250, 247))
+    px = lambda im, c, tol: int((np.abs(np.asarray(im.convert('RGB')).astype(int) - c).sum(2) < tol).sum())  # noqa
+    bad, seen = [], []
+    whites = {}
+    for view in ('front', 'three'):
+        rest = FR.head_at(sp, 480, {}, view)
+        b0 = px(rest, brow, 24)
+        for name, d in (('lift 0.09', dict(brow_up=0.09)), ('worried 0.08', dict(frown=-0.08, brow_up=0.015))):
+            k = px(FR.head_at(sp, 480, d, view), brow, 24) / max(1, b0)
+            seen.append(f'{view} {name} brows {k:.0%}')
+            if k < 0.8:
+                bad.append(f'{view} {name}: brows {k:.0%} of rest')
+        whites[view] = px(rest, white, 12)
+        cheek = px(FR.head_at(sp, 480, dict(cheek=0.6), view), white, 12) / max(1, whites[view])
+        seen.append(f'{view} cheek white {cheek:.0%}')
+        if cheek > 0.75:
+            bad.append(f'{view}: cheek 0.6 left {cheek:.0%} of the white')
+    from scipy import ndimage
+
+    def eye_w(view):                                 # the widest eye's width: its white, joined across the dark part
+        m = np.abs(np.asarray(FR.head_at(sp, 480, {}, view).convert('RGB')).astype(int) - white).sum(2) < 12
+        lab, n = ndimage.label(ndimage.binary_closing(m, np.ones((1, 61))))
+        return max((sl[1].stop - sl[1].start for sl in ndimage.find_objects(lab)), default=0)
+    ratio = eye_w('three') / max(1, eye_w('front'))
+    wide = px(FR.head_at(sp, 480, dict(wide=1.0), 'three'), white, 12) / max(1, whites['three'])
+    seen += [f'turned/front eye width {ratio:.2f}', f'turned stare {wide:.2f}x']
+    if ratio > 1.15:
+        bad.append(f'turned eyes {ratio:.2f}x the front')
+    if wide < 1.1:
+        bad.append(f'turned stare only {wide:.2f}x')
+    kit = FR.person('disgraced', 'journalist')
+    for view in ('front', 'three'):
+        a, b = FR.head_at(kit, 240, {}, view), FR.head_at(kit, 240, dict(cheek=0.0), view)
+        if not (np.asarray(a) == np.asarray(b)).all():
+            bad.append(f'{view}: cheek 0 changed a kit face')
+    return not bad, '; '.join(bad) or '; '.join(seen)

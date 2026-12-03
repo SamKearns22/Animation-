@@ -126,7 +126,7 @@ def patriot():
     return dict(sp, name='Patriot (acting sheet)')     # his eye rule applied here (patriot_eye), not again
 
 
-MASK_SMILE = 0.35        # lower lids up per unit of mouth corners, on an eyes-only face (chat 6)
+MASK_SMILE = 0.45        # the cheek's lift per unit of mouth corners, on an eyes-only face (chat 6)
 
 
 def patriot_eye(d):
@@ -141,7 +141,7 @@ def patriot_eye(d):
     # proud, hopeful and sincere as his rest). A real smile lifts the cheeks, which push the lower lids up (S1: the
     # cheek raiser, 6, comes with a felt smile); a smirk lifts them less.
     smile = max(0.0, float(d.get('corners', 0.0) or 0.0)) + 0.6 * max(0.0, float(d.get('smirk', 0.0) or 0.0))
-    d['squint'] = min(0.6, float(d.get('squint', 0.0) or 0.0) + MASK_SMILE * smile)
+    d['cheek'] = min(0.8, MASK_SMILE * smile)          # the smiling eye (faces.eye 'cheek'): the lower lid arched up
     lid = float(d.get('lid4', 0.0) or 0.0)
     shut = min(1.0, lid / P5.EYE_SLY_LID)
     k = max(0.0, min(1.0, float(d.get('wide', 0.0) or 0.0) / 0.5))     # the feelings' stare tops at 0.5
