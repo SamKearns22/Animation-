@@ -657,7 +657,8 @@ def eyes(p, f, L, st, iris, skin, hood=False):
     dk = lambda c, k: tuple(int(x * k) for x in c)
     wide = st.get('wide', 0.0)            # acting chat 3: the front's stare (faces.eyes): the lids open, the coloured
     kw = 1 + 0.55 * wide                  # part keeps its size, so white shows round it (0: every old head as before)
-    w, h = L['ew'] * FA.H / 2, L['eh'] * FA.H / 1.8 * kw
+    sc = st.get('scale', 1.0)             # a person's own eye size (the house front's eye_scale; acting chat 6)
+    w, h = L['ew'] * FA.H / 2 * sc, L['eh'] * FA.H / 1.8 * kw * sc
     if wide:
         st = dict(st, lid=st.get('lid', 0.0) * (1 - wide))
     for sgn in (-1, 1):
@@ -668,7 +669,8 @@ def eyes(p, f, L, st, iris, skin, hood=False):
         k = max(k, 0.55) if sgn < 0 else max(k, KMIN if f.three else 0.0)  # an eye is a ball: from the side it still shows
         ex, ey = f(u, L['eye_y'])
         with squashed(p, ex, k):
-            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=0.95 / kw, pupil_r=0.42 / kw)
+            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=st.get('iris_r', 0.95) / kw,
+                   pupil_r=st.get('pupil_r', 0.42) / kw)      # a person's own eye (st iris_r: acting chat 6)
             if hood:
                 hd = [(ex + sgn * w * 0.05, ey - h * 1.25), (ex + sgn * w * 1.2, ey - h * 1.0),
                       (ex + sgn * w * 1.12, ey + h * 0.15), (ex + sgn * w * 0.6, ey - h * 0.55),

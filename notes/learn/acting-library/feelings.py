@@ -5,6 +5,8 @@ Each row starts from a setting Sam already passed where there is one (disgraced.
     python3 notes/learn/acting-library/feelings.py OUT_DIR [FEELING ...]     the sheets (close and medium, phone size)
     python3 notes/learn/acting-library/feelings.py OUT_DIR 2                 sheet 2, front and turned (chat 3)
     python3 notes/learn/acting-library/feelings.py OUT_DIR 3                 sheet 3, front and turned (chat 4)
+    python3 notes/learn/acting-library/feelings.py OUT_DIR patriot [F ...]   the Patriot's eyes-only rows (chat 6)
+    python3 notes/learn/acting-library/feelings.py OUT_DIR pairs             the look-alike pairs, clear (chat 6)
 
 Channels (faces.py; README "The face parts our drawings have"): brow_up (a pair = each brow), frown (+ cross,
 - worried), lid4 (top lids down), wide (the stare), squint (lower lids and cheeks up), look (eyes across),
@@ -113,6 +115,40 @@ SHEETS = {1: ('smug', 'proud', 'bored', 'sad', 'irritated'),
           2: ('startled', 'pleading', 'curious', 'apologetic', 'sheepish'),
           3: ('furious', 'hopeful', 'defeated', 'sincere', 'exasperated')}
 STRENGTH = ('slight', 'clear', 'big')
+ALL = tuple(n for k in sorted(SHEETS) for n in SHEETS[k])
+
+
+def patriot():
+    """The Patriot under his balaclava (job step 5: eyes only), his head as his film draws it (patriots5_cast)."""
+    sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'source'))
+    import patriots5_cast as P5
+    P5.install()
+    sp, _ = P5.patriot('rest')
+    return dict(sp, name='Patriot (acting sheet)')     # his eye rule applied here (patriot_eye), not again
+
+
+MASK_SMILE = 0.45        # the cheek's lift per unit of mouth corners, on an eyes-only face (chat 6)
+
+
+def patriot_eye(d):
+    """A feeling's setting on the Patriot's own eye (patriots5_cast.patriot_eyes, note 49/51): his resting eye a
+    touch open (EYE_REST), the stare scaled to his widest (EYE_MID), his sideways look to the corners. One change,
+    chat 6: his top lids come down as the feeling asks (sad, bored, smug ...); his film let them down only for
+    hatred or a sly look (Sam's question 1, 3 Dec). Where the lids come down the rest-opening goes, as his sly
+    look does (else a heavy lid sits on a stare)."""
+    import patriots5_cast as P5
+    d = {**FR.REST, 'lid4': 0.0, **d}                 # his resting lid is up (note 49), not the house 0.08
+    # Under the mask the mouth is gone, so a smile has to show in the eyes (chat 6's own look: smug read as bored,
+    # proud, hopeful and sincere as his rest). A real smile lifts the cheeks, which push the lower lids up (S1: the
+    # cheek raiser, 6, comes with a felt smile); a smirk lifts them less.
+    smile = max(0.0, float(d.get('corners', 0.0) or 0.0)) + 0.6 * max(0.0, float(d.get('smirk', 0.0) or 0.0))
+    d['cheek'] = min(0.8, MASK_SMILE * smile)          # the smiling eye (faces.eye 'cheek'): the lower lid arched up
+    lid = float(d.get('lid4', 0.0) or 0.0)
+    shut = min(1.0, lid / P5.EYE_SLY_LID)
+    k = max(0.0, min(1.0, float(d.get('wide', 0.0) or 0.0) / 0.5))     # the feelings' stare tops at 0.5
+    d['wide'] = (P5.EYE_REST + (P5.EYE_MID - P5.EYE_REST) * k) * (1 - shut) + k * P5.EYE_MID * shut
+    d['look'] = float(d.get('look', 0.0) or 0.0) * P5.EYE_LOOK
+    return d
 PHONE = 0.44            # the 1920 frame on an iPhone screen (about 844 points tall)
 
 
@@ -120,11 +156,12 @@ def font(n):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', n)
 
 
-def tile(sp, fh, d, pad=0.12, view='front'):
+def tile(sp, fh, d, pad=0.12, view='front', top=1.0):
+    """top: the share of the head kept from its crown down (the Patriot: the knit's lower half hides nothing to act)."""
     im = FR.head_at(sp, fh, d, view)
     y0, y1, x0, x1 = FR.face_px(im)
     p = int(fh * pad)
-    c = im.crop((x0 - p, y0 - p, x1 + p, y1 + p))
+    c = im.crop((x0 - p, y0 - p, x1 + p, y0 + int((y1 - y0) * top) + p))
     return c.resize((max(1, int(c.width * PHONE)), max(1, int(c.height * PHONE))), Image.LANCZOS)
 
 
@@ -136,12 +173,13 @@ def photo(name, h):
     return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
 
 
-def sheet(feelings, size, out, view='front'):
+def sheet(feelings, size, out, view='front', who_only=None):
     """One page: a row per feeling and person (a real face photo first where there is one), at rest then slight,
-    clear, big, as a phone shows the shot (size 'close' or 'medium')."""
+    clear, big, as a phone shows the shot (size 'close' or 'medium'). who_only 'patriot': his rows alone."""
     import house_look as HL
     fh = FR.SIZES[size]
-    heads = [(w, FR.person(f, c)) for w, f, c in FR.HEADS]
+    heads = [] if who_only == 'patriot' else [(w, FR.person(f, c)) for w, f, c in FR.HEADS]
+    pat = patriot() if who_only else None
     import actcheck as AC                     # chat 4: the blank white stare slipped past the sheet twice
     for name in feelings:
         for k, d in enumerate(FEELINGS[name]):
@@ -149,9 +187,13 @@ def sheet(feelings, size, out, view='front'):
                 print(f'FAULT {name} {STRENGTH[k]}: {fault[6:]}')
     rows = []
     for name in feelings:
-        for who, sp in heads:
-            rows.append((name, who, [tile(sp, fh, {}, view=view)] + [tile(sp, fh, d, view=view)
-                                                                     for d in FEELINGS[name]]))
+        if who_only != 'patriot':
+            for who, sp in heads:
+                rows.append((name, who, [tile(sp, fh, {}, view=view)] + [tile(sp, fh, d, view=view)
+                                                                         for d in FEELINGS[name]]))
+        if who_only:
+            rows.append((name, 'Patriot', [tile(pat, fh, patriot_eye({}), view=view, pad=0.03, top=0.62)] +
+                         [tile(pat, fh, patriot_eye(d), view=view, pad=0.03, top=0.62) for d in FEELINGS[name]]))
     cw = max(t.width for _, _, r in rows for t in r) + 10
     rh = max(t.height for _, _, r in rows for t in r) + 10
     lw, top = 150, 60
@@ -178,10 +220,66 @@ def sheet(feelings, size, out, view='front'):
     return out
 
 
+PAIRS = [('smug', 'proud'), ('bored', 'sad'), ('pleading', 'sad'), ('apologetic', 'sheepish'),
+         ('irritated', 'furious'), ('exasperated', 'irritated'), ('hopeful', 'pleading'), ('curious', 'sincere'),
+         ('defeated', 'sad')]
+# (job step 7. README's list has startled and scared too; scared is not one of the fifteen, so that pair waits.)
+
+
+def pairs_sheet(size, out, k=1):
+    """Job step 7: each look-alike pair side by side at one strength (k: 0 slight, 1 clear, 2 big), on the man, the
+    woman and the Patriot, front, as a phone shows the shot. If Sam cannot tell a pair apart, both go back."""
+    import house_look as HL
+    fh = FR.SIZES[size]
+    heads = [(w, FR.person(f, c)) for w, f, c in FR.HEADS]
+    pat = patriot()
+    rows = []
+    for a, b in PAIRS:
+        r = []
+        for who, sp in heads:
+            r += [(a, tile(sp, fh, FEELINGS[a][k])), (b, tile(sp, fh, FEELINGS[b][k]))]
+        r += [(n, tile(pat, fh, patriot_eye(FEELINGS[n][k]), pad=0.03, top=0.62)) for n in (a, b)]
+        rows.append(r)
+    cw = max(t.width for r in rows for _, t in r) + 8
+    rh = max(t.height for r in rows for _, t in r) + 34
+    gap = 30
+    W = cw * 6 + gap * 2 + 20
+    f = max(1.0, W / 1646)                           # the close sheet is twice as wide: its words grow with it
+    rh += int(34 * (f - 1))
+    top = int(70 * f)
+    img = Image.new('RGB', (W, top + rh * len(rows) + 10), FR.BG)
+    dr = ImageDraw.Draw(img)
+    dr.text((10, 10), f'Look-alike pairs, {STRENGTH[k]} strength, {size} shot, phone size', fill=(0, 0, 0), font=font(int(26 * f)))
+    for j, who in enumerate([w for w, _ in heads] + ['Patriot']):     # (the heads' own order: woman first)
+        dr.text((10 + j * (2 * cw + gap) + cw - int(30 * f), int(44 * f)), who, fill=(60, 60, 60), font=font(int(22 * f)))
+    for i, r in enumerate(rows):
+        y = top + rh * i
+        for j, (name, t) in enumerate(r):
+            x = 10 + j * cw + (j // 2) * gap
+            img.paste(t, (x + (cw - t.width) // 2, y + (rh - int(34 * f) - t.height) // 2))
+            dr.text((x + cw // 2 - int(len(name) * 6 * f), y + rh - int(30 * f)), name, fill=(0, 0, 0),
+                    font=font(int(20 * f)))
+        dr.line([(10, y + rh - 2), (W - 10, y + rh - 2)], fill=(200, 200, 200), width=2)
+    img = HL.for_sam(img).convert('RGB')
+    img.save(out)
+    return out
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     args = sys.argv[2:]
     tag = ''
+    if args[:1] == ['pairs']:                          # chat 6: the look-alike pairs (job step 7)
+        for size in ('close', 'medium'):
+            print(pairs_sheet(size, os.path.join(out, f'pairs-{size}.png')))
+        sys.exit(0)
+    if args[:1] == ['patriot']:                        # chat 6: the Patriot's eyes-only rows, all fifteen
+        for view in ('front', 'three'):
+            for size in ('close', 'medium'):
+                v = '' if view == 'front' else '-turned'
+                print(sheet(list(args[1:]) or list(ALL), size, os.path.join(out, f'patriot-{size}{v}.png'), view,
+                            who_only='patriot'))
+        sys.exit(0)
     if args[:1] and args[0].isdigit():                 # a sheet number: its five feelings, front and turned
         tag, args = args[0], list(SHEETS[int(args[0])])
     names = args or list(FEELINGS)
