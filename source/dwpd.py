@@ -610,7 +610,7 @@ def look_checks(every=None):
     ts = [(a + b) / 2 for _, a, b in SHOTS]
     if every:
         ts += [i * every for i in range(int(DUR / every) + 1)]
-    ts += [50.9]               # the screen's widest arm in the two-shot (measured chat 9: nearest the left edge)
+    ts += [47.57, 48.3, 49.3, 49.7, 50.9]               # the screen's widest arm in the two-shot (measured chat 9: nearest the left edge)
     out = []
     for t in sorted(set(round(x, 2) for x in ts)):
         H.begin()
