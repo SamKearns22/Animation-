@@ -1,9 +1,3 @@
-# Saved example (auto, 03 Dec 07:45)
-Sam's reply: "Explain the above questions in more detail"
-
-## The message as sent
-
-You've hit your 5-hour limit · resets 10:30am (UTC)
 # Saved example (auto, 03 Dec 15:50)
 Sam's reply: "1.
 The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong tool for the hair. Hair is often a weak point for you and it may have something to do with the task outlined below.
