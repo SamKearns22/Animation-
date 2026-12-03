@@ -60,6 +60,11 @@ rule 14)
 ## Notes
 Send all notes in ONE message, each with the shot and the time, e.g. "shot 2, 10.3 s, left: the man never looks at the zombie".
 
+Kind first (Sam, 3 Dec): every note is an ARTISTIC CHOICE (taste and direction: Sam's instructions change, or he
+only knew what he wanted once he saw it) or a MISTAKE (what was described did not come out right: drawing, body,
+movement, acting, anything not matching the screenplay). A choice is made as asked, its status starts "choice:" and
+its "should have caught" is "choice": it is never fed back as a problem (no check, no tool, no lesson). Only a
+mistake gets the steps below. Not sure which? Ask Sam, as a numbered question, before treating it as a mistake.
 Status: one line of what was done (no "Was:"; git keeps the history), "new kind" or "seen before" (a "seen
 before" note means a check is missing: add it), and the note's line in `guides/critique-checklist.md` (rule 30):
 a new line's id, or an old one and why it missed (line unclear, sheet didn't show it, no critique).

@@ -1461,7 +1461,9 @@ def fixpack_faults(film, notes=None):
 def nocheck_faults(film, notes=None):
     """Fix pack step 4 (Sam's Y, 27 Nov: "find why nobody saw it, and fix or add the test", on every note): a row of
     the film's notes table marked fixed names the check that now catches it ("Check: ...") or says why none can
-    ("No check: ..."). The replay test (27 Nov) fixed five notes' pictures and left no check on any of them."""
+    ("No check: ..."). The replay test (27 Nov) fixed five notes' pictures and left no check on any of them.
+    Sam, 3 Dec: notes are artistic choices (taste and direction) or mistakes (what was described did not come out
+    right); a row whose status or should-have-caught cell says "choice" needs no check or tool."""
     p = notes or (film and os.path.join(ROOT, 'notes', f'{film}.md'))
     if not p or not os.path.exists(p):
         return []
@@ -1471,9 +1473,13 @@ def nocheck_faults(film, notes=None):
         if len(cells) < 2 or not re.match(r'^\d+(\.\d+)?$', cells[0]):
             continue
         last = cells[-1].lower()
-        if last.startswith('fixed') and not any(w in last for w in ('check', 'prevention', 'kittest')):
-            out.append(f'NO CHECK: note {cells[0]} is marked fixed but names no check that now catches it '
-                       f'("Check: ..." or "No check: why"; fix pack step 4)')
+        if re.search(r'\bchoice\b', last) or re.search(r'\bchoice\b', ' '.join(cells[-3:-1]).lower()):
+            continue      # Sam, 3 Dec: an artistic choice is made, never fed back as a problem (no check, no tool)
+        if last.startswith('fixed') and not any(w in last for w in ('check', 'prevention', 'kittest', 'tool:')):
+            out.append(f'NO CHECK: note {cells[0]} is marked fixed but says neither what kind of note it was nor what '
+                       f'now prevents it: an artistic choice ("choice: ..."; nothing to prevent) or a mistake '
+                       f'("Tool: X can no longer draw it", "Check: ..." or "No check: why"); if unsure, ask Sam '
+                       f'(fix pack step 1)')
     return out
 
 
