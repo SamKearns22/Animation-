@@ -24,7 +24,7 @@ and the face-part test).
   R17, notes/next-jobs.md). The resting mouth, noses and creases stay exactly as approved (two held heads checked).
 - Photos: sad, irritated, a real smile (photos/CREDITS.md); smug and bored none usable (Wikimedia kept refusing; a
   child's photo left out on purpose).
-- Kit run: red on the main line before chat 2 as well, not from this work: head_moves_sized_from_distance (marked
+- Kit run (the 91 tests that reach the face, stopped part way when its code went stale; every red rechecked): red on the main line before chat 2 as well, not from this work: head_moves_sized_from_distance (marked
   known), turned_heads_for_anyone, huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description (a
   missing bookmark in a fresh copy).
 - Lost: the flat second mouth line on smiles. Added: white round the coloured part in a stare; a straight heavier
