@@ -1822,25 +1822,26 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.78,
+   "cost": 3.46,
    "src": "estimate",
    "sid": "session_01U3pKQyXQh1uBWQwbGzgQvw",
-   "steps": 136,
-   "hist_k": 304,
+   "steps": 140,
+   "hist_k": 312,
    "kinds": {
-    "film-file search": 5.8,
-    "tool search": 23.0,
-    "page.py": 0.9,
-    "renders": 1.5,
-    "pictures": 4.6,
-    "small shell commands (listing, moving, copying)": 3.4,
-    "edit results": 3.1,
-    "running checks and tools": 5.7,
+    "film-file search": 4.7,
+    "tool search": 18.8,
+    "page.py": 0.8,
+    "renders": 1.3,
+    "pictures": 3.9,
+    "small shell commands (listing, moving, copying)": 2.7,
+    "edit results": 2.5,
+    "running checks and tools": 4.6,
     "app tools (chats, files sent)": 0.4,
-    "tool lookups": 0.2,
-    "reading chat records": 0.1,
-    "Claude's words (thinking and writing)": 41.7,
-    "start-up reading": 8.2,
+    "tool lookups": 0.1,
+    "reading chat records": 0.2,
+    "Claude's words (thinking and writing)": 37.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 14.3,
+    "start-up reading": 7.3,
     "messages and reminders": 1.2
    },
    "calls": {
@@ -1851,55 +1852,57 @@
     "routine": 0,
     "renders": 3,
     "pictures": 16,
-    "other": 35
+    "other": 38
    },
    "split": {
-    "usd": 10.1764,
-    "total": 10.1764,
+    "usd": 12.6549,
+    "total": 12.6549,
     "floor_k": 40,
     "blocks": {
-     "carried history": 36.9,
-     "Claude's words": 31.4,
-     "new writes": 20.8,
-     "start-up floor": 10.9
+     "new writes": 34.7,
+     "carried history": 30.8,
+     "Claude's words": 25.5,
+     "start-up floor": 9.0
     },
     "origins": {
-     "Claude's words": 55.7,
-     "result: tool search": 20.6,
-     "start-up floor": 10.9,
-     "result: pictures": 5.9,
-     "result: other": 1.7,
-     "messages and reminders": 1.6,
-     "Claude's edits": 1.5,
-     "result: page.py": 1.1,
-     "result: film-file search": 0.8,
+     "Claude's words": 45.6,
+     "cache re-write": 17.6,
+     "result: tool search": 16.9,
+     "start-up floor": 9.0,
+     "result: pictures": 4.9,
+     "result: other": 1.5,
+     "messages and reminders": 1.5,
+     "Claude's edits": 1.2,
+     "result: page.py": 0.9,
+     "result: film-file search": 0.6,
      "result: renders": 0.3
     },
     "named": {
-     "thinking": 30.2,
-     "writing code": 15.6,
-     "reading kit code": 14.6,
-     "start-up reading (rules, tools, first files)": 10.9,
-     "commands": 7.0,
-     "looking at pictures": 5.9,
-     "start-up and handover tools": 3.0,
-     "reading notes": 2.8,
-     "writing notes": 2.2,
-     "messages to Sam": 2.0,
-     "small shell commands (listing, moving, copying)": 1.1,
-     "the app's notices and reminders": 1.0,
-     "running checks and tools": 0.8,
-     "tool lookups": 0.8,
-     "reading guides": 0.5,
-     "renders": 0.4,
-     "our hooks (start-up, checks after each step)": 0.3,
-     "background-job notices": 0.2,
+     "thinking": 24.6,
+     "memory lapses (re-paying for the whole chat)": 17.6,
+     "writing code": 12.7,
+     "reading kit code": 11.9,
+     "start-up reading (rules, tools, first files)": 9.0,
+     "commands": 5.7,
+     "looking at pictures": 4.9,
+     "start-up and handover tools": 2.5,
+     "reading notes": 2.3,
+     "writing notes": 1.8,
+     "messages to Sam": 1.7,
+     "the app's notices and reminders": 0.9,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "running checks and tools": 0.7,
+     "tool lookups": 0.7,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "reading guides": 0.4,
+     "renders": 0.3,
      "helper and chat prompts": 0.2,
      "reading chat records": 0.2,
+     "background-job notices": 0.2,
+     "app tools (chats, files sent)": 0.1,
      "reading film code": 0.1,
      "git and saving": 0.1,
      "messages from Sam": 0.1,
-     "app tools (chats, files sent)": 0.1,
      "edit results": 0.1
     },
     "leftover": 0.0
@@ -1912,120 +1915,120 @@
      [
       "notes/dwpd.md",
       4.9,
-      0.1539
+      0.1574
      ],
      [
       "source/dwp_screen.py",
       4.4,
-      0.1264
+      0.1295
      ],
      [
       "source/sets.py",
       4.1,
-      0.1139
+      0.1168
      ],
      [
       "source/rough.py",
       3.2,
-      0.0957
+      0.098
      ],
      [
       "source/sitting.py",
       3.0,
-      0.0837
+      0.0858
      ],
      [
       "/home/user/Animation-/references/dwpd/01-jobcentre-desk-claimant.jpg",
       1.6,
-      0.0497
+      0.0508
      ],
      [
       "/home/user/Animation-/references/dwpd/02-jobcentre-desks-empty.jpg",
       1.6,
-      0.0497
+      0.0508
      ],
      [
       "source/sitting_b.py",
       1.8,
-      0.0481
+      0.0494
      ],
      [
       "source/disgraced.py",
       1.6,
-      0.0457
+      0.0468
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/36f3f02f-73a1-533d-9248-376262342b8a/scratchpad/l1.jpg",
       1.6,
-      0.0399
+      0.041
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/36f3f02f-73a1-533d-9248-376262342b8a/scratchpad/l2.jpg",
       1.6,
-      0.0381
+      0.0393
      ],
      [
       "/tmp/claude-0/-home-user-Animation-/36f3f02f-73a1-533d-9248-376262342b8a/scratchpad/cmp1.jpg",
       1.6,
-      0.0373
+      0.0384
      ],
      [
       "source/places.py",
       1.3,
-      0.0371
+      0.038
      ],
      [
       "source/terfwarts_plan.py",
       1.2,
-      0.0356
+      0.0365
      ],
      [
       "source/series.py",
       1.2,
-      0.0355
+      0.0364
      ],
      [
       "source/plan.py",
       1.1,
-      0.0335
+      0.0343
      ],
      [
       "source/solid_seat.py",
       0.8,
-      0.0201
+      0.0207
      ],
      [
       "source/patriots4_wide.py",
       0.7,
-      0.0178
+      0.0183
      ],
      [
       "source/stage.py",
       0.6,
-      0.017
+      0.0175
      ],
      [
       "source/views_d.py",
       0.6,
-      0.0168
+      0.0172
      ],
      [
       "source/ad_vanced_notice.py",
       0.6,
-      0.0168
+      0.0172
      ],
      [
       "source/benchmark.py",
       0.5,
-      0.011
+      0.0113
      ],
      [
       "story/dwpd-people.txt",
       0.2,
-      0.0053
+      0.0055
      ]
     ],
-    "base_pct": 9.8
+    "base_pct": 8.1
    },
    "search": {
     "show": 5,
@@ -2760,6 +2763,20 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "uXzMVh7U",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR3MsKRzPADuXzMVh7U",
+   "src": "app",
+   "usd": 0.344,
+   "cost": 0.09,
+   "stage": "acting",
+   "account": "C",
+   "model": "opus"
   }
  ],
  "checks": {},
