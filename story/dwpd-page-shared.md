@@ -61,56 +61,60 @@
 - 345: SCREEN_ROWS (data)
 - 359: SIT_UP (data)
 - 360: LOOK_UP (data)
-- 362: ARMS_SINK (data)
-- 363: ROCK_HZ (data)
-- 364: SAG (data)
-- 365: ARM_MOVE (data)
-- 368: VIA (data)
-- 373: RISE_LEAN (data)
-- 374: NOTE_ROCK (data)
-- 375: TAKE_LEAN (data)
-- 376: RISE_TWIST (data)
-- 380: `_note_times` 
-- 387: RELEASE (data)
-- 391: BACK (data)
-- 392: LOOK_AT (data)
-- 393: CRUMPLE_T (data)
-- 394: STARE_END (data)
-- 395: SIT (data)
-- 398: `_move` 
-- 405: `_ease` 
-- 410: `_arm_mix` A move between two arm keys; a key may itself be part way between two poses (p0, p1, share).
-- 421: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right, ¦ seconds), from SCREEN_ROWS; the talking rock goes on top (_rock).
-- 466: `_rock` 
-- 474: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
-- 504: `class _ScreenTip` 
-- 509: HEAD_LIFE (data)
-- 512: COACH_ROWS (data)
-- 528: SCREEN_SCALE (data)
-- 533: SCALE_IN (data)
-- 536: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
-- 553: `_screen` 
-- 558: `class _quiet` Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film: ¦ the hand check must not read them.
-- 570: NO_HOOK (data)
-- 571: HAND (data)
-- 574: `_hand_px` 
-- 598: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet ¦ (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note.
-- 628: PIECE_FIX (data)
-- 631: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
-- 637: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each  ¦ end.
-- 645: `_coach` 
-- 655: BIN_LAST (data)
-- 658: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
-- 663: `frame` 
-- 723: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
-- 729: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
-- 738: TYPING (data)
-- 739: TYPING_UNDER (data)
-- 740: TYPING_LUFS (data)
-- 741: TYPING_LAG (data)
-- 742: VOICE_OVER_BED_DB (data)
-- 745: `soundtrack` 
-- 775: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were ¦ never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault.
+- 363: ARMS_SINK (data)
+- 364: ROCK_HZ (data)
+- 365: SAG (data)
+- 366: ARM_MOVE (data)
+- 369: VIA (data)
+- 374: RISE_LEAN (data)
+- 375: NOTE_ROCK (data)
+- 376: TAKE_LEAN (data)
+- 378: RISE_TWIST (data)
+- 382: `_note_times` 
+- 389: RELEASE (data)
+- 393: BACK (data)
+- 394: LOOK_AT (data)
+- 395: CRUMPLE_T (data)
+- 396: STARE_END (data)
+- 397: SIT (data)
+- 400: `_move` 
+- 407: `_ease` 
+- 412: `_arm_mix` A move between two arm keys; a key may itself be part way between two poses (p0, p1, share).
+- 423: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right, ¦ seconds), from SCREEN_ROWS; the talking rock goes on top (_rock).
+- 468: `_rock` 
+- 476: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
+- 506: `class _ScreenTip` 
+- 511: HEAD_LIFE (data)
+- 514: COACH_ROWS (data)
+- 532: SCREEN_SCALE (data)
+- 537: SCALE_IN (data)
+- 540: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
+- 557: `_screen` 
+- 562: `class _quiet` Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film: ¦ the hand check must not read them.
+- 574: NO_HOOK (data)
+- 575: HAND (data)
+- 578: `_hand_px` 
+- 602: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet ¦ (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note.
+- 634: PIECE_FIX (data)
+- 637: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
+- 643: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each  ¦ end.
+- 651: `_coach` 
+- 661: BIN_LAST (data)
+- 664: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
+- 669: `frame` 
+- 733: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
+- 739: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 748: TYPING (data)
+- 749: TYPING_UNDER (data)
+- 750: TYPING_LUFS (data)
+- 751: TYPING_LAG (data)
+- 752: CRUNCH (data)
+- 753: BIN_HIT (data)
+- 754: BIN_HIT_AT (data)
+- 757: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba ¦ ll lands (DROP + its flight), a little before it so the file's own hit falls on the landing.
+- 763: VOICE_OVER_BED_DB (data)
+- 766: `soundtrack` 
+- 807: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were ¦ never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault.
 
 ## +dwpd_note.py (more of the same file, for a whole-project find)
 - 1: (the file) DWP'd: the note (brief row 13; Sam's pick 1, 3 Dec: the screen HALF STANDS and leans over the desk holding the note out in both hands; she stretches one arm out without looking and takes it by a corner, then drops it in the bin). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) unit() ............ her_dir() ......... Her direction in the screen's character frame (x across, z forward), level. lap_quad() ........ The note lying on his lap (character frame): its long side forward along the thighs. held_quad() ....... The note in his two hands (character frame): its near corners at the hands, out towa blend_quads() ..... draw_px() ......... The sheet as a picture quad (near-left, near-right, far-right, far-left): paper, ink rig_px() .......... A character-frame quad to picture points by the screen's own projection. desk_quad_world() .. The note lying on the desk, its long side across the desk (towards her side), near e _world_to_char() .. A world point to the screen's character frame, placed so the screen's own (flat) pro _uses() ........... set_pick() ........ The far hand's reach to the note on the desk (dwp_screen.PICK), solved so the drawn _m_per_unit() ..... state() ........... ('desk' | 'hook' | None, the note's picture quad) at t. _corner_px() ...... _bin() ............ _ease() ........... hand_at() ......... Where her pinching hand is, as a picture point, while the sheet is hers (TAKE to DRO reach() ........... (target picture point, weight 0..1 of the target over her resting hand) for her righ _pxm() ............ Picture dots per metre at the sheet: from the held sheet's width at the take to the _swing() .......... The sheet's angle from straight down (radians, + the foot to our right) from RELEASE free_state() ...... The sheet after he lets go: ('hook' while it is still near his hands, 'free' after, tables: DROOP, PAPER, WRITING, LAP_AT, THIGH_HALF, DESK_AT, FINGER, CORNER, REACH_IN, CARRY_AT, HAND_BIN_Y tables: BACK_AT, BACK_FOR, ARC, SETTLE, _C, CLIP A sheet of A4, handwritten (Sam's answer 4, 30 Nov: lines too small to read). Where it is, by time: desk ..... on the desk's public side in his far hand's reach, from the first shot (his arms cannot reach the middle of his own lap, so it cannot lie there); drawn with the desk, under him pick-up .. his far hand comes to its near corner (PICK: solved so the drawn hand covers it) and lifts it as he rises; it turns about that corner from lying flat to held (drawn after his lid, before his arms) held ..... in both hands at its near corners, out across the desk towards her, its far end drooping a little, the far hand higher so its face shows to the lens from TAKE: her pinch, the carry and the drop: chat 9 (notes/dwpd.md "Where things stand"); not drawn yet lap_quad is kept for a shot that needs it; nothing draws it now.
@@ -142,30 +146,30 @@
 - 243: ARC (data)
 - 244: HOLD_3D (data)
 - 245: WIND_3D (data)
-- 246: DROOP_SHARE (data)
-- 247: DROOP_DIR (data)
-- 248: WIND_UP (data)
-- 249: WIND_AT (data)
-- 250: WHIP (data)
-- 251: FLIGHT (data)
-- 252: _C (data)
-- 253: CLIP (data)
-- 256: `_corner_px` 
-- 267: `_bin` 
-- 275: `_pt` (picture point, picture dots per metre) of a point given as (forward, right, height) from her chair.
-- 282: `_ease` 
-- 287: ACTUAL (data)
-- 290: `hold_at` Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point ¦ if the film has not said. The sheet and the ball are drawn from this, so nobody sees paper hanging in the air.
-- 298: `_c0` 
-- 306: `hand_at` Where her fist is, as a picture point, while the sheet is hers: back with her as she sits back, still while ¦ she crumples it, up to the wind-up, a fast whip down to the bin on DROP and a follow-through.
-- 334: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
-- 348: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
-- 361: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
-- 376: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
-- 394: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
-- 409: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
-- 423: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe ¦ s, creases across it; the handwriting fades as it folds away.
-- 458: `Image_layer` 
+- 247: DROOP_SHARE (data)
+- 248: DROOP_DIR (data)
+- 249: WIND_UP (data)
+- 250: WIND_AT (data)
+- 251: WHIP (data)
+- 252: FLIGHT (data)
+- 253: _C (data)
+- 254: CLIP (data)
+- 257: `_corner_px` 
+- 268: `_bin` 
+- 276: `_pt` (picture point, picture dots per metre) of a point given as (forward, right, height) from her chair.
+- 283: `_ease` 
+- 288: ACTUAL (data)
+- 291: `hold_at` Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point ¦ if the film has not said. The sheet and the ball are drawn from this, so nobody sees paper hanging in the air.
+- 299: `_c0` 
+- 307: `hand_at` Where her fist is, as a picture point, while the sheet is hers: back with her as she sits back, still while ¦ she crumples it, up to the wind-up, a fast whip down to the bin on DROP and a follow-through.
+- 335: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
+- 349: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
+- 362: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
+- 377: `draw_streak` Speed lines behind the ball, from where it was a moment ago (the whip and the flight are a drawing or two).
+- 393: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
+- 411: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
+- 426: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
+- 440: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe ¦ s, creases across it.
 
 ## +dwpd_plan.py (more of the same file, for a whole-project find)
 - 1: (the file) DWP'd: the Jobcentre Plus desk, drawn once in metres (guides/film-quality-rules.md, rule 1). Every shot reads from it. x east, z north, y up; facings in degrees (0 = north, 90 = east). Measured from Sam's photos (references/dwpd/01, 02) and real office furniture: a 1.6 x 0.8 m grey desk top 0.72 m up, the perforated steel modesty panel on its public (west) side, one round chrome leg at its free (south) end, an end panel at the north end; the work coach on her side (east), the claimant's blue cantilever chair on the public side (west), where the DWP screen sits. The two-shot (Sam, 2 Dec, his picture references/dwpd/03): both side by side at the same distance, the screen on the left and the coach on the right, each three-quarter to the lens and turned towards the other; the desk between them seen at a side angle (its free end and perforated public side show), her monitor and keyboard on its near end so her eyes on the monitor keep her face to us; all inside the app-safe area. python3 source/plan.py dwpd sketch OUT.jpg the plan from above
@@ -4221,7 +4225,7 @@
 - 136: `gavel_block` The round sound block: a thick disc of dark wood, its top and its side.
 - 143: `gavel` A gavel: a barrel head with two pale bands, a turned handle; (x, y) the head's middle, ang the handle's ¦ direction (radians, 0 = to the left).
 
-## sets.py (717 lines)
+## sets.py (727 lines)
 - 1: (the file) sets: the shared 3D set, built from the film's plan (plan.py): the camera and shapes every set uses, the portal (rule 2) and the set's solids for the collision audit (rule 5). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _sub() ............. _add() ............. _mul() ............. _dot() ............. _cross() ........... _norm() ............ class Cam .......... A perspective camera in the house (the plan's handedness: looking north, east is scr jit() .............. Hand-cut, never ruler-straight (guides/satire.md, 'The look'): every corner nudged a pen() .............. dk() ............... lt() ............... class Face ......... A flat polygon with its outward normal (None: always drawn), colour and outline; `ex rot_y() ............ A local point (x right, y up, z forward) turned to face `yaw` degrees (0 = north, 90 obox() ............. An oriented box: centre of its base c (x, y, z), size (width x, height y, depth z) i cylinder() ......... An upright cylinder (or an oval one, rz): the side as one silhouette band (flat, the _hull() ............ sphere_pts() ....... blob3() ............ The silhouette (convex outline) of a 3D point cloud: a round thing seen from anywher draw_parts() ....... Parts (lists of faces), far to near; within a part its seen faces. _plan() ............ walls_of() ......... The room's four walls as ((axis, value), a0, a1, inward normal): axis 'z' = a wall a wpt() .............. A point on a wall: a along it, y up it, `off` into the room. wall_pieces() ...... The solid rectangles of one wall round its openings: [(a0, a1, y0, y1, label)]; a pi thing_box() ........ A THING as obox wants it: base centre, (width, height, depth) in its own frame, yaw plain_room() ....... The default painter: a room's floor, ceiling and walls (openings cut, their reveals opening_quad() ..... An opening's four corners in the world (on its wall's plane). _clip_poly() ....... Sutherland-Hodgman: the part of polygon `subject` inside the convex polygon `clip` ( _area() ............ portals() .......... What the camera sees through openings: [(space, opening, screen polygon, depth)], ro house() ............ Draw the set through `cam`: every space seen through an opening first (deepest first portal_faults() .... Rule 2's check on the real picture: in each shot (at `per_shot` moments), every open _excluded() ........ _thing_solid() ..... A THING as one solid: an axis box, or (turned off the axes) a rounded box laid as a _door_leaf_solid() .. solids() ........... Rule 5: the set's solids at time t as audit Things (kind 'set'): every wall cut roun solids_faults() .... What rule 5 needs and a film lacks, said out loud (never skipped in silence). sketch() ........... Each shot's camera on the plain set (plain_room), the portals at work, on one sheet. tables: HERE, FLAT, WALL_LOOK, OUTSIDE_LOOK, FLAT_SHARE, SCREEN, _STATIC Why: each film built its rooms on its own (power_crime_set, poker_mon_room, prepper_set), so a doorway could show a flat colour (Power Crime), and the collision audit only knew what a film remembered to hand it (Prepper note 47: Wes backed through a door frame the audit had never heard of). Built once here, from the plan, every film gets both. Cam(pos, at, focal) a perspective camera (plan handedness: looking north, east is screen right); poly() clips at the near plane; project() gives the frame point and pixels per metre Face, obox, cylinder, blob3, draw_parts, jit, dk, lt the house style's shapes (flat fills, one outline, hand-cut) house(img, cam, plan, t, paint) the portal: the camera's room, and through every doorway and window in sight the real next room (its floor, walls, colours and whatever the film paints in it), clipped to the opening, room behind room; an opening onto the outside shows the film's outside (paint(img, cam, 'outside', clip)). paint(img, cam, room) draws a room's contents; plain_room() is the default (LOOKS colours, every THING as a box: enough for the rough composition sheet, rule 11) solids(film) every wall (cut round its openings), door frame, door leaf (at film.door_angles(t)) and THING as audit Things: audit.py adds them to every frame by itself (rule 5); a film lists only what to leave out: SET_EXCLUDE = [(name pattern, why)] portal_faults(film) each opening on screen in each shot must show something, never one flat colour (people in front of it left out); PORTAL_OK = [(opening, t0, t1, why)] for a view that is meant to be plain (an open door leaf filling the doorway) python3 source/sets.py FILM sketch OUT.jpg [SHOT ...] each shot's camera on the plain set (portals working)
 - 75: HERE (data)
 - 80: FLAT (data)
@@ -4246,27 +4250,27 @@
 - 281: `_hull` 
 - 299: `sphere_pts` 
 - 307: `blob3` The silhouette (convex outline) of a 3D point cloud: a round thing seen from anywhere.
-- 316: `draw_parts` Parts (lists of faces), far to near; within a part its seen faces.
-- 331: `_plan` 
-- 336: `walls_of` The room's four walls as ((axis, value), a0, a1, inward normal): axis 'z' = a wall along x at z = value.
-- 343: `wpt` A point on a wall: a along it, y up it, `off` into the room.
-- 349: `wall_pieces` The solid rectangles of one wall round its openings: [(a0, a1, y0, y1, label)]; a piece beside, above or below ¦ an opening is labelled as that opening's frame.
-- 369: `thing_box` A THING as obox wants it: base centre, (width, height, depth) in its own frame, yaw (its tilt off the axes).
-- 376: `plain_room` The default painter: a room's floor, ceiling and walls (openings cut, their reveals drawn) in the plan's LOOKS ¦ colours, and every THING in it as a plain box; 'outside' is sky and ground. paint(img, cam, space).
-- 421: `opening_quad` An opening's four corners in the world (on its wall's plane).
-- 431: `_clip_poly` Sutherland-Hodgman: the part of polygon `subject` inside the convex polygon `clip` (screen points).
-- 462: `_area` 
-- 467: SCREEN (data)
-- 470: `portals` What the camera sees through openings: [(space, opening, screen polygon, depth)], room behind room (up to ¦ `depth` openings deep). space is a room or 'outside'.
-- 503: `house` Draw the set through `cam`: every space seen through an opening first (deepest first), each clipped to its ¦ opening, then the camera's own room over them. paint(img, cam, space) draws a space (default plain_room).
-- 521: `portal_faults` Rule 2's check on the real picture: in each shot (at `per_shot` moments), every opening on screen shows ¦ something (more than one flat colour inside it), never a flat fill. Needs PLAN and cam_for(t) with a Cam.
-- 585: _STATIC (data)
-- 588: `_excluded` 
-- 592: `_thing_solid` A THING as one solid: an axis box, or (turned off the axes) a rounded box laid as a thick card.
-- 615: `_door_leaf_solid` 
-- 635: `solids` Rule 5: the set's solids at time t as audit Things (kind 'set'): every wall cut round its openings (pieces by ¦ an opening named as its frame), every THING, every door leaf at film.door_angles(t) ({name: degrees}, 0 = shut). Leaves out what SET_EXCLUDE names (each with its reason) and anything solid=False in the plan.
-- 674: `solids_faults` What rule 5 needs and a film lacks, said out loud (never skipped in silence).
-- 689: `sketch` Each shot's camera on the plain set (plain_room), the portals at work, on one sheet.
+- 316: `draw_parts` Parts (lists of faces), far to near; within a part its seen faces. `cover_name`: the clipping check's cover ¦ records the pieces as one thing of that name at their real depth (DWP'd, Sam 3 Dec: "This bin is clipping through the bottom of the chair -- why not noticed?": a film's own set pieces drawn here were never recorded, so a further chair painted over a nearer bin was never judged).
+- 341: `_plan` 
+- 346: `walls_of` The room's four walls as ((axis, value), a0, a1, inward normal): axis 'z' = a wall along x at z = value.
+- 353: `wpt` A point on a wall: a along it, y up it, `off` into the room.
+- 359: `wall_pieces` The solid rectangles of one wall round its openings: [(a0, a1, y0, y1, label)]; a piece beside, above or below ¦ an opening is labelled as that opening's frame.
+- 379: `thing_box` A THING as obox wants it: base centre, (width, height, depth) in its own frame, yaw (its tilt off the axes).
+- 386: `plain_room` The default painter: a room's floor, ceiling and walls (openings cut, their reveals drawn) in the plan's LOOKS ¦ colours, and every THING in it as a plain box; 'outside' is sky and ground. paint(img, cam, space).
+- 431: `opening_quad` An opening's four corners in the world (on its wall's plane).
+- 441: `_clip_poly` Sutherland-Hodgman: the part of polygon `subject` inside the convex polygon `clip` (screen points).
+- 472: `_area` 
+- 477: SCREEN (data)
+- 480: `portals` What the camera sees through openings: [(space, opening, screen polygon, depth)], room behind room (up to ¦ `depth` openings deep). space is a room or 'outside'.
+- 513: `house` Draw the set through `cam`: every space seen through an opening first (deepest first), each clipped to its ¦ opening, then the camera's own room over them. paint(img, cam, space) draws a space (default plain_room).
+- 531: `portal_faults` Rule 2's check on the real picture: in each shot (at `per_shot` moments), every opening on screen shows ¦ something (more than one flat colour inside it), never a flat fill. Needs PLAN and cam_for(t) with a Cam.
+- 595: _STATIC (data)
+- 598: `_excluded` 
+- 602: `_thing_solid` A THING as one solid: an axis box, or (turned off the axes) a rounded box laid as a thick card.
+- 625: `_door_leaf_solid` 
+- 645: `solids` Rule 5: the set's solids at time t as audit Things (kind 'set'): every wall cut round its openings (pieces by ¦ an opening named as its frame), every THING, every door leaf at film.door_angles(t) ({name: degrees}, 0 = shut). Leaves out what SET_EXCLUDE names (each with its reason) and anything solid=False in the plan.
+- 684: `solids_faults` What rule 5 needs and a film lacks, said out loud (never skipped in silence).
+- 699: `sketch` Each shot's camera on the plain set (plain_room), the portals at work, on one sheet.
 
 ## sitting.py (313 lines)
 - 1: (the file) sitting: the sitting kit (Sam, 7 Nov: "the full gamut of sitting animation"; plan in notes/sitting-kit.md). PARTS: one module in 3 files (cost-spike fix 5c; parts.py runs them inside sitting, so setters reach all): sitting_b.py (specs); sitting_c.py (checks). Import sitting, never a part; touch.py NAME gives the file and line. MAP - Seat, Desk: the seat and desk measured once (person units: 1 unit = 1.52 mm; floor at 928 below the standing neck). Kinds: office (swivels, reclines), armchair (low, deep, arms, the cushion gives), stool (no back). Each draws itself from all five views, split into what is beyond the person ('pre') and what is nearer ('mid'). - Spec -> realize(): a pose is a few numbers (lean, lift off the seat, forward travel dz, feet on the floor, each hand's target in the body's frame, resting arms laid on a surface). Moves interpolate specs, never joints, so the arms are solved fresh each drawing and keep their length. - POSES: upright (hands on thighs), hands_folded (forearms on the desk; Vance, line 1), lean_in (elbows on the desk, hands together), lean_back (chair reclined, hands behind the head), lean_back_belly, armrests (armchair). - MOVES (12 drawings a second; DUR): stand_up, sit_down (and a 'plonk'), lean_back_move, idle (the moving hold), gesture (any moves.pose gesture from the seat). - PART 2 (8 Nov): legs placed by their ankles (spec 'ankle', 'on' = what each foot rests on). POSES add cross, knee over knee; cross, ankle on knee; feet up; perch, chair edge; perch, desk corner (Seat('desk')); slump. MOVES add cross_legs (and uncross: u played backwards), feet_up_move, feet_down_move ('snap'), scoot_to_perch, slump_move ('collapse'), swivel (draw him at spec['yaw'], head at spec['head_yaw']; the desk stays put). part2_moves() lists them. - CHECKS: check_frame (hips on the seat, feet on their surface, legs reach and bend the right way, resting arms on their surface, the chair follows the lean) with check_legs (nothing through the seat, desk or other leg) and check_back (back on, or clear of, the chair back); check_no_sink (rule 80), check_balance, check_desk_still; run over every pose and move by audit(). - python3 source/sitting.py sheet OUT.jpg [2] | refs OUT.jpg [2] | clips OUT_DIR | clips2 OUT.mp4 | audit Front on (rule 38) the knees and lap show: realize() sets j['lap'] and views.leg draws the thigh over the shin with a round knee (rule 80). Old films keep moves.seated; new films use this kit.
@@ -5548,15 +5552,15 @@
 - 15: `top` A top made over the bent body b (rig.Body) in pose, J its joints (rig.Pose.joints). spec keys: ¦ thick cloth thickness over the skin bridge loose cloth spans hollows narrower than this (0: follows the body closely) smooth and hides bumps smaller than this drape how steeply it tucks back in under an overhang (the bust); None: no drape hem how far below the hips' joint it ends; cuff: how far past the wrist the sleeves end collar ('roll', [(height, ring radius, tube radius), ...]) or ('crew', opening radius, band radius) voxel Returns (lo, d, voxel, part) with part 0 body, 1 right sleeve, 2 left sleeve.
 - 123: `bottoms` Slim trousers (or tights) from under the top's hem down to `lowest` (metres above the floor).
 
-## coachcheck.py (137 lines)
-- 1: (the file) coachcheck: does the work coach's drawn acting carry her acting-list rows? (Sam, 3 Dec: "ensure acting notes are nailed first time"). actcheck cannot see her: her typing hands sit at the frame's bottom edge (its hand end never moves: travel 0.00) and her head only tilts. So each row is measured from the film's own settings, per word. MAP 'stare' eyes on him through the line, no typing, a firm nod on its `lands` word; 'blink': blinks a minute rows ... film.COACH_ROWS: dict(line, kind, why, [lands]) where kind is 'mouse' hand on the mouse: no typing taps, head still allowed to tilt 'type' typing taps a second at least TAPS_MIN on both hands (hand lift of at least TAP_MIN units) 'look' her eyes move at least LOOK_MIN to the screen on the word and are back on the monitor after 'take' her hand carries the note at least TAKE_MIN px (film.take_measure) and holds it from the take to the drop head ... every talking row: the head tilts (roll swing in degrees) or dips (nod 0..1) by at least HEAD_MIN python3 source/coachcheck.py FILM
-- 28: `_window` 
-- 33: `_head` 
-- 39: `_hand_ys` 
-- 47: `_taps` Taps a second on the busier hand: dips of the hand of at least TAP_MIN units below its own resting height.
-- 62: `row` 
-- 124: `faults` 
-- 128: `main` 
+## coachcheck.py (143 lines)
+- 1: (the file) coachcheck: does the work coach's drawn acting carry her acting-list rows? (Sam, 3 Dec: "ensure acting notes are nailed first time"). actcheck cannot see her: her typing hands sit at the frame's bottom edge (its hand end never moves: travel 0.00) and her head only tilts. So each row is measured from the film's own settings, per word. MAP 'stare' eyes on him through the line (or `span`), no typing, a firm nod on its `lands` word if it has one; 'blink': blinks a minute rows ... film.COACH_ROWS: dict(line, kind, why, [lands]) where kind is 'mouse' hand on the mouse: no typing taps, head still allowed to tilt 'type' typing taps a second at least TAPS_MIN on both hands (hand lift of at least TAP_MIN units) 'look' her eyes move at least LOOK_MIN to the screen on the word and are back on the monitor after 'take' her hand carries the note at least TAKE_MIN px (film.take_measure) and holds it from the take to the drop head ... every talking row: the head tilts (roll swing in degrees) or dips (nod 0..1) by at least HEAD_MIN python3 source/coachcheck.py FILM
+- 29: `_window` 
+- 36: `_head` 
+- 42: `_hand_ys` 
+- 50: `_taps` Taps a second on the busier hand: dips of the hand of at least TAP_MIN units below its own resting height.
+- 65: `row` 
+- 130: `faults` 
+- 134: `main` 
 
 ## codemap.py (25 lines)
 - 1: (the file) A map of a big film file: every top-level def and class with its line number and first docstring line, so a note can be answered by reading the right 40 lines instead of searching 3,000. Usage: python3 source/codemap.py FILE (a path, or just the name: `whale`, `whale.py` and `source/whale.py` all work, from any folder).
@@ -13315,11 +13319,12 @@
 - 777: `copies_in_a_group` Job K (Sam: Y, 10 Nov): two people drawn from one copy in one frame are flagged (Ad-Vanced Notice's officers ¦ before they were varied); a varied pair passes; COPIES_OK lets a meant pair through.
 - 806: `lopsided_invented_only` Job K 5 (Sam: Y, 11 Nov): an invented person can be drawn a touch uneven (brow, mouth corner, side hair); ¦ a likeness head never is. Since the one-route kit (20 Nov) the film that taught it (Vance's advert) draws from its bookmark, so this draws with today's people kit: an invented Milburn face (the goth) changes a little when lopsided, Andy and Kemi on the house head (likenesses) not at all.
 
-## kittests_screen.py (111 lines)
-- 1: (the file) kittests_screen: the screen's acting check (screencheck.py; DWP'd, Sam's 30 Nov "ensure acting notes are nailed first time ... you quickly forgot about them or underdid them"). MAP screen_acting() .. the check passes DWP'd's keyed screen rows, and catches the first drafts a viewer would not read: the pleading hands hanging at the lap, the shrug's hands out of the single's picture, the note held in one hand with the other hidden behind the lid, an explaining hand whose elbow folds under the house rule's 25 degrees, and a row left un-keyed legs_gap_see_through() the gap between the screen's shins stays open (Sam, 3 Dec; solid_seat.painted_faults) shoulder_cap_seen() .. the coach's shoulder caps are caught (handcheck.cap_faults) and gone (Sam, 3 Dec)
-- 16: `screen_acting` Each first draft of chat 5 passed a hands-moved-and-in-picture measure yet read wrong at phone size; the check ¦ must now flag every one, and pass the drawn rows.
-- 56: `legs_gap_see_through` DWP'd chat 8 (Sam, 3 Dec: "the gap between the screen character's legs has been filled in the same colour of ¦ his trousers. It should be see-through, as there's nothing there"). The bare legs' hole filling (for the mesh's pinholes) filled the closed gap between his shins. solid_seat.painted_faults must flag the old filling (every hole filled) on the two-shot, and pass the drawing now (the gap open).
-- 78: `shoulder_cap_seen` DWP'd chat 8 (Sam, 3 Dec: the coach three-quarter, "a clear barrier between the shoulder and the torso"). Two ¦ causes: the desk's 80-odd perforation holes, drawn between her body and her arms, pushed her jumper out of the arm's 80-long memory (limbs.BIG_ONLY), so the near arm joined nothing; and the far arm, drawn behind her, had the jumper's outline run over its shoulder top (dwpd: forward arms drawn over, j['over']). handcheck.cap_faults must catch both old drawings (seam_faults saw only the first) and pass the two-shot now.
+## kittests_screen.py (130 lines)
+- 1: (the file) kittests_screen: the screen's acting check (screencheck.py; DWP'd, Sam's 30 Nov "ensure acting notes are nailed first time ... you quickly forgot about them or underdid them"). MAP screen_acting() .. the check passes DWP'd's keyed screen rows, and catches the first drafts a viewer would not read: the pleading hands hanging at the lap, the shrug's hands out of the single's picture, the note held in one hand with the other hidden behind the lid, an explaining hand whose elbow folds under the house rule's 25 degrees, and a row left un-keyed legs_gap_see_through() the gap between the screen's shins stays open (Sam, 3 Dec; solid_seat.painted_faults) shoulder_cap_seen() .. the coach's shoulder caps are caught (handcheck.cap_faults) and gone (Sam, 3 Dec) bin_in_front_of_chair() the bin nearer than her chair is drawn over it, and the cover sees it (Sam, 3 Dec)
+- 17: `screen_acting` Each first draft of chat 5 passed a hands-moved-and-in-picture measure yet read wrong at phone size; the check ¦ must now flag every one, and pass the drawn rows.
+- 57: `legs_gap_see_through` DWP'd chat 8 (Sam, 3 Dec: "the gap between the screen character's legs has been filled in the same colour of ¦ his trousers. It should be see-through, as there's nothing there"). The bare legs' hole filling (for the mesh's pinholes) filled the closed gap between his shins. solid_seat.painted_faults must flag the old filling (every hole filled) on the two-shot, and pass the drawing now (the gap open).
+- 79: `shoulder_cap_seen` DWP'd chat 8 (Sam, 3 Dec: the coach three-quarter, "a clear barrier between the shoulder and the torso"). Two ¦ causes: the desk's 80-odd perforation holes, drawn between her body and her arms, pushed her jumper out of the arm's 80-long memory (limbs.BIG_ONLY), so the near arm joined nothing; and the far arm, drawn behind her, had the jumper's outline run over its shoulder top (dwpd: forward arms drawn over, j['over']). handcheck.cap_faults must catch both old drawings (seam_faults saw only the first) and pass the two-shot now.
+- 116: `bin_in_front_of_chair` DWP'd (Sam, 3 Dec: "This bin is clipping through the bottom of the chair -- why not noticed?"). The bin stands ¦ nearer the camera than the coach's chair but was painted first, so the chair's feet were painted over it; the cover never saw the bin (a film's own set piece, drawn by sets.draw_parts, was not recorded). The cover must now flag the old order (bin first) on the two-shot, and pass the drawing now (bin after her).
 
 ## kittests_store.py (322 lines)
 - 1: (the file) kittests_store: the tool audit's tests (Sam, 2 Dec 2026: only the newest tools for new films; old things moved to the store, never deleted; notes/tool-audit-list.md). MAP audiokit_same_as_mossad_audio() .. the kit's sound file gives exactly the sound of the finished film's file it was copied from (load, line, speech, pauses, master, limit_check, write_wav) new_film_kit_loads_no_old_film() .. the template, voices.py and signoff.py load no finished film's own file (the template loaded Mossad's two files until 3 Dec); the old template is caught caption_scale_without_old_film() .. a caption on a full-size picture is drawn at the picture's scale with no old film loaded (it read Burnham's film file for its scale: small, at the top)
