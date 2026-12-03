@@ -22,3 +22,9 @@ Hiya. Initial thoughts. Very good. Can the screen sit up a bit more at the begin
 ### 2026-12-03T18:08:47
 Can the screen please look up hopefully and make its arms freeze on "You have cookies"? The piece of paper floats in midair for a little bit during the exchange with nobody holding onto it, and I would also like her to throw it quite violently into the waste paper basket. In fact, she can scrunch it up and then violently throw it into the waste paper basket.
 
+### 2026-12-03T18:10:27
+have her stop typing when she's giving her verdict at the end, staring right at him at that point. When he holds out the paper, his right arm is bent slightly in the wrong direction, when it needs to be bent in the opposite direction. And also throughout the video, his left arm, as in our left, not his left, sorry, has a stray line at the elbow.
+
+### 2026-12-03T18:10:43
+Make sure that she occasionally blinks as well. Okay, read all of the above messages and get going.
+
