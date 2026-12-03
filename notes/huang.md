@@ -34,3 +34,5 @@
    3 Dec): not caused here; it needs its own look (head nods sized from distance), named for the next chat.
 5. Also red before this chat (checked on 3d335b9d): huw_closed_mouth_level. Red in the same run, an older film's own
    script test (Disgraced's lines and gestures), nothing this chat touched: disgraced_animatic3_beats.
+6. Red in the same run: places_from_a_description (sets differ by ~1% of pixels). No set code was changed in this
+   chat; NOT re-run on the old version to prove it was already red (cost): the next chat should check it.
