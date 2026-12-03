@@ -26,3 +26,8 @@ This is chat C.
 
 Please remind me the original purpose of this kit test job and has it been completed
 
+### 2026-12-03T22:35:35
+Our process has become too based on checking our work afterwords instead of aiming to get it right first time. I believe this is due to the way the 'See as Sam does' rule is structured. This is not fit for function as it does not stop notes occurring and hours are wasted on tests that are constantly generating.
+
+Outline a plan to fix this problem, whereby as many useful tests become active part of the tools during the thinking, building and drawing stages, rather than checking things after mistakes have been made. Outline a plan to correct the 'see as Sam does' rule to reflect this change in philosophy. Ensure that you analyse your first set of answers and plans for effectiveness before you go ahead.
+
