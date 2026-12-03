@@ -2,6 +2,7 @@
 
 MAP
   bob_face_tipped() her face shows on a tipped turned head (chat 7)
+  grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
   solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
                  are flagged for a new film (hair3d.flat_hair)
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
@@ -81,3 +82,51 @@ def solid_haircut():
     sp['kit_house']['cut'] = cut
     ok = bool(old) and not new
     return ok, f'old flat pieces flagged: {bool(old)}; solid cut: {new or "fine"}'
+
+
+def _grin_lines(sp, s):
+    """The share of the drawn mouth (front, person scale s) that is outline or lip line: not teeth, not the dark
+    inside. Returns (share, teeth share)."""
+    import numpy as np
+    import cv2
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    B.SS = 1
+    t = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+    V.person(t, B.Cam(1.0, 540, 960), 540, 1500 - 928 * s * 0.25, s, dict(sp), 0.0, 0)
+    a = np.asarray(t.convert('RGB')).astype(int)
+    sk = (np.abs(a - np.array(sp['skin'])).sum(2) < 30).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(sk)
+    face = np.zeros_like(sk)
+    cs, _ = cv2.findContours((lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(face, cs, -1, 1, -1)
+    ys = np.nonzero(face.any(1))[0]
+    band = np.zeros_like(sk)
+    band[int(ys.min() + 0.68 * (ys.max() - ys.min())):int(ys.min() + 0.92 * (ys.max() - ys.min()))] = 1
+    m = cv2.erode(cv2.dilate(((face > 0) & (sk == 0) & (band > 0)).astype(np.uint8), np.ones((3, 3))), np.ones((3, 3)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    mm = lab == 1 + np.argmax(st[1:, 4])
+    teeth = (mm & (a.min(2) > 230)).sum()
+    lines = (mm & (a.min(2) < 230) & (np.abs(a - [70, 26, 30]).sum(2) >= 40)).sum()
+    return lines / mm.sum(), teeth / mm.sum()
+
+
+@test
+def grin_small_same():
+    """Sam on Jensen's cast v2 (3 Dec): "why does the lower mouth look too wide and weird? Upper one looks okay." The
+    house's lines shrink slower than the drawing, so on the full figure the grin's outline and top lip took twice the
+    close-up's share of the mouth (24% against 11%) and covered the teeth: a flat wide band. Nothing compared a face
+    part between the close-up and the full figure. A new film's grin (grin_scaled) must keep its lines' share within
+    1.7 times the close-up's on the full figure; the old way must be caught."""
+    import people as PE
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    assert sp['kit_house'].get('grin_scaled'), 'a new film grin keeps its look small (people.install)'
+    near, _ = _grin_lines(sp, 2.6)
+    new, _ = _grin_lines(sp, 0.75)
+    sp['kit_house']['grin_scaled'] = False
+    old, _ = _grin_lines(sp, 0.75)
+    ok = new <= 1.7 * near < old
+    return ok, f'lines share: close-up {near:.0%}, full figure now {new:.0%}, the old way {old:.0%}'

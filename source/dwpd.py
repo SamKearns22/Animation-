@@ -74,6 +74,10 @@ def _clock():
 LINES = _clock()
 # script lines 3a/3b are one line in Sam's script, split for shots 1b and 2; line 11 gets the drop after it
 _L = dict(zip(KEYS, LINES))
+for _ln in LINES:                                   # the talking stretches (seconds into the line): caption timing
+    if '_stretches' not in _ln:
+        import audiokit as _MA
+        _ln['_stretches'] = _MA.pauses(_ln['_voice'], 0.18) if _ln.get('_voice') is not None else [(0.0, _ln.get('_dur', 1.0))]
 DROP = _L['11']['end'] + DROP_AFTER               # the note into the bin (11's stage direction)
 DUR = round(_L['12']['end'] + 1.2, 2)
 
@@ -545,6 +549,15 @@ def _coach_pose(cam, t):
     return sp, j, x, y, kk, yaw
 
 
+PIECE_FIX = {}               # {line n: {piece index: seconds}} only where a take needs it
+
+
+def caption_at(t):
+    """Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style)."""
+    import subtitles as SUB
+    return SUB.caption_at(LINES, t, PIECE_FIX)
+
+
 def take_measure():
     """For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each end."""
     import dwpd_note as N
@@ -715,5 +728,16 @@ if __name__ == '__main__':
     elif a[:2] == ['wav', a[1] if len(a) > 1 else '']:
         import audiokit as AK
         AK.write_wav(a[1], soundtrack())
+    elif a[:1] == ['final']:          # clips, the animatic (--small) and the final: the engine, as every film does
+        import audiokit as AK
+        import film_engine as E
+        small = '--small' in a
+        E.render(FILM, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=DUR,
+                 picture=picture, overlay=lambda img, t: img, shot_of=shot_at,
+                 sound=soundtrack, write_wav=AK.write_wav,
+                 set_ss=lambda v: setattr(_setup()['B'], 'SS', v), crf=26 if small else 20, reuse='--reuse' in a,
+                 redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
+                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None,
+                 stamp=False if '--nostamp' in a else None)
     elif a[:1] != ['looks']:
         raise SystemExit(__doc__)

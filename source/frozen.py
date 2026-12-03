@@ -23,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 PIECES = {   # film: [(shared source, the film's own copy)]
     'huang': [('hair3d.py', 'huang_hair3d.py'),
-              ('people_famous.py:leather_top,leather_back,B_lt', 'huang_jacket.py')],
+              ('people_famous.py:leather_top,leather_back,B_lt', 'huang_jacket.py'),
+              ('faces.py:GRIN_REF,house_mouth', 'huang_mouth.py')],
 }
 
 
@@ -39,6 +40,8 @@ def _source(spec):
     imports = [ast.get_source_segment(src, n) for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
     bodies = {n.name: '\n'.join(lines[n.lineno - 1:n.end_lineno]) for n in tree.body
               if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name in want}
+    bodies.update({n.targets[0].id: '\n'.join(lines[n.lineno - 1:n.end_lineno]) for n in tree.body   # a constant
+                   if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in want})
     missing = [w for w in want if w not in bodies]
     if missing:
         raise SystemExit(f'frozen: {path} has no {", ".join(missing)}')
