@@ -1,0 +1,21 @@
+{
+ "film": "catalogue-finder-job",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-03",
+   "chat": "1X7eM67H",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKQyuw1u8anh1X7eM67H",
+   "src": "app",
+   "usd": 5.89,
+   "cost": 1.61,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
+  }
+ ],
+ "checks": {}
+}

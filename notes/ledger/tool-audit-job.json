@@ -25,78 +25,82 @@
    "stage": "process",
    "account": "C",
    "model": "opus",
-   "steps": 113,
-   "hist_k": 189,
+   "steps": 195,
+   "hist_k": 269,
    "kinds": {
-    "tool search": 22.8,
-    "whole-file .py read": 2.3,
-    "page.py": 0.3,
-    "renders": 2.4,
-    "pictures": 0.1,
-    "reading notes": 1.0,
-    "reading chat records": 1.1,
-    "small shell commands (listing, moving, copying)": 1.7,
-    "running checks and tools": 2.2,
-    "reading guides": 0.9,
-    "edit results": 0.6,
+    "tool search": 17.1,
+    "whole-file .py read": 1.3,
+    "page.py": 0.1,
+    "renders": 1.8,
+    "pictures": 0.2,
+    "reading notes": 0.5,
+    "reading chat records": 0.7,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "running checks and tools": 1.5,
+    "reading guides": 0.4,
+    "edit results": 0.7,
     "app tools (chats, files sent)": 0.7,
     "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 30.7,
-    "messages and reminders": 22.6,
-    "start-up reading": 10.6
+    "reading kit code": 0.1,
+    "messages and reminders": 42.9,
+    "Claude's words (thinking and writing)": 25.1,
+    "start-up reading": 5.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 74,
-    "whole-file .py read": 3,
+    "tool search": 130,
+    "whole-file .py read": 4,
     "page.py": 1,
     "routine": 0,
-    "renders": 3,
-    "pictures": 1,
-    "other": 23
+    "renders": 7,
+    "pictures": 2,
+    "other": 40
    },
    "split": {
-    "usd": 6.1743,
-    "total": 6.1743,
+    "usd": 12.7124,
+    "total": 12.7124,
     "floor_k": 41,
     "blocks": {
-     "new writes": 38.4,
-     "carried history": 25.9,
-     "Claude's words": 23.1,
-     "start-up floor": 12.6
+     "carried history": 38.1,
+     "new writes": 36.9,
+     "Claude's words": 18.8,
+     "start-up floor": 6.1
     },
     "origins": {
-     "Claude's words": 36.8,
-     "messages and reminders": 27.1,
-     "result: tool search": 15.9,
-     "start-up floor": 12.7,
-     "result: other": 6.1,
-     "result: whole-file .py read": 0.9,
-     "result: page.py": 0.2,
+     "messages and reminders": 49.8,
+     "Claude's words": 29.1,
+     "result: tool search": 10.2,
+     "start-up floor": 6.2,
+     "result: other": 3.7,
+     "result: whole-file .py read": 0.4,
+     "result: pictures": 0.3,
      "Claude's edits": 0.2,
+     "result: page.py": 0.1,
      "result: renders": 0.1
     },
     "named": {
-     "the app's notices and reminders": 18.4,
-     "thinking": 13.1,
-     "start-up reading (rules, tools, first files)": 12.7,
-     "writing code": 10.9,
-     "our hooks (start-up, checks after each step)": 8.6,
-     "commands": 6.9,
-     "reading notes": 5.3,
-     "writing notes": 5.1,
-     "reading guides": 5.0,
-     "reading kit code": 4.1,
-     "running checks and tools": 2.9,
-     "small shell commands (listing, moving, copying)": 2.1,
-     "reading chat records": 1.7,
-     "start-up and handover tools": 1.0,
-     "messages to Sam": 0.8,
-     "tool lookups": 0.4,
+     "our hooks (start-up, checks after each step)": 34.3,
+     "the app's notices and reminders": 15.2,
+     "thinking": 10.2,
+     "writing code": 8.2,
+     "start-up reading (rules, tools, first files)": 6.2,
+     "commands": 5.9,
+     "reading kit code": 3.8,
+     "writing notes": 3.6,
+     "reading notes": 2.7,
+     "reading guides": 2.4,
+     "running checks and tools": 1.5,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "messages to Sam": 1.2,
+     "reading chat records": 1.1,
+     "start-up and handover tools": 0.7,
+     "tool lookups": 0.5,
+     "looking at pictures": 0.3,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.3,
      "app tools (chats, files sent)": 0.2,
      "renders": 0.2,
-     "git and saving": 0.1,
-     "background-job notices": 0.1
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -121,8 +125,658 @@
       0.0092
      ]
     ],
-    "base_pct": 13.4
+    "base_pct": 11.3
    }
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "a5f57368",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.55,
+   "src": "estimate",
+   "sid": "session_01U3pKQyuw1u8anh1X7eM67H",
+   "steps": 75,
+   "hist_k": 184,
+   "kinds": {
+    "tool search": 30.6,
+    "whole-file .py read": 0.4,
+    "renders": 1.1,
+    "reading notes": 0.9,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "running checks and tools": 2.5,
+    "tool lookups": 0.1,
+    "reading kit code": 0.2,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 29.0,
+    "messages and reminders": 28.5,
+    "start-up reading": 6.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 57,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 15
+   },
+   "split": {
+    "usd": 5.6777,
+    "total": 5.6777,
+    "floor_k": 41,
+    "blocks": {
+     "new writes": 42.3,
+     "Claude's words": 26.7,
+     "carried history": 22.9,
+     "start-up floor": 8.1
+    },
+    "origins": {
+     "Claude's words": 37.7,
+     "messages and reminders": 37.0,
+     "result: tool search": 15.9,
+     "start-up floor": 8.1,
+     "result: other": 1.4
+    },
+    "named": {
+     "our hooks (start-up, checks after each step)": 20.8,
+     "writing code": 19.0,
+     "the app's notices and reminders": 16.1,
+     "thinking": 14.1,
+     "start-up reading (rules, tools, first files)": 8.1,
+     "reading notes": 4.7,
+     "commands": 4.0,
+     "running checks and tools": 3.9,
+     "reading kit code": 3.1,
+     "reading guides": 2.6,
+     "start-up and handover tools": 1.5,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "messages to Sam": 0.5,
+     "git and saving": 0.2,
+     "background-job notices": 0.1,
+     "tool lookups": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 9,
+    "work_pct": 0.12,
+    "reads": [
+     [
+      "guides/kit-catalogue.md",
+      4.5,
+      0.0689
+     ],
+     [
+      "source/catalogue.py",
+      2.4,
+      0.0351
+     ],
+     [
+      "notes/archive/patriots5-kit-found.md",
+      2.1,
+      0.0301
+     ],
+     [
+      "source/kitfilm.py",
+      1.7,
+      0.0249
+     ],
+     [
+      "notes/tool-audit-job.md",
+      1.3,
+      0.021
+     ]
+    ],
+    "base_pct": 9.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "film notes": 8,
+     "other": 5,
+     "shared:catalogue.py": 14,
+     "guides": 4,
+     "shared:places_parts.py": 2,
+     "shared:places_yard.py": 1,
+     "shared:disgraced.py": 2,
+     "shared:patriots5_cell.py": 1,
+     "shared:kittests_health.py": 3,
+     "shared:handover.py": 7,
+     "shared:ledger.py": 1,
+     "shared:places_rooms.py": 3,
+     "shared:kittests.py": 2,
+     "shared:stepup.py": 1,
+     "shared:kitfilm.py": 1,
+     "shared:toolhealth.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "git status --short | head && git branch --show-current && git log --oneline -1 &",
+      "",
+      5275
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git checkout -q --detach origin/claude/create-claude-md-oe8z4g && git merge -q -",
+      "",
+      1576
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "git show origin/claude/tool-audit-chat2:notes/tool-audit-job.md | sed -n '/Where",
+      "",
+      1759
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/tool-audit-job.md",
+      "PROOF_LINE",
+      "",
+      271
+     ],
+     [
+      4,
+      "other",
+      "shared:catalogue.py",
+      "guides/kit-catalogue.md source/catalogue.py source/kitfilm.py",
+      "ls source | head -80 | tr '\\n' ' '; echo; wc -l guides/kit-catalogue.md; sed -n ",
+      "",
+      18122
+     ],
+     [
+      5,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/kitfilm.py",
+      "def \\|^[A-Z_]* =\\|SAME\\|faults",
+      "",
+      2714
+     ],
+     [
+      6,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/kitfilm.py",
+      "sed -n 36,88p source/catalogue.py; sed -n 175,238p source/catalogue.py; sed -n 1",
+      "",
+      13422
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-kit-found.md source/data",
+      "^source/data\\|kittest\\|bench",
+      "",
+      8226
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^| [^|]\\{0,90\\}",
+      "",
+      10068
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "guides/kit-catalogue.md story/disgraced-places.txt",
+      "disgrac\\|patriots5\\|dwp\\|huw",
+      "",
+      8253
+     ],
+     [
+      10,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places_rooms.py source/places_outside.py source/pl",
+      "^+.*KINDS\\[\\|^+    '[a-z ]*': ",
+      "",
+      3987
+     ],
+     [
+      11,
+      "other",
+      "shared:places_yard.py",
+      "source/places_yard.py source/*.py",
+      "def \\|^    '",
+      "",
+      2115
+     ],
+     [
+      12,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places_rooms.py source/places_outside.py source/pl",
+      "^@@C\\|^+def \\|^+KINDS\\|^+    KINDS\\|^+.*KINDS\\[",
+      "",
+      4188
+     ],
+     [
+      13,
+      "other",
+      "shared:disgraced.py",
+      "source/places*.py source/*.py story/huwbris* notes/huwbris* source/disgraced.py",
+      "^def painting\\|^def _grated_window\\|^def outer_wall\\|^def plan_room\\|^def solid\\",
+      "",
+      3619
+     ],
+     [
+      14,
+      "other",
+      "shared:patriots5_cell.py",
+      "guides/kit-catalogue.md story/facetool-people.txt source/patriots5_cell.py",
+      "^| [^|]\\{0,140\\}",
+      "",
+      1342
+     ],
+     [
+      15,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/kittests*.py guides/film-quality-rules.md",
+      "catalogue",
+      "",
+      3481
+     ],
+     [
+      16,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittest*.py",
+      "^TESTS\\|^ALL\\|register\\|def main",
+      "",
+      4106
+     ],
+     [
+      17,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "hand\\|stage",
+      "",
+      1025
+     ],
+     [
+      18,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 1140,1200p source/handover.py; sed -n 1485,1560p source/handover.py",
+      "",
+      8238
+     ],
+     [
+      19,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "stage end\\|stage_end\\|'done'\\|stages_done\\|def castsheet_faults\\|def shared_faul",
+      "",
+      2350
+     ],
+     [
+      20,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/job-packs.md",
+      "def shared_faults",
+      "",
+      2816
+     ],
+     [
+      21,
+      "other",
+      "shared:ledger.py",
+      "guides/film-quality-rules.md source/ledger.py source/kitfilm.py",
+      "^28\\.\\|rule 28\\|\\*\\*28",
+      "",
+      2047
+     ],
+     [
+      22,
+      "other",
+      "shared:places_rooms.py",
+      "notes/disgraced.md notes/patriots5.md notes/dwpd.md notes/*.md source/places_roo",
+      "@kind(",
+      "",
+      2312
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-kit-found.md notes/archive notes/patriots5.md notes/arch",
+      "^- \"",
+      "",
+      1677
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-notes.md notes/patriots5.md",
+      "^## .*[Bb]rief",
+      "",
+      257
+     ],
+     [
+      26,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^| ",
+      "",
+      660
+     ],
+     [
+      27,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "sed -n 1,33p source/catalogue.py; python3 -c \"import spacy\" 2>&1; python3 -c \"im",
+      "",
+      2060
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "REQ\\|P5 ",
+      "",
+      3199
+     ],
+     [
+      30,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "People from a description\\|Moves from the acting list\\|Sitting kit (8\\|Crowd\\|cr",
+      "",
+      2032
+     ],
+     [
+      31,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      ", ",
+      "",
+      3734
+     ],
+     [
+      32,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "REQ\\|P5 ",
+      "",
+      1090
+     ],
+     [
+      33,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "blessed|places'",
+      "",
+      1279
+     ],
+     [
+      35,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "^Y",
+      "",
+      472
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "story/dwpd-people.txt source/*.py",
+      "^def night_room\\|^def moon_behind\\|^def sky_mask\\|^def opening_mask",
+      "",
+      4736
+     ],
+     [
+      38,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/kittests*.py",
+      "__main__",
+      "",
+      378
+     ],
+     [
+      39,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/... story/... notes/... FILM_render/_story/_eyecheck ",
+      "python3 - <<'EOF' p='source/catalogue.py'; s=open(p).read() old='''def faults():",
+      "",
+      1383
+     ],
+     [
+      42,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py story/brexit-is-done-people.txt source/brexit_is_done_act",
+      "kind('plan room'\\|kind('solid'",
+      "",
+      3048
+     ],
+     [
+      43,
+      "other",
+      "shared:places_rooms.py",
+      "story/brexit-is-done-people.txt guides/kit-catalogue.md source/places_rooms.py s",
+      "^# [a-z]*:",
+      "",
+      520
+     ],
+     [
+      44,
+      "other",
+      "shared:handover.py",
+      "guides/kit-catalogue.md source/handover.py source/catalogue.py source/kittests_h",
+      "catalogue_faults",
+      "",
+      131
+     ],
+     [
+      45,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests.py source/data",
+      "kittests_health\\|def run\\|import",
+      "",
+      1980
+     ],
+     [
+      46,
+      "other",
+      "shared:kittests_health.py",
+      "source/data/catalogue-find source/data/catalogue-find/catalogue-27nov.md source/",
+      "mkdir -p source/data/catalogue-find && cp /tmp/claude-0/sp/cat-27nov.md source/d",
+      "",
+      465
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "date; cat /etc/timezone 2>/dev/null; cd /home/user/Animation- && git status --sh",
+      "",
+      228
+     ],
+     [
+      49,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py notes/archive/ notes/archive/patriots5-notes.md source/data/",
+      "python3 - <<'EOF' p='source/catalogue.py'; s=open(p).read() old=\"\"\" try: title =",
+      "",
+      952
+     ],
+     [
+      50,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/data/catalogue-find/cases.json source/kittests.py",
+      "python3 - <<'EOF' p='source/catalogue.py'; s=open(p).read() old=\"\"\" keys = {film",
+      "",
+      637
+     ],
+     [
+      51,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for f in stepup unison whophotos; do echo \"== $f\"; python3 -c \" import ast;d=ast",
+      "",
+      1724
+     ],
+     [
+      52,
+      "other",
+      "shared:stepup.py",
+      "guides/kit-catalogue.md source/stepup.py source/patriots5_cell.py source/unison.",
+      "python3 - <<'EOF' p='guides/kit-catalogue.md'; L=open(p).read().split('\\n') i=ne",
+      "",
+      198
+     ],
+     [
+      53,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kitfilm.py'; s=open(p).read() old=\"\"\" for w in brief",
+      "",
+      1480
+     ],
+     [
+      54,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py guides/kit-catalogue.md",
+      "climb step",
+      "",
+      1315
+     ],
+     [
+      56,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py 2>&1 | tail -6",
+      "",
+      701
+     ],
+     [
+      57,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/data/catalogue-find/ guides/kit-catalogue.md source/m",
+      "STOPs a build chat",
+      "",
+      37
+     ],
+     [
+      60,
+      "other",
+      "shared:handover.py",
+      "guides/job-packs.md source/handover.py notes/catalogue-finder-job.md",
+      "tool job\\|handover.py end",
+      "",
+      203
+     ],
+     [
+      61,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 114,140p guides/job-packs.md",
+      "",
+      1718
+     ],
+     [
+      62,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "catalogue",
+      "",
+      1758
+     ],
+     [
+      63,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^def packs_reach",
+      "",
+      1723
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "notes/*.md",
+      "^Kind: film\\|Kind: film",
+      "",
+      43
+     ],
+     [
+      69,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/catalogue-finder-job.md",
+      "git add -A && git commit -qm \"Tool health: the kit list search line (reach: rows",
+      "",
+      267
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "handover.py end",
+      "",
+      9
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -142,6 +796,18 @@
   {
    "date": "2026-12-02",
    "spent": 2.3
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 4.1
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 4.1
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 5.65
   }
  ]
 }

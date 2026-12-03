@@ -240,6 +240,10 @@ def main():
         why = actcheck.gate(name[0])
         if why:
             __import__('override').refuse('finish REFUSED (acting, rule 74): ' + why)
+        import screencheck                        # the DWP screen's acting (no head for actcheck; Sam, 30 Nov)
+        why = screencheck.gate(name[0])
+        if why:
+            __import__('override').refuse('finish REFUSED (acting, rule 74): ' + why)
     film = load_film(name[0])
     if not hasattr(film, 'caption_at'):
         sys.exit(f'finish REFUSED (rule 62): {name[0]}.py has no caption_at(t), so the film would go out with no '

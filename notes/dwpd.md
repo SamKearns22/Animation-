@@ -1,22 +1,47 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 4, 2 Dec)
-- **Done chat 4:** the set in metres (dwpd_plan.py, plan check clean) and in 3D (dwpd_set.py); the film (dwpd.py: draft
-  clock, four cameras); both seated; Sam's staging ("Chat 4" below). Board sent (review/dwpd/shot-board.jpg): WAITING.
-- **Next (chat 5, Build, Opus high):** on Y: the screen's acting check (tip against LEAN, turn to her, arm change on
-  the word, per acting-list row; kittest; before the first animatic); then the moves on the draft clock (the note
-  across the desk, the drop into the bin at her right hand); the benchmark for the Jobcentre (rule 3); the set's
-  critique pack; KEEP_CLEAR and the Hook Text place before the first animatic; pose checks once moves exist.
-- **Branches named (not merged):** claude/tool-audit-chat2 (its own work); logs only: claude/nice-goodall-jm95e6,
-  claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892,
-  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9; settings trials: claude/r16-floor-all, claude/r16-floor-deny. Nothing for this film.
-- **Reminder (Sam, 2 Dec 23:30: "set reminder to restart this work at 3:30am on whatever chat it is on"):** NOT set:
-  every timing tool is on the project's block list and the safety check refused changing it; asked Sam (question 2).
-- **Open rule requests:** none. **Needs Sam:** Y or N on the board; recordings of lines 1-12; his opening text.
-- **For Claude:** people placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped
-  view, so her single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads
-  turned sizes as it stands (past 45 degrees x and z swap), the drawing reads DESK. Older notes: notes/archive/dwpd-notes.md.
+## Where things stand (handover, chat 5, 3 Dec)
+- **Done chat 5:** the screen's acting check built (screencheck.py, kittest screen_acting, stops an animatic): all
+  screen rows of the acting list keyed (dwpd.py SCREEN_ROWS), 12 of 12 pass; five arm poses drawn ("Chat 5" below).
+  Sheet: review/dwpd/screen-acting.jpg. Timed-message tool (send_later) off the block list (Sam, 3 Dec).
+- **Next (chat 6, Build, Opus high), on Sam's Y to the board:** the moves (note paper in both hands across the desk,
+  her finger-and-thumb take, the drop into the bin at her right hand); the coach's ACT_ROWS; the Jobcentre benchmark
+  (rule 3); the set's critique pack; KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41) before the
+  first animatic.
+- **Branches named (not merged):** logs only: claude/nice-goodall-jm95e6, claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
+  claude/r16-floor-all, claude/r16-floor-deny; claude/kit-test-marks (the tool audit's parallel work, its own chat).
+- **Open rule requests:** none. **Needs Sam:** Y or N on the board (asked again, question 1); question 2: dwp_screen.arm_faults
+  stays in the film (the handover's MOVE TO SHARED stop, tool audit chat 2), my pick Y; recordings of lines 1-12; his opening text.
+  Reminder (3:30am restart): the tool is back on, but 3:30 had passed when Sam said "Go" (05:30); not set.
+- **For Claude:** see "Chat 5" (screen poses: directions only, the lean swings forward hands down) and "Chat 4".
+  Older notes: notes/archive/dwpd-notes.md.
+
+## Chat 5 (3 Dec): the screen's acting
+- screencheck.py measures, through each moment's shot camera at phone size: tip in degrees and lid-top travel; arms
+  arriving ON the word (not 0.8 s early); hands inside the picture, not hidden behind the lid, raised enough to read
+  (READS); the talking rock in and back; still, sag, slump, frozen, drop; turned to her (30 deg, the staging cheat);
+  every screen row of this file's acting list keyed.
+- Poses (dwp_screen.py): explain (our-left hand, the side with room in the single), shrug (palms up just past its
+  sides), plead (both forward in front of the page's foot), chest and note redrawn (hands in front of the page).
+- Lessons kept (each first draft passed a moved-and-in-picture measure yet read wrong): pleading hands hung at the
+  lap; the shrug's hands left the single; the note's hands sat a metre apart (one at the lid's corner); the chest hands sat at the lid's
+  foot. Then the bare seated chat's checks (arm_faults, waist_gap) and the house arm rule found
+  three elbows folded under 25 degrees, the note's far forearm squashed end-on, and two hands half-cut at the
+  frame's edge (the check had measured the wrist only): all now in screencheck (every frame on camera; EDGE 75),
+  poses searched against them, two moves routed by way of a third pose (dwpd.VIA). The kittest proves each is now
+  flagged, and a row missing from SCREEN_ROWS. Not this film's: five kit tests failing before this chat too
+  (head_moves_sized_from_distance, turned_heads_for_anyone, acting_at_milburn_standard, huw_closed_mouth_level,
+  disgraced_animatic3_beats).
+- For Claude: the screen's arm poses give directions only (upper arm 188, forearm 152) and the lean swings forward
+  hands DOWN, so pose them high. The parallel bare-seated chat changes dwp_screen.py's waist: this chat changed only
+  the poses, pose_of/is_front and Rig.marks.
+
+## Chat 4 (2 Dec): For Claude
+- People placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped view, so her
+  single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads turned sizes as
+  it stands (past 45 degrees x and z swap), the drawing reads DESK.
 
 ## Exceptions
 | check | who | why | looked at full size |
@@ -130,4 +155,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.42% of a week (2026-12-02)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.97% of a week (2026-12-03)
