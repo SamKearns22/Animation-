@@ -988,81 +988,89 @@
   },
   {
    "date": "2026-12-03",
-   "chat": "105f9f64",
-   "stage": "auto",
+   "chat": "ewMPRzyX",
    "round": null,
    "notes": 0,
    "repeats": [],
-   "model": "opus",
-   "cost": 1.68,
-   "src": "estimate",
    "sid": "session_01U3pKR2ussarN73ewMPRzyX",
-   "steps": 111,
-   "hist_k": 214,
+   "src": "app",
+   "usd": 6.17,
+   "cost": 1.69,
+   "stage": "cast",
+   "account": "C",
+   "model": "opus",
+   "steps": 147,
+   "hist_k": 256,
    "kinds": {
-    "film-file search": 0.3,
-    "tool search": 31.3,
-    "whole-file .py read": 0.6,
-    "page.py": 1.2,
-    "renders": 5.0,
-    "pictures": 8.0,
-    "small shell commands (listing, moving, copying)": 0.9,
-    "edit results": 2.0,
-    "reading kit code": 0.3,
-    "Claude's words (thinking and writing)": 37.8,
+    "film-file search": 0.4,
+    "tool search": 28.0,
+    "whole-file .py read": 0.4,
+    "page.py": 0.9,
+    "renders": 5.3,
+    "pictures": 9.4,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "edit results": 1.5,
+    "tool lookups": 0.1,
+    "reading kit code": 0.2,
+    "reading chat records": 0.1,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 39.8,
     "start-up reading": 11.4,
-    "messages and reminders": 1.3
+    "messages and reminders": 1.7
    },
    "calls": {
-    "film-file search": 1,
-    "tool search": 69,
+    "film-file search": 2,
+    "tool search": 91,
     "whole-file .py read": 1,
     "page.py": 4,
     "routine": 0,
-    "renders": 7,
-    "pictures": 19,
-    "other": 9
+    "renders": 13,
+    "pictures": 25,
+    "other": 14
    },
    "split": {
-    "usd": 6.1496,
-    "total": 6.1496,
+    "usd": 8.4667,
+    "total": 8.4667,
     "floor_k": 41,
     "blocks": {
-     "carried history": 31.3,
-     "Claude's words": 30.7,
-     "new writes": 22.5,
-     "start-up floor": 15.4
+     "carried history": 37.7,
+     "Claude's words": 27.5,
+     "new writes": 20.3,
+     "start-up floor": 14.4
     },
     "origins": {
-     "Claude's words": 51.1,
-     "result: tool search": 19.3,
-     "start-up floor": 15.4,
-     "result: pictures": 9.6,
-     "messages and reminders": 1.7,
+     "Claude's words": 50.2,
+     "result: tool search": 18.8,
+     "start-up floor": 14.4,
+     "result: pictures": 11.1,
+     "messages and reminders": 2.2,
+     "result: other": 1.0,
      "Claude's edits": 0.9,
-     "result: page.py": 0.8,
-     "result: other": 0.6,
+     "result: page.py": 0.7,
      "result: film-file search": 0.5,
-     "result: renders": 0.1
+     "result: renders": 0.3
     },
     "named": {
-     "writing code": 22.6,
-     "thinking": 20.6,
-     "start-up reading (rules, tools, first files)": 15.4,
-     "reading kit code": 14.5,
-     "looking at pictures": 9.6,
-     "commands": 7.3,
-     "reading notes": 2.0,
-     "messages to Sam": 1.4,
-     "running checks and tools": 1.4,
+     "writing code": 20.9,
+     "thinking": 19.1,
+     "start-up reading (rules, tools, first files)": 14.4,
+     "reading kit code": 13.8,
+     "looking at pictures": 11.1,
+     "commands": 7.8,
+     "reading notes": 1.9,
+     "messages to Sam": 1.7,
+     "writing notes": 1.6,
+     "running checks and tools": 1.5,
+     "start-up and handover tools": 1.0,
      "renders": 0.9,
-     "small shell commands (listing, moving, copying)": 0.8,
-     "start-up and handover tools": 0.8,
-     "background-job notices": 0.6,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "reading guides": 0.5,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "background-job notices": 0.9,
+     "our hooks (start-up, checks after each step)": 0.8,
+     "reading guides": 0.6,
      "the app's notices and reminders": 0.5,
-     "tool lookups": 0.3
+     "tool lookups": 0.3,
+     "reading chat records": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -1074,761 +1082,96 @@
      [
       "source/hair3d.py",
       5.6,
-      0.1499
+      0.1864
      ],
      [
       "notes/huang.md",
       2.2,
-      0.0603
+      0.0746
      ],
      [
       "source/facehouse_c.py",
       2.2,
-      0.0509
+      0.0651
      ],
      [
       "/home/user/Animation-/references/faces/huang/01-front-stanford2026.jpg",
       1.6,
-      0.0422
+      0.0525
      ],
      [
       "/home/user/Animation-/references/faces/huang/03-threequarter-whitehouse2025.jpg",
       1.6,
-      0.0422
+      0.0525
      ],
      [
       "/home/user/Animation-/review/huang/huang-cast-v4.jpg",
       1.6,
-      0.0422
+      0.0525
      ],
      [
       "source/likeness.py",
       1.7,
-      0.0406
+      0.0518
      ],
      [
       "/tmp/claude-0/s/870829396070/scratchpad/seg.jpg",
       1.6,
-      0.0367
+      0.0471
      ],
      [
       "source/castsheet.py",
       0.9,
-      0.0224
+      0.0282
      ],
      [
       "source/kittests_bob.py",
       0.9,
-      0.0224
+      0.0282
      ],
      [
       "source/facehouse.py",
       0.9,
-      0.021
+      0.0267
      ],
      [
       "source/frozen.py",
       0.8,
-      0.0204
+      0.0256
      ],
      [
       "source/turnhead.py",
       0.8,
-      0.0197
+      0.0251
      ],
      [
       "source/views_d.py",
       0.7,
-      0.0157
+      0.0204
      ],
      [
       "source/page.py",
       0.7,
-      0.0152
+      0.0198
      ],
      [
       "guides/job-packs.md",
       0.5,
-      0.0125
+      0.0155
      ],
      [
       "story/huang-people.txt",
       0.3,
-      0.0068
+      0.0086
      ],
      [
       "source/views.py",
       0.2,
-      0.0052
+      0.0067
      ]
     ],
-    "base_pct": 13.5
-   },
-   "search": {
-    "show": 4,
-    "film": {
-     "before show": 0,
-     "miss": 1,
-     "after show": 0
-    },
-    "other": {
-     "other": 21,
-     "film notes": 2,
-     "shared:hair3d.py": 17,
-     "guides": 1,
-     "shared:castsheet.py": 1,
-     "shared:facehouse_b.py": 1,
-     "shared:frozen.py": 1,
-     "shared:kittests_bob.py": 2,
-     "shared:facehouse_c.py": 3,
-     "shared:bob3d.py": 1,
-     "shared:house_look.py": 2,
-     "shared:facepick.py": 1,
-     "shared:likeness.py": 4,
-     "shared:turnhead.py": 2,
-     "shared:views.py": 1,
-     "shared:views_d.py": 1,
-     "shared:hairfit.py": 3,
-     "shared:body.py": 1,
-     "shared:notesteps.py": 1,
-     "shared:kittests.py": 3
-    },
-    "ticked": 0,
-    "edited film code": false,
-    "list": [
-     [
-      0,
-      "other",
-      "other",
-      "",
-      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
-      "",
-      183
-     ],
-     [
-      1,
-      "other",
-      "film notes",
-      "notes/huang.md",
-      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
-      "",
-      1877
-     ],
-     [
-      2,
-      "other",
-      "film notes",
-      "notes/huang.md",
-      "wc -l notes/huang.md && sed -n '1,/Where things stand/p' notes/huang.md && sed -",
-      "",
-      6953
-     ],
-     [
-      3,
-      "other",
-      "shared:hair3d.py",
-      "guides/job-packs.md source/hair3d.py",
-      "^#",
-      "",
-      1414
-     ],
-     [
-      4,
-      "other",
-      "guides",
-      "guides/job-packs.md",
-      "sed -n 53,63p guides/job-packs.md && sed -n 115,121p guides/job-packs.md",
-      "",
-      1863
-     ],
-     [
-      5,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "^def \\|^class \\|^[A-Z_]* = ",
-      "",
-      5648
-     ],
-     [
-      6,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "sed -n 80,430p source/hair3d.py",
-      "",
-      16906
-     ],
-     [
-      11,
-      "other",
-      "other",
-      "notes/logs",
-      "^notes/logs",
-      "",
-      1672
-     ],
-     [
-      12,
-      "other",
-      "shared:castsheet.py",
-      "source/castsheet.py source/*.py",
-      "huang\\|hair3d",
-      "",
-      123
-     ],
-     [
-      13,
-      "other",
-      "shared:facehouse_b.py",
-      "source/facehouse_b.py source/facehouse_c.py source/people.py source/people_famou",
-      "hair3d\\|H3\\.\\|cut",
-      "",
-      1694
-     ],
-     [
-      14,
-      "other",
-      "shared:frozen.py",
-      "source/*.py source/frozen.py",
-      "'huang'\\|\\",
-      "",
-      3203
-     ],
-     [
-      15,
-      "other",
-      "shared:kittests_bob.py",
-      "source/kittests_bob.py source/kittests_faces.py source/facehouse_c.py source/cas",
-      "huang",
-      "",
-      1796
-     ],
-     [
-      16,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py source/castsheet.py source/kittests_bob.py",
-      "sed -n 975,1010p source/facehouse_c.py; sed -n 200,275p source/castsheet.py; sed",
-      "",
-      10733
-     ],
-     [
-      17,
-      "other",
-      "shared:bob3d.py",
-      "source/bob3d.py",
-      "^def sheet",
-      "",
-      3960
-     ],
-     [
-      18,
-      "other",
-      "shared:house_look.py",
-      "source/house_look.py",
-      "then the cartoon from five sides",
-      "",
-      556
-     ],
-     [
-      19,
-      "film",
-      "miss",
-      "story/huang-people.txt source/facehouse_c.py",
-      "cat story/huang-people.txt; ls references/faces/huang/pick; sed -n 555,580p sour",
-      "",
-      2222
-     ],
-     [
-      20,
-      "other",
-      "other",
-      "",
-      "mkdir -p /tmp/claude-0/s/870829396070/scratchpad && cd source && time python3 -c",
-      "",
-      40
-     ],
-     [
-      21,
-      "other",
-      "other",
-      "",
-      "cd /home/user/Animation- && python3 -c \" from PIL import Image, ImageDraw import",
-      "",
-      1748
-     ],
-     [
-      22,
-      "other",
-      "shared:facepick.py",
-      "source/facepick.py",
-      "landmark\\|FaceMesh\\|face_landmarker",
-      "",
-      14
-     ],
-     [
-      24,
-      "other",
-      "shared:likeness.py",
-      "source/likeness.py source/facehouse.py source/facepick.py",
-      "segment\\|hair_seg\\|selfie\\|multiclass",
-      "",
-      7084
-     ],
-     [
-      25,
-      "other",
-      "shared:turnhead.py",
-      "source/turnhead.py source/likeness.py",
-      "sed -n 58,140p source/turnhead.py; sed -n 330,365p source/likeness.py",
-      "",
-      6710
-     ],
-     [
-      26,
-      "other",
-      "shared:likeness.py",
-      "source/likeness.py",
-      "^def segment",
-      "",
-      1683
-     ],
-     [
-      27,
-      "other",
-      "other",
-      "",
-      "cat > /tmp/claude-0/s/870829396070/scratchpad/seg.py <<'EOF' import sys, glob, n",
-      "",
-      377
-     ],
-     [
-      29,
-      "other",
-      "shared:likeness.py",
-      "source/likeness.py",
-      "^def frontal",
-      "",
-      1006
-     ],
-     [
-      30,
-      "other",
-      "other",
-      "",
-      "cat > /tmp/claude-0/s/870829396070/scratchpad/cart.py <<'EOF' import sys, numpy ",
-      "",
-      961
-     ],
-     [
-      33,
-      "other",
-      "shared:views.py",
-      "source/views.py source/views_d.py",
-      "snap(",
-      "",
-      942
-     ],
-     [
-      34,
-      "other",
-      "shared:views_d.py",
-      "source/views_d.py source/facehouse_c.py",
-      "mirror",
-      "",
-      2876
-     ],
-     [
-      36,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py",
-      "TurnFace(\\|def _turn_person\\|def turn_head\\|def draw_turn\\|^def ",
-      "",
-      1992
-     ],
-     [
-      37,
-      "other",
-      "shared:facehouse_c.py",
-      "source/facehouse_c.py",
-      "sed -n 893,932p source/facehouse_c.py; sed -n 1136,1170p source/facehouse_c.py",
-      "",
-      4056
-     ],
-     [
-      38,
-      "other",
-      "shared:turnhead.py",
-      "source/turnhead.py",
-      "^YAW\\|^def draw",
-      "",
-      3404
-     ],
-     [
-      39,
-      "other",
-      "shared:likeness.py",
-      "source/likeness.py source/bob3d.py",
-      "^def _own_region",
-      "",
-      757
-     ],
-     [
-      41,
-      "other",
-      "shared:hairfit.py",
-      "source/hairfit.py",
-      "WARN\\|W0000\\|INFO\\|I0000",
-      "",
-      1773
-     ],
-     [
-      43,
-      "other",
-      "shared:hairfit.py",
-      "source/hairfit.py",
-      "WARN\\|W0000\\|INFO\\|I0000",
-      "",
-      1806
-     ],
-     [
-      45,
-      "other",
-      "shared:body.py",
-      "source/body.py source/bob3d.py",
-      "hair3d\\|sx",
-      "",
-      1055
-     ],
-     [
-      46,
-      "other",
-      "other",
-      "source/*.py source/huang_hair3d",
-      "_outline_of\\|seen_mask(\\|_strand_paths\\|_table(",
-      "",
-      2278
-     ],
-     [
-      48,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/turnhead.py",
-      "\nassert old in s; s = s.replace(old, new)\nold = ",
-      "",
-      31
-     ],
-     [
-      49,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "back",
-      "",
-      74
-     ],
-     [
-      50,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "python3 - <<'EOF' p='source/hair3d.py'; s=open(p).read() s = s.replace(\"\"\" if no",
-      "",
-      2140
-     ],
-     [
-      53,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/facehouse_c.py",
-      "),\n}\"\"\"\nnew = \"\"\"        ramp=0.04, fall=3.0, lean=0.08, flow=",
-      "",
-      31
-     ],
-     [
-      55,
-      "other",
-      "shared:notesteps.py",
-      "source/notesteps.py",
-      "warn\\|W0000\\|INFO",
-      "",
-      118
-     ],
-     [
-      57,
-      "other",
-      "other",
-      "",
-      "warn\\|W0000\\|INFO",
-      "",
-      31
-     ],
-     [
-      59,
-      "other",
-      "other",
-      "",
-      "warn\\|W0000\\|INFO",
-      "",
-      31
-     ],
-     [
-      62,
-      "other",
-      "other",
-      "",
-      "WARN\\|W0000\\|INFO\\|I0000",
-      "",
-      267
-     ],
-     [
-      64,
-      "other",
-      "other",
-      "",
-      "WARN\\|W0000\\|INFO",
-      "",
-      732
-     ],
-     [
-      65,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "\nnew = ",
-      "",
-      31
-     ],
-     [
-      67,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "warn\\|W0000\\|INFO",
-      "",
-      31
-     ],
-     [
-      70,
-      "other",
-      "other",
-      "",
-      "ps aux | grep fit.py | grep -v grep | wc -l; ls -la /tmp/claude-0/s/870829396070",
-      "",
-      925
-     ],
-     [
-      71,
-      "other",
-      "other",
-      "",
-      "warn\\|W0000\\|INFO",
-      "",
-      31
-     ],
-     [
-      73,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      "s two crossings of the plane are found round the ring (never by sorting: a turne",
-      "",
-      118
-     ],
-     [
-      75,
-      "other",
-      "shared:house_look.py",
-      "source/house_look.py",
-      "^def apply",
-      "",
-      843
-     ],
-     [
-      76,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/hairfit.py source/facehouse_c.py source/notesteps.py",
-      "git checkout -B claude/huang-chat3 2>&1 | tail -1 && git add source/hair3d.py so",
-      "",
-      303
-     ],
-     [
-      77,
-      "other",
-      "shared:hairfit.py",
-      "source/hairfit.py",
-      ", 180: ",
-      "",
-      56
-     ],
-     [
-      78,
-      "other",
-      "other",
-      "",
-      "warn\\|W0000\\|INFO\\|I0000",
-      "",
-      31
-     ],
-     [
-      80,
-      "other",
-      "other",
-      "",
-      "fit.py",
-      "",
-      4
-     ],
-     [
-      81,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/hairfit.py",
-      "O, ins, psi = S.outer",
-      "",
-      46
-     ],
-     [
-      82,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py",
-      " 2>&1 | grep -iv ",
-      "",
-      143
-     ],
-     [
-      83,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "usage\\|python3\\|run",
-      "",
-      334
-     ],
-     [
-      84,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "sys.argv",
-      "",
-      232
-     ],
-     [
-      85,
-      "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "sed -n 535,572p source/kittests.py",
-      "",
-      2163
-     ],
-     [
-      86,
-      "other",
-      "other",
-      "",
-      "cat /tmp/claude-0/s/870829396070/scratchpad/fit.log; cat /tmp/claude-0/-home-use",
-      "",
-      31
-     ],
-     [
-      87,
-      "other",
-      "shared:kittests_bob.py",
-      "source/kittests_bob.py",
-      "^def solid_haircut\\|^def solid_bob\\|^@test",
-      "",
-      2552
-     ],
-     [
-      88,
-      "other",
-      "other",
-      "",
-      "fit.py",
-      "",
-      385
-     ],
-     [
-      92,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/hairfit.py source/kittests_bob.py notes/logs/",
-      "git add source/hair3d.py source/hairfit.py source/kittests_bob.py notes/logs/ &&",
-      "",
-      7
-     ],
-     [
-      94,
-      "other",
-      "other",
-      "",
-      "WARN\\|W0000\\|INFO\\|I0000",
-      "",
-      853
-     ],
-     [
-      96,
-      "other",
-      "other",
-      "",
-      "WARN\\|W0000\\|INFO\\|I0000",
-      "",
-      267
-     ],
-     [
-      99,
-      "other",
-      "other",
-      "notes/logs/",
-      "git status --short | head; git add -A notes/logs/ source/ 2>/dev/null; git commi",
-      "",
-      27
-     ],
-     [
-      101,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/hairfit.py",
-      "),\", a) + len(\"flow=",
-      "",
-      496
-     ],
-     [
-      106,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py source/hairfit.py",
-      "(80, 0.08, 0.03, 18",
-      "",
-      596
-     ],
-     [
-      107,
-      "other",
-      "other",
-      "",
-      ", 1.0, 0.15), (",
-      "",
-      267
-     ],
-     [
-      108,
-      "other",
-      "shared:hair3d.py",
-      "source/hair3d.py notes/logs",
-      "WARN\\|W0000\\|INFO",
-      "",
-      749
-     ]
-    ]
-   },
-   "notes_auto": 0
+    "base_pct": 13.0
+   }
   }
  ],
  "checks": {},
@@ -1856,6 +1199,18 @@
   {
    "date": "2026-12-03",
    "spent": 5.78
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 7.11
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 7.11
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 7.11
   }
  ]
 }
