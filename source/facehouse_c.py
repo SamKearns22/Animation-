@@ -353,8 +353,15 @@ def glasses(p, f, L, g):
             pts = f.pts([(mx + rx * sg(math.cos(a)), my + ry * sg(math.sin(a))) for a in np.linspace(0, 2 * math.pi, 40)[:-1]])
         else:
             pts = curve(f.pts(box), 3)
-        p.line(pts + pts[:1], INK, lw + 2.4)
-        p.line(pts + pts[:1], colr, lw)
+        if g.get('half'):                                  # half-rim frames (Jensen Huang, 3 Dec): a solid bar
+            n = len(pts)                                   # along the top, the lens's lower edge a fine clear line
+            upper = [q for q in pts if q[1] <= f.pts([(0.0, (y0 + y1) / 2)])[0][1]]
+            p.line(pts + pts[:1], INK, 1.3)
+            p.line(sorted(upper, key=lambda q: q[0]), INK, lw + 2.4)
+            p.line(sorted(upper, key=lambda q: q[0]), colr, lw)
+        else:
+            p.line(pts + pts[:1], INK, lw + 2.4)
+            p.line(pts + pts[:1], colr, lw)
         xo = x1 if sgn > 0 else x0
         ya = y0 + (y1 - y0) * 0.28
         p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), INK, lw * 0.7 + 2.0)
@@ -561,8 +568,14 @@ def _turn_hair0(img, p, f, L, sp):
         return
     if kh['hair'] in ('bob', 'back'):                            # Brexit Is Done: one mass, front carried round
         sh = (bob_shapes if kh['hair'] == 'bob' else back_shapes)(L, kh, hc)
-        prof = dict(f.prof, **TURN_PROF[kh['hair']], shell=hair_shell(sh['cap']))   # one shape in every view
-        cap = [(u, max(v, -0.44)) for u, v in curve(sh['cap'], 2)]          # the crown's points held to the skull
+        shell = hair_shell(sh['cap'])
+        if kh.get('turn_dome'):                          # Huang (3 Dec): tall, wide hair turned was a flat-topped box
+            top = shell[0][0]                            # with a shelf over the brow: its top rows rounded into a dome
+            depth = kh['turn_dome']
+            shell = [(v, w * min(1.0, ((v - top) / depth) ** 0.5) if v - top < depth else w) for v, w in shell]
+        prof = dict(f.prof, **dict(TURN_PROF[kh['hair']], **kh.get('turn_prof', {})), shell=shell)   # one shape in every view
+        cap = [(u, max(v, kh.get('turn_crown', -0.44))) for u, v in curve(sh['cap'], 2)]   # the crown's points held
+        #                                                                  to the skull (Huang: his own, taller)
         fronts = [f.pts(TH.dense(cap))] if yaw <= 60 else []   # past 60 the front's crown point
         mask = TH.hair(img, p, f, fronts, hc, prof)                         # stood up off the skull (a spike)
         if yaw <= 60:
@@ -957,6 +970,10 @@ CAST = {   # the test pair (Sam, 14 Nov): the lines a people file would hold. Ch
     'badenoch': dict(hair='braids', outfit=('suit', (30, 32, 58)), shirt=(246, 246, 246), height=1.7, collar='open',
                      brow_thick=0.032, brow_arch=0.03, brow_taper=0.6, neck_w=1.2, age_boost=0.0, plait_k=1.2, iris_r=0.98, pupil_r=0.28, iris_c=(56, 36, 26),
                      lid=0.24, shape=True, head=False),
+    'huang': dict(hair='back', outfit=('suit', (30, 30, 34)), shirt=(28, 28, 30), tie=None,   # Jensen Huang (3 Dec):
+                  hair_c=(200, 200, 204), lift=0.1, back_crown=-0.55, back_wide=0.11, back_skew=0.6, recede=0.03, mouth=dict(kind='grin'),
+                  turn_dome=0.18, turn_prof=dict(shell_front=0.35),   # silver hair, swept up;
+                  head=False),   # his measured head refused (facehouse.measure_head: hair and skin not told apart)
     'walliams': dict(hair='swept', outfit=('suit', (31, 34, 58)), shirt=(246, 246, 246), tie=None,   # chat 13: his
                      mouth=dict(kind='smirk'), brow_up=[0.0, 0.025], push=1.1),   # smirk and cocked brow
                                                                          # (Blessed's hand-made, Sam: "That's him")
