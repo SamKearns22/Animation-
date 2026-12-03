@@ -407,3 +407,38 @@ corners down (the top lip an arch over a box), opens about as tall as it is wide
 
 **Rows changed** (feelings.py): startled big now jaw 0.8 (was the lip-sync 'oh'); furious big jaw 0.9 with shout 1
 (was a hard-pressed mouth). Sheet: out/jaw5-close, -medium, and the same -turned.
+
+## Chat 6 (3 Dec): the Patriot's eyes-only rows (job step 5) and the look-alike pairs (step 7)
+
+**Under the mask only the eyes and brows act, and four things broke there** (all fixed in the shared kit; kit test
+masked_eyes_act, which fails on the code before this chat for each one):
+1. **Lifted brows vanished under the knit** (a lift past about 0.05: startled, sad, pleading, apologetic). The knit lies
+   on the forehead skin, so the eye hole's top edge now lifts with each brow and with the inner ends of worried brows
+   (facehouse_d._slot_uv; its top edge had only its two corners, so it could not bend: points added along it).
+2. **Turned, his eyes were the wrong eyes:** 1.4x the front's width (note 46's "doll-like" eyes back), everyone's
+   big dark eye instead of his white eye and small dot (note 51), and they never widened or squinted. The turned
+   house head now takes the stare, the squint and a person's own eye size and dot (facehouse_c._turn_mood,
+   turnhead.eyes); only heads whose lines set them (the Patriot and his crew) change.
+3. **His eye rule (note 49) ran on the front only:** patriots5_cast.install now runs it on the turned head too.
+4. **A smile could not show without a mouth.** Learnt from the sources (S1: the cheek raiser comes with a felt smile;
+   rule 2 above): the cheek pushes the lower lid UP into an arch. faces.eye `cheek` (0..1) draws it, with a soft fold
+   under it; the arch stops short of the eye's middle so the dark dot stays in view (at full strength it once hid the
+   dot: a blank shut eye). 0 changes nothing for any face.
+
+**His rows** (feelings.py `patriot`, patriot_eye): every feeling's eyes and brows on his own eye (rest a touch open,
+his stare scale, his look to the corners); the mouth's smile moved into `cheek` (MASK_SMILE 0.45 a unit of corners).
+One change from his film: his top lids come down as the feeling asks (sad, bored, smug, defeated); his film let
+them down only for hatred or a sly look (note 49). Sam's question, chat 6.
+
+**Said plainly (my own look at phone size):** at the medium shot the brows carry him (sad, pleading, apologetic,
+irritated, furious, curious, startled read); proud, hopeful and sincere stay faint, defeated is close to bored.
+Those live in the body (README rule 3), so his gesture clips (step 6) carry them.
+
+**Look-alike pairs** (feelings.py `pairs`; out/pairs6-close, -medium): nine pairs at clear strength on the woman,
+the man and the Patriot. Startled and scared waits (scared is not one of the fifteen). My own read before Sam's:
+too close to tell at the medium shot: smug/proud (both kit faces), pleading/sad (all three), curious/sincere (the
+woman: her brows are under her fringe), defeated/sad (all three), bored/sad (the woman). Clear: irritated/furious
+(by strength), exasperated/irritated, hopeful/pleading, apologetic/sheepish (the man).
+
+**Known, not this job's:** small hooks at the eye hole's lower corners at full size (his film's too; invisible at
+phone size).

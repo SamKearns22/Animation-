@@ -11,6 +11,7 @@
 2026-12-03T05:51+00:00	early_move_size	known	Open Wounds	2026-12-10	01U3pKR1GzKRcnbHFWwQSeD5	left: the film's own nods too small (Kemi 17.55 s 6 px, 22.82 s 3 px; Blair's preen 28.83 s 7 px; need 10+), named in the check audit 26-29 Nov
 2026-12-03T05:57+00:00	tool_health_finder_head_bob	green	tool job (kit-test marks chat)		01U3pKR1GzKRcnbHFWwQSeD5	passed again (was real)
 2026-12-03T17:59+00:00	head_moves_sized_from_distance	known	acting learning	2026-12-10	01J1JB7XxcGHSMBH2zu1K7Bg	red on the main line before chat 2 (efe64cb8a) as well: not from the face fixes; left for its own job
+2026-12-03T22:27+00:00	turned_heads_for_anyone	known	Vance's turned heads (other work)	2026-12-10	01J1JB7ZEUWyvoS5EyDZNxUV	red on the main line before acting chats 5 and 6 (chat 5 checked the code before its work): Vance's side and behind views changed by other work; acting chat 6's turned-eye change keeps every head without its own eye lines the same
 2026-12-03T22:12+00:00	head_moves_not_comic	out-of-date	tool job (kit-test marks chat)		01U3pKR1GzKRcnbHFWwQSeD5	Open Wounds is posted (Sam, 3 Dec): its four small moves are kept as shipped (BREXIT_POSTED_SMALL); the test now allows exactly those
 2026-12-03T22:12+00:00	early_move_size	out-of-date	tool job (kit-test marks chat)		01U3pKR1GzKRcnbHFWwQSeD5	Open Wounds is posted (Sam, 3 Dec): its four small moves are kept as shipped (BREXIT_POSTED_SMALL); the test now allows exactly those
 2026-12-03T22:16+00:00	head_moves_not_comic	green	tool job (kit-test marks chat)		01U3pKR1GzKRcnbHFWwQSeD5	passed again (was out-of-date)
