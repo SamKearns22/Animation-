@@ -1,0 +1,98 @@
+# acting: the page a notes round reads (python3 source/page.py acting; regenerate after any edit)
+
+Read this, then only the lines a note points to (`page.py FILM find "note words"`).
+
+
+## acting.py (1426 lines)
+- 62: HERE (data)
+- 64: ROOT (data)
+- 73: PLACES (data)
+- 121: RAISED (data)
+- 128: `behind_points` Faults: each pointing hand place a film's moves file uses with the hand behind the body.
+- 152: BODY (data)
+- 167: SHAKES (data)
+- 174: SIZE_PX (data)
+- 175: SIZE_PX_BIG (data)
+- 176: BIG_MOVES (data)
+- 177: SIZED (data)
+- 178: _PX_CURVE (data)
+- 179: _KS (data)
+- 182: `px_curve` [(k, px)]: how far (px on the 1080 x 1920 frame) the eyes move for k times the move's table amount on a person
+- 215: `screen_amount` The amount (the move's first channel's units, as a moves file writes it) that moves the eyes SIZE_PX[size]
+- 234: TIP_BACK_MAX (data)
+- 235: CHANNELS (data)
+- 236: SWAY (data)
+- 239: `ease` 
+- 243: `ramp` 
+- 250: HEAD_MIN (data)
+- 254: `bump` 
+- 259: `_num` 
+- 263: `_split_time` 'heart from "feeling" to "mate" -0.35' -> words before the first time word, then the time parts.
+- 268: `parse` The moves file -> {'gaits', 'places', 'body', 'shots': {shot: block}}. A block is a dict of its lines.
+- 330: `block_key` A shot's first block is keyed by the shot ('van'); anyone else in it by 'shot.who' ('oath.judge').
+- 337: `_stance` 'seated' | 'standing' | 'upright on SEAT, lap 0.4' | 'slump on SEAT' (SEAT: the film's seats).
+- 356: `_keyline` 'keys CH: V at T | V at T' (eased between, held outside); 'keys CH from T: ...' applies only after T.
+- 366: `_idle` 'CH A sine P' (a slow swing, P seconds a cycle), 'CH A shifts SEED H0 H1' (filmkit.shifts weight shifts),
+- 380: `_gait` 
+- 390: `_place` 
+- 403: `_channels` 
+- 414: `_face` 
+- 445: `_walk` 
+- 473: `_num_or_time` 
+- 480: `_key` 
+- 491: `_body` 
+- 515: `_holds` 
+- 525: `lines` The moves file for the page (page.py): (line number, 'SHOT (WHO): the line') for every line in a block, so a
+- 543: `gist` A moves line without its times, for the page: 'gates2 (brand): R: messiah | hair | hair back | rest'.
+- 552: `load` 
+- 558: `class Clock` Resolves the language's times for one block at one shot: words through the film's word_at, beats from T.
+- 602: `_contact` 
+- 607: `_rest_spec` 
+- 615: `_arm` 
+- 624: `arm_keys` The hand on `side` through timed keys [(t, spec)]: spec = (target, pole, shape), or None for the hand where `j
+- 656: `place` A named hand place for `side` as an arm spec. 'wide fist' = the place 'wide' with a fist.
+- 675: `unlean` A point where it should end up AFTER the body leans `lean` degrees, in the torso frame before the lean.
+- 683: `_elbows_on_rests` A seated gesture from an armrest or desk: the elbow stays on the surface it rested on (never sinks into it;
+- 703: `hand_keys` 
+- 715: `body_value` {channel: value} of one body move at t (and its 0..1 curve, with_u).
+- 746: `dip` Down at the knees by `amt` person units, feet kept on the floor, knees opening a little (blessed._dip).
+- 759: `install_gaits` 
+- 766: `block_for` 
+- 774: `walk_time` 
+- 780: EYES (data)
+- 781: EYES_LEAD (data)
+- 782: ALIAS (data)
+- 785: `_keys_at` A number eased between timed keys [(t, value)], held before the first and after the last (blessed._keys).
+- 795: `_idle_value` 
+- 806: `channels` The block's channel values at t: (set, add, curve) -- `keys` lines set a channel (a second line for the same
+- 832: `_realize_seated` The sitting kit's stances ('upright on SEAT', 'slump on SEAT'): lean and hands go into its spec.
+- 854: `SEATED_KINDS` The stances the sitting kit realizes: upright, slump, and any of its named poses (sitting.POSES).
+- 860: `pose` (mark or None, yaw, joints) for the block of `shot` (or 'shot.who') at film time t. Eye channels (look, gaze,
+- 955: `clock_for` 
+- 960: `face` (mood, shades, gaze) of the block's face line at t.
+- 980: `face_extras` The face line's other parts at t: {'blink': False/True, 'lid4': .., 'head_dy': +..} (blink off/shut windows,
+- 995: `person` (face and look, mark, yaw, joints, head yaw) for one block: what the film's person(shot, who, t) returns.
+- 1029: `channel` One channel of a block at t (a hook: gates2_head, guard_eyes).
+- 1038: `_blessed` Blessed's side of the kit: its timeline, words, places and the things its people hold.
+- 1068: `_blessed_sp` A Blessed person's build and face for a mood (what brand_sp and the shots' dict(CAST, **face(..)) make).
+- 1082: `_milburn` Milburn's side of the kit: stand-in timing until Sam records; nobody walks, holds or sits on a kit seat (his
+- 1094: `_brexit` Open Wounds' side of the kit (chat 14): stand-in timing until Sam records; May and Blair on the sitting kit's
+- 1109: `_disgraced` Disgraced's side of the kit (chat 5): stand-in timing until Sam records; both men in the sitting kit's armchai
+- 1123: FILMS (data)
+- 1124: FRAMES (data)
+- 1128: `film_side` 
+- 1132: `install` Swap the film's pose functions for the kit's (returns the originals, to put back).
+- 1197: `uninstall` 
+- 1203: `check` Faults in plain words: a block that does not read, a time that does not resolve, a block whose acting-list
+- 1249: BEFORE_MOVES_KIT (data)
+- 1254: FACE_CHANNELS (data)
+- 1258: `face_faults` Milburn's standard, as checks: a film with talking lines acts in the moves kit (story/FILM-moves.txt), every
+- 1298: ROW_ID (data)
+- 1301: `acting_rows` The acting-list table in a film's notes ('## The acting list ...'): [(id, who, lands on, row text)].
+- 1315: `check_list` The acting list itself against the moves file (rule 74): every row with someone moving has a block (matched
+- 1359: `_differ` 
+- 1366: `replicate` The finished film's frames beside the same frames with the kit's moves swapped in. One labelled sheet; a score
+- 1399: `picture` One film frame with the kit's moves in (the catalogue's tile: catalogue.py).
+- 1409: `main` 
+
+(The shared code this film uses, 334 files, is mapped in story/acting-page-shared.md: show and find search it too; do not read it whole.)

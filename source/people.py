@@ -733,7 +733,7 @@ def _fact(d, key, val, people):
         if 'thick' in parts[1:]:                   # Milburn (17 Nov): thick rectangular frames, the first thing seen
             d['glasses_thick'] = True
     elif key in ('freckles', 'lashes'):
-        d[key] = True
+        d[key] = 'lid' if key == 'lashes' and parts and parts[0] == 'lid' else True   # 'lashes: lid' (DWP'd chat 7)
     elif key == 'piercings':                       # Milburn note 2 (17 Nov): silver, front head
         got = [w for w in parts if w] or ['brow', 'lip', 'nose']
         bad = [w for w in got if w not in ('brow', 'lip', 'nose')]
@@ -843,6 +843,8 @@ def person(d):
         sp['glasses'] = True
     if d.get('lashes'):
         sp['lashes'] = True
+        if d['lashes'] == 'lid':
+            sp['lash_lid'] = True
     fc = dict(m=dict(d.get('face_m', {})), iris=d.get('eyes', (70, 60, 50)), lip=d.get('lips', (190, 120, 110)),
               brow=sp['brow_c'], hair='crop' if style == 'short' else style, turned=style)
     for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('beard', 'beard'), ('freckles', 'freckles'),
@@ -996,6 +998,11 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
+    import hair3d
+    if film not in hair3d.BEFORE_SOLID_HAIR:      # Huang chat 2 (Sam on cast v2, the small figure's grin "too wide and
+        for sp in out.values():                   # weird"): a new film's grin keeps its lines' share when drawn small
+            if sp.get('kit_house') is not None:
+                sp['kit_house']['grin_scaled'] = True
     if film not in BEFORE_BOB:                    # DWP'd (Sam's 1 Y, 2 Dec): a new film's bob is the solid 3D bob
         for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
             if sp.get('kit_face', {}).get('hair') == 'bob':
@@ -1046,7 +1053,8 @@ def _extras():
             'biker': ('torso', PP.biker_torso), 'unicorn': ('torso', PP.unicorn_torso),
             'scoop': ('torso', PP.scoop_torso), 'headphones': ('torso', PP.headphones_torso),
             'vest': ('torso', PP.vest_torso), 'tank': ('torso', PP.vest_torso),
-            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso)}
+            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso),
+            'leather': ('torso', PF.leather_top)}
 
 
 def turned():
@@ -1062,7 +1070,7 @@ def turned():
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
             'vest': dict(back=PP.vest_back, own={'side': PP.vest_side}),
             'tank': dict(back=PP.vest_back, own={'side': PP.vest_side}),
-            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None)}
+            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back)}
 
 
 def pieces(sp):
@@ -1110,7 +1118,7 @@ def _head_parts():
 
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
-          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard')
+          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather')
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 

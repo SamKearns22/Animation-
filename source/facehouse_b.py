@@ -368,10 +368,12 @@ def _head(img, p, sp, t, hx, hy):
     m = kh.get('mouth')
     if m:                                                 # the person's own resting mouth (chat 8: the likeness push)
         FA.talk_or(p, dict(sp, lips=True, lip_c=kh['lip']), 0.0, fx, my - 6, lambda: FA.house_mouth(
-            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', 1.12), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop')))
+            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', 1.12), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop'), kh.get('grin_scaled', False)))
     else:
         FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', 0.0), lopsided=None), kh['lip'], (fx, my - 6))
-    if piece == 'swept':
+    if kh.get('cut'):                                     # rule 97 (Sam, 3 Dec): one solid 3D haircut, every view
+        solid_cut_front(img, p, f, L, sp, o)              # cut from it (hair3d); the flat pieces below are older films'
+    elif piece == 'swept':
         swept(p, f, L, hc, kh, lk)
     elif piece == 'bald':
         bald(p, f, L, hc, kh, skin)
@@ -892,8 +894,8 @@ def back_shapes(L, kh, hc):
     """Brexit Is Done (23 Nov, Blair): grey hair brushed straight back off a high forehead, the temples receded
     (`recede`), a little lift over the front (`lift`); the sides short and lying back over the ears' tops."""
     e = L['fw'] * 0.5
-    c = max(L['fhw'] * 0.5 + 0.03, e + 0.02)
-    hl = kh.get('hairline', -0.17)
+    c = max(L['fhw'] * 0.5 + 0.03, e + 0.02) + kh.get('back_wide', 0.0)   # Huang (3 Dec): fuller hair, wider
+    hl = kh.get('hairline', -0.17)                                           # than the temples ('back_wide')
     rc = kh.get('recede', 0.07)
     lift = kh.get('lift', 0.05)
     crown = kh.get('back_crown', -0.5)
@@ -902,8 +904,10 @@ def back_shapes(L, kh, hc):
              (e * 0.6, hl - rc * 0.4), (e * 0.48, hl - rc), (e * 0.3, hl - rc * 0.5), (e * 0.12, hl + 0.005),
              (0.0, hl + 0.01)]
     front = front + [(-u, v) for u, v in front[::-1][1:]]
-    top = [(-c + 0.01, 0.2), (-c - 0.01, 0.0), (-c + 0.01, -0.22), (-c * 0.8, crown + 0.1), (-c * 0.45, crown - lift * 0.5),
-           (0.0, crown - lift), (c * 0.45, crown - lift * 0.5), (c * 0.8, crown + 0.1), (c - 0.01, -0.22),
+    sk = kh.get('back_skew', 0.0)                         # Huang: the sweep's peak off the middle, to our right (+)
+    top = [(-c + 0.01, 0.2), (-c - 0.01, 0.0), (-c + 0.01, -0.22), (-c * 0.8, crown + 0.1 - sk * lift),
+           (-c * 0.45, crown - lift * (0.5 + sk * 0.3)), (c * sk * 0.6, crown - lift),
+           (c * 0.45, crown - lift * (0.5 + sk * 0.8)), (c * 0.8, crown + 0.1 - sk * lift * 1.2), (c - 0.01, -0.22),
            (c + 0.01, 0.0), (c - 0.02, 0.2)]
     cap = FA.tufts(top, 0.004, 0.03, out=1.0, seed=53) + front
     light = tuple(kh.get('light') or blend(hc, (244, 242, 238), 0.5))

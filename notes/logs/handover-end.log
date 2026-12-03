@@ -512,3 +512,47 @@
 2026-12-03T05:48+00:00	01U3pKR3MsKRzPADuXzMVh7U
 2026-12-03T05:49+00:00	01U3pKR3MsKRzPADuXzMVh7U
 2026-12-03T05:52+00:00	01U3pKR3MsKRzPADuXzMVh7U
+2026-12-03T10:58+00:00	REFUSED 1: MOVE TO SHARED: source/dwp_screen.py (dwp-screen): "def arm_faults(yaw, lean=0.0, po	01U3pKQz6ZV2XjyZthsr5TjW
+2026-12-03T11:01+00:00	REFUSED 1: MOVE TO SHARED: source/dwp_screen.py (dwp-screen): "def arm_faults(yaw, lean=0.0, po	01U3pKQz6ZV2XjyZthsr5TjW
+2026-12-03T11:01+00:00	01U3pKQz6ZV2XjyZthsr5TjW
+2026-12-03T11:02+00:00	01U3pKQz6ZV2XjyZthsr5TjW
+2026-12-03T11:02+00:00	01U3pKQz6ZV2XjyZthsr5TjW
+2026-12-03T11:34+00:00	REFUSED 1: MOVE TO SHARED: source/dwpd.py (dwpd): "out.append(dict(who=who, text=text, take=tk,	01U3pKR1musr8Rj9Tvg9eJVt
+2026-12-03T11:36+00:00	REFUSED 2: CATALOGUE: the file source/dwpd_plan.py is new since dwpd began and has no row in gu | CATALOGUE: the file source/dwpd_set.py is new since dwpd began and has no row in gui	01U3pKR1musr8Rj9Tvg9eJVt
+2026-12-03T11:36+00:00	01U3pKR1musr8Rj9Tvg9eJVt
+2026-12-03T11:56+00:00	01U3pKR3HLTWMGAZouS7zLtF
+2026-12-03T12:22+00:00	01U3pKR2kYZEjpSQjNC83g9b
+2026-12-03T12:23+00:00	01U3pKR2kYZEjpSQjNC83g9b
+2026-12-03T12:56+00:00	REFUSED 1: MOVE TO SHARED: source/dwpd.py (dwpd): "def framing_faults(t):" is a check fix in on	01U3pKR3ASizexoyLFmsHEYw
+2026-12-03T12:57+00:00	REFUSED 1: CATALOGUE: the file source/dwpd_note.py is new since dwpd began and has no row in gu	01U3pKR3ASizexoyLFmsHEYw
+2026-12-03T12:57+00:00	01U3pKR3ASizexoyLFmsHEYw
+2026-12-03T12:58+00:00	01U3pKR3ASizexoyLFmsHEYw
+2026-12-03T15:56+00:00	REFUSED 1: RULE: rule 97 is new in the rulebook with no entry in source/rule_proofs.json: a new	01U3pKR3HLTWMGAZouS7zLtF
+2026-12-03T15:57+00:00	REFUSED 1: CATALOGUE: the story file story/huang-people.txt is new since huang began and has no	01U3pKR3HLTWMGAZouS7zLtF
+2026-12-03T15:57+00:00	01U3pKR3HLTWMGAZouS7zLtF
+2026-12-03T16:35+00:00	01U3pKR1K36xGW4TvRZxyjjY
+2026-12-03T17:28+00:00	01J1JB7Z6TpPLGfh4faPZjDG
+2026-12-03T17:29+00:00	01J1JB7Z6TpPLGfh4faPZjDG
+2026-12-03T17:30+00:00	01J1JB7Z6TpPLGfh4faPZjDG
+2026-12-03T17:30+00:00	01J1JB7Z6TpPLGfh4faPZjDG
+2026-12-03T18:07+00:00	01J1JB7XxcGHSMBH2zu1K7Bg
+2026-12-03T18:09+00:00	01J1JB7XxcGHSMBH2zu1K7Bg
+2026-12-03T18:25+00:00	01J1JB7Vy3FvEZErF3B3AmpL
+2026-12-03T18:26+00:00	01J1JB7Vy3FvEZErF3B3AmpL
+2026-12-03T18:26+00:00	01J1JB7Vy3FvEZErF3B3AmpL
+2026-12-03T18:29+00:00	01J1JB7Vy3FvEZErF3B3AmpL
+2026-12-03T18:12+00:00	REFUSED 1: CAST SHEET: CROTCH huang front: a line runs up from where the legs part, 0.51 of the	01U3pKQxdggrgTQPVK6JGvM5
+2026-12-03T18:19+00:00	REFUSED 3: CATALOGUE: the file source/huang_hair3d.py is new since huang began and has no row i | CATALOGUE: the file source/huang_jacket.py is new since huang began and has no row i | CATALOGUE: the file source/huang_mouth.py is new since huang began and has no row in	01U3pKQxdggrgTQPVK6JGvM5
+2026-12-03T18:19+00:00	01U3pKQxdggrgTQPVK6JGvM5
+2026-12-03T18:20+00:00	01U3pKQxdggrgTQPVK6JGvM5
+2026-12-03T18:56+00:00	01U3pKR2ussarN73ewMPRzyX
+2026-12-03T18:58+00:00	REFUSED 1: CATALOGUE: the file source/hairfit.py is new since huang began and has no row in gui	01U3pKR2ussarN73ewMPRzyX
+2026-12-03T18:58+00:00	01U3pKR2ussarN73ewMPRzyX
+2026-12-03T18:59+00:00	01U3pKR2ussarN73ewMPRzyX
+2026-12-03T19:18+00:00	01J1JB7WvGr57xBfWzw2WRmn
+2026-12-03T19:29+00:00	01U3pKR2ussarN73ewMPRzyX
+2026-12-03T21:35+00:00	01U3pKQysHWvKtg9yi7wjqx5
+2026-12-03T20:20+00:00	01J1JB7YQ4wzotAMM3TDU7ta
+2026-12-03T20:21+00:00	01J1JB7YQ4wzotAMM3TDU7ta
+2026-12-03T22:15+00:00	01U3pKQzjEcEM6PPmwZiQBGp
+2026-12-03T22:16+00:00	01U3pKQzjEcEM6PPmwZiQBGp

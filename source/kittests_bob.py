@@ -1,6 +1,14 @@
 """kittests_bob: the solid bob (DWP'd's work coach, Sam's "1 Y", 2 Dec 2026; notes/bob-3d-job.md).
 
 MAP
+  bob_face_tipped() her face shows on a tipped turned head (chat 7)
+  hair_fits_photos() Huang chat 3 (note 14): his hair traced off the photos and the drawing's laid over it fit
+  hair_reads_as_his_cut() Huang chat 4 (note 20): his cut's four points (tight sides, parting, sweep lines, wedge)
+  hair_covers_the_sides() Huang chat 5 (note 25): no skin where his photos have hair over, in front of, behind the ears
+  parting_keeps_its_side() Huang chat 3: a person drawn flipped (turned left) keeps the parting on its own side
+  grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
+  solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
+                 are flagged for a new film (hair3d.flat_hair)
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
@@ -26,3 +34,209 @@ def solid_bob():
         any('fringe line' in f for f in old)
     ok = caught and not new and d < 0.05
     return ok, f'old bob: {len(old)} faults (caught: {caught}); solid bob: {new or "none"}; front differs {d:.1%}'
+
+
+@test
+def bob_face_tipped():
+    """DWP'd chat 7: her head acting (a 3-degree tip, headlife) on her turned three-quarter head showed the back of
+    the bob over her face in the wide shot (bob3d read the screen scale as upright); nothing looked at a tipped head.
+    In the film's own wide shot her face must keep at least 70% of its untipped skin at tips of -4 .. +4 degrees."""
+    import numpy as np
+    import dwpd as F
+
+    class Tip:
+        def __init__(self, r):
+            self.r = r
+
+        def at_time(self, t):
+            return (self.r, 0.0)
+    real = F.coach_sp
+    skin = np.array(F._setup()['P']['coach']['skin'])
+
+    def face(r):                                 # her head in the wide two-shot (seated, mirrored three-quarter)
+        F.coach_sp = lambda sp, t: dict(real(sp, t), head_life=Tip(r))
+        try:
+            a = np.asarray(F.frame('two', 9.0).crop((640, 560, 840, 760)), int)
+        finally:
+            F.coach_sp = real
+        return int((np.abs(a - skin).sum(-1) < 30).sum())
+    bad = []
+    base = face(0)
+    for r in (-4, -2, 2, 4):
+        n = face(r)
+        if n < 0.7 * base:
+            bad.append(f'tip {r}: face {n} px of {base} untipped')
+    return not bad, '; '.join(bad) or 'her face shows at every tip'
+
+
+@test
+def solid_haircut():
+    """Rule 97 (Sam, 3 Dec, Jensen Huang's cast v1: "you are clearly using the wrong tool for the hair"). The old hair
+    was flat pieces per view; nothing flagged the tool itself, and the drawn pixels of both read alike to a measurer
+    (one piece, no ink inside: checked, chat 2). So the guard reads how the hair is BUILT: a new film's person whose
+    hair has no solid cut must be flagged, Jensen's solid cut must not be, and the solid cut's views must each be one
+    shape with one outline, its top the same height from every side (hair3d.faults)."""
+    import people as PE
+    import hair3d
+    ppl = PE.install(dict(PE.load('huang')))
+    sp = ppl['huang']
+    new = hair3d.flat_hair('huang', ppl) + hair3d.faults(sp)
+    cut = sp['kit_house'].pop('cut')
+    old = hair3d.flat_hair('huang', ppl)
+    sp['kit_house']['cut'] = cut
+    ok = bool(old) and not new
+    return ok, f'old flat pieces flagged: {bool(old)}; solid cut: {new or "fine"}'
+
+
+def _grin_lines(sp, s):
+    """The share of the drawn mouth (front, person scale s) that is outline or lip line: not teeth, not the dark
+    inside. Returns (share, teeth share)."""
+    import numpy as np
+    import cv2
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    B.SS = 1
+    t = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+    V.person(t, B.Cam(1.0, 540, 960), 540, 1500 - 928 * s * 0.25, s, dict(sp), 0.0, 0)
+    a = np.asarray(t.convert('RGB')).astype(int)
+    sk = (np.abs(a - np.array(sp['skin'])).sum(2) < 30).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(sk)
+    face = np.zeros_like(sk)
+    cs, _ = cv2.findContours((lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(face, cs, -1, 1, -1)
+    ys = np.nonzero(face.any(1))[0]
+    band = np.zeros_like(sk)
+    band[int(ys.min() + 0.68 * (ys.max() - ys.min())):int(ys.min() + 0.92 * (ys.max() - ys.min()))] = 1
+    m = cv2.erode(cv2.dilate(((face > 0) & (sk == 0) & (band > 0)).astype(np.uint8), np.ones((3, 3))), np.ones((3, 3)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    mm = lab == 1 + np.argmax(st[1:, 4])
+    teeth = (mm & (a.min(2) > 230)).sum()
+    lines = (mm & (a.min(2) < 230) & (np.abs(a - [70, 26, 30]).sum(2) >= 40)).sum()
+    return lines / mm.sum(), teeth / mm.sum()
+
+
+@test
+def grin_small_same():
+    """Sam on Jensen's cast v2 (3 Dec): "why does the lower mouth look too wide and weird? Upper one looks okay." The
+    house's lines shrink slower than the drawing, so on the full figure the grin's outline and top lip took twice the
+    close-up's share of the mouth (24% against 11%) and covered the teeth: a flat wide band. Nothing compared a face
+    part between the close-up and the full figure. A new film's grin (grin_scaled) must keep its lines' share within
+    1.7 times the close-up's on the full figure; the old way must be caught."""
+    import people as PE
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    assert sp['kit_house'].get('grin_scaled'), 'a new film grin keeps its look small (people.install)'
+    near, _ = _grin_lines(sp, 2.6)
+    new, _ = _grin_lines(sp, 0.75)
+    sp['kit_house']['grin_scaled'] = False
+    old, _ = _grin_lines(sp, 0.75)
+    ok = new <= 1.7 * near < old
+    return ok, f'lines share: close-up {near:.0%}, full figure now {new:.0%}, the old way {old:.0%}'
+
+
+@test
+def hair_fits_photos():
+    """Sam on Jensen's cast v4 (3 Dec): "good enough", the hair could be truer (note 14); his hair is traced off each
+    photo and laid over the drawing's on one grid (hairfit). Chat 4 (Sam on cast v5, note 20, and his Y to the new
+    plan): fitting the outline closely is what made v5 "a little old lady's haircut" (a round cap fills the same
+    outline), and the cartoon head is not his head, so the outline is now a guard against BIG misses only: every
+    photo's outline gap under 0.18 of a face and the hairline's under 0.15. What the hair must read as is
+    hair_reads_as_his_cut. Caught: a cut with half the top's height (a flat cap)."""
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+
+    def worst(cut):
+        sp['kit_house']['cut'] = cut
+        g = HF.gaps(sp, 'huang', {})
+        return max(v['outline'] for v in g.values()), max(v['hairline'] for v in g.values())
+    flat = dict(hair3d.CUTS['swept_side'])
+    flat['top'] = [(w, t * 0.4) for w, t in flat['top']]
+    flat['bumps'] = []
+    hair3d.CUTS['_flat_test'] = flat
+    try:
+        new, old = worst('swept_side'), worst('_flat_test')
+    finally:
+        hair3d.CUTS.pop('_flat_test', None)
+    fits = lambda w: w[0] < 0.18 and w[1] < 0.15   # noqa: E731
+    ok = fits(new) and not fits(old)
+    return ok, f'worst outline / hairline gap: now {new[0]:.3f} / {new[1]:.3f}, a flat cap {old[0]:.3f} / {old[1]:.3f}'
+
+
+@test
+def hair_reads_as_his_cut():
+    """Sam on Jensen's cast v5 (3 Dec, note 20): "The hair isn't reading his parting, the swept back look. Instead
+    it is like a little old lady's haircut." Nothing measured what the hair reads as. hairfit.cut_points checks his
+    cut's four points against his front photo: (a) tight sides, (b) the parting shows at phone size, (c) the lines
+    follow the sweep, (d) a wedge with one bare temple. The cut and its two pushed versions must pass all four;
+    v5's cut must fail every one."""
+    import people as PE
+    import hairfit as HF
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    got = {}
+    for cut in ('swept_side', 'swept_side_b', 'swept_side_c', 'swept_side_v5'):
+        sp['kit_house']['cut'] = cut
+        pts, _ = HF.cut_points(sp, 'huang', {})
+        got[cut] = [k[0] for k, (ok, _) in pts.items() if not ok]
+    ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['swept_side_v5']) == 4
+    return ok, 'points failed: ' + '; '.join(f"{c}: {''.join(v) or 'none'}" for c, v in got.items())
+
+
+@test
+def hair_covers_the_sides():
+    """Sam on the three versions of Jensen's rebuilt hair (3 Dec, note 25): "there are parts of the head where the
+    hair doesn't cover". Every check read the hair off the front (outline, the cut's points); from the side a wedge
+    of skin ran from the temple down past the ear, no hair in front of it and little behind. hairfit.bare_patches
+    looks at each drawn view where his photos have hair (over the ear tops, a short sideburn in front, behind them)
+    and flags skin there. All three versions must be clean; chat 4's edge (the sides cut high) must be caught."""
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    got = {}
+    old = dict(hair3d.CUTS['swept_side'])
+    old['edge'] = [(0, -0.25), (14, -0.25), (26, -0.235), (36, -0.21), (44, -0.17), (52, -0.1), (60, 0.0),
+                   (68, 0.12), (76, 0.24), (88, 0.29), (102, 0.31), (118, 0.42), (145, 0.58), (180, 0.64)]
+    old['edge_side'] = [(-60, -0.04), (-48, -0.04), (-40, 0.0), (-31, -0.045), (-22, 0.0), (0, 0.0), (30, 0.03),
+                        (42, 0.12), (54, 0.2), (66, 0.14), (80, 0.04), (95, 0.0), (180, 0.0)]
+    hair3d.CUTS['_sides_high_test'] = old
+    try:
+        for cut in ('swept_side', 'swept_side_b', 'swept_side_c', '_sides_high_test'):
+            sp['kit_house']['cut'] = cut
+            got[cut] = HF.bare_patches(sp)
+    finally:
+        hair3d.CUTS.pop('_sides_high_test', None)
+    ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['_sides_high_test']) >= 3
+    return ok, 'bare places: ' + '; '.join(f'{c}: {len(v)}' + (f' {v[:2]}' if v else '') for c, v in got.items())
+
+
+@test
+def parting_keeps_its_side():
+    """Huang chat 3: the film draws a person turned to our left as the right turn flipped (views.snap), so a side
+    parting jumped to his other side whenever he turned left. A cut is drawn mirrored first when the person is
+    flipped (hair3d.mirror_cut): his turned-left hair must differ from his turned-right hair flipped (more than 0.8% of
+    the hair, slivers along the outline left out), and with the mirroring switched off (the old way) the two must be the same."""
+    import numpy as np
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    hc = np.array(sp['hair_c'])
+
+    def diff():
+        import cv2
+        a, b = (hair3d._hair_px(HF._render(sp, y).astype(int), hc) for y in (45, -45))
+        x = cv2.morphologyEx((a ^ b[:, ::-1]).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        return float(x.sum() / max(1, a.sum()))   # (slivers along the outline, a pixel's rounding, left out)
+    new = diff()
+    keep = hair3d._mirrored
+    hair3d._mirrored = lambda cam, f: False
+    try:
+        old = diff()
+    finally:
+        hair3d._mirrored = keep
+    ok = new > 0.008 and old < 0.002
+    return ok, f'turned left against turned right flipped: {new:.1%} of the hair differs now, {old:.1%} the old way'

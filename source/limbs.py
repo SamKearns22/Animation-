@@ -29,6 +29,7 @@ Nothing in any film changes: the shapes are swapped in memory while a picture or
   films (The Patriots 3, Cry Minister) with these limbs were moved to the store on 3 Dec 2026 (tool audit stage 2):
   store/source/limbs_trials.py.
 """
+NO_CREASE = [False]    # a figure with no elbows to mark (the screen character: Sam, 3 Dec, stray line at its elbow)
 import math
 import os
 import sys
@@ -49,6 +50,7 @@ def _lit(c):
     return tuple(int(round(v + (w - v) * 0.22)) for v, w in zip(c[:3], (150, 150, 162))) + tuple(c[3:])
 LENS = {}                                                   # {'side': 'L'}: that arm reaches towards the camera
 DRAW, NEXT = [0], [0]   # which person is being drawn (views.person counts up): an arm joins only the body drawn with it
+BIG_ONLY = [True]       # the shapes memory keeps only body-sized pieces (False: everything, as before 3 Dec)
 NOJOIN = [0]            # > 0: an arm drawn whole (round top, full outline), joining no body (views: over long hair)
 KEEP_OVER = set()       # colours of things worn OVER the clothes (disguise.life_jacket's orange): the shoulder join
 #                         never hides the arm over them (Patriots 5: the jacket showed through the upper arm)
@@ -237,9 +239,14 @@ def install(B):
     def poly(self, pts, fill, line=INK, lw=4):
         pts = follow(self, pts)
         if fill is not None and len(pts) >= 6 and not busy:  # remembered, so an arm can find the body it hangs from
-            drawn.append(((_who(self.cam), id(self.img), DRAW[0]), _big(pts) and not HEAD[0],
-                          [self.cam.P(*q) for q in pts]))
-            del drawn[:-80]
+            big = _big(pts) and not HEAD[0]
+            # only the big pieces (the arm looks for nothing else): DWP'd chat 8 (Sam, 3 Dec: "a clear barrier
+            # between the shoulder and the torso"): the desk drawn between her body and her arms (forearms on it)
+            # had 80-odd small perforation holes, which pushed her jumper out of an 80-long memory of everything,
+            # so her far arm joined nothing and kept its round cap. Kittest seam_after_many_shapes
+            if big or not BIG_ONLY[0]:
+                drawn.append(((_who(self.cam), id(self.img), DRAW[0]), big, [self.cam.P(*q) for q in pts]))
+                del drawn[:-80]
         return orig_poly(self, pts, fill, line, lw)
 
     def pline(self, pts, colr=INK, lw=4):
@@ -296,7 +303,7 @@ def install(B):
             cosb = float(d1_ @ d2_) / ((np.hypot(*d1_) * np.hypot(*d2_)) or 1.0)
             bend = math.degrees(math.acos(max(-1.0, min(1.0, cosb))))
             crease = max(fold, min(1.0, max(0.0, (bend - 10) / 25)) * 0.55)
-            if crease > 0.2:                                 # a small crease inside the bend: even a relaxed arm's
+            if crease > 0.2 and not NO_CREASE[0]:            # a small crease inside the bend: even a relaxed arm's
                 side = -1 if turn > 0 else 1                 # slight bend shows where the elbow is (note 16)
                 c0 = spine[k_el] + side * n[k_el] * hw[k_el] * 0.95
                 q.line([tuple(c0), tuple(c0 - side * n[k_el] * hw[k_el] * 0.6 * crease)], INK, 2.0)
