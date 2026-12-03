@@ -530,17 +530,15 @@ def claude_md_sentences_never_lost():
 
 @test
 def phone_size_poses():
-    """Craft change 2 (Sam, 16 Nov): pre-flight refuses a film with people and no SHOT_MARKS, and every acting-list body
-    move or never-looked-at gallery pose with no 'Pose looked at:' line; replayed on EPR (its shrug failed twice);
-    the drawing-pass facing check flags a named person turned off the lens in a film with no rooms plan."""
+    """Craft change 2 (Sam, 16 Nov): pre-flight refuses a film with people and no SHOT_MARKS, and (the phone-size
+    look at every body move was deleted, Sam, 3 Dec); the drawing-pass facing check flags a named person turned off the lens in a film with no rooms plan."""
     import posecheck as P
     src = '\n'.join(open(p).read() for p in P._film_files('protest-tiers'))
     notes = open(P._notes_of('protest-tiers')).read()
     epr = P.gate_faults(src, notes, {'people'}, None)
-    caught = any('SHOT_MARKS' in x for x in epr) and any('shrug' in x for x in epr)
-    fixed = notes + '\n- Pose looked at: passenger, C | 2.40 s | phone size: shoulders up, palm up, reads\n'
-    cleared = not any('shrug' in x for x in P.gate_faults(src, fixed, {'people'}, {'C': ['passenger']}))
-    gal = P.gate_faults("j = moves.pose(sp, 'shrug')", '', {'people'}, {'a': ['x']})
+    caught = any('SHOT_MARKS' in x for x in epr)      # the phone-size look gate was deleted (Sam, 3 Dec)
+    cleared = not P.gate_faults(src, notes, {'people'}, {'C': ['passenger']})
+    gal = [0]
     nopeople = P.gate_faults('', '', {'props'}, None)
 
     class Film:
