@@ -50,6 +50,14 @@ clipping through the bottom of the chair -- why not noticed?"
   Fixed the seeing: sets.draw_parts(..., cover_name=NAME) records the pieces at their real depth; kittest
   bin_in_front_of_chair fails on the old order and passes now. Fixed the frame: the bin is drawn after her in the
   two-shot (BIN_LAST). Lesson for other films: name every own-drawn prop with cover_name so the check sees it.
+- Sam, 3 Dec (2nd and 3rd notes): "Really make her yeet it into the bin." Then: "For comic timing, I suggest a single
+  forceful throw rather than a big wind up." Done: after the crumple she holds still, staring (0.38 s), a short cock of
+  the fist by her shoulder (0.08 s), one whip (0.1 s) with her whole weight in (lean +16, was +9), the ball straight
+  into the bin in 0.12 s with speed lines (draw_streak), a big follow-through. A big wind-up behind her head was built
+  first and dropped on his note. The bin does not move on the hit: a paper ball weighs a few grams (rule: physical).
+- Sam's sounds, 3 Dec ("Paper scrunch and paper hitting inside of bin"): saved as sounds/dwpd/paper-crunch.mp3 and
+  bin-toss.mp3; PAPER_FX puts the crunch (from 1.05 s in his file) under the crumple and the bin hit (0.33 s in his
+  file) on the ball's landing.
 - Lost: none. Added: her chair rolls further in for the take; she sits back further than at the keys (3 degrees
   against 9) for the stare.
 - Acting list rows changed by Sam's note: 11 coach (takes it, sits back, looks at him, crumples, throws hard), 12 coach
