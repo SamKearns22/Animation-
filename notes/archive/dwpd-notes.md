@@ -114,3 +114,80 @@ Order: draw the kit's own seated person (sitting.pose 'upright', views.person) a
 scale; faults the kit also has are fixed IN THE KIT (kittest); mine (a: hide or trim the bottom behind the lid's
 depth; c: level knees) fixed in dwp_screen; then look at every meeting point at full size before any send.
 
+
+## Chat 6 (3 Dec): Sam's recordings
+- Takes to script lines (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7, Coach_6 = 9,
+  Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10. Coach_1 = 1 (sent 3 Dec;
+  heard: "So you describe yourself as disabled and want to make a claim.", no second "you": the take wins).
+- His words differ from SCRIPT; the take wins (captions follow the voice, as Open Wounds): 6 "That's not really the
+  point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this occasion";
+  11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it, the clock taken
+  from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
+- Sound (Sam, 3 Dec): "Typing sound effect for when Screen is giving his answers." His file: sounds/dwpd/typing.mp3
+  (8.1 s, keyboard typing). It plays under each of the screen's five lines (Screen_1..5), sitting below his voice, cut
+  or looped to each line's length; never under the coach's lines.
+- Speech-to-text (Sam, 3 Dec, "permanently installed"): model and install files in source/data/whisper; words.py
+  `ready` joins and installs with no internet; setup.sh runs it at start. Tested with the download deleted and on an
+  empty install.
+
+
+## Chat 4 (2 Dec): Sam's staging note on the two-shot
+Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
+each turned three-quarter towards the other): "Poor placement. Screen character sits on left in chair, 3/4, coach
+sits on right 3/4, in the middle the desk between them at a side angle, positioning taking into account layout of
+social media screens, Jobcentre plus detailing around them. See reference for similar positioning showing dynamic 3/4
+figure interaction."
+Why it was missed: I worked the two-shot as a true plan (each one facing the other exactly), which forced the coach
+round towards the lens with the screen far behind her, instead of the stage convention Sam's picture shows: both at
+the same distance, each turned halfway between the other and the lens. Lesson for the board check: a two-shot of a
+conversation is the side-by-side three-quarter cheat unless Sam says otherwise, framed inside the app-safe area.
+
+Kind: film. Acting notes sent to Sam: 30 Nov 2026.
+
+
+## Chat 5 (3 Dec): the screen's acting
+- screencheck.py measures, through each moment's shot camera at phone size: tip in degrees and lid-top travel; arms
+  arriving ON the word (not 0.8 s early); hands inside the picture, not hidden behind the lid, raised enough to read
+  (READS); the talking rock in and back; still, sag, slump, frozen, drop; turned to her (30 deg, the staging cheat);
+  every screen row of this file's acting list keyed.
+- Poses (dwp_screen.py): explain (our-left hand, the side with room in the single), shrug (palms up just past its
+  sides), plead (both forward in front of the page's foot), chest and note redrawn (hands in front of the page).
+- Lessons kept (each first draft passed a moved-and-in-picture measure yet read wrong): pleading hands hung at the
+  lap; the shrug's hands left the single; the note's hands sat a metre apart (one at the lid's corner); the chest hands sat at the lid's
+  foot. Then the bare seated chat's checks (arm_faults, waist_gap) and the house arm rule found
+  three elbows folded under 25 degrees, the note's far forearm squashed end-on, and two hands half-cut at the
+  frame's edge (the check had measured the wrist only): all now in screencheck (every frame on camera; EDGE 75),
+  poses searched against them, two moves routed by way of a third pose (dwpd.VIA). The kittest proves each is now
+  flagged, and a row missing from SCREEN_ROWS. Not this film's: five kit tests failing before this chat too
+  (head_moves_sized_from_distance, turned_heads_for_anyone, acting_at_milburn_standard, huw_closed_mouth_level,
+  disgraced_animatic3_beats).
+- For Claude: the screen's arm poses give directions only (upper arm 188, forearm 152) and the lean swings forward
+  hands DOWN, so pose them high. The parallel bare-seated chat changes dwp_screen.py's waist: this chat changed only
+  the poses, pose_of/is_front and Rig.marks.
+
+## Chat 4 (2 Dec): For Claude
+- People placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped view, so her
+  single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads turned sizes as
+  it stands (past 45 degrees x and z swap), the drawing reads DESK.
+
+
+## Chat 7 (3 Dec): the clock, sound, her face, Sam's two notes
+- Clock from all 13 takes (dwpd._voices: takes.clean, words.times; "All right" joined as "Alright"); GAP sets the
+  silences (5 and 7 cut in on the screen's cut-off lines); film 54.7 s. word_at reads the takes.
+- Typing under lines 4, 6, 8, 10 (not 2: she starts typing at line 3, brief row 12), -37 LUFS, a beat behind his first
+  word; `dwpd.py sound` passes (voice 12 dB over it). Told Sam as a "Lost:" line.
+- Her face: lips on her takes, blinks, head life, bored lids; eyes on the monitor; the one look on "Gov" (eyes
+  further left, lids lift). Hand on the mouse until "Alright", typing to line 11, one burst on 12.
+- Sam's note (3 Dec) "2 stray black lines above her eyes": the people kit's lash line is drawn at a wide-open lid's
+  height, so on her heavy lids it floated above the eye. Now `lashes: lid` (people.py, faces.eye): lashes on the lid.
+  Why missed: no check compared the lash line with the lid it belongs to; looked at full size this time.
+- Found while looking: her head's 3-degree tip showed the back of her bob in the two-shot (bob3d read the screen scale
+  upright). Fixed; kittest bob_face_tipped (fails on the old code).
+- Sam's note (3 Dec) "increase the size of the screen character ... by another 50% ... slightly over the desk a bit,
+  as long as it doesn't clip through the desk": SCREEN_SCALE 1.5 in the two-shot (his chair with him); measured: every
+  body point stays outside the desk's footprint (nearest 0.13 m). In his own shots 1.5 put his hands out of the locked
+  frames (screencheck: shrug, plead), so SCALE_IN = {'two'} until Sam answers (question 2).
+- The note hand-over (moves): seated, they are 1.85 m apart hip to hip; his arms (fixed to the lid's sides) reach
+  0.45 m forward, hers about 0.8 m: the note cannot cross. Asked Sam (question 1). Not built yet.
+- screencheck 13 of 13 (the rock now starts 0.3 s before a line so the lean lands on its first word).
+

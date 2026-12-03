@@ -24,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ink import INK                                     # noqa: E402
-from remakes_sets import wob, quad, mix, dk            # noqa: E402
+from setparts import wob, quad, mix, dk                # noqa: E402  (lifted from Remakes' sets, 3 Dec)
 
 KINDS = {}
 
@@ -483,10 +483,8 @@ def gavel(p, img, cam, a, t):
     drawn while `lifted` (from, to seconds): someone holds it then."""
     if a['lifted'][0] <= t <= a['lifted'][1]:
         return
-    import blessed_sets as BS                  # the film sets the moment the judge holds it
-    if BS.GAVEL_LIFT[0] <= t <= BS.GAVEL_LIFT[1]:
-        return
-    BS.gavel(p, 0, 0, math.radians(a['angle']))
+    import setparts as SP                          # the gavel (lifted from Blessed's sets, 3 Dec)
+    SP.gavel(p, 0, 0, math.radians(a['angle']))
 
 
 @kind('glass screen', ref=750, params={'uprights': 'nums', 'shines': 'nums', 'metal': 'c'},

@@ -33,6 +33,8 @@ def plan_faults(film):
     """Rule 75: the Hook Text is planned at the first animatic: the film's HOOK (text and place) and KEEP_CLEAR
     (what it must never cover; [] only if truly nothing). Returns what is missing (empty: planned)."""
     out = []
+    if getattr(film, 'NO_HOOK', None):                  # Sam's own word, with the date, in the film's NO_HOOK
+        return out
     if not hasattr(film, 'HOOK'):
         out.append('rule 75: no Hook Text plan: write HOOK = (text, {"y": ...}) before the first animatic')
     if not hasattr(film, 'KEEP_CLEAR'):

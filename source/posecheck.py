@@ -38,7 +38,7 @@ A pose a film builds by hand (its own joints) is not seen here: list it in the p
 
     python3 source/posecheck.py        the gallery as this check reads it (names and avoid views)
 
-Poses read at phone size (craft-first-round change 2, Sam 16 Nov; rules 38 and 41). Pre-flight REFUSES (gate_faults):
+DELETED 3 Dec (Sam: "Delete the check entirely"): the refusal for body moves and gallery poses not looked at at phone size. Only the SHOT_MARKS refusal stays. Old text, for the record (rules 38 and 41):
 - a film with people and no SHOT_MARKS {shot: [who]} (the front-on check cannot run; with no rooms plan the labels
   are people's names and the check runs here on the drawing pass: 'turned from the lens');
 - a body move in the acting list, or a gallery pose the film names whose row says "not yet looked at by eye", with
@@ -279,13 +279,6 @@ def gate_faults(source, notes, has, marks, rooms_plan=False):
     if not marks:
         out.append('poses (rule 38): a film with people has no SHOT_MARKS {shot: [who]}, so the front-on check cannot '
                    'run: add it (people\'s names, or plan marks with a rooms plan)')
-    done = looked(notes)
-    todo = [(k, f'the body move "{b[:60]}"') for k, b, _ in acting_moves(notes)] + \
-           [(r, f'the gallery pose "{r}" (never looked at by eye)') for r in unseen_named(source)]
-    for key, what in todo:
-        if key.lower() not in done:
-            out.append(f'poses (rule 41): {what} ({key}) is not yet looked at at phone size in its own shot: '
-                       f'posecheck.py look FILM T, then posecheck.py seen FILM "{key}" T "what reads"')
     return out
 
 

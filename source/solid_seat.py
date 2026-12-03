@@ -70,6 +70,7 @@ SEAT_BLOCK = 40.0       # the cushion's thickness under its top (6 cm): a shin i
 SEAT_SOFT = 6.0         # the bottom and thighs pressed flat on the seat: nothing deeper than this into the cushion
 _REST = {}
 LAST = {}
+PAINTED = [0]           # the biggest patch the last bare (waist-cut) legs painted where the 3D body is not (dots at 1x)
 WHOLE_IX = {'jacket': 'body', 'shirt': 'dash', 'pocket': 'dash', 'pin': 'dash'}   # model_body's suit parts -> part ids here
 
 
@@ -1002,6 +1003,7 @@ def _kit_waist(lay, m, ab, P, T, xy, j, sp, scale, p):
     the hips."""
     from PIL import ImageDraw
     from scipy.spatial import ConvexHull
+    PAINTED[0] = 0
     hy = (j['hipL'][1] + j['hipR'][1]) / 2
     cut = sp.get('cut_top', hy - KIT_WAIST)
     lay[m & (ab[..., 4] < cut), 3] = 0
@@ -1030,6 +1032,17 @@ def _kit_waist(lay, m, ab, P, T, xy, j, sp, scale, p):
     from scipy import ndimage
     whole = ndimage.binary_fill_holes(vis | cm)   # pinholes in the mesh's cover (folded triangles) are body, not holes
     pin = whole & ~(vis | cm)
+    # only pinholes: DWP'd chat 8 (Sam, 3 Dec: "the gap between the screen character's legs has been filled in the
+    # same colour of his trousers. It should be see-through, as there's nothing there"): the knees and shoes touch,
+    # so the gap between the shins is a closed hole, and it was filled as if a pinhole (4134 dots at 2x; pinholes
+    # are 1 to 4). A hole over PINHOLE dots at 1x stays open, inked round. Check painted_faults
+    lab, n = ndimage.label(pin)
+    if n:
+        big = np.flatnonzero(ndimage.sum(pin, lab, range(1, n + 1)) > PINHOLE * scale * scale) + 1
+        hole = np.isin(lab, big)
+        pin &= ~hole
+        whole &= ~hole
+    PAINTED[0] = int(ndimage.sum(pin, lab, np.unique(lab[pin])).max() / (scale * scale)) if pin.any() else 0
     lay[pin, :3] = col
     lay[pin, 3] = 255
     w = max(2, int(round(max(2, p.w(2.6)) * scale)))
@@ -1042,6 +1055,7 @@ def _kit_waist(lay, m, ab, P, T, xy, j, sp, scale, p):
 
 
 LAST_YAW = [0.0]
+PINHOLE = 40            # dots at 1x: a hole in the legs' cover this big or smaller is the mesh's pinhole (filled)
 CROP = True             # draw over the body's own box only (speed; kittest solid_crop_same proves it changes nothing)
 CROP_MARGIN = 48        # dots at 1x round the body's points: wider than every smoothing, ink and blur reach
 BETWEEN_MIN = 14        # mode 'body': a line between the legs shorter than this (dots at 1x) is not drawn (chat 14)
@@ -1166,6 +1180,17 @@ def lay_over(img, p=None):
 
 
 SHOE_TALL = 0.36   # a shoe's height over its length (rest body): above it, an ankle-high hoof (chat 10)
+
+
+def painted_faults(where=''):
+    """DWP'd chat 8 (Sam, 3 Dec: the gap between the screen's legs "filled in the same colour of his trousers. It
+    should be see-through, as there's nothing there"). Why nobody saw it: the hole filling (meant for the mesh's
+    pinholes) painted any closed gap, and no check compared the painted legs with the 3D body under them. This
+    measures, on the last bare legs drawn, the biggest patch of cloth painted where the body's mesh is not."""
+    if PAINTED[0] > PINHOLE:
+        return [f'{where}the legs are painted over {PAINTED[0]} dots where there is no body (a gap filled in; '
+                f'pinholes are under {PINHOLE})']
+    return []
 
 
 def shoe_faults():

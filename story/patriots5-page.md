@@ -692,4 +692,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 495: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (the lamp lit)
 - 496: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (its light on the pavement)
 
-(The shared code this film uses, 382 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 327 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)

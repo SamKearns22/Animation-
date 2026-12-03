@@ -95,7 +95,7 @@ LINES = [
 ]
 DANNY2 = 9                                                   # note 50's line number
 import json as _json                                         # noqa: E402
-import mossad_audio as MA                                    # noqa: E402
+import audiokit as MA                                        # noqa: E402  (was mossad_audio: the same, 3 Dec)
 SR_A = MA.SR
 
 
@@ -835,7 +835,7 @@ def frame_image(t):
 # ================================================================================================= sound and render
 def _feet(n, voice):
     """The shuffling feet (freesound), from shot 7's start to the boat's stop at "Oh"; a touch quieter under voices."""
-    from burnham_film import load
+    from audiokit import load                  # (was burnham_film.load: the same samples, 3 Dec)
     f = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio', 'patriots5-2dec-b', 'feet.mp3'))
     a, b = T0['7'], LINES[7]['start']
     x = f[int(10 * SR_A):int(10 * SR_A) + int((b - a) * SR_A)].copy()
@@ -873,7 +873,7 @@ def soundtrack():
 
 def final(out, small=False, span=None):
     import film_engine as E
-    import mossad_audio as MA
+    import audiokit as MA                        # (was mossad_audio: the same, 3 Dec)
     E.render(NAME, out, size=(540, 960) if small else (1080, 1920), ss=1, fps=FPS, dur=DUR,
              picture=picture, overlay=lambda img, t: img, shot_of=shot_of, sound=soundtrack, write_wav=MA.write_wav,
              set_ss=lambda v: setattr(B, 'SS', 1), crf=26 if small else 20, span=span)

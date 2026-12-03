@@ -14,7 +14,7 @@ views film by film in `story/metrics.md`.
 - [x] Feed the beaver. Follow 👉 — brexit-is-done (25 Nov)
 - [x] Real Patriots Follow ➡️ — patriots5 (29 Nov)
 - [x] Follow to have your legacy dragged through the mud by unscrupulous haters who don't understand your plight — disgraced (30 Nov; Sam's own line, his words exactly)
-- [ ] Don't miss the next one 👉
+- [x] Don't miss the next one 👉 — dwpd (03 Dec)
 - [ ] Follow or the beaver cries 👉
 - [ ] Follow for weekly chaos 👉
 - [ ] One tap. Zero regrets 👉

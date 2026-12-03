@@ -371,7 +371,7 @@ def pin_phone(p, img, cam, a, t):
     and canopy, its perforations, the steel phone with keypad and screen, the cradle, a label over it. empty 1: the
     handset hung up, its cord coiled below (someone else's phone holds the handset in his hand)."""
     import body as B
-    import blessed_sets as BS                     # the house lettering
+    import setparts as SP                          # the house lettering (lifted from Blessed's sets, 3 Dec)
     lc = B.Local(cam, -180, -300, 1.0)            # drawn in the booth's original units (the hood's corner 180, 300)
     q = lambda x0, y0, x1, y1: quad(x0, y0, x1, y1)
     hd = a['hood']
@@ -399,18 +399,18 @@ def pin_phone(p, img, cam, a, t):
         pp.line(cord, (150, 156, 162), 6.0)
         pp.line(cord, INK, 1.0)
     if a['label']:
-        BS.sign(img, lc, a['label'], 510, 486, 150, (40, 40, 44))
+        SP.sign(img, lc, a['label'], 510, 486, 150, (40, 40, 44))
 
 
 @kind('notice', ref=1000, params={'colour': 'c', 'text': 's', 'rows': 'n', 'pin': 'c'},
       defaults={'colour': (250, 250, 246), 'text': '', 'rows': 0, 'pin': (200, 40, 40)})
 def notice(p, img, cam, a, t):
     """A notice pinned to a wall: a sheet, a heading scaled to its width, ruled lines of text, a red drawing pin."""
-    import blessed_sets as BS
+    import setparts as SP                          # the house lettering (lifted from Blessed's sets, 3 Dec)
     w, h = a['w'], a['h']
     p.poly(wob(quad(0, 0, w, h), 1.0, a['seed']), a['colour'], INK, 1.6)
     if a['text']:
-        BS.sign(img, cam, a['text'], w / 2, 36, w * 0.74, (40, 40, 44))
+        SP.sign(img, cam, a['text'], w / 2, 36, w * 0.74, (40, 40, 44))
     for j in range(int(a['rows']) or (3 if h < 240 else 4)):
         p.line([(18, 80 + j * 36), (w - 22 - 16 * (j % 2), 80 + j * 36)], (150, 150, 150), 2.0)
     p.ell(w / 2, 10, 5, 5, a['pin'], INK, 1.0)
@@ -846,7 +846,7 @@ def _cast_shadow(alpha, bd, pc, cam, travel, fl, size, blur):
     step = max(1, len(xs) // 40000)
     xs, ys = xs[::step], ys[::step]
     zoom = W / 1080.0
-    L = pc.L                                                        # remakes_sets.Level: h, hz, f, cx
+    L = pc.L                                                        # setparts.Level: h, hz, f, cx
     X, Y = xs / zoom, ys / zoom                                     # world px
     x = (X - L.cx) * bd / L.f
     z = L.h - (Y - L.hz) * bd / L.f

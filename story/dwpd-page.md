@@ -3,34 +3,101 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dwpd.py (195 lines)
+## dwpd.py (540 lines)
 - 19: HERE (data)
 - 25: FILM (data)
 - 26: PLAN (data)
 - 27: THREE_QUARTER_OK (data)
 - 28: U (data)
 - 29: _S (data)
-- 32: SCRIPT (data)
-- 50: `_clock` 
-- 60: LINES (data)
-- 62: _L (data)
-- 63: DROP (data)
-- 64: DUR (data)
-- 65: SHOTS (data)
-- 70: SHOT_CAM (data)
-- 72: SHOT_CAST (data)
-- 73: T (data)
-- 77: `shot_at` 
-- 85: `_setup` 
-- 95: COACH_SEAT (data)
-- 98: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
-- 105: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
-- 112: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
-- 139: `cam_of` 
-- 145: `_screen` 
-- 155: `_coach` 
-- 167: `frame` 
-- 185: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 36: SOUNDS (data)
+- 37: SR (data)
+- 38: KEYS (data)
+- 39: SCRIPT (data)
+- 59: GAP (data)
+- 61: DROP_AFTER (data)
+- 64: `_clock` 
+- 74: LINES (data)
+- 76: _L (data)
+- 77: DROP (data)
+- 78: DUR (data)
+- 81: `_cut` The cut between line a and the next line b: just before b's first sound (at most 0.2 s after a ends).
+- 86: _C (data)
+- 89: _ORDER (data)
+- 90: SHOTS (data)
+- 91: SHOT_CAM (data)
+- 93: SHOT_CAST (data)
+- 94: T (data)
+- 98: `shot_at` 
+- 106: `_setup` 
+- 116: COACH_SEAT (data)
+- 119: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
+- 126: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
+- 136: TYPE_FROM_WORD (data)
+- 137: TO_KEYS (data)
+- 138: BURST_12 (data)
+- 141: `_typing_at` Is she typing at t (both hands on the keys, tapping)?
+- 151: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
+- 192: FPS (data)
+- 193: COACH_FACE (data)
+- 194: GOV_LOOK (data)
+- 197: `_coach_face` 
+- 219: `coach_sp` Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov".
+- 241: `cam_of` 
+- 250: `word_at` When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread).
+- 258: SCREEN_ROWS (data)
+- 272: ROCK_HZ (data)
+- 273: SAG (data)
+- 274: ARM_MOVE (data)
+- 277: VIA (data)
+- 282: RISE_LEAN (data)
+- 283: NOTE_ROCK (data)
+- 284: TAKE_LEAN (data)
+- 285: RISE_TWIST (data)
+- 289: `_note_times` 
+- 296: RELEASE (data)
+- 297: SIT (data)
+- 300: `_move` 
+- 307: `_ease` 
+- 312: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right,
+- 351: `_rock` 
+- 359: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
+- 387: SCREEN_SCALE (data)
+- 392: SCALE_IN (data)
+- 395: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
+- 412: `_screen` 
+- 417: `_coach` 
+- 430: `frame` 
+- 456: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 465: TYPING (data)
+- 466: TYPING_UNDER (data)
+- 467: TYPING_LUFS (data)
+- 468: TYPING_LAG (data)
+- 469: VOICE_OVER_BED_DB (data)
+- 472: `soundtrack` 
+- 502: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
+
+## dwpd_note.py (213 lines)
+- 38: DROOP (data)
+- 39: PAPER (data)
+- 40: WRITING (data)
+- 41: LAP_AT (data)
+- 44: `unit` 
+- 50: `her_dir` Her direction in the screen's character frame (x across, z forward), level.
+- 59: `lap_quad` The note lying on his lap (character frame): its long side forward along the thighs.
+- 72: THIGH_HALF (data)
+- 75: `held_quad` The note in his two hands (character frame): its near corners at the hands, out towards her and drooping.
+- 91: `blend_quads` 
+- 96: `draw_px` The sheet as a picture quad (near-left, near-right, far-right, far-left): paper, ink edge, and a few lines of
+- 118: `rig_px` A character-frame quad to picture points by the screen's own projection.
+- 125: DESK_AT (data)
+- 126: FINGER (data)
+- 129: `desk_quad_world` The note lying on the desk, its long side across the desk (towards her side), near edge towards him.
+- 143: `_world_to_char` A world point to the screen's character frame, placed so the screen's own (flat) projection draws it where the
+- 162: `_uses` 
+- 166: `set_pick` The far hand's reach to the note on the desk (dwp_screen.PICK), solved so the drawn hand covers the note's
+- 182: `_m_per_unit` 
+- 187: `state` ('desk' | 'hook' | None, the note's picture quad) at t.
 
 ## dwpd_plan.py (110 lines)
 - 16: CEIL (data)
@@ -87,6 +154,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 285: `bin_parts` 
 
 ## dwpd-people.txt (1 people; a note on a person changes their lines)
-- 1: coach (The work coach (Sam, Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About (Sam, Dec: "make her sort of mid s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bob, ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low +, brow_high -, mouth_wide -; eyes: lips: brows: , width , thick ; lashes; soft; rest smile: ; outfit: jumper , shirt , no tie, open collar, trousers , shoes ; extras: lanyard
+- 1: coach (The work coach (Sam, Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About (Sam, Dec: "make her sort of mid s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bob, ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low +, brow_high -, mouth_wide -; eyes: lips: brows: , width , thick ; lashes: lid; soft; rest smile: ; outfit: jumper , shirt , no tie, open collar, trousers , shoes ; extras: lanyard
 
-(The shared code this film uses, 329 files, is mapped in story/dwpd-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 328 files, is mapped in story/dwpd-page-shared.md: show and find search it too; do not read it whole.)

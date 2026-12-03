@@ -120,8 +120,8 @@ def chunk_times(ln, tail=0.45):
             out.append((c, max(out[-1][1] + 0.5, at)))
             w += len(c.split())
     elif ln.get('_voice') is not None and len(ch) > 1:
-        import press_secretary as PS
-        beats = PS._syllable_beats(ln['_voice'], ln['_stretches'])
+        import audiokit                                 # the syllable beats (from Press Secretary's file, 3 Dec)
+        beats = audiokit.syllable_beats(ln['_voice'], ln['_stretches'])
         syl = [sum(mouths._syllables(w) for w in c.split()) for c, _ in ch]
         tot = sum(syl)
         acc = 0
@@ -170,8 +170,8 @@ def pieces(ln, fix=None, most=4):
             k += len(prev.split())
             out.append([c, max(out[-1][1] + 0.45, hw[k][0] - ln['start'] - 0.06)])
     elif len(ch) > 1 and ln.get('_voice') is not None:
-        import press_secretary as PS
-        beats = PS._syllable_beats(ln['_voice'], ln['_stretches'])
+        import audiokit                                 # the syllable beats (from Press Secretary's file, 3 Dec)
+        beats = audiokit.syllable_beats(ln['_voice'], ln['_stretches'])
         syl = [sum(mouths._syllables(w) for w in c.split()) for c, _ in ch]
         acc = 0
         for (c, _), n in zip(ch[1:], syl[:-1]):

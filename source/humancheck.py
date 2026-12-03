@@ -496,6 +496,27 @@ def send_faults(video):
     return out
 
 
+PLAIN_OK = ('diagram', 'chart', 'plain-ok')     # a file name holding one of these is not a film picture
+
+
+def paper_faults(path):
+    """Rule S7 while building (Sam, 3 Dec, permanent: "make sure that the paper filter that we use on our movies is
+    present when you're building"): a still, crop or board for Sam must carry the paper look (house_look.for_sam on
+    the whole frame, then crop; a film's still()). Measured on the picture itself (paperlook.grain_of: laid paper
+    about 4 on a whole frame, 1.8 on a 2x crop; a clean drawing 0). [] or the one line saying why it is refused."""
+    if os.path.splitext(path)[1].lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
+        return []
+    if any(w in os.path.basename(path).lower() for w in PLAIN_OK) or not os.path.exists(path):
+        return []
+    import paperlook
+    from PIL import Image
+    g = paperlook.grain_of(Image.open(path).convert('RGB'))
+    if g >= paperlook.MIN_GRAIN:
+        return []
+    return [f'{os.path.basename(path)}: no paper look (grain {g:.1f}, needs {paperlook.MIN_GRAIN}; rule S7, Sam 3 Dec): '
+            'make it with house_look.for_sam on the whole frame (a film\'s still()), then crop']
+
+
 def sendgate():
     """PreToolUse hook (SendUserFile): exit 2 with the reasons when a video may not go to Sam yet."""
     try:
@@ -508,10 +529,11 @@ def sendgate():
     for f in files:
         if os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm'):
             why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
     if why and __import__('override').skip('send guard (body check / rule 89): ' + ' | '.join(why), data.get('transcript_path'), sys.stderr):
         why = []
     if why:
-        print('send REFUSED (body check / rule 89):\n' + '\n'.join(why), file=sys.stderr)
+        print('send REFUSED (body check / rule 89 / paper look S7):\n' + '\n'.join(why), file=sys.stderr)
         return 2
     return 0
 

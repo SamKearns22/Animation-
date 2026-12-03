@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ed import INK                     # noqa: E402
+from ink import INK                    # noqa: E402  (was ed.py's, the same colour: tool audit, 3 Dec)
 
 W, H = 1080, 1920
 SS = 2                                 # paintings drawn at twice the size and shrunk: smooth edges

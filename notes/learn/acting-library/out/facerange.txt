@@ -1,0 +1,65 @@
+woman  brows up        {'brow_up': 0.02}          10.0 /  5.0 /  2.0
+woman  brows up        {'brow_up': 0.05}          24.0 / 12.0 /  5.0
+woman  brows up        {'brow_up': 0.09}          38.3 / 18.9 /  7.6
+woman  one brow up     {'brow_up': (0.0, 0.09)}   38.3 / 18.8 /  7.6
+woman  cross brows     {'frown': 0.05}            23.7 / 12.0 /  5.0
+woman  cross brows     {'frown': 0.11}            36.8 / 18.2 /  7.6
+woman  cross brows     {'frown': 0.14}            31.3 / 15.5 /  6.3
+woman  worried brows   {'frown': -0.025}          11.4 /  5.7 /  2.5
+woman  worried brows   {'frown': -0.06}           21.0 / 10.1 /  4.5
+woman  top lids down   {'lid4': 0.2}               2.1 /  1.1 /  0.5
+woman  top lids down   {'lid4': 0.34}              4.5 /  1.6 /  1.0
+woman  top lids down   {'lid4': 0.5}               6.5 /  3.0 /  1.0
+woman  top lids down   {'lid4': 0.65}              8.0 /  4.0 /  1.5
+woman  eyes wide       {'wide': 0.3}               3.0 /  1.5 /  1.0
+woman  eyes wide       {'wide': 0.5}               5.0 /  2.5 /  1.0
+woman  eyes wide       {'wide': 1.0}              10.0 /  5.0 /  2.0
+woman  squint          {'squint': 0.35}            4.5 /  2.0 /  1.0
+woman  squint          {'squint': 0.55}            7.0 /  3.5 /  1.5
+woman  corners up      {'corners': 0.4}            4.7 /  2.5 /  1.0
+woman  corners up      {'corners': 1.0}           11.9 /  6.2 /  2.5
+woman  corners up      {'corners': 1.6}           19.4 / 10.0 /  3.8
+woman  corners up      {'corners': 1.8}           21.8 / 10.9 /  4.7
+woman  corners down    {'corners': -0.6}           6.7 /  3.4 /  1.4
+woman  corners down    {'corners': -1.0}          10.8 /  5.4 /  2.2
+woman  corners down    {'corners': -1.6}          16.5 /  8.2 /  3.4
+woman  smirk           {'smirk': 0.5}             10.1 /  4.9 /  2.1
+woman  smirk           {'smirk': 0.8}             16.0 /  7.9 /  3.2
+woman  smirk           {'smirk': 1.0}             20.4 /  9.9 /  4.3
+woman  smirk           {'smirk': 1.3}             26.5 / 12.9 /  5.6
+woman  old smile       {'smile': 0.45}             1.0 /  0.5 /  0.5
+woman  old smile       {'smile': -0.18}            0.5 /  0.5 /  0.5
+woman  eyes look aside {'look': 0.5}               8.0 /  4.0 /  1.6
+man    brows up        {'brow_up': 0.02}          10.0 /  5.0 /  2.0
+man    brows up        {'brow_up': 0.05}          24.0 / 12.0 /  5.0
+man    brows up        {'brow_up': 0.09}          43.5 / 21.7 /  9.0
+man    one brow up     {'brow_up': (0.0, 0.09)}   43.1 / 21.5 /  9.0
+man    cross brows     {'frown': 0.05}            23.8 / 11.9 /  5.0
+man    cross brows     {'frown': 0.11}            41.1 / 20.5 /  8.5
+man    cross brows     {'frown': 0.14}            48.1 / 24.0 /  9.9
+man    worried brows   {'frown': -0.025}          12.0 /  6.0 /  2.5
+man    worried brows   {'frown': -0.06}           28.5 / 14.5 /  6.2
+man    top lids down   {'lid4': 0.2}               1.5 /  1.1 /  0.7
+man    top lids down   {'lid4': 0.34}              3.5 /  1.5 /  0.7
+man    top lids down   {'lid4': 0.5}               5.0 /  2.5 /  1.0
+man    top lids down   {'lid4': 0.65}              7.0 /  3.5 /  1.5
+man    eyes wide       {'wide': 0.3}               2.5 /  1.0 /  0.5
+man    eyes wide       {'wide': 0.5}               4.5 /  2.1 /  1.0
+man    eyes wide       {'wide': 1.0}               8.5 /  4.0 /  2.0
+man    squint          {'squint': 0.35}            4.0 /  2.0 /  1.0
+man    squint          {'squint': 0.55}            6.0 /  3.0 /  1.0
+man    corners up      {'corners': 0.4}            5.2 /  2.5 /  1.4
+man    corners up      {'corners': 1.0}           12.3 /  6.2 /  2.7
+man    corners up      {'corners': 1.6}           19.9 /  9.6 /  4.3
+man    corners up      {'corners': 1.8}           22.8 / 11.1 /  4.7
+man    corners down    {'corners': -0.6}           6.8 /  3.8 /  1.4
+man    corners down    {'corners': -1.0}          11.0 /  5.8 /  2.1
+man    corners down    {'corners': -1.6}          17.1 /  8.5 /  3.4
+man    smirk           {'smirk': 0.5}             10.0 /  4.7 /  2.2
+man    smirk           {'smirk': 0.8}             16.1 /  7.8 /  3.4
+man    smirk           {'smirk': 1.0}             20.2 /  9.3 /  4.5
+man    smirk           {'smirk': 1.3}             26.6 / 12.6 /  5.6
+man    old smile       {'smile': 0.45}             1.0 /  0.5 /  0.5
+man    old smile       {'smile': -0.18}            0.5 /  0.5 /  0.0
+man    eyes look aside {'look': 0.5}               7.5 /  4.0 /  1.6
+notes/learn/acting-library/out/face-parts-phone.png

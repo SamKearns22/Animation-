@@ -448,32 +448,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 2169: RIM (data)
 - 2172: `sheet` 
 
-## protest_tiers_roughs.py (699 lines)
-- 25: HERE (data)
-- 31: OCHRE (data)
-- 32: LIME (data)
-- 33: R (data)
-- 36: `_apply_soft` Roughs: solid pencil with light grain (the toolkit's own grain leaves white specks on big fills).
-- 50: `dots` Many round pencil dots (heads) in one pass.
-- 61: `font` 
-- 68: `back_person` Someone seen from behind, feet at (x, y), height h px. arm: 0 none, 1 raised (keys), 2 phone up.
-- 89: `front_person` Black-clad figure, feet at (x, y). pose: stand, run, throw, swing.
-- 116: `officer` 
-- 130: `flag` Pole foot at (x, y); striped cloth (colours top to bottom, or left to right if vertical); eagle: Albania's.
-- 163: `fire` 
-- 176: `smoke` 
-- 186: `hatch_rect` 
-- 190: `headline` 
-- 198: `t1` 
-- 311: `t2` 
-- 393: `t3` 
-- 490: `t4` 
-- 602: `dashed` 
-- 611: `arrow` 
-- 619: SCENES (data)
-- 635: `overlay` 
-- 656: `sheet` 
-
 ## protest_tiers_sets.py (1991 lines)
 - 37: HERE (data)
 - 38: ROOT (data)
@@ -576,4 +550,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 66: granny (Albanian granny (Glimpse: side-on, the overarm throw)): body: , shoulders , head x ; skin: olive hair: bun, ; face: jaw_wide , chin_long ; eyes: brows: , width ; outfit: dress, dress , sleeves , shirt , no tie, shoes
 - 73: seller (Molotov seller (Glimpse: front, behind his cart)): body: , shoulders , head x ; skin: olive hair: short, ; face: jaw_wide , face_wide ; eyes: brows: , width ; outfit: jumper , shirt , no tie, trousers , shoes
 
-(The shared code this film uses, 382 files, is mapped in story/protest-tiers-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 327 files, is mapped in story/protest-tiers-page-shared.md: show and find search it too; do not read it whole.)

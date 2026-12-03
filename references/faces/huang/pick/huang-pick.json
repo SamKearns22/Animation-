@@ -1,0 +1,304 @@
+{
+ "title": "huang",
+ "fronts": [
+  "references/faces/huang/01-front-stanford2026.jpg",
+  "references/faces/huang/02-front-nvidia.jpg",
+  "references/faces/huang/04-threequarter-forbes.jpg"
+ ],
+ "tq": [
+  "references/faces/huang/03-threequarter-whitehouse2025.jpg"
+ ],
+ "unsure": [
+  "face_wide"
+ ],
+ "gain": 1.6,
+ "glasses": {
+  "cx": 0.3564214696183614,
+  "w": 2.7504814465059972,
+  "top": -0.6566261309537071,
+  "bot": 0.20869310122063608,
+  "rim_w": 0.07,
+  "colr": [
+   74,
+   74,
+   80
+  ],
+  "half": true
+ },
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.0978,
+   "crows_feet": 0.1144,
+   "eye_bags": 0.2927,
+   "forehead": 0.1144,
+   "marionette": 0.0369,
+   "cheek_hollow": 0.0286
+  },
+  "strength": {
+   "nasolabial": 0.88,
+   "crows_feet": 1.25,
+   "eye_bags": 1.25,
+   "forehead": 1.1,
+   "marionette": 0.1,
+   "cheek_hollow": 0.2
+  },
+  "rank": {
+   "nasolabial": "6 of 13",
+   "crows_feet": "13 of 13",
+   "eye_bags": "13 of 13",
+   "forehead": "13 of 13",
+   "marionette": "4 of 13",
+   "cheek_hollow": "11 of 13"
+  },
+  "age": "63",
+  "age_factor": 1.16,
+  "fold_out": 0.139
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.78,
+  "sock": 0.72,
+  "iris_r": 1.35,
+  "pupil_r": 0.58,
+  "iris": [
+   34,
+   16,
+   12
+  ],
+  "shade": 0.0
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   180,
+   139,
+   120
+  ],
+  "hair": [
+   163,
+   158,
+   159
+  ],
+  "lip": [
+   130,
+   65,
+   55
+  ],
+  "brow": [
+   106,
+   76,
+   57
+  ],
+  "cloth": [
+   49,
+   52,
+   63
+  ],
+  "rim": [
+   31,
+   13,
+   8
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a wide, broad face (as the photo)",
+   "measures": {
+    "face_wide": 1.0230159330836912,
+    "jaw_wide": 0.7718767017291515,
+    "forehead_wide": 0.9835618329790787,
+    "eyes_apart": 1.0265470758911797,
+    "eye_size": 0.17057187920385236,
+    "eye_open": 0.3345061000238719,
+    "eye_tilt": 1.2622454654635928,
+    "brow_high": 0.5941603303137222,
+    "brow_slope": -20.221952424209388,
+    "nose_long": 0.4529949805042621,
+    "nose_wide": 0.8768349901539835,
+    "mouth_wide": 1.2397699008047605,
+    "lip_top": 0.027542254416115172,
+    "lip_low": 0.040762371019043925,
+    "philtrum": 0.15671036068747338,
+    "chin_long": 0.2817219745602568
+   },
+   "score": 91.37245333529293,
+   "good": 7,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "face wide half as far",
+   "measures": {
+    "face_wide": 0.9908828776644854,
+    "jaw_wide": 0.7925755350602739,
+    "forehead_wide": 0.9284627705231538,
+    "eyes_apart": 1.1121902642642492,
+    "eye_size": 0.17740768684815295,
+    "eye_open": 0.30867733849292966,
+    "eye_tilt": 1.1779988593050466,
+    "brow_high": 0.5798790557972285,
+    "brow_slope": -19.521384661400226,
+    "nose_long": 0.454635178427654,
+    "nose_wide": 0.8694235352427301,
+    "mouth_wide": 1.187803259436648,
+    "lip_top": 0.018847452341012247,
+    "lip_low": 0.07815904158365886,
+    "philtrum": 0.13834526104049197,
+    "chin_long": 0.24318957404397712
+   },
+   "score": 89.6258377787556,
+   "good": 8,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "face wide further",
+   "measures": {
+    "face_wide": 1.1318571480094424,
+    "jaw_wide": 0.7737566908971245,
+    "forehead_wide": 0.9958429176030361,
+    "eyes_apart": 1.0899751269190685,
+    "eye_size": 0.16972859235097512,
+    "eye_open": 0.3262312428179353,
+    "eye_tilt": 0.9204568070351369,
+    "brow_high": 0.5984815220021465,
+    "brow_slope": -21.914310897353403,
+    "nose_long": 0.426424653763301,
+    "nose_wide": 0.8385756504821844,
+    "mouth_wide": 1.180906983131175,
+    "lip_top": 0.07113778969385451,
+    "lip_low": 0.06528982661067623,
+    "philtrum": 0.14278539726861494,
+    "chin_long": 0.2951718471654937
+   },
+   "score": 86.9205852589928,
+   "good": 8,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": 0.77,
+  "jaw_wide": -0.06,
+  "forehead_wide": -0.36,
+  "eyes_apart": -0.16,
+  "eye_size": -0.69,
+  "eye_open": 0.04,
+  "eye_tilt": 0.35,
+  "brow_high": -0.31,
+  "brow_slope": -0.15,
+  "nose_long": 0.07,
+  "nose_wide": 2.13,
+  "mouth_wide": 2.06,
+  "lip_top": -0.58,
+  "lip_low": -0.64,
+  "philtrum": -0.12,
+  "chin_long": 0.21
+ },
+ "shapes_card": {
+  "hair_top": 0.6072664938948044,
+  "hair_wide": 1.3581854138808387,
+  "hairline": 0.27692857361178486,
+  "fringe": 0.19015151515151515,
+  "hair_rgb": [
+   165,
+   157,
+   160
+  ],
+  "hair_below_ears": -0.0651928059062513,
+  "skin_rgb": [
+   184,
+   139,
+   120
+  ],
+  "beard": 0.21,
+  "moustache": 0.37,
+  "glasses": 0.07,
+  "skin_face": [
+   177,
+   130,
+   108
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face",
+ "picked": "A",
+ "brow": {
+  "high": 0.503,
+  "peak": 0.14,
+  "photos": [
+   "references/faces/huang/01-front-stanford2026.jpg",
+   "references/faces/huang/02-front-nvidia.jpg",
+   "references/faces/huang/04-threequarter-forbes.jpg"
+  ]
+ },
+ "outline": {
+  "rows": [
+   [
+    0.0,
+    NaN
+   ],
+   [
+    0.08,
+    NaN
+   ],
+   [
+    0.16,
+    0.1011
+   ],
+   [
+    0.25,
+    0.4085
+   ],
+   [
+    0.33,
+    0.5449
+   ],
+   [
+    0.43,
+    0.5358
+   ],
+   [
+    0.52,
+    0.5325
+   ],
+   [
+    0.6,
+    0.4999
+   ],
+   [
+    0.7,
+    0.4477
+   ],
+   [
+    0.82,
+    0.3711
+   ],
+   [
+    0.9,
+    0.2853
+   ],
+   [
+    0.965,
+    0.1803
+   ],
+   [
+    1.0,
+    0.1194
+   ]
+  ],
+  "foot": 1.0131,
+  "photos": [
+   "references/faces/huang/01-front-stanford2026.jpg",
+   "references/faces/huang/02-front-nvidia.jpg",
+   "references/faces/huang/04-threequarter-forbes.jpg"
+  ]
+ }
+}

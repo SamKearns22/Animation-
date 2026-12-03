@@ -320,11 +320,29 @@ def measure_head(name, out=None, src=None):
               foot=round(float(np.median([g['foot'] for g in got])), 4),
               hairline=[[du, round(float(np.median(vs)), 4)] for du, vs in sorted(hl.items())],
               side_low=round(float(np.nanmedian([g['side_low'] for g in got])), 4), photos=d['fronts'])
+    # Jensen Huang (3 Dec): silver hair on light skin reads as one colour to the segmenter, so his whole forehead
+    # was measured as hair and the drawn fringe came down to the glasses, hiding the brows. A hairline more than
+    # 0.1 below the face mesh's own forehead top is not a hairline: refuse to save it (the house head shape is
+    # drawn instead) and say so plainly. Kittest hairline_not_below_forehead.
+    top = next((v for v, o in zip(hd['v'], hd['oval']) if o is not None), None)
+    low = max((v for _, v in hd['hairline']), default=None)
+    if top is not None and low is not None and low > top + HAIRLINE_SLACK:
+        print(f'{name}: REFUSED: the hairline measured at {low:+.2f}, {low - top:.2f} below the forehead\'s top '
+              f'({top:+.2f}): the hair and skin were not told apart (grey or blond hair on light skin?). The head '
+              f'shape is not saved; draw it with head=False (the house shape) or give better-lit front photos.')
+        d.pop('head', None)
+        json.dump(d, open(f, 'w'), indent=1)
+        if out:
+            head_overlay(name, got, out, src)
+        return None
     d['head'] = hd
     json.dump(d, open(f, 'w'), indent=1)
     if out:
         head_overlay(name, got, out, src)
     return hd
+
+
+HAIRLINE_SLACK = 0.1   # how far below the mesh's forehead top a measured hairline may sit (a fringe over the brow)
 
 
 def head_overlay(name, got, out, src=None, T=420):

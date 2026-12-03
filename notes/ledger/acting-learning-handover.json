@@ -1,0 +1,651 @@
+{
+ "film": "acting-learning-handover",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-03",
+   "chat": "107c5e74",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.29,
+   "src": "estimate",
+   "sid": "session_01J1JB7Z6TpPLGfh4faPZjDG",
+   "steps": 72,
+   "hist_k": 190,
+   "kinds": {
+    "tool search": 24.9,
+    "page.py": 2.8,
+    "renders": 1.2,
+    "pictures": 5.4,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 5.8,
+    "helper results": 0.9,
+    "edit results": 4.6,
+    "reading notes": 2.2,
+    "reading chat records": 0.3,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "reading files outside the project (scratch, logs)": 0.5,
+    "Claude's words (thinking and writing)": 31.8,
+    "start-up reading": 14.6,
+    "messages and reminders": 4.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 42,
+    "whole-file .py read": 0,
+    "page.py": 6,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 2,
+    "other": 36
+   },
+   "split": {
+    "usd": 4.4492,
+    "total": 4.4492,
+    "floor_k": 41,
+    "blocks": {
+     "Claude's words": 28.1,
+     "new writes": 26.8,
+     "carried history": 25.9,
+     "start-up floor": 19.2
+    },
+    "origins": {
+     "Claude's words": 41.9,
+     "start-up floor": 19.2,
+     "result: tool search": 18.4,
+     "messages and reminders": 5.8,
+     "result: other": 5.7,
+     "result: pictures": 5.2,
+     "result: page.py": 1.9,
+     "Claude's edits": 1.7,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.2,
+     "thinking": 14.0,
+     "commands": 9.1,
+     "writing code": 8.3,
+     "writing notes": 7.6,
+     "reading kit code": 7.5,
+     "reading notes": 7.5,
+     "looking at pictures": 5.2,
+     "app tools (chats, files sent)": 4.5,
+     "background-job notices": 4.4,
+     "start-up and handover tools": 3.2,
+     "messages to Sam": 3.0,
+     "helper and chat prompts": 1.7,
+     "reading guides": 1.2,
+     "running checks and tools": 0.9,
+     "the app's notices and reminders": 0.8,
+     "tool lookups": 0.6,
+     "our hooks (start-up, checks after each step)": 0.6,
+     "reading chat records": 0.3,
+     "helper results": 0.2,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      ".claude/projects/-home-user-Animation-/107c5e74-8df7-5511-8e01-d49aac292cb6/tool-results/webfetch-1796318397965-4mrggl.pdf",
+      8.1,
+      0.1369
+     ],
+     [
+      ".claude/projects/-home-user-Animation-/107c5e74-8df7-5511-8e01-d49aac292cb6/tool-results/webfetch-1796318356896-24ky2s.pdf",
+      4.8,
+      0.0832
+     ],
+     [
+      "notes/acting-review-3-dec.md",
+      3.3,
+      0.0668
+     ],
+     [
+      "guides/job-packs.md",
+      3.3,
+      0.0668
+     ],
+     [
+      "guides/film-quality-rules.md",
+      2.0,
+      0.0386
+     ],
+     [
+      "source/faces.py",
+      2.4,
+      0.0367
+     ],
+     [
+      "source/people_parts.py",
+      1.7,
+      0.0263
+     ],
+     [
+      "/tmp/coach_test.png",
+      1.6,
+      0.02
+     ],
+     [
+      "source/disgraced.py",
+      1.1,
+      0.0192
+     ],
+     [
+      "source/milburn.py",
+      1.1,
+      0.0192
+     ],
+     [
+      "notes/acting-learning-handover.md",
+      0.9,
+      0.0185
+     ],
+     [
+      "notes/learn/acting-library/out/face-parts-phone.png",
+      1.6,
+      0.0183
+     ],
+     [
+      "source/page.py",
+      1.0,
+      0.0156
+     ],
+     [
+      "source/views_d.py",
+      0.8,
+      0.0138
+     ],
+     [
+      "source/dwpd.py",
+      1.0,
+      0.0132
+     ],
+     [
+      "source/acting.py",
+      0.9,
+      0.0128
+     ],
+     [
+      "notes/learn/nod/README.md",
+      0.7,
+      0.0128
+     ],
+     [
+      "notes/learn/photos/sam-29nov-dont-ask-for-photos.md",
+      0.6,
+      0.0112
+     ],
+     [
+      "notes/learn/acting-weak/README.md",
+      0.6,
+      0.0112
+     ],
+     [
+      "notes/ledger/sam/4fapzjdg.md",
+      0.5,
+      0.0108
+     ],
+     [
+      "notes/_template.md",
+      0.6,
+      0.0095
+     ],
+     [
+      "source/movesize.py",
+      0.5,
+      0.007
+     ],
+     [
+      "source/facepick.py",
+      0.5,
+      0.007
+     ],
+     [
+      "source/body.py",
+      0.1,
+      0.0017
+     ],
+     [
+      "/home/user/Animation-/notes/learn/acting-library/facerange.py",
+      0.1,
+      0.0017
+     ],
+     [
+      "notes/acting-learning.md",
+      0.1,
+      0.0013
+     ],
+     [
+      "../notes/learn/acting-library/facerange.py",
+      0.0,
+      0.0002
+     ],
+     [
+      "notes/learn/acting-library/README.md",
+      0.0,
+      0.0002
+     ]
+    ],
+    "base_pct": 11.8
+   },
+   "search": {
+    "show": 6,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 16,
+     "shared:branches.py": 1,
+     "film notes": 2,
+     "guides": 2,
+     "shared:handover.py": 4,
+     "shared:wikifetch.py": 1,
+     "shared:views_d.py": 1,
+     "shared:disgraced.py": 1,
+     "shared:people_parts.py": 2,
+     "shared:faces.py": 4,
+     "shared:body.py": 1,
+     "shared:movesize.py": 1,
+     "shared:acting.py": 1,
+     "shared:dwpd.py": 3,
+     "shared:notesteps.py": 1,
+     "shared:house_look.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch -a | head -20 && git log --oneline -3",
+      "",
+      452
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "notes/acting-learning-handover.md source/branches.py",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git log --onelin",
+      "",
+      3632
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/ledger/sam/4fapzjdg.md guides/job-packs.md",
+      "^#",
+      "",
+      2134
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/acting-review-3-dec.md guides/job-packs.md",
+      "wc -l notes/acting-review-3-dec.md && cat notes/acting-review-3-dec.md; sed -n 1",
+      "",
+      26635
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md notes/learn",
+      "^#",
+      "",
+      2512
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 212,300p guides/film-quality-rules.md",
+      "",
+      7834
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/*.py notes/next-jobs.md story/status.md",
+      "acting-learning\\|acting_learning\\|actlearn",
+      "",
+      2938
+     ],
+     [
+      9,
+      "other",
+      "shared:wikifetch.py",
+      "notes/learn/photos/sam-29nov-dont-ask-for-photos.md notes/learn/acting-weak/READ",
+      "cat notes/learn/photos/sam-29nov-dont-ask-for-photos.md; cat notes/learn/acting-",
+      "",
+      4707
+     ],
+     [
+      20,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "^def \\|^class \\|^MOOD\\|^[A-Z_]* = {",
+      "",
+      3049
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "source/*.py",
+      "FACE_KEYS",
+      "",
+      1568
+     ],
+     [
+      22,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/milburn.py",
+      "sed -n 235,300p source/disgraced.py; sed -n 150,185p source/milburn.py",
+      "",
+      8671
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "notes/ledger/sam notes/ledger/sam/*.md",
+      "[^.!?\\",
+      "",
+      28
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "notes/ledger/sam/*.md notes/ledger/sam/",
+      "[^.!?\\",
+      "",
+      6863
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "notes/ledger/sam/ notes/ledger/sam/*.md",
+      "angry eyebrows|too high|sigh|shrug|interested smile|smirk",
+      "",
+      2148
+     ],
+     [
+      38,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "sed -n 235,330p source/people_parts.py",
+      "",
+      6616
+     ],
+     [
+      39,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse_d.py source/facehouse.py",
+      "^import\\|^from",
+      "",
+      1148
+     ],
+     [
+      40,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "^def \\(eyes\\|brows\\|lips\\|nose\\)",
+      "",
+      386
+     ],
+     [
+      41,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 184,330p source/faces.py",
+      "",
+      9538
+     ],
+     [
+      43,
+      "other",
+      "shared:body.py",
+      "source/body.py source/film_engine.py source/acting.py notes/_template.md",
+      "^FPS\\|FPS = ",
+      "",
+      2534
+     ],
+     [
+      48,
+      "other",
+      "shared:movesize.py",
+      "source/movesize.py source/facepick.py",
+      "sed -n 1,40p source/movesize.py; sed -n 710,740p source/facepick.py",
+      "",
+      3851
+     ],
+     [
+      49,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py",
+      "^H = \\|^H=\\|^HEAD_K\\|^def face_layout",
+      "",
+      354
+     ],
+     [
+      50,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/movesize.py",
+      "MIN_PX\\s*=",
+      "",
+      3636
+     ],
+     [
+      51,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py source/body.py",
+      "kit_face\\|^COACH\\|^CAST\\|def coach\\|'who'",
+      "",
+      526
+     ],
+     [
+      52,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py",
+      "^COACH\\b\\|^COACH =\\|COACH = \\|def cast\\|people_kit\\|PK\\.\\|import",
+      "",
+      3333
+     ],
+     [
+      53,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py source/body.py",
+      "def \\|class ",
+      "",
+      1029
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && timeout 120 python3 -c \" import dwpd as D S=D",
+      "",
+      1293
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/learn/acting-library/out /home/user/Animation-/notes",
+      "mkdir -p /home/user/Animation-/notes/learn/acting-library/out && cd /home/user/A",
+      "",
+      520
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py ../notes/learn/acting-library",
+      "sed -i 's/^import views_d as V # noqa: E402/import views as V # noqa: E402/' ../",
+      "",
+      456
+     ],
+     [
+      57,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py notes/learn/acting-library/facerange.py ../notes/learn/actin",
+      "cd /home/user/Animation- && python3 source/notesteps.py note \"face-part test: ho",
+      "",
+      396
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "timeout 200 python3 -c \" import body as B, views as V, dwpd as D, numpy as np S=",
+      "",
+      34
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py",
+      "cat >> ../notes/learn/acting-library/facerange.py <<'EOF' FACE_UNITS = 172.0 * 1",
+      "",
+      21
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "../notes/learn/acting-library ../notes/learn/acting-library/out/facerange.json",
+      "timeout 900 python3 -c \" import sys, json; sys.path.insert(0,'../notes/learn/act",
+      "",
+      742
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py ../notes/learn/acting-library ../note",
+      "sed -i 's/ V.head_view(img, p, dict(sp, \\*\\*REST, \\*\\*(extra or {})), 0.0/ V.hea",
+      "",
+      2443
+     ],
+     [
+      63,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_parts.py",
+      "wide",
+      "",
+      2184
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py ../notes/learn/acting-library ../note",
+      "cd /home/user/Animation-/source && cat >> ../notes/learn/acting-library/facerang",
+      "",
+      54
+     ],
+     [
+      69,
+      "other",
+      "shared:handover.py",
+      "notes/learn/acting-library/out/* source/handover.py",
+      "du -h notes/learn/acting-library/out/*; timeout 300 python3 source/handover.py e",
+      "",
+      1328
+     ],
+     [
+      71,
+      "other",
+      "shared:handover.py",
+      "notes/acting-learning.md notes/learn/acting-library/README.md guides/job-packs.m",
+      ")\nopen(p,'w').write(s)\nEOF\ngit add notes/acting-learning.md && git commit -qm ",
+      "",
+      1430
+     ],
+     [
+      73,
+      "other",
+      "shared:handover.py",
+      "notes/acting-learning.md source/handover.py",
+      "^(BRANCH|HANDOVER|Checks)",
+      "",
+      411
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      410
+     ],
+     [
+      81,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "def for_sam",
+      "",
+      531
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py ../notes/learn/acting-library ../note",
+      "cd /home/user/Animation-/source && sed -i 's/^ im = head_at(sp, fh, d)$/ im = he",
+      "",
+      54
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "../notes/learn/acting-library/facerange.py ../notes/learn/acting-library ../note",
+      "sed -i 's/^ im = HL.for_sam(im).convert(\"RGB\") # rule S7: the paper look on the ",
+      "",
+      54
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {}
+}

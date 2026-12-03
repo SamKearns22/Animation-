@@ -1,0 +1,12 @@
+# The next film's cast (3 Dec; Sam: "Build Jason Huang in his iconic leather jacket"; no title yet, Sam gives it).
+# Faces from the face tool (references/faces/huang: NVIDIA's own photo, Forbes, two Wikimedia photos), hair piece
+# 'back' widened and lifted (facehouse CAST 'huang').
+
+# huang: Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad
+# smile, his black leather jacket (stand collar with a snap tab, the zip, chest seams) over a black T-shirt
+head: house huang, hair back, look detail
+outfit: jumper 34 34 38, shirt 22 22 24, no tie
+extras: leather
+trousers: 30 30 34
+shoes: 24 24 26
+body: 1.75 m, man

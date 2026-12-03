@@ -18,3 +18,8 @@ Waiting on Sam: bare limbs or clothed; rock strength; which way the rock goes.
 Branches named at the start (not merged; only log files and two settings experiments): claude/optimistic-hopper-u0w6tg,
 claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
 claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+
+## Exceptions
+| check | who | why | looked at full size |
+|---|---|---|---|
+| stays in film | dwp_screen.py | arm_faults: the screen character's own arm reach, used by DWP'd (Sam, question 2) | Sam's Y 3 Dec |

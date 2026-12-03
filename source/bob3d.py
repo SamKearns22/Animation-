@@ -198,10 +198,14 @@ class Solid:
 def _splat(cam, f, x, z, v, box):
     """Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pixel."""
     X, Z = f.view(x, z)
-    px = np.array([cam.P(a, b) for a, b in [(f.cx, f.top), (f.cx + TH.H, f.top + TH.H)]])
-    sx, sy = (px[1] - px[0])
-    gx = px[0][0] + X * sx
-    gy = px[0][1] + v * sy
+    # the frame's own across and down on screen (DWP'd chat 7: a head tipped by its head acting, Rolled, is turned
+    # on screen; read as an upright scale, the hair's depth landed off the drawn face and covered it, so a 3-degree
+    # tip on her turned head showed the back of the bob)
+    o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
+    ex, ey = a - o, d - o
+    sx = ex[0]
+    gx = o[0] + X * ex[0] + v * ey[0]
+    gy = o[1] + X * ex[1] + v * ey[1]
     x0, y0, w, h = box
     ix, iy = np.round(gx - x0).astype(int), np.round(gy - y0).astype(int)
     ok = (ix >= 0) & (ix < w) & (iy >= 0) & (iy < h)

@@ -284,6 +284,11 @@ Leave (580; the start-up lists only the last 7 days; deleting is hard to undo).
    differ; last 5 freeze check ok; freeze count not risen.
 2. Lift the old-film pieces the kit still loads (B) into kit files, pixel for pixel; then B and the old sides of
    the switches -> store.
+   PART DONE 3 Dec (chat 3): places, limbs, subtitles, lying, mounts, the posted films' sound, ink, sea, fire and
+   flashes lifted (setparts, testpeople, seascape, fxsprites, flashes, audiokit.syllable_beats); 11 of B's files +
+   the limbs tryouts + Job I's sheet stored (store/REGISTER.md). Left: the Blessed bench with the switches' old sides,
+   patriots5_cast's jacket, the catalogue tiles, the kit tests' old-film subjects (notes/tool-audit-findings.md,
+   "Chat 3", last bullet); 78 of B still in source/.
 3. C, the guide sections, the finished notes, the pictures.
 4. The guards: searches skip `store/`; a stored file refuses to run in a new film and names the new way; the start-up
    check (a film in work loading the store or an old way is a fault); Sam's last-5 rule into the rulebook with its check.
