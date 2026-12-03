@@ -2,8 +2,9 @@
 
 ## Where things stand (3 Dec, end of chat 5; chat 6 next: Opus, high effort, Sam's pick becomes the cut)
 - Sam picked hair version 2 (note 28); it is his cut now (facehouse_c 'huang' cut='swept_side_b'), seven hair
-  kit tests green. Question 2 still open, asked again (1 the screenplay, my pick; 2 keeping finished films safe
-  from later drawing-code changes).
+  kit tests green. Question 2: Sam asked what the keeping-safe job is ("You need to do a job that keeps old films safe, you
+  say?"); explained (note 7's point 7: each finished film its own sealed copy of the drawing code, 35 still on
+  the shared one) and asked which first: 1 screenplay then this job (my pick), 2 this job first.
 - Chat 6: cast v6 with hair 2 (offer before building anything bigger), then question 2's answer.
 - Chat 5 built (notes 25-27): the sides' edge (sideburn in front of the ear, over the ear tops, behind them, nape
   lower), temple fullness, 'cover_edge' (hair closes over a thin sliver of the drawn head at its outline above the
