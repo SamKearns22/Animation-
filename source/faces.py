@@ -56,6 +56,9 @@ def clip_convex(subject, window):
     return out
 
 
+CHEEK_ARCH = 1.2        # the smiling eye: how far a full cheek lifts the lower lid's middle (eye heights)
+
+
 def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=False, smoky=None, iris_r=0.95, pupil_r=0.42):
     """One opening between two lids, the iris cut to it (no line ever crosses the white). st: lid (0 open .. 1 shut),
     look (-1 .. 1 across), gaze_dy (down +), squint (lower lid up), closed."""
@@ -75,7 +78,16 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     fl = fl * fl * (3 - 2 * fl)
     up = [(ex + w * u, ey - h * ((1 - fl) * (1 - u * u) * (1 - lid) + fl * min(1 - u * u, 1 - lid))) for u in us]
     liner = liner * (1 + 0.45 * fl)
-    lo = [(ex + w * u, ey + h * 0.8 * (1 - squint) * (1 - u * u)) for u in us]
+    # The smiling eye (acting learning chat 6, st 'cheek' 0..1): a felt smile lifts the cheek, which pushes the lower
+    # lid UP into an arch, its middle above its corners (S1: cheek raiser 6). A squint only flattens the lid; on an
+    # eyes-only face (the Patriot's mask) the arch is the smile. 0 for every face before.
+    cheek = max(0.0, min(1.0, st.get('cheek', 0.0)))
+    lc = 0.8 * (1 - squint)
+    if cheek:                                          # the arch stops just short of the eye's middle: the dark dot
+        lc = min(lc, max(lc - CHEEK_ARCH * cheek, -0.05))   # stays in view (past it, a blank shut eye: chat 6's look)
+    lo = [(ex + w * u, ey + h * lc * (1 - u * u)) for u in us]
+    if cheek:                                          # never past the upper lid: a slit stays open
+        lo = [(x, max(y, yu + h * 0.18 * (1 - u * u))) for (x, y), (_, yu), u in zip(lo, up, us)]
     opening = up + lo[::-1][1:-1]
     p.poly(opening, (250, 250, 247), None)
     cx, cy = ex + st.get('look', 0.0) * w * 0.38, ey + st.get('gaze_dy', 0.0)
@@ -89,6 +101,10 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     if lid > 0.02:
         p.poly(up_open + up[::-1], lid_c, None)
     p.line(lo, INK if smoky else dk(lid_c, 0.7), lower)
+    if cheek > 0.15:                                   # the cheek's soft fold under the arched lid
+        k = min(1.0, (cheek - 0.15) / 0.5)
+        p.line([(ex + w * 0.85 * u, ey + h * (0.55 + 0.25 * (1 - cheek)) - h * 0.35 * cheek * (1 - u * u)) for u in us],
+               dk(lid_c, 0.78), 1.0 + 1.2 * k)
     if lashes == 'lid':                                # DWP'd chat 7 (Sam, 3 Dec: "2 stray black lines above her eyes"):
         # the lashes ON the upper lid, wherever the lid is (the GTA flicks sat at a wide-open lid's height, so on a
         # heavy-lidded eye they floated above it); the lid line thickened, two flicks off its outer end
@@ -345,7 +361,7 @@ def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.4
     k = 1 + 0.55 * wide
     h = L['eh'] * H / 1.8 * k * scale
     st = dict(lid=sp.get('lid4', 0.08) * (1 - wide), look=sp.get('look', 0.0), squint=sp.get('squint', 0.0),
-              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0))
+              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0), cheek=sp.get('cheek', 0.0))
     # Acting learning, chat 2 (3 Dec): the stare opens the LIDS, the coloured part keeps its size, so white shows
     # above it (FACS surprise: upper lid raiser). Before, the iris grew with the opening: a bigger eye, never a
     # stare (Sam, The Patriot 5: "far too big", "psycho").

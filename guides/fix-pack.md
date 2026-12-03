@@ -30,10 +30,11 @@ need to learn to draw it, before asking Sam.
    `python3 source/touch.py NAME` (or `MODULE.NAME`): where it is, what calls it (film code and shared code apart),
    the checks it feeds and the kit tests that reach it, with the one command to rerun them. `touch.py "find WORD"`
    lists the functions whose name holds a word; `touch.py MODULE` shows a whole file's users. Never open the index.
-4. **Why nobody saw it** (2-4 steps; Seeing like Sam 3, Sam's Y 27 Nov): name the check that should have caught the
-   note, then fix that check or add one (with its kit test) so it catches this note on its own. Every note, not only
+4. **Why nobody saw it** (2-4 steps; Right first time 2 and 6, Sam's Y 3 Dec; was Seeing like Sam 3): name what should have PREVENTED the
+   note: put the limit into the tool that drew it (or the right method into the method table), with one kit test
+   proving the tool can no longer make it; an after-the-event check only when no tool can hold it. Every note, not only
    a repeat: the replay test (27 Nov) fixed five pictures as well as the originals but left no check, so the same
-   fault could come back. Say it in the close line ("Check: X now catches it").
+   fault could come back. Say it in the close line ("Tool: X can no longer draw it", or "Check: X now catches it" when no tool can).
 5. **Edit** (1-3 steps). A RERUN line over about a minute runs in the background: start the next note and read the
    result once when it ends (savings 3; no step spent waiting or checking on it). Only failures print (savings 4). After an edit to code the chat is told one line: `After this edit: ... RERUN (N kit tests,
    about T): python3 source/kittests.py --names ...` (or `--changed`). Run that line, not the whole suite.

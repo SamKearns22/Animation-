@@ -12,6 +12,8 @@ trials: named here, not merged.
 - [x] 3. Three paperwork tests removed (Sam Y, 3 Dec); rule "One message, never twice" tested on the live stop.
 - [x] Open Wounds by its title in every file but Sam's own words; old names stopped in messages (titles.json).
 - [x] Found and fixed: finder head-bob (bob haircut); two tools with no promise line. Account: C.
+- [x] Right first time replaces Seeing like Sam (Sam's Y, 3 Dec): CLAUDE.md, rulebook, rule history, fix pack step 4,
+  rule proofs RFT0-RFT6 (status next). Step 0 opened in a fresh chat (notes/proposals/right-first-time.md).
 - Open rule requests: none.
 - Named, not this job's: FREEZE lines at this handover (people kit reach 34 -> 35; animations/dwpd-animatic.mp4 not
   in films.json) and huang_hair3d.py with no MAP come from the DWP'd and Huang chats' work, not this one.

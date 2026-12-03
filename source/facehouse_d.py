@@ -31,9 +31,20 @@ def _talk_level(sp):
     return {'talk': 0.6, 'shout': 1.0, 'open': 0.8, 'mid': 0.5, 'small': 0.3}.get(m, 0.0)
 
 
-def _slot_uv(L, kh):
+def _brow_lift(sp):
+    """Each brow's lift (our left, our right) as the face draws it: sp['brow_up'], one number or a pair; then the
+    inner ends' lift (a worried frown, below 0)."""
+    up = (sp or {}).get('brow_up', 0.0) or 0.0
+    lr = (float(up[0]), float(up[1])) if isinstance(up, (tuple, list)) else (float(up), float(up))
+    return lr + (max(0.0, -float((sp or {}).get('frown', 0.0) or 0.0)),)   # and the inner ends' lift (worried, sad)
+
+
+def _slot_uv(L, kh, up=(0.0, 0.0)):
     """The eye opening in face units: a soft-cornered band from above the brows to under the eyes, out past the
-    outer corners (The Patriots' opening, as wide as his eyes and brows need)."""
+    outer corners (The Patriots' opening, as wide as his eyes and brows need). up: each brow's lift (our left, our
+    right; _brow_lift). Acting learning chat 6: the knit lies on the forehead skin, so lifted brows carry the top
+    edge up with them, each side its own brow's lift; before, a lift past about 0.05 slid the brows under the knit
+    and they vanished (startled, sad, pleading: the brows ARE the feeling on an eyes-only face)."""
     s = kh.get('slot') or {}
     top = L['brow_y'] - s.get('above', 0.11)
     bot = L['eye_y'] + s.get('below', 0.085)
@@ -43,8 +54,18 @@ def _slot_uv(L, kh):
     for cx, cy, a0 in ((w - r, top + r, -90), (w - r, bot - r, 0), (-w + r, bot - r, 90), (-w + r, top + r, 180)):
         for a in np.linspace(a0, a0 + 90, 6):
             pts.append((cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)) * 0.9))
+    pts += [(u, top) for u in np.linspace(-w + r, w - r, 13)[1:-1]]   # the top edge's middle (chat 6: it lifts with
+    #                                                                   the brows' inner ends; two corners alone kept it straight)
     # the knit sags a little in the middle of the lower edge and lifts over the brows' middle (it is cloth)
-    return [(u, v + (0.012 * math.cos(u / w * math.pi / 2) if v > (top + bot) / 2 else -0.006 * math.cos(u / w * math.pi / 2)))
+    ul, ur = max(0.0, up[0]), max(0.0, up[1])
+    inner = up[2] if len(up) > 2 else 0.0
+
+    def lift(u):                                           # our left brow's lift on the left, eased across the middle;
+        k = min(1.0, max(0.0, 0.5 + u / (2 * max(1e-6, L['ecx']))))   # the inner ends' lift over the middle, gone
+        m = min(1.0, max(0.0, (w - abs(u)) / max(1e-6, w - L['ecx'])))   # by the hole's ends
+        return ul + (ur - ul) * (k * k * (3 - 2 * k)) + inner * m * m * (3 - 2 * m)
+    return [(u, v + (0.012 * math.cos(u / w * math.pi / 2) if v > (top + bot) / 2 else
+                     -0.006 * math.cos(u / w * math.pi / 2) - lift(u)))        # only the top edge lifts
             for u, v in pts]
 
 
@@ -126,7 +147,7 @@ def balaclava_front(img, p, f, L, kh, sp):
     right += ([(max(nk, 0.3), 1.0), (nk, 1.06), (nk, nv - 0.02), (nk, nv), (nk * 0.5, nv)] if nv < 1.3 else
               [(max(nk, 0.3), 1.0), (nk, 1.1), (nk + 0.01, 1.3)])   # band: a square foot, no flare at the corners
     outer = curve(f.pts([(0.0, top)] + right + [(-u, v) for u, v in right[::-1]]), 4)
-    slot = curve(f.pts(_slot_uv(L, kh)), 3)
+    slot = curve(f.pts(_slot_uv(L, kh, _brow_lift(sp))), 3)
     lv = _talk_level(sp)
     mouth = curve(f.pts(_mouth_uv(L, lv)), 3) if lv > 0.05 else None
 
@@ -160,7 +181,7 @@ def balaclava_turned(img, p, f, L, sp, view):
     slot = None
     mouth = None
     if view in ('three', 'side'):
-        slot = curve(f.pts(_slot_uv(L, kh)), 3)
+        slot = curve(f.pts(_slot_uv(L, kh, _brow_lift(sp))), 3)
         lv = _talk_level(sp)
         if lv > 0.05:
             mouth = curve(f.pts(_mouth_uv(L, lv)), 3)
