@@ -191,8 +191,8 @@ def state(t, rig, rc, cam):
     desk_px = [cam.project(p)[0] for p in desk_quad_world()]
     if t < F.PICK_T:
         return 'desk', desk_px
-    if t >= F.TAKE:
-        return None, None                              # her take and carry: chat 9 (notes "Where things stand")
+    if t >= F.RELEASE:
+        return free_state(t, cam, rig, rc)             # he has let go: it hangs from her hand (chat 10)
     held_at = F.word_at('10', 'note') - 0.05
     held = rig_px(rig, rc, held_quad(rig, mpu))
     if t >= held_at:
@@ -211,3 +211,140 @@ def state(t, rig, rc, cam):
         o = (np.array(p0) - a0) * (1 - u) + (np.array(p1) - a1) * u
         quad.append(tuple(np.array(hand) + o))
     return 'hook', quad
+
+
+# ---------------------------------------------------------------------------------------------- her half (chat 10)
+# She reaches across with her right hand, takes the far-right corner between finger and thumb on "thank", he lets go,
+# the sheet hangs from her hand and swings as she carries it to the bin at her right, lowers it in, lets go (DROP) and
+# it falls the rest of the way, hidden by the bin's near wall; her hand goes back to the keys. All in the picture:
+# the hand's path is a path of picture points (views.hands_onto lands the drawn hand on it), the sheet is drawn from
+# the same points, so the corner is always under her fingers.
+CORNER = 2                       # the held sheet's far-right corner: nearest her
+REACH_IN = 0.6                   # seconds her hand takes from the keys to the corner
+CARRY_AT = 0.12                  # seconds after he lets go that the carry starts
+HAND_BIN_Y = 0.60                # metres: her hand over the bin, the sheet's foot just inside its rim
+BACK_AT = 0.15                   # seconds after the drop that her hand starts back to the keys
+BACK_FOR = 0.5
+ARC = 55.0                       # picture dots the hand lifts on its way (reach, carry)
+SETTLE = 0.35                    # seconds the sheet takes to turn from held to hanging
+_C = {}
+CLIP = [None]                   # the bin's near rim (picture y): the sheet is hidden below it once it is in
+
+
+def _corner_px(cam, t):
+    import dwpd as F
+    import dwp_screen as W
+    keep = dict(W.PICK)
+    rig, rc = F.screen_rig(cam, t)
+    q = rig_px(rig, rc, held_quad(rig, _m_per_unit(rc, cam)))
+    W.PICK.clear()
+    W.PICK.update(keep)
+    return np.array(q[CORNER], float), q
+
+
+def _bin(cam):
+    bx, bz = PL.THINGS['bin']['at']
+    h = PL.THINGS['bin']['size'][2]
+    rim = [cam.project((bx + 0.15 * math.cos(a), h, bz + 0.15 * math.sin(a)))[0] for a in np.linspace(0, 6.283, 24)]
+    hand, k = cam.project((bx, HAND_BIN_Y, bz))
+    return np.array(hand, float), k, max(p[1] for p in rim), np.mean([p[0] for p in rim])
+
+
+def _ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def hand_at(cam, t):
+    """Where her pinching hand is, as a picture point, while the sheet is hers (TAKE to DROP); None outside it."""
+    import dwpd as F
+    key = ('hand', cam.name)
+    if key not in _C:
+        c0, q0 = _corner_px(cam, F.RELEASE)
+        _C[key] = (c0, q0)
+    c0 = _C[key][0]
+    hb = _bin(cam)[0]
+    if t < F.RELEASE:
+        return _corner_px(cam, t)[0]
+    a, b = F.RELEASE + CARRY_AT, F.DROP - 0.1
+    u = _ease((t - a) / (b - a))
+    p = c0 + (hb - c0) * u
+    return p + np.array([0.0, -ARC * math.sin(math.pi * u)])
+
+
+def reach(cam, t):
+    """(target picture point, weight 0..1 of the target over her resting hand) for her right hand at t."""
+    import dwpd as F
+    t0, t1 = F.TAKE - REACH_IN, F.DROP + BACK_AT
+    if t < t0 or t > t1 + BACK_FOR:
+        return None, 0.0
+    if t <= F.TAKE:
+        u = _ease((t - t0) / REACH_IN)
+        return _corner_px(cam, t)[0] if t > t0 else hand_at(cam, F.TAKE), u
+    if t <= F.DROP:
+        return hand_at(cam, t), 1.0
+    hb = hand_at(cam, F.DROP)
+    return hb, 1.0 - _ease((t - t1) / BACK_FOR) if t > t1 else 1.0
+
+
+def _pxm(cam, t):
+    """Picture dots per metre at the sheet: from the held sheet's width at the take to the bin's."""
+    import dwpd as F
+    q = _C[('hand', cam.name)][1]
+    held = math.dist(q[0], q[1]) / W_M
+    kb = _bin(cam)[1]
+    a, b = F.RELEASE + CARRY_AT, F.DROP - 0.1
+    return held + (kb - held) * _ease((t - a) / (b - a))
+
+
+def _swing(cam):
+    """The sheet's angle from straight down (radians, + the foot to our right) from RELEASE on: a damped pendulum
+    hung from her hand, pushed by the hand's own movement."""
+    import dwpd as F
+    key = ('swing', cam.name)
+    if key in _C:
+        return _C[key]
+    dt = 1 / 240
+    t = F.RELEASE
+    th, om = 0.0, 0.0
+    el = 2 * L_M / 3
+    tab = {}
+    prev = [hand_at(cam, t - dt), hand_at(cam, t)]
+    while t < F.DROP + 1.2:
+        tt = min(t, F.DROP - 0.0)
+        cur = hand_at(cam, tt + dt)
+        acc = (cur[0] - 2 * prev[1][0] + prev[0][0]) / dt ** 2 / _pxm(cam, min(tt, F.DROP - 0.1))   # m/s^2, + right
+        prev = [prev[1], cur]
+        if t < F.DROP:
+            om += (-9.8 / el * math.sin(th) - acc / el * math.cos(th) - 3.0 * om) * dt
+            th += om * dt
+            th = max(-0.9, min(0.9, th))
+        tab[round(t / dt)] = (th, om)
+        t += dt
+    _C[key] = tab
+    return tab
+
+
+def free_state(t, cam, rig, rc):
+    """The sheet after he lets go: ('hook' while it is still near his hands, 'free' after, quad, clip) at t."""
+    import dwpd as F
+    hand_at(cam, F.RELEASE)
+    tab = _swing(cam)
+    dt = 1 / 240
+    th, om = tab[min(max(tab), round(t / dt))]
+    s = _pxm(cam, t)
+    Lp, Wp = L_M * s, W_M * s * 0.85
+    c = hand_at(cam, min(t, F.DROP))
+    drop = max(0.0, t - F.DROP)
+    if drop:                                              # let go: falls, still turning a little
+        c = c + np.array([0.0, 0.5 * 9.8 * s * drop ** 2])
+        th += om * drop * 0.5
+    down = np.array([math.sin(th), math.cos(th)])
+    side = np.array([-math.cos(th), math.sin(th)])
+    hang = [c + side * Wp + down * Lp, c + down * Lp, c, c + side * Wp]
+    held = _C[('hand', cam.name)][1]
+    u = _ease((t - F.RELEASE) / SETTLE)
+    quad = blend_quads(held, hang, u)
+    where = 'hook' if u < 1.0 and t < F.RELEASE + 0.4 else 'free'
+    CLIP[0] = _bin(cam)[2]
+    return where, quad

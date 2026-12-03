@@ -148,6 +148,23 @@ def _typing_at(t):
     return _L['12']['start'] <= t < _L['12']['start'] + BURST_12
 
 
+LEAN_TAKE = 22.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
+
+
+def _lean_at(t):
+    """Her lean: 9 at the keys; across the desk for the take, coming back as she carries the note to the bin."""
+    take_in = _ease((t - (TAKE - 0.7)) / 0.7)
+    back = _ease((t - (RELEASE + 0.1)) / 0.8)
+    return 9.0 + (LEAN_TAKE - 9.0) * take_in * (1.0 - back)
+
+
+ROLL_TAKE = 190.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
+
+
+def _roll_at(t):
+    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - (RELEASE + 0.1)) / 0.8))
+
+
 def coach_j(t=0.0, typing=None):
     """Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
     elbow on the surface, rule 78); typing taps each hand down in turn, quick and small. Before "Alright" her right
@@ -173,7 +190,7 @@ def coach_j(t=0.0, typing=None):
             ph = t * 7.5 + (0.0 if side == 'L' else 0.5)
             a['hand'] = (a['hand'][0], a['hand'][1] - 8 * max(0.0, math.sin(ph * math.pi)), a['hand'][2])
         arms[side] = a
-    spec = C._spec(lean=9.0, arms=arms)
+    spec = C._spec(lean=_lean_at(t), arms=arms, roll=_roll_at(t))
     base = C.spec_upright(sp, seat)
     for k in ('feet', 'knee_pole'):
         if base.get(k):
@@ -414,8 +431,34 @@ def _screen(img, cam, t):
     rig.draw(img, c)
 
 
-def _coach(img, cam, t, after_body):
+def _hand_px(cam, x, y, kk, sp, yaw, j, side='R'):
+    """Where the drawn hand's centre lands in the picture (the way views.hands_onto reads it)."""
+    import body as B_
     import views as V
+    seen = []
+    inner = B_.gesture_hand
+
+    def spy(p, el, wr, shp, skin, *a, **k):
+        d = (wr[0] - el[0], wr[1] - el[1])
+        n = math.hypot(*d) or 1.0
+        cx, cy = p.cam.P(wr[0] + d[0] / n * 12, wr[1] + d[1] / n * 12)
+        seen.append((cx / B_.SS, cy / B_.SS))
+        return inner(p, el, wr, shp, skin, *a, **k)
+    j1 = dict(j, hand={**j.get('hand', {}), **{o: 'none' for o in 'LR' if o != side}}, mid=[], pre=[])
+    B_.gesture_hand = spy
+    try:
+        V.person(Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)), _S['B'].Cam(1.0, 540, 960), x, y, kk, sp, 0.0, yaw, j1)
+    finally:
+        B_.gesture_hand = inner
+    return seen[0] if seen else None
+
+
+def _coach_pose(cam, t):
+    """Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet
+    (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note."""
+    import numpy as np
+    import views as V
+    import dwpd_note as N
     s = _setup()
     sp, j = coach_j(t)
     sp = coach_sp(sp, t)
@@ -423,8 +466,30 @@ def _coach(img, cam, t, after_body):
     kk = k * U
     a = math.radians(PL.COACH_FACING)
     yaw = cam.yaw_of((PL.COACH_AT[0], 0.0, PL.COACH_AT[1]), (math.sin(a), math.cos(a)))
+    x, y = fl[0], fl[1] - 928 * kk
+    tgt, w = N.reach(cam, t)
+    if tgt is not None and w > 0.0:
+        rest = _hand_px(cam, x, y, kk, sp, yaw, j)
+        want = np.array(rest) * (1 - w) + np.array(tgt) * w
+        want = want + np.array([0.0, -N.ARC * math.sin(math.pi * w)]) * (1.0 if t < TAKE else 0.0)
+        gripping = TAKE - 0.05 <= t <= DROP
+        keep_mid = j['mid']
+        j['mid'] = []
+        _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {'R': tuple(want)},
+                     pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
+        j['mid'] = keep_mid
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
+    return sp, j, x, y, kk, yaw
+
+
+def _coach(img, cam, t, after_body, pose=None, no_hand=False):
+    import views as V
+    s = _setup()
+    sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
+    if no_hand:
+        j = dict(j, hand={**j.get('hand', {}), 'R': 'none'})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
-    return V.person(img, s['B'].Cam(1.0, 540, 960), fl[0], fl[1] - 928 * kk, kk, sp, t, yaw, j)
+    return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
 
 def frame(name='two', t=0.0):
@@ -440,16 +505,37 @@ def frame(name='two', t=0.0):
     import dwpd_note as N
     rig, rc = screen_rig(cam, t)
     where, quad = N.state(t, rig, rc, cam)
+    lw = max(1.5, 2.6 * rc.k * 1.4)
 
     def desk():
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
         if where == 'desk':
-            N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
+            N.draw_px(img, quad, lw=lw)
     if where == 'hook':
-        rig.between = lambda p: N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
-    _coach(img, cam, t, desk)
+        rig.between = lambda p: N.draw_px(img, quad, lw=lw)
+    hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
+    pose = _coach_pose(cam, t)
+    before = img.copy() if hands else None
+    _coach(img, cam, t, desk, pose)
+    if hands:
+        # her hand goes OVER the sheet: its pixels are what a drawing without the hand lacks
+        from PIL import ImageChops
+        withhand = img.copy()
+        without = before
+        _coach(without, cam, t, desk, pose, no_hand=True)
+        mask = ImageChops.difference(withhand.convert('RGB'), without.convert('RGB')).convert('L').point(
+            lambda v: 255 if v > 8 else 0)
     rig.draw(img, rc)
+    if where == 'free':
+        layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        N.draw_px(layer, quad, lw=lw)
+        if N.CLIP[0] is not None:                                  # in the bin: hidden below its near rim
+            from PIL import ImageDraw
+            ImageDraw.Draw(layer).rectangle([0, int(N.CLIP[0]), img.width, img.height], fill=(0, 0, 0, 0))
+        img.alpha_composite(layer)
+    if hands:
+        img.paste(withhand, (0, 0), mask)
     return img.convert('RGB')
 
 
