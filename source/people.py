@@ -998,6 +998,11 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
+    import hair3d
+    if film not in hair3d.BEFORE_SOLID_HAIR:      # Huang chat 2 (Sam on cast v2, the small figure's grin "too wide and
+        for sp in out.values():                   # weird"): a new film's grin keeps its lines' share when drawn small
+            if sp.get('kit_house') is not None:
+                sp['kit_house']['grin_scaled'] = True
     if film not in BEFORE_BOB:                    # DWP'd (Sam's 1 Y, 2 Dec): a new film's bob is the solid 3D bob
         for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
             if sp.get('kit_face', {}).get('hair') == 'bob':
