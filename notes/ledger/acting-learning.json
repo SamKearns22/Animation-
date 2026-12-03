@@ -2232,6 +2232,20 @@
     ],
     "base_pct": 13.3
    }
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "EyDZNxUV",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7ZEUWyvoS5EyDZNxUV",
+   "src": "app",
+   "usd": 7.97,
+   "cost": 2.18,
+   "stage": "process",
+   "account": "B",
+   "model": "opus"
   }
  ],
  "checks": {},
