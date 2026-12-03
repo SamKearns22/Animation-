@@ -4,7 +4,8 @@ nailed first time"). actcheck cannot see her: her typing hands sit at the frame'
 moves: travel 0.00) and her head only tilts. So each row is measured from the film's own settings, per word.
 
 MAP
-  'stare'  eyes on him through the line, no typing, a firm nod on its `lands` word; 'blink': blinks a minute
+  'stare'  eyes on him through the line (or `span`), no typing, a firm nod on its `lands` word if it has one;
+           'blink': blinks a minute
   rows ... film.COACH_ROWS: dict(line, kind, why, [lands]) where kind is
            'mouse'  hand on the mouse: no typing taps, head still allowed to tilt
            'type'   typing taps a second at least TAPS_MIN on both hands (hand lift of at least TAP_MIN units)
@@ -26,6 +27,8 @@ HEAD_ROLL_MIN, HEAD_NOD_MIN = 3.0, 0.3
 
 
 def _window(film, r):
+    if 'span' in r:
+        return r['span']
     ln = film._L[r['line']]
     return ln['start'], ln['end']
 
@@ -60,8 +63,9 @@ def _taps(ys, fps=24):
 
 
 def row(film, r):
-    t0, t1 = _window(film, r) if 'line' in r else (0.0, film.DUR)
-    tag = f"line {r['line']} ({r['why']})" if 'line' in r else f"whole film ({r['why']})"
+    t0, t1 = _window(film, r) if ('line' in r or 'span' in r) else (0.0, film.DUR)
+    tag = (f"line {r['line']} ({r['why']})" if 'line' in r else
+           f"{t0:.2f}-{t1:.2f} s ({r['why']})" if 'span' in r else f"whole film ({r['why']})")
     rolls, nods = _head(film, t0, t1) if r['kind'] != 'blink' else (0.0, 0.0)
     head_ok = rolls >= HEAD_ROLL_MIN or nods >= HEAD_NOD_MIN
     nums = f'head tilt {rolls:.1f} deg, dip {nods:.2f}'
@@ -92,15 +96,17 @@ def row(film, r):
         n = max(2, int((t1 - t0) / 0.25))
         on = sum(film.eye_contact(t0 + i * (t1 - t0) / n) >= 0.8 for i in range(n + 1)) / (n + 1)
         typing = any(film._typing_at(t0 + i * (t1 - t0) / n) for i in range(n + 1))
-        w = film.word_at(r['line'], r['lands'])
-        nod = max(film._CoachHead(film.HEAD_LIFE['coach'].life).at_time(w + d / 24)[1] for d in range(-3, 6))
-        nums += f', eyes on him {on:.0%} of the line, typing {"yes" if typing else "no"}, nod on "{r["lands"]}" {nod:.2f}'
+        nums += f', eyes on him {on:.0%} of the line, typing {"yes" if typing else "no"}'
+        if r.get('lands'):
+            w = film.word_at(r['line'], r['lands'])
+            nod = max(film._CoachHead(film.HEAD_LIFE['coach'].life).at_time(w + d / 24)[1] for d in range(-3, 6))
+            nums += f', nod on "{r["lands"]}" {nod:.2f}'
+            if nod < 0.9:
+                bad.append(f'no firm nod on "{r["lands"]}" ({nod:.2f})')
         if on < 0.75:
             bad.append(f'eyes on him only {on:.0%} of the line')
         if typing:
             bad.append('she is still typing during the verdict')
-        if nod < 0.9:
-            bad.append(f'no firm nod on "{r["lands"]}" ({nod:.2f})')
     if r['kind'] == 'blink':
         import numpy as np
         f = film._coach_face()
