@@ -781,13 +781,13 @@
   {
    "date": "2026-12-03",
    "chat": "7b73010b",
-   "stage": "auto",
+   "stage": "process",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.74,
-   "src": "estimate",
+   "cost": 2.91,
+   "src": "app",
    "sid": "session_01U3pKQzB7afbvBLB69seVSu",
    "steps": 180,
    "hist_k": 274,
@@ -2254,7 +2254,9 @@
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 10.64,
+   "account": "C"
   }
  ],
  "checks": {},
