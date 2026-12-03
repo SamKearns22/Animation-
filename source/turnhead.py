@@ -602,7 +602,7 @@ def draw(img, p, sp, t, view, hx, hy):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
         brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick)
         nose(p, f, L, skin, prof)
-        fm, Lm = mouth_frame(f, L)            # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
+        fm, Lm = mouth_frame(f, L, sp.get('corners', 0.0))   # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
         mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
         #                                       the talking shapes "look fine, you don't need to change that")
     P.hair(img, p, f, L, sp)
@@ -639,7 +639,11 @@ def eyes(p, f, L, st, iris, skin, hood=False):
     import faces as FA
     import faces as FA
     dk = lambda c, k: tuple(int(x * k) for x in c)
-    w, h = L['ew'] * FA.H / 2, L['eh'] * FA.H / 1.8
+    wide = st.get('wide', 0.0)            # acting chat 3: the front's stare (faces.eyes): the lids open, the coloured
+    kw = 1 + 0.55 * wide                  # part keeps its size, so white shows round it (0: every old head as before)
+    w, h = L['ew'] * FA.H / 2, L['eh'] * FA.H / 1.8 * kw
+    if wide:
+        st = dict(st, lid=st.get('lid', 0.0) * (1 - wide))
     for sgn in (-1, 1):
         u = sgn * L['ecx']
         k = f.k(u, L['eye_y'])
@@ -648,7 +652,7 @@ def eyes(p, f, L, st, iris, skin, hood=False):
         k = max(k, 0.55) if sgn < 0 else max(k, KMIN if f.three else 0.0)  # an eye is a ball: from the side it still shows
         ex, ey = f(u, L['eye_y'])
         with squashed(p, ex, k):
-            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6)
+            FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=0.95 / kw, pupil_r=0.42 / kw)
             if hood:
                 hd = [(ex + sgn * w * 0.05, ey - h * 1.25), (ex + sgn * w * 1.2, ey - h * 1.0),
                       (ex + sgn * w * 1.12, ey + h * 0.15), (ex + sgn * w * 0.6, ey - h * 0.55),
@@ -701,9 +705,14 @@ class Arch:
         return [self(u, v) for u, v in uvs]
 
 
-def mouth_frame(f, L):
-    """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW."""
-    Lm = dict(L, mw=min(L['mw'], TURN_MW))
+SMILE_WIDEN = 0.2                # acting chat 3: a turned smile widens this much a unit of corners (none at rest or down)
+
+
+def mouth_frame(f, L, corners=0.0):
+    """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW. A smile
+    (corners above 0) pulls the corners out as well as up (FACS: the lip corner puller draws them back towards the
+    ears); on the narrow turned mouth the lift alone made a steep wedge that read as a pout (acting chat 3)."""
+    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))))
     return Arch(f, Lm['mw'] / 2), Lm
 
 

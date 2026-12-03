@@ -324,3 +324,24 @@ Settings: feelings.py (each row starts from a setting Sam passed where there is 
 out/feelings-medium.png, phone size, woman and man front-on, at rest then slight, clear, big, a real photo first
 where one could be fetched (photos/CREDITS.md). Faces only: the body half of proud and bored comes with the gesture
 clips. Waiting for Sam's pass or fail on each.
+
+## Chat 3 (3 Dec): the turned face's stare, smile crease and smile; emotion sheet 2
+
+**The turned face (three-quarter) now carries what the front got in chat 2** (kit tests in source/kittests_faces.py):
+1. **The stare:** people_turned._mood passes `wide`; turnhead.eyes opens the lids and keeps the coloured part's
+   size (as faces.eyes). wide 0.5 close: 4.5 frame dots (before 0). Test: turned_face_stare.
+2. **The smile crease:** people_turned._marks draws people_parts.smile_crease, the far crease left out while its eye
+   is hidden (smile_crease's new `seen`). Test: turned_smile_crease.
+3. **Found on the way (phone-size look):** on the narrow turned mouth (TURN_MW) a smile only lifted the corners, a
+   steep wedge that read as a pout. A smile now widens the turned mouth (turnhead.SMILE_WIDEN, 0.2 a unit of
+   corners; none at rest or frowning; corners 0.3, the most any passed mood uses, widens it 6%). Test:
+   turned_smile_widens.
+
+**Said plainly:** the mouths are lip-sync shapes; none is a dropped jaw. The round 'oh' is the nearest (a gasp) and
+is startled's big; the toothy shapes read as a laugh or a grin, so pleading stays closed. A real dropped-jaw mouth is
+a thing to learn (a gesture-clip job). **The woman's brows still hide under her fringe** in every row, front and
+turned: her worried, curious and apologetic rows lean on the mouth alone. Waiting for Sam (fix 4).
+
+**Sheet 2:** startled, pleading, curious, apologetic, sheepish (feelings.py; `feelings.py out 2`): out/feelings2-close,
+-medium, and the same with -turned. No real-face photo this time: the Commons "Startled/Curious/Apologetic Face"
+files are line drawings, not photos; other searches found none usable (Wikimedia refusing fast requests again).
