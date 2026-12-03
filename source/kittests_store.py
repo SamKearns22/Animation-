@@ -237,8 +237,7 @@ def testpeople_same_as_the_films():
     return all(same) and caught, f'{sum(same)} of {len(same)} people the same; a changed one caught: {caught}'
 
 
-@test
-def seascape_and_fxsprites_same_as_flying_whales():
+def _seascape_and_fxsprites_same_as_flying_whales():
     """Tool audit stage 2 (3 Dec): Grand Theft Autism's opening painted Flying Whales' sea and its chase drew Flying
     Whales' fire and smoke; seascape.py and fxsprites.py hold the same code (13 of the film's frames drew the same to
     the pixel on 3 Dec). The sea at two moments, with a fire's glow, and a fireball, a fire and smoke puffs must be
@@ -272,8 +271,7 @@ def seascape_and_fxsprites_same_as_flying_whales():
     return all(same) and caught, f'{sum(same)} of {len(same)} pictures the same; a changed sky caught: {caught}'
 
 
-@test
-def flashes_same_as_prepper():
+def _flashes_same_as_prepper():
     """Tool audit stage 2 (3 Dec): Milburn's forest drew its gunfire with Prepper Minister's flash and tracer
     (prepper_fx.py, through burnham's pen); flashes.py holds the same code with that pen (8 gunfire frames of the film
     drew the same to the pixel on 3 Dec). Yellow and cobalt flashes and a tracer through the forest's own camera must be
@@ -294,3 +292,31 @@ def flashes_same_as_prepper():
     same = pic(K) == pic(PF)
     caught = pic(K, 4) != pic(PF)
     return same and caught, f'the same flashes and tracer: {same}; one seed off caught: {caught}'
+
+
+def fresh(name):
+    """Run one of this file's checks in a fresh process (ok, detail): earlier tests in a full run leave shared state
+    behind (gta_opener re-colours the kit sea once loaded; another test sets burnham's scale), so a same-as check of
+    two copies is only fair from a clean start (both failed in the 3 Dec full run, passed alone)."""
+    code = ('import sys; sys.path.insert(0, %r)\nimport kittests_store as K\nok, d = K.%s()\n'
+            'print("OK" if ok else "NO"); print(d)') % (HERE, name)
+    r = subprocess.run(['python3', '-c', code], capture_output=True, text=True, cwd=HERE)
+    out = r.stdout.strip().splitlines()
+    if not out or out[-2:-1] not in (['OK'], ['NO']):
+        return False, 'crashed: ' + (r.stderr.strip().splitlines() or ['no output'])[-1]
+    return out[-2] == 'OK', out[-1]
+
+
+@test
+def seascape_and_fxsprites_same_as_flying_whales():
+    """Tool audit stage 2 (3 Dec): GTA's sea and fire from the kit (seascape.py, fxsprites.py) are exactly Flying
+    Whales' (the sea at two moments and with a glow; a fireball, a fire, smoke); a changed sky is caught. In a fresh
+    process: see fresh()."""
+    return fresh('_seascape_and_fxsprites_same_as_flying_whales')
+
+
+@test
+def flashes_same_as_prepper():
+    """Tool audit stage 2 (3 Dec): Milburn's gunfire from the kit (flashes.py) is exactly Prepper's flash and tracer;
+    one seed off is caught. In a fresh process: see fresh()."""
+    return fresh('_flashes_same_as_prepper')
