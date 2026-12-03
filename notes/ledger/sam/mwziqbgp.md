@@ -3,3 +3,8 @@
 ### 2026-12-03T21:53:51
 You see that? Those two bald bits
 
+### 2026-12-03T22:22:32
+Hair 2, please.
+
+This has produced much better results and should be adopted for hair going forward. How did it achieve these results where previously the system failed? Would it work on facial hair?
+
