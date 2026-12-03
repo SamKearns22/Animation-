@@ -9,12 +9,15 @@ and the face-part test).
   feelings and 10 gestures, each with Sam's past passes and fails; the face-part test on a woman and a man at close,
   medium and wide sizes, with a phone-size sheet. Found: eyes wide does nothing on the shared face; lids, squint and
   mouth corners too weak; the woman's brows hidden by her fringe; the work coach's bored face is at rest on a phone.
-- **Spent:** chat 1 cost not shown in the app record (see the handover check).
+- **Spent:** chat 1: the session record carries no cost figure (no usage in it), so none filed; about 70 steps.
+- **Handover check, settled:** the old-films freeze count (34 to 35), the missing map in the Huang hair code and the
+  stale map in the house face code are older faults the acting review already left for their own chats (no kit code
+  changed here). Branches: the start's scan listed none.
 - **Next:** chat 2 (Opus, high: new drawing): fix the face parts (README "What this means" 1-3), each with its kit
   test, re-run facerange.py until each reaches 10 dots at medium size with a top size; then real-face photos (free
   libraries first) and the first emotion sheet (five feelings: smug, proud, bored, sad, irritated), sent to Sam.
 - **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted.
-- **Read:** this file; notes/learn/acting-library/README.md; guides/job-packs.md "A tool job".
+- **Read:** this file; notes/learn/acting-library/README.md; guides/job-packs.md "A tool job"; guides/fix-pack.md.
 - **Lost / Added:** none (no kit code changed yet).
 - **Open rule requests:** none.
 - **For Claude:** facerange.py (run, sheet); people_parts._front_head (FA.eyes call without wide); faces.eyes, eye,
