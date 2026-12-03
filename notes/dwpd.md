@@ -25,7 +25,7 @@
 - Poses (dwp_screen.py): explain (our-left hand, the side with room in the single), shrug (palms up just past its
   sides), plead (both forward in front of the page's foot), chest and note redrawn (hands in front of the page).
 - Lessons kept (each first draft passed a moved-and-in-picture measure yet read wrong): pleading hands hung at the
-  lap; the shrug's hands left the single; the note's near hand hid behind the lid; the chest hands sat at the lid's
+  lap; the shrug's hands left the single; the note's hands sat a metre apart (one at the lid's corner); the chest hands sat at the lid's
   foot. The kittest proves each is now flagged, and a row missing from SCREEN_ROWS.
 - For Claude: the screen's arm poses give directions only (upper arm 188, forearm 152) and the lean swings forward
   hands DOWN, so pose them high. The parallel bare-seated chat changes dwp_screen.py's waist: this chat changed only

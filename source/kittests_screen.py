@@ -29,7 +29,7 @@ def screen_acting():
         W.POSES.update(keep[0])
         W.FRONT_POSES.discard('note')
         W.POSES['note'] = lambda sx: ((sx * (W.HW - 14), 250, 0), (sx * (W.HW + 60), 380, 80), (sx * (W.HW + 200), 330, 220))
-        caught['note hand hidden'] = any('hidden behind' in x for x in SC.faults(F) if x.startswith('FAULT line 10'))
+        caught['note hands apart'] = any('apart' in x for x in SC.faults(F) if x.startswith('FAULT line 10'))
         W.POSES.update(keep[0])
         W.FRONT_POSES.add('note')
         del F.SCREEN_ROWS[1]

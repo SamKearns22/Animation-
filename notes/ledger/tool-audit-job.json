@@ -25,78 +25,82 @@
    "stage": "process",
    "account": "C",
    "model": "opus",
-   "steps": 113,
-   "hist_k": 189,
+   "steps": 195,
+   "hist_k": 269,
    "kinds": {
-    "tool search": 22.8,
-    "whole-file .py read": 2.3,
-    "page.py": 0.3,
-    "renders": 2.4,
-    "pictures": 0.1,
-    "reading notes": 1.0,
-    "reading chat records": 1.1,
-    "small shell commands (listing, moving, copying)": 1.7,
-    "running checks and tools": 2.2,
-    "reading guides": 0.9,
-    "edit results": 0.6,
+    "tool search": 17.1,
+    "whole-file .py read": 1.3,
+    "page.py": 0.1,
+    "renders": 1.8,
+    "pictures": 0.2,
+    "reading notes": 0.5,
+    "reading chat records": 0.7,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "running checks and tools": 1.5,
+    "reading guides": 0.4,
+    "edit results": 0.7,
     "app tools (chats, files sent)": 0.7,
     "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 30.7,
-    "messages and reminders": 22.6,
-    "start-up reading": 10.6
+    "reading kit code": 0.1,
+    "messages and reminders": 42.9,
+    "Claude's words (thinking and writing)": 25.1,
+    "start-up reading": 5.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 74,
-    "whole-file .py read": 3,
+    "tool search": 130,
+    "whole-file .py read": 4,
     "page.py": 1,
     "routine": 0,
-    "renders": 3,
-    "pictures": 1,
-    "other": 23
+    "renders": 7,
+    "pictures": 2,
+    "other": 40
    },
    "split": {
-    "usd": 6.1743,
-    "total": 6.1743,
+    "usd": 12.7124,
+    "total": 12.7124,
     "floor_k": 41,
     "blocks": {
-     "new writes": 38.4,
-     "carried history": 25.9,
-     "Claude's words": 23.1,
-     "start-up floor": 12.6
+     "carried history": 38.1,
+     "new writes": 36.9,
+     "Claude's words": 18.8,
+     "start-up floor": 6.1
     },
     "origins": {
-     "Claude's words": 36.8,
-     "messages and reminders": 27.1,
-     "result: tool search": 15.9,
-     "start-up floor": 12.7,
-     "result: other": 6.1,
-     "result: whole-file .py read": 0.9,
-     "result: page.py": 0.2,
+     "messages and reminders": 49.8,
+     "Claude's words": 29.1,
+     "result: tool search": 10.2,
+     "start-up floor": 6.2,
+     "result: other": 3.7,
+     "result: whole-file .py read": 0.4,
+     "result: pictures": 0.3,
      "Claude's edits": 0.2,
+     "result: page.py": 0.1,
      "result: renders": 0.1
     },
     "named": {
-     "the app's notices and reminders": 18.4,
-     "thinking": 13.1,
-     "start-up reading (rules, tools, first files)": 12.7,
-     "writing code": 10.9,
-     "our hooks (start-up, checks after each step)": 8.6,
-     "commands": 6.9,
-     "reading notes": 5.3,
-     "writing notes": 5.1,
-     "reading guides": 5.0,
-     "reading kit code": 4.1,
-     "running checks and tools": 2.9,
-     "small shell commands (listing, moving, copying)": 2.1,
-     "reading chat records": 1.7,
-     "start-up and handover tools": 1.0,
-     "messages to Sam": 0.8,
-     "tool lookups": 0.4,
+     "our hooks (start-up, checks after each step)": 34.3,
+     "the app's notices and reminders": 15.2,
+     "thinking": 10.2,
+     "writing code": 8.2,
+     "start-up reading (rules, tools, first files)": 6.2,
+     "commands": 5.9,
+     "reading kit code": 3.8,
+     "writing notes": 3.6,
+     "reading notes": 2.7,
+     "reading guides": 2.4,
+     "running checks and tools": 1.5,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "messages to Sam": 1.2,
+     "reading chat records": 1.1,
+     "start-up and handover tools": 0.7,
+     "tool lookups": 0.5,
+     "looking at pictures": 0.3,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.3,
      "app tools (chats, files sent)": 0.2,
      "renders": 0.2,
-     "git and saving": 0.1,
-     "background-job notices": 0.1
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -121,7 +125,7 @@
       0.0092
      ]
     ],
-    "base_pct": 13.4
+    "base_pct": 11.3
    }
   }
  ],
@@ -142,6 +146,14 @@
   {
    "date": "2026-12-02",
    "spent": 2.3
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 4.1
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 4.1
   }
  ]
 }

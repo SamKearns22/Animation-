@@ -89,8 +89,8 @@ import sys
 import numpy as np
 from scipy.signal import butter, find_peaks, sosfilt
 
-from burnham_film import load, SR
-import mossad_audio as MA
+from audiokit import load, SR      # the kit (tool audit, 3 Dec: was burnham_film / mossad_audio)
+import audiokit as MA
 
 
 # ================================================================================================= measuring

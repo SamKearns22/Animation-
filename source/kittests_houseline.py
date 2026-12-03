@@ -464,7 +464,7 @@ def house_look_once_in_pairs():
     out = os.path.join(d, 'demo.mp4')
     real_cache = os.environ.get('FILM_CACHE')
     os.environ['FILM_CACHE'] = d
-    from mossad_audio import write_wav
+    from audiokit import write_wav
     try:
         E.render('kittest-look', out, size=(216, 384), ss=1, fps=12, dur=1.0, picture=pic, overlay=lambda im, t: im,
                  shot_of=lambda t: 'a', sound=lambda: np.zeros(48000, np.float32), write_wav=write_wav,

@@ -48,11 +48,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import body as B              # noqa: E402  people: flat shapes, black outlines
-import mossad as M               # noqa: E402  (brows, mouths, hair; patched into burnham on import)
 import figure as F               # noqa: E402  arms solved and guarded
 import mouths                    # noqa: E402  lip sync
 import subtitles as SUB          # noqa: E402  short, quick, readable subtitles timed from the recordings (rule 62)
-import mossad_audio as MA        # noqa: E402  recordings cleaned and levelled
+import audiokit as MA            # noqa: E402  recordings cleaned and levelled (the kit; was mossad_audio)
 import filmkit                   # noqa: E402  the general checks
 import film_engine as E          # noqa: E402  render with the picture cache, subtitle list, mouth check
 import cover                     # noqa: E402  every piece and person at its depth, for the clipping check

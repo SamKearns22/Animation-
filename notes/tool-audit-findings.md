@@ -83,3 +83,34 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
 - Other folders: references (732; famous faces stay, per-film photos of older films to the attic), concepts and
   lookbook (old looks: attic), animations (posted videos: stay, not code), prompts/research/review/tests/profile/teaser:
   small, sorted in the build.
+
+## Chat 2 (2-3 Dec): what was done, in full
+- Done: claude/bare-seated-body-kit merged. THE ONE LIST: notes/tool-audit-list.md (A-H, the stages); Sam's plain
+  version sent as a file (notes/tool-audit-list-plain.md). Main finding: the template still loads mossad, mossad_audio,
+  burnham_film; voices/signoff, people, places, limbs, gta/milburn load old films' code (list B, 88 files).
+- Stage 1 done: 55 older-film files + regress.py -> store/source/; 13 kit list rows + 8 catalogue entries ->
+  store/guides/kit-catalogue-stored.md; store/REGISTER.md. Proof: kit tests before and after the move the same: 301 pass, the same 13 fail (already failing on the
+  main line before the move: acting_at_milburn_standard, checks_follow_the_drawing, claude_md_sentences_never_lost,
+  disgraced_animatic3_beats, early_move_size, head_moves_not_comic, head_moves_sized_from_distance,
+  huw_closed_mouth_level, movers_never_meet_head_on, nod_reads_on_screen, side_by_side_out_of_reach,
+  turned_heads_for_anyone, window_seen_through: not this job; name them to Sam); DWP'd sheet, seated test and
+  people sheet 0 pixels differ; last 5 freeze check ok (GTA 'LOOK' at 0.4 = a fast chase frame; ok at 0.25 and
+  0.7); freeze count not risen. 'posted' dates added to the films' record (last 5 + Halo No-No).
+- Stage 2 begun (3 Dec): the template no longer loads mossad.py (it drew nothing) nor mossad_audio.py; the template,
+  voices.py and signoff.py take sound from audiokit.py (the rest of mossad_audio + burnham_film.load copied word for
+  word). Hidden fault found and fixed: subtitles.draw took the picture's scale from burnham.py, so captions came out
+  half size at the top once Burnham was not loaded (now: the picture's own scale). Kittests (kittests_store.py):
+  audiokit_same_as_mossad_audio, new_film_kit_loads_no_old_film, caption_scale_without_old_film. Proof: template's 4
+  frames + cast sheet identical; DWP'd identical; the 11 tests reaching the change pass but places_from_a_description,
+  which fails the same way on the unchanged copy after 7 others in one run (test order; already broken).
+- Next (chat 3, Opus high): the rest of stage 2 = list B's other borrowed pieces (limbs -> peepee/cryminister; people
+  -> Blessed's cast/sets; places -> Remakes/Blessed sets; ed.INK; subtitles -> press_secretary; the kittests' old-film
+  test subjects), each lifted pixel for pixel with a kittest; then B and the switches' old sides -> store. Then stage 3,
+  then the guards. The 13 + 1 already-failing kit tests: name to Sam; not this job.
+- Named, not this job (logs only): claude/wizardly-fermi-27yl91 claude/optimistic-hopper-u0w6tg claude/r16-floor-all
+  claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
+  claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now (he may stop any part of the list).
+- Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
+- Sam's 3:30am restart reminder (2 Dec): the timer was lost when the chat's computer restarted; Sam restarted at 05:30.
+- For Claude: bite 86, 13, 19; the import map + list scripts are re-made in a few steps from list A/B's method line.
+

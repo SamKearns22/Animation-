@@ -27,7 +27,8 @@ Each row of the film's SCREEN_ROWS is a demand:
   arms ....... the arms have arrived at the row's pose ON the word (not before ARRIVE_EARLY, still moving at the
                word = late); on camera each named hand is inside the picture and travels at least HAND_PX phone dots
                over the change (a hand that leaves the frame or barely moves is underdone)
-               and not hidden behind the lid (a hand drawn behind it inside its outline), and raised to its gesture (READS: the hand's height up the lid in the picture)
+               and not hidden behind the lid (a hand drawn behind it inside its outline), and raised to its gesture (READS: the hand's height up the lid in the picture);
+               a thing held in both hands has them together (TOGETHER)
   rock ....... its own line: in on the words and back between them (at least one dip of ROCK_BACK degrees), peak at
                least the row's strength
   still ...... no rock and no arm change over the line (lean range under 2 degrees); still_from_drop: from that
@@ -61,6 +62,9 @@ TURN_MAX = 35.0
 # a gesture reads only if its hands are raised to it: the hand's height above the lid's bottom edge as a share of the
 # lid's height in the picture (Sam's "underdid them": the first pleading hands hung at the lap and passed travel)
 READS = {'explain': 0.35, 'shrug': 0.12, 'plead': 0.12, 'chest': 0.2}
+# a thing held in both hands: the hands no further apart than this share of the lid's width in the picture (the first
+# note pose held its hands a metre apart, one at the lid's corner: it read as one hand reaching)
+TOGETHER = {'note': 0.4}
 FPS = 24
 
 
@@ -128,11 +132,19 @@ def row_result(film, row):
         sh, cam, on = _on_camera(film, w)
         if on:
             m1, m0 = _marks(film, cam, w), _marks(film, cam, w - ARRIVE_EARLY)
+            both = row['arms'][0] if row['arms'][0] == row['arms'][1] else None
+            if both in TOGETHER:
+                lid_w = math.hypot(m1['lid'][1][0] - m1['lid'][0][0], m1['lid'][1][1] - m1['lid'][0][1])
+                gap = math.hypot(m1['L'][0] - m1['R'][0], m1['L'][1] - m1['R'][1]) / max(1.0, lid_w)
+                if gap > TOGETHER[both]:
+                    faults.append(f'hands {gap:.2f} of the lid\'s width apart holding the {both} in shot {sh}, '
+                                  f'at most {TOGETHER[both]}')
             for s in _named_hands(row):
                 if not _inside(m1[s]):
                     faults.append(f'hand {s} out of the picture at "{row["lands"]}" in shot {sh} '
                                   f'({m1[s][0]:.0f}, {m1[s][1]:.0f})')
-                elif not W.is_front(row['arms']['LR'.index(s)]) and _behind_lid(m1[s], m1['lid']):
+                elif not film.screen_rig(film.cam_of(cam), w)[0].arm_in_front(-1 if s == 'L' else 1) and \
+                        _behind_lid(m1[s], m1['lid']):
                     faults.append(f'hand {s} hidden behind the lid at "{row["lands"]}" in shot {sh}')
                 elif row['arms']['LR'.index(s)] in READS and \
                         (m1['bottom'][1] - m1[s][1]) / max(1.0, m1['bottom'][1] - m1['top'][1]) < READS[row['arms']['LR'.index(s)]]:
