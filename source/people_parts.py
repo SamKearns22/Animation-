@@ -240,6 +240,23 @@ def front_head(img, p, sp, t, hx, hy):
         return _front_head(img, p, sp, t, hx, hy - (HEAD_K * k - 1) * 172.0 * 0.85)
 
 
+CREASE_FROM = 0.15     # squint past this draws the smile's cheek crease (smile_crease)
+
+
+def smile_crease(p, f, L, squint, skin):
+    """Acting learning, chat 2 (3 Dec): a real smile lifts the cheeks (FACS cheek raiser; the CUNY drawing handout:
+    a crease under the lower lid). With squint past 0.15 a soft curve under each eye, darker skin and never ink,
+    rising and darkening as the squint grows. Before, squint moved only the lower lid, 3 frame dots at medium size."""
+    if squint <= CREASE_FROM:
+        return
+    k = min(1.0, (squint - CREASE_FROM) / 0.45)
+    hw, eh = L['ew'] * 0.5, L['eh']
+    for sgn in (-1, 1):
+        cx, cy = sgn * L['ecx'], L['eye_y'] + eh * (0.85 - 0.3 * k)      # the curve's ends; it dips under the eye
+        arc = [(cx + sgn * hw * u, cy + eh * 0.25 * (1 - u * u)) for u in (-0.75, -0.3, 0.2, 0.7, 1.0)]
+        p.line(open_curve(f.pts(arc), 3), dk(skin, 0.86 - 0.14 * k), 1.4 + 1.2 * k)
+
+
 def _front_head(img, p, sp, t, hx, hy):
     who = sp['who']
     fc = sp['kit_face']
@@ -295,7 +312,9 @@ def _front_head(img, p, sp, t, hx, hy):
             u, v = sgn * rng.uniform(L['nw'] * 0.4, L['ecx'] + 0.04), rng.uniform(L['eye_y'] + 0.08, L['nose_y'])
             p.poly(oval(*FF.lines(u, v), 2.0, 2.0, 6), dk(skin, 0.74), None)
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, -up), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
-            liner=2.6, lashes='lid' if fc.get('lashes') == 'lid' else False)
+            liner=2.6, lashes='lid' if fc.get('lashes') == 'lid' else False,
+            wide=max(0.0, min(1.0, sp.get('wide', 0.0))))     # acting learning, chat 2: the stare was ignored here
+    smile_crease(p, FF.eyes, L, sp.get('squint', 0.0), skin)
     if fc.get('lashes') and fc.get('lashes') != 'lid':                                      # GTA (Lucia): a heavier upper lid and two flicks out
         for sgn in (-1, 1):
             cx, cy = sgn * L['ecx'], L['eye_y']

@@ -67,7 +67,13 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
         return
     lid, squint = st.get('lid', 0.0), st.get('squint', 0.0)
     up_open = [(ex + w * u, ey - h * (1 - u * u)) for u in us]
-    up = [(ex + w * u, ey - h * (1 - u * u) * (1 - lid)) for u in us]
+    # A heavy lid (acting learning, chat 2): past a quarter down the lid's edge flattens into a straight cut across
+    # the coloured part (the bored, smug, sleepy eye), drawn a little heavier, instead of the same arch shrunk (at
+    # half down that moved 3 frame dots at medium size and read as an open eye). Below a quarter: as before.
+    fl = max(0.0, min(1.0, (lid - LID_FLAT_FROM) / 0.35))
+    fl = fl * fl * (3 - 2 * fl)
+    up = [(ex + w * u, ey - h * ((1 - fl) * (1 - u * u) * (1 - lid) + fl * min(1 - u * u, 1 - lid))) for u in us]
+    liner = liner * (1 + 0.45 * fl)
     lo = [(ex + w * u, ey + h * 0.8 * (1 - squint) * (1 - u * u)) for u in us]
     opening = up + lo[::-1][1:-1]
     p.poly(opening, (250, 250, 247), None)
@@ -184,13 +190,17 @@ def outline_uv(L, chin_w=0.36, crown=-0.17):
 def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0, lashes=False):
     """Both eyes (traitors_cast.eye: one opening between two lids, the iris cut to it). wide (0..1): the stare."""
     w = L['ew'] * H / 2 * scale
-    h = L['eh'] * H / 1.8 * (1 + 0.55 * wide) * scale
+    k = 1 + 0.55 * wide
+    h = L['eh'] * H / 1.8 * k * scale
     st = dict(lid=sp.get('lid4', 0.08) * (1 - wide), look=sp.get('look', 0.0), squint=sp.get('squint', 0.0),
               closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0))
+    # Acting learning, chat 2 (3 Dec): the stare opens the LIDS, the coloured part keeps its size, so white shows
+    # above it (FACS surprise: upper lid raiser). Before, the iris grew with the opening: a bigger eye, never a
+    # stare (Sam, The Patriot 5: "far too big", "psycho").
     for sgn in (-1, 1):
         ex, ey = f(sgn * L['ecx'], L['eye_y'])
         ww = w * (1 - 0.3 * f.tq if sgn < 0 else 1.0)
-        eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r, pupil_r=pupil_r, lashes=lashes)
+        eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r / k, pupil_r=pupil_r / k, lashes=lashes)
 
 
 def brow_uv(L, thick=0.034, up=0.0, frown=0.0, arch=0.0, taper=0.0, peak=0.21):
@@ -256,14 +266,14 @@ def lips(p, f, L, sp, lip_c, fx_my):
     # raised on that side, AU6). sp['smirk'] 0..1 lifts our right corner SMIRK_UP face heights and pulls it out, the
     # lips pressed a little thinner, a short crease at that corner. smile alone lifts both corners 0.004 a unit:
     # half a pixel at 0.45, too little to read.
-    k = max(-1.0, min(1.0, sp.get('smirk', 0.0)))         # below 0: our LEFT corner (the near cheek of a head
+    k = max(-SMIRK_TOP, min(SMIRK_TOP, sp.get('smirk', 0.0)))         # below 0: our LEFT corner (the near cheek of a head
     side = -1 if k < 0 else 1                                # turned the other way)
     k = abs(k)
 
     # corners (Disgraced chat 5, Sam 30 Nov: Milburn's facial acting is the minimum): BOTH closed-lip corners up
     # (+, pleased, proud) or down (-, tired, defeated) by CORNERS_UP face heights a unit. smile's 0.004 a unit is
     # half a pixel and never read on a turned face; a separate channel, so finished films keep their mouths.
-    cn = max(-1.0, min(1.0, sp.get('corners', 0.0))) * CORNERS_UP
+    cn = max(-CORNERS_TOP, min(CORNERS_TOP, sp.get('corners', 0.0))) * CORNERS_UP
 
     def rest_line():
         """Disgraced chat 7 (Sam, 30 Nov, note 4 and after: Huw's closed lip "has an angle so he looks like he is
@@ -316,17 +326,27 @@ def lips(p, f, L, sp, lip_c, fx_my):
                            (0.0, bl), (-hw * 0.5, bl - 0.01 - 0.3 * cn)]), 3)
         p.poly(top, dk(lip_c, 0.86), INK, 1.5)
         p.poly(bot, lip_c, INK, 1.5)
-        p.line(curve(pts([(-hw, ly - 0.002 * smile), (-hw * 0.3, l13 + 0.004 - 0.25 * cn),
+        # acting learning chat 2: drawn as a closed loop this line doubled back as a straight second mouth line once
+        # the corners or a smirk moved it; open now whenever the mouth acts. At rest it stays exactly as Sam approved
+        # the finished faces (there the loop lies on the line, about 1 frame dot off; reserve job R17)
+        line = open_curve if (cn or k) else curve
+        p.line(line(pts([(-hw, ly - 0.002 * smile), (-hw * 0.3, l13 + 0.004 - 0.25 * cn),
                           (hw * 0.3, l13 + 0.004 - 0.008 * k - 0.25 * cn),
                             (rx, ry - 0.002 * k)]), 3), INK, 2.2)
         if k > 0.2:                                             # the crease the pulled corner presses into the cheek
-            p.line(curve(pts([(rx + 0.012, ry - 0.018 * k), (rx + 0.02, ry + 0.004), (rx + 0.012, ry + 0.022 * k)]), 3),
+            p.line(open_curve(pts([(rx + 0.012, ry - 0.018 * k), (rx + 0.02, ry + 0.004), (rx + 0.012, ry + 0.022 * k)]), 3),
                    dk(sp.get('skin', V_SKIN), 0.72), 1.6)
     talk_or(p, dict(sp, lips=True, lip_c=lip_c), 0.0, fx, my, rest)
 
 
 SMIRK_UP = 0.04                  # a full smirk's corner lift (face heights): about 8 px on a house head
 CORNERS_UP = 0.03                # both corners' lift at corners 1 (face heights): about 6 px on a house head
+# Acting learning, chat 2 (3 Dec): the range past 1, so a medium shot (face 240 frame dots tall) can reach the
+# 10-dot floor a phone shows; 1 keeps its old size, so every setting Sam passed looks the same. Top sizes from the
+# phone-size sheet (no clown mouth): actcheck flags a setting above them.
+CORNERS_TOP = 1.8
+LID_FLAT_FROM = 0.25           # a top lid lower than this flattens into a heavy, straight cut (eye)
+SMIRK_TOP = 1.3
 V_SKIN = (232, 178, 152)          # the house mouth's default skin and lip (fair, pink)
 V_LIP = (204, 134, 120)
 

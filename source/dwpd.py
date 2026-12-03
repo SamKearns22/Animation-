@@ -74,6 +74,10 @@ def _clock():
 LINES = _clock()
 # script lines 3a/3b are one line in Sam's script, split for shots 1b and 2; line 11 gets the drop after it
 _L = dict(zip(KEYS, LINES))
+for _ln in LINES:                                   # the talking stretches (seconds into the line): caption timing
+    if '_stretches' not in _ln:
+        import audiokit as _MA
+        _ln['_stretches'] = _MA.pauses(_ln['_voice'], 0.18) if _ln.get('_voice') is not None else [(0.0, _ln.get('_dur', 1.0))]
 DROP = _L['11']['end'] + DROP_AFTER               # the note into the bin (11's stage direction)
 DUR = round(_L['12']['end'] + 1.2, 2)
 
@@ -543,6 +547,15 @@ def _coach_pose(cam, t):
         j['mid'] = keep_mid
         j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
     return sp, j, x, y, kk, yaw
+
+
+PIECE_FIX = {}               # {line n: {piece index: seconds}} only where a take needs it
+
+
+def caption_at(t):
+    """Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style)."""
+    import subtitles as SUB
+    return SUB.caption_at(LINES, t, PIECE_FIX)
 
 
 def take_measure():
