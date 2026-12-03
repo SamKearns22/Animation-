@@ -34,7 +34,7 @@ import sets as S                 # noqa: E402
 import gta_cars as G             # noqa: E402
 import gta_cast as GC            # noqa: E402
 import leanout as LO              # noqa: E402  Jason's one body (chat 26)
-B, V, PC, FX = R.B, R.V, R.PC, R.FX
+B, V, FX = R.B, R.V, R.FX            # (PC, Prepper's cast, was loaded and never used: dropped 3 Dec)
 smooth, bump = R.smooth, R.bump
 
 # Shots 5-8 keep their own clock u (shot 5 starts at u = 6.2, every timing below is on it). Shot 4 is now longer (8.2 s,

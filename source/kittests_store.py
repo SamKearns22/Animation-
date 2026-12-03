@@ -116,7 +116,7 @@ def old_film(name):
 # Kit files cleared of finished films' code in stage 2 (3 Dec): each must load none (places.py's Blessed bench,
 # BENCH below, is the next step: it compares the kit with Blessed's frames).
 CLEARED_KIT = ('limbs', 'setparts', 'audiokit', 'subtitles', 'places_parts', 'places_outside', 'places_rooms',
-               'places_tables', 'testpeople', 'lying_c', 'lying_flat', 'mounts')
+               'places_tables', 'testpeople', 'lying_c', 'lying_flat', 'mounts', 'seascape', 'fxsprites', 'flashes')
 BENCH = {'places': ('_film_sets', 'replicate', 'picture')}
 
 
@@ -135,7 +135,8 @@ def lifted_kit_loads_no_old_film():
     now['places (outside the bench)'] = sorted(film_loads(rest))
     for m, gone in (('milburn', 'burnham_film mossad_audio'), ('milburn_voice', 'burnham_film mossad_audio'),
                     ('patriots5', 'burnham_film mossad_audio'), ('gta_cars', 'ed'), ('milburn_props', 'ed'),
-                    ('milburn_sets', 'ed')):
+                    ('milburn_sets', 'ed'), ('milburn_forest', 'ed prepper_fx'), ('gta_opener', 'flying_whales_sea'),
+                    ('gta_rehearse', 'ed flying_whales_fx prepper_cast'), ('gta_shots58', 'prepper_cast')):
         now[m] = sorted(film_loads(open(os.path.join(HERE, m + '.py')).read()) & set(gone.split()))
     old = subprocess.run(['git', 'show', 'fc3e8a9e:source/limbs.py'], cwd=HERE, capture_output=True, text=True).stdout
     caught = sorted(film_loads(old)) if old else None
@@ -234,3 +235,62 @@ def testpeople_same_as_the_films():
     same = [a == b for a, b in pairs]
     caught = dict(TP.ZACK, skin=(241, 202, 176)) != PO.ZACK
     return all(same) and caught, f'{sum(same)} of {len(same)} people the same; a changed one caught: {caught}'
+
+
+@test
+def seascape_and_fxsprites_same_as_flying_whales():
+    """Tool audit stage 2 (3 Dec): Grand Theft Autism's opening painted Flying Whales' sea and its chase drew Flying
+    Whales' fire and smoke; seascape.py and fxsprites.py hold the same code (13 of the film's frames drew the same to
+    the pixel on 3 Dec). The sea at two moments, with a fire's glow, and a fireball, a fire and smoke puffs must be
+    exactly the film's; a sea with one band's colour changed must be caught."""
+    import hashlib
+    import numpy as np
+    import fxsprites as FX
+    import seascape as S
+    OS, OF = old_film('flying_whales_sea'), old_film('flying_whales_fx')
+    h = lambda im: hashlib.md5(np.asarray(im).tobytes()).hexdigest() if im is not None else None
+    sp = lambda s: (h(s.img), tuple(s.xy)) if s else None
+    same = []
+    for t in (0.0, 2.5):
+        same.append(h(S.paint(t, ss=1)) == h(OS.paint(t, ss=1)))
+    same.append(h(S.paint(1.0, glows=[((0.0, 40.0, 6.0), 0.8, 12.0)], ss=1)) ==
+                h(OS.paint(1.0, glows=[((0.0, 40.0, 6.0), 0.8, 12.0)], ss=1)))
+    for M in (FX, OF):
+        puffs = [M.Puff(0.0, np.array([0.0, 40.0, 2.0]), np.array([0.5, 0.0, 1.0]), 0.6, 0.8, 3.0, 4.0, 'smoke', 3)]
+        M._got = [sp(M.fireball_sprite(S.CAM, np.array([0.0, 40.0, 3.0]), 4.0, 0.6, 21, 40.0)),
+                  sp(M.fire_sprite(S.CAM, np.array([0.0, 40.0, 0.2]), np.array([0, 1.0, 0]), 1.6, 2.4, 1.3, 5, 40.0)),
+                  sp(M.puffs_sprite(S.CAM, puffs, 1.2, 40.0))]
+    same.append(FX._got == OF._got and all(FX._got))
+    keep = list(S.SKY)
+    S.SKY[3] = (S.SKY[3][0], (215, 120, 152))
+    try:
+        S.base.cache_clear() if hasattr(S.base, 'cache_clear') else None
+        caught = h(S.paint(0.0, ss=1)) != h(OS.paint(0.0, ss=1))
+    finally:
+        S.SKY[:] = keep
+        S.base.cache_clear() if hasattr(S.base, 'cache_clear') else None
+    return all(same) and caught, f'{sum(same)} of {len(same)} pictures the same; a changed sky caught: {caught}'
+
+
+@test
+def flashes_same_as_prepper():
+    """Tool audit stage 2 (3 Dec): Milburn's forest drew its gunfire with Prepper Minister's flash and tracer
+    (prepper_fx.py, through burnham's pen); flashes.py holds the same code with that pen (8 gunfire frames of the film
+    drew the same to the pixel on 3 Dec). Yellow and cobalt flashes and a tracer through the forest's own camera must be
+    exactly Prepper's; a flash drawn one seed off must be caught."""
+    import hashlib
+    from PIL import Image
+    import flashes as K
+    import milburn_forest as MF
+    PF = old_film('prepper_fx')
+    cam = MF._FxCam(40.0)
+
+    def pic(M, seed=3):
+        im = Image.new('RGBA', (2160, 3840), (40, 60, 40, 255))
+        M.flash(im, cam, (1.0, 1.6, 9.0), 0.5, seed)
+        M.flash(im, cam, (-1.5, 1.2, 14.0), 0.7, seed + 1, col='blue')
+        M.tracer(im, cam, (3.0, 1.8, 20.0), (-4.0, 1.5, 4.0), 0.4)
+        return hashlib.md5(im.tobytes()).hexdigest()
+    same = pic(K) == pic(PF)
+    caught = pic(K, 4) != pic(PF)
+    return same and caught, f'the same flashes and tracer: {same}; one seed off caught: {caught}'

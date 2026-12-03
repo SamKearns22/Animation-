@@ -337,7 +337,7 @@ class _FxCam:
 
 
 def _fx():
-    import prepper_fx as PF
+    import flashes as PF                   # the flash and tracer (lifted from Prepper's effects, 3 Dec)
     return PF
 
 

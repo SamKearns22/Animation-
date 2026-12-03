@@ -453,9 +453,8 @@ OVERLAP_OK2 = []                 # rule 17: shot 2 has no meant overlaps
 # driver, it slews right over the kerb, through a hydrant (a water jet) and into a shop front (a fireball); then the
 # camera and Jason go back in to shot 3's frame. Effects are flying_whales_fx's, drawn through FxCam.
 import figure as FG              # noqa: E402
-import flying_whales_fx as FX    # noqa: E402
+import fxsprites as FX           # noqa: E402  (Flying Whales' effects, lifted to the kit 3 Dec)
 import people as PK              # noqa: E402
-import prepper_cast as PC        # noqa: E402
 import views as V                # noqa: E402
 
 import leanout as LO              # noqa: E402  (WOB: Sam's v7 note 9, the two-second wobble)

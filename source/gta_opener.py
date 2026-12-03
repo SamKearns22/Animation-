@@ -31,7 +31,7 @@ from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import flying_whales_sea as S                     # noqa: E402
+import seascape as S                             # noqa: E402  (Flying Whales' sea, lifted to the kit 3 Dec)
 import house_look as HL                           # noqa: E402
 
 # ---- the sky and sea, re-coloured before anything is baked (the painter caches its first bake)
