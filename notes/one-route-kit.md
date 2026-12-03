@@ -109,11 +109,12 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
 - The re-check of the last 5 films from their saved copies after each change can stop: a saved copy cannot change
   (it is a fixed save); only the computer's picture tools could move it. Run it only when those change.
 - Kit tests (--changed, 12): 11 pass; finished_films_keep_their_bookmark fails only on the 34 -> 35 reach (named
-  above; clears with the tool audit's Blessed cut). Not marked by me: theirs to clear.
-- Branches at the start (named, not merged; none hold this job's work): claude/tool-audit-chat4 (tool audit, live),
-  claude/gifted-cray-7gnb65 (DWP'd's page work, that film's), the rest only logs or settings (wizardly-fermi,
-  optimistic-hopper, r16-floor-all, r16-floor-deny, trusting-babbage, festive-archimedes, lucid-archimedes,
-  jolly-ramanujan, upbeat-dirac: named by the tool audit chat 3 too).
+  above; clears with the tool audit's Blessed cut). FREEZE end-check line (reach 34 -> 35): the same, named here.
+- Branches (named, not merged; none hold this job's work): claude/tool-audit-chat4 (tool audit, live),
+  claude/right-first-time-step0 (the Right first time chat's, live), claude/gifted-cray-7gnb65 (DWP'd's page work),
+  and only logs or settings: claude/wizardly-fermi-27yl91 claude/optimistic-hopper-u0w6tg claude/r16-floor-all
+  claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
+  claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9 (named by the tool audit chat 3 too).
 - Next for this job (one chat, about 2% of a week, after Huang's cast; Sam may say no): a small fix to a finished
   film (rule 47 splice) drawn in the saved copy with only the film's fixed file from today; film_engine refuses a live
   render of a finished film. Spent so far: see the cost line.
@@ -127,7 +128,10 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
 - Needs Sam: nothing (told: the fix-route chat comes after the Huang cast unless he says no).
 - Read (chat 7): this file's "Chat 6 results"; source/freeze.py cmd_run, copy_faults; film_engine.render --nostamp.
 - Open rule requests: none found.
-- For Claude: the Blessed cut, kit tests' old subjects and catalogue tiles belong to the tool audit job (chat 4 on it).
+- For Claude: the Blessed cut, kit tests' old subjects and catalogue tiles belong to the tool audit job (chat 4 on it;
+  told by message, with the re-check point). Huang chat 6 opened (session ...R23AtcrxNmPKc489LS).
+- COST end-check: get_session gives no usage figure for this chat (no external_metadata.usage), so no app cost could
+  be recorded; named.
 
 ## Where things stood (20 Nov, one-route-kit chat 5, Opus high)
 - Rules that bite next: the proposal route (one change per yes), 24 (cost watch), 30.
@@ -143,4 +147,4 @@ Full history fetched (3,448 saves; it was shallow). For each posted video, its s
   Chat 4's late end-check items (69 QUICK CHECKs of milburn.py, protest_tiers_cast.py, satire_template.py: those
   films' own old faults) stay named as chat 4 wrote them; branches.py scan should skip freeze/* (part 2).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.8% of 15%; forecast not yet planned (2026-11-20)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 8.14% of a week (2026-12-03)
