@@ -2,7 +2,8 @@
 passes or fails each clip; passed gestures move into the shared kit (acting.py's BODY and PLACES, the acting
 language) for every film's acting list.
 
-    python3 notes/learn/acting-library/gestures.py OUT_DIR [GESTURE ...]     one clip per gesture, then all joined
+    python3 notes/learn/acting-library/gestures.py OUT_DIR [--who man|woman|patriot] [GESTURE ...]
+        one clip per gesture, then all joined
 
 Every gesture has the four parts the sources agree on (README "The ten gestures": S9, S10, S11 and Sam): BEFORE (a
 small opposite move, about 4 frames at 24 a second), MAIN (eased, about 7 frames), HOLD (long enough to read), SETTLE
@@ -222,7 +223,11 @@ def pose(sp, g, t):
 def frame(sp, g, t, label):
     img = B.canvas(FR.BG)
     j, face = pose(sp, g, t)
-    d = {**sp, **FR.REST, **face}
+    if sp.get('_patriot'):                               # under the mask: the feelings on his own eye (feelings.py)
+        keep = {c: face[c] for c in ('focus', 'focus_eyes', 'head_dx') if c in face}
+        d = {**sp, **FE.patriot_eye({c: v for c, v in face.items() if c not in keep}), **keep}
+    else:
+        d = {**sp, **FR.REST, **face}
     V.person(img, B.Cam(1.0, 540, 960), NECK[0], NECK[1], S, d, 0.0, float(g[0]), j)
     img = img.convert('RGB').resize((1080, 1920), Image.LANCZOS)
     import house_look as HL
@@ -235,10 +240,15 @@ def frame(sp, g, t, label):
     return img
 
 
-def clip(sp, name, out_dir):
+WHO = {'man': lambda: FR.person('disgraced', 'journalist'), 'woman': lambda: FR.person('dwpd', 'coach'),
+       'patriot': lambda: dict(FE.patriot(), _patriot=True)}
+
+
+def clip(sp, name, out_dir, who='man'):
     """One gesture: LEAD s at rest, the gesture, TAIL s at rest; drawn at DRAW a second, written at FPS."""
     g = G()[name]
-    fr = os.path.join(out_dir, 'frames-' + name.replace(' ', '-'))
+    tag = name.replace(' ', '-') + ('' if who == 'man' else '-' + who)
+    fr = os.path.join(out_dir, 'frames-' + tag)
     os.makedirs(fr, exist_ok=True)
     n = int(round((LEAD + g[1] + TAIL) * DRAW))
     hold = FPS // DRAW
@@ -249,7 +259,7 @@ def clip(sp, name, out_dir):
         for _ in range(hold):
             im.save(os.path.join(fr, f'{k:04d}.png'))
             k += 1
-    out = os.path.join(out_dir, name.replace(' ', '-') + '.mp4')
+    out = os.path.join(out_dir, tag + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(fr, '%04d.png'),
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out], check=True)
     return out
@@ -267,11 +277,15 @@ def join(paths, out):
 
 if __name__ == '__main__':
     out_dir = sys.argv[1]
-    names = sys.argv[2:] or list(ORDER)
+    args = sys.argv[2:]
+    who = 'man'
+    if args[:2] and args[0] == '--who':                 # --who man | woman | patriot (job step 5's three people)
+        who, args = args[1], args[2:]
+    names = args or list(ORDER)
     os.makedirs(out_dir, exist_ok=True)
-    sp = FR.person('disgraced', 'journalist')
-    paths = [clip(sp, n, out_dir) for n in names]
+    sp = WHO[who]()
+    paths = [clip(sp, n, out_dir, who) for n in names]
     for p in paths:
         print(p)
     if len(paths) > 1:
-        print(join(paths, os.path.join(out_dir, 'gestures.mp4')))
+        print(join(paths, os.path.join(out_dir, 'gestures' + ('' if who == 'man' else '-' + who) + '.mp4')))

@@ -479,4 +479,5 @@ The shrug's shoulders lifted past about 15 units peak into points at the sleeve 
 **Found on the way:** acting's 'head shake' (the face's slide 8.4 and a roll) moves under the 10-dot floor at a
 medium shot: no shake on a phone. The clip's shake and the point's look use focus.py's front-on turn instead (Sam's Y,
 C2), the eyes leading by 0.17 s. If Sam passes the clip, acting's 'head shake' should move to focus (a kit change,
-with its kit test). Clip: out/gestures7.mp4 (sent; 32 s, the ten in order).
+with its kit test). Clips (sent; 32 s each, the ten in order): out/gestures7.mp4 (the man), -woman (DWP'd's work
+coach), -patriot (under the mask the feelings go through patriot_eye; his turn moves the eye hole's eyes and brows).
