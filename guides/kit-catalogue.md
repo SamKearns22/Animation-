@@ -184,6 +184,11 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
 | Stepping up onto something and turning on the spot with planted feet (The Patriot 5 shot 2: Danny climbs onto his bunk): a people-kit body put in a places room with its feet on room points, turning, stepping up onto a bunk, chair or kerb, or down, from any places camera | `source/stepup.py` (`yaw_for`, `place`) | used by `source/patriots5_cell.py` |
 | Are a group's movements their own? (The Patriot 5, 28 Nov; Sam: "if they're all moving in the exact same way in the exact same time, then it will look robotic"): measures each person's movement in a crowd, tower or boat crew and flags any two moving in step | `source/unison.py` (`faults`) | used by the shoulder tower and the walking boat |
 | A real person's photos must be OF that person (The Patriot 5, 28 Nov; Sam: "You appear to have built Tommy Robinson, not Danny Tommo"): every filed photo checked for whose face it shows before the face tool uses it | `source/whophotos.py` | |
+| Solid 3D haircut, any style (rule 97): one shape round the head, every view cut from it; 'swept_back' (Jensen Huang: tall front, short back, close sides); a guard flags flat per-view hair in new films | `source/hair3d.py` (CUTS, draw, faults, flat_hair) | Sam: "good enough" 3 Dec (Huang cast v4); hair could be truer to the photos (notes/huang.md) |
+| Open black leather jacket over a black T-shirt (cafe-racer: stand collar open, snap tab, zip on one front's edge, chest seams, pocket zips) | `source/people_famous.py` leather_top, leather_back (extras: leather) | Sam's Y 3 Dec (Huang cast v4) |
+| Grin that keeps its look on a small figure (new films: lines shrink with the mouth) | `source/faces.py` house_mouth (grin_scaled) | Huang chat 2; kittest grin_small_same |
+| Frozen copies: a film keeps its own copy of new shared pieces; says which is shared, which the film's, and whether the shared one moved on | `source/frozen.py` freeze/status | Huang chat 2 (Sam's 6) |
+| Jensen Huang (NVIDIA): silver swept-back hair, half-rim glasses, broad grin, open leather jacket | `story/huang-people.txt`, facehouse CAST 'huang' | Sam: "good enough" 3 Dec (cast v4) |
 
 ## Passed the critique (filed by `critique.py record` on a clean pass: reuse as KNOWN)
 | thing | what it is | film, round, pass, date | where it is drawn |
