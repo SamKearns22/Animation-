@@ -161,8 +161,8 @@ def hair_fits_photos():
 def parting_keeps_its_side():
     """Huang chat 3: the film draws a person turned to our left as the right turn flipped (views.snap), so a side
     parting jumped to his other side whenever he turned left. A cut is drawn mirrored first when the person is
-    flipped (hair3d.mirror_cut): his turned-left hair must differ from his turned-right hair flipped (more than 3% of
-    the hair), and with the mirroring switched off (the old way) the two must be the same."""
+    flipped (hair3d.mirror_cut): his turned-left hair must differ from his turned-right hair flipped (more than 0.8% of
+    the hair, slivers along the outline left out), and with the mirroring switched off (the old way) the two must be the same."""
     import numpy as np
     import people as PE
     import hairfit as HF
@@ -171,8 +171,10 @@ def parting_keeps_its_side():
     hc = np.array(sp['hair_c'])
 
     def diff():
+        import cv2
         a, b = (hair3d._hair_px(HF._render(sp, y).astype(int), hc) for y in (45, -45))
-        return float((a ^ b[:, ::-1]).sum() / max(1, a.sum()))
+        x = cv2.morphologyEx((a ^ b[:, ::-1]).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        return float(x.sum() / max(1, a.sum()))   # (slivers along the outline, a pixel's rounding, left out)
     new = diff()
     keep = hair3d._mirrored
     hair3d._mirrored = lambda cam, f: False
@@ -180,5 +182,5 @@ def parting_keeps_its_side():
         old = diff()
     finally:
         hair3d._mirrored = keep
-    ok = new > 0.03 and old < 0.01
+    ok = new > 0.008 and old < 0.002
     return ok, f'turned left against turned right flipped: {new:.1%} of the hair differs now, {old:.1%} the old way'
