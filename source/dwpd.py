@@ -28,45 +28,110 @@ THREE_QUARTER_OK = PL.THREE_QUARTER_OK      # rule 38: the two-shot is Sam's thr
 U = 0.00152                    # metres per person unit (series.M_PER_UNIT)
 _S = {}
 
-# ---- the script on the draft clock (about 2.6 words a second, a short gap after each line; Sam's takes replace it)
+# ---- the script on Sam's clock (chat 7): each line's voice is his take, cleaned by the shared takes.clean (hum and
+# hiss out, cut to the speech, tone matched, levelled), its words' times heard by speech-to-text (source/words.py,
+# saved beside each take). His words differ from the script in five lines: the take wins (captions follow the voice,
+# notes "Chat 6"). Line 1 has no take yet (asked Sam): it stays on the draft clock (about 2.6 words a second), silent.
+SOUNDS = os.path.join(os.path.dirname(HERE), 'sounds', 'dwpd')
+SR = 48000
+KEYS = ['1', '2', '3a', '3b', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 SCRIPT = [
-    ('coach', 'So you describe yourself as disabled and you want to make a claim.'),
-    ('screen', "I'm the victim of a serious cyber attack."),
-    ('coach', "Alright, so I'm gonna ask you some questions about your capabilities, okay?"),
-    ('coach', 'Can you access your home page?'),
-    ('screen', 'Well, I can—'),
-    ('coach', 'Are you able to clear your cache?'),
-    ('screen', "That's not really the problem—"),
-    ('coach', 'Do you offer people the choice of accepting or denying cookies and are you able to reach across a '
-              'table and grab a cookie if required?'),
-    ('screen', 'I am very damaged.'),
-    ('coach', "Okay, well based on what you've told me you aren't eligible for support Mr .Gov, alright?"),
-    ('screen', 'I have a note from my Cybersecurity Officer.'),
-    ('coach', 'Alright, thank you.'),
-    ('coach', "I've added it to your journal."),
+    ('coach', 'So you describe yourself as disabled and you want to make a claim.', None),
+    ('screen', "I'm the victim of a serious cyber attack.", 'Screen_1'),
+    ('coach', "Alright, so I'm gonna ask you some questions about your capabilities, okay?", 'Coach_2'),
+    ('coach', 'Can you access your home page?', 'Coach_3'),
+    ('screen', 'Well, I can\u2014', 'Screen_2'),
+    ('coach', 'Are you able to clear your cache?', 'Coach_4'),
+    ('screen', "That's not really the point\u2014", 'Screen_3'),
+    ('coach', 'Can you offer people the choice of accepting or denying cookies and are you able to reach across a '
+              'table and grab a cookie if required?', 'Coach_5'),
+    ('screen', 'I am very damaged. You have cookies?', 'Screen_4'),
+    ('coach', "Okay, well based on what you've told me you aren't eligible for support on this occasion, Mr .Gov, "
+              "alright?", 'Coach_6'),
+    ('screen', 'I have a note from my Cybersecurity Officer.', 'Screen_5'),
+    ('coach', 'Okay, thank you very much.', 'Coach_7'),
+    ('coach', "I've added it to your journal.", 'Coach_8'),
 ]
+# the silence before each line, from the end of the one before (seconds): 5 and 7 talk over the screen's cut-off
+# lines (acting list: "talks over it"); 8 waits after her long list (the sad beat); 11 leaves her reach across the
+# desk for the note; 12 comes after the drop into the bin
+GAP = {'1': 0.6, '2': 0.45, '3a': 0.5, '3b': 0.45, '4': 0.35, '5': 0.05, '6': 0.35, '7': 0.08, '8': 0.55,
+       '9': 0.6, '10': 0.45, '11': 0.7, '12': 1.4}
+DROP_AFTER = 0.9            # the note into the bin, after "thank you very much" (11's stage direction)
+
+
+def _merge(ws):
+    """Speech-to-text hears "Alright" as two words ("All", "right"): joined, as the captions spell it."""
+    out = []
+    for w in ws:
+        if out and out[-1][2].lower() == 'all' and w[2].lower().startswith('right'):
+            out[-1] = (out[-1][0], w[1], 'Al' + w[2].lower())
+        else:
+            out.append(w)
+    return out
+
+
+def _voices():
+    """{key: (voice, [(start, end, word)] from the line's first sound)} for every line with a take."""
+    import takes as TK
+    import words as WD
+    rel = os.path.relpath(SOUNDS, os.path.join(HERE, 'audio')) + os.sep      # takes.clean reads source/audio/PREFIX+NAME
+    have = {i: [tk] for i, (_, _, tk) in enumerate(SCRIPT) if tk}
+    voices, cut = TK.clean(rel, have)
+    out = {}
+    for i, (tk,) in have.items():
+        path = os.path.join(SOUNDS, tk + '.m4a')
+        a = cut[(i, tk)]
+        ws = []
+        for w0, w1, w in WD.times(path):
+            w0 = max(w0, a + 0.05)                       # speech-to-text puts a take's first word at 0.00
+            ws.append((w0 - a, max(w1, w0 + 0.06) - a, w))
+        out[KEYS[i]] = (voices[i], _merge(ws))
+    return out
 
 
 def _clock():
-    t, out = 0.6, []
-    for who, text in SCRIPT:
-        n = len(text.split())
-        d = max(1.0, n / 2.6)
-        out.append(dict(who=who, text=text, start=round(t, 2), end=round(t + d, 2)))
-        t += d + 0.45
+    try:
+        vo = _voices()
+    except Exception as e:                          # no sound tools: the draft clock, so a drawing still draws
+        print(f'dwpd: takes not read ({e}); draft clock', file=sys.stderr)
+        vo = {}
+    t, out = 0.0, []
+    for k, (who, text, tk) in zip(KEYS, SCRIPT):
+        t += GAP[k]
+        if k in vo:
+            v, ws = vo[k]
+            d = len(v) / SR
+            ws = [(round(t + a, 3), round(t + b, 3), w) for a, b, w in ws]
+        else:
+            v, n = None, len(text.split())
+            d = max(1.0, n / 2.6)
+            ws = [(round(t + i / n * d, 3), round(t + (i + 1) / n * d, 3), w) for i, w in enumerate(text.split())]
+        out.append(dict(who=who, text=text, take=tk, start=round(t, 3), end=round(t + d, 3), words=ws, _voice=v,
+                        draft=v is None))
+        t += d
+        if k == '11':
+            t += DROP_AFTER
     return out
 
 
 LINES = _clock()
 # script lines 3a/3b are one line in Sam's script, split for shots 1b and 2; line 11 gets the drop after it
-_L = {k: LINES[i] for i, k in enumerate(['1', '2', '3a', '3b', '4', '5', '6', '7', '8', '9', '10', '11', '12'])}
-DROP = _L['11']['end'] + 0.9                      # the note into the bin (11's stage direction)
+_L = dict(zip(KEYS, LINES))
+DROP = _L['11']['end'] + DROP_AFTER               # the note into the bin (11's stage direction)
 DUR = round(_L['12']['end'] + 1.2, 2)
-SHOTS = [('1', 0.0, _L['2']['end'] + 0.2), ('1b', _L['2']['end'] + 0.2, _L['3a']['end'] + 0.2),
-         ('2', _L['3a']['end'] + 0.2, _L['3b']['end'] + 0.2), ('3', _L['3b']['end'] + 0.2, _L['4']['end'] + 0.2),
-         ('4', _L['4']['end'] + 0.2, _L['5']['end'] + 0.2), ('5', _L['5']['end'] + 0.2, _L['6']['end'] + 0.2),
-         ('6', _L['6']['end'] + 0.2, _L['7']['end'] + 0.2), ('7', _L['7']['end'] + 0.2, _L['8']['end'] + 0.2),
-         ('8', _L['8']['end'] + 0.2, _L['9']['end'] + 0.2), ('9', _L['9']['end'] + 0.2, DUR)]
+
+
+def _cut(a, b):
+    """The cut between line a and the next line b: just before b's first sound (at most 0.2 s after a ends)."""
+    return round(min(_L[a]['end'] + 0.2, max(_L[a]['end'], _L[b]['start'] - 0.04)), 3)
+
+
+_C = {n: _cut(a, b) for n, a, b in [('1', '2', '3a'), ('1b', '3a', '3b'), ('2', '3b', '4'), ('3', '4', '5'),
+                                        ('4', '5', '6'), ('5', '6', '7'), ('6', '7', '8'), ('7', '8', '9'),
+                                        ('8', '9', '10')]}
+_ORDER = ['1', '1b', '2', '3', '4', '5', '6', '7', '8', '9']
+SHOTS = [(n, 0.0 if i == 0 else _C[_ORDER[i - 1]], _C.get(n, DUR)) for i, n in enumerate(_ORDER)]
 SHOT_CAM = {'1': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
             '3': 'screen', '5': 'screen', '7': 'screen close'}
 SHOT_CAST = {n: (['screen', 'coach'] if SHOT_CAM[n] == 'two' else [SHOT_CAM[n].split()[0]]) for n, _, _ in SHOTS}
@@ -143,12 +208,10 @@ def cam_of(name):
 
 
 # ---- the screen's acting (notes "The acting list", screen rows; measured by source/screencheck.py)
-def word_at(line, word):
-    """When a word of a line is said on the clock (draft: words spread evenly over the line)."""
-    L = _L[line]
-    ws = [w.strip('.,?!\u2014-').lower() for w in L['text'].split()]
-    i = next(n for n, w in enumerate(ws) if w == word.lower() or w.endswith(word.lower()))
-    return round(L['start'] + (i + 0.5) / len(ws) * (L['end'] - L['start']), 3)
+def word_at(line, word, k=1):
+    """When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread)."""
+    import words as WD
+    return round(WD.at_word(_L[line]['words'], word, k), 3)
 
 
 # Each screen row of the acting list as a demand the check measures: lean in degrees at the word (+ in, - back),
@@ -159,7 +222,7 @@ SCREEN_ROWS = [
     dict(line='3a', lands='questions', tip=2, why='leans forward, hopeful', rest_next=True),
     dict(line='4', lands='Well', tip=3, arms=('explain', 'lap'), rock=True, why='one hand up to explain'),
     dict(line='5', frozen=True, why='hand frozen mid-air (seen at the cut back)'),
-    dict(line='6', lands='problem', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
+    dict(line='6', lands='point', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
     dict(line='7', sag=True, why='sags back in the chair over the line'),
     dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, why='leans right in, both hands open'),
     dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, why='holds the note out, both hands'),
@@ -307,9 +370,57 @@ def picture(t):
     return frame(SHOT_CAM[shot_at(t)], t)
 
 
+# ---- the sound (chat 7): Sam's voices, and his typing sound under the screen's answers (Sam, 3 Dec: "Typing sound
+# effect for when Screen is giving his answers"), below the voice, cut to each line, never under the coach. Not under
+# line 2: the coach begins typing at line 3 (brief row 12), and a typing sound while her hand rests on the mouse would
+# have no cause in the picture. Each answer takes a different stretch of his file, so it never repeats audibly.
+TYPING = os.path.join(SOUNDS, 'typing.mp3')
+TYPING_UNDER = {'4': 0.3, '6': 4.0, '8': 0.3, '10': 4.0}      # line: where in Sam's file its stretch starts (s)
+TYPING_LUFS = -37.0         # the voices are levelled to -20: the typing sits well below every word
+TYPING_LAG = 0.25           # she types what he says, a beat behind his first word
+VOICE_OVER_BED_DB = 12.0
+
+
+def soundtrack(stems=False):
+    import numpy as np
+    import audiokit as AK
+    import takes as TK
+    n = int(DUR * SR) + 1
+    voice, fx = np.zeros(n), np.zeros(n)
+    for ln in LINES:
+        if ln['_voice'] is None:
+            continue
+        i = int(ln['start'] * SR)
+        seg = ln['_voice'][:max(0, n - i)]
+        voice[i:i + len(seg)] += seg
+    if 'typing' not in _S:
+        _S['typing'] = TK.read(TYPING)
+    src = _S['typing']
+    for k, off in TYPING_UNDER.items():
+        L = _L[k]
+        m = int((L['end'] - L['start'] - TYPING_LAG + 0.15) * SR)
+        a = int(off * SR)
+        seg = np.resize(src[a:], m) if len(src) - a < m else src[a:a + m].copy()
+        f = int(0.04 * SR)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
+        seg *= 10 ** ((TYPING_LUFS - AK.lufs(src[a:a + m])) / 20)
+        i = int((L['start'] + TYPING_LAG) * SR)
+        fx[i:i + len(seg)] += seg[:max(0, n - i)]
+    mix, g = AK.master(voice + fx, n)
+    return (mix, voice * g, fx * g) if stems else mix
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['frame']:
         frame(a[2] if len(a) > 2 else 'two', float(a[3]) if len(a) > 3 else 0.0).save(a[1], quality=90)
+    elif a[:1] == ['sound']:
+        import filmkit
+        print('\n'.join(filmkit.voice_over_bed(soundtrack, [ln for ln in LINES if not ln['draft']], SR, VOICE_OVER_BED_DB)) or
+              'sound: the voice is well above the typing in every word')
+    elif a[:2] == ['wav', a[1] if len(a) > 1 else '']:
+        import audiokit as AK
+        AK.write_wav(a[1], soundtrack())
     else:
         raise SystemExit(__doc__)
