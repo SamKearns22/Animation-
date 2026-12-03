@@ -715,5 +715,16 @@ if __name__ == '__main__':
     elif a[:2] == ['wav', a[1] if len(a) > 1 else '']:
         import audiokit as AK
         AK.write_wav(a[1], soundtrack())
+    elif a[:1] == ['final']:          # clips, the animatic (--small) and the final: the engine, as every film does
+        import audiokit as AK
+        import film_engine as E
+        small = '--small' in a
+        E.render(FILM, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=DUR,
+                 picture=picture, overlay=lambda img, t: img, shot_of=shot_at,
+                 sound=soundtrack, write_wav=AK.write_wav,
+                 set_ss=lambda v: setattr(_setup()['B'], 'SS', v), crf=26 if small else 20, reuse='--reuse' in a,
+                 redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
+                 span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None,
+                 stamp=False if '--nostamp' in a else None)
     elif a[:1] != ['looks']:
         raise SystemExit(__doc__)
