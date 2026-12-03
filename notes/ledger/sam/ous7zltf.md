@@ -27,3 +27,8 @@ The likeness needs work. Just like in DWP with the bob, you are clearly using th
 
 Synthesise and confirm understanding before starting.
 
+### 2026-12-03T15:54:06
+1. Y. Make this our standard way of building hair for the future.
+
+Y to all.
+
