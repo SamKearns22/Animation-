@@ -1,6 +1,13 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 10, 3 Dec, Sonnet)
+## Where things stand (handover, chat 13, 3 Dec, Opus)
+- **Animatic 3 sent to Sam (chat 13):** animations/dwpd-animatic.mp4, his animatic-2 notes plus the yeet and his sounds
+  ("Chat 13" below). Waiting on his notes. **First job next chat:** the stray outlined patch on her hair at 47.5-48.0 s
+  (leaning 30 in for the take; frames 570-576 of the cache), then Sam's notes. Shot 9 alone re-renders with
+  `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
+  container has no cache: 50 min).
+- Over budget: the film is past 15% of a week (about 18% with chat 13); told Sam.
+
 - **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
   Her half is built (dwpd_note.reach/hand_at/free_state, dwpd._coach_pose): her right hand reaches (chair rolls in
   ROLL_TAKE 190 units, lean 22: the arm was 60-130 dots short at lean 29 alone), pinches the far-right corner on
