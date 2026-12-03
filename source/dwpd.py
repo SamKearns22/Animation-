@@ -507,14 +507,28 @@ def frame(name='two', t=0.0):
     where, quad = N.state(t, rig, rc, cam)
     lw = max(1.5, 2.6 * rc.k * 1.4)
 
+    # the bin is behind the desk's near edge from this camera: once her hand is down over it the desk hides the hand
+    # and the top of the sheet, and the sheet's foot shows below the desk's edge going into the bin (drawn before the desk)
+    behind = where == 'free' and t >= DROP - 0.5
+
+    def put_note():
+        layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        N.draw_px(layer, quad, lw=lw)
+        if N.CLIP[0] is not None:                                  # in the bin: hidden below its near rim
+            from PIL import ImageDraw
+            ImageDraw.Draw(layer).rectangle([N.CLIP[1] - 110, int(N.CLIP[0]), N.CLIP[1] + 110, img.height], fill=(0, 0, 0, 0))
+        img.alpha_composite(layer)
+
     def desk():
+        if behind:
+            put_note()
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
         if where == 'desk':
             N.draw_px(img, quad, lw=lw)
     if where == 'hook':
         rig.between = lambda p: N.draw_px(img, quad, lw=lw)
-    hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
+    hands = TAKE - N.REACH_IN <= t < DROP - 0.5      # her hand is on the sheet, in sight
     pose = _coach_pose(cam, t)
     before = img.copy() if hands else None
     _coach(img, cam, t, desk, pose)
@@ -527,13 +541,8 @@ def frame(name='two', t=0.0):
         mask = ImageChops.difference(withhand.convert('RGB'), without.convert('RGB')).convert('L').point(
             lambda v: 255 if v > 8 else 0)
     rig.draw(img, rc)
-    if where == 'free':
-        layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-        N.draw_px(layer, quad, lw=lw)
-        if N.CLIP[0] is not None:                                  # in the bin: hidden below its near rim
-            from PIL import ImageDraw
-            ImageDraw.Draw(layer).rectangle([0, int(N.CLIP[0]), img.width, img.height], fill=(0, 0, 0, 0))
-        img.alpha_composite(layer)
+    if where == 'free' and not behind:
+        put_note()
     if hands:
         img.paste(withhand, (0, 0), mask)
     return img.convert('RGB')

@@ -228,7 +228,7 @@ BACK_FOR = 0.5
 ARC = 55.0                       # picture dots the hand lifts on its way (reach, carry)
 SETTLE = 0.35                    # seconds the sheet takes to turn from held to hanging
 _C = {}
-CLIP = [None]                   # the bin's near rim (picture y): the sheet is hidden below it once it is in
+CLIP = [None, None]                   # the bin's near rim (picture y): the sheet is hidden below it once it is in
 
 
 def _corner_px(cam, t):
@@ -347,4 +347,5 @@ def free_state(t, cam, rig, rc):
     quad = blend_quads(held, hang, u)
     where = 'hook' if u < 1.0 and t < F.RELEASE + 0.4 else 'free'
     CLIP[0] = _bin(cam)[2]
+    CLIP[1] = _bin(cam)[3]
     return where, quad
