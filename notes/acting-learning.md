@@ -10,7 +10,7 @@ and the face-part test).
   sheet maker runs it; forehead lines on lifted brows; sheet 3 (furious, hopeful, defeated, sincere, exasperated)
   sent. Detail: README "Chat 4".
 - **Spent:** chat 3 $4.81 (its get_session usage once ended); chat 4 ~95 steps, no figure while running (filed by chat 5).
-- **Next:** chat 5 (Opus high): open-jaw mouths in the shared face: startled's dropped jaw and furious's shout (both
+- **Next:** chat 5 (opened: session_01J1JB7YQ4wzotAMM3TDU7ta; Opus high): open-jaw mouths in the shared face: startled's dropped jaw and furious's shout (both
   rows of teeth, corners dragged down), front and turned, kit test; then sheet 3's furious big and startled big with
   them. Sam's verdicts (sheets 1-3) and his brows answer come back here: his words kept with a fail; passed rows move
   from feelings.py into the shared kit; fix 4 his way with its kit test.
