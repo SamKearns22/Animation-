@@ -10,10 +10,12 @@
 - Kit tests green: solid_haircut, grin_small_same, solid_bob, hairline_not_below_forehead, hair_fits_photos (new),
   parting_keeps_its_side (new). Fresh-eye critique not run: it reads a film's own code; this film has none yet.
 - Still red from before (notes 4-6, 11); finished-films count 35 against a saved 34 (as on 46aa03b9, not this chat).
-- Branches named, not merged (logs, settings tries): as in chat 2's list, plus none new. dwpd-animatic.mp4: DWP'd's.
+- Branches named, not merged (logs, settings tries): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
+  claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. dwpd-animatic: DWP'd's.
 - Open rule requests: none.
-- finder reach: hair3d.py, facehouse_c.py, huang_hair3d.py (named by the handover and found by grep from it);
-  hairfit.py (new this chat: written, not found).
+- finder reach: hair3d.py (named by the handover). finder reach: facehouse_c.py (one cut name, found from hair3d).
+  finder reach: huang_hair3d.py (frozen.py writes it). finder reach: hairfit.py (new this chat, written not found).
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
