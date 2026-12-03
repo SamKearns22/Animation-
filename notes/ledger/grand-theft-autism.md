@@ -4,21 +4,21 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 
 **Estimate 53.2% of a week; spent 108.34% (+55.14); 58 chats, 0 rounds, 23 notes, 4 repeated.**
 
-**Forecast: Spent 108.34% of the 41.05% planned so far; at this rate the film lands at 111.9%.**
+**Stages (tracked quietly):**
 
-| stage | planned % | done | spent at its end |
-|---|---|---|---|
-| opener | 2.67 | 2026-11-21 | 53.78 |
-| plan | 2 | 2026-11-21 | 53.78 |
-| cast | 13.3 | 2026-11-21 | 53.78 |
-| cars | 4.5 | 2026-11-21 | 53.78 |
-| sets | 4.7 | 2026-11-21 | 53.78 |
-| board | 0.5 | 2026-11-21 | 53.78 |
-| moves | 11.3 | 2026-11-21 | 53.78 |
-| animatic1 | 2.1 | 2026-11-21 | 53.78 |
-| round1 | 9.4 |  |  |
-| round2 | 2.4 |  |  |
-| final | 0.35 |  |  |
+| stage | planned % | done | spent at its end | steps |
+|---|---|---|---|---|
+| opener | 2.67 | 2026-11-21 | 53.78 |  |
+| plan | 2 | 2026-11-21 | 53.78 |  |
+| cast | 13.3 | 2026-11-21 | 53.78 |  |
+| cars | 4.5 | 2026-11-21 | 53.78 |  |
+| sets | 4.7 | 2026-11-21 | 53.78 |  |
+| board | 0.5 | 2026-11-21 | 53.78 |  |
+| moves | 11.3 | 2026-11-21 | 53.78 |  |
+| animatic1 | 2.1 | 2026-11-21 | 53.78 |  |
+| round1 | 9.4 |  |  |  |
+| round2 | 2.4 |  |  |  |
+| final | 0.35 |  |  |  |
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
@@ -251,3 +251,6 @@ A new chat's start and re-learning cost 19% of the film (20.48% of a week over 5
 - street buildings pop out as the car drives off | a frame-to-frame pop check on the background
 - neck from behind into the hairline | a full-size look at every head view, and a check that the head drawing is never cut by his own neck
 - trousers showing through the door (v5 2/8/9, again live) | a per-dot depth test of the 3D body against the drawn car (kittest door_slit)
+
+## After the film
+grand-theft-autism: 108.34% of a week, against the last 3 films' average 25.2% (protest-tiers 34.48, milburn 32.85, one-route-kit 8.14): 4.3x. OVER 1.5x: the next chat finds why before any film work.

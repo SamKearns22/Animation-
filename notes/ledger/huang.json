@@ -1,0 +1,751 @@
+{
+ "film": "huang",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-03",
+   "chat": "9e3c9fac",
+   "model": "opus",
+   "stage": "cast",
+   "round": null,
+   "cost": 3.08,
+   "notes": 1,
+   "repeats": [
+    "hair built from flat pieces per view (the bob's mistake again) | rule 97: one solid haircut, every view cut from it"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "f4ffcb2a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.48,
+   "src": "estimate",
+   "sid": "session_01U3pKQxdggrgTQPVK6JGvM5",
+   "steps": 82,
+   "hist_k": 208,
+   "kinds": {
+    "film-file search": 0.9,
+    "tool search": 30.5,
+    "page.py": 1.8,
+    "pictures": 8.2,
+    "edit results": 6.1,
+    "small shell commands (listing, moving, copying)": 1.6,
+    "reading notes": 0.2,
+    "tool lookups": 0.1,
+    "Claude's words (thinking and writing)": 36.8,
+    "start-up reading": 13.0,
+    "messages and reminders": 0.7
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 58,
+    "whole-file .py read": 0,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 17,
+    "other": 11
+   },
+   "split": {
+    "usd": 5.4048,
+    "total": 5.4048,
+    "floor_k": 41,
+    "blocks": {
+     "Claude's words": 31.3,
+     "carried history": 26.4,
+     "new writes": 24.7,
+     "start-up floor": 17.5
+    },
+    "origins": {
+     "Claude's words": 49.4,
+     "result: tool search": 21.5,
+     "start-up floor": 17.5,
+     "result: pictures": 6.7,
+     "Claude's edits": 1.7,
+     "messages and reminders": 1.0,
+     "result: film-file search": 0.9,
+     "result: page.py": 0.7,
+     "result: other": 0.5
+    },
+    "named": {
+     "thinking": 24.3,
+     "writing code": 17.7,
+     "reading kit code": 17.7,
+     "start-up reading (rules, tools, first files)": 17.5,
+     "looking at pictures": 6.7,
+     "commands": 5.1,
+     "messages to Sam": 2.9,
+     "reading notes": 2.5,
+     "reading guides": 1.7,
+     "writing notes": 1.1,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "start-up and handover tools": 0.7,
+     "background-job notices": 0.4,
+     "the app's notices and reminders": 0.3,
+     "tool lookups": 0.2,
+     "our hooks (start-up, checks after each step)": 0.2,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 21,
+    "work_pct": 0.43,
+    "reads": [
+     [
+      "source/bob3d.py",
+      6.0,
+      0.1296
+     ],
+     [
+      "source/facehouse_c.py",
+      4.6,
+      0.0929
+     ],
+     [
+      "source/facehouse_b.py",
+      3.3,
+      0.0658
+     ],
+     [
+      "guides/job-packs.md",
+      1.9,
+      0.0412
+     ],
+     [
+      "/home/user/Animation-/review/huang/huang-cast-v1.jpg",
+      1.6,
+      0.033
+     ],
+     [
+      "/home/user/Animation-/references/faces/huang/03-threequarter-whitehouse2025.jpg",
+      1.6,
+      0.033
+     ],
+     [
+      "/tmp/claude-0/s/918077101012/scratchpad/old.png",
+      1.6,
+      0.0307
+     ],
+     [
+      "notes/huang.md",
+      1.2,
+      0.0267
+     ],
+     [
+      "source/people_parts.py",
+      0.7,
+      0.0149
+     ],
+     [
+      "source/people_turned.py",
+      0.7,
+      0.0149
+     ],
+     [
+      "source/people.py",
+      0.7,
+      0.0149
+     ],
+     [
+      "story/huang-people.txt",
+      0.6,
+      0.0141
+     ]
+    ],
+    "base_pct": 11.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 3
+    },
+    "other": {
+     "film notes": 4,
+     "guides": 2,
+     "shared:bob3d.py": 3,
+     "shared:facehouse_c.py": 3,
+     "other": 40,
+     "shared:people_parts.py": 2,
+     "shared:facehouse_b.py": 1,
+     "shared:castsheet.py": 1,
+     "shared:plainwords.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "film notes",
+      "notes/huang.md",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      4768
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      1905
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "97\\.",
+      "",
+      7480
+     ],
+     [
+      3,
+      "other",
+      "shared:bob3d.py",
+      "guides/film-quality-rules.md source/bob3d.py",
+      "^| 97 ",
+      "",
+      875
+     ],
+     [
+      4,
+      "film",
+      "before show",
+      "story/huang-people.txt source/bob3d.py",
+      "cat story/huang-people.txt; sed -n 1,80p source/bob3d.py",
+      "",
+      5196
+     ],
+     [
+      5,
+      "other",
+      "shared:bob3d.py",
+      "source/bob3d.py",
+      "sed -n 80,529p source/bob3d.py",
+      "",
+      21484
+     ],
+     [
+      6,
+      "other",
+      "shared:bob3d.py",
+      "source/*.py source/bob3d.py",
+      "hair_solid\\|bob3d",
+      "",
+      2940
+     ],
+     [
+      7,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/people_parts.py source/people_turned.py source/peop",
+      "sed -n 960,1000p source/facehouse_c.py; sed -n 240,275p source/people_parts.py; ",
+      "",
+      11283
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/huang.md notes/logs/*huang*",
+      "cast v1\\|castsheet",
+      "",
+      2213
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "source/*.py",
+      "huang",
+      "",
+      471
+     ],
+     [
+      12,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/people*.py source/turnhead",
+      "solid_bob\\|_hair_front\\|def _front_head\\|turn_dome\\|turn_prof\\|back_wide\\|back_s",
+      "",
+      1878
+     ],
+     [
+      13,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 1,40p source/facehouse_c.py; sed -n 530,620p source/facehouse_c.py",
+      "",
+      9576
+     ],
+     [
+      14,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "def _turn_face\\|def _turn_person\\|def install_turned\\|def _turn_widths\\|def _tur",
+      "",
+      5881
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "back_shapes\\|def draw_head\\|def head(\\|def _front\\|def front_head\\|def house_hea",
+      "",
+      411
+     ],
+     [
+      16,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 321,470p source/facehouse_b.py; sed -n 885,1000p source/facehouse_b.py",
+      "",
+      13370
+     ],
+     [
+      17,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/faces.py source/turnhead.py",
+      "class _Big",
+      "",
+      3764
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/918077101012/scratchpad && cd source && timeout 600 pyt",
+      "",
+      25
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "sed -n 58,200p turnhead.py",
+      "",
+      7396
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      ", mouth=dict(kind=",
+      "",
+      984
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/918077101012/scratchpad/view.py <<'EOF' import sys; sys.pa",
+      "",
+      10
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 -c \" import people as PE, facehouse as FH sp = PE.install(di",
+      "",
+      261
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "\ns=s.replace(old,new); open(p,",
+      "",
+      1413
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 /tmp/claude-0/s/918077101012/scratchpad/view.py /tmp/claude-",
+      "",
+      10
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 -c \" import sys; sys.path.insert(0,'.') import people as PE,",
+      "",
+      640
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "s own height stood up\n        # as a spike); fuller over the top (s: 0 the crown",
+      "",
+      10
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "def draw(",
+      "",
+      630
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "^def ear(",
+      "",
+      2705
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "def _turn_over",
+      "",
+      2076
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='hair3d.py'; s=open(p).read() old=\"\"\" r = max(1, int(round(s",
+      "",
+      10
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      ": dict(\"); b=s.index(\"}\\n\\nSTEP_V\")\ns=s[:a]+",
+      "",
+      10
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "leather_top\\|leather_back\\|'leather'",
+      "",
+      6645
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "sed -n 1035,1075p people.py",
+      "",
+      2936
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      ")\nnew='''def leather_top(img, p, sp, t):\n    ",
+      "",
+      31
+     ],
+     [
+      55,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md guides/job-packs.md notes/huang.md source/*.py",
+      "frozen",
+      "",
+      1071
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "",
+      "^def \\|^class \\|^import\\|^from",
+      "",
+      714
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "timeout 900 python3 -c \" import sys; sys.path.insert(0,'.') import people as PE,",
+      "",
+      2415
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' s=open('hair3d.py').read() old=\"\"\" return (np.abs(a - hc).sum(",
+      "",
+      1587
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "^BEFORE_BOB\\|^BEFORE_BODY",
+      "",
+      3077
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "def run\\|argv",
+      "",
+      232
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "sed -n 535,560p kittests.py",
+      "",
+      1594
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "timeout 1200 python3 kittests.py --names solid_haircut,solid_bob 2>&1 | tail -6",
+      "",
+      82
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "timeout 3000 python3 kittests.py --changed HEAD 2>&1 | tail -12",
+      "",
+      701
+     ],
+     [
+      68,
+      "other",
+      "other",
+      "",
+      "his photos, then the cartoon\\|photos, then the cartoon",
+      "",
+      531
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "^def ",
+      "",
+      2823
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "for_sam\\|house_look",
+      "",
+      151
+     ],
+     [
+      71,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "runs 0.52\\|68% off\\|colour (179",
+      "",
+      473
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "git worktree add -q /tmp/claude-0/s/918077101012/scratchpad/old HEAD 2>&1|tail -",
+      "",
+      81
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && sed -n 83,165p castsheet.py",
+      "",
+      4154
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' s=open('castsheet.py').read() old=\"\"\" ys = np.nonzero(m)[0] # ",
+      "",
+      560
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/918077101012/scratchpad/cast.py <<'EOF' import sys, os; sy",
+      "",
+      22
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "tail -8 /tmp/claude-0/-home-user-Animation-/f4ffcb2a-620b-5905-a6f3-018959ef398a",
+      "",
+      440
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "\nassert old in s; s=s.replace(old,new); open(",
+      "",
+      114
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      1
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "python3 frozen.py freeze huang && python3 -c \"import huang_hair3d, huang_jacket\"",
+      "",
+      414
+     ],
+     [
+      84,
+      "other",
+      "film notes",
+      "notes/huang.md notes/ledger/*.md notes/ledger",
+      "huang",
+      "",
+      470
+     ],
+     [
+      86,
+      "film",
+      "before show",
+      "source/hair3d.py source/frozen.py source/huang_hair3d.py source/huang_jacket.py ",
+      "git add -A source/hair3d.py source/frozen.py source/huang_hair3d.py source/huang",
+      "",
+      220
+     ],
+     [
+      87,
+      "film",
+      "before show",
+      "source/hair3d.py source/frozen.py source/huang_hair3d.py source/huang_jacket.py ",
+      "git add -f review/huang/huang-cast-v2.jpg && git add source/hair3d.py source/fro",
+      "",
+      210
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "kittests",
+      "",
+      461
+     ],
+     [
+      89,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "t disagree any more. It",
+      "",
+      197
+     ],
+     [
+      90,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "sed -i \"s/so later changes to the shared drawing kit can't alter it./so later ch",
+      "",
+      16
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "while kill -0 2011 2>/dev/null; do sleep 5; done; tail -15 /tmp/claude-0/-home-u",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-12-03",
+   "spent": 2.93
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 3.08
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 3.08
+  }
+ ]
+}

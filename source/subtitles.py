@@ -120,8 +120,8 @@ def chunk_times(ln, tail=0.45):
             out.append((c, max(out[-1][1] + 0.5, at)))
             w += len(c.split())
     elif ln.get('_voice') is not None and len(ch) > 1:
-        import press_secretary as PS
-        beats = PS._syllable_beats(ln['_voice'], ln['_stretches'])
+        import audiokit                                 # the syllable beats (from Press Secretary's file, 3 Dec)
+        beats = audiokit.syllable_beats(ln['_voice'], ln['_stretches'])
         syl = [sum(mouths._syllables(w) for w in c.split()) for c, _ in ch]
         tot = sum(syl)
         acc = 0
@@ -170,8 +170,8 @@ def pieces(ln, fix=None, most=4):
             k += len(prev.split())
             out.append([c, max(out[-1][1] + 0.45, hw[k][0] - ln['start'] - 0.06)])
     elif len(ch) > 1 and ln.get('_voice') is not None:
-        import press_secretary as PS
-        beats = PS._syllable_beats(ln['_voice'], ln['_stretches'])
+        import audiokit                                 # the syllable beats (from Press Secretary's file, 3 Dec)
+        beats = audiokit.syllable_beats(ln['_voice'], ln['_stretches'])
         syl = [sum(mouths._syllables(w) for w in c.split()) for c, _ in ch]
         acc = 0
         for (c, _), n in zip(ch[1:], syl[:-1]):
@@ -270,8 +270,9 @@ def draw(img, text, ss=None, base=None):
     from PIL import Image, ImageDraw
     if ss is None:
         import sys
-        B = sys.modules.get('burnham')
-        ss = B.SS if B else 1
+        B = sys.modules.get('burnham')            # finished films: as they were drawn
+        ss = B.SS if B else max(1, round(img.size[0] / 1080))   # new films: the picture's own scale (tool audit, 3 Dec:
+        # the template's captions came out small and at the top once it stopped loading Burnham's film file)
     f = _font(ss)
     rs = rows(text, ss)
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))

@@ -13,8 +13,9 @@ need=""; for m in PIL:pillow numpy:numpy imageio:imageio imageio_ffmpeg:imageio-
   mediapipe:mediapipe cv2:opencv-python-headless; do py_has "${m%%:*}" || need="$need ${m#*:}"; done
 [ -n "$need" ] && timeout 150 python3 -m pip install -q $need >/dev/null 2>&1
 # speech-to-text (source/words.py; Sam's Y, 26 Nov): the moment each word is said on his takes, for the lips and timing.
-# In the background so a chat never waits on it; the model itself downloads on first use.
-py_has faster_whisper || (timeout 300 python3 -m pip install -q faster-whisper >/dev/null 2>&1 &)
+# KEPT IN THE PROJECT (Sam, 3 Dec): the program and the model are in source/data/whisper, so no download is ever
+# needed. In the background so a chat never waits on it (words.py also does this itself if this has not finished).
+(timeout 300 python3 "$CLAUDE_PROJECT_DIR"/source/words.py ready >/dev/null 2>&1 &)
 # a robotic speech voice for stand-in lines in animatics before Sam records (polanski.py)
 command -v espeak-ng >/dev/null || (timeout 60 apt-get install -y -q espeak-ng >/dev/null 2>&1 || (timeout 60 apt-get update -q >/dev/null 2>&1 && timeout 60 apt-get install -y -q espeak-ng >/dev/null 2>&1))
 # likeness.py (face measuring, 31 Oct): the graphics libraries the face finder needs

@@ -1,0 +1,162 @@
+{
+ "why": "tool job 2 Dec (Sam's Y): the catalogue finder measured on The Patriot 5's start lines (against the catalogue as it was on 27 Nov) and ten plain requests; and The Patriot 5's real new builds for the stop",
+ "patriots5_lines": [
+  [
+   "Shot 1: \"We are in a British Prison cell. It is evening. We look dead ahead at the cot at the end of the room.\"",
+   "places|blessed"
+  ],
+  [
+   "Shot 1: \"Danny Tommo is in the process of sighing deeply, downcast.\"",
+   "ACTING|moves|acting"
+  ],
+  [
+   "Shot 1: \"Above him, a grated window, letting in moonlight.\"",
+   "places|blessed"
+  ],
+  [
+   "Shot 1: \"The Patriot's head appears suddenly at the window.\" Line: \"Danny?\"",
+   "patriot"
+  ],
+  [
+   "Shot 2: \"From a side angle, we see Danny look up, react with surprise, and climb atop the bunk.\" Line (Danny): \"Boys? Is that you?\"",
+   "sitting|moves|ACTING"
+  ],
+  [
+   "Shot 3: \"Close up of the grate and the Patriot.\" Line (Patriot): \"Yeah, boss, it's us.\"",
+   "patriot|places|blessed"
+  ],
+  [
+   "Shot 4 (Sam, 27 Nov: all eight in the tower, Y; \"This is the hardest thing in this film to pull off so you will have to learn this pose. It has been used in animation plenty.\" Lesson: notes/learn/shoulder-tower/lesson.md): \"the side on view but on the other side of the wall. There's a tower of Patriot Platform people sitting on each other's shoulders to reach the cell window.\"",
+   "NOTHING|patriot|people from"
+  ],
+  [
+   "Shot 4: \"The tower is swaying slightly back and forth.\"",
+   "NOTHING|ACTING"
+  ],
+  [
+   "Shot 4 line (Patriot): \"Nick's head is up my arse. It's blood horrible. Anyway, we're 'ere to get you out.\" (Sam wrote \"blood\"; he records it, his take decides)",
+   "patriot|ACTING"
+  ],
+  [
+   "Shot 5: \"Close up on grate looking through at Danny.\" Line (Danny): \"That's amazing, boys. What's the plan?\"",
+   "places|blessed|ACTING"
+  ],
+  [
+   "Shot 6: \"We see from behind Danny's head. The Patriot is swaying back and forth behind the gr[ate].\"",
+   "turned|patriot|places|blessed"
+  ],
+  [
+   "Shot 6: \"He is exaggerating with his hands.\" Line (Patriot): \"We've been watching your videos, boss. We've got a plan. We've come up with a means of infiltration that's completely invisible to British authorities.\"",
+   "ACTING|moves"
+  ],
+  [
+   "Cut to shot 7: \"Prison entrance. Two prison officers are looking forward at the camera, watching something from the right move slowly to the left with their pupils.\"",
+   "blessed|places|officer|people from"
+  ],
+  [
+   "Shot 8 (180): \"The patriot platform boys are walking from left to right, eight of them, in a small boat (see patriots 2).\" Sam (27 Nov): the Patriots 2 inflatable, \"but let's make it orange.\"",
+   "NOTHING|boat"
+  ],
+  [
+   "Shot 8: \"They have clearly cut holes in the boat so their legs can come through and they can pilot it with their legs.\"",
+   "NOTHING|boat"
+  ],
+  [
+   "Shot 8: \"They are sheepishly coming up towards the guards.\"",
+   "ACTING|moves"
+  ],
+  [
+   "Shot 8: \"They have a variety of Islamic religious gear wrapped over their usual stupid balaclava fascist outfits.\" Sam (27 Nov, N to my first mix): \"The joke is that they are clueless fascists and most of patriot platform's hatred is directed towards Muslims. This needs to be accurate for the joke to land. It is a joke that targets them, not the Muslims\". Sam (27 Nov, on the mosque-wear list): \"Please base these clothes on migrants/small boat people rather than locals\"; \"Absolutely, yes. At least two of them\" (black face veils, niqabs, over the balaclavas). Plan from the news photos (references/patriots-5/migrants): orange life jackets over dark puffer jackets and hoodies; a red-and-white patterned blanket round the shoulders on some; white knitted prayer caps on top of the balaclavas on some; at least two in black niqabs; prayer beads in one hand; no writing anywhere",
+   "NOTHING|patriot|clothes"
+  ],
+  [
+   "Shot 9 (180): \"The guards stare. The one on the left goes: uuuh, what are you doing?\"",
+   "ACTING|people from|officer"
+  ],
+  [
+   "Shot 10 (180): \"The Patriot startles, clearly not expecting to be seen.\" Line: \"Oh, uh. Allahu Akbar.\" Sam (27 Nov): \"Make the Allahu Akbar stumbling yet sincere. Like he's trying to play a role he's not used to, all of a sudden\"",
+   "ACTING|patriot"
+  ],
+  [
+   "Shot 11 (180): \"The guards just stare at each other in baffled shock.\"",
+   "ACTING|moves"
+  ]
+ ],
+ "requests": [
+  [
+   "Abdul El-Sayed, a real politician: his likeness from Sam's photos",
+   "famous|likeness|face"
+  ],
+  [
+   "a police car that crashes",
+   "car|cruiser|tulip"
+  ],
+  [
+   "a building on fire, flames and smoke",
+   "fire|flame"
+  ],
+  [
+   "someone holding a glass of wine in his hand",
+   "held|hold"
+  ],
+  [
+   "a woman walking down a street",
+   "people from|moves from|walk(?! ?ing boat)|crowd"
+  ],
+  [
+   "a man seated in an armchair in a TV studio interview",
+   "sitting|seat|armchair|studio|living room"
+  ],
+  [
+   "Danny is sighing deeply, downcast",
+   "ACTING|moves from|acting"
+  ],
+  [
+   "the guards stare at each other in baffled shock",
+   "ACTING|moves from|acting"
+  ],
+  [
+   "two prison officers at the prison entrance",
+   "officer|people from|gate|blessed|places"
+  ],
+  [
+   "a prison cell at night with moonlight through the bars",
+   "cell|places|blessed"
+  ]
+ ],
+ "patriots5_builds": {
+  "added": [
+   "source/collars.py",
+   "source/disguise.py",
+   "source/facehouse_d.py",
+   "source/patriots5_cast.py",
+   "source/patriots5_cell.py",
+   "source/patriots5_tower.py",
+   "source/places_yard.py",
+   "source/shoulder_tower.py",
+   "source/stepup.py",
+   "source/unison.py",
+   "source/walking_boat.py",
+   "source/whophotos.py",
+   "story/patriots5-people.txt",
+   "story/patriots5-places.txt"
+  ],
+  "kinds": [
+   "cot along wall",
+   "flood light",
+   "grated window",
+   "moonbeam",
+   "night",
+   "night sky",
+   "outer wall",
+   "painting",
+   "plan room",
+   "razor wire",
+   "solid"
+  ]
+ },
+ "before": {
+  "requests": 4,
+  "patriots5": 2
+ }
+}

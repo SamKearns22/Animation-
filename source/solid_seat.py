@@ -70,6 +70,7 @@ SEAT_BLOCK = 40.0       # the cushion's thickness under its top (6 cm): a shin i
 SEAT_SOFT = 6.0         # the bottom and thighs pressed flat on the seat: nothing deeper than this into the cushion
 _REST = {}
 LAST = {}
+PAINTED = [0]           # the biggest patch the last bare (waist-cut) legs painted where the 3D body is not (dots at 1x)
 WHOLE_IX = {'jacket': 'body', 'shirt': 'dash', 'pocket': 'dash', 'pin': 'dash'}   # model_body's suit parts -> part ids here
 
 
@@ -260,10 +261,15 @@ def pose(j, sp, cloth=True, whole=False):
         # the cushion's front edge is rounded (EDGE_R): past it the thigh's underside leaves the seat gradually, never a
         # step (side view, chat 6: a notch where the pressed thigh met the free one)
         over, lim = _cushion(P, seat, sy)
-        _fit_bottom(P, R, j, sp, sy)
+        if sp.get('bare_seat'):
+            _cheeks(P, R, j, sy)
+        else:
+            _fit_bottom(P, R, j, sp, sy)
         over, lim = _cushion(P, seat, sy)
         sunk = np.where(over & soft, np.clip(P[:, 1] - lim, 0, SINK_MAX), 0.0)
         _spread(P, R, j, sunk, lim)
+    if seat is not None and sy is not None and sp.get('bare_seat'):
+        _settle(P, R, seat, sy)
     for _ in range(PRESS_ROUNDS):                # the seat and the other leg both press: settled in turn
         if seat is not None and sy is not None:
             over, lim = _cushion(P, seat, sy)
@@ -373,7 +379,8 @@ def _spread(P, R, j, sunk, lim):
     grid = ndimage.gaussian_filter(ndimage.maximum_filter(grid, size=5), 2.5)
     D = grid[gx, gz]
     h = np.clip(lim - (P[:, 1] - sunk), 0, None)       # height above the seat once pressed
-    amt = SPREAD * D * np.exp(-h / SPREAD_H)
+    amt = (KIT_SPREAD if (j.get('spec') or {}).get('bare_seat') or j.get('kit_seat_y') is not None else SPREAD) \
+        * D * np.exp(-h / SPREAD_H)
     G = R['G']
     hl, hr = np.array(j['hipL'], float), np.array(j['hipR'], float)
     c = (hl + hr) / 2
@@ -393,6 +400,37 @@ def _spread(P, R, j, sunk, lim):
     d = d_t * trunk[:, None] + d_l * (1 - trunk)[:, None]
     P[:, 0] += amt * d[:, 0]
     P[:, 2] += amt * d[:, 1]
+
+
+SETTLE_GAP = 14.0        # the bare kit: flesh this close above the seat (person units, 2 cm) settles down onto it
+SETTLE_H = 30.0          # ... the settling fading with height above the underside
+
+
+def _settle(P, R, seat, sy):
+    """The bare kit: soft flesh resting on a seat lies ON it all along (the thigh near the hip floated 8 mm over the
+    seat while the bottom and the mid-thigh touched it: bare_faults' 'thigh sags'). Over the seat, each small
+    patch's underside that hangs within SETTLE_GAP of the cushion comes down onto it, the flesh above following less
+    with height (a smooth map over the seat, no steps)."""
+    from scipy import ndimage
+    skin = np.zeros(len(P), bool)
+    skin[R['tris'].ravel()] = True
+    over, lim = _cushion(P, seat, sy)
+    cell = 12.0
+    x0, z0 = P[:, 0].min() - 4 * cell, P[:, 2].min() - 4 * cell
+    gx = ((P[:, 0] - x0) / cell).astype(int)
+    gz = ((P[:, 2] - z0) / cell).astype(int)
+    low = np.full((gx.max() + 1, gz.max() + 1), -np.inf)
+    on = over & skin & (R['arm'] < 0.05) & (P[:, 1] > sy - 120)
+    np.maximum.at(low, (gx[on], gz[on]), P[on, 1])
+    lim_c = np.full(low.shape, np.nan)
+    lim_c[gx[on], gz[on]] = lim[on]
+    gap = np.where(np.isfinite(low), np.nan_to_num(lim_c) - low, 0.0)
+    gap = np.where((gap > 0) & (gap < SETTLE_GAP), gap, 0.0)
+    gap = ndimage.gaussian_filter(gap, 1.5)
+    D = gap[gx, gz]
+    base = low[gx, gz]
+    h = np.clip(np.where(np.isfinite(base), base, P[:, 1]) - P[:, 1], 0, None)
+    P[:, 1] += np.where(over & (R['arm'] < 0.05), D * np.exp(-h / SETTLE_H), 0.0)
 
 
 def _legside(R):
@@ -469,8 +507,141 @@ def _cushion(P, seat, sy):
     return over, sy + np.clip((P[:, 2] - seat.front + EDGE_R) / EDGE_R, 0, None) ** 2 * EDGE_R / 2
 
 
+# ------------------------------------------------------------------ the bare seated body kit (Sam, 2 Dec 2026)
+# Sam: "just draw a model male lower body part sat down that you can use for any conceivable male character ... and
+# then we can put it onto that character and paint it the colours of its clothes" (notes/bare-seated-body-job.md).
+# Switched on by the spec's bare_seat=True (with seat_solid='legs'); no posted film has it, so none can move.
+# What the five-sides picture showed (review/dwpd/bare-seated-now.jpg) and why: the kit's seat top lay 5 cm ABOVE the
+# thighs' own resting underside, so the press pushed them up (the side view's arch, the thighs bent down at the knee)
+# and spread the squashed flesh out sideways and back (the flat shelf bottom); the bottom stopped 5 cm short of the
+# seat; the knee poles turned the knees out (splayed in three-quarter); the turned views shaded the far leg; the mesh
+# was cut along its triangles (the torn waist). Measured check: bare_faults; kittest bare_seated_body.
+KIT_FOOT_X = 0.9        # the feet (so the knees) this share of the hip joints' spacing out: thighs together
+KIT_PRESS = 5.0         # the seat top this far (person units, 8 mm) above the thighs' own resting underside
+KIT_SPREAD = 0.15       # the bare kit: pressed flesh spreads this much (SPREAD's 0.5 bulged the thighs out past the
+#                         buttocks at the seat, a ledge at each lower corner from behind)
+GROIN_X = 30.0           # the bare kit's groin: this far either side of the middle (person units)
+KIT_WAIST = 75.0        # the waist top this far above the hip joints (11 cm: the top of the hip bones)
+KIT_BACK = 30.0         # the bottom's drop down to the seat eases in over this far behind the hip joints
+
+
+def kit_joints(j, sp):
+    """The bare kit's joints from a kit pose: the same hips and feet depth, the feet in under the hips (the knees
+    follow, straight forward), and the seat top laid under the thighs where they rest (kit_seat_y), so the seat holds
+    them and never bends them. Anything that draws the chair reads the same seat (_seat_y)."""
+    j = dict(j)
+    if j.get('kit_seat_y') is not None or j.get('cross'):
+        return j
+    for s in 'LR':
+        hx = j['hip' + s][0]
+        f = j['foot' + s]
+        j['foot' + s] = (hx * KIT_FOOT_X, f[1], f[2])
+        j['knee_pole' + s] = (0.0, 0.0, 1.0)
+    seat = j.get('seat')
+    if seat is not None:
+        free = dict(j, seat=None)
+        P, R = pose(free, sp, cloth=False)
+        G = R['G']
+        skin = np.zeros(len(P), bool)            # the drawn skin only (the model's hidden helper shapes hang lower)
+        skin[R['tris'].ravel()] = True
+        under = []
+        for cols in ((1, 2), (4, 5)):
+            leg = skin & ((G[:, cols[0]] + G[:, cols[1]]) > 0.5)
+            on = leg & (P[:, 2] > 40) & (P[:, 2] < seat.front) & (np.abs(P[:, 0]) < seat.width)
+            if on.sum() > 10:
+                under.append(np.percentile(P[on, 1], 99))
+        if under:
+            j['kit_seat_y'] = float(min(under)) - KIT_PRESS
+    return j
+
+
+CHEEK = (48.0, 30.0, 58.0, 55.0, 50.0)   # each buttock: its centre's x off the middle and z behind the hips, its
+#                         half width, half height, half depth (person units; a seated man's bottom 32 cm across and 12 cm
+#                         behind the hip joints, figure-drawing measures as views._r7_bottom; Huw's photos at 1.4x)
+CHEEK_LIFT = 46.0       # each buttock's centre this far above the seat top (it rests 9 units, 1.4 cm, into the seat)
+
+
+def _cheeks(P, R, j, sy):
+    """The bare kit's bottom: two round buttocks resting on the seat. MakeHuman's standing buttocks, carried upright
+    on the seated trunk, stop short of the seat and are flat behind (the five-sides picture's shelf). The skin that
+    faces backwards (its rest normal), behind the hip joints and below the waist, is pushed back (never pulled in,
+    so no fold of the mesh is laid over another) to the rear surface of the nearer of two ellipsoids (CHEEK), easing
+    in from the waist down; the bottom then drops onto the seat and the seat presses it a little flat (pose)."""
+    c = (np.array(j['hipL'], float) + np.array(j['hipR'], float)) / 2
+    bx, bz, rx, ry, rz = CHEEK
+    cy = sy - CHEEK_LIFT
+    body = R['arm'] < 0.05
+    skin = np.zeros(len(P), bool)
+    skin[R['tris'].ravel()] = True
+    nz = _rest_normals(R)[:, 2]
+    back = np.clip((-nz - 0.1) / 0.4, 0, 1)                    # facing backwards at rest (upright trunk: still)
+    wz = np.clip((c[2] + 10 - P[:, 2]) / 30.0, 0, 1)
+    wy = np.clip((P[:, 1] - (cy - ry - 10)) / 45.0, 0, 1)
+    w = wz * wz * (3 - 2 * wz) * wy * wy * (3 - 2 * wy) * back * body
+    sg = np.where(P[:, 0] < c[0], -1.0, 1.0)
+    ux = (P[:, 0] - (c[0] + sg * bx)) / rx
+    uy = (P[:, 1] - cy) / np.where(P[:, 1] > cy, ry * 0.8, ry)   # the lower half a little flatter (it sits)
+    inside = 1 - ux ** 2 - uy ** 2
+    zt = (c[2] - bz) - rz * np.sqrt(np.clip(inside, 0, None))
+    push = np.where((inside > 0) & (zt < P[:, 2]), zt - P[:, 2], 0.0) * w
+    disp = np.zeros_like(P)
+    disp[:, 2] = push
+    A = _adjacency(R)
+    for _ in range(CHEEK_SMOOTH):              # smoothed over the surface: no step where the push starts
+        disp = 0.5 * disp + 0.5 * (A @ disp)
+    P += disp
+    # then the bottom down onto the seat: everything behind the hip joints below the waist stretched down until its
+    # lowest point is KIT_PRESS into the seat, easing in from the hips' line backwards
+    top = c[1] - BOTTOM_FADE
+    behind = body & skin & (P[:, 2] < c[2] - KIT_BACK) & (P[:, 1] > top) & (np.abs(P[:, 0] - c[0]) < bx + rx)
+    if behind.sum() < 20:
+        return
+    low = P[behind, 1].max()
+    want = sy + KIT_PRESS
+    if low < want:
+        k = (want - top) / (low - top)
+        wb = np.clip((c[2] - P[:, 2]) / KIT_BACK, 0, 1)
+        wb = wb * wb * (3 - 2 * wb) * body * (P[:, 1] > top)
+        P[:, 1] = np.where(wb > 0, top + (P[:, 1] - top) * (1 + (k - 1) * wb), P[:, 1])
+
+
+def _rest_normals(R):
+    """The rest body's point normals (MakeHuman frame, +z the front)."""
+    if 'nrm' not in R:
+        v, T = R['v'], R['tris']
+        fn = np.cross(v[T[:, 1]] - v[T[:, 0]], v[T[:, 2]] - v[T[:, 0]])
+        n = np.zeros_like(v)
+        for k in range(3):
+            np.add.at(n, T[:, k], fn)
+        R['nrm'] = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+    return R['nrm']
+
+
+CHEEK_SMOOTH = 12
+
+
+def _adjacency(R):
+    """The rest body's points' neighbour mean (sparse, rows sum to 1), over its own triangles."""
+    if 'adj' not in R:
+        from scipy import sparse
+        T = R['tris']
+        n = len(R['v'])
+        i = np.concatenate([T[:, 0], T[:, 1], T[:, 2], T[:, 1], T[:, 2], T[:, 0]])
+        k = np.concatenate([T[:, 1], T[:, 2], T[:, 0], T[:, 0], T[:, 1], T[:, 2]])
+        A = sparse.coo_matrix((np.ones(len(i)), (i, k)), shape=(n, n)).tocsr()
+        A.data[:] = 1.0
+        deg = np.asarray(A.sum(1)).ravel()
+        A = sparse.diags(1.0 / np.maximum(deg, 1)) @ A
+        lone = deg == 0
+        A = A + sparse.diags(lone.astype(float))
+        R['adj'] = A.tocsr()
+    return R['adj']
+
+
 def _seat_y(j):
     import views as V
+    if j.get('kit_seat_y') is not None:
+        return j['kit_seat_y']
     try:
         return V._r7_seat(j)
     except Exception:
@@ -518,11 +689,13 @@ def draw(p, j, yaw, sp, scale=2):
     """The solid lower body into p.img through p.cam (the person's Local), waist down; colours, ink. Keeps the
     layer and its kit-frame depth in LAST for lay_over and the checks."""
     import views as V
+    if sp.get('bare_seat'):                     # the bare seated body kit: its own joints and seat (kit_joints)
+        j = kit_joints(j, sp)
     skirt = sp.get('skirt_solid')               # a skirt (the body's own skirt surface) over bare or tighted legs
     mode = sp.get('seat_solid')
     whole = mode in ('whole', 'body')           # 'body' (Sam, chat 8): the whole solid body under the person's own
     arms = mode == 'whole'                      # flat outfit (views draws the torso, sleeves and hands over it as in
-    P, R = pose(j, sp, cloth=not skirt, whole=whole)   # every film): no solid arms or hands, so never two pairs
+    P, R = pose(j, sp, cloth=not (skirt or sp.get('bare_seat')), whole=whole)   # every film): no solid arms or hands, so never two pairs
     foot = _foot_pts(R, SHOE_LINE_BODY if (mode == 'body' and SHOE_HEM) else None)
     if whole:                                   # the whole person: every point but the head and hands (the house
         import model_body as MB                 # head and circle hands are drawn instead: views, and hands() here)
@@ -540,7 +713,7 @@ def draw(p, j, yaw, sp, scale=2):
         grp = M['grp']
     else:
         hip_y = (R['J']['hipL'][1] + R['J']['hipR'][1]) / 2
-        keep_pt = (R['v'][:, 1] < hip_y + 1.6) & (R['arm'] < 0.05)   # waist down, no arms (the flat torso covers the cut)
+        keep_pt = (R['v'][:, 1] < hip_y + (3.0 if sp.get('bare_seat') else 1.6)) & (R['arm'] < 0.05)   # waist down, no arms (the flat torso covers the cut)
         T = R['tris'][keep_pt[R['tris']].all(1) & ~(foot[R['tris']].all(1))]
         grp = np.zeros((len(P), 5))
     T = np.concatenate([T] + [h for h in _shoes(P, R, foot)])
@@ -551,6 +724,7 @@ def draw(p, j, yaw, sp, scale=2):
             P = np.concatenate([P, Ph])
     img = p.img
     Wd, Hd = img.size
+    LAST_YAW[0] = yaw
     a = math.radians(yaw)
     depth = -P[:, 0] * math.sin(a) + P[:, 2] * math.cos(a)
     sx = P[:, 0] * math.cos(a) + P[:, 2] * math.sin(a)
@@ -600,7 +774,8 @@ def draw(p, j, yaw, sp, scale=2):
         BD._fill(np.ascontiguousarray(xy), np.ascontiguousarray(z), np.ascontiguousarray(To, np.int64),
                  np.zeros(len(To), np.int64), zb, pb, ob, oi, 0.01, ab, np.ascontiguousarray(attrs), True)
     m = ob >= 0
-    if mode == 'body' and SMOOTH_R:             # R7 chat 14 (Sam, 26 Nov, notes 3-4: "knee to calf area could have
+    bare = bool(sp.get('bare_seat'))
+    if (mode == 'body' or bare) and SMOOTH_R:   # R7 chat 14 (Sam, 26 Nov, notes 3-4: "knee to calf area could have
         _smooth(zb, pb, ob, ab, SMOOTH_R * scale)   # smoother, less rugged lines"; the crotch's ragged ends): each leg's
         m = ob >= 0                             # and the trunk's outline smoothed (notches filled, steps rounded)
     if whole:                                   # the suit per dot (model_body.suit_parts), in this drawing's part ids
@@ -641,9 +816,21 @@ def draw(p, j, yaw, sp, scale=2):
         pb[(ob == 0) & (pb == BD.PART_IX['trousers'])] = BD.PART_IX['skin']    # the legs below it: skin or tights
         pb[ob == 1] = BD.PART_IX['vest']                                        # (the skirt's own part for the ink)
     ls = np.where(ab[..., 6] > 0.5, 1, np.where(ab[..., 6] < -0.5, 2, 0))
+    if bare:                                    # the bare kit: no line between the buttocks (Sam, 2 Dec, note 2: "The
+        cz = (j['hipL'][2] + j['hipR'][2]) / 2  # butt has a line that goes straight up the middle -- not needed"): the
+        cy = (j['hipL'][1] + j['hipR'][1]) / 2  # bottom is one soft mass, its two cheeks read by their outline
+        cx = (j['hipL'][0] + j['hipR'][0]) / 2
+        bot = (ob == 0) & (ab[..., 5] < cz - 15) & (ab[..., 4] > sp.get('cut_top', cy - KIT_WAIST) - 4)
+        ls[bot] = 0
+        groin = ((ob == 0) & (ab[..., 5] > cz - 15) & (ab[..., 4] < cy + 60) & (ab[..., 5] < cz + 140)
+                 & (np.abs(ab[..., 3] - cx) < GROIN_X) & (abs(math.sin(math.radians(yaw))) < 0.34))   # facing us
+        ls[groin] = 0                           # no line up into the groin from between the thighs (it ended in the
+        #                                         open: Sam's "stray vertical line in crotch", 26 Nov)
     ls[ob != 0] = 0
-    if mode == 'body':                          # R7 chat 14 (Sam, 26 Nov, note 2: "Stray horizontal line on butt"):
+    if mode == 'body' or bare:                  # R7 chat 14 (Sam, 26 Nov, note 2: "Stray horizontal line on butt"):
         soft = np.where((ob == 0) & (ls == 0), 1, 0)
+        if bare:                                # the bare kit: the thighs meeting at the groin fold into the trunk's
+            soft[groin] = 1                     # one soft mass (no line up from between the thighs into the open)
         if sp.get('legs_soft'):                 # pose-test (26 Nov, standing and running on the body: a loose crease tick
             soft = np.where(ob == 0, ls + 1, 0)  # inside a bent knee): each leg one soft mass too (only specs that ask)
         edge = _ink(zb, pb, ob, max(2, p.w(2.6)) * scale, soft)   # the trunk is one soft mass:
@@ -666,13 +853,15 @@ def draw(p, j, yaw, sp, scale=2):
             e = (a_ > 0) & (b_ > 0) & (a_ != b_) & la & lb
             between[:lab.shape[0] - dy, :lab.shape[1] - dx] |= e
     from scipy import ndimage
-    if mode == 'body':                          # R7 chat 14 (Sam's note 3, the tick in the crotch): where the legs only
+    if mode == 'body' or bare:                  # R7 chat 14 (Sam's note 3, the tick in the crotch): where the legs only
         lb, nb = ndimage.label(between, structure=np.ones((3, 3)))   # touch deep in a gap (a few dots), no line
         if nb:
             sz = ndimage.sum(between, lb, range(1, nb + 1))
             between &= np.isin(lb, 1 + np.where(sz >= BETWEEN_MIN * scale)[0])
     edge |= ndimage.binary_dilation(between, iterations=max(1, int(max(2, p.w(2.6)) * scale // 2)))
-    if mode == 'body':                          # R7 chat 14 (Sam's note 3): a speck of ink on its own (a tiny ring
+    if bare:                                    # the bare kit: a line stopping a few dots short of another meets it
+        edge |= _bridge(edge, BRIDGE * scale)   # (side view: the far thigh's line short of the belly, stray_ink)
+    if mode == 'body' or bare:                  # R7 chat 14 (Sam's note 3): a speck of ink on its own (a tiny ring
         le, ne = ndimage.label(edge, structure=np.ones((3, 3)))   # where folds meet in the crotch) is no line
         if ne:
             sz = ndimage.sum(edge, le, range(1, ne + 1))
@@ -696,6 +885,8 @@ def draw(p, j, yaw, sp, scale=2):
         dark = V._r7_col(j, sp, ks, yaw)
         base = cols[BD.PART_IX['trousers']]
         if dark == base:
+            continue
+        if sp.get('bare_seat') and not j.get('cross'):   # the bare kit: one tone for both legs side by side
             continue
         if mode == 'body':                          # R7 chat 14 (Sam, 26 Nov, note 1: "In 3/4 pose the legs are
             if not j.get('cross'):                  # different colour"): both legs one cloth (the line between them
@@ -743,7 +934,9 @@ def draw(p, j, yaw, sp, scale=2):
         lay[(ab[..., 4] < hem) & (np.abs(ab[..., 6]) < 0.5), 3] = 0   # waist or bust past the jacket (chat 8: a tab
         #                                         and a notch); never the legs (their tops lie above the hem's line)
         lay[~m, 3] = np.where(edge[~m], lay[~m, 3], 0)
-    if sp.get('cut_top') is not None:           # DWP'd (Sam's note S3a, 2 Dec): a body with no torso (the screen's
+    if sp.get('bare_seat'):                     # the bare kit: a clean round waist, the body cut level at the waist
+        _kit_waist(lay, m, ab, P, T, xy, j, sp, scale, p)   # and capped (its top seen a little from above)
+    elif sp.get('cut_top') is not None:         # DWP'd (Sam's note S3a, 2 Dec): a body with no torso (the screen's
         cut = sp['cut_top']                     # thin lid stands on the hips) ends in a clean waistband at kit y
         gone = m & (ab[..., 4] < cut)           # cut_top, inked along the cut; the ragged waist of mode 'legs'
         keep = m & ~gone                        # showed behind the lid as a torn lump
@@ -776,6 +969,93 @@ def draw(p, j, yaw, sp, scale=2):
     return L
 
 
+BRIDGE = 5               # the bare kit: gaps up to about twice this (dots at 1x) between two lines are closed
+
+
+def _bridge(edge, r):
+    """The ink a closing (disc r) adds that joins two separate lines: the gap where one line stops just short of
+    another. Ink it adds elsewhere (filling a corner of one line) is not kept."""
+    from scipy import ndimage
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    disc = yy ** 2 + xx ** 2 <= r * r
+    add = ndimage.binary_closing(edge, structure=disc) & ~edge
+    if not add.any():
+        return add
+    lab, n = ndimage.label(edge, structure=np.ones((3, 3)))
+    al, na = ndimage.label(add, structure=np.ones((3, 3)))
+    keep = np.zeros_like(add)
+    ring = np.ones((3, 3), bool)
+    for i, sl in enumerate(ndimage.find_objects(al), 1):
+        if sl is None:
+            continue
+        sl = tuple(slice(max(0, s.start - 2), s.stop + 2) for s in sl)
+        me = al[sl] == i
+        near = lab[sl][ndimage.binary_dilation(me, structure=ring) & ~me]
+        if len(set(near[near > 0].tolist())) >= 2:
+            keep[sl] |= me
+    return keep
+
+
+def _kit_waist(lay, m, ab, P, T, xy, j, sp, scale, p):
+    """The bare kit's waist top: everything above the waist (kit y cut) gone, and the body's own cross-section there
+    laid on as a cap: filled with the cloth, inked round, so the top is one clean rounded edge (never the mesh's torn
+    triangles) that any torso or garment hem sits on. The waist is cut_top if the spec gives one, else KIT_WAIST above
+    the hips."""
+    from PIL import ImageDraw
+    from scipy.spatial import ConvexHull
+    PAINTED[0] = 0
+    hy = (j['hipL'][1] + j['hipR'][1]) / 2
+    cut = sp.get('cut_top', hy - KIT_WAIST)
+    lay[m & (ab[..., 4] < cut), 3] = 0
+    lay[~m, 3] = 0                              # the old outline ring past the cut part goes too (redrawn below)
+    vis = lay[..., 3] > 0
+    used = np.unique(T.ravel())
+    band = used[np.abs(P[used, 1] - cut) < 6.0]
+    if len(band) < 8:
+        return
+    # the section at the waist, in the picture: the band's points moved onto the cut plane along the body
+    sec = xy[band].copy()
+    a = math.radians(LAST_YAW[0])
+    dep = -P[band, 0] * math.sin(a) + P[band, 2] * math.cos(a)
+    import views as V
+    k = p.cam.P(0, 1)[1] - p.cam.P(0, 0)[1]
+    sec[:, 1] += (cut - P[band, 1]) * k * scale
+    h = ConvexHull(sec)
+    poly = [tuple(q) for q in sec[h.vertices]]
+    cap = Image.new('L', (lay.shape[1], lay.shape[0]), 0)
+    ImageDraw.Draw(cap).polygon(poly, fill=255)
+    cm = np.array(cap) > 0
+    col = tuple(sp.get('trousers', (40, 40, 46)))
+    lay[cm, :3] = col
+    lay[cm, 3] = 255
+    # one outline round the whole (body below the cut and the cap): the house ink, outside edges only
+    from scipy import ndimage
+    whole = ndimage.binary_fill_holes(vis | cm)   # pinholes in the mesh's cover (folded triangles) are body, not holes
+    pin = whole & ~(vis | cm)
+    # only pinholes: DWP'd chat 8 (Sam, 3 Dec: "the gap between the screen character's legs has been filled in the
+    # same colour of his trousers. It should be see-through, as there's nothing there"): the knees and shoes touch,
+    # so the gap between the shins is a closed hole, and it was filled as if a pinhole (4134 dots at 2x; pinholes
+    # are 1 to 4). A hole over PINHOLE dots at 1x stays open, inked round. Check painted_faults
+    lab, n = ndimage.label(pin)
+    if n:
+        big = np.flatnonzero(ndimage.sum(pin, lab, range(1, n + 1)) > PINHOLE * scale * scale) + 1
+        hole = np.isin(lab, big)
+        pin &= ~hole
+        whole &= ~hole
+    PAINTED[0] = int(ndimage.sum(pin, lab, np.unique(lab[pin])).max() / (scale * scale)) if pin.any() else 0
+    lay[pin, :3] = col
+    lay[pin, 3] = 255
+    w = max(2, int(round(max(2, p.w(2.6)) * scale)))
+    ring = whole & ~ndimage.binary_erosion(whole, iterations=w)
+    keep_ink = (lay[..., :3] == INK).all(-1) & vis & ~cm   # the legs' own lines below the cap stay
+    edge_cap = cm & ~ndimage.binary_erosion(cm, iterations=w)
+    lay[ring | edge_cap, :3] = INK
+    lay[ring | edge_cap, 3] = 255
+    lay[keep_ink, :3] = INK
+
+
+LAST_YAW = [0.0]
+PINHOLE = 40            # dots at 1x: a hole in the legs' cover this big or smaller is the mesh's pinhole (filled)
 CROP = True             # draw over the body's own box only (speed; kittest solid_crop_same proves it changes nothing)
 CROP_MARGIN = 48        # dots at 1x round the body's points: wider than every smoothing, ink and blur reach
 BETWEEN_MIN = 14        # mode 'body': a line between the legs shorter than this (dots at 1x) is not drawn (chat 14)
@@ -900,6 +1180,17 @@ def lay_over(img, p=None):
 
 
 SHOE_TALL = 0.36   # a shoe's height over its length (rest body): above it, an ankle-high hoof (chat 10)
+
+
+def painted_faults(where=''):
+    """DWP'd chat 8 (Sam, 3 Dec: the gap between the screen's legs "filled in the same colour of his trousers. It
+    should be see-through, as there's nothing there"). Why nobody saw it: the hole filling (meant for the mesh's
+    pinholes) painted any closed gap, and no check compared the painted legs with the 3D body under them. This
+    measures, on the last bare legs drawn, the biggest patch of cloth painted where the body's mesh is not."""
+    if PAINTED[0] > PINHOLE:
+        return [f'{where}the legs are painted over {PAINTED[0]} dots where there is no body (a gap filled in; '
+                f'pinholes are under {PINHOLE})']
+    return []
 
 
 def shoe_faults():
@@ -1219,3 +1510,127 @@ def back_clip_faults(img, sp):
     T = np.abs(a - np.array(sp.get('trousers', (40, 40, 46)))).sum(-1) <= 20
     bad = [y for y in range(a.shape[0]) if T[y, face - 6:face + 1].sum() >= 4 and not ink_[y].any()]
     return ['back clip: %d rows of the person over the chair back with no line' % len(bad)] if len(bad) > 3 else []
+
+
+# ------------------------------------------------------------------ the bare kit's measured check (Sam, 2 Dec 2026)
+BARE_TOP_ROUGH = 0.6     # the waist top's mean bend per dot (|second difference|, sheet dots): above it the top is torn
+BARE_TUCK = 8.0          # side view: the bottom's outline at the seat at least this far (units) in from its rearmost point
+BARE_FOLD = 0.03         # from behind: each side's outline curves in at least this share of the bottom's width below
+                         # its widest, above the parting of the thighs (the old shelf: 0.01; the kit: 0.04)
+BARE_SPLAY = 1.12        # the knees this many times the hip joints' spacing apart (or more): splayed thighs
+BARE_SAG = 20.0          # side view: the thigh's underside this far (person units) lower past the seat's edge than on it
+
+
+def bare_faults(img, sp, j=None, yaw=None):
+    """The bare seated body kit's measured check, on the picture just drawn (LAST, from draw; the body alone, no seat
+    drawn over it). It would have caught every fault on review/dwpd/bare-seated-now.jpg (kittest bare_seated_body):
+      'torn waist'    the top edge jagged (mean bend per dot over the middle of the top);
+      'shelf bottom'  from the side, the bottom not curving in under itself onto the seat; from behind, the
+                      outline not curving back in under the buttocks (_under_fold);
+      'splayed'       the knees further apart than the hips (3D, the joints drawn);
+      'thigh sags'    side view: the thigh's underside over the seat sloping down towards the knee;
+      'two tones'     a shadow tone on one leg side by side (leg_tone_faults).
+    Returns the faults (empty: passes)."""
+    import views as V
+    from scipy import ndimage
+    L = LAST
+    j = j if j is not None else L['j']
+    yaw = L['yaw'] if yaw is None else yaw
+    out = []
+    body = ndimage.binary_fill_holes(L['shown'])
+    ys, xs = np.where(body)
+    if not len(ys):
+        return ['no body drawn']
+    # the waist top: the top edge per column, over the middle 80% of the columns within 30 dots of the top
+    top = np.full(body.shape[1], -1)
+    cols = np.where(body.any(0))[0]
+    top[cols] = body[:, cols].argmax(0)
+    near = cols[top[cols] <= ys.min() + 30]
+    if len(near) > 10:
+        lo, hi = np.percentile(near, 10), np.percentile(near, 90)
+        c = near[(near >= lo) & (near <= hi)]
+        c = c[np.r_[True, np.diff(c) == 1] & np.r_[np.diff(c) == 1, True]]
+        y = top[c].astype(float)
+        if len(y) > 5:
+            rough = np.abs(np.diff(y, 2)).mean()
+            if rough > BARE_TOP_ROUGH:
+                out.append('torn waist: top bends %.2f per dot' % rough)
+    # the bottom: from the side, a round buttock curves in under itself onto the seat (its rearmost point well above
+    # the seat; the old shelf's rearmost point was at the seat itself); from behind, two buttocks (the line between them)
+    hz = (j['hipL'][2] + j['hipR'][2]) / 2
+    hy = (j['hipL'][1] + j['hipR'][1]) / 2
+    sy = _seat_y(j) if j.get('seat') is not None else hy + 60
+    m = L['m']
+    if abs(abs(yaw) - 90) < 10:
+        zk, ky = L['zk'][m], L['ky'][m]
+        b = (zk < hz) & (ky > hy - 40) & (ky < sy + 2)
+        if b.sum() > 50:
+            most = float(zk[b].min())
+            low = (ky > sy - 6) & b
+            at_seat = float(zk[low].min()) if low.any() else most
+            tuck = at_seat - most
+            LAST_BARE['tuck'] = tuck
+            if tuck < BARE_TUCK:
+                out.append('shelf bottom: only %.0f units of round under the bottom at the seat' % tuck)
+    if abs(yaw) > 160:                          # from behind: round buttocks curve back in under themselves where they
+        fold = _under_fold(body)                # meet the thighs (the fold under each cheek); the shelf's sides ran
+        LAST_BARE['fold'] = fold                # straight down to its widest at the bottom edge (Sam, 2 Dec, note 2:
+        if fold < BARE_FOLD:                    # the line between the buttocks, this test's old measure, is gone)
+            out.append('shelf bottom: no curve in under the buttocks from behind (%.3f)' % fold)
+    # splay (the joints drawn)
+    kL, kR = V.knee_of(j, 'L'), V.knee_of(j, 'R')
+    spread = abs(kR[0] - kL[0]) / max(1e-6, abs(j['hipR'][0] - j['hipL'][0]))
+    LAST_BARE['splay'] = spread
+    if not j.get('cross') and spread > BARE_SPLAY:
+        out.append('splayed: knees %.2f of the hips apart' % spread)
+    # side view: the thigh's underside (the lowest body dot per column, by its kit depth): how far it drops from where it
+    # lies on the seat to past the seat's front edge, short of the knee (the old body: pressed up on the seat, then bent
+    # down over its edge, the side view's arch)
+    if abs(abs(yaw) - 90) < 10 and j.get('seat') is not None:
+        st = j['seat']
+        kz = min(V.knee_of(j, 'L')[2], V.knee_of(j, 'R')[2])
+        m = L['m']
+        on, past = [], []
+        for x in cols:
+            r = np.where(m[:, x])[0]
+            if not len(r):
+                continue
+            z, ky = L['zk'][r[-1], x], L['ky'][r[-1], x]
+            if hz + 20 < z < st.front - EDGE_R:
+                on.append(ky)
+            elif st.front < z < kz - 20:
+                past.append(ky)
+        if len(on) > 5 and len(past) > 3:
+            sag = float(np.median(past) - np.median(on))
+            LAST_BARE['sag'] = sag
+            if sag > BARE_SAG:
+                out.append('thigh sags: %.0f units down past the seat edge' % sag)
+    if not j.get('cross'):
+        out += leg_tone_faults(img, sp)
+    return out
+
+
+
+def _under_fold(body):
+    """From behind: how far the outline curves back in under the buttocks, as a share of the bottom's width (the mean of
+    both sides). Rows from the top down to where the thighs part (the silhouette splits in two): on each side, the
+    widest point, then the furthest the outline comes back in below it before the parting."""
+    rows = np.where(body.any(1))[0]
+    split = [bool(np.any(np.diff(np.where(body[r])[0]) > 2)) for r in rows]
+    lefts, rights = [], []
+    for i, r in enumerate(rows):
+        if all(split[i:i + 5]):                 # parted for good (a one-row nick in the outline is not the parting)
+            break
+        xs = np.where(body[r])[0]
+        lefts.append(xs[0])
+        rights.append(xs[-1])
+    if len(lefts) < 10:
+        return 0.0
+    lf, rt = np.array(lefts), np.array(rights)
+    il, ir = int(lf.argmin()), int(rt.argmax())
+    dl = float(lf[il:].max() - lf[il])
+    dr = float(rt[ir] - rt[ir:].min())
+    return (dl + dr) / 2 / max(1.0, float(rt.max() - lf.min()))
+
+
+LAST_BARE = {}

@@ -322,7 +322,8 @@
    "halo-no-no-vertical.mp4": "0ac2712b",
    "halo-no-no-story.png": "341dd891"
   },
-  "save": "0ac2712b"
+  "save": "0ac2712b",
+  "posted": "2026-10-30"
  },
  "halo-no-no-retry": {
   "module": "halo_no_no_retry",
@@ -465,7 +466,8 @@
    "milburn-vertical.mp4": "6dc5df69",
    "milburn-story.png": "6f43178d"
   },
-  "save": "6dc5df69"
+  "save": "6dc5df69",
+  "posted": "2026-11-19"
  },
  "yuletide-test": {
   "module": "shot",
@@ -494,7 +496,8 @@
    "grand-theft-autism-vertical.mp4": "801f074a",
    "grand-theft-autism-story.mp4": "a56d40f7"
   },
-  "save": "801f074a"
+  "save": "801f074a",
+  "posted": "2026-11-23"
  },
  "brexit-is-done": {
   "module": "brexit_is_done",
@@ -504,16 +507,34 @@
   "saves": {
    "brexit-is-done-vertical.mp4": "2c00a7b8"
   },
-  "save": "2c00a7b8"
+  "save": "2c00a7b8",
+  "posted": "2026-11-27"
  },
  "disgraced": {
-  "module": "disgraced_story",
+  "module": "disgraced",
+  "fn": "frame_at",
   "videos": [
+   "huwbris-vertical.mp4",
    "huwbris-story.mp4"
   ],
   "saves": {
+   "huwbris-vertical.mp4": "3915f282",
    "huwbris-story.mp4": "0479240c"
   },
-  "save": "0479240c"
+  "save": "3915f282",
+  "posted": "2026-11-30"
+ },
+ "patriots5": {
+  "module": "patriots5",
+  "videos": [
+   "patriots5.mp4",
+   "patriots5-story.mp4"
+  ],
+  "saves": {
+   "patriots5.mp4": "3cb3b544",
+   "patriots5-story.mp4": "819a3cb3"
+  },
+  "save": "3cb3b544",
+  "posted": "2026-12-02"
  }
 }

@@ -16,7 +16,7 @@ import numpy as np
 
 from ink import INK
 from places_parts import kind, wob, quad, mix, dk, window_box, bricks_in
-from remakes_sets import blob, clump
+from setparts import blob, clump
 
 
 def _L(a):
@@ -129,7 +129,7 @@ SIGN_LOOKS = {'on posts': dict(ref=1100 / 7.4, posts=(10, 4))}
 def sign_board(p, img, cam, a, t):
     """A sign board (a fascia band, a sign on two posts down to the ground): its lettering scaled to an exact
     width, centred across, `text at` of the way down."""
-    import blessed_sets as BS                     # the house lettering (sign: drawn once large, scaled to width)
+    import setparts as SP                          # the house lettering (lifted from Blessed's sets, 3 Dec)
     pc, Lp, _ = _L(a)
     w, h = a['w'], a['h']
     if a['posts']:
@@ -140,7 +140,7 @@ def sign_board(p, img, cam, a, t):
     p.poly(quad(0, 0, w, h), a['colour'], INK, a['line'])
     for k in ('text', 'text2'):
         if a[k]:
-            BS.sign(img, cam, a[k], w / 2, h * a[k + ' at'], a[k + ' width'], a[k + ' colour'])
+            SP.sign(img, cam, a[k], w / 2, h * a[k + ' at'], a[k + ' width'], a[k + ' colour'])
 
 
 @kind('small sign', ref=1500 / 16.38, params={'colour': 'c'}, defaults={'colour': (196, 40, 44)},

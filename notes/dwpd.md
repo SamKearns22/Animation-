@@ -1,59 +1,161 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, 30 Nov: Sam asked this chat to stop and leave a note for a chat on ANOTHER account)
-Newest work: branch `claude/create-claude-md-oe8z4g` (the main line) and `claude/gifted-cori-ip6rdc` (same work).
-- **Rules that bite next:** 74 (Sam: "Please ensure acting notes are nailed first time as previous couple of films you quickly forgot about them or underdid them."), 11 (shot board before any move), 41 (arms: every arm ends in a hand; no end-on arm without the lens treatment).
-- **Done:** the screen character (cast sheet passed two critique hunts, sent); shirt and trousers and the turn towards her (sent); plan, shots and acting list (Sam: Y to all, plus shot 1b); estimate 15% recorded.
-- **Next (chat 2, Build, Opus high), in this order:**
-  1. SEATED SCREEN: DONE in chat 1 (not yet critiqued or sent): `python3 source/dwp_screen.py seated OUT.jpg`. The lid's edge stands on its lap (LAP), thighs on the blue seat with round knee ends, shins down, the chrome cantilever chair (Sam's photo 1); hands rest on the seat under the page ('lap'), 'chest' hands on the page's blank lower half, the note held out in the FAR hand (pose_r='note'; the near hand reaching to her ran end-on, the arm check refused it). Critique it with the coach and set at the cast stage, then send.
-  1b. WORK COACH: first draft `story/dwpd-people.txt` (`python3 source/people.py sheet dwpd OUT.jpg`). The face reads right (tired, reading glasses, flat mouth). FAULTS before anyone sees it: the bob turns into a bushy curly mass in the three-quarter and side views (the kit's turned bob; fix the drawing in the kit, kittest, so it is the same straight bob all round); the blouse's front is a flat white rectangle like a bib (give it a collar or use a jumper over the blouse).
-  2. TWO-SHOT RISK: the screen faces the coach, so a camera square to the desk sees it nearly edge-on (a stick). The shots are LOCKED: fix the drawing by placing the camera along the desk end as in Sam's photo 1, so the screen is about 35 degrees off the lens (page readable) and the coach three-quarter; prove it on the shot board (rule 11) before any move.
-  3. SCREEN ACTING CHECK: actcheck.py cannot split the screen into head and arms. Build a measured check from the Rig settings per acting-list row (tip in degrees against LEAN, turn towards her, arm pose change on the word), kittest, run before the first animatic.
-  4. Cast the coach from the people kit (people.py, a description: middle-aged white woman, jobsworth office clothes, lanyard); the set from Sam's photos (references/dwpd/), benchmark rule 3; the bin and the note are NEW props.
-- **Needs Sam:** his recordings of lines 1-12 (reminded: a second of silence after each line, Voice Isolation off); his opening text (never suggest one).
-- **Read:** job-packs Build; satire.md Movement, One set one plan; figure-rig 2-4, 5c; this file.
-- **Lost / Added:** none.
-- **Open rule requests:** none.
-- **For Claude:** `source/dwp_screen.py` MAP: `Rig(yaw, lean, pose, pose_r, seated)`, `LEAN` (Sam picked 3), `POSES` (down, open, up, hips, lap, chest, note), `FRONT_POSES`, `sheet`, `talk`, `seated`. Arms get one perspective scale per shoulder and fixed lengths 188/152 (the arm check). Spent on this film so far: about 2% after the character (Sam capped this chat at 2% more). Kit tests at the start skipped by Sam's Override (30 Nov).
+## Where things stand (handover, chat 10, 3 Dec, Sonnet)
+- **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
+  Her half is built (dwpd_note.reach/hand_at/free_state, dwpd._coach_pose): her right hand reaches (chair rolls in
+  ROLL_TAKE 190 units, lean 22: the arm was 60-130 dots short at lean 29 alone), pinches the far-right corner on
+  "thank", he lets go (RELEASE), the sheet hangs and swings (pendulum), carried to the bin, let go at DROP, falls
+  and is hidden below the bin's rim; her hand goes back to the keys. Her hand is pasted over the sheet (hand mask).
+  Helper drawings sit inside `dwpd._quiet` so the hand check never reads them.
+- **Weak spot, to look at full size first:** the bin is BEHIND the desk's near edge from the two-shot camera, so from
+  DROP-0.5 s her hand and the sheet's top are hidden by the desk; only the sheet's foot shows below the edge going in
+  (drawn before the desk). If Sam finds the drop unclear: move the bin (set dressing, not the shot) to where it is seen
+  (her left, towards the camera) and use her left hand; that is more work. Not yet seen by Sam.
+- **Next (chat 11, Sonnet):** look at frames 47.0-50.6 s at full size (sheet in the hand at the pinch, swing, the drop,
+  the chair's roll against the desk leg and her feet); then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR
+  (captions only), SHOT_MARKS, brief ticks, pose looks; then pre-flight and offer the animatic. Not run yet: kit tests
+  on the shared changes (`kittests.py --touching limbs.install`).
+- **Needs Sam:** none yet. **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,
+  claude/r16-floor-deny.
 
-## Chat 2 (2 Dec): the seated legs, still open (S3)
-Sam's remark, 30 Nov: "We are still on 93% of my week :) maybe I'll just tell you when you're on 95%" (he will say when
-the week reaches 95%).
-Why the legs kept failing: the screen sat on the OLD flat seated legs (R7). The up-to-date sitting kit is the solid
-body (solid_seat.py; new films sit on it, kittest new_film_on_sitting_body). Done this chat: SEAT_SP now seat_solid
-'legs' (solid legs: knees level, real shoe shapes: S3c, S3d look fixed); the drawn chair seat moved up 78 to the seat
-the legs actually rest on and spans the kit seat's own depth (S3e). Not yet sent.
-STUCK (S3a, S3b): the solid legs' top is a ragged torn waist, and the bottom shows as a crumpled lump behind the thin
-lid in three-quarter and side views. A clean-cut waistband (solid_seat `cut_top`, kit y 380) was added but changed
-nothing: the per-dot height it tests (ab[..., 4]) is probably not in kit units, or the waist sits below 380.
-To unstick: print ab[..., 4] over the waist dots to find the right units; then cut there with the inked band. Then
-side by side with the kit's own seated person at yaws 0/35/70/90, every meeting point at full size, before sending.
+## Chat 9 (3 Dec): Sam's framing notes, the paper-look gate
+- Framing (Sam, 3 Dec): two-shot camera kept at Sam's angle, moved in the picture (dwpd_plan.TWO shift 105 right,
+  180 down; cam_of reads 'shift'). Measured over every two-shot frame: his widest arm 85 dots from the left (seated 99),
+  her chair 111 from the right, her hair at x 898 (buttons at 900). Closer (4%) pushed her hair into the buttons; an
+  orbit spoilt Sam's view. The desk's middle lands at about x 637, not 540: he is 1.5x her size, so the desk at 540
+  would cut his arm off the left edge. Tell Sam (not yet sent). Front floor 690 -> about 530 dots.
+- Sign moved left and up above her head (PL.SIGN x 0.75-2.35, y 2.15-2.6), north windows end at 0.55 (were 1.0);
+  readable at phone size. Screen single: the window now ends a little earlier behind the glass divider.
+- A framing check was built, then taken out after Sam's answer (Sam stopped the run to ask why every note gets a check). Sam, 3 Dec: "Yes, do one for now. And we will have a look at the what Sam sees rule later":
+  for now a new check only for a fault that can come back in other shots or films; a one-off note is fixed and
+  written in the notes. Rule text not changed yet (he will look at it later). The framing check stays (built).
+- Paper look gate built (Sam's S7 extension): humancheck.paper_faults refuses a still for Sam with no paper look
+  (names with diagram/chart/plain-ok pass); kittest paper_look_on_pictures_for_sam passes.
+- Shared-code kit tests (limbs.install): only huw_closed_mouth_level and disgraced_animatic3_beats red, both red before
+  chat 8 (notes/huang.md, notes/disgraced.md); 23 passed. `--touching views_d.person` picks no test (filter finds none:
+  name the right code piece next chat). On the new framing: screencheck 13 of 13, `dwpd.py looks` clean.
+- Branch named, not merged: claude/gracious-noether-h0n34l (the Huang chat, live).
 
-Why the old way was used (Sam asked, 2 Dec): (1) the kit finder's top answer for "seated lower body" was the old
-flat-legs row, which still said "on for every new film"; the solid body was one line in another section and never
-came up. FIXED: that row now opens "SUPERSEDED for new films" and points to solid_seat. (2) The switch to the solid
-body lives only in the cast-file loader (people.BODY_SPEC), so a hand-built character like the screen never got it,
-and views.seated_lower fell back to the old way with no warning. OPEN: a guard there (a new film drawing old flat
-seated legs is refused, with a kittest that would have caught chat 1).
+- **Sam, 3 Dec: NO Hook Text for this film** ("I think I'm going to run this film without a hook text as an
+  experiment, see if it makes any difference"). Manual note: no opening text is needed or placed; skip every Hook
+  Text step and check for DWP'd (HOOK place dropped from the list); "Needs Sam: his opening text" is closed.
+- Sam, 3 Dec (2nd framing note): "we can move in a little bit closer because there's still a lot of empty floor ...
+  I want the scene to be right in front of the viewers' faces". Done: 10% closer (focal 1287, shift 130 right 270
+  down), sign x 0.5-2.0, north windows end at 0.3. Widest arm 53 from the left, chair 54 from the right, her hair
+  edge x 949 (margin before the buttons). Any closer cuts his arm or puts her face under the buttons. Not yet re-run:
+  screencheck and `dwpd.py looks` on this framing (next chat, first). Sam: "Don't worry about opening checks."
+- Sam, 3 Dec: "To save on usage, please do as much of that work as possible on Sonnet": the rest of the build to the
+  first animatic goes to a Sonnet chat (his word overrides the Opus-for-new-things line for this film).
+## Chat 9: first jobs (from chat 8)
+- **Sam, 3 Dec (permanent rule, S7 extended):** "make sure that the paper filter that we use on our movies is present
+  when you're building, so I can see how it affects the visuals and the colors." Done in chat 8: rulebook S7, rule
+  history, Build pack, `house_look.for_sam`, `dwpd.still()`. Still to build: the check (a picture about to go to Sam
+  measured by paperlook and refused without the look; a kittest that fails on a clean still). Every still sent from
+  now on (the new two-shot first) goes through `dwpd.still()`.
+- **Sam's note (3 Dec, chat 8), FIRST in chat 9: the two-shot framing.** His words: "Please make sure that the desk
+  is centralized in the frame. So the desk is in the middle and each character has the same amount of space on
+  either side. Not too much empty floor space at the front. If you need to move the background to make that work,
+  then please do, because I like the window being on the left and the job center sign being on the right. We need
+  to have enough of the job center sign so that the location is immediately recognizable." (His own change to the
+  locked two-shot camera, dwpd_plan.TWO: allowed because he asks it.) Measure in the picture: the desk's middle at
+  x 540; the gap from the frame's left edge to the screen's outline equal to the gap from the coach to the right
+  edge (at phone size, every two-shot frame, the risen lean included); the floor below the feet cut down (lower the
+  look point / tilt, keep the app-safe area); the west windows still on the left, the Jobcentre Plus sign wholly in
+  (its words and green square readable at phone size); move the room's back pieces (sign, notice board, windows) in
+  the plan if the camera move pushes them out. Then re-run screencheck (its shots' hands inside the picture) and
+  `dwpd.py looks`, and send Sam the new two-shot still before the note work.
+- **Next (chat 9, Build, Opus high), then:** her half of the note ("The note move: plan" below, from "she reaches"):
+  from TAKE (`dwpd.TAKE`, "thank") `dwpd_note.state` returns None (the note is not drawn yet). Build: her right hand
+  (coach_j arms R: arm_free, her lean 9 to 30 from 46.9 s, arriving on TAKE) onto the held note's far corner
+  (picture: `dwpd_note.held_quad` far-right corner through rig_px; views.hands_onto lands her drawn hand there);
+  he lets go at RELEASE; it hangs from her drawn hand (spy as hands_onto does), swings, carried out to her right
+  over the bin (behind her: j['over'] drops that arm automatically once her hand is behind her shoulder), let go
+  at DROP, falls about 0.3 s into the bin (the part inside hidden by the bin's wall; seen through its opening).
+  Her hand over the note at the pinch: re-composite her hand's pixels after the note. Then he sits back (SIT, keyed)
+  with his arms dropping (row 11, keyed). Then the rest of the list: the coach's ACT_ROWS, the Jobcentre benchmark
+  (rule 3), the set's critique pack, KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41), then
+  offer the first animatic.
+- **Kit tests not yet run on the shared changes (chat 9, before building):** limbs.BIG_ONLY (shape memory) and
+  views_d j['over'] / _neck_keep touch every film's arms: run `python3 source/kittests.py --touching limbs.install` and
+  `--touching views_d.person`; the four tests reaching the screen code passed (screen_acting, bob_face_tipped,
+  legs_gap_see_through, shoulder_cap_seen).
 
-Kind: film. Acting notes sent to Sam: 30 Nov 2026.
+## Chat 8 (3 Dec): Sam's two notes, the screen's half of the note
+- Sam's note (3 Dec): "the gap between the screen character's legs has been filled in the same colour of his
+  trousers. It should be see-through, as there's nothing there." Why: the bare legs' hole filling
+  (solid_seat._kit_waist, meant for the 3D model's pinholes of 1 to 4 dots) filled the closed gap between his shins
+  (knees and shoes touch): 4134 dots. Why nobody saw it: no check compared the painted legs with the body under
+  them. Fix: only holes up to PINHOLE (40 dots) are filled. Check: solid_seat.painted_faults (cloth painted where
+  the body is not); kittest legs_gap_see_through (fails on the old filling).
+- Sam's note (3 Dec): the coach's arms in three-quarter "do not look like one seamless body part. There is a clear
+  barrier between the shoulder and the torso. If you look at our characters, they shouldn't be like that, because those lines don't exist in real life." Two causes. (1) The desk is drawn between her body and her arms
+  (forearms on it); its 80-odd perforation holes pushed her jumper out of the arm's memory of the last 80 shapes,
+  so the near arm joined nothing and kept its round cap (limbs.BIG_ONLY: the memory keeps only body-sized shapes).
+  (2) Her far arm, drawn behind her, had the jumper's outline run over its shoulder top (views j['over']: dwpd
+  draws an arm reaching forward over the body with the one-outline join). Why nobody saw it: the hand check's seam
+  test did catch (1) but runs only at pre-flight; it lets (2) through by design (a line across an arm behind the
+  body). Checks: handcheck.cap_faults (a line from the outline over the shoulder top, between sleeve and body);
+  kittest shoulder_cap_seen (catches both old drawings); `python3 source/dwpd.py looks` runs the hand check and the
+  legs check on every shot's middle frame while building. Rule 30: rule 41's one-outline shoulder had been fixed
+  before (Ad-Vanced Notice, GTA from the back); this was a new way for it to fail (a set piece drawn inside a person).
+  A faint V where the far arm's inner edge fades in at mid upper arm: look at full size in the critique. Drawn over
+  the body, her far arm first painted over her collar's edge: views_d._neck_keep / _neck_restore put back what was
+  not the sleeve's cloth round the neck's foot (looked at 8x: collar whole).
+- The half-rise: dwp_screen.seated_joints(rise) is the sitting kit's stand_up at RISE_U 0.6 (hips up 0.27 m, forward
+  0.25 m at 1.5x), the floor kept still; the lid rides the hips (Rig._rl on every lid and arm point), turned
+  RISE_TWIST 4 degrees towards her (20 and 8 showed his far arm end-on: screencheck squashed). Keys: rise RISE
+  (line 10's start - 0.15 to "note"), lean RISE_LEAN 22 + talking rock 7, TAKE_LEAN 30 on "thank", sinks back SIT
+  (DROP - 0.15 to + 0.65).
+- The note: his arms cannot reach the middle of his own lap (short beside the 1.5 m lid), so it lies on the desk's
+  public side in his far hand's reach from the start (dwpd_note.DESK_AT; seen in the two-shot left of her forms).
+  His far hand reaches it (PICK: dwp_screen.ik, solved so the drawn hand covers its corner on the picture), lifts it,
+  both hands hold it at its near corners on "note", the far hand higher so its face (handwriting) shows.
+- Measured (dwpd_note "gap" sums, chat 8): at the take, screen lean 30 and her lean 30, the note's far corner is
+  about 0.64 m from her shoulder; her reach to a pinch is about 0.66 m (arm 0.58 + hand): she just reaches, arm out
+  straight. Nothing enters the desk box (the note is 0.5 m over it).
+- Cost: the session data carries no app cost figure this chat (get_session: no usage); the cost watch put it at
+  about 2.6% of a week (125 steps, Build, account letter as before).
+- Lost: none. Added: the note lies on the desk in front of him from the first shot (so it never appears from
+  nowhere) - told Sam.
 
-## Brief as a checklist
+## The note move: plan (chat 7, from Sam's pick 1)
+- Facts: hips 1.85 m apart; the screen faces 30 deg off her (the staging cheat); his arms fixed at the lid's sides
+  (0.55 m out at 1.5x) reach about 0.45 m forward seated; she reaches about 0.8 m with a 25 deg lean.
+- Build: a half-rise for the screen (sitting kit stand_up at part u: hips up and forward about 0.25 m, the lid rides
+  the hips; Rig needs a body offset on every _rot_lid point and the bare seated legs half risen), turning towards her
+  as it rises; note held in both hands at its near edge; she reaches with her right hand (arm_free, lean 25-30),
+  pinches the far corner on "thank you", the note swings to hang from the corner, carried to the bin (her right,
+  behind her: drawn before her body once behind her hip), let go at DROP, falls 0.3 s into the bin (clipped at the rim).
+- Picture anchors: the screen's hands from Rig.marks, hers by views.hands_onto; measure the real 3D gap at the take
+  (must be under the note's length) and check nothing enters the desk box.
+
+## Exceptions
+| check | who | why | looked at full size |
+|---|---|---|---|
+| stays in film | dwp_screen.py | arm_faults: the screen's own arm reach (Sam, question 2) | Sam's Y 3 Dec |
+| THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
+| not kit | dwpd_plan.py | this film's room plan in metres (its desk, chairs, cameras); no other film uses it |
+| not kit | dwpd_set.py | this film's Jobcentre set drawing from that plan; the shared pieces it uses are already kit |
+| not kit | dwpd_note.py | the note's own path for this film (desk, his hands, her pinch, the bin): one prop's moves, not a shared tool |
+
+## The brief as a checklist
 | # | from the brief (word for word) | done? |
 |---|---|---|
-| 1 | Title: DWP'd. | |
-| 2 | Real event: the DWP website was taken down by an AI-driven cyberattack. | |
-| 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | |
-| 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | |
-| 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | |
-| 6 | WC: middle-aged white woman, jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
-| 7 | DWP: sad, broken, pleading to be taken seriously. | |
-| 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | |
-| 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | |
-| 10 | Talking rock strength 3; keeps "eye contact" with the person it speaks to (Sam, 30 Nov). | |
-| 11 | Rocks towards the listener to speak, back between words (Sam: Y). | |
-| 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | |
-| 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | |
+| 1 | Title: DWP'd. | title in the film |
+| 2 | Real event: the DWP website was taken down by an AI-driven cyberattack. | script beat, locked |
+| 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | script, locked |
+| 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | built chat 4 (set in metres, 3D); board sent |
+| 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | chat 4: Sam's staging, board sent |
+| 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | bored, flat face, mid-30s: phone-size stills 3 Dec |
+| 7 | DWP: sad, broken, pleading to be taken seriously. | close-up 32.5 s leans in, hands open: phone-size still 3 Dec |
+| 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | frames 47-51 s full size 3 Dec: page, thin bezel, arms, legs |
+| 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | sleeves and trousers seen full size 3 Dec |
+| 10 | Talking rock strength 3; keeps "eye contact" with the person it speaks to (Sam, 30 Nov). | screen faces her in every still; strength seen in stills only, not in motion |
+| 11 | Rocks towards the listener to speak, back between words (Sam: Y). | leans in at lines in stills; the back-and-forth is in dwp-screen talk-test, not re-watched in this film |
+| 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | lines 1-12 word for word (screencheck 13 of 13) |
+| 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | chat 11: bin on her left, drop seen at full size |
 
 ## Script (line numbers used in code)
 1 WC: So you describe yourself as disabled and you want to make a claim.
@@ -99,27 +201,6 @@ monitor, the bin on her far side. Singles front-on (rule 38), each looking just 
 
 Rehearsal clips sent: the talking-rock test, 30 Nov (review/dwp-screen/talk-test.mp4); the note-into-bin clip comes after the board.
 
-## Sam's notes on the seated screen (30 Nov)
-S1 (close-up of my hand-built legs): "Please ensure it has legs/butt/lower body compliant with our up to date sitting
-kit." S2: "The legs are broken in every way and are not fine." FIXED: the legs are now the sitting kit's own
-(views.seated_lower on sitting.pose 'upright'), the lid stands over the hips like a body, the lap in front.
-Why nobody saw it: the kit search at the start listed "Seated lower body as one shape (R7)" and I built my own legs
-anyway, then judged them by eye ("reads seated"). The second break: moving the kit's pose under the screen also moved
-the knee poles (directions, not points), so the knees bent to the floor. Lessons: (1) a body part the catalogue
-already has is never hand-built (rule 28); (2) only points are moved, never directions; (3) before sending a seated
-drawing, compare it side by side with the kit's own seated person at the same view.
-
-S3 (30 Nov, Sam's close-up of seated-test-2, "Explain why this is fine"): it is NOT fine; I sent it as fixed after
-judging at phone size only (Seeing like Sam point 1 skipped). Faults, all open, FIRST JOB of the next chat:
- a. the R7 bottom shows as a lump left of the thighs (no torso hides it: the lid is thin);
- b. a stray line across the near thigh and a triangle of seat between the thighs (thighs not joined);
- c. the far knee hangs lower than the near one, like a dropped bag (knees not level);
- d. shoes are shapeless black blobs;
- e. the chair's front tube and the legs cross confusingly (what is in front of what).
-Order: draw the kit's own seated person (sitting.pose 'upright', views.person) at yaw 35 beside the screen, same
-scale; faults the kit also has are fixed IN THE KIT (kittest); mine (a: hide or trim the bottom behind the lid's
-depth; c: level knees) fixed in dwp_screen; then look at every meeting point at full size before any send.
-
 ## Sam's answers (30 Nov): Y to all
 1 the coach looks at the screen once, on "Mr .Gov"; 2 "I am very damaged" quiet and sincere; 3 the page never changes;
 4 the note is handwritten, lines too small to read; 5 shots as planned plus a two-shot before the questions (1b).
@@ -152,3 +233,17 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 11 | screen | two-shot | - | arms drop | the drop |
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)
+- Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
+- Chat 11: DONE the drop fix: bin now at coach_pt(0.1,-0.5) (her left, toward camera), HAND='L'. Frames 48.6-51.0 checked at full size: reach, drop falls into the bin in view; looks clean. Next: screencheck, critique pack, pre-flight, offer animatic.
+- Chat 11 end: screencheck 13 of 13; kit tests on limbs.install: 27, only huw_closed_mouth_level and disgraced_animatic3_beats red (both old, other films, not marked yet: `kitmarks.py mark`). Pre-flight REFUSES, still to do (next chat, Sonnet): tick the 11 blank brief rows; SHOT_MARKS {shot:[who]}; KEEP_CLEAR (captions only; Sam said no Hook Text, so ask the checker to accept that: it still demands HOOK); phone-size look at each body move (`posecheck.py look FILM T` then `seen`), about 20 moves; HEAD LIFE for the screen (rule 74); a rough sheet of the coach (`rough.py sheet`, send, `sent`). Then offer the animatic.
+
+## Record (pre-flight reads these lines here; never archive them)
+- Pose looked at: screen, close-up | 32.50 s | phone size, 03 Dec: leans right in, both hands open, reads as pleading
+- Pose looked at: screen, single | 17.40 s | phone size, 03 Dec: tips in with one hand up; the shrug with palms out reads at 21.5
+- Pose looked at: coach, single | 15.20 s | phone size, 03 Dec: hands on the keys, mouth moving, reads as typing and bored
+- Pose looked at: screen, two-shot 1b | 9.00 s | phone size, 03 Dec: leans forward, one hand lifted, reads as hopeful
+- Pose looked at: coach, two-shot 1b | 9.00 s | phone size, 03 Dec: hands on the keys, reads as typing
+- Pose looked at: screen, two-shot | 44.50 s | phone size, 03 Dec: tips in with hands pressed, holds the note out, arms drop, slumped: each reads at phone size
+- Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size

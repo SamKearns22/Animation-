@@ -12,7 +12,7 @@
    "src": "app",
    "stage": "Milburn screenplay",
    "model": "opus",
-   "cost": 1.7,
+   "cost": 1.14,
    "usd": 4.155,
    "steps": 68,
    "hist_k": 203,
@@ -70,7 +70,7 @@
    "src": "app",
    "stage": "Milburn chat 2",
    "model": "opus",
-   "cost": 2.71,
+   "cost": 1.82,
    "usd": 6.646,
    "steps": 92,
    "hist_k": 256,
@@ -128,7 +128,7 @@
    "src": "app",
    "stage": "Milburn chat 3 (moves)",
    "model": "opus",
-   "cost": 3.17,
+   "cost": 2.12,
    "usd": 7.755,
    "steps": 130,
    "hist_k": 236,
@@ -192,7 +192,7 @@
    "src": "app",
    "stage": "Milburn chat 4",
    "model": "opus",
-   "cost": 1.28,
+   "cost": 0.86,
    "usd": 3.134,
    "steps": 59,
    "hist_k": 166,
@@ -244,7 +244,7 @@
    "src": "app",
    "stage": "Milburn chat 5",
    "model": "opus",
-   "cost": 3.61,
+   "cost": 2.42,
    "usd": 8.846,
    "steps": 136,
    "hist_k": 299,
@@ -302,7 +302,7 @@
    "src": "app",
    "stage": "Milburn chat 6",
    "model": "opus",
-   "cost": 2.84,
+   "cost": 1.9,
    "usd": 6.948,
    "steps": 92,
    "hist_k": 261,
@@ -359,7 +359,7 @@
    "src": "app",
    "stage": "Milburn chat 7",
    "model": "opus",
-   "cost": 2.39,
+   "cost": 1.6,
    "usd": 5.858,
    "steps": 71,
    "hist_k": 224,
@@ -400,6 +400,108 @@
    }
   },
   {
+   "date": "2026-11-17",
+   "chat": "5c55685c",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.28,
+   "src": "estimate",
+   "sid": "session_01GznaATzhErD14VUm51iY4k",
+   "steps": 14,
+   "hist_k": 113,
+   "kinds": {
+    "film-file search": 1.9,
+    "tool search": 10.8,
+    "other": 87.3
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 11,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "other": 2,
+     "film notes": 7,
+     "shared:preflight.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "chat": "ce8f146c",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.98,
+   "src": "estimate",
+   "sid": "session_01GznaARwPjyVgxbyunDVnSs",
+   "steps": 91,
+   "hist_k": 195,
+   "kinds": {
+    "film-file search": 5.6,
+    "tool search": 8.8,
+    "page.py": 0.5,
+    "routine": 1.9,
+    "renders": 0.5,
+    "pictures": 1.8,
+    "other": 81.0
+   },
+   "calls": {
+    "film-file search": 16,
+    "tool search": 34,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 9,
+    "renders": 1,
+    "pictures": 4,
+    "other": 25
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 1,
+     "miss": 4,
+     "after show": 11
+    },
+    "other": {
+     "other": 7,
+     "shared:handover.py": 1,
+     "film notes": 3,
+     "shared:preflight.py": 7,
+     "guides": 2,
+     "shared:people_parts.py": 1,
+     "shared:ad_vanced_notice_cast.py": 1,
+     "shared:patriots4_cast.py": 2,
+     "shared:mouths.py": 3,
+     "shared:film_engine.py": 1,
+     "shared:plan.py": 2,
+     "shared:blessed.py": 1,
+     "shared:hookcheck.py": 1,
+     "shared:finish.py": 1,
+     "shared:follow_line.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true
+   }
+  },
+  {
    "notes": 0,
    "repeats": [],
    "round": null,
@@ -409,7 +511,7 @@
    "src": "app",
    "stage": "Milburn chat 9",
    "model": "opus",
-   "cost": 3.74,
+   "cost": 2.5,
    "usd": 9.156,
    "steps": 98,
    "hist_k": 267,
@@ -471,7 +573,7 @@
    "src": "app",
    "stage": "Milburn chat 10",
    "model": "opus",
-   "cost": 3.24,
+   "cost": 2.17,
    "usd": 7.938,
    "steps": 123,
    "hist_k": 241,
@@ -527,7 +629,7 @@
    "src": "app",
    "stage": "Milburn animatic update (chat 11)",
    "model": "opus",
-   "cost": 2.73,
+   "cost": 1.82,
    "usd": 6.679,
    "steps": 122,
    "hist_k": 244,
@@ -579,7 +681,7 @@
    "src": "app",
    "stage": "Milburn chat 12",
    "model": "sonnet",
-   "cost": 0.48,
+   "cost": 0.32,
    "usd": 1.174,
    "steps": 40,
    "hist_k": 125,
@@ -629,7 +731,7 @@
    "src": "app",
    "stage": "Milburn chat 13",
    "model": "sonnet",
-   "cost": 2.25,
+   "cost": 1.5,
    "usd": 5.508,
    "steps": 117,
    "hist_k": 244,
@@ -683,7 +785,7 @@
    "src": "app",
    "stage": "Milburn chat 14",
    "model": "sonnet",
-   "cost": 0.13,
+   "cost": 0.09,
    "usd": 0.313
   },
   {
@@ -696,7 +798,7 @@
    "src": "app",
    "stage": "Milburn chat 15",
    "model": "sonnet",
-   "cost": 0.52,
+   "cost": 0.35,
    "usd": 1.284
   },
   {
@@ -709,7 +811,7 @@
    "src": "app",
    "stage": "Milburn chat 16",
    "model": "sonnet",
-   "cost": 0.11,
+   "cost": 0.08,
    "usd": 0.276
   },
   {
@@ -722,7 +824,7 @@
    "src": "app",
    "stage": "Milburn chat 17",
    "model": "sonnet",
-   "cost": 0.05,
+   "cost": 0.03,
    "usd": 0.118
   },
   {
@@ -735,8 +837,56 @@
    "src": "app",
    "stage": "Milburn chat 18",
    "model": "sonnet",
-   "cost": 1.9,
+   "cost": 1.27,
    "usd": 4.654
+  },
+  {
+   "date": "2026-11-18",
+   "chat": "a3a53ca2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.34,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZmTrSU4NvegQyvBnB",
+   "steps": 28,
+   "hist_k": 126,
+   "kinds": {
+    "film-file search": 4.8,
+    "tool search": 10.4,
+    "renders": 2.5,
+    "pictures": 5.2,
+    "other": 77.1
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 14,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 4,
+    "other": 4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 4
+    },
+    "other": {
+     "other": 6,
+     "film notes": 3,
+     "shared:finish.py": 1,
+     "guides": 1,
+     "shared:halo_story.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:hook_text.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false
+   }
   }
  ],
  "checks": {
@@ -1091,6 +1241,26 @@
   {
    "at": "2026-11-20T12:35+00:00",
    "faults": 61
+  },
+  {
+   "at": "2026-12-03T07:32+00:00",
+   "faults": 12
+  },
+  {
+   "at": "2026-12-03T07:33+00:00",
+   "faults": 12
+  },
+  {
+   "at": "2026-12-03T07:34+00:00",
+   "faults": 12
+  },
+  {
+   "at": "2026-12-03T07:34+00:00",
+   "faults": 12
+  },
+  {
+   "at": "2026-12-03T07:35+00:00",
+   "faults": 12
   }
  ],
  "stages": [

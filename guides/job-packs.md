@@ -59,6 +59,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
 - At the end: each new thing that passed the critique gets a row in the catalogue's "Passed the critique".
+- **Every picture for Sam carries the paper look (rule S7, Sam 3 Dec):** `house_look.for_sam` on the whole frame, then crop (a film's `still()`); checks read the clean frame.
 
 ## Notes round (Opus, medium): Sam's notes, fixes, clips
 - **First, the one-page fix pack, `guides/fix-pack.md`** (cost-spike fix 4, Sam's Y, 27 Nov): each note marked
@@ -102,6 +103,9 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   film posted after Open Wounds is checked against the 27 Nov estimate (notes/cost-spike-fix.md, "Estimate to check"):
   its real cost against what was said, told to Sam plainly, the film called by its title. `handover.py end` flags it
   until the notes carry "## Estimate checked" (estimate_faults).
+- The film's end (Sam asks for its lessons, `kitfilm.py lessons FILM`): it also rebuilds the numbers in
+  `notes/process-breakdown.md` (`costbook.py`); a new film or job it names goes into `notes/ledger/kinds.tsv`; recheck
+  each RECHECK rating by judgement (change the page, or leave `<!-- kept: stage N RATING -->`), send Sam the file.
 
 ### My accounts (Sam, 26 Oct)
 - Channel and brand name on every platform: **CranbriJoos**. TikTok (main platform): `www.tiktok.com/@cranbrijoos`.
@@ -109,6 +113,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   the beaver's face); every Short's description and pinned comment points back to the TikTok link.
 
 ## A tool job (Opus, high to design; medium to build)
+- Its cost is process work (Sam, 2 Dec): `ledger.py appcost JOB COST_USD --stage process`, never under a film.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the job's own section in `notes/next-jobs.md`; the tool's MAP; `source/kittests.py` for its tests.
 - Bite: 86, 13, 85. Every tool gets a kittest; its rule's check column names it (on Sam's yes).

@@ -76,7 +76,8 @@ def _failed():
         txt = open(KITLOG, encoding='utf-8', errors='replace').read()
     except OSError:
         return set()
-    return set(re.findall(r'^FAIL (\w+)', txt, re.M)) if 'kittests:' in txt else set()
+    import kitmarks                                 # a known red (one KNOWN line) is still not a pass
+    return {n for n, _ in kitmarks.reds(txt)} if 'kittests:' in txt else set()
 
 
 def faults(data=None, book=None, claude=None, tests=None, failed=None):

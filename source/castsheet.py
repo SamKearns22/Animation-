@@ -127,6 +127,14 @@ def measures(a, b, cols, href, near=38.0):
             continue
         ys = np.nonzero(m)[0]                     # the colour's own body: 2nd to 90th percentile of its rows
         top, bot = np.percentile(ys, 2), np.percentile(ys, 90)   # (stray ink-edge greys and a far-off speck
+        # ... but a real part of it lower down (the hands under a face: Huang chat 2, the hands 11% of his skin
+        # from the front and 10% turned, either side of the 90th row, read as "the skin runs 0.52, 0.17 turned")
+        # reaches its bottom: a piece of at least 2% of the colour, never a speck, counts whole
+        import cv2
+        nc, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+        for j in range(1, nc):
+            if st[j, cv2.CC_STAT_AREA] >= 0.02 * n:
+                bot = max(bot, st[j, cv2.CC_STAT_TOP] + st[j, cv2.CC_STAT_HEIGHT] * 0.9)
         rows = np.array([top, bot])                              #  never stretch it)
         out.append(dict(top=(h - rows[0]) / href, bottom=(h - rows[1]) / href, share=n / total))
     return out
@@ -738,6 +746,8 @@ def seated_look_faults(film, who=None, cast=None, force=False, raw=False):
                     sp = dict(sp0, trousers=R7_TEST_TROUSERS)
                     if force and not raw:
                         sp['seat_r7'] = True
+                    if not sp.get('seat_solid'):
+                        sp['seat_old'] = True       # this check looks at the old flat legs on purpose
                     if raw:
                         sp.pop('seat_r7', None)
                     s_ = 0.5 * sp['height'] / 1.75

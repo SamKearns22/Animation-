@@ -233,10 +233,20 @@ def lookups(film, notes_dir=None, faces=None, launch_fn=None):
            'the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)']
     if not brief:
         out.append(f'- no brief checklist in the notes yet: write it, then `python3 source/kitfilm.py lookups {film}`')
-    for w in brief:
-        rows = catalogue.find(w, 2, least=2)
-        found = '; '.join(f'{what[:80]} [{where[:60]}]' for _, what, where in rows) or 'nothing in the kit fits: NEW (or a plain moment, nothing to build)'
-        out.append(f'- "{w[:70]}": {found}')
+    for w in brief:                       # tool job, 2 Dec: short phrases per line, acting lines skipped
+        got = catalogue.lookup(w, 1)
+        if got == 'acting':
+            out.append(f'- "{w[:70]}": acting only: the acting list (the moves kit), nothing to look up')
+            continue
+        if not got:
+            continue                                        # a line naming nothing to build or act (sound, rules)
+        found, seen = [], set()
+        for ph, rows in got:
+            if rows and rows[0][1] in seen:
+                continue
+            seen |= {rows[0][1]} if rows else set()
+            found.append(f'{ph}: {rows[0][1][:70]} [{rows[0][2][:50]}]' if rows else f'{ph}: {catalogue.NOTHING}')
+        out.append(f'- "{w[:70]}": ' + '; '.join(found[:4]))
     for name, fronts, picked in people_filed(' '.join(brief), faces):
         if picked:
             out.append(f'- {name}: Sam\'s pick is on file (references/faces/{name}/pick): KNOWN')
@@ -284,6 +294,11 @@ def lessons(film, sid=None, path=None, run_fn=None):
     _add(_norm(film), 'end', sid or sid_now(), path)
     if run_fn is None:
         print('\n'.join(_health(film)))          # R14: the tool report at the film's end too, with its kit tests
+        try:                                     # Sam's Y, 2 Dec: the process breakdown's numbers at each film's end
+            import costbook
+            print('\n'.join(costbook.rebuild()))
+        except Exception as e:
+            print(f'BROKEN (costbook): the process breakdown\'s numbers could not be rebuilt ({e})')
     return ok
 
 

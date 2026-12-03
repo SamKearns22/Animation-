@@ -254,6 +254,8 @@ SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)
 # default for new poses since 26 Nov) was switched on film by film in SEAT_BODY, nothing put a new film on it, and no
 # check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
 # a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
+BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5',
+              'protest-tiers')   # films before the solid bob (2 Dec) keep their old bobs
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -731,7 +733,7 @@ def _fact(d, key, val, people):
         if 'thick' in parts[1:]:                   # Milburn (17 Nov): thick rectangular frames, the first thing seen
             d['glasses_thick'] = True
     elif key in ('freckles', 'lashes'):
-        d[key] = True
+        d[key] = 'lid' if key == 'lashes' and parts and parts[0] == 'lid' else True   # 'lashes: lid' (DWP'd chat 7)
     elif key == 'piercings':                       # Milburn note 2 (17 Nov): silver, front head
         got = [w for w in parts if w] or ['brow', 'lip', 'nose']
         bad = [w for w in got if w not in ('brow', 'lip', 'nose')]
@@ -841,6 +843,8 @@ def person(d):
         sp['glasses'] = True
     if d.get('lashes'):
         sp['lashes'] = True
+        if d['lashes'] == 'lid':
+            sp['lash_lid'] = True
     fc = dict(m=dict(d.get('face_m', {})), iris=d.get('eyes', (70, 60, 50)), lip=d.get('lips', (190, 120, 110)),
               brow=sp['brow_c'], hair='crop' if style == 'short' else style, turned=style)
     for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('beard', 'beard'), ('freckles', 'freckles'),
@@ -994,6 +998,14 @@ def load(film):
             seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
+    if film not in BEFORE_BOB:                    # DWP'd (Sam's 1 Y, 2 Dec): a new film's bob is the solid 3D bob
+        for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
+            if sp.get('kit_face', {}).get('hair') == 'bob':
+                sp['kit_face']['hair_solid'] = True
+    if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
+        for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
+            if not sp.get('seat_solid'):
+                sp['seat_old'] = True
     return out
 
 
@@ -1029,14 +1041,15 @@ def _extras():
     import people_parts as PP
     import people_famous as PF
     return {'wig': ('head', PP.wig_head), 'robe': ('torso', PP.robe_torso), 'officer': ('torso', PP.officer_torso),
-            'open shirt': ('torso', PF.open_shirt), 'crucifix': ('torso', PF.crucifix), 'scarf': ('torso', PF.scarf),
+            'open shirt': ('torso', PF.open_shirt), 'crucifix': ('torso', PF.crucifix), 'lanyard': ('torso', PF.lanyard), 'scarf': ('torso', PF.scarf),
             'zip': ('torso', PF.zip_top), 'tracksuit': ('torso', PF.tracksuit_top), 'open collar': ('torso', PP.collar_torso),
             'flowers': ('torso', PP.flowers_torso), 'crest': ('torso', PP.crest_torso),
             'skirt': ('torso', PP.skirt_torso), 'palms': ('torso', PP.palms_torso),
             'biker': ('torso', PP.biker_torso), 'unicorn': ('torso', PP.unicorn_torso),
             'scoop': ('torso', PP.scoop_torso), 'headphones': ('torso', PP.headphones_torso),
             'vest': ('torso', PP.vest_torso), 'tank': ('torso', PP.vest_torso),
-            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso)}
+            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso),
+            'leather': ('torso', PF.leather_top)}
 
 
 def turned():
@@ -1045,14 +1058,14 @@ def turned():
     import people_parts as PP
     import people_famous as PF
     return {'robe': dict(back=PP.robe_back), 'officer': dict(back=PP.officer_back), 'open shirt': dict(back=None),
-            'crucifix': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
+            'crucifix': dict(back=None), 'lanyard': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
             'open collar': dict(back=None, own={'three': PP.collar_three}), 'flowers': dict(back=PP.flowers_torso),
             'crest': dict(back=None), 'skirt': dict(back=PP.skirt_torso), 'palms': dict(back=PP.palms_torso),
             'biker': dict(back=PP.biker_back), 'unicorn': dict(back=None),
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
             'vest': dict(back=PP.vest_back, own={'side': PP.vest_side}),
             'tank': dict(back=PP.vest_back, own={'side': PP.vest_side}),
-            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None)}
+            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back)}
 
 
 def pieces(sp):
@@ -1100,7 +1113,7 @@ def _head_parts():
 
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
-          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern')
+          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather')
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 
