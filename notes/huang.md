@@ -1,21 +1,20 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, chat 3: cast v5 sent to Sam, waiting on his answer)
-- Sent cast v5 (review/huang/huang-cast-v5.jpg, paper look): his hair truer to the photos (note 14). Asked 1 = Y/N
-  on the hair; 2 again (after this: 1 the screenplay, 2 keeping finished films safe from later drawing-code changes).
-  Sam's answer comes back to this chat (chat 3).
-- Chat 3 built (notes 15-19): parting, sweep, wave, fullness, tufts, flicks on the solid cut (hair3d 'swept_side');
-  a person turned left keeps the parting's side; hairfit.py fits the cut to his hair traced off the photos; Sam's
-  photo-beside-cartoon sheet (hairfit.cast_sheet). Frozen copy renewed (frozen.py status: same).
-- Kit tests green: solid_haircut, grin_small_same, solid_bob, hairline_not_below_forehead, hair_fits_photos (new),
-  parting_keeps_its_side (new). Fresh-eye critique not run: it reads a film's own code; this film has none yet.
+## Where things stand (3 Dec, end of chat 3; chat 4 next: Opus, high effort, rebuild his hair)
+- Sam on cast v5: the hair reads as "a little old lady's haircut", no parting, no swept-back look (note 20). Sam
+  chose 1: rebuild in a fresh chat from note 20's four points, each with a check before Sam sees it.
+- Chat 4: (a) tight sides and back, combed back close (no fullness or out-turned flicks low on the sides); (b) the
+  parting SHOWS: a gap on his right with hair falling away each side; (c) the top swept back and across to his
+  left in one thick wave, the strand lines following it, a low ridge at the front; (d) a wedge: tall front,
+  highest on his left, narrow sides, bare temples. A check per point (direction of the lines, the parting's gap,
+  side width against the top), then hairfit's outline. Then cast v6 (hairfit.cast_sheet), Y/N, and question 2 again
+  (1 the screenplay, 2 keeping finished films safe from later drawing-code changes). Estimate: about 3% of a week.
+- Chat 3 built (notes 15-20): hair3d 'swept_side' (parting, sweep, bumps, tufts, flicks, mirrored for a left turn),
+  hairfit.py (photo tracing, the sheet); kittests hair_fits_photos, parting_keeps_its_side; frozen copy renewed.
 - Still red from before (notes 4-6, 11); finished-films count 35 against a saved 34 (as on 46aa03b9, not this chat).
 - Branches named, not merged (logs, settings tries): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. dwpd-animatic: DWP'd's.
-- Open rule requests: none.
-- finder reach: hair3d.py (named by the handover). finder reach: facehouse_c.py (one cut name, found from hair3d).
-  finder reach: huang_hair3d.py (frozen.py writes it). finder reach: hairfit.py (new this chat, written not found).
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. Open rule requests: none.
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)

@@ -1172,6 +1172,18 @@
     ],
     "base_pct": 13.0
    }
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "105f9f64",
+   "model": "opus",
+   "stage": "cast",
+   "round": null,
+   "cost": 2.49,
+   "notes": 1,
+   "repeats": [
+    "hair: parting and sweep not reading, an old lady's cut | a check on the hair's direction, the parting's gap and side width, not only its outline"
+   ]
   }
  ],
  "checks": {},
