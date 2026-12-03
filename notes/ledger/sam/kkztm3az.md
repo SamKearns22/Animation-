@@ -27,3 +27,8 @@ Evidence first please.
 ### 2026-12-03T16:24:59
 Delete the check entirely. I don't see what it does for us.
 
+### 2026-12-03T16:26:23
+Open a new chat for DWP acting notes.
+
+Recent films have struggled on this stage and I think implementing acting needs firming up as a process. But for now, open the chat, explain how you will implement the acting notes for each character.
+
