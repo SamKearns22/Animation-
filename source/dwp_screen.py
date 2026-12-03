@@ -201,36 +201,43 @@ def _perspective_coeffs(src, dst):
 
 
 # ------------------------------------------------------------------------------------------------ arm poses
-# per side (sx = -1 our left in the front view, +1 our right): shoulder, elbow, wrist in the lid's frame
+# per side (sx = -1 our left in the front view, +1 our right): shoulder, elbow, wrist in the lid's frame. Each shoulder
+# sits ON the lid's side edge, its round top against the black side (Sam, 2 Dec: "the arms should come forward and
+# attach to the black screen side itself. Currently they are behind the screen and liable to clip through it"; they
+# started 14 inside the edge, behind the lid). Drawn after the lid when they come towards us (draw); arm_faults
+ARMS_FRONT = True        # from the front the arms are drawn over the lid (False: behind it, as before 2 Dec)
+SH_X = HW + 34             # the arm (w 31: about 70 units across) touches the side with its inner edge, never over the page
+
+
 def _pose_down(sx):
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 46), 440, 24), (sx * (HW + 52), 596, 76)
+    return (sx * SH_X, 250, 0), (sx * (HW + 46), 440, 24), (sx * (HW + 52), 596, 76)
 
 
 def _pose_open(sx):          # palms out at waist height: 'what can I do?'
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 70), 430, 40), (sx * (HW + 210), 360, 80)
+    return (sx * SH_X, 250, 0), (sx * (HW + 70), 430, 40), (sx * (HW + 210), 360, 80)
 
 
 def _pose_up(sx):            # both hands up beside the top corners: the panicked 'I've been hacked'
-    return (sx * (HW - 14), 230, 0), (sx * (HW + 150), 120, 30), (sx * (HW + 190), -40, 50)
+    return (sx * SH_X, 230, 0), (sx * (HW + 150), 120, 30), (sx * (HW + 190), -40, 50)
 
 
 def _pose_hips(sx):          # fists on the lid's bottom corners: indignant
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 140), 370, -20), (sx * (HW + 8), 420, 30)
+    return (sx * SH_X, 250, 0), (sx * (HW + 140), 370, -20), (sx * (HW + 8), 420, 30)
 
 
 # the talking rock's strengths (degrees the lid tips towards us about its bottom edge): Sam picks a number
 LEAN = {1: 5, 2: 10, 3: 14, 4: 18, 5: 22, 6: 26}
 
 def _pose_lap(sx):          # seated, hands resting on the thighs (drawn in front of the screen)
-    return (sx * (HW - 14), 230, 0), (sx * (HW + 40), 400, 40), (sx * 150, LAP - 20, 110)   # hands resting on the seat beside the thighs, under the page
+    return (sx * SH_X, 230, 0), (sx * (HW + 40), 400, 40), (sx * 150, LAP - 20, 110)   # hands resting on the seat beside the thighs, under the page
 
 
 def _pose_chest(sx):        # both hands pressed to its chest: over the page's middle (line 2, "serious")
-    return (sx * (HW - 4), 250, 0), (sx * (HW + 30), 420, 110), (sx * 90, 370, 120)   # on the page's blank lower half
+    return (sx * SH_X, 250, 0), (sx * (HW + 30), 420, 110), (sx * 90, 370, 120)   # on the page's blank lower half
 
 
 def _pose_note(sx):         # holding the note out to her with both hands (line 10)
-    return (sx * (HW - 14), 250, 0), (sx * (HW + 60), 380, 80), (sx * (HW + 200), 330, 220)   # out to her (far hand)
+    return (sx * SH_X, 250, 0), (sx * (HW + 60), 380, 80), (sx * (HW + 200), 330, 220)   # out to her (far hand)
 
 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
@@ -488,11 +495,12 @@ class Rig:
                 self._arm(p, -1)
                 if self.pose_r in FRONT_POSES:     # far arm crossing in front of the screen: over it, after
                     self._arm(p, 1)
-            else:                                  # front and back: legs, then arms tucked behind the lid's sides
-                for sx in (-1, 1):
+            else:                                  # front and back: legs, then the arms on the lid's sides (in front
+                for sx in (-1, 1):                 # of it from the front: they come forward; behind it from behind)
                     if not self.seated:
                         self._leg(p, sx)
-                front = [sx for sx in (-1, 1) if (self.pose_r if sx > 0 else self.pose) in FRONT_POSES]
+                facing = ARMS_FRONT and math.cos(math.radians(self.yaw)) > 0
+                front = [sx for sx in (-1, 1) if facing or (self.pose_r if sx > 0 else self.pose) in FRONT_POSES]
                 for sx in (-1, 1):
                     if sx not in front:
                         self._arm(p, sx)
@@ -552,6 +560,42 @@ def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
         n, depth = 0, 0
     faults = ['waist gap: %d columns show background under the screen (up to %d dots)' % (n, depth)] if n else []
     return depth, n, faults
+
+
+def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62):
+    """Sam, 2 Dec: "the arms should come forward and attach to the black screen side itself. Currently they are
+    behind the screen and liable to clip through it." Measured on the picture (drawn with and without arms, with and
+    without the lid): seen from the front half (the page towards us), none of an arm may be hidden behind the lid;
+    from every side, each arm seen must touch the lid (its shoulder on the lid's side, never floating free). Returns
+    the faults."""
+    from scipy import ndimage
+
+    def pic(arms=True, lid=True):
+        r = Rig(yaw, lean, pose, seated=seated)
+        if not arms:
+            r._arm = lambda p, sx: None
+        if not lid:
+            r._lid = lambda p: None
+        img = Image.new('RGBA', (int(1300 * k), int(1300 * k)), (238, 234, 226, 255))
+        r.draw(img, Cam(650 * k, 620 * k, k))
+        return np.asarray(img.convert('RGB')).astype(int)
+    full, noarm, nolid, bare = pic(), pic(arms=False), pic(lid=False), pic(arms=False, lid=False)
+    arm = np.abs(nolid - bare).sum(-1) > 40
+    seen = np.abs(full - noarm).sum(-1) > 40
+    lid = ndimage.binary_fill_holes(np.abs(noarm - bare).sum(-1) > 40)
+    out = []
+    if math.cos(math.radians(yaw)) > 0.2:
+        inner = ndimage.binary_erosion(arm, iterations=4)     # the arm's own fill (its black outline on the black
+        hid = int((inner & ~seen & lid).sum())                # frame changes nothing: not a hidden arm)
+        if hid > 0.01 * max(1, arm.sum()):
+            out.append('arms behind the screen: %d%% of the arms hidden by it' % round(100 * hid / arm.sum()))
+    near = ndimage.binary_dilation(lid, iterations=3)
+    lab, n = ndimage.label(seen)
+    for i in range(1, n + 1):
+        part = lab == i
+        if part.sum() > 200 * k * k and not (part & near).any():
+            out.append('arm off the screen: an arm seen not touching it')
+    return out
 
 # ------------------------------------------------------------------------------------------------ the sheet
 def sheet(out):

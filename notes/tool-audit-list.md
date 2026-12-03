@@ -280,7 +280,8 @@ Leave (580; the start-up lists only the last 7 days; deleting is hard to undo).
 
 ## The stages
 1. **This chat:** A's 55 files, the regress tool, and their kit list rows and catalogue entries -> `store/`.
-   Proof: kit tests as before; DWP'd draws the same; last 5 freeze check.
+   DONE 2 Dec: kit tests the same before and after (301 pass; the same 13 already failing); DWP'd 0 pixels
+   differ; last 5 freeze check ok; freeze count not risen.
 2. Lift the old-film pieces the kit still loads (B) into kit files, pixel for pixel; then B and the old sides of
    the switches -> store.
 3. C, the guide sections, the finished notes, the pictures.

@@ -270,8 +270,9 @@ def draw(img, text, ss=None, base=None):
     from PIL import Image, ImageDraw
     if ss is None:
         import sys
-        B = sys.modules.get('burnham')
-        ss = B.SS if B else 1
+        B = sys.modules.get('burnham')            # finished films: as they were drawn
+        ss = B.SS if B else max(1, round(img.size[0] / 1080))   # new films: the picture's own scale (tool audit, 3 Dec:
+        # the template's captions came out small and at the top once it stopped loading Burnham's film file)
     f = _font(ss)
     rs = rows(text, ss)
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))

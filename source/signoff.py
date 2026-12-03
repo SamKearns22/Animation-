@@ -328,8 +328,8 @@ def slurp():
     """Sam's slurp, cleaned like the voices, trimmed to the slurp alone, at a natural level; and how far the juice
     has climbed at each moment of it (its loudness added up), so the juice rises at the pace of the sound."""
     if not _slurp:
-        import mossad_audio as MA
-        from burnham_film import load, SR
+        import audiokit as MA
+        from audiokit import load, SR
         x = MA.denoise(MA.dehum(load(SLURP)))
         st = MA.speech(x) or [(0.0, len(x) / SR)]
         a, b = st[0]                                                       # the slurp alone (the later sound was noise)
