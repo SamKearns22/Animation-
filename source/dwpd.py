@@ -527,7 +527,7 @@ def frame(name='two', t=0.0):
 
     # the bin is behind the desk's near edge from this camera: once her hand is down over it the desk hides the hand
     # and the top of the sheet, and the sheet's foot shows below the desk's edge going into the bin (drawn before the desk)
-    behind = False
+    behind = where == 'free' and t >= DROP - 0.6
 
     def put_note():
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))

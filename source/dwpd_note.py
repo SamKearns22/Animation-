@@ -222,7 +222,7 @@ def state(t, rig, rc, cam):
 CORNER = 2                       # the held sheet's far-right corner: nearest her
 REACH_IN = 0.6                   # seconds her hand takes from the keys to the corner
 CARRY_AT = 0.12                  # seconds after he lets go that the carry starts
-HAND_BIN_Y = 0.60                # metres: her hand over the bin, the sheet's foot just inside its rim
+HAND_BIN_Y = 0.80                # metres: her hand held out over the bin, above the desk top (it hides the rest from this camera)
 BACK_AT = 0.15                   # seconds after the drop that her hand starts back to the keys
 BACK_FOR = 0.5
 ARC = 55.0                       # picture dots the hand lifts on its way (reach, carry)
