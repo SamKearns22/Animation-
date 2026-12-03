@@ -233,19 +233,20 @@ def _pose_lap(sx):          # seated, hands resting on the thighs (drawn in fron
 
 
 def _pose_chest(sx):        # both hands pressed to its chest: over the page's middle (line 2, "serious")
-    return (sx * SH_X, 250, 0), (sx * (HW + 30), 410, 80), (sx * 150, 195, 50)   # flat on the page's middle
+    return (sx * SH_X, 250, 0), (sx * 280, 362, 70), (sx * 99, 194, 15)   # flat on the page's middle
 
 
-# The singles and the close-up fill the frame with the lid, so a hand out past its side is out of the picture: the
+# Chat 5 poses: each was searched against the screen acting check (screencheck.py) and the house arm rules
+# (elbow open past 45 degrees, no arm squashed, in front of the lid's face) in its own shot. The singles and the close-up fill the frame with the lid, so a hand out past its side is out of the picture: the
 # gestures there come FORWARD, in front of the page's lower corners, towards her (drawn after the lid)
 def _pose_explain(sx):      # one hand raised beside the lid, palm up, at the page's middle (line 4, "Well, I can-");
     # the film raises the hand on the side with room in the single (our left)
-    return (sx * SH_X, 250, 0), (sx * (HW + 120), 370, 70), (sx * (HW + 54), 180, 60)
+    return (sx * SH_X, 250, 0), (sx * 290, 340, 180), (sx * 250, 140, 230)
 
 
 def _pose_shrug(sx):        # small shrug, palms up and out: elbows in at its sides, forearms out just past its sides
     # (held close, not forward: forward, the far hand hid behind the lid; wide, the near one left the single)
-    return (sx * SH_X, 250, 0), (sx * (HW + 20), 420, 30), (sx * (HW + 84), 280, 50)
+    return (sx * SH_X, 250, 0), (sx * 209, 588, 42), (sx * 493, 317, 80)
 
 
 def _pose_plead(sx):        # both hands open, offered forward to her in front of the page's foot (line 8): the
@@ -256,7 +257,7 @@ def _pose_plead(sx):        # both hands open, offered forward to her in front o
 def _pose_note(sx):         # holding the note out to her with both hands (line 10): arms almost straight, the hands
     # close together in front of the page (a sheet of paper's width apart), forward along its facing, which is her side
     # (out to the sides, the near hand hid behind the lid in the two-shot and the hands were a metre apart)
-    return (sx * SH_X, 250, 0), (sx * 200, 330, 110), (sx * 60, 300, 200)
+    return (sx * SH_X, 250, 0), (sx * 222, 372, 184), (sx * 72, 338, 129)
 
 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
@@ -437,6 +438,15 @@ class Rig:
         B.arm(p, sh, el, wr, SHIRT, w=31)   # w=27 read thin beside the house legs (hunt 2)
         B.gesture_hand(p, el, wr, 'open', SKIN)
 
+    def arm_2d(self, sx):
+        """One arm's shoulder, elbow and wrist in the character's picture units, exactly as _arm draws them."""
+        j3 = self._arm3(sx)
+        sh, depth = _view(j3[0], self.yaw)
+        k = F / (F - depth) if abs(math.cos(math.radians(self.yaw))) > 0.8 else 1.0
+        f0 = _flat(j3[0], self.yaw)
+        el, wr = (tuple(a + (b - c) * k for a, b, c in zip(sh, _flat(q, self.yaw), f0)) for q in j3[1:])
+        return sh, el, wr
+
     def arm_in_front(self, sx):
         """Is this arm drawn over the lid (so a hand inside its outline still shows)? The same order as draw()."""
         if 45 <= self.yaw % 360 <= 135:
@@ -572,7 +582,7 @@ WAIST_BAND = 15         # units: the waist is the legs' dots this close under th
                         # narrow in to the waist on their own: not a gap)
 
 
-def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
+def waist_gap(yaw, lean=0.0, pose='lap', k=1.2, pose_r=None):
     """Sam, 2 Dec (the five-sides sheet on the bare seated kit): "Make sure the waist connects to the screen,
     currently there is a gap." Measured on the picture: drawn three times (whole; no legs; no legs and no lid), so the
     legs and the lid are each known dot by dot. A gap is the waist's top edge (the body within WAIST_TOP of its cut) seen open to the background
@@ -582,7 +592,7 @@ def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
     from scipy import ndimage
 
     def pic(legs=True, lid=True):
-        r = Rig(yaw, lean, pose, seated=True)
+        r = Rig(yaw, lean, pose, seated=True, pose_r=pose_r)
         if not legs:
             r._seated_leg = lambda p, sx: None
         if not lid:
@@ -615,7 +625,7 @@ def waist_gap(yaw, lean=0.0, pose='lap', k=1.2):
     return depth, n, faults
 
 
-def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62):
+def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62, pose_r=None):
     """Sam, 2 Dec: "the arms should come forward and attach to the black screen side itself. Currently they are
     behind the screen and liable to clip through it." Measured on the picture (drawn with and without arms, with and
     without the lid): seen from the front half (the page towards us), none of an arm may be hidden behind the lid;
@@ -624,7 +634,7 @@ def arm_faults(yaw, lean=0.0, pose='lap', seated=True, k=0.62):
     from scipy import ndimage
 
     def pic(arms=True, lid=True):
-        r = Rig(yaw, lean, pose, seated=seated)
+        r = Rig(yaw, lean, pose, seated=seated, pose_r=pose_r)   # pose_r: the other arm's pose (the film's rows)
         if not arms:
             r._arm = lambda p, sx: None
         if not lid:

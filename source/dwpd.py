@@ -156,7 +156,7 @@ def word_at(line, word):
 SCREEN_ROWS = [
     dict(line='1', body='still, hands in lap', still=True, arms=('lap', 'lap')),
     dict(line='2', lands='serious', tip=3, arms=('chest', 'chest'), rock=True, why='tips in, hands pressed to its chest'),
-    dict(line='3a', lands='questions', tip=2, why='leans forward, hopeful'),
+    dict(line='3a', lands='questions', tip=2, why='leans forward, hopeful', rest_next=True),
     dict(line='4', lands='Well', tip=3, arms=('explain', 'lap'), rock=True, why='one hand up to explain'),
     dict(line='5', frozen=True, why='hand frozen mid-air (seen at the cut back)'),
     dict(line='6', lands='problem', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
@@ -169,6 +169,16 @@ SCREEN_ROWS = [
 ROCK_HZ = 1.6           # the talk test's rock (Sam's Y, 30 Nov): in on a burst of words, back between them
 SAG = -7.0              # degrees back: sagging / slumped in the chair
 ARM_MOVE = 0.45         # seconds an arm change takes, arriving on its word
+# moves that go by way of a third pose: straight from the explaining hand to the shrug, the elbow folds flat halfway
+# (the house arm rule stops a render under 25 degrees); by way of the lap it stays above 45
+VIA = {('explain', 'shrug'): 'lap'}
+
+
+def _move(a, b, u):
+    via = VIA.get((a, b))
+    if not via:
+        return (a, b, u)
+    return (a, via, 2 * u) if u < 0.5 else (via, b, 2 * u - 1)
 
 
 def _ease(u):
@@ -194,6 +204,9 @@ def _keys():
             lean.append((w, W.LEAN[r['tip']], 0.8))
         if r.get('arms') and w is not None:
             arms.append((w - 0.05, r['arms'][0], r['arms'][1], ARM_MOVE))
+        if r.get('rest_next'):                       # hands back to the lap during the next line (off camera), so
+            nx = list(_L)[list(_L).index(r['line']) + 1]          # the next gesture starts from rest (chest to
+            arms.append((_L[nx]['start'] + 0.8, 'lap', 'lap', 0.6))   # explain direct folds the elbow to 1 degree)
         if r.get('sag'):
             lean.append((L['end'], SAG, 0.8 * (L['end'] - L['start'])))
             arms.append((L['start'] + 0.9, 'lap', 'lap', 0.7))
@@ -235,7 +248,7 @@ def screen_state(t):
             arm = (al, ar)
         elif t > t1 - dur:
             u = _ease((t - (t1 - dur)) / dur)
-            arm = tuple(a if a == b else (a, b, u) for a, b in zip(arm, (al, ar)))
+            arm = tuple(a if a == b else _move(a, b, u) for a, b in zip(arm, (al, ar)))
             break
         else:
             break

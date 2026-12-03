@@ -26,7 +26,13 @@
   sides), plead (both forward in front of the page's foot), chest and note redrawn (hands in front of the page).
 - Lessons kept (each first draft passed a moved-and-in-picture measure yet read wrong): pleading hands hung at the
   lap; the shrug's hands left the single; the note's hands sat a metre apart (one at the lid's corner); the chest hands sat at the lid's
-  foot. The kittest proves each is now flagged, and a row missing from SCREEN_ROWS.
+  foot. Then the bare seated chat's checks (arm_faults, waist_gap) and the house arm rule found
+  three elbows folded under 25 degrees, the note's far forearm squashed end-on, and two hands half-cut at the
+  frame's edge (the check had measured the wrist only): all now in screencheck (every frame on camera; EDGE 75),
+  poses searched against them, two moves routed by way of a third pose (dwpd.VIA). The kittest proves each is now
+  flagged, and a row missing from SCREEN_ROWS. Not this film's: five kit tests failing before this chat too
+  (head_moves_sized_from_distance, turned_heads_for_anyone, acting_at_milburn_standard, huw_closed_mouth_level,
+  disgraced_animatic3_beats).
 - For Claude: the screen's arm poses give directions only (upper arm 188, forearm 152) and the lean swings forward
   hands DOWN, so pose them high. The parallel bare-seated chat changes dwp_screen.py's waist: this chat changed only
   the poses, pose_of/is_front and Rig.marks.
