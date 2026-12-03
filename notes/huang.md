@@ -30,3 +30,5 @@
    square). Fixed with 'turn_dome' (the shell's top rounded); 'turn_prof' passes view settings per face.
 3. Lesson (3 Dec): a piece standing above the body's top edge (the stand collar from behind) was squeezed to a strip by
    the wrapping pen; leather_back draws its collar with the plain pen.
+4. Kit test head_moves_sized_from_distance fails on the main line BEFORE this chat's changes too (run on 3d335b9d,
+   3 Dec): not caused here; it needs its own look (head nods sized from distance), named for the next chat.
