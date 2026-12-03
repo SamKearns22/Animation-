@@ -2245,7 +2245,97 @@
    "cost": 2.18,
    "stage": "process",
    "account": "B",
-   "model": "opus"
+   "model": "opus",
+   "steps": 137,
+   "hist_k": 268,
+   "kinds": {
+    "tool search": 20.9,
+    "whole-file .py read": 0.6,
+    "page.py": 0.3,
+    "renders": 0.8,
+    "pictures": 6.4,
+    "reading chat records": 1.0,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "running checks and tools": 1.1,
+    "reading notes": 0.5,
+    "app tools (chats, files sent)": 0.5,
+    "tool lookups": 0.1,
+    "messages and reminders": 32.2,
+    "Claude's words (thinking and writing)": 29.0,
+    "start-up reading": 5.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 83,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 26,
+    "other": 26
+   },
+   "split": {
+    "usd": 9.3656,
+    "total": 9.3656,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 39.6,
+     "new writes": 32.1,
+     "Claude's words": 21.9,
+     "start-up floor": 6.4
+    },
+    "origins": {
+     "messages and reminders": 38.0,
+     "Claude's words": 34.2,
+     "result: pictures": 9.5,
+     "result: tool search": 9.2,
+     "start-up floor": 6.4,
+     "result: other": 1.3,
+     "result: whole-file .py read": 1.1,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "the app's notices and reminders": 25.3,
+     "thinking": 12.8,
+     "our hooks (start-up, checks after each step)": 12.4,
+     "looking at pictures": 9.5,
+     "writing code": 8.9,
+     "start-up reading (rules, tools, first files)": 6.4,
+     "commands": 6.1,
+     "writing notes": 5.0,
+     "reading notes": 4.6,
+     "reading kit code": 3.9,
+     "messages to Sam": 1.1,
+     "start-up and handover tools": 0.9,
+     "running checks and tools": 0.7,
+     "reading chat records": 0.7,
+     "tool lookups": 0.5,
+     "helper and chat prompts": 0.3,
+     "background-job notices": 0.2,
+     "git and saving": 0.2,
+     "reading guides": 0.2,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 7,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "notes/acting-learning.md",
+      2.3,
+      0.0434
+     ],
+     [
+      "source/handover.py",
+      0.7,
+      0.013
+     ]
+    ],
+    "base_pct": 11.0
+   }
   }
  ],
  "checks": {},
