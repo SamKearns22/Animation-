@@ -15,6 +15,22 @@
 - **Read:** the Build pack; "Chat 8", "The note move: plan", "Chat 7". **For Claude:** dwpd_note.py (state,
   held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
 
+## Chat 9 (3 Dec): Sam's framing note, the paper-look gate
+- Framing (Sam, 3 Dec): two-shot camera kept at Sam's angle, moved in the picture (dwpd_plan.TWO shift 105 right,
+  180 down; cam_of reads 'shift'). Measured over every two-shot frame: his widest arm 85 dots from the left (seated 99),
+  her chair 111 from the right, her hair at x 898 (buttons at 900). Closer (4%) pushed her hair into the buttons; an
+  orbit spoilt Sam's view. The desk's middle lands at about x 637, not 540: he is 1.5x her size, so the desk at 540
+  would cut his arm off the left edge. Tell Sam (not yet sent). Front floor 690 -> about 530 dots.
+- Sign moved left and up above her head (PL.SIGN x 0.75-2.35, y 2.15-2.6), north windows end at 0.55 (were 1.0);
+  readable at phone size. Screen single: the window now ends a little earlier behind the glass divider.
+- dwpd.framing_faults + look_checks (built; not yet proved on the old framing: Sam stopped the run to ask why every
+  note gets a check; question put to him, answer pending: 1 checks only for faults that can recur, 2 every note, 3 none).
+- Paper look gate built (Sam's S7 extension): humancheck.paper_faults refuses a still for Sam with no paper look
+  (names with diagram/chart/plain-ok pass); kittest paper_look_on_pictures_for_sam passes.
+- Shared-code kit tests (limbs.install): only huw_closed_mouth_level and disgraced_animatic3_beats red, both red before
+  chat 8 (notes/huang.md, notes/disgraced.md). views_d.person run: not read yet.
+- Branch named, not merged: claude/gracious-noether-h0n34l (the Huang chat, live).
+
 ## Chat 9: first jobs (from chat 8)
 - **Sam, 3 Dec (permanent rule, S7 extended):** "make sure that the paper filter that we use on our movies is present
   when you're building, so I can see how it affects the visuals and the colors." Done in chat 8: rulebook S7, rule
@@ -57,7 +73,7 @@
   them. Fix: only holes up to PINHOLE (40 dots) are filled. Check: solid_seat.painted_faults (cloth painted where
   the body is not); kittest legs_gap_see_through (fails on the old filling).
 - Sam's note (3 Dec): the coach's arms in three-quarter "do not look like one seamless body part. There is a clear
-  barrier between the shoulder and the torso." Two causes. (1) The desk is drawn between her body and her arms
+  barrier between the shoulder and the torso. If you look at our characters, they shouldn't be like that, because those lines don't exist in real life." Two causes. (1) The desk is drawn between her body and her arms
   (forearms on it); its 80-odd perforation holes pushed her jumper out of the arm's memory of the last 80 shapes,
   so the near arm joined nothing and kept its round cap (limbs.BIG_ONLY: the memory keeps only body-sized shapes).
   (2) Her far arm, drawn behind her, had the jumper's outline run over its shoulder top (views j['over']: dwpd

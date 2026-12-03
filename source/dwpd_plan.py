@@ -18,9 +18,13 @@ ROOMS = {'jobcentre': (-6.0, -4.5, 3.5, 4.0)}
 OPENINGS = {
     'west windows': dict(wall=('x', -6.0), span=(-2.0, 3.0), sill=0.85, head=2.3,
                          to='the car park and trees through vertical blinds (photo 1)'),
-    'north windows': dict(wall=('z', 4.0), span=(-5.0, 1.0), sill=0.85, head=2.3,
+    'north windows': dict(wall=('z', 4.0), span=(-5.0, 0.55),   # ends short of the sign (Sam, 3 Dec)
+                          sill=0.85, head=2.3,
                           to='the car park and trees through vertical blinds (photo 1)'),
 }
+SIGN = dict(x=(0.75, 2.35), y=(2.15, 2.6))     # the Jobcentre Plus sign on the north wall (photo 1); Sam, 3 Dec: moved
+#   left and up so it sits whole above her head in the two-shot, readable at phone size, clear of the app buttons
+BOARD = dict(x=(1.5, 2.6), y=(0.95, 1.45))     # the noticeboard under it
 LOOKS = {'jobcentre': dict(floor=(140, 132, 120), wall=(226, 222, 210), ceiling=(236, 236, 232),
                            thing=(196, 200, 204))}
 
@@ -77,9 +81,13 @@ PEOPLE = {
     'screen': dict(at=SCREEN_AT, facing=SCREEN_FACING, who='screen', on='claimant chair',
                    why='seated on the public side, three-quarter, turned to her'),
 }
-TWO = dict(pos=(0.12, 1.2, -3.3), look=(0.12, 0.66, 0.3), focal=1170,
+TWO = dict(pos=(0.12, 1.2, -3.3), look=(0.12, 0.66, 0.3), focal=1170, shift=(105, 180),
            why="Sam's picture 03: both side by side, each three-quarter towards the other, the desk between them "
-               'at a side angle; framed inside the app-safe area (left of the buttons, above the subtitles)')
+               'at a side angle; framed inside the app-safe area (left of the buttons, above the subtitles). '
+               "Sam, 3 Dec: the same view, moved in the picture (shift: frame dots right and down, no change of angle) "
+               'so each character has the same room to the frame edge and less empty floor shows at the front. '
+               'Measured on every two-shot frame: his widest arm 85 dots from the left edge (seated 99), her chair '
+               '111 from the right, her hair at x 898 (the app buttons start at 900); no closer fits')
 
 
 def _single(at, bearing, dist, y, look_y, focal, why):
