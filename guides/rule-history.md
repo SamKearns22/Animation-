@@ -210,3 +210,7 @@ so fix the seeing as well as the frame.**
 5. **Physical things behave physically.** Everything has weight, solidity and cause and effect. Nothing passes through
    anything. What is touched, pushed or struck responds in proportion; what rests on something sits on it; marks and
    objects attached to a surface move and turn with it. Every action gets a reaction that reads from this camera.
+
+Right first time, first wording of point 6 in CLAUDE.md (3 Dec, reworded the same day so its bold part matches the rulebook): "A note given twice means the first fix went into a picture, not a tool: find why, and tell Sam."
+
+Reference photos, the wording before Sam's 29 Nov change (now in guides/job-packs.md: "One failed try per source, then the NEXT source"; Sam, 29 Nov, twice: "the internet is flooded with photos of these people"): "One failed try per source, then stop and give me one numbered list of what to find, which angle and why."

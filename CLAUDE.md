@@ -20,8 +20,8 @@ and start learning it; only then, if it still can't be done, ask Sam, with any a
 
 # Right first time (read first, every chat; Sam's Y, 3 Dec; replaces "Seeing like Sam")
 
-**Sam should never have to give a note the tools could have prevented. Aim to get it right while thinking, building
-and drawing, not to catch it afterwards.** In short (the full six points are in the rulebook, "Working with Sam"):
+**Sam should never have to give a note the tools could have prevented.** Aim to get it right while thinking, building
+and drawing, not to catch it afterwards. In short (the full six points are in the rulebook, "Working with Sam"):
 
 1. **Plan with proven methods.** Every person, place and move has a tool known to work for its kind before drawing;
    otherwise practise it first, or tell Sam plainly it can't be done yet.
@@ -30,7 +30,7 @@ and drawing, not to catch it afterwards.** In short (the full six points are in 
 3. **Look as a viewer while building.** Each new piece at phone size, then full size where things meet, when it is made.
 4. **Choose views the drawing can carry** (new shots only): no view the flat style breaks.
 5. **Physical things behave physically**, built into the tools: weight, contact, cause and effect.
-6. **A note given twice means the first fix went into a picture, not a tool:** find why, and tell Sam.
+6. **A note given twice means the first fix went into a picture, not a tool.** Find why, and tell Sam.
 
 # Working with me
 

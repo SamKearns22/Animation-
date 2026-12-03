@@ -119,7 +119,7 @@ Each part is moved word for word, under the stage it serves. The core that every
 
 _For every chat:_
 
-### Right first time (read first, every chat; Sam's Y, 3 Dec; replaces "Seeing like Sam", 21 Nov)
+### Right first time (read first, every chat; Sam's Y, 3 Dec; replaces "Seeing like Sam")
 
 Sam, 3 Dec: "Our process has become too based on checking our work afterwards instead of aiming to get it right first
 time ... it does not stop notes occurring and hours are wasted on tests that are constantly generating."
