@@ -72,12 +72,13 @@ REST = dict(brow_up=0.0, frown=0.0, lid4=0.08, wide=0.0, squint=0.0, corners=0.0
             gaze_dy=0.0, blink=False)
 
 
-def head_at(sp, face_h, extra=None):
+def head_at(sp, face_h, extra=None, view='front'):
+    """view: 'front' or 'three' (the turned face, three-quarter; chat 3)."""
     img = B.canvas(BG)
     s = face_h / FACE_UNITS
     cam = B.Cam(1.0, 540, 960)
     p = B.Pen(img, B.Local(cam, 540, 960 + 150 * s * 0.6, s))
-    V.head_view(img, p, {**sp, **REST, **(extra or {})}, 0.0, 'front', 0.0, -150.0)
+    V.head_view(img, p, {**sp, **REST, **(extra or {})}, 0.0, view, 0.0, -150.0)
     return img.convert('RGB')
 
 

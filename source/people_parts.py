@@ -243,15 +243,18 @@ def front_head(img, p, sp, t, hx, hy):
 CREASE_FROM = 0.15     # squint past this draws the smile's cheek crease (smile_crease)
 
 
-def smile_crease(p, f, L, squint, skin):
+def smile_crease(p, f, L, squint, skin, seen=None):
     """Acting learning, chat 2 (3 Dec): a real smile lifts the cheeks (FACS cheek raiser; the CUNY drawing handout:
     a crease under the lower lid). With squint past 0.15 a soft curve under each eye, darker skin and never ink,
-    rising and darkening as the squint grows. Before, squint moved only the lower lid, 3 frame dots at medium size."""
+    rising and darkening as the squint grows. Before, squint moved only the lower lid, 3 frame dots at medium size.
+    seen(u, v): the turned face (chat 3) leaves out a far-side crease whose eye is hidden."""
     if squint <= CREASE_FROM:
         return
     k = min(1.0, (squint - CREASE_FROM) / 0.45)
     hw, eh = L['ew'] * 0.5, L['eh']
     for sgn in (-1, 1):
+        if seen and not seen(sgn * L['ecx'], L['eye_y']):
+            continue
         cx, cy = sgn * L['ecx'], L['eye_y'] + eh * (0.85 - 0.3 * k)      # the curve's ends; it dips under the eye
         arc = [(cx + sgn * hw * u, cy + eh * 0.25 * (1 - u * u)) for u in (-0.75, -0.3, 0.2, 0.7, 1.0)]
         p.line(open_curve(f.pts(arc), 3), dk(skin, 0.86 - 0.14 * k), 1.4 + 1.2 * k)
