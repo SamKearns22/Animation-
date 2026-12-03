@@ -1,10 +1,10 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
 ## Where things stand (3 Dec, end of chat 5; chat 6 next: Opus, high effort, Sam's pick becomes the cut)
-- Sent Sam the three versions again, bare patches covered (animations/huang-hair-three-versions.jpg, paper look),
-  asking (1) his pick: 1 close to the photos, 2 pushed (my pick), 3 bold; (2) question 2 again: 1 the screenplay
-  for this film, 2 the job of keeping finished films safe from later drawing-code changes.
-- Chat 6: Sam's pick becomes the film's cut (kit_house cut) and cast v6; then question 2's answer.
+- Sam picked hair version 2 (note 28); it is his cut now (facehouse_c 'huang' cut='swept_side_b'), seven hair
+  kit tests green. Question 2 still open, asked again (1 the screenplay, my pick; 2 keeping finished films safe
+  from later drawing-code changes).
+- Chat 6: cast v6 with hair 2 (offer before building anything bigger), then question 2's answer.
 - Chat 5 built (notes 25-27): the sides' edge (sideburn in front of the ear, over the ear tops, behind them, nape
   lower), temple fullness, 'cover_edge' (hair closes over a thin sliver of the drawn head at its outline above the
   ears), hairfit.bare_patches and kittest hair_covers_the_sides (catches chat 4's edge); hair3d.measure leaves out
@@ -140,6 +140,11 @@
    edge pixel's nearest skull place under 55 degrees round is the face: rightly skin); fixed by temple fullness
    and hair3d 'cover_edge'. The same check found the far temple bare in the turned view (his three-quarter photo
    has hair there): fixed too.
+28. Sam (chat 5): "Hair 2, please. This has produced much better results and should be adopted for hair going
+   forward. How did it achieve these results where previously the system failed? Would it work on facial hair?"
+   Done: hair 2 is his cut; rule 97 widened (the whole way is the standard for hair); answered how and the facial
+   hair question (lesson.md: the way carries over, the solid shell needs learning on the lower face first; offered
+   as a grey practice head).
 27. Lesson (chat 5): a lump added beside the parting filled it in at phone size (version 1 failed the parting
    point) and a bigger lump covered his bare temple corner (the temple point): every edit to the sides re-runs the
    cut's four points, not only the new check. And hair3d.measure counted the glasses' arm (drawn over the hair at

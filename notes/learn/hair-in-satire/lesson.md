@@ -33,3 +33,14 @@ Creative Bloq, the anatomy of caricature: 15 top tips; Pluralsight, five tips fo
 Studio, stylized character workflow (clumps, clay turnarounds); Disney Animation hair grooming (a few large clumps
 first); Wikipedia, Political cartoon (caricature exaggerates distinctive features but must stay recognisable);
 South Park (simple geometric shapes, flat colours, a cutout look).
+
+Adopted (Sam, 3 Dec, Huang chat 5, picking version 2: "This has produced much better results and should be adopted
+for hair going forward"). Added in chat 5: after the cut reads as his, look for bare skin where his photos have hair
+from EVERY side, the front included (hairfit.bare_patches): over, in front of and behind the ears, the far temple when
+turned, and the drawn head's outline peeking past thin side hair. Every edit to the sides re-runs the cut's points.
+
+Facial hair (Sam asked, chat 5): the way of working carries over (big masses, signature traits pushed, three
+versions, checks against the photos from every side). The solid shell does not yet: it is built on the skull's rings,
+and a beard or moustache sits on the jaw, cheeks and lip, which the head draws differently (the front view is its own
+flat face) and which move when he talks. To learn first: a solid shell on the lower face that turns with the head and
+opens with the jaw, on a grey practice head, with the same bare-skin check.
