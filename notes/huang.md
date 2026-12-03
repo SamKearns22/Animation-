@@ -89,6 +89,14 @@
    stood as a seam from the side (in v4 too). Strands now lie on the even surface and stop just past the crown;
    the side rows comb the back.
 
+20. Sam on cast v5 (3 Dec): "The hair isn't reading his parting, the swept back look. Instead it is like a little
+   old lady's haircut." Rule 30 (note 14 given twice): the fit matched only the OUTLINE; a round cap full at the
+   sides fills the same outline. Never measured: the direction the hair runs, the parting as a real gap, tight sides.
+   His cut (read off the photos; the web has no write-up): short tapered sides and back combed back close; a clear
+   side parting on his right; the top brushed up off a high forehead and swept back and across to his left in one
+   thick wave (a low ridge at the front); a wedge, tall front, highest on his left, narrow sides, bare temples.
+   Asked Sam whether to rebuild from that description in a fresh chat.
+
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
