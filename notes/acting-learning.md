@@ -6,19 +6,28 @@ and the face-part test).
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-4: sources, 15 how-tos, face-part test and fixes, eyes down, blank-stare check, forehead lines,
-  sheets 1-3 (README). Chat 5: the open jaw in the shared face (a gasp and a shout, front and turned; the chin drops,
-  the face lengthens), learnt from real photos; startled big and furious big redrawn with it and sent. README "Chat 5".
-- **Spent:** chat 3 $4.81; chat 4 $6.73 (filed by chat 5, process); chat 5 filed by chat 6.
-- **Next:** chat 6 (opened: session_01J1JB7ZEUWyvoS5EyDZNxUV; Opus high): the Patriot's eyes-only rows (job step 5: under the mask, front and turned) for the
-  15 feelings, then the look-alike pairs sheet (step 7: smug/proud, bored/sad, irritated/furious ...), then gesture
-  clips (step 6). Sam's verdicts (sheets 1-3, the jaw sheet) and his brows answer come back here: his words kept
-  with a fail; passed rows move from feelings.py into the shared kit; fix 4 his way with its kit test.
-- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1-3 and
-  the open-jaw sheet.
-- **Read:** this file; the README's chat 4 and chat 5 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** the open jaw (faces jaw=, shout=), nothing else changes.
-- **For Claude:** faces.Jaw/JAW_DROP/open_mouth/_no_fold; turnhead.TurnFace.jaw_dy, OPEN_MW; people_turned sets
-  P.open_jaw; kittests_faces open_jaw_mouths.
+  sheets 1-3 (README). Chat 5: the open jaw (gasp, shout). Chat 6: the Patriot's eyes-only rows, all fifteen, front
+  and turned (the mask's hole lifts with the brows; his turned eyes are his own; the smiling eye, faces `cheek`),
+  and the look-alike pairs sheet (nine pairs). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
+- **Spent:** chat 3 $4.81; chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
+- **Next:** chat 7 (opened: see the handover; Opus high): first Sam's verdicts if they came (his words kept with a
+  fail; passed rows from feelings.py into the shared kit; fix 4 his way with its kit test; his lids answer). Then
+  the pairs I could not tell apart myself (README chat 6: smug/proud, pleading/sad, curious/sincere, defeated/sad,
+  bored/sad on the woman): push each pair's telling mark from its how-to, sheet again; then gesture clips (step 6).
+- **Needs Sam:** 1. the Patriot's lids for sad, bored, smug (my pick Y: they come down; N: only his brows act).
+  2. the woman's brows over her fringe (my pick) or the fringe lifted. 3. pass or fail sheets 1-3, the open-jaw
+  sheet, the Patriot sheets and the pairs.
+- **Read:** this file; the README's chat 5 and chat 6 sections; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** the smiling eye (faces `cheek`, 0 = as before); the
+  Patriot's turned eyes now his own (size, dot, stare); the mask's hole lifts with the brows (his films are frozen).
+- **For Claude:** facehouse_d._brow_lift/_slot_uv; facehouse_c._turn_mood (wide, squint, cheek, iris_r, pupil_r,
+  scale); turnhead.eyes st scale/iris_r; faces.eye cheek, CHEEK_ARCH; patriots5_cast.install turned wrapper;
+  feelings.py patriot/patriot_eye/MASK_SMILE/pairs_sheet; kittests_faces masked_eyes_act.
+
+## Chat 6 detail
+- No Sam verdicts reached this chat (chat 5's own messages: none after the sheets were sent).
+- Branches named at chat 6's start: the same nine as chats 3-5 (log files, two old settings tries), not merged.
+- Kit run: see the line below (filled at the end).
 
 ## Chat 5 detail
 - No Sam verdicts reached this chat; the main line's new Sam messages were the Huang film's (hair), not this job.
