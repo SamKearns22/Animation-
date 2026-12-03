@@ -170,7 +170,17 @@ class TurnFace:
         x, z = self.ring(p, v)
         z = float(z) + (self.recess(u, v) + dz if abs(p - p0) < 3.0 else 0.0)   # held on the edge: no lift
         X, _ = self.view(float(x), z)
-        return (self.cx + X * H, self.top + v * H)
+        return (self.cx + X * H, self.top + (v + self.jaw_dy(u, v)) * H)
+
+    jaw = None          # acting chat 5: faces.Jaw, the dropped jaw (set by draw for a kit face that opens its mouth)
+
+    def jaw_dy(self, u, v, psi=None):
+        if not self.jaw:
+            return 0.0
+        if psi is not None:                          # a ring point: round the back it is the jaw's edge (the
+            u = self.a(v) * (math.sin(math.radians(psi)) if abs(psi) <= 90 else math.copysign(1.0, psi))   # chin's
+            #                                            underside moves with it; a notch when it did not, chat 5)
+        return self.jaw.dy(u, v)
 
     def __call__(self, u, v):
         return self.at(u, v)
@@ -224,9 +234,11 @@ def silhouette(f, step=0.01):
         x, z = f.ring(ps, v)
         X, _ = f.view(x, z)
         y = f.top + v * H
-        far.append((f.cx + X.max() * H, y, v, 'far'))
-        near.append((f.cx + X.min() * H, y, v, 'near'))
-    bot = [(far[-1][0] + (near[-1][0] - far[-1][0]) * t, far[-1][1], f.v1, 'bottom') for t in np.linspace(0, 1, 12)[1:-1]]
+        i, j = int(np.argmax(X)), int(np.argmin(X))
+        far.append((f.cx + X[i] * H, y + f.jaw_dy(0, v, ps[i]) * H, v, 'far'))
+        near.append((f.cx + X[j] * H, y + f.jaw_dy(0, v, ps[j]) * H, v, 'near'))
+    bot = [(far[-1][0] + (near[-1][0] - far[-1][0]) * t, far[-1][1] + (near[-1][1] - far[-1][1]) * t, f.v1, 'bottom')
+           for t in np.linspace(0, 1, 12)[1:-1]]
     sil = far + bot + near[::-1]
     return _smoothed(sil, f) if f.three else sil
 
@@ -586,6 +598,10 @@ def draw(img, p, sp, t, view, hx, hy):
     L, prof, widths = P.build(sp)
     SEEN.append((P.who, view))
     f = TurnFace(hx, hy, YAW[view], L, prof, widths, sp.get('down', 0.0), sp.get('turn', 0.0))
+    if sp.get('jaw', 0.0) > 0 and getattr(P, 'open_jaw', False) and view not in ('three_back', 'back'):
+        import faces as FA                                    # acting chat 5: the dropped jaw (a kit face's own mouth
+        f.jaw = FA.Jaw(L, sp, max(mouth_frame(f, L, sp.get('corners', 0.0))[1]['mw'], OPEN_MW * L['mw']))   # draws
+        #                                                       the opening; wider than the narrow closed lips)
     skin = P.skin
     st, raise_, frown = P.mood(sp, f)
     head = outline(p, f, view, skin, ink=False)
@@ -705,6 +721,8 @@ class Arch:
         return [self(u, v) for u, v in uvs]
 
 
+OPEN_MW = 0.8                    # acting chat 5: a turned open mouth's width, a share of the front's (TURN_MW's
+#                                  0.2 made a shout a slot at phone size)
 SMILE_WIDEN = 0.2                # acting chat 3: a turned smile widens this much a unit of corners (none at rest or down)
 
 

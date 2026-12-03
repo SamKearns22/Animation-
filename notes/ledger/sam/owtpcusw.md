@@ -28,3 +28,10 @@ have her stop typing when she's giving her verdict at the end, staring right at 
 ### 2026-12-03T18:10:43
 Make sure that she occasionally blinks as well. Okay, read all of the above messages and get going.
 
+### 2026-12-03T20:12:34
+Look at the paper pass frame by frame and you'll see irregularities.
+
+Make sure the paper is firmly in her hand and she's sat fully back before she looks him dead in the screen and crumples it and chucks it hard in the bin. A pause whilst stare she stares hard at him. Then her final line.
+
+The 'you have cookies' correction isn't strong enough, it's not noticeable that he's hopeful. Really have him look up, his arms dropping a bit.
+

@@ -380,3 +380,30 @@ shared face). The woman's brows still hide under her fringe (fix 4, Sam's call).
 close and medium. Starting points: Milburn's furious, Huw's coaxing (hopeful), defeated and exasperated, Blessed's
 sincere (all passed). Sincere's inner brow ends kept to a touch (more read as worried on the man). Exasperated's roll
 is eyes up and aside with the coloured part showing; the full roll is a moving clip.
+
+## Chat 5 (3 Dec): the open jaw: startled's gasp and furious's shout, front and turned
+
+**Learnt from real faces first** (Openverse, slow but it answered; photos/CREDITS.md): a jaw is a hinged bone, so a
+dropped jaw moves the chin, the lower teeth and the lower lip down together and the face gets LONGER; the top teeth
+and the upper lip stay with the skull. A gasp (surprise) is a narrow upright oval, lips soft, only the top teeth's
+edge. A shout (anger) draws the top lip up off the top teeth and the lower lip down off the bottom row, drags the
+corners down (the top lip an arch over a box), opens about as tall as it is wide, the tongue low.
+
+**Built in the shared face** (source/faces.py, people_parts, turnhead, people_turned; kit test open_jaw_mouths):
+1. `jaw` (0..1.3; 1 drops the chin 0.15 face heights: 36 frame dots on a medium shot) and `shout` (0 the gasp, 1
+   the shout). faces.Jaw is one field every point on the face goes through (front Face and turned TurnFace, the
+   turned outline row by row), so the chin, the outline, a beard, stubble and the mouth move as one jaw.
+2. faces.open_mouth draws the opening in the face's own frame (it turns with the head); the lips are a band round it;
+   teeth and tongue are placed inside each column of the opening, so they cannot leave it.
+3. Faults my own full-size look caught on the way, each fixed: the opening far too small next to the photos (the
+   drop nearly doubled); the turned chin notched and the far jaw bulged into a pouch (the field now follows the
+   jaw's hinge evenly and the chin's underside moves with it); the shout's top lip hung down in hooks at the corners
+   (nothing above the lips' bent meeting line moves now); lip flaps and points at the corners (no lip at the corners,
+   no smoothing); the gasp hung from a flat bar (its corners now round down); teeth past the turned far corner; the
+   turned shout a slot at phone size (the turned open mouth is 0.8 of the front's width, the closed lips unchanged).
+4. The kit test would catch: no chin drop past the phone floor, a gasp not upright, a gasp with a bottom row, a
+   shout without both rows, shout corners not below the top lip's middle, tooth white outside the lips (tried: a
+   tooth drawn outside fails it), jaw 0 changing a face. Nothing changes for any face without `jaw`.
+
+**Rows changed** (feelings.py): startled big now jaw 0.8 (was the lip-sync 'oh'); furious big jaw 0.9 with shout 1
+(was a hard-pressed mouth). Sheet: out/jaw5-close, -medium, and the same -turned.

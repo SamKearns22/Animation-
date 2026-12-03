@@ -312,7 +312,10 @@ def _front_head(img, p, sp, t, hx, hy):
     L = face_layout(fc)
     up = max(0.0, -sp.get('gaze_dy', 0.0))                 # looking up at the TV: the face tips up a little
     gw = (L['ew'] * (0.86 if fc.get('glasses_thick') else 0.78)) if fc.get('glasses') else L['ew'] * 0.5
-    FF = FO.Focus(FA.Face(hx, hy, down=-0.8 * up), sp, L, L['fw'] * 0.5 - L['ecx'] - gw - 0.012)   # C2 (19 Nov): where
+    base = FA.Face(hx, hy, down=-0.8 * up)
+    if sp.get('jaw', 0.0) > 0:                                # acting chat 5: the dropped jaw moves all under the lips
+        base.jaw = FA.Jaw(L, sp)
+    FF = FO.Focus(base, sp, L, L['fw'] * 0.5 - L['ecx'] - gw - 0.012)   # C2 (19 Nov): where
     #                                                         they look (focus.py); off at focus 0
     f = FF.whole
     skin, hc = sp['skin'], sp.get('hair_c', (40, 32, 28))

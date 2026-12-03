@@ -142,7 +142,6 @@ def _body(pt):
 TYPE_FROM_WORD = ('3a', 'Alright')
 TO_KEYS = 0.45              # seconds the hand takes from the mouse to the keys
 TAP = 40.0                  # units a typing hand lifts (chat 12: 8 was lost at phone size)
-BURST_12 = 1.6              # line 12's one more burst of typing, then her hands rest on the keys
 
 
 def _typing_at(t):
@@ -150,26 +149,34 @@ def _typing_at(t):
     t0 = word_at(*TYPE_FROM_WORD)
     if t < t0:
         return False
+    if _L['9']['start'] - 0.1 <= t < _L['9']['end'] + 0.35:     # Sam, 3 Dec: she stops typing for her verdict (line 9)
+        return False
     if t < _L['11']['start']:
         return True
-    return _L['12']['start'] <= t < _L['12']['start'] + BURST_12
+    return t >= STARE_END + 0.25          # Sam, 3 Dec (animatic 2): she stares through the pause and her last line, then types
 
 
-LEAN_TAKE = 22.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
+LEAN_TAKE = 30.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
 
 
 def _lean_at(t):
-    """Her lean: 9 at the keys; across the desk for the take, coming back as she carries the note to the bin."""
+    """Her lean: 9 at the keys; across the desk for the take; then (Sam, 3 Dec, animatic 2) fully back in her chair
+    with the sheet in her fist before she looks at him, crumples it and throws it; back to the keys after her line."""
     take_in = _ease((t - (TAKE - 0.7)) / 0.7)
-    back = _ease((t - (RELEASE + 0.5)) / 1.0)
-    return 9.0 + (LEAN_TAKE - 9.0) * take_in * (1.0 - back)
+    back = _ease((t - BACK[0]) / (BACK[1] - BACK[0]))
+    v = (9.0 + (LEAN_TAKE - 9.0) * take_in) * (1.0 - back) + SIT_BACK * back
+    v += (9.0 - SIT_BACK) * _ease((t - STARE_END) / 0.4)                                     # back to the keys
+    wind = _ease((t - (DROP - 0.54)) / 0.3) * (1.0 - _ease((t - (DROP - 0.12)) / 0.08))     # pulls back to throw
+    snap = math.sin(math.pi * min(1.0, max(0.0, (t - (DROP - 0.14)) / 0.34)))                # then throws her weight in
+    return v - 4.0 * wind + 9.0 * snap
 
 
-ROLL_TAKE = 190.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
+SIT_BACK = 3.0              # degrees: sat fully back in her chair for the stare (9 is her lean at the keys)
+ROLL_TAKE = 420.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
 
 
 def _roll_at(t):
-    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - (RELEASE + 0.5)) / 1.0))
+    return ROLL_TAKE * _ease((t - (TAKE - 0.7)) / 0.7) * (1.0 - _ease((t - BACK[0]) / (BACK[1] - BACK[0])))
 
 
 def coach_j(t=0.0, typing=None):
@@ -217,7 +224,34 @@ def coach_j(t=0.0, typing=None):
 # "Mr .Gov" (Sam's answer 1, 30 Nov), then back to the monitor
 FPS = 12
 COACH_FACE = dict(smile=-0.18, lid4=0.34, frown=0.01)       # bored: heavy upper lids, a flat mouth, no brow life
-GOV_LOOK = (-0.15, 0.9)       # the look starts this long before "Gov" and lasts this long (seconds)
+# Her eye contact with him (Sam, 3 Dec: "the occasional bit of eye contact, especially at the end when she's talking
+# about his claim being rejected"): short glances on a few words, then the whole verdict (line 9) staring at him.
+# (line, word, starts this long before the word, lasts this long)
+GLANCES = [('1', 'disabled', -0.1, 0.8), ('3a', 'questions', -0.1, 0.7), ('7', 'reach', -0.1, 0.7)]
+VERDICT = ('9', -0.15, 0.25)   # the stare: line 9 from just before its first word to this long after its end
+
+
+def _ramp(u, up=0.25, down=0.25):
+    return min(1.0, max(0.0, u / up)) * min(1.0, max(0.0, (1.0 - u) / down))
+
+
+def eye_contact(t):
+    """How far her eyes are on him at t (0 = the monitor, 1 = on his screen)."""
+    k = 0.0
+    for line, word, lead, dur in GLANCES:
+        w = word_at(line, word) + lead
+        k = max(k, _ramp((t - w) / dur, 0.2, 0.3))
+    ln = _L[VERDICT[0]]
+    for a, b in ((ln['start'] + VERDICT[1], ln['end'] + VERDICT[2]), (LOOK_AT, STARE_END)):
+        if a <= t <= b:
+            k = max(k, min(1.0, (t - a) / 0.25) * min(1.0, (b - t) / 0.3))
+    return k
+
+
+def hard_stare(t):
+    """0..1: the hard stare (Sam, 3 Dec, animatic 2): from the look at him, through the crumple, the throw, the pause
+    and her last line; brows down, lids a little lower."""
+    return min(1.0, max(0.0, (t - LOOK_AT) / 0.3)) * min(1.0, max(0.0, (STARE_END - t) / 0.3))
 
 
 def _coach_face():
@@ -253,10 +287,15 @@ class _CoachHead:
         dip = 0.0
         if _typing_at(t):
             dip = DIP * math.sin(math.pi * (t % 2.1) / 2.1) ** 2
-        return roll * 1.4, max(nod, dip)
+        e = EMPH_NOD.get('t')
+        if e is None:
+            e = EMPH_NOD['t'] = word_at('9', 'alright')
+        bump = math.sin(math.pi * min(1.0, max(0.0, (t - e + 0.15) / 0.5))) if e - 0.15 <= t <= e + 0.35 else 0.0
+        return roll * 1.4, max(nod, dip, bump)
 
 
 DIP = 0.45
+EMPH_NOD = {}              # the emphasis on her last "alright" (Sam, 3 Dec): a firm nod on the word
 
 
 def coach_sp(sp, t):
@@ -271,13 +310,18 @@ def coach_sp(sp, t):
     d['blink'] = FG.blinking(t, f['blinks'])
     d['head_life'] = _CoachHead(f['life'])
     d['look'], d['gaze_dy'] = -0.3, 1.5       # on her monitor: a little to our left and down
-    u = (t - f['gov'] - GOV_LOOK[0]) / GOV_LOOK[1]
-    if 0.0 <= u <= 1.0:                       # eyes slide over and up to the screen (further to our left) and back,
-        k = math.sin(math.pi * min(1.0, u / 0.3) / 2) * (1.0 if u < 0.75 else (1 - u) / 0.25)   # her lids lifting
-        d['look'] += -0.45 * k
-        d['gaze_dy'] -= 1.5 * k
-        d['lid4'] = COACH_FACE['lid4'] - 0.18 * k
+    k = eye_contact(t)                        # eyes slide over to the screen (further to our left), her lids lifting
+    d['look'] += -0.45 * k
+    d['gaze_dy'] -= 1.5 * k
+    d['lid4'] = COACH_FACE['lid4'] - 0.18 * k
+    h = hard_stare(t)
+    if h:
+        d['frown'] = COACH_FACE['frown'] + HARD_FROWN * h
+        d['lid4'] = d['lid4'] + HARD_LID * h
     return d
+
+
+HARD_FROWN, HARD_LID = 0.12, 0.12   # 0.45 and 0.2 drew the near brow down into the nose line (a stray line)
 
 
 # ---- the picture
@@ -306,12 +350,17 @@ SCREEN_ROWS = [
     dict(line='5', frozen=True, why='hand frozen mid-air (seen at the cut back)'),
     dict(line='6', lands='point', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
     dict(line='7', sag=True, why='sags back in the chair over the line'),
-    dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, why='leans right in, both hands open'),
+    dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, freeze='cookies', why='leans right in, both hands open'),
     dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, rise=True,
          why='half rises, picks the note up off the desk, holds it out over the desk in both hands'),
     dict(line='11', drop=True, arms=('lap', 'lap'), why='arms drop on the drop'),
     dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
 ]
+SIT_UP = 4.0            # degrees in: sitting up and attentive from the start (Sam, 3 Dec: "a bit slumped")
+LOOK_UP = 48.0          # degrees back it tips to look up hopefully on "You have cookies?" (Sam, 3 Dec, animatic 2:
+#                         9 "isn't strong enough ... Really have him look up, his arms dropping a bit"): from 20 in
+#                         to 28 back in 0.35 s. A lift in the chair as well was tried: his thighs left the seat (no)
+ARMS_SINK = 0.6         # share of the way from the pleading arms down to the lap as it looks up
 ROCK_HZ = 1.6           # the talk test's rock (Sam's Y, 30 Nov): in on a burst of words, back between them
 SAG = -7.0              # degrees back: sagging / slumped in the chair
 ARM_MOVE = 0.45         # seconds an arm change takes, arriving on its word
@@ -324,7 +373,8 @@ VIA = {('explain', 'shrug'): 'lap'}
 # drop, acting row 11)
 RISE_LEAN = 22.0        # degrees: leaning over the desk, half risen
 NOTE_ROCK = 7.0         # the talking rock on top of the lean (back between words by at least screencheck.ROCK_BACK)
-TAKE_LEAN = 30.0
+TAKE_LEAN = 38.0        # he pushes it out to her as she reaches (Sam, 3 Dec, animatic 2: at 30 her hand fell 86 dots short
+#                         of the corner and the sheet slid out of his hands to meet it; now 8)
 RISE_TWIST = 4.0        # degrees the lid turns on its hips towards her as it rises (it faces 30 off her: the staging
 #                         cheat); at 20 and 8 the far arm, reaching in to the page's middle, showed end-on (screencheck squashed)
 
@@ -337,6 +387,13 @@ def _note_times():
 
 RISE, PICK_T, TAKE = _note_times()   # rise (start, end); the far hand on the note; her pinch on its corner
 RELEASE = TAKE + 0.25                # he lets go
+# her half after the take (Sam, 3 Dec, animatic 2): "the paper is firmly in her hand and she's sat fully back before
+# she looks him dead in the screen and crumples it and chucks it hard in the bin. A pause whilst she stares hard at
+# him. Then her final line."
+BACK = (RELEASE + 0.05, RELEASE + 0.85)          # sits fully back, the sheet gripped in her fist
+LOOK_AT = BACK[1] - 0.1                          # her eyes go to him, dead on
+CRUMPLE_T = (LOOK_AT + 0.3, DROP - 0.54)         # crumples it in her fist, staring at him
+STARE_END = _L['12']['end'] + 0.15               # the stare holds through the pause and her last line
 SIT = (DROP - 0.15, DROP + 0.65)     # sinks back into the chair as the note goes in the bin
 
 
@@ -352,11 +409,22 @@ def _ease(u):
     return u * u * (3 - 2 * u)
 
 
+def _arm_mix(a, b, u):
+    """A move between two arm keys; a key may itself be part way between two poses (p0, p1, share)."""
+    if isinstance(b, tuple) and not isinstance(a, tuple) and a == b[0]:
+        return (b[0], b[1], b[2] * u)
+    if isinstance(a, tuple) and not isinstance(b, tuple):
+        if b == a[1]:
+            return (a[0], a[1], a[2] + (1 - a[2]) * u)
+        return a if u < 0.5 else _move(a[1], b, 2 * u - 1)
+    return _move(a, b, u)
+
+
 def _keys():
     """The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right,
     seconds), from SCREEN_ROWS; the talking rock goes on top (_rock)."""
     import dwp_screen as W
-    lean = [(0.0, 0.0, 0.0)]
+    lean = [(0.0, SIT_UP, 0.0)]
     arms = [(0.0, 'lap', 'lap', 0.0)]
     rocks = []
     for r in SCREEN_ROWS:
@@ -368,9 +436,15 @@ def _keys():
             lean.append((TAKE - 0.05, TAKE_LEAN, 0.7))           # pushes it to her as she reaches
             arms.append((PICK_T, 'lap', 'pick', PICK_T - RISE[0]))   # the far hand to the note on the desk
         elif r.get('rock'):
-            base = W.LEAN[6] - 6 if r.get('tip') == 6 else 0.0
+            base = W.LEAN[6] - 6 if r.get('tip') == 6 else SIT_UP
             lean.append((L['start'], base, 0.5))
-            rocks.append((L['start'], L['end'], w, W.LEAN[r['tip']] - base))
+            stop = L['end']
+            if r.get('freeze'):          # Sam, 3 Dec: on "You have cookies?" it looks up hopefully and its arms freeze
+                wf = word_at(r['line'], r['freeze'])
+                stop = wf - 0.05
+                lean.append((wf + 0.15, base - LOOK_UP, 0.35))      # tips well back: its face lifts, hopeful
+                arms.append((wf + 0.2, ('plead', 'lap', ARMS_SINK), ('plead', 'lap', ARMS_SINK), 0.35))   # arms sink a bit
+            rocks.append((L['start'], stop, w, W.LEAN[r['tip']] - base))
         elif r.get('tip'):
             lean.append((w, W.LEAN[r['tip']], 0.8))
         if r.get('arms') and w is not None:
@@ -386,7 +460,7 @@ def _keys():
         if r.get('slump'):
             lean.append((DROP + 0.8, SAG, 0.8))   # slumps back as its arms drop
         if r['line'] == '8':                         # after the plea, back upright while she answers (screen off)
-            lean.append((_L['9']['start'] + 0.6, 0.0, 0.6))
+            lean.append((_L['9']['start'] + 0.6, SIT_UP, 0.6))
             arms.append((_L['9']['start'] + 0.6, 'lap', 'lap', 0.6))
     return sorted(lean), sorted(arms, key=lambda a: a[0]), rocks
 
@@ -419,7 +493,7 @@ def screen_state(t):
             arm = (al, ar)
         elif t > t1 - dur:
             u = _ease((t - (t1 - dur)) / dur)
-            arm = tuple(a if a == b else _move(a, b, u) for a, b in zip(arm, (al, ar)))
+            arm = tuple(a if a == b else _arm_mix(a, b, u) for a, b in zip(arm, (al, ar)))
             break
         else:
             break
@@ -443,9 +517,15 @@ COACH_ROWS = [
     dict(line='3b', kind='type', why='typing, bored list'),
     dict(line='5', kind='type', why='typing, talks over him'),
     dict(line='7', kind='type', why='typing, no mime, same pace'),
-    dict(line='9', kind='look', lands='Gov', why='ONE look at the screen on "Mr .Gov", then back'),
-    dict(line='11', kind='take', why='takes the note by one corner, drops it in the bin', talks=False),
-    dict(line='12', kind='type', why='one more burst of typing'),
+    dict(line='1', kind='look', lands='disabled', why='a glance at him on "disabled"'),
+    dict(line='3a', kind='look', lands='questions', why='a glance at him on "questions"'),
+    dict(line='7', kind='look', lands='reach', why='a glance at him on "reach"'),
+    dict(line='9', kind='stare', lands='alright', why='stops typing and stares at him for the verdict, firm nod on "alright"'),
+    dict(kind='blink', why='she blinks now and then'),
+    dict(line='11', kind='take', why='takes the note, sits back, looks at him, crumples it, throws it hard in the bin',
+         talks=False),
+    dict(kind='stare', span=(DROP, _L['12']['start']), why='the pause: stares hard at him (Sam, 3 Dec)', talks=False),
+    dict(line='12', kind='stare', why='stares hard at him through her last line, types only after (Sam, 3 Dec)'),
 ]
 
 
@@ -576,6 +656,9 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
 
+BIN_LAST = {'two'}          # cameras that see the bin nearer than her chair (measured: bin 383 dots a metre, chair 333)
+
+
 def frame_image(t):
     """The picture at film time t, in the shot the film is in then (for posecheck.look)."""
     return frame(SHOT_CAM[shot_at(t)], t)
@@ -589,28 +672,30 @@ def frame(name='two', t=0.0):
     img = Image.new('RGBA', (1080, 1920), (230, 230, 226, 255))
     D.room(img, cam)
     D.divider(img, cam)
-    S.draw_parts(img, cam, D.bin_parts())
+    if name not in BIN_LAST:
+        S.draw_parts(img, cam, D.bin_parts(), cover_name='bin')
 
     import dwpd_note as N
+    pose = _coach_pose(cam, t)                    # her first: the sheet and the ball are drawn from where her fist really is
+    N.ACTUAL[0], N.ACTUAL[1] = t, _hand_px(cam, pose[2], pose[3], pose[4], pose[0], pose[5], pose[1])
     rig, rc = screen_rig(cam, t)
     where, quad = N.state(t, rig, rc, cam)
     lw = max(1.5, 2.6 * rc.k * 1.4)
 
-    # the bin is behind the desk's near edge from this camera: once her hand is down over it the desk hides the hand
-    # and the top of the sheet, and the sheet's foot shows below the desk's edge going into the bin (drawn before the desk)
-    behind = where == 'free' and t >= DROP - 0.6
-
     def put_note():
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-        N.draw_px(layer, quad, lw=lw)
+        if where == 'ball':
+            N.draw_ball(layer, quad[0], quad[1], lw=lw)
+        elif where == 'crumple':
+            N.draw_crumple(layer, quad[0], quad[1], quad[2], lw=lw)
+        else:
+            N.draw_px(layer, quad, lw=lw)
         if N.CLIP[0] is not None:                                  # in the bin: hidden below its near rim
             from PIL import ImageDraw
             ImageDraw.Draw(layer).rectangle([N.CLIP[1] - 110, int(N.CLIP[0]), N.CLIP[1] + 110, img.height], fill=(0, 0, 0, 0))
         img.alpha_composite(layer)
 
     def desk():
-        if behind:
-            put_note()
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
         if where == 'desk':
@@ -618,7 +703,6 @@ def frame(name='two', t=0.0):
     if where == 'hook':
         rig.between = lambda p: N.draw_px(img, quad, lw=lw)
     hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
-    pose = _coach_pose(cam, t)
     before = img.copy() if hands else None
     _coach(img, cam, t, desk, pose)
     if hands:
@@ -631,10 +715,14 @@ def frame(name='two', t=0.0):
         mask = ImageChops.difference(withhand.convert('RGB'), without.convert('RGB')).convert('L').point(
             lambda v: 255 if v > 8 else 0)
     rig.draw(img, rc)
-    if where == 'free' and not behind:
+    if where in ('free', 'crumple', 'ball'):
         put_note()
     if hands:
         img.paste(withhand, (0, 0), mask)
+    # the bin stands nearer the camera than her chair (Sam, 3 Dec: "This bin is clipping through the bottom of the
+    # chair"): drawn after her, so her chair's feet go behind it, never over it (BIN_LAST: the cameras that see it so)
+    if name in BIN_LAST:
+        S.draw_parts(img, cam, D.bin_parts(), cover_name='bin')
     return img.convert('RGB')
 
 
@@ -658,6 +746,12 @@ TYPING_UNDER = {'4': 0.3, '6': 4.0, '8': 0.3, '10': 4.0}      # line: where in S
 TYPING_LUFS = -37.0         # the voices are levelled to -20: the typing sits well below every word
 TYPING_LAG = 0.25           # she types what he says, a beat behind his first word
 VOICE_OVER_BED_DB = 12.0
+
+
+# (file, lands at, start inside the file, length, loudness): the scrunch starts as her fist closes and ends as she winds
+# up; the toss's first thump (0.3 s in) lands just after the sheet is let go (Sam sent both files, 3 Dec)
+PAPER_FX = [('crunch.mp3', CRUMPLE_T[0], 0.5, CRUMPLE_T[1] - CRUMPLE_T[0] + 0.25, -26.0),
+            ('bin-toss.mp3', DROP - 0.3 + 0.12, 0.0, 1.18, -27.0)]
 
 
 def soundtrack(stems=False):
@@ -685,6 +779,16 @@ def soundtrack(stems=False):
         seg[-int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
         seg *= 10 ** ((TYPING_LUFS - AK.lufs(src[a:a + m])) / 20)
         i = int((L['start'] + TYPING_LAG) * SR)
+        fx[i:i + len(seg)] += seg[:max(0, n - i)]
+    for name, at, a0, ln, lufs in PAPER_FX:      # Sam's sounds (3 Dec): the scrunch under the crumple, the throw into the bin
+        src = TK.read(os.path.join(os.path.dirname(HERE), 'sounds', 'dwpd', name))
+        a = int(a0 * SR)
+        seg = src[a:a + int(ln * SR)].copy()
+        f = int(min(0.03, ln / 4) * SR)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        seg *= 10 ** ((lufs - AK.lufs(seg)) / 20)
+        i = int(at * SR)
         fx[i:i + len(seg)] += seg[:max(0, n - i)]
     mix, g = AK.master(voice + fx, n)
     return (mix, voice * g, fx * g) if stems else mix

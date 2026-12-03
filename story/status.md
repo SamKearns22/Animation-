@@ -8,3 +8,7 @@ Needs Sam: voice recordings, Hook Text, Y/N on photo-finding rule.
 DWP'd: chat 7 built the clock, sound and her face; Sam's notes (lashes, bigger screen) fixed.
 Needs Sam: his opening text.
 Next: chat 8, Opus high: the note move (screen half stands), then the checks before the first animatic.
+
+Acting learning: chat 5 added the open jaw (gasp and shout) to the shared face; startled and furious sheets sent.
+Needs Sam: pass or fail sheets 1-3 and the jaw sheet; the woman's brows over or under her fringe.
+Next: chat 6, Opus high: the Patriot's eyes-only rows, then the look-alike pairs sheet.
