@@ -13,7 +13,7 @@
   On notes: a notes round (Opus, medium).
 - After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart:
   the film's drawing routed through its own copies (now the copies are kept, not yet drawn from).
-- Kit tests red before or outside this chat: notes 4-6.
+- Kit tests red before or outside this chat: notes 4-6, 11.
 - Open rule requests: none.
 - Branches named, not merged (logs and settings tries only): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
@@ -50,6 +50,10 @@
    new film's person with no solid cut (kittest solid_haircut). And the cast match check called his skin "0.52 tall
    front, 0.17 turned": his hands were 11% / 10% of his skin, either side of its 90th-row cut; now a real part
    (2% of the colour) counts whole (castsheet.measures; selftest still catches Sam's saved notes).
+11. Chat 2's run of the tests its changes touch (94 run, 39 min): 85 passed; red head_moves_sized_from_distance,
+   huw_closed_mouth_level, disgraced_animatic3_beats (notes 4-5, red before), and solid_crop_same (no module
+   sheet_solid), fold_stub (a missing example picture), people_from_a_description (no git ref film/blessed in this
+   copy), shoulder_cap_seen: these four checked on 46aa03b9 (before chat 2): red there too. Not caused here.
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.

@@ -213,26 +213,26 @@ the first animatic. Compare every shot with this list line by line before sendin
 ## The acting list (rule 74; sent 30 Nov, Sam's Y)
 | line | who | shot and why | face | body | lands on |
 |---|---|---|---|---|---|
-| 1 | coach | two-shot: sets the room | looks at her monitor, never the screen; flat, bored | one hand on the mouse | "claim" |
-| 1 | screen | two-shot | (no face) turned to her | still, hands in lap | - |
-| 2 | screen | two-shot | turned to her | tips in (3), hands pressed to its chest | "serious" |
-| 2 | coach | two-shot | monitor, does not look up | no reaction | - |
-| 3a | coach | two-shot 1b: before the questions | monitor; reciting | starts typing | "Alright" |
-| 3a | screen | two-shot 1b | turned to her | leans forward, hopeful | "questions" |
-| 3b | coach | single | monitor; bored list | typing | "home page" |
-| 4 | screen | single | turned to her | tips in, one hand up to explain; cut off | "Well" |
-| 5 | coach | single | monitor; talks over it | typing | "cache" |
-| 5 | screen | (off) | hand frozen mid-air (seen at the cut back) | - | - |
-| 6 | screen | single | turned to her | small shrug, palms out | "problem" |
-| 7 | coach | single | monitor; same pace all through | typing, no mime | "cookie" |
-| 7 | screen | (two-shot at 9 shows it) | sags back in the chair over the line | - | - |
-| 8 | screen | close-up: the sad beat | turned to her | leans right in (6), both hands open, pleading; quiet and sincere | "very" |
-| 9 | coach | single | ONE look at the screen on "Mr .Gov", then back to the monitor | typing | "Gov" |
-| 10 | screen | two-shot | turned to her | holds the note out across the desk, both hands, tips in | "note" |
-| 11 | coach | two-shot | monitor, never looks at the note | takes it by one corner, finger and thumb; drops it in the bin | "thank you" |
-| 11 | screen | two-shot | - | arms drop | the drop |
-| 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
-| 12 | screen | two-shot | - | still, slumped back | - |
+| 1 | coach | 1: two-shot: sets the room | looks at her monitor, never the screen; flat, bored | one hand on the mouse | "claim" |
+| 1 | screen | 1: two-shot | (no face) turned to her | still, hands in lap | - |
+| 2 | screen | 1: two-shot | turned to her | tips in (3), hands pressed to its chest | "serious" |
+| 2 | coach | 1: two-shot | monitor, does not look up | no reaction | - |
+| 3a | coach | 1b: two-shot, before the questions | monitor; reciting | starts typing | "Alright" |
+| 3a | screen | 1b: two-shot | turned to her | leans forward, hopeful | "questions" |
+| 3b | coach | 2: single | monitor; bored list | typing | "home page" |
+| 4 | screen | 3: single | turned to her | tips in, one hand up to explain; cut off | "Well" |
+| 5 | coach | 4: single | monitor; talks over it | typing | "cache" |
+| 5 | screen | 5: off camera, seen at the cut back | hand frozen mid-air (seen at the cut back) | - | - |
+| 6 | screen | 5: single | turned to her | small shrug, palms out | "problem" |
+| 7 | coach | 6: single | monitor; same pace all through | typing, no mime | "cookie" |
+| 7 | screen | 6: off camera, the two-shot at 9 shows it | sags back in the chair over the line | - | - |
+| 8 | screen | 7: close-up: the sad beat | turned to her | leans right in (6), both hands open, pleading; quiet and sincere | "very" |
+| 9 | coach | 8: single | ONE look at the screen on "Mr .Gov", then back to the monitor | typing | "Gov" |
+| 10 | screen | 9: two-shot | turned to her | holds the note out across the desk, both hands, tips in | "note" |
+| 11 | coach | 9: two-shot | monitor, never looks at the note | takes it by one corner, finger and thumb; drops it in the bin | "thank you" |
+| 11 | screen | 9: two-shot | - | arms drop | the drop |
+| 12 | coach | 9: two-shot | monitor; flat | one more burst of typing | "journal" |
+| 12 | screen | 9: two-shot | - | still, slumped back | - |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)
 - Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
@@ -247,3 +247,19 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Pose looked at: coach, two-shot 1b | 9.00 s | phone size, 03 Dec: hands on the keys, reads as typing
 - Pose looked at: screen, two-shot | 44.50 s | phone size, 03 Dec: tips in with hands pressed, holds the note out, arms drop, slumped: each reads at phone size
 - Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size
+
+
+## Chat 12 (3 Dec): acting notes, both characters
+- Explained to Sam first (Y). Head life: the coach's head moves on her own voice plus a dip while she types
+  (`_CoachHead`); the screen has no head, its tip on its voice is its head life (`_ScreenTip`). Both in `HEAD_LIFE`.
+- Screen: already measured by screencheck (13 of 13 rows pass, line by line).
+- Coach: actcheck cannot see her (typing hands sit at the frame's bottom edge: travel 0.00; head tilts barely move
+  the centre: 0.05). New `source/coachcheck.py` + `COACH_ROWS` in the film: taps a second (at least 2.5, each lift 25
+  units or more), head tilt/dip, the one look on "Gov" (shift 0.45, back after), the take (475 px carry, held to the drop).
+  8 of 8 pass. Typing taps were 8 units (lost at full size): now 40, in bursts, 10.5 a second rate.
+- Acting list table now names each shot number (the preflight's "no acting rows for shots 3-9" was about the notes).
+- Coach rough sheet sent (`rough.py sent`). Looked at full size: typing lift, the look on "Gov", the take.
+- Not done: preflight re-run after these changes; the acting check of the whole film as a clip for Sam.
+- Cost: process work, about 3 hours of checks (two actcheck runs of 10-30 min); not charged to the film's 14.9%.
+- Branches listed at the start (log files only): not merged, named here: wizardly-fermi, optimistic-hopper,
+  r16-floor-all/deny, trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.

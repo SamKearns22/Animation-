@@ -137,6 +137,7 @@ def _body(pt):
 # more burst on line 12; the reach for the note (line 11) waits on Sam's answer about the hand-over
 TYPE_FROM_WORD = ('3a', 'Alright')
 TO_KEYS = 0.45              # seconds the hand takes from the mouse to the keys
+TAP = 40.0                  # units a typing hand lifts (chat 12: 8 was lost at phone size)
 BURST_12 = 1.6              # line 12's one more burst of typing, then her hands rest on the keys
 
 
@@ -189,8 +190,10 @@ def coach_j(t=0.0, typing=None):
         if side == 'R' and 0.0 < to_keys < 1.0:
             a['hand'] = (a['hand'][0], a['hand'][1] - 18 * math.sin(math.pi * to_keys), a['hand'][2])
         if typing:
-            ph = t * 7.5 + (0.0 if side == 'L' else 0.5)
-            a['hand'] = (a['hand'][0], a['hand'][1] - 8 * max(0.0, math.sin(ph * math.pi)), a['hand'][2])
+            ph = t * 10.5 + (0.0 if side == 'L' else 0.5)
+            burst = 0.85 + 0.15 * math.sin(t * 2.3 + (0.0 if side == 'L' else 1.7))      # taps come in bursts, not a metronome
+            a['hand'] = (a['hand'][0], a['hand'][1] - TAP * max(0.0, burst) * max(0.0, math.sin(ph * math.pi)),
+                         a['hand'][2])
         arms[side] = a
     spec = C._spec(lean=_lean_at(t), arms=arms, roll=_roll_at(t))
     base = C.spec_upright(sp, seat)
@@ -235,6 +238,23 @@ def _coach_face():
     return _S['face']
 
 
+class _CoachHead:
+    """Her head life from her voice, with a slow dip down to the keys and back while she types (chat 12: the voice's
+    tilts alone moved her head 0.05 head-heights a second, measured: frozen)."""
+    def __init__(self, life):
+        self.life = life
+
+    def at_time(self, t):
+        roll, nod = self.life.at_time(t)
+        dip = 0.0
+        if _typing_at(t):
+            dip = DIP * math.sin(math.pi * (t % 2.1) / 2.1) ** 2
+        return roll * 1.4, max(nod, dip)
+
+
+DIP = 0.45
+
+
 def coach_sp(sp, t):
     """Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov"."""
     import figure as FG
@@ -245,7 +265,7 @@ def coach_sp(sp, t):
     if shape != 'rest':
         d['mouth'] = 'v:' + shape
     d['blink'] = FG.blinking(t, f['blinks'])
-    d['head_life'] = f['life']
+    d['head_life'] = _CoachHead(f['life'])
     d['look'], d['gaze_dy'] = -0.3, 1.5       # on her monitor: a little to our left and down
     u = (t - f['gov'] - GOV_LOOK[0]) / GOV_LOOK[1]
     if 0.0 <= u <= 1.0:                       # eyes slide over and up to the screen (further to our left) and back,
@@ -410,11 +430,19 @@ class _ScreenTip:
         return screen_state(t)['lean'], 0.0
 
 
-HEAD_LIFE = {'coach': _coach_face()['life'], 'screen': _ScreenTip()}
+HEAD_LIFE = {'coach': _CoachHead(_coach_face()['life']), 'screen': _ScreenTip()}
 
-# the coach's acting rows (acting list): flat and bored, so her measured kind is 'react' (head and face, not big arms);
-# the screen's rows are measured by screencheck (SCREEN_ROWS), which can split its lean and arms
-ACT_ROWS = [(n, 'coach', 'react', None, None) for n in ('1', '1b', '2', '4', '6', '8', '9')]
+# the coach's acting rows, measured by coachcheck (actcheck cannot see her hands: they sit at the frame's bottom edge)
+COACH_ROWS = [
+    dict(line='1', kind='mouse', why='eyes on her monitor, hand on the mouse, flat'),
+    dict(line='3a', kind='type', why='starts typing on "Alright"'),
+    dict(line='3b', kind='type', why='typing, bored list'),
+    dict(line='5', kind='type', why='typing, talks over him'),
+    dict(line='7', kind='type', why='typing, no mime, same pace'),
+    dict(line='9', kind='look', lands='Gov', why='ONE look at the screen on "Mr .Gov", then back'),
+    dict(line='11', kind='take', why='takes the note by one corner, drops it in the bin', talks=False),
+    dict(line='12', kind='type', why='one more burst of typing'),
+]
 
 
 SCREEN_SCALE = 1.5     # Sam, 3 Dec: "increase the size of the screen character ... every aspect of him ... by another
@@ -515,6 +543,14 @@ def _coach_pose(cam, t):
         j['mid'] = keep_mid
         j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
     return sp, j, x, y, kk, yaw
+
+
+def take_measure():
+    """For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each end."""
+    import dwpd_note as N
+    cam = cam_of('two')
+    (a, w1), (b, w2) = N.reach(cam, TAKE), N.reach(cam, DROP)
+    return float(math.hypot(*(a - b))), w1, w2
 
 
 def _coach(img, cam, t, after_body, pose=None, no_hand=False):

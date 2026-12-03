@@ -1,0 +1,2 @@
+# What Sam has seen on a rough (rule 11; source/rough.py). kind name digest date. Last: 
+person coach be0852aeb9 2026-12-03
