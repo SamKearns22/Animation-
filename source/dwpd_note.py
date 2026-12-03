@@ -272,13 +272,13 @@ WIND_UP = 0.42                   # seconds before DROP that she is at the wind-u
 WHIP = 0.14                      # then violently throw it"): the hand whips from the wind-up to the bin over this long
 FLIGHT = 0.2                     # seconds the ball flies from her hand into the bin
 CRUMPLE = (0.12, 0.5)            # seconds after RELEASE that the sheet scrunches into a ball in her fist
-WIND_BACK = 0.55                 # share of the way back towards the keys the hand pulls (and up) for the wind-up
+WIND_BACK = 0.7                 # share of the way back towards the keys the hand pulls (and up) for the wind-up
 
 
 def _wind_point(cam):
     c0 = _C[('hand', cam.name)][0]
     hb = _bin(cam)[0]
-    return c0 + (hb - c0) * (1.0 - WIND_BACK) + np.array([0.0, -95.0])
+    return c0 + (hb - c0) * (1.0 - WIND_BACK) + np.array([0.0, -35.0])
 
 
 ACTUAL = [None, None]          # (t, where her hand really is, picture point): set by the film before it draws a frame
