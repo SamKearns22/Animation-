@@ -22,73 +22,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.48,
+   "cost": 2.18,
    "src": "estimate",
    "sid": "session_01U3pKQxdggrgTQPVK6JGvM5",
-   "steps": 82,
-   "hist_k": 208,
+   "steps": 123,
+   "hist_k": 253,
    "kinds": {
-    "film-file search": 0.9,
-    "tool search": 30.5,
-    "page.py": 1.8,
-    "pictures": 8.2,
-    "edit results": 6.1,
-    "small shell commands (listing, moving, copying)": 1.6,
+    "film-file search": 1.3,
+    "tool search": 28.5,
+    "whole-file .py read": 1.1,
+    "page.py": 1.4,
+    "pictures": 8.0,
+    "edit results": 4.2,
+    "small shell commands (listing, moving, copying)": 1.2,
     "reading notes": 0.2,
-    "tool lookups": 0.1,
-    "Claude's words (thinking and writing)": 36.8,
-    "start-up reading": 13.0,
-    "messages and reminders": 0.7
+    "reading kit code": 0.3,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 39.3,
+    "start-up reading": 12.7,
+    "messages and reminders": 1.8
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 58,
-    "whole-file .py read": 0,
+    "film-file search": 5,
+    "tool search": 83,
+    "whole-file .py read": 3,
     "page.py": 4,
     "routine": 0,
     "renders": 0,
-    "pictures": 17,
-    "other": 11
+    "pictures": 22,
+    "other": 16
    },
    "split": {
-    "usd": 5.4048,
-    "total": 5.4048,
+    "usd": 7.9703,
+    "total": 7.9703,
     "floor_k": 41,
     "blocks": {
-     "Claude's words": 31.3,
-     "carried history": 26.4,
-     "new writes": 24.7,
-     "start-up floor": 17.5
+     "carried history": 35.1,
+     "Claude's words": 27.9,
+     "new writes": 21.3,
+     "start-up floor": 15.8
     },
     "origins": {
-     "Claude's words": 49.4,
-     "result: tool search": 21.5,
-     "start-up floor": 17.5,
-     "result: pictures": 6.7,
-     "Claude's edits": 1.7,
-     "messages and reminders": 1.0,
-     "result: film-file search": 0.9,
+     "Claude's words": 48.8,
+     "result: tool search": 21.6,
+     "start-up floor": 15.8,
+     "result: pictures": 7.6,
+     "messages and reminders": 2.2,
+     "Claude's edits": 1.6,
+     "result: film-file search": 1.0,
      "result: page.py": 0.7,
-     "result: other": 0.5
+     "result: other": 0.7
     },
     "named": {
-     "thinking": 24.3,
-     "writing code": 17.7,
-     "reading kit code": 17.7,
-     "start-up reading (rules, tools, first files)": 17.5,
-     "looking at pictures": 6.7,
-     "commands": 5.1,
-     "messages to Sam": 2.9,
-     "reading notes": 2.5,
-     "reading guides": 1.7,
-     "writing notes": 1.1,
-     "small shell commands (listing, moving, copying)": 0.8,
+     "thinking": 21.9,
+     "writing code": 18.0,
+     "reading kit code": 17.5,
+     "start-up reading (rules, tools, first files)": 15.8,
+     "looking at pictures": 7.6,
+     "commands": 5.6,
+     "messages to Sam": 3.1,
+     "reading notes": 2.7,
+     "writing notes": 1.8,
+     "reading guides": 1.5,
+     "the app's notices and reminders": 1.1,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "background-job notices": 0.8,
      "start-up and handover tools": 0.7,
-     "background-job notices": 0.4,
-     "the app's notices and reminders": 0.3,
-     "tool lookups": 0.2,
-     "our hooks (start-up, checks after each step)": 0.2,
-     "renders": 0.1
+     "tool lookups": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "renders": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -100,81 +103,81 @@
      [
       "source/bob3d.py",
       6.0,
-      0.1296
+      0.174
      ],
      [
       "source/facehouse_c.py",
       4.6,
-      0.0929
+      0.1266
      ],
      [
       "source/facehouse_b.py",
       3.3,
-      0.0658
+      0.0905
      ],
      [
       "guides/job-packs.md",
       1.9,
-      0.0412
+      0.055
      ],
      [
       "/home/user/Animation-/review/huang/huang-cast-v1.jpg",
       1.6,
-      0.033
+      0.0448
      ],
      [
       "/home/user/Animation-/references/faces/huang/03-threequarter-whitehouse2025.jpg",
       1.6,
-      0.033
+      0.0448
      ],
      [
       "/tmp/claude-0/s/918077101012/scratchpad/old.png",
       1.6,
-      0.0307
+      0.0425
      ],
      [
       "notes/huang.md",
       1.2,
-      0.0267
+      0.0355
      ],
      [
       "source/people_parts.py",
       0.7,
-      0.0149
+      0.0201
      ],
      [
       "source/people_turned.py",
       0.7,
-      0.0149
+      0.0201
      ],
      [
       "source/people.py",
       0.7,
-      0.0149
+      0.0201
      ],
      [
       "story/huang-people.txt",
       0.6,
-      0.0141
+      0.0189
      ]
     ],
-    "base_pct": 11.3
+    "base_pct": 11.5
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 3
+     "no show": 5
     },
     "other": {
-     "film notes": 4,
+     "film notes": 5,
      "guides": 2,
      "shared:bob3d.py": 3,
      "shared:facehouse_c.py": 3,
-     "other": 40,
+     "other": 63,
      "shared:people_parts.py": 2,
      "shared:facehouse_b.py": 1,
      "shared:castsheet.py": 1,
-     "shared:plainwords.py": 2
+     "shared:plainwords.py": 3
     },
     "ticked": 0,
     "edited film code": true,
@@ -727,6 +730,249 @@
       "while kill -0 2011 2>/dev/null; do sleep 5; done; tail -15 /tmp/claude-0/-home-u",
       "",
       267
+     ],
+     [
+      93,
+      "film",
+      "before show",
+      "notes/kittest-stamps.tsv notes/ledger/huang.json story/huang-page-shared.md stor",
+      "git add notes/kittest-stamps.tsv notes/ledger/huang.json story/huang-page-shared",
+      "",
+      1396
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit -q ori",
+      "",
+      267
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3 4; do git push -q origin HEAD:claude/create-claude-md-oe8z4g && g",
+      "",
+      201
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "head -5 /tmp/claude-0/s/918077101012/scratchpad/kt.log; tail -3 /tmp/claude-0/s/",
+      "",
+      31
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      56
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv notes/logs/plainwords.log",
+      "git add notes/kittest-stamps.tsv notes/logs/plainwords.log && git commit -q -m \"",
+      "",
+      1007
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "sed -i '/^<<<<<<< \\|^=======$\\|^>>>>>>> /d' notes/logs/plainwords.log && git add",
+      "",
+      609
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^  ",
+      "",
+      1528
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      842
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "^FAIL\\|^PASS\\|kittests:",
+      "",
+      496
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/huang.md notes/kittest-stamps.tsv notes/logs",
+      "git worktree remove --force /tmp/claude-0/s/918077101012/scratchpad/old && pytho",
+      "",
+      3066
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "sed -i '/^<<<<<<< \\|^=======$\\|^>>>>>>> /d' notes/logs/plainwords.log && git add",
+      "",
+      6
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "def house_mouth",
+      "",
+      4501
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "def w(self",
+      "",
+      536
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "class .*Pen\\|class Scaled\\|class _Pen",
+      "",
+      389
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "sed -n 40,80p body.py",
+      "",
+      1298
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "gk",
+      "",
+      581
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "(70, 26, 30), INK",
+      "",
+      70
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "sed -i '401s/(70, 26, 30), INK, 2.2)/(70, 26, 30), INK, 2.2 * gk)/' faces.py && ",
+      "",
+      472
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' s=open('faces.py').read() s=s.replace(\"def house_mouth(p, f, L",
+      "",
+      629
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "",
+      "FAIL\\|kittests:",
+      "",
+      166
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "the thin top lip, on the edge",
+      "",
+      804
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "FAIL\\|PASS\\|kittests:",
+      "",
+      72
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      ", ",
+      "",
+      539
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' s=open('frozen.py').read() old=\"\"\" bodies = {n.name: '\\\\n'.joi",
+      "",
+      81
+     ],
+     [
+      130,
+      "film",
+      "before show",
+      "notes/huang.md source/huang_mouth.py. source/faces.py source/facehouse_b.py sour",
+      "python3 -c \" from PIL import Image im=Image.open('../review/huang/huang-cast-v3.",
+      "",
+      6
+     ],
+     [
+      131,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/claude-0/s/918077101012/scratchpad/msg2.txt <<'EOF' Need: Y or N on J",
+      "",
+      16
      ]
     ]
    },
