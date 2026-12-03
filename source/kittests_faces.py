@@ -670,7 +670,7 @@ def turned_mouth_not_long():
     import turnhead as TH
     new = seenchecks.closed_mouths(D)
     keep = TH.mouth_frame
-    TH.mouth_frame = lambda f, L: (f, L)                     # before 29 Nov: the face's own frame, the measured width
+    TH.mouth_frame = lambda f, L, *a: (f, L)                   # before 29 Nov: the face's own frame, the measured width
     try:
         old = seenchecks.closed_mouths(D)
     finally:
