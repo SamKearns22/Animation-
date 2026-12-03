@@ -82,7 +82,7 @@ CUTS = {
         across=[(-1.0, 0.75), (-0.5, 1.0), (-0.2, 1.1), (0.2, 0.98), (0.6, 0.8), (1.0, 0.65)],
         bumps=[(-8, -0.2, 0.06, 26, 0.07), (52, -0.06, 0.04, 18, 0.1)],
         part=(-0.17, 0.85, 0.03), part_w=2.2, sweep=1.2, comb='level',
-        tufts=(0.1, 0.012, 7), loose=(8, 0.06, 7, -0.3), smooth=220,
+        tufts=(0.1, 0.012, 7), loose=(8, 0.06, 7, -0.3), smooth=220, tones=(0.85, 1.0, 0.25, 9.0),
         ramp=0.04, fall=3.0, lean=0.0, flow='back'),
     'swept_side_v5': dict(
         edge=[(0, -0.25), (14, -0.25), (26, -0.24), (36, -0.21), (44, -0.15), (50, -0.08), (58, 0.04), (66, 0.16), (74, 0.27), (88, 0.3),
@@ -95,6 +95,26 @@ CUTS = {
         part=(-0.17, 0.035, 0.03), sweep=0.5, tufts=(0.18, 0.025, 7), loose=(14, 0.07, 7), smooth=220,
         ramp=0.04, fall=3.0, lean=-0.04, flow='back'),
 }
+
+
+
+def _pushed(name, k, over, part_w, temple, low_k):
+    """(chat 4, Sam: "worth learning how other satirical animators handle it") a cartoonist pushes the traits that
+    make the hair his: the same cut with the wave taller (k), rolled further to his left (over), the parting wider,
+    his bare temple higher, the sides closer."""
+    c = dict(CUTS['swept_side'])
+    c['top'] = [(w, t * (k if w > 0 else 1.0)) for w, t in c['top']]
+    c['bumps'] = [(p, v, t * (k if p > -30 and p < 30 else 1.0), sd, sv) for p, v, t, sd, sv in c['bumps']]
+    c['wedge'] = dict(c['wedge'], over=over)
+    c['part'] = (c['part'][0], c['part'][1], c['part'][2] * (1 + (part_w - 2.2) / 4))
+    c['part_w'] = part_w
+    c['edge_side'] = [(p, dv + (temple if -62 <= p <= -44 else 0.0)) for p, dv in c['edge_side']]
+    c['low'] = [(p, t * low_k) for p, t in c['low']]
+    CUTS[name] = c
+
+
+_pushed('swept_side_b', 1.25, 0.12, 2.8, -0.03, 0.85)    # pushed: three versions for Sam to pick from (chat 4)
+_pushed('swept_side_c', 1.5, 0.2, 3.4, -0.06, 0.7)       # bold
 
 STEP_V = 0.004
 STEP_PSI = 1.5
@@ -246,6 +266,7 @@ class Solid:
             self.outer[..., 0] += sgs * wedge['over'] * t * on_top
             self.even[..., 0] += sgs * wedge['over'] * t * on_top
         self.on_top = on_top
+        self.n = n                                          # (the skull's outward way: the flat light and dark areas)
         self.t, self.edge = t, edge
         self.X, self.Z, self.z0, self.w = X, Z, z0, w
 
@@ -673,12 +694,70 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
     for q in loops:
         dr.polygon(q, fill=255)
     img.paste(Image.new('RGBA', img.size, tuple(hc) + (255,)), (0, 0), fill)
+    if cut.get('tones'):
+        _tones(img, base, f, S, x0, y0, fill, tuple(hc), cut['tones'])
     if strands:
         _strands(img, base, f, S, hz, fill, x0, y0, tuple(hc))
     dd = ImageDraw.Draw(img)
     for q in loops:
         dd.line(q + q[:1], fill=INK, width=base.w(lw), joint='curve')
     return np.asarray(fill) > 0
+
+
+def _tones(img, base, f, S, x0, y0, fill, hc, tones):
+    """Flat light and dark areas on the hair (chat 4, what cartoonists do: hair as a few big masses shaded in flat
+    areas, not many lines): each pixel takes the facing of the nearest point of the hair's outer surface; where it
+    faces away from a light above and in front, a darker flat area (under the wave's roll, the sides below it);
+    where it faces the light squarely, a lighter one (the top of the wave). Two hard-edged tones, smoothed."""
+    from PIL import Image
+    dark_k, light_k, lo, hi = tones
+    L = np.array([0.25, -0.75, 0.6])                       # (x across, v down, z to the face): above, in front
+    L = L / np.linalg.norm(L)
+    sg = -1.0 if S.cut.get('mirrored') else 1.0
+    P = S.outer[S.inside]
+    # the outer surface's own facing: its slope across the grid (the skull's way, tipped by the hair's thickness)
+    Ou = S.even                                            # (the smooth surface: the lumps made stains)
+    du = np.gradient(Ou, axis=1)
+    dv = np.gradient(Ou, axis=0)
+    nm = np.cross(dv, du)
+    nm /= np.maximum(np.linalg.norm(nm, axis=-1, keepdims=True), 1e-9)
+    flip = (nm * S.n).sum(-1) < 0
+    nm[flip] *= -1
+    nm = np.where(np.isfinite(nm), nm, S.n)
+    nn = nm[S.inside]
+    Lw = L.copy()
+    Lw[0] *= sg                                            # the light keeps its side when the cut is mirrored
+    sh = nn @ Lw
+    box = (x0, y0, img.size[0] - x0, img.size[1] - y0)
+    X, Z = f.view(P[:, 0], P[:, 2])
+    cam = base.cam
+    o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
+    ex, ey = a - o, d - o
+    gx = o[0] + X * ex[0] + P[:, 1] * ey[0]
+    gy = o[1] + X * ex[1] + P[:, 1] * ey[1]
+    W, H = img.size
+    ix, iy = np.round(gx).astype(int), np.round(gy).astype(int)
+    ok = (ix >= 0) & (ix < W) & (iy >= 0) & (iy < H)
+    order = np.argsort(Z[ok])                              # the nearest written last: it wins
+    shade = np.full((H, W), np.nan, np.float32)
+    shade[iy[ok][order], ix[ok][order]] = sh[ok][order]
+    _, sc = _box(img.size, cam, f)
+    r = max(2, int(round(sc * 0.012)))
+    known = np.isfinite(shade)
+    filled = np.where(known, shade, 0).astype(np.float32)
+    wgt = cv2.GaussianBlur(known.astype(np.float32), (0, 0), 3 * r)
+    filled = cv2.GaussianBlur(filled, (0, 0), 3 * r) / np.maximum(wgt, 1e-3)   # a smooth facing: big areas only
+    inside = np.asarray(fill) > 0
+    big = 0.04 * inside.sum()
+    for mask, k in (((filled < lo) & inside, dark_k), ((filled > hi) & inside, light_k)):
+        m = cv2.morphologyEx(mask.astype(np.uint8) * 255, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (4 * r + 1, 4 * r + 1)))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+        m = np.isin(lab, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= big]).astype(np.uint8) * 255
+        n, lab, st, _ = cv2.connectedComponentsWithStats(255 - m, 4)   # small holes filled (a pale blob in the
+        m = np.where(np.isin(lab, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] < big]), 255, m).astype(np.uint8)
+        m = (cv2.GaussianBlur(m, (0, 0), r) > 127).astype(np.uint8) * 255
+        col = tuple(int(min(255, c * k)) for c in hc) + (255,)
+        img.paste(Image.new('RGBA', img.size, col), (0, 0), Image.fromarray(m))
 
 
 def _flicks(m, x0, y0, cam, f, S):
@@ -710,9 +789,11 @@ CHECK_YAWS = (0, 45, 90, 135, 180)
 DEBUG = False
 
 
-def _hair_px(a, hc):
-    return (np.abs(a - hc).sum(2) < 24) | (np.abs(a - (hc * 0.74).astype(int)).sum(2) < 24)   # (the light strands
-    #                                                    are left out: near white, they read as the paper; closed over)
+def _hair_px(a, hc, tones=(0.85, 0.63)):
+    out = (np.abs(a - hc).sum(2) < 24) | (np.abs(a - (hc * 0.74).astype(int)).sum(2) < 24)   # (the light strands
+    for k in tones:                                       # are left out: near white, they read as the paper; closed
+        out |= np.abs(a - (np.asarray(hc) * k).astype(int)).sum(2) < 24   # over) and the flat dark areas (chat 4)
+    return out                                            # with their strands (0.74 of the dark area: 0.63)
 
 
 def measure(sp, yaws=CHECK_YAWS):

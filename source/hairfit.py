@@ -436,6 +436,54 @@ def cut_points(sp, film='huang', renders=None):
     }
     return pts, dict(photo=P, drawing=C, side=S)
 
+
+def versions_sheet(out, cuts, film='huang', who='huang', yaws=(0, 45, 90, -45, 180)):
+    """For Sam (chat 4: a cartoonist sketches a few versions pushing the traits by different amounts and picks the
+    strongest): one row per cut, his front photo first, then the head from five sides, each whole frame given the
+    paper look (rule S7) before it is cropped. cuts: [(cut name, label)]."""
+    import people as PE
+    import house_look
+    from PIL import Image, ImageDraw, ImageFont
+    font = lambda n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), n)   # noqa: E731
+    sp0 = PE.install(dict(PE.load(film)))[who]
+    T = 420
+    ph = Image.open(os.path.join(ROOT, PHOTOS[film][0][0])).convert('RGB')
+    ph = ph.crop((int(ph.width * 0.15), 0, int(ph.width * 0.8), int(ph.height * 0.42)))
+    ph = ph.resize((int(ph.width * T / ph.height), T))
+    rows = []
+    for cut, label in cuts:
+        sp = dict(sp0)
+        sp['kit_house'] = dict(sp0['kit_house'], cut=cut)
+        tiles = []
+        for yaw in yaws:
+            a = _render(sp, yaw, k=1.8)
+            paper = house_look.for_sam(Image.fromarray(a))
+            bg = np.abs(a.astype(int) - np.array([232, 228, 222])).sum(2) > 12
+            ys, xs = np.nonzero(bg[:1300])
+            top = ys.min()
+            cx = int(np.median(xs[ys < top + 300]))
+            r = 270
+            tiles.append(paper.crop((cx - r, top - 25, cx + r, top - 25 + int(2.15 * r))).resize((int(2 * r * T / (2.15 * r)), T)))
+        rows.append((label, tiles))
+    gap = 12
+    W = ph.width + gap + sum(t.width + gap for t in rows[0][1]) + gap
+    H = 60 + len(rows) * (T + 50) + gap
+    img = Image.new('RGB', (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.text((gap, 12), 'Pick one: his photo, then the cartoon from five sides', font=font(32), fill=(30, 30, 30))
+    y = 60
+    for label, tiles in rows:
+        d.text((gap, y), label, font=font(30), fill=(30, 30, 30))
+        img.paste(ph, (gap, y + 40))
+        x = gap + ph.width + gap
+        for t in tiles:
+            img.paste(t, (x, y + 40))
+            x += t.width + gap
+        y += T + 50
+    img.save(out, quality=88)
+    return out
+
+
 if __name__ == '__main__':
     import people as PE
     film = sys.argv[1] if len(sys.argv) > 1 else 'huang'
