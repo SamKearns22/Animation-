@@ -5,20 +5,25 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chats 1-3: sources, 15 how-tos, face-part test, face fixes, sheets 1 and 2 (README). Chat 4: eyes down
-  drawn on the front face at last, one eye scale for front and turned; the blank-stare check measures the eye and the
-  sheet maker runs it; forehead lines on lifted brows; sheet 3 (furious, hopeful, defeated, sincere, exasperated)
-  sent. Detail: README "Chat 4".
-- **Spent:** chat 3 $4.81 (its get_session usage once ended); chat 4 ~95 steps, no figure while running (filed by chat 5).
-- **Next:** chat 5 (opened: session_01J1JB7YQ4wzotAMM3TDU7ta; Opus high): open-jaw mouths in the shared face: startled's dropped jaw and furious's shout (both
-  rows of teeth, corners dragged down), front and turned, kit test; then sheet 3's furious big and startled big with
-  them. Sam's verdicts (sheets 1-3) and his brows answer come back here: his words kept with a fail; passed rows move
-  from feelings.py into the shared kit; fix 4 his way with its kit test.
-- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1-3.
-- **Read:** this file; the README's chat 3 and chat 4 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** eyes down on front faces (DWP'd told); forehead lines.
-- **For Claude:** people_parts.eyes_dy/DOWN_MAX, forehead_lines/LINES_FROM; actcheck.iris_shown/BLANK_SHOWN;
-  feelings.py runs face_faults; kittests_faces eyes_look_down, forehead_lines_on_lifted_brows, blank_stare_caught.
+- **Done:** chats 1-4: sources, 15 how-tos, face-part test and fixes, eyes down, blank-stare check, forehead lines,
+  sheets 1-3 (README). Chat 5: the open jaw in the shared face (a gasp and a shout, front and turned; the chin drops,
+  the face lengthens), learnt from real photos; startled big and furious big redrawn with it and sent. README "Chat 5".
+- **Spent:** chat 3 $4.81; chat 4 $6.73 (filed by chat 5, process); chat 5 filed by chat 6.
+- **Next:** chat 6 (Opus high): the Patriot's eyes-only rows (job step 5: under the mask, front and turned) for the
+  15 feelings, then the look-alike pairs sheet (step 7: smug/proud, bored/sad, irritated/furious ...), then gesture
+  clips (step 6). Sam's verdicts (sheets 1-3, the jaw sheet) and his brows answer come back here: his words kept
+  with a fail; passed rows move from feelings.py into the shared kit; fix 4 his way with its kit test.
+- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1-3 and
+  the open-jaw sheet.
+- **Read:** this file; the README's chat 4 and chat 5 sections; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** the open jaw (faces jaw=, shout=), nothing else changes.
+- **For Claude:** faces.Jaw/JAW_DROP/open_mouth/_no_fold; turnhead.TurnFace.jaw_dy, OPEN_MW; people_turned sets
+  P.open_jaw; kittests_faces open_jaw_mouths.
+
+## Chat 5 detail
+- No Sam verdicts reached this chat; the main line's new Sam messages were the Huang film's (hair), not this job.
+- Photos: Openverse answered (one search a minute or so; Flickr's own links refused, Openverse's thumb link works).
+- Chat 4 pushed one more commit after opening chat 5 (sheet background, claude/acting-chat4): merged here.
 
 ## Chat 4 detail
 - No Sam verdicts reached this chat (chat 3 asked; none passed on by its end). Photos: Wikimedia refused every
