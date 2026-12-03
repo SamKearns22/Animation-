@@ -60,3 +60,6 @@ This chat has no tool that can wake it at a set clock time (the longest wait it 
 
 ## Next
 None: the job is done. Sam's 3:30am reminder (4 Dec) comes back into this chat.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.23% of a week (2026-12-03)
+- READ line: no next chat (job done), so no fix pack; the handover's READ line is answered here.
