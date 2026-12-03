@@ -1,4 +1,4 @@
-"""FROZEN COPY for the film 'huang' (frozen.py; rule 97, Sam 3 Dec): people_famous.py:leather_top,leather_back,B_lt as it was on 2026-12-03 (shared fingerprint b3f2db093736). The film's own: never edited for another film; the shared original may move on."""
+"""FROZEN COPY for the film 'huang' (frozen.py; rule 97, Sam 3 Dec): people_famous.py:leather_top,leather_back,B_lt as it was on 2026-12-03 (shared fingerprint 8a144b443e79). The film's own: never edited for another film; the shared original may move on."""
 import json
 import math
 import os
@@ -47,7 +47,7 @@ def leather_top(img, p, sp, t):
         p.line(open_curve([a, (sgn * 0.55 * sw, 104), c], 3), INK, 1.8)
         p.line(open_curve([(a[0], a[1] + 7), (sgn * 0.55 * sw, 111), (c[0], c[1] + 7)], 3), dk(jk, 0.6), 1.0)
         p.line([(sgn * 0.46 * sw, 300), (sgn * 0.74 * sw, 282)], silver, 2.0)            # the slanted pocket zips
-        p.line([(sgn * sw, b - 32), (sgn * 38, b - 32)], INK, 1.6)                       # the waistband, each front
+        p.line([(sgn * (hem_half(sp, b - 32) - 2), b - 32), (sgn * 38, b - 32)], INK, 1.6)   # the waistband, each front
 
 
 def leather_back(img, p, sp, t):

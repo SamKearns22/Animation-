@@ -967,7 +967,131 @@
    "round": null,
    "cost": 1.04,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "steps": 76,
+   "hist_k": 149,
+   "kinds": {
+    "tool search": 23.6,
+    "whole-file .py read": 1.0,
+    "page.py": 0.5,
+    "renders": 1.1,
+    "pictures": 9.0,
+    "reading notes": 5.4,
+    "small shell commands (listing, moving, copying)": 2.0,
+    "running checks and tools": 1.0,
+    "reading kit code": 0.7,
+    "app tools (chats, files sent)": 1.9,
+    "reading chat records": 0.2,
+    "Claude's words (thinking and writing)": 34.0,
+    "start-up reading": 17.6,
+    "messages and reminders": 1.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 41,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 12,
+    "other": 30
+   },
+   "split": {
+    "usd": 3.286,
+    "total": 3.286,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 27.7,
+     "new writes": 26.3,
+     "Claude's words": 25.2,
+     "start-up floor": 20.9
+    },
+    "origins": {
+     "Claude's words": 40.4,
+     "result: tool search": 24.6,
+     "start-up floor": 20.9,
+     "result: pictures": 7.1,
+     "result: other": 2.5,
+     "messages and reminders": 2.3,
+     "result: whole-file .py read": 1.7,
+     "result: page.py": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.9,
+     "writing code": 17.1,
+     "reading kit code": 14.1,
+     "thinking": 11.1,
+     "reading notes": 10.4,
+     "commands": 10.3,
+     "looking at pictures": 7.1,
+     "messages to Sam": 1.9,
+     "background-job notices": 1.2,
+     "tool lookups": 1.1,
+     "start-up and handover tools": 0.8,
+     "the app's notices and reminders": 0.8,
+     "reading guides": 0.6,
+     "running checks and tools": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "app tools (chats, files sent)": 0.4,
+     "reading chat records": 0.3,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "git and saving": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 15,
+    "work_pct": 0.18,
+    "reads": [
+     [
+      "source/people_turned.py",
+      2.0,
+      0.0387
+     ],
+     [
+      "notes/acting-learning.md",
+      1.6,
+      0.0333
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      1.5,
+      0.0307
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.4,
+      0.0296
+     ],
+     [
+      "source/people_parts.py",
+      1.5,
+      0.0294
+     ],
+     [
+      "source/turnhead.py",
+      1.2,
+      0.0237
+     ],
+     [
+      "source/faces.py",
+      1.2,
+      0.0237
+     ],
+     [
+      "notes/learn/acting-library/photos/CREDITS.md",
+      0.8,
+      0.0174
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.004
+     ]
+    ],
+    "base_pct": 17.3
+   }
   }
  ],
  "checks": {},
