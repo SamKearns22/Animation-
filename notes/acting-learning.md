@@ -5,20 +5,31 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chat 1: sources, 15 how-tos, the face-part test. Chat 2: face fixes 1-3, sheet 1 sent. Chat 3: the turned
-  face's stare, smile crease and wider smile (three kit tests); emotion sheet 2 (startled, pleading, curious,
-  apologetic, sheepish), front and turned, sent to Sam. Detail: the README's "Chat 3" section.
-- **Spent:** no cost figure (get_session has no usage); none filed. Chat 3 about 60 steps. Handover check: chat 3 detail.
-- **Next:** chat 4 (opened: session_01J1JB7WvGr57xBfWzw2WRmn; Opus high): Sam's verdicts on sheets 1 and 2 (his words kept with a fail; passed rows move from
-  feelings.py into the shared kit); fix 4 (the woman's brows) when Sam answers; sheet 3 (furious, hopeful, defeated,
-  sincere, exasperated), front and turned; then forehead lines on lifted brows and a dropped-jaw mouth (README chat 3).
-- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1 and 2.
-- **Read:** this file; the README's chat 2 and chat 3 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** the turned smile is a little wider (6% at the most any
-  passed setting uses).
-- **For Claude:** facerange.py (head_at view='three'), feelings.py (SHEETS; `feelings.py out N`); turnhead
-  SMILE_WIDEN, mouth_frame(corners); people_parts.smile_crease(seen); kittests_faces turned_face_stare,
-  turned_smile_crease, turned_smile_widens.
+- **Done:** chats 1-3: sources, 15 how-tos, face-part test, face fixes, sheets 1 and 2 (README). Chat 4: eyes down
+  drawn on the front face at last, one eye scale for front and turned; the blank-stare check measures the eye and the
+  sheet maker runs it; forehead lines on lifted brows; sheet 3 (furious, hopeful, defeated, sincere, exasperated)
+  sent. Detail: README "Chat 4".
+- **Spent:** chat 3 $4.81 (its get_session usage once ended); chat 4 ~95 steps, no figure while running (filed by chat 5).
+- **Next:** chat 5 (opened: session_01J1JB7YQ4wzotAMM3TDU7ta; Opus high): open-jaw mouths in the shared face: startled's dropped jaw and furious's shout (both
+  rows of teeth, corners dragged down), front and turned, kit test; then sheet 3's furious big and startled big with
+  them. Sam's verdicts (sheets 1-3) and his brows answer come back here: his words kept with a fail; passed rows move
+  from feelings.py into the shared kit; fix 4 his way with its kit test.
+- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1-3.
+- **Read:** this file; the README's chat 3 and chat 4 sections; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** eyes down on front faces (DWP'd told); forehead lines.
+- **For Claude:** people_parts.eyes_dy/DOWN_MAX, forehead_lines/LINES_FROM; actcheck.iris_shown/BLANK_SHOWN;
+  feelings.py runs face_faults; kittests_faces eyes_look_down, forehead_lines_on_lifted_brows, blank_stare_caught.
+
+## Chat 4 detail
+- No Sam verdicts reached this chat (chat 3 asked; none passed on by its end). Photos: Wikimedia refused every
+  search (429, even a minute apart); Openverse (api.openverse.org, no key, slow) answered but gave no usable face
+  for sheet 3 (a drawing, a body shot, a fashion photo). Openverse is the second library to try next time.
+- Kit run (`kittests.py --changed`: 87 tests reach this chat's code; stopped at its 29-minute limit after about 68,
+  stamps in notes/kittest-stamps.tsv): red only huw_closed_mouth_level and disgraced_animatic3_beats, both red on the
+  main line before chat 2 (chat 2 detail), not from this work. The new tests pass (eyes_look_down,
+  forehead_lines_on_lifted_brows, blank_stare_caught).
+- Handover check, not this job's: the freeze count 34 to 35 and the DWP'd animatic missing from the freeze list (as
+  chats 1-3). Branches named at chat 4's start: the same nine as chat 3 (below), not merged.
 
 ## Chat 3 detail
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1, 2); the DWP'd animatic missing from the
@@ -51,4 +62,4 @@ and the face-part test).
 ## Branches named at chat 2's start (not merged: other jobs' and films' work, each merges its own)
 claude/bold-ritchie-6rnqx2 claude/tool-audit-chat3 claude/tool-audit-chat4 claude/bare-seated-body-kit claude/dwpd-chat5-build claude/dwpd-chat4-build claude/catalogue-finder-job claude/kit-test-marks claude/tool-audit-chat2 claude/nice-goodall-jm95e6 claude/process-breakdown-shared claude/bob-3d-chat3 claude/tool-audit-chat1 claude/confident-newton-ohteff claude/wizardly-fermi-27yl91 claude/patriot-voice-words claude/sleepy-lovelace-cfi2fz claude/gifted-cori-ip6rdc claude/vibrant-bohr-atr9u5 claude/practical-turing-6ggbh0 claude/huwbris-chat9 claude/nice-dirac-bgth7m claude/disgraced-chat8 claude/disgraced-chat7 claude/patriots5-chat30 claude/patriots5-animatic8 claude/festive-gates-ag1qz3 claude/disgraced-chat4 claude/determined-carson-5o5kzf claude/patriots5-chat29 claude/patriots5-chat25-notes claude/disgraced-chat3 claude/patriots5-chat28 claude/optimistic-hopper-u0w6tg claude/tool-cost-chat2 claude/patriots5-chat27 claude/cool-mccarthy-iu3mp2 claude/instructions-cleanup-ch3 claude/instructions-cleanup-ch2 claude/p5-chat27-test claude/patriots5-chat26 claude/quirky-ptolemy-quk5hl claude/patriots5-chat25 claude/patriots5-chat23 claude/animation-acting-notes-dpbmzg claude/r16-chat4-plan claude/patriots5-chat21 claude/vigilant-mendel-jstxim claude/patriots5-chat20 claude/r16-startup-trim claude/admiring-galileo-3oorwx claude/r16-chat2 claude/r16-floor-all claude/r16-floor-deny claude/r16-chat3 claude/trusting-babbage-a1n892 claude/p5-chat18 claude/patriots5-chat17 claude/patriots5-chat16 claude/p5-chat15 claude/patriots5-chat14 claude/p5-chat13 claude/patriots5-chat13c claude/patriots5-chat13b claude/p5-chat12 claude/p5-chat11 claude/pensive-hamilton-ncunk2 claude/festive-archimedes-c2uemp claude/gallant-turing-d97dm5 claude/p5-chat9-savetest claude/patriots5-chat8-sets claude/patriots5-chat7-sets claude/patriots5-chat6-sets claude/lucid-archimedes-z91suc claude/cool-hopper-y3ou0f claude/patriots5-tower-notes claude/patriots5-walking-boat claude/patriot5-collar claude/practical-hamilton-bugpn8 claude/patriots5-chat2-tower claude/cost-tests-chat5 claude/cost-test-4 claude/cost-test-3 claude/cost-test-2 claude/cost-5c-split claude/open-wounds-chat43 claude/replay-test-27nov claude/four-yeses-27nov claude/cost-spike-fix claude/lucid-pasteur-qol4oi claude/open-wounds-chat42 claude/r8-chat5 claude/jolly-ramanujan-2lcl2o claude/open-wounds-chat41 claude/seeing-test-chat-2-d3di27 claude/r14-tool-health claude/seeing-test-chat1 claude/upbeat-dirac-w16tn9 claude/pensive-wozniak-3c4glz claude/brexit-chat39 claude/open-wounds-shot-2-a7cfu2 claude/upbeat-ritchie-3d3b2y claude/open-wounds-chat36 claude/brexit-chat38 claude/elegant-knuth-xlgo94 claude/exciting-babbage-lp7tgs claude/open-wounds-chat35 claude/open-wounds-chat34 claude/brexit-chat33 claude/brexit-chat32
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.11% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.25% of a week (2026-12-03)

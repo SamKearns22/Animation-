@@ -15,6 +15,10 @@
   the chair's roll against the desk leg and her feet); then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR
   (captions only), SHOT_MARKS, brief ticks, pose looks; then pre-flight and offer the animatic. Not run yet: kit tests
   on the shared changes (`kittests.py --touching limbs.install`).
+- **Shared kit change from the acting learning job (chat 4, 3 Dec):** "eyes down" (gaze_dy above 0) now draws on the
+  front face (before it did nothing), and the turned face reads gaze_dy on the same scale (a share of the eye, -1 up
+  .. 1 down; before, drawing units). The coach's `gaze_dy 1.5` ("on her monitor: a little down") now really looks
+  down (capped at 1). Look at her eyes in the full-size frames before the animatic.
 - **Needs Sam:** none yet. **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,

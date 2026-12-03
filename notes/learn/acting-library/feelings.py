@@ -4,10 +4,11 @@ Each row starts from a setting Sam already passed where there is one (disgraced.
 
     python3 notes/learn/acting-library/feelings.py OUT_DIR [FEELING ...]     the sheets (close and medium, phone size)
     python3 notes/learn/acting-library/feelings.py OUT_DIR 2                 sheet 2, front and turned (chat 3)
+    python3 notes/learn/acting-library/feelings.py OUT_DIR 3                 sheet 3, front and turned (chat 4)
 
 Channels (faces.py; README "The face parts our drawings have"): brow_up (a pair = each brow), frown (+ cross,
 - worried), lid4 (top lids down), wide (the stare), squint (lower lids and cheeks up), look (eyes across),
-gaze_dy (eyes down +), corners (both mouth corners), smirk (one corner). Never 'smile' (half a dot a unit).
+gaze_dy (eyes down +, a share of the eye: -1 .. 1; chat 4), corners (both mouth corners), smirk (one corner). Never 'smile' (half a dot a unit).
 """
 import os
 import sys
@@ -31,14 +32,14 @@ FEELINGS = {
               dict(corners=1.4, squint=0.5, brow_up=0.03, lid4=0.15)],
     # bored: heavy lids, flat brows, eyes drifting off, mouth flat or pushed to one side; mostly the body (S8).
     'bored': [dict(lid4=0.45, look=0.35),
-              dict(lid4=0.6, look=0.6, corners=-0.4, gaze_dy=1.5),
+              dict(lid4=0.6, look=0.6, corners=-0.4, gaze_dy=0.4),
               dict(lid4=0.64, look=0.85, corners=-0.6, smirk=-0.5)],
     # (bored big had the eyes rolled up under heavy lids: only white showed, an eerie blank stare at phone size
     # (chat 2's own look). An eye roll is a move for a clip (exasperated), never a held still.)
     # sad: inner brow ends up, lids a little down, corners down, eyes down (S1 1+4+15).
     'sad': [dict(frown=-0.03, corners=-0.5, lid4=0.25),
-            dict(frown=-0.06, corners=-1.0, lid4=0.38, gaze_dy=3.0),
-            dict(frown=-0.08, brow_up=0.015, corners=-1.6, lid4=0.45, gaze_dy=4.0)],
+            dict(frown=-0.06, corners=-1.0, lid4=0.38, gaze_dy=0.6),
+            dict(frown=-0.08, brow_up=0.015, corners=-1.6, lid4=0.45, gaze_dy=0.8)],
     # irritated: inner brow ends down a moderate amount, lids narrowed, lips pressed, corners a little down.
     # Clear = Huw's 'irritated' after Sam's note 9 ("more slanted irritated eyebrows", passed).
     'irritated': [dict(frown=0.06, lid4=0.25, squint=0.2, corners=-0.3),
@@ -69,13 +70,46 @@ FEELINGS = {
                    dict(frown=-0.08, brow_up=0.06, corners=-1.0, lid4=0.2, squint=0.35)],
     # sheepish: eyes DOWN and away first, a pressed held-back small smile (one side), the head down and away (body,
     # S2 measured). Not apologetic: looks away and half smiles.
-    'sheepish': [dict(gaze_dy=3.0, look=-0.3, smirk=0.35, corners=0.2, lid4=0.25),
-                 dict(gaze_dy=4.0, look=-0.55, smirk=0.6, corners=0.35, lid4=0.3, frown=-0.02),
-                 dict(gaze_dy=4.0, look=-0.75, smirk=0.8, corners=0.5, lid4=0.3, frown=-0.04, brow_up=0.02,
+    'sheepish': [dict(gaze_dy=0.6, look=-0.3, smirk=0.35, corners=0.2, lid4=0.25),
+                 dict(gaze_dy=0.8, look=-0.55, smirk=0.6, corners=0.35, lid4=0.3, frown=-0.02),
+                 dict(gaze_dy=0.8, look=-0.75, smirk=0.8, corners=0.5, lid4=0.3, frown=-0.04, brow_up=0.02,
                       squint=0.2)],
+    # ---- sheet 3 (chat 4) ----
+    # furious: inner brow ends HARD down (0.14 is Sam's top: Milburn note 1), the GLARE (top lid up, lower lid tight:
+    # S1 4+5+7+23), lips pressed hard, then open with teeth (S6). Not irritated: it breaks out. Clear = Milburn's
+    # 'furious' (passed: Andy "clearly incensed") with the stare added for the glare.
+    # (chat 4, said plainly: big was to open the mouth on bared teeth; the lip-sync 'E' read as a grin at full size.
+    # A shouting mouth (corners dragged down, both rows of teeth) is a thing to learn, with startled's dropped jaw.)
+    'furious': [dict(frown=0.12, wide=0.15, squint=0.3, corners=-0.6),
+                dict(frown=0.14, wide=0.25, squint=0.4, corners=-1.1),
+                dict(frown=0.14, wide=0.3, squint=0.5, corners=-1.6)],
+    # hopeful: brows up a little, inner ends slightly up, eyes open and on the person, a small closed smile starting.
+    # Not pleading: the corners go UP. Clear = Huw's 'coaxing' ("each word, hopeful": passed) with corners to read.
+    'hopeful': [dict(brow_up=0.03, frown=-0.008, corners=0.25, wide=0.05),
+                dict(brow_up=0.045, frown=-0.015, corners=0.55, lid4=0.05, wide=0.1),
+                dict(brow_up=0.06, frown=-0.025, corners=1.0, squint=0.2, wide=0.15)],
+    # defeated: lids HEAVY, inner brow ends a little up, corners well down, eyes down; mostly the body (the slump,
+    # S4). Not sad: heavier lids, weaker brows: the face has given up rather than hurting. Clear = Huw's 'defeated'.
+    'defeated': [dict(lid4=0.3, frown=-0.015, brow_up=0.01, corners=-0.5, gaze_dy=0.45),
+                 dict(lid4=0.42, frown=-0.025, brow_up=0.03, corners=-1.0, gaze_dy=0.7),
+                 dict(lid4=0.55, frown=-0.035, brow_up=0.03, corners=-1.5, gaze_dy=0.9)],
+    # sincere: steady eyes straight on, brows a touch up with the inner ends slightly up (earnest), a soft closed
+    # mouth; the head square on and a hand to the chest (body). Not curious: both brows level, no lift to one side.
+    # Clear = Blessed's 'sincere' (passed) in today's channels; the inner ends only a touch up (chat 4's look: more
+    # read as worried on the man, whose brows already slope).
+    'sincere': [dict(brow_up=0.02, frown=-0.01, corners=0.15, lid4=0.1),
+                dict(brow_up=0.03, frown=-0.015, corners=0.3, lid4=0.12, squint=0.1),
+                dict(brow_up=0.04, frown=-0.02, corners=0.45, lid4=0.12, squint=0.2)],
+    # exasperated: lets go: the eyes close or roll up, brows up with the inner ends up, a breath out, corners down;
+    # the head tips back (body). Clear = Huw's 'exasperated' (passed). As a still the roll is the eyes up and aside
+    # under lids that still show the coloured part (chat 2: rolled under heavy lids = a blank white stare).
+    'exasperated': [dict(brow_up=0.03, frown=-0.015, corners=-0.4, blink=True),
+                    dict(lid4=0.2, brow_up=0.035, frown=-0.02, corners=-0.6, gaze_dy=-0.5, look=0.45),
+                    dict(lid4=0.15, brow_up=0.06, frown=-0.035, corners=-1.1, gaze_dy=-0.7, look=0.55)],
 }
 SHEETS = {1: ('smug', 'proud', 'bored', 'sad', 'irritated'),
-          2: ('startled', 'pleading', 'curious', 'apologetic', 'sheepish')}
+          2: ('startled', 'pleading', 'curious', 'apologetic', 'sheepish'),
+          3: ('furious', 'hopeful', 'defeated', 'sincere', 'exasperated')}
 STRENGTH = ('slight', 'clear', 'big')
 PHONE = 0.44            # the 1920 frame on an iPhone screen (about 844 points tall)
 
@@ -106,6 +140,11 @@ def sheet(feelings, size, out, view='front'):
     import house_look as HL
     fh = FR.SIZES[size]
     heads = [(w, FR.person(f, c)) for w, f, c in FR.HEADS]
+    import actcheck as AC                     # chat 4: the blank white stare slipped past the sheet twice
+    for name in feelings:
+        for k, d in enumerate(FEELINGS[name]):
+            for fault in AC.face_faults([dict(t=0.0, set=d)]):
+                print(f'FAULT {name} {STRENGTH[k]}: {fault[6:]}')
     rows = []
     for name in feelings:
         for who, sp in heads:
@@ -115,7 +154,8 @@ def sheet(feelings, size, out, view='front'):
     rh = max(t.height for _, _, r in rows for t in r) + 10
     lw, top = 150, 60
     W = lw + cw * 5 + 10
-    img = Image.new('RGB', (W, top + rh * len(rows) + 10), (255, 255, 255))
+    img = Image.new('RGB', (W, top + rh * len(rows) + 10), FR.BG)   # chat 4: pure white clipped the paper
+    #                                   grain away (the send check refused three sheets: grain 0)
     dr = ImageDraw.Draw(img)
     dr.text((10, 12), f'{size} shot, ' + ('turned' if view == 'three' else 'front') + ', phone size'
             + ('  (face about 4 cm tall)' if size == 'close' else ''),

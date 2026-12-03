@@ -163,8 +163,22 @@ def energy(rows, fps=6):
 FACE_UNIT = dict(head_yaw=30.0, nod=0.3, roll=10.0, tip=20.0, wide=0.25, lid4=0.25, look=0.5, look_v=0.5,
                  brow_up=0.02, frown=0.03, smile=0.4, anger=0.4)
 FACE_REST = dict(lid4=0.12)
-BLANK_LID, BLANK_UP = 0.5, -2.0   # lids this low with the eyes this far up hide the coloured part: a blank white stare
-#                                 (acting learning chat 2, its own look at the bored sheet; an eye roll is a moving clip)
+BLANK_SHOWN = 0.3   # less of the coloured part's height than this showing: a blank white stare (acting learning chat
+#                     2's bored and chat 4's exasperated; an eye roll is a moving clip, never a held still)
+
+
+def iris_shown(f):
+    """How much of the coloured part's height shows (0..1) for the settings f, from the eye's own drawing (faces.eye,
+    people_parts.gaze: gaze_dy is a share of the eye's half-height, the centre moves 0.85 of it; the coloured part is
+    0.95 half-heights round; the opening runs from 1 - lid above the middle to 0.8 x (1 - squint) below). Chat 2's
+    rule (lids past half with the eyes up past 2) missed chat 4's exasperated: light lids, eyes up 2.5."""
+    wide = max(0.0, min(1.0, _fv(f, 'wide')))
+    k = 1 + 0.55 * wide
+    lid = _fv(f, 'lid4') * (1 - wide)
+    c = 0.85 * min(1.0, _fv(f, 'gaze_dy')) / k             # in the opened eye's half-heights (people_parts.DOWN_MAX)
+    r = 0.95 / k
+    top, bot = -(1 - lid), 0.8 * (1 - _fv(f, 'squint'))
+    return max(0.0, min(c + r, bot) - max(c - r, top)) / (2 * r)
 WIDE_MAX = 0.5     # eyes wider than this are saucers: Sam, note 36 (Danny's startle at 1.0: "too cartoony") and note
 #                    44 (shot 3 at 0.8: "far too big ... psycho"); 0.35 passed both. Allowed only where Sam asked for
 #                    wide eyes (the film's FACE_ASKED: note 25, the Patriot's pop in shot 1)
@@ -199,9 +213,10 @@ def face_faults(rows, asked=()):
             if not ok:
                 out.append(f"{t:.2f}s saucer eyes (wide {_fv(f, 'wide'):.2f}, most {WIDE_MAX}: Sam's notes 36, 44)")
         lid = _fv(f, 'lid4')
-        if lid >= BLANK_LID and _fv(f, 'gaze_dy') <= BLANK_UP and not f.get('blink'):
-            out.append(f'{t:.2f}s eyes up under heavy lids (lid {lid:.2f}, eyes up {-_fv(f, "gaze_dy"):.1f}): only '
-                       f'white shows, a blank stare (acting learning chat 2: bored, big)')
+        if iris_shown(f) < BLANK_SHOWN and not f.get('blink'):
+            out.append(f'{t:.2f}s the coloured part of the eye almost hidden (lid {lid:.2f}, eyes up or down '
+                       f'{_fv(f, "gaze_dy"):.1f}, {iris_shown(f):.0%} of it shows): only white, a blank stare '
+                       f'(acting learning chats 2 and 4: bored big, exasperated)')
         if last_wide is not None and 0 < t - last_wide <= SWING and DROOP[0] <= lid <= DROOP[1] and not f.get('blink'):
             out.append(f'{t:.2f}s eyes wide then half shut {t - last_wide:.1f} s later (lid {lid:.2f}): "closes them '
                        f'drunkenly" (note 44)')
