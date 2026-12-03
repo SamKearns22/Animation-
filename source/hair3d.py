@@ -72,17 +72,19 @@ CUTS = {
     # left, narrow sides, bare temples (the edge high over the temples). Checks: hairfit.cut_points (kittest
     # hair_reads_as_his_cut catches v5).
     'swept_side': dict(
-        edge=[(0, -0.25), (14, -0.25), (26, -0.235), (36, -0.21), (44, -0.17), (52, -0.1), (60, 0.0), (68, 0.12),
-              (76, 0.24), (88, 0.29), (102, 0.31), (118, 0.42), (145, 0.58), (180, 0.64)],
-        edge_side=[(-60, -0.04), (-48, -0.04), (-40, 0.0), (-31, -0.045), (-22, 0.0), (0, 0.0), (30, 0.03),
-                   (42, 0.12), (54, 0.2), (66, 0.14), (80, 0.04), (95, 0.0), (180, 0.0)],
+        edge=[(0, -0.25), (14, -0.25), (26, -0.235), (36, -0.21), (44, -0.17), (52, -0.08), (58, 0.04), (64, 0.2),
+              (70, 0.36), (76, 0.4), (81, 0.33), (86, 0.27), (96, 0.27), (102, 0.32), (109, 0.46), (118, 0.55),
+              (135, 0.63), (155, 0.68), (180, 0.7)],
+        edge_side=[(-72, 0.0), (-60, -0.04), (-48, -0.04), (-40, 0.0), (-31, -0.045), (-22, 0.0), (0, 0.0), (30, 0.03),
+                   (42, 0.12), (54, 0.2), (64, 0.12), (74, 0.0), (180, 0.0)],
         top=[(-1.0, 0.018), (-0.5, 0.035), (0.0, 0.08), (0.4, 0.145), (0.7, 0.17), (1.0, 0.16)],
         low=[(0, 0.03), (60, 0.03), (100, 0.026), (140, 0.02), (180, 0.016)],
         wedge=dict(face=(0.25, 0.8), front=1.0, outer=0.4, over=0.12, below=-0.06),
         across=[(-1.0, 0.75), (-0.5, 1.0), (-0.2, 1.1), (0.2, 0.98), (0.6, 0.8), (1.0, 0.65)],
-        bumps=[(-8, -0.2, 0.06, 26, 0.07), (52, -0.06, 0.04, 18, 0.1)],
+        bumps=[(-8, -0.2, 0.06, 26, 0.07), (52, -0.06, 0.04, 18, 0.1), (-64, -0.12, 0.06, 16, 0.15),
+               (68, -0.04, 0.03, 14, 0.14)],
         part=(-0.17, 0.85, 0.03), part_w=2.2, sweep=1.2, comb='level',
-        tufts=(0.1, 0.012, 7), loose=(8, 0.06, 7, -0.3), smooth=220, tones=(0.85, 1.0, 0.25, 9.0),
+        tufts=(0.1, 0.012, 7), loose=(8, 0.06, 7, -0.3), smooth=220, tones=(0.85, 1.0, 0.25, 9.0), cover_edge=0.02,
         ramp=0.04, fall=3.0, lean=0.0, flow='back'),
     'swept_side_v5': dict(
         edge=[(0, -0.25), (14, -0.25), (26, -0.24), (36, -0.21), (44, -0.15), (50, -0.08), (58, 0.04), (66, 0.16), (74, 0.27), (88, 0.3),
@@ -384,6 +386,14 @@ def seen_mask(img_size, cam, f, cut, head_poly):
     cv2.fillPoly(hm, [np.round(q).astype(np.int32)], 255)
     behind = (hm > 0) & ~(hz > headz)
     m = ((hair > 0) & ~behind).astype(np.uint8) * 255
+    if cut.get('cover_edge'):                             # (chat 5, Sam's note 26: "those two bald bits") the drawn
+        k = max(2, int(round(sc * cut['cover_edge'])))    # head is its own shape, not the solid's skull: where a thin
+        ke = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))   # sliver of it is left between
+        _, ey, _ = _screen(cam, f, np.array([[0.0, 0.22, 0.0]]))   # the hair and the background above the ears,
+        sl = (hm > 0) & (cv2.dilate(m, ke) > 0) & (cv2.dilate((hm == 0).astype(np.uint8), ke) > 0)   # the hair
+        sl[max(0, int(ey[0]) - y0):] = False              # covers it (the head's outline there is hair)
+        m = (m > 0) | sl
+        m = m.astype(np.uint8) * 255
     o = max(1, int(round(sc * 0.008)))
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * o + 1, 2 * o + 1)))
     return m, x0, y0, S, hz
@@ -802,6 +812,11 @@ def measure(sp, yaws=CHECK_YAWS):
     import bob3d
     hc = np.array(sp['hair_c'])
     out = {}
+    bare = {}
+    if sp.get('kit_house', {}).get('glasses'):            # the same views drawn without the glasses
+        sq = dict(sp)
+        sq['kit_house'] = {k: v for k, v in sp['kit_house'].items() if k != 'glasses'}
+        bare = {y: b.astype(int) for y, b in bob3d._tiles(sq, yaws)}
     for yaw, a in bob3d._tiles(sp, yaws):   # (the drawing harness only: the person at each turn, big)
         hair = _hair_px(a, hc)
         ink = np.abs(a - np.array(INK)).sum(2) < 60
@@ -822,6 +837,9 @@ def measure(sp, yaws=CHECK_YAWS):
         sy = np.nonzero(sk.any(1))[0]
         unit = (sy.max() - ys.min()) / 1.5                # crown of hair to the chin's bottom ~ 1.5 face heights
         inner = cv2.erode(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
+        if yaw in bare:                                     # (chat 5) glasses lie OVER the hair: their arms run
+            g = (np.abs(a - bare[yaw]).sum(2) > 30).astype(np.uint8)   # back into it at the temples (his photos);
+            inner &= ~(cv2.dilate(g, np.ones((5, 5), np.uint8)) > 0)   # a line only there with them is no seam
         out[yaw] = dict(top=float(ys.min()), low=(ys.max() - ys.min()) / unit, ink=int((inner & ink).sum()),
                         bits=bits, width=(xs.max() - xs.min()) / unit, unit=unit)
         if DEBUG:
