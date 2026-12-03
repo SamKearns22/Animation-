@@ -91,6 +91,8 @@ SHOTS = [(n, 0.0 if i == 0 else _C[_ORDER[i - 1]], _C.get(n, DUR)) for i, n in e
 SHOT_CAM = {'1': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
             '3': 'screen', '5': 'screen', '7': 'screen close'}
 SHOT_CAST = {n: (['screen', 'coach'] if SHOT_CAM[n] == 'two' else [SHOT_CAM[n].split()[0]]) for n, _, _ in SHOTS}
+SHOT_MARKS = SHOT_CAST                 # rule 38: who the front-on check looks at, per shot
+KEEP_CLEAR = []                        # no Hook Text in this film (NO_HOOK), nothing for it to cover
 T = {f'l{k}': v['start'] for k, v in _L.items()}
 T['drop'] = DROP
 
@@ -443,7 +445,8 @@ class _quiet:
         self.H.ACTIVE[0] = self.was
 
 
-HAND = 'R'                  # her taking hand: her right (the bin is at her right hand, brief row 13; her left was out of reach)
+NO_HOOK = 'Sam, 3 Dec: this film runs without a Hook Text, as an experiment; Y 3 Dec to skip the plan check'
+HAND = 'L'                  # her taking hand: her left (chat 11: the bin moved to her left so the drop is seen)
 
 
 def _hand_px(cam, x, y, kk, sp, yaw, j, side=None):
@@ -508,6 +511,11 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
         j = dict(j, hand={**j.get('hand', {}), HAND: 'none'})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
+
+
+def frame_image(t):
+    """The picture at film time t, in the shot the film is in then (for posecheck.look)."""
+    return frame(SHOT_CAM[shot_at(t)], t)
 
 
 def frame(name='two', t=0.0):

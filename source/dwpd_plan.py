@@ -68,7 +68,7 @@ THINGS = {
     'coach chair': dict(at=COACH_AT, size=(0.5, 0.5, 0.95), facing=COACH_FACING, why='blue office chair'),
     'claimant chair': dict(at=SCREEN_AT, size=(0.5, 0.55, 0.85), facing=SCREEN_FACING,
                            why='blue cantilever chair on chrome tubes (photos 01-02)'),
-    'bin': dict(at=coach_pt(0.05, 0.5), size=(0.3, 0.3, 0.34), facing=0,
+    'bin': dict(at=coach_pt(0.1, -0.5), size=(0.3, 0.3, 0.34), facing=0,
                 why="the waste paper bin by the side of the desk, at her right hand (brief row 13)"),
     'divider': dict(at=(0.0, 1.75), size=(2.6, 0.04, 1.45), facing=0,
                     why='frosted glass divider in an aluminium frame behind the desk (photo 2)'),
