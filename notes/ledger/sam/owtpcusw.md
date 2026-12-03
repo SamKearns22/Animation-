@@ -16,3 +16,6 @@ Y
 ### 2026-12-03T17:57:14
 How long?
 
+### 2026-12-03T18:07:20
+Hiya. Initial thoughts. Very good. Can the screen sit up a bit more at the beginning? It's looking a bit slumped, and I was wondering whether the image that's on the screen can be made to look less pixelated from a distance. It looks really good up close, but from a distance it's very pixelated, so people might not be able to see it properly and get the joke straight away. Can the coach make the occasional bit of eye contact with him, especially at the end when she's talking about his claim being rejected? A bit of emphasis when she says her last "alright." Hold here, I'll just look for other notes.
+
