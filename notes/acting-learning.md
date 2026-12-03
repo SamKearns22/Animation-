@@ -22,4 +22,5 @@ and the face-part test).
 ## Handover check (chat 1), settled
 - Older faults the acting review already left for their own chats (no kit code changed here): the old-films freeze
   count (34 to 35), the missing map in the Huang hair code, the stale map in the house face code.
-- Branch named, not merged: freeze/brexit-is-done (a frozen copy of a finished film; not this job's work).
+- Branches named, not merged (frozen copies of finished films; not this job's work): freeze/brexit-is-done,
+  freeze/disgraced, freeze/disgraced+huwbris-story, freeze/patriots5.
