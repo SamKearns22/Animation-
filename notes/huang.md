@@ -47,6 +47,7 @@
    Sam asked to synthesise and confirm before starting: summary sent; Sam: "Y. Make this our standard way of
    building hair for the future. Y to all."
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.08% of a week (2026-12-03)
 
 | not kit | huang-people.txt | Jensen Huang cast v1, not yet approved by Sam (his hair is being rebuilt, rule 97); it goes in the catalogue once he says Y |
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.08% of a week (2026-12-03)
