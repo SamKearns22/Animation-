@@ -295,8 +295,8 @@ def _front_head(img, p, sp, t, hx, hy):
             u, v = sgn * rng.uniform(L['nw'] * 0.4, L['ecx'] + 0.04), rng.uniform(L['eye_y'] + 0.08, L['nose_y'])
             p.poly(oval(*FF.lines(u, v), 2.0, 2.0, 6), dk(skin, 0.74), None)
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, -up), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
-            liner=2.6)
-    if fc.get('lashes'):                                      # GTA (Lucia): a heavier upper lid and two flicks out
+            liner=2.6, lashes='lid' if fc.get('lashes') == 'lid' else False)
+    if fc.get('lashes') and fc.get('lashes') != 'lid':                                      # GTA (Lucia): a heavier upper lid and two flicks out
         for sgn in (-1, 1):
             cx, cy = sgn * L['ecx'], L['eye_y']
             p.line(curve(FF.eyes.pts([(cx - sgn * L['ew'] * 0.85, cy - L['eh'] * 0.35), (cx, cy - L['eh'] * 0.78),

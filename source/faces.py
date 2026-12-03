@@ -82,6 +82,14 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     if lid > 0.02:
         p.poly(up_open + up[::-1], lid_c, None)
     p.line(lo, INK if smoky else dk(lid_c, 0.7), lower)
+    if lashes == 'lid':                                # DWP'd chat 7 (Sam, 3 Dec: "2 stray black lines above her eyes"):
+        # the lashes ON the upper lid, wherever the lid is (the GTA flicks sat at a wide-open lid's height, so on a
+        # heavy-lidded eye they floated above it); the lid line thickened, two flicks off its outer end
+        out = [(x, y) for (x, y), u in zip(up, us) if sgn * u > 0.55]
+        p.line(up, INK, liner + 1.2)
+        for q in (out[0], out[len(out) // 2], out[-1]):
+            p.line([q, (q[0] + sgn * w * 0.16, q[1] - h * 0.32)], INK, liner * 0.75)
+        return
     p.line(up, INK, liner)
     if lashes:
         tip = up[-1] if sgn > 0 else up[0]
@@ -173,7 +181,7 @@ def outline_uv(L, chin_w=0.36, crown=-0.17):
     return [(-u, v) for u, v in top[::-1]] + top[1:] + right + left + [(-fhw * 0.5 * 0.93, 0.0), (-fhw * 0.5 * 0.7, crown * 0.6)]
 
 
-def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0):
+def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.42, scale=1.0, lashes=False):
     """Both eyes (traitors_cast.eye: one opening between two lids, the iris cut to it). wide (0..1): the stare."""
     w = L['ew'] * H / 2 * scale
     h = L['eh'] * H / 1.8 * (1 + 0.55 * wide) * scale
@@ -182,7 +190,7 @@ def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.4
     for sgn in (-1, 1):
         ex, ey = f(sgn * L['ecx'], L['eye_y'])
         ww = w * (1 - 0.3 * f.tq if sgn < 0 else 1.0)
-        eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r, pupil_r=pupil_r)
+        eye(p, ex, ey, sgn, ww, h, iris, st, lid_c, liner=liner, iris_r=iris_r, pupil_r=pupil_r, lashes=lashes)
 
 
 def brow_uv(L, thick=0.034, up=0.0, frown=0.0, arch=0.0, taper=0.0, peak=0.21):

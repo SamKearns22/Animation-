@@ -148,7 +148,7 @@ def shot_at(t):
 
 # ---- the people
 def _setup():
-    if not _S:
+    if 'P' not in _S:
         import people
         import sitting as C
         _S['B'], _S['H'] = C._setup()
@@ -174,19 +174,45 @@ def _body(pt):
     return (dx * r[0] + dz * r[1]) / U, (dx * f[0] + dz * f[1]) / U
 
 
-def coach_j(t=0.0, typing=True):
+# her hands through the film (the acting list): her right hand on the mouse for lines 1-2, then to the keyboard on
+# "Alright" (3a: "starts typing"), typing from then on (under the screen's answers too: the typing sound), and one
+# more burst on line 12; the reach for the note (line 11) waits on Sam's answer about the hand-over
+TYPE_FROM_WORD = ('3a', 'Alright')
+TO_KEYS = 0.45              # seconds the hand takes from the mouse to the keys
+BURST_12 = 1.6              # line 12's one more burst of typing, then her hands rest on the keys
+
+
+def _typing_at(t):
+    """Is she typing at t (both hands on the keys, tapping)?"""
+    t0 = word_at(*TYPE_FROM_WORD)
+    if t < t0:
+        return False
+    if t < _L['11']['start']:
+        return True
+    return _L['12']['start'] <= t < _L['12']['start'] + BURST_12
+
+
+def coach_j(t=0.0, typing=None):
     """Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
-    elbow on the surface, rule 78); typing taps each hand down in turn, quick and small."""
+    elbow on the surface, rule 78); typing taps each hand down in turn, quick and small. Before "Alright" her right
+    hand rests on the mouse."""
     import sitting as C
     s = _setup()
     sp = s['P']['coach']
     seat = C.Seat(COACH_SEAT['kind'], col=COACH_SEAT['col'], top=COACH_SEAT['top'])
     top = C.FLOOR - PL.DESK['size'][2] / U - seat.bob
     kx, kz = _body(PL.THINGS['keyboard']['at'])
+    mx, mz = _body(PL.THINGS['mouse']['at'])
+    typing = _typing_at(t) if typing is None else typing
+    to_keys = _ease((t - (word_at(*TYPE_FROM_WORD) - TO_KEYS)) / TO_KEYS)
     arms = {}
     for side, sg in (('L', -1), ('R', 1)):
-        hx = kx + sg * 62
-        a = C.arm_rest((hx * sg, top, kz - 10), top, 'palm')
+        hx, hz = kx + sg * 62, kz - 10
+        if side == 'R' and to_keys < 1.0:        # from the mouse to the keys: lifted a little on the way
+            hx, hz = mx + (hx - mx) * to_keys, mz + (hz - mz) * to_keys
+        a = C.arm_rest((hx * sg, top, hz), top, 'palm')
+        if side == 'R' and 0.0 < to_keys < 1.0:
+            a['hand'] = (a['hand'][0], a['hand'][1] - 18 * math.sin(math.pi * to_keys), a['hand'][2])
         if typing:
             ph = t * 7.5 + (0.0 if side == 'L' else 0.5)
             a['hand'] = (a['hand'][0], a['hand'][1] - 8 * max(0.0, math.sin(ph * math.pi)), a['hand'][2])
@@ -200,11 +226,64 @@ def coach_j(t=0.0, typing=True):
     return sp, j
 
 
+# ---- her face (chat 7): lips on her own takes' words (words.track), blinks, the head moving on her voice's loudness
+# (headlife, rule 74), and the acting list's face: bored, flat, eyes on her monitor; ONE look at the screen on
+# "Mr .Gov" (Sam's answer 1, 30 Nov), then back to the monitor
+FPS = 12
+COACH_FACE = dict(smile=-0.18, lid4=0.34, frown=0.01)       # bored: heavy upper lids, a flat mouth, no brow life
+GOV_LOOK = (-0.15, 0.9)       # the look starts this long before "Gov" and lasts this long (seconds)
+
+
+def _coach_face():
+    if 'face' not in _S:
+        import numpy as np
+        import figure as FG
+        import headlife
+        import mouths
+        import words as WD
+        mine = [ln for ln in LINES if ln['who'] == 'coach']
+        track = sorted(x for ln in mine for x in WD.track(ln['words']))
+        n = int(DUR * FPS) + 2
+        env = np.zeros(n)
+        for ln in mine:
+            if ln['_voice'] is None:
+                continue
+            loud = mouths.loudness_open(ln['_voice'], SR, rate=FPS)
+            i0 = int(round(ln['start'] * FPS))
+            env[i0:i0 + len(loud)] = np.maximum(env[i0:i0 + len(loud)], loud[:max(0, n - i0)])
+        _S['face'] = dict(track=track, blinks=FG.blinks(23, 0.0, DUR, talking=True),
+                          life=headlife.HeadLife(env, 0.0, fps=FPS, seed=47), gov=word_at('9', 'Gov'))
+    return _S['face']
+
+
+def coach_sp(sp, t):
+    """Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov"."""
+    import figure as FG
+    import mouths
+    f = _coach_face()
+    d = dict(sp, **COACH_FACE)
+    shape = mouths.at(f['track'], t)
+    if shape != 'rest':
+        d['mouth'] = 'v:' + shape
+    d['blink'] = FG.blinking(t, f['blinks'])
+    d['head_life'] = f['life']
+    d['look'], d['gaze_dy'] = -0.3, 1.5       # on her monitor: a little to our left and down
+    u = (t - f['gov'] - GOV_LOOK[0]) / GOV_LOOK[1]
+    if 0.0 <= u <= 1.0:                       # eyes slide over and up to the screen (further to our left) and back,
+        k = math.sin(math.pi * min(1.0, u / 0.3) / 2) * (1.0 if u < 0.75 else (1 - u) / 0.25)   # her lids lifting
+        d['look'] += -0.45 * k
+        d['gaze_dy'] -= 1.5 * k
+        d['lid4'] = COACH_FACE['lid4'] - 0.18 * k
+    return d
+
+
 # ---- the picture
 def cam_of(name):
     import sets as S
     c = PL.CAMS[name]
-    return S.Cam(c['pos'], c['look'], c['focal'])
+    cam = S.Cam(c['pos'], c['look'], c['focal'])
+    cam.name = name
+    return cam
 
 
 # ---- the screen's acting (notes "The acting list", screen rows; measured by source/screencheck.py)
@@ -285,8 +364,8 @@ def _keys():
 
 def _rock(t, rocks):
     for a, b, w, amp in rocks:
-        if a - 0.1 <= t <= b + 0.15:
-            edge = _ease((t - a + 0.1) / 0.25) * _ease((b + 0.15 - t) / 0.25)
+        if a - 0.3 <= t <= b + 0.15:             # leans in just before the first word, so it lands ON it
+            edge = _ease((t - a + 0.3) / 0.25) * _ease((b + 0.15 - t) / 0.25)
             return amp * max(0.0, math.cos(2 * math.pi * ROCK_HZ * (t - w))) * edge
     return 0.0
 
@@ -318,13 +397,21 @@ def screen_state(t):
     return dict(lean=round(v + _rock(t, rocks), 3), arms=arm)
 
 
+SCREEN_SCALE = 1.5     # Sam, 3 Dec: "increase the size of the screen character ... every aspect of him ... by another
+#                        50%" (it may go slightly over the desk, never through it); his chair grows with him, so his
+#                        feet stay on the floor and his seat stays under him. In the wide two-shot only for now: in
+#                        his own shots (single, close-up: cameras locked) 1.5 put his hands out of the picture, so
+#                        they keep the approved size until Sam answers (chat 7 question)
+SCALE_IN = {'two'}
+
+
 def screen_rig(cam, t):
     """The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one)."""
     import dwp_screen as W
     fl, k = cam.project((PL.SCREEN_AT[0], 0.0, PL.SCREEN_AT[1]))
     a = math.radians(PL.SCREEN_FACING)
     yaw = cam.yaw_of((PL.SCREEN_AT[0], 0.0, PL.SCREEN_AT[1]), (math.sin(a), math.cos(a)))
-    kk = k * U
+    kk = k * U * (SCREEN_SCALE if getattr(cam, 'name', 'two') in SCALE_IN else 1.0)
     oy = fl[1] - (W.LAP + W.SEAT_H - W.BOT) * kk
     st = screen_state(t)
     return W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True), W.Cam(fl[0], oy, kk)
@@ -339,6 +426,7 @@ def _coach(img, cam, t, after_body):
     import views as V
     s = _setup()
     sp, j = coach_j(t)
+    sp = coach_sp(sp, t)
     fl, k = cam.project((PL.COACH_AT[0], 0.0, PL.COACH_AT[1]))
     kk = k * U
     a = math.radians(PL.COACH_FACING)

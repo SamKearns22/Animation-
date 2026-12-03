@@ -3,7 +3,7 @@ body: 1.63 m, shoulders 142, head 64 x 96, neck 0.9, hem 470, build woman, arms 
 skin: 240 202 178 | hair: bob, 112 76 50
 face: jaw_wide -, chin_long -, eye_size 0.02, eye_open 0.02, lip_low +, brow_high -, mouth_wide -
 eyes: 96 110 120 | lips: 196 112 112 | brows: 120 100 84, width 3.8, thick 0.05
-lashes
+lashes: lid
 soft
 rest smile: -0.3
 outfit: jumper 62 70 104, shirt 236 230 226, no tie, open collar, trousers 92 92 98, shoes 40 38 40

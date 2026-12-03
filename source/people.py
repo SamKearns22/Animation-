@@ -733,7 +733,7 @@ def _fact(d, key, val, people):
         if 'thick' in parts[1:]:                   # Milburn (17 Nov): thick rectangular frames, the first thing seen
             d['glasses_thick'] = True
     elif key in ('freckles', 'lashes'):
-        d[key] = True
+        d[key] = 'lid' if key == 'lashes' and parts and parts[0] == 'lid' else True   # 'lashes: lid' (DWP'd chat 7)
     elif key == 'piercings':                       # Milburn note 2 (17 Nov): silver, front head
         got = [w for w in parts if w] or ['brow', 'lip', 'nose']
         bad = [w for w in got if w not in ('brow', 'lip', 'nose')]
@@ -843,6 +843,8 @@ def person(d):
         sp['glasses'] = True
     if d.get('lashes'):
         sp['lashes'] = True
+        if d['lashes'] == 'lid':
+            sp['lash_lid'] = True
     fc = dict(m=dict(d.get('face_m', {})), iris=d.get('eyes', (70, 60, 50)), lip=d.get('lips', (190, 120, 110)),
               brow=sp['brow_c'], hair='crop' if style == 'short' else style, turned=style)
     for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('beard', 'beard'), ('freckles', 'freckles'),
