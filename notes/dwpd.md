@@ -235,3 +235,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | screen | two-shot | - | still, slumped back | - |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)
+- Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
