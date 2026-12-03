@@ -156,3 +156,4 @@
 {"chat": "71ba08d2", "event": "block", "faults": [["word", "handover"]], "t": "2026-12-02 22:59"}
 {"chat": "71ba08d2", "event": "let-through", "faults": [["word", "kit"], ["word", "kit test"]], "reply": "I've pushed your latest message to the project on GitHub; nothing else changed. The Y or N question about the kit tests is still waiting for your answer.", "t": "2026-12-02 23:09"}
 {"chat": "71ba08d2", "event": "let-through", "faults": [["word", "finder"]], "reply": "I've pushed this chat's copy of the project to GitHub. The 173 new saves were the other chats' latest work, which I'd pulled in while checking the finder, plus your latest message. Nothing of mine changed.\n\nThe question about fixing the catalogue finder is still waiting for your Y or N.", "t": "2026-12-02 23:16"}
+{"chat": "7bef46d7", "event": "block", "faults": [["word", "drawing tools"]], "t": "2026-12-03 05:59"}
