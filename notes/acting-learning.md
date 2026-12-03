@@ -5,33 +5,33 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done (chat 1, 3 Dec):** 13 sources read; how-tos for 15 feelings and 10 gestures; the face-part test.
-- **Done (chat 2, 3 Dec):** face fixes 1-3 in the shared face with kit tests (README "Face-part fixes, chat 2"):
-  the stare reaches the front face and shows white; heavy lids are a straight, heavier cut; squint adds a cheek
-  crease; mouth corners run to 1.8 and the smirk to 1.3 (both reach 10 dots at medium; the frown 8.5). Said plainly:
-  nothing inside the eye can reach 10 at medium (the eye is 15 dots tall there). Found and fixed: the acting mouth's
-  middle line doubled back as a flat second line (the rest of the kit's such lines: reserve job R17). New check:
-  eyes up under heavy lids (a blank stare). Real photos for sad, irritated and a real smile (photos/CREDITS.md;
-  smug and bored: none usable, Wikimedia kept refusing). Emotion sheet 1 (smug, proud, bored, sad, irritated),
-  close and medium, sent to Sam.
-- **Kit run (chat 2):** red on the main line before chat 2 as well, not from this work: head_moves_sized_from_distance
-  (marked known), turned_heads_for_anyone, huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description
-  (a missing bookmark in a fresh copy).
-- **Spent:** chat 1: no figure. Chat 2: see the ledger line (process).
-- **Next:** chat 3 (Sonnet for sheets, Opus high for new drawing): Sam's verdicts on sheet 1 (keep his words with a
-  fail; passed rows move from feelings.py to the shared kit); then sheet 2 (startled, pleading, curious, apologetic,
+- **Done:** chat 1: sources, 15 how-tos, the face-part test. Chat 2: face fixes 1-3 with kit tests, emotion sheet 1
+  (smug, proud, bored, sad, irritated) sent to Sam; detail in "Chat 2 detail" below and the README.
+- **Spent:** chats 1 and 2: no cost figure in the session record (get_session has no usage); none filed. Chat 2
+  about 120 steps.
+- **Next:** chat 3 (Sonnet for sheets, Opus high for new drawing): Sam's verdicts on sheet 1 (his words kept with a
+  fail; passed rows move from feelings.py into the shared kit); sheet 2 (startled, pleading, curious, apologetic,
   sheepish); the turned face's stare and crease; fix 4 when Sam answers.
-- **Needs Sam:** 1. the woman's brows drawn over her fringe (my pick) or the fringe lifted (asked in chat 1).
-  2. pass or fail each row of sheet 1.
-- **Read:** this file; notes/learn/acting-library/README.md (the chat 2 sections); guides/job-packs.md "A tool job".
-- **Open rule requests:** none.
-- **Lost / Added (chat 2):** Added: white round the coloured part in a stare; a straight heavier lid past a quarter
-  down; a soft cheek crease on squint; a wider smile and smirk range. Lost: the flat second mouth line on smiles. Every
-  setting Sam passed before looks the same (corners and smirk up to 1, lids up to a quarter, the resting mouth).
-- **For Claude:** facerange.py (main: the two heads; --sheet; --tops), feelings.py (FEELINGS, sheet), faces.eyes
-  (wide keeps the iris), faces.eye (LID_FLAT_FROM), faces.lips (CORNERS_TOP, SMIRK_TOP, open line when acting),
-  people_parts.smile_crease (CREASE_FROM), actcheck BLANK_LID/BLANK_UP; kittests_faces: front_face_stare,
-  heavy_lid_heavier, smile_crease_shows, mouth_corners_reach_medium, face_lines_open, blank_stare_caught.
+- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheet 1's rows.
+- **Read:** this file; the README's chat 2 sections; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost / Added:** in "Chat 2 detail".
+- **For Claude:** facerange.py, feelings.py; faces CORNERS_TOP, SMIRK_TOP, LID_FLAT_FROM; people_parts.smile_crease;
+  actcheck BLANK_LID; kittests_faces (the six chat 2 tests, listed in the README).
+
+## Chat 2 detail
+- Said plainly: nothing inside the eye reaches 10 dots at medium (the eye is 15 dots tall there); the frown 8.5.
+- Found and fixed: the acting mouth's middle line doubled back as a flat second line (rest of the kit: reserve job
+  R17, notes/next-jobs.md). The resting mouth, noses and creases stay exactly as approved (two held heads checked).
+- Photos: sad, irritated, a real smile (photos/CREDITS.md); smug and bored none usable (Wikimedia kept refusing; a
+  child's photo left out on purpose).
+- Kit run: red on the main line before chat 2 as well, not from this work: head_moves_sized_from_distance (marked
+  known), turned_heads_for_anyone, huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description (a
+  missing bookmark in a fresh copy).
+- Lost: the flat second mouth line on smiles. Added: white round the coloured part in a stare; a straight heavier
+  lid past a quarter down; a soft cheek crease on squint; a wider smile and smirk range. Every setting Sam passed
+  before looks the same.
+- Handover check, older faults left for their own chats (as in chat 1): the freeze count 34 to 35, the missing map in
+  the Huang hair code, the stale map in the house face code.
 
 ## Handover check (chat 1), settled
 - Older faults the acting review already left for their own chats (no kit code changed here): the old-films freeze
@@ -39,7 +39,5 @@ and the face-part test).
 - Branches named, not merged (frozen copies of finished films; not this job's work): freeze/brexit-is-done,
   freeze/disgraced, freeze/disgraced+huwbris-story, freeze/patriots5.
 
-## Branches named at chat 2's start (not merged: other jobs' work, each job merges its own)
-claude/bold-ritchie-6rnqx2, claude/dwpd-chat4-build, claude/dwpd-chat5-build, claude/bare-seated-body-kit (DWP'd
-film); claude/tool-audit-chat3, claude/tool-audit-chat4 (tool audit); claude/catalogue-finder-job,
-claude/kit-test-marks (kit jobs); older film branches (6-7 days) and the freeze/ copies of finished films.
+## Branches named at chat 2's start (not merged: other jobs' and films' work, each merges its own)
+claude/bold-ritchie-6rnqx2 claude/tool-audit-chat3 claude/tool-audit-chat4 claude/bare-seated-body-kit claude/dwpd-chat5-build claude/dwpd-chat4-build claude/catalogue-finder-job claude/kit-test-marks claude/tool-audit-chat2 claude/nice-goodall-jm95e6 claude/process-breakdown-shared claude/bob-3d-chat3 claude/tool-audit-chat1 claude/confident-newton-ohteff claude/wizardly-fermi-27yl91 claude/patriot-voice-words claude/sleepy-lovelace-cfi2fz claude/gifted-cori-ip6rdc claude/vibrant-bohr-atr9u5 claude/practical-turing-6ggbh0 claude/huwbris-chat9 claude/nice-dirac-bgth7m claude/disgraced-chat8 claude/disgraced-chat7 claude/patriots5-chat30 claude/patriots5-animatic8 claude/festive-gates-ag1qz3 claude/disgraced-chat4 claude/determined-carson-5o5kzf claude/patriots5-chat29 claude/patriots5-chat25-notes claude/disgraced-chat3 claude/patriots5-chat28 claude/optimistic-hopper-u0w6tg claude/tool-cost-chat2 claude/patriots5-chat27 claude/cool-mccarthy-iu3mp2 claude/instructions-cleanup-ch3 claude/instructions-cleanup-ch2 claude/p5-chat27-test claude/patriots5-chat26 claude/quirky-ptolemy-quk5hl claude/patriots5-chat25 claude/patriots5-chat23 claude/animation-acting-notes-dpbmzg claude/r16-chat4-plan claude/patriots5-chat21 claude/vigilant-mendel-jstxim claude/patriots5-chat20 claude/r16-startup-trim claude/admiring-galileo-3oorwx claude/r16-chat2 claude/r16-floor-all claude/r16-floor-deny claude/r16-chat3 claude/trusting-babbage-a1n892 claude/p5-chat18 claude/patriots5-chat17 claude/patriots5-chat16 claude/p5-chat15 claude/patriots5-chat14 claude/p5-chat13 claude/patriots5-chat13c claude/patriots5-chat13b claude/p5-chat12 claude/p5-chat11 claude/pensive-hamilton-ncunk2 claude/festive-archimedes-c2uemp claude/gallant-turing-d97dm5 claude/p5-chat9-savetest claude/patriots5-chat8-sets claude/patriots5-chat7-sets claude/patriots5-chat6-sets claude/lucid-archimedes-z91suc claude/cool-hopper-y3ou0f claude/patriots5-tower-notes claude/patriots5-walking-boat claude/patriot5-collar claude/practical-hamilton-bugpn8 claude/patriots5-chat2-tower claude/cost-tests-chat5 claude/cost-test-4 claude/cost-test-3 claude/cost-test-2 claude/cost-5c-split claude/open-wounds-chat43 claude/replay-test-27nov claude/four-yeses-27nov claude/cost-spike-fix claude/lucid-pasteur-qol4oi claude/open-wounds-chat42 claude/r8-chat5 claude/jolly-ramanujan-2lcl2o claude/open-wounds-chat41 claude/seeing-test-chat-2-d3di27 claude/r14-tool-health claude/seeing-test-chat1 claude/upbeat-dirac-w16tn9 claude/pensive-wozniak-3c4glz claude/brexit-chat39 claude/open-wounds-shot-2-a7cfu2 claude/upbeat-ritchie-3d3b2y claude/open-wounds-chat36 claude/brexit-chat38 claude/elegant-knuth-xlgo94 claude/exciting-babbage-lp7tgs claude/open-wounds-chat35 claude/open-wounds-chat34 claude/brexit-chat33 claude/brexit-chat32
