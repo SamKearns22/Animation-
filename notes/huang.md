@@ -1,20 +1,21 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, chat 1, Opus: cast build)
-- Sam asked (3 Dec): "Build Jason Huang in his iconic leather jacket for our next film. Do not title the film before I do."
-  Read as Jensen Huang, NVIDIA's founder and boss (the leather jacket is his trademark); told Sam, waiting for his word.
-- Built: his cast (story/huang-people.txt; head facehouse CAST 'huang', hair piece 'back' widened/lifted; face tool pick
-  A, 91% likeness; half-rim glasses; the new 'leather' jacket extra in people_famous.py, front and back).
-- Sheet sent to Sam: review/huang/huang-cast-v1.jpg (photos, head front and three-quarter, figure in five views).
-- Not yet done: the fresh-eye critique (rule 89) on the jacket and the head; no screenplay, no title yet.
-- Next: Sam's notes on the cast sheet (Opus, medium); then, when he gives the screenplay and title, the plan chat
-  (kitfilm.py begin FILM; rename the files from `huang` to his title).
-- Branches named, not merged (logs and settings tries only, no film work): claude/wizardly-fermi-27yl91,
+## Where things stand (3 Dec, end of chat 1; chat 2 next: Opus, high effort, a new build)
+- Sam said Y to all (3 Dec): the summary in note 7 is right; "the task outlined below" was the body plan; hair and
+  jacket first, the frozen-copy system after. Hair rule made permanent: rulebook rule 97 (one solid 3D haircut).
+- Chat 2, in order:
+  1. Jensen's hair as ONE solid swept-back haircut (tall at the front, sloping to a short back, sides over the ears),
+     every view cut from it: bob3d.py's method made general for any haircut (the start of the human body plan's
+     hair part). Checked from 0, 45, 90, 135, 180 against his photos before Sam sees it. Drop the 'back' piece
+     tweaks (back_wide, back_skew, turn_dome, turn_prof) from his CAST entry once the solid hair draws him.
+  2. The jacket worn OPEN: fronts apart collar to hem, the black T-shirt showing all the way down, the zip on one edge.
+  3. New pieces in BOTH the shared code and a frozen copy in this film's own files; the code checker told apart.
+  4. Send Sam cast v2 (with the house paper look: house_look.for_sam) and ask Y/N.
+- After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart.
+- Kit tests red before or outside this chat: notes 4-6.
+- Branches named, not merged (logs and settings tries only): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
   claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
-- Freeze count 'old films reached by the people kit' reads 35 against a baseline of 34 with or without this chat's
-  changes (checked by stashing them): the rise was already on the main line; not caused here.
-- Cost: the app gave no cost figure for this chat (get_session has no usage); stage 'cast', account letter not asked yet.
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -42,4 +43,5 @@
    (4) body plan: explain further (sent). (5) other creatures' body plans only when needed: Y. (6) new pieces in BOTH
    the shared code and a frozen copy in the film's own files; the code checker must tell shared from film-specific.
    (7) goal: design so finished films cannot be compromised, making the re-check of old films pointless.
-   Sam asked to synthesise and confirm before starting: summary sent, waiting for his Y.
+   Sam asked to synthesise and confirm before starting: summary sent; Sam: "Y. Make this our standard way of
+   building hair for the future. Y to all."
