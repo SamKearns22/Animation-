@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 15.0% of a week; spent 7.88% (-7.12); 3 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 15.0% of a week; spent 7.97% (-7.03); 4 chats, 0 rounds, 0 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -24,6 +24,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-11-30 | 587745b5 | est | opus | auto |  | 2.24 |  | 0 | 0 |
 | 2026-12-02 | 4f3a9b8b | est | opus | auto |  | 2.18 |  | 0 | 0 |
 | 2026-12-02 | 36f3f02f | est | opus | auto |  | 3.46 |  | 0 | 0 |
+| 2026-12-03 | uXzMVh7U | app | opus | acting |  | 0.09 | 0.344 | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-30 587745b5 (auto): 129 steps, history 251k at the end; Claude's words (thinking and writing) 39.8%, tool search 24.8%, start-up reading 13.7%, pictures 5.6%, renders 5.3%, edit results 3.2%, running checks and tools 2%, small shell commands (listing, moving, copying) 1.7%, messages and reminders 1.7%, page.py 0.8%, reading kit code 0.6%, film-file search 0.4%, helper results 0.2%, app tools (chats, files sent) 0.2%
