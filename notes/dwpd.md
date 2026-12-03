@@ -15,6 +15,26 @@
   COST: get_session gave no usage figure this chat.
 - **For Claude:** "Chat 6", "Chat 5" (screen poses), "Chat 4". Older notes: notes/archive/dwpd-notes.md.
 
+## Chat 7 (3 Dec): the clock, sound, her face, Sam's two notes
+- Clock from all 13 takes (dwpd._voices: takes.clean, words.times; "All right" joined as "Alright"); GAP sets the
+  silences (5 and 7 cut in on the screen's cut-off lines); film 54.7 s. word_at reads the takes.
+- Typing under lines 4, 6, 8, 10 (not 2: she starts typing at line 3, brief row 12), -37 LUFS, a beat behind his first
+  word; `dwpd.py sound` passes (voice 12 dB over it). Told Sam as a "Lost:" line.
+- Her face: lips on her takes, blinks, head life, bored lids; eyes on the monitor; the one look on "Gov" (eyes
+  further left, lids lift). Hand on the mouse until "Alright", typing to line 11, one burst on 12.
+- Sam's note (3 Dec) "2 stray black lines above her eyes": the people kit's lash line is drawn at a wide-open lid's
+  height, so on her heavy lids it floated above the eye. Now `lashes: lid` (people.py, faces.eye): lashes on the lid.
+  Why missed: no check compared the lash line with the lid it belongs to; looked at full size this time.
+- Found while looking: her head's 3-degree tip showed the back of her bob in the two-shot (bob3d read the screen scale
+  upright). Fixed; kittest bob_face_tipped (fails on the old code).
+- Sam's note (3 Dec) "increase the size of the screen character ... by another 50% ... slightly over the desk a bit,
+  as long as it doesn't clip through the desk": SCREEN_SCALE 1.5 in the two-shot (his chair with him); measured: every
+  body point stays outside the desk's footprint (nearest 0.13 m). In his own shots 1.5 put his hands out of the locked
+  frames (screencheck: shrug, plead), so SCALE_IN = {'two'} until Sam answers (question 2).
+- The note hand-over (moves): seated, they are 1.85 m apart hip to hip; his arms (fixed to the lid's sides) reach
+  0.45 m forward, hers about 0.8 m: the note cannot cross. Asked Sam (question 1). Not built yet.
+- screencheck 13 of 13 (the rock now starts 0.3 s before a line so the lean lands on its first word).
+
 ## Chat 6 (3 Dec): Sam's recordings
 - Takes to script lines (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7, Coach_6 = 9,
   Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10. Coach_1 = 1 (sent 3 Dec;
