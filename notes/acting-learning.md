@@ -22,7 +22,10 @@ and the face-part test).
 ## Chat 6 detail
 - No Sam verdicts reached this chat (chat 5's own messages: none after the sheets were sent).
 - Branches named at chat 6's start: the same nine as chats 3-5 (log files, two old settings tries), not merged.
-- Kit run: see the line below (filled at the end).
+- Kit run (`kittests.py --changed 02d14a77c`: 91 tests reach the change; stopped at 30 minutes after about 64): red
+  only turned_heads_for_anyone (marked known: red before chat 5), huw_closed_mouth_level and
+  disgraced_animatic3_beats (red before chat 2), places_from_a_description (red only after turned_heads in one run,
+  chat 5). The new masked_eyes_act passes, and fails on the code before this chat for every fault it names.
 - Handover check, not this job's: the freeze count 34 to 35 and the DWP'd animatic missing from the freeze list (as
   chats 1-5); dwpd_note.py's map out of date (DWP'd's own file); the Patriot 5 notes file and its one exception row
   without a reason (ALLOWED_POPS; a finished film, reached because chat 6 touched patriots5_cast.install).
