@@ -13,7 +13,7 @@
 - Branches named, not merged (logs, settings tries): as in chat 2's list, plus none new. dwpd-animatic.mp4: DWP'd's.
 - Open rule requests: none.
 - finder reach: hair3d.py, facehouse_c.py, huang_hair3d.py (named by the handover and found by grep from it);
-  hairfit.py (new this chat).
+  hairfit.py (new this chat: written, not found).
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -103,4 +103,4 @@
 | kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
 | kit | hairfit.py | his hair traced off the photos, laid over the drawing's; Sam's photo-beside-cartoon sheet (chat 3) |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.1% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.11% of a week (2026-12-03)
