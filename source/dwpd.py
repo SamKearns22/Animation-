@@ -443,6 +443,7 @@ class _quiet:
         self.H.ACTIVE[0] = self.was
 
 
+NO_HOOK = 'Sam, 3 Dec: this film runs without a Hook Text, as an experiment; Y 3 Dec to skip the plan check'
 HAND = 'L'                  # her taking hand: her left (chat 11: the bin moved to her left so the drop is seen)
 
 
