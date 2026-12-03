@@ -1,20 +1,26 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 5, 3 Dec)
-- **Done chat 5:** the screen's acting check built (screencheck.py, kittest screen_acting, stops an animatic): all
-  screen rows of the acting list keyed (dwpd.py SCREEN_ROWS), 12 of 12 pass; five arm poses drawn ("Chat 5" below).
-  Sheet: review/dwpd/screen-acting.jpg. Timed-message tool (send_later) off the block list (Sam, 3 Dec).
-- **Next (chat 6, Build, Opus high), on Sam's Y to the board:** the moves (note paper in both hands across the desk,
-  her finger-and-thumb take, the drop into the bin at her right hand); the coach's ACT_ROWS; the Jobcentre benchmark
-  (rule 3); the set's critique pack; KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41) before the
-  first animatic.
-- **Branches named (not merged):** logs only: claude/nice-goodall-jm95e6, claude/wizardly-fermi-27yl91,
-  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials:
-  claude/r16-floor-all, claude/r16-floor-deny; claude/kit-test-marks (the tool audit's parallel work, its own chat).
-- **Open rule requests:** none. **Needs Sam:** Y or N on the board (asked again, question 1); question 2: dwp_screen.arm_faults
-  stays in the film (the handover's MOVE TO SHARED stop, tool audit chat 2), my pick Y; recordings of lines 1-12; his opening text.
-  Reminder (3:30am restart): the tool is back on, but 3:30 had passed when Sam said "Go" (05:30); not set.
+## Where things stand (handover, chat 6, 3 Dec)
+- **Sam, 3 Dec: Y to the board; Y, dwp_screen.arm_faults stays in the film** (the MOVE TO SHARED stop is settled).
+- **Done chat 6:** Sam's 12 recordings saved, sounds/dwpd/ (his names: Screen_1..5, Coach_2..8), each heard by
+  speech-to-text and its word times saved beside it (NAME.words.json). Speech-to-text now kept in the project
+  (source/data/whisper: model and install files; words.py `ready`), so no chat needs a download for it again.
+- **Takes to script lines** (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7,
+  Coach_6 = 9, Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10.
+  **No Coach_1** (line 1, "So you describe yourself as disabled and you want to make a claim."): asked Sam.
+- **Sam's takes differ from SCRIPT; the take wins (the captions follow the voice, as Open Wounds):** 6 "That's not
+  really the point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this
+  occasion"; 11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it,
+  with the clock taken from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
+- **Next (chat 7, Build, Opus high):** the clock from the takes (line 1 on the draft clock until Coach_1 comes); then
+  chat 5's list: the moves (note paper in both hands across the desk, her finger-and-thumb take, the drop into the bin
+  at her right hand); the coach's ACT_ROWS; the Jobcentre benchmark (rule 3); the set's critique pack; KEEP_CLEAR,
+  HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41) before the first animatic.
+- **Branches named (not merged):** logs only: claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials: claude/r16-floor-all,
+  claude/r16-floor-deny. claude/dwpd-chat4-build merged (chat 6).
+- **Open rule requests:** none. **Needs Sam:** the recording of line 1; his opening text.
 - **For Claude:** see "Chat 5" (screen poses: directions only, the lean swings forward hands down) and "Chat 4".
   Older notes: notes/archive/dwpd-notes.md.
 

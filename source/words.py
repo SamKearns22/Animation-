@@ -11,8 +11,14 @@ MAP
 
     python3 source/words.py hear TAKE.m4a [TAKE ...]        print each take's words and times (saves the .words.json)
 
-The tool: faster-whisper (setup.sh installs it). The audio is decoded with the project's own ffmpeg, never PyAV's
-reader (its newer versions refuse faster-whisper's call: chat 29). The model 'small.en' downloads once, on first use.
+The tool: faster-whisper. The audio is decoded with the project's own ffmpeg, never PyAV's reader (its newer
+versions refuse faster-whisper's call: chat 29).
+KEPT IN THE PROJECT (Sam, 3 Dec: "permanently installed, no rooting for it every time"): the model 'small.en' lives in
+source/data/whisper/model (model.bin split in 45 MB parts, joined once per container into ~/.cache/words-model and
+checked against model.bin.sha256), and the program's install files in source/data/whisper/wheels. So it never needs
+huggingface.co or PyPI (both have been refused by some chats' network setting). setup.sh does both at start; this file
+does them too if setup.sh did not, so `python3 source/words.py hear` always works:
+    python3 source/words.py ready      join the model and install the program if missing (prints where it is)
 """
 import json
 import os
@@ -20,14 +26,61 @@ import re
 import subprocess
 import sys
 
-MODEL = os.environ.get('WORDS_MODEL', 'small.en')   # chat 9 (Huwbris): a local copy when huggingface.co is refused
+HERE = os.path.dirname(os.path.abspath(__file__))
+KEPT = os.path.join(HERE, 'data', 'whisper')                      # the project's own copy (Sam, 3 Dec)
+JOINED = os.path.expanduser('~/.cache/words-model/small.en')       # the parts joined, once per container
+MODEL = os.environ.get('WORDS_MODEL', 'small.en')                  # a different model only if asked for
 _M = []
+
+
+def _join_model():
+    """The kept model's folder, ready to load: model.bin joined from its parts and checked."""
+    import glob
+    import hashlib
+    import shutil
+    src = os.path.join(KEPT, 'model')
+    want = open(os.path.join(src, 'model.bin.sha256')).read().split()[0]
+    stamp = os.path.join(JOINED, 'model.bin.sha256')
+    if os.path.exists(stamp) and open(stamp).read().split()[0] == want and os.path.exists(os.path.join(JOINED, 'model.bin')):
+        return JOINED
+    os.makedirs(JOINED, exist_ok=True)
+    tmp, h = os.path.join(JOINED, 'model.bin.tmp'), hashlib.sha256()
+    with open(tmp, 'wb') as out:
+        for part in sorted(glob.glob(os.path.join(src, 'model.bin.part*'))):
+            b = open(part, 'rb').read()
+            h.update(b)
+            out.write(b)
+    if h.hexdigest() != want:
+        os.remove(tmp)
+        raise RuntimeError('words.py: the kept speech-to-text model is damaged (parts do not match model.bin.sha256)')
+    os.replace(tmp, os.path.join(JOINED, 'model.bin'))
+    for f in ('config.json', 'tokenizer.json', 'vocabulary.txt'):
+        shutil.copy(os.path.join(src, f), JOINED)
+    shutil.copy(os.path.join(src, 'model.bin.sha256'), stamp)
+    return JOINED
+
+
+def _install():
+    """faster-whisper from the kept install files, if this container lacks it (no internet needed)."""
+    try:
+        import faster_whisper  # noqa: F401
+        return
+    except ImportError:
+        pass
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--no-index', '--find-links',
+                    os.path.join(KEPT, 'wheels'), 'faster-whisper'], check=True)
+
+
+def ready():
+    _install()
+    return _join_model() if MODEL == 'small.en' else MODEL
 
 
 def _model():
     if not _M:
+        where = ready()
         from faster_whisper import WhisperModel
-        _M.append(WhisperModel(MODEL, device='cpu', compute_type='int8'))
+        _M.append(WhisperModel(where, device='cpu', compute_type='int8'))
     return _M[0]
 
 
@@ -86,6 +139,9 @@ def track(words, env=None, env_rate=100, lead=1 / 12):
 
 
 def main(argv):
+    if argv[:1] == ['ready']:
+        print('speech-to-text ready, model at', ready())
+        return 0
     if len(argv) >= 2 and argv[0] == 'hear':
         for p in argv[1:]:
             ws = times(p)
