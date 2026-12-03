@@ -16,6 +16,7 @@ MAP
                                       prefix + the line's file names joined by '+' ('milburn-you-fucker+squid-games')
   STRETCHES ......................... {audio name: [(start, end)]}: where each registered take speaks (pauses over
                                       MIN_GAP split it), the same stretches the film times its mouths and words by
+  timed_lines(sounds, script, gap) .. a film's LINES on its takes: cleaned voices, heard word times, the silences
   played(audio) ..................... the registered take for a line's audio name, or None
   plays_shared_loader(paths) ........ True when the film's code plays mossad_audio.line (raw files, cleaned the shared
                                       way: the voice check reads the same)
@@ -106,6 +107,54 @@ def clean(prefix, takes, gap=None, lufs=-20.0, load=None, min_gap=MIN_GAP):
         PLAYED[audio_name(prefix, takes[n])] = y
         STRETCHES[audio_name(prefix, takes[n])] = MA.pauses(y, min_gap)
     return voices, cut
+
+
+def _join_alright(ws):
+    """Speech-to-text hears "Alright" as two words ("All", "right"): joined, as captions spell it."""
+    out = []
+    for w in ws:
+        if out and out[-1][2].lower() == 'all' and w[2].lower().startswith('right'):
+            out[-1] = (out[-1][0], w[1], 'Al' + w[2].lower())
+        else:
+            out.append(w)
+    return out
+
+
+def timed_lines(sounds, script, gap, after=None, draft_wps=2.6):
+    """A film's LINES on its recordings (DWP'd chat 7, moved here so every film builds them one way): script is
+    [(key, who, text, take name or None)], each take sounds/TAKE.m4a cleaned by clean() (registered for the voice
+    check), its words heard by speech-to-text (words.times, saved beside it) less what the cleaner cut from its start;
+    gap {key: silence before the line}, after {key: extra silence after it}. A line with no take is laid on a draft
+    clock (draft_wps words a second), silent. Each line: who, text, take, start, end, words, _voice, draft."""
+    import words as WD
+    after = after or {}
+    rel = os.path.relpath(sounds, os.path.join(HERE, 'audio')) + os.sep
+    have = {i: [tk] for i, (_, _, _, tk) in enumerate(script) if tk}
+    vo = {}
+    if have:
+        voices, cut = clean(rel, have)
+        for i, (tk,) in have.items():
+            path = os.path.join(sounds, tk + '.m4a')
+            a, ws = cut[(i, tk)], []
+            for w0, w1, w in WD.times(path):
+                w0 = max(w0, a + 0.05)                       # speech-to-text puts a take's first word at 0.00
+                ws.append((w0 - a, max(w1, w0 + 0.06) - a, w))
+            vo[i] = (voices[i], _join_alright(ws))
+    t, out = 0.0, []
+    for i, (k, who, text, tk) in enumerate(script):
+        t += gap.get(k, 0.4)
+        if i in vo:
+            v, ws = vo[i]
+            d = len(v) / SR
+            ws = [(round(t + a, 3), round(t + b, 3), w) for a, b, w in ws]
+        else:
+            v, n = None, len(text.split())
+            d = max(1.0, n / draft_wps)
+            ws = [(round(t + j / n * d, 3), round(t + (j + 1) / n * d, 3), w) for j, w in enumerate(text.split())]
+        out.append({'who': who, 'text': text, 'take': tk, 'start': round(t, 3), 'end': round(t + d, 3), 'words': ws,
+                    '_voice': v, 'draft': v is None})
+        t += d + after.get(k, 0.0)
+    return out
 
 
 def played(audio):

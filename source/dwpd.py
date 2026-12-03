@@ -61,59 +61,14 @@ GAP = {'1': 0.6, '2': 0.45, '3a': 0.5, '3b': 0.45, '4': 0.35, '5': 0.05, '6': 0.
 DROP_AFTER = 0.9            # the note into the bin, after "thank you very much" (11's stage direction)
 
 
-def _merge(ws):
-    """Speech-to-text hears "Alright" as two words ("All", "right"): joined, as the captions spell it."""
-    out = []
-    for w in ws:
-        if out and out[-1][2].lower() == 'all' and w[2].lower().startswith('right'):
-            out[-1] = (out[-1][0], w[1], 'Al' + w[2].lower())
-        else:
-            out.append(w)
-    return out
-
-
-def _voices():
-    """{key: (voice, [(start, end, word)] from the line's first sound)} for every line with a take."""
-    import takes as TK
-    import words as WD
-    rel = os.path.relpath(SOUNDS, os.path.join(HERE, 'audio')) + os.sep      # takes.clean reads source/audio/PREFIX+NAME
-    have = {i: [tk] for i, (_, _, tk) in enumerate(SCRIPT) if tk}
-    voices, cut = TK.clean(rel, have)
-    out = {}
-    for i, (tk,) in have.items():
-        path = os.path.join(SOUNDS, tk + '.m4a')
-        a = cut[(i, tk)]
-        ws = []
-        for w0, w1, w in WD.times(path):
-            w0 = max(w0, a + 0.05)                       # speech-to-text puts a take's first word at 0.00
-            ws.append((w0 - a, max(w1, w0 + 0.06) - a, w))
-        out[KEYS[i]] = (voices[i], _merge(ws))
-    return out
-
-
 def _clock():
+    import takes as TK
     try:
-        vo = _voices()
+        return TK.timed_lines(SOUNDS, [(k,) + ln for k, ln in zip(KEYS, SCRIPT)], GAP, after={'11': DROP_AFTER})
     except Exception as e:                          # no sound tools: the draft clock, so a drawing still draws
         print(f'dwpd: takes not read ({e}); draft clock', file=sys.stderr)
-        vo = {}
-    t, out = 0.0, []
-    for k, (who, text, tk) in zip(KEYS, SCRIPT):
-        t += GAP[k]
-        if k in vo:
-            v, ws = vo[k]
-            d = len(v) / SR
-            ws = [(round(t + a, 3), round(t + b, 3), w) for a, b, w in ws]
-        else:
-            v, n = None, len(text.split())
-            d = max(1.0, n / 2.6)
-            ws = [(round(t + i / n * d, 3), round(t + (i + 1) / n * d, 3), w) for i, w in enumerate(text.split())]
-        out.append(dict(who=who, text=text, take=tk, start=round(t, 3), end=round(t + d, 3), words=ws, _voice=v,
-                        draft=v is None))
-        t += d
-        if k == '11':
-            t += DROP_AFTER
-    return out
+        return TK.timed_lines(SOUNDS, [(k,) + ln[:2] + (None,) for k, ln in zip(KEYS, SCRIPT)], GAP,
+                              after={'11': DROP_AFTER})
 
 
 LINES = _clock()

@@ -1,19 +1,31 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 6, 3 Dec)
-- **Sam, 3 Dec: Y to the board; Y, arm_faults stays in the film** (Exceptions). Speech-to-text kept in the project.
-- **Done chat 6:** his 12 recordings in sounds/dwpd/, word times saved beside each ("Chat 6" below: which take is
-  which line, and where his words differ from SCRIPT: the take wins).
-- **Next (chat 7, Build, Opus high):** the clock from the takes; the typing sound under the screen's lines ("Chat 6"); the
-  moves (note paper in both hands across the desk, her finger-and-thumb take, the drop into the bin at her right
-  hand); the coach's ACT_ROWS; the Jobcentre benchmark (rule 3); the set's critique pack; KEEP_CLEAR, HOOK place,
-  SHOT_MARKS, brief ticks, pose looks (rule 41) before the first animatic.
-- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny.
-- **Open rule requests:** none. **Needs Sam:** his opening text.
-- **Checks (chat 6):** FREEZE 34 to 35 was already on the main line before this chat (same 35 measured on it);
-  COST: get_session gave no usage figure this chat.
-- **For Claude:** "Chat 6", "Chat 5" (screen poses), "Chat 4". Older notes: notes/archive/dwpd-notes.md.
+## Where things stand (handover, chat 7, 3 Dec)
+- **Rules that bite next:** 5 (physical: the note never passes through a hand or the desk), 74 (acting rows), 41.
+- **Sam, 3 Dec ("Y y"):** 1 = my pick: the screen HALF STANDS and leans over the desk holding the note out in both
+  hands; she stretches one arm out without looking and takes it by a corner. 2 = Y: his own close shots keep their
+  approved size (SCALE_IN two-shot only). His words: "His arms and hands can always move inwards for some gestures in
+  the close ups" (a standing permission: a close-up gesture that would leave the frame comes inwards instead).
+- **Done chat 7:** "Chat 7" below (clock from all 13 takes, typing sound, her face, lashes, bob tip fix, screen 1.5x).
+- **Next (chat 8, Build, Opus high):** the note move ("The note move: plan" below), then the coach's ACT_ROWS, the
+  Jobcentre benchmark (rule 3), the set's critique pack, KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks
+  (rule 41), then offer the first animatic.
+- **Needs Sam:** his opening text. **Open rule requests:** none.
+- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
+  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny. **Checks:** FREEZE 34 to 35 was on the main line before chat 6.
+- **Read:** the Build pack; "Chat 7", "Chat 5". **For Claude:** dwpd.coach_j, screen_rig, SCREEN_SCALE, dwp_screen.Rig.
+
+## The note move: plan (chat 7, from Sam's pick 1)
+- Facts: hips 1.85 m apart; the screen faces 30 deg off her (the staging cheat); his arms fixed at the lid's sides
+  (0.55 m out at 1.5x) reach about 0.45 m forward seated; she reaches about 0.8 m with a 25 deg lean.
+- Build: a half-rise for the screen (sitting kit stand_up at part u: hips up and forward about 0.25 m, the lid rides
+  the hips; Rig needs a body offset on every _rot_lid point and the bare seated legs half risen), turning towards her
+  as it rises; note held in both hands at its near edge; she reaches with her right hand (arm_free, lean 25-30),
+  pinches the far corner on "thank you", the note swings to hang from the corner, carried to the bin (her right,
+  behind her: drawn before her body once behind her hip), let go at DROP, falls 0.3 s into the bin (clipped at the rim).
+- Picture anchors: the screen's hands from Rig.marks, hers by views.hands_onto; measure the real 3D gap at the take
+  (must be under the note's length) and check nothing enters the desk box.
 
 ## Chat 7 (3 Dec): the clock, sound, her face, Sam's two notes
 - Clock from all 13 takes (dwpd._voices: takes.clean, words.times; "All right" joined as "Alright"); GAP sets the
@@ -188,4 +200,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.97% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.58% of a week (2026-12-03)
