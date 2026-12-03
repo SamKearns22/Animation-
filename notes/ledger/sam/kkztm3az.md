@@ -24,3 +24,6 @@ What is the function of the phone size look tool? What has it achieved in previo
 ### 2026-12-03T16:23:48
 Evidence first please.
 
+### 2026-12-03T16:24:59
+Delete the check entirely. I don't see what it does for us.
+
