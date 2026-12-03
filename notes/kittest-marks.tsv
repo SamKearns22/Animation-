@@ -20,3 +20,4 @@
 2026-12-03T22:28+00:00	watcher_catches_last_weeks_four	green	catalogue finder job (3 Dec) and process breakdown job (2 Dec)		01U3pKR1GzKRcnbHFWwQSeD5	passed again (was real)
 2026-12-03T22:43+00:00	claude_md_sentences_never_lost	real	kit-test marks chat		01U3pKR1GzKRcnbHFWwQSeD5	Sam's 29 Nov change to the reference-photo sentence left no old wording in the rule history; added 3 Dec
 2026-12-03T22:43+00:00	claude_md_sentences_never_lost	green	kit-test marks chat		01U3pKR1GzKRcnbHFWwQSeD5	passed again (was real)
+2026-12-03T23:05+00:00	huw_closed_mouth_level	out-of-date	Huwbris mouth test (its owner: the Huwbris record)		01U3pKQzajtM6qStmRnscTke	red before this chat (notes/disgraced.md S4, notes/dwpd.md chat 9): the chin cap moved Huw's head after the test was written, so its fixed measuring box at 19.6 s and 32.4 s no longer sits on his mouth; Huwbris is posted, so the test needs its box moved to follow the mouth; Right first time removals touch no Huwbris code

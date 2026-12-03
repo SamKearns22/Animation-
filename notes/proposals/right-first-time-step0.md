@@ -147,7 +147,16 @@ guards the curve tool).
 - Step 1, limit 1 begun (3 Dec, late): body.Pen.part() and body.Pen.ink_edge() added (used by nothing yet, so no film
   changes); kit test one_part_one_outline (old way 1221 ink dots inside the part, as one part 0, outline all round).
   Practice picture: notes/learn/one-part/bob-old-left-new-right.png (the bob's line across the top gone).
-  NEXT (01:41 chat): draw the DWP'd coach's real bob through pen.part() (people_turned / turnhead.hair: find where its
-  pieces are inked), then Huw's side hair and collar flap, old and new side by side at phone and full size; then put
-  it in the kit for new films only and fold the old fixes one by one (list above).
+  Found after: HAIR is already on the proven method (rule 97, hair3d.py / bob3d.py, Sam 3 Dec: one solid haircut, one
+  outline, "no inner lines can exist"). So for hair the fold is: move Huw-style house heads' side hair onto hair3d when
+  next used, then retire facehouse_c.skin_edge_ink and its two kit tests (side_hair_one_area, side_hair_edge_inked).
+  pen.part() is for CLOTHES and BODY joins on the flat people: the collar and its flap (people_parts.open_collar_three),
+  the sleeve over the body and the shoulder cap (limbs._fillet, BIG_ONLY, views j['over']), the ribbed hem
+  (people_famous._rib_hem), colour layers over a collar (Kemi's orange), the belly lines and grey neck box (pieces left
+  from an old body).
+  NEXT (01:41 chat): find where body.torso / views_d draw the torso, collar and sleeves; draw the DWP'd coach (jumper
+  over blouse, open collar, far arm over the body) and Huw (open collar, jacket) through pen.part(), old and new side by
+  side at phone and full size; then new films only; fold the old fixes one by one.
+  (Superseded:  (people_turned / turnhead.hair: find where its
+  pieces are inked), then Huw's side hair and collar flap ... (list above).)
 
