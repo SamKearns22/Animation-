@@ -13,3 +13,6 @@ Anything we can do to speed up to this animatic? Like, get these acting notes do
 ### 2026-12-03T17:29:34
 Y
 
+### 2026-12-03T17:57:14
+How long?
+
