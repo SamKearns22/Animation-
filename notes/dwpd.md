@@ -1,28 +1,31 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
 ## Where things stand (handover, chat 6, 3 Dec)
-- **Sam, 3 Dec: Y to the board; Y, dwp_screen.arm_faults stays in the film** (the MOVE TO SHARED stop is settled).
-- **Done chat 6:** Sam's 12 recordings saved, sounds/dwpd/ (his names: Screen_1..5, Coach_2..8), each heard by
-  speech-to-text and its word times saved beside it (NAME.words.json). Speech-to-text now kept in the project
-  (source/data/whisper: model and install files; words.py `ready`), so no chat needs a download for it again.
-- **Takes to script lines** (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7,
-  Coach_6 = 9, Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10.
-  **No Coach_1** (line 1, "So you describe yourself as disabled and you want to make a claim."): asked Sam.
-- **Sam's takes differ from SCRIPT; the take wins (the captions follow the voice, as Open Wounds):** 6 "That's not
-  really the point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this
-  occasion"; 11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it,
-  with the clock taken from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
-- **Next (chat 7, Build, Opus high):** the clock from the takes (line 1 on the draft clock until Coach_1 comes); then
-  chat 5's list: the moves (note paper in both hands across the desk, her finger-and-thumb take, the drop into the bin
-  at her right hand); the coach's ACT_ROWS; the Jobcentre benchmark (rule 3); the set's critique pack; KEEP_CLEAR,
-  HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41) before the first animatic.
-- **Branches named (not merged):** logs only: claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
-  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
-  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9; settings trials: claude/r16-floor-all,
-  claude/r16-floor-deny. claude/dwpd-chat4-build merged (chat 6).
+- **Sam, 3 Dec: Y to the board; Y, arm_faults stays in the film** (Exceptions). Speech-to-text kept in the project.
+- **Done chat 6:** his 12 recordings in sounds/dwpd/, word times saved beside each ("Chat 6" below: which take is
+  which line, and where his words differ from SCRIPT: the take wins).
+- **Next (chat 7, Build, Opus high):** the clock from the takes (line 1 on the draft clock until Coach_1 comes); the
+  moves (note paper in both hands across the desk, her finger-and-thumb take, the drop into the bin at her right
+  hand); the coach's ACT_ROWS; the Jobcentre benchmark (rule 3); the set's critique pack; KEEP_CLEAR, HOOK place,
+  SHOT_MARKS, brief ticks, pose looks (rule 41) before the first animatic.
+- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny.
 - **Open rule requests:** none. **Needs Sam:** the recording of line 1; his opening text.
-- **For Claude:** see "Chat 5" (screen poses: directions only, the lean swings forward hands down) and "Chat 4".
-  Older notes: notes/archive/dwpd-notes.md.
+- **Checks (chat 6):** FREEZE 34 to 35 was already on the main line before this chat (same 35 measured on it);
+  COST: get_session gave no usage figure this chat.
+- **For Claude:** "Chat 6", "Chat 5" (screen poses), "Chat 4". Older notes: notes/archive/dwpd-notes.md.
+
+## Chat 6 (3 Dec): Sam's recordings
+- Takes to script lines (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7, Coach_6 = 9,
+  Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10. No Coach_1 (line 1,
+  "So you describe yourself as disabled and you want to make a claim."): asked Sam.
+- His words differ from SCRIPT; the take wins (captions follow the voice, as Open Wounds): 6 "That's not really the
+  point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this occasion";
+  11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it, the clock taken
+  from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
+- Speech-to-text (Sam, 3 Dec, "permanently installed"): model and install files in source/data/whisper; words.py
+  `ready` joins and installs with no internet; setup.sh runs it at start. Tested with the download deleted and on an
+  empty install.
 
 ## Chat 5 (3 Dec): the screen's acting
 - screencheck.py measures, through each moment's shot camera at phone size: tip in degrees and lid-top travel; arms
@@ -52,6 +55,7 @@
 ## Exceptions
 | check | who | why | looked at full size |
 |---|---|---|---|
+| stays in film | dwp_screen.py | arm_faults: the screen's own arm reach (Sam, question 2) | Sam's Y 3 Dec |
 | THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
 
 ## Chat 4 (2 Dec): Sam's staging note on the two-shot
