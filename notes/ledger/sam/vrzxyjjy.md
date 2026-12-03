@@ -11,3 +11,6 @@ What if you spent some time learning how to animate different emotions and emoti
 ### 2026-12-03T17:09:14
 How can we make this job as high quality as possible for our project?
 
+### 2026-12-03T17:10:26
+Give me this as a handover I can give to another account.
+
