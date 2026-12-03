@@ -9,7 +9,7 @@ and the face-part test).
   rows, all fifteen, front and turned (mask hole lifts with the brows; his own turned eyes; the smiling eye, faces
   `cheek`) and the look-alike pairs (nine). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
 - **Spent:** chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
-- **Next:** chat 7 (Opus high): Sam's verdicts first if they came (his words with a fail; passed rows into the kit;
+- **Next:** chat 7 (opened: session_01J1JB7ZYnr85c4UxJmC9yVV; Opus high): Sam's verdicts first if they came (his words with a fail; passed rows into the kit;
   fix 4 his way; his lids answer); then push apart the pairs I could not tell (README chat 6), sheet again; then
   gesture clips (step 6).
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug: Y (my pick) or N. 2. woman's brows over her fringe (my
