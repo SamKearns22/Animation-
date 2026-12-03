@@ -2776,7 +2776,105 @@
    "cost": 0.09,
    "stage": "acting",
    "account": "C",
-   "model": "opus"
+   "model": "opus",
+   "steps": 85,
+   "hist_k": 173,
+   "kinds": {
+    "film-file search": 2.6,
+    "tool search": 20.9,
+    "page.py": 0.2,
+    "renders": 3.8,
+    "pictures": 3.3,
+    "small shell commands (listing, moving, copying)": 3.9,
+    "running checks and tools": 6.8,
+    "edit results": 2.0,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 37.3,
+    "messages and reminders": 16.6,
+    "start-up reading": 2.2
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 51,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 6,
+    "pictures": 7,
+    "other": 17
+   },
+   "split": {
+    "usd": 5.0131,
+    "total": 5.0131,
+    "floor_k": 41,
+    "blocks": {
+     "Claude's words": 34.2,
+     "carried history": 33.3,
+     "new writes": 29.3,
+     "start-up floor": 3.2
+    },
+    "origins": {
+     "Claude's words": 54.2,
+     "messages and reminders": 24.2,
+     "result: tool search": 9.2,
+     "result: pictures": 4.6,
+     "start-up floor": 3.2,
+     "result: film-file search": 2.5,
+     "result: other": 1.0,
+     "Claude's edits": 0.8,
+     "result: renders": 0.1,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "thinking": 24.8,
+     "writing code": 20.1,
+     "the app's notices and reminders": 15.1,
+     "our hooks (start-up, checks after each step)": 9.0,
+     "commands": 6.5,
+     "looking at pictures": 4.6,
+     "reading kit code": 4.3,
+     "start-up reading (rules, tools, first files)": 3.2,
+     "reading film code": 2.5,
+     "writing notes": 2.2,
+     "start-up and handover tools": 1.7,
+     "messages to Sam": 1.4,
+     "reading notes": 1.1,
+     "running checks and tools": 0.9,
+     "git and saving": 0.7,
+     "renders": 0.6,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "reading files outside the project (scratch, logs)": 0.3,
+     "reading chat records": 0.3,
+     "reading guides": 0.2,
+     "tool lookups": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 7,
+    "work_pct": 0.08,
+    "reads": [
+     [
+      "source/kittests_late_nov.py",
+      0.4,
+      0.0035
+     ],
+     [
+      "notes/archive/r16-startup-trim-notes.md",
+      0.4,
+      0.0035
+     ],
+     [
+      ".claude/settings.json",
+      0.4,
+      0.0032
+     ]
+    ],
+    "base_pct": 12.4
+   }
   }
  ],
  "checks": {},
