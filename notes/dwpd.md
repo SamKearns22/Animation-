@@ -6,6 +6,16 @@
   pictures sent to Sam in chat 8.
 - **Done chat 8:** the screen's half-rise (rig), the note on the desk from the start, picked up by his far hand as he
   rises, held out in both hands over the desk ("Chat 8" below). screencheck 13 of 13; `dwpd.py looks` clean.
+- **Next (chat 9, Build, Opus high):** first Sam's framing note, then the shared-code tests, then her half of the
+  note, then the rest of the list: all in "Chat 9: first jobs" below.
+- **Needs Sam:** his opening text. **Open rule requests:** none.
+- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
+  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny. **Checks:** FREEZE 34 to 35 was on the main line before chat 6.
+- **Read:** the Build pack; "Chat 8", "The note move: plan", "Chat 7". **For Claude:** dwpd_note.py (state,
+  held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
+
+## Chat 9: first jobs (from chat 8)
 - **Sam's note (3 Dec, chat 8), FIRST in chat 9: the two-shot framing.** His words: "Please make sure that the desk
   is centralized in the frame. So the desk is in the middle and each character has the same amount of space on
   either side. Not too much empty floor space at the front. If you need to move the background to make that work,
@@ -33,12 +43,6 @@
   views_d j['over'] / _neck_keep touch every film's arms: run `python3 source/kittests.py --touching limbs.install` and
   `--touching views_d.person`; the four tests reaching the screen code passed (screen_acting, bob_face_tipped,
   legs_gap_see_through, shoulder_cap_seen).
-- **Needs Sam:** his opening text. **Open rule requests:** none.
-- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
-  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny. **Checks:** FREEZE 34 to 35 was on the main line before chat 6.
-- **Read:** the Build pack; "Chat 8", "The note move: plan", "Chat 7". **For Claude:** dwpd_note.py (state,
-  held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
 
 ## Chat 8 (3 Dec): Sam's two notes, the screen's half of the note
 - Sam's note (3 Dec): "the gap between the screen character's legs has been filled in the same colour of his
@@ -73,6 +77,8 @@
 - Measured (dwpd_note "gap" sums, chat 8): at the take, screen lean 30 and her lean 30, the note's far corner is
   about 0.64 m from her shoulder; her reach to a pinch is about 0.66 m (arm 0.58 + hand): she just reaches, arm out
   straight. Nothing enters the desk box (the note is 0.5 m over it).
+- Cost: the session data carries no app cost figure this chat (get_session: no usage); the cost watch put it at
+  about 2.6% of a week (125 steps, Build, account letter as before).
 - Lost: none. Added: the note lies on the desk in front of him from the first shot (so it never appears from
   nowhere) - told Sam.
 
@@ -107,21 +113,6 @@
   0.45 m forward, hers about 0.8 m: the note cannot cross. Asked Sam (question 1). Not built yet.
 - screencheck 13 of 13 (the rock now starts 0.3 s before a line so the lean lands on its first word).
 
-## Chat 6 (3 Dec): Sam's recordings
-- Takes to script lines (numbered per character): Coach_2 = 3a, Coach_3 = 3b, Coach_4 = 5, Coach_5 = 7, Coach_6 = 9,
-  Coach_7 = 11, Coach_8 = 12; Screen_1 = 2, Screen_2 = 4, Screen_3 = 6, Screen_4 = 8, Screen_5 = 10. Coach_1 = 1 (sent 3 Dec;
-  heard: "So you describe yourself as disabled and want to make a claim.", no second "you": the take wins).
-- His words differ from SCRIPT; the take wins (captions follow the voice, as Open Wounds): 6 "That's not really the
-  point" (was "problem"); 8 adds "You have cookies?"; 7 "Can you offer..." (was "Do you"); 9 adds "on this occasion";
-  11 "Okay, thank you very much" (was "Alright, thank you"). SCRIPT not yet changed: the build does it, the clock taken
-  from the takes (brexit_is_done._voices is the pattern: takes.clean, then words.times).
-- Sound (Sam, 3 Dec): "Typing sound effect for when Screen is giving his answers." His file: sounds/dwpd/typing.mp3
-  (8.1 s, keyboard typing). It plays under each of the screen's five lines (Screen_1..5), sitting below his voice, cut
-  or looped to each line's length; never under the coach's lines.
-- Speech-to-text (Sam, 3 Dec, "permanently installed"): model and install files in source/data/whisper; words.py
-  `ready` joins and installs with no internet; setup.sh runs it at start. Tested with the download deleted and on an
-  empty install.
-
 ## Chat 5 (3 Dec): the screen's acting
 - screencheck.py measures, through each moment's shot camera at phone size: tip in degrees and lid-top travel; arms
   arriving ON the word (not 0.8 s early); hands inside the picture, not hidden behind the lid, raised enough to read
@@ -154,19 +145,6 @@
 | THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
 | not kit | dwpd_plan.py | this film's room plan in metres (its desk, chairs, cameras); no other film uses it |
 | not kit | dwpd_set.py | this film's Jobcentre set drawing from that plan; the shared pieces it uses are already kit |
-
-## Chat 4 (2 Dec): Sam's staging note on the two-shot
-Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
-each turned three-quarter towards the other): "Poor placement. Screen character sits on left in chair, 3/4, coach
-sits on right 3/4, in the middle the desk between them at a side angle, positioning taking into account layout of
-social media screens, Jobcentre plus detailing around them. See reference for similar positioning showing dynamic 3/4
-figure interaction."
-Why it was missed: I worked the two-shot as a true plan (each one facing the other exactly), which forced the coach
-round towards the lens with the screen far behind her, instead of the stage convention Sam's picture shows: both at
-the same distance, each turned halfway between the other and the lens. Lesson for the board check: a two-shot of a
-conversation is the side-by-side three-quarter cheat unless Sam says otherwise, framed inside the app-safe area.
-
-Kind: film. Acting notes sent to Sam: 30 Nov 2026.
 
 ## The brief as a checklist
 | # | from the brief (word for word) | done? |
