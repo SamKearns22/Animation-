@@ -403,6 +403,20 @@ def screen_state(t):
     return dict(lean=round(v + _rock(t, rocks), 3), arms=arm, rise=round(up, 3), twist=round(RISE_TWIST * up, 2))
 
 
+# ---- head life for the preflight (rule 74): the coach's head moves on her own voice (_coach_face, used in coach_sp);
+# the screen has no head or face, its lid tips on its voice (the talking rock, screen_state), so its tilt is that lean
+class _ScreenTip:
+    def at_time(self, t):
+        return screen_state(t)['lean'], 0.0
+
+
+HEAD_LIFE = {'coach': _coach_face()['life'], 'screen': _ScreenTip()}
+
+# the coach's acting rows (acting list): flat and bored, so her measured kind is 'react' (head and face, not big arms);
+# the screen's rows are measured by screencheck (SCREEN_ROWS), which can split its lean and arms
+ACT_ROWS = [(n, 'coach', 'react', None, None) for n in ('1', '1b', '2', '4', '6', '8', '9')]
+
+
 SCREEN_SCALE = 1.5     # Sam, 3 Dec: "increase the size of the screen character ... every aspect of him ... by another
 #                        50%" (it may go slightly over the desk, never through it); his chair grows with him, so his
 #                        feet stay on the floor and his seat stays under him. In the wide two-shot only for now: in
