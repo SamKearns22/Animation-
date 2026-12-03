@@ -32,3 +32,6 @@ Open a new chat for DWP acting notes.
 
 Recent films have struggled on this stage and I think implementing acting needs firming up as a process. But for now, open the chat, explain how you will implement the acting notes for each character.
 
+### 2026-12-03T16:28:50
+Open a new chat. Investigate our last five film's acting lists and the notes to do with acting. Analyse success and failures. Produce a report on what needs to improve, what you need to learn to do it, and how you can exceed the quality we currently produce.
+
