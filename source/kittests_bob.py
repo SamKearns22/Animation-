@@ -2,6 +2,8 @@
 
 MAP
   bob_face_tipped() her face shows on a tipped turned head (chat 7)
+  hair_fits_photos() Huang chat 3 (note 14): his hair traced off the photos and the drawing's laid over it fit
+  parting_keeps_its_side() Huang chat 3: a person drawn flipped (turned left) keeps the parting on its own side
   grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
   solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
                  are flagged for a new film (hair3d.flat_hair)
@@ -130,3 +132,53 @@ def grin_small_same():
     old, _ = _grin_lines(sp, 0.75)
     ok = new <= 1.7 * near < old
     return ok, f'lines share: close-up {near:.0%}, full figure now {new:.0%}, the old way {old:.0%}'
+
+
+@test
+def hair_fits_photos():
+    """Sam on Jensen's cast v4 (3 Dec): "good enough", the hair could be truer (note 14): the photos' hair sweeps up
+    from a side parting and over with a wave, puffs a little above the ears, and its forehead line is higher; ours was
+    an even shell set by eye. Nothing measured the drawn hair against the photos. Now his hair is traced off each photo
+    (hairfit: the photo segmenter's hair, the cartoon's read off the drawing, both laid on one grid by the face
+    finder) and the cut must fit: every photo's outline gap under 0.1 of a face (bridge to chin) and the hairline's
+    under 0.12; the old cut (v4's 'swept_back') must be caught."""
+    import people as PE
+    import hairfit as HF
+    sp = PE.install(dict(PE.load('huang')))['huang']
+
+    def worst(cut):
+        sp['kit_house']['cut'] = cut
+        g = HF.gaps(sp, 'huang', {})
+        return max(v['outline'] for v in g.values()), max(v['hairline'] for v in g.values())
+    new = worst('swept_side')
+    old = worst('swept_back')
+    fits = lambda w: w[0] < 0.1 and w[1] < 0.12   # noqa: E731
+    ok = fits(new) and not fits(old)
+    return ok, f'worst outline / hairline gap: now {new[0]:.3f} / {new[1]:.3f}, the old cut {old[0]:.3f} / {old[1]:.3f}'
+
+
+@test
+def parting_keeps_its_side():
+    """Huang chat 3: the film draws a person turned to our left as the right turn flipped (views.snap), so a side
+    parting jumped to his other side whenever he turned left. A cut is drawn mirrored first when the person is
+    flipped (hair3d.mirror_cut): his turned-left hair must differ from his turned-right hair flipped (more than 3% of
+    the hair), and with the mirroring switched off (the old way) the two must be the same."""
+    import numpy as np
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    hc = np.array(sp['hair_c'])
+
+    def diff():
+        a, b = (hair3d._hair_px(HF._render(sp, y).astype(int), hc) for y in (45, -45))
+        return float((a ^ b[:, ::-1]).sum() / max(1, a.sum()))
+    new = diff()
+    keep = hair3d._mirrored
+    hair3d._mirrored = lambda cam, f: False
+    try:
+        old = diff()
+    finally:
+        hair3d._mirrored = keep
+    ok = new > 0.03 and old < 0.01
+    return ok, f'turned left against turned right flipped: {new:.1%} of the hair differs now, {old:.1%} the old way'

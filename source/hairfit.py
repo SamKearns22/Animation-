@@ -90,8 +90,9 @@ def _render(sp, yaw, k=2.6):
     return np.asarray(t.convert('RGB'))
 
 
-def cartoon_hair(sp, yaw, a=None):
-    """(hair mask, skin mask, the face finder's turn, the drawing on the grid) for the drawn person at `yaw`."""
+def cartoon_hair(sp, yaw, a=None, paper=None):
+    """(hair mask, skin mask, the face finder's turn, the drawing on the grid) for the drawn person at `yaw`
+    (paper: the same frame with the house look, shown instead; the masks read the clean frame)."""
     import likeness as LK
     import hair3d
     from PIL import Image
@@ -115,7 +116,8 @@ def cartoon_hair(sp, yaw, a=None):
     skin = (np.abs(a.astype(int) - np.array(sp['skin'])).sum(2) < 30).astype(np.uint8) * 255
     M = _to_grid(P)
     warp = lambda m: cv2.warpAffine(m, M, (GW, GH), flags=cv2.INTER_LINEAR) > 127   # noqa: E731
-    return warp(hair), warp(skin), _turn(P), cv2.warpAffine(a, M, (GW, GH), borderValue=(232, 228, 222))
+    shown = a if paper is None else paper
+    return warp(hair), warp(skin), _turn(P), cv2.warpAffine(shown, M, (GW, GH), borderValue=(232, 228, 222))
 
 
 # ---------------------------------------------------------------------------------------------- gaps
@@ -203,6 +205,69 @@ def overlay(out, sp, film='huang', renders=None, title=None, for_sam=False):
     font = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 24)
     d.text((10, 12), title or 'His hair: each photo beside the cartoon. Red: the photo\'s hair; blue: the cartoon\'s',
            font=font, fill=(30, 30, 30))
+    img.save(out, quality=90)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- for Sam
+def cast_sheet(out, film='huang', who='huang', yaws=(0, 45, 90, 135, 180)):
+    """For Sam (rule S7: the paper look on every whole frame, then cropped): row 1 each photo beside the cartoon at
+    the same turn and size; row 2 the head close up from five sides; row 3 the full figure from the same sides."""
+    import people as PE
+    import people_parts as PP
+    import house_look
+    from PIL import Image, ImageDraw, ImageFont
+    sp = PE.install(dict(PE.load(film)))[who]
+    font = lambda n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), n)   # noqa: E731
+    pairs = []
+    for path, yaw in PHOTOS[film]:
+        _, _, _, pimg = photo_hair(os.path.join(ROOT, path))
+        a = _render(sp, yaw)
+        paper = np.asarray(house_look.for_sam(Image.fromarray(a)))
+        _, _, _, cimg = cartoon_hair(sp, yaw, a, paper)
+        crop = lambda m: Image.fromarray(np.ascontiguousarray(m[int(0.05 * GH):int(0.95 * GH), int(0.12 * GW):int(0.88 * GW)]))   # noqa: E731
+        pairs.append((crop(pimg), crop(cimg)))
+    T = 330
+    pairs = [tuple(im.resize((int(im.width * T / im.height), T)) for im in pr) for pr in pairs]
+    close, full = [], []
+    for yaw in yaws:
+        a = _render(sp, yaw, k=2.2)
+        paper = house_look.for_sam(Image.fromarray(a))
+        hc = np.array(sp['hair_c'])
+        m = (np.abs(a.astype(int) - hc).sum(2) < 30) | (np.abs(a.astype(int) - (hc * 0.74).astype(int)).sum(2) < 24)
+        ys, xs = np.nonzero(m)
+        cx, top = (xs.min() + xs.max()) // 2, ys.min()
+        r = int(max(xs.max() - xs.min(), 1) * 0.62)
+        close.append(paper.crop((cx - r, top - int(0.15 * r), cx + r, top + int(2.15 * r))).resize((400, 456)))
+        B, V = PP.B, PP.V
+        t = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        s = 0.75 * sp['height'] / 1.75
+        V.person(t, B.Cam(1.0, 540, 960), 540, 960 - 928 * s * 0.2, s, dict(sp), 0.0, yaw)
+        b = np.asarray(t.convert('RGB')).astype(int)
+        ys, xs = np.nonzero(np.abs(b - np.array([232, 228, 222])).sum(2) > 12)
+        cy, h = (ys.min() + ys.max()) // 2, ys.max() - ys.min() + 60
+        w = h * 400 // 760
+        full.append(house_look.for_sam(t).crop((540 - w // 2, cy - h // 2, 540 + w // 2, cy + h // 2)).resize((400, 760)))
+    gap = 12
+    W1 = sum(p.width + q.width for p, q in pairs) + gap * (len(pairs) * 2)
+    W2 = len(yaws) * (400 + gap)
+    W = max(W1, W2) + gap
+    img = Image.new('RGB', (W, 60 + T + 50 + 40 + 456 + gap + 760 + 40), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.text((gap, 14), f"{sp['name'].split(' (')[0].split(',')[0]}: each photo beside the cartoon at the same turn, then five sides",
+           font=font(30), fill=(30, 30, 30))
+    x = gap
+    for p, q in pairs:
+        img.paste(p, (x, 60))
+        img.paste(q, (x + p.width + 2, 60))
+        x += p.width + q.width + 2 * gap
+    names = {0: 'front', 45: 'three-quarter', 90: 'side', 135: 'back three-quarter', 180: 'back'}
+    y = 60 + T + 50
+    for i, yaw in enumerate(yaws):
+        xx = gap + i * (400 + gap)
+        d.text((xx + 6, y), names.get(yaw, str(yaw)), font=font(26), fill=(30, 30, 30))
+        img.paste(close[i], (xx, y + 40))
+        img.paste(full[i], (xx, y + 40 + 456 + gap))
     img.save(out, quality=90)
     return out
 

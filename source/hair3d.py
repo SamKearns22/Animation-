@@ -184,7 +184,8 @@ class Solid:
         if 'part' in cut:                                   # the side parting: a groove over the front of the top
             xp, dpt, wd = cut['part']
             t = t - dpt * np.exp(-((X - xp) / wd) ** 2) * np.clip(w * 1.6, 0, 1) * (1 - s) ** 0.5
-        if tufts:                                           # lumps of hair, more towards the edge (loose ends)
+        t_even = np.maximum(t, 0.006)                       # (the strands lie on the even surface: on the lumps
+        if tufts:                                           # they wobbled into kinks; lumps of hair, more towards the edge
             fr = np.clip((np.abs(P2) - 30) / 30, 0, 1)      # (the same: lumps kept off the forehead's edge)
             t = t * (1 + tufts[0] * _lumps(sg * P2, V, tufts[2]) * (0.35 + 0.65 * s) * (1 - (1 - fr) * s))
         t = np.maximum(t, 0.006)
@@ -194,6 +195,7 @@ class Solid:
         self.inside = d >= 0                                  # the skull under hair
         self.skull = skull + n * 0.004
         self.outer = skull + n * (t[..., None] + 0.004)
+        self.even = skull + n * ((t_even * (r * r * (3 - 2 * r)))[..., None] + 0.004)
         self.t, self.edge = t, edge
         self.X, self.Z, self.z0, self.w = X, Z, z0, w
 
@@ -322,7 +324,7 @@ def _strand_paths(S):
     plane across the head (front hairline, up over the crown, down the back); on the sides, rows from the temple's
     edge back round the head to the back. With a sweep (chat 3) the planes lean across the head as they go back,
     away from the parting on both sides, and the parting itself is a path of its own (kind 'part')."""
-    O, ins, psi = S.outer, S.inside, S.psi
+    O, ins, psi = S.even, S.inside, S.psi
     cut = S.cut
     k0 = cut.get('sweep', 0.0)
     part = cut.get('part')
@@ -415,7 +417,7 @@ def _swept_paths(S, k0, xp, zref):
     leans to the sweep's side as it goes back), from the front hairline over the crown and down the back. Each
     row's two crossings of the plane are found round the ring (never by sorting: a turned plane meets a ring's
     side twice) and told front from back along the plane, so a strand never jumps (chat 3: zig-zags)."""
-    O, ins = S.outer, S.inside
+    O, ins = S.even, S.inside
     zc = float(S.z0)
     paths, kinds = [], []
     for xs in np.linspace(-0.3, 0.3, 13):
