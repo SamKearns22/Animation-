@@ -13,8 +13,14 @@ trials: named here, not merged.
   unfinished": wrong, I read its stale notes, not the finished-films list). Tests now accept exactly its five shipped
   small moves (BREXIT_POSTED_SMALL); both green, marks closed. kitmarks refuses "known" on a finished film.
 - [x] Found: the finder sent "head-bob" to the new bob haircut (bob3d.py); fixed in page.py; marked real, closed.
-- [ ] 3. Three paperwork tests that guard nothing: put to Sam (questions 1-3); removal only on his Y.
-- [ ] Which of Sam's three accounts this chat is on: asked (question 4); then ledger.py account set LETTER, appcost.
+- [x] 3. Sam Y to all (3 Dec): guard_one_correction, guard_labelled_list, estimate_checked_after_next_film removed.
+  My Lost line for 1 was wrong (I said the live stop's one-resend rule was tested apart; it was not): rule N29 now has
+  plain_words_one_resend on the live plain-words stop. estimate_faults keeps a 'named' watcher promise.
+- [x] Account: C (ledger account set C; appcost rerun).
+- [x] Sam, 3 Dec (third time): the film is "Open Wounds": the old title replaced in every file but Sam's own saved
+  words; source/data/titles.json; plain-words stop on old names and file labels (kittest plain_words_film_title).
+  File labels (brexit-is-done, brexit_is_done) unchanged: the posted film's saved copy is recorded under them.
+- [x] Found: watcher_catches_last_weeks_four red (catalogue_faults and costbook.py had no promise): lines added, green.
 - Open rule requests: none.
 - Branches the start listed, named (log lines or settings trials only, not merged): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,

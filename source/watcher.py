@@ -95,6 +95,8 @@ PROMISES = {
     'reach_faults': ('a chat that used the code finder and then changed code the finder cannot see, or never pointed to, is stopped at hand-over (R12)', 'kittest finder_reach_end_check'),
     'kitfilm.py': ('the kit tests run at a film\'s first chat and its final, never at every machine start or handover; a big kit change is suggested to Sam (rule 90, Sam 25 Nov)', 'kittest kit_tests_per_film'),
     'estimate_faults': ("the 27 Nov savings estimate is checked against the next posted film (Sam's ask)", 'named: done 2 Dec (Patriot 5 posted); its kit test removed on Sam\'s Y, 3 Dec, the reminder being spent'),
+    'catalogue_faults': ('at the end of a build chat every new set, person, prop or effect has a catalogue row (rule 28)', 'kittest catalogue_rows_before_build_ends'),
+    'costbook.py': ('the process breakdown\'s numbers are rebuilt from the cost records, never typed by hand (Sam\'s Y, 2 Dec)', 'kittest process_numbers_rebuilt'),
     'kitmarks.py': ('every kit-test red carries a one-word mark the next chat sees (real, out of date, or known with an owner and a 7-day limit); an unmarked or overdue red stops the handover (Sam\'s Y, 2 Dec)', 'kittest kit_reds_marked'),
     'kitstamps.py': ('only the kit tests whose files changed run again, and no animatic or final on files a kit test has not passed on (Sam\'s pick 1, 25 Nov)', 'kittest kit_tests_rerun_only_what_changed'),
     'ledger.py': ('every film\'s cost is recorded', 'kittest cost_rows_reach_the_main_line'),

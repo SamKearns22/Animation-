@@ -1040,7 +1040,7 @@ def kit_reds_marked():
     open(rl, 'w').write('2026-11-27T22:44+00:00\tc1\tzz_known,zz_real\n2026-11-29T19:38+00:00\tc2\tzz_known\n')
     old = datetime.now(timezone.utc) - timedelta(days=10)
     KM.mark('zz_real', 'real', 'zz film', 'the check broke', path=mk)
-    KM.mark('zz_known', 'known', 'Open Wounds', 'nods mid-fix', path=mk)
+    KM.mark('zz_known', 'known', 'zz film B', 'nods mid-fix', path=mk)
     KM.mark('zz_late', 'known', 'zz film', 'left', path=mk, when=old)
     KM.mark('zz_fixed', 'out-of-date', 'zz film', 'test moved on', path=mk)
     fake = {n: (lambda ok: (lambda: (ok, 'detail')))(n == 'zz_fixed') for n in
