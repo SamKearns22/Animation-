@@ -2085,7 +2085,150 @@
    "cost": 1.84,
    "stage": "process",
    "account": "B",
-   "model": "opus"
+   "model": "opus",
+   "steps": 113,
+   "hist_k": 222,
+   "kinds": {
+    "tool search": 26.1,
+    "page.py": 0.8,
+    "renders": 0.4,
+    "pictures": 8.4,
+    "reading chat records": 1.0,
+    "small shell commands (listing, moving, copying)": 3.3,
+    "running checks and tools": 7.9,
+    "reading kit code": 0.2,
+    "reading notes": 1.2,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 38.9,
+    "start-up reading": 11.1,
+    "messages and reminders": 0.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 55,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 21,
+    "other": 36
+   },
+   "split": {
+    "usd": 6.3964,
+    "total": 6.3964,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 32.3,
+     "Claude's words": 30.1,
+     "new writes": 22.5,
+     "start-up floor": 15.1
+    },
+    "origins": {
+     "Claude's words": 52.8,
+     "result: tool search": 19.0,
+     "start-up floor": 15.1,
+     "result: pictures": 8.0,
+     "result: other": 3.3,
+     "result: page.py": 1.1,
+     "messages and reminders": 0.6
+    },
+    "named": {
+     "thinking": 26.6,
+     "writing code": 18.0,
+     "start-up reading (rules, tools, first files)": 15.1,
+     "reading kit code": 11.0,
+     "looking at pictures": 8.0,
+     "commands": 5.8,
+     "reading notes": 5.6,
+     "start-up and handover tools": 2.1,
+     "reading chat records": 1.5,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "writing notes": 1.2,
+     "messages to Sam": 1.2,
+     "running checks and tools": 0.9,
+     "tool lookups": 0.4,
+     "git and saving": 0.4,
+     "background-job notices": 0.4,
+     "reading guides": 0.2,
+     "the app's notices and reminders": 0.2,
+     "our hooks (start-up, checks after each step)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 35,
+    "work_pct": 0.52,
+    "reads": [
+     [
+      "source/turnhead.py",
+      4.5,
+      0.1018
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      2.7,
+      0.0717
+     ],
+     [
+      "source/people_parts.py",
+      2.4,
+      0.0548
+     ],
+     [
+      "notes/acting-learning.md",
+      2.0,
+      0.0543
+     ],
+     [
+      "source/faces.py",
+      1.6,
+      0.0418
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/b16a897c-69ad-570e-bf51-eb2cab7b80ec/scratchpad/ov/shout.png",
+      1.6,
+      0.039
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/b16a897c-69ad-570e-bf51-eb2cab7b80ec/scratchpad/ov/surprise.png",
+      1.6,
+      0.0381
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/b16a897c-69ad-570e-bf51-eb2cab7b80ec/scratchpad/ov/gasp.png",
+      1.6,
+      0.0376
+     ],
+     [
+      "/tmp/claude-0/-home-user-Animation-/b16a897c-69ad-570e-bf51-eb2cab7b80ec/scratchpad/ov/shoutmouth.png",
+      1.6,
+      0.0376
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.3,
+      0.0334
+     ],
+     [
+      "notes/learn/acting-library/README.md",
+      0.9,
+      0.0246
+     ],
+     [
+      "source/people_turned.py",
+      0.9,
+      0.0222
+     ],
+     [
+      "source/mouths.py",
+      0.8,
+      0.0196
+     ]
+    ],
+    "base_pct": 13.3
+   }
   }
  ],
  "checks": {},
