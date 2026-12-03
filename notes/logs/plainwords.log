@@ -164,3 +164,4 @@
 {"chat": "8f3dfd11", "event": "let-through", "faults": [["word", "finder"], ["code", "`claude/create-claude-md-oe8z4g`"]], "reply": "The last untracked file, a small log of the code finder, is now committed and pushed to this chat's branch. The working tree is clean.\n\nI haven't pushed to the main line (`claude/create-claude-md-oe8z4g`). The only change was a note, and I'd rather do that push once the drop fix is built.\n\nI'm still waiting on your Y or N: should I move the bin to her other side, nearest the camera, and have her use her other hand, so the drop shows clearly?", "t": "2026-12-03 15:49"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "kit"], ["word", "kit test"], ["word", "pre-flight"]], "t": "2026-12-03 16:00"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-03 16:14"}
+{"chat": "8f3dfd11", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-12-03 16:18"}

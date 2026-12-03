@@ -513,6 +513,11 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
 
+def frame_image(t):
+    """The picture at film time t, in the shot the film is in then (for posecheck.look)."""
+    return frame(SHOT_CAM[shot_at(t)], t)
+
+
 def frame(name='two', t=0.0):
     import sets as S
     import dwpd_set as D

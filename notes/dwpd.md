@@ -143,19 +143,19 @@
 ## The brief as a checklist
 | # | from the brief (word for word) | done? |
 |---|---|---|
-| 1 | Title: DWP'd. | |
-| 2 | Real event: the DWP website was taken down by an AI-driven cyberattack. | |
-| 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | |
+| 1 | Title: DWP'd. | title in the film |
+| 2 | Real event: the DWP website was taken down by an AI-driven cyberattack. | script beat, locked |
+| 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | script, locked |
 | 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | built chat 4 (set in metres, 3D); board sent |
 | 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | chat 4: Sam's staging, board sent |
 | 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
 | 7 | DWP: sad, broken, pleading to be taken seriously. | |
-| 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | |
-| 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | |
+| 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | frames 47-51 s full size 3 Dec: page, thin bezel, arms, legs |
+| 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | sleeves and trousers seen full size 3 Dec |
 | 10 | Talking rock strength 3; keeps "eye contact" with the person it speaks to (Sam, 30 Nov). | |
 | 11 | Rocks towards the listener to speak, back between words (Sam: Y). | |
-| 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | |
-| 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | |
+| 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | lines 1-12 word for word (screencheck 13 of 13) |
+| 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | chat 11: bin on her left, drop seen at full size |
 
 ## Script (line numbers used in code)
 1 WC: So you describe yourself as disabled and you want to make a claim.
