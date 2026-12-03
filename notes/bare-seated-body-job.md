@@ -108,5 +108,6 @@ side itself. Currently they are behind the screen and liable to clip through it.
   `dwp_screen.arm_faults` (from the front none of an arm hidden by the lid; every arm seen touches it): red as Sam saw
   them (23-36% of each arm hidden), green now; kittest dwpd_arms_on_screen_side. Side-on, the poses 'open', 'hips',
   'chest' and both-hands 'note' were already refused by the arm check before (not used side-on); unchanged.
-- Sam asked for a reminder to restart this work at 3:30am: no tool in this chat can set a timed reminder (said so); the
-  chat had already resumed at 5:32.
+- Sam asked for a reminder to restart this work at 3:30am: it had already passed when the chat came back (5:32), so
+  the work carried on; asked him whether to set one for 3:30am tomorrow (question 2, my pick N). DWP'd chat 4 told
+  (message) to merge the main line before drawing the screen again.
