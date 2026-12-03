@@ -16,7 +16,7 @@ import os
 import numpy as np
 
 import people_parts as PP
-from people_parts import FA, TH, dk, INK, curve, oval  # noqa: F401
+from people_parts import FA, TH, dk, INK, curve, oval, open_curve  # noqa: F401
 from faces import blend
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -593,6 +593,59 @@ def zip_back(img, p, sp, t):
     nw = sp.get('neck_w', 1.0)
     w0, w1 = max(42, PP.V.back_neck(-6, nw) + 6), max(46, PP.V.back_neck(10, nw) + 10)
     p.poly([(-w0, -6), (w0, -6), (w1, 26), (-w1, 26)], sp['jacket'], INK, 2.2)
+
+
+def leather_top(img, p, sp, t):
+    """Jensen Huang's black leather jacket (3 Dec; NVIDIA's photo, Forbes): a café-racer cut. A stand collar in two
+    wings open at the throat, a snap tab with two silver snaps on one wing, the black T-shirt showing between them,
+    the silver zip a little off the middle (on his left, our right) down to the hem, a stitched seam across each
+    side of the chest, two slanted pocket zips low down, a waistband, and long soft highlights for the leather's
+    shine (the house's flat colour with a sheen, no texture)."""
+    jk, tee = sp['jacket'], sp.get('shirt', (22, 22, 24))
+    b, sw = sp.get('bottom', 505), sp.get('shoulders', 150)
+    sheen, silver = B_lt(jk, 2.1), (176, 178, 184)
+    zx = 14                                                     # the zip, off the middle on his left
+    for x0, y0, x1, y1 in ((-0.78, 40, -0.62, 230), (0.66, 46, 0.78, 240), (-0.5, 260, -0.44, 420)):
+        p.line(open_curve([(x0 * sw, y0), ((x0 + x1) * sw / 2 - 4, (y0 + y1) / 2), (x1 * sw, y1)], 3), sheen, 5.0)
+    p.poly([(-22, -26), (zx + 20, -26), (zx + 4, 74), (zx - 2, 74)], tee, INK, 1.6)      # the T-shirt in the opening
+    for sgn in (-1, 1):                                          # the stand collar's two wings
+        inner = -22 if sgn < 0 else zx + 20
+        o = 0 if sgn < 0 else 6
+        wing = [(inner - sgn * 2, -30), (sgn * 52 + o, -36), (sgn * 60 + o, 18), (inner + sgn * 6, 30)]
+        p.poly(curve(wing, 2), dk(jk, 0.92), INK, 2.4)
+        p.line([(inner + sgn * 1, -27), (sgn * 50 + o, -32)], sheen, 2.4)                # the light on its top edge
+        p.line([(inner + sgn * 6, 30), (zx if sgn > 0 else zx - 4, 74)], INK, 2.0)    # the front's edge to the zip
+    p.poly([(zx + 20, -14), (zx + 50, -20), (zx + 52, -2), (zx + 22, 2)], dk(jk, 0.92), INK, 1.6)   # the snap tab
+    for x in (zx + 30, zx + 43):
+        p.poly(oval(x, -9, 4.0, 4.0, 8), silver, INK, 0.9)
+    p.line([(zx, 74), (zx + 2, 200), (zx + 4, b - 8)], silver, 2.4)                     # the zip
+    p.poly([(zx - 3, 76), (zx + 4, 76), (zx + 4, 92), (zx - 3, 92)], silver, INK, 1.0)   # its pull
+    for sgn in (-1, 1):                                          # the chest seams, double stitched
+        a, c = (sgn * 0.9 * sw, 126), (sgn * 26, 112)
+        p.line(open_curve([a, (sgn * 0.5 * sw, 104), c], 3), INK, 1.8)
+        p.line(open_curve([(a[0], a[1] + 7), (sgn * 0.5 * sw, 111), (c[0], c[1] + 7)], 3), dk(jk, 0.6), 1.0)
+        p.line([(sgn * 0.42 * sw, 300), (sgn * 0.72 * sw, 282)], silver, 2.0)            # the slanted pocket zips
+    p.line([(-sw, b - 32), (sw, b - 32)], INK, 1.6)              # the waistband
+
+
+def leather_back(img, p, sp, t):
+    """The leather jacket from behind: the stand collar round the neck (as wide as the neck's flare there, as the zip
+    top's), a yoke seam across the shoulders and the shine down the back."""
+    jk = sp['jacket']
+    nw = sp.get('neck_w', 1.0)
+    w0, w1 = max(44, PP.V.back_neck(-34, nw) + 8), max(48, PP.V.back_neck(18, nw) + 12)   # as tall as the front's
+    q = getattr(p, 'pen', p)                     # the collar stands above the body's top edge: the wrapping pen
+    o = getattr(p, 'mid', 0.0) if getattr(p, 'view', '') == 'three_back' else 0.0   # squeezed it to a thin strip
+    q.poly([(o - w0, -34), (o + w0, -34), (o + w1, 22), (o - w1, 22)], dk(jk, 0.92), INK, 2.4)   # stand collar
+    q.line([(o - w0 + 3, -31), (o + w0 - 3, -31)], B_lt(jk, 2.1), 2.4)
+    sw = sp.get('shoulders', 150)
+    p.line(open_curve([(-0.9 * sw, 110), (0, 92), (0.9 * sw, 110)], 3), INK, 1.8)
+    p.line(open_curve([(-0.5 * sw, 60), (-0.42 * sw, 260)], 2), B_lt(jk, 2.1), 5.0)
+    p.line([(-sw, sp.get('bottom', 505) - 32), (sw, sp.get('bottom', 505) - 32)], INK, 1.6)
+
+
+def B_lt(c, k):
+    return PP.B.lt(c, k)
 
 
 # ---------------------------------------------------------------------------------------------- install

@@ -160,3 +160,4 @@
 {"chat": "0b94c268", "event": "let-through", "faults": [["word", "main line"]], "reply": "All the remaining changes are now saved, both to the main line and to this chat's branch. That includes the corrected lesson in the film notes. The full set of checks is still running.", "t": "2026-12-03 06:03"}
 {"chat": "7b73010b", "event": "block", "faults": [["word", "kit"], ["word", "helpers"], ["word", "main line"]], "t": "2026-12-03 07:37"}
 {"chat": "36f3f02f", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-12-03 05:36"}
+{"chat": "9e3c9fac", "event": "let-through", "faults": [["word", "main line"]], "reply": "Saved to both the main line and this chat's branch. The shared tests are still running, and I'll report the result here when they finish.", "t": "2026-12-03 12:09"}

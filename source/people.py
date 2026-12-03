@@ -1048,7 +1048,8 @@ def _extras():
             'biker': ('torso', PP.biker_torso), 'unicorn': ('torso', PP.unicorn_torso),
             'scoop': ('torso', PP.scoop_torso), 'headphones': ('torso', PP.headphones_torso),
             'vest': ('torso', PP.vest_torso), 'tank': ('torso', PP.vest_torso),
-            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso)}
+            'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso),
+            'leather': ('torso', PF.leather_top)}
 
 
 def turned():
@@ -1064,7 +1065,7 @@ def turned():
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
             'vest': dict(back=PP.vest_back, own={'side': PP.vest_side}),
             'tank': dict(back=PP.vest_back, own={'side': PP.vest_side}),
-            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None)}
+            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back)}
 
 
 def pieces(sp):
@@ -1112,7 +1113,7 @@ def _head_parts():
 
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
-          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard')
+          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather')
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 
