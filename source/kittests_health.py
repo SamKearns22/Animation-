@@ -1088,6 +1088,30 @@ def finished_films_keep_their_bookmark():
     return not bad, '; '.join(bad[:6]) or f'{len(reg)} films bookmarked, count not risen'
 
 
+@test
+def story_post_drawn_in_saved_copy():
+    """One route to the kit, chat 6 (Sam, 3 Dec: a finished film can never be changed by later work): a story post cut
+    from a finished film is refused by finish.py unless it was drawn in the film's saved copy (freeze.py run stamps
+    it). Measured that day: Huwbris drawn from today's code differed from its saved copy by 0.005% at the faces. A
+    stamp for another film or another save does not pass; a story of no finished film is not asked. The saved-copy run
+    takes today's Hook Text card (Sam, 2 Dec: always the diagonal), never the film's own code."""
+    import json
+    import tempfile
+    import freeze as FZ
+    vid = os.path.join(tempfile.mkdtemp(), 'x-story.mp4')
+    open(vid, 'w').close()
+    bare = FZ.copy_faults('disgraced_story', vid)
+    json.dump({'film': 'disgraced', 'save': 'deadbeef'}, open(vid + FZ.STAMP, 'w'))
+    stale = FZ.copy_faults('disgraced_story', vid)
+    json.dump({'film': 'disgraced', 'save': FZ.load()['disgraced']['save']}, open(vid + FZ.STAMP, 'w'))
+    good = FZ.copy_faults('disgraced_story', vid)
+    src = open(os.path.join(HERE, 'finish.py')).read()
+    ok = (FZ.story_film('disgraced_story') == 'disgraced' and len(bare) == 1 and len(stale) == 1 and not good
+          and FZ.copy_faults('no_such_story', vid) == [] and 'freeze.copy_faults' in src
+          and 'source/hook_text.py' in FZ.LAYERS)
+    return ok, f'unstamped {len(bare)} refusal, stale stamp {len(stale)}, right stamp {len(good)}'
+
+
 # ------------------------------------------------------------------------------------------------ cost-spike fix (27 Nov)
 @test
 def kittests_zero_run():
