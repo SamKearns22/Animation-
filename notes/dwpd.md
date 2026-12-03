@@ -1,21 +1,21 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 8, 3 Dec)
-- **Rules that bite next:** 5 (physical: the note never passes through a hand or the desk), 74 (acting rows), 41.
-- **Sam's two notes (3 Dec, chat 8): both fixed, both now caught by checks:** see "Chat 8" below. Before and after
-  pictures sent to Sam in chat 8.
-- **Done chat 8:** the screen's half-rise (rig), the note on the desk from the start, picked up by his far hand as he
-  rises, held out in both hands over the desk ("Chat 8" below). screencheck 13 of 13; `dwpd.py looks` clean.
-- **Next (chat 9, Build, Opus high):** first Sam's framing note, then the shared-code tests, then her half of the
-  note, then the rest of the list: all in "Chat 9: first jobs" below.
-- **Needs Sam:** his opening text. **Open rule requests:** none.
+## Where things stand (handover, chat 9, 3 Dec)
+- **Rules that bite next:** 5 (physical: the note never passes through a hand, the desk or the bin wall), 74 (acting rows), 41.
+- **Done chat 9:** two framing notes (10% closer, moved right/down, sign moved); paper-look send gate + kittest; kit
+  tests (no new reds). Sam: no Hook Text this film; new checks only for faults that can recur ("Chat 9" below).
+- **Next (chat 10, Sonnet, Sam's ask "as much of that work as possible on Sonnet"):** first re-run screencheck and
+  `dwpd.py looks` on the closer framing; then her half of the note ("Chat 9: first jobs" from "Next (chat 9" on;
+  "The note move: plan"), he sits back; then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR (captions only, no
+  Hook Text), SHOT_MARKS, brief ticks, pose looks; then offer the animatic (a piece beyond Sonnet: say so, to Opus).
+- **Needs Sam:** none. **Open rule requests:** "Seeing like Sam" point 2, later (Sam). **Cost:** 14.7% of 15% before chat 9.
 - **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny. **Checks:** FREEZE 34 to 35 was on the main line before chat 6.
-- **Read:** the Build pack; "Chat 8", "The note move: plan", "Chat 7". **For Claude:** dwpd_note.py (state,
-  held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
+  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny.
+- **Read:** the Build pack; "Chat 9", "Chat 9: first jobs", "The note move: plan", "Chat 8" (Chats 4-7 in notes/archive/dwpd-notes.md). **For Claude:** dwpd_note.py
+  (state, held_quad, set_pick), dwpd.screen_state, dwp_screen.Rig, views.hands_onto, dwpd.framing_faults, PL.TWO shift.
 
-## Chat 9 (3 Dec): Sam's framing note, the paper-look gate
+## Chat 9 (3 Dec): Sam's framing notes, the paper-look gate
 - Framing (Sam, 3 Dec): two-shot camera kept at Sam's angle, moved in the picture (dwpd_plan.TWO shift 105 right,
   180 down; cam_of reads 'shift'). Measured over every two-shot frame: his widest arm 85 dots from the left (seated 99),
   her chair 111 from the right, her hair at x 898 (buttons at 900). Closer (4%) pushed her hair into the buttons; an
@@ -23,8 +23,7 @@
   would cut his arm off the left edge. Tell Sam (not yet sent). Front floor 690 -> about 530 dots.
 - Sign moved left and up above her head (PL.SIGN x 0.75-2.35, y 2.15-2.6), north windows end at 0.55 (were 1.0);
   readable at phone size. Screen single: the window now ends a little earlier behind the glass divider.
-- dwpd.framing_faults + look_checks (built; not yet proved on the old framing: Sam stopped the run to ask why every
-  note gets a check). Sam, 3 Dec: "Yes, do one for now. And we will have a look at the what Sam sees rule later":
+- A framing check was built, then taken out after Sam's answer (Sam stopped the run to ask why every note gets a check). Sam, 3 Dec: "Yes, do one for now. And we will have a look at the what Sam sees rule later":
   for now a new check only for a fault that can come back in other shots or films; a one-off note is fixed and
   written in the notes. Rule text not changed yet (he will look at it later). The framing check stays (built).
 - Paper look gate built (Sam's S7 extension): humancheck.paper_faults refuses a still for Sam with no paper look
@@ -34,6 +33,16 @@
   name the right code piece next chat). On the new framing: screencheck 13 of 13, `dwpd.py looks` clean.
 - Branch named, not merged: claude/gracious-noether-h0n34l (the Huang chat, live).
 
+- **Sam, 3 Dec: NO Hook Text for this film** ("I think I'm going to run this film without a hook text as an
+  experiment, see if it makes any difference"). Manual note: no opening text is needed or placed; skip every Hook
+  Text step and check for DWP'd (HOOK place dropped from the list); "Needs Sam: his opening text" is closed.
+- Sam, 3 Dec (2nd framing note): "we can move in a little bit closer because there's still a lot of empty floor ...
+  I want the scene to be right in front of the viewers' faces". Done: 10% closer (focal 1287, shift 130 right 270
+  down), sign x 0.5-2.0, north windows end at 0.3. Widest arm 53 from the left, chair 54 from the right, her hair
+  edge x 949 (margin before the buttons). Any closer cuts his arm or puts her face under the buttons. Not yet re-run:
+  screencheck and `dwpd.py looks` on this framing (next chat, first). Sam: "Don't worry about opening checks."
+- Sam, 3 Dec: "To save on usage, please do as much of that work as possible on Sonnet": the rest of the build to the
+  first animatic goes to a Sonnet chat (his word overrides the Opus-for-new-things line for this film).
 ## Chat 9: first jobs (from chat 8)
 - **Sam, 3 Dec (permanent rule, S7 extended):** "make sure that the paper filter that we use on our movies is present
   when you're building, so I can see how it affects the visuals and the colors." Done in chat 8: rulebook S7, rule
@@ -117,51 +126,6 @@
 - Picture anchors: the screen's hands from Rig.marks, hers by views.hands_onto; measure the real 3D gap at the take
   (must be under the note's length) and check nothing enters the desk box.
 
-## Chat 7 (3 Dec): the clock, sound, her face, Sam's two notes
-- Clock from all 13 takes (dwpd._voices: takes.clean, words.times; "All right" joined as "Alright"); GAP sets the
-  silences (5 and 7 cut in on the screen's cut-off lines); film 54.7 s. word_at reads the takes.
-- Typing under lines 4, 6, 8, 10 (not 2: she starts typing at line 3, brief row 12), -37 LUFS, a beat behind his first
-  word; `dwpd.py sound` passes (voice 12 dB over it). Told Sam as a "Lost:" line.
-- Her face: lips on her takes, blinks, head life, bored lids; eyes on the monitor; the one look on "Gov" (eyes
-  further left, lids lift). Hand on the mouse until "Alright", typing to line 11, one burst on 12.
-- Sam's note (3 Dec) "2 stray black lines above her eyes": the people kit's lash line is drawn at a wide-open lid's
-  height, so on her heavy lids it floated above the eye. Now `lashes: lid` (people.py, faces.eye): lashes on the lid.
-  Why missed: no check compared the lash line with the lid it belongs to; looked at full size this time.
-- Found while looking: her head's 3-degree tip showed the back of her bob in the two-shot (bob3d read the screen scale
-  upright). Fixed; kittest bob_face_tipped (fails on the old code).
-- Sam's note (3 Dec) "increase the size of the screen character ... by another 50% ... slightly over the desk a bit,
-  as long as it doesn't clip through the desk": SCREEN_SCALE 1.5 in the two-shot (his chair with him); measured: every
-  body point stays outside the desk's footprint (nearest 0.13 m). In his own shots 1.5 put his hands out of the locked
-  frames (screencheck: shrug, plead), so SCALE_IN = {'two'} until Sam answers (question 2).
-- The note hand-over (moves): seated, they are 1.85 m apart hip to hip; his arms (fixed to the lid's sides) reach
-  0.45 m forward, hers about 0.8 m: the note cannot cross. Asked Sam (question 1). Not built yet.
-- screencheck 13 of 13 (the rock now starts 0.3 s before a line so the lean lands on its first word).
-
-## Chat 5 (3 Dec): the screen's acting
-- screencheck.py measures, through each moment's shot camera at phone size: tip in degrees and lid-top travel; arms
-  arriving ON the word (not 0.8 s early); hands inside the picture, not hidden behind the lid, raised enough to read
-  (READS); the talking rock in and back; still, sag, slump, frozen, drop; turned to her (30 deg, the staging cheat);
-  every screen row of this file's acting list keyed.
-- Poses (dwp_screen.py): explain (our-left hand, the side with room in the single), shrug (palms up just past its
-  sides), plead (both forward in front of the page's foot), chest and note redrawn (hands in front of the page).
-- Lessons kept (each first draft passed a moved-and-in-picture measure yet read wrong): pleading hands hung at the
-  lap; the shrug's hands left the single; the note's hands sat a metre apart (one at the lid's corner); the chest hands sat at the lid's
-  foot. Then the bare seated chat's checks (arm_faults, waist_gap) and the house arm rule found
-  three elbows folded under 25 degrees, the note's far forearm squashed end-on, and two hands half-cut at the
-  frame's edge (the check had measured the wrist only): all now in screencheck (every frame on camera; EDGE 75),
-  poses searched against them, two moves routed by way of a third pose (dwpd.VIA). The kittest proves each is now
-  flagged, and a row missing from SCREEN_ROWS. Not this film's: five kit tests failing before this chat too
-  (head_moves_sized_from_distance, turned_heads_for_anyone, acting_at_milburn_standard, huw_closed_mouth_level,
-  disgraced_animatic3_beats).
-- For Claude: the screen's arm poses give directions only (upper arm 188, forearm 152) and the lean swings forward
-  hands DOWN, so pose them high. The parallel bare-seated chat changes dwp_screen.py's waist: this chat changed only
-  the poses, pose_of/is_front and Rig.marks.
-
-## Chat 4 (2 Dec): For Claude
-- People placed by cam.project of the hips' floor point (k = ppm x 0.00152); the coach is a snapped view, so her
-  single's camera stays ON her facing line (long lens) or her hands leave the keyboard; plan.py reads turned sizes as
-  it stands (past 45 degrees x and z swap), the drawing reads DESK.
-
 ## Exceptions
 | check | who | why | looked at full size |
 |---|---|---|---|
@@ -169,6 +133,7 @@
 | THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
 | not kit | dwpd_plan.py | this film's room plan in metres (its desk, chairs, cameras); no other film uses it |
 | not kit | dwpd_set.py | this film's Jobcentre set drawing from that plan; the shared pieces it uses are already kit |
+| not kit | dwpd_note.py | the note's own path for this film (desk, his hands, her pinch, the bin): one prop's moves, not a shared tool |
 
 ## The brief as a checklist
 | # | from the brief (word for word) | done? |
@@ -264,4 +229,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.58% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)

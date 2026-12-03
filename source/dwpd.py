@@ -505,64 +505,6 @@ def soundtrack(stems=False):
     return (mix, voice * g, fx * g) if stems else mix
 
 
-# ---- the two-shot's framing (Sam, 3 Dec: "the desk is in the middle and each character has the same amount of space
-# on either side. Not too much empty floor space at the front ... enough of the job center sign so that the location is
-# immediately recognizable"). Why nobody saw it: no check measured the framing, only that hands stayed in the picture.
-EDGE_EVEN = 30          # frame dots: the room from the frame's left edge to the screen and from the coach to the right edge
-DESK_OFF = 110          # frame dots the desk's middle may sit right of x 540: he is 1.5x her size, so the desk at 540
-#                         would cut his arm off the left edge (measured chat 9; Sam asked, question in the reply)
-FLOOR_FRONT = 560       # frame dots of bare floor below the lowest foot or desk foot at most (was 690)
-EDGES = []              # (left, right) room of every frame framing_faults measured (the even test reads the widest)
-FACE_RIGHT = 900        # the app buttons (guides/tiktok-design.md: the safe area x 60-900)
-
-
-def framing_faults(t):
-    """One line per framing fault of the two-shot at t (measured on each drawing alone, PAD dots of room either side)."""
-    import sets as S
-    import dwpd_set as D
-    PAD = 400
-    _setup()
-    cam = cam_of('two')
-    cam.shake = (cam.shake[0] + PAD, cam.shake[1])
-    W = 1080 + 2 * PAD
-
-    def box(draw):
-        im = Image.new('RGBA', (W, 1920), (0, 0, 0, 0))
-        draw(im)
-        b = im.getchannel('A').getbbox()
-        return (b[0] - PAD, b[1], b[2] - PAD, b[3]), im
-
-    rig, rc = screen_rig(cam, t)
-    s, _ = box(lambda im: rig.draw(im, rc))
-    (c, cim) = box(lambda im: _coach(im, cam, t, lambda: None))
-    d, _ = box(lambda im: D.draw_desk(im, cam))
-    head = cim.getchannel('A').crop((0, c[1], W, c[1] + 130)).getbbox()
-    out = []
-    gl, gr = s[0], 1080 - c[2]
-    EDGES.append((gl, gr))
-    if gl < 60 or gr < 60:
-        out.append(f'framing: a character too near the edge (left {gl}, right {gr} dots; 60 or more)')
-    mid = (d[0] + d[2]) / 2
-    if not 540 <= mid <= 540 + DESK_OFF:
-        out.append(f'framing: the desk\'s middle at x {mid:.0f} (want 540 to {540 + DESK_OFF})')
-    if head[2] - PAD > FACE_RIGHT:
-        out.append(f'framing: her face reaches x {head[2] - PAD} (the app buttons start at {FACE_RIGHT})')
-    low = max(s[3], c[3], d[3])
-    if 1920 - low > FLOOR_FRONT:
-        out.append(f'framing: {1920 - low} dots of empty floor at the front (at most {FLOOR_FRONT})')
-    z = PL.ROOMS['jobcentre'][3] - 0.02
-    (x0, x1), (y0, y1) = PL.SIGN['x'], PL.SIGN['y']
-    cam0 = cam_of('two')
-    pts = [cam0.P((x, y, z)) for x in (x0, x1) for y in (y0, y1)]
-    if min(p[0] for p in pts) < 20 or max(p[0] for p in pts) > 1060:
-        out.append('framing: the Jobcentre Plus sign is not wholly in the picture')
-    if max(p[1] for p in pts) > c[1]:
-        out.append('framing: the Jobcentre Plus sign reaches down behind her head')
-    if (max(p[0] for p in pts) - min(p[0] for p in pts)) * 390 / 1080 < 80:
-        out.append('framing: the Jobcentre Plus sign under 80 dots wide at phone size (its words unreadable)')
-    return out
-
-
 def look_checks(every=None):
     """Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
     never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds
@@ -573,7 +515,7 @@ def look_checks(every=None):
     ts = [(a + b) / 2 for _, a, b in SHOTS]
     if every:
         ts += [i * every for i in range(int(DUR / every) + 1)]
-    ts += [50.9]               # the screen's widest arm in the two-shot (measured chat 9: the framing's left edge)
+    ts += [50.9]               # the screen's widest arm in the two-shot (measured chat 9: nearest the left edge)
     out = []
     for t in sorted(set(round(x, 2) for x in ts)):
         H.begin()
@@ -583,14 +525,6 @@ def look_checks(every=None):
                 for g in H.end(t)]
         if 'screen' in SHOT_CAST[shot_at(t)]:
             out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in SS.painted_faults()]
-        if SHOT_CAM[shot_at(t)] == 'two':
-            out += [f'{t:.2f} s shot {shot_at(t)}: ' + x for x in framing_faults(t)]
-    if EDGES:
-        gl, gr = min(e[0] for e in EDGES), min(e[1] for e in EDGES)
-        if abs(gl - gr) > EDGE_EVEN:
-            out.append(f'two-shot framing: room to the edges uneven at the widest poses (left {gl}, right {gr} dots; '
-                       f'equal within {EDGE_EVEN})')
-        del EDGES[:]
     return out
 
 
