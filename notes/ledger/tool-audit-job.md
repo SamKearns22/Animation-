@@ -12,11 +12,11 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-02 | pDqe89wL | app | opus | process |  | 1.8 | 6.57 | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
-- 2026-12-02 pDqe89wL (process): 113 steps, history 189k at the end; Claude's words (thinking and writing) 30.7%, tool search 22.8%, messages and reminders 22.6%, start-up reading 10.6%, renders 2.4%, whole-file .py read 2.3%, running checks and tools 2.2%, small shell commands (listing, moving, copying) 1.7%, reading chat records 1.1%, reading notes 1%, reading guides 0.9%, app tools (chats, files sent) 0.7%, edit results 0.6%, page.py 0.3%, pictures 0.1%, tool lookups 0.1%
+- 2026-12-02 pDqe89wL (process): 195 steps, history 269k at the end; messages and reminders 42.9%, Claude's words (thinking and writing) 25.1%, tool search 17.1%, start-up reading 5.3%, renders 1.8%, running checks and tools 1.5%, whole-file .py read 1.3%, small shell commands (listing, moving, copying) 1.1%, reading chat records 0.7%, edit results 0.7%, app tools (chats, files sent) 0.7%, reading notes 0.5%, reading guides 0.4%, pictures 0.2%, page.py 0.1%, tool lookups 0.1%, reading kit code 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
-- 2026-12-02 pDqe89wL (process): new writes 38.4%, carried history 25.9%, Claude's words 23.1%, start-up floor 12.6%. Biggest origins: Claude's words 36.8%, messages and reminders 27.1%, result: tool search 15.9%. Leftover 0%
+- 2026-12-02 pDqe89wL (process): carried history 38.1%, new writes 36.9%, Claude's words 18.8%, start-up floor 6.1%. Biggest origins: messages and reminders 49.8%, Claude's words 29.1%, result: tool search 10.2%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 5% of the film (0.19% of a week over 1 chats: start 0.19, re-learning 0.00; 0.19% a chat; step-1 context re-read is 13% of a chat on average); checked against the app on 1 chats: measured 1.69% vs app 1.80% (-6%).
+A new chat's start and re-learning cost 5% of the film (0.19% of a week over 1 chats: start 0.19, re-learning 0.00; 0.19% a chat; step-1 context re-read is 11% of a chat on average); checked against the app on 1 chats: measured 3.47% vs app 1.80% (+93%).
 - 2026-12-02 pDqe89wL: step-1 context 41k; first real work at step 20 (0.19% of a week); read before it: notes/tool-audit-findings.md 2.2k, notes/tool-audit-job.md 2.1k, guides/job-packs.md 0.4k
