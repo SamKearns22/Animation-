@@ -51,16 +51,22 @@ just the legs. If the plan covers the refusal, say so to Sam.
   turned_heads_for_anyone, window_seen_through: not this job; name them to Sam); DWP'd sheet, seated test and
   people sheet 0 pixels differ; last 5 freeze check ok (GTA 'LOOK' at 0.4 = a fast chase frame; ok at 0.25 and
   0.7); freeze count not risen. 'posted' dates added to the films' record (last 5 + Halo No-No).
-- Next (chat 3, Opus high): stage 2 = lift each borrowed piece in list B into a kit file with a kit name (pixel for
-  pixel, kittest each), cut the loaders, then B and the old sides of the switches (people.BEFORE_*, acting.BEFORE_MOVES_KIT,
-  sitting's moves.seated, people_turned.FAITHFUL, faces' mouth channel) -> store. DWP'd's legs: its own chat first.
-  Then stage 3 (list C, guides, notes, pictures), then the guards (searches skip store/, refusal, start-up check, rule).
+- Stage 2 begun (3 Dec): the template no longer loads mossad.py (it drew nothing) nor mossad_audio.py; the template,
+  voices.py and signoff.py take sound from audiokit.py (the rest of mossad_audio + burnham_film.load copied word for
+  word). Hidden fault found and fixed: subtitles.draw took the picture's scale from burnham.py, so captions came out
+  half size at the top once Burnham was not loaded (now: the picture's own scale). Kittests (kittests_store.py):
+  audiokit_same_as_mossad_audio, new_film_kit_loads_no_old_film, caption_scale_without_old_film. Proof: template's 4
+  frames + cast sheet identical; DWP'd identical; the 11 tests reaching the change pass but places_from_a_description,
+  which fails the same way on the unchanged copy after 7 others in one run (test order; already broken).
+- Next (chat 3, Opus high): the rest of stage 2 = list B's other borrowed pieces (limbs -> peepee/cryminister; people
+  -> Blessed's cast/sets; places -> Remakes/Blessed sets; ed.INK; subtitles -> press_secretary; the kittests' old-film
+  test subjects), each lifted pixel for pixel with a kittest; then B and the switches' old sides -> store. Then stage 3,
+  then the guards. The 13 + 1 already-failing kit tests: name to Sam; not this job.
 - Named, not this job (logs only): claude/wizardly-fermi-27yl91 claude/optimistic-hopper-u0w6tg claude/r16-floor-all
   claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
   claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now (he may stop any part of the list).
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- Sam (2 Dec, 23:25 GMT): "set reminder to restart this work at 3:30am on whatever chat it is on": chat 2 holds a
-  timer (best effort; no scheduler tool). Whichever chat holds the work at 03:30 GMT restarts it.
+- Sam's 3:30am restart reminder (2 Dec): the timer was lost when the chat's computer restarted; Sam restarted at 05:30.
 - For Claude: bite 86, 13, 19; the import map + list scripts are re-made in a few steps from list A/B's method line.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
