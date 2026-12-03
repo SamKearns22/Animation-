@@ -4534,6 +4534,589 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-03",
+   "chat": "0bd3ac1b",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.25,
+   "src": "estimate",
+   "sid": "session_01U3pKR3ASizexoyLFmsHEYw",
+   "steps": 100,
+   "hist_k": 182,
+   "kinds": {
+    "film-file search": 10.2,
+    "tool search": 13.0,
+    "whole-file .py read": 2.7,
+    "page.py": 0.6,
+    "pictures": 6.0,
+    "reading chat records": 4.7,
+    "reading kit code": 1.5,
+    "running checks and tools": 2.0,
+    "small shell commands (listing, moving, copying)": 3.6,
+    "tool lookups": 0.3,
+    "app tools (chats, files sent)": 1.1,
+    "Claude's words (thinking and writing)": 36.1,
+    "start-up reading": 15.9,
+    "messages and reminders": 2.2
+   },
+   "calls": {
+    "film-file search": 16,
+    "tool search": 35,
+    "whole-file .py read": 3,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 12,
+    "other": 33
+   },
+   "split": {
+    "usd": 4.5699,
+    "total": 4.5699,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 29.8,
+     "Claude's words": 26.6,
+     "new writes": 24.6,
+     "start-up floor": 19.0
+    },
+    "origins": {
+     "Claude's words": 43.3,
+     "start-up floor": 19.0,
+     "result: other": 10.2,
+     "result: tool search": 9.4,
+     "result: pictures": 8.0,
+     "result: film-file search": 6.8,
+     "messages and reminders": 2.6,
+     "result: page.py": 0.4,
+     "result: whole-file .py read": 0.3
+    },
+    "named": {
+     "thinking": 19.8,
+     "start-up reading (rules, tools, first files)": 19.0,
+     "writing code": 14.3,
+     "reading chat records": 8.0,
+     "looking at pictures": 8.0,
+     "commands": 7.3,
+     "start-up and handover tools": 7.0,
+     "reading film code": 5.6,
+     "messages to Sam": 1.9,
+     "reading kit code": 1.8,
+     "background-job notices": 1.4,
+     "running checks and tools": 1.2,
+     "reading notes": 1.2,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "the app's notices and reminders": 0.8,
+     "app tools (chats, files sent)": 0.6,
+     "tool lookups": 0.5,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "git and saving": 0.2,
+     "reading guides": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 8,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "source/handover.py",
+      0.8,
+      0.0187
+     ]
+    ],
+    "base_pct": 16.4
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 1,
+     "miss": 9,
+     "after show": 6
+    },
+    "other": {
+     "shared:handover.py": 7,
+     "film notes": 7,
+     "shared:house_look.py": 1,
+     "other": 10,
+     "guides": 1,
+     "shared:sets.py": 1,
+     "shared:paperlook.py": 2,
+     "shared:humancheck.py": 1,
+     "shared:kittests_houseline.py": 2,
+     "shared:screencheck.py": 2,
+     "shared:plainwords.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      16606
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKR2kYZEjpSQjNC83g9b --film dwpd 2>",
+      "",
+      3989
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/dwpd.md notes/*.md",
+      "paper filter\\|paper look\\|paper texture",
+      "",
+      31
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/*.py guides/film-quality-rules.md",
+      "NOT CARRIED",
+      "",
+      835
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "NOT CARRIED",
+      "",
+      881
+     ],
+     [
+      5,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 340,396p source/handover.py",
+      "",
+      3017
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "paper\\|house look",
+      "",
+      834
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/house_look.py source/dwpd.py notes/dwpd.md",
+      "def for_sam",
+      "",
+      267
+     ],
+     [
+      12,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "def for_sam",
+      "",
+      74
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "^- \\*\\*Sam, 3 Dec (permanent",
+      "",
+      825
+     ],
+     [
+      14,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "NOT CARRIED|UNANSWERED|Checks:|FREEZE",
+      "",
+      964
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "those lines don't exist\\|those lines don",
+      "",
+      28
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/ledger/sam/jnc83g9b.md",
+      "those lines don",
+      "",
+      971
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "clear barrier",
+      "",
+      31
+     ],
+     [
+      19,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "seamless",
+      "",
+      772
+     ],
+     [
+      20,
+      "other",
+      "shared:handover.py",
+      "notes/dwpd.md source/handover.py",
+      "NOT CARRIED|^Checks: handover",
+      "",
+      462
+     ],
+     [
+      21,
+      "film",
+      "miss",
+      "source/dwpd_plan.py",
+      "TWO\\b\\|TWO =\\|look\\|eye\\|fov\\|sign\\|window\\|notice",
+      "",
+      1095
+     ],
+     [
+      22,
+      "film",
+      "miss",
+      "source/dwpd_plan.py",
+      "sed -n 1,84p source/dwpd_plan.py",
+      "",
+      5830
+     ],
+     [
+      23,
+      "film",
+      "miss",
+      "source/dwpd_set.py source/dwpd.py",
+      "sign\\|notice\\|SIGN\\|NOTICE",
+      "",
+      3461
+     ],
+     [
+      24,
+      "film",
+      "miss",
+      "source/dwpd_set.py",
+      "sed -n 60,175p source/dwpd_set.py",
+      "",
+      6593
+     ],
+     [
+      25,
+      "film",
+      "miss",
+      "source/dwpd.py source/screencheck.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      637
+     ],
+     [
+      26,
+      "film",
+      "miss",
+      "source/dwpd.py",
+      "T\\['\\|^TAKE\\|^RISE =",
+      "",
+      3038
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "cd source && python3 -c \" import dwpd as F print(F.SHOTS); print(F.T) for t in (",
+      "",
+      389
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "safe",
+      "",
+      31
+     ],
+     [
+      31,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/tiktok-design.md",
+      "app-safe\\|safe area",
+      "",
+      672
+     ],
+     [
+      32,
+      "film",
+      "miss",
+      "source/dwpd.py",
+      "sed -n 241,250p source/dwpd.py && cat > /tmp/claude-0/s/036050722574/scratchpad/",
+      "",
+      2801
+     ],
+     [
+      34,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "^class Cam",
+      "",
+      1804
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/036050722574/scratchpad/c9/orbit.py <<'EOF' import sys, ma",
+      "",
+      417
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/036050722574/scratchpad/c9/meas.py <<'EOF' import sys; sys",
+      "",
+      525
+     ],
+     [
+      37,
+      "film",
+      "miss",
+      "source/dwpd*.py source/dwp_screen.py source/screencheck.py source/views.py sourc",
+      "shake",
+      "",
+      414
+     ],
+     [
+      38,
+      "film",
+      "miss",
+      "source/sets.py source/dwpd.py source/dwpd_set.py source/dwpd_note.py",
+      "def visible",
+      "",
+      512
+     ],
+     [
+      41,
+      "film",
+      "after show",
+      "guides/tiktok-design.md source/dwpd.py notes/dwpd.md",
+      "caption\\|subtit\\|KEEP_CLEAR\\|HOOK",
+      "",
+      1972
+     ],
+     [
+      47,
+      "film",
+      "after show",
+      "source/dwpd.py source/screencheck.py",
+      "def screencheck\\|def look_checks",
+      "",
+      2200
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/0bd3ac1b-ba85-56b9-8fa3-4cc2efb5f5b5/tas",
+      "",
+      42
+     ],
+     [
+      59,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      1697
+     ],
+     [
+      61,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "def sendgate",
+      "",
+      3253
+     ],
+     [
+      62,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "sed -n 31,37p source/paperlook.py; python3 -c \" import sys; sys.path.insert(0,'s",
+      "",
+      330
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "paper_look_on_every_render",
+      "",
+      298
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests_houseline.py",
+      "source/kittests_houseline.py source/kittests*.py source/watcher.py",
+      "paper_look_on_every_render",
+      "",
+      5569
+     ],
+     [
+      66,
+      "other",
+      "shared:kittests_houseline.py",
+      "source/kittests_houseline.py source/kittests.py",
+      "^@test",
+      "",
+      135
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "scan.py",
+      "",
+      1
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/0bd3ac1b-ba85-56b9-8fa3-4cc2efb5f5b5/tas",
+      "",
+      42
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "notes/huang.md notes/*.md notes/kittest-stamps.tsv",
+      "red\\|huw_closed\\|disgraced_animatic3",
+      "",
+      2862
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "kittests:|FAIL",
+      "",
+      248
+     ],
+     [
+      85,
+      "film",
+      "after show",
+      "source/dwpd_plan.py",
+      "python3 - <<'EOF' f='source/dwpd_plan.py'; s=open(f).read() old=\"\"\"TWO = dict(po",
+      "",
+      658
+     ],
+     [
+      92,
+      "film",
+      "after show",
+      "source/dwpd_plan.py",
+      "TWO = ",
+      "",
+      840
+     ],
+     [
+      94,
+      "other",
+      "shared:screencheck.py",
+      "source/screencheck.py",
+      "__main__",
+      "",
+      373
+     ],
+     [
+      95,
+      "other",
+      "shared:screencheck.py",
+      "source/screencheck source/screencheck.py notes/dwpd.md",
+      "python3 source/screencheck",
+      "",
+      120
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/dwpd.py guides/tiktok-design.md",
+      "python3 - <<'EOF' f='source/dwpd.py'; s=open(f).read() anchor=\"def look_checks(e",
+      "",
+      136
+     ],
+     [
+      98,
+      "film",
+      "after show",
+      "source/dwpd.py",
+      "def look_checks",
+      "",
+      470
+     ],
+     [
+      100,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/claude-0/s/036050722574/scratchpad/c9/reply.txt <<'EOF' It comes from",
+      "",
+      16
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
