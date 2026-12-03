@@ -24,7 +24,9 @@
 - Sign moved left and up above her head (PL.SIGN x 0.75-2.35, y 2.15-2.6), north windows end at 0.55 (were 1.0);
   readable at phone size. Screen single: the window now ends a little earlier behind the glass divider.
 - dwpd.framing_faults + look_checks (built; not yet proved on the old framing: Sam stopped the run to ask why every
-  note gets a check; question put to him, answer pending: 1 checks only for faults that can recur, 2 every note, 3 none).
+  note gets a check). Sam, 3 Dec: "Yes, do one for now. And we will have a look at the what Sam sees rule later":
+  for now a new check only for a fault that can come back in other shots or films; a one-off note is fixed and
+  written in the notes. Rule text not changed yet (he will look at it later). The framing check stays (built).
 - Paper look gate built (Sam's S7 extension): humancheck.paper_faults refuses a still for Sam with no paper look
   (names with diagram/chart/plain-ok pass); kittest paper_look_on_pictures_for_sam passes.
 - Shared-code kit tests (limbs.install): only huw_closed_mouth_level and disgraced_animatic3_beats red, both red before
