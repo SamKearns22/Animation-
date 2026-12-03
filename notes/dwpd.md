@@ -1,19 +1,24 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 9, 3 Dec)
-- **Rules that bite next:** 5 (physical: the note never passes through a hand, the desk or the bin wall), 74 (acting rows), 41.
-- **Done chat 9:** two framing notes (10% closer, moved right/down, sign moved); paper-look send gate + kittest; kit
-  tests (no new reds). Sam: no Hook Text this film; new checks only for faults that can recur ("Chat 9" below).
-- **Next (chat 10, Sonnet, Sam's ask "as much of that work as possible on Sonnet"):** first re-run screencheck and
-  `dwpd.py looks` on the closer framing; then her half of the note ("Chat 9: first jobs" from "Next (chat 9" on;
-  "The note move: plan"), he sits back; then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR (captions only, no
-  Hook Text), SHOT_MARKS, brief ticks, pose looks; then offer the animatic (a piece beyond Sonnet: say so, to Opus).
-- **Needs Sam:** none. **Open rule requests:** "Seeing like Sam" point 2, later (Sam). **Cost:** 14.7% of 15% before chat 9.
-- **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
-  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny.
-- **Read:** the Build pack; "Chat 9", "Chat 9: first jobs", "The note move: plan", "Chat 8" (Chats 4-7 in notes/archive/dwpd-notes.md). **For Claude:** dwpd_note.py
-  (state, held_quad, set_pick), dwpd.screen_state, dwp_screen.Rig, views.hands_onto, dwpd.framing_faults, PL.TWO shift.
+## Where things stand (handover, chat 10, 3 Dec, Sonnet)
+- **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
+  Her half is built (dwpd_note.reach/hand_at/free_state, dwpd._coach_pose): her right hand reaches (chair rolls in
+  ROLL_TAKE 190 units, lean 22: the arm was 60-130 dots short at lean 29 alone), pinches the far-right corner on
+  "thank", he lets go (RELEASE), the sheet hangs and swings (pendulum), carried to the bin, let go at DROP, falls
+  and is hidden below the bin's rim; her hand goes back to the keys. Her hand is pasted over the sheet (hand mask).
+  Helper drawings sit inside `dwpd._quiet` so the hand check never reads them.
+- **Weak spot, to look at full size first:** the bin is BEHIND the desk's near edge from the two-shot camera, so from
+  DROP-0.5 s her hand and the sheet's top are hidden by the desk; only the sheet's foot shows below the edge going in
+  (drawn before the desk). If Sam finds the drop unclear: move the bin (set dressing, not the shot) to where it is seen
+  (her left, towards the camera) and use her left hand; that is more work. Not yet seen by Sam.
+- **Next (chat 11, Sonnet):** look at frames 47.0-50.6 s at full size (sheet in the hand at the pinch, swing, the drop,
+  the chair's roll against the desk leg and her feet); then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR
+  (captions only), SHOT_MARKS, brief ticks, pose looks; then pre-flight and offer the animatic. Not run yet: kit tests
+  on the shared changes (`kittests.py --touching limbs.install`).
+- **Needs Sam:** none yet. **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,
+  claude/r16-floor-deny.
 
 ## Chat 9 (3 Dec): Sam's framing notes, the paper-look gate
 - Framing (Sam, 3 Dec): two-shot camera kept at Sam's angle, moved in the picture (dwpd_plan.TWO shift 105 right,
