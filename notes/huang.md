@@ -1,10 +1,17 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 4; chat 5 next: Opus, medium, Sam's pick of the hair)
-- Sent Sam three versions of the rebuilt hair (animations/huang-hair-three-versions.jpg: 1 close to the photos,
-  2 pushed, 3 bold); asked him to pick one, and question 2 again (1 the screenplay, 2 keeping finished films safe
-  from later drawing-code changes). His pick becomes the film's cut (facehouse_c CAST: cut='swept_side', '_b' or
-  '_c'), then cast v6 (hairfit.cast_sheet) for his Y/N, then refreeze (frozen.py freeze huang).
+## Where things stand (3 Dec, end of chat 4; chat 5 next: Opus, high effort, cover the bare patches)
+- Sam on the three versions (animations/huang-hair-three-versions.jpg): "These are pretty good! Notice that there
+  are parts of the head where the hair doesn't cover. But there's a lot of good things here" (note 25). No pick yet.
+- Chat 5: (a) find every bare patch, as a viewer, in every view of all three versions (my reading, to check: from
+  the side, a big skin wedge between the hairline and the ear: no hair above and in front of the ear, no sideburn;
+  from behind and the back three-quarter, skin beside and above the ears); (b) a check that would have caught it
+  (skin showing where his photos have hair: over the ear tops, in front of the ears, behind them), catching all
+  three current versions; (c) fix the cut's edge on the sides (hair3d 'swept_side' edge and edge_side; keep his
+  right temple's bare corner, which the photos show), all three versions; (d) six hair/face kit tests green,
+  frozen.py freeze huang; (e) send the three again with the paper look (hairfit.versions_sheet), ask Sam's pick
+  (my pick 2) and question 2 again (1 the screenplay, 2 keeping finished films safe from later drawing-code
+  changes). Then his pick becomes the film's cut and cast v6. Estimate: about 2% of a week.
 - Chat 4 built (notes 21-24): the rebuilt cut, hairfit.cut_points and kittest hair_reads_as_his_cut (catches v5 on
   all four points), the outline test loosened to a guard (Sam's Y), flat dark areas on hair (tones), the three-version
   sheet (hairfit.versions_sheet), the lesson notes/learn/hair-in-satire/lesson.md. Six hair/face kit tests green;
@@ -122,6 +129,12 @@
    (hair3d._pushed). The hair finder (_hair_px) now knows the shaded grey (it missed it, and the outline read wrong).
    Answers the NOT CARRIED message of chat 3 ("from searching the internet, describe Jensen Huang's haircut"):
    note 20 holds the description; the web has no write-up of his cut.
+
+25. Sam on the three versions (3 Dec): "These are pretty good! Notice that there are parts of the head where the
+   hair doesn't cover. But there's a lot of good things here." Why nobody saw it: the checks treated a bare temple
+   as a goal (his right temple) and nothing looked for skin where his hair should be (over and in front of the
+   ears, the sides behind them); my look was at the hair's shape, not at what the head shows around it. Fix in
+   chat 5 (Where things stand).
 
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
