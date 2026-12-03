@@ -39,20 +39,30 @@ Do not delete or move anything before Sam's Y on the plan. Posted films must sti
 Sam has an open question there: Y = build the refusal of the old seated legs now, then the torn top of the legs; N =
 just the legs. If the plan covers the refusal, say so to Sam.
 
-## Where things stand (chat 2 ends, 3 Dec; branch claude/tool-audit-chat2, also on the main line)
-- Done: THE ONE LIST notes/tool-audit-list.md (plain: notes/tool-audit-list-plain.md, sent). Stage 1: 55 old-film files
-  + regress.py -> store/ (store/REGISTER.md), their 13 kit list rows + 8 catalogue entries; proof: kit tests same
-  before/after, DWP'd and last 5 the same. Posted dates in the films' record. Stage 2 begun: template/voices/signoff
-  load no old film (audiokit; the caption-scale fault fixed); 3 kittests in kittests_store.py. Detail: findings, "Chat 2".
-- Next (chat 3, Opus high): rest of stage 2 (list B: limbs, people, places, ed.INK, subtitles->press_secretary, the
-  kittests' old-film subjects; then B + the switches' old sides -> store), stage 3, then the guards.
-- Needs Sam: whether to run the full kit check now (Y/N); the 14 kit tests already failing (13 + places order clash).
+## Where things stand (chat 3 ends, 3 Dec; branch claude/tool-audit-chat3, also on the main line)
+- Done (chat 3): stage 2's lifts that new films and the posted films' own files touched: the places kit (setparts.py),
+  limbs, subtitles (audiokit.syllable_beats), sound and ink for Milburn, Patriots 5 and GTA, the lying and horse test
+  people (testpeople.py), GTA's sea and fire (seascape.py, fxsprites.py), Milburn's gunfire (flashes.py); 11 old-film
+  files + 2 tryout cuts + 4 kit rows -> store. 9 kittests added in kittests_store.py. Proof: every picture the same
+  (58 sets, 20 lying panels, horse frames, 13 GTA, 8 Milburn, 4 each of 5 posted films live, DWP'd 3 sheets); last 5
+  ok; freeze count fell (20 -> 8). Detail: findings, "Chat 3".
+- Next (chat 4, Opus high): the Blessed bench together with the switches' old sides (store the old sides; bench tests
+  -> saved pictures of the kit's own 'blessed' drawing; tell Sam the Lost line); patriots5_cast's jacket (lift with
+  its own pen); the catalogue tiles and the kit tests' old-film subjects (old_film() from the store, or a kit subject);
+  then the rest of B -> store; then stage 3, then the guards. Why each is held: findings, "Chat 3", last bullet.
+- Needs Sam: nothing new. The already-failing kit tests: see the full run (findings, "Chat 3").
 - Named, not this job: DWP'd's arm_faults in dwp_screen.py (the DWP'd chat's own "move to shared" stop, 3 Dec: that chat
-  settles it); branches claude/kit-test-marks claude/nice-goodall-jm95e6 claude/wizardly-fermi-27yl91
+  settles it; this chat's start stopped on it and went on by Sam's job order, "DWP'd's arm_faults stop belongs to the
+  DWP'd chat: do not move it"); branches claude/kit-test-marks claude/nice-goodall-jm95e6 claude/wizardly-fermi-27yl91
   claude/optimistic-hopper-u0w6tg claude/r16-floor-all claude/r16-floor-deny claude/trusting-babbage-a1n892
-  claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9.
+  claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9
+  (logs, rule marks and settings from other chats: theirs to merge).
+- Sam, 2 Dec 23:25: "Please set reminder to restart this work at 3:30am on whatever chat it is on" (set then; the
+  reminder was lost when the chat's computer restarted; Sam restarted the work at 05:30: closed) and "Continue for the
+  time being" (chat 2 continued: closed).
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: bite 86, 13, 19; the import map: findings "Method" + list A/B; Sam's 3:30 timer was lost in a restart.
+- For Claude: bite 86, 13, 19; the import map: findings "Method" + list A/B; scratch tools (closure, lift by name)
+  are re-made in a few lines with ast.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).

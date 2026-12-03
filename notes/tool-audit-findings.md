@@ -114,3 +114,58 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
 - Sam's 3:30am restart reminder (2 Dec): the timer was lost when the chat's computer restarted; Sam restarted at 05:30.
 - For Claude: bite 86, 13, 19; the import map + list scripts are re-made in a few steps from list A/B's method line.
 
+
+## Chat 3 (3 Dec): what was done, in full
+- Lifted into kit files, word for word (each with a kittest in kittests_store.py; each proven the same to the pixel):
+  - `setparts.py` (new): Remakes' and Blessed's set helpers (mix, dk, Level, blob, wob, quad, leaf_marks, clump, sign,
+    gavel_block, gavel). The places kit (places, places_outside/_parts/_rooms/_tables) now loads it. The gavel no longer
+    reads Blessed's own GAVEL_LIFT (only Blessed's film set it; the kit's `lifted` param is the kit's way). Proof: 58
+    set pictures (every view of the 5 described films, all layers, two moments) identical. Kittest
+    setparts_same_as_the_films.
+  - `limbs.py`: the October tryouts that drew The Patriots 3 and Cry Minister (still, animatic, parts, cryminister)
+    cut out to store/source/limbs_trials.py; the kit part untouched.
+  - `audiokit.syllable_beats` (from press_secretary._syllable_beats): subtitles.py loads no film. Kittest
+    syllable_beats_same_as_press_secretary (31 beats on two real takes).
+  - Sound for the posted films' own files (milburn, milburn_voice, patriots5): audiokit instead of mossad_audio /
+    burnham_film (already proven the same by audiokit_same_as_mossad_audio). Ink colour for gta_cars, gta_rehearse,
+    milburn_forest, milburn_props, milburn_sets: ink.INK instead of ed.INK (the same value).
+  - `testpeople.py` (new): plain test people (Poker Mon's P1, LADY, MAGNATE; Ad-Vanced Notice's Vance; Bingo Bingo's
+    Zack) for lying.py and mounts.py. Proof: 20 lying panels, 4 horse frames identical. Kittest
+    testpeople_same_as_the_films.
+  - lying_flat's Job I sheet (`sheet`): it drew Vance through Ad-Vanced Notice's cast file, whose loading swaps in that
+    film's own torso, arm and head drawing (views.arm, torso_view, head_view, person, TURNED_HEADS; turnhead.PEOPLE);
+    with plain kit Vance it lost his own turned head and beard. So it went to the store whole
+    (store/source/lying_flat_sheet.py: draws the identical picture); the lying drawing in lying_flat.py untouched.
+  - `seascape.py` (new): Flying Whales' sea (paint and all it needs, whale.Cam); `fxsprites.py` (new): its fire,
+    smoke, lumps and pieces sprites (whale.Sprite). gta_opener and gta_rehearse load them; gta_shots58's unused
+    Prepper cast dropped (its only effect on load was an arm hook that passes everyone else through). Proof: 13 GTA
+    frames (opening and chase) identical. Kittest seascape_and_fxsprites_same_as_flying_whales. Kit list rows for the
+    sea and the effects now point at the kit files.
+  - `flashes.py` (new): Prepper's flash and tracer with the pen they drew through (burnham's, at the full-size scale;
+    a film at another scale passes `pen=`). milburn_forest loads it. Proof: 8 gunfire frames identical. Kittest
+    flashes_same_as_prepper.
+- Moved to the store (store/REGISTER.md rows): cryminister, walker, deck_the_halls, flying_whales_opener/_paths/_rig/
+  _sound/_under/_wreck, rap, sam (11 files nothing current reaches, by import or by name), limbs_trials,
+  lying_flat_sheet, and 4 Flying Whales kit list rows. Kittests lifted_kit_loads_no_old_film, stored_files_out_of_reach;
+  `old_film()` in kittests_store.py loads a film's file from source/ or, once stored, from the store (tests only).
+- Proof for the whole chat: freeze count fell (kit files loading a film file 20 -> 8; old films the people kit reaches
+  39 -> 34; baseline lowered); last 5 from their saved copies ok (GTA 'LOOK' at 0.4 again, the fast chase frame; ok at
+  0.25 and 0.7); DWP'd sheet, seated test and people sheet 0 pixels differ; the full kit tests before and after: see
+  "Where things stand".
+- Why the rest of B could not move yet (78 files left in source/): (1) the Blessed bench: people.replicate,
+  places.replicate/picture, acting's Blessed host compare the kit with Blessed's own frames, and ~10 kit tests use it
+  (people_from_a_description, places_from_a_description, moves_from_the_acting_list, rough_of_every_new_thing,
+  round_page, facehouse_walliams_kit_person, board_gate_refusals, move_to_shared_catches_film_fixes,
+  _moves_same_as_blessed). It holds the Blessed, Remakes, Newsdesk, MidTerminal, Patriots 3/4, Prepper, Traitors,
+  Shocking, Ad-Vanced Notice and Press Secretary casts in. It is tied to the switches' old sides: Blessed matches the
+  kit only because of BEFORE_DEFAULTS/SEX/SEATED/BODY/POOL/BOB 'blessed'. So the two go together: store the old sides
+  and turn the bench tests into saved-picture tests of the kit's own drawing of the 'blessed' description (Lost: the
+  live comparison with Blessed's frames; the last scores go in each test's description). (2) The catalogue's picture
+  tiles of old films' pieces (prepper, poker_mon, traitors, shocking, newsdesk, power_crime, islamocommunism,
+  midterminal, ad_vanced_notice sets/casts). (3) Kit tests using old films as subjects (kittests_drawing: patriots3 x6,
+  remakes; kittests_faces: AdVN cast x3, remakes, shocking; kittests_health: midterminal, protest_tiers, blessed;
+  kittests_running: terfwarts, ad_vanced_notice, patriots3_cast, AdVN street; kittests_houseline: power_crime, whale;
+  kittests_handovers: patriots4_cast, protest_tiers_cast; kittests: burnham, whale). Cheapest honest route: they load
+  the stored copy through old_film(); converting each to a kit subject is better where the test is about the kit.
+  (4) patriots5_cast wears patriots3_cast's jacket (a 173-line closure on burnham and views: lift with its own pen, as
+  flashes did). (5) Stage-3 tools that load B: ai_tells_lab, reel/series, checks (Yuletide 3D), mounts' Zack done.
