@@ -9,7 +9,9 @@ trials: named here, not merged.
 - [x] 1. Every kit-test red gets one word (source/kitmarks.py, notes/kittest-marks.tsv): real / out-of-date / known
   (owner, 7 days). Unmarked or overdue reds stop the handover; known ones print as one KNOWN line. See Details.
 - [x] 2. head_moves_not_comic, early_move_size: caught a real break in the move-size check (blinks, 29 Nov); fixed in
-  movesize.py. Left: Brexit Is Done's own small nods: marked known, owner Open Wounds, limit 10 Dec.
+  movesize.py. Brexit Is Done is POSTED (Sam, 3 Dec: "That film is finished"; I had marked its small nods "known,
+  unfinished": wrong, I read its stale notes, not the finished-films list). Tests now accept exactly its five shipped
+  small moves (BREXIT_POSTED_SMALL); both green, marks closed. kitmarks refuses "known" on a finished film.
 - [x] Found: the finder sent "head-bob" to the new bob haircut (bob3d.py); fixed in page.py; marked real, closed.
 - [ ] 3. Three paperwork tests that guard nothing: put to Sam (questions 1-3); removal only on his Y.
 - [ ] Which of Sam's three accounts this chat is on: asked (question 4); then ledger.py account set LETTER, appcost.
