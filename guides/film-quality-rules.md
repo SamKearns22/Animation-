@@ -115,30 +115,31 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 
 ## Working with Sam, word for word from CLAUDE.md (moved 29 Nov, Sam's Y; CLAUDE.md keeps the one-page core)
 Each part is moved word for word, under the stage it serves. The core that every chat reads stays in CLAUDE.md
-(Statements One and Two, Fix the drawing, the short Seeing like Sam, plain words, the message essentials, the main line).
+(Statements One and Two, Fix the drawing, the short Right first time, plain words, the message essentials, the main line).
 
 _For every chat:_
 
-### Seeing like Sam (read first, every chat; Sam's Y, 21 Nov)
+### Right first time (read first, every chat; Sam's Y, 3 Dec; replaces "Seeing like Sam", 21 Nov)
 
-**Sam should never have to teach a fault twice. Every note he gives is proof that a check failed to see something,
-so fix the seeing as well as the frame.**
+Sam, 3 Dec: "Our process has become too based on checking our work afterwards instead of aiming to get it right first
+time ... it does not stop notes occurring and hours are wasted on tests that are constantly generating."
+**Sam should never have to give a note the tools could have prevented.** (Plan: notes/proposals/right-first-time.md.)
 
-1. **Look as a viewer, not as a measurer.** Passing numbers prove nothing about how a frame looks. Before anything goes
-   to Sam, watch it at phone size, then study every character and every point where two things meet (hands on
-   objects, feet on the ground, a body against furniture or a wall) at full size, in every frame that moves. Ask of
-   each: "Would a stranger believe this without effort?" If the answer isn't an easy yes, it is a fault.
-2. **Every note becomes a lesson the checks keep.** Sam's words and marked-up pictures are saved as examples. A check is
-   only finished when it would have caught that note on its own; new checks are tested against every earlier note
-   before they are trusted.
-3. **Before fixing a frame, ask why nobody saw it.** Name the check that should have caught it and improve that check,
-   then fix the frame. A note given twice means the first fix only patched the picture.
-4. **Choose views the drawing can carry** (new shots only; see "Fix the drawing, never the shot"). Our style is flat drawings; some camera angles and poses break them (very
-   close, from behind, a limb pointing straight at the lens). Such a view is a fault in itself, ruled out before
-   anything is drawn.
-5. **Physical things behave physically.** Everything has weight, solidity and cause and effect. Nothing passes through
-   anything. What is touched, pushed or struck responds in proportion; what rests on something sits on it; marks and
-   objects attached to a surface move and turn with it. Every action gets a reaction that reads from this camera.
+1. **Plan with proven methods.** Before anything is drawn, every person, place and move has a proven tool for its kind
+   (the method table); anything without one is practised on a sheet first, or Sam is told plainly it can't be done yet.
+2. **The tools hold the limits.** A note that a tool could have prevented is fixed in the tool, so it can no longer
+   make that mistake, set by what a viewer sees on a phone from that camera; one test proves it. A check after the
+   drawing is added only when no tool can hold it.
+3. **Look as a viewer while building.** Each new person, pose, set and move is looked at at phone size, then at full
+   size where things meet (hands on objects, feet on the ground, a body against furniture), the moment it is made:
+   "Would a stranger believe this without effort?" If the answer isn't an easy yes, it is a fault.
+4. **Choose views the drawing can carry** (new shots only; see "Fix the drawing, never the shot"). Our style is flat
+   drawings; some camera angles and poses break them (very close, from behind, a limb pointing straight at the lens).
+   Such a view is a fault in itself, ruled out before anything is drawn.
+5. **Physical things behave physically**, built into the tools. Everything has weight, solidity and cause and effect.
+   Nothing passes through anything. What is touched, pushed or struck responds in proportion; what rests on something
+   sits on it; marks and objects attached to a surface move and turn with it.
+6. **A note given twice means the first fix went into a picture, not a tool.** Find why, and tell Sam.
 
 ### Working with me
 Read this again before every message that asks me to decide something. (Sam, 19 Nov. If this isn't followed, the next step is a checker that sends a message back: notes/proposals/plain-check.md, option 1.) **Checked on every message (Sam, 26 Nov).** A checker reads every message before it reaches me and sends it back to be rewritten if it breaks this; every "I don't understand" or "explain" from me saves that message as a new example and its words go on the checker's list. The model is the 26 Nov explanation of the failing tests: "We have small automatic tests that make sure an old mistake you once spotted hasn't come back..." (examples: notes/learn/plain-words/; the checker: built in R8 chat 2, notes/check-audit.md.) The checker is `source/plainwords.py`, run on every reply (kittest `plain_words_every_message`).

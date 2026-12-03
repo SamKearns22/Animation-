@@ -18,17 +18,19 @@ or avoid a fault, even if the view is hard to draw. If a view seems not to work,
 project would need to learn** to draw that shot or movement well (a new way of drawing, a tool, a reference, a test),
 and start learning it; only then, if it still can't be done, ask Sam, with any alternative as a numbered question.
 
-# Seeing like Sam (read first, every chat; Sam's Y, 21 Nov)
+# Right first time (read first, every chat; Sam's Y, 3 Dec; replaces "Seeing like Sam")
 
-**Sam should never have to teach a fault twice. Every note he gives is proof that a check failed to see something,
-so fix the seeing as well as the frame.** In short (the full five points are in the rulebook, "Working with Sam"):
+**Sam should never have to give a note the tools could have prevented. Aim to get it right while thinking, building
+and drawing, not to catch it afterwards.** In short (the full six points are in the rulebook, "Working with Sam"):
 
-1. **Look as a viewer, not as a measurer.** Phone size first, then every character and every meeting point at full
-   size, in every frame that moves; anything short of an easy yes is a fault.
-2. **Every note becomes a lesson the checks keep.** A check is finished only when it would have caught that note.
-3. **Before fixing a frame, ask why nobody saw it.** Improve that check, then fix the frame.
+1. **Plan with proven methods.** Every person, place and move has a tool known to work for its kind before drawing;
+   otherwise practise it first, or tell Sam plainly it can't be done yet.
+2. **The tools hold the limits.** A note a tool could have prevented is fixed inside the tool; an after-the-event
+   check only when no tool can do it.
+3. **Look as a viewer while building.** Each new piece at phone size, then full size where things meet, when it is made.
 4. **Choose views the drawing can carry** (new shots only): no view the flat style breaks.
-5. **Physical things behave physically.** Weight, solidity, cause and effect; nothing passes through anything.
+5. **Physical things behave physically**, built into the tools: weight, contact, cause and effect.
+6. **A note given twice means the first fix went into a picture, not a tool:** find why, and tell Sam.
 
 # Working with me
 

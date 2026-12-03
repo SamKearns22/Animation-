@@ -1,4 +1,4 @@
-# Right first time (Sam, 3 Dec): proposal, for Sam's Y
+# Right first time (Sam, 3 Dec): Sam's Y to the plan (1) and the rule (2), 3 Dec
 
 Sam: "Our process has become too based on checking our work afterwards instead of aiming to get it right first time.
 I believe this is due to the way the 'See as Sam does' rule is structured. This is not fit for function as it does not
@@ -46,3 +46,21 @@ Right first time (Sam, 3 Dec). Sam should never have to give a note that the too
 4. Choose views the drawing can carry (new shots only). (unchanged)
 5. Physical things behave physically, built into the tools: weight, contact, cause and effect. (unchanged in aim)
 6. A note given twice means the first fix went into a picture, not a tool: find why, and say so.
+
+## Sam's answers (3 Dec)
+1. Y: step 0 in a fresh chat. 2. Y: the rule is in CLAUDE.md, the rulebook (old wording in guides/rule-history.md);
+guides/fix-pack.md step 4 now says prevent in the tool first.
+3. Sam, on the ~300 checks that never recorded a catch: "The question to be answered are 'could this be useful in the
+future' and 'can this be integrated into the Right First Time tool'? If the answer is n then get rid of them."
+Reading used: each check is asked both; Y to integrating -> its limit moves into the tool (step 1's list); Y only to
+future use -> kept as a backup (named why); N to both -> removed. One message to Sam with the removals grouped, each
+group with a Lost line, before deleting (CLAUDE.md: anything taken away gets a Lost line).
+
+## The next chat (step 0 and the check sort; Opus high; process work)
+Read: CLAUDE.md; guides/job-packs.md "A tool job"; this file. Data: Sam's saved notes (notes/ledger/sam/, each film's
+notes table "should have caught" column); notes/checks/cards.tsv (317 checks, kind, file, faults on record); the
+kit-test stamps (notes/kittest-stamps.tsv, seconds per test). Do: (a) sort the four films' notes into the four
+kinds, with counts; (b) answer Sam's two questions for every check, in one table, by kind and file (not one chat
+step per check); (c) send Sam one plain message: the note counts, the order of work for step 1, the removal groups
+with Lost lines; (d) on his Y, remove and run the kit tests touching what goes. Estimate 1-2% of a week (a) and
+about 2% (b-d).
