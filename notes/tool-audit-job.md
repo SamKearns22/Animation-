@@ -3,6 +3,9 @@
 Sam's words: "run an audit of all of our in-use tools and to find all of our files and tools and processes that are
 no longer in use. That job then needs to make a plan on how to systematize that data so that we only use our most
 up-to-date tools and the rest can't be accidentally searched for."
+Sam, 2 Dec (18:30): "It needs to cover the entirely of our project from its inception without breaking anything."
+Sam, 2 Dec (18:34), on the last 5 films: "Anything past that previously, I don't care." (so the 37 older films need
+not redraw from live code; they keep their saved copies and videos; things are still moved, never deleted).
 
 Kind: a tool job (process work: costed on its own line, not against any film's 15%). Opus, high effort (design).
 Read: CLAUDE.md; guides/job-packs.md "A tool job"; this file. Earlier audits to build on, not redo:
@@ -36,23 +39,29 @@ Do not delete or move anything before Sam's Y on the plan. Posted films must sti
 Sam has an open question there: Y = build the refusal of the old seated legs now, then the torn top of the legs; N =
 just the legs. If the plan covers the refusal, say so to Sam.
 
-## Where things stand (chat 1 ends, 2 Dec; branch claude/tool-audit-chat1, also on the main line)
-- Sam: "Y all" (2 Dec) to the store plan, and "Mark Patriots 5 as complete and posted": done (bookmarked, drafts cleared,
-  notes archived; Huwbris's record now lists its full video). Both redraw from saved copies and match. Estimate checked.
-- Sam's standing change (2 Dec): only the last 5 posted films must redraw (from saved copies); new films never touch old
-  ideas or code. Last 5 (rolling, Sam 2 Dec): Patriots 5, Huwbris, Open Wounds, Grand Theft Autism, Milburn. NOT Halo No-No: posted
-  30 Oct; its 19 Nov save was a re-finish (I took save dates as posting dates). Registry needs a 'posted' date.
-- Next (chat 2, Opus high): finish the survey (guides section by section, notes, 130 proposals, mounts/sizes/compare/
-  housestyle, the kit list's 69 shared rows) into ONE list, notes/tool-audit-list.md (use / store, what replaced it,
-  why); send Sam its plain version as a file (he may stop it); then stage 1 of the moves (older films' code and their
-  kit-list rows) with the proof (kittests pass; DWP'd draws the same; last 5 freeze check ok). Later chats: stage 2 (old
-  sides of the six switches; Patriots 5 posted, so BEFORE_BODY goes too), stage 3 (unused shared files, guides,
-  pictures, notes), then the guards (finders skip the store, refusal on load, start-up check, the rule + its check).
+## Where things stand (chat 2 ends, 2 Dec; branch claude/tool-audit-chat2, also on the main line)
+- Done: claude/bare-seated-body-kit merged. THE ONE LIST: notes/tool-audit-list.md (A-H, the stages); Sam's plain
+  version sent as a file (notes/tool-audit-list-plain.md). Main finding: the template still loads mossad, mossad_audio,
+  burnham_film; voices/signoff, people, places, limbs, gta/milburn load old films' code (list B, 88 files).
+- Stage 1 done: 55 older-film files + regress.py -> store/source/; 13 kit list rows + 8 catalogue entries ->
+  store/guides/kit-catalogue-stored.md; store/REGISTER.md. Proof: kit tests before and after the move the same: 301 pass, the same 13 fail (already failing on the
+  main line before the move: acting_at_milburn_standard, checks_follow_the_drawing, claude_md_sentences_never_lost,
+  disgraced_animatic3_beats, early_move_size, head_moves_not_comic, head_moves_sized_from_distance,
+  huw_closed_mouth_level, movers_never_meet_head_on, nod_reads_on_screen, side_by_side_out_of_reach,
+  turned_heads_for_anyone, window_seen_through: not this job; name them to Sam); DWP'd sheet, seated test and
+  people sheet 0 pixels differ; last 5 freeze check ok (GTA 'LOOK' at 0.4 = a fast chase frame; ok at 0.25 and
+  0.7); freeze count not risen. 'posted' dates added to the films' record (last 5 + Halo No-No).
+- Next (chat 3, Opus high): stage 2 = lift each borrowed piece in list B into a kit file with a kit name (pixel for
+  pixel, kittest each), cut the loaders, then B and the old sides of the switches (people.BEFORE_*, acting.BEFORE_MOVES_KIT,
+  sitting's moves.seated, people_turned.FAITHFUL, faces' mouth channel) -> store. DWP'd's legs: its own chat first.
+  Then stage 3 (list C, guides, notes, pictures), then the guards (searches skip store/, refusal, start-up check, rule).
 - Named, not this job (logs only): claude/wizardly-fermi-27yl91 claude/optimistic-hopper-u0w6tg claude/r16-floor-all
   claude/r16-floor-deny claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc
-  claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now.
+  claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9. Needs Sam: nothing now (he may stop any part of the list).
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: bite 86, 13, 19; merge claude/bare-seated-body-kit (live, 2 Dec) first; recorder: findings "Method".
+- Sam (2 Dec, 23:25 GMT): "set reminder to restart this work at 3:30am on whatever chat it is on": chat 2 holds a
+  timer (best effort; no scheduler tool). Whichever chat holds the work at 03:30 GMT restarts it.
+- For Claude: bite 86, 13, 19; the import map + list scripts are re-made in a few steps from list A/B's method line.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
