@@ -50,9 +50,9 @@ FEELINGS = {
     # big is the pop's top, never held (S1 1+2+5+26). The stare stops at 0.5 (Sam's Patriot notes: "far too big").
     'startled': [dict(brow_up=0.04, wide=0.2),
                  dict(brow_up=0.07, wide=0.4, corners=-0.3),
-                 dict(brow_up=0.09, wide=0.5, mouth='v:O')],
-    # (chat 3, said plainly: the mouths are lip-sync shapes and none is a dropped jaw; the round 'oh' is the
-    # nearest, a gasp. 'AI' and 'E' show teeth in a smile shape: they read as a laugh or a grin.)
+                 dict(brow_up=0.09, wide=0.5, jaw=0.8)],
+    # (chat 3: the mouths were lip-sync shapes and none a dropped jaw; big had the round 'oh'. Chat 5: the shared
+    # face's dropped jaw (faces.Jaw, jaw=), a gasp: the chin drops, an upright oval, the top teeth's edge.)
     # pleading: inner brow ends UP (worried), eyes open and ON the person, corners down or the mouth a little open.
     # Not sad: eyes open and level, never down (README 5).
     'pleading': [dict(frown=-0.05, brow_up=0.015, wide=0.1, corners=-0.4),
@@ -82,7 +82,9 @@ FEELINGS = {
     # A shouting mouth (corners dragged down, both rows of teeth) is a thing to learn, with startled's dropped jaw.)
     'furious': [dict(frown=0.12, wide=0.15, squint=0.3, corners=-0.6),
                 dict(frown=0.14, wide=0.25, squint=0.4, corners=-1.1),
-                dict(frown=0.14, wide=0.3, squint=0.5, corners=-1.6)],
+                dict(frown=0.14, wide=0.3, squint=0.5, jaw=0.9, shout=1.0)],
+    # (chat 5: big is the shout at last: the jaw dropped, the top lip drawn up off the top teeth, the lower lip
+    # pulled down off the bottom row, the corners dragged down: faces.Jaw with shout=1.)
     # hopeful: brows up a little, inner ends slightly up, eyes open and on the person, a small closed smile starting.
     # Not pleading: the corners go UP. Clear = Huw's 'coaxing' ("each word, hopeful": passed) with corners to read.
     'hopeful': [dict(brow_up=0.03, frown=-0.008, corners=0.25, wide=0.05),

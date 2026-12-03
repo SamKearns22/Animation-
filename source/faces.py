@@ -170,11 +170,162 @@ class Face:
         k = 1.0 - 0.38 * self.tq if u < 0 else 1.0 - 0.1 * self.tq     # the far side (our left) narrows
         return self.cx + 0.2 * self.tq * H + u * H * k
 
+    jaw = None          # acting chat 5: a Jaw (the dropped jaw) moves everything under the lips down; None at rest
+
     def __call__(self, u, v):
-        return (self.x(u), self.top + v * H)
+        return (self.x(u), self.top + (v + (self.jaw.dy(u, v) if self.jaw else 0.0)) * H)
 
     def pts(self, uvs):
         return [self(u, v) for u, v in uvs]
+
+
+# ---- The open jaw (acting learning chat 5, 3 Dec): startled's dropped jaw and furious's shout, front and turned.
+# Learnt from real faces (Openverse photos, notes/learn/acting-library/photos/CREDITS.md): the jaw is a hinged bone,
+# so dropping it moves the chin, the lower teeth and the lower lip down together, and the face gets LONGER (the chin
+# and the jaw's outline move, the cheeks stretch); the top teeth and the upper lip stay with the skull. A gasp
+# (surprise, S1 AU26/27): a narrow upright oval, lips soft, only the top teeth's edge. A shout (anger, S1 AU10+16+
+# 20+26): the upper lip drawn up off the top teeth, the lower lip pulled down off the bottom row, the corners dragged
+# down and out, a squarer opening about as wide as the closed mouth, the tongue low.
+# Channels: sp['jaw'] 0..JAW_TOP (1: the chin drops JAW_DROP face heights) and sp['shout'] 0..1 (0 the gasp's soft
+# oval, 1 the shout's lips drawn back). The drop is one field (Jaw.dy) used by every point drawn on the face, front
+# (Face) and turned (turnhead.TurnFace), so the outline, a beard, stubble and the mouth all move as one jaw.
+JAW_DROP = 0.15        # the chin's drop at jaw 1 (face heights): 36 frame dots on a medium shot's face, 72 close
+JAW_TOP = 1.3
+
+
+def _smooth(t):
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+class Jaw:
+    """The dropped jaw as a field: dy(u, v) face heights down for a point drawn at (u, v). Above the lips' meeting
+    line nothing moves; just under it the lower lip drops with the mouth's opening shape (full in the middle, none at
+    the corners: they stay joined); further down it eases into the bone's drop (the whole chin; the jaw's sides less,
+    as the bone turns on its hinge under the ear; nothing past the face's edge: hair, ears)."""
+
+    def __init__(self, L, sp, mw=None):
+        s = max(0.0, min(1.0, sp.get('shout', 0.0)))
+        self.d = JAW_DROP * max(0.0, min(JAW_TOP, sp.get('jaw', 0.0)))
+        self.s = s
+        self.ohw = (mw if mw is not None else L['mw']) / 2 * (0.52 + 0.4 * s)   # the opening's half width (a gasp
+        #                                                       narrows to an upright oval; a shout is the mouth's width)
+        self.p = 0.55 - 0.3 * s                                                 # 0.55 an oval, 0.25 squarer
+        self.cdn = 0.02 * s + self.d * (0.22 + 0.18 * s)   # the corners come down as the jaw opens: a gasp's to a
+        #         round oval (level corners hung the opening from a flat bar), a shout's dragged down (the top lip an
+        #         arch over a box)
+        self.l13, self.deep = L['lip13'], L['lip17'] + 0.06
+        self.fe, self.jc = L['fw'] * 0.5, L['jw'] * 0.25
+
+    def opening(self, u):
+        g = 1 - (u / self.ohw) ** 2
+        return g ** self.p if g > 0 else 0.0
+
+    def bone(self, u):
+        """The jaw turns on its hinge under the ear: the chin (middle) drops most, the jaw's corners (the sides) least,
+        evenly in between (a smoothed step bulged the turned jaw into a pouch, chat 5's own look)."""
+        a = abs(u)
+        k = 1 - 0.75 * min(1.0, a / self.fe)
+        return k * max(0.0, 1 - (a - self.fe) / 0.03) if a > self.fe else k
+
+    def line(self, u):
+        """Where the lips meet (face heights): level, or bent down to the dragged corners. Nothing above it drops
+        (the shout's top lip hung down at the corners in hooks while the field started at the level line)."""
+        g = 1 - (u / self.ohw) ** 2
+        return self.l13 + self.cdn * (1 - max(0.0, g))
+
+    def dy(self, u, v):
+        b = self.line(u)
+        if not self.d or v <= b:
+            return 0.0
+        t = _smooth((v - b) / (self.deep - b))
+        o = self.opening(u)
+        return self.d * (o + (self.bone(u) - o) * t)
+
+
+def _ring_out(loop, thick):
+    """Each point of a closed loop pushed outwards (away from the loop's middle side) by its own thickness."""
+    n = len(loop)
+    area = sum(loop[i][0] * loop[(i + 1) % n][1] - loop[(i + 1) % n][0] * loop[i][1] for i in range(n))
+    sgn = -1.0 if area > 0 else 1.0
+    out = []
+    for i, (x, y) in enumerate(loop):
+        (x0, y0), (x1, y1) = loop[i - 1], loop[(i + 1) % n]
+        tx, ty = x1 - x0, y1 - y0
+        d = math.hypot(tx, ty) or 1.0
+        out.append((x - sgn * ty / d * thick[i], y + sgn * tx / d * thick[i]))
+    return out
+
+
+def open_mouth(p, f, L, sp, lip_c):
+    """The open mouth on a dropped jaw (Jaw above), drawn in the face's own (u, v) so the jaw's field opens it and
+    the turned face's frame wraps it round the head. Inside, teeth and tongue are placed on screen between the lips'
+    inner edges, so nothing spills outside the opening; the lips are a band round the opening, fullest in the middle
+    (a lip pushed straight down stood off the upright sides of a shout as spikes, chat 5's own look)."""
+    jw = f.jaw if getattr(f, 'jaw', None) else Jaw(L, sp)
+    s, l13, ohw = jw.s, L['lip13'], jw.ohw
+    cdn = jw.cdn                                     # the corners dragged down (shout): the top lip an arch
+    raise_ = 0.01 + 0.017 * s                        # the upper lip lifted off the top teeth (a gasp: their edge)
+    dark, teeth, tongue = (70, 26, 30), (248, 248, 242), (196, 90, 96)
+    us = [ohw * k for k in np.linspace(-1, 1, 25)]
+
+    def g(u):
+        return max(0.0, 1 - (u / ohw) ** 2)
+
+    def top_in(u):
+        return l13 + cdn * (1 - g(u)) - raise_ * g(u) ** 0.5
+
+    def bot_in(u):
+        return l13 + 0.0015 + cdn * (1 - g(u)) + 0.01 * s * g(u) ** 0.5
+
+    hu = (f(0.0, 0.5)[1] - f(0.0, 0.0)[1]) * 2       # the face's height on screen (person units)
+    n = len(us)
+    T = _no_fold([f(u, top_in(u)) for u in us])
+    Bt = _no_fold([f(u, bot_in(u)) for u in us])
+    rest_y = [f(u, l13 - 0.0005)[1] for u in us]     # where the top teeth's edge sits (the skull's: never drops)
+    loop = T + Bt[::-1][1:-1]
+    up_t = [hu * (0.015 - 0.007 * s) * g(u) ** 0.4 for u in us]                    # the upper lip's fullness
+    lo_t = [hu * (0.034 - 0.018 * s) * g(u) ** 0.5 for u in us]                    # the lower lip's (none at the
+    #                                                   corners: a corner stood out past the mouth as a flap)
+    ring = _ring_out(loop, up_t + lo_t[::-1][1:-1])
+    p.poly(ring, lip_c, INK, 1.4)                    # both lips (unsmoothed: smoothing put points on the corners)
+    p.poly(ring[:n] + T[::-1], dk(lip_c, 0.86), None)                               # the upper lip a shade darker
+    p.poly(T + Bt[::-1], dark, None)
+
+    # Inside, each part is a stretch of the column from the top lip's edge (T) to the bottom lip's (Bt) at the same
+    # place, so it can never leave the opening (a turned shout's teeth poked out past the far corner, chat 5).
+    def at(i, k):
+        k = min(1.0, max(0.0, k))
+        return (T[i][0] + (Bt[i][0] - T[i][0]) * k, T[i][1] + (Bt[i][1] - T[i][1]) * k)
+
+    def k_y(i, y):                                   # the share of column i down to screen height y
+        h = Bt[i][1] - T[i][1]
+        return (y - T[i][1]) / h if h > 1e-6 else 1.0
+
+    mid = [abs(u) < ohw * 0.7 for u in us]           # the tongue: a low hump on the floor's middle
+    tg = [at(i, k_y(i, Bt[i][1] - hu * (0.03 + 0.005 * s) * g(us[i]) ** 0.5 * mid[i])) for i in range(n)]
+    p.poly(tg + Bt[::-1], tongue, None)
+    tt = [at(i, k_y(i, rest_y[i] + hu * 0.004 * s)) for i in range(n)]      # the top teeth, down to their own edge
+    p.poly(T + tt[::-1], teeth, None)
+    if s > 0.05:                                     # the bottom row: the lower lip pulled down off it (shout)
+        lt = [at(i, max(k_y(i, tt[i][1]), k_y(i, Bt[i][1] - hu * 0.022 * s * g(us[i]) ** 0.3))) for i in range(n)]
+        p.poly(lt + Bt[::-1], teeth, None)
+    p.line(T + Bt[::-1] + T[:1], INK, 2.0)
+
+
+def _no_fold(pts):
+    """A turned mouth's far half folds back on itself round the cheek: from the middle out, each point no nearer the
+    middle (across the screen) than the one before."""
+    c = len(pts) // 2
+    out = list(pts)
+    for step in (-1, 1):
+        i = c
+        while 0 <= i + step < len(out):
+            x0, (x1, y1) = out[i][0], out[i + step]
+            if (x1 - x0) * step < 0:
+                out[i + step] = (x0, y1)
+            i += step
+    return out
 
 
 def outline_uv(L, chin_w=0.36, crown=-0.17):
@@ -256,6 +407,8 @@ def nose(p, f, L, skin):
 
 def lips(p, f, L, sp, lip_c, fx_my):
     """Closed lips at the measured width and fullness; talking shapes from mouths.draw (the series' lip sync)."""
+    if sp.get('jaw', 0.0) > 0:                      # acting chat 5: the dropped jaw's open mouth (open_mouth)
+        return open_mouth(p, f, L, sp, lip_c)
     fx, my = fx_my
     mw, l0, l13, l17 = L['mw'], L['lip0'], L['lip13'], L['lip17']
     smile = sp.get('smile', 0.0)
