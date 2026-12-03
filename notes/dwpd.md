@@ -24,6 +24,43 @@
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,
   claude/r16-floor-deny.
 
+## Chat 14 (3 Dec, account B, Sonnet): Sam's two sound files
+- Sam sent a paper scrunch and a paper-into-bin sound (kept as sounds/dwpd/crunch.mp3 and bin-toss.mp3). Wired in
+  dwpd.PAPER_FX: the scrunch plays over the crumple (CRUMPLE_T, from 0.5 s into the file), the toss's first thump lands
+  just after DROP. Voice-over-bed check passes. Animatic 3 (Sam's chat 13 notes plus these sounds) rendering to
+  animations/dwpd-animatic3.mp4; the screen's acting check was cut off by the usage limit and still needs a run.
+
+## Chat 13 (3 Dec): Sam's notes on animatic 2
+Sam's words: "Look at the paper pass frame by frame and you'll see irregularities. Make sure the paper is firmly in
+her hand and she's sat fully back before she looks him dead in the screen and crumples it and chucks it hard in the
+bin. A pause whilst she stares hard at him. Then her final line. The 'you have cookies' correction isn't strong
+enough, it's not noticeable that he's hopeful. Really have him look up, his arms dropping a bit. This bin is
+clipping through the bottom of the chair -- why not noticed?"
+- Paper pass, irregularities found frame by frame: (1) her hand fell 86 dots short of the corner at the take, so the
+  sheet slid out of his hands to meet her; (2) the sheet turned from held to hanging by blending its corners, so it
+  went edge-on (a line) and floated beside her hand for two frames; (3) it swung on a pendulum while carried; (4) it
+  crumpled in 0.4 s while still out at arm's length. Fixed: she leans 30 (was 22), her chair rolls 420 (was 280), he
+  pushes it out to her (TAKE_LEAN 38, was 30): 8 dots short now, inside her drawn hand. The sheet stays stiff in her
+  fist (dwpd_note._gripped: its held shape, corner in her fingers, tipping part way down), comes back with her as she
+  sits fully back (dwpd.BACK, lean 3, chair back), she looks at him (LOOK_AT), crumples it in her fist over 0.6 s
+  (draw_crumple: the outline pulled in and buckled, never see-through), winds up by her head and throws it hard down
+  into the bin on DROP without looking at it. Hard stare (eyes on him, brows down: HARD_FROWN 0.12; 0.45 and 0.2 drew
+  the near brow into the nose line) through the 1.4 s pause and her last line; she types only after it.
+- Cookies: the tip back was 9 degrees (from 20 in to 11 in: still leaning in). Now 48: from 20 in to 28 back in
+  0.35 s, arms sinking 60% of the way to the lap. A lift in the chair as well was tried: his thighs left the seat
+  and passed behind it (no).
+- Bin: it stands nearer the camera than her chair but was painted first, so the chair's feet were painted over it.
+  Why nobody saw it: the shared clipping check (cover.py) records only scenery the standard scenery painter draws; this
+  film's bin is drawn by its own code (sets.draw_parts), so the check never knew the bin existed (it saw only her
+  body, arms and head). The full-size looks in chats 11-12 looked at the hand and the drop, never at the bin's foot.
+  Fixed the seeing: sets.draw_parts(..., cover_name=NAME) records the pieces at their real depth; kittest
+  bin_in_front_of_chair fails on the old order and passes now. Fixed the frame: the bin is drawn after her in the
+  two-shot (BIN_LAST). Lesson for other films: name every own-drawn prop with cover_name so the check sees it.
+- Lost: none. Added: her chair rolls further in for the take; she sits back further than at the keys (3 degrees
+  against 9) for the stare.
+- Acting list rows changed by Sam's note: 11 coach (takes it, sits back, looks at him, crumples, throws hard), 12 coach
+  (stares hard at him through the pause and the line; typing only after), 8 screen (looks up, arms sink).
+
 ## Chat 9 (3 Dec): Sam's framing notes, the paper-look gate
 - Framing (Sam, 3 Dec): two-shot camera kept at Sam's angle, moved in the picture (dwpd_plan.TWO shift 105 right,
   180 down; cam_of reads 'shift'). Measured over every two-shot frame: his widest arm 85 dots from the left (seated 99),
@@ -230,12 +267,12 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 6 | screen | 5: single | turned to her | small shrug, palms out | "problem" |
 | 7 | coach | 6: single | monitor; same pace all through | typing, no mime | "cookie" |
 | 7 | screen | 6: off camera, the two-shot at 9 shows it | sags back in the chair over the line | - | - |
-| 8 | screen | 7: close-up: the sad beat | turned to her | leans right in (6), both hands open, pleading; quiet and sincere | "very" |
+| 8 | screen | 7: close-up: the sad beat | turned to her | leans right in (6), both hands open, pleading; quiet and sincere; on "You have cookies?" looks right up (tips well back), arms sinking a bit (Sam, 3 Dec) | "very", "cookies" |
 | 9 | coach | 8: single | ONE look at the screen on "Mr .Gov", then back to the monitor | typing | "Gov" |
 | 10 | screen | 9: two-shot | turned to her | holds the note out across the desk, both hands, tips in | "note" |
-| 11 | coach | 9: two-shot | monitor, never looks at the note | takes it by one corner, finger and thumb; drops it in the bin | "thank you" |
+| 11 | coach | 9: two-shot | monitor while she takes it; then looks him dead in the screen (Sam, 3 Dec) | takes it firmly, sits fully back, crumples it, chucks it hard in the bin without looking | "thank you" |
 | 11 | screen | 9: two-shot | - | arms drop | the drop |
-| 12 | coach | 9: two-shot | monitor; flat | one more burst of typing | "journal" |
+| 12 | coach | 9: two-shot | a pause staring hard at him, then the line still staring (Sam, 3 Dec) | still; types only after the line | "journal" |
 | 12 | screen | 9: two-shot | - | still, slumped back | - |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)

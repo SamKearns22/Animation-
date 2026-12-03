@@ -8,6 +8,7 @@ MAP
                      row left un-keyed
   legs_gap_see_through() the gap between the screen's shins stays open (Sam, 3 Dec; solid_seat.painted_faults)
   shoulder_cap_seen() .. the coach's shoulder caps are caught (handcheck.cap_faults) and gone (Sam, 3 Dec)
+  bin_in_front_of_chair() the bin nearer than her chair is drawn over it, and the cover sees it (Sam, 3 Dec)
 """
 from kittests import test
 
@@ -109,3 +110,21 @@ def shoulder_cap_seen():
     caps = lambda got: {s for s, k in got if k == 'cap'}       # noqa: E731
     ok = caps(old) == {'L', 'R'} and caps(mid) == {'R'} and not now
     return ok, f'old: {sorted(old)}; memory fixed only: {sorted(mid)}; now: {sorted(now) or "clean"}'
+
+
+@test
+def bin_in_front_of_chair():
+    """DWP'd (Sam, 3 Dec: "This bin is clipping through the bottom of the chair -- why not noticed?"). The bin stands
+    nearer the camera than the coach's chair but was painted first, so the chair's feet were painted over it; the
+    cover never saw the bin (a film's own set piece, drawn by sets.draw_parts, was not recorded). The cover must now
+    flag the old order (bin first) on the two-shot, and pass the drawing now (bin after her)."""
+    import cover
+    import dwpd as F
+    keep = set(F.BIN_LAST)
+    try:
+        F.BIN_LAST.clear()
+        was = [f for f in cover.cover_faults(F, [52.0], pool=False)[0] if 'bin' in f]
+    finally:
+        F.BIN_LAST.update(keep)
+    now = [f for f in cover.cover_faults(F, [52.0], pool=False)[0] if 'bin' in f]
+    return bool(was) and not now, f'old order caught: {was[:1] or "no"}; now: {now or "clean"}'

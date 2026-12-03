@@ -25,15 +25,15 @@ break; eyelines and holds per shot; every sound effect (what, when, needed by); 
 Rows: KNOWN or NEW, priced from notes/ledger (template: notes/_template.md).
 
 First line: about 40% of this estimate is unmeasured (the tower of men, the boat walk with legs, the climb onto the
-bunk, the religious clothes have no past cost); the rest is from Brexit Is Done's and Milburn's stage rows in
-notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
+bunk, the religious clothes have no past cost); the rest is from Open Wounds' and Milburn's stage rows in
+notes/ledger/. Honest risk: Open Wounds ran 1.4x and Grand Theft Autism 2x over their estimates, both on moves.
 
 | thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|
 | The Patriot, redesigned | KNOWN once the sister chat pushes (patriots3_cast PATRIOT, new style) | front, side, behind, three-quarter; balaclava, PP badges | cast | 0 here (sister chat's own cost) | - | |
 | 7 more PP men (Nick and six) | NEW: crowd-pack or made-up house heads with balaclava=True (shared, facehouse_d) and neck_c; untested on a crowd | must read as 8 different men at phone size | cast | 1 | Milburn sets/props rows (people-file variants) | |
 | Islamic religious clothes over the outfits (skull caps, checked headscarves, robes, beads) | NEW outfit extras | worn over balaclava and jacket; front and side; turn with the body | cast | 1 | unmeasured | |
-| Danny Tommo (real person) | NEW likeness (face tool from Sam's photos) | front, side, from behind (shot 6), seated slumped, standing on the bunk | cast | 1.5 | Brexit Is Done cast row (3 likenesses, 9.5 planned): about a third | |
+| Danny Tommo (real person) | NEW likeness (face tool from Sam's photos) | front, side, from behind (shot 6), seated slumped, standing on the bunk | cast | 1.5 | Open Wounds cast row (3 likenesses, 9.5 planned): about a third | |
 | Two prison officers | KNOWN (story/blessed-people.txt officer, guard2) | front and side, eyes that track | cast | 0.2 | known | |
 | Cell, evening, moonlight: front, side, up at the grate, from behind Danny | KNOWN pieces (places kit prison cell: barred window, bed, brick) in new views | one plan, 4 cameras; window above the cot; night light | sets | 1 | Milburn sets 1.8 | |
 | Outside the cell wall at night (brick wall, the grate, ground), close-up through the grate | NEW view from the same plan | the tower stands against it; the grate seen both sides | sets | 0.8 | unmeasured | |
@@ -44,10 +44,10 @@ notes/ledger/. Honest risk: Brexit Is Done ran 1.4x and Grand Theft Autism 2x ov
 | Patriot's big hand gestures, swaying at the grate | KNOWN (pose gallery: flapping, pointing) | seen through bars from behind Danny | moves | 0.3 | known | |
 | Guards' eyes following right to left; the stare at each other | KNOWN (face kit gaze keys) | pupils only, then heads turn | moves | 0.2 | known | |
 | The Patriot startles | KNOWN (acting kit 'start') | inside the boat, arms jump | moves | 0.2 | known | |
-| Shot board | KNOWN (rough.py board) | 11 shots | board | 1 | Brexit Is Done board 2 | |
+| Shot board | KNOWN (rough.py board) | 11 shots | board | 1 | Open Wounds board 2 | |
 | First animatic | KNOWN | | animatic1 | 0.5 | Milburn 0.4 | |
 | Notes rounds (two) | | | round | 2 | Milburn round 2.6 | |
-| Final and posting | KNOWN | | final | 1 | Brexit Is Done final 1 + post 2, halved for a shorter film | |
+| Final and posting | KNOWN | | final | 1 | Open Wounds final 1 + post 2, halved for a shorter film | |
 | **Total** | | | | **15.4** | | |
 
 Rehearsal clips first (rule 8): the swaying tower, the boat walk, the climb onto the bunk: 2-3 s practice clips each,

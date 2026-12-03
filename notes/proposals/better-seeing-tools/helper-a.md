@@ -2,7 +2,7 @@
 Yes: the Facts line "a second flat-colour copy of each frame ... could be drawn by the same code" names one remedy, and the list of outside tools (motion measuring, cut-out models, pose finders) names three more. Weighed below, not assumed.
 
 ## Results
-- Brexit Is Done: 15 notes, 7 repeated; 62.76% of a week spent against a 52% estimate and the 15% aim (notes/ledger/brexit-is-done.md).
+- Open Wounds: 15 notes, 7 repeated; 62.76% of a week spent against a 52% estimate and the 15% aim (notes/ledger/brexit-is-done.md).
 - Of the seven notes Sam gave on 26 Nov (notes/brexit-is-done.md, Notes table), five are about motion or contact, not about a single still: 19 (hands hover over chair arms), 22 (pounce too quick to read), 23.1 (nods and lean grown comic: "THIS IS A MAJOR ERROR"), 23.3 (Kemi's arm path on "backwards"), 23.4 (wolves and guests swap who is in front while running). Four are marked "seen before". The other two (20, 21) are about likeness.
 - What each "should have caught" line says: 23.3 "no check looks at the in-between frames of a gesture"; 22 nothing measured how long an action holds (readtime.py built after); 23.1 the size check had a floor set "from a sheet, never from the films Sam passed"; 23.4 the order check merged four guests under one name and was skipped under Override (same file).
 - Chat 36 animatic: 9 picture-check flags, mostly meant overlap when looked at (notes/proposals/check-knows-intent.md). That route is already being decided there; this proposal does not repeat it.
@@ -25,7 +25,7 @@ Every seeing aid works one instant at a time: stills, sheets, critique packs, th
 Chosen: 5, then 2, then 3, each on its own yes.
 
 ## Proposal
-**Learn (changes nothing; Sonnet; about 2% of a week, unchecked):** collect every motion or contact note from the last two films (Brexit Is Done 13, 19, 22, 23.1, 23.3, 23.4, plus the earlier film's from its notes and archive). For each note, rebuild the moment from the code as it was then (git), and make four views: (a) motion strip, (b) track plot (path, speed, size), (c) flat-colour copy, (d) one outside pose finder, only if it installs; if not, say it cannot be tried here. A fresh helper who has not seen the note judges each view cold: fault seen, yes or no. Add five moves Sam passed to count false alarms. The result is a table of caught and missed per view. This gives the numbers to beat.
+**Learn (changes nothing; Sonnet; about 2% of a week, unchecked):** collect every motion or contact note from the last two films (Open Wounds 13, 19, 22, 23.1, 23.3, 23.4, plus the earlier film's from its notes and archive). For each note, rebuild the moment from the code as it was then (git), and make four views: (a) motion strip, (b) track plot (path, speed, size), (c) flat-colour copy, (d) one outside pose finder, only if it installs; if not, say it cannot be tried here. A fresh helper who has not seen the note judges each view cold: fault seen, yes or no. Add five moves Sam passed to count false alarms. The result is a table of caught and missed per view. This gives the numbers to beat.
 
 **Change 1 (own yes):** the view that caught the most becomes a shared tool. Expected is the motion strip, added by code to every movement clip and critique pack (`final --small --span` and critique.pack), never by a chat choosing to. It is advice only and never blocks requested work (rule 93). To beat: it catches at least 5 of the 6 saved notes cold, with at most 1 false alarm on the passed moves. About 2% of a week once, then about 0.2% a film (unchecked).
 

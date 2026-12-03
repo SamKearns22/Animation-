@@ -1,0 +1,4 @@
+{
+  "_why": "Sam, 24 Nov, 27 Nov and 3 Dec: 'that film is named Open Wounds'. A film whose file label (the name its files carry) is not its title. Messages to Sam and the kit-test marks use the title; plainwords.py stops a message that uses an old name.",
+  "brexit-is-done": {"title": "Open Wounds", "old": ["Brexit Is Done", "brexit-is-done", "brexit_is_done", "the Brexit film"]}
+}

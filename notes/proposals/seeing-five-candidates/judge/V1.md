@@ -7,7 +7,7 @@ Yes: the Facts close with the chat's own pick ("1 first, then 2; 3 only after a 
 - Candidate 1 already half exists: the hand check redraws each flat person alone with sleeves and hands in key colours and stacks them in drawing order (source/handcheck.py header). It covers only views.person people, not the steep-camera 3D bodies or older films' figures (same header).
 - Candidate 5: no video-watching model in this setup; Claude reads stills only (problem file; nothing in the record contradicts it).
 - The critic bench (source/critbench.py, notes/critic-bench.tsv, 20 rows) holds only Blessed and Remakes cases: no movement cases, so no way of seeing has ever been scored on Sam's motion notes. That gap is the main finding.
-- Cost so far: Brexit Is Done spent 63.56% against a 52% estimate, 15 notes, 7 repeated (notes/ledger/brexit-is-done.md). How many of those 15 were motion or contact: unchecked.
+- Cost so far: Open Wounds spent 63.56% against a 52% estimate, 15 notes, 7 repeated (notes/ledger/brexit-is-done.md). How many of those 15 were motion or contact: unchecked.
 - Chat 36: 9 picture flags, 3 looked at, mostly meant crowd overlap (problem file; check-knows-intent.md).
 
 ## The real decision
@@ -23,7 +23,7 @@ Every look is one instant, and the exact paths the engine computes are never tur
 4. Wait for a video model: honest but leaves Sam's notes as the only motion check.
 
 ## Proposal
-**Learn (changes nothing; Sonnet; about 2.5% of a week, unchecked).** Add movement cases to the critic bench from Brexit Is Done's motion and contact notes (rendered from the commit Sam saw) plus five moves Sam passed. A fresh helper who has not seen the notes scores each candidate cold, by name:
+**Learn (changes nothing; Sonnet; about 2.5% of a week, unchecked).** Add movement cases to the critic bench from Open Wounds' motion and contact notes (rendered from the commit Sam saw) plus five moves Sam passed. A fresh helper who has not seen the notes scores each candidate cold, by name:
 1. Who-is-where colour copy: the hand check's key-colour layers, stacked in order, given for every frame of the move.
 2. Motion tracing: OpenCV frame-to-frame movement on the rendered clip, printed as jumps and vanishings; set beside the same numbers taken straight from the engine, to show which is truer.
 3. Cut-out model: one small exported model run through onnxruntime, if it downloads; tried on old animatic frames and the 3D bodies.

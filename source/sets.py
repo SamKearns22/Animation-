@@ -313,8 +313,18 @@ def blob3(img, cam, p, pts, fill, line=INK, lw=2.0):
         p.poly(hull, fill, line, lw)
 
 
-def draw_parts(img, cam, parts, p=None):
-    """Parts (lists of faces), far to near; within a part its seen faces."""
+def draw_parts(img, cam, parts, p=None, cover_name=None):
+    """Parts (lists of faces), far to near; within a part its seen faces. `cover_name`: the clipping check's cover
+    records the pieces as one thing of that name at their real depth (DWP'd, Sam 3 Dec: "This bin is clipping through
+    the bottom of the chair -- why not noticed?": a film's own set pieces drawn here were never recorded, so a further
+    chair painted over a nearer bin was never judged)."""
+    if cover_name is not None:
+        import cover
+        if cover.REC[0] is not None:
+            ds = [math.dist(q, cam.pos) for part in parts for f in part for q in f.pts]
+            with cover.thing(img, cover_name, min(ds), max(ds)):
+                draw_parts(img, cam, parts, p)
+            return
     p = p or pen(img)
     def dist(part):
         pts = [q for f in part for q in f.pts]

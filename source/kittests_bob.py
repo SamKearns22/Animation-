@@ -3,6 +3,8 @@
 MAP
   bob_face_tipped() her face shows on a tipped turned head (chat 7)
   hair_fits_photos() Huang chat 3 (note 14): his hair traced off the photos and the drawing's laid over it fit
+  hair_reads_as_his_cut() Huang chat 4 (note 20): his cut's four points (tight sides, parting, sweep lines, wedge)
+  hair_covers_the_sides() Huang chat 5 (note 25): no skin where his photos have hair over, in front of, behind the ears
   parting_keeps_its_side() Huang chat 3: a person drawn flipped (turned left) keeps the parting on its own side
   grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
   solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
@@ -136,25 +138,79 @@ def grin_small_same():
 
 @test
 def hair_fits_photos():
-    """Sam on Jensen's cast v4 (3 Dec): "good enough", the hair could be truer (note 14): the photos' hair sweeps up
-    from a side parting and over with a wave, puffs a little above the ears, and its forehead line is higher; ours was
-    an even shell set by eye. Nothing measured the drawn hair against the photos. Now his hair is traced off each photo
-    (hairfit: the photo segmenter's hair, the cartoon's read off the drawing, both laid on one grid by the face
-    finder) and the cut must fit: every photo's outline gap under 0.1 of a face (bridge to chin) and the hairline's
-    under 0.12; the old cut (v4's 'swept_back') must be caught."""
+    """Sam on Jensen's cast v4 (3 Dec): "good enough", the hair could be truer (note 14); his hair is traced off each
+    photo and laid over the drawing's on one grid (hairfit). Chat 4 (Sam on cast v5, note 20, and his Y to the new
+    plan): fitting the outline closely is what made v5 "a little old lady's haircut" (a round cap fills the same
+    outline), and the cartoon head is not his head, so the outline is now a guard against BIG misses only: every
+    photo's outline gap under 0.18 of a face and the hairline's under 0.15. What the hair must read as is
+    hair_reads_as_his_cut. Caught: a cut with half the top's height (a flat cap)."""
     import people as PE
     import hairfit as HF
+    import hair3d
     sp = PE.install(dict(PE.load('huang')))['huang']
 
     def worst(cut):
         sp['kit_house']['cut'] = cut
         g = HF.gaps(sp, 'huang', {})
         return max(v['outline'] for v in g.values()), max(v['hairline'] for v in g.values())
-    new = worst('swept_side')
-    old = worst('swept_back')
-    fits = lambda w: w[0] < 0.1 and w[1] < 0.12   # noqa: E731
+    flat = dict(hair3d.CUTS['swept_side'])
+    flat['top'] = [(w, t * 0.4) for w, t in flat['top']]
+    flat['bumps'] = []
+    hair3d.CUTS['_flat_test'] = flat
+    try:
+        new, old = worst('swept_side'), worst('_flat_test')
+    finally:
+        hair3d.CUTS.pop('_flat_test', None)
+    fits = lambda w: w[0] < 0.18 and w[1] < 0.15   # noqa: E731
     ok = fits(new) and not fits(old)
-    return ok, f'worst outline / hairline gap: now {new[0]:.3f} / {new[1]:.3f}, the old cut {old[0]:.3f} / {old[1]:.3f}'
+    return ok, f'worst outline / hairline gap: now {new[0]:.3f} / {new[1]:.3f}, a flat cap {old[0]:.3f} / {old[1]:.3f}'
+
+
+@test
+def hair_reads_as_his_cut():
+    """Sam on Jensen's cast v5 (3 Dec, note 20): "The hair isn't reading his parting, the swept back look. Instead
+    it is like a little old lady's haircut." Nothing measured what the hair reads as. hairfit.cut_points checks his
+    cut's four points against his front photo: (a) tight sides, (b) the parting shows at phone size, (c) the lines
+    follow the sweep, (d) a wedge with one bare temple. The cut and its two pushed versions must pass all four;
+    v5's cut must fail every one."""
+    import people as PE
+    import hairfit as HF
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    got = {}
+    for cut in ('swept_side', 'swept_side_b', 'swept_side_c', 'swept_side_v5'):
+        sp['kit_house']['cut'] = cut
+        pts, _ = HF.cut_points(sp, 'huang', {})
+        got[cut] = [k[0] for k, (ok, _) in pts.items() if not ok]
+    ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['swept_side_v5']) == 4
+    return ok, 'points failed: ' + '; '.join(f"{c}: {''.join(v) or 'none'}" for c, v in got.items())
+
+
+@test
+def hair_covers_the_sides():
+    """Sam on the three versions of Jensen's rebuilt hair (3 Dec, note 25): "there are parts of the head where the
+    hair doesn't cover". Every check read the hair off the front (outline, the cut's points); from the side a wedge
+    of skin ran from the temple down past the ear, no hair in front of it and little behind. hairfit.bare_patches
+    looks at each drawn view where his photos have hair (over the ear tops, a short sideburn in front, behind them)
+    and flags skin there. All three versions must be clean; chat 4's edge (the sides cut high) must be caught."""
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    got = {}
+    old = dict(hair3d.CUTS['swept_side'])
+    old['edge'] = [(0, -0.25), (14, -0.25), (26, -0.235), (36, -0.21), (44, -0.17), (52, -0.1), (60, 0.0),
+                   (68, 0.12), (76, 0.24), (88, 0.29), (102, 0.31), (118, 0.42), (145, 0.58), (180, 0.64)]
+    old['edge_side'] = [(-60, -0.04), (-48, -0.04), (-40, 0.0), (-31, -0.045), (-22, 0.0), (0, 0.0), (30, 0.03),
+                        (42, 0.12), (54, 0.2), (66, 0.14), (80, 0.04), (95, 0.0), (180, 0.0)]
+    hair3d.CUTS['_sides_high_test'] = old
+    try:
+        for cut in ('swept_side', 'swept_side_b', 'swept_side_c', '_sides_high_test'):
+            sp['kit_house']['cut'] = cut
+            got[cut] = HF.bare_patches(sp)
+    finally:
+        hair3d.CUTS.pop('_sides_high_test', None)
+    ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['_sides_high_test']) >= 3
+    return ok, 'bare places: ' + '; '.join(f'{c}: {len(v)}' + (f' {v[:2]}' if v else '') for c, v in got.items())
 
 
 @test

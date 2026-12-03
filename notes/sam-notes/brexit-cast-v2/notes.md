@@ -1,4 +1,4 @@
-# Sam's notes on the Brexit Is Done cast sheet v2 (23 Nov), word for word
+# Sam's notes on the Open Wounds cast sheet v2 (23 Nov), word for word
 
 - n5 (n5-kemi-body-like-a-mans.jpg, n5-may-body.jpg): "Can I just say...I'm not sure we have female bodies? Kemi's
   body seems much more like a man's. But also, I'm not sure I want to google 'Kemi Badenoch's body' lmao"
