@@ -41,26 +41,20 @@ just the legs. If the plan covers the refusal, say so to Sam.
 
 ## Where things stand (chat 3 ends, 3 Dec; branch claude/tool-audit-chat3, also on the main line)
 - Rules that bite next: 86, 13, 19.
-- Done (chat 3): stage 2's lifts for what new films and the posted films' own files touched: places (setparts.py),
-  limbs, subtitles (audiokit.syllable_beats), Milburn/Patriots 5/GTA sound and ink, lying and horse test people
-  (testpeople.py), GTA's sea and fire (seascape.py, fxsprites.py), Milburn's gunfire (flashes.py); 11 old-film files
-  + 2 tryout cuts + 4 kit rows -> store; 9 kittests (kittests_store.py). Proof: every picture the same (58 sets, 20
-  lying, horse, 13 GTA, 8 Milburn, 5 posted films live, DWP'd 3 sheets); last 5 ok; freeze count 20 -> 8; full kit
-  tests before 306/321, after the same 15 failing and no new one (3 of the new ones failed on test order: fixed,
-  fresh()). Detail: findings, "Chat 3".
-- Next (chat 4, Opus high): the Blessed bench with the switches' old sides (store the old sides; bench tests -> saved
-  pictures of the kit's own 'blessed' drawing; Lost line to Sam), patriots5_cast's jacket (lift with its own pen),
-  catalogue tiles, kit tests' old subjects (old_film() or a kit subject); then the rest of B -> store; stage 3; guards.
-- Needs Sam: nothing. The 15 kit tests already failing before this job (findings, "Chat 2" + maps/watcher/takes).
-- Named, not this job: DWP'd's arm_faults stop (the DWP'd chat's; this chat went on by Sam's job order "do not move
-  it"); branches claude/kit-test-marks claude/nice-goodall-jm95e6 claude/wizardly-fermi-27yl91
+- Done (chat 3): stage 2 lifts (setparts, testpeople, seascape, fxsprites, flashes, audiokit.syllable_beats; limbs,
+  places, subtitles, lying, mounts, posted films' sound/ink/sea/fire/flashes); 11 old files + 2 cuts + 4 kit rows ->
+  store; 9 kittests. Every picture the same; last 5 ok; freeze count 20 -> 8; full kit tests: the same 15 fail as
+  before, no new one. Detail: findings, "Chat 3".
+- Next (chat 4, Opus high): Blessed bench + switches' old sides (bench tests -> saved pictures; Lost line to Sam),
+  patriots5_cast's jacket, catalogue tiles, kit tests' old subjects; then rest of B -> store; stage 3; guards.
+- Named, not this job: DWP'd's arm_faults stop (DWP'd chat's, by Sam's job order); the posted films' quick checks;
+  branches claude/dwpd-chat4-build claude/kit-test-marks claude/nice-goodall-jm95e6 claude/wizardly-fermi-27yl91
   claude/optimistic-hopper-u0w6tg claude/r16-floor-all claude/r16-floor-deny claude/trusting-babbage-a1n892
   claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9.
-- Sam, 2 Dec 23:25: "Please set reminder to restart this work at 3:30am on whatever chat it is on" (set; lost in a
-  restart; Sam restarted at 05:30: closed); "Continue for the time being" (chat 2 continued: closed).
-- Read: CLAUDE.md; guides/job-packs.md "A tool job"; this file; findings "Chat 3" (last bullet: why each B file waits).
+- Needs Sam: nothing. Sam 2 Dec: "restart this work at 3:30am" reminder lost in a restart (closed); "Continue" (closed).
+- Read: CLAUDE.md; job-packs "A tool job"; this file; findings "Chat 3" (last bullet: why each B file waits).
 - Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: kittests_store.old_film/fresh; the import map: findings "Method"; lifts by ast (closure of names).
+- For Claude: kittests_store.old_film/fresh; import map: findings "Method"; lifts by ast closure of names.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
@@ -80,4 +74,4 @@ just the legs. If the plan covers the refusal, say so to Sam.
   7 Y a start-up / handover-end check: a film in work calling a registered old item is a fault (0.5%).
   8 N GitHub branches: leave (start-up lists only 7 days; deleting is hard to undo).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.1% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 8.69% of a week (2026-12-03)
