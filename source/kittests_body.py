@@ -335,7 +335,7 @@ def nod_reads_on_screen():
     return len(before) == 2 and not now, f'old amounts: {len(before)} flagged; the film now: {now}'
 
 
-# Brexit Is Done is posted (Sam, 3 Dec: "That film is finished"): its nods stay as they shipped. The move-size check
+# Open Wounds is posted (Sam, 3 Dec: "That film is finished"): its nods stay as they shipped. The move-size check
 # names these five as too small to read (the check audit, 29 Nov); the nod tests accept exactly these and nothing else, so a change to the shared
 # kit that moves any posted nod (as the 29 Nov blink fault did, 6 px read as 74) still turns them red.
 BREXIT_POSTED_SMALL = ('shot 2 kemi: the nod at 17.55 s', 'shot 2 kemi: the nod at 18.64 s', 'shot 2 kemi: the nod at 22.82 s',
@@ -1066,7 +1066,7 @@ def kit_reds_marked():
     out = buf.getvalue()
     reds = sorted(n for n, _ in KM.reds(out))
     try:                                   # Sam, 3 Dec: a finished film's state is never someone's unfinished work
-        KM.mark('zz_posted', 'known', 'Open Wounds (Brexit Is Done)', 'its nods', path=mk)
+        KM.mark('zz_posted', 'known', 'Open Wounds', 'its nods', path=mk)
         posted_refused = False
     except ValueError:
         posted_refused = True

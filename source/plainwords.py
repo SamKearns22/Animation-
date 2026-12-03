@@ -124,7 +124,20 @@ def faults(text, wordlist=None):
             add('chatlong', m.group(0), sent)
         if hook_suggested(sent):
             add('hooksuggest', 'a suggested opening caption', sent)
+        for old_name, title in old_titles():
+            if re.search(r'(?<![\w-])' + re.escape(old_name).replace(r'\ ', r'[\s-]+') + r'(?![\w-])', sent, re.I):
+                add('oldtitle', f'{old_name} (call it {title})', sent)
     return out
+
+
+def old_titles():
+    """[(old name, title)] from source/data/titles.json: a film called by its old name in a message to Sam is
+    stopped (Sam, 3 Dec, the third time: "that film is named 'Open Wounds'")."""
+    try:
+        d = json.load(open(os.path.join(ROOT, 'source', 'data', 'titles.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    return [(o, v['title']) for k, v in d.items() if isinstance(v, dict) for o in v.get('old', [])]
 
 
 # Sam, 27 Nov (The Patriot 5, plan chat): "You never need to suggest hook texts to me. Leave that blank until I provide
@@ -161,7 +174,8 @@ def say(fs, limit=12):
     kinds = {'file': 'a file or folder name', 'code': 'a code name', 'label': 'a label or code',
              'word': 'a project word with no everyday explanation in the same sentence',
              'chatlong': 'chat length given as a cause (Sam, 26 Nov: never, unless admitting the handover tool is broken)',
-             'hooksuggest': 'a Hook Text offered to Sam (Sam, 27 Nov: never suggest one; leave it blank until he gives it)'}
+             'hooksuggest': 'a Hook Text offered to Sam (Sam, 27 Nov: never suggest one; leave it blank until he gives it)',
+             'oldtitle': "a film called by an old name (Sam, 3 Dec: call every film by its title; source/data/titles.json)"}
     return '\n'.join(f'- "{w}" ({kinds[k]}): "{s[:140]}"' for k, w, s in fs[:limit])
 
 

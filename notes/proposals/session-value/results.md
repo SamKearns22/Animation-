@@ -1,5 +1,5 @@
 # Session-value learn job: results (Sonnet, 26 Nov). Nothing changed in tools, rules or films.
-Source: ledger rows of Grand Theft Autism (GTA, 108% of a week, 52 of 58 chats split) and Brexit Is Done (Brexit, 42%, 15 of 18 split). The old chats' transcripts can no longer be opened (list_events: "not found"), so nothing below is read from transcripts. Figures are % of a week, summed over the split chats.
+Source: ledger rows of Grand Theft Autism (GTA, 108% of a week, 52 of 58 chats split) and Open Wounds (Brexit, 42%, 15 of 18 split). The old chats' transcripts can no longer be opened (list_events: "not found"), so nothing below is read from transcripts. Figures are % of a week, summed over the split chats.
 
 | Gap | GTA | Brexit | How sure |
 |---|---|---|---|

@@ -898,7 +898,7 @@ def _house(d):
             if k in d:                            # `shoulders 138` and `build woman` never reached May or Kemi)
                 sp[k] = d[k]
         _sexed(sp, d)
-    if d.get('sleeve') and d.get('jacket') and tuple(d['sleeve']) != tuple(d['jacket']):   # Brexit Is Done: sleeves
+    if d.get('sleeve') and d.get('jacket') and tuple(d['sleeve']) != tuple(d['jacket']):   # Open Wounds: sleeves
         sp['sleeve'] = tuple(d['sleeve'])                                                    # of their own colour
     if 'trousers' in d:                           # the line's trousers (a suit with a tie: the jacket's cloth, chat 38)
         sp['trousers'] = tuple(d['trousers'])

@@ -7,7 +7,7 @@ say what must improve, what I need to learn, and how to go beyond what we make n
 1. **DWP'd** (30 Nov to now): still being built, no animatic yet, so you have not judged its acting.
 2. **Huwbris** (29-30 Nov): posted.
 3. **The Patriot 5** (27 Nov - 2 Dec): posted.
-4. **Brexit Is Done** (23-27 Nov): posted.
+4. **Open Wounds** (23-27 Nov): posted.
 5. **Grand Theft Autism** (18-23 Nov): posted.
 
 (Islamocommunism looked recent, but it was made around 4 Nov; its records were only tidied later.)
@@ -24,14 +24,14 @@ on the drawings before you see them.
   describe the acting required in context very well in your plan but only get it right when I ask you to take a look
   at those same notes a second time." The records back you up. In all four finished films the list was written, and
   then the moves were drawn too small, left out, or drawn as a different move.
-- **When a fix was pushed, it went too far the other way.** Too small became "comically large" (Brexit Is Done), "too
+- **When a fix was pushed, it went too far the other way.** Too small became "comically large" (Open Wounds), "too
   cartoony" and "spasmodic" (The Patriot 5). The checks set a smallest size and nothing else, so drawings were made to
   beat a number instead of reading as a person.
 - **The checks measured how far things move, never how they move.** A nod that slid the whole head down and up passed,
   and you called it "a head-bob". A head dip in one drawing passed, and you called it "very sharp". An arm path that
   twisted passed.
 - **Some faces could not show what the list asked for.** The smile setting was so weak that a full smile moved the
-  lips about half a dot. That same fault reached you in **three films** (Grand Theft Autism, Brexit Is Done, Huwbris)
+  lips about half a dot. That same fault reached you in **three films** (Grand Theft Autism, Open Wounds, Huwbris)
   before it was fixed for everyone. The house eye could not show white above or below the coloured part, so "wide
   eyes" still looked half shut (The Patriot 5, two notes).
 - **Each film built its own acting checks.** There are now five overlapping ones, each made after one film's note, and
@@ -64,7 +64,7 @@ Counts are your notes that were about acting (face, body, timing, eye lines, rea
 - **Why the checks missed it:** there were no rows for silent shots; nothing compared the drawing with the list;
   nothing measured whether a smile could be seen.
 
-### Brexit Is Done (23-27 Nov): about 12 acting notes, cost 72% of a week
+### Open Wounds (23-27 Nov): about 12 acting notes, cost 72% of a week
 - **The list asked for:** three interview lines, written beat by beat on 25 Nov after you asked for "really fluid
   acting throughout". It was one of the best plans in the five films: May's raised finger, chops and satisfied smile
   on "wolves"; Kemi's deadpan press and point; Blair's hand to chest, shrug and held grin.
@@ -144,7 +144,7 @@ Counts are your notes that were about acting (face, body, timing, eye lines, rea
     every face changes on the words. One flat setting could come back as "blank".
   - The screen's talking rock (leaning in to speak, back between words) has been looked at in **stills only, not in
     motion**, in this film.
-  - All seven recorded looks at the poses were stills. The Patriot 5's worst note (spasmodic) and Brexit Is Done's
+  - All seven recorded looks at the poses were stills. The Patriot 5's worst note (spasmodic) and Open Wounds'
     (head dip) were faults you can only see in motion.
 
 ---
@@ -283,7 +283,7 @@ No rule text was changed and no tool was built. This is a proposal only.
 ---
 
 ## For the next chat (where the evidence is)
-Patriot 5: archived notes, rows 14-51, and the measured numbers in the weak-acting lesson folder. Brexit Is Done: the
+Patriot 5: archived notes, rows 14-51, and the measured numbers in the weak-acting lesson folder. Open Wounds: the
 film notes (23.1-27) and archived notes (13-25), handovers chats 15, 32 and 34. Huwbris: the film notes and archived
 chat 5 ("Planned but NOT visible"). Grand Theft Autism: archived notes (note 16, shots 5-8 notes 1-3, note 15, v6
 note 1). DWP'd: its notes ("The acting list", "Record") and the screen's acting rows in its code. Milburn: archived

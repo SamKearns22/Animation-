@@ -3,7 +3,7 @@
 Status: adopted (2026-11-23)
 
 ## Problem
-On the Brexit Is Done cast sheet v2, Sam said: "Can I just say...I'm not sure we have female bodies? Kemi's body
+On the Open Wounds cast sheet v2, Sam said: "Can I just say...I'm not sure we have female bodies? Kemi's body
 seems much more like a man's." Theresa May and Kemi Badenoch are both drawn with the same straight-sided body,
 legs and shoes as Tony Blair, only a little narrower. A woman in our films should read as a woman from her body
 and clothes at phone size and at full size, in every view, without Sam having to ask. Sam also does not want us

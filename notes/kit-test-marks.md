@@ -9,7 +9,7 @@ trials: named here, not merged.
 - [x] 1. Every kit-test red gets one word (source/kitmarks.py, notes/kittest-marks.tsv): real / out-of-date / known
   (owner, 7 days). Unmarked or overdue reds stop the handover; known ones print as one KNOWN line. See Details.
 - [x] 2. head_moves_not_comic, early_move_size: caught a real break in the move-size check (blinks, 29 Nov); fixed in
-  movesize.py. Brexit Is Done is POSTED (Sam, 3 Dec: "That film is finished"; I had marked its small nods "known,
+  movesize.py. Open Wounds is POSTED (Sam, 3 Dec: "That film is finished"; I had marked its small nods "known,
   unfinished": wrong, I read its stale notes, not the finished-films list). Tests now accept exactly its five shipped
   small moves (BREXIT_POSTED_SMALL); both green, marks closed. kitmarks refuses "known" on a finished film.
 - [x] Found: the finder sent "head-bob" to the new bob haircut (bob3d.py); fixed in page.py; marked real, closed.
@@ -38,7 +38,7 @@ trials: named here, not merged.
   are back to exactly 27 Nov's; Disgraced's move-size result unchanged (none before, none after). head_moves_not_comic's
   old-amounts half was also out of date (chat 39's nod rescale, 26 Nov 22:44, makes 5 of the 6 old amounts too large,
   not 6): updated, each of the five named. What is left is the film's own small nods (Kemi 17.55 s 6 px, 22.82 s
-  3 px, Blair's preen 28.83 s 7 px; need 10+): both marked known, owner Open Wounds (Brexit Is Done), limit 10 Dec.
+  3 px, Blair's preen 28.83 s 7 px; need 10+): both marked known, owner Open Wounds, limit 10 Dec.
 - [x] Found on the way: tool_health_finder_head_bob / finder_reaches_shared_nod red: the new solid bob haircut
   (bob3d.py, 2 Dec) took Sam's note "It's not a nod, it's a head-bob" away from the nod drawing. Fixed in page.py
   (HEAD_BOB: a head that bobs is a nod; 'bob' alone, the hairstyle, untouched). Marked real.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAP  castsheet (Brexit Is Done chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool
+"""MAP  castsheet (Open Wounds chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool
 (chat 1 cut crops of the people sheet by hand and cut the three-quarter figures in half: n1 "these side images
 appear cut off?"), and the FRONT | THREE-QUARTER MATCH check (n2 Blair "not the same person and haircut as presented
 in the straight on view"; n3 Kemi "the orange is gone from her clothes").
