@@ -5,20 +5,28 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chat 1: sources, 15 how-tos, the face-part test. Chat 2: face fixes 1-3, sheet 1 sent. Chat 3: the turned
-  face's stare, smile crease and wider smile (three kit tests); emotion sheet 2 (startled, pleading, curious,
-  apologetic, sheepish), front and turned, sent to Sam. Detail: the README's "Chat 3" section.
-- **Spent:** no cost figure (get_session has no usage); none filed. Chat 3 about 60 steps. Handover check: chat 3 detail.
-- **Next:** chat 4 (opened: session_01J1JB7WvGr57xBfWzw2WRmn; Opus high): Sam's verdicts on sheets 1 and 2 (his words kept with a fail; passed rows move from
-  feelings.py into the shared kit); fix 4 (the woman's brows) when Sam answers; sheet 3 (furious, hopeful, defeated,
-  sincere, exasperated), front and turned; then forehead lines on lifted brows and a dropped-jaw mouth (README chat 3).
-- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1 and 2.
-- **Read:** this file; the README's chat 2 and chat 3 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** the turned smile is a little wider (6% at the most any
-  passed setting uses).
-- **For Claude:** facerange.py (head_at view='three'), feelings.py (SHEETS; `feelings.py out N`); turnhead
-  SMILE_WIDEN, mouth_frame(corners); people_parts.smile_crease(seen); kittests_faces turned_face_stare,
-  turned_smile_crease, turned_smile_widens.
+- **Done:** chats 1-3: sources, 15 how-tos, face-part test, face fixes, sheets 1 and 2 (README). Chat 4: eyes down
+  drawn on the front face at last, one eye scale for front and turned; the blank-stare check measures the eye and the
+  sheet maker runs it; forehead lines on lifted brows; sheet 3 (furious, hopeful, defeated, sincere, exasperated)
+  sent. Detail: README "Chat 4".
+- **Spent:** chat 3 cost $4.81 (get_session usage, read once the chat ended); chat 4 about 90 steps.
+- **Next:** chat 5 (Opus high): open-jaw mouths in the shared face: startled's dropped jaw and furious's shout (both
+  rows of teeth, corners dragged down), front and turned, kit test; then sheet 3's furious big and startled big with
+  them. Sam's verdicts (sheets 1-3) and his brows answer come back here: his words kept with a fail; passed rows move
+  from feelings.py into the shared kit; fix 4 his way with its kit test.
+- **Needs Sam:** 1. the woman's brows over her fringe (my pick) or the fringe lifted. 2. pass or fail sheets 1-3.
+- **Read:** this file; the README's chat 3 and chat 4 sections; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** eyes down now show on front faces (sheets 1-2's sad,
+  bored, sheepish; DWP'd's coach at her monitor, noted in notes/dwpd.md); soft forehead lines above high brows.
+- **For Claude:** people_parts.eyes_dy/DOWN_MAX, forehead_lines/LINES_FROM; actcheck.iris_shown/BLANK_SHOWN;
+  feelings.py runs face_faults; kittests_faces eyes_look_down, forehead_lines_on_lifted_brows, blank_stare_caught.
+
+## Chat 4 detail
+- No Sam verdicts reached this chat (chat 3 asked; none passed on by its end). Photos: Wikimedia refused every
+  search (429, even a minute apart); Openverse (api.openverse.org, no key, slow) answered but gave no usable face
+  for sheet 3 (a drawing, a body shot, a fashion photo). Openverse is the second library to try next time.
+- Handover check, not this job's: the freeze count 34 to 35 and the DWP'd animatic missing from the freeze list (as
+  chats 1-3). Branches named at chat 4's start: the same nine as chat 3 (below), not merged.
 
 ## Chat 3 detail
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1, 2); the DWP'd animatic missing from the
