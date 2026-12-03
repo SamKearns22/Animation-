@@ -2,6 +2,8 @@
 
 MAP
   bob_face_tipped() her face shows on a tipped turned head (chat 7)
+  solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
+                 are flagged for a new film (hair3d.flat_hair)
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
@@ -60,3 +62,22 @@ def bob_face_tipped():
         if n < 0.7 * base:
             bad.append(f'tip {r}: face {n} px of {base} untipped')
     return not bad, '; '.join(bad) or 'her face shows at every tip'
+
+
+@test
+def solid_haircut():
+    """Rule 97 (Sam, 3 Dec, Jensen Huang's cast v1: "you are clearly using the wrong tool for the hair"). The old hair
+    was flat pieces per view; nothing flagged the tool itself, and the drawn pixels of both read alike to a measurer
+    (one piece, no ink inside: checked, chat 2). So the guard reads how the hair is BUILT: a new film's person whose
+    hair has no solid cut must be flagged, Jensen's solid cut must not be, and the solid cut's views must each be one
+    shape with one outline, its top the same height from every side (hair3d.faults)."""
+    import people as PE
+    import hair3d
+    ppl = PE.install(dict(PE.load('huang')))
+    sp = ppl['huang']
+    new = hair3d.flat_hair('huang', ppl) + hair3d.faults(sp)
+    cut = sp['kit_house'].pop('cut')
+    old = hair3d.flat_hair('huang', ppl)
+    sp['kit_house']['cut'] = cut
+    ok = bool(old) and not new
+    return ok, f'old flat pieces flagged: {bool(old)}; solid cut: {new or "fine"}'

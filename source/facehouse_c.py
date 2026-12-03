@@ -557,9 +557,23 @@ def skin_edge_ink(img, p, pts, fill, lw, tol=40):
     img.alpha_composite(ink)
 
 
+def solid_cut_front(img, p, f, L, sp, head_pts):
+    """Rule 97: the front view of a solid haircut (hair3d), the same 3D shape the turned views are cut from, laid on
+    the front head by a TurnFace at 0 degrees (bob3d's front_frame)."""
+    import hair3d
+    import turnhead as TH
+    key = _turn_person(sp)
+    _, prof, widths = TH.PEOPLE[key].build(sp)
+    hair3d.draw(img, p, hair3d.front_frame(f, L, prof, widths), sp['kit_house']['cut'], sp['hair_c'], head_pts)
+
+
 def _turn_hair0(img, p, f, L, sp):
     import turnhead as TH
     kh, hc = sp['kit_house'], sp['hair_c']
+    if kh.get('cut'):                                            # rule 97: the one solid haircut (hair3d)
+        import hair3d
+        hair3d.draw(img, p, f, kh['cut'], hc, [(x, y) for x, y, _, _ in TH.silhouette(f)])
+        return
     lk = LOOKS[kh['look']]
     yaw = round(math.degrees(f.th))
     if kh['hair'] == 'bald':                                     # Milburn chat 5: the bare skull; a clipped band
@@ -971,8 +985,8 @@ CAST = {   # the test pair (Sam, 14 Nov): the lines a people file would hold. Ch
                      brow_thick=0.032, brow_arch=0.03, brow_taper=0.6, neck_w=1.2, age_boost=0.0, plait_k=1.2, iris_r=0.98, pupil_r=0.28, iris_c=(56, 36, 26),
                      lid=0.24, shape=True, head=False),
     'huang': dict(hair='back', outfit=('suit', (30, 30, 34)), shirt=(28, 28, 30), tie=None,   # Jensen Huang (3 Dec):
-                  hair_c=(200, 200, 204), lift=0.1, back_crown=-0.55, back_wide=0.11, back_skew=0.6, recede=0.03, mouth=dict(kind='grin'),
-                  turn_dome=0.18, turn_prof=dict(shell_front=0.35),   # silver hair, swept up;
+                  hair_c=(200, 200, 204), cut='swept_back', mouth=dict(kind='grin'),   # silver hair swept up and back:
+                  #                                     one solid 3D haircut (rule 97, hair3d; chat 2)
                   head=False),   # his measured head refused (facehouse.measure_head: hair and skin not told apart)
     'walliams': dict(hair='swept', outfit=('suit', (31, 34, 58)), shirt=(246, 246, 246), tie=None,   # chat 13: his
                      mouth=dict(kind='smirk'), brow_up=[0.0, 0.025], push=1.1),   # smirk and cocked brow

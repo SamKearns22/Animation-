@@ -1,27 +1,29 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 1; chat 2 next: Opus, high effort, a new build)
-- Sam said Y to all (3 Dec): the summary in note 7 is right; "the task outlined below" was the body plan; hair and
-  jacket first, the frozen-copy system after. Hair rule made permanent: rulebook rule 97 (one solid 3D haircut).
-- Chat 2, in order:
-  1. Jensen's hair as ONE solid swept-back haircut (tall at the front, sloping to a short back, sides over the ears),
-     every view cut from it: bob3d.py's method made general for any haircut (the start of the human body plan's
-     hair part). Checked from 0, 45, 90, 135, 180 against his photos before Sam sees it. Drop the 'back' piece
-     tweaks (back_wide, back_skew, turn_dome, turn_prof) from his CAST entry once the solid hair draws him.
-  2. The jacket worn OPEN: fronts apart collar to hem, the black T-shirt showing all the way down, the zip on one edge.
-  3. New pieces in BOTH the shared code and a frozen copy in this film's own files; the code checker told apart.
-  4. Send Sam cast v2 (with the house paper look: house_look.for_sam) and ask Y/N.
-- After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart.
+## Where things stand (3 Dec, chat 2 done; waiting on Sam's Y/N on cast v2)
+- Chat 2 built (Opus, high): (1) his hair as ONE solid swept-back 3D cut (source/hair3d.py, CUTS 'swept_back';
+  bob3d's way made general: a haircut = edge, thickness over the top front to back, thickness near the edge; every
+  view, front included, cut from it). His CAST entry: cut='swept_back' (the 'back' piece tweaks dropped).
+  (2) The jacket worn OPEN (people_famous.leather_top): fronts apart collar to hem, the black T-shirt all the way
+  down, the zip's teeth on his left front's edge, its pull at the hem. (3) Frozen copies: source/huang_hair3d.py and
+  source/huang_jacket.py (source/frozen.py freeze/status: the film's own copy vs the shared code, with the shared
+  fingerprint); page.py already counts source/huang_* as the film's own. (4) Cast v2 sent with the paper look:
+  review/huang/huang-cast-v2.jpg. Kittest solid_haircut (rule 97's proof) passes; solid_bob passes.
+- Next: Sam's Y/N on cast v2. On Y: the catalogue rows (hair3d 'swept_back', the open leather jacket, frozen.py).
+  On notes: a notes round (Opus, medium).
+- After: the frozen-copy system for finished films (Sam's 6 and 7), its own job, stage "process", costed apart:
+  the film's drawing routed through its own copies (now the copies are kept, not yet drawn from).
 - Kit tests red before or outside this chat: notes 4-6.
-- Open rule requests: none (rule 97 written 3 Dec; its proof is planned for chat 2).
+- Open rule requests: none.
 - Branches named, not merged (logs and settings tries only): claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
-  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
+  claude/upbeat-dirac-w16tn9. Merged at the start of chat 2: claude/tender-newton-ocheri (DWP'd notes).
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
 - [x] His leather jacket: stand collar with the snap tab, zip off the middle, chest seams, pocket zips, black T-shirt
-- [ ] Sam's yes on the likeness and the jacket
+- [ ] Sam's yes on the likeness and the jacket (cast v2 sent 3 Dec: solid hair, open jacket)
 - [ ] No title until Sam gives it
 
 ## Notes
@@ -38,6 +40,16 @@
    script test (Disgraced's lines and gestures), nothing this chat touched: disgraced_animatic3_beats.
 6. Red in the same run: places_from_a_description (sets differ by ~1% of pixels). No set code was changed in this
    chat; NOT re-run on the old version to prove it was already red (cost): the next chat should check it.
+8. Lesson (chat 2): the solid hair's points bunch where the head's rings turn side-on, leaving thin gaps across
+   the screen; read as "head nearer", they split the side hair up to the crown. Grown over, then the outside taken
+   back (hair3d.seen_mask). And the head's depth must never be spread wide (it stood up through thin side hair).
+9. Lesson (chat 2): thickness read by ANGLE round the head stood up as a spike at the crown (every angle meets there);
+   read by where the point is front to back, it cannot.
+10. Lesson (chat 2): the pixel check could not tell the old flat hair from the solid one (both one piece, no ink
+   inside, same top). Sam's note was about the TOOL, so the guard reads how hair is built: hair3d.flat_hair flags a
+   new film's person with no solid cut (kittest solid_haircut). And the cast match check called his skin "0.52 tall
+   front, 0.17 turned": his hands were 11% / 10% of his skin, either side of its 90th-row cut; now a real part
+   (2% of the colour) counts whole (castsheet.measures; selftest still catches Sam's saved notes).
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
@@ -48,6 +60,6 @@
    building hair for the future. Y to all."
 
 
-| not kit | huang-people.txt | Jensen Huang cast v1, not yet approved by Sam (his hair is being rebuilt, rule 97); it goes in the catalogue once he says Y |
+| not kit | huang-people.txt | Jensen Huang cast v2 (solid swept-back hair, hair3d; open leather jacket), not yet approved by Sam; it goes in the catalogue once he says Y |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.08% of a week (2026-12-03)
