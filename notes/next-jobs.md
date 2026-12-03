@@ -44,6 +44,12 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
 
 - **R15. Sonnet or Opus: which film jobs can move to Sonnet? (Sam, 28 Nov: "Reserve job", after the analysis of which Opus jobs Sonnet could do.)** Why: about 4 in 10 of the Opus chats (fixing from a clear list, building from an agreed plan, people-file entries, clips for Sam's notes) may be doable on Sonnet; only about 5% (animatic and final renders, filing, sending) is clearly safe today, and the cost records label 60% of Opus chats "auto", so the split is a rough estimate. Expected saving if it holds: roughly 15-20% off Opus spend (Sonnet is about 2x cheaper a word; the big saving on routine jobs was short chats). The job: (1) label each Opus chat's stage from its handover Next line (the same step as session-value Learn (c)); (2) a repeat test: Opus and Sonnet each get the same set of fix jobs from earlier notes rounds, a reviewer not told which model drew which picks the better result, and count how many need a second try; (3) move only the job kinds where Sonnet matches Opus on every saved example, through modelguard. Quality is never cut to save cost (Statement One). Lost: nothing. Added: one test chat (about 0.5-1% of a week). Sonnet for the labelling, Opus medium to set up the test.
 
+- **R17. Lines that loop back (found 3 Dec, acting learning chat 2; Sam not yet asked).** An open line (a crease,
+  a strand of hair, a neckline, a chain) drawn with the closed curve doubles back from its end to its start as a
+  straight extra line. On the face it drew a flat second mouth line on every smile, frown and smirk; the face parts
+  are fixed (kit test face_lines_open). About 210 more lines in the kit are drawn that way (people_parts hair and
+  clothes, the cast files): each needs a look, since some are meant to be closed. Opus medium; a kit test like
+  face_lines_open over each file once fixed.
 ## Kit tests per film (rule 90), where things stand (tool job chat 1, 25 Nov, Opus high)
 Sam (25 Nov, word for word): "Make the kit check happen at the beginning and the end of every film. If something major changes in the kits, then you can manually suggest making one to me. Currently, it is wasting usage and time to do this with every chat. We do so many chats." Then "1 y y".
 - **Rules that bite next:** 90 (kit tests at a film's first chat and final only), 86 (every tool has a kittest), 85.
