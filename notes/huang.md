@@ -1,13 +1,16 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 2; waiting on Sam's answers to the questions sent)
-- Sam on cast v4 (3 Dec): "This is good enough. But I'll be honest, the hair isn't perfect. It's not quite what the
-  pictures show... it could be better." Taken as Y (catalogue rows written). Asked: 1. better hair now or later
-  (what it needs: note 14); 2. the next job (the frozen-copy system, or the screenplay). The chain waits on him.
-- Sam on cast v3: "Still think the mouth is a bit too wide." (his second mouth note, rule 30) -> note 13; cast v4:
-  review/huang/huang-cast-v4.jpg (+ huang-cast-v4-small-face.jpg).
-- Sam on cast v2: "Looked good but why does the lower mouth look too wide and weird? Upper one looks okay" -> fixed
-  (note 12), cast v3 sent: review/huang/huang-cast-v3.jpg (+ the small face close: huang-cast-v3-small-face.jpg).
+## Where things stand (3 Dec, end of chat 2; chat 3 next: Opus, high effort, a new build)
+- Sam on cast v4: "good enough" (catalogue rows written). Asked 1 (hair: do the better hair next?) and 2 (after:
+  screenplay or the frozen-copy job); Sam answered "1" (3 Dec): taken as question 1, answer 1 = do the better hair
+  next. Question 2 still open: ask it again with the hair result, in the same message.
+- Chat 3, in order: make his hair truer to the photos (note 14): (a) loose ends and tufts made ON the solid cut
+  (hair3d), so they turn with his head; (b) the cut's numbers fitted to his hair's outline traced off each photo
+  (front, three-quarter) instead of by eye; (c) a side parting and a sideways sweep with a wave over the forehead,
+  a little fullness above the ears. Check side by side with the photos at one size (as a viewer, phone size first,
+  then full size), every view 0-180, before Sam sees it. Keep the frozen copy (frozen.py freeze huang) and the kit
+  tests solid_haircut, grin_small_same, solid_bob green. Then send Sam cast v5 (house_look.for_sam) and ask Y/N plus
+  question 2. Estimate given to Sam: roughly 3% of a week.
 - Chat 2 built (Opus, high): (1) his hair as ONE solid swept-back 3D cut (source/hair3d.py, CUTS 'swept_back';
   bob3d's way made general: a haircut = edge, thickness over the top front to back, thickness near the edge; every
   view, front included, cut from it). His CAST entry: cut='swept_back' (the 'back' piece tweaks dropped).
