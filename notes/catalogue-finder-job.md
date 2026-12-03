@@ -28,5 +28,4 @@ claude/trusting-babbage-a1n892 claude/festive-archimedes-c2uemp claude/lucid-arc
 claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9
 
 ## Sam, 3 Dec
-Asked for a reminder to restart this work at 3:30am: this chat has no timer (background jobs stop after 2 hours);
-told him to set a phone alarm and type "go on" in the open chat.
+Asked for a reminder to restart this work at 3:30am: a scheduled message is set for this chat, 4 Dec 03:30 London time.
