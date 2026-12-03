@@ -165,3 +165,4 @@
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "kit"], ["word", "kit test"], ["word", "pre-flight"]], "t": "2026-12-03 16:00"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-03 16:14"}
 {"chat": "8f3dfd11", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-12-03 16:18"}
+{"chat": "f4ffcb2a", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything is saved and pushed, to the main line and to this chat's own copy. The last tests, which check that older films still look the same, are still running. I'll send Jensen's new picture to Sam as soon as they finish.", "t": "2026-12-03 16:21"}
