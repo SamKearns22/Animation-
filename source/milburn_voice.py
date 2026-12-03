@@ -15,10 +15,10 @@ import os
 
 import numpy as np
 
-import mossad_audio as MA
+import audiokit as MA                # the shared sound kit (was mossad_audio: the same, tool audit 3 Dec)
 import mouths
 import takes as T
-from burnham_film import load
+from audiokit import load            # (was burnham_film.load: the same samples)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000

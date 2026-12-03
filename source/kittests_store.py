@@ -95,3 +95,142 @@ def caption_scale_without_old_film():
                           capture_output=True, text=True).stdout.strip()
     ok = bool(new) and new == old and flat != new
     return ok, f'no old film = with burnham: {new == old}; scale 1 differs (the fault): {flat != new}'
+
+
+def old_film(name):
+    """A finished film's own file for a same-as test: from source/ while it is still there, else its copy in the
+    store (store/source/, put on the path only for this load). Only these tests may load the store."""
+    import importlib
+    import sys
+    try:
+        return importlib.import_module(name)
+    except ImportError:
+        st = os.path.join(os.path.dirname(HERE), 'store', 'source')
+        sys.path.append(st)
+        try:
+            return importlib.import_module(name)
+        finally:
+            sys.path.remove(st)
+
+
+# Kit files cleared of finished films' code in stage 2 (3 Dec): each must load none (places.py's Blessed bench,
+# BENCH below, is the next step: it compares the kit with Blessed's frames).
+CLEARED_KIT = ('limbs', 'setparts', 'audiokit', 'subtitles', 'places_parts', 'places_outside', 'places_rooms',
+               'places_tables', 'testpeople', 'lying_c', 'lying_flat', 'mounts')
+BENCH = {'places': ('_film_sets', 'replicate', 'picture')}
+
+
+@test
+def lifted_kit_loads_no_old_film():
+    """Tool audit stage 2 (3 Dec): limbs.py loaded Pee Pee and Cry Minister (the October tryouts, now in the store),
+    the places kit Remakes' and Blessed's sets (now setparts.py), subtitles.py Press Secretary (now audiokit). Each
+    cleared kit file loads no finished film's own file; places.py none outside its Blessed bench; the five posted
+    films' own files take sound from audiokit and ink from ink.py. The old limbs.py (before 3 Dec) must be caught."""
+    import ast
+    now = {m: sorted(film_loads(open(os.path.join(HERE, m + '.py')).read())) for m in CLEARED_KIT}
+    src = open(os.path.join(HERE, 'places.py')).read()
+    tree = ast.parse(src)
+    rest = '\n\n'.join(ast.get_source_segment(src, n) for n in tree.body
+                       if not (isinstance(n, ast.FunctionDef) and n.name in BENCH['places']))
+    now['places (outside the bench)'] = sorted(film_loads(rest))
+    for m, gone in (('milburn', 'burnham_film mossad_audio'), ('milburn_voice', 'burnham_film mossad_audio'),
+                    ('patriots5', 'burnham_film mossad_audio'), ('gta_cars', 'ed'), ('milburn_props', 'ed'),
+                    ('milburn_sets', 'ed')):
+        now[m] = sorted(film_loads(open(os.path.join(HERE, m + '.py')).read()) & set(gone.split()))
+    old = subprocess.run(['git', 'show', 'fc3e8a9e:source/limbs.py'], cwd=HERE, capture_output=True, text=True).stdout
+    caught = sorted(film_loads(old)) if old else None
+    ok = not any(now.values()) and caught == ['cryminister', 'peepee']
+    return ok, f'{ {k: v for k, v in now.items() if v} or "all clear"}; old limbs caught: {caught}'
+
+
+@test
+def setparts_same_as_the_films():
+    """Tool audit stage 2 (3 Dec): setparts.py holds Remakes' and Blessed's set helpers word for word. Each one, given
+    the same input, must give exactly the film file's answer: colours, the level camera, the shapes, and clump, sign
+    and gavel drawn on a picture (the same to the pixel). A changed copy must be caught (dk with another share)."""
+    import hashlib
+    import random
+    from PIL import Image
+    import body
+    import setparts as SP
+    RS, BS = old_film('remakes_sets'), old_film('blessed_sets')
+    r = random.Random(7)
+    same = []
+    for _ in range(20):
+        a, b = tuple(r.randrange(256) for _ in range(3)), tuple(r.randrange(256) for _ in range(3))
+        u = r.random()
+        same += [SP.mix(a, b, u) == RS.mix(a, b, u), SP.dk(a, u) == RS.dk(a, u), SP.dk(a) == RS.dk(a)]
+    L1, L2 = SP.Level(1.6, 850, 1500), RS.Level(1.6, 850, 1500)
+    same += [L1.p(0.7, 6.0, 1.2) == L2.p(0.7, 6.0, 1.2), L1.ppm(4) == L2.ppm(4), L1.d_at(1400) == L2.d_at(1400)]
+    pts = SP.quad(10, 20, 300, 400)
+    same += [pts == RS.quad(10, 20, 300, 400), SP.wob(pts, 3.0, 5) == RS.wob(pts, 3.0, 5),
+             SP.blob(500, 600, 200, 120, seed=3) == RS.blob(500, 600, 200, 120, seed=3),
+             SP.blob(500, 600, 200, 120, seed=3, flat_bottom=True) == RS.blob(500, 600, 200, 120, seed=3, flat_bottom=True)]
+
+    def pic(draw):
+        im = Image.new('RGBA', (1080, 1920), (230, 226, 220, 255))
+        draw(im, body.Pen(im, body.Cam(1.0, 540, 960)), body.Cam(1.0, 540, 960))
+        return hashlib.md5(im.tobytes()).hexdigest()
+    for M in (SP, RS):
+        M._pics = [pic(lambda im, p, c: M.clump(p, 540, 700, 260, 180, (90, 140, 70), 4)),
+                   pic(lambda im, p, c: M.clump(p, 300, 1200, 120, 90, (60, 110, 60), 9, marks=False, shade=False))]
+    for M in (SP, BS):
+        M._pics2 = [pic(lambda im, p, c: M.sign(im, c, 'CROWN COURT', 540, 500, 700, (40, 40, 44))),
+                    pic(lambda im, p, c: M.gavel(p, 540, 1000, 2.6)),
+                    pic(lambda im, p, c: M.gavel_block(p, 540, 1400))]
+    same += [SP._pics == RS._pics, SP._pics2 == BS._pics2]
+    keep = SP.dk                                       # a copy changed by a hair (a darker shade) must be told apart
+    SP.dk = lambda c, k=0.75: keep(c, k * 0.97)
+    try:
+        changed = pic(lambda im, p, c: SP.clump(p, 540, 700, 260, 180, (90, 140, 70), 4)) != RS._pics[0]
+    finally:
+        SP.dk = keep
+    return all(same) and changed, f'{sum(same)} of {len(same)} answers the same; a changed copy caught: {changed}'
+
+
+@test
+def syllable_beats_same_as_press_secretary():
+    """Tool audit stage 2 (3 Dec): the subtitles time their pieces by the syllable beats, which they took from Press
+    Secretary's film file; audiokit.syllable_beats is the same code. On two real takes, cut into their stretches of
+    speech, both give exactly the same moments; a wrong stretch list gives different ones (the test can fail)."""
+    import audiokit as K
+    PS = old_film('press_secretary')
+    same, n = [], 0
+    for name in ('disgraced-h1', 'disgraced-h2'):
+        v = K.line(name)
+        runs = K.pauses(v, 0.12)
+        a, b = PS._syllable_beats(v, runs), K.syllable_beats(v, runs)
+        n += len(b)
+        same.append(list(a) == list(b) and len(b) > 3)
+    v = K.line('disgraced-h1')
+    told = K.syllable_beats(v, [(0.0, 0.5)]) != K.syllable_beats(v, K.pauses(v, 0.12))
+    return all(same) and told, f'both takes the same: {all(same)} ({n} beats); another stretch list differs: {told}'
+
+
+@test
+def stored_files_out_of_reach():
+    """Tool audit (Sam, 2 Dec: moved, never deleted): every file the store's register lists is in store/source/ and
+    no longer in source/, so no film or kit file can load it by accident (the full guards are stage 4)."""
+    import re
+    root = os.path.dirname(HERE)
+    reg = open(os.path.join(root, 'store', 'REGISTER.md'), encoding='utf-8').read()
+    names = re.findall(r'^\| `(\w+)\.py`', reg, re.M)
+    stored = [n for n in names if os.path.exists(os.path.join(root, 'store', 'source', n + '.py'))]
+    live = [n for n in names if os.path.exists(os.path.join(HERE, n + '.py'))]
+    return len(stored) == len(names) and not live and len(names) > 60, \
+        f'{len(stored)} of {len(names)} registered files in the store; still in source/: {live or "none"}'
+
+
+@test
+def testpeople_same_as_the_films():
+    """Tool audit stage 2 (3 Dec): lying.py's three test people (Poker Mon's players), lying_flat's Vance (Ad-Vanced
+    Notice) and mounts.py's rider Zack (Bingo Bingo) came from finished films' cast files; testpeople.py holds the
+    same descriptions, value for value (the horse frames and the 20 lying panels drew the same to the pixel on 3 Dec).
+    A changed value must be caught."""
+    import testpeople as TP
+    PC, AC, PO = old_film('poker_mon_cast'), old_film('ad_vanced_notice_cast'), old_film('polanski')
+    pairs = [(TP.PEOPLE[n], PC.PEOPLE[n]) for n in ('P1', 'LADY', 'MAGNATE')]
+    pairs += [(TP.VANCE, AC.CAST['vance']), (TP.ZACK, PO.ZACK)]
+    same = [a == b for a, b in pairs]
+    caught = dict(TP.ZACK, skin=(241, 202, 176)) != PO.ZACK
+    return all(same) and caught, f'{sum(same)} of {len(same)} people the same; a changed one caught: {caught}'

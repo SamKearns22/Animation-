@@ -732,7 +732,7 @@ _SFX = {}
 def _sfx(name):
     """One of Sam's sound effects (source/audio/milburn-sfx-NAME.mp3), as supplied."""
     if name not in _SFX:
-        from burnham_film import load
+        from audiokit import load                  # (was burnham_film.load: the same samples, 3 Dec)
         _SFX[name] = load(os.path.join(HERE, 'audio', f'milburn-sfx-{name}.mp3'))
     return _SFX[name]
 
@@ -781,7 +781,7 @@ def soundtrack():
 
 def final(out, small=False, span=None):
     import film_engine as E
-    import mossad_audio as MA
+    import audiokit as MA                        # (was mossad_audio: the same, 3 Dec)
     E.render(NAME, out, size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=FPS, dur=DUR,
              picture=picture, overlay=lambda img, t: img, shot_of=shot_of, sound=soundtrack, write_wav=MA.write_wav,
              set_ss=lambda v: setattr(B, 'SS', v), crf=26 if small else 20, span=span)

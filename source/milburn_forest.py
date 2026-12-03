@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ed import INK                 # noqa: E402
+from ink import INK                # noqa: E402  (was ed.py's, the same colour: tool audit, 3 Dec)
 import milburn_sets as MS          # noqa: E402
 
 W, H, SS = 1080, 1920, 2

@@ -128,12 +128,12 @@ def tumbler(p, img, cam, a, t):
 def name_card(p, img, cam, a, t):
     """A white folded name card standing on a table, its face to the camera (the point: its foot, middle; 6 cm tall),
     its lettering scaled to most of its width; its back half shows as a sliver of shade above."""
-    import blessed_sets as BS
+    import setparts as SP                          # the house lettering (lifted from Blessed's sets, 3 Dec)
     hw = a['width'] * 500
     p.poly([(-hw + 6, -64), (hw - 6, -64), (hw - 10, -70), (-hw + 10, -70)], (200, 200, 196), INK, 1.4)
     p.poly([(-hw, 0), (hw, 0), (hw - 6, -64), (-hw + 6, -64)], (250, 250, 246), INK, 1.8)
     if a['text']:
-        BS.sign(img, cam, a['text'], 0, -32, hw * 1.5, (40, 40, 48))
+        SP.sign(img, cam, a['text'], 0, -32, hw * 1.5, (40, 40, 48))
     else:
         for k, f in enumerate((0.7, 0.45)):
             p.line([(-hw * f, -40 + 16 * k), (hw * f, -40 + 16 * k)], (130, 130, 136), 3.0)
@@ -382,7 +382,7 @@ def tall_glass(p, img, cam, a, t):
 def can(p, img, cam, a, t):
     """A drinks can standing on a table (the point: its foot, middle; 6.6 cm across, 12 cm tall): its colour, a
     bright band, its name across it, the silver top and foot, a glint."""
-    import blessed_sets as BS
+    import setparts as SP                          # the house lettering (lifted from Blessed's sets, 3 Dec)
     silver = (198, 200, 206)
     p.poly([(-33, -4), (33, -4), (33, -114), (-33, -114)], a['colour'], INK, 2.2)
     p.poly([(-33, -46), (33, -46), (33, -66), (-33, -66)], a['band'], None)
@@ -390,7 +390,7 @@ def can(p, img, cam, a, t):
     p.poly([(-33, -114), (33, -114), (28, -122), (-28, -122)], silver, INK, 1.6)  # the shoulder and top
     p.ell(0, -122, 28, 4, dk(silver, 0.9), INK, 1.2)
     if a['text']:
-        BS.sign(img, cam, a['text'], 0, -84, 60, tuple(a['ink']))
+        SP.sign(img, cam, a['text'], 0, -84, 60, tuple(a['ink']))
     p.line([(-24, -108), (-24, -12)], mix(a['colour'], (255, 255, 255), 0.4), 3.0)
 
 

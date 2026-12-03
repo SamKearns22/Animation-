@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import body as B                 # noqa: E402  the one kit (burnham kept its own SS: the street drew at half size, chat 13)
 import sets as S                 # noqa: E402
-from ed import INK               # noqa: E402
+from ink import INK              # noqa: E402  (was ed.py's, the same colour: tool audit, 3 Dec)
 
 ROOT = os.path.dirname(HERE)
 REFS = os.path.join(ROOT, 'references', 'grand-theft-autism')

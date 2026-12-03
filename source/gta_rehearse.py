@@ -29,7 +29,7 @@ import body as B                 # noqa: E402  the one kit (burnham kept its own
 import sets as S                 # noqa: E402
 import gta_cars as G             # noqa: E402
 import gta_cast as GC            # noqa: E402
-from ed import INK               # noqa: E402
+from ink import INK              # noqa: E402  (was ed.py's, the same colour: tool audit, 3 Dec)
 
 FPS = 12
 SKY_TOP, SKY_LOW = (236, 150, 172), (252, 196, 170)

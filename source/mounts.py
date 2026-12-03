@@ -586,7 +586,7 @@ def scene(img, cam, x_world, speed_scale=1.0):
 
 
 def frame(gait, kind, t, flip, label=None, x_offset=0.0):
-    from polanski import ZACK
+    from testpeople import ZACK                 # the rider (lifted from Bingo Bingo's polanski.py, 3 Dec)
     B.SS = 1
     kit.install(B)
     m = Mount(kind)

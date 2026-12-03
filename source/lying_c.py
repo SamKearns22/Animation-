@@ -162,7 +162,7 @@ def _room(img, cam, wall=None):
 
 
 def _cast():
-    import poker_mon_cast as PC                          # the test people (Poker Mon's: a finished film's cast)
+    import testpeople as PC                              # the test people (Poker Mon's three, lifted 3 Dec: testpeople.py)
     out = []
     for n in CAST:
         sp = dict(PC.PEOPLE[n])

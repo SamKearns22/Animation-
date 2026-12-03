@@ -178,7 +178,7 @@ def load(film):
 
 # ---------------------------------------------------------------------------------------------- colours
 def colour(s, words):
-    from remakes_sets import dk, mix
+    from setparts import dk, mix
     s = s.strip()
     v = _nums(s)
     if v is not None:
@@ -201,7 +201,7 @@ def colour(s, words):
 
 # ---------------------------------------------------------------------------------------------- camera and layers
 def level(view):
-    from remakes_sets import Level
+    from setparts import Level
 
     class Snapped(Level):
         """Points snapped to a millionth of a pixel: metres written to four places land exactly on the pixel

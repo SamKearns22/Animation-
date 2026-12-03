@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ed import INK          # noqa: E402
+from ink import INK         # noqa: E402  (was ed.py's, the same colour: tool audit, 3 Dec)
 
 WOOD, WOOD_D = (128, 84, 50), (96, 60, 36)
 STEEL, STEEL_D, BLADE = (96, 100, 108), (60, 62, 68), (214, 222, 230)
