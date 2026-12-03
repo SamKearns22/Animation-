@@ -214,3 +214,5 @@ so fix the seeing as well as the frame.**
 Right first time, first wording of point 6 in CLAUDE.md (3 Dec, reworded the same day so its bold part matches the rulebook): "A note given twice means the first fix went into a picture, not a tool: find why, and tell Sam."
 
 Reference photos, the wording before Sam's 29 Nov change (now in guides/job-packs.md: "One failed try per source, then the NEXT source"; Sam, 29 Nov, twice: "the internet is flooded with photos of these people"): "One failed try per source, then stop and give me one numbered list of what to find, which angle and why."
+
+Right first time in CLAUDE.md, before point 7 was added (3 Dec, Sam: choices are not mistakes): "In short (the full six points are in the rulebook, "Working with Sam"):"

@@ -1437,6 +1437,17 @@
    "anchor": "A note given twice means the first fix went into a picture, not a tool.",
    "rule": "A note given twice means the first fix went into a picture, not a tool: find why, tell Sam.",
    "plan": "the notes round's close line names the tool changed (fix pack step 4)"
+  },
+  "RFT7": {
+   "anchor": "Choices are not mistakes",
+   "rule": "Choices are not mistakes: an artistic choice is made as asked, never fed back as a problem; unsure, ask Sam.",
+   "status": "partly",
+   "tests": [
+    "notes_choice_or_mistake"
+   ],
+   "example": "notes/ledger/sam (Sam, 3 Dec: \"I make notes in two broad categories: artistic choice and mistake fixing\")",
+   "notes": "check: handover.nocheck_faults exempts a 'choice' row and asks a fixed row to say which kind; partly: the sort itself is by judgement (ask Sam when unsure)",
+   "kind_before": "none"
   }
  },
  "_baseline": {

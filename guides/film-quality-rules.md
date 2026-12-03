@@ -140,6 +140,11 @@ time ... it does not stop notes occurring and hours are wasted on tests that are
    Nothing passes through anything. What is touched, pushed or struck responds in proportion; what rests on something
    sits on it; marks and objects attached to a surface move and turn with it.
 6. **A note given twice means the first fix went into a picture, not a tool.** Find why, and tell Sam.
+7. **Choices are not mistakes** (Sam, 3 Dec: "We do not want artistic choices to be 'fixed' as we are just in the
+   sandbox of creativity. Mistakes, however, are when what has been described has not come out appropriately or
+   accurately ... if you ever are unsure, I think you should ask."). Every note is sorted first: a choice is made
+   as asked (status "choice:"), never becomes a check, limit or lesson; a mistake goes through the fix pack. Unsure:
+   a numbered question to Sam, never a guess.
 
 ### Working with me
 Read this again before every message that asks me to decide something. (Sam, 19 Nov. If this isn't followed, the next step is a checker that sends a message back: notes/proposals/plain-check.md, option 1.) **Checked on every message (Sam, 26 Nov).** A checker reads every message before it reaches me and sends it back to be rewritten if it breaks this; every "I don't understand" or "explain" from me saves that message as a new example and its words go on the checker's list. The model is the 26 Nov explanation of the failing tests: "We have small automatic tests that make sure an old mistake you once spotted hasn't come back..." (examples: notes/learn/plain-words/; the checker: built in R8 chat 2, notes/check-audit.md.) The checker is `source/plainwords.py`, run on every reply (kittest `plain_words_every_message`).

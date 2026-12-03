@@ -64,3 +64,10 @@ kinds, with counts; (b) answer Sam's two questions for every check, in one table
 step per check); (c) send Sam one plain message: the note counts, the order of work for step 1, the removal groups
 with Lost lines; (d) on his Y, remove and run the kit tests touching what goes. Estimate 1-2% of a week (a) and
 about 2% (b-d).
+
+## Sam, 3 Dec (later): choices are not mistakes
+Notes are ARTISTIC CHOICES (taste, direction, a new idea on seeing a set or scene) or MISTAKES (what was described did
+not come out right). Choices are made as asked and never fed back as problems; only mistakes feed tools, limits and
+checks; unsure -> ask Sam. Done here: rule point 7 (CLAUDE.md, rulebook, rule proof RFT7), notes table template,
+fix pack step 0, handover.nocheck_faults exempts "choice" rows (kittest notes_choice_or_mistake). Sent to the step-0
+chat (session_01U3pKQzajtM6qStmRnscTke): sort every note choice/mistake first; count only mistakes toward tools.

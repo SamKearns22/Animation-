@@ -19,6 +19,10 @@ need to learn to draw it, before asking Sam.
 - Every fix is for all films: a fix that can only live in one film's code gets a "move to shared" line.
 
 ## Each note, in this order (about 9-16 steps)
+0. **Choice or mistake?** (Sam, 3 Dec) An artistic choice (taste and direction, or Sam seeing what he wants once
+   it is built) is simply made: status "choice: ...", should-have-caught "choice", no steps 4 on, never a problem
+   or a lesson. A mistake (what was described did not come out right) goes through every step. Unsure: ask Sam in
+   the one message, numbered, your pick first; never guess "mistake".
 1. **Mark it** (1 step, counted from here): `python3 source/notesteps.py note "8: the whale knocks the helideck"`.
    At 12 steps you are asked to say in one line what is stuck; at 20, stop the note: finish only an edit already
    made (its clip, the commit), write what is stuck in the film's notes and report it with the round.
