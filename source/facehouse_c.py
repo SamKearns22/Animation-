@@ -985,7 +985,7 @@ CAST = {   # the test pair (Sam, 14 Nov): the lines a people file would hold. Ch
                      brow_thick=0.032, brow_arch=0.03, brow_taper=0.6, neck_w=1.2, age_boost=0.0, plait_k=1.2, iris_r=0.98, pupil_r=0.28, iris_c=(56, 36, 26),
                      lid=0.24, shape=True, head=False),
     'huang': dict(hair='back', outfit=('suit', (30, 30, 34)), shirt=(28, 28, 30), tie=None,   # Jensen Huang (3 Dec):
-                  hair_c=(200, 200, 204), cut='swept_back', mouth=dict(kind='grin'),   # silver hair swept up and back:
+                  hair_c=(200, 200, 204), cut='swept_back', mouth=dict(kind='grin', wide=1.0),   # silver hair swept up and back:
                   #                                     one solid 3D haircut (rule 97, hair3d; chat 2)
                   head=False),   # his measured head refused (facehouse.measure_head: hair and skin not told apart)
     'walliams': dict(hair='swept', outfit=('suit', (31, 34, 58)), shirt=(246, 246, 246), tie=None,   # chat 13: his
