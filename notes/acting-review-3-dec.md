@@ -288,3 +288,13 @@ film notes (23.1-27) and archived notes (13-25), handovers chats 15, 32 and 34. 
 chat 5 ("Planned but NOT visible"). Grand Theft Autism: archived notes (note 16, shots 5-8 notes 1-3, note 15, v6
 note 1). DWP'd: its notes ("The acting list", "Record") and the screen's acting rows in its code. Milburn: archived
 notes, acting list and notes 7-9. Costs: each film's cost line.
+
+## Handover (3 Dec, this report's chat)
+- Done: this report, proposal only; no rule text or tool changed. Next: Sam's answers to the five questions above;
+  on any Y, a process job (Opus) opened from his answer. No next chat opened: waiting on Sam.
+- Branches named, not merged (logs and settings trials only): claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
+  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+- Left for their own chats (not this job): the old-films freeze count (35), the missing MAP in the Huang hair code and
+  the stale MAP in the house face code. The report is a little over 4,000 words on purpose (one whole report for Sam).
+- Cost: the session record carries no app cost figure (no usage), so none filed.
