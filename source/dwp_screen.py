@@ -120,14 +120,14 @@ def page():
         x += w
     d.line([200, 228, Wp - 200, 228], fill=(177, 180, 182), width=2)
     # heading
-    fh = _font('Bold', 58)
-    y = 262
-    for line in ('Temporary disruption to some DWP online', 'services'):
-        d.text((200, y), line, font=fh, fill=(11, 12, 12))
-        y += 68
+    fh = _font('Bold', 92)                       # Sam, 3 Dec: pixelated from a distance: the joke must read at once
+    y = 250
+    for line in ('Temporary disruption', 'to some DWP online', 'services'):
+        d.text((140, y), line, font=fh, fill=(11, 12, 12))
+        y += 104
     # body
-    fb = _font('Regular', 22)
-    y += 40
+    fb = _font('Regular', 30)
+    y += 30
     for para in ('We have taken some DWP online services offline as a precaution after we identified a cyber '
                  'incident affecting our systems.',
                  'We are working closely with the National Cyber Security Centre and Government Cyber Coordination '
@@ -136,10 +136,10 @@ def page():
                  'Regular benefit and pension payments are not affected and will be paid as normal.',
                  'If an online service you need is unavailable, please try again later. As always, we will never '
                  'message you to ask for bank details or ask you to click on links.'):
-        for line in _wrap(d, para, fb, 1050):
-            d.text((200, y), line, font=fb, fill=(11, 12, 12))
-            y += 31
-        y += 26
+        for line in _wrap(d, para, fb, 1320):
+            d.text((140, y), line, font=fb, fill=(11, 12, 12))
+            y += 38
+        y += 20
     _PAGE.append(im)
     return im
 
@@ -263,7 +263,10 @@ def _pose_note(sx):         # holding the note out to her with both hands (line 
     # (searched against screencheck's squashed-arm rule in the two-shot: the far arm, reaching in round the lid to
     # the page's middle, points nearly at the lens; its elbow high and back, its hand further out, it reads at 0.45)
     if sx > 0:
-        return (SH_X, 250, 0), (190, 250, 40), (52, 280, 150)
+        # the far arm's elbow hangs DOWN and a little forward, the forearm up to the hand (Sam, 3 Dec: it was bent the
+        # wrong way, the elbow up and back); searched for the least foreshortened arm with the elbow low in the two-shot (0.66 of its length)
+        wr = (52, 290, 60)
+        return (SH_X, 250, 0), ik((SH_X, 250, 0), wr, (0, 1, 1.5))[0], wr
     return (-SH_X, 250, 0), (-190, 320, 70), (-52, 334, 128)
 
 
@@ -517,7 +520,11 @@ class Rig:
         k = F / (F - depth) if abs(math.cos(math.radians(self.yaw))) > 0.8 else 1.0
         f0 = _flat(j3[0], self.yaw)
         el, wr = (tuple(a + (b - c) * k for a, b, c in zip(sh, _flat(q, self.yaw), f0)) for q in j3[1:])
-        B.arm(p, sh, el, wr, SHIRT, w=31)   # w=27 read thin beside the house legs (hunt 2)
+        limbs.NO_CREASE[0] = True               # Sam, 3 Dec: a stray line at the elbow (the house crease sat outside the bend)
+        try:
+            B.arm(p, sh, el, wr, SHIRT, w=31)   # w=27 read thin beside the house legs (hunt 2)
+        finally:
+            limbs.NO_CREASE[0] = False
         B.gesture_hand(p, el, wr, 'open', SKIN)
 
     def arm_2d(self, sx):
@@ -590,9 +597,12 @@ class Rig:
         corners = [(-HW + sx_, TOP + st, D), (HW - sx_, TOP + st, D), (HW - sx_, BOT - sb, D), (-HW + sx_, BOT - sb, D)]
         dst = [p.cam.P(*_view(self._rl(q), self.yaw)[0]) for q in corners]
         pg = page()
-        src = [(0, 0), (pg.width, 0), (pg.width, pg.height), (0, pg.height)]
         x0, y0 = int(min(x for x, _ in dst)), int(min(y for _, y in dst))
         x1, y1 = int(max(x for x, _ in dst)) + 1, int(max(y for _, y in dst)) + 1
+        tw = max(8, 2 * (x1 - x0))                      # Sam, 3 Dec: pixelated far off: shrink the page smoothly first
+        if pg.width > tw:
+            pg = pg.resize((tw, int(pg.height * tw / pg.width)), Image.LANCZOS)
+        src = [(0, 0), (pg.width, 0), (pg.width, pg.height), (0, pg.height)]
         if x1 - x0 < 4 or y1 - y0 < 4:
             return
         local = [(x - x0, y - y0) for x, y in dst]

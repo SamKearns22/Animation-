@@ -29,6 +29,7 @@ Nothing in any film changes: the shapes are swapped in memory while a picture or
   films (The Patriots 3, Cry Minister) with these limbs were moved to the store on 3 Dec 2026 (tool audit stage 2):
   store/source/limbs_trials.py.
 """
+NO_CREASE = [False]    # a figure with no elbows to mark (the screen character: Sam, 3 Dec, stray line at its elbow)
 import math
 import os
 import sys
@@ -302,7 +303,7 @@ def install(B):
             cosb = float(d1_ @ d2_) / ((np.hypot(*d1_) * np.hypot(*d2_)) or 1.0)
             bend = math.degrees(math.acos(max(-1.0, min(1.0, cosb))))
             crease = max(fold, min(1.0, max(0.0, (bend - 10) / 25)) * 0.55)
-            if crease > 0.2:                                 # a small crease inside the bend: even a relaxed arm's
+            if crease > 0.2 and not NO_CREASE[0]:            # a small crease inside the bend: even a relaxed arm's
                 side = -1 if turn > 0 else 1                 # slight bend shows where the elbow is (note 16)
                 c0 = spine[k_el] + side * n[k_el] * hw[k_el] * 0.95
                 q.line([tuple(c0), tuple(c0 - side * n[k_el] * hw[k_el] * 0.6 * crease)], INK, 2.0)
