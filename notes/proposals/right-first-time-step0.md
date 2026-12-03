@@ -93,9 +93,61 @@ Honest reading: most of the 302 silent checks look at faults Sam's notes show do
 in four films). They go by the plan's route: once the tool holds the limit and two films pass silent, the check
 retires. Removing them now, before the tool holds the limit, would lose the only guard.
 
+## Sam's answers (3 Dec, late)
+1. Y (remove the posted films' own checks). 2. Y (the spare copy; the non-checks off the list). 3. Y: "this has to be
+done intelligently so that these ideas fold and condense into the tools we already have. I would take them one at a
+time, decide how they are best implemented, and work from there." 4-7 (choice or mistake): not answered yet; my picks
+stand until he does. He asked for the work to carry on overnight (a continuation is scheduled for 01:41 UK time).
+
+## (d) done (3 Dec)
+- Retired 19: the film-only audits of ten posted films (Ad-Vanced Notice, Islamocommunism, Midterminal, The Patriots 3,
+  Poker-mon, Bingo Bingo, Prepper Minister, Protest Tiers, Terfwarts, Traitors), Blessed's own audit and its four
+  extra checks (hands touching, furniture, eyes, mouths), Power Crime Action's placard check, the kitchen scene's two
+  people checks, the spare shirt-pattern copy in ink.py. Each film's own `check` command still runs its other checks.
+- Found while removing (honest correction): Blessed's gates_wide, gates_at, gates_close, gates2_head and blessed_sets.gates
+  are drawing pieces (Brand at the prison gates), caught by the name pattern ("gate"); they stay, and go off the list
+  with the 8 other non-checks: checkaudit.NOT_CHECKS (13). The check table is rebuilt: 285 rows.
+- Kit test move_to_shared_catches_film_fixes replays the three retired Blessed lines as written (RETIRED).
+- Kit tests reaching the changed files: run in this chat (results below once read).
+
+## Step 1, limit 1: joins and stray lines (19 mistakes) - how it folds into what we have
+What the 19 have in common: one part of a person is drawn as several overlapping shapes, each with its own outline, and
+each shape's colour painted on its own. So lines appear inside one part (hair top over its fall, side hair, sleeve over
+the body, shoulder cap, belly lines, the smile's doubled curve) and colour shows where it should not (collar bleed,
+orange over the white collar, the grey box at the neck, the filled leg gap).
+Today each case has its own fix in its own place: facehouse_c.skin_edge_ink (side hair), people_parts.open_collar_three
+(collar flap), limbs._fillet and BIG_ONLY (shoulder), views_b._r7_union (seated legs), solid_seat PINHOLE (leg gap),
+people_famous._rib_hem, people lashes 'lid', plus a check or kit test for each (side_hair_one_area, side_hair_edge_inked,
+far_collar_flap_lies_flat, far_collar_flap_no_bleed, shoulder_cap_seen, legs_gap_see_through, stray_ink,
+handcheck.cap_faults and seam_faults, solid_seat.painted_faults). Seven fixes and ten checks for one idea.
+The proven method already in the project: bench_draw.ink (the 3D seated body, solid_seat): every dot knows which part
+it belongs to, and ink is drawn only where one part meets another or the depth jumps. Nothing inside a part can be
+inked, and a dot has one colour, so nothing leaks.
+Plan (condense, not add): give the shared flat pen the same idea. A "part" group on body.Pen (the pen views and views_d
+draw people with; burnham, ed, ink, flashes and ad_vanced_notice_sets carry their own copies): shapes drawn inside `pen.part('hair')` paint their colour and mark the part, their own outlines are not
+drawn, and when the group closes ONE outline is inked round the part's outside edge (facepick._ink_edge already does
+the mask-minus-itself line). Hair (top, fall, side pieces, fringe), collar with its flap, a sleeve with a body of the
+same cloth, and the legs become parts. Then the seven separate fixes fold into it one by one, each kept only where it
+still adds something, and the ten checks fold into ONE backup on the cast sheet (no ink inside a part, no part colour
+outside its outline), retiring after two silent films.
+Order: (1) a practice sheet first (rule: proven method): Huw's side hair, the DWP'd coach's bob, Huw's collar flap and
+the coach's shoulder, old and new side by side at phone size and full size; (2) the group in the shared pen, new films
+only (finished films keep their drawing, as BEFORE_BODY does; freeze drift must stay 0); (3) the existing kit tests on
+these parts must stay green; (4) fold each old fix, one at a time.
+Not covered by this method (stay as they are): the cast sheet's crop (castsheet), the wolves' line weight (the house
+look should measure every drawn thing, not only people), teeth and the smile (closed_curves_never_spike already
+guards the curve tool).
+
 ## State (3 Dec, this chat)
 - Message to Sam sent (counts, order of work, questions 1-3: remove group 1, remove group 2 and take the 8 non-checks
   off the list, start step 1 with joins). (d) waits for his Y.
 - Branches the start listed, named, not merged (live chats or log files only): claude/acting-chat6,
   claude/tool-audit-chat4, claude/gifted-cray-7gnb65 (DWP'd), wizardly-fermi, optimistic-hopper, r16-floor-all/deny,
   trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
+- Step 1, limit 1 begun (3 Dec, late): body.Pen.part() and body.Pen.ink_edge() added (used by nothing yet, so no film
+  changes); kit test one_part_one_outline (old way 1221 ink dots inside the part, as one part 0, outline all round).
+  Practice picture: notes/learn/one-part/bob-old-left-new-right.png (the bob's line across the top gone).
+  NEXT (01:41 chat): draw the DWP'd coach's real bob through pen.part() (people_turned / turnhead.hair: find where its
+  pieces are inked), then Huw's side hair and collar flap, old and new side by side at phone and full size; then put
+  it in the kit for new films only and fold the old fixes one by one (list above).
+

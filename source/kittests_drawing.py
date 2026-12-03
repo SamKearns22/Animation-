@@ -773,3 +773,48 @@ def wolf_house_line():
     return max(res['old']) > 1.45 and max(res['now']) <= 1.3, (
         'wolf outline / worker outline at 5, 7 m: old ' + ', '.join(f'{v:.2f}' for v in res['old'])
         + '; now ' + ', '.join(f'{v:.2f}' for v in res['now']))
+
+
+@test
+def one_part_one_outline():
+    """Right first time, limit 1 (Sam's Y, 3 Dec; notes/proposals/right-first-time-step0.md): shapes drawn inside
+    body.Pen.part() are one part: no ink inside it, one outline all round. The old way (each shape outlined on its
+    own: a haircut's top over its fall, a collar flap over the shirt) leaves a line inside the part; the part cannot."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    import body as B
+
+    class Cam:
+        s = 1.0
+
+        def P(self, x, y):
+            return (x, y)
+
+    def draw(as_part):
+        img = Image.new('RGB', (400, 400), (240, 240, 230))
+        pen = B.Pen(img, Cam())
+        hair = (112, 76, 50)
+        top = [(200 + 110 * math.cos(a), 150 + 70 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 60, endpoint=False)]
+        fall = [(95, 150), (305, 150), (300, 300), (100, 300)]
+        if as_part:
+            with pen.part():
+                pen.poly(fall, hair)
+                pen.poly(top, hair)
+        else:
+            pen.poly(fall, hair)
+            pen.poly(top, hair)
+        return np.asarray(img)
+
+    res = {}
+    for k in (False, True):
+        a = draw(k)
+        ink = np.all(a[..., :3] < 40, axis=2)
+        filled = np.all(np.abs(a[..., :3].astype(int) - (112, 76, 50)) < 6, axis=2) | ink
+        part = ndimage.binary_fill_holes(filled)
+        inside = ndimage.binary_erosion(part, iterations=8)
+        edge = part & ~ndimage.binary_erosion(part, iterations=2)
+        res[k] = (int((ink & inside).sum()), float(ink[edge].mean()) if edge.any() else 0.0)
+    ok = res[False][0] > 50 and res[True][0] == 0 and res[True][1] > 0.6
+    return ok, (f'ink dots inside the part: old way {res[False][0]}, as one part {res[True][0]}; '
+                f'outline coverage of the edge as one part {res[True][1]:.2f}')
