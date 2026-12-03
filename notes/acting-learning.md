@@ -25,6 +25,10 @@ and the face-part test).
 - No Sam verdicts reached this chat (chat 3 asked; none passed on by its end). Photos: Wikimedia refused every
   search (429, even a minute apart); Openverse (api.openverse.org, no key, slow) answered but gave no usable face
   for sheet 3 (a drawing, a body shot, a fashion photo). Openverse is the second library to try next time.
+- Kit run (`kittests.py --changed`: 87 tests reach this chat's code; stopped at its 29-minute limit after about 68,
+  stamps in notes/kittest-stamps.tsv): red only huw_closed_mouth_level and disgraced_animatic3_beats, both red on the
+  main line before chat 2 (chat 2 detail), not from this work. The new tests pass (eyes_look_down,
+  forehead_lines_on_lifted_brows, blank_stare_caught).
 - Handover check, not this job's: the freeze count 34 to 35 and the DWP'd animatic missing from the freeze list (as
   chats 1-3). Branches named at chat 4's start: the same nine as chat 3 (below), not merged.
 
