@@ -21427,6 +21427,10 @@
   {
    "at": "2026-12-03T07:35+00:00",
    "faults": 2
+  },
+  {
+   "at": "2026-12-03T22:28+00:00",
+   "faults": 2
   }
  ],
  "compare": "patriots5: 67.14% of a week, against the last 3 films' average 62.7% (crowd-pool 2.0, r7 30.94, proposal-route 155.07): 1.1x."

@@ -5,29 +5,28 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chats 1-4: sources, 15 how-tos, face-part test and fixes, eyes down, blank-stare check, forehead lines,
-  sheets 1-3 (README). Chat 5: the open jaw (gasp, shout). Chat 6: the Patriot's eyes-only rows, all fifteen, front
-  and turned (the mask's hole lifts with the brows; his turned eyes are his own; the smiling eye, faces `cheek`),
-  and the look-alike pairs sheet (nine pairs). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
-- **Spent:** chat 3 $4.81; chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
-- **Next:** chat 7 (opened: see the handover; Opus high): first Sam's verdicts if they came (his words kept with a
-  fail; passed rows from feelings.py into the shared kit; fix 4 his way with its kit test; his lids answer). Then
-  the pairs I could not tell apart myself (README chat 6: smug/proud, pleading/sad, curious/sincere, defeated/sad,
-  bored/sad on the woman): push each pair's telling mark from its how-to, sheet again; then gesture clips (step 6).
-- **Needs Sam:** 1. the Patriot's lids for sad, bored, smug (my pick Y: they come down; N: only his brows act).
-  2. the woman's brows over her fringe (my pick) or the fringe lifted. 3. pass or fail sheets 1-3, the open-jaw
-  sheet, the Patriot sheets and the pairs.
-- **Read:** this file; the README's chat 5 and chat 6 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** the smiling eye (faces `cheek`, 0 = as before); the
-  Patriot's turned eyes now his own (size, dot, stare); the mask's hole lifts with the brows (his films are frozen).
-- **For Claude:** facehouse_d._brow_lift/_slot_uv; facehouse_c._turn_mood (wide, squint, cheek, iris_r, pupil_r,
-  scale); turnhead.eyes st scale/iris_r; faces.eye cheek, CHEEK_ARCH; patriots5_cast.install turned wrapper;
-  feelings.py patriot/patriot_eye/MASK_SMILE/pairs_sheet; kittests_faces masked_eyes_act.
+- **Done:** chats 1-5: how-tos, face-part fixes, sheets 1-3, the open jaw (README). Chat 6: the Patriot's eyes-only
+  rows, all fifteen, front and turned (mask hole lifts with the brows; his own turned eyes; the smiling eye, faces
+  `cheek`) and the look-alike pairs (nine). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
+- **Spent:** chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
+- **Next:** chat 7 (Opus high): Sam's verdicts first if they came (his words with a fail; passed rows into the kit;
+  fix 4 his way; his lids answer); then push apart the pairs I could not tell (README chat 6), sheet again; then
+  gesture clips (step 6).
+- **Needs Sam:** 1. Patriot's lids for sad, bored, smug: Y (my pick) or N. 2. woman's brows over her fringe (my
+  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets and the pairs.
+- **Read:** this file; the README's chat 6 section; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** the smiling eye (`cheek` 0 = as before); his turned eyes.
+- **For Claude:** facehouse_d._brow_lift/_slot_uv; facehouse_c._turn_mood; turnhead.eyes; faces.eye cheek;
+  patriots5_cast.install; feelings.py patriot_eye/MASK_SMILE/pairs_sheet; kittests_faces masked_eyes_act.
 
 ## Chat 6 detail
 - No Sam verdicts reached this chat (chat 5's own messages: none after the sheets were sent).
 - Branches named at chat 6's start: the same nine as chats 3-5 (log files, two old settings tries), not merged.
 - Kit run: see the line below (filled at the end).
+- Handover check, not this job's: the freeze count 34 to 35 and the DWP'd animatic missing from the freeze list (as
+  chats 1-5); dwpd_note.py's map out of date (DWP'd's own file); the Patriot 5 notes file and its one exception row
+  without a reason (ALLOWED_POPS; a finished film, reached because chat 6 touched patriots5_cast.install).
+- Branch named at the end, not merged: claude/gifted-cray-7gnb65 (DWP'd's live chat, its own work).
 
 ## Chat 5 detail
 - No Sam verdicts reached this chat; the main line's new Sam messages were the Huang film's (hair), not this job.
@@ -83,4 +82,4 @@ and the face-part test).
 ## Branches named at chat 2's start (not merged: other jobs' and films' work, each merges its own)
 claude/bold-ritchie-6rnqx2 claude/tool-audit-chat3 claude/tool-audit-chat4 claude/bare-seated-body-kit claude/dwpd-chat5-build claude/dwpd-chat4-build claude/catalogue-finder-job claude/kit-test-marks claude/tool-audit-chat2 claude/nice-goodall-jm95e6 claude/process-breakdown-shared claude/bob-3d-chat3 claude/tool-audit-chat1 claude/confident-newton-ohteff claude/wizardly-fermi-27yl91 claude/patriot-voice-words claude/sleepy-lovelace-cfi2fz claude/gifted-cori-ip6rdc claude/vibrant-bohr-atr9u5 claude/practical-turing-6ggbh0 claude/huwbris-chat9 claude/nice-dirac-bgth7m claude/disgraced-chat8 claude/disgraced-chat7 claude/patriots5-chat30 claude/patriots5-animatic8 claude/festive-gates-ag1qz3 claude/disgraced-chat4 claude/determined-carson-5o5kzf claude/patriots5-chat29 claude/patriots5-chat25-notes claude/disgraced-chat3 claude/patriots5-chat28 claude/optimistic-hopper-u0w6tg claude/tool-cost-chat2 claude/patriots5-chat27 claude/cool-mccarthy-iu3mp2 claude/instructions-cleanup-ch3 claude/instructions-cleanup-ch2 claude/p5-chat27-test claude/patriots5-chat26 claude/quirky-ptolemy-quk5hl claude/patriots5-chat25 claude/patriots5-chat23 claude/animation-acting-notes-dpbmzg claude/r16-chat4-plan claude/patriots5-chat21 claude/vigilant-mendel-jstxim claude/patriots5-chat20 claude/r16-startup-trim claude/admiring-galileo-3oorwx claude/r16-chat2 claude/r16-floor-all claude/r16-floor-deny claude/r16-chat3 claude/trusting-babbage-a1n892 claude/p5-chat18 claude/patriots5-chat17 claude/patriots5-chat16 claude/p5-chat15 claude/patriots5-chat14 claude/p5-chat13 claude/patriots5-chat13c claude/patriots5-chat13b claude/p5-chat12 claude/p5-chat11 claude/pensive-hamilton-ncunk2 claude/festive-archimedes-c2uemp claude/gallant-turing-d97dm5 claude/p5-chat9-savetest claude/patriots5-chat8-sets claude/patriots5-chat7-sets claude/patriots5-chat6-sets claude/lucid-archimedes-z91suc claude/cool-hopper-y3ou0f claude/patriots5-tower-notes claude/patriots5-walking-boat claude/patriot5-collar claude/practical-hamilton-bugpn8 claude/patriots5-chat2-tower claude/cost-tests-chat5 claude/cost-test-4 claude/cost-test-3 claude/cost-test-2 claude/cost-5c-split claude/open-wounds-chat43 claude/replay-test-27nov claude/four-yeses-27nov claude/cost-spike-fix claude/lucid-pasteur-qol4oi claude/open-wounds-chat42 claude/r8-chat5 claude/jolly-ramanujan-2lcl2o claude/open-wounds-chat41 claude/seeing-test-chat-2-d3di27 claude/r14-tool-health claude/seeing-test-chat1 claude/upbeat-dirac-w16tn9 claude/pensive-wozniak-3c4glz claude/brexit-chat39 claude/open-wounds-shot-2-a7cfu2 claude/upbeat-ritchie-3d3b2y claude/open-wounds-chat36 claude/brexit-chat38 claude/elegant-knuth-xlgo94 claude/exciting-babbage-lp7tgs claude/open-wounds-chat35 claude/open-wounds-chat34 claude/brexit-chat33 claude/brexit-chat32
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 6.91% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 9.09% of a week (2026-12-03)
