@@ -1,9 +1,9 @@
-# Notes for Brexit Is Done (working name) (one file, numbered; mark each done as it is fixed)
+# Notes for Open Wounds (working name) (one file, numbered; mark each done as it is fixed)
 
 
 ## Brief checklist (Sam's words, 23 Nov; tick each against the film before the first animatic)
 (Template note, raise at the plan: the estimates proposal, notes/proposals/estimates.md, options 1 and 2.)
-News: Theresa May "aghast" at Burnham's EU plans, says "Brexit is done" (BBC, Sunday with Laura Kuenssberg, 22 Nov 2026).
+News: Theresa May "aghast" at Burnham's EU plans, says "Open Wounds" (BBC, Sunday with Laura Kuenssberg, 22 Nov 2026).
 - [x] 1. Theresa May "in this exact interview" (`references/brexit-is-done/may-interview-*.jpg`): seated, turned to
       screen-left, looking at the interviewer off-frame left; dark wood-panelled backdrop; plum jacket, patterned
       blouse, hands gesturing in front of her.
@@ -98,14 +98,14 @@ For Claude: main line claude/create-claude-md-oe8z4g; chat 42 branch claude/open
 - Sam 25 Nov 08:02: "So I'm thinking about this film, and obviously we need to hook people in the first 3 seconds, and it's just Theresa May giving dialogue in a seat ... really fluid acting throughout her and the other characters' lines ... make sure it's implemented": the Acting plan section (built chat 15).
 - Sam 24 Nov (sets chat): "We always want the character in centre right of the frame. With a decent amount of space around them." Then: "In the case of this film. For the interview joke. Always in the same position as May." Carried in notes/brexit-is-done-sets.md (shot table: all three centre right, face about 60% across, space round them); note 9 lets May be framed a little wider, Kemi and Blair matching her.
 
-## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py Brexit Is Done (working name) sketch OUT.jpg`); places
-benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py Brexit Is Done (working name) OUT.jpg`)
+## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py Open Wounds (working name) sketch OUT.jpg`); places
+benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py Open Wounds (working name) OUT.jpg`)
 
 Rehearsal clips sent: none: Sam, 24 Nov (Q8), build in film order instead. (rule 8: the 3-4 riskiest moves as 2-3 s clips, before building the rest; the date and file,
 or "none: why". Pre-flight warns until this line is filled)
 
-Shot board sent: (rule 11: every shot on one board before any move is written: `rough.py board Brexit Is Done (working name) OUT.jpg`, send
-it, then `rough.py sent Brexit Is Done (working name) OUT.jpg --delivered --board`, which records it. Pre-flight refuses to run until the record
+Shot board sent: (rule 11: every shot on one board before any move is written: `rough.py board Open Wounds (working name) OUT.jpg`, send
+it, then `rough.py sent Open Wounds (working name) OUT.jpg --delivered --board`, which records it. Pre-flight refuses to run until the record
 holds every shot, each with someone in SHOT_CAST, sent before the first move; and while any "done?" box below is blank:
 rule 14)
 

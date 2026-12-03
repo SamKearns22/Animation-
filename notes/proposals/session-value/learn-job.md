@@ -7,7 +7,7 @@ not yet measured: which printouts are biggest, what the small automatic checks t
 much time on the dearer model (Opus) goes on routine work. For each gap worth at least 1% of a week per film, you get
 one Y or N with its saving." Lost: nothing until Sam says yes. Added: this one measuring chat.
 
-Films: Grand Theft Autism and Brexit Is Done (notes/ledger/grand-theft-autism.json, brexit-is-done.json; their
+Films: Grand Theft Autism and Open Wounds (notes/ledger/grand-theft-autism.json, brexit-is-done.json; their
 existing stepcost/dearest split already gives search printouts ~13%/~12%, pictures ~5%, other printouts ~2%).
 
 Measure (read the ledger first; list_events on the films' chats only for what the ledger lacks, sampled, not all):

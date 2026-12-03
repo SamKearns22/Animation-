@@ -2,7 +2,7 @@
 Yes. The Facts line about "a second flat-colour copy of each frame (one colour per person, hand, prop)" proposes a remedy. It also turns out to exist already: handcheck draws each person a second time in key colours, one layer per sleeve and hand (source/handcheck.py, header; views.PROBE).
 
 ## Results
-- Brexit Is Done: 62.76% of a week spent against a 52% estimate, over 37 chats, with 15 notes, 7 of them repeats (notes/ledger/brexit-is-done.md).
+- Open Wounds: 62.76% of a week spent against a 52% estimate, over 37 chats, with 15 notes, 7 of them repeats (notes/ledger/brexit-is-done.md).
 - 8 of the film's 26 note rows are about movement or contact over time: 13 (a pounce with no reaction), 14 (a fight not vigorous enough), 15 (guests popping out of a void), 19 (hands hovering over the armrests), 22 (a pounce too quick to read), 23.1 (moves comically large), 23.3 (the in-between frames of a gesture), 23.4 (runners swapping who is in front). Source: notes/brexit-is-done.md and notes/archive/brexit-is-done-notes.md, Notes tables.
 - What should have caught those 8: for 19, 22 and 23.3, "none". For 23.1 a check existed (movesize) but had only a floor, set from a sheet and never from films Sam had passed. For 23.4 a check existed (cover) but merged the guests, never recorded the wolves, was never run on the film, and was skipped under Override. Same source.
 - GTA animatic v5: 7 of 9 notes are drawing-order or passing-through faults in motion (2-6, 8, 9). Source: notes/sam-notes/gta-v5/notes.md.

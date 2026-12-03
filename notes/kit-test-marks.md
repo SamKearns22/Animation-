@@ -6,20 +6,18 @@ Other branches the start listed hold only log lines (plainwords.log, chainguard.
 trials: named here, not merged.
 
 ## Where things stand
-- [x] 1. Every kit-test red gets one word (source/kitmarks.py, notes/kittest-marks.tsv): real / out-of-date / known
-  (owner, 7 days). Unmarked or overdue reds stop the handover; known ones print as one KNOWN line. See Details.
-- [x] 2. head_moves_not_comic, early_move_size: caught a real break in the move-size check (blinks, 29 Nov); fixed in
-  movesize.py. Brexit Is Done is POSTED (Sam, 3 Dec: "That film is finished"; I had marked its small nods "known,
-  unfinished": wrong, I read its stale notes, not the finished-films list). Tests now accept exactly its five shipped
-  small moves (BREXIT_POSTED_SMALL); both green, marks closed. kitmarks refuses "known" on a finished film.
-- [x] Found: the finder sent "head-bob" to the new bob haircut (bob3d.py); fixed in page.py; marked real, closed.
-- [ ] 3. Three paperwork tests that guard nothing: put to Sam (questions 1-3); removal only on his Y.
-- [ ] Which of Sam's three accounts this chat is on: asked (question 4); then ledger.py account set LETTER, appcost.
+- [x] 1. Every kit-test red gets one word (kitmarks.py): real / out-of-date / known (owner, 7 days; never a finished film).
+- [x] 2. The two nod tests: real break in the size check fixed (blinks, 29 Nov); Open Wounds is posted, its five
+  shipped small moves accepted; both green.
+- [x] 3. Three paperwork tests removed (Sam Y, 3 Dec); rule "One message, never twice" tested on the live stop.
+- [x] Open Wounds by its title in every file but Sam's own words; old names stopped in messages (titles.json).
+- [x] Found and fixed: finder head-bob (bob haircut); two tools with no promise line. Account: C.
 - Open rule requests: none.
-- Branches the start listed, named (log lines or settings trials only, not merged): claude/wizardly-fermi-27yl91,
-  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
-  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9. Merged: claude/nice-goodall-jm95e6.
+- Named, not this job's: FREEZE lines at this handover (people kit reach 34 -> 35; animations/dwpd-animatic.mp4 not
+  in films.json) and huang_hair3d.py with no MAP come from the DWP'd and Huang chats' work, not this one.
+- Branches named: claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
+  claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9 (logs or trials only).
 
 ## Details
 - [x] 1. Every kit-test red gets one word, kept in notes/kittest-marks.tsv (source/kitmarks.py): real (fix before the
@@ -38,7 +36,7 @@ trials: named here, not merged.
   are back to exactly 27 Nov's; Disgraced's move-size result unchanged (none before, none after). head_moves_not_comic's
   old-amounts half was also out of date (chat 39's nod rescale, 26 Nov 22:44, makes 5 of the 6 old amounts too large,
   not 6): updated, each of the five named. What is left is the film's own small nods (Kemi 17.55 s 6 px, 22.82 s
-  3 px, Blair's preen 28.83 s 7 px; need 10+): both marked known, owner Open Wounds (Brexit Is Done), limit 10 Dec.
+  3 px, Blair's preen 28.83 s 7 px; need 10+): both marked known, owner Open Wounds, limit 10 Dec.
 - [x] Found on the way: tool_health_finder_head_bob / finder_reaches_shared_nod red: the new solid bob haircut
   (bob3d.py, 2 Dec) took Sam's note "It's not a nod, it's a head-bob" away from the nod drawing. Fixed in page.py
   (HEAD_BOB: a head that bobs is a nod; 'bob' alone, the hairstyle, untouched). Marked real.
@@ -61,5 +59,7 @@ trials: named here, not merged.
 This chat has no tool that can wake it at a set clock time (the longest wait it can set is about 2 hours); said so.
 
 ## Next
-Read: this file only (not a round of film notes, so no fix pack: settled at this handover). On Sam's answers: delete the tests he says Y to (and the watcher promise for estimate_faults),
-run kittests --touching on what goes, set the account letter, push to the main line. Opus medium.
+None: the job is done. Sam's 3:30am reminder (4 Dec) comes back into this chat.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 1.23% of a week (2026-12-03)
+- READ line: no next chat (job done), so no fix pack; the handover's READ line is answered here.

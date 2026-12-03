@@ -103,7 +103,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 ## Working with Sam: the checks (the rules are word for word in the next section)
 | CLAUDE.md section | Rules (old numbers) | Check |
 |---|---|---|
-| Messages to me | M1, M2, M3, M4, M5, M7, P5, P16, P17; never "your chats are long"; back-end proposals in fixed fields | `propose.py` (fields, `plain`, `reader` as advice, `blocks`); `plainwords.py`; kittests `plain_check_fields`, `guard_one_correction`, `never_blame_long_chats`; the rest by hand |
+| Messages to me | M1, M2, M3, M4, M5, M7, P5, P16, P17; never "your chats are long"; back-end proposals in fixed fields | `propose.py` (fields, `plain`, `reader` as advice, `blocks`); `plainwords.py`; kittests `plain_check_fields`, `plain_words_one_resend`, `plain_words_film_title`, `never_blame_long_chats`; the rest by hand |
 | Asking me before you go on | P2, P3 (rule 14), P4, P7 | by hand; `preflight.cast_faults`; `finish.py` on the animatic's clean render |
 | Rules are permanent | P1; the proposal route | `propose.py hook`; `propose.py review` at film end; handover search |
 | Models and chats | 31, P14, P10, P8 (rule 74), P9 (rule 19); chats open the next chat | by hand; models: handover.py (start and end) |

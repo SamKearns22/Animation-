@@ -109,7 +109,7 @@ def mark(test, kind, owner, why, days=LIMIT_DAYS, path=None, when=None, sid=None
 
 def finished_film_named(text, films=None):
     """The finished film a mark's owner or reason names, or ''. Sam, 3 Dec ("That film is finished"): a test red on
-    Brexit Is Done's posted nods was marked 'known, Open Wounds' as if the film were still being made; nothing looked
+    Open Wounds' posted nods was marked 'known, Open Wounds' as if the film were still being made; nothing looked
     at the finished-films list (source/data/freeze/films.json)."""
     if films is None:
         try:
@@ -118,6 +118,14 @@ def finished_film_named(text, films=None):
         except (OSError, ValueError):
             films = []
     slug = '-' + re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') + '-'
+    try:                                      # a finished film named by its title (source/data/titles.json)
+        import json
+        for k, v in json.load(open(os.path.join(ROOT, 'source', 'data', 'titles.json'))).items():
+            t = '-' + re.sub(r'[^a-z0-9]+', '-', v['title'].lower()).strip('-') + '-' if isinstance(v, dict) else ''
+            if t and k in films and t in slug:
+                return k
+    except (OSError, ValueError):
+        pass
     for f in films:
         if (len(f) >= 5 or '-' in f) and f'-{f}-' in slug:
             return f

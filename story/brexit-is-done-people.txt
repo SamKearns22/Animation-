@@ -1,4 +1,4 @@
-# Brexit Is Done: the cast (23 Nov). Faces from the face tool (references/faces/NAME), hair pieces in facehouse.
+# Open Wounds: the cast (23 Nov). Faces from the face tool (references/faces/NAME), hair pieces in facehouse.
 
 # may: Theresa May (the BBC interview, 22 Nov 2026: plum jacket, patterned blouse, pearls)
 head: house may, hair bob, look detail
