@@ -95,3 +95,18 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   there, not this job's; left for the tool-audit chat. kittest bare_seated_body: passes.
 - App cost: $1.99 (ledger appcost, within 25% of the estimate). Next: Sam's Y/N on both sheets and question 1; his
   answer returns to this chat.
+
+## Sam's notes after chat 2's sheets (2-3 Dec), done in chat 2
+Sam (on a frame from DWP'd chat 4's set, not chat 2's sheet): "Torso still does not combine with screen, a floating
+gap between them. It can go up and behind it. Conversely, the arms should come forward and attach to the black screen
+side itself. Currently they are behind the screen and liable to clip through it."
+- Waist (a note given before: rule 30): why it came back: the picture was drawn by DWP'd chat 4, started before chat 2's
+  waist fix reached the main line, so it drew the old cut. Today's code at that angle: waist_gap passes (yaws -15, 10,
+  20 tried too). Chat 4 told to merge the main line before drawing the screen again.
+- Arms: shoulders moved from 14 inside the lid's edge to on its side (SH_X = HW + 34: the arm's inner edge touches the
+  side, never over the page); from the front they are drawn over the lid (ARMS_FRONT), from behind behind it. Check
+  `dwp_screen.arm_faults` (from the front none of an arm hidden by the lid; every arm seen touches it): red as Sam saw
+  them (23-36% of each arm hidden), green now; kittest dwpd_arms_on_screen_side. Side-on, the poses 'open', 'hips',
+  'chest' and both-hands 'note' were already refused by the arm check before (not used side-on); unchanged.
+- Sam asked for a reminder to restart this work at 3:30am: no tool in this chat can set a timed reminder (said so); the
+  chat had already resumed at 5:32.
