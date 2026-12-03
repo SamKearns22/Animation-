@@ -1,6 +1,10 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, chat 2 done; waiting on Sam's Y/N on cast v2)
+## Where things stand (3 Dec, chat 2: cast v4 sent; waiting on Sam's Y/N)
+- Sam on cast v3: "Still think the mouth is a bit too wide." (his second mouth note, rule 30) -> note 13; cast v4:
+  review/huang/huang-cast-v4.jpg (+ huang-cast-v4-small-face.jpg).
+- Sam on cast v2: "Looked good but why does the lower mouth look too wide and weird? Upper one looks okay" -> fixed
+  (note 12), cast v3 sent: review/huang/huang-cast-v3.jpg (+ the small face close: huang-cast-v3-small-face.jpg).
 - Chat 2 built (Opus, high): (1) his hair as ONE solid swept-back 3D cut (source/hair3d.py, CUTS 'swept_back';
   bob3d's way made general: a haircut = edge, thickness over the top front to back, thickness near the edge; every
   view, front included, cut from it). His CAST entry: cut='swept_back' (the 'back' piece tweaks dropped).
@@ -54,6 +58,19 @@
    huw_closed_mouth_level, disgraced_animatic3_beats (notes 4-5, red before), and solid_crop_same (no module
    sheet_solid), fold_stub (a missing example picture), people_from_a_description (no git ref film/blessed in this
    copy), shoulder_cap_seen: these four checked on 46aa03b9 (before chat 2): red there too. Not caused here.
+12. Lesson (chat 2, Sam on cast v2's full figure: the grin "too wide and weird"; the close-up "okay"): the grin was
+   the same width (59% of the face) at both sizes, but the house's lines shrink slower than the drawing (Pen.w), so
+   on the small figure the outline and top lip took 24% of the mouth against 11% close up and covered the teeth: a
+   flat wide band. Why nobody saw it: no check compared a face part between the close-up and the full figure, and I
+   looked at the close-ups. Now: a new film's grin (kit_house grin_scaled, people.install) shrinks its lines with the
+   mouth below the close-up's size and drops the top-lip line when small (faces.house_mouth); kittest grin_small_same
+   (catches 24%, passes 17%). Frozen: source/huang_mouth.py. Looking lesson: compare each face part at full figure
+   size against the close-up, side by side at one size.
+13. Lesson (chat 2, rule 30: the same mouth noted twice): the first fix read "too wide" as a LOOK (the lines) and,
+   having measured the width as the same share at both sizes, never touched the width. Sam meant the width: his grin
+   was 1.12 times the mouth measured off his photos (house_mouth's default). Now wide=1.0 (his CAST entry), 11%
+   narrower. Lesson: when Sam names a size, change that size; a measurement that says "the same at both sizes" says
+   nothing about whether it is right.
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
