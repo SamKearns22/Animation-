@@ -157,7 +157,7 @@ def _typing_at(t):
     return _L['12']['start'] <= t < _L['12']['start'] + BURST_12
 
 
-LEAN_TAKE = 28.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
+LEAN_TAKE = 22.0            # degrees: she leans across the desk to take the note (it is just in reach at 30; chat 8)
 
 
 def _lean_at(t):
@@ -169,7 +169,7 @@ def _lean_at(t):
     return 9.0 + (LEAN_TAKE - 9.0) * take_in * (1.0 - back) - 4.0 * wind + 9.0 * snap
 
 
-ROLL_TAKE = 380.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
+ROLL_TAKE = 280.0           # units her chair rolls in towards the desk as she reaches (a leaning reach is not enough)
 
 
 def _roll_at(t):
@@ -631,6 +631,8 @@ def frame(name='two', t=0.0):
     S.draw_parts(img, cam, D.bin_parts())
 
     import dwpd_note as N
+    pose = _coach_pose(cam, t)                    # her first: the sheet and the ball are drawn from where her fist really is
+    N.ACTUAL[0], N.ACTUAL[1] = t, _hand_px(cam, pose[2], pose[3], pose[4], pose[0], pose[5], pose[1])
     rig, rc = screen_rig(cam, t)
     where, quad = N.state(t, rig, rc, cam)
     lw = max(1.5, 2.6 * rc.k * 1.4)
@@ -660,7 +662,6 @@ def frame(name='two', t=0.0):
     if where == 'hook':
         rig.between = lambda p: N.draw_px(img, quad, lw=lw)
     hands = TAKE - N.REACH_IN <= t <= DROP + N.BACK_AT + N.BACK_FOR      # her hand is on the sheet's business
-    pose = _coach_pose(cam, t)
     before = img.copy() if hands else None
     _coach(img, cam, t, desk, pose)
     if hands:

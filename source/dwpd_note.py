@@ -205,6 +205,10 @@ def state(t, rig, rc, cam):
     held_at = F.word_at('10', 'note') - 0.05
     held = rig_px(rig, rc, held_quad(rig, mpu))
     if t >= held_at:
+        if t >= F.TAKE - 0.4 and ACTUAL[0] is not None:   # he offers it: the sheet slides on towards her hand, and by her
+            c = np.array(held[CORNER], float)             # pinch (TAKE) its corner is in her fingers
+            u = _ease((t - (F.TAKE - 0.4)) / 0.4)
+            held = [tuple(np.array(q) + (np.array(ACTUAL[1]) - c) * u) for q in held]
         return 'hook', held
     # lifted by the far hand at its near-right corner: the shape turns from lying on the desk to held, about it
     u = F._ease((t - F.PICK_T) / (held_at - F.PICK_T))
@@ -275,6 +279,17 @@ def _wind_point(cam):
     c0 = _C[('hand', cam.name)][0]
     hb = _bin(cam)[0]
     return c0 + (hb - c0) * (1.0 - WIND_BACK) + np.array([0.0, -95.0])
+
+
+ACTUAL = [None, None]          # (t, where her hand really is, picture point): set by the film before it draws a frame
+
+
+def hold_at(cam, t):
+    """Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point
+    if the film has not said. The sheet and the ball are drawn from this, so nobody sees paper hanging in the air."""
+    if ACTUAL[0] is not None and abs(ACTUAL[0] - t) < 1e-6:
+        return np.array(ACTUAL[1], float)
+    return hand_at(cam, min(t, __import__('dwpd').DROP))
 
 
 def hand_at(cam, t):
@@ -376,7 +391,7 @@ def ball_at(cam, t):
     import dwpd as F
     s = _pxm(cam, min(t, F.DROP - 0.1))
     r = 0.22 * W_M * s * 0.85 * 1.6
-    hand = hand_at(cam, min(t, F.DROP))
+    hand = hold_at(cam, t) if t <= F.DROP else hand_at(cam, F.DROP)
     c = hand + np.array([-0.9 * r, 0.8 * r])             # peeking out of the fist (the hand is drawn over it)
     if t <= F.DROP:
         return c, r
@@ -398,7 +413,7 @@ def free_state(t, cam, rig, rc):
     th, om = tab[min(max(tab), round(t / dt))]
     s = _pxm(cam, t)
     Lp, Wp = L_M * s, W_M * s * 0.85
-    c = hand_at(cam, min(t, F.DROP))
+    c = hold_at(cam, min(t, F.DROP)) if t <= F.DROP else hand_at(cam, F.DROP)
     drop = max(0.0, t - F.DROP)
     if drop:                                              # let go: falls, still turning a little
         c = c + np.array([0.0, 0.5 * 9.8 * s * drop ** 2])
