@@ -4,6 +4,7 @@ nailed first time"). actcheck cannot see her: her typing hands sit at the frame'
 moves: travel 0.00) and her head only tilts. So each row is measured from the film's own settings, per word.
 
 MAP
+  'stare'  eyes on him through the line, no typing, a firm nod on its `lands` word; 'blink': blinks a minute
   rows ... film.COACH_ROWS: dict(line, kind, why, [lands]) where kind is
            'mouse'  hand on the mouse: no typing taps, head still allowed to tilt
            'type'   typing taps a second at least TAPS_MIN on both hands (hand lift of at least TAP_MIN units)
@@ -59,9 +60,9 @@ def _taps(ys, fps=24):
 
 
 def row(film, r):
-    t0, t1 = _window(film, r)
-    tag = f"line {r['line']} ({r['why']})"
-    rolls, nods = _head(film, t0, t1)
+    t0, t1 = _window(film, r) if 'line' in r else (0.0, film.DUR)
+    tag = f"line {r['line']} ({r['why']})" if 'line' in r else f"whole film ({r['why']})"
+    rolls, nods = _head(film, t0, t1) if r['kind'] != 'blink' else (0.0, 0.0)
     head_ok = rolls >= HEAD_ROLL_MIN or nods >= HEAD_NOD_MIN
     nums = f'head tilt {rolls:.1f} deg, dip {nods:.2f}'
     bad = []
@@ -87,11 +88,34 @@ def row(film, r):
             bad.append(f'look shift {shift:.2f} under {LOOK_MIN}')
         if back > 0.05:
             bad.append('eyes do not come back to the monitor')
+    if r['kind'] == 'stare':      # the verdict: eyes on him all through, hands off the keys, a firm nod on the last word
+        n = max(2, int((t1 - t0) / 0.25))
+        on = sum(film.eye_contact(t0 + i * (t1 - t0) / n) >= 0.8 for i in range(n + 1)) / (n + 1)
+        typing = any(film._typing_at(t0 + i * (t1 - t0) / n) for i in range(n + 1))
+        w = film.word_at(r['line'], r['lands'])
+        nod = max(film._CoachHead(film.HEAD_LIFE['coach'].life).at_time(w + d / 24)[1] for d in range(-3, 6))
+        nums += f', eyes on him {on:.0%} of the line, typing {"yes" if typing else "no"}, nod on "{r["lands"]}" {nod:.2f}'
+        if on < 0.75:
+            bad.append(f'eyes on him only {on:.0%} of the line')
+        if typing:
+            bad.append('she is still typing during the verdict')
+        if nod < 0.9:
+            bad.append(f'no firm nod on "{r["lands"]}" ({nod:.2f})')
+    if r['kind'] == 'blink':
+        import numpy as np
+        f = film._coach_face()
+        n = len(f['blinks'])
+        per_min = n / (film.DUR / 60)
+        nums = f'{n} blinks in {film.DUR:.0f} s ({per_min:.0f} a minute)'
+        if per_min < 12:
+            bad.append(f'only {per_min:.0f} blinks a minute')
     if r['kind'] == 'take':
         trav, w1, w2 = film.take_measure()
         nums += f', hand carries the note {trav:.0f} px across the two-shot (hold {w1:.1f} at the take, {w2:.1f} at the drop)'
         if trav < TAKE_MIN or min(w1, w2) < 1.0:
             bad.append(f'carry {trav:.0f} px under {TAKE_MIN} or the hand lets go early')
+    if r['kind'] == 'blink':
+        return ('FAULT ' if bad else 'PASS ') + tag + ': ' + ('; '.join(bad) if bad else nums)
     if r['kind'] != 'mouse' and not head_ok and r.get('talks', True):
         bad.append(f'head almost still ({nums})')
     return ('FAULT ' if bad else 'PASS ') + tag + ': ' + ('; '.join(bad) if bad else nums)

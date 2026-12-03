@@ -264,8 +264,22 @@ def _ease(u):
     return u * u * (3 - 2 * u)
 
 
+WIND_UP = 0.42                   # seconds before DROP that she is at the wind-up point (chat 12, Sam: "scrunch it up and
+WHIP = 0.14                      # then violently throw it"): the hand whips from the wind-up to the bin over this long
+FLIGHT = 0.2                     # seconds the ball flies from her hand into the bin
+CRUMPLE = (0.12, 0.5)            # seconds after RELEASE that the sheet scrunches into a ball in her fist
+WIND_BACK = 0.55                 # share of the way back towards the keys the hand pulls (and up) for the wind-up
+
+
+def _wind_point(cam):
+    c0 = _C[('hand', cam.name)][0]
+    hb = _bin(cam)[0]
+    return c0 + (hb - c0) * (1.0 - WIND_BACK) + np.array([0.0, -95.0])
+
+
 def hand_at(cam, t):
-    """Where her pinching hand is, as a picture point, while the sheet is hers (TAKE to DROP); None outside it."""
+    """Where her hand is, as a picture point, while the sheet is hers (TAKE to DROP+): carried to a wind-up point,
+    then a fast whip to the bin on DROP and a follow-through."""
     import dwpd as F
     key = ('hand', cam.name)
     if key not in _C:
@@ -275,10 +289,19 @@ def hand_at(cam, t):
     hb = _bin(cam)[0]
     if t < F.RELEASE:
         return _corner_px(cam, t)[0]
-    a, b = F.RELEASE + CARRY_AT, F.DROP - 0.1
-    u = _ease((t - a) / (b - a))
-    p = c0 + (hb - c0) * u
-    return p + np.array([0.0, -ARC * math.sin(math.pi * u)])
+    pw = _wind_point(cam)
+    a, b = F.RELEASE + CARRY_AT, F.DROP - WIND_UP
+    if t < b:
+        u = _ease((t - a) / (b - a))
+        return c0 + (pw - c0) * u + np.array([0.0, -ARC * math.sin(math.pi * u)])
+    w0 = F.DROP - WHIP
+    if t < w0:                                           # holds the wind-up, pulling back a touch more
+        return pw + (c0 - hb) * 0.04 * _ease((t - b) / (w0 - b))
+    if t < F.DROP:
+        u = ((t - w0) / WHIP) ** 2                       # snaps: slow off the mark, fastest at the let-go
+        return pw + (hb - pw) * u
+    f = min(1.0, (t - F.DROP) / 0.3)                     # follows through a little, then eases
+    return hb + (hb - pw) * 0.22 * math.sin(math.pi * f / 2)
 
 
 def reach(cam, t):
@@ -292,8 +315,7 @@ def reach(cam, t):
         return _corner_px(cam, t)[0] if t > t0 else hand_at(cam, F.TAKE), u
     if t <= F.DROP:
         return hand_at(cam, t), 1.0
-    hb = hand_at(cam, F.DROP)
-    return hb, 1.0 - _ease((t - t1) / BACK_FOR) if t > t1 else 1.0
+    return hand_at(cam, t), 1.0 - _ease((t - t1) / BACK_FOR) if t > t1 else 1.0
 
 
 def _pxm(cam, t):
@@ -334,6 +356,39 @@ def _swing(cam):
     return tab
 
 
+def draw_ball(layer, c, r, lw=2.0):
+    """The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots)."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(layer)
+    rng = np.random.default_rng(5)
+    ang = np.linspace(0, 2 * math.pi, 11)[:-1]
+    pts = [(c[0] + math.cos(a_) * r * (0.78 + 0.3 * rng.random()), c[1] + math.sin(a_) * r * (0.78 + 0.3 * rng.random()))
+           for a_ in ang]
+    d.polygon(pts, fill=PAPER + (255,), outline=(40, 40, 46, 255))
+    for k in range(3):
+        i, j = (k * 3) % 10, (k * 3 + 5) % 10
+        d.line([pts[i], (c[0], c[1]), pts[j]], fill=(150, 150, 150, 255), width=max(1, int(lw * 0.6)))
+    d.line(pts + [pts[0]], fill=(40, 40, 46, 255), width=max(1, int(lw)))
+
+
+def ball_at(cam, t):
+    """(centre, radius) of the scrunched ball at t, in her fist until DROP, then flying into the bin."""
+    import dwpd as F
+    s = _pxm(cam, min(t, F.DROP - 0.1))
+    r = 0.22 * W_M * s * 0.85 * 1.6
+    hand = hand_at(cam, min(t, F.DROP))
+    c = hand + np.array([-0.9 * r, 0.8 * r])             # peeking out of the fist (the hand is drawn over it)
+    if t <= F.DROP:
+        return c, r
+    dt = t - F.DROP
+    hb, kb, rim, bx = _bin(cam)
+    g = 9.8 * kb
+    gap = rim + r - c[1]
+    vy = (gap - 0.5 * g * FLIGHT ** 2) / FLIGHT + 120.0
+    x = c[0] + (bx - c[0]) * min(1.0, dt / FLIGHT)
+    return np.array([x, c[1] + vy * dt + 0.5 * g * dt ** 2]), r
+
+
 def free_state(t, cam, rig, rc):
     """The sheet after he lets go: ('hook' while it is still near his hands, 'free' after, quad, clip) at t."""
     import dwpd as F
@@ -354,7 +409,15 @@ def free_state(t, cam, rig, rc):
     held = _C[('hand', cam.name)][1]
     u = _ease((t - F.RELEASE) / SETTLE)
     quad = blend_quads(held, hang, u)
-    where = 'hook' if u < 1.0 and t < F.RELEASE + 0.4 else 'free'
     CLIP[0] = _bin(cam)[2]
     CLIP[1] = _bin(cam)[3]
+    k = _ease((t - (F.RELEASE + CRUMPLE[0])) / (CRUMPLE[1] - CRUMPLE[0]))
+    if k >= 1.0:
+        return 'ball', ball_at(cam, t)
+    if k > 0.0:                                           # scrunching: the sheet shrinks into her fist, edges buckling
+        cx = np.mean(quad, axis=0)
+        tgt = ball_at(cam, t)[0]
+        quad = [tuple((np.array(q) - cx) * (1 - 0.8 * k) * (1 + 0.12 * math.sin(7 * k + i)) + cx + (tgt - cx) * k)
+                for i, q in enumerate(quad)]
+    where = 'hook' if u < 1.0 and t < F.RELEASE + 0.4 else 'free'
     return where, quad
