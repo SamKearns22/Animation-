@@ -789,74 +789,77 @@
    "cost": 2.91,
    "src": "app",
    "sid": "session_01U3pKQzB7afbvBLB69seVSu",
-   "steps": 180,
-   "hist_k": 274,
+   "steps": 206,
+   "hist_k": 297,
    "kinds": {
-    "tool search": 33.7,
-    "whole-file .py read": 1.8,
-    "renders": 3.7,
-    "pictures": 0.5,
-    "tool lookups": 0.2,
-    "app tools (chats, files sent)": 0.5,
+    "tool search": 33.3,
+    "whole-file .py read": 1.6,
+    "renders": 3.1,
+    "pictures": 0.4,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.6,
     "running checks and tools": 0.3,
-    "reading notes": 1.3,
-    "small shell commands (listing, moving, copying)": 1.2,
+    "reading notes": 1.2,
+    "small shell commands (listing, moving, copying)": 1.1,
     "reading kit code": 0.3,
-    "Claude's words (thinking and writing)": 40.0,
-    "start-up reading": 14.7,
-    "messages and reminders": 1.9
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 41.3,
+    "start-up reading": 14.2,
+    "messages and reminders": 2.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 143,
+    "tool search": 160,
     "whole-file .py read": 5,
     "page.py": 0,
     "routine": 0,
     "renders": 10,
     "pictures": 1,
-    "other": 29
+    "other": 33
    },
    "split": {
-    "usd": 10.0254,
-    "total": 10.0254,
+    "usd": 11.8363,
+    "total": 11.8363,
     "floor_k": 42,
     "blocks": {
-     "carried history": 40.3,
-     "Claude's words": 24.1,
-     "new writes": 18.6,
-     "start-up floor": 17.0
+     "carried history": 43.8,
+     "Claude's words": 22.9,
+     "new writes": 17.3,
+     "start-up floor": 16.0
     },
     "origins": {
-     "Claude's words": 46.4,
-     "result: tool search": 29.3,
-     "start-up floor": 17.0,
-     "result: other": 3.4,
-     "messages and reminders": 2.2,
+     "Claude's words": 46.5,
+     "result: tool search": 29.4,
+     "start-up floor": 16.0,
+     "result: other": 3.5,
+     "messages and reminders": 2.7,
      "result: whole-file .py read": 0.9,
      "result: renders": 0.5,
      "result: pictures": 0.3
     },
     "named": {
-     "reading kit code": 19.1,
-     "start-up reading (rules, tools, first files)": 17.0,
-     "writing code": 16.5,
-     "thinking": 16.0,
+     "reading kit code": 18.9,
+     "start-up reading (rules, tools, first files)": 16.0,
+     "writing code": 15.9,
+     "thinking": 15.4,
      "commands": 9.9,
-     "reading notes": 7.1,
-     "start-up and handover tools": 2.5,
-     "writing notes": 2.4,
-     "background-job notices": 1.8,
-     "messages to Sam": 1.7,
-     "running checks and tools": 1.3,
+     "reading notes": 6.9,
+     "writing notes": 3.3,
+     "start-up and handover tools": 2.6,
+     "background-job notices": 2.0,
+     "messages to Sam": 1.9,
+     "running checks and tools": 1.5,
      "tool lookups": 1.3,
      "reading guides": 1.0,
-     "small shell commands (listing, moving, copying)": 0.8,
+     "small shell commands (listing, moving, copying)": 1.0,
      "renders": 0.8,
-     "our hooks (start-up, checks after each step)": 0.3,
+     "our hooks (start-up, checks after each step)": 0.6,
      "looking at pictures": 0.3,
      "app tools (chats, files sent)": 0.3,
+     "helper and chat prompts": 0.2,
      "git and saving": 0.1,
-     "the app's notices and reminders": 0.1
+     "the app's notices and reminders": 0.1,
+     "reading chat records": 0.1
     },
     "leftover": 0.0
    },
@@ -868,45 +871,45 @@
      [
       "notes/tool-audit-list.md",
       4.2,
-      0.1598
+      0.1793
      ],
      [
       "notes/tool-audit-findings.md",
       2.6,
-      0.0994
+      0.1116
      ],
      [
       "source/handover.py",
       2.2,
-      0.0873
+      0.0978
      ],
      [
       "source/limbs.py",
       1.6,
-      0.0584
+      0.0662
      ],
      [
       "source/kittests.py",
       1.1,
-      0.0386
+      0.0435
      ],
      [
       "source/kittests_store.py",
       0.9,
-      0.0336
+      0.0379
      ],
      [
       "source/freeze.py",
       0.7,
-      0.026
+      0.0293
      ],
      [
       "notes/logs/handover-end.log",
       0.1,
-      0.0049
+      0.0054
      ]
     ],
-    "base_pct": 13.6
+    "base_pct": 13.2
    },
    "search": {
     "show": 0,
