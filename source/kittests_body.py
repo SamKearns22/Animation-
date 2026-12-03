@@ -962,22 +962,101 @@ def move_to_shared_catches_film_fixes():
 
 @test
 def kittest_red_twice_stops_handover():
-    """named-lines change 4 (Sam's Y, 23 Nov), on chain A's gate: a kit test red at two handovers in a row (different
-    chats), or one that crashed, is a STOP line; red once is a plain line; no finished run is a STOP."""
+    """named-lines change 4 (Sam's Y, 23 Nov), on chain A's gate, with the one-word marks (tool job, Sam's Y, 2 Dec):
+    an unmarked red stops the handover until it is marked; a red marked real (or out of date) is a plain line once and
+    a STOP at two handovers in a row; a known red in its limit is one KNOWN line, never a stop; past its limit it
+    stops; a crash or a run that never finished is a STOP."""
     import tempfile
+    from datetime import datetime, timedelta, timezone
     import handover as H
+    import kitmarks as KM
     d = tempfile.mkdtemp()
-    log, reds = os.path.join(d, 'k.log'), os.path.join(d, 'r.log')
-    open(log, 'w').write('FAIL a_test: 1 of 2\nFAIL b_test: crashed: no model\nPASS c_test: ok\nkittests: 2 failed\n')
-    one = H.kittest_gate_faults(log, reds, sid='chat1')
-    again = H.kittest_gate_faults(log, reds, sid='chat1')          # the same chat running end twice: still once
-    two = H.kittest_gate_faults(log, reds, sid='chat2')
-    open(log, 'w').write('FAIL a_test: 1 of 2\n')                   # a run that never finished
-    none = H.kittest_gate_faults(log, reds, sid='chat3')
+    log, reds, mk = os.path.join(d, 'k.log'), os.path.join(d, 'r.log'), os.path.join(d, 'm.tsv')
+    g = lambda sid: H.kittest_gate_faults(log, reds, sid=sid, marks_path=mk)
     st = lambda fs, w: any(f.startswith('STOP:') and w in f for f in fs)
-    ok = (st(one, 'b_test') and not st(one, 'a_test') and not st(again, 'a_test') and st(two, 'a_test')
+    open(log, 'w').write('FAIL a_test: 1 of 2\nFAIL b_test: crashed: no model\nPASS c_test: ok\nkittests: 2 failed\n')
+    unmarked = g('chat1')
+    KM.mark('a_test', 'real', 'zz film', 'its check broke', path=mk)
+    one = g('chat1')
+    again = g('chat1')                                            # the same chat running end twice: still once
+    two = g('chat2')
+    KM.mark('a_test', 'known', 'zz film', 'its shot is mid-fix', path=mk)
+    open(log, 'w').write('KNOWN a_test: 1 known red not shown (zz film)\nkittests: 1 failed\n')
+    k1, k2 = g('chat3'), g('chat4')
+    late = datetime.now(timezone.utc) - timedelta(days=9)          # a known mark whose 7-day limit has passed
+    open(mk, 'a').write('\t'.join([datetime.now(timezone.utc).isoformat(timespec='minutes'), 'a_test', 'known',
+                                   'zz film', (late + timedelta(days=7)).date().isoformat(), 'x', 'left']) + '\n')
+    overdue = g('chat5')
+    open(log, 'w').write('FAIL a_test: 1 of 2\n')                 # a run that never finished
+    none = g('chat6')
+    ok = (st(unmarked, 'NOT MARKED: a_test') and st(unmarked, 'b_test')
+          and not st(one, 'a_test') and any('a_test' in f and 'marked real' in f for f in one)
+          and not st(again, 'a_test') and st(two, 'TWO HANDOVERS IN A ROW: a_test')
+          and not st(k1, 'a_test') and not st(k2, 'a_test') and any(f.startswith('KNOWN a_test') for f in k2)
+          and st(overdue, 'LEFT TOO LONG: a_test')
           and (st(none, 'COULD NOT RUN') or st(none, 'STILL RUNNING')))
-    return ok, f'once {len(one)} lines, twice {sum(f.startswith("STOP") for f in two)} stops, unfinished: {none[:1]}'
+    return ok, (f'unmarked stops: {st(unmarked, "NOT MARKED")}; real once/twice stops: {st(one, "a_test")}/'
+                f'{st(two, "a_test")}; known twice stops: {st(k2, "a_test")}; overdue stops: {st(overdue, "a_test")}; '
+                f'unfinished: {none[:1]}')
+
+
+@test
+def kit_reds_marked():
+    """Tool job (Sam's Y, 2 Dec; saved example: notes/logs/kittest-reds.log, head_moves_not_comic and
+    early_move_size red at every run since 27 Nov with nobody's name on them, 13 reds sorted by hand on 26 Nov). Every
+    kit-test red gets a one-word mark the next chat sees (notes/kittest-marks.tsv, source/kitmarks.py): the printout
+    shows an unmarked red with a NEW RED line under it, a real one with 'fix before the film goes on', known ones in
+    their limit as ONE count line (and the parsers still count them red), a known one past 7 days in full again; a
+    marked test that passes gets a 'green' row; the count says per test how often it caught a real break."""
+    import io
+    import tempfile
+    import contextlib
+    from datetime import datetime, timedelta, timezone
+    import kittests as K
+    import kitmarks as KM
+    import kitstamps as KS
+    d = tempfile.mkdtemp()
+    mk, rl = os.path.join(d, 'm.tsv'), os.path.join(d, 'r.log')
+    open(rl, 'w').write('2026-11-27T22:44+00:00\tc1\tzz_known,zz_real\n2026-11-29T19:38+00:00\tc2\tzz_known\n')
+    old = datetime.now(timezone.utc) - timedelta(days=10)
+    KM.mark('zz_real', 'real', 'zz film', 'the check broke', path=mk)
+    KM.mark('zz_known', 'known', 'Open Wounds', 'nods mid-fix', path=mk)
+    KM.mark('zz_late', 'known', 'zz film', 'left', path=mk, when=old)
+    KM.mark('zz_fixed', 'out-of-date', 'zz film', 'test moved on', path=mk)
+    fake = {n: (lambda ok: (lambda: (ok, 'detail')))(n == 'zz_fixed') for n in
+            ('zz_new', 'zz_real', 'zz_known', 'zz_late', 'zz_fixed')}
+    fns = []
+    for n, f in fake.items():
+        f.__name__, f.__doc__ = n, f'{n} doc'
+        fns.append(f)
+    keep = (K.TESTS[:], KM.MARKS, KS.write_green, sys.argv[:])
+    buf = io.StringIO()
+    try:
+        K.TESTS[:] = fns
+        KM.MARKS = mk
+        KS.write_green = lambda *a, **k: None
+        sys.argv = ['kittests.py']
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                K.main()
+            except SystemExit:
+                pass
+    finally:
+        K.TESTS[:], KM.MARKS, KS.write_green, sys.argv = keep
+    out = buf.getvalue()
+    reds = sorted(n for n, _ in KM.reds(out))
+    c = KM.count(mk, rl)
+    om = KM.open_marks(path=mk)
+    ok = ('FAIL zz_new' in out and 'NEW RED, NOT MARKED' in out.split('FAIL zz_new')[1].split('FAIL')[0]
+          and 'fix before the film goes on' in out.split('FAIL zz_real')[1].split('FAIL')[0]
+          and 'FAIL zz_known' not in out and out.count('KNOWN zz_known:') == 1
+          and 'LEFT TOO LONG' in out.split('FAIL zz_late')[1]
+          and reds == ['zz_known', 'zz_late', 'zz_new', 'zz_real']
+          and 'zz_fixed' not in om and c['zz_fixed']['green'] == 1 and c['zz_real']['real'] == 1
+          and c['zz_known']['red'] == 2 and '1 new, not marked; 1 known' in out
+          and KM.start_line(mk).startswith('KIT TEST MARKS: 1 real'))
+    return ok, (f'reds read back {reds}; known lines {out.count("KNOWN zz_known:")}; closed: {"zz_fixed" not in om}; '
+                f'count {c.get("zz_known")}; start: {KM.start_line(mk)[:60]}')
 
 
 @test
