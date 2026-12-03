@@ -518,3 +518,4 @@
 2026-12-03T11:02+00:00	01U3pKQz6ZV2XjyZthsr5TjW
 2026-12-03T11:02+00:00	01U3pKQz6ZV2XjyZthsr5TjW
 2026-12-03T11:34+00:00	REFUSED 1: MOVE TO SHARED: source/dwpd.py (dwpd): "out.append(dict(who=who, text=text, take=tk,	01U3pKR1musr8Rj9Tvg9eJVt
+2026-12-03T11:36+00:00	REFUSED 2: CATALOGUE: the file source/dwpd_plan.py is new since dwpd began and has no row in gu | CATALOGUE: the file source/dwpd_set.py is new since dwpd began and has no row in gui	01U3pKR1musr8Rj9Tvg9eJVt

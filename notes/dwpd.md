@@ -9,7 +9,8 @@
 - **Done chat 7:** "Chat 7" below (clock from all 13 takes, typing sound, her face, lashes, bob tip fix, screen 1.5x).
 - **Next (chat 8, Build, Opus high):** the note move ("The note move: plan" below), then the coach's ACT_ROWS, the
   Jobcentre benchmark (rule 3), the set's critique pack, KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks
-  (rule 41), then offer the first animatic.
+  (rule 41: typing, the note held out, the take and drop, arms drop, one more burst, slumped back), then offer
+  the first animatic.
 - **Needs Sam:** his opening text. **Open rule requests:** none.
 - **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
@@ -92,6 +93,8 @@
 |---|---|---|---|
 | stays in film | dwp_screen.py | arm_faults: the screen's own arm reach (Sam, question 2) | Sam's Y 3 Dec |
 | THREE_QUARTER_OK | two | Sam's staging, 2 Dec (picture 03): side by side, both three-quarter towards each other | yes, chat 4 |
+| not kit | dwpd_plan.py | this film's room plan in metres (its desk, chairs, cameras); no other film uses it |
+| not kit | dwpd_set.py | this film's Jobcentre set drawing from that plan; the shared pieces it uses are already kit |
 
 ## Chat 4 (2 Dec): Sam's staging note on the two-shot
 Sam, 2 Dec (his picture references/dwpd/03-sam-staging-two-chairs.jpg: two people in director's chairs, side by side,
