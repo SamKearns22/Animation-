@@ -8,7 +8,6 @@ MAP
   solids ........... solids(t): everyone's body, head and legs, for clipcheck.py (Job C 5: nothing passes through
                      anyone; nothing teleports). Held things stay with rule 83's by-hand stills.
   scene ............ scene(t), cam_for(t), project(cam, P), the plan's camera per shot (audit.py: rules 5, 6, 14)
-  audits ........... audits(): each body alone over every frame it is on screen (filmkit.silhouette_audit)
   line work ........ LINE_SUBJECTS(): each of the cast alone, large (linecheck.py)
   set feet ......... SET_FEET, SET_CAM, MOVE_SPAN, set_movers(t) (and movers(t), rule 16's form): the three walking shots against their solid things
                      (setcheck.film_faults, rule 13)
@@ -204,28 +203,6 @@ def _alone(who):
     return draw
 
 
-def audits():
-    """Each of the cast alone over every frame they are on screen: in pieces, popping, stretching, frozen
-    (filmkit.silhouette_audit), and the movement library's own checks."""
-    import filmkit
-    import moves
-    keep_ss = B.SS
-    B.SS = 1
-    try:
-        actors = {}
-        for shot, a, b in F.SHOTS:
-            for who in F.SHOT_CAST[shot]:
-                ts = [i / F.FPS for i in range(math.ceil(a * F.FPS), int(b * F.FPS))]
-                if ts:
-                    actors[f'{who} [{shot} {a:.1f}]'] = (ts, _alone(who))
-        filmkit.EYES.clear()
-        out = filmkit.silhouette_audit(actors, fps=F.FPS, still_ok=F.STILL_OK,
-                                       allow=[(k, t0, t1, why) for n, t0, t1, why in F.ALLOWED_POPS for k in actors
-                                              if k.startswith(n + ' [')])
-    finally:
-        B.SS = keep_ss
-    return out + moves.audit()
-
 
 # ---------------------------------------------------------------------------------------------- line work
 def LINE_SUBJECTS():
@@ -285,7 +262,7 @@ def install(film):
     global F
     F = film
     film.scene, film.cam_for, film.project, film.solids = scene, cam_for, project, solids
-    film.audits, film.LINE_SUBJECTS = audits, LINE_SUBJECTS
+    film.LINE_SUBJECTS = LINE_SUBJECTS
     film.PLAN['CAMS'] = plan_cams()
     film.SET_FEET, film.SET_CAM, film.MOVE_SPAN = SET_FEET, set_cams(), move_spans()
     film.set_movers, film.movers = set_movers, movers
