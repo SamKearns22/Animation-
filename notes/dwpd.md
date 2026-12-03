@@ -148,4 +148,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | two-shot | monitor; flat | one more burst of typing | "journal" |
 | 12 | screen | two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.2% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.97% of a week (2026-12-03)
