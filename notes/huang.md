@@ -32,3 +32,5 @@
    the wrapping pen; leather_back draws its collar with the plain pen.
 4. Kit test head_moves_sized_from_distance fails on the main line BEFORE this chat's changes too (run on 3d335b9d,
    3 Dec): not caused here; it needs its own look (head nods sized from distance), named for the next chat.
+5. Also red before this chat (checked on 3d335b9d): huw_closed_mouth_level. Red in the same run, an older film's own
+   script test (Disgraced's lines and gestures), nothing this chat touched: disgraced_animatic3_beats.
