@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 sys.path.insert(0, os.path.join(ROOT, 'source'))
 import body as B            # noqa: E402
 import views as V           # noqa: E402
+import house_look as HL     # noqa: E402
 
 BG = (236, 236, 236)
 
@@ -101,7 +102,9 @@ def sheet(people, out, phone=0.44):
             row = []
             for name, d in SHEET:
                 im = head_at(sp, fh, d)
-                y0, y1, x0, x1 = face_px(im)
+                box = face_px(im)                  # measured on the clean drawing
+
+                y0, y1, x0, x1 = box
                 pad = int(fh * 0.15)
                 c = im.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad))
                 c = c.resize((max(1, int(c.width * phone)), max(1, int(c.height * phone))), Image.LANCZOS)
@@ -120,5 +123,6 @@ def sheet(people, out, phone=0.44):
             img.paste(c, (x, y + 16))
             dr.text((x, y + 2), name, fill=(0, 0, 0))
         y += h
-    img.save(out)
+    img = HL.for_sam(img).convert("RGB")      # rule S7: the paper look on the whole sheet as shown (on each
+    img.save(out)                              # frame it was softened below the send check by the phone shrink)
     return out
