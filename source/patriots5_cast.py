@@ -341,6 +341,11 @@ def install():
     TC = F.install()
     F.install_turned()
     TC.HEADS['patriot'] = _patriot_head
+    turned = PP.V.TURNED_HEADS['kit_house']        # acting learning chat 6: note 49's rule on his TURNED head too
+
+    def turned_head(img, p, sp, *a, **k):          # (before, only the front applied it: turned, his eyes went back
+        return turned(img, p, patriot_eyes(sp), *a, **k)   # to lidded and never widened)
+    PP.V.TURNED_HEADS['kit_house'] = turned_head
     _READY.append(TC)
 
 

@@ -466,9 +466,18 @@ def _turn_key(kh):
 def _turn_mood(sp, f):
     kh = sp['kit_house']
     up = sp.get('brow_up', 0.0)
-    st = dict(lid=sp.get('lid4', kh.get('lid', LID0)), look=min(1.0, sp.get('look', 0.0) + 0.3), squint=0.0,
+    st = dict(lid=sp.get('lid4', kh.get('lid', LID0)), look=min(1.0, sp.get('look', 0.0) + 0.3),
+              squint=sp.get('squint', 0.0), wide=sp.get('wide', 0.0),
               closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', -0.2))   # a film's look up or down (Disgraced
     #                                                    line 6, "eyes drift up": before 29 Nov the turned house eyes held one height)
+    # Acting learning chat 6: the turned house eye now carries the front's stare and squint (before: squint 0 and no
+    # stare, so a startled or glaring house head went blank as it turned), and a person's OWN eye where their lines
+    # set one (the Patriot's white eye and small dot, note 51: turned, he had everyone's big dark eye).
+    for k in ('iris_r', 'pupil_r'):
+        if k in kh:
+            st[k] = kh[k]
+    if 'eye_scale' in kh:                     # his eye's size as the front draws it (note 46: turned, the Patriot's
+        st['scale'] = kh['eye_scale']         # eyes came back 1.4x the front's: "doll-like, a bit chibi")
     return st, up, sp.get('frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
 
 
