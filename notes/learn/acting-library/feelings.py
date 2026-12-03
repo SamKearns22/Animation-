@@ -156,7 +156,8 @@ def sheet(feelings, size, out, view='front'):
     rh = max(t.height for _, _, r in rows for t in r) + 10
     lw, top = 150, 60
     W = lw + cw * 5 + 10
-    img = Image.new('RGB', (W, top + rh * len(rows) + 10), (255, 255, 255))
+    img = Image.new('RGB', (W, top + rh * len(rows) + 10), FR.BG)   # chat 4: pure white clipped the paper
+    #                                   grain away (the send check refused three sheets: grain 0)
     dr = ImageDraw.Draw(img)
     dr.text((10, 12), f'{size} shot, ' + ('turned' if view == 'three' else 'front') + ', phone size'
             + ('  (face about 4 cm tall)' if size == 'close' else ''),
