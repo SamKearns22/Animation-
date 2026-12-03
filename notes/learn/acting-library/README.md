@@ -462,3 +462,21 @@ looked at full size (close, unshrunk, clear) and the slight and big rows at phon
 check finds nothing on any of the fifteen. Sheet: out/pairs7-medium (sent), out/pairs7-close.
 **Changed for Sam's judging:** sheets 1-3's rows for smug, proud, bored, sad, pleading, curious and defeated (the
 sheets sent before show the old rows).
+
+## Chat 7: the ten gestures as clips (job step 6)
+
+**Tool:** gestures.py (`gestures.py OUT_DIR [GESTURE ...]`): one clip per gesture, then all joined; drawn at 12 a
+second, the file at 24; the journalist (Huwbris), medium shot, the house paper look. Every gesture has the before,
+main, hold and settle as timed keys, built only from kit pieces films already use: views' nod (sized by the eyes'
+travel, acting.screen_amount, the nod Sam passed), head roll and the face's slide (acting's 'head shake'), the
+shoulders with the arms riding (acting.pose's way), the hands through acting.arm_keys and named places (acting's
+'heart'; four added: shrug, palms up, point, chest), the face rows from feelings.py eased in and out.
+
+**Said plainly (Statement Two):** our hands are plain circles, so an open palm (shrug, palms up) and a FLAT hand on
+the chest show only as where the arm goes, never the hand's shape; and arms are still flat and drawn over the body
+(rule 91's learn-first item, "arms beyond the lap"). Lean in is side on: turned three-quarter, the lean barely showed.
+The shrug's shoulders lifted past about 15 units peak into points at the sleeve tops (kept at 14).
+**Found on the way:** acting's 'head shake' (the face's slide 8.4 and a roll) moves under the 10-dot floor at a
+medium shot: no shake on a phone. The clip's shake and the point's look use focus.py's front-on turn instead (Sam's Y,
+C2), the eyes leading by 0.17 s. If Sam passes the clip, acting's 'head shake' should move to focus (a kit change,
+with its kit test). Clip: out/gestures7.mp4 (sent; 32 s, the ten in order).

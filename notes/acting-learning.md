@@ -6,13 +6,14 @@ and the face-part test).
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-5: how-tos, face-part fixes, sheets 1-3, the open jaw (README). Chat 6: the Patriot's eyes-only
-  rows (README "Chat 6"). Chat 7: the five look-alike pairs pushed apart (README "Chat 7"); sent out/pairs7-medium.
+  rows (README "Chat 6"). Chat 7: the five look-alike pairs pushed apart (README "Chat 7"); sent out/pairs7-medium. The ten gestures as clips (gestures.py; sent out/gestures7.mp4).
 - **Spent:** chat 4 $6.73; chat 5 $7.97; chat 6 $9.67 (filed by chat 7, process); chat 7 filed by chat 8.
 - **Next:** Sam's verdicts first if they came (his words with a fail; passed rows into the kit; fix 4 his way; his
-  lids answer); then gesture clips (job step 6).
+  lids answer); his gesture verdicts (a pass moves the gesture into acting.py; the head shake onto focus); then the
+  Patriot's and the woman's gesture clips (step 5's three people), and the work coach's first real use (step 9).
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug: Y (my pick) or N. 2. woman's brows over her fringe (my
-  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets and the pairs (the
-  new pairs sheet replaces chat 6's).
+  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets, the pairs (the
+  new pairs sheet replaces chat 6's) and the gesture clip.
 - **Scheduled:** Sam asked (3 Dec 22:54) for this job to restart at 03:11 London time, 4 Dec, and to keep going until
   usage runs out: a timed message is set in chat 7.
 - **Read:** this file; the README's chat 6 section; guides/job-packs.md "A tool job".
