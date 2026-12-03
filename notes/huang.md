@@ -112,4 +112,4 @@
 | kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
 | kit | hairfit.py | his hair traced off the photos, laid over the drawing's; Sam's photo-beside-cartoon sheet (chat 3) |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.11% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 9.6% of a week (2026-12-03)
