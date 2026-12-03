@@ -13,3 +13,6 @@ Are you sure that is the best way?
 ### 2026-12-03T21:26:59
 Yes, give it a try. Hair and facial hair will be a recurring problem so it is worth learning how other satirical animators handle it.
 
+### 2026-12-03T21:36:55
+These are pretty good! Notice that there are parts of the head where the hair doesn't cover. But there's a lot of good things here
+
