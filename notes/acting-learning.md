@@ -9,7 +9,7 @@ and the face-part test).
   sheets 1-3 (README). Chat 5: the open jaw in the shared face (a gasp and a shout, front and turned; the chin drops,
   the face lengthens), learnt from real photos; startled big and furious big redrawn with it and sent. README "Chat 5".
 - **Spent:** chat 3 $4.81; chat 4 $6.73 (filed by chat 5, process); chat 5 filed by chat 6.
-- **Next:** chat 6 (Opus high): the Patriot's eyes-only rows (job step 5: under the mask, front and turned) for the
+- **Next:** chat 6 (opened: session_01J1JB7ZEUWyvoS5EyDZNxUV; Opus high): the Patriot's eyes-only rows (job step 5: under the mask, front and turned) for the
   15 feelings, then the look-alike pairs sheet (step 7: smug/proud, bored/sad, irritated/furious ...), then gesture
   clips (step 6). Sam's verdicts (sheets 1-3, the jaw sheet) and his brows answer come back here: his words kept
   with a fail; passed rows move from feelings.py into the shared kit; fix 4 his way with its kit test.
