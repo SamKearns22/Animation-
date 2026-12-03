@@ -235,13 +235,17 @@ def cast_sheet(out, film='huang', who='huang', yaws=(0, 45, 90, 135, 180)):
     pairs = [tuple(im.resize((int(im.width * T / im.height), T)) for im in pr) for pr in pairs]
     close, full = [], []
     for yaw in yaws:
-        a = _render(sp, yaw, k=2.2)
+        a = _render(sp, yaw, k=1.8)                       # (bigger, the side view's nose ran off the frame)
         paper = house_look.for_sam(Image.fromarray(a))
         hc = np.array(sp['hair_c'])
         m = (np.abs(a.astype(int) - hc).sum(2) < 30) | (np.abs(a.astype(int) - (hc * 0.74).astype(int)).sum(2) < 24)
         ys, xs = np.nonzero(m)
-        cx, top = (xs.min() + xs.max()) // 2, ys.min()
+        top = ys.min()
         r = int(max(xs.max() - xs.min(), 1) * 0.62)
+        band = np.abs(a[top:top + int(2.1 * r)].astype(int) - np.array([232, 228, 222])).sum(2) > 12   # the whole
+        bx = np.nonzero(band.any(0))[0]                   # head (the side view's face ran off a crop round the hair)
+        cx = (bx.min() + bx.max()) // 2
+        r = max(r, int((bx.max() - bx.min()) * 0.56))
         close.append(paper.crop((cx - r, top - int(0.15 * r), cx + r, top + int(2.15 * r))).resize((400, 456)))
         B, V = PP.B, PP.V
         t = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))

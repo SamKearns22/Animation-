@@ -1,22 +1,19 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 2; chat 3 next: Opus, high effort, a new build)
-- Sam on cast v4: "good enough" (catalogue rows written). Asked 1 (hair: do the better hair next?) and 2 (after:
-  the screenplay or the frozen-copy job); Sam: "1" = question 1, answer 1. Question 2 still open: ask it again with
-  the hair result, in the same message.
-- Chat 3: his hair truer to the photos (note 14): tufts and loose ends made ON the solid cut (hair3d); the cut's
-  numbers fitted to his hair traced off each photo; a side parting, a sideways sweep, a wave over the forehead, a
-  little fullness above the ears. Compare side by side with the photos (phone size, then full size), every view
-  0-180, before Sam sees it. Keep frozen.py freeze huang and kittests solid_haircut, grin_small_same, solid_bob
-  green. Then cast v5 (house_look.for_sam), Y/N plus question 2. Estimate to Sam: roughly 3% of a week.
-- Chat 2 built: hair3d.py, the open jacket, frozen.py (+ huang_hair3d/jacket/mouth), the grin's look kept small
-  (notes 8-13); cast v4: review/huang/huang-cast-v4.jpg.
-- Kit tests red before this chat: notes 4-6, 11. The finished-films count (freeze.py) reads 35 against a saved 34:
-  the same 35 on 46aa03b9 (before chat 2), so not caused here; its saved count needs a look (not raised here).
-- Branches named, not merged (logs, settings tries, another job's notes): claude/wizardly-fermi-27yl91,
-  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
-  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
-  claude/upbeat-dirac-w16tn9, claude/acting-learning-chat2. Not this film's: dwpd-animatic.mp4 unregistered (DWP'd's).
+## Where things stand (3 Dec, chat 3: cast v5 sent to Sam, waiting on his answer)
+- Sent cast v5 (review/huang/huang-cast-v5.jpg, paper look): his hair truer to the photos (note 14). Asked 1 = Y/N
+  on the hair; 2 again (after this: 1 the screenplay, 2 keeping finished films safe from later drawing-code changes).
+  Sam's answer comes back to this chat (chat 3).
+- Chat 3 built (notes 15-19): parting, sweep, wave, fullness, tufts, flicks on the solid cut (hair3d 'swept_side');
+  a person turned left keeps the parting's side; hairfit.py fits the cut to his hair traced off the photos; Sam's
+  photo-beside-cartoon sheet (hairfit.cast_sheet). Frozen copy renewed (frozen.py status: same).
+- Kit tests green: solid_haircut, grin_small_same, solid_bob, hairline_not_below_forehead, hair_fits_photos (new),
+  parting_keeps_its_side (new). Fresh-eye critique not run: it reads a film's own code; this film has none yet.
+- Still red from before (notes 4-6, 11); finished-films count 35 against a saved 34 (as on 46aa03b9, not this chat).
+- Branches named, not merged (logs, settings tries): as in chat 2's list, plus none new. dwpd-animatic.mp4: DWP'd's.
+- Open rule requests: none.
+- finder reach: hair3d.py, facehouse_c.py, huang_hair3d.py (named by the handover and found by grep from it);
+  hairfit.py (new this chat).
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -71,6 +68,25 @@
    To learn: (a) an uneven edge made ON the solid (tufts that turn with the head, never painted per view); (b) the
    solid's numbers fitted to his hair's outline traced off each photo (front, three-quarter) instead of set by eye;
    (c) a parting and a sideways sweep in the cut. Then a side-by-side check against the photos at one size.
+15. Lesson (chat 3): nothing measured the drawn hair against the photos, so its numbers were set by eye. Now the
+   photo segmenter's hair and the drawing's hair are laid on one grid by the same face finder (bridge of the nose
+   to the chin = 1) and compared ray by ray (hairfit.py); the cut's numbers were fitted to the front and both
+   turned-left photos: outline gap at most 0.09 of a face, the forehead line at most 0.08 (the old cut 0.125).
+   Kittest hair_fits_photos (catches the v4 cut). The Forbes photo is left out of the fit: his chin up 16 degrees
+   against the drawing's level head made the hair read low and short (shown on the sheet only).
+16. Lesson (chat 3): the film draws a person turned to our left as the right turn flipped (views.snap), so any side
+   parting jumped sides when he turned left. hair3d.draw mirrors the cut first when the person is drawn flipped
+   (mirror_cut); kittest parting_keeps_its_side (with the mirroring off, the two turns match: caught).
+17. Lesson (chat 3): loose ends drawn as ink strokes read as thorns; now each is a thin pointed flick of hair added
+   to the hair's shape before its one outline, rooted on the solid so it turns with the head. Tufts and locks are
+   kept off the forehead's edge (there they read as crinkled paper) and are lighter at the nape (tidy).
+18. Lesson (chat 3): looking as a viewer after the fit: the forehead line had risen to a pointed peak (the photos:
+   a broad round arch). The ray measure barely sees a peak; the edge was rounded by hand, then the thickness
+   re-fitted around it. Looking lesson: a fit by numbers still needs the side-by-side look.
+19. Lesson (chat 3): strands lying on the lumpy surface wobbled into kinks, and top strands carried down the back
+   stood as a seam from the side (in v4 too). Strands now lie on the even surface and stop just past the crown;
+   the side rows comb the back.
+
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
@@ -85,5 +101,6 @@
 | not kit | huang_jacket.py | this film's frozen copy of the open leather jacket (people_famous); the shared one has its row |
 | not kit | huang_mouth.py | this film's frozen copy of the grin (faces.house_mouth); the shared one has its row |
 | kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
+| kit | hairfit.py | his hair traced off the photos, laid over the drawing's; Sam's photo-beside-cartoon sheet (chat 3) |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 5.78% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 7.1% of a week (2026-12-03)
