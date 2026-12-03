@@ -343,5 +343,9 @@ a thing to learn (a gesture-clip job). **The woman's brows still hide under her 
 turned: her worried, curious and apologetic rows lean on the mouth alone. Waiting for Sam (fix 4).
 
 **Sheet 2:** startled, pleading, curious, apologetic, sheepish (feelings.py; `feelings.py out 2`): out/feelings2-close,
--medium, and the same with -turned. No real-face photo this time: the Commons "Startled/Curious/Apologetic Face"
-files are line drawings, not photos; other searches found none usable (Wikimedia refusing fast requests again).
+-medium, and the same with -turned. Photos (photos/CREDITS.md): startled (Duchenne's surprise study) and sheepish; the
+Commons "Startled/Curious/Apologetic Face" files are line drawings, not photos; none found for pleading, curious,
+apologetic (Wikimedia refusing fast requests again: one request a minute worked).
+**Learnt from the startled photo:** real brows-up folds the forehead into lines; our faces have no forehead lines,
+so a high brow reads less. A thing to test next (a soft skin-coloured line or two above lifted brows, as the smile
+crease).
