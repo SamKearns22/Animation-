@@ -1,0 +1,71 @@
+# DWP'd: the shot board's rows (rough.py board). Cameras from source/dwpd_plan.py; Sam's staging 2 Dec (picture 03).
+shot 1
+camera: two-shot, side by side, both three-quarter, the desk between them at a side angle
+lead: the coach (line 1), then the screen (line 2)
+focus: the coach's face on the right, eyes on her monitor
+next focus: the screen's page on the left as it tips in on "serious"
+match: same camera as 1b, no cut jump
+choices: none (Sam's staging)
+shot 1b
+camera: two-shot again (Sam, 30 Nov)
+lead: the coach, starting to type on "Alright"
+focus: her hands going to the keyboard
+next focus: her face in her single
+match: her eyes on the monitor to screen left in both
+choices: none
+shot 2
+camera: coach single, front on, waist up, on her facing line
+lead: the coach, typing
+focus: her bored face, eyes on the monitor just off the lens to the left
+next focus: the screen's page in its single
+match: she looks left, the screen sits on the left in the two-shot
+choices: none
+shot 3
+camera: screen single, page front on, turned a little to screen right
+lead: the screen ("Well, I can-"), one hand up
+focus: the page and the raised hand
+next focus: her face again
+match: it faces right, towards where she sits
+choices: none
+shot 4
+camera: coach single (as 2)
+lead: the coach, talking over it
+focus: her face
+next focus: the screen single
+match: as 2
+choices: none
+shot 5
+camera: screen single (as 3)
+lead: the screen, small shrug, palms out
+focus: the hands
+next focus: her face
+match: as 3
+choices: none
+shot 6
+camera: coach single (as 2)
+lead: the coach, her longest line, same pace
+focus: her face
+next focus: the screen close-up
+match: as 2
+choices: none
+shot 7
+camera: screen close-up, the page fills the frame inside the safe area
+lead: the screen, "I am very damaged", leaning right in
+focus: the page and both open hands
+next focus: her face
+match: it still faces right, towards her
+choices: none
+shot 8
+camera: coach single (as 2)
+lead: the coach; ONE look at the screen on "Mr .Gov"
+focus: her eyes turning to screen left, then back
+next focus: the two-shot
+match: her look goes left, where the screen sits
+choices: none
+shot 9
+camera: two-shot (as 1)
+lead: the screen holds out the note, she takes it and drops it in the bin
+focus: the note crossing the desk, then the bin at her right hand
+next focus: (the end)
+match: as 1
+choices: none

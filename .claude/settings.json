@@ -166,7 +166,6 @@
       "mcp__claude-code-remote__fire_trigger",
       "mcp__claude-code-remote__list_triggers",
       "mcp__claude-code-remote__get_trigger",
-      "mcp__claude-code-remote__send_later",
       "mcp__claude-code-remote__create_environment",
       "mcp__claude-code-remote__update_environment",
       "mcp__claude-code-remote__get_environment",
