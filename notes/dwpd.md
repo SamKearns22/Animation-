@@ -148,12 +148,12 @@
 | 3 | Satire: the DWP website itself goes through the antagonistic disability benefit interview at a Jobcentre Plus. | script, locked |
 | 4 | Location: Jobcentre Plus desk (Sam's photos references/dwpd/01-02: grey desk, perforated modesty panel, chrome leg, blue cantilever chairs on chrome tubes, monitor, glass divider, carpet tiles, strip lights). | built chat 4 (set in metres, 3D); board sent |
 | 5 | On the right, the DWP work coach. On the left, the anthropomorphised DWP error screen. | chat 4: Sam's staging, board sent |
-| 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | |
-| 7 | DWP: sad, broken, pleading to be taken seriously. | |
+| 6 | WC: white woman in her mid-30s (Sam, 2 Dec; was middle-aged), jobsworth, bored and disengaged, rote through the script, barely acknowledging the person in front of her. | bored, flat face, mid-30s: phone-size stills 3 Dec |
+| 7 | DWP: sad, broken, pleading to be taken seriously. | close-up 32.5 s leans in, hands open: phone-size still 3 Dec |
 | 8 | Screen: the precise page, large widescreen, thin black laptop-like bezel, satire-style human arms and legs; emotes only by moving back and forth (speaking) and arms and legs. | frames 47-51 s full size 3 Dec: page, thin bezel, arms, legs |
 | 9 | Casual shirt and trousers along the arms and legs (Sam, 30 Nov). | sleeves and trousers seen full size 3 Dec |
-| 10 | Talking rock strength 3; keeps "eye contact" with the person it speaks to (Sam, 30 Nov). | |
-| 11 | Rocks towards the listener to speak, back between words (Sam: Y). | |
+| 10 | Talking rock strength 3; keeps "eye contact" with the person it speaks to (Sam, 30 Nov). | screen faces her in every still; strength seen in stills only, not in motion |
+| 11 | Rocks towards the listener to speak, back between words (Sam: Y). | leans in at lines in stills; the back-and-forth is in dwp-screen talk-test, not re-watched in this film |
 | 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | lines 1-12 word for word (screencheck 13 of 13) |
 | 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | chat 11: bin on her left, drop seen at full size |
 
@@ -238,3 +238,12 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
 - Chat 11: DONE the drop fix: bin now at coach_pt(0.1,-0.5) (her left, toward camera), HAND='L'. Frames 48.6-51.0 checked at full size: reach, drop falls into the bin in view; looks clean. Next: screencheck, critique pack, pre-flight, offer animatic.
 - Chat 11 end: screencheck 13 of 13; kit tests on limbs.install: 27, only huw_closed_mouth_level and disgraced_animatic3_beats red (both old, other films, not marked yet: `kitmarks.py mark`). Pre-flight REFUSES, still to do (next chat, Sonnet): tick the 11 blank brief rows; SHOT_MARKS {shot:[who]}; KEEP_CLEAR (captions only; Sam said no Hook Text, so ask the checker to accept that: it still demands HOOK); phone-size look at each body move (`posecheck.py look FILM T` then `seen`), about 20 moves; HEAD LIFE for the screen (rule 74); a rough sheet of the coach (`rough.py sheet`, send, `sent`). Then offer the animatic.
+
+## Record (pre-flight reads these lines here; never archive them)
+- Pose looked at: screen, close-up | 32.50 s | phone size, 03 Dec: leans right in, both hands open, reads as pleading
+- Pose looked at: screen, single | 17.40 s | phone size, 03 Dec: tips in with one hand up; the shrug with palms out reads at 21.5
+- Pose looked at: coach, single | 15.20 s | phone size, 03 Dec: hands on the keys, mouth moving, reads as typing and bored
+- Pose looked at: screen, two-shot 1b | 9.00 s | phone size, 03 Dec: leans forward, one hand lifted, reads as hopeful
+- Pose looked at: coach, two-shot 1b | 9.00 s | phone size, 03 Dec: hands on the keys, reads as typing
+- Pose looked at: screen, two-shot | 44.50 s | phone size, 03 Dec: tips in with hands pressed, holds the note out, arms drop, slumped: each reads at phone size
+- Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size
