@@ -1,6 +1,9 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, chat 2: cast v4 sent; waiting on Sam's Y/N)
+## Where things stand (3 Dec, end of chat 2; waiting on Sam's answers to the questions sent)
+- Sam on cast v4 (3 Dec): "This is good enough. But I'll be honest, the hair isn't perfect. It's not quite what the
+  pictures show... it could be better." Taken as Y (catalogue rows written). Asked: 1. better hair now or later
+  (what it needs: note 14); 2. the next job (the frozen-copy system, or the screenplay). The chain waits on him.
 - Sam on cast v3: "Still think the mouth is a bit too wide." (his second mouth note, rule 30) -> note 13; cast v4:
   review/huang/huang-cast-v4.jpg (+ huang-cast-v4-small-face.jpg).
 - Sam on cast v2: "Looked good but why does the lower mouth look too wide and weird? Upper one looks okay" -> fixed
@@ -27,7 +30,7 @@
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
 - [x] His leather jacket: stand collar with the snap tab, zip off the middle, chest seams, pocket zips, black T-shirt
-- [ ] Sam's yes on the likeness and the jacket (cast v2 sent 3 Dec: solid hair, open jacket)
+- [x] Sam's yes on the likeness and the jacket (cast v4, 3 Dec: "good enough"; the hair could be truer)
 - [ ] No title until Sam gives it
 
 ## Notes
@@ -71,6 +74,12 @@
    was 1.12 times the mouth measured off his photos (house_mouth's default). Now wide=1.0 (his CAST entry), 11%
    narrower. Lesson: when Sam names a size, change that size; a measurement that says "the same at both sizes" says
    nothing about whether it is right.
+14. What his hair still lacks against the photos (said to Sam, 3 Dec): the photos' hair has a soft, uneven outline
+   (tufts and loose ends), sweeps up from a side parting and over to one side with a wave over the forehead, and puffs
+   out a little above the ears; ours is a clean, even, nearly symmetric shell with a hard edge across the forehead.
+   To learn: (a) an uneven edge made ON the solid (tufts that turn with the head, never painted per view); (b) the
+   solid's numbers fitted to his hair's outline traced off each photo (front, three-quarter) instead of set by eye;
+   (c) a parting and a sideways sweep in the cut. Then a side-by-side check against the photos at one size.
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.
@@ -81,6 +90,6 @@
    building hair for the future. Y to all."
 
 
-| not kit | huang-people.txt | Jensen Huang cast v2 (solid swept-back hair, hair3d; open leather jacket), not yet approved by Sam; it goes in the catalogue once he says Y |
+| kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 3.08% of a week (2026-12-03)
