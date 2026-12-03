@@ -1,21 +1,80 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 7, 3 Dec)
+## Where things stand (handover, chat 8, 3 Dec)
 - **Rules that bite next:** 5 (physical: the note never passes through a hand or the desk), 74 (acting rows), 41.
-- **Sam, 3 Dec ("Y y"):** 1 = my pick: the screen HALF STANDS and leans over the desk holding the note out in both
-  hands; she stretches one arm out without looking and takes it by a corner. 2 = Y: his own close shots keep their
-  approved size (SCALE_IN two-shot only). His words: "His arms and hands can always move inwards for some gestures in
-  the close ups" (a standing permission: a close-up gesture that would leave the frame comes inwards instead).
-- **Done chat 7:** "Chat 7" below (clock from all 13 takes, typing sound, her face, lashes, bob tip fix, screen 1.5x).
-- **Next (chat 8, Build, Opus high):** the note move ("The note move: plan" below), then the coach's ACT_ROWS, the
-  Jobcentre benchmark (rule 3), the set's critique pack, KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks
-  (rule 41: typing, the note held out, the take and drop, arms drop, one more burst, slumped back), then offer
-  the first animatic.
+- **Sam's two notes (3 Dec, chat 8): both fixed, both now caught by checks:** see "Chat 8" below. Before and after
+  pictures sent to Sam in chat 8.
+- **Done chat 8:** the screen's half-rise (rig), the note on the desk from the start, picked up by his far hand as he
+  rises, held out in both hands over the desk ("Chat 8" below). screencheck 13 of 13; `dwpd.py looks` clean.
+- **Sam's note (3 Dec, chat 8), FIRST in chat 9: the two-shot framing.** His words: "Please make sure that the desk
+  is centralized in the frame. So the desk is in the middle and each character has the same amount of space on
+  either side. Not too much empty floor space at the front. If you need to move the background to make that work,
+  then please do, because I like the window being on the left and the job center sign being on the right. We need
+  to have enough of the job center sign so that the location is immediately recognizable." (His own change to the
+  locked two-shot camera, dwpd_plan.TWO: allowed because he asks it.) Measure in the picture: the desk's middle at
+  x 540; the gap from the frame's left edge to the screen's outline equal to the gap from the coach to the right
+  edge (at phone size, every two-shot frame, the risen lean included); the floor below the feet cut down (lower the
+  look point / tilt, keep the app-safe area); the west windows still on the left, the Jobcentre Plus sign wholly in
+  (its words and green square readable at phone size); move the room's back pieces (sign, notice board, windows) in
+  the plan if the camera move pushes them out. Then re-run screencheck (its shots' hands inside the picture) and
+  `dwpd.py looks`, and send Sam the new two-shot still before the note work.
+- **Next (chat 9, Build, Opus high), then:** her half of the note ("The note move: plan" below, from "she reaches"):
+  from TAKE (`dwpd.TAKE`, "thank") `dwpd_note.state` returns None (the note is not drawn yet). Build: her right hand
+  (coach_j arms R: arm_free, her lean 9 to 30 from 46.9 s, arriving on TAKE) onto the held note's far corner
+  (picture: `dwpd_note.held_quad` far-right corner through rig_px; views.hands_onto lands her drawn hand there);
+  he lets go at RELEASE; it hangs from her drawn hand (spy as hands_onto does), swings, carried out to her right
+  over the bin (behind her: j['over'] drops that arm automatically once her hand is behind her shoulder), let go
+  at DROP, falls about 0.3 s into the bin (the part inside hidden by the bin's wall; seen through its opening).
+  Her hand over the note at the pinch: re-composite her hand's pixels after the note. Then he sits back (SIT, keyed)
+  with his arms dropping (row 11, keyed). Then the rest of the list: the coach's ACT_ROWS, the Jobcentre benchmark
+  (rule 3), the set's critique pack, KEEP_CLEAR, HOOK place, SHOT_MARKS, brief ticks, pose looks (rule 41), then
+  offer the first animatic.
+- **Kit tests not yet run on the shared changes (chat 9, before building):** limbs.BIG_ONLY (shape memory) and
+  views_d j['over'] / _neck_keep touch every film's arms: run `python3 source/kittests.py --touching limbs.install` and
+  `--touching views_d.person`; the four tests reaching the screen code passed (screen_acting, bob_face_tipped,
+  legs_gap_see_through, shoulder_cap_seen).
 - **Needs Sam:** his opening text. **Open rule requests:** none.
 - **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
   claude/upbeat-dirac-w16tn9, claude/r16-floor-all, claude/r16-floor-deny. **Checks:** FREEZE 34 to 35 was on the main line before chat 6.
-- **Read:** the Build pack; "Chat 7", "Chat 5". **For Claude:** dwpd.coach_j, screen_rig, SCREEN_SCALE, dwp_screen.Rig.
+- **Read:** the Build pack; "Chat 8", "The note move: plan", "Chat 7". **For Claude:** dwpd_note.py (state,
+  held_quad, set_pick), dwpd.screen_state (rise, twist), dwp_screen.Rig (rise, twist, between, _rl, _rl_inv), ik, PICK.
+
+## Chat 8 (3 Dec): Sam's two notes, the screen's half of the note
+- Sam's note (3 Dec): "the gap between the screen character's legs has been filled in the same colour of his
+  trousers. It should be see-through, as there's nothing there." Why: the bare legs' hole filling
+  (solid_seat._kit_waist, meant for the 3D model's pinholes of 1 to 4 dots) filled the closed gap between his shins
+  (knees and shoes touch): 4134 dots. Why nobody saw it: no check compared the painted legs with the body under
+  them. Fix: only holes up to PINHOLE (40 dots) are filled. Check: solid_seat.painted_faults (cloth painted where
+  the body is not); kittest legs_gap_see_through (fails on the old filling).
+- Sam's note (3 Dec): the coach's arms in three-quarter "do not look like one seamless body part. There is a clear
+  barrier between the shoulder and the torso." Two causes. (1) The desk is drawn between her body and her arms
+  (forearms on it); its 80-odd perforation holes pushed her jumper out of the arm's memory of the last 80 shapes,
+  so the near arm joined nothing and kept its round cap (limbs.BIG_ONLY: the memory keeps only body-sized shapes).
+  (2) Her far arm, drawn behind her, had the jumper's outline run over its shoulder top (views j['over']: dwpd
+  draws an arm reaching forward over the body with the one-outline join). Why nobody saw it: the hand check's seam
+  test did catch (1) but runs only at pre-flight; it lets (2) through by design (a line across an arm behind the
+  body). Checks: handcheck.cap_faults (a line from the outline over the shoulder top, between sleeve and body);
+  kittest shoulder_cap_seen (catches both old drawings); `python3 source/dwpd.py looks` runs the hand check and the
+  legs check on every shot's middle frame while building. Rule 30: rule 41's one-outline shoulder had been fixed
+  before (Ad-Vanced Notice, GTA from the back); this was a new way for it to fail (a set piece drawn inside a person).
+  A faint V where the far arm's inner edge fades in at mid upper arm: look at full size in the critique. Drawn over
+  the body, her far arm first painted over her collar's edge: views_d._neck_keep / _neck_restore put back what was
+  not the sleeve's cloth round the neck's foot (looked at 8x: collar whole).
+- The half-rise: dwp_screen.seated_joints(rise) is the sitting kit's stand_up at RISE_U 0.6 (hips up 0.27 m, forward
+  0.25 m at 1.5x), the floor kept still; the lid rides the hips (Rig._rl on every lid and arm point), turned
+  RISE_TWIST 4 degrees towards her (20 and 8 showed his far arm end-on: screencheck squashed). Keys: rise RISE
+  (line 10's start - 0.15 to "note"), lean RISE_LEAN 22 + talking rock 7, TAKE_LEAN 30 on "thank", sinks back SIT
+  (DROP - 0.15 to + 0.65).
+- The note: his arms cannot reach the middle of his own lap (short beside the 1.5 m lid), so it lies on the desk's
+  public side in his far hand's reach from the start (dwpd_note.DESK_AT; seen in the two-shot left of her forms).
+  His far hand reaches it (PICK: dwp_screen.ik, solved so the drawn hand covers its corner on the picture), lifts it,
+  both hands hold it at its near corners on "note", the far hand higher so its face (handwriting) shows.
+- Measured (dwpd_note "gap" sums, chat 8): at the take, screen lean 30 and her lean 30, the note's far corner is
+  about 0.64 m from her shoulder; her reach to a pinch is about 0.66 m (arm 0.58 + hand): she just reaches, arm out
+  straight. Nothing enters the desk box (the note is 0.5 m over it).
+- Lost: none. Added: the note lies on the desk in front of him from the first shot (so it never appears from
+  nowhere) - told Sam.
 
 ## The note move: plan (chat 7, from Sam's pick 1)
 - Facts: hips 1.85 m apart; the screen faces 30 deg off her (the staging cheat); his arms fixed at the lid's sides

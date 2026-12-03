@@ -540,9 +540,13 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     for sd in hips_far:
         if sd in raised and sd not in hidden:
             leg(p, j, sd, view_deg, sp)
+    over = [sd for sd in arms_far if sd in set(j.get('over', ())) and sd not in lap_arms]
+    keep = _neck_keep(img, p, j2) if over else None
     for sd in arms_far:
         if sd not in behind and sd not in lap_arms:
             arm(p, j2, sd, sp)
+    if keep is not None:
+        _neck_restore(img, keep, sp)
     if any(getattr(d, 'held', False) for d in j.get('props', [])) and not j.get('grip'):
         raise ValueError(f"{sp.get('name', 'someone')} holds a prop with no hand in front of it: set j['grip']")
     for draw in ([] if held_behind else [d for d in j.get('props', []) if d not in under]):
@@ -696,3 +700,35 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     for draw in j.get('face_props', []):
         draw(p, j2)
     return j2
+
+
+NECK_KEEP = 0.45       # _neck_keep: the disc round the neck's foot, this share of the shoulders' width across
+
+
+def _neck_keep(img, p, j2):
+    """DWP'd chat 8: an arm drawn over the body (j['over']) must not cover the collar at the neck (its round top
+    reached the far side of her blouse collar from three-quarter). The picture round the neck's foot before the arms."""
+    a, b = (np.array(p.cam.P(*j2['sh' + s][:2]), float) for s in 'LR')
+    c = (a + b) / 2 - np.array([0.0, 0.12 * np.linalg.norm(a - b)])
+    r = NECK_KEEP * np.linalg.norm(a - b)
+    x0, y0 = int(max(0, c[0] - r)), int(max(0, c[1] - r))
+    x1, y1 = int(min(img.width, c[0] + r + 1)), int(min(img.height, c[1] + r + 1))
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return (x0, y0, x1, y1, c, r, np.asarray(img.crop((x0, y0, x1, y1))).copy())
+
+
+def _neck_restore(img, keep, sp):
+    """Put back what the arms painted over inside the neck's disc, where it was not the sleeve's own cloth."""
+    x0, y0, x1, y1, c, r, before = keep
+    now = np.asarray(img.crop((x0, y0, x1, y1))).copy()
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    disc = (xx - c[0]) ** 2 + (yy - c[1]) ** 2 < r * r
+    cloth = np.array(sp.get('jacket', sp.get('top', (0, 0, 0))))[:3]
+    was_cloth = np.abs(before[..., :3].astype(int) - cloth).sum(-1) < 40
+    changed = np.abs(now[..., :3].astype(int) - before[..., :3]).sum(-1) > 0
+    back = disc & changed & ~was_cloth & (before[..., 3] > 0)
+    if back.any():
+        now[back] = before[back]
+        from PIL import Image as _I
+        img.paste(_I.fromarray(now), (x0, y0))

@@ -254,10 +254,46 @@ def _pose_plead(sx):        # both hands open, offered forward to her in front o
     return (sx * SH_X, 250, 0), (sx * 250, 380, 150), (sx * 100, 180, 230)
 
 
-def _pose_note(sx):         # holding the note out to her with both hands (line 10): arms almost straight, the hands
-    # close together in front of the page (a sheet of paper's width apart), forward along its facing, which is her side
-    # (out to the sides, the near hand hid behind the lid in the two-shot and the hands were a metre apart)
-    return (sx * SH_X, 250, 0), (sx * 222, 372, 184), (sx * 72, 338, 129)
+def _pose_note(sx):         # holding the note out to her with both hands (line 10, Sam's pick 1, 3 Dec: half
+    # risen, leaning over the desk): the hands at the note's near corners in front of the page's lower middle, the
+    # arms nearly straight (the arms are short beside the lid: hands this close together reach only about 0.3 m
+    # forward of its sides, so the reach comes from the rise and the lean; dwpd_note.py gap)
+    # the far hand (+x) a little higher than the near one, so the sheet's face tips towards the lens (held level,
+    # it showed edge-on as a thin strip at phone size)
+    # (searched against screencheck's squashed-arm rule in the two-shot: the far arm, reaching in round the lid to
+    # the page's middle, points nearly at the lens; its elbow high and back, its hand further out, it reads at 0.45)
+    if sx > 0:
+        return (SH_X, 250, 0), (190, 250, 40), (52, 280, 150)
+    return (-SH_X, 250, 0), (-190, 320, 70), (-52, 334, 128)
+
+
+ARM_UP, ARM_FORE = 188.0, 152.0
+PICK = {}                   # sx: (elbow, wrist) in the lid frame, set by the film for the frame it draws (reaching to
+#                             a thing it holds: dwpd's note on the desk); 'pick' falls back to the note pose
+
+
+def _pose_pick(sx):
+    if sx in PICK:
+        return ((sx * SH_X, 250, 0),) + tuple(PICK[sx])
+    return _pose_note(sx)
+
+
+def ik(sh, target, pole):
+    """Two-bone arm (ARM_UP, ARM_FORE) from the shoulder to the wrist target, the elbow bent towards `pole`: the
+    (elbow, wrist) the rig keeps (a target out of reach: the straight arm towards it)."""
+    S, T, P = (np.asarray(v, float) for v in (sh, target, pole))
+    d = T - S
+    L = np.linalg.norm(d) or 1e-9
+    u = d / L
+    if L >= ARM_UP + ARM_FORE - 1e-6:
+        E = S + u * ARM_UP
+        return tuple(E), tuple(E + u * ARM_FORE)
+    a = (ARM_UP ** 2 - ARM_FORE ** 2 + L ** 2) / (2 * L)
+    h = math.sqrt(max(0.0, ARM_UP ** 2 - a * a))
+    p = P - u * (P @ u)
+    p = p / (np.linalg.norm(p) or 1e-9)
+    E = S + u * a + p * h
+    return tuple(E), tuple(T)
 
 
 # The sitting kit's 'upright' pose, moved into the screen's frame: its body frame has the hips at y 450, z 0. The lid
@@ -322,9 +358,9 @@ def seated_joints(rise=0.0):
 
 LAP = 508 + LAP_DY          # the seat's top (the kit's seat under the hips: hips 450 + R7 drop 58)
 SEAT_H = 242                # the claimant chair's seat above the floor, in these units (0.45 m; 1 m is about 510)
-FRONT_POSES = {'chest', 'plead', 'note'}      # arms that cross in front of the screen: drawn after it
+FRONT_POSES = {'chest', 'plead', 'note', 'pick'}      # arms that cross in front of the screen: drawn after it
 
-POSES = {'explain': _pose_explain, 'shrug': _pose_shrug, 'plead': _pose_plead, 'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
+POSES = {'explain': _pose_explain, 'shrug': _pose_shrug, 'plead': _pose_plead, 'lap': _pose_lap, 'chest': _pose_chest, 'note': _pose_note, 'pick': _pose_pick, 'down': _pose_down, 'open': _pose_open, 'up': _pose_up, 'hips': _pose_hips}
 
 
 # ------------------------------------------------------------------------------------------------ the character
@@ -371,6 +407,19 @@ class Rig:
             dz = z - self.fwd
             x, z = x * math.cos(a) + dz * math.sin(a), self.fwd + dz * math.cos(a) - x * math.sin(a)
         return (x, y, z)
+
+    def _rl_inv(self, q):
+        """The lid-frame point that _rl carries to the character-frame point q."""
+        x, y, z = q
+        if self.twist:
+            a = math.radians(self.twist)
+            dz = z - self.fwd
+            x, dz = x * math.cos(a) - dz * math.sin(a), x * math.sin(a) + dz * math.cos(a)
+            z = self.fwd + dz
+        y, z = y + self.up, z - self.fwd
+        a = math.radians(self.lean)
+        dy, dz = y - PIVOT[0], z - PIVOT[1]
+        return (x, PIVOT[0] + dy * math.cos(a) - dz * math.sin(a), PIVOT[1] + dz * math.cos(a) + dy * math.sin(a))
 
     def _arm3(self, sx):
         pose = pose_of(self.pose_r if sx > 0 else self.pose)

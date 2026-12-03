@@ -264,7 +264,8 @@ SCREEN_ROWS = [
     dict(line='6', lands='point', tip=3, arms=('shrug', 'shrug'), rock=True, why='small shrug, palms out'),
     dict(line='7', sag=True, why='sags back in the chair over the line'),
     dict(line='8', lands='very', tip=6, arms=('plead', 'plead'), rock=True, why='leans right in, both hands open'),
-    dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, why='holds the note out, both hands'),
+    dict(line='10', lands='note', tip=3, arms=('note', 'note'), rock=True, rise=True,
+         why='half rises, picks the note up off the desk, holds it out over the desk in both hands'),
     dict(line='11', drop=True, arms=('lap', 'lap'), why='arms drop on the drop'),
     dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
 ]
@@ -274,6 +275,26 @@ ARM_MOVE = 0.45         # seconds an arm change takes, arriving on its word
 # moves that go by way of a third pose: straight from the explaining hand to the shrug, the elbow folds flat halfway
 # (the house arm rule stops a render under 25 degrees); by way of the lap it stays above 45
 VIA = {('explain', 'shrug'): 'lap'}
+# the note (Sam's pick 1, 3 Dec; dwpd_note.py): he half rises as line 10 begins, his far hand picks the note up off
+# the desk and both hands hold it out over the desk on "note"; he leans in further as she takes it on "thank you",
+# stays up, hands out and empty, while she carries it off, and sinks back as it goes into the bin (arms drop on the
+# drop, acting row 11)
+RISE_LEAN = 22.0        # degrees: leaning over the desk, half risen
+NOTE_ROCK = 7.0         # the talking rock on top of the lean (back between words by at least screencheck.ROCK_BACK)
+TAKE_LEAN = 30.0
+RISE_TWIST = 4.0        # degrees the lid turns on its hips towards her as it rises (it faces 30 off her: the staging
+#                         cheat); at 20 and 8 the far arm, reaching in to the page's middle, showed end-on (screencheck squashed)
+
+
+def _note_times():
+    t_note = word_at('10', 'note')
+    rise = (_L['10']['start'] - 0.15, t_note - 0.05)
+    return rise, rise[0] + 0.42, word_at('11', 'thank')
+
+
+RISE, PICK_T, TAKE = _note_times()   # rise (start, end); the far hand on the note; her pinch on its corner
+RELEASE = TAKE + 0.25                # he lets go
+SIT = (DROP - 0.15, DROP + 0.65)     # sinks back into the chair as the note goes in the bin
 
 
 def _move(a, b, u):
@@ -298,14 +319,19 @@ def _keys():
     for r in SCREEN_ROWS:
         L = _L[r['line']]
         w = word_at(r['line'], r['lands']) if r.get('lands') else None
-        if r.get('rock'):
+        if r.get('rock') and r.get('rise'):          # half risen over the desk: leaning in, the rock on top of it
+            lean.append((RISE[1], RISE_LEAN, RISE[1] - RISE[0]))
+            rocks.append((L['start'], L['end'], w, NOTE_ROCK))
+            lean.append((TAKE - 0.05, TAKE_LEAN, 0.7))           # pushes it to her as she reaches
+            arms.append((PICK_T, 'lap', 'pick', PICK_T - RISE[0]))   # the far hand to the note on the desk
+        elif r.get('rock'):
             base = W.LEAN[6] - 6 if r.get('tip') == 6 else 0.0
             lean.append((L['start'], base, 0.5))
             rocks.append((L['start'], L['end'], w, W.LEAN[r['tip']] - base))
         elif r.get('tip'):
             lean.append((w, W.LEAN[r['tip']], 0.8))
         if r.get('arms') and w is not None:
-            arms.append((w - 0.05, r['arms'][0], r['arms'][1], ARM_MOVE))
+            arms.append((w - 0.05, r['arms'][0], r['arms'][1], w - 0.05 - PICK_T if r.get('rise') else ARM_MOVE))
         if r.get('rest_next'):                       # hands back to the lap during the next line (off camera), so
             nx = list(_L)[list(_L).index(r['line']) + 1]          # the next gesture starts from rest (chest to
             arms.append((_L[nx]['start'] + 0.8, 'lap', 'lap', 0.6))   # explain direct folds the elbow to 1 degree)
@@ -354,7 +380,8 @@ def screen_state(t):
             break
         else:
             break
-    return dict(lean=round(v + _rock(t, rocks), 3), arms=arm)
+    up = _ease((t - RISE[0]) / (RISE[1] - RISE[0])) * (1 - _ease((t - SIT[0]) / (SIT[1] - SIT[0])))
+    return dict(lean=round(v + _rock(t, rocks), 3), arms=arm, rise=round(up, 3), twist=round(RISE_TWIST * up, 2))
 
 
 SCREEN_SCALE = 1.5     # Sam, 3 Dec: "increase the size of the screen character ... every aspect of him ... by another
@@ -374,7 +401,12 @@ def screen_rig(cam, t):
     kk = k * U * (SCREEN_SCALE if getattr(cam, 'name', 'two') in SCALE_IN else 1.0)
     oy = fl[1] - (W.LAP + W.SEAT_H - W.BOT) * kk
     st = screen_state(t)
-    return W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True), W.Cam(fl[0], oy, kk)
+    rig = W.Rig(yaw, st['lean'], st['arms'][0], pose_r=st['arms'][1], seated=True, rise=st['rise'],
+                twist=st['twist'])
+    c = W.Cam(fl[0], oy, kk)
+    import dwpd_note as N
+    N.set_pick(rig, c, cam, t)
+    return rig, c
 
 
 def _screen(img, cam, t):
@@ -405,11 +437,19 @@ def frame(name='two', t=0.0):
     D.divider(img, cam)
     S.draw_parts(img, cam, D.bin_parts())
 
+    import dwpd_note as N
+    rig, rc = screen_rig(cam, t)
+    where, quad = N.state(t, rig, rc, cam)
+
     def desk():
         D.draw_desk(img, cam)
         D.on_desk(img, cam)
+        if where == 'desk':
+            N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
+    if where == 'hook':
+        rig.between = lambda p: N.draw_px(img, quad, lw=max(1.5, 2.6 * rc.k * 1.4))
     _coach(img, cam, t, desk)
-    _screen(img, cam, t)
+    rig.draw(img, rc)
     return img.convert('RGB')
 
 

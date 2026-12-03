@@ -3,71 +3,71 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dwpd.py (504 lines)
+## dwpd.py (470 lines)
 - 19: HERE (data)
 - 25: FILM (data)
 - 26: PLAN (data)
 - 27: THREE_QUARTER_OK (data)
 - 28: U (data)
 - 29: _S (data)
-- 35: SOUNDS (data)
-- 36: SR (data)
-- 37: KEYS (data)
-- 38: SCRIPT (data)
-- 58: GAP (data)
-- 60: DROP_AFTER (data)
-- 63: `_merge` Speech-to-text hears "Alright" as two words ("All", "right"): joined, as the captions spell it.
-- 74: `_voices` {key: (voice, [(start, end, word)] from the line's first sound)} for every line with a take.
-- 93: `_clock` 
-- 118: LINES (data)
-- 120: _L (data)
-- 121: DROP (data)
-- 122: DUR (data)
-- 125: `_cut` The cut between line a and the next line b: just before b's first sound (at most 0.2 s after a ends).
-- 130: _C (data)
-- 133: _ORDER (data)
-- 134: SHOTS (data)
-- 135: SHOT_CAM (data)
-- 137: SHOT_CAST (data)
-- 138: T (data)
-- 142: `shot_at` 
-- 150: `_setup` 
-- 160: COACH_SEAT (data)
-- 163: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
-- 170: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
-- 180: TYPE_FROM_WORD (data)
-- 181: TO_KEYS (data)
-- 182: BURST_12 (data)
-- 185: `_typing_at` Is she typing at t (both hands on the keys, tapping)?
-- 195: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
-- 232: FPS (data)
-- 233: COACH_FACE (data)
-- 234: GOV_LOOK (data)
-- 237: `_coach_face` 
-- 259: `coach_sp` Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov".
-- 281: `cam_of` 
-- 288: `word_at` When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread).
-- 296: SCREEN_ROWS (data)
-- 309: ROCK_HZ (data)
-- 310: SAG (data)
-- 311: ARM_MOVE (data)
-- 314: VIA (data)
-- 317: `_move` 
-- 324: `_ease` 
-- 329: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right,
-- 363: `_rock` 
-- 371: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
-- 398: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
-- 410: `_screen` 
-- 415: `_coach` 
-- 428: `frame` 
-- 446: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
-- 455: TYPING (data)
-- 456: TYPING_UNDER (data)
-- 457: TYPING_LUFS (data)
-- 458: TYPING_LAG (data)
-- 459: VOICE_OVER_BED_DB (data)
-- 462: `soundtrack` 
+- 36: SOUNDS (data)
+- 37: SR (data)
+- 38: KEYS (data)
+- 39: SCRIPT (data)
+- 59: GAP (data)
+- 61: DROP_AFTER (data)
+- 64: `_clock` 
+- 74: LINES (data)
+- 76: _L (data)
+- 77: DROP (data)
+- 78: DUR (data)
+- 81: `_cut` The cut between line a and the next line b: just before b's first sound (at most 0.2 s after a ends).
+- 86: _C (data)
+- 89: _ORDER (data)
+- 90: SHOTS (data)
+- 91: SHOT_CAM (data)
+- 93: SHOT_CAST (data)
+- 94: T (data)
+- 98: `shot_at` 
+- 106: `_setup` 
+- 116: COACH_SEAT (data)
+- 119: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
+- 126: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
+- 136: TYPE_FROM_WORD (data)
+- 137: TO_KEYS (data)
+- 138: BURST_12 (data)
+- 141: `_typing_at` Is she typing at t (both hands on the keys, tapping)?
+- 151: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and
+- 188: FPS (data)
+- 189: COACH_FACE (data)
+- 190: GOV_LOOK (data)
+- 193: `_coach_face` 
+- 215: `coach_sp` Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov".
+- 237: `cam_of` 
+- 246: `word_at` When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread).
+- 254: SCREEN_ROWS (data)
+- 267: ROCK_HZ (data)
+- 268: SAG (data)
+- 269: ARM_MOVE (data)
+- 272: VIA (data)
+- 275: `_move` 
+- 282: `_ease` 
+- 287: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right,
+- 321: `_rock` 
+- 329: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
+- 356: SCREEN_SCALE (data)
+- 361: SCALE_IN (data)
+- 364: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
+- 376: `_screen` 
+- 381: `_coach` 
+- 394: `frame` 
+- 412: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 421: TYPING (data)
+- 422: TYPING_UNDER (data)
+- 423: TYPING_LUFS (data)
+- 424: TYPING_LAG (data)
+- 425: VOICE_OVER_BED_DB (data)
+- 428: `soundtrack` 
 
 ## dwpd_plan.py (110 lines)
 - 16: CEIL (data)
@@ -124,6 +124,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 285: `bin_parts` 
 
 ## dwpd-people.txt (1 people; a note on a person changes their lines)
-- 1: coach (The work coach (Sam, Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About (Sam, Dec: "make her sort of mid s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bob, ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low +, brow_high -, mouth_wide -; eyes: lips: brows: , width , thick ; lashes; soft; rest smile: ; outfit: jumper , shirt , no tie, open collar, trousers , shoes ; extras: lanyard
+- 1: coach (The work coach (Sam, Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About (Sam, Dec: "make her sort of mid s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bob, ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low +, brow_high -, mouth_wide -; eyes: lips: brows: , width , thick ; lashes: lid; soft; rest smile: ; outfit: jumper , shirt , no tie, open collar, trousers , shoes ; extras: lanyard
 
 (The shared code this film uses, 327 files, is mapped in story/dwpd-page-shared.md: show and find search it too; do not read it whole.)
