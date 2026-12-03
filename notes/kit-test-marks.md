@@ -6,6 +6,20 @@ Other branches the start listed hold only log lines (plainwords.log, chainguard.
 trials: named here, not merged.
 
 ## Where things stand
+- [x] 1. Every kit-test red gets one word (source/kitmarks.py, notes/kittest-marks.tsv): real / out-of-date / known
+  (owner, 7 days). Unmarked or overdue reds stop the handover; known ones print as one KNOWN line. See Details.
+- [x] 2. head_moves_not_comic, early_move_size: caught a real break in the move-size check (blinks, 29 Nov); fixed in
+  movesize.py. Left: Brexit Is Done's own small nods: marked known, owner Open Wounds, limit 10 Dec.
+- [x] Found: the finder sent "head-bob" to the new bob haircut (bob3d.py); fixed in page.py; marked real, closed.
+- [ ] 3. Three paperwork tests that guard nothing: put to Sam (questions 1-3); removal only on his Y.
+- [ ] Which of Sam's three accounts this chat is on: asked (question 4); then ledger.py account set LETTER, appcost.
+- Open rule requests: none.
+- Branches the start listed, named (log lines or settings trials only, not merged): claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
+  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o,
+  claude/upbeat-dirac-w16tn9. Merged: claude/nice-goodall-jm95e6.
+
+## Details
 - [x] 1. Every kit-test red gets one word, kept in notes/kittest-marks.tsv (source/kitmarks.py): real (fix before the
   film goes on), out-of-date (update the test), known (owner, 7-day limit). The printout: an unmarked red has a
   ">>> NEW RED, NOT MARKED" line under it; known ones in their limit print as ONE line (`KNOWN a,b: ...`); a known one
@@ -45,5 +59,5 @@ trials: named here, not merged.
 This chat has no tool that can wake it at a set clock time (the longest wait it can set is about 2 hours); said so.
 
 ## Next
-On Sam's answer to the three removals: remove the ones he says Y to (and the watcher promise for estimate_faults),
-run kittests --touching on what is removed, push to the main line.
+Read: this file only (not a round of film notes, so no fix pack: settled at this handover). On Sam's answers: delete the tests he says Y to (and the watcher promise for estimate_faults),
+run kittests --touching on what goes, set the account letter, push to the main line. Opus medium.
