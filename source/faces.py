@@ -6,6 +6,7 @@ Notice's cast. Same code, same pictures; the old characters' own measures (Romes
 films. The people kit fills MEASURED, PUSH and TUNE for a measured likeness (people_famous, people_walliams).
 
 Map: colours dk, blend | clip_convex | eye | talk_or | the layout (AVG, MEASURED, target, layout, H, Face) |
+the open jaw (JAW_DROP, Jaw, open_mouth: acting chat 5) |
 outline_uv, eyes, brow_uv, brows, lop, nose, lips | ears, tufts, inside | house_mouth
 """
 import math
