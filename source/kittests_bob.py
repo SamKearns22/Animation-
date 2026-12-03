@@ -4,6 +4,7 @@ MAP
   bob_face_tipped() her face shows on a tipped turned head (chat 7)
   hair_fits_photos() Huang chat 3 (note 14): his hair traced off the photos and the drawing's laid over it fit
   hair_reads_as_his_cut() Huang chat 4 (note 20): his cut's four points (tight sides, parting, sweep lines, wedge)
+  hair_covers_the_sides() Huang chat 5 (note 25): no skin where his photos have hair over, in front of, behind the ears
   parting_keeps_its_side() Huang chat 3: a person drawn flipped (turned left) keeps the parting on its own side
   grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
   solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
@@ -182,6 +183,34 @@ def hair_reads_as_his_cut():
         got[cut] = [k[0] for k, (ok, _) in pts.items() if not ok]
     ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['swept_side_v5']) == 4
     return ok, 'points failed: ' + '; '.join(f"{c}: {''.join(v) or 'none'}" for c, v in got.items())
+
+
+@test
+def hair_covers_the_sides():
+    """Sam on the three versions of Jensen's rebuilt hair (3 Dec, note 25): "there are parts of the head where the
+    hair doesn't cover". Every check read the hair off the front (outline, the cut's points); from the side a wedge
+    of skin ran from the temple down past the ear, no hair in front of it and little behind. hairfit.bare_patches
+    looks at each drawn view where his photos have hair (over the ear tops, a short sideburn in front, behind them)
+    and flags skin there. All three versions must be clean; chat 4's edge (the sides cut high) must be caught."""
+    import people as PE
+    import hairfit as HF
+    import hair3d
+    sp = PE.install(dict(PE.load('huang')))['huang']
+    got = {}
+    old = dict(hair3d.CUTS['swept_side'])
+    old['edge'] = [(0, -0.25), (14, -0.25), (26, -0.235), (36, -0.21), (44, -0.17), (52, -0.1), (60, 0.0),
+                   (68, 0.12), (76, 0.24), (88, 0.29), (102, 0.31), (118, 0.42), (145, 0.58), (180, 0.64)]
+    old['edge_side'] = [(-60, -0.04), (-48, -0.04), (-40, 0.0), (-31, -0.045), (-22, 0.0), (0, 0.0), (30, 0.03),
+                        (42, 0.12), (54, 0.2), (66, 0.14), (80, 0.04), (95, 0.0), (180, 0.0)]
+    hair3d.CUTS['_sides_high_test'] = old
+    try:
+        for cut in ('swept_side', 'swept_side_b', 'swept_side_c', '_sides_high_test'):
+            sp['kit_house']['cut'] = cut
+            got[cut] = HF.bare_patches(sp)
+    finally:
+        hair3d.CUTS.pop('_sides_high_test', None)
+    ok = not any(got[c] for c in ('swept_side', 'swept_side_b', 'swept_side_c')) and len(got['_sides_high_test']) >= 3
+    return ok, 'bare places: ' + '; '.join(f'{c}: {len(v)}' + (f' {v[:2]}' if v else '') for c, v in got.items())
 
 
 @test

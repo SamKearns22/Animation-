@@ -1,27 +1,22 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 4; chat 5 next: Opus, high effort, cover the bare patches)
-- Sam on the three versions (animations/huang-hair-three-versions.jpg): "These are pretty good! Notice that there
-  are parts of the head where the hair doesn't cover. But there's a lot of good things here" (note 25). No pick yet.
-- Chat 5: (a) find every bare patch, as a viewer, in every view of all three versions (my reading, to check: from
-  the side, a big skin wedge between the hairline and the ear: no hair above and in front of the ear, no sideburn;
-  from behind and the back three-quarter, skin beside and above the ears); (b) a check that would have caught it
-  (skin showing where his photos have hair: over the ear tops, in front of the ears, behind them), catching all
-  three current versions; (c) fix the cut's edge on the sides (hair3d 'swept_side' edge and edge_side; keep his
-  right temple's bare corner, which the photos show), all three versions; (d) six hair/face kit tests green,
-  frozen.py freeze huang; (e) send the three again with the paper look (hairfit.versions_sheet), ask Sam's pick
-  (my pick 2) and question 2 again (1 the screenplay, 2 keeping finished films safe from later drawing-code
-  changes). Then his pick becomes the film's cut and cast v6. Estimate: about 2% of a week.
-- Chat 4 built (notes 21-24): the rebuilt cut, hairfit.cut_points and kittest hair_reads_as_his_cut (catches v5 on
-  all four points), the outline test loosened to a guard (Sam's Y), flat dark areas on hair (tones), the three-version
-  sheet (hairfit.versions_sheet), the lesson notes/learn/hair-in-satire/lesson.md. Six hair/face kit tests green;
-  frozen copy renewed.
+## Where things stand (3 Dec, end of chat 5; chat 6 next: Opus, high effort, Sam's pick becomes the cut)
+- Sent Sam the three versions again, bare patches covered (animations/huang-hair-three-versions.jpg, paper look),
+  asking (1) his pick: 1 close to the photos, 2 pushed (my pick), 3 bold; (2) question 2 again: 1 the screenplay
+  for this film, 2 the job of keeping finished films safe from later drawing-code changes.
+- Chat 6: Sam's pick becomes the film's cut (kit_house cut) and cast v6; then question 2's answer.
+- Chat 5 built (notes 25-27): the sides' edge (sideburn in front of the ear, over the ear tops, behind them, nape
+  lower), temple fullness, 'cover_edge' (hair closes over a thin sliver of the drawn head at its outline above the
+  ears), hairfit.bare_patches and kittest hair_covers_the_sides (catches chat 4's edge); hair3d.measure leaves out
+  the glasses' own lines. Seven hair/face kit tests green; frozen copy renewed.
 - Still red from before (notes 4-6, 11); finished-films count 35 against a saved 34 and dwpd-animatic.mp4 not in the
-  freeze list (both as on 46aa03b9, not this chat). The frozen copy's MAP sits under its frozen-copy line (frozen.py
-  writes it so; the map check reads line 1).
+  freeze list (both as on 46aa03b9, not this chat).
 - Branches named, not merged (logs, settings tries): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. Open rule requests: none.
+  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. The freeze/* branches
+  (patriots5, disgraced, brexit-is-done and their story pairs) are finished films' frozen copies, never merged by
+  design. Open rule requests: none. Chat 5's app cost: get_session gave no cost figure (usage missing), none
+  recorded. huang_hair3d.py's MAP sits under its frozen-copy line (as chat 4 found). Chat 6 opens on Sam's answer.
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -133,8 +128,22 @@
 25. Sam on the three versions (3 Dec): "These are pretty good! Notice that there are parts of the head where the
    hair doesn't cover. But there's a lot of good things here." Why nobody saw it: the checks treated a bare temple
    as a goal (his right temple) and nothing looked for skin where his hair should be (over and in front of the
-   ears, the sides behind them); my look was at the hair's shape, not at what the head shows around it. Fix in
-   chat 5 (Where things stand).
+   ears, the sides behind them); my look was at the hair's shape, not at what the head shows around it. Fixed in
+   chat 5: the edge on the sides (a sideburn in front of the ear, hair over the ear tops and behind, the nape
+   lower), his left temple kept lower than his right, his right temple's bare corner kept. Check:
+   hairfit.bare_patches (kittest hair_covers_the_sides) looks at points on the skull where his photos have hair in
+   every view that faces them.
+26. Sam mid-chat 5, on the front view (his phone drawing, two circles at the temples): "Those two bald bits". The
+   check's first version skipped the front view (the front draws its own flat face, so skull points land inside
+   it) and so missed them: the drawn head was wider than the thin side hair, a sliver of skin against the
+   background. Now bare_patches also flags skin touching the background above the ears, away from the face (each
+   edge pixel's nearest skull place under 55 degrees round is the face: rightly skin); fixed by temple fullness
+   and hair3d 'cover_edge'. The same check found the far temple bare in the turned view (his three-quarter photo
+   has hair there): fixed too.
+27. Lesson (chat 5): a lump added beside the parting filled it in at phone size (version 1 failed the parting
+   point) and a bigger lump covered his bare temple corner (the temple point): every edit to the sides re-runs the
+   cut's four points, not only the new check. And hair3d.measure counted the glasses' arm (drawn over the hair at
+   the temple) as a seam; it now leaves out lines that are only there with the glasses on.
 
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
@@ -150,7 +159,7 @@
 | not kit | huang_jacket.py | this film's frozen copy of the open leather jacket (people_famous); the shared one has its row |
 | not kit | huang_mouth.py | this film's frozen copy of the grin (faces.house_mouth); the shared one has its row |
 | kit | huang-people.txt | Jensen Huang cast v4, Sam: "good enough" (catalogue rows written 3 Dec) |
-| kit | hairfit.py | his hair traced off the photos, laid over the drawing's; Sam's photo-beside-cartoon sheet (chat 3); cut_points, versions_sheet (chat 4) |
+| kit | hairfit.py | his hair traced off the photos, laid over the drawing's; Sam's photo-beside-cartoon sheet (chat 3); cut_points, versions_sheet (chat 4); bare_patches (chat 5) |
 | kit | notes/learn/hair-in-satire/lesson.md | what cartoonists do with hair and facial hair (chat 4) |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.67% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.69% of a week (2026-12-03)

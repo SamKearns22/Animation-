@@ -437,6 +437,87 @@ def cut_points(sp, film='huang', renders=None):
     return pts, dict(photo=P, drawing=C, side=S)
 
 
+# (chat 5, Sam's note 25 on the three versions: "there are parts of the head where the hair doesn't cover") nothing
+# looked at the sides: the outline and the cut's points are read off the front, and the side and back views' skin
+# between the hairline and the ear passed. His photos (all four) show hair down to the top of each ear, a short
+# sideburn in front of it to about the ear's middle, and behind it down past the ear's middle. Points on the skull
+# (degrees round the head, 90 the ear; face heights down, the ear 0.28 to 0.56): each must be drawn as hair in every
+# view that faces it.
+EAR_HAIR = {'over the ear': (91, 0.235), 'in front of the ear': (74, 0.33), 'above the front of the ear': (80, 0.25),
+            'behind the ear': (109, 0.38), 'beside the ear from behind': (125, 0.46)}
+BARE_YAWS = (0, 45, 90, 135, 180, -45, -90, -135)
+
+
+def bare_patches(sp, yaws=BARE_YAWS):
+    """Skin where his photos have hair (EAR_HAIR), as a viewer sees each drawn view: [(yaw, side, place)] for every
+    point that faces the camera and shows mostly skin round it (a patch a twentieth of a face across)."""
+    import hair3d
+    keep = hair3d.seen_mask
+    seen = []
+
+    def spy(img_size, cam, f, cut, hp):
+        seen.append((cam, f))
+        return keep(img_size, cam, f, cut, hp)
+    hc, skin = np.array(sp['hair_c']), np.array(sp['skin'])
+    out = []
+    hair3d.seen_mask = spy
+    try:
+        for yaw in yaws:
+            seen.clear()
+            a = _render(sp, yaw)
+            if not seen:
+                continue
+            cam, f = seen[-1]
+            sk = np.abs(a.astype(int) - skin).sum(2) < 30
+            hr = hair3d._hair_px(a.astype(int), hc)
+            sc = 2.6 * sp['height'] / 1.75 * 928 * 0.155
+            r = max(2, int(0.025 * sc))
+            _, zf = f.ring(0.0, 0.3)
+            _, zb = f.ring(180.0, 0.3)
+            z0 = (float(zf) + float(zb)) / 2
+            bg = (np.abs(a.astype(int) - np.array([232, 228, 222])).sum(2) < 12).astype(np.uint8)
+            _, ey, _ = hair3d._screen(cam, f, np.array([[0.0, 0.22, 0.0]]))   # (Sam's second look, note 26: two
+            edge = sk & (cv2.dilate(bg, np.ones((9, 9), np.uint8)) > 0)        # bald bits at the temples from the
+            edge[int(ey[0]):] = False                     # front, the head's skin past the hair's edge against the
+            ps, vs = np.meshgrid(np.arange(-180, 180, 3.0), np.arange(f.v0, 0.23, 0.02))
+            RX, RZ = [], []
+            for v in vs[:, 0]:
+                x, z = f.ring(ps[0], v)
+                RX.append(x), RZ.append(z)
+            P = np.stack([np.concatenate(RX), vs.ravel(), np.concatenate(RZ)], -1)
+            px, py, _ = hair3d._screen(cam, f, P)
+            ey_, ex_ = np.nonzero(edge)                   # each edge pixel's nearest place on the skull: the face
+            if len(ex_):                                  # (|angle| under 55: the forehead, the brow's profile,
+                d = (ex_[:, None] - px[None, :]) ** 2 + (ey_[:, None] - py[None, :]) ** 2   # his bare temple
+                face = np.abs(ps.ravel())[np.argmin(d, 1)] < 55   # corner) is rightly skin
+                edge[ey_[face], ex_[face]] = False
+            n, _, st, _ = cv2.connectedComponentsWithStats(edge.astype(np.uint8), 8)   # background: above the
+            for k in range(1, n):                         # ears, the head's outline is hair, never skin)
+                if st[k, cv2.CC_STAT_AREA] >= 12:
+                    out.append((yaw, 'our left' if st[k, 0] + st[k, 2] / 2 < a.shape[1] / 2 else 'our right',
+                                f"skin past the hair's edge ({st[k, cv2.CC_STAT_AREA]} px)"))
+            for place, (deg, v) in EAR_HAIR.items():
+                for sgn, side in ((-1, 'his right'), (1, 'his left')):
+                    x, z = f.ring(sgn * deg, v)
+                    x, z = float(x), float(z)
+                    n = np.array([x, z - z0]) / max(1e-6, math.hypot(x, z - z0))
+                    _, Z0 = f.view(x, z)
+                    _, Z1 = f.view(x + 0.05 * n[0], z + 0.05 * n[1])
+                    if Z1 - Z0 < 0.03:                    # turned more than 53 degrees away: side on,
+                        continue                          # hidden by the ear, or (front) under the flat face
+                    sx, sy, _ = hair3d._screen(cam, f, np.array([[x, v, z]]))
+                    ix, iy = int(round(sx[0])), int(round(sy[0]))
+                    box = (slice(iy - r, iy + r + 1), slice(ix - r, ix + r + 1))
+                    nsk, nhr = int(sk[box].sum()), int(hr[box].sum())
+                    if nsk > nhr:                         # (a person drawn flipped wears the cut
+                        if hair3d._mirrored(cam, f):      # mirrored: the drawn side is his other one)
+                            side = 'his left' if side == 'his right' else 'his right'
+                        out.append((yaw, side, place))
+    finally:
+        hair3d.seen_mask = keep
+    return out
+
+
 def versions_sheet(out, cuts, film='huang', who='huang', yaws=(0, 45, 90, -45, 180)):
     """For Sam (chat 4: a cartoonist sketches a few versions pushing the traits by different amounts and picks the
     strongest): one row per cut, his front photo first, then the head from five sides, each whole frame given the
