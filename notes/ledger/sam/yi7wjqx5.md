@@ -10,3 +10,6 @@ Before you continue -- I acknowledge hair is hard. Is there a way of making it e
 ### 2026-12-03T21:24:16
 Are you sure that is the best way?
 
+### 2026-12-03T21:26:59
+Yes, give it a try. Hair and facial hair will be a recurring problem so it is worth learning how other satirical animators handle it.
+
