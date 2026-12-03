@@ -17,13 +17,13 @@
   {
    "date": "2026-12-03",
    "chat": "f4ffcb2a",
-   "stage": "auto",
+   "stage": "cast",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.18,
-   "src": "estimate",
+   "cost": 2.34,
+   "src": "app",
    "sid": "session_01U3pKQxdggrgTQPVK6JGvM5",
    "steps": 123,
    "hist_k": 253,
@@ -976,7 +976,9 @@
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 8.57,
+   "account": "C"
   }
  ],
  "checks": {},
