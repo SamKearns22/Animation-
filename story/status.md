@@ -9,6 +9,6 @@ DWP'd: chat 7 built the clock, sound and her face; Sam's notes (lashes, bigger s
 Needs Sam: his opening text.
 Next: chat 8, Opus high: the note move (screen half stands), then the checks before the first animatic.
 
-Acting learning: chat 9 made a smirk on a turned face push the far cheek out, and made worried and cross brows read side-on; both pictures sent. Waiting on Sam's four answers; the chain of chats has reached the app's limit, so Sam starts the next chat.
+Acting learning: Sam passed every feeling sheet, pair sheet and gesture clip (4 Dec). Next chat moves them all into the shared set every film uses; Sam starts it, as the chain of chats reached the app's limit.
 Needs Sam: pass or fail sheets 1-3 and the jaw sheet; the woman's brows over or under her fringe.
 Next: chat 6, Opus high: the Patriot's eyes-only rows, then the look-alike pairs sheet.

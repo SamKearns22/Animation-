@@ -290,3 +290,25 @@ Order: 1 (given three times), 2, 3, 4; each looked at first at full and phone si
   not worry about that." So kinds 4 (faces and eyes) and 6 (moves sized and timed) are left to that work, not this
   job; this job does kinds 2, 3, 5, 7, 8. Open to Sam: after kind 2, make the next film and count his notes before
   the rest (my pick Y).
+
+## Would each remaining note happen again now? (4 Dec, Sam: "investigate whether fixes already exist ... before continuing")
+Read from each note's fix and the shared code today. NO: a shared tool draws it right by default for new films.
+MAYBE: a fix or check exists but only for that place or film, or a shared check that stays silent unless the film
+sets it up. YES: fixed only inside that film; nothing shared.
+- Arms and hands: NO OW 19 (sitting kit armrests + check), OW 27 (acting PLACES point to the side + preflight check).
+  MAYBE P5 17 (views.hands_onto shared but the film must call it; middle-of-target check never built), 38 and 45b
+  (shoulder_tower only). YES P5 27 (bars, film only), 29/37/40 (needs j['arm_front'] by hand; item 1 half built
+  makes it NO), DWP'd paper (dwpd_note._gripped, film only).
+- Places and light: NO P5 16 (blank check on gate stills), P5 45 first (cutmatch every cut, any camera), OW 28
+  (story action in shot, preflight/readtime). MAYBE P5 44, 47 (cell_views_one_light: the cell only; light is still a
+  shot's setting, not the place's), P5 31 (bar spread an option; question 7 open), OW 15 (pops ignored doorway
+  arrivals: not confirmed fixed), Huwbris wall, bookcase (seenchecks.rooms: silent unless the film gives ROOM_SHIFT),
+  N2 buttons (app-safe area in plans; no check found that a PERSON stays clear of the buttons).
+- Sound and words: NO all 7 (hook_text one style; signoff.follow_card; takes.clean smooth tail, STRETCHES for
+  mouths and words, timed_lines; hush came from Huwbris skipping takes.clean: a film that skips it again could repeat).
+- Sitting: NO P5 22, OW 12, DWP'd close-up (views_b refuses old flat legs; solid body for every new film; Sam was
+  right). MAYBE P5 23 (that cot fixed in places_rooms; the level-front-edge check never built).
+- Cause and effect: YES OW 13 (wolves' strike placed by hand; no landing-against-body check). MAYBE DWP'd bin (cover
+  sees a film's own props only when named with cover_name).
+Totals: NO 15, MAYBE 12, YES 6. Cheapest big step: checks that need a film's setup say "could not check" and stop
+pre-flight instead of staying silent (seenchecks, cover_name), turning several MAYBEs into NO.

@@ -8,11 +8,11 @@ and the face-part test).
 - **Done:** chats 1-8 (README). Chat 9: a far smirk swells the far cheek; side-on worried and cross brows slant
   (README "Chat 9"). Sent: out/far-cheek-smirk9.png, out/side-brows9.png.
 - **Spent:** chat 7 $9.09, chat 8 $8.08 (filed by chat 9, process); chat 9 filed by the next chat.
-- **Next (Opus, high):** Sam's verdicts if they came (his words with a fail; passed rows and gestures into the kit, the
-  head shake onto focus; the brows his way, side on too; his lids answer). Without them: side on, Lucia's brow runs
-  back to her hairline at rest (README chat 9); learn first, kit test failing first. Coach waits on DWP'd.
-- **Needs Sam:** 1. Patriot's lids for sad, bored, smug, defeated: Y or N. 2. woman's brows over her fringe or fringe
-  lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, pairs8, gesture clips, chat 9's two. 4. kit check: Y or N.
+- **Next (Opus, high):** Sam passed everything (4 Dec, "All pass"): move every feeling row (feelings.py, all 15 at
+  three strengths, the Patriot's eyes-only rows, the pushed-apart pairs) and the ten gestures (gestures.py; the head
+  shake onto the front-on turn, focus.py) into the shared kit with each how-to and its safe range (job step 8); then
+  Lucia's side-on brow (README chat 9); then the full kit check (Sam: "at the end of the job"). Coach waits on DWP'd.
+- **Needs Sam:** nothing (all passed, 4 Dec).
 - **Chain:** chat 9 was the app's last; Sam starts the next chat (his 22:54 ask: keep going until usage runs out).
 - **Read:** this file; the README's chat 9 section (chat 7's if the verdicts came); guides/job-packs.md "A tool job".
 - **Open rule requests:** none. **Lost:** none. **Added:** turned_acting (8), cheek swell and side brows (9).
@@ -20,12 +20,18 @@ and the face-part test).
   SIDE_*, Person.cheek and .acting (people_turned, facehouse_c._turn_person) (README 9).
 
 ## Chat 9 detail
+- **Sam's answers (4 Dec, his words):** "1. Looks good as it is." (the Patriot's top lids for sad, bored, smug,
+  defeated: no change). "2. A fringe would cover the brows if they go high enough" (no brows over the fringe, no
+  lifted fringe: the drawing already does this; kit test fringe_covers_raised_brows guards it, front, turned and
+  side). "3. At the end of the job." (the full kit check: run it when the job ends). Then on all 15 pictures and
+  clips (sheets 1-3 front and turned, open jaw, Patriot, pairs7, pairs8 turned, three gesture clips, chat 9's two):
+  "All pass".
 - No Sam verdicts reached chat 9 (chat 8's messages after its sheets: none from Sam; notifications: none).
 - Chat 8's branch claude/acting-learning-chat8: already on the main line. Branches named, not merged (other jobs'
   logs and settings, each merges its own): wizardly-fermi, optimistic-hopper, r16-floor-all, r16-floor-deny,
   trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
 - Chain: chat 9 is the last chat the app allows in this chain; Sam must start the next chat himself.
-- Branch named at the end, not merged: claude/rft-step1-chat4 (the right-first-time job's live chat, its own work).
+- Branches named at the end, not merged: claude/rft-step1-chat4, claude/right-first-time-limit2-chat6 (the right-first-time job's live chats, their own work).
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1-8).
 - Kit run (`kittests.py --changed HEAD`, 95 tests reach the cheek change, 30 min): 88 pass; red only the marked ones
   (huw_closed_mouth_level, disgraced_animatic3_beats, shoulder_cap_seen out of date; two known) and far_shoulder_
