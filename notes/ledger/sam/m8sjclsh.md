@@ -18,3 +18,9 @@ That hat that you're showing up there looks really, really terrible. It looks li
 ### 2026-12-04T13:00:00
 There's a big stray line on your hat. Again, it's not quite right in proportions, and I feel like you might need to study people wearing Christmas hats, because it's just not correct still.
 
+### 2026-12-04T13:15:19
+Y
+
+### 2026-12-04T13:15:21
+There are also popping issues with the decorations over the door. Sometimes they are in front of the door, sometimes they are behind the door. Also, the door doesn't lead anywhere, it doesn't lead into an entranceway, which it should do. It should lead into the entranceway as depicted in the references of him coming back as CEO, because it happened in that lobby, so you can see it clearly. So if the decorations are hanging on the door, they need to obviously move with the door when the door is pushed open, and the space behind needs to be revealed.
+
