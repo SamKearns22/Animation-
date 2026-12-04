@@ -43,16 +43,6 @@
    "stage": "process",
    "account": "C",
    "model": "opus"
-  },
-  {
-   "date": "2026-12-04",
-   "chat": "3bafd91f",
-   "model": "opus",
-   "stage": "process",
-   "round": null,
-   "cost": 2.29,
-   "notes": 0,
-   "repeats": []
   }
  ],
  "checks": {},
