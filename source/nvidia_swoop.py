@@ -304,6 +304,19 @@ def snowman(x, z):
     S.append(("dot", np.array([x, 2.55, z + .42]), (255, 140, 40), .08)); S.append(("dot", np.array([x - .15, 2.7, z + .42]), (20, 20, 20), .05)); S.append(("dot", np.array([x + .15, 2.7, z + .42]), (20, 20, 20), .05))
     for k in range(3): S.append(("dot", np.array([x, 1.9 - k * .35, z + .58 - k * .04]), (20, 20, 20), .06))
     return S
+def turned(S, x, z, quarter):
+    """The pieces S (built around x, z facing +z) turned about the upright through x, z by `quarter` quarter-turns, so a figure
+    can face along the boulevard or across it. quarter=1 faces +x, 3 faces -x."""
+    def R(p):
+        p = np.array(p, float); dx, dz = p[0] - x, p[2] - z
+        for _ in range(quarter % 4): dx, dz = dz, -dx
+        return np.array([x + dx, p[1], z + dz])
+    out = []
+    for it in S:
+        if it[0] in ("ball", "dot"): out.append((it[0], R(it[1])) + tuple(it[2:]))
+        elif it[0] in ("poly", "line"): out.append((it[0], [R(q) for q in it[1]]) + tuple(it[2:]))
+        else: out.append(it)
+    return out
 def snowwoman(x, z):
     """A snowwoman: the same three soft balls, a wide-brimmed hat with a flower, a green scarf, long lashes and a red smile."""
     W = (248, 250, 253)
@@ -349,6 +362,7 @@ def more_decor():
         S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
     # giant wreath and bow over the door
     S.append(("ring", np.array([0, 4.2, .12]), (28, 130, 60), .7)); S.append(("ball", np.array([0, 3.5, .2]), (205, 28, 40), .18))
+    S += turned(snowman(-9.8, 34.5), -9.8, 34.5, 1)      # on the snow left of the boulevard, facing it, clear of its grey edge (Sam, 5 Dec)
     S += snowwoman(-15.9, 22.0)                    # beside the NVIDIA sign, on its left (Sam, 5 Dec)
     S += glade(-23.0, 28.0) + glade(23.0, 28.0)       # one matched glade each side: a ring of trees round a snowman and a heap of presents
     for x in (-2.4, 2.4):                          # trees at the door edge
