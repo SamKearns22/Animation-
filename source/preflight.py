@@ -601,6 +601,8 @@ def main():
         elif not own:                           # Job C 5 (Sam, 13 Nov): Blessed's, in silence
             untested.append('clipcheck: COULD NOT TEST: a film with people defines no solids(t) or layers(t) and no '
                             'picture(t) to record, so nothing checks that no one passes through anyone (rule 19)')
+    import seenchecks                           # Right first time (Sam, 4 Dec): a new film's quiet checks say they
+    untested += seenchecks.untested(film, name)   # could not run (the room, the looks, closed mouths): a stop
     if untested and name.replace('_', '-') in COVER_BEFORE:   # the stop never lands before the cover can see the film
         print('WARNING: ' + COVER_BEFORE[name.replace('_', '-')])
         shared += untested                      # (a fault as before: fixed or named; not yet the stop)
