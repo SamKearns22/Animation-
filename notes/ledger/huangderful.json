@@ -2454,80 +2454,80 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.7,
+   "cost": 2.97,
    "src": "estimate",
    "sid": "session_01J1JB7YRhRr2Lt7nG8XTjX1",
-   "steps": 164,
-   "hist_k": 288,
+   "steps": 179,
+   "hist_k": 299,
    "kinds": {
-    "film-file search": 5.2,
-    "tool search": 22.8,
-    "page.py": 1.0,
-    "renders": 3.0,
-    "pictures": 6.0,
-    "reading guides": 1.4,
+    "film-file search": 4.9,
+    "tool search": 22.1,
+    "page.py": 0.9,
+    "renders": 2.8,
+    "pictures": 6.1,
+    "reading guides": 1.3,
     "tool lookups": 0.2,
-    "app tools (chats, files sent)": 2.3,
+    "app tools (chats, files sent)": 2.9,
     "helper results": 0.4,
     "small shell commands (listing, moving, copying)": 1.1,
-    "reading notes": 0.7,
-    "Claude's words (thinking and writing)": 35.4,
-    "start-up reading": 15.6,
-    "messages and reminders": 4.8
+    "reading notes": 0.6,
+    "Claude's words (thinking and writing)": 36.0,
+    "start-up reading": 15.5,
+    "messages and reminders": 5.2
    },
    "calls": {
     "film-file search": 12,
-    "tool search": 88,
+    "tool search": 91,
     "whole-file .py read": 0,
     "page.py": 4,
     "routine": 0,
     "renders": 11,
     "pictures": 19,
-    "other": 37
+    "other": 44
    },
    "split": {
-    "usd": 9.527,
-    "total": 9.527,
+    "usd": 10.5229,
+    "total": 10.5229,
     "floor_k": 42,
     "blocks": {
-     "carried history": 42.2,
-     "new writes": 20.7,
-     "Claude's words": 20.5,
-     "start-up floor": 16.6
+     "carried history": 44.7,
+     "new writes": 19.6,
+     "Claude's words": 19.6,
+     "start-up floor": 16.2
     },
     "origins": {
-     "Claude's words": 37.8,
+     "Claude's words": 37.7,
      "result: tool search": 20.2,
-     "start-up floor": 16.6,
-     "result: pictures": 8.0,
-     "result: other": 5.7,
-     "messages and reminders": 5.1,
-     "result: film-file search": 4.5,
+     "start-up floor": 16.2,
+     "result: pictures": 8.2,
+     "result: other": 5.9,
+     "messages and reminders": 5.4,
+     "result: film-file search": 4.4,
      "result: renders": 1.0,
      "result: page.py": 1.0
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 16.6,
-     "thinking": 15.4,
-     "writing code": 11.2,
-     "looking at pictures": 8.0,
-     "commands": 7.9,
-     "reading kit code": 7.6,
+     "start-up reading (rules, tools, first files)": 16.2,
+     "thinking": 14.9,
+     "writing code": 10.8,
+     "looking at pictures": 8.2,
+     "commands": 7.7,
+     "reading kit code": 7.7,
      "reading notes": 7.2,
-     "reading guides": 5.0,
-     "background-job notices": 3.2,
+     "reading guides": 4.8,
+     "background-job notices": 3.3,
      "start-up and handover tools": 3.2,
      "reading film code": 2.6,
-     "app tools (chats, files sent)": 2.0,
+     "app tools (chats, files sent)": 2.3,
+     "helper and chat prompts": 1.5,
      "renders": 1.5,
      "the app's notices and reminders": 1.5,
+     "messages to Sam": 1.5,
      "small shell commands (listing, moving, copying)": 1.4,
-     "messages to Sam": 1.1,
-     "writing notes": 1.1,
-     "helper and chat prompts": 1.0,
+     "writing notes": 1.4,
      "tool lookups": 1.0,
+     "our hooks (start-up, checks after each step)": 0.5,
      "running checks and tools": 0.4,
-     "our hooks (start-up, checks after each step)": 0.4,
      "git and saving": 0.3,
      "helper results": 0.2
     },
@@ -2541,110 +2541,110 @@
      [
       "notes/huangderful.md",
       6.3,
-      0.231
+      0.2481
      ],
      [
       "guides/job-packs.md",
       3.6,
-      0.13
+      0.1397
      ],
      [
       "source/huangderful.py",
       3.6,
-      0.1096
+      0.1192
      ],
      [
       "guides/film-quality-rules.md",
       3.2,
-      0.1085
+      0.1171
      ],
      [
       "guides/satire.md",
       1.8,
-      0.0599
+      0.0647
      ],
      [
       "/tmp/w/v5/strip.jpg",
       1.6,
-      0.0525
+      0.0569
      ],
      [
       "/tmp/w/refdl/sheet.jpg",
       1.6,
-      0.0482
+      0.0525
      ],
      [
       "/tmp/w/fr/look.jpg",
       1.6,
-      0.0462
+      0.0505
      ],
      [
       "/tmp/w/fr/head.jpg",
       1.6,
-      0.0456
+      0.05
      ],
      [
       "/tmp/w/v5/head.jpg",
       1.6,
-      0.0451
+      0.0494
      ],
      [
       "/tmp/w/v5/heads.jpg",
       1.6,
-      0.0445
+      0.0488
      ],
      [
       "source/people_hats.py",
       1.2,
-      0.0324
+      0.0356
      ],
      [
       "source/staging.py",
       0.9,
-      0.0292
+      0.0317
      ],
      [
       "story/huangderful-people.txt",
       0.8,
-      0.0266
+      0.0287
      ],
      [
       "source/handover.py",
       0.7,
-      0.0252
+      0.0271
      ],
      [
       "source/body.py",
       0.9,
-      0.0237
+      0.0261
      ],
      [
       "source/views.py",
       0.7,
-      0.023
+      0.0249
      ],
      [
       "source/nvidia_swoop.py",
       0.4,
-      0.0125
+      0.0136
      ],
      [
       "source/views_d.py",
       0.4,
-      0.012
+      0.0132
      ],
      [
       "story/huangderful-staging.txt",
       0.2,
-      0.0086
+      0.0092
      ],
      [
       ".claude/hooks/setup.sh",
       0.1,
-      0.0031
+      0.0034
      ]
     ],
-    "base_pct": 13.1
+    "base_pct": 12.9
    },
    "search": {
     "show": 4,
@@ -2654,8 +2654,8 @@
      "after show": 4
     },
     "other": {
-     "other": 29,
-     "film notes": 5,
+     "other": 30,
+     "film notes": 7,
      "shared:branches.py": 1,
      "shared:handover.py": 4,
      "guides": 7,
@@ -3577,6 +3577,33 @@
       "cat >> /tmp/claude-0/s/621282348117/scratchpad/reply.txt <<'EOF' Checks: the end",
       "",
       16
+     ],
+     [
+      173,
+      "other",
+      "other",
+      "origin/claude/huangderful-next-section..claude/huangderful-next-section",
+      "git log --oneline origin/claude/huangderful-next-section..HEAD; git status --sho",
+      "",
+      78
+     ],
+     [
+      176,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "^| 2[0-9] |",
+      "",
+      1056
+     ],
+     [
+      177,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "Sam's answers (5 Dec)",
+      "",
+      149
      ]
     ]
    },

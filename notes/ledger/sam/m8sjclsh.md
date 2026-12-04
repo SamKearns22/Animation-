@@ -55,3 +55,6 @@ Attached is a misplaced frame where you see Jensen standing without his hat in t
 ### 2026-12-04T13:57:02
 There's pop-in and clipping issues with the left side of the door archway by the snowdrift. The post, the snowdrift, and the green plant are all fighting for position in the video as we zoom in. The other remaining pop-in is the red decoration tinsel detail on the right side of the door arch. At one point it loses its middle section and then it reappears again.
 
+### 2026-12-04T14:01:15
+Y go
+
