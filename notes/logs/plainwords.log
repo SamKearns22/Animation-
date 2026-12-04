@@ -198,3 +198,4 @@
 {"chat": "083e0f9d", "event": "block", "faults": [["word", "kit"], ["word", "kit test"]], "t": "2026-12-04 10:53"}
 {"chat": "549d0dbc", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-04 11:02"}
 {"chat": "549d0dbc", "event": "block", "faults": [["word", "hook"]], "t": "2026-12-04 11:38"}
+{"chat": "083e0f9d", "event": "block", "faults": [["file", "guides/acting-set.md"]], "t": "2026-12-04 11:56"}

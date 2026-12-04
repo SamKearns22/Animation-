@@ -696,7 +696,8 @@ def frame_image(t):
 def frame(name='two', t=0.0):
     import sets as S
     import dwpd_set as D
-    _setup()
+    _setup()['B'].SS = 1     # this film draws on a 1080 x 1920 canvas itself: a full-size render sets SS 2, which pushed
+    #                          the set's clips and masks off the picture (the room and coach vanished: 4 Dec, first full-size final)
     cam = cam_of(name)
     img = Image.new('RGBA', (1080, 1920), (230, 230, 226, 255))
     D.room(img, cam)
