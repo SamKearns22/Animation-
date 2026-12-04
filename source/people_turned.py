@@ -69,7 +69,8 @@ def _crown(style):
 
 def _profile(style):
     st = STYLES[style]
-    return lambda L: TH.fitted(L, _crown(style), CHIN_V, dome=True, **st['prof'])   # dome: the measured round
+    return lambda L: TH.fitted(L, _crown(style), CHIN_V, dome=not st.get('long'), **st['prof'])   # long hair
+    # covers the skull behind: its own fall keeps the head's full width (the dome there split the hair in two)   # dome: the measured round
     # top of the head from behind (turnhead.DOME_K; Huang-derful, 5 Dec)
 
 

@@ -66,7 +66,11 @@ def mistletoe(d, cx, cy, side):
     d.polygon([(bx, by), (bx - 20, by - 13), (bx - 20, by + 13)], fill=(205, 28, 40, 255), outline=(110, 10, 20, 255))
     d.polygon([(bx, by), (bx + 20, by - 13), (bx + 20, by + 13)], fill=(205, 28, 40, 255), outline=(110, 10, 20, 255))
     d.ellipse((bx - 6, by - 6, bx + 6, by + 6), fill=(230, 60, 70, 255), outline=(110, 10, 20, 255))
-VOICE, SR = sf.read('/tmp/w/out-voice.wav'); OPEN = mouths.loudness_open(VOICE, SR, 100)
+_VW = '/tmp/w/out-voice.wav'                   # the voice-only chorus (music/parody-chorus), made here if the scratch copy is gone
+if not os.path.exists(_VW):
+    os.makedirs('/tmp/w', exist_ok=True)
+    os.system(f"ffmpeg -v error -y -i {os.path.join(os.path.dirname(_FD), '..', 'music', 'parody-chorus', 'parody-chorus-voice-only.m4a')} -ac 1 -ar 44100 {_VW}")
+VOICE, SR = sf.read(_VW); OPEN = mouths.loudness_open(VOICE, SR, 100)
 END = 12.3                 # the cut stops after Jensen's first line ("year" ends 11.75 s; Sam, 4 Dec)
 # A tighter V behind Jensen so the closer camera holds all six (Sam, 4 Dec: "closer to Jensen and the dancers").
 # A perfect triangle (Sam, 4 Dec): Jensen the point nearest the camera at (0, 6.0), the six dancers evenly spaced along
@@ -261,10 +265,8 @@ def person_item(name, wx, wz, j, mouth, C, B, t, hat=False, extra=None):
         sr = max(s, 0.3)
         W2, H2 = int(1500 * sr) + 40, int(1700 * sr) + 40; fx, fy = W2 // 2, int(1550 * sr)
         tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
-        try:
-            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, j, head_yaw=turn)
-        except Exception:
-            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, V.standing(sp))
+        # no fallback (note 22, Sam 5 Dec): a kit error once swapped Jensen for a plain hatless figure in mid-run; now it stops
+        V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, j, head_yaw=turn)
         if sway: tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
         if sr > s:
             k = s / sr; tile = tile.resize((max(1, int(tile.width * k)), max(1, int(tile.height * k))), Image.LANCZOS); fx, fy = fx * k, fy * k
@@ -410,7 +412,7 @@ def people_at(t):
     return out
 
 def clip_check(fps=30, secs=END):
-    return NS.clip_faults(people_at, [n / fps for n in range(int(secs * fps))])
+    return NS.set_clashes() + NS.clip_faults(people_at, [n / fps for n in range(int(secs * fps))])   # scenery in scenery too (note 24)
 
 if __name__ == "__main__":
     if 'Override' not in sys.argv:              # no render while anyone stands in scenery (Sam, 4 Dec, note 11)
