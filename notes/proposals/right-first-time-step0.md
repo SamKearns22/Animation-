@@ -193,6 +193,10 @@ guards the curve tool).
   Huw's far arm, three-quarter). 32 poses checked old against new (coach and Huw; front, three-quarter, side, back;
   arms at sides, across the chest, raised, forward): the V gone everywhere, no line lost below the armpit.
 - Kit test shoulder_join_one_line: faded dots / lone pieces at the coach's joins, old join 2073 / 0, now 0 / 0.
+- Kit tests reaching the change (107): 103 green; 4 red, each red on the clean main line too (checked there, 4 Dec)
+  or only inside a long batch: huw_closed_mouth_level (marked before), disgraced_animatic3_beats and
+  shoulder_cap_seen (marked out-of-date: later rounds moved the frames they replay), places_from_a_description
+  (known: green alone and beside the new test, red only late in a 107-test batch).
 - Folds: none retired yet. limbs.BIG_ONLY and the memory search, _neck_keep, handcheck.cap_faults guard other faults
   (the round cap across the shoulder top, a set piece drawn inside a person) and still do work; they fold only when
   the torso hands the arm its body directly (next).
@@ -200,3 +204,12 @@ guards the curve tool).
   memory search: retires limbs.BIG_ONLY, DRAW/NEXT and kittest seam_after_many_shapes if it stays green); (2) the
   collar and flap as one part (people_parts.open_collar_three: retire far_collar_flap_no_bleed if the part makes bleed
   impossible); (3) the ribbed hem (people_famous._rib_hem); each with a Lost line to Sam.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.11% of a week (2026-12-04)
+- Handover (4 Dec): branches the start listed, named, not merged (log, stamp or settings files only, or other live
+  chats): claude/tool-audit-chat4, claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
+  claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. FREEZE count 35 (34 saved): unchanged from this chat's
+  start, not this chat. Cost: about 7.20 USD (the app gave no figure this time; the chat's own record says 6.88),
+  process work (ledger appcost right-first-time). The weekly allowance showed a warning (allowed, nearing its limit).
+  Next chat: Opus, high (step 1, limit 1, chat 3: the NEXT list above).
