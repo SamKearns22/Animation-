@@ -40,8 +40,11 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 VOICE, SR = sf.read('/tmp/w/out-voice.wav'); OPEN = mouths.loudness_open(VOICE, SR, 100)
 END = 12.3                 # the cut stops after Jensen's first line ("year" ends 11.75 s; Sam, 4 Dec)
 # A tighter V behind Jensen so the closer camera holds all six (Sam, 4 Dec: "closer to Jensen and the dancers").
-DANCERS = [('mei', -1.15, 4.6, 1), ('lin', -1.9, 4.0, 1), ('xia', -2.6, 3.4, 1),
-           ('yan', 1.15, 4.6, -1), ('jing', 1.9, 4.0, -1), ('hua', 2.6, 3.4, -1)]
+# A perfect triangle (Sam, 4 Dec): Jensen the point nearest the camera at (0, 6.0), the six dancers evenly spaced along
+# two straight edges 35 degrees either side of straight back, the first 1.5 m from him, then every 1.2 m.
+def _edge(k, side): d = 1.5 + 1.2 * k; return (round(side * d * math.sin(math.radians(35)), 2), round(6.0 - d * math.cos(math.radians(35)), 2))
+DANCERS = [('mei', *_edge(0, -1), 1), ('lin', *_edge(1, -1), 1), ('xia', *_edge(2, -1), 1),
+           ('yan', *_edge(0, 1), -1), ('jing', *_edge(1, 1), -1), ('hua', *_edge(2, 1), -1)]
 # Crowd variety (rule 94): each dancer a touch off the beat, a touch bigger or smaller, her own sway and smile, and
 # two of them turn to watch Jensen as he arrives (Mei and Yan, nearest him).
 PHASE = {'mei': 0.0, 'lin': .05, 'xia': -.04, 'yan': .03, 'jing': -.05, 'hua': .06}      # each dancer's own timing (beats)
