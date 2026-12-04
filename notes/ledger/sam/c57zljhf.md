@@ -23,3 +23,6 @@ The sitting kit should have fixed some of these such as May's bum and the lap pr
 ### 2026-12-04T08:30:14
 What do you mean 'a film isn't set up for them'
 
+### 2026-12-04T08:32:04
+And once it says it couldn't check an object or item, what happens then?
+
