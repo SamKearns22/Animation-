@@ -1448,6 +1448,17 @@
    "example": "notes/ledger/sam (Sam, 3 Dec: \"I make notes in two broad categories: artistic choice and mistake fixing\")",
    "notes": "check: handover.nocheck_faults exempts a 'choice' row and asks a fixed row to say which kind; partly: the sort itself is by judgement (ask Sam when unsure)",
    "kind_before": "none"
+  },
+  "98": {
+   "anchor": "One person touching another is placed by the touching tool",
+   "rule": "A touch between people is placed by the touching tool on the other's own drawing and checked; a miss or out of reach is refused; a touch it cannot do yet names what to learn; every touch looked at full size before a clip goes to Sam.",
+   "status": "partly",
+   "tests": [
+    "touching_lands_or_refuses"
+   ],
+   "example": "notes/sam-notes/huangderful/n27-floating-hand.jpg (Sam, 5 Dec: \"What's the hole in our process that would allow a clip like this to still happen\")",
+   "notes": "check: touching.check refuses a hand off its spot (the test proves it on an out-of-reach pair and a placed hand; the live hug in huangderful_s2 refused both faults Sam's still came from: out of reach, and a sway that took the arm off); partly: the test does not read Sam's saved still itself (a floating hand is no longer drawable through the tool)",
+   "kind_before": "none"
   }
  },
  "_baseline": {

@@ -6241,26 +6241,29 @@
   {
    "date": "2026-12-04",
    "spent": 10.48
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 21.13
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 21.13
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 21.13
   }
  ],
  "notes_tags": {
-  "1": "ACTING (rule 74 check passed with no list: film outside the process)",
-  "2": "none",
-  "3": "none",
-  "4": "none",
-  "5": "none",
-  "6": "none",
-  "7": "none",
-  "8": "ACTING",
-  "9": "none",
-  "10": "none",
-  "11": "AUDIT / clipcheck (never ran: film outside the process)",
-  "12": "none",
-  "13": "none",
-  "14": "none",
   "15": "RENDER (people drawn by three different routes by size and sway; stars on snowflakes switch on and off; snow mounds vanish when any point passes the near plane)",
-  "16": "none (hat is a small shape at a fixed offset, narrower than the hair)",
-  "17": "none"
+  "17": "none",
+  "27": "CONTACT (no tool: the hands were pasted over by the scene's own code; test clips pass no send check; seen once as \"odd\" and not settled)",
+  "28": "none (a choice)",
+  "29": "none (a choice)",
+  "30": "none (a choice)",
+  "31": "ACTING (a turn toward someone beside the line of sight snaps to the front view: facing him reads as facing us)",
+  "32": "POSE (views.leaned tips the upper body as one flat piece about the hips; built for small leans; no check on a deep one)"
  },
  "stages": [
   {

@@ -15,7 +15,10 @@ MAP
   cam_keys() ....... the two shots' cameras as the set's (time, position) keys
   item() ........... a person as one drawing on the set, turned `yaw` (the kit's six views), hands kept for overlays
   hook() ........... everyone in the frame at t (the set calls it)
-  people_at() ...... where everyone's feet are (the clip check)
+  people_at() ...... where everyone's feet are (the shared feet check: clipcheck.render_gate)
+  look_at() ........ a body turn at least three-quarter towards whoever they watch, the head the rest (note 31)
+  hug_sway() ....... one sway for Jensen and the two senators in his arms (touching: the arms stay on)
+  SIDE ............. -1: the shot turned round (Sam's note 28); the tables are written for +1
 
     python3 source/huangderful_s2.py OUTDIR [FPS] [T0 T1]      frames f%05d.png (t = n / FPS)
 """
@@ -446,10 +449,6 @@ def _paper(img, t):
     return house_look.apply(img.convert('RGB')).convert('RGB')
 
 
-def clip_check(fps=12):
-    """Nobody stands in scenery or in anyone else (the set's own check, note 11), over both shots."""
-    return NS.set_clashes() + NS.clip_faults(people_at, [T2 + n / fps for n in range(int((END2 - T2) * fps))])
-
 
 def render_one(args):
     global FRAMES
@@ -462,10 +461,8 @@ if __name__ == "__main__":
     out = sys.argv[1]; fps = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     t0, t1 = (float(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) > 4 else (T2, END2)
     os.makedirs(out, exist_ok=True)
-    if 'Override' not in sys.argv:
-        faults = clip_check()
-        if faults:
-            print('\n'.join(faults)); sys.exit('clip check: fix these first')
+    import clipcheck                    # the shared feet check: nobody in scenery or in anyone (note 11)
+    clipcheck.render_gate(sys.modules[__name__], T2, END2)
     frames = [(n, fps, out) for n in range(int(round(t0 * fps)), int(round(t1 * fps)))]
     from multiprocessing import Pool
     with Pool(4) as p:
