@@ -16,6 +16,8 @@ How it works, for each frame:
   5. `on_top(...)`: when the toucher stands behind the touched person, the arm is hidden behind them and only the hand
      is drawn again over them (an arm round the shoulders; a hand on a back seen from in front stays hidden).
   6. `pull()`: the touched person gives a little with the touch (pulled in, pushed away): rule 5, weight.
+  7. `thing_spot()` / `check_thing()`: the same for a thing in the set (armrest, ledge, bar, paper), given as the picture
+     point or edge where it is drawn; reach, check, log and the full-size sheet are shared with people.
   NEEDS LEARNING: a place or a kind of touch the tool cannot do yet raises NeedsLearning with a plain sentence for Sam
   (what it would first need to learn) and logs it in notes/learn/touching/needs.md; never a faked stand-in.
 
@@ -191,6 +193,39 @@ def check(toucher, side, target, who=''):
     if off > TOL:
         raise TouchFault(f"{toucher.name}'s {'left' if side == 'L' else 'right'} hand landed {off:.1f} hand widths "
                          f"from {who or 'its spot'} (at most {TOL}): the touch did not land")
+    return off
+
+
+def thing_spot(a, b=None, at=0.5):
+    """A hand's spot on a THING in the set (Right first time, limit 2, Sam 5 Dec: "this does the same job between
+    characters: combine them"). The thing is given as the picture point where it is drawn (a window's middle, a paper's
+    corner) or as the two ends of its drawn edge (an armrest's front, a ledge, a bar), `at` how far along it (0..1;
+    the middle by default). Returns the picture point to hand to reach(), check() and log(), the same as a place on a
+    person. A span is met in its middle third only, so a hand never sits at the very end of an armrest."""
+    if b is None:
+        return a
+    if not 0.33 <= at <= 0.67:
+        raise TouchFault(f'a hand on a drawn edge belongs in its middle third (asked {at:.2f}): move it, or tell Sam the '
+                         'edge is too short for the hand')
+    return a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at
+
+
+def check_thing(toucher, side, a, b=None, who=''):
+    """After the toucher is drawn: the hand's middle must be on the thing, within TOL hand widths of the point, or of
+    the middle third of the edge when two ends are given. Raises TouchFault (the frame is not made)."""
+    if toucher.pts is None or ('wr' + side) not in toucher.pts:
+        raise TouchFault(f'{toucher.name}: no hand drawn to check')
+    if b is None:
+        return check(toucher, side, a, who)
+    hx, hy = hand_point(toucher, side)
+    p, q = thing_spot(a, b, 0.33), thing_spot(a, b, 0.67)
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    n2 = dx * dx + dy * dy or 1.0
+    t = max(0.0, min(1.0, ((hx - p[0]) * dx + (hy - p[1]) * dy) / n2))
+    off = math.dist((hx, hy), (p[0] + dx * t, p[1] + dy * t)) / (2 * HAND_R * toucher.sr * toucher.k)
+    if off > TOL:
+        raise TouchFault(f"{toucher.name}'s {'left' if side == 'L' else 'right'} hand landed {off:.1f} hand widths "
+                         f"from the middle of {who or 'the thing it should be on'} (at most {TOL}): the touch did not land")
     return off
 
 
