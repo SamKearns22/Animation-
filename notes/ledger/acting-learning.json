@@ -2753,6 +2753,1025 @@
     ],
     "base_pct": 12.4
    }
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "083e0f9d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 1.11,
+   "src": "estimate",
+   "sid": "session_01J1JB7XhsVaYAg382iyJpxz",
+   "steps": 121,
+   "hist_k": 196,
+   "kinds": {
+    "tool search": 32.8,
+    "whole-file .py read": 0.3,
+    "renders": 0.7,
+    "pictures": 1.1,
+    "running checks and tools": 1.8,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 34.8,
+    "start-up reading": 13.8,
+    "memory lapses (re-paying for the whole chat after a gap)": 13.0,
+    "messages and reminders": 1.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 96,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 2,
+    "other": 6
+   },
+   "split": {
+    "usd": 4.0579,
+    "total": 4.0579,
+    "floor_k": 41,
+    "blocks": {
+     "new writes": 30.6,
+     "carried history": 29.0,
+     "Claude's words": 24.1,
+     "start-up floor": 16.3
+    },
+    "origins": {
+     "Claude's words": 41.0,
+     "result: tool search": 23.7,
+     "start-up floor": 16.3,
+     "cache re-write": 15.3,
+     "result: pictures": 1.8,
+     "messages and reminders": 1.7,
+     "result: renders": 0.1,
+     "result: other": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 16.3,
+     "memory lapses (re-paying for the whole chat)": 15.3,
+     "reading notes": 15.3,
+     "writing code": 13.4,
+     "thinking": 12.2,
+     "commands": 7.5,
+     "writing notes": 5.0,
+     "reading kit code": 4.4,
+     "running checks and tools": 3.3,
+     "messages to Sam": 2.9,
+     "looking at pictures": 1.8,
+     "our hooks (start-up, checks after each step)": 1.0,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "background-job notices": 0.4,
+     "the app's notices and reminders": 0.2,
+     "git and saving": 0.1,
+     "renders": 0.1,
+     "start-up and handover tools": 0.1,
+     "messages from Sam": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 11,
+    "work_pct": 0.12,
+    "reads": [
+     [
+      "notes/learn/acting-library/gestures.py",
+      4.2,
+      0.0641
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      4.0,
+      0.0611
+     ],
+     [
+      "notes/learn/acting-library/README.md",
+      3.7,
+      0.058
+     ],
+     [
+      "notes/acting-learning.md",
+      3.4,
+      0.0535
+     ],
+     [
+      "source/acting.py",
+      2.1,
+      0.0326
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.4,
+      0.0215
+     ],
+     [
+      "notes/acting-learning-handover.md",
+      0.9,
+      0.0143
+     ],
+     [
+      "source/kittests_faces.py",
+      0.2,
+      0.0033
+     ]
+    ],
+    "base_pct": 12.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 28,
+     "film notes": 6,
+     "shared:acting.py": 13,
+     "shared:kittests_faces.py": 8,
+     "shared:actingset.py": 8,
+     "shared:kittests.py": 18,
+     "shared:gta_cast.py": 1,
+     "shared:turnhead.py": 6,
+     "shared:people.py": 1,
+     "shared:facehouse_c.py": 1,
+     "guides": 1,
+     "shared:disgraced.py": 2,
+     "shared:maps.py": 1,
+     "shared:watcher.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch -a | head; git log --oneline -3; ls; ls no",
+      "",
+      1019
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/acting-learning-handover.md",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git log --onelin",
+      "",
+      3630
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/acting-learning.md notes/ledger/sam",
+      "git status --short; git checkout -q --detach origin/claude/create-claude-md-oe8z",
+      "",
+      13639
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/ notes/learn/acting-library/README.md guides/job-pack",
+      "^## ",
+      "",
+      3271
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/README.md",
+      "sed -n 1,35p notes/learn/acting-library/README.md; sed -n 62,90p notes/learn/act",
+      "",
+      14102
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/learn/acting-library/*.py notes/learn/acting-library/feelings.py",
+      "acting|faces|kit|shared",
+      "",
+      5191
+     ],
+     [
+      6,
+      "other",
+      "shared:acting.py",
+      "source/acting.py notes/learn/acting-library/feelings.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      11864
+     ],
+     [
+      7,
+      "other",
+      "shared:acting.py",
+      "notes/learn/acting-library/gestures.py notes/learn/acting-library/feelings.py no",
+      "sed -n 1,60p notes/learn/acting-library/gestures.py; sed -n 100,135p notes/learn",
+      "",
+      10216
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/learn/acting-library/gestures.py",
+      "sed -n 60,291p notes/learn/acting-library/gestures.py",
+      "",
+      14294
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py notes/learn/acting-library/facerange.py s",
+      "REST\\|^def \\|^[A-Z]",
+      "",
+      4434
+     ],
+     [
+      10,
+      "other",
+      "shared:kittests_faces.py",
+      "notes/learn/acting-library/facerange.py notes/learn/acting-library/README.md not",
+      "FE\\.\\|FR\\.REST",
+      "",
+      2663
+     ],
+     [
+      11,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/feelings.py guides/acting-set.md notes/learn/acting-l",
+      "^MASK_SMILE\\|^def patriot_eye",
+      "",
+      299
+     ],
+     [
+      12,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/gestures.py source/actingset.py",
+      "^ORDER\\|^def \\|^F = \\|G()",
+      "",
+      1457
+     ],
+     [
+      13,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "'g \\|'shrug')\\|'point')",
+      "",
+      1167
+     ],
+     [
+      14,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/acting.py",
+      "python3 - <<'EOF' p='source/actingset.py' t=open(p).read() t=t.replace(\"'down', ",
+      "",
+      3861
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/learn/acting-library/gestures.py notes/learn/acting-library/ notes/learn/a",
+      "python3 - <<'EOF' p='notes/learn/acting-library/gestures.py' t=open(p).read() a=",
+      "",
+      1154
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests_faces.py",
+      "source/*.py source/kittests_faces.py",
+      "side_brows_slant",
+      "",
+      2880
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "cat >> source/kittests_faces.py <<'EOF' @test def acting_set_in_kit(): \"\"\"Acting",
+      "",
+      328
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_faces.py' t=open(p).read() t=t.replace(\" re",
+      "",
+      74
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/learn/acting-library/README.md source/*.py",
+      "Lucia",
+      "",
+      222
+     ],
+     [
+      24,
+      "other",
+      "shared:gta_cast.py",
+      "notes/learn/acting-library/browsheet.py notes/learn/acting-library/facerange.py ",
+      "def person",
+      "",
+      2926
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/lucia.py <<'EOF' import sys sys.path[:0]=['notes/learn/acting-library",
+      "",
+      12
+     ],
+     [
+      28,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def brows",
+      "",
+      5376
+     ],
+     [
+      29,
+      "other",
+      "shared:people.py",
+      "notes/grand-theft-autism*.md source/people.py source/facehouse_c.py notes/grand-",
+      "grand|gta|autism",
+      "",
+      423
+     ],
+     [
+      30,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py notes/learn/acting-library source/turnhead.py",
+      "brows(",
+      "",
+      2388
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow.py <<'EOF' import sys, numpy as np sys.path[:0]=['notes/learn/ac",
+      "",
+      334
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow2.py <<'EOF' import sys, numpy as np sys.path[:0]=['notes/learn/a",
+      "",
+      338
+     ],
+     [
+      33,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "class Frame",
+      "",
+      2138
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow3.py <<'EOF' import sys sys.path[:0]=['notes/learn/acting-library",
+      "",
+      232
+     ],
+     [
+      35,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def at",
+      "",
+      3385
+     ],
+     [
+      36,
+      "other",
+      "shared:turnhead.py",
+      "notes/learn/acting-library source/turnhead.py",
+      "psi",
+      "",
+      1009
+     ],
+     [
+      37,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "python3 - <<'EOF' p='source/turnhead.py' t=open(p).read() old=\" xi, xo, xm = ecx",
+      "",
+      596
+     ],
+     [
+      38,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py notes/learn/acting-library",
+      "sed -i 's/^SIDE_END = 68.0 /SIDE_END = 58.0 /' source/turnhead.py && python3 /tm",
+      "",
+      351
+     ],
+     [
+      40,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py source/turnhead.py",
+      "s goes 0.45). Her brow",
+      "",
+      646
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git status --short | head; (nohup python3 source/kittests.py --changed HEAD > /t",
+      "",
+      324
+     ],
+     [
+      42,
+      "other",
+      "shared:kittests.py",
+      "notes/learn/acting-library/out/lucia-side-brows10.png source/kittests.py source/",
+      "^@test",
+      "",
+      5
+     ],
+     [
+      43,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/README.md source/actingset.py** guides/acting-set.md*",
+      "cat >> notes/learn/acting-library/README.md <<'EOF' ## Chat 10 (4 Dec): into the",
+      "",
+      95
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      267
+     ],
+     [
+      45,
+      "other",
+      "guides",
+      "guides/acting-set.md notes/learn notes/kittest-stamps.tsv",
+      "git add -A guides/acting-set.md source notes/learn notes/kittest-stamps.tsv && g",
+      "",
+      212
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
+      "",
+      231
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "^(FAIL|kittests)",
+      "",
+      539
+     ],
+     [
+      48,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "MARK|marked|known|kittests",
+      "",
+      258
+     ],
+     [
+      49,
+      "other",
+      "shared:actingset.py",
+      "notes/acting-learning.md source/actingset.py guides/acting-set.md",
+      "cat >> notes/acting-learning.md <<'EOF' ## Chat 10 detail (4 Dec) - Done: feelin",
+      "",
+      163
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "git stash -q && git merge -q --no-edit FETCH_HEAD 2>&1|tail -2; git push -q orig",
+      "",
+      398
+     ],
+     [
+      52,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      25
+     ],
+     [
+      53,
+      "other",
+      "shared:kittests.py",
+      "notes/logs/plainwords.log source/kittests.py",
+      "^A \\|^M ",
+      "",
+      166
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git add -A notes/kittest-stamps.tsv && git commit -q -m \"Kit test stamps Co-Auth",
+      "",
+      103
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "git stash -q; git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q",
+      "",
+      32
+     ],
+     [
+      56,
+      "other",
+      "shared:actingset.py",
+      "guides/job-packs.md guides/acting-set.md source/actingset.py",
+      "python3 - <<'EOF' p='guides/job-packs.md' L=open(p).read().split('\\n') i=next(k ",
+      "",
+      1643
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3; do git fetch -q origin claude/create-claude-md-oe8z4g; git merge",
+      "",
+      12
+     ],
+     [
+      58,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "MOODS\\|mood",
+      "",
+      3161
+     ],
+     [
+      59,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/disgraced.py source/dwpd*.py source/dwpd.py",
+      "MOODS = ",
+      "",
+      5083
+     ],
+     [
+      60,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py story/*-moves.txt source/*.py source/acting.py",
+      "mood",
+      "",
+      3350
+     ],
+     [
+      61,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 806,960p source/acting.py",
+      "",
+      7743
+     ],
+     [
+      62,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 268,335p source/acting.py; sed -n 1012,1040p source/acting.py",
+      "",
+      4109
+     ],
+     [
+      63,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/*.py",
+      "'name'\\|\\",
+      "",
+      1799
+     ],
+     [
+      64,
+      "other",
+      "shared:disgraced.py",
+      "source/*.py source/disgraced.py source/dwpd.py source/milburn.py source/blessed.",
+      "acting.register\\|A.register\\|register(",
+      "",
+      1177
+     ],
+     [
+      66,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "eyes = {c: j.pop(c) for c in EYES",
+      "",
+      1712
+     ],
+     [
+      67,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "new_film",
+      "",
+      319
+     ],
+     [
+      69,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "cat >> source/kittests_faces.py <<'EOF' @test def acting_set_automatic(): \"\"\"Act",
+      "",
+      77
+     ],
+     [
+      70,
+      "other",
+      "shared:acting.py",
+      "guides/acting-set.md story/FILM-moves.txt source/acting.py notes/learn/acting-li",
+      "python3 - <<'EOF' p='guides/acting-set.md' t=open(p).read() a=t.index('## How a ",
+      "",
+      111
+     ],
+     [
+      71,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "for f in disgraced milburn brexit-is-done; do python3 source/acting.py check $f ",
+      "",
+      656
+     ],
+     [
+      72,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "git stash -q 2>/dev/null; git checkout -q HEAD~1 -- source/acting.py 2>/dev/null",
+      "",
+      245
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      701
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "^FAIL|^kittests",
+      "",
+      456
+     ],
+     [
+      75,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/acting.py",
+      "def blank",
+      "",
+      960
+     ],
+     [
+      76,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/kittests.py",
+      "python3 - <<'EOF' p='source/acting.py' t=open(p).read() t=t.replace(\" return not",
+      "",
+      254
+     ],
+     [
+      77,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py acting_set_automatic 2>&1 | tail -1; git add -A sourc",
+      "",
+      42
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git status --short | head; git add -A notes/kittest-stamps.tsv && git commit -q ",
+      "",
+      27
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "^FAIL|^kittests",
+      "",
+      482
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git status --short | head -5; git add -A notes/kittest-stamps.tsv && git commit ",
+      "",
+      27
+     ],
+     [
+      81,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --help 2>&1 | head -15; (nohup python3 source/kittest",
+      "",
+      35
+     ],
+     [
+      82,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "argv\\|--",
+      "",
+      2142
+     ],
+     [
+      83,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 440,448p source/kittests.py; sed -n 469,484p source/kittests.py",
+      "",
+      1426
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "cat /tmp/full1.txt | head; python3 - <<'EOF' import sys; sys.path.insert(0,'sour",
+      "",
+      3
+     ],
+     [
+      85,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "source/kittests.py",
+      "",
+      347
+     ],
+     [
+      86,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      267
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git add -A notes/kittest-stamps.tsv && git commit -q -m \"Kit test stamps Co-Auth",
+      "",
+      220
+     ],
+     [
+      88,
+      "other",
+      "shared:kittests.py",
+      "notes/logs/plainwords.log source/kittests.py",
+      "git stash list | head -3; sed -i '/^<<<<<<< /d;/^=======$/d;/^>>>>>>> /d' notes/",
+      "",
+      270
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git commit -q -m \"Merge main line\" 2>&1|tail -1; git push -q origin HEAD:claude/",
+      "",
+      6
+     ],
+     [
+      90,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^(PASS|ok)",
+      "",
+      3084
+     ],
+     [
+      91,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/acting.py source/actingset.py",
+      "python3 source/kittests.py moves_from_the_acting_list 2>&1 | tail -3; git stash ",
+      "",
+      466
+     ],
+     [
+      92,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/acting.py source/kittests.py",
+      "git add source/actingset.py && git checkout -q HEAD -- source/acting.py source/a",
+      "",
+      231
+     ],
+     [
+      93,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_faces.py source/toolhealth.py source/kittests*.py",
+      "TOOLS = ",
+      "",
+      2531
+     ],
+     [
+      94,
+      "other",
+      "shared:watcher.py",
+      "source/*.py source/watcher.py",
+      "PROMISES",
+      "",
+      1333
+     ],
+     [
+      95,
+      "other",
+      "shared:watcher.py",
+      "source/watcher.py source/kittests.py",
+      "python3 - <<'EOF' p='source/watcher.py' t=open(p).read() old=\"PROMISES = {\\n\" ne",
+      "",
+      252
+     ],
+     [
+      96,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git add -A source && git commit -q -m \"Watcher promise for the acting set; kitte",
+      "",
+      52
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "^FAIL|^kittests",
+      "",
+      2282
+     ],
+     [
+      98,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      500
+     ],
+     [
+      99,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      549
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/*.py source/kittests_store.py",
+      "BEFORE_BODY",
+      "",
+      812
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "notes/acting-learning.md",
+      "cat >> notes/acting-learning.md <<'EOF' - **Full kit check (Sam's Y, 4 Dec; `kit",
+      "",
+      6
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git add -A notes/kittest-stamps.tsv && git commit -q -m \"Kit test stamps Co-Auth",
+      "",
+      309
+     ],
+     [
+      103,
+      "other",
+      "film notes",
+      "notes/acting-learning.md guides/acting-set.md",
+      "python3 - <<'EOF' p='notes/acting-learning.md' t=open(p).read() t=t.replace(\"## ",
+      "",
+      118
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "git status --short | head -4; git stash list | head -2; git checkout -q -- notes",
+      "",
+      190
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "git commit -q -m \"Sam's messages saved (handover log) Co-Authored-By: Claude Son",
+      "",
+      6
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
