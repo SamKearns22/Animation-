@@ -248,3 +248,34 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   box: pieces from an old body; seated legs views_b._r7_union; solid_seat PINHOLE; lashes 'lid'), one at a time,
   looked at first; then the ONE backup check on the cast sheet (no ink inside a part, no part colour outside).
 - Next chat opened: session_01U3pKR1zcMfuTypD44q3JrY (step 1, limit 1, chat 4; Opus high), from the main line. Handover check's LEDGER line names proposal-route (a misreading of this chat's job); logged under right-first-time.
+
+## State (4 Dec, step 1 limit 1, chat 4: prints off the collar; lashes on the lid; the rest looked at)
+- Start: on the main line (copy was behind; detached to it). Branches the start listed, named, not merged (log or
+  settings files only): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
+  claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+- (1) Kemi's orange over her collar (Open Wounds cast v2, n6). Looked first (front, three-quarter, side, full size):
+  clean now, but only because chat 3 of that film moved her yoke's coordinates. Tool now (new films): body.Pen.cover()
+  records every shape the clothes fill AFTER the body's own cloth (the outline handed to the arms, limbs.hand_body):
+  shirt, collar, lapels, neckline; a piece laid on the cloth before a print (the open collar, its turned drawings)
+  joins the record (people._draw_piece); a print (people.PRINTS: workwear, flowers, palms, unicorn) is drawn on its
+  own layer (people_parts.on_layer, also now the patterned blouse's) and kept off the record. By drawing order, not
+  colour: Kemi's shirt is exactly her jacket's navy, so the first try (keep off the shirt's colour) wiped her whole
+  print (found looking; dropped). On Kemi as a new film: the zip line no longer runs up through her collar points
+  (front 177 dots, three-quarter 172); flowers (Milburn's waif) and the unicorn (GTA) 0 dots different. Kittest
+  print_never_on_collar (Sam's fault rebuilt, white shirt, yoke pulled in: white dots painted over, front and
+  three-quarter: old 6217 / 13302, now 0 / 0).
+- (2) The Patriot 5's belly lines and grey neck box: looked (the cast at full size): both already fixed in shared
+  tools on 27 Nov (the stout build; collars.stand_band, kittest collar_band_every_view). Nothing changed. Their
+  cause (a film's own piece made for an old body landing on a new one) is for the ONE backup check (next).
+- (3) Seated legs, views_b._r7_union: it IS the part rule already (every outline wide, then every fill: one outside
+  edge). Kept as it is (redrawing it through pen.part would move finished films' dots for no visible gain).
+- (4) solid_seat PINHOLE: not a join; the 3D legs' mesh leaves pinholes and it fills them. Stays.
+- (5) Lashes: 'lashes: lid' (lashes on the upper lid wherever it is) is now what every new film's lashes do
+  (people_parts lid_lash); the fixed-height arc and flicks stay only for films before. Looked: on Lucia (GTA) the old
+  arc floats above the eye, more so on a heavy lid; new sits on it. Kittest lashes_ride_the_lid (lash ink far off a
+  heavy lid: old 33, now 0). Lost (new films): the separate lash arc above the eye.
+- Finished films: every person in every people file (10 files, 275 drawings, five turns) redrawn here and in a clean
+  main-line copy: 0 dots different. DWP'd: 24 frames, every shot, 0 dots different.
+- NEXT (chat 5; Opus high): the ONE backup check on the cast sheet (no ink inside a part, no part colour outside its
+  outline; a piece made for another body), then step 1's limit 2 (arms and hands touching things).

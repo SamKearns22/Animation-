@@ -79,17 +79,45 @@ class Pen:
         return max(1, int(round(lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6)))
 
     _part = None                         # the open part's mask drawer (see part()), else None
+    _cover = None                        # [mask drawer, the body's points, body drawn yet] while cover() is open
+    covered = None                       # where pieces lie on the body's cloth (bool array; cover()), else None
 
     def poly(self, pts, fill, line=INK, lw=4):
         q = [self.cam.P(*p) for p in pts]
         if fill is not None:
             self.d.polygon(q, fill=fill)
+            if self._cover is not None and self._cover[1] is not None:
+                if pts is self._cover[1]:          # the body's own cloth: from here on, what is drawn lies on it
+                    self._cover[2] = True
+                elif self._cover[2]:
+                    self._cover[0].polygon(q, fill=255)
             if self._part is not None:     # inside a part: its own outline is not drawn; the part's edge is
                 self._part[0].polygon(q, fill=255)
                 self._part[1] = max(self._part[1], self.w(lw))
                 return
         if line:
             self.d.line(q + [q[0]], fill=line, width=self.w(lw), joint='curve')
+
+    def cover(self, started=False):
+        """Right first time, limit 1 (Open Wounds cast v2, Sam's n6: "Kemi's orange detailing travels over her white
+        collar"): while `with pen.cover():` is open, every shape filled AFTER the body's own cloth (the outline the
+        torso hands its arms, limbs.hand_body) is recorded: the shirt, collar, lapels, neckline, buttons lie on the
+        cloth. On closing, `pen.covered` holds where they are. A print drawn after (people.PRINTS) is kept off it, by
+        the drawing order itself, whatever the colours (Kemi's shirt is exactly her jacket's navy: no colour test can
+        tell them apart). No body handed (an outfit that hands none): nothing recorded, the print draws as before.
+        started=True: the body is already drawn, everything filled is recorded (a collar piece drawn after it)."""
+        import contextlib
+
+        @contextlib.contextmanager
+        def _open():
+            mask = Image.new('L', self.img.size, 0)
+            self._cover = [ImageDraw.Draw(mask), (None if not started else ()), started]
+            try:
+                yield self
+            finally:
+                self._cover = None
+                self.covered = np.asarray(mask) > 0
+        return _open()
 
     def part(self, line=INK):
         """Right first time, limit 1 (Sam's Y, 3 Dec): shapes drawn inside `with pen.part():` are ONE part of a person
@@ -834,8 +862,14 @@ def lap_open(p, sp, bottom):
 
 
 def torso(img, p, sp, t):
-    """The body in its outfit, then the look's own torso pieces (TORSOS)."""
-    plain_torso(img, p, sp, t)
+    """The body in its outfit, then the look's own torso pieces (TORSOS). New films: what lies on the body's cloth
+    (shirt, collar, lapels) is recorded (pen.cover) so a print cannot cover it."""
+    if sp.get('one_line'):
+        with p.cover():
+            plain_torso(img, p, sp, t)
+    else:
+        p.covered = None
+        plain_torso(img, p, sp, t)
     f = TORSOS.get(sp.get('who'))
     if f:
         f(img, p, sp, t)

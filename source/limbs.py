@@ -148,6 +148,8 @@ def hand_body(p, pts):
     for x0, y0, painted, before, after in BEHIND.pop(key, ()):
         _trim_sliver(p, poly, x0, y0, painted, before, after)
     BODY[key] = poly
+    if getattr(p, '_cover', None) is not None:      # pen.cover(): what is drawn after this lies on the body's cloth
+        p._cover[1] = pts
 
 
 def _trim_sliver(p, poly, x0, y0, painted, before, after):

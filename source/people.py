@@ -1115,12 +1115,12 @@ def kit_torso_view(img, p, sp, view, seated=False):
         if own in NEW_ONLY() and not sp.get('one_line'):   # a film made before it keeps its old drawing
             own = None
         if own:
-            own(img, p, sp, 0.0)
+            _draw_piece(e, own, img, p, sp, 0.0)
             continue
         if view in ('three', 'side'):
-            _extras()[e][1](img, V.WrapPen(img, p, sp, view, seated), sp, 0.0)
+            _draw_piece(e, _extras()[e][1], img, V.WrapPen(img, p, sp, view, seated), sp, 0.0)
         if tv[e]['back'] and view in ('three_back', 'back', 'side'):
-            tv[e]['back'](img, V.WrapPen(img, p, sp, view, seated, face='back'), sp, 0.0)
+            _draw_piece(e, tv[e]['back'], img, V.WrapPen(img, p, sp, view, seated, face='back'), sp, 0.0)
 
 
 def _head_parts():
@@ -1195,7 +1195,29 @@ def kit_torso(img, p, sp, t):
     for e in pieces(sp):
         if e == 'open collar' and sp.get('neck_redrawn'):
             continue
-        ex[e][1](img, p, sp, t)
+        _draw_piece(e, ex[e][1], img, p, sp, t)
+
+
+PRINTS = ('workwear', 'flowers', 'palms', 'unicorn')   # prints ON the clothes: never over the shirt, collar or skin
+
+
+def _draw_piece(e, fn, img, p, sp, t):
+    """One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept
+    off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its
+    coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first
+    fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar."""
+    base = getattr(p, 'base', p)                # a WrapPen: the torso's own pen, which keeps the record
+    cov = getattr(base, 'covered', None) if sp.get('one_line') else None
+    if cov is None:
+        return fn(img, p, sp, t)
+    if e not in PRINTS:                         # a piece laid on the cloth (the open collar): it joins the record
+        rec = getattr(p, 'pen', p)
+        with rec.cover(started=True):
+            fn(img, p, sp, t)
+        base.covered = cov | rec.covered
+        return
+    import people_parts as PP
+    PP.on_layer(img, p, lambda d: fn(img, d, sp, t), lambda a: ~cov)
 
 
 def faults(cast):

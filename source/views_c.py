@@ -277,7 +277,22 @@ class Lean:
 
 
 def torso_view(img, p, sp, view, seated=False):
-    """The torso for each non-front view, facing right, in the person's own clothes."""
+    """The torso for each non-front view, facing right, in the person's own clothes, then what is worn over them
+    (TORSO_EXTRAS). New films: what lies on the body's cloth (shirt, collar, lapels) is recorded (pen.cover) so a
+    print cannot cover it (people.PRINTS)."""
+    if sp.get('one_line') and hasattr(p, 'cover'):
+        with p.cover():
+            _torso_cloth(img, p, sp, view, seated)
+    else:
+        if hasattr(p, 'cover'):
+            p.covered = None
+        _torso_cloth(img, p, sp, view, seated)
+    for extra in TORSO_EXTRAS:                    # what a person wears over the clothes (the people kit's extras), in
+        extra(img, p, sp, view, seated)           # this view too (face tool chat 15: one outfit in every view)
+
+
+def _torso_cloth(img, p, sp, view, seated=False):
+    """torso_view's clothes, before anything worn over them."""
     sw, skin = sp.get('shoulders', 150), sp['skin']
     bottom = min(sp.get('bottom', JACKET), 470) if seated else sp.get('bottom', JACKET)
     out = sp.get('outfit', 'suit')
@@ -411,8 +426,6 @@ def torso_view(img, p, sp, view, seated=False):
                 p.poly([(-44, 6), (44, 6), (40, 26), (-40, 26)], B.dk(jc, 0.85), INK, 2.0)
             p.line([(off, 26), (off, bottom - 110)], jd, 2.2)
             p.line([(off, bottom - 110), (off, bottom)], INK, 2.2)
-    for extra in TORSO_EXTRAS:                    # what a person wears over the clothes (the people kit's extras), in
-        extra(img, p, sp, view, seated)           # this view too (face tool chat 15: one outfit in every view)
 
 
 def _bare_neck(p, sp, q, front_flare=True):
@@ -645,6 +658,7 @@ class WrapPen:
 
     def __init__(self, img, p, sp, view, seated=False, face='front'):
         self.pen, self.view, self.face = B.Pen(img, p.cam), view, face
+        self.base = p                                 # the torso's pen: it keeps the record of what lies on the cloth (body.Pen.cover)
         self.cam, self.img = p.cam, img
         sw = sp.get('shoulders', 150)
         bottom = min(sp.get('bottom', JACKET), 470) if seated else sp.get('bottom', JACKET)
