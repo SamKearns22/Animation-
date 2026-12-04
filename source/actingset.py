@@ -204,7 +204,8 @@ def feeling(name, strength='clear'):
             out[c] = (b if u >= 0.5 else a).get(c, False)
         else:
             out[c] = _lerp(a.get(c, 0.0), b.get(c, 0.0), u)
-    return out
+    out['sing_smile'] = out.get('corners', 0.0) >= 0.6     # a smiling face sings smiling (mouths.py 'E^' ...; Sam,
+    return out                                              # Huang-derful 4 Dec: "He isn't looking entirely happy")
 
 
 def patriot_feeling(name, strength='clear'):

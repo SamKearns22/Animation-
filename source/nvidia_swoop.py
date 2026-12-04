@@ -44,7 +44,13 @@ def box(x0, x1, y0, y1, z0, z1, c, top=None):
     s.append(quad([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], c, np.array([-1, 0, 0.])))
     s.append(quad([(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], c, np.array([1, 0, 0.])))
     s.append(quad([(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], top or c, np.array([0, 1, 0.])))
+    s.append(quad([(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], c, np.array([0, 0, -1.])))   # the back
     return s
+def card(base, pts, c, dz=0.0):
+    """A round thing (trunk, cone, bush) drawn as its outline turned to face the camera every frame: a cylinder or cone
+    looks the same from every side, so it is solid from every side (Sam, 4 Dec: flat cutouts showed as the camera passed).
+    pts are (across, up) in metres from `base`; dz nudges its depth (a shading piece drawn over its own card)."""
+    return ("card", np.array(base, float), [tuple(q) for q in pts], c, dz)
 def dome(cx, cz, rx, rz, h, c, n=10):
     out = []
     for i in range(n):
@@ -68,8 +74,6 @@ def scenery():
             col = (206, 188, 122) if (gx // 40 + gz // 40) % 2 else (196, 178, 112)
             S.append(("ground", quad([(gx, 0, gz + 40), (gx + 40, 0, gz + 40), (gx + 40, 0, gz), (gx, 0, gz)], col, np.array([0, 1, 0.]))))
     # cleared path and forecourt
-    for z0 in range(4, 60, 4):
-        S.append(("decal", quad([(-5.5, .02, z0 + 4), (5.5, .02, z0 + 4), (5.5, .02, z0), (-5.5, .02, z0)], (186, 188, 196), np.array([0, 1, 0.]))))
     for z0 in range(4, 12, 4):
         for x0 in range(-16, 16, 4):
             S.append(("decal", quad([(x0, .02, z0 + 4), (x0 + 4, .02, z0 + 4), (x0 + 4, .02, z0), (x0, .02, z0)], (186, 188, 196), np.array([0, 1, 0.]))))
@@ -83,9 +87,10 @@ def scenery():
     S += box(-80, 80, 0, .5, -1, .6, (60, 66, 74))              # plinth
     S += box(-80, 80, 13.8, 14.6, -1, .8, (58, 64, 72), (244, 247, 252))   # roof edge with snow
     # entrance portico with columns and canopy
-    S += box(-7.5, 7.5, 5.6, 6.3, 0, 3.3, (50, 56, 64), (244, 247, 252))
-    S.append(quad([(-7.5, 5.6, 0), (7.5, 5.6, 0), (7.5, 5.6, 3.3), (-7.5, 5.6, 3.3)], (205, 208, 214), np.array([0, -1, 0.])))
-    S += box(-7.2, -6.6, 0, 5.6, 2.7, 3.2, (210, 214, 220)); S += box(6.6, 7.2, 0, 5.6, 2.7, 3.2, (210, 214, 220))
+    # the porch roof: shallow and low enough that the big logo above it shows from the close, low ending camera
+    S += box(-7.5, 7.5, 5.0, 5.6, 0, 1.7, (50, 56, 64), (244, 247, 252))
+    S.append(quad([(-7.5, 5.0, 0), (7.5, 5.0, 0), (7.5, 5.0, 1.7), (-7.5, 5.0, 1.7)], (205, 208, 214), np.array([0, -1, 0.])))
+    S += box(-7.2, -6.6, 0, 5.0, 1.0, 1.5, (210, 214, 220)); S += box(6.6, 7.2, 0, 5.0, 1.0, 1.5, (210, 214, 220))
     S.append(quad([(-1.9, 0, .0), (1.9, 0, .0), (1.9, 3.2, .0), (-1.9, 3.2, .0)], (255, 226, 150), np.array([0, 0, 1.])))
     S += box(-2.05, -1.9, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(1.9, 2.05, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(-2.05, 2.05, 3.2, 3.35, -.2, .06, (30, 32, 38))
     S.append(("doors",))
@@ -101,15 +106,14 @@ def tree(x, z, h=6.5):
     S += box(x - .25, x + .25, 0, .9, z - .25, z + .25, (92, 62, 40))
     for k in range(4):
         r = (h * .42) * (1 - k * .21); y0 = .8 + k * h * .2; y1 = y0 + h * .34
-        pts = [(x - r, y0, z + r * .3), (x + r, y0, z + r * .3), (x, y1, z)]
-        S.append(quad(pts, (24, 112 - k * 6, 52), np.array([0, .3, 1.])))
-        S.append(quad([(x - r * .8, y0, z - r * .3), (x + r * .8, y0, z + r * .3), (x, y1, z)], (18, 92, 44), np.array([.5, .3, .6])))
+        S.append(card((x, 0, z), [(-r, y0), (r, y0), (0, y1)], (24, 112 - k * 6, 52), -.002 * k))
+        S.append(card((x, 0, z), [(-r * .55, y0 + .02), (r * .05, y0 + .02), (0, y1 - .05)], (18, 92, 44), -.002 * k - .001))
     S.append(("dot", np.array([x, .8 + h * .2 * 3 + h * .36, z]), (255, 220, 90), 0.5))
     rng = np.random.default_rng(int(abs(x * 7 + z)))
     for _ in range(26):
         k = rng.integers(0, 4); r = (h * .42) * (1 - k * .21) * rng.uniform(.15, .8); y = .9 + k * h * .2 + rng.uniform(.2, h * .24) * (1 - r / (h * .45))
         a = rng.uniform(0, 6.28); col = [(255, 70, 70), (255, 225, 120), (120, 190, 255), (255, 255, 255)][rng.integers(0, 4)]
-        S.append(("dot", np.array([x + r * math.cos(a), y, z + r * .35 * math.sin(a) + .3]), col, .22))
+        S.append(("dot", np.array([x + r * math.cos(a), y, z + r * math.sin(a)]), col, .22))
     return S
 def drift(cx, cz, rx, h):
     S = []; n = 8
@@ -132,40 +136,42 @@ def sign():
     for i in range(24):
         x = sx - 5 + 10 * i / 23
         S.append(("dot", np.array([x, 6.0 - .45 * math.sin(math.pi * i / 23) * 1.0, sz + .55]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][i % 3], .18))
-    S += drift(sx - 6.0, sz + .6, 3.2, 1.5) + drift(sx + 6.2, sz + .6, 3.2, 1.2)
+    S += drift(sx - 6.0, sz + .6, 3.2, 1.5)          # (its right-hand drift lay across the boulevard: Sam, keep it clear)
     # big red bow on the sign top
     S += box(sx - .9, sx + .9, 6.2, 6.9, sz - .1, sz + .3, (205, 28, 40))
     S += box(sx - 2.0, sx - .8, 6.2, 7.3, sz - .1, sz + .3, (205, 28, 40)); S += box(sx + .8, sx + 2.0, 6.2, 7.3, sz - .1, sz + .3, (205, 28, 40))
     # Santa hat perched on the sign's top corner
-    S.append(quad([(sx + 3, 6.2, sz + .4), (sx + 5, 6.2, sz + .4), (sx + 4.6, 8.0, sz + .3)], (205, 28, 40), np.array([0, .5, 1.])))
+    S.append(card((sx + 4.0, 0, sz + .2), [(-1.0, 6.2), (1.0, 6.2), (.6, 8.0)], (205, 28, 40), -.3))
     S += box(sx + 2.9, sx + 5.1, 6.2, 6.6, sz - .1, sz + .5, (250, 250, 250)); S.append(("dot", np.array([sx + 4.7, 8.1, sz + .3]), (250, 250, 250), .35))
     return S
 def decor():
     S = []
     # tinsel garlands along the canopy front and the facade
     for i in range(-3, 4):
-        a = (i * 2.1, 5.6, 3.35); b = ((i + 1) * 2.1, 5.6, 3.35)
+        a = (i * 2.1, 5.0, 1.75); b = ((i + 1) * 2.1, 5.0, 1.75)
         S.append(tinsel(a, b, .5, [(210, 40, 50), (240, 200, 70), (40, 160, 80)][i % 3], 8, thick=5))
     for i in range(-9, 9):
         S.append(tinsel((i * 4 + .1, 13.6, .1), (i * 4 + 3.9, 13.6, .1), .8, [(210, 40, 50), (40, 160, 80)][i % 2], 10, thick=4))
     for i in range(-7, 8):                       # string lights along the canopy edge
-        S.append(("dot", np.array([i * 1.0, 5.45, 3.36]), [(255, 80, 80), (255, 230, 120), (110, 190, 255), (120, 230, 140)][i % 4], .08))
+        S.append(("dot", np.array([i * 1.0, 4.85, 1.76]), [(255, 80, 80), (255, 230, 120), (110, 190, 255), (120, 230, 140)][i % 4], .08))
     for x in (-3.4, 3.4):                        # wreaths either side of the door and on the columns
         S.append(("ring", np.array([x, 3.1, .12]), (28, 130, 60), .6)); S.append(("ball", np.array([x, 2.45, .16]), (205, 28, 40), .16))
     for x in (-6.9, 6.9):
-        S.append(tinsel((x + .5, 5.5, 2.95), (x - .5, .5, 2.95), 0, (210, 40, 50), 20, thick=5))
+        S.append(tinsel((x + .5, 4.9, 1.55), (x - .5, .5, 1.55), 0, (210, 40, 50), 20, thick=5))
     for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-18, 36), (18, 36), (-30, 52), (30, 52)):
         S += tree(x, z, 6.5 if abs(x) < 20 else 8.0)
-    S += drift(-12.8, 2.0, 6, 1.6) + drift(12.8, 2.0, 6, 1.6) + drift(-26, 1.5, 8, 2.0) + drift(26, 1.5, 8, 2.0) + drift(0, 3.8, 3.0, .5)
+    S += drift(-12.8, 2.0, 6, 1.6) + drift(12.8, 2.0, 6, 1.6) + drift(-26, 1.5, 8, 2.0) + drift(26, 1.5, 8, 2.0)
     return S
 
-def candy_cane(x, z, h=2.6):
+def candy_cane(x, z, h=2.6, hook=1):
+    """A candy cane, striped, its hook turned to `hook` (+1 right, -1 left)."""
     S = []
-    n = 6
+    n = 8
     for i in range(n):
         c = (222, 32, 44) if i % 2 == 0 else (250, 250, 250)
-        S += box(x - .12, x + .12, h * i / n, h * (i + 1) / n, z - .12, z + .12, c)
-    S += box(x - .12, x + .5, h, h + .24, z - .12, z + .12, (222, 32, 44)); S += box(x + .26, x + .5, h - .3, h + .24, z - .12, z + .12, (250, 250, 250))
+        S += box(x - .14, x + .14, h * i / n, h * (i + 1) / n, z - .14, z + .14, c)
+    a, b = sorted((x - .14 * hook, x + .62 * hook)); S += box(a, b, h, h + .28, z - .14, z + .14, (222, 32, 44))
+    a, b = sorted((x + .34 * hook, x + .62 * hook)); S += box(a, b, h - .45, h, z - .14, z + .14, (250, 250, 250))
     return S
 def present(x, z, w, h, c, rib=(250, 214, 80)):
     S = box(x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, c)
@@ -189,8 +195,7 @@ def lamp_post(x, z):
     return S
 def more_decor():
     S = []
-    for z in range(8, 60, 4):                      # candy canes line the path
-        S += candy_cane(-6.2, z); S += candy_cane(6.2, z)
+    S += candy_cane(-4.5, 1.0, 2.8, 1) + candy_cane(4.5, 1.0, 2.8, -1)   # a matched pair framing the doors (Sam: placed strangely)
     for z in range(10, 60, 8):
         S += lamp_post(-7.4, z); S += lamp_post(7.4, z)
     # fairy lights round every window pane edge
@@ -208,7 +213,7 @@ def more_decor():
         S.append(("ball", np.array([x, 9.5 - (i % 2) * 2, .3]), [(205, 28, 40), (230, 190, 60), (40, 130, 200)][i % 3], 1.2))
         S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
     # giant wreath and bow over the door
-    S.append(("ring", np.array([0, 4.7, .12]), (28, 130, 60), .9)); S.append(("ball", np.array([0, 3.85, .2]), (205, 28, 40), .2))
+    S.append(("ring", np.array([0, 4.2, .12]), (28, 130, 60), .7)); S.append(("ball", np.array([0, 3.5, .2]), (205, 28, 40), .18))
     S += present(-9.5, 7, 1.2, 1.0, (205, 28, 40)) + present(-8.2, 7.4, .9, .8, (40, 130, 200)) + present(-8.9, 6.4, .7, 1.5, (40, 160, 80))
     S += present(9.0, 7, 1.3, 1.1, (40, 160, 80)) + present(10.3, 7.4, .9, .8, (205, 28, 40)) + present(9.7, 6.3, .8, 1.5, (230, 190, 60))
     S += present(-14.8, 18, 1.5, 1.2, (205, 28, 40)) + present(-13.0, 18.5, 1.0, 1.0, (40, 130, 200))
@@ -227,8 +232,10 @@ def hermite(keys, t):
     m = lambda j: (P[min(j + 1, len(P) - 1)] - P[max(j - 1, 0)]) / (ts[min(j + 1, len(P) - 1)] - ts[max(j - 1, 0)]) * (t1 - t0)
     h00, h10, h01, h11 = 2*u**3-3*u**2+1, u**3-2*u**2+u, -2*u**3+3*u**2, u**3-u**2
     return h00 * P[i] + h10 * m(i) + h01 * P[i + 1] + h11 * m(i + 1)
-CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 38)), (3.6, (2, 6, 29)), (5.2, (.8, 3.4, 19)), (6.2, (0, 2.7, 12.0)), (28, (0, 2.7, 11.2))]
-TGT = [(0, (-9, 5.5, 20)), (1.8, (-9, 4.5, 20)), (3.6, (-2, 3.6, 8)), (5.2, (0, 2.6, 2)), (6.2, (0, 2.3, 0)), (28, (0, 2.3, 0))]
+# The swoop as Sam passed it, then (Sam, 4 Dec: "We need to be closer to Jensen and the dancers") the camera keeps
+# coming in as Jensen walks out, ending about 2.8 m from him at about the dancers' eye height.
+CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 38)), (3.6, (2, 6, 29)), (5.2, (.8, 3.4, 19)), (6.2, (0, 2.7, 12.0)), (8.6, (0, 1.8, 9.0)), (28, (0, 1.8, 8.7))]
+TGT = [(0, (-9, 5.5, 20)), (1.8, (-9, 4.5, 20)), (3.6, (-2, 3.6, 8)), (5.2, (0, 2.6, 2)), (6.2, (0, 2.3, 0)), (8.6, (0, 1.45, 0)), (28, (0, 1.45, 0))]
 def basis(C, T):
     f = T - C; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
     return r, u, f
@@ -280,22 +287,25 @@ def render(args):
         op = min(1.0, (t - DOOR_T) / .3)
         draw_list.append(("glow", op))
     ground = [it[1] for it in scene if it[0] == "ground"]
-    decals = [it[1] for it in scene if it[0] == "decal"]
+    decals = [(it[1], it[2] if len(it) > 2 else INK) for it in scene if it[0] == "decal"]
     items = [it for it in items if it[0] not in ("ground", "decal")]
+    rv = B[0] / (np.linalg.norm(B[0]) + 1e-9)        # the camera's level right: round things (cards) turn to face it
+    items = [("poly", [it[1] + a * rv + np.array([0, b, 0]) for a, b in it[2]], it[3], it[4]) if it[0] == "card" else it for it in items]
     for g in ground:
         pc = clip_near([np.array(proj(p, C, B)) for p in g[1]])
         if len(pc) >= 3:
             dec = g[1][0][1] >= .01
             draw_list.append(((1.5e6 if dec else 2e6) + np.mean([p[2] for p in pc]), "poly" if dec else "gpoly", pc, g[2]))
-    for g in decals:
-        pc = clip_near([np.array(proj(p, C, B)) for p in g[1]])
-        if len(pc) >= 3: draw_list.append((1.5e6 + np.mean([p[2] for p in pc]), "poly", pc, g[2]))
+    for g, line in decals:                        # flat ground pieces: lowest first, then far to near (never by depth
+        pc = clip_near([np.array(proj(p, C, B)) for p in g[1]])   # alone: the red and grey swapped, Sam's note 10)
+        hgt = round(float(np.mean([p[1] for p in g[1]])), 3)
+        if len(pc) >= 3: draw_list.append((1.5e6 - hgt * 1e6 + np.mean([p[2] for p in pc]), "dpoly", pc, g[2], line))
     for it in items:
         if it[0] == "poly":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             pc = clip_near(pc)
             if len(pc) < 3: continue
-            depth = np.mean([p[2] for p in pc]); draw_list.append((depth, "poly", pc, it[2]))
+            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((depth, "poly", pc, it[2]))
         elif it[0] == "line":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             if min(p[2] for p in pc) < .5: continue
@@ -333,6 +343,10 @@ def render(args):
         elif kind == "poly":
             pts = [to_screen(*p) for p in a[2]]; d.polygon(pts, fill=a[3] + (255,))
             d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
+        elif kind == "dpoly":
+            pts = [to_screen(*p) for p in a[2]]; d.polygon(pts, fill=a[3] + (255,))
+            if a[4] is not None:
+                d.line(pts + [pts[0]], fill=a[4] + (255,), width=OW if a[4] == INK else 2, joint="curve")
         elif kind == "line":
             pts = [to_screen(*p) for p in a[2]]; w = max(1, int(a[4] * F / max(a[0], 1) / 38)); d.line(pts, fill=a[3] + (255,), width=w)
         elif kind == "dot":
@@ -412,10 +426,10 @@ def ridge(z, x0, x1, step, base, amp, seed, c, cap=None, rough=1.0):
     return S
 def palm(x, z, h, seed=0):
     S = []; lean = .5 * math.sin(seed * 3.1)
-    S.append(quad([(x - .28, 0, z), (x + .28, 0, z), (x + lean + .15, h, z), (x + lean - .15, h, z)], (150, 108, 72), np.array([0, 0, 1.])))
+    S.append(card((x, 0, z), [(-.28, 0), (.28, 0), (lean + .15, h), (lean - .15, h)], (150, 108, 72)))
     for k in range(1, int(h / .8)):
-        yy = k * .8; xx = x + lean * yy / h
-        S.append(("line", [np.array([xx - .22 + .1 * yy / h, yy, z + .02]), np.array([xx + .22 - .1 * yy / h, yy, z + .02])], (96, 66, 44), 3))
+        yy = k * .8; xx = lean * yy / h; w = .26 - .12 * yy / h
+        S.append(card((x, 0, z), [(xx - w, yy - .05), (xx + w, yy - .05), (xx + w, yy + .05), (xx - w, yy + .05)], (96, 66, 44), -.001))
     cx = x + lean
     for i in range(9):
         a = 2 * math.pi * i / 9 + seed; c, sn = math.cos(a), math.sin(a)
@@ -426,17 +440,20 @@ def palm(x, z, h, seed=0):
     # Christmas on the palm: a string of lights spiralling up the trunk and a red bow at the crown
     for k in range(14):
         yy = .6 + k * (h - 1.0) / 13; xx = x + lean * yy / h
-        S.append(("dot", np.array([xx + .34 * math.sin(k * 1.1), yy, z + .3]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .09))
+        S.append(("dot", np.array([x + lean * yy / h + .3 * math.sin(k * 1.1), yy, z + .3 * math.cos(k * 1.1)]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .09))
     S.append(("ball", np.array([cx, h - .1, z + .45]), (205, 28, 40), .3))
     return S
 def car(x, z, c, flip=1):
     S = box(x - 2.2, x + 2.2, .35, 1.0, z - .9, z + .9, c) + box(x - 1.2, x + 1.0, 1.0, 1.7, z - .8, z + .8, c, (246, 248, 252))
     S.append(quad([(x - 1.1, 1.02, z + .81), (x + .9, 1.02, z + .81), (x + .9, 1.65, z + .81), (x - 1.1, 1.65, z + .81)], (150, 190, 214), np.array([0, 0, 1.])))
-    S.append(("ball", np.array([x - 1.3, .4, z + .92]), (30, 30, 34), .38)); S.append(("ball", np.array([x + 1.3, .4, z + .92]), (30, 30, 34), .38))
+    S.append(quad([(x + .9, 1.02, z - .81), (x - 1.1, 1.02, z - .81), (x - 1.1, 1.65, z - .81), (x + .9, 1.65, z - .81)], (150, 190, 214), np.array([0, 0, -1.])))
+    for zz in (z + .92, z - .92):
+        S.append(("ball", np.array([x - 1.3, .4, zz]), (30, 30, 34), .38)); S.append(("ball", np.array([x + 1.3, .4, zz]), (30, 30, 34), .38))
     S += box(x - 2.2, x + 2.2, 1.0, 1.08, z - .9, z + .9, (246, 248, 252)) if False else []
     return S
 def bush(x, z, w, h, seed):
-    S = [blob_v(x, h * .5, z, w, h * .55, (52, 128, 70), seed)]
+    pts = [(w * math.cos(2 * math.pi * i / 14) * (1 + .14 * math.sin(6 * math.pi * i / 14 + seed)), h * .5 + h * .55 * math.sin(2 * math.pi * i / 14)) for i in range(14)]
+    S = [card((x, 0, z), pts, (52, 128, 70))]
     for k in range(5): S.append(("ball", np.array([x + w * (k - 2) * .35, h * (.35 + .15 * ((k * 7) % 3)), z + .1]), (205, 28, 40), .1))
     return S
 def tower(x, z, w, h, c, seed):
@@ -474,21 +491,12 @@ def world2():
     for (x, z, w, h, c) in [(-12, 27, 1.4, 1.1, (205, 28, 40)), (-10.2, 27.6, 1.0, .9, (40, 130, 200)), (-11.2, 26.2, .8, 1.5, (40, 160, 80)), (-22, 30, 1.5, 1.2, (230, 190, 60)), (-20, 31, 1.0, 1.0, (205, 28, 40))]:
         S += present(x, z, w, h, c)
     S += snowman(-9.0, 31) + snowman(-23, 25) + snowman(9.0, 33)
-    for z in range(14, 60, 6):
-        S += candy_cane(-3.2, z, 2.0); S += candy_cane(3.2, z, 2.0)
-    for xi in range(-4, 4):
-        for zi in range(4, 10):
-            if (xi + zi) % 2 == 0 and abs(xi * 2 + 1) > 3.8:
-                S.append(("decal", quad([(xi * 2, .035, zi * 1 + 1), (xi * 2 + 2, .035, zi * 1 + 1), (xi * 2 + 2, .035, zi), (xi * 2, .035, zi)], (168, 172, 182), np.array([0, 1, 0.]))))
-    for x in (-6.0, -4.9, 4.9, 6.0):
-        S += [blob_v(x, .45, 6.4, .45, .4, (205, 28, 40), x), blob_v(x, .85, 6.4, .4, .3, (28, 130, 60), x + 2)]
-    S += present(-5.6, 8.0, 1.2, 1.0, (205, 28, 40)) + present(5.6, 8.2, 1.3, 1.1, (40, 130, 200)) + present(-4.4, 8.6, .8, .7, (230, 190, 60)) + present(4.4, 8.8, .9, .8, (40, 160, 80))
     # cars in the car park
     for i, (x, z, c) in enumerate([(-34, 34, (205, 40, 50)), (-28, 38, (70, 110, 190)), (30, 36, (240, 240, 244)), (36, 40, (60, 60, 70)), (-48, 22, (240, 200, 60)), (48, 24, (40, 150, 90)), (-60, 40, (205, 40, 50)), (60, 44, (70, 110, 190))]):
         S += car(x, z, c)
     # patches of grass through the snow (it is California) with a few tufts each
     rng = np.random.default_rng(11)
-    spots = [(-8.5, 6.5, 2.2, 1.4), (8.8, 7.0, 2.4, 1.5), (-3.8, 8.6, 1.6, 1.0), (4.6, 9.0, 1.8, 1.1), (-12, 6, 2.6, 1.6), (13, 5.5, 2.8, 1.7), (-20, 12, 3, 2), (21, 13, 3.4, 2.2)]
+    spots = [(-8.5, 6.5, 2.2, 1.4), (8.8, 7.0, 2.4, 1.5), (-12, 6, 2.6, 1.6), (13, 5.5, 2.8, 1.7), (-20, 12, 3, 2), (21, 13, 3.4, 2.2)]
     for _ in range(40):
         x = rng.uniform(-70, 70); z = rng.uniform(4, 75)
         if abs(x) < 7.5: continue
@@ -499,18 +507,14 @@ def world2():
             tx = x + rng.uniform(-rx * .7, rx * .7); tz = z + rng.uniform(-rz * .6, rz * .6); hh = rng.uniform(.25, .55)
             S.append(("line", [np.array([tx - .12, .03, tz]), np.array([tx - .02, .03 + hh, tz]), np.array([tx + .02, .03, tz])], (52, 112, 52), 3))
     # NVIDIA logo, big and obvious, above the doors
-    S.append(("logo", [(-4.1, 10.5, .06), (4.1, 10.5, .06), (4.1, 6.9, .06), (-4.1, 6.9, .06)]))
+    S.append(("logo", [(-4.1, 10.2, .06), (4.1, 10.2, .06), (4.1, 6.6, .06), (-4.1, 6.6, .06)]))
     for k in range(24):
-        S.append(("dot", np.array([-4.3 + 8.6 * k / 23, 10.75, .1]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .1))
-        S.append(("dot", np.array([-4.3 + 8.6 * k / 23, 6.65, .1]), [(255, 230, 120), (110, 190, 255), (255, 80, 80)][k % 3], .1))
+        S.append(("dot", np.array([-4.3 + 8.6 * k / 23, 10.45, .1]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .1))
+        S.append(("dot", np.array([-4.3 + 8.6 * k / 23, 6.35, .1]), [(255, 230, 120), (110, 190, 255), (255, 80, 80)][k % 3], .1))
     for k in range(10):
-        S.append(("dot", np.array([-4.35, 6.7 + 4.0 * k / 9, .1]), [(255, 230, 120), (255, 80, 80), (110, 190, 255)][k % 3], .1))
-        S.append(("dot", np.array([4.35, 6.7 + 4.0 * k / 9, .1]), [(110, 190, 255), (255, 230, 120), (255, 80, 80)][k % 3], .1))
-    # a red carpet with a gold edge and snowflakes from the doors down the path
-    for z0 in range(0, 40, 4):
-        S.append(("decal", quad([(-1.9, .04, z0 + 4), (1.9, .04, z0 + 4), (1.9, .04, z0), (-1.9, .04, z0)], (196, 32, 46), np.array([0, 1, 0.]))))
-        S.append(("decal", quad([(-1.9, .05, z0 + 4), (-1.55, .05, z0 + 4), (-1.55, .05, z0), (-1.9, .05, z0)], (236, 190, 70), np.array([0, 1, 0.]))))
-        S.append(("decal", quad([(1.55, .05, z0 + 4), (1.9, .05, z0 + 4), (1.9, .05, z0), (1.55, .05, z0)], (236, 190, 70), np.array([0, 1, 0.]))))
+        S.append(("dot", np.array([-4.35, 6.4 + 4.0 * k / 9, .1]), [(255, 230, 120), (255, 80, 80), (110, 190, 255)][k % 3], .1))
+        S.append(("dot", np.array([4.35, 6.4 + 4.0 * k / 9, .1]), [(110, 190, 255), (255, 230, 120), (255, 80, 80)][k % 3], .1))
+    S += boulevard()
     # the lobby painted on the opening: a big tree and the reception desk
     S.append(quad([(-1.9, 0, .005), (1.9, 0, .005), (1.9, .9, .005), (-1.9, .9, .005)], (196, 150, 98), np.array([0, 0, 1.])))
     for k in range(4):
@@ -518,4 +522,23 @@ def world2():
     S += [("dot", np.array([-1.1 + .35 * math.sin(k * 2.3), 1.1 + k * .12, .02]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .07) for k in range(12)]
     S.append(quad([(.2, .9, .008), (1.7, .9, .008), (1.7, 1.55, .008), (.2, 1.55, .008)], (140, 96, 60), np.array([0, 0, 1.])))
     return S
+def boulevard():
+    """The boulevard to the doors (Sam, 4 Dec): red like a red carpet all the way up to the doors, a grey edge one paving
+    tile wide each side, and nothing else on it but little tufts of snow. Flat ground pieces draw lowest first
+    (render: by height), so the red never swaps with the grey as the camera moves (Sam's note 10)."""
+    S = [("decal", quad([(-BLV, .04, BLV_END), (BLV, .04, BLV_END), (BLV, .04, 0), (-BLV, .04, 0)], (192, 30, 44), np.array([0, 1, 0.])))]
+    for sg in (-1, 1):                               # the paving edge: one tile wide, each tile its own seam
+        for z0 in range(0, BLV_END):
+            a, b = sorted((sg * BLV, sg * (BLV + 1.0)))
+            S.append(("decal", quad([(a, .045, z0 + 1), (b, .045, z0 + 1), (b, .045, z0), (a, .045, z0)], (176, 178, 186), np.array([0, 1, 0.])), (128, 130, 140)))
+    rng = np.random.default_rng(23)                  # little tufts of snow, more near the edges where snow drifts
+    for _ in range(70):
+        x = rng.uniform(-BLV - .9, BLV + .9) if rng.uniform() < .55 else rng.choice([-1, 1]) * rng.uniform(BLV - 1.2, BLV + .9)
+        z = rng.uniform(1.0, BLV_END - 1); r = rng.uniform(.14, .34)
+        pts = [(x + r * math.cos(a) * (1 + .25 * math.sin(3 * a + x)), .048, z + r * .8 * math.sin(a) * (1 + .2 * math.cos(2 * a + z))) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]
+        S.append(("decal", quad(pts, (250, 252, 255), np.array([0, 1, 0.])), (196, 206, 222)))
+        pts = [(x - r * .15 + r * .5 * math.cos(a), .049, z - r * .1 + r * .35 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 7)[:-1]]
+        S.append(("decal", quad(pts, (255, 255, 255), np.array([0, 1, 0.])), None))
+    return S
+BLV, BLV_END = 2.6, 60          # red half-width (the sign by the path stands just clear of the grey edge), length
 SCENE = SCENE + world2()

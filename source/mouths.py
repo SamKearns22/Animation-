@@ -164,6 +164,8 @@ def draw(p, sp, fx, my, shape, ink=(24, 20, 22)):
     from ink import curve
     lip = sp.get('lip_c', (198, 96, 104)) if sp.get('lips') else (150, 80, 84)
     dark, teeth, tongue = (70, 26, 30), (248, 248, 242), (196, 90, 96)
+    if sp.get('sing_smile') and shape in ('rest', 'etc', 'E', 'AI', 'O'):   # a smiling feeling from the acting set
+        shape += '^'                                                         # (actingset.feeling) sings smiling
     if shape == 'rest':
         p.line([(fx - 16, my + 2), (fx, my), (fx + 16, my + 3)], ink, 2.4)
     elif shape == 'MBP':      # lips pressed together, a little fuller
@@ -204,6 +206,24 @@ def draw(p, sp, fx, my, shape, ink=(24, 20, 22)):
         p.poly(curve([(fx - 25, my - 6), (fx, my - 2), (fx + 25, my - 6), (fx + 20, my + 1), (fx, my + 4), (fx - 20, my + 1)], 2),
                teeth, None)
         p.ell(fx, my + 13, 10, 4, tongue, None)
+    elif shape in ('rest^', 'etc^', 'E^', 'AI^', 'O^'):   # (Huang-derful, 4 Dec) a smiling face sings smiling: Sam,
+        # "He isn't looking entirely happy" (the plain shapes ignore the feeling, so a joyful face sang a round
+        # "oh" of surprise). The corners stay lifted; the opening still follows the sound (closed, small, wide, open).
+        op = {'rest^': 0, 'etc^': 6, 'E^': 11, 'O^': 18, 'AI^': 22}[shape]; w = 26 if shape != 'O^' else 22
+        if op == 0:
+            p.line([(fx - w, my - 7), (fx - w * .55, my + 1), (fx, my + 3), (fx + w * .55, my + 1), (fx + w, my - 7)], ink, 2.6)
+            for k in (-1, 1):
+                p.line([(fx + k * w, my - 7), (fx + k * (w + 3), my - 10)], ink, 1.6)
+        else:
+            out = curve([(fx - w, my - 8), (fx - w * .45, my - 3), (fx + w * .45, my - 3), (fx + w, my - 8),
+                         (fx + w * .62, my - 2 + op * .7), (fx, my + op), (fx - w * .62, my - 2 + op * .7)], 3)
+            if sp.get('lips'):
+                p.poly([(x, y + (2 if y > my else -3)) for x, y in out], lip, ink, 2.0)
+            p.poly(out, dark, ink, 2.4)
+            p.poly(curve([(fx - w * .82, my - 6.5), (fx, my - 2), (fx + w * .82, my - 6.5), (fx + w * .68, my - 1),
+                          (fx, my + min(4, op * .3)), (fx - w * .68, my - 1)], 2), teeth, None)
+            if op >= 11:
+                p.ell(fx, my + op * .72, w * .36, 3.5, tongue, None)
     elif shape == 'O':        # round and open
         p.ell(fx, my + 7, 11, 13, dark, ink, 2.4)
         p.ell(fx, my + 14, 6, 3, tongue, None)
