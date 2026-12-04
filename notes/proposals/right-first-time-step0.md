@@ -205,7 +205,6 @@ guards the curve tool).
   collar and flap as one part (people_parts.open_collar_three: retire far_collar_flap_no_bleed if the part makes bleed
   impossible); (3) the ribbed hem (people_famous._rib_hem); each with a Lost line to Sam.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.11% of a week (2026-12-04)
 - Handover (4 Dec): branches the start listed, named, not merged (log, stamp or settings files only, or other live
   chats): claude/tool-audit-chat4, claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
   claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
@@ -213,3 +212,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   start, not this chat. Cost: about 7.20 USD (the app gave no figure this time; the chat's own record says 6.88),
   process work (ledger appcost right-first-time). The weekly allowance showed a warning (allowed, nearing its limit).
   Next chat: Opus, high (step 1, limit 1, chat 3: the NEXT list above).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.08% of a week (2026-12-04)

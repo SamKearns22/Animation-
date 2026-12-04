@@ -31,5 +31,11 @@
    "model": "opus"
   }
  ],
- "checks": {}
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-12-04",
+   "spent": 4.08
+  }
+ ]
 }
