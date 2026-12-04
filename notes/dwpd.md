@@ -308,7 +308,6 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | 9: two-shot | a pause staring hard at him, then the line still staring (Sam, 3 Dec) | still; types only after the line | "journal" |
 | 12 | screen | 9: two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)
 - Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
 - Chat 11: DONE the drop fix: bin now at coach_pt(0.1,-0.5) (her left, toward camera), HAND='L'. Frames 48.6-51.0 checked at full size: reach, drop falls into the bin in view; looks clean. Next: screencheck, critique pack, pre-flight, offer animatic.
 - Chat 11 end: screencheck 13 of 13; kit tests on limbs.install: 27, only huw_closed_mouth_level and disgraced_animatic3_beats red (both old, other films, not marked yet: `kitmarks.py mark`). Pre-flight REFUSES, still to do (next chat, Sonnet): tick the 11 blank brief rows; SHOT_MARKS {shot:[who]}; KEEP_CLEAR (captions only; Sam said no Hook Text, so ask the checker to accept that: it still demands HOOK); phone-size look at each body move (`posecheck.py look FILM T` then `seen`), about 20 moves; HEAD LIFE for the screen (rule 74); a rough sheet of the coach (`rough.py sheet`, send, `sent`). Then offer the animatic.
@@ -337,3 +336,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Cost: process work, about 3 hours of checks (two actcheck runs of 10-30 min); not charged to the film's 14.9%.
 - Branches listed at the start (log files only): not merged, named here: wizardly-fermi, optimistic-hopper,
   r16-floor-all/deny, trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 20.81% of a week (2026-12-04)

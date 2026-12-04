@@ -368,7 +368,7 @@ def _head(img, p, sp, t, hx, hy):
     m = kh.get('mouth')
     if m:                                                 # the person's own resting mouth (chat 8: the likeness push)
         FA.talk_or(p, dict(sp, lips=True, lip_c=kh['lip']), 0.0, fx, my - 6, lambda: FA.house_mouth(
-            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', 1.12), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop'), kh.get('grin_scaled', False)))
+            p, FF.mouth, L, m['kind'], kh['lip'], skin, m.get('wide', FA.GRIN_WIDE), m.get('gap', 0.0), m.get('creases', 1.0), m.get('drop'), kh.get('grin_scaled', False)))
     else:
         FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', 0.0), lopsided=None), kh['lip'], (fx, my - 6))
     if kh.get('cut'):                                     # rule 97 (Sam, 3 Dec): one solid 3D haircut, every view

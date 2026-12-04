@@ -193,7 +193,7 @@ def _say(who, t):
 def _setup():
     if not _S:
         _S['B'], _S['H'] = C._setup()
-        _S['P'] = people.load(FILM)
+        _S['P'] = __import__('people_before').load(FILM)
         people.install(_S['P'])
         _S['D'] = PL.load(FILM)
     return _S
@@ -330,6 +330,24 @@ def screen_s(shot, who, t):
 _MOVES = {}
 
 
+def _acting_side():
+    """Disgraced's side of the kit (chat 5): stand-in timing until Sam records; both men in the sitting kit's armchair,
+    turned 65 degrees; the film places them itself (marks unused); head moves sized from each camera's distance."""
+    import disgraced as M
+    import sitting as SIT
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.SPAN[shot],
+        ground=lambda on, x, d: None, props={}, extras={},
+        seats={'armchair': lambda: SIT.seat_for('armchair')},
+        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/disgraced.md', hooks={},
+        stands_in={}, screen_s=M.screen_s, shot_names=M.SHOT_ID)   # its SHOTS name views, not shots
+
+
+import acting as _AC                 # noqa: E402  the kit holds no film: each film hands it its own side
+_AC.register(FILM, _acting_side)
+
+
 def shot_at(t):
     return next((SHOT_ID[i] for i, s in enumerate(SHOTS) if s[1] <= t < s[2]), SHOT_ID[-1])
 
@@ -338,6 +356,7 @@ def state(who, t):
     """(sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md)."""
     if not _MOVES:
         import acting as AC
+        AC.register(FILM, _acting_side)
         _MOVES.update(AC=AC, desc=AC.load(FILM), film=AC.film_side(FILM))
     m = _MOVES
     shot = shot_at(t)

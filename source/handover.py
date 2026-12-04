@@ -927,10 +927,10 @@ def castsheet_faults(film):
     """Open Wounds chat 6 (Sam's notes 5 and 7): every woman in a new film's cast reads as a woman in every turned
     view, every man as a man, and each woman is on HER OWN build (measured from her photos, or Sam's words approving
     it), and no line runs up from the crotch (note 8, chat 7): source/castsheet.py build. And (Right first time, 4 Dec)
-    no line inside a part and no colour touching another without its line (onepart.part_faults). A fault stops the handover; finished films (people.BEFORE_SEX) are not asked."""
+    no line inside a part and no colour touching another without its line (onepart.part_faults). A fault stops the handover; finished films written before the rule (people.old_cast) are not asked."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import people
-    if not film or film in people.BEFORE_SEX or not os.path.exists(os.path.join(ROOT, 'story', f'{film}-people.txt')):
+    if not film or people.old_cast(film) or not os.path.exists(os.path.join(ROOT, 'story', f'{film}-people.txt')):
         return []
     import castsheet
     import kitstamps
