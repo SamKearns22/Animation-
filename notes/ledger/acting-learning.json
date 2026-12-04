@@ -2631,79 +2631,82 @@
    "stage": "process",
    "account": "B",
    "model": "opus",
-   "steps": 147,
-   "hist_k": 228,
+   "steps": 167,
+   "hist_k": 247,
    "kinds": {
-    "film-file search": 0.4,
-    "tool search": 26.0,
-    "whole-file .py read": 3.1,
-    "page.py": 0.5,
-    "renders": 1.9,
-    "pictures": 10.6,
-    "reading chat records": 1.1,
-    "app tools (chats, files sent)": 0.3,
-    "small shell commands (listing, moving, copying)": 3.4,
-    "reading notes": 1.0,
-    "running checks and tools": 0.8,
+    "film-file search": 0.3,
+    "tool search": 21.1,
+    "whole-file .py read": 2.3,
+    "page.py": 0.4,
+    "renders": 1.7,
+    "pictures": 8.8,
+    "reading chat records": 0.9,
+    "app tools (chats, files sent)": 0.5,
+    "small shell commands (listing, moving, copying)": 2.5,
+    "reading notes": 0.7,
+    "running checks and tools": 0.6,
     "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 37.4,
-    "start-up reading": 12.8,
-    "messages and reminders": 0.5
+    "Claude's words (thinking and writing)": 34.0,
+    "memory lapses (re-paying for the whole chat after a gap)": 13.9,
+    "start-up reading": 11.4,
+    "messages and reminders": 0.8
    },
    "calls": {
     "film-file search": 2,
-    "tool search": 72,
+    "tool search": 83,
     "whole-file .py read": 5,
     "page.py": 1,
     "routine": 0,
-    "renders": 4,
+    "renders": 6,
     "pictures": 37,
-    "other": 30
+    "other": 32
    },
    "split": {
-    "usd": 7.4298,
-    "total": 7.4298,
+    "usd": 10.2726,
+    "total": 10.2726,
     "floor_k": 42,
     "blocks": {
-     "carried history": 36.6,
-     "Claude's words": 26.7,
-     "new writes": 20.0,
-     "start-up floor": 16.7
+     "carried history": 32.9,
+     "new writes": 32.5,
+     "Claude's words": 21.1,
+     "start-up floor": 13.5
     },
     "origins": {
-     "Claude's words": 48.9,
-     "result: tool search": 19.8,
-     "start-up floor": 16.7,
-     "result: pictures": 9.7,
-     "result: other": 3.0,
-     "result: page.py": 0.8,
-     "messages and reminders": 0.6,
+     "Claude's words": 40.4,
+     "result: tool search": 16.6,
+     "cache re-write": 16.5,
+     "start-up floor": 13.5,
+     "result: pictures": 8.2,
+     "result: other": 2.7,
+     "messages and reminders": 1.0,
+     "result: page.py": 0.7,
      "result: film-file search": 0.1,
-     "result: whole-file .py read": 0.1,
-     "result: renders": 0.1
+     "result: renders": 0.1,
+     "result: whole-file .py read": 0.1
     },
     "named": {
-     "thinking": 18.6,
-     "writing code": 18.5,
-     "start-up reading (rules, tools, first files)": 16.7,
-     "reading kit code": 12.3,
-     "looking at pictures": 9.7,
-     "commands": 7.6,
-     "reading notes": 5.3,
-     "writing notes": 2.6,
-     "start-up and handover tools": 1.8,
-     "reading chat records": 1.7,
-     "messages to Sam": 1.5,
-     "small shell commands (listing, moving, copying)": 1.3,
-     "running checks and tools": 0.8,
+     "memory lapses (re-paying for the whole chat)": 16.5,
+     "writing code": 14.9,
+     "thinking": 14.8,
+     "start-up reading (rules, tools, first files)": 13.5,
+     "reading kit code": 9.9,
+     "looking at pictures": 8.2,
+     "commands": 6.8,
+     "reading notes": 4.8,
+     "writing notes": 2.2,
+     "messages to Sam": 1.6,
+     "start-up and handover tools": 1.5,
+     "reading chat records": 1.3,
+     "small shell commands (listing, moving, copying)": 1.2,
+     "running checks and tools": 0.7,
+     "the app's notices and reminders": 0.4,
      "tool lookups": 0.4,
-     "the app's notices and reminders": 0.3,
-     "background-job notices": 0.2,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "background-job notices": 0.3,
      "reading guides": 0.2,
-     "git and saving": 0.2,
-     "our hooks (start-up, checks after each step)": 0.1,
-     "renders": 0.1,
-     "app tools (chats, files sent)": 0.1
+     "app tools (chats, files sent)": 0.1,
+     "git and saving": 0.1,
+     "renders": 0.1
     },
     "leftover": 0.0
    },
@@ -2715,40 +2718,40 @@
      [
       "source/turnhead.py",
       6.9,
-      0.215
+      0.24
      ],
      [
       "notes/acting-learning.md",
       3.2,
-      0.1098
+      0.1215
      ],
      [
       "/tmp/claude-0/s/409456628871/scratchpad/zoom.jpg",
       3.2,
-      0.0959
+      0.1074
      ],
      [
       "source/faces.py",
       2.8,
-      0.0833
+      0.0935
      ],
      [
       "/tmp/claude-0/s/409456628871/scratchpad/photos_row.jpg",
       1.6,
-      0.0488
+      0.0546
      ],
      [
       "source/people_turned.py",
       1.4,
-      0.0411
+      0.0462
      ],
      [
       "notes/learn/acting-library/README.md",
       0.9,
-      0.0315
+      0.0348
      ]
     ],
-    "base_pct": 15.1
+    "base_pct": 12.4
    }
   }
  ],
