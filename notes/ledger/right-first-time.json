@@ -1,0 +1,21 @@
+{
+ "film": "right-first-time",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-04",
+   "chat": "mRnscTke",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKQzajtM6qStmRnscTke",
+   "src": "app",
+   "usd": 7.73,
+   "cost": 2.11,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
+  }
+ ],
+ "checks": {}
+}
