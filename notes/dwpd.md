@@ -139,3 +139,9 @@ the first animatic. Compare every shot with this list line by line before sendin
 - Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.49% of a week (2026-12-04)
+
+## Side job for another chat (Sam's Y, 4 Dec): cut the pre-flight noise
+Done in chat 15: SHOT CAST prints one line per shot (preflight.cast_faults). Next, in its own chat, not the film's: group the
+"drawn over X, passes through it on screen" lines (several body parts and frames of one pair become one line per shot
+and pair; Patriots 5 printed 10 alike); then see what else repeats in notes/logs/patriots5-preflight-chat16.txt.
+Leave the notes-paperwork rows (waivers) alone: they are rules, Sam's call.
