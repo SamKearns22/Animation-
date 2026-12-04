@@ -373,6 +373,8 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     view = VIEWS[view_deg]
     F.SIDE_ON[0] = view == 'side'                # the arm check reads a side-on arm as side-on (Open Wounds, 24 Nov)
     j = joints or standing(sp)
+    if sp.get('arm_depth'):                       # new films: a hand never inside the skull (Right first time, limit 2)
+        j = out_of_head(j, sp)
     lean = j.get('lean', 0.0)
     if j.get('dz'):                              # the whole body moved forward (+) or back in its own frame (sitting.py:
         (ox, oy), _ = project((0.0, 0.0, j['dz']), view_deg)   # rising off a seat carries the hips over the feet)
@@ -591,7 +593,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     hair_box, hair_was = None, None
     longish = sp_draw.get('hair') in LONG_HAIR or (sp_draw.get('kit_face') or {}).get('hair') in ('long', 'bob', 'curly')
     try:
-        if not longish:
+        if not longish and not sp.get('arm_depth'):
             raise ValueError('no long hair')
         bx0, by0 = L0.P(hdx - 4.0 * sp_draw.get('hw', 70), -480.0)
         bx1, by1 = L0.P(hdx + 4.0 * sp_draw.get('hw', 70), 260.0)
@@ -629,9 +631,12 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         j2['_drawn']['lap_in'] = 0 <= lx < img.size[0] and 0 <= ly < H
     except Exception:
         pass
+    overed = set()                                # arms already drawn over the head (over_head_mask skips them)
+
     def arm_over_head(sd):
         """An arm drawn over the head: where it crosses what the head painted (long hair), drawn whole (outline, no
         shoulder fade), so it reads as going round in front of the hair (A25), never melting into it."""
+        overed.add(sd)
         whole = None
         if head_paint is not None and img.mode == 'RGBA':
             whole = Image.new('RGBA', img.size, (0, 0, 0, 0))
@@ -702,9 +707,102 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
                 draw(p, j2)
             if mine and sd in grip:                # a gripping hand is over what it holds
                 hand(p, j2, sd, sp, j2.get('hand', {}).get(sd, 'fist'))
+    if sp.get('arm_depth') and head_paint is not None and img.mode == 'RGBA':
+        for sd in 'LR':                            # Right first time, limit 2: the rest of any arm in front of the face
+            if sd in overed:
+                continue
+            m = over_head_mask(j, sd, sp_draw, lean, view_deg, L, head_paint, hair_box, img.size)
+            if m is None:
+                continue
+            lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+            limbs.NOJOIN[0] += 1
+            try:
+                arm(B.Pen(lay, L), j2, sd, sp)
+            finally:
+                limbs.NOJOIN[0] -= 1
+            a = np.asarray(lay.getchannel('A')).copy()
+            a[~m] = 0
+            lay.putalpha(Image.fromarray(a))
+            img.alpha_composite(lay)
+            j2['_drawn'].setdefault('over_head', []).append(sd)
     for draw in j.get('face_props', []):
         draw(p, j2)
     return j2
+
+
+HEAD_DEEP = 1.0        # the head as a ball for the arm-by-depth rule: as deep as it is wide (hw); hh tall
+HAND_IN = 13.0         # out_of_head: the hand's own half-size (units) kept outside the head ball
+
+
+def _head_ball(sp):
+    return np.array([sp.get('head_dx', 0.0), -150.0 + sp.get('head_dy', 0.0), 0.0]), sp.get('hw', 70), sp.get('hh', 92)
+
+
+def out_of_head(j, sp):
+    """Right first time, limit 2 (Patriot 5 notes 29, 37, 40; the tools hold the limits): a hand put inside the head
+    (a cheek or chin target a little too deep) cannot be drawn right from any side: from one it vanishes, from another
+    the arm runs into the skull. Here the hand is moved straight out to the head's surface (it touches the face) and
+    the arm solved again with its elbow the same way. Returns the pose (a copy when anything moved)."""
+    import grips
+    hc, hw, hh = _head_ball(sp)
+    out = j
+    for sd in 'LR':
+        c = np.array(grips.hand_centre(out, sd), float)
+        q = (c - hc) / np.array([hw * HEAD_DEEP + HAND_IN, hh + HAND_IN, hw * HEAD_DEEP + HAND_IN])
+        r = float(np.linalg.norm(q))
+        if r >= 1.0 or r < 1e-6:
+            continue
+        shift = (hc + (c - hc) / r) - c
+        el, wr, sh = (np.array(out[k + sd], float) for k in ('el', 'wr', 'sh'))
+        shape = out.get('hand', {}).get(sd, 'fist')
+        tip = wr + (wr - el) / (np.linalg.norm(wr - el) or 1.0) * F.HAND.get(shape, 14)
+        mid = sh + (tip - sh) * float(np.dot(el - sh, tip - sh) / (np.dot(tip - sh, tip - sh) or 1.0))
+        pole = el - mid
+        pole[0] *= -1 if sd == 'L' else 1          # arm_to mirrors x for the left arm
+        if out is j:
+            out = dict(j, hand=dict(j.get('hand', {})))
+        arm_to(out, sd, tuple(tip + shift), tuple(pole), shape)
+    return out
+
+
+def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
+    """Right first time, limit 2 (Patriot 5 notes 29, 37, 40: "make sure right arm does not fade into head", three
+    times): which dots of arm `sd` show over the head, judged from the 3D pose as the body already is (views_d's
+    'behind'). Along the forearm to the hand's middle, every stretch nearer the camera than the face's surface there
+    (the head as a ball: hw wide and deep, hh tall) is drawn over what the head painted; the hand whole when it is in
+    front. Works for the far arm too (a far hand up in front of the chin shows; it used to vanish behind the head) and
+    from behind (a hand in front of the face is farther than the back of the head: hidden). None when nothing shows."""
+    import grips
+    from PIL import ImageDraw as _D, ImageFilter as _IF
+    hc, hw, hh = _head_ball(sp)
+    (hx, hy), d_head = project(leaned(tuple(hc), lean), view_deg)
+    el = np.array(j['el' + sd], float)
+    c = np.array(grips.hand_centre(j, sd), float)
+    stamps, hand_front = [], False
+    for f in np.linspace(0.0, 1.0, 17):
+        (sx, sy), dq = project(leaned(tuple(el + (c - el) * f), lean), view_deg)
+        e = 1.0 - ((sx - hx) / hw) ** 2 - ((sy - hy) / hh) ** 2
+        if e > 0 and dq > d_head + hw * HEAD_DEEP * math.sqrt(e) - 2.0:
+            stamps.append((sx, sy, 24.0))
+            hand_front = f == 1.0
+    if not stamps:
+        return None
+    disc = Image.new('L', size, 0)
+    dr = _D.Draw(disc)
+    for x0, y0, r in stamps:
+        (px, py), pr = L.P(x0, y0), abs(L.S(r))
+        dr.ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+    m = np.zeros((size[1], size[0]), bool)
+    hp = Image.fromarray((head_paint * 255).astype(np.uint8)).filter(_IF.MaxFilter(3))
+    m[box[1]:box[3], box[0]:box[2]] = np.asarray(hp) > 0
+    m &= np.asarray(disc) > 0
+    if hand_front:                                  # the hand in front of the face: all of it, over the neck too
+        (sx, sy), _ = project(leaned(tuple(c), lean), view_deg)
+        (px, py), pr = L.P(sx, sy), abs(L.S(RAISED_HAND_R + 4.0))
+        hd = Image.new('L', size, 0)
+        _D.Draw(hd).ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+        m |= np.asarray(hd) > 0
+    return m if m.any() else None
 
 
 NECK_KEEP = 0.45       # _neck_keep: the disc round the neck's foot, this share of the shoulders' width across

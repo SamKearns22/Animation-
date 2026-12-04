@@ -261,6 +261,10 @@ BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft
 # Sam's review; Huang, a new film, takes it)
 BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
                    'patriots5', 'protest-tiers')
+# Right first time, limit 2 (4 Dec; Patriot 5 notes 29, 37, 40: the arm through his head, given three times): a new
+# film's arms are judged against the head from the 3D pose (views_d.over_head_mask, out_of_head); films before keep
+# their drawing (their shots set j['on_face'] / j['arm_front'] by hand)
+BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1015,6 +1019,9 @@ def load(film):
     if film not in BEFORE_ONE_LINE:               # limbs.ONE_LINE: the shoulder join as one part (new films)
         for sp in out.values():
             sp['one_line'] = True
+    if film not in BEFORE_ARM_DEPTH:              # views_d: arms against the head by depth (new films)
+        for sp in out.values():
+            sp['arm_depth'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
