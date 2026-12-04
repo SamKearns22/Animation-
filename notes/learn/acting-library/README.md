@@ -581,3 +581,6 @@ The Patriot's lids: "Looks good as it is" (no change). The woman's brows: "A fri
 high enough": already so (her raised brows go under the fringe); kit test fringe_covers_raised_brows keeps it, front,
 turned and side. So for a woman with a fringe, raised-brow feelings are carried by her eyes and mouth. The full kit
 check: "At the end of the job".
+Then on every sheet and clip sent (sheets 1-3 front and turned, open jaw, the Patriot, pairs7, pairs8 turned, the
+three gesture clips, the far cheek and the side-on brows): **"All pass"** (Sam, 4 Dec). Status above: every feeling
+and gesture is now *Sam* (passed); next, into the shared kit (job step 8).
