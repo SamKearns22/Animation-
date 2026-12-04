@@ -158,5 +158,27 @@
  "before": {
   "requests": 4,
   "patriots5": 2
- }
+ },
+ "today": [
+  [
+   "Shot 4: \"The tower is swaying slightly back and forth.\"",
+   "stacked on each other"
+  ],
+  [
+   "a tower crane on a building site",
+   "building site"
+  ],
+  [
+   "Shot 2: \"Danny looks up and climbs onto the bunk.\"",
+   "stepping up|stacked|night prison cell"
+  ],
+  [
+   "Shot 1: \"Danny Tommo is in the process of sighing deeply, downcast.\"",
+   "ACTING"
+  ],
+  [
+   "Shot 10 (180): \"The Patriot startles, clearly not expecting to be seen.\"",
+   "ACTING"
+  ]
+ ]
 }

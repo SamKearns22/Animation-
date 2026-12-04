@@ -1633,7 +1633,13 @@ def catalogue_finder_right_first():
     rq = [_right_first(C, t, g, None) for t, g in d['requests']]
     n5, nr = sum(ok for ok, _ in p5), sum(ok for ok, _ in rq)
     miss = [f'"{t[:30]}" -> {b[:30]}' for (t, _), (ok, b) in zip(d['requests'], rq) if not ok]
-    return n5 >= 15 and nr >= 9, f'Patriot 5 lines {n5}/{len(p5)} right first (before {d["before"]["patriots5"]}); ' \
+    # 3 Dec (the weak spots): on today's catalogue, the tower of men, a tower crane, climbing onto the bunk, and a
+    # named person's acting (Danny sighing -> the acting list, not Danny's row)
+    today = [_right_first(C, t, g, None, line=True) for t, g in d.get('today', [])]
+    nt = sum(ok for ok, _ in today)
+    miss += [f'"{t[:30]}" -> {b[:30]}' for (t, _), (ok, b) in zip(d.get('today', []), today) if not ok]
+    return n5 >= 15 and nr >= 9 and nt == len(today), f'weak spots {nt}/{len(today)}; ' \
+        f'Patriot 5 lines {n5}/{len(p5)} right first (before {d["before"]["patriots5"]}); ' \
         f'requests {nr}/{len(rq)} (before {d["before"]["requests"]}); misses: {"; ".join(miss) or "none"}'
 
 
