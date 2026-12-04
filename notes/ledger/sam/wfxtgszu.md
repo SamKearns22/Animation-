@@ -9,3 +9,6 @@ Currently the dialogue is drowned out by the backing music. Please can you rebal
 ### 2026-12-04T10:51:37
 Is there anything you can do to improve the audio warble and static of my singing voice? You can really hear how it's been filmed through an iPhone.
 
+### 2026-12-04T10:53:42
+Great, thanks for that. Claude, can you hear the background singers? Would you, if I asked you to, be able to produce characters who are singing along to that background noise?
+
