@@ -67,7 +67,7 @@ Camera across the desk end (as Sam's photo 1): screen on the left in the blue ch
 monitor, the bin on her far side. Singles front-on (rule 38), each looking just off the lens towards the other.
 | shot | lines | camera |
 |---|---|---|
-| 1 | 1-2 | wide two-shot: the whole desk, both seated; broken up (Sam, 4 Dec): her close-up (1c) from her first word of line 1 to "and", then the two-shot again (1w) |
+| 1 | 1 | wide two-shot: the whole desk, both seated (Sam, 4 Dec: the opening is wide, screen close-up 1s for line 2, her close-up 1c from "Alright", then wide again 1b) |
 | 1b | 3 first part ("Alright ... okay?") | wide two-shot again, before the questions (Sam, 30 Nov); she starts typing |
 | 2 | 3 second part ("Can you access your home page?") | coach single, typing |
 | 3 | 4 | screen single |
@@ -106,13 +106,9 @@ the first animatic. Compare every shot with this list line by line before sendin
 |---|---|---|---|---|---|
 | 1 | coach | 1: two-shot: sets the room | looks at her monitor, never the screen; flat, bored | one hand on the mouse | "claim" |
 | 1 | screen | 1: two-shot | (no face) turned to her | still, hands in lap | - |
-| 1 | coach | 1c: her close-up, first word to "and" (Sam, 4 Dec) | flat, bored; eyes glance to him on "disabled", then back | one hand on the mouse | "disabled" |
-| 1 | screen | 1c: off camera | - | - | - |
-| 1 | coach | 1w: two-shot again, rest of line 1 | monitor; flat | one hand on the mouse | "claim" |
-| 1 | screen | 1w: two-shot | (no face) turned to her | still, hands in lap | - |
-| 2 | screen | 1: two-shot | turned to her | tips in (3), hands pressed to its chest | "serious" |
-| 2 | coach | 1: two-shot | monitor, does not look up | no reaction | - |
-| 3a | coach | 1b: two-shot, before the questions | monitor; reciting | starts typing | "Alright" |
+| 2 | screen | 1s: screen close-up (Sam, 4 Dec) | turned to her | tips in (3), hands pressed to its chest | "serious" |
+| 2 | coach | 1s: off camera | - | - | - |
+| 3a | coach | 1c: her close-up from "Alright", back to the wide 1b before the middle of the line (Sam, 4 Dec) | monitor; reciting | starts typing | "Alright" |
 | 3a | screen | 1b: two-shot | turned to her | leans forward, hopeful | "questions" |
 | 3b | coach | 2: single | monitor; bored list | typing | "home page" |
 | 4 | screen | 3: single | turned to her | tips in, one hand up to explain; cut off | "Well" |
@@ -143,3 +139,9 @@ the first animatic. Compare every shot with this list line by line before sendin
 - Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.49% of a week (2026-12-04)
+
+## Side job for another chat (Sam's Y, 4 Dec): cut the pre-flight noise
+Done in chat 15: SHOT CAST prints one line per shot (preflight.cast_faults). Next, in its own chat, not the film's: group the
+"drawn over X, passes through it on screen" lines (several body parts and frames of one pair become one line per shot
+and pair; Patriots 5 printed 10 alike); then see what else repeats in notes/logs/patriots5-preflight-chat16.txt.
+Leave the notes-paperwork rows (waivers) alone: they are rules, Sam's call.
