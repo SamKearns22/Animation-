@@ -17,3 +17,7 @@
 7. Stop the cut at the end of Jensen's first line (after "year", about 11.7 s); Sam will do something else after.
 8. Jensen is ACTING (not dancing): even coming out with arms wide he must not be static; he plays the leading man in a musical (use the acting guides).
 Earlier standing asks: 2D inked satire look; California (grass patches among snow); NVIDIA logo big above doors; camera at the dancers' eye level (done); title "Huang-derful".
+
+## More notes from Sam, 4 Dec (same round; add to the list above)
+9. Some assets, when the camera goes past them, show they are flat 2D cardboard cutouts (palms, bushes, cars, baubles, tree tiers, sign pieces seen from the side). Either make them truly 3-dimensional (solid, drawn from every side) or reposition them so the camera never reveals it. Go through the cut FRAME BY FRAME when fixing (check the swoop's whole path, not just a few stills).
+10. The boulevard changes colour as the camera sweeps in (red to grey): fix it (likely draw-order of the flat ground pieces in `source/nvidia_swoop.py`; the path and carpet decals sort by depth and swap). Final look: the boulevard is RED like a red carpet leading up to the doors, with small grey edges one paving tile wide on each side. Nothing else on it except little tufts of snow (this replaces the old gold-edged carpet; note 2 still holds: keep it clear).
