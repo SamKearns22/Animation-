@@ -133,3 +133,15 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   not this work), and my own side_brow test (measured in dots, which move with the run; now in eye widths, passes).
 - Next: the full kit check (Sam: "at the end of the job"); the coach waits on DWP'd. Asked Sam: Y/N for a one-line
   pointer to guides/acting-set.md in the job guide.
+- **Full kit check (Sam's Y, 4 Dec; `kittests.py`, 382 tests, 69 min):** 361 pass, 21 red. Mine, fixed after the run:
+  watcher_catches_last_weeks_four (actingset.py had no promise: added to watcher.PROMISES), maps_on_big_files
+  (kittests_faces MAP remade); acting_at_milburn_standard (brow pair crash, red before this work, fixed).
+  Not from this job (same red on the start of the job or other jobs' work): pose_gallery, huw_closed_mouth_level,
+  disgraced_animatic3_beats (marked out of date), moves_from_the_acting_list (passes alone, run order),
+  plain_words_film_title, takes_cleaned_and_registered, movers_never_meet_head_on, side_by_side_out_of_reach,
+  window_seen_through, checks_follow_the_drawing, shoulder_cap_seen (red at the job's start too), routine_words,
+  old_sides_only_for_finished_films (BEFORE_BODY in kittests_faces, other job). lashes_ride_the_lid and
+  side_brow_stops_at_the_temple crash only in a full run ("grand-theft-autism: the body line must say woman or man":
+  the people loader's state); side_brow passes alone. **Design note:** acting.FILMS_BEFORE_SET names old films (the gate
+  Sam asked for); tool audit chat 5's rule is that the acting kit names no film: a later tidy can move the gate to
+  each film's registered side (new films' template sets it).
