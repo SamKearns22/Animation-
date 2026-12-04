@@ -2,7 +2,22 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate ?% of a week; spent 10.48%; 5 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 27.0% of a week; spent 10.48% (-16.52); 5 chats, 0 rounds, 0 notes, 0 repeated.**
+
+**Stages (tracked quietly):**
+
+| stage | planned % | done | spent at its end | steps |
+|---|---|---|---|---|
+| cast | 4 |  |  |  |
+| sets | 6.5 |  |  |  |
+| plan | 2.4 |  |  |  |
+| learn | 3.6 |  |  |  |
+| board | 0.5 |  |  |  |
+| moves | 2.4 |  |  |  |
+| preflight | 0.5 |  |  |  |
+| animatic | 1.3 |  |  |  |
+| notes | 4.8 |  |  |  |
+| final | 1 |  |  |  |
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 

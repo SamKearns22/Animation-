@@ -1,20 +1,16 @@
 # Notes for Huang-derful (Christmas musical satire; one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Two chats at once (5 Dec):** the FIRST chat (session_01J1JB7YmWYoiuzsm8sjcLsH, branch claude/gifted-euler-pfutd8) owns section 1 and `source/nvidia_swoop.py` / `source/huangderful.py` until it says merged; it was sent `notes/patches/huangderful-hat-and-long-boxes.patch` (hat worn on the head: v5 covered his eyes on "year"; the 78 m plinth split so drifts stop swapping at 4.7 s, note 18). Merge claude/gifted-euler-pfutd8 before building section 2 on the set.
-- **Rules that bite next:** 89 (cast critique hunt 2), 74 (acting list), 94 (crowd variety), 11 (board), 14.
-- **Done this chat (section 2 plan, 5 Dec):** references found and filed (`references/huangderful/lobby-return`: 7 news photos of the staff cheering his return, which also show the NVIDIA hall; `references/huangderful/hearing`: the 3 Dec hearing room, for the senators' dress); three invented senators and the staff crowd in `story/huangderful-people.txt`; cast critique hunt 1 recorded (`source/data/critique/huangderful/r2-p1/result.md`: 7 faults); the crowd tool now gives each member hair and beard that match the body its line names (pool and plain mix); Sam's note 20 (bald heads) fixed in the kit.
-- **Done (scene-2 chat, 5 Dec):** cast hunt 1 and hunt 2 fixed as lists and `critique.py fixed` (left open, named: Whitcombe's straight fringe, the kit has no swept bob yet; Jensen's approved face, skin measured within 8% of his photos). Kit: balding fringe behind measured (`people_turned` 'receding', references/huangderful/hair-back/01) with combed strokes; the round back of the head from behind (`turnhead.DOME_K`, measured); note 26 fixed (`people_parts._bare_side`: side hair stops at the ear's top); tailoring `shell` (a round-necked top under an open jacket, `body._shell_neckline`); build `stout` allowed in people files. Turned Santa hat in `source/santa_hat.py` (huangderful.santa_prop can import it once scene 1 merges). Cast sheet sent: `animations/drafts/huang-derful-cast-section2.jpg`; note 26 before/after sent: `animations/drafts/huang-derful-bald-sides-before-after.jpg`. Still to do from Sam's answer 3: the plain-words check covering captions on sent files (a tool job, costed as process).
-- **Sam (5 Dec): Y on the section-2 cast sheet** (senators, Jensen's turned hat, eight staff).
-- **Next (Opus, high):** staging for section 2 (camera beside the boulevard, one long sideways move, Sam Y; the dancers' cut about 20.6-23.6 s, Sam's answer 2), the acting list, crowd variety offer, then offer an animatic. The voice track (/tmp/w/out-voice.wav) is not in the repo: find it or ask Sam before any clip. Section 2 timing (voice track): skip 12.3-13.8; "With" 13.8; "congressional hearings" 14.3-16.4 (senators); "the" 16.4 (jump); "employees cheering" 16.5-18.0; "you will be" 18.0-19.1 (leap, bow); "revered" 19.1-20.6 (arms up, eyes up); line 3 sung 21.0-26.4 while the choir sings "ah" (19-24.8) and "ding dong" (25.3-28).
-- **Sam's answers (5 Dec):** 1 Y: keep the true-skull bald heads for every film (note 26: the side hair rises like devil horns, lower it); 2 Y with a change: after "revered" the dancers' shot lasts about 3 seconds (about 20.6-23.6 s), not to 28 s; 3 Y: make the plain-words check thorough (it must also check captions on sent files; a tool job, costed as process); 4 Y: every request Sam makes is written into the film's notes before the reply goes out.
-- **Two chats, two scenes (Sam, 5 Dec: "Work on the rest of scene 1 in a different chat. Don't hand it over onto the chat that's working on scene 2, as it will have its own jobs"):** SCENE 1 chat (branch claude/huangderful-scene1): notes 22-25 on clip v6 (23: solid doors, Sam Y), clip v7, popcheck; it owns `source/nvidia_swoop.py` and `source/huangderful.py` until it says merged. SCENE 2 chat (session_01J1JB7XfrCm5iBYfUPcCzoE, branch claude/huangderful-next-section): note 26, the cast fixes and hunt 2, section 2's staging; it builds section 2 on the set only after merging scene 1's work.
+- **Newest work:** branch claude/huangderful-next-section (also pushed to the main line). SCENE 1 chat (branch claude/huangderful-scene1) still owns `source/nvidia_swoop.py` and `source/huangderful.py` until it says merged; its notes 22-25 commit (d8a7dccf) is not merged here yet. Build section 2 on the set only after merging it.
+- **Done (scene-2 chat 3, 5 Dec):** voice track found: `music/parody-chorus/parody-chorus-voice-only.m4a` (make `/tmp/w/out-voice.wav` with ffmpeg, see "Section 2 staging"); the plain-words check now reads captions on sent files, push notifications and question boxes before Sam sees them (`plainwords.py gate`, PreToolUse hook; kittest plain_words_captions_and_boxes; cost booked as process); section 2 staged in metres ("Section 2 staging"), board text for shots 2-3, acting list rows, brief rows 23-30, estimate (27% of a week for the film, told to Sam); acting notes sent and crowd variety offered.
+- **Waiting on Sam (sent 5 Dec):** 1 staff crowd size (pick: about 20); 2 crowd variety Y/N; 3 dancers in a curve across the doorway in shot 3 Y/N; 4 rough moving version (animatic) after scene 1 merges, with test clips of the six new moves first, Y/N.
+- **Next (Opus, high), after his answers:** write his answers here first (his answer 4); practise the six NEW moves (skip, arms round two people, jump and landing, bow, cheering, slow dance) as short test clips (rule 8), then, once scene 1 merges, the board stills on the set (rule 11), then the animatic on his Y.
+- **Sam's answers (5 Dec):** 1 Y: keep the true-skull bald heads for every film; 2 Y with a change: after "revered" the dancers' shot lasts about 3 s (20.6-23.6 s); 3 Y: plain-words check thorough (done this chat); 4 Y: every request Sam makes is written into the film's notes before the reply goes out.
+- **Rules that bite next:** 8 (rehearsal clips), 11 (board), 74, 94, 14; plain-words examples: 13 saved "must fail" examples pass the check (bad-3 to bad-18, the automatic ones; found this chat, not caused by it; a tool job to look at).
 - **Needs Sam:** the Hook Text (his).
-- **Read:** guides/job-packs.md Build pack; `guides/critique-checklist.md`.
-- **Branches named, not merged (other jobs' logs and settings, each merges its own):** wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc; claude/gifted-euler-pfutd8 (the first chat's, live).
-- **Section 1 now (first chat, 4 Dec):** clip v6 (`animations/drafts/huang-derful-section1-v6.mp4`) was sent to Sam: cursive title with mistletoe, closer ending on a straight triangle of Jensen and six dancers, doorway 2.3 x 2.6 m, hat as a head prop (`santa_prop`), long faces split into panels, `source/popcheck.py` v1. Sam has not yet said Y/N. Branch claude/gifted-euler-pfutd8 is merged here; the section-2 chat may now work in `nvidia_swoop.py` / `huangderful.py` again. Open: lobby photos from Sam were found by the section-2 chat (`references/huangderful/lobby-return`): match the hall (`lobby()`) to them.
-- **Open rule requests:** none.
-- **For Claude:** set and camera `source/nvidia_swoop.py`, film `source/huangderful.py` (see the first chat's branch). Cast sheet for section 2: `people.sheet('huangderful', OUT, cast={...}, crowd=8)`; critique spec `source/data/critique-src/huangderful/cast2-spec.json`.
+- **Read:** guides/job-packs.md Plan pack (then Build); `guides/acting-set.md`.
+- **Branches named, not merged (other jobs' logs and settings, each merges its own):** wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc; claude/huangderful-scene1 (live, scene 1).
+- **For Claude:** set and camera `source/nvidia_swoop.py`, film `source/huangderful.py` (scene 1 owns both for now). Cast sheet for section 2: `people.sheet('huangderful', OUT, cast={...}, crowd=8)`.
 
 ## Reply for Sam (send with the clip; plain words checked)
 See the handover message of chat session_01J1JB7VzfygY7MrRSmAkpxj (the prompt of the next chat holds it word for word).
@@ -26,6 +22,17 @@ Unmeasured: all of section 1 (built before the process). Section 2 gets a full e
 |---|---|---|---|---|---|---|
 | NVIDIA set and swoop | NEW (built, section 1) | 3D set in metres, the camera sweeps through it | sets | unmeasured | - | see ledger |
 | six dancers, Jensen | NEW (built, section 1) | people kit, house face for Jensen | cast | unmeasured | - | see ledger |
+| section 2 cast: three senators, eight staff, turned hat | NEW (built, Sam Y 5 Dec) | people kit | cast | spent (in the 10.5% so far) | ledger | see ledger |
+| side camera along the carpet (shot 2), front camera on the dancers (shot 3) | KNOWN (nvidia_swoop camera path) | 3D set, camera beside the carpet | board | 0.5 | this film's chats | - |
+| skip down the carpet | NEW (no skip gait in the kit; moves.GAITS has stroll to sprint) | both feet leave the ground, hop on each step | learn | in learn 3.6 | ledger, film's chats | - |
+| arms round two senators' shoulders | NEW (contact between people; held3d hands-on-target method) | hands on both shoulders, each body pulled in | learn | in learn 3.6 | - | - |
+| big theatrical jump, small leap, landing | NEW (weight: knees bend on landing) | the dire wolves' leap and land is the only one in the kit | learn | in learn 3.6 | - | - |
+| majestic bow, arm sweep | NEW ("deep bow": nothing fits) | bow from the hips, turned 35 degrees to us | learn | in learn 3.6 | - | - |
+| "revered": arms up, eyes up | KNOWN (section 1's V on "year") | - | moves | in moves 2.4 | - | - |
+| staff cheering: phones up, clapping, fist up, arms up | KNOWN parts (phone reading, hands up, palms together) + NEW (clapping motion, fist punch) | 20-odd people at 6-10 m | learn | in learn 3.6 | - | - |
+| senators: arms folded, hands on hips, stiff | KNOWN (pose gallery; hips by the check only) | - | moves | in moves 2.4 | - | - |
+| dancers' soulful dance | NEW (section 1's routine is the brisk one) | half-time sway, floating arms | learn | in learn 3.6 | - | - |
+Forecast (rule 24, `ledger.py estimate huangderful 27`): 10.5% spent; section 2 about 14.1% more (plan 2.4, learn 3.6, board 0.5, moves 2.4, pre-flight 0.5, animatic 1.3, notes 2.4, final 1) from this film's own chats (1.3-3.0% each); scene 1's remaining rounds about 2.4%. The film comes to about 27% of a week, over the 15% aim: six new moves. Told to Sam.
 
 ## The world (rule 1): the set in metres is `source/nvidia_swoop.py` (doors at x 0, z 0; the boulevard runs to z 60)
 Rehearsal clips sent: none: section 1 was built before the process; its round-1 clip stands in for them.
@@ -57,6 +64,14 @@ Shot board sent: (rule 11; recorded by rough.py)
 | 20 | note 14: real clumps of snow on the boulevard | yes |
 | 21 | Planning: the acting list, one row per line (rule 74) | done |
 | 22 | Planning: the film's code opens with its MAP (rule 61) | done |
+| 23 | Section 2 (Sam, 4 Dec): seen from the side of the boulevard, Jensen skips merrily down it as the snow falls | planned (shot 2) |
+| 24 | Section 2: displeased senators by the boulevard; he skips between them and happily puts his arms round them for their part of the line | planned (shot 2, 14.3-16.4 s) |
+| 25 | Section 2: a big theatrical jump forward on to a large cheering crowd of his staff (the news photos of his return) | planned (shot 2, 16.4-18.0 s) |
+| 26 | Section 2: he leaps in front of them and bows majestically, turned so the camera sees the whole move (not side on) | planned (shot 2, 18.0-19.1 s, turned 35 degrees to us) |
+| 27 | Section 2: "revered": arms up, eyes up to the sky | planned (shot 2, 19.1-20.6 s) |
+| 28 | Section 2: cut to the dancers in a new soulful Christmassy dance on the choir's "ah" (Sam's answer 2: about 3 s, 20.6-23.6 s) | planned (shot 3) |
+| 29 | Section 2: the senators and the staff keep their eyes on Jensen all the time | planned (eye targets on Jensen every frame) |
+| 30 | Section 2: camera beside the boulevard, one long sideways move (Sam Y, 5 Dec) | planned (shot 2) |
 
 ## Shots and the acting list (rule 74; feelings and gestures from guides/acting-set.md)
 | line | who | shot and why | face | body | lands on |
@@ -68,8 +83,25 @@ Shot board sent: (rule 11; recorded by rough.py)
 | 1 | Jensen | 1 | proud, big, brows up, head back | both arms up into a big V, chest up, hands shimmer on the held note, then down to a wide finish | "year" (10.7-11.75 s) |
 | 1 | six dancers | 1 | proud, big or nearly (each her own), small open smile | the routine on the beat, a sway from the feet each beat; arms burst up as the doors open; Mei and Yan turn to watch Jensen arrive (7.3-9.4 s) | each beat; the doors (6.5 s) |
 
+| 2 "With congressional hearings," | Jensen | 2: the side camera slides along with him (Sam Y) | proud, big | turns from the doors' end and skips down the carpet, arms swinging high and loose | "With" (13.8 s) |
+| 2 | Jensen | 2 | proud, big; looks from one senator to the other | skips into the gap between Barlow and Dunmore and throws an arm round each one's shoulders | "congressional" (14.3 s) |
+| 2 | Jensen | 2 | proud, big | a squeeze and a sway, both senators pulled in, his head tilts to Barlow | "hearings" (15.2 s) |
+| 2 | Barlow | 2 | irritated, big (Sam: "angry, or at least displeased"); eyes on Jensen | stands stiff, arms at his sides; when hugged, leans away from Jensen and rocks with the sway, no help given | "congressional" (14.3 s) |
+| 2 | Dunmore | 2 | irritated, big; eyes on Jensen | arms folded (passed pose); squeezed, they stay folded; a short glare up at him | "hearings" (15.2 s) |
+| 2 | Whitcombe | 2 | irritated, middle; eyes on Jensen | hands on hips (passed pose, by the check only: looked at by eye before use); her head turns to follow him past | "the" (16.4 s) |
+| 2 "the employees cheering," | Jensen | 2 | proud, big, brows up | lets go, two quick steps, a big theatrical jump forward (legs split, arms flung out), lands with knees bent and rises | "the" (16.4 s), lands 17.0 s |
+| 2 | Jensen | 2 | proud, big | skips on toward the staff, arms open to them | "cheering" (17.4 s) |
+| 2 | eight-plus staff | 2 | proud, big or middle, each their own (no cheering face in the passed set: proud with the mouth open, as singing) ; eyes on Jensen | cheering as in the news photos: phones held up filming him, clapping, a fist punched up, both arms up; each starts on their own beat | "employees" (16.5 s) |
+| 2 "you will be revered!" | Jensen | 2 | proud, big | a small leap in front of the staff, lands, then a slow majestic bow, one arm sweeping across his body, turned about 35 degrees to the camera so the whole bow is seen | "you" (18.0 s), bow "be" (18.8 s) |
+| 2 | Jensen | 2 | proud, big; eyes and head up to the sky | rises from the bow, both arms up and out (section 1's V, held), chest up | "revered" (19.1-20.6 s) |
+| 2 | staff | 2 | proud, big; eyes on Jensen | the cheer peaks as he rises: phones higher, arms up | "revered" (19.1 s) |
+| 2 | senators (behind, small) | 2 | irritated; eyes on Jensen | stay where he left them; Barlow brushes off his shoulder | "revered" (19.1 s) |
+| 3 "It's the most Huang-derful time..." (Jensen heard, not seen) | six dancers | 3: cut to the dancers at the doors (Sam's answer 2: about 3 s) | sincere, middle (a soft, warm smile; lids a touch lowered) | a new slow dance on the choir's long "ah": half-time sway, arms rise and float down like candle flames, heads tilt, a slow turn of the wrists; each a touch off the others | "It's" (20.7 s), "most" (21.4 s) |
+
 Acting notes sent to Sam: 4 Dec 2026 (in the reply with the section 1 rough clip)
 Crowd variety offered to Sam: 4 Dec 2026 (each dancer a touch off the beat, bigger or smaller moves, her own sway and smile, two turn to watch Jensen)
+Acting notes sent to Sam: 5 Dec 2026 (section 2, shots 2 and 3, every person; in the plan reply)
+Crowd variety offered to Sam: 5 Dec 2026 (section 2: staff each cheer their own way and beat, some bounce; senators each cross their own way; dancers off each other's timing, two eyes closed; his answer is question 2)
 
 ## Next line (Sam, 4 Dec: plan only; do not build until section 1 has been through the whole process)
 - Seen from the side of the boulevard; Jensen merrily skips down it as the snow falls.
@@ -79,6 +111,24 @@ Crowd variety offered to Sam: 4 Dec 2026 (each dancer a touch off the beat, bigg
 - "revered": he raises his arms theatrically, eyes up to the sky.
 - Cut to the Chinese ladies dancing in a new soulful Christmassy way on the music's "ding dong" and angelic "ah".
 - The senators and the employees keep their eyes on Jensen all the time.
+
+## Section 2 staging (5 Dec plan; metres in the set: doors at z 0, red carpet x -2.6..2.6, grey edges to 3.6, lamp posts x 7.4 at z 10, 18, 26)
+Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); shot 2 runs 13.8-20.6 s, shot 3 20.6-23.6 s.
+- **Shot 2 (6.8 s), one unbroken sideways move (Sam Y):** camera on the sign's side of the carpet (x -5.0, 1.6 m up),
+  2.5 m ahead of Jensen along the carpet, aimed back across it at him (about 20-30 degrees back towards the doors), so
+  he is seen three-quarter from the front and moves left to right; it slides from z 8.5 to z 19.0 (eased in and out,
+  about 1.5 m/s), slowing to a stop on "revered". Behind him at the start: the doors and the six dancers.
+- Jensen: (0, 6.0) at 13.8 (section 1's place), skips +z; between Barlow (1.0, 9.4) and Dunmore (1.0, 10.5) at 14.3,
+  arms round both to 15.9; run-up to (0.2, 11.5) at 16.4; jump to (0, 14.0), lands 17.0; skips to (0, 15.4) by 17.8;
+  small leap to (-0.2, 16.3) at 18.4; bow 18.4-19.1 facing +z turned 35 degrees to the camera; "revered" 19.1-20.6.
+- Senators on the far half of the carpet in a row: Barlow (1.0, 9.4), Dunmore (1.0, 10.5), Whitcombe (1.6, 12.4).
+- Staff: a deep bank on the far side, x 1.6 to 5.5, z 13 to 21, three staggered rows, facing the carpet and turned to
+  Jensen. Eight cast-sheet members plus the crowd tool for the rest (number: Sam's question).
+- **Shot 3 (3.0 s):** cut to the six dancers in a gentle arc across the doorway (z 2 to 3.5), camera in front at 1.6 m,
+  about 5 m back, a slow push in (0.3 m/s, eased). Jensen is not in this shot (he is down the carpet); his voice sings
+  line 3 over it; the sing-along words carry on. The choir's "ding dong" (25.3 s) falls after this shot ends.
+- Needs from scene 1's work: its set and film files (merge first). Voice: `music/parody-chorus/parody-chorus-voice-only.m4a`
+  is the voice track (`ffmpeg -i ... -ac 1 -ar 44100 /tmp/w/out-voice.wav`); loudness checked against the word times.
 
 ## References as checklists (guides/satire.md)
 | reference | what it shows | ours matches? |
