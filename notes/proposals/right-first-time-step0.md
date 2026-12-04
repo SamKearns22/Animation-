@@ -192,3 +192,13 @@ pre-flight instead of staying silent (seenchecks, cover_name), turning several M
   to wait for Sam's word.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.6% of a week (2026-12-04)
+
+## Where things stand (4 Dec, chat 7: handover only, at Sam's word "Please write me a handover for this job")
+- Rules that bite next: 30 (a note given twice: find why first), 95 (drawn frames kept between chats), Right first time point 3 (look full and phone size as each piece is made).
+- Done: chat 7 did no drawing work (waited for Sam, then this handover). Main line merged in; cost 0.13 USD recorded (process).
+- Next (Opus, high; building new): the ~6-dot nose speck in the side-on arm-across-face pose (views_d over_head_mask), then items 2-4 of limit 2: contact shown on the picture; two hands staggered; which side. One item at a time, full and phone size, finished films 0 dots against a clean main line, kit tests as the seed says.
+- Needs Sam: (1) after the arms, make the next film and count his notes before the rest (my pick Y). (2) The next chat: this chat is the 8th in a row and the app will not let it open a 9th, so Sam starts it (one line, given in the message).
+- Read: CLAUDE.md; guides/job-packs.md "A tool job"; this file's "Step 1, limit 2", "Would each remaining note happen again now?", the chat 6 resumed State, and this section.
+- Open rule requests: none new.
+- Branches the start listed, named not merged (log, settings or test frames only): frames/dwpd-test (DWP'd test frames, another chat's), claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc.
+- For Claude: start with `handover.py start session_01U3pKQy5HZMjo6BUc3pCTNV --film right-first-time --notes notes/proposals/right-first-time-step0.md`; faces, eyes and move sizes stay with the other account's acting work.
