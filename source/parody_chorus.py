@@ -43,7 +43,14 @@ for a, t in lines:
     a = a.copy(); a[:int(.03*SR)] *= np.linspace(0, 1, int(.03*SR)); a[-int(.08*SR):] *= np.linspace(1, 0, int(.08*SR))
     voice[i:i + n] += a
 voice *= 0.9 / max(1e-9, np.abs(voice).max())
-mix = k * 0.62 + voice[:, None] * 0.95
+# duck the music while the voice is present, so the words sit on top
+from scipy.ndimage import uniform_filter1d, maximum_filter1d
+act = (uniform_filter1d(np.abs(voice), int(.05 * SR)) > 0.01).astype(float)
+act = uniform_filter1d(maximum_filter1d(act, int(.3 * SR)), int(.25 * SR))
+gain = 0.5 - 0.34 * act                       # 0.5 alone, 0.16 under the voice
+mix = k * gain[:, None] + voice[:, None] * 1.0
 mix /= max(1, np.abs(mix).max() / 0.97)
+CUT = int(5.0 * SR)                           # drop the silent lead-in (music starts at 5.1 s)
+mix, voice = mix[CUT:], voice[CUT:]
 sf.write(OUT + "-mix.wav", mix, SR); sf.write(OUT + "-voice.wav", voice, SR)
 print([(round(t, 2), round(t + len(a) / SR, 2)) for a, t in lines])
