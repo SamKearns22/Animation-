@@ -1,0 +1,19 @@
+# Huang-derful (Christmas musical parody) — notes
+
+## Where things stand (4 Dec, chat cse_01J1JB7VmpKQwcG7WFXtgszU, Sonnet)
+- Parody first chorus mixed over the Andy Williams backing track: `music/parody-chorus/` (m4a mix, voice only, `choir-times.md`; code `source/parody_chorus.py`). Silent 5 s lead-in removed: Sam's singing starts at 6.6 s ("most" on 7.2 s), line 2 at 13.6 s, line 3 at 20.7 s.
+- Section 1 built: `source/nvidia_swoop.py` (2D inked set, camera swoop, doors burst at 6.5 s), `source/huangderful.py` (dancers, Huang, sing-along with bouncing ball, title), people file `story/huangderful-people.txt`. Latest cut: `animations/drafts/huang-derful-section1-v2.mp4`.
+- Render: `python3 source/huangderful.py OUTDIR 30 27` needs `/tmp/w/out-voice.wav` (re-make with `source/parody_chorus.py`; the converted wavs came from Sam's uploads, see that file's header). About 6 min.
+- Not done this chat (said so to Sam): the acting guides / acting list (rule 74), crowd-variety offer (rule 94), cast-sheet critique, animatic offer rules. Built outside the film pipeline.
+- Faults left: dancing is arm-led, foot lift only; canopy underside plain; the video itself was never watched, only still frames.
+
+## Sam's notes, 4 Dec (round 1 on the second cut) — all to do
+1. **FIRST: check whether the acting guides just built (guides/acting-set.md, source/actingset.py, rule 74 "acting notes") are really implemented in this project, and do NOT proceed with anything else until they are.** Report to Sam in plain words what was found.
+2. The boulevard (the path) to the building: keep it clear of everything except little tufts of snow. Remove the red carpet, candy canes, lamp posts, snowmen, presents from the path.
+3. The red-and-white candy canes are placed strangely: re-place them sensibly (not scattered/pole-like) or drop them.
+4. Camera: get closer to Jensen and the dancers; they are a bit far away in the final shot.
+5. Jensen (Huang) isn't looking entirely happy: make him clearly happy, joyful, Christmassy at all times.
+6. The six dancers: a bit more of a smile; a bit more sway, swaying back and forth.
+7. Stop the cut at the end of Jensen's first line (after "year", about 11.7 s); Sam will do something else after.
+8. Jensen is ACTING (not dancing): even coming out with arms wide he must not be static; he plays the leading man in a musical (use the acting guides).
+Earlier standing asks: 2D inked satire look; California (grass patches among snow); NVIDIA logo big above doors; camera at the dancers' eye level (done); title "Huang-derful".
