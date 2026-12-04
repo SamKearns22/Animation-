@@ -6,3 +6,6 @@
 ### 2026-12-04T10:49:29
 Currently the dialogue is drowned out by the backing music. Please can you rebalance so that the dialogue cuts over the backing music appropriately? Could you also remove the beat of silence at the beginning?
 
+### 2026-12-04T10:51:37
+Is there anything you can do to improve the audio warble and static of my singing voice? You can really hear how it's been filmed through an iPhone.
+
