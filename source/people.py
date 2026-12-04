@@ -256,6 +256,11 @@ SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)
 # a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
 BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5',
               'protest-tiers')   # films before the solid bob (2 Dec) keep their old bobs
+# Right first time, limit 1 (4 Dec): a new film's arms join the shoulder as one part (limbs.ONE_LINE: no faded V
+# where the arm's line came in over the body); films with a people file before then keep their drawing (DWP'd is in
+# Sam's review; Huang, a new film, takes it)
+BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
+                   'patriots5', 'protest-tiers')
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1007,6 +1012,9 @@ def load(film):
         for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
             if sp.get('kit_face', {}).get('hair') == 'bob':
                 sp['kit_face']['hair_solid'] = True
+    if film not in BEFORE_ONE_LINE:               # limbs.ONE_LINE: the shoulder join as one part (new films)
+        for sp in out.values():
+            sp['one_line'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
@@ -1064,7 +1072,7 @@ def turned():
     import people_famous as PF
     return {'robe': dict(back=PP.robe_back), 'officer': dict(back=PP.officer_back), 'open shirt': dict(back=None),
             'crucifix': dict(back=None), 'lanyard': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
-            'open collar': dict(back=None, own={'three': PP.collar_three}), 'flowers': dict(back=PP.flowers_torso),
+            'open collar': dict(back=None, own={'three': PP.collar_three, 'side': PP.collar_side}), 'flowers': dict(back=PP.flowers_torso),
             'crest': dict(back=None), 'skirt': dict(back=PP.skirt_torso), 'palms': dict(back=PP.palms_torso),
             'biker': dict(back=PP.biker_back), 'unicorn': dict(back=None),
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
@@ -1084,6 +1092,12 @@ def pieces(sp):
 WORN_OVER = ('headphones',)   # props that sit on the clothes (her unicorn print was drawn over her headphones)
 
 
+def NEW_ONLY():
+    """Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones)."""
+    import people_parts as PP
+    return (PP.collar_side,)
+
+
 TURNED_ON = True     # replicate turns the new turned pieces off to score a frame against the film (as PT.ON)
 FILM_TURNED = set()  # pieces the film being replicated draws turned itself (its own body props): left to it
 DREW = []            # the turned pieces drawn (replicate: a frame with any is scored again without them)
@@ -1098,13 +1112,15 @@ def kit_torso_view(img, p, sp, view, seated=False):
             continue
         DREW.append(e)
         own = tv[e].get('own', {}).get(view)
+        if own in NEW_ONLY() and not sp.get('one_line'):   # a film made before it keeps its old drawing
+            own = None
         if own:
-            own(img, p, sp, 0.0)
+            _draw_piece(e, own, img, p, sp, 0.0)
             continue
         if view in ('three', 'side'):
-            _extras()[e][1](img, V.WrapPen(img, p, sp, view, seated), sp, 0.0)
+            _draw_piece(e, _extras()[e][1], img, V.WrapPen(img, p, sp, view, seated), sp, 0.0)
         if tv[e]['back'] and view in ('three_back', 'back', 'side'):
-            tv[e]['back'](img, V.WrapPen(img, p, sp, view, seated, face='back'), sp, 0.0)
+            _draw_piece(e, tv[e]['back'], img, V.WrapPen(img, p, sp, view, seated, face='back'), sp, 0.0)
 
 
 def _head_parts():
@@ -1179,7 +1195,29 @@ def kit_torso(img, p, sp, t):
     for e in pieces(sp):
         if e == 'open collar' and sp.get('neck_redrawn'):
             continue
-        ex[e][1](img, p, sp, t)
+        _draw_piece(e, ex[e][1], img, p, sp, t)
+
+
+PRINTS = ('workwear', 'flowers', 'palms', 'unicorn')   # prints ON the clothes: never over the shirt, collar or skin
+
+
+def _draw_piece(e, fn, img, p, sp, t):
+    """One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept
+    off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its
+    coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first
+    fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar."""
+    base = getattr(p, 'base', p)                # a WrapPen: the torso's own pen, which keeps the record
+    cov = getattr(base, 'covered', None) if sp.get('one_line') else None
+    if cov is None:
+        return fn(img, p, sp, t)
+    if e not in PRINTS:                         # a piece laid on the cloth (the open collar): it joins the record
+        rec = getattr(p, 'pen', p)
+        with rec.cover(started=True):
+            fn(img, p, sp, t)
+        base.covered = cov | rec.covered
+        return
+    import people_parts as PP
+    PP.on_layer(img, p, lambda d: fn(img, d, sp, t), lambda a: ~cov)
 
 
 def faults(cast):
