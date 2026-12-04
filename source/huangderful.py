@@ -177,33 +177,28 @@ def huang_state(t):
     return 0.0, z, j, m, face
 
 def santa_hat(img, x, neck_y, s, bounce=0.0):
-    """A Santa hat drawn the way cartoons draw one (Sam, 4 Dec, note 16: the first was "a massive red lump"). What makes it
-    read as a hat: a soft crown that TAPERS to a peak (never a box), a tip that flops over one side and hangs down beside
-    the head, a thick fluffy band that follows the forehead, a pompom, a fold line and a shadow under the band. It sits
-    on the head: the crown is wider than his hair at every height (hair: about 92 px each side 46 px above the band,
-    70 at 100, top 116 above, at 1.0 scale), so no hair shows over or beside it."""
+    """A Santa hat measured from a real photo of a man wearing one (Sam, 4 Dec, note 16: two drawings were wrong). What the photo
+    shows: the hat is SMALL and snug (the red crown stands only about 0.4 of a head's height above the band), the band is a
+    thick fluffy roll a touch wider than the head, set low on the forehead, the crown is a soft rounded triangle, and the tip
+    folds over to one side with a small pompom at about band height beside the head. No stray lines. The crown stays over
+    his hair at every height (hair: about 92 px each side 46 px above the band, top 116 above, at 1.0 scale)."""
     d = ImageDraw.Draw(img, "RGBA")
-    hx, brim = x, neck_y - 222 * s
-    RED, DARK, LIGHT = (205, 28, 40, 255), (110, 10, 20, 255), (232, 70, 78, 255)
+    hx, brim = x, neck_y - 232 * s
+    RED, DARK = (205, 28, 40, 255), (110, 10, 20, 255)
     FUR, FUR_E = (252, 252, 254, 255), (176, 184, 200, 255)
     P = lambda dx, dy: (hx + dx * s, brim + dy * s)
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))                        # a soft shadow the band throws on the forehead
-    ImageDraw.Draw(sh).rounded_rectangle((hx - 112 * s, brim + 10 * s, hx + 112 * s, brim + 30 * s), 10 * s, fill=(60, 30, 20, 70))
-    img.alpha_composite(sh)
-    crown = [P(-124, 4), P(-120, -45), P(-102, -88), P(-72, -122), P(-30, -146), P(12, -154), P(48, -146), P(80, -118), P(102, -80), P(116, -40), P(124, 4)]
+    fb = bounce * .5 * s                                                   # the pompom swings a little with his bounce
+    crown = [P(-114, -10), P(-113, -48), P(-99, -86), P(-72, -113), P(-38, -130), P(0, -137), P(36, -132), P(70, -118), P(100, -90), P(114, -48), P(114, -10)]
     d.polygon(crown, fill=RED, outline=DARK)
-    fb = bounce * .6 * s                                                   # the tip swings a little with his bounce
-    flop = [P(24, -153), P(84, -146), P(132, -112), P(160, -62), P(172, -4), P(174, 40), P(150, 42), P(146, -2), P(138, -50), P(112, -88), P(66, -116)]
-    flop = [(px_, py_ + fb * (1 if py_ > brim - 40 * s else .3)) for px_, py_ in flop]
+    flop = [P(30, -134), P(82, -126), P(122, -100), P(148, -62), P(154, -26), P(134, -22), P(126, -56), P(102, -84), P(60, -104)]
     d.polygon(flop, fill=RED, outline=DARK)
-    d.line([P(40, -146), P(100, -100), P(130, -52), P(150, 0)], fill=DARK, width=max(1, int(3 * s)), joint="curve")      # the fold
-    d.line([P(-96, -70), P(-62, -108), P(-24, -128)], fill=LIGHT, width=max(1, int(7 * s)), joint="curve")    # a soft highlight
-    pr = 24 * s; px_, py_ = P(162, 52); py_ += fb
-    # the band and the pompom: two passes (a grey rim first, white over it) so the fluffy edge has one clean outline
-    blobs = [(P(-124, 2), 22), (P(-96, 8), 21), (P(-64, 11), 21), (P(-32, 13), 21), (P(0, 14), 21), (P(32, 13), 21), (P(64, 11), 21),
-             (P(96, 8), 21), (P(124, 2), 22), (P(-112, -12), 20), (P(-60, -9), 20), (P(0, -8), 20), (P(60, -9), 20), (P(112, -12), 20)]
-    for pad, col in ((2.5 * s, FUR_E), (0, FUR)):
-        d.rounded_rectangle((hx - 126 * s - pad, brim - 16 * s - pad, hx + 126 * s + pad, brim + 14 * s + pad), 14 * s, fill=col)
+    dip = lambda dx: 20 * (dx / 126.0) ** 2                                # the band curves down round the temples, as it does on a head
+    blobs = [(P(dx, -18 + dip(dx)), 16) for dx in range(-110, 111, 22)] + [(P(dx, 20 + dip(dx)), 17) for dx in range(-110, 111, 22)]
+    top = [P(dx, -20 + dip(dx)) for dx in range(-126, 127, 14)]; bot = [P(dx, 20 + dip(dx)) for dx in range(126, -127, -14)]
+    pr = 25 * s; px_, py_ = P(146, -12); py_ += fb
+    for pad, col in ((2.5 * s, FUR_E), (0, FUR)):                          # two passes: a grey rim, then white over it
+        d.polygon(top + bot, fill=col)
+        d.line(top + [bot[0]] + bot + [top[0]], fill=col, width=int(2 * pad) + 1)
         for (cx_, cy_), r_ in blobs:
             d.ellipse((cx_ - r_ * s - pad, cy_ - r_ * s - pad, cx_ + r_ * s + pad, cy_ + r_ * s + pad), fill=col)
         d.ellipse((px_ - pr - pad, py_ - pr - pad, px_ + pr + pad, py_ + pr + pad), fill=col)
