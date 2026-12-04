@@ -369,6 +369,20 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
               f'and no --redo names the shots that changed: stop now and add --redo SHOT[,SHOT] if only some shots did', flush=True)
     print(f'picture cache: {kept} of {n - first} frames kept (drawn by this code); {n - first - kept} to draw'
           + (f'; shots {list(redo)} drawn again' if redo else ''), flush=True)
+    if ss > 1 and not os.environ.get('NO_SS_TEST'):       # a full-size render's first minute (Sam, 4 Dec, DWP'd: the room and
+        set_ss(1)                                         # the coach vanished at SS 2; Open Wounds had hit it and patched itself)
+        t0 = 1.0 if dur > 1.5 else 0.0
+        a = picture(t0).convert('RGB').resize((108, 192))
+        set_ss(ss)
+        b = picture(t0).convert('RGB').resize((108, 192))
+        set_ss(1)
+        diff = sum(sum(abs(x - y) for x, y in zip(p, q)) / 3 for p, q in zip(a.getdata(), b.getdata())) / (108 * 192)
+        if diff > 10:                                     # the film draws on its own 1080 canvas: SS 2 would push its set off
+            print(f'full-size test: the picture at t={t0:.1f} s changes with the supersample setting (difference {diff:.0f}/255): '
+                  f'this film draws at its own canvas size, so the render uses SS 1 (the film is not wrong, but the setting was)', flush=True)
+            ss = 1
+        else:
+            print(f'full-size test: the picture matches at SS 1 and SS {ss} (difference {diff:.1f}/255)', flush=True)
     redo_set = {i for i in range(n) if shot_of(i / fps) in redo} | lost
     if stamp is None:
         stamp = bool(span) or size[0] < 1080 and size[1] < 1920

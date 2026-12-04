@@ -529,7 +529,7 @@ def house(img, cam, film_or_plan, t=0.0, paint=None, here=None):
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
         paint(layer, cam, space)
         mask = Image.new('L', img.size, 0)
-        ImageDraw.Draw(mask).polygon([(x * B.SS, y * B.SS) for x, y in poly], fill=255)
+        ImageDraw.Draw(mask).polygon([(x * img.width / 1080, y * img.width / 1080) for x, y in poly], fill=255)   # the Cam frame is 1080 wide whatever B.SS is (4 Dec: a 1x canvas at SS 2 pushed the openings off the picture)
         layer.putalpha(ImageChops.multiply(layer.getchannel('A'), mask))
         img.alpha_composite(layer)
     if here is not None:
