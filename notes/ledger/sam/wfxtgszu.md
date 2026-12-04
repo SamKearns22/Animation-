@@ -12,3 +12,6 @@ Is there anything you can do to improve the audio warble and static of my singin
 ### 2026-12-04T10:53:42
 Great, thanks for that. Claude, can you hear the background singers? Would you, if I asked you to, be able to produce characters who are singing along to that background noise?
 
+### 2026-12-04T10:54:35
+So I want you to check for these sounds, because basically throughout my second and third line there are background female voices going ding dong ding ah, and like choral singing, angelic singing, and it would be really good if you were able to pick up when those occurred.
+
