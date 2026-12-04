@@ -10,6 +10,8 @@
 - **For Sam's message:** 1: fixed, cuts to her close-up as she starts, back half way (on "and"). 2: fixed, both hands
   scrunch it. 3: fixed; no spoken "wait" in his take, so he sits up straight in the silent beat after "damaged", then
   leans in a little on "You have cookies?". Hair mark: gone.
+- **Kit tests:** solid_bob passed after bob3d._fill_gaps; the wider run (`kittests.py --touching bob3d.draw`) took
+  over 15 min and was stopped unfinished: run it in the background during the render. Chat 14's app cost: none shown.
 - **Over budget:** past 15% of a week (about 18% before chat 14); told Sam. **Open rule requests:** none.
 - **Branches named (not merged):** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
   claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
