@@ -202,3 +202,39 @@ guards the curve tool).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 8.32% of a week (2026-12-04)
 - Next chat opened: session_01U3pKR2oMidB9eDhjXdWmKW (step 1, limit 1, chat 5; Opus high), from the main line, the Animation- project attached. Cost about 7.50 USD, process work.
+
+## State (4 Dec, step 1 limit 1, chat 5: the ONE backup check on the cast sheet)
+- Start: on the main line (copy was behind; detached to it; own branch claude/rft-step1-chat5 pushed first). Branches
+  the start listed, named, not merged (log or settings files only): claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
+  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o.
+- Built (the proven method, bench_draw.ink, now for every drawing): source/owners.py, every dot knows what painted
+  it (every PIL drawing call replayed on an owner map; a picture laid on another carries its map; a dot painted by
+  an unrecorded laying-on (the solid haircut, the masked arm) gets one PIECE owner, named after the code). Recording
+  moves 0 dots (Huang, five turns). source/onepart.py, the backup: each person in five turns, two faults:
+  LINE INSIDE (a hair shape's own outline with the hair's colour both sides; thin strands and curls under 18 dots
+  across are detail) and NO LINE (two outlined shapes from different parts touching with no line, or an unlined
+  body shape on skin or hair; not counted: a print on cloth, a darker shade of the skin (Blair's nape crease), the
+  face's own details, and any meeting on cloth as dark as the ink, where a line could not show (Huang's T-shirt)).
+  Run by castsheet build and the handover's cast-sheet check, NEW FILMS ONLY (people.BEFORE_ONE_LINE not asked).
+- Calibrated by looking, every cast (9 films): the new film (Huang) clean in all five turns. On the older casts
+  (never asked) it marks the old pen-drawn haircuts' inner lines (the bob's top over its fall: Sam's own note) and
+  Lucia's ponytail edge over her crown (posted film; new films draw hair solid, hair3d). Found and dropped on the way
+  (false alarms, each looked at full size): one maker draws several real parts (two legs, two shoes, a jacket's two
+  fronts), so "same maker" is not one part; a barrister's wig's rolls; prints and camouflage on cloth; Kemi's
+  three-quarter neck edge (it has its line: the zoomed crop hid it; a 6-dot gap at the point, too small to see).
+- Kit test one_part_backup_sees_sams_faults (Huang clean, 0 dots moved by recording; a hair piece inked all round
+  inside Huang's hair caught as a line inside; white showing on Huw's neck in his open collar (Disgraced S1) caught as
+  no line; Huw as drawn clean). Kit tests reaching the change: 2, both green.
+- NOT SEEN (honest gap, in onepart's MAP): a piece the wrong shape but cleanly inked (the Patriot 5's grey box at the
+  neck): that stays the cast sheet's look. The ten old checks are NOT retired yet: the plan retires them after two
+  silent films with this backup in place.
+- Finished films and DWP'd: no drawing code changed (new files, a test, and the two check calls only): 0 dots moved.
+- Picture: notes/learn/one-part/backup-check-what-it-catches.png (paper look; pink rings: what it catches).
+- NEXT (chat 6; Opus high): step 1's limit 2, arms and hands touching things (10 mistakes: P5 7, Open Wounds 2, DWP'd
+  1: arms through heads, reach by contact, hands on bars, hands rest on arms, mirrored arms, which side of a body,
+  paper in the hand). First find the ten notes (notes/archive/patriots5-notes.md has several numbered tables: e.g.
+  its row 17 "make contact with the middle of the window", posed by joint angles; brexit-is-done-notes.md; dwpd-notes.md
+  "paper pass"), then write "how it folds into what we have" like limit 1's section (the tools today: grips.py,
+  handcheck, the reach code), then build one at a time, looked at first. owners.py may help: it can say which piece
+  (an arm) lies over a head.
