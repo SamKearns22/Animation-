@@ -40,7 +40,7 @@ BEAT = HD.BEAT
 CAST = HD.CAST
 
 # --------------------------------------------------------------------------------------- places (metres, on the set)
-SEN = {'barlow': (0.8, 7.5), 'dunmore': (1.17, 8.52), 'whitcombe': (1.7, 9.9)}
+SEN = {'barlow': (0.8, 7.5), 'dunmore': (1.17, 8.52), 'whitcombe': (1.3, 9.5)}      # Sam's note 30: nearer the other two
 SEN_BACK = {'barlow': (0.7, 7.15), 'dunmore': (1.25, 8.85)}     # where they step back to as he lets go
 # Where the arm round them draws them in (the touching tool measured the reach: Barlow's far shoulder was 0.68 m from
 # Jensen's shoulder with the arm reaching 0.61 m; now beside him across the picture, each half a step nearer the lens).
@@ -181,6 +181,20 @@ def jensen(t):
 
 
 # -------------------------------------------------------------------------------------------------------- senators
+def look_at(x, z, tx, tz, B, most=70.0):
+    """(yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone who
+    stands to one side of us but near our line of sight is a turn the drawing snaps to the front view, which reads as
+    looking at the camera; so the body turns at least three-quarter towards them (their side of the picture), and the
+    head and eyes take the rest."""
+    raw = _toward(x, z, tx, tz, B)
+    side = float(np.dot(np.array([tx - x, 0.0, tz - z]), B[0]))      # where they are across the picture (metres)
+    if abs(side) < 0.25:
+        return max(-most, min(most, raw)), 0.0
+    sg = 1.0 if side > 0 else -1.0
+    yaw = sg * max(45.0, min(most, abs(raw)))
+    return yaw, sg * 25.0
+
+
 def _toward(x, z, tx, tz, C):
     """The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz)."""
     d = np.array([tx - x, 0.0, tz - z]); d /= max(1e-6, np.linalg.norm(d))
@@ -207,9 +221,8 @@ def senator(name, t, B):
         j = moves.pose(sp, 'hips')
     else:
         j = V.standing(sp)
-    yaw = 0.0 if hugged else max(-60.0, min(60.0, _toward(x, z, jx, jz, B)))
-    look = max(-1.0, min(1.0, _toward(x, z, jx, jz, B) / 60.0 - yaw / 60.0))
-    face['head_turn'] = 30 * look
+    yaw, turn = (0.0, 0.0) if hugged else look_at(x, z, jx, jz, B, 60.0)
+    face['head_turn'] = turn
     if hugged:                       # held in the hug they sway WITH him (his arm holds them), Barlow stiffly
         j['_sway'] = hug_sway(t) - (1.5 if name == 'barlow' else 0.0)
         face['head_turn'] = 22 if name == 'barlow' else -22         # glaring at him
@@ -257,15 +270,15 @@ def staff(i, t, B):
         V.arm_to(j, 'R', (sh[0] - 40, sh[1] - 120 * peak, sh[2] + 220), 'down', 'grip')
     if i in BOUNCE:
         j['bob'] = -18 * abs(math.sin(math.pi * tb))
-    yaw = max(-70.0, min(70.0, _toward(x, z, jx, jz, B)))
+    yaw, turn = look_at(x, z, jx, jz, B)
     face = dict(AS.feeling('proud', 'big' if i % 3 else 'clear'), blink=1.0 if ((t + i * .9) % 3.3) < .12 else 0.0)
-    face['head_turn'] = 30 * max(-1.0, min(1.0, (_toward(x, z, jx, jz, B) - yaw) / 60.0))
+    face['head_turn'] = turn
     mouth = 'v:O' if kind in ('arms', 'fist') and (int(tb) % 2 == 0) else 'v:E'    # cheering
     return x, z, j, face, yaw, mouth, kind == 'phone'
 
 
 # ---------------------------------------------------------------------------------------------- shot 3: the dancers
-ARC = [(-1.75, 3.0), (-1.15, 2.4), (-0.55, 2.05), (0.55, 2.05), (1.15, 2.4), (1.75, 3.0)]   # Sam's 3: a gentle curve
+ARC = [(-1.75, 2.0), (-1.15, 2.6), (-0.55, 3.2), (0.55, 3.2), (1.15, 2.6), (1.75, 2.0)]   # Sam's note 29: a chevron pointing at us
 LENS = {2: 2.2, 3: 1.4}      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
 F0 = NS.F
 
@@ -388,6 +401,13 @@ def hook(t, C, B):
                 nearest = min(it2[0] for it2 in items if it2 is not it)
                 if TC.on_top(it[0], nearest):
                     items.append((nearest - 0.05, "custom", TC.hand_over(out['tile'], me, 'LR')))
+        for idx, (name, dx, dz, mir) in enumerate(HD.DANCERS):     # the six still dancing at the doors behind him
+            fy = _toward(dx, dz, dx, dz + 1.0, B)                    # (they had vanished from shot 2)
+            dface = dict(AS.feeling('proud', HD.SMILE[name]), blink=1.0 if ((t + idx * .7) % 3.4) < .12 else 0.0)
+            it = item(CAST[name], name, dx, dz, HD.dancer_pose(CAST[name], name, t, mir, idx % 3), 'v:etc', C, B, t,
+                      fy, dface)
+            if it:
+                items.append(it)
         for i in range(len(STAFF)):
             x, z, j, face, yaw, mouth, ph = staff(i, t, B)
             it = item(staff_sp(i), f'staff{i}', x, z, j, mouth, C, B, t, yaw, face, phone=ph)
@@ -406,7 +426,7 @@ def people_at(t):
     if t >= T3:
         return [(n, x, z) for n, (x, z) in zip(('xia', 'lin', 'mei', 'yan', 'jing', 'hua'), ARC)]
     x, z = _path(t)
-    out = [('huang', x, z)]
+    out = [('huang', x, z)] + [(n, dx, dz) for n, dx, dz, _ in HD.DANCERS]
     for name in SEN:
         out.append((name,) + tuple(senator(name, t, _CHECK_B)[:2]))     # where they really stand (pulled in)
     out += [(f'staff{i}', SIDE * x_, z_) for i, (x_, z_) in enumerate(STAFF)]
