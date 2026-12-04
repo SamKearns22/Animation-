@@ -27,3 +27,15 @@ There are also popping issues with the decorations over the door. Sometimes they
 ### 2026-12-04T13:21:53
 open a new chat to begin work on the next section of film.
 
+### 2026-12-04T13:34:07
+We're so close. Let's zoom in a little closer so that it ends with a perfect triangle of Huang and dancers right before us.
+
+Otherwise:
+
+Clipping issue (picture one)
+
+Numerous pop-ins in circled area (picture 2) during the sweep in.
+
+Can you consider how to develop a more advanced tool to spot pop-ins in a video so I do not have to mention them to you?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
