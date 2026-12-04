@@ -157,7 +157,7 @@ def _checked(t):
 
 
 NOT_DRAWING = ('kittests', 'handover', 'ledger', 'propose', 'branches', 'plainwords', 'override', 'page', 'maps',
-               'freeze', 'finish', 'seeing', 'critique', 'nametest', 'chainguard', 'cost', 'check_audit')
+               'freeze', 'finish', 'seeing', 'critique', 'nametest', 'chainguard', 'cost', 'check_audit', 'framestore')
 
 
 def _code_print():
@@ -340,6 +340,8 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     cache = os.path.join(os.environ.get('FILM_CACHE', os.path.expanduser('~/.cache/filmcache')),
                          f'{name}-{size[0]}x{size[1]}-ss{ss}')
     os.makedirs(cache, exist_ok=True)
+    import framestore                             # Sam's Y, 4 Dec: a fresh machine fetches the film's kept frames first
+    framestore.fetch(cache, name)
     n = int(round(dur * fps))
     first = 0
     if span:
@@ -437,6 +439,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')
     print(f'done: {out} ({os.path.getsize(out) / 1e6:.2f} MB)', flush=True)
+    framestore.save(cache, name)                  # kept online for the next chat's machine (framestore.py)
 
 
 def print_subtitles(caption_at, end, fps):
