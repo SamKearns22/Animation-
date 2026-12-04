@@ -14,3 +14,9 @@ Is this job going as intended so far? Do you think that the switch from checks a
 ### 2026-12-04T08:17:43
 Another account is already running an entirely new system on acting and facial expressions so do not worry about that.
 
+### 2026-12-04T08:18:22
+List the notes left to fix.
+
+### 2026-12-04T08:20:48
+The sitting kit should have fixed some of these such as May's bum and the lap problem -- please investigate whether fixes already exist for the remaining notes before continuing. Ask whether the mistake would be repeated as things are now.
+
