@@ -1849,7 +1849,7 @@ def side_brow_stops_at_the_temple():
     the eye where the man's goes 0.45). Her brow's outer end sat at the very edge of the head (90 degrees round the
     ring); turnhead.SIDE_END now stops a side-on brow at 58 degrees (the man's was 57, unchanged). Passes when, side
     on at close size, the brow's back end is no more than 0.8 of the eye's width behind the eye's back edge, for Lucia
-    (Grand Theft Autism) and the test man; the man's brow is where it was (1308 dots: no more than 3 off)."""
+    (Grand Theft Autism) and the test man; the man's brow is where it was (0.45 eye widths, within 0.05; measured in eye widths, not dots, which move with the run)."""
     import numpy as np
     FR = _facerange()
 
@@ -1858,13 +1858,13 @@ def side_brow_stops_at_the_temple():
         xs = np.nonzero(d.any(0))[0]
         return xs.min(), xs.max()
     bad, nums = [], []
-    for who, film, c, keep in (('Lucia', 'grand-theft-autism', 'lucia', None), ('man', 'disgraced', 'journalist', 1308)):
+    for who, film, c, keep in (('Lucia', 'grand-theft-autism', 'lucia', None), ('man', 'disgraced', 'journalist', 0.45)):
         sp = FR.person(film, c)
         r = FR.head_at(sp, 480, None, 'side')
         b0, _ = span(r, FR.head_at(sp, 480, dict(brow_up=0.05), 'side'))
         e0, e1 = span(r, FR.head_at(sp, 480, dict(lid4=0.6), 'side'))
         behind = (e0 - b0) / max(1, e1 - e0)
         nums.append(f'{who}: brow ends {behind:.2f} eye widths behind the eye (brow at {b0})')
-        if behind > 0.8 or (keep and abs(b0 - keep) > 3):
+        if behind > 0.8 or (keep and abs(behind - keep) > 0.05):
             bad.append(nums[-1])
     return not bad, '; '.join(bad or nums)
