@@ -12,7 +12,7 @@ def clean(v):
     """Soften the phone's patchy highs, tame the bursts, add a little room so it blends with the band."""
     sf.write("/tmp/_c.wav", v, SR)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_c.wav", "-af",
-        "highpass=f=90,equalizer=f=350:t=q:w=1.2:g=-2.5,lowpass=f=6500:p=4,"
+        "highpass=f=90,equalizer=f=350:t=q:w=1.2:g=-2.5,lowpass=f=6500:p=2,lowpass=f=6500:p=2,"
         "adeclick=w=25:o=75,deesser=i=0.4:f=0.5,"
         "acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=4", "/tmp/_d.wav"], check=True)
     d = load("/tmp/_d.wav")
