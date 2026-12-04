@@ -277,19 +277,17 @@ def present(x, z, w, h, c, rib=(250, 214, 80), y0=0.0):
     S += box(x - w / 2 - .01, x + w / 2 + .01, y0 + h * .45, y0 + h * .45 + .16, z - .1, z + .1, rib)
     S += box(x - .22, x + .22, y0 + h, y0 + h + .22, z - .05, z + .05, rib)
     return S
-def glade(cx, cz, r=4.4, n=8):
-    """A pleasant ring of small trees round a snowman and a heap of presents (Sam, 5 Dec: the forecourt was too busy). The
-    ring is open towards the path and the camera, so the glade can be seen into; the snowman stands in the middle and the
-    heap of presents lies towards the opening."""
+def glade(cx, cz, r=4.4, n=10):
+    """A half circle of trees round a snowman and a heap of presents (Sam, 5 Dec): the arc stands on the far side, away from
+    the camera, so the whole glade is open to the path and can be seen into. The snowman stands in the middle, the heap of
+    presents in front of him."""
     S = []
-    gap = 1 if cx < 0 else 3                                  # which tree is left out: the one facing the path and the camera
-    ga = 2 * math.pi * gap / n; gx, gz = math.cos(ga), math.sin(ga)
     for k in range(n):
-        if k == gap: continue
         a = 2 * math.pi * k / n
+        if math.sin(a) > .2: continue                         # keep only the far half
         S += tree(cx + r * math.cos(a), cz + r * math.sin(a), 5.2)
-    S += tree_pile(cx + gx * 1.7, cz + gz * 1.7, 1 if cx < 0 else -1)
-    S += snowman(cx - gx * .6, cz - gz * .6)
+    S += tree_pile(cx, cz + 1.3, 1 if cx < 0 else -1)
+    S += snowman(cx, cz - .8)
     return S
 def tree_pile(x, z, flip):
     """Presents heaped at the foot of a tree: a big one, a medium one beside it, a small one on top (a deliberate group)."""
@@ -343,13 +341,13 @@ def more_decor():
             x = i * 4 + .5 + m; l = .5 + .4 * ((i + m) % 3)
             S.append(tinsel((x, 13.6, .15), (x, 13.6 - l, .15), 0, (210, 230, 255), 2, thick=2))
             S.append(("dot", np.array([x, 13.6 - l, .15]), (200, 230, 255), .08))
-    for i, x in enumerate((-30, -22, -16, 16, 22, 30)):    # giant baubles hanging on the glass
+    for i, x in enumerate((-30, -26.5, -16, 16, 26.5, 30)):    # giant baubles hanging on the glass
         S.append(("ball", np.array([x, 9.5 - (i % 2) * 2, .3]), [(205, 28, 40), (230, 190, 60), (40, 130, 200)][i % 3], 1.2))
         S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
     # giant wreath and bow over the door
     S.append(("ring", np.array([0, 4.2, .12]), (28, 130, 60), .7)); S.append(("ball", np.array([0, 3.5, .2]), (205, 28, 40), .18))
-    S += snowwoman(-16.8, 23.2)                    # beside the NVIDIA sign, on its left (Sam, 5 Dec)
-    S += glade(-18.5, 33.0) + glade(18.5, 33.0)       # one matched glade each side: a ring of trees round a snowman and a heap of presents
+    S += snowwoman(-15.9, 22.0)                    # beside the NVIDIA sign, on its left (Sam, 5 Dec)
+    S += glade(-23.0, 28.0) + glade(23.0, 28.0)       # one matched glade each side: a ring of trees round a snowman and a heap of presents
     for x in (-2.4, 2.4):                          # trees at the door edge
         pass
     return S
