@@ -43,6 +43,20 @@
    "stage": "process",
    "account": "C",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "D44q3JrY",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR1zcMfuTypD44q3JrY",
+   "src": "app",
+   "usd": 7.5,
+   "cost": 2.05,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
   }
  ],
  "checks": {},
@@ -50,6 +64,10 @@
   {
    "date": "2026-12-04",
    "spent": 4.08
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 8.32
   }
  ]
 }

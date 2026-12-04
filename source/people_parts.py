@@ -378,11 +378,15 @@ def _front_head(img, p, sp, t, hx, hy):
             sgn = 1 if rng.random() < 0.5 else -1
             u, v = sgn * rng.uniform(L['nw'] * 0.4, L['ecx'] + 0.04), rng.uniform(L['eye_y'] + 0.08, L['nose_y'])
             p.poly(oval(*FF.lines(u, v), 2.0, 2.0, 6), dk(skin, 0.74), None)
+    # Lashes ride ON the upper lid wherever it is ('lid', faces.eye): asked for (DWP'd chat 7, Sam, 3 Dec: "2 stray
+    # black lines above her eyes": the fixed-height flicks floated over a heavy lid), and for every new film
+    # (people.load stamps 'one_line'; right first time, limit 1, chat 4), so no lash can float off its lid.
+    lid_lash = fc.get('lashes') == 'lid' or bool(fc.get('lashes') and sp.get('one_line'))
     FA.eyes(p, FF.eyes, L, dict(sp, lid4=sp.get('lid4', 0.22 - 0.2 * up), gaze_dy=gaze(L, eyes_dy(sp)), look=FO.look(sp)), fc['iris'], dk(skin, 0.8),
-            liner=2.6, lashes='lid' if fc.get('lashes') == 'lid' else False,
+            liner=2.6, lashes='lid' if lid_lash else False,
             wide=max(0.0, min(1.0, sp.get('wide', 0.0))))     # acting learning, chat 2: the stare was ignored here
     smile_crease(p, FF.eyes, L, sp.get('squint', 0.0), skin)
-    if fc.get('lashes') and fc.get('lashes') != 'lid':                                      # GTA (Lucia): a heavier upper lid and two flicks out
+    if fc.get('lashes') and not lid_lash:                                      # GTA (Lucia): a heavier upper lid and two flicks out
         for sgn in (-1, 1):
             cx, cy = sgn * L['ecx'], L['eye_y']
             p.line(curve(FF.eyes.pts([(cx - sgn * L['ew'] * 0.85, cy - L['eh'] * 0.35), (cx, cy - L['eh'] * 0.78),
@@ -1410,18 +1414,10 @@ def pattern_torso(img, p, sp, t):
     `pattern` colours (her photo's orange, teal, plum, mustard, cream, blue). Drawn on its own layer and kept only
     where the shirt's colour already shows, so it follows the lapels and collar in every view (the turned views'
     WrapPen carries the stripes round with the body)."""
-    from PIL import Image
     shirt = np.array(sp.get('shirt', (246, 246, 246)), float)
     cols = sp.get('pattern') or BLOUSE_STRIPES
-    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    lp = B.Pen(layer, p.cam)
-    if hasattr(p, 'pen'):                       # a WrapPen: the same wrap, drawing onto the layer
-        old = p.pen
-        p.pen = lp
-        draw = p
-    else:
-        draw = lp
-    try:
+
+    def stripes(draw):
         step = 7.0 * sp.get('stripe_w', 0.09) / 0.09        # tailoring 'stripe_w' (Open Wounds chat 35: wider)
         for k, x in enumerate(np.arange(-90, 91, step)):    # side by side, no shirt left between them
             pts = [(x + 3 * math.sin(y / 22.0 + k), y) for y in np.arange(-30, 330, 10)]
@@ -1431,12 +1427,32 @@ def pattern_torso(img, p, sp, t):
                 if k % 2 == 0:
                     c = cols[(2 * k + 1) % len(cols)]
                     draw.line([(-95, y), (95, y)], tuple(int(v * 0.7) for v in c), step * 0.55)
+    on_layer(img, p, stripes, lambda a: np.abs(a - shirt).sum(2) < 24)
+
+
+def on_layer(img, p, fn, keep):
+    """A piece drawn on its own clear layer through the same pen (a WrapPen keeps its wrap), then laid on the picture
+    only where `keep(picture as float RGB array)` is True: the piece can never paint outside the cloth it belongs
+    on. Used by the patterned blouse (only on the shirt) and, new films, every print on clothes (people.PRINTS:
+    never over the shirt, collar or skin; Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her
+    white collar")."""
+    from PIL import Image
+    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    lp = B.Pen(layer, p.cam)
+    if hasattr(p, 'pen'):                       # a WrapPen: the same wrap, drawing onto the layer
+        old = p.pen
+        p.pen = lp
+        draw = p
+    else:
+        draw = lp
+    try:
+        fn(draw)
     finally:
         if hasattr(p, 'pen'):
             p.pen = old
     a = np.asarray(img.convert('RGB')).astype(float)
-    keep = (np.abs(a - shirt).sum(2) < 24).astype(np.uint8) * 255
-    al = np.asarray(layer)[:, :, 3].astype(np.uint16) * keep // 255
+    ok = keep(a).astype(np.uint8) * 255
+    al = np.asarray(layer)[:, :, 3].astype(np.uint16) * ok // 255
     layer.putalpha(Image.fromarray(al.astype(np.uint8)))
     if img.mode == 'RGBA':
         img.alpha_composite(layer)
