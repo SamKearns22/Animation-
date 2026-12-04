@@ -36,3 +36,15 @@ try and make as many of the assets here as possible in the 2D satire style. Too 
 ### 2026-12-04T11:41:41
 Also, with the final in front of the doors angle, let's raise that up a little bit, because currently we're looking at the characters from below rather than being on their level.
 
+### 2026-12-04T11:53:57
+Okay, I'd like you to open a new chat on Opus and do the following. So I think the boulevard that leads to the building should be kept clear of everything besides little tufts of snow. I think the red and white candy cane things are placed strangely, to say the least. I think we need to be closer to Jensen and the dancers somehow because they're a little far away in the shot. I think that he isn't looking entirely happy. And I think I need you to check whether the acting guides that we have just built are implemented in this project. And don't proceed until those acting guides are implemented. What else? Please give the Chinese ladies a bit more of a smile on their face. Give them a bit more of a sway in their dancing, so they're swaying back and forth. And stop this cut at the end of Jensen's first line, because that's when we're going to do something else. Jensen is also dancing and acting. Sorry, not dancing, he's acting. So even though he's coming out with his arms wide, that doesn't necessarily mean he should be static. He should be as though he is the leading man in a musical.
+
+### 2026-12-04T11:55:06
+Please also note that some of the assets, when we go past them, reveal the fact that they're 2D cardboard cutouts, and therefore selectively these either need to be made 3-dimensional or repositioned so we don't have that problem. I would actually suggest, when implementing these notes, going through frame by frame. Also, please notice that the boulevard itself is changing colors as we sweep in. It's going from red to gray, and let's fix that down. Let's have it red like a red carpet leading up, but with small gray edges, a paving tile wide on the side.
+
+### 2026-12-04T11:58:33
+please also tell the chat that Jensen physically clips through the boulevard itself, which of course should have been stopped in our tools anyway. So you probably need to investigate why this wasn't caught, as we shouldn't be having clipping problems anymore. We've worked on them so many times.
+
+### 2026-12-04T11:59:50
+Interesting. This film should definitely have been built in the usual film process. This is a satire film. I'm sorry if I didn't make that clear. So please ensure the new chat knows that this film needs to follow all of the guidance of our standard satire films.
+

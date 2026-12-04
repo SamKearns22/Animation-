@@ -26,3 +26,4 @@
 2026-12-04T02:59+00:00	shoulder_cap_seen	out-of-date	DWP'd		01U3pKR1Aea5VpZZRTgmrktg	red on the main line before this chat too (clean copy, 4 Dec): the two-shot at 30 s has changed since chat 8 (closer framing, her half of the note), so its replay of the two old faults no longer lands on both arms; 'now: clean' still holds
 2026-12-04T04:16+00:00	far_shoulder_one_line_weight	known	right-first-time	2026-12-11	01U3pKR1zcMfuTypD44q3JrY	green alone; red on the clean main line too when run after solid_crop_same/fold_stub in one batch (an earlier test leaves state; 4 Dec chat 4)
 2026-12-04T04:16+00:00	open_collar_from_the_side	known	right-first-time	2026-12-11	01U3pKR1zcMfuTypD44q3JrY	green alone; red on the clean main line too when run after solid_crop_same/fold_stub in one batch (an earlier test leaves state; 4 Dec chat 4)
+2026-12-04T12:02+00:00	places_from_a_description	green	tool audit		01J1JB7XhsVaYAg382iyJpxz	passed again (was known)
