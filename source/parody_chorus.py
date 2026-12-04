@@ -8,6 +8,24 @@ BAR = 4 * 60 / 68.0
 D0 = 12.21
 def load(p):
     a, _ = sf.read(p, always_2d=True); return a.mean(1)
+def clean(v):
+    """Soften the phone's patchy highs, tame the bursts, add a little room so it blends with the band."""
+    sf.write("/tmp/_c.wav", v, SR)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_c.wav", "-af",
+        "highpass=f=90,equalizer=f=350:t=q:w=1.2:g=-2.5,lowpass=f=6500:p=4,"
+        "adeclick=w=25:o=75,deesser=i=0.4:f=0.5,"
+        "acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=4", "/tmp/_d.wav"], check=True)
+    d = load("/tmp/_d.wav")
+    # smooth air: lightly saturated copy of the mids, high-passed, replaces the broken highs
+    ex = np.tanh(3 * d); sf.write("/tmp/_e.wav", ex, SR)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_e.wav", "-af",
+        "highpass=f=3500,lowpass=f=9000", "/tmp/_f.wav"], check=True)
+    d = d + 0.10 * load("/tmp/_f.wav")
+    rng = np.random.default_rng(1); n = int(0.45 * SR)
+    ir = rng.standard_normal(n) * np.exp(-np.linspace(0, 7, n)); ir[:int(.012 * SR)] = 0
+    from scipy.signal import fftconvolve
+    wet = fftconvolve(d, ir)[:len(d)]; wet *= np.abs(d).max() / (np.abs(wet).max() + 1e-9)
+    return d + 0.16 * wet
 def stretch(seg, ratio):  # ratio = new length / old length
     if abs(ratio - 1) < 0.02: return seg
     sf.write("/tmp/_s.wav", seg, SR)
@@ -29,7 +47,7 @@ lines = []
 def sung(v, c_start, most, time, year, c_end, L):
     return warp(v, [(c_start, L - (most - c_start)), (most, L), (time, L + 1.65),
                     (year, L + BAR), (c_end, L + BAR + (c_end - year))])
-h1, h2, h3 = (load(f"{U}/h{i}.wav") for i in (1, 2, 3))
+h1, h2, h3 = (clean(load(f"{U}/h{i}.wav")) for i in (1, 2, 3))
 lines.append(sung(h1, 2.5, 3.1, 4.8, 7.25, 8.3, D0))
 # clip 2: "congressional" on the first beat of line 2, rest keeps Huang's own pace
 L2 = D0 + 2 * BAR
