@@ -200,7 +200,6 @@ guards the curve tool).
 - NEXT (chat 5; Opus high): the ONE backup check on the cast sheet (no ink inside a part, no part colour outside its
   outline; a piece made for another body), then step 1's limit 2 (arms and hands touching things).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 8.32% of a week (2026-12-04)
 - Next chat opened: session_01U3pKR2oMidB9eDhjXdWmKW (step 1, limit 1, chat 5; Opus high), from the main line, the Animation- project attached. Cost about 7.50 USD, process work.
 
 ## State (4 Dec, step 1 limit 1, chat 5: the ONE backup check on the cast sheet)
@@ -238,3 +237,6 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   "paper pass"), then write "how it folds into what we have" like limit 1's section (the tools today: grips.py,
   handcheck, the reach code), then build one at a time, looked at first. owners.py may help: it can say which piece
   (an arm) lies over a head.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.78% of a week (2026-12-04)
+- FREEZE count 35 (34 saved): as at chat 2's start, not this chat (no drawing code changed here).
