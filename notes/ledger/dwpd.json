@@ -7039,13 +7039,13 @@
   {
    "date": "2026-12-03",
    "chat": "d2402730",
-   "stage": "auto",
+   "stage": "notes",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 3.95,
-   "src": "estimate",
+   "cost": 4.11,
+   "src": "app",
    "sid": "session_01J1JB7WPFHC8cUiwo9qTDgy",
    "steps": 181,
    "hist_k": 279,
@@ -8062,7 +8062,9 @@
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 15.06,
+   "account": "B"
   }
  ],
  "checks": {},
