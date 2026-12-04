@@ -1921,3 +1921,28 @@ def arm_judged_against_the_head():
     was, now = deep(j), deep(V.out_of_head(j, sp))
     ok = before < 0.6 * after and after > 50 and was > 0 and now <= 0
     return ok, f'far fist at the chin, three-quarter: outline seen on {before} -> {after} of 72 places round it; arm into the head: {was:.2f} -> {now:.2f}'
+
+
+@test
+def arm_across_face_leaves_no_nose_speck():
+    """Right first time, limit 2 (chat 7): the arm across the face, side on, left a ~6-dot speck of nose tip showing
+    inside the sleeve. views_d._fill_specks gives such a small pocket, wholly inside the arm, to the arm. Saved fault:
+    Huang's cast, right arm to (-80,-160,75) from the side: no skin-coloured dot may sit inside the dark sleeve."""
+    import numpy as np
+    import body as B
+    import castsheet as C
+    import views as V
+    from PIL import Image
+    cast, _ = C._setup('huang', None)
+    sp = dict(cast['huang'])
+    j = V.standing(sp)
+    V.arm_to(j, 'R', (-80.0, -160.0, 75.0), 'out', 'fist')
+    img = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
+    V.person(img, B.Cam(1.0, 540, 960), 540, 700, 0.9, sp, 0.0, 90.0, j)
+    a = np.asarray(img)[..., :3].astype(int)
+    dark = a.sum(-1) < 150
+    skin = (a[..., 0] > a[..., 2] + 25) & (a[..., 0] > 120)
+    win = np.zeros_like(skin)
+    win[580:605, 630:665] = True                    # the nose tip, where the speck was
+    n = int((skin & win).sum())
+    return n == 0, f'skin dots at the nose tip inside the sleeve: {n} (was 12)'
