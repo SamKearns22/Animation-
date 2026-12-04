@@ -1,23 +1,20 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
 ## Where things stand (handover, chat 14 end, 4 Dec, Opus)
-- **Next (chat 15, Sonnet): render animatic 4, check it, send it to Sam.** All four of Sam's animatic 3 notes and the
-  hair patch are built and seen at full size (chat 14 details: notes/archive/dwpd-notes.md, "Chat 14").
-  1. Render: `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small` (fresh machine: about 50
-     min; shot 1 is new, so no --reuse for it).
-  2. Look first, full size: her eyes on "disabled" in her new close-up (1.83-2.25 s): he is far to screen LEFT of her
-     camera; if her eyes look screen right, turn the glance towards him (and check shot 8's look on "Mr .Gov").
-  3. Fresh critique (rule 89: critique.py pack, a NEW helper, humancheck.py critiqued), pre-flight, then send
-     animations/dwpd-animatic.mp4 in the chat with one line per note (below).
-- **For Sam's message:** 1: fixed, shot 1 cuts to her close-up as she starts and back half way (on "and"). 2: fixed,
-  both hands scrunch it, then her right goes back to the keys. 3: fixed; his take has no spoken "wait", so he sits up
-  straight in the silent beat after "damaged", then leans in a little on "You have cookies?". Hair mark: gone.
-- **Over budget:** past 15% of a week (about 18% before chat 14); told Sam.
-- **Open rule requests:** none. **Needs Sam:** nothing until animatic 4.
-- **Branches named (not merged):** logs and settings trials: claude/wizardly-fermi-27yl91, claude/optimistic-hopper-
-  u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
-  claude/r16-floor-all, claude/r16-floor-deny; other jobs in progress: claude/tool-audit-chat4, claude/right-first-
-  time-limit2-chat6.
+- **Next (chat 15, Sonnet): render animatic 4, check it, send it to Sam.** Sam's animatic 3 notes and the hair patch are
+  built and seen full size (details: notes/archive/dwpd-notes.md, "Chat 14"). 1. Board: shots 1c and 1w are new
+  (rule 11): draw the board's shot 1 again and send it with the animatic. 2. Render: `python3 source/dwpd.py final
+  animations/drafts/dwpd-animatic.mp4 --small` (about 50 min fresh). 3. Full size first: her eyes on "disabled"
+  (1.83-2.25 s, her close-up): he is far screen LEFT of that camera; if they look right, turn the glance to him
+  (also shot 8's look on "Mr .Gov"). 4. Fresh critique (rule 89), pre-flight, send animations/dwpd-animatic.mp4.
+- **For Sam's message:** 1: fixed, cuts to her close-up as she starts, back half way (on "and"). 2: fixed, both hands
+  scrunch it. 3: fixed; no spoken "wait" in his take, so he sits up straight in the silent beat after "damaged", then
+  leans in a little on "You have cookies?". Hair mark: gone.
+- **Over budget:** past 15% of a week (about 18% before chat 14); told Sam. **Open rule requests:** none.
+- **Branches named (not merged):** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
+  claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/r16-floor-all, claude/r16-floor-deny (logs, settings trials); claude/tool-audit-chat4,
+  claude/right-first-time-limit2-chat6 (other jobs in progress).
 
 ## Exceptions
 | check | who | why | looked at full size |
@@ -135,4 +132,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 - Pose looked at: screen, two-shot | 44.50 s | phone size, 03 Dec: tips in with hands pressed, holds the note out, arms drop, slumped: each reads at phone size
 - Pose looked at: coach, two-shot | 49.00 s | phone size, 03 Dec: her hand takes the note and it drops into the bin in view; typing and the still hands read at phone size
 
-
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.49% of a week (2026-12-04)

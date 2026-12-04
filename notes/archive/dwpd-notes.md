@@ -431,3 +431,6 @@ clipping through the bottom of the chair -- why not noticed?"
   r16-floor-all/deny, trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.49% of a week (2026-12-04)
+- finder reach: bob3d.py (the hair patch was the solid bob's mask, a kit hair tool the finder did not name for "stray
+  patch on her hair"); grips.py (the two-hands limit was added there, a new home); still.py (the crop box size, a
+  fault in the looking tool, not the film).
