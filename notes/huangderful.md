@@ -146,6 +146,7 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 ## Exceptions (rule 13)
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
+| not kit | huangderful_s2.py | section 2's own staging, cameras and acting (one film's shots); what it built for every film went into the kit: touching.py, moves.bow, views_c.Lean(hem), clipcheck.render_gate | - |
 
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
@@ -240,4 +241,4 @@ Screenplay and title: given 04 Dec 2026 (the film's start: kit tests, rule 90)
 | 25 | 1 | 3-6 s | right side of the doorway: the red tinsel loses its middle section, then reappears | - | RENDER: a tinsel is one long line sorted by its mean depth, so part of it is drawn behind the column and then in front | no critique | done (scene-1 chat, 5 Dec): every long line is cut into runs under 1 m (`split_long`); the tinsel still broke into dashes because it hangs 5 cm in front of a column whose faces sort by their middles, so the drawing tool now tests exactly: a line piece wholly on the camera's side of a face it overlaps is drawn after it (`lines_in_front`). Tool: the set's drawing can no longer put a hung line behind its own wall. Clip v7 sent |
 | 26 | all | - | (Sam, 5 Dec, on the bald-heads sheet) the hair at each side of a bald or thinning head rises too high by the temples and looks like little devil horns; otherwise "really good" | - | none | no critique | fixed (5 Dec, scene-2 chat): a mistake. Tool: `people_parts._bare_side` draws every bald or thinning head's side hair, and can no longer draw it above the ear's top (the brow row) or hooked in over the temple; before/after sent |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.48% of a week (2026-12-04)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.13% of a week (2026-12-04)
