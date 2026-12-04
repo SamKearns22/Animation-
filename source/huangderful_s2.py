@@ -48,6 +48,7 @@ SEN_HUG = {'barlow': (0.85, 7.62), 'dunmore': (1.15, 8.4)}
 HUG = (1.45, 7.85)                       # Jensen between the first two, a little behind them (his arms go round)
 _rows = [(1.9, (11.8, 13.8, 15.0, 16.6)), (2.9, (12.6, 14.2, 15.8, 17.4)), (3.9, (12.4, 13.5, 15.1, 16.7))]
 STAFF = [(x, z) for x, zs in _rows for z in zs]                     # Sam, 5 Dec: 12 people
+STAFF[1], STAFF[3], STAFF[6] = (1.9, 14.0), (1.9, 16.0), (2.9, 15.6)  # clear of the snow clumps on the turned side (note 28)
 CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms']
 CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95]     # each their own beat (rule 94)
 CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0]
@@ -56,17 +57,21 @@ BOUNCE = {2, 6, 9}                                                  # some bounc
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.
 PATH = [(13.8, 0.0, 6.0), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (16.08, HUG[0], HUG[1]),
-        (16.32, 0.6, 8.05), (16.42, 0.3, 8.3), (17.0, 0.0, 11.0), (17.25, -0.1, 11.4), (17.95, -0.4, 12.6), (18.3, -0.5, 13.5),
-        (20.6, -0.5, 13.5)]                # behind Barlow into the gap; out to the side before the jump (clip check)
+        (16.32, 0.6, 8.05), (16.42, 0.3, 8.3), (17.0, 0.0, 11.0), (17.25, 0.25, 11.4), (17.95, 0.15, 12.6), (18.3, 0.3, 13.5),
+        (20.6, 0.3, 13.5)]                # behind Barlow into the gap; out to the side before the jump (clip check)
 JUMP = (16.42, 17.0); LEAP = (18.0, 18.3); BOW = (18.4, 19.1); REV = 19.1
+
+
+SIDE = -1      # Sam, 5 Dec (note 28): "I'd like this scene to 180": the whole shot mirrored across the carpet's middle
+#                (camera on the other side, x +5.5; everyone's x turned over); +1 is the first test clips' side
 
 
 def _path(t):
     for (t0, x0, z0), (t1, x1, z1) in zip(PATH, PATH[1:]):
         if t <= t1:
             u = max(0.0, min(1.0, (t - t0) / (t1 - t0)))
-            return x0 + (x1 - x0) * u, z0 + (z1 - z0) * u
-    return PATH[-1][1:]
+            return SIDE * (x0 + (x1 - x0) * u), z0 + (z1 - z0) * u
+    return SIDE * PATH[-1][1], PATH[-1][2]
 
 
 def _ease(a, b, t):
@@ -172,7 +177,7 @@ def jensen(t):
     j['bob'] = j.get('bob', 0.0) - lift
     o = float(HD.OPEN[min(len(HD.OPEN) - 1, int(t * 100))]) if t * 100 < len(HD.OPEN) else 0.0
     m = 'v:rest' if o < .08 else 'v:etc' if o < .2 else 'v:E' if o < .35 else 'v:O' if o < .6 else 'v:AI'
-    return x, z, j, m, face, yaw, hug
+    return x, z, j, m, face, SIDE * yaw, hug        # yaw written for the first side (+ = facing screen right there)
 
 
 # -------------------------------------------------------------------------------------------------------- senators
@@ -186,12 +191,13 @@ def _toward(x, z, tx, tz, C):
 def senator(name, t, B):
     sp = CAST[name]
     x, z = SEN[name]
+    x *= SIDE
     jx, jz = _path(t)
     hugged = name in ('barlow', 'dunmore') and 14.55 <= t < 15.95
     if name in SEN_HUG:              # tugged in by his arm; as he lets go they step back from him, crossly
         pull, back = _ease(14.55, 14.8, t) * (1 - _ease(15.95, 16.12, t)), _ease(15.95, 16.12, t)
-        hx, hz = SEN_HUG[name]
-        bx, bz = SEN_BACK[name]
+        hx, hz = SEN_HUG[name]; hx *= SIDE
+        bx, bz = SEN_BACK[name]; bx *= SIDE
         x, z = x + (hx - x) * pull + (bx - x) * back, z + (hz - z) * pull + (bz - z) * back
     face = dict(AS.feeling('irritated', 'clear' if name == 'whitcombe' else 'big'))
     face['blink'] = 1.0 if ((t + len(name)) % 3.6) < .12 else 0.0
@@ -228,6 +234,7 @@ def staff_sp(i):
 def staff(i, t, B):
     sp = staff_sp(i)
     x, z = STAFF[i]
+    x *= SIDE
     jx, jz = _path(t)
     tb = (t - HD.MOST) / BEAT + CHEER_PH[i]
     a = CHEER_A[i]
@@ -287,9 +294,10 @@ def cam_keys():
     Shot 3: in front of the dancers at 1.6 m, a slow push in."""
     zs = [(13.8, 8.8), (14.6, 10.3), (15.9, 10.6), (16.4, 11.0), (17.0, 13.0), (18.0, 15.2), (18.6, 16.1),
           (19.4, 16.4), (20.6, 16.5)]
-    shot2 = ([(0.0, (-5.5, 1.45, zs[0][1]))] + [(t, (-5.5, 1.45, z)) for t, z in zs] + [(40.0, (-5.5, 1.45, zs[-1][1]))],
-             [(0.0, (0.4, 1.05, zs[0][1] - 2.0))] + [(t, (0.4, 1.05, z - 2.0)) for t, z in zs] +
-             [(40.0, (0.4, 1.05, zs[-1][1] - 2.0))])
+    cx, tx = -5.5 * SIDE, 0.4 * SIDE
+    shot2 = ([(0.0, (cx, 1.45, zs[0][1]))] + [(t, (cx, 1.45, z)) for t, z in zs] + [(40.0, (cx, 1.45, zs[-1][1]))],
+             [(0.0, (tx, 1.05, zs[0][1] - 2.0))] + [(t, (tx, 1.05, z - 2.0)) for t, z in zs] +
+             [(40.0, (tx, 1.05, zs[-1][1] - 2.0))])
     shot3 = ([(0.0, (0.0, 1.5, 7.4)), (T3, (0.0, 1.5, 7.4)), (END2, (0.0, 1.5, 6.6)), (40.0, (0.0, 1.5, 6.6))],
              [(0.0, (0.0, 1.05, 2.4)), (40.0, (0.0, 1.05, 2.4))])
     return shot2, shot3
@@ -344,6 +352,7 @@ def item(sp, name, wx, wz, j, mouth, C, B, t, yaw, extra=None, hat=False, phone=
 
 
 _CHECK_B = (np.array([0.42, 0, 0.91]), np.array([0, 1.0, 0]), np.array([0.91, 0, -0.42]))   # shot 2's lens axes, for turns in the check
+HANDS = (('L', 'barlow'), ('R', 'dunmore')) if SIDE > 0 else (('L', 'dunmore'), ('R', 'barlow'))   # his left hand: the one on our left
 FRAMES = None                    # the frames folder being drawn (rule 98's touch log)
 
 
@@ -361,7 +370,7 @@ def hook(t, C, B):
         out, spots = {}, {}
         if hug:                  # Jensen's hands on the senators' far shoulders, found on their own drawings (touching)
             def before(jj, me):
-                for side, who in (('L', 'barlow'), ('R', 'dunmore')):
+                for side, who in HANDS:
                     spots[side] = TC.spot(drawn[who]['placed'], 'shoulder', 'far', me)
                     TC.reach(jj, side, me, spots[side], shape='palm', pole='down', amount=_ease(14.55, 14.75, t))
             out['before'] = before
@@ -370,7 +379,7 @@ def hook(t, C, B):
             items.append(it)
             if hug:
                 me = out['placed']
-                for side, who in (('L', 'barlow'), ('R', 'dunmore')):
+                for side, who in HANDS:
                     if t < 14.75:                                   # the arms still on their way round
                         continue
                     TC.check(me, side, spots[side], f"{who}'s far shoulder")
@@ -400,7 +409,7 @@ def people_at(t):
     out = [('huang', x, z)]
     for name in SEN:
         out.append((name,) + tuple(senator(name, t, _CHECK_B)[:2]))     # where they really stand (pulled in)
-    out += [(f'staff{i}', x_, z_) for i, (x_, z_) in enumerate(STAFF)]
+    out += [(f'staff{i}', SIDE * x_, z_) for i, (x_, z_) in enumerate(STAFF)]
     return out
 
 
