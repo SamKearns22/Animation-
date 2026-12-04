@@ -26,7 +26,7 @@ STYLES = {
     'crop': dict(hl=-0.06, prof=dict(hair_low=0.36, nape=0.62, volume=0.015)),
     'bald': dict(hl=None, prof=dict(hair_top=0.4, hair_top_back=0.44, hair_ragged=0.008, hair_low=0.66, nape=0.86)),   # chat 8 (Protest Tiers): the fringe
     # of hair runs down to the neck: ending above it read as a dark band like a blindfold
-    'receding': dict(hl=None, prof=dict(hair_top=0.24, hair_top_back=0.16, hair_ragged=0.008, hair_low=0.6, nape=0.72)),
+    'receding': dict(hl=None, prof=dict(hair_top=0.24, hair_top_back=0.16, hair_ragged=0.025, hair_low=0.6, nape=0.72)),
     # Huang-derful (5 Dec, cast critique hunt 1: Dunmore's back hair "reads as a grey beard"; it began at the ear lobes,
     # 0.44). Measured from references/huangderful/hair-back/01 (a balding man from behind; ear top = brow row 0.265,
     # ear foot = nose row 0.552): the fringe's top at the temples is level with the ear's top (0.24) and rises behind to
@@ -138,6 +138,12 @@ def _hair(img, p, f, L, sp, look):
     def strands(pen):                                          # the hair's fall: strokes down from the crown
         if own and fc['hair'] == 'crop':                       # a crop's own texture, not long strands
             PP.crop_front(pen, f, L, hc, fill=False)
+            return
+        if style == 'receding':                                # Huang-derful (5 Dec, critique hunts 1 AND 2: the
+            for k in range(46):                                # fringe behind "reads as a grey beard or mask"): short
+                x0 = bx + rng.uniform(-0.5, 0.5) * H               # combed strokes all over it, so it reads as hair
+                y0 = f.top + rng.uniform(0.12, 0.66) * H
+                pen.line([(x0, y0), (x0 + rng.uniform(-2, 2), y0 + 0.07 * H)], dk(hc, 0.7), 1.3)
             return
         for k in range(14 if not st.get('curls') else 0):
             u = rng.uniform(-0.42, 0.42)

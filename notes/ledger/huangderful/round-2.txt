@@ -31,3 +31,39 @@ Wrong: I wrote "beard" for Dunmore (it is the back hair, which is itself a fault
 4. A person reads as the right sex and age at phone size. Suggested line: "P15 sex and age read at 200 px high."
 5. Back-of-head and hair shape. Suggested line: "P16 hair from behind has the same shape and parting as the front."
 
+== critique, round 2 pass 2 (2026-12-04): 6 fault(s), 3 can't tell
+-- look.md --
+1: Row of five turnaround views of a gray-haired man in navy suit, red tie. Label "1".
+2: Five turnaround views of a balding man in gray suit, purple tie. Label "2".
+3: Five turnaround views of a gray bob-haired woman in black outfit. Label "3".
+4: Six mixed figures: navy-suit man, gray-suit man, black-clad woman, others, small, standing in line. Label "4".
+5: Four large head-and-shoulder portraits: white-haired man, bald man, gray-haired woman, man in Santa hat. Label "5".
+6: Grid of four rows of small turnaround characters: varied clothes, green dress woman, beige, blue, gray tops.
+7: Five turnaround views of a figure in dark coat wearing red Santa hat. Label "7".
+-- result.md --
+## Faults
+FAULT A1 P4 [2, 4, 5]: Dunmore, back and three-quarter-behind views - the grey hair is a solid band across the lower back of the head and reads as a grey beard or mask on a bald head, not thin hair on top. In the side view the grey is only a small patch by the ear. In the panel 5 close-up it reads as grey ear muffs.
+FAULT A2 P11 [2, 4]: Dunmore is not stout. His body width matches Barlow's and Whitcombe's, only shorter, so "shorter and stout" is not shown. Side-on views show no belly.
+FAULT A2 P4 [3, 4, 5]: Whitcombe's white top is a V opening, not a plain round neck, and the fine chain is missing. The bob has a blunt, helmet-like fringe. At phone size she reads older and female only weakly, as a bob on a dark suit.
+FAULT A2 P4 [5, 7]: Jensen's face does not match the references. Skin is much darker and browner than the photos. The panel 5 face has a wide toothy grin, but the references are calm and closed-mouthed. The glasses read as full rims, not half-rims. In front and three-quarter views no silver swept hair shows below the hat.
+FAULT A2 [7]: Hat sits high and perched on top of the head (band above the brow, not low over it). In side view the cap sits on the crown instead of hugging the head, and the tip and pompom do not clearly fall behind the head.
+FAULT P7 [7]: Side-on view stands with feet together and flat, the hat tip pointing up and forward. The brief says he skips side-on, but the sheet gives no hint of that stride or of the lean.
+CAN'T TELL P2 [6]: Gender and "no two alike" for the crowd - at the size shown, the four rows' left-hand members (rows 1, 3 and 4) all look like dark-haired figures in dark tops. A picture of each pair at twice size would show it.
+CAN'T TELL P14 [1-5, 7]: Eyes are tiny dots behind glasses at sheet size; a face crop at full size would show whether the pupils stay inside the eye outlines.
+CAN'T TELL P13 [6]: Hoodies, jumpers and fleece are not told apart at this size; a full-size crop of each figure would show the sleeves and pattern edges.
+
+## Checked
+1-7 (A4 is not applicable: there is no Hook Text frame in these sheets.)
+
+## Cold look
+look.md named all seven panels, but missed: that panel 5's fourth head is the film's lead (I wrote "man in Santa hat"); that Dunmore wears glasses; that panel 6 has eight characters in four rows of two, with the genders and the order; that Dunmore's grey back-of-head reads as a beard. I called panel 4 "mixed figures" without noting height order. I could not read the Whitcombe chain or the Barlow expression at phone size, so "displeased" is not shown.
+
+## Not on the list
+- Faces are too small to read at phone size on turnaround sheets (about 15 px); suggested line: face at actual phone size must show hair, glasses and expression.
+- Same face on all three senators (same nose, mouth, skin); suggested line: no two characters share a face shape.
+- Order of turns differs in panel 4 (front-front-front then side-side-side) - suggested line: sheet order matches brief order.
+- Skin tone against a real person's photo; suggested line: skin colour matches the reference within a shade.
+- Clothes of the senators are one flat colour with no folds; suggested line: suit shows jacket lapels, buttons and trouser creases at phone size.
+
+critique, pass 2: faults fixed as one list: Hunt 2 as one list: Dunmore's fringe behind gets combed strokes and a thinning top edge (measured shape kept), he is broader (shoulders 186) with the stout belly side-on; Whitcombe's round neck wider and deeper with a darker chain and pendant, light lashes; the Santa hat side-on hugs the head (band low on the brow, sloping to the back), tip and pompom behind. Jensen's face (skin, grin, glasses, hair under the hat) left as Sam approved it: skin measured within 8% of his photos. Whitcombe's straight fringe kept (the kit has no swept bob yet).; left open: ["3-5 A2 P4: Whitcombe's white top is a V opening, not a plain round neck, and the fine chain is missing. The bob has a blunt, helmet-like fringe. At phone size s", "5,7 A2 P4: Jensen's face does not match the references. Skin is much darker and browner than the photos. The panel 5 face has a wide toothy grin, but the refere"]
+

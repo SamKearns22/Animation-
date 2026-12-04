@@ -773,15 +773,18 @@ def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
     a, dpt, b, ny = 62, 150 * sp.get('v_deep', 1.0), 46 * sp.get('v_wide', 1.0), 90
     xs = [o - a * k[0] + i * (a * (k[0] + k[1])) / 12 for i in range(13)]
     p.poly([(x, top(x)) for x in xs] + [(o + b * k[1], ny), (o, dpt), (o - b * k[0], ny)], sc, INK, 2.2)
-    sx = [o - 34 * k[0] + i * (34 * (k[0] + k[1])) / 10 for i in range(11)]
-    scoop = [(x, top(x)) for x in sx] + [(o + 30 * k[1], 18), (o + 16 * k[1], 32), (o, 36), (o - 16 * k[0], 32),
-                                         (o - 30 * k[0], 18)]
+    sx = [o - 38 * k[0] + i * (38 * (k[0] + k[1])) / 10 for i in range(11)]
+    # hunt 2 (5 Dec): the round neck read as part of the V and the silver chain was lost on the white: the scoop
+    # wider and deeper (still about half a neck's width down, the photo's), the chain darker and on the skin
+    scoop = [(x, top(x)) for x in sx] + [(o + 36 * k[1], 22), (o + 22 * k[1], 42), (o, 48), (o - 22 * k[0], 42),
+                                         (o - 36 * k[0], 22)]
     p.poly(scoop, skin, None)
-    p.line([(o + 34 * k[1], top(o + 34 * k[1])), (o + 30 * k[1], 18), (o + 16 * k[1], 32), (o, 36),
-            (o - 16 * k[0], 32), (o - 30 * k[0], 18), (o - 34 * k[0], top(o - 34 * k[0]))], INK, 2.0)
-    silver = (196, 198, 204)
-    p.line([(o - 26 * k[0], top(o - 26 * k[0]) + 3), (o - 18 * k[0], 18), (o, 25), (o + 18 * k[1], 18),
-            (o + 26 * k[1], top(o + 26 * k[1]) + 3)], silver, 1.8)
+    p.line([(o + 38 * k[1], top(o + 38 * k[1])), (o + 36 * k[1], 22), (o + 22 * k[1], 42), (o, 48),
+            (o - 22 * k[0], 42), (o - 36 * k[0], 22), (o - 38 * k[0], top(o - 38 * k[0]))], INK, 2.2)
+    silver = (128, 132, 142)
+    p.line([(o - 28 * k[0], top(o - 28 * k[0]) + 4), (o - 20 * k[0], 20), (o, 32), (o + 20 * k[1], 20),
+            (o + 28 * k[1], top(o + 28 * k[1]) + 4)], silver, 2.2)
+    p.ell(o, 35, 3.6, 4.2, silver, None)
     jd = tuple(int(v * 0.72) for v in jc)
     lw = sp.get('lapel_w', 1.0)
     for sg, kk in ((-1, k[0]), (1, k[1])):                  # the jacket's open fronts: a narrow facing, no notch
