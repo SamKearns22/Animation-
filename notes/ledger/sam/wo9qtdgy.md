@@ -27,3 +27,10 @@ For comic timing, I suggest a single forceful throw rather than a big wind up.
 ### 2026-12-03T22:52:44
 Going ok?
 
+### 2026-12-04T09:00:54
+We need to break up the opening shot, cut to a close up of her when she starts speaking and back to the wide shot at half way through her line.
+
+She needs to use two hands to scrunch the paper — it’s a two handed activity. Currently it looks as though it sucks into one hand.
+
+The cookies moment. He sits up straight at ‘wait’, and then a little forward at ‘you have cookies?’ Currently he leans back too far.
+
