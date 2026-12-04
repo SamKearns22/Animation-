@@ -1,0 +1,17 @@
+# Sam's messages, chat cse_01J1JB7YmWYoiuzsm8sjcLsH (handover.py log)
+
+### 2026-12-04T12:46:52
+3 senators, as in the number 3. You can use the references for inspiration on how they dress, but you don't need to copy anything about their persons. And yes to number 4.
+
+### 2026-12-04T12:48:18
+On the clip above, there's a lot of pop-in issues. Lots of details pop in at certain points. There's not a consistency in the rendering of the image. And his Christmas hat is drawn in front of the hair, but doesn't actually cover the hair. So obviously it doesn't look like it's a hat.
+
+### 2026-12-04T12:49:35
+I want to bring Jensen and the dancers up closer still, or the camera can sweep in even more because they're still a bit too little for the thing that we need to be focusing on. Their noses are fine.
+
+### 2026-12-04T12:53:50
+as well as the list you've provided detailing of the NVIDIA building and doorway pop in as we approach as well. So make sure that you include those in your analysis. Otherwise, proceed with your plan, and if needs be, once you're done, watch it frame by frame so that you can confirm the consistency of everything throughout.
+
+### 2026-12-04T12:55:25
+That hat that you're showing up there looks really, really terrible. It looks like a massive red lump, and that's not. Yeah, it doesn't look good. Consider what you need to learn in order to make that look appropriate.
+

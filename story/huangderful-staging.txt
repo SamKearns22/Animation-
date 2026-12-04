@@ -1,3 +1,4 @@
 # Framing holds (rule 11, lesson staging-stills; source/staging.py). hold/options/pick SHOT EPOCH ...; notframing NOTE EPOCH why
 notframing 9 1796386690 about flat scenery seen from the side, not the camera's framing; fixed in the drawing (round things solid from every side)
 hold 1 1796386690 note=4 closer to Jensen and the dancers: the camera ends about 2.8 m from Jensen
+hold 1 1796388691 note=17 bring Jensen and the dancers up closer still, or sweep the camera in even more

@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dwpd.py (884 lines)
+## dwpd.py (885 lines)
 - 19: HERE (data)
 - 25: FILM (data)
 - 26: PLAN (data)
@@ -105,19 +105,19 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 688: BIN_LAST (data)
 - 691: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
 - 696: `frame` 
-- 760: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
-- 766: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
-- 775: TYPING (data)
-- 776: TYPING_UNDER (data)
-- 777: TYPING_LUFS (data)
-- 778: TYPING_LAG (data)
-- 779: CRUNCH (data)
-- 780: BIN_HIT (data)
-- 781: BIN_HIT_AT (data)
-- 784: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba
-- 790: VOICE_OVER_BED_DB (data)
-- 793: `soundtrack` 
-- 834: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
+- 761: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
+- 767: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 776: TYPING (data)
+- 777: TYPING_UNDER (data)
+- 778: TYPING_LUFS (data)
+- 779: TYPING_LAG (data)
+- 780: CRUNCH (data)
+- 781: BIN_HIT (data)
+- 782: BIN_HIT_AT (data)
+- 785: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba
+- 791: VOICE_OVER_BED_DB (data)
+- 794: `soundtrack` 
+- 835: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
 
 ## dwpd_note.py (548 lines)
 - 57: DROOP (data)
