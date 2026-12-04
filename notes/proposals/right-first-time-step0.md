@@ -240,3 +240,4 @@ guards the curve tool).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.78% of a week (2026-12-04)
 - FREEZE count 35 (34 saved): as at chat 2's start, not this chat (no drawing code changed here).
+- Next chat opened: session_01U3pKQyfR91uvioc57zLjHf (step 1, limit 2, chat 6; Opus high), from the main line. Cost about 9.0 USD, process work.
