@@ -17,3 +17,6 @@ For the first shot, please make the clumps of snow on the red boulevard more clu
 ### 2026-12-04T12:11:59
 you don't have to give one dancer a smaller nose. I think you should give all the dancers smaller noses, or at least different noses. We can't just have one nose that people use. That doesn't work.
 
+### 2026-12-04T12:18:14
+Could you please prioritize finishing the first clip's work and sending me that clip before you do any of the storyboarding or anything like else?
+
