@@ -530,6 +530,11 @@ def sendgate():
         if os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm'):
             why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
+    if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
+        try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
+            why += __import__('touching').send_faults()
+        except Exception as e:                   # the gate cannot read the touch record: that is itself a reason
+            why.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
     if why and __import__('override').skip('send guard (body check / rule 89): ' + ' | '.join(why), data.get('transcript_path'), sys.stderr):
         why = []
     if why:

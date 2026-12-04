@@ -31,7 +31,8 @@ sys.path.insert(0, HERE)
 import huangderful as HD          # noqa: E402  section 1: the set, the cast, the voice, Jensen's helpers
 import people                     # noqa: E402
 import moves                      # noqa: E402
-import santa_hat                  # noqa: E402  the turned hat (side-on and from behind; scene 1 keeps its own)
+import santa_hat                  # noqa: E402
+import touching as TC             # noqa: E402  one person's hand on another (Sam's Y, 5 Dec, note 27)  the turned hat (side-on and from behind; scene 1 keeps its own)
 
 NS, V, AS, A = HD.NS, HD.V, HD.AS, HD.A
 T2, T3, END2 = 13.8, 20.6, 23.6
@@ -39,8 +40,12 @@ BEAT = HD.BEAT
 CAST = HD.CAST
 
 # --------------------------------------------------------------------------------------- places (metres, on the set)
-SEN = {'barlow': (1.0, 7.2), 'dunmore': (1.0, 8.5), 'whitcombe': (1.7, 9.9)}
-HUG = (1.35, 7.85)                       # Jensen between the first two, a little behind them (his arms go round)
+SEN = {'barlow': (0.8, 7.5), 'dunmore': (1.17, 8.52), 'whitcombe': (1.7, 9.9)}
+SEN_BACK = {'barlow': (0.7, 7.15), 'dunmore': (1.25, 8.85)}     # where they step back to as he lets go
+# Where the arm round them draws them in (the touching tool measured the reach: Barlow's far shoulder was 0.68 m from
+# Jensen's shoulder with the arm reaching 0.61 m; now beside him across the picture, each half a step nearer the lens).
+SEN_HUG = {'barlow': (0.85, 7.62), 'dunmore': (1.15, 8.4)}
+HUG = (1.45, 7.85)                       # Jensen between the first two, a little behind them (his arms go round)
 _rows = [(1.9, (11.8, 13.8, 15.0, 16.6)), (2.9, (12.6, 14.2, 15.8, 17.4)), (3.9, (12.4, 13.5, 15.1, 16.7))]
 STAFF = [(x, z) for x, zs in _rows for z in zs]                     # Sam, 5 Dec: 12 people
 CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms']
@@ -50,10 +55,10 @@ BOUNCE = {2, 6, 9}                                                  # some bounc
 
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.
-PATH = [(13.8, 0.0, 6.0), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (15.95, HUG[0], HUG[1]),
-        (16.3, 0.3, 7.85), (16.4, 0.25, 8.2), (17.0, 0.0, 11.0), (17.25, -0.1, 11.4), (17.95, -0.4, 12.6), (18.3, -0.5, 13.5),
+PATH = [(13.8, 0.0, 6.0), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (16.08, HUG[0], HUG[1]),
+        (16.32, 0.6, 8.05), (16.42, 0.3, 8.3), (17.0, 0.0, 11.0), (17.25, -0.1, 11.4), (17.95, -0.4, 12.6), (18.3, -0.5, 13.5),
         (20.6, -0.5, 13.5)]                # behind Barlow into the gap; out to the side before the jump (clip check)
-JUMP = (16.4, 17.0); LEAP = (18.0, 18.3); BOW = (18.4, 19.1); REV = 19.1
+JUMP = (16.42, 17.0); LEAP = (18.0, 18.3); BOW = (18.4, 19.1); REV = 19.1
 
 
 def _path(t):
@@ -93,6 +98,11 @@ def _arms(j, sp, degL, degR, r=330):
         A.arm_keys(j, sp, sd, 0.0, [(0.0, HD._wide(j, sd, deg, r))])
 
 
+def hug_sway(t):
+    """The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on."""
+    return 5.0 * math.sin(math.pi * max(0.0, min(1.0, (t - 15.1) / 0.6))) if 15.1 < t < 15.7 else 0.0
+
+
 def jensen(t):
     """(x, z, joints, mouth, face, yaw, hug) at t (shot 2)."""
     sp = CAST['huang']
@@ -100,23 +110,19 @@ def jensen(t):
     face = dict(FACE, blink=1.0 if (t % 3.1) < .12 else 0.0)
     yaw, hug = 72.0, False                                          # skipping down the carpet: seen side-on
     lift = 0.0
-    if t < 14.55 or 16.38 <= t < JUMP[0] or 17.0 + 0.25 <= t < LEAP[0]:
+    if t < 14.55 or 16.42 <= t < JUMP[0] or 17.0 + 0.25 <= t < LEAP[0]:
         j = skip_pose(sp, t - T2)
         if t < 14.55:
             yaw = 72.0 - 58.0 * _ease(14.3, 14.55, t)               # turning to us as he slots in
     elif t < 15.95:                                                 # arms round the two senators
         hug, yaw = True, 0.0
         j = V.standing(sp)
-        out = 0.74 / V.M_PER_UNIT                                   # their far shoulders, 0.74 m either side
         sway = math.sin(math.pi * max(0.0, min(1.0, (t - 15.1) / 0.6))) if t > 15.1 else 0.0   # "hearings"
-        for sd, sg in (('L', -1), ('R', 1)):                        # the arm lies ON TOP of their shoulders, so it
-            sh = j['sh' + sd]                                       # shows above them; the hand grips the far one
-            V.arm_to(j, sd, (sg * out, sh[1] - 12, sh[2] - 20), 'up', 'grip')
         j['shL'] = (j['shL'][0], j['shL'][1] - 14, j['shL'][2]); j['shR'] = (j['shR'][0], j['shR'][1] - 14, j['shR'][2])
-        j['_sway'] = 5.0 * sway
+        j['_sway'] = hug_sway(t)
         j['head_roll'] = -6.0 * sway
         face['head_turn'] = -18 * sway
-    elif t < 16.38:                                                 # lets go, two quick steps
+    elif t < 16.42:                                                 # lets go, two quick steps
         j = skip_pose(sp, t - T2)
         yaw = 72.0 * _ease(15.95, 16.2, t)
     elif t < 17.0 + 0.25:                                           # the big jump (16.4-17.0) and the landing
@@ -182,8 +188,11 @@ def senator(name, t, B):
     x, z = SEN[name]
     jx, jz = _path(t)
     hugged = name in ('barlow', 'dunmore') and 14.55 <= t < 15.95
-    pull = _ease(14.5, 14.75, t) * (1 - _ease(15.9, 16.2, t)) if name in ('barlow', 'dunmore') else 0.0
-    z += (0.15 if name == 'barlow' else -0.15) * pull               # pulled in by his arm
+    if name in SEN_HUG:              # tugged in by his arm; as he lets go they step back from him, crossly
+        pull, back = _ease(14.55, 14.8, t) * (1 - _ease(15.95, 16.12, t)), _ease(15.95, 16.12, t)
+        hx, hz = SEN_HUG[name]
+        bx, bz = SEN_BACK[name]
+        x, z = x + (hx - x) * pull + (bx - x) * back, z + (hz - z) * pull + (bz - z) * back
     face = dict(AS.feeling('irritated', 'clear' if name == 'whitcombe' else 'big'))
     face['blink'] = 1.0 if ((t + len(name)) % 3.6) < .12 else 0.0
     if name == 'dunmore':
@@ -195,9 +204,8 @@ def senator(name, t, B):
     yaw = 0.0 if hugged else max(-60.0, min(60.0, _toward(x, z, jx, jz, B)))
     look = max(-1.0, min(1.0, _toward(x, z, jx, jz, B) / 60.0 - yaw / 60.0))
     face['head_turn'] = 30 * look
-    if hugged:
-        lean_away = -4.0 if name == 'barlow' else 0.0              # Barlow leans away, no help given
-        j['_sway'] = (5.0 if name == 'barlow' else -5.0) * pull + lean_away
+    if hugged:                       # held in the hug they sway WITH him (his arm holds them), Barlow stiffly
+        j['_sway'] = hug_sway(t) - (1.5 if name == 'barlow' else 0.0)
         face['head_turn'] = 22 if name == 'barlow' else -22         # glaring at him
     if name == 'barlow' and t > REV:                                # brushes his shoulder off
         k = math.sin(math.pi * min(1.0, (t - REV) / 0.8))
@@ -288,8 +296,10 @@ def cam_keys():
 
 
 # ------------------------------------------------------------------------------------------------------------ draw
-def item(sp, name, wx, wz, j, mouth, C, B, t, yaw, extra=None, hat=False, keep=None, phone=False):
-    """A person on the set, turned `yaw`; `keep` gets (tile, origin, scale, hand points) for a hand overlay."""
+def item(sp, name, wx, wz, j, mouth, C, B, t, yaw, extra=None, hat=False, phone=False, out=None):
+    """A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
+    the returned item pastes it in depth order. `out` gets 'placed' (touching.Placed, with the drawn points) and
+    'tile' (as pasted)."""
     sp = dict(sp); extra = dict(extra or {}); turn = extra.pop('head_turn', 0.0); sp.update(extra)
     if mouth:
         sp['mouth'] = mouth
@@ -304,65 +314,71 @@ def item(sp, name, wx, wz, j, mouth, C, B, t, yaw, extra=None, hat=False, keep=N
     j = dict(j); sway = j.pop('_sway', 0.0); bob = j.get('bob', 0.0)
     if hat:
         j['head_props'] = list(j.get('head_props', [])) + [santa_hat.santa_prop(6 * math.sin(t * 9))]
+    sr = max(s, 0.3)
+    W2, H2 = int(1500 * sr) + 40, int(1800 * sr) + 40
+    fx, fy = W2 // 2, int(1650 * sr)
+    k = s / sr if sr > s else 1.0
+    ox, oy = int(round(sx - fx * k)), int(round(sy - fy * k))
+    placed = TC.Placed(fx, fy, sr, yaw, sway, k, ox, oy, j.get('lean', 0.0), bob, name=name)
+    if out is not None and 'before' in out:                    # a touch: the hands set on the other person now
+        out['before'](j, placed)
+    tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
+    pts = HD.V_.person(tile, HD.CAM2, fx, fy - 928 * sr, sr, sp, t, yaw, j, head_yaw=turn)
+    placed.pts = pts
+    if phone and 'wrR' in pts:
+        d = ImageDraw.Draw(tile)
+        hx, hy = fx + pts['wrR'][0] * sr, placed.ny + pts['wrR'][1] * sr
+        d.rounded_rectangle((hx - 16 * sr * 2, hy - 60 * sr * 2, hx + 16 * sr * 2, hy - 4 * sr * 2), 6 * sr * 2,
+                            fill=(24, 26, 30, 255), outline=(10, 10, 12, 255), width=max(1, int(3 * sr)))
+    if sway:
+        tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
+    if k != 1.0:
+        tile = tile.resize((max(1, int(tile.width * k)), max(1, int(tile.height * k))), Image.LANCZOS)
+    if out is not None:
+        out['placed'], out['tile'] = placed, tile
 
     def draw(img):
         HD.shadow(img, sx, sy, 0.7 * ppm * .5 * (1.0 if bob > -60 else 0.7))
-        sr = max(s, 0.3)
-        W2, H2 = int(1500 * sr) + 40, int(1800 * sr) + 40
-        fx, fy = W2 // 2, int(1650 * sr)
-        tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
-        pts = HD.V_.person(tile, HD.CAM2, fx, fy - 928 * sr, sr, sp, t, yaw, j, head_yaw=turn)
-        ny = fy - 928 * sr
-        hands = [(fx + pts[k][0] * sr, ny + pts[k][1] * sr) for k in ('wrL', 'wrR') if k in pts]
-        if phone and 'wrR' in pts:
-            d = ImageDraw.Draw(tile)
-            hx, hy = hands[-1]
-            d.rounded_rectangle((hx - 16 * sr * 2, hy - 60 * sr * 2, hx + 16 * sr * 2, hy - 4 * sr * 2), 6 * sr * 2,
-                                fill=(24, 26, 30, 255), outline=(10, 10, 12, 255), width=max(1, int(3 * sr)))
-        if sway:
-            tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
-        k = 1.0
-        if sr > s:
-            k = s / sr
-            tile = tile.resize((max(1, int(tile.width * k)), max(1, int(tile.height * k))), Image.LANCZOS)
-        ox, oy = int(round(sx - fx * k)), int(round(sy - fy * k))
         img.alpha_composite(tile, (ox, oy))
-        if keep is not None:
-            keep[:] = [tile, (ox, oy), [(hx * k, hy * k) for hx, hy in hands], 46 * s]
     return (pz, "custom", draw)
 
 
-def hands_over(keep, pz):
-    """Jensen's hands drawn again over the senators' far shoulders (his arms pass behind them: an arm round)."""
-    def draw(img):
-        if not keep:
-            return
-        tile, (ox, oy), hands, r = keep
-        m = Image.new("L", tile.size, 0)
-        dm = ImageDraw.Draw(m)
-        for hx, hy in hands:
-            dm.ellipse((hx - r, hy - r, hx + r, hy + r), fill=255)
-        part = Image.new("RGBA", tile.size, (0, 0, 0, 0))
-        part.paste(tile, (0, 0), m)
-        img.alpha_composite(part, (ox, oy))
-    return (pz, "custom", draw)
+_CHECK_B = (np.array([0.42, 0, 0.91]), np.array([0, 1.0, 0]), np.array([0.91, 0, -0.42]))   # shot 2's lens axes, for turns in the check
+FRAMES = None                    # the frames folder being drawn (rule 98's touch log)
 
 
 def hook(t, C, B):
     items = []
     if t < T3:
+        drawn = {}
+        for name in SEN:
+            sx, sz, sj, sf, syaw = senator(name, t, B)
+            drawn[name] = {}
+            it = item(CAST[name], name, sx, sz, sj, 'v:rest', C, B, t, syaw, sf, out=drawn[name])
+            if it:
+                items.append(it)
         x, z, j, m, face, yaw, hug = jensen(t)
-        keep = []
-        it = item(CAST['huang'], 'huang', x, z, j, m, C, B, t, yaw, face, hat=True, keep=keep)
+        out, spots = {}, {}
+        if hug:                  # Jensen's hands on the senators' far shoulders, found on their own drawings (touching)
+            def before(jj, me):
+                for side, who in (('L', 'barlow'), ('R', 'dunmore')):
+                    spots[side] = TC.spot(drawn[who]['placed'], 'shoulder', 'far', me)
+                    TC.reach(jj, side, me, spots[side], shape='palm', pole='down', amount=_ease(14.55, 14.75, t))
+            out['before'] = before
+        it = item(CAST['huang'], 'huang', x, z, j, m, C, B, t, yaw, face, hat=True, out=out)
         if it:
             items.append(it)
             if hug:
-                items.append(hands_over(keep, it[0] - 0.6))
-        for name in SEN:
-            sx, sz, sj, sf, syaw = senator(name, t, B)
-            it = item(CAST[name], name, sx, sz, sj, 'v:rest', C, B, t, syaw, sf)
-            if it:
-                items.append(it)
+                me = out['placed']
+                for side, who in (('L', 'barlow'), ('R', 'dunmore')):
+                    if t < 14.75:                                   # the arms still on their way round
+                        continue
+                    TC.check(me, side, spots[side], f"{who}'s far shoulder")
+                    if FRAMES:
+                        TC.log(FRAMES, t, spots[side], f'huang {side} on {who}')
+                nearest = min(it2[0] for it2 in items if it2 is not it)
+                if TC.on_top(it[0], nearest):
+                    items.append((nearest - 0.05, "custom", TC.hand_over(out['tile'], me, 'LR')))
         for i in range(len(STAFF)):
             x, z, j, face, yaw, mouth, ph = staff(i, t, B)
             it = item(staff_sp(i), f'staff{i}', x, z, j, mouth, C, B, t, yaw, face, phone=ph)
@@ -383,7 +399,7 @@ def people_at(t):
     x, z = _path(t)
     out = [('huang', x, z)]
     for name in SEN:
-        out.append((name,) + SEN[name])
+        out.append((name,) + tuple(senator(name, t, _CHECK_B)[:2]))     # where they really stand (pulled in)
     out += [(f'staff{i}', x_, z_) for i, (x_, z_) in enumerate(STAFF)]
     return out
 
@@ -407,6 +423,8 @@ def clip_check(fps=12):
 
 
 def render_one(args):
+    global FRAMES
+    FRAMES = args[2]
     setup(args[0] / args[1])
     return NS.render(args)
 
