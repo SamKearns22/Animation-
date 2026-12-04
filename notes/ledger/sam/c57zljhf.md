@@ -26,3 +26,6 @@ What do you mean 'a film isn't set up for them'
 ### 2026-12-04T08:32:04
 And once it says it couldn't check an object or item, what happens then?
 
+### 2026-12-04T08:34:09
+Okay, sounds good. Do first then do arms
+
