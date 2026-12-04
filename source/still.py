@@ -8,7 +8,7 @@ drew the wrong layer first); the AFTER picture is drawn fresh by the film's fram
     after(film, t) .......... the film's frame_image(t) as the code draws it now, at the video's size
     sheet(film, ts, box, ...) one labelled strip: before (and after) per time, cropped to box, written to OUT
 
-    python3 source/still.py FILM T [T2 ...] [--box X0,Y0,X1,Y1] [--after] [--out PATH]
+    python3 source/still.py FILM T [T2 ...] [--box X0,Y0,X1,Y1 in full-size frame dots] [--after] [--out PATH]
 """
 import os
 import subprocess
@@ -62,7 +62,9 @@ def sheet(film, ts, box=None, with_after=False, out=None):
         if with_after:
             row.append(('after (code now)', after(film, t, b.size if b is not None else None)))
         for label, im in row:
-            im = im.crop(box) if box else im
+            if box:                     # the box is in the film's full-size frame (1080 wide), whatever the video's size
+                f = im.width / 1080.0
+                im = im.crop(tuple(int(round(v * f)) for v in box))
             k = 540 / max(im.size)
             im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
             ImageDraw.Draw(im).text((6, im.height - 16), f'{t:.2f}s {label}', fill=(255, 0, 0))

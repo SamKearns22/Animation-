@@ -77,6 +77,8 @@ def scan(root=None, remote='origin', days=DAYS, now=None):
         if '/' not in ref:                                # the remote's HEAD pointer shows as the bare 'origin'
             continue
         name = ref.split('/', 1)[1]
+        if name.startswith('frames/'):                    # kept drawn frames (framestore.py), never work to merge
+            continue
         if name in (MAIN, 'HEAD') or int(when) < since:   # a branch with recent own commits has a recent tip
             continue
         log = _git(root, 'log', '--no-merges', '--no-renames', f'--since={int(since)}', '--format=%x00%ct',
