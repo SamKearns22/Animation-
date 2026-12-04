@@ -396,6 +396,47 @@ def touching_lands_or_refuses():
     return not bad, '; '.join(bad) or 'shoulder reached and checked; out of reach refused; pocket needs learning; send held until looked'
 
 
+@test
+def touching_lands_on_things():
+    """Right first time, limit 2 (Sam, 5 Dec: the touching tool and the arms job should combine): the same tool puts a
+    hand on a THING in the set (an armrest's front edge, a ledge, paper), given as where it is drawn. The hand lands in
+    the middle third of the edge and passes the check; a hand asked for at the very end of an edge is refused; an edge
+    that is not where the hand went (a hand that floats beside the paper) is refused, never drawn silently."""
+    import touching as TC
+    import people
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    cast = people.install(dict(people.load('huangderful')))
+    sh = dict(cast['huang'])
+    cam = B.Cam(1.0, 540, 960)
+    ph = TC.Placed(450, 1000, 0.4, 0.0, 0.0, 1.0, 120, 0, name='test')
+    th = Image.new('RGBA', (900, 1100), (0, 0, 0, 0))
+    jh = V.standing(sh)
+    a, b = (ph.screen(60, 250), ph.screen(200, 250))
+    bad = []
+    p = TC.thing_spot(a, b)
+    TC.reach(jh, 'R', ph, p)
+    ph.pts = V.person(th, cam, ph.fx, ph.fy - 928 * ph.sr, ph.sr, sh, 0.0, 0.0, jh)
+    try:
+        TC.check_thing(ph, 'R', a, b, 'the armrest')
+    except TC.TouchFault as e:
+        bad.append(f'a hand on the middle of an edge was refused: {e}')
+    try:
+        TC.check_thing(ph, 'R', (a[0], a[1] + 300), (b[0], b[1] + 300), 'the paper')
+        bad.append('a hand far from its edge was passed')
+    except TC.TouchFault:
+        pass
+    try:
+        TC.thing_spot(a, b, 0.95)
+        bad.append('a spot at the end of an edge was allowed')
+    except TC.TouchFault:
+        pass
+    return not bad, '; '.join(bad) or 'hand on the middle of an edge passes; far from it, or at its end, refused'
+
+
 # ------------------------------------------------------------------------------------------------ code finder (Sam's 1, 16 Nov)
 @test
 def code_finder_replay():
