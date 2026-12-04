@@ -93,14 +93,17 @@ count: 24
 mix: santaclara
 hats: 0
 seed: 2200 + i
-body (i): 1.78 m, man; 1.64 m, woman; 1.82 m, man; 1.74 m, man; 1.60 m, woman; 1.76 m, man; 1.69 m, woman; 1.80 m, man
+body (i): 1.78 m, man; 1.64 m, woman; 1.82 m, man; 1.74 m, man; 1.60 m, woman; 1.76 m, man; 1.69 m, woman; 1.80 m, man; 1.72 m, woman; 1.85 m, man; 1.66 m, woman; 1.75 m, man
 # Colours measured from the lobby photo (07, 5 Dec; video colours, so a little richer here), one look per member so
-# no two of the eight read alike (cast critique hunt 1: rows 1 and 4 were near twins): black hoodie and pale jeans;
-# green hoodie and cream trousers; cream jumper; pale blue jumper; navy fleece; grey jumper and brown trousers; a
-# light grey top; a dark shirt and black trousers.
-outfit (i): jumper 32 30 36, shirt 32 30 36, no tie; jumper 52 110 92, shirt 52 110 92, no tie; jumper 222 212 192, shirt 222 212 192, no tie; jumper 120 150 176, shirt 120 150 176, no tie; jumper 44 52 84, shirt 44 52 84, no tie; jumper 118 108 106, shirt 118 108 106, no tie; jumper 200 200 204, shirt 200 200 204, no tie; jumper 70 68 82, shirt 236 236 236, no tie
+# no two read alike (cast critique hunt 1: rows 1 and 4 were near twins). Sam, 5 Dec: "Maybe vary the clothing of the
+# employees a bit": twelve lines (members 9-12 had repeated 1-4), and more kinds of top from the photos: a black zip
+# hoodie; an NVIDIA-green zip hoodie; a red Christmas jumper over a white collar; a pale blue T-shirt; a navy fleece
+# and scarf; a brown blazer open at the neck; a light grey jumper over a white collar; a dark jumper over a white shirt;
+# a cream jumper; a black jacket open at the neck; a burgundy zip hoodie; a black T-shirt.
+outfit (i): jumper 32 30 36, shirt 32 30 36, no tie, trainers; jumper 118 172 40, shirt 118 172 40, no tie, trainers; jumper 186 36 44, shirt 236 236 232, no tie; jumper 120 150 176, shirt 120 150 176, no tie, sleeves short, trainers; jumper 44 52 84, shirt 44 52 84, no tie; suit 110 86 64, shirt 210 220 236, no tie, open collar; jumper 200 200 204, shirt 236 236 232, no tie; jumper 70 68 82, shirt 236 236 236, no tie; jumper 222 212 192, shirt 222 212 192, no tie, trainers; suit 30 32 40, shirt 236 236 232, no tie, open collar; jumper 128 36 56, shirt 128 36 56, no tie, trainers; jumper 26 26 30, shirt 26 26 30, no tie, sleeves short
+extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip; 
 # Hair one cut per member, matched to the body line so each reads clearly as a man or a woman at phone size (hunt 1:
 # "man or woman is not clear"; a long-haired man and a short-haired woman were the unclear ones):
-hair (i): short; long; receding; side; bob; crop; bun; curly
-trousers (i): 150 164 186; 226 216 200; 50 56 80; 90 104 140; 30 30 34; 82 60 52; 40 42 50; 26 26 30
-shoes (i): 236 236 232; 236 236 232; 22 22 24; 120 120 124; 236 236 232; 70 50 40; 22 22 24; 22 22 24
+hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short
+trousers (i): 150 164 186; 226 216 200; 50 56 80; 90 104 140; 30 30 34; 82 60 52; 40 42 50; 26 26 30; 46 66 110; 30 30 34; 150 164 186; 120 104 80
+shoes (i): 236 236 232; 236 236 232; 22 22 24; 120 120 124; 236 236 232; 70 50 40; 22 22 24; 22 22 24; 236 236 232; 22 22 24; 236 236 232; 22 22 24
