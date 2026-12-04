@@ -104,6 +104,7 @@ def dome(cx, cz, rx, rz, h, c, n=10):
         # half-ellipse drift built as a fan of vertical wedges
     return out
 
+DW, DH = 1.15, 2.6                                  # half-width and height of the doorway (people looked tiny beside the old 3.8 x 3.2 m one)
 def lobby():
     """The entrance hall behind the doors (Sam, 4 Dec, note 19: the door led nowhere). From the news pictures of his return
     to the Santa Clara headquarters: a tall light atrium where the staff packed in, with balconies on the upper floors
@@ -154,20 +155,22 @@ def scenery():
             tint = (86, 122, 150) if (i + k) % 2 else (104, 140, 168)
             if k == 2 and (i % 3 == 0): tint = (150, 178, 198)
             if k == 0 and i in (-1, 0):                       # the doorway is a real opening (Sam, 4 Dec, note 19): glass beside it and above it only
-                lo, hi = (x0, -1.9) if i == -1 else (1.9, x1)
+                lo, hi = (x0, -DW) if i == -1 else (DW, x1)
                 S.append(quad([(lo + .1, y0 + .1, 0), (hi - .1, y0 + .1, 0), (hi - .1, y1 - .1, 0), (lo + .1, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
-                a, b = (-1.9, x1) if i == -1 else (x0, 1.9)
-                S.append(quad([(a, 3.35, 0), (b, 3.35, 0), (b, y1 - .1, 0), (a, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
+                a, b = (-DW, x1) if i == -1 else (x0, DW)
+                S.append(quad([(a, DH + .15, 0), (b, DH + .15, 0), (b, y1 - .1, 0), (a, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
                 continue
             S.append(quad([(x0 + .1, y0 + .1, 0), (x1 - .1, y0 + .1, 0), (x1 - .1, y1 - .1, 0), (x0 + .1, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
-    S += box(-80, -2.1, 0, .5, -1, .6, (60, 66, 74)) + box(2.1, 80, 0, .5, -1, .6, (60, 66, 74))   # plinth, open at the doors
+    for xa in range(0, 80, 4):                      # plinth, open at the doors, in 4 m panels
+        xs = max(xa, DW + .2)
+        S += box(xs, xa + 4, 0, .5, -1, .6, (60, 66, 74)); S += box(-xa - 4, -xs, 0, .5, -1, .6, (60, 66, 74))
     S += box(-80, 80, 13.8, 14.6, -1, .8, (58, 64, 72), (244, 247, 252))   # roof edge with snow
     # entrance portico with columns and canopy
     # the porch roof: shallow and low enough that the big logo above it shows from the close, low ending camera
     S += box(-7.5, 7.5, 5.0, 5.6, 0, 1.7, (50, 56, 64), (244, 247, 252))
     S.append(quad([(-7.5, 5.0, 0), (7.5, 5.0, 0), (7.5, 5.0, 1.7), (-7.5, 5.0, 1.7)], (205, 208, 214), np.array([0, -1, 0.])))
     S += box(-7.2, -6.6, 0, 5.0, 1.0, 1.5, (210, 214, 220)); S += box(6.6, 7.2, 0, 5.0, 1.0, 1.5, (210, 214, 220))
-    S += box(-2.05, -1.9, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(1.9, 2.05, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(-2.05, 2.05, 3.2, 3.35, -.2, .06, (30, 32, 38))
+    S += box(-DW - .15, -DW, 0, DH + .1, -.2, .06, (30, 32, 38)); S += box(DW, DW + .15, 0, DH + .1, -.2, .06, (30, 32, 38)); S += box(-DW - .15, DW + .15, DH, DH + .15, -.2, .06, (30, 32, 38))
     S.append(("doors",))
     return S
 
@@ -191,17 +194,12 @@ def tree(x, z, h=6.5):
         S.append(("dot", np.array([x + r * math.cos(a), y, z + r * math.sin(a)]), col, .22))
     return S
 def drift(cx, cz, rx, h):
-    S = []; n = 8
-    for i in range(n):
-        a0 = math.pi * i / n; a1 = math.pi * (i + 1) / n
-        x0, x1 = cx + rx * math.cos(a0), cx + rx * math.cos(a1)
-        y0, y1 = h * math.sin(a0), h * math.sin(a1)
-        S.append(quad([(x0, y0, cz + 1.2), (x1, y1, cz + 1.2), (x1, y1, cz - .3), (x0, y0, cz - .3)], (246, 249, 253), np.array([0, 1, .4])))
-        S.append(quad([(x0, 0, cz + 1.2), (x1, 0, cz + 1.2), (x1, y1, cz + 1.2), (x0, y0, cz + 1.2)], (226, 233, 243), np.array([0, 0, 1.])))
-    return S
+    """A long low snow drift, made of three overlapping solid mounds (the old one was a ribbed cage of flat wedges that
+    showed through itself: Sam, 4 Dec, clipping note)."""
+    return [("mound", np.array([cx + rx * f, 0.0, cz + .4]), rx * .62, 1.0 + .1 * i, h * (.8 + .1 * i), float(3 + i + cx % 5)) for i, f in enumerate((-.5, 0.0, .5))]
 def sign():
     """Big freestanding NVIDIA monument sign, left of the path, wrapped in Christmas."""
-    S = []; sx, sz = -9.0, 20.0
+    S = []; sx, sz = -9.0, 22.5
     S += box(sx - 5.2, sx + 5.2, 0, 1.0, sz - .8, sz + .8, (70, 74, 82), (248, 250, 253))
     S += box(sx - 5, sx + 5, 1.0, 6.2, sz - .45, sz + .45, (16, 16, 16), (248, 250, 253))
     S.append(("logo", [(sx - 4.6, 5.9, sz + .46), (sx + 4.6, 5.9, sz + .46), (sx + 4.6, 1.3, sz + .46), (sx - 4.6, 1.3, sz + .46)]))
@@ -309,7 +307,7 @@ def hermite(keys, t):
     return h00 * P[i] + h10 * m(i) + h01 * P[i + 1] + h11 * m(i + 1)
 # The swoop as Sam passed it, then (Sam, 4 Dec: "We need to be closer to Jensen and the dancers") the camera keeps
 # coming in as Jensen walks out, ending about 2.8 m from him at about the dancers' eye height.
-CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 38)), (3.6, (2, 6, 29)), (5.2, (.8, 3.4, 19)), (6.2, (0, 2.7, 12.0)), (8.6, (0, 1.8, 9.0)), (28, (0, 1.8, 8.7))]
+CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 38)), (3.6, (2, 6, 29)), (5.2, (.8, 3.4, 19)), (6.2, (0, 2.7, 12.0)), (8.6, (0, 1.78, 8.55)), (28, (0, 1.75, 8.4))]
 TGT = [(0, (-9, 5.5, 20)), (1.8, (-9, 4.5, 20)), (3.6, (-2, 3.6, 8)), (5.2, (0, 2.6, 2)), (6.2, (0, 2.3, 0)), (8.6, (0, 1.45, 0)), (28, (0, 1.45, 0))]
 def basis(C, T):
     f = T - C; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
@@ -349,23 +347,23 @@ def render(args):
     for it in scene:
         if it[0] == "doors":
             for side in (-1, 1):
-                hx = side * 1.8
+                hx = side * DW
                 dv = np.array([-side * math.cos(ang), 0, math.sin(ang)])           # along the leaf, from its hinge
                 nv = np.array([side * math.sin(ang), 0, math.cos(ang)])            # out of its outside face
-                x2, z2 = hx + dv[0] * 1.8, .05 + dv[2] * 1.8
-                pts = [(hx, 0, .05), (x2, 0, z2), (x2, 3.0, z2), (hx, 3.0, .05)]
+                x2, z2 = hx + dv[0] * DW, .05 + dv[2] * DW
+                pts = [(hx, 0, .05), (x2, 0, z2), (x2, DH - .1, z2), (hx, DH - .1, .05)]
                 door_items.append(("poly", [np.array(p, float) for p in pts], (150, 190, 215, 95)))   # glass: the hall shows through it
-                door_items.append(("poly", [np.array(p, float) for p in [(hx - side*.15, .9, .06), (x2 + side*.15*math.cos(ang), .9, z2), (x2 + side*.15*math.cos(ang), 1.0, z2), (hx - side*.15, 1.0, .06)]], (200, 205, 212)))
+                door_items.append(("poly", [np.array(p, float) for p in [(hx - side*.1, .9, .06), (x2 + side*.1*math.cos(ang), .9, z2), (x2 + side*.1*math.cos(ang), 1.0, z2), (hx - side*.1, 1.0, .06)]], (200, 205, 212)))
                 # a wreath hung on the leaf: it rides on the leaf's face (placed from the leaf's own corners every frame), so it
                 # turns and swings with the door and is hidden when that face turns away
-                c0 = np.array([hx, 1.95, .05]) + dv * .9 + nv * .05
+                c0 = np.array([hx, 1.55, .05]) + dv * (DW * .5) + nv * .05
                 if (C - c0) @ nv > 0:
-                    ring = [c0 + dv * .5 * math.cos(q) + np.array([0, .5 * math.sin(q), 0]) for q in np.linspace(0, 2 * math.pi, 25)]
-                    door_items.append(("doorline", ring, (28, 130, 60), 4.5))
+                    ring = [c0 + dv * .33 * math.cos(q) + np.array([0, .33 * math.sin(q), 0]) for q in np.linspace(0, 2 * math.pi, 25)]
+                    door_items.append(("doorline", ring, (28, 130, 60), 3.2))
                     for q in range(8):
                         qq = q * .785
-                        door_items.append(("doordot", c0 + dv * .5 * math.cos(qq) + np.array([0, .5 * math.sin(qq), 0]) + nv * .03, [(255, 80, 80), (255, 230, 120), (250, 250, 250), (110, 190, 255)][q % 4], .06))
-                    door_items.append(("doordot", c0 + np.array([0, -.5, 0]) + nv * .04, (205, 28, 40), .16))
+                        door_items.append(("doordot", c0 + dv * .33 * math.cos(qq) + np.array([0, .33 * math.sin(qq), 0]) + nv * .03, [(255, 80, 80), (255, 230, 120), (250, 250, 250), (110, 190, 255)][q % 4], .045))
+                    door_items.append(("doordot", c0 + np.array([0, -.33, 0]) + nv * .04, (205, 28, 40), .12))
         else: items.append(it)
     draw_list = []
     if door_angle(t) > .5:      # warm light spilling out from the lobby
@@ -409,7 +407,7 @@ def render(args):
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             pc = clip_near(pc)
             if len(pc) < 3: continue
-            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((L(idx, it, depth), "poly", pc, it[2]))
+            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((L(idx, it, depth), "poly", pc, it[2], it[4] if len(it) > 4 and len(pc) == 4 else None))
         elif it[0] == "line":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             if min(p[2] for p in pc) < .5: continue
@@ -451,7 +449,10 @@ def render(args):
             if len(a[3]) == 4:                                  # glass: blended over what is behind it
                 ov_ = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov_).polygon(pts, fill=a[3]); img.alpha_composite(ov_); d = ImageDraw.Draw(img, "RGBA")
             else: d.polygon(pts, fill=a[3] + (255,))
-            d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
+            if len(a) > 4 and a[4] is not None:                 # a panel cut from a long face: ink only its outside edges
+                for q_ in range(4):
+                    if a[4][q_]: d.line([pts[q_], pts[(q_ + 1) % 4]], fill=INK + (255,), width=OW)
+            else: d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
         elif kind == "mound":                    # white snow, a pale blue shade low on the side away from the sun
             d.polygon(a[2], fill=(252, 253, 255, 255))
             ys = [q[1] for q in a[2]]; ymax, ymin = max(ys), min(ys); cut = ymin + (ymax - ymin) * .62
@@ -675,6 +676,35 @@ def mound_outline(c, rx, rz, h, seed, C, B):
     return lo[:-1] + hi[:-1]
 BLV, BLV_END = 2.6, 60          # red half-width (the sign by the path stands just clear of the grey edge), length
 SCENE = SCENE + world2()
+
+def split_long(scene, maxlen=4.0):
+    """Draw order by mean depth fails on a long polygon seen at a slant (the sign, the roof edge): near objects drew
+    through it or behind it (Sam, 4 Dec, clipping and pop-in notes). So every four-cornered polygon with an edge over
+    `maxlen` metres is cut into panels no longer than that; only the true outside edges keep the ink line (a 5th item says
+    which of the 4 edges), so the cut shows no seams."""
+    out = []
+    for it in scene:
+        if it[0] != "poly" or len(it[1]) != 4 or len(it) > 4:
+            out.append(it); continue
+        P = [np.asarray(q, float) for q in it[1]]
+        e = [np.linalg.norm(P[(i + 1) % 4] - P[i]) for i in range(4)]
+        ba = 1 if max(e[0], e[2]) >= max(e[1], e[3]) else 0            # cut along the longer pair of edges: edges 0 and 2 (or 1 and 3)
+        n = int(math.ceil(max(e) / maxlen))
+        if n < 2: out.append(it); continue
+        bias = it[3] if len(it) > 3 else 0.0
+        for k in range(n):
+            u0, u1 = k / n, (k + 1) / n
+            if ba == 1:     # long edges 0 (P0->P1) and 2 (P2->P3): strip k runs between them
+                a0 = P[0] + (P[1] - P[0]) * u0; a1 = P[0] + (P[1] - P[0]) * u1
+                b1 = P[3] + (P[2] - P[3]) * u1; b0 = P[3] + (P[2] - P[3]) * u0
+                pts = [a0, a1, b1, b0]; edges = (True, k == n - 1, True, k == 0)
+            else:           # long edges 1 (P1->P2) and 3 (P3->P0)
+                a0 = P[1] + (P[2] - P[1]) * u0; a1 = P[1] + (P[2] - P[1]) * u1
+                b1 = P[0] + (P[3] - P[0]) * u1; b0 = P[0] + (P[3] - P[0]) * u0
+                pts = [b0, a0, a1, b1]; edges = (k == 0, True, k == n - 1, True)
+            out.append(("poly", pts, it[2], bias, edges))
+    return out
+SCENE = split_long(SCENE)
 
 
 # ================================================= the clip check (Sam, 4 Dec, note 11: Jensen walked through a drift)
