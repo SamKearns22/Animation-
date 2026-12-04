@@ -15,8 +15,8 @@ CAM2 = B_.Cam(1.0, 540, 960)
 BEAT = 60 / 68.0; MOST = 7.21                      # the downbeat of "most", seconds into the track
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 VOICE, SR = sf.read('/tmp/w/out-voice.wav'); OPEN = mouths.loudness_open(VOICE, SR, 100)
-DANCERS = [('mei', -1.9, 4.3, 1), ('lin', -2.8, 4.9, 1), ('xia', -3.6, 4.3, 1),
-           ('yan', 1.9, 4.3, -1), ('jing', 2.8, 4.9, -1), ('hua', 3.6, 4.3, -1)]
+DANCERS = [('mei', -2.3, 5.4, 1), ('lin', -3.2, 4.8, 1), ('xia', -4.0, 4.2, 1),
+           ('yan', 2.3, 5.4, -1), ('jing', 3.2, 4.8, -1), ('hua', 4.0, 4.2, -1)]
 PHASE = {'mei': 0.0, 'lin': .05, 'xia': -.04, 'yan': .03, 'jing': -.05, 'hua': .06}      # each dancer's own timing (beats)
 AMP = {'mei': 1.0, 'lin': .9, 'xia': 1.12, 'yan': .95, 'jing': 1.08, 'hua': .88}
 
@@ -25,40 +25,69 @@ def reach(j, side, deg, r=300, pole='down', shape='palm'):
     sg = -1 if side == 'L' else 1; sh = j['sh' + side]; a = math.radians(deg)
     V.arm_to(j, side, (sh[0] + sg * r * math.sin(a), sh[1] + r * math.cos(a), sh[2] + 20), pole, shape)
 
-def dancer_pose(sp, name, t, mirror):
+def dancer_pose(sp, name, t, mirror, idx=0):
+    """A six-move Christmas routine, one move a bar (four beats), each dancer a touch off the beat and a touch bigger or smaller."""
     tb = (t - MOST) / BEAT + PHASE[name]; a = AMP[name]
     j = V.standing(sp)
-    sw = math.sin(math.pi * tb) * mirror                         # sways left, then right, one beat each way
-    burst = max(0.0, min(1.0, (t - NS.DOOR_T) / .15)) * max(0.0, min(1.0, (7.5 - t) / .5))   # arms thrown up as the doors burst
-    twinkle = 0.0
-    if t > 7.0:
-        ph = tb % 4                                              # every fourth beat: both hands up, wiggling (jazz hands)
-        twinkle = max(0.0, min(1.0, 1 - abs(ph - 3.5) / .7)) if ph > 2.8 else 0.0
-    aL = 100 + 38 * sw * a; aR = 100 - 38 * sw * a
-    aL = aL * (1 - twinkle) + (165 + 8 * math.sin(tb * 18)) * twinkle; aR = aR * (1 - twinkle) + (165 - 8 * math.sin(tb * 18)) * twinkle
-    aL = aL * (1 - burst) + 170 * burst; aR = aR * (1 - burst) + 170 * burst
-    if t < NS.DOOR_T - .4: aL, aR = 100 + 38 * sw * a, 100 - 38 * sw * a
-    reach(j, 'L', aL, 290, 'out'); reach(j, 'R', aR, 290, 'out')
-    j['bob'] = 10 * abs(math.sin(math.pi * tb)) * a + 14 * burst
-    j['lean'] = 0.0
+    bar = int(math.floor(tb / 4)) if tb >= 0 else -1; ph = tb - 4 * bar if bar >= 0 else tb % 4
+    move = (bar % 6) if bar >= 0 else 0
+    sw = math.sin(math.pi * tb) * mirror
+    burst = max(0.0, min(1.0, (t - NS.DOOR_T) / .15)) * max(0.0, min(1.0, (7.4 - t) / .5))
+    if move == 0:                                   # sway and wave: arms swing side to side
+        aL, aR, r = 100 + 40 * sw * a, 100 - 40 * sw * a, 290
+    elif move == 1:                                 # jingle bells: both fists shaken beside the head
+        sh = math.sin(tb * 2 * math.pi * 2.0) * 9
+        aL, aR, r = 142 + sh, 142 - sh, 250
+    elif move == 2:                                 # the wave: a ripple of raised arms along the row
+        w = math.sin(math.pi * (tb - 0.45 * idx * mirror))
+        aL, aR, r = 100 + 70 * max(0, w) * a, 100 + 70 * max(0, -w) * a if False else 100 + 70 * max(0, w) * a, 290
+    elif move == 3:                                 # Christmas tree: hands up together over the head
+        k = .5 + .5 * math.sin(math.pi * tb); aL, aR, r = 150 + 20 * k, 150 + 20 * k, 300
+    elif move == 4:                                 # pump: one arm up, the other down, every beat
+        up = (int(math.floor(tb)) % 2 == 0) == (mirror > 0)
+        aL, aR, r = (172, 55, 300) if up else (55, 172, 300)
+    else:                                           # reindeer antlers: hands splayed beside the head, wiggling
+        sh = math.sin(tb * 2 * math.pi * 3.0) * 7
+        aL, aR, r = 135 + sh, 135 - sh, 250
+    if t < NS.DOOR_T - .4: aL, aR, r = 100 + 40 * sw * a, 100 - 40 * sw * a, 290
+    aL = aL * (1 - burst) + 172 * burst; aR = aR * (1 - burst) + 172 * burst
+    reach(j, 'L', aL, r, 'out'); reach(j, 'R', aR, r, 'out')
+    # step-touch: weight shifts, the free foot just lifts off the floor, the other stays planted
+    lift = 22 * max(0.0, math.sin(math.pi * tb)) * a
+    side = 'L' if int(math.floor(tb)) % 2 == 0 else 'R'
+    f = j.get('foot' + side)
+    if f: j['foot' + side] = (f[0] * (1 + .25 * sw * (-1 if side == 'L' else 1) * 0), f[1] - lift, f[2])
+    j['bob'] = 0.0                                  # feet stay on the ground (the first cut lifted them)
     return j
 
 def huang_state(t):
-    """(x, z, pose joints, mouth) for Jason Huang; None before he steps out."""
+    """(x, z, pose joints, mouth, extras) for Jason Huang; None before he steps out."""
     sp = CAST['huang']; T0 = NS.DOOR_T - .05
     if t < T0: return None
-    STEP, SPS = 0.85, 3.0; v = STEP * SPS                              # a big, bouncy stride (metres per second)
-    z0, z1 = 0.6, 5.6; dur = (z1 - z0) / v
+    STEP, SPS = 0.85, 3.0; v = STEP * SPS
+    z0, z1 = 0.6, 6.4; dur = (z1 - z0) / v
     k = min(1.0, (t - T0) / dur); z = z0 + (z1 - z0) * k
     j = moves.gait(sp, t - T0, 'brisk', stride=STEP / V.M_PER_UNIT, steps_per_s=SPS) if k < 1.0 else V.standing(sp)
-    up = max(0.0, min(1.0, (t - T0) / 0.6))                           # arms sweep wide as he comes out
-    tb = (t - MOST) / BEAT
-    for side in 'LR':
-        reach(j, side, 70 + 40 * up + (6 * math.sin(math.pi * tb) * (1 if side == 'L' else -1) if k >= 1 else 0), 350, 'down', 'palm')
-    if k >= 1.0: j['bob'] = 6 * abs(math.sin(math.pi * tb))
+    tb = (t - MOST) / BEAT; bt = math.sin(math.pi * tb)
+    up = max(0.0, min(1.0, (t - T0) / 0.6))
+    if k < 1.0:
+        aL = aR = 70 + 40 * up; r = 350
+    else:
+        T = t
+        if T < 10.5: aL = aR = 100 + 8 * bt; r = 350                      # arms wide, bouncing on the beat
+        elif T < 12.8: aL = aR = 172; r = 330                            # the held "year": arms to the sky
+        elif T < 15.0: aL, aR, r = 100 + 25 * bt, 100 - 25 * bt, 320     # conducting the dancers side to side
+        elif T < 17.0: aL, aR, r = 175, 60, 320                          # one arm high, one low: the big parade wave
+        elif T < 19.0: aL, aR, r = 60, 175, 320
+        elif T < 20.9: aL = aR = 140 + 14 * math.sin(tb * 2 * math.pi * 2); r = 260    # shaking jingle bells
+        elif T < 23.0: aL = aR = 100 + 30 * bt; r = 340
+        else: aL = aR = 172; r = 330                                      # the last "year": both arms up
+    reach(j, 'L', aL, r, 'down', 'palm'); reach(j, 'R', aR, r, 'down', 'palm')
+    j['bob'] = 0.0
     o = float(OPEN[min(len(OPEN) - 1, int(t * 100))]) if t * 100 < len(OPEN) else 0.0
     m = 'v:rest' if o < .08 else 'v:E' if o < .3 else 'v:O' if o < .55 else 'v:AI'
-    return 0.0, z, j, m
+    blink = 1.0 if (t % 3.1) < .12 else 0.0
+    return 0.0, z, j, m, dict(brows='joy', blink=blink, head_nod=6 * math.sin(tb * math.pi), head_turn=10 * math.sin(t * 1.3))
 
 def santa_hat(img, x, neck_y, s, bounce=0.0):
     d = ImageDraw.Draw(img, "RGBA")
@@ -73,8 +102,8 @@ def shadow(img, x, y, w):
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).ellipse((x - w, y - w * .22, x + w, y + w * .22), fill=(40, 60, 90, 70))
     img.alpha_composite(ov)
 
-def person_item(name, wx, wz, j, mouth, C, B, t, hat=False):
-    sp = dict(CAST[name]); 
+def person_item(name, wx, wz, j, mouth, C, B, t, hat=False, extra=None):
+    sp = dict(CAST[name]); extra = dict(extra or {}); nod = extra.pop('head_nod', 0.0); turn = extra.pop('head_turn', 0.0); sp.update(extra)
     if mouth: sp['mouth'] = mouth
     px, py, pz = NS.proj(np.array([wx, 0.0, wz]), C, B)
     if pz < 1: return None
@@ -86,13 +115,13 @@ def person_item(name, wx, wz, j, mouth, C, B, t, hat=False):
             s2 = 0.3; tile = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
             V_.person(tile, CAM2, 540, 1000 - 928 * s2, s2, sp, t, 0.0, j)
             if hat: santa_hat(tile, 540, 1000 - 928 * s2, s2, 6 * math.sin(t * 9))
-            tile = tile.crop((140, 1000 - int(1000 * s2 / 0.3 * 0 + 520), 940, 1020))
+            tile = tile.crop((140, 480, 940, 1020))
             k = s / s2; w, hh = max(1, int(tile.width * k)), max(1, int(tile.height * k))
             small = tile.resize((w, hh), Image.LANCZOS)
-            img.alpha_composite(small, (int(sx - w * 400 / 800), int(sy - hh * (1020 - 1000) / tile.height - hh * 1000 / tile.height + hh * 0)) if False else (int(sx - w / 2), int(sy - hh * 1000 / tile.height + hh * 0)))
+            img.alpha_composite(small, (int(sx - w / 2), int(sy - hh * 520 / 540)))
             return
         try:
-            V_.person(img, CAM2, sx, sy - 928 * s, s, sp, t, 0.0, j)
+            V_.person(img, CAM2, sx, sy - 928 * s, s, sp, t, 0.0, j, head_yaw=turn)
         except Exception as e:
             V_.person(img, CAM2, sx, sy - 928 * s, s, sp, t, 0.0, V.standing(sp))
         if hat: santa_hat(img, sx, sy - 928 * s, s, 6 * math.sin(t * 9))
@@ -100,13 +129,13 @@ def person_item(name, wx, wz, j, mouth, C, B, t, hat=False):
 
 def hook(t, C, B):
     items = []
-    for name, x, z, mir in DANCERS:
-        it = person_item(name, x, z, dancer_pose(CAST[name], name, t, mir), None, C, B, t)
+    for idx, (name, x, z, mir) in enumerate(DANCERS):
+        it = person_item(name, x, z, dancer_pose(CAST[name], name, t, mir, idx % 3), 'grin', C, B, t, extra=dict(brows='joy', blink=1.0 if ((t + idx * .7) % 3.4) < .12 else 0.0, head_turn=8 * math.sin(t * 1.1 + idx)))
         if it: items.append(it)
     h = huang_state(t)
     if h:
-        x, z, j, m = h
-        it = person_item('huang', x, z, j, m, C, B, t, hat=True)
+        x, z, j, m, ex = h
+        it = person_item('huang', x, z, j, m, C, B, t, hat=True, extra=ex)
         if it: items.append(it)
     return items
 
