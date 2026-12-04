@@ -1038,49 +1038,18 @@ def channel(desc, film, key, ch, t):
 
 
 # =============================================== films =============================================================
-def _milburn():
-    """Milburn's side of the kit: stand-in timing until Sam records; nobody walks, holds or sits on a kit seat (his
-    chair is painted by the room); the film places everyone itself, so marks are not used."""
-    import milburn as M
-    spans = {s: (a, b) for s, a, b in M.SHOTS}
-    return dict(
-        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
-        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: spans[shot],
-        ground=lambda on, x, d: None, props={}, extras={}, seats={}, sp=M.face_sp,
-        mark=lambda shot, who: None, people=set(), acting_list='notes/milburn.md', hooks={}, stands_in={})
+FILMS = {}      # film name -> its side of the kit: each film's OWN file puts itself here (register), the kit names no film
 
 
-def _brexit():
-    """Open Wounds' side of the kit (chat 14): stand-in timing until Sam records; May and Blair on the sitting kit's
-    seats (her office chair, his wing chair), Kemi standing; the film places everyone itself, so marks are not used."""
-    import brexit_is_done as M
-    import sitting as SIT
-    spans = {s: (a, b) for s, a, b in M.SHOTS}
-    return dict(
-        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
-        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: spans[shot],
-        ground=lambda on, x, d: None, props={}, extras={},
-        seats={'office': lambda: SIT.seat_for('office'), 'armchair': lambda: SIT.seat_for('armchair')},
-        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/brexit-is-done.md', hooks={},
-        stands_in={})
+def register(film, side):
+    """A film's own file hands the kit its side (stand-in timing, seats, hooks) before it asks for it (tool audit
+    chat 5, 4 Dec: the kit used to import three finished films itself, so it could never be tidied without them)."""
+    FILMS[film] = side
 
 
-def _disgraced():
-    """Disgraced's side of the kit (chat 5): stand-in timing until Sam records; both men in the sitting kit's armchair,
-    turned 65 degrees; the film places them itself (marks unused); head moves sized from each camera's distance."""
-    import disgraced as M
-    import sitting as SIT
-    return dict(
-        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
-        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.SPAN[shot],
-        ground=lambda on, x, d: None, props={}, extras={},
-        seats={'armchair': lambda: SIT.seat_for('armchair')},
-        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/disgraced.md', hooks={},
-        stands_in={}, screen_s=M.screen_s, shot_names=M.SHOT_ID)   # its SHOTS name views, not shots
-
-
-FILMS = {'milburn': _milburn, 'brexit-is-done': _brexit, 'disgraced': _disgraced}
 def film_side(film):
+    if film not in FILMS:
+        raise KeyError(f"{film}: no side of the kit registered; the film's own file registers it (acting.register)")
     return FILMS[film]()
 
 

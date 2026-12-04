@@ -323,8 +323,6 @@ def flashes_same_as_prepper():
 
 
 FINISHED_OWN = ('brexit_is_done', 'disgraced')    # finished films' own files that freeze.FILM does not name
-ACTING_HOSTS_LEFT = {'milburn'}   # acting.FILMS' hosts for the posted Milburn, Open Wounds and Huwbris: their next
-#                                   home is each film's own file (tool audit chat 5); Blessed's went to the store
 
 
 def old_side_users(sources):
@@ -373,7 +371,7 @@ def old_sides_only_for_finished_films():
     if users:
         bad.append(f'the old way loaded by {sorted(users)}')
     for kit in ('people', 'places', 'acting', 'catalogue', 'rough'):
-        films = film_loads(srcs[kit]) - (ACTING_HOSTS_LEFT if kit == 'acting' else set())
+        films = film_loads(srcs[kit])
         if films:
             bad.append(f'{kit} loads finished films\' files: {sorted(films)}')
     caught = old_side_users({'places': srcs['places'] + '\nimport people_before\n'})

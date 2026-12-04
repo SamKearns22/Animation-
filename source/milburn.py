@@ -242,10 +242,27 @@ def face_sp(shot, who, t, mood, shades=None):
 _MOVES = {}
 
 
+def _acting_side():
+    """Milburn's side of the kit: stand-in timing until Sam records; nobody walks, holds or sits on a kit seat (his
+    chair is painted by the room); the film places everyone itself, so marks are not used."""
+    import milburn as M
+    spans = {s: (a, b) for s, a, b in M.SHOTS}
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: spans[shot],
+        ground=lambda on, x, d: None, props={}, extras={}, seats={}, sp=M.face_sp,
+        mark=lambda shot, who: None, people=set(), acting_list='notes/milburn.md', hooks={}, stands_in={})
+
+
+import acting as _AC                 # noqa: E402  the kit holds no film: each film hands it its own side
+_AC.register(FILM, _acting_side)
+
+
 def moves():
     """(the moves file, the film's side) for the kit, read once."""
     if not _MOVES:
         import acting as AC
+        AC.register(FILM, _acting_side)
         _MOVES.update(AC=AC, desc=AC.load(FILM), film=AC.film_side(FILM))
     return _MOVES
 

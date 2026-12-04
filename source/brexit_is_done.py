@@ -336,10 +336,30 @@ def face_sp(shot, who, t, mood, shades=None):
 _MOVES = {}
 
 
+def _acting_side():
+    """Open Wounds' side of the kit (chat 14): stand-in timing until Sam records; May and Blair on the sitting kit's
+    seats (her office chair, his wing chair), Kemi standing; the film places everyone itself, so marks are not used."""
+    import brexit_is_done as M
+    import sitting as SIT
+    spans = {s: (a, b) for s, a, b in M.SHOTS}
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: spans[shot],
+        ground=lambda on, x, d: None, props={}, extras={},
+        seats={'office': lambda: SIT.seat_for('office'), 'armchair': lambda: SIT.seat_for('armchair')},
+        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/brexit-is-done.md', hooks={},
+        stands_in={})
+
+
+import acting as _AC                 # noqa: E402  the kit holds no film: each film hands it its own side
+_AC.register(FILM, _acting_side)
+
+
 def acted(shot, who, t):
     """(face sp, joints) for who's block in shot at film time t (story/brexit-is-done-moves.txt)."""
     if not _MOVES:
         import acting as AC
+        AC.register(FILM, _acting_side)
         _MOVES.update(AC=AC, desc=AC.load(FILM), film=AC.film_side(FILM))
     m = _MOVES
     sp, _, _, j, hy = m['AC'].person(m['desc'], m['film'], shot, t)

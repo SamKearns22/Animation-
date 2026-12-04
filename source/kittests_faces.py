@@ -822,6 +822,7 @@ def acting_at_milburn_standard():
     every face set to neutral fails, and so does Disgraced without its moves file (its first animatic)."""
     import copy
     import acting as A
+    import milburn, disgraced            # noqa: F401  each posted film registers its own side of the kit
     good = A.face_faults('milburn') + A.face_faults('disgraced')
     desc = copy.deepcopy(A.load('disgraced'))
     for b in desc['shots'].values():
