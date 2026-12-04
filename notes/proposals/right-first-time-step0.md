@@ -160,3 +160,7 @@ guards the curve tool).
   (Superseded:  (people_turned / turnhead.hair: find where its
   pieces are inked), then Huw's side hair and collar flap ... (list above).)
 
+- Kit tests reaching the removals (51 run, 3-4 Dec): 47 passed first time; check_cards_cover_every_check had a floor of
+  300 checks (now > 200: retiring checks is the aim) and passes; people_from_a_description crashed only because this
+  copy had no film bookmarks (freeze.fetch_tags() restores them) and passes; huw_closed_mouth_level marked out-of-date
+  (red before this chat; its box must follow his mouth); turned_heads_for_anyone known (Vance, other work).
