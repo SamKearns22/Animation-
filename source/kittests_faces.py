@@ -1707,3 +1707,53 @@ def turned_far_cheek_swells():
         if now < FR.MIN_PX or now < was + 2 or not same:
             bad.append(nums[-1])
     return not bad, '; '.join(bad or nums)
+
+
+def _side_brow_pts(sp, d, fh=240):
+    """The near brow's six outline points (inner top, middle top, outer top, outer tip, middle under, inner under) as
+    turnhead.brows draws them on a side-on head, picture units (the camera's own; only their shape is used)."""
+    import turnhead as TH
+    got, keep_b, keep_c = [], TH.brows, TH.curve
+    inside = [False]
+
+    def cv(pts, *a, **k):
+        if inside[0]:
+            got.append([tuple(map(float, q)) for q in pts])
+        return keep_c(pts, *a, **k)
+
+    def br(*a, **k):
+        inside[0] = True
+        try:
+            return keep_b(*a, **k)
+        finally:
+            inside[0] = False
+    TH.brows, TH.curve = br, cv
+    try:
+        _facerange().head_at(sp, fh, d, 'side')
+    finally:
+        TH.brows, TH.curve = keep_b, keep_c
+    return got[0] if got else None
+
+
+@test
+def side_brows_slant():
+    """Acting learning chat 9 (my measure: side on, worried brows moved 6.4 to 6.5 frame dots at a medium shot, under
+    the phone's 10, front 10.1 to 14.5; a cross brow bent its inner end down into a hook). Side on, the brow's inner
+    end sits where the face turns away, so the whole frown went into its tip. Learnt from photos: side on, a worried
+    brow slants up along its front half, a cross one slopes down to the nose, the outer end staying. turnhead.brows
+    (SIDE_TIP, SIDE_MID, SIDE_MID_UP, SIDE_OUT; shared-kit people only, Person.acting). Passes when, for both test heads
+    at the medium shot side on: worried (frown -0.06) moves at least 10 frame dots, and with cross (frown 0.11) the
+    brow's top edge from its inner end to its middle is no steeper than 40 degrees (the hook was steeper)."""
+    import math
+    FR = _facerange()
+    bad, nums = [], []
+    for who, film, c in FR.HEADS:
+        sp = FR.person(film, c)
+        rest = _facerange().head_at(sp, 240, None, 'side')
+        worried = FR.moved(rest, _facerange().head_at(sp, 240, dict(frown=-0.06), 'side'))
+        q = _side_brow_pts(sp, dict(frown=0.11))
+        ang = math.degrees(math.atan2(abs(q[1][1] - q[0][1]), abs(q[1][0] - q[0][0]) or 1e-9)) if q else 90.0
+        nums.append(f'{who}: worried moves {worried:.1f}, cross brow front {ang:.0f} degrees')
+        if worried < FR.MIN_PX or ang > 40:
+            bad.append(nums[-1])
+    return not bad, '; '.join(bad or nums)

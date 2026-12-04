@@ -684,7 +684,7 @@ def draw(img, p, sp, t, view, hx, hy):
     fx, my = f(0.0, L['lip13'])
     if view not in ('three_back', 'back'):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
-        brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick)
+        brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick, getattr(P, 'acting', False))
         nose(p, f, L, skin, prof)
         fm, Lm = mouth_frame(f, L, sp.get('corners', 0.0))   # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
         mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
@@ -752,8 +752,10 @@ def eyes(p, f, L, st, iris, skin, hood=False):
                               (ex + sgn * w * 1.12, ey + h * 0.15)], 3), INK, 2.4)
 
 
-def brows(p, f, L, col, raise_, frown, thick=0.05):
-    """patriots4.brows on a turned face: the far brow only while it is seen."""
+def brows(p, f, L, col, raise_, frown, thick=0.05, acting=False):
+    """patriots4.brows on a turned face: the far brow only while it is seen. acting: a shared-kit face (Person
+    .acting), whose side-on frown slants along the brow (acting chat 9); old films' own people drawn as before."""
+    side_on = acting and not f.three and abs(math.degrees(f.th) - 90) < 1
     for sgn in (-1, 1):
         if f.k(sgn * L['ecx'], L['brow_y']) < (KFAR if f.three else 0.3):
             continue
@@ -762,10 +764,18 @@ def brows(p, f, L, col, raise_, frown, thick=0.05):
         up_ = raise_[0 if sgn < 0 else 1] if isinstance(raise_, (tuple, list)) else raise_
         y_m = L['brow_y'] - thick * 0.35 - up_
         yi, yo, ym = y_m + L['slope'] * (xm - xi) + frown, y_m - L['slope'] * (xo - xm), y_m - 0.008
+        if side_on and frown:                      # acting chat 9: side on the inner end sits where the face turns
+            yi -= frown * (1 - SIDE_TIP)           # away, so the frown all in it bent the tip into a hook (6 frame
+            ym += frown * (SIDE_MID if frown > 0 else SIDE_MID_UP)   # dots for worried at a medium shot). Learnt from photos: the brow
+            yo += frown * SIDE_OUT                 # slants along the part we see (worried up, cross down to the nose)
         uv = [(xi, yi - thick * 0.45), (xm, ym - thick * 0.6), (xo, yo - thick * 0.2), (xo + 0.01, yo + thick * 0.15),
               (xm, ym + thick * 0.45), (xi, yi + thick * 0.55)]
         p.poly(curve(f.pts([(sgn * u, v) for u, v in uv]), 3), col, None)
 
+
+SIDE_TIP, SIDE_MID, SIDE_OUT = 0.8, 0.5, 0.0    # acting chat 9: a side-on frown's share at the brow's inner end,
+SIDE_MID_UP = 0.8                # middle and outer end (front and turned: 1, 0, 0 as before); worried (inner ends
+#                                  up, FACS 1) lifts the inner half more: its middle's share
 
 ARCH = 0.10                      # the mouth's corners sit this far behind its middle (face heights): the lips wrap
 #                                  the teeth's arch, so on a turned face the far corner tucks in behind the cheek

@@ -6,12 +6,13 @@ and the face-part test).
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-8 (README). Chat 9: the far cheek swells with a far smirk (turnhead.cheek_swell; kit test
-  turned_far_cheek_swells; README "Chat 9"). Sent: out/far-cheek-smirk9.png.
+  turned_far_cheek_swells); side-on worried and cross brows slant along the brow (turnhead.brows; kit test
+  side_brows_slant) (README "Chat 9"). Sent: out/far-cheek-smirk9.png, out/side-brows9.png.
 - **Spent:** chat 7 $9.09, chat 8 $8.08 (filed by chat 9, process); chat 9 filed by the next chat.
 - **Next:** Sam's verdicts if they came (his words with a fail; passed rows and gestures into the kit, the head shake
-  onto focus; the brows his way; his lids answer). Without them: every turned part now reaches the phone floor
-  (README chat 8's range plus chat 9); next the side view's acting range (facerange at 'side', same parts), learn
-  first. Coach waits on DWP'd.
+  onto focus; the brows his way (side on too: README chat 9 second piece); his lids answer). Without them: side on,
+  Lucia's brow runs back to her hairline at rest (README chat 9, found, not fixed); learn first, kit test failing
+  first. Every turned and side-on part now reaches the phone floor. Coach waits on DWP'd.
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug, defeated: Y or N. 2. woman's brows over her fringe or fringe
   lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, pairs8 turned, gesture clips. 4. full kit check now: Y or N.
 - **Scheduled:** Sam (3 Dec 22:54): keep going until usage runs out (chain: chat 9 is the app's last).
@@ -19,7 +20,8 @@ and the face-part test).
 - **Open rule requests:** none. **Lost:** none. **Added:** turned_acting (chat 8), the far cheek's swell with a far smirk (chat 9) (finished films keep their saved copies).
 - **For Claude:** feelings.py rows; gestures.py; acting.BODY 'head shake' under the floor; faces.TURN_DOWN 1.5,
   TURN_DOWN_LOWER 0.75, TURN_SMIRK 1.3, SMIRK_MID 0.3 (README chat 8); turnhead.CHEEK_OUT 0.04, CHEEK_PEAK 0.07,
-  Person.cheek (people_turned, facehouse_c._turn_person) (README chat 9).
+  Person.cheek (people_turned, facehouse_c._turn_person); SIDE_TIP 0.8, SIDE_MID 0.5, SIDE_MID_UP 0.8, SIDE_OUT 0,
+  Person.acting (README chat 9).
 
 ## Chat 9 detail
 - No Sam verdicts reached chat 9 (chat 8's messages after its sheets: none from Sam; notifications: none).

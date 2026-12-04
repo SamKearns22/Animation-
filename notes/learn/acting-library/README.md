@@ -557,3 +557,21 @@ shot), passes now (12.3, 12.5; the front's 12.6 to 12.9); the near smirk and the
 ten more heads (stubble, a full beard, braids, long hair, a fair bob, Huw): clean. **Not drawn (Statement Two):** where
 hair hangs over the far cheek's edge (Protest Tiers' wife's bob) the swell is skipped, as hair would hide it; a beard
 that covers the cheek at the swell's peak the same. Picture: out/far-cheek-smirk9.png.
+
+### Chat 9, second piece: side-on brows (worried and cross)
+**Found (facerange at 'side', medium shot, both heads, every part):** side on moves as much as front-on for every part
+but one: worried brows 6.4 to 6.5 frame dots (front 10.1 to 14.5); and a cross brow bent its inner end down into a
+hook (its front edge 50 to 58 degrees steep). Cause: side on, the brow's inner end sits where the face turns away,
+so the frown, all in the inner end, squeezed into the tip. **Learnt from photos** (Openverse, looked at, not kept: a
+turned worried man, a side-on scowling bust): worried slants the brow up along its front half (forehead lines above);
+cross slopes it down to the nose, the outer end staying, no hook. **Built (turnhead.brows, side on only, shared-kit
+people only: Person.acting, set by people_turned and facehouse_c):** the frown spread along the brow we see
+(SIDE_TIP 0.8 at the inner end, SIDE_MID 0.5 in the middle for cross, SIDE_MID_UP 0.8 for worried, SIDE_OUT 0 at the
+outer end). Front, three-quarter and old films' own people drawn as before. **Kit test side_brows_slant:** fails on
+the old drawing (6.4, 6.5; 50, 58 degrees), passes now (12.5 both; 16, 23 degrees). **My look:** phone size and full
+size, the two test heads and six more (stubble, beards, braids, long hair, Huw): clean; worried and cross read on
+every face with its brow in view. **Not counted (Statement Two):** the woman with the fringe: raised side on, her brow
+goes under the fringe (hidden); the measure counts the vanishing, so her worried does not truly read yet. It waits on
+Sam's answer about her brows (over the fringe, or the fringe lifted). **Found, not fixed (older):** side on, Lucia's
+(Grand Theft Autism) brow runs back to her hairline at rest (too long round the side of the head); next piece.
+Picture: out/side-brows9.png (browsheet.py).
