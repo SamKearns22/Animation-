@@ -1,0 +1,49 @@
+"""Lay Huang's three sung lines over the Andy Williams backing track as the first chorus.
+Beat grid: 68 bpm, first sung downbeat at 12.21 s, one line = two bars = 7.04 s."""
+import subprocess, numpy as np, soundfile as sf, sys, os
+SR = 44100
+U = sys.argv[1]            # folder holding the four uploads' converted wavs
+OUT = sys.argv[2]
+BAR = 4 * 60 / 68.0
+D0 = 12.21
+def load(p):
+    a, _ = sf.read(p, always_2d=True); return a.mean(1)
+def stretch(seg, ratio):  # ratio = new length / old length
+    if abs(ratio - 1) < 0.02: return seg
+    sf.write("/tmp/_s.wav", seg, SR)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_s.wav", "-af",
+                    f"rubberband=tempo={1/ratio:.4f}:formant=preserved", "/tmp/_t.wav"], check=True)
+    return load("/tmp/_t.wav")
+def warp(v, anchors):
+    """anchors: list of (clip_time, track_time), rising. Returns (audio, track_start)."""
+    parts, fade = [], int(0.02 * SR)
+    for (c0, t0), (c1, t1) in zip(anchors[:-1], anchors[1:]):
+        parts.append(stretch(v[int(c0 * SR):int(c1 * SR)], (t1 - t0) / (c1 - c0)))
+    out = parts[0]
+    for p in parts[1:]:
+        w = np.linspace(0, 1, fade)
+        out = np.concatenate([out[:-fade], out[-fade:] * (1 - w) + p[:fade] * w, p[fade:]])
+    return out, anchors[0][1]
+lines = []
+# clip 1 and 3: "most" on the line's first beat, "time" near beat 3, "year" on the next bar
+def sung(v, c_start, most, time, year, c_end, L):
+    return warp(v, [(c_start, L - (most - c_start)), (most, L), (time, L + 1.65),
+                    (year, L + BAR), (c_end, L + BAR + (c_end - year))])
+h1, h2, h3 = (load(f"{U}/h{i}.wav") for i in (1, 2, 3))
+lines.append(sung(h1, 2.5, 3.1, 4.8, 7.25, 8.3, D0))
+# clip 2: "congressional" on the first beat of line 2, rest keeps Huang's own pace
+L2 = D0 + 2 * BAR
+lines.append(warp(h2, [(0.4, L2 - 0.54), (0.94, L2), (7.45, L2 + 6.51)]))
+L3 = D0 + 4 * BAR
+lines.append(sung(h3, 1.1, 1.75, 3.38, 5.86, 7.6, L3))
+k = load(f"{U}/k44.wav") if False else sf.read(f"{U}/k44.wav", always_2d=True)[0]
+voice = np.zeros(len(k))
+for a, t in lines:
+    i = int(t * SR); n = len(a)
+    a = a.copy(); a[:int(.03*SR)] *= np.linspace(0, 1, int(.03*SR)); a[-int(.08*SR):] *= np.linspace(1, 0, int(.08*SR))
+    voice[i:i + n] += a
+voice *= 0.9 / max(1e-9, np.abs(voice).max())
+mix = k * 0.62 + voice[:, None] * 0.95
+mix /= max(1, np.abs(mix).max() / 0.97)
+sf.write(OUT + "-mix.wav", mix, SR); sf.write(OUT + "-voice.wav", voice, SR)
+print([(round(t, 2), round(t + len(a) / SR, 2)) for a, t in lines])
