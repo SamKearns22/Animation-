@@ -6,7 +6,7 @@ Each row starts from a setting Sam already passed where there is one (disgraced.
     python3 notes/learn/acting-library/feelings.py OUT_DIR 2                 sheet 2, front and turned (chat 3)
     python3 notes/learn/acting-library/feelings.py OUT_DIR 3                 sheet 3, front and turned (chat 4)
     python3 notes/learn/acting-library/feelings.py OUT_DIR patriot [F ...]   the Patriot's eyes-only rows (chat 6)
-    python3 notes/learn/acting-library/feelings.py OUT_DIR pairs             the look-alike pairs, clear (chat 6)
+    python3 notes/learn/acting-library/feelings.py OUT_DIR pairs [turned]    the look-alike pairs, clear (chat 6; turned chat 7)
 
 Channels (faces.py; README "The face parts our drawings have"): brow_up (a pair = each brow), frown (+ cross,
 - worried), lid4 (top lids down), wide (the stare), squint (lower lids and cheeks up), look (eyes across),
@@ -240,7 +240,7 @@ PAIRS = [('smug', 'proud'), ('bored', 'sad'), ('pleading', 'sad'), ('apologetic'
 # (job step 7. README's list has startled and scared too; scared is not one of the fifteen, so that pair waits.)
 
 
-def pairs_sheet(size, out, k=1):
+def pairs_sheet(size, out, k=1, view='front'):
     """Job step 7: each look-alike pair side by side at one strength (k: 0 slight, 1 clear, 2 big), on the man, the
     woman and the Patriot, front, as a phone shows the shot. If Sam cannot tell a pair apart, both go back."""
     import house_look as HL
@@ -251,8 +251,8 @@ def pairs_sheet(size, out, k=1):
     for a, b in PAIRS:
         r = []
         for who, sp in heads:
-            r += [(a, tile(sp, fh, FEELINGS[a][k])), (b, tile(sp, fh, FEELINGS[b][k]))]
-        r += [(n, tile(pat, fh, patriot_eye(FEELINGS[n][k]), pad=0.03, top=0.62)) for n in (a, b)]
+            r += [(a, tile(sp, fh, FEELINGS[a][k], view=view)), (b, tile(sp, fh, FEELINGS[b][k], view=view))]
+        r += [(n, tile(pat, fh, patriot_eye(FEELINGS[n][k]), pad=0.03, top=0.62, view=view)) for n in (a, b)]
         rows.append(r)
     cw = max(t.width for r in rows for _, t in r) + 8
     rh = max(t.height for r in rows for _, t in r) + 34
@@ -263,7 +263,8 @@ def pairs_sheet(size, out, k=1):
     top = int(70 * f)
     img = Image.new('RGB', (W, top + rh * len(rows) + 10), FR.BG)
     dr = ImageDraw.Draw(img)
-    dr.text((10, 10), f'Look-alike pairs, {STRENGTH[k]} strength, {size} shot, phone size', fill=(0, 0, 0), font=font(int(26 * f)))
+    dr.text((10, 10), f'Look-alike pairs, {STRENGTH[k]} strength, {size} shot, '
+            + ('turned, ' if view == 'three' else '') + 'phone size', fill=(0, 0, 0), font=font(int(26 * f)))
     for j, who in enumerate([w for w, _ in heads] + ['Patriot']):     # (the heads' own order: woman first)
         dr.text((10 + j * (2 * cw + gap) + cw - int(30 * f), int(44 * f)), who, fill=(60, 60, 60), font=font(int(22 * f)))
     for i, r in enumerate(rows):
@@ -283,9 +284,11 @@ if __name__ == '__main__':
     out = sys.argv[1]
     args = sys.argv[2:]
     tag = ''
-    if args[:1] == ['pairs']:                          # chat 6: the look-alike pairs (job step 7)
+    if args[:1] == ['pairs']:                          # chat 6: the look-alike pairs (job step 7); 'pairs turned'
+        view = 'three' if args[1:2] == ['turned'] else 'front'      # (chat 7): the three-quarter faces
         for size in ('close', 'medium'):
-            print(pairs_sheet(size, os.path.join(out, f'pairs-{size}.png')))
+            v = '' if view == 'front' else '-turned'
+            print(pairs_sheet(size, os.path.join(out, f'pairs-{size}{v}.png'), view=view))
         sys.exit(0)
     if args[:1] == ['patriot']:                        # chat 6: the Patriot's eyes-only rows, all fifteen
         for view in ('front', 'three'):

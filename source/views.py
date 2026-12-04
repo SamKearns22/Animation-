@@ -63,6 +63,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import body as B             # noqa: E402  the people engine
+import limbs                 # noqa: E402  the arms join the body each torso hands them (limbs.hand_body)
 import figure as F           # noqa: E402
 from ink import INK, curve, oval, open_curve  # noqa: E402
 import parts as _PARTS        # noqa  (cost-spike fix 5c: this module is kept in parts; parts.py)

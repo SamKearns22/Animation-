@@ -1,36 +1,36 @@
 group	kind	check	file	useful in future?	into the Right First Time tools?	outcome	fault lines on record	why
-Remove 1: checks only for films already posted	film only	ad_vanced_notice.audits	ad_vanced_notice.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.furniture_faults	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.gates2_head	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.gates_at	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.gates_close	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.gates_wide	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed.touch_faults	blessed.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed_cast.eye_faults	blessed_cast.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed_cast.mouth_faults	blessed_cast.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed_checks.audits	blessed_checks.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	blessed_sets.gates	blessed_sets.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	shared check	checks.check_daughter	checks.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	shared check	checks.check_mother	checks.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	islamocommunism.audits	islamocommunism.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	midterminal.audits	midterminal.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	patriots3.audits	patriots3.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	poker_mon.audits	poker_mon.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	polanski.audits	polanski.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	power_crime.hidden_check	power_crime.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	prepper.audits	prepper.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	shared check	protest_tiers.audits	protest_tiers.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	terfwarts.audits	terfwarts.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 1: checks only for films already posted	film only	traitors.audits	traitors.py	N	N	REMOVE	0	the film is posted and unchanged; the shared checks cover the same faults on new films
-Remove 2: a spare copy nothing uses	shared check	ink.bent_check	ink.py	N	N	REMOVE	0	a word-for-word copy of ed.bent_check; nothing calls it
-Not a check (wrongly on the list)	shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py	Y	-	OFF THE LIST	0	draws the checked shirt's lines (a drawing piece); the code stays
-Not a check (wrongly on the list)	shared check	audiokit.gate	audiokit.py	Y	-	OFF THE LIST	0	trims the breaths between lines (a sound tool); the code stays
-Not a check (wrongly on the list)	shared check	audit.check_lines	audit.py	Y	-	OFF THE LIST	0	two-line helper that words the audit faults; the code stays
-Not a check (wrongly on the list)	shared check	bench_move_d.name_faults	bench_move_d.py	Y	-	OFF THE LIST	0	names a saved fault list so a clip may be drawn (paperwork helper); the code stays
-Not a check (wrongly on the list)	shared check	ed.bent_check	ed.py	Y	-	OFF THE LIST	0	draws a checked shirt pattern round a body (a drawing piece); the code stays
-Not a check (wrongly on the list)	film only	mossad_audio.gate	mossad_audio.py	Y	-	OFF THE LIST	0	trims the breaths between lines (a sound tool); the code stays
-Not a check (wrongly on the list)	film only	patriots3_fx.lintel_bite	patriots3_fx.py	Y	-	OFF THE LIST	0	draws the chipped concrete (a drawing piece); the code stays
-Not a check (wrongly on the list)	shared check	protest_tiers.crs_guard	protest_tiers.py	Y	-	OFF THE LIST	0	sets how high the shields are held (a drawing setting); the code stays
+Remove 1: checks only for films already posted	film only	ad_vanced_notice.audits	ad_vanced_notice.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed.furniture_faults	blessed.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Not a check (wrongly on the list)	film only	blessed.gates2_head	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_at	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_close	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_wide	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Remove 1: checks only for films already posted	film only	blessed.touch_faults	blessed.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_cast.eye_faults	blessed_cast.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_cast.mouth_faults	blessed_cast.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_checks.audits	blessed_checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Not a check (wrongly on the list)	film only	blessed_sets.gates	blessed_sets.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Remove 1: checks only for films already posted	shared check	checks.check_daughter	checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	shared check	checks.check_mother	checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	islamocommunism.audits	islamocommunism.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	midterminal.audits	midterminal.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	patriots3.audits	patriots3.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	poker_mon.audits	poker_mon.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	polanski.audits	polanski.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	power_crime.hidden_check	power_crime.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	prepper.audits	prepper.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	shared check	protest_tiers.audits	protest_tiers.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	terfwarts.audits	terfwarts.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	traitors.audits	traitors.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 2: a spare copy nothing uses	shared check	ink.bent_check	ink.py	N	N	REMOVED (Sam Y, 3 Dec)	0	a word-for-word copy of ed.bent_check; nothing calls it
+Not a check (wrongly on the list)	shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws the checked shirt's lines (a drawing piece); the code stays
+Not a check (wrongly on the list)	shared check	audiokit.gate	audiokit.py	Y	-	OFF THE LIST (done 3 Dec)	0	trims the breaths between lines (a sound tool); the code stays
+Not a check (wrongly on the list)	shared check	audit.check_lines	audit.py	Y	-	OFF THE LIST (done 3 Dec)	0	two-line helper that words the audit faults; the code stays
+Not a check (wrongly on the list)	shared check	bench_move_d.name_faults	bench_move_d.py	Y	-	OFF THE LIST (done 3 Dec)	0	names a saved fault list so a clip may be drawn (paperwork helper); the code stays
+Not a check (wrongly on the list)	shared check	ed.bent_check	ed.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws a checked shirt pattern round a body (a drawing piece); the code stays
+Not a check (wrongly on the list)	film only	mossad_audio.gate	mossad_audio.py	Y	-	OFF THE LIST (done 3 Dec)	0	trims the breaths between lines (a sound tool); the code stays
+Not a check (wrongly on the list)	film only	patriots3_fx.lintel_bite	patriots3_fx.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws the chipped concrete (a drawing piece); the code stays
+Not a check (wrongly on the list)	shared check	protest_tiers.crs_guard	protest_tiers.py	Y	-	OFF THE LIST (done 3 Dec)	0	sets how high the shields are held (a drawing setting); the code stays
 People and faces	shared check	beardkit.check_sheet	beardkit.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
 People and faces	cast sheet	castsheet.build_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
 People and faces	cast sheet	castsheet.crotch_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build

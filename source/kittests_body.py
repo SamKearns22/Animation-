@@ -955,10 +955,13 @@ def move_to_shared_catches_film_fixes():
     want = {'blessed_checks.py': ['def scene(t)', 'def solids(t)', 'def cam_for(t)', 'def audits()', 'SET_FEET = {'],
             'blessed.py': ['def touch_faults()', 'def furniture_faults()'], 'milburn.py': ['_ln.update(_voice='],
             'gta_rehearse.py': ['def solids4('], 'gta_shots58.py': ['def solids58(']}   # written twice (learn.md 3)
+    # the film-only checks retired on Sam's Y (3 Dec, posted films): replayed as they were written
+    RETIRED = {('blessed_checks.py', 'def audits()'): 'def audits():', ('blessed.py', 'def touch_faults()'): 'def touch_faults():',
+               ('blessed.py', 'def furniture_faults()'): 'def furniture_faults():'}
     diff = ''
     for f, starts in want.items():
         src = open(os.path.join(HERE, f), encoding='utf-8').read().splitlines()
-        got = [next((ln for ln in src if ln.strip().startswith(w)), None) for w in starts]
+        got = [next((ln for ln in src if ln.strip().startswith(w)), None) or RETIRED.get((f, w)) for w in starts]
         diff += f'+++ b/source/{f}\n' + ''.join(f'+{ln}\n' for ln in got if ln)
     found = H.film_check_fixes(diff)
     shared = H.film_check_fixes('+++ b/source/kitinputs.py\n+def scene(t):\n+def cam_for(film, sv):\n')
@@ -1849,3 +1852,23 @@ def dwpd_arms_on_screen_side():
         D.SH_X, D.ARMS_FRONT = keep
     new = faults()
     return bool(old) and not new, f"as Sam saw them: {len(old)} faults; now: {new or 'passes'}"
+
+
+@test
+def quiet_checks_say_could_not_test():
+    """Right first time (Sam, 4 Dec: a check that stays silent when a film isn't set up for it should stop and say
+    "couldn't check"). Huwbris's own fixes (the room lined up, the looks, the closed mouths) came with the setup those
+    checks need; a new film without it got no check and no warning. Saved fault: Huwbris with its setup taken away,
+    judged as a new film: all three named; Huwbris as made: none; a film from before 4 Dec: none (old silence)."""
+    import types
+    import seenchecks as S, people, disgraced
+    keep = people.BEFORE_ONE_LINE
+    try:
+        people.BEFORE_ONE_LINE = ()
+        made = S.untested(disgraced, 'disgraced')
+        bare = S.untested(types.SimpleNamespace(frame_at=disgraced.frame_at), 'disgraced')
+    finally:
+        people.BEFORE_ONE_LINE = keep
+    old = S.untested(types.SimpleNamespace(), 'disgraced')
+    kinds = [k for k in ('eyelines', 'closed mouths', 'one room') if any(k in x for x in bare)]
+    return len(kinds) == 3 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'

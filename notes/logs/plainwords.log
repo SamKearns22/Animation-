@@ -176,3 +176,8 @@
 {"chat": "99ae15ae", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-03 18:02"}
 {"chat": "105f9f64", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-12-03 19:28"}
 {"chat": "8d89af13", "event": "block", "faults": [["word", "drawing tools"]], "t": "2026-12-03 22:52"}
+{"chat": "0c265894", "event": "let-through", "faults": [["word", "kit"], ["word", "kit test"], ["word", "main line"]], "reply": "I've saved both fixes to this chat's own branch on GitHub. They go onto the main line once the shared-kit tests pass, which takes about 30 more minutes. One file is still open: the tests' own record, which they keep writing while they run. I'll save it when they finish.", "t": "2026-12-04 03:43"}
+{"chat": "3bafd91f", "event": "block", "faults": [["word", "kit"], ["word", "kit test"]], "t": "2026-12-04 03:33"}
+{"chat": "c232f0a5", "event": "block", "faults": [["word", "kit"]], "t": "2026-12-03 22:27"}
+{"chat": "c2cafdf8", "event": "block", "faults": [["word", "kit"], ["word", "kit test"], ["word", "handover"]], "t": "2026-12-04 04:39"}
+{"chat": "c2cafdf8", "event": "block", "faults": [["word", "hook"]], "t": "2026-12-04 04:59"}

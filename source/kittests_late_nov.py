@@ -1705,7 +1705,7 @@ def check_cards_cover_every_check():
     import checkcards
     rows = checkcards.cards()
     kinds = {r[0] for r in rows}
-    assert 'kit test' not in kinds and len(rows) > 300, (len(rows), kinds)
+    assert 'kit test' not in kinds and len(rows) > 200, (len(rows), kinds)   # was > 300; Right first time retires checks (285 on 3 Dec)
     assert all(r[-1] in ('ok', 'NO TEST', 'NO LABEL', 'NOT FOUND') for r in rows)
     assert not [r for r in rows if r[0] == 'hook' and r[-1] == 'NOT FOUND'], 'a hook with no promise'
     assert any(r[-1] == 'NO TEST' for r in rows), 'every check ok: the card is not looking'

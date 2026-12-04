@@ -57,6 +57,10 @@ def film_modules():
 
 
 CHECK_NAME = re.compile(r'(_faults$|^check_|_check$|gate|^audit|_audit$|_guard$|^lint)')
+# matched by the name pattern but not checks (Right first time step 0, Sam's Y 3 Dec): drawing pieces, sound tools, helpers
+NOT_CHECKS = {'protest_tiers.crs_guard', 'patriots3_fx.lintel_bite', 'mossad_audio.gate', 'audiokit.gate', 'ed.bent_check',
+              'ad_vanced_notice_cast.check_lines', 'audit.check_lines', 'bench_move_d.name_faults', 'blessed.gates_wide',
+              'blessed.gates_at', 'blessed.gates_close', 'blessed.gates2_head', 'blessed_sets.gates'}
 KIND_BY_MODULE = {'handover': 'handover', 'castsheet': 'cast sheet', 'preflight': 'pre-flight',
                   'film_engine': 'render lock', 'finish': 'finish', 'propose': 'proposal route',
                   'kitfilm': 'kit tests per film', 'override': 'override', 'watcher': 'watcher',
@@ -84,7 +88,8 @@ def inventory():
             continue
         mod = f[:-3]
         for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and CHECK_NAME.search(node.name) and not node.name.startswith('_'):
+            if isinstance(node, ast.FunctionDef) and CHECK_NAME.search(node.name) and not node.name.startswith('_') \
+                    and '%s.%s' % (mod, node.name) not in NOT_CHECKS:
                 kind = 'film only' if mod in films else KIND_BY_MODULE.get(mod, 'shared check')
                 rows.append(dict(kind=kind, name='%s.%s' % (mod, node.name), where=f, film=mod if mod in films else '',
                                  doc=_doc(node)))

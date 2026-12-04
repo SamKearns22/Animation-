@@ -19,7 +19,10 @@ Kind: tool job (process work, own cost line). Estimate given: about 1-2% of a we
   Measured (source/data/catalogue-find/, kittest catalogue_finder_right_first), first answer right:
   Patriots 5 start lines on the 27 Nov catalogue 2/20 -> 16/20; the 10 test requests 4/10 -> 10/10 (tuned on these);
   10 fresh requests not tuned on: 7/10 -> 9-10/10.
-- Still weak: "the tower of eight" (no word says it is people), "climb atop the bunk" finds the cell before the
+- Was weak (fixed 4 Dec, chat 2 from Sam's 3:30am reminder): the tower of eight now finds the shoulder tower (a
+  tower crane still finds the building site: the typed words count twice and a row with more of them wins);
+  climbing onto the bunk finds the step-up move first; a name in a line of acting goes to the acting list. Kittest
+  catalogue_finder_right_first holds these 5 cases. Old weak note: "the tower of eight" (no word says it is people), "climb atop the bunk" finds the cell before the
   step-up move; a person's name on file now answers a line of their acting (Danny sighing -> Danny's row).
 
 ## Named, not this job (logs only)
@@ -33,3 +36,5 @@ Asked for a reminder to restart this work at 3:30am: a scheduled message is set 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 5.65% of a week (2026-12-03)
 
 ## Handover check (3 Dec): the quick-check lines for islamocommunism, patriots3, protest_tiers, rap, remakes, terfwarts and traitors are older films' own, not this job (named here, untouched). Mine fixed: ledger row, app cost, maps, who-uses-this index, push notification.
+
+## 4 Dec: job finished. Named, not merged: claude/rft-step1-chat3 (live other chat). Merged: claude/tool-audit-chat4 (logs).

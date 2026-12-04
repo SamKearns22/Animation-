@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## blessed.py (2101 lines)
+## blessed.py (2035 lines)
 - 23: HERE (data)
 - 57: NAME (data)
 - 58: HAS (data)
@@ -191,14 +191,12 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 1919: MUSIC_GAIN (data)
 - 1923: `music` Sam's note 27: The Mountain under the film from the cell (prison) on: its sad opening, then (joined in the hus
 - 1953: `soundtrack` 
-- 1980: `touch_faults` The hands that hold or touch something, sampled through their shots (HANDS is the drawn hand circle's middle):
-- 2005: `furniture_faults` N8 (Sam, 13 Nov: 'how did a squashed person who clips through a pool table get through a 40-minute check
-- 2041: `checks` Plan checks: subtitles printed to proofread, mouths on the words, the voice level. Raises on faults.
-- 2063: `_fx_tears` His tears alone, large (rule S7: an effect drawn alone for the shape check).
-- 2069: EFFECTS (data)
-- 2074: `main` 
+- 1981: `checks` Plan checks: subtitles printed to proofread, mouths on the words, the voice level. Raises on faults.
+- 1997: `_fx_tears` His tears alone, large (rule S7: an effect drawn alone for the shape check).
+- 2003: EFFECTS (data)
+- 2008: `main` 
 
-## blessed_cast.py (1144 lines)
+## blessed_cast.py (1105 lines)
 - 32: HERE (data)
 - 39: MC (data)
 - 42: BR_SKIN (data)
@@ -231,89 +229,86 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 312: `tears` u None: the old streak and drop. u given (Blessed note 41: streaks read as snot): only a drop, squeezed out
 - 330: `deep_set` Deep-set eyes (b01-b03): a shadow under each brow, over the eye, and a soft bag line below.
 - 342: `brand_mouth` 'grin' (the showman's beam, top teeth), 'gasp' (amazed: an open O), 'cry' (open, corners pulled down).
-- 371: `eye_faults` Rule S5, measured (12 Nov): every face here draws its eyes through traitors_cast.eye (via P4.eyes). Each eye i
-- 404: `gaze` This film's gaze_dy is a share of the eye's half-height (-1 up .. 1 down); traitors_cast.eye takes drawing uni
-- 411: `look_of` 
-- 415: HEAD_K (data)
-- 418: `class _Big` While drawing his head, the face height (patriots4's and turnhead's H) is HEAD_K times the house size.
-- 428: `_lift` The head's anchor moved up so the bigger face grows upwards: the chin drops only a little onto the neck.
-- 433: `_outline` P4.outline_uv without its fold: that list runs out to the upper-left temple and back and repeats the left
-- 445: `brand_head` 
-- 450: `_brand_head` 
-- 494: BRAND_PROFILE (data)
-- 497: `_look_clamp` N11: a look past 1 (eyes to the corners) is kept; an ordinary one is clamped as before.
-- 502: `_brand_mood` 
-- 510: `_brand_rest` 
-- 518: `_scr` 
-- 524: `_turned_long` His curls from the side and behind: hanging from the back of the skull, over the ear and the nape, down past
-- 553: `_brand_turned_hair` 
-- 570: `_th_draw_big` 
-- 590: PRESS_STYLES (data)
-- 602: `_press_layout` 
-- 609: `_press_cap` 
-- 616: `_press_profile` 
-- 621: `_press_hair` 
-- 655: `_press_mood` 
-- 659: `_press_rest` 
-- 663: `press_person` Register one journalist's turning head (built when first drawn) and return their cast entry's head part.
-- 675: `brand_torso` trial: the open white shirt's deep V, chest hair, crucifixes on chains, the long white scarf hanging both
-- 704: `judge_torso` The red robe's black-trimmed front, white bands at the throat, a black sash over the shoulder.
-- 715: `officer_torso` HMPPS officer: white shirt, black tie, black epaulettes, a black belt with a key chain.
-- 734: WIG_K (data)
-- 737: `judge_head` The library's head (bald under the wig) with a short white bench wig: rows of rolled curls over the crown,
-- 765: INMATE_FACES (data)
-- 782: STAFF_FACES (data)
-- 795: FRONT_FACES (data)
-- 796: LONG_STYLES (data)
-- 799: `_inmate_layout` 
-- 806: `inmate_head` 
-- 813: `_inmate_head` 
-- 910: `_hair_mass` The hair seen round and below the head from the front (drawn before the face): a bob to the jaw, long hair
-- 948: `_hair_front` The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass,
-- 982: `_glasses` Thin-framed glasses round both eyes, a bridge across the nose.
-- 994: FACE_HEADS (data)
-- 999: `mouth_faults` Notes 5, 13, 15 (a repeated note): nobody drawn with a front face may be on the house head, which draws no lip
-- 1013: BRAND (data)
-- 1017: BRAND_STAND (data)
-- 1018: BRAND_DOCK (data)
-- 1019: BRAND_PRISON (data)
-- 1021: JUDGE (data)
-- 1025: OFFICER (data)
-- 1029: NEWSREADER (data)
-- 1033: CAST (data)
-- 1034: LOOKS (data)
-- 1038: `_font` 
-- 1042: `sheet` Front, side, back of everyone at true heights (Brand in his three looks), a 1.75 m person.
-- 1073: FACES (data)
-- 1081: `faces_sheet` His face large in every mood and look; his photos beside (rule 76).
-- 1107: `turn_sheet` 
-- 1126: `head_png` 
+- 372: `gaze` This film's gaze_dy is a share of the eye's half-height (-1 up .. 1 down); traitors_cast.eye takes drawing uni
+- 379: `look_of` 
+- 383: HEAD_K (data)
+- 386: `class _Big` While drawing his head, the face height (patriots4's and turnhead's H) is HEAD_K times the house size.
+- 396: `_lift` The head's anchor moved up so the bigger face grows upwards: the chin drops only a little onto the neck.
+- 401: `_outline` P4.outline_uv without its fold: that list runs out to the upper-left temple and back and repeats the left
+- 413: `brand_head` 
+- 418: `_brand_head` 
+- 462: BRAND_PROFILE (data)
+- 465: `_look_clamp` N11: a look past 1 (eyes to the corners) is kept; an ordinary one is clamped as before.
+- 470: `_brand_mood` 
+- 478: `_brand_rest` 
+- 486: `_scr` 
+- 492: `_turned_long` His curls from the side and behind: hanging from the back of the skull, over the ear and the nape, down past
+- 521: `_brand_turned_hair` 
+- 538: `_th_draw_big` 
+- 558: PRESS_STYLES (data)
+- 570: `_press_layout` 
+- 577: `_press_cap` 
+- 584: `_press_profile` 
+- 589: `_press_hair` 
+- 623: `_press_mood` 
+- 627: `_press_rest` 
+- 631: `press_person` Register one journalist's turning head (built when first drawn) and return their cast entry's head part.
+- 643: `brand_torso` trial: the open white shirt's deep V, chest hair, crucifixes on chains, the long white scarf hanging both
+- 672: `judge_torso` The red robe's black-trimmed front, white bands at the throat, a black sash over the shoulder.
+- 683: `officer_torso` HMPPS officer: white shirt, black tie, black epaulettes, a black belt with a key chain.
+- 702: WIG_K (data)
+- 705: `judge_head` The library's head (bald under the wig) with a short white bench wig: rows of rolled curls over the crown,
+- 733: INMATE_FACES (data)
+- 750: STAFF_FACES (data)
+- 763: FRONT_FACES (data)
+- 764: LONG_STYLES (data)
+- 767: `_inmate_layout` 
+- 774: `inmate_head` 
+- 781: `_inmate_head` 
+- 878: `_hair_mass` The hair seen round and below the head from the front (drawn before the face): a bob to the jaw, long hair
+- 916: `_hair_front` The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass,
+- 950: `_glasses` Thin-framed glasses round both eyes, a bridge across the nose.
+- 962: FACE_HEADS (data)
+- 974: BRAND (data)
+- 978: BRAND_STAND (data)
+- 979: BRAND_DOCK (data)
+- 980: BRAND_PRISON (data)
+- 982: JUDGE (data)
+- 986: OFFICER (data)
+- 990: NEWSREADER (data)
+- 994: CAST (data)
+- 995: LOOKS (data)
+- 999: `_font` 
+- 1003: `sheet` Front, side, back of everyone at true heights (Brand in his three looks), a 1.75 m person.
+- 1034: FACES (data)
+- 1042: `faces_sheet` His face large in every mood and look; his photos beside (rule 76).
+- 1068: `turn_sheet` 
+- 1087: `head_png` 
 
-## blessed_checks.py (296 lines)
-- 26: F (data)
-- 29: ROOM (data)
-- 30: LEVELS (data)
-- 33: `_base` 
-- 37: `_level` The painting's level camera: the real one where the set has it, else one fitted to its first mark (eye 1.6 m,
-- 57: `where` A screen mark on a painting -> (x, d, floor height) in metres.
-- 66: `placed` Everyone drawn at t: [(name, view, (x, d, floor), height, seated, facing)], from the same functions the
-- 127: `scene` Everyone solid, in their painting's metres, laid in its plan room (audit.py: nothing passes through anything,
-- 138: `solids` Job C 5 (Sam, 13 Nov): clipcheck's list, from the same people scene(t) places (a person between cuts is
-- 144: `cam_for` 
-- 149: `project` World points (N x 3: x across the plan, y up, z = depth) -> screen x, y and depth, through the painting's leve
-- 161: `plan_cams` Rule 1: a camera in the plan for every shot, in its painting's room, looking in.
-- 171: _ALONE (data)
-- 174: `keep` While one body is audited alone, everyone else is drawn on a scratch picture (their points still come back:
-- 180: `scratch` 
-- 184: `_alone` 
-- 207: `audits` Each of the cast alone over every frame they are on screen: in pieces, popping, stretching, frozen
-- 231: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (every shape outlined, one weight).
-- 243: SET_FEET (data)
-- 263: `set_cams` 
-- 267: `move_spans` 
-- 271: `set_movers` Everyone standing in the walking shots: (who, x, d, (body width, height)) in the painting's metres
-- 277: `movers` Everyone on screen as (name, world point at the body's middle) for the screen-direction check across cuts
-- 284: `install` 
+## blessed_checks.py (273 lines)
+- 25: F (data)
+- 28: ROOM (data)
+- 29: LEVELS (data)
+- 32: `_base` 
+- 36: `_level` The painting's level camera: the real one where the set has it, else one fitted to its first mark (eye 1.6 m,
+- 56: `where` A screen mark on a painting -> (x, d, floor height) in metres.
+- 65: `placed` Everyone drawn at t: [(name, view, (x, d, floor), height, seated, facing)], from the same functions the
+- 126: `scene` Everyone solid, in their painting's metres, laid in its plan room (audit.py: nothing passes through anything,
+- 137: `solids` Job C 5 (Sam, 13 Nov): clipcheck's list, from the same people scene(t) places (a person between cuts is
+- 143: `cam_for` 
+- 148: `project` World points (N x 3: x across the plan, y up, z = depth) -> screen x, y and depth, through the painting's leve
+- 160: `plan_cams` Rule 1: a camera in the plan for every shot, in its painting's room, looking in.
+- 170: _ALONE (data)
+- 173: `keep` While one body is audited alone, everyone else is drawn on a scratch picture (their points still come back:
+- 179: `scratch` 
+- 183: `_alone` 
+- 208: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (every shape outlined, one weight).
+- 220: SET_FEET (data)
+- 240: `set_cams` 
+- 244: `move_spans` 
+- 248: `set_movers` Everyone standing in the walking shots: (who, x, d, (body width, height)) in the painting's metres
+- 254: `movers` Everyone on screen as (name, world point at the body's middle) for the screen-direction check across cuts
+- 261: `install` 
 
 ## blessed_jury.py (147 lines)
 - 21: TC (data)
@@ -840,4 +835,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ### gates walliams
 - 173: code: wal_pose wal_face draw_walliams one-off: a comic struggle; the beats are in blessed.py'
 
-(The shared code this film uses, 327 files, is mapped in story/blessed-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 335 files, is mapped in story/blessed-page-shared.md: show and find search it too; do not read it whole.)

@@ -1977,66 +1977,6 @@ def soundtrack(stems=False):
     return (mix, voice, rest) if stems else mix
 
 
-def touch_faults():
-    """The hands that hold or touch something, sampled through their shots (HANDS is the drawn hand circle's middle):
-    the Bible in Brand's hand, the
-    officer's grip on Brand's arm until the stop. TOUCHES stays empty: the flat film has no 3D scene for kitchecks."""
-    out = []
-    import numpy as _np
-    a = T['s2']
-    for t in _np.arange(a + 0.7, L[2]['end'], 0.5):                          # the Bible in the far hand
-        sp = brand_sp(float(t), 'stand')
-        j = oath(sp, float(t))
-        c = _contact(j, 'L', F.HAND.get('fist', 14))
-        xs, ys, zs = zip(*OATH_BOOK)
-        if not (min(xs) - 20 <= c[0] <= max(xs) + 20 and min(ys) - 20 <= c[1] <= max(ys) + 20
-                and min(zs) - 40 <= c[2] <= max(zs) + 20):
-            out.append(f'oath {t:.2f}s: the hand is off the Bible ({c[0]:.0f}, {c[1]:.0f}, {c[2]:.0f})')
-    for t in _np.arange(T['cell'] + 0.05, T['cell'] + ESC_STOP, 0.2):         # the officer's grip
-        img = Image.new('RGBA', (1080, 1920))
-        draw_people(img, _cam('escort', t), 'escort', float(t))
-        ox, oy = HANDS[('officer', 'L')]
-        gx, gy = GRIP_AT[0]
-        if math.hypot(ox - gx, oy - gy) > 45:
-            out.append(f'escort {t:.2f}s: the officer\'s hand is {math.hypot(ox - gx, oy - gy):.0f} px off his arm')
-    return out
-
-
-def furniture_faults():
-    """N8 (Sam, 13 Nov: 'how did a squashed person who clips through a pool table get through a 40-minute check
-    process?'): no body point of the pool player (head, shoulders, hips, knees, feet; the hands may rest on the cloth)
-    falls inside the table's drawn shape (rim, cabinet, end), sampled through the TV room shot and the push."""
-    import numpy as _np
-    f, n, fl = ST.POOL['far'], ST.POOL['near'], ST.POOL['floor']
-    (a0, a1), (b0, b1) = ST.POOL['x0'], ST.POOL['x1']
-    table = [(a0 - 14, f - 12), (a1 + 14, f - 12), (b1 + 16, n + 10), (b1 + 16, fl), (b0 - 16, fl), (b0 - 16, n + 10)]
-
-    def inside(q, poly):
-        c = False
-        for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-            if (y0 > q[1]) != (y1 > q[1]) and q[0] < x0 + (q[1] - y0) * (x1 - x0) / (y1 - y0):
-                c = not c
-        return c
-    out = []
-    for t in _np.arange(T['tvroom'] + 0.1, T['tv'], 0.4):
-        POOL_SEEN.clear()
-        img = Image.new('RGBA', (1080, 1920))
-        draw_people(img, _cam('tvroom', float(t)), 'tvroom', float(t))
-        for _, body in POOL_SEEN:
-            # the legs never inside the table's shape; the back may be over the rim and cloth (he leans over the
-            #   end rail) but never down in the cabinet, below the near rim
-            bad = sorted({k.rstrip('0123456789') for k, q in body.items() if inside(q, table)
-                          and (k.startswith(('foot', 'hip-foot')) or q[1] > n + 10)})
-            if bad:
-                out.append(f'tvroom {t:.2f}s: the pool player\'s {", ".join(bad)} inside the pool table')
-            gy = ST.STAGE['tvroom']['inmate2'][1]
-            s_ = _s(CAST['inmate2'], ST.STAGE['tvroom']['inmate2'][2])
-            for sd in 'LR':                      # Sam: 'feet off the ground': each foot on the floor at his mark
-                fy = body.get('foot' + sd, (0, gy - 38 * s_))[1]
-                if abs(fy - (gy - 38 * s_)) > 6:
-                    out.append(f'tvroom {t:.2f}s: the pool player\'s {sd} foot {fy - gy + 38 * s_:+.0f} px off the floor')
-    return out
-
 
 def checks():
     """Plan checks: subtitles printed to proofread, mouths on the words, the voice level. Raises on faults."""
@@ -2049,12 +1989,6 @@ def checks():
     faults += setcheck.faults(SET_BOXES, SET_MEANT)
     import benchmark
     faults += benchmark.faults(sys.modules[__name__])
-    faults += touch_faults()
-    faults += furniture_faults()                  # N8: no body through the furniture
-    faults += BC.eye_faults()                     # rule S5, measured
-    people = {sp['who']: sp.get('name', sp['who']) for sp in list(CAST.values()) + list(GUARDS.values())}
-    #   note 45: the newsreader is checked too (he was skipped as 'always talking'; between phrases he had no mouth)
-    faults += BC.mouth_faults(people)             # notes 5, 13, 15: no front face without a mouth
     if faults:
         raise ValueError('check: ' + '; '.join(faults))
     print('checks: clean')
