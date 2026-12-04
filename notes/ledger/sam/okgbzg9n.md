@@ -30,3 +30,6 @@ Override the checks
 ### 2026-12-04T11:33:42
 Okay, change the text at the end to follow or there will be problems with your payment in the usual style. Then begin the final render.
 
+### 2026-12-04T11:37:42
+Let's make sure that the end text, every word starts with a capital, and make sure that is standard throughout our end texts and hook texts.
+
