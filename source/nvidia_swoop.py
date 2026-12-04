@@ -164,6 +164,18 @@ def scenery():
     for z0 in range(4, 12, 4):
         for x0 in range(-16, 16, 4):
             S.append(("decal", quad([(x0, .02, z0 + 4), (x0 + 4, .02, z0 + 4), (x0 + 4, .02, z0), (x0, .02, z0)], (186, 188, 196), np.array([0, 1, 0.]))))
+    # a plain solid wall just behind the glass, so the sky never shows through the thin gaps between panes (Sam, 5 Dec).
+    # Same 4 m panels as the glass (so the draw order stays local); the doorway stays a real opening.
+    WALL = (56, 64, 76); WZ = -.04
+    for i in range(-20, 20):
+        for k in range(3):
+            x0, x1 = i * 4, i * 4 + 4; y0, y1 = k * 4.6, k * 4.6 + 4.6
+            if k == 0 and i in (-1, 0):
+                lo, hi = (x0, -DW) if i == -1 else (DW, x1)
+                S.append(quad([(lo, y0, WZ), (hi, y0, WZ), (hi, y1, WZ), (lo, y1, WZ)], WALL, np.array([0, 0, 1.])))
+                S.append(quad([(x0, DH, WZ), (x1, DH, WZ), (x1, y1, WZ), (x0, y1, WZ)], WALL, np.array([0, 0, 1.])))
+                continue
+            S.append(quad([(x0, y0, WZ), (x1, y0, WZ), (x1, y1, WZ), (x0, y1, WZ)], WALL, np.array([0, 0, 1.])))
     # facade: glass wall in panes, 3 storeys, x -40..40
     for i in range(-20, 20):
         for k in range(3):
@@ -219,19 +231,13 @@ def sign():
     S += box(sx - 5.2, sx + 5.2, 0, 1.0, sz - .8, sz + .8, (70, 74, 82), (248, 250, 253))
     S += box(sx - 5, sx + 5, 1.0, 6.2, sz - .45, sz + .45, (16, 16, 16), (248, 250, 253))
     S.append(("logo", [(sx - 4.6, 5.9, sz + .46), (sx + 4.6, 5.9, sz + .46), (sx + 4.6, 1.3, sz + .46), (sx - 4.6, 1.3, sz + .46)]))
-    S.append(tinsel((sx - 5, 6.0, sz + .5), (sx + 5, 6.0, sz + .5), 1.0, (210, 40, 50), 18, thick=5))
-    S.append(tinsel((sx - 5, 6.2, sz + .5), (sx + 5, 6.2, sz + .5), 1.5, (230, 190, 60), 18, thick=4))
     S.append(tinsel((sx - 5, 1.0, sz + .5), (sx + 5, 1.0, sz + .5), -.5, (40, 160, 80), 18, thick=4))
-    for i in range(24):
-        x = sx - 5 + 10 * i / 23
-        S.append(("dot", np.array([x, 6.0 - .45 * math.sin(math.pi * i / 23) * 1.0, sz + .55]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][i % 3], .18))
     S += drift(sx - 6.0, sz + .6, 3.2, 1.5)          # (its right-hand drift lay across the boulevard: Sam, keep it clear)
-    # big red bow on the sign top
-    S += box(sx - .9, sx + .9, 6.2, 6.9, sz - .1, sz + .3, (205, 28, 40))
-    S += box(sx - 2.0, sx - .8, 6.2, 7.3, sz - .1, sz + .3, (205, 28, 40)); S += box(sx + .8, sx + 2.0, 6.2, 7.3, sz - .1, sz + .3, (205, 28, 40))
-    # Santa hat perched on the sign's top corner
-    S.append(card((sx + 4.0, 0, sz + .2), [(-1.0, 6.2), (1.0, 6.2), (.6, 8.0)], (205, 28, 40), -.3))
-    S += box(sx + 2.9, sx + 5.1, 6.2, 6.6, sz - .1, sz + .5, (250, 250, 250)); S.append(("dot", np.array([sx + 4.7, 8.1, sz + .3]), (250, 250, 250), .35))
+    # one neat Santa hat over the sign's top right corner (Sam, 5 Dec: the old bow, hat and top tinsel were deleted)
+    cx, cz = sx + 5.0, sz                                   # the corner
+    S += box(cx - 1.15, cx + .15, 5.95, 6.45, sz - .6, sz + .6, (250, 250, 252))      # white fur band wrapped over the corner
+    S.append(card((cx - .5, 0, sz + .1), [(-.95, 6.4), (-.75, 7.2), (-.3, 7.8), (.4, 8.0), (1.1, 7.9), (1.7, 7.5), (1.95, 6.9), (1.55, 7.0), (1.0, 7.3), (.95, 6.4)], (205, 28, 40), -.3))
+    S.append(("ball", np.array([cx + 1.45, 6.85, sz + .1]), (250, 250, 252), .32))   # the pompom at the flopped tip
     return S
 def decor():
     S = []
