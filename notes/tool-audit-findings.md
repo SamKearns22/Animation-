@@ -169,3 +169,8 @@ cutmatch, kitfilm, satire_template, people); the finders run on the DWP'd case; 
   the stored copy through old_film(); converting each to a kit subject is better where the test is about the kit.
   (4) patriots5_cast wears patriots3_cast's jacket (a 173-line closure on burnham and views: lift with its own pen, as
   flashes did). (5) Stage-3 tools that load B: ai_tells_lab, reel/series, checks (Yuletide 3D), mounts' Zack done.
+
+- From Huang chat 6 (4 Dec): picture tools that make pictures for Sam without the paper look (rule S7, house_look.for_sam).
+  castsheet.sheet had none (fixed there, kittest cast_sheet_on_paper); the send gate only catches it at sending. A rough
+  search: 137 files in source/ save a picture with no house_look (many are finished films' own code, diagrams or tests).
+  Sweep the live picture tools (sheets, boards, stills) so each lays the paper itself.

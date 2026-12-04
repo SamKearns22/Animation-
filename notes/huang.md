@@ -159,6 +159,9 @@
    old sheet). Sam asked whether the tests are useful: answered (the hair ones guard his pick; running them with no
    hair change was spare). Branches named, not merged (other chats mid-run): claude/right-first-time-step0,
    claude/tool-audit-chat4, claude/right-first-time-limit2-chat6.
+   Sam (chat 6): "This already existed? What happened": yes, the rule and the send gate existed; castsheet.sheet was
+   never changed when rule S7 came in (3 Dec), so the gap was in the tool. Said so; the sweep of other picture tools
+   with no for_sam is handed to the tool audit (a rough search: 137 files save a picture without house_look).
 
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
