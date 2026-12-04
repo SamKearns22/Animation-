@@ -22,3 +22,8 @@ It's out of proportion on the 3/4 image -- too small
 ### 2026-12-04T08:46:22
 Much better, please make that standard
 
+### 2026-12-04T08:55:49
+Once finished, are we done with the Huang build?
+
+If not, write me a handover I can copy and paste
+
