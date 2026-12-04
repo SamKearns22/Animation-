@@ -24,3 +24,6 @@ Well, again, first of all, it has actually been confirmed that he had an affair 
 ### 2026-12-04T11:02:32
 Yes to the first, no to the second because it needs to match up the music precisely, and yes to the third, give him a Santa hat. That sounds great.
 
+### 2026-12-04T11:05:59
+I'm sorry, I've changed my mind. Let's start not from the top of the building, but swooping down in front of the building. We still see the snowflakes twirling, but it's very quickly understood because there's a big NVIDIA sign nearby that we're sweeping down to the front of the NVIDIA headquarters. So we're starting a little bit away from the building and we're swooping downwards, and we land just in that position where we can capture the front doors and the dancers and Jason when he does his big entrance. So we don't need a full 3D model of the building that way, because we're only coming in from slightly higher, but all at the front. The reason why I'm making this change is because we need to hook people on the concept within the first couple of seconds, and so they need to see through the snowflakes that we are approaching the NVIDIA building, and we will pass that Christmassy NVIDIA sign as we approach the doorway.
+
