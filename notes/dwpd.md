@@ -1,11 +1,22 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 13, 3 Dec, Opus)
-- **Animatic 3 sent to Sam (chat 13):** animations/dwpd-animatic.mp4, his animatic-2 notes plus the yeet and his sounds
-  ("Chat 13" below). Waiting on his notes. **First job next chat:** the stray outlined patch on her hair at 47.5-48.0 s
-  (leaning 30 in for the take; frames 570-576 of the cache), then Sam's notes. Shot 9 alone re-renders with
+## Where things stand (handover, chat 13 end, 4 Dec, Opus)
+- **Sam's notes on animatic 3 (4 Dec), word for word, to do first (Build, Opus high):**
+  1. "We need to break up the opening shot, cut to a close up of her when she starts speaking and back to the wide
+     shot at half way through her line." (His own change to the locked shots: shot 1 becomes two-shot, her close-up
+     from her line 1's first word, back to the two-shot at the middle of line 1. A choice, not a mistake: rule 7.)
+  2. "She needs to use two hands to scrunch the paper — it's a two handed activity. Currently it looks as though it
+     sucks into one hand." (A mistake: the crumple, dwpd_note.draw_crumple + hand_at, is one fist; build both her
+     hands on the sheet over CRUMPLE_T, her right hand leaving the keys and coming back after. Put two-handed
+     handling into the tool, not just this frame: rule 2.)
+  3. "The cookies moment. He sits up straight at 'wait', and then a little forward at 'you have cookies?' Currently
+     he leans back too far." (Direction change: LOOK_UP 48 went too far. Find "wait" in Sam's take of line 8
+     (Screen_4 words file); lean to upright (about 0) on "wait", then a little forward on "You have cookies?";
+     arms sinking a bit stays unless it fights this.)
+  Then: the stray patch on her hair at 47.5-48.0 s (below). Then animatic 4 to Sam.
+- Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
-  container has no cache: 50 min).
+  container has no cache: about 50 min for the whole film).
 - Over budget: the film is past 15% of a week (about 18% with chat 13); told Sam.
 
 - **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
