@@ -59,6 +59,19 @@ class _Rec:
 
 
 REC = [None]
+OPEN = [0]          # records open now (a piece, a thing, a person): sets.draw_parts records its own parts only at 0
+AUTO = 'unnamed piece'   # Right first time (Sam, 4 Dec: the bin the check could not see): a new film's own set
+#                          piece drawn by sets.draw_parts with no cover_name is named here as COULD NOT TEST
+
+
+def new_film(r=None):
+    """Is the film being recorded one made after 4 Dec (people.BEFORE_ONE_LINE keep their old recording)?"""
+    r = r or REC[0]
+    name = getattr(r, 'film', None)
+    if not name:
+        return False
+    import people
+    return name not in people.BEFORE_ONE_LINE
 
 
 def recording():
@@ -236,7 +249,11 @@ def piece(img, p):
         yield
         return
     before = img.copy()
-    yield
+    OPEN[0] += 1
+    try:
+        yield
+    finally:
+        OPEN[0] -= 1
     near = float(raw['near']) if 'near' in raw else p.d0
     flat = p.it['kind'] in FLAT or 'near' in raw
     box3 = None
@@ -268,7 +285,11 @@ def thing(img, name, near, far=None, flat=False, bottom=None, surface=None, text
         yield
         return
     before = img.copy()
-    yield
+    OPEN[0] += 1
+    try:
+        yield
+    finally:
+        OPEN[0] -= 1
     far = near if far is None else far
     _add(img, _diff(before, img), name=name, owner=name, rng=(near, far), flat=flat, surface=surface, bottom=bottom,
          on=None, text=text, kind='thing')
@@ -289,9 +310,11 @@ def person(img, who, depth, flat_person=True):
     n = len(r.items)
     old = getattr(r, 'alias', None)
     r.alias = who                                  # the people kit's tap records them under this name (Open Wounds
+    OPEN[0] += 1
     try:                                           # chat 37: four guests shared the crowd name 'guest' and were
         yield                                      # merged into one, so guest against guest was never judged)
     finally:
+        OPEN[0] -= 1
         r.alias = old
     if len(r.items) == n:                          # nothing tapped: drawn whole (not the people kit)
         _add(img, _diff(before, img), name=f'{who}', owner=who, rng=(depth - TORSO, depth + TORSO), flat=False,
@@ -637,7 +660,8 @@ def picture_fn(film):
 def record(film, t):
     """(records, frame as an array, blind people) for film time t."""
     pic = picture_fn(film)
-    begin('cover')
+    begin('cover').film = getattr(film, 'FILM', film.__name__).replace('_', '-')
+    OPEN[0] = 0
     try:
         im = pic(t)
     finally:
@@ -710,6 +734,14 @@ def cover_faults(film, times, pool=True):
         untested.append('clipcheck: COULD NOT TEST: nothing the film draws was recorded (no places views, no people '
                         'kit, no cover.person / cover.thing): give each person and set piece its depth (cover.py)')
     for shot, who in sorted(blind.items()):
+        pieces = sorted(w.split(': ', 1)[1] for w in who if w.startswith(AUTO + ': '))
+        who = {w for w in who if not w.startswith(AUTO + ': ')}
+        if pieces:                                  # Right first time (Sam, 4 Dec): an object the check cannot see
+            untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): there are set pieces the check cannot see, '
+                            f'drawn with no name by {", ".join(pieces)}: give each sets.draw_parts call a cover_name '
+                            f'(and cover_flat=True for a surface things rest on)')
+        if not who:
+            continue
         untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): {", ".join(sorted(who))} drawn with no depth (no '
                         f'places view lists them): draw them inside cover.person(img, who, depth) (cover.py)')
     return out, untested
