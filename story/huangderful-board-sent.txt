@@ -1,0 +1,6 @@
+# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).
+# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); then one line per shot: shot NAME FRAMES-DIGEST CAST
+board huang-derful-board.jpg delivered=1796386671 drawn=1796386665 commit=a98d61f moves=0 (04 Dec 12:17)
+shot 1 b265c76cfa huang,mei,lin,xia,yan,jing,hua
+board huang-derful-board.jpg delivered=1796386690 drawn=1796386665 commit=a98d61f moves=0 (04 Dec 12:18)
+shot 1 b265c76cfa huang,mei,lin,xia,yan,jing,hua

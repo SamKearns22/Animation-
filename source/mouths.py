@@ -217,8 +217,8 @@ def draw(p, sp, fx, my, shape, ink=(24, 20, 22)):
         else:
             out = curve([(fx - w, my - 8), (fx - w * .45, my - 3), (fx + w * .45, my - 3), (fx + w, my - 8),
                          (fx + w * .62, my - 2 + op * .7), (fx, my + op), (fx - w * .62, my - 2 + op * .7)], 3)
-            if sp.get('lips'):
-                p.poly([(x, y + (2 if y > my else -3)) for x, y in out], lip, ink, 2.0)
+            if sp.get('lips'):                          # full lips round the open smile (a lipstick reads)
+                p.poly([(fx + (x - fx) * 1.1, my + (y - my) * 1.25 + (4 if y > my - 4 else -4)) for x, y in out], lip, ink, 2.0)
             p.poly(out, dark, ink, 2.4)
             p.poly(curve([(fx - w * .82, my - 6.5), (fx, my - 2), (fx + w * .82, my - 6.5), (fx + w * .68, my - 1),
                           (fx, my + min(4, op * .3)), (fx - w * .68, my - 1)], 2), teeth, None)

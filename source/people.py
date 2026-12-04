@@ -638,6 +638,11 @@ def _fact(d, key, val, people):
         d['hoops'] = True
     elif key == 'bangles':                         # GTA (chat 9): bangles and bracelets on both wrists
         d['bangles'] = True
+    elif key == 'nose':                            # Huang-derful (Sam, 4 Dec): the kit's nose shapes (faces.NOSES)
+        import faces as _FA
+        if val.strip() not in _FA.NOSES:
+            raise DescriptionError(f'nose {val.strip()!r}: one of {", ".join(_FA.NOSES)}')
+        d['nose'] = val.strip()
     elif key == 'soft':                            # GTA (20 Nov): a young, pretty face (no eye bags, faint folds)
         d['soft'] = True
     elif key == 'deep set':
@@ -855,7 +860,7 @@ def person(d):
                   ('glasses', 'glasses'), ('brow_thick', 'brow_thick'), ('lashes', 'lashes'), ('pencil', 'pencil'),
                   ('glasses_thick', 'glasses_thick'), ('hair_big', 'hair_big'), ('hair_streak', 'hair_streak'), ('hair_loose', 'hair_loose'), ('soft', 'soft'), ('hoops', 'hoops'), ('pony_high', 'pony_high'), ('stud_k', 'stud_k'),
                   ('hair_buzz', 'hair_buzz'), ('hair_messy', 'hair_messy'),
-                  ('piercings', 'piercings')):
+                  ('piercings', 'piercings'), ('nose', 'nose')):
         if k in d:
             fc[fk] = d[k]
     sp['kit_face'] = fc

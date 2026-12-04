@@ -1,15 +1,16 @@
-Tool health (30 Nov 20:13): 8 of 14 working
-The handover: partly working – it saves 5 messages written by a chat (a chat's opening instructions, or a system notice) as if Sam typed them, so the start check asks for them to be carried as his words; 1 request of Sam's this week were never written in the notes and he had to make them again (e.g. "Google suggests: Build the rig as a stick-figure skeleton wi", 2026-11-25, again 2026-11-25).
-The cost watch: partly working – 1 chat this week went past the red line without handing over (e.g. chat 1ea51afe, 431 thousand).
-The model guard: partly working – 1 Opus chat ran routine work this week with no refusal logged (e.g. chat 1ea51afe, 2026-11-30).
+Tool health (04 Dec 12:16): 8 of 15 working
+The handover: partly working – it saves 6 messages written by a chat (a chat's opening instructions, or a system notice) as if Sam typed them, so the start check asks for them to be carried as his words; 1 request of Sam's this week were never written in the notes and he had to make them again (e.g. "I'm currently running 3 pro accounts because of the cost pro", 2026-11-29, again 2026-12-02).
+The cost watch: partly working – 8 chats this week have no step count; 1 chat this week went past the red line without handing over (e.g. chat 1ea51afe, 431 thousand).
+The model guard: working.
 The code finder: working.
 The finder reminder: working.
+The kit list search: partly working – 11 new builds have no row yet (e.g. source/lying_c.py for brexit-is-done).
 The film page: working.
 The job packs: working.
 Kit tests only when needed: working.
-The cost records: partly working – 45 of 181 cost rows this week do not say which chat they belong to, so 44 of 153 chats that saved work cannot be matched to a cost.
-The plain-words checker: partly working – it reads the replies but not the captions on files sent to Sam, push notifications or question boxes; since it went in Sam asked for something to be explained 10 times (e.g. "38% of our weekly usage is gone in 14 hours.  Expl"), and 1 new words were learned from that; 36 replies went through still unclear.
-Saving to GitHub: working.
-The body check on finished films: working.
+The cost records: working.
+The plain-words checker: partly working – it reads the replies but not the captions on files sent to Sam, push notifications or question boxes; since it went in Sam asked for something to be explained 17 times (e.g. "Explain more"), and 1 new words were learned from that; 64 replies went through still unclear.
+Saving to GitHub: partly working – 2 of 13 chats this week have no work on the main line (e.g. chat rsmakpxj).
+The body check on finished films: partly working – 49 finished films saved this week have no body check record.
 The cast check: working.
 Printout and picture limits: not built yet.

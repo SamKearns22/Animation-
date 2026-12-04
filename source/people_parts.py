@@ -402,7 +402,7 @@ def _front_head(img, p, sp, t, hx, hy):
     bt = fc.get('brow_thick', 0.05 if fc['hair'] != 'side' else 0.04)
     forehead_lines(p, FF.brows, L, sp.get('brow_up', 0.0), bt, skin)      # acting chat 4: high brows fold the forehead
     FA.brows(p, FF.brows, L, fc['brow'], bt, _lop_brows(sp, sp.get('brow_up', 0.012 * up)), sp.get('frown', 0.0))
-    FA.nose(p, FF.nose, L, skin)
+    FA.nose(p, FF.nose, L, skin, fc.get('nose'))
     fx, my = FF.mouth(0.0, L['lip13'])
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))
     hl = -0.06
