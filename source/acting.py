@@ -1288,7 +1288,9 @@ def face_faults(module_name, desc=None):
             d = AS.feeling(*sm)
         else:
             d = moods.get(m, {})
-        return not any(abs(d.get(c, 0.0)) >= x for c, x in FACE_CHANNELS.items())
+        def mag(v):                                    # a brow pair (near, far): the larger of the two
+            return max(abs(q) for q in v) if isinstance(v, (tuple, list)) else abs(v)
+        return not any(mag(d.get(c, 0.0)) >= x for c, x in FACE_CHANNELS.items())
     for key, b in desc['shots'].items():
         if b['code'] or b['like']:
             continue
