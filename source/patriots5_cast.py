@@ -740,7 +740,7 @@ def cast_sheets(out_dir):
     from PIL import Image, ImageDraw
     os.makedirs(out_dir, exist_ok=True)
     install()
-    cast = people.install(people.load('patriots5'))
+    cast = people.install(__import__('people_before').load('patriots5'))
     B.SS = 1
     BG = (232, 228, 222)
     big = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 40)

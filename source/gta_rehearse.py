@@ -782,7 +782,7 @@ _SP = {}
 
 def _walker(i):
     if i not in _SP:
-        cr = PK.crowds(GC.FILM)
+        cr = __import__('people_before').crowds(GC.FILM)
         _SP[i] = PK.crowd_person(cr['walker'], i)
     return _SP[i]
 
@@ -790,7 +790,7 @@ def _walker(i):
 def _cop(i):
     k = 'cop%d' % i
     if k not in _SP:
-        _SP[k] = PK.crowd_person(PK.crowds(GC.FILM)['cop'], i)
+        _SP[k] = PK.crowd_person(__import__('people_before').crowds(GC.FILM)['cop'], i)
     return _SP[k]
 
 

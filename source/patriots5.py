@@ -49,7 +49,7 @@ import places_rooms as PR            # noqa: E402
 import patriots5_cast as PC          # noqa: E402
 import patriots5_cell as PCell       # noqa: E402
 
-CAST = PK.install(PK.load('patriots5'))
+CAST = PK.install(__import__('people_before').load('patriots5'))
 PC.install()
 B, V = PC.PP.B, PC.PP.V
 W, H = 1080, 1920

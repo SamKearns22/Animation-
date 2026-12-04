@@ -56,7 +56,7 @@ ATTACK = dict(x=-0.93, d=4.67)       # W1 digging in the open ground left of Kem
                                      # Sam's framing 2, note 23.2: every site depth and place across x 2/3 of chat 39's)
 LIFT_D = 16.28                       # between the scaffold's inner (16.93) and outer (15.63) frames: the boards
 TOP, MID = 9.6, 6.4                  # the runner's lift, the bar fight's lift (board tops, m)
-CROWD = PK.crowds('brexit-is-done')
+CROWD = __import__('people_before').crowds('brexit-is-done')
 WORKERS = [PK.crowd_person(CROWD['worker'], i) for i in range(5)]
 GUESTS = [PK.crowd_person(CROWD['guest'], i) for i in range(4)]
 

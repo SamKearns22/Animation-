@@ -48,20 +48,17 @@ THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours ar
   Crowds varied by default (craft change 1, 16 Nov): what a crowd's lines leave unsaid comes per member from EPR's
     mix (skin, haircut, build, hair colour, face, tops, trousers, shoes, a hat on some: varied() below). Its own lines:
     mix: paris | hats: 0.3 | count: 40 | same: top because WHY   (MIXES; a hat share; the crowd's size; alike on purpose)
-  The pooled crowd pack (crowd pool chat 1, Sam 26 Nov): every new film's crowds (not in BEFORE_POOL) draw from one pool
+  The pooled crowd pack (crowd pool chat 1, Sam 26 Nov): every film's crowds draw from one pool
     of every crowd look used before (POOL_*: pool_varied below); 'mix: pool PLACE' puts an older crowd on it;
     pooled(i, place) is one passer-by with no people file. Kittest crowd_pool.
   Turned heads (chat 4d; people_turned.py): every invented face turns with its own face card, colours, haircut,
     beard and glasses (Blessed's press pack's way); before, the side and back were the engine's plain head.
 
     python3 source/people.py sheet FILM OUT.jpg          front, side, back of everyone in the file, true heights
-    python3 source/people.py replicate FILM OUT_DIR [--film-keys]   the finished film's frames beside the same frames
-                                                         with the kit's people swapped in (nothing in the film changes);
-                                                         new turned heads scored apart (an improvement to look at)
     python3 source/people.py describe FILM               the film's people, as the page shows them
 
 Map: colours 55 | steps 70 | parse 81 (a crowd's lines 129, member 166) | the engine's person 324 (a real person
-     366; crowds 391) | install 401 (each look's head and torso 437; faults 454) | sheet 464 | replicate 510 |
+     366; crowds 391) | install 401 (each look's head and torso 437; faults 454) | sheet 464 |
      lines for the page 643 | main 655
 """
 import json
@@ -221,26 +218,28 @@ WOMEN = ('bob', 'pony', 'bun')          # cuts the kit gives women (long and cur
 SAID = {'skin': 'skin', 'hair': 'hair', 'hair colour': 'hair_c', 'face': 'face', 'body': 'body', 'taller': 'taller',
         'outfit': 'outfit', 'jacket': 'outfit', 'trousers': 'trousers', 'shoes': 'shoes', 'hair seed': 'hair_seed',
         'brows': 'brows', 'glasses': 'glasses', 'beard': 'beard', 'lashes': 'lashes', 'lips': 'lips'}
-BEFORE_DEFAULTS = {'blessed': 'posted before the defaults (its press pack is redrawn pixel for pixel)',
-                   'protest-tiers': 'in its final rounds when they came in (16 Nov): the film dresses its own crowds'}
-# Woman or man (Open Wounds chat 4, 23 Nov; Sam's note 5 "I'm not sure we have female bodies?", a repeat of GTA's
-# "Lucia on a man's box body"): every person line in a new film says `woman` or `man` in its body line, load refuses
-# one without it, and `woman` draws the woman's body (SEXED) unless the line sets its own build. Crowd women get it
-# too. The films below were finished first: they draw exactly as before (no word, no change; their face-tool
-# people keep ignoring the body line, as they always did).
-BEFORE_SEX = {'blessed': 'posted', 'facetool': 'the face tool test cast', 'grand-theft-autism': 'posted (Lucia has '
-              'her own build woman)', 'milburn': 'posted', 'protest-tiers': 'posted'}
-# R7, the seated lower body (25 Nov; views.seated_lower): one shape from the waist to the feet for anyone seated, in
-# every new film. The films below were made with the stopgap (views.seat_bottom, knee_cap) and keep it pixel for
-# pixel: Open Wounds is locked by Sam ("the seated bottom and knees are reserve job R7, never worked on in this
-# film"); the rest are posted.
-BEFORE_SEATED = {'brexit-is-done': 'Open Wounds, locked by Sam (24 Nov)', 'blessed': 'posted', 'facetool': 'test cast',
-                 'grand-theft-autism': 'posted', 'milburn': 'posted', 'protest-tiers': 'posted'}
+# The old-or-new switches (BEFORE_DEFAULTS, BEFORE_SEX, BEFORE_SEATED, BEFORE_BODY, BEFORE_BOB, BEFORE_POOL) named
+# the finished films that kept an older drawing. Tool audit chat 4 (3 Dec; Sam, 2 Dec: "ensure that all future films
+# are not touching old ideas and old code"): every finished film is drawn again from its saved copy (freeze.py), so
+# the kit has one way only: every film's people say woman or man, sit on R7's lower body and the body tool, take the
+# crowd defaults and the pooled pack, and wear the solid bob. The lists, word for word, with the load and crowds they
+# steered, are in source/people_before.py, for the finished films' own files only (it goes to the store with them).
+
+
+def old_cast(film):
+    """A finished film (source/freeze.py's list) whose people file was written before every person said woman or man:
+    it is drawn again only from its saved copy, so the live kit and its checks never load it (tool audit chat 4,
+    3 Dec; this replaces the BEFORE_SEX list's use by the handover and the tool health checks)."""
+    import freeze
+    if film not in freeze.load() or not os.path.exists(people_file(film)):
+        return False
+    ds = parse(open(people_file(film)).read())
+    return any(not d.get('sex') for d in ds.values() if 'crowd' not in d)
 
 
 def seat_r7(film):
-    """Does this film draw seated people with R7's lower body? (every film not in BEFORE_SEATED)"""
-    return film not in BEFORE_SEATED
+    """Does this film draw seated people with R7's lower body? Every film does (the old side is stored)."""
+    return True
 
 
 # R7's seated body tool (mode 'body': the measured 3D body under the posted outfit, guides/pose-kits.md) switched on
@@ -253,14 +252,17 @@ SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)
 # sitting issue shouldn't be there -- that's why we have the sitting kit"). Why it was missed: the body tool (Sam's
 # default for new poses since 26 Nov) was switched on film by film in SEAT_BODY, nothing put a new film on it, and no
 # check asked; Huw and the journalist sat on the older leg drawing (short round thighs, spikes at the hip). Films with
-# a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
-BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5',
-              'protest-tiers')   # films before the solid bob (2 Dec) keep their old bobs
+# a people file before 29 Nov kept what they had until tool audit chat 4 (3 Dec): now every film; crowds stay on the
+# house drawing.
 # Right first time, limit 1 (4 Dec): a new film's arms join the shoulder as one part (limbs.ONE_LINE: no faded V
 # where the arm's line came in over the body); films with a people file before then keep their drawing (DWP'd is in
 # Sam's review; Huang, a new film, takes it)
 BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
                    'patriots5', 'protest-tiers')
+# Right first time, limit 2 (4 Dec; Patriot 5 notes 29, 37, 40: the arm through his head, given three times): a new
+# film's arms are judged against the head from the 3D pose (views_d.over_head_mask, out_of_head); films before keep
+# their drawing (their shots set j['on_face'] / j['arm_front'] by hand)
+BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -381,12 +383,9 @@ def varied(d, m, i):
 # used before, in one pool: the kit's EPR mix above, Blessed's press pack, EPR's marchers (t1-t4) and tourists, GTA's
 # walkers and cops, Open Wounds' workers and guests (their story/*-people.txt crowd lines). A crowd takes it with
 #     mix: pool london          (or 'mix: pool': the mixed skins) the pool's looks, the place's skins and dress
-# and every crowd in a film not in BEFORE_POOL takes it by default (its own 'mix: PLACE' still picks the skins). What
+# and every crowd takes it by default (its own 'mix: PLACE' still picks the skins). What
 # the crowd's lines say still wins; the sameness check still runs. pooled(i, place) gives one person with no people
 # file (a test scene's passer-by: CLAUDE.md "People in tests"). Kittest crowd_pool.
-BEFORE_POOL = {'blessed': 'posted', 'facetool': 'test cast', 'grand-theft-autism': 'posted', 'milburn': 'posted',
-               'protest-tiers': 'posted', 'brexit-is-done': 'Open Wounds, locked by Sam (its workers and guests drawn '
-               'as approved; chat 27 is changing its code)'}
 POOL_SKINS = {g: list(v) for g, v in SKIN_TONES.items()}          # the kit's tones, and the named ones crowds used
 for _g, _w in (('light', 'pale'), ('light', 'pink'), ('olive', 'olive'), ('tan', 'brown'), ('dark', 'deep')):
     POOL_SKINS[_g].append(COLOURS[_w])
@@ -982,25 +981,18 @@ def people_file(film):
 def load(film):
     """The film's people file -> {who: engine person} (crowds apart: crowds())."""
     ds = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' not in d}
-    if film not in BEFORE_SEX:                    # Open Wounds (chat 4): a new film's every person says woman or man
-        no = [w for w, d in ds.items() if not d.get('sex')]
-        if no:
-            raise DescriptionError(f"{film}: {', '.join(no)}: the body line must say woman or man "
-                                   f"(e.g. 'body: 1.70 m, woman'; Sam's note 5, people.BEFORE_SEX)")
-        for d in ds.values():
-            d['_new'] = True
+    no = [w for w, d in ds.items() if not d.get('sex')]   # Open Wounds (chat 4): every person says woman or man
+    if no:
+        raise DescriptionError(f"{film}: {', '.join(no)}: the body line must say woman or man "
+                               f"(e.g. 'body: 1.70 m, woman'; Sam's note 5)")
     for d in ds.values():
-        if film not in BEFORE_POOL:              # crowd pool chat 1: a new film's turned ponytails hang from the back edge
-            d['pony_edge'] = True
+        d['_new'] = True
+        d['pony_edge'] = True                     # crowd pool chat 1: turned ponytails hang from the back edge
     out = {w: person(d) for w, d in ds.items()}
-    if seat_r7(film):                             # R7: the seated lower body as one shape (BEFORE_SEATED keep the old)
-        for sp in out.values():
-            sp['seat_r7'] = True
-    for who in SEAT_BODY.get(film, ()):          # the body tool, person by person
-        seat_body(out[who])
-    if film not in BEFORE_BODY and seat_r7(film):  # a new film: everyone named on the body tool (BEFORE_BODY above)
-        for sp in out.values():
-            seat_body(sp)
+    for sp in out.values():
+        sp['seat_r7'] = True                      # R7: the seated lower body as one shape
+    for sp in out.values():                       # everyone named on the body tool (SEAT_BODY: who came first)
+        seat_body(sp)
     for who in STAND_BODY.get(film, ()):
         out[who].update(stand_solid=True, legs_soft=True)
     import hair3d
@@ -1008,13 +1000,15 @@ def load(film):
         for sp in out.values():                   # weird"): a new film's grin keeps its lines' share when drawn small
             if sp.get('kit_house') is not None:
                 sp['kit_house']['grin_scaled'] = True
-    if film not in BEFORE_BOB:                    # DWP'd (Sam's 1 Y, 2 Dec): a new film's bob is the solid 3D bob
-        for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
-            if sp.get('kit_face', {}).get('hair') == 'bob':
-                sp['kit_face']['hair_solid'] = True
+    for sp in out.values():                       # DWP'd (Sam's 1 Y, 2 Dec): the bob is the solid 3D bob (bob3d),
+        if sp.get('kit_face', {}).get('hair') == 'bob':   # the same haircut from every side
+            sp['kit_face']['hair_solid'] = True
     if film not in BEFORE_ONE_LINE:               # limbs.ONE_LINE: the shoulder join as one part (new films)
         for sp in out.values():
             sp['one_line'] = True
+    if film not in BEFORE_ARM_DEPTH:              # views_d: arms against the head by depth (new films)
+        for sp in out.values():
+            sp['arm_depth'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
@@ -1023,15 +1017,11 @@ def load(film):
 
 
 def crowds(film):
-    """The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i. A film built before the
-    crowd defaults (BEFORE_DEFAULTS) keeps its crowds exactly as drawn."""
+    """The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the
+    woman's body for crowd women, R7's seated lower body and the pooled pack."""
     out = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' in d}
     for d in out.values():
-        d['crowd_defaults'] = film not in BEFORE_DEFAULTS
-        d['crowd_sex'] = film not in BEFORE_SEX     # Open Wounds: crowd women get the woman's body
-        d['seat_r7'] = seat_r7(film)                # R7: a seated crowd member's lower body as one shape
-        if film not in BEFORE_POOL and d['crowd_defaults']:   # the pooled pack (POOL): every new film's crowds
-            d['crowd_pool'] = True
+        d.update(crowd_defaults=True, crowd_sex=True, seat_r7=True, crowd_pool=True)   # the kit's one way (chat 4)
     return out
 
 
@@ -1098,7 +1088,7 @@ def NEW_ONLY():
     return (PP.collar_side,)
 
 
-TURNED_ON = True     # replicate turns the new turned pieces off to score a frame against the film (as PT.ON)
+TURNED_ON = True     # the stored replicate (store/source/kit_replicate.py) turned the new turned pieces off to score a frame against the film (as PT.ON)
 FILM_TURNED = set()  # pieces the film being replicated draws turned itself (its own body props): left to it
 DREW = []            # the turned pieces drawn (replicate: a frame with any is scored again without them)
 
@@ -1278,153 +1268,6 @@ def cast_sheet(out):
     return sheet('blessed', out)
 
 
-# ---------------------------------------------------------------------------------------------- replicate
-# The pass mark (Sam, 13 Nov): the kit redraws the film's people from their descriptions and matches the finished
-# film's pictures. The film is imported as it is; each of its people's dicts is emptied and refilled IN PLACE from
-# the kit (every reference to them sees the kit's person), its old face cards are taken away (so any old drawing path
-# left would crash, not pass quietly), and the kit's parts are hung on the engine. Nothing is written to the film.
-FRAMES = {'blessed': [(2.0, 'arrive'), (5.6, 'oath'), (8.6, 'jury'), (16.0, 'dock'), (24.0, 'escort'),
-                      (28.6, 'cot'), (33.0, 'phone'), (38.0, 'tvroom'), (41.0, 'tv'), (50.0, 'gates'), (59.5, 'walliams'),
-                      (20.5, 'van'), (60.5, 'gates2')]}   # van, gates2: Brand turned (turnhead)
-KEEP = ('look_', 'mood')     # the film's own staging on a person (which scarf move, a default mood), not their look
-
-
-def _film_people(film):
-    """The film's own dicts for each person in its people file, found by name (film-specific: a small table)."""
-    if film == 'blessed':
-        import blessed as BL
-        import blessed_cast as BC
-        import blessed_jury as JY
-        import blessed_walliams as BW
-        found = {'judge': BC.JUDGE, 'officer': BC.OFFICER, 'newsreader': BC.NEWSREADER, 'guard2': BL.GUARDS['guard2'],
-                 'brand': BC.BRAND, 'brand_stand': BC.BRAND_STAND, 'brand_dock': BC.BRAND_DOCK,
-                 'brand_prison': BC.BRAND_PRISON, 'walliams': BW.WALLIAMS}
-        found.update({w: BL.CAST[w] for w in ('inmate1', 'inmate2', 'inmate3')})
-        found.update(JY.JURORS)
-
-        def unhook():
-            for w in found:
-                BC.FRONT_FACES.pop(w, None)
-
-        def press(d):                              # the film asks for journalist i: the kit's look, the film's job
-            film_sp = BL.press_sp
-
-            def kit_sp(i, seed):
-                staging = film_sp(i, seed)
-                sp = crowd_person(d, i, seed, staging['kit'])
-                sp.update(kit=staging['kit'], yaw=staging['yaw'])
-                return sp
-            BL.press_sp = kit_sp
-        return BL, found, unhook, {'press': press}
-    raise SystemExit(f'replicate: no table for {film}')
-
-
-def _differ(a, b):
-    import numpy as np
-    A, Bm = np.asarray(a.convert('RGB'), np.int16), np.asarray(b.convert('RGB'), np.int16)
-    return float((np.abs(A - Bm).max(axis=2) > 24).mean() * 100)
-
-
-FROZEN_DRIFT = {}                 # frame label -> % of pixels where the live film code differs from its saved copy
-FROZEN_FILMS = ('blessed',)       # films whose reference pictures are drawn from their bookmark (source/freeze.py)
-
-
-def replicate(film, out_dir, frames=None, film_keys=False):
-    """Render the finished frames, swap the kit's people in, render the same frames again; one labelled sheet of
-    pairs and a score per frame (the share of pixels that differ by more than a hair's colour).
-    Turned invented people (chat 4d) are new: the film drew them on the engine's plain head. So each frame is drawn
-    a third time with their turned heads off: that score is the pass mark (0.05%); the change the turned heads make
-    is reported beside it (an improvement to look at, not a fail). film_keys: crowd heads keyed the film's way (one
-    head per haircut, the first member's colours), to show the lifted turned heads match the film exactly."""
-    from PIL import Image, ImageDraw, ImageFont
-    import people_turned as PT
-    os.makedirs(out_dir, exist_ok=True)
-    BL, found, unhook, crowd_hooks = _film_people(film)
-    FILM_TURNED.update({'blessed': ('scarf', 'officer')}.get(film, ()))   # its own turned scarf and officer kit
-    frames = frames or FRAMES[film]
-    old = [BL.frame_image(t) for t, _ in frames]
-    FROZEN_DRIFT.clear()
-    if film in FROZEN_FILMS:                        # one route to the kit: how far the live code is from the POSTED film
-        import freeze
-        for (t, lab), live in zip(frames, old):
-            FROZEN_DRIFT[lab] = _differ(freeze.film_frame(film, t), live)
-    kit = load(film)
-    for w, d in crowds(film).items():
-        crowd_hooks[w](d)
-        if film_keys:
-            PT.KEYED[w] = lambda sp, _w=w: f"kitfilm:{_w}:{sp['kit_face']['turned']}:{sorted(sp['kit_face']['m'].items())}"
-    missing = [w for w in kit if w not in found]
-    if missing:
-        raise SystemExit(f'replicate: the film has no {missing}')
-    for w, sp in kit.items():
-        tgt = found[w]
-        keep = {k: tgt[k] for k in KEEP if k in tgt}
-        tgt.clear()
-        tgt.update(sp, **keep)
-    unhook()
-    install(kit)
-    import people_parts as PP
-    import people_famous as PF
-    import people_walliams as PW
-    import turnhead as TH
-    drawn, real = [], {}
-
-    def spying(mod, name):                           # proof the kit drew them: who went through the kit's faces
-        fn = real[(mod, name)] = getattr(mod, name)
-
-        def spy(img, p, sp, t, hx, hy):
-            drawn[-1].add(sp['who'])
-            return fn(img, p, sp, t, hx, hy)
-        setattr(mod, name, spy)
-    for mod, name in ((PP, '_front_head'), (PF, '_famous_head'), (PW, '_head')):
-        spying(mod, name)
-    new, plain = [], []
-    for t, _ in frames:
-        drawn.append(set())
-        n0 = len(TH.SEEN)
-        del DREW[:]
-        new.append(BL.frame_image(t))
-        drawn[-1] |= {w.split(':')[1] + ' (turned)' for w, _ in TH.SEEN[n0:] if w.startswith(('kit:', 'kitfilm:'))}
-        turned_new = {w for w, _ in TH.SEEN[n0:] if w.startswith(('kit:', 'kitfilm:')) and w.split(':')[1] in PT_WHO(kit, film)}
-        if turned_new or DREW:
-            PT.ON = False                         # the same frame with the invented people's turned heads off
-            global TURNED_ON                      # (and the kit's new turned pieces: chat 15)
-            TURNED_ON = False
-            plain.append(BL.frame_image(t))
-            PT.ON = TURNED_ON = True
-        else:
-            plain.append(None)
-    for (mod, name), fn in real.items():
-        setattr(mod, name, fn)
-    font = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 28)
-    tw, th = 405, 720
-    sheet_ = Image.new('RGB', (tw * 4 + 30, (th + 50) * ((len(frames) + 1) // 2) + 10), (232, 228, 222))
-    d = ImageDraw.Draw(sheet_)
-    scores, turned = [], {}
-    for i, ((t, label), a, b, c) in enumerate(zip(frames, old, new, plain)):
-        diff = _differ(a, b if c is None else c)
-        if c is not None:
-            turned[label] = _differ(a, b)
-        scores.append((t, label, diff, sorted(drawn[i])))
-        x, y = 10 + (i % 2) * (2 * tw + 10), 10 + (i // 2) * (th + 50)
-        for k, im in enumerate((a, b)):
-            sheet_.paste(im.convert('RGB').resize((tw, th)), (x + k * tw, y + 40))
-        extra = f'; turned heads {turned[label]:.2f}%' if label in turned else ''
-        d.text((x + 4, y + 4), f'{label} {t:.1f}s: finished | kit ({diff:.2f}%{extra})', font=font, fill=(30, 30, 30))
-        b.convert('RGB').save(os.path.join(out_dir, f'kit-{label}.png'))
-    out = os.path.join(out_dir, f'{film}-people-replicate.jpg')
-    sheet_.save(out, quality=86)
-    PT.KEYED.clear()
-    FILM_TURNED.clear()
-    replicate.turned = turned
-    return out, scores
-
-
-def PT_WHO(kit, film):
-    """Who the new turned-head route draws that the film drew plain (invented faces; crowds were already turned)."""
-    return {sp['who'] for sp in kit.values() if not sp.get('kit_head')}
-
-
 # ---------------------------------------------------------------------------------------------- lines for the page
 def lines(film):
     """Each person's description, one page line each, for page.py (a note on a person changes these lines, not
@@ -1442,14 +1285,6 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'sheet':
         print(sheet(sys.argv[2], sys.argv[3]))
-    elif cmd == 'replicate':
-        out, scores = replicate(sys.argv[2], sys.argv[3], film_keys='--film-keys' in sys.argv)
-        for t, label, diff, who in scores:
-            tn = replicate.turned.get(label)
-            print(f'{label:8s} {t:5.1f}s  {diff:6.2f}% of pixels differ'
-                  + (f' (turned invented heads on: {tn:.2f}%)' if tn is not None else '')
-                  + f'; drawn by the kit: {", ".join(who) or "nobody"}')
-        print(out)
     elif cmd == 'describe':
         for w, d in parse(open(people_file(sys.argv[2])).read()).items():
             print(f"# {w}: {d['name']}\n" + '\n'.join('    ' + ln for ln in d['_lines']), flush=True)

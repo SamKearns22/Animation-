@@ -821,8 +821,20 @@ def mouth_frame(f, L, corners=0.0):
     """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW. A smile
     (corners above 0) pulls the corners out as well as up (FACS: the lip corner puller draws them back towards the
     ears); on the narrow turned mouth the lift alone made a steep wedge that read as a pout (acting chat 3)."""
-    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True)
+    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True,
+              mw_full=L['mw'])   # the measured width, for an OPEN grin (Huang chat 6: the cap is for closed lips)
     return Arch(f, Lm['mw'] / 2), Lm           # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
+
+
+def grin_frame(f, L):
+    """(frame, layout) for an OPEN grin on a turned face, the project's standard (Sam, 4 Dec, Huang chat 6: "It's out
+    of proportion on the 3/4 image -- too small", then "Much better, please make that standard"): the grin keeps the
+    measured mouth width the front uses, on its own arch; only the turn foreshortens it. The closed lips' cap
+    (TURN_MW) squeezed it to a third of the front's share of the face. Front or untouched layouts pass through."""
+    if 'mw_full' not in L:
+        return f, L
+    L = dict(L, mw=L['mw_full'])
+    return Arch(getattr(f, 'f', f), L['mw'] / 2), L
 
 
 def mouth(p, f, L, sp, lip_c, rest):

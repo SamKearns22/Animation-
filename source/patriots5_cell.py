@@ -44,7 +44,7 @@ def _cast():
         from satire_style import install_circle_hands
         import people_parts as PPt
         install_circle_hands(PPt.B)
-        _C['sp'] = dict(PK.install(PK.load('patriots5'))['tommo'])
+        _C['sp'] = dict(PK.install(__import__('people_before').load('patriots5'))['tommo'])
     return _C['sp']
 
 

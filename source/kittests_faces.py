@@ -724,16 +724,18 @@ def turned_eyes_on_target():
 def new_film_on_sitting_body():
     """Disgraced (Sam, 29 Nov, on the knee lumps: "The sitting issue shouldn't be there -- that's why we have the
     sitting kit"): a new film's named people sit on the sitting kit's body tool (seat_solid 'body') from the start;
-    films with a people file before 29 Nov keep theirs. Fails when Disgraced is treated as an old film (as it was)."""
+    films with a people file before 29 Nov keep theirs. Fails when Disgraced is treated as an old film (as it was).
+    Tool audit chat 4 (3 Dec): the old side is only in the finished films' own loader (people_before.py)."""
     import people
+    import people_before as PB
     now = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
-    keep = people.BEFORE_BODY
-    people.BEFORE_BODY = keep + ('disgraced',)
+    keep = PB.BEFORE_BODY
+    PB.BEFORE_BODY = keep + ('disgraced',)
     try:
-        old = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
+        old = {w: sp.get('seat_solid') for w, sp in PB.load('disgraced').items()}
     finally:
-        people.BEFORE_BODY = keep
-    mil = {w: sp.get('seat_solid') for w, sp in people.load('milburn').items()}
+        PB.BEFORE_BODY = keep
+    mil = {w: sp.get('seat_solid') for w, sp in PB.load('milburn').items()}
     ok = set(now.values()) == {'body'} and set(old.values()) == {None} and set(mil.values()) == {None}
     return ok, f'Disgraced now {now}; as an old film {old}; Milburn (posted) {set(mil.values())}'
 
@@ -820,6 +822,7 @@ def acting_at_milburn_standard():
     every face set to neutral fails, and so does Disgraced without its moves file (its first animatic)."""
     import copy
     import acting as A
+    import milburn, disgraced            # noqa: F401  each posted film registers its own side of the kit
     good = A.face_faults('milburn') + A.face_faults('disgraced')
     desc = copy.deepcopy(A.load('disgraced'))
     for b in desc['shots'].values():
@@ -1849,7 +1852,7 @@ def side_brow_stops_at_the_temple():
     the eye where the man's goes 0.45). Her brow's outer end sat at the very edge of the head (90 degrees round the
     ring); turnhead.SIDE_END now stops a side-on brow at 58 degrees (the man's was 57, unchanged). Passes when, side
     on at close size, the brow's back end is no more than 0.8 of the eye's width behind the eye's back edge, for Lucia
-    (Grand Theft Autism) and the test man; the man's brow is where it was (1308 dots: no more than 3 off)."""
+    (Grand Theft Autism) and the test man; the man's brow is where it was (0.45 eye widths, within 0.05; measured in eye widths, not dots, which move with the run)."""
     import numpy as np
     FR = _facerange()
 
@@ -1858,13 +1861,13 @@ def side_brow_stops_at_the_temple():
         xs = np.nonzero(d.any(0))[0]
         return xs.min(), xs.max()
     bad, nums = [], []
-    for who, film, c, keep in (('Lucia', 'grand-theft-autism', 'lucia', None), ('man', 'disgraced', 'journalist', 1308)):
+    for who, film, c, keep in (('Lucia', 'grand-theft-autism', 'lucia', None), ('man', 'disgraced', 'journalist', 0.45)):
         sp = FR.person(film, c)
         r = FR.head_at(sp, 480, None, 'side')
         b0, _ = span(r, FR.head_at(sp, 480, dict(brow_up=0.05), 'side'))
         e0, e1 = span(r, FR.head_at(sp, 480, dict(lid4=0.6), 'side'))
         behind = (e0 - b0) / max(1, e1 - e0)
         nums.append(f'{who}: brow ends {behind:.2f} eye widths behind the eye (brow at {b0})')
-        if behind > 0.8 or (keep and abs(b0 - keep) > 3):
+        if behind > 0.8 or (keep and abs(behind - keep) > 0.05):
             bad.append(nums[-1])
     return not bad, '; '.join(bad or nums)
