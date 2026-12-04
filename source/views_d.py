@@ -762,7 +762,53 @@ def out_of_head(j, sp):
         if out is j:
             out = dict(j, hand=dict(j.get('hand', {})))
         arm_to(out, sd, tuple(tip + shift), tuple(pole), shape)
+    for sd in 'LR':
+        moved = _round_head(out, sd, hc, hw, hh)
+        if moved is not None:
+            if out is j:
+                out = dict(j, hand=dict(j.get('hand', {})))
+            out['el' + sd], out['wr' + sd] = moved
     return out
+
+
+ARM_R = 15.0           # _round_head: the arm's own half-width (units) kept clear of the head ball
+
+
+def _through_head(pts, hc, hw, hh):
+    """How deep the polyline pts goes into the head ball grown by the arm's half-width (0: clear)."""
+    R = np.array([hw * HEAD_DEEP + ARM_R, hh + ARM_R, hw * HEAD_DEEP + ARM_R])
+    worst = 0.0
+    for a, b in zip(pts, pts[1:]):
+        for f in np.linspace(0.0, 1.0, 9):
+            r = float(np.linalg.norm((a + (b - a) * f - hc) / R))
+            worst = max(worst, 1.0 - r)
+    return worst
+
+
+def _round_head(j, sd, hc, hw, hh):
+    """Right first time, limit 2 (Patriot 5 note 29: the arm reaching past his chin went through it): an arm whose
+    upper arm or forearm passes through the head is swung round the line from the shoulder to the hand (the hand
+    stays where it is) by the smallest turn that clears the head, as a person lifts the elbow to reach past their
+    own face. None when it is clear already, or no turn clears it (the backup, handcheck, then names it)."""
+    import grips
+    sh, el, wr = (np.array(j[k + sd], float) for k in ('sh', 'el', 'wr'))
+    c = np.array(grips.hand_centre(j, sd), float)
+    if _through_head([sh, el, c], hc, hw, hh) <= 0.0:
+        return None
+    fore = float(np.linalg.norm(wr - el))
+    n = c - sh
+    n /= np.linalg.norm(n) or 1.0
+    mid = sh + n * float(np.dot(el - sh, n))
+    v = el - mid
+    for deg in [d * s for d in range(10, 181, 10) for s in (1, -1)]:
+        a = math.radians(deg)
+        v2 = v * math.cos(a) + np.cross(n, v) * math.sin(a) + n * float(np.dot(n, v)) * (1 - math.cos(a))
+        el2 = mid + v2
+        u = c - el2
+        wr2 = el2 + u / (np.linalg.norm(u) or 1.0) * fore
+        if _through_head([sh, el2, c], hc, hw, hh) <= 0.0:
+            return tuple(el2), tuple(wr2)
+    return None
 
 
 def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
@@ -782,7 +828,10 @@ def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
     for f in np.linspace(0.0, 1.0, 17):
         (sx, sy), dq = project(leaned(tuple(el + (c - el) * f), lean), view_deg)
         e = 1.0 - ((sx - hx) / hw) ** 2 - ((sy - hy) / hh) ** 2
-        if e > 0 and dq > d_head + hw * HEAD_DEEP * math.sqrt(e) - 2.0:
+        # inside the ball: nearer than its surface there; outside it (the drawn profile, nose and jaw reach past the
+        # ball, side and three-quarter on): nearer than the head's middle. Whether it touches the head at all is read
+        # from what the head painted (the mask below), never from the ball
+        if (e > 0 and dq > d_head + hw * HEAD_DEEP * math.sqrt(e) - 2.0) or (e <= 0 and dq > d_head):
             stamps.append((sx, sy, 24.0))
             hand_front = f == 1.0
     if not stamps:
@@ -796,6 +845,22 @@ def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
     hp = Image.fromarray((head_paint * 255).astype(np.uint8)).filter(_IF.MaxFilter(3))
     m[box[1]:box[3], box[0]:box[2]] = np.asarray(hp) > 0
     m &= np.asarray(disc) > 0
+    if hand_front:                                  # the hand counts only when it reaches the head's dots
+        (sx, sy), _ = project(leaned(tuple(c), lean), view_deg)
+        (px, py), pr = L.P(sx, sy), abs(L.S(RAISED_HAND_R))
+        hd = Image.new('L', size, 0)
+        _D.Draw(hd).ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+        hp_full = np.zeros_like(m)
+        hp_full[box[1]:box[3], box[0]:box[2]] = head_paint
+        hand_front = bool((hp_full & (np.asarray(hd) > 0)).any())
+    if hand_front:                                  # the forearm leading to it shows wherever nothing of him hides it
+        for f in np.linspace(0.0, 1.0, 17):        # (a far hand up at the chin seen three-quarter: it floated)
+            q = el + (c - el) * f
+            if grips.hidden_by(tuple(q), view_deg, sp) is None:
+                (sx, sy), _ = project(leaned(tuple(q), lean), view_deg)
+                (px, py), pr = L.P(sx, sy), abs(L.S(22.0))
+                _D.Draw(disc).ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
+                m |= np.asarray(disc) > 0
     if hand_front:                                  # the hand in front of the face: all of it, over the neck too
         (sx, sy), _ = project(leaned(tuple(c), lean), view_deg)
         (px, py), pr = L.P(sx, sy), abs(L.S(RAISED_HAND_R + 4.0))

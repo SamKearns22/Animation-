@@ -1872,3 +1872,49 @@ def quiet_checks_say_could_not_test():
     old = S.untested(types.SimpleNamespace(), 'disgraced')
     kinds = [k for k in ('eyelines', 'closed mouths', 'one room') if any(k in x for x in bare)]
     return len(kinds) == 3 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'
+
+
+@test
+def arm_judged_against_the_head():
+    """Right first time, limit 2 (Patriot 5 notes 29, 37, 40: "make sure right arm does not fade into head", given
+    three times; each fix was a setting in one shot, j['arm_front']). A new film's drawer now judges an arm against
+    the head from the 3D pose itself (views_d.over_head_mask, out_of_head, _round_head). Saved faults, on the new
+    film's cast (Huang), with the old drawing (arm_depth off) and the new: (1) the far fist up in front of the chin,
+    three-quarter: hidden behind the head before, its skin shows now; (2) the arm across the face reaching to the near
+    cheek: its forearm passed through the skull before; after the tool no arm passes through the head."""
+    import numpy as np
+    import body as B
+    import castsheet as C
+    import views as V
+    from PIL import Image
+    cast, _ = C._setup('huang', None)
+    sp = dict(cast['huang'])
+
+    def hand_skin(sp_, yaw):
+        j = V.standing(sp_)
+        V.arm_to(j, 'R', (-10.0, -125.0, 90.0), 'down', 'fist')
+        img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        V.person(img, B.Cam(1.0, 540, 960), 540, 700, 0.9, sp_, 0.0, float(yaw), j)
+        import grips
+        (cx, cy), _ = V.project(grips.hand_centre(j, 'R'), 45)
+        a = np.asarray(img)[..., :3].astype(float)
+        L = B.Local(B.Cam(1.0, 540, 960), 540, 700, 0.9, -1 if V.snap(yaw)[1] else 1)
+        px, py = (int(v) for v in L.P(cx, cy))
+        r = abs(L.S(V.RAISED_HAND_R))              # the fist's own outline: ink on a ring round its middle
+        hits = 0
+        for k in range(72):
+            t = 2 * np.pi * k / 72
+            ring = [a[int(py + rr * np.sin(t)), int(px + rr * np.cos(t))] for rr in np.linspace(0.8 * r, 1.15 * r, 8)]
+            hits += any(q.sum() < 150 for q in ring)
+        return hits
+    old_sp = dict(sp, arm_depth=False)
+    before, after = hand_skin(old_sp, 45), hand_skin(sp, 45)
+    j = V.standing(sp)
+    V.arm_to(j, 'R', (-80.0, -160.0, 75.0), 'out', 'fist')
+    hc, hw, hh = V._head_ball(sp)
+    import grips
+    deep = lambda q: V._through_head([np.array(q['shR'], float), np.array(q['elR'], float),
+                                      np.array(grips.hand_centre(q, 'R'), float)], hc, hw, hh)
+    was, now = deep(j), deep(V.out_of_head(j, sp))
+    ok = before < 0.6 * after and after > 50 and was > 0 and now <= 0
+    return ok, f'far fist at the chin, three-quarter: outline seen on {before} -> {after} of 72 places round it; arm into the head: {was:.2f} -> {now:.2f}'

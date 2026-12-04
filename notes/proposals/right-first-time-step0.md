@@ -312,3 +312,24 @@ sets it up. YES: fixed only inside that film; nothing shared.
   sees a film's own props only when named with cover_name).
 Totals: NO 15, MAYBE 12, YES 6. Cheapest big step: checks that need a film's setup say "could not check" and stop
 pre-flight instead of staying silent (seenchecks, cover_name), turning several MAYBEs into NO.
+
+## State (4 Dec, chat 6 resumed at Sam's word: "Do first then do arms")
+- DONE, on the main line: (a) seenchecks.untested: a NEW film's room, looks and closed-mouth checks say COULD NOT
+  TEST (a pre-flight stop) when the film has not given what they need (ROOM_SHIFT, LOOK_AWAY, SHOTS, frame_at); not
+  covered: armrests (nothing says a film's chair has arms). Kittest quiet_checks_say_could_not_test. (b) A new film's
+  set piece drawn by sets.draw_parts with no cover_name is COULD NOT TEST ("set pieces the check cannot see", naming
+  the code that drew it); draw_parts takes cover_flat for a surface things rest on. Tried first and dropped: recording
+  unnamed pieces automatically (a piece that does not know it is a desk top made false 'drawn through' lines: her
+  forearms on the desk). Kittest unnamed_piece_could_not_test. Treated as a new film, DWP'd would be stopped for its
+  unnamed desks and wall (dwpd_set); as made, nothing changes.
+- Item 1 of limit 2 (arms against the head) BUILT, on branch claude/right-first-time-limit2-chat6 (new films only,
+  people.BEFORE_ARM_DEPTH): views_d.out_of_head (a hand inside the head moved out to its surface), _round_head (an
+  arm through the head swung round the shoulder-to-hand line by the smallest turn that clears it), over_head_mask
+  (the stretch of an arm in front of the face drawn over what the head painted, judged by depth; the hand whole and
+  its forearm where grips.hidden_by says nothing hides it). Looked at full and phone size on Huang, four poses, five
+  turns. Kittest arm_judged_against_the_head. Finished films: 0 dots over 17 drawings (DWP'd, Huwbris, The Patriot 5,
+  Open Wounds) against a clean main line. Lost (new films): nothing a film asked for; j['on_face'] / j['arm_front']
+  no longer needed for new films (kept for finished ones).
+- NOT done: handcheck 'over the head' backup half (a far arm forced over the face); only old films can force it now.
+- NEXT: items 2-4 of limit 2 (contact on the picture; two hands staggered; which side), then Sam's question 2 (make
+  the next film and count his notes before the rest).
