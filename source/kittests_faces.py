@@ -478,6 +478,19 @@ def story_post_needs_no_checks():
 
 
 @test
+def every_word_starts_with_a_capital():
+    """Sam, 4 Dec: "every word starts with a capital ... standard throughout our end texts and hook texts": the Hook
+    Text card and the sign-off's follow line both raise the first letter of every word (the rest stays as written)."""
+    import hook_text
+    T = hook_text.title_words
+    cases = [('Follow or there will be problems with your payment', 'Follow Or There Will Be Problems With Your Payment'),
+             ('Later Today: DWP website attends PIP assessment', 'Later Today: DWP Website Attends PIP Assessment'),
+             ('see Mr .Gov (now) "ok" 3 times', 'See Mr .Gov (Now) "Ok" 3 Times')]
+    bad = [(a, T(a)) for a, b in cases if T(a) != b]
+    return not bad, f'wrong: {bad}' if bad else 'every word capitalised, the rest kept'
+
+
+@test
 def follow_line_on_signoff():
     """Rule 52 (Sam, 12 Nov): each film takes the next follow line once and keeps it; finishing stops when the list
     is used up; the card sits top left inside the safe area (x 60-900, below TikTok's tabs at y 310)."""

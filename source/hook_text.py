@@ -62,13 +62,26 @@ def _rows(d, words, f, n):
 HOOK_TILT = -7.0                               # the one style: every Hook Text card is this diagonal
 
 
+def title_words(text):
+    """Every word starts with a capital (Sam, 4 Dec: "every word starts with a capital ... standard throughout our end
+    texts and hook texts"). Only the first letter of each word is raised; "PIP", "DWP", "Mr .Gov" stay as written."""
+    def one(tok):
+        for i, ch in enumerate(tok):
+            if ch.isalpha():
+                return tok[:i] + ch.upper() + tok[i + 1:]
+            if ch.isdigit():
+                return tok
+        return tok
+    return re.sub(r'\S+', lambda m: one(m.group(0)), text)
+
+
 def card(w, h, text, y_mid, path, size=74, centre=False, x_mid=None, width=None, tilt=0.0, accent=None, max_rows=None):
     """`width`: the card's widest row (at 1080 wide) when it sits beside someone (Netan-Yahoo!): up to three rows."""
     tilt = HOOK_TILT                               # whatever a caller passes: there is no flat card any more
     k = w / 1080
     room_w = (width if width else SAFE_X1 - SAFE_X0 - 80) * k
     max_rows = max_rows or (3 if width else 2)     # max_rows: a long sign-off line may take four (Huwbris, Sam 30 Nov round 2)
-    text = text.replace('\ufe0f', '')                 # emoji variation selectors: the picture is the emoji
+    text = title_words(text.replace('\ufe0f', ''))                 # emoji variation selectors: the picture is the emoji
     tail = ''
     while text and ord(text[-1]) > 0x2000:          # trailing emoji are drawn as pictures after the last word
         tail, text = text[-1] + tail, text[:-1]
