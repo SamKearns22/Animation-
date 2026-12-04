@@ -36,6 +36,9 @@ THE LANGUAGE (story/FILM-moves.txt; '#' starts a comment)
                                                gaze, lid, head_dx (moved onto the face), focus (-1 screen left ..
                                                1 right: where a front-on listener looks; the eyes lead by 0.17 s,
                                                the face's slide and tilt follow: focus, not turn; focus.py)
+    gesture: NAME from TIME                    (films after DWP'd only) one of the ten passed gestures (nod, head shake,
+                                               shrug, point, sigh, startle, lean in, slump, palms up, hand to chest):
+                                               its before, main move, hold and settle from TIME (actingset.py)
     idle: CH A sine P | CH A shifts SEED H0 H1 | CH A pulse P W [, quiet while MOVE]     life that is always on
     face: ..., head down 8 | gaze V eased from A over D | blink off|shut from A to B | MOOD while MOVE above X
     walk: ... facing -90, turns 0 at T, still bob from T, settle T to T (times allowed), sway 0
@@ -284,7 +287,7 @@ def parse(text):
             lands = lands.split(' (')[0].strip() if lands else None
             cur = dict(shot=shot, who=who, line=int(n) if n else None, lands=lands, hands=[], body=[], holds=[],
                        face=None, walk=None, like=None, row=None,
-                       stance=None, keys=[], idle=[], code=None, at=None)
+                       stance=None, keys=[], idle=[], code=None, at=None, gestures=[])
             out['shots'][block_key(shot, who, out['shots'])] = cur
             continue
         key, _, rest = line.partition(':')
@@ -321,6 +324,11 @@ def parse(text):
             cur['keys'].append(_keyline(key, rest))
         elif key == 'idle':
             cur['idle'].append(_idle(rest))
+        elif key == 'gesture':
+            m = re.match(r'([a-z ]+?) from (.+)$', rest)
+            if not m:
+                raise ValueError(f'moves: gesture line needs "gesture: NAME from TIME": {line!r}')
+            cur['gestures'].append((m.group(1), m.group(2).strip()))
         elif key == 'code':
             cur['code'] = rest
         elif key == 'at':
@@ -946,6 +954,23 @@ def pose(desc, film, shot, sp, t):
                 x0, y0, z0 = j[jt + sd]
                 j[jt + sd] = (x0, y0 + up * (1.0 if jt == 'sh' else 0.6), z0)
         j['lean'] = j.get('lean', 0.0) + max(0.0, up) * 0.25
+    if b['gestures']:                                 # the passed gestures (films after DWP'd), laid on the pose
+        import actingset as AS
+        if not uses_set(film):
+            raise ValueError(f"{b['shot']}: 'gesture:' lines are for films after DWP'd (Sam, 4 Dec)")
+        scale = film['screen_s'](b['shot'], b.get('who'), t) if 'screen_s' in film else 1.15
+        gface = {}
+        for gname, at in b['gestures']:
+            g = AS.gesture(gname)
+            tt = t - clock(at)
+            if 0.0 <= tt <= g[1]:
+                for c, v in AS.apply(j, sp, g, tt, scale).items():
+                    if c in EYES:                     # the eyes' focus, look, slide: moved onto the face by person()
+                        j[c] = j.get(c, 0.0) + v
+                    else:
+                        gface[c] = _add_channel(gface[c], v) if c in gface and not isinstance(v, bool) else v
+        if gface:
+            j['_gface'] = gface
     for side, name, spans in b['holds']:
         if not spans or any(clock(a) < t < clock(c) for a, c in spans):
             film['props'][name](j, side, sp)
@@ -958,6 +983,52 @@ def pose(desc, film, shot, sp, t):
 def clock_for(film, b):
     landed = film['span'](b['shot'])[0] + walk_time(b['walk']) if b['walk'] else None
     return Clock(film, b, b['shot'], landed)
+
+
+# ----------------------------------------------------------------------------- the shared acting set (Sam, 4 Dec)
+# Every film AFTER DWP'd draws its acting from the passed set (actingset.py): a face line's mood written as a
+# feeling ('smug', 'sad big', 'sincere slight', 'bored 0.5') is drawn by the set, and 'gesture: shrug from "word"'
+# plays a passed gesture. DWP'd and the films before it keep the way they were (Sam: "I don't want it to apply to
+# DWP"): the films below are never switched over; a film not named here is a new one.
+FILMS_BEFORE_SET = frozenset({
+    'blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'grand-theft-autism', 'huang', 'huwbris', 'milburn',
+    'open-wounds', 'patriots3', 'patriots4', 'patriots5', 'protest-tiers', 'ad-vanced-notice', 'facetool', 'vance'})
+
+
+def film_name(film):
+    mod = film.get('module') if isinstance(film, dict) else None
+    return getattr(mod, '__name__', str(film)).replace('_', '-')
+
+
+def uses_set(film):
+    """True for a film after DWP'd (a film dict, or its name): its moods and gestures come from the shared set."""
+    name = film if isinstance(film, str) else film_name(film)
+    name = name.replace('_', '-')
+    return not any(name == n or name.startswith(n + '-') for n in FILMS_BEFORE_SET)
+
+
+def set_mood(mood):
+    """('smug', 'clear') for a mood written as a passed feeling and an optional strength (slight, clear, big, or a
+    number 0 to 2); else None."""
+    import actingset as AS
+    w = (mood or '').split()
+    if not w or len(w) > 2 or w[0] not in AS.FEELINGS:
+        return None
+    s = w[1] if len(w) == 2 else 'clear'
+    if s in AS.STRENGTH:
+        return w[0], s
+    try:
+        return w[0], float(s)
+    except ValueError:
+        return None
+
+
+def _add_channel(a, b):
+    if isinstance(a, tuple) or isinstance(b, tuple):
+        a = a if isinstance(a, tuple) else (a, a)
+        b = b if isinstance(b, tuple) else (b, b)
+        return tuple(x + y for x, y in zip(a, b))
+    return a + b
 
 
 def face(desc, film, shot, t, curve=None):
@@ -1003,7 +1074,19 @@ def person(desc, film, key, t):
     mark, yaw, j = pose(desc, film, key, sp0, t)
     curve = j.pop('_curve', {})
     mood, shades, gaze = face(desc, film, key, t, curve) or ('neutral', None, 0.0)
-    sp = film['sp'](shot, who, t, mood, shades)
+    sm = set_mood(mood) if uses_set(film) else None
+    if sm:                                    # a passed feeling (actingset.py), on the film's own build and lips
+        import actingset as AS
+        sp = film['sp'](shot, who, t, 'neutral', shades)
+        sp.update((AS.patriot_feeling if who in film.get('eyes_only', ()) else AS.feeling)(*sm))
+    else:
+        sp = film['sp'](shot, who, t, mood, shades)
+    gface = j.pop('_gface', {})
+    for c, v in gface.items():                # a gesture's face lies over the mood (lids: from the resting 0.08)
+        if isinstance(v, bool):
+            sp[c] = v
+        else:
+            sp[c] = _add_channel(sp.get(c, 0.08 if c == 'lid4' else 0.0), v - 0.08 if c == 'lid4' else v)
     if b['face'] and (b['face']['gaze'] or b['face']['eased']):
         sp['gaze_dy'] = gaze
     ex = face_extras(desc, film, key, t)
@@ -1196,9 +1279,15 @@ def face_faults(module_name, desc=None):
     if moods is None:
         return []                                          # a film whose faces the kit does not set (Blessed)
     out = []
+    new_film = uses_set(film_name)                       # after DWP'd: a passed feeling is a mood the film has
 
     def blank(m):
-        d = moods.get(m, {})
+        sm = set_mood(m) if new_film else None
+        if sm:
+            import actingset as AS
+            d = AS.feeling(*sm)
+        else:
+            d = moods.get(m, {})
         return not any(abs(d.get(c, 0.0)) >= x for c, x in FACE_CHANNELS.items())
     for key, b in desc['shots'].items():
         if b['code'] or b['like']:
@@ -1208,7 +1297,7 @@ def face_faults(module_name, desc=None):
             continue
         used = [b['face']['mood']] + [m for _, m in b['face']['later']]
         for m in used:
-            if m not in moods:
+            if m not in moods and not (new_film and set_mood(m)):
                 out.append(f'ACTING: {key} ({b["who"]}) uses the mood {m!r}, which the film does not have')
             elif blank(m):
                 out.append(f'ACTING: {key} ({b["who"]}): the mood {m!r} moves nothing but the mouth (a blank face)')

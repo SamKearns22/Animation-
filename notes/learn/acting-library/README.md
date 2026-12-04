@@ -601,3 +601,14 @@ degrees (the man's 57, the woman's under her fringe: both drawn as before). Her 
 like his; worried and cross slant on it as on the others (out/lucia-side-brows10.png: rest, worried, cross; Lucia,
 the man, the woman). **Kit test side_brow_stops_at_the_temple:** fails on the old drawing (1.50), passes now.
 **Not done:** the coach's first real use waits on DWP'd (job step 9); the full kit check (Sam: "at the end of the job").
+
+### Chat 10, second piece: the set is automatic for films after DWP'd (Sam, 4 Dec)
+Sam: "make it automatic ... not DWP, all films after DWP". Built in acting.py (the moves language): a face line's mood
+written as a feeling ('smug', 'sad big', 'bored 0.5'; acting.set_mood) is drawn by actingset on the film's own person;
+`gesture: NAME from TIME` plays a passed gesture (actingset.apply: arms, shoulders, head, face; the face lies over the
+mood). Gate: acting.uses_set; acting.FILMS_BEFORE_SET names DWP'd and every earlier film (never switched over); any
+other film name is new. `acting.py check` (face_faults) accepts set moods for a new film. **Kit test
+acting_set_automatic** (made-up new film: smirk 1.3, the shrug lifts brows and shoulders; DWP'd, Disgraced, Milburn and
+Brexit unchanged; a gesture line in DWP'd refused). **Not done (Statement Two):** gestures are standing-pose only (a
+seated person's gesture is not built); the Patriot's eyes-only form needs the film to list him in film['eyes_only'].
+Sam asked to leave the fringe woman as is, and the coach for the next film; the full kit check waits on Sam's word.
