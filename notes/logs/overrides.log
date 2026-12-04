@@ -81,3 +81,5 @@
 2026-12-02T16:21+00:00	f037b657	skipped	send guard (body check / rule 89): /home/user/Animation-/animations/patriots5.mp4: no fresh critique of this video (rule 89). Run critique.py pack on its frames, a NEW helper, then: python3 source/humancheck.py critiqued /home/user/Animation-/animations/patriots5.mp4 PACKDIR
 2026-12-02T16:54+00:00	f037b657	sam	Story posts shouldn't need checks as they are made from completed films. Override the problem and then change the rules for story posts.
 2026-12-04T11:18+00:00	549d0dbc	sam	Override the checks
+2026-12-04T13:08+00:00	549d0dbc	sam	Override
+2026-12-04T13:08+00:00	549d0dbc	skipped	send guard (body check / rule 89): /home/user/Animation-/animations/dwpd-final.mp4: no fresh critique of this video (rule 89). Run critique.py pack on its frames, a NEW helper, then: python3 source/humancheck.py critiqued /home/user/Animation-/animations/dwpd-final.mp4 PACKDIR
