@@ -784,7 +784,7 @@ def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
     silver = (128, 132, 142)
     p.line([(o - 28 * k[0], top(o - 28 * k[0]) + 4), (o - 20 * k[0], 20), (o, 32), (o + 20 * k[1], 20),
             (o + 28 * k[1], top(o + 28 * k[1]) + 4)], silver, 2.2)
-    p.ell(o, 35, 3.6, 4.2, silver, None)
+    p.ell(o, 35, 3.6, 4.2, silver, INK, 0.8)
     jd = tuple(int(v * 0.72) for v in jc)
     lw = sp.get('lapel_w', 1.0)
     for sg, kk in ((-1, k[0]), (1, k[1])):                  # the jacket's open fronts: a narrow facing, no notch
