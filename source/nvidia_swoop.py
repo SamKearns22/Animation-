@@ -235,7 +235,9 @@ def sign():
     S += drift(sx - 6.0, sz + .6, 3.2, 1.5)          # (its right-hand drift lay across the boulevard: Sam, keep it clear)
     # one neat Santa hat over the sign's top right corner (Sam, 5 Dec: the old bow, hat and top tinsel were deleted)
     cx, cz = sx + 5.0, sz                                   # the corner
-    S += box(cx - 1.15, cx + .15, 5.95, 6.45, sz - .6, sz + .6, (250, 250, 252))      # white fur band wrapped over the corner
+    for i in range(7):                                      # fluffy fur band: a row of soft balls over the corner, not a box
+        S.append(("ball", np.array([cx - 1.2 + i * .2, 6.3, sz + .12]), (250, 250, 252), .3))
+    S.append(("ball", np.array([cx + .2, 6.3, sz - .1]), (250, 250, 252), .3)); S.append(("ball", np.array([cx + .2, 6.3, sz - .38]), (250, 250, 252), .28))
     S.append(card((cx - .5, 0, sz + .1), [(-.95, 6.4), (-.75, 7.2), (-.3, 7.8), (.4, 8.0), (1.1, 7.9), (1.7, 7.5), (1.95, 6.9), (1.55, 7.0), (1.0, 7.3), (.95, 6.4)], (205, 28, 40), -.3))
     S.append(("ball", np.array([cx + 1.45, 6.85, sz + .1]), (250, 250, 252), .32))   # the pompom at the flopped tip
     return S
@@ -253,8 +255,8 @@ def decor():
         S.append(("ring", np.array([x, 3.1, .12]), (28, 130, 60), .6)); S.append(("ball", np.array([x, 2.45, .16]), (205, 28, 40), .16))
     for x in (-6.9, 6.9):
         S.append(tinsel((x + .5, 4.9, 1.55), (x - .5, .5, 1.55), 0, (210, 40, 50), 20, thick=5))
-    for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-18, 36), (18, 36), (-30, 52), (30, 52)):
-        S += tree(x, z, 6.5 if abs(x) < 20 else 8.0)
+    for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-13, 30), (13, 30), (-13, 46), (13, 46)):
+        S += tree(x, z, 6.5 if abs(x) < 20 or z > 20 else 8.0)
     # the drifts lie in front of the bushes and palms at the foot of the glass, never on them (note 24: set_clashes)
     S += drift(-12.8, 4.2, 6, 1.6) + drift(12.8, 4.2, 6, 1.6) + drift(-26, 4.2, 8, 2.0) + drift(26, 4.2, 8, 2.0)
     return S
@@ -269,12 +271,17 @@ def candy_cane(x, z, h=2.6, hook=1):
     a, b = sorted((x - .14 * hook, x + .62 * hook)); S += box(a, b, h, h + .28, z - .14, z + .14, (222, 32, 44))
     a, b = sorted((x + .34 * hook, x + .62 * hook)); S += box(a, b, h - .45, h, z - .14, z + .14, (250, 250, 250))
     return S
-def present(x, z, w, h, c, rib=(250, 214, 80)):
-    S = box(x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, c)
-    S += box(x - .08, x + .08, 0, h + .02, z - w / 2 - .01, z + w / 2 + .01, rib)
-    S += box(x - w / 2 - .01, x + w / 2 + .01, h * .45, h * .45 + .16, z - .1, z + .1, rib)
-    S += box(x - .22, x + .22, h, h + .22, z - .05, z + .05, rib)
+def present(x, z, w, h, c, rib=(250, 214, 80), y0=0.0):
+    S = box(x - w / 2, x + w / 2, y0, y0 + h, z - w / 2, z + w / 2, c)
+    S += box(x - .08, x + .08, y0, y0 + h + .02, z - w / 2 - .01, z + w / 2 + .01, rib)
+    S += box(x - w / 2 - .01, x + w / 2 + .01, y0 + h * .45, y0 + h * .45 + .16, z - .1, z + .1, rib)
+    S += box(x - .22, x + .22, y0 + h, y0 + h + .22, z - .05, z + .05, rib)
     return S
+def tree_pile(x, z, flip):
+    """Presents heaped at the foot of a tree: a big one, a medium one beside it, a small one on top (a deliberate group)."""
+    f = flip
+    return (present(x - f * .55, z, 1.5, 1.2, (205, 28, 40)) + present(x + f * 1.05, z + .2, 1.0, .9, (40, 130, 200))
+            + present(x - f * .55, z, .8, .7, (230, 190, 60), (250, 250, 250), y0=1.2))
 def snowman(x, z):
     S = [("ball", np.array([x, .75, z]), (248, 250, 253), .8), ("ball", np.array([x, 1.75, z]), (248, 250, 253), .6), ("ball", np.array([x, 2.55, z]), (248, 250, 253), .42)]
     S += box(x - .4, x + .4, 2.9, 2.98, z - .3, z + .3, (30, 30, 34)); S += box(x - .25, x + .25, 2.98, 3.6, z - .2, z + .2, (30, 30, 34))
@@ -310,10 +317,8 @@ def more_decor():
         S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
     # giant wreath and bow over the door
     S.append(("ring", np.array([0, 4.2, .12]), (28, 130, 60), .7)); S.append(("ball", np.array([0, 3.5, .2]), (205, 28, 40), .18))
-    S += present(-9.5, 7, 1.2, 1.0, (205, 28, 40)) + present(-8.2, 7.4, .9, .8, (40, 130, 200)) + present(-8.9, 6.4, .7, 1.5, (40, 160, 80))
-    S += present(9.0, 7, 1.3, 1.1, (40, 160, 80)) + present(10.3, 7.4, .9, .8, (205, 28, 40)) + present(9.7, 6.3, .8, 1.5, (230, 190, 60))
-    S += present(-14.8, 18, 1.5, 1.2, (205, 28, 40)) + present(-13.0, 18.5, 1.0, 1.0, (40, 130, 200))
-    S += snowman(-12.0, 9.0) + snowman(12.0, 9.0) + snowman(15.5, 24)
+    S += tree_pile(-14, 7.0, 1) + tree_pile(14, 7.0, -1)       # one matched group each side: tree, its heap of presents, a snowman toward the path
+    S += snowman(-10.8, 8.6) + snowman(10.8, 8.6)
     for x in (-2.4, 2.4):                          # trees at the door edge
         pass
     return S
