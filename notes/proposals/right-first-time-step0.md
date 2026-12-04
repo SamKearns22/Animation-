@@ -247,3 +247,4 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - NEXT (chat 4; Opus high): the rest of limit 1's list (Kemi's colour layer over a collar, belly lines and grey neck
   box: pieces from an old body; seated legs views_b._r7_union; solid_seat PINHOLE; lashes 'lid'), one at a time,
   looked at first; then the ONE backup check on the cast sheet (no ink inside a part, no part colour outside).
+- Next chat opened: session_01U3pKR1zcMfuTypD44q3JrY (step 1, limit 1, chat 4; Opus high), from the main line. Handover check's LEDGER line names proposal-route (a misreading of this chat's job); logged under right-first-time.
