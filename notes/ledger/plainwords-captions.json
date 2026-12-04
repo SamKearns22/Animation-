@@ -1,0 +1,21 @@
+{
+ "film": "plainwords-captions",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-04",
+   "chat": "sbqVg7H7",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7XWJyQr6eisbqVg7H7",
+   "src": "app",
+   "usd": 2.0,
+   "cost": 0.55,
+   "stage": "process",
+   "account": "B",
+   "model": "opus"
+  }
+ ],
+ "checks": {}
+}
