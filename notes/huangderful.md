@@ -8,7 +8,12 @@
 - **Sam (5 Dec): Y on the section-2 cast sheet** (senators, Jensen's turned hat, eight staff).
 - **Next (Opus, high):** staging for section 2 (camera beside the boulevard, one long sideways move, Sam Y; the dancers' cut about 20.6-23.6 s, Sam's answer 2), the acting list, crowd variety offer, then offer an animatic. The voice track (/tmp/w/out-voice.wav) is not in the repo: find it or ask Sam before any clip. Section 2 timing (voice track): skip 12.3-13.8; "With" 13.8; "congressional hearings" 14.3-16.4 (senators); "the" 16.4 (jump); "employees cheering" 16.5-18.0; "you will be" 18.0-19.1 (leap, bow); "revered" 19.1-20.6 (arms up, eyes up); line 3 sung 21.0-26.4 while the choir sings "ah" (19-24.8) and "ding dong" (25.3-28).
 - **Sam's answers (5 Dec):** 1 Y: keep the true-skull bald heads for every film (note 26: the side hair rises like devil horns, lower it); 2 Y with a change: after "revered" the dancers' shot lasts about 3 seconds (about 20.6-23.6 s), not to 28 s; 3 Y: make the plain-words check thorough (it must also check captions on sent files; a tool job, costed as process); 4 Y: every request Sam makes is written into the film's notes before the reply goes out.
-- **Scene 1 now (scene-1 chat, 5 Dec):** notes 22-25 fixed in the tools; clip v7 (`animations/drafts/huang-derful-section1-v7.mp4`) sent to Sam; Sam has not yet said Y/N. `nvidia_swoop.py` and `huangderful.py` are FREE again (merged to the main line; the scene-2 chat was told). New set tools: `order_flips` (which pieces swap drawing order between frames), `set_clashes` (scenery standing in scenery; refuses the render), `lines_in_front`. The voice track is `music/parody-chorus/parody-chorus-voice-only.m4a` (huangderful.py makes /tmp/w/out-voice.wav from it); the clip's sound is `wonderful-time-parody-chorus.m4a`, first 12.3 s.
+- **Scene 1 now (scene-1 chat, 5 Dec):** notes 22-25 fixed in the tools (all checks clean; the merged people-kit changes draw frame 330 pixel for pixel the same). Clip v7 is NOT yet made: the finishing chat (Sonnet) does it with these commands, then sends it to Sam with the reply below:
+  1. `mkdir -p /tmp/v7 && python3 source/huangderful.py /tmp/v7 30` (about 4 min; the clip check runs first)
+  2. `ffmpeg -v error -y -framerate 30 -i /tmp/v7/f%05d.png -i music/parody-chorus/wonderful-time-parody-chorus.m4a -t 12.3 -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart animations/drafts/huang-derful-section1-v7.mp4`
+  3. `python3 source/popcheck.py animations/drafts/huang-derful-section1-v7.mp4` (compare with v6's 85 places; anything new near the doorway: look before sending)
+  4. commit, push to claude/huangderful-scene1 and the main line, send the clip to Sam in the chat.
+  Sam has not yet said Y/N. `nvidia_swoop.py` and `huangderful.py` are FREE again (merged to the main line; the scene-2 chat was told). New set tools: `order_flips` (which pieces swap drawing order between frames), `set_clashes` (scenery standing in scenery; refuses the render), `lines_in_front`. The voice track is `music/parody-chorus/parody-chorus-voice-only.m4a` (huangderful.py makes /tmp/w/out-voice.wav from it); the clip's sound is `wonderful-time-parody-chorus.m4a`, first 12.3 s.
 - **Two chats, two scenes (Sam, 5 Dec: "Work on the rest of scene 1 in a different chat. Don't hand it over onto the chat that's working on scene 2, as it will have its own jobs"):** SCENE 1 chat (branch claude/huangderful-scene1): notes 22-25 on clip v6 (23: solid doors, Sam Y), clip v7, popcheck; it owns `source/nvidia_swoop.py` and `source/huangderful.py` until it says merged. SCENE 2 chat (session_01J1JB7XfrCm5iBYfUPcCzoE, branch claude/huangderful-next-section): note 26, the cast fixes and hunt 2, section 2's staging; it builds section 2 on the set only after merging scene 1's work.
 - **Needs Sam:** the Hook Text (his).
 - **Read:** guides/job-packs.md Build pack; `guides/critique-checklist.md`.
@@ -18,7 +23,13 @@
 - **For Claude:** set and camera `source/nvidia_swoop.py`, film `source/huangderful.py` (see the first chat's branch). Cast sheet for section 2: `people.sheet('huangderful', OUT, cast={...}, crowd=8)`; critique spec `source/data/critique-src/huangderful/cast2-spec.json`.
 
 ## Reply for Sam (send with the clip; plain words checked)
-See the handover message of chat session_01J1JB7VzfygY7MrRSmAkpxj (the prompt of the next chat holds it word for word).
+Clip version 7 of the opening scene is below: save it to Photos from the chat.
+
+22: fixed – Jensen keeps his hat and his run the whole way. His arm was bending too tight for the drawing to allow, and the code quietly swapped in a plain figure. The arm tool now can't bend that far, and any drawing fault now stops the clip instead of hiding.
+23: fixed – the doors are solid blue glass; the hall inside shows only once they open. His entrance is unchanged.
+24: fixed – the bushes were planted inside the snow drifts, so the picture couldn't decide which was in front. Bushes moved a little out from the wall, drifts moved about two metres forward. A new check now refuses to make a clip if any scenery stands inside other scenery.
+Added: the big drifts sit a little further from the glass.
+25: fixed – the red tinsel stays whole. It was being judged as behind the post it hangs on; the drawing now tests exactly which is in front.
 
 ## Plan extras (rules 24-26, 54, 55)
 Unmeasured: all of section 1 (built before the process). Section 2 gets a full estimate at its plan.
