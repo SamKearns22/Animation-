@@ -7999,7 +7999,7 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.4,
+   "cost": 0.48,
    "src": "estimate",
    "sid": "session_01J1JB7VpS5BvUMjoKgBzG9N",
    "steps": 62,
@@ -8535,6 +8535,16 @@
     "date": "2026-12-04",
     "spent": 22.93,
     "steps": 4
+   },
+   "unplanned": true
+  },
+  {
+   "name": "board",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-04",
+    "spent": 23.84,
+    "steps": 52
    },
    "unplanned": true
   },

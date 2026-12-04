@@ -1,25 +1,25 @@
 # DWP'd: the shot board's rows (rough.py board). Cameras from source/dwpd_plan.py; Sam's staging 2 Dec (picture 03).
 shot 1
 camera: two-shot, side by side, both three-quarter, the desk between them at a side angle
-lead: the coach (line 1), then the screen (line 2)
+lead: the coach (line 1)
 focus: the coach's face on the right, eyes on her monitor
-next focus: the screen's page on the left as it tips in on "serious"
+next focus: the screen close-up for line 2
 match: same camera as 1b, no cut jump
 choices: none (Sam's staging)
+shot 1s
+camera: screen close-up, front on, the page and its arms (Sam, 4 Dec) for line 2
+lead: the screen ("I'm the victim of a serious cyber attack"), tipping in on "serious"
+focus: the page and the hands pressed to its chest
+next focus: her close-up as she says "Alright"
+match: it faces right, towards where she sits
+choices: none (Sam's opening pattern)
 shot 1c
-camera: her close-up, front on, head and shoulders (Sam, 4 Dec), from her first word of line 1 to "and"
-lead: the coach, line 1 ("So you describe yourself as disabled")
-focus: her flat bored face, eyes turning to the screen on "disabled"
+camera: her close-up, front on, head and shoulders (Sam, 4 Dec), from "Alright" to before the middle of that line
+lead: the coach ("Alright, so I'm gonna ask you some questions")
+focus: her flat bored face, eyes on her monitor to screen left
 next focus: the wide two-shot again, the screen small on the left
 match: she looks to screen left, where the screen sits in the two-shot
-choices: none (Sam's split of shot 1)
-shot 1w
-camera: wide two-shot again, same camera as shot 1 (Sam, 4 Dec)
-lead: the coach, the rest of line 1 ("and you want to make a claim"), then the screen
-focus: both seated, her eyes back on her monitor
-next focus: the screen's page as it tips in on "serious"
-match: same camera as shot 1, no jump
-choices: none (Sam's split of shot 1)
+choices: none (Sam's opening pattern)
 shot 1b
 camera: two-shot again (Sam, 30 Nov)
 lead: the coach, starting to type on "Alright"

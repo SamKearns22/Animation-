@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 15.0% of a week; spent 23.76% (+8.76); 15 chats, 0 rounds, 5 notes, 1 repeated.**
+**Estimate 15.0% of a week; spent 23.84% (+8.84); 15 chats, 0 rounds, 5 notes, 1 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -14,6 +14,7 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 | board (unplanned) | 0 | 2026-12-02 | 4.42 | 0 |
 | board (unplanned) | 0 | 2026-12-04 | 22.91 | 22 |
 | board (unplanned) | 0 | 2026-12-04 | 22.93 | 4 |
+| board (unplanned) | 0 | 2026-12-04 | 23.84 | 52 |
 | moves | 3 |  |  |  |
 | animatic1 | 1.5 |  |  |  |
 | round | 3 |  |  |  |
@@ -37,7 +38,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-03 | be618e6b | est | sonnet | auto |  | 0.15 |  | 0 | 0 |
 | 2026-12-04 | d2402730 | est | opus | notes |  | 4.09 |  | 5 | 1 |
 | 2026-12-04 | 4b658ece | est | opus | auto |  | 1.73 |  | 0 | 0 |
-| 2026-12-04 | 549d0dbc | est | sonnet | auto |  | 0.4 |  | 0 | 0 |
+| 2026-12-04 | 549d0dbc | est | sonnet | auto |  | 0.48 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-30 587745b5 (auto): 129 steps, history 251k at the end; Claude's words (thinking and writing) 39.8%, tool search 24.8%, start-up reading 13.7%, pictures 5.6%, renders 5.3%, edit results 3.2%, running checks and tools 2%, small shell commands (listing, moving, copying) 1.7%, messages and reminders 1.7%, page.py 0.8%, reading kit code 0.6%, film-file search 0.4%, helper results 0.2%, app tools (chats, files sent) 0.2%
