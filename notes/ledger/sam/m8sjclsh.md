@@ -6,3 +6,6 @@
 ### 2026-12-04T12:48:18
 On the clip above, there's a lot of pop-in issues. Lots of details pop in at certain points. There's not a consistency in the rendering of the image. And his Christmas hat is drawn in front of the hair, but doesn't actually cover the hair. So obviously it doesn't look like it's a hat.
 
+### 2026-12-04T12:49:35
+I want to bring Jensen and the dancers up closer still, or the camera can sweep in even more because they're still a bit too little for the thing that we need to be focusing on. Their noses are fine.
+
