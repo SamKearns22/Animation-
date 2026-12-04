@@ -52,3 +52,6 @@ Y. Can you do a more handwritten, cursive title and add mistletoe on a left and 
 Attached is a misplaced frame where you see Jensen standing without his hat in the middle of the run. So that looks like bad code has slipped through. Also consider that maybe we'd best make the door not see-through. We either have to make it see-through and include him running up to it from the inside, or it can't be see-through, because currently it is see-through and we don't see him until he comes through the door.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-04T13:57:02
+There's pop-in and clipping issues with the left side of the door archway by the snowdrift. The post, the snowdrift, and the green plant are all fighting for position in the video as we zoom in. The other remaining pop-in is the red decoration tinsel detail on the right side of the door arch. At one point it loses its middle section and then it reappears again.
+
