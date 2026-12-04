@@ -24017,6 +24017,1446 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "b9cdb5fa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.45,
+   "src": "estimate",
+   "sid": "session_01U3pKR2oMidB9eDhjXdWmKW",
+   "steps": 154,
+   "hist_k": 247,
+   "kinds": {
+    "tool search": 25.2,
+    "whole-file .py read": 2.2,
+    "page.py": 0.3,
+    "renders": 1.2,
+    "pictures": 3.6,
+    "edit results": 2.5,
+    "small shell commands (listing, moving, copying)": 5.0,
+    "reading kit code": 0.8,
+    "running checks and tools": 3.4,
+    "tool lookups": 0.1,
+    "start-up and handover tools": 0.3,
+    "app tools (chats, files sent)": 0.6,
+    "reading notes": 0.2,
+    "Claude's words (thinking and writing)": 43.3,
+    "start-up reading": 10.9,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 77,
+    "whole-file .py read": 5,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 17,
+    "other": 51
+   },
+   "split": {
+    "usd": 8.9609,
+    "total": 8.9609,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 37.5,
+     "Claude's words": 29.8,
+     "new writes": 18.3,
+     "start-up floor": 14.4
+    },
+    "origins": {
+     "Claude's words": 57.1,
+     "result: tool search": 19.1,
+     "start-up floor": 14.4,
+     "result: pictures": 3.2,
+     "result: other": 2.2,
+     "result: whole-file .py read": 1.6,
+     "Claude's edits": 1.5,
+     "messages and reminders": 0.6,
+     "result: page.py": 0.2,
+     "result: renders": 0.1
+    },
+    "named": {
+     "writing code": 26.5,
+     "thinking": 23.8,
+     "start-up reading (rules, tools, first files)": 14.4,
+     "reading kit code": 10.6,
+     "commands": 5.2,
+     "small shell commands (listing, moving, copying)": 4.8,
+     "reading notes": 3.7,
+     "looking at pictures": 3.2,
+     "messages to Sam": 2.5,
+     "running checks and tools": 1.9,
+     "start-up and handover tools": 0.9,
+     "tool lookups": 0.8,
+     "helper and chat prompts": 0.4,
+     "background-job notices": 0.3,
+     "writing notes": 0.2,
+     "the app's notices and reminders": 0.2,
+     "git and saving": 0.1,
+     "reading guides": 0.1,
+     "app tools (chats, files sent)": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 30,
+    "work_pct": 0.48,
+    "reads": [
+     [
+      "/tmp/claude-0/s/319962637823/scratchpad/own.png",
+      3.2,
+      0.1005
+     ],
+     [
+      "notes/proposals/right-first-time-step0.md",
+      2.9,
+      0.0988
+     ],
+     [
+      "source/people.py",
+      2.7,
+      0.0904
+     ],
+     [
+      "source/kittests_faces.py",
+      1.8,
+      0.0606
+     ],
+     [
+      "source/body.py",
+      1.7,
+      0.0586
+     ],
+     [
+      "source/solid_seat.py",
+      1.6,
+      0.0534
+     ],
+     [
+      "source/castsheet.py",
+      1.4,
+      0.0475
+     ],
+     [
+      "source/handover.py",
+      0.9,
+      0.0319
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.0232
+     ],
+     [
+      "source/limbs.py",
+      0.6,
+      0.0184
+     ],
+     [
+      "story/huang-people.txt",
+      0.1,
+      0.0049
+     ]
+    ],
+    "base_pct": 13.1
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 30,
+     "guides": 1,
+     "film notes": 9,
+     "shared:body.py": 6,
+     "shared:solid_seat.py": 1,
+     "shared:handover.py": 2,
+     "shared:kittests_faces.py": 1,
+     "shared:people.py": 3,
+     "shared:hair3d.py": 1,
+     "shared:owners.py": 4,
+     "shared:views_c.py": 1,
+     "shared:castsheet.py": 1,
+     "shared:onepart.py": 7,
+     "shared:kittests_drawing.py": 3,
+     "shared:kittests.py": 3,
+     "shared:ledger.py": 1,
+     "shared:house_look.py": 1,
+     "shared:maps.py": 1,
+     "shared:paperlook.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      102
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git status | head -3; git log --oneline -1; git checkout --detach origin/claude/",
+      "",
+      457
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      551
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/proposals/right-first-time-step0.md",
+      "^#",
+      "",
+      2664
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "sed -n 96,220p notes/proposals/right-first-time-step0.md",
+      "",
+      11408
+     ],
+     [
+      6,
+      "other",
+      "shared:body.py",
+      "source/body.py source/*.py source/castsheet",
+      "def part\\|def cover\\|_parts\\b\\|self\\._part\\|def _ink_edge\\|class Pen",
+      "",
+      1826
+     ],
+     [
+      7,
+      "other",
+      "shared:body.py",
+      "source/body.py source/castsheet.py",
+      "sed -n 71,160p source/body.py; sed -n 1,60p source/castsheet.py",
+      "",
+      8135
+     ],
+     [
+      8,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/castsheet.py",
+      "^def \\|^    def ",
+      "",
+      6292
+     ],
+     [
+      9,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 920,990p source/handover.py",
+      "",
+      3781
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "source/*.py source/kittests*.py",
+      "\\.part(",
+      "",
+      2697
+     ],
+     [
+      11,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py",
+      "sed -n 837,990p source/kittests_faces.py",
+      "",
+      7261
+     ],
+     [
+      12,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      9342
+     ],
+     [
+      13,
+      "other",
+      "shared:body.py",
+      "source/body.py source/people_parts.py story/*-people.txt",
+      "def \\|self.d\\.\\|polygon\\|line(",
+      "",
+      2311
+     ],
+     [
+      14,
+      "other",
+      "shared:people.py",
+      "source/people.py source/limbs.py source/castsheet.py",
+      "NEW_ONLY\\|def new_film\\|ONE_LINE =",
+      "",
+      3124
+     ],
+     [
+      15,
+      "other",
+      "shared:body.py",
+      "story/huang-people.txt source/body.py",
+      "mkdir -p /tmp/claude-0/s/319962637823/scratchpad && cd /home/user/Animation- && ",
+      "",
+      1192
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/319962637823/scratchpad/own.py <<'EOF' import sys, os, con",
+      "",
+      250
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/319962637823/scratchpad/try2.py <<'EOF' import sys; sys.pa",
+      "",
+      31
+     ],
+     [
+      19,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "^INK",
+      "",
+      2
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/claude-0/s/319962637823/scratchpad/own2.py <<'EOF' _paste, _ac = Ima",
+      "",
+      481
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' import sys, weakref from PIL import Image im = Image.new('RGB'",
+      "",
+      231
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/319962637823/scratchpad && python3 - <<'EOF' s = open('own2.p",
+      "",
+      186
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/319962637823/scratchpad && python3 - <<'EOF' s = open('own2.p",
+      "",
+      91
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/319962637823/scratchpad && python3 - <<'EOF' s = open('own2.p",
+      "",
+      217
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "huang",
+      "",
+      2457
+     ],
+     [
+      28,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/limbs.py",
+      "def draw\\b\\|def draw(",
+      "",
+      2424
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/319962637823/scratchpad/try3.py <<'EOF' import sys; sys.pa",
+      "",
+      155
+     ],
+     [
+      32,
+      "other",
+      "shared:owners.py",
+      "source/owners.py",
+      "owners.py",
+      "",
+      258
+     ],
+     [
+      33,
+      "other",
+      "shared:owners.py",
+      "source/owners.py",
+      "sed -i 's/ if len(out) == 6:/ if len(out) == 14:/' source/owners.py && python3 /",
+      "",
+      5967
+     ],
+     [
+      34,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py source/limbs.py source/views.py",
+      "^    def \\(poly\\|line\\|ell\\)",
+      "",
+      514
+     ],
+     [
+      35,
+      "other",
+      "shared:owners.py",
+      "source/owners.py",
+      "python3 - <<'EOF' s = open('source/owners.py').read() s = s.replace(\"HELPERS = (",
+      "",
+      578
+     ],
+     [
+      46,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "^if __name__",
+      "",
+      2758
+     ],
+     [
+      55,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py source/body.py",
+      ")\nopen('source/onepart.py', 'w').write(s)\nEOF\ngrep -n ",
+      "",
+      830
+     ],
+     [
+      56,
+      "other",
+      "shared:body.py",
+      "source/body.py source/onepart.py",
+      "INK = \\|^INK",
+      "",
+      1184
+     ],
+     [
+      58,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "sed -i 's/^INK = (20, 20, 24)$/INK = (24, 20, 22) # body.INK, the house ink/' so",
+      "",
+      224
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "grep ONE /tmp/claude-0/s/319962637823/scratchpad/allcasts.log | sed 's/ONE PART ",
+      "",
+      6084
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "sleep 60; grep -c ONE /tmp/claude-0/s/319962637823/scratchpad/allcasts.log; grep",
+      "",
+      421
+     ],
+     [
+      66,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "_family",
+      "",
+      203
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "DONE blessed\\|Traceback",
+      "",
+      267
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "sed -n 985,1030p source/kittests_drawing.py",
+      "",
+      2452
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/*.py source/people_famous.py",
+      "hair3d.draw(",
+      "",
+      1062
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "source/*.py",
+      "leather_top",
+      "",
+      1138
+     ],
+     [
+      75,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def _draw_piece",
+      "",
+      1073
+     ],
+     [
+      89,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "python3 - <<'EOF' p = 'source/kittests_drawing.py' s = open(p).read() a = s.inde",
+      "",
+      3384
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "^DONE",
+      "",
+      25706
+     ],
+     [
+      94,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "lined\\[",
+      "",
+      412
+     ],
+     [
+      95,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "sed -n 112,150p source/onepart.py",
+      "",
+      1968
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0, 'source') import kittests_drawing as",
+      "",
+      361
+     ],
+     [
+      100,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "def _is_hair",
+      "",
+      464
+     ],
+     [
+      102,
+      "other",
+      "shared:owners.py",
+      "source/owners.py",
+      "DONE blessed\\|Traceback",
+      "",
+      255
+     ],
+     [
+      105,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "main, own = _own_colours",
+      "",
+      141
+     ],
+     [
+      112,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --help 2>&1 | head -20",
+      "",
+      35
+     ],
+     [
+      114,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 529,575p source/kittests.py",
+      "",
+      2906
+     ],
+     [
+      115,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "nohup python3 source/kittests.py --changed origin/claude/create-claude-md-oe8z4g",
+      "",
+      219
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "",
+      "kittests: .*passed\\|kittests: .*red\\|FAIL\\|Traceback",
+      "",
+      758
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "git diff --stat; git diff notes/kittest-stamps.tsv | head -8; wc -l notes/kittes",
+      "",
+      3855
+     ],
+     [
+      118,
+      "other",
+      "shared:ledger.py",
+      "notes/proposals/right-first-time-step0.md source/ledger.py",
+      "limit 2\\|arms and hands\\|touching things",
+      "",
+      631
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/checks/",
+      "sed -n 40,75p notes/proposals/right-first-time-step0.md; ls notes/checks/ | grep",
+      "",
+      3918
+     ],
+     [
+      120,
+      "other",
+      "film notes",
+      "notes/proposals/ notes/checks/right-first-time-sort.tsv notes/proposals/right-fi",
+      "kind 2\\|limit 2",
+      "",
+      723
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "notes/checks/ notes/learn",
+      "arms through heads\\|reach by contact",
+      "",
+      607
+     ],
+     [
+      122,
+      "other",
+      "film notes",
+      "notes/archive/right-first-time-step0-notes.md notes/proposals/right-first-time.m",
+      "through.*head\\|hands on bars\\|mirrored arm\\|paper in the hand\\|paper pass",
+      "",
+      31
+     ],
+     [
+      123,
+      "other",
+      "film notes",
+      "notes/*.md notes/patriots5.md",
+      "arm\\|hand\\|reach\\|bar",
+      "",
+      1006
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "notes/*.md",
+      "patri\\|p5",
+      "",
+      92
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "notes/patriots5-sets",
+      "Patriot 5",
+      "",
+      484
+     ],
+     [
+      126,
+      "other",
+      "film notes",
+      "notes/archive/right-first-time-step0-notes.md notes/archive",
+      "source\\|read from\\|notes from\\|patriots5",
+      "",
+      1110
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "notes/archive notes/archive/patriots5*.md",
+      "^| *\\(1\\|2\\|3\\|4\\|11\\|15\\|16\\|17\\|22\\|23\\|26\\|27\\|29\\|31\\|35\\|37\\|38\\|40\\|41\\|42",
+      "",
+      101
+     ],
+     [
+      128,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-notes.md",
+      "^| *[0-9]* *|",
+      "",
+      5012
+     ],
+     [
+      129,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "def for_sam",
+      "",
+      531
+     ],
+     [
+      134,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/proposals/right-first-time-step0.md",
+      "git add -A && git commit -qm \"Right first time, limit 1, chat 5: notes, picture,",
+      "",
+      616
+     ],
+     [
+      135,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_drawing.py source/onepart.py source/owners.py not",
+      "python3 source/maps.py add source/kittests_drawing.py 2>&1 | tail -2; python3 so",
+      "",
+      351
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "source/data/titles.json",
+      "cat source/data/titles.json | head -30",
+      "",
+      384
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Handover: notes, maps Co-Authored-By: Claude Opus ",
+      "",
+      204
+     ],
+     [
+      140,
+      "other",
+      "other",
+      "",
+      "^M ",
+      "",
+      252
+     ],
+     [
+      141,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "sed -i '/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d' notes/logs/handover-end.log &&",
+      "",
+      156
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "echo \"- Next chat opened: session_01U3pKQyfR91uvioc57zLjHf (step 1, limit 2, cha",
+      "",
+      119
+     ],
+     [
+      149,
+      "other",
+      "other",
+      "source/*.py .claude/*.json",
+      "needs 1.0\\|def grain\\|grain %",
+      "",
+      145
+     ],
+     [
+      150,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "sed -n 1,40p source/paperlook.py",
+      "",
+      1795
+     ],
+     [
+      155,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Picture on the house paper (paper look measurable)",
+      "",
+      119
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "7ee4d971",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.04,
+   "src": "estimate",
+   "sid": "session_01U3pKQyfR91uvioc57zLjHf",
+   "steps": 54,
+   "hist_k": 145,
+   "kinds": {
+    "tool search": 31.4,
+    "page.py": 0.4,
+    "renders": 0.7,
+    "pictures": 0.9,
+    "reading notes": 0.7,
+    "small shell commands (listing, moving, copying)": 1.2,
+    "Claude's words (thinking and writing)": 27.1,
+    "messages and reminders": 27.0,
+    "start-up reading": 10.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 43,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 2,
+    "other": 3
+   },
+   "split": {
+    "usd": 3.8081,
+    "total": 3.8081,
+    "floor_k": 42,
+    "blocks": {
+     "new writes": 49.4,
+     "Claude's words": 24.2,
+     "start-up floor": 13.2,
+     "carried history": 13.1
+    },
+    "origins": {
+     "Claude's words": 33.6,
+     "messages and reminders": 33.4,
+     "result: tool search": 16.0,
+     "start-up floor": 13.2,
+     "result: pictures": 1.9,
+     "result: other": 1.7,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "our hooks (start-up, checks after each step)": 30.4,
+     "thinking": 16.5,
+     "start-up reading (rules, tools, first files)": 13.2,
+     "writing code": 9.8,
+     "reading kit code": 8.2,
+     "reading notes": 8.1,
+     "commands": 6.5,
+     "the app's notices and reminders": 3.0,
+     "looking at pictures": 1.9,
+     "small shell commands (listing, moving, copying)": 1.0,
+     "messages to Sam": 0.8,
+     "git and saving": 0.2,
+     "running checks and tools": 0.1,
+     "start-up and handover tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 39,
+    "work_pct": 0.52,
+    "reads": [
+     [
+      "notes/checks/right-first-time-sort.tsv",
+      3.0,
+      0.0387
+     ],
+     [
+      "source/views_d.py",
+      3.4,
+      0.0368
+     ],
+     [
+      "notes/proposals/right-first-time-step0.md",
+      2.0,
+      0.0311
+     ],
+     [
+      "guides/job-packs.md",
+      2.0,
+      0.0311
+     ],
+     [
+      "source/views.py",
+      1.6,
+      0.0175
+     ],
+     [
+      "/tmp/claude-0/s/787915445828/scratchpad/look1.png",
+      1.6,
+      0.016
+     ],
+     [
+      "notes/dwpd.md",
+      0.9,
+      0.0128
+     ],
+     [
+      "notes/archive/brexit-is-done-notes.md",
+      0.9,
+      0.0128
+     ],
+     [
+      "source/handcheck.py",
+      1.0,
+      0.0124
+     ],
+     [
+      "source/grips.py",
+      0.9,
+      0.0121
+     ],
+     [
+      "source/patriots5_tower.py",
+      0.8,
+      0.0086
+     ],
+     [
+      "source/onepart.py",
+      0.6,
+      0.0067
+     ],
+     [
+      "source/people.py",
+      0.5,
+      0.0047
+     ],
+     [
+      "source/data/titles.json",
+      0.1,
+      0.0012
+     ]
+    ],
+    "base_pct": 10.7
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 9,
+     "film notes": 8,
+     "shared:grips.py": 2,
+     "shared:views.py": 4,
+     "shared:handcheck.py": 1,
+     "shared:views_d.py": 10,
+     "shared:people.py": 4,
+     "shared:onepart.py": 2,
+     "shared:patriots5_tower.py": 2,
+     "shared:kittests_body.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      149
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git branch -a | head; git log --oneline -1 HEAD; git checkout -B claude/right-fi",
+      "",
+      726
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/proposals/right-first-time-step0.md",
+      "^#",
+      "",
+      1392
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/proposals/right-first-time-step0.md",
+      "sed -n 115,121p guides/job-packs.md; echo ----; sed -n 1,130p notes/proposals/ri",
+      "",
+      16186
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "notes/proposals/ notes/checks notes/proposals",
+      "limit 2\\|kind 2\\|arms and hands",
+      "",
+      148
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/archive/patriots5-notes.md",
+      "arm\\|hand\\|reach\\|bars\\|mirror\\|paper\\|side of",
+      "",
+      2117
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/archive/brexit-is-done-notes.md notes/archive/dwpd-notes.md",
+      "paper pass\\|paper",
+      "",
+      1913
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/archive/brexit-is-done-notes.md notes/brexit-is-done.md notes/archive note",
+      "^| *2[78] \\|N27\\|N28",
+      "",
+      2376
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/dwpd.md notes/archive/brexit-is-done-notes.md",
+      "sed -n 38,62p notes/dwpd.md; sed -n 105,112p notes/archive/brexit-is-done-notes.",
+      "",
+      7154
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "for f in grips handcheck cover hands3d arm3d_film hand3d_film owners; do echo \"=",
+      "",
+      12070
+     ],
+     [
+      13,
+      "other",
+      "shared:grips.py",
+      "source/grips.py",
+      "^def \\|^class \\|^[A-Z_]* = ",
+      "",
+      3560
+     ],
+     [
+      15,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "def hands_onto\\|def arm_to\\|def hand_onto\\|def reach",
+      "",
+      2795
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/checks/right-first-time-sort.tsv",
+      "hand\\|arm\\|grip\\|reach\\|contact\\|clip\\|carry\\|held\\|point",
+      "",
+      11870
+     ],
+     [
+      17,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py source/views_d.py",
+      "def head_faults",
+      "",
+      3868
+     ],
+     [
+      18,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "on_face",
+      "",
+      2502
+     ],
+     [
+      19,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "behind\\b\\|behind =\\|behind.append\\|raised\\|over_head\\|after the head\\|before the",
+      "",
+      2786
+     ],
+     [
+      20,
+      "other",
+      "shared:people.py",
+      "source/*.py source/people.py",
+      "BEFORE_ONE_LINE\\s*=\\|BEFORE_BODY\\s*=",
+      "",
+      766
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "source/data/titles.json source/data/*.json",
+      "huang",
+      "",
+      384
+     ],
+     [
+      22,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py",
+      "Huang",
+      "",
+      1390
+     ],
+     [
+      23,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py source/kittests*.py",
+      "one_part_backup_sees_sams_faults",
+      "",
+      2288
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' ## Step 1, limit 2: arm",
+      "",
+      2
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def far_arm_stays_far",
+      "",
+      3477
+     ],
+     [
+      26,
+      "other",
+      "shared:patriots5_tower.py",
+      "source/patriots5_tower.py source/shoulder_tower.py source/views.py source/views_",
+      "arm_front\\|on_face\\|NEAR_DROP\\|FAR_DROP\\|NEAR_SIDE",
+      "",
+      940
+     ],
+     [
+      27,
+      "other",
+      "shared:patriots5_tower.py",
+      "source/patriots5_tower.py source/views_d.py",
+      "sed -n 170,215p source/patriots5_tower.py; sed -n 395,420p source/views_d.py; se",
+      "",
+      6193
+     ],
+     [
+      28,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 672,720p source/views_d.py",
+      "",
+      3307
+     ],
+     [
+      29,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views.py",
+      "def arm_over_head",
+      "",
+      2427
+     ],
+     [
+      30,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "^def ",
+      "",
+      882
+     ],
+     [
+      31,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/handcheck.py",
+      "V.standing(\\|views.standing(",
+      "",
+      815
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      ")\nout = sys.argv[1] if len(sys.argv) > 1 else ",
+      "",
+      222
+     ],
+     [
+      34,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "head_paint\\|hair_box",
+      "",
+      741
+     ],
+     [
+      35,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views.py",
+      "def project\\|def leaned",
+      "",
+      2739
+     ],
+     [
+      36,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_d.py source/grips.py",
+      "^def person",
+      "",
+      3485
+     ],
+     [
+      37,
+      "other",
+      "shared:people.py",
+      "source/people.py source/views_d.py",
+      "def _person",
+      "",
+      4067
+     ],
+     [
+      38,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "arm_depth",
+      "",
+      39
+     ],
+     [
+      39,
+      "other",
+      "shared:people.py",
+      "source/people.py source/views_d.py",
+      "BEFORE_ARM_DEPTH",
+      "",
+      422
+     ],
+     [
+      40,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "import",
+      "",
+      207
+     ],
+     [
+      41,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "^from\\|^import",
+      "",
+      469
+     ],
+     [
+      42,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "python3 - <<'EOF' 2>&1 | tail -3 import subprocess src=open('/dev/stdin').read()",
+      "",
+      154
+     ],
+     [
+      43,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/body.py",
+      "\n    import grips\n    from PIL import ImageDraw as _D, ImageFilter as _IF\n    hc",
+      "",
+      348
+     ],
+     [
+      45,
+      "other",
+      "shared:grips.py",
+      "source/grips.py",
+      "sed -n 66,86p source/grips.py",
+      "",
+      1349
+     ],
+     [
+      46,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "over_head_mask\\|out_of_head",
+      "",
+      235
+     ],
+     [
+      47,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "sed -n 130,204p notes/proposals/right-first-time-step0.md | cut -c1-260",
+      "",
+      7900
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Right first time limit 2, item 1 (half built): arm",
+      "",
+      6
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
