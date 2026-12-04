@@ -487,6 +487,48 @@ def touching_two_hands_apart_and_side():
     return not bad, '; '.join(bad) or 'two hands staggered; one dot refused; wrong side refused'
 
 
+@test
+def pounce_lands_on_the_body():
+    """Right first time, cause and effect (Open Wounds note 13, Sam 26 Nov: the wolves jumped over the man and went past
+    him, yet he fell; Sam 4 Dec: the job is ALL pouncing, leaping and animal attack, not just wolves). pounce.plan builds
+    a leap that ends on the target's strike spot; pounce.check refuses: a strike aimed past where the victim stands
+    (the old fault), a victim who reacts before contact, a leap longer than its animal can make, a riding strike that
+    floats off the body, and passes a wolf, a big cat and a man leaping each onto the body."""
+    import pounce as P
+    bad = []
+    body = lambda t: (3.0, 0.0, 1.2)                                       # noqa: E731
+    for kind, a, b, T in (('wolf', (0, 0, 0.5), (3.0, 0, 1.2), 0.45), ('cat', (0, 0, 0.7), (4.5, 0, 1.4), 0.6),
+                          ('human', (0, 0, 1.0), (2.2, 0, 1.2), 0.45)):
+        p = P.plan(kind, a, b, 1.0, 1.0 + T)
+        f = P.check(p, lambda t, b=b: b, p.t_hit)
+        if f:
+            bad.append(f'{kind} on its body refused: {f}')
+    over = P.plan('wolf', (0, 0, 0.5), (3.0, 0, 1.2), 1.0, 1.45)
+    short = lambda t: (1.5, 0.0, 1.2)                                      # the man stands halfway: it goes past him
+    if not any('past' in x or 'does not land' in x for x in P.check(over, short, 1.45)):
+        bad.append('a leap that goes past the man was passed')
+    if not any('before the strike' in x for x in P.check(over, body, 1.2)):
+        bad.append('a victim reacting before contact was passed')
+    try:
+        P.plan('human', (0, 0, 1.0), (6.0, 0, 1.2), 1.0, 1.6)
+        bad.append('a six metre standing leap by a man was allowed')
+    except P.NeedsLearning as e:
+        if 'closer' not in str(e):
+            bad.append('the message does not say what to change')
+    try:
+        P.plan('dragon', (0, 0, 0), (1, 0, 0), 0, 1)
+        bad.append('an unknown animal was guessed')
+    except P.NeedsLearning as e:
+        if 'would first need' not in str(e):
+            bad.append('the learning message does not say what to learn')
+    ride = P.plan('wolf', (0, 0, 0.5), (3.0, 0, 1.2), 1.0, 1.45, ride=0.6, target_at=lambda t: (3.0, 0.0, 1.2))
+    if P.check(ride, lambda t: (3.0, 0.0, 1.2), 1.45):
+        bad.append('a riding strike on a standing man was refused')
+    if not any('floats off' in x for x in P.check(ride, lambda t: (3.0, 0.0, 1.2 - 0.9 * (t - 1.45)), 1.45)):
+        bad.append('a strike that floats off a falling body was passed')
+    return not bad, '; '.join(bad) or 'wolf, cat and man land on the body; past, early reaction, too far, unknown animal, floating refused'
+
+
 # ------------------------------------------------------------------------------------------------ code finder (Sam's 1, 16 Nov)
 @test
 def code_finder_replay():
