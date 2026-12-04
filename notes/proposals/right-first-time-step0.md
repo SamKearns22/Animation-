@@ -164,3 +164,10 @@ guards the curve tool).
   300 checks (now > 200: retiring checks is the aim) and passes; people_from_a_description crashed only because this
   copy had no film bookmarks (freeze.fetch_tags() restores them) and passes; huw_closed_mouth_level marked out-of-date
   (red before this chat; its box must follow his mouth); turned_heads_for_anyone known (Vance, other work).
+- Handover (4 Dec, 01:50 UTC). Branches named, not merged (log or settings files only, or other live chats):
+  claude/tool-audit-chat4, claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all,
+  claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc,
+  claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+  FREEZE old_films_reached_by_people_kit 35 (baseline 34): the same 35 films at this chat's start (572a742dc) and now
+  (freeze.static_loads compared): the rise came from earlier work on the main line, not this chat.
+  Cost: app 7.73 USD, process work (ledger appcost right-first-time). Next chat: Opus, high (design and build of limit 1).

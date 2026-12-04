@@ -106,3 +106,5 @@ find why (rule 30), fix the prompts, rerun once; then report either way.
   Y/N, honours stop_hook_active). Catalogue row. MAP at the top of any new file.
 - After it is on, the next jobs go through it: the paused code-tool job, the results-first review of Protest Tiers,
   the automatic per-chat measuring. Sam: "the entire system could benefit".
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 157.06% of a week (2026-12-04)
