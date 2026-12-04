@@ -8,3 +8,6 @@ In plain language, can you explain what has been achieved between step 0 and now
 ### 2026-12-04T08:09:52
 We are at 94% of a week and we may not be able to continue this until next Wednesday. Will things be safe in the project if you stop during the job?
 
+### 2026-12-04T08:11:34
+Is this job going as intended so far? Do you think that the switch from checks afterwards to better tools before will be successful?
+

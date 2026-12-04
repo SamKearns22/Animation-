@@ -241,3 +241,48 @@ guards the curve tool).
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 10.78% of a week (2026-12-04)
 - FREEZE count 35 (34 saved): as at chat 2's start, not this chat (no drawing code changed here).
 - Next chat opened: session_01U3pKQyfR91uvioc57zLjHf (step 1, limit 2, chat 6; Opus high), from the main line. Cost about 9.0 USD, process work.
+
+## Step 1, limit 2: arms and hands touching things (10 mistakes) - how it folds into what we have
+The ten (chat 6 found them): The Patriot 5 17 (Tomo's palms miss the window's middle), 27 (hands should hold the bars),
+29, 37, 40 (his arm through his head: given three times), 38 (arms mirrored), 45 second (Nick's head on the wrong side
+of the Patriot's seat); Open Wounds 19 (Blair's hands hover over the chair arms), 27 (Kemi's point twists her arm
+behind her); DWP'd the paper pass (her hand short of the sheet; the sheet floating beside her hand).
+What they have in common: where a hand (or a seat) meets something was set by the film's own numbers (joint angles, a
+lerp, one mirrored rule, an order chosen per shot: j['on_face'], j['arm_front']), and nothing judged it against the
+thing touched AS THE CAMERA SEES IT. Two families: THROUGH (29, 37, 40: an arm drawn into or across the head on the
+wrong layer) and CONTACT (17, 27, 19, paper, 45b, and from them 38 and Kemi's 27).
+Today each case has its own fix: views_d j['arm_front'] with ARM_EDGE and far_over_face, j['on_face'], the tower's
+NEAR_DROP / FAR_DROP / GRIP_STAGGER / SEAT_ON_HEAD (shoulder_tower), patriots5.sill_hands and SILL_R, the bars grip
+(HAUL3, WAVE3), sitting.spec_armrests and ARMREST_DROP, dwpd_note._gripped and TAKE_LEAN, acting's point-to-the-side;
+checks: handcheck.head_faults, held_faults, far_arm_stays_far, head_under_seat, hands_rest_on_armrests,
+sitting_b.armrest_faults, the preflight 'hand behind the body' point check.
+The proven methods already in the project: (a) depth: views_d knows each joint's depth from the 3D pose (it already
+uses it to put a reaching arm behind or in front of the body: line 409, 'behind'); the head is not given the same
+judgement, so an arm up at the face is under the head unless the film says otherwise; (b) contact by screen:
+views.hands_onto moves a hand until it lands where the set draws the thing (within a pixel); grips notes each contact
+in j['contacts'] and checks it.
+Plan (condense, not add):
+1. THROUGH: the drawer decides arm-over-head from the 3D pose itself, as it already does for arm-over-body: where a
+   forearm or hand crosses the head on screen, it is drawn over the head when nearer than the face there (with the
+   pale edge, so dark on dark never melts), under it when farther. No film flag needed (on_face and arm_front become
+   unnecessary for new films; kept for finished ones). New films only (people.load stamps it; finished films and
+   DWP'd 0 dots). Backup: handcheck.head_faults gains the other half ('over the head': a far arm drawn over the face).
+2. CONTACT on the picture: hands_onto notes each contact with the target as drawn (a point, or a span: the window's
+   width, a bar, an armrest's front, the paper's corner); one check, the drawn hand covers the target point, and a
+   span is met in its middle third. Folds sill_hands, the bars, armrests, the paper take into one call.
+3. Two hands placed by one rule are staggered by the tool (38): one mirrored target is offset per hand by default.
+4. Which side (45b, Kemi 27): a contact names the side it is met from as the camera sees it (the seat over the
+   head; the point to the side we face); folds SEAT_ON_HEAD and the point check.
+Order: 1 (given three times), 2, 3, 4; each looked at first at full and phone size on the new film's cast.
+
+## State (4 Dec, step 1 limit 2, chat 6: stopped at 94% of the week, Sam's word)
+- Ten notes found and the plan written (section above). Item 1 (arms against the head by depth) HALF BUILT, only on
+  branch claude/right-first-time-limit2-chat6 (people.BEFORE_ARM_DEPTH stamp; views_d out_of_head and
+  over_head_mask). NOT on the main line, and NOT to be merged as it is: the far hand in front of the chin shows now,
+  but floats (its forearm over the neck still hidden), and out_of_head moves only the hand (the forearm can still
+  pass through the skull: the elbow swing is to build, round the reach axis, smallest turn that clears the head).
+  Not yet checked: finished films and DWP'd 0 dots (new films only by the stamp, but unmeasured), kit tests.
+- NEXT: take that branch's two drawing files (not a blind merge), finish item 1 (forearm stretch shown where
+  grips.hidden_by says nothing hides it; the elbow swing), look full and phone size on Huang, then the 0-dot check
+  and kit tests, then items 2-4. Practice picture script: the branch's chat notes (look1: four arm poses, five turns).
+- Cost line: not recorded this chat (stopped early at Sam's word); the job is process work.
