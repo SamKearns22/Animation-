@@ -190,3 +190,4 @@
 {"chat": "549d0dbc", "event": "let-through", "faults": [["word", "main line"]], "reply": "The final check is still running, so I'm not committing yet. The animatic file is complete, but the check may still write its own records. Once it finishes I'll merge the main line, save the frames, then commit and push everything together.", "t": "2026-12-04 10:37"}
 {"chat": "c58358e6", "event": "let-through", "faults": [["word", "handover"]], "reply": "I've saved the last bits of record-keeping from the handover to GitHub as well. Nothing has changed in the message above.", "t": "2026-12-04 10:23"}
 {"chat": "549d0dbc", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-12-04 10:45"}
+{"chat": "083e0f9d", "event": "block", "faults": [["word", "kit"], ["word", "kit test"]], "t": "2026-12-04 10:53"}
