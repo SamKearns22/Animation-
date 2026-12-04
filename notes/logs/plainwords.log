@@ -205,3 +205,4 @@
 {"chat": "6fc5ed0a", "event": "block", "faults": [["chatlong", "chat is long"]], "t": "2026-12-04 13:46"}
 {"chat": "6fc5ed0a", "event": "block", "faults": [["word", "pop-in"]], "t": "2026-12-04 13:57"}
 {"chat": "e57972de", "event": "block", "faults": [["word", "chain"]], "t": "2026-12-04 14:17"}
+{"chat": "e57972de", "event": "let-through", "faults": [["word", "main line"]], "reply": "The last unsaved change is now saved on both the scene 2 branch and the main line. Nothing else is left in this chat.\n\nCost: amber.", "t": "2026-12-04 14:29"}
