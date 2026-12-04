@@ -12,3 +12,7 @@ Next: chat 8, Opus high: the note move (screen half stands), then the checks bef
 Acting learning: Sam passed every feeling sheet, pair sheet and gesture clip (4 Dec). Next chat moves them all into the shared set every film uses; Sam starts it, as the chain of chats reached the app's limit.
 Needs Sam: pass or fail sheets 1-3 and the jaw sheet; the woman's brows over or under her fringe.
 Next: chat 6, Opus high: the Patriot's eyes-only rows, then the look-alike pairs sheet.
+
+Huang-derful: section 2 built on the set and turned round (Sam); touching tool and bow learned; test clips sent.
+Needs Sam: the Hook Text; Y on the next test clip (question 6).
+Next: Opus high: the shared kit learns a head tipping down and up (Sam Y), then the bow and "revered" redone, a test clip.
