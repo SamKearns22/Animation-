@@ -1044,3 +1044,55 @@ def lashes_ride_the_lid():
         return int((got[1] & ~near).sum())
     old, new = far(False), far(True)
     return old > 20 and new == 0, f'lash ink far off the heavy upper lid: old {old}, now {new}'
+
+
+@test
+def one_part_backup_sees_sams_faults():
+    """Right first time, limit 1, chat 5 (4 Dec): the ONE backup check on the cast sheet (onepart.py; every dot knows
+    what painted it, owners.py). The new film's cast (Huang) must pass in all five turns, and Sam's faults rebuilt on
+    his front view must each be caught: a hair-coloured piece inked all round inside the hair (Disgraced note 3, "two
+    competing drawing areas" in Huw's side hair) as a LINE INSIDE; and on Huw (Disgraced, front, clean as drawn), an
+    unlined strip of shirt white on his neck inside the open collar (Disgraced S1, "small amount of white bleed on
+    Huw collar"; Huang's neck barely shows from the front) as NO LINE. Recording must not move a dot."""
+    import numpy as np
+    import body as B
+    import castsheet as C
+    import hair3d
+    import onepart
+    import people
+    cast, PP = C._setup('huang', None)
+    sp = cast['huang']
+    clean = onepart.part_faults('huang', cast=cast)
+    a0, _ = C.draw(sp, 0, PP)
+    a1, _, _ = onepart.drawn(sp, 0, PP)
+    moved = int((np.abs(a0.astype(int) - a1).sum(2) > 0).sum())
+    real_hair, real_piece = hair3d.draw, people._draw_piece
+
+    def side_piece(img, p, f, cut, hc, head_poly, *a, **k):      # a hair piece inked all round, inside the hair
+        got = real_hair(img, p, f, cut, hc, head_poly, *a, **k)
+        xs, ys = [q[0] for q in head_poly], [q[1] for q in head_poly]
+        cx, top, w, h = (min(xs) + max(xs)) / 2, min(ys), max(xs) - min(xs), max(ys) - min(ys)
+        base = p.pen if hasattr(p, 'pen') else p
+        base.poly([(cx - 0.12 * w, top + 0.04 * h), (cx + 0.1 * w, top + 0.03 * h), (cx + 0.08 * w, top + 0.13 * h),
+                   (cx - 0.1 * w, top + 0.14 * h)], tuple(hc), B.INK, 2.4)
+        return got
+
+    def bleed(e, fn, img, p, sp_, t):                             # shirt white showing on the neck, unlined
+        real_piece(e, fn, img, p, sp_, t)
+        p.poly([(-5, -6), (5, -6), (5, 26), (-5, 26)], (246, 246, 246), None)
+
+    def caught(film, who, **swap):
+        cs, pp = (cast, PP) if film == 'huang' else C._setup(film, [who])
+        hair3d.draw, people._draw_piece = swap.get('draw', real_hair), swap.get('piece', real_piece)
+        try:
+            a, o, ops = onepart.drawn(cs[who], 0, pp)
+        finally:
+            hair3d.draw, people._draw_piece = real_hair, real_piece
+        return onepart.faults_of(a, o, ops, cs[who], f'{who} front')
+    hair = caught('huang', 'huang', draw=side_piece)
+    huw, white = caught('disgraced', 'huw'), caught('disgraced', 'huw', piece=bleed)
+    ok = (not clean and moved == 0 and not huw and any('line inside' in f for f in hair)
+          and any('no line between' in f for f in white))
+    return ok, (f'clean cast faults {len(clean)}; dots moved by recording {moved}; Huw as drawn {len(huw)}; hair '
+                f'piece caught: {[f for f in hair if "line inside" in f][:1] or "NO"}; white on the neck caught: '
+                f'{[f for f in white if "no line between" in f][:1] or "NO"}')

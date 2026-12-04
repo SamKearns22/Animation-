@@ -926,13 +926,15 @@ CASTSTAMPS = os.path.join(ROOT, 'notes', 'logs', 'castsheet-stamps.tsv')   # B5:
 def castsheet_faults(film):
     """Open Wounds chat 6 (Sam's notes 5 and 7): every woman in a new film's cast reads as a woman in every turned
     view, every man as a man, and each woman is on HER OWN build (measured from her photos, or Sam's words approving
-    it), and no line runs up from the crotch (note 8, chat 7): source/castsheet.py build. A fault stops the handover; finished films (people.BEFORE_SEX) are not asked."""
+    it), and no line runs up from the crotch (note 8, chat 7): source/castsheet.py build. And (Right first time, 4 Dec)
+    no line inside a part and no colour touching another without its line (onepart.part_faults). A fault stops the handover; finished films (people.BEFORE_SEX) are not asked."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import people
     if not film or film in people.BEFORE_SEX or not os.path.exists(os.path.join(ROOT, 'story', f'{film}-people.txt')):
         return []
     import castsheet
     import kitstamps
+    import onepart
     # check audit B5 (Sam's Y, 26 Nov): only a new or changed cast is checked again. A clean run leaves a stamp of
     # every file it read (the kit tests' own record, kitstamps); while none of them has changed, the cast is not
     # re-drawn at every handover (24 of 65 refused handovers were this check repeating the same unchanged faults).
@@ -941,7 +943,9 @@ def castsheet_faults(film):
         return []
     t0 = datetime.now(timezone.utc)
     run = lambda: (castsheet.build_faults(film) + castsheet.crotch_faults(film) + castsheet.teeth_faults(film)
-                   + castsheet.seated_faults(film) + castsheet.judge_faults(film))
+                   + castsheet.seated_faults(film) + castsheet.judge_faults(film)
+                   + onepart.part_faults(film))   # Right first time, limit 1: the one backup (no line inside a
+    #                                                part, no colour touching another without its line; new films)
     faults, reads = kitstamps.traced(run)
     if not faults and reads is not None:
         kitstamps.write_green([(name, reads, (datetime.now(timezone.utc) - t0).total_seconds())], CASTSTAMPS)

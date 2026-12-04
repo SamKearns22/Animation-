@@ -23,6 +23,8 @@ in the straight on view"; n3 Kemi "the orange is gone from her clothes").
     python3 source/castsheet.py build FILM [WHO ...]            woman or man in every view; each woman on HER build;
                                                                  no line up from the crotch (note 8)
     python3 source/castsheet.py selftest                         the checks on Sam's saved notes (n2, n3, n5, n7)
+    (build also runs onepart.part_faults: no line inside a part, no colour touching another without its line;
+     Right first time, limit 1, the one backup, new films only)
 """
 import os
 import sys
@@ -1082,7 +1084,8 @@ if __name__ == '__main__':
     elif a[:1] == ['build']:
         fs = (build_faults(a[1], a[2:] or None) + crotch_faults(a[1], a[2:] or None) + teeth_faults(a[1], a[2:] or None)
               + seated_faults(a[1], a[2:] or None)
-              + judge_faults(a[1], a[2:] or None))
+              + judge_faults(a[1], a[2:] or None)
+              + __import__('onepart').part_faults(a[1], a[2:] or None))
         print('\n'.join(fs) or 'build: every woman reads as a woman, every man as a man, each woman on her own build')
         sys.exit(1 if fs else 0)
     else:
