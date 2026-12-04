@@ -128,3 +128,25 @@ def bin_in_front_of_chair():
         F.BIN_LAST.update(keep)
     now = [f for f in cover.cover_faults(F, [52.0], pool=False)[0] if 'bin' in f]
     return bool(was) and not now, f'old order caught: {was[:1] or "no"}; now: {now or "clean"}'
+
+
+@test
+def unnamed_piece_could_not_test():
+    """Right first time (Sam, 4 Dec: a check missing what it needs should stop and say "there's an object I can't
+    see"). DWP'd's bin was drawn by the film's own code with no name, so the clipping check never knew it was there.
+    Now a new film's piece drawn by sets.draw_parts with no cover_name is a COULD NOT TEST (a stop). Saved fault:
+    DWP'd judged as a new film with the bin's name taken away: the stop names it; DWP'd as made (a film before 4
+    Dec): no new line."""
+    import cover, people, sets as S, dwpd as F
+    orig, keep = S.draw_parts, people.BEFORE_ONE_LINE
+
+    def bin_unnamed(img, cam, parts, p=None, cover_name=None, cover_flat=False):
+        return orig(img, cam, parts, p, None if cover_name == 'bin' else cover_name, cover_flat)
+    made = cover.cover_faults(F, [52.0], pool=False)[1]
+    try:
+        people.BEFORE_ONE_LINE = tuple(x for x in keep if x != 'dwpd')
+        S.draw_parts = bin_unnamed
+        new = [x for x in cover.cover_faults(F, [52.0], pool=False)[1] if 'cannot see' in x]
+    finally:
+        S.draw_parts, people.BEFORE_ONE_LINE = orig, keep
+    return bool(new) and 'bin_unnamed' in new[0] and not made, f'bin unnamed, as new: {new[:1]}; as made: {made}'

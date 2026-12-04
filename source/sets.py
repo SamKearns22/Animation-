@@ -313,7 +313,7 @@ def blob3(img, cam, p, pts, fill, line=INK, lw=2.0):
         p.poly(hull, fill, line, lw)
 
 
-def draw_parts(img, cam, parts, p=None, cover_name=None):
+def draw_parts(img, cam, parts, p=None, cover_name=None, cover_flat=False):
     """Parts (lists of faces), far to near; within a part its seen faces. `cover_name`: the clipping check's cover
     records the pieces as one thing of that name at their real depth (DWP'd, Sam 3 Dec: "This bin is clipping through
     the bottom of the chair -- why not noticed?": a film's own set pieces drawn here were never recorded, so a further
@@ -322,14 +322,22 @@ def draw_parts(img, cam, parts, p=None, cover_name=None):
         import cover
         if cover.REC[0] is not None:
             ds = [math.dist(q, cam.pos) for part in parts for f in part for q in f.pts]
-            with cover.thing(img, cover_name, min(ds), max(ds)):
+            with cover.thing(img, cover_name, min(ds), max(ds), flat=cover_flat):
                 draw_parts(img, cam, parts, p)
             return
-    p = p or pen(img)
     def dist(part):
         pts = [q for f in part for q in f.pts]
         c = tuple(sum(q[i] for q in pts) / len(pts) for i in range(3))
         return math.dist(c, cam.pos)
+    import cover
+    r = cover.REC[0]
+    if cover_name is None and r is not None and r.mode == 'cover' and not cover.OPEN[0] and cover.new_film(r):
+        # Right first time (Sam, 4 Dec: "there's an object I can't see"): a new film's own piece drawn with no name is
+        # one the clipping check cannot judge (DWP'd's bin): pre-flight stops until the film names it (cover_name,
+        # and cover_flat for a surface things rest on, a desk top)
+        f1 = sys._getframe(1)
+        r.blind.add(f'{cover.AUTO}: {os.path.basename(f1.f_code.co_filename)[:-3]}.{f1.f_code.co_name}')
+    p = p or pen(img)
     for part in sorted(parts, key=lambda pt: -dist(pt)):
         for f in sorted(part, key=lambda f: -math.dist(tuple(sum(q[i] for q in f.pts) / len(f.pts) for i in range(3)), cam.pos)):
             if f.seen(cam):
