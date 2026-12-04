@@ -495,3 +495,83 @@ corners drop CORNERS_UP x corners face heights whatever the width, so on the nar
 thickening, not a downturn. To learn first: what a real downturned mouth looks like turned (photos), then make the
 turned corners drop and pull in (FACS 15: the depressor pulls the corners down and a little out), with a kit test
 that fails on today's code; the front and every finished film's turned rest unchanged.
+
+## Chat 8 (4 Dec): the turned face's mouth corners down (the kit fault chat 7 found)
+
+No Sam verdicts reached chats 7 or 8 (his three questions still open).
+**Learnt from real faces first** (photos/sad.jpg and four Openverse photos of turned frowns, looked at, not kept): on
+a turned face a downturned mouth is an ARCH, highest near its middle, BOTH ends bending down: the near end hooks
+down in its last third (the corner pulled down, FACS 15), the far end shorter but also down; the lower lip follows
+the line (pushed up, if anything; not fuller); a short fold runs down from the near corner into the cheek.
+**Why ours failed:** faces.lips dropped the corners evenly from a third of the way in; on the narrow turned mouth
+(turnhead.mouth_frame, the teeth's arch) that made one straight slope, so the lips tilted, and the lower lip grew:
+a pout, the corner only 5.5 frame dots below the middle at a medium shot (under the 10 a phone shows).
+**Built in the shared face:** turnhead.mouth_frame marks a turned mouth; faces.lips draws its corners DOWN as the
+arch (turned_down: the drop concentrated in the outer third, TURN_DOWN 1.5 of the front's drop, matched by eye at
+phone size to the front's read; the lower lip TURN_DOWN_LOWER 0.75 full; the fold under the near corner). Only with
+the corners down and no smirk: the turned rest, smiles, smirks and every front face are drawn exactly as before.
+Kit test turned_corners_down_arch: fails on the old code (5.5 dots), passes now (10.9 at corners -1.1, both heads).
+**My look:** phone size (front and turned, -1.4 to rest): the turned -1.1 and -1.4 now read as a sad mouth, -0.6
+mild; 1.8 tried and read as a grimace at -1.4. Full size: the fold sits just under the near corner, no gaps or
+stray lines. Turned pairs sheet remade (out/pairs8-medium-turned).
+
+### Chat 8, second piece: the turned smirk
+**Found (my measure, facerange.moved at the medium shot):** a smirk on a turned face's FAR corner moved 3.5 to 5.7
+frame dots (under the phone's 10; the woman's turned smug in pairs7 did not show); on the NEAR corner it read (10.5)
+but its cheek crease floated 52 dots off the corner as specks (the arch frame pushed it back).
+**Learnt from photos of turned smirks first** (Openverse, looked at, not kept): the mouth line rises ACROSS towards
+the smirking corner and curls up there; on the far side the cheek bunches at the face's edge.
+**Built:** faces.lips turned_acting (the same function as the sad mouth): the smirk lifts the mouth's middle
+(SMIRK_MID 0.3 of the corner's lift) and rises along its half to the corner (TURN_SMIRK 1.3 of the front's lift);
+the lips follow the line; the crease only on the near corner, close beside it (at the far corner it sat on the lip).
+Kit test turned_smirk_reads: fails on the old code (far end 10.0 with the middle 0.6; crease 51.9 off), passes now
+(12.4, 3.7; 3.0). **Not done (Statement Two):** the far cheek's bunching at the face's edge (the head's outline
+would have to bulge with the mouth; a turned-head change, not a mouth one).
+**My look:** phone size, both heads, smirk -1, 0, 1, 1.3: the far smirk now reads as the mouth tilting up to the far
+cheek; full size: clean, a slight point where the lips meet at the far corner at 1.3 (close-ups only).
+**Turned range, every part (facerange's test, medium shot, both heads):** turned moves as much as front-on for
+brows, lids, stare, squint, look and both corner directions (down now 13.9 to 15.2 at -1.6, front 8.2 to 8.5). The
+only part under the floor turned and not front: the far smirk at 1.3 by the strict ink measure (8.2 to 9.0; its line
+rises 12.4 at 1.0, but into where the lip's edge already was). It reads on the phone-size sheet; the cheek bunching
+(not done) is what would carry it further.
+
+## Chat 9 (4 Dec): the far cheek swells with a far smirk (chat 8's "not done")
+No Sam verdicts reached chats 7, 8 or 9 (chat 8's own messages: none from Sam; this chat's notifications: none).
+**Learnt from photos first** (Openverse, four turned smirks, looked at, not kept): on a turned face the far corner
+lifts and the far cheek bunches up and OUT at the face's edge, most between the nose's bottom and the corner, then
+the edge steps back in to the jaw at about the corner's height. **How the turned outline is drawn:**
+turnhead.silhouette (the rings' widest points row by row, smoothed at three-quarter) feeds the head's fill, its ink,
+the hair masks (inside) and bob3d's hair shell; the bob's far hair is its own 3D shape that never sees the outline.
+**Built (turnhead.cheek_swell, CHEEK_OUT 0.04 at smirk 1, cheek_out's hump CHEEK_PEAK 0.07 above the mouth line,
+reaching 0.12 above and 0.07 below, CHEEK_ROUND 0.7):** drawn LAST over the finished head, out square to the edge,
+each row in the commonest colour just inside the cheek (stubble and a beard's edge carry out; ink, creases and age
+lines left out), the new edge inked. The outline itself is unchanged, so hair and masks see the head as before.
+Only for heads whose mouth is the shared smirk (people_turned's kit faces; facehouse's house heads without their own
+mouth), three-quarter only, far smirk only. **Tries that failed (kept here so no one repeats them):** bulging the
+outline itself (a spike; under the coach's bob the skin and the hair's edge fought: doubled lines); a pointed hump
+(read as a lump); sideways push (a spur where the jaw slopes in); one pixel's colour a row (stripes from age lines
+and the jaw's ink); the swell lower (read as a sweet held in the cheek).
+**Kit test turned_far_cheek_swells:** fails on the old code (far smirk 1.3 moves 8.2 and 9.0 frame dots at a medium
+shot), passes now (12.3, 12.5; the front's 12.6 to 12.9); the near smirk and the rest drawn exactly as before.
+**My look:** phone size, both test heads: the smirk now reads as the cheek pushed up on the far side. Full size,
+ten more heads (stubble, a full beard, braids, long hair, a fair bob, Huw): clean. **Not drawn (Statement Two):** where
+hair hangs over the far cheek's edge (Protest Tiers' wife's bob) the swell is skipped, as hair would hide it; a beard
+that covers the cheek at the swell's peak the same. Picture: out/far-cheek-smirk9.png.
+
+### Chat 9, second piece: side-on brows (worried and cross)
+**Found (facerange at 'side', medium shot, both heads, every part):** side on moves as much as front-on for every part
+but one: worried brows 6.4 to 6.5 frame dots (front 10.1 to 14.5); and a cross brow bent its inner end down into a
+hook (its front edge 50 to 58 degrees steep). Cause: side on, the brow's inner end sits where the face turns away,
+so the frown, all in the inner end, squeezed into the tip. **Learnt from photos** (Openverse, looked at, not kept: a
+turned worried man, a side-on scowling bust): worried slants the brow up along its front half (forehead lines above);
+cross slopes it down to the nose, the outer end staying, no hook. **Built (turnhead.brows, side on only, shared-kit
+people only: Person.acting, set by people_turned and facehouse_c):** the frown spread along the brow we see
+(SIDE_TIP 0.8 at the inner end, SIDE_MID 0.5 in the middle for cross, SIDE_MID_UP 0.8 for worried, SIDE_OUT 0 at the
+outer end). Front, three-quarter and old films' own people drawn as before. **Kit test side_brows_slant:** fails on
+the old drawing (6.4, 6.5; 50, 58 degrees), passes now (12.5 both; 16, 23 degrees). **My look:** phone size and full
+size, the two test heads and six more (stubble, beards, braids, long hair, Huw): clean; worried and cross read on
+every face with its brow in view. **Not counted (Statement Two):** the woman with the fringe: raised side on, her brow
+goes under the fringe (hidden); the measure counts the vanishing, so her worried does not truly read yet. It waits on
+Sam's answer about her brows (over the fringe, or the fringe lifted). **Found, not fixed (older):** side on, Lucia's
+(Grand Theft Autism) brow runs back to her hairline at rest (too long round the side of the head); next piece.
+Picture: out/side-brows9.png (browsheet.py).
