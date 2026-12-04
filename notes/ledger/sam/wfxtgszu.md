@@ -33,3 +33,6 @@ That's a brilliant test. Well done. Yes, do proceed with that and build out the 
 ### 2026-12-04T11:36:38
 try and make as many of the assets here as possible in the 2D satire style. Too much of this looks 3D and it isn't very nice to look at. All of the dancers are floating in the air before they fall back to ground. Please make sure that things like the sky, the distance, all parts of the image are covered by your attention, so that no part of it looks blank or empty. Please do patches of grass along the slow. So the reason why I'm doing that is because this is set in California, and so I'm already pushing it a bit with the snow. So we'll have patches of grass around. Please add the NVIDIA logo above the doors, big and obvious. And then it's adding more dance moves, fixing the faults that you've mentioned, and giving Huang a bit more movement, because he sort of comes out and he stays completely still here. So make sure that he's moving his face and his mouth and his expression, but always make him happy and joyful and Christmassy.
 
+### 2026-12-04T11:41:41
+Also, with the final in front of the doors angle, let's raise that up a little bit, because currently we're looking at the characters from below rather than being on their level.
+
