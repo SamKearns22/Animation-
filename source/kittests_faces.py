@@ -1676,3 +1676,34 @@ def turned_smirk_reads():
         if end < FR.MIN_PX or mid < 0.25 * end or gap > 4:
             bad.append(nums[-1])
     return not bad, '; '.join(bad or nums)
+
+
+@test
+def turned_far_cheek_swells():
+    """Acting learning chat 9 (chat 8's measure: a smirk on the FAR corner of a turned face moved only 8.2 to 9.0
+    frame dots at a medium shot at its top setting, 1.3, under the phone's 10; the front's moves 12.6 to 12.9).
+    Learnt from photos of turned smirks: the far cheek bunches up and out at the face's edge, between the nose and the
+    lifted corner, then steps back in to the jaw. turnhead.cheek_swell (CHEEK_OUT, cheek_out), drawn after the hair.
+    Passes when, for both test heads at the medium shot: smirk 1.3 on the far corner moves at least the phone floor
+    (10 frame dots), and at least 2 more than with the swell taken out; the near smirk and the rest are drawn exactly
+    as with no swell (it is the far side's only)."""
+    import numpy as np
+    import turnhead as TH
+    FR = _facerange()
+    bad, nums = [], []
+    keep = TH.cheek_swell
+    for who, film, c in FR.HEADS:
+        sp = FR.person(film, c)
+        rest = _three(sp, 240)
+        far, near = _three(sp, 240, dict(smirk=1.3)), _three(sp, 240, dict(smirk=-1.0))
+        TH.cheek_swell = lambda *a, **k: None
+        try:
+            far0, near0, rest0 = _three(sp, 240, dict(smirk=1.3)), _three(sp, 240, dict(smirk=-1.0)), _three(sp, 240)
+        finally:
+            TH.cheek_swell = keep
+        now, was = FR.moved(rest, far), FR.moved(rest0, far0)
+        same = np.array_equal(np.asarray(near), np.asarray(near0)) and np.array_equal(np.asarray(rest), np.asarray(rest0))
+        nums.append(f'{who}: far smirk 1.3 moves {now:.1f} (without the swell {was:.1f}); near and rest unchanged: {same}')
+        if now < FR.MIN_PX or now < was + 2 or not same:
+            bad.append(nums[-1])
+    return not bad, '; '.join(bad or nums)

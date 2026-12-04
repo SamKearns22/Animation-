@@ -23,6 +23,8 @@ drawing (the head's outline, the nose's bridge, the ear, the back of the hair) i
     squashed(p, cx, k)                        a pen that narrows a screen-drawn feature (an eye, a talking mouth)
     mouth_frame(f, L) / Arch                  a turned face's CLOSED lips on the teeth's arch, no wider than TURN_MW
     mouth_seen_faults(with, without)          a turned closed mouth seen too long or running to the far cheek (Sam 29 Nov)
+    cheek_swell(img, p, f, amt, skin)         a far smirk's cheek swelling out at the face's edge (acting chat 9;
+                                              a Person with .cheek, draw() calls it last; CHEEK_OUT, cheek_out)
 
 Map: rings 38 | frame 54 | outline 206 | features 271 | hair 315 | people 420 (register, draw, install, fitted)
 """
@@ -241,6 +243,72 @@ def silhouette(f, step=0.01):
            for t in np.linspace(0, 1, 12)[1:-1]]
     sil = far + bot + near[::-1]
     return _smoothed(sil, f) if f.three else sil
+
+
+CHEEK_ABOVE, CHEEK_BELOW = 0.12, 0.07   # the swell's reach above and below its peak (face heights)
+CHEEK_PEAK = 0.07                         # its peak this far above the mouth's line: between the nose and the corner
+
+
+def cheek_out(L, v, amt):
+    """Acting learning chat 9: how far the far cheek's edge swells out at row v with a far smirk. Learnt from photos
+    of turned smirks (study only): the far corner lifts and the cheek bunches up and out at the face's edge, the most
+    between the nose's bottom and the corner, then the edge steps back in to the jaw just below the corner. A smooth
+    hump (longer above the peak than below); amt its size at the peak."""
+    vc = L['lip13'] - CHEEK_PEAK
+    t = (vc - v) / CHEEK_ABOVE if v < vc else (v - vc) / CHEEK_BELOW
+    return amt * (0.5 * (1 + math.cos(math.pi * t))) ** CHEEK_ROUND if t < 1 else 0.0
+
+
+CHEEK_ROUND = 0.7                         # under 1: a fuller, rounder top to the swell (1 came to a point, a lump)
+
+
+def cheek_swell(img, p, f, amt, skin, lw=2.6):
+    """The far cheek's swell (cheek_out), drawn over the finished head: out to the swollen edge, covering the old
+    edge's ink, each row in the colour already just inside the cheek there (skin, stubble, a beard's edge carry out
+    with it), and the new edge inked. Drawn last so any hair behind the face's edge (a bob) stays behind it; skipped
+    where hair hangs over the cheek's edge (the colour just inside the edge at the swell's peak is not skin: hair
+    would hide the cheek in life too). The outline itself is unchanged, so hair shapes and masks built from it
+    (bob3d, inside) see the head as before."""
+    from PIL import Image, ImageDraw
+    far = [(x, y) for x, y, _, part in silhouette(f, 0.005) if part == 'far']
+    seg = [(x, y, cheek_out(f.L, (y - f.top) / H, amt) * H) for x, y in far]     # row from the point itself
+    seg = [q for q in seg if q[2] > 0]
+    if len(seg) < 3:
+        return
+    cam = (p.pen if hasattr(p, 'pen') else p).cam
+    a = np.asarray(img.convert('RGBA')).copy()
+    inset = lw * 1.2 + 4.0                                    # head units in from the edge: clear of its ink
+    smp = np.array([cam.P(x - inset, y) for x, y, _ in seg])
+    x, y, b = max(seg, key=lambda q: q[2])                    # the peak: is the cheek's edge seen there?
+    ix, iy = (int(round(c)) for c in cam.P(x - inset, y))
+    if not (0 <= iy < a.shape[0] and 0 <= ix < a.shape[1]) or np.abs(a[iy, ix, :3].astype(int) - np.array(skin[:3])).sum() > 40:
+        return
+    xy = np.array([(x, y) for x, y, _ in seg])               # out square to the edge, not sideways: on the jaw's
+    t = np.gradient(xy, axis=0)                               # slope a sideways push left a sharp spur below it
+    n = np.stack([t[:, 1], -t[:, 0]], 1) / np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]
+    n[n[:, 0] < 0] *= -1                                      # outwards (the far edge is the head's right)
+    inner = [cam.P(x - min(b, lw * 1.2) * nx, y - min(b, lw * 1.2) * ny) for (x, y, b), (nx, ny) in zip(seg, n)]
+    outer = [(x + b * nx, y + b * ny) for (x, y, b), (nx, ny) in zip(seg, n)]   # (none where the swell ends)
+    m = Image.new('L', img.size, 0)
+    ImageDraw.Draw(m).polygon([cam.P(*q) for q in outer] + inner[::-1], fill=255)
+    mask = np.asarray(m) > 0
+    rows = np.nonzero(mask.any(1))[0]
+    order = np.argsort(smp[:, 1])
+    sx = np.round(np.interp(rows, smp[order, 1], smp[order, 0])).astype(int)
+    step = 1 if cam.P(x - inset, y)[0] > cam.P(x, y)[0] else -1      # inwards on the picture (a mirrored camera)
+    reach = max(4, int(abs(cam.P(x - inset - 10.0, y)[0] - cam.P(x - inset, y)[0])))
+    last = None
+    for r, c in zip(rows, sx):                                # each row: the commonest colour on a short stretch
+        xs = np.clip(c + step * np.arange(reach), 0, a.shape[1] - 1)   # inside, ink left out (a crease, the jaw's
+        px = a[r, xs]                                         # edge or an age line made a stripe as one pixel)
+        px = px[px[:, :3].astype(int).sum(1) > 150]
+        if len(px):
+            cols, k = np.unique(px, axis=0, return_counts=True)
+            last = cols[int(np.argmax(k))]
+        if last is not None:
+            a[r, mask[r]] = last
+    img.paste(Image.fromarray(a, 'RGBA').convert(img.mode), (0, 0))
+    p.line(outer, INK, lw)
 
 
 def _smoothed(sil, f, sigma=0.05):
@@ -622,6 +690,10 @@ def draw(img, p, sp, t, view, hx, hy):
         mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
         #                                       the talking shapes "look fine, you don't need to change that")
     P.hair(img, p, f, L, sp)
+    far_k = sp.get('smirk', 0.0) * (1 if f.s > 0 else -1)     # acting chat 9: a far smirk (+ is our right corner: the
+    if getattr(P, 'cheek', False) and view == 'three' and far_k > 0:   # far one here) swells the far cheek's edge
+        import faces as FA
+        cheek_swell(img, p, f, CHEEK_OUT * min(far_k, FA.SMIRK_TOP), skin)
     if not sp.get('ears_hidden'):                             # long hair falls over them (Sam, 11 Nov: ears
         ear(p, f, skin)                                       # drawn on top of the hair)
         if view == 'back':                                    # straight from behind: both ears
@@ -722,6 +794,8 @@ class Arch:
     def pts(self, uvs):
         return [self(u, v) for u, v in uvs]
 
+
+CHEEK_OUT = 0.04                 # acting chat 9: the far cheek's swell at smirk 1 (face heights)
 
 OPEN_MW = 0.8                    # acting chat 5: a turned open mouth's width, a share of the front's (TURN_MW's
 #                                  0.2 made a shout a slot at phone size)

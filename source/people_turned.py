@@ -309,6 +309,7 @@ def register(sp, key=None):
                               lambda img, p, f, L, sp2, _lk=lk: _hair(img, p, f, L, sp2, _lk),
                               face=face, over=_over if fc.get('glasses') else None)
         P.open_jaw = True                     # acting chat 5: its mouth (faces.lips) draws the dropped jaw's opening
+        P.cheek = True                        # acting chat 9: a far smirk swells the far cheek's edge (its lips smirk)
         TH.register(P)
     return lk
 

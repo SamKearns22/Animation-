@@ -914,6 +914,8 @@ def _turn_person(sp):
                               sp['skin'], tuple(kh.get('iris_c') or kh['eyes'].get('iris') or (66, 46, 34)),
                               sp['brow_c'], kh['lip'], _turn_mood, _turn_mouth, _turn_hair, face=_turn_face,
                               over=_turn_over, brow_thick=kh.get('brow_thick', 0.05), widths=_turn_widths))
+        TH.PEOPLE[key].cheek = not kh.get('mouth')                  # acting chat 9: the shared lips smirk (_turn_mouth),
+        #                                                             so a far smirk swells the far cheek (turnhead)
     return key
 
 

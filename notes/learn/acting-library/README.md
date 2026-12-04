@@ -534,3 +534,26 @@ brows, lids, stare, squint, look and both corner directions (down now 13.9 to 15
 only part under the floor turned and not front: the far smirk at 1.3 by the strict ink measure (8.2 to 9.0; its line
 rises 12.4 at 1.0, but into where the lip's edge already was). It reads on the phone-size sheet; the cheek bunching
 (not done) is what would carry it further.
+
+## Chat 9 (4 Dec): the far cheek swells with a far smirk (chat 8's "not done")
+No Sam verdicts reached chats 7, 8 or 9 (chat 8's own messages: none from Sam; this chat's notifications: none).
+**Learnt from photos first** (Openverse, four turned smirks, looked at, not kept): on a turned face the far corner
+lifts and the far cheek bunches up and OUT at the face's edge, most between the nose's bottom and the corner, then
+the edge steps back in to the jaw at about the corner's height. **How the turned outline is drawn:**
+turnhead.silhouette (the rings' widest points row by row, smoothed at three-quarter) feeds the head's fill, its ink,
+the hair masks (inside) and bob3d's hair shell; the bob's far hair is its own 3D shape that never sees the outline.
+**Built (turnhead.cheek_swell, CHEEK_OUT 0.04 at smirk 1, cheek_out's hump CHEEK_PEAK 0.07 above the mouth line,
+reaching 0.12 above and 0.07 below, CHEEK_ROUND 0.7):** drawn LAST over the finished head, out square to the edge,
+each row in the commonest colour just inside the cheek (stubble and a beard's edge carry out; ink, creases and age
+lines left out), the new edge inked. The outline itself is unchanged, so hair and masks see the head as before.
+Only for heads whose mouth is the shared smirk (people_turned's kit faces; facehouse's house heads without their own
+mouth), three-quarter only, far smirk only. **Tries that failed (kept here so no one repeats them):** bulging the
+outline itself (a spike; under the coach's bob the skin and the hair's edge fought: doubled lines); a pointed hump
+(read as a lump); sideways push (a spur where the jaw slopes in); one pixel's colour a row (stripes from age lines
+and the jaw's ink); the swell lower (read as a sweet held in the cheek).
+**Kit test turned_far_cheek_swells:** fails on the old code (far smirk 1.3 moves 8.2 and 9.0 frame dots at a medium
+shot), passes now (12.3, 12.5; the front's 12.6 to 12.9); the near smirk and the rest drawn exactly as before.
+**My look:** phone size, both test heads: the smirk now reads as the cheek pushed up on the far side. Full size,
+ten more heads (stubble, a full beard, braids, long hair, a fair bob, Huw): clean. **Not drawn (Statement Two):** where
+hair hangs over the far cheek's edge (Protest Tiers' wife's bob) the swell is skipped, as hair would hide it; a beard
+that covers the cheek at the swell's peak the same. Picture: out/far-cheek-smirk9.png.

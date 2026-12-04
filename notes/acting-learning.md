@@ -5,20 +5,28 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chats 1-7 (README). Chat 8: the turned face's sad mouth and smirk fixed in the shared face (faces.lips
-  turned_acting; kit tests turned_corners_down_arch, turned_smirk_reads); the turned range of every part measured
-  (README "Chat 8"). Sent: out/pairs8-medium-turned.jpg, out/turned-corners-down8.png.
-- **Spent:** chat 7 $9.09 (filed by chat 8, process); chat 8 filed by the next chat.
+- **Done:** chats 1-8 (README). Chat 9: the far cheek swells with a far smirk (turnhead.cheek_swell; kit test
+  turned_far_cheek_swells; README "Chat 9"). Sent: out/far-cheek-smirk9.png.
+- **Spent:** chat 7 $9.09, chat 8 $8.08 (filed by chat 9, process); chat 9 filed by the next chat.
 - **Next:** Sam's verdicts if they came (his words with a fail; passed rows and gestures into the kit, the head shake
-  onto focus; the brows his way; his lids answer). Without them: the far-side smirk's cheek bunching (learn first:
-  the turned head's outline bulging with the mouth, turnhead.outline; a kit test failing first). Coach waits on DWP'd.
+  onto focus; the brows his way; his lids answer). Without them: every turned part now reaches the phone floor
+  (README chat 8's range plus chat 9); next the side view's acting range (facerange at 'side', same parts), learn
+  first. Coach waits on DWP'd.
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug, defeated: Y or N. 2. woman's brows over her fringe or fringe
   lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, pairs8 turned, gesture clips. 4. full kit check now: Y or N.
 - **Scheduled:** Sam (3 Dec 22:54): keep going until usage runs out (chain: chat 9 is the app's last).
 - **Read:** this file; the README's chat 8 section (and chat 7's if the verdicts came); guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** turned_acting (finished films keep their saved copies).
+- **Open rule requests:** none. **Lost:** none. **Added:** turned_acting (chat 8), the far cheek's swell with a far smirk (chat 9) (finished films keep their saved copies).
 - **For Claude:** feelings.py rows; gestures.py; acting.BODY 'head shake' under the floor; faces.TURN_DOWN 1.5,
-  TURN_DOWN_LOWER 0.75, TURN_SMIRK 1.3, SMIRK_MID 0.3 (README chat 8).
+  TURN_DOWN_LOWER 0.75, TURN_SMIRK 1.3, SMIRK_MID 0.3 (README chat 8); turnhead.CHEEK_OUT 0.04, CHEEK_PEAK 0.07,
+  Person.cheek (people_turned, facehouse_c._turn_person) (README chat 9).
+
+## Chat 9 detail
+- No Sam verdicts reached chat 9 (chat 8's messages after its sheets: none from Sam; notifications: none).
+- Chat 8's branch claude/acting-learning-chat8: already on the main line. Branches named, not merged (other jobs'
+  logs and settings, each merges its own): wizardly-fermi, optimistic-hopper, r16-floor-all, r16-floor-deny,
+  trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
+- Chain: chat 9 is the last chat the app allows in this chain; Sam must start the next chat himself.
 
 ## Chat 8 detail
 - No Sam verdicts reached chats 7 or 8 (chat 7's last messages and this chat's notifications: none).
