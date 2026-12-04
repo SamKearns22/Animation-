@@ -32,7 +32,7 @@ def cast():
     global _CAST
     if _CAST is None:
         install_circle_hands(B)
-        _CAST = PK.install(PK.load(FILM))
+        _CAST = PK.install(__import__('people_before').load(FILM))
         B.SS = 1
     return _CAST
 

@@ -24,7 +24,7 @@ def solid_bob():
     import people as PE
     import bob3d
     sp = PE.install(dict(PE.load('dwpd')))['coach']
-    assert sp['kit_face'].get('hair_solid'), 'a new film bob is solid (people.BEFORE_BOB)'
+    assert sp['kit_face'].get('hair_solid'), 'a new film bob is solid (people.load: every film)'
     new = bob3d.faults(sp)
     sp['kit_face']['hair_solid'] = False
     old = bob3d.faults(sp)

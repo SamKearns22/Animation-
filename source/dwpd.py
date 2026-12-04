@@ -87,12 +87,16 @@ def _cut(a, b):
     return round(min(_L[a]['end'] + 0.2, max(_L[a]['end'], _L[b]['start'] - 0.04)), 3)
 
 
-_C = {n: _cut(a, b) for n, a, b in [('1', '2', '3a'), ('1b', '3a', '3b'), ('2', '3b', '4'), ('3', '4', '5'),
+# shot 1 broken up (Sam, 4 Dec, note 1 on animatic 3): "cut to a close up of her when she starts speaking and back to
+# the wide shot at half way through her line": the two-shot, her close-up from just before her first sound, the
+# two-shot again from "and" (word 7 of 12, just after "disabled", the line's middle in words and nearly in time)
+_C = {'1': round(_L['1']['words'][0][0] - 0.04, 3), '1c': round(_L['1']['words'][6][0] - 0.04, 3)}
+_C.update({n: _cut(a, b) for n, a, b in [('1w', '2', '3a'), ('1b', '3a', '3b'), ('2', '3b', '4'), ('3', '4', '5'),
                                         ('4', '5', '6'), ('5', '6', '7'), ('6', '7', '8'), ('7', '8', '9'),
-                                        ('8', '9', '10')]}
-_ORDER = ['1', '1b', '2', '3', '4', '5', '6', '7', '8', '9']
+                                        ('8', '9', '10')]})
+_ORDER = ['1', '1c', '1w', '1b', '2', '3', '4', '5', '6', '7', '8', '9']
 SHOTS = [(n, 0.0 if i == 0 else _C[_ORDER[i - 1]], _C.get(n, DUR)) for i, n in enumerate(_ORDER)]
-SHOT_CAM = {'1': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
+SHOT_CAM = {'1': 'two', '1c': 'coach close', '1w': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
             '3': 'screen', '5': 'screen', '7': 'screen close'}
 SHOT_CAST = {n: (['screen', 'coach'] if SHOT_CAM[n] == 'two' else [SHOT_CAM[n].split()[0]]) for n, _, _ in SHOTS}
 SHOT_MARKS = SHOT_CAST                 # rule 38: who the front-on check looks at, per shot
@@ -357,9 +361,8 @@ SCREEN_ROWS = [
     dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
 ]
 SIT_UP = 4.0            # degrees in: sitting up and attentive from the start (Sam, 3 Dec: "a bit slumped")
-LOOK_UP = 48.0          # degrees back it tips to look up hopefully on "You have cookies?" (Sam, 3 Dec, animatic 2:
-#                         9 "isn't strong enough ... Really have him look up, his arms dropping a bit"): from 20 in
-#                         to 28 back in 0.35 s. A lift in the chair as well was tried: his thighs left the seat (no)
+UPRIGHT = 0.0           # degrees: sat up straight on the unspoken "wait" (Sam, 4 Dec; LOOK_UP 48 back was too far)
+ASK_IN = 10.0           # degrees in (6 did not show at phone size): a little forward on "You have cookies?" (Sam, 4 Dec)
 ARMS_SINK = 0.6         # share of the way from the pleading arms down to the lap as it looks up
 ROCK_HZ = 1.6           # the talk test's rock (Sam's Y, 30 Nov): in on a burst of words, back between them
 SAG = -7.0              # degrees back: sagging / slumped in the chair
@@ -439,11 +442,18 @@ def _keys():
             base = W.LEAN[6] - 6 if r.get('tip') == 6 else SIT_UP
             lean.append((L['start'], base, 0.5))
             stop = L['end']
-            if r.get('freeze'):          # Sam, 3 Dec: on "You have cookies?" it looks up hopefully and its arms freeze
+            if r.get('freeze'):          # Sam, 4 Dec (animatic 3, note 3): "He sits up straight at 'wait', and then
+                # a little forward at 'you have cookies?' Currently he leans back too far." His take has no "wait": it
+                # is the silent beat between "damaged." and "You have cookies?" (no sound there, 32.4-33.2 s), so it
+                # sits up straight in that beat, its pleading arms sinking a bit, then a little forward as it asks
+                wds = _L[r['line']]['words']
+                ask = next(i for i, wd in enumerate(wds) if i and wds[i - 1][2].endswith('.'))
+                beat0, beat1 = wds[ask - 1][1], wds[ask][0]
+                stop = beat0 + 0.1                       # the plea's rock ends with "damaged."
+                lean.append((beat0 + 0.6 * (beat1 - beat0), UPRIGHT, 0.4))          # "wait": sits up straight
+                arms.append((beat0 + 0.6 * (beat1 - beat0), ('plead', 'lap', ARMS_SINK), ('plead', 'lap', ARMS_SINK), 0.4))
                 wf = word_at(r['line'], r['freeze'])
-                stop = wf - 0.05
-                lean.append((wf + 0.15, base - LOOK_UP, 0.35))      # tips well back: its face lifts, hopeful
-                arms.append((wf + 0.2, ('plead', 'lap', ARMS_SINK), ('plead', 'lap', ARMS_SINK), 0.35))   # arms sink a bit
+                lean.append((wf + 0.1, ASK_IN, 0.35))                                 # a little forward to ask
             rocks.append((L['start'], stop, w, W.LEAN[r['tip']] - base))
         elif r.get('tip'):
             lean.append((w, W.LEAN[r['tip']], 0.8))
@@ -572,6 +582,7 @@ class _quiet:
 
 
 NO_HOOK = 'Sam, 3 Dec: this film runs without a Hook Text, as an experiment; Y 3 Dec to skip the plan check'
+OTHER = 'R'                 # her other hand: on the keys, it joins the scrunch (Sam, 4 Dec: both hands)
 HAND = 'L'                  # her taking hand: her left (chat 11: the bin moved to her left so the drop is seen)
 
 
@@ -619,15 +630,27 @@ def _coach_pose(cam, t):
         want = np.array(rest) * (1 - w) + np.array(tgt) * w
         want = want + np.array([0.0, -N.ARC * math.sin(math.pi * w)]) * (1.0 if t < TAKE else 0.0)
         gripping = TAKE - 0.05 <= t <= DROP
+        hands = {HAND: tuple(want)}
+        two = N.two_hands(cam, t)            # the scrunch takes both hands (Sam, 4 Dec): her other one joins it
+        if two is not None:
+            rest2 = np.array(_hand_px(cam, x, y, kk, sp, yaw, j, OTHER))
+            lift = np.array([0.0, -0.5 * N.ARC * math.sin(math.pi * two[2])]) * (t < CRUMPLE_T[0])
+            hands[OTHER] = tuple(rest2 * (1 - two[2]) + two[1] * two[2] + lift)
+        if CRUMPLE_T[0] <= t <= CRUMPLE_T[1]:
+            import grips
+            for f in grips.hands_faults('scrunch', [sd for sd in hands if sd == HAND or two[2] >= 0.99]):
+                print(f'dwpd {t:.2f} s: {f}', file=sys.stderr)
         keep_mid = j['mid']
         j['mid'] = []
         with _quiet():
-          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
+          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, hands,
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
+        if two is not None and two[2] > 0.0:
+            j['over'] = {OTHER}
         # her taking arm is her near arm (towards us) the whole time it is on the sheet: always drawn over her body and
         # head (the picture check, 3 Dec: rising to reach, it was drawn under her head for two drawings)
-        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND}
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND} | j.get('over', set())
     return sp, j, x, y, kk, yaw
 
 
@@ -653,7 +676,10 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     s = _setup()
     sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
     if no_hand:
-        j = dict(j, hand={**j.get('hand', {}), HAND: 'none'})
+        import dwpd_note as N
+        two = N.two_hands(cam, t)            # her other hand goes over the sheet only while it is on it (else it is
+        gone = {HAND: 'none', **({OTHER: 'none'} if two is not None and two[2] > 0.0 else {})}   # on the keys, behind the desk)
+        j = dict(j, hand={**j.get('hand', {}), **gone})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MAP  The rough command (ranking item 1; overnight chat 10, 14 Nov). Rule 11: a quick rough of every new person, place
 and move on ONE sheet before it is built, each sent once. Closest before it: the hand-made roughs (protest_tiers_roughs:
-pencil, by hand, per film), people.py sheet, places.py picture, acting.py replicate. What is new: one command reads the
+pencil, by hand, per film), people.py sheet, places.py picture, acting.py moves. What is new: one command reads the
 film's three description files (story/FILM-people.txt, -places.txt, -moves.txt) and draws only what Sam has NOT yet seen
 on a rough (new, or changed since), with the three kits themselves, so the rough is the thing that will be built, not a
 sketch of it; a record (story/FILM-roughs.txt) keeps what was sent, so nothing is sent twice, and the pre-flight warns

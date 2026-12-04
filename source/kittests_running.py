@@ -822,7 +822,7 @@ def lopsided_invented_only():
 
     def diff(sp):
         return float((np.abs(face(dict(sp, lopsided=True)) - face(dict(sp, lopsided=None))) > 40).mean())
-    cast = PK.load('milburn')
+    cast = __import__('people_before').load('milburn')   # a finished film, as posted (tool audit chat 4)
     PK.install(cast)
     changed = diff(cast['goth'])
     house = PK.load('facetool')
