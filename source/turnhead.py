@@ -761,6 +761,9 @@ def brows(p, f, L, col, raise_, frown, thick=0.05, acting=False):
             continue
         ecx, ew = L['ecx'], L['ew']
         xi, xo, xm = ecx - 0.69 * ew, ecx + 0.98 * ew, ecx + 0.21 * ew
+        if side_on:                                # acting chat 10: side on, a wide-set face's brow ran round the head
+            xo = min(xo, f.a(L['brow_y']) * math.sin(math.radians(SIDE_END)))   # to its back edge (Lucia, 90 degrees
+            xm = min(xm, 0.5 * (xi + xo) + 0.3 * (xo - xi))                  # round: a hairline-long brow); capped
         up_ = raise_[0 if sgn < 0 else 1] if isinstance(raise_, (tuple, list)) else raise_
         y_m = L['brow_y'] - thick * 0.35 - up_
         yi, yo, ym = y_m + L['slope'] * (xm - xi) + frown, y_m - L['slope'] * (xo - xm), y_m - 0.008
@@ -774,6 +777,8 @@ def brows(p, f, L, col, raise_, frown, thick=0.05, acting=False):
 
 
 SIDE_TIP, SIDE_MID, SIDE_OUT = 0.8, 0.5, 0.0    # acting chat 9: a side-on frown's share at the brow's inner end,
+SIDE_END = 58.0                  # acting chat 10: the most a side-on brow's outer end goes round the head (degrees round
+#                                  the ring; the woman's passed 68, the man's 57: only Lucia's 90 is cut)
 SIDE_MID_UP = 0.8                # middle and outer end (front and turned: 1, 0, 0 as before); worried (inner ends
 #                                  up, FACS 1) lifts the inner half more: its middle's share
 
