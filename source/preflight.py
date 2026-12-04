@@ -396,9 +396,12 @@ def cast_faults(film, roster):
     out = []
     for shot, names in want.items():
         seen = roster.get(shot, set())
-        for n in names:
-            if not any(fnmatch.fnmatchcase(x, n) for x in seen):
-                out.append(f'SHOT CAST: shot {shot}: {n} is never on screen (the brief puts them in it; SHOT_CAST)')
+        gone = [n for n in names if not any(fnmatch.fnmatchcase(x, n) for x in seen)]
+        if len(gone) == 1:
+            out.append(f'SHOT CAST: shot {shot}: {gone[0]} is never on screen (the brief puts them in it; SHOT_CAST)')
+        elif gone:        # one line a shot, not one per person (Sam's Y, 4 Dec: cut the noise; Patriots 5 printed 7 alike)
+            out.append(f'SHOT CAST: shot {shot}: {len(gone)} people are never on screen ({", ".join(gone)}; the brief '
+                       f'puts them in it; SHOT_CAST)')
     return out
 
 
