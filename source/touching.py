@@ -16,6 +16,10 @@ How it works, for each frame:
   5. `on_top(...)`: when the toucher stands behind the touched person, the arm is hidden behind them and only the hand
      is drawn again over them (an arm round the shoulders; a hand on a back seen from in front stays hidden).
   6. `pull()`: the touched person gives a little with the touch (pulled in, pushed away): rule 5, weight.
+  7. `thing_spot()` / `check_thing()`: the same for a thing in the set (armrest, ledge, bar, paper), given as the picture
+     point or edge where it is drawn; reach, check, log and the full-size sheet are shared with people.
+  8. `spread()` / `check_apart()`: two hands given one target are staggered, never mirrored on one dot. `check_side()`:
+     a contact is met from the side the plan names, as the camera sees it.
   NEEDS LEARNING: a place or a kind of touch the tool cannot do yet raises NeedsLearning with a plain sentence for Sam
   (what it would first need to learn) and logs it in notes/learn/touching/needs.md; never a faked stand-in.
 
@@ -192,6 +196,82 @@ def check(toucher, side, target, who=''):
         raise TouchFault(f"{toucher.name}'s {'left' if side == 'L' else 'right'} hand landed {off:.1f} hand widths "
                          f"from {who or 'its spot'} (at most {TOL}): the touch did not land")
     return off
+
+
+def thing_spot(a, b=None, at=0.5):
+    """A hand's spot on a THING in the set (Right first time, limit 2, Sam 5 Dec: "this does the same job between
+    characters: combine them"). The thing is given as the picture point where it is drawn (a window's middle, a paper's
+    corner) or as the two ends of its drawn edge (an armrest's front, a ledge, a bar), `at` how far along it (0..1;
+    the middle by default). Returns the picture point to hand to reach(), check() and log(), the same as a place on a
+    person. A span is met in its middle third only, so a hand never sits at the very end of an armrest."""
+    if b is None:
+        return a
+    if not 0.33 <= at <= 0.67:
+        raise TouchFault(f'a hand on a drawn edge belongs in its middle third (asked {at:.2f}): move it, or tell Sam the '
+                         'edge is too short for the hand')
+    return a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at
+
+
+def check_thing(toucher, side, a, b=None, who=''):
+    """After the toucher is drawn: the hand's middle must be on the thing, within TOL hand widths of the point, or of
+    the middle third of the edge when two ends are given. Raises TouchFault (the frame is not made)."""
+    if toucher.pts is None or ('wr' + side) not in toucher.pts:
+        raise TouchFault(f'{toucher.name}: no hand drawn to check')
+    if b is None:
+        return check(toucher, side, a, who)
+    hx, hy = hand_point(toucher, side)
+    p, q = thing_spot(a, b, 0.33), thing_spot(a, b, 0.67)
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    n2 = dx * dx + dy * dy or 1.0
+    t = max(0.0, min(1.0, ((hx - p[0]) * dx + (hy - p[1]) * dy) / n2))
+    off = math.dist((hx, hy), (p[0] + dx * t, p[1] + dy * t)) / (2 * HAND_R * toucher.sr * toucher.k)
+    if off > TOL:
+        raise TouchFault(f"{toucher.name}'s {'left' if side == 'L' else 'right'} hand landed {off:.1f} hand widths "
+                         f"from the middle of {who or 'the thing it should be on'} (at most {TOL}): the touch did not land")
+    return off
+
+
+def spread(target, toucher, sides='LR', gap=1.7):
+    """Right first time, limit 2 item 3 (Patriot 5 note 38: both hands drawn mirrored on one spot). Two hands given ONE
+    target are not placed on the same dot: each gets its own, `gap` hand widths apart across the picture, the hand
+    whose shoulder is further left on the picture taking the left one. Returns {side: picture point}."""
+    if len(sides) == 1:
+        return {sides[0]: target}
+    w = gap * 2 * HAND_R * toucher.sr * toucher.k
+    xs = {sd: toucher.screen(*toucher.pts['sh' + sd][:2])[0] if toucher.pts else (0 if sd == 'L' else 1) for sd in sides}
+    left, right = sorted(sides, key=lambda sd: xs[sd])
+    return {left: (target[0] - w / 2, target[1]), right: (target[0] + w / 2, target[1])}
+
+
+def check_apart(toucher, sides='LR', least=1.0):
+    """Two hands drawn on top of each other (a mirrored pose) are refused: their middles must be at least `least`
+    hand widths apart on the picture."""
+    if len(sides) < 2:
+        return None
+    (ax, ay), (bx, by) = (hand_point(toucher, sd) for sd in sides[:2])
+    d = math.dist((ax, ay), (bx, by)) / (2 * HAND_R * toucher.sr * toucher.k)
+    if d < least:
+        raise TouchFault(f"{toucher.name}'s two hands landed {d:.1f} hand widths apart (at least {least}): "
+                         'they are drawn mirrored on one spot')
+    return d
+
+
+def side_of(point, centre):
+    """Which side of `centre` (a picture point: the middle of a seat, a body, a face) `point` lies, as the camera sees:
+    'screen-left' or 'screen-right'."""
+    return 'screen-left' if point[0] < centre[0] else 'screen-right'
+
+
+def check_side(point, centre, want, who=''):
+    """Right first time, limit 2 item 4 (Patriot 5 note 45, second; Open Wounds 27): a contact names the side it is met
+    from as the camera sees it ('screen-left' / 'screen-right'): the head on the seat's left, the point to the side we
+    face. Raises TouchFault when it is on the other side."""
+    if want not in ('screen-left', 'screen-right'):
+        raise needs_learning(f"a side called '{want}'", "sides here are 'screen-left' or 'screen-right', as the camera sees")
+    got = side_of(point, centre)
+    if got != want:
+        raise TouchFault(f'{who or "the contact"} is on the {got} of its mark, it should be {want}')
+    return got
 
 
 def on_top(toucher_depth, touched_depth):

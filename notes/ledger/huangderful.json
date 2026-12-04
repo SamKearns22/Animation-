@@ -6132,6 +6132,20 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "sbqVg7H7",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7XWJyQr6eisbqVg7H7",
+   "src": "app",
+   "usd": 31.79,
+   "cost": 8.69,
+   "stage": "moves",
+   "account": "B",
+   "model": "opus"
   }
  ],
  "checks": {},
@@ -6227,6 +6241,10 @@
   {
    "date": "2026-12-04",
    "spent": 10.48
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 21.13
   }
  ],
  "notes_tags": {
@@ -6246,7 +6264,13 @@
   "14": "none",
   "15": "RENDER (people drawn by three different routes by size and sway; stars on snowflakes switch on and off; snow mounds vanish when any point passes the near plane)",
   "16": "none (hat is a small shape at a fixed offset, narrower than the hair)",
-  "17": "none"
+  "17": "none",
+  "27": "CONTACT (no tool: the hands were pasted over by the scene's own code; test clips pass no send check; seen once as \"odd\" and not settled)",
+  "28": "none (a choice)",
+  "29": "none (a choice)",
+  "30": "none (a choice)",
+  "31": "ACTING (a turn toward someone beside the line of sight snaps to the front view: facing him reads as facing us)",
+  "32": "POSE (views.leaned tips the upper body as one flat piece about the hips; built for small leans; no check on a deep one)"
  },
  "stages": [
   {
