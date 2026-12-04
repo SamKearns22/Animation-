@@ -360,7 +360,7 @@ def _head(img, p, sp, t, hx, hy):
         lashes(p, FF.eyes, L, sp, kh['lashes'], _eye(kh, 'eye_scale', 1.0))
     FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0), sp.get('frown', 0.0),
              kh.get('brow_arch', 0.0), kh.get('brow_taper', 0.0), _peak(kh))
-    FA.nose(p, FF.nose, L, skin)
+    FA.nose(p, FF.nose, L, skin, kh.get('nose'))
     age_lines(p, FF.lines, L, skin, kh['age'], lk)
     if kh.get('beard'):
         beard(p, f, L, skin, kh['beard'])

@@ -1,0 +1,58 @@
+# Huang-derful cast (4 Dec): the NVIDIA boss, and six invented dancers (own faces; none copies any real person's), all in a red floral dress.
+
+# huang: Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad
+# smile, his black leather jacket (stand collar with a snap tab, the zip, chest seams) over a black T-shirt
+head: house huang, hair back, look detail
+outfit: jumper 34 34 38, shirt 22 22 24, no tie
+extras: leather
+trousers: 30 30 34
+shoes: 24 24 26
+body: 1.75 m, man
+
+# mei: Dancer mei (invented; red floral dress, long hair family)
+body: 1.64 m, woman, shoulders 150, build woman
+skin: 238 204 176 | hair: long, 44 30 26
+face: face_wide -0.08, eye_size +0.04, nose_long -0.04, jaw_wide -0.06, chin_long +0.03
+eyes: 60 44 36 | lips: 196 70 84 | brows: 40 30 28, width 4.6 | lashes | nose: small | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers
+
+# lin: Dancer lin (invented; red floral dress, long hair family)
+body: 1.70 m, woman, shoulders 154, build woman
+skin: 238 204 176 | hair: long, 30 24 24
+face: face_wide +0.06, chin_long +0.07, eye_tilt +2.5, lip_top +0.02, nose_long +0.02
+eyes: 50 38 32 | lips: 188 64 78 | brows: 40 30 28, width 4.6 | lashes | nose: straight | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers
+
+# xia: Dancer xia (invented; red floral dress, long hair family)
+body: 1.60 m, woman, shoulders 146, build woman
+skin: 238 204 176 | hair: bob, 28 22 22
+face: face_wide -0.12, nose_long -0.06, eye_size +0.05, jaw_wide -0.04, lip_top +0.03
+eyes: 66 48 38 | lips: 200 80 92 | brows: 40 30 28, width 4.6 | lashes | nose: button | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers
+
+# yan: Dancer yan (invented; red floral dress, long hair family)
+body: 1.67 m, woman, shoulders 152, build woman
+skin: 238 204 176 | hair: pony, 52 36 30
+face: jaw_wide -0.09, chin_long -0.04, eye_tilt +3.2, eye_size -0.02, nose_long +0.03
+eyes: 54 40 34 | lips: 182 60 76 | brows: 40 30 28, width 4.6 | lashes | nose: snub | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers
+
+# jing: Dancer jing (invented; red floral dress, long hair family)
+body: 1.62 m, woman, shoulders 148, build woman
+skin: 238 204 176 | hair: long, 62 40 30
+face: face_wide +0.09, nose_long +0.04, eye_size -0.03, chin_long +0.01, lip_top -0.02
+eyes: 58 42 34 | lips: 204 78 88 | brows: 40 30 28, width 4.6 | lashes | nose: small | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers
+
+# hua: Dancer hua (invented; red floral dress, long hair family)
+body: 1.68 m, woman, shoulders 152, build woman
+skin: 238 204 176 | hair: bun, 34 26 24
+face: chin_long +0.06, jaw_wide +0.05, eye_tilt +1.0, eye_size +0.04, nose_long -0.02, face_wide -0.02
+eyes: 52 38 30 | lips: 192 66 80 | brows: 40 30 28, width 4.6 | lashes | nose: straight | soft
+outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
+extras: skirt, flowers

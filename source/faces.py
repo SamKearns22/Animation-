@@ -408,10 +408,37 @@ def lop(sp):
     return dict(LOPSIDED) if v is True else dict(v or {})
 
 
-def nose(p, f, L, skin):
-    """The bridge as one line down one side, the tip and the nostril wings at the measured width."""
+NOSES = ('full', 'small', 'button', 'straight', 'snub')   # Sam, 4 Dec (Huang-derful): "We can't just have one nose
+#   that people use." full: the kit's first nose (bridge line, inked wings); small: a short, narrow nose, the wings a
+#   soft shade, only the base inked; button: a little round tip; straight: a long thin bridge in shade, a neat inked
+#   base; snub: short and a touch upturned, the nostrils showing. A cast picks one each (people file: "nose: small").
+
+
+def nose(p, f, L, skin, style=None):
+    """The nose in one of the kit's shapes (NOSES); 'full' (the default) is the bridge as one line down one side, the
+    tip and the nostril wings at the measured width."""
     nw, y = L['nw'], L['nose_y']
     sd = dk(skin, 0.72)
+    if style and style != 'full':
+        if style not in NOSES:
+            raise ValueError(f'faces.nose: no nose {style!r} (the kit has {", ".join(NOSES)})')
+        k = dict(small=0.7, button=0.62, straight=0.68, snub=0.72)[style]
+        w = nw * k
+        if style == 'straight':
+            p.line(curve(f.pts([(-0.02, L['eye_y'] + 0.03), (-0.028, y - 0.06), (-0.018, y - 0.02)]), 3), sd, 1.6)
+        if style in ('small', 'snub'):
+            for sgn in (-1, 1):                    # the wings: a soft shade, no ink
+                p.line(curve(f.pts([(sgn * w * 0.34, y - 0.05), (sgn * w * 0.48, y - 0.028), (sgn * w * 0.3, y - 0.006)]), 3), sd, 1.6)
+        if style == 'button':
+            p.line(curve(f.pts([(-w * 0.36, y - 0.024), (-w * 0.3, y - 0.002), (0.0, y + 0.006), (w * 0.3, y - 0.002),
+                                (w * 0.36, y - 0.024)]), 3), INK, 1.5)
+        else:
+            lift = 0.012 if style == 'snub' else 0.0
+            p.line(curve(f.pts([(-w * 0.26, y - 0.004 - lift), (0.0, y + 0.003 - lift), (w * 0.26, y - 0.004 - lift)]), 3), INK, 1.4)
+        nr = (3.2, 2.0) if style != 'snub' else (3.8, 2.6)
+        for sgn in (-1, 1):
+            p.poly(oval(*f(sgn * w * 0.17, y - 0.014 - (0.01 if style == 'snub' else 0.0)), nr[0], nr[1], 10), dk(skin, 0.55), None)
+        return
     p.line(f.pts([(-0.025, L['eye_y'] + 0.02), (-0.04, y - 0.07)]), sd, 1.8)
     for sgn in (-1, 1):                                # the wings: a curve round each side of the nose's base
         p.line(curve(f.pts([(sgn * nw * 0.32, y - 0.075), (sgn * nw * 0.5, y - 0.045), (sgn * nw * 0.46, y - 0.012),
