@@ -2317,5 +2317,52 @@
    "notes_auto": 0
   }
  ],
- "checks": {}
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 2,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-04",
+    "hunt": 1,
+    "faults": 7,
+    "cant_tell": 3,
+    "open": [
+     "2 A1 P4: Senator Dunmore, back and side views - the grey hair sits low at the nape and reads as a grey beard or mask on a bald head, not \"grey hair thin on top\"",
+     "3 A1 A2: Senator Whitcombe - the white at the collar reads as a bow tie, the boxy straight-cut jacket and trousers read as a tuxedo. She reads as a man in a wig",
+     "2 A2: Dunmore is not visibly shorter or broader than Barlow. The brief says shorter and broad; height and width look nearly the same as panel 1.",
+     "4 A1: crowd at phone size - faces are specks, so man or woman is not clear. Rows 1 and 4 are near duplicates (dark top, jeans, dark hair), so the crowd is less ",
+     "5 P4: the lead's skin is a dark brown, much darker than the reference photos. His silver hair is hidden under the hat, so the swept hair is not seen. The half-r",
+     "5 A2 P11: the Santa hat - in the side view it is a symmetric dome on top. The floppy tip and pompom do not fall behind the head. The band sits on top of the hea",
+     "1-3 P8: back views - the hair is a flat helmet block with no shape, and nothing separates head from collar. The back of the head reads as a cap or hood.",
+     "1-2 P1: white shirt (panel 1) and pale blue shirt (panel 2) - no shirt collar shows at this size. A closer crop of neck and chest would show it.",
+     "1-5 P14: eyes - the faces are too small on this sheet to check pupils and shine. Face crops at full size would show it.",
+     "1-5 P12: no speech on a turnaround sheet, so mouths cannot be checked."
+    ]
+   }
+  ],
+  "lines": {
+   "A1": {
+    "faults": 3,
+    "false": 0
+   },
+   "P4": {
+    "faults": 2,
+    "false": 0
+   },
+   "A2": {
+    "faults": 3,
+    "false": 0
+   },
+   "P11": {
+    "faults": 1,
+    "false": 0
+   },
+   "P8": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }

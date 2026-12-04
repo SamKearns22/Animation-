@@ -202,6 +202,7 @@ MIXES = {'barcelona': {'light': .72, 'olive': .16, 'tan': .07, 'brown': .03, 'da
          'tirana': {'light': .55, 'olive': .40, 'tan': .05},
          'london': {'light': .54, 'olive': .1, 'tan': .06, 'brown': .06, 'dark': .13, 'sasian': .11},
          'miami': {'light': .30, 'olive': .30, 'tan': .15, 'brown': .10, 'dark': .13, 'sasian': .02},   # GTA (Vice City), 20 Nov: Miami-Dade, mostly Hispanic
+         'santaclara': {'light': .46, 'sasian': .30, 'olive': .14, 'tan': .05, 'dark': .05},   # Huang-derful, 5 Dec: NVIDIA's staff in the news photos of his return
          'mixed': {'light': .55, 'olive': .15, 'tan': .08, 'brown': .07, 'dark': .1, 'sasian': .05}}
 TOPS = [((26, 26, 30), .2), ((54, 56, 60), .12), ((34, 38, 56), .08), ((88, 90, 94), .08), ((168, 168, 164), .07),
         ((66, 68, 54), .07), ((156, 34, 38), .09), ((226, 224, 216), .06), ((62, 86, 128), .07), ((150, 118, 76), .06),
@@ -310,6 +311,17 @@ def _pick(r, opts):
         else opts[int(r.choice(len(opts), p=[w / sum(q for _, q in opts) for _, w in opts]))][0]
 
 
+def _cycle_sex(d, i, s=0):
+    """'woman' or 'man' when the crowd's own body line names it for member i (else None)."""
+    for key, form, items in d.get('crowd', {}).get('cycle', ()):
+        if key == 'body':
+            val = items[0] if form is None else items[(form[0] * i + form[1] * s) % len(items)]
+            words = [w.strip() for w in str(val).split(',')]
+            if 'woman' in words: return 'woman'
+            if 'man' in words: return 'man'
+    return None
+
+
 def varied(d, m, i):
     """Member i's defaults for what the crowd's lines leave unsaid (EPR's mix; the same member in every shot)."""
     import zlib
@@ -323,6 +335,9 @@ def varied(d, m, i):
     if 'skin' not in said:
         m['skin'] = SKIN_TONES[g][int(r.integers(len(SKIN_TONES[g])))]
     woman = r.random() < .45
+    told = _cycle_sex(d, i)                           # Huang-derful, 5 Dec: the crowd's own `body (i): ..., woman` decides
+    if told:                                          # (the mix's own pick gave a woman a beard and a bald head)
+        woman = told == 'woman'
     if d.get('crowd_sex') and 'body' not in said:     # Open Wounds: a crowd woman gets the woman's body
         m['sex'] = 'woman' if woman else 'man'
     if 'hair' not in said:
@@ -444,6 +459,9 @@ def pool_varied(d, m, i):
     if 'skin' not in said:
         m['skin'] = POOL_SKINS[g][int(r.integers(len(POOL_SKINS[g])))]
     woman = r.random() < .47
+    told = _cycle_sex(d, i)                          # the crowd's own `body (i): ..., woman` decides (Huang-derful, 5 Dec)
+    if told:
+        woman = told == 'woman'
     if d.get('crowd_sex') and 'body' not in said:
         m['sex'] = 'woman' if woman else 'man'
     if 'hair' not in said:

@@ -1,0 +1,176 @@
+diff --git a/source/huangderful.py b/source/huangderful.py
+index 9b196202..850c4a2f 100644
+--- a/source/huangderful.py
++++ b/source/huangderful.py
+@@ -176,32 +176,38 @@ def huang_state(t):
+     if held: face['brow_up'] = face.get('brow_up', 0.0) + 0.02                  # elated on the big note
+     return 0.0, z, j, m, face
+ 
+-def santa_hat(img, x, neck_y, s, bounce=0.0):
++def santa_hat(bounce=0.0):
+     """A Santa hat measured from a real photo of a man wearing one (Sam, 4 Dec, note 16: two drawings were wrong). What the photo
+     shows: the hat is SMALL and snug (the red crown stands only about 0.4 of a head's height above the band), the band is a
+     thick fluffy roll a touch wider than the head, set low on the forehead, the crown is a soft rounded triangle, and the tip
+     folds over to one side with a small pompom at about band height beside the head. No stray lines. The crown stays over
+-    his hair at every height (hair: about 92 px each side 46 px above the band, top 116 above, at 1.0 scale)."""
+-    d = ImageDraw.Draw(img, "RGBA")
+-    hx, brim = x, neck_y - 232 * s
+-    RED, DARK = (205, 28, 40, 255), (110, 10, 20, 255)
+-    FUR, FUR_E = (252, 252, 254, 255), (176, 184, 200, 255)
+-    P = lambda dx, dy: (hx + dx * s, brim + dy * s)
+-    fb = bounce * .5 * s                                                   # the pompom swings a little with his bounce
+-    crown = [P(-114, -10), P(-113, -48), P(-99, -86), P(-72, -113), P(-38, -130), P(0, -137), P(36, -132), P(70, -118), P(100, -90), P(114, -48), P(114, -10)]
+-    d.polygon(crown, fill=RED, outline=DARK)
+-    flop = [P(30, -134), P(82, -126), P(122, -100), P(148, -62), P(154, -26), P(134, -22), P(126, -56), P(102, -84), P(60, -104)]
+-    d.polygon(flop, fill=RED, outline=DARK)
+-    dip = lambda dx: 20 * (dx / 126.0) ** 2                                # the band curves down round the temples, as it does on a head
+-    blobs = [(P(dx, -18 + dip(dx)), 16) for dx in range(-110, 111, 22)] + [(P(dx, 20 + dip(dx)), 17) for dx in range(-110, 111, 22)]
+-    top = [P(dx, -20 + dip(dx)) for dx in range(-126, 127, 14)]; bot = [P(dx, 20 + dip(dx)) for dx in range(126, -127, -14)]
+-    pr = 25 * s; px_, py_ = P(146, -12); py_ += fb
+-    for pad, col in ((2.5 * s, FUR_E), (0, FUR)):                          # two passes: a grey rim, then white over it
+-        d.polygon(top + bot, fill=col)
+-        d.line(top + [bot[0]] + bot + [top[0]], fill=col, width=int(2 * pad) + 1)
+-        for (cx_, cy_), r_ in blobs:
+-            d.ellipse((cx_ - r_ * s - pad, cy_ - r_ * s - pad, cx_ + r_ * s + pad, cy_ + r_ * s + pad), fill=col)
+-        d.ellipse((px_ - pr - pad, py_ - pr - pad, px_ + pr + pad, py_ + pr + pad), fill=col)
++    his hair at every height (hair: about 92 px each side 46 px above the band, top 116 above, at 1.0 scale).
++    WORN ON THE HEAD (5 Dec: in v5 the hat was laid on the picture at a fixed height above the neck, so when he tipped his
++    head back on "year" the face slid under it and the band covered his eyes and glasses): it is the kit's head prop
++    (views' head_props), drawn in the head's own frame after the head, so it nods, tilts, turns and leans with it in every
++    view. Returns draw(pen, view, sp, hx, hy); hy is the head centre (person units)."""
++    RED, DARK = (205, 28, 40), (110, 10, 20)
++    FUR, FUR_E = (252, 252, 254), (176, 184, 200)
++    def draw(pen, view, sp, hx, hy):
++        brim = hy - 82 - sp.get('head_dy', 10)                         # where the band sat before: 232 units above the anchor
++        fl = -1 if view in ('side', 'three') else 1                        # side on: the tip falls behind the head, not at the lens
++        P = lambda dx, dy: (hx + dx * fl, brim + dy)
++        fb = bounce * .5                                                   # the pompom swings a little with his bounce
++        crown = [P(-114, -10), P(-113, -48), P(-99, -86), P(-72, -113), P(-38, -130), P(0, -137), P(36, -132), P(70, -118), P(100, -90), P(114, -48), P(114, -10)]
++        pen.poly(crown, RED, DARK, 2)
++        flop = [P(30, -134), P(82, -126), P(122, -100), P(148, -62), P(154, -26), P(134, -22), P(126, -56), P(102, -84), P(60, -104)]
++        pen.poly(flop, RED, DARK, 2)
++        dip = lambda dx: 20 * (dx / 126.0) ** 2                            # the band curves down round the temples, as it does on a head
++        blobs = [(P(dx, -18 + dip(dx)), 16) for dx in range(-110, 111, 22)] + [(P(dx, 20 + dip(dx)), 17) for dx in range(-110, 111, 22)]
++        top = [P(dx, -20 + dip(dx)) for dx in range(-126, 127, 14)]; bot = [P(dx, 20 + dip(dx)) for dx in range(126, -127, -14)]
++        px_, py_ = P(146, -12); py_ += fb
++        for pad, col in ((2.5, FUR_E), (0, FUR)):                         # two passes: a grey rim, then white over it
++            pen.poly(top + bot, col, None)
++            if pad: pen.line(top + [bot[0]] + bot + [top[0]], col, 2 * pad + 1)
++            for (cx_, cy_), r_ in blobs:
++                pen.ell(cx_, cy_, r_ + pad, r_ + pad, col, None)
++            pen.ell(px_, py_, 25 + pad, 25 + pad, col, None)
++    return draw
+ 
+ def shadow(img, x, y, w):
+     ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).ellipse((x - w, y - w * .22, x + w, y + w * .22), fill=(40, 60, 90, 70))
+@@ -225,11 +231,11 @@ def person_item(name, wx, wz, j, mouth, C, B, t, hat=False, extra=None):
+         sr = max(s, 0.3)
+         W2, H2 = int(1500 * sr) + 40, int(1700 * sr) + 40; fx, fy = W2 // 2, int(1550 * sr)
+         tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
++        worn = [santa_hat(6 * math.sin(t * 9))] if hat else []           # worn on the head: it moves with every nod and tilt
+         try:
+-            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, j, head_yaw=turn)
++            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, dict(j, head_props=list(j.get('head_props', [])) + worn), head_yaw=turn)
+         except Exception:
+-            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, V.standing(sp))
+-        if hat: santa_hat(tile, fx, fy - 928 * sr, sr, 6 * math.sin(t * 9))
++            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, dict(V.standing(sp), head_props=worn))
+         if sway: tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
+         if sr > s:
+             k = s / sr; tile = tile.resize((max(1, int(tile.width * k)), max(1, int(tile.height * k))), Image.LANCZOS); fx, fy = fx * k, fy * k
+diff --git a/source/nvidia_swoop.py b/source/nvidia_swoop.py
+index 6d183aad..7ab1ee6c 100644
+--- a/source/nvidia_swoop.py
++++ b/source/nvidia_swoop.py
+@@ -80,13 +80,34 @@ def quad(p, c, n=None):
+     if n is None:
+         n = np.cross(p[1] - p[0], p[2] - p[0]); n = n / (np.linalg.norm(n) + 1e-9)
+     return ("poly", p, shade(c, n) if c is not None else None)
+-def box(x0, x1, y0, y1, z0, z1, c, top=None):
++def box(x0, x1, y0, y1, z0, z1, c, top=None, seg=4.0):
++    """A solid box. A LONG box (over `seg` metres along the ground) is built of short lengths (5 Dec, note 18: the 78 m
++    plinth was one face, sorted by the average distance of its whole length, so as the camera came down the snow drifts in
++    front of it swapped in front and behind). Each length is sorted by where it really is; the faces between lengths are
++    left out and the joins carry no ink (each face says which of its edges are the box's own), so it looks as one box."""
++    nx, nz = max(1, math.ceil((x1 - x0) / seg - 1e-9)), max(1, math.ceil((z1 - z0) / seg - 1e-9))
++    if nx == 1 and nz == 1:
++        s = []
++        s.append(quad([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], c, np.array([0, 0, 1.])))
++        s.append(quad([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], c, np.array([-1, 0, 0.])))
++        s.append(quad([(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], c, np.array([1, 0, 0.])))
++        s.append(quad([(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], top or c, np.array([0, 1, 0.])))
++        s.append(quad([(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], c, np.array([0, 0, -1.])))   # the back
++        return s
+     s = []
+-    s.append(quad([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], c, np.array([0, 0, 1.])))
+-    s.append(quad([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], c, np.array([-1, 0, 0.])))
+-    s.append(quad([(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], c, np.array([1, 0, 0.])))
+-    s.append(quad([(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], top or c, np.array([0, 1, 0.])))
+-    s.append(quad([(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], c, np.array([0, 0, -1.])))   # the back
++    def q(pts, col, n, edges):
++        it = quad(pts, col, n); return (it[0], it[1], it[2], 0.0, tuple(edges))
++    for ix in range(nx):
++        xa, xb = x0 + (x1 - x0) * ix / nx, x0 + (x1 - x0) * (ix + 1) / nx
++        L, R = ix == 0, ix == nx - 1
++        for iz in range(nz):
++            za, zb = z0 + (z1 - z0) * iz / nz, z0 + (z1 - z0) * (iz + 1) / nz
++            Bk, Fr = iz == 0, iz == nz - 1
++            if Fr: s.append(q([(xa, y0, zb), (xb, y0, zb), (xb, y1, zb), (xa, y1, zb)], c, np.array([0, 0, 1.]), (True, R, True, L)))
++            if L: s.append(q([(xa, y0, za), (xa, y0, zb), (xa, y1, zb), (xa, y1, za)], c, np.array([-1, 0, 0.]), (True, Fr, True, Bk)))
++            if R: s.append(q([(xb, y0, zb), (xb, y0, za), (xb, y1, za), (xb, y1, zb)], c, np.array([1, 0, 0.]), (True, Bk, True, Fr)))
++            s.append(q([(xa, y1, zb), (xb, y1, zb), (xb, y1, za), (xa, y1, za)], top or c, np.array([0, 1, 0.]), (Fr, R, Bk, L)))
++            if Bk: s.append(q([(xb, y0, za), (xa, y0, za), (xa, y1, za), (xb, y1, za)], c, np.array([0, 0, -1.]), (True, L, True, R)))
+     return s
+ def card(base, pts, c, dz=0.0):
+     """A round thing (trunk, cone, bush) drawn as its outline turned to face the camera every frame: a cylinder or cone
+@@ -318,15 +339,19 @@ def proj(P, C, B):
+     r, u, f = B; d = P - C; x, y, z = d @ r, d @ u, d @ f
+     return x, y, z
+ def to_screen(x, y, z): return (W / 2 + F * x / z, H / 2 - F * y / z)
+-def clip_near(pts, near=.4):
+-    out = []
++def clip_near(pts, near=.4, edges=None):
++    """The polygon cut at the near plane. With `edges` (one flag per edge, edge i runs from point i to i+1) returns
++    (points, flags): a cut keeps each edge's flag, and the new edge along the near plane carries none."""
++    out, fl = [], []
+     for i in range(len(pts)):
+         a, b = pts[i], pts[(i + 1) % len(pts)]
++        e = True if edges is None else edges[i]
+         ina, inb = a[2] >= near, b[2] >= near
+-        if ina: out.append(a)
++        if ina:
++            out.append(a); fl.append(e if inb else e)
+         if ina != inb:
+-            t = (near - a[2]) / (b[2] - a[2]); out.append(a + t * (b - a))
+-    return out
++            t = (near - a[2]) / (b[2] - a[2]); out.append(a + t * (b - a)); fl.append(e if not ina else False)
++    return out if edges is None else (out, fl)
+ 
+ def sky(t):
+     im = Image.new("RGB", (W, H)); px = np.zeros((H, W, 3), np.uint8)
+@@ -407,9 +432,11 @@ def render(args):
+         L = (lambda i_, it_, dp: dp) if is_door else layered
+         if it[0] == "poly":
+             pc = [np.array(proj(p, C, B)) for p in it[1]]
+-            pc = clip_near(pc)
++            ed = it[4] if len(it) > 4 else None
++            if ed is None: pc = clip_near(pc)
++            else: pc, ed = clip_near(pc, edges=ed)
+             if len(pc) < 3: continue
+-            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((L(idx, it, depth), "poly", pc, it[2]))
++            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((L(idx, it, depth), "poly", pc, it[2], ed))
+         elif it[0] == "line":
+             pc = [np.array(proj(p, C, B)) for p in it[1]]
+             if min(p[2] for p in pc) < .5: continue
+@@ -451,7 +478,10 @@ def render(args):
+             if len(a[3]) == 4:                                  # glass: blended over what is behind it
+                 ov_ = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov_).polygon(pts, fill=a[3]); img.alpha_composite(ov_); d = ImageDraw.Draw(img, "RGBA")
+             else: d.polygon(pts, fill=a[3] + (255,))
+-            d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
++            if len(a) > 4 and a[4] is not None:                 # a length of a long box: ink only on the box's own edges
++                for i_, e_ in enumerate(a[4]):
++                    if e_: d.line([pts[i_], pts[(i_ + 1) % len(pts)]], fill=INK + (255,), width=OW)
++            else: d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
+         elif kind == "mound":                    # white snow, a pale blue shade low on the side away from the sun
+             d.polygon(a[2], fill=(252, 253, 255, 255))
+             ys = [q[1] for q in a[2]]; ymax, ymin = max(ys), min(ys); cut = ymin + (ymax - ymin) * .62
