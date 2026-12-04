@@ -6,3 +6,6 @@ You are still using the bold people with inflated heads, which I believe we had 
 ### 2026-12-04T13:58:37
 Yes, keep them for every film. The only thing I'd change about what you've sent me is that the top of the hair on either side of the temple sort of looks like little devil horns because it rises a bit too high. But otherwise it's really good. Yes, to your second point, focus on the dancers for about 3 seconds. Yes, make sure the plain word checker works thoroughly. And yes, they should obviously be written into the film's notes.
 
+### 2026-12-04T14:03:36
+Work on the rest of scene 1 in a different chat. Don't hand it over onto the chat that's working on scene 2, as it will have its own jobs.
+
