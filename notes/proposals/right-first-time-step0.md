@@ -172,3 +172,31 @@ guards the curve tool).
   (freeze.static_loads compared): the rise came from earlier work on the main line, not this chat.
   Cost: app 7.73 USD, process work (ledger appcost right-first-time). Next chat: Opus, high (design and build of limit 1).
 - Next chat opened: session_01U3pKR1Aea5VpZZRTgmrktg (step 1, limit 1; Opus high), from the main line.
+
+## State (4 Dec, step 1 limit 1, chat 2: the shoulder join)
+- Found by looking first (the coach's close-up and Huw's single, full size): the joins left on these two were at the
+  SHOULDER, not the collar. Both of the coach's upper arms had a faint grey V halfway down; Huw's far arm a pale wedge.
+  Cause: the arm's join (limbs.arm) faded the arm's line AND the body's edge under it out towards the shoulder, so
+  both showed half see-through and met in a V. (The DWP'd notes had seen it, chat 8: "a faint V ... look at full
+  size", and left it.) Collars on both are clean now (Huw's flap fix, chat 8 of Huwbris, holds).
+- Why pen.part() as written does not fit arms (decided, not guessed): an arm lying in front of the body needs its
+  own line below the armpit; a part with one outside line would erase it and the arm would melt into the jumper. So
+  the part rule (no line inside a part) is applied INSIDE the existing arm join instead of a new tool: limbs.ONE_LINE.
+  Near the shoulder the arm and body are one part: no line of either; from the armpit (limbs.ARMPIT, a third of the
+  way down the upper arm) the arm's line comes in as solid ink, thin first; a piece the shoulder's rounding cuts off
+  is painted out (limbs._lone_bits). The fill's old fade is kept (a collar or lapel shows through near the shoulder).
+- New films only: people.BEFORE_ONE_LINE (every film with a people file before today, DWP'd included: it is in Sam's
+  review); people.load stamps 'one_line'; views_d.person and body.person switch it per person (limbs.one_line).
+  Huang (a new film, cast stage) takes it. Huwbris and DWP'd frames: 0 dots different. Freeze count 35 (34 saved):
+  as at this chat's start.
+- Practice sheet: notes/learn/one-part/arms-join-old-left-new-right.png (coach at phone size, both shoulders close,
+  Huw's far arm, three-quarter). 32 poses checked old against new (coach and Huw; front, three-quarter, side, back;
+  arms at sides, across the chest, raised, forward): the V gone everywhere, no line lost below the armpit.
+- Kit test shoulder_join_one_line: faded dots / lone pieces at the coach's joins, old join 2073 / 0, now 0 / 0.
+- Folds: none retired yet. limbs.BIG_ONLY and the memory search, _neck_keep, handcheck.cap_faults guard other faults
+  (the round cap across the shoulder top, a set piece drawn inside a person) and still do work; they fold only when
+  the torso hands the arm its body directly (next).
+- NEXT (step 1, limit 1, chat 3; Opus high): (1) the torso hands its outline to the arms through pen.part() (no
+  memory search: retires limbs.BIG_ONLY, DRAW/NEXT and kittest seam_after_many_shapes if it stays green); (2) the
+  collar and flap as one part (people_parts.open_collar_three: retire far_collar_flap_no_bleed if the part makes bleed
+  impossible); (3) the ribbed hem (people_famous._rib_hem); each with a Lost line to Sam.

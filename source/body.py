@@ -908,6 +908,12 @@ def pose_arms(img, p, sp, t, pose, skin, sleeve, sw, arm):
 
 def person(img, cam, x, y, s, sp, t=0.0, flip=1):
     """Draw one person with the neck base at world (x, y) and scale s."""
+    import limbs
+    with limbs.one_line(sp):                      # a new film's shoulder join as one part (limbs.ONE_LINE)
+        _person_flat(img, cam, x, y, s, sp, t, flip)
+
+
+def _person_flat(img, cam, x, y, s, sp, t=0.0, flip=1):
     L = Local(cam, x, y + sp.get('sit', 0.0) * 230 * s, s, flip)
     p = Pen(img, L)
     hair_back(p, sp, sp.get('head_dx', 0) * 1.0, -150 + sp.get('head_dy', 0), sp.get('hw', 72), sp.get('hh', 88))
