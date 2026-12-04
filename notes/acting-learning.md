@@ -27,10 +27,11 @@ and the face-part test).
 - Chain: chat 9 is the last chat the app allows in this chain; Sam must start the next chat himself.
 - Branch named at the end, not merged: claude/rft-step1-chat4 (the right-first-time job's live chat, its own work).
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1-8).
-- Kit run (`kittests.py --changed HEAD`, 95 tests reach the change): see the line below once it ends. far_shoulder_
+- Kit run (`kittests.py --changed HEAD`, 95 tests reach the cheek change, 30 min): 88 pass; red only the marked ones
+  (huw_closed_mouth_level, disgraced_animatic3_beats, shoulder_cap_seen out of date; two known) and far_shoulder_
   one_line_weight and open_collar_from_the_side went red inside the run but pass alone, on this code and on the code
   before it (run order, as places_from_a_description); huw_closed_mouth_level and disgraced_animatic3_beats marked
-  out of date already.
+  out of date already. After the side brows: the nine face and order-only tests rerun on the final code: all pass.
 
 ## Chat 8 detail
 - No Sam verdicts reached chats 7 or 8 (chat 7's last messages and this chat's notifications: none).
