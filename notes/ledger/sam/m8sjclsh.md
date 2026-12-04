@@ -42,3 +42,6 @@ Can you consider how to develop a more advanced tool to spot pop-ins in a video 
 ### 2026-12-04T13:34:30
 @"/root/.claude/uploads/6fc5ed0a-67dd-513f-a228-a8c2604d8aaf/e36bc8a1-ScreenRecording_12-04-2026_13-31-07_1.mp4" The section I refer to in video if you want to frame by frame it
 
+### 2026-12-04T13:35:34
+I just realised that the human characters look a bit small in comparison to the doors. What do you think?
+
