@@ -45,3 +45,6 @@ Can you consider how to develop a more advanced tool to spot pop-ins in a video 
 ### 2026-12-04T13:35:34
 I just realised that the human characters look a bit small in comparison to the doors. What do you think?
 
+### 2026-12-04T13:41:53
+Y. Can you do a more handwritten, cursive title and add mistletoe on a left and right lettering detail?
+
