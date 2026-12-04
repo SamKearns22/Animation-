@@ -19,6 +19,11 @@
   frames before animatic 4: on "disabled" (1.83-2.25 s) her one visible eye seemed to look screen-RIGHT, but he is far
   screen-left from this camera; if so the glance must turn towards him (the singles may share it: shot 8's look on
   "Mr .Gov"). Step limit hit before a clean crop of her eyes.
+- **Chat 14, note 2 built:** over the crumple her right hand leaves the keys, takes the sheet's far end, both fists
+  squeeze it into a ball between them (lifted to her chest), then her right hand goes back to the keys as her left
+  closes on the ball for the throw (dwpd_note.two_hands, _squeeze). Tool: grips.HANDS_FOR / hands_faults (a scrunch,
+  tear or fold takes two hands); the film prints a fault if fewer are on it. Seen full size at 48.95-49.9 s. Went 4
+  steps past the note's limit (the crop box was in the small video's size; still.py now takes full-size boxes).
 - **Next (chat 14, Build, Opus high):** the three notes above, the hair patch, animatic 4.
 - Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh

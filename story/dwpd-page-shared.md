@@ -21,100 +21,100 @@
 - 81: DROP (data)
 - 82: DUR (data)
 - 85: `_cut` The cut between line a and the next line b: just before b's first sound (at most 0.2 s after a ends).
-- 90: _C (data)
-- 93: _ORDER (data)
-- 94: SHOTS (data)
-- 95: SHOT_CAM (data)
-- 97: SHOT_CAST (data)
-- 98: SHOT_MARKS (data)
-- 99: KEEP_CLEAR (data)
-- 100: T (data)
-- 104: `shot_at` 
-- 112: `_setup` 
-- 122: COACH_SEAT (data)
-- 125: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
-- 132: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
-- 142: TYPE_FROM_WORD (data)
-- 143: TO_KEYS (data)
-- 144: TAP (data)
-- 147: `_typing_at` Is she typing at t (both hands on the keys, tapping)?
-- 159: LEAN_TAKE (data)
-- 162: `_lean_at` Her lean: 9 at the keys; across the desk for the take; then (Sam, 3 Dec, animatic 2) fully back in her chair ¦ with the sheet in her fist before she looks at him, crumples it and throws it; back to the keys after her line.
-- 174: SIT_BACK (data)
-- 175: ROLL_TAKE (data)
-- 178: `_roll_at` 
-- 182: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and ¦ elbow on the surface, rule 78); typing taps each hand down in turn, quick and small. Before "Alright" her right hand rests on the mouse.
-- 225: FPS (data)
-- 226: COACH_FACE (data)
-- 230: GLANCES (data)
-- 231: VERDICT (data)
-- 234: `_ramp` 
-- 238: `eye_contact` How far her eyes are on him at t (0 = the monitor, 1 = on his screen).
-- 251: `hard_stare` 0..1: the hard stare (Sam, 3 Dec, animatic 2): from the look at him, through the crumple, the throw, the pause ¦ and her last line; brows down, lids a little lower.
-- 257: `_coach_face` 
-- 279: `class _CoachHead` Her head life from her voice, with a slow dip down to the keys and back while she types (chat 12: the voice's ¦ tilts alone moved her head 0.05 head-heights a second, measured: frozen).
-- 297: DIP (data)
-- 298: EMPH_NOD (data)
-- 301: `coach_sp` Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov".
-- 328: `cam_of` 
-- 337: `word_at` When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread).
-- 345: SCREEN_ROWS (data)
-- 359: SIT_UP (data)
-- 360: LOOK_UP (data)
-- 363: ARMS_SINK (data)
-- 364: ROCK_HZ (data)
-- 365: SAG (data)
-- 366: ARM_MOVE (data)
-- 369: VIA (data)
-- 374: RISE_LEAN (data)
-- 375: NOTE_ROCK (data)
-- 376: TAKE_LEAN (data)
-- 378: RISE_TWIST (data)
-- 382: `_note_times` 
-- 389: RELEASE (data)
-- 393: BACK (data)
-- 394: LOOK_AT (data)
-- 395: CRUMPLE_T (data)
-- 396: STARE_END (data)
-- 397: SIT (data)
-- 400: `_move` 
-- 407: `_ease` 
-- 412: `_arm_mix` A move between two arm keys; a key may itself be part way between two poses (p0, p1, share).
-- 423: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right, ¦ seconds), from SCREEN_ROWS; the talking rock goes on top (_rock).
-- 468: `_rock` 
-- 476: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
-- 506: `class _ScreenTip` 
-- 511: HEAD_LIFE (data)
-- 514: COACH_ROWS (data)
-- 532: SCREEN_SCALE (data)
-- 537: SCALE_IN (data)
-- 540: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
-- 557: `_screen` 
-- 562: `class _quiet` Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film: ¦ the hand check must not read them.
-- 574: NO_HOOK (data)
-- 575: HAND (data)
-- 578: `_hand_px` 
-- 602: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet ¦ (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note.
-- 634: PIECE_FIX (data)
-- 637: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
-- 643: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each  ¦ end.
-- 651: `_coach` 
-- 661: BIN_LAST (data)
-- 664: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
-- 669: `frame` 
-- 733: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
-- 739: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
-- 748: TYPING (data)
-- 749: TYPING_UNDER (data)
-- 750: TYPING_LUFS (data)
-- 751: TYPING_LAG (data)
-- 752: CRUNCH (data)
-- 753: BIN_HIT (data)
-- 754: BIN_HIT_AT (data)
-- 757: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba ¦ ll lands (DROP + its flight), a little before it so the file's own hit falls on the landing.
-- 763: VOICE_OVER_BED_DB (data)
-- 766: `soundtrack` 
-- 807: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were ¦ never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault.
+- 93: _C (data)
+- 97: _ORDER (data)
+- 98: SHOTS (data)
+- 99: SHOT_CAM (data)
+- 101: SHOT_CAST (data)
+- 102: SHOT_MARKS (data)
+- 103: KEEP_CLEAR (data)
+- 104: T (data)
+- 108: `shot_at` 
+- 116: `_setup` 
+- 126: COACH_SEAT (data)
+- 129: `_coach_frame` Her forward and right in the plan (unit vectors) from her facing.
+- 136: `_body` A plan point (x, z) in metres to her body frame (units across to her right, units forward).
+- 146: TYPE_FROM_WORD (data)
+- 147: TO_KEYS (data)
+- 148: TAP (data)
+- 151: `_typing_at` Is she typing at t (both hands on the keys, tapping)?
+- 163: LEAN_TAKE (data)
+- 166: `_lean_at` Her lean: 9 at the keys; across the desk for the take; then (Sam, 3 Dec, animatic 2) fully back in her chair ¦ with the sheet in her fist before she looks at him, crumples it and throws it; back to the keys after her line.
+- 178: SIT_BACK (data)
+- 179: ROLL_TAKE (data)
+- 182: `_roll_at` 
+- 186: `coach_j` Seated on her chair, forearms on the desk top, hands on the keyboard (the sitting kit's arm_rest: hand and ¦ elbow on the surface, rule 78); typing taps each hand down in turn, quick and small. Before "Alright" her right hand rests on the mouse.
+- 229: FPS (data)
+- 230: COACH_FACE (data)
+- 234: GLANCES (data)
+- 235: VERDICT (data)
+- 238: `_ramp` 
+- 242: `eye_contact` How far her eyes are on him at t (0 = the monitor, 1 = on his screen).
+- 255: `hard_stare` 0..1: the hard stare (Sam, 3 Dec, animatic 2): from the look at him, through the crumple, the throw, the pause ¦ and her last line; brows down, lids a little lower.
+- 261: `_coach_face` 
+- 283: `class _CoachHead` Her head life from her voice, with a slow dip down to the keys and back while she types (chat 12: the voice's ¦ tilts alone moved her head 0.05 head-heights a second, measured: frozen).
+- 301: DIP (data)
+- 302: EMPH_NOD (data)
+- 305: `coach_sp` Her build with the face for t: the bored face, lips, blinks, head life, the one look on "Mr .Gov".
+- 332: `cam_of` 
+- 341: `word_at` When a word of a line is said: the moment Sam says it on his take (line 1: the draft clock's even spread).
+- 349: SCREEN_ROWS (data)
+- 363: SIT_UP (data)
+- 364: LOOK_UP (data)
+- 367: ARMS_SINK (data)
+- 368: ROCK_HZ (data)
+- 369: SAG (data)
+- 370: ARM_MOVE (data)
+- 373: VIA (data)
+- 378: RISE_LEAN (data)
+- 379: NOTE_ROCK (data)
+- 380: TAKE_LEAN (data)
+- 382: RISE_TWIST (data)
+- 386: `_note_times` 
+- 393: RELEASE (data)
+- 397: BACK (data)
+- 398: LOOK_AT (data)
+- 399: CRUMPLE_T (data)
+- 400: STARE_END (data)
+- 401: SIT (data)
+- 404: `_move` 
+- 411: `_ease` 
+- 416: `_arm_mix` A move between two arm keys; a key may itself be part way between two poses (p0, p1, share).
+- 427: `_keys` The lean's base keys (arrive time, degrees, seconds to get there) and the arm keys (arrive, left, right, ¦ seconds), from SCREEN_ROWS; the talking rock goes on top (_rock).
+- 472: `_rock` 
+- 480: `screen_state` What the screen does at t: lean (degrees, + towards her), left and right arm (a pose or a move between two).
+- 510: `class _ScreenTip` 
+- 515: HEAD_LIFE (data)
+- 518: COACH_ROWS (data)
+- 536: SCREEN_SCALE (data)
+- 541: SCALE_IN (data)
+- 544: `screen_rig` The screen's Rig and its picture camera for this shot camera at t (drawing and the check use this one).
+- 561: `_screen` 
+- 566: `class _quiet` Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film: ¦ the hand check must not read them.
+- 578: NO_HOOK (data)
+- 579: HAND (data)
+- 582: `_hand_px` 
+- 606: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet ¦ (the reach, the pinch, the carry to the bin, back to the keys), landed on the picture points of dwpd_note.
+- 638: PIECE_FIX (data)
+- 641: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
+- 647: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each  ¦ end.
+- 655: `_coach` 
+- 665: BIN_LAST (data)
+- 668: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
+- 673: `frame` 
+- 737: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
+- 743: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 752: TYPING (data)
+- 753: TYPING_UNDER (data)
+- 754: TYPING_LUFS (data)
+- 755: TYPING_LAG (data)
+- 756: CRUNCH (data)
+- 757: BIN_HIT (data)
+- 758: BIN_HIT_AT (data)
+- 761: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba ¦ ll lands (DROP + its flight), a little before it so the file's own hit falls on the landing.
+- 767: VOICE_OVER_BED_DB (data)
+- 770: `soundtrack` 
+- 811: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were ¦ never run while the shots were being built, only at pre-flight): every shot's middle frame (and `every` seconds if given) through the hand check (seams, caps, hands) and the bare legs' painted check. One line per fault.
 
 ## +dwpd_note.py (more of the same file, for a whole-project find)
 - 1: (the file) DWP'd: the note (brief row 13; Sam's pick 1, 3 Dec: the screen HALF STANDS and leans over the desk holding the note out in both hands; she stretches one arm out without looking and takes it by a corner, then drops it in the bin). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) unit() ............ her_dir() ......... Her direction in the screen's character frame (x across, z forward), level. lap_quad() ........ The note lying on his lap (character frame): its long side forward along the thighs. held_quad() ....... The note in his two hands (character frame): its near corners at the hands, out towa blend_quads() ..... draw_px() ......... The sheet as a picture quad (near-left, near-right, far-right, far-left): paper, ink rig_px() .......... A character-frame quad to picture points by the screen's own projection. desk_quad_world() .. The note lying on the desk, its long side across the desk (towards her side), near e _world_to_char() .. A world point to the screen's character frame, placed so the screen's own (flat) pro _uses() ........... set_pick() ........ The far hand's reach to the note on the desk (dwp_screen.PICK), solved so the drawn _m_per_unit() ..... state() ........... ('desk' | 'hook' | None, the note's picture quad) at t. _corner_px() ...... _bin() ............ _pt() ............. (picture point, picture dots per metre) of a point given as (forward, right, height) _ease() ........... hold_at() ......... Where her fist really is at t (the drawn hand, which can fall short of the planned p _c0() ............. hand_at() ......... Where her fist is, as a picture point, while the sheet is hers: back with her as she reach() ........... (target picture point, weight 0..1 of the target over her resting hand) for her taki _pxm() ............ Picture dots per metre at the sheet: as he held it at the take, then at her fist alo draw_ball() ....... The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r draw_streak() ..... Speed lines behind the ball, from where it was a moment ago (the whip and the flight ball_at() ......... (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown har _gripped() ........ The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers free_state() ...... The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ba draw_crumple() .... The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fi tables: DROOP, PAPER, WRITING, LAP_AT, THIGH_HALF, DESK_AT, FINGER, CORNER, REACH_IN, HAND_BIN_Y, BACK_AT tables: BACK_FOR, ARC, HOLD_3D, WIND_3D, DROOP_SHARE, DROOP_DIR, WIND_UP, WIND_AT, WHIP, FLIGHT, _C, CLIP tables: ACTUAL A sheet of A4, handwritten (Sam's answer 4, 30 Nov: lines too small to read). Where it is, by time: desk ..... on the desk's public side in his far hand's reach, from the first shot (his arms cannot reach the middle of his own lap, so it cannot lie there); drawn with the desk, under him pick-up .. his far hand comes to its near corner (PICK: solved so the drawn hand covers it) and lifts it as he rises; it turns about that corner from lying flat to held (drawn after his lid, before his arms) held ..... in both hands at its near corners, out across the desk towards her, its far end drooping a little, the far hand higher so its face shows to the lens from TAKE: her pinch, the carry and the drop: chat 9 (notes/dwpd.md "Where things stand"); not drawn yet lap_quad is kept for a shot that needs it; nothing draws it now.
@@ -190,10 +190,11 @@
 - 107: COACH_ONE (data)
 - 109: SCREEN_ONE (data)
 - 111: SCREEN_CLOSE (data)
-- 113: CAMS (data)
-- 116: SHOT_MARKS (data)
-- 117: THREE_QUARTER_OK (data)
-- 119: GROUPS (data)
+- 113: COACH_CLOSE (data)
+- 117: CAMS (data)
+- 120: SHOT_MARKS (data)
+- 121: THREE_QUARTER_OK (data)
+- 123: GROUPS (data)
 
 ## +dwpd_set.py (more of the same file, for a whole-project find)
 - 1: (the file) DWP'd: the Jobcentre Plus desk area, built once in 3D from the plan (source/dwpd_plan.py) and seen through any camera (sets.Cam). Sam's photos references/dwpd/01-02: grey desk top, perforated steel modesty panel, round chrome leg, blue cantilever chairs on chrome tubes, black monitor, frosted glass divider in an aluminium frame, carpet tiles, strip lights in a white grid ceiling, windows with vertical blinds, more desks behind. MAP room(img, cam) ........ floor tiles, walls, windows and blinds, ceiling and strip lights, the desks behind desk_parts() .......... the desk: top, modesty panel (perforated), chrome leg, end panel (sets.Face parts) on_desk(img, cam) ..... monitor, keyboard, mouse, papers, phone divider(img, cam) ..... the frosted glass divider (see-through: drawn on a layer, 0.72 strong) bin_parts() ........... the waste paper bin (mesh) two_shot(t) ........... the wide two-shot with both seated (the board's frame until the film's moves exist)

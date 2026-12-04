@@ -576,6 +576,7 @@ class _quiet:
 
 
 NO_HOOK = 'Sam, 3 Dec: this film runs without a Hook Text, as an experiment; Y 3 Dec to skip the plan check'
+OTHER = 'R'                 # her other hand: on the keys, it joins the scrunch (Sam, 4 Dec: both hands)
 HAND = 'L'                  # her taking hand: her left (chat 11: the bin moved to her left so the drop is seen)
 
 
@@ -623,15 +624,27 @@ def _coach_pose(cam, t):
         want = np.array(rest) * (1 - w) + np.array(tgt) * w
         want = want + np.array([0.0, -N.ARC * math.sin(math.pi * w)]) * (1.0 if t < TAKE else 0.0)
         gripping = TAKE - 0.05 <= t <= DROP
+        hands = {HAND: tuple(want)}
+        two = N.two_hands(cam, t)            # the scrunch takes both hands (Sam, 4 Dec): her other one joins it
+        if two is not None:
+            rest2 = np.array(_hand_px(cam, x, y, kk, sp, yaw, j, OTHER))
+            lift = np.array([0.0, -0.5 * N.ARC * math.sin(math.pi * two[2])]) * (t < CRUMPLE_T[0])
+            hands[OTHER] = tuple(rest2 * (1 - two[2]) + two[1] * two[2] + lift)
+        if CRUMPLE_T[0] <= t <= CRUMPLE_T[1]:
+            import grips
+            for f in grips.hands_faults('scrunch', [sd for sd in hands if sd == HAND or two[2] >= 0.99]):
+                print(f'dwpd {t:.2f} s: {f}', file=sys.stderr)
         keep_mid = j['mid']
         j['mid'] = []
         with _quiet():
-          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
+          _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, hands,
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
+        if two is not None and two[2] > 0.0:
+            j['over'] = {OTHER}
         # her taking arm is her near arm (towards us) the whole time it is on the sheet: always drawn over her body and
         # head (the picture check, 3 Dec: rising to reach, it was drawn under her head for two drawings)
-        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND}
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND} | j.get('over', set())
     return sp, j, x, y, kk, yaw
 
 
@@ -657,7 +670,7 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     s = _setup()
     sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
     if no_hand:
-        j = dict(j, hand={**j.get('hand', {}), HAND: 'none'})
+        j = dict(j, hand={**j.get('hand', {}), HAND: 'none', OTHER: 'none'})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 
