@@ -19,3 +19,6 @@ Grin 3 is what we are after. Make that mouth size standard in our project please
 ### 2026-12-04T08:44:51
 It's out of proportion on the 3/4 image -- too small
 
+### 2026-12-04T08:46:22
+Much better, please make that standard
+
