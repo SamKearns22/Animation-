@@ -177,13 +177,31 @@ def huang_state(t):
     return 0.0, z, j, m, face
 
 def santa_hat(img, x, neck_y, s, bounce=0.0):
+    """A Santa hat measured from a real photo of a man wearing one (Sam, 4 Dec, note 16: two drawings were wrong). What the photo
+    shows: the hat is SMALL and snug (the red crown stands only about 0.4 of a head's height above the band), the band is a
+    thick fluffy roll a touch wider than the head, set low on the forehead, the crown is a soft rounded triangle, and the tip
+    folds over to one side with a small pompom at about band height beside the head. No stray lines. The crown stays over
+    his hair at every height (hair: about 92 px each side 46 px above the band, top 116 above, at 1.0 scale)."""
     d = ImageDraw.Draw(img, "RGBA")
-    cx, brim = x - 4 * s, neck_y - 232 * s          # brim sits on the forehead above the glasses
-    w = 100 * s
-    d.polygon([(cx - w, brim), (cx + w, brim), (cx + w * .7, brim - 70 * s), (cx + w * 1.2, brim - 150 * s + bounce), (cx + w * 1.45, brim - 120 * s + bounce), (cx + w * .2, brim - 118 * s), (cx - w * .75, brim - 40 * s)], fill=(205, 28, 40, 255), outline=(110, 10, 20, 255))
-    d.rounded_rectangle((cx - w * 1.08, brim - 20 * s, cx + w * 1.08, brim + 20 * s), 14 * s, fill=(250, 250, 250, 255), outline=(190, 195, 205, 255))
-    r = 20 * s; px, py = cx + w * 1.32, brim - 132 * s + bounce
-    d.ellipse((px - r, py - r, px + r, py + r), fill=(250, 250, 250, 255), outline=(190, 195, 205, 255))
+    hx, brim = x, neck_y - 232 * s
+    RED, DARK = (205, 28, 40, 255), (110, 10, 20, 255)
+    FUR, FUR_E = (252, 252, 254, 255), (176, 184, 200, 255)
+    P = lambda dx, dy: (hx + dx * s, brim + dy * s)
+    fb = bounce * .5 * s                                                   # the pompom swings a little with his bounce
+    crown = [P(-114, -10), P(-113, -48), P(-99, -86), P(-72, -113), P(-38, -130), P(0, -137), P(36, -132), P(70, -118), P(100, -90), P(114, -48), P(114, -10)]
+    d.polygon(crown, fill=RED, outline=DARK)
+    flop = [P(30, -134), P(82, -126), P(122, -100), P(148, -62), P(154, -26), P(134, -22), P(126, -56), P(102, -84), P(60, -104)]
+    d.polygon(flop, fill=RED, outline=DARK)
+    dip = lambda dx: 20 * (dx / 126.0) ** 2                                # the band curves down round the temples, as it does on a head
+    blobs = [(P(dx, -18 + dip(dx)), 16) for dx in range(-110, 111, 22)] + [(P(dx, 20 + dip(dx)), 17) for dx in range(-110, 111, 22)]
+    top = [P(dx, -20 + dip(dx)) for dx in range(-126, 127, 14)]; bot = [P(dx, 20 + dip(dx)) for dx in range(126, -127, -14)]
+    pr = 25 * s; px_, py_ = P(146, -12); py_ += fb
+    for pad, col in ((2.5 * s, FUR_E), (0, FUR)):                          # two passes: a grey rim, then white over it
+        d.polygon(top + bot, fill=col)
+        d.line(top + [bot[0]] + bot + [top[0]], fill=col, width=int(2 * pad) + 1)
+        for (cx_, cy_), r_ in blobs:
+            d.ellipse((cx_ - r_ * s - pad, cy_ - r_ * s - pad, cx_ + r_ * s + pad, cy_ + r_ * s + pad), fill=col)
+        d.ellipse((px_ - pr - pad, py_ - pr - pad, px_ + pr + pad, py_ + pr + pad), fill=col)
 
 def shadow(img, x, y, w):
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).ellipse((x - w, y - w * .22, x + w, y + w * .22), fill=(40, 60, 90, 70))
@@ -200,32 +218,22 @@ def person_item(name, wx, wz, j, mouth, C, B, t, hat=False, extra=None):
     ppm = NS.F / pz; s = V.M_PER_UNIT * sp['height'] / 1.75 * ppm
     sway = j.pop('_sway', 0.0)
     def draw(img):
+        # ONE route for every person at every distance and sway (Sam, 4 Dec, note 15: no pop-in, one look all through):
+        # the kit draws on its own sheet at a size it holds well (never under 0.3), the sheet is turned about the feet by the
+        # sway (a turn of 0 is a plain copy), then shrunk if the person is far away. Nobody changes route as they move.
         shadow(img, sx, sy, 0.7 * ppm * .5)
-        if abs(sway) > .05 and s >= 0.14:            # the sway: drawn on its own sheet, turned about the feet
-            W2, H2 = int(1500 * s) + 40, int(1700 * s) + 40; fx, fy = W2 // 2, int(1550 * s)
-            tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
-            try:
-                V_.person(tile, CAM2, fx, fy - 928 * s, s, sp, t, 0.0, j, head_yaw=turn)
-            except Exception:
-                V_.person(tile, CAM2, fx, fy - 928 * s, s, sp, t, 0.0, V.standing(sp))
-            if hat: santa_hat(tile, fx, fy - 928 * s, s, 6 * math.sin(t * 9))
-            tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
-            img.alpha_composite(tile, (int(sx - fx), int(sy - fy)))
-            return
-        if s < 0.14:                                    # far away: the kit draws at a size it can hold, then it is shrunk
-            s2 = 0.3; tile = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-            V_.person(tile, CAM2, 540, 1000 - 928 * s2, s2, sp, t, 0.0, j)
-            if hat: santa_hat(tile, 540, 1000 - 928 * s2, s2, 6 * math.sin(t * 9))
-            tile = tile.crop((140, 480, 940, 1020))
-            k = s / s2; w, hh = max(1, int(tile.width * k)), max(1, int(tile.height * k))
-            small = tile.resize((w, hh), Image.LANCZOS)
-            img.alpha_composite(small, (int(sx - w / 2), int(sy - hh * 520 / 540)))
-            return
+        sr = max(s, 0.3)
+        W2, H2 = int(1500 * sr) + 40, int(1700 * sr) + 40; fx, fy = W2 // 2, int(1550 * sr)
+        tile = Image.new("RGBA", (W2, H2), (0, 0, 0, 0))
         try:
-            V_.person(img, CAM2, sx, sy - 928 * s, s, sp, t, 0.0, j, head_yaw=turn)
-        except Exception as e:
-            V_.person(img, CAM2, sx, sy - 928 * s, s, sp, t, 0.0, V.standing(sp))
-        if hat: santa_hat(img, sx, sy - 928 * s, s, 6 * math.sin(t * 9))
+            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, j, head_yaw=turn)
+        except Exception:
+            V_.person(tile, CAM2, fx, fy - 928 * sr, sr, sp, t, 0.0, V.standing(sp))
+        if hat: santa_hat(tile, fx, fy - 928 * sr, sr, 6 * math.sin(t * 9))
+        if sway: tile = tile.rotate(sway, resample=Image.BICUBIC, center=(fx, fy))
+        if sr > s:
+            k = s / sr; tile = tile.resize((max(1, int(tile.width * k)), max(1, int(tile.height * k))), Image.LANCZOS); fx, fy = fx * k, fy * k
+        img.alpha_composite(tile, (int(round(sx - fx)), int(round(sy - fy))))
     return (pz, "custom", draw)
 
 def hook(t, C, B):
