@@ -15,6 +15,20 @@
    "stage": "process",
    "account": "C",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "RTgmrktg",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR1Aea5VpZZRTgmrktg",
+   "src": "app",
+   "usd": 7.2,
+   "cost": 1.97,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
   }
  ],
  "checks": {}
