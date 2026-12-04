@@ -7800,7 +7800,7 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.09,
+   "cost": 0.15,
    "src": "estimate",
    "sid": "session_01J1JB7VpS5BvUMjoKgBzG9N",
    "steps": 13,
@@ -8003,7 +8003,24 @@
    "notes_auto": 0
   }
  ],
- "checks": {},
+ "checks": {
+  "pre-flight": {
+   "runs": 1,
+   "faults": 26,
+   "kinds": {
+    "ACTING": 1,
+    "CAMERA FEEL": 5,
+    "EFFECT SHAPES": 1,
+    "S7": 1,
+    "SHOT CAST": 3,
+    "caption": 3,
+    "critique": 1,
+    "house style": 3,
+    "rule 38": 4,
+    "script/mouth": 4
+   }
+  }
+ },
  "stages": [
   {
    "name": "cast",
@@ -8031,6 +8048,26 @@
     "date": "2026-12-02",
     "spent": 4.42,
     "steps": 0
+   },
+   "unplanned": true
+  },
+  {
+   "name": "board",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-04",
+    "spent": 22.91,
+    "steps": 22
+   },
+   "unplanned": true
+  },
+  {
+   "name": "board",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-04",
+    "spent": 22.93,
+    "steps": 4
    },
    "unplanned": true
   },
@@ -8166,5 +8203,70 @@
    "at": "2026-12-03T12:57+00:00",
    "faults": 22
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "animatic",
+    "date": "2026-12-04",
+    "hunt": 1,
+    "faults": 11,
+    "cant_tell": 1,
+    "open": [
+     "4 P2: panel 4 - brief says she looks up on her longest line; she stares straight at the lens, mouth shut, face blank.",
+     "2 P2: panel 2 - brief says she glances to him on \"disabled\"; the glance is a sideways eye turn with a wide-open grin, reads as amused, not a glance at the scree",
+     "5 P2: panel 5 - brief says the screen leans in; the figure sits upright and the screen is only tilted, no lean toward her.",
+     "6-7 P1: panel 6 - brief says paper scrunched in both hands and dropped in the bin; one hand holds flat paper, the other arm hangs, bin untouched. Panel 7: the p",
+     "6-7 O5: panel 7 - a loose white blob at her right hand with nothing under it; on panel 6 the paper hovers by the screen arm's hand.",
+     "3,6-7 P3: the light-blue arms fold in a sharp zig-zag at the screen edge, upper arm and forearm lengths change between panels, panel 5 arms are long and thin.",
+     "3,5-7 P5: the arms start from the screen's edge as stuck-on strips, not from a shoulder.",
+     "1-2,4 O1: the poster word reads \"Unive\" because the head and crop cut it off; the brief's sign is not readable.",
+     "1-2 P11: no neck is visible; the head sits straight on the collar, jaw touching the shirt.",
+     "2 P14: panel 2 - pupils sit against the lid edge on the glance, shine touches the outline.",
+     "4 P12: she speaks her longest line yet the mouth is closed.",
+     "6-7 P7: the screen figure's feet and chair contact are small; a full-size crop of its feet and seat would show whether it is seated or standing."
+    ]
+   }
+  ],
+  "lines": {
+   "P2": {
+    "faults": 3,
+    "false": 1
+   },
+   "P1": {
+    "faults": 1,
+    "false": 1
+   },
+   "O5": {
+    "faults": 1,
+    "false": 1
+   },
+   "P3": {
+    "faults": 1,
+    "false": 1
+   },
+   "P5": {
+    "faults": 1,
+    "false": 1
+   },
+   "O1": {
+    "faults": 1,
+    "false": 1
+   },
+   "P11": {
+    "faults": 1,
+    "false": 1
+   },
+   "P14": {
+    "faults": 1,
+    "false": 1
+   },
+   "P12": {
+    "faults": 1,
+    "false": 1
+   }
+  }
+ }
 }
