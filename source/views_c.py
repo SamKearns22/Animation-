@@ -257,12 +257,16 @@ class Eyes(B.Pen):
         return False
 
 
+HEM_FOLLOW = 70.0      # units below the hips over which a bend's tip fades out (the jacket hem is 55 below)
+
+
 class Lean:
     """The drawing frame of the upper body, tipped by the pose's lean: a side view rotates about the hips; a front
     view foreshortens (the chest comes towards us and down)."""
-    def __init__(self, L, lean, yaw, pivot=HIP_Y):
+    def __init__(self, L, lean, yaw, pivot=HIP_Y, hem=False):
         self.L, self.cam, self.s, self.flip = L, L.cam, L.s, getattr(L, 'flip', 1)
         self.piv = pivot
+        self.hem = hem                               # a bend (moves.bow): cloth below the hips stays with the legs
         a = math.radians(lean)
         cy = abs(math.cos(math.radians(yaw)))
         self.k = (math.cos(a) - _E[0] * math.sin(a)) * cy + (1 - cy)
@@ -270,6 +274,14 @@ class Lean:
         self.c, self.s_ = math.cos(self.r), math.sin(self.r)
 
     def P(self, x, y):
+        if self.hem and y > self.piv:
+            # Huang-derful note 32 (Sam, 5 Dec: "Jensen bow detaches from body"): the jacket below the hip hinge was
+            # tipped and shortened with the chest, so its hem swung off the trousers. Below the hips the tip fades out
+            # over HEM_FOLLOW units: the hem stays on the legs, the cloth between bends with the body.
+            f = max(0.0, 1.0 - (y - self.piv) / HEM_FOLLOW)
+            rr, kk = self.r * f, 1.0 - (1.0 - self.k) * f
+            dy = (y - self.piv) * kk
+            return self.L.P(x * math.cos(rr) - dy * math.sin(rr), self.piv + x * math.sin(rr) + dy * math.cos(rr))
         dy = (y - self.piv) * self.k
         return self.L.P(x * self.c - dy * self.s_, self.piv + x * self.s_ + dy * self.c)
 

@@ -388,7 +388,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     L = L0 if squash is None else Tilted(L0, squash, 928.0 - j.get('bob', 0.0))
     p = B.Pen(img, L)
     limbs.fresh(p)                                # no body handed to his arms yet in this drawing
-    up = Lean(L, lean, view_deg)
+    up = Lean(L, lean, view_deg, hem=bool(j.get('bend')))
     up_head = up if squash is None else Lean(Tilted(L0, dy=L.piv * (1 - squash)), lean, view_deg)
     if j.get('head_lean') and view not in ('front', 'back'):   # the head tipped about the neck, apart from the trunk
         up_head = Lean(up_head, j['head_lean'], view_deg, pivot=0.0)   # (a slump: the chin drops while the back leans
@@ -500,7 +500,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         if mirror:                                # the front torso is symmetric, but its details (a pocket square, a pin)
             Lf = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, 1)    # are not: never mirror them, or they jump sides
             Lf = Lf if squash is None else Tilted(Lf, squash, 928.0 - j.get('bob', 0.0))   # when the yaw crosses 0
-            B.torso(img, B.Pen(img, Lean(Lf, lean, view_deg)), q, t)   # (MidTerminal note 37)
+            B.torso(img, B.Pen(img, Lean(Lf, lean, view_deg, hem=bool(j.get('bend')))), q, t)   # (MidTerminal note 37)
         else:
             B.torso(img, B.Pen(img, up), q, t)
         if seated and (j.get('spec') or {}).get('lap_open'):   # knees apart: the jacket opens over the lap (R7 chat 11)
