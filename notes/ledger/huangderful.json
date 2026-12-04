@@ -3608,6 +3608,1041 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "e57972de",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.31,
+   "src": "estimate",
+   "sid": "session_01J1JB7XfrCm5iBYfUPcCzoE",
+   "steps": 147,
+   "hist_k": 268,
+   "kinds": {
+    "film-file search": 4.1,
+    "tool search": 19.2,
+    "whole-file .py read": 0.3,
+    "page.py": 0.9,
+    "renders": 0.9,
+    "pictures": 18.8,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "running checks and tools": 2.2,
+    "reading notes": 0.4,
+    "reading kit code": 0.2,
+    "helper results": 0.1,
+    "app tools (chats, files sent)": 0.8,
+    "Claude's words (thinking and writing)": 36.7,
+    "start-up reading": 12.6,
+    "messages and reminders": 1.2
+   },
+   "calls": {
+    "film-file search": 18,
+    "tool search": 80,
+    "whole-file .py read": 2,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 3,
+    "pictures": 47,
+    "other": 33
+   },
+   "split": {
+    "usd": 8.284,
+    "total": 8.284,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 38.6,
+     "Claude's words": 24.4,
+     "new writes": 21.8,
+     "start-up floor": 15.2
+    },
+    "origins": {
+     "Claude's words": 44.3,
+     "result: tool search": 19.4,
+     "start-up floor": 15.2,
+     "result: pictures": 14.5,
+     "result: film-file search": 2.4,
+     "result: page.py": 1.5,
+     "messages and reminders": 1.5,
+     "result: other": 1.0,
+     "result: renders": 0.1
+    },
+    "named": {
+     "writing code": 18.3,
+     "thinking": 16.6,
+     "start-up reading (rules, tools, first files)": 15.2,
+     "looking at pictures": 14.5,
+     "reading kit code": 14.1,
+     "commands": 7.2,
+     "reading notes": 3.9,
+     "start-up and handover tools": 2.1,
+     "messages to Sam": 1.7,
+     "renders": 0.9,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "reading film code": 0.6,
+     "the app's notices and reminders": 0.6,
+     "helper and chat prompts": 0.6,
+     "running checks and tools": 0.6,
+     "git and saving": 0.5,
+     "background-job notices": 0.5,
+     "app tools (chats, files sent)": 0.4,
+     "reading guides": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "helper results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 10,
+    "work_pct": 0.1,
+    "reads": [
+     [
+      "story/huangderful-people.txt",
+      1.6,
+      0.0525
+     ],
+     [
+      "source/data/critique-src/huangderful/cast2-spec.json",
+      1.0,
+      0.0346
+     ],
+     [
+      "notes/ledger/huangderful.json",
+      0.5,
+      0.0161
+     ],
+     [
+      "guides/job-packs.md",
+      0.3,
+      0.0105
+     ],
+     [
+      "source/data/critique/huangderful/r2-p1/result.md",
+      0.1,
+      0.0048
+     ]
+    ],
+    "base_pct": 13.3
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 0,
+     "miss": 2,
+     "after show": 16
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "other": 20,
+     "film notes": 4,
+     "guides": 4,
+     "shared:critique.py": 6,
+     "shared:people.py": 11,
+     "shared:turnhead.py": 5,
+     "shared:views_d.py": 3,
+     "shared:people_parts.py": 5,
+     "shared:people_turned.py": 7,
+     "shared:body.py": 4,
+     "shared:views_c.py": 3,
+     "shared:house_look.py": 1,
+     "shared:people_famous.py": 1,
+     "shared:facehouse_c.py": 1,
+     "shared:kittests.py": 1,
+     "shared:santa_hat.py": 1,
+     "shared:handover.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status --short | head; git branch --show-current; git fetch origin 2>&1 | ta",
+      "",
+      3394
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/create-claude-md-oe8z4g claude/huangderful-next-section ",
+      "",
+      564
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "Where things stand",
+      "",
+      7428
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "source/data/critique/huangderful/r2-p1/result.md guides/job-packs.md",
+      "^## \\|^### ",
+      "",
+      571
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/job-packs.md source/data/critique/huangderful/",
+      "sed -n 54,64p guides/job-packs.md; ls source/data/critique/huangderful/ 2>&1; fi",
+      "",
+      1254
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/data/critique* source/data/critique-src/huangderful",
+      "tuxedo",
+      "",
+      185
+     ],
+     [
+      6,
+      "other",
+      "shared:critique.py",
+      "notes/huangderful.md notes/ledger/huangderful.json source/data/critique-src/huan",
+      "tuxedo",
+      "",
+      4188
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/ledger/huangderful.json",
+      "sed -n 3580,3625p notes/ledger/huangderful.json",
+      "",
+      1963
+     ],
+     [
+      9,
+      "film",
+      "miss",
+      "story/huangderful-people.txt source/data/critique-src/huangderful/",
+      "sed -n 80,200p story/huangderful-people.txt; git log --oneline -8 -- source/data",
+      "",
+      1976
+     ],
+     [
+      13,
+      "film",
+      "miss",
+      "source/people.py source/huangderful.py",
+      "def sheet",
+      "",
+      4624
+     ],
+     [
+      16,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py notes/huangderful.md",
+      "^def \\|^YAWS",
+      "",
+      1315
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/831298774557/scratchpad/cast && cd /home/user/animation",
+      "",
+      31
+     ],
+     [
+      20,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py",
+      "BARE",
+      "",
+      6507
+     ],
+     [
+      21,
+      "other",
+      "shared:turnhead.py",
+      "source/views*.py source/turnhead.py source/head3d_film.py source/hair3d.py",
+      "receding\\|bald",
+      "",
+      1434
+     ],
+     [
+      22,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 1,60p source/views_d.py; sed -n 140,270p source/views_d.py",
+      "",
+      14370
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "ls references/ | head -50; ls references/huangderful/*; find references -iname \"",
+      "",
+      978
+     ],
+     [
+      31,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/turnhead.py source/*.py",
+      "hair_top",
+      "",
+      6672
+     ],
+     [
+      32,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "hair_top\\|'receding'\\|nape\\|hair_low",
+      "",
+      479
+     ],
+     [
+      33,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "def \\|TURNED_HEADS\\[",
+      "",
+      4199
+     ],
+     [
+      34,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "sed -n 59,128p source/people_turned.py",
+      "",
+      4020
+     ],
+     [
+      35,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/turnhead.py",
+      "^STYLES\\|'bald':\\|'receding'",
+      "",
+      3492
+     ],
+     [
+      36,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/turnhead.py",
+      "SKULL_CROWN =\\|TRUE_SKULL =",
+      "",
+      659
+     ],
+     [
+      37,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/*.py",
+      "TURNED\\[\\|STYLES\\[",
+      "",
+      2705
+     ],
+     [
+      38,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "'bald'",
+      "",
+      442
+     ],
+     [
+      43,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py",
+      "shell",
+      "",
+      2671
+     ],
+     [
+      44,
+      "other",
+      "shared:turnhead.py",
+      "source/*.py source/turnhead.py",
+      "\\['shell'\\]\\|shell=",
+      "",
+      425
+     ],
+     [
+      45,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "a flat helmet block",
+      "",
+      122
+     ],
+     [
+      46,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "receding",
+      "",
+      793
+     ],
+     [
+      51,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def ring\\|def a(\\|def visible\\|def silhouette\\|class ",
+      "",
+      1695
+     ],
+     [
+      52,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 60,93p source/turnhead.py",
+      "",
+      2438
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "barlow",
+      "",
+      67
+     ],
+     [
+      60,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py",
+      "blouse\\|necklace\\|'jacket'",
+      "",
+      3010
+     ],
+     [
+      61,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py",
+      "def scoop_torso",
+      "",
+      1461
+     ],
+     [
+      64,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 760,830p source/people.py",
+      "",
+      4208
+     ],
+     [
+      65,
+      "other",
+      "shared:people.py",
+      "source/people.py story/*.txt",
+      "^TAILORING",
+      "",
+      544
+     ],
+     [
+      66,
+      "other",
+      "shared:body.py",
+      "story/brexit-is-done-people.txt source/body.py source/people_parts.py source/vie",
+      "v_wide\\|v_deep\\|lapel_w\\|'blouse'",
+      "",
+      1450
+     ],
+     [
+      67,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "sed -n 820,845p source/body.py",
+      "",
+      1550
+     ],
+     [
+      72,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 300,360p source/views_c.py",
+      "",
+      5205
+     ],
+     [
+      73,
+      "film",
+      "after show",
+      "source/body.py story/huangderful-people.txt",
+      "WOMAN_V =",
+      "",
+      31
+     ],
+     [
+      75,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "def _womans_neckline",
+      "",
+      2900
+     ],
+     [
+      78,
+      "other",
+      "shared:people.py",
+      "source/people.py source/body.py",
+      "tailoring",
+      "",
+      753
+     ],
+     [
+      79,
+      "film",
+      "after show",
+      "source/people.py source/body.py source/views_c.py story/huangderful-people.txt",
+      "^import\\|^from\\|B\\._\\|import body",
+      "",
+      252
+     ],
+     [
+      81,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "'build'\\|build ",
+      "",
+      1129
+     ],
+     [
+      82,
+      "other",
+      "shared:people.py",
+      "source/people.py source/body.py",
+      "^FIGS",
+      "",
+      4368
+     ],
+     [
+      83,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "sed -n 612,630p source/body.py",
+      "",
+      1437
+     ],
+     [
+      84,
+      "film",
+      "after show",
+      "source/people.py story/huangderful-people.txt",
+      "^# dunmore",
+      "",
+      256
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "ls references/faces/huang/ | head; python3 - <<'EOF' import sys; sys.path.insert",
+      "",
+      150
+     ],
+     [
+      92,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "^def for_sam",
+      "",
+      531
+     ],
+     [
+      94,
+      "other",
+      "film notes",
+      "notes/huangderful.md source/*.py story/*.txt",
+      "skin",
+      "",
+      31
+     ],
+     [
+      95,
+      "other",
+      "shared:people_famous.py",
+      "source/facehouse*.py source/people_famous.py source/*.py notes/ledger/huangderfu",
+      "huang",
+      "",
+      562
+     ],
+     [
+      96,
+      "other",
+      "shared:facehouse_c.py",
+      "notes/ledger/huangderful.json source/facehouse_c.py",
+      "skin",
+      "",
+      1243
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/huangderful.py source/views*.py source/people*.py",
+      "santa_prop\\|head_prop\\|'hat'",
+      "",
+      576
+     ],
+     [
+      98,
+      "film",
+      "after show",
+      "source/views_d.py source/huangderful.py source/hat.py",
+      "sed -n 640,670p source/views_d.py; sed -n 245,262p source/huangderful.py; head -",
+      "",
+      5034
+     ],
+     [
+      99,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "def person",
+      "",
+      1158
+     ],
+     [
+      100,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/831298774557/scratchpad/hat.py <<'EOF' import sys; sys.pat",
+      "",
+      178
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "pip install -q soundfile 2>&1 | tail -1; python3 /tmp/claude-0/s/831298774557/sc",
+      "",
+      455
+     ],
+     [
+      104,
+      "film",
+      "after show",
+      "/home/user/animation-/source/huangderful.py",
+      "python3 - <<'EOF' s=open('/tmp/claude-0/s/831298774557/scratchpad/hat.py').read(",
+      "",
+      240
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^import views_c$//; s/^views_c.HEAD_WEAR.append/V.HEAD_WEAR.append/' /",
+      "",
+      31
+     ],
+     [
+      108,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "year",
+      "",
+      31
+     ],
+     [
+      112,
+      "film",
+      "after show",
+      "story/huangderful-people.txt",
+      "python3 - <<'EOF' f='story/huangderful-people.txt'; s=open(f).read() a=s.index(\"",
+      "",
+      31
+     ],
+     [
+      114,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "'\\w*'",
+      "",
+      2525
+     ],
+     [
+      115,
+      "film",
+      "after show",
+      "story/huangderful-people.txt",
+      "python3 - <<'EOF' f='story/huangderful-people.txt'; s=open(f).read() a=s.index(\"",
+      "",
+      31
+     ],
+     [
+      117,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "closeups\\|def pack",
+      "",
+      3953
+     ],
+     [
+      118,
+      "film",
+      "after show",
+      "/home/user/animation-/source/huangderful.py",
+      "cat > /tmp/claude-0/s/831298774557/scratchpad/panels.py <<'EOF' # the cast criti",
+      "",
+      485
+     ],
+     [
+      122,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/huangderful/ source/critique.py",
+      "python3 /tmp/claude-0/s/831298774557/scratchpad/panels.py /tmp/claude-0/s/831298",
+      "",
+      30
+     ],
+     [
+      124,
+      "film",
+      "after show",
+      "source/huangderful.py source/data/critique-src/huangderful/ source/data/critique",
+      "brim = hy",
+      "",
+      219
+     ],
+     [
+      126,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/huangderful/cast2-spec.json source/data/critique-src/hu",
+      "\nP['staff.jpg']['is']=",
+      "",
+      536
+     ],
+     [
+      127,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "out-voice\\|/tmp/w",
+      "",
+      200
+     ],
+     [
+      128,
+      "film",
+      "after show",
+      "source/huangderful.py notes/huangderful.md",
+      "voice\\|stem\\|wav",
+      "",
+      1776
+     ],
+     [
+      129,
+      "other",
+      "guides",
+      "notes/*.md guides/*.md",
+      "\\.py$\\|\\.jpg$\\|\\.png$",
+      "",
+      601
+     ],
+     [
+      130,
+      "film",
+      "after show",
+      "story/huangderful-page.md notes/huangderful.md notes/ledger/huangderful.md",
+      "mp3\\|m4a\\|wav\\|song file\\|audio\\|demucs\\|stem",
+      "",
+      157
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "voice\\|song\\|audio",
+      "",
+      1505
+     ],
+     [
+      132,
+      "other",
+      "shared:critique.py",
+      "source/audio source/critique.py source/data/critique-src/huangderful/cast2-spec.",
+      "huang\\|nvidia\\|wonder",
+      "",
+      431
+     ],
+     [
+      134,
+      "other",
+      "shared:kittests.py",
+      "source/kittests*.py source/kittests.py",
+      "s round-necked top under an open jacket (tailoring shell), Dunmore stout and sho",
+      "",
+      533
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/huangderful-next-section && git log --oneline HEAD..o",
+      "",
+      775
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "git status --short | head; ",
+      "",
+      32
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "notes/ledger/huangderful.json",
+      "git add notes/ledger/huangderful.json && git commit -qm \"Ledger: critique false ",
+      "",
+      131
+     ],
+     [
+      138,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "git push -q origin claude/huangderful-next-section 2>&1|tail -1; git show 227073",
+      "",
+      3769
+     ],
+     [
+      140,
+      "film",
+      "after show",
+      "source/huangderful.py /home/user/animation-/source/huangderful.py",
+      "^[-+]",
+      "",
+      809
+     ],
+     [
+      141,
+      "film",
+      "after show",
+      "source/santa_hat.py source/huangderful.py notes/huangderful.md",
+      " && git push -q origin claude/huangderful-next-section 2>&1|tail -1; grep -n ",
+      "",
+      1527
+     ],
+     [
+      142,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "s edge; its top is rounded, never hooked in.\"\"\"\n    bt = L[",
+      "",
+      31
+     ],
+     [
+      144,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/huangderful/r2-p2",
+      "python3 source/critique.py record huangderful source/data/critique/huangderful/r",
+      "",
+      2147
+     ],
+     [
+      145,
+      "other",
+      "shared:views_c.py",
+      "source/data/critique-src/huangderful/huang-hat.jpg source/views_c.py source/body",
+      "stout",
+      "",
+      970
+     ],
+     [
+      147,
+      "other",
+      "shared:santa_hat.py",
+      "source/santa_hat.py",
+      ") else (.2 if view == ",
+      "",
+      375
+     ],
+     [
+      151,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 495,520p source/views_c.py",
+      "",
+      2368
+     ],
+     [
+      154,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "sed -n 138,215p source/people_turned.py",
+      "",
+      5717
+     ],
+     [
+      157,
+      "other",
+      "shared:people.py",
+      "source/people.py source/body.py",
+      "earring\\|pearls",
+      "",
+      95
+     ],
+     [
+      159,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 650,660p source/people.py",
+      "",
+      721
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "mkdir -p animations/drafts && cat > /tmp/claude-0/s/831298774557/scratchpad/sam_",
+      "",
+      31
+     ],
+     [
+      166,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit origin",
+      "",
+      274
+     ],
+     [
+      175,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "handover\\|handoff",
+      "",
+      1268
+     ],
+     [
+      176,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3\\|usage\\|Usage",
+      "",
+      24
+     ],
+     [
+      177,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/handover guides/*.md",
+      "argv\\|def main\\|sys.argv\\[1\\]",
+      "",
+      874
+     ],
+     [
+      179,
+      "other",
+      "other",
+      "",
+      "moved\\|new location",
+      "",
+      255
+     ],
+     [
+      180,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -2; git ls-remote origin claude/create-claude-md-oe8z4g cl",
+      "",
+      266
+     ],
+     [
+      181,
+      "other",
+      "other",
+      "",
+      "moved\\|Animation-.git",
+      "",
+      31
+     ],
+     [
+      182,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "moved\\|Animation-.git",
+      "",
+      506
+     ],
+     [
+      183,
+      "other",
+      "other",
+      "",
+      "moved\\|Animation-.git",
+      "",
+      157
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -3633,28 +4668,57 @@
      "1-5 P14: eyes - the faces are too small on this sheet to check pupils and shine. Face crops at full size would show it.",
      "1-5 P12: no speech on a turnaround sheet, so mouths cannot be checked."
     ]
+   },
+   {
+    "round": 2,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-04",
+    "hunt": 2,
+    "faults": 6,
+    "cant_tell": 3,
+    "open": [
+     "2,4-5 A1 P4: Dunmore, back and three-quarter-behind views - the grey hair is a solid band across the lower back of the head and reads as a grey beard or mask on",
+     "2,4 A2 P11: Dunmore is not stout. His body width matches Barlow's and Whitcombe's, only shorter, so \"shorter and stout\" is not shown. Side-on views show no bell",
+     "3-5 A2 P4: Whitcombe's white top is a V opening, not a plain round neck, and the fine chain is missing. The bob has a blunt, helmet-like fringe. At phone size s",
+     "5,7 A2 P4: Jensen's face does not match the references. Skin is much darker and browner than the photos. The panel 5 face has a wide toothy grin, but the refere",
+     "7 A2: Hat sits high and perched on top of the head (band above the brow, not low over it). In side view the cap sits on the crown instead of hugging the head, a",
+     "7 P7: Side-on view stands with feet together and flat, the hat tip pointing up and forward. The brief says he skips side-on, but the sheet gives no hint of that",
+     "6 P2: Gender and \"no two alike\" for the crowd - at the size shown, the four rows' left-hand members (rows 1, 3 and 4) all look like dark-haired figures in dark ",
+     "1-5,7 P14: Eyes are tiny dots behind glasses at sheet size; a face crop at full size would show whether the pupils stay inside the eye outlines.",
+     "6 P13: Hoodies, jumpers and fleece are not told apart at this size; a full-size crop of each figure would show the sleeves and pattern edges."
+    ],
+    "fixed": "Hunt 2 as one list: Dunmore's fringe behind gets combed strokes and a thinning top edge (measured shape kept), he is broader (shoulders 186) with the stout belly side-on; Whitcombe's round neck wider ",
+    "left": [
+     "3-5 A2 P4: Whitcombe's white top is a V opening, not a plain round neck, and the fine chain is missing. The bob has a blunt, helmet-like fringe. At phone size s",
+     "5,7 A2 P4: Jensen's face does not match the references. Skin is much darker and browner than the photos. The panel 5 face has a wide toothy grin, but the refere"
+    ]
    }
   ],
   "lines": {
    "A1": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "P4": {
-    "faults": 2,
-    "false": 0
+    "faults": 5,
+    "false": 1
    },
    "A2": {
-    "faults": 3,
+    "faults": 7,
     "false": 0
    },
    "P11": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P8": {
     "faults": 1,
     "false": 0
+   },
+   "P7": {
+    "faults": 1,
+    "false": 1
    }
   }
  },
@@ -3662,6 +4726,10 @@
   {
    "date": "2026-12-04",
    "spent": 4.63
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 10.21
   }
  ],
  "notes_tags": {

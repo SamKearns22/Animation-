@@ -71,7 +71,7 @@ outfit: suit 30 38 64, shirt white, tie 168 30 42, trousers 30 38 64, shoes 22 2
 
 # dunmore: Senator Dunmore (invented): shorter and broad, grey hair thin on top, charcoal suit, pale blue shirt,
 # purple tie, thin glasses
-body: 1.74 m, man, shoulders 166
+body: 1.68 m, man, shoulders 186, build stout, neck 1.2
 skin: 226 186 160 | hair: receding, 150 148 144
 face: face_wide +0.08, jaw_wide +0.08, chin_long -0.03
 eyes: 80 70 60 | brows: 120 118 114, width 4.8 | glasses: 60 60 66
@@ -81,8 +81,9 @@ outfit: suit 58 60 66, shirt 196 214 232, tie 104 52 112, trousers 58 60 66, sho
 body: 1.66 m, woman, build woman
 skin: 236 202 182 | hair: bob, 226 224 220
 face: face_wide -0.05, chin_long +0.03, nose_long +0.02
-eyes: 84 100 118 | lips: 176 96 98 | brows: 170 166 160, width 4.4
-outfit: suit 26 26 30, shirt white, no tie, trousers 26 26 30, shoes 22 20 20
+eyes: 84 100 118 | lips: 176 96 98 | brows: 170 166 160, width 4.4 | lashes
+outfit: suit 26 26 30, shirt 244 244 242, no tie, trousers 26 26 30, shoes 22 20 20
+tailoring: shell, v_deep 1.9, lapel_w 0.8
 
 # staff: NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return
 # (references/huangderful/lobby-return): mostly dark hoodies and jackets, some green and cream jumpers, pale and dark
@@ -93,6 +94,13 @@ mix: santaclara
 hats: 0
 seed: 2200 + i
 body (i): 1.78 m, man; 1.64 m, woman; 1.82 m, man; 1.74 m, man; 1.60 m, woman; 1.76 m, man; 1.69 m, woman; 1.80 m, man
-outfit (i): jumper 26 26 30, shirt 26 26 30, no tie; jumper 40 92 70, shirt 40 92 70, no tie; jumper 54 56 60, shirt 54 56 60, no tie; jumper 226 220 204, shirt 226 220 204, no tie; jumper 34 38 56, shirt 34 38 56, no tie; jumper 26 26 30, shirt 200 214 230, no tie
-trousers (i): 140 164 196; 30 30 34; 58 74 110; 226 220 204; 30 30 34; 96 120 160; 58 74 110
-shoes (i): 236 236 232; 22 22 24; 236 236 232; 120 120 124
+# Colours measured from the lobby photo (07, 5 Dec; video colours, so a little richer here), one look per member so
+# no two of the eight read alike (cast critique hunt 1: rows 1 and 4 were near twins): black hoodie and pale jeans;
+# green hoodie and cream trousers; cream jumper; pale blue jumper; navy fleece; grey jumper and brown trousers; a
+# light grey top; a dark shirt and black trousers.
+outfit (i): jumper 32 30 36, shirt 32 30 36, no tie; jumper 52 110 92, shirt 52 110 92, no tie; jumper 222 212 192, shirt 222 212 192, no tie; jumper 120 150 176, shirt 120 150 176, no tie; jumper 44 52 84, shirt 44 52 84, no tie; jumper 118 108 106, shirt 118 108 106, no tie; jumper 200 200 204, shirt 200 200 204, no tie; jumper 70 68 82, shirt 236 236 236, no tie
+# Hair one cut per member, matched to the body line so each reads clearly as a man or a woman at phone size (hunt 1:
+# "man or woman is not clear"; a long-haired man and a short-haired woman were the unclear ones):
+hair (i): short; long; receding; side; bob; crop; bun; curly
+trousers (i): 150 164 186; 226 216 200; 50 56 80; 90 104 140; 30 30 34; 82 60 52; 40 42 50; 26 26 30
+shoes (i): 236 236 232; 236 236 232; 22 22 24; 120 120 124; 236 236 232; 70 50 40; 22 22 24; 22 22 24

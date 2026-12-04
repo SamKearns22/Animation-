@@ -1,7 +1,76 @@
-{"round": 2, "stage": "cast", "panels": [
- {"img": "source/data/critique-src/huangderful/barlow.jpg", "is": "Senator Barlow, an INVENTED older US senator (no real person): tall, white hair combed to the side, navy suit, white shirt, red tie. Full body at five turns (front, three-quarter, side, three-quarter behind, behind). Flat cartoon house style, circle hands by design. He will be seen side-on and three-quarter at phone size, standing by a red-carpet boulevard, displeased. His dress must read as a Washington senator at a hearing (compare the hearing-room photos).", "parts": "AP", "refs": ["references/huangderful/hearing/02-news.png", "references/huangderful/hearing/05-news.jpg"], "closeups": false},
- {"img": "source/data/critique-src/huangderful/dunmore.jpg", "is": "Senator Dunmore, an INVENTED US senator (no real person): shorter and broad, grey hair thin on top, thin glasses, charcoal suit, pale blue shirt, purple tie. Full body at five turns. Flat cartoon house style, circle hands by design. Seen side-on and three-quarter at phone size.", "parts": "AP", "refs": ["references/huangderful/hearing/05-news.jpg", "references/huangderful/hearing/02-news.png"], "closeups": false},
- {"img": "source/data/critique-src/huangderful/whitcombe.jpg", "is": "Senator Whitcombe, an INVENTED older woman US senator (no real person): silver-white bob, black jacket over a white top, black trousers. Full body at five turns. Flat cartoon house style, circle hands by design. Must read clearly as an older woman and as a senator at phone size.", "parts": "AP", "refs": ["references/huangderful/hearing/05-news.jpg", "references/huangderful/hearing/02-news.png"], "closeups": false},
- {"img": "source/data/critique-src/huangderful/staff.jpg", "is": "Eight members of a crowd of INVENTED NVIDIA employees (no real faces), each at five turns: casual tech-office clothes from the news photos of the boss's return (dark hoodies and jumpers, a green and a cream jumper, pale and dark jeans, white or black trainers), a Santa Clara mix of people. Labels give each one's height. Each must read clearly as a man or a woman; the crowd should look varied and like the photos.", "parts": "AP", "refs": ["references/huangderful/lobby-return/07-news.png", "references/huangderful/lobby-return/04-news.png", "references/huangderful/lobby-return/06-news.png"], "closeups": false},
- {"img": "source/data/critique-src/huangderful/huang-hat.jpg", "is": "Jensen Huang (NVIDIA's boss, the film's lead, already approved from the front) wearing a Santa hat, at five turns: front, three-quarter, side, three-quarter behind, behind. NEW here: the hat seen from the side and from behind (it must sit snugly ON the head at every turn, the band low over the brow, the floppy tip and pompom falling behind the head when he is side-on). Silver swept hair, half-rim glasses, black leather jacket. He will skip side-on across the frame.", "parts": "AP", "refs": ["references/faces/huang/01-front-stanford2026.jpg", "references/faces/huang/03-threequarter-whitehouse2025.jpg"], "closeups": false}
-]}
+{
+ "round": 2,
+ "stage": "cast",
+ "panels": [
+  {
+   "img": "source/data/critique-src/huangderful/barlow.jpg",
+   "is": "Senator Barlow, an INVENTED older US senator (no real person): tall, white hair combed to the side, navy suit, white shirt, red tie. Full body at five turns (front, three-quarter, side, three-quarter behind, behind). Flat cartoon house style, circle hands by design. He will be seen side-on and three-quarter at phone size, standing by a red-carpet boulevard, displeased. His dress must read as a Washington senator at a hearing (compare the hearing-room photos).",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/hearing/02-news.png",
+    "references/huangderful/hearing/05-news.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/dunmore.jpg",
+   "is": "Senator Dunmore, an INVENTED US senator (no real person): shorter (1.68 m) and stout (Barlow is 1.84 m), grey hair thin on top, thin glasses, charcoal suit, pale blue shirt, purple tie. Full body at five turns. Flat cartoon house style, circle hands by design. Seen side-on and three-quarter at phone size.",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/hearing/05-news.jpg",
+    "references/huangderful/hearing/02-news.png"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/whitcombe.jpg",
+   "is": "Senator Whitcombe, an INVENTED older woman US senator (no real person): silver-white bob, an open black jacket over a plain white round-necked top with a fine chain (as the older woman senator in the hearing photo), black trousers. Full body at five turns. Flat cartoon house style, circle hands by design. Must read clearly as an older woman and as a senator at phone size.",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/hearing/05-news.jpg",
+    "references/huangderful/hearing/02-news.png"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/senators.jpg",
+   "is": "The three invented senators side by side at their true heights (Barlow 1.84 m, Dunmore 1.68 m, Whitcombe 1.66 m), front then side-on, to compare height, build and dress.",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/hearing/05-news.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/faces.jpg",
+   "is": "Close-ups at twice size of the heads and collars, front view: Barlow (white shirt, red tie), Dunmore (pale blue shirt, purple tie, thin glasses), Whitcombe (white round-necked top), and Jensen Huang in his Santa hat (half-rim glasses, black leather jacket with a stand collar).",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/hearing/05-news.jpg",
+    "references/faces/huang/01-front-stanford2026.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/staff.jpg",
+   "is": "Eight members of a crowd of INVENTED NVIDIA employees (no real faces), each at five turns, two members per row (left five, right five), in order: man, woman, man, man, woman, man, woman, man. Casual tech-office clothes from the news photos of the boss's return (black and green hoodies, cream, pale blue, grey jumpers, a navy fleece, a dark shirt; pale and dark jeans, cream trousers; white or dark trainers), a Santa Clara mix of people. Each must read clearly as a man or a woman, and no two should look alike.",
+   "parts": "AP",
+   "refs": [
+    "references/huangderful/lobby-return/07-news.png",
+    "references/huangderful/lobby-return/04-news.png",
+    "references/huangderful/lobby-return/06-news.png"
+   ],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/huangderful/huang-hat.jpg",
+   "is": "Jensen Huang (NVIDIA's boss, the film's lead, already approved from the front) wearing a Santa hat, at five turns: front, three-quarter, side, three-quarter behind, behind. NEW here: the hat seen from the side and from behind (it must sit snugly ON the head at every turn, the band low over the brow, the floppy tip and pompom falling behind the head when he is side-on). Silver swept hair, half-rim glasses, black leather jacket. He will skip side-on across the frame.",
+   "parts": "AP",
+   "refs": [
+    "references/faces/huang/01-front-stanford2026.jpg",
+    "references/faces/huang/03-threequarter-whitehouse2025.jpg"
+   ],
+   "closeups": false
+  }
+ ]
+}

@@ -3,56 +3,61 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## huangderful.py (392 lines)
+## huangderful.py (426 lines)
 - 36: CAST (data)
 - 37: CAM2 (data)
 - 38: BEAT (data)
 - 38: MOST (data)
 - 39: FONT (data)
-- 40: OPEN (data)
-- 41: END (data)
-- 43: DANCERS (data)
-- 47: PHASE (data)
-- 48: AMP (data)
-- 49: SWAY (data)
-- 50: SMILE (data)
-- 51: WATCH (data)
-- 53: `reach` Hand at `deg` from straight down, outward (90 level, 180 straight up), `r` units from the shoulder.
-- 58: `dancer_pose` A six-move Christmas routine, one move a bar (four beats), each dancer a touch off the beat and a touch bigger
-- 103: FACE_HUANG (data)
-- 104: CHEST (data)
-- 105: T0 (data)
-- 106: WALK (data)
-- 108: `_wide` A hand spec at `deg` from straight down, out to the side (90 level, 180 straight up), palm open.
-- 113: `_arm_track` (t, deg, r) keys for one arm: the whole first line, beat by beat.
-- 129: ARMS (data)
-- 131: `_deg_at` 
-- 138: `huang_state` (x, z, pose joints, mouth, extras) for Jensen Huang; None before he steps out.
-- 179: `santa_hat` A Santa hat measured from a real photo of a man wearing one (Sam, 4 Dec, note 16: two drawings were wrong). Wh
-- 212: `shadow` 
-- 216: `person_item` 
-- 245: `hook` 
-- 261: LINES (data)
-- 265: SHOW (data)
-- 266: LF (data)
-- 266: TF (data)
-- 268: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
-- 282: `post` 
-- 322: NAME (data)
-- 323: HAS (data)
-- 324: SHOTS (data)
-- 325: SHOT_CAST (data)
-- 326: DUR (data)
-- 326: BLACK_AT (data)
-- 327: HOOK (data)
-- 328: SHOT_MARKS (data)
-- 330: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
-- 346: KEEP_CLEAR (data)
-- 348: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
-- 356: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
-- 365: `caption_at` The sing-along words on screen at t (one line).
-- 371: `people_at` Where everyone stands at t (for the clip check): name, x, z.
-- 378: `clip_check` 
+- 40: _FD (data)
+- 41: TITLE_FONT (data)
+- 41: SUB_FONT (data)
+- 43: `mistletoe` A sprig of mistletoe for either end of the title: a short stem with pairs of rounded pale-green leaves in a fa
+- 69: OPEN (data)
+- 70: END (data)
+- 74: `_edge` 
+- 75: DANCERS (data)
+- 79: PHASE (data)
+- 80: AMP (data)
+- 81: SWAY (data)
+- 82: SMILE (data)
+- 83: WATCH (data)
+- 85: `reach` Hand at `deg` from straight down, outward (90 level, 180 straight up), `r` units from the shoulder.
+- 90: `dancer_pose` A six-move Christmas routine, one move a bar (four beats), each dancer a touch off the beat and a touch bigger
+- 135: FACE_HUANG (data)
+- 136: CHEST (data)
+- 137: T0 (data)
+- 138: WALK (data)
+- 140: `_wide` A hand spec at `deg` from straight down, out to the side (90 level, 180 straight up), palm open.
+- 145: `_arm_track` (t, deg, r) keys for one arm: the whole first line, beat by beat.
+- 161: ARMS (data)
+- 163: `_deg_at` 
+- 170: `huang_state` (x, z, pose joints, mouth, extras) for Jensen Huang; None before he steps out.
+- 211: `santa_prop` The Santa hat as a HEAD PROP (Sam, 4 Dec, note 16; the section-2 chat found the old one slid over his eyes whe
+- 241: `shadow` 
+- 245: `person_item` 
+- 274: `hook` 
+- 290: LINES (data)
+- 294: SHOW (data)
+- 295: LF (data)
+- 295: TF (data)
+- 297: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
+- 311: `post` 
+- 356: NAME (data)
+- 357: HAS (data)
+- 358: SHOTS (data)
+- 359: SHOT_CAST (data)
+- 360: DUR (data)
+- 360: BLACK_AT (data)
+- 361: HOOK (data)
+- 362: SHOT_MARKS (data)
+- 364: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
+- 380: KEEP_CLEAR (data)
+- 382: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
+- 390: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
+- 399: `caption_at` The sing-along words on screen at t (one line).
+- 405: `people_at` Where everyone stands at t (for the clip check): name, x, z.
+- 412: `clip_check` 
 
 ## huangderful-people.txt (11 people; a note on a person changes their lines)
 - 3: huang (Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad): head: house huang, hair back, look detail; outfit: jumper , shirt , no tie; extras: leather; trousers: ; shoes: ; body: , man
@@ -67,4 +72,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 80: whitcombe (Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers): body: , woman, build woman; skin: hair: bob, ; face: face_wide , chin_long , nose_long ; eyes: lips: brows: , width ; outfit: suit , shirt white, no tie, trousers , shoes
 - 87: staff (NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return): crowd: staff; count: ; mix: santaclara; hats: ; + i; body (i): , man; , woman; , man; , man; , woman; , man; , woman; , man; outfit (i): jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie; trousers (i): ; ; ; ; ; ; ; shoes (i): ; ; ;
 
-(The shared code this film uses, 344 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 345 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)

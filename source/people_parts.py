@@ -424,8 +424,7 @@ def _front_head(img, p, sp, t, hx, hy):
         pass
     elif fc['hair'] == 'bald':                                # shaved: a shine on the dome, dark short sides
         for sgn in (-1, 1):
-            side = [(sgn * (e + 0.015), 0.46), (sgn * (e + 0.02), 0.1), (sgn * (c + 0.01), -0.12),
-                    (sgn * (c - 0.04), -0.08), (sgn * (e - 0.03), 0.12), (sgn * (e - 0.02), 0.4)]
+            side = _bare_side(L, e, sgn)
             p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
         if bare_skull(fc):                                    # the shine where the lower dome turns over
             p.poly(oval(*f(0.1, SKULL_CROWN * 0.72), 15, 7, 16, -0.3), B.lt(skin, 1.18), None)
@@ -775,14 +774,23 @@ def shag_front(p, f, L, fc, hc):
     p.line(o + o[:1], INK, 2.4)
 
 
+def _bare_side(L, e, sgn):
+    """The hair at one side of a bald or thinning head, from the front (Sam, 5 Dec, note 26: it "rises too high by the
+    temples and looks like little devil horns": it ran up and IN over the temple to 0.16 above the forehead's top).
+    Measured (the real photo, McFadden; references/huangderful/hair-back/01 from behind): the side hair stops about
+    level with the top of the ear (the brow row) and lies along the head's edge; its top is rounded, never hooked in."""
+    bt = L['brow_y'] - 0.03
+    return [(sgn * (e + 0.02), 0.44), (sgn * (e + 0.03), bt + 0.08), (sgn * (e + 0.01), bt), (sgn * (e - 0.03), bt - 0.01),
+            (sgn * (e - 0.06), bt + 0.04), (sgn * (e - 0.04), 0.14), (sgn * (e - 0.02), 0.42)]
+
+
 def _hair_front(p, f, L, fc, hc, skin):
     """The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass,
     hair drawn back to the bun or a ponytail, a grey horseshoe round a bald crown (receding)."""
     e, c, st = L['fw'] * 0.5, L['fhw'] * 0.5, fc['hair']
     if st == 'receding':
         for sgn in (-1, 1):
-            side = [(sgn * (e + 0.02), 0.44), (sgn * (e + 0.03), 0.08), (sgn * (c + 0.02), -0.16),
-                    (sgn * (c - 0.06), -0.12), (sgn * (e - 0.03), 0.12), (sgn * (e - 0.02), 0.42)]
+            side = _bare_side(L, e, sgn)
             p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
         if bare_skull(fc):                                    # the crown's crease, moved down with the dome
             k = SKULL_CROWN / -0.42

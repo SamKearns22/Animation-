@@ -26,6 +26,11 @@ STYLES = {
     'crop': dict(hl=-0.06, prof=dict(hair_low=0.36, nape=0.62, volume=0.015)),
     'bald': dict(hl=None, prof=dict(hair_top=0.4, hair_top_back=0.44, hair_ragged=0.008, hair_low=0.66, nape=0.86)),   # chat 8 (Protest Tiers): the fringe
     # of hair runs down to the neck: ending above it read as a dark band like a blindfold
+    'receding': dict(hl=None, prof=dict(hair_top=0.24, hair_top_back=0.16, hair_ragged=0.025, hair_low=0.6, nape=0.72)),
+    # Huang-derful (5 Dec, cast critique hunt 1: Dunmore's back hair "reads as a grey beard"; it began at the ear lobes,
+    # 0.44). Measured from references/huangderful/hair-back/01 (a balding man from behind; ear top = brow row 0.265,
+    # ear foot = nose row 0.552): the fringe's top at the temples is level with the ear's top (0.24) and rises behind to
+    # 0.16; its foot, the nape line, at 0.72 (the photo's stubble edge). 'bald' (shaved) keeps its own low fringe.
     'bob': dict(hl=0.15, prof=dict(hair_low=0.9, nape=0.95, volume=0.07), long=1.1),
     'pony': dict(hl=-0.14, prof=dict(hair_low=0.44, nape=0.7, volume=0.02), pony=True),
     'curly': dict(hl=-0.08, prof=dict(hair_low=0.5, nape=0.74, volume=0.12), curls=True),
@@ -36,7 +41,7 @@ STYLES = {
     'wig': dict(hl=-0.2, prof=dict(hair_low=0.7, nape=0.82, volume=0.16), curls=True, rolls=True),   # chat 15:
 }   # the judge's white bench wig turned (the front's extra 'wig': rolled curls over the crown, a roll over each ear)
 TURNED = {'crop': 'crop', 'bald': 'bald', 'side': 'side', 'bob': 'bob', 'long': 'long', 'curly': 'curly',
-          'bun': 'knot', 'receding': 'bald', 'none': 'none', 'pony': 'pony', 'short': 'short',
+          'bun': 'knot', 'receding': 'receding', 'none': 'none', 'pony': 'pony', 'short': 'short',
           'shag': 'long'}   # shag (Milburn note 3) turns as long hair: front only so far   # kit hair -> from behind
 HIDES_EARS = ('bob', 'long', 'curly', 'wig', 'shag')       # hair over the ears: none drawn on top of it
 
@@ -59,12 +64,13 @@ def _cap(L, hl):
 def _crown(style):
     """The skull's crown: the hair's outer size (-0.42), or a bare skull's own lower dome (people_parts.TRUE_SKULL,
     Sam 16 Nov: bald heads 'massive and strange-looking'; turned with the front face's dome)."""
-    return PP.SKULL_CROWN if PP.TRUE_SKULL and style == 'bald' else -0.42
+    return PP.SKULL_CROWN if PP.TRUE_SKULL and style in ('bald', 'receding') else -0.42
 
 
 def _profile(style):
     st = STYLES[style]
-    return lambda L: TH.fitted(L, _crown(style), CHIN_V, **st['prof'])
+    return lambda L: TH.fitted(L, _crown(style), CHIN_V, dome=True, **st['prof'])   # dome: the measured round
+    # top of the head from behind (turnhead.DOME_K; Huang-derful, 5 Dec)
 
 
 LIFT = True     # turned heads lifted as the front is (GTA chat 10); kittest people_from_a_description sets it
@@ -120,6 +126,10 @@ def _hair(img, p, f, L, sp, look):
                 [(far[-1][0] + H * 0.06, end)]
             inner = [(far[-1][0] - H * 0.04, end)] + [(x - H * 0.04, y) for x, y, v in far[::-1]]
             p.poly(curve(outer + inner, 2), hc, INK, 2.4)
+    if abs((math.degrees(f.th) + 180) % 360 - 180) >= 120 and style not in ('bob', 'wig'):   # Huang-derful (5 Dec,
+        fronts = []   # cast critique hunt 1: every back view "a flat helmet block"): the front's hairline, carried round
+        # to the far side, drew its square cap through the back of the head; from behind only the back's own rings
+        # (the skull's round shape, measured) are seen
     mask = TH.hair(img, p, f, fronts, hc, prof)
     rng = np.random.default_rng(look['strand_seed'])
     yaw = math.degrees(f.th)
@@ -128,6 +138,12 @@ def _hair(img, p, f, L, sp, look):
     def strands(pen):                                          # the hair's fall: strokes down from the crown
         if own and fc['hair'] == 'crop':                       # a crop's own texture, not long strands
             PP.crop_front(pen, f, L, hc, fill=False)
+            return
+        if style == 'receding':                                # Huang-derful (5 Dec, critique hunts 1 AND 2: the
+            for k in range(46):                                # fringe behind "reads as a grey beard or mask"): short
+                x0 = bx + rng.uniform(-0.5, 0.5) * H               # combed strokes all over it, so it reads as hair
+                y0 = f.top + rng.uniform(0.12, 0.66) * H
+                pen.line([(x0, y0), (x0 + rng.uniform(-2, 2), y0 + 0.07 * H)], dk(hc, 0.7), 1.3)
             return
         for k in range(14 if not st.get('curls') else 0):
             u = rng.uniform(-0.42, 0.42)
