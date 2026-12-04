@@ -1592,78 +1592,83 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.71,
+   "cost": 1.28,
    "src": "estimate",
    "sid": "session_01J1JB7YmWYoiuzsm8sjcLsH",
-   "steps": 100,
-   "hist_k": 181,
+   "steps": 151,
+   "hist_k": 261,
    "kinds": {
     "film-file search": 12.0,
-    "tool search": 15.3,
-    "page.py": 0.6,
-    "routine": 0.7,
-    "renders": 3.0,
+    "tool search": 12.5,
+    "page.py": 0.4,
+    "routine": 0.5,
+    "renders": 3.1,
     "pictures": 11.8,
-    "app tools (chats, files sent)": 2.5,
-    "small shell commands (listing, moving, copying)": 2.5,
+    "app tools (chats, files sent)": 2.9,
+    "small shell commands (listing, moving, copying)": 1.8,
     "tool lookups": 0.1,
-    "running checks and tools": 1.7,
-    "Claude's words (thinking and writing)": 35.6,
-    "start-up reading": 12.0,
-    "messages and reminders": 2.3
+    "running checks and tools": 1.6,
+    "edit results": 1.0,
+    "reading kit code": 0.4,
+    "reading film code": 0.1,
+    "Claude's words (thinking and writing)": 38.6,
+    "start-up reading": 10.2,
+    "messages and reminders": 3.2
    },
    "calls": {
-    "film-file search": 24,
-    "tool search": 32,
+    "film-file search": 36,
+    "tool search": 46,
     "whole-file .py read": 0,
     "page.py": 1,
-    "routine": 2,
-    "renders": 5,
-    "pictures": 21,
-    "other": 28
+    "routine": 3,
+    "renders": 9,
+    "pictures": 32,
+    "other": 43
    },
    "split": {
-    "usd": 2.6049,
-    "total": 2.6049,
+    "usd": 4.7003,
+    "total": 4.7003,
     "floor_k": 42,
     "blocks": {
-     "Claude's words": 38.8,
-     "new writes": 21.4,
-     "carried history": 20.5,
-     "start-up floor": 19.3
+     "Claude's words": 34.9,
+     "carried history": 31.2,
+     "new writes": 18.6,
+     "start-up floor": 15.4
     },
     "origins": {
-     "Claude's words": 57.3,
-     "start-up floor": 19.3,
-     "result: pictures": 6.9,
-     "result: tool search": 5.5,
-     "result: film-file search": 3.9,
-     "messages and reminders": 3.7,
-     "result: other": 1.8,
-     "result: page.py": 0.8,
-     "result: renders": 0.5
+     "Claude's words": 58.2,
+     "start-up floor": 15.4,
+     "result: pictures": 8.2,
+     "result: tool search": 5.6,
+     "messages and reminders": 4.8,
+     "result: film-file search": 4.2,
+     "result: other": 2.1,
+     "result: page.py": 0.7,
+     "result: renders": 0.6,
+     "Claude's edits": 0.2
     },
     "named": {
      "thinking": 25.2,
-     "start-up reading (rules, tools, first files)": 19.3,
-     "writing code": 17.7,
-     "commands": 8.8,
-     "looking at pictures": 6.9,
-     "reading film code": 3.1,
-     "writing notes": 2.8,
+     "writing code": 19.6,
+     "start-up reading (rules, tools, first files)": 15.4,
+     "looking at pictures": 8.2,
+     "commands": 7.7,
+     "reading film code": 3.4,
+     "reading kit code": 2.7,
      "messages to Sam": 2.7,
-     "reading kit code": 2.5,
-     "running checks and tools": 1.4,
-     "app tools (chats, files sent)": 1.4,
-     "our hooks (start-up, checks after each step)": 1.3,
-     "the app's notices and reminders": 1.2,
-     "renders": 1.1,
+     "writing notes": 2.5,
+     "app tools (chats, files sent)": 1.7,
+     "our hooks (start-up, checks after each step)": 1.6,
+     "the app's notices and reminders": 1.5,
+     "running checks and tools": 1.3,
+     "renders": 1.0,
      "background-job notices": 1.0,
-     "reading notes": 1.0,
-     "start-up and handover tools": 0.8,
+     "reading notes": 0.8,
      "small shell commands (listing, moving, copying)": 0.8,
-     "reading guides": 0.5,
-     "messages from Sam": 0.2,
+     "messages from Sam": 0.7,
+     "start-up and handover tools": 0.7,
+     "helper and chat prompts": 0.7,
+     "reading guides": 0.6,
      "git and saving": 0.2
     },
     "leftover": 0.0
@@ -1673,26 +1678,28 @@
     "work_step": 3,
     "work_pct": 0.03,
     "reads": [],
-    "base_pct": 16.3
+    "base_pct": 13.7
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 4,
      "miss": 3,
-     "after show": 17
+     "after show": 29
     },
     "other": {
-     "other": 11,
+     "other": 19,
      "shared:toolhealth.py": 2,
      "film notes": 3,
      "shared:staging.py": 1,
      "shared:plainwords.py": 2,
-     "shared:nvidia_swoop.py": 8,
-     "shared:views.py": 1,
+     "shared:nvidia_swoop.py": 10,
+     "shared:views.py": 2,
      "shared:hat.py": 1,
-     "guides": 2,
-     "shared:notesteps.py": 1
+     "guides": 3,
+     "shared:notesteps.py": 1,
+     "shared:ad_vanced_notice_street.py": 1,
+     "shared:views_d.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -2200,6 +2207,1376 @@
       "rm -rf /tmp/w/cut3 && mkdir -p /tmp/w/cut3 && (nohup python3 source/huangderful.",
       "",
       31
+     ],
+     [
+      113,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      2597
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "git push -q -u origin claude/gifted-euler-pfutd8 2>&1|tail -2; git status -sb|he",
+      "",
+      68
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "/root/.claude/uploads/6fc5ed0a-67dd-513f-a228-a8c2604d8aaf/e36bc8a1-ScreenRecord",
+      "cd /tmp/w && ffprobe -v error -show_entries stream=width,height,r_frame_rate,dur",
+      "",
+      90
+     ],
+     [
+      124,
+      "film",
+      "after show",
+      "source/nvidia_swoop.py source/huangderful.py",
+      "def drift",
+      "",
+      3593
+     ],
+     [
+      125,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "sed -n 262,282p source/nvidia_swoop.py",
+      "",
+      1322
+     ],
+     [
+      126,
+      "film",
+      "after show",
+      "source/nvidia_swoop.py source/huangderful.py",
+      "^HFOV\\|^F *=\\|^W, *H\\|^W *=",
+      "",
+      1993
+     ],
+     [
+      127,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "(-4.5, 1.0\\|candy_cane(",
+      "",
+      269
+     ],
+     [
+      129,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "python3 - <<'E' p='source/huangderful.py' s=open(p).read() old=s[s.index(\"DANCER",
+      "",
+      1161
+     ],
+     [
+      130,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "for n in 90 200 250 360; do timeout 200 python3 source/huangderful.py /tmp/w/t2 ",
+      "",
+      44
+     ],
+     [
+      132,
+      "film",
+      "after show",
+      "source/nvidia_swoop.py source/huangderful.py",
+      "8.55",
+      "",
+      151
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "pop\\|flick\\|temporal",
+      "",
+      52
+     ],
+     [
+      140,
+      "film",
+      "after show",
+      "source/huangderful.py source/notesteps.py /home/user/Animation-/notes/huangderfu",
+      "rm -rf /tmp/w/cut4 && mkdir -p /tmp/w/cut4 && (nohup python3 source/huangderful.",
+      "",
+      188
+     ],
+     [
+      143,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Save logs\" && git push -q origin claude/gifted-eul",
+      "",
+      65
+     ],
+     [
+      144,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "christmas musical\\|HUANG-DERFUL\\|TF\\b\\|def title",
+      "",
+      1186
+     ],
+     [
+      145,
+      "film",
+      "after show",
+      "source/huangderful.py source/fonts source/*.py",
+      "PinyonScript",
+      "",
+      2467
+     ],
+     [
+      151,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "huangderful.py /tmp/w/cut4",
+      "",
+      8
+     ],
+     [
+      154,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Cursive title with mistletoe, soft fade-in\" && git",
+      "",
+      65
+     ],
+     [
+      156,
+      "other",
+      "other",
+      "notes/patches/huangderful-hat-and-long-boxes.patch",
+      "cd /tmp/w && python3 - <<'E' from PIL import Image s=Image.new('RGB',(1500,420))",
+      "",
+      3
+     ],
+     [
+      160,
+      "other",
+      "other",
+      "source/*.py",
+      "head_props\\|head_prop",
+      "",
+      1093
+     ],
+     [
+      161,
+      "other",
+      "shared:ad_vanced_notice_street.py",
+      "source/ad_vanced_notice_street.py source/views.py source/people_parts*.py",
+      "head_props",
+      "",
+      1416
+     ],
+     [
+      162,
+      "other",
+      "shared:views.py",
+      "source/views.py source/ad_vanced_notice_street.py source/views*.py source/people",
+      "def cap",
+      "",
+      2595
+     ],
+     [
+      163,
+      "other",
+      "other",
+      "",
+      ",fy-928*s, ",
+      "",
+      97
+     ],
+     [
+      164,
+      "other",
+      "shared:views_d.py",
+      "source/views*.py source/views_d.py",
+      "class .*Paint\\|    def poly\\|    def line\\|    def ellipse\\|    def circle\\|    ",
+      "",
+      1618
+     ],
+     [
+      165,
+      "film",
+      "after show",
+      "source/huangderful.py source/views_c.py",
+      "year",
+      "",
+      659
+     ],
+     [
+      166,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "sed -i 's/^ santa_hat() \\.\\.\\.\\./ santa_prop() ..../' source/huangderful.py && c",
+      "",
+      31
+     ],
+     [
+      168,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "python3 - <<'E' p='source/huangderful.py' s=open(p).read() old=\"crown = [P(-114,",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "549a5f1e",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.7,
+   "src": "estimate",
+   "sid": "session_01J1JB7YRhRr2Lt7nG8XTjX1",
+   "steps": 164,
+   "hist_k": 288,
+   "kinds": {
+    "film-file search": 5.2,
+    "tool search": 22.8,
+    "page.py": 1.0,
+    "renders": 3.0,
+    "pictures": 6.0,
+    "reading guides": 1.4,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 2.3,
+    "helper results": 0.4,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "reading notes": 0.7,
+    "Claude's words (thinking and writing)": 35.4,
+    "start-up reading": 15.6,
+    "messages and reminders": 4.8
+   },
+   "calls": {
+    "film-file search": 12,
+    "tool search": 88,
+    "whole-file .py read": 0,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 11,
+    "pictures": 19,
+    "other": 37
+   },
+   "split": {
+    "usd": 9.527,
+    "total": 9.527,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 42.2,
+     "new writes": 20.7,
+     "Claude's words": 20.5,
+     "start-up floor": 16.6
+    },
+    "origins": {
+     "Claude's words": 37.8,
+     "result: tool search": 20.2,
+     "start-up floor": 16.6,
+     "result: pictures": 8.0,
+     "result: other": 5.7,
+     "messages and reminders": 5.1,
+     "result: film-file search": 4.5,
+     "result: renders": 1.0,
+     "result: page.py": 1.0
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 16.6,
+     "thinking": 15.4,
+     "writing code": 11.2,
+     "looking at pictures": 8.0,
+     "commands": 7.9,
+     "reading kit code": 7.6,
+     "reading notes": 7.2,
+     "reading guides": 5.0,
+     "background-job notices": 3.2,
+     "start-up and handover tools": 3.2,
+     "reading film code": 2.6,
+     "app tools (chats, files sent)": 2.0,
+     "renders": 1.5,
+     "the app's notices and reminders": 1.5,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "messages to Sam": 1.1,
+     "writing notes": 1.1,
+     "helper and chat prompts": 1.0,
+     "tool lookups": 1.0,
+     "running checks and tools": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "git and saving": 0.3,
+     "helper results": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 61,
+    "work_pct": 0.77,
+    "reads": [
+     [
+      "notes/huangderful.md",
+      6.3,
+      0.231
+     ],
+     [
+      "guides/job-packs.md",
+      3.6,
+      0.13
+     ],
+     [
+      "source/huangderful.py",
+      3.6,
+      0.1096
+     ],
+     [
+      "guides/film-quality-rules.md",
+      3.2,
+      0.1085
+     ],
+     [
+      "guides/satire.md",
+      1.8,
+      0.0599
+     ],
+     [
+      "/tmp/w/v5/strip.jpg",
+      1.6,
+      0.0525
+     ],
+     [
+      "/tmp/w/refdl/sheet.jpg",
+      1.6,
+      0.0482
+     ],
+     [
+      "/tmp/w/fr/look.jpg",
+      1.6,
+      0.0462
+     ],
+     [
+      "/tmp/w/fr/head.jpg",
+      1.6,
+      0.0456
+     ],
+     [
+      "/tmp/w/v5/head.jpg",
+      1.6,
+      0.0451
+     ],
+     [
+      "/tmp/w/v5/heads.jpg",
+      1.6,
+      0.0445
+     ],
+     [
+      "source/people_hats.py",
+      1.2,
+      0.0324
+     ],
+     [
+      "source/staging.py",
+      0.9,
+      0.0292
+     ],
+     [
+      "story/huangderful-people.txt",
+      0.8,
+      0.0266
+     ],
+     [
+      "source/handover.py",
+      0.7,
+      0.0252
+     ],
+     [
+      "source/body.py",
+      0.9,
+      0.0237
+     ],
+     [
+      "source/views.py",
+      0.7,
+      0.023
+     ],
+     [
+      "source/nvidia_swoop.py",
+      0.4,
+      0.0125
+     ],
+     [
+      "source/views_d.py",
+      0.4,
+      0.012
+     ],
+     [
+      "story/huangderful-staging.txt",
+      0.2,
+      0.0086
+     ],
+     [
+      ".claude/hooks/setup.sh",
+      0.1,
+      0.0031
+     ]
+    ],
+    "base_pct": 13.1
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 4,
+     "miss": 4,
+     "after show": 4
+    },
+    "other": {
+     "other": 29,
+     "film notes": 5,
+     "shared:branches.py": 1,
+     "shared:handover.py": 4,
+     "guides": 7,
+     "shared:catalogue.py": 1,
+     "shared:nvidia_swoop.py": 8,
+     "shared:staging.py": 1,
+     "shared:people_hats.py": 1,
+     "shared:views_d.py": 1,
+     "shared:body.py": 1,
+     "shared:people.py": 14,
+     "shared:critique.py": 4,
+     "shared:people_parts.py": 4,
+     "shared:facehouse.py": 1,
+     "shared:faces.py": 1,
+     "shared:house_look.py": 2,
+     "shared:bodycheck.py": 1,
+     "shared:paperlook.py": 1,
+     "shared:plainwords.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch -a | head -20 && git log --oneline -3",
+      "",
+      1128
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -1; git log --onelin",
+      "",
+      402
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/huangderful.md guides/job-packs.md",
+      "Where things stand",
+      "",
+      125
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "head -60 notes/huangderful.md",
+      "",
+      6368
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "sed -n 60,163p notes/huangderful.md",
+      "",
+      18837
+     ],
+     [
+      6,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | tail -20; python3 source/branches.py 2>&1",
+      "",
+      2189
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "notes/*.md",
+      "wizardly-fermi\\|r16-floor-all",
+      "",
+      3388
+     ],
+     [
+      8,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 120 python3 source/handover.py start --film huangderful 2>&1 | head -60",
+      "",
+      343
+     ],
+     [
+      9,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 1535,1570p source/handover.py",
+      "",
+      2817
+     ],
+     [
+      10,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 200 python3 source/handover.py start session_01J1JB7YRhRr2Lt7nG8XTjX1 --",
+      "",
+      9810
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/huangderful.py source/nvidia_swoop.py",
+      "def \\|^[A-Z_]* = ",
+      "",
+      3066
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/huangderful.py story/huangderful-staging.txt",
+      "cat music/parody-chorus/choir-times.md; sed -n 250,262p source/huangderful.py; c",
+      "",
+      1947
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/logs/*.md source/*.py notes/*.md",
+      "ffmpeg",
+      "",
+      1730
+     ],
+     [
+      15,
+      "other",
+      "guides",
+      "",
+      "huang-derful-section1",
+      "",
+      503
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "v3\\|huang",
+      "",
+      1684
+     ],
+     [
+      17,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^## \\|^### ",
+      "",
+      639
+     ],
+     [
+      18,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 196,258p guides/film-quality-rules.md",
+      "",
+      5901
+     ],
+     [
+      19,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 13,29p guides/film-quality-rules.md; sed -n 122,148p guides/film-quality-",
+      "",
+      6859
+     ],
+     [
+      20,
+      "other",
+      "guides",
+      "source/*.py guides/satire.md",
+      "method table",
+      "",
+      657
+     ],
+     [
+      21,
+      "other",
+      "guides",
+      "guides/fix-pack.md guides/satire.md",
+      "method table",
+      "",
+      7137
+     ],
+     [
+      22,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "for q in \"skipping along merrily\" \"arm round another person's shoulders\" \"theatr",
+      "",
+      2508
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "story/huangderful-people.txt source/huangderful.py",
+      "cat story/huangderful-people.txt; sed -n 1,36p source/huangderful.py; sed -n 372",
+      "",
+      6398
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "source/huangderful.py source/views.py",
+      "sed -n 206,250p source/huangderful.py; sed -n 1,40p source/views.py | head -60",
+      "",
+      5640
+     ],
+     [
+      27,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "def lobby",
+      "",
+      1759
+     ],
+     [
+      36,
+      "other",
+      "shared:staging.py",
+      "source/staging.py",
+      "^$",
+      "",
+      3681
+     ],
+     [
+      38,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "^def \\|^[A-Z_0-9]* = ",
+      "",
+      2105
+     ],
+     [
+      39,
+      "film",
+      "miss",
+      "source/huangderful.py source/nvidia_swoop.py",
+      "sed -n 41,46p source/huangderful.py; sed -n 100,107p source/huangderful.py; sed ",
+      "",
+      3204
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/w/fr && cd /home/user/Animation- && cat > /tmp/claude-0/s/62128234",
+      "",
+      316
+     ],
+     [
+      41,
+      "other",
+      "other",
+      ".claude/hooks/setup.sh",
+      "pip install -q soundfile 2>&1 | tail -1; cat .claude/hooks/setup.sh 2>/dev/null ",
+      "",
+      400
+     ],
+     [
+      43,
+      "other",
+      "other",
+      ".claude/hooks/setup.sh",
+      "py_has\\|for m in",
+      "",
+      283
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "mkdir -p references/huangderful/lobby-return && for i in 1 2 3 4 5 6 7; do f=/tm",
+      "",
+      83
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "curl -s -m 30 -A \"AnimationRefBot/1.0 (research)\" \"https://commons.wikimedia.org",
+      "",
+      274
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "curl -s -m 30 \"https://api.openverse.org/v1/images/?q=senate%20committee%20heari",
+      "",
+      2611
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "cd /tmp/w/sen && file -b s*.jpg | cut -c1-50; head -c 300 s1.jpg; echo; curl -s ",
+      "",
+      267
+     ],
+     [
+      60,
+      "film",
+      "after show",
+      "source/huangderful.py",
+      "sed -n 138,205p source/huangderful.py",
+      "",
+      5152
+     ],
+     [
+      62,
+      "other",
+      "shared:people_hats.py",
+      "source/people_hats.py source/views*.py",
+      "HEAD_WEAR",
+      "",
+      2995
+     ],
+     [
+      63,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/*.py source/views_d source/people_hats.py",
+      "head_props",
+      "",
+      3539
+     ],
+     [
+      65,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "sed -n 71,130p source/body.py",
+      "",
+      3544
+     ],
+     [
+      66,
+      "film",
+      "miss",
+      "source/body.py source/huangderful.py",
+      "santa_hat\\|hat=",
+      "",
+      510
+     ],
+     [
+      67,
+      "film",
+      "miss",
+      "source/huangderful.py",
+      "year",
+      "",
+      598
+     ],
+     [
+      68,
+      "film",
+      "miss",
+      "source/huangderful.py",
+      "python3 - <<'EOF' p='source/huangderful.py'; s=open(p).read() s=s.replace(\" P = ",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 -c \" import sys; sys.path.insert(0,'source'); import people ",
+      "",
+      123
+     ],
+     [
+      73,
+      "other",
+      "film notes",
+      "story/huang-people.txt source/facehouse*.py",
+      "skin",
+      "",
+      153
+     ],
+     [
+      81,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "sed -n 135,172p source/nvidia_swoop.py; sed -n 193,201p source/nvidia_swoop.py",
+      "",
+      3450
+     ],
+     [
+      82,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "sort\\|depth",
+      "",
+      3065
+     ],
+     [
+      83,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "sed -n 404,470p source/nvidia_swoop.py",
+      "",
+      4319
+     ],
+     [
+      84,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "drift(",
+      "",
+      661
+     ],
+     [
+      85,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "\\",
+      "",
+      2774
+     ],
+     [
+      86,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py source/*.py",
+      "clip_near(",
+      "",
+      430
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/621282348117/scratchpad/popcheck.py <<'EOF' import sys; sy",
+      "",
+      31
+     ],
+     [
+      90,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1,60p source/people.py | head -70",
+      "",
+      6119
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/w/hear && cd /tmp/w/hear && i=0; for u in https://image.hkstandard",
+      "",
+      341
+     ],
+     [
+      95,
+      "other",
+      "shared:people.py",
+      "story/*people.txt source/people.py",
+      "^crowd:",
+      "",
+      336
+     ],
+     [
+      96,
+      "other",
+      "shared:people.py",
+      "story/brexit-is-done-people.txt source/people.py",
+      "sed -n 20,50p story/brexit-is-done-people.txt; sed -n 195,215p source/people.py",
+      "",
+      3338
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "source/people.py story/huangderful-people.txt",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() old=\" 'mixed': {\" new=\"",
+      "",
+      1167
+     ],
+     [
+      98,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "mkdir -p /tmp/w/cast && sed -n '/def sheet/,/^def /p' source/people.py | head -4",
+      "",
+      1920
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 -c \" import sys; sys.path.insert(0,'source'); import people ",
+      "",
+      31
+     ],
+     [
+      101,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def varied",
+      "",
+      2482
+     ],
+     [
+      102,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "'woman'",
+      "",
+      657
+     ],
+     [
+      103,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 520,540p source/people.py; sed -n 650,660p source/people.py",
+      "",
+      1578
+     ],
+     [
+      104,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "python3 - <<'EOF' p='source/people.py'; s=open(p).read() old=\"\"\" woman = r.rando",
+      "",
+      214
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "ls /tmp/w/cut | wc -l; timeout 600 python3 -c \" import sys; sys.path.insert(0,'s",
+      "",
+      16
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "timeout 300 python3 -c \" import sys; sys.path.insert(0,'source'); import people ",
+      "",
+      568
+     ],
+     [
+      108,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def crowd_person",
+      "",
+      34
+     ],
+     [
+      109,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "def crowd_person",
+      "",
+      3325
+     ],
+     [
+      110,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "_cache\\|lru_cache\\|pickle",
+      "",
+      228
+     ],
+     [
+      111,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "told",
+      "",
+      329
+     ],
+     [
+      112,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 446,470p source/people.py",
+      "",
+      1325
+     ],
+     [
+      113,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "POOL_SKINS = ",
+      "",
+      481
+     ],
+     [
+      115,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/ source/critique.py",
+      "\"stage\": \"cast\"",
+      "",
+      3448
+     ],
+     [
+      116,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/brexit-is-done/cast-spec.json source/critique.py",
+      "^PARTS",
+      "",
+      1520
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "source/data/critique-src/huangderful /home/user/Animation-/source/data/critique-",
+      "mkdir -p source/data/critique-src/huangderful && cat > /tmp/claude-0/s/621282348",
+      "",
+      31
+     ],
+     [
+      119,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/huangderful source/data/critique-src/huangderful/barlow",
+      ", ",
+      "",
+      431
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "ls /tmp/w/cut | wc -l; ls /tmp/w/cut | head -2; cat /tmp/w/render.log | tail -3;",
+      "",
+      611
+     ],
+     [
+      123,
+      "other",
+      "guides",
+      "notes/*.md guides/kit-catalogue.md guides/rule-history.md",
+      "bald",
+      "",
+      7772
+     ],
+     [
+      125,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/*.py",
+      "TRUE_SKULL\\|SKULL_CROWN\\|BARE",
+      "",
+      5921
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 -c \" import sys; sys.path.insert(0,'source'); import people,",
+      "",
+      12
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "ls references/faces/mcfadden references/faces/moran references/faces/butler 2>/d",
+      "",
+      241
+     ],
+     [
+      131,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py",
+      "def layout\\|'brow'\\|brow_v\\|'eye_v'\\|eye_y",
+      "",
+      314
+     ],
+     [
+      132,
+      "other",
+      "shared:people_parts.py",
+      "source/face_avg*.py source/faceavg*.py source/fa*.py source/people_parts.py",
+      "def layout\\|def outline_uv\\|'bv'\\|'ev'\\|eye_v\\|brow_row",
+      "",
+      619
+     ],
+     [
+      133,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "sed -n 148,190p source/faces.py; sed -n 348,360p source/faces.py",
+      "",
+      3247
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/621282348117/scratchpad/headmeasure.py <<'EOF' import sys;",
+      "",
+      161
+     ],
+     [
+      136,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py source/data/freeze/films.json sou",
+      "TRUE_SKULL",
+      "",
+      1107
+     ],
+     [
+      137,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "python3 - <<'EOF' p='source/people_parts.py'; s=open(p).read() old=\"\"\"# TRUE_SKU",
+      "",
+      122
+     ],
+     [
+      140,
+      "film",
+      "after show",
+      "notes/patches source/huangderful.py source/nvidia_swoop.py notes/patches/huangde",
+      "mkdir -p notes/patches && git diff source/huangderful.py source/nvidia_swoop.py ",
+      "",
+      3504
+     ],
+     [
+      141,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/huangderful/r2-p1",
+      "timeout 120 python3 source/critique.py record huangderful source/data/critique/h",
+      "",
+      562
+     ],
+     [
+      145,
+      "other",
+      "other",
+      "",
+      "sleep 30; cat /tmp/w/kitsaved.log | tail -3; git status --short",
+      "",
+      332
+     ],
+     [
+      146,
+      "other",
+      "other",
+      "",
+      "cat /tmp/w/kitsaved.log | tail -3; pgrep -f kitsaved | wc -l; git status --short",
+      "",
+      359
+     ],
+     [
+      147,
+      "film",
+      "after show",
+      "notes/huangderful.md notes/ledger notes/patches notes/sheets/huangderful-bald-he",
+      "git add -A notes/huangderful.md notes/ledger notes/patches notes/sheets/huangder",
+      "",
+      112
+     ],
+     [
+      151,
+      "other",
+      "other",
+      "source/fonts/DejaVuSans-Bold.ttf notes/sheets/huangderful-bald-heads.png notes/s",
+      "S=/tmp/claude-0/s/621282348117/scratchpad/headmeasure.py && sed -i \"s/ row.appen",
+      "",
+      75
+     ],
+     [
+      153,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "for_sam",
+      "",
+      665
+     ],
+     [
+      154,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py .claude/hooks/*.sh .claude/hooks/*.py",
+      "^def apply",
+      "",
+      843
+     ],
+     [
+      157,
+      "other",
+      "other",
+      "source/*.py",
+      "no paper look",
+      "",
+      365
+     ],
+     [
+      158,
+      "other",
+      "shared:bodycheck.py",
+      "source/bodycheck.py",
+      "no paper look",
+      "",
+      52
+     ],
+     [
+      159,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "sed -n 1,60p source/paperlook.py",
+      "",
+      2677
+     ],
+     [
+      164,
+      "other",
+      "other",
+      "",
+      "pgrep -f kitsaved | wc -l; tail -3 /tmp/w/kitsaved.log; git status --short | hea",
+      "",
+      184
+     ],
+     [
+      165,
+      "other",
+      "shared:handover.py",
+      "notes/sheets/huangderful-bald-heads.jpg notes/sheets/huangderful-bald-heads.png ",
+      "sed -i 's#sheet notes/sheets/huangderful-bald-heads.jpg sent#sheet notes/sheets/",
+      "",
+      701
+     ],
+     [
+      166,
+      "other",
+      "other",
+      "",
+      "handover.py end",
+      "",
+      34
+     ],
+     [
+      167,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git log --oneline -1 origin/claude/huangderful-nex",
+      "",
+      280
+     ],
+     [
+      170,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat >> /tmp/claude-0/s/621282348117/scratchpad/reply.txt <<'EOF' Checks: the end",
+      "",
+      16
      ]
     ]
    },
