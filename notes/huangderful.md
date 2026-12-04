@@ -9,6 +9,7 @@
   `pip install soundfile scipy`), render (`python3 source/huangderful.py /tmp/w/cut 30 12.3`, about 8 min, run in the
   background), join: `ffmpeg -y -framerate 30 -i /tmp/w/cut/f%05d.png -i music/parody-chorus/wonderful-time-parody-chorus.m4a -t 12.3 -af "afade=t=out:st=11.9:d=0.4" -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest animations/drafts/huang-derful-section1-v3.mp4`,
   send it to Sam with the reply drafted in "Reply for Sam" below. Then: staging (note 4 holds shot 1: `staging.py check huangderful`), rough.py sheet for the cast, cast-sheet critique (rule 89), pre-flight, animatic offer; then section 2 from the Plan pack.
+- **Sam's answers (4 Dec, after the clip):** next line has THREE senators (references only for how they dress, no copying their persons); camera follows Jensen sideways in one long move as he skips: YES. Not yet answered (my picks stand until he says otherwise): dancers' differences kept; employees invented (no real faces).
 - **Needs Sam:** the Hook Text (his, rule 75); questions in the latest reply.
 - **Read:** guides/job-packs.md Plan pack; guides/satire.md "The acting list"; guides/acting-set.md.
 - **Lost / Added:** porch roof shallower and lower (the big logo shows from the close camera); boulevard narrower (red 5.2 m); every dancer a "soft" (young) face.
