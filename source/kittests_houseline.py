@@ -243,13 +243,14 @@ def seated_r7_switch():
     import castsheet as CS
     import numpy as np
     ref = json.load(open(os.path.join(HERE, 'data', 'seated-legs-ref.json')))
-    off = [f for f in people.BEFORE_SEATED if people.seat_r7(f) and f != 'brexit-is-done']
+    import people_before as PB          # tool audit chat 4: posted films keep the old side in their own loader
+    off = [f for f in PB.BEFORE_SEATED if PB.seat_r7(f) and f != 'brexit-is-done']
     new_on = people.seat_r7('a-new-film')
-    cast, PP = CS._setup('brexit-is-done', None)
+    cast, PP = CS._setup('brexit-is-done', None, PB.load)
     want = set(people.SEAT_BODY['brexit-is-done'])
     marked = {w for w, sp in cast.items() if sp.get('seat_r7')}
     body = {w for w, sp in cast.items() if sp.get('seat_solid') == 'body'}
-    crowd_on = [w for w, d in people.crowds('brexit-is-done').items() if d.get('seat_r7')]
+    crowd_on = [w for w, d in PB.crowds('brexit-is-done').items() if d.get('seat_r7')]
     moved, changed = [], 0
     for key, h in ref.items():
         who, yaw = key.split()

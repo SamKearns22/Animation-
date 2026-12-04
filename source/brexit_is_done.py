@@ -217,7 +217,7 @@ EYE_Y = 700
 KEEP_CLEAR = [("the lead's face", lambda t: (FACE_X - 150, EYE_Y - 200, FACE_X + 150, EYE_Y + 220))]   # rule 75
 
 # ================================================================================================= people
-CAST = PK.install(PK.load(FILM))
+CAST = PK.install(__import__('people_before').load(FILM))
 FEET = 928.0                         # neck base to sole, person units
 
 

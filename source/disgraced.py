@@ -193,7 +193,7 @@ def _say(who, t):
 def _setup():
     if not _S:
         _S['B'], _S['H'] = C._setup()
-        _S['P'] = people.load(FILM)
+        _S['P'] = __import__('people_before').load(FILM)
         people.install(_S['P'])
         _S['D'] = PL.load(FILM)
     return _S

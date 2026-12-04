@@ -50,7 +50,7 @@ if __name__ == 'views_b': raise ImportError('views_b is part of views.py: import
 # units (1 unit = 1.5 mm): the bottom 12-13 cm behind the hip joints and 9 cm below them to the seat, spreading on the
 # seat to about 1.15 times the hip width; the thigh 18 cm across at its root, flattened on the seat, 10 cm at the knee (narrower than the calf below it, 11 cm).
 # On for every new film; off (the stopgap above: seat_bottom, knee_cap) for brexit-is-done and every film already
-# posted (people.BEFORE_SEATED), so their frames stay pixel for pixel.
+# posted (people_before.BEFORE_SEATED, finished films' own loader), so their frames stay pixel for pixel.
 SEATED_R7_VIEWS = ('front', 'three', 'side')
 R7 = dict(back=84.0, front=46.0, spread=64.0, drop=58.0, rise=70.0,      # the bottom: reach behind the hips, in front,
           thigh=(58.0, 46.0), knee=(33.0, 34.0), calf=37.0, ankle=26.0)  # past each hip joint, to the seat, its top;
@@ -335,7 +335,7 @@ def seated_lower(p, j, yaw, sp, order, top=None):
         raise ValueError(                                   # old style of drawing"): a hand-built spec fell through to
             'old flat seated legs refused: a new film sits on the solid body; set '   # these old legs with no warning.
             "seat_solid='body' (a person) or 'legs' (no torso), or seat_old=True for a posted film "
-            '(people.load stamps it for BEFORE_BODY films); kit catalogue, seated lower body')
+            '(people_before.load stamps it for finished films); kit catalogue, seated lower body')
     col = sp.get('trousers', (40, 40, 46))
     seat_y = _r7_seat(j)
     hulls = [_r7_hull(_r7_bottom(j, sp, seat_y), yaw)[0]]

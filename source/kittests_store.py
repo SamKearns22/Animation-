@@ -320,3 +320,85 @@ def flashes_same_as_prepper():
     """Tool audit stage 2 (3 Dec): Milburn's gunfire from the kit (flashes.py) is exactly Prepper's flash and tracer;
     one seed off is caught. In a fresh process: see fresh()."""
     return fresh('_flashes_same_as_prepper')
+
+
+FINISHED_OWN = ('brexit_is_done', 'disgraced')    # finished films' own files that freeze.FILM does not name
+ACTING_HOSTS_LEFT = {'milburn'}   # acting.FILMS' hosts for the posted Milburn, Open Wounds and Huwbris: their next
+#                                   home is each film's own file (tool audit chat 5); Blessed's went to the store
+
+
+def old_side_users(sources):
+    """{file: why} for code that loads people_before (the old sides of the people kit's switches) and is neither a
+    finished film's own file, a kit test, nor castsheet's self-test of Lucia (a posted film's saved example)."""
+    import freeze
+    out = {}
+    for name, src in sources.items():
+        if 'people_before' not in src or name in ('people_before', 'castsheet') or name.startswith('kittests'):
+            continue
+        loads = set()
+        for n in ast.walk(ast.parse(src)):
+            if isinstance(n, ast.Import):
+                loads |= {a.name for a in n.names}
+            elif isinstance(n, ast.ImportFrom) and n.module:
+                loads.add(n.module)
+            elif (isinstance(n, ast.Call) and getattr(n.func, 'id', getattr(n.func, 'attr', None)) == '__import__'
+                  and n.args and isinstance(n.args[0], ast.Constant)):
+                loads.add(str(n.args[0].value))
+        if 'people_before' not in loads:
+            continue
+        if freeze.FILM.match(name) or name.startswith(FINISHED_OWN):
+            continue
+        out[name] = 'loads people_before (the old way) but is not a finished film\'s own file'
+    return out
+
+
+@test
+def old_sides_only_for_finished_films():
+    """Tool audit chat 4 (3 Dec; Sam, 2 Dec: "ensure that all future films are not touching old ideas and old code"):
+    the people kit has one way. Its six old-or-new lists (BEFORE_DEFAULTS, _SEX, _SEATED, _BODY, _BOB, _POOL) and
+    acting's BEFORE_MOVES_KIT are gone from the kit; the old sides live in people_before.py, which only finished films'
+    own files load; the people, places and moves kits load no finished film's file (the Blessed bench is stored); a
+    new film's cast takes every new side. The fault this keeps out (a kit file or a new film loading the old way) is
+    caught when written into a kit file."""
+    import glob
+    import acting
+    import people
+    srcs = {os.path.basename(p)[:-3]: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(HERE, '*.py'))}
+    bad = []
+    left = [n for n in ('BEFORE_DEFAULTS', 'BEFORE_SEX', 'BEFORE_SEATED', 'BEFORE_BODY', 'BEFORE_BOB', 'BEFORE_POOL')
+            if hasattr(people, n)] + (['BEFORE_MOVES_KIT'] if hasattr(acting, 'BEFORE_MOVES_KIT') else [])
+    if left:
+        bad.append(f'old-or-new lists still in the kit: {left}')
+    users = old_side_users(srcs)
+    if users:
+        bad.append(f'the old way loaded by {sorted(users)}')
+    for kit in ('people', 'places', 'acting', 'catalogue', 'rough'):
+        films = film_loads(srcs[kit]) - (ACTING_HOSTS_LEFT if kit == 'acting' else set())
+        if films:
+            bad.append(f'{kit} loads finished films\' files: {sorted(films)}')
+    caught = old_side_users({'places': srcs['places'] + '\nimport people_before\n'})
+    if 'places' not in caught:
+        bad.append('a kit file loading the old way was not caught')
+    import tempfile
+    tmp = os.path.join(tempfile.mkdtemp(), 'new-people.txt')
+    open(tmp, 'w').write('# a: A\nbody: 1.70 m, woman\nskin: pale | hair: bob, 60 40 30\n# m: Marchers\ncrowd: m\nmix: london\n')
+    pf, people.people_file = people.people_file, lambda film: tmp
+    try:
+        a = people.load('a-new-film')['a']
+        m = people.crowds('a-new-film')['m']
+        try:
+            open(tmp, 'w').write('# b: B\nbody: 1.70 m\nskin: pale\n')
+            people.load('a-new-film')
+            said = False
+        except people.DescriptionError:
+            said = True
+    finally:
+        people.people_file = pf
+    new = dict(seat_r7=a.get('seat_r7'), body=a.get('seat_solid') == 'body', bob=a['kit_face'].get('hair_solid'),
+               pony=a.get('pony_edge'), crowd=all(m.get(k) for k in ('crowd_defaults', 'crowd_sex', 'crowd_pool',
+                                                                     'seat_r7')), sex_said=said)
+    if not all(new.values()):
+        bad.append(f'a new film missed a new side: {new}')
+    return not bad, '; '.join(bad) or (f'the kit has one way; the old way only in finished films\' own files; '
+                                        f'people, places, moves, catalogue and rough load no finished film; a new '
+                                        f'film: {new}')

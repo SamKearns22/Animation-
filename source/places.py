@@ -27,11 +27,9 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
           usual size; on NAME: drawn on, or in front of, that piece of the view (their overlap is meant, rule 83);
           any other param is the kind's own (places_parts.KINDS lists them); (NAME) names it for the checks
 
-    python3 source/places.py replicate FILM OUT_DIR   every view's finished painting beside the kit's, and the film's
-                                                      frames with the kit's places swapped in (0.05% is the bar)
     python3 source/places.py describe FILM            the film's places, as the page shows them
 
-Map: parse 60 | colours 175 | the camera and layers 195 | draw (Piece) 245 | boxes for the checks 380 | replicate 435 |
+Map: parse 60 | colours 175 | the camera and layers 195 | draw (Piece) 245 | boxes for the checks 380 |
      the catalogue tile (picture) 490 | lines for the page 505 | main 525
 """
 import math
@@ -611,86 +609,16 @@ def set_boxes(desc, offsets=None):
     return boxes, meant
 
 
-# ---------------------------------------------------------------------------------------------- replicate
-def _differ(a, b):
-    import numpy as np
-    A, Bm = np.asarray(a.convert('RGB'), np.int16), np.asarray(b.convert('RGB'), np.int16)
-    return float((np.abs(A - Bm).max(axis=2) > 24).mean() * 100)
-
-
-FRAMES = {'blessed': [(2.0, 'arrive'), (5.6, 'oath'), (8.6, 'jury'), (16.0, 'dock'), (20.5, 'van'), (24.0, 'escort'),
-                      (28.6, 'cot'), (33.0, 'phone'), (38.0, 'tvroom'), (41.0, 'tv'), (50.0, 'gates'),
-                      (60.5, 'gates2')]}
-
-
-def _film_sets(film):
-    if film == 'blessed':
-        import blessed_sets as ST
-        return ST
-    raise SystemExit(f'replicate: no sets module for {film}')
-
-
-def replicate(film, out_dir, views=None, frames=True):
-    """Each described view's finished painting (bare, no cast) beside the kit's, then the film's frames with the kit's
-    places swapped in. One labelled sheet; a score per picture (share of pixels that differ by more than 24 levels)."""
-    from PIL import Image, ImageDraw, ImageFont
-    ST = _film_sets(film)
-    desc = load(film)
-    views = views or [v for v in ST.VIEWS if v in desc['views'] or ST.view_cam(v)[0] in desc['views']]
-    os.makedirs(out_dir, exist_ok=True)
-    keep = {n: dict(getattr(ST, n)) for n in ('BACK', 'MID', 'FRONT')}
-    old = {v: ST.painting(v) for v in views}
-    olds = []
-    if frames:
-        import blessed as BL
-        fr = [(t, lab) for t, lab in FRAMES[film] if ST.view_cam(BL.VIEW[BL.shot_of(t)])[0] in desc['views']]
-        olds = [BL.frame_image(t) for t, _ in fr]
-    install(desc, ST)
-    keep_tv = getattr(ST, 'tv', None)
-    if 'tv' in desc['views'] and keep_tv is not None:      # the film's back() calls tv(img, cam, t, feed) directly
-        ST.tv = ST.BACK['tv']
-    try:
-        new = {v: ST.painting(v) for v in views}
-        news = [BL.frame_image(t) for t, _ in fr] if frames else []
-    finally:
-        for n, d in keep.items():
-            tab = getattr(ST, n)
-            tab.clear()
-            tab.update(d)
-        if keep_tv is not None:
-            ST.tv = keep_tv
-    pairs = [(f'{v} (painting)', old[v], new[v]) for v in views] + \
-            ([(f'{lab} {t:.1f}s (frame)', a, b) for (t, lab), a, b in zip(fr, olds, news)] if frames else [])
-    font = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 22)
-    tw, th = 270, 480
-    cols = 3
-    rows = (len(pairs) + cols - 1) // cols
-    sheet = Image.new('RGB', (cols * (2 * tw + 20) + 10, rows * (th + 40) + 10), (232, 228, 222))
-    d = ImageDraw.Draw(sheet)
-    scores = []
-    for i, (label, a, b) in enumerate(pairs):
-        s = _differ(a, b)
-        scores.append((label, s))
-        x, y = 10 + (i % cols) * (2 * tw + 20), 10 + (i // cols) * (th + 40)
-        for k, im in enumerate((a, b)):
-            sheet.paste(im.convert('RGB').resize((tw, th)), (x + k * tw, y + 34))
-        d.text((x + 4, y + 6), f'{label}: finished | kit {s:.2f}%', font=font, fill=(30, 30, 30))
-    out = os.path.join(out_dir, f'{film}-places-replicate.jpg')
-    sheet.save(out, quality=86)
-    return out, scores
-
-
+# ---------------------------------------------------------------------------------------------- the catalogue tile
 def picture(view, film='blessed'):
-    """One view painted by the kit alone (no cast): the catalogue's tile (catalogue.py)."""
-    ST = _film_sets(film)
-    keep = {n: dict(getattr(ST, n)) for n in ('BACK', 'MID', 'FRONT')}
-    install(load(film), ST)
-    try:
-        return ST.painting(view)
-    finally:
-        for n, d in keep.items():
-            getattr(ST, n).clear()
-            getattr(ST, n).update(d)
+    """One view painted by the kit alone from the film's places file (no cast, no film code): every layer far to near
+    through the engine's camera at zoom 1 (the catalogue's tile; rough.py's place tile). Tool audit chat 4 (3 Dec):
+    until then it painted through the finished film's own sets file (Blessed's), so a film with no code had none."""
+    import body as B
+    desc = load(film)
+    img = B.canvas((0, 0, 0))
+    paint_with(img, desc, view, B.Cam(1.0), 0.0, [], layers=('back', 'mid', 'front'))
+    return img
 
 
 # ---------------------------------------------------------------------------------------------- lines for the page
@@ -718,12 +646,7 @@ def lines(film):
 
 def main(argv):
     cmd = argv[0]
-    if cmd == 'replicate':
-        out, scores = replicate(argv[1], argv[2], frames='--no-frames' not in argv)
-        for label, s in scores:
-            print(f'{label:34s} {s:6.3f}%{"   FAIL" if s > 0.05 else ""}')
-        print(out)
-    elif cmd == 'describe':
+    if cmd == 'describe':
         print('\n'.join(f'{n}: {s}' for n, s in lines(argv[1])))
     else:
         raise SystemExit(__doc__)

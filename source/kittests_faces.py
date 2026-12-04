@@ -714,16 +714,18 @@ def turned_eyes_on_target():
 def new_film_on_sitting_body():
     """Disgraced (Sam, 29 Nov, on the knee lumps: "The sitting issue shouldn't be there -- that's why we have the
     sitting kit"): a new film's named people sit on the sitting kit's body tool (seat_solid 'body') from the start;
-    films with a people file before 29 Nov keep theirs. Fails when Disgraced is treated as an old film (as it was)."""
+    films with a people file before 29 Nov keep theirs. Fails when Disgraced is treated as an old film (as it was).
+    Tool audit chat 4 (3 Dec): the old side is only in the finished films' own loader (people_before.py)."""
     import people
+    import people_before as PB
     now = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
-    keep = people.BEFORE_BODY
-    people.BEFORE_BODY = keep + ('disgraced',)
+    keep = PB.BEFORE_BODY
+    PB.BEFORE_BODY = keep + ('disgraced',)
     try:
-        old = {w: sp.get('seat_solid') for w, sp in people.load('disgraced').items()}
+        old = {w: sp.get('seat_solid') for w, sp in PB.load('disgraced').items()}
     finally:
-        people.BEFORE_BODY = keep
-    mil = {w: sp.get('seat_solid') for w, sp in people.load('milburn').items()}
+        PB.BEFORE_BODY = keep
+    mil = {w: sp.get('seat_solid') for w, sp in PB.load('milburn').items()}
     ok = set(now.values()) == {'body'} and set(old.values()) == {None} and set(mil.values()) == {None}
     return ok, f'Disgraced now {now}; as an old film {old}; Milburn (posted) {set(mil.values())}'
 

@@ -611,7 +611,7 @@ def cast_reach(R):
     gaps = []
     for film in R.films:
         p = os.path.join(ROOT, 'story', f'{film}-people.txt')
-        if film in getattr(people, 'BEFORE_SEX', ()) or not os.path.exists(p):
+        if not os.path.exists(p) or people.old_cast(film):
             continue
         txt = open(p, encoding='utf-8').read()
         for who, blk in re.findall(r'^#\s*(\w+):[^\n]*\n(.*?)(?=^#\s*\w+:|\Z)', txt, re.M | re.S):

@@ -41,13 +41,13 @@ class EdgeFault(Exception):
 
 
 # ---------------------------------------------------------------------------------------------- drawing
-def _setup(film, who):
+def _setup(film, who, load=None):
     import people
     import people_parts as PP
     from satire_style import install_circle_hands
     B = PP.B
     install_circle_hands(B)
-    cast = people.load(film)
+    cast = (load or people.load)(film)
     if who:
         cast = {k: v for k, v in cast.items() if k in who}
     cast = people.install(dict(cast))
@@ -1057,7 +1057,7 @@ def build_selftest():
     got = crotch_faults('brexit-is-done', cast={w: cast[w] for w in ('kemi', 'may', 'blair')})
     print('PASS' if not got else 'FAIL', 'the cast now: no line up from the crotch', '|', (got or ['-'])[0][:110])
     ok &= not got
-    gta, _ = _setup('grand-theft-autism', ['lucia'])
+    gta, _ = _setup('grand-theft-autism', ['lucia'], __import__('people_before').load)   # finished: as posted
     lu = dict(gta['lucia'], sex='woman')
     got = [g for g in build_faults('grand-theft-autism', cast={'lucia': lu}, measured={'lucia': {'approved': 'GTA, '
            '20 Nov: measured from the game\'s art', 'figure': 'woman'}})]
