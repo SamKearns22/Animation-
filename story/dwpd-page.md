@@ -117,59 +117,59 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 766: `soundtrack` 
 - 807: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
 
-## dwpd_note.py (468 lines)
-- 47: DROOP (data)
-- 48: PAPER (data)
-- 49: WRITING (data)
-- 50: LAP_AT (data)
-- 53: `unit` 
-- 59: `her_dir` Her direction in the screen's character frame (x across, z forward), level.
-- 68: `lap_quad` The note lying on his lap (character frame): its long side forward along the thighs.
-- 81: THIGH_HALF (data)
-- 84: `held_quad` The note in his two hands (character frame): its near corners at the hands, out towards her and drooping.
-- 100: `blend_quads` 
-- 105: `draw_px` The sheet as a picture quad (near-left, near-right, far-right, far-left): paper, ink edge, and a few lines of
-- 127: `rig_px` A character-frame quad to picture points by the screen's own projection.
-- 134: DESK_AT (data)
-- 135: FINGER (data)
-- 138: `desk_quad_world` The note lying on the desk, its long side across the desk (towards her side), near edge towards him.
-- 152: `_world_to_char` A world point to the screen's character frame, placed so the screen's own (flat) projection draws it where the
-- 171: `_uses` 
-- 175: `set_pick` The far hand's reach to the note on the desk (dwp_screen.PICK), solved so the drawn hand covers the note's
-- 191: `_m_per_unit` 
-- 196: `state` ('desk' | 'hook' | None, the note's picture quad) at t.
-- 238: CORNER (data)
-- 239: REACH_IN (data)
-- 240: HAND_BIN_Y (data)
-- 241: BACK_AT (data)
-- 242: BACK_FOR (data)
-- 243: ARC (data)
-- 244: HOLD_3D (data)
-- 245: WIND_3D (data)
-- 247: DROOP_SHARE (data)
-- 248: DROOP_DIR (data)
-- 249: WIND_UP (data)
-- 250: WIND_AT (data)
-- 251: WHIP (data)
-- 252: FLIGHT (data)
-- 253: _C (data)
-- 254: CLIP (data)
-- 257: `_corner_px` 
-- 268: `_bin` 
-- 276: `_pt` (picture point, picture dots per metre) of a point given as (forward, right, height) from her chair.
-- 283: `_ease` 
-- 288: ACTUAL (data)
-- 291: `hold_at` Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point
-- 299: `_c0` 
-- 307: `hand_at` Where her fist is, as a picture point, while the sheet is hers: back with her as she sits back, still while
-- 335: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
-- 349: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
-- 362: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
-- 377: `draw_streak` Speed lines behind the ball, from where it was a moment ago (the whip and the flight are a drawing or two).
-- 393: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
-- 411: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
-- 426: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
-- 440: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe
+## dwpd_note.py (476 lines)
+- 55: DROOP (data)
+- 56: PAPER (data)
+- 57: WRITING (data)
+- 58: LAP_AT (data)
+- 61: `unit` 
+- 67: `her_dir` Her direction in the screen's character frame (x across, z forward), level.
+- 76: `lap_quad` The note lying on his lap (character frame): its long side forward along the thighs.
+- 89: THIGH_HALF (data)
+- 92: `held_quad` The note in his two hands (character frame): its near corners at the hands, out towards her and drooping.
+- 108: `blend_quads` 
+- 113: `draw_px` The sheet as a picture quad (near-left, near-right, far-right, far-left): paper, ink edge, and a few lines of
+- 135: `rig_px` A character-frame quad to picture points by the screen's own projection.
+- 142: DESK_AT (data)
+- 143: FINGER (data)
+- 146: `desk_quad_world` The note lying on the desk, its long side across the desk (towards her side), near edge towards him.
+- 160: `_world_to_char` A world point to the screen's character frame, placed so the screen's own (flat) projection draws it where the
+- 179: `_uses` 
+- 183: `set_pick` The far hand's reach to the note on the desk (dwp_screen.PICK), solved so the drawn hand covers the note's
+- 199: `_m_per_unit` 
+- 204: `state` ('desk' | 'hook' | None, the note's picture quad) at t.
+- 246: CORNER (data)
+- 247: REACH_IN (data)
+- 248: HAND_BIN_Y (data)
+- 249: BACK_AT (data)
+- 250: BACK_FOR (data)
+- 251: ARC (data)
+- 252: HOLD_3D (data)
+- 253: WIND_3D (data)
+- 255: DROOP_SHARE (data)
+- 256: DROOP_DIR (data)
+- 257: WIND_UP (data)
+- 258: WIND_AT (data)
+- 259: WHIP (data)
+- 260: FLIGHT (data)
+- 261: _C (data)
+- 262: CLIP (data)
+- 265: `_corner_px` 
+- 276: `_bin` 
+- 284: `_pt` (picture point, picture dots per metre) of a point given as (forward, right, height) from her chair.
+- 291: `_ease` 
+- 296: ACTUAL (data)
+- 299: `hold_at` Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point
+- 307: `_c0` 
+- 315: `hand_at` Where her fist is, as a picture point, while the sheet is hers: back with her as she sits back, still while
+- 343: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
+- 357: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
+- 370: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
+- 385: `draw_streak` Speed lines behind the ball, from where it was a moment ago (the whip and the flight are a drawing or two).
+- 401: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
+- 419: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
+- 434: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
+- 448: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe
 
 ## dwpd_plan.py (119 lines)
 - 16: CEIL (data)
@@ -230,4 +230,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 ## dwpd-people.txt (1 people; a note on a person changes their lines)
 - 1: coach (The work coach (Sam, Nov: middle-aged white woman, jobsworth, bored and disengaged, going rote through the script, barely acknowledging the person in front of her). Invented. About (Sam, Dec: "make her sort of mid s"): a glossy brown bob, a plain office blouse under a navy jumper, a lanyard.): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bob, ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low +, brow_high -, mouth_wide -; eyes: lips: brows: , width , thick ; lashes: lid; soft; rest smile: ; outfit: jumper , shirt , no tie, open collar, trousers , shoes ; extras: lanyard
 
-(The shared code this film uses, 335 files, is mapped in story/dwpd-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 338 files, is mapped in story/dwpd-page-shared.md: show and find search it too; do not read it whole.)

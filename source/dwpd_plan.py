@@ -110,10 +110,14 @@ SCREEN_ONE = _single(SCREEN_AT, SCREEN_FACING + 18, 1.7, 1.0, 0.8, 1350,
                      'screen single: the page front on, turned a little to screen right, towards her')
 SCREEN_CLOSE = _single(SCREEN_AT, SCREEN_FACING + 18, 1.3, 1.02, 0.92, 1420,
                        'screen close-up (line 8, the sad beat): the page fills the frame, turned towards her')
-CAMS = {'two': TWO, 'coach': COACH_ONE, 'screen': SCREEN_ONE, 'screen close': SCREEN_CLOSE,
+COACH_CLOSE = _single(COACH_AT, COACH_FACING, 3.2, 1.3, 1.24, 6400,
+                      "coach close-up (Sam, 4 Dec, note 1 on animatic 3: the opening shot cuts to her as she starts "
+                      'line 1 and back to the two-shot half way through it): her own camera, on her facing line, '
+                      'the long lens closer in, head and shoulders; 5600 showed her two hands as round blobs on the bottom edge')
+CAMS = {'two': TWO, 'coach': COACH_ONE, 'coach close': COACH_CLOSE, 'screen': SCREEN_ONE, 'screen close': SCREEN_CLOSE,
         1: TWO, '1b': TWO, 9: TWO, 2: COACH_ONE, 4: COACH_ONE, 6: COACH_ONE, 8: COACH_ONE, 3: SCREEN_ONE,
         5: SCREEN_ONE, 7: SCREEN_CLOSE}
-SHOT_MARKS = {'two': ['coach', 'screen'], 'coach': ['coach'], 'screen': ['screen'], 'screen close': ['screen']}
+SHOT_MARKS = {'two': ['coach', 'screen'], 'coach': ['coach'], 'coach close': ['coach'], 'screen': ['screen'], 'screen close': ['screen']}
 THREE_QUARTER_OK = [('two', who, "Sam's staging (2 Dec, picture 03): both three-quarter, turned towards each other")
                     for who in ('coach', 'screen')]
 GROUPS = {}

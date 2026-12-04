@@ -14,6 +14,11 @@
      (Screen_4 words file); lean to upright (about 0) on "wait", then a little forward on "You have cookies?";
      arms sinking a bit stays unless it fights this.)
   Then: the stray patch on her hair at 47.5-48.0 s (below). Then animatic 4 to Sam.
+- **Chat 14, note 1 built:** shot 1 is now three: two-shot to 0.61 s, her close-up ('coach close': her own camera,
+  long lens closer, head and shoulders) to 2.21 s (just before "and"), two-shot again. To check in the full-size
+  frames before animatic 4: on "disabled" (1.83-2.25 s) her one visible eye seemed to look screen-RIGHT, but he is far
+  screen-left from this camera; if so the glance must turn towards him (the singles may share it: shot 8's look on
+  "Mr .Gov"). Step limit hit before a clean crop of her eyes.
 - **Next (chat 14, Build, Opus high):** the three notes above, the hair patch, animatic 4.
 - Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
