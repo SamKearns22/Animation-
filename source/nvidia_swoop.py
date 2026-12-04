@@ -232,7 +232,7 @@ def sign():
     S += box(sx - 5, sx + 5, 1.0, 6.2, sz - .45, sz + .45, (16, 16, 16), (248, 250, 253))
     S.append(("logo", [(sx - 4.6, 5.9, sz + .46), (sx + 4.6, 5.9, sz + .46), (sx + 4.6, 1.3, sz + .46), (sx - 4.6, 1.3, sz + .46)]))
     S.append(tinsel((sx - 5, 1.0, sz + .5), (sx + 5, 1.0, sz + .5), -.5, (40, 160, 80), 18, thick=4))
-    S += drift(sx - 6.0, sz + .6, 3.2, 1.5)          # (its right-hand drift lay across the boulevard: Sam, keep it clear)
+    # (the drift that lay here, left of the sign, made way for the snowwoman: Sam, 5 Dec)
     # one neat Santa hat over the sign's top right corner (Sam, 5 Dec: the old bow, hat and top tinsel were deleted)
     cx, cz = sx + 5.0, sz                                   # the corner
     for i in range(7):                                      # fluffy fur band: a row of soft balls over the corner, not a box
@@ -255,8 +255,8 @@ def decor():
         S.append(("ring", np.array([x, 3.1, .12]), (28, 130, 60), .6)); S.append(("ball", np.array([x, 2.45, .16]), (205, 28, 40), .16))
     for x in (-6.9, 6.9):
         S.append(tinsel((x + .5, 4.9, 1.55), (x - .5, .5, 1.55), 0, (210, 40, 50), 20, thick=5))
-    for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-13, 30), (13, 30), (-13, 46), (13, 46)):
-        S += tree(x, z, 6.5 if abs(x) < 20 or z > 20 else 8.0)
+    for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8)):
+        S += tree(x, z, 6.5 if abs(x) < 20 else 8.0)
     # the drifts lie in front of the bushes and palms at the foot of the glass, never on them (note 24: set_clashes)
     S += drift(-12.8, 4.2, 6, 1.6) + drift(12.8, 4.2, 6, 1.6) + drift(-26, 4.2, 8, 2.0) + drift(26, 4.2, 8, 2.0)
     return S
@@ -277,6 +277,20 @@ def present(x, z, w, h, c, rib=(250, 214, 80), y0=0.0):
     S += box(x - w / 2 - .01, x + w / 2 + .01, y0 + h * .45, y0 + h * .45 + .16, z - .1, z + .1, rib)
     S += box(x - .22, x + .22, y0 + h, y0 + h + .22, z - .05, z + .05, rib)
     return S
+def glade(cx, cz, r=4.4, n=8):
+    """A pleasant ring of small trees round a snowman and a heap of presents (Sam, 5 Dec: the forecourt was too busy). The
+    ring is open towards the path and the camera, so the glade can be seen into; the snowman stands in the middle and the
+    heap of presents lies towards the opening."""
+    S = []
+    gap = 1 if cx < 0 else 3                                  # which tree is left out: the one facing the path and the camera
+    ga = 2 * math.pi * gap / n; gx, gz = math.cos(ga), math.sin(ga)
+    for k in range(n):
+        if k == gap: continue
+        a = 2 * math.pi * k / n
+        S += tree(cx + r * math.cos(a), cz + r * math.sin(a), 5.2)
+    S += tree_pile(cx + gx * 1.7, cz + gz * 1.7, 1 if cx < 0 else -1)
+    S += snowman(cx - gx * .6, cz - gz * .6)
+    return S
 def tree_pile(x, z, flip):
     """Presents heaped at the foot of a tree: a big one, a medium one beside it, a small one on top (a deliberate group)."""
     f = flip
@@ -289,6 +303,22 @@ def snowman(x, z):
     S.append(("dot", np.array([x, 2.55, z + .42]), (255, 140, 40), .08)); S.append(("dot", np.array([x - .15, 2.7, z + .42]), (20, 20, 20), .05)); S.append(("dot", np.array([x + .15, 2.7, z + .42]), (20, 20, 20), .05))
     for k in range(3): S.append(("dot", np.array([x, 1.9 - k * .35, z + .58 - k * .04]), (20, 20, 20), .06))
     return S
+def snowwoman(x, z):
+    """A snowwoman: the same three soft balls, a wide-brimmed hat with a flower, a green scarf, long lashes and a red smile."""
+    W = (248, 250, 253)
+    S = [("ball", np.array([x, .75, z]), W, .8), ("ball", np.array([x, 1.75, z]), W, .6), ("ball", np.array([x, 2.55, z]), W, .42)]
+    S += box(x - .62, x + .62, 2.92, 2.99, z - .62, z + .62, (150, 40, 90)); S += box(x - .3, x + .3, 2.99, 3.35, z - .3, z + .3, (150, 40, 90))
+    S += box(x - .31, x + .31, 3.0, 3.1, z - .31, z + .31, (250, 214, 80))
+    S.append(("dot", np.array([x + .3, 3.3, z + .3]), (255, 255, 255), .12)); S.append(("dot", np.array([x + .3, 3.3, z + .3]), (255, 120, 160), .06))
+    S += box(x - .46, x + .46, 2.1, 2.3, z + .2, z + .45, (40, 160, 80))
+    S.append(("dot", np.array([x, 2.55, z + .42]), (255, 140, 40), .08))
+    for dx in (-.15, .15):
+        S.append(("dot", np.array([x + dx, 2.7, z + .42]), (20, 20, 20), .05))
+        S.append(tinsel((x + dx - .06, 2.75, z + .43), (x + dx + .06, 2.82, z + .43), 0, (20, 20, 20), 2, thick=2))
+    for k in range(5):
+        u = (k - 2) * .09; S.append(("dot", np.array([x + u, 2.4 - .025 * (2 - abs(k - 2)) * 0 - .03 * abs(k - 2), z + .42]), (200, 30, 50), .035))
+    for k in range(3): S.append(("dot", np.array([x, 1.9 - k * .35, z + .58 - k * .04]), (205, 28, 40), .06))
+    return S
 def lamp_post(x, z):
     S = box(x - .1, x + .1, 0, 4.6, z - .1, z + .1, (44, 48, 54))
     S.append(("ball", np.array([x, 4.9, z]), (255, 236, 160), .35))
@@ -300,6 +330,7 @@ def more_decor():
     S = []
     S += candy_cane(-4.5, 1.0, 2.8, 1) + candy_cane(4.5, 1.0, 2.8, -1)   # a matched pair framing the doors (Sam: placed strangely)
     for z in range(10, 60, 8):
+        if z == 26: continue                       # none in front of the NVIDIA sign, nor opposite it (Sam, 5 Dec)
         S += lamp_post(-7.4, z); S += lamp_post(7.4, z)
     # fairy lights round every window pane edge
     for i in range(-10, 10):
@@ -317,8 +348,8 @@ def more_decor():
         S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
     # giant wreath and bow over the door
     S.append(("ring", np.array([0, 4.2, .12]), (28, 130, 60), .7)); S.append(("ball", np.array([0, 3.5, .2]), (205, 28, 40), .18))
-    S += tree_pile(-14, 7.0, 1) + tree_pile(14, 7.0, -1)       # one matched group each side: tree, its heap of presents, a snowman toward the path
-    S += snowman(-10.8, 8.6) + snowman(10.8, 8.6)
+    S += snowwoman(-16.8, 23.2)                    # beside the NVIDIA sign, on its left (Sam, 5 Dec)
+    S += glade(-18.5, 33.0) + glade(18.5, 33.0)       # one matched glade each side: a ring of trees round a snowman and a heap of presents
     for x in (-2.4, 2.4):                          # trees at the door edge
         pass
     return S
@@ -714,11 +745,7 @@ def world2():
     for i, x in enumerate(range(-76, 80, 7)):
         if abs(x) < 5: continue
         S += bush(x, 1.7, 1.5, 1.2, i)              # clear of the stone ledge (to z 0.6) by its own round width (note 24)
-    for i, (x, z) in enumerate([(-15, 30), (-18, 34), (-13, 38), (-20, 41), (-16, 44), (-11, 33), (-24, 36)]):
-        S += tree(x, z, 5.5 + (i % 3))
-    for (x, z, w, h, c) in [(-12, 27, 1.4, 1.1, (205, 28, 40)), (-10.2, 27.6, 1.0, .9, (40, 130, 200)), (-11.2, 26.2, .8, 1.5, (40, 160, 80)), (-22, 30, 1.5, 1.2, (230, 190, 60)), (-20, 31, 1.0, 1.0, (205, 28, 40))]:
-        S += present(x, z, w, h, c)
-    S += snowman(-9.0, 31) + snowman(-23, 25) + snowman(9.0, 33)
+    # (the scatter of trees, presents and snowmen that stood here is now the two glades in more_decor: Sam, 5 Dec)
     # cars in the car park
     for i, (x, z, c) in enumerate([(-34, 34, (205, 40, 50)), (-28, 38, (70, 110, 190)), (30, 36, (240, 240, 244)), (36, 40, (60, 60, 70)), (-48, 22, (240, 200, 60)), (48, 24, (40, 150, 90)), (-60, 40, (205, 40, 50)), (60, 44, (70, 110, 190))]):
         S += car(x, z, c)
