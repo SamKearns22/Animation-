@@ -439,9 +439,12 @@ def render(args):
         sx_, sy_ = W / 2 + F * x[i] / z[i], H / 2 - F * y[i] / z[i]
         if not (-20 < sx_ < W + 20 and -20 < sy_ < H + 20): continue
         rad = min(max(1.1, sz[i] * .09 * F / z[i]), 16); a = int(min(255, 140 + 100 * math.sin(t * tw[i] + ph[i])))
+        a = int(a * min(1.0, (z[i] - .8) / 1.2))                 # a flake fades in over its first metre, never pops at the lens
         od.ellipse((sx_ - rad, sy_ - rad, sx_ + rad, sy_ + rad), fill=(255, 255, 255, a))
-        if rad > 2.4 or math.sin(t * tw[i] + ph[i]) > .8:        # twinkle: a four-point star
-            L = min(rad, 14) * 2.6; od.line((sx_ - L, sy_, sx_ + L, sy_), fill=(255, 255, 255, a), width=max(1, int(rad / 3)))
+        tws = math.sin(t * tw[i] + ph[i])
+        arm = max(min(1.0, (rad - 1.6) / 1.6), min(1.0, max(0.0, (tws - .6) / .3)))   # the star's arms grow and shrink smoothly (no on/off)
+        if arm > .02:                                            # twinkle: a four-point star
+            L = min(rad, 14) * 2.6 * arm; od.line((sx_ - L, sy_, sx_ + L, sy_), fill=(255, 255, 255, a), width=max(1, int(rad / 3)))
             od.line((sx_, sy_ - L, sx_, sy_ + L), fill=(255, 255, 255, a), width=max(1, int(rad / 3)))
     img = Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB")
     if POST: img = POST(img.convert("RGB"), t)
@@ -598,7 +601,8 @@ def mound_outline(c, rx, rz, h, seed, C, B):
         for a in np.linspace(0, 2 * math.pi, 14)[:-1]:
             wob_ = 1 + .16 * math.sin(3 * a + seed) + .07 * math.sin(5 * a + 2 * seed)
             pts.append(np.array(proj(c + np.array([rx * kk * wob_ * math.cos(a), h * yy, rz * kk * wob_ * math.sin(a)]), C, B)))
-    if min(p[2] for p in pts) < .5: return None
+    if proj(c, C, B)[2] < .5: return None                      # only a mound behind the lens is dropped
+    pts = [np.array([p[0], p[1], max(p[2], .5)]) for p in pts]   # points past the near plane are held on it (the lump grows off the edge, never vanishes)
     sp_ = [to_screen(*p) for p in pts]
     sp_ = sorted(set((round(x, 1), round(y, 1)) for x, y in sp_))
     def cross(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
