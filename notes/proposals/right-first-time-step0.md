@@ -201,3 +201,4 @@ guards the curve tool).
   outline; a piece made for another body), then step 1's limit 2 (arms and hands touching things).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 8.32% of a week (2026-12-04)
+- Next chat opened: session_01U3pKR2oMidB9eDhjXdWmKW (step 1, limit 1, chat 5; Opus high), from the main line, the Animation- project attached. Cost about 7.50 USD, process work.
