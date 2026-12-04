@@ -6132,6 +6132,20 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "sbqVg7H7",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7XWJyQr6eisbqVg7H7",
+   "src": "app",
+   "usd": 31.79,
+   "cost": 8.69,
+   "stage": "moves",
+   "account": "B",
+   "model": "opus"
   }
  ],
  "checks": {},
