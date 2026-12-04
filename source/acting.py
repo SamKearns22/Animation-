@@ -49,10 +49,8 @@ THE LANGUAGE (story/FILM-moves.txt; '#' starts a comment)
     python3 source/acting.py check FILM             every block parses; each lands on a move within 0.3 s (rule 74);
                                                     every acting-list row in the film's notes has a block, landing
                                                     on the row's word (check_list, chat 8)
-    python3 source/acting.py replicate FILM OUT_DIR the finished film's frames beside the same frames with the kit's
-                                                    moves swapped in (nothing in the film changes); one sheet, scores
 
-MAP  library 70 | parse 120 | times 410 | hands 455 | body 545 | pose 590 | films 840 | check, replicate 965 | main 1117
+MAP  library 70 | parse 120 | times 410 | hands 455 | body 545 | pose 590 | films 840 | check 965 | the catalogue tile (picture) | main
 """
 import math
 import os
@@ -1035,50 +1033,6 @@ def channel(desc, film, key, ch, t):
 
 
 # =============================================== films =============================================================
-def _blessed():
-    """Blessed's side of the kit: its timeline, words, places and the things its people hold."""
-    import blessed as BL
-    import grips
-    ST = BL.ST
-    spans = {s: (a, b) for s, a, b in BL.SHOTS}
-    return dict(
-        module=BL, T=BL.T, word_at=BL.word_at, line_end=lambda n: BL.L[n]['end'],
-        line_start=lambda n: BL.L[n]['start'],
-        span=lambda shot: spans[shot],
-        ground=lambda on, x, d: BL._cell_mark(x, d) if on == 'CELL' else ST._mark(getattr(ST, on), x, d),
-        props={'beads': lambda j, side, sp: grips.held(j, side, sp, BL._beads(sp)),
-               'sleeve edge': lambda j, side, sp: grips.held(j, side, sp, BL._sleeve_edge(sp)),
-               'bible': lambda j, side, sp: BL._bible(j, sp),
-               'handset': lambda j, side, sp: grips.held(j, side, sp, BL._handset(sp, side))},
-        extras={'van seat': lambda j, sp, yaw: BL.van_seat(j, sp)},
-        seats={'plastic': lambda: __import__('sitting').Seat('plastic', width=150)},
-        sp=lambda shot, who, t, mood, shades: _blessed_sp(BL, shot, who, t, mood, shades),
-        mark=lambda shot, who: ST.STAGE[BL.VIEW[shot]][who],
-        # the film's person(shot, who, t) seam: the people the kit can stand in for there
-        people={('oath', 'judge'), ('oath2', 'judge'), ('dock', 'guard1'), ('dock', 'guard2'), ('van', 'brand'),
-                ('escort', 'brand'), ('escort', 'officer'), ('phone', 'brand'), ('tvroom', 'brand'), ('push', 'brand')},
-        # film functions that read one channel of a block: name -> (block, channel, None when |value| <= this)
-        acting_list='notes/archive/blessed-handovers.md',
-        hooks={'gates2_head': ('gates2', 'head_yaw', 0.5), 'guard_eyes': ('gates2.guard1', 'eyes', None)},
-        # which film functions the kit stands in for: shot -> (function name, returns mark and yaw too)
-        stands_in={'arrive': ('arrive', True), 'oath': ('oath', False), 'oath2': ('oath', False),
-                   'dock': ('dock', False), 'gates': ('gates_wide', True), 'gates2': ('gates_close', True)})
-
-
-def _blessed_sp(BL, shot, who, t, mood, shades):
-    """A Blessed person's build and face for a mood (what brand_sp and the shots' dict(CAST, **face(..)) make)."""
-    if who == 'brand':
-        look = 'prison' if shot in ('van', 'escort', 'cot', 'phone', 'tvroom', 'tv', 'push') else 'trial'
-        return dict(BL.BC.LOOKS[look], head_life=BL.HEAD_LIFE['brand'], **BL.face('brand', t, mood, shades=shades))
-    if who == 'judge':
-        return dict(BL.BC.JUDGE, **BL.face('judge', t, mood))
-    if who in BL.GUARDS:
-        return dict(BL.GUARDS[who], **BL.face('officer', t, mood))
-    if who == 'officer':
-        return dict(BL.BC.OFFICER, **BL.face('officer', t, mood))
-    raise KeyError(f'moves: Blessed has no {who}')
-
-
 def _milburn():
     """Milburn's side of the kit: stand-in timing until Sam records; nobody walks, holds or sits on a kit seat (his
     chair is painted by the room); the film places everyone itself, so marks are not used."""
@@ -1120,11 +1074,7 @@ def _disgraced():
         stands_in={}, screen_s=M.screen_s, shot_names=M.SHOT_ID)   # its SHOTS name views, not shots
 
 
-FILMS = {'blessed': _blessed, 'milburn': _milburn, 'brexit-is-done': _brexit, 'disgraced': _disgraced}
-FRAMES = {'blessed': [1.0, 2.3, 2.9, 3.6, 4.1, 5.0, 5.6, 6.6, 12.0, 12.6, 14.2, 15.6, 16.8, 18.5, 21.5, 23.9, 26.4,
-                      31.0, 34.6, 37.0, 46.2, 48.3, 49.6, 50.3, 51.6, 52.6, 53.5, 54.6, 54.9, 57.0]}
-
-
+FILMS = {'milburn': _milburn, 'brexit-is-done': _brexit, 'disgraced': _disgraced}
 def film_side(film):
     return FILMS[film]()
 
@@ -1199,7 +1149,7 @@ def uninstall(film, keep):
         setattr(film['module'], fn, f)
 
 
-# =============================================== check, replicate ==================================================
+# =============================================== check =============================================================
 def check(film_name):
     """Faults in plain words: a block that does not read, a time that does not resolve, a block whose acting-list
     'lands on' has no move within 0.3 s of it (rule 74: moves checked against the acting list)."""
@@ -1244,13 +1194,9 @@ def check(film_name):
 # Facial and physical acting at Milburn's standard (Sam, 30 Nov, Disgraced chat 5: "learn from the Andy-Pat-Milburn
 # scenes from Milburn for an example of good acting. That is the minimum standard we need for facial acting", "And
 # physical acting"). Disgraced's first animatic acted only with its mouths: its moves were hand-written in the film,
-# outside this kit, so nothing sized a nod (they moved the eyes 2-4 px) and nothing ever set a brow or a lid. Films
-# that had talking lines before this check, without a moves file, are named here and left as they are.
-BEFORE_MOVES_KIT = {'ad_vanced_notice', 'agelines', 'bayeux_story_post', 'cryminister', 'elder_swindon',
-                    'flying_whales', 'focus', 'halo_no_no', 'halo_no_no_retry', 'islamocommunism', 'midterminal',
-                    'mossad', 'netan_yahoo', 'patriots2', 'patriots3', 'patriots4', 'patriots5', 'patriots5_cast',
-                    'peepee', 'poker_mon', 'polanski', 'power_crime', 'prepper', 'professional', 'remakes',
-                    'satire_template', 'shocking', 'strictly_judges', 'terfwarts', 'traitors'}
+# outside this kit, so nothing sized a nod (they moved the eyes 2-4 px) and nothing ever set a brow or a lid. (The
+# films with talking lines before this check, BEFORE_MOVES_KIT, are stored: store/source/acting_before.py; tool audit
+# chat 4, 3 Dec: a finished film is drawn again from its saved copy, so every film here is a new one.)
 FACE_CHANNELS = {'brow_up': 0.01, 'frown': 0.02, 'lid4': 0.12, 'corners': 0.2, 'smile': 0.2, 'smirk': 0.2,
                  'squint': 0.2}           # the least of each that a viewer sees change on a face
 
@@ -1265,7 +1211,7 @@ def face_faults(module_name, desc=None):
         mod = importlib.import_module(module_name.replace('-', '_'))
     except Exception:                                      # noqa: BLE001  not a film module
         return []
-    if not getattr(mod, 'LINES', None) or module_name.replace('-', '_') in BEFORE_MOVES_KIT:
+    if not getattr(mod, 'LINES', None):
         return []
     if desc is None:
         if not os.path.exists(os.path.join(ROOT, 'story', f'{film_name}-moves.txt')):
@@ -1356,70 +1302,43 @@ def check_list(film_name):
     return faults
 
 
-def _differ(a, b):
-    import numpy as np
-    x = np.asarray(a.convert('RGB'), dtype=np.int16)
-    y = np.asarray(b.convert('RGB'), dtype=np.int16)
-    return float((np.abs(x - y).max(axis=2) > 24).mean() * 100)
-
-
-def replicate(film_name, out_dir, times=None):
-    """The finished film's frames beside the same frames with the kit's moves swapped in. One labelled sheet; a score
-    per frame (share of pixels that differ by more than 24 levels; 0.00% = the same picture)."""
-    from PIL import Image, ImageDraw, ImageFont
+def picture(t=None, film_name='blessed', key='arrive'):
+    """One block's person drawn by the kit alone on the draft clock (rough.py: each word its own second; no film
+    code), at t or, with none, the moment the block lands on its word: the catalogue's tile. Tool audit chat 4 (3 Dec):
+    until then it was a frame of the finished film (Blessed) with the kit's moves swapped in."""
+    import rough as R
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
     desc = load(film_name)
-    film = film_side(film_name)
-    BL = film['module']
-    times = times or FRAMES[film_name]
-    olds = [BL.frame_image(t) for t in times]
-    keep = install(desc, film)
-    try:
-        news = [BL.frame_image(t) for t in times]
-    finally:
-        uninstall(film, keep)
-    font = ImageFont.truetype(os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf'), 22)
-    tw, th, cols = 270, 480, 3
-    rows = (len(times) + cols - 1) // cols
-    sheet = Image.new('RGB', (cols * (2 * tw + 20) + 10, rows * (th + 40) + 10), (232, 228, 222))
-    d = ImageDraw.Draw(sheet)
-    scores = []
-    for i, (t, a, b) in enumerate(zip(times, olds, news)):
-        s = _differ(a, b)
-        scores.append((f'{BL.shot_of(t)} {t:.1f}s', s))
-        x, y = 10 + (i % cols) * (2 * tw + 20), 10 + (i // cols) * (th + 40)
-        for k, im in enumerate((a, b)):
-            sheet.paste(im.convert('RGB').resize((tw, th)), (x + k * tw, y + 34))
-        d.text((x + 4, y + 6), f'{BL.shot_of(t)} {t:.1f}s: finished | kit {s:.2f}%', font=font, fill=(30, 30, 30))
-    os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, f'{film_name}-moves-replicate.jpg')
-    sheet.save(out, quality=86)
-    return out, scores
-
-
-def picture(t, film_name='blessed'):
-    """One film frame with the kit's moves in (the catalogue's tile: catalogue.py)."""
-    desc, film = load(film_name), film_side(film_name)
-    keep = install(desc, film)
-    try:
-        return film['module'].frame_image(t)
-    finally:
-        uninstall(film, keep)
+    install_gaits(desc)
+    film = R.draft_side(film_name, desc)
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    if t is None:
+        b = block_for(desc, key)
+        t = Clock(film, b, b['shot'], None)(b['lands']) + 0.3 if b['lands'] else 1.0
+    sp, mark, yaw, j, hy = person(desc, film, key, t)
+    s = 0.5 * sp.get('height', 1.75) / 1.75
+    img = Image.new('RGBA', (3240, 1920), (232, 228, 222, 255))      # wide: a walk carries the person aside
+    V.person(img, B.Cam(1.0, 1620, 960), 1620, 840 - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
+    from PIL import ImageChops
+    box = ImageChops.difference(img.convert('RGB'), Image.new('RGB', img.size, (232, 228, 222))).getbbox()
+    if box:                                       # a walk carries the person off the middle: framed on them
+        cx = (box[0] + box[2]) // 2
+        img = img.crop((cx - 540, 0, cx + 540, 1920))
+    return img
 
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ('check', 'replicate'):
+    if not a or a[0] != 'check':
         print(__doc__.split('MAP  library')[0])
         return 2
     if a[0] == 'check':
         f = check(a[1]) + check_list(a[1])
         print('\n'.join(f) if f else f'{a[1]} moves: every block reads and lands on its word')
-        return 1 if f else 0
-    out, scores = replicate(a[1], a[2])
-    for lab, s in scores:
-        print(f'  {lab}: {s:.3f}%')
-    print(out)
-    return 0
+    return 1 if f else 0
 
 
 if __name__ == '__main__':

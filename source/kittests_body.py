@@ -565,15 +565,16 @@ def crowd_pool():
     import re as _re
     import kitchecks as K
     import people as PK
+    import people_before as PB                           # tool audit chat 4: the posted films' crowds, as posted
     pool_c = {c for v in PK.POOL_HAIR_C.values() for c, _ in v} | set(PK.POOL_GREYS) | {(128, 120, 114)}
     tops = {c for v in PK.POOL_TOPS.values() for c, _ in v}
     skins = {c for v in PK.POOL_SKINS.values() for c in v}
     cuts = {c.split(' ')[0] for v in PK.POOL_HAIR.values() for c, _ in v}
     missing = []
-    for film in PK.BEFORE_POOL:
+    for film in PB.BEFORE_POOL:
         if not os.path.exists(PK.people_file(film)):
             continue
-        for w, d in PK.crowds(film).items():
+        for w, d in PB.crowds(film).items():
             for key, _, items in d['crowd']['cycle'] + [f for _, _, fs in d['crowd']['when'] for f in fs]:
                 for it in items:
                     if key == 'hair' and it.split(',')[0].strip() not in cuts:
@@ -584,8 +585,8 @@ def crowd_pool():
                         missing.append(f'{film} {w} skin {it}')
                     elif key == 'jacket' and _re.fullmatch(r'[\d ]+|[a-z ]+', it) and PK.colour(it) not in tops:
                         missing.append(f'{film} {w} top {it}')
-    old = [f for f in PK.BEFORE_POOL if os.path.exists(PK.people_file(f))
-           and any(d.get('crowd_pool') for d in PK.crowds(f).values())]
+    old = [f for f in PB.BEFORE_POOL if os.path.exists(PK.people_file(f))
+           and any(d.get('crowd_pool') for d in PB.crowds(f).values())]
     import tempfile
     tmp = os.path.join(tempfile.mkdtemp(), 'new-people.txt')       # a new film's people file: its crowd on the pool
     open(tmp, 'w').write('# m: Marchers\ncrowd: m\nmix: london\n')
@@ -609,7 +610,7 @@ def crowd_pool():
            .split('\n') or [''])[-1].split()
     before, after = (int(got[0]), int(got[1])) if len(got) == 2 else (0, 1)
     edge = PK.pooled(1, 'paris').get('pony_edge') and not any(
-        sp.get('pony_edge') for sp in PK.load('protest-tiers').values())
+        sp.get('pony_edge') for sp in PB.load('protest-tiers').values())
     ok = (not missing and not old and new.get('crowd_pool') and new.get('crowd_place') == 'london' and not any(same.values())
           and all(a >= 5 and b >= 15 and c >= 3 for a, b, c in varied.values()) and before and not after and edge)
     return ok, dict(missing=missing[:6], old_on_pool=old, sameness={k: v[:2] for k, v in same.items() if v},

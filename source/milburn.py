@@ -130,7 +130,7 @@ BENCHMARK = [dict(place='cabinet room', refs=['references/milburn/cabinet-room-b
     ('papers on the table', 'papers')])]
 
 # ================================================================================================= people
-CAST = PK.install(PK.load(FILM))
+CAST = PK.install(__import__('people_before').load(FILM))
 FEET = 928.0                         # neck base to sole, person units
 
 

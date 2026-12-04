@@ -41,7 +41,7 @@ import re
 import os
 import sys
 
-from kittests import (HERE, _facepick_burnham, _ink, _moves_same_as_blessed, test)  # noqa: F401  (the shared helpers stay in kittests.py)
+from kittests import (HERE, _facepick_burnham, _ink, test)  # noqa: F401  (the shared helpers stay in kittests.py)
 
 
 # ------------------------------------------------------------------------------------------------ Job Q handovers
@@ -151,9 +151,20 @@ def womens_builds():
 
 @test
 def people_from_a_description():
-    """Ranking item 4 (overnight chat 4): the people kit redraws Blessed's people from their descriptions, pixel for pixel."""
-    import glob
+    """Ranking item 4 (overnight chat 4): the people kit draws the test cast (story/blessed-people.txt: Blessed's
+    invented people, the famous four looks and the press pack, a crowd of 31 from 16 lines) from its descriptions
+    alone, as held: the people sheet within 0.05% of source/data/kit-saved/blessed-people.png, the 31 journalists'
+    looks as saved, every turned head the person's own (never the engine's plain one), the house head with no mouth
+    caught on the judge, and one changed description line showing on the picture. Bad lines are refused.
+    Tool audit chat 4 (3 Dec): until then it swapped the kit into Blessed's own film code and matched its frames
+    (last score: the six frames 0.00-0.04%, the live code 2.12% from the posted film); that comparison is stored with
+    the film (store/source/kit_replicate.py) and the cast is now drawn the kit's one way (woman or man said)."""
+    import numpy as np
+    from PIL import Image
+    import kitsaved as KS
     import people as K
+    import people_parts as PPK
+    import turnhead as TH
     bad = []
     for txt, why in (('# a: A\nskin: 1 2', 'a colour of two numbers'), ('# a: A\nskin: pale\nhat: red', 'an unknown line'),
                      ('# a: A\nskin: pale\nhair: mohican', 'an unknown haircut'), ('skin: pale', 'no person yet'),
@@ -166,71 +177,42 @@ def people_from_a_description():
             bad.append(why + ' was not refused')
         except K.DescriptionError:
             pass
-    # Sam approved the kit for films (16 Nov): the old 'no film uses the kit yet' clause is gone
-    tmp = os.path.join(HERE, 'data', 'kittest-people')
-    import blessed as BL0
-    press = K.crowds('blessed')['press']                # chat 4d: the press pack, a crowd of 31 from 16 lines
-    for i in range(31):
-        f, k = BL0.press_sp(i, 0), K.crowd_person(press, i, 0, BL0.press_sp(i, 0)['kit'])
-        if any(f.get(q) != k.get(q) for q in ('skin', 'hair_c', 'jacket', 'trousers', 'shirt', 'shoe', 'shoulders',
-                                             'height', 'hw', 'seed')) or f['face_m'] != k['kit_face']['m']:
-            bad.append(f'journalist {i + 1} not as the film drew them')
-            break
-    import people_turned as PTN                         # Blessed was drawn before the kit's neck fix (GTA chat 10,
-    neck = PTN.LIFT, PTN.CHIN_V                         # Sam: "weird slumped necks"): compare with the old necks
-    PTN.LIFT, PTN.CHIN_V = False, 1.06
-    import body as BD                                   # the film's own quality (2): earlier tests leave the quick 1,
-    ss, BD.SS = BD.SS, 2                                # which drew half size beside the posted film (full run crash)
-    bss, BL0.B.SS = BL0.B.SS, 2                         # Blessed's own engine (burnham) keeps its own setting
-    try:
-        out, scores = K.replicate('blessed', tmp, [(8.6, 'jury'), (5.6, 'oath'), (59.5, 'walliams'), (20.5, 'van'),
-                                                   (24.0, 'escort'), (60.5, 'gates2')], film_keys=True)
-    finally:
-        PTN.LIFT, PTN.CHIN_V = neck
-        BD.SS, BL0.B.SS = ss, bss
-        K.FILM_TURNED.clear()                           # a crash mid-replicate left Blessed's scarf and officer as the
-        PTN.KEYED.clear()                               # film's own: outfit_every_view then lost them (full run)
-    drawn = set().union(*[set(w) for *_, w in scores])
-    if 'escort' not in K.replicate.turned:                 # chat 4d: invented people turn with their own face
-        bad.append('the officer in escort was not turned by the kit')
-    for who in ('brand', 'walliams', 'brand (turned)', 'press (turned)', 'officer (turned)'):
-        if who not in drawn:
-            bad.append(f'{who} not drawn by the kit')
-    for t, label, diff, _ in scores:
-        if diff > 0.05:
-            bad.append(f'{label} {t}s: {diff:.2f}% of pixels differ')
-    if len(drawn) < 18:
-        bad.append(f'only {len(drawn)} people drawn by the kit')
-    import freeze as FZ
-    drift = max(K.FROZEN_DRIFT.values() or [0.0])           # live code vs the posted film (its bookmark): may not rise
-    # line moved 1.92 -> 2.06 on 22 Nov (check repairs 2): all of the rise is aa09376a, Sam's one smooth shoulder line
-    # (20 Nov), per frame against 413beb3e; nothing since. The posted film redraws from its bookmark (freeze.py).
-    # R8 chat 5: 2.06 -> 2.12 (gates2) is e1c403b9, Open Wounds chat 39's shared 'a nod is a turn' (views.Pitched,
-    # Sam's note 26): Brand's head pitched as a turn; looked at side by side, reads well (bisected, nothing else).
-    base = FZ.drift_baseline('blessed', drift)
-    if drift > base + 0.05:
-        bad.append(f'the live film now differs from the posted Blessed by {drift:.2f}% (was {base:.2f}%)')
-    import blessed as BL
-    import blessed_cast as BC
-    import people_parts as PPK
-    TC = PPK.B                                     # since 20 Nov the engine holds each look's head (was BC.TC's copy)
-    caught = K.faults(dict(judge=BC.JUDGE)) == []
+    saved = json.load(open(os.path.join(KS.DIR, 'blessed-press.json')))
+    now = KS.press()
+    off = [i for i in saved if saved[i] != now.get(i)]
+    if off:
+        bad.append(f'journalists {off[:5]} not as saved')
+    del TH.GENERIC[:]
+    held = Image.open(os.path.join(KS.DIR, 'blessed-people.png'))
+    sheet = KS.people_sheet()
+    diff = KS.differ(held, sheet)
+    if diff > 0.05:
+        bad.append(f'the people sheet differs from the held one by {diff:.2f}% of pixels')
+    plain = sorted({g for g in TH.GENERIC if 'TEST ONLY' not in str(g)})   # Walliams' test-only hand-made head
+    if plain:                                                               # has no back: his own part, as before
+        bad.append(f'turned on the engine\'s plain head: {plain[:4]}')
+    cast = K.install(K.load('blessed'))
+    TC = PPK.B
+    caught = K.faults(dict(judge=cast['judge'])) == []
     keep = TC.HEADS.get('judge')
     TC.HEADS['judge'] = TC.plain_head              # the old fault (notes 13, 15): the judge on the plain (house) head
-    caught = caught and bool(K.faults(dict(judge=BC.JUDGE)))
+    caught = caught and bool(K.faults(dict(judge=cast['judge'])))
     TC.HEADS['judge'] = keep
     if not caught:
         bad.append('the house head (no mouth) was not caught')
-    a = BL.frame_image(5.6)
-    BC.JUDGE['kit_face']['lip'] = (90, 20, 20)     # one description fact changed: the picture must show it
-    b = BL.frame_image(5.6)
-    import numpy as np
-    seen = float((np.abs(np.asarray(a.convert('RGB'), np.int16) - np.asarray(b.convert('RGB'), np.int16)).max(axis=2) > 24).mean() * 100)
+
+    def judge(sp):
+        im = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        PPK.V.person(im, PPK.B.Cam(1.0, 540, 960), 540, 900, 1.6, dict(sp), 0.0, 0)
+        return im
+    a = judge(cast['judge'])
+    sp = dict(cast['judge'], kit_face=dict(cast['judge']['kit_face'], lip=(90, 20, 20)))   # one fact changed
+    seen = KS.differ(a, judge(sp))
     if seen <= 0.0:
         bad.append('a changed lip colour did not change the picture')
-    return not bad, '; '.join(bad) or (f'{len(drawn)} people redrawn from their descriptions (the press pack a crowd'
-                                        f' of 31; turned heads new: escort {K.replicate.turned["escort"]:.2f}%), '
-                                        + ', '.join(f'{lb} {d:.2f}%' for _, lb, d, _ in scores) + f' differ; a changed line shows ({seen:.2f}%); live code vs the posted film: {drift:.2f}% at most')
+    return not bad, '; '.join(bad) or (f'{len(cast)} people and a press pack of 31 drawn from their descriptions: '
+                                        f'{diff:.3f}% from the held sheet; turned heads their own; a changed line '
+                                        f'shows ({seen:.2f}%)')
 
 
 @test
@@ -273,8 +255,13 @@ def kept_report_travels():
 
 @test
 def places_from_a_description():
-    """Ranking item 5 (overnight chat 5d): the places kit redraws Blessed's 13 paintings from 226 lines, and its boxes."""
-    import glob
+    """Ranking item 5 (overnight chat 5d): the places kit paints the test places (story/blessed-places.txt: Blessed's
+    12 views from 226 lines) alone, each within 0.05% of its held picture (source/data/kit-saved/), and hands every
+    piece's box to the checks. Bad lines are refused. Tool audit chat 4 (3 Dec): until then it painted through
+    Blessed's own sets file and matched its paintings (last scores 0.00-0.02% on 13); that comparison is stored with
+    the film (store/source/kit_replicate.py)."""
+    from PIL import Image
+    import kitsaved as KS
     import places as K
     import setcheck
     bad = []
@@ -293,11 +280,16 @@ def places_from_a_description():
             bad.append(why + ' was not refused')
         except K.DescriptionError:
             pass
-    # Sam approved the kit for films (14 Nov, notes/morning-report.md): the old 'no film uses the kit yet' clause is gone
-    out, scores = K.replicate('blessed', os.path.join(HERE, 'data', 'kittest-places'), frames=False)
-    if len(scores) < 13:
-        bad.append(f'only {len(scores)} of 13 paintings redrawn')
-    bad += [f'{lb}: {d:.3f}% of pixels differ' for lb, d in scores if d > 0.05]
+    scores = []
+    for v in KS.views():
+        p = os.path.join(KS.DIR, f'blessed-place-{v}.png')
+        if not os.path.exists(p):
+            bad.append(f'{v}: no held picture')
+            continue
+        scores.append((v, KS.differ(Image.open(p), KS.place(v))))
+    if len(scores) < 12:
+        bad.append(f'only {len(scores)} of 12 views painted')
+    bad += [f'{v}: {d:.3f}% of pixels differ from the held picture' for v, d in scores if d > 0.05]
     desc = K.load('blessed')
     boxes, meant = K.set_boxes(desc)
     names = [n for n, _ in boxes]
@@ -321,18 +313,21 @@ def places_from_a_description():
     if 'blessed-places.txt:212' not in hit:
         bad.append(f'a note on the TV room clock did not find its line: {hit}')
     lines = len(K.lines('blessed'))
-    return not bad, '; '.join(bad) or (f'{len(scores)} paintings from {lines} piece lines, worst '
-                                        f'{max(d for _, d in scores):.3f}%; {len(boxes)} boxes from the pieces')
+    return not bad, '; '.join(bad) or (f'{len(scores)} views from {lines} piece lines, worst '
+                                        f'{max(d for _, d in scores):.3f}% from the held pictures; {len(boxes)} boxes')
 
 
 @test
 def moves_from_the_acting_list():
-    """Ranking item 7 (overnight chats 7-8): the moves kit redraws Brand's six showman shots (arrival, oath x2, dock,
-    gates, gates2) and (chat 8) the judge, the dock guards, the van, the escort (Brand and the officer), the phone,
-    the TV room and the push, the gates2 head turns and the guard's eyes, from story/blessed-moves.txt: every joint, mark, mood and gaze the same as the film's code, each
-    twelfth of a second; each block lands on its acting-list word; bad lines are refused."""
-    import glob
+    """Ranking item 7 (overnight chats 7-8): the moves kit moves the test cast (story/blessed-moves.txt: Brand's six
+    showman shots, the judge, the guards, the van, the escort, the phone, the TV room, the push, gates2's head turns
+    and eyes) from its words alone, on rough.py's draft clock: every joint, mark, yaw and head turn of every block,
+    each twelfth of a second, as held (source/data/kit-saved/blessed-moves.json); with the head floor off (Open
+    Wounds chat 38, Sam's note 24.1: a head move can't snap) the heads move faster; bad lines are refused.
+    Tool audit chat 4 (3 Dec): until then the kit stood in for Blessed's own film code and matched it on the film's
+    clock (and its acting list, rule 74); that comparison is stored with the film (store/source/kit_replicate.py)."""
     import acting as A
+    import kitsaved as KS
     bad = []
     for txt, why in (('## arrive: brand\nL: heart', 'a hand key with no time'),
                      ('## arrive: brand\nwiggle: 3', 'an unknown line'),
@@ -343,19 +338,20 @@ def moves_from_the_acting_list():
             bad.append(why + ' was not refused')
         except (ValueError, IndexError, AttributeError):
             pass
-    # Sam approved the kit for films (14 Nov, notes/morning-report.md): the old 'no film uses the kit yet' clause is gone
-    bad += A.check('blessed')
-    # R8 chat 5: since Open Wounds chat 38 (Sam's note 24.1, for every film) a head move can't snap (acting.HEAD_MIN);
-    # Blessed's posted nods were faster, so the kit is compared with that floor off, and must differ with it on
+    held = json.load(open(os.path.join(KS.DIR, 'blessed-moves.json')))
+    now = KS.moves()
+    apart = KS.moves_apart(held, now)
+    bad += [f'{k}: {n} drawings differ from the held moves (worst {w:.3f})' for k, n, w in apart[:6]]
     head_min, A.HEAD_MIN = A.HEAD_MIN, {}
     try:
-        bad += _moves_same_as_blessed(A)
+        fast = KS.moves()
     finally:
         A.HEAD_MIN = head_min
-    if not _moves_same_as_blessed(A):
-        bad.append('with the head floor on, nothing differs: the test no longer proves the floor')
-    return not bad, '; '.join(bad) or ('six showman shots and 10 more people, every drawing the same as the film '
-                                       '(head floor off); with it on, the slower heads show')
+    if not KS.moves_apart(held, fast):
+        bad.append('with the head floor off, nothing differs: the test no longer proves the floor')
+    n = sum(1 for v in held.values() if v)
+    return not bad, '; '.join(bad) or (f'{n} blocks, every drawing as held on the draft clock; with the head floor '
+                                       f'off, the faster heads show')
 
 
 @test
@@ -791,7 +787,8 @@ def kit_people_never_generic():
     films = sorted(f[:-len('-people.txt')] for f in os.listdir(os.path.join(HERE, '..', 'story')) if f.endswith('-people.txt'))
     bad, n = [], 0
     for film in films:
-        cast = people.install(people.load(film))
+        load = __import__('people_before').load if people.old_cast(film) else people.load   # finished: as posted
+        cast = people.install(load(film))
         for w, sp in cast.items():
             if sp.get('kit_head') in people.HEAD_PARTS:
                 continue
