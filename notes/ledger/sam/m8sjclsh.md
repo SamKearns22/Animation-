@@ -9,3 +9,6 @@ On the clip above, there's a lot of pop-in issues. Lots of details pop in at cer
 ### 2026-12-04T12:49:35
 I want to bring Jensen and the dancers up closer still, or the camera can sweep in even more because they're still a bit too little for the thing that we need to be focusing on. Their noses are fine.
 
+### 2026-12-04T12:53:50
+as well as the list you've provided detailing of the NVIDIA building and doorway pop in as we approach as well. So make sure that you include those in your analysis. Otherwise, proceed with your plan, and if needs be, once you're done, watch it frame by frame so that you can confirm the consistency of everything throughout.
+
