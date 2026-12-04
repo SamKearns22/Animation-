@@ -1852,3 +1852,23 @@ def dwpd_arms_on_screen_side():
         D.SH_X, D.ARMS_FRONT = keep
     new = faults()
     return bool(old) and not new, f"as Sam saw them: {len(old)} faults; now: {new or 'passes'}"
+
+
+@test
+def quiet_checks_say_could_not_test():
+    """Right first time (Sam, 4 Dec: a check that stays silent when a film isn't set up for it should stop and say
+    "couldn't check"). Huwbris's own fixes (the room lined up, the looks, the closed mouths) came with the setup those
+    checks need; a new film without it got no check and no warning. Saved fault: Huwbris with its setup taken away,
+    judged as a new film: all three named; Huwbris as made: none; a film from before 4 Dec: none (old silence)."""
+    import types
+    import seenchecks as S, people, disgraced
+    keep = people.BEFORE_ONE_LINE
+    try:
+        people.BEFORE_ONE_LINE = ()
+        made = S.untested(disgraced, 'disgraced')
+        bare = S.untested(types.SimpleNamespace(frame_at=disgraced.frame_at), 'disgraced')
+    finally:
+        people.BEFORE_ONE_LINE = keep
+    old = S.untested(types.SimpleNamespace(), 'disgraced')
+    kinds = [k for k in ('eyelines', 'closed mouths', 'one room') if any(k in x for x in bare)]
+    return len(kinds) == 3 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'

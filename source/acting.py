@@ -118,6 +118,11 @@ PLACES = {
 # Points bent at the elbow by their nature: a raised forefinger (a teacher's finger, a tap on the air) aims at nothing;
 # a thumb-style point back over the shoulder can only be made with the elbow bent. The hand check's 'bent point'
 # (rule 41) is for a straight-armed point AT something (Open Wounds chat 18: May at 1.75 s, Kemi at 11.0 s).
+try:                                # the shared acting set's gesture hand places, 'g shrug' ... (actingset.py)
+    from actingset import GPLACES as _GP
+    PLACES.update(_GP)
+except ImportError:                 # a fresh copy without the set: the old library only
+    pass
 RAISED = {'finger up', 'finger tap', 'point back'}
 # A point aims the finger AT something, so the hand is out in front of or beside the body. A point with the hand
 # behind the shoulder (z < 0: behind the body's front-back middle) twists the arm round behind her: Open Wounds
