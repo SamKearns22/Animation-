@@ -645,6 +645,491 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "083e0f9d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.37,
+   "src": "estimate",
+   "sid": "session_01J1JB7XhsVaYAg382iyJpxz",
+   "steps": 44,
+   "hist_k": 129,
+   "kinds": {
+    "tool search": 43.2,
+    "renders": 1.9,
+    "pictures": 1.4,
+    "running checks and tools": 1.6,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "Claude's words (thinking and writing)": 32.7,
+    "start-up reading": 18.3,
+    "messages and reminders": 0.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 38,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 2,
+    "other": 4
+   },
+   "split": {
+    "usd": 1.3651,
+    "total": 1.3651,
+    "floor_k": 41,
+    "blocks": {
+     "Claude's words": 31.9,
+     "new writes": 25.9,
+     "start-up floor": 25.1,
+     "carried history": 17.1
+    },
+    "origins": {
+     "Claude's words": 44.7,
+     "result: tool search": 27.2,
+     "start-up floor": 25.1,
+     "result: pictures": 2.1,
+     "messages and reminders": 0.6,
+     "result: renders": 0.1,
+     "result: other": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 25.1,
+     "reading notes": 21.7,
+     "writing code": 14.2,
+     "thinking": 13.7,
+     "writing notes": 10.4,
+     "commands": 5.7,
+     "running checks and tools": 3.2,
+     "looking at pictures": 2.1,
+     "reading kit code": 2.0,
+     "messages to Sam": 0.7,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "the app's notices and reminders": 0.2,
+     "renders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 11,
+    "work_pct": 0.12,
+    "reads": [
+     [
+      "notes/learn/acting-library/gestures.py",
+      4.2,
+      0.0317
+     ],
+     [
+      "notes/learn/acting-library/feelings.py",
+      4.0,
+      0.0305
+     ],
+     [
+      "notes/learn/acting-library/README.md",
+      3.7,
+      0.0291
+     ],
+     [
+      "notes/acting-learning.md",
+      3.4,
+      0.0273
+     ],
+     [
+      "source/acting.py",
+      2.1,
+      0.0163
+     ],
+     [
+      "notes/learn/acting-library/facerange.py",
+      1.4,
+      0.0106
+     ],
+     [
+      "notes/acting-learning-handover.md",
+      0.9,
+      0.0074
+     ],
+     [
+      "source/kittests_faces.py",
+      0.2,
+      0.0016
+     ]
+    ],
+    "base_pct": 13.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 10,
+     "film notes": 4,
+     "shared:acting.py": 2,
+     "shared:kittests_faces.py": 5,
+     "shared:actingset.py": 5,
+     "shared:kittests.py": 3,
+     "shared:gta_cast.py": 1,
+     "shared:turnhead.py": 6,
+     "shared:people.py": 1,
+     "shared:facehouse_c.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch -a | head; git log --oneline -3; ls; ls no",
+      "",
+      1019
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/acting-learning-handover.md",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git log --onelin",
+      "",
+      3630
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/acting-learning.md notes/ledger/sam",
+      "git status --short; git checkout -q --detach origin/claude/create-claude-md-oe8z",
+      "",
+      13639
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/ notes/learn/acting-library/README.md guides/job-pack",
+      "^## ",
+      "",
+      3271
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/README.md",
+      "sed -n 1,35p notes/learn/acting-library/README.md; sed -n 62,90p notes/learn/act",
+      "",
+      14102
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/learn/acting-library/*.py notes/learn/acting-library/feelings.py",
+      "acting|faces|kit|shared",
+      "",
+      5191
+     ],
+     [
+      6,
+      "other",
+      "shared:acting.py",
+      "source/acting.py notes/learn/acting-library/feelings.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      11864
+     ],
+     [
+      7,
+      "other",
+      "shared:acting.py",
+      "notes/learn/acting-library/gestures.py notes/learn/acting-library/feelings.py no",
+      "sed -n 1,60p notes/learn/acting-library/gestures.py; sed -n 100,135p notes/learn",
+      "",
+      10216
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/learn/acting-library/gestures.py",
+      "sed -n 60,291p notes/learn/acting-library/gestures.py",
+      "",
+      14294
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "notes/learn/acting-library/feelings.py notes/learn/acting-library/facerange.py s",
+      "REST\\|^def \\|^[A-Z]",
+      "",
+      4434
+     ],
+     [
+      10,
+      "other",
+      "shared:kittests_faces.py",
+      "notes/learn/acting-library/facerange.py notes/learn/acting-library/README.md not",
+      "FE\\.\\|FR\\.REST",
+      "",
+      2663
+     ],
+     [
+      11,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/feelings.py guides/acting-set.md notes/learn/acting-l",
+      "^MASK_SMILE\\|^def patriot_eye",
+      "",
+      299
+     ],
+     [
+      12,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/gestures.py source/actingset.py",
+      "^ORDER\\|^def \\|^F = \\|G()",
+      "",
+      1457
+     ],
+     [
+      13,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "'g \\|'shrug')\\|'point')",
+      "",
+      1167
+     ],
+     [
+      14,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py source/acting.py",
+      "python3 - <<'EOF' p='source/actingset.py' t=open(p).read() t=t.replace(\"'down', ",
+      "",
+      3861
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/learn/acting-library/gestures.py notes/learn/acting-library/ notes/learn/a",
+      "python3 - <<'EOF' p='notes/learn/acting-library/gestures.py' t=open(p).read() a=",
+      "",
+      1154
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests_faces.py",
+      "source/*.py source/kittests_faces.py",
+      "side_brows_slant",
+      "",
+      2880
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "cat >> source/kittests_faces.py <<'EOF' @test def acting_set_in_kit(): \"\"\"Acting",
+      "",
+      328
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_faces.py' t=open(p).read() t=t.replace(\" re",
+      "",
+      74
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/learn/acting-library/README.md source/*.py",
+      "Lucia",
+      "",
+      222
+     ],
+     [
+      24,
+      "other",
+      "shared:gta_cast.py",
+      "notes/learn/acting-library/browsheet.py notes/learn/acting-library/facerange.py ",
+      "def person",
+      "",
+      2926
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/lucia.py <<'EOF' import sys sys.path[:0]=['notes/learn/acting-library",
+      "",
+      12
+     ],
+     [
+      28,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def brows",
+      "",
+      5376
+     ],
+     [
+      29,
+      "other",
+      "shared:people.py",
+      "notes/grand-theft-autism*.md source/people.py source/facehouse_c.py notes/grand-",
+      "grand|gta|autism",
+      "",
+      423
+     ],
+     [
+      30,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py notes/learn/acting-library source/turnhead.py",
+      "brows(",
+      "",
+      2388
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow.py <<'EOF' import sys, numpy as np sys.path[:0]=['notes/learn/ac",
+      "",
+      334
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow2.py <<'EOF' import sys, numpy as np sys.path[:0]=['notes/learn/a",
+      "",
+      338
+     ],
+     [
+      33,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "class Frame",
+      "",
+      2138
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "notes/learn/acting-library",
+      "cat > /tmp/brow3.py <<'EOF' import sys sys.path[:0]=['notes/learn/acting-library",
+      "",
+      232
+     ],
+     [
+      35,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def at",
+      "",
+      3385
+     ],
+     [
+      36,
+      "other",
+      "shared:turnhead.py",
+      "notes/learn/acting-library source/turnhead.py",
+      "psi",
+      "",
+      1009
+     ],
+     [
+      37,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "python3 - <<'EOF' p='source/turnhead.py' t=open(p).read() old=\" xi, xo, xm = ecx",
+      "",
+      596
+     ],
+     [
+      38,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py notes/learn/acting-library",
+      "sed -i 's/^SIDE_END = 68.0 /SIDE_END = 58.0 /' source/turnhead.py && python3 /tm",
+      "",
+      351
+     ],
+     [
+      40,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py source/kittests.py source/turnhead.py",
+      "s goes 0.45). Her brow",
+      "",
+      646
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "git status --short | head; (nohup python3 source/kittests.py --changed HEAD > /t",
+      "",
+      324
+     ],
+     [
+      42,
+      "other",
+      "shared:kittests.py",
+      "notes/learn/acting-library/out/lucia-side-brows10.png source/kittests.py source/",
+      "^@test",
+      "",
+      5
+     ],
+     [
+      43,
+      "other",
+      "shared:actingset.py",
+      "notes/learn/acting-library/README.md source/actingset.py** guides/acting-set.md*",
+      "cat >> notes/learn/acting-library/README.md <<'EOF' ## Chat 10 (4 Dec): into the",
+      "",
+      95
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ failed)",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
