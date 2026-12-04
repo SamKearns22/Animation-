@@ -31,6 +31,43 @@ def run(film):
     return eyelines(film) + rooms(film) + closed_mouths(film) + armrests(film)
 
 
+def untested(film, name):
+    """Right first time (Sam, 4 Dec: checks that stay silent when a film isn't set up for them should stop and say
+    "couldn't check"): for a NEW film (films before 4 Dec, people.BEFORE_ONE_LINE, keep the old silence), a COULD NOT
+    TEST line for each check above that applies to the film but was not given what it needs. Pre-flight treats these
+    as a stop (excused only by the notes' Exceptions, with Sam's Y). Applies:
+      eyelines ...... two or more people in the cast: needs LOOK_AWAY (an empty list if no one looks away) and frame_at
+      closed_mouths . anyone in the cast: needs SHOTS [(view, t0, t1)] and frame_at
+      rooms ......... the places file draws two or more views: needs ROOM_SHIFT ({} when the views are different
+                      places, said so in the film's own code)
+    Not covered: armrests (nothing yet says a film's chair has arms; it stays silent without SEAT_POSE)."""
+    import people
+    film_name = (name or '').replace('_', '-')
+    if not film_name or film_name in people.BEFORE_ONE_LINE:
+        return []
+    try:
+        cast = people.load(film_name)
+    except Exception:
+        cast = {}
+    out, has = [], lambda a: hasattr(film, a)
+    if len(cast) >= 2 and not (has('LOOK_AWAY') and has('frame_at')):
+        out.append('seenchecks: COULD NOT TEST: eyelines (rule 43: everyone looks at the person they talk to): the film '
+                   'gives no LOOK_AWAY (a list, empty if no one looks away) or no frame_at(t)')
+    if cast and not (has('SHOTS') and has('frame_at')):
+        out.append('seenchecks: COULD NOT TEST: closed mouths on turned faces (Sam 29 Nov): the film gives no SHOTS '
+                   '[(view, t0, t1)] or no frame_at(t)')
+    try:
+        import places as PL
+        views = PL.load(film_name).get('views', {})
+    except Exception:
+        views = {}
+    if len(views) >= 2 and not has('ROOM_SHIFT'):
+        out.append(f'seenchecks: COULD NOT TEST: one room in {len(views)} views (Sam 29 Nov: "the bookcase isn\'t lined '
+                   'up"; too much blank wall): the film gives no ROOM_SHIFT ({view: metres}; {} if the views are '
+                   'different places)')
+    return out
+
+
 def eyelines(film, step=0.25):
     if not hasattr(film, 'LOOK_AWAY') or not hasattr(film, 'frame_at'):
         return []
