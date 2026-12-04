@@ -1,6 +1,6 @@
 {
  "film": "right-first-time",
- "estimate": null,
+ "estimate": 41.5,
  "chats": [
   {
    "date": "2026-12-04",
@@ -85,6 +85,20 @@
    "stage": "process",
    "account": "C",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "Uc3pCTNV",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKQy5HZMjo6BUc3pCTNV",
+   "src": "app",
+   "usd": 0.13,
+   "cost": 0.04,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
   }
  ],
  "checks": {},
@@ -112,6 +126,61 @@
   {
    "date": "2026-12-04",
    "spent": 11.6
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 11.64
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 11.64
+  }
+ ],
+ "stages": [
+  {
+   "name": "done-so-far",
+   "pct": 14.0,
+   "done": null
+  },
+  {
+   "name": "limit2",
+   "pct": 6.5,
+   "done": null
+  },
+  {
+   "name": "limit3",
+   "pct": 6.5,
+   "done": null
+  },
+  {
+   "name": "sound",
+   "pct": 0.5,
+   "done": null
+  },
+  {
+   "name": "sitting",
+   "pct": 1.5,
+   "done": null
+  },
+  {
+   "name": "cause",
+   "pct": 2.5,
+   "done": null
+  },
+  {
+   "name": "method-table",
+   "pct": 3.5,
+   "done": null
+  },
+  {
+   "name": "look-while-building",
+   "pct": 3.0,
+   "done": null
+  },
+  {
+   "name": "test-time",
+   "pct": 3.5,
+   "done": null
   }
  ]
 }

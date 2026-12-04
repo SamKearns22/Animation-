@@ -367,13 +367,13 @@ def gesture(name):
     return G()[name]
 
 
-def pose(sp, g, t, scale=1.15):
-    """(joints, face extras) for gesture g at t seconds from its start, for the person sp drawn at `scale`
-    (views.person's scale; 1.15 is a medium shot). The arms go through acting.arm_keys by the 'g ...' places."""
+def apply(j, sp, g, t, scale=1.15):
+    """Lay gesture g at t seconds from its start onto the joints j (changed in place) of the person sp drawn at
+    `scale` (views.person's scale; 1.15 is a medium shot). Returns the face part: {channel: value} for the face
+    channels the gesture moves (brows, lids, mouth, and the eyes' focus, look, head_dx). The arms go through
+    acting.arm_keys by the 'g ...' places."""
     import acting as A
-    import views as V
     yaw, _, ch, fk, hands, _ = g
-    j = V.standing(sp)
     at = {c: keyed(k, t) for c, k in ch.items()}
     if 'nod px' in at:                         # a nod sized by the eyes' travel on screen (the nod Sam passed)
         per = A.screen_amount('nod', 'house', sp, scale, yaw) / A.SIZE_PX['house']
@@ -395,7 +395,14 @@ def pose(sp, g, t, scale=1.15):
     for c in ('head_dx', 'look', 'focus', 'focus_eyes'):     # focus: the front-on turn Sam passed (focus.py, C2)
         if c in at:
             face[c] = face.get(c, 0.0) + at[c]
-    return j, face
+    return face
+
+
+def pose(sp, g, t, scale=1.15):
+    """(joints, face extras) for gesture g at t seconds from its start: a standing person with the gesture laid on."""
+    import views as V
+    j = V.standing(sp)
+    return j, apply(j, sp, g, t, scale)
 
 
 def main(argv):

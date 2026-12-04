@@ -16,6 +16,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end: the kit tests; rule 90).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
   `guides/tiktok-design.md` Hook Text; the film's notes from `notes/_template.md`.
+  Acting: pick each feeling and gesture from the passed set, `guides/acting-set.md` (code `source/actingset.py`), never a guessed setting.
 - **Acting notes after the first answers** (rule 74, Sam 28 Nov): once Sam answers the first questions, the next reply
   sends him the acting list in plain words, shot by shot, every person (silent ones too), and the notes get "Acting
   notes sent to Sam: DATE" (handover end stops without it).

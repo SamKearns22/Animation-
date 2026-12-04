@@ -5,13 +5,21 @@ drawn, and passed by Sam on his phone. **Every film's acting list picks from her
 Code: `source/actingset.py` (the numbers; `python3 source/actingset.py list` prints them). The long story (every
 try, every fail, the photos) is `notes/learn/acting-library/README.md`; read it only when changing the set.
 
-## How a film uses it
-- **Face:** `AS.feeling('smug', 'clear')` gives the face channels (faces.py) for that feeling; a number 0 to 2 goes
-  between slight, clear and big. `AS.patriot_feeling(...)` is the same on the Patriot's eyes only (under the mask).
-- **Body:** a feeling's body (the "Body" line below) is what carries it for pride, defeat and boredom: the face
-  alone does not (S3, S4). Pair the face with a gesture or a body move; do not send the face alone.
-- **Gestures:** `AS.gesture('shrug')` gives the timed keys (before, main move, hold, settle); `AS.pose(sp, g, t)` is the
-  joints and face at time t. Hand places are in acting.PLACES as 'g shrug', 'g point', 'g palms up', 'g chest'.
+## How a film uses it (automatic for every film after DWP'd; Sam, 4 Dec)
+DWP'd and the films before it are NOT switched over (`acting.FILMS_BEFORE_SET`); any film not named there is new.
+In the film's moves file (`story/FILM-moves.txt`, the acting language in `source/acting.py`):
+- **Face:** write the mood as a feeling and a strength: `face: smug`, `face: sad big`, `face: sincere slight`,
+  `face: bored 0.5` (0 slight, 1 clear, 2 big; no strength = clear; later moods `smug from "word"` work the same).
+  The set draws it on the film's own person and lips. `acting.py check` accepts these names for a new film.
+  The Patriot's eyes-only form: the film lists him in `film['eyes_only']`.
+- **Gestures:** `gesture: shrug from "word"` (also nod, head shake, point, sigh, startle, lean in, slump, palms up,
+  hand to chest): its before, main move, hold and settle from that time, laid over the block's pose and face.
+  Standing people (drawn from the standing pose); a gesture line in a film before the set is refused.
+- **In code:** `AS.feeling('smug', 'clear')`, `AS.patriot_feeling(...)`, `AS.gesture('shrug')`,
+  `AS.apply(joints, person, gesture, seconds)`; hand places in acting.PLACES as 'g shrug', 'g point', 'g palms up',
+  'g chest'.
+- **Body:** a feeling's body (the "Body" line below) is what carries pride, defeat and boredom: the face alone does
+  not (S3, S4). Pair the face with a gesture or a body move.
 - **Choose by the shot:** close up, any strength; wide (face under about 100 dots tall) only clear or big: slight
   does not reach 10 dots there (README "Face-part test").
 
