@@ -14,6 +14,7 @@
      (Screen_4 words file); lean to upright (about 0) on "wait", then a little forward on "You have cookies?";
      arms sinking a bit stays unless it fights this.)
   Then: the stray patch on her hair at 47.5-48.0 s (below). Then animatic 4 to Sam.
+- **Next (chat 14, Build, Opus high):** the three notes above, the hair patch, animatic 4.
 - Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
   container has no cache: about 50 min for the whole film).
@@ -29,7 +30,7 @@
   DROP-0.5 s her hand and the sheet's top are hidden by the desk; only the sheet's foot shows below the edge going in
   (drawn before the desk). If Sam finds the drop unclear: move the bin (set dressing, not the shot) to where it is seen
   (her left, towards the camera) and use her left hand; that is more work. Not yet seen by Sam.
-- **Next (chat 11, Sonnet):** look at frames 47.0-50.6 s at full size (sheet in the hand at the pinch, swing, the drop,
+- **Was next for chat 11 (done in chats 11-13):** look at frames 47.0-50.6 s at full size (sheet in the hand at the pinch, swing, the drop,
   the chair's roll against the desk leg and her feet); then the coach's ACT_ROWS, set critique pack, KEEP_CLEAR
   (captions only), SHOT_MARKS, brief ticks, pose looks; then pre-flight and offer the animatic. Not run yet: kit tests
   on the shared changes (`kittests.py --touching limbs.install`).
@@ -40,7 +41,7 @@
 - **Needs Sam:** none yet. **Branches named (not merged), logs and settings trials only:** claude/wizardly-fermi-27yl91,
   claude/optimistic-hopper-u0w6tg, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
   claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9, claude/r16-floor-all,
-  claude/r16-floor-deny.
+  claude/r16-floor-deny; and two other jobs' branches still being worked on (chat 14 start): claude/tool-audit-chat4 (the tool audit), claude/right-first-time-limit2-chat6 (right-first-time).
 
 ## Chat 14 (3 Dec, account B, Sonnet): Sam's two sound files
 - Sam sent a paper scrunch and a paper-into-bin sound (kept as sounds/dwpd/crunch.mp3 and bin-toss.mp3). Wired in
@@ -337,4 +338,4 @@ the first animatic. Compare every shot with this list line by line before sendin
 - Branches listed at the start (log files only): not merged, named here: wizardly-fermi, optimistic-hopper,
   r16-floor-all/deny, trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 20.81% of a week (2026-12-04)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.49% of a week (2026-12-04)
