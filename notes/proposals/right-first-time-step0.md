@@ -243,7 +243,7 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
   before (huw_closed_mouth_level, disgraced_animatic3_beats, shoulder_cap_seen); the 7 nearest re-run green after
   the switch to new films only.
 - Handover (4 Dec): branches named, not merged (log, stamp or settings files only, or other live chats): as chat 2's
-  list. Cost about 8.0 USD, process work. Weekly allowance warning on: step finished, handed over.
+  list. FREEZE count 35 (34 saved): as at chat 2's start, not this chat. Cost about 8.0 USD, process work. Weekly allowance warning on: step finished, handed over.
 - NEXT (chat 4; Opus high): the rest of limit 1's list (Kemi's colour layer over a collar, belly lines and grey neck
   box: pieces from an old body; seated legs views_b._r7_union; solid_seat PINHOLE; lashes 'lid'), one at a time,
   looked at first; then the ONE backup check on the cast sheet (no ink inside a part, no part colour outside).
