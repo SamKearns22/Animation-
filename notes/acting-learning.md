@@ -27,6 +27,7 @@ and the face-part test).
   jolly-ramanujan, upbeat-dirac. Chat 7's branch acting-chat7: already on the main line.
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1-7). The 22:54 "schedule at 3:11" ask: done in
   chat 7 (carried here in Scheduled).
+- Chat 9 opened: session_01J1JB7VZLyiEpQ3c2hvHFGT (Opus high), the last the app allows in this chain.
 - During the kit test run I briefly swapped the old drawing back in (about ten seconds, to draw the before picture);
   any test that failed is run again on its own before trusting it.
 
