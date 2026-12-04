@@ -1,6 +1,13 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 10, 3 Dec, Sonnet)
+## Where things stand (handover, chat 13, 3 Dec, Opus)
+- **Animatic 3 sent to Sam (chat 13):** animations/dwpd-animatic.mp4, his animatic-2 notes plus the yeet and his sounds
+  ("Chat 13" below). Waiting on his notes. **First job next chat:** the stray outlined patch on her hair at 47.5-48.0 s
+  (leaning 30 in for the take; frames 570-576 of the cache), then Sam's notes. Shot 9 alone re-renders with
+  `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
+  container has no cache: 50 min).
+- Over budget: the film is past 15% of a week (about 18% with chat 13); told Sam.
+
 - **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
   Her half is built (dwpd_note.reach/hand_at/free_state, dwpd._coach_pose): her right hand reaches (chair rolls in
   ROLL_TAKE 190 units, lean 22: the arm was 60-130 dots short at lean 29 alone), pinches the far-right corner on
@@ -56,6 +63,21 @@ clipping through the bottom of the chair -- why not noticed?"
   Fixed the seeing: sets.draw_parts(..., cover_name=NAME) records the pieces at their real depth; kittest
   bin_in_front_of_chair fails on the old order and passes now. Fixed the frame: the bin is drawn after her in the
   two-shot (BIN_LAST). Lesson for other films: name every own-drawn prop with cover_name so the check sees it.
+- Sam, 3 Dec (2nd and 3rd notes): "Really make her yeet it into the bin." Then: "For comic timing, I suggest a single
+  forceful throw rather than a big wind up." Done: after the crumple she holds still, staring (0.38 s), a short cock of
+  the fist by her shoulder (0.08 s), one whip (0.1 s) with her whole weight in (lean +16, was +9), the ball straight
+  into the bin in 0.12 s with speed lines (draw_streak), a big follow-through. A big wind-up behind her head was built
+  first and dropped on his note. The bin does not move on the hit: a paper ball weighs a few grams (rule: physical).
+- Sam's sounds, 3 Dec ("Paper scrunch and paper hitting inside of bin"): saved as sounds/dwpd/paper-crunch.mp3 and
+  bin-toss.mp3; PAPER_FX puts the crunch (from 1.05 s in his file) under the crumple and the bin hit (0.33 s in his
+  file) on the ball's landing.
+- Animatic 3 rendered (3 Dec, chat 13). Picture checks: the five old flags (POSE x2, RESTS x2, MOUTH; on animatic 2
+  too) and one new: HANDS 47.25 s (her reaching arm "under her head"). Fixed the arm order (HAND always in j['over']
+  during the reach); still flagged; looked at full size (frames 566-568): her hand is beside the monitor, clear of
+  her hair: judged a false alarm (the hair's outline counted as head). Seen at full size, NOT fixed: a small outlined
+  patch on top of her hair at 47.5-48.0 s (frames 570-576, leaning 30 in for the take); first job next chat (find
+  which hair piece draws it: facehouse_b.bob_shapes / people_parts._hair_mass). Also seen: the monitor stands in
+  front of her face during the take (true to depth; on animatic 2 too, no note from Sam).
 - Lost: none. Added: her chair rolls further in for the take; she sits back further than at the keys (3 degrees
   against 9) for the stare.
 - Acting list rows changed by Sam's note: 11 coach (takes it, sits back, looks at him, crumples, throws hard), 12 coach

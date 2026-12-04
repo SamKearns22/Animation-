@@ -5,19 +5,26 @@ and the face-part test).
 
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
-- **Done:** chats 1-5: how-tos, face-part fixes, sheets 1-3, the open jaw (README). Chat 6: the Patriot's eyes-only
-  rows, all fifteen, front and turned (mask hole lifts with the brows; his own turned eyes; the smiling eye, faces
-  `cheek`) and the look-alike pairs (nine). README "Chat 6". Sent: out/patriot6-*, out/pairs6-*.
-- **Spent:** chat 4 $6.73; chat 5 $7.97 (filed by chat 6, process); chat 6 filed by chat 7.
-- **Next:** chat 7 (opened: session_01J1JB7ZYnr85c4UxJmC9yVV; Opus high): Sam's verdicts first if they came (his words with a fail; passed rows into the kit;
-  fix 4 his way; his lids answer); then push apart the pairs I could not tell (README chat 6), sheet again; then
-  gesture clips (step 6).
-- **Needs Sam:** 1. Patriot's lids for sad, bored, smug: Y (my pick) or N. 2. woman's brows over her fringe (my
-  pick) or fringe lifted. 3. pass or fail sheets 1-3, the open-jaw sheet, the Patriot sheets and the pairs.
-- **Read:** this file; the README's chat 6 section; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** the smiling eye (`cheek` 0 = as before); his turned eyes.
-- **For Claude:** facehouse_d._brow_lift/_slot_uv; facehouse_c._turn_mood; turnhead.eyes; faces.eye cheek;
-  patriots5_cast.install; feelings.py patriot_eye/MASK_SMILE/pairs_sheet; kittests_faces masked_eyes_act.
+- **Done:** chats 1-6: how-tos, face parts, sheets 1-3, the open jaw, the Patriot's eyes (README). Chat 7: the five
+  look-alike pairs pushed apart; the ten gestures as clips on all three people (gestures.py; README "Chat 7").
+  Sent: out/pairs7-medium, out/gestures7*.mp4.
+- **Spent:** chat 5 $7.97; chat 6 $9.67 (filed by chat 7, process); chat 7 filed by the next chat.
+- **Next:** Sam's verdicts if they came (his words with a fail; passed rows and gestures into the kit, the head shake
+  onto focus; the brows his way; his lids answer); then the work coach's first real use (step 9).
+- **Needs Sam:** 1. Patriot's lids for sad, bored, smug, defeated: Y (my pick) or N. 2. woman's brows over her fringe
+  (my pick) or fringe lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, the gesture clips.
+- **Scheduled:** Sam (3 Dec 22:54): restart at 03:11 London, 4 Dec, in chat 7 itself; keep going until usage runs out.
+- **Read:** this file; the README's chat 7 section; guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** gestures.py (a learning tool, no film uses it yet).
+- **For Claude:** feelings.py rows (chat 7 notes); gestures.py G/pose/WHO (focus for turns; patriot_eye under the
+  mask); acting.BODY 'head shake' under the floor at medium (README chat 7).
+
+## Chat 7 detail
+- No Sam verdicts reached this chat (chat 6's messages: none from Sam after the sheets).
+- Branches: `branches.py scan` found none to merge. Main line was moving (another job's chats): merged before each push.
+- Handover check, not this job's: the freeze count 34 to 35 (as chats 1-6); dwpd_note.py's map and the who-uses-this
+  index out of date (DWP'd's own files).
+- Chain depth: this chat is 6 of 8 the app allows, so the 03:11 restart comes into chat 7, not a new chat.
 
 ## Chat 6 detail
 - No Sam verdicts reached this chat (chat 5's own messages: none after the sheets were sent).
@@ -85,4 +92,4 @@ and the face-part test).
 ## Branches named at chat 2's start (not merged: other jobs' and films' work, each merges its own)
 claude/bold-ritchie-6rnqx2 claude/tool-audit-chat3 claude/tool-audit-chat4 claude/bare-seated-body-kit claude/dwpd-chat5-build claude/dwpd-chat4-build claude/catalogue-finder-job claude/kit-test-marks claude/tool-audit-chat2 claude/nice-goodall-jm95e6 claude/process-breakdown-shared claude/bob-3d-chat3 claude/tool-audit-chat1 claude/confident-newton-ohteff claude/wizardly-fermi-27yl91 claude/patriot-voice-words claude/sleepy-lovelace-cfi2fz claude/gifted-cori-ip6rdc claude/vibrant-bohr-atr9u5 claude/practical-turing-6ggbh0 claude/huwbris-chat9 claude/nice-dirac-bgth7m claude/disgraced-chat8 claude/disgraced-chat7 claude/patriots5-chat30 claude/patriots5-animatic8 claude/festive-gates-ag1qz3 claude/disgraced-chat4 claude/determined-carson-5o5kzf claude/patriots5-chat29 claude/patriots5-chat25-notes claude/disgraced-chat3 claude/patriots5-chat28 claude/optimistic-hopper-u0w6tg claude/tool-cost-chat2 claude/patriots5-chat27 claude/cool-mccarthy-iu3mp2 claude/instructions-cleanup-ch3 claude/instructions-cleanup-ch2 claude/p5-chat27-test claude/patriots5-chat26 claude/quirky-ptolemy-quk5hl claude/patriots5-chat25 claude/patriots5-chat23 claude/animation-acting-notes-dpbmzg claude/r16-chat4-plan claude/patriots5-chat21 claude/vigilant-mendel-jstxim claude/patriots5-chat20 claude/r16-startup-trim claude/admiring-galileo-3oorwx claude/r16-chat2 claude/r16-floor-all claude/r16-floor-deny claude/r16-chat3 claude/trusting-babbage-a1n892 claude/p5-chat18 claude/patriots5-chat17 claude/patriots5-chat16 claude/p5-chat15 claude/patriots5-chat14 claude/p5-chat13 claude/patriots5-chat13c claude/patriots5-chat13b claude/p5-chat12 claude/p5-chat11 claude/pensive-hamilton-ncunk2 claude/festive-archimedes-c2uemp claude/gallant-turing-d97dm5 claude/p5-chat9-savetest claude/patriots5-chat8-sets claude/patriots5-chat7-sets claude/patriots5-chat6-sets claude/lucid-archimedes-z91suc claude/cool-hopper-y3ou0f claude/patriots5-tower-notes claude/patriots5-walking-boat claude/patriot5-collar claude/practical-hamilton-bugpn8 claude/patriots5-chat2-tower claude/cost-tests-chat5 claude/cost-test-4 claude/cost-test-3 claude/cost-test-2 claude/cost-5c-split claude/open-wounds-chat43 claude/replay-test-27nov claude/four-yeses-27nov claude/cost-spike-fix claude/lucid-pasteur-qol4oi claude/open-wounds-chat42 claude/r8-chat5 claude/jolly-ramanujan-2lcl2o claude/open-wounds-chat41 claude/seeing-test-chat-2-d3di27 claude/r14-tool-health claude/seeing-test-chat1 claude/upbeat-dirac-w16tn9 claude/pensive-wozniak-3c4glz claude/brexit-chat39 claude/open-wounds-shot-2-a7cfu2 claude/upbeat-ritchie-3d3b2y claude/open-wounds-chat36 claude/brexit-chat38 claude/elegant-knuth-xlgo94 claude/exciting-babbage-lp7tgs claude/open-wounds-chat35 claude/open-wounds-chat34 claude/brexit-chat33 claude/brexit-chat32
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 9.09% of a week (2026-12-03)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.73% of a week (2026-12-03)

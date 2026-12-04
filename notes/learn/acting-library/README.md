@@ -442,3 +442,42 @@ woman: her brows are under her fringe), defeated/sad (all three), bored/sad (the
 
 **Known, not this job's:** small hooks at the eye hole's lower corners at full size (his film's too; invisible at
 phone size).
+
+## Chat 7 (3 Dec): the look-alike pairs pushed apart (job step 7)
+
+No Sam verdicts reached this chat. The five pairs chat 6 could not tell at the middle distance, each pushed apart by
+its own telling mark from its how-to (feelings.py rows, all three strengths; a "(chat 7: ...)" note on each):
+- **smug / proud:** smug ONE corner well up over a nearly level other, lids half down, eyes slid aside at someone;
+  proud EVEN corners, lids right up, eyes straight out.
+- **bored / sad:** bored's eyes drift SIDEWAYS and level, the mouth flat and pushed to one side (no eyes down, no
+  both-corners-down: those were sad's); sad's eyes DOWN, both corners down, lids only a little down.
+- **pleading / sad:** pleading's eyes WIDE and level on the person (lids up), the mouth less down.
+- **curious / sincere:** curious's eyes OFF to the thing, one brow higher, a lopsided lift, the eyes a touch wider;
+  sincere straight on and even. On the woman (brows under the fringe) the eyes and mouth carry it.
+- **defeated / sad:** defeated's lids HEAVY, brows given up (nearly flat); sad keeps strong worried brows.
+
+**Said plainly (my own look):** at phone size, middle distance, all five now tell apart on all three faces; the
+woman's curious/sincere and defeated/sad are the faintest (her brows: fix 4, Sam's question 2). Every changed face
+looked at full size (close, unshrunk, clear) and the slight and big rows at phone size: no breakage; the face-fault
+check finds nothing on any of the fifteen. Sheet: out/pairs7-medium (sent), out/pairs7-close.
+**Changed for Sam's judging:** sheets 1-3's rows for smug, proud, bored, sad, pleading, curious and defeated (the
+sheets sent before show the old rows).
+
+## Chat 7: the ten gestures as clips (job step 6)
+
+**Tool:** gestures.py (`gestures.py OUT_DIR [GESTURE ...]`): one clip per gesture, then all joined; drawn at 12 a
+second, the file at 24; the journalist (Huwbris), medium shot, the house paper look. Every gesture has the before,
+main, hold and settle as timed keys, built only from kit pieces films already use: views' nod (sized by the eyes'
+travel, acting.screen_amount, the nod Sam passed), head roll and the face's slide (acting's 'head shake'), the
+shoulders with the arms riding (acting.pose's way), the hands through acting.arm_keys and named places (acting's
+'heart'; four added: shrug, palms up, point, chest), the face rows from feelings.py eased in and out.
+
+**Said plainly (Statement Two):** our hands are plain circles, so an open palm (shrug, palms up) and a FLAT hand on
+the chest show only as where the arm goes, never the hand's shape; and arms are still flat and drawn over the body
+(rule 91's learn-first item, "arms beyond the lap"). Lean in is side on: turned three-quarter, the lean barely showed.
+The shrug's shoulders lifted past about 15 units peak into points at the sleeve tops (kept at 14).
+**Found on the way:** acting's 'head shake' (the face's slide 8.4 and a roll) moves under the 10-dot floor at a
+medium shot: no shake on a phone. The clip's shake and the point's look use focus.py's front-on turn instead (Sam's Y,
+C2), the eyes leading by 0.17 s. If Sam passes the clip, acting's 'head shake' should move to focus (a kit change,
+with its kit test). Clips (sent; 32 s each, the ten in order): out/gestures7.mp4 (the man), -woman (DWP'd's work
+coach), -patriot (under the mask the feelings go through patriot_eye; his turn moves the eye hole's eyes and brows).
