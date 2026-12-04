@@ -29,3 +29,6 @@ And once it says it couldn't check an object or item, what happens then?
 ### 2026-12-04T08:34:09
 Okay, sounds good. Do first then do arms
 
+### 2026-12-04T08:52:21
+Why run the older tests?
+
