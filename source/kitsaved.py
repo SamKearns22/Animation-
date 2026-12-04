@@ -77,7 +77,11 @@ def _num(v):
         return [_num(x) for x in v]
     if isinstance(v, dict):
         return {k: _num(x) for k, x in v.items()}
-    return str(v)
+    if isinstance(v, (set, frozenset)):
+        return sorted(str(x) for x in v)
+    if isinstance(v, str):
+        return v
+    return '<' + type(v).__name__ + '>'   # a function or object: its kind only (its text holds a memory address)
 
 
 def moves():
