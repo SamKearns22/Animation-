@@ -3,3 +3,6 @@
 ### 2026-12-04T12:46:52
 3 senators, as in the number 3. You can use the references for inspiration on how they dress, but you don't need to copy anything about their persons. And yes to number 4.
 
+### 2026-12-04T12:48:18
+On the clip above, there's a lot of pop-in issues. Lots of details pop in at certain points. There's not a consistency in the rendering of the image. And his Christmas hat is drawn in front of the hair, but doesn't actually cover the hair. So obviously it doesn't look like it's a hat.
+
