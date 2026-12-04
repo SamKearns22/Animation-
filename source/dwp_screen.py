@@ -473,7 +473,7 @@ class Rig:
 
     def _chair(self, p):
         """The claimant's blue cantilever chair (Sam's photo 1): blue seat, chrome tube running down from the seat's
-        front to the floor and back along it. The big screen hides the back rest."""
+        front to the floor and back along it. The back rest rises behind the seat (Sam, 4 Dec)."""
         import solid_seat as SS                                     # the seat the legs rest on (S3e, 2 Dec: drawn
         st = seated_joints()['seat']                                # 78 lower, the knees hung over air)
         y0, fl = SS._seat_y(seated_joints()), LAP + SEAT_H
@@ -484,6 +484,15 @@ class Rig:
             tube = [V(x, y0 + 14, z1 - 10), V(x, y0 + 60, z1 + 10), V(x, fl - 4, z1), V(x, fl - 4, z0 - 40)]
             B.Pen.line(p, tube, INK, 9.5)
             B.Pen.line(p, tube, (196, 200, 206), 6.0)
+        # the back rest (Sam, 4 Dec: "the screen's chair doesn't have a back to it ... half complete"; photo 1: a tall
+        # blue panel behind the sitter, rising from the seat's rear). It was left out because the big screen hides it;
+        # its edges and top still show, and a chair is whole whether or not the page covers it. Drawn before the seat.
+        back = [V(x, y, z) for x in (-150, 150) for y in (y0 - 320, y0 - 20) for z in (z0 - 30, z0 - 6)]
+        B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in back]), (62, 98, 176), INK, 2.4)
+        for sx in (1, -1):                                          # the chrome stays holding the back to the seat (photo 1)
+            post = [V(sx * 96, y0 + 18, z0 + 10), V(sx * 96, y0 + 4, z0 - 6), V(sx * 96, y0 - 70, z0 - 12)]
+            B.Pen.line(p, post, INK, 9.5)
+            B.Pen.line(p, post, (196, 200, 206), 6.0)
         seat = [V(x, y, z) for x in (-140, 140) for y in (y0, y0 + 26) for z in (z0, z1)]
         B.Pen.poly(p, _hull([tuple(round(c, 2) for c in q) for q in seat]), (62, 98, 176), INK, 2.4)
 

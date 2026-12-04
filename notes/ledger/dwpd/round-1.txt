@@ -1,0 +1,38 @@
+== critique, round 1 pass 1 (2026-12-04): 11 fault(s), 1 can't tell
+-- look.md --
+1: Woman, brown bob, navy top, lanyard badge, mouth closed, flat stare; poster "Unive" cut off behind.
+2: Same woman, mouth open mid-speech, eyes sideways; poster "Unive" cropped; black chair edge left.
+3: Office wide: monitor-headed figure holds "Temporary disruption to some DWP online services"; woman at desk; "Jobcentre Plus" sign.
+4: Woman seated behind desk, hands on desk, calm, closed mouth; black monitor left; poster "Unive" cropped.
+5: Close on monitor-headed figure holding screen "GOV.UK Universal Credit, Temporary disruption to some DWP online services"; seated, tilted.
+6: Wide office: monitor-headed figure stands, holds paper; woman seated at desk; "Jobcentre Plus" sign.
+7: Same office: monitor figure leans, screen tilted; woman seated, hand raised; "Jobcentre Plus" sign.
+-- result.md --
+## Faults
+FAULT P2 [4]: panel 4 - brief says she looks up on her longest line; she stares straight at the lens, mouth shut, face blank.
+FAULT P2 [2]: panel 2 - brief says she glances to him on "disabled"; the glance is a sideways eye turn with a wide-open grin, reads as amused, not a glance at the screen figure.
+FAULT P2 [5]: panel 5 - brief says the screen leans in; the figure sits upright and the screen is only tilted, no lean toward her.
+FAULT P1 [6, 7]: panel 6 - brief says paper scrunched in both hands and dropped in the bin; one hand holds flat paper, the other arm hangs, bin untouched. Panel 7: the paper is gone with no scrunch or drop shown.
+FAULT O5 [6, 7]: panel 7 - a loose white blob at her right hand with nothing under it; on panel 6 the paper hovers by the screen arm's hand.
+FAULT P3 [3, 6, 7]: the light-blue arms fold in a sharp zig-zag at the screen edge, upper arm and forearm lengths change between panels, panel 5 arms are long and thin.
+FAULT P5 [3, 5, 6, 7]: the arms start from the screen's edge as stuck-on strips, not from a shoulder.
+FAULT O1 [1, 2, 4]: the poster word reads "Unive" because the head and crop cut it off; the brief's sign is not readable.
+FAULT P11 [1, 2]: no neck is visible; the head sits straight on the collar, jaw touching the shirt.
+FAULT P14 [2]: panel 2 - pupils sit against the lid edge on the glance, shine touches the outline.
+FAULT P12 [4]: she speaks her longest line yet the mouth is closed.
+CAN'T TELL A4 [1-7]: Hook Text frame not supplied; need the frame with the Hook Text box and TikTok buttons over it.
+CAN'T TELL P7 [6, 7]: the screen figure's feet and chair contact are small; a full-size crop of its feet and seat would show whether it is seated or standing.
+CAN'T TELL A2 [1-7]: sheet says "no reference" on every panel; a reference would show hair, badge and colours.
+
+## Checked
+1-7
+
+## Cold look
+Look.md named the woman, badge, poster, monitor-headed figure, Jobcentre Plus sign and the title text correctly. I wrongly read panel 6 as the figure holding "paper" without seeing the scrunch missing, and called panel 5 "seated, tilted" instead of noting it is not leaning in. I missed the loose white blob in panel 7 and read it as a raised hand.
+
+## Not on the list
+Her gaze in panels 1, 4 never meets the screen figure's eyeline in the wide shots; suggested line: eyelines meet across the two-shot.
+The monitor-headed figure's face is a screen with tiny text, unreadable at phone size in wide panels; suggested line: the key screen text reads at phone size in every wide.
+The same body, camera angle and desk reused across 3, 6, 7 look near identical; suggested line: each wide shows a visible change of pose between beats.
+The screen figure's pose in 5 is cropped at the frame edge, losing its arms; suggested line: no key hand or prop cut by the frame edge.
+

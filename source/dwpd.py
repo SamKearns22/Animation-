@@ -87,17 +87,18 @@ def _cut(a, b):
     return round(min(_L[a]['end'] + 0.2, max(_L[a]['end'], _L[b]['start'] - 0.04)), 3)
 
 
-# shot 1 broken up (Sam, 4 Dec, note 1 on animatic 3): "cut to a close up of her when she starts speaking and back to
-# the wide shot at half way through her line": the two-shot, her close-up from just before her first sound, the
-# two-shot again from "and" (word 7 of 12, just after "disabled", the line's middle in words and nearly in time)
-_C = {'1': round(_L['1']['words'][0][0] - 0.04, 3), '1c': round(_L['1']['words'][6][0] - 0.04, 3)}
-_C.update({n: _cut(a, b) for n, a, b in [('1w', '2', '3a'), ('1b', '3a', '3b'), ('2', '3b', '4'), ('3', '4', '5'),
+# the opening broken up (Sam, 4 Dec, twice): the wide shot for her line 1; a close-up on the screen for its line 2 ("I'm
+# the victim of a serious cyber attack"); a close-up on her from "Alright" (line 3) and back to the wide shot before
+# the middle of that line (word 6 of 12, "you", the line is 5.9 s long and the cut is at 2.2 s of it); then the film goes on
+_C = {'1': round(_L['2']['start'] - 0.04, 3), '1s': round(_L['3a']['start'] - 0.04, 3),
+      '1c': round(_L['3a']['words'][5][0] - 0.04, 3)}
+_C.update({n: _cut(a, b) for n, a, b in [('1b', '3a', '3b'), ('2', '3b', '4'), ('3', '4', '5'),
                                         ('4', '5', '6'), ('5', '6', '7'), ('6', '7', '8'), ('7', '8', '9'),
                                         ('8', '9', '10')]})
-_ORDER = ['1', '1c', '1w', '1b', '2', '3', '4', '5', '6', '7', '8', '9']
+_ORDER = ['1', '1s', '1c', '1b', '2', '3', '4', '5', '6', '7', '8', '9']
 SHOTS = [(n, 0.0 if i == 0 else _C[_ORDER[i - 1]], _C.get(n, DUR)) for i, n in enumerate(_ORDER)]
-SHOT_CAM = {'1': 'two', '1c': 'coach close', '1w': 'two', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach', '6': 'coach', '8': 'coach',
-            '3': 'screen', '5': 'screen', '7': 'screen close'}
+SHOT_CAM = {'1': 'two', '1s': 'screen close', '1c': 'coach close', '1b': 'two', '9': 'two', '2': 'coach', '4': 'coach',
+            '6': 'coach', '8': 'coach', '3': 'screen', '5': 'screen', '7': 'screen close'}
 SHOT_CAST = {n: (['screen', 'coach'] if SHOT_CAM[n] == 'two' else [SHOT_CAM[n].split()[0]]) for n, _, _ in SHOTS}
 SHOT_MARKS = SHOT_CAST                 # rule 38: who the front-on check looks at, per shot
 KEEP_CLEAR = []                        # no Hook Text in this film (NO_HOOK), nothing for it to cover

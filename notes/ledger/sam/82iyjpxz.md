@@ -9,3 +9,9 @@ Y. Have we fulfilled the original brief for this job?
 ### 2026-12-04T10:27:36
 Don't worry about the work coach and DWP. We will test this out on the next film. Close and wide shots, I don't really understand. Final check, yes we need to do that, but wait for me to say. Not automatic yet. Please make it automatic. But I don't want it to apply to DWP, I want it to apply to all films after DWP. The next one we're going to build will start soon. Woman with a fringe, don't worry about it, leave it as it is for now.
 
+### 2026-12-04T10:53:17
+Y
+
+### 2026-12-04T11:55:42
+Hello, how long on this task? Because I'm working on the next film now, and I need these acting guides implemented for that film.
+

@@ -10,6 +10,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hook_text import title_words  # noqa: E402  (every word starts with a capital: Sam, 4 Dec)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(os.path.dirname(HERE), 'story', 'follow-lines.md')
 ROW = re.compile(r'^- \[( |x)\] (.+?)(?: — (\S+) \(([^)]*)\))?$')
@@ -34,7 +37,7 @@ def line_for(film):
     rs = rows()
     for _, ticked, text, who in rs:
         if ticked and who == film:
-            return text
+            return title_words(text)
     free = [r for r in rs if not r[1]]
     if not free:
         sys.exit('finish REFUSED (rule 52): the follow lines in story/follow-lines.md are used up. Ask Sam for a new '
@@ -49,7 +52,7 @@ def line_for(film):
     print(f'follow line for {film}: "{text}" ({left} left)')
     if left <= 2:
         print(f'FOLLOW LINES: only {left} left: ask Sam for a new batch in this message')
-    return text
+    return title_words(text)
 
 
 if __name__ == '__main__':
