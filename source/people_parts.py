@@ -192,6 +192,21 @@ def open_collar_three(p, sp, nw, skin, sc, yc=-11.0):
     p.line([(on_v(52), 52), (o + 2, 58)], INK, 2.0)
 
 
+def collar_side(img, p, sp, t):
+    """The open collar from the side, facing right (Right first time, limit 1, chat 3, 4 Dec: from the side the open
+    collar had no drawing of its own, so the front one was wrapped round the neck and came out as broken white strips,
+    one standing at the nape). Now drawn for this view: the throat's skin runs on down into the V on the chest's front
+    edge (its outline carried on from the throat), the band round the neck's foot shows at the nape, and the near
+    collar point lies forward and down over the V's near edge. New films only (people.kit_torso_view: NEW_ONLY)."""
+    skin, sc = sp['skin'], sp.get('shirt', (246, 246, 246))
+    p.poly([(18, -14), (30, -6), (48, 1), (64, 11), (73, 26), (58, 54), (34, 16)], skin, None)
+    p.line(open_curve([(29, -14), (31, -6), (48, 1), (64, 11), (74, 26)], 3), INK, 2.6)   # throat into the chest
+    p.line([(75, 28), (58, 56)], INK, 2.2)                                               # the lapel's edge
+    with p.part():                                         # one piece of cloth: one outline, none between them
+        p.poly([(-33, -4), (-31, -16), (6, -18), (10, -6)], sc, INK, 2.0)                # the band at the nape
+        p.poly([(2, -18), (24, -14), (56, 48), (34, 34), (8, -4)], sc, INK, 2.0)         # the collar point
+
+
 def collar_torso(img, p, sp, t):
     """The open collar on the front torso, as an outfit piece (the neck's foot at the house's -11)."""
     open_collar(p, 0.0, -11.0, sp.get('neck_w', 1.0), sp['skin'], sp.get('shirt', (246, 246, 246)))

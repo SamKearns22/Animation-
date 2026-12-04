@@ -479,6 +479,7 @@ def draw(img, cam, k, sp, t=0.0, M=None):
     finally:
         V._E[0] = old
     p = B.Pen(img, sc)
+    limbs.fresh(p)                                    # no body handed to the arms yet in this drawing
     dt = cam.depth(tuple(mid))
     dep = {('arm', sd): cam.depth(tuple((k['el' + sd] + k['wr' + sd]) / 2)) for sd in 'LR'}
     dep.update({('leg', sd): cam.depth(tuple(k['kn' + sd])) for sd in 'LR'})

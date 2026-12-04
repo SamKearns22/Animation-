@@ -1072,7 +1072,7 @@ def turned():
     import people_famous as PF
     return {'robe': dict(back=PP.robe_back), 'officer': dict(back=PP.officer_back), 'open shirt': dict(back=None),
             'crucifix': dict(back=None), 'lanyard': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
-            'open collar': dict(back=None, own={'three': PP.collar_three}), 'flowers': dict(back=PP.flowers_torso),
+            'open collar': dict(back=None, own={'three': PP.collar_three, 'side': PP.collar_side}), 'flowers': dict(back=PP.flowers_torso),
             'crest': dict(back=None), 'skirt': dict(back=PP.skirt_torso), 'palms': dict(back=PP.palms_torso),
             'biker': dict(back=PP.biker_back), 'unicorn': dict(back=None),
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
@@ -1092,6 +1092,12 @@ def pieces(sp):
 WORN_OVER = ('headphones',)   # props that sit on the clothes (her unicorn print was drawn over her headphones)
 
 
+def NEW_ONLY():
+    """Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones)."""
+    import people_parts as PP
+    return (PP.collar_side,)
+
+
 TURNED_ON = True     # replicate turns the new turned pieces off to score a frame against the film (as PT.ON)
 FILM_TURNED = set()  # pieces the film being replicated draws turned itself (its own body props): left to it
 DREW = []            # the turned pieces drawn (replicate: a frame with any is scored again without them)
@@ -1106,6 +1112,8 @@ def kit_torso_view(img, p, sp, view, seated=False):
             continue
         DREW.append(e)
         own = tv[e].get('own', {}).get(view)
+        if own in NEW_ONLY() and not sp.get('one_line'):   # a film made before it keeps its old drawing
+            own = None
         if own:
             own(img, p, sp, 0.0)
             continue

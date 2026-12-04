@@ -380,6 +380,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     L0 = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, -1 if mirror else 1)
     L = L0 if squash is None else Tilted(L0, squash, 928.0 - j.get('bob', 0.0))
     p = B.Pen(img, L)
+    limbs.fresh(p)                                # no body handed to his arms yet in this drawing
     up = Lean(L, lean, view_deg)
     up_head = up if squash is None else Lean(Tilted(L0, dy=L.piv * (1 - squash)), lean, view_deg)
     if j.get('head_lean') and view not in ('front', 'back'):   # the head tipped about the neck, apart from the trunk
