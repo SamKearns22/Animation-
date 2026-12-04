@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 27.0% of a week; spent 10.81% (-16.19); 5 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 27.0% of a week; spent 12.14% (-14.86); 6 chats, 0 rounds, 0 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -28,6 +28,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-04 | 6fc5ed0a | est | sonnet | auto |  | 1.28 |  | 0 | 0 |
 | 2026-12-04 | 549a5f1e | est | opus | auto |  | 2.97 |  | 0 | 0 |
 | 2026-12-04 | e57972de | est | opus | auto |  | 2.64 |  | 0 | 0 |
+| 2026-12-04 | 4a5eeaa4 | est | opus | auto |  | 1.33 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-04 33b4dc60 (auto): 140 steps, history 291k at the end; Claude's words (thinking and writing) 41.3%, tool search 18.7%, pictures 12.4%, renders 7.1%, start-up reading 6.9%, small shell commands (listing, moving, copying) 4.2%, reading kit code 2.4%, whole-file .py read 1.9%, app tools (chats, files sent) 1.4%, messages and reminders 1.3%, film-file search 0.8%, page.py 0.7%, routine 0.5%, running checks and tools 0.3%, memory lapses (re-paying for the whole chat after a gap) 0.2%
@@ -35,6 +36,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-04 6fc5ed0a (auto): 151 steps, history 261k at the end; Claude's words (thinking and writing) 38.6%, tool search 12.5%, film-file search 12%, pictures 11.8%, start-up reading 10.2%, messages and reminders 3.2%, renders 3.1%, app tools (chats, files sent) 2.9%, small shell commands (listing, moving, copying) 1.8%, running checks and tools 1.6%, edit results 1%, routine 0.5%, page.py 0.4%, reading kit code 0.4%, tool lookups 0.1%, reading film code 0.1%
 - 2026-12-04 549a5f1e (auto): 179 steps, history 299k at the end; Claude's words (thinking and writing) 36%, tool search 22.1%, start-up reading 15.5%, pictures 6.1%, messages and reminders 5.2%, film-file search 4.9%, app tools (chats, files sent) 2.9%, renders 2.8%, reading guides 1.3%, small shell commands (listing, moving, copying) 1.1%, page.py 0.9%, reading notes 0.6%, helper results 0.4%, tool lookups 0.2%
 - 2026-12-04 e57972de (auto): 165 steps, history 289k at the end; Claude's words (thinking and writing) 37.5%, tool search 19.5%, pictures 18%, start-up reading 12.7%, film-file search 3.7%, running checks and tools 1.9%, messages and reminders 1.6%, small shell commands (listing, moving, copying) 1.5%, app tools (chats, files sent) 1.1%, page.py 0.9%, renders 0.8%, reading notes 0.4%, whole-file .py read 0.3%, reading kit code 0.2%, helper results 0.1%
+- 2026-12-04 4a5eeaa4 (auto): 114 steps, history 177k at the end; Claude's words (thinking and writing) 37%, tool search 24.2%, start-up reading 16.3%, renders 6.5%, film-file search 5%, pictures 3.8%, messages and reminders 1.5%, small shell commands (listing, moving, copying) 1.2%, running checks and tools 1.2%, app tools (chats, files sent) 1.2%, reading chat records 1%, reading kit code 0.3%, edit results 0.3%, reading notes 0.3%, routine 0.2%, tool lookups 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-04 33b4dc60 (auto): Claude's words 41.5%, carried history 28.6%, new writes 18.3%, start-up floor 11.6%. Biggest origins: Claude's words 69.9%, start-up floor 11.6%, result: tool search 6.7%. Leftover 0%
@@ -42,11 +44,13 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-04 6fc5ed0a (auto): Claude's words 34.9%, carried history 31.2%, new writes 18.6%, start-up floor 15.4%. Biggest origins: Claude's words 58.2%, start-up floor 15.4%, result: pictures 8.2%. Leftover 0%
 - 2026-12-04 549a5f1e (auto): carried history 44.7%, new writes 19.6%, Claude's words 19.6%, start-up floor 16.2%. Biggest origins: Claude's words 37.7%, result: tool search 20.2%, start-up floor 16.2%. Leftover 0%
 - 2026-12-04 e57972de (auto): carried history 41.6%, Claude's words 22.8%, new writes 20.9%, start-up floor 14.7%. Biggest origins: Claude's words 43.5%, result: tool search 20%, start-up floor 14.7%. Leftover 0%
+- 2026-12-04 4a5eeaa4 (auto): carried history 30.9%, Claude's words 26.9%, new writes 22.3%, start-up floor 19.9%. Biggest origins: Claude's words 45.3%, start-up floor 19.9%, result: tool search 18.8%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 14% of the film (1.49% of a week over 5 chats: start 1.47, re-learning 0.02; 0.30% a chat; step-1 context re-read is 12% of a chat on average).
+A new chat's start and re-learning cost 13% of the film (1.56% of a week over 6 chats: start 1.54, re-learning 0.02; 0.26% a chat; step-1 context re-read is 13% of a chat on average).
 - 2026-12-04 33b4dc60: step-1 context 41k; first real work at step 5 (0.03% of a week); read before it: notes/ledger/sam/wfxtgszu.md 0.3k
 - 2026-12-04 8ee2c3c9: step-1 context 42k; first real work at step 31 (0.54% of a week); read before it: source/nvidia_swoop.py 8.8k, source/huangderful.py 3.3k, source/mouths.py 2.4k, guides/acting-set.md 1.9k, source/actingset.py 1.6k, /tmp/claude-0/s/807126270309/scratchpad/t1.png 1.6k
 - 2026-12-04 6fc5ed0a: step-1 context 42k; first real work at step 3 (0.03% of a week); read before it: 
 - 2026-12-04 549a5f1e: step-1 context 42k; first real work at step 61 (0.77% of a week); read before it: notes/huangderful.md 6.3k, guides/job-packs.md 3.6k, source/huangderful.py 3.6k, guides/film-quality-rules.md 3.2k, guides/satire.md 1.8k, /tmp/w/v5/strip.jpg 1.6k
 - 2026-12-04 e57972de: step-1 context 42k; first real work at step 10 (0.1% of a week); read before it: story/huangderful-people.txt 1.6k, source/data/critique-src/huangderful/cast2-spec.json 1k, notes/ledger/huangderful.json 0.5k, guides/job-packs.md 0.3k, source/data/critique/huangderful/r2-p1/result.md 0.1k
+- 2026-12-04 4a5eeaa4: step-1 context 41k; first real work at step 6 (0.07% of a week); read before it: notes/huangderful.md 2k, guides/fix-pack.md 2k

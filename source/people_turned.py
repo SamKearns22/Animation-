@@ -171,7 +171,7 @@ def _hair(img, p, f, L, sp, look):
         fk = 1.35 if fc.get('pony_high') else 1.0                      # chat 9: Lucia's tail fuller (Sam)
         tail = [(x - 16, y), (x - 26 * k ** 0.5 * fk, y + 60 * k), (x - 20 * fk, y + 130 * k), (x - 4, y + 168 * k),
                 (x + 12 * fk, y + 132 * k), (x + 20 * k ** 0.5 * fk, y + 62 * k), (x + 16, y)]
-        p.poly(curve(tail, 3), hc, INK, 2.2)
+        TH.poly_on_hair(img, p, curve(tail, 3), hc, 2.2)       # no ink where the tail lies on the head's own hair
         for j in range(3):
             p.line(curve([(x - 6 + 6 * j, y + 14), (x - 10 + 7 * j, y + 80 * k), (x - 4 + 4 * j, y + 140 * k)], 3),
                    dk(hc, 0.72), 1.3)
