@@ -809,7 +809,11 @@ def _hair_front(p, f, L, fc, hc, skin):
         cap = [(-e - 0.02, 0.36), (-e - 0.03, 0.02), (-e + 0.04, -0.24), (-0.24, -0.4), (0.0, -0.45), (0.24, -0.4),
                (e - 0.04, -0.24), (e + 0.03, 0.02), (e + 0.02, 0.36), (e - 0.03, 0.34), (c - 0.02, 0.1),
                (c * 0.6, L['brow_y'] - 0.07), (-c * 0.6, L['brow_y'] - 0.07), (-c + 0.02, 0.1), (-e + 0.03, 0.34)]
-    p.poly(curve(f.pts(cap), 2), hc, INK, 2.4)
+    if st == 'long':                                          # the fall behind is wider than this cap all round,
+        p.poly(curve(f.pts(cap), 2), hc, None)                # so its outer edge drew a line inside the hair (one
+        p.line(open_curve(f.pts(cap[8:] + cap[:1]), 2), INK, 2.4)  # part check, Huang-derful's Jing, 5 Dec): ink only
+    else:                                                     # the hairline against the face
+        p.poly(curve(f.pts(cap), 2), hc, INK, 2.4)
     rng = np.random.default_rng(len(fc['m']) + 3)
     if st == 'bun' and fc.get('hair_messy'):
         messy_front(p, f, L, fc, hc, hl)

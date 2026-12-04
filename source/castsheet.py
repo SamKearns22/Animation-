@@ -451,6 +451,14 @@ def crotch_line(a):
     yc = y
     cloth = np.median(a[H - H // 6:][~bg[H - H // 6:]].astype(int), 0)
     near = lambda yy, xx: (0 <= xx < W) and np.abs(a[yy, xx].astype(int) - cloth).sum() < 60   # noqa: E731
+    for yy in range(min(H - 1, yc + 3), max(0, yc - 10), -1):   # the legs part right at a jacket's hem (a suit,
+        if (g[yy, max(0, x - 30):x + 31] < cloth.mean() - 10).mean() > 0.8:   # Huang-derful's senators, 5 Dec): above
+            return 0.0                                                         # is the jacket, its front edge no seam
+    def _wide(yy):
+        r = np.nonzero(~bg[yy])[0]
+        return (r.max() - r.min()) if len(r) else 0
+    if _wide(max(0, yc - 3)) > 1.12 * max(1, _wide(min(H - 1, yc + 4))):   # a dark jacket's hem shows no line on
+        return 0.0                                                     # black trousers: the jacket is wider than the legs
     run, miss, yy = 0, 0, yc - 4                 # the gap's own top edge (soft in a saved picture): up to 16 rows
     while yy > 0 and (miss <= 4 or (run == 0 and yy > yc - 20)):   # before a line starts
         wide = g[yy, max(0, x - 30):x + 31]

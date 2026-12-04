@@ -541,9 +541,68 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
         k = max(3, len(c) // 60)
         c = np.array([c[np.arange(i - k, i + k + 1) % len(c)].mean(0) for i in range(len(c))])[::2]
         q = [(x + x0, y + y0) for x, y in c]
+        on = _on_same_hair(img, m, x0, y0, q, colour)      # sampled before the fill covers it
         d.polygon(q, fill=colour)
-        d.line(q + q[:1], fill=INK, width=base.w(lw), joint='curve')
+        for run in _runs(q, [not k for k in on]):
+            d.line(run, fill=INK, width=base.w(lw), joint='curve')
     return m, x0, y0
+
+
+def poly_on_hair(img, p, pts, colour, lw=2.2):
+    """A filled hair shape (a ponytail) laid over hair already drawn: inked only where it meets something that is not
+    this same hair, so no line sits inside the hair (onepart; Huang-derful's Yan, 5 Dec). pts are pen units."""
+    from PIL import ImageDraw
+    base = p.pen if hasattr(p, 'pen') else p
+    q = [tuple(base.cam.P(*pt)) for pt in pts]
+    m = np.zeros((img.size[1], img.size[0]), np.uint8)
+    cv2.fillPoly(m, [np.round(np.array(q)).astype(np.int32)], 255)
+    on = _on_same_hair(img, m, 0, 0, q, colour)
+    d = ImageDraw.Draw(img)
+    d.polygon(q, fill=colour)
+    for run in _runs(q, [not k for k in on]):
+        d.line(run, fill=INK, width=base.w(lw), joint='curve')
+
+
+def _on_same_hair(img, m, x0, y0, q, colour, r=4, tol=14):
+    """For each outline point, True when the dots just outside the top's shape are already this hair's own colour
+    (a long fall drawn behind it): ink there is a line inside one part (onepart check; Huang-derful's Jing and Yan,
+    5 Dec). Outside = not in the mask m, within r dots."""
+    a = np.asarray(img.convert('RGB')).astype(int)
+    Hh, W = a.shape[:2]
+    col = np.array(colour[:3])
+    out = []
+    for x, y in q:
+        xi, yi = int(round(x)), int(round(y))
+        same = tot = 0
+        for dy in range(-r, r + 1, 2):
+            for dx in range(-r, r + 1, 2):
+                X, Y = xi + dx, yi + dy
+                mx, my = X - x0, Y - y0
+                if not (0 <= X < W and 0 <= Y < Hh):
+                    continue
+                if 0 <= my < m.shape[0] and 0 <= mx < m.shape[1] and m[my, mx]:
+                    continue
+                tot += 1
+                same += int(np.abs(a[Y, X] - col).max() <= tol)
+        out.append(tot > 0 and same >= 0.6 * tot)
+    return out
+
+
+def _runs(q, ink):
+    """The closed outline q split into the open runs where ink is True (all of it, closed, when every point is)."""
+    if all(ink):
+        return [list(q) + [q[0]]]
+    n, runs, cur = len(q), [], []
+    k0 = next(i for i in range(n) if not ink[i])
+    for j in range(1, n + 1):
+        i = (k0 + j) % n
+        if ink[i]:
+            cur.append(q[i])
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    return [r for r in runs if len(r) >= 2]
 
 
 def clipped(img, p, mask, draw):
