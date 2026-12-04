@@ -177,19 +177,36 @@ def huang_state(t):
     return 0.0, z, j, m, face
 
 def santa_hat(img, x, neck_y, s, bounce=0.0):
-    """A Santa hat that sits ON the head (Sam, 4 Dec, note 16): the dome is wider than his hair at every height (the hair is
-    about 105 px each side of the head's centre at 1.0 scale, its top 340 px above the neck mark), the brim runs round
-    the forehead just above the brows, so no hair shows above or beside it."""
+    """A Santa hat drawn the way cartoons draw one (Sam, 4 Dec, note 16: the first was "a massive red lump"). What makes it
+    read as a hat: a soft crown that TAPERS to a peak (never a box), a tip that flops over one side and hangs down beside
+    the head, a thick fluffy band that follows the forehead, a pompom, a fold line and a shadow under the band. It sits
+    on the head: the crown is wider than his hair at every height (hair: about 92 px each side 46 px above the band,
+    70 at 100, top 116 above, at 1.0 scale), so no hair shows over or beside it."""
     d = ImageDraw.Draw(img, "RGBA")
-    hx, brim = x, neck_y - 224 * s
-    P = lambda dx, dy: (hx + dx * s, brim + dy * s + (bounce * s if dy < -140 and dx > 60 else 0))
-    body = [P(-122, 4), P(-124, -70), P(-108, -120), P(-70, -160), P(-10, -184), P(60, -178), P(120, -160), P(158, -146),
-            P(150, -118), P(126, -122), P(122, -60), P(124, 4)]
-    d.polygon(body, fill=(205, 28, 40, 255), outline=(110, 10, 20, 255))
-    d.line([P(-124, -70), P(-108, -120), P(-70, -160), P(-10, -184), P(60, -178), P(120, -160)], fill=(110, 10, 20, 255), width=max(1, int(3 * s)), joint="curve")
-    d.rounded_rectangle((hx - 134 * s, brim - 22 * s, hx + 134 * s, brim + 20 * s), 18 * s, fill=(250, 250, 250, 255), outline=(190, 195, 205, 255))
-    r = 22 * s; px, py = P(158, -146)
-    d.ellipse((px - r, py - r, px + r, py + r), fill=(250, 250, 250, 255), outline=(190, 195, 205, 255))
+    hx, brim = x, neck_y - 222 * s
+    RED, DARK, LIGHT = (205, 28, 40, 255), (110, 10, 20, 255), (232, 70, 78, 255)
+    FUR, FUR_E = (252, 252, 254, 255), (176, 184, 200, 255)
+    P = lambda dx, dy: (hx + dx * s, brim + dy * s)
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))                        # a soft shadow the band throws on the forehead
+    ImageDraw.Draw(sh).rounded_rectangle((hx - 112 * s, brim + 10 * s, hx + 112 * s, brim + 30 * s), 10 * s, fill=(60, 30, 20, 70))
+    img.alpha_composite(sh)
+    crown = [P(-124, 4), P(-120, -45), P(-102, -88), P(-72, -122), P(-30, -146), P(12, -154), P(48, -146), P(80, -118), P(102, -80), P(116, -40), P(124, 4)]
+    d.polygon(crown, fill=RED, outline=DARK)
+    fb = bounce * .6 * s                                                   # the tip swings a little with his bounce
+    flop = [P(24, -153), P(84, -146), P(132, -112), P(160, -62), P(172, -4), P(174, 40), P(150, 42), P(146, -2), P(138, -50), P(112, -88), P(66, -116)]
+    flop = [(px_, py_ + fb * (1 if py_ > brim - 40 * s else .3)) for px_, py_ in flop]
+    d.polygon(flop, fill=RED, outline=DARK)
+    d.line([P(40, -146), P(100, -100), P(130, -52), P(150, 0)], fill=DARK, width=max(1, int(3 * s)), joint="curve")      # the fold
+    d.line([P(-96, -70), P(-62, -108), P(-24, -128)], fill=LIGHT, width=max(1, int(7 * s)), joint="curve")    # a soft highlight
+    pr = 24 * s; px_, py_ = P(162, 52); py_ += fb
+    # the band and the pompom: two passes (a grey rim first, white over it) so the fluffy edge has one clean outline
+    blobs = [(P(-124, 2), 22), (P(-96, 8), 21), (P(-64, 11), 21), (P(-32, 13), 21), (P(0, 14), 21), (P(32, 13), 21), (P(64, 11), 21),
+             (P(96, 8), 21), (P(124, 2), 22), (P(-112, -12), 20), (P(-60, -9), 20), (P(0, -8), 20), (P(60, -9), 20), (P(112, -12), 20)]
+    for pad, col in ((2.5 * s, FUR_E), (0, FUR)):
+        d.rounded_rectangle((hx - 126 * s - pad, brim - 16 * s - pad, hx + 126 * s + pad, brim + 14 * s + pad), 14 * s, fill=col)
+        for (cx_, cy_), r_ in blobs:
+            d.ellipse((cx_ - r_ * s - pad, cy_ - r_ * s - pad, cx_ + r_ * s + pad, cy_ + r_ * s + pad), fill=col)
+        d.ellipse((px_ - pr - pad, py_ - pr - pad, px_ + pr + pad, py_ + pr + pad), fill=col)
 
 def shadow(img, x, y, w):
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).ellipse((x - w, y - w * .22, x + w, y + w * .22), fill=(40, 60, 90, 70))
