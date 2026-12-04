@@ -39,3 +39,6 @@ Numerous pop-ins in circled area (picture 2) during the sweep in.
 Can you consider how to develop a more advanced tool to spot pop-ins in a video so I do not have to mention them to you?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-04T13:34:30
+@"/root/.claude/uploads/6fc5ed0a-67dd-513f-a228-a8c2604d8aaf/e36bc8a1-ScreenRecording_12-04-2026_13-31-07_1.mp4" The section I refer to in video if you want to frame by frame it
+
