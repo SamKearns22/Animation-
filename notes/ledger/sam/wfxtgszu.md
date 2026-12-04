@@ -21,3 +21,6 @@ Okay, so here's what we're going to do. Because the satire this time is turning 
 ### 2026-12-04T11:00:57
 Well, again, first of all, it has actually been confirmed that he had an affair with this woman, so that's not actually a moral problem, because that literally did happen. Second of all, the images don't imply that they are spies. All I want to see is the same outfit that is famous in this actual satirical case. And lastly, we're not actually rendering that woman, we're rendering 6 Chinese women who are very beautiful and could be like her. There aren't actually any ethical quandaries here. And all of this is in the public domain and understood, and is even being discussed in the Senate. So this isn't quite required, this hesitance.
 
+### 2026-12-04T11:02:32
+Yes to the first, no to the second because it needs to match up the music precisely, and yes to the third, give him a Santa hat. That sounds great.
+
