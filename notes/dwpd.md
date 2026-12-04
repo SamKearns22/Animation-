@@ -1,11 +1,22 @@
 # Notes for DWP'd (Sam, 30 Nov)
 
-## Where things stand (handover, chat 13, 3 Dec, Opus)
-- **Animatic 3 sent to Sam (chat 13):** animations/dwpd-animatic.mp4, his animatic-2 notes plus the yeet and his sounds
-  ("Chat 13" below). Waiting on his notes. **First job next chat:** the stray outlined patch on her hair at 47.5-48.0 s
-  (leaning 30 in for the take; frames 570-576 of the cache), then Sam's notes. Shot 9 alone re-renders with
+## Where things stand (handover, chat 13 end, 4 Dec, Opus)
+- **Sam's notes on animatic 3 (4 Dec), word for word, to do first (Build, Opus high):**
+  1. "We need to break up the opening shot, cut to a close up of her when she starts speaking and back to the wide
+     shot at half way through her line." (His own change to the locked shots: shot 1 becomes two-shot, her close-up
+     from her line 1's first word, back to the two-shot at the middle of line 1. A choice, not a mistake: rule 7.)
+  2. "She needs to use two hands to scrunch the paper — it's a two handed activity. Currently it looks as though it
+     sucks into one hand." (A mistake: the crumple, dwpd_note.draw_crumple + hand_at, is one fist; build both her
+     hands on the sheet over CRUMPLE_T, her right hand leaving the keys and coming back after. Put two-handed
+     handling into the tool, not just this frame: rule 2.)
+  3. "The cookies moment. He sits up straight at 'wait', and then a little forward at 'you have cookies?' Currently
+     he leans back too far." (Direction change: LOOK_UP 48 went too far. Find "wait" in Sam's take of line 8
+     (Screen_4 words file); lean to upright (about 0) on "wait", then a little forward on "You have cookies?";
+     arms sinking a bit stays unless it fights this.)
+  Then: the stray patch on her hair at 47.5-48.0 s (below). Then animatic 4 to Sam.
+- Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
-  container has no cache: 50 min).
+  container has no cache: about 50 min for the whole film).
 - Over budget: the film is past 15% of a week (about 18% with chat 13); told Sam.
 
 - **Done chat 10:** screencheck 13 of 13 and `dwpd.py looks` clean on the closer framing AND on her half of the note.
@@ -297,7 +308,6 @@ the first animatic. Compare every shot with this list line by line before sendin
 | 12 | coach | 9: two-shot | a pause staring hard at him, then the line still staring (Sam, 3 Dec) | still; types only after the line | "journal" |
 | 12 | screen | 9: two-shot | - | still, slumped back | - |
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.9% of a week (2026-12-03)
 - Chat 11 (3 Dec): looked at 47.0-50.6 s full size. Pinch/swing read; the DROP is weak (sheet vanishes behind desk edge, bin only seen below it). Moving the bin right/back put it behind her legs (worse, reverted). Real fix = bin on her left (toward camera) + left hand: not started.
 - Chat 11: DONE the drop fix: bin now at coach_pt(0.1,-0.5) (her left, toward camera), HAND='L'. Frames 48.6-51.0 checked at full size: reach, drop falls into the bin in view; looks clean. Next: screencheck, critique pack, pre-flight, offer animatic.
 - Chat 11 end: screencheck 13 of 13; kit tests on limbs.install: 27, only huw_closed_mouth_level and disgraced_animatic3_beats red (both old, other films, not marked yet: `kitmarks.py mark`). Pre-flight REFUSES, still to do (next chat, Sonnet): tick the 11 blank brief rows; SHOT_MARKS {shot:[who]}; KEEP_CLEAR (captions only; Sam said no Hook Text, so ask the checker to accept that: it still demands HOOK); phone-size look at each body move (`posecheck.py look FILM T` then `seen`), about 20 moves; HEAD LIFE for the screen (rule 74); a rough sheet of the coach (`rough.py sheet`, send, `sent`). Then offer the animatic.
@@ -326,3 +336,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Cost: process work, about 3 hours of checks (two actcheck runs of 10-30 min); not charged to the film's 14.9%.
 - Branches listed at the start (log files only): not merged, named here: wizardly-fermi, optimistic-hopper,
   r16-floor-all/deny, trusting-babbage, festive-archimedes, lucid-archimedes, jolly-ramanujan, upbeat-dirac.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 20.81% of a week (2026-12-04)

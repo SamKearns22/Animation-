@@ -48,8 +48,8 @@ install_circle_hands(B)
 F.guard(B)
 
 FILM = 'protest-tiers'
-CAST = PK.install(PK.load(FILM))
-CROWD = PK.crowds(FILM)['protester']
+CAST = PK.install(__import__('people_before').load(FILM))
+CROWD = __import__('people_before').crowds(FILM)['protester']
 M = V.M_PER_UNIT
 U = 1.0 / M                          # person units per metre
 

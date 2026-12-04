@@ -1,22 +1,19 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
-## Where things stand (3 Dec, end of chat 5; chat 6 next: Opus, high effort, Sam's pick becomes the cut)
-- Sam picked hair version 2 (note 28); it is his cut now (facehouse_c 'huang' cut='swept_side_b'), seven hair
-  kit tests green. Question 2: Sam picked 2 (the keeping-safe job first): it is one-route-kit's Change 2 part 2
-  (notes/one-route-kit.md), opened as its own chat. The film waits for it.
-- After the keeping-safe job: Huang chat 6, cast v6 with hair 2 (offer before building anything bigger), then question 2's answer.
-- Chat 5 built (notes 25-27): the sides' edge (sideburn in front of the ear, over the ear tops, behind them, nape
-  lower), temple fullness, 'cover_edge' (hair closes over a thin sliver of the drawn head at its outline above the
-  ears), hairfit.bare_patches and kittest hair_covers_the_sides (catches chat 4's edge); hair3d.measure leaves out
-  the glasses' own lines. Seven hair/face kit tests green; frozen copy renewed.
-- Still red from before (notes 4-6, 11); finished-films count 35 against a saved 34 and dwpd-animatic.mp4 not in the
-  freeze list (both as on 46aa03b9, not this chat).
-- Branches named, not merged (logs, settings tries): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg,
-  claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp,
-  claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9. The freeze/* branches
-  (patriots5, disgraced, brexit-is-done and their story pairs) are finished films' frozen copies, never merged by
-  design. Open rule requests: none. Chat 5's app cost: get_session gave no cost figure (usage missing), none
-  recorded. huang_hair3d.py's MAP sits under its frozen-copy line (as chat 4 found). Chat 6 opens on Sam's answer.
+## Where things stand (4 Dec, end of chat 6; the cast is built; the film waits for Sam's screenplay and title)
+- Cast v7 drawn (animations/huang-cast-v7.jpg): hair 2 (Sam: "The hair looks fine"), grin 3 (Sam's pick), the turned
+  grin in proportion (Sam: "Much better"). Both grin fixes are the project's standard (notes 30-31; kittests
+  grin_standard_width, grin_turned_in_proportion); the cast sheet lays the paper itself (kittest cast_sheet_on_paper).
+- Next for this film: Sam gives the screenplay and the title (rule 90: then `kitfilm.py begin huang` and the Plan
+  pack). Nothing to build before that.
+- Queued (not this film): one-route-kit chat 7 (small fixes to a finished film drawn in its saved copy), unless Sam
+  says no. The picture-tool paper sweep is in notes/tool-audit-findings.md for the tool audit.
+- Still red from before, not this film's (notes 4-6, 11); finished-films count 35 against 34 (clears with the tool
+  audit's Blessed cut).
+- Branches named, not merged (other chats mid-run, or logs and settings tries): claude/right-first-time-step0,
+  claude/tool-audit-chat4, claude/right-first-time-limit2-chat6, claude/wizardly-fermi-27yl91,
+  claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
+  claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc. freeze/* branches are finished films' saved copies.
 
 ## The brief as a checklist
 - [x] Jensen Huang built (face from 4 captioned photos, references/faces/huang/who.txt)
@@ -149,6 +146,29 @@
    point) and a bigger lump covered his bare temple corner (the temple point): every edit to the sides re-runs the
    cut's four points, not only the new check. And hair3d.measure counted the glasses' arm (drawn over the hair at
    the temple) as a seam; it now leaves out lines that are only there with the glasses on.
+
+29. Chat 6: cast v6 (hair 2) drawn; Sam: "The hair looks fine. There is still a wideness to the mouth I don't love."
+   Rule 30 (third mouth-width note; 12-13 before): wide=1.0 is his photos' measured width, so "matches the photos"
+   was the wrong goal. Best guess said to Sam: a photo's smile fades at the corners, ours draws white teeth corner to
+   corner, so the same width reads wider. Three widths sent (1.0, 0.88, 0.76; my pick 0.88); his number goes in
+   CAST, then the face maker learns it for new faces. Also fixed in castsheet.sheet: the paper look (rule S7; the
+   send gate refused v6 on white) and the name row running off the sheet; kittest cast_sheet_on_paper (red on the
+   old sheet). Sam asked whether the tests are useful: answered (the hair ones guard his pick; running them with no
+   hair change was spare). Branches named, not merged (other chats mid-run): claude/right-first-time-step0,
+   claude/tool-audit-chat4, claude/right-first-time-limit2-chat6.
+   Sam (chat 6): "This already existed? What happened": yes, the rule and the send gate existed; castsheet.sheet was
+   never changed when rule S7 came in (3 Dec), so the gap was in the tool. Said so; the sweep of other picture tools
+   with no for_sam is handed to the tool audit (a rough search: 137 files save a picture without house_look).
+30. Sam (chat 6): "Grin 3 is what we are after. Make that mouth size standard in our project please, as the wide
+   grin problem is an old one." Done: faces.GRIN_WIDE 0.76 read by every shared grin (house_mouth, facehouse_b/c,
+   people_famous.open_mouth); his CAST entry uses the standard; kittest grin_standard_width (caught 1.15).
+   Film-own grins left alone (Blessed, Ad-vanced Notice: finished films drawn from their saved copies).
+31. Sam on grin 3: "It's out of proportion on the 3/4 image -- too small" (a mistake, not a choice). Why: the turned
+   view put every mouth on the closed lips' cap (turnhead.TURN_MW 0.20, Sam's 29 Nov note on long resting lips), so
+   the open grin drew 0.36 of the front's share of the face; nothing compared the grin across views (the old
+   mouth_seen_faults only catches too LONG). Fixed: turnhead.grin_frame (measured width, own arch); share now 0.90.
+   Sam: "Much better, please make that standard": grin_frame used by house heads and famous faces; kittest
+   grin_turned_in_proportion (caught 0.36). Cast v7 drawn.
 
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),

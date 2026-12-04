@@ -2274,6 +2274,780 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "031942b6",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.43,
+   "src": "estimate",
+   "sid": "session_01U3pKR23AtcrxNmPKc489LS",
+   "steps": 117,
+   "hist_k": 161,
+   "kinds": {
+    "film-file search": 1.6,
+    "tool search": 17.7,
+    "page.py": 1.6,
+    "renders": 6.3,
+    "pictures": 3.2,
+    "app tools (chats, files sent)": 0.4,
+    "reading kit code": 0.5,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "running checks and tools": 0.5,
+    "reading notes": 0.4,
+    "messages and reminders": 31.2,
+    "Claude's words (thinking and writing)": 30.2,
+    "start-up reading": 5.4
+   },
+   "calls": {
+    "film-file search": 4,
+    "tool search": 64,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 18,
+    "pictures": 12,
+    "other": 13
+   },
+   "split": {
+    "usd": 5.2208,
+    "total": 5.2208,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 37.5,
+     "new writes": 31.1,
+     "Claude's words": 24.5,
+     "start-up floor": 6.9
+    },
+    "origins": {
+     "messages and reminders": 39.7,
+     "Claude's words": 38.4,
+     "result: tool search": 8.2,
+     "start-up floor": 6.9,
+     "result: pictures": 3.3,
+     "result: page.py": 1.4,
+     "result: other": 0.9,
+     "result: film-file search": 0.7,
+     "result: renders": 0.6
+    },
+    "named": {
+     "the app's notices and reminders": 27.6,
+     "writing code": 12.5,
+     "thinking": 11.8,
+     "our hooks (start-up, checks after each step)": 11.2,
+     "commands": 9.9,
+     "start-up reading (rules, tools, first files)": 6.9,
+     "looking at pictures": 3.3,
+     "reading kit code": 3.0,
+     "reading notes": 2.5,
+     "writing notes": 2.4,
+     "start-up and handover tools": 2.1,
+     "messages to Sam": 1.8,
+     "running checks and tools": 1.3,
+     "background-job notices": 0.8,
+     "renders": 0.7,
+     "tool lookups": 0.6,
+     "git and saving": 0.6,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "reading guides": 0.2,
+     "messages from Sam": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 19,
+    "work_pct": 0.18,
+    "reads": [
+     [
+      "source/castsheet.py",
+      2.4,
+      0.0272
+     ],
+     [
+      "notes/huang.md",
+      1.9,
+      0.0244
+     ],
+     [
+      "/home/user/Animation-/animations/huang-cast-v6.jpg",
+      1.6,
+      0.0183
+     ],
+     [
+      "/home/user/Animation-/animations/huang-hair-three-versions.jpg",
+      1.6,
+      0.018
+     ],
+     [
+      "guides/job-packs.md",
+      1.2,
+      0.0147
+     ],
+     [
+      "source/humancheck.py",
+      0.3,
+      0.0035
+     ],
+     [
+      "story/huang-people.txt",
+      0.3,
+      0.0035
+     ]
+    ],
+    "base_pct": 16.9
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 2,
+     "after show": 2
+    },
+    "other": {
+     "other": 15,
+     "shared:handover.py": 3,
+     "guides": 1,
+     "film notes": 5,
+     "shared:castsheet.py": 7,
+     "shared:house_look.py": 1,
+     "shared:hairfit.py": 3,
+     "shared:paperlook.py": 1,
+     "shared:kittest.py": 1,
+     "shared:kittests_houseline.py": 1,
+     "shared:kittests.py": 6,
+     "shared:humancheck.py": 1,
+     "shared:facehouse_c.py": 2,
+     "shared:people_famous.py": 5,
+     "shared:faces.py": 2,
+     "shared:kittests_bob.py": 2,
+     "shared:turnhead.py": 5,
+     "shared:notesteps.py": 2,
+     "shared:freeze.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      277
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      3086
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQzy8Y8yXFUDQgkctz3 --film huang 2",
+      "",
+      2938
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "for b in right-first-time-step0 tool-audit-chat4; do git fetch -q origin claude/",
+      "",
+      1524
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      551
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/huang.md",
+      "cast v\\|Cast v\\|cast sheet\\|castsheet",
+      "",
+      4634
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/huang.md",
+      "sed -n 20,40p notes/huang.md && sed -n 90,152p notes/huang.md",
+      "",
+      7796
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "huang",
+      "",
+      2100
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "notes/log",
+      "^ notes/log",
+      "",
+      2202
+     ],
+     [
+      10,
+      "other",
+      "shared:castsheet.py",
+      "notes/logs/castsheet-stamps.tsv source/castsheet.py",
+      "usage\\|python3\\|argv\\|def main",
+      "",
+      4911
+     ],
+     [
+      11,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "ls animations | grep -i cast | tail -5; mkdir -p /tmp/claude-0/s/190572221460/sc",
+      "",
+      70
+     ],
+     [
+      14,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/facehouse_c.py",
+      "for_sam\\|house_look\\|font\\|title\\|stamp\\|cache",
+      "",
+      521
+     ],
+     [
+      16,
+      "film",
+      "miss",
+      "source/house_look.py source/humancheck.py story/huang-people.txt source/castshee",
+      "def for_sam",
+      "",
+      3917
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "source/*.py .claude/settings.json",
+      "paper_faults",
+      "",
+      200
+     ],
+     [
+      19,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "sed -n 188,199p source/castsheet.py",
+      "",
+      436
+     ],
+     [
+      21,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "'sheet'",
+      "",
+      1828
+     ],
+     [
+      23,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py source/castsheet.py source/hairfit.py",
+      "def lay_on_paper",
+      "",
+      2078
+     ],
+     [
+      24,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py source/castsheet.py",
+      "def draw",
+      "",
+      1568
+     ],
+     [
+      25,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py",
+      "def _render\\b\\|def _render(",
+      "",
+      157
+     ],
+     [
+      26,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py source/house_look.py",
+      "^def _render",
+      "",
+      563
+     ],
+     [
+      28,
+      "other",
+      "shared:paperlook.py",
+      "source/paperlook.py",
+      "def grain_of",
+      "",
+      1041
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -5 import sys; sys.path.insert(0,'source') import ",
+      "",
+      138
+     ],
+     [
+      35,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py",
+      "_on_paper",
+      "",
+      336
+     ],
+     [
+      38,
+      "other",
+      "shared:kittest.py",
+      "source/kittest.py",
+      "^kittest",
+      "",
+      148
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests_houseline.py",
+      "source/kittests_houseline.py",
+      "^TESTS\\|TESTS = \\|def register\\|@test\\|^def test_",
+      "",
+      1858
+     ],
+     [
+      43,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests.py",
+      "cp source/castsheet.py /tmp/claude-0/s/190572221460/scratchpad/cs.py && git show",
+      "",
+      799
+     ],
+     [
+      44,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|passed|failed|RED",
+      "",
+      742
+     ],
+     [
+      45,
+      "other",
+      "film notes",
+      "notes/huang.md",
+      "grin\\|mouth",
+      "",
+      3018
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "source/fonts/DejaVuSans-Bold.ttf",
+      "passed|failed",
+      "",
+      343
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^import facehouse_c, castsheet/import facehouse as facehouse_c, castsh",
+      "",
+      17
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git merge --no-edit origin/claude/create-claude-md-oe",
+      "",
+      315
+     ],
+     [
+      54,
+      "film",
+      "miss",
+      "notes/kittest-stamps.tsv notes/logs/huang-show.log story/huang-page-shared.md st",
+      "git add -A notes/kittest-stamps.tsv notes/logs/huang-show.log story/huang-page-s",
+      "",
+      145
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3; do git push -q origin HEAD:claude/create-claude-md-oe8z4g 2>&1 |",
+      "",
+      81
+     ],
+     [
+      57,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py source/castsheet.py guides/film-quality-rules.md",
+      "Sam, 3 Dec",
+      "",
+      1000
+     ],
+     [
+      60,
+      "other",
+      "film notes",
+      "notes/huang.md",
+      "tool-audit\\|audit",
+      "",
+      203
+     ],
+     [
+      61,
+      "other",
+      "film notes",
+      "notes/tool-audit-findings.md notes/huang.md",
+      "cat >> notes/tool-audit-findings.md <<'EOF' - From Huang chat 6 (4 Dec): picture",
+      "",
+      31
+     ],
+     [
+      62,
+      "film",
+      "after show",
+      "source/huang_mouth.py source/*.py source/freeze.py",
+      "wide=1.12\\|'wide', 1.12\\|wide', 1\\.\\|house_mouth(",
+      "",
+      2187
+     ],
+     [
+      63,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/kittests*.py source/facehouse*.py source/people*.py",
+      "def grin_small_same",
+      "",
+      3704
+     ],
+     [
+      64,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/*.py",
+      "kind == 'grin'",
+      "",
+      2021
+     ],
+     [
+      65,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/people_famous.py source/facehouse_b.py source/facehouse_c",
+      "^GRIN_REF",
+      "",
+      1127
+     ],
+     [
+      66,
+      "film",
+      "after show",
+      "source/notesteps.py source/faces.py source/facehouse_b.py source/facehouse_c.py ",
+      "hw \\*= wide",
+      "",
+      129
+     ],
+     [
+      72,
+      "other",
+      "shared:kittests_bob.py",
+      "source/kittests_bob.py source/kittests.py",
+      "^ *File\\|mediapipe\\|AttributeError",
+      "",
+      76
+     ],
+     [
+      73,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/kittests.py",
+      "^kittests",
+      "",
+      121
+     ],
+     [
+      74,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|FAIL|RED|\u2717",
+      "",
+      742
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/190572221460/scratchpad/meas.py <<'EOF' import sys; sys.pa",
+      "",
+      366
+     ],
+     [
+      76,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "_turn_mouth(",
+      "",
+      1695
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "source/*.py",
+      "_turn_mouth\\b",
+      "",
+      282
+     ],
+     [
+      78,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "mouth(",
+      "",
+      281
+     ],
+     [
+      79,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def face_map\\|def _face_frame\\|fm, Lm\\|fm =",
+      "",
+      2022
+     ],
+     [
+      80,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/turnhead.py",
+      "^def mouth_frame",
+      "",
+      2094
+     ],
+     [
+      81,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "^TURN_MW\\|^SMILE_WIDEN\\|^LONG_MAX\\|^FAR_GAP",
+      "",
+      1351
+     ],
+     [
+      82,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/facehouse_c.py",
+      "^import turnhead\\|turnhead as TH",
+      "",
+      425
+     ],
+     [
+      87,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/people_turned.py source/turnhead.py",
+      "open_mouth\\|'grin'",
+      "",
+      620
+     ],
+     [
+      88,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py",
+      "sed -n 470,490p source/people_famous.py",
+      "",
+      933
+     ],
+     [
+      89,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/facehouse_c.py source/people_famous.py",
+      "^import turnhead\\|^    import turnhead\\|turnhead as TH",
+      "",
+      207
+     ],
+     [
+      90,
+      "other",
+      "shared:people_famous.py",
+      "source/people_famous.py source/facehouse_c.py",
+      "TH\\b = \\|as TH\\|import.*TH",
+      "",
+      571
+     ],
+     [
+      92,
+      "other",
+      "shared:kittests_bob.py",
+      "source/kittests_bob.py source/turnhead.py source/kittests.py",
+      "^kittests\\|turned/front",
+      "",
+      243
+     ],
+     [
+      93,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|FAIL",
+      "",
+      267
+     ],
+     [
+      95,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "bless|vance|advanced|ad-v",
+      "",
+      166
+     ],
+     [
+      100,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py 2>&1 | head -25",
+      "",
+      2390
+     ],
+     [
+      101,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py notes/huang.md",
+      "^## Where things stand",
+      "",
+      559
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/s/190572221460/kt.txt; pgrep -af kittests | head -3",
+      "",
+      1896
+     ],
+     [
+      105,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "changed\\|list\\|dry",
+      "",
+      171
+     ],
+     [
+      106,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests|^FAIL|NEW RED",
+      "",
+      267
+     ],
+     [
+      109,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/facehouse_b.py source/facehouse_c.py source/people_famous",
+      "git add source/faces.py source/facehouse_b.py source/facehouse_c.py source/peopl",
+      "",
+      69
+     ],
+     [
+      110,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests",
+      "",
+      191
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "git log --oneline -1; git rev-parse --short origin/claude/create-claude-md-oe8z4",
+      "",
+      219
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed",
+      "",
+      267
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

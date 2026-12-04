@@ -761,6 +761,9 @@ def brows(p, f, L, col, raise_, frown, thick=0.05, acting=False):
             continue
         ecx, ew = L['ecx'], L['ew']
         xi, xo, xm = ecx - 0.69 * ew, ecx + 0.98 * ew, ecx + 0.21 * ew
+        if side_on:                                # acting chat 10: side on, a wide-set face's brow ran round the head
+            xo = min(xo, f.a(L['brow_y']) * math.sin(math.radians(SIDE_END)))   # to its back edge (Lucia, 90 degrees
+            xm = min(xm, 0.5 * (xi + xo) + 0.3 * (xo - xi))                  # round: a hairline-long brow); capped
         up_ = raise_[0 if sgn < 0 else 1] if isinstance(raise_, (tuple, list)) else raise_
         y_m = L['brow_y'] - thick * 0.35 - up_
         yi, yo, ym = y_m + L['slope'] * (xm - xi) + frown, y_m - L['slope'] * (xo - xm), y_m - 0.008
@@ -774,6 +777,8 @@ def brows(p, f, L, col, raise_, frown, thick=0.05, acting=False):
 
 
 SIDE_TIP, SIDE_MID, SIDE_OUT = 0.8, 0.5, 0.0    # acting chat 9: a side-on frown's share at the brow's inner end,
+SIDE_END = 58.0                  # acting chat 10: the most a side-on brow's outer end goes round the head (degrees round
+#                                  the ring; the woman's passed 68, the man's 57: only Lucia's 90 is cut)
 SIDE_MID_UP = 0.8                # middle and outer end (front and turned: 1, 0, 0 as before); worried (inner ends
 #                                  up, FACS 1) lifts the inner half more: its middle's share
 
@@ -816,8 +821,20 @@ def mouth_frame(f, L, corners=0.0):
     """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW. A smile
     (corners above 0) pulls the corners out as well as up (FACS: the lip corner puller draws them back towards the
     ears); on the narrow turned mouth the lift alone made a steep wedge that read as a pout (acting chat 3)."""
-    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True)
+    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True,
+              mw_full=L['mw'])   # the measured width, for an OPEN grin (Huang chat 6: the cap is for closed lips)
     return Arch(f, Lm['mw'] / 2), Lm           # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
+
+
+def grin_frame(f, L):
+    """(frame, layout) for an OPEN grin on a turned face, the project's standard (Sam, 4 Dec, Huang chat 6: "It's out
+    of proportion on the 3/4 image -- too small", then "Much better, please make that standard"): the grin keeps the
+    measured mouth width the front uses, on its own arch; only the turn foreshortens it. The closed lips' cap
+    (TURN_MW) squeezed it to a third of the front's share of the face. Front or untouched layouts pass through."""
+    if 'mw_full' not in L:
+        return f, L
+    L = dict(L, mw=L['mw_full'])
+    return Arch(getattr(f, 'f', f), L['mw'] / 2), L
 
 
 def mouth(p, f, L, sp, lip_c, rest):

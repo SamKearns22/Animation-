@@ -170,7 +170,7 @@ def men():
     if not _MEN:
         import people as PK
         import patriots5_cast as PC
-        PK.install(PK.load('patriots5'))
+        PK.install(__import__('people_before').load('patriots5'))
         PC.install()
         _MEN.extend(PC.tower_men())
     return _MEN

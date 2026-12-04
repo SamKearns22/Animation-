@@ -584,3 +584,20 @@ check: "At the end of the job".
 Then on every sheet and clip sent (sheets 1-3 front and turned, open jaw, the Patriot, pairs7, pairs8 turned, the
 three gesture clips, the far cheek and the side-on brows): **"All pass"** (Sam, 4 Dec). Status above: every feeling
 and gesture is now *Sam* (passed); next, into the shared kit (job step 8).
+
+## Chat 10 (4 Dec): into the shared kit (job step 8), and Lucia's side-on brow
+**Moved (Sam: "All pass", 4 Dec):** the fifteen feelings at three strengths, the Patriot's eyes-only form
+(patriot_eye) and the ten gestures (their keys, hand places and the pose that plays them) now live in
+**source/actingset.py**; every film's acting list picks from there. The library's feelings.py and gestures.py import
+that one copy (nothing to edit twice). The how-to for each, its sources and its safe range: **guides/acting-set.md**.
+**Safe range, held by the tool:** `AS.feeling(name, strength)` takes slight, clear, big or a number 0 to 2; past big
+is cut to big, under slight to slight. Hand places are in acting.PLACES as 'g shrug', 'g point', 'g palms up',
+'g chest' (acting's own 'point' and 'shrug' unchanged: old films draw as before).
+**Checked the move changed nothing:** the old and new code drew identical frames (md5) for the man and the Patriot,
+shrug, point, hand to chest and nod, at two times each; the rows compare equal. **Kit test acting_set_in_kit.**
+**Lucia's side-on brow (found in chat 9):** the outer end sat at the very edge of the head (90 degrees round the
+ring), 1.5 eye widths behind her eye (the man's: 0.45). turnhead.SIDE_END caps a side-on brow's outer end at 58
+degrees (the man's 57, the woman's under her fringe: both drawn as before). Her brow now ends over the back of the eye
+like his; worried and cross slant on it as on the others (out/lucia-side-brows10.png: rest, worried, cross; Lucia,
+the man, the woman). **Kit test side_brow_stops_at_the_temple:** fails on the old drawing (1.50), passes now.
+**Not done:** the coach's first real use waits on DWP'd (job step 9); the full kit check (Sam: "at the end of the job").
