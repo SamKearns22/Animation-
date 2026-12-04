@@ -104,6 +104,34 @@ def dome(cx, cz, rx, rz, h, c, n=10):
         # half-ellipse drift built as a fan of vertical wedges
     return out
 
+def lobby():
+    """The entrance hall behind the doors (Sam, 4 Dec, note 19: the door led nowhere). From the news pictures of his return
+    to the Santa Clara headquarters: a tall light atrium where the staff packed in, with balconies on the upper floors
+    round it. Built behind the door plane (z below 0), seen only through the doorway. Flat colours, the house outline."""
+    S = []
+    W_, D_, H_ = 9.0, 11.0, 11.0                                  # kept lower than the roof edge (13.8), so none of it shows above the building
+    for ix in range(-5, 5):                                        # polished floor: big pale tiles
+        for iz in range(0, 6):
+            x0, z0 = ix * 2.0, -iz * 2.0
+            c = (226, 219, 206) if (ix + iz) % 2 else (216, 209, 196)
+            S.append(("decal", quad([(x0, .02, z0), (x0 + 2, .02, z0), (x0 + 2, .02, z0 - 2), (x0, .02, z0 - 2)], c, np.array([0, 1, 0.])), (200, 192, 178)))
+    S.append(quad([(-W_, 0, -D_), (W_, 0, -D_), (W_, H_, -D_), (-W_, H_, -D_)], (236, 230, 218), np.array([0, 0, 1.])))          # back wall
+    S.append(quad([(-W_, 0, 0), (-W_, 0, -D_), (-W_, H_, -D_), (-W_, H_, 0)], (226, 220, 208), np.array([1, 0, 0.])))             # side walls
+    S.append(quad([(W_, 0, -D_), (W_, 0, 0), (W_, H_, 0), (W_, H_, -D_)], (226, 220, 208), np.array([-1, 0, 0.])))
+    for x in range(-8, 9, 2):                                    # tall slats on the back wall
+        S.append(quad([(x - .12, 0, -D_ + .02), (x + .12, 0, -D_ + .02), (x + .12, H_, -D_ + .02), (x - .12, H_, -D_ + .02)], (205, 196, 180), np.array([0, 0, 1.])))
+    S.append(quad([(-W_, 1.9, -D_ + .03), (W_, 1.9, -D_ + .03), (W_, 2.4, -D_ + .03), (-W_, 2.4, -D_ + .03)], (118, 185, 0), np.array([0, 0, 1.])))   # a green band
+    for lv in (3.6, 7.4):                                          # balconies on the upper floors, round three sides
+        S += box(-W_, W_, lv, lv + .35, -D_, -D_ + 2.6, (190, 182, 168), (230, 224, 212))
+        S += box(-W_, -W_ + 2.6, lv, lv + .35, -D_ + 2.6, -.5, (190, 182, 168), (230, 224, 212))
+        S += box(W_ - 2.6, W_, lv, lv + .35, -D_ + 2.6, -.5, (190, 182, 168), (230, 224, 212))
+        S.append(quad([(-W_, lv + .35, -D_ + 2.6), (W_, lv + .35, -D_ + 2.6), (W_, lv + 1.35, -D_ + 2.6), (-W_, lv + 1.35, -D_ + 2.6)], (176, 208, 226), np.array([0, 0, 1.])))   # glass rail
+        S.append(quad([(-W_ + 2.6, lv + .35, -.5), (-W_ + 2.6, lv + .35, -D_ + 2.6), (-W_ + 2.6, lv + 1.35, -D_ + 2.6), (-W_ + 2.6, lv + 1.35, -.5)], (176, 208, 226), np.array([1, 0, 0.])))
+        S.append(quad([(W_ - 2.6, lv + .35, -D_ + 2.6), (W_ - 2.6, lv + .35, -.5), (W_ - 2.6, lv + 1.35, -.5), (W_ - 2.6, lv + 1.35, -D_ + 2.6)], (176, 208, 226), np.array([-1, 0, 0.])))
+    S += box(-6.2, -2.4, 0, 1.1, -8.6, -7.4, (150, 104, 66), (196, 150, 98))        # the reception desk
+    S += tree(.6, -6.5, 6.0)                                      # and a tall Christmas tree
+    return S
+
 def scenery():
     S = []
     # sky is drawn separately. ground: snow
@@ -125,6 +153,12 @@ def scenery():
             x0, x1 = i * 4, i * 4 + 4; y0, y1 = k * 4.6, k * 4.6 + 4.6
             tint = (86, 122, 150) if (i + k) % 2 else (104, 140, 168)
             if k == 2 and (i % 3 == 0): tint = (150, 178, 198)
+            if k == 0 and i in (-1, 0):                       # the doorway is a real opening (Sam, 4 Dec, note 19): glass beside it and above it only
+                lo, hi = (x0, -1.9) if i == -1 else (1.9, x1)
+                S.append(quad([(lo + .1, y0 + .1, 0), (hi - .1, y0 + .1, 0), (hi - .1, y1 - .1, 0), (lo + .1, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
+                a, b = (-1.9, x1) if i == -1 else (x0, 1.9)
+                S.append(quad([(a, 3.35, 0), (b, 3.35, 0), (b, y1 - .1, 0), (a, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
+                continue
             S.append(quad([(x0 + .1, y0 + .1, 0), (x1 - .1, y0 + .1, 0), (x1 - .1, y1 - .1, 0), (x0 + .1, y1 - .1, 0)], tint, np.array([0, 0, 1.])))
     S += box(-80, -2.1, 0, .5, -1, .6, (60, 66, 74)) + box(2.1, 80, 0, .5, -1, .6, (60, 66, 74))   # plinth, open at the doors
     S += box(-80, 80, 13.8, 14.6, -1, .8, (58, 64, 72), (244, 247, 252))   # roof edge with snow
@@ -133,7 +167,6 @@ def scenery():
     S += box(-7.5, 7.5, 5.0, 5.6, 0, 1.7, (50, 56, 64), (244, 247, 252))
     S.append(quad([(-7.5, 5.0, 0), (7.5, 5.0, 0), (7.5, 5.0, 1.7), (-7.5, 5.0, 1.7)], (205, 208, 214), np.array([0, -1, 0.])))
     S += box(-7.2, -6.6, 0, 5.0, 1.0, 1.5, (210, 214, 220)); S += box(6.6, 7.2, 0, 5.0, 1.0, 1.5, (210, 214, 220))
-    S.append(quad([(-1.9, 0, .0), (1.9, 0, .0), (1.9, 3.2, .0), (-1.9, 3.2, .0)], (255, 226, 150), np.array([0, 0, 1.])))
     S += box(-2.05, -1.9, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(1.9, 2.05, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(-2.05, 2.05, 3.2, 3.35, -.2, .06, (30, 32, 38))
     S.append(("doors",))
     return S
@@ -309,20 +342,30 @@ def render(args):
     n, fps, outdir = args; t = n / fps
     C = hermite(CAM, t); T = hermite(TGT, t); B = basis(C, T)
     img = sky(t).convert("RGBA"); d = ImageDraw.Draw(img, "RGBA")
-    items = []
+    items = []; door_items = []
     ang = math.radians(door_angle(t))
     # glowing interior when the doors open
     scene = list(SCENE)
     for it in scene:
         if it[0] == "doors":
             for side in (-1, 1):
-                hx = side * 1.8; ex = hx - side * 1.8 * math.cos(ang) * 1.0
-                ez = 1.8 * math.sin(ang) * 1.0
-                x2, z2 = hx - side * 1.8 * math.cos(ang), 0.05 + 1.8 * math.sin(ang)
-                col = (240, 245, 250) if door_angle(t) < 1 else (225, 232, 240)
+                hx = side * 1.8
+                dv = np.array([-side * math.cos(ang), 0, math.sin(ang)])           # along the leaf, from its hinge
+                nv = np.array([side * math.sin(ang), 0, math.cos(ang)])            # out of its outside face
+                x2, z2 = hx + dv[0] * 1.8, .05 + dv[2] * 1.8
                 pts = [(hx, 0, .05), (x2, 0, z2), (x2, 3.0, z2), (hx, 3.0, .05)]
-                items.append(("poly", [np.array(p, float) for p in pts], shade((150, 190, 215), np.array([0, 0, 1.]))))
-                items.append(("poly", [np.array(p, float) for p in [(hx - side*.15, .9, .06), (x2 + side*.15*math.cos(ang), .9, z2), (x2 + side*.15*math.cos(ang), 1.0, z2), (hx - side*.15, 1.0, .06)]], (200, 205, 212)))
+                door_items.append(("poly", [np.array(p, float) for p in pts], (150, 190, 215, 95)))   # glass: the hall shows through it
+                door_items.append(("poly", [np.array(p, float) for p in [(hx - side*.15, .9, .06), (x2 + side*.15*math.cos(ang), .9, z2), (x2 + side*.15*math.cos(ang), 1.0, z2), (hx - side*.15, 1.0, .06)]], (200, 205, 212)))
+                # a wreath hung on the leaf: it rides on the leaf's face (placed from the leaf's own corners every frame), so it
+                # turns and swings with the door and is hidden when that face turns away
+                c0 = np.array([hx, 1.95, .05]) + dv * .9 + nv * .05
+                if (C - c0) @ nv > 0:
+                    ring = [c0 + dv * .5 * math.cos(q) + np.array([0, .5 * math.sin(q), 0]) for q in np.linspace(0, 2 * math.pi, 25)]
+                    door_items.append(("doorline", ring, (28, 130, 60), 4.5))
+                    for q in range(8):
+                        qq = q * .785
+                        door_items.append(("doordot", c0 + dv * .5 * math.cos(qq) + np.array([0, .5 * math.sin(qq), 0]) + nv * .03, [(255, 80, 80), (255, 230, 120), (250, 250, 250), (110, 190, 255)][q % 4], .06))
+                    door_items.append(("doordot", c0 + np.array([0, -.5, 0]) + nv * .04, (205, 28, 40), .16))
         else: items.append(it)
     draw_list = []
     if door_angle(t) > .5:      # warm light spilling out from the lobby
@@ -342,51 +385,72 @@ def render(args):
         pc = clip_near([np.array(proj(p, C, B)) for p in g[1]])   # alone: the red and grey swapped, Sam's note 10)
         hgt = round(float(np.mean([p[1] for p in g[1]])), 3)
         if len(pc) >= 3: draw_list.append((1.5e6 - hgt * 1e6 + np.mean([p[2] for p in pc]), "dpoly", pc, g[2], line))
-    for it in items:
+    # DRAW ORDER (Sam, 4 Dec, note 19: decorations jumped in front of and behind the door). Three layers, then depth:
+    #  1. the hall behind the doors (everything past the door plane), far to near;
+    #  2. everything fixed to the front wall (glass panes, logo, wreaths, string lights), in the order they were put up
+    #     (never by depth, never "pulled forward" by a fudge number);
+    #  3. everything standing or hanging in front of the wall (the doors and what hangs on them, canes, trees), by depth.
+    def zs(it):
+        k = it[0]
+        if k in ("poly", "line", "logo"): return [float(q[2]) for q in it[1]]
+        if k in ("dot", "ring", "ball"): return [float(it[1][2])]
+        return None
+    def layered(idx, it, depth):
+        z = zs(it)
+        if z is not None:
+            if max(z) <= .02 and min(z) < -.05: return 1e6 + depth                       # inside, behind the door plane
+            if max(z) <= .3 and min(z) >= -.05: return 5e5 + (1e5 - idx)                 # on the wall
+        return depth
+    fc = lambda c: c if len(c) == 4 else tuple(c) + (255,)
+    for idx, it in enumerate(items + door_items):
+        is_door = idx >= len(items)
+        L = (lambda i_, it_, dp: dp) if is_door else layered
         if it[0] == "poly":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             pc = clip_near(pc)
             if len(pc) < 3: continue
-            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((depth, "poly", pc, it[2]))
+            depth = np.mean([p[2] for p in pc]) + (it[3] if len(it) > 3 else 0.0); draw_list.append((L(idx, it, depth), "poly", pc, it[2]))
         elif it[0] == "line":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             if min(p[2] for p in pc) < .5: continue
-            depth = np.mean([p[2] for p in pc]); draw_list.append((depth, "line", pc, it[2], it[3]))
-        elif it[0] == "dot":
+            depth = np.mean([p[2] for p in pc]); draw_list.append((L(idx, it, depth), "line", pc, it[2], it[3]))
+        elif it[0] == "doorline":
+            pc = [np.array(proj(p, C, B)) for p in it[1]]
+            if min(p[2] for p in pc) < .5: continue
+            depth = np.mean([p[2] for p in pc]) - .3; draw_list.append((depth, "line", pc, it[2], it[3]))
+        elif it[0] in ("dot", "doordot"):
             p = proj(it[1], C, B)
             if p[2] < .5: continue
-            draw_list.append((p[2] - (2.0 if it[1][2] < .3 else 0), "dot", p, it[2], it[3]))
+            if it[0] == "doordot": draw_list.append((p[2] - .3, "dot", p, it[2], it[3]))
+            else: draw_list.append((L(idx, it, p[2] - (2.0 if it[1][2] < .3 and zs(it) and not (max(zs(it)) <= .3 and min(zs(it)) >= -.05) else 0)), "dot", p, it[2], it[3]))
         elif it[0] == "ring":
             p = proj(it[1], C, B)
             if p[2] < .5: continue
-            draw_list.append((p[2] - (2.0 if it[1][2] < .3 else 0), "ring", p, it[2], it[3]))
+            draw_list.append((L(idx, it, p[2]), "ring", p, it[2], it[3]))
         elif it[0] == "ball":
             p = proj(it[1], C, B)
             if p[2] < .5: continue
-            draw_list.append((p[2] - (2.0 if it[1][2] < .3 else 0), "ball", p, it[2], it[3]))
+            draw_list.append((L(idx, it, p[2]), "ball", p, it[2], it[3]))
         elif it[0] == "mound":
             hull = mound_outline(it[1], it[2], it[3], it[4], it[5], C, B)
             if hull: draw_list.append((proj(it[1], C, B)[2], "mound", hull, proj(it[1] + np.array([0, it[4] * .5, 0]), C, B)))
         elif it[0] == "logo":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             if min(p[2] for p in pc) < .5: continue
-            draw_list.append((np.mean([p[2] for p in pc]) - 3.0, "logo", pc))
+            draw_list.append((L(idx, it, np.mean([p[2] for p in pc]) - 3.0), "logo", pc))
     # sort polygons far->near ; glow after the lobby but before the doors is handled by drawing first
     if HOOK: draw_list += HOOK(t, C, B)
     glow = [x for x in draw_list if x[0] == "glow"]; draw_list = [x for x in draw_list if x[0] != "glow"]
     draw_list.sort(key=lambda a: -a[0])
-    # lobby interior (always behind the doors, visible as the doors open)
-    if door_angle(t) > .5:
-        lob = [np.array(proj(np.array(p, float), C, B)) for p in [(-1.8, 0, -.2), (1.8, 0, -.2), (1.8, 3.0, -.2), (-1.8, 3.0, -.2)]]
-        lc = clip_near(lob)
-        if len(lc) >= 3:
-            pts = [to_screen(*p) for p in lc]; d.polygon(pts, fill=(255, 226, 150, 255))
     for a in draw_list:
         kind = a[1]
         if kind == "gpoly":
             pts = [to_screen(*p) for p in a[2]]; d.polygon(pts, fill=a[3] + (255,))
         elif kind == "poly":
-            pts = [to_screen(*p) for p in a[2]]; d.polygon(pts, fill=a[3] + (255,))
+            pts = [to_screen(*p) for p in a[2]]
+            if len(a[3]) == 4:                                  # glass: blended over what is behind it
+                ov_ = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov_).polygon(pts, fill=a[3]); img.alpha_composite(ov_); d = ImageDraw.Draw(img, "RGBA")
+            else: d.polygon(pts, fill=a[3] + (255,))
             d.line(pts + [pts[0]], fill=INK + (255,), width=OW, joint="curve")
         elif kind == "mound":                    # white snow, a pale blue shade low on the side away from the sun
             d.polygon(a[2], fill=(252, 253, 255, 255))
@@ -569,12 +633,7 @@ def world2():
         S.append(("dot", np.array([-4.35, 6.4 + 4.0 * k / 9, .1]), [(255, 230, 120), (255, 80, 80), (110, 190, 255)][k % 3], .1))
         S.append(("dot", np.array([4.35, 6.4 + 4.0 * k / 9, .1]), [(110, 190, 255), (255, 230, 120), (255, 80, 80)][k % 3], .1))
     S += boulevard()
-    # the lobby painted on the opening: a big tree and the reception desk
-    S.append(quad([(-1.9, 0, .005), (1.9, 0, .005), (1.9, .9, .005), (-1.9, .9, .005)], (196, 150, 98), np.array([0, 0, 1.])))
-    for k in range(4):
-        w = 1.0 - k * .22; S.append(quad([(-1.1 - w * .5, .9 + k * .55, .008), (-1.1 + w * .5, .9 + k * .55, .008), (-1.1, 1.65 + k * .55, .008)], (34, 120, 60), np.array([0, 0, 1.])))
-    S += [("dot", np.array([-1.1 + .35 * math.sin(k * 2.3), 1.1 + k * .12, .02]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .07) for k in range(12)]
-    S.append(quad([(.2, .9, .008), (1.7, .9, .008), (1.7, 1.55, .008), (.2, 1.55, .008)], (140, 96, 60), np.array([0, 0, 1.])))
+    S += lobby()
     return S
 def boulevard():
     """The boulevard to the doors (Sam, 4 Dec): red like a red carpet all the way up to the doors, a grey edge one paving
