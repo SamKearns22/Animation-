@@ -27,3 +27,6 @@ Once finished, are we done with the Huang build?
 
 If not, write me a handover I can copy and paste
 
+### 2026-12-04T09:55:41
+Which note for next chat?
+
