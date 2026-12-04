@@ -26,6 +26,7 @@ and the face-part test).
 - Handover check, not this job's: the freeze count 34 to 35 (as chats 1-6); dwpd_note.py's map and the who-uses-this
   index out of date (DWP'd's own files).
 - Chain depth: this chat is 6 of 8 the app allows, so the 03:11 restart comes into chat 7, not a new chat.
+- 03:11 restart (Sam's): ran in chat 7; cost watch amber at 123 steps, so handed to chat 8 (session_01J1JB7ZdcZRME7WCwrUKPxu, Opus high).
 
 ## Chat 6 detail
 - No Sam verdicts reached this chat (chat 5's own messages: none after the sheets were sent).
