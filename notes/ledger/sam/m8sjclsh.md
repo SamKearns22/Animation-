@@ -48,3 +48,7 @@ I just realised that the human characters look a bit small in comparison to the 
 ### 2026-12-04T13:41:53
 Y. Can you do a more handwritten, cursive title and add mistletoe on a left and right lettering detail?
 
+### 2026-12-04T13:55:01
+Attached is a misplaced frame where you see Jensen standing without his hat in the middle of the run. So that looks like bad code has slipped through. Also consider that maybe we'd best make the door not see-through. We either have to make it see-through and include him running up to it from the inside, or it can't be see-through, because currently it is see-through and we don't see him until he comes through the door.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
