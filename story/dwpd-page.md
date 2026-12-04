@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dwpd.py (861 lines)
+## dwpd.py (874 lines)
 - 19: HERE (data)
 - 25: FILM (data)
 - 26: PLAN (data)
@@ -93,31 +93,32 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 561: `_screen` 
 - 566: `class _quiet` Helper drawings (measuring where a hand lands, the same figure without its hand) are not frames of the film:
 - 578: NO_HOOK (data)
-- 579: HAND (data)
-- 582: `_hand_px` 
-- 606: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet
-- 638: PIECE_FIX (data)
-- 641: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
-- 647: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each 
-- 655: `_coach` 
-- 665: BIN_LAST (data)
-- 668: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
-- 673: `frame` 
-- 737: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
-- 743: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
-- 752: TYPING (data)
-- 753: TYPING_UNDER (data)
-- 754: TYPING_LUFS (data)
-- 755: TYPING_LAG (data)
-- 756: CRUNCH (data)
-- 757: BIN_HIT (data)
-- 758: BIN_HIT_AT (data)
-- 761: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba
-- 767: VOICE_OVER_BED_DB (data)
-- 770: `soundtrack` 
-- 811: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
+- 579: OTHER (data)
+- 580: HAND (data)
+- 583: `_hand_px` 
+- 607: `_coach_pose` Her figure, joints and place at t; from just before "thank" to the drop her right hand is taken to the sheet
+- 651: PIECE_FIX (data)
+- 654: `caption_at` Rule 62: captions 3-5 words a piece, each on its syllable (finish.py draws them in the kit's style).
+- 660: `take_measure` For coachcheck: how far her hand carries the note in the two-shot (pixels, take to drop) and the hold at each 
+- 668: `_coach` 
+- 678: BIN_LAST (data)
+- 681: `frame_image` The picture at film time t, in the shot the film is in then (for posecheck.look).
+- 686: `frame` 
+- 750: `still` A frame as Sam sees it while we build: the house paper look on the whole frame (rule S7, Sam 3 Dec).
+- 756: `picture` the board and the critique ask a film for its frame by this name: the shot's own camera (SHOT_CAM)
+- 765: TYPING (data)
+- 766: TYPING_UNDER (data)
+- 767: TYPING_LUFS (data)
+- 768: TYPING_LAG (data)
+- 769: CRUNCH (data)
+- 770: BIN_HIT (data)
+- 771: BIN_HIT_AT (data)
+- 774: `PAPER_FX` (file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ba
+- 780: VOICE_OVER_BED_DB (data)
+- 783: `soundtrack` 
+- 824: `look_checks` Build-stage looks (chat 8, Sam's two notes of 3 Dec: the hand check's seam and the legs' painted gap were
 
-## dwpd_note.py (476 lines)
+## dwpd_note.py (546 lines)
 - 55: DROOP (data)
 - 56: PAPER (data)
 - 57: WRITING (data)
@@ -162,14 +163,23 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 299: `hold_at` Where her fist really is at t (the drawn hand, which can fall short of the planned path); the planned point
 - 307: `_c0` 
 - 315: `hand_at` Where her fist is, as a picture point, while the sheet is hers: back with her as she sits back, still while
-- 343: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
-- 357: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
-- 370: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
-- 385: `draw_streak` Speed lines behind the ball, from where it was a moment ago (the whip and the flight are a drawing or two).
-- 401: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
-- 419: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
-- 434: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
-- 448: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe
+- 356: TWO_IN (data)
+- 357: TWO_OUT (data)
+- 358: TAKE_BALL (data)
+- 359: FAR_GRAB (data)
+- 360: FIST_PAD (data)
+- 361: SQUEEZES (data)
+- 362: LIFT (data)
+- 365: `_squeeze` Where the two-handed crumple happens (picture points, cached per camera): her fist at the start (L0), where he
+- 386: `two_hands` (her throwing fist, her other fist, the other hand's weight 0..1 over its rest on the keys) as picture points
+- 411: `reach` (target picture point, weight 0..1 of the target over her resting hand) for her taking hand at t.
+- 425: `_pxm` Picture dots per metre at the sheet: as he held it at the take, then at her fist along its path.
+- 438: `draw_ball` The scrunched sheet: an irregular paper blob with a few creases, centre c, radius r (picture dots).
+- 453: `draw_streak` Speed lines behind the ball, from where it was a moment ago (the whip and the flight are a drawing or two).
+- 469: `ball_at` (centre, radius) of the scrunched ball at t, in her fist until DROP, then thrown hard into the bin.
+- 489: `_gripped` The sheet stiff in her fist at c: its shape as he held it, its corner in her fingers, tipped part way down.
+- 504: `free_state` The sheet after he lets go: ('free', quad) gripped in her fist, crumpling, then ('ball', (centre, radius)).
+- 518: `draw_crumple` The sheet part way to a ball (k 0..1): its outline walked round, pulled in on the fist, more buckled as it goe
 
 ## dwpd_plan.py (123 lines)
 - 16: CEIL (data)

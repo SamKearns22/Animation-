@@ -361,9 +361,8 @@ SCREEN_ROWS = [
     dict(line='12', body='still, slumped back', still=True, slump=True, still_from_drop=1.0),
 ]
 SIT_UP = 4.0            # degrees in: sitting up and attentive from the start (Sam, 3 Dec: "a bit slumped")
-LOOK_UP = 48.0          # degrees back it tips to look up hopefully on "You have cookies?" (Sam, 3 Dec, animatic 2:
-#                         9 "isn't strong enough ... Really have him look up, his arms dropping a bit"): from 20 in
-#                         to 28 back in 0.35 s. A lift in the chair as well was tried: his thighs left the seat (no)
+UPRIGHT = 0.0           # degrees: sat up straight on the unspoken "wait" (Sam, 4 Dec; LOOK_UP 48 back was too far)
+ASK_IN = 10.0           # degrees in (6 did not show at phone size): a little forward on "You have cookies?" (Sam, 4 Dec)
 ARMS_SINK = 0.6         # share of the way from the pleading arms down to the lap as it looks up
 ROCK_HZ = 1.6           # the talk test's rock (Sam's Y, 30 Nov): in on a burst of words, back between them
 SAG = -7.0              # degrees back: sagging / slumped in the chair
@@ -443,11 +442,18 @@ def _keys():
             base = W.LEAN[6] - 6 if r.get('tip') == 6 else SIT_UP
             lean.append((L['start'], base, 0.5))
             stop = L['end']
-            if r.get('freeze'):          # Sam, 3 Dec: on "You have cookies?" it looks up hopefully and its arms freeze
+            if r.get('freeze'):          # Sam, 4 Dec (animatic 3, note 3): "He sits up straight at 'wait', and then
+                # a little forward at 'you have cookies?' Currently he leans back too far." His take has no "wait": it
+                # is the silent beat between "damaged." and "You have cookies?" (no sound there, 32.4-33.2 s), so it
+                # sits up straight in that beat, its pleading arms sinking a bit, then a little forward as it asks
+                wds = _L[r['line']]['words']
+                ask = next(i for i, wd in enumerate(wds) if i and wds[i - 1][2].endswith('.'))
+                beat0, beat1 = wds[ask - 1][1], wds[ask][0]
+                stop = beat0 + 0.1                       # the plea's rock ends with "damaged."
+                lean.append((beat0 + 0.6 * (beat1 - beat0), UPRIGHT, 0.4))          # "wait": sits up straight
+                arms.append((beat0 + 0.6 * (beat1 - beat0), ('plead', 'lap', ARMS_SINK), ('plead', 'lap', ARMS_SINK), 0.4))
                 wf = word_at(r['line'], r['freeze'])
-                stop = wf - 0.05
-                lean.append((wf + 0.15, base - LOOK_UP, 0.35))      # tips well back: its face lifts, hopeful
-                arms.append((wf + 0.2, ('plead', 'lap', ARMS_SINK), ('plead', 'lap', ARMS_SINK), 0.35))   # arms sink a bit
+                lean.append((wf + 0.1, ASK_IN, 0.35))                                 # a little forward to ask
             rocks.append((L['start'], stop, w, W.LEAN[r['tip']] - base))
         elif r.get('tip'):
             lean.append((w, W.LEAN[r['tip']], 0.8))

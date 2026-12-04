@@ -24,6 +24,9 @@
   closes on the ball for the throw (dwpd_note.two_hands, _squeeze). Tool: grips.HANDS_FOR / hands_faults (a scrunch,
   tear or fold takes two hands); the film prints a fault if fewer are on it. Seen full size at 48.95-49.9 s. Went 4
   steps past the note's limit (the crop box was in the small video's size; still.py now takes full-size boxes).
+- **Chat 14, note 3 built:** Sam's take has no "wait" (no sound between "damaged." and "You have cookies?", 32.4-33.2
+  s): read as that silent beat. The plea's rock ends with "damaged."; it sits up straight (0) in the beat, pleading arms
+  sinking a bit; then 10 in on "cookies" (6 did not show at phone size). Told Sam the reading.
 - **Next (chat 14, Build, Opus high):** the three notes above, the hair patch, animatic 4.
 - Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
