@@ -56,3 +56,43 @@ face: chin_long +0.06, jaw_wide +0.05, eye_tilt +1.0, eye_size +0.04, nose_long 
 eyes: 52 38 30 | lips: 192 66 80 | brows: 40 30 28, width 4.6 | lashes | nose: straight | soft
 outfit: dress 188 32 48, dress 188 32 48, sleeves short, trousers 236 200 172, shoes 150 24 36
 extras: skirt, flowers
+
+# Section 2 (5 Dec). Three invented US senators: Sam, 4 Dec: references only for how they dress, no copying any real
+# senator. Dress measured from the news photos of the 3 Dec 2026 Senate hearing room (references/huangderful/hearing):
+# dark navy or charcoal suits, white or pale blue shirts, plain ties (blue, purple, red), older faces, grey and white
+# hair, thin glasses; the older woman in a black jacket over a white top, a silver-white bob.
+
+# barlow: Senator Barlow (invented): tall, white hair combed to the side, navy suit, white shirt, red tie
+body: 1.84 m, man
+skin: 232 196 172 | hair: side, 236 234 228
+face: face_wide -0.04, jaw_wide +0.06, chin_long +0.04, nose_long +0.03
+eyes: 70 80 96 | brows: 200 198 192, width 4.6
+outfit: suit 30 38 64, shirt white, tie 168 30 42, trousers 30 38 64, shoes 22 20 20
+
+# dunmore: Senator Dunmore (invented): shorter and broad, grey hair thin on top, charcoal suit, pale blue shirt,
+# purple tie, thin glasses
+body: 1.74 m, man, shoulders 166
+skin: 226 186 160 | hair: receding, 150 148 144
+face: face_wide +0.08, jaw_wide +0.08, chin_long -0.03
+eyes: 80 70 60 | brows: 120 118 114, width 4.8 | glasses: 60 60 66
+outfit: suit 58 60 66, shirt 196 214 232, tie 104 52 112, trousers 58 60 66, shoes 22 20 20
+
+# whitcombe: Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers
+body: 1.66 m, woman, build woman
+skin: 236 202 182 | hair: bob, 226 224 220
+face: face_wide -0.05, chin_long +0.03, nose_long +0.02
+eyes: 84 100 118 | lips: 176 96 98 | brows: 170 166 160, width 4.4
+outfit: suit 26 26 30, shirt white, no tie, trousers 26 26 30, shoes 22 20 20
+
+# staff: NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return
+# (references/huangderful/lobby-return): mostly dark hoodies and jackets, some green and cream jumpers, pale and dark
+# jeans, white or black trainers; many hold a phone up to film him, others clap or punch the air.
+crowd: staff
+count: 24
+mix: santaclara
+hats: 0
+seed: 2200 + i
+body (i): 1.78 m, man; 1.64 m, woman; 1.82 m, man; 1.74 m, man; 1.60 m, woman; 1.76 m, man; 1.69 m, woman; 1.80 m, man
+outfit (i): jumper 26 26 30, shirt 26 26 30, no tie; jumper 40 92 70, shirt 40 92 70, no tie; jumper 54 56 60, shirt 54 56 60, no tie; jumper 226 220 204, shirt 226 220 204, no tie; jumper 34 38 56, shirt 34 38 56, no tie; jumper 26 26 30, shirt 200 214 230, no tie
+trousers (i): 140 164 196; 30 30 34; 58 74 110; 226 220 204; 30 30 34; 96 120 160; 58 74 110
+shoes (i): 236 236 232; 22 22 24; 236 236 232; 120 120 124

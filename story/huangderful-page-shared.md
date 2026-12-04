@@ -27,31 +27,31 @@
 - 129: ARMS (data)
 - 131: `_deg_at` 
 - 138: `huang_state` (x, z, pose joints, mouth, extras) for Jensen Huang; None before he steps out.
-- 179: `santa_hat` 
-- 188: `shadow` 
-- 192: `person_item` 
-- 231: `hook` 
-- 247: LINES (data)
-- 251: SHOW (data)
-- 252: LF (data)
-- 252: TF (data)
-- 254: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
-- 268: `post` 
-- 308: NAME (data)
-- 309: HAS (data)
-- 310: SHOTS (data)
-- 311: SHOT_CAST (data)
-- 312: DUR (data)
-- 312: BLACK_AT (data)
-- 313: HOOK (data)
-- 314: SHOT_MARKS (data)
-- 316: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
-- 332: KEEP_CLEAR (data)
-- 334: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
-- 342: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
-- 351: `caption_at` The sing-along words on screen at t (one line).
-- 357: `people_at` Where everyone stands at t (for the clip check): name, x, z.
-- 364: `clip_check` 
+- 179: `santa_hat` A Santa hat measured from a real photo of a man wearing one (Sam, 4 Dec, note 16: two drawings were wrong). Wh ¦ at the photo shows: the hat is SMALL and snug (the red crown stands only about 0.4 of a head's height above the band), the band is a thick fluffy roll a touch wider than the head, set low on the forehead, the crown is a soft rounded triangle, and the tip folds over to one side with a small pompom at about band height beside the head. No stray lines. The crown stays over his hair at every height (hair: about 92 px each side 46 px above the band, top 116 above, at 1.0 scale). WORN ON THE HEAD (5 Dec: in v5 the hat was laid on the picture at a fixed height above the neck, so when he tipped his head back on "year" the face slid under it and the band covered his eyes and glasses): it is the kit's head prop (views' head_props), drawn in the head's own frame after the head, so it nods, tilts, turns and leans with it in every view. Returns draw(pen, view, sp, hx, hy); hy is the head centre (person units).
+- 212: `shadow` 
+- 216: `person_item` 
+- 245: `hook` 
+- 261: LINES (data)
+- 265: SHOW (data)
+- 266: LF (data)
+- 266: TF (data)
+- 268: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
+- 282: `post` 
+- 322: NAME (data)
+- 323: HAS (data)
+- 324: SHOTS (data)
+- 325: SHOT_CAST (data)
+- 326: DUR (data)
+- 326: BLACK_AT (data)
+- 327: HOOK (data)
+- 328: SHOT_MARKS (data)
+- 330: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
+- 346: KEEP_CLEAR (data)
+- 348: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
+- 356: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
+- 365: `caption_at` The sing-along words on screen at t (one line).
+- 371: `people_at` Where everyone stands at t (for the clip check): name, x, z.
+- 378: `clip_check` 
 
 ## actcheck.py (311 lines)
 - 1: (the file) actcheck: does the drawn acting carry the acting list? (Sam, 29 Nov, Patriots 5 notes on animatic 6: "the acting notes you provided earlier in the build have not been convincingly implemented in many scenes. Often, you describe the acting required in context very well in your plan but only get it right when I ask you to take a look at those same notes a second time.") Why it was missed: rule 74's checks proved the acting list was written and sent, and that a talking head moves at all (preflight.head_life_faults); nothing measured the drawing against the list. A head that bobs 2 px passed, so shots 3, 5, 6 and 10 of Patriots 5 went to Sam with the list's "eager", "sincerely touched", "big hand gestures" and "startles" barely visible. This check measures, from the recorded drawing (cover.py splits every person into body, arms and head), how much each acting person moves, at phone size, in head-heights, and compares it with Sam's own good example: the Patriot's "Jesus Christ, lads" in Patriots 3 (a new big arm pose about twice a second, eyes darting). MAP sample 40 ........ track(film, who, t0, t1, fps): per time, each part's box, centre and far point (the hand end of an arm: hand_end, the arm pixel furthest from the body's centre, or from the frame edge cutting it) and a small grey copy of the head (the face) measure 90 ....... energy(track): hand beats a second (a hand moving more than BEAT_HH head-heights in a third of a second, counted once per move), hand travel a second, head travel, face changes (the head's own drawing changing inside its box: eyes, brows, mouth) rows 150 ......... ROWS in the film (ACT_ROWS: (shot, who, kind, t0, t1) shot-relative, kind 'talk' or 'react'); face_step(), face_faults() .. the face from the settings the drawing used (views_d.face_settings, recorded by cover): a change is the settings moving FACE_UNIT; saucer eyes (WIDE_MAX) where Sam did not ask for them (the film's FACE_ASKED), and wide eyes then a half-shut droop (Sam's notes 36, 44) faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19) example .......... notes/learn/acting-weak/ (Sam's 29 Nov words; the measured numbers of the good and weak shots) python3 source/actcheck.py FILM every ACT_ROWS row of the film python3 source/actcheck.py FILM SHOT WHO [KIND] one row (the whole shot) gate ............. gate(name): finish.py stops an animatic unless the last full run was on this code, all PASS
@@ -3214,7 +3214,7 @@
 - 130: `test` The fault, saved as an example: a round like chat 30's (four notes, ~35 steps each, nobody told). Replayed ¦ here as tool calls: the counter must speak at 12 and at 20, 25, 30 on the stuck note, stay quiet on a note finished in 9, start a note from a show call when no marker is used, and log only the overrun.
 - 170: `main` 
 
-## nvidia_swoop.py (653 lines)
+## nvidia_swoop.py (746 lines)
 - 1: (the file) NVIDIA HQ Christmas opening, shot 1 test: the camera swoops down in front of the building, passes the Christmas NVIDIA sign and lands facing the front doors. Simple 3D set in metres, painter's-order polygons. Usage: nvidia_swoop.py OUTDIR [FPS] [SECONDS] (frames as PNG; door bursts open at DOOR_T) MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) logo_texture() .. shade() ......... wob() ........... Hand-cut: every corner is a touch off, the same way wherever it is shared (no ruler- quad() .......... box() ........... card() .......... A round thing (trunk, cone, bush) drawn as its outline turned to face the camera eve dome() .......... scenery() ....... tinsel() ........ tree() .......... drift() ......... sign() .......... Big freestanding NVIDIA monument sign, left of the path, wrapped in Christmas. decor() ......... candy_cane() .... A candy cane, striped, its hook turned to `hook` (+1 right, -1 left). present() ....... snowman() ....... lamp_post() ..... more_decor() .... hermite() ....... basis() ......... proj() .......... to_screen() ..... clip_near() ..... sky() ........... door_angle() .... render() ........ blob_v() ........ blob_h() ........ ridge() ......... palm() .......... car() ........... bush() .......... tower() ......... world2() ........ boulevard() ..... The boulevard to the doors (Sam, 4 Dec): red like a red carpet all the way up to the mound_outline() .. A snow mound's outline as the camera sees it: a dome (rings of points rising to its footprints() .... Every solid thing standing on the ground, as (x0, x1, z0, z1, name): what a person's clip_faults() ... people_at(t) -> [(name, x, z)]. Every frame where a person's feet (a circle r metres tables: HFOV, F, HOOK, POST, DOOR_T, SUN, GREEN, INK, OW, FONT, LOGO, SCENE, CAM, TGT, SCENE
 - 50: HFOV (data)
 - 50: F (data)
@@ -3231,44 +3231,45 @@
 - 70: `shade` 
 - 72: `wob` Hand-cut: every corner is a touch off, the same way wherever it is shared (no ruler-straight boxes).
 - 76: `quad` 
-- 83: `box` 
-- 91: `card` A round thing (trunk, cone, bush) drawn as its outline turned to face the camera every frame: a cylinder or co ¦ ne looks the same from every side, so it is solid from every side (Sam, 4 Dec: flat cutouts showed as the camera passed). pts are (across, up) in metres from `base`; dz nudges its depth (a shading piece drawn over its own card).
-- 96: `dome` 
-- 107: `scenery` 
-- 141: `tinsel` 
-- 146: `tree` 
-- 160: `drift` 
-- 169: `sign` Big freestanding NVIDIA monument sign, left of the path, wrapped in Christmas.
-- 189: `decor` 
-- 208: `candy_cane` A candy cane, striped, its hook turned to `hook` (+1 right, -1 left).
-- 218: `present` 
-- 224: `snowman` 
-- 231: `lamp_post` 
-- 238: `more_decor` 
-- 266: SCENE (data)
-- 269: `hermite` 
-- 279: CAM (data)
-- 280: TGT (data)
-- 281: `basis` 
-- 284: `proj` 
-- 287: `to_screen` 
-- 288: `clip_near` 
-- 298: `sky` 
-- 302: `door_angle` 
-- 308: `render` 
-- 455: `blob_v` 
-- 461: `blob_h` 
-- 467: `ridge` 
-- 478: `palm` 
-- 497: `car` 
-- 505: `bush` 
-- 510: `tower` 
-- 519: `world2` 
-- 576: `boulevard` The boulevard to the doors (Sam, 4 Dec): red like a red carpet all the way up to the doors, a grey edge one pa ¦ ving tile wide each side, and nothing else on it but little tufts of snow. Flat ground pieces draw lowest first (render: by height), so the red never swaps with the grey as the camera moves (Sam's note 10).
-- 593: `mound_outline` A snow mound's outline as the camera sees it: a dome (rings of points rising to its top), the outer edge of al ¦ l of them. Solid from every side and from above.
-- 614: SCENE (data)
-- 618: `footprints` Every solid thing standing on the ground, as (x0, x1, z0, z1, name): what a person's feet may never enter. ¦ Flat ground pieces (under min_top metres) are walked on, not into.
-- 637: `clip_faults` people_at(t) -> [(name, x, z)]. Every frame where a person's feet (a circle r metres) stand in a solid thing o ¦ r in another person: the render refuses to start while any is left (the tools hold the limit).
+- 83: `box` A solid box. A LONG box (over `seg` metres along the ground) is built of short lengths (5 Dec, note 18: the 78 ¦ m plinth was one face, sorted by the average distance of its whole length, so as the camera came down the snow drifts in front of it swapped in front and behind). Each length is sorted by where it really is; the faces between lengths are left out and the joins carry no ink (each face says which of its edges are the box's own), so it looks as one box.
+- 112: `card` A round thing (trunk, cone, bush) drawn as its outline turned to face the camera every frame: a cylinder or co ¦ ne looks the same from every side, so it is solid from every side (Sam, 4 Dec: flat cutouts showed as the camera passed). pts are (across, up) in metres from `base`; dz nudges its depth (a shading piece drawn over its own card).
+- 117: `dome` 
+- 128: `lobby` The entrance hall behind the doors (Sam, 4 Dec, note 19: the door led nowhere). From the news pictures of his  ¦ return to the Santa Clara headquarters: a tall light atrium where the staff packed in, with balconies on the upper floors round it. Built behind the door plane (z below 0), seen only through the doorway. Flat colours, the house outline.
+- 156: `scenery` 
+- 195: `tinsel` 
+- 200: `tree` 
+- 214: `drift` 
+- 223: `sign` Big freestanding NVIDIA monument sign, left of the path, wrapped in Christmas.
+- 243: `decor` 
+- 262: `candy_cane` A candy cane, striped, its hook turned to `hook` (+1 right, -1 left).
+- 272: `present` 
+- 278: `snowman` 
+- 285: `lamp_post` 
+- 292: `more_decor` 
+- 320: SCENE (data)
+- 323: `hermite` 
+- 333: CAM (data)
+- 334: TGT (data)
+- 335: `basis` 
+- 338: `proj` 
+- 341: `to_screen` 
+- 342: `clip_near` The polygon cut at the near plane. With `edges` (one flag per edge, edge i runs from point i to i+1) returns ¦ (points, flags): a cut keeps each edge's flag, and the new edge along the near plane carries none.
+- 356: `sky` 
+- 360: `door_angle` 
+- 366: `render` 
+- 552: `blob_v` 
+- 558: `blob_h` 
+- 564: `ridge` 
+- 575: `palm` 
+- 594: `car` 
+- 602: `bush` 
+- 607: `tower` 
+- 616: `world2` 
+- 668: `boulevard` The boulevard to the doors (Sam, 4 Dec): red like a red carpet all the way up to the doors, a grey edge one pa ¦ ving tile wide each side, and nothing else on it but little tufts of snow. Flat ground pieces draw lowest first (render: by height), so the red never swaps with the grey as the camera moves (Sam's note 10).
+- 685: `mound_outline` A snow mound's outline as the camera sees it: a dome (rings of points rising to its top), the outer edge of al ¦ l of them. Solid from every side and from above.
+- 707: SCENE (data)
+- 711: `footprints` Every solid thing standing on the ground, as (x0, x1, z0, z1, name): what a person's feet may never enter. ¦ Flat ground pieces (under min_top metres) are walked on, not into.
+- 730: `clip_faults` people_at(t) -> [(name, x, z)]. Every frame where a person's feet (a circle r metres) stand in a solid thing o ¦ r in another person: the render refuses to start while any is left (the tools hold the limit).
 
 ## onepart.py (269 lines)
 - 1: (the file) onepart (Right first time, step 1, limit 1: the ONE backup check on the cast sheet; 4 Dec). The tools now draw a part as one (body.Pen.part, the solid haircut hair3d, the arm joined by limbs.hand_body, prints kept off the collar by people_parts.on_layer). This is their backup, run on every new film's cast (castsheet build and the handover): each person drawn in five turns (front, three-quarter, side, back three-quarter, back) with owners.record, so every dot knows the shape or piece that painted it, and two faults are measured: LINE INSIDE a shape's own outline with that same colour on BOTH sides of it, inside the hair (any shape in the head of the hair's colour, or drawn by a hair tool): Sam's "two competing drawing areas" in Huw's side hair, the hair top over its fall. A thin shape (a strand, Lucia's loose curls by the face: under STRAND dots across) is detail drawn on purpose and not counted. Only the hair: a same-colour line elsewhere is nearly always a real edge (one leg over the other, a shoe over a shoe, a jacket's two fronts, an ear on the face, the chin over the neck; measured over every cast, 4 Dec: one maker draws several real parts), and the parts that are one elsewhere are drawn as one by their tools (body.Pen.part: no inner line can be drawn; the arm, limbs.hand_body). NO LINE two filled shapes (or pieces) with their own outlines, from different parts, whose own colours touch dot to dot with no line between them; or a body's shape drawn without an outline lying on skin or hair: a colour outside its outline (the collar bleed, a sliver of shirt white beside the flap). An unlined shape on cloth is a print or pattern (camouflage, knitted flowers), and a darker shade of the skin it lies on is a tone (a crease at the nape): neither is counted. Tones inside one part (the hair's light and strands, the face's brows and lips) are one maker's and never counted; prints laid on cloth (people_parts.on_layer) are kept off the collar by their own tool and not counted here; nor is a meeting where a line could not be seen (cloth as dark as the ink: Huang's black T-shirt). A fault is a run at least RUN dots long (about three line widths at the cast sheet's size); one line each, with where it is and the two makers. NOT SEEN (honest gap): a piece that is the wrong shape but cleanly drawn (the grey box at the neck was a piece made for an older body: inked all round, so neither fault): that stays the cast sheet's look. python3 source/onepart.py check FILM [WHO ...] the faults, one line each (exit 1 on any) python3 source/onepart.py show FILM WHO YAW OUT.png the drawing and the fault dots marked (magenta)
@@ -3600,7 +3601,7 @@
 - 778: `render` 
 - 799: `main` 
 
-## people.py (1295 lines)
+## people.py (1313 lines)
 - 1: (the file) People from a description (ranking item 4; overnight chat 4, 14 Nov). A person is a short block of plain lines (about 10-15) in the film's people file, `story/FILM-people.txt`; this kit turns each block into the engine's person (views.person: every view, circle hands) and hangs the tested drawing parts (people_parts.py, lifted out of the film files) on it. A mouth, a neck, ears, brows and eye bags come by default; the cast sheet and the checks come free. No film imports this until Sam approves the kit (overnight run, answer 2). THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours are 'R G B' or a word in COLOURS) # who: Their name starts a person (who: one word, used in the film's code) like: OTHER start from another person in the file, then change what follows body: 1.78 m, shoulders 156, head 66 x 96, neck 1.1, hem 500, legs 1.2 (only the height is needed) skin: olive hair: crop, 40 32 28 (crop bald side bob long curly bun pony receding none); 'streaks C': curly strands of a second colour through the first (the goth's blue in purple, Milburn note 1) face: jaw_wide +0.04, nose_long ++, size 0.86 (pushes on the average face; + is one step, ++ two: STEPS) eyes: 90 110 130 | lips: 190 122 112 | brows: 150 140 132, width 4.4, thick 0.06 beard: stubble 0.82 | beard: boxed 46 40 38 | beard: short 30 26 26 | glasses: 40 36 34 | freckles | lashes | piercings: brow, lip, nose outfit: suit navy, shirt white, tie 120 30 40 (or 'no tie'), trousers 50 50 56, sleeves .., shoes .., dress .. (suit, jumper, dress, blouse); 'open collar': the shirt open at the neck (chat 15) extras: wig, robe, officer, open shirt, crucifix, scarf, zip, flowers, crest, skirt (parts that sit on top: EXTRAS) (Milburn, 17 Nov: `hair: curly, C, big` | `beard: pencil C` | `glasses: C, thick` | extras flowers (a jumper's knitted flowers), crest (a football shirt's badge and white collar trim)) (GTA, 20 Nov: `outfit: ..., sleeves short` | extras palms (a leaf-print shirt), biker (a leather biker jacket over a white vest, gold chain), unicorn (a jumper's unicorn being sick rainbows), scoop (a fitted top's scoop neck and gold chain), headphones (over-ear, round the neck) | chat 9: `hair: crop, C, buzz` (a buzz cut), `hair: bun, C, messy` (curly hair piled in a messy high bun, curls loose by the face), `bangles` (both wrists) | `soft`: a young face, no eye bags | `hair: pony, C, loose`) (GTA characters chat, 20 Nov: `body: ..., build man|woman, arms 36 muscle` (body.FIGS: a man's taper, a woman's waist and hips; thicker, muscled arms) | `outfit: ..., shorts knee|crop, camo, fray, trainers` | extras vest (wide straps, LEONIDA print, silver chain), tank (thin straps, gold chain): sleeveless, on a skin body, bare arms) One outfit in every view (face tool chat 15): each extra and the open collar is drawn turned too (TURNED below): its front drawing wrapped round the turned body (views.WrapPen), its own back where it shows from behind (the belt, the sash, the scarf round the neck, the top's collar), a bespoke view where Sam has seen one (the open collar at three-quarter); the wig turns with the head (people_turned's 'wig'). Kittest outfit_every_view. seed: 92 (only to keep an old film's picture exactly; new people leave it out) A real person (chat 4c; people_famous.py: Brand's way, every colour from here): head: measured references/FILM/likeness/NAME-card.json, push 1.6 (the likeness card's measures) tune: jaw_wide 25.0, nose_long 5.0 | deep set (how far each measure is pushed) hair: curls, 80 62 48, light 112 90 72, grey 156 146 136 (or: knot) (long loose curls; pulled into a topknot) beard: full, moustache C, cheeks C, chin C, grain C mood NAME: brow 0.03, frown -0.01, lid 0.14, squint 0.45, mouth grin (adds to the house moods, people_famous) look of: OTHER the same person in another look (Brand's four); the film knows them by one name head: part walliams a bespoke head too much its own for lines (HEAD_PARTS; test only) A crowd (chat 4d; Blessed's press pack, 31 people from 16 lines): its lines apply to every member, and crowd: press starts it (the film asks for member i; s is the shot's seed; job what they do) hair (i+2s): short; bob; pony member i takes item (i + 2s) of the list (any fact: skin, jacket, face...) when hair bob; long: body: 1.64 m facts for the members that fit (when hair ..., when job tv; boom: ...) taller (7i+s): 0; 0.05 | seed: 600 + i | hair seed: 500 | hair colour: C | jacket: C | brows: darker hair 0.8 trousers: darker jacket 0.6 Crowds varied by default (craft change 1, 16 Nov): what a crowd's lines leave unsaid comes per member from EPR's mix (skin, haircut, build, hair colour, face, tops, trousers, shoes, a hat on some: varied() below). Its own lines: mix: paris | hats: 0.3 | count: 40 | same: top because WHY (MIXES; a hat share; the crowd's size; alike on purpose) The pooled crowd pack (crowd pool chat 1, Sam 26 Nov): every film's crowds draw from one pool of every crowd look used before (POOL_*: pool_varied below); 'mix: pool PLACE' puts an older crowd on it; pooled(i, place) is one passer-by with no people file. Kittest crowd_pool. Turned heads (chat 4d; people_turned.py): every invented face turns with its own face card, colours, haircut, beard and glasses (Blessed's press pack's way); before, the side and back were the engine's plain head. python3 source/people.py sheet FILM OUT.jpg front, side, back of everyone in the file, true heights python3 source/people.py describe FILM the film's people, as the page shows them Map: colours 55 | steps 70 | parse 81 (a crowd's lines 129, member 166) | the engine's person 324 (a real person 366; crowds 391) | install 401 (each look's head and torso 437; faults 454) | sheet 464 | lines for the page 643 | main 655
 - 69: HERE (data)
 - 71: ROOT (data)
@@ -3623,78 +3624,79 @@
 - 194: KIT_HATS_ALL (data)
 - 196: SKIN_TONES (data)
 - 199: MIXES (data)
-- 206: TOPS (data)
-- 209: LEGS (data)
-- 210: SHOES (data)
-- 211: HATS (data)
-- 213: FACES (data)
-- 215: MEN_HAIR (data)
-- 216: WOMEN_HAIR (data)
-- 217: WOMEN (data)
-- 218: SAID (data)
-- 229: `old_cast` A finished film (source/freeze.py's list) whose people file was written before every person said woman or man: ¦ it is drawn again only from its saved copy, so the live kit and its checks never load it (tool audit chat 4, 3 Dec; this replaces the BEFORE_SEX list's use by the handover and the tool health checks).
-- 240: `seat_r7` Does this film draw seated people with R7's lower body? Every film does (the old side is stored).
-- 250: SEAT_BODY (data)
-- 260: BEFORE_ONE_LINE (data)
-- 265: BEFORE_ARM_DEPTH (data)
-- 266: BEFORE_BODY (data)
-- 267: BODY_SPEC (data)
-- 268: STAND_BODY (data)
-- 272: `seat_body` Put one person on the seated body tool, with the spec Sam passed (R7 chat 10/15: the turned torso hangs ¦ straight like the boxy jacket, a very small bust bump). A person's own turned_* numbers win.
-- 281: SEXED (data)
-- 283: BODY_KEYS (data)
-- 286: `_sexed` The woman's body for a person marked `woman`: what the body line leaves unsaid comes from SEXED.
-- 296: `_said` The facts a crowd's own lines give (plain, cycled or per 'when'): the defaults leave these alone.
-- 308: `_pick` 
-- 313: `varied` Member i's defaults for what the crowd's lines leave unsaid (EPR's mix; the same member in every shot).
-- 389: POOL_SKINS (data)
-- 392: POOL_HAIR (data)
-- 398: POOL_HAIR_C (data)
-- 405: POOL_GREYS (data)
-- 406: POOL_FACES (data)
-- 408: POOL_TOPS (data)
-- 420: POOL_LEGS (data)
-- 423: POOL_SHOES (data)
-- 425: POOL_LIPS (data)
-- 426: POOL_PLACES (data)
-- 430: POOL_DRESS (data)
-- 434: `pool_varied` Member i's look from the pooled pack (what the crowd's lines leave unsaid), the same member in every shot.
-- 518: `pooled` One person from the pooled pack with no people file: member i of a bare pooled crowd at this place (a test ¦ scene's passer-by). The same i and place give the same person. Call install() before drawing (head_faults).
-- 526: `member` Crowd member i (s: the shot's seed; job: what the film has them doing) -> their own description.
-- 550: `_fact` 
-- 820: TAILORING (data)
-- 824: `person` One description -> the engine's person dict (views.person), with its face card in 'kit_face'.
-- 885: `_house` A face tool pick on the house head (facehouse.person): the pick's face, colours and age lines; the hair piece, ¦ look and the house lines from the people file, else facehouse.CAST's for that face; the body and clothes here.
-- 929: `colour_faults` Replay test 2 (Sam's Y, 27 Nov): El-Sayed came out pale-skinned with a grey beard (the face tool read a lit ¦ cheek and a grey beard) and nothing said so. Each face tool person's drawn skin, hair and beard against the likeness card's whole-face colours (NAME-pick.json 'shapes_card', saved by facepick since 27 Nov): one line each when far off. A pick made before then has no card colours and is passed over. Kittest colour_against_photo.
-- 950: `_colour_lines` 
-- 966: `_famous` A measured head (people_famous): the likeness card, the beard, the curls, the moods, from the lines.
-- 982: `people_file` 
-- 986: `load` The film's people file -> {who: engine person} (crowds apart: crowds()).
-- 1024: `crowds` The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the ¦ woman's body for crowd women, R7's seated lower body and the pooled pack.
-- 1033: `crowd_person` Crowd member i as the engine's person (their own look; the film adds what they are doing).
-- 1048: `_extras` 
-- 1063: `turned` Each torso piece in the turned views (chat 15: one outfit in every view): 'back', its drawing seen from behind ¦ (None: nothing of it shows from behind); 'own', a bespoke drawing for a view, in place of the front's wrapped.
-- 1079: `pieces` The torso pieces this look wears, in the order drawn: the open collar (the outfit's), then the extras.
-- 1087: WORN_OVER (data)
-- 1090: `NEW_ONLY` Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones).
-- 1096: TURNED_ON (data)
-- 1097: FILM_TURNED (data)
-- 1098: DREW (data)
-- 1101: `kit_torso_view` views.TORSO_EXTRAS: this look's torso pieces in a turned view.
-- 1121: `_head_parts` 
-- 1131: EXTRAS (data)
-- 1133: HEAD_PARTS (data)
-- 1136: `head_faults` Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"): ¦ a crowd-pack person drawn while the pack is not installed falls back to the old default head (bald, no hard hat). One line when so; [] when the pack's own head will draw. Kittest crowd_head_installed.
-- 1149: `install` Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person).
-- 1177: `kit_head` The look's own head: a head extra (the wig), a measured or named part, or the invented front face.
-- 1186: `kit_torso` The look's torso pieces, in the order written (open collar, open shirt, crucifix, scarf...); none: the plain ¦ torso. A head that repaints the neck (braids) lays the collar again itself (neck_redrawn).
-- 1196: PRINTS (data)
-- 1199: `_draw_piece` One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept ¦ off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar.
-- 1218: `faults` Blessed's notes 5, 13, 15, 45 (a repeated note): a face on the house head draws no mouth at rest. Everyone the ¦ kit builds must be drawn by the kit's own face (or a part over it).
-- 1229: YAWS (data)
-- 1232: `sheet` Every person in the people file at five turns (front, three-quarter, side, three-quarter behind, behind) at ¦ true heights, a 1.75 m person's scale; each crowd's first `crowd` members after them.
-- 1271: `cast_sheet` The catalogue's tile: the kit's test cast (Blessed's invented people).
-- 1277: `lines` Each person's description, one page line each, for page.py (a note on a person changes these lines, not ¦ code): [(line number of the person's block, 'who (Name): their facts')].
+- 207: TOPS (data)
+- 210: LEGS (data)
+- 211: SHOES (data)
+- 212: HATS (data)
+- 214: FACES (data)
+- 216: MEN_HAIR (data)
+- 217: WOMEN_HAIR (data)
+- 218: WOMEN (data)
+- 219: SAID (data)
+- 230: `old_cast` A finished film (source/freeze.py's list) whose people file was written before every person said woman or man: ¦ it is drawn again only from its saved copy, so the live kit and its checks never load it (tool audit chat 4, 3 Dec; this replaces the BEFORE_SEX list's use by the handover and the tool health checks).
+- 241: `seat_r7` Does this film draw seated people with R7's lower body? Every film does (the old side is stored).
+- 251: SEAT_BODY (data)
+- 261: BEFORE_ONE_LINE (data)
+- 266: BEFORE_ARM_DEPTH (data)
+- 267: BEFORE_BODY (data)
+- 268: BODY_SPEC (data)
+- 269: STAND_BODY (data)
+- 273: `seat_body` Put one person on the seated body tool, with the spec Sam passed (R7 chat 10/15: the turned torso hangs ¦ straight like the boxy jacket, a very small bust bump). A person's own turned_* numbers win.
+- 282: SEXED (data)
+- 284: BODY_KEYS (data)
+- 287: `_sexed` The woman's body for a person marked `woman`: what the body line leaves unsaid comes from SEXED.
+- 297: `_said` The facts a crowd's own lines give (plain, cycled or per 'when'): the defaults leave these alone.
+- 309: `_pick` 
+- 314: `_cycle_sex` 'woman' or 'man' when the crowd's own body line names it for member i (else None).
+- 325: `varied` Member i's defaults for what the crowd's lines leave unsaid (EPR's mix; the same member in every shot).
+- 404: POOL_SKINS (data)
+- 407: POOL_HAIR (data)
+- 413: POOL_HAIR_C (data)
+- 420: POOL_GREYS (data)
+- 421: POOL_FACES (data)
+- 423: POOL_TOPS (data)
+- 435: POOL_LEGS (data)
+- 438: POOL_SHOES (data)
+- 440: POOL_LIPS (data)
+- 441: POOL_PLACES (data)
+- 445: POOL_DRESS (data)
+- 449: `pool_varied` Member i's look from the pooled pack (what the crowd's lines leave unsaid), the same member in every shot.
+- 536: `pooled` One person from the pooled pack with no people file: member i of a bare pooled crowd at this place (a test ¦ scene's passer-by). The same i and place give the same person. Call install() before drawing (head_faults).
+- 544: `member` Crowd member i (s: the shot's seed; job: what the film has them doing) -> their own description.
+- 568: `_fact` 
+- 838: TAILORING (data)
+- 842: `person` One description -> the engine's person dict (views.person), with its face card in 'kit_face'.
+- 903: `_house` A face tool pick on the house head (facehouse.person): the pick's face, colours and age lines; the hair piece, ¦ look and the house lines from the people file, else facehouse.CAST's for that face; the body and clothes here.
+- 947: `colour_faults` Replay test 2 (Sam's Y, 27 Nov): El-Sayed came out pale-skinned with a grey beard (the face tool read a lit ¦ cheek and a grey beard) and nothing said so. Each face tool person's drawn skin, hair and beard against the likeness card's whole-face colours (NAME-pick.json 'shapes_card', saved by facepick since 27 Nov): one line each when far off. A pick made before then has no card colours and is passed over. Kittest colour_against_photo.
+- 968: `_colour_lines` 
+- 984: `_famous` A measured head (people_famous): the likeness card, the beard, the curls, the moods, from the lines.
+- 1000: `people_file` 
+- 1004: `load` The film's people file -> {who: engine person} (crowds apart: crowds()).
+- 1042: `crowds` The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the ¦ woman's body for crowd women, R7's seated lower body and the pooled pack.
+- 1051: `crowd_person` Crowd member i as the engine's person (their own look; the film adds what they are doing).
+- 1066: `_extras` 
+- 1081: `turned` Each torso piece in the turned views (chat 15: one outfit in every view): 'back', its drawing seen from behind ¦ (None: nothing of it shows from behind); 'own', a bespoke drawing for a view, in place of the front's wrapped.
+- 1097: `pieces` The torso pieces this look wears, in the order drawn: the open collar (the outfit's), then the extras.
+- 1105: WORN_OVER (data)
+- 1108: `NEW_ONLY` Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones).
+- 1114: TURNED_ON (data)
+- 1115: FILM_TURNED (data)
+- 1116: DREW (data)
+- 1119: `kit_torso_view` views.TORSO_EXTRAS: this look's torso pieces in a turned view.
+- 1139: `_head_parts` 
+- 1149: EXTRAS (data)
+- 1151: HEAD_PARTS (data)
+- 1154: `head_faults` Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"): ¦ a crowd-pack person drawn while the pack is not installed falls back to the old default head (bald, no hard hat). One line when so; [] when the pack's own head will draw. Kittest crowd_head_installed.
+- 1167: `install` Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person).
+- 1195: `kit_head` The look's own head: a head extra (the wig), a measured or named part, or the invented front face.
+- 1204: `kit_torso` The look's torso pieces, in the order written (open collar, open shirt, crucifix, scarf...); none: the plain ¦ torso. A head that repaints the neck (braids) lays the collar again itself (neck_redrawn).
+- 1214: PRINTS (data)
+- 1217: `_draw_piece` One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept ¦ off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar.
+- 1236: `faults` Blessed's notes 5, 13, 15, 45 (a repeated note): a face on the house head draws no mouth at rest. Everyone the ¦ kit builds must be drawn by the kit's own face (or a part over it).
+- 1247: YAWS (data)
+- 1250: `sheet` Every person in the people file at five turns (front, three-quarter, side, three-quarter behind, behind) at ¦ true heights, a 1.75 m person's scale; each crowd's first `crowd` members after them.
+- 1289: `cast_sheet` The catalogue's tile: the kit's test cast (Blessed's invented people).
+- 1295: `lines` Each person's description, one page line each, for page.py (a note on a person changes these lines, not ¦ code): [(line number of the person's block, 'who (Name): their facts')].
 
 ## people_famous.py (745 lines)
 - 1: (the file) The people kit's measured famous faces (ranking item 4; overnight chat 4c, 14 Nov). A real person's head is their likeness card's measures (likeness.py) pushed and tuned, drawn the Brand way: a full beard in three colours, long loose curls (or pulled into a topknot), deep-set eyes, the house moods. LIFTED unchanged in look from blessed_cast.py (Brand, Blessed chats 1-11); every colour, the card, the push, the tune and the moods come from the person's description lines (people.py builds sp['kit_famous']), nothing is keyed by name. Front on here; every turned view through turnhead (a Person registered per face, 'kit:WHO'). Torso extras: open shirt, crucifix, scarf, zip. Map: the house moods 26 | beard 51 | hair 108 | extras on the face 240 | turned hair 318 | the head 389 | turned head 460 | torsos 488 | install 524

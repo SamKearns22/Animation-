@@ -68,7 +68,13 @@ def _lift(hy):
 # is a round dome as wide as the temples (turnhead's own dome, the shape the turned views already use) whose crown sits
 # a crop's thickness lower (SKULL_CROWN); ears, jaw and face unchanged; a gentle shine. Opt-in: a film turns it on with
 # TRUE_SKULL = True (Protest Tiers, chat O5); off, every film draws exactly as before.
-TRUE_SKULL = False
+# ON FOR EVERY FILM (Sam, 5 Dec, Huang-derful, the note given twice: "the bald heads are far too large ... ostrich
+# eggs ... hair adds volume, and all you've done is delete the hair and replaced it with skull"). Why it came back: the
+# 16 Nov fix was a switch turned on in one film only, so every later film drew the old egg. Measured on real front
+# photos (a bald man: crown to eyes = eyes to chin; Jensen Huang's hair adds about an eighth on top), the bare crown
+# belongs about 0.32 face heights over the forehead: SKULL_CROWN's -0.30 holds it. Posted films are frozen at their own
+# bookmarks; a film that must keep the old egg sets TRUE_SKULL = False itself, with its reason.
+TRUE_SKULL = True
 SKULL_CROWN = -0.30          # the bare skull's crown (face heights above the top of the forehead); hair's is -0.42
 BARE = ('bald', 'receding')
 

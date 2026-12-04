@@ -1,0 +1,33 @@
+== critique, round 2 pass 1 (2026-12-04): 7 fault(s), 3 can't tell
+-- look.md --
+1: Elderly white-haired man in navy suit, red tie, turning around in five views; no words.
+2: Balding older man, grey suit, glasses, beard, five turnaround views; no words.
+3: White-haired woman in black suit, five turnaround views, neutral stance; no words.
+4: Four rows of small crowd figures turning, mixed clothes, green tops, long hair; no words.
+5: Dark-skinned man in black coat, red Santa hat, five turnaround views; no words.
+-- result.md --
+## Faults
+FAULT A1 P4 [2]: Senator Dunmore, back and side views - the grey hair sits low at the nape and reads as a grey beard or mask on a bald head, not "grey hair thin on top". My cold look said "beard", so a viewer reads it wrong too.
+FAULT A1 A2 [3]: Senator Whitcombe - the white at the collar reads as a bow tie, the boxy straight-cut jacket and trousers read as a tuxedo. She reads as a man in a wig, not as an older woman senator. The side view jacket flares like coat tails. The reference woman wears a plain jacket over a white top.
+FAULT A2 [2]: Dunmore is not visibly shorter or broader than Barlow. The brief says shorter and broad; height and width look nearly the same as panel 1.
+FAULT A1 [4]: crowd at phone size - faces are specks, so man or woman is not clear. Rows 1 and 4 are near duplicates (dark top, jeans, dark hair), so the crowd is less varied than the reference. There are no height labels, which the brief says are given.
+FAULT P4 [5]: the lead's skin is a dark brown, much darker than the reference photos. His silver hair is hidden under the hat, so the swept hair is not seen. The half-rim glasses are not readable in the front or three-quarter view.
+FAULT A2 P11 [5]: the Santa hat - in the side view it is a symmetric dome on top. The floppy tip and pompom do not fall behind the head. The band sits on top of the head, not low over the brow, and the hat looks like a cap perched on the crown. The head also sinks into the collar with almost no neck, in every view.
+FAULT P8 [1, 2, 3]: back views - the hair is a flat helmet block with no shape, and nothing separates head from collar. The back of the head reads as a cap or hood.
+CAN'T TELL P1 [1, 2]: white shirt (panel 1) and pale blue shirt (panel 2) - no shirt collar shows at this size. A closer crop of neck and chest would show it.
+CAN'T TELL P14 [1-5]: eyes - the faces are too small on this sheet to check pupils and shine. Face crops at full size would show it.
+CAN'T TELL P12 [1-5]: no speech on a turnaround sheet, so mouths cannot be checked.
+
+## Checked
+1-5
+
+## Cold look
+Wrong: I wrote "beard" for Dunmore (it is the back hair, which is itself a fault). I wrote "dark-skinned man" for panel 5, which is right as drawn but against the reference. I read panel 3 as "neutral stance" and missed that she reads as a tuxedoed man. I named no cream jumper in panel 4 and no purple tie in panel 2. Missed: the hat tip in the side view, the missing height labels, and Dunmore's size.
+
+## Not on the list
+1. Skin tone and ethnicity against the photo references. Suggested line: "P4b skin tone matches the reference photo of that person."
+2. Relative heights of the cast side by side (Dunmore short, Barlow tall, crowd heights). Suggested line: "A5 sizes between characters match the brief's heights."
+3. Sheet labels (names, heights) present as the brief says. Suggested line: "A6 every figure on the sheet carries its label."
+4. A person reads as the right sex and age at phone size. Suggested line: "P15 sex and age read at 200 px high."
+5. Back-of-head and hair shape. Suggested line: "P16 hair from behind has the same shape and parting as the front."
+
