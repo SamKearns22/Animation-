@@ -20,3 +20,6 @@ List the notes left to fix.
 ### 2026-12-04T08:20:48
 The sitting kit should have fixed some of these such as May's bum and the lap problem -- please investigate whether fixes already exist for the remaining notes before continuing. Ask whether the mistake would be repeated as things are now.
 
+### 2026-12-04T08:30:14
+What do you mean 'a film isn't set up for them'
+
