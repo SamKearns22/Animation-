@@ -274,3 +274,15 @@ Plan (condense, not add):
 4. Which side (45b, Kemi 27): a contact names the side it is met from as the camera sees it (the seat over the
    head; the point to the side we face); folds SEAT_ON_HEAD and the point check.
 Order: 1 (given three times), 2, 3, 4; each looked at first at full and phone size on the new film's cast.
+
+## State (4 Dec, step 1 limit 2, chat 6: stopped at 94% of the week, Sam's word)
+- Ten notes found and the plan written (section above). Item 1 (arms against the head by depth) HALF BUILT, only on
+  branch claude/right-first-time-limit2-chat6 (people.BEFORE_ARM_DEPTH stamp; views_d out_of_head and
+  over_head_mask). NOT on the main line, and NOT to be merged as it is: the far hand in front of the chin shows now,
+  but floats (its forearm over the neck still hidden), and out_of_head moves only the hand (the forearm can still
+  pass through the skull: the elbow swing is to build, round the reach axis, smallest turn that clears the head).
+  Not yet checked: finished films and DWP'd 0 dots (new films only by the stamp, but unmeasured), kit tests.
+- NEXT: take that branch's two drawing files (not a blind merge), finish item 1 (forearm stretch shown where
+  grips.hidden_by says nothing hides it; the elbow swing), look full and phone size on Huang, then the 0-dot check
+  and kit tests, then items 2-4. Practice picture script: the branch's chat notes (look1: four arm poses, five turns).
+- Cost line: not recorded this chat (stopped early at Sam's word); the job is process work.
