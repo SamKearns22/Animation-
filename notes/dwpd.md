@@ -45,6 +45,8 @@
 | 11 | Rocks towards the listener to speak, back between words (Sam: Y). | leans in at lines in stills; the back-and-forth is in dwp-screen talk-test, not re-watched in this film |
 | 12 | Lines 1-12 word for word, as below; WC begins to type at line 3. | lines 1-12 word for word (screencheck 13 of 13) |
 | 13 | DWP proffers a piece of paper; WC takes it with distaste, drops it into the waste paper bin by the side of the desk without looking at it. | chat 11: bin on her left, drop seen at full size |
+| 14 | Planning: the general audit (each body alone; start from the template) |  |
+| 15 | Planning: the BENCHMARK, 8-10 things per place beside the references (rule 3) |  |
 
 ## Script (line numbers used in code)
 1 WC: So you describe yourself as disabled and you want to make a claim.
@@ -104,6 +106,10 @@ the first animatic. Compare every shot with this list line by line before sendin
 |---|---|---|---|---|---|
 | 1 | coach | 1: two-shot: sets the room | looks at her monitor, never the screen; flat, bored | one hand on the mouse | "claim" |
 | 1 | screen | 1: two-shot | (no face) turned to her | still, hands in lap | - |
+| 1 | coach | 1c: her close-up, first word to "and" (Sam, 4 Dec) | flat, bored; eyes glance to him on "disabled", then back | one hand on the mouse | "disabled" |
+| 1 | screen | 1c: off camera | - | - | - |
+| 1 | coach | 1w: two-shot again, rest of line 1 | monitor; flat | one hand on the mouse | "claim" |
+| 1 | screen | 1w: two-shot | (no face) turned to her | still, hands in lap | - |
 | 2 | screen | 1: two-shot | turned to her | tips in (3), hands pressed to its chest | "serious" |
 | 2 | coach | 1: two-shot | monitor, does not look up | no reaction | - |
 | 3a | coach | 1b: two-shot, before the questions | monitor; reciting | starts typing | "Alright" |

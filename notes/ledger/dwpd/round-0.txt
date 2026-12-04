@@ -1,0 +1,30 @@
+== pre-flight (dwpd) (2026-12-04): 26 fault(s)
+- ACTING: dwpd has talking lines but no moves file (story/dwpd-moves.txt): its faces and head moves are never sized or set (Milburn is the minimum, Sam 30 Nov)
+- CAMERA FEEL: shot 1w 4.12-4.62 s, the zoom: stops from 91% of its top speed (no ease out) (rule 72: measured unless the acting list marks it sharp)
+- CAMERA FEEL: shot 1b 9.54-10.04 s, the zoom: starts at 64% of its top speed (no ease in) (rule 72: measured unless the acting list marks it sharp)
+- CAMERA FEEL: shot 3 16.79-17.04 s, the zoom: starts at 98% of its top speed (no ease in) (rule 72: measured unless the acting list marks it sharp)
+- CAMERA FEEL: shot 5 20.71-21.46 s, the zoom: starts at 51% of its top speed (no ease in); stops from 51% of its top speed (no ease out) (rule 72: measured unless the acting list marks it sharp)
+- CAMERA FEEL: shot 9 45.46-45.96 s, the zoom: stops from 68% of its top speed (no ease out) (rule 72: measured unless the acting list marks it sharp)  [2 like it: shot 9, 45.46-46.96 s]
+- EFFECT SHAPES: the film has no EFFECTS list ([(name, kind, draw(img))], [] for none): rule S7
+- S7: the film lays the house look itself; the engine does it (it would go on twice)
+- SHOT CAST: shot 1: screen is never on screen (the brief puts them in it; SHOT_CAST)  [5 like it]
+- SHOT CAST: shot 1w: screen is never on screen (the brief puts them in it; SHOT_CAST)
+- SHOT CAST: shot 1b: screen is never on screen (the brief puts them in it; SHOT_CAST)
+- caption "table and grab": 0.68 s on screen at 1.1x for 3 words (too fast to read)
+- caption "to reach across a": 0.98 s on screen at 1.1x for 4 words (too fast to read)
+- caption "I have a note": 1.06 s on screen at 1.1x for 4 words (too fast to read)
+- critique: round ?: none recorded: pre-flight refuses the animatic (rule 89) until the round's last critique pass is clean, or its faults are named to Sam (then add --faults-named)
+- house style: the film has no LINE_SUBJECTS: the line-work check (every shape outlined, one weight)
+- house style: the film has no PROP_SIZES: the real-size check for props and set pieces
+- house style: the film has no OUTFIT: the clothes check (skirts from the waist, jackets to the hips)
+- rule 38 (drawn angle): 0.09 s: shot 1: The work coach is seen mirrored (face 49 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 5 more sampled frame(s))
+- rule 38 (drawn angle): 2.98 s: shot 1w: The work coach is seen mirrored (face 49 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 5 more sampled frame(s))
+- rule 38 (drawn angle): 8.32 s: shot 1b: The work coach is seen mirrored (face 49 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 5 more sampled frame(s))
+- rule 38 (drawn angle): 44.60 s: shot 9: The work coach is seen mirrored (face 49 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 16 more sampled frame(s))
+- script/mouth: line ? (coach), 0.1-1.1 s into the recording: the voice says about 5 syllables, the script about 2 ("Alright,"): words said that the script lacks?
+- script/mouth: line ? (coach): subtitle "you've told me you" comes up at 36.35 s, 0.79 s before "you've" is said (about 37.14 s; rule 62: within 0.6 s here; listen there) (inside a phrase: placed from counted syllables)
+- script/mouth: line ? (coach): subtitle "support on this occasion," comes up at 38.65 s, 0.66 s before "support" is said (about 39.31 s; rule 62: within 0.6 s here; listen there) (inside a phrase: placed from counted syllables)
+- script/mouth: line ? (coach): subtitle "Mr .Gov, alright?" comes up at 40.05 s, 0.79 s before "mr" is said (about 40.84 s; rule 62: within 0.6 s here; listen there) (inside a phrase: placed from counted syllables)
+  The film's exceptions (rule 13; reasons in the notes' "## Exceptions"):
+  THREE_QUARTER_OK: two (2 entries): Sam's staging, 2 Dec (picture 03): side by side, both three-quarter to (looked: yes, chat 4)
+
