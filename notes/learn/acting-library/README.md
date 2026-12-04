@@ -481,3 +481,17 @@ medium shot: no shake on a phone. The clip's shake and the point's look use focu
 C2), the eyes leading by 0.17 s. If Sam passes the clip, acting's 'head shake' should move to focus (a kit change,
 with its kit test). Clips (sent; 32 s each, the ten in order): out/gestures7.mp4 (the man), -woman (DWP'd's work
 coach), -patriot (under the mask the feelings go through patriot_eye; his turn moves the eye hole's eyes and brows).
+
+## Chat 7, after the 03:11 restart (4 Dec): the five pairs turned
+
+`feelings.py OUT pairs turned` (new): the pairs on the three-quarter faces. My look at phone size
+(out/pairs7-medium-turned5, the five pairs): the man and the Patriot tell apart as front-on; the woman's are faint
+(her brows under the fringe, Sam's question 2), and her turned smirk does not show.
+**Found (a kit fault, not yet fixed): on the turned face, mouth corners DOWN barely change the mouth** (out/turned-
+corners-down7: woman, then man; front -1.1, 0, +1.1, then turned -1.1, 0, +1.1). Up shows (a smile, chat 3's
+SMILE_WIDEN); down reads as a small pout, near the rest. It weakens every turned sad, pleading, defeated, apologetic,
+irritated and furious. Where: turnhead.mouth_frame (the lips no wider than TURN_MW 0.20) with faces.lips rest(): the
+corners drop CORNERS_UP x corners face heights whatever the width, so on the narrow arched mouth the drop is a
+thickening, not a downturn. To learn first: what a real downturned mouth looks like turned (photos), then make the
+turned corners drop and pull in (FACS 15: the depressor pulls the corners down and a little out), with a kit test
+that fails on today's code; the front and every finished film's turned rest unchanged.
