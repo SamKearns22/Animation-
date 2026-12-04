@@ -614,11 +614,14 @@ def inside(poly, x, y):
     return c
 
 
+GRIN_WIDE = 0.76   # Sam, 4 Dec (Huang chat 6, his grin 3): "Make that mouth size standard in our project, as the wide
+#                    grin problem is an old one": every shared grin is this share of the mouth measured off the photos
+#                    (was 1.12 here and 1.15 in people_famous; his photos' own width, 1.0, still read wide)
 GRIN_REF = 2.0   # the camera scale of the close-ups Sam passed the grin at (the cast sheets' heads): the grin's lines
 #                  keep that share of the mouth on anyone drawn smaller (house_mouth)
 
 
-def house_mouth(p, f, L, kind, lip=None, skin=None, wide=1.12, gap=0.0, creases=1.0, drop=None, scaled=False):
+def house_mouth(p, f, L, kind, lip=None, skin=None, wide=None, gap=0.0, creases=1.0, drop=None, scaled=False):
     """His mouths for the moods: 'soft' (closed, corners up a little, earnest), 'grin' (open, top teeth, corners
     high), 'smirk' (closed, one corner up: our right). lip, skin: another person's colours (the face tool's house
     heads, chat 8); wide: the grin's width over the measured mouth; gap: a gap between the front teeth (its width in
@@ -629,7 +632,7 @@ def house_mouth(p, f, L, kind, lip=None, skin=None, wide=1.12, gap=0.0, creases=
         l17 = max(l17, l13 + drop)
     lip, skin = lip or V_LIP, skin or V_SKIN
     if kind == 'grin':
-        hw *= wide
+        hw *= GRIN_WIDE if wide is None else wide
         # Huang chat 2 (Sam on cast v2: "why does the lower mouth look too wide and weird? Upper one looks okay"):
         # the house's lines shrink slower than the drawing (Pen.w), so on a small figure the grin's outline and its
         # thick top lip were twice the close-up's share of the mouth: they covered the teeth and the dark inside, a
