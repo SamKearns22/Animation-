@@ -240,3 +240,113 @@ def parting_keeps_its_side():
         hair3d._mirrored = keep
     ok = new > 0.008 and old < 0.002
     return ok, f'turned left against turned right flipped: {new:.1%} of the hair differs now, {old:.1%} the old way'
+
+
+@test
+def grin_standard_width():
+    """Sam, 4 Dec (Huang chat 6, his grin 3 of three widths): "Make that mouth size standard in our project, as the wide
+    grin problem is an old one" (his mouth noted three times: notes 12, 13, 29). Every shared grin (faces.house_mouth,
+    the house heads; people_famous.open_mouth, the showman's beam) is faces.GRIN_WIDE (0.76) of the mouth measured off
+    the photos, read from that one setting. Measured on what each draws (a pen that records the shapes): the opening's
+    width over the measured mouth. Caught: the old 1.12 and 1.15."""
+    import faces as FA
+    import people_famous as PF
+
+    class Pen:
+        def __init__(self):
+            self.xs = []
+
+        def poly(self, pts, *a, **k):
+            self.xs += [x for x, _ in pts]
+
+        def line(self, pts, *a, **k):
+            pass
+
+        def __getattr__(self, name):
+            return lambda *a, **k: None
+
+    class F:
+        def pts(self, ps):
+            return [(x, y) for x, y in ps]
+
+        def __call__(self, x, y):
+            return (x, y)
+
+    L = dict(mw=0.4, lip0=0.0, lip13=0.02, lip17=0.06)
+    got = {}
+    for name, draw in (('house', lambda p: FA.house_mouth(p, F(), L, 'grin')),
+                       ('famous', lambda p: PF.open_mouth(p, F(), L, 'grin'))):
+        p = Pen()
+        try:
+            draw(p)
+        except Exception as e:      # a drawing step this pen lacks: say so, never pass quietly
+            return False, f'{name}: {type(e).__name__}: {e}'
+        got[name] = (max(p.xs) - min(p.xs)) / L['mw'] if p.xs else 0.0
+    ok = FA.GRIN_WIDE == 0.76 and all(abs(v - FA.GRIN_WIDE) < 0.08 for v in got.values())
+    return ok, f'standard {FA.GRIN_WIDE}; drawn width over the measured mouth: ' + ', '.join(f'{k} {v:.2f}' for k, v in got.items())
+
+
+@test
+def grin_turned_in_proportion():
+    """Sam, 4 Dec (Huang chat 6, on grin 3): "It's out of proportion on the 3/4 image -- too small", then "Much better,
+    please make that standard". The turned view put every mouth on the closed lips' narrow cap (turnhead.TURN_MW), so
+    an open grin drew 0.36 of the front's share of the face. Now turnhead.grin_frame gives a turned grin the measured
+    width (house heads and famous faces both). Measured on his drawn sheet: the grin's share of the face across its
+    row, turned over front, at least 0.75 (a 3/4 turn foreshortens a little; caught: the old 0.36); and the famous
+    faces' turned route asks grin_frame (a recording pen: the grin as wide as the measured mouth, not the cap)."""
+    import numpy as np
+    from scipy import ndimage as nd
+    import castsheet as C
+    import people_famous as PF
+    import turnhead as TH
+    cast, PP = C._setup('huang', None)
+    sp = list(cast.values())[0]
+    share = []
+    for a, b in C.pair(sp, PP):
+        hb = C._head(a, b, sp)[1]
+        sub = a[hb[1]:hb[3], hb[0]:hb[2]].astype(int)
+        lab, n = nd.label(np.abs(sub - (250, 248, 240)).sum(2) < 20)
+        if not n:
+            return False, 'no teeth found'
+        ys, xs = np.nonzero(lab == np.argmax(np.bincount(lab.ravel())[1:]) + 1)
+        row = np.nonzero(np.abs(sub[int(ys.mean())] - sub[sub.shape[0] // 2, sub.shape[1] // 2]).sum(1) < 40)[0]
+        share.append((xs.max() - xs.min()) / max(1, row.max() - row.min()))
+    ratio = share[1] / share[0]
+
+    class Pen:
+        def __init__(self):
+            self.xs = []
+
+        def poly(self, pts, *a, **k):
+            self.xs += [x for x, _ in pts]
+
+        def __getattr__(self, name):
+            return lambda *a, **k: None
+
+    class F:
+        s = 1
+
+        def at(self, u, v, dz=0.0, clamp=True):
+            return (u, v)
+
+        def __call__(self, u, v):
+            return (u, v)
+
+        def pts(self, ps):
+            return [(x, y) for x, y in ps]
+
+    L = dict(mw=0.5, lip0=0.0, lip13=0.02, lip17=0.06)
+    fm, Lm = TH.mouth_frame(F(), L)
+    p = Pen()
+    fam = dict(kit_famous=dict(lip=(150, 90, 90)), look='showman')
+    keep = PF.look_of
+    try:
+        PF.look_of = lambda s: dict(keep(s), mouth='grin')
+        PF._rest(p, fm, Lm, fam, 0, 0)
+    except Exception as e:
+        return False, f'famous route: {type(e).__name__}: {e}'
+    finally:
+        PF.look_of = keep
+    fam_w = (max(p.xs) - min(p.xs)) / L['mw'] if p.xs else 0.0
+    ok = ratio >= 0.75 and fam_w > 0.6
+    return ok, f'his grin turned/front share {ratio:.2f} (want 0.75+); famous turned grin {fam_w:.2f} of the mouth (cap gives {Lm["mw"] / L["mw"] * 0.76:.2f})'

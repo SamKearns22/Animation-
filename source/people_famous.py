@@ -291,7 +291,7 @@ def open_mouth(p, f, L, kind):
     """'grin' (the showman's beam, top teeth), 'gasp' (amazed: an open O), 'cry' (open, corners pulled down)."""
     hw, l0, l13, l17 = L['mw'] / 2, L['lip0'], L['lip13'], L['lip17']
     if kind == 'grin':
-        hw *= 1.15
+        hw *= FA.GRIN_WIDE   # the project's standard grin (Sam, 4 Dec; was 1.15)
         top = [(-hw, l13 - 0.03), (-hw * 0.5, l13 - 0.012), (0.0, l13 - 0.008), (hw * 0.5, l13 - 0.012), (hw, l13 - 0.03)]
         bot = [(hw, l13 - 0.03), (hw * 0.55, l17 + 0.018), (0.0, l17 + 0.036), (-hw * 0.55, l17 + 0.018)]
         p.poly(curve(f.pts(top + bot), 3), (70, 26, 30), INK, 2.2)
@@ -480,6 +480,9 @@ def _rest(p, f, L, sp, fx, my):
     if str(sp.get('mouth', 'rest')).startswith('v:') or look['mouth'] == 'lips':
         FA.lips(p, f, L, dict(sp, smile=look.get('smile', 0.0), mouth='rest', lopsided=None), sp['kit_famous']['lip'], (fx, my - 6))
     else:
+        if look['mouth'] == 'grin':
+            import turnhead as TH
+            f, L = TH.grin_frame(f, L)     # the turned grin in proportion (Sam, 4 Dec: the standard)
         open_mouth(p, f, L, look['mouth'])
 
 
