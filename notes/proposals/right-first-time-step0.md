@@ -191,7 +191,6 @@ pre-flight instead of staying silent (seenchecks, cover_name), turning several M
 - Next chat opened: session_01U3pKQy5HZMjo6BUc3pCTNV (step 1, limit 2, chat 7; Opus high), from the main line; told
   to wait for Sam's word.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.6% of a week (2026-12-04)
 
 ## Where things stand (4 Dec, chat 7: handover only, at Sam's word "Please write me a handover for this job")
 - Rules that bite next: 30 (a note given twice: find why first), 95 (drawn frames kept between chats), Right first time point 3 (look full and phone size as each piece is made).
@@ -202,3 +201,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - Open rule requests: none new.
 - Branches the start listed, named not merged (log, settings or test frames only): frames/dwpd-test (DWP'd test frames, another chat's), claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc.
 - For Claude: start with `handover.py start session_01U3pKQy5HZMjo6BUc3pCTNV --film right-first-time --notes notes/proposals/right-first-time-step0.md`; faces, eyes and move sizes stay with the other account's acting work.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.64% of a week (2026-12-04)
