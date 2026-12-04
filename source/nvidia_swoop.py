@@ -4,8 +4,9 @@ Usage: nvidia_swoop.py OUTDIR [FPS] [SECONDS]   (frames as PNG; door bursts open
 import sys, math, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from multiprocessing import Pool
-W, H = 720, 1280
-HFOV = math.radians(56); F = (W / 2) / math.tan(HFOV / 2)
+W, H = 1080, 1920
+HFOV = math.radians(64); F = (W / 2) / math.tan(HFOV / 2)
+HOOK = None; POST = None
 DOOR_T = 6.5          # singing starts: doors burst open
 SUN = np.array([-.4, .8, .45]); SUN /= np.linalg.norm(SUN)
 GREEN = (118, 185, 0)
@@ -74,7 +75,8 @@ def scenery():
     S += box(-7.5, 7.5, 5.6, 6.3, 0, 3.3, (50, 56, 64), (244, 247, 252))
     S.append(quad([(-7.5, 5.6, 0), (7.5, 5.6, 0), (7.5, 5.6, 3.3), (-7.5, 5.6, 3.3)], (205, 208, 214), np.array([0, -1, 0.])))
     S += box(-7.2, -6.6, 0, 5.6, 2.7, 3.2, (210, 214, 220)); S += box(6.6, 7.2, 0, 5.6, 2.7, 3.2, (210, 214, 220))
-    S += box(-1.9, 1.9, 0, 3.2, -.35, .05, (22, 24, 28))         # door frame
+    S.append(quad([(-1.9, 0, .0), (1.9, 0, .0), (1.9, 3.2, .0), (-1.9, 3.2, .0)], (255, 226, 150), np.array([0, 0, 1.])))
+    S += box(-2.05, -1.9, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(1.9, 2.05, 0, 3.3, -.2, .06, (30, 32, 38)); S += box(-2.05, 2.05, 3.2, 3.35, -.2, .06, (30, 32, 38))
     S.append(("doors",))
     return S
 
@@ -136,16 +138,74 @@ def decor():
     for i in range(-9, 9):
         S.append(tinsel((i * 4 + .1, 13.6, .1), (i * 4 + 3.9, 13.6, .1), .8, [(210, 40, 50), (40, 160, 80)][i % 2], 10, thick=4))
     for i in range(-7, 8):                       # string lights along the canopy edge
-        S.append(("dot", np.array([i * 1.0, 5.45, 6.56]), [(255, 80, 80), (255, 230, 120), (110, 190, 255), (120, 230, 140)][i % 4], .16))
+        S.append(("dot", np.array([i * 1.0, 5.45, 3.36]), [(255, 80, 80), (255, 230, 120), (110, 190, 255), (120, 230, 140)][i % 4], .08))
     for x in (-3.4, 3.4):                        # wreaths either side of the door and on the columns
-        S.append(("dot", np.array([x, 3.0, .12]), (28, 120, 56), .9)); S.append(("dot", np.array([x, 3.0, .14]), (205, 28, 40), .25))
+        S.append(("ring", np.array([x, 3.1, .12]), (28, 130, 60), .6)); S.append(("ball", np.array([x, 2.45, .16]), (205, 28, 40), .16))
     for x in (-6.9, 6.9):
         S.append(tinsel((x + .5, 5.5, 2.95), (x - .5, .5, 2.95), 0, (210, 40, 50), 20, thick=5))
     for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-18, 36), (18, 36), (-30, 52), (30, 52)):
         S += tree(x, z, 6.5 if abs(x) < 20 else 8.0)
     S += drift(-12.8, 2.0, 6, 1.6) + drift(12.8, 2.0, 6, 1.6) + drift(-26, 1.5, 8, 2.0) + drift(26, 1.5, 8, 2.0) + drift(0, 3.8, 3.0, .5)
     return S
-SCENE = scenery() + decor() + sign()
+
+def candy_cane(x, z, h=2.6):
+    S = []
+    n = 6
+    for i in range(n):
+        c = (222, 32, 44) if i % 2 == 0 else (250, 250, 250)
+        S += box(x - .12, x + .12, h * i / n, h * (i + 1) / n, z - .12, z + .12, c)
+    S += box(x - .12, x + .5, h, h + .24, z - .12, z + .12, (222, 32, 44)); S += box(x + .26, x + .5, h - .3, h + .24, z - .12, z + .12, (250, 250, 250))
+    return S
+def present(x, z, w, h, c, rib=(250, 214, 80)):
+    S = box(x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, c)
+    S += box(x - .08, x + .08, 0, h + .02, z - w / 2 - .01, z + w / 2 + .01, rib)
+    S += box(x - w / 2 - .01, x + w / 2 + .01, h * .45, h * .45 + .16, z - .1, z + .1, rib)
+    S += box(x - .22, x + .22, h, h + .22, z - .05, z + .05, rib)
+    return S
+def snowman(x, z):
+    S = [("ball", np.array([x, .75, z]), (248, 250, 253), .8), ("ball", np.array([x, 1.75, z]), (248, 250, 253), .6), ("ball", np.array([x, 2.55, z]), (248, 250, 253), .42)]
+    S += box(x - .4, x + .4, 2.9, 2.98, z - .3, z + .3, (30, 30, 34)); S += box(x - .25, x + .25, 2.98, 3.6, z - .2, z + .2, (30, 30, 34))
+    S += box(x - .46, x + .46, 2.1, 2.3, z + .2, z + .45, (205, 28, 40))
+    S.append(("dot", np.array([x, 2.55, z + .42]), (255, 140, 40), .08)); S.append(("dot", np.array([x - .15, 2.7, z + .42]), (20, 20, 20), .05)); S.append(("dot", np.array([x + .15, 2.7, z + .42]), (20, 20, 20), .05))
+    for k in range(3): S.append(("dot", np.array([x, 1.9 - k * .35, z + .58 - k * .04]), (20, 20, 20), .06))
+    return S
+def lamp_post(x, z):
+    S = box(x - .1, x + .1, 0, 4.6, z - .1, z + .1, (44, 48, 54))
+    S.append(("ball", np.array([x, 4.9, z]), (255, 236, 160), .35))
+    S.append(tinsel((x, 4.0, z + .12), (x, 1.2, z + .12), 0, (210, 40, 50), 14, thick=4))
+    S += box(x - .5, x + .5, 3.2, 3.5, z - .06, z + .12, (205, 28, 40))
+    for k in range(10): S.append(("dot", np.array([x + .22 * math.sin(k * 1.3), 4.3 - k * .3, z + .2 * math.cos(k * 1.3)]), [(255, 80, 80), (255, 230, 120), (110, 190, 255)][k % 3], .09))
+    return S
+def more_decor():
+    S = []
+    for z in range(8, 60, 4):                      # candy canes line the path
+        S += candy_cane(-6.2, z); S += candy_cane(6.2, z)
+    for z in range(10, 60, 8):
+        S += lamp_post(-7.4, z); S += lamp_post(7.4, z)
+    # fairy lights round every window pane edge
+    for i in range(-10, 10):
+        for k in (0, 1):
+            x0, y0 = i * 4 + .2, k * 4.6 + .25
+            for m in range(8):
+                S.append(("dot", np.array([x0 + 3.6 * m / 7, y0 + 4.1, .1]), [(255, 80, 80), (255, 230, 120), (110, 190, 255), (120, 230, 140)][(m + i) % 4], .09))
+    for i in range(-10, 10):                       # icicle lights hang from the roof edge
+        for m in range(4):
+            x = i * 4 + .5 + m; l = .5 + .4 * ((i + m) % 3)
+            S.append(tinsel((x, 13.6, .15), (x, 13.6 - l, .15), 0, (210, 230, 255), 2, thick=2))
+            S.append(("dot", np.array([x, 13.6 - l, .15]), (200, 230, 255), .08))
+    for i, x in enumerate((-30, -22, -16, 16, 22, 30)):    # giant baubles hanging on the glass
+        S.append(("ball", np.array([x, 9.5 - (i % 2) * 2, .3]), [(205, 28, 40), (230, 190, 60), (40, 130, 200)][i % 3], 1.2))
+        S.append(tinsel((x, 12.5, .3), (x, 10.7 - (i % 2) * 2, .3), 0, (230, 190, 60), 3, thick=2))
+    # giant wreath and bow over the door
+    S.append(("ring", np.array([0, 4.7, .12]), (28, 130, 60), .9)); S.append(("ball", np.array([0, 3.85, .2]), (205, 28, 40), .2))
+    S += present(-9.5, 7, 1.2, 1.0, (205, 28, 40)) + present(-8.2, 7.4, .9, .8, (40, 130, 200)) + present(-8.9, 6.4, .7, 1.5, (40, 160, 80))
+    S += present(9.0, 7, 1.3, 1.1, (40, 160, 80)) + present(10.3, 7.4, .9, .8, (205, 28, 40)) + present(9.7, 6.3, .8, 1.5, (230, 190, 60))
+    S += present(-14.8, 18, 1.5, 1.2, (205, 28, 40)) + present(-13.0, 18.5, 1.0, 1.0, (40, 130, 200))
+    S += snowman(-12.0, 9.0) + snowman(12.0, 9.0) + snowman(15.5, 24)
+    for x in (-2.4, 2.4):                          # trees at the door edge
+        pass
+    return S
+SCENE = scenery() + decor() + sign() + more_decor()
 
 # ---------- camera ----------
 def hermite(keys, t):
@@ -156,8 +216,8 @@ def hermite(keys, t):
     m = lambda j: (P[min(j + 1, len(P) - 1)] - P[max(j - 1, 0)]) / (ts[min(j + 1, len(P) - 1)] - ts[max(j - 1, 0)]) * (t1 - t0)
     h00, h10, h01, h11 = 2*u**3-3*u**2+1, u**3-2*u**2+u, -2*u**3+3*u**2, u**3-u**2
     return h00 * P[i] + h10 * m(i) + h01 * P[i + 1] + h11 * m(i + 1)
-CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 37)), (3.6, (2, 6, 27)), (5.2, (.8, 3.0, 16)), (6.2, (0, 1.7, 9.5)), (9, (0, 1.7, 9.5))]
-TGT = [(0, (-9, 5.5, 20)), (1.8, (-9, 4.5, 20)), (3.6, (-2, 3.6, 8)), (5.2, (0, 2.6, 2)), (6.2, (0, 2.0, 0)), (9, (0, 2.0, 0))]
+CAM = [(0, (6, 13, 47)), (1.8, (4, 9.5, 38)), (3.6, (2, 6, 29)), (5.2, (.8, 3.0, 19)), (6.2, (0, 1.7, 11.5)), (28, (0, 1.7, 10.3))]
+TGT = [(0, (-9, 5.5, 20)), (1.8, (-9, 4.5, 20)), (3.6, (-2, 3.6, 8)), (5.2, (0, 2.6, 2)), (6.2, (0, 3.6, 0)), (28, (0, 3.6, 0))]
 def basis(C, T):
     f = T - C; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
     return r, u, f
@@ -189,7 +249,7 @@ def door_angle(t):
 def render(args):
     n, fps, outdir = args; t = n / fps
     C = hermite(CAM, t); T = hermite(TGT, t); B = basis(C, T)
-    img = sky(t); d = ImageDraw.Draw(img, "RGBA")
+    img = sky(t).convert("RGBA"); d = ImageDraw.Draw(img, "RGBA")
     items = []
     ang = math.radians(door_angle(t))
     # glowing interior when the doors open
@@ -228,11 +288,20 @@ def render(args):
             p = proj(it[1], C, B)
             if p[2] < .5: continue
             draw_list.append((p[2], "dot", p, it[2], it[3]))
+        elif it[0] == "ring":
+            p = proj(it[1], C, B)
+            if p[2] < .5: continue
+            draw_list.append((p[2], "ring", p, it[2], it[3]))
+        elif it[0] == "ball":
+            p = proj(it[1], C, B)
+            if p[2] < .5: continue
+            draw_list.append((p[2], "ball", p, it[2], it[3]))
         elif it[0] == "logo":
             pc = [np.array(proj(p, C, B)) for p in it[1]]
             if min(p[2] for p in pc) < .5: continue
             draw_list.append((np.mean([p[2] for p in pc]) - .01, "logo", pc))
     # sort polygons far->near ; glow after the lobby but before the doors is handled by drawing first
+    if HOOK: draw_list += HOOK(t, C, B)
     glow = [x for x in draw_list if x[0] == "glow"]; draw_list = [x for x in draw_list if x[0] != "glow"]
     draw_list.sort(key=lambda a: -a[0])
     # lobby interior (always behind the doors, visible as the doors open)
@@ -250,6 +319,17 @@ def render(args):
         elif kind == "dot":
             x, y = to_screen(*a[2]); r = max(1.2, a[4] * F / a[2][2]); tw = .75 + .25 * math.sin(t * 6 + x * .1)
             d.ellipse((x - r * 2.2, y - r * 2.2, x + r * 2.2, y + r * 2.2), fill=a[3] + (int(55 * tw),)); d.ellipse((x - r, y - r, x + r, y + r), fill=a[3] + (255,))
+        elif kind == "custom":
+            a[2](img); d = ImageDraw.Draw(img, "RGBA")
+        elif kind == "ring":
+            x, y = to_screen(*a[2]); r = a[4] * F / a[2][2]
+            d.ellipse((x - r, y - r, x + r, y + r), outline=a[3] + (255,), width=max(2, int(r * .3)))
+            for q in range(14):
+                aa = q * .45; d.ellipse((x + r * .85 * math.cos(aa) - r * .08, y + r * .85 * math.sin(aa) - r * .08, x + r * .85 * math.cos(aa) + r * .08, y + r * .85 * math.sin(aa) + r * .08), fill=[(255, 80, 80), (255, 230, 120), (250, 250, 250)][q % 3] + (255,))
+        elif kind == "ball":
+            x, y = to_screen(*a[2]); r = a[4] * F / a[2][2]
+            d.ellipse((x - r, y - r, x + r, y + r), fill=a[3] + (255,), outline=tuple(int(v * .55) for v in a[3]) + (255,), width=max(1, int(r / 7)))
+            d.ellipse((x - r * .55, y - r * .6, x - r * .15, y - r * .25), fill=(255, 255, 255, 170))
         elif kind == "logo":
             q = [to_screen(*p) for p in a[2]]
             src = [(0, 0), (LOGO.width, 0), (LOGO.width, LOGO.height), (0, LOGO.height)]
@@ -279,6 +359,7 @@ def render(args):
             L = rad * 2.6; od.line((sx_ - L, sy_, sx_ + L, sy_), fill=(255, 255, 255, a), width=max(1, int(rad / 3)))
             od.line((sx_, sy_ - L, sx_, sy_ + L), fill=(255, 255, 255, a), width=max(1, int(rad / 3)))
     img = Image.alpha_composite(img.convert("RGBA"), ov.filter(ImageFilter.GaussianBlur(.6))).convert("RGB")
+    if POST: img = POST(img.convert("RGB"), t)
     img.save(f"{outdir}/f{n:05d}.png")
     return n
 if __name__ == "__main__":
