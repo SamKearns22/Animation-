@@ -438,6 +438,54 @@ def touching_lands_on_things():
     return not bad, '; '.join(bad) or 'hand on the middle of an edge passes; far from it, or at its end, refused'
 
 
+@test
+def touching_two_hands_apart_and_side():
+    """Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Wounds 27): two hands sent to one
+    target are staggered, not mirrored on one dot (a pose with both on one dot is refused); a contact on the wrong side
+    of its mark, as the camera sees it, is refused."""
+    import touching as TC
+    import castsheet as C
+    import views as V
+    import body as B
+    from PIL import Image
+    cast, _ = C._setup('huang', None)
+    sp = dict(cast['huang'])
+    cam = B.Cam(1.0, 540, 960)
+    pl = TC.Placed(540, 700 + 928 * 0.9, 0.9, 0.0, 0.0, 1.0, 0, 0, name='test')
+    bad = []
+    j = V.standing(sp)
+    img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+    pl.pts = V.person(img, cam, 540, 700, 0.9, sp, 0.0, 0.0, j)
+    tgt = pl.screen(0, 200)
+    both = TC.spread(tgt, pl)
+    for sd, pt in both.items():
+        TC.reach(j, sd, pl, pt)
+    pl.pts = V.person(img, cam, 540, 700, 0.9, sp, 0.0, 0.0, j)
+    try:
+        TC.check_apart(pl)
+        for sd, pt in both.items():
+            TC.check(pl, sd, pt)
+    except TC.TouchFault as e:
+        bad.append(f'staggered hands were refused: {e}')
+    j2 = V.standing(sp)
+    for sd in 'LR':
+        TC.reach(j2, sd, pl, tgt)
+    pl.pts = V.person(img, cam, 540, 700, 0.9, sp, 0.0, 0.0, j2)
+    try:
+        TC.check_apart(pl)
+        bad.append('two hands on one dot were passed')
+    except TC.TouchFault:
+        pass
+    try:
+        TC.check_side((100, 0), (200, 0), 'screen-right', 'the head')
+        bad.append('a contact on the wrong side was passed')
+    except TC.TouchFault:
+        pass
+    if TC.check_side((300, 0), (200, 0), 'screen-right') != 'screen-right':
+        bad.append('the right side was not recognised')
+    return not bad, '; '.join(bad) or 'two hands staggered; one dot refused; wrong side refused'
+
+
 # ------------------------------------------------------------------------------------------------ code finder (Sam's 1, 16 Nov)
 @test
 def code_finder_replay():
