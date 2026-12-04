@@ -184,10 +184,11 @@ pre-flight instead of staying silent (seenchecks, cover_name), turning several M
 - NEXT: items 2-4 of limit 2 (contact on the picture; two hands staggered; which side), then Sam's question 2 (make
   the next film and count his notes before the rest).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.6% of a week (2026-12-04)
-- Handover (chat 6 end): branches the start listed named, not merged (log or settings files only): as chat 5's list.
+- Handover (chat 6 end): branches the start listed, named, not merged (log or settings files only): claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o.
   Kit tests reaching the change: 111 run, 103 green, 8 red all marked before (huw_closed_mouth_level,
   disgraced_animatic3_beats, shoulder_cap_seen, five known). Cost about 3.0 USD recorded for the resumed part; this
   chat overall about 11 USD, process work. Picture sent to Sam: notes/learn/arms-head/arm-and-head-before-top-now-bottom.jpg.
 - Next chat opened: session_01U3pKQy5HZMjo6BUc3pCTNV (step 1, limit 2, chat 7; Opus high), from the main line; told
   to wait for Sam's word.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.6% of a week (2026-12-04)
