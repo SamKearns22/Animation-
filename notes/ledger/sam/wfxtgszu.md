@@ -42,3 +42,6 @@ Okay, I'd like you to open a new chat on Opus and do the following. So I think t
 ### 2026-12-04T11:55:06
 Please also note that some of the assets, when we go past them, reveal the fact that they're 2D cardboard cutouts, and therefore selectively these either need to be made 3-dimensional or repositioned so we don't have that problem. I would actually suggest, when implementing these notes, going through frame by frame. Also, please notice that the boulevard itself is changing colors as we sweep in. It's going from red to gray, and let's fix that down. Let's have it red like a red carpet leading up, but with small gray edges, a paving tile wide on the side.
 
+### 2026-12-04T11:58:33
+please also tell the chat that Jensen physically clips through the boulevard itself, which of course should have been stopped in our tools anyway. So you probably need to investigate why this wasn't caught, as we shouldn't be having clipping problems anymore. We've worked on them so many times.
+
