@@ -29,6 +29,20 @@
    "stage": "process",
    "account": "C",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "Xc1TZCV4",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR15UmxusPiXc1TZCV4",
+   "src": "app",
+   "usd": 8.0,
+   "cost": 2.19,
+   "stage": "process",
+   "account": "C",
+   "model": "opus"
   }
  ],
  "checks": {},

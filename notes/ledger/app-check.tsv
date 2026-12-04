@@ -30,7 +30,6 @@
 2026-12-02	01U3pKQyXQh1uBWQwbGzgQvw	dwpd	3.38	8.34	8.34	0.00	0.00	0	-147%	ok
 2026-12-02	01U3pKQzoNu26qq9pDqe89wL	tool-audit-job	6.57	7.28	7.28	0.00	0.00	1	-11%	ok
 2026-12-03	01U3pKQzB7afbvBLB69seVSu	tool-audit-job	10.64	11.13	11.13	0.00	0.00	0	-5%	ok
-2026-12-03	01U3pKQyuw1u8anh1X7eM67H	catalogue-finder-job	5.89	6.16	6.16	0.00	0.00	1	-5%	ok
 2026-12-03	01U3pKR3MsKRzPADuXzMVh7U	dwpd	0.34	4.08	4.08	0.00	0.00	1	-1086%	ok
 2026-12-03	01U3pKR1musr8Rj9Tvg9eJVt	dwpd	7.43	8.24	8.24	0.00	0.00	0	-11%	ok
 2026-12-03	01U3pKR3ASizexoyLFmsHEYw	dwpd	5.26	6.05	6.05	0.00	0.00	1	-15%	ok
@@ -44,3 +43,5 @@
 2026-12-04	01U3pKQzajtM6qStmRnscTke	right-first-time	7.73	10.01	10.01	0.00	0.00	0	-29%	ok
 2026-12-04	01U3pKR1Aea5VpZZRTgmrktg	right-first-time	7.20	6.88	6.88	0.00	0.00	0	4%	ok
 2026-12-04	01J1JB7ZdcZRME7WCwrUKPxu	acting-learning	9.09	0.57	0.57	0.00	0.00	0	94%	UNDER
+2026-12-04	01U3pKR15UmxusPiXc1TZCV4	right-first-time	8.00	8.03	8.03	0.00	0.00	0	-0%	ok
+2026-12-04	01U3pKQyuw1u8anh1X7eM67H	catalogue-finder-job	6.50	8.55	8.55	0.00	0.00	3	-31%	ok

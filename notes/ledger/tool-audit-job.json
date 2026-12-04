@@ -136,69 +136,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.55,
+   "cost": 2.36,
    "src": "estimate",
    "sid": "session_01U3pKQyuw1u8anh1X7eM67H",
-   "steps": 75,
-   "hist_k": 184,
+   "steps": 107,
+   "hist_k": 210,
    "kinds": {
-    "tool search": 30.6,
-    "whole-file .py read": 0.4,
-    "renders": 1.1,
-    "reading notes": 0.9,
-    "small shell commands (listing, moving, copying)": 0.2,
-    "running checks and tools": 2.5,
+    "tool search": 23.0,
+    "whole-file .py read": 0.3,
+    "renders": 0.7,
+    "reading notes": 0.6,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "running checks and tools": 1.8,
     "tool lookups": 0.1,
-    "reading kit code": 0.2,
-    "app tools (chats, files sent)": 0.2,
-    "Claude's words (thinking and writing)": 29.0,
-    "messages and reminders": 28.5,
-    "start-up reading": 6.2
+    "reading kit code": 0.1,
+    "app tools (chats, files sent)": 0.4,
+    "reading chat records": 0.2,
+    "messages and reminders": 29.7,
+    "Claude's words (thinking and writing)": 25.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 13.2,
+    "start-up reading": 4.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 57,
+    "tool search": 76,
     "whole-file .py read": 1,
     "page.py": 0,
     "routine": 0,
     "renders": 1,
     "pictures": 0,
-    "other": 15
+    "other": 24
    },
    "split": {
-    "usd": 5.6777,
-    "total": 5.6777,
+    "usd": 8.652,
+    "total": 8.652,
     "floor_k": 41,
     "blocks": {
-     "new writes": 42.3,
-     "Claude's words": 26.7,
-     "carried history": 22.9,
-     "start-up floor": 8.1
+     "new writes": 46.1,
+     "carried history": 27.8,
+     "Claude's words": 20.9,
+     "start-up floor": 5.3
     },
     "origins": {
-     "Claude's words": 37.7,
-     "messages and reminders": 37.0,
-     "result: tool search": 15.9,
-     "start-up floor": 8.1,
-     "result: other": 1.4
+     "messages and reminders": 35.7,
+     "Claude's words": 30.2,
+     "cache re-write": 15.9,
+     "result: tool search": 11.5,
+     "start-up floor": 5.3,
+     "result: other": 1.5
     },
     "named": {
-     "our hooks (start-up, checks after each step)": 20.8,
-     "writing code": 19.0,
-     "the app's notices and reminders": 16.1,
-     "thinking": 14.1,
-     "start-up reading (rules, tools, first files)": 8.1,
-     "reading notes": 4.7,
-     "commands": 4.0,
-     "running checks and tools": 3.9,
-     "reading kit code": 3.1,
-     "reading guides": 2.6,
-     "start-up and handover tools": 1.5,
-     "small shell commands (listing, moving, copying)": 1.0,
-     "messages to Sam": 0.5,
-     "git and saving": 0.2,
-     "background-job notices": 0.1,
-     "tool lookups": 0.1
+     "our hooks (start-up, checks after each step)": 19.9,
+     "memory lapses (re-paying for the whole chat)": 15.9,
+     "the app's notices and reminders": 15.3,
+     "writing code": 14.9,
+     "thinking": 10.2,
+     "start-up reading (rules, tools, first files)": 5.3,
+     "commands": 3.8,
+     "reading notes": 3.1,
+     "running checks and tools": 3.0,
+     "reading kit code": 2.2,
+     "reading guides": 1.8,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "start-up and handover tools": 1.1,
+     "messages to Sam": 0.9,
+     "background-job notices": 0.5,
+     "writing notes": 0.3,
+     "reading chat records": 0.3,
+     "tool lookups": 0.2,
+     "app tools (chats, files sent)": 0.2,
+     "git and saving": 0.2
     },
     "leftover": 0.0
    },
@@ -233,7 +240,7 @@
       0.021
      ]
     ],
-    "base_pct": 9.8
+    "base_pct": 9.2
    },
    "search": {
     "show": 0,
@@ -241,22 +248,23 @@
      "no show": 0
     },
     "other": {
-     "film notes": 8,
-     "other": 5,
-     "shared:catalogue.py": 14,
+     "film notes": 9,
+     "other": 13,
+     "shared:catalogue.py": 17,
      "guides": 4,
      "shared:places_parts.py": 2,
      "shared:places_yard.py": 1,
      "shared:disgraced.py": 2,
      "shared:patriots5_cell.py": 1,
-     "shared:kittests_health.py": 3,
+     "shared:kittests_health.py": 4,
      "shared:handover.py": 7,
-     "shared:ledger.py": 1,
+     "shared:ledger.py": 3,
      "shared:places_rooms.py": 3,
-     "shared:kittests.py": 2,
+     "shared:kittests.py": 4,
      "shared:stepup.py": 1,
      "shared:kitfilm.py": 1,
-     "shared:toolhealth.py": 2
+     "shared:toolhealth.py": 2,
+     "shared:maps.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -773,6 +781,177 @@
       "handover.py end",
       "",
       9
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current",
+      "",
+      67
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "git checkout -q -b claude/catalogue-finder-job && git add -A && git commit -qm \"",
+      "",
+      157
+     ],
+     [
+      77,
+      "other",
+      "film notes",
+      "notes/catalogue-finder-job.md",
+      "git fetch -q origin claude/create-claude-md-oe8z4g claude/catalogue-finder-job &",
+      "",
+      165
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Catalogue finder job notes: Sam's 3:30am reminder ",
+      "",
+      279
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "handover.py end",
+      "",
+      4
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/sp/end.txt | cut -c1-300 | tail -40",
+      "",
+      3624
+     ],
+     [
+      82,
+      "other",
+      "shared:maps.py",
+      "source/maps.py source/kittests_health.py source/touch.py source/ledger.py",
+      "python3 source/maps.py add source/kittests_health.py | tail -1; python3 source/t",
+      "",
+      313
+     ],
+     [
+      83,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/catalogue-finder-job.md",
+      "python3 source/ledger.py appcost catalogue-finder-job 5.89 --stage process --res",
+      "",
+      270
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3; do git fetch -q origin claude/create-claude-md-oe8z4g && git mer",
+      "",
+      425
+     ],
+     [
+      85,
+      "other",
+      "shared:kittests.py",
+      "notes/logs/handover-end.log source/kittests.py",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      368
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "notes/ledger/app-check.tsv",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      17
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A && git commit -qm \"Automatic records Co-Au",
+      "",
+      27
+     ],
+     [
+      91,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^U",
+      "",
+      270
+     ],
+     [
+      93,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "','a tower of eight men on each other\\'s shoulders','Danny climbs onto the bunk'",
+      "",
+      960
+     ],
+     [
+      94,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      ",",
+      "",
+      487
+     ],
+     [
+      96,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      ",",
+      "",
+      487
+     ],
+     [
+      97,
+      "other",
+      "shared:kittests_health.py",
+      "source/data/catalogue-find/cases.json source/kittests_health.py source/kittests.",
+      ", ",
+      "",
+      195
+     ],
+     [
+      98,
+      "other",
+      "shared:maps.py",
+      "notes/catalogue-finder-job.md source/maps.py source/catalogue.py source/kittests",
+      "python3 - <<'EOF' p='notes/catalogue-finder-job.md'; s=open(p).read() s=s.replac",
+      "",
+      191
+     ],
+     [
+      100,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py appcost catalogue-finder-job 6.50 --stage process --res",
+      "",
+      135
      ]
     ]
    },

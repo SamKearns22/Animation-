@@ -296,6 +296,7 @@ def torso_view(img, p, sp, view, seated=False):
         # than fitting"): the shoulders one soft slope round into the arms (were a flat roof with square corners), the
         # near side's hard-edged shadow panel and seam line gone (they read as a box's side plane).
         body = torso_outline(sp, view, bottom)
+        limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         _bare_neck(p, sp, [(-22.2, -40), (40.3, -40), (45.2, -4), (-20.5, -4)])
         if out == 'suit' and sp.get('sex') == 'woman' and not tie:   # Change 2 (chat 6): as body._womans_neckline
@@ -364,6 +365,7 @@ def torso_view(img, p, sp, view, seated=False):
         if not sp.get('neck_off'):
             p.poly([(-26, -80), (24, -80), (34, 8), (-30, 8)], sp.get('neck_c', skin), INK, 2.6)
         body = torso_outline(sp, view, bottom)
+        limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         _bare_neck(p, sp, [(-28.5, -40), (28.5, -40), (32.6, -5), (-29.5, -5)], front_flare=False)
         if out in ('suit', 'blouse'):
@@ -399,6 +401,7 @@ def torso_view(img, p, sp, view, seated=False):
                 p.poly([(-b0 + nx, -80 + ny), (b0 + nx, -80 + ny), (b1, -40 + ny), (0, -28 + ny),
                         (-b1, -40 + ny)], B.dk(sp.get('neck_c', skin), 0.82), None)
         body = torso_outline(sp, view, bottom, B.ink_units(p))
+        limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         if out in ('suit', 'blouse'):
             if not sp.get('collar_off'):              # lying_flat draws it round the neck's foot instead (Job I, 18)

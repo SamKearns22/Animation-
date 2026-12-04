@@ -549,6 +549,11 @@ def zip_top(img, p, sp, t):
 def _rib_hem(p, sp):
     """A tracksuit top's ribbed waistband: a darker band across the hem with a few ribs (Patriots 5, Danny)."""
     top, b = sp['jacket'], sp.get('bottom', 505)
+    if sp.get('one_line'):                        # a new film: cut from the body's own outline (_rib_band)
+        import limbs
+        body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+        if body is not None:
+            return _rib_band(p, sp, body, top, b)
     # the band is the hem of this top: exactly as wide as the top's own outline there (Patriots 5 chat 7, note 11:
     # a fixed 0.98 of the shoulders stuck out past both sides as a bar, most of all seated, where the hem rises to
     # the narrow lap; kittest rib_hem_inside_top)
@@ -556,6 +561,66 @@ def _rib_hem(p, sp):
     p.poly([(-w0, b - 26), (w0, b - 26), (w1, b), (-w1, b)], dk(top, 0.82), INK, 2.0)
     for k in range(-6, 7):
         p.line([(k * w0 / 7, b - 22), (k * w1 / 7, b - 3)], dk(top, 0.7), 1.2)
+
+
+def _rib_band(p, sp, body, top, b):
+    """The ribbed band as the bottom of the top itself (Right first time, limit 1, chat 3, 4 Dec): the band is every
+    dot of the body (the outline the torso handed its arms, limbs.BODY) within the band's height above the body's own
+    bottom edge, so it follows the hem in every view (from the side the hem curves lower at the front and back; the
+    fixed band stood above it with plain top showing below). Its sides and bottom are the body's own outline (no second
+    line beside it); only the seam across its top and the ribs are drawn."""
+    from scipy import ndimage
+    from PIL import Image, ImageDraw
+    img, pw = p.img, getattr(p, 'pen', p).w             # a turned view's WrapPen keeps the pen as .pen
+    xs, ys = [q[0] for q in body], [q[1] for q in body]
+    x0, y0 = max(0, int(min(xs)) - 4), max(0, int(min(ys)) - 4)
+    x1, y1 = min(img.width, int(max(xs)) + 5), min(img.height, int(max(ys)) + 5)
+    if x1 <= x0 or y1 <= y0:
+        return
+    m = Image.new('L', (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(m).polygon([(x - x0, y - y0) for x, y in body], fill=255)
+    M = np.asarray(m) > 0
+    h = max(2, int(round(p.cam.S(26))))
+    hem = Image.new('L', m.size, 0)                           # the hem: the outline's edges that face downwards
+    hd = ImageDraw.Draw(hem)                                   # (never the sides: a band measured straight up
+    q = [(x - x0, y - y0) for x, y in body]                    # from a steep corner climbed it as a strip)
+    for (ax, ay), (bx, by) in zip(q, q[1:] + q[:1]):
+        L = math.hypot(bx - ax, by - ay)
+        if L < 1e-6:
+            continue
+        nx, ny = (by - ay) / L, -(bx - ax) / L
+        tx, ty = int((ax + bx) / 2 + 3 * nx), int((ay + by) / 2 + 3 * ny)
+        if 0 <= ty < M.shape[0] and 0 <= tx < M.shape[1] and M[ty, tx]:
+            nx, ny = -nx, -ny                                  # outward
+        if ny > 0.5:                                           # run on past its ends: it reaches the sides
+            ux, uy = (bx - ax) / L * h, (by - ay) / L * h
+            hd.line([(ax - ux, ay - uy), (bx + ux, by + uy)], fill=255, width=2 * h)
+    band = M & (np.asarray(hem) > 0)
+    if not band.any():
+        return
+    a = np.asarray(img.crop((x0, y0, x1, y1))).copy()
+    ink = np.all(a[..., :3] == np.array(INK[:3]), axis=2)
+    paint = band & ~(ink & ~ndimage.binary_erosion(M, iterations=max(1, pw(2.6))))   # the body's outline stays
+    a[paint, :3] = dk(top, 0.82)[:3]
+    cols = np.nonzero(band.any(0))[0]
+    sx = p.cam.S(hem_half(sp, b - 26) / 7)
+    rib = Image.new('L', m.size, 0)
+    rd = ImageDraw.Draw(rib)
+    mid, half = (cols[0] + cols[-1]) / 2, (cols[-1] - cols[0]) / 2
+    k = 0
+    while k * sx < half - sx * 0.5:
+        for x in {int(round(mid + k * sx)), int(round(mid - k * sx))}:
+            on = np.nonzero(band[:, x])[0]
+            if len(on):
+                rd.line([(x, on[0] + p.cam.S(4)), (x, on[-1] - p.cam.S(3))], fill=255, width=pw(1.2))
+        k += 1
+    ribs = (np.asarray(rib) > 0) & paint
+    a[ribs, :3] = dk(top, 0.7)[:3]
+    upper = M & ~band
+    r = max(1, pw(2.0))
+    seam = M & ndimage.binary_dilation(upper, iterations=r - r // 2) & ndimage.binary_dilation(band, iterations=r // 2 + 1)
+    a[seam, :3] = INK[:3]
+    img.paste(Image.fromarray(a, img.mode), (x0, y0))
 
 
 def hem_half(sp, y):

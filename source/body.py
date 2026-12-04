@@ -764,6 +764,9 @@ def plain_torso(img, p, sp, t):
             soft(img, p.cam, [(-32 + nx, -76 + ny), (32 + nx, -76 + ny), (30 + nx * 0.5, -40), (-30 + nx * 0.5, -40)],
              (150, 90, 80), 0.35, 4)                # follows a shifted head, one neck (Ad-Vanced Notice, 8 Nov)
     body = front_outline(sw, bottom, ink_units(p), sp.get('figure'), sp.get('arm_w', 30.0), seat_hem(sp))
+    if out in ('suit', 'dress', 'blouse', 'jumper'):   # the body hands its arms its own outline (limbs.hand_body)
+        import limbs
+        limbs.hand_body(p, body)
     if out == 'suit':
         jc = sp.get('jacket', NAVY)
         sc = sp.get('shirt', (236, 238, 244))
@@ -916,6 +919,8 @@ def person(img, cam, x, y, s, sp, t=0.0, flip=1):
 def _person_flat(img, cam, x, y, s, sp, t=0.0, flip=1):
     L = Local(cam, x, y + sp.get('sit', 0.0) * 230 * s, s, flip)
     p = Pen(img, L)
+    import limbs
+    limbs.fresh(p)                                # a new drawing: no body handed to the arms yet
     hair_back(p, sp, sp.get('head_dx', 0) * 1.0, -150 + sp.get('head_dy', 0), sp.get('hw', 72), sp.get('hh', 88))
     if sp.get('full'):
         legs(img, p, sp)
