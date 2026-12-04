@@ -330,6 +330,6 @@ pre-flight instead of staying silent (seenchecks, cover_name), turning several M
   turns. Kittest arm_judged_against_the_head. Finished films: 0 dots over 17 drawings (DWP'd, Huwbris, The Patriot 5,
   Open Wounds) against a clean main line. Lost (new films): nothing a film asked for; j['on_face'] / j['arm_front']
   no longer needed for new films (kept for finished ones).
-- NOT done: handcheck 'over the head' backup half (a far arm forced over the face); only old films can force it now.
+- Seen at full size (chat 6 end): the arm across the face, side on, leaves a ~6-dot speck of nose tip inside the sleeve (not visible at phone size): next chat. NOT done: handcheck "over the head" backup half (a far arm forced over the face); only old films can force it now.
 - NEXT: items 2-4 of limit 2 (contact on the picture; two hands staggered; which side), then Sam's question 2 (make
   the next film and count his notes before the rest).

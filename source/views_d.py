@@ -832,7 +832,7 @@ def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
         # ball, side and three-quarter on): nearer than the head's middle. Whether it touches the head at all is read
         # from what the head painted (the mask below), never from the ball
         if (e > 0 and dq > d_head + hw * HEAD_DEEP * math.sqrt(e) - 2.0) or (e <= 0 and dq > d_head):
-            stamps.append((sx, sy, 24.0))
+            stamps.append((sx, sy, ARM_R + 20.0))   # the sleeve as drawn is wider than its bone line
             hand_front = f == 1.0
     if not stamps:
         return None
