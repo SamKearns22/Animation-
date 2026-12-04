@@ -256,6 +256,11 @@ SEAT_BODY = {'brexit-is-done': ('may', 'kemi', 'blair'), 'patriots5': ('tommo',)
 # a people file before 29 Nov keep what they have (BEFORE_BODY); crowds stay on the house drawing.
 BEFORE_BOB = ('blessed', 'brexit-is-done', 'disgraced', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5',
               'protest-tiers')   # films before the solid bob (2 Dec) keep their old bobs
+# Right first time, limit 1 (4 Dec): a new film's arms join the shoulder as one part (limbs.ONE_LINE: no faded V
+# where the arm's line came in over the body); films with a people file before then keep their drawing (DWP'd is in
+# Sam's review; Huang, a new film, takes it)
+BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
+                   'patriots5', 'protest-tiers')
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1007,6 +1012,9 @@ def load(film):
         for sp in out.values():                   # (bob3d), the same haircut from every side; films before keep theirs
             if sp.get('kit_face', {}).get('hair') == 'bob':
                 sp['kit_face']['hair_solid'] = True
+    if film not in BEFORE_ONE_LINE:               # limbs.ONE_LINE: the shoulder join as one part (new films)
+        for sp in out.values():
+            sp['one_line'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):

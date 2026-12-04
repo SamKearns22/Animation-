@@ -270,14 +270,16 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     a point one unit nearer sits e units lower, and heights squash by c towards the soles (more shoulders and the
     tops of the feet, shorter legs). Steeper than HIGH degrees, draw them with lying.stand (in 3D) instead."""
     LAST_TURNED.clear()                           # R7 chat 10: turned_curves_fault reads this person's only
-    if tilt is None:
-        return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
-    old = _E[0]
-    _E[0] = tilt[0]
-    try:
-        return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt[1])
-    finally:
-        _E[0] = old
+    import limbs
+    with limbs.one_line(sp):                      # a new film's shoulder join as one part (limbs.ONE_LINE)
+        if tilt is None:
+            return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
+        old = _E[0]
+        _E[0] = tilt[0]
+        try:
+            return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt[1])
+        finally:
+            _E[0] = old
 
 
 # A head tipped about the neck base (j['head_lean']: a man bowed under a load) takes its neck with it. Sam, 27 Nov (The

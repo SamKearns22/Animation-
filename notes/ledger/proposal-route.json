@@ -20863,182 +20863,216 @@
    "notes_auto": 0
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "chat": "8d89af13",
+   "model": "opus",
+   "stage": "process",
+   "round": null,
+   "cost": 2.87,
+   "notes": 0,
+   "repeats": []
+  },
+  {
+   "date": "2026-12-04",
+   "chat": "bbf29972",
    "stage": "auto",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.99,
+   "cost": 2.12,
    "src": "estimate",
-   "sid": "session_01U3pKQzajtM6qStmRnscTke",
-   "steps": 128,
-   "hist_k": 236,
+   "sid": "session_01U3pKR1Aea5VpZZRTgmrktg",
+   "steps": 140,
+   "hist_k": 233,
    "kinds": {
-    "tool search": 29.7,
-    "whole-file .py read": 2.1,
-    "page.py": 1.1,
-    "renders": 1.1,
-    "pictures": 0.1,
-    "reading notes": 7.6,
-    "reading kit code": 0.2,
-    "running checks and tools": 2.6,
-    "edit results": 1.1,
-    "app tools (chats, files sent)": 0.6,
-    "small shell commands (listing, moving, copying)": 0.3,
-    "tool lookups": 0.2,
-    "Claude's words (thinking and writing)": 40.0,
-    "start-up reading": 12.0,
-    "messages and reminders": 1.2
+    "tool search": 28.8,
+    "whole-file .py read": 0.5,
+    "page.py": 0.1,
+    "renders": 4.4,
+    "pictures": 8.1,
+    "small shell commands (listing, moving, copying)": 1.1,
+    "reading notes": 1.0,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.8,
+    "reading chat records": 0.3,
+    "git and saving": 0.1,
+    "Claude's words (thinking and writing)": 38.3,
+    "start-up reading": 15.4,
+    "messages and reminders": 1.0
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 96,
-    "whole-file .py read": 1,
-    "page.py": 5,
+    "tool search": 100,
+    "whole-file .py read": 2,
+    "page.py": 1,
     "routine": 0,
-    "renders": 2,
-    "pictures": 1,
-    "other": 21
+    "renders": 6,
+    "pictures": 23,
+    "other": 28
    },
    "split": {
-    "usd": 7.2679,
-    "total": 7.2679,
+    "usd": 7.748,
+    "total": 7.748,
     "floor_k": 42,
     "blocks": {
-     "carried history": 35.6,
-     "Claude's words": 28.0,
-     "new writes": 21.4,
-     "start-up floor": 14.9
+     "carried history": 38.4,
+     "Claude's words": 23.8,
+     "new writes": 19.7,
+     "start-up floor": 18.1
     },
     "origins": {
-     "Claude's words": 49.5,
-     "result: tool search": 24.0,
-     "start-up floor": 14.9,
-     "result: other": 8.8,
-     "messages and reminders": 1.5,
-     "Claude's edits": 0.5,
-     "result: page.py": 0.5,
-     "result: whole-file .py read": 0.1,
-     "result: pictures": 0.1
+     "Claude's words": 45.0,
+     "result: tool search": 25.6,
+     "start-up floor": 18.1,
+     "result: pictures": 8.3,
+     "result: other": 1.4,
+     "messages and reminders": 1.2,
+     "result: renders": 0.3,
+     "result: page.py": 0.1
     },
     "named": {
-     "thinking": 23.2,
-     "reading notes": 21.8,
-     "start-up reading (rules, tools, first files)": 14.9,
-     "commands": 10.1,
-     "writing code": 8.7,
-     "reading kit code": 6.7,
-     "writing notes": 5.7,
-     "messages to Sam": 2.1,
-     "running checks and tools": 2.1,
-     "reading guides": 1.2,
-     "the app's notices and reminders": 0.8,
-     "start-up and handover tools": 0.5,
-     "app tools (chats, files sent)": 0.4,
-     "our hooks (start-up, checks after each step)": 0.4,
-     "tool lookups": 0.3,
-     "git and saving": 0.3,
-     "background-job notices": 0.3,
-     "helper and chat prompts": 0.2,
-     "looking at pictures": 0.1
+     "thinking": 20.1,
+     "start-up reading (rules, tools, first files)": 18.1,
+     "reading kit code": 16.8,
+     "writing code": 15.6,
+     "looking at pictures": 8.3,
+     "commands": 7.3,
+     "reading notes": 5.1,
+     "reading guides": 1.7,
+     "messages to Sam": 1.4,
+     "background-job notices": 1.0,
+     "start-up and handover tools": 0.8,
+     "tool lookups": 0.7,
+     "running checks and tools": 0.6,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "helper and chat prompts": 0.5,
+     "renders": 0.4,
+     "reading chat records": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "git and saving": 0.2,
+     "the app's notices and reminders": 0.2,
+     "writing notes": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 42,
-    "work_step": 33,
-    "work_pct": 0.44,
+    "work_step": 28,
+    "work_pct": 0.46,
     "reads": [
      [
-      "notes/disgraced.md",
-      2.9,
-      0.0802
+      "source/limbs.py",
+      5.9,
+      0.1789
      ],
      [
-      "notes/brexit-is-done.md",
-      1.9,
-      0.0519
+      "source/views_d.py",
+      5.0,
+      0.1451
      ],
      [
-      "notes/proposals/right-first-time.md",
-      1.0,
-      0.0294
+      "notes/proposals/right-first-time-step0.md",
+      2.6,
+      0.0832
      ],
      [
-      "source/checkcards.py",
-      1.0,
-      0.0269
+      "source/body.py",
+      2.3,
+      0.0751
+     ],
+     [
+      "source/dwpd.py",
+      2.1,
+      0.0672
+     ],
+     [
+      "/tmp/claude-0/s/398634085111/scratchpad/p/coach_old.png",
+      1.6,
+      0.0476
+     ],
+     [
+      "/tmp/claude-0/s/398634085111/scratchpad/p/huw_old.png",
+      1.6,
+      0.0476
+     ],
+     [
+      "notes/dwpd.md",
+      1.6,
+      0.0469
+     ],
+     [
+      "/tmp/claude-0/s/398634085111/scratchpad/p/coach_crop.png",
+      1.6,
+      0.0462
+     ],
+     [
+      "/tmp/claude-0/s/398634085111/scratchpad/p/huw_crop.png",
+      1.6,
+      0.0462
+     ],
+     [
+      "source/views_c.py",
+      1.4,
+      0.0445
      ],
      [
       "guides/job-packs.md",
-      0.6,
-      0.0172
+      1.2,
+      0.0392
      ],
      [
-      "notes/ledger/sam/1ghyne9z.md",
-      0.4,
-      0.0118
+      "source/views.py",
+      1.1,
+      0.0345
      ],
      [
-      "notes/ledger/patriots5.md",
-      0.3,
-      0.0079
-     ],
-     [
-      "notes/kittest-films.tsv",
-      0.3,
-      0.0064
+      "source/people.py",
+      0.9,
+      0.0265
      ],
      [
       "source/data/titles.json",
-      0.2,
-      0.0051
+      0.5,
+      0.0154
      ],
      [
-      "notes/checks/cards.tsv",
+      "source/disgraced.py",
       0.2,
-      0.0051
+      0.0057
      ]
     ],
-    "base_pct": 13.3
+    "base_pct": 13.7
    },
    "search": {
-    "show": 5,
+    "show": 1,
     "film": {
      "before show": 0,
      "miss": 0,
      "after show": 0
     },
     "other": {
-     "other": 24,
-     "guides": 3,
-     "film notes": 23,
-     "shared:checkcards.py": 2,
-     "shared:freeze.py": 2,
-     "shared:audit.py": 1,
-     "shared:checks.py": 3,
-     "shared:shot.py": 1,
-     "shared:polanski.py": 2,
-     "shared:ed.py": 1,
-     "shared:plainwords.py": 1,
-     "shared:kittests_body.py": 4,
-     "shared:blessed.py": 1,
-     "shared:blessed_cast.py": 1,
-     "shared:prepper.py": 1,
-     "shared:blessed_checks.py": 1,
-     "shared:checkaudit.py": 5,
-     "shared:kittests.py": 3,
-     "shared:views_b.py": 1,
-     "shared:bench_draw.py": 1,
-     "shared:body.py": 4,
+     "other": 32,
+     "guides": 5,
+     "film notes": 10,
+     "shared:body.py": 2,
+     "shared:dwpd.py": 2,
+     "shared:people_parts.py": 1,
+     "shared:views_c.py": 1,
+     "shared:limbs.py": 7,
+     "shared:disgraced.py": 1,
+     "shared:views_d.py": 3,
+     "shared:people.py": 4,
      "shared:views.py": 1,
-     "shared:views_d.py": 2,
-     "shared:kittests_drawing.py": 3,
-     "shared:bob3d.py": 1,
-     "shared:kitmarks.py": 3,
-     "shared:people_parts.py": 1
+     "shared:kittests_drawing.py": 2,
+     "shared:maps.py": 1,
+     "shared:kittests.py": 12,
+     "shared:freeze.py": 3,
+     "shared:ledger.py": 5,
+     "shared:plainwords.py": 2,
+     "shared:handover.py": 3,
+     "shared:kitmarks.py": 2,
+     "shared:house_look.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -21048,18 +21082,18 @@
       "other",
       "other",
       "",
-      "git status | head -5 && git log --oneline -1 && git fetch origin claude/create-c",
+      "git status --short | head && git branch --show-current && git log --oneline -1 &",
       "",
-      406
+      213
      ],
      [
       1,
       "other",
       "other",
       "",
-      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1; git ",
       "",
-      333
+      302
      ],
      [
       2,
@@ -21074,838 +21108,874 @@
       3,
       "other",
       "film notes",
-      "guides/job-packs.md notes/proposals/right-first-time.md",
+      "notes/proposals/right-first-time-step0.md",
       "^#",
       "",
-      2281
+      591
      ],
      [
       4,
       "other",
       "film notes",
-      "notes/proposals/right-first-time.md",
-      "sed -n 1,11p notes/proposals/right-first-time.md && sed -n 21,37p notes/proposal",
+      "guides/job-packs.md notes/proposals/right-first-time-step0.md",
+      "sed -n 1,12p guides/job-packs.md; sed -n 115,121p guides/job-packs.md; sed -n 96",
       "",
-      3921
-     ],
-     [
-      5,
-      "other",
-      "other",
-      "source/data/titles.json notes/ledger/sam/ notes/checks/cards.tsv",
-      "cat source/data/titles.json | head -40; ls notes/ledger/sam/ | head -50; head -3",
-      "",
-      1361
+      9653
      ],
      [
       6,
       "other",
-      "film notes",
-      "notes/ledger/sam/1ghyne9z.md",
-      "ls notes/ | head -80; head -30 notes/ledger/sam/1ghyne9z.md",
+      "shared:body.py",
+      "source/body.py",
+      "sed -n 60,160p source/body.py; sed -n 833,960p source/body.py",
       "",
-      1600
+      9358
      ],
      [
       7,
       "other",
-      "film notes",
-      "notes/sam-notes notes/disgraced.md notes/dwpd.md notes/brexit-is-done.md",
-      "patriot|sam-notes|disgr|dwp|brexit",
+      "other",
+      "source/data/titles.json source/*.py",
+      "dwp\\|DWP",
       "",
-      5932
+      1933
      ],
      [
       8,
       "other",
-      "other",
-      "notes/*.md notes/ledger",
-      "should have caught",
+      "shared:dwpd.py",
+      "source/dwpd.py",
+      "coach\\|def ",
       "",
-      631
+      4192
      ],
      [
       9,
       "other",
-      "film notes",
-      "notes/archive notes/ledger notes/brexit-is-done.md notes/process-breakdown.md",
-      "patri|brexit|disgr|dwp",
+      "shared:dwpd.py",
+      "source/dwpd.py",
+      "views_d\\|seated\\|import",
       "",
-      794
+      4296
      ],
      [
       10,
       "other",
-      "film notes",
-      "notes/archive/ notes/ledger/ notes/ledger/patriots5.md notes/ledger/patriots5",
-      "wc -l notes/archive/{patriots5-notes,brexit-is-done-notes,disgraced-notes,dwpd-n",
+      "shared:people_parts.py",
+      "source/views*.py source/people_parts.py source/limbs.py source/views.py",
+      "wc -l source/views*.py source/people_parts.py source/limbs.py; head -60 source/v",
       "",
-      1090
+      4400
+     ],
+     [
+      11,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "^def \\|^    def ",
+      "",
+      5705
      ],
      [
       12,
       "other",
       "film notes",
-      "notes/ledger/ notes/archive/patriots5-notes.md",
-      "^#\\|^| #",
+      "notes/proposals/right-first-time-step0.md",
+      "sed -n 11,74p notes/proposals/right-first-time-step0.md",
       "",
-      4638
+      5670
      ],
      [
       13,
       "other",
       "film notes",
-      "notes/ledger/patriots5.md notes/ledger/dwpd.md notes/ledger/disgraced.md notes/l",
-      "^#",
+      "notes/dwpd.md notes/disgraced*.md",
+      "shoulder seam\\|seam\\|five faults\\|collar",
       "",
-      3432
+      1833
      ],
      [
       14,
       "other",
       "film notes",
-      "notes/archive/patriots5-notes.md notes/archive/brexit-is-done-notes.md notes/bre",
-      "^\\| *[0-9]+[a-z]? *\\|",
+      "notes/dwpd.md",
+      "sed -n 150,175p notes/dwpd.md",
       "",
-      828
+      2891
+     ],
+     [
+      15,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 1,140p source/limbs.py",
+      "",
+      6987
+     ],
+     [
+      16,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 140,392p source/limbs.py",
+      "",
+      16579
      ],
      [
       17,
       "other",
-      "film notes",
-      "notes/archive/brexit-is-done-notes.md notes/brexit-is-done.md",
-      "python3 - <<'EOF' import re for fn in ['notes/archive/brexit-is-done-notes.md','",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "python3\\|frame\\|MAP",
       "",
-      7521
+      750
      ],
      [
       18,
       "other",
-      "film notes",
-      "notes/disgraced.md notes/archive/disgraced-notes.md",
-      "^#",
-      "",
-      11447
-     ],
-     [
-      19,
       "other",
-      "film notes",
-      "notes/archive/disgraced-notes.md notes/disgraced.md",
-      "sed -n '45,69p;83,102p;114,132p' notes/archive/disgraced-notes.md | cut -c1-500;",
       "",
-      11765
-     ],
-     [
-      20,
-      "other",
-      "film notes",
-      "notes/dwpd.md",
-      "sed -n '27,163p;293,330p' notes/dwpd.md | cut -c1-420",
+      "mkdir -p /tmp/claude-0/s/398634085111/scratchpad/p && cd /tmp/claude-0/s/3986340",
       "",
-      15516
+      91
      ],
      [
       21,
       "other",
-      "film notes",
-      "notes/archive/dwpd-notes.md",
-      "sam's note\\|sam (\\|sam:\\|sam said\\|Sam, [0-9]",
+      "other",
+      "source/views*.py",
+      "def person\\|over\\b\\|'over'\\|_neck_keep\\|_neck_restore\\|torso_view(\\|front_torso\\",
       "",
-      1928
+      5894
      ],
      [
       22,
       "other",
-      "film notes",
-      "notes/archive/dwpd-notes.md",
-      "sed -n '36,80p;96,125p;130,140p;176,193p' notes/archive/dwpd-notes.md | cut -c1-",
+      "shared:views_d.py",
+      "source/views*.py source/views_d.py source/*.py",
+      "^def person",
       "",
-      9702
+      1535
      ],
      [
-      26,
+      23,
       "other",
-      "shared:checkcards.py",
-      "source/checkcards.py",
-      "NOT FOUND\\|NO LABEL\\|NO TEST",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 266,460p source/views_d.py",
       "",
-      1737
+      12350
      ],
      [
-      27,
+      24,
       "other",
-      "shared:checkcards.py",
-      "source/checkcards.py",
-      "^(sitting_c|bench_move_c|bench_move_d|lying_b|sitting_b|facehouse_c|views_b)\\.py",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 460,560p source/views_d.py",
       "",
-      2411
+      7545
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/*.py",
+      "BEFORE_BODY",
+      "",
+      847
      ],
      [
       29,
       "other",
-      "shared:freeze.py",
-      "source/freeze.py source/people.py notes/checks/cards.tsv",
-      "FROZEN\\|FINISHED\\|^BEFORE_BODY\\|DONE_FILMS",
+      "shared:people.py",
+      "source/people.py source/dwpd.py",
+      "def load",
       "",
-      3488
+      3717
      ],
      [
       30,
       "other",
-      "other",
-      "source/*.py",
-      "\\.audits\\b\\|'audits'\\|\\",
+      "film notes",
+      "notes/dwpd.md",
+      "^## \\|posted\\|Posted",
       "",
-      633
+      1521
      ],
      [
       31,
       "other",
-      "other",
-      "notes/kittest-films.tsv source/*.py",
-      "finished films\\|POSTED *=\\|FINISHED *=",
+      "film notes",
+      "notes/dwpd.md",
+      "git tag | grep -i dwp; sed -n 3,40p notes/dwpd.md",
       "",
-      1024
+      3517
      ],
      [
-      32,
+      33,
       "other",
-      "shared:freeze.py",
-      "source/freeze.py source/data/freeze* notes/next-jobs.md",
-      "'films'\\|\\",
+      "other",
       "",
-      829
-     ],
-     [
-      34,
-      "other",
-      "other",
-      "source/data/freeze*/films.json source/data/*/films.json",
-      "f=$(ls source/data/freeze*/films.json source/data/*/films.json 2>/dev/null | hea",
+      "cd /tmp/claude-0/s/398634085111/scratchpad/p && cat > new.py <<'EOF' import sys;",
       "",
-      701
-     ],
-     [
-      36,
-      "other",
-      "shared:audit.py",
-      "source/kittests*.py source/*.py source/audit.py",
-      "gates_wide\\|gates_at\\|gates_close\\|gates2_head\\|blessed_sets.gates\\|\\.gates(",
-      "",
-      589
-     ],
-     [
-      37,
-      "other",
-      "shared:checks.py",
-      "source/checks.py source/bench_move_c.py source/bench_move_d.py source/checkverdi",
-      "import checks\\b\\|from checks import",
-      "",
-      933
-     ],
-     [
-      38,
-      "other",
-      "shared:shot.py",
-      "source/shot.py",
-      "import shot\\b\\|from shot import",
-      "",
-      78
+      44
      ],
      [
       39,
       "other",
-      "guides",
-      "guides/film-quality-rules.md",
-      "^\\| *(S?L?[0-9]+) *\\|",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "python3 - <<'EOF' f='source/limbs.py'; s=open(f).read() s=s.replace(\"\"\"def _one_",
       "",
-      7108
-     ],
-     [
-      40,
-      "other",
-      "shared:polanski.py",
-      "source/polanski.py source/shocking.py",
-      "polanski|shock|jenrick",
-      "",
-      10
-     ],
-     [
-      41,
-      "other",
-      "shared:polanski.py",
-      "source/polanski.py source/shocking.py",
-      "sed -n 1,3p source/polanski.py | cut -c1-220; sed -n 1,3p source/shocking.py | c",
-      "",
-      1625
-     ],
-     [
-      42,
-      "other",
-      "shared:ed.py",
-      "source/*.py source/ed.py source/ink.py source/kittests*.py",
-      "bent_check",
-      "",
-      946
-     ],
-     [
-      43,
-      "other",
-      "guides",
-      "",
-      "shot\\.py\\|'shot'\\|\\",
-      "",
-      1613
-     ],
-     [
-      45,
-      "other",
-      "other",
-      "notes/checks/right-first-time-sort.tsv",
-      "grep UNSORTED notes/checks/right-first-time-sort.tsv | cut -f2-4",
-      "",
-      108
-     ],
-     [
-      46,
-      "other",
-      "other",
-      "",
-      "cd /tmp/claude-0/s/266591255745/scratchpad && python3 - <<'EOF' p='sort.py'; s=o",
-      "",
-      355
+      44
      ],
      [
       47,
       "other",
-      "other",
-      "notes/kittest-stamps.tsv",
-      "head -3 notes/kittest-stamps.tsv; python3 - <<'EOF' d={} for l in open('notes/ki",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "python3 - <<'EOF' f='source/limbs.py'; s=open(f).read() old=\"\"\" out = a * (1 - z",
       "",
-      4533
+      136
      ],
      [
       50,
       "other",
-      "film notes",
-      "notes/proposals/right-first-time-step0.md notes/checks/right-first-time-sort.tsv",
-      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' ## State (3 Dec, this c",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "python3 - <<'EOF' f='source/limbs.py'; s=open(f).read() old=\"\"\"def _lone_bits(im",
       "",
-      274
+      48
      ],
      [
       51,
       "other",
       "other",
       "",
-      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "cd /tmp/claude-0/s/398634085111/scratchpad/p && cat > dbg.py <<'EOF' import sys;",
       "",
-      99
+      245
      ],
      [
       52,
       "other",
-      "film notes",
-      "story/rft-page-shared.md story/*-page-shared.md",
-      "head -5 story/rft-page-shared.md; ls story/*-page-shared.md | head -3; git ls-fi",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "python3 - <<'EOF' f='source/limbs.py'; s=open(f).read() old=\"\"\" _lone_bits(p.img",
       "",
-      2841
+      155
      ],
      [
       53,
       "other",
-      "shared:plainwords.py",
-      "story/rft-page-shared.md source/plainwords.py",
-      "git add story/rft-page-shared.md && git commit -q -m \"Code finder page for the R",
+      "shared:views.py",
+      "source/views.py",
+      "^def standing\\|^def arm_to\\|^def set_arm\\|^def aim",
       "",
-      91
+      1183
      ],
      [
       54,
       "other",
       "other",
       "",
-      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      ")\n    rows.append(row)\nfor i in range(0, len(rows), 6):\n    sh = Image.new(",
       "",
-      100
+      724
      ],
      [
-      55,
+      59,
       "other",
       "other",
       "",
-      "git commit -q -am \"Plain-words log Co-Authored-By: Claude Opus 5.5 <noreply@anth",
+      "cd /tmp/claude-0/s/398634085111/scratchpad/p && python3 -c \" from PIL import Ima",
       "",
-      71
-     ],
-     [
-      57,
-      "other",
-      "other",
-      "notes/ledger/sam",
-      "artistic choice",
-      "",
-      1020
-     ],
-     [
-      58,
-      "other",
-      "film notes",
-      "notes/proposals/right-first-time-step0.md",
-      "13 (8 10",
-      "",
-      199
-     ],
-     [
-      60,
-      "other",
-      "film notes",
-      "notes/proposals/right-first-time-step0.md notes/logs",
-      "git add -A notes/proposals/right-first-time-step0.md notes/logs 2>/dev/null; git",
-      "",
-      92
-     ],
-     [
-      61,
-      "other",
-      "film notes",
-      "story/rft-page.md",
-      "-page.md$",
-      "",
-      74
+      63
      ],
      [
       63,
       "other",
-      "film notes",
-      "notes/next-jobs.md source/*.py",
-      "Europe/[A-Za-z_]*\\|UK time\\|London time",
+      "shared:people.py",
+      "source/people.py source/data/people",
+      "BEFORE_POOL =",
       "",
-      15
+      704
      ],
      [
-      65,
+      64,
       "other",
       "other",
       "",
-      "\\b$f\\b",
+      "cat /tmp/claude-0/-home-user-Animation-/bbf29972-18b0-56ae-a799-36aae6e39970/tas",
       "",
-      10156
-     ],
-     [
-      66,
-      "other",
-      "shared:kittests_body.py",
-      "source/kittests_body.py",
-      "sed -n 940,975p source/kittests_body.py",
-      "",
-      2246
-     ],
-     [
-      67,
-      "other",
-      "shared:kittests_body.py",
-      "source/kittests_body.py",
-      "sed -n 976,990p source/kittests_body.py",
-      "",
-      956
-     ],
-     [
-      68,
-      "other",
-      "shared:blessed.py",
-      "source/blessed.py source/blessed_checks.py",
-      "^def touch_faults\\|^def furniture_faults",
-      "",
-      1437
+      65
      ],
      [
       69,
       "other",
-      "shared:blessed_cast.py",
-      "source/kittests*.py source/*.py source/blessed_cast.py",
-      "audits\\b",
+      "other",
       "",
-      1466
+      "cd /tmp/claude-0/s/398634085111/scratchpad/p && cat > dbg2.py <<'EOF' import sys",
+      "",
+      208
      ],
      [
       70,
       "other",
-      "shared:kittests_body.py",
-      "source/kittests_body.py source/blessed_cast.py",
-      "FACE_HEADS",
-      "",
-      1822
-     ],
-     [
-      71,
-      "other",
-      "shared:prepper.py",
-      "source/prepper.py",
-      "audits()",
-      "",
-      3214
-     ],
-     [
-      72,
-      "other",
       "other",
       "",
-      "cat > /tmp/claude-0/s/266591255745/scratchpad/remove.py <<'EOF' import ast, re, ",
+      "v",
       "",
-      477
+      2930
      ],
      [
       73,
       "other",
-      "shared:blessed_checks.py",
-      "source/blessed_checks.py",
-      "python3 - <<'EOF' import re SRC='source/' for m,name in [(x,'audits()') for x in",
+      "shared:people.py",
+      "source/people.py notes/people",
+      "def people_file",
       "",
-      2623
-     ],
-     [
-      74,
-      "other",
-      "shared:kittests_body.py",
-      "source/kittests_body.py",
-      "imported but unused\\|redefinition\\|unable to detect\\|f-string",
-      "",
-      11
+      306
      ],
      [
       75,
       "other",
       "other",
+      "notes/huang*.md",
+      "ls notes | grep -i huang; sed -n 1,15p notes/huang*.md 2>/dev/null | head -20",
       "",
-      "touch_faults()\\|furniture_faults\\|BC\\.eye_faults\\|BC\\.mouth_faults\\|blessed_cast",
-      "",
-      176
+      1467
      ],
      [
       76,
       "other",
-      "shared:checks.py",
-      "source/checks.py",
-      "sed -n 1,60p source/checks.py",
+      "shared:people.py",
+      "source/people.py source/limbs.py source/views_d.py source/body.py",
+      "^def person",
       "",
-      3113
+      342
      ],
      [
       77,
       "other",
-      "shared:checks.py",
-      "source/checks.py",
-      "st\\b\\|st =",
+      "shared:body.py",
+      "source/body.py source/*.py source/huang",
+      "people.load('huang')\\|huang",
       "",
-      232
+      589
      ],
      [
       78,
       "other",
-      "shared:checkaudit.py",
-      "notes/checks/audit.tsv source/checkaudit.py",
-      "NOT_CHECK\\|SKIP\\|EXCLUDE\\|not a check",
+      "other",
+      "source/kittests*.py",
+      "one_part_one_outline\\|seam_after_many_shapes\\|shoulder_cap_seen",
       "",
-      1744
+      395
      ],
      [
       79,
       "other",
-      "shared:checkaudit.py",
-      "source/checkaudit.py",
-      "def inventory",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests_screen.py source/kittests.py",
+      "one_part_one_outline",
       "",
-      619
+      4309
      ],
      [
       80,
       "other",
-      "shared:checkaudit.py",
-      "source/checkaudit.py",
-      "^CHECK_NAME\\|^KIND_BY_MODULE\\|^NOT_\\|^SKIP",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "cat >> source/kittests_drawing.py <<'EOF' @test def shoulder_join_one_line(): \"\"",
       "",
-      1024
+      95
      ],
      [
       81,
       "other",
-      "shared:checkaudit.py",
-      "source/checkaudit.py",
-      "sed -n 55,79p source/checkaudit.py | cut -c1-220",
+      "shared:maps.py",
+      "source/maps.py source/kittests_drawing.py source/limbs.py source/kittests.py",
+      "python3 source/maps.py add source/kittests_drawing.py 2>&1 | tail -1; python3 so",
       "",
-      1138
+      110
      ],
      [
       82,
       "other",
-      "shared:checkaudit.py",
-      "source/checkaudit.py source/checkcards.py notes/checks/cards.tsv",
-      "python3 - <<'EOF' p='source/checkaudit.py'; s=open(p).read() old=\"KIND_BY_MODULE",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "touching\\|usage\\|python3",
       "",
-      1344
+      505
+     ],
+     [
+      83,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 32,60p source/kittests.py",
+      "",
+      978
      ],
      [
       84,
       "other",
       "shared:kittests.py",
       "source/kittests.py",
-      "python3 source/kittests.py --help 2>&1 | head -20",
+      "'--changed\\|--changed\\|def main",
       "",
-      35
+      552
      ],
      [
       85,
       "other",
       "shared:kittests.py",
       "source/kittests.py",
-      "'--touching'\\|'--changed'\\|--only\\|sys.argv",
+      "timeout 1800 python3 source/kittests.py --changed > /tmp/claude-0/s/398634085111",
       "",
-      399
+      267
      ],
      [
-      86,
+      91,
       "other",
-      "shared:kittests.py",
-      "source/kittests.py",
-      "sed -n 536,570p source/kittests.py",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "python3\\|drift",
       "",
-      2036
-     ],
-     [
-      90,
-      "other",
-      "other",
-      "notes/checks notes/proposals",
-      "git add -A source notes/checks notes/proposals && git commit -q -m \"Right first ",
-      "",
-      71
+      195
      ],
      [
       92,
       "other",
-      "shared:views_b.py",
-      "source/views_b.py source/*.py",
-      "_r7_union(",
+      "shared:freeze.py",
+      "source/freeze.py source/kittests*.py",
+      "^def \\|^    python3",
       "",
-      2337
+      1550
      ],
      [
       93,
       "other",
-      "other",
-      "source/*.py source/kittests*.py",
-      "$w",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "cd /tmp/claude-0/s/398634085111/scratchpad/p && cat > same.py <<'EOF' import sys",
       "",
-      777
+      316
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/claude-0/s/398634085111/scratchpad/kt.log",
+      "",
+      115
      ],
      [
       95,
       "other",
-      "shared:bench_draw.py",
-      "source/bench_draw.py source/*.py",
-      "bench_draw",
+      "guides",
+      "guides/kit-catalogue.md",
+      "BIG_ONLY\\|one-outline shoulder\\|limbs",
       "",
-      3222
+      1521
      ],
      [
       96,
       "other",
-      "shared:body.py",
-      "source/*.py source/body.py",
-      "^class Pen\\|^Pen = \\|import Pen\\|Pen = ",
+      "guides",
+      "guides/kit-catalogue.md",
+      "shoulder",
       "",
-      3207
+      12350
      ],
      [
       97,
       "other",
-      "shared:views.py",
-      "source/views.py source/views_d.py source/people.py source/ink.py",
-      "Pen\\b",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/learn/one-part/arms-join-old-lef",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' ## State (4 Dec, step 1",
       "",
-      2286
-     ],
-     [
-      98,
-      "other",
-      "other",
-      "",
-      "cat /tmp/claude-0/s/266591255745/scratchpad/kt.log | tail -15",
-      "",
-      31
+      115
      ],
      [
       100,
       "other",
-      "shared:views_d.py",
-      "source/views_d.py source/facepick.py",
-      "^import .* as B\\b\\|as B$\\|as B  ",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "appcost\\|python3\\|session\\|measure",
       "",
-      365
-     ],
-     [
-      101,
-      "other",
-      "shared:views_d.py",
-      "source/views_d.py source/views.py",
-      "\\bB\\b *=\\|import.*\\bB\\b",
-      "",
-      79
+      502
      ],
      [
       102,
       "other",
-      "film notes",
-      "notes/proposals/right-first-time-step0.md",
-      "body.Pen",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 8,24p source/ledger.py",
       "",
-      247
+      1893
      ],
      [
       103,
       "other",
-      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger/app-costs.tsv",
+      "def cmd_appcost\\|def appcost",
       "",
-      "kittests.py --names",
-      "",
-      86
+      1994
      ],
      [
       104,
       "other",
-      "shared:body.py",
-      "source/body.py",
-      "^import\\|^from\\|^SS\\|^INK\\|MAP\\|Pen",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 24,40p source/ledger.py",
       "",
-      497
+      1871
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "notes/ledger/",
+      "01U3pKR1Aea5VpZZRTgmrktg",
+      "",
+      31
      ],
      [
       106,
       "other",
-      "shared:kittests_drawing.py",
-      "source/kittests_drawing.py",
-      "import\\|^from\\|test\\b",
+      "other",
+      "/.claude/projects/*/*.jsonl",
+      "ls -t ~/.claude/projects/*/*.jsonl 2>/dev/null | head -2; python3 -c \" import sy",
       "",
-      511
+      241
      ],
      [
       107,
       "other",
-      "shared:kittests_drawing.py",
-      "source/kittests_drawing.py",
-      "^from\\|^import\\|^HERE\\|^def test\\|^test =",
+      "other",
       "",
-      1017
+      "all passed|red|FAIL|failed",
+      "",
+      267
      ],
      [
       108,
       "other",
-      "shared:kittests_drawing.py",
-      "source/kittests_drawing.py notes/proposals/right-first-time-step0.md",
-      "cat >> source/kittests_drawing.py <<'EOF' @test def one_part_one_outline(): \"\"\"R",
+      "shared:limbs.py",
+      "source/limbs.py source/people.py source/views_d.py source/body.py source/kittest",
+      "git add -A source/limbs.py source/people.py source/views_d.py source/body.py sou",
       "",
-      110
+      286
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "story/dwp-page.md",
+      "git diff --stat story/; git diff story/dwp-page.md | head -20",
+      "",
+      783
      ],
      [
       111,
       "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/claude-0/s/398634085111/scratchpad/msg.txt <<'EOF' Arms joining the b",
+      "",
+      16
+     ],
+     [
+      112,
       "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
       "",
-      "kittests.py --names",
-      "",
-      83
+      1460
      ],
      [
       113,
       "other",
-      "shared:body.py",
-      "notes/proposals/right-first-time-step0.md notes/learn/one-part/bob-old-left-new-",
-      "python3 - <<'EOF' p='notes/proposals/right-first-time-step0.md'; s=open(p).read(",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 279,300p guides/film-quality-rules.md | cut -c1-400",
       "",
-      127
+      2019
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "",
+      "tail -4 /tmp/claude-0/s/398634085111/scratchpad/kt.log | cut -c1-300",
+      "",
+      115
      ],
      [
       115,
       "other",
-      "shared:bob3d.py",
-      "source/bob3d.py source/hair3d.py",
-      "sed -n 1,30p source/bob3d.py | cut -c1-230; sed -n 1,25p source/hair3d.py | cut ",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py end --film right-first-time 2>&1 | tail -",
       "",
-      4448
+      95
      ],
      [
       116,
       "other",
-      "film notes",
-      "notes/proposals/right-first-time-step0.md",
-      "python3 - <<'EOF' p='notes/proposals/right-first-time-step0.md'; s=open(p).read(",
+      "shared:handover.py",
+      "source/handover.py notes/proposals/right-first-time-step0.md",
+      "timeout 300 python3 source/handover.py end --film right-first-time --notes notes",
       "",
-      1067
+      789
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "all passed|red|FAIL|failed|passed",
+      "",
+      615
      ],
      [
       118,
       "other",
-      "shared:body.py",
-      "source/body.py",
-      "sed -n 833,900p source/body.py",
+      "other",
       "",
-      3168
+      "^kittests: (all passed|[0-9]+ (red|failed|of))|FAIL:",
+      "",
+      701
      ],
      [
       119,
       "other",
-      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL|PASS|passed|ok",
       "",
-      "kittests.py --names",
-      "",
-      422
-     ],
-     [
-      120,
-      "other",
-      "shared:kitmarks.py",
-      "notes/kittest-marks.tsv notes/kit-test-marks.md source/kitmarks.py",
-      "huw_closed_mouth_level",
-      "",
-      531
+      155
      ],
      [
       121,
       "other",
-      "shared:kitmarks.py",
-      "source/kitmarks.py notes/disgraced.md notes/dwpd.md",
-      "python3 source/kitmarks.py mark huw_closed_mouth_level known \"Huwbris mouth meas",
+      "other",
       "",
-      301
+      "^kittests: ",
+      "",
+      701
      ],
      [
       122,
       "other",
-      "shared:kitmarks.py",
-      "source/kitmarks.py notes/disgraced.md notes/dwpd.md",
-      "python3 source/kitmarks.py mark huw_closed_mouth_level out-of-date \"Huwbris mout",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL|PASS|passed",
       "",
-      51
+      128
      ],
      [
       123,
       "other",
-      "shared:people_parts.py",
-      "source/people_parts.py",
-      "def open_collar_three",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL|passed",
       "",
-      3116
+      83
+     ],
+     [
+      124,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL|passed",
+      "",
+      107
      ],
      [
       125,
       "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "python3 source/kitmarks.py mark places_from_a_description known \"tool audit\" \"re",
+      "",
+      69
+     ],
+     [
+      126,
+      "other",
       "other",
       "",
-      "git add -A notes source story && git commit -q -m \"Kit-test mark: huw_closed_mou",
+      "^kittests: (all passed|[0-9]+ (red|failed|passed|of))",
       "",
-      71
+      267
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "^(PASS|FAIL|ok)",
+      "",
+      457
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+)",
+      "",
+      701
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "^+",
+      "",
+      4523
+     ],
+     [
+      132,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 60 python3 source/kittests.py --changed --stale --list 2>&1 | tail -3 | ",
+      "",
+      105
+     ],
+     [
+      133,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "stale\\|names",
+      "",
+      1068
+     ],
+     [
+      134,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests:|^FAIL|NEW RED",
+      "",
+      267
+     ],
+     [
+      135,
+      "other",
+      "other",
+      "",
+      "sleep 1; head -3 /tmp/claude-0/s/398634085111/scratchpad/kt2.log | cut -c1-200",
+      "",
+      115
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ (red|failed))|Traceback",
+      "",
+      701
+     ],
+     [
+      138,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "^FAIL|^kittests",
+      "",
+      416
+     ],
+     [
+      139,
+      "other",
+      "other",
+      "",
+      "^kittests: (all passed|[0-9]+ (red|failed|passed))|Traceback",
+      "",
+      730
+     ],
+     [
+      140,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "FAIL|passed",
+      "",
+      138
+     ],
+     [
+      141,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "^FAIL",
+      "",
+      289
+     ],
+     [
+      143,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py appcost right-first-time 7.20 --stage process --restart",
+      "",
+      102
+     ],
+     [
+      144,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' - Handover (4 Dec): bra",
+      "",
+      284
+     ],
+     [
+      145,
+      "other",
+      "shared:handover.py",
+      "story/blessed-page-shared.md source/handover.py notes/proposals/right-first-time",
+      "git checkout story/blessed-page-shared.md && git push -q origin HEAD:claude/righ",
+      "",
+      518
+     ],
+     [
+      149,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "def for_sam",
+      "",
+      531
+     ],
+     [
+      157,
+      "other",
+      "other",
+      "",
+      "git checkout -- story 2>/dev/null; git add -A notes && git commit -qm \"Practice ",
+      "",
+      61
+     ],
+     [
+      159,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/claude-0/s/398634085111/scratchpad/msg.txt <<'EOF' Arms joining the b",
+      "",
+      16
      ]
     ]
    },
@@ -21936,6 +22006,26 @@
   {
    "date": "2026-11-27",
    "spent": 149.56
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 157.06
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 157.06
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 157.06
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 157.94
+  },
+  {
+   "date": "2026-12-04",
+   "spent": 157.94
   }
  ]
 }

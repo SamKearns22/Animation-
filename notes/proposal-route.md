@@ -106,3 +106,13 @@ find why (rule 30), fix the prompts, rerun once; then report either way.
   Y/N, honours stop_hook_active). Catalogue row. MAP at the top of any new file.
 - After it is on, the next jobs go through it: the paused code-tool job, the results-first review of Protest Tiers,
   the automatic per-chat measuring. Sam: "the entire system could benefit".
+
+
+## Right first time step 0 chat (4 Dec): branches named, not merged
+Log or settings files only, or other live chats: claude/tool-audit-chat4, claude/wizardly-fermi-27yl91,
+claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892,
+claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-ramanujan-2lcl2o, claude/upbeat-dirac-w16tn9.
+The work itself: notes/proposals/right-first-time-step0.md. FREEZE 35 (baseline 34): the same 35 at this chat's start
+and end (traced there): earlier main-line work.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 157.94% of a week (2026-12-04)

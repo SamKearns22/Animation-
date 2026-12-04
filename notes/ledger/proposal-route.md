@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 2.5% of a week; spent 157.06% (+154.56); 79 chats, 0 rounds, 2 notes, 0 repeated.**
+**Estimate 2.5% of a week; spent 160.06% (+157.56); 80 chats, 0 rounds, 2 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
@@ -86,7 +86,8 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-11-28 | 5bc59df0 | est | sonnet | auto |  | 0.1 |  | 0 | 0 |
 | 2026-11-29 | 439cd39a | est | opus | auto |  | 2.3 |  | 0 | 0 |
 | 2026-11-29 | 7305a7fa | est | sonnet | auto |  | 0.12 |  | 0 | 0 |
-| 2026-12-03 | 8d89af13 | est | opus | auto |  | 1.99 |  | 0 | 0 |
+| 2026-12-04 | 8d89af13 | est | opus | process |  | 2.87 |  | 0 | 0 |
+| 2026-12-04 | bbf29972 | est | opus | auto |  | 2.12 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-16 83ccf353 (auto): 18 steps, history 141k at the end; other 60.5%, page.py 26.5%, tool search 13%
@@ -154,7 +155,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-11-28 5bc59df0 (auto): 9 steps, history 102k at the end; start-up reading 38.5%, Claude's words (thinking and writing) 28.7%, tool search 22.9%, reading notes 8%, messages and reminders 1.9%
 - 2026-11-29 439cd39a (auto): 79 steps, history 195k at the end; memory lapses (re-paying for the whole chat after a gap) 30.7%, start-up reading 22.4%, Claude's words (thinking and writing) 22%, tool search 7.6%, reading chat records 4.7%, messages and reminders 3.4%, reading notes 3.1%, app tools (chats, files sent) 2.4%, edit results 1.7%, renders 1%, small shell commands (listing, moving, copying) 0.8%, start-up and handover tools 0.2%
 - 2026-11-29 7305a7fa (auto): 10 steps, history 72k at the end; start-up reading 56.8%, Claude's words (thinking and writing) 21.4%, tool search 12.5%, renders 9.2%, messages and reminders 0.1%
-- 2026-12-03 8d89af13 (auto): 128 steps, history 236k at the end; Claude's words (thinking and writing) 40%, tool search 29.7%, start-up reading 12%, reading notes 7.6%, running checks and tools 2.6%, whole-file .py read 2.1%, messages and reminders 1.2%, page.py 1.1%, renders 1.1%, edit results 1.1%, app tools (chats, files sent) 0.6%, small shell commands (listing, moving, copying) 0.3%, reading kit code 0.2%, tool lookups 0.2%, pictures 0.1%
+- 2026-12-04 bbf29972 (auto): 140 steps, history 233k at the end; Claude's words (thinking and writing) 38.3%, tool search 28.8%, start-up reading 15.4%, pictures 8.1%, renders 4.4%, small shell commands (listing, moving, copying) 1.1%, reading notes 1%, messages and reminders 1%, app tools (chats, files sent) 0.8%, whole-file .py read 0.5%, reading chat records 0.3%, page.py 0.1%, tool lookups 0.1%, git and saving 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-11-19 3a437266 (auto): Claude's words 33%, start-up floor 30.8%, new writes 20.8%, carried history 15.3%. Biggest origins: Claude's words 49.3%, start-up floor 30.8%, result: tool search 16.2%. Leftover 0%
@@ -197,10 +198,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-11-28 5bc59df0 (auto): start-up floor 46.8%, Claude's words 28.8%, new writes 22.2%, carried history 2.2%. Biggest origins: start-up floor 46.8%, Claude's words 34.8%, result: tool search 11.2%. Leftover 0%
 - 2026-11-29 439cd39a (auto): new writes 47.4%, start-up floor 25.2%, Claude's words 16.4%, carried history 10.9%. Biggest origins: cache re-write 34.6%, start-up floor 25.2%, Claude's words 24.8%. Leftover 0%
 - 2026-11-29 7305a7fa (auto): start-up floor 65.7%, Claude's words 19.5%, new writes 13.5%, carried history 1.4%. Biggest origins: start-up floor 65.7%, Claude's words 24.8%, result: tool search 9.3%. Leftover 0%
-- 2026-12-03 8d89af13 (auto): carried history 35.6%, Claude's words 28%, new writes 21.4%, start-up floor 14.9%. Biggest origins: Claude's words 49.5%, result: tool search 24%, start-up floor 14.9%. Leftover 0%
+- 2026-12-04 bbf29972 (auto): carried history 38.4%, Claude's words 23.8%, new writes 19.7%, start-up floor 18.1%. Biggest origins: Claude's words 45%, result: tool search 25.6%, start-up floor 18.1%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 7% of the film (11.70% of a week over 41 chats: start 11.57, re-learning 0.13; 0.29% a chat; step-1 context re-read is 23% of a chat on average).
+A new chat's start and re-learning cost 7% of the film (11.72% of a week over 41 chats: start 11.59, re-learning 0.13; 0.29% a chat; step-1 context re-read is 23% of a chat on average).
 - 2026-11-19 3a437266: step-1 context 82k; first real work at step 15 (0.26% of a week); read before it: source/stepcost.py 4.6k, notes/proposals/cost-other/milburn-usage.md 1.6k, source/propose.py 1.1k, notes/proposals/cost-other.md 0.9k, notes/proposals/cold-start.md 0.9k, source/ledger.py 0.7k
 - 2026-11-19 3498a80f: step-1 context 83k; first real work at step 31 (0.44% of a week); read before it: source/preflight.py 5.6k, source/posecheck.py 2.2k, source/milburn.py 1.9k, notes/proposals/front-on-focus/retirement-and-handover.md 1.1k, source/film_engine.py 1k, guides/job-packs.md 0.7k
 - 2026-11-19 6a247f23: step-1 context 82k; first real work at step None (None% of a week); read before it: notes/archive/milburn.md 2.8k, source/checkreplay.py 0.9k, notes/proposals/check-catches/replay/milburn.md 0.4k, notes/proposals/check-catches/replay/blessed.md 0.3k, notes/proposals/check-catches/replay/protest-tiers.md 0k
@@ -241,4 +242,4 @@ A new chat's start and re-learning cost 7% of the film (11.70% of a week over 41
 - 2026-11-28 5bc59df0: step-1 context 83k; first real work at step None (None% of a week); read before it: guides/job-packs.md 1.4k, notes/session-value.md 0.9k, notes/ledger/grand-theft-autism.json 0.9k, notes/proposals/session-value.md 0.9k
 - 2026-11-29 439cd39a: step-1 context 98k; first real work at step 23 (0.53% of a week); read before it: .claude/settings.json 1.2k, notes/cost-spike-fix.md 1k, source/stepcost.py 0.8k, notes/next-jobs.md 0.5k
 - 2026-11-29 7305a7fa: step-1 context 58k; first real work at step 7 (0.1% of a week); read before it: source/stepcost.py 1.5k, source/kittests_late_nov.py 1.4k, tests/stepcost-transcript.jsonl 0.7k, source/kittests_proposals.py 0.7k
-- 2026-12-03 8d89af13: step-1 context 42k; first real work at step 33 (0.44% of a week); read before it: notes/disgraced.md 2.9k, notes/brexit-is-done.md 1.9k, notes/proposals/right-first-time.md 1k, source/checkcards.py 1k, guides/job-packs.md 0.6k, notes/ledger/sam/1ghyne9z.md 0.4k
+- 2026-12-04 bbf29972: step-1 context 42k; first real work at step 28 (0.46% of a week); read before it: source/limbs.py 5.9k, source/views_d.py 5k, notes/proposals/right-first-time-step0.md 2.6k, source/body.py 2.3k, source/dwpd.py 2.1k, /tmp/claude-0/s/398634085111/scratchpad/p/coach_old.png 1.6k

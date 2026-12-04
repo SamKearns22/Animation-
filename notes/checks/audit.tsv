@@ -21,24 +21,9 @@ shared check	actcheck.face_faults	actcheck.py					Faces too strong for this film
 shared check	actcheck.gate	actcheck.py					The animatic's stop (Sam was told, 29 Nov: weak acting stops an animatic): None when the last full actcheck ran on this code and every row PASSED; else why not.
 shared check	acting.face_faults	acting.py					Milburn's standard, as checks: a film with talking lines acts in the moves kit (story/FILM-moves.txt), every on-screen block has a face line, and every mood it 
 shared check	acting.check_list	acting.py					The acting list itself against the moves file (rule 74): every row with someone moving has a block (matched by the row's first column: '1', 'montage', '(face ch
-film only	ad_vanced_notice.audits	ad_vanced_notice.py					Each person alone over every frame they are on screen (in pieces, popping, stretching, frozen).
-shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py					The shirt's check, printed onto the cloth inside `poly` (_cloth): bent round the body (BENT, ed.bent_check; split: the placket's x), or full-length flat bands e
 shared check	audiokit.limit_check	audiokit.py					Faults for the plan checks: limiting deeper than 3 dB anywhere (it sounds like crackle on a phone).
-shared check	audiokit.gate	audiokit.py					Keep only the speech: each phrase from a hair before to a hair after, with short fades, and true silence between (Sam's breaths and phone handling at the start,
-shared check	audit.check_lines	audit.py					
 shared check	beardkit.check_sheet	beardkit.py					
 shared check	bench_move_c.check_frame	bench_move_c.py					
-shared check	bench_move_d.name_faults	bench_move_d.py					Name the faults of OUT's last check pass (faults.json) so the clip may be drawn; a new fault list needs a new name (the name is filed under the list's fingerpri
-film only	blessed.gates_wide	blessed.py					
-film only	blessed.gates_at	blessed.py					Note 46: where Brand stands (x, d) at t in either release shot; the whole pack looks there.
-film only	blessed.gates_close	blessed.py					
-film only	blessed.gates2_head	blessed.py					Note 49: his head turns to play to the cameras on one side, then the other (degrees, None = ahead).
-film only	blessed.touch_faults	blessed.py					The hands that hold or touch something, sampled through their shots (HANDS is the drawn hand circle's middle): the Bible in Brand's hand, the officer's grip on 
-film only	blessed.furniture_faults	blessed.py					N8 (Sam, 13 Nov: 'how did a squashed person who clips through a pool table get through a 40-minute check process?'): no body point of the pool player (head, sho
-film only	blessed_cast.eye_faults	blessed_cast.py					Rule S5, measured (12 Nov): every face here draws its eyes through traitors_cast.eye (via P4.eyes). Each eye is drawn at the hardest glances this film uses (loo
-film only	blessed_cast.mouth_faults	blessed_cast.py					Notes 5, 13, 15 (a repeated note): nobody drawn with a front face may be on the house head, which draws no lips at rest. people: who -> name; each must have a h
-film only	blessed_checks.audits	blessed_checks.py					Each of the cast alone over every frame they are on screen: in pieces, popping, stretching, frozen (filmkit.silhouette_audit), and the movement library's own ch
-film only	blessed_sets.gates	blessed_sets.py					HMP Wandsworth's gatehouse (ref 18): a wide sooty-brick front, two towers either side of a lower centre block, each tower edged with dark rusticated pilasters; 
 cast sheet	castsheet.build_faults	castsheet.py					One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build is not hers (or was never measured from her photos)
 cast sheet	castsheet.crotch_faults	castsheet.py					Every standing person front and back: the line up from the crotch (crotch_line) under CROTCH_MAX.
 cast sheet	castsheet.seated_example_faults	castsheet.py					The seated look run on each saved example (R7_EXAMPLES): every one must be caught.
@@ -47,8 +32,6 @@ cast sheet	castsheet.seated_faults	castsheet.py					Every cast member seated (th
 cast sheet	castsheet.teeth_faults	castsheet.py					
 cast sheet	castsheet.judge_faults	castsheet.py					OFF by default (Sam, 28 Nov: "Shall we get rid of the gender check? ... I can simply check myself" - Y). The three fresh judges flipped Danny and officer 1 on u
 shared check	catalogue.stage_faults	catalogue.py					STOP lines for the handover at the end of a build stage: each new build with no catalogue row.
-shared check	checks.check_mother	checks.py					
-shared check	checks.check_daughter	checks.py					The girl: arms reach, hands on the ends of her arms, wrists bent naturally, hands resting on the worktop (touching, not sinking in), her forearms not passing in
 shared check	checkverdicts.by_check	checkverdicts.py					
 shared check	clipcheck.solid_faults	clipcheck.py					Pass-throughs: the first time each pair of owners overlaps (the parts and how deep).
 shared check	clipcheck.motion_faults	clipcheck.py					Teleports (a part faster than it can move), contacts that never touch, stumbles that stop, pushes the wrong way.
@@ -64,7 +47,6 @@ critique	critique.check_answer	critique.py					The reasons record refuses (empty
 critique	critique.palette_faults	critique.py					
 shared check	cutmatch.check_cut	cutmatch.py					
 shared check	dwp_screen.arm_faults	dwp_screen.py					Sam, 2 Dec: "the arms should come forward and attach to the black screen side itself. Currently they are behind the screen and liable to clip through it." Measu
-shared check	ed.bent_check	ed.py					A check (or stripes) printed on cloth round a body, not flat on the screen (Job K, proposal 4: a flat grid reads as a pasted texture). The upright bands are spa
 shared check	facehouse_c.dome_faults	facehouse_c.py					Rule 49's head-shape step (Milburn note 4, 17 Nov: Pat McFadden's bald dome passed the likeness test at 62% and Sam saw "an alien carrot man": the skull drawn 1
 shared check	facehouse_c.line_faults	facehouse_c.py					Open Wounds note 21 (Sam, 26 Nov): "Kemi, the lines around her mouth and eyes make her look less like the real life Kemi." Why nobody saw it: agelines measures 
 shared check	facehouse_c.doll_faults	facehouse_c.py					Open Wounds note 20 (Sam, 26 Nov): "make sure Tony matches the house style: if you look at previous characters like Netanyahu, Trump or Brand, there's something
@@ -123,8 +105,6 @@ shared check	housestyle.eye_faults	housestyle.py					Rule S5 (tool job, 11 Nov):
 body check	humancheck.send_faults	humancheck.py					Why this video may not go to Sam yet ([] = it may).
 body check	humancheck.paper_faults	humancheck.py					Rule S7 while building (Sam, 3 Dec, permanent: "make sure that the paper filter that we use on our movies is present when you're building"): a still, crop or bo
 body check	humancheck.sendgate	humancheck.py					PreToolUse hook (SendUserFile): exit 2 with the reasons when a video may not go to Sam yet.
-shared check	ink.bent_check	ink.py					A check (or stripes) printed on cloth round a body, not flat on the screen (Job K, proposal 4: a flat grid reads as a pasted texture). The upright bands are spa
-film only	islamocommunism.audits	islamocommunism.py					The general audit: each person alone over every frame they are on screen. Returns faults.
 shared check	kitchecks.same_faults	kitchecks.py					One crowd's (or one frame's) people: the share caps and the place's skin mix. Strings.
 shared check	kitchecks.crowd_list_faults	kitchecks.py					Every crowd the film can make, member by member: CROWDS and the people kit's crowds (no drawing).
 kit tests per film	kitfilm.setup_faults	kitfilm.py					Rule 90's check on the start-up hook: no kit run when a machine starts (the old fault: every chat ran them).
@@ -138,9 +118,7 @@ cost	ledger.three_faults	ledger.py					Sam's Y, 2 Dec (three accounts, one share
 shared check	look.frame_faults	look.py					([(text, box)], [could-not-test text]): the cover check on this one drawing, as cover_faults words it.
 shared check	lying_b.contact_faults	lying_b.py					What rests where it should (within 1.5 cm) and nothing through a surface (more than 0.5 cm), in words.
 shared check	lying_b.body_faults	lying_b.py					Sam's lying notes as checks, in words: (1) a neck shows (at least NECK_MIN of it outside the head, chest and shoulders); (2) no arm held up in the air: an elbow
-film only	midterminal.audits	midterminal.py					The general audit: each person alone over every frame they are on screen. Returns faults.
 film only	mossad_audio.limit_check	mossad_audio.py					Faults for the plan checks: limiting deeper than 3 dB anywhere (it sounds like crackle on a phone).
-film only	mossad_audio.gate	mossad_audio.py					Keep only the speech: each phrase from a hair before to a hair after, with short fades, and true silence between (Sam's breaths and phone handling at the start,
 shared check	moves.check_feet	moves.py					track: [(t, side, world X, world Z, planted)] for one person. A planted foot must stay put on the floor.
 shared check	moves.check_facing	moves.py					samples: [(t, yaw, direction of travel in degrees or None)]. Body and face point the way they go.
 shared check	moves.check_head	moves.py					samples: [(t, body yaw, head yaw)]: the head never turns more than about 90 degrees from the body.
@@ -149,8 +127,6 @@ shared check	moves.check_reaction	moves.py
 shared check	moves.check_on_floor	moves.py					
 shared check	moves.check_gait	moves.py					The gait's numbers stay within the references: one foot always down in a walk, a float in a run.
 shared check	moves.audit	moves.py					Checks every move in the library on its own (run by preflight for any film that uses moves).
-film only	patriots3.audits	patriots3.py					The general audit: each person alone over every frame they are on screen; the eyelines. Returns faults.
-film only	patriots3_fx.lintel_bite	patriots3_fx.py					The bite the shell took out of the lintel's edge: raw lighter concrete, a jagged edge (drawn on the slit wall's inner face just above the slit head, from the bl
 shared check	people.colour_faults	people.py					Replay test 2 (Sam's Y, 27 Nov): El-Sayed came out pale-skinned with a grey beard (the face tool read a lit cheek and a grey beard) and nothing said so. Each fa
 shared check	people.head_faults	people.py					Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"): a crowd-pack person drawn while the pack is not i
 shared check	places_outside.arched_gate	places_outside.py					A stone round arch over a timber double gate (x: the opening; z: ground to the arch's spring): a surround `jamb` m wide with voussoirs and a keystone, a square 
@@ -162,22 +138,16 @@ film only	poker_mon.table_check	poker_mon.py					One table plan, nothing inside 
 film only	poker_mon.clearance_check	poker_mon.py					Nothing passes through anything (Sam, 19 Oct: player one's resting hand sat in his chip stacks): each hand resting on the felt keeps clear of every thing on the
 film only	poker_mon.hands_check	poker_mon.py					Hands that touch something must be seen touching it (Sam, 19 Oct: player two's hands were hidden under the table as he drew in the pot, then player one's as he 
 film only	poker_mon.contact_check	poker_mon.py					Every touch is real (Sam, 19 Oct: the pot slid to him with no hand on it). Through player one's lay and player two's put-down, reach and pull, every hand must r
-film only	poker_mon.audits	poker_mon.py					The general audit: player one and player two alone over every frame they are on screen (shots 1-5).
-film only	polanski.audits	polanski.py					The satire audit: each man drawn alone on every frame he is in shot (in pieces, popping, stretching, frozen), then the eyelines.
 shared check	posecheck.gate_faults	posecheck.py					Pre-flight's refusals (strings) for a film's code text, notes text, HAS and SHOT_MARKS.
-film only	power_crime.hidden_check	power_crime.py					The rest of her placard is never seen (Sam, 20 Oct: it says Palestine Action, only implied). Every frame she holds it in shot: its unlettered part painted magen
 pre-flight	preflight.picture_faults	preflight.py					The faults from the drawing pass (recs: probe()'s records, one a frame), and who is seen turned. Shared by pre-flight --pictures and the animatic render.
 pre-flight	preflight.gates	preflight.py					Rule 14: what stops pre-flight before it starts: a blank row in the brief checklist, rule 11's shot board (rough.board_gate); rule 75: no Hook Text plan (HOOK a
 pre-flight	preflight.acting_shot_faults	preflight.py					Rule 74 (Sam, 20 Nov, GTA shot 4: "no acting notes anywhere"): every shot gets acting rows, with or without lines. A shot counts as covered when an acting secti
 pre-flight	preflight.gate_warnings	preflight.py					Job J: by-hand rules turned into checks, printed (not yet refusing: Sam's numbers decide): rule 74 (an acting list row per line), rule 8 (risky moves rehearsed:
 pre-flight	preflight.head_life_faults	preflight.py					Rule 74 (Sam, 11 Nov: Remakes' KG and Link talked with still heads although Job K's head acting was in the guide): every speaker in LINES has head acting from t
 pre-flight	preflight.cast_faults	preflight.py					Rule 14 / CLAUDE.md (25 Oct): every shot has everyone the brief puts in it, on screen at some point (SHOT_CAST: {shot: [name or pattern]}, against the audit's r
-film only	prepper.audits	prepper.py					
 proposal route	propose.pack_faults	propose.py					
 proposal route	propose.shape_faults	propose.py					Checker A on one option (or one message): [] when it has every field of the rule, in plain shape.
 proposal route	propose.reply_faults	propose.py					Why this reply may not go to Sam yet ([] when it may). lookup(name) -> (ok, verdict) stands in for verdict_ok when the labelled list (guard-film-questions Learn
-shared check	protest_tiers.crs_guard	protest_tiers.py					Shields up (0..1). Round 4 (F18, rule 30: F2/F9 lowered them once the cannon came, 4.5 on, while stones still landed): up from the first frame (they are already
-shared check	protest_tiers.audits	protest_tiers.py					
 shared check	rough.gate_faults	rough.py					The pre-flight's rule 11 line: built things (in the description files) never sent on a rough.
 shared check	rough.board_gate	rough.py					Rule 11's refusals for the pre-flight (empty: go).
 film only	satire_template.title_check	satire_template.py					The title must not cover anyone: the title and each person alone, on a frame where the title shows.
@@ -216,9 +186,7 @@ shared check	solid_seat.bare_faults	solid_seat.py					The bare seated body kit's
 shared check	staging.gate	staging.py					Plain-words refusals for rendering `want` (shot names) of `film`, whose shots are `shots` (in order). now: the moment to judge at (a replay of an old film); not
 shared check	staging.render_gate	staging.py					film_engine.render's call for a clip: [] for films begun before the board, else gate().
 shared check	subtitles.readable_faults	subtitles.py					Rule 62 on the delivered file (rule 70: played at `speed`): each piece at most 5 words and two rows that fit the width, on screen at least 0.8 s and at most 220
-film only	terfwarts.audits	terfwarts.py					The general audit: each person alone over every frame they are on screen; the eyelines. Returns faults.
 shared check	touch.stale_faults	touch.py					For handover.py end: the index is missing or older than the code, or a file cannot be parsed.
-film only	traitors.audits	traitors.py					The general audit: each person alone over every frame they are on screen. Returns faults.
 shared check	turnhead.mouth_seen_faults	turnhead.py					Rule 30 (Sam's repeat note, 29 Nov: "the static lips on our 3/4 animation figures ... long and weird", May in Open Wounds, then Huw and the journalist): a turne
 shared check	viewchecks.turn_faults	viewchecks.py					Redraw each logged person-with-a-prop alone at every 30 degrees. poses: kitchecks.POSES entries (where, name, sp, joints, t). Returns faults; `tested` (a set) s
 shared check	viewchecks.shape_faults	viewchecks.py					Rule S7: each listed effect drawn alone and its shape tested (the off-style list in guides/satire.md).
@@ -387,6 +355,7 @@ kit test	turned_face_stare	kittests_faces.py					Acting learning chat 3: the tur
 kit test	turned_smile_crease	kittests_faces.py					Acting learning chat 3: the smile's cheek crease (chat 2, front only) on the turned face too: squint 0.55 at medium changes at least 1.5 times the dots the lid 
 kit test	turned_smile_widens	kittests_faces.py					Acting learning chat 3 (my phone-size look): on the narrow turned mouth (TURN_MW) a smile only lifted the corners, a steep wedge that read as a pout. A smile no
 kit test	open_jaw_mouths	kittests_faces.py					Acting learning chat 5: the shared face had no open jaw (startled's dropped jaw, furious's shout); the lip-sync shapes read as a grin or an 'oh'. faces.Jaw drop
+kit test	masked_eyes_act	kittests_faces.py					Acting learning chat 6, the Patriot's eyes-only rows (job step 5): under the balaclava only the eyes and brows act, and four things failed there. (1) Brows lift
 kit test	handover_drops	kittests_handovers.py					Job Q (Sam, 13 Nov): the handover check catches Blessed's real drops: N8-N10 unread when chat 5 broke, note 47's face half.
 kit test	critic_bench_scores	kittests_handovers.py					Ranking item 3: the critic bench scores an answer against Sam's real Blessed notes: a hit by line or words, a miss names its line.
 kit test	round_page	kittests_handovers.py					Ranking item 6 (overnight chat 3): a round reads Blessed's page (under 15% of its code) and a note finds its lines.
@@ -558,6 +527,7 @@ kit test	acting_stops_animatic	kittests_proposals.py					Sam was told (29 Nov, T
 kit test	crowd_variety_offered	kittests_proposals.py					Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of ways to vary its behaviour. Saved example notes/learn/crowd-offer/bad-1 (the
 kit test	plain_words_one_resend	kittests_proposals.py					Rule "One message, never twice" (Sam, 22 Nov) on the live plain-words stop (its old test, guard_one_correction, tested the proposal stop Sam switched off on 26 
 kit test	plain_words_film_title	kittests_proposals.py					Sam, 3 Dec (the third time: 24 Nov "Call future chats Open Wounds", 27 Nov "call it by its title please"): "that film is named 'Open Wounds'". Saved example: th
+kit test	notes_choice_or_mistake	kittests_proposals.py					Sam, 3 Dec: "I make notes in two broad categories: artistic choice and mistake fixing ... We do not want artistic choices to be 'fixed' ... if you ever are unsu
 kit test	standing_legs_straight_elbows_out	kittests_running.py					Rule 81 (Sam, 8 Nov, Ad-Vanced Notice notes 15-17): standing at rest, each knee sits within 5 units of the line from hip to ankle (the old solver bent it 36 uni
 kit test	elbow_folded_back_is_a_stop	kittests_running.py					Rule 41 (Sam, 13 Nov, Blessed animatic 3: an arm bent the wrong way passed 185 flags as 'allowed'): an arm whose elbow sits across the chest with the forearm ru
 kit test	folded_back_never_allowed_on_screen	kittests_running.py					Job C 1 (Sam, 13 Nov): the on-screen arm check's 'folded back across the body' is never waved through by the 'skeleton arm' allow(); with ARM_FOLD_NAMED it is w

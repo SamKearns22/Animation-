@@ -955,10 +955,13 @@ def move_to_shared_catches_film_fixes():
     want = {'blessed_checks.py': ['def scene(t)', 'def solids(t)', 'def cam_for(t)', 'def audits()', 'SET_FEET = {'],
             'blessed.py': ['def touch_faults()', 'def furniture_faults()'], 'milburn.py': ['_ln.update(_voice='],
             'gta_rehearse.py': ['def solids4('], 'gta_shots58.py': ['def solids58(']}   # written twice (learn.md 3)
+    # the film-only checks retired on Sam's Y (3 Dec, posted films): replayed as they were written
+    RETIRED = {('blessed_checks.py', 'def audits()'): 'def audits():', ('blessed.py', 'def touch_faults()'): 'def touch_faults():',
+               ('blessed.py', 'def furniture_faults()'): 'def furniture_faults():'}
     diff = ''
     for f, starts in want.items():
         src = open(os.path.join(HERE, f), encoding='utf-8').read().splitlines()
-        got = [next((ln for ln in src if ln.strip().startswith(w)), None) for w in starts]
+        got = [next((ln for ln in src if ln.strip().startswith(w)), None) or RETIRED.get((f, w)) for w in starts]
         diff += f'+++ b/source/{f}\n' + ''.join(f'+{ln}\n' for ln in got if ln)
     found = H.film_check_fixes(diff)
     shared = H.film_check_fixes('+++ b/source/kitinputs.py\n+def scene(t):\n+def cam_for(film, sv):\n')

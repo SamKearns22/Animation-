@@ -78,12 +78,56 @@ class Pen:
     def w(self, lw):
         return max(1, int(round(lw * SS * 0.75 * max(0.25, self.cam.s) ** 0.6)))
 
+    _part = None                         # the open part's mask drawer (see part()), else None
+
     def poly(self, pts, fill, line=INK, lw=4):
         q = [self.cam.P(*p) for p in pts]
         if fill is not None:
             self.d.polygon(q, fill=fill)
+            if self._part is not None:     # inside a part: its own outline is not drawn; the part's edge is
+                self._part[0].polygon(q, fill=255)
+                self._part[1] = max(self._part[1], self.w(lw))
+                return
         if line:
             self.d.line(q + [q[0]], fill=line, width=self.w(lw), joint='curve')
+
+    def part(self, line=INK):
+        """Right first time, limit 1 (Sam's Y, 3 Dec): shapes drawn inside `with pen.part():` are ONE part of a person
+        (a haircut's top, fall and side pieces; a collar and its flap; a sleeve and a body of the same cloth). Their
+        fills are painted, their own outlines are not, and on closing ONE ink line is drawn round the part's outside
+        edge, centred on it like the pen's own lines. So no line can sit inside a part (the stray-line notes) and the
+        outline cannot miss a piece. The proven method it copies: bench_draw.ink (ink only where parts meet). Detail
+        strokes (pen.line, an outline-only poly) inside a part are drawn as asked."""
+        import contextlib
+
+        @contextlib.contextmanager
+        def _open():
+            outer = self._part
+            mask = Image.new('L', self.img.size, 0)
+            self._part = [ImageDraw.Draw(mask), 1, mask]
+            try:
+                yield self
+            finally:
+                _, width, mask = self._part
+                self._part = outer
+                if outer is not None:              # a part inside a part joins the outer one
+                    outer[0].bitmap((0, 0), mask, fill=255)
+                    outer[1] = max(outer[1], width)
+                elif line:
+                    self.ink_edge(np.asarray(mask) > 0, width, line)
+        return _open()
+
+    def ink_edge(self, m, width, line=INK):
+        """One ink line round a filled mask's outside edge, `width` dots wide and centred on the edge."""
+        from scipy import ndimage
+        r_out, r_in = max(1, width // 2), max(0, (width - 1) // 2)
+        band = ndimage.binary_dilation(m, iterations=r_out) & ~(ndimage.binary_erosion(m, iterations=r_in) if r_in else m)
+        if band.any():
+            a = np.asarray(self.img).copy()
+            a[band, :3] = line[:3]
+            if a.shape[2] == 4:
+                a[band, 3] = 255
+            self.img.paste(Image.fromarray(a, self.img.mode))
 
     def ell(self, cx, cy, rx, ry, fill, line=INK, lw=4, rot=0, n=40):
         pts = [(cx + rx * math.cos(a) * math.cos(rot) - ry * math.sin(a) * math.sin(rot),
@@ -864,6 +908,12 @@ def pose_arms(img, p, sp, t, pose, skin, sleeve, sw, arm):
 
 def person(img, cam, x, y, s, sp, t=0.0, flip=1):
     """Draw one person with the neck base at world (x, y) and scale s."""
+    import limbs
+    with limbs.one_line(sp):                      # a new film's shoulder join as one part (limbs.ONE_LINE)
+        _person_flat(img, cam, x, y, s, sp, t, flip)
+
+
+def _person_flat(img, cam, x, y, s, sp, t=0.0, flip=1):
     L = Local(cam, x, y + sp.get('sit', 0.0) * 230 * s, s, flip)
     p = Pen(img, L)
     hair_back(p, sp, sp.get('head_dx', 0) * 1.0, -150 + sp.get('head_dy', 0), sp.get('hw', 72), sp.get('hh', 88))
