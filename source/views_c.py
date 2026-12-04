@@ -315,7 +315,9 @@ def _torso_cloth(img, p, sp, view, seated=False):
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         _bare_neck(p, sp, [(-22.2, -40), (40.3, -40), (45.2, -4), (-20.5, -4)])
-        if out == 'suit' and sp.get('sex') == 'woman' and not tie:   # Change 2 (chat 6): as body._womans_neckline
+        if out == 'suit' and sp.get('sex') == 'woman' and not tie and sp.get('shell'):   # the round-necked top
+            B._shell_neckline(p, sp, jc, sc, skin, bottom, body, o, (0.8, 0.6))           # (Huang-derful, 5 Dec)
+        elif out == 'suit' and sp.get('sex') == 'woman' and not tie:   # Change 2 (chat 6): as body._womans_neckline
             a, dpt, b, ny = B.WOMAN_V                                # turned: the far side narrower (0.6)
             vw_, lw = sp.get('v_wide', 1.0), sp.get('lapel_w', 1.0)  # tailoring (Open Wounds chat 35, Sam's fault 7:
             b = b * vw_                                              # "wide plaid between broad lapels, tailored"):

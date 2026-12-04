@@ -677,8 +677,8 @@ def _fact(d, key, val, people):
                     a, b = re.findall(r'\d+', v)
                     d['hw'], d['hh'] = int(a), int(b)
                 elif w == 'build':                 # GTA (20 Nov): 'build man' (a broad chest's taper) or 'build woman'
-                    if v not in ('man', 'woman', 'female', 'straight'):   # (a waist and hips): body.FIGS. Open
-                        raise DescriptionError(f'build {v!r}: man, woman, female or straight')   # Wounds chat 6:
+                    if v not in ('man', 'woman', 'female', 'straight', 'stout'):   # (a waist and hips): body.FIGS.
+                        raise DescriptionError(f'build {v!r}: man, woman, female, straight or stout')   # Wounds chat 6:
                     d['figure'] = v                # 'straight', a woman's straighter build measured from Kemi's photos
                 elif w == 'jacket':                # Open Wounds chat 7: 'jacket 440' ends the jacket there (her photos:
                     d['jacket_hem'] = int(v)       # above the hip); below it, the trousers' seat (body.trouser_seat)
@@ -835,7 +835,8 @@ def _fact(d, key, val, people):
         raise DescriptionError(f'unknown line {key!r}')
 
 
-TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w')
+TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell')
+# 'shell' (Huang-derful, 5 Dec): a plain round-necked top under the open jacket, no shirt collar, a fine chain
 
 
 # ---------------------------------------------------------------------------------------------- the engine's person

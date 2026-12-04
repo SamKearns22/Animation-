@@ -762,7 +762,37 @@ def _top_y(body, x):
     return min(ys) if ys else -4.0
 
 
+def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
+    """tailoring 'shell' (Huang-derful, 5 Dec; the cast critique, hunt 1: Senator Whitcombe's shirt collar under a
+    strip of jacket across the throat "reads as a bow tie ... a tuxedo"). Measured from the hearing-room photo
+    (references/huangderful/hearing/05: the older woman senator): a plain white top with a round neck under an open
+    black jacket with no lapels to speak of; the top shows as a V from the neck to the waist, half the shoulders wide
+    at the chest; the round neck dips about half a neck's width below the throat; a fine silver chain. o: the front's
+    centre (turned views); k: (near, far) side widths."""
+    top = (lambda x: _top_y(body, x) + 1.5) if body else (lambda x: -4.0)
+    a, dpt, b, ny = 62, 150 * sp.get('v_deep', 1.0), 46 * sp.get('v_wide', 1.0), 90
+    xs = [o - a * k[0] + i * (a * (k[0] + k[1])) / 12 for i in range(13)]
+    p.poly([(x, top(x)) for x in xs] + [(o + b * k[1], ny), (o, dpt), (o - b * k[0], ny)], sc, INK, 2.2)
+    sx = [o - 34 * k[0] + i * (34 * (k[0] + k[1])) / 10 for i in range(11)]
+    scoop = [(x, top(x)) for x in sx] + [(o + 30 * k[1], 18), (o + 16 * k[1], 32), (o, 36), (o - 16 * k[0], 32),
+                                         (o - 30 * k[0], 18)]
+    p.poly(scoop, skin, None)
+    p.line([(o + 34 * k[1], top(o + 34 * k[1])), (o + 30 * k[1], 18), (o + 16 * k[1], 32), (o, 36),
+            (o - 16 * k[0], 32), (o - 30 * k[0], 18), (o - 34 * k[0], top(o - 34 * k[0]))], INK, 2.0)
+    silver = (196, 198, 204)
+    p.line([(o - 26 * k[0], top(o - 26 * k[0]) + 3), (o - 18 * k[0], 18), (o, 25), (o + 18 * k[1], 18),
+            (o + 26 * k[1], top(o + 26 * k[1]) + 3)], silver, 1.8)
+    jd = tuple(int(v * 0.72) for v in jc)
+    lw = sp.get('lapel_w', 1.0)
+    for sg, kk in ((-1, k[0]), (1, k[1])):                  # the jacket's open fronts: a narrow facing, no notch
+        p.poly([(o + sg * a * kk, top(o + sg * a * kk)), (o + sg * (a + 14 * lw) * kk, top(o + sg * (a + 14 * lw) * kk) + 4),
+                (o + sg * (b + 14 * lw) * kk, ny + 6), (o + sg * 4, dpt + 10), (o + sg * (b - 2) * kk, ny)], jc, INK, 2.2)
+    p.line([(o, dpt + 10), (o, bottom)], jd, 2.2)
+
+
 def _womans_neckline(p, sp, jc, sc, skin, bottom, body=None):
+    if sp.get('shell'):
+        return _shell_neckline(p, sp, jc, sc, skin, bottom, body)
     a, dpt, b, ny = WOMAN_V
     # chat 7: every point kept on or under the body's top edge (the corners at (58, -4) stood above the shoulder's
     # slope, two square nubs on the shoulders at phone size: the blind judge's "square shoulders" on Kemi's front)

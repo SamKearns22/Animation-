@@ -88,8 +88,16 @@ class TurnFace:
             return c
         crown = self.prof.get('crown')              # the top of the skull: round from behind (the front outline's
         if crown and v <= crown[-1][0]:             # crown is hidden under the hair and comes to a point)
-            return max(_interp(crown, v), float(np.interp(v, [q[0] for q in w], [q[1] for q in w])))
-        return float(np.interp(v, [q[0] for q in w], [q[1] for q in w]))
+            return max(_interp(crown, v), float(np.interp(v, [q[0] for q in w], [q[1] for q in w]))) * self._dome(v)
+        return float(np.interp(v, [q[0] for q in w], [q[1] for q in w])) * self._dome(v)
+
+    def _dome(self, v):
+        """From behind, the top of the head narrowed to the measured dome (DOME_K); 1 elsewhere."""
+        k = abs((math.degrees(self.th) + 180) % 360 - 180)
+        if not self.prof.get('dome') or k < 100:
+            return 1.0
+        d = float(np.interp((v + 0.42) / 0.685, DOME_F, DOME_K))
+        return 1.0 + (d - 1.0) * min(1.0, (k - 100) / 35)
 
     def ring(self, psi, v):
         """(x, z) of the ring at height v, angle psi (degrees: 0 the face's centre, -90 our left edge, +-180 the back)."""
@@ -464,6 +472,15 @@ def hair_point(f, prof, psi, v):
         x, z = x * k, zc + (z - zc) * kz             # brow read as a quiff, Sam's fault 1)
     X, _ = f.view(x, z)
     return (f.cx + X * H, f.top + (v - 0.012 * min(1.0, max(0.0, -v / 0.3))) * H)
+
+
+# The head's dome from behind, measured (references/huangderful/hair-back/01, a short-haired head, widths row by row
+# from the crown to the top of the ears): at fraction F of that height the drawn width is K times what the front
+# design's widths gave (photo width / drawn width, both as a share of the widest row). Used by TurnFace.a when the
+# profile says 'dome' and the head is seen from behind (100 degrees or more): Huang-derful (5 Dec, cast critique
+# hunt 1: every back view "a flat helmet block", the front's boxy hair cap carried round to the back).
+DOME_F = (0.0, 0.064, 0.15, 0.23, 0.32, 0.40, 0.49, 0.57)
+DOME_K = (0.55, 0.62, 0.71, 0.83, 0.89, 0.92, 0.96, 1.0)
 
 
 def hair(img, p, f, fronts, colour, prof, lw=2.4):
