@@ -732,8 +732,8 @@ def mouth_frame(f, L, corners=0.0):
     """(frame, layout) for a turned face's mouth: the arch frame and the lips no wider than TURN_MW. A smile
     (corners above 0) pulls the corners out as well as up (FACS: the lip corner puller draws them back towards the
     ears); on the narrow turned mouth the lift alone made a steep wedge that read as a pout (acting chat 3)."""
-    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))))
-    return Arch(f, Lm['mw'] / 2), Lm
+    Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True)
+    return Arch(f, Lm['mw'] / 2), Lm           # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
 
 
 def mouth(p, f, L, sp, lip_c, rest):

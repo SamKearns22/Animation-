@@ -6,19 +6,34 @@ and the face-part test).
 ## Where things stand
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-6: how-tos, face parts, sheets 1-3, the open jaw, the Patriot's eyes (README). Chat 7: the five
-  look-alike pairs pushed apart; the ten gestures as clips on all three people (gestures.py; README "Chat 7").
-  Sent: out/pairs7-medium, out/gestures7*.mp4. After the 03:11 restart: the pairs turned (`pairs turned`).
-- **Spent:** chat 5 $7.97; chat 6 $9.67 (filed by chat 7, process); chat 7 filed by the next chat.
+  look-alike pairs pushed apart; the ten gestures as clips (gestures.py). Chat 8: the turned face's mouth corners
+  DOWN and its smirk fixed in the shared face (faces.lips turned_acting; kit tests turned_corners_down_arch,
+  turned_smirk_reads; README "Chat 8").
+  Sent: out/pairs8-medium-turned.jpg, out/turned-corners-down8.png.
+- **Spent:** chat 6 $9.67; chat 7 $9.09 (filed by chat 8, process); chat 8 filed by the next chat.
 - **Next:** Sam's verdicts if they came (his words with a fail; passed rows and gestures into the kit, the head shake
-  onto focus; the brows his way; his lids answer); then the turned mouth's corners down (README "after the 03:11
-  restart": a kit fault, kit test first); the work coach's first use waits for Sam's passes and DWP'd's own chat.
+  onto focus; the brows his way; his lids answer). Without them: the woman's turned faint pairs (curious/sincere,
+  defeated/sad) wait on Sam's brows answer; a turned-face range test like chat 2's front one (facerange on 'three'
+  for every channel, the 10-dot floor) to find any other part that fails turned, then fix the worst the same way.
+  The work coach's first use waits for Sam's passes and DWP'd's own chat.
 - **Needs Sam:** 1. Patriot's lids for sad, bored, smug, defeated: Y (my pick) or N. 2. woman's brows over her fringe
-  (my pick) or fringe lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, the gesture clips.
-- **Scheduled:** Sam (3 Dec 22:54): restart at 03:11 London, 4 Dec, in chat 7 itself; keep going until usage runs out.
-- **Read:** this file; the README's two chat 7 sections; guides/job-packs.md "A tool job".
-- **Open rule requests:** none. **Lost:** none. **Added:** gestures.py (a learning tool, no film uses it yet).
-- **For Claude:** feelings.py rows (chat 7 notes); gestures.py G/pose/WHO (focus for turns; patriot_eye under the
-  mask); acting.BODY 'head shake' under the floor at medium (README chat 7).
+  (my pick) or fringe lifted. 3. pass or fail: sheets 1-3, open jaw, Patriot sheets, pairs7, the gesture clips,
+  pairs8 turned.
+- **Scheduled:** Sam (3 Dec 22:54): keep going until usage runs out; the 03:11 restart ran in chat 7.
+- **Read:** this file; the README's chat 8 section (and chat 7's if the verdicts came); guides/job-packs.md "A tool job".
+- **Open rule requests:** none. **Lost:** none. **Added:** turned_acting in the shared face (a turned sad mouth and smirk; finished films keep their saved copies; DWP'd's turned coach gets it).
+- **For Claude:** feelings.py rows (chat 7 notes); gestures.py G/pose/WHO; acting.BODY 'head shake' under the floor
+  at medium (README chat 7); faces.TURN_DOWN 1.5 / TURN_DOWN_LOWER 0.75 (1.8 read as a grimace).
+
+## Chat 8 detail
+- No Sam verdicts reached chats 7 or 8 (chat 7's last messages and this chat's notifications: none).
+- Branches named, not merged (other jobs' logs and settings, each merges its own): tool-audit-chat4, wizardly-fermi,
+  optimistic-hopper, r16-floor-all, r16-floor-deny, trusting-babbage, festive-archimedes, lucid-archimedes,
+  jolly-ramanujan, upbeat-dirac. Chat 7's branch acting-chat7: already on the main line.
+- Handover check, not this job's: the freeze count 34 to 35 (as chats 1-7). The 22:54 "schedule at 3:11" ask: done in
+  chat 7 (carried here in Scheduled).
+- During the kit test run I briefly swapped the old drawing back in (about ten seconds, to draw the before picture);
+  any test that failed is run again on its own before trusting it.
 
 ## Chat 7 detail
 - No Sam verdicts reached this chat (chat 6's messages: none from Sam after the sheets).

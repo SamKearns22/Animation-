@@ -495,3 +495,42 @@ corners drop CORNERS_UP x corners face heights whatever the width, so on the nar
 thickening, not a downturn. To learn first: what a real downturned mouth looks like turned (photos), then make the
 turned corners drop and pull in (FACS 15: the depressor pulls the corners down and a little out), with a kit test
 that fails on today's code; the front and every finished film's turned rest unchanged.
+
+## Chat 8 (4 Dec): the turned face's mouth corners down (the kit fault chat 7 found)
+
+No Sam verdicts reached chats 7 or 8 (his three questions still open).
+**Learnt from real faces first** (photos/sad.jpg and four Openverse photos of turned frowns, looked at, not kept): on
+a turned face a downturned mouth is an ARCH, highest near its middle, BOTH ends bending down: the near end hooks
+down in its last third (the corner pulled down, FACS 15), the far end shorter but also down; the lower lip follows
+the line (pushed up, if anything; not fuller); a short fold runs down from the near corner into the cheek.
+**Why ours failed:** faces.lips dropped the corners evenly from a third of the way in; on the narrow turned mouth
+(turnhead.mouth_frame, the teeth's arch) that made one straight slope, so the lips tilted, and the lower lip grew:
+a pout, the corner only 5.5 frame dots below the middle at a medium shot (under the 10 a phone shows).
+**Built in the shared face:** turnhead.mouth_frame marks a turned mouth; faces.lips draws its corners DOWN as the
+arch (turned_down: the drop concentrated in the outer third, TURN_DOWN 1.5 of the front's drop, matched by eye at
+phone size to the front's read; the lower lip TURN_DOWN_LOWER 0.75 full; the fold under the near corner). Only with
+the corners down and no smirk: the turned rest, smiles, smirks and every front face are drawn exactly as before.
+Kit test turned_corners_down_arch: fails on the old code (5.5 dots), passes now (10.9 at corners -1.1, both heads).
+**My look:** phone size (front and turned, -1.4 to rest): the turned -1.1 and -1.4 now read as a sad mouth, -0.6
+mild; 1.8 tried and read as a grimace at -1.4. Full size: the fold sits just under the near corner, no gaps or
+stray lines. Turned pairs sheet remade (out/pairs8-medium-turned).
+
+### Chat 8, second piece: the turned smirk
+**Found (my measure, facerange.moved at the medium shot):** a smirk on a turned face's FAR corner moved 3.5 to 5.7
+frame dots (under the phone's 10; the woman's turned smug in pairs7 did not show); on the NEAR corner it read (10.5)
+but its cheek crease floated 52 dots off the corner as specks (the arch frame pushed it back).
+**Learnt from photos of turned smirks first** (Openverse, looked at, not kept): the mouth line rises ACROSS towards
+the smirking corner and curls up there; on the far side the cheek bunches at the face's edge.
+**Built:** faces.lips turned_acting (the same function as the sad mouth): the smirk lifts the mouth's middle
+(SMIRK_MID 0.3 of the corner's lift) and rises along its half to the corner (TURN_SMIRK 1.3 of the front's lift);
+the lips follow the line; the crease only on the near corner, close beside it (at the far corner it sat on the lip).
+Kit test turned_smirk_reads: fails on the old code (far end 10.0 with the middle 0.6; crease 51.9 off), passes now
+(12.4, 3.7; 3.0). **Not done (Statement Two):** the far cheek's bunching at the face's edge (the head's outline
+would have to bulge with the mouth; a turned-head change, not a mouth one).
+**My look:** phone size, both heads, smirk -1, 0, 1, 1.3: the far smirk now reads as the mouth tilting up to the far
+cheek; full size: clean, a slight point where the lips meet at the far corner at 1.3 (close-ups only).
+**Turned range, every part (facerange's test, medium shot, both heads):** turned moves as much as front-on for
+brows, lids, stare, squint, look and both corner directions (down now 13.9 to 15.2 at -1.6, front 8.2 to 8.5). The
+only part under the floor turned and not front: the far smirk at 1.3 by the strict ink measure (8.2 to 9.0; its line
+rises 12.4 at 1.0, but into where the lip's edge already was). It reads on the phone-size sheet; the cheek bunching
+(not done) is what would carry it further.
