@@ -45,6 +45,7 @@ KITLOG = os.path.join(LOGS, 'kittests-last.log')     # local to the chat's machi
 STATE = os.path.expanduser('~/.claude/watcher')
 
 PROMISES = {
+    'actingset.py': ('a film after DWP\'d draws its feelings and gestures from the set Sam passed, never a guessed setting; DWP\'d and earlier films are untouched', 'kittest acting_set_automatic'),
     # hooks (.claude/settings.json)
     'setup.sh': ('the tools are installed and the newest main line is fetched before Sam\'s first message',
                  'live hooks'),
