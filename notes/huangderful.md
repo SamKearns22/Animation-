@@ -16,7 +16,7 @@
 - **Needs Sam:** the Hook Text (his).
 - **Read:** guides/job-packs.md Plan pack (then Build); `guides/acting-set.md`.
 - **Branches named, not merged (other jobs' logs and settings, each merges its own):** wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892, festive-archimedes-c2uemp, lucid-archimedes-z91suc; claude/huangderful-scene1 (live, scene 1).
-- **For Claude:** set and camera `source/nvidia_swoop.py`, film `source/huangderful.py`. Cast sheet for section 2: `people.sheet('huangderful', OUT, cast={...}, crowd=8)`.
+- **For Claude:** set and camera `source/nvidia_swoop.py`, film `source/huangderful.py` (free, scene 1 merged cd307c5). Set checks to use: `order_flips`, `set_clashes` (clip_check refuses on it), `lines_in_front`; `acting._arm` keeps a 26-degree elbow minimum. Scene 2 uses the turned hat `source/santa_hat.py`; scene 1 keeps its own. Cast sheet for section 2: `people.sheet('huangderful', OUT, cast={...}, crowd=8)`.
 
 ## Reply for Sam (send with the clip; plain words checked)
 Clip version 7 of the opening scene is below: save it to Photos from the chat.
