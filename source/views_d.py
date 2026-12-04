@@ -388,7 +388,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     L = L0 if squash is None else Tilted(L0, squash, 928.0 - j.get('bob', 0.0))
     p = B.Pen(img, L)
     limbs.fresh(p)                                # no body handed to his arms yet in this drawing
-    up = Lean(L, lean, view_deg)
+    up = Lean(L, lean, view_deg, hem=bool(j.get('bend')))
     up_head = up if squash is None else Lean(Tilted(L0, dy=L.piv * (1 - squash)), lean, view_deg)
     if j.get('head_lean') and view not in ('front', 'back'):   # the head tipped about the neck, apart from the trunk
         up_head = Lean(up_head, j['head_lean'], view_deg, pivot=0.0)   # (a slump: the chin drops while the back leans
@@ -500,7 +500,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         if mirror:                                # the front torso is symmetric, but its details (a pocket square, a pin)
             Lf = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, 1)    # are not: never mirror them, or they jump sides
             Lf = Lf if squash is None else Tilted(Lf, squash, 928.0 - j.get('bob', 0.0))   # when the yaw crosses 0
-            B.torso(img, B.Pen(img, Lean(Lf, lean, view_deg)), q, t)   # (MidTerminal note 37)
+            B.torso(img, B.Pen(img, Lean(Lf, lean, view_deg, hem=bool(j.get('bend')))), q, t)   # (MidTerminal note 37)
         else:
             B.torso(img, B.Pen(img, up), q, t)
         if seated and (j.get('spec') or {}).get('lap_open'):   # knees apart: the jacket opens over the lap (R7 chat 11)
@@ -726,6 +726,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
             finally:
                 limbs.NOJOIN[0] -= 1
             a = np.asarray(lay.getchannel('A')).copy()
+            m = _fill_specks(m, a > 0, hair_box, head_paint)
             a[~m] = 0
             lay.putalpha(Image.fromarray(a))
             img.alpha_composite(lay)
@@ -873,6 +874,26 @@ def over_head_mask(j, sd, sp, lean, view_deg, L, head_paint, box, size):
         _D.Draw(hd).ellipse((px - pr, py - pr, px + pr, py + pr), fill=255)
         m |= np.asarray(hd) > 0
     return m if m.any() else None
+
+
+SPECK_MAX = 60         # _fill_specks: a pocket of head dots this small, wholly inside the arm, is part of the arm
+
+
+def _fill_specks(m, arm, box, head_paint):
+    """Right first time, limit 2 (chat 7): the arm across the face, side on, left a ~6-dot speck of nose tip showing
+    inside the sleeve (it lay just outside the stretches judged in front). A small pocket of head dots that the arm
+    surrounds on every side is the arm's: it joins the mask. Bigger pockets (a gap a face really shows through) stay."""
+    from scipy import ndimage as ndi
+    head = np.zeros_like(m)
+    head[box[1]:box[3], box[0]:box[2]] = head_paint
+    solid = m | (arm & ~head)                       # the arm as seen: dots over the head, and sleeve past the head
+    holes = ndi.binary_fill_holes(solid) & ~solid & head & ~m
+    if not holes.any():
+        return m
+    lab, n = ndi.label(holes)
+    sizes = ndi.sum(holes, lab, range(1, n + 1))
+    add = np.isin(lab, [i + 1 for i, z in enumerate(sizes) if z <= SPECK_MAX])
+    return m | add
 
 
 NECK_KEEP = 0.45       # _neck_keep: the disc round the neck's foot, this share of the shoulders' width across

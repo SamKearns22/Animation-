@@ -216,3 +216,6 @@ Right first time, first wording of point 6 in CLAUDE.md (3 Dec, reworded the sam
 Reference photos, the wording before Sam's 29 Nov change (now in guides/job-packs.md: "One failed try per source, then the NEXT source"; Sam, 29 Nov, twice: "the internet is flooded with photos of these people"): "One failed try per source, then stop and give me one numbered list of what to find, which angle and why."
 
 Right first time in CLAUDE.md, before point 7 was added (3 Dec, Sam: choices are not mistakes): "In short (the full six points are in the rulebook, "Working with Sam"):"
+
+## Rule 98 (5 Dec 2026, Huang-derful section 2)
+Sam sent a still of Jensen's hand floating on Barlow's chest: "What's the hole in our process that would allow a clip like this to still happen". Holes found: seen once as odd and not settled; the touch faked by the scene's own code (no tool knew where the shoulder was); test clips pass no send check. Sam: "Do you think a broader 'characters touching' tool is a better fix? So it can adapt to any situation." then "YY And it would need to advise me when it is time to learn something new." Check: touching.check refuses a missed hand (TouchFault); touching.send_faults holds every video while a touch sheet is not looked at; NeedsLearning names what to learn (notes/learn/touching/needs.md).

@@ -203,3 +203,8 @@ pre-flight instead of staying silent (seenchecks, cover_name), turning several M
 - For Claude: start with `handover.py start session_01U3pKQy5HZMjo6BUc3pCTNV --film right-first-time --notes notes/proposals/right-first-time-step0.md`; faces, eyes and move sizes stay with the other account's acting work.
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.64% of a week (2026-12-04)
+
+
+## Where things stand (4 Dec, chat 8)
+- Done: the nose speck. `views_d._fill_specks`: a pocket of 60 dots or fewer of head dots that the arm surrounds on every side joins the arm's mask (new films only, inside the arm_depth branch; finished films untouched). Looked at full size on Huang, side on, three poses: speck gone, other two unchanged. Kittest arm_across_face_leaves_no_nose_speck; 7 arm/hand kit tests green.
+- Next: items 2-4 of limit 2, one at a time, item 2 first (contact shown on the picture: hands_onto notes each contact as drawn; one check that the drawn hand covers the target; a span met in its middle third). Then Sam's question: make the next film and count his notes (pick Y).

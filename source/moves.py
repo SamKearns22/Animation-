@@ -563,6 +563,24 @@ def _clutch(sp, r=24.0):
     return draw
 
 
+BOW_BACK = 0.12         # metres the hips go back at a 45-degree bow (measured: notes/learn/bow/refs/02, performers'
+#                         three-quarter bow; the weight stays over the feet), in proportion below that
+
+
+def bow(sp, deg, nod=6.0):
+    """A bow (Huang-derful note 32, Sam's Y, 5 Dec: the shared kit learns bows): the trunk bends `deg` forward at the
+    hips, the hips go back so the weight stays over the feet (BOW_BACK, measured), the legs stay straight, the head
+    follows the trunk and drops a little more (`nod`); j['bend'] keeps the jacket's hem on the legs (views_c.Lean)."""
+    j = V.standing(sp)
+    d = BOW_BACK * min(1.0, deg / 45.0) / V.M_PER_UNIT
+    j['lean'], j['bend'], j['nod'] = deg, True, nod * min(1.0, deg / 30.0)
+    j['dz'] = -d                                            # the whole body back ...
+    for k in ('footL', 'footR'):                            # ... but the feet stay where they stood
+        f = j[k]
+        j[k] = (f[0], f[1], f[2] + d)
+    return j
+
+
 def pose(sp, name, beat=0.0, target=None):
     """A standing style, gesture or holding pose. `beat` (0-1) drives a gesture's stroke (a chop, a wag);
     `target`: a point for pointing or leaning (torso frame)."""
