@@ -150,6 +150,16 @@
    cut's four points, not only the new check. And hair3d.measure counted the glasses' arm (drawn over the hair at
    the temple) as a seam; it now leaves out lines that are only there with the glasses on.
 
+29. Chat 6: cast v6 (hair 2) drawn; Sam: "The hair looks fine. There is still a wideness to the mouth I don't love."
+   Rule 30 (third mouth-width note; 12-13 before): wide=1.0 is his photos' measured width, so "matches the photos"
+   was the wrong goal. Best guess said to Sam: a photo's smile fades at the corners, ours draws white teeth corner to
+   corner, so the same width reads wider. Three widths sent (1.0, 0.88, 0.76; my pick 0.88); his number goes in
+   CAST, then the face maker learns it for new faces. Also fixed in castsheet.sheet: the paper look (rule S7; the
+   send gate refused v6 on white) and the name row running off the sheet; kittest cast_sheet_on_paper (red on the
+   old sheet). Sam asked whether the tests are useful: answered (the hair ones guard his pick; running them with no
+   hair change was spare). Branches named, not merged (other chats mid-run): claude/right-first-time-step0,
+   claude/tool-audit-chat4, claude/right-first-time-limit2-chat6.
+
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),
    not flat pieces per view. (2) "I want an open jacket look, black t-shirt beneath." (3) three layers: Y.

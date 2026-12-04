@@ -467,6 +467,26 @@ def paper_look_on_pictures_for_sam():
 
 
 @test
+def cast_sheet_on_paper():
+    """Rule S7 on the cast sheet (Huang chat 6: cast v6 came out on white, refused by the send gate, and his name with
+    its description ran off the sheet): castsheet.sheet lays the paper on each whole render and on the sheet itself,
+    the white round and between the figures goes paper-coloured (teeth and eye whites kept), and the name row is the
+    name only, fitted to the sheet."""
+    import tempfile
+    import numpy as np
+    from PIL import Image
+    import castsheet as C
+    import humancheck as H
+    out = os.path.join(tempfile.mkdtemp(), 'cast.jpg')
+    C.sheet('huang', out)
+    a = np.asarray(Image.open(out).convert('RGB')).astype(int)
+    white = float(((a > 248).all(2)).mean())
+    pf = H.paper_faults(out)
+    ok = not pf and white < 0.01
+    return ok, f'paper: {pf or "ok"}; pure white {white:.1%} of the sheet (want under 1%)'
+
+
+@test
 def house_look_once_in_pairs():
     """Rule S7 (house look, Sam 12 Nov): the engine lays the paper, light edges and shadows on every drawing ONCE,
     captions stay clean, and a film drawn at 12 a second comes out at 24 fps with every frame in a pair. Checked on a
