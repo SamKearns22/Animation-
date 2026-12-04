@@ -16,3 +16,6 @@ This already existed? What happened
 ### 2026-12-04T08:36:26
 Grin 3 is what we are after. Make that mouth size standard in our project please, as the wide grin problem is an old one. Confirm fixed in shared kits after verifying
 
+### 2026-12-04T08:44:51
+It's out of proportion on the 3/4 image -- too small
+
