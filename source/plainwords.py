@@ -15,13 +15,17 @@ MAP
   explained(sent, w) . the sentence explains the word: brackets, a dash, "which/that/meaning/means/is a/: " after it
   skip_line(line) .... lines that may hold code names: "For Claude:" (the handover's line for them), quoted blocks
   hook() ............. Stop hook: block once with the faults; on stop_hook_active let through and log; Override skips
+  gate() ............. PreToolUse hook (Sam's answer 3, 5 Dec: "make the plain-words check thorough"): the caption
+                       on a file sent to Sam, a push notification, and a question box's questions and choices are
+                       read like a reply; a fault refuses the tool call (exit 2) BEFORE Sam sees anything, so he
+                       never gets two; Override skips. texts_of(tool, input) picks the words Sam will read.
   learn() ............ UserPromptSubmit hook: Sam's "I don't understand"/"explain" saves the last reply as bad-N and
                        adds its flagged and quoted/bold terms to WORDS
   score() ............ the saved examples: bad-* must fail, good-* must pass (kittest plain_words_every_message)
 
     python3 source/plainwords.py check FILE|-     print the faults in a message (exit 1 if any)
     python3 source/plainwords.py score            run the saved examples
-    python3 source/plainwords.py hook | learn     (hooks; read the hook's JSON on stdin)
+    python3 source/plainwords.py hook | gate | learn     (hooks; read the hook's JSON on stdin)
 """
 import glob
 import json
@@ -239,6 +243,49 @@ def hook(stdin=None):
     return 0
 
 
+def texts_of(tool, ti):
+    """The words Sam reads from a tool call: a sent file's caption, a push notification, a question box."""
+    ti = ti or {}
+    if tool == 'SendUserFile':
+        return [ti.get('caption') or '']
+    if tool == 'PushNotification':
+        return [ti.get(k) or '' for k in ('title', 'message', 'body', 'text') if isinstance(ti.get(k), str)]
+    if tool == 'AskUserQuestion':
+        out = []
+        for q in ti.get('questions') or []:
+            out.append(q.get('question') or '')
+            out += [f"{o.get('label') or ''}: {o.get('description') or ''}" for o in q.get('options') or []]
+        return out
+    return []
+
+
+def gate(stdin=None):
+    """PreToolUse hook: refuse (exit 2) a caption, notification or question box Sam could not follow."""
+    try:
+        data = json.loads(stdin if stdin is not None else sys.stdin.read() or '{}')
+    except ValueError:
+        return 0
+    tool = data.get('tool_name') or ''
+    fs = [f for t in texts_of(tool, data.get('tool_input')) for f in faults(t)]
+    if not fs:
+        return 0
+    chat = os.path.basename(data.get('transcript_path') or 'unknown')[:8]
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'source'))
+        if __import__('override').skip('plain-words check (' + tool + '): ' + ', '.join(f[1] for f in fs),
+                                       data.get('transcript_path'), sys.stderr):
+            return 0
+    except Exception:
+        pass
+    _log({'chat': chat, 'event': 'gate-block', 'tool': tool, 'faults': [list(f[:2]) for f in fs]})
+    what = {'SendUserFile': 'The caption on this file', 'PushNotification': 'This notification',
+            'AskUserQuestion': 'This question box'}.get(tool, 'This text')
+    print(f'Plain-words check (Sam, 5 Dec: captions and question boxes too). {what} holds:\n' + say(fs) +
+          '\nRewrite those words in everyday language (what each thing is and does for the film), or leave them '
+          'out, then make the call again. Sam has seen nothing yet.', file=sys.stderr)
+    return 2
+
+
 def _terms(text):
     """Terms a confusing message leaned on: its flagged project words and labels, and quoted or bold phrases."""
     out = [w for k, w, _ in faults(text) if k in ('word',)]
@@ -293,13 +340,13 @@ def score():
 
 def main(argv):
     cmd = argv[0] if argv else '-h'
-    if cmd in ('hook', 'learn'):
+    if cmd in ('hook', 'learn', 'gate'):
         try:
             sys.path.insert(0, os.path.join(ROOT, 'source'))
             __import__('hookran').ran('plainwords.py ' + cmd)     # the watcher's "seen running" mark
         except Exception:
             pass
-        return hook() if cmd == 'hook' else learn()
+        return {'hook': hook, 'gate': gate, 'learn': learn}[cmd]()
     if cmd == 'check':
         text = sys.stdin.read() if len(argv) < 2 or argv[1] == '-' else open(argv[1], encoding='utf-8').read()
         fs = faults(text)

@@ -5,3 +5,19 @@ focus: the doors bursting open at 6.5 s, then Jensen singing in the middle of th
 next focus: none (the cut ends after "year"; Sam does the next part)
 match: none
 choices: closer ending (Sam's note 4); the dancers in a tighter V either side of him so all six stay in frame
+
+shot 2
+camera: one long sideways move beside the red carpet (Sam Y, 5 Dec): on the sign's side, about 5 m from the middle of the carpet, 1.6 m up, a little ahead of Jensen and aimed back at him, sliding with him from the doors' end to the staff, slowing to a stop on "revered"
+lead: Jensen, moving left to right
+focus: Jensen with an arm round two senators (14.3-16.4 s), his jump (16.4 s), his bow in front of the staff, turned 35 degrees to us (18.0-19.1 s), arms up and eyes up on "revered"
+next focus: the dancers (cut)
+match: none (a new place on the carpet)
+choices: the staff in a deep bank on the far side so their faces are seen; the bow turned to us so the whole move shows (Sam, 4 Dec)
+
+shot 3
+camera: in front of the six dancers at the doors, 1.6 m up, about 5 m back, a slow push in
+lead: the six dancers
+focus: their slow, soulful dance on the choir's long "ah"
+next focus: none (section 2 ends at 23.6 s; Sam's answer 2: about 3 s)
+match: none (a cut)
+choices: the dancers in a gentle arc across the doorway (Jensen is down the carpet)

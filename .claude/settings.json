@@ -115,6 +115,16 @@
         ]
       },
       {
+        "matcher": "SendUserFile|PushNotification|AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plainwords.py gate",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Bash",
         "hooks": [
           {
