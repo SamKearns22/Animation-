@@ -286,3 +286,7 @@ Order: 1 (given three times), 2, 3, 4; each looked at first at full and phone si
   grips.hidden_by says nothing hides it; the elbow swing), look full and phone size on Huang, then the 0-dot check
   and kit tests, then items 2-4. Practice picture script: the branch's chat notes (look1: four arm poses, five turns).
 - Cost line: not recorded this chat (stopped early at Sam's word); the job is process work.
+- Sam (4 Dec): "Another account is already running an entirely new system on acting and facial expressions so do
+  not worry about that." So kinds 4 (faces and eyes) and 6 (moves sized and timed) are left to that work, not this
+  job; this job does kinds 2, 3, 5, 7, 8. Open to Sam: after kind 2, make the next film and count his notes before
+  the rest (my pick Y).
