@@ -926,13 +926,15 @@ CASTSTAMPS = os.path.join(ROOT, 'notes', 'logs', 'castsheet-stamps.tsv')   # B5:
 def castsheet_faults(film):
     """Open Wounds chat 6 (Sam's notes 5 and 7): every woman in a new film's cast reads as a woman in every turned
     view, every man as a man, and each woman is on HER OWN build (measured from her photos, or Sam's words approving
-    it), and no line runs up from the crotch (note 8, chat 7): source/castsheet.py build. A fault stops the handover; finished films written before the rule (people.old_cast) are not asked."""
+    it), and no line runs up from the crotch (note 8, chat 7): source/castsheet.py build. And (Right first time, 4 Dec)
+    no line inside a part and no colour touching another without its line (onepart.part_faults). A fault stops the handover; finished films written before the rule (people.old_cast) are not asked."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import people
     if not film or people.old_cast(film) or not os.path.exists(os.path.join(ROOT, 'story', f'{film}-people.txt')):
         return []
     import castsheet
     import kitstamps
+    import onepart
     # check audit B5 (Sam's Y, 26 Nov): only a new or changed cast is checked again. A clean run leaves a stamp of
     # every file it read (the kit tests' own record, kitstamps); while none of them has changed, the cast is not
     # re-drawn at every handover (24 of 65 refused handovers were this check repeating the same unchanged faults).
@@ -941,7 +943,9 @@ def castsheet_faults(film):
         return []
     t0 = datetime.now(timezone.utc)
     run = lambda: (castsheet.build_faults(film) + castsheet.crotch_faults(film) + castsheet.teeth_faults(film)
-                   + castsheet.seated_faults(film) + castsheet.judge_faults(film))
+                   + castsheet.seated_faults(film) + castsheet.judge_faults(film)
+                   + onepart.part_faults(film))   # Right first time, limit 1: the one backup (no line inside a
+    #                                                part, no colour touching another without its line; new films)
     faults, reads = kitstamps.traced(run)
     if not faults and reads is not None:
         kitstamps.write_green([(name, reads, (datetime.now(timezone.utc) - t0).total_seconds())], CASTSTAMPS)
@@ -1461,7 +1465,9 @@ def fixpack_faults(film, notes=None):
 def nocheck_faults(film, notes=None):
     """Fix pack step 4 (Sam's Y, 27 Nov: "find why nobody saw it, and fix or add the test", on every note): a row of
     the film's notes table marked fixed names the check that now catches it ("Check: ...") or says why none can
-    ("No check: ..."). The replay test (27 Nov) fixed five notes' pictures and left no check on any of them."""
+    ("No check: ..."). The replay test (27 Nov) fixed five notes' pictures and left no check on any of them.
+    Sam, 3 Dec: notes are artistic choices (taste and direction) or mistakes (what was described did not come out
+    right); a row whose status or should-have-caught cell says "choice" needs no check or tool."""
     p = notes or (film and os.path.join(ROOT, 'notes', f'{film}.md'))
     if not p or not os.path.exists(p):
         return []
@@ -1471,9 +1477,13 @@ def nocheck_faults(film, notes=None):
         if len(cells) < 2 or not re.match(r'^\d+(\.\d+)?$', cells[0]):
             continue
         last = cells[-1].lower()
-        if last.startswith('fixed') and not any(w in last for w in ('check', 'prevention', 'kittest')):
-            out.append(f'NO CHECK: note {cells[0]} is marked fixed but names no check that now catches it '
-                       f'("Check: ..." or "No check: why"; fix pack step 4)')
+        if re.search(r'\bchoice\b', last) or re.search(r'\bchoice\b', ' '.join(cells[-3:-1]).lower()):
+            continue      # Sam, 3 Dec: an artistic choice is made, never fed back as a problem (no check, no tool)
+        if last.startswith('fixed') and not any(w in last for w in ('check', 'prevention', 'kittest', 'tool:')):
+            out.append(f'NO CHECK: note {cells[0]} is marked fixed but says neither what kind of note it was nor what '
+                       f'now prevents it: an artistic choice ("choice: ..."; nothing to prevent) or a mistake '
+                       f'("Tool: X can no longer draw it", "Check: ..." or "No check: why"); if unsure, ask Sam '
+                       f'(fix pack step 1)')
     return out
 
 

@@ -270,14 +270,16 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     a point one unit nearer sits e units lower, and heights squash by c towards the soles (more shoulders and the
     tops of the feet, shorter legs). Steeper than HIGH degrees, draw them with lying.stand (in 3D) instead."""
     LAST_TURNED.clear()                           # R7 chat 10: turned_curves_fault reads this person's only
-    if tilt is None:
-        return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
-    old = _E[0]
-    _E[0] = tilt[0]
-    try:
-        return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt[1])
-    finally:
-        _E[0] = old
+    import limbs
+    with limbs.one_line(sp):                      # a new film's shoulder join as one part (limbs.ONE_LINE)
+        if tilt is None:
+            return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
+        old = _E[0]
+        _E[0] = tilt[0]
+        try:
+            return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt[1])
+        finally:
+            _E[0] = old
 
 
 # A head tipped about the neck base (j['head_lean']: a man bowed under a load) takes its neck with it. Sam, 27 Nov (The
@@ -378,6 +380,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     L0 = B.Local(cam, x, y + j.get('bob', 0.0) * s, s, -1 if mirror else 1)
     L = L0 if squash is None else Tilted(L0, squash, 928.0 - j.get('bob', 0.0))
     p = B.Pen(img, L)
+    limbs.fresh(p)                                # no body handed to his arms yet in this drawing
     up = Lean(L, lean, view_deg)
     up_head = up if squash is None else Lean(Tilted(L0, dy=L.piv * (1 - squash)), lean, view_deg)
     if j.get('head_lean') and view not in ('front', 'back'):   # the head tipped about the neck, apart from the trunk

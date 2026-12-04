@@ -1,4 +1,4 @@
-# Brexit Is Done: old handovers
+# Open Wounds: old handovers
 
 ## Chat 1 handover (archived chat 2) (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/brexit-is-done-handovers.md)
 - **Rules that bite next:** 89 (critique before the sheet goes back), 49 (likeness), 30 (a repeat note: find why the first fix failed).
@@ -330,8 +330,8 @@ Every person, set, prop, pose and move in the brief gets a row: KNOWN (its kit-c
 
 First line: how much of the total is unmeasured. Each cost is the nearest measured past cost in `notes/ledger/`
 (name the film and row), or 'unmeasured'; no padding, no multipliers. Each row names its stage (cast, sets, board, moves,
-animatic1, round, final; board: the shot board of rule 11, ended by `rough.py sent Brexit Is Done (working name) OUT.jpg --delivered --board`; one 'round' row per notes round, priced from past films' real rounds); the stage totals go
-into `ledger.py estimate Brexit Is Done (working name) PCT --stages "cast 2, sets 2.5, ..."` and each stage's end runs `ledger.py stage FILM NAME`.
+animatic1, round, final; board: the shot board of rule 11, ended by `rough.py sent Open Wounds (working name) OUT.jpg --delivered --board`; one 'round' row per notes round, priced from past films' real rounds); the stage totals go
+into `ledger.py estimate Open Wounds (working name) PCT --stages "cast 2, sets 2.5, ..."` and each stage's end runs `ledger.py stage FILM NAME`.
 
 | thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|

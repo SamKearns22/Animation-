@@ -166,3 +166,53 @@ The "Find code" line, given in full in Plan, Build and A tool job (now once, at 
 | 96 (added 2 Dec) | Sam: "Remove signoff, not needed for any story post." `finish.py`: a film name ending `_story` gets no sign-off card and takes no follow line. | `finish.py` |
 
 | 97 | 3 Dec 2026 (Sam, Jensen Huang cast v1): his swept-back hair was built from flat pieces per view (the 'back' piece plus a widened turned shell), the same mistake as DWP'd's bob. Sam: "Just like in DWP with the bob, you are clearly using the wrong tool for the hair"; on the plan to build it as one solid 3D haircut: "Make this our standard way of building hair for the future." Also agreed that day: the three layers for every fix (everything / one kind of creature / one character), body plans per kind of creature written only when a film needs one, new pieces kept in both the shared code and a frozen copy in the film's files, and finished films made safe from later work so the re-check of old films can go. | bob3d.py made general (next chat) |
+| 97 (widened) | 3 Dec 2026 (Sam, Huang chat 5, picking version 2): "This has produced much better results and should be adopted for hair going forward." The whole chat 4-5 way becomes the standard: signature traits named from the photos, each checked (cut_points); the bare-skin check from every view (bare_patches, kittest hair_covers_the_sides); three pushed versions for Sam to pick. Facial hair: not yet; it needs its own learning (notes/huang.md note 28). | hairfit.py, kittests hair_reads_as_his_cut, hair_covers_the_sides |
+
+## "Seeing like Sam" as it stood until 3 Dec (replaced by "Right first time", Sam's Y, 3 Dec)
+Sam, 3 Dec: "Our process has become too based on checking our work afterwards instead of aiming to get it right first
+time. I believe this is due to the way the 'See as Sam does' rule is structured." Point 2 (every note becomes a check
+after the event) is replaced by "the tools hold the limits"; point 3's check-first order by point 6 (a repeat note
+means the fix went into a picture, not a tool).
+
+From CLAUDE.md, word for word:
+
+# Seeing like Sam (read first, every chat; Sam's Y, 21 Nov)
+
+**Sam should never have to teach a fault twice. Every note he gives is proof that a check failed to see something,
+so fix the seeing as well as the frame.** In short (the full five points are in the rulebook, "Working with Sam"):
+
+1. **Look as a viewer, not as a measurer.** Phone size first, then every character and every meeting point at full
+   size, in every frame that moves; anything short of an easy yes is a fault.
+2. **Every note becomes a lesson the checks keep.** A check is finished only when it would have caught that note.
+3. **Before fixing a frame, ask why nobody saw it.** Improve that check, then fix the frame.
+4. **Choose views the drawing can carry** (new shots only): no view the flat style breaks.
+5. **Physical things behave physically.** Weight, solidity, cause and effect; nothing passes through anything.
+
+From the rulebook, word for word:
+
+### Seeing like Sam (read first, every chat; Sam's Y, 21 Nov)
+
+**Sam should never have to teach a fault twice. Every note he gives is proof that a check failed to see something,
+so fix the seeing as well as the frame.**
+
+1. **Look as a viewer, not as a measurer.** Passing numbers prove nothing about how a frame looks. Before anything goes
+   to Sam, watch it at phone size, then study every character and every point where two things meet (hands on
+   objects, feet on the ground, a body against furniture or a wall) at full size, in every frame that moves. Ask of
+   each: "Would a stranger believe this without effort?" If the answer isn't an easy yes, it is a fault.
+2. **Every note becomes a lesson the checks keep.** Sam's words and marked-up pictures are saved as examples. A check is
+   only finished when it would have caught that note on its own; new checks are tested against every earlier note
+   before they are trusted.
+3. **Before fixing a frame, ask why nobody saw it.** Name the check that should have caught it and improve that check,
+   then fix the frame. A note given twice means the first fix only patched the picture.
+4. **Choose views the drawing can carry** (new shots only; see "Fix the drawing, never the shot"). Our style is flat drawings; some camera angles and poses break them (very
+   close, from behind, a limb pointing straight at the lens). Such a view is a fault in itself, ruled out before
+   anything is drawn.
+5. **Physical things behave physically.** Everything has weight, solidity and cause and effect. Nothing passes through
+   anything. What is touched, pushed or struck responds in proportion; what rests on something sits on it; marks and
+   objects attached to a surface move and turn with it. Every action gets a reaction that reads from this camera.
+
+Right first time, first wording of point 6 in CLAUDE.md (3 Dec, reworded the same day so its bold part matches the rulebook): "A note given twice means the first fix went into a picture, not a tool: find why, and tell Sam."
+
+Reference photos, the wording before Sam's 29 Nov change (now in guides/job-packs.md: "One failed try per source, then the NEXT source"; Sam, 29 Nov, twice: "the internet is flooded with photos of these people"): "One failed try per source, then stop and give me one numbered list of what to find, which angle and why."
+
+Right first time in CLAUDE.md, before point 7 was added (3 Dec, Sam: choices are not mistakes): "In short (the full six points are in the rulebook, "Working with Sam"):"

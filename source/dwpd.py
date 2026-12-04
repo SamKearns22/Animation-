@@ -166,9 +166,9 @@ def _lean_at(t):
     back = _ease((t - BACK[0]) / (BACK[1] - BACK[0]))
     v = (9.0 + (LEAN_TAKE - 9.0) * take_in) * (1.0 - back) + SIT_BACK * back
     v += (9.0 - SIT_BACK) * _ease((t - STARE_END) / 0.4)                                     # back to the keys
-    wind = _ease((t - (DROP - 0.54)) / 0.3) * (1.0 - _ease((t - (DROP - 0.12)) / 0.08))     # pulls back to throw
-    snap = math.sin(math.pi * min(1.0, max(0.0, (t - (DROP - 0.14)) / 0.34)))                # then throws her weight in
-    return v - 4.0 * wind + 9.0 * snap
+    wind = _ease((t - (DROP - 0.22)) / 0.1) * (1.0 - _ease((t - (DROP - 0.1)) / 0.08))      # a short cock, no big wind-up
+    snap = math.sin(math.pi * min(1.0, max(0.0, (t - (DROP - 0.1)) / 0.5)))                  # then her whole weight in
+    return v - 3.0 * wind + 16.0 * snap          # Sam, 3 Dec: "Really make her yeet it": one forceful throw (was +9)
 
 
 SIT_BACK = 3.0              # degrees: sat fully back in her chair for the stare (9 is her lean at the keys)
@@ -392,7 +392,7 @@ RELEASE = TAKE + 0.25                # he lets go
 # him. Then her final line."
 BACK = (RELEASE + 0.05, RELEASE + 0.85)          # sits fully back, the sheet gripped in her fist
 LOOK_AT = BACK[1] - 0.1                          # her eyes go to him, dead on
-CRUMPLE_T = (LOOK_AT + 0.3, DROP - 0.54)         # crumples it in her fist, staring at him
+CRUMPLE_T = (LOOK_AT + 0.3, DROP - 0.6)           # crumples it in her fist, staring at him
 STARE_END = _L['12']['end'] + 0.15               # the stare holds through the pause and her last line
 SIT = (DROP - 0.15, DROP + 0.65)     # sinks back into the chair as the note goes in the bin
 
@@ -625,7 +625,9 @@ def _coach_pose(cam, t):
           _S['miss'] = V.hands_onto(s['B'].Cam(1.0, 540, 960), x, y, kk, sp, yaw, j, {HAND: tuple(want)},
                      pole=(0.35, 1.0, -0.25), shape='fist' if gripping else 'palm', rounds=4)[1]
         j['mid'] = keep_mid
-        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40}
+        # her taking arm is her near arm (towards us) the whole time it is on the sheet: always drawn over her body and
+        # head (the picture check, 3 Dec: rising to reach, it was drawn under her head for two drawings)
+        j['over'] = {sd for sd in 'LR' if j['wr' + sd][2] > j['sh' + sd][2] + 40} | {HAND}
     return sp, j, x, y, kk, yaw
 
 
@@ -685,6 +687,8 @@ def frame(name='two', t=0.0):
     def put_note():
         layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
         if where == 'ball':
+            if DROP - N.WHIP <= t <= DROP + N.FLIGHT:                 # the whip and the flight: speed lines behind it
+                N.draw_streak(layer, quad[0], quad[1], N.ball_at(cam, t - 1.0 / FPS)[0], lw=lw)
             N.draw_ball(layer, quad[0], quad[1], lw=lw)
         elif where == 'crumple':
             N.draw_crumple(layer, quad[0], quad[1], quad[2], lw=lw)
@@ -745,13 +749,18 @@ TYPING = os.path.join(SOUNDS, 'typing.mp3')
 TYPING_UNDER = {'4': 0.3, '6': 4.0, '8': 0.3, '10': 4.0}      # line: where in Sam's file its stretch starts (s)
 TYPING_LUFS = -37.0         # the voices are levelled to -20: the typing sits well below every word
 TYPING_LAG = 0.25           # she types what he says, a beat behind his first word
+CRUNCH = os.path.join(SOUNDS, 'paper-crunch.mp3')    # Sam's, 3 Dec: "Paper scrunch and paper hitting inside of bin"
+BIN_HIT = os.path.join(SOUNDS, 'bin-toss.mp3')
+BIN_HIT_AT = 0.33           # the hit, seconds into his file (measured: its loudest moment)
+
+
+def PAPER_FX(N):
+    """(file, when in the film, from, to in the file, loudness): the scrunch under the crumple, the bin hit as the ball
+    lands (DROP + its flight), a little before it so the file's own hit falls on the landing."""
+    land = DROP + N.FLIGHT
+    return [(CRUNCH, CRUMPLE_T[0] - 0.05, 1.05, 1.05 + (CRUMPLE_T[1] - CRUMPLE_T[0]) + 0.15, -27.0),
+            (BIN_HIT, land - BIN_HIT_AT, 0.0, 1.18, -24.0)]
 VOICE_OVER_BED_DB = 12.0
-
-
-# (file, lands at, start inside the file, length, loudness): the scrunch starts as her fist closes and ends as she winds
-# up; the toss's first thump (0.3 s in) lands just after the sheet is let go (Sam sent both files, 3 Dec)
-PAPER_FX = [('crunch.mp3', CRUMPLE_T[0], 0.5, CRUMPLE_T[1] - CRUMPLE_T[0] + 0.25, -26.0),
-            ('bin-toss.mp3', DROP - 0.3 + 0.12, 0.0, 1.18, -27.0)]
 
 
 def soundtrack(stems=False):
@@ -780,13 +789,14 @@ def soundtrack(stems=False):
         seg *= 10 ** ((TYPING_LUFS - AK.lufs(src[a:a + m])) / 20)
         i = int((L['start'] + TYPING_LAG) * SR)
         fx[i:i + len(seg)] += seg[:max(0, n - i)]
-    for name, at, a0, ln, lufs in PAPER_FX:      # Sam's sounds (3 Dec): the scrunch under the crumple, the throw into the bin
-        src = TK.read(os.path.join(os.path.dirname(HERE), 'sounds', 'dwpd', name))
-        a = int(a0 * SR)
-        seg = src[a:a + int(ln * SR)].copy()
-        f = int(min(0.03, ln / 4) * SR)
+    import dwpd_note as N
+    for path, at, a, b, lufs in PAPER_FX(N):                   # Sam's sounds, 3 Dec: the scrunch and the bin hit
+        if path not in _S:
+            _S[path] = TK.read(path)
+        seg = _S[path][int(a * SR):int(b * SR)].copy()
+        f = int(0.03 * SR)
         seg[:f] *= np.linspace(0, 1, f)
-        seg[-f:] *= np.linspace(1, 0, f)
+        seg[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))
         seg *= 10 ** ((lufs - AK.lufs(seg)) / 20)
         i = int(at * SR)
         fx[i:i + len(seg)] += seg[:max(0, n - i)]

@@ -56,6 +56,9 @@ def clip_convex(subject, window):
     return out
 
 
+CHEEK_ARCH = 1.2        # the smiling eye: how far a full cheek lifts the lower lid's middle (eye heights)
+
+
 def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=False, smoky=None, iris_r=0.95, pupil_r=0.42):
     """One opening between two lids, the iris cut to it (no line ever crosses the white). st: lid (0 open .. 1 shut),
     look (-1 .. 1 across), gaze_dy (down +), squint (lower lid up), closed."""
@@ -75,7 +78,16 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     fl = fl * fl * (3 - 2 * fl)
     up = [(ex + w * u, ey - h * ((1 - fl) * (1 - u * u) * (1 - lid) + fl * min(1 - u * u, 1 - lid))) for u in us]
     liner = liner * (1 + 0.45 * fl)
-    lo = [(ex + w * u, ey + h * 0.8 * (1 - squint) * (1 - u * u)) for u in us]
+    # The smiling eye (acting learning chat 6, st 'cheek' 0..1): a felt smile lifts the cheek, which pushes the lower
+    # lid UP into an arch, its middle above its corners (S1: cheek raiser 6). A squint only flattens the lid; on an
+    # eyes-only face (the Patriot's mask) the arch is the smile. 0 for every face before.
+    cheek = max(0.0, min(1.0, st.get('cheek', 0.0)))
+    lc = 0.8 * (1 - squint)
+    if cheek:                                          # the arch stops just short of the eye's middle: the dark dot
+        lc = min(lc, max(lc - CHEEK_ARCH * cheek, -0.05))   # stays in view (past it, a blank shut eye: chat 6's look)
+    lo = [(ex + w * u, ey + h * lc * (1 - u * u)) for u in us]
+    if cheek:                                          # never past the upper lid: a slit stays open
+        lo = [(x, max(y, yu + h * 0.18 * (1 - u * u))) for (x, y), (_, yu), u in zip(lo, up, us)]
     opening = up + lo[::-1][1:-1]
     p.poly(opening, (250, 250, 247), None)
     cx, cy = ex + st.get('look', 0.0) * w * 0.38, ey + st.get('gaze_dy', 0.0)
@@ -89,6 +101,10 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
     if lid > 0.02:
         p.poly(up_open + up[::-1], lid_c, None)
     p.line(lo, INK if smoky else dk(lid_c, 0.7), lower)
+    if cheek > 0.15:                                   # the cheek's soft fold under the arched lid
+        k = min(1.0, (cheek - 0.15) / 0.5)
+        p.line([(ex + w * 0.85 * u, ey + h * (0.55 + 0.25 * (1 - cheek)) - h * 0.35 * cheek * (1 - u * u)) for u in us],
+               dk(lid_c, 0.78), 1.0 + 1.2 * k)
     if lashes == 'lid':                                # DWP'd chat 7 (Sam, 3 Dec: "2 stray black lines above her eyes"):
         # the lashes ON the upper lid, wherever the lid is (the GTA flicks sat at a wide-open lid's height, so on a
         # heavy-lidded eye they floated above it); the lid line thickened, two flicks off its outer end
@@ -345,7 +361,7 @@ def eyes(p, f, L, sp, iris, lid_c, liner=2.6, wide=0.0, iris_r=0.95, pupil_r=0.4
     k = 1 + 0.55 * wide
     h = L['eh'] * H / 1.8 * k * scale
     st = dict(lid=sp.get('lid4', 0.08) * (1 - wide), look=sp.get('look', 0.0), squint=sp.get('squint', 0.0),
-              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0))
+              closed=sp.get('blink', False), gaze_dy=sp.get('gaze_dy', 0.0), cheek=sp.get('cheek', 0.0))
     # Acting learning, chat 2 (3 Dec): the stare opens the LIDS, the coloured part keeps its size, so white shows
     # above it (FACS surprise: upper lid raiser). Before, the iris grew with the opening: a bigger eye, never a
     # stare (Sam, The Patriot 5: "far too big", "psycho").
@@ -465,9 +481,58 @@ def lips(p, f, L, sp, lip_c, fx_my):
         p.poly(curve(f.pts(mid_line + lo[::-1]), 2), lip_c, INK, 1.3)
         p.line([scr[i] for i in ks], INK, 2.4)
 
+    def turned_acting():
+        """A turned face's (three-quarter) closed mouth when it acts: corners DOWN or a smirk. Acting learning chat 8.
+        Down (chat 7's look: barely changed, a small pout). Learnt from photos of turned frowns (study only): the line
+        is an ARCH, highest in the middle, BOTH ends bending down, the near end hooking down at its last third (FACS
+        15), the lower lip following the line (not fattened: that was the pout), a short fold under the near corner.
+        The old line dropped evenly from a third in, so on the turned arch it was one straight slope: tilted lips.
+        Smirk (chat 8's measure: on the FAR corner it moved 3.5 to 5.7 frame dots at a medium shot, under the phone's
+        10; its crease floated off the near corner as specks). Learnt from photos of turned smirks: the line rises
+        from the middle towards the smirking corner and curls up there, the lips following it, the cheek creased
+        beside it. The front's lift sat all in the last few points, which the arch squeezes into a stub at the far
+        corner. turnhead.mouth_frame marks a turned mouth; the turned rest and smile are drawn as before."""
+        hw = mw / 2
+        d = -cn                                                  # the corners' drop, face heights (down is +v)
+        cf = TURN_DOWN if d > 0 else 1.0
+        prof = ((0.0, 0.0), (0.3, 0.06), (0.62, 0.3), (0.85, 0.66), (1.0, 1.0))      # a corner's share along a half
+        sprof = {0.0: 0.0, 0.3: 0.14, 0.62: 0.42, 0.85: 0.72, 1.0: 1.0}               # the smirk's rise along its half
+        #   (the middle already up SMIRK_MID of it: the whole line rises across towards the smirk, as in the photos)
+        lift = SMIRK_UP * k * TURN_SMIRK
+
+        def y(s, a, g):
+            return (l13 + 0.004 + d * cf * g - (0.004 if a == 1.0 else 0.0)
+                    - lift * ((SMIRK_MID + (1 - SMIRK_MID) * sprof[a]) if s == side else SMIRK_MID * (1 - a)))
+        line = [(s * hw * a, y(s, a, g)) for s in (-1, 1) for a, g in (prof[::-1] if s < 0 else prof[1:])]
+        thick = lambda a, t: t * max(0.0, 1 - a ** 2) ** 0.55      # noqa: E731  each lip tapers to the corners
+        top_t = l13 - l0 - 0.004
+        bot_t = (bl_rest - l13) * (TURN_DOWN_LOWER if d > 0 else 1.0) * (1 - 0.25 * min(1.0, k))   # pressed: thinner
+        up = [(u, v - thick(abs(u) / hw, top_t)) for u, v in line]
+        lo = [(u, v + thick(abs(u) / hw, bot_t)) for u, v in line]
+        p.poly(curve(f.pts(line + up[::-1]), 3), dk(lip_c, 0.86), INK, 1.5)
+        p.poly(curve(f.pts(line + lo[::-1]), 3), lip_c, INK, 1.5)
+        p.line(open_curve(f.pts(line), 3), INK, 2.2)
+        crease = dk(sp.get('skin', V_SKIN), 0.72)
+        sx = [f(s * hw, line[0][1])[0] - f(0.0, l13)[0] for s in (-1, 1)]
+        n = -1 if abs(sx[0]) > abs(sx[1]) else 1                # the near corner: the longer half on screen
+        end = {-1: line[0], 1: line[-1]}                         # each corner's (u, v)
+        if d > 0.012 and not (k > 0.2 and side == n):            # the fold the pulled-down corner presses into the cheek
+            cx_, cy_ = end[n]
+            p.line(open_curve(f.pts([(cx_ * 1.015, cy_ + 0.008), (cx_ * 1.045, cy_ + 0.012 + 0.3 * d),
+                                     (cx_ * 1.05, cy_ + 0.012 + 0.7 * d)]), 3), crease, 1.6)
+        if k > 0.2 and side == n:                                # the smirk's crease, close beside its corner (near
+            #                                                          side only: at the far corner it sat on the lip)
+            cx_, cy_ = end[side]
+            p.line(open_curve(f.pts([(cx_ * 1.03, cy_ - 0.016 * k), (cx_ * 1.07, cy_ + 0.004),
+                                     (cx_ * 1.03, cy_ + 0.02 * k)]), 3), crease, 1.6)
+
+    bl_rest = L['lip17']
+
     def rest():
         if sp.get('rest_line'):
             return rest_line()
+        if L.get('turned') and (cn < 0 or k):
+            return turned_acting()
         hw = mw / 2
         ry = l13 - 0.004 * sr - SMIRK_UP * k - cn               # the smirking corner
         rx = hw * (1 + 0.1 * k)
@@ -501,6 +566,10 @@ CORNERS_UP = 0.03                # both corners' lift at corners 1 (face heights
 CORNERS_TOP = 1.8
 LID_FLAT_FROM = 0.25           # a top lid lower than this flattens into a heavy, straight cut (eye)
 SMIRK_TOP = 1.3
+TURN_DOWN = 1.5                  # acting chat 8: a turned face's corner drop at the corner (a share of cn, as the front)
+TURN_DOWN_LOWER = 0.75            # its lower lip's fullness, a share of the rest's (fuller read as a pout)
+TURN_SMIRK = 1.3                 # acting chat 8: a turned smirk's lift, a share of the front's (the arch squeezes it)
+SMIRK_MID = 0.3                  # a turned smirk lifts the mouth's middle this share of its corner's lift
 V_SKIN = (232, 178, 152)          # the house mouth's default skin and lip (fair, pink)
 V_LIP = (204, 134, 120)
 

@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## protest_tiers.py (3846 lines)
+## protest_tiers.py (3841 lines)
 - 38: HERE (data)
 - 48: CAM2 (data)
 - 51: NAME (data)
@@ -326,8 +326,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 3793: ORDER_SWAPS (data)
 - 3807: ALLOWED (data)
 - 3811: `checks` 
-- 3816: `audits` 
-- 3821: `main` 
+- 3817: `main` 
 
 ## protest_tiers_cast.py (2205 lines)
 - 33: HERE (data)
@@ -550,4 +549,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 66: granny (Albanian granny (Glimpse: side-on, the overarm throw)): body: , shoulders , head x ; skin: olive hair: bun, ; face: jaw_wide , chin_long ; eyes: brows: , width ; outfit: dress, dress , sleeves , shirt , no tie, shoes
 - 73: seller (Molotov seller (Glimpse: front, behind his cart)): body: , shoulders , head x ; skin: olive hair: short, ; face: jaw_wide , face_wide ; eyes: brows: , width ; outfit: jumper , shirt , no tie, trousers , shoes
 
-(The shared code this film uses, 337 files, is mapped in story/protest-tiers-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 340 files, is mapped in story/protest-tiers-page-shared.md: show and find search it too; do not read it whole.)

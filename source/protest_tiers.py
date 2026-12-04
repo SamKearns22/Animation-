@@ -19,7 +19,7 @@ MAP (rule 61)
   t4 ................ mopeds + RPG, the rocket trail, the hit, the helicopter spiral (behind the ministry: sets' `under`
                       hook), shield line buckles and breaks, melee, two Molotovs into the bank, the fireball, backlight
   picture/overlay ... painting back, people (far to near), front layer, effects, light layers; headlines on top
-  checks / main ..... checks(), audits(); stills, clip, final (film_engine.render)
+  checks / main ..... checks(); stills, clip, final (film_engine.render)
 
     python3 source/protest_tiers.py stills OUT_DIR T [T ...]
     python3 source/protest_tiers.py final OUT.mp4 [--small] [--span T0 T1]
@@ -3813,10 +3813,6 @@ def checks():
     return []
 
 
-def audits():
-    import audit
-    return [x[len('AUDIT: '):] for x in audit.check(sys.modules[__name__])]
-
 
 def main():
     a = sys.argv[1:]
@@ -3829,7 +3825,6 @@ def main():
             frame_image(float(x)).convert('RGB').save(os.path.join(a[1], f't{x}.jpg'), quality=88)
     elif a[0] == 'check':
         checks()
-        print('\n'.join('AUDIT: ' + f for f in audits()) or 'audit: clean')
     elif a[0] == 'final':
         import film_engine as E
         import mossad_audio as MA

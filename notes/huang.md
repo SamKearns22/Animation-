@@ -1,10 +1,10 @@
 # Notes for the next film (file name `huang` only: Sam gives the title; never title it before he does)
 
 ## Where things stand (3 Dec, end of chat 5; chat 6 next: Opus, high effort, Sam's pick becomes the cut)
-- Sent Sam the three versions again, bare patches covered (animations/huang-hair-three-versions.jpg, paper look),
-  asking (1) his pick: 1 close to the photos, 2 pushed (my pick), 3 bold; (2) question 2 again: 1 the screenplay
-  for this film, 2 the job of keeping finished films safe from later drawing-code changes.
-- Chat 6: Sam's pick becomes the film's cut (kit_house cut) and cast v6; then question 2's answer.
+- Sam picked hair version 2 (note 28); it is his cut now (facehouse_c 'huang' cut='swept_side_b'), seven hair
+  kit tests green. Question 2: Sam picked 2 (the keeping-safe job first): it is one-route-kit's Change 2 part 2
+  (notes/one-route-kit.md), opened as its own chat. The film waits for it.
+- After the keeping-safe job: Huang chat 6, cast v6 with hair 2 (offer before building anything bigger), then question 2's answer.
 - Chat 5 built (notes 25-27): the sides' edge (sideburn in front of the ear, over the ear tops, behind them, nape
   lower), temple fullness, 'cover_edge' (hair closes over a thin sliver of the drawn head at its outline above the
   ears), hairfit.bare_patches and kittest hair_covers_the_sides (catches chat 4's edge); hair3d.measure leaves out
@@ -140,10 +140,28 @@
    edge pixel's nearest skull place under 55 degrees round is the face: rightly skin); fixed by temple fullness
    and hair3d 'cover_edge'. The same check found the far temple bare in the turned view (his three-quarter photo
    has hair there): fixed too.
+28. Sam (chat 5): "Hair 2, please. This has produced much better results and should be adopted for hair going
+   forward. How did it achieve these results where previously the system failed? Would it work on facial hair?"
+   Done: hair 2 is his cut; rule 97 widened (the whole way is the standard for hair); answered how and the facial
+   hair question (lesson.md: the way carries over, the solid shell needs learning on the lower face first; offered
+   as a grey practice head).
 27. Lesson (chat 5): a lump added beside the parting filled it in at phone size (version 1 failed the parting
    point) and a bigger lump covered his bare temple corner (the temple point): every edit to the sides re-runs the
    cut's four points, not only the new check. And hair3d.measure counted the glasses' arm (drawn over the hair at
    the temple) as a seam; it now leaves out lines that are only there with the glasses on.
+
+29. Chat 6: cast v6 (hair 2) drawn; Sam: "The hair looks fine. There is still a wideness to the mouth I don't love."
+   Rule 30 (third mouth-width note; 12-13 before): wide=1.0 is his photos' measured width, so "matches the photos"
+   was the wrong goal. Best guess said to Sam: a photo's smile fades at the corners, ours draws white teeth corner to
+   corner, so the same width reads wider. Three widths sent (1.0, 0.88, 0.76; my pick 0.88); his number goes in
+   CAST, then the face maker learns it for new faces. Also fixed in castsheet.sheet: the paper look (rule S7; the
+   send gate refused v6 on white) and the name row running off the sheet; kittest cast_sheet_on_paper (red on the
+   old sheet). Sam asked whether the tests are useful: answered (the hair ones guard his pick; running them with no
+   hair change was spare). Branches named, not merged (other chats mid-run): claude/right-first-time-step0,
+   claude/tool-audit-chat4, claude/right-first-time-limit2-chat6.
+   Sam (chat 6): "This already existed? What happened": yes, the rule and the send gate existed; castsheet.sheet was
+   never changed when rule S7 came in (3 Dec), so the gap was in the tool. Said so; the sweep of other picture tools
+   with no for_sam is handed to the tool audit (a rough search: 137 files save a picture without house_look).
 
 7. Sam on cast v1 (3 Dec): (1) "The likeness needs work. Just like in DWP with the bob, you are clearly using the wrong
    tool for the hair" -> build his hair as ONE solid 3D haircut round the head, every view cut from it (bob3d's way),

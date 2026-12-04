@@ -5,82 +5,87 @@
   {
    "date": "2026-12-03",
    "chat": "7bef46d7",
-   "stage": "auto",
+   "stage": "process",
    "round": null,
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.81,
-   "src": "estimate",
+   "cost": 1.23,
+   "src": "app",
    "sid": "session_01U3pKR1GzKRcnbHFWwQSeD5",
-   "steps": 112,
-   "hist_k": 202,
+   "steps": 183,
+   "hist_k": 285,
    "kinds": {
-    "tool search": 24.7,
-    "whole-file .py read": 0.7,
-    "page.py": 2.4,
-    "renders": 0.2,
-    "small shell commands (listing, moving, copying)": 2.3,
-    "edit results": 2.4,
-    "reading kit code": 0.6,
+    "tool search": 17.6,
+    "whole-file .py read": 0.3,
+    "page.py": 1.1,
+    "renders": 1.1,
+    "small shell commands (listing, moving, copying)": 1.6,
+    "edit results": 1.7,
+    "reading kit code": 0.3,
     "running checks and tools": 0.9,
-    "tool lookups": 0.2,
+    "tool lookups": 0.1,
     "reading chat records": 0.1,
     "app tools (chats, files sent)": 0.2,
-    "Claude's words (thinking and writing)": 30.2,
-    "messages and reminders": 27.8,
-    "start-up reading": 7.2
+    "messages and reminders": 37.0,
+    "Claude's words (thinking and writing)": 25.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 9.3,
+    "start-up reading": 3.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 79,
+    "tool search": 133,
     "whole-file .py read": 2,
     "page.py": 9,
     "routine": 0,
-    "renders": 1,
+    "renders": 5,
     "pictures": 0,
-    "other": 20
+    "other": 27
    },
    "split": {
-    "usd": 6.6297,
-    "total": 6.6297,
+    "usd": 14.8205,
+    "total": 14.8205,
     "floor_k": 41,
     "blocks": {
-     "new writes": 34.0,
-     "carried history": 32.3,
-     "Claude's words": 24.9,
-     "start-up floor": 8.8
+     "new writes": 41.8,
+     "carried history": 34.6,
+     "Claude's words": 19.7,
+     "start-up floor": 3.9
     },
     "origins": {
-     "Claude's words": 37.2,
-     "messages and reminders": 34.3,
-     "result: tool search": 15.7,
-     "start-up floor": 8.9,
-     "result: other": 2.3,
-     "Claude's edits": 0.8,
-     "result: page.py": 0.8,
-     "result: whole-file .py read": 0.1
+     "messages and reminders": 43.7,
+     "Claude's words": 29.8,
+     "cache re-write": 11.0,
+     "result: tool search": 8.8,
+     "start-up floor": 4.0,
+     "result: other": 1.9,
+     "Claude's edits": 0.4,
+     "result: page.py": 0.3,
+     "result: renders": 0.1
     },
     "named": {
-     "our hooks (start-up, checks after each step)": 18.4,
-     "the app's notices and reminders": 15.7,
-     "thinking": 13.2,
-     "writing code": 10.8,
-     "commands": 10.5,
-     "start-up reading (rules, tools, first files)": 8.9,
-     "reading kit code": 7.0,
-     "start-up and handover tools": 3.6,
-     "reading notes": 3.4,
-     "small shell commands (listing, moving, copying)": 2.6,
-     "writing notes": 2.0,
-     "messages to Sam": 1.5,
-     "reading guides": 0.7,
-     "renders": 0.5,
-     "git and saving": 0.4,
+     "our hooks (start-up, checks after each step)": 36.3,
+     "memory lapses (re-paying for the whole chat)": 11.0,
+     "thinking": 9.4,
+     "writing code": 9.0,
+     "the app's notices and reminders": 7.2,
+     "commands": 6.8,
+     "start-up reading (rules, tools, first files)": 4.0,
+     "reading kit code": 3.7,
+     "writing notes": 3.0,
+     "small shell commands (listing, moving, copying)": 2.2,
+     "reading notes": 2.1,
+     "start-up and handover tools": 1.9,
+     "messages to Sam": 1.8,
+     "reading guides": 0.4,
      "running checks and tools": 0.3,
-     "background-job notices": 0.2,
-     "reading chat records": 0.2,
-     "tool lookups": 0.2
+     "renders": 0.2,
+     "git and saving": 0.2,
+     "helper and chat prompts": 0.2,
+     "background-job notices": 0.1,
+     "messages from Sam": 0.1,
+     "reading chat records": 0.1,
+     "tool lookups": 0.1
     },
     "leftover": 0.0
    },
@@ -135,7 +140,7 @@
       0.0057
      ]
     ],
-    "base_pct": 12.5
+    "base_pct": 9.2
    },
    "search": {
     "show": 4,
@@ -145,15 +150,15 @@
      "after show": 0
     },
     "other": {
-     "other": 19,
+     "other": 22,
      "guides": 2,
-     "shared:kittests.py": 11,
+     "shared:kittests.py": 12,
      "shared:handover.py": 5,
      "shared:kitstamps.py": 2,
-     "film notes": 8,
+     "film notes": 10,
      "shared:movesize.py": 8,
      "shared:watcher.py": 3,
-     "shared:kittests_body.py": 3,
+     "shared:kittests_body.py": 6,
      "shared:kittests_running.py": 1,
      "shared:kittests_handovers.py": 1,
      "shared:touch.py": 5,
@@ -164,10 +169,10 @@
      "shared:views_d.py": 1,
      "shared:kitmarks.py": 1,
      "shared:ledger.py": 1,
-     "shared:maps.py": 1,
-     "shared:plainwords.py": 2
+     "shared:maps.py": 2,
+     "shared:plainwords.py": 3
     },
-    "ticked": 4,
+    "ticked": 7,
     "edited film code": false,
     "list": [
      [
@@ -880,11 +885,122 @@
       "D=/tmp/claude-0/-home-user-Animation-/7bef46d7-c8d8-5bdd-8a9b-9de9c0c5d931/scrat",
       "",
       16
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "brexit",
+      "",
+      798
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"plain-words log (automatic) Co-Authored-By: Clau",
+      "",
+      268
+     ],
+     [
+      113,
+      "other",
+      "film notes",
+      "notes/logs/plainwords.log notes/learn/plain-words/bad-15-auto-03dec.md",
+      "S=/tmp/claude-0/-home-user-Animation-/7bef46d7-c8d8-5bdd-8a9b-9de9c0c5d931/scrat",
+      "",
+      696
+     ],
+     [
+      114,
+      "other",
+      "film notes",
+      "notes/learn/plain-words/bad-15-auto-03dec.md notes/learn/plain-words/bad-15b-aut",
+      "f=notes/learn/plain-words/bad-15-auto-03dec.md; git show origin/claude/create-cl",
+      "",
+      94
+     ],
+     [
+      115,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "and not now\\|not before2\\|return (len(before)\\|now\\b",
+      "",
+      1929
+     ],
+     [
+      117,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kitmarks.py source/kittests.py",
+      "^     (",
+      "",
+      529
+     ],
+     [
+      118,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^FAIL",
+      "",
+      482
+     ],
+     [
+      119,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py source/kitmarks.py",
+      "^     ",
+      "",
+      347
+     ],
+     [
+      120,
+      "other",
+      "shared:maps.py",
+      "notes/kit-test-marks.md source/maps.py source/kitmarks.py source/kittests_body.p",
+      "python3 - <<'EOF' p='notes/kit-test-marks.md'; s=open(p).read() import re i=s.in",
+      "",
+      37
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "git push -q origin HEAD:claude/kit-test-marks 2>&1 | tail -1; git push -q origin",
+      "",
+      26
+     ],
+     [
+      123,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "D=/tmp/claude-0/-home-user-Animation-/7bef46d7-c8d8-5bdd-8a9b-9de9c0c5d931/scrat",
+      "",
+      16
      ]
     ]
    },
-   "notes_auto": 0
+   "notes_auto": 0,
+   "usd": 4.5,
+   "account": "C"
   }
  ],
- "checks": {}
+ "checks": {},
+ "cost_log": [
+  {
+   "date": "2026-12-03",
+   "spent": 1.23
+  },
+  {
+   "date": "2026-12-03",
+   "spent": 1.23
+  }
+ ]
 }

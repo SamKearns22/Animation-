@@ -2,7 +2,7 @@
 """MAP  ink: the kit's line and shading helpers (one-route-kit Change 2, 20 Nov). Lifted out of An Honest Chat's
 film file (ed.py, now frozen at its bookmark) so no kit file loads a finished film. Same code, same pictures.
 
-Map: INK, HARD | smooth | soft (flat painted shadow) | bent_check (a check printed round a body) | curve (closed) |
+Map: INK, HARD | smooth | soft (flat painted shadow) | curve (closed) |
 open_curve (ends) | oval | Pen (a plain pen) | glaze (see-through fills that blend)
 """
 import math
@@ -47,34 +47,6 @@ def soft(img, cam, pts, colr, alpha, blur=6, clip=None):
         lay.putalpha(Image.composite(a, m, m))
     img.alpha_composite(lay, (x0, y0))
 
-
-def bent_check(pen, poly, step, col, width, y0, y1, a=1.1, sag=8.0, split=None, pad=None):
-    """A check (or stripes) printed on cloth round a body, not flat on the screen (Job K, proposal 4: a flat grid
-    reads as a pasted texture). The upright bands are spaced evenly round a cylinder as wide as `poly`, so they bunch
-    and thin towards its edges (x = cx + hw*sin(a*v)/sin(a)); the cross bands sag `sag` units in the middle. split:
-    an x (a shirt's placket) right of which the upright bands sit half a step over, as two fronts buttoned. The
-    bands run past the cloth; the caller keeps only what lies on the cloth."""
-    xs = [q[0] for q in poly]
-    cx, hw = (min(xs) + max(xs)) / 2, (max(xs) - min(xs)) / 2 or 1.0
-    pad = step if pad is None else pad
-    k = math.sin(a) / a                                  # v per unit at the middle
-    dv = step / hw * k
-    for half in ((None,) if split is None else ('L', 'R')):
-        shift = 0.5 if half == 'R' else 0.0
-        n = int(1 / dv) + 2
-        for i in range(-n, n + 1):
-            v = (i + shift) * dv
-            if abs(v) > 1.0:
-                continue
-            x = cx + hw * math.sin(a * v) / math.sin(a)
-            if half == 'L' and x > split + width or half == 'R' and x < split - width:
-                continue
-            w = max(1.0, width * math.cos(a * v))
-            pen.line([(x, y0 - pad), (x, y1 + pad)], col, w)
-    xx = np.linspace(cx - hw - pad, cx + hw + pad, 24)
-    yy = sag * np.clip(1 - ((xx - cx) / hw) ** 2, 0, 1)
-    for y in range(int(y0) // step * step - step, int(y1) + step, step):
-        pen.line([(float(x), y + float(d)) for x, d in zip(xx, yy)], col, width)
 
 
 def once(pts):

@@ -341,7 +341,7 @@ SAME = {'famous': 'famous likeness face tool facepick facehouse', 'celebrity': '
         'guards': 'officers officer', 'warder': 'officers officer prison', 'warders': 'officers officer prison',
         'entrance': 'entrance gatehouse gate', 'gate': 'gate gatehouse', 'gates': 'gate gatehouse',
         'boat': 'boat inflatable', 'dinghy': 'boat inflatable', 'inflatable': 'boat inflatable',
-        'shoulders': 'shoulders tower', 'stacked': 'shoulders tower', 'balaclava': 'balaclava patriot',
+        'shoulders': 'shoulders tower', 'stacked': 'shoulders tower', 'tower': 'tower shoulders stacked', 'balaclava': 'balaclava patriot',
         'courtroom': 'court courtroom', 'court': 'court courtroom', 'judge': 'judge court',
         'office': 'office desk', 'desk': 'desk', 'computer': 'screen laptop', 'laptop': 'screen laptop',
         'whale': 'whale', 'horse': 'horse mounts', 'wolf': 'wolf wolves', 'wolves': 'wolf wolves',
@@ -363,6 +363,8 @@ POINT = {'woman': 'People from a description', 'man': 'People from a description
          'cell': 'Places from a description', 'prison': 'Places from a description',
          'famous': "A famous person's head", 'politician': "A famous person's head",
          'celebrity': "A famous person's head", 'likeness': "A famous person's head",
+         'climb': 'Stepping up onto something', 'climbs': 'Stepping up onto something',
+         'climbing': 'Stepping up onto something',
          'holding': 'A held 3D prop', 'holds': 'A held 3D prop', 'glass': 'A held 3D prop'}
 STOP = {'the', 'and', 'with', 'for', 'from', 'that', 'this', 'into', 'any', 'one', 'two', 'its', 'his', 'her', 'their',
         'new', 'film', 'person', 'people', 'who', 'what', 'has', 'are', 'was', 'not', 'all', 'each', 'every',
@@ -425,6 +427,7 @@ def find(text, n=5, least=None, path=None):
     least = WEAK if least is None else least
     raw = set(re.findall(r'[a-z]{3,}', text.lower()))
     want = _words(text)
+    said = set(want)                                  # the words typed count twice the same-thing words (3 Dec)
     want |= _words(' '.join(SAME[w] for w in raw | want if w in SAME))   # B3: 'likeness' trimmed missed SAME
     rows = _rows(path)
     df = {}
@@ -439,7 +442,10 @@ def find(text, n=5, least=None, path=None):
         pointed = any(plain.startswith(p) for p in point)
         if len(want & have) < 2 and not pointed and not (want & _words(re.split(r'[:(]', plain)[0][:70])):
             continue       # one shared word is chance, not a match (unless it is in the row's headline)
-        score = sum(math.log((N + 1) / df[w]) * (1 + (w in name) + (w in where)) for w in want & have)
+        score = sum(math.log((N + 1) / df[w]) * (1 + (w in name) + (w in where)) * (2 if w in said else 1)
+                    for w in want & have)
+        if said:                                     # a row with more of the typed words wins (tower crane)
+            score *= 0.5 + 0.5 * len(said & have) / len(said)
         if pointed:
             score += 10.0
         if plain.startswith('SUPERSEDED') or 'superseded by' in plain[:200].lower() or 'the OLD ' in plain[:200]:
@@ -494,8 +500,11 @@ def acting_only(line, path=None):
     acting list, rule 74, not to a lookup)."""
     t = _say(line)
     spoken = len(t.strip()) < len(re.sub(r'\([^)]*\)', '', line).strip()) - 12
-    things = [p for p in phrases(line, path) if not set(p.split()) <= PEOPLE]
-    return not things and (spoken or bool(set(re.findall(r'[a-z]+', t.lower())) & ACTING))
+    names = {w.lower() for w in re.findall(r"\b[A-Z][a-z]+", t)} - set(POINT) - set(SAME)   # Danny, Tommo, Patriot
+    acting = bool(set(re.findall(r'[a-z]+', t.lower())) & ACTING)
+    things = [p for p in phrases(line, path) if not set(p.split()) <= PEOPLE
+              and not (acting and set(p.split()) <= names)]      # a name in a line of acting is acting (3 Dec)
+    return not things and (spoken or acting)
 
 
 def answer(text, n=5, path=None):

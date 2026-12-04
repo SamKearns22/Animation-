@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAP  castsheet (Brexit Is Done chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool
+"""MAP  castsheet (Open Wounds chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool
 (chat 1 cut crops of the people sheet by hand and cut the three-quarter figures in half: n1 "these side images
 appear cut off?"), and the FRONT | THREE-QUARTER MATCH check (n2 Blair "not the same person and haircut as presented
 in the straight on view"; n3 Kemi "the orange is gone from her clothes").
@@ -23,6 +23,8 @@ in the straight on view"; n3 Kemi "the orange is gone from her clothes").
     python3 source/castsheet.py build FILM [WHO ...]            woman or man in every view; each woman on HER build;
                                                                  no line up from the crotch (note 8)
     python3 source/castsheet.py selftest                         the checks on Sam's saved notes (n2, n3, n5, n7)
+    (build also runs onepart.part_faults: no line inside a part, no colour touching another without its line;
+     Right first time, limit 1, the one backup, new films only)
 """
 import os
 import sys
@@ -185,6 +187,19 @@ def match(film, who=None, scale=1.0):
     return out
 
 
+def _on_paper(a, col=(232, 228, 222)):
+    """The white tile round the figure (the white joined to the edge; never teeth or eye whites) in the paper's own
+    colour, as the films and the hair sheets draw on it, so the paper look shows (rule S7; Huang chat 6)."""
+    from scipy import ndimage as nd
+    lab, _ = nd.label((np.abs(a.astype(int) - BG).sum(2) <= 12))
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    sizes = np.bincount(lab.ravel())
+    edge |= set(np.nonzero(sizes > 500)[0]) - {0}    # and the big closed gaps (between the legs); never teeth or eyes
+    out = a.copy()
+    out[np.isin(lab, list(edge))] = col
+    return out
+
+
 def _head(a, b, sp):
     """The head and shoulders: the figure's top down to 0.3 of its height (the hat, hair and collar)."""
     x0, y0, x1, y1 = b
@@ -207,7 +222,11 @@ def sheet(film, out, who=None, scale=1.0):
     BOXES.clear()
     for w, sp in cast.items():
         (af, bf), (at, bt) = pair(sp, PP, scale)  # raises EdgeFault: never a cut figure
-        hf, ht_ = _head(af, bf, sp), _head(at, bt, sp)
+        hf, ht_ = _head(af, bf, sp), _head(at, bt, sp)   # measured on the clean drawing
+        # rule S7 (Sam, 3 Dec): the paper look on each WHOLE render, then crop (Huang chat 6: the sheet had none)
+        import house_look
+        af, at = (np.asarray(house_look.for_sam(Image.fromarray(_on_paper(x))).convert('RGB')) for x in (af, at))
+        hf, ht_ = (af, hf[1]), (at, ht_[1])
         hk = HT * 0.86 / max(hf[1][3] - hf[1][1], ht_[1][3] - ht_[1][1])
         fk = FT * 0.92 / max(bf[3] - bf[1], bt[3] - bt[1])
         tiles = []
@@ -223,20 +242,26 @@ def sheet(film, out, who=None, scale=1.0):
             im = Image.fromarray(a[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad])
             im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
             tiles.append((lab, im, th))
-        rows.append((sp['name'].split(' (')[0].replace(' on site', ''), tiles))   # the name only: no working words
+        nm = sp['name'].split(' (')[0].split(':')[0].replace(' on site', '')   # the name only: no working words
+        rows.append((nm, tiles))
     width = 40 + max(sum(t[1].width + GAP for t in tiles) for _, tiles in rows)
     height = 70 + sum(60 + max(t[2] for t in tiles) + 40 for _, tiles in rows)
-    img = Image.new('RGB', (width, height), (236, 232, 226))
+    import house_look
+    img = house_look.for_sam(Image.new('RGB', (width, height), (236, 232, 226)))   # the sheet itself on paper (rule S7)
     d = ImageDraw.Draw(img)
     d.text((20, 16), 'The cast: front and three-quarter at one scale', font=font(30), fill=(30, 30, 30))
     y = 70
     for name, tiles in rows:
-        d.text((20, y), name, font=font(26), fill=(30, 30, 30))
+        n = 26
+        while n > 12 and d.textlength(name, font=font(n)) > width - 40:   # never runs off the sheet (Huang chat 6)
+            n -= 1
+        d.text((20, y), name, font=font(n), fill=(30, 30, 30))
         x, top = 20, y + 40
         rh = max(t[2] for t in tiles)
         for lab, im, th in tiles:
             BOXES.append(dict(name=f'{name}: {lab}', box=[x, top, x + im.width, top + th]))
-            d.rectangle([x - 4, top - 4, x + im.width + 4, top + th + 4], fill=(255, 255, 255))
+            bgc = tuple(int(c) for c in np.median(np.asarray(im)[:4].reshape(-1, 3), 0)) if lab != 'photo' else (255, 255, 255)
+            d.rectangle([x - 4, top - 4, x + im.width + 4, top + th + 4], fill=bgc)   # the paper's own colour round it
             img.paste(im, (x, top + (th - im.height) // 2 if lab == 'photo' else top + th - im.height))
             d.text((x, top + th + 6), lab, font=font(18), fill=(90, 90, 90))
             x += im.width + GAP + 8
@@ -1082,7 +1107,8 @@ if __name__ == '__main__':
     elif a[:1] == ['build']:
         fs = (build_faults(a[1], a[2:] or None) + crotch_faults(a[1], a[2:] or None) + teeth_faults(a[1], a[2:] or None)
               + seated_faults(a[1], a[2:] or None)
-              + judge_faults(a[1], a[2:] or None))
+              + judge_faults(a[1], a[2:] or None)
+              + __import__('onepart').part_faults(a[1], a[2:] or None))
         print('\n'.join(fs) or 'build: every woman reads as a woman, every man as a man, each woman on her own build')
         sys.exit(1 if fs else 0)
     else:

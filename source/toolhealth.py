@@ -35,7 +35,7 @@ MAIN = 'claude/create-claude-md-oe8z4g'
 DAYS = 7
 OUT = os.path.join(ROOT, 'notes', 'logs', 'toolhealth.txt')
 RED_K = 370                                   # the cost watch's red line (thousand words of history)
-CHAIN_RE = re.compile(r'First check you can (?:save|push) to GitHub|^\s*(?:Animation project|Open Wounds|Brexit Is Done)'
+CHAIN_RE = re.compile(r'First check you can (?:save|push) to GitHub|^\s*(?:Animation project|Open Wounds)'
                       r'[^\n]{0,80}\bchat \w+\b.*\b(?:Opus|Sonnet)\b', re.I | re.S)
 NOT_SAM_RE = re.compile(r'^\s*(?:<task-notification>|\[SYSTEM NOTIFICATION|<system-reminder>)'
                         r'|The following was sent by another Claude Code session')

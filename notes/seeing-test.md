@@ -5,7 +5,7 @@ Kind: tool job (no film). Locked by Sam: no film's shots, cameras or beats are t
 re-drawn in throwaway copies); rule 93: every view is advice, never a lock.
 
 ## Brief checklist
-- [x] Test set: Sam's movement and touching notes, Brexit Is Done 13, 14, 15, 19, 22, 23.1, 23.3, 23.4 and GTA v5
+- [x] Test set: Sam's movement and touching notes, Open Wounds 13, 14, 15, 19, 22, 23.1, 23.3, 23.4 and GTA v5
       2, 3, 4, 5, 6, 8, each re-drawn from the version Sam saw (commits in notes/seeing-test/key.md), plus five moves
       he passed (c03, c05, c07, c10, c15). 16 cases.
 - [x] Four ways of looking built in one shared tool, source/seeing.py: (1) who-is-where flat-colour copy drawn by our

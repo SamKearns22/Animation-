@@ -1,0 +1,318 @@
+group	kind	check	file	useful in future?	into the Right First Time tools?	outcome	fault lines on record	why
+Remove 1: checks only for films already posted	film only	ad_vanced_notice.audits	ad_vanced_notice.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed.furniture_faults	blessed.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Not a check (wrongly on the list)	film only	blessed.gates2_head	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_at	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_close	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Not a check (wrongly on the list)	film only	blessed.gates_wide	blessed.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Remove 1: checks only for films already posted	film only	blessed.touch_faults	blessed.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_cast.eye_faults	blessed_cast.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_cast.mouth_faults	blessed_cast.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	blessed_checks.audits	blessed_checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Not a check (wrongly on the list)	film only	blessed_sets.gates	blessed_sets.py	Y	-	OFF THE LIST (done 3 Dec)	0	places Brand at the prison gates in Blessed (a drawing piece, matched only by its name); the code stays
+Remove 1: checks only for films already posted	shared check	checks.check_daughter	checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	shared check	checks.check_mother	checks.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	islamocommunism.audits	islamocommunism.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	midterminal.audits	midterminal.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	patriots3.audits	patriots3.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	poker_mon.audits	poker_mon.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	polanski.audits	polanski.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	power_crime.hidden_check	power_crime.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	prepper.audits	prepper.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	shared check	protest_tiers.audits	protest_tiers.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	terfwarts.audits	terfwarts.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 1: checks only for films already posted	film only	traitors.audits	traitors.py	N	N	REMOVED (Sam Y, 3 Dec)	0	the film is posted and unchanged; the shared checks cover the same faults on new films
+Remove 2: a spare copy nothing uses	shared check	ink.bent_check	ink.py	N	N	REMOVED (Sam Y, 3 Dec)	0	a word-for-word copy of ed.bent_check; nothing calls it
+Not a check (wrongly on the list)	shared check	ad_vanced_notice_cast.check_lines	ad_vanced_notice_cast.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws the checked shirt's lines (a drawing piece); the code stays
+Not a check (wrongly on the list)	shared check	audiokit.gate	audiokit.py	Y	-	OFF THE LIST (done 3 Dec)	0	trims the breaths between lines (a sound tool); the code stays
+Not a check (wrongly on the list)	shared check	audit.check_lines	audit.py	Y	-	OFF THE LIST (done 3 Dec)	0	two-line helper that words the audit faults; the code stays
+Not a check (wrongly on the list)	shared check	bench_move_d.name_faults	bench_move_d.py	Y	-	OFF THE LIST (done 3 Dec)	0	names a saved fault list so a clip may be drawn (paperwork helper); the code stays
+Not a check (wrongly on the list)	shared check	ed.bent_check	ed.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws a checked shirt pattern round a body (a drawing piece); the code stays
+Not a check (wrongly on the list)	film only	mossad_audio.gate	mossad_audio.py	Y	-	OFF THE LIST (done 3 Dec)	0	trims the breaths between lines (a sound tool); the code stays
+Not a check (wrongly on the list)	film only	patriots3_fx.lintel_bite	patriots3_fx.py	Y	-	OFF THE LIST (done 3 Dec)	0	draws the chipped concrete (a drawing piece); the code stays
+Not a check (wrongly on the list)	shared check	protest_tiers.crs_guard	protest_tiers.py	Y	-	OFF THE LIST (done 3 Dec)	0	sets how high the shields are held (a drawing setting); the code stays
+People and faces	shared check	beardkit.check_sheet	beardkit.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.build_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.crotch_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.judge_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.seated_example_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.seated_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.seated_look_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	cast sheet	castsheet.teeth_faults	castsheet.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	facehouse_c.doll_faults	facehouse_c.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	facehouse_c.dome_faults	facehouse_c.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	facehouse_c.line_faults	facehouse_c.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	housestyle.eye_faults	housestyle.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	people.colour_faults	people.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	people.head_faults	people.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+People and faces	shared check	turnhead.mouth_seen_faults	turnhead.py	Y	Y	INTO THE TOOLS	0	the people tools draw it right: lips, eyes, collars, hair edges, woman/man build
+Bodies, seats, hands and contact	shared check	bench_move_c.check_frame	bench_move_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.flip_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.haze_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.in_shot_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.motion_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.order_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	clipcheck.solid_faults	clipcheck.py	Y	Y	INTO THE TOOLS	3	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	dwp_screen.arm_faults	dwp_screen.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	figure.audit_arm	figure.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	figure.check_apart	figure.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	figure.check_feet_on	figure.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	figure.check_on	figure.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	figure.check_seated	figure.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	filmkit.check_eyelines	filmkit.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: in pieces, popping, stretching
+Bodies, seats, hands and contact	shared check	filmkit.check_joints	filmkit.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: in pieces, popping, stretching
+Bodies, seats, hands and contact	shared check	filmkit.silhouette_audit	filmkit.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: in pieces, popping, stretching
+Bodies, seats, hands and contact	shared check	grips.contact_faults	grips.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.body_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.cap_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.frame_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.head_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.held_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	handcheck.seam_faults	handcheck.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	kitchecks.crowd_list_faults	kitchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	kitchecks.same_faults	kitchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	kitinputs.alone_audit	kitinputs.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	kitinputs.pop_faults	kitinputs.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	film only	leanout.car_faults	leanout.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	lying_b.body_faults	lying_b.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	lying_b.contact_faults	lying_b.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	shoulder_tower.unison_faults	shoulder_tower.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_b.armrest_end_faults	sitting_b.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_b.armrest_faults	sitting_b.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.audit	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.audit_part2	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_back	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_balance	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_desk_still	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_feet_planted	sitting_c.py	Y	Y	INTO THE TOOLS	34	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_frame	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_legs	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	sitting_c.check_no_sink	sitting_c.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.apart_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.back_clip_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.bare_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.leg_tone_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.painted_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.rugged_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.shoe_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	solid_seat.short_top_faults	solid_seat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.direction_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.hide_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.layer_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.readability_faults	viewchecks.py	Y	Y	INTO THE TOOLS	2	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.shape_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.solid_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	viewchecks.turn_faults	viewchecks.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	views_b.check_arm3	views_b.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Bodies, seats, hands and contact	shared check	walking_boat.unison_faults	walking_boat.py	Y	Y	INTO THE TOOLS	0	the body tools refuse it: hands land on what they hold, nothing passes through a body, knees and lap from the sitting kit
+Moves and acting	shared check	actcheck.face_faults	actcheck.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	actcheck.gate	actcheck.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	acting.check_list	acting.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	acting.face_faults	acting.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.audit	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_facing	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_feet	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_gait	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_head	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_on_floor	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_reaction	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	moves.check_strike	moves.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	posecheck.gate_faults	posecheck.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	pre-flight	preflight.acting_shot_faults	preflight.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words and size them to read at phone size
+Moves and acting	pre-flight	preflight.head_life_faults	preflight.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words and size them to read at phone size
+Moves and acting	shared check	screencheck.arm_rule_faults	screencheck.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	screencheck.gate	screencheck.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	staging.gate	staging.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Moves and acting	shared check	staging.render_gate	staging.py	Y	Y	INTO THE TOOLS	0	the moves tools take the plan words (small nod, look up) and size them to read at phone size
+Places, light and framing	shared check	cover.cover_faults	cover.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	cover.readable_faults	cover.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	cover.set_faults	cover.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	cutmatch.check_cut	cutmatch.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	hookcheck.plan_faults	hookcheck.py	Y	Y	INTO THE TOOLS	34	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	look.frame_faults	look.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	places_outside.arched_gate	places_outside.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	plan.front_faults	plan.py	Y	Y	INTO THE TOOLS	34	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	setcheck.film_faults	setcheck.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	setcheck.moving_faults	setcheck.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	sets.portal_faults	sets.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	sets.solids_faults	sets.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Places, light and framing	shared check	subtitles.readable_faults	subtitles.py	Y	Y	INTO THE TOOLS	0	the place tools hold it: light belongs to the place, what is in front hides what is behind, buttons kept clear
+Sound, words and the house look	shared check	audiokit.limit_check	audiokit.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	render lock	film_engine.check_mouths	film_engine.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	render lock	film_engine.look_faults	film_engine.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	filmkit.hiss_check	filmkit.py	Y	Y	INTO THE TOOLS	0	no room tone is laid, so no hiss
+Sound, words and the house look	film only	mossad_audio.limit_check	mossad_audio.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.audit	voices.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.bleep_check	voices.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.caption_check	voices.py	Y	Y	INTO THE TOOLS	80	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.caption_start_check	voices.py	Y	Y	INTO THE TOOLS	80	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.mouth_check	voices.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.raw_faults	voices.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Sound, words and the house look	shared check	voices.script_check	voices.py	Y	Y	INTO THE TOOLS	0	the sound and finishing tools do it themselves: words timed to the voice, no hiss, paper look laid by the engine
+Looking at the finished picture	critique	critique.check_answer	critique.py	Y	N	KEEP	3	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	critique	critique.check_sheet	critique.py	Y	N	KEEP	3	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	critique	critique.palette_faults	critique.py	Y	N	KEEP	3	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	shared check	freeze.bookmark_faults	freeze.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	shared check	freeze.cmd_check	freeze.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	shared check	freeze.count_faults	freeze.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	body check	humancheck.paper_faults	humancheck.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	body check	humancheck.send_faults	humancheck.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	body check	humancheck.sendgate	humancheck.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Looking at the finished picture	shared check	kitstamps.finish_gate	kitstamps.py	Y	N	KEEP	0	kept as the backup look: no drawing tool can see the whole picture as a viewer does
+Process and paperwork (Sam's own asks)	hook	chainguard.py	PostToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	costwatch.py	PostToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	finderwarn.py	PostToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	notesteps.py	PostToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	touch.py hook	PostToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	chainguard.py	PreToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	humancheck.py sendgate	PreToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	modelguard.py	PreToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	triggerguard.py	PreToolUse	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	setup.sh	SessionStart	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	ledger.py auto	Stop	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	plainwords.py hook	Stop	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	propose.py hook	Stop	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	watcher.py stop	Stop	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	costwatch.py	UserPromptSubmit	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	handover.py log	UserPromptSubmit	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	override.py prompt	UserPromptSubmit	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	hook	plainwords.py learn	UserPromptSubmit	Y	N	KEEP	0	a hook Sam asked for: runs by itself, no test minutes
+Process and paperwork (Sam's own asks)	shared check	catalogue.stage_faults	catalogue.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	checkverdicts.by_check	checkverdicts.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.acting_sent_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.appcost_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.branch_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.castsheet_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.catalogue_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.cost_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.crowd_offer_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.draft_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.estimate_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.fixpack_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.floor_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.freeze_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.kept_report_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.kittest_gate_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.ledger_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.model_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.nocheck_faults	handover.py	Y	Y	INTO THE TOOLS	0	reword: a fixed note names the tool limit that now prevents it, not a new check
+Process and paperwork (Sam's own asks)	handover	handover.push_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.quick_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.reach_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.record_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.routine_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.rule_faults	handover.py	Y	Y	INTO THE TOOLS	0	reword: every rule has a tool limit or a working check
+Process and paperwork (Sam's own asks)	handover	handover.sentence_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.shared_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.size_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.tag_faults	handover.py	Y	Y	INTO THE TOOLS	0	reword: each note tagged with its kind (a-d) and the tool that should have held it
+Process and paperwork (Sam's own asks)	handover	handover.touch_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	handover	handover.unrouted_faults	handover.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	cost	ledger.appcost_faults	ledger.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	cost	ledger.check_film	ledger.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	cost	ledger.three_faults	ledger.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	pre-flight	preflight.cast_faults	preflight.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	pre-flight	preflight.gate_warnings	preflight.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	pre-flight	preflight.gates	preflight.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	pre-flight	preflight.picture_faults	preflight.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	proposal route	propose.pack_faults	propose.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	proposal route	propose.reply_faults	propose.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	proposal route	propose.shape_faults	propose.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	rough.board_gate	rough.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	rough.gate_faults	rough.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	film only	satire_template.audits	satire_template.py	Y	Y	INTO THE TOOLS	0	the starting point for every new film: its audit and title check come with each new film
+Process and paperwork (Sam's own asks)	film only	satire_template.title_check	satire_template.py	Y	Y	INTO THE TOOLS	0	the starting point for every new film: its audit and title check come with each new film
+Process and paperwork (Sam's own asks)	shared check	touch.stale_faults	touch.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	waivers.gate_faults	waivers.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	waivers.lap_faults	waivers.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	waivers.look_faults	waivers.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	shared check	waivers.unseen_faults	waivers.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	watcher	watcher.hook_faults	watcher.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	watcher	watcher.kit_faults	watcher.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	watcher	watcher.ran_faults	watcher.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Process and paperwork (Sam's own asks)	watcher	watcher.wiring_faults	watcher.py	Y	N	KEEP	0	keeps the way chats run that Sam asked for (costs, handover, plain words, proposals)
+Rules (permanent): drawing	rule (by hand)	rule 1	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 10	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 16	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 17	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 18	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 2	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 20	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 22	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 29	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 3	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule (by hand)	rule 32	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 38	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 41	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 43	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 49	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 5	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 50	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 52	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 57	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 6	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 62	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 63	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 65	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 7	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 70	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule (by hand)	rule 72	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 74	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 75	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule (by hand)	rule 77	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule (by hand)	rule 78	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 8	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 80	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule (by hand)	rule 83	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 92	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule 97	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule L1	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S10	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S11	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S12	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S2	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S3	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S4	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S5	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S7	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S8	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): drawing	rule	rule S9	rulebook	Y	Y	INTO THE TOOLS	0	the rule stays word for word; its limit moves into the tool so it is met while drawing
+Rules (permanent): process	rule	rule 11	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 13	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 14	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 19	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 24	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 26	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 28	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 30	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 37	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 47	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 48	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 58	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 59	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 61	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 66	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 67	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 85	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 86	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 87	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule 88	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 89	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 90	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 91	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 93	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 94	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 95	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 96	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule 96	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Asking me before you go on	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule Drafts kept	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Making the films	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Messages to me	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Models and chats	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Process work costed apart; three accounts, one record (Sam, 2 Dec)	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule	rule Rules are permanent	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule Stopped drawings	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Rules (permanent): process	rule (by hand)	rule The handover	rulebook	Y	N	KEEP	0	the rule stays word for word (rules are permanent)
+Film not yet posted (Shocking Behaviour)	film only	shocking.audits	shocking.py	Y	N	KEEP	0	the film was never posted, so it may be picked up again
+Film not yet posted (Shocking Behaviour)	film only	shocking.frame_faults	shocking.py	Y	N	KEEP	0	the film was never posted, so it may be picked up again
