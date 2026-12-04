@@ -1804,6 +1804,31 @@ def fringe_covers_raised_brows():
 
 
 @test
+def arm_never_folds_past_check():
+    """Huang-derful note 22 (Sam, 5 Dec): a hand blended from a running arm to the chest passed so near the shoulder that
+    the elbow folded tighter than the figure check's 25 degrees, and the film silently swapped Jensen for a plain figure.
+    The arm tool (acting._arm) now keeps the hand at least a 26-degree elbow's reach out. Passes when: a hand aimed right
+    at the shoulder, and at points 1-10 cm from it, comes out with the elbow open 25 degrees or more and the bones at
+    the rig's lengths (views_b.check_arm3 raises nothing)."""
+    import os, sys, math
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import acting, people_parts as PP
+    V, F = PP.V, acting.F
+    bad = []
+    for side in 'LR':
+        for d in (0.0, 1.0, 5.0, 10.0, 20.0):
+            j = V.standing(dict(height=1.75))
+            sh = j['sh' + side]
+            tgt = (sh[0] + (0.3 * d if side == 'R' else -0.3 * d), sh[1] - 0.5 * d, sh[2] + 0.8 * d + 1e-3)
+            acting._arm(j, side, tgt, 'down', 14, 'open')
+            try:
+                V.check_arm3(j, side, f'{side} arm, hand {d} from the shoulder')
+            except Exception as e:
+                bad.append(str(e)[-90:])
+    return not bad, '; '.join(bad) or 'every arm opens 25 degrees or more'
+
+
+@test
 def acting_set_in_kit():
     """Acting learning chat 10 (job step 8, Sam: "All pass", 4 Dec): the passed feelings and gestures live in the
     shared kit (actingset.py) for every film's acting list. Passes when: all fifteen feelings have three strengths

@@ -626,7 +626,15 @@ def _rest_spec(sp, side, j=None):
 def _arm(j, side, target, pole, off, shape):
     sg = -1 if side == 'L' else 1
     px, py, pz = V.POLES[pole] if isinstance(pole, str) else pole
-    el, end = V.ik3(j['sh' + side], target, F.UPPER * 0.98, F.FORE * 0.98 + off, (sg * px, py, pz))
+    # The tool holds the limit (Huang-derful note 22, Sam 5 Dec): a hand blended between two places can pass so near the
+    # shoulder that the elbow would fold tighter than the figure check's 25 degrees, and the person failed the check. The
+    # hand is kept at least the reach of a 26-degree elbow from the shoulder, pushed straight out along the same line.
+    a_, b_ = F.UPPER * 0.98, F.FORE * 0.98 + off
+    dmin = math.sqrt(a_ * a_ + b_ * b_ - 2 * a_ * b_ * math.cos(math.radians(26)))
+    sh = j['sh' + side]; dv = V._sub(target, sh); dl = math.sqrt(sum(c * c for c in dv))
+    if 1e-6 < dl < dmin:
+        target = V._add(sh, V._mul(dv, dmin / dl))
+    el, end = V.ik3(sh, target, a_, b_, (sg * px, py, pz))
     j['el' + side], j['wr' + side] = el, V._add(el, V._mul(V._unit(V._sub(end, el)), F.FORE * 0.98))
     j.setdefault('hand', {})[side] = shape
     return j

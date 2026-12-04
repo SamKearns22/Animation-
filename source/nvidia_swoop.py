@@ -49,6 +49,14 @@ from multiprocessing import Pool
 W, H = 1080, 1920
 HFOV = math.radians(64); F = (W / 2) / math.tan(HFOV / 2)
 HOOK = None; POST = None
+ORDER_ONLY = False   # True: render() returns the sorted draw list's pieces (tag, screen box) and draws nothing (order_flips)
+class _Tagged(list):
+    """The draw list, remembering which scene item each entry came from (for order_flips)."""
+    cur = None
+    def append(self, e):
+        super().append(e); self.tags[id(e)] = self.cur
+    def __init__(self, *a):
+        super().__init__(*a); self.tags = {}
 DOOR_T = 6.5          # singing starts: doors burst open
 SUN = np.array([-.4, .8, .45]); SUN /= np.linalg.norm(SUN)
 GREEN = (118, 185, 0)
@@ -233,7 +241,8 @@ def decor():
         S.append(tinsel((x + .5, 4.9, 1.55), (x - .5, .5, 1.55), 0, (210, 40, 50), 20, thick=5))
     for x, z in ((-14, 10), (14, 10), (-26, 8), (26, 8), (-18, 36), (18, 36), (-30, 52), (30, 52)):
         S += tree(x, z, 6.5 if abs(x) < 20 else 8.0)
-    S += drift(-12.8, 2.0, 6, 1.6) + drift(12.8, 2.0, 6, 1.6) + drift(-26, 1.5, 8, 2.0) + drift(26, 1.5, 8, 2.0)
+    # the drifts lie in front of the bushes and palms at the foot of the glass, never on them (note 24: set_clashes)
+    S += drift(-12.8, 4.2, 6, 1.6) + drift(12.8, 4.2, 6, 1.6) + drift(-26, 4.2, 8, 2.0) + drift(26, 4.2, 8, 2.0)
     return S
 
 def candy_cane(x, z, h=2.6, hook=1):
@@ -336,6 +345,83 @@ def door_angle(t):
     ang = 105 * a
     if t > DOOR_T + .28: ang = 105 - 5 * math.exp(-(t - DOOR_T - .28) * 7) * math.cos((t - DOOR_T - .28) * 22) * -1 - 0
     return ang
+def lines_in_front(draw_list, eps=0.02):
+    """Sort keys for the draw list (its own first numbers), with one exact test added (Sam, 5 Dec, note 25: the tinsel
+    hung 5 cm in front of a column lost its middle, because a whole face is sorted by the depth of its middle and the
+    face's middle was nearer than the tinsel's piece). Every line piece that overlaps a face on screen and lies wholly
+    on the camera's side of that face's plane is drawn after it, whatever the two middles say."""
+    keys = [a[0] for a in draw_list]
+    polys = [(i, a) for i, a in enumerate(draw_list) if a[1] == "poly" and len(a[2]) >= 3]
+    if not polys: return keys
+    scr = lambda pts: np.array([to_screen(*p) for p in pts])
+    PB = np.array([[*scr(a[2]).min(0), *scr(a[2]).max(0)] for _, a in polys])
+    for li, a in enumerate(draw_list):
+        if a[1] != "line": continue
+        Q = np.array([[float(c) for c in p] for p in a[2]]); qs = scr(a[2]); lo, hi = qs.min(0), qs.max(0)
+        hit = np.nonzero((PB[:, 0] < hi[0]) & (PB[:, 2] > lo[0]) & (PB[:, 1] < hi[1]) & (PB[:, 3] > lo[1]))[0]
+        for h in hit:
+            pi, pa = polys[h]
+            if keys[pi] >= keys[li]: continue                    # the face is drawn first already
+            P = np.array([[float(c) for c in p] for p in pa[2]])
+            n = np.cross(P[1] - P[0], P[2] - P[0]); nl = np.linalg.norm(n)
+            if nl < 1e-9: continue
+            n = n / nl; cam = -float(n @ P[0])                   # the camera (at the origin) side of the plane
+            if abs(cam) < 1e-6: continue
+            sd = (Q - P[0]) @ n * math.copysign(1.0, cam)
+            if (sd > eps).all(): keys[li] = keys[pi] - 1e-6
+    return keys
+
+def _order_boxes(draw_list, tags):
+    """(tag, x0, y0, x1, y1) on screen for every tagged scene piece, in drawing order (people and ground left out)."""
+    out = []
+    for a in draw_list:
+        tg = tags.get(id(a))
+        if tg is None or a[1] == 'custom': continue
+        if a[1] in ('poly', 'gpoly', 'dpoly', 'line', 'logo'): q = [to_screen(*p) for p in a[2]]
+        elif a[1] == 'mound': q = list(a[2])
+        else:
+            x, y = to_screen(*a[2]); r = a[4] * F / a[2][2]; q = [(x - r, y - r), (x + r, y + r)]
+        xs, ys = [p[0] for p in q], [p[1] for p in q]
+        if max(xs) < 0 or min(xs) > W or max(ys) < 0 or min(ys) > H: continue
+        out.append((tg, min(xs), min(ys), max(xs), max(ys)))
+    return out
+
+def order_flips(times, box=None, min_px=4):
+    """Pop-in finder v2 (notes 24-25, Sam 5 Dec): between each pair of frames, every two scene items whose pieces
+    overlap on screen (by min_px or more each way, inside box=(x0, y0, x1, y1) if given) and whose drawing order swaps
+    (all of one before all of the other, then the other way round, or a long item drawn partly in front: 'mixed'):
+    the cause of a piece jumping in front of or behind another. Returns [(t, item_a, item_b, before, now)]."""
+    global ORDER_ONLY
+    ORDER_ONLY = True
+    def rel(pa, pb):
+        return 'a first' if max(pa) < min(pb) else 'b first' if max(pb) < min(pa) else 'mixed'
+    try:
+        prev = None; flips = []; names = {}
+        for t in times:
+            fr = render((round(t * 1000), 1000, None))
+            pos, bx = {}, {}
+            for i, (tg, *b_) in enumerate(fr):
+                pos.setdefault(tg[0], []).append(i); bx.setdefault(tg[0], []).append(b_); names[tg[0]] = tg
+            pairs = {}
+            ks = sorted(pos)
+            for x_, ka in enumerate(ks):
+                for kb in ks[x_ + 1:]:
+                    hit = False
+                    for ba in bx[ka]:
+                        for bb in bx[kb]:
+                            ox = min(ba[2], bb[2]) - max(ba[0], bb[0]); oy = min(ba[3], bb[3]) - max(ba[1], bb[1])
+                            if ox >= min_px and oy >= min_px and (not box or (max(ba[0], bb[0]) < box[2] and min(ba[2], bb[2]) > box[0] and max(ba[1], bb[1]) < box[3] and min(ba[3], bb[3]) > box[1])):
+                                hit = True; break
+                        if hit: break
+                    if hit: pairs[(ka, kb)] = rel(pos[ka], pos[kb])
+            if prev is not None:
+                for k, r in pairs.items():
+                    if k in prev and prev[k] != r: flips.append((t, names[k[0]], names[k[1]], prev[k], r))
+            prev = pairs
+        return flips
+    finally:
+        ORDER_ONLY = False
+
 def render(args):
     n, fps, outdir = args; t = n / fps
     C = hermite(CAM, t); T = hermite(TGT, t); B = basis(C, T)
@@ -352,7 +438,7 @@ def render(args):
                 nv = np.array([side * math.sin(ang), 0, math.cos(ang)])            # out of its outside face
                 x2, z2 = hx + dv[0] * DW, .05 + dv[2] * DW
                 pts = [(hx, 0, .05), (x2, 0, z2), (x2, DH - .1, z2), (hx, DH - .1, .05)]
-                door_items.append(("poly", [np.array(p, float) for p in pts], (150, 190, 215, 95)))   # glass: the hall shows through it
+                door_items.append(("poly", [np.array(p, float) for p in pts], (124, 168, 204)))   # solid glass-blue (Sam, 5 Dec, note 23: the hall is hidden until the doors open)
                 door_items.append(("poly", [np.array(p, float) for p in [(hx - side*.1, .9, .06), (x2 + side*.1*math.cos(ang), .9, z2), (x2 + side*.1*math.cos(ang), 1.0, z2), (hx - side*.1, 1.0, .06)]], (200, 205, 212)))
                 # a wreath hung on the leaf: it rides on the leaf's face (placed from the leaf's own corners every frame), so it
                 # turns and swings with the door and is hidden when that face turns away
@@ -365,7 +451,7 @@ def render(args):
                         door_items.append(("doordot", c0 + dv * .33 * math.cos(qq) + np.array([0, .33 * math.sin(qq), 0]) + nv * .03, [(255, 80, 80), (255, 230, 120), (250, 250, 250), (110, 190, 255)][q % 4], .045))
                     door_items.append(("doordot", c0 + np.array([0, -.33, 0]) + nv * .04, (205, 28, 40), .12))
         else: items.append(it)
-    draw_list = []
+    draw_list = _Tagged()
     if door_angle(t) > .5:      # warm light spilling out from the lobby
         op = min(1.0, (t - DOOR_T) / .3)
         draw_list.append(("glow", op))
@@ -401,6 +487,7 @@ def render(args):
         return depth
     fc = lambda c: c if len(c) == 4 else tuple(c) + (255,)
     for idx, it in enumerate(items + door_items):
+        draw_list.cur = (idx, it[0], tuple(np.round(np.asarray(it[1][0] if it[0] in ('poly', 'line', 'logo', 'doorline') else it[1], float).ravel()[:3], 1)))
         is_door = idx >= len(items)
         L = (lambda i_, it_, dp: dp) if is_door else layered
         if it[0] == "poly":
@@ -438,8 +525,11 @@ def render(args):
             draw_list.append((L(idx, it, np.mean([p[2] for p in pc]) - 3.0), "logo", pc))
     # sort polygons far->near ; glow after the lobby but before the doors is handled by drawing first
     if HOOK: draw_list += HOOK(t, C, B)
+    tags = draw_list.tags
     glow = [x for x in draw_list if x[0] == "glow"]; draw_list = [x for x in draw_list if x[0] != "glow"]
-    draw_list.sort(key=lambda a: -a[0])
+    keys = lines_in_front(draw_list)
+    draw_list = [a for _, a in sorted(zip(keys, draw_list), key=lambda ka: -ka[0])]
+    if ORDER_ONLY: return _order_boxes(draw_list, tags)
     for a in draw_list:
         kind = a[1]
         if kind == "gpoly":
@@ -604,7 +694,7 @@ def world2():
         S += palm(x, z, h, i)
     for i, x in enumerate(range(-76, 80, 7)):
         if abs(x) < 5: continue
-        S += bush(x, 1.2, 1.5, 1.2, i)
+        S += bush(x, 1.7, 1.5, 1.2, i)              # clear of the stone ledge (to z 0.6) by its own round width (note 24)
     for i, (x, z) in enumerate([(-15, 30), (-18, 34), (-13, 38), (-20, 41), (-16, 44), (-11, 33), (-24, 36)]):
         S += tree(x, z, 5.5 + (i % 3))
     for (x, z, w, h, c) in [(-12, 27, 1.4, 1.1, (205, 28, 40)), (-10.2, 27.6, 1.0, .9, (40, 130, 200)), (-11.2, 26.2, .8, 1.5, (40, 160, 80)), (-22, 30, 1.5, 1.2, (230, 190, 60)), (-20, 31, 1.0, 1.0, (205, 28, 40))]:
@@ -677,6 +767,7 @@ def mound_outline(c, rx, rz, h, seed, C, B):
 BLV, BLV_END = 2.6, 60          # red half-width (the sign by the path stands just clear of the grey edge), length
 SCENE = SCENE + world2()
 
+LINE_RUN = 0.95           # metres: the longest run of a line sorted as one piece (note 25)
 def split_long(scene, maxlen=4.0):
     """Draw order by mean depth fails on a long polygon seen at a slant (the sign, the roof edge): near objects drew
     through it or behind it (Sam, 4 Dec, clipping and pop-in notes). So every four-cornered polygon with an edge over
@@ -684,6 +775,21 @@ def split_long(scene, maxlen=4.0):
     which of the 4 edges), so the cut shows no seams."""
     out = []
     for it in scene:
+        if it[0] == "line" and sum(float(np.linalg.norm(np.asarray(q1, float) - np.asarray(q0, float))) for q0, q1 in zip(it[1], it[1][1:])) > LINE_RUN:
+            # a long line (tinsel, garland) sorted by ONE mean depth drew part of itself behind a column and then in front
+            # (Sam, 5 Dec, note 25: the right tinsel lost its middle): cut into runs under 1 m, each sorted on its own,
+            # sharing their end points so the line stays unbroken
+            P = [np.asarray(it[1][0], float)]
+            for q in it[1][1:]:                           # no single step longer than a third of a run
+                q = np.asarray(q, float); m = int(math.ceil(np.linalg.norm(q - P[-1]) / (LINE_RUN / 3)))
+                P += [P[-1] + (q - P[-1]) * (k / m) for k in range(1, m)] + [q]
+            run = [P[0]]; L = 0.0
+            for q in P[1:]:
+                st = float(np.linalg.norm(q - run[-1]))
+                if len(run) > 1 and L + st > LINE_RUN:
+                    out.append(("line", run, *it[2:])); run = [run[-1]]; L = 0.0
+                run.append(q); L += st
+            out.append(("line", run, *it[2:])); continue
         if it[0] != "poly" or len(it[1]) != 4 or len(it) > 4:
             out.append(it); continue
         P = [np.asarray(q, float) for q in it[1]]
@@ -726,6 +832,23 @@ def footprints(min_top=0.06):
         elif k == "ball" and it[1][1] - it[3] < .2:
             out.append((it[1][0] - it[3], it[1][0] + it[3], it[1][2] - it[3], it[1][2] + it[3], 'ball'))
     return out
+
+def set_clashes(near=40.0):
+    """Huang-derful note 24 (Sam, 5 Dec): a bush planted inside a snow drift swapped in front of and behind it as the camera
+    moved: two solid things sharing the same ground have no right drawing order. Every round thing (bush, tree) or snow
+    clump whose ground overlaps another solid thing's, within `near` metres of the doors (one drift's own clumps and one
+    tree's stacked layers are one thing). The render refuses to start while any is left (the tools hold the limit)."""
+    F = [f for f in footprints() if abs(f[0] + f[1]) / 2 < near and abs(f[2] + f[3]) / 2 < near]
+    out = set()
+    for i, a in enumerate(F):
+        for b in F[i + 1:]:
+            if a[4] not in ('round thing', 'snow clump') and b[4] not in ('round thing', 'snow clump'): continue
+            if a[4] == b[4] == 'snow clump' or a[4] == 'ball' or b[4] == 'ball': continue
+            if a[4] == b[4] == 'round thing' and abs(a[0] + a[1] - b[0] - b[1]) < .01 and abs(a[2] + a[3] - b[2] - b[3]) < .01: continue
+            ox = min(a[1], b[1]) - max(a[0], b[0]); oz = min(a[3], b[3]) - max(a[2], b[2])
+            if ox > .05 and oz > .05:
+                out.add(f'SET: {a[4]} at x {(a[0] + a[1]) / 2:.1f}, z {(a[2] + a[3]) / 2:.1f} stands in {b[4]} at x {(b[0] + b[1]) / 2:.1f}, z {(b[2] + b[3]) / 2:.1f}')
+    return sorted(out)
 
 def clip_faults(people_at, times, r=0.3):
     """people_at(t) -> [(name, x, z)]. Every frame where a person's feet (a circle r metres) stand in a solid thing or in
