@@ -676,7 +676,10 @@ def _coach(img, cam, t, after_body, pose=None, no_hand=False):
     s = _setup()
     sp, j, x, y, kk, yaw = pose or _coach_pose(cam, t)
     if no_hand:
-        j = dict(j, hand={**j.get('hand', {}), HAND: 'none', OTHER: 'none'})
+        import dwpd_note as N
+        two = N.two_hands(cam, t)            # her other hand goes over the sheet only while it is on it (else it is
+        gone = {HAND: 'none', **({OTHER: 'none'} if two is not None and two[2] > 0.0 else {})}   # on the keys, behind the desk)
+        j = dict(j, hand={**j.get('hand', {}), **gone})
     j['mid'] = list(j.get('mid', [])) + [lambda p, j2, view: after_body()]
     return V.person(img, s['B'].Cam(1.0, 540, 960), x, y, kk, sp, t, yaw, j)
 

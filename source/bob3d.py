@@ -257,7 +257,26 @@ def seen_mask(img_size, cam, f, L, head_poly, face_uv):
     m = seen.astype(np.uint8) * 255
     o = max(1, int(round(sc * 0.008)))                  # no crumbs or hairline slivers
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * o + 1, 2 * o + 1)))
+    m = _fill_gaps(m)
     return m, x0, y0, S, hz
+
+
+GAP_SHARE = 0.08      # a hole inside the hair smaller than this share of its area is filled
+
+
+def _fill_gaps(m):
+    """No small holes inside the bob (DWP'd animatic 3, 47.5-48.0 s: her head tipped 30 in for the take, the skull's
+    depth beat the hair's at the crown and punched a hole, inked round as a stray patch on top of her hair). The
+    face's opening is never a hole (it runs out of the hair's bottom edge), so any small closed gap is a fault."""
+    cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    if hier is None:
+        return m
+    area = sum(cv2.contourArea(c) for c, h in zip(cs, hier[0]) if h[3] < 0) or 1.0
+    holes = [c for c, h in zip(cs, hier[0]) if h[3] >= 0 and cv2.contourArea(c) < GAP_SHARE * area]
+    if holes:
+        m = m.copy()
+        cv2.drawContours(m, holes, -1, 255, -1)
+    return m
 
 
 # ---------------------------------------------------------------------------------------------- draw

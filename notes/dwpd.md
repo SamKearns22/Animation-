@@ -27,6 +27,11 @@
 - **Chat 14, note 3 built:** Sam's take has no "wait" (no sound between "damaged." and "You have cookies?", 32.4-33.2
   s): read as that silent beat. The plea's rock ends with "damaged."; it sits up straight (0) in the beat, pleading arms
   sinking a bit; then 10 in on "cookies" (6 did not show at phone size). Told Sam the reading.
+- **Chat 14, hair patch fixed:** a hole in the solid bob's shape at the crown when her head tipped 30 in (the
+  skull's depth beat the hair's), inked round. Fixed in the tool: bob3d._fill_gaps fills any small closed gap inside
+  the hair (the face opening is never one). Seen gone at 47.6 and 47.85 s full size. Also fixed my own slip: her
+  other hand was lifted over the desk through the whole reach (a loose round hand on the desk edge); now only while
+  it is on the sheet.
 - **Next (chat 14, Build, Opus high):** the three notes above, the hair patch, animatic 4.
 - Animatic 3 (chat 13): animations/dwpd-animatic.mp4, sent. Shot 9 alone re-renders with
   `python3 source/dwpd.py final animations/drafts/dwpd-animatic.mp4 --small --reuse --redo 9` (12 min; a fresh
