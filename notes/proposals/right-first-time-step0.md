@@ -214,3 +214,36 @@ guards the curve tool).
   Next chat: Opus, high (step 1, limit 1, chat 3: the NEXT list above).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.08% of a week (2026-12-04)
+
+## State (4 Dec, step 1 limit 1, chat 3: the body hands its outline; far shoulder; side collar; ribbed band)
+- (1) The body hands its arms its own outline: limbs.hand_body(p, pts), called by each torso just BEFORE it draws
+  the body (body.plain_torso, views_c.torso_view three/side/back); limbs.fresh(p) at each drawing's start
+  (views_d._person, body._person_flat, lying_flat.draw). NEW FILMS ONLY (limbs.ONE_LINE): measured over the 68 kit
+  tests reaching it with the old way drawn and every difference recorded: the two agree everywhere except finished
+  films' own cast drawings (prepper_cast: a later big shape, 32 arms; ad_vanced_notice_cast and its lying bodies: an
+  arm the memory never joined, 14). So the memory search, limbs.BIG_ONLY and DRAW/NEXT STAY for films before today
+  (NOT retired; they retire with those films' live code). seam_after_many_shapes no longer exists (only a comment).
+- Found by looking first, then fixed (new films; each is a mistake, not a choice):
+  - Far shoulder, three-quarter: the far arm drawn behind poked a sliver past the shoulder, a doubled line 8.5 dots
+    against 4.5. hand_body trims a behind-arm's dots less than 1.6 line widths outside the body and not beside a part
+    that really stands out (limbs._trim_sliver; recorded in limbs.BEHIND). 15 poses checked old/new: hands untouched;
+    a 3-dot tick can remain where an arm emerges past the back (not visible at phone size). Kittest
+    far_shoulder_one_line_weight.
+  - Open collar from the side: no own drawing, the front one was wrapped round the neck (broken white strips, one at
+    the nape). people_parts.collar_side (people.NEW_ONLY); band and collar point drawn as ONE part (pen.part: the
+    first real use). Kittest open_collar_from_the_side (pieces: old 3, now 1).
+  - Ribbed band (item 3): from the side it stood above the curved hem with plain top below. people_famous._rib_band
+    cuts it from the handed body's downward-facing edges (sides and bottom are the body's own line; only the seam and
+    ribs drawn; ribs now upright). Kittest rib_band_is_the_hem (plain dots: old 2335, now 0).
+- Item (2), the three-quarter collar flap as one part: looked at full size (Huw, the journalist, front and both
+  three-quarters): no bleed; its inner lines are real edges (collar points over the shirt front), so pen.part does
+  not fit (as the arms). far_collar_flap_no_bleed stays (guards the shared-edge drawing). Nothing changed.
+- DWP'd: 20 frames, every shot, 0 dots different from the main line. Practice sheet (paper look):
+  notes/learn/one-part/shoulder-collar-band-old-left-new-right.png. Kit tests: 68 reached, 62 green; reds all marked
+  before (huw_closed_mouth_level, disgraced_animatic3_beats, shoulder_cap_seen); the 7 nearest re-run green after
+  the switch to new films only.
+- Handover (4 Dec): branches named, not merged (log, stamp or settings files only, or other live chats): as chat 2's
+  list. Cost about 8.0 USD, process work. Weekly allowance warning on: step finished, handed over.
+- NEXT (chat 4; Opus high): the rest of limit 1's list (Kemi's colour layer over a collar, belly lines and grey neck
+  box: pieces from an old body; seated legs views_b._r7_union; solid_seat PINHOLE; lashes 'lid'), one at a time,
+  looked at first; then the ONE backup check on the cast sheet (no ink inside a part, no part colour outside).
