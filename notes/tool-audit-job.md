@@ -39,22 +39,39 @@ Do not delete or move anything before Sam's Y on the plan. Posted films must sti
 Sam has an open question there: Y = build the refusal of the old seated legs now, then the torn top of the legs; N =
 just the legs. If the plan covers the refusal, say so to Sam.
 
-## Where things stand (chat 3 ends, 3 Dec; branch claude/tool-audit-chat3, also on the main line)
+## Where things stand (chat 4 ends, 4 Dec; NEWEST WORK ON BRANCH claude/tool-audit-chat4, NOT yet on the main line)
+- FIRST: merge claude/tool-audit-chat4 into the main line only once the red below is fixed.
 - Rules that bite next: 86, 13, 19.
-- Done (chat 3): stage 2 lifts (setparts, testpeople, seascape, fxsprites, flashes, audiokit.syllable_beats; limbs,
-  places, subtitles, lying, mounts, posted films' sound/ink/sea/fire/flashes); 11 old files + 2 cuts + 4 kit rows ->
-  store; 9 kittests. Every picture the same; last 5 ok; freeze count 20 -> 8; full kit tests: the same 15 fail as
-  before, no new one. Detail: findings, "Chat 3".
-- Next (chat 4, Opus high): Blessed bench + switches' old sides (bench tests -> saved pictures; Lost line to Sam),
-  patriots5_cast's jacket, catalogue tiles, kit tests' old subjects; then rest of B -> store; stage 3; guards.
-- Named, not this job: DWP'd's arm_faults stop (DWP'd chat's, by Sam's job order); the posted films' quick checks;
-  branches claude/dwpd-chat4-build claude/kit-test-marks claude/nice-goodall-jm95e6 claude/wizardly-fermi-27yl91
-  claude/optimistic-hopper-u0w6tg claude/r16-floor-all claude/r16-floor-deny claude/trusting-babbage-a1n892
-  claude/festive-archimedes-c2uemp claude/lucid-archimedes-z91suc claude/jolly-ramanujan-2lcl2o claude/upbeat-dirac-w16tn9.
-- Needs Sam: nothing. Sam 2 Dec: "restart this work at 3:30am" reminder lost in a restart (closed); "Continue" (closed).
-- Read: CLAUDE.md; job-packs "A tool job"; this file; findings "Chat 3" (last bullet: why each B file waits).
-- Open rule requests: Sam's last-5 change, into the rulebook with its check when the guards are built.
-- For Claude: kittests_store.old_film/fresh; import map: findings "Method"; lifts by ast closure of names.
+- Done (chat 4): the people kit has ONE way: the six old-or-new lists (and the load/crowds they steered) moved word
+  for word to source/people_before.py, loaded only by finished films' own files (Open Wounds, GTA, Milburn, Patriots 5,
+  Protest Tiers, Huwbris); the blessed and facetool casts now say woman/man; handover/toolhealth skip finished films by
+  people.old_cast. The Blessed bench (people/places/acting replicate, acting's Blessed side, _moves_same_as_blessed,
+  the catalogue's 'fx' recipes) -> store/source/kit_replicate.py; acting.BEFORE_MOVES_KIT -> store/source/acting_before.py.
+  places.picture and acting.picture draw with the kit alone; 33 finished-film catalogue tiles saved as pictures
+  (source/data/catalogue-tiles/). Bench tests hold the kit's own drawing (source/kitsaved.py, source/data/kit-saved/).
+  Kittest old_sides_only_for_finished_films. Freeze counts: kit files loading a film 8 -> 5; old films the people kit
+  reaches 35 -> 0 (baseline NOT lowered yet: freeze.py count --lower once merged).
+- Proof so far: finished films' casts load identically through people_before (all six); DWP'd sheet, seated test and
+  people sheet 0 pixels differ; the 122 tests reaching the change run before and after (48 min each): before 9 red,
+  after 11. Red on both sides: turned_heads_for_anyone, acting_at_milburn_standard, huw_closed_mouth_level,
+  disgraced_animatic3_beats, shoulder_cap_seen, + 3 known. New after: kit_people_never_generic (FIXED, not re-run),
+  people_from_a_description (Walliams' test-only head has no back: FIXED, not re-run), moves_from_the_acting_list
+  (push and tvroom differ from the held moves in the long run: check it alone and in a fresh process
+  (kittests_store.fresh); if the held copy is wrong, remake it with kitsaved.py make moves). Red before only:
+  places_from_a_description (the old bench test, replaced). Last-5 freeze check NOT run this chat (one-route-kit chat 6:
+  saved copies cannot move with this change); run it once before merging.
+- Next (chat 5, Opus high): fix the moves red; re-run the 3 tests; merge to the main line; lower the freeze baseline;
+  send Sam the Lost line below; then patriots5_cast's jacket, the kit tests' old-film subjects
+  (kittests_store.old_film()), acting.FILMS' hosts for Milburn/Open Wounds/Huwbris into their films' own files, the
+  rest of list B -> store; stage 3; the guards. Other old-or-new lists seen, not this job's: hair3d.BEFORE_SOLID_HAIR
+  (Huang chat, 3 Dec), kitchecks.SAME_BEFORE.
+- Lost line for Sam (not sent yet): "Lost: the check that the shared drawing tools redraw the old film Blessed's frames
+  exactly; they are now held to their own saved drawing of the same people, places and moves."
+- Named, not this job: DWP'd's arm_faults stop; the start list's log-only branches; claude/right-first-time-limit2-chat6
+  (another chat's).
+- Needs Sam: nothing.
+- Read: CLAUDE.md; job-packs "A tool job"; this file; findings "Method", "Chat 3".
+- For Claude: the moves test uses rough.draft_side; kitsaved.moves_apart worst 99 = a non-number differs.
 
 ## The first plan (sent 2 Dec, REPLACED by the store plan above)
   1 Y one "replaced by" register (old -> new, date, films allowed the old way), read by every finder (0.5%).
