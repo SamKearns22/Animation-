@@ -24,3 +24,6 @@ Y
 ### 2026-12-04T13:15:21
 There are also popping issues with the decorations over the door. Sometimes they are in front of the door, sometimes they are behind the door. Also, the door doesn't lead anywhere, it doesn't lead into an entranceway, which it should do. It should lead into the entranceway as depicted in the references of him coming back as CEO, because it happened in that lobby, so you can see it clearly. So if the decorations are hanging on the door, they need to obviously move with the door when the door is pushed open, and the space behind needs to be revealed.
 
+### 2026-12-04T13:21:53
+open a new chat to begin work on the next section of film.
+
