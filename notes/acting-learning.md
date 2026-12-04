@@ -4,6 +4,7 @@ Kind: practice. The job: notes/acting-learning-handover.md. Results: notes/learn
 and the face-part test).
 
 ## Where things stand
+- **JOB DONE (Sam, 4 Dec, chat 10):** the passed set is in the shared kit and automatic for every film after DWP'd (README chat 10; guides/acting-set.md); full kit check run (Detail below). First real use: the next film (Sam dropped the DWP'd coach). No next chat needed. Lucia's brow test left as is (Sam: don't mind).
 - **Rules that bite next:** 30 (a note given before: find why the first fix failed), 87, 89.
 - **Done:** chats 1-8 (README). Chat 9: a far smirk swells the far cheek; side-on worried and cross brows slant
   (README "Chat 9"). Sent: out/far-cheek-smirk9.png, out/side-brows9.png.
