@@ -12,3 +12,6 @@ I want to bring Jensen and the dancers up closer still, or the camera can sweep 
 ### 2026-12-04T12:53:50
 as well as the list you've provided detailing of the NVIDIA building and doorway pop in as we approach as well. So make sure that you include those in your analysis. Otherwise, proceed with your plan, and if needs be, once you're done, watch it frame by frame so that you can confirm the consistency of everything throughout.
 
+### 2026-12-04T12:55:25
+That hat that you're showing up there looks really, really terrible. It looks like a massive red lump, and that's not. Yeah, it doesn't look good. Consider what you need to learn in order to make that look appropriate.
+
