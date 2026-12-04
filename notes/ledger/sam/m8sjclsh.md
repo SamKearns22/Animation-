@@ -15,3 +15,6 @@ as well as the list you've provided detailing of the NVIDIA building and doorway
 ### 2026-12-04T12:55:25
 That hat that you're showing up there looks really, really terrible. It looks like a massive red lump, and that's not. Yeah, it doesn't look good. Consider what you need to learn in order to make that look appropriate.
 
+### 2026-12-04T13:00:00
+There's a big stray line on your hat. Again, it's not quite right in proportions, and I feel like you might need to study people wearing Christmas hats, because it's just not correct still.
+
