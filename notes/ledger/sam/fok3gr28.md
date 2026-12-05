@@ -7,3 +7,8 @@ Let's zoom in a bit on Jensen during scene 2 and let's make sure scene 3 has the
 
 Gosh my singing is terrible
 
+### 2026-12-05T15:02:43
+Shot 2
+
+2. Y but please make his expressions more fluid as they move, and make sure his arms at on the table and he's really pleased with himself
+
