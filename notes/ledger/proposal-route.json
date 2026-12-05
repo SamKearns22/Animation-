@@ -26889,65 +26889,67 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.66,
+   "cost": 1.04,
    "src": "estimate",
    "sid": "session_01J1JB7VXsvFjcUQUeA27drj",
-   "steps": 89,
-   "hist_k": 163,
+   "steps": 132,
+   "hist_k": 218,
    "kinds": {
-    "tool search": 37.5,
-    "pictures": 1.8,
-    "app tools (chats, files sent)": 2.5,
-    "running checks and tools": 4.4,
-    "Claude's words (thinking and writing)": 35.6,
-    "start-up reading": 17.7,
-    "messages and reminders": 0.6
+    "tool search": 37.1,
+    "renders": 1.1,
+    "pictures": 2.6,
+    "app tools (chats, files sent)": 1.8,
+    "running checks and tools": 2.8,
+    "Claude's words (thinking and writing)": 38.1,
+    "start-up reading": 15.8,
+    "messages and reminders": 0.8
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 74,
+    "tool search": 110,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 0,
-    "pictures": 4,
-    "other": 8
+    "renders": 1,
+    "pictures": 8,
+    "other": 9
    },
    "split": {
-    "usd": 2.4089,
-    "total": 2.4089,
+    "usd": 3.7922,
+    "total": 3.7922,
     "floor_k": 45,
     "blocks": {
-     "Claude's words": 32.0,
-     "start-up floor": 24.4,
-     "carried history": 24.0,
-     "new writes": 19.6
+     "carried history": 31.5,
+     "Claude's words": 29.6,
+     "start-up floor": 20.7,
+     "new writes": 18.2
     },
     "origins": {
-     "Claude's words": 49.2,
-     "start-up floor": 24.4,
-     "result: tool search": 23.4,
-     "result: pictures": 1.9,
-     "messages and reminders": 0.8,
-     "result: other": 0.2
+     "Claude's words": 49.9,
+     "result: tool search": 24.8,
+     "start-up floor": 20.7,
+     "result: pictures": 3.3,
+     "messages and reminders": 1.0,
+     "result: other": 0.3
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 24.4,
-     "writing code": 23.5,
-     "thinking": 12.4,
-     "reading notes": 11.2,
-     "commands": 10.6,
-     "reading kit code": 9.9,
+     "writing code": 23.1,
+     "start-up reading (rules, tools, first files)": 20.7,
+     "thinking": 13.9,
+     "reading kit code": 11.4,
+     "reading notes": 11.0,
+     "commands": 9.9,
+     "looking at pictures": 3.3,
      "messages to Sam": 2.6,
-     "looking at pictures": 1.9,
      "reading guides": 0.8,
-     "running checks and tools": 0.5,
-     "git and saving": 0.4,
+     "running checks and tools": 0.7,
+     "writing notes": 0.5,
      "our hooks (start-up, checks after each step)": 0.4,
+     "git and saving": 0.4,
+     "renders": 0.4,
      "small shell commands (listing, moving, copying)": 0.3,
-     "renders": 0.3,
-     "the app's notices and reminders": 0.2,
-     "background-job notices": 0.1,
+     "the app's notices and reminders": 0.3,
+     "background-job notices": 0.3,
      "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
@@ -26960,35 +26962,35 @@
      [
       "notes/proposals/right-first-time-step0.md",
       6.3,
-      0.0765
+      0.1036
      ],
      [
       "story/right-first-time-page-shared.md",
       3.1,
-      0.0378
+      0.051
      ],
      [
       "source/views_b.py",
       1.4,
-      0.0157
+      0.0217
      ],
      [
       "source/burnham_b.py",
       1.1,
-      0.0123
+      0.0171
      ],
      [
       "notes/proposals/right-first-time.md",
       0.9,
-      0.0107
+      0.0144
      ],
      [
       "notes/ledger/sam/uea27drj.md",
       0.9,
-      0.0107
+      0.0144
      ]
     ],
-    "base_pct": 16.8
+    "base_pct": 15.8
    },
    "search": {
     "show": 0,
@@ -26996,19 +26998,19 @@
      "no show": 0
     },
     "other": {
-     "shared:plainwords.py": 4,
-     "other": 15,
-     "film notes": 8,
+     "shared:plainwords.py": 6,
+     "other": 23,
+     "film notes": 11,
      "guides": 1,
      "shared:figure.py": 2,
      "shared:limbs.py": 1,
      "shared:hands.py": 1,
-     "shared:views_b.py": 1,
+     "shared:views_b.py": 3,
      "shared:body.py": 3,
      "shared:burnham_b.py": 1,
-     "shared:kittests.py": 6,
+     "shared:kittests.py": 8,
      "shared:pounce.py": 2,
-     "shared:kittests_proposals.py": 2,
+     "shared:kittests_proposals.py": 4,
      "shared:moves.py": 3,
      "shared:lying_c.py": 1,
      "shared:views.py": 1,
@@ -27018,19 +27020,22 @@
      "shared:people_parts.py": 1,
      "shared:kittests_drawing.py": 1,
      "shared:onepart.py": 1,
-     "shared:preflight.py": 3,
+     "shared:preflight.py": 4,
      "shared:tiktok_overlay.py": 1,
      "shared:kittests_faces.py": 1,
      "shared:cover.py": 1,
      "shared:actcheck.py": 1,
      "shared:appsafe.py": 2,
      "shared:finish.py": 1,
-     "shared:places_rooms.py": 1,
+     "shared:places_rooms.py": 8,
      "shared:levelcheck.py": 1,
      "shared:huangderful.py": 1,
      "shared:places.py": 1,
      "shared:lightcheck.py": 1,
-     "shared:house_look.py": 1
+     "shared:house_look.py": 1,
+     "shared:people.py": 2,
+     "shared:audit.py": 5,
+     "shared:touching.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -27700,6 +27705,330 @@
       "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
       "",
       31
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A notes source && git commit -q -m \"Wolf top",
+      "",
+      87
+     ],
+     [
+      87,
+      "other",
+      "shared:places_rooms.py",
+      "source/patriots5*.py source/places_rooms.py source/sets.py",
+      "spread\\|BAR_GAP\\|bar_gap\\|def bars",
+      "",
+      1634
+     ],
+     [
+      88,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/patriots5*.py",
+      "bar spread",
+      "",
+      5081
+     ],
+     [
+      89,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py source/places_rooms.py",
+      "NEW_ONLY\\|BEFORE_ONE_LINE\\b",
+      "",
+      1835
+     ],
+     [
+      90,
+      "other",
+      "other",
+      "",
+      "grated window",
+      "",
+      701
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "grated window",
+      "",
+      129
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "/home/user/Animation-/source",
+      "grated",
+      "",
+      405
+     ],
+     [
+      93,
+      "other",
+      "film notes",
+      "story/patriots5-places.txt",
+      "grated window",
+      "",
+      6570
+     ],
+     [
+      94,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/cover.py source/places.py",
+      "a\\['bars'\\]\\|bar_x(\\|'bars'",
+      "",
+      1320
+     ],
+     [
+      95,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "python3 - <<'EOF' s = open('source/places_rooms.py').read() old = s[s.index(\"def",
+      "",
+      753
+     ],
+     [
+      96,
+      "other",
+      "shared:places_rooms.py",
+      "story/patriots5-places.txt source/places_rooms.py",
+      "^moonbeam",
+      "",
+      2095
+     ],
+     [
+      97,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py story/patriots5-places.txt",
+      "face gap 0",
+      "",
+      258
+     ],
+     [
+      98,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py source/kittests_proposals.py source/kittests.py",
+      "return max(1, min(nb",
+      "",
+      373
+     ],
+     [
+      99,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 300 python3 source/kittests.py bars_leave_a_face_between_them 2>&1 | hea",
+      "",
+      380
+     ],
+     [
+      100,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "sed -i \"s/!= \\[-0.4, 0.4\\]/!= [-0.2, 0.2]/; s/two bars at +-0.4 spread 2/two bar",
+      "",
+      366
+     ],
+     [
+      101,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 300 python3 source/kittests.py window_seen_through 2>&1 | head -5 | cut ",
+      "",
+      702
+     ],
+     [
+      102,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' - (5 Dec, Sam's Y to qu",
+      "",
+      40
+     ],
+     [
+      103,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/d.txt <<'EOF' 1: done \u2013 prison bars now always leave a gap at least a",
+      "",
+      16
+     ],
+     [
+      104,
+      "other",
+      "shared:preflight.py",
+      "notes/archive/brexit-is-done-notes.md notes/brexit-is-done.md source/preflight.p",
+      "^| 15 ",
+      "",
+      600
+     ],
+     [
+      105,
+      "other",
+      "shared:audit.py",
+      "notes/archive/brexit-is-done-notes.md source/audit.py",
+      "def pops\\|def pop_ins\\|doorway",
+      "",
+      454
+     ],
+     [
+      106,
+      "other",
+      "shared:audit.py",
+      "source/*.py source/audit.py source/collisions.py",
+      "pop-in\\|pops",
+      "",
+      358
+     ],
+     [
+      107,
+      "other",
+      "shared:audit.py",
+      "source/audit.py",
+      "sed -n 235,300p source/audit.py | cut -c1-180; sed -n 387,440p source/audit.py |",
+      "",
+      6441
+     ],
+     [
+      108,
+      "other",
+      "shared:audit.py",
+      "source/audit.py",
+      "inside",
+      "",
+      773
+     ],
+     [
+      109,
+      "other",
+      "shared:audit.py",
+      "source/audit.py",
+      "sed -n 1,30p source/audit.py | cut -c1-170 | tail -22; (timeout 280 python3 sour",
+      "",
+      2125
+     ],
+     [
+      110,
+      "other",
+      "shared:people.py",
+      "source/people.py source/huangderful.py",
+      "^def load\\|^def cast\\|^CAST\\|def roster",
+      "",
+      105
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "notes/learn/arms-newcast",
+      "mkdir -p notes/learn/arms-newcast && python3 - <<'EOF' 2>&1 | tail -6 import sys",
+      "",
+      83
+     ],
+     [
+      112,
+      "other",
+      "shared:touching.py",
+      "source/touching.py",
+      "^def spread\\|^def thing_spot\\|^def reach\\b\\|^def reach(",
+      "",
+      1732
+     ],
+     [
+      113,
+      "other",
+      "shared:touching.py",
+      "source/touching.py",
+      "^def \\|^class ",
+      "",
+      3640
+     ],
+     [
+      114,
+      "other",
+      "other",
+      "notes/learn/arms-newcast/arms-full.png notes/learn/arms-newcast/arms-phone.png",
+      "python3 - <<'EOF' 2>&1 | tail -6 import sys; sys.path.insert(0,'source') import ",
+      "",
+      8
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "notes/learn/arms-newcast/arms-full.png notes/learn/arms-newcast/arms-phone.png",
+      "python3 - <<'EOF' 2>&1 | tail -6 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "notes/learn/arms-newcast/mei-sleeve-zoom.png",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      138
+     ],
+     [
+      120,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/body.py",
+      "def line",
+      "",
+      346
+     ],
+     [
+      121,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py notes/learn/arms-newcast/mei-sleeve-after.png",
+      "p.line(quad",
+      "",
+      89
+     ],
+     [
+      124,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "python3 - <<'EOF' k = open('source/kittests_proposals.py').read() k = k.replace(",
+      "",
+      223
+     ],
+     [
+      125,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/learn/arms-newcast/",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' - (5 Dec) Arms looked a",
+      "",
+      40
+     ],
+     [
+      127,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/d.txt <<'EOF' Two pictures sent: the new film's cast in five arm pose",
+      "",
+      16
      ]
     ]
    },
