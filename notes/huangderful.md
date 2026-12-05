@@ -153,4 +153,4 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 26.69% of a week (2026-12-05)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 26.77% of a week (2026-12-05)
