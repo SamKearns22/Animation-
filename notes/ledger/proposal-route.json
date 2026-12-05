@@ -29687,6 +29687,174 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "11a6aef5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.1,
+   "src": "estimate",
+   "sid": "session_01J1JB7VGYBy5kVi3uATHf1F",
+   "steps": 9,
+   "hist_k": 64,
+   "kinds": {
+    "tool search": 11.9,
+    "renders": 9.2,
+    "reading notes": 8.7,
+    "start-up reading": 48.3,
+    "Claude's words (thinking and writing)": 21.5,
+    "messages and reminders": 0.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.3678,
+    "total": 0.3678,
+    "floor_k": 40,
+    "blocks": {
+     "start-up floor": 53.4,
+     "new writes": 25.5,
+     "Claude's words": 19.4,
+     "carried history": 1.8
+    },
+    "origins": {
+     "start-up floor": 53.4,
+     "Claude's words": 23.8,
+     "result: other": 13.1,
+     "result: tool search": 9.1,
+     "messages and reminders": 0.4,
+     "result: renders": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 53.4,
+     "reading notes": 20.6,
+     "thinking": 8.3,
+     "commands": 6.7,
+     "writing code": 4.7,
+     "messages to Sam": 4.0,
+     "reading kit code": 1.5,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "renders": 0.2,
+     "reading guides": 0.1,
+     "reading files outside the project (scratch, logs)": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 40,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/next-jobs.md",
+      7.2,
+      0.0309
+     ],
+     [
+      "notes/r16-startup-trim.md",
+      0.5,
+      0.0023
+     ],
+     [
+      "notes/r7.md",
+      0.5,
+      0.0023
+     ]
+    ],
+    "base_pct": 8.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 2,
+     "guides": 1,
+     "film notes": 4
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "reserve job|reserve-job|Reserve job|reserve list|Reserve",
+      "",
+      153
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/*.md",
+      "reserve",
+      "",
+      161
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "reserve",
+      "",
+      2239
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/check-audit.md notes/acting-learning.md notes/proposal-",
+      "reserve",
+      "",
+      8854
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/r7.md notes/r16-startup-trim.md notes/proposals/womans-build.md notes/prop",
+      "kittests|toolhealth|hook|beat|r13|modelguard",
+      "",
+      2120
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md notes/r7.md notes/proposals/front-on-focus/retirement-",
+      "half-turn\\|front-on",
+      "",
+      4381
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "guides/*.md source/*toolhealth* source/*outputcap* .claude/settings.json source/",
+      "beat sheet",
+      "",
+      445
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
