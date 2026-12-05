@@ -1,0 +1,40 @@
+diff --git a/source/body.py b/source/body.py
+index 7ec3a78ef..e0ff40587 100644
+--- a/source/body.py
++++ b/source/body.py
+@@ -570,9 +570,23 @@ def head(img, p, sp, t, hx, hy):
+     f = HEADS.get(sp.get('who'))
+     if f is None:
+         borrowed_head_refused(sp)
++        stand_in_refused(sp)
+     return f(img, p, sp, t, hx, hy) if f else tilted(plain_head)(img, p, sp, t, hx, hy)
+ 
+ 
++def stand_in_refused(sp, view='front'):
++    """Huang-derful note 40 (Sam, 5 Dec: "we don't create any characters with that old plain stand-in code anymore
++    ... I was hoping that the ability for you to even access that type of character creation had been removed and
++    archived"): the plain stand-in head (plain_head, views' plain_head_view) draws only a tool's own grey test
++    figure that says so (sp['stand_in'] = True). Any other person reaching it is refused: hang their own head (the
++    people kit: people.install; an older film's cast: traitors_cast.hang). Finished films draw from their saved
++    copies (freeze.py), so none needs it. Kittest stand_in_fenced."""
++    if not sp.get('stand_in'):
++        raise RuntimeError(f"{sp.get('name') or sp.get('who') or 'someone'} ({view}): would be drawn with the old "
++                           f"plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install, or "
++                           f"traitors_cast.hang for an older film's cast)")
++
++
+ def borrowed_head_refused(sp):
+     """Note 39 (Huang-derful, 5 Dec; Sam: "we have a perfectly good Trump model from Mid-Terminal"): a person with
+     their own head in an older film's cast (traitors_cast.HEADS: Trump, Satan, Vance...) but not hung on this engine
+diff --git a/source/views_d.py b/source/views_d.py
+index 3fa66b433..79f61633f 100644
+--- a/source/views_d.py
++++ b/source/views_d.py
+@@ -75,6 +75,7 @@ def plain_head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
+     same design (hair kind and colour, beard kind, eyes, brows, nose, glasses, mouth shapes)."""
+     if view == 'front':
+         return B.head(img, p, sp, t, hx, hy)
++    B.stand_in_refused(sp, view)                 # note 40 (Sam, 5 Dec): the turned stand-in head, retired too
+     hw, hh, skin = sp.get('hw', 72), sp.get('hh', 90), sp['skin']
+     c, side_c, kind, length = _hair(sp)
+     bc = sp.get('brow_c', B.dk(c, 0.8))

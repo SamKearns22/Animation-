@@ -1,0 +1,19 @@
+FAIL hands_round_the_head: crashed: Loader (three_back): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.
+FAIL hands_in_sleeves: crashed: Patriot (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install,
+FAIL looks_at_the_shot_camera: crashed: Loader (three): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.i
+FAIL head_turns_its_own_way: crashed: Gunner (side): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.inst
+FAIL every_face_has_a_mouth: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.inst
+FAIL shoulder_seam_caught: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.instal
+FAIL held_prop_touches: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install, 
+FAIL held_over_or_behind_the_head: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (peopl
+FAIL lying_and_pose_checks: crashed: Model (back): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.instal
+FAIL famous_face_size: crashed: Gunner (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install, 
+FAIL copies_in_a_group: crashed: ICE officer 1 (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.i
+FAIL huw_closed_mouth_level: 19.6: ends 27.5 px apart, upright ink 40 px; 32.4: no mouth found
+FAIL disgraced_animatic3_beats: N5: the first line is not Sam's new words; N8: no gesture towards Huw on "you"
+FAIL body_check_shot4_v4: crashed: Model (three_back): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.in
+FAIL body_check_curled_v4: crashed: Model (back): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install
+FAIL body_check_back_view: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.instal
+FAIL named_lines_shared_inputs_milburn: blind lines left 3 (named and expected: 3); voice lines with no film hand-over 2 (0 raw reads); kit faults []; inputs ha
+FAIL checks_read_what_is_meant: crashed: Model (front): would be drawn with the old plain stand-in head (retired, Sam 5 Dec): give them their own head (people.i
+FAIL shoulder_cap_seen: old: [('L', 'cap'), ('L', 'seam')]; memory fixed only: []; now: clean
