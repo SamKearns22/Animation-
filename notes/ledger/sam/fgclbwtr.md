@@ -11,3 +11,6 @@ Do these one at a time, in this order, and look at each at full and phone size:
 5. Get the start-of-film tests under 15 minutes (about 71 now).
 Finished films must not change by a single dot. Record costs under right-first-time as process work, not another job.
 
+### 2026-12-05T09:16:33
+Do you think it's necessary to do this work on Opus High? Quite expensive.
+
