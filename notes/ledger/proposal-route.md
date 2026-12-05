@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 2.5% of a week; spent 174.05% (+171.55); 88 chats, 0 rounds, 2 notes, 0 repeated.**
+**Estimate 2.5% of a week; spent 174.3% (+171.80); 88 chats, 0 rounds, 2 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
@@ -95,7 +95,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-04 | c58358e6 | est | opus | auto |  | 0.57 |  | 0 | 0 |
 | 2026-12-04 | a3ad5d6b | est | sonnet | auto |  | 0.39 |  | 0 | 0 |
 | 2026-12-05 | de0193ea | est | sonnet | auto |  | 1.04 |  | 0 | 0 |
-| 2026-12-05 | 9e5519f4 | est | opus | auto |  | 2.41 |  | 0 | 0 |
+| 2026-12-05 | 9e5519f4 | est | opus | auto |  | 2.66 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-11-16 83ccf353 (auto): 18 steps, history 141k at the end; other 60.5%, page.py 26.5%, tool search 13%
@@ -171,7 +171,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-04 c58358e6 (auto): 40 steps, history 105k at the end; memory lapses (re-paying for the whole chat after a gap) 26.8%, tool search 25.2%, Claude's words (thinking and writing) 24.1%, start-up reading 17.7%, messages and reminders 2.5%, renders 2%, git and saving 0.8%, reading chat records 0.5%, app tools (chats, files sent) 0.4%, tool lookups 0.2%
 - 2026-12-04 a3ad5d6b (auto): 58 steps, history 127k at the end; Claude's words (thinking and writing) 30.1%, tool search 28.7%, start-up reading 21.6%, pictures 11.4%, renders 2.7%, whole-file .py read 2.4%, reading kit code 1.9%, messages and reminders 0.9%, running checks and tools 0.1%
 - 2026-12-05 de0193ea (auto): 132 steps, history 218k at the end; Claude's words (thinking and writing) 38.1%, tool search 37.1%, start-up reading 15.8%, running checks and tools 2.8%, pictures 2.6%, app tools (chats, files sent) 1.8%, renders 1.1%, messages and reminders 0.8%
-- 2026-12-05 9e5519f4 (auto): 147 steps, history 274k at the end; Claude's words (thinking and writing) 37.7%, tool search 31.1%, start-up reading 13%, pictures 7.8%, edit results 3.5%, running checks and tools 2%, small shell commands (listing, moving, copying) 1.5%, renders 1.4%, page.py 0.7%, messages and reminders 0.7%, whole-file .py read 0.4%, reading chat records 0.1%
+- 2026-12-05 9e5519f4 (auto): 161 steps, history 285k at the end; Claude's words (thinking and writing) 38.5%, tool search 30.5%, start-up reading 13.1%, pictures 7.7%, edit results 3.1%, running checks and tools 1.9%, small shell commands (listing, moving, copying) 1.4%, renders 1.3%, messages and reminders 0.9%, page.py 0.7%, whole-file .py read 0.4%, reading chat records 0.2%, app tools (chats, files sent) 0.2%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-11-19 3a437266 (auto): Claude's words 33%, start-up floor 30.8%, new writes 20.8%, carried history 15.3%. Biggest origins: Claude's words 49.3%, start-up floor 30.8%, result: tool search 16.2%. Leftover 0%
@@ -222,7 +222,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-04 c58358e6 (auto): new writes 53.7%, start-up floor 19.6%, Claude's words 18.9%, carried history 7.9%. Biggest origins: cache re-write 29.7%, Claude's words 26.7%, start-up floor 19.6%. Leftover 0%
 - 2026-12-04 a3ad5d6b (auto): start-up floor 28.2%, Claude's words 27.9%, new writes 24.3%, carried history 19.5%. Biggest origins: Claude's words 39.3%, start-up floor 28.2%, result: tool search 23.7%. Leftover 0%
 - 2026-12-05 de0193ea (auto): carried history 31.5%, Claude's words 29.6%, start-up floor 20.7%, new writes 18.2%. Biggest origins: Claude's words 49.9%, result: tool search 24.8%, start-up floor 20.7%. Leftover 0%
-- 2026-12-05 9e5519f4 (auto): carried history 36.6%, Claude's words 26.1%, new writes 21.2%, start-up floor 16%. Biggest origins: Claude's words 46.3%, result: tool search 27.6%, start-up floor 16%. Leftover 0%
+- 2026-12-05 9e5519f4 (auto): carried history 39.4%, Claude's words 24.9%, new writes 20.1%, start-up floor 15.6%. Biggest origins: Claude's words 45.8%, result: tool search 27.9%, start-up floor 15.6%. Leftover 0%
 
 ## Starting each chat
 A new chat's start and re-learning cost 8% of the film (13.99% of a week over 49 chats: start 13.54, re-learning 0.45; 0.29% a chat; step-1 context re-read is 21% of a chat on average).
