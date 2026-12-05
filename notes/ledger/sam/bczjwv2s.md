@@ -10,3 +10,6 @@ Please make sure crowd characters have the same colour facial hair to their head
 ### 2026-12-05T22:37:20
 Don't render until beards/hair fixed. How many men's styles in our kit?
 
+### 2026-12-05T22:39:07
+Build three more common styles for men that would appear in a professional environment. Once built and functional, vary the hair in this crowd, ensure facial hair matches in colour, space the crowd out a bit more reasonably and then render.
+
