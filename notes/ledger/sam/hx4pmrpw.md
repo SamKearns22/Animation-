@@ -9,3 +9,6 @@ I think in this particular shot we only need him front on, so we can work on his
 ### 2026-12-05T10:13:39
 I'd love to get an animatic on this film when you're ready.
 
+### 2026-12-05T10:23:10
+Please get started on the animatic.
+
