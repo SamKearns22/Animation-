@@ -851,6 +851,78 @@ def fall(sp, t, t0, span=0.85):
     return j, t >= t0 + 0.85
 
 
+THROW_DELAY = 0.05          # s: the feet hold the floor a moment before the hit sweeps them out
+THROW_SETTLE = 0.3          # s after the back lands: the legs drop to the floor, the arms come to rest
+
+
+def throw_times(height_m=1.75):
+    """(t_land, t_down) after the hit for a hard throw backwards: the hips drop from standing (0.73 m for a 1.75 m
+    person) to the floor (0.09 m) under gravity once the feet are swept (THROW_DELAY), never quicker; lying still
+    THROW_SETTLE later."""
+    k = height_m / 1.75
+    drop = (928 - HIP_Y_ - 60) * V.M_PER_UNIT * k
+    land = THROW_DELAY + math.sqrt(2 * drop / 9.81)
+    return land, land + THROW_SETTLE
+
+
+HIP_Y_ = 450.0
+
+
+def thrown(sp, t, t0, height_m=None):
+    """Thrown hard onto the back by a heavy hit to the chest (a wolf's leap, a tackle, a flying kick: pounce.Fall
+    chooses it; Right first time, cause and effect, 5 Dec: the old fall squats first, which reads as a man sitting
+    down, not a man knocked off his feet). Not staged like moves.fall (a collapse, legs going: right for a knock-out):
+      the trunk is shoved back at once (the hit turns him about his feet), the head and arms lag (they fly forward
+      towards the hit); the feet are swept forward and up, never through the floor (the hips fall under gravity, so
+      the legs must swing out as they drop); the hips land first (t_land, never quicker than gravity), the back flat
+      a moment later, the legs still up, then dropping (THROW_SETTLE); arms flung out to the sides.
+    Returns (pose, on_floor). Best seen side on. Ends on moves.fall's own lying pose (no pop into lying.py)."""
+    h_m = height_m or sp.get('height', 1.75)
+    land, down = throw_times(h_m)
+    u = t - t0
+    j = V.standing(sp)
+    if u <= 0:
+        return j, False
+    g_units = 9.81 / (V.M_PER_UNIT * h_m / 1.75)             # gravity in person units a second squared
+    h0, h_floor = 928 - HIP_Y_, 60.0                           # hip height above the soles' floor, standing and lying
+    du = max(0.0, u - THROW_DELAY)
+    h = max(h_floor, h0 - 0.5 * g_units * du * du)
+    s = min(1.0, u / land)
+    trunk = 80.0 * (0.45 * s + 0.55 * s * s)                   # degrees back: quick at once (the shove), then gravity
+    after = max(0.0, u - land)
+    k_set = min(1.0, after / THROW_SETTLE)
+    shin = (V.ANKLE_Y - HIP_Y_)                                # hip to ankle, a straight leg
+    bend = 40.0 * math.sin(math.pi * min(1.0, u / (land + 0.15)))   # knees fold in the air, straighten on landing
+    reach = shin * math.cos(math.radians(bend) / 2.0)
+    floor_ok = math.degrees(math.acos(max(-1.0, min(1.0, (h - (928 - V.ANKLE_Y)) / reach))))
+    UP = 106.0                                                 # the legs swept past level as the hips land: feet up
+    if after <= 0:                                             # the feet leave the floor (knocked out from under him)
+        leg = max(UP * (0.3 * s + 0.7 * s * s), floor_ok + 14.0 * math.sin(math.pi * min(1.0, 2 * s)))
+    else:                                                      # rise a little more, then drop flat (the legs' weight)
+        bump = 8.0 * math.sin(math.pi * min(1.0, after / (THROW_SETTLE * 0.5)))
+        leg = UP + bump * (after < THROW_SETTLE * 0.5) + (86.0 - UP) * ease(k_set)
+    if after <= 0:                                             # in the air the feet never go through the floor (lying,
+        leg = max(leg, floor_ok)                               # the heel rests a little lower: moves.fall's own lie)
+    j['bob'] = (h0 - h)
+    j['lean'] = -trunk
+    a = math.radians(leg)
+    for side, sg in (('L', -1), ('R', 1)):
+        lag = 1.0 if side == 'L' else 0.92                       # the two legs never move as one
+        aa = math.radians(max(leg * lag, floor_ok)) if after <= 0 else a
+        j['foot' + side] = (sg * 70, HIP_Y_ + reach * math.cos(aa), reach * math.sin(aa) + 6.0 * (1 - s))
+        j['knee_pole' + side] = (0.1 * sg, -0.2, 1.0)
+    j['head_lean'] = 18.0 * math.sin(math.pi * min(1.0, u / (land + 0.1)))   # the head lags: chin towards the chest
+    fl = math.sin(math.pi * min(1.0, u / (land + 0.05)))      # arms fly forward towards the hit, then out on landing
+    sw = sp.get('shoulders', 150)
+    for side, sg in (('L', -1), ('R', 1)):
+        fwd = (sg * (sw + 40), 150.0 - 40.0 * fl, 120.0 + 260.0 * fl)
+        out = (sg * 260, 300.0, -40.0)
+        k = ease(min(1.0, after / (THROW_SETTLE * 0.8))) if after > 0 else 0.0
+        tgt = tuple(fa + (oa - fa) * k for fa, oa in zip(fwd, out))
+        V.arm_to(j, side, tgt, 'out' if k > 0.5 else 'down', 'palm')
+    return j, u >= down
+
+
 # ------------------------------------------------------------------------------------------------ cars
 def driving(sp, t, steer=0.0):
     """Seated at the wheel, hands at ten to two, small steering moves; the film draws the car and slides the world."""

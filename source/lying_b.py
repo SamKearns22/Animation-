@@ -104,22 +104,22 @@ def parts(k, sp):
     fh = np.array([hx, k['hup'], k['hfwd']])
     hw, hh = sp.get('hw', 72) * M, sp.get('hh', 90) * M
     out.append(Part('head', ELL, k['head'], axes=fh, radii=(hw, hh, hw * 1.08), mat='head', group=2))
-    if V._hair(sp)[2] not in ('long', 'bald'):         # short hair: a crown of hair over the top and back of the
+    if _hair3(sp)[2] not in ('long', 'bald'):         # short hair: a crown of hair over the top and back of the
         out.append(Part('hair', ELL, k['head'] + k['hup'] * hh * 0.2 - k['hfwd'] * hw * 0.14, axes=fh,
                         radii=(hw * 1.04, hh * 0.86, hw * 1.0), mat='hair', group=0))   # head (the face stays clear)
-    if V._hair(sp)[2] != 'long':
+    if _hair3(sp)[2] != 'long':
         for sg in (-1, 1):
             out.append(Part('ear', ELL, k['head'] + hx * sg * hw * 0.96 + k['hfwd'] * 0.0, axes=fh,
                             radii=(0.014, 0.033, 0.022), mat='skin', group=0))
     elif k['hfwd'][1] > 0.55:                            # long hair, face up: spread on the floor round the head
-        ln = V._hair(sp)[3] * M
+        ln = _hair3(sp)[3] * M
         a_, b_ = _unit(hx * _v(1, 0, 1)), _unit(k['hup'] * _v(1, 0, 1))
         floor = k['head'][1] - hw * 1.08 * k['hfwd'][1]
         c_ = _v(k['head'][0], floor + 0.022, k['head'][2]) + b_ * 0.03
         out.append(Part('hair', ELL, c_, axes=np.array([a_, _unit(np.cross(_v(0, 1, 0), a_)), _v(0, 1, 0)]),
                         radii=(hw * 1.45, hh * 1.05 + ln * 0.3, 0.022), mat='hair', group=0))
     else:                                                # long hair falls behind the head and down the back
-        ln = V._hair(sp)[3] * M
+        ln = _hair3(sp)[3] * M
         out.append(Part('hair', ELL, k['head'] - k['hfwd'] * hw * 0.35 - k['hup'] * ln * 0.35, axes=fh,
                         radii=(hw * 1.12, hh * 0.75 + ln * 0.45, hw * 0.72), mat='hair', group=0))
     for side in 'LR':
@@ -447,12 +447,25 @@ def _sample(tex, u, v):
 
 
 # ------------------------------------------------------------------------------------------------ drawing
+def _hair3(sp):
+    """views._hair for the 3D body, which has no drawn head of its own: a house head (people's `head: house NAME`)
+    carries its hair in the head drawing, so the people line says 'bald' while the head has hair (Right first time,
+    5 Dec: Huang thrown onto his back by a wolf lay bald in 3D). Its own hair kind and colour are used: 'bald' only when
+    the house head is; long styles as views.LONG_HAIR; else short. Other heads: views._hair as before."""
+    h = sp.get('kit_house') if sp.get('kit_head') == 'house' else None
+    if not h or not h.get('hair') or h.get('hair') in V.BALD:
+        return V._hair(sp)
+    c = tuple(int(v) for v in (h.get('col') or {}).get('hair', sp.get('hair_c', (60, 44, 34))))
+    st = h['hair']
+    return c, c, ('long' if st in V.LONG_HAIR else 'short'), V.LONG_HAIR.get(st, 0)
+
+
 def _colours(sp):
     out = sp.get('outfit', 'suit')
     top = sp.get('dress', (190, 30, 44)) if out == 'dress' else sp.get('jacket', (40, 40, 46))
     return dict(skin=sp['skin'], top=top, sleeve=sp.get('sleeve', top), legs=sp.get('trousers', (40, 40, 46)),
                 shirt=sp.get('shirt', (244, 244, 240)), shoe=sp.get('shoe', (22, 20, 22)),
-                hair=sp.get('hair_c', (60, 44, 34)) if V._hair(sp)[2] != 'bald' else sp['skin'],
+                hair=_hair3(sp)[0] if _hair3(sp)[2] != 'bald' else sp['skin'],
                 tie=sp.get('tie'), bow=sp.get('bow'), belt=sp.get('belt', (52, 36, 28)))
 
 
@@ -679,10 +692,10 @@ def _paint(prts, ids, Pw, sp, t, cam, hit):
                     tex = _head_tex(sp, t, view, s_scr)
                     res[sel] = _sample(tex, sgn * u[sel] * 0.9, v[sel] * 0.9)
             a = res[:, 3:4] / 255.0
-            kind = V._hair(sp)[2]
+            kind = _hair3(sp)[2]
             low = {'bald': -9.0, 'long': 0.55}.get(kind, -0.05)   # how far down the sides the hair comes
             hairy = (-nl[:, 1] < -low) if kind != 'bald' else np.zeros(len(X), bool)
-            if kind == 'bald' and V._hair(sp)[0] != sp['skin']:
+            if kind == 'bald' and _hair3(sp)[0] != sp['skin']:
                 hairy = (-nl[:, 1] > -0.15) & (-nl[:, 1] < 0.35) & (nz < 0.2)   # a fringe round the back
             under = np.where(hairy[:, None], np.array(C['hair'], float), np.array(C['skin'], float))
             c = res[:, :3] * a + under * (1 - a)

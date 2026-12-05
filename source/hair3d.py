@@ -334,12 +334,26 @@ def front_frame(f, L, prof, widths):
     return tf
 
 
+TURN_BOX = 30.0    # degrees: a head whose drawing frame is turned (or tipped) further than this gets the wide box
+
+
 def _box(img_size, cam, f):
+    """The pixel box the haircut is worked out in, round the head's top c0, and sc (frame pixels a head height).
+    Right first time (5 Dec: Huang thrown back by a wolf lay bald): a head turned with a leaning body (lean -80:
+    the frame itself turned) was measured along the screen's x only, so sc shrank to cos(turn) of the head and the
+    upright box cut the hair off square (from about 60 degrees; gone by 80). sc is now the frame's own length (the
+    same number for an upright frame), and a frame turned or tipped past TURN_BOX gets a box wide every way."""
     W, Hh = img_size
     c0 = cam.P(f.cx, f.top)
-    sc = abs(cam.P(f.cx + TH.H, f.top)[0] - c0[0])
-    x0, y0 = int(max(0, c0[0] - 1.2 * sc)), int(max(0, c0[1] - 0.9 * sc))
-    x1, y1 = int(min(W, c0[0] + 1.2 * sc)), int(min(Hh, c0[1] + 1.4 * sc))
+    ax = cam.P(f.cx + TH.H, f.top)
+    sc = math.hypot(ax[0] - c0[0], ax[1] - c0[1])
+    turn = abs(math.degrees(math.atan2(ax[1] - c0[1], abs(ax[0] - c0[0]))))
+    tip = abs(math.degrees(f.pt)) if getattr(f, 'tipped', False) else 0.0
+    a, b, c, d = 1.2, 0.9, 1.2, 1.4                       # round an upright head (its top at c0)
+    if turn > TURN_BOX or tip > TURN_BOX:                 # the crown swings out past the upright box
+        a, b, c, d = 2.0, 2.0, 2.0, 2.0
+    x0, y0 = int(max(0, c0[0] - a * sc)), int(max(0, c0[1] - b * sc))
+    x1, y1 = int(min(W, c0[0] + c * sc)), int(min(Hh, c0[1] + d * sc))
     if x1 - x0 < 2 or y1 - y0 < 2:
         return None, sc
     return (x0, y0, x1 - x0, y1 - y0), sc

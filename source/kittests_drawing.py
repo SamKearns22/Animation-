@@ -1032,7 +1032,8 @@ def lashes_ride_the_lid():
     import numpy as np
     from scipy import ndimage
     import castsheet as C
-    cast, PP = C._setup('grand-theft-autism', ['lucia'])
+    import people_before                          # (5 Dec: a finished film's cast loads as it was made; the live
+    cast, PP = C._setup('grand-theft-autism', ['lucia'], load=people_before.load)   # loader refuses its old body lines)
 
     def far(on):
         got = []
