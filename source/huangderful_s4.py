@@ -176,9 +176,39 @@ def jensen_item(t, cm, faults=None):
 
 
 # ---------------------------------------------------------------------------------------------------------- Trump
+def _ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def _sweep(t, keys):
+    """A value eased between (time, value) keys."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, a), (t1, b) in zip(keys, keys[1:]):
+        if t <= t1:
+            return a + (b - a) * _ease((t - t0) / (t1 - t0))
+    return keys[-1][1]
+
+
+LOOK = [(23.6, 0.8), (24.3, 0.8), (24.9, -0.6), (25.4, -0.6), (25.9, 0.7), (26.25, 0.7), (26.55, -0.9)]   # eyes round
+#      the cash: our right, our left, right again; then to Jensen (our left) from 26.4 s (Sam: face-on only, note 44)
+
+
 def trump_face(t):
-    """Awe, wonder and Christmas joy, looking round at the cash; then (26.4 s on) his loving look at Jensen."""
-    return dict(brow_up=0.05, mouth='v:O')
+    """Awe, wonder and Christmas joy, looking round at the cash with his eyes (face-on, note 44); then (26.4 s on)
+    his loving look at Jensen (the smile and the wide eyes drawn by midterminal_cast.trump_head)."""
+    f = dict(look=_sweep(t, LOOK), frown=0.0)
+    if t < 24.6:                                   # awe: eyes wide, brows up, mouth open
+        f.update(brow_up=0.09, wide=0.7, mouth='v:O')
+    elif t < 26.35:                                # the joy breaks into a grin
+        k = _ease((t - 24.6) / 0.35)
+        f.update(brow_up=0.09 - 0.02 * k, wide=0.7 - 0.4 * k, grin=k, teeth=True, mouth='rest')
+    else:                                          # to Jensen: the loving look, a warm closed smile
+        f.update(brow_up=0.08, wide=0.15, lid4=0.08, grin=1.0, teeth=False, mouth='rest')
+    if 25.15 <= t < 25.27:                         # one blink
+        f['blink'] = True
+    return f
 
 
 def trump_item(t, cm):
@@ -239,7 +269,21 @@ FPS = 12
 DUR = 27.5
 CLIP_SPAN = (23.6, 27.5)
 
+
+def render_one(args):
+    n, fps, out = args
+    import house_look
+    house_look.for_sam(frame(n / fps).convert('RGB')).save(os.path.join(out, f'f{n:05d}.png'))
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'frames':                   # python3 source/huangderful_s4.py frames OUT_DIR FPS
+        out, fps = sys.argv[2], int(sys.argv[3])
+        os.makedirs(out, exist_ok=True)
+        from multiprocessing import Pool
+        with Pool(4) as p:
+            p.map(render_one, [(n, fps, out) for n in range(int(round(T4 * fps)), int(round(END4 * fps)))], chunksize=2)
+        print('frames:', out)
     if sys.argv[1] == 'still':
         t = float(sys.argv[3]) if len(sys.argv) > 3 else 24.5
         fs = []

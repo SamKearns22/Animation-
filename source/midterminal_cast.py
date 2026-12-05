@@ -415,7 +415,8 @@ def trump_head(img, p, sp, t, hx, hy):
         for k in range(2):                             # forehead creases
             v = 0.1 + 0.05 * k
             p.line(curve(f.pts([(-0.16, v + 0.01), (0.0, v - 0.004), (0.16, v + 0.01)]), 3), sd, 1.5)
-    P4.eyes(p, f, L, dict(sp, lid4=sp.get('lid4', 0.05)), (104, 136, 168), blend(TC.T_RING, skin, 0.6), liner=2.4)
+    P4.eyes(p, f, L, dict(sp, lid4=sp.get('lid4', 0.05)), (104, 136, 168), blend(TC.T_RING, skin, 0.6), liner=2.4,
+            wide=sp.get('wide', 0.0))           # Huang-derful shot 4: awe opens the eyes (0: Mid-Terminal's look)
     P4.brows(p, f, L, (186, 140, 86), 0.04, sp.get('brow_up', 0.0), sp.get('frown', 0.012))
     P4.nose(p, f, L, skin)
     fx, my = f(0.0, L['lip13'])
@@ -424,7 +425,37 @@ def trump_head(img, p, sp, t, hx, hy):
         mw = L['mw'] * P4.H * 0.3
         p.poly(curve(oval(fx, my - 2, mw, mw * 0.62, 12)), (196, 116, 98), INK, 1.8)
         p.line([(fx - mw * 0.55, my - 2), (fx, my), (fx + mw * 0.55, my - 2)], INK, 2.0)
-    if sp.get('pout'):                                 # the rosebud pout, for a moment that wants it
+    def grin(k, teeth):
+        """Huang-derful shot 4 (Sam: "Christmas joy", "looking lovingly"): a smile Mid-Terminal never needed. k 0..1:
+        how far the corners lift; teeth: open with the top teeth showing (joy), else closed (the loving look)."""
+        mw = L['mw'] * 0.62 * (1 + 0.12 * k)
+        y0 = L['lip13']
+        lift = 0.045 * k
+        top = [(-mw, y0 - lift), (-mw * 0.5, y0 - 0.004), (0.0, y0 + 0.002), (mw * 0.5, y0 - 0.004), (mw, y0 - lift)]
+        for sgn in (-1, 1):                            # the smile lines from the nose wings round the corners
+            p.line(curve(f.pts([(sgn * L['nw'] * 0.6, L['nose_y'] + 0.01), (sgn * (mw + 0.035), y0 - lift * 0.6),
+                                (sgn * (mw + 0.02), y0 + 0.03)]), 3), sd, 1.8)
+        if teeth:
+            bot = [(mw, y0 - lift), (mw * 0.55, y0 + 0.06), (0.0, y0 + 0.08), (-mw * 0.55, y0 + 0.06), (-mw, y0 - lift)]
+            p.poly(curve(f.pts(top + bot), 3), (92, 30, 34), INK, 2.0)
+            th = [(-mw * 0.8, y0 - lift * 0.8 + 0.002), (-mw * 0.4, y0 - 0.002), (0.0, y0 + 0.004),
+                  (mw * 0.4, y0 - 0.002), (mw * 0.8, y0 - lift * 0.8 + 0.002), (mw * 0.6, y0 + 0.022),
+                  (0.0, y0 + 0.03), (-mw * 0.6, y0 + 0.022)]
+            p.poly(curve(f.pts(th), 3), (250, 248, 240), None)
+            p.line(curve(f.pts([(-mw * 0.5, y0 + 0.074), (0.0, y0 + 0.088), (mw * 0.5, y0 + 0.074)]), 3),
+                   (196, 116, 98), 2.4)
+        else:                                          # closed: a warm curve, deeper in the middle, corners up
+            up = 0.065 * k
+            arc = [(-mw, y0 - up), (-mw * 0.55, y0 + 0.006), (0.0, y0 + 0.018), (mw * 0.55, y0 + 0.006), (mw, y0 - up)]
+            low = [(mw * 0.85, y0 - up * 0.6), (mw * 0.4, y0 + 0.034), (0.0, y0 + 0.044), (-mw * 0.4, y0 + 0.034),
+                   (-mw * 0.85, y0 - up * 0.6)]
+            p.poly(curve(f.pts(arc + low), 3), (196, 116, 98), None)     # the lower lip, full in the smile
+            p.line(open_curve(f.pts(arc), 3), INK, 2.6)
+            for sgn in (-1, 1):                        # the corners tucked up into the cheeks
+                p.line(curve(f.pts([(sgn * mw * 0.92, y0 - up * 0.7), (sgn * mw * 1.06, y0 - up * 1.15)]), 2), INK, 2.0)
+    if sp.get('grin') is not None and not str(sp.get('mouth', 'rest')).startswith('v:'):
+        grin(sp['grin'], sp.get('teeth', True))
+    elif sp.get('pout'):                               # the rosebud pout, for a moment that wants it
         TC.talk_or(p, dict(sp, lips=True, lip_c=(196, 116, 98)), t, fx, my - 6, pout)
     elif sp.get('sneer') and not str(sp.get('mouth', 'rest')).startswith('v:'):   # smug: one corner hitched up
         P4.lips(p, f, L, dict(sp, smile=0.2), (196, 116, 98), (fx, my - 6))
@@ -432,7 +463,8 @@ def trump_head(img, p, sp, t, hx, hy):
         p.line([(cx - 4, cy + 3), (cx + 9, cy - 9)], INK, 2.2)
         p.line(curve(f.pts([(L['nw'] * 0.5, L['nose_y'] - 0.01), (L['nw'] * 0.75, L['nose_y'] + 0.04)]), 2), INK, 1.6)
     else:                                              # measured: thin lips, corners pulled down (ref 2)
-        P4.lips(p, f, L, dict(sp, smile=0.0 if sp.get('average') else -0.8), (196, 116, 98), (fx, my - 6))
+        P4.lips(p, f, L, dict(sp, smile=sp.get('smile', 0.0 if sp.get('average') else -0.8)), (196, 116, 98),
+                (fx, my - 6))                  # smile: Huang-derful shot 4's joy (unset: Mid-Terminal's corners down)
     # the hair: high and swept from the back of the crown forward and over to our left, the forelock curling down
     fw, fhw = L['fw'], L['fhw']
     hair = [(-fw * 0.5 - 0.01, 0.42), (-fw * 0.5 - 0.09, 0.22), (-fhw * 0.5 - 0.1, -0.02), (-fhw * 0.5 - 0.06, -0.24),
