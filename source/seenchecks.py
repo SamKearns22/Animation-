@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 BLANK_MAX = 0.20     # no one plain patch over this share of any view (Disgraced's old wide: 29%; fixed 14%)
 WIDE = 'two'         # the view the singles are measured against (its back wall at WALL metres)
 WALL = 5.2
+LEVEL_KINDS = ('prison bed', 'cot along wall', 'bench', 'moulded seat', 'shelf', 'table top', 'pool table', 'witness box')
 
 
 def run(film):
@@ -40,6 +41,11 @@ def untested(film, name):
       closed_mouths . anyone in the cast: needs SHOTS [(view, t0, t1)] and frame_at
       rooms ......... the places file draws two or more views: needs ROOM_SHIFT ({} when the views are different
                       places, said so in the film's own code)
+      light ......... a place in the places file is drawn in two or more views: needs PLACE_VIEWS ({place: {view: fn}};
+                      {} only when no place is seen twice, said so in the film's own code) (lightcheck)
+      level ......... the places file has a piece with a long straight top edge (LEVEL_KINDS: a bed, bench, shelf,
+                      table top ...): needs LEVEL_PIECES (the names to judge; [] only when none is seen side on or from
+                      the front, said so in the film's own code) (levelcheck)
     Not covered: armrests (nothing yet says a film's chair has arms; it stays silent without SEAT_POSE)."""
     import people
     film_name = (name or '').replace('_', '-')
@@ -61,6 +67,22 @@ def untested(film, name):
         views = PL.load(film_name).get('views', {})
     except Exception:
         views = {}
+    try:
+        pl = PL.load(film_name).get('places', {})
+    except Exception:
+        pl = {}
+    seen_twice = [p for p, d in pl.items() if len(d.get('views', [])) >= 2]
+    if seen_twice and not has('PLACE_VIEWS'):
+        out.append(f'seenchecks: COULD NOT TEST: one light in a place (Patriot 5 notes 44, 47: "make 1 the main style and '
+                   f'apply consistency"): {", ".join(seen_twice)} {"is" if len(seen_twice) == 1 else "are"} drawn in more than one view but the film gives no '
+                   'PLACE_VIEWS ({place: {view: picture of the empty place}}; {} if no place is seen twice)')
+    edges = sorted({it.get('name') or it['kind'] for v in views.values() for it in v.get('items', [])
+                    if it.get('kind') in LEVEL_KINDS})
+    if edges and not has('LEVEL_PIECES'):
+        out.append(f'seenchecks: COULD NOT TEST: straight edges read level (Patriot 5 note 23: "the line of the bed ... is '
+                   f'not on the same level on left and right"): the places have {", ".join(edges[:4])}'
+                   f'{" ..." if len(edges) > 4 else ""} but the film gives no LEVEL_PIECES (the names to judge; [] if none '
+                   'is seen side on or from the front)')
     if len(views) >= 2 and not has('ROOM_SHIFT'):
         out.append(f'seenchecks: COULD NOT TEST: one room in {len(views)} views (Sam 29 Nov: "the bookcase isn\'t lined '
                    'up"; too much blank wall): the film gives no ROOM_SHIFT ({view: metres}; {} if the views are '
