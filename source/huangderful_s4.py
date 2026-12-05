@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'notes', 'learn', 'perch'))
 import huangderful as HD          # noqa: E402  the cast, the voice (mouths), the house pen
 import practice as PR             # noqa: E402  the perch Sam passed
 import midterminal_set as MS      # noqa: E402  the Oval Office
+MS.CHRISTMAS = True               # note 52: snow outside, a wreath on each window, a garland (Mid-Terminal keeps its own)
 MS.FRAMED_PICTURES = True         # note 43: a picture in each frame on the credenza (Mid-Terminal keeps its own)
 import midterminal_cast as MC     # noqa: E402  Trump
 import sets as S                  # noqa: E402
@@ -177,6 +178,8 @@ def jensen_item(t, cm, faults=None):
     j['no_desk'] = True                                     # the set draws the desk
     j['chair_draw'] = lambda *a, **k: None
     j['mid'], j['pre'] = [], []
+    j['head_props'] = list(j.get('head_props', [])) + [HD.santa_prop(4 * math.sin(t * 6))]   # note 51 (Sam, 5 Dec:
+    #   "Add Christmas hat to Jensen in the end scene"): the film's own Santa hat, as in shots 1-3
     if faults is not None:
         faults += S.resting_faults([(f'cash {i + 1} on the {c[6]}', cash_foot(*c[:4], c[5]), c[6], None)   # note 41
                                     for i, c in enumerate(CASH)], MS.surface)

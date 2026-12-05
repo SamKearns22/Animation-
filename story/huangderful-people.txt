@@ -107,3 +107,20 @@ extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip;
 hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short
 trousers (i): 150 164 186; 226 216 200; 50 56 80; 90 104 140; 30 30 34; 82 60 52; 40 42 50; 26 26 30; 46 66 110; 30 30 34; 150 164 186; 120 104 80
 shoes (i): 236 236 232; 236 236 232; 22 22 24; 120 120 124; 236 236 232; 70 50 40; 22 22 24; 22 22 24; 236 236 232; 22 22 24; 236 236 232; 22 22 24
+
+# techbros: more of NVIDIA's cheering employees (Sam, 5 Dec, note 50: "Add more employees (white male tech bros)").
+# Invented people, no real faces. The Silicon Valley uniform the kit can draw (it has no fleece gilet yet): quarter-zip
+# and zip hoodies in grey, navy and black, a light blue shirt open at the neck, khaki chinos, white trainers, lanyards,
+# beards and a cap or two.
+crowd: techbros
+count: 6
+mix: light 1.0
+hats: 0
+seed: 2400 + i
+body (i): 1.83 m, man; 1.79 m, man; 1.86 m, man; 1.77 m, man; 1.81 m, man; 1.84 m, man
+outfit (i): jumper 140 144 150, shirt 140 144 150, no tie, trainers; jumper 36 44 70, shirt 36 44 70, no tie, trainers; jumper 26 26 30, shirt 26 26 30, no tie, trainers; jumper 150 186 220, shirt 150 186 220, no tie, open collar, trainers; jumper 92 96 104, shirt 92 96 104, no tie, trainers; jumper 30 60 50, shirt 30 60 50, no tie, trainers
+extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard
+hair (i): side; crop; short; side; crop; short
+beard (i): stubble 0.8; boxed 120 90 60; stubble 0.84; ; boxed 150 110 70; stubble 0.8
+trousers (i): 196 176 136; 186 166 124; 70 74 84; 196 176 136; 46 66 110; 186 166 124
+shoes (i): 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236

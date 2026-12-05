@@ -222,6 +222,38 @@ def walls(img, cm):
 
 
 # ---------------------------------------------------------------------------------------------- windows and drapes
+CHRISTMAS = False           # Huang-derful note 52 (Sam, 5 Dec: "snow outside White House and decorations to White
+#                             House"): a snowy garden, a wreath on each window, a garland along the valance. Off: Mid-
+#                             Terminal as posted, unchanged.
+
+
+@functools.lru_cache(maxsize=1)
+def snow_garden_art():
+    """Note 52: the garden under snow: a pale winter sky, snow-capped trees, a white lawn with blue shadows, flakes."""
+    w, h = 300, 780
+    im = Image.new('RGBA', (w, h), (206, 220, 234, 255))
+    d = ImageDraw.Draw(im)
+    rng = np.random.default_rng(11)
+    for k in range(14):                                # the same clumps as the green garden, under snow
+        x, y, r = rng.uniform(-40, w + 40), rng.uniform(240, 470), rng.uniform(60, 110)
+        d.rectangle([x - r * 0.12, y, x + r * 0.12, 560], fill=(96, 74, 58))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(70, 104, 76) if k % 3 == 0 else (84, 118, 86))
+        d.chord([x - r * 0.92, y - r * 0.98, x + r * 0.92, y + r * 0.2], 180, 360, fill=(246, 248, 252))   # snow cap
+        for q in range(3):                             # snow lumps on the lower branches
+            u = rng.uniform(-0.7, 0.7)
+            d.ellipse([x + u * r - r * 0.22, y + r * 0.15 - r * 0.1, x + u * r + r * 0.22, y + r * 0.15 + r * 0.1],
+                      fill=(240, 244, 250))
+    d.rectangle([0, 520, w, h], fill=(242, 246, 250))
+    d.rectangle([0, 600, w, h], fill=(222, 232, 244))
+    for k in range(6):                                 # soft blue drifts
+        x = rng.uniform(0, w)
+        d.ellipse([x - 70, 590 + k * 25, x + 70, 620 + k * 25], fill=(210, 222, 238))
+    for k in range(70):                                # flakes in the air
+        x, y, r = rng.uniform(0, w), rng.uniform(0, 600), rng.uniform(2.0, 4.5)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255))
+    return im
+
+
 @functools.lru_cache(maxsize=1)
 def garden_art():
     """The garden through the windows: sky, trees in clumps, the lawn (flat, painted once)."""
@@ -245,7 +277,7 @@ def window(img, cm, c):
     poly(img, cm, band(c - WIN_HALF, c + WIN_HALF, 0.0, CORN_H), WALL, None)
     poly(img, cm, band(c - WIN_HALF, c + WIN_HALF, 0.0, y0 - 0.05), DADO, INK, 1.8)        # the panel under it
     poly(img, cm, band(c - WIN_HALF + 1.2, c + WIN_HALF - 1.2, 0.12, y0 - 0.2, 0.008), None, dk(DADO, 0.8), 1.4)
-    paste_on(img, cm, [tl, tr, br, bl], garden_art())
+    paste_on(img, cm, [tl, tr, br, bl], snow_garden_art() if CHRISTMAS else garden_art())
     poly(img, cm, [tl, tr, br, bl], None, INK, 2.4)
     for k in range(1, 3):                              # muntins: 3 across, 8 down (white glazing bars)
         a = a0 + (a1 - a0) * k / 3
@@ -255,6 +287,65 @@ def window(img, cm, c):
         poly(img, cm, band(a0, a1, y - 0.025, y + 0.025, 0.012), WHITE, None)
     poly(img, cm, band(a0 - 0.6, a1 + 0.6, y0 - 0.08, y0, 0.03), WHITE, INK, 1.8)            # the sill
     poly(img, cm, band(a0, a1, (y0 + y1) / 2 - 0.05, (y0 + y1) / 2 + 0.05, 0.014), WHITE, INK, 1.4)   # the meeting rail
+    if CHRISTMAS:
+        wreath(img, cm, c, 3.05)
+
+
+def _on_wall(c, y, inset):
+    """A point on the wall at angle c, height y, and the wall's unit sideways direction there (for small round things)."""
+    p, q = np.array(wp(c - 0.5, y, inset)), np.array(wp(c + 0.5, y, inset))
+    side = (q - p) / np.linalg.norm(q - p)
+    return np.array(wp(c, y, inset)), side
+
+
+def _blob(img, cm, ctr, side, r, col, line=INK, lw=1.2, n=10):
+    """A small disc on the wall's face: centre ctr, radius r metres."""
+    up = np.array((0.0, 1.0, 0.0))
+    poly(img, cm, [tuple(ctr + side * r * math.cos(a) + up * r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, n,
+                                                                                                    endpoint=False)],
+         col, line, lw)
+
+
+def wreath(img, cm, c, y, R=0.3):
+    """Note 52: a Christmas wreath hung on the window: a ring of fir clusters, red berries, a red bow at the foot."""
+    ctr, side = _on_wall(c, y, 0.05)
+    up = np.array((0.0, 1.0, 0.0))
+    greens = ((52, 110, 60), (40, 92, 50), (66, 128, 72))
+    for k in range(22):
+        a = 2 * math.pi * k / 22
+        _blob(img, cm, ctr + side * R * math.cos(a) + up * R * math.sin(a), side, 0.085, greens[k % 3], dk(greens[1], 0.7), 1.0)
+    for k in range(9):
+        a = 2 * math.pi * (k + 0.3) / 9
+        _blob(img, cm, ctr + side * (R + 0.03) * math.cos(a) + up * (R + 0.03) * math.sin(a), side, 0.028,
+              (206, 30, 40), None, 0, 8)
+    foot = ctr - up * R
+    for sg in (-1, 1):                                  # the bow's loops and tails
+        poly(img, cm, [tuple(foot), tuple(foot + side * sg * 0.16 + up * 0.08), tuple(foot + side * sg * 0.16 - up * 0.06)],
+             (200, 28, 36), INK, 1.4)
+        poly(img, cm, [tuple(foot), tuple(foot + side * sg * 0.05 - up * 0.26), tuple(foot + side * sg * 0.12 - up * 0.24)],
+             (180, 24, 32), INK, 1.2)
+    _blob(img, cm, foot, side, 0.04, (220, 40, 48), INK, 1.2, 8)
+
+
+def garland(img, cm):
+    """Note 52: a fir garland along the foot of the valance, dipping in a swag over each window, with baubles."""
+    lo, hi = WINDOWS[0] - WIN_HALF - 7, WINDOWS[-1] + WIN_HALF + 7
+    pins = [lo] + [w for c in WINDOWS for w in (c - WIN_HALF, c + WIN_HALF)] + [hi]
+    pins = sorted(set(round(p, 2) for p in pins))
+    greens = ((52, 110, 60), (40, 92, 50), (66, 128, 72))
+    baub = ((206, 30, 40), (226, 182, 60), (230, 232, 236), (40, 90, 170))
+    k = 0
+    for p0, p1 in zip(pins, pins[1:]):
+        n = max(4, int((p1 - p0) / 0.9))
+        for i in range(n + 1):
+            u = i / n
+            a = p0 + (p1 - p0) * u
+            y = 4.58 - (0.35 if p1 - p0 > 12 else 0.12) * math.sin(math.pi * u)
+            ctr, side = _on_wall(a, y, 0.16)
+            _blob(img, cm, ctr, side, 0.09, greens[k % 3], dk(greens[1], 0.7), 1.0)
+            if k % 3 == 1:
+                _blob(img, cm, ctr - np.array((0, 0.09, 0)), side, 0.045, baub[(k // 3) % 4], INK, 1.2, 10)
+            k += 1
 
 
 def drape(img, cm, a0, a1, top=4.7, bottom=0.0):
@@ -299,6 +390,8 @@ def window_end(img, cm):
     drape(img, cm, *edges)
     drape(img, cm, WINDOWS[-1] + WIN_HALF - 0.5, WINDOWS[-1] + WIN_HALF + 7)
     valance(img, cm)
+    if CHRISTMAS:
+        garland(img, cm)
 
 
 # ---------------------------------------------------------------------------------------------- fireplace, alcoves, doors, portraits

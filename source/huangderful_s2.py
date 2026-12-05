@@ -53,10 +53,13 @@ HUG = (1.45, 7.85)                       # Jensen between the first two, a littl
 _rows = [(1.9, (11.8, 13.8, 15.0, 16.6)), (2.9, (12.6, 14.2, 15.8, 17.4)), (3.9, (12.4, 13.5, 15.1, 16.7))]
 STAFF = [(x, z) for x, zs in _rows for z in zs]                     # Sam, 5 Dec: 12 people
 STAFF[1], STAFF[3], STAFF[6] = (1.9, 14.0), (1.9, 16.0), (2.9, 15.6)  # clear of the snow clumps on the turned side (note 28)
-CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms']
-CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95]     # each their own beat (rule 94)
-CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0]
-BOUNCE = {2, 6, 9}                                                  # some bounce on their toes
+N_STAFF = len(STAFF)                                                 # the first crowd (people file: staff)
+STAFF += [(4.9, 13.0), (2.4, 17.0), (3.4, 11.6), (4.9, 15.2), (4.4, 14.3), (4.4, 16.0)]   # note 50 (Sam, 5 Dec: "Add
+#   more employees (white male tech bros)"): six more, the people file's techbros, in the gaps between the rows
+CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone']
+CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45]     # each their own beat (rule 94)
+CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0]
+BOUNCE = {2, 6, 9, 12, 15}                                                  # some bounce on their toes
 
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.
@@ -268,8 +271,9 @@ _STAFF_SP = None
 def staff_sp(i):
     global _STAFF_SP
     if _STAFF_SP is None:
-        d = people.crowds('huangderful')['staff']
-        _STAFF_SP = [people.crowd_person(d, k) for k in range(len(STAFF))]
+        cr = people.crowds('huangderful')
+        _STAFF_SP = [people.crowd_person(cr['staff'], k) for k in range(N_STAFF)] + \
+            [people.crowd_person(cr['techbros'], k) for k in range(len(STAFF) - N_STAFF)]
     return _STAFF_SP[i]
 
 
