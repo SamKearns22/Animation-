@@ -10,7 +10,7 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
   it, then test each trim with the kit tests; check it against the next film's cost per chat. Opus, high effort;
   through the proposal route first. Waits until Sam names it, like the others, but is listed first.
   **Part 1 done (29 Nov, session_01GznaAUrA4434FeN1Sg4J36): measured and proposed in notes/r16-startup-trim.md;
-  waiting on Sam's Y to cuts C1-C4.**
+  Sam's answers, 5 Dec: C1 (switch off the two add-on tools) NO, they stay on; C2, C3, C4 Ok (already built, 29 Nov). The four cuts are settled; nothing waits on Sam.**
 - **R1. Body shapes (Sam, 23 Nov):** "I do think we need multiple body shapes in our kit, maybe 6 for male and
   female." Several builds in the people kit (about six for men, six for women), each in every view, seated and
   standing, with its own clothes cut. Starts from the woman's body if Open Wounds adopts it
