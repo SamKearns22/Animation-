@@ -232,7 +232,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'still':
         t = float(sys.argv[3]) if len(sys.argv) > 3 else 24.5
         fs = []
-        frame(t, fs).convert('RGB').save(sys.argv[2])
+        import house_look
+        house_look.for_sam(frame(t, fs).convert('RGB')).save(sys.argv[2])     # rule S7: Sam sees the paper look
         print('still:', sys.argv[2], '| faults:', len(fs))
         for f in fs:
             print('  ', f)
