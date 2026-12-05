@@ -6168,6 +6168,10 @@
   {
    "date": "2026-12-05",
    "spent": 22.88
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 22.88
   }
  ],
  "notes_tags": {
@@ -6176,13 +6180,6 @@
   "27": "CONTACT (no tool: the hands were pasted over by the scene's own code; test clips pass no send check; seen once as \"odd\" and not settled)",
   "28": "none (a choice)",
   "29": "none (a choice)",
-  "30": "none (a choice)",
-  "31": "ACTING (a turn toward someone beside the line of sight snaps to the front view: facing him reads as facing us)",
-  "32": "POSE (views.leaned tips the upper body as one flat piece about the hips; built for small leans; no check on a deep one)",
-  "33": "-",
-  "34": "-",
-  "35": "-",
-  "36": "-",
   "37": "-"
  },
  "stages": [
