@@ -17,3 +17,6 @@ Add more employees (white male tech bros)
 
 Add Christmas hat to Jensen in the end scene and snow outside White House and decorations to White House.
 
+### 2026-12-05T19:52:09
+His run in part 2 has become stilted, you may need to move the senators and staff down a little bit so he can prance and dance along properly. Make sure that third senator is standing with the other two and part of proceedings somehow!
+
