@@ -658,8 +658,13 @@ def arm(p, j2, side, sp, shape=None):
         n = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / n * half, dx / n * half
         tp = sp.get('sleeve_taper', 0.95)
-        p.poly([(sh[0] + nx, sh[1] + ny), (end[0] + nx * tp, end[1] + ny * tp), (end[0] - nx * tp, end[1] - ny * tp),
-                (sh[0] - nx, sh[1] - ny)], sp['jacket'], INK, 2.4)
+        quad = [(sh[0] + nx, sh[1] + ny), (end[0] + nx * tp, end[1] + ny * tp), (end[0] - nx * tp, end[1] - ny * tp),
+                (sh[0] - nx, sh[1] - ny)]
+        if sp.get('one_line'):             # Right first time, limit 1 (new films): the sleeve's root end lies on the dress's own
+            p.poly(quad, sp['jacket'], None)  # cloth, so it has no line there (a black bar across her shoulder); the two sides
+            p.line(quad, INK, 2.4)                    # and the cuff keep theirs
+        else:
+            p.poly(quad, sp['jacket'], INK, 2.4)
         return
     sleeved_arm(p, j2, side, sp, shape)
 

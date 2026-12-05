@@ -822,10 +822,13 @@ def hit_react(sp, t, t_hit, strength=1.0, toward=-1):
     return j, stagger
 
 
-def fall(sp, t, t0):
+def fall(sp, t, t0, span=0.85):
     """Falling down after a blow, in stages (never a plank tipping over): knees buckle (0.25 s), down onto the
     hips (0.5 s), back onto the shoulders (0.8 s), head down and still (1.0 s). Best seen side-on.
-    Returns (pose, on_floor) - on_floor is True once he lies still."""
+    Returns (pose, on_floor) - on_floor is True once he lies still. `span`: seconds from standing to lying (0.85 as
+    drawn first; pounce.Fall.t_fall gives the one the hit's weight allows, never under free fall, about 0.43 s)."""
+    k = 0.85 / max(0.43, span)
+    t = t0 + (t - t0) * k                     # the stages below run in 0.85 s units
     stand = V.standing(sp)
     knees = V.standing(sp)
     knees['bob'] = 160

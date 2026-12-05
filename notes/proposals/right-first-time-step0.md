@@ -233,3 +233,31 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   Estimates, not measured: BALANCE 20 and the masses; the drawers do not use Fall yet and nothing was looked at.
 - NEXT: punches and kicks through the same Fall (moves.check_strike / check_reaction fold in); then wire Pounce and Fall
   into a drawer so the coil squash and the tip-over are seen; then limit 1 (stray lines).
+- (same chat) Blows: `pounce.blow(kind, start, target, t_hit)` for jab, punch, haymaker, kick, flying kick (refuses past a reach,
+  too fast, unknown); `knock(..., head=, off_balance=)`: only a flying kick, a head blow (not a jab) or a man caught off balance
+  goes down. Kittest blows_move_the_victim_by_weight. Wired: `Fall.pose(sp, t)` drives moves.fall (and lying_c.fall) with
+  `span` = the hit's fall time; default span keeps every finished film's fall as drawn. Looked at: notes/learn/cause-effect/wolf-topple-*.png
+  (knees give, sits, tips back, lies, slid 0.42 m; reads at phone size). Seen: it is the old staged fall, so a wolf's hit shows a squat
+  first, not a throw back; a harder throw back is a drawing job still to learn.
+- (same chat) CORRECTION: limit 1 (joins and stray lines) is NOT "not started": body.Pen.part, solid haircut, limbs.one_line, the
+  collar side drawing and the ONE backup check (source/onepart.py, kittests one_part_one_outline, one_part_backup_sees_sams_faults)
+  were built in chats 3-5 on 4 Dec; sheets in notes/learn/one-part/. Left there: only the old per-film fixes folding in, new films only.
+- Places and light, sitting, words (5 Dec, this chat): `source/appsafe.py` (a head stays inside x 60-900, y 310-1500; preflight prints a
+  NOTE, never a stop: camera is Sam's; run on Disgraced it found Huw 15 px under the buttons at 2 s), `source/levelcheck.py` (a named
+  straight edge reads level; film names `LEVEL_PIECES`; preflight runs it), `source/lightcheck.py` (one light per place: film names
+  `PLACE_VIEWS`; the first view is the main style). Kittests heads_stay_clear_of_the_app, straight_edges_read_level, places_keep_one_light.
+  Opt-in checks only judge what a film names. Sound and words: no change (all 7 notes already NO; Huang-derful uses the song's
+  voice track, so a "must use takes.clean" stop would be wrong there).
+- STILL OPEN: bar spread (Patriot 5 note 31; Sam's question 7 never answered), doorway arrivals (OW 15, unconfirmed), wiring
+  Pounce/Fall/blow into a film's drawer (tool done, no film uses it), a harder throw-back drawing than the staged fall, an end-on
+  gripping hand, arms at phone size on a new film's cast, folding old films' own hand code (new films only).
+- (5 Dec, Sam's Y to question 1) Bars: `places_rooms.bar_count` / `bar_x` with 'face gap' (default FACE_GAP 0.28 m) on the grated window
+  and moonbeam: every gap between bars and to the frame is at least a face wide, fewer bars (never under 1) in a narrow opening,
+  a spread never carries a bar into the frame. The Patriot 5's places file says 'face gap 0' on every window and moonbeam (57
+  lines), so its bars are as drawn. Kittest bars_leave_a_face_between_them passes. NOTE: kittest window_seen_through is red with and
+  without this change (cell_grate_in: bar over it False), not marked by anyone; not looked into here. Not looked at on a drawing.
+- (5 Dec) Arms looked at on the new cast (Huang, Mei, Barlow; five poses; full and phone size: notes/learn/arms-newcast/). Arm across the
+  face, hands, grip, point all read. FOUND AND FIXED (new films only): Mei's short sleeve had a black bar across its root on her own dress;
+  views_b.arm now draws it with no root line when sp['one_line'] (kittest short_sleeve_has_no_bar_at_its_root). STILL SEEN: a thin
+  line from the sleeve's underside runs across the dress when her arm is raised (not fixed). Doorway arrivals (OW 15): audit.py cannot
+  run on Open Wounds (it has no scene(t)), so not confirmable; the cause named in the notes (corridor with no depth) was fixed in the place.
