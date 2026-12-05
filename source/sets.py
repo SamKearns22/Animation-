@@ -313,6 +313,47 @@ def blob3(img, cam, p, pts, fill, line=INK, lw=2.0):
         p.poly(hull, fill, line, lw)
 
 
+def top_face(parts):
+    """Huang-derful note 41 (Sam, 5 Dec: money "sitting on chairs" clipped into them; it had been put at a typed
+    height under the seat's real top): the surface a thing can rest on, measured from the furniture's own drawing: the
+    largest level face that faces up. Returns (height, [(x, z) corners])."""
+    best = None
+    for part in parts:
+        for f in part:
+            ys = [q[1] for q in f.pts]
+            if len(f.pts) < 3 or max(ys) - min(ys) > 1e-4 or (f.n is not None and f.n[1] <= 0):
+                continue
+            xz = [(q[0], q[2]) for q in f.pts]
+            area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(xz, xz[1:] + xz[:1]))) / 2
+            if best is None or area > best[0]:
+                best = (area, ys[0], xz)
+    if best is None:
+        raise ValueError('top_face: no level face facing up in these parts')
+    return best[1], best[2]
+
+
+def _inside(pt, poly):
+    x, z = pt
+    c = False
+    for (x1, z1), (x2, z2) in zip(poly, poly[1:] + poly[:1]):
+        if (z1 > z) != (z2 > z) and x < x1 + (z - z1) * (x2 - x1) / (z2 - z1):
+            c = not c
+    return c
+
+
+def rest_faults(name, foot, surface, on):
+    """Note 41: a thing resting on furniture stands at the furniture's measured top and lies wholly on it. foot: the
+    thing's corners (x, z); surface: top_face(...) of what it rests on; on: the height it was put at. [] when so."""
+    h, poly = surface
+    out = []
+    if abs(on - h) > 0.005:
+        out.append(f'{name}: put at {on:.3f} m but the surface under it is at {h:.3f} m (sunk in or floating)')
+    off = [q for q in foot if not _inside(q, poly)]
+    if off:
+        out.append(f'{name}: {len(off)} of its {len(foot)} corners hang off the surface it rests on')
+    return out
+
+
 def draw_parts(img, cam, parts, p=None, cover_name=None, cover_flat=False):
     """Parts (lists of faces), far to near; within a part its seen faces. `cover_name`: the clipping check's cover
     records the pieces as one thing of that name at their real depth (DWP'd, Sam 3 Dec: "This bin is clipping through

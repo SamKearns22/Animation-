@@ -449,6 +449,11 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         else:
             stamp0 = read_pass(film) or {}
             write_pass(film, stamp0.get('faults', 0), pictures=True)
+    try:                                          # rule 99 (Sam, 5 Dec): every clip clipping-checked before it is sent
+        import clipstamp
+        clipstamp.stamp_render(main, out, span[0] if span else 0.0, min(span[1], dur) if span else dur, fps)
+    except Exception as e:                        # a stamp that could not be made: the send step refuses the clip
+        print(f'clipping check (rule 99) could not run: {type(e).__name__}: {e}', flush=True)
     import preflight as _pf                       # named-lines: each body line answered in the film's notes
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')
