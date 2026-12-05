@@ -267,3 +267,8 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
 - (5 Dec) kittest window_seen_through was red (nobody marked it): it looked for a MIDDLE bar, but The Patriot 5's window has 2 bars
   (spread 2) and no middle one, so "bar over it" was always False. Test now finds the window's own first bar (places_rooms.bar_x).
   Passes. No drawing changed.
+
+## State (5 Dec, chat 7 again: Sam asked "check what's left to do" after his other account's work)
+- Done since chat 7 (read from the notes and commits): limit 2 all four items and the nose speck; arms looked at on the new cast; limit 1 built (chats 3-5); places (appsafe, levelcheck, lightcheck, bars' face gap); sitting (levelcheck); words (no change needed); cause and effect (pounce, knock, blow, Fall drives moves.fall).
+- Left: (1) lightcheck and levelcheck stay silent when a film gives no PLACE_VIEWS / LEVEL_PIECES (not in seenchecks.untested): should say COULD NOT TEST like the others; (2) Pounce/Fall/blow used by no film's drawer yet, and the harder throw-back drawing is still to learn; (3) the plan's step 2, the method table read at planning (25 b notes): not started; (4) step 3, a phone-size sheet from each tool as it makes a piece: not started; (5) step 4, start-of-film tests under 15 minutes: not started. Small, no note asks: an end-on gripping hand; OW 15 not confirmable.
+- Estimate for the rest: about 12% of a week (silent checks 1, pounce in a drawer and the throw-back 3, method table 3.5, phone sheets 2, test time 3). The other account's chats are billed to proposal-route, not here.

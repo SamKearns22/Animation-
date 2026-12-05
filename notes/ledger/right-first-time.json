@@ -1,6 +1,6 @@
 {
  "film": "right-first-time",
- "estimate": 41.5,
+ "estimate": 26.0,
  "chats": [
   {
    "date": "2026-12-04",
@@ -143,28 +143,13 @@
    "done": null
   },
   {
-   "name": "limit2",
-   "pct": 6.5,
+   "name": "silent-checks",
+   "pct": 1.0,
    "done": null
   },
   {
-   "name": "limit3",
-   "pct": 6.5,
-   "done": null
-  },
-  {
-   "name": "sound",
-   "pct": 0.5,
-   "done": null
-  },
-  {
-   "name": "sitting",
-   "pct": 1.5,
-   "done": null
-  },
-  {
-   "name": "cause",
-   "pct": 2.5,
+   "name": "pounce-drawer",
+   "pct": 3.0,
    "done": null
   },
   {
@@ -173,13 +158,13 @@
    "done": null
   },
   {
-   "name": "look-while-building",
-   "pct": 3.0,
+   "name": "phone-sheets",
+   "pct": 2.0,
    "done": null
   },
   {
    "name": "test-time",
-   "pct": 3.5,
+   "pct": 3.0,
    "done": null
   }
  ]
