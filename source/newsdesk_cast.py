@@ -43,7 +43,7 @@ import burnham as B              # noqa: E402
 import shocking_cast as SC       # noqa: E402  (installs the shared mouths; its head/torso hooks stay in the chain)
 from shocking_cast import brows, eye_state, mouth_or_talk   # noqa: E402
 from traitors_cast import blend, dk, eye, ears             # noqa: E402
-from ed import INK, curve, oval  # noqa: E402
+from ed import INK, curve, open_curve, oval  # noqa: E402
 
 P_SKIN = (220, 176, 140)
 P_HAIR = (40, 32, 28)
@@ -103,13 +103,13 @@ def presenter_head(img, p, sp, t, hx, hy):
     if sp.get('beard'):
         _beard(p, sp, hx, hy, hw, hh, fx, fy)
     else:                                                 # clean-shaven: the chin's soft crease only
-        p.line(curve([(fx - 12, fy + 80), (fx, fy + 83), (fx + 12, fy + 80)], 3), dk(skin, 0.84), 1.3)
+        p.line(open_curve([(fx - 12, fy + 80), (fx, fy + 83), (fx + 12, fy + 80)], 3), dk(skin, 0.84), 1.3)
     sd = dk(skin, 0.84)
     st = eye_state(sp, lid=0.26)                          # deep-set: the lid sits a little low
     for sgn in (-1, 1):
         wk = 1.0 - 0.38 * tq if sgn > 0 else 1.0           # the far eye (screen right) narrower in three-quarter
         ex, ey = fx + sgn * 25 * (1 - 0.12 * tq * (sgn > 0)), fy - 8
-        p.line(curve([(ex - 13, ey - 11), (ex, ey - 14), (ex + 13, ey - 11)], 3), sd, 1.4)   # the socket's shadow
+        p.line(open_curve([(ex - 13, ey - 11), (ex, ey - 14), (ex + 13, ey - 11)], 3), sd, 1.4)   # the socket's shadow
         eye(p, ex, ey, sgn, 12 * wk, 7, P_IRIS, st, dk(skin, 0.86), liner=2.4)
         if not young:
             p.line([(ex - 9, ey + 11), (ex + 1, ey + 13), (ex + 9, ey + 11)], sd, 1.2)      # a faint line under
@@ -136,10 +136,10 @@ def presenter_head(img, p, sp, t, hx, hy):
     my = fy + 52
     if mood == 'grave':
         p.poly(curve([(fx - 20, my + 3), (fx, my - 1), (fx + 20, my + 3), (fx, my + 10)], 3), P_LIP, INK, 1.6)
-        p.line(curve([(fx - 20, my + 4), (fx, my + 2), (fx + 20, my + 5)], 3), INK, 2.4)
+        p.line(open_curve([(fx - 20, my + 4), (fx, my + 2), (fx + 20, my + 5)], 3), INK, 2.4)
     elif mood == 'smile':
         p.poly(curve([(fx - 22, my - 1), (fx, my + 1), (fx + 22, my - 1), (fx, my + 12)], 3), P_LIP, INK, 1.6)
-        p.line(curve([(fx - 22, my - 1), (fx - 8, my + 6), (fx + 8, my + 6), (fx + 22, my - 1)], 3), INK, 2.4)
+        p.line(open_curve([(fx - 22, my - 1), (fx - 8, my + 6), (fx + 8, my + 6), (fx + 22, my - 1)], 3), INK, 2.4)
     else:
         mouth_or_talk(p, sp, fx, my, P_LIP, width=21, lips=True)
     # hair: short at the sides, a soft wave on top pushed back off the face; grey just at the temples

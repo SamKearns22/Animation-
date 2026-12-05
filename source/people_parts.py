@@ -138,7 +138,7 @@ def officer_torso(img, p, sp, t):
         p.poly([(sgn * sw * 0.35, 10), (sgn * sw * 0.85, 26), (sgn * sw * 0.85, 46), (sgn * sw * 0.35, 30)],
                (20, 20, 24), INK, 1.6)
     p.poly([(-sw * 0.98, 466), (sw * 0.98, 466), (sw * 0.98, 496), (-sw * 0.98, 496)], (20, 20, 24), INK, 1.6)
-    p.line(curve([(sw * 0.5, 500), (sw * 0.58, 560), (sw * 0.66, 520)], 3), (190, 190, 196), 2.4)
+    p.line(open_curve([(sw * 0.5, 500), (sw * 0.58, 560), (sw * 0.66, 520)], 3), (190, 190, 196), 2.4)
     p.ell(sw * 0.62, 566, 9, 9, None, (190, 190, 196), 2.4)
     p.poly([(-sw * 0.62, 96), (-sw * 0.32, 96), (-sw * 0.32, 130), (-sw * 0.62, 130)], (240, 240, 240), INK, 1.2)  # badge
     p.poly([(sw * 0.3, 70), (sw * 0.62, 70), (sw * 0.62, 176), (sw * 0.3, 176)], (20, 20, 24), INK, 1.6)  # note 28:
@@ -395,7 +395,7 @@ def _front_head(img, p, sp, t, hx, hy):
     if fc.get('lashes') and not lid_lash:                                      # GTA (Lucia): a heavier upper lid and two flicks out
         for sgn in (-1, 1):
             cx, cy = sgn * L['ecx'], L['eye_y']
-            p.line(curve(FF.eyes.pts([(cx - sgn * L['ew'] * 0.85, cy - L['eh'] * 0.35), (cx, cy - L['eh'] * 0.78),
+            p.line(open_curve(FF.eyes.pts([(cx - sgn * L['ew'] * 0.85, cy - L['eh'] * 0.35), (cx, cy - L['eh'] * 0.78),
                                       (cx + sgn * L['ew'] * 1.08, cy - L['eh'] * 0.3)]), 3), INK, 3.0)
             for k in range(2):
                 a = (cx + sgn * L['ew'] * (0.75 + 0.25 * k), cy - L['eh'] * (0.75 - 0.25 * k))
@@ -435,10 +435,10 @@ def _front_head(img, p, sp, t, hx, hy):
                (e - 0.02, -0.22), (e + 0.025, 0.04), (e + 0.01, 0.32), (e - 0.025, 0.3), (c, 0.08), (c * 0.6, 0.0),
                (0.1, -0.03), (-0.1, -0.06), (-c * 0.7, -0.1), (-c + 0.02, 0.04), (-e + 0.01, 0.34)]
         p.poly(curve(f.pts(cap), 2), hc, INK, 2.4)
-        p.line(curve(f.pts([(-0.16, -0.42), (-0.15, -0.26), (-0.14, -0.14)]), 3), dk(hc, 0.6), 1.8)   # the parting
+        p.line(open_curve(f.pts([(-0.16, -0.42), (-0.15, -0.26), (-0.14, -0.14)]), 3), dk(hc, 0.6), 1.8)   # the parting
         for k in range(6):                                    # strands swept from the parting to our right
             u0 = -0.12 + 0.07 * k
-            p.line(curve(f.pts([(u0, -0.36 + 0.02 * k), (u0 + 0.08, -0.2), (u0 + 0.13, -0.04 + 0.01 * k)]), 3),
+            p.line(open_curve(f.pts([(u0, -0.36 + 0.02 * k), (u0 + 0.08, -0.2), (u0 + 0.13, -0.04 + 0.01 * k)]), 3),
                    dk(hc, 0.72), 1.4)
     if fc.get('piercings'):                                   # Milburn note 2 (17 Nov): drawn last, over the fringe
         piercings(p, FF.marks, L, fc, sp.get('brow_up', 0.012 * up), sp.get('frown', 0.0))
@@ -461,16 +461,16 @@ def face_detail(p, f, L, fc, skin, seen=_all_seen):
         cx, ey, w = sgn * L['ecx'], L['eye_y'], L['ew'] * 0.6
         if soft:
             if seen(sgn * L['mw'] * 0.7, L['lip0']):
-                p.line(curve(f.pts([(sgn * L['nw'] * 0.75, L['nose_y'] + 0.0), (sgn * L['mw'] * 0.72, L['lip0'])]), 3),
+                p.line(open_curve(f.pts([(sgn * L['nw'] * 0.75, L['nose_y'] + 0.0), (sgn * L['mw'] * 0.72, L['lip0'])]), 3),
                        dk(skin, 0.88), 1.2)
             continue
         if seen(cx, ey + 0.06):
-            p.line(curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.064), (cx + w * 0.7, ey + 0.046)]), 3), sh, 1.5)
+            p.line(open_curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.064), (cx + w * 0.7, ey + 0.046)]), 3), sh, 1.5)
         if seen(sgn * L['mw'] * 0.7, L['lip0']):
-            p.line(curve(f.pts([(sgn * L['nw'] * 0.62, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.7, L['lip0'] + 0.01),
+            p.line(open_curve(f.pts([(sgn * L['nw'] * 0.62, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.7, L['lip0'] + 0.01),
                                 (sgn * L['mw'] * 0.76, L['lip13'] + 0.03)]), 3), dk(skin, 0.78), 1.6)
     if not fc.get('beard') and not soft and seen(0.0, 0.93):
-        p.line(curve(f.pts([(-0.025, 0.93), (0.0, 0.94), (0.025, 0.93)]), 3), dk(skin, 0.8), 1.4)
+        p.line(open_curve(f.pts([(-0.025, 0.93), (0.0, 0.94), (0.025, 0.93)]), 3), dk(skin, 0.8), 1.4)
 
 
 def pencil(p, f, L, fc):
@@ -591,14 +591,14 @@ def _hair_mass(p, f, L, fc, hc):
     else:                                                     # bun: a knot on the crown
         p.poly(curve(f.pts([(-0.13, -0.46), (-0.12, -0.62), (0.0, -0.68), (0.12, -0.62), (0.13, -0.46)]), 3), hc, INK,
                2.2)
-        p.line(curve(f.pts([(-0.08, -0.6), (0.0, -0.56), (0.08, -0.6)]), 3), dk(hc, 0.7), 1.4)
+        p.line(open_curve(f.pts([(-0.08, -0.6), (0.0, -0.56), (0.08, -0.6)]), 3), dk(hc, 0.7), 1.4)
         return
     p.poly(curve(f.pts(pts), 3), hc, INK, 2.4)
     rng = np.random.default_rng(len(fc['m']) * 7 + len(st))
     for _ in range(14 if st != 'curly' else 0):              # strands falling down the mass
         u = rng.choice([-1, 1]) * rng.uniform(e + 0.01, e + 0.08)
         v0 = rng.uniform(0.1, 0.4)
-        p.line(curve(f.pts([(u, v0), (u * 1.03, v0 + 0.25), (u * 0.99, v0 + (0.45 if st == 'bob' else 0.9))]), 3),
+        p.line(open_curve(f.pts([(u, v0), (u * 1.03, v0 + 0.25), (u * 0.99, v0 + (0.45 if st == 'bob' else 0.9))]), 3),
                dk(hc, 1.6) if st == 'long' else dk(hc, 0.75), 1.3)   # long: light strands (hunt 1: a black block)
     if st == 'curly' and fc.get('hair_streak'):
         _streaked_mass(p, f, e, fc, hc, rng)
@@ -628,8 +628,8 @@ def messy_bun(p, f, L, fc, hc):
     for u, v, du in ((-0.1, -0.82, -0.06), (0.06, -0.86, 0.05), (0.17, -0.7, 0.07)):   # loose curls off the top
         x0, y0 = f(u, v)
         x1, y1 = f(u + du, v - 0.05)
-        p.line(curve([(x0, y0), ((x0 + x1) / 2 - 6, (y0 + y1) / 2), (x1, y1)], 3), INK, 4.4)
-        p.line(curve([(x0, y0), ((x0 + x1) / 2 - 6, (y0 + y1) / 2), (x1, y1)], 3), hc, 2.4)
+        p.line(open_curve([(x0, y0), ((x0 + x1) / 2 - 6, (y0 + y1) / 2), (x1, y1)], 3), INK, 4.4)
+        p.line(open_curve([(x0, y0), ((x0 + x1) / 2 - 6, (y0 + y1) / 2), (x1, y1)], 3), hc, 2.4)
 
 
 def _rr(f, r):
@@ -652,7 +652,7 @@ def messy_front(p, f, L, fc, hc, hl):
             for i in range(11):
                 t = i / 10
                 pts.append((sgn * (x0 + 0.03 * math.sin(t * math.pi * 3.5 + k)), y0 + t * ln))
-            q = curve(f.pts(pts), 3)
+            q = open_curve(f.pts(pts), 3)
             p.line(q, INK, 6.2 - k)
             p.line(q, hc, 3.8 - k)
             p.line(q, B.lt(hc, 1.25), 1.0)
@@ -738,7 +738,7 @@ def shag_mass(p, f, L, fc, hc):
         sgn = -1 if k % 2 else 1
         u = sgn * (e + 0.015 + 0.012 * (k // 2))
         col = dk(hc, 0.62) if k % 3 else B.lt(hc, 1.35)
-        p.line(curve(f.pts([(u, 0.1 + 0.03 * k), (u + sgn * 0.03, 0.6), (u + sgn * 0.01, 1.15)]), 3), col, 1.5)
+        p.line(open_curve(f.pts([(u, 0.1 + 0.03 * k), (u + sgn * 0.03, 0.6), (u + sgn * 0.01, 1.15)]), 3), col, 1.5)
     o2 = curve(f.pts(pts), 2)
     p.line(o2 + o2[:1], INK, 2.4)
 
@@ -766,9 +766,9 @@ def shag_front(p, f, L, fc, hc):
     for k in range(10):                                      # the fringe's strands: down from the crown, a slight sweep
         u = -c + 2 * c * (k + 0.5) / 10
         col = dk(hc, 0.6) if k % 2 else B.lt(hc, 1.3)
-        p.line(curve(f.pts([(u * 0.6, -0.44), (u * 0.9, -0.2), (u + 0.01, fb - 0.06)]), 3), col, 1.4)
+        p.line(open_curve(f.pts([(u * 0.6, -0.44), (u * 0.9, -0.2), (u + 0.01, fb - 0.06)]), 3), col, 1.4)
     for sgn in (-1, 1):                                      # the temple layers' strands
-        p.line(curve(f.pts([(sgn * (c + 0.02), -0.05), (sgn * (e - 0.02), 0.25), (sgn * e, 0.55)]), 3),
+        p.line(open_curve(f.pts([(sgn * (c + 0.02), -0.05), (sgn * (e - 0.02), 0.25), (sgn * e, 0.55)]), 3),
                dk(hc, 0.6), 1.4)
     o = curve(f.pts(cap), 2)
     p.line(o + o[:1], INK, 2.4)
@@ -794,10 +794,10 @@ def _hair_front(p, f, L, fc, hc, skin):
             p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
         if bare_skull(fc):                                    # the crown's crease, moved down with the dome
             k = SKULL_CROWN / -0.42
-            p.line(curve(f.pts([(-0.12, -0.3 * k), (0.0, -0.33 * k), (0.12, -0.3 * k)]), 3), dk(skin, 0.86), 1.4)
+            p.line(open_curve(f.pts([(-0.12, -0.3 * k), (0.0, -0.33 * k), (0.12, -0.3 * k)]), 3), dk(skin, 0.86), 1.4)
             p.poly(oval(*f(0.1, SKULL_CROWN * 0.6), 13, 6, 16, -0.3), B.lt(skin, 1.14), None)
         else:
-            p.line(curve(f.pts([(-0.12, -0.3), (0.0, -0.33), (0.12, -0.3)]), 3), dk(skin, 0.86), 1.4)
+            p.line(open_curve(f.pts([(-0.12, -0.3), (0.0, -0.33), (0.12, -0.3)]), 3), dk(skin, 0.86), 1.4)
         return
     if st == 'shag':
         return shag_front(p, f, L, fc, hc)
@@ -827,28 +827,28 @@ def _hair_front(p, f, L, fc, hc, skin):
     elif st == 'bob':
         for k in range(7):
             u = -c * 0.55 + k * c * 0.18
-            p.line(curve(f.pts([(u * 0.6, -0.4), (u * 0.9, -0.2), (u, L['brow_y'] - 0.08)]), 3), dk(hc, 0.72), 1.3)
+            p.line(open_curve(f.pts([(u * 0.6, -0.4), (u * 0.9, -0.2), (u, L['brow_y'] - 0.08)]), 3), dk(hc, 0.72), 1.3)
     else:                                                     # drawn straight back from the hairline
         for k in range(7):
             u = -c * 0.75 + k * c * 0.25
-            p.line(curve(f.pts([(u, hl - 0.02), (u * 0.7, -0.24), (u * 0.3, -0.42)]), 3), dk(hc, 0.72), 1.3)
+            p.line(open_curve(f.pts([(u, hl - 0.02), (u * 0.7, -0.24), (u * 0.3, -0.42)]), 3), dk(hc, 0.72), 1.3)
     if st == 'pony' and fc.get('pony_high'):           # GTA (Lucia; critique r1): a high ponytail from the front:
         p.poly(curve(f.pts([(-0.1, -0.44), (0.0, -0.5), (0.1, -0.44)]), 2), hc, INK, 2.0)   # its root over the crown
         tail = [(e - 0.06, -0.24), (e + 0.14, -0.08), (e + 0.24, 0.3), (e + 0.2, 0.7), (e + 0.1, 0.92),
                 (e + 0.04, 0.96), (e + 0.0, 0.7), (e + 0.02, 0.3), (e - 0.03, 0.0)]   # the tail past her cheek: full
         p.poly(curve(f.pts(tail), 3), hc, INK, 2.2)                        # (Sam's likeness note, chat 9)
         for u in (0.04, 0.09, 0.14):
-            p.line(curve(f.pts([(e + u, -0.02), (e + u + 0.05, 0.35), (e + u - 0.01, 0.8)]), 3), dk(hc, 0.7), 1.2)
+            p.line(open_curve(f.pts([(e + u, -0.02), (e + u + 0.05, 0.35), (e + u - 0.01, 0.8)]), 3), dk(hc, 0.7), 1.2)
         for (u0, v0), (u1, v1) in (((e + 0.1, 0.9), (e + 0.16, 1.0)), ((e + 0.05, 0.93), (e + 0.02, 1.03)),
                                    ((e + 0.2, 0.62), (e + 0.27, 0.7))):    # split ends off the tail
-            p.line(curve(f.pts([(u0, v0), ((u0 + u1) / 2 + 0.01, (v0 + v1) / 2), (u1, v1)]), 3), INK, 3.0)
-            p.line(curve(f.pts([(u0, v0), ((u0 + u1) / 2 + 0.01, (v0 + v1) / 2), (u1, v1)]), 3), hc, 1.4)
+            p.line(open_curve(f.pts([(u0, v0), ((u0 + u1) / 2 + 0.01, (v0 + v1) / 2), (u1, v1)]), 3), INK, 3.0)
+            p.line(open_curve(f.pts([(u0, v0), ((u0 + u1) / 2 + 0.01, (v0 + v1) / 2), (u1, v1)]), 3), hc, 1.4)
     if fc.get('hoops'):                                       # GTA (Lucia): small gold hoops at the ear lobes
         for sgn in (-1, 1):
             x, y = f(sgn * (e + 0.01), 0.5)
             p.poly(oval(x, y + 9, 7, 9, 14), None, (222, 180, 70), 2.6)
     if fc.get('hair_loose'):                                  # GTA (Lucia): a middle parting, loose strands either
-        p.line(curve(f.pts([(0.0, hl - 0.01), (0.01, -0.3), (0.0, -0.44)]), 3), dk(hc, 0.55), 1.8)  # side of the face
+        p.line(open_curve(f.pts([(0.0, hl - 0.01), (0.01, -0.3), (0.0, -0.44)]), 3), dk(hc, 0.55), 1.8)  # side of the face
         for sgn in (-1, 1):
             for k, (w, dv) in enumerate(((0.07, 0.0), (0.05, 0.08))):
                 x0 = sgn * (c * 0.55 - k * 0.04)
@@ -869,7 +869,7 @@ def _glasses(p, f, L, col, thick=False):
                    (cx - w * 0.96, cy + h * 0.8)]
             p.poly(curve(f.pts(box), 2), None, INK, 9.0)            # critique r1: read as thin wire: heavier
             p.poly(curve(f.pts(box), 2), None, col, 6.0)
-        p.line(curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.02), (L['ecx'] - w, L['eye_y'] - 0.01)]),
+        p.line(open_curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.02), (L['ecx'] - w, L['eye_y'] - 0.01)]),
                      3), col, 5.0)
         return
     for sgn in (-1, 1):
@@ -877,7 +877,7 @@ def _glasses(p, f, L, col, thick=False):
         x0, y0 = f(cx - w, cy - h)
         x1, y1 = f(cx + w, cy + h)
         p.poly(oval((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 18), None, col, 2.6)
-    p.line(curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.03), (L['ecx'] - w, L['eye_y'] - 0.01)]),
+    p.line(open_curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.03), (L['ecx'] - w, L['eye_y'] - 0.01)]),
                  3), col, 2.4)
 
 
@@ -919,7 +919,7 @@ def skirt_torso(img, p, sp, t):
            (0, hem - 4), (-sw * 1.2, hem + 8), (-sw * 2.3, hem - 24), (-sw * 1.5, top + 140)]
     p.poly(curve(pts, 3), c, INK, 2.6)
     for u in (-0.9, -0.3, 0.3, 0.9):                       # folds falling from the waist
-        p.line(curve([(u * sw * 0.6, top + 30), (u * sw * 0.9, top + 160), (u * sw * 1.2, hem - 20)], 3),
+        p.line(open_curve([(u * sw * 0.6, top + 30), (u * sw * 0.9, top + 160), (u * sw * 1.2, hem - 20)], 3),
                B.lt(c, 1.9), 1.6)
 
 
@@ -968,7 +968,7 @@ def biker_torso(img, p, sp, t):
     p.poly(curve([(-44, -2), (0, 40), (44, -2), (46, 120), (34, bot - 6), (-34, bot - 6), (-46, 120)], 3),
            vest, INK, 2.0)                                                        # the vest between the fronts
     p.poly(curve([(-30, -6), (30, -6), (24, 10), (0, 30), (-24, 10)], 3), sp['skin'], None)   # bare skin above it
-    p.line(curve([(-30, 4), (0, 30), (30, 4)], 3), dk(vest, 0.8), 1.6)            # the vest's scoop neck
+    p.line(open_curve([(-30, 4), (0, 30), (30, 4)], 3), dk(vest, 0.8), 1.6)            # the vest's scoop neck
     for k in range(4):                                                            # ribbing
         x = -18 + k * 12
         p.line([(x, 70), (x, bot - 20)], dk(vest, 0.9), 1.0)
@@ -977,7 +977,7 @@ def biker_torso(img, p, sp, t):
         lap = [(sgn * 40, -10), (sgn * 70, -4), (sgn * 98, 30), (sgn * 92, 96), (sgn * 66, 92), (sgn * 48, 170),
                (sgn * 46, 120)]
         p.poly(curve(lap, 1), B.lt(jk, 1.35), INK, 2.6)                          # wide notched lapels, a sheen
-        p.line(curve([(sgn * 72, 4), (sgn * 90, 34), (sgn * 86, 86)], 2), B.lt(jk, 2.6), 2.0)
+        p.line(open_curve([(sgn * 72, 4), (sgn * 90, 34), (sgn * 86, 86)], 2), B.lt(jk, 2.6), 2.0)
         p.poly(oval(sgn * 90, 88, 4.2, 4.2, 8), (214, 214, 220), INK, 0.9)         # studs at the lapel points
         p.poly(oval(sgn * 56, 158, 4.2, 4.2, 8), (214, 214, 220), INK, 0.9)
         p.line([(sgn * 46, 168), (sgn * 36, bot - 6)], INK, 2.4)                   # the jacket fronts' edges
@@ -987,7 +987,7 @@ def biker_torso(img, p, sp, t):
     p.line([(54, 250), (90, 244)], (196, 196, 202), 2.4)                          # a pocket zip
     p.line([(-90, 300), (-120, 294)], (196, 196, 202), 2.4)
     gold = (222, 180, 70)
-    p.line(curve([(-26, 2), (-14, 56), (0, 74), (14, 56), (26, 2)], 3), gold, 2.6)  # the gold chain
+    p.line(open_curve([(-26, 2), (-14, 56), (0, 74), (14, 56), (26, 2)], 3), gold, 2.6)  # the gold chain
     p.poly([(0, 72), (9, 84), (0, 98), (-9, 84)], gold, dk(gold, 0.6), 1.2)        # the pendant
 
 
@@ -995,7 +995,7 @@ def biker_back(img, p, sp, t):
     """The biker jacket from behind: its collar round the neck and a yoke seam across the shoulders."""
     jk = sp.get('jacket', (36, 34, 36))
     p.poly([(-44, -6), (44, -6), (48, 18), (-48, 18)], jk, INK, 2.2)
-    p.line(curve([(-60, 70), (0, 84), (60, 70)], 3), B.lt(jk, 2.4), 1.6)
+    p.line(open_curve([(-60, 70), (0, 84), (60, 70)], 3), B.lt(jk, 2.4), 1.6)
 
 
 class _Scaled:
@@ -1026,19 +1026,19 @@ def unicorn_torso(img, p, sp, t):
         o = (k - 2.5) * 5.0
         pts = [(cx - 32, cy + 14 + o * 0.4), (cx - 52 - o * 0.3, cy + 60 + o * 0.6), (cx - 46 - o, bot - 60),
                (cx - 34 - o * 1.2, bot)]
-        p.line(curve(pts, 3), c, 5.4)
+        p.line(open_curve(pts, 3), c, 5.4)
     for k in range(5):                                    # the splash where it lands
         p.poly(oval(cx - 54 + k * 9, bot + 4 - (k % 2) * 4, 4.4, 3.4, 8), bands[k], None)
     mane = [(cx + 4, cy - 40), (cx + 30, cy - 34), (cx + 40, cy - 6), (cx + 34, cy + 30), (cx + 18, cy + 34)]
     p.poly(curve(mane, 3), (234, 140, 190), INK, 1.4)
-    p.line(curve([(cx + 12, cy - 36), (cx + 30, cy - 10), (cx + 26, cy + 24)], 3), (160, 110, 200), 3.0)
+    p.line(open_curve([(cx + 12, cy - 36), (cx + 30, cy - 10), (cx + 26, cy + 24)], 3), (160, 110, 200), 3.0)
     head = [(cx + 6, cy - 38), (cx + 20, cy - 26), (cx + 22, cy + 26), (cx + 4, cy + 30), (cx - 10, cy + 12),
             (cx - 30, cy + 10), (cx - 36, cy + 2), (cx - 30, cy - 10), (cx - 10, cy - 24)]
     p.poly(curve(head, 2), white, INK, 1.8)
     p.poly([(cx - 30, cy + 8), (cx - 36, cy + 18), (cx - 20, cy + 14)], (190, 70, 90), INK, 1.2)    # open mouth
     p.poly([(cx - 4, cy - 30), (cx + 6, cy - 34), (cx - 14, cy - 66)], horn, INK, 1.4)              # the horn
     p.line([(cx - 2, cy - 40), (cx - 8, cy - 46)], dk(horn, 0.7), 1.0)
-    p.line(curve([(cx - 12, cy - 12), (cx - 6, cy - 9), (cx - 1, cy - 12)], 2), INK, 1.8)            # a shut eye
+    p.line(open_curve([(cx - 12, cy - 12), (cx - 6, cy - 9), (cx - 1, cy - 12)], 2), INK, 1.8)            # a shut eye
     p.poly([(cx + 4, cy - 40), (cx + 10, cy - 54), (cx + 14, cy - 36)], white, INK, 1.4)            # the ear
 
 
@@ -1047,10 +1047,10 @@ def scoop_torso(img, p, sp, t):
     under it, a fine gold chain with a small pendant."""
     top = sp.get('jacket', (120, 150, 200))
     p.poly(curve([(-46, -6), (46, -6), (40, 14), (0, 44), (-40, 14)], 3), sp['skin'], None)
-    p.line(curve([(-46, 2), (-30, 30), (0, 46), (30, 30), (46, 2)], 3), INK, 2.0)
-    p.line(curve([(-40, 8), (-26, 34), (0, 52), (26, 34), (40, 8)], 3), dk(top, 0.8), 1.4)
+    p.line(open_curve([(-46, 2), (-30, 30), (0, 46), (30, 30), (46, 2)], 3), INK, 2.0)
+    p.line(open_curve([(-40, 8), (-26, 34), (0, 52), (26, 34), (40, 8)], 3), dk(top, 0.8), 1.4)
     gold = (222, 180, 70)
-    p.line(curve([(-22, -2), (-12, 22), (0, 30), (12, 22), (22, -2)], 3), gold, 1.8)
+    p.line(open_curve([(-22, -2), (-12, 22), (0, 30), (12, 22), (22, -2)], 3), gold, 1.8)
     p.poly(oval(0, 33, 3.4, 4.2, 8), gold, dk(gold, 0.6), 0.8)
 
 
@@ -1209,7 +1209,7 @@ def headphones3d(p, sp, yaw, band_only=False):
                 run.append(proj(pt))
                 continue
             if len(run) > 1:
-                pts = curve(run, 2)
+                pts = open_curve(run, 2)
                 p.line(pts, INK, 15.0)
                 p.line(pts, c, 10.5)
                 p.line([(x, y - 2.5) for x, y in pts], B.lt(c, 2.0), 2.4)

@@ -84,7 +84,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import burnham as B              # noqa: E402  camera, pen, canvas
-from ed import INK, curve, oval, smooth   # noqa: E402
+from ed import INK, curve, open_curve, oval, smooth   # noqa: E402
 from satire_style import rough   # noqa: E402
 import filmkit                   # noqa: E402
 import figure as F               # noqa: E402
@@ -1276,7 +1276,7 @@ def _clothes(p, L, jc, sd, t):
         for sgn in (-1, 1):
             p.line(curve([(sgn * (nw + 16), 10), (sgn * (sw * 0.6), sl + 40), (sgn * (sw - 20), sl + 150)], 3)[:-3], jd, 1.4)
     else:                                                 # blouse or shirt: soft drapes, a yoke seam
-        p.line(curve([(-sw + 22, sl + 40), (0, sl + 30), (sw - 22, sl + 40)], 3)[1:-1], jd, 1.4)
+        p.line(open_curve([(-sw + 22, sl + 40), (0, sl + 30), (sw - 22, sl + 40)], 3)[1:-1], jd, 1.4)
         for k in range(3):
             x = -sw * 0.5 + k * sw * 0.5
             p.line(curve([(x, sl + 60), (x + 10, 260), (x - 6, 420), (x + 4, 590)], 3)[:-3], jd, 1.4)
@@ -1297,7 +1297,7 @@ def _hair(p, L, st, hc, skin, cx, cy, sd):
                [(cx + rx * 0.9, cy + ry * 0.55), (cx + rx + 3, cy - 6), (cx + rx * 0.7, cy + ry * 0.25), (cx, cy + ry * 0.36),
                 (cx - rx * 0.7, cy + ry * 0.25)]
         p.poly(curve(band, 3), hc, INK, 2.2)
-        p.line(curve([(cx - rx * 0.3, cy - ry * 0.6), (cx, cy - ry * 0.7), (cx + rx * 0.2, cy - ry * 0.62)], 3)[1:-1],
+        p.line(open_curve([(cx - rx * 0.3, cy - ry * 0.6), (cx, cy - ry * 0.7), (cx + rx * 0.2, cy - ry * 0.62)], 3)[1:-1],
                B.lt(skin, 1.08), 3)
         return
     if st == 'long':
@@ -1352,7 +1352,7 @@ def _hair(p, L, st, hc, skin, cx, cy, sd):
         else:
             p.poly(curve(oval(cx + 4, cy - ry * 0.2, 34 * tf[0], 28, 10), 3), hc, INK, 2.4)
             p.line(oval(cx + 4, cy - ry * 0.2, 18, 12, 10, 0.4, 4.6), hd, 1.4)
-    p.line(curve([(cx - rx * 0.5, cy - ry * 0.75), (cx - rx * 0.2, cy - ry * 0.88), (cx + rx * 0.1, cy - ry * 0.86)], 3)[1:-1],
+    p.line(open_curve([(cx - rx * 0.5, cy - ry * 0.75), (cx - rx * 0.2, cy - ry * 0.88), (cx + rx * 0.1, cy - ry * 0.86)], 3)[1:-1],
            hl, 2.4)                                                                # a flat sheen on top
 
 

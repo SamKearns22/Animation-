@@ -9,6 +9,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 Every pack: the rulebook's "Working with Sam" (word for word from CLAUDE.md) has a part for each stage; the pack names
 it. `guides/rule-history.md` is read only when a rule is being changed.
 **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
+**Known fixes (R9, Sam 5 Dec):** a refused site, Wikimedia, speech timing, joins, splices: read `notes/known-fixes.md` (one page) before trying anything else.
 
 ## Plan (Opus, high): the brief, staging, questions, the estimate
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
@@ -18,6 +19,12 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
   `guides/tiktok-design.md` Hook Text; the film's notes from `notes/_template.md`.
   Acting: pick each feeling and gesture from the passed set, `guides/acting-set.md` (code `source/actingset.py`), never a guessed setting.
+- **Beat sheet before any drawing** (R10, Sam 5 Dec; rule 74): once the shots are locked and before any drawing or
+  the first animatic, write `notes/FILM-beats.md` from `guides/beat-sheet-template.md`: one block per shot, for each
+  line a few plain words on what the person wants, what they feel, what the viewer must notice, where the laugh is.
+  Send it as one message; Sam answers Y or fixes lines; then write "Beat sheet agreed by Sam: DATE" at its top. The
+  acting list and the meaning beside each move (R8) are written from the agreed beats. Handover end stops a new film
+  drawn without it (kittest `beat_sheet_agreed`).
 - **Acting notes after the first answers** (rule 74, Sam 28 Nov): once Sam answers the first questions, the next reply
   sends him the acting list in plain words, shot by shot, every person (silent ones too), and the notes get "Acting
   notes sent to Sam: DATE" (handover end stops without it).

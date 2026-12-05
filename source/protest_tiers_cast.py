@@ -37,7 +37,7 @@ import people as PK                  # noqa: E402
 import people_parts as PPt           # noqa: E402
 import moves                         # noqa: E402
 import grips                         # noqa: E402
-from ed import INK, curve, oval      # noqa: E402
+from ed import INK, curve, open_curve, oval      # noqa: E402
 from satire_style import install_circle_hands   # noqa: E402
 
 PPt.TRUE_SKULL = True               # O5 (Sam's Y, 16 Nov): bald heads drawn as a true round skull, this film only
@@ -1362,7 +1362,7 @@ def baseball_cap(p, view, sp, hx, hy):
              (hx + r - 4, brow + 6)]                                                                       # read as a beret)
     p.poly(curve(crown, 3), CAP, INK, 2.4)
     for k in (-0.28, 0.0, 0.28):                          # the crown's seams
-        p.line(curve([(hx + o * 0.4, top), (hx + o * 0.4 + k * (r - l), top + 0.5 * hh),
+        p.line(open_curve([(hx + o * 0.4, top), (hx + o * 0.4 + k * (r - l), top + 0.5 * hh),
                       (hx + o * 0.4 + k * 1.2 * (r - l), brow - 4)], 2), CAP_D, 2.0)
     p.ell(hx + o * 0.4, top + 2, 8, 6, CAP_D, INK, 1.2)                  # the button on top
     peak = [(hx + l + 4 + o, brow), (hx + r - 4 + o, brow), (hx + r + 14 + o, brow + 22), (hx + o, brow + 40),
@@ -1410,7 +1410,7 @@ def headscarf(p, view, sp, hx, hy):
                (hx + r - 0.1 * hw, hy - 0.95 * hh), (hx + 0.1 * hw, top), (hx + l - 4, top + 0.5 * hh),
                (hx + l - 14, hy + 0.5 * hh), (hx + l + 10, hy + 1.2 * hh), (hx - 0.1 * hw, hy + 1.2 * hh)]
         p.poly(curve(out, 3), SCARF, INK, 2.4)
-        p.line(curve([(hx + l + 10, hy + 1.2 * hh), (hx + l - 4, hy + 1.55 * hh)], 1), SCARF_D, 9)   # the tail
+        p.line(open_curve([(hx + l + 10, hy + 1.2 * hh), (hx + l - 4, hy + 1.55 * hh)], 1), SCARF_D, 9)   # the tail
         p.ell(hx + 0.3 * hw, hy + 1.12 * hh, 14, 11, SCARF_D, INK, 1.6)          # the knot under her chin
         for k in range(4):
             p.ell(hx - 0.2 * hw + k * 0.0, top + (0.35 + 0.3 * k) * hh, 6, 6, SCARF_DOT, None)
@@ -1528,8 +1528,8 @@ def camera(p, view, sp):
         p.ell(112, 220, 16, 22, (60, 62, 66), INK, 1.6)
         return
     o = 16 if view == 'three' else 0
-    p.line(curve([(o - 60, -4), (o - 50, 120), (o - 30, 200)], 3), INK, 4)
-    p.line(curve([(o + 60, -4), (o + 50, 120), (o + 30, 200)], 3), INK, 4)
+    p.line(open_curve([(o - 60, -4), (o - 50, 120), (o - 30, 200)], 3), INK, 4)
+    p.line(open_curve([(o + 60, -4), (o + 50, 120), (o + 30, 200)], 3), INK, 4)
     p.poly([(o - 56, 190), (o + 56, 190), (o + 56, 262), (o - 56, 262)], CAMERA, INK, 2.2)
     p.poly([(o - 40, 180), (o - 10, 180), (o - 10, 192), (o - 40, 192)], CAMERA, INK, 1.6)
     p.ell(o + 6, 228, 26, 26, (70, 72, 78), INK, 2.0)

@@ -34,7 +34,7 @@ from contextlib import contextmanager
 import numpy as np
 import cv2
 
-from ink import INK, curve, oval
+from ink import INK, curve, open_curve, oval
 
 LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
@@ -611,7 +611,7 @@ def _ear_at(p, f, skin, ex, ey, deg):
     face = max(0.45, abs(math.sin(math.radians(deg)) * f.s - math.cos(math.radians(deg)) * 0))   # side on: full
     rx, ry = 11 + 8 * face, 24
     p.poly(oval(ex, ey, rx, ry, 20), skin, INK, 2.4)
-    p.line(curve([(ex + rx * 0.35, ey - ry * 0.6), (ex - rx * 0.35, ey - ry * 0.45), (ex - rx * 0.45, ey + ry * 0.1),
+    p.line(open_curve([(ex + rx * 0.35, ey - ry * 0.6), (ex - rx * 0.35, ey - ry * 0.45), (ex - rx * 0.45, ey + ry * 0.1),
                   (ex - rx * 0.1, ey + ry * 0.55)], 3), INK, 1.4)
     p.line([(ex + rx * 0.05, ey - ry * 0.1), (ex + rx * 0.3, ey + ry * 0.12)], tuple(int(c * 0.7) for c in skin), 1.6)
     return ex, ey
@@ -632,13 +632,13 @@ def nose(p, f, L, skin, prof):
     und = f.at(0.0, ny + 0.002, tip * (0.5 + 0.2 * ball))
     base = f.at(0.0, ny + 0.01, 0.02)
     back = [f.at(-0.06, ny + 0.01, 0.0), f.at(-0.06, ey + 0.04, 0.0)]
-    bridge = curve([nas, mid, top, tp], 4)
-    under = curve([tp, low, und, base], 4)
+    bridge = open_curve([nas, mid, top, tp], 4)            # open: the closed one ran back up the nose (R17)
+    under = open_curve([tp, low, und, base], 4)
     p.poly(bridge + under + back, skin, None)
     p.line(bridge + under[1:], INK, 2.0)
     wing = [f.at(-nw * 0.26, ny - 0.075, 0.05), f.at(-nw * 0.42, ny - 0.05, 0.05), f.at(-nw * 0.42, ny - 0.012, 0.04),
             f.at(-nw * 0.24, ny + 0.002, 0.04)]
-    p.line(curve(wing, 3), INK, 1.8)
+    p.line(open_curve(wing, 3), INK, 1.8)
     if f.s < 0.95:                                 # three-quarter: the near nostril shows under the tip
         nx, nyy = f.at(-nw * 0.12, ny - 0.01, tip * 0.45)
         p.poly(oval(nx, nyy, 5 * max(0.5, f.c + 0.3), 3, 10), tuple(int(c * 0.5) for c in skin), None)
@@ -1046,7 +1046,7 @@ def eyes(p, f, L, st, iris, skin, hood=False):
                       (ex + sgn * w * 1.12, ey + h * 0.15), (ex + sgn * w * 0.6, ey - h * 0.55),
                       (ex + sgn * w * 0.05, ey - h * 0.92)]
                 p.poly(hd, skin, None)
-                p.line(curve([(ex + sgn * w * 0.05, ey - h * 0.92), (ex + sgn * w * 0.6, ey - h * 0.55),
+                p.line(open_curve([(ex + sgn * w * 0.05, ey - h * 0.92), (ex + sgn * w * 0.6, ey - h * 0.55),
                               (ex + sgn * w * 1.12, ey + h * 0.15)], 3), INK, 2.4)
 
 

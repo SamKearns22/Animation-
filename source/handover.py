@@ -25,6 +25,7 @@ MAP
   routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults)
   acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults)
   crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults)
+  beats ............ in end (R10, Sam 5 Dec): a new film drawn before Sam agreed its beat sheet (beat_sheet_faults)
   branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main
                      line, last 7 days) must be merged or named in the notes
   reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search
@@ -560,6 +561,41 @@ def acting_sent_faults(film, notes=None):
         return []
     return ['ACTING: the notes hold an acting list but no "Acting notes sent to Sam: DATE" line (rule 74, Sam 28 Nov): '
             'send it to Sam in plain words, shot by shot, after his answers to the first questions, then write the line']
+
+
+BEATS_FROM = datetime(2026, 12, 5)   # R10 (Sam, 5 Dec: "start it"): films whose screenplay came on or after this
+
+
+def beat_sheet_faults(film, notes=None, beats=None, code=None):
+    """R10 (Sam, 26 Nov, Open Wounds chat 39: "Reserve job but just the beat sheet"; started 5 Dec): before any
+    drawing of a new film, a beat sheet per shot (guides/beat-sheet-template.md: for each line what the person wants,
+    feels, what the viewer must notice, where the laugh is), agreed by Sam on his phone. A film whose screenplay was
+    given on or after 5 Dec ("Screenplay and title: given DATE", written by kitfilm.py begin), once drawing has started
+    (its film code exists, or its notes hold an acting list), must have notes/FILM-beats.md with "Beat sheet agreed by
+    Sam: DATE". Practice jobs (Kind: practice) and older films are left alone. Example: notes/learn/beat-sheet/."""
+    p = notes or os.path.join(ROOT, 'notes', f'{film}.md')
+    if not film or not os.path.exists(p):
+        return []
+    s = open(p, encoding='utf-8').read()
+    m = re.search(r'screenplay and title: given (\d{1,2} \w{3} \d{4})', s, re.I)
+    try:
+        if not m or datetime.strptime(m.group(1), '%d %b %Y') < BEATS_FROM:
+            return []
+    except ValueError:
+        return []
+    if re.search(r'^kind: practice', s, re.I | re.M):
+        return []
+    code = code or os.path.join(ROOT, 'source', film.replace('-', '_') + '.py')
+    act = re.search(r'^## (?:Shots and )?the acting list.*?(?=^## |\Z)', s, re.S | re.M | re.I)
+    rows = [l for l in (act.group(0).splitlines() if act else []) if l.startswith('| ') and not l.startswith('| line')]
+    if not (os.path.exists(code) or rows):
+        return []
+    b = beats or os.path.join(os.path.dirname(p), f'{film}-beats.md')
+    if os.path.exists(b) and re.search(r'beat sheet agreed by sam: *\d', open(b, encoding='utf-8').read(), re.I):
+        return []
+    return ['BEATS: drawing has started on a new film with no beat sheet agreed by Sam (R10, Sam 5 Dec): write one block '
+            'per shot from guides/beat-sheet-template.md (wants, feels, notice, laugh for each line), send it to Sam, '
+            f'and when he says Y write "Beat sheet agreed by Sam: DATE" at the top of notes/{film}-beats.md']
 
 
 def changed_films():
@@ -1536,7 +1572,7 @@ def main(argv):
             film = ledger.film_of(rec)
         nf = opt('--notes')
         checks = [('quick', quick_faults), ('notes', lambda: _run(turns(rec), film, nf)),
-                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
+                  ('model', lambda: model_faults(film, nf)), ('draft', lambda: draft_faults(film, nf)), ('acting', lambda: acting_sent_faults(film, nf)), ('crowd', lambda: crowd_offer_faults(film, nf)), ('beats', lambda: beat_sheet_faults(film, nf)), ('report', lambda: kept_report_faults(film)),
                   ('unrouted', lambda: unrouted_faults(rec)),
                   ('branch', lambda: branch_faults(film, nf)), ('sentence', sentence_faults), ('freeze', freeze_faults),
                   ('cost', lambda: cost_faults(film, nf)), ('size', lambda: size_faults(film, nf)), ('routine', lambda: routine_faults(rec)),

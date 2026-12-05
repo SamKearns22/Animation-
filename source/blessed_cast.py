@@ -34,7 +34,7 @@ sys.path.insert(0, HERE)
 import ad_vanced_notice_cast as AV     # noqa: E402  (installs midterminal's hooks, turnhead, the Vance helpers)
 import json  # noqa: E402
 from midterminal_cast import B, TC, P4, V, dk, blend, FONT  # noqa: E402
-from ed import INK, curve, oval  # noqa: E402
+from ed import INK, curve, open_curve, oval  # noqa: E402
 import turnhead as TH  # noqa: E402
 MC = AV.MC
 
@@ -249,14 +249,14 @@ def _texture(p, f, poly_uv, n, seed, length=0.2):
         k += 1
         sw = rng.choice((-1, 1)) * 0.025
         pts = [(u, v), (u + sw, v + ln * 0.33), (u - sw, v + ln * 0.66), (u + sw * 0.5, v + ln)]
-        p.line(curve(f.pts(pts), 3), BR_GREY if rng.uniform() < 0.35 else BR_HAIR_L, 1.8)
+        p.line(open_curve(f.pts(pts), 3), BR_GREY if rng.uniform() < 0.35 else BR_HAIR_L, 1.8)
 
 
 def _top_strokes(p, f, L, knot):
     c = L['fhw'] * 0.5
     if knot:                                          # pulled back: a few lines sweeping back to the bun, low
         for a, b in (((-0.14, -0.2), (-0.06, -0.38)), ((0.14, -0.2), (0.06, -0.38))):
-            p.line(curve(f.pts([a, ((a[0] + b[0]) / 2 * 1.2, (a[1] + b[1]) / 2), b]), 3), BR_HAIR_L, 1.6)
+            p.line(open_curve(f.pts([a, ((a[0] + b[0]) / 2 * 1.2, (a[1] + b[1]) / 2), b]), 3), BR_HAIR_L, 1.6)
         return
     strokes = (((-0.08, -0.21), (-0.2, -0.4)), ((0.08, -0.21), (0.2, -0.4)), ((-0.22, -0.17), (-c - 0.04, -0.3)),
                ((0.22, -0.17), (c + 0.04, -0.3)), ((0.0, -0.22), (0.0, -0.44)))
@@ -264,7 +264,7 @@ def _top_strokes(p, f, L, knot):
         if i == 2 and f.tq > 0.4:                     # the far side narrows: its outer stroke would leave the hair
             continue
         mid = ((a[0] + b[0]) / 2 + (0.03 if i % 2 else -0.03), (a[1] + b[1]) / 2)
-        p.line(curve(f.pts([a, mid, b]), 3), BR_GREY if i == 1 else BR_HAIR_L, 1.8)
+        p.line(open_curve(f.pts([a, mid, b]), 3), BR_GREY if i == 1 else BR_HAIR_L, 1.8)
 
 
 def bun(p, f, back=False):
@@ -272,7 +272,7 @@ def bun(p, f, back=False):
     x, y = f(0.0, -0.47)
     p.poly(curve(oval(x, y, 28, 24, 18), 2), BR_HAIR, INK, 2.4)
     for k in range(3):
-        p.line(curve([(x - 22 + 14 * k, y - 18), (x - 14 + 14 * k, y - 4), (x - 20 + 14 * k, y + 12)], 3),
+        p.line(open_curve([(x - 22 + 14 * k, y - 18), (x - 14 + 14 * k, y - 4), (x - 20 + 14 * k, y + 12)], 3),
                BR_GREY if k == 1 else BR_HAIR_L, 1.8)
     p.line([(x - 14, y + 26), (x + 14, y + 26)], (30, 26, 24), 4.0)
 
@@ -303,7 +303,7 @@ def shades(p, f, L, lowered=False):
                 (cx - sgn * w * 0.76, ey - 0.01)]   # two lenses, a gap at the bridge (hunt 2: one band)
         q = curve(f.pts(lens), 3)
         p.poly(q, SHADES, INK, 4.2)
-        p.line(curve(f.pts([(cx - sgn * w * 0.45, ey - 0.04), (cx + sgn * w * 0.25, ey - 0.05)]), 2), (96, 102, 116), 2.4)
+        p.line(open_curve(f.pts([(cx - sgn * w * 0.45, ey - 0.04), (cx + sgn * w * 0.25, ey - 0.05)]), 2), (96, 102, 116), 2.4)
         p.line(f.pts([(cx + sgn * w * 1.05, ey - 0.06), (sgn * L['fw'] * 0.5, ey - 0.065)]), INK, 3.4)
     y = L['eye_y'] - 0.06 + dv
     p.line(f.pts([(-L['ecx'] + L['ew'] * 0.8, y), (L['ecx'] - L['ew'] * 0.8, y)]), INK, 3.0)
@@ -323,7 +323,7 @@ def tears(p, f, L, u=None):
         return
     for sgn in (-1, 1):
         x, y = f(sgn * (L['ecx'] - L['ew'] * 0.1), L['eye_y'] + 0.04)
-        p.line(curve([(x, y), (x + sgn * 2, y + 22), (x - sgn * 1, y + 44)], 3), (150, 196, 230), 3.2)
+        p.line(open_curve([(x, y), (x + sgn * 2, y + 22), (x - sgn * 1, y + 44)], 3), (150, 196, 230), 3.2)
         p.poly(oval(x - sgn * 1, y + 48, 4, 6, 10), (170, 210, 236), INK, 1.0)
 
 
@@ -335,7 +335,7 @@ def deep_set(p, f, L, skin):
         pts = [(cx - w, ey - 0.02), (cx - w * 0.6, ey - 0.06), (cx + w * 0.4, ey - 0.065), (cx + w * 1.05, ey - 0.03),
                (cx + w * 0.7, ey - 0.01), (cx - w * 0.6, ey - 0.012)]
         p.poly(curve(f.pts(pts), 3), sh, None)
-        p.line(curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.065), (cx + w * 0.7, ey + 0.045)]), 3),
+        p.line(open_curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.065), (cx + w * 0.7, ey + 0.045)]), 3),
                dk(skin, 0.74), 1.6)
 
 
@@ -449,7 +449,7 @@ def _brand_head(img, p, sp, t, hx, hy):
         if sgn < 0 and f.tq > 0.6:
             continue
         p.poly(curve(f.pts(lock), 2), BR_HAIR, None)
-        p.line(curve(f.pts(lock[:-3]), 2), INK, 2.4)              # inked on the face side only
+        p.line(open_curve(f.pts(lock[:-3]), 2), INK, 2.4)              # inked on the face side only
         _texture(p, f, lock, 5, 11 + sgn, 0.14)
     p.poly(curve(f.pts(cap), 2), BR_HAIR, INK, 2.4)
     _top_strokes(p, f, L, knot)
@@ -602,13 +602,13 @@ def _press_hair(img, p, f, L, sp):
         for k in range(14 if not st.get('curls') else 0):
             u = rng.uniform(-0.42, 0.42)
             x0, y0 = bx + u * H * 0.8, f.top - 0.36 * H + abs(u) * 0.2 * H
-            pen.line(curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
+            pen.line(open_curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
         if st.get('curls'):                                    # curls: little loops all over
             for k in range(40):
                 x, y = bx + rng.uniform(-0.5, 0.5) * H, f.top + rng.uniform(-0.45, 0.65) * H
                 pen.line(oval(x, y, 9, 7, 10, 0.3, math.pi * 1.6), dk(hc, 0.66), 1.4)
         if st.get('parting'):
-            pen.line(curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
+            pen.line(open_curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
     TH.clipped(img, p, mask, strands)
     if st.get('pony'):                                         # a ponytail from the back of the head, a band round it
         x, y = bx, f.top + 0.36 * H
@@ -616,7 +616,7 @@ def _press_hair(img, p, f, L, sp):
                 (x + 16, y)]
         p.poly(curve(tail, 3), hc, INK, 2.2)
         for k in range(3):
-            p.line(curve([(x - 6 + 6 * k, y + 14), (x - 10 + 7 * k, y + 80), (x - 4 + 4 * k, y + 140)], 3), dk(hc, 0.72), 1.3)
+            p.line(open_curve([(x - 6 + 6 * k, y + 14), (x - 10 + 7 * k, y + 80), (x - 4 + 4 * k, y + 140)], 3), dk(hc, 0.72), 1.3)
         p.poly(oval(x, y + 6, 18, 8, 12), (40, 40, 44), INK, 1.6)
 
 
@@ -655,7 +655,7 @@ def brand_torso(img, p, sp, t):
     for k in range(5):
         x = -10 + 5 * k
         p.line([(x, 56 + 6 * (k % 2)), (x + 3, 70 + 6 * (k % 2))], dk(BR_HAIR, 1.4), 1.4)
-    p.line(curve([(-18, 4), (-8, 60), (0, 84), (8, 60), (18, 4)], 3), (190, 190, 196), 1.4)    # the chain
+    p.line(open_curve([(-18, 4), (-8, 60), (0, 84), (8, 60), (18, 4)], 3), (190, 190, 196), 1.4)    # the chain
     p.poly([(-3, 82), (3, 82), (3, 112), (-3, 112)], (200, 200, 206), INK, 1.0)                # the crucifix
     p.poly([(-10, 90), (10, 90), (10, 96), (-10, 96)], (200, 200, 206), INK, 1.0)
     if look == 'trial':
@@ -663,7 +663,7 @@ def brand_torso(img, p, sp, t):
             pts = [(sgn * 30, -6), (sgn * 56, 4), (sgn * 52, 200), (sgn * 58, 420), (sgn * 30, 430), (sgn * 26, 210),
                    (sgn * 18, 40)]
             p.poly(curve(pts, 3), SCARF, INK, 2.2)
-            p.line(curve([(sgn * 40, 30), (sgn * 38, 220), (sgn * 44, 410)], 3), dk(SCARF, 0.86), 1.6)
+            p.line(open_curve([(sgn * 40, 30), (sgn * 38, 220), (sgn * 44, 410)], 3), dk(SCARF, 0.86), 1.6)
             for k in range(5):
                 x = sgn * (30 + 6 * k)
                 p.line([(x, 428), (x + sgn * 1, 446)], dk(SCARF, 0.8), 1.6)
@@ -691,7 +691,7 @@ def officer_torso(img, p, sp, t):
         p.poly([(sgn * sw * 0.35, 10), (sgn * sw * 0.85, 26), (sgn * sw * 0.85, 46), (sgn * sw * 0.35, 30)],
                (20, 20, 24), INK, 1.6)
     p.poly([(-sw * 0.98, 466), (sw * 0.98, 466), (sw * 0.98, 496), (-sw * 0.98, 496)], (20, 20, 24), INK, 1.6)
-    p.line(curve([(sw * 0.5, 500), (sw * 0.58, 560), (sw * 0.66, 520)], 3), (190, 190, 196), 2.4)
+    p.line(open_curve([(sw * 0.5, 500), (sw * 0.58, 560), (sw * 0.66, 520)], 3), (190, 190, 196), 2.4)
     p.ell(sw * 0.62, 566, 9, 9, None, (190, 190, 196), 2.4)
     p.poly([(-sw * 0.62, 96), (-sw * 0.32, 96), (-sw * 0.32, 130), (-sw * 0.62, 130)], (240, 240, 240), INK, 1.2)  # badge
     p.poly([(sw * 0.3, 70), (sw * 0.62, 70), (sw * 0.62, 176), (sw * 0.3, 176)], (20, 20, 24), INK, 1.6)  # note 28:
@@ -821,11 +821,11 @@ def _inmate_head(img, p, sp, t, hx, hy):
     sh = dk(skin, 0.84)                                       # detail: eye bags, the smile folds, a chin dimple
     for sgn in (-1, 1):
         cx, ey, w = sgn * L['ecx'], L['eye_y'], L['ew'] * 0.6
-        p.line(curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.064), (cx + w * 0.7, ey + 0.046)]), 3), sh, 1.5)
-        p.line(curve(f.pts([(sgn * L['nw'] * 0.62, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.7, L['lip0'] + 0.01),
+        p.line(open_curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.064), (cx + w * 0.7, ey + 0.046)]), 3), sh, 1.5)
+        p.line(open_curve(f.pts([(sgn * L['nw'] * 0.62, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.7, L['lip0'] + 0.01),
                             (sgn * L['mw'] * 0.76, L['lip13'] + 0.03)]), 3), dk(skin, 0.78), 1.6)
     if not fc.get('beard'):
-        p.line(curve(f.pts([(-0.025, 0.93), (0.0, 0.94), (0.025, 0.93)]), 3), dk(skin, 0.8), 1.4)
+        p.line(open_curve(f.pts([(-0.025, 0.93), (0.0, 0.94), (0.025, 0.93)]), 3), dk(skin, 0.8), 1.4)
     if fc.get('freckles'):
         rng = np.random.default_rng(31)
         for _ in range(22):
@@ -867,10 +867,10 @@ def _inmate_head(img, p, sp, t, hx, hy):
                (e - 0.02, -0.22), (e + 0.025, 0.04), (e + 0.01, 0.32), (e - 0.025, 0.3), (c, 0.08), (c * 0.6, 0.0),
                (0.1, -0.03), (-0.1, -0.06), (-c * 0.7, -0.1), (-c + 0.02, 0.04), (-e + 0.01, 0.34)]
         p.poly(curve(f.pts(cap), 2), hc, INK, 2.4)
-        p.line(curve(f.pts([(-0.16, -0.42), (-0.15, -0.26), (-0.14, -0.14)]), 3), dk(hc, 0.6), 1.8)   # the parting
+        p.line(open_curve(f.pts([(-0.16, -0.42), (-0.15, -0.26), (-0.14, -0.14)]), 3), dk(hc, 0.6), 1.8)   # the parting
         for k in range(6):                                    # strands swept from the parting to our right
             u0 = -0.12 + 0.07 * k
-            p.line(curve(f.pts([(u0, -0.36 + 0.02 * k), (u0 + 0.08, -0.2), (u0 + 0.13, -0.04 + 0.01 * k)]), 3),
+            p.line(open_curve(f.pts([(u0, -0.36 + 0.02 * k), (u0 + 0.08, -0.2), (u0 + 0.13, -0.04 + 0.01 * k)]), 3),
                    dk(hc, 0.72), 1.4)
     return fx
 
@@ -896,14 +896,14 @@ def _hair_mass(p, f, L, fc, hc):
     else:                                                     # bun: a knot on the crown
         p.poly(curve(f.pts([(-0.13, -0.46), (-0.12, -0.62), (0.0, -0.68), (0.12, -0.62), (0.13, -0.46)]), 3), hc, INK,
                2.2)
-        p.line(curve(f.pts([(-0.08, -0.6), (0.0, -0.56), (0.08, -0.6)]), 3), dk(hc, 0.7), 1.4)
+        p.line(open_curve(f.pts([(-0.08, -0.6), (0.0, -0.56), (0.08, -0.6)]), 3), dk(hc, 0.7), 1.4)
         return
     p.poly(curve(f.pts(pts), 3), hc, INK, 2.4)
     rng = np.random.default_rng(len(fc['m']) * 7 + len(st))
     for _ in range(14 if st != 'curly' else 0):              # strands falling down the mass
         u = rng.choice([-1, 1]) * rng.uniform(e + 0.01, e + 0.08)
         v0 = rng.uniform(0.1, 0.4)
-        p.line(curve(f.pts([(u, v0), (u * 1.03, v0 + 0.25), (u * 0.99, v0 + (0.45 if st == 'bob' else 0.9))]), 3),
+        p.line(open_curve(f.pts([(u, v0), (u * 1.03, v0 + 0.25), (u * 0.99, v0 + (0.45 if st == 'bob' else 0.9))]), 3),
                dk(hc, 1.6) if st == 'long' else dk(hc, 0.75), 1.3)   # long: light strands (hunt 1: a black block)
     if st == 'curly':
         for _ in range(26):
@@ -922,7 +922,7 @@ def _hair_front(p, f, L, fc, hc, skin):
             side = [(sgn * (e + 0.02), 0.44), (sgn * (e + 0.03), 0.08), (sgn * (c + 0.02), -0.16),
                     (sgn * (c - 0.06), -0.12), (sgn * (e - 0.03), 0.12), (sgn * (e - 0.02), 0.42)]
             p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
-        p.line(curve(f.pts([(-0.12, -0.3), (0.0, -0.33), (0.12, -0.3)]), 3), dk(skin, 0.86), 1.4)
+        p.line(open_curve(f.pts([(-0.12, -0.3), (0.0, -0.33), (0.12, -0.3)]), 3), dk(skin, 0.86), 1.4)
         return
     hl = {'bob': -0.02, 'long': -0.08, 'curly': -0.1, 'bun': -0.1, 'pony': -0.1}[st]
     cap = _press_cap(L, hl)
@@ -940,11 +940,11 @@ def _hair_front(p, f, L, fc, hc, skin):
     elif st == 'bob':
         for k in range(7):
             u = -c * 0.55 + k * c * 0.18
-            p.line(curve(f.pts([(u * 0.6, -0.4), (u * 0.9, -0.2), (u, L['brow_y'] - 0.08)]), 3), dk(hc, 0.72), 1.3)
+            p.line(open_curve(f.pts([(u * 0.6, -0.4), (u * 0.9, -0.2), (u, L['brow_y'] - 0.08)]), 3), dk(hc, 0.72), 1.3)
     else:                                                     # drawn straight back from the hairline
         for k in range(7):
             u = -c * 0.75 + k * c * 0.25
-            p.line(curve(f.pts([(u, hl - 0.02), (u * 0.7, -0.24), (u * 0.3, -0.42)]), 3), dk(hc, 0.72), 1.3)
+            p.line(open_curve(f.pts([(u, hl - 0.02), (u * 0.7, -0.24), (u * 0.3, -0.42)]), 3), dk(hc, 0.72), 1.3)
 
 
 def _glasses(p, f, L, col):
@@ -955,7 +955,7 @@ def _glasses(p, f, L, col):
         x0, y0 = f(cx - w, cy - h)
         x1, y1 = f(cx + w, cy + h)
         p.poly(oval((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 18), None, col, 2.6)
-    p.line(curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.03), (L['ecx'] - w, L['eye_y'] - 0.01)]),
+    p.line(open_curve(f.pts([(-L['ecx'] + w, L['eye_y'] - 0.01), (0.0, L['eye_y'] - 0.03), (L['ecx'] - w, L['eye_y'] - 0.01)]),
                  3), col, 2.4)
 
 

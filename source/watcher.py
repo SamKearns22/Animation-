@@ -61,6 +61,7 @@ PROMISES = {
     'triggerguard.py': ('no scheduled task starts a fresh chat on each firing (it gets no project and the default model); a chat with the project is woken instead', 'kittest scheduled_task_guard'),
     'humancheck.py sendgate': ('no clip reaches Sam without a body check record, clean or each line answered in the notes (named-lines)', 'kittest body_send_gate'),
     'finderwarn.py': ('a chat that hand-searches a film\'s code before using the finder is told so at once', 'live finder'),
+    'limits.py': ('a shell printout past 120 lines comes back as its first 70 and last 30 lines with how to ask for a part; a whole-file read past 120 lines reads the first 120; a second picture file opened within 3 steps is refused once with "put these on one sheet" (R13)', 'kittest limits_cut_chat39_printouts'),
     'watcher.py stop': ('every promise here is checked at the end of every reply; a daily line shows it is alive', 'live hooks'),
     # handover checks (source/handover.py)
     'model_faults': ('a Next line never joins Opus work with Sonnet work', 'named: the old word check; replaced by modelguard.py once it has caught everything this caught'),
@@ -79,6 +80,7 @@ PROMISES = {
     'tag_faults': ('each of Sam\'s notes is tagged with the check that should have caught it', 'named: its own fault line in handover end is the proof'),
     'record_faults': ('a pre-flight run leaves its check record', 'named: its own fault line in handover end is the proof'),
     'acting_sent_faults': ('acting notes go to Sam, shot by shot, after his answers to the first questions, or the handover says so (rule 74)', 'kittest acting_notes_sent'),
+    'beat_sheet_faults': ('a new film gets a beat sheet per shot, agreed by Sam, before any drawing (R10)', 'kittest beat_sheet_agreed'),
     'crowd_offer_faults': ('a crowd built for a reason comes with an offer to Sam to vary it (rule 94)', 'kittest crowd_variety_offered'),
     'floor_faults': ('two unused add-ons stay blocked in this project and no chat starts on over 90k tokens of reading (R16 C1)', 'kittest startup_floor'),
     'routine_faults': ('a routine (Sonnet) chat that writes over a quarter more than the Sonnet median is named at its handover (R16 C3)', 'kittest routine_words'),
