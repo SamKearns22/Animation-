@@ -626,20 +626,37 @@ def cot_along_wall(p, img, cam, a, t):
     p.line([P(fx, bz, d0), P(fx + 0.02, bz, d1 - 0.04)], mix(a['blanket'], (255, 255, 255), 0.3), 2.0)
 
 
+FACE_GAP = 0.28   # m: a clear gap between bars (and to the frame) at least a face wide: Sam's Y, 5 Dec, Patriot 5 note 31
+
+
+def bar_count(x0, x1, nb, a):
+    """How many bars the opening can carry and still leave a face between them (Right first time, places: Sam, 5 Dec Y: "the
+    bars spaced wide enough by default that we always see the person's face between them"). Every gap, the two beside the
+    frame included, is at least 'face gap' (default FACE_GAP); fewer bars if the opening is narrow. 'face gap 0' keeps
+    the count as given (The Patriot 5, finished, sets it so)."""
+    g = a.get('face gap', FACE_GAP)
+    if g <= 0:
+        return nb
+    return max(1, min(nb, int((x1 - x0) / g + 1e-9) - 1))
+
+
 def bar_x(x0, x1, nb, k, a):
     """The k-th of nb upright bars across an opening x0..x1, evenly spaced, then spread from the middle by
     'bar spread' (Patriots 5 note 31, Sam 29 Nov: "move location of bars so we get to see more of DT": two bars
-    spread wide leave a face clear between them)."""
+    spread wide leave a face clear between them). With a face gap (the default) the spread never carries a bar into
+    the frame or closer to it than half the gap, so the middle gap only widens."""
     mid = (x0 + x1) / 2
-    return mid + (x0 + (x1 - x0) * (k + 1) / (nb + 1) - mid) * a.get('bar spread', 1.0)
+    x = mid + (x0 + (x1 - x0) * (k + 1) / (nb + 1) - mid) * a.get('bar spread', 1.0)
+    g = a.get('face gap', FACE_GAP)
+    return min(max(x, x0 + g / 2), x1 - g / 2) if g > 0 else x
 
 
 @kind('grated window', params={'frame': 'c', 'sky': 'c', 'reveal': 'c', 'sill': 'c', 'bars': 'n', 'bar': 'c',
                                'mesh': 'c', 'deep': 'n', 'mesh pitch': 'n', 'moon': 'n', 'inside': 'c',
-                               'bar spread': 'n'},
+                               'bar spread': 'n', 'face gap': 'n'},
       defaults={'frame': (150, 156, 164), 'sky': (40, 58, 110), 'reveal': (226, 216, 190), 'sill': (206, 196, 170),
                 'bars': 3, 'bar': (70, 74, 80), 'mesh': (120, 126, 134), 'deep': 0.45, 'mesh pitch': 0.045,
-                'moon': 1, 'inside': (120, 112, 96), 'bar spread': 1.0}, plan=True)
+                'moon': 1, 'inside': (120, 112, 96), 'bar spread': 1.0, 'face gap': FACE_GAP}, plan=True)
 def grated_window(p, img, cam, a, t):
     """(A turned camera, chat 7: drawn on its own layer, cut to the opening's room face, so the sky and bars seen at
     an angle never paint over the wall beside it; nothing when the lens is behind the wall.)"""
@@ -721,7 +738,7 @@ def _grated_window(p, img, cam, a, t, outside=False):
                     p.line([P(q0[0], q0[1], dm), P(q1[0], q1[1], dm)], a['mesh'], max(1.0, 0.008 * ppm(dm)))
 
     def bars_():
-        nb = int(a['bars'])                                # the bars, upright at the outer face
+        nb = bar_count(x0, x1, int(a['bars']), a)          # the bars, upright at the outer face
         for k in range(nb):
             xx = bar_x(x0, x1, nb, k, a)
             p.poly([P(xx - 0.012, z0 + 0.06, D), P(xx + 0.012, z0 + 0.06, D), P(xx + 0.012, z1, D),
@@ -763,9 +780,10 @@ def night(p, img, cam, a, t):
 
 
 @kind('moonbeam', params={'travel': 'nums', 'floor': 'n', 'strength': 'n', 'haze': 'n', 'bars': 'n', 'blur': 'n',
-                          'pool': 'n', 'lit': 'n', 'wall': 'n', 'bar spread': 'n', 'behind': 'n'},
+                          'pool': 'n', 'lit': 'n', 'wall': 'n', 'bar spread': 'n', 'behind': 'n', 'face gap': 'n'},
       defaults={'travel': (0.0, -0.5, -1.0), 'floor': 0.0, 'strength': 0.55, 'haze': 0.16, 'bars': 3, 'blur': 0.03,
-                'pool': 1.0, 'lit': 0.0, 'wall': 0.0, 'bar spread': 1.0, 'behind': 0.0}, overall=True, plan=True)
+                'pool': 1.0, 'lit': 0.0, 'wall': 0.0, 'bar spread': 1.0, 'behind': 0.0, 'face gap': FACE_GAP},
+      overall=True, plan=True)
 def moonbeam(p, img, cam, a, t):
     """One shaft of moonlight through a window (x, z: the window's opening, depth: its outer face), in true depth:
     the light travels `travel` (x, depth, z per metre) until it meets the level `floor` (m: the cot's top, the floor).
@@ -808,7 +826,7 @@ def moonbeam(p, img, cam, a, t):
     pool = Image.new('L', (W, H), 0)
     if pool_seen:                                       # a pool wholly or partly behind the lens is not in the picture
         ImageDraw.Draw(pool).polygon([scr(*q) for q in near], fill=255)
-    nb = int(a['bars'])                                 # the bars' shadows across the light
+    nb = bar_count(x0, x1, int(a['bars']), a)           # the bars' shadows across the light (as the window's)
     bars = Image.new('L', (W, H), 255)
     bd = ImageDraw.Draw(bars)
     for k in range(nb):

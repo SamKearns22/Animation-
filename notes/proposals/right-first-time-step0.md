@@ -251,3 +251,8 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
 - STILL OPEN: bar spread (Patriot 5 note 31; Sam's question 7 never answered), doorway arrivals (OW 15, unconfirmed), wiring
   Pounce/Fall/blow into a film's drawer (tool done, no film uses it), a harder throw-back drawing than the staged fall, an end-on
   gripping hand, arms at phone size on a new film's cast, folding old films' own hand code (new films only).
+- (5 Dec, Sam's Y to question 1) Bars: `places_rooms.bar_count` / `bar_x` with 'face gap' (default FACE_GAP 0.28 m) on the grated window
+  and moonbeam: every gap between bars and to the frame is at least a face wide, fewer bars (never under 1) in a narrow opening,
+  a spread never carries a bar into the frame. The Patriot 5's places file says 'face gap 0' on every window and moonbeam (57
+  lines), so its bars are as drawn. Kittest bars_leave_a_face_between_them passes. NOTE: kittest window_seen_through is red with and
+  without this change (cell_grate_in: bar over it False), not marked by anyone; not looked into here. Not looked at on a drawing.
