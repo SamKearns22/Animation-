@@ -5,7 +5,8 @@
 - **Rules that bite next:** 98 (touching: every touch looked at full size before a clip goes), 87 (two rounds with no gain: stop and say what to learn), 91 (learn first).
 - **Done (scene-2 chat 4, 5 Dec):** the shared head-tip kit (note 32): the solid head tips in 3D down and up with face, hair, glasses, ears, a bending neck and a solid Santa hat following, behind `j['tip3d']` (locked: 69 of 69 heads pixel-identical, kittest tip_switch_off_unchanged); the check `views.tip_faults` refuses a broken head (kittest tipped_head_whole); learnt from 8 photos (notes/learn/head-tip). Jensen's bow on `moves.bow` (42 degrees, head tipping with the trunk) and "revered" with the head back about 32 degrees; his head tips every frame (no change of look mid-shot). Test clip 3 made. (Chat 3: section 2 built, notes 27-31, the touching tool, `moves.bow`; test clips 1-2.)
 - **Next:** Sam's Y on question 6 (the rough moving version of section 2), then the animatic.
-- **Needs Sam:** the Hook Text (his); question 6 after the new test clip.
+- **Needs Sam:** the Hook Text (his); question 6 (asked again with test clip 3, 5 Dec).
+- **Handover check answered (scene-2 chat 4):** the shot-1 items (note 17's framings, notes 29-30 read as framing, shot 1's acting rows, the acting checklist row) are the scene-1 chat's; notes 29-30 are section 2's, already done (chat 3). The DWP'd freeze line is DWP'd's.
 - **Read:** guides/job-packs.md "A pose kit job" and guides/pose-kits.md; this file's "Section 2 staging" and notes 27-32.
 - **Open rule requests:** none.
 - **Branches named, not merged (other jobs' logs and settings, each merges its own):** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc; claude/huangderful-scene1 (scene 1, live). Not this film's: animations/dwpd-final.mp4's freeze entry (DWP'd's job).
@@ -125,4 +126,4 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 21.03% of a week (2026-12-05)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 22.88% of a week (2026-12-05)
