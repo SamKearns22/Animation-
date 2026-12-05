@@ -7620,6 +7620,10 @@
   {
    "date": "2026-12-05",
    "spent": 26.77
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 28.82
   }
  ],
  "notes_tags": {
@@ -7635,7 +7639,13 @@
   "41": "-",
   "42": "-",
   "43": "-",
-  "44": "-"
+  "44": "-",
+  "45": "none (a choice)",
+  "46": "none (shot 4's frames never went through the film's words step)",
+  "47": "none (a choice)",
+  "49": "MOTION (faces switched in steps: the teeth on/off, the end look a cut at 26.35 s)",
+  "50": "none (a choice)",
+  "48": "-"
  },
  "stages": [
   {
