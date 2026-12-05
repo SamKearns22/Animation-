@@ -8456,6 +8456,10 @@
   {
    "date": "2026-12-05",
    "spent": 26.77
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 31.78
   }
  ],
  "notes_tags": {
@@ -8471,7 +8475,17 @@
   "41": "-",
   "42": "-",
   "43": "-",
-  "44": "-"
+  "44": "-",
+  "45": "none (a choice)",
+  "46": "none (shot 4's frames never went through the film's words step)",
+  "47": "none (a choice)",
+  "49": "MOTION (faces switched in steps: the teeth on/off, the end look a cut at 26.35 s)",
+  "50": "none (a choice)",
+  "51": "none (a choice)",
+  "52": "none (a choice)",
+  "53": "MOTION? (first find why: the closer lens of note 45 (3.2) shows each skip's steps big, the aim follows him (FOLLOW), and the path PATH has short legs between the senators and the staff; compare animatic 1 and 3 frame by frame at 13.8-17.5 s before changing anything)",
+  "54": "none (a choice)",
+  "48": "-"
  },
  "stages": [
   {

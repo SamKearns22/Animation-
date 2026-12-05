@@ -44,18 +44,30 @@ BEAT = HD.BEAT
 CAST = HD.CAST
 
 # --------------------------------------------------------------------------------------- places (metres, on the set)
-SEN = {'barlow': (0.8, 7.5), 'dunmore': (1.17, 8.52), 'whitcombe': (1.3, 9.5)}      # Sam's note 30: nearer the other two
-SEN_BACK = {'barlow': (0.7, 7.15), 'dunmore': (1.25, 8.85)}     # where they step back to as he lets go
+# Note 53 (Sam, 5 Dec, on animatic 3: "His run in part 2 has become stilted, you may need to move the senators and
+# staff down a little bit so he can prance and dance along properly"): why it was stilted: from 13.5 s he stood beside
+# Barlow already, so his skip went straight away from the lens (x 0.75 -> 1.8, z 6.75 -> 6.6) with the legs skipping
+# at full pace on the spot, then darted 1 m in 0.15 s. The senators and the staff now stand DOWN metres further down
+# the carpet, the skip runs along it, and the feet are matched to the ground he really covers (skip_pose).
+DOWN = 1.6
+SEN = {'barlow': (0.8, 7.5 + DOWN), 'dunmore': (1.17, 8.52 + DOWN), 'whitcombe': (1.0, 9.1 + DOWN)}   # note 54 (Sam, 5 Dec:
+#   "Make sure that third senator is standing with the other two and part of proceedings somehow!"): Whitcombe stands
+#   at Dunmore's shoulder (0.6 m, was 1 m and a body width apart on screen), and wags her finger at him (senator())
+SEN_BACK = {'barlow': (0.7, 7.15 + DOWN), 'dunmore': (1.45, 8.6 + DOWN)}   # where they step back to as he lets go
+#   (Dunmore back and out, away from Whitcombe at his shoulder)
 # Where the arm round them draws them in (the touching tool measured the reach: Barlow's far shoulder was 0.68 m from
 # Jensen's shoulder with the arm reaching 0.61 m; now beside him across the picture, each half a step nearer the lens).
-SEN_HUG = {'barlow': (0.85, 7.62), 'dunmore': (1.15, 8.4)}
-HUG = (1.45, 7.85)                       # Jensen between the first two, a little behind them (his arms go round)
+SEN_HUG = {'barlow': (0.85, 7.62 + DOWN), 'dunmore': (1.15, 8.4 + DOWN)}
+HUG = (1.45, 7.85 + DOWN)                # Jensen between the first two, a little behind them (his arms go round)
 _rows = [(1.9, (11.8, 13.8, 15.0, 16.6)), (2.9, (12.6, 14.2, 15.8, 17.4)), (3.9, (12.4, 13.5, 15.1, 16.7))]
 STAFF = [(x, z) for x, zs in _rows for z in zs]                     # Sam, 5 Dec: 12 people
 STAFF[1], STAFF[3], STAFF[6] = (1.9, 14.0), (1.9, 16.0), (2.9, 15.6)  # clear of the snow clumps on the turned side (note 28)
 N_STAFF = len(STAFF)                                                 # the first crowd (people file: staff)
 STAFF += [(4.9, 13.0), (2.4, 17.0), (3.4, 11.6), (4.9, 15.2), (4.4, 14.3), (4.4, 16.0)]   # note 50 (Sam, 5 Dec: "Add
 #   more employees (white male tech bros)"): six more, the people file's techbros, in the gaps between the rows
+STAFF = [(x, z + DOWN) for x, z in STAFF]                            # note 53: the crowd moved down with the senators
+STAFF[0], STAFF[2], STAFF[5] = (2.4, 13.6), (1.4, 17.1), (2.9, 15.6)   # moved down, three were in snow clumps: the nearest
+#   clear places (clip check)
 CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone']
 CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45]     # each their own beat (rule 94)
 CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0]
@@ -64,9 +76,12 @@ BOUNCE = {2, 6, 9, 12, 15}                                                  # so
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.
 # (12.3-13.5, note 35: he struts from in front of the dancers, where section 1 leaves him, towards the senators)
-PATH = [(12.3, 0.0, 6.3), (13.5, 0.75, 6.75), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (16.08, HUG[0], HUG[1]),
-        (16.32, 0.6, 8.05), (16.42, 0.3, 8.3), (17.0, 0.0, 11.0), (17.25, 0.25, 11.4), (17.95, 0.15, 12.6), (18.3, 0.3, 13.5),
-        (20.6, 0.3, 13.5)]                # behind Barlow into the gap; out to the side before the jump (clip check)
+PATH = [(12.3, 0.0, 6.3), (13.5, 0.4, 7.05),               # the strut, along the carpet at its own pace (0.74 m/s)
+        (14.3, 1.6, 8.9), (14.55, HUG[0], HUG[1]),           # note 53: the skip runs 2.2 m along the carpet (2.7 m/s),
+        (16.08, HUG[0], HUG[1]),                             # behind Barlow, and slots in between the two
+        (16.32, 0.75, 9.9), (16.42, 0.4, 10.25), (17.0, 0.0, 12.6), (17.25, 0.4, 13.0), (17.95, 0.3, 14.2),
+        (18.3, 0.3, 15.1), (20.6, 0.3, 15.1)]                 # out in front of the three before the jump; clear of
+#                                                               the snow clump at z 13.4 (clip check)
 JUMP = (16.42, 17.0); LEAP = (18.0, 18.3); BOW = (18.4, 19.1); REV = 19.1
 
 
@@ -106,9 +121,24 @@ def strut_pose(sp, t):
     return j
 
 
-def skip_pose(sp, t):
-    """A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip)."""
-    j = moves.gait(sp, t, 'skip')
+def _travel(t, dt=0.03):
+    """(speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen's;
+    side-on to a little away from us at most, 95, so his face still reads; 72 straight along the carpet, as before)."""
+    (xa, za), (xb, zb) = _path(t - dt), _path(t + dt)
+    dx, dz = SIDE * (xb - xa), zb - za
+    sp = math.hypot(dx, dz) / (2 * dt)
+    if sp < 1e-3:
+        return 0.0, 72.0
+    return sp, max(30.0, min(95.0, _toward(0.0, 0.0, dx, dz, _CHECK_B) + 7.0))
+
+
+def skip_pose(sp, t, speed=None):
+    """A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
+    `speed` (m/s, note 53): the step is sized to the ground he really covers at the skip's cadence, so the planted
+    foot stays put (before: 0.95 m steps whatever the pace, so at 1.3 m/s he skipped on the spot and his feet slid)."""
+    g = moves.GAITS['skip']
+    stride = None if speed is None else max(0.35, min(1.15, speed / g['sps'])) / V.M_PER_UNIT
+    j = moves.gait(sp, t, 'skip', stride=stride)
     cyc = (t * 2.7 / 2.0) % 1.0
     for sd, ph in (('L', 0.0), ('R', 0.5)):
         sw = math.sin(2 * math.pi * (cyc + ph))                    # the arm opposite the leg swings up and out
@@ -141,9 +171,10 @@ def jensen(t):
     if t < STRUT:                                                   # note 35: dancing down the carpet to them
         j = strut_pose(sp, t - T2)
     elif t < 14.55 or 16.42 <= t < JUMP[0] or 17.0 + 0.25 <= t < LEAP[0]:
-        j = skip_pose(sp, t - T2)
+        speed, yaw = _travel(t)                                     # note 53: facing the way he goes, feet matched
+        j = skip_pose(sp, t - T2, speed)
         if t < 14.55:
-            yaw = 72.0 - 58.0 * _ease(14.3, 14.55, t)               # turning to us as he slots in
+            yaw = yaw + (14.0 - yaw) * _ease(14.3, 14.55, t)        # turning to us as he slots in
     elif t < 15.95:                                                 # arms round the two senators
         hug, yaw = True, 0.0
         j = V.standing(sp)
@@ -153,8 +184,9 @@ def jensen(t):
         j['head_roll'] = -6.0 * sway
         face['head_turn'] = -18 * sway
     elif t < 16.42:                                                 # lets go, two quick steps
-        j = skip_pose(sp, t - T2)
-        yaw = 72.0 * _ease(15.95, 16.2, t)
+        speed, ty = _travel(max(t, 16.1))
+        j = skip_pose(sp, t - T2, speed)
+        yaw = ty * _ease(15.95, 16.2, t)
     elif t < 17.0 + 0.25:                                           # the big jump (16.4-17.0) and the landing
         j = V.standing(sp)
         if t < JUMP[1]:
@@ -258,6 +290,13 @@ def senator(name, t, B):
     if hugged:                       # held in the hug they sway WITH him (his arm holds them), Barlow stiffly
         j['_sway'] = hug_sway(t) - (1.5 if name == 'barlow' else 0.0)
         face['head_turn'] = 22 if name == 'barlow' else -22         # glaring at him
+    if name == 'whitcombe':                                         # note 54: she glares through the hug, hands on
+        k = math.sin(math.pi * max(0.0, min(1.0, (t - 16.12) / 0.8)))   # her hips; as he bursts out of it and leaps
+        if k > 0.0:                                                 # right past her she rears back from him, startled
+            j['lean'] = j.get('lean', 0.0) - 13.0 * k              # then cross (cause and effect: his leap, her recoil)
+            j['nod'] = j.get('nod', 0.0) - 5.0 * k
+            face = dict(AS.feeling('startled' if t < 16.5 else 'irritated', 'big'), blink=face['blink'],
+                        head_turn=face.get('head_turn', 0.0))
     if name == 'barlow' and t > REV:                                # brushes his shoulder off
         k = math.sin(math.pi * min(1.0, (t - REV) / 0.8))
         V.arm_to(j, 'R', (-60, j['shL'][1] + 20, j['shL'][2] + 60), 'down', 'palm') if k > 0.2 else None
@@ -350,9 +389,10 @@ def cam_keys():
     """Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
     the carpet at him (about 25 degrees back towards the doors), sliding with him and easing to a stop on "revered".
     Shot 3: in front of the dancers at 1.6 m, a slow push in."""
-    zs = [(12.3, 8.5), (13.5, 8.75),                               # (12.3-13.5: note 35, sliding with his strut)
-          (13.8, 8.8), (14.6, 10.3), (15.9, 10.6), (16.4, 11.0), (17.0, 13.0), (18.0, 15.2), (18.6, 16.1),
-          (19.4, 16.4), (20.6, 16.5)]
+    zs = [(12.3, 8.5), (13.5, 9.05),                               # (12.3-13.5: note 35, sliding with his strut)
+          (13.8, 9.85)] + [(t, z + DOWN) for t, z in ((14.6, 10.3), (15.9, 10.6), (16.4, 11.0), (17.0, 13.0),
+                                                       (18.0, 15.2), (18.6, 16.1), (19.4, 16.4), (20.6, 16.5))]
+    #   (note 53: the same distance ahead of him as before, the whole move DOWN metres further along with him)
     cx, tx = -5.5 * SIDE, 0.4 * SIDE
     shot2 = ([(0.0, (cx, 1.45, zs[0][1]))] + [(t, (cx, 1.45, z)) for t, z in zs] + [(40.0, (cx, 1.45, zs[-1][1]))],
              [(0.0, (tx, 1.05, zs[0][1] - 2.0))] + [(t, (tx, 1.05, z - 2.0)) for t, z in zs] +
