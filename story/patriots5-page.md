@@ -113,7 +113,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 882: `caption_at` The subtitle on screen at t (finish.py burns them in; rule 62): the screenplay's lines on their stand-in times
 - 892: `main` 
 
-## patriots5_cast.py (878 lines)
+## patriots5_cast.py (883 lines)
 - 28: HERE (data)
 - 42: EYE (data)
 - 43: LINES (data)
@@ -146,37 +146,37 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 316: `patriot_eyes` The Patriot's eye opening by note 49's rule (a new sp; others' unchanged).
 - 332: `_patriot_head` 
 - 336: `install` 
-- 347: `draw` 
-- 353: `sheet` 
-- 405: COT (data)
-- 406: SAD (data)
-- 407: BARS (data)
-- 410: `danny_slumped` Shot 1: on the cot's edge, leaning forward, hands in his lap, head dropped.
-- 421: `danny_window` Shots 2, 5, 6: standing on the bunk, a fist round a bar of the grate either side of his face.
-- 431: `danny_sill` Shots 5 and 6 (chat 8): up on the cot on his toes, both palms flat on the window's inner sill (the cell plan:
-- 443: `_grate` The cell window's bars at his fists (body frame: fists at +-82 across, 150 up, 130 forward).
-- 466: `_crop` 
-- 474: `_carry` The man as the boat and the tower take him: his clothes and kit ride in sp['_dress'] (they rebuild his pose).
-- 481: `boat_men` Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
-- 508: BOAT_ORDER (data)
-- 514: BOAT_SPEED (data)
-- 515: BOAT_WALK (data)
-- 527: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
-- 535: `_q` 
-- 539: `_seg01` 
-- 544: _REST10 (data)
-- 554: TO_CAMERA10 (data)
-- 555: _LOW10 (data)
-- 556: _WIDE10 (data)
-- 557: P10 (data)
-- 574: P10_STAGGER (data)
-- 577: `_p10` (index, (pose before, pose after, 0..1 through the move)) for the Patriot in shot 10 (P10), each move over its
-- 596: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
-- 694: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
-- 704: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
-- 714: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow
-- 730: `cast_sheets` 
-- 840: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
+- 352: `draw` 
+- 358: `sheet` 
+- 410: COT (data)
+- 411: SAD (data)
+- 412: BARS (data)
+- 415: `danny_slumped` Shot 1: on the cot's edge, leaning forward, hands in his lap, head dropped.
+- 426: `danny_window` Shots 2, 5, 6: standing on the bunk, a fist round a bar of the grate either side of his face.
+- 436: `danny_sill` Shots 5 and 6 (chat 8): up on the cot on his toes, both palms flat on the window's inner sill (the cell plan:
+- 448: `_grate` The cell window's bars at his fists (body frame: fists at +-82 across, 150 up, 130 forward).
+- 471: `_crop` 
+- 479: `_carry` The man as the boat and the tower take him: his clothes and kit ride in sp['_dress'] (they rebuild his pose).
+- 486: `boat_men` Shot 8's eight in the boat (Sam, 28 Nov: "Include The Patriot in the boat, at the front"), disguised: the near
+- 513: BOAT_ORDER (data)
+- 519: BOAT_SPEED (data)
+- 520: BOAT_WALK (data)
+- 532: `_bump` 0 -> 1 -> 0 around a moment: up over `rise` s, held `hold` s, down over `fall` s (smoothstep).
+- 540: `_q` 
+- 544: `_seg01` 
+- 549: _REST10 (data)
+- 559: TO_CAMERA10 (data)
+- 560: _LOW10 (data)
+- 561: _WIDE10 (data)
+- 562: P10 (data)
+- 579: P10_STAGGER (data)
+- 582: `_p10` (index, (pose before, pose after, 0..1 through the move)) for the Patriot in shot 10 (P10), each move over its
+- 601: `boat_acts` Each man's own moves in the boat (BOAT_ORDER), times in the shot's seconds: his trait (FACES) in the walk, and
+- 699: `film_boat` Shots 8 and 10's boat: the crew (boat_men), each with his own walk and moves, frozen on "Oh" if given.
+- 709: `tower_men` Shot 4's tower (brief row 7: all eight), plain: the heaviest at the base, Nick under the Patriot ("Nick's
+- 719: `boat_panel` The orange walking boat (source/walking_boat.py) with shot 8's crew in it, disguised, the Patriot at the bow
+- 735: `cast_sheets` 
+- 845: `disguise_sheet` Each piece alone on a grey test person (rule 89; people in tests are grey), five turns.
 
 ## patriots5_cell.py (275 lines)
 - 18: HERE (data)
@@ -692,4 +692,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 495: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (the lamp lit)
 - 496: the reverse again, closer: the Patriot startles, "Oh, uh. Allahu Akbar."; chat 13b): glow (its light on the pavement)
 
-(The shared code this film uses, 327 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 356 files, is mapped in story/patriots5-page-shared.md: show and find search it too; do not read it whole.)
