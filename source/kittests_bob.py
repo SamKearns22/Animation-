@@ -409,3 +409,42 @@ def tip_switch_off_unchanged():
                                     check=True).stdout)
     diff = [k for k in want if want[k] != got.get(k)]
     return not diff, f'{len(want) - len(diff)} of {len(want)} heads unchanged; changed: {diff}'
+
+
+@test
+def far_collar_wing_turned():
+    """Huang-derful note 38 (Sam, 5 Dec: "a stray line above his collar"): turned three-quarter, the leather jacket's
+    far collar wing rose above the body's top beside the neck, where the wrap has no body, and was drawn as a thin
+    spike standing apart from the neck. Now no collar-coloured shape of the jacket's far side (beyond the front's
+    middle) reaches above the body's top in the three-quarter view (both ways); and the old drawing is refused."""
+    import huangderful as HD
+    import people_famous as PF
+    from people_parts import dk
+    from PIL import Image
+    V = HD.V
+    sp = dict(HD.CAST['huang'])
+    col = dk(sp['jacket'], 0.92)
+
+    def spikes(fn):
+        found = []
+        orig, poly = PF.leather_top, V.WrapPen.poly
+
+        def rec(self, pts, fill, line=None, lw=4):
+            q, seen = self._pts(pts, True)
+            if self.view == 'three' and seen and tuple(fill[:3]) == tuple(col[:3]):
+                found.extend(p for p in q if p[1] < -8 and p[0] > self.mid + 10)
+            return poly(self, pts, fill, line, lw) if line is not None else poly(self, pts, fill)
+        PF.leather_top, V.WrapPen.poly = fn, rec
+        try:
+            for yaw in (-40.0, 40.0):
+                j = V.standing(sp)
+                V.person(Image.new('RGBA', (420, 520)), HD.CAM2, 210, 330, 0.5, sp, 0.0, yaw, j)
+        finally:
+            PF.leather_top, V.WrapPen.poly = orig, poly
+        return found
+    now = spikes(PF.leather_top)
+    src = open(PF.__file__).read().replace("turned = getattr(p, 'view', '') == 'three'", 'turned = False')
+    ns = dict(vars(PF))
+    exec(compile(src, PF.__file__, 'exec'), ns)
+    before = spikes(ns['leather_top'])
+    return not now and bool(before), f'far wing points above the body beside the neck: now {len(now)}, old drawing {len(before)}'
