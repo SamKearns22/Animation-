@@ -83,9 +83,9 @@ def tool_health_report():
             'plainwords', 'save', 'body', 'cast', 'limits'}
     bad = [f'missing tool {x}' for x in sorted(want - set(ids))]
     bad += [f'{t[0]}: no plain promise' for t in T.TOOLS if len(t[2].split()) < 6 or re.search(r'\w+\.py|_\w+_', t[2])]
-    lim = [x for x in T.check(R, only=['limits'])]
-    if not lim or not lim[0][-1].endswith('not built yet.'):
-        bad.append('R13 not listed as not built')
+    lim = [x for x in T.check(R, only=['limits'])]           # R13 built 5 Dec: honest 'partly' (what hooks can't reach)
+    if not lim or T._run(T.limits_reach, R)[0] != 'partly' or 'search results' not in T._run(T.limits_reach, R)[1]:
+        bad.append(f'R13 limits not listed as partly working with what it cannot reach: {lim[:1]}')
     boom = T._run(lambda R: 1 / 0, R)
     if boom[0] != 'broken':
         bad.append('a test that cannot run did not read as broken')
@@ -98,7 +98,102 @@ def tool_health_report():
     rep = T.report(rows).splitlines()
     if len(rep) != 3 or 'partly working – it misses x.' not in rep[1]:
         bad.append('report is not one plain line per tool')
-    return not bad, '; '.join(bad) or f'{len(ids)} tools listed; R13 not built; reach runs on the project now'
+    return not bad, '; '.join(bad) or f'{len(ids)} tools listed; R13 partly (honest limits); reach runs on the project now'
+
+
+@test
+def limits_cut_chat39_printouts():
+    """R13 (Sam, 26 Nov, Open Wounds chat 39: "Why would you only partly keep to it?", rule 19): chat 39 printed whole
+    code (the nod fix in views.py) and whole cost tables. Through the limits hook's wrapper: (1) the whole of views.py
+    comes back as 70 + 30 lines and one 'lines cut' line naming the kept file, which holds every line; (2) Open
+    Wounds' whole cost records the same; (3) a 100-line part (chat 39's 60-100 line code prints are UNDER the 120 line
+    limit Sam's job set, so they pass whole: said plainly, not hidden); (4) the exit status and a cd still carry;
+    (5) '# all' prints whole; (6) a whole read of views.py is limited to 120 lines, an explicit part is obeyed."""
+    import subprocess, tempfile
+    L = _hook('limits')
+    root = os.path.dirname(HERE)
+    bad = []
+
+    def run(cmd):
+        w = L.wrap(cmd) or cmd
+        r = subprocess.run(['bash', '-c', w + '; echo "@@status=$?"'], capture_output=True, text=True, cwd=root)
+        return r.stdout.rstrip('\n').split('\n')
+    whole = open(os.path.join(HERE, 'views.py')).read().rstrip('\n').split('\n')
+    for tag, cmd, n in (('views.py whole', 'cat source/views.py', len(whole)),
+                        ('cost records whole', 'python3 -m json.tool notes/ledger/brexit-is-done.json', None)):
+        out = run(cmd)
+        cutline = [x for x in out if x.startswith('[LIMITS:')]
+        if len(out) != L.HEAD + 1 + L.TAIL + 1 or len(cutline) != 1 or out[-1] != '@@status=0':
+            bad.append(f'{tag}: want {L.HEAD}+1+{L.TAIL} lines and status 0, got {len(out)}')
+            continue
+        kept = re.search(r'kept in (\S+)\.', cutline[0]).group(1)
+        full = open(kept).read().rstrip('\n').split('\n')
+        if (n and full != whole) or out[:L.HEAD] != full[:L.HEAD] or out[L.HEAD + 1:-1] != full[-L.TAIL:]:
+            bad.append(f'{tag}: the kept file or the first/last lines do not match the whole printout')
+        if "sed -n '71," not in cutline[0]:
+            bad.append(f'{tag}: the cut line does not say how to ask for a part')
+    part = run('sed -n 1,100p source/views.py')
+    if len(part) != 101 or any(x.startswith('[LIMITS') for x in part):
+        bad.append(f'a 100-line part was cut ({len(part)} lines)')
+    if run('cd /tmp && false')[-1] != '@@status=1' or run('cd /tmp; pwd')[0] != '/tmp':
+        bad.append('the exit status or the cd did not carry through the wrapper')
+    if len(run('cat source/views.py # all')) not in (len(whole), len(whole) + 1):     # the file may end without a newline
+        bad.append("'# all' did not print whole")
+    d = tempfile.mkdtemp()
+    r = L.decide({'tool_name': 'Read', 'tool_input': {'file_path': os.path.join(HERE, 'views.py')}, 'session_id': 'k'}, d)
+    p = L.decide({'tool_name': 'Read', 'tool_input': {'file_path': os.path.join(HERE, 'views.py'), 'offset': 200,
+                                                      'limit': 150}, 'session_id': 'k'}, d)
+    if not r or r['hookSpecificOutput']['updatedInput'].get('limit') != L.CAP or p:
+        bad.append(f'whole read not limited to {L.CAP} lines, or an explicit part changed: {r}, {p}')
+    return not bad, '; '.join(bad) or (f'views.py ({len(whole)} lines) and the cost records cut to 101 lines, kept whole '
+                                       f'in a file; 100-line part, status, cd and # all pass')
+
+
+@test
+def limits_pictures_one_sheet():
+    """R13 (Sam, 26 Nov, Open Wounds chat 39: "Why not?" to one sheet of pictures, rule 48): chat 39 opened its four
+    side-on nod zooms one by one, then before and after outlines one by one. Replayed through the limits hook: the
+    second zoom is refused once with 'one sheet' and the sheet command; making the sheet and opening it goes through;
+    the after outline, two steps after the before, is refused; asking for the same picture again goes through; a
+    picture 5 steps after the last is quiet. The sheet command makes one picture holding all four zooms."""
+    import tempfile
+    from PIL import Image
+    L = _hook('limits')
+    d = tempfile.mkdtemp()
+    zooms = []
+    for i in range(4):
+        p = os.path.join(d, f'nod-side-zoom{i + 1}.png')
+        Image.new('RGB', (300, 400), (40 * i, 120, 200)).save(p)
+        zooms.append(p)
+    st = os.path.join(d, 'st')
+    step = lambda n, i: L.decide({'tool_name': n, 'tool_input': i, 'session_id': 'c39'}, st)
+    see = lambda p: step('Read', {'file_path': p})
+    refused = lambda x: bool(x) and x['hookSpecificOutput'].get('permissionDecision') == 'deny' \
+        and 'one sheet' in x['hookSpecificOutput']['permissionDecisionReason']
+    bad = []
+    a, b = see(zooms[0]), see(zooms[1])
+    if a or not refused(b) or 'limits.py sheet' not in json.dumps(b):
+        bad.append(f'zooms: first quiet, second refused with the sheet command; got {a}, {b}')
+    out = os.path.join(d, 'nod-zooms-sheet.jpg')
+    step('Bash', {'command': f'python3 .claude/hooks/limits.py sheet {out} ' + ' '.join(zooms)})
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        L.sheet(out, zooms)
+    if see(out):
+        bad.append('opening the sheet was refused')
+    im = Image.open(out)
+    if im.size[0] != 3 * 540 or im.size[1] < 2 * 720:
+        bad.append(f'the sheet of four zooms is {im.size}, not three across and two rows')
+    for _ in range(5):
+        step('Bash', {'command': 'true'})
+    before, after = os.path.join(d, 'nod-before-outline.png'), os.path.join(d, 'nod-after-outline.png')
+    if see(before):
+        bad.append('a picture 5 steps after the last was refused')
+    step('Bash', {'command': 'true'})
+    r1, r2 = see(after), see(after)
+    if not refused(r1) or r2:
+        bad.append(f'before/after outlines: want the after refused once, then through; got {r1}, {r2}')
+    return not bad, '; '.join(bad) or 'second zoom and after outline refused once with the sheet command; sheet of 4 made and opened'
 
 
 @test
