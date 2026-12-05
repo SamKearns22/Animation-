@@ -78,7 +78,8 @@ END = 12.3                 # the cut stops after Jensen's first line ("year" end
 # A tighter V behind Jensen so the closer camera holds all six (Sam, 4 Dec: "closer to Jensen and the dancers").
 # A perfect triangle (Sam, 4 Dec): Jensen the point nearest the camera at (0, 6.0), the six dancers evenly spaced along
 # two straight edges 35 degrees either side of straight back, the first 1.5 m from him, then every 1.2 m.
-def _edge(k, side): d = 1.5 + 1.2 * k; return (round(side * d * math.sin(math.radians(35)), 2), round(6.0 - d * math.cos(math.radians(35)), 2))
+GZ = 6.5                  # where Jensen, the point of the triangle, ends (Sam, 5 Dec: the characters closer to the camera at the end)
+def _edge(k, side): d = 1.5 + 1.2 * k; return (round(side * d * math.sin(math.radians(35)), 2), round(GZ - d * math.cos(math.radians(35)), 2))
 DANCERS = [('mei', *_edge(0, -1), 1), ('lin', *_edge(1, -1), 1), ('xia', *_edge(2, -1), 1),
            ('yan', *_edge(0, 1), -1), ('jing', *_edge(1, 1), -1), ('hua', *_edge(2, 1), -1)]
 # Crowd variety (rule 94): each dancer a touch off the beat, a touch bigger or smaller, her own sway and smile, and
@@ -141,7 +142,7 @@ def dancer_pose(sp, name, t, mirror, idx=0):
 # leading man in a musical."
 FACE_HUANG = AS.feeling('proud', 'big')
 CHEST = AS.gesture('hand to chest')            # the set's gesture, laid on "Huang-derful" (it is his own name)
-T0 = NS.DOOR_T - .05; STEP, SPS = 0.85, 3.0; Z0, Z1 = 0.6, 6.0
+T0 = NS.DOOR_T - .05; SPS = 3.0; Z0, Z1 = 0.6, GZ; STEP = 0.85 * (Z1 - Z0) / 5.4      # a longer walk at the same pace: he still arrives just before "time"
 WALK = (Z1 - Z0) / (STEP * SPS)                # about 2.1 s: he arrives just before "time" (8.8 s)
 
 def _wide(j, side, deg, r):
