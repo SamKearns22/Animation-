@@ -219,3 +219,17 @@ arm_across_face_leaves_no_nose_speck). Items 2-4 are in the touching tool (touch
 check_side; kittests touching_lands_on_things, touching_two_hands_apart_and_side). All pass today. Not yet done: looking at
 the arms on a new film's cast at phone size, and `figure.HAND` has no 'grip' (falls back). Film work waiting: the head that
 tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
+
+## State (5 Dec, chat after the check chat; Sam's Y to "step 1 then step 2")
+- Step 1 (arms): `figure.HAND` now has 'grip' (14, the fist size it already fell back to, so no drawing changes). A gripping
+  hand is drawn as the closed fist by every drawer (burnham_b.gesture_hand ends in the fist for any unknown shape): right for a
+  bar seen from the side; a hand wrapped round a bar seen end-on would need its own drawing, not built, no note asks for it yet.
+  Folding each film's own hand-on-thing code (sill_hands, bars, armrests, paper) is only for new films; finished films keep theirs.
+  NOT done: looking at the arms on a new film's cast at phone size (needs a new film's cast).
+- Step 2 (cause and effect, second half): `pounce.knock(p, mass, strike_h)` gives a `Fall` (shove from shared momentum,
+  topple or stagger by the hit's turning push against the person's own balance, slide with friction, tip-over 0..90 degrees
+  taking about 0.7 s); `pounce.check_fall` refuses a reaction before contact, a throw faster than the attacker came, a man
+  who stays up after a wolf's leap, a man knocked down by a bird, a fall quicker than gravity. Kittest pounce_victim_falls_by_the_hit.
+  Estimates, not measured: BALANCE 20 and the masses; the drawers do not use Fall yet and nothing was looked at.
+- NEXT: punches and kicks through the same Fall (moves.check_strike / check_reaction fold in); then wire Pounce and Fall
+  into a drawer so the coil squash and the tip-over are seen; then limit 1 (stray lines).
