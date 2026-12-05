@@ -9,8 +9,8 @@ MAP
   CASH ............. the stacks (x, z, columns across, rows deep, layers, turn, on): on the floor, the desk, the tables
   cash_parts() ..... one stack of banded bundles (the new prop): a block of green notes, a paper band round each
   cash_items() ..... every stack as a set item (reference point, draw) for the set's far-to-near order
-  JENSEN ........... where he perches (hip mark on the desk top, facing) and perch_faults(): hips on the top, knees
-                     and feet clear of the desk (the contact check, rule 98's kind)
+  JENSEN ........... where he perches (hip mark on the desk top, facing); DESK_BOX for the sitting kit's shared
+                     perch_box_faults (hips on the top, shins clear of the desk)
   jensen_item() .... Jensen drawn through the set's camera (the practice's joints; the set draws the desk)
   trump_item() ..... Trump seated behind the desk (put_seated's way): his look round and his face at t
   cam4() ........... the shot's camera
@@ -129,9 +129,7 @@ def to_world(q, bob, at=JENSEN):
             at['z'] + (x * right[1] + z * fwd[1]) * M)
 
 
-def perch_faults(j, t):
-    """The perch on the set's desk: the sitting kit's shared perch_box_faults (hips on the top, shins clear of it)."""
-    return PR.S.perch_box_faults(j, t, to_world, (WEST_X, WEST_X + DESK_W, FRONT_Z, FRONT_Z + DESK_D, DESK_H), 'Jensen')
+DESK_BOX = (WEST_X, WEST_X + DESK_W, FRONT_Z, FRONT_Z + DESK_D, DESK_H)   # the desk for the shared perch check
 
 
 def jensen_item(t, cm, faults=None):
@@ -141,7 +139,7 @@ def jensen_item(t, cm, faults=None):
     j['chair_draw'] = lambda *a, **k: None
     j['mid'], j['pre'] = [], []
     if faults is not None:
-        faults += PR.faults(j, t) + perch_faults(j, t)
+        faults += PR.faults(j, t) + PR.S.perch_box_faults(j, t, to_world, DESK_BOX, 'Jensen')
     x, z = JENSEN['x'], JENSEN['z']
 
     def draw(img, cm_):

@@ -6393,6 +6393,10 @@
   {
    "date": "2026-12-05",
    "spent": 22.88
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 23.86
   }
  ],
  "notes_tags": {
@@ -6401,7 +6405,8 @@
   "27": "CONTACT (no tool: the hands were pasted over by the scene's own code; test clips pass no send check; seen once as \"odd\" and not settled)",
   "28": "none (a choice)",
   "29": "none (a choice)",
-  "37": "-"
+  "37": "-",
+  "38": "-"
  },
  "stages": [
   {
