@@ -59,7 +59,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import burnham as B              # noqa: E402
 import mouths                    # noqa: E402
-from ed import INK, curve, oval  # noqa: E402
+from ed import INK, curve, open_curve, oval  # noqa: E402
 
 mouths.install(B)
 
@@ -224,13 +224,13 @@ def trump_head(img, p, sp, t, hx, hy):
     p.poly(curve(hair, 4), T_HAIR, INK, 2.6)
     for k in range(7):                                 # swept from the back of the crown, forward and over to our left
         x0 = hx + hw * (0.95 - 0.12 * k)
-        p.line(curve([(x0, hy - hh * 0.62), (x0 - hw * 0.25, hy - hh * 1.12), (x0 - hw * 0.75, hy - hh * 1.3),
+        p.line(open_curve([(x0, hy - hh * 0.62), (x0 - hw * 0.25, hy - hh * 1.12), (x0 - hw * 0.75, hy - hh * 1.3),
                       (x0 - hw * 1.1, hy - hh * 1.1)], 4)[:14], T_HAIR_D if k % 2 else T_HAIR_L, 1.6)
     fl = curve([(hx + hw * 0.2, hy - hh * 0.8), (hx - hw * 0.3, hy - hh * 1.02), (hx - hw * 0.9, hy - hh * 1.04),
                 (hx - hw * 1.08, hy - hh * 0.9), (hx - hw * 0.94, hy - hh * 0.74), (hx - hw * 0.6, hy - hh * 0.8),
                 (hx - hw * 0.2, hy - hh * 0.76)], 4)
     p.poly(fl, T_HAIR_L, INK, 2.0)                     # the forelock, swept over and curling down at the front
-    p.line(curve([(hx - hw * 0.1, hy - hh * 0.86), (hx - hw * 0.6, hy - hh * 0.96), (hx - hw * 0.95, hy - hh * 0.86)], 4)[:10],
+    p.line(open_curve([(hx - hw * 0.1, hy - hh * 0.86), (hx - hw * 0.6, hy - hh * 0.96), (hx - hw * 0.95, hy - hh * 0.86)], 4)[:10],
            T_HAIR_D, 1.4)
     return fx
 

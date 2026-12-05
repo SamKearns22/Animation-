@@ -121,7 +121,7 @@ def elsayed_head(img, p, sp, t, hx, hy):
     P4.brows(p, f, L, A_HAIR, 0.05, raise_, sp.get('frown', 0.0))
     if mood == 'sceptic':                              # one brow cocked up (his right, our left)
         bx, by = f(-L['ecx'], L['brow_y'] - 0.05) if 'brow_y' in L else f(-L['ecx'], L['eye_y'] - 0.12)
-        p.line(curve([(bx - 18, by + 6), (bx, by - 6), (bx + 16, by + 2)], 3), A_HAIR, 5.0)
+        p.line(open_curve([(bx - 18, by + 6), (bx, by - 6), (bx + 16, by + 2)], 3), A_HAIR, 5.0)
     P4.nose(p, f, L, skin)
     fx, my = f(0.0, L['lip13'])
     P4.lips(p, f, L, dict(sp, smile=SMILE.get(mood, 0.6)), A_LIP, (fx, my - 6))
@@ -138,7 +138,7 @@ def elsayed_head(img, p, sp, t, hx, hy):
     p.poly(curve(f.pts(hair), 4), A_HAIR, INK, 2.4)
     for k in range(5):                                 # comb lines straight back
         u = -0.16 + k * 0.08
-        p.line(curve(f.pts([(u, hl - 0.015), (u * 1.05, -0.08), (u * 1.08, -0.18)]), 3)[:8], A_HAIR_L, 1.4)
+        p.line(open_curve(f.pts([(u, hl - 0.015), (u * 1.05, -0.08), (u * 1.08, -0.18)]), 3)[:8], A_HAIR_L, 1.4)
     return fx
 
 
@@ -181,8 +181,8 @@ def aoc_head(img, p, sp, t, hx, hy):
         p.poly(curve(f.pts(side), 4), O_HAIR, INK, 2.6)
         for k in range(4):                             # strands following the waves
             pts = [(o[0] * (1 - t_) + q[0] * t_, o[1]) for o, q in zip(outer, inner) for t_ in [0.25 + 0.17 * k]]
-            p.line(curve(f.pts(pts[2:13]), 3), O_HAIR_L, 1.4)
-        p.line(curve(f.pts([(sgn * 0.03, -0.4), (sgn * 0.22, -0.32), (sgn * (fhw * 0.5 + 0.04), -0.08)]), 3), O_HAIR_L, 1.5)
+            p.line(open_curve(f.pts(pts[2:13]), 3), O_HAIR_L, 1.4)
+        p.line(open_curve(f.pts([(sgn * 0.03, -0.4), (sgn * 0.22, -0.32), (sgn * (fhw * 0.5 + 0.04), -0.08)]), 3), O_HAIR_L, 1.5)
     return fx
 
 

@@ -16,7 +16,7 @@ import math
 import numpy as np
 
 import people_parts as PP
-from people_parts import FA, TH, dk, INK, curve, oval
+from people_parts import FA, TH, dk, INK, curve, open_curve, oval
 
 # ---------------------------------------------------------------------------------------------- haircuts from behind
 # style: front hair design; hl: hairline; the profile keys say how far down the back the hair reaches. Lifted from
@@ -149,13 +149,13 @@ def _hair(img, p, f, L, sp, look):
         for k in range(14 if not st.get('curls') else 0):
             u = rng.uniform(-0.42, 0.42)
             x0, y0 = bx + u * H * 0.8, f.top - 0.36 * H + abs(u) * 0.2 * H
-            pen.line(curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
+            pen.line(open_curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
         if st.get('curls'):                                    # curls: little loops all over
             for k in range(40):
                 x, y = bx + rng.uniform(-0.5, 0.5) * H, f.top + rng.uniform(-0.45, 0.65) * H
                 pen.line(oval(x, y, 9, 7, 10, 0.3, math.pi * 1.6), dk(hc, 0.66), 1.4)
         if st.get('parting'):
-            pen.line(curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
+            pen.line(open_curve([(bx - 0.12 * H, f.top - 0.42 * H), (bx - 0.14 * H, f.top - 0.2 * H)], 3), dk(hc, 0.55), 1.6)
     TH.clipped(img, p, mask, strands)
     if style == 'bob' and yaw >= 30:                           # DWP'd's coach (2 Dec): from behind, the skull's hair
         import people_famous as PF                             # outline showed as a ring inside the bob; the fall
@@ -173,7 +173,7 @@ def _hair(img, p, f, L, sp, look):
                 (x + 12 * fk, y + 132 * k), (x + 20 * k ** 0.5 * fk, y + 62 * k), (x + 16, y)]
         TH.poly_on_hair(img, p, curve(tail, 3), hc, 2.2)       # no ink where the tail lies on the head's own hair
         for j in range(3):
-            p.line(curve([(x - 6 + 6 * j, y + 14), (x - 10 + 7 * j, y + 80 * k), (x - 4 + 4 * j, y + 140 * k)], 3),
+            p.line(open_curve([(x - 6 + 6 * j, y + 14), (x - 10 + 7 * j, y + 80 * k), (x - 4 + 4 * j, y + 140 * k)], 3),
                    dk(hc, 0.72), 1.3)
         p.poly(oval(x, y + 6, 18, 8, 12), (40, 40, 44), INK, 1.6)
     if st.get('rolls'):                                        # the wig's rolls over each ear (chat 15)
@@ -201,7 +201,7 @@ def _hair(img, p, f, L, sp, look):
         x, y = bx - (0.0 if yaw >= 170 else 0.1 * H), f.top - 0.3 * H
         p.poly(curve(oval(x, y, 26, 22, 18), 2), hc, INK, 2.2)
         for k in range(3):
-            p.line(curve([(x - 16 + 12 * k, y - 14), (x - 10 + 12 * k, y), (x - 15 + 12 * k, y + 12)], 3), dk(hc, 0.7), 1.4)
+            p.line(open_curve([(x - 16 + 12 * k, y - 14), (x - 10 + 12 * k, y), (x - 15 + 12 * k, y + 12)], 3), dk(hc, 0.7), 1.4)
         p.line([(x - 12, y + 22), (x + 12, y + 22)], (40, 40, 44), 3.4)
     if own and math.degrees(f.th) < 120:                       # the front's fringe, streaks and layers, on the head
         _own_front(p, f, L, fc, hc, sp['skin'])
@@ -232,7 +232,7 @@ def _own_front(p, f, L, fc, hc, skin):
         ex, ey = f.at(-L['fw'] * 0.5 - 0.02, 0.2)
         for k in range(3):
             x = ex - (0.05 + 0.035 * k) * H * (1.0 if yaw < 60 else 1.6)
-            p.line(curve([(x, ey), (x - 0.02 * H, ey + 0.5 * H), (x - 0.01 * H, ey + 1.0 * H)], 3), sc, 7 - k)
+            p.line(open_curve([(x, ey), (x - 0.02 * H, ey + 0.5 * H), (x - 0.01 * H, ey + 1.0 * H)], 3), sc, 7 - k)
 
 
 def _mood(sp, f):

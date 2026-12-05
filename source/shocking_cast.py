@@ -69,7 +69,7 @@ import burnham as B              # noqa: E402
 import mouths                    # noqa: E402
 import traitors_cast as TC       # noqa: E402  (shared face parts: eye, brow, ears)
 from traitors_cast import blend, dk, eye, brow, ears   # noqa: E402
-from ed import INK, curve, oval  # noqa: E402
+from ed import INK, curve, open_curve, oval  # noqa: E402
 
 mouths.install(B)
 
@@ -132,7 +132,7 @@ def rest_mouth(p, sp, fx, my, lip, width=24, lips=False):
         for k in range(-2, 3):
             p.line([(fx + k * w * 0.36, my - 5), (fx + k * w * 0.36, my + 15)], (200, 196, 186), 1.2)
     elif mood == 'contempt':                            # lip curled up on one side
-        p.line(curve([(fx - w, my + 4), (fx - w * 0.2, my + 3), (fx + w * 0.5, my - 2), (fx + w + 2, my - 8)], 3), INK, 2.4)
+        p.line(open_curve([(fx - w, my + 4), (fx - w * 0.2, my + 3), (fx + w * 0.5, my - 2), (fx + w + 2, my - 8)], 3), INK, 2.4)
         p.line([(fx + w + 2, my - 8), (fx + w + 8, my - 12)], INK, 1.6)
     elif mood == 'scared':                              # a wobbly, downturned mouth, just open
         shape = curve([(fx - w * 0.9, my + 8), (fx - w * 0.3, my - 2), (fx + w * 0.3, my - 1), (fx + w * 0.9, my + 9),
@@ -144,7 +144,7 @@ def rest_mouth(p, sp, fx, my, lip, width=24, lips=False):
         p.line([(fx - w * 0.9, my + 4.5), (fx + w * 0.9, my + 4.5)], INK, 1.3)
     elif mood in ('upset', 'shock'):                    # mouth fallen open
         p.poly(curve(oval(fx, my + 8, w * 0.55, 14, 14)), MOUTH_IN, INK, 2.0)
-        p.line(curve([(fx - w * 0.4, my + 17), (fx, my + 14), (fx + w * 0.4, my + 17)], 3), (200, 90, 96), 2.0)
+        p.line(open_curve([(fx - w * 0.4, my + 17), (fx, my + 14), (fx + w * 0.4, my + 17)], 3), (200, 90, 96), 2.0)
     elif mood == 'wtf':                                 # slack, slightly open, flat
         p.poly(curve([(fx - w * 0.6, my + 2), (fx + w * 0.6, my + 1), (fx + w * 0.4, my + 9), (fx - w * 0.4, my + 9)], 3),
                MOUTH_IN, INK, 1.8)
@@ -159,15 +159,15 @@ def rest_mouth(p, sp, fx, my, lip, width=24, lips=False):
         p.poly(curve(oval(fx, my + 4, w * 0.42, 9, 14)), lip if lips else (200, 120, 110), INK, 1.9)
         p.line([(fx - w * 0.3, my + 4), (fx, my + 6), (fx + w * 0.3, my + 4)], INK, 1.8)
     elif mood == 'bliss':                               # eyes shut, a soft wide smile
-        p.line(curve([(fx - w - 4, my - 7), (fx - w * 0.4, my + 9), (fx + w * 0.4, my + 9), (fx + w + 4, my - 7)], 3), INK, 2.6)
+        p.line(open_curve([(fx - w - 4, my - 7), (fx - w * 0.4, my + 9), (fx + w * 0.4, my + 9), (fx + w + 4, my - 7)], 3), INK, 2.6)
     elif mood == 'smug':                                # a lopsided, cheeky smile
-        p.line(curve([(fx - w, my + 3), (fx - w * 0.2, my + 6), (fx + w * 0.5, my + 2), (fx + w + 4, my - 8)], 3), INK, 2.4)
+        p.line(open_curve([(fx - w, my + 3), (fx - w * 0.2, my + 6), (fx + w * 0.5, my + 2), (fx + w + 4, my - 8)], 3), INK, 2.4)
         p.line([(fx + w + 4, my - 8), (fx + w + 9, my - 4)], INK, 1.6)
     else:                                               # neutral / cool: closed, a faint smile
         k = 0.6 if mood == 'neutral' else 0.2
         if lips:
             p.poly(curve([(fx - w, my + 2), (fx, my - 3), (fx + w, my + 2), (fx, my + 11)], 3), lip, INK, 1.6)
-        p.line(curve([(fx - w, my + 1 - 4 * k), (fx, my + 4), (fx + w, my + 1 - 4 * k)], 3), INK, 2.2)
+        p.line(open_curve([(fx - w, my + 1 - 4 * k), (fx, my + 4), (fx + w, my + 1 - 4 * k)], 3), INK, 2.2)
 
 
 def mouth_or_talk(p, sp, fx, my, lip, width=24, lips=False):
@@ -249,9 +249,9 @@ def farage_mouth(p, sp, fx, my):
         w = 32
         p.poly(curve([(fx - w * 0.62, my + 6), (fx, my + 3), (fx + w * 0.62, my + 6), (fx + w * 0.4, my + 15), (fx, my + 17),
                       (fx - w * 0.4, my + 15)], 3), blend(F_SKIN, F_LIP, 0.4), None)        # the lower lip pushed up
-        p.line(curve([(fx - w, my + 10), (fx - w * 0.6, my + 3), (fx, my + 1), (fx + w * 0.6, my + 3), (fx + w, my + 10)], 3),
+        p.line(open_curve([(fx - w, my + 10), (fx - w * 0.6, my + 3), (fx, my + 1), (fx + w * 0.6, my + 3), (fx + w, my + 10)], 3),
                INK, 2.6)
-        p.line(curve([(fx - w * 0.45, my + 24), (fx, my + 20), (fx + w * 0.45, my + 24)], 3), dk(F_SKIN, 0.72), 1.8)
+        p.line(open_curve([(fx - w * 0.45, my + 24), (fx, my + 20), (fx + w * 0.45, my + 24)], 3), dk(F_SKIN, 0.72), 1.8)
         return
     rest_mouth(p, sp, fx, my, F_LIP, width=30)
 
@@ -263,7 +263,7 @@ def farage_head(img, p, sp, t, hx, hy):
     mood = sp.get('mood', 'neutral')
     for sgn in (-1, 1):                                  # big ears that stand out, set a little high
         p.poly(curve(oval(hx + sgn * (hw + 7), hy - 2, 16, 30, 18)), skin, INK, 2.4)
-        p.line(curve([(hx + sgn * (hw + 4), hy - 20), (hx + sgn * (hw + 14), hy - 12), (hx + sgn * (hw + 14), hy + 8),
+        p.line(open_curve([(hx + sgn * (hw + 4), hy - 20), (hx + sgn * (hw + 14), hy - 12), (hx + sgn * (hw + 14), hy + 8),
                       (hx + sgn * (hw + 6), hy + 18)], 3), F_SKIN_D, 1.6)
     outline = curve([(hx - hw, hy - 16), (hx - hw * 0.92, hy - hh * 0.72), (hx - hw * 0.5, hy - hh * 1.02),
                      (hx + hw * 0.5, hy - hh * 1.02), (hx + hw * 0.92, hy - hh * 0.72), (hx + hw, hy - 16),
@@ -279,7 +279,7 @@ def farage_head(img, p, sp, t, hx, hy):
     lift = -5 if mood in ('grin', 'alarm', 'wtf') else (3 if mood == 'fury' else 0)
     for k in range(3):                                   # long creases right across the forehead (ref 5)
         y = fy - 68 + 11 * k + lift
-        p.line(curve([(fx - 44 + 3 * k, y + 3), (fx - 18, y - 1), (fx + 6, y + 1), (fx + 26, y - 2), (fx + 44 - 3 * k, y + 3)], 3),
+        p.line(open_curve([(fx - 44 + 3 * k, y + 3), (fx - 18, y - 1), (fx + 6, y + 1), (fx + 26, y - 2), (fx + 44 - 3 * k, y + 3)], 3),
                sd, 1.8)
     p.line([(fx - 6, fy - 34), (fx - 4, fy - 22)], sd, 1.6)                                   # between the brows
     p.line([(fx + 6, fy - 34), (fx + 4, fy - 22)], sd, 1.6)
@@ -288,32 +288,32 @@ def farage_head(img, p, sp, t, hx, hy):
     for sgn in (-1, 1):
         ex, ey = fx + sgn * 28, fy - 8
         if grin:                                         # squeezed shut into crescents, the cheeks bunched up
-            p.line(curve([(ex - 15, ey + 2), (ex, ey - 7), (ex + 15, ey + 2)], 3), INK, 2.8)
-            p.line(curve([(ex - 16, ey + 13), (ex, ey + 20), (ex + 16, ey + 12)], 3), sd, 2.2)
+            p.line(open_curve([(ex - 15, ey + 2), (ex, ey - 7), (ex + 15, ey + 2)], 3), INK, 2.8)
+            p.line(open_curve([(ex - 16, ey + 13), (ex, ey + 20), (ex + 16, ey + 12)], 3), sd, 2.2)
             p.line([(ex + sgn * 17, ey + 1), (ex + sgn * 27, ey - 4)], sd, 1.6)
             p.line([(ex + sgn * 17, ey + 5), (ex + sgn * 27, ey + 8)], sd, 1.6)
             continue
         eye(p, ex, ey, sgn, 17, 12, F_IRIS, st, dk(face_c, 0.9), liner=2.6)   # larger, not wider (Sam, 18 Oct)
         if not st['closed']:                             # the heavy lid fold, sloping down over the outer corner
-            p.line(curve([(ex - sgn * 15, ey - 13), (ex - sgn * 2, ey - 17), (ex + sgn * 12, ey - 15),
+            p.line(open_curve([(ex - sgn * 15, ey - 13), (ex - sgn * 2, ey - 17), (ex + sgn * 12, ey - 15),
                           (ex + sgn * 22, ey - 6), (ex + sgn * 26, ey + 3)], 3), INK, 2.4)
         # big puffy bags: a rounded pouch under each eye, and the crease running down across the cheek
-        p.line(curve([(ex - 17, ey + 12), (ex - 4, ey + 21), (ex + 8, ey + 21), (ex + 19, ey + 12)], 3), sd, 2.2)
-        p.line(curve([(ex + sgn * 16, ey + 16), (ex + sgn * 20, ey + 30), (ex + sgn * 18, ey + 42)], 3), sd, 1.6)   # cheek fold
+        p.line(open_curve([(ex - 17, ey + 12), (ex - 4, ey + 21), (ex + 8, ey + 21), (ex + 19, ey + 12)], 3), sd, 2.2)
+        p.line(open_curve([(ex + sgn * 16, ey + 16), (ex + sgn * 20, ey + 30), (ex + sgn * 18, ey + 42)], 3), sd, 1.6)   # cheek fold
     # low, straight brows sloping down at the outer ends (the 'sad' set of his eyes, ref 5)
     brows(p, sp, fx, fy - 26, 28, F_BROW, 6, -3, 6, 34)
     # a long nose, broad at the base, a fleshy rounded tip and flared wings
     p.line([(fx - 5, fy - 14), (fx - 8, fy + 24)], INK, 1.9)
-    p.line(curve([(fx - 23, fy + 32), (fx - 18, fy + 41), (fx - 7, fy + 43), (fx, fy + 47), (fx + 7, fy + 43),
+    p.line(open_curve([(fx - 23, fy + 32), (fx - 18, fy + 41), (fx - 7, fy + 43), (fx, fy + 47), (fx + 7, fy + 43),
                   (fx + 18, fy + 41), (fx + 23, fy + 32)], 3), INK, 2.1)
     for sgn in (-1, 1):
-        p.line(curve([(fx + sgn * 23, fy + 32), (fx + sgn * 25, fy + 22), (fx + sgn * 16, fy + 17)], 3), INK, 1.8)
+        p.line(open_curve([(fx + sgn * 23, fy + 32), (fx + sgn * 25, fy + 22), (fx + sgn * 16, fy + 17)], 3), INK, 1.8)
     my = fy + 70                                         # a long upper lip
     wide = 1.15 if mood == 'grin' else 1.0
     for sgn in (-1, 1):                                  # the deep lines, nose wings to past the mouth corners
-        p.line(curve([(fx + sgn * 24, fy + 28), (fx + sgn * 36 * wide, fy + 48), (fx + sgn * 42 * wide, fy + 70),
+        p.line(open_curve([(fx + sgn * 24, fy + 28), (fx + sgn * 36 * wide, fy + 48), (fx + sgn * 42 * wide, fy + 70),
                       (fx + sgn * 40 * wide, fy + 92)], 3), sd, 2.6)
-        p.line(curve([(hx + sgn * hw * 0.92, hy + hh * 0.66), (hx + sgn * hw * 0.76, hy + hh * 0.88),
+        p.line(open_curve([(hx + sgn * hw * 0.92, hy + hh * 0.66), (hx + sgn * hw * 0.76, hy + hh * 0.88),
                       (hx + sgn * hw * 0.62, hy + hh * 0.98)], 3), sd, 1.6)                     # jowl folds
     farage_mouth(p, sp, fx, my)
     # the hair: short, close to the head, brushed straight back; deep recesses at the temples (ref 5)
@@ -338,7 +338,7 @@ def farage_head(img, p, sp, t, hx, hy):
 def farage_torso(img, p, sp, t):
     for sgn in (-1, 1):                                  # the cords and folds of his neck above the collar
         p.line([(sgn * 12, -78), (sgn * 18, -24)], F_SKIN_D, 1.6)
-    p.line(curve([(-16, -40), (0, -34), (16, -40)], 3), F_SKIN_D, 1.4)
+    p.line(open_curve([(-16, -40), (0, -34), (16, -40)], 3), F_SKIN_D, 1.4)
     tie = sp.get('tie', (226, 140, 170))
     p.poly([(-12, 16), (12, 16), (16, 200), (0, 226), (-16, 200)], tie, INK, 2.0)
     p.poly([(-12, -2), (12, -2), (9, 18), (-9, 18)], tie, INK, 2.0)
@@ -373,7 +373,7 @@ def jenrick_head(img, p, sp, t, hx, hy):
     p.poly(outline, skin, INK, 2.6)
     sd = dk(skin, 0.85)
     for sgn in (-1, 1):                                 # full cheeks
-        p.line(curve([(fx + sgn * 52, fy + 20), (fx + sgn * 46, fy + 44), (fx + sgn * 36, fy + 58)], 3), sd, 1.6)
+        p.line(open_curve([(fx + sgn * 52, fy + 20), (fx + sgn * 46, fy + 44), (fx + sgn * 36, fy + 58)], 3), sd, 1.6)
     st = eye_state(sp, lid=0.18)
     for sgn in (-1, 1):                                 # small, close-set eyes behind the glasses
         ex, ey = fx + sgn * 25, fy - 4
@@ -399,10 +399,10 @@ def jenrick_head(img, p, sp, t, hx, hy):
             (hx - hw * 0.2, hy - hh * 0.9), (hx - hw * 0.62, hy - hh * 0.86), (hx - hw * 0.82, hy - hh * 0.66),
             (hx - hw + 6, hy - 40)]
     p.poly(curve(hair, 4), J_HAIR, INK, 2.6)
-    p.line(curve([(hx - hw * 0.42, hy - hh * 0.9), (hx - hw * 0.36, top + 20), (hx - hw * 0.3, top + 2)], 3)[:8], J_HAIR_D, 1.6)
+    p.line(open_curve([(hx - hw * 0.42, hy - hh * 0.9), (hx - hw * 0.36, top + 20), (hx - hw * 0.3, top + 2)], 3)[:8], J_HAIR_D, 1.6)
     for k in range(4):
         x0 = hx - hw * 0.24 + k * hw * 0.2
-        p.line(curve([(x0, hy - hh * 0.9), (x0 + 8, top + 16), (x0 + 16, top + 8)], 3)[:8], J_HAIR_D, 1.3)
+        p.line(open_curve([(x0, hy - hh * 0.9), (x0 + 8, top + 16), (x0 + 16, top + 8)], 3)[:8], J_HAIR_D, 1.3)
     return fx
 
 
@@ -453,7 +453,7 @@ def tice_head(img, p, sp, t, hx, hy):
     brows(p, sp, fx, fy - 28, 28, T_HAIR_D, 5, 0, -2, 28)
     p.line([(fx - 2, fy - 6), (fx - 6, fy + 30), (fx + 1, fy + 35), (fx + 10, fy + 31)], INK, 1.9)
     for sgn in (-1, 1):
-        p.line(curve([(fx + sgn * 20, fy + 34), (fx + sgn * 34, fy + 56), (fx + sgn * 36, fy + 74)], 3), sd, 1.8)
+        p.line(open_curve([(fx + sgn * 20, fy + 34), (fx + sgn * 34, fy + 56), (fx + sgn * 36, fy + 74)], 3), sd, 1.8)
         p.line([(hx + sgn * hw * 0.9, hy + hh * 0.5), (hx + sgn * hw * 0.8, hy + hh * 0.84)], sd, 1.4)
     my = fy + 60
     mouth_or_talk(p, sp, fx, my, (200, 120, 104), width=27)
@@ -469,7 +469,7 @@ def tice_head(img, p, sp, t, hx, hy):
         x0 = hx - hw * 0.8 + k * hw * 0.26
         p.line(curve([(x0, hy - hh * 0.62), (x0 + 12, top + 34), (x0 + 26, top + 18)], 3)[:9],
                T_HAIR_L if k % 2 else T_HAIR_D, 1.6)
-    p.line(curve([(hx - hw * 0.1, hy - hh * 0.9), (hx - hw * 0.3, hy - hh * 0.62), (hx - hw * 0.38, hy - hh * 0.52)], 3),
+    p.line(open_curve([(hx - hw * 0.1, hy - hh * 0.9), (hx - hw * 0.3, hy - hh * 0.62), (hx - hw * 0.38, hy - hh * 0.52)], 3),
            T_HAIR_D, 1.6)                                # the lock flopping forward
     return fx
 
@@ -615,7 +615,7 @@ def braverman_head(img, p, sp, t, hx, hy):
 def braverman_torso(img, p, sp, t):
     p.poly([(-40, -4), (40, -4), (34, 140), (0, 236), (-34, 140)], (248, 246, 242), INK, 2.0)     # white top, round neck
     p.poly(curve(oval(0, -2, 34, 16, 16, 0.1, math.pi - 0.1), 3) + [(0, -2)], sp['skin'], None)
-    p.line(curve(oval(0, -2, 34, 16, 16, 0.1, math.pi - 0.1), 3), INK, 1.8)
+    p.line(open_curve(oval(0, -2, 34, 16, 16, 0.1, math.pi - 0.1), 3), INK, 1.8)
     for sgn in (-1, 1):                                  # the pale grey jacket's lapels
         p.poly([(sgn * 40, -2), (sgn * 70, 30), (sgn * 52, 110), (sgn * 62, 150), (sgn * 30, 240), (sgn * 36, 150)],
                sp.get('jacket'), INK, 2.2)
@@ -666,7 +666,7 @@ def journalist_head(img, p, sp, t, hx, hy):
         brows(p, sp, fx, fy - 29, 25, (176, 140, 90), 4.5, 0, -3, 25)
     # a slightly prominent nose: longer, a defined bridge and a rounded tip
     p.line([(fx - 3, fy - 4), (fx - 8, fy + 28)], INK, 2.2)
-    p.line(curve([(fx - 10, fy + 26), (fx - 6, fy + 36), (fx + 4, fy + 38), (fx + 12, fy + 33), (fx + 8, fy + 27)], 3), INK, 2.2)
+    p.line(open_curve([(fx - 10, fy + 26), (fx - 6, fy + 36), (fx + 4, fy + 38), (fx + 12, fy + 33), (fx + 8, fy + 27)], 3), INK, 2.2)
     p.line([(fx - 13, fy + 32), (fx - 9, fy + 35)], INK, 2.0)
     my = fy + 57
     if shock and not talking(sp):                       # hanging open: a dark shape, the top edge drooping

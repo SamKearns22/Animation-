@@ -173,7 +173,7 @@ def satan_head(img, p, sp, t, hx, hy):
     p.poly(f.pts(hair), S_HAIR, INK, 2.6)
     for k in range(-3, 4):                             # combed straight back: sheen lines up from the hairline
         u = k * 0.07
-        p.line(curve(f.pts([(u * 0.9, hl + 0.0 - abs(k) * 0.005), (u, -0.12), (u * 1.05, -0.24)]), 3)[:8], S_HAIR_L, 1.4)
+        p.line(open_curve(f.pts([(u * 0.9, hl + 0.0 - abs(k) * 0.005), (u, -0.12), (u * 1.05, -0.24)]), 3)[:8], S_HAIR_L, 1.4)
     satan_horns(p, f, L, False)
     return fx
 
@@ -240,7 +240,7 @@ def _wing(p, sgn, spread, view):
         u = k / n
         a = trail[k]
         top = (wrist[0] + (root[0] - wrist[0]) * u * 0.9, wrist[1] + (root[1] - wrist[1]) * u * 0.9 + 30)
-        p.line(curve([top, ((top[0] + a[0]) / 2 + sgn * 6, (top[1] + a[1]) / 2), a], 3), S_WING_D, 2.0)
+        p.line(open_curve([top, ((top[0] + a[0]) / 2 + sgn * 6, (top[1] + a[1]) / 2), a], 3), S_WING_D, 2.0)
     for k in range(n):                                 # the scallops along the trailing edge
         a, b = trail[k], trail[k + 1]
         mid = ((a[0] + b[0]) / 2, max(a[1], b[1]) + 22)
@@ -305,15 +305,15 @@ def epstein_head(img, p, sp, t, hx, hy):
     p.poly(out, skin, INK, 2.6)
     for k in range(3):                                 # forehead lines
         v = 0.07 + 0.045 * k
-        p.line(curve(f.pts([(-0.2 + 0.03 * k, v + 0.01), (0.0, v - 0.006), (0.2 - 0.03 * k, v + 0.01)]), 3), sd, 1.4)
+        p.line(open_curve(f.pts([(-0.2 + 0.03 * k, v + 0.01), (0.0, v - 0.006), (0.2 - 0.03 * k, v + 0.01)]), 3), sd, 1.4)
     if not sp.get('average'):
         for sgn in (-1, 1):                            # crow's feet, bags, the deep folds nose to mouth
             cx, cy = f(sgn * (L['ecx'] + L['ew'] * 0.62), L['eye_y'])
             for k in (-1, 0, 1):
                 p.line([(cx, cy + 4 * k), (cx + sgn * 12, cy + 7 * k - 2)], sd, 1.3)
             bx, by = f(sgn * L['ecx'], L['eye_y'] + L['eh'] * 0.9)
-            p.line(curve([(bx - 12, by), (bx, by + 5), (bx + 12, by)], 3), sd, 1.4)
-            p.line(curve(f.pts([(sgn * L['nw'] * 0.55, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.58, L['lip0'] + 0.01),
+            p.line(open_curve([(bx - 12, by), (bx, by + 5), (bx + 12, by)], 3), sd, 1.4)
+            p.line(open_curve(f.pts([(sgn * L['nw'] * 0.55, L['nose_y'] - 0.03), (sgn * L['mw'] * 0.58, L['lip0'] + 0.01),
                                 (sgn * L['mw'] * 0.62, L['lip17'] + 0.02)]), 3), sd, 2.0)
     P4.eyes(p, f, L, dict(sp, lid4=sp.get('lid4', 0.22)), E_IRIS, dk(skin, 0.84), liner=2.4)
     P4.brows(p, f, L, (128, 116, 106), 0.03, sp.get('brow_up', 0.0),
@@ -351,11 +351,11 @@ def epstein_head(img, p, sp, t, hx, hy):
     for k in range(9):                                 # strands swept back and up, a few darker
         u = -0.26 + k * 0.065
         c = E_HAIR_D if k % 3 else E_HAIR_L
-        p.line(curve(f.pts([(u, hl - 0.01), (u * 1.1 + 0.02, -0.15), (u * 1.2 + 0.05, -0.3)]), 3)[:8], c, 1.6)
+        p.line(open_curve(f.pts([(u, hl - 0.01), (u * 1.1 + 0.02, -0.15), (u * 1.2 + 0.05, -0.3)]), 3)[:8], c, 1.6)
     for sgn in (-1, 1):                                # waves over the sides
         if sgn < 0 and f.tq > 0.5:
             continue
-        p.line(curve(f.pts([(sgn * (fhw * 0.5 + 0.02), 0.05), (sgn * (fw * 0.5 + 0.05), 0.15),
+        p.line(open_curve(f.pts([(sgn * (fhw * 0.5 + 0.02), 0.05), (sgn * (fw * 0.5 + 0.05), 0.15),
                             (sgn * (fw * 0.5 + 0.03), 0.3)]), 3), E_HAIR_D, 1.6)
     del rng
     return fx
@@ -408,13 +408,13 @@ def trump_head(img, p, sp, t, hx, hy):
             cx, cy = f(sgn * L['ecx'], L['eye_y'])
             p.poly(curve(oval(cx, cy, L['ew'] * P4.H * 0.78, L['ew'] * P4.H * 0.48, 12)), blend(skin, TC.T_RING, 0.6), None)
         for sgn in (-1, 1):                            # jowls from the nose wings past the mouth to the jaw
-            p.line(curve(f.pts([(sgn * L['nw'] * 0.55, L['nose_y'] - 0.02), (sgn * L['mw'] * 0.66, L['lip13']),
+            p.line(open_curve(f.pts([(sgn * L['nw'] * 0.55, L['nose_y'] - 0.02), (sgn * L['mw'] * 0.66, L['lip13']),
                                 (sgn * L['jw'] * 0.42, 0.9)]), 3), sd, 2.0)
         if DCHIN:
-            p.line(curve(f.pts([(-0.12, 1.04), (0.0, 1.06), (0.12, 1.04)]), 3), sd, 1.8)      # the double chin
+            p.line(open_curve(f.pts([(-0.12, 1.04), (0.0, 1.06), (0.12, 1.04)]), 3), sd, 1.8)      # the double chin
         for k in range(2):                             # forehead creases
             v = 0.1 + 0.05 * k
-            p.line(curve(f.pts([(-0.16, v + 0.01), (0.0, v - 0.004), (0.16, v + 0.01)]), 3), sd, 1.5)
+            p.line(open_curve(f.pts([(-0.16, v + 0.01), (0.0, v - 0.004), (0.16, v + 0.01)]), 3), sd, 1.5)
     P4.eyes(p, f, L, dict(sp, lid4=sp.get('lid4', 0.05)), (104, 136, 168), blend(TC.T_RING, skin, 0.6), liner=2.4,
             wide=sp.get('wide', 0.0))           # Huang-derful shot 4: awe opens the eyes (0: Mid-Terminal's look)
     P4.brows(p, f, L, (186, 140, 86), 0.04, sp.get('brow_up', 0.0), sp.get('frown', 0.012))
@@ -433,7 +433,7 @@ def trump_head(img, p, sp, t, hx, hy):
         lift = 0.045 * k
         top = [(-mw, y0 - lift), (-mw * 0.5, y0 - 0.004), (0.0, y0 + 0.002), (mw * 0.5, y0 - 0.004), (mw, y0 - lift)]
         for sgn in (-1, 1):                            # the smile lines from the nose wings round the corners
-            p.line(curve(f.pts([(sgn * L['nw'] * 0.6, L['nose_y'] + 0.01), (sgn * (mw + 0.035), y0 - lift * 0.6),
+            p.line(open_curve(f.pts([(sgn * L['nw'] * 0.6, L['nose_y'] + 0.01), (sgn * (mw + 0.035), y0 - lift * 0.6),
                                 (sgn * (mw + 0.02), y0 + 0.03)]), 3), sd, 1.8)
         if teeth:
             bot = [(mw, y0 - lift), (mw * 0.55, y0 + 0.06), (0.0, y0 + 0.08), (-mw * 0.55, y0 + 0.06), (-mw, y0 - lift)]
@@ -442,7 +442,7 @@ def trump_head(img, p, sp, t, hx, hy):
                   (mw * 0.4, y0 - 0.002), (mw * 0.8, y0 - lift * 0.8 + 0.002), (mw * 0.6, y0 + 0.022),
                   (0.0, y0 + 0.03), (-mw * 0.6, y0 + 0.022)]
             p.poly(curve(f.pts(th), 3), (250, 248, 240), None)
-            p.line(curve(f.pts([(-mw * 0.5, y0 + 0.074), (0.0, y0 + 0.088), (mw * 0.5, y0 + 0.074)]), 3),
+            p.line(open_curve(f.pts([(-mw * 0.5, y0 + 0.074), (0.0, y0 + 0.088), (mw * 0.5, y0 + 0.074)]), 3),
                    (196, 116, 98), 2.4)
         else:                                          # closed: a warm curve, deeper in the middle, corners up
             up = 0.065 * k
@@ -452,7 +452,7 @@ def trump_head(img, p, sp, t, hx, hy):
             p.poly(curve(f.pts(arc + low), 3), (196, 116, 98), None)     # the lower lip, full in the smile
             p.line(open_curve(f.pts(arc), 3), INK, 2.6)
             for sgn in (-1, 1):                        # the corners tucked up into the cheeks
-                p.line(curve(f.pts([(sgn * mw * 0.92, y0 - up * 0.7), (sgn * mw * 1.06, y0 - up * 1.15)]), 2), INK, 2.0)
+                p.line(open_curve(f.pts([(sgn * mw * 0.92, y0 - up * 0.7), (sgn * mw * 1.06, y0 - up * 1.15)]), 2), INK, 2.0)
     def smirk(k, teeth):
         """Huang-derful shot 4 (Sam, 5 Dec, note 47: "Trump's face -- let's go for mean spirited greed"): a closed,
         one-sided smirk. k 0..1: how far our right corner is hitched up and out (our left corner stays flat and a
@@ -469,17 +469,17 @@ def trump_head(img, p, sp, t, hx, hy):
             bot = [(mw * 0.8, y0 - 0.038 * k + 0.012 * tk), (mw * 0.45, y0 - 0.006 + 0.014 * tk), (0.0, y0 + 0.002 + 0.01 * tk)]
             p.poly(curve(f.pts(top + bot), 3), (250, 248, 240), INK, 1.4)
         p.line(open_curve(f.pts(line), 3), INK, 2.6)
-        p.line(curve(f.pts([(mw * 1.0, y0 - 0.075 * k), (mw * 1.12, y0 - 0.045 * k), (mw * 1.1, y0 - 0.01)]), 2), INK, 2.0)
-        p.line(curve(f.pts([(L['nw'] * 0.6, L['nose_y'] + 0.005), (mw + 0.05, y0 - 0.06 * k),
+        p.line(open_curve(f.pts([(mw * 1.0, y0 - 0.075 * k), (mw * 1.12, y0 - 0.045 * k), (mw * 1.1, y0 - 0.01)]), 2), INK, 2.0)
+        p.line(open_curve(f.pts([(L['nw'] * 0.6, L['nose_y'] + 0.005), (mw + 0.05, y0 - 0.06 * k),
                             (mw + 0.04, y0 + 0.01)]), 3), sd, 2.2)       # the cheek bunched up on the smirking side
     if sp.get('crease'):                               # note 47: brows pulled down and in read as mean only when
         fr = sp.get('frown', 0.012)                    # their lower edge is inked (his brows are pale on tan skin),
         for sgn in (-1, 1):                            # with the crease between them
             uv = P4.brow_uv(L, 0.04, sp.get('brow_up', 0.0) if not isinstance(sp.get('brow_up'), (tuple, list))
                             else sp['brow_up'][0 if sgn < 0 else 1], fr)
-            p.line(curve(f.pts([(sgn * u, v) for u, v in uv[3:]]), 3), dk((186, 140, 86), 0.55), 2.0)
+            p.line(open_curve(f.pts([(sgn * u, v) for u, v in uv[3:]]), 3), dk((186, 140, 86), 0.55), 2.0)
             xi = L['ecx'] - 0.69 * L['ew']
-            p.line(curve(f.pts([(sgn * xi * 0.35, L['brow_y'] - 0.03), (sgn * xi * 0.22, L['brow_y'] + 0.025)]), 2),
+            p.line(open_curve(f.pts([(sgn * xi * 0.35, L['brow_y'] - 0.03), (sgn * xi * 0.22, L['brow_y'] + 0.025)]), 2),
                    sd, 2.0)
     if sp.get('smirk') is not None and not str(sp.get('mouth', 'rest')).startswith('v:'):
         smirk(sp['smirk'], sp.get('teeth', False))
@@ -491,7 +491,7 @@ def trump_head(img, p, sp, t, hx, hy):
         P4.lips(p, f, L, dict(sp, smile=0.2), (196, 116, 98), (fx, my - 6))
         cx, cy = f(L['mw'] / 2, L['lip13'] - 0.01)
         p.line([(cx - 4, cy + 3), (cx + 9, cy - 9)], INK, 2.2)
-        p.line(curve(f.pts([(L['nw'] * 0.5, L['nose_y'] - 0.01), (L['nw'] * 0.75, L['nose_y'] + 0.04)]), 2), INK, 1.6)
+        p.line(open_curve(f.pts([(L['nw'] * 0.5, L['nose_y'] - 0.01), (L['nw'] * 0.75, L['nose_y'] + 0.04)]), 2), INK, 1.6)
     else:                                              # measured: thin lips, corners pulled down (ref 2)
         P4.lips(p, f, L, dict(sp, smile=sp.get('smile', 0.0 if sp.get('average') else -0.8)), (196, 116, 98),
                 (fx, my - 6))                  # smile: Huang-derful shot 4's joy (unset: Mid-Terminal's corners down)
@@ -509,7 +509,7 @@ def trump_head(img, p, sp, t, hx, hy):
     fl = [(0.12, 0.02), (-0.12, -0.08), (-0.3, -0.1), (-fhw * 0.5 - 0.06, -0.04), (-fhw * 0.5 - 0.02, 0.08),
           (-0.32, 0.06), (-0.12, 0.06)]
     p.poly(curve(f.pts(fl), 4), TC.T_HAIR_L, INK, 2.0)  # the forelock
-    p.line(curve(f.pts([(0.0, -0.02), (-0.2, -0.06), (-0.36, -0.02)]), 4)[:10], TC.T_HAIR_D, 1.4)
+    p.line(open_curve(f.pts([(0.0, -0.02), (-0.2, -0.06), (-0.36, -0.02)]), 4)[:10], TC.T_HAIR_D, 1.4)
     return fx
 
 

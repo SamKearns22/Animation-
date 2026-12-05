@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import people_parts as PP      # noqa: E402
-from ink import INK, curve     # noqa: E402
+from ink import INK, curve, open_curve     # noqa: E402
 
 B, V = PP.B, PP.V
 ORANGE = (240, 112, 28)
@@ -136,7 +136,7 @@ def puffer(col=None):
         for y in range(80, sp.get('bottom', 500) - 20, 62):
             s = _span(out, y)
             if s:
-                p.line(curve([(s[0] + 8, y), (0.5 * (s[0] + s[1]), y + 6), (s[1] - 8, y)], 3), c, 2.2)
+                p.line(open_curve([(s[0] + 8, y), (0.5 * (s[0] + s[1]), y + 6), (s[1] - 8, y)], 3), c, 2.2)
     return draw
 
 
@@ -152,7 +152,7 @@ def hood(col=(70, 72, 80)):
             p.poly(curve([(-30, -18), (-80, -10), (-104, 40), (-70, 70), (-40, 30)], 3), col, INK, 2.2)
         else:
             p.poly(curve([(-70, -10), (0, -24), (70, -10), (64, 60), (0, 96), (-64, 60)], 3), col, INK, 2.2)
-            p.line(curve([(-40, 0), (0, 70), (40, 0)], 3), dk(col), 1.8)
+            p.line(open_curve([(-40, 0), (0, 70), (40, 0)], 3), dk(col), 1.8)
     return draw
 
 
@@ -206,7 +206,7 @@ def _patterned(p, pts, base, stripe, rows):
     ys = [y for _, y in shape]
     for k in range(1, 5):                          # the cloth's folds hanging down (a blanket, not a knit jumper)
         x = l + (r - l) * k / 5
-        lp.line(curve([(x, min(ys) + 20), (x + 6, 0.5 * (min(ys) + max(ys))), (x - 4, max(ys))], 3), dk(base, 0.55), 2.6)
+        lp.line(open_curve([(x, min(ys) + 20), (x + 6, 0.5 * (min(ys) + max(ys))), (x - 4, max(ys))], 3), dk(base, 0.55), 2.6)
     m = Image.new('L', img.size, 0)
     ImageDraw.Draw(m).polygon([cam.P(*q) for q in shape], fill=255)
     a = layer.getchannel('A')

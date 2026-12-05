@@ -208,14 +208,14 @@ def _texture(p, f, c, poly_uv, n, seed, length=0.2):
         k += 1
         sw = rng.choice((-1, 1)) * 0.025
         pts = [(u, v), (u + sw, v + ln * 0.33), (u - sw, v + ln * 0.66), (u + sw * 0.5, v + ln)]
-        p.line(curve(f.pts(pts), 3), c['grey'] if rng.uniform() < 0.35 else c['light'], 1.8)
+        p.line(open_curve(f.pts(pts), 3), c['grey'] if rng.uniform() < 0.35 else c['light'], 1.8)
 
 
 def _top_strokes(p, f, L, knot, col):
     c = L['fhw'] * 0.5
     if knot:                                          # pulled back: a few lines sweeping back to the bun, low
         for a, b in (((-0.14, -0.2), (-0.06, -0.38)), ((0.14, -0.2), (0.06, -0.38))):
-            p.line(curve(f.pts([a, ((a[0] + b[0]) / 2 * 1.2, (a[1] + b[1]) / 2), b]), 3), col['light'], 1.6)
+            p.line(open_curve(f.pts([a, ((a[0] + b[0]) / 2 * 1.2, (a[1] + b[1]) / 2), b]), 3), col['light'], 1.6)
         return
     strokes = (((-0.08, -0.21), (-0.2, -0.4)), ((0.08, -0.21), (0.2, -0.4)), ((-0.22, -0.17), (-c - 0.04, -0.3)),
                ((0.22, -0.17), (c + 0.04, -0.3)), ((0.0, -0.22), (0.0, -0.44)))
@@ -223,7 +223,7 @@ def _top_strokes(p, f, L, knot, col):
         if i == 2 and f.tq > 0.4:                     # the far side narrows: its outer stroke would leave the hair
             continue
         mid = ((a[0] + b[0]) / 2 + (0.03 if i % 2 else -0.03), (a[1] + b[1]) / 2)
-        p.line(curve(f.pts([a, mid, b]), 3), col['grey'] if i == 1 else col['light'], 1.8)
+        p.line(open_curve(f.pts([a, mid, b]), 3), col['grey'] if i == 1 else col['light'], 1.8)
 
 
 def bun(p, f, c, back=False):
@@ -231,7 +231,7 @@ def bun(p, f, c, back=False):
     x, y = f(0.0, -0.47)
     p.poly(curve(oval(x, y, 28, 24, 18), 2), c['hair'], INK, 2.4)
     for k in range(3):
-        p.line(curve([(x - 22 + 14 * k, y - 18), (x - 14 + 14 * k, y - 4), (x - 20 + 14 * k, y + 12)], 3),
+        p.line(open_curve([(x - 22 + 14 * k, y - 18), (x - 14 + 14 * k, y - 4), (x - 20 + 14 * k, y + 12)], 3),
                c['grey'] if k == 1 else c['light'], 1.8)
     p.line([(x - 14, y + 26), (x + 14, y + 26)], (30, 26, 24), 4.0)
 
@@ -251,7 +251,7 @@ def shades(p, f, L, lowered=False):
                 (cx - sgn * w * 0.76, ey - 0.01)]   # two lenses, a gap at the bridge (hunt 2: one band)
         q = curve(f.pts(lens), 3)
         p.poly(q, SHADES, INK, 4.2)
-        p.line(curve(f.pts([(cx - sgn * w * 0.45, ey - 0.04), (cx + sgn * w * 0.25, ey - 0.05)]), 2), (96, 102, 116), 2.4)
+        p.line(open_curve(f.pts([(cx - sgn * w * 0.45, ey - 0.04), (cx + sgn * w * 0.25, ey - 0.05)]), 2), (96, 102, 116), 2.4)
         p.line(f.pts([(cx + sgn * w * 1.05, ey - 0.06), (sgn * L['fw'] * 0.5, ey - 0.065)]), INK, 3.4)
     y = L['eye_y'] - 0.06 + dv
     p.line(f.pts([(-L['ecx'] + L['ew'] * 0.8, y), (L['ecx'] - L['ew'] * 0.8, y)]), INK, 3.0)
@@ -271,7 +271,7 @@ def tears(p, f, L, u=None):
         return
     for sgn in (-1, 1):
         x, y = f(sgn * (L['ecx'] - L['ew'] * 0.1), L['eye_y'] + 0.04)
-        p.line(curve([(x, y), (x + sgn * 2, y + 22), (x - sgn * 1, y + 44)], 3), (150, 196, 230), 3.2)
+        p.line(open_curve([(x, y), (x + sgn * 2, y + 22), (x - sgn * 1, y + 44)], 3), (150, 196, 230), 3.2)
         p.poly(oval(x - sgn * 1, y + 48, 4, 6, 10), (170, 210, 236), INK, 1.0)
 
 
@@ -283,7 +283,7 @@ def deep_set(p, f, L, skin):
         pts = [(cx - w, ey - 0.02), (cx - w * 0.6, ey - 0.06), (cx + w * 0.4, ey - 0.065), (cx + w * 1.05, ey - 0.03),
                (cx + w * 0.7, ey - 0.01), (cx - w * 0.6, ey - 0.012)]
         p.poly(curve(f.pts(pts), 3), sh, None)
-        p.line(curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.065), (cx + w * 0.7, ey + 0.045)]), 3),
+        p.line(open_curve(f.pts([(cx - w * 0.6, ey + 0.05), (cx, ey + 0.065), (cx + w * 0.7, ey + 0.045)]), 3),
                dk(skin, 0.74), 1.6)
 
 
@@ -360,7 +360,7 @@ def _turned_long(p, f, colour, length=1.85, wavy=True, bob=False, over=False):
     if over and yaw < 180:                          # laid over the hair's top (a bob, DWP'd 2 Dec): its edge inked only
         p.poly(curve(poly, 2), colour, None)        # where it meets the face (below the ear), never up over the crown
         edge = wv(back, 31) + [(bx + H * 0.12, f.top + (length + 0.07) * H)] + inner[:3]
-        p.line(curve(edge, 2), INK, 2.4)
+        p.line(open_curve(edge, 2), INK, 2.4)
         return
     p.poly(curve(poly, 2), colour, INK, 2.4)
 
@@ -457,7 +457,7 @@ def _famous_head(img, p, sp, t, hx, hy):
         if sgn < 0 and f.tq > 0.6:
             continue
         p.poly(curve(f.pts(lock), 2), c['hair'], None)
-        p.line(curve(f.pts(lock[:-3]), 2), INK, 2.4)              # inked on the face side only
+        p.line(open_curve(f.pts(lock[:-3]), 2), INK, 2.4)              # inked on the face side only
         _texture(p, f, c, lock, 5, 11 + sgn, 0.14)
     p.poly(curve(f.pts(cap), 2), c['hair'], INK, 2.4)
     _top_strokes(p, f, L, knot, c)
@@ -508,7 +508,7 @@ def open_shirt(img, p, sp, t):
 
 
 def crucifix(img, p, sp, t):
-    p.line(curve([(-18, 4), (-8, 60), (0, 84), (8, 60), (18, 4)], 3), (190, 190, 196), 1.4)    # the chain
+    p.line(open_curve([(-18, 4), (-8, 60), (0, 84), (8, 60), (18, 4)], 3), (190, 190, 196), 1.4)    # the chain
     p.poly([(-3, 82), (3, 82), (3, 112), (-3, 112)], (200, 200, 206), INK, 1.0)                # the cross
     p.poly([(-10, 90), (10, 90), (10, 96), (-10, 96)], (200, 200, 206), INK, 1.0)
 
@@ -520,8 +520,8 @@ def lanyard(img, p, sp, t):
     """An office lanyard (DWP'd's work coach, Sam's brief 30 Nov): a flat strap from both sides of the collar down to a
     clip, and a white ID card on the chest with a photo square and two lines of text (too small to read)."""
     for sgn in (-1, 1):
-        p.line(curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), INK, 6.0)
-        p.line(curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), LANYARD, 3.8)
+        p.line(open_curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), INK, 6.0)
+        p.line(open_curve([(sgn * 24, 2), (sgn * 20, 70), (sgn * 6, 136)], 3), LANYARD, 3.8)
     p.poly([(-4, 134), (4, 134), (4, 146), (-4, 146)], (170, 170, 176), INK, 1.0)          # the clip
     p.poly([(-22, 146), (22, 146), (22, 206), (-22, 206)], (246, 246, 244), INK, 1.4)      # the card
     p.poly([(-16, 154), (-2, 154), (-2, 172), (-16, 172)], (150, 160, 176), None)          # the photo
@@ -535,7 +535,7 @@ def scarf(img, p, sp, t):
         pts = [(sgn * 30, -6), (sgn * 56, 4), (sgn * 52, 200), (sgn * 58, 420), (sgn * 30, 430), (sgn * 26, 210),
                (sgn * 18, 40)]
         p.poly(curve(pts, 3), SCARF, INK, 2.2)
-        p.line(curve([(sgn * 40, 30), (sgn * 38, 220), (sgn * 44, 410)], 3), dk(SCARF, 0.86), 1.6)
+        p.line(open_curve([(sgn * 40, 30), (sgn * 38, 220), (sgn * 44, 410)], 3), dk(SCARF, 0.86), 1.6)
         for k in range(5):
             x = sgn * (30 + 6 * k)
             p.line([(x, 428), (x + sgn * 1, 446)], dk(SCARF, 0.8), 1.6)
@@ -652,7 +652,7 @@ def tracksuit_back(img, p, sp, t):
 def scarf_back(img, p, sp, t):
     """The scarf from behind (face tool chat 15): round the back of the neck, its two ends gone over the shoulders."""
     p.poly(curve([(-50, -8), (0, -12), (50, -8), (54, 18), (0, 14), (-54, 18)], 3), SCARF, INK, 2.2)
-    p.line(curve([(-44, 4), (0, 0), (44, 4)], 3), dk(SCARF, 0.86), 1.6)
+    p.line(open_curve([(-44, 4), (0, 0), (44, 4)], 3), dk(SCARF, 0.86), 1.6)
 
 
 def zip_back(img, p, sp, t):

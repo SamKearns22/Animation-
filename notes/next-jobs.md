@@ -56,12 +56,25 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
 
 - **R15 STEP 1 DONE, STEP 2 READY, NOT RUN (chat R15, 5 Dec, Opus): (1) `source/stagelabel.py` labels every Opus chat in the cost records from its handover's Next line (else its Done line, else its cost row); table in notes/model-test/opus-stages.md: 436 Opus chats, 891% of a week: tools and rules 39%, fixing from Sam's notes 18%, building from a plan 17%, kit jobs 7%, unknown 6%, people 4%, routine renders 4%, learning 3%, planning 2%; a hand check of 25 labels found about 3 in 4 right. Also: 9 film chats handed to Sonnet ran on Opus (20% of a week; 2 after the chain guard: Huwbris 30 Nov, DWP'd 4 Dec). (2) The repeat test is written ready to run in notes/model-test/repeat-test-plan.md: four saved notes rounds (Open Wounds chats 30, 37, 38; DWP'd chat 13), 14 of Sam's notes, Opus's own record 8 right first time and 6 noted again; the Sonnet prompt and the blind judge's prompt are there. Not run: a blind judge must be a fresh chat, and the test costs about 4% of a week (two rounds) to 8% (all four), not the 0.5-1% guessed below, so it waits for Sam's Y (the plan's one question). (3) Nothing switched to Sonnet; modelguard unchanged. The 15-20% saving is still an estimate: the test can at most free fixing and people work (about 22% of Opus spend, about 11% off it at half price); building from a plan needs its own test.** R15. Sonnet or Opus: which film jobs can move to Sonnet? (Sam, 28 Nov: "Reserve job", after the analysis of which Opus jobs Sonnet could do.)** Why: about 4 in 10 of the Opus chats (fixing from a clear list, building from an agreed plan, people-file entries, clips for Sam's notes) may be doable on Sonnet; only about 5% (animatic and final renders, filing, sending) is clearly safe today, and the cost records label 60% of Opus chats "auto", so the split is a rough estimate. Expected saving if it holds: roughly 15-20% off Opus spend (Sonnet is about 2x cheaper a word; the big saving on routine jobs was short chats). The job: (1) label each Opus chat's stage from its handover Next line (the same step as session-value Learn (c)); (2) a repeat test: Opus and Sonnet each get the same set of fix jobs from earlier notes rounds, a reviewer not told which model drew which picks the better result, and count how many need a second try; (3) move only the job kinds where Sonnet matches Opus on every saved example, through modelguard. Quality is never cut to save cost (Statement One). Lost: nothing. Added: one test chat (about 0.5-1% of a week). Sonnet for the labelling, Opus medium to set up the test.
 
-- **R17. Lines that loop back (found 3 Dec, acting learning chat 2; Sam not yet asked).** An open line (a crease,
-  a strand of hair, a neckline, a chain) drawn with the closed curve doubles back from its end to its start as a
-  straight extra line. On the face it drew a flat second mouth line on every smile, frown and smirk; the face parts
-  are fixed (kit test face_lines_open). About 210 more lines in the kit are drawn that way (people_parts hair and
-  clothes, the cast files): each needs a look, since some are meant to be closed. Opus medium; a kit test like
-  face_lines_open over each file once fixed.
+- **R17. Lines that loop back: DONE (5 Dec, Sam's go).** An open line (a crease, strand of hair, neckline, chain,
+  nose or mouth line) drawn with the closed curve ran back from its end to its start as an extra line. A finder
+  (source/openlines.py) reads the people kit's code (people_parts, the people files, every film's cast) and lists
+  each such line: it found 202. All 202 were open lines and now use the open curve (one, the senior officer's
+  dropped jaw in Power Crime, kept half a line across the cheeks after an older cut; cut now at the jaw's end). Left
+  closed on purpose, not listed: outlines of filled shapes (mouth shapes, jackets), lines taken back to their start,
+  and curves already cut short by hand (~30). Kit test kit_lines_open (202 before, 0 now) and face_lines_open pass.
+  Before/after sheet: notes/r17/lines-loop-back-before-after.png (10 people; the stray lines are gone, e.g. Tice's
+  second mouth line and the doubled bridge of the turned nose). Not fixed / honest: an open line's ends now bend a
+  touch differently (the closed curve shaped them from the far end), so creases shift a dot or two near their ends;
+  places and props files (places_rooms, blessed_sets, blessed.py, 6 lines) and older drawing tools outside the people
+  kit were not looked at; Midterminal's Trump was not on the sheet (his own head would not draw outside the film).
+  Tests: the 110 kit tests that reach the changed code were run. Andy's, Kemi's and Walliams's held heads changed
+  only by the stray line under the nostrils going, so they were re-held. **Still red, needs a decision:**
+  hair_fits_photos (Jensen Huang's hair against his photos): the hair is unchanged, but the face finder lines the
+  turned face up by its nose, and the turned nose lost its doubled bridge line, so the fit now reads 0.188 against a
+  0.18 limit on one photo (0.154 before). Next Huang chat: re-check his hair on the clean nose (limit not loosened).
+  Red before R17 too (not R17's): people_from_a_description, huw_closed_mouth_level, shoulder_cap_seen,
+  disgraced_animatic3_beats, far_collar_wing_turned (no soundfile on this machine).
 ## Kit tests per film (rule 90), where things stand (tool job chat 1, 25 Nov, Opus high)
 Sam (25 Nov, word for word): "Make the kit check happen at the beginning and the end of every film. If something major changes in the kits, then you can manually suggest making one to me. Currently, it is wasting usage and time to do this with every chat. We do so many chats." Then "1 y y".
 - **Rules that bite next:** 90 (kit tests at a film's first chat and final only), 86 (every tool has a kittest), 85.
