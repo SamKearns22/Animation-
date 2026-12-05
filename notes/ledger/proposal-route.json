@@ -26317,41 +26317,70 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.03,
+   "cost": 0.57,
    "src": "estimate",
    "sid": "session_01U3pKQy5HZMjo6BUc3pCTNV",
-   "steps": 1,
-   "hist_k": 42,
+   "steps": 40,
+   "hist_k": 105,
    "kinds": {
-    "start-up reading": 94.2,
-    "Claude's words (thinking and writing)": 5.8
+    "tool search": 25.2,
+    "renders": 2.0,
+    "reading chat records": 0.5,
+    "git and saving": 0.8,
+    "tool lookups": 0.2,
+    "app tools (chats, files sent)": 0.4,
+    "memory lapses (re-paying for the whole chat after a gap)": 26.8,
+    "Claude's words (thinking and writing)": 24.1,
+    "start-up reading": 17.7,
+    "messages and reminders": 2.5
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 0,
+    "tool search": 33,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 0,
+    "renders": 1,
     "pictures": 0,
-    "other": 0
+    "other": 5
    },
    "split": {
-    "usd": 0.128,
-    "total": 0.128,
+    "usd": 2.1011,
+    "total": 2.1011,
     "floor_k": 42,
     "blocks": {
-     "start-up floor": 94.2,
-     "Claude's words": 5.8
+     "new writes": 53.7,
+     "start-up floor": 19.6,
+     "Claude's words": 18.9,
+     "carried history": 7.9
     },
     "origins": {
-     "start-up floor": 94.2,
-     "Claude's words": 5.8
+     "cache re-write": 29.7,
+     "Claude's words": 26.7,
+     "start-up floor": 19.6,
+     "result: tool search": 19.5,
+     "messages and reminders": 2.8,
+     "result: other": 1.7
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 94.2,
-     "thinking": 4.9,
-     "messages to Sam": 0.9
+     "memory lapses (re-paying for the whole chat)": 29.7,
+     "start-up reading (rules, tools, first files)": 19.6,
+     "thinking": 8.9,
+     "commands": 8.2,
+     "reading notes": 7.9,
+     "writing code": 5.9,
+     "running checks and tools": 5.8,
+     "start-up and handover tools": 3.6,
+     "messages to Sam": 2.7,
+     "git and saving": 2.3,
+     "the app's notices and reminders": 1.7,
+     "our hooks (start-up, checks after each step)": 1.0,
+     "writing notes": 0.9,
+     "reading guides": 0.7,
+     "reading chat records": 0.7,
+     "background-job notices": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1,
+     "reading kit code": 0.1
     },
     "leftover": 0.0
    },
@@ -26359,18 +26388,366 @@
     "floor_k": 42,
     "work_step": null,
     "work_pct": null,
-    "reads": [],
-    "base_pct": 0.0
+    "reads": [
+     [
+      "notes/kittest-stamps.tsv",
+      7.2,
+      0.0627
+     ],
+     [
+      "notes/proposals/right-first-time-step0.md",
+      4.9,
+      0.0589
+     ],
+     [
+      "source/handover.py",
+      1.1,
+      0.0148
+     ],
+     [
+      "guides/film-quality-rules.md",
+      0.9,
+      0.011
+     ],
+     [
+      "notes/ledger/right-first-time.md",
+      1.0,
+      0.0107
+     ],
+     [
+      "notes/proposals/right-first-time.md",
+      0.8,
+      0.0086
+     ],
+     [
+      "notes/ledger/sam/uc3pctnv.md",
+      0.2,
+      0.0034
+     ],
+     [
+      "notes/ledger/proposal-route.md",
+      0.0,
+      0.0003
+     ]
+    ],
+    "base_pct": 14.2
    },
    "search": {
     "show": 0,
     "film": {
      "no show": 0
     },
-    "other": {},
+    "other": {
+     "other": 9,
+     "film notes": 10,
+     "shared:handover.py": 4,
+     "shared:ledger.py": 4,
+     "guides": 2,
+     "shared:touch.py": 1,
+     "shared:plainwords.py": 1,
+     "shared:seenchecks.py": 2
+    },
     "ticked": 0,
     "edited film code": false,
-    "list": []
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch -q origin cl",
+      "",
+      119
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/ledger/sam/uc3pctnv.md",
+      "cat notes/ledger/sam/uc3pctnv.md | head -20; git log --oneline HEAD..origin/clau",
+      "",
+      929
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "echo \"ahead:\"; git rev-list --count origin/claude/create-claude-md-oe8z4g..HEAD;",
+      "",
+      189
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git log --oneline --stat origin/claude/create-claude-md-oe8z4g..HEAD | head -20",
+      "",
+      374
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/ledger/sam/uc3pctnv.md",
+      "git ls-files notes/ledger/sam/uc3pctnv.md; git show HEAD:notes/ledger/sam/uc3pct",
+      "",
+      259
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git merge -q --no-edit origin/claude/create-claude-md",
+      "",
+      91
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/proposals/right-first-time-step0.md",
+      "python3 source/handover.py end --help 2>&1 | head -30; sed -n '/^## State/,$p' n",
+      "",
+      7318
+     ],
+     [
+      8,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/proposals/right-first-time-step0.md",
+      "python3 source/handover.py end --film right-first-time --notes notes/proposals/r",
+      "",
+      908
+     ],
+     [
+      9,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/handover.py",
+      "add_parser\\|^def cmd_\\|'start'\\|'next'\\|prompt",
+      "",
+      1208
+     ],
+     [
+      10,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/film-quality-rules.md",
+      "Handover\\|handover",
+      "",
+      4543
+     ],
+     [
+      11,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 264,300p guides/film-quality-rules.md",
+      "",
+      3420
+     ],
+     [
+      12,
+      "other",
+      "shared:touch.py",
+      "source/touch.py story/status.md notes/proposals/right-first-time-step0.md notes/",
+      "right.first",
+      "",
+      768
+     ],
+     [
+      13,
+      "other",
+      "shared:handover.py",
+      "notes/proposals/right-first-time-step0.md guides/job-packs.md source/handover.py",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' ## Where things stand (",
+      "",
+      320
+     ],
+     [
+      18,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py source/handover.py notes/proposals/right-first-time-step0.m",
+      "cat > /tmp/claude-0/s/487607670542/scratchpad/msg.txt <<'EOF' Need: you to start",
+      "",
+      78
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      113
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "git diff --stat; git add -A && git commit -qm \"Right first time: chat 7 handover",
+      "",
+      213
+     ],
+     [
+      21,
+      "other",
+      "film notes",
+      "notes/ledger/right-first-time.md notes/proposals/right-first-time-step0.md",
+      "cat notes/ledger/right-first-time.md 2>/dev/null | head -40; sed -n 1,60p notes/",
+      "",
+      6774
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/proposals notes/proposals/right-",
+      "step 2\\|step 3\\|step 4",
+      "",
+      8629
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time.md notes/ledger/*.md notes/ledger/right-first-t",
+      "step\\b\\|step [0-9]\\|^## \\|order\\|plan",
+      "",
+      3217
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time.md notes/proposals/*.md notes/archive/right-fir",
+      "limit 1",
+      "",
+      3258
+     ],
+     [
+      25,
+      "other",
+      "film notes",
+      "notes/archive/right-first-time-step0-notes.md",
+      "cost\\|^## State",
+      "",
+      1448
+     ],
+     [
+      26,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "def cmd_estimate\\|'estimate'\\|estimate FILM\\|ledger.py estimate",
+      "",
+      494
+     ],
+     [
+      27,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py source/plainwords.py",
+      "python3 source/ledger.py estimate right-first-time 41 --stages \"limit2 6.5, limi",
+      "",
+      101
+     ],
+     [
+      28,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py estimate right-first-time 41.5 --stages \"done-so-far 14",
+      "",
+      73
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      4628
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "notes/proposals notes/*.md",
+      "right first\\|rft\\|limit\\|arms\\|contact\\|stagger\\|method\\|test time\\|kittest",
+      "",
+      2334
+     ],
+     [
+      31,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "^## ",
+      "",
+      9584
+     ],
+     [
+      32,
+      "other",
+      "shared:seenchecks.py",
+      "notes/proposals/right-first-time*.md notes/proposal-route.md source/seenchecks.p",
+      "method table\\|step 2\\b\\|step 3\\|step 4\\|test run under\\|15 min",
+      "",
+      1434
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "source/*.py notes/kittest-stamps.tsv",
+      "proven tool\\|method table\\|proven method",
+      "",
+      28740
+     ],
+     [
+      34,
+      "other",
+      "guides",
+      "guides/*.md notes/*.md notes/kittest-stamps.tsv",
+      "hair by style\\|kind of thing.*tool\\|methods by kind\\|proven tool for",
+      "",
+      156
+     ],
+     [
+      35,
+      "other",
+      "shared:seenchecks.py",
+      "source/seenchecks.py source/*.py source/lightcheck source/levelcheck",
+      "PLACE_VIEWS\\|LEVEL_PIECES",
+      "",
+      408
+     ],
+     [
+      36,
+      "other",
+      "film notes",
+      "notes/ledger/right-first-time.md notes/ledger/proposal-route.md",
+      "de0193ea",
+      "",
+      665
+     ],
+     [
+      37,
+      "other",
+      "film notes",
+      "notes/ledger/proposal-route.md",
+      "de0193ea",
+      "",
+      162
+     ]
+    ]
    },
    "notes_auto": 0
   },
