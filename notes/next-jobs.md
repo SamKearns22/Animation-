@@ -1,5 +1,13 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
+## Where things stand: reserve jobs sweep (5 Dec, chat session_01GznaAUFkrMfmeJAzbKjzH6, Sonnet, ended on red)
+Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
+Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) partly done; 9 known fixes (R9) done; 5 (R15) labelled and test planned, Sam said N to running it (5 Dec); 10-12 closed (R2-R5, R11).
+In flight (own worktrees, push themselves to both branches; check `git log origin/claude/create-claude-md-oe8z4g` first): 3 looping lines (R17, Opus medium), 4 seated legs (R7, Opus high).
+Next: after 3 and 4 have pushed, job 6 body shapes (R1, Opus high, needs R7 done) and job 8 half-turn heads (R6, Opus high, needs R17 done, same files). Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
+Needs Sam: 1. lower the printout cut-off from 120 lines to 60 (Y or N; asked, unanswered).
+Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
+
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Closed 5 Dec: R2, R3, R4, R5, R11. Branches seen at the 5 Dec start, log or settings files only, left unmerged and named here: wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892.
 Each waits until Sam names it. No chat starts one, opens a chat for one, or asks Sam about one until then.
