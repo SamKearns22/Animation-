@@ -239,3 +239,15 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   `span` = the hit's fall time; default span keeps every finished film's fall as drawn. Looked at: notes/learn/cause-effect/wolf-topple-*.png
   (knees give, sits, tips back, lies, slid 0.42 m; reads at phone size). Seen: it is the old staged fall, so a wolf's hit shows a squat
   first, not a throw back; a harder throw back is a drawing job still to learn.
+- (same chat) CORRECTION: limit 1 (joins and stray lines) is NOT "not started": body.Pen.part, solid haircut, limbs.one_line, the
+  collar side drawing and the ONE backup check (source/onepart.py, kittests one_part_one_outline, one_part_backup_sees_sams_faults)
+  were built in chats 3-5 on 4 Dec; sheets in notes/learn/one-part/. Left there: only the old per-film fixes folding in, new films only.
+- Places and light, sitting, words (5 Dec, this chat): `source/appsafe.py` (a head stays inside x 60-900, y 310-1500; preflight prints a
+  NOTE, never a stop: camera is Sam's; run on Disgraced it found Huw 15 px under the buttons at 2 s), `source/levelcheck.py` (a named
+  straight edge reads level; film names `LEVEL_PIECES`; preflight runs it), `source/lightcheck.py` (one light per place: film names
+  `PLACE_VIEWS`; the first view is the main style). Kittests heads_stay_clear_of_the_app, straight_edges_read_level, places_keep_one_light.
+  Opt-in checks only judge what a film names. Sound and words: no change (all 7 notes already NO; Huang-derful uses the song's
+  voice track, so a "must use takes.clean" stop would be wrong there).
+- STILL OPEN: bar spread (Patriot 5 note 31; Sam's question 7 never answered), doorway arrivals (OW 15, unconfirmed), wiring
+  Pounce/Fall/blow into a film's drawer (tool done, no film uses it), a harder throw-back drawing than the staged fall, an end-on
+  gripping hand, arms at phone size on a new film's cast, folding old films' own hand code (new films only).
