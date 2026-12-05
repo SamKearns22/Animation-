@@ -599,6 +599,9 @@ def main():
         if cover.picture_fn(film) is not None:
             cf, cu = cover.cover_faults(film, clipcheck._times(film, 3)[0])
             shared += cf
+            import appsafe                      # Right first time: no head under TikTok's buttons, tabs or bar. Printed,
+            for x in appsafe.faults(film, clipcheck._times(film, 3)[0]):   # not a stop: a camera is Sam's (move the
+                print('NOTE (app safe area): ' + x)                         # people, never the shot)
             if not own:                         # (the film's own solids or layers cover what the recording could not)
                 untested += cu
         elif not own:                           # Job C 5 (Sam, 13 Nov): Blessed's, in silence
