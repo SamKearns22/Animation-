@@ -4,14 +4,12 @@
 - **Newest work:** branch claude/huangderful-next-section (also on the main line). Scene 1 is the scene-1 chat's (branch claude/huangderful-scene1; it edits the set too).
 - **Rules that bite next:** 98 (touching: every touch looked at full size before a clip goes), 87 (two rounds with no gain: stop and say what to learn), 91 (learn first).
 - **Done (scene-2 chat 5, 5 Dec):** perch practice clip (Sam Y, note 38 fixed in the shared jacket: kittest far_collar_wing_turned); shot 4 staged in `source/huangderful_s4.py` (camera, Jensen's perch with its contact check, Trump seated, the cash prop); still sent.
-- **Done (scene-2 chat 4, 5 Dec):** the shared head-tip kit (note 32): the solid head tips in 3D down and up with face, hair, glasses, ears, a bending neck and a solid Santa hat following, behind `j['tip3d']` (locked: 69 of 69 heads pixel-identical, kittest tip_switch_off_unchanged); the check `views.tip_faults` refuses a broken head (kittest tipped_head_whole); learnt from 8 photos (notes/learn/head-tip). Jensen's bow on `moves.bow` (42 degrees, head tipping with the trunk) and "revered" with the head back about 32 degrees; his head tips every frame (no change of look mid-shot). Test clip 3 made. (Chat 3: section 2 built, notes 27-31, the touching tool, `moves.bow`; test clips 1-2.)
 - **Next (Opus, high: shot 4 moving, note 37):** after Sam's Y on the staging still: Trump's new faces (joyful grin, loving look; a sheet first), his look round and the turn to Jensen, Jensen's swing and singing (the practice's joints), then an animatic of shot 4 offered; extend `source/huangderful_join.sh` for shot 4 (song unbroken to 27.5 s). Plan: "Shot 4 staging" below.
 - **Needs Sam:** the Hook Text (his); Y on the shot 4 staging still (SENT 5 Dec: animations/huangderful/shot4-staging.png). (Perch practice: Sam's Y, 5 Dec.)
 - **Seen, not fixed (scene-2 chat 4):** shot 3, the leftmost dancer's raised hand passes in front of her face (about 22.7 s).
-- **Handover check answered (scene-2 chat 4):** the shot-1 items (note 17's framings, notes 29-30 read as framing, shot 1's acting rows, the acting checklist row) are the scene-1 chat's; notes 29-30 are section 2's, already done (chat 3). The DWP'd freeze line is DWP'd's.
 - **Read:** guides/job-packs.md "A pose kit job" and guides/pose-kits.md; this file's "Section 2 staging" and notes 27-32.
 - **Open rule requests:** none.
-- **Branches named, not merged (other jobs' logs and settings, each merges its own):** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc; claude/huangderful-scene1 (scene 1, live). Not this film's: animations/dwpd-final.mp4's freeze entry (DWP'd's job).
+- **Branches named, not merged (other jobs' logs and settings, each merges its own):** claude/wizardly-fermi-27yl91, claude/optimistic-hopper-u0w6tg, claude/r16-floor-all, claude/r16-floor-deny, claude/trusting-babbage-a1n892, claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc; claude/huangderful-scene1 (scene 1, live); freeze/patriots5, freeze/patriots5+patriots5-story, freeze/disgraced, freeze/disgraced+huwbris-story (the freeze tool's frozen film copies, other films'). Not this film's: animations/dwpd-final.mp4's freeze entry (DWP'd's job).
 - **For Claude:** section 2 renders with `python3 source/huangderful_s2.py OUT 12 [T0 T1]` (clip check first; touches logged for rule 98: `touching.py sheet/looked`); camera, lens and positions in its PATH, SEN, SEN_HUG, SEN_BACK, STAFF, ARC, cam_keys, SIDE=-1; voice track `music/parody-chorus/parody-chorus-voice-only.m4a` (huangderful.py makes /tmp/w/out-voice.wav). Seen, not fixed: Yan's ponytail turned side-on hangs over the side of her head (`pony_edge`).
 - **Scene 1 now (5 Dec):** v13 APPROVED by Sam ("Perfect"); scene 1 is done, no open notes. v13 was SENT (Sam: characters closer to the camera at the end: `GZ` 6.0 -> 6.5 in huangderful.py, same triangle, STEP scaled; waiting for Sam Y/N). (Earlier versions: notes/archive/huangderful-notes.md.)
 
@@ -103,7 +101,7 @@ Crowd variety offered to Sam: 5 Dec 2026 (section 2: staff each cheer their own 
 
 ## Section 2 staging (5 Dec plan; metres in the set: doors at z 0, red carpet x -2.6..2.6, grey edges to 3.6, lamp posts x 7.4 at z 10, 18, 26)
 Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); shot 2 runs 13.8-20.6 s, shot 3 20.6-23.6 s.
-- **As built for the test clip (5 Dec, `source/huangderful_s2.py`; the numbers there win over the plan below):** camera x -5.5, 1.45 m up, aimed back 2 m along the carpet, lens 2.2 x the set's (people bigger); senators Barlow (1.0, 7.2), Dunmore (1.0, 8.5), Whitcombe (1.7, 9.9); Jensen goes behind Barlow into the gap and out to the side before the jump (the clip check found him walking through both); the staff 12 (Sam), clothes varied (Sam); shot 3 lens 1.4 x, the dancers in a curve x -1.75..1.75. Kit limits met: a head thrown back lifts off the neck past nod -3 (eyes up only on "revered"); `figure.HAND` has no 'grip' (falls back).
+- (As built for the test clips, 5 Dec: notes/archive/huangderful-notes.md; `source/huangderful_s2.py` holds the numbers.)
 (The 5 Dec plan before building: notes/archive/huangderful-notes.md.)
 
 ## Shot 4 staging (note 37; scene-2 chat 5, 5 Dec; `source/huangderful_s4.py`, metres in Mid-Terminal's Oval Office)
@@ -148,4 +146,4 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 22.88% of a week (2026-12-05)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 23.86% of a week (2026-12-05)

@@ -129,29 +129,9 @@ def to_world(q, bob, at=JENSEN):
             at['z'] + (x * right[1] + z * fwd[1]) * M)
 
 
-def _in_desk(p, pad=0.0):
-    return (WEST_X - pad <= p[0] <= WEST_X + DESK_W + pad and FRONT_Z - pad <= p[2] <= FRONT_Z + DESK_D + pad
-            and p[1] <= DESK_H + 0.02)
-
-
 def perch_faults(j, t):
-    """The perch on the set's desk: both hips over its top, the thighs resting on it (the hip joint the thigh's
-    half-thickness above), each knee past an edge and each shin and foot clear of it (nothing through the desk)."""
-    out = []
-    bob = j['bob']
-    for s in 'LR':
-        hip = to_world(j['hip' + s], bob)
-        if not _in_desk((hip[0], 0.0, hip[2]), -0.03):
-            out.append(f'Jensen at {t:.2f} s: {s} hip off the desk top')
-        if abs(hip[1] - PR.S.SIT * M - DESK_H) > 0.01:
-            out.append(f'Jensen at {t:.2f} s: {s} hip {hip[1] - PR.S.SIT * M - DESK_H:+.2f} m off the desk top')
-        knee = tuple(V.knee_of(j, s))
-        for k in range(1, 11):                               # down the shin to the foot
-            q = to_world(tuple(a + (b - a) * k / 10 for a, b in zip(knee, j['foot' + s])), bob)
-            if _in_desk(q, 0.02):
-                out.append(f'Jensen at {t:.2f} s: {s} shin through the desk ({k * 10}% down)')
-                break
-    return out
+    """The perch on the set's desk: the sitting kit's shared perch_box_faults (hips on the top, shins clear of it)."""
+    return PR.S.perch_box_faults(j, t, to_world, (WEST_X, WEST_X + DESK_W, FRONT_Z, FRONT_Z + DESK_D, DESK_H), 'Jensen')
 
 
 def jensen_item(t, cm, faults=None):
