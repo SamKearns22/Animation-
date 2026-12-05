@@ -16,3 +16,6 @@ Please get started on the animatic.
 Continue
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-05T16:49:22
+What would this film be like if it did all the same things but on a 2D plane? I think the 3D/2D is making it look like slop.
+
