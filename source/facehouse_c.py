@@ -503,7 +503,7 @@ def _turn_face(pen, f, L, sp):
 
 def _turn_over(img, p, f, L, sp, view):
     kh = sp['kit_house']
-    if kh.get('glasses') and view in ('three', 'side'):
+    if kh.get('glasses') and (view in ('three', 'side') or (view == 'front' and getattr(f, 'tipped', False))):
         glasses(p, f, L, kh['glasses'])
 
 
@@ -577,7 +577,9 @@ def solid_cut_front(img, p, f, L, sp, head_pts):
     import turnhead as TH
     key = _turn_person(sp)
     _, prof, widths = TH.PEOPLE[key].build(sp)
-    hair3d.draw(img, p, hair3d.front_frame(f, L, prof, widths), sp['kit_house']['cut'], sp['hair_c'], head_pts)
+    tf = sp.get('_tf') if sp.get('pitch3d') is not None else None   # tipped (note 32): the solid head's own frame
+    ff = tf if tf is not None else hair3d.front_frame(f, L, prof, widths)
+    hair3d.draw(img, p, ff, sp['kit_house']['cut'], sp['hair_c'], head_pts)
 
 
 def _turn_hair0(img, p, f, L, sp):

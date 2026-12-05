@@ -12,6 +12,9 @@ MAP
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
+import os
+import sys
+
 from kittests import test
 
 
@@ -350,3 +353,59 @@ def grin_turned_in_proportion():
     fam_w = (max(p.xs) - min(p.xs)) / L['mw'] if p.xs else 0.0
     ok = ratio >= 0.75 and fam_w > 0.6
     return ok, f'his grin turned/front share {ratio:.2f} (want 0.75+); famous turned grin {fam_w:.2f} of the mouth (cap gives {Lm["mw"] / L["mw"] * 0.76:.2f})'
+
+
+@test
+def tipped_head_whole():
+    """Huang-derful note 32 (Sam's Y, 5 Dec, question 10: "teach the shared tools a head that tips down and up";
+    saved example: animations/drafts/huang-derful-bow-learning.jpg, the three-quarter bow's head breaking past a nod
+    of 10). views.tip_faults refuses a broken tipped head: green on Jensen tipped -40..75 degrees from five sides,
+    red on two broken heads made on purpose (the head left off its neck; the face slid off the skull)."""
+    import importlib.util
+    import views as V
+    import turnhead as TH
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notes', 'learn', 'head-tip', 'practice.py')
+    spec = importlib.util.spec_from_file_location('tip_practice', p)
+    PR = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(PR)
+    bad = []
+    for yaw in (0, -40, 40, -90, 135):
+        for tip in (-40, 0, 45, 75):
+            try:
+                PR.tile(yaw, tip, hat=True)
+            except ValueError as e:
+                bad.append(f'{yaw}/{tip}: {e}')
+    broken = []
+    orig = V._Shifted.__init__
+    V._Shifted.__init__ = lambda self, L, d: orig(self, L, (d[0] + 60, d[1] - 90))
+    try:
+        PR.tile(-40, 30)
+    except ValueError as e:
+        broken.append(str(e))
+    finally:
+        V._Shifted.__init__ = orig
+    at3 = TH.TurnFace._at3
+    TH.TurnFace._at3 = lambda self, u, v, dz, clamp: (lambda q: (q[0] + 120, q[1]))(at3(self, u, v, dz, clamp))
+    try:
+        PR.tile(-40, 30)
+    except ValueError as e:
+        broken.append(str(e))
+    finally:
+        TH.TurnFace._at3 = at3
+    return not bad and len(broken) == 2, f'whole heads refused: {bad}; broken heads refused: {len(broken)} of 2 {broken}'
+
+
+@test
+def tip_switch_off_unchanged():
+    """Note 32: the head-tip kit is behind a switch (j['tip3d'] / sp['tip3d']); without it every head (nods, leans, a
+    bow, turns, the flat Santa hat, May of a posted film) is pixel-identical to the main line before the kit
+    (fingerprints saved in notes/learn/head-tip/locked-mainline.json by notes/learn/head-tip/locked.py)."""
+    import json
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = os.path.join(here, '..', 'notes', 'learn', 'head-tip')
+    want = json.load(open(os.path.join(d, 'locked-mainline.json')))
+    got = json.loads(subprocess.run([sys.executable, os.path.join(d, 'locked.py')], capture_output=True, text=True,
+                                    check=True).stdout)
+    diff = [k for k in want if want[k] != got.get(k)]
+    return not diff, f'{len(want) - len(diff)} of {len(want)} heads unchanged; changed: {diff}'

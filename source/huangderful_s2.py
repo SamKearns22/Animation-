@@ -160,10 +160,10 @@ def jensen(t):
         _arms(j, sp, 110, 110, 340)
     elif t < REV:                                                   # the grand bow, turned 40 degrees to us
         yaw = 40.0
-        j = V.standing(sp)
         down = _ease(BOW[0], BOW[0] + 0.35, t) * (1 - _ease(BOW[1] - 0.1, BOW[1] + 0.2, t))
-        j['lean'] = 38 * down                                       # from the hips
-        j['nod'] = 10 * down
+        j = moves.bow(sp, 42 * down)                                # the shared bow (note 32): from the hips, hips back,
+        #                                                             jacket on the legs; the head tips with the trunk
+        #                                                             in 3D and drops a little more (the head-tip kit)
         V.arm_to(j, 'R', (40 - 200 * down, j['shR'][1] + 260, j['shR'][2] + 140 * down), 'down', 'palm')   # sweeps across
         A.arm_keys(j, sp, 'L', 0.0, [(0.0, HD._wide(j, 'L', 80 + 40 * down, 340))])      # the other flung back
         face['brow_up'] = face.get('brow_up', 0.0) + 0.01
@@ -174,10 +174,11 @@ def jensen(t):
         shimmer = 2.5 * math.sin(t * 2 * math.pi * 6) * k
         _arms(j, sp, 60 + 98 * k + shimmer, 60 + 98 * k - shimmer, 340)
         j['lean'] = -6 * k
-        j['nod'] = -2 * k                   # eyes up to the sky (Sam's note); the kit lifts the head off the neck past
-        #                                     about -3 (a head thrown back is not drawn yet: noted for a kit job)
+        j['nod'] = -9 * k                   # head back, eyes up to the sky (Sam's note): about 32 degrees back with the
+        #                                     lean, the head tipped in 3D on its neck (the head-tip kit, note 32)
         face['gaze_dy'] = -0.8 * k
     j['bob'] = j.get('bob', 0.0) - lift
+    j['tip3d'] = True                       # his head is the solid head that tips, every frame (no change of look mid-shot)
     o = float(HD.OPEN[min(len(HD.OPEN) - 1, int(t * 100))]) if t * 100 < len(HD.OPEN) else 0.0
     m = 'v:rest' if o < .08 else 'v:etc' if o < .2 else 'v:E' if o < .35 else 'v:O' if o < .6 else 'v:AI'
     return x, z, j, m, face, SIDE * yaw, hug        # yaw written for the first side (+ = facing screen right there)

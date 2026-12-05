@@ -5761,6 +5761,298 @@
    "stage": "moves",
    "account": "B",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "47fecb2d",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.11,
+   "src": "estimate",
+   "sid": "session_01J1JB7VJ6CGydH113WukHNs",
+   "steps": 18,
+   "hist_k": 65,
+   "kinds": {
+    "tool search": 27.6,
+    "start-up reading": 54.0,
+    "Claude's words (thinking and writing)": 17.9,
+    "messages and reminders": 0.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 17,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.4141,
+    "total": 0.4141,
+    "floor_k": 40,
+    "blocks": {
+     "start-up floor": 56.2,
+     "new writes": 24.1,
+     "Claude's words": 14.5,
+     "carried history": 5.1
+    },
+    "origins": {
+     "start-up floor": 56.2,
+     "result: tool search": 24.6,
+     "Claude's words": 18.6,
+     "messages and reminders": 0.6
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 56.2,
+     "reading notes": 16.5,
+     "commands": 9.8,
+     "thinking": 4.5,
+     "reading kit code": 3.2,
+     "reading guides": 2.6,
+     "writing code": 2.2,
+     "small shell commands (listing, moving, copying)": 2.1,
+     "messages to Sam": 2.0,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "start-up and handover tools": 0.2,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 40,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/huangderful.md",
+      4.7,
+      0.0227
+     ],
+     [
+      "source/touching.py",
+      1.5,
+      0.007
+     ],
+     [
+      "notes/proposals/right-first-time-step0.md",
+      1.0,
+      0.0048
+     ],
+     [
+      "notes/ledger/proposal-route.json",
+      1.0,
+      0.0048
+     ],
+     [
+      "notes/tool-job-universal-handover.md",
+      0.8,
+      0.004
+     ],
+     [
+      "source/kittests_body.py",
+      0.7,
+      0.0032
+     ],
+     [
+      "source/views_d.py",
+      0.7,
+      0.0032
+     ]
+    ],
+    "base_pct": 16.8
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "other": 4,
+     "film notes": 6,
+     "guides": 1,
+     "shared:views_d.py": 1,
+     "shared:touching.py": 1,
+     "shared:kittests.py": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git branch -a | head -20; ls; ls handover* 2>/dev/null; git log --oneline | head",
+      "",
+      623
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1|tail -2; git status -sb | h",
+      "",
+      945
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "",
+      "hand|arm",
+      "",
+      470
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/*handover* notes/huangderful.md",
+      "arms and hands\\|arms-and-hands\\|hands job",
+      "",
+      8908
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "notes/ledger/sam notes/ledger/sam/ guides/job-packs.md",
+      "arms and hands\\|arm.*hand",
+      "",
+      1583
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/learn notes/tool-job-universal-handover.md",
+      "arms.\\{0,6\\}hands\\|hands.\\{0,6\\}arms",
+      "",
+      3109
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/ranking-list.md notes/proposals/right-first-time-step0.md notes/learn/arm-",
+      "arms\\b.*hand\\|hands job\\|arm.*job",
+      "",
+      2115
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/ledger/proposal-route.json",
+      "sed -n 90,160p notes/proposals/right-first-time-step0.md; cat notes/ledger/propo",
+      "",
+      7801
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "BEFORE_ARM_DEPTH\\|out_of_head\\|over_head_mask",
+      "",
+      1822
+     ],
+     [
+      9,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/kittests_body.py",
+      "git log --oneline -8 -- source/views_d.py | cat; sed -n 1880,1940p source/kittes",
+      "",
+      5385
+     ],
+     [
+      10,
+      "other",
+      "shared:touching.py",
+      "source/touching.py guides/film-quality-rules.md",
+      "^def \\|^class ",
+      "",
+      6117
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "next\\|state\\|stage",
+      "",
+      9693
+     ],
+     [
+      12,
+      "other",
+      "shared:kittests.py",
+      "source/kittest*.py source/kittests.py",
+      "ls source/kittest*.py | head; (timeout 500 python3 source/kittests.py arm_judged",
+      "",
+      343
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "^def .*touch\\|^def .*hands_rest\\|^def .*contact\\|^def .*armrest\\|^def .*grip",
+      "",
+      436
+     ],
+     [
+      14,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 550 python3 source/kittests.py touching_lands_or_refuses touching_lands_",
+      "",
+      82
+     ],
+     [
+      15,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for t in touching_lands_on_things touching_two_hands_apart_and_side hands_rest_o",
+      "",
+      229
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "revered",
+      "",
+      11
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "oyA3MjEB",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7YZUF8R6PEoyA3MjEB",
+   "src": "app",
+   "usd": 6.76,
+   "cost": 1.85,
+   "stage": "learn",
+   "account": "B",
+   "model": "opus"
   }
  ],
  "checks": {},
@@ -5868,6 +6160,10 @@
   {
    "date": "2026-12-04",
    "spent": 21.13
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 22.88
   }
  ],
  "notes_tags": {
@@ -5930,6 +6226,12 @@
    "name": "final",
    "pct": 1.0,
    "done": null
+  }
+ ],
+ "quick_checks": [
+  {
+   "at": "2026-12-05T02:56+00:00",
+   "faults": 5
   }
  ]
 }

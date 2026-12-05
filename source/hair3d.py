@@ -285,7 +285,10 @@ class Solid:
 # (bob3d's own helpers, copied so this file stands alone and a film can keep a frozen copy of it: rule 97)
 def _splat(cam, f, x, z, v, box):
     """Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pixel."""
-    X, Z = f.view(x, z)
+    if getattr(f, 'tipped', False):                               # a tipped head (turnhead.TurnFace.screen3)
+        X, v, Z = f.screen3(x, v, z)
+    else:
+        X, Z = f.view(x, z)
     # the frame's own across and down on screen (DWP'd chat 7: a head tipped by its head acting, Rolled, is turned
     # on screen; read as an upright scale, the hair's depth landed off the drawn face and covered it, so a 3-degree
     # tip on her turned head showed the back of the bob)
@@ -344,10 +347,14 @@ def _box(img_size, cam, f):
 
 def _screen(cam, f, P):
     """Points (x, v, z) to screen (sx, sy) and depth Z (larger = nearer), as bob3d._splat places them."""
-    X, Z = f.view(P[..., 0], P[..., 2])
+    if getattr(f, 'tipped', False):                               # a tipped head (turnhead.TurnFace.screen3)
+        X, Yv, Z = f.screen3(P[..., 0], P[..., 1], P[..., 2])
+    else:
+        X, Z = f.view(P[..., 0], P[..., 2])
+        Yv = P[..., 1]
     o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
     ex, ey = a - o, d - o
-    return o[0] + X * ex[0] + P[..., 1] * ey[0], o[1] + X * ex[1] + P[..., 1] * ey[1], Z
+    return o[0] + X * ex[0] + Yv * ey[0], o[1] + X * ex[1] + Yv * ey[1], Z
 
 
 def _mirrored(cam, f):
@@ -737,14 +744,12 @@ def _tones(img, base, f, S, x0, y0, fill, hc, tones):
     nn = nm[S.inside]
     Lw = L.copy()
     Lw[0] *= sg                                            # the light keeps its side when the cut is mirrored
+    if getattr(f, 'tipped', False):                                # a tipped head: the light stays above, in the world
+        Lw = np.array(_light_in_head(f, Lw))
     sh = nn @ Lw
     box = (x0, y0, img.size[0] - x0, img.size[1] - y0)
-    X, Z = f.view(P[:, 0], P[:, 2])
     cam = base.cam
-    o, a, d = (np.array(cam.P(*q), float) for q in [(f.cx, f.top), (f.cx + TH.H, f.top), (f.cx, f.top + TH.H)])
-    ex, ey = a - o, d - o
-    gx = o[0] + X * ex[0] + P[:, 1] * ey[0]
-    gy = o[1] + X * ex[1] + P[:, 1] * ey[1]
+    gx, gy, Z = _screen(cam, f, P)
     W, H = img.size
     ix, iy = np.round(gx).astype(int), np.round(gy).astype(int)
     ok = (ix >= 0) & (ix < W) & (iy >= 0) & (iy < H)
@@ -770,6 +775,12 @@ def _tones(img, base, f, S, x0, y0, fill, hc, tones):
         img.paste(Image.new('RGBA', img.size, col), (0, 0), Image.fromarray(m))
 
 
+def _light_in_head(f, Lw):
+    """The light (given in the untipped head's frame) as the tipped head's own frame sees it."""
+    X, Y, Z = f.view(Lw[0], Lw[2])[0], Lw[1], f.view(Lw[0], Lw[2])[1]
+    return f.to_head(X, Y, Z)
+
+
 def _flicks(m, x0, y0, cam, f, S):
     """The loose ends added to the hair's seen shape before its one outline is found (chat 3: drawn as ink strokes
     they read as thorns): each a thin pointed flick of hair along its 3D curve, for a strand whose root faces us or
@@ -780,7 +791,7 @@ def _flicks(m, x0, y0, cam, f, S):
     _, sc = _box((10 ** 6, 10 ** 6), cam, f)
     w0 = max(1.5, sc * 0.016)
     for P, nrm in paths:
-        if f.view(nrm[0], nrm[2])[1] < -0.2:
+        if (f.dir3(nrm[0], nrm[1], nrm[2])[2] if getattr(f, 'tipped', False) else f.view(nrm[0], nrm[2])[1]) < -0.2:
             continue
         sx, sy, _ = _screen(cam, f, P)
         q = np.c_[sx - x0, sy - y0]
