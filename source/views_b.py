@@ -662,7 +662,10 @@ def arm(p, j2, side, sp, shape=None):
                 (sh[0] - nx, sh[1] - ny)]
         if sp.get('one_line'):             # Right first time, limit 1 (new films): the sleeve's root end lies on the dress's own
             p.poly(quad, sp['jacket'], None)  # cloth, so it has no line there (a black bar across her shoulder); the two sides
-            p.line(quad, INK, 2.4)                    # and the cuff keep theirs
+            f0 = up / (0.55 + up)                     # the sleeve's first part, from its root to the shoulder joint, lies on
+            a = (quad[0][0] + (quad[1][0] - quad[0][0]) * f0, quad[0][1] + (quad[1][1] - quad[0][1]) * f0)   # the dress:
+            b = (quad[3][0] + (quad[2][0] - quad[3][0]) * f0, quad[3][1] + (quad[2][1] - quad[3][1]) * f0)   # no sides there
+            p.line([a, quad[1], quad[2], b], INK, 2.4)   # the two sides from the joint, and the cuff, keep their line
         else:
             p.poly(quad, sp['jacket'], INK, 2.4)
         return

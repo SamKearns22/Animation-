@@ -258,6 +258,9 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   without this change (cell_grate_in: bar over it False), not marked by anyone; not looked into here. Not looked at on a drawing.
 - (5 Dec) Arms looked at on the new cast (Huang, Mei, Barlow; five poses; full and phone size: notes/learn/arms-newcast/). Arm across the
   face, hands, grip, point all read. FOUND AND FIXED (new films only): Mei's short sleeve had a black bar across its root on her own dress;
-  views_b.arm now draws it with no root line when sp['one_line'] (kittest short_sleeve_has_no_bar_at_its_root). STILL SEEN: a thin
+  views_b.arm now draws it with no root line when sp['one_line'] (kittest short_sleeve_has_no_bar_at_its_root). (later fixed: the sleeve sides now start at the shoulder joint) was: a thin
   line from the sleeve's underside runs across the dress when her arm is raised (not fixed). Doorway arrivals (OW 15): audit.py cannot
   run on Open Wounds (it has no scene(t)), so not confirmable; the cause named in the notes (corridor with no depth) was fixed in the place.
+- (5 Dec, later) The sleeve's two sides now start at the shoulder joint, not at its root: no line across the dress with the arm raised
+  (looked at: notes/learn/arms-newcast/mei-sleeve-after2.png, four poses). Seen, left: the sleeve's top corner juts a little above her
+  shoulder line when the arm is out or down (the old boxy cap, a look not a fault; not asked for).
