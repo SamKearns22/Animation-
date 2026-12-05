@@ -340,7 +340,9 @@ def sheet(frames, fps=None, size=420, per_row=6):
     files = sorted(glob.glob(os.path.join(frames, 'f*.png')))
     if fps is None:                                            # the frame number is t * fps: find fps from the names
         ns = [int(os.path.basename(f)[1:6]) for f in files]
-        fps = next((c for c in (12, 24, 30, 10, 1000) if all(abs(r['t'] * c - round(r['t'] * c)) < 1e-3 for r in rows)), 12)
+        fps = next((c for c in (12, 24, 30, 10, 1000) if all(abs(r['t'] * c - round(r['t'] * c)) < 0.01 for r in rows)), 12)
+        #  (0.01, was 1e-3: times are logged to 4 places, so a 30 fps render's 14.8333 x 30 missed by 0.001 and the
+        #   sheet looked for 12 fps frames that were not there: "no touches logged", 5 Dec, scene-2 chat 4)
     crops = []
     for r in sorted(rows, key=lambda r: (r['t'], r['who'])):
         p = os.path.join(frames, f"f{int(round(r['t'] * fps)):05d}.png")
