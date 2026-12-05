@@ -272,3 +272,27 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
 - Done since chat 7 (read from the notes and commits): limit 2 all four items and the nose speck; arms looked at on the new cast; limit 1 built (chats 3-5); places (appsafe, levelcheck, lightcheck, bars' face gap); sitting (levelcheck); words (no change needed); cause and effect (pounce, knock, blow, Fall drives moves.fall).
 - Left: (1) lightcheck and levelcheck stay silent when a film gives no PLACE_VIEWS / LEVEL_PIECES (not in seenchecks.untested): should say COULD NOT TEST like the others; (2) Pounce/Fall/blow used by no film's drawer yet, and the harder throw-back drawing is still to learn; (3) the plan's step 2, the method table read at planning (25 b notes): not started; (4) step 3, a phone-size sheet from each tool as it makes a piece: not started; (5) step 4, start-of-film tests under 15 minutes: not started. Small, no note asks: an end-on gripping hand; OW 15 not confirmable.
 - Estimate for the rest: about 12% of a week (silent checks 1, pounce in a drawer and the throw-back 3, method table 3.5, phone sheets 2, test time 3). The other account's chats are billed to proposal-route, not here.
+
+## State (5 Dec, chat 8: Sam's five items "what's left", one at a time)
+- (1) DONE: seenchecks.untested now says COULD NOT TEST for the one-light check (a place in 2+ views, no PLACE_VIEWS) and the
+  level check (the places have a bed, cot, bench, seat, shelf or table top, no LEVEL_PIECES); new films only; lightcheck now
+  runs for a film with no people too. Kittest quiet_checks_say_could_not_test (five kinds).
+- (2) DONE: attack.Attack (source/attack.py) draws a wolf's leap and the man's fall from pounce in one call; the paws land on his
+  DRAWN chest and ride him down; its own checks run on what it draws. The hard throw back is learned: pounce.knock marks a hit
+  that shoves faster than a step can catch (THROW_V 1.2 m/s) as thrown; moves.thrown (feet swept, no squat, hips fall under
+  gravity, feet up as the back lands) hands over to the 3D body at landing (lying.thrown). A knock-out still collapses (moves.fall).
+  Found and fixed on the way: a house head's hair vanished lying down (hair3d._box measured the head along screen x only, so a
+  head turned with the trunk past ~60 degrees lost its hair; lying_b._hair3 reads a house head's hair). Upright heads unchanged.
+  Looked at full and phone size: notes/learn/cause-effect/wolf-throw-full.png, -phone.png, wolf-throw-test.mp4 (sent to Sam).
+  Kittests attack_drawn_from_the_tools, thrown_back_not_squatting, tipped_hair_kept. Only a wolf is drawn; other animals raise NeedsLearning.
+- (3) DONE: source/methods.py: the proven way for each kind of thing (hair by style, likeness, a woman's build, sitting, seen from
+  behind, crowds, light, touching, lying, attacks, blows, nods, wide eyes, arms over the face, staging) and the kinds with NO
+  PROVEN WAY YET (long hair, braids, ponytails, curls: no solid cut; leaps by animals other than a wolf; a gripping hand end on;
+  horses, crashes, swimming, climbing). kitfilm.lookups (at begin) writes the film's rows into its notes; guides/methods.md is
+  written from the list; the Plan pack says read it first. Kittest methods_read_at_start.
+- Also: kittest lashes_ride_the_lid was red on the main line (Grand Theft Autism's cast refused by the live loader); it now loads
+  that finished film with people_before.load. Passes.
+- NEXT (4) a small phone-size picture from each tool as it makes a piece; (5) the start-of-film kit tests under 15 minutes (71 now).
+  Estimate: about 5% of a week (phone pictures 2, test time 3). This chat: about 2.3% of a week (process).
+- Handover check notes (chat 8): FREEZE flags animations/dwpd-final.mp4 as in no film's frozen list: not this job's (DWP'd's filing), left for its chat. App cost recorded from the cost watch (2.4% of a week, about $8.9; the session record gives no dollar figure).
+- Kit tests touched by this chat's changes (113, 41 min): 105 pass; the reds huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description, shoulder_cap_seen fail the same on the main line without these changes (checked in a clean copy): not this chat's; left for their owners. lashes_ride_the_lid fixed here.

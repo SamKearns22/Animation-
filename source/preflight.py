@@ -602,9 +602,6 @@ def main():
             import appsafe                      # Right first time: no head under TikTok's buttons, tabs or bar. Printed,
             for x in appsafe.faults(film, clipcheck._times(film, 3)[0]):   # not a stop: a camera is Sam's (move the
                 print('NOTE (app safe area): ' + x)                         # people, never the shot)
-            if getattr(film, 'PLACE_VIEWS', None):     # each view of a place keeps the first view's light
-                import lightcheck
-                shared += lightcheck.film_faults(film)
             if getattr(film, 'LEVEL_PIECES', None):    # straight edges the film names (a bed's front, a ledge): level
                 import levelcheck, cover as _cv
                 for t_ in clipcheck._times(film, 3)[0]:
@@ -615,6 +612,9 @@ def main():
         elif not own:                           # Job C 5 (Sam, 13 Nov): Blessed's, in silence
             untested.append('clipcheck: COULD NOT TEST: a film with people defines no solids(t) or layers(t) and no '
                             'picture(t) to record, so nothing checks that no one passes through anyone (rule 19)')
+    if getattr(film, 'PLACE_VIEWS', None):      # each view of a place keeps the first view's light (people or not)
+        import lightcheck
+        shared += lightcheck.film_faults(film)
     import seenchecks                           # Right first time (Sam, 4 Dec): a new film's quiet checks say they
     untested += seenchecks.untested(film, name)   # could not run (the room, the looks, closed mouths): a stop
     if untested and name.replace('_', '-') in COVER_BEFORE:   # the stop never lands before the cover can see the film

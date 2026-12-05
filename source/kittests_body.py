@@ -1863,19 +1863,23 @@ def quiet_checks_say_could_not_test():
     """Right first time (Sam, 4 Dec: a check that stays silent when a film isn't set up for it should stop and say
     "couldn't check"). Huwbris's own fixes (the room lined up, the looks, the closed mouths) came with the setup those
     checks need; a new film without it got no check and no warning. Saved fault: Huwbris with its setup taken away,
-    judged as a new film: all three named; Huwbris as made: none; a film from before 4 Dec: none (old silence)."""
+    judged as a new film: all five named (5 Dec: the one-light and level checks too, which stayed silent with no
+    PLACE_VIEWS or LEVEL_PIECES); Huwbris as made, plus the light and level setup: none; a film from before 4 Dec: none
+    (old silence)."""
     import types
     import seenchecks as S, people, disgraced
     keep = people.BEFORE_ONE_LINE
+    made_ns = types.SimpleNamespace(**{a: getattr(disgraced, a) for a in ('frame_at', 'SHOTS', 'LOOK_AWAY', 'ROOM_SHIFT')},
+                                    PLACE_VIEWS={}, LEVEL_PIECES=[])
     try:
         people.BEFORE_ONE_LINE = ()
-        made = S.untested(disgraced, 'disgraced')
+        made = S.untested(made_ns, 'disgraced')
         bare = S.untested(types.SimpleNamespace(frame_at=disgraced.frame_at), 'disgraced')
     finally:
         people.BEFORE_ONE_LINE = keep
     old = S.untested(types.SimpleNamespace(), 'disgraced')
-    kinds = [k for k in ('eyelines', 'closed mouths', 'one room') if any(k in x for x in bare)]
-    return len(kinds) == 3 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'
+    kinds = [k for k in ('eyelines', 'closed mouths', 'one room', 'one light', 'level') if any(k in x for x in bare)]
+    return len(kinds) == 5 and not made and not old, f'setup taken away: {kinds}; as made: {made}; before 4 Dec: {old}'
 
 
 @test

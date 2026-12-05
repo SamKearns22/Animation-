@@ -257,6 +257,11 @@ def lookups(film, notes_dir=None, faces=None, launch_fn=None):
                    f'its hair piece, beard and sheet are added here when it ends')
     with open(p, 'a', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
+    try:                                  # Right first time, step 2 (5 Dec): the proven way for each kind of thing
+        import methods                    # this film has, read before planning (methods.py)
+        out += methods.write(film, notes_dir)
+    except Exception as e:                # never in silence
+        out.append(f'- methods.py could not run: {e}')
     return out
 
 

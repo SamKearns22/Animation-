@@ -196,11 +196,17 @@ def blow(kind, start, target, t_hit, T=None, reach=0.9):
     return Blow(kind, start, target, t_hit, T)
 
 
+THROW_V = 1.2                 # m/s: a shove faster than a quick step back can catch throws them (feet swept), not a collapse
+
+
 class Fall:
-    """What a hit does to the person struck: pushed back along the strike, then either a stagger (stays up) or a topple."""
-    def __init__(self, p, mass, strike_h, v_h, impulse, v0, falls, t_fall):
+    """What a hit does to the person struck: pushed back along the strike, then a stagger (stays up), a collapse (legs
+    go: a knock-out, or caught off balance by a light shove: moves.fall) or a throw (a heavy hit to the body shoves them
+    faster than a step can catch: feet swept, over onto the back, moves.thrown; `thrown`, 5 Dec)."""
+    def __init__(self, p, mass, strike_h, v_h, impulse, v0, falls, t_fall, thrown=False):
         self.p, self.mass, self.strike_h = p, mass, strike_h
         self.v_h, self.impulse, self.v0, self.falls, self.t_fall = v_h, impulse, v0, falls, t_fall
+        self.thrown = thrown
         dx, dy = p.target[0] - p.start[0], p.target[1] - p.start[1]
         n = math.hypot(dx, dy) or 1.0
         self.dir = (dx / n, dy / n)
@@ -225,6 +231,9 @@ class Fall:
         if not self.falls:
             return None, False, self.shift(t)
         import moves
+        if self.thrown:
+            pose, down = moves.thrown(sp, t, self.p.t_hit)
+            return pose, down, self.shift(t)
         pose, down = moves.fall(sp, t, self.p.t_hit, span=self.t_fall)
         return pose, down, self.shift(t)
 
@@ -256,7 +265,12 @@ def knock(p, mass=80.0, strike_h=1.2, t_fall=None, head=False, off_balance=False
         barrier /= BALANCE
     falls = rot > barrier or (head and KINDS[p.kind].get('blow') and p.kind != 'jab')
     free = math.sqrt(2 * CM_HEIGHT / G)                      # about 0.43 s: the fastest a body can drop
-    return Fall(p, mass, strike_h, v_h, impulse, v0, falls, t_fall if t_fall else 1.6 * free)
+    knocked_out = head and KINDS[p.kind].get('blow') and p.kind != 'jab'
+    thrown = bool(falls and not knocked_out and v0 >= THROW_V)
+    if thrown and not t_fall:
+        import moves
+        t_fall = moves.throw_times()[1]                      # the hips land under gravity, then the back and legs
+    return Fall(p, mass, strike_h, v_h, impulse, v0, falls, t_fall if t_fall else 1.6 * free, thrown)
 
 
 def check_fall(f, falls, t_react, t_down=None, v_react=None):
