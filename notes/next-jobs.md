@@ -4,7 +4,7 @@
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
 Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) partly done; 9 known fixes (R9) done; 5 (R15) labelled and test planned, Sam said N to running it (5 Dec); 10-12 closed (R2-R5, R11).
 Done since: 3 looping lines (R17); 4 seated legs (R7, chat 17, 5 Dec).
-Next: after 3 and 4 have pushed, job 6 body shapes (R1, Opus high, needs R7 done) and job 8 half-turn heads (R6, Opus high, needs R17 done, same files). Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
+Next: job 6 body shapes (R1, Opus high, proposal route first; R7 done 5 Dec, chat 17), then job 8 half-turn heads (R6, Opus high; R17 done). Each its own chat. Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
 Needs Sam: nothing. Printout cut-off stays at 120 lines (Sam, 5 Dec: "Keep 120").
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
