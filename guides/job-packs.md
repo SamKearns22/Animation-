@@ -9,6 +9,7 @@ never read end to end in a film chat. Each pack's "Bite" rules are the ones its 
 Every pack: the rulebook's "Working with Sam" (word for word from CLAUDE.md) has a part for each stage; the pack names
 it. `guides/rule-history.md` is read only when a rule is being changed.
 **Find code in ONE step, never by hand first** (R16, Sam 29 Nov: the lookup must reach 100% of the project): `python3 source/page.py FILM find "what you need, in plain words"` searches every file in source/ (the kit, the checks, other films, the tests; FILM may be a new name before the film has code) and gives FILE:LINE best first; open only those lines. Kittest finder_reaches_whole_project.
+**Known fixes (R9, Sam 5 Dec):** a refused site, Wikimedia, speech timing, joins, splices: read `notes/known-fixes.md` (one page) before trying anything else.
 
 ## Plan (Opus, high): the brief, staging, questions, the estimate
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
