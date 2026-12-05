@@ -3,65 +3,65 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## huangderful.py (435 lines)
-- 39: CAST (data)
-- 40: CAM2 (data)
-- 41: BEAT (data)
-- 41: MOST (data)
-- 42: FONT (data)
-- 43: _FD (data)
-- 44: TITLE_FONT (data)
-- 44: SUB_FONT (data)
-- 46: `mistletoe` A sprig of mistletoe for either end of the title: a short stem with pairs of rounded pale-green leaves in a fa
-- 72: _VW (data)
-- 76: OPEN (data)
-- 77: END (data)
-- 81: GZ (data)
-- 82: `_edge` 
-- 83: DANCERS (data)
-- 87: PHASE (data)
-- 88: AMP (data)
-- 89: SWAY (data)
-- 90: SMILE (data)
-- 91: WATCH (data)
-- 93: `reach` Hand at `deg` from straight down, outward (90 level, 180 straight up), `r` units from the shoulder.
-- 98: `dancer_pose` A six-move Christmas routine, one move a bar (four beats), each dancer a touch off the beat and a touch bigger
-- 143: FACE_HUANG (data)
-- 144: CHEST (data)
-- 145: T0 (data)
-- 145: SPS (data)
-- 145: STEP (data)
-- 146: WALK (data)
-- 148: `_wide` A hand spec at `deg` from straight down, out to the side (90 level, 180 straight up), palm open.
-- 153: `_arm_track` (t, deg, r) keys for one arm: the whole first line, beat by beat.
-- 169: ARMS (data)
-- 171: `_deg_at` 
-- 178: `huang_state` (x, z, pose joints, mouth, extras) for Jensen Huang; None before he steps out.
-- 219: `santa_prop` The Santa hat as a HEAD PROP (Sam, 4 Dec, note 16; the section-2 chat found the old one slid over his eyes whe
-- 249: `shadow` 
-- 253: `person_item` 
-- 280: `hook` 
-- 296: LINES (data)
-- 302: SHOW (data)
-- 304: LF (data)
-- 304: TF (data)
-- 306: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
-- 320: `post` 
-- 365: NAME (data)
-- 366: HAS (data)
-- 367: SHOTS (data)
-- 368: SHOT_CAST (data)
-- 369: DUR (data)
-- 369: BLACK_AT (data)
-- 370: HOOK (data)
-- 371: SHOT_MARKS (data)
-- 373: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
-- 389: KEEP_CLEAR (data)
-- 391: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
-- 399: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
-- 408: `caption_at` The sing-along words on screen at t (one line).
-- 414: `people_at` Where everyone stands at t (for the clip check): name, x, z.
-- 421: `clip_check` 
+## huangderful.py (436 lines)
+- 40: CAST (data)
+- 41: CAM2 (data)
+- 42: BEAT (data)
+- 42: MOST (data)
+- 43: FONT (data)
+- 44: _FD (data)
+- 45: TITLE_FONT (data)
+- 45: SUB_FONT (data)
+- 47: `mistletoe` A sprig of mistletoe for either end of the title: a short stem with pairs of rounded pale-green leaves in a fa
+- 73: _VW (data)
+- 77: OPEN (data)
+- 78: END (data)
+- 82: GZ (data)
+- 83: `_edge` 
+- 84: DANCERS (data)
+- 88: PHASE (data)
+- 89: AMP (data)
+- 90: SWAY (data)
+- 91: SMILE (data)
+- 92: WATCH (data)
+- 94: `reach` Hand at `deg` from straight down, outward (90 level, 180 straight up), `r` units from the shoulder.
+- 99: `dancer_pose` A six-move Christmas routine, one move a bar (four beats), each dancer a touch off the beat and a touch bigger
+- 144: FACE_HUANG (data)
+- 145: CHEST (data)
+- 146: T0 (data)
+- 146: SPS (data)
+- 146: STEP (data)
+- 147: WALK (data)
+- 149: `_wide` A hand spec at `deg` from straight down, out to the side (90 level, 180 straight up), palm open.
+- 154: `_arm_track` (t, deg, r) keys for one arm: the whole first line, beat by beat.
+- 170: ARMS (data)
+- 172: `_deg_at` 
+- 179: `huang_state` (x, z, pose joints, mouth, extras) for Jensen Huang; None before he steps out.
+- 220: `santa_prop` The Santa hat as a HEAD PROP (Sam, 4 Dec, note 16; the section-2 chat found the old one slid over his eyes whe
+- 250: `shadow` 
+- 254: `person_item` 
+- 281: `hook` 
+- 297: LINES (data)
+- 303: SHOW (data)
+- 305: LF (data)
+- 305: TF (data)
+- 307: `lyric_layout` Words in centred rows (about 940 px wide); each entry is (word, time, x0, x1, baseline y).
+- 321: `post` 
+- 366: NAME (data)
+- 367: HAS (data)
+- 368: SHOTS (data)
+- 369: SHOT_CAST (data)
+- 370: DUR (data)
+- 370: BLACK_AT (data)
+- 371: HOOK (data)
+- 372: SHOT_MARKS (data)
+- 374: `_face_box` box_at(t) for a person's head on the frame (the Hook Text must never cover it).
+- 390: KEEP_CLEAR (data)
+- 392: `frame_image` One whole frame at t (the set, the people, the sing-along words), as the render draws it.
+- 400: `picture` The frame without the title and sing-along words (the board and the checks read the clean picture).
+- 409: `caption_at` The sing-along words on screen at t (one line).
+- 415: `people_at` Where everyone stands at t (for the clip check): name, x, z.
+- 422: `clip_check` 
 
 ## huangderful_2d.py (777 lines)
 - 35: HERE (data)
@@ -125,7 +125,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 753: HOOK (data)
 - 758: `render` 
 
-## huangderful_s2.py (564 lines)
+## huangderful_s2.py (570 lines)
 - 32: HERE (data)
 - 42: STRUT (data)
 - 43: BEAT (data)
@@ -138,48 +138,48 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 63: STAFF (data)
 - 65: N_STAFF (data)
 - 68: STAFF (data)
-- 71: CHEER (data)
-- 72: CHEER_PH (data)
-- 73: CHEER_A (data)
-- 74: BOUNCE (data)
-- 79: PATH (data)
-- 85: JUMP (data)
-- 85: LEAP (data)
-- 85: BOW (data)
-- 85: REV (data)
-- 88: SIDE (data)
-- 92: `_path` 
-- 100: `_ease` 
-- 109: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
-- 124: `_travel` (speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen'
-- 135: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
-- 151: FACE (data)
-- 154: `_arms` 
-- 159: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
-- 164: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
-- 248: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
-- 262: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
-- 269: `senator` 
-- 307: _STAFF_SP (data)
-- 310: `staff_sp` 
-- 319: `staff` 
-- 353: ARC (data)
-- 354: LENS (data)
-- 356: F0 (data)
-- 359: AH (data)
-- 362: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
-- 370: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
-- 388: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
-- 414: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
-- 461: _CHECK_B (data)
-- 462: HANDS (data)
-- 463: FRAMES (data)
-- 466: `hook` 
-- 519: `people_at` 
-- 530: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
-- 539: SING (data)
-- 542: `_paper` 
-- 548: `render_one` 
+- 74: CHEER (data)
+- 76: CHEER_PH (data)
+- 78: CHEER_A (data)
+- 80: BOUNCE (data)
+- 85: PATH (data)
+- 91: JUMP (data)
+- 91: LEAP (data)
+- 91: BOW (data)
+- 91: REV (data)
+- 94: SIDE (data)
+- 98: `_path` 
+- 106: `_ease` 
+- 115: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
+- 130: `_travel` (speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen'
+- 141: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
+- 157: FACE (data)
+- 160: `_arms` 
+- 165: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
+- 170: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
+- 254: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
+- 268: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
+- 275: `senator` 
+- 313: _STAFF_SP (data)
+- 316: `staff_sp` 
+- 325: `staff` 
+- 359: ARC (data)
+- 360: LENS (data)
+- 362: F0 (data)
+- 365: AH (data)
+- 368: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
+- 376: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
+- 394: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
+- 420: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
+- 467: _CHECK_B (data)
+- 468: HANDS (data)
+- 469: FRAMES (data)
+- 472: `hook` 
+- 525: `people_at` 
+- 536: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
+- 545: SING (data)
+- 548: `_paper` 
+- 554: `render_one` 
 
 ## huangderful_s4.py (380 lines)
 - 26: HERE (data)
@@ -229,6 +229,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 72: dunmore (Senator Dunmore (invented): shorter and broad, grey hair thin on top, charcoal suit, pale blue shirt,): body: , man, shoulders , build stout, neck ; skin: hair: receding, ; face: face_wide , jaw_wide , chin_long ; eyes: brows: , width glasses: ; outfit: suit , shirt , tie , trousers , shoes
 - 80: whitcombe (Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers): body: , woman, build woman; skin: hair: bob, ; face: face_wide , chin_long , nose_long ; eyes: lips: brows: , width lashes; outfit: suit , shirt , no tie, trousers , shoes ; tailoring: shell, v_deep , lapel_w
 - 88: staff (NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return): crowd: staff; count: ; mix: santaclara; hats: ; + i; body (i): , man; , woman; , man; , man; , woman; , man; , woman; , man; , woman; , man; , woman; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie; jumper , shirt , no tie, sleeves short, trainers; jumper , shirt , no tie; suit , shirt , no tie, open collar; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie, trainers; suit , shirt , no tie, open collar; jumper , shirt , no tie, trainers; jumper , shirt , no tie, sleeves short; extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip;; hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ;
-- 111: techbros (more of NVIDIA's cheering employees (Sam, Dec, note : "Add more employees (white male tech bros)").): crowd: techbros; count: ; mix: light ; hats: ; + i; body (i): , man; , man; , man; , man; , man; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; hair (i): side; crop; short; side; crop; short; beard (i): stubble ; boxed ; stubble ; ; boxed ; stubble ; trousers (i): ; ; ; ; ; ; shoes (i): ; ; ; ; ;
+- 111: techbros (more of NVIDIA's cheering employees (Sam, Dec, note : "Add more employees (white male tech bros)").): crowd: techbros; count: ; mix: light ; hats: ; + i; body (i): , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; lanyard; zip, lanyard; hair (i): side; crop; short; side; crop; short; short; side; crop; short; side; crop; short; side; beard (i): stubble ; boxed ; stubble ; ; boxed ; stubble ; boxed ; ; stubble ; stubble ; ; boxed ; stubble ;; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ; ; ;
 
-(The shared code this film uses, 361 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 362 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
