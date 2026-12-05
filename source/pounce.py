@@ -46,6 +46,12 @@ KINDS = {
     'bird':     dict(reach=8.0, speed=14.0, coil=0.25, mass=3),      # a swoop (it glides: the arc is a dive)
     'human':    dict(reach=2.8, speed=6.5, coil=0.40, mass=80),      # a tackle, a leap onto someone, a flying kick
     'snake':    dict(reach=1.0, speed=5.0, coil=0.40, mass=10),
+    # blows (see blow()): `mass` is what actually arrives, the fist or foot plus the arm or leg and some body behind it
+    'jab':      dict(blow=True, speed=6.0, mass=2.5),
+    'punch':    dict(blow=True, speed=8.0, mass=5.0),
+    'haymaker': dict(blow=True, speed=9.0, mass=8.0),      # a big swing with the whole body behind it
+    'kick':     dict(blow=True, speed=10.0, mass=6.0),
+    'flying kick': dict(blow=True, speed=11.0, mass=20.0),  # a leap with a foot out: the body arrives with the foot
 }
 
 
@@ -102,7 +108,7 @@ def plan(kind, start, target, t_launch, t_hit, ride=0.0, target_at=None):
     """A Pounce from `start` to the target's strike spot, landing at t_hit. `target` is the spot AT t_hit (a film whose
     victim moves gives target_at(t) too, for the ride). A kind the tool does not know, or a leap that kind cannot
     make, raises NeedsLearning (a plain sentence for Sam: what to learn or change), never a stretched jump."""
-    if kind not in KINDS:
+    if kind not in KINDS or KINDS[kind].get('blow'):
         raise NeedsLearning(f"The pounce tool can't yet do a '{kind}': it would first need what that animal can do "
                             f"(how far it leaps, how fast it launches, how long it coils); it knows {', '.join(KINDS)}.")
     if t_hit <= t_launch:
@@ -164,6 +170,32 @@ FOOT = 0.15                   # m: half a foot's length, the post's tipping edge
 CM_HEIGHT = 0.9               # m: a standing adult's centre of mass
 
 
+class Blow:
+    """A punch or kick that lands at t_hit, `T` seconds after it starts, from `start` to `target` (x, depth, height).
+    Shaped like a Pounce for knock() and check_fall(): start, target, t_hit, T, kind."""
+    def __init__(self, kind, start, target, t_hit, T):
+        self.kind, self.start, self.target, self.t_hit, self.T = kind, tuple(start), tuple(target), t_hit, T
+        self.t_launch = t_hit - T
+
+
+def blow(kind, start, target, t_hit, T=None, reach=0.9):
+    """A punch, haymaker or kick that ends on the target at t_hit. The fist or foot cannot have come from further than a
+    person's reach (a step in is not part of the blow: say so, and give the step as a walk), and cannot go faster than
+    a real blow: `T` is how long it takes (default: just fast enough, about 0.15 s for a jab)."""
+    k = KINDS.get(kind)
+    if not k or not k.get('blow'):
+        raise NeedsLearning(f"The blow tool can't yet do a '{kind}': it would first need how fast it arrives and how much "
+                            f"weight is behind it; it knows {', '.join(n for n, v in KINDS.items() if v.get('blow'))}.")
+    run = math.dist(start[:2], target[:2])
+    if run > reach + 1e-6 and kind != 'flying kick':
+        raise NeedsLearning(f"A {kind} cannot reach {run:.1f} m (about {reach:.1f} m at most): stand them closer, or "
+                            "have the attacker step in first.")
+    T = T or max(0.12, run / k['speed'])
+    if run / T > k['speed'] * 1.25:
+        raise NeedsLearning(f"A {kind} here arrives at {run / T:.1f} m/s (about {k['speed']:.1f} at most): give it more time.")
+    return Blow(kind, start, target, t_hit, T)
+
+
 class Fall:
     """What a hit does to the person struck: pushed back along the strike, then either a stagger (stays up) or a topple."""
     def __init__(self, p, mass, strike_h, v_h, impulse, v0, falls, t_fall):
@@ -186,6 +218,16 @@ class Fall:
         d = self.dist(t)
         return (self.dir[0] * d, self.dir[1] * d)
 
+    def pose(self, sp, t):
+        """(pose, on_floor, (dx, dy)) for the drawer at film time t: the flat drawing's fall (moves.fall) paced by this
+        hit, and the body's push along the strike. A stagger is not a fall: it returns (None, False, shift) and the
+        film draws the step back (moves.stagger)."""
+        if not self.falls:
+            return None, False, self.shift(t)
+        import moves
+        pose, down = moves.fall(sp, t, self.p.t_hit, span=self.t_fall)
+        return pose, down, self.shift(t)
+
     def lean(self, t):
         """Degrees the body has tipped over, away from the attacker: 0 upright, 90 lying. A stagger leans a little and
         recovers; a topple starts slowly and speeds up (gravity), taking t_fall seconds."""
@@ -197,10 +239,12 @@ class Fall:
         return 90.0 * min(1.0, u / self.t_fall) ** 2
 
 
-def knock(p, mass=80.0, strike_h=1.2, t_fall=None):
+def knock(p, mass=80.0, strike_h=1.2, t_fall=None, head=False, off_balance=False):
     """The Fall of a victim of mass `mass` (kg) struck at height `strike_h` (m) by Pounce p. The shove is the attacker's
     momentum shared between the two (they ride them: one body moving on). It topples only if the hit's turning push
-    about the toes beats what the person's own balance holds. A topple cannot be quicker than free fall."""
+    about the toes beats what the person's own balance holds. A topple cannot be quicker than free fall.
+    `off_balance`: caught mid-step, drunk or asleep: balance holds only what a post does. `head`: a punch or kick that
+    lands on the head can knock someone out (legs go, they drop where they stand): that topples them whatever their balance."""
     am = KINDS[p.kind]['mass']
     v_h = math.dist(p.start[:2], p.target[:2]) / p.T
     impulse = am * v_h
@@ -208,7 +252,9 @@ def knock(p, mass=80.0, strike_h=1.2, t_fall=None):
     inertia = mass * (1.75 ** 2) / 3.0                       # a person tipping about the toes, as a rod
     rot = (impulse * strike_h) ** 2 / (2 * inertia)
     barrier = BALANCE * mass * G * (math.hypot(CM_HEIGHT, FOOT) - CM_HEIGHT)
-    falls = rot > barrier
+    if off_balance:
+        barrier /= BALANCE
+    falls = rot > barrier or (head and KINDS[p.kind].get('blow') and p.kind != 'jab')
     free = math.sqrt(2 * CM_HEIGHT / G)                      # about 0.43 s: the fastest a body can drop
     return Fall(p, mass, strike_h, v_h, impulse, v0, falls, t_fall if t_fall else 1.6 * free)
 
@@ -227,7 +273,7 @@ def check_fall(f, falls, t_react, t_down=None, v_react=None):
         faults.append(f'thrown at {v_react:.1f} m/s, but the {p.kind} and this man share the push: about {f.v0:.1f} m/s')
     if falls and not f.falls:
         faults.append(f'a {p.kind} this size ({KINDS[p.kind]["mass"]} kg) hits too lightly to knock a {f.mass:.0f} kg man down '
-                      f'(it would push him back {f.slide:.1f} m and he would catch himself): make it a stagger, or a heavier attacker')
+                      f'(it would push him back {f.slide:.1f} m and he would catch himself): make it a stagger, a heavier attacker, a blow to the head, or have him caught off balance')
     if not falls and f.falls:
         faults.append(f'the hit is hard enough to knock him down ({f.impulse:.0f} kg m/s): he cannot stay standing')
     if falls and t_down is not None and t_down - p.t_hit < 0.43 - 1e-6:

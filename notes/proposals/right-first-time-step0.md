@@ -233,3 +233,9 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   Estimates, not measured: BALANCE 20 and the masses; the drawers do not use Fall yet and nothing was looked at.
 - NEXT: punches and kicks through the same Fall (moves.check_strike / check_reaction fold in); then wire Pounce and Fall
   into a drawer so the coil squash and the tip-over are seen; then limit 1 (stray lines).
+- (same chat) Blows: `pounce.blow(kind, start, target, t_hit)` for jab, punch, haymaker, kick, flying kick (refuses past a reach,
+  too fast, unknown); `knock(..., head=, off_balance=)`: only a flying kick, a head blow (not a jab) or a man caught off balance
+  goes down. Kittest blows_move_the_victim_by_weight. Wired: `Fall.pose(sp, t)` drives moves.fall (and lying_c.fall) with
+  `span` = the hit's fall time; default span keeps every finished film's fall as drawn. Looked at: notes/learn/cause-effect/wolf-topple-*.png
+  (knees give, sits, tips back, lies, slid 0.42 m; reads at phone size). Seen: it is the old staged fall, so a wolf's hit shows a squat
+  first, not a throw back; a harder throw back is a drawing job still to learn.
