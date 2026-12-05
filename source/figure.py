@@ -72,7 +72,7 @@ KNEE_Y = 700
 SOLE_Y = 928             # under the shoes: the floor line for a standing person
 UPPER = 210              # shoulder to elbow
 FORE = 170               # elbow to wrist
-HAND = {'fist': 14, 'palm': 30, 'point': 66, 'thumb': 20, 'flap': 40, 'quote': 30, 'sword': 14}
+HAND = {'fist': 14, 'palm': 30, 'point': 66, 'thumb': 20, 'flap': 40, 'quote': 30, 'sword': 14, 'grip': 14}
 # where each hand shape's contact point is, beyond the wrist along the forearm (burnham.gesture_hand / peepee.hand)
 
 TOL_LONG = 1.06          # a drawn segment may be at most 6% longer than the rig's
