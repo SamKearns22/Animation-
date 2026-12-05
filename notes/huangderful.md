@@ -9,6 +9,7 @@
 - **Next (Opus, high: shot 4 moving, note 37):** after Sam's Y on the staging still: Trump's new faces (joyful grin, loving look; a sheet first), his look round and the turn to Jensen, Jensen's swing and singing (the practice's joints), then an animatic of shot 4 offered; extend `source/huangderful_join.sh` for shot 4 (song unbroken to 27.5 s). Plan: "Shot 4 staging" below.
 - **Sam asked (5 Dec, word for word): "I'd love to get an animatic on this film when you're ready."** An animatic (a rough moving version with the voice) of the whole film so far, sections 1 and 2 with shot 4 moving, once notes 40-43 are in and shot 4 moves.
 - **Sam (5 Dec, word for word): "Please get started on the animatic."** Started scene-2 chat 6, ahead of notes 42-43.
+- **Animatic 1 SENT (scene-2 chat 6, 5 Dec):** animations/drafts/huang-derful-animatic1.mp4 (0-27.5 s; sections 1-2 reused, shot 4 new; stamp: sections 1-2 feet check only, shot 4 full check, all clean). Waiting for Sam Y/N. Known: the subtitle line ends at the cut to shot 4.
 - **Needs Sam:** the Hook Text (his); Y on the shot 4 staging still once re-sent with the real Trump (note 39). (Perch practice: Sam's Y, 5 Dec.)
 - **Seen, not fixed (scene-2 chat 4):** shot 3, the leftmost dancer's raised hand passes in front of her face (about 22.7 s).
 - **Read:** guides/job-packs.md "A pose kit job" and guides/pose-kits.md; this file's "Section 2 staging" and notes 27-32.
