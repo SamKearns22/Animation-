@@ -500,7 +500,7 @@ def main(argv):
     if cmd == 'kittests-bg':
         os.makedirs(LOGS, exist_ok=True)
         with open(KITLOG, 'w') as f:
-            subprocess.run(['nice', '-n', '19', sys.executable, os.path.join(ROOT, 'source', 'kittests.py'), '--stale'],
+            subprocess.run(['nice', '-n', '19', sys.executable, os.path.join(ROOT, 'source', 'kittests.py'), '--stale', '--jobs', '4'],
                            stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=1800)
         return 0
     if cmd == 'check':

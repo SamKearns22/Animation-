@@ -852,7 +852,8 @@ def kittest_gate_faults(kitlog=KITLOG, reds_log=KITREDS, sid=None, stale_fn=None
     out = []
     if real:
         sid_k = sid or kitfilm.sid_now()
-        first = (first_fn or kitfilm.started_here)(sid_k)   # at_start wrote this chat's start row
+        first = kitfilm.AT_START and (first_fn or kitfilm.started_here)(sid_k)   # at_start wrote this chat's start row
+        #                                                   (Sam, 5 Dec: AT_START False, no start run: never waits)
         busy = (busy_fn or _kit_busy)
         if first:
             if stale_fn is None and __import__('override').active():    # Sam's typed Override: no run, no wait,

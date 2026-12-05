@@ -11,6 +11,7 @@ notes/proposals/kit-tests-per-film.md, the judged pick V2).
   begun(), begin(), lessons(): where a film starts and ends (Sam, 26 Nov): the screenplay and title; the lessons.
   _health() ......... R14: the tool health report (source/toolhealth.py), one plain line per tool, printed with the
                       kit tests at a film's start (at_start's first chat, begin) and end (lessons)
+  AT_START .......... False (Sam, 5 Dec): no kit run at a film's start; only lessons (the end) runs them, JOBS at once
   at_start() ........ handover.py start --film NAME: once the film has begun (its notes say so), in its first chat, writes the start row and starts the
                       stale kit tests in the background (watcher.py kittests-bg); in every chat, saves which tests are
                       stale now (local file), so the end can tell what THIS chat's changes made stale. Tool jobs (no
@@ -40,6 +41,10 @@ ROOT = os.path.dirname(HERE)
 FILMS = os.path.join(ROOT, 'notes', 'kittest-films.tsv')
 START_STALE = os.path.join(ROOT, 'notes', 'logs', 'kittest-stale-start.txt')   # local to the machine (.gitignore)
 MAJOR = 20                  # tests made stale by one chat's own changes before a full check is suggested to Sam
+AT_START = False            # Sam, 5 Dec (right first time chat 9): "Maybe we just leave them as something that gets done at
+#                             the end of the film ... we're doing it too much with very little benefit": no run at a film's
+#                             start (its first chat neither starts nor waits for one); the end (lessons) runs them, 4 at once
+JOBS = 4                    # the end run's tests at once (kittests --jobs; the machine has 4 processors)
 ANIMATIC_GATE = False       # Sam, 26 Nov: "the kit tests we had agreed only happen at the beginning and the end of a major film"
 #                             (was True: Change 2, 25 Nov, the kit gate before every animatic)
 
@@ -121,6 +126,9 @@ def at_start(film, sid=None, path=None, start_path=None, stale_fn=None, launch_f
     elif film and first_chat(film, sid, path):
         if not any(_norm(r[0]) == _norm(film) and r[1] == 'start' and r[3] == sid for r in rows(path)):
             _add(_norm(film), 'start', sid, path)
+        if not AT_START:
+            out.append(f'kit tests: none at {film}\'s start (Sam, 5 Dec: only at the film\'s end, when he asks for its lessons)')
+            return out
         (launch_fn or _launch)()
         out.append(f'kit tests: {film}\'s first chat: the start-of-film kit check runs in the background '
                    f'({len(st or [])} tests to run); `handover.py end` waits for it (rule 90)')
@@ -158,10 +166,13 @@ def begin(film, notes_dir=None, sid=None, path=None, launch_fn=None):
     sid = sid or sid_now()
     if not any(_norm(r[0]) == _norm(film) and r[1] == 'start' for r in rows(path)):
         _add(_norm(film), 'start', sid, path)
-        (launch_fn or _launch)()
+        if AT_START:
+            (launch_fn or _launch)()
         if not launch_fn:
             print('\n'.join(_health(film)))
             print('\n'.join(lookups(film, notes_dir)))   # B3: the kit looked up for the plan chat
+        if not AT_START:
+            return f'kit tests: {film} starts (screenplay and title given); its kit tests run only at its end (Sam, 5 Dec)'
         return f'kit tests: {film} starts (screenplay and title given): the kit check runs in the background; `handover.py end` waits for it'
     return f'kit tests: {film} already started (its start row is on record)'
 
@@ -295,7 +306,8 @@ def lessons(film, sid=None, path=None, run_fn=None):
     if run_fn is not None:
         ok = run_fn()
     elif st:
-        ok = subprocess.run([sys.executable, os.path.join(HERE, 'kittests.py'), '--stale'], cwd=ROOT).returncode == 0
+        ok = subprocess.run([sys.executable, os.path.join(HERE, 'kittests.py'), '--stale', '--jobs', str(JOBS)],
+                            cwd=ROOT).returncode == 0
     _add(_norm(film), 'end', sid or sid_now(), path)
     if run_fn is None:
         print('\n'.join(_health(film)))          # R14: the tool report at the film's end too, with its kit tests
