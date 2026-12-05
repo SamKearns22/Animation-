@@ -61,6 +61,7 @@ PROMISES = {
     'triggerguard.py': ('no scheduled task starts a fresh chat on each firing (it gets no project and the default model); a chat with the project is woken instead', 'kittest scheduled_task_guard'),
     'humancheck.py sendgate': ('no clip reaches Sam without a body check record, clean or each line answered in the notes (named-lines)', 'kittest body_send_gate'),
     'finderwarn.py': ('a chat that hand-searches a film\'s code before using the finder is told so at once', 'live finder'),
+    'limits.py': ('a shell printout past 120 lines comes back as its first 70 and last 30 lines with how to ask for a part; a whole-file read past 120 lines reads the first 120; a second picture file opened within 3 steps is refused once with "put these on one sheet" (R13)', 'kittest limits_cut_chat39_printouts'),
     'watcher.py stop': ('every promise here is checked at the end of every reply; a daily line shows it is alive', 'live hooks'),
     # handover checks (source/handover.py)
     'model_faults': ('a Next line never joins Opus work with Sonnet work', 'named: the old word check; replaced by modelguard.py once it has caught everything this caught'),
