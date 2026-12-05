@@ -503,7 +503,7 @@ def _turn_face(pen, f, L, sp):
 
 def _turn_over(img, p, f, L, sp, view):
     kh = sp['kit_house']
-    if kh.get('glasses') and view in ('three', 'side'):
+    if kh.get('glasses') and (view in ('three', 'side') or (view == 'front' and getattr(f, 'tipped', False))):
         glasses(p, f, L, kh['glasses'])
 
 
@@ -934,8 +934,8 @@ def install_turned():
 
     def head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
         kh = sp.get('kit_house')
-        if kh and view in TH.YAW:
-            key = _turn_person(sp)
+        if kh and (view in TH.YAW or (view == 'front' and sp.get('pitch3d') is not None)):   # tipped: the solid head from
+            key = _turn_person(sp)                                                 # the front too (note 32)
             with PP._Big():
                 return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')) or bool(kh.get('balaclava'))),
                                t, view, hx, PP._lift(hy) - kh.get('neck_up', 0.0) * 172.0)   # note 20, as the front

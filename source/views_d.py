@@ -368,6 +368,93 @@ def bent_neck_fault(sp, lean=25.0, bent=True):
     return None
 
 
+TIP_VIEWS = ('front', 'three', 'side', 'three_back', 'back')
+
+
+def _tips(j, sp, sp_draw, hv):
+    """True when this head is drawn tipped in 3D: the pose or the person asks (j['tip3d'] / sp['tip3d']; off for
+    every locked film) and the person has a solid turned head (turnhead)."""
+    if not (j.get('tip3d') or sp.get('tip3d')) or hv not in TIP_VIEWS:
+        return False
+    import turnhead as TH
+    return sp_draw.get('who') in TH.PEOPLE or bool(sp_draw.get('kit_house'))   # (a house head turns by its own Person)
+
+
+def _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean, nod, roll, j, view):
+    """The frame a 3D-tipped head is drawn in: upright and full size (no flat squash or tilt), moved so the head's
+    own neck point, once tipped, lands on the top of the neck where the leaned trunk carries it. The tip itself
+    (pitch3d: the trunk's lean, a slump's head lean side-on, and the nod, NOD_DEG a unit) is the head's own."""
+    import turnhead as TH
+    base = L if squash is None else Tilted(L0, dy=L.piv * (1 - squash))
+    pitch = lean + NOD_DEG * nod + (j.get('head_lean', 0.0) if view not in ('front', 'back') else 0.0)
+    sp_draw['pitch3d'] = pitch
+    hy = -150.0 + sp_draw['head_dy']
+    top = hy - 72 + 10 * (sp_draw.get('down', 0.0))   # (the nod's own 'down' is never a slide: down_tip)
+    cx = hdx + sp_draw.get('turn', 0.0) * 12
+    X, Y = TH.tip_xy(TH.YAW.get(hv, 0), pitch, 0.0, 1.0, 0.0)
+    xn = cx + X * TH.H
+    if head_mirror != mirror:
+        xn = 2 * hdx - xn
+    want = np.array(up.P(hdx, top + TH.H), float)
+    got = np.array(base.P(xn, top + Y * TH.H), float)
+    F = _Shifted(base, want - got)
+    if head_mirror != mirror:
+        F = Mirrored(F, hdx)
+    if roll:
+        F = Rolled(F, roll, (hdx, -50.0 + sp_draw['head_dy']))
+    return F
+
+
+TIP_NECK = {'front': (-40, 40), 'three': (-24, 44), 'side': (-30, 34), 'three_back': (-34, 30), 'back': (-40, 40)}
+#           the neck's width at the collar, each view (the torso's own neck pieces: views_c.torso_view, body.torso)
+TIP_NECK_TOP = (0.88, -0.06, 0.15, 0.17)   # the neck's top inside the head: row v, middle z, half width, half depth
+#                                            (face heights; it meets the skull's underside round TIP_PIVOT)
+
+
+def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
+    """A tipped head's neck: from the collar (the body's frame) up into the head's underside (the tipped head's
+    frame), one tube (the hull of its two ends), so the head never sits off the neck, tipped back or bowed (note 32).
+    Drawn under the head; wherever the clothes were painted (the collar, the jacket) they stay on top."""
+    import turnhead as TH
+    from PIL import Image, ImageDraw
+    l, r = TIP_NECK.get(view, (-30, 34))
+    base = [up.P(x, y) for x in np.linspace(l, r, 7) for y in (-20.0, 6.0)]
+    v, zc, rx, rz = TIP_NECK_TOP
+    yaw = TH.YAW.get(hv, 0)
+    hy = -150.0 + sp['head_dy']
+    top_y = hy - 72 + 10 * (sp.get('down', 0.0) - sp.get('down_tip', 0.0))
+    cx = sp.get('head_dx', 0.0) + sp.get('turn', 0.0) * 12
+    tops = []
+    for a in np.linspace(0, 2 * math.pi, 24, endpoint=False):
+        X, Y = TH.tip_xy(yaw, sp.get('pitch3d', 0.0), rx * math.sin(a), v, zc + rz * math.cos(a))
+        tops.append(F.P(cx + X * TH.H, top_y + Y * TH.H))
+    pts = np.array(base + tops, float)
+    import cv2
+    hull = cv2.convexHull(pts.astype(np.float32))[:, 0, :]
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    lp = B.Pen(lay, _Px(up.s))
+    lp.poly([tuple(q) for q in hull], sp.get('neck_c', sp['skin']), INK, 2.6)
+    now, was = np.asarray(img), np.asarray(before)
+    clothes = np.any(now != was, axis=-1)          # what the body painted since: the clothes stay over the neck
+    a_ = np.asarray(lay)[..., 3].copy()
+    a_[clothes] = 0
+    lay.putalpha(Image.fromarray(a_))
+    img.alpha_composite(lay)
+
+
+class _Shifted:
+    """A frame moved on screen by (dx, dy) pixels."""
+    def __init__(self, L, d):
+        self.L, self.d, self.cam, self.s, self.flip = L, d, L.cam, L.s, getattr(L, 'flip', 1)
+
+    def P(self, x, y):
+        q = self.L.P(x, y)
+        return (q[0] + self.d[0], q[1] + self.d[1])
+
+    def S(self, v):
+        return self.L.S(v)
+
+
 def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     import limbs
     limbs.NEXT[0] += 1                            # a new drawing: his arms join only the body drawn now (rule 81)
@@ -491,6 +578,11 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     under = [] if held_behind or not rear else [d for d in j.get('props', []) if getattr(d, 'rear_under', False)]
     for draw in under:
         draw(p, j2)
+    hv0 = VIEWS[snap(head_yaw)[0]] if head_yaw is not None else view
+    tip_neck = None
+    if _tips(j, sp, sp_draw, hv0) and not solid_whole and img.mode == 'RGBA':   # a 3D-tipped head brings its own
+        tip_neck = img.copy()                     # neck (drawn with the head; the clothes drawn now stay over it)
+        sp_draw['neck_off'] = True
     if solid_whole:
         pass                                      # the solid body is the torso (solid_seat.draw, with its hands)
     elif view == 'front':
@@ -581,10 +673,17 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     roll, nod = roll + j.get('head_roll', 0.0), nod + j.get('nod', 0.0)
     if roll:                                      # tipped sideways about the top of the neck
         up_head = Rolled(up_head, roll, (hdx, -50.0 + sp_draw['head_dy']))
-    if nod:                                       # a nod turns the head about the top of the neck, chin down and in,
+    tip = _tips(j, sp, sp_draw, hv)
+    if tip:                                       # Huang-derful note 32 (Sam's Y, 5 Dec): the head TIPS in 3D (the
+        up_head = _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean, nod, roll, j, view)
+        sp_draw['down'] = sp_draw.get('down', 0.0) + 0.35 * nod   # solid head, turnhead.TurnFace pitch): the trunk's
+        sp_draw['down_tip'] = 0.35 * nod          # lean and the nod both turn it about the top of the neck; nothing flat
+    elif nod:                                     # a nod turns the head about the top of the neck, chin down and in,
         c, fw, fh = face_box(img, up_head, sp_draw, t, hv, hdx, -150.0 + sp_draw['head_dy'])   # never slides it
         up_head = Pitched(up_head, NOD_DEG * nod, c, fw, fh, hv)                                # (note 26)
         sp_draw['down'] = sp_draw.get('down', 0.0) + 0.35 * nod
+    if tip and tip_neck is not None:
+        _tipped_neck(img, tip_neck, up, up_head, sp_draw, hv, view, head_mirror != mirror)
     head_pen = Eyes(B.Pen(img, up_head))
     # what was drawn, for the facing check (Sam, 24 Oct): the head never turned past the shoulder, and seen from behind
     # nothing he holds out in front of him is drawn over his back
@@ -623,7 +722,10 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         d = np.abs(np.asarray(img.crop(hair_box), np.int16) - np.asarray(hair_was, np.int16)).max(-1) > 0
         head_paint = d if d.any() else None
     j2['_drawn']['eyes'] = head_pen.found         # each eye's white and pupil on screen, for the look check (rule 43)
-    j2['_drawn']['head_at'] = tuple(up_head.P(hdx, -150.0 + sp_draw.get('head_dy', 0.0)))   # mid-face on screen,
+    j2['_drawn']['head_at'] = tuple(up_head.P(*(sp_draw['_tf'].at(0.0, 0.42) if tip and '_tf' in sp_draw else
+                                                (hdx, -150.0 + sp_draw.get('head_dy', 0.0)))))   # mid-face on screen,
+    if tip and '_tf' in sp_draw:
+        j2['_drawn']['tip'] = dict(pitch=sp_draw.get('pitch3d', 0.0), frame=up_head, tf=sp_draw['_tf'])
     #                                              after lean, roll and nod (movesize.py: does a named nod read?)
     j2['_drawn']['mouth'] = head_pen.mouth_seen(sp_draw, hv)   # rule 13
     j2['_drawn']['head_mirror'] = head_mirror

@@ -65,10 +65,14 @@ class TurnFace:
     'sockets': how far the eyes sit back from the face's surface; 'bottom': the lowest row (the chin with its beard);
     'hair_top' (hair): no hair above this row (a bald pate), 'hair_front' the angle the hair starts round from the face."""
 
-    def __init__(self, hx, hy, yaw, L, prof, widths, down=0.0, turn=0.0):
+    def __init__(self, hx, hy, yaw, L, prof, widths, down=0.0, turn=0.0, pitch=None):
         self.cx, self.top = hx + turn * 12, hy - 72 + 10 * down
         self.hx, self.tq, self.L, self.prof = hx, 0.0, L, prof
         self.th = math.radians(yaw)
+        self.tipped = pitch is not None            # the head drawn as a solid that tips (note 32), even at 0 (no pop)
+        self.pt = math.radians(pitch or 0.0)       # the head tipped in 3D (chin down: +) about the top of the neck
+        self.pc, self.ps = math.cos(self.pt), math.sin(self.pt)   # (TIP_PIVOT; 0: every old head exactly as before)
+        self._most = None
         self.three = abs(yaw) < 60                 # the three-quarter front: a flat face plan (PLAN3)
         self.c, self.s = math.cos(self.th), math.sin(self.th)
         self.widths = widths
@@ -117,6 +121,97 @@ class TurnFace:
 
     def view(self, x, z):
         return x * self.c + z * self.s, -x * self.s + z * self.c
+
+    # ---- the head tipped down and up in 3D (Huang-derful note 32, Sam's Y, 5 Dec: the kit learns a head that tips;
+    # learnt from photos, notes/learn/head-tip). Untipped (pt 0) these give exactly view()'s numbers.
+    def screen3(self, x, v, z):
+        """Head point (x across, v down, z to the face; face heights) to (X across, Y down, Z toward us): tipped
+        about TIP_PIVOT, then turned by the yaw. Untipped: view(x, z) with v as it is."""
+        if not self.pt:
+            X, Z = self.view(x, z)
+            return X, v, Z
+        dv, dz = v - TIP_PIVOT[0], z - TIP_PIVOT[1]
+        v2 = TIP_PIVOT[0] + dv * self.pc + dz * self.ps
+        z2 = TIP_PIVOT[1] + dz * self.pc - dv * self.ps
+        X, Z = self.view(x, z2)
+        return X, v2, Z
+
+    def dir3(self, x, v, z):
+        """A direction (no pivot) tipped and turned as screen3 turns points."""
+        v2, z2 = v * self.pc + z * self.ps, z * self.pc - v * self.ps
+        X, Z = self.view(x, z2)
+        return X, v2, Z
+
+    def to_head(self, X, Y, Z):
+        """A screen-space direction back into the head's own frame (a light fixed in the world, seen by a tipped head)."""
+        x, z2 = X * self.c - Z * self.s, X * self.s + Z * self.c
+        return x, Y * self.pc - z2 * self.ps, z2 * self.pc + Y * self.ps
+
+    def surf(self, psi, v):
+        """The skull's point and outward normal at ring angle psi, row v (head frame)."""
+        e, ev = 0.5, 0.004
+        def S(p_, v_):
+            x, z = self.ring(p_, v_)
+            return np.array([float(x), v_, float(z)])
+        P0 = S(psi, v)
+        dp = S(psi + e, v) - S(psi - e, v)
+        dv = S(psi, min(v + ev, self.v1)) - S(psi, max(v - ev, self.v0))
+        n = np.cross(dv, dp)
+        if n @ np.array([P0[0], 0.0, P0[2] - 0.1]) < 0:
+            n = -n
+        return P0, n / (np.linalg.norm(n) or 1.0)
+
+    def facing(self, psi, v):
+        """How square-on the skull is to us at (psi, v) once tipped and turned: 1 facing us, 0 edge on, < 0 away."""
+        _, n = self.surf(psi, v)
+        return float(self.dir3(n[0], n[1], n[2])[2])
+
+    def hidden_by_tip(self, u, v, least):
+        """True when tipping has turned (u, v) away from us: it faces us less than `least` AND less than it did
+        untipped (side on, the face's middle line is edge on either way and stays drawn)."""
+        p_, vv = self.psi(u, v), min(max(v, self.v0), self.v1)
+        _, n = self.surf(p_, vv)
+        now = float(self.dir3(n[0], n[1], n[2])[2])
+        was = float(self.view(n[0], n[2])[1])
+        return now < least and now < was - 0.1
+
+    def most(self):
+        """(psi, v) of the point facing us most (the tipped head's middle as we see it)."""
+        if self._most is None:
+            best = (-9.0, 0.0, 0.4)
+            for v in np.linspace(self.v0 + 0.03, self.v1 - 0.03, 16):
+                for p_ in range(-180, 180, 10):
+                    q = self.facing(p_, v)
+                    if q > best[0]:
+                        best = (q, float(p_), float(v))
+            self._most = best[1:]
+        return self._most
+
+    def hold3(self, psi, v):
+        """A tipped head's point kept on the side we see: as it is if it faces us, else moved towards the middle
+        as we see it until it stands on the edge (a chin tipped under the head sits on its outline, never drawn
+        through the skull: the turned head's hold, in two directions)."""
+        if self.facing(psi, v) >= 0.0:
+            return psi, v
+        mp, mv = self.most()
+        d = (psi - mp + 180) % 360 - 180
+        lo, hi = 0.0, 1.0                          # hi: the point itself (away); lo: the middle (facing)
+        for _ in range(18):
+            m = (lo + hi) / 2
+            if self.facing(mp + d * m, mv + (v - mv) * m) >= 0.0:
+                lo = m
+            else:
+                hi = m
+        return mp + d * lo, mv + (v - mv) * lo
+
+    def local(self, u, v):
+        """How a small flat design drawn at (u, v) is carried on screen by the tipped head: the screen steps (2x2,
+        columns: a step across, a step down; 1 = as drawn flat) and whether that point faces us (facing)."""
+        e = 0.01
+        a = np.array(self.at(u, v, clamp=False))
+        bx = (np.array(self.at(u + e, v, clamp=False)) - a) / (e * H)
+        by = (np.array(self.at(u, v + e, clamp=False)) - a) / (e * H)
+        return np.c_[bx, by], self.facing(self.psi(u, v), v)
 
     def visible(self, v):
         """The arc of the ring at v that faces the camera (psi from, to; it may run past +-180 round the back)."""
@@ -174,6 +269,8 @@ class TurnFace:
 
     def at(self, u, v, dz=0.0, clamp=True):
         """Screen point of front-design (u, v), lifted dz off the surface (a nose, a wing of the nostril)."""
+        if self.tipped:
+            return self._at3(u, v, dz, clamp)
         p0 = p = self.psi(u, v)
         if clamp:
             p0 = p = self.hold(p, v)
@@ -181,6 +278,17 @@ class TurnFace:
         z = float(z) + (self.recess(u, v) + dz if abs(p - p0) < 3.0 else 0.0)   # held on the edge: no lift
         X, _ = self.view(float(x), z)
         return (self.cx + X * H, self.top + (v + self.jaw_dy(u, v)) * H)
+
+    def _at3(self, u, v, dz, clamp):
+        """at() on a tipped head."""
+        p = self.psi(u, v)
+        vv = min(max(v, self.v0), self.v1)
+        p2, v2 = self.hold3(p, vv) if clamp else (p, vv)
+        held = abs(p2 - p) > 3.0 or abs(v2 - vv) > 0.01
+        x, z = self.ring(p2, v2)
+        z = float(z) + (0.0 if held else self.recess(u, v) + dz)
+        X, Y, _ = self.screen3(float(x), v2 + (v - vv if not held else 0.0) + self.jaw_dy(u, v), z)
+        return (self.cx + X * H, self.top + Y * H)
 
     jaw = None          # acting chat 5: faces.Jaw, the dropped jaw (set by draw for a kit face that opens its mouth)
 
@@ -200,6 +308,8 @@ class TurnFace:
 
     def k(self, u, v):
         """How square-on the face is to us at (u, v): 1 facing us, 0 edge on, < 0 turned away (the far side)."""
+        if self.tipped:
+            return self.facing(self.psi(u, v), min(max(v, self.v0), self.v1))
         p = self.psi(u, v)
         lo, hi = self.visible(v)
         p = next((q for q in (p, p - 360, p + 360) if lo - 1 <= q <= hi + 1), p)
@@ -233,10 +343,38 @@ def squashed(p, cx, k):
         base.cam = cam
 
 
+@contextmanager
+def carried(p, c, J):
+    """Draw a screen-space feature (an eye, an ear) at c carried by a tipped head: its pen's camera maps each
+    point's offset from c through J (2x2, columns: a step across, a step down), so it foreshortens and turns with the
+    head (squashed's two-way form)."""
+    base = p.pen if hasattr(p, 'pen') else p
+    cam = base.cam
+    cx, cy = c
+
+    class Cr:
+        s, flip = cam.s, getattr(cam, 'flip', 1)
+
+        def P(self, x, y):
+            dx, dy = x - cx, y - cy
+            return cam.P(cx + J[0, 0] * dx + J[0, 1] * dy, cy + J[1, 0] * dx + J[1, 1] * dy)
+
+        def S(self, v):
+            return cam.S(v)
+
+    base.cam = Cr()
+    try:
+        yield p
+    finally:
+        base.cam = cam
+
+
 # ------------------------------------------------------------------------------------------------ outline
 def silhouette(f, step=0.01):
     """The head's outline from the rings: the far edge top to bottom, the bottom row, the near edge back up.
     Returns [(x, y, v, part)] in head units; part is 'far', 'bottom' or 'near'."""
+    if f.tipped:
+        return silhouette3(f)
     vs = np.arange(f.v0, f.v1 + 1e-9, step)
     ps = np.linspace(-180, 180, 361)
     far, near = [], []
@@ -251,6 +389,59 @@ def silhouette(f, step=0.01):
            for t in np.linspace(0, 1, 12)[1:-1]]
     sil = far + bot + near[::-1]
     return _smoothed(sil, f) if f.three else sil
+
+
+TIP_PIVOT = (0.85, -0.15)   # (v, z) the tipped head turns about: behind and below the ear, the top of the neck
+#                             (photos, notes/learn/head-tip: tipped about 33 degrees down the ear rose 0.26 face heights
+#                             over the eyes; up about 40 it fell 0.4 under them; this pivot gives 0.26 and 0.36)
+
+
+TIP_HIDE = (0.12, 0.3)   # a tipped head's nose / mouth drawn while the face there faces us more than this
+
+
+def tip_xy(yaw, pitch, x, v, z):
+    """Where head point (x, v, z) lands (X, Y in face heights) on a head turned `yaw` and tipped `pitch` degrees."""
+    pt, th = math.radians(pitch), math.radians(yaw)
+    dv, dz = v - TIP_PIVOT[0], z - TIP_PIVOT[1]
+    v2 = TIP_PIVOT[0] + dv * math.cos(pt) + dz * math.sin(pt)
+    z2 = TIP_PIVOT[1] + dz * math.cos(pt) - dv * math.sin(pt)
+    return x * math.cos(th) + z2 * math.sin(th), v2
+
+
+def silhouette3(f, ppu=3.0):
+    """A tipped head's outline: every patch of the skull (and the cap under the chin) laid on a grid, filled, and
+    its outer edge traced (rows no longer run level across the picture, so the widest point row by row is not the
+    outline). [(x, y, v, part)] as silhouette()."""
+    ps = np.arange(-180, 181, 4.0)
+    vs = np.arange(f.v0, f.v1 + 1e-9, 0.02)
+    G = np.zeros((len(vs) + 1, len(ps), 3))
+    for i, v in enumerate(vs):
+        x, z = f.ring(ps, v)
+        G[i] = np.c_[x, np.full(len(ps), v), z]
+    c = G[len(vs) - 1].mean(0)                    # the cap under the chin, closed to its middle
+    G[-1] = c + (G[len(vs) - 1] - c) * 0.01
+    X, Y, _ = f.screen3(G[..., 0], G[..., 1], G[..., 2])
+    jd = np.array([[f.jaw_dy(0, v, p_) for p_ in ps] for v in list(vs) + [vs[-1]]])
+    sx, sy = f.cx + X * H, f.top + (Y + jd) * H
+    x0, y0 = sx.min() - 4, sy.min() - 4
+    w, h = int((sx.max() - x0 + 8) * ppu) + 1, int((sy.max() - y0 + 8) * ppu) + 1
+    m = np.zeros((h, w), np.uint8)
+    q = np.stack([(sx - x0) * ppu, (sy - y0) * ppu], -1)
+    quads = [np.round(np.array([q[i, j], q[i, j + 1], q[i + 1, j + 1], q[i + 1, j]])).astype(np.int32)
+             for i in range(q.shape[0] - 1) for j in range(q.shape[1] - 1)]
+    cv2.fillPoly(m, quads, 255)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cc = max(cs, key=cv2.contourArea)[:, 0, :].astype(float)
+    xs, ys = cc[:, 0] / ppu + x0, cc[:, 1] / ppu + y0
+    flat = np.c_[sx.ravel(), sy.ravel()]
+    vv = np.repeat(list(vs) + [vs[-1]], len(ps))
+    mid = sx.mean()
+    out = []
+    for x, y in zip(xs, ys):
+        k = int(np.argmin((flat[:, 0] - x) ** 2 + (flat[:, 1] - y) ** 2))
+        v = float(vv[k])
+        out.append((float(x), float(y), v, 'bottom' if v > f.v1 - 0.03 else ('far' if x > mid else 'near')))
+    return _smoothed(out, f, sigma=0.02)
 
 
 CHEEK_ABOVE, CHEEK_BELOW = 0.12, 0.07   # the swell's reach above and below its peak (face heights)
@@ -392,10 +583,25 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
 def ear(p, f, skin, v=0.42, deg=-91):
     """The near ear, on the side of the head (the far ear is hidden from 30 degrees round)."""
     x, z = f.ring(deg, v)
+    if f.tipped:                                       # tipped: the ear rides the side of the head, turned with it
+        X, Y, Z = f.screen3(float(x), v, float(z))
+        if Z < -0.05:
+            return
+        ex, ey = f.cx + X * H, f.top + Y * H
+        _, Y2, _ = f.screen3(float(x), v + 0.1, float(z))
+        X2 = f.screen3(float(x), v + 0.1, float(z))[0]
+        a = math.atan2(-(X2 - X), Y2 - Y)
+        J = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+        with carried(p, (ex, ey), J):
+            return _ear_at(p, f, skin, ex, ey, deg)
     X, Z = f.view(float(x), float(z))
     if Z < -0.05:
         return
     ex, ey = f.cx + X * H, f.top + v * H
+    return _ear_at(p, f, skin, ex, ey, deg)
+
+
+def _ear_at(p, f, skin, ex, ey, deg):
     face = max(0.45, abs(math.sin(math.radians(deg)) * f.s - math.cos(math.radians(deg)) * 0))   # side on: full
     rx, ry = 11 + 8 * face, 24
     p.poly(oval(ex, ey, rx, ry, 20), skin, INK, 2.4)
@@ -741,7 +947,9 @@ def draw(img, p, sp, t, view, hx, hy):
     P = PEOPLE[sp['who']]
     L, prof, widths = P.build(sp)
     SEEN.append((P.who, view))
-    f = TurnFace(hx, hy, YAW[view], L, prof, widths, sp.get('down', 0.0), sp.get('turn', 0.0))
+    f = TurnFace(hx, hy, YAW.get(view, 0), L, prof, widths, sp.get('down', 0.0) - sp.get('down_tip', 0.0),
+                 sp.get('turn', 0.0), sp.get('pitch3d'))
+    sp['_tf'] = f                                             # what is worn on the head (a hat) rides this frame
     if sp.get('jaw', 0.0) > 0 and getattr(P, 'open_jaw', False) and view not in ('three_back', 'back'):
         import faces as FA                                    # acting chat 5: the dropped jaw (a kit face's own mouth
         f.jaw = FA.Jaw(L, sp, max(mouth_frame(f, L, sp.get('corners', 0.0))[1]['mw'], OPEN_MW * L['mw']))   # draws
@@ -761,7 +969,9 @@ def draw(img, p, sp, t, view, hx, hy):
     if view not in ('three_back', 'back'):
         eyes(p, f, L, st, P.iris, skin, hood=P.hood and not sp.get('blink'))
         brows(p, f, L, P.brow_c, raise_, frown, P.brow_thick, getattr(P, 'acting', False))
-        nose(p, f, L, skin, prof)
+        if not f.tipped or not f.hidden_by_tip(0.0, L['nose_y'], TIP_HIDE[0]):   # tipped far down, the nose and mouth go under the
+            nose(p, f, L, skin, prof)                        # head (seen edge on, they folded: note 32)
+    if view not in ('three_back', 'back') and (not f.tipped or not f.hidden_by_tip(0.0, L['lip13'], TIP_HIDE[1])):
         fm, Lm = mouth_frame(f, L, sp.get('corners', 0.0))   # the CLOSED lips on the teeth's arch (Sam 29 Nov, note 1: "specifically
         mouth(p, f, L, sp, P.lip_c, lambda: P.mouth(p, fm, Lm, sp, fx, my))   # the mouths when they're closed";
         #                                       the talking shapes "look fine, you don't need to change that")
@@ -785,8 +995,8 @@ def install(V):
 
     def head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
         who = sp.get('who')
-        if view in YAW and who in PEOPLE:
-            return draw(img, p, sp, t, view, hx, hy)
+        if (view in YAW or (view == 'front' and sp.get('pitch3d') is not None)) and who in PEOPLE:   # a tipped head is the
+            return draw(img, p, sp, t, view, hx, hy)                                       # 3D head from the front too
         if view in YAW and who:
             import faces as FA
             if who in FA.MEASURED:
@@ -816,7 +1026,13 @@ def eyes(p, f, L, st, iris, skin, hood=False):
             continue
         k = max(k, 0.55) if sgn < 0 else max(k, KMIN if f.three else 0.0)  # an eye is a ball: from the side it still shows
         ex, ey = f(u, L['eye_y'])
-        with squashed(p, ex, k):
+        if f.tipped:                                    # tipped: carried across AND down (foreshortened as it tips)
+            J, _ = f.local(u, L['eye_y'])
+            n0 = float(np.hypot(*J[:, 0])) or 1.0
+            J = np.c_[J[:, 0] * max(1.0, k / n0) if n0 < k else J[:, 0], J[:, 1]]
+            J = np.c_[J[:, 0], J[:, 1] * max(1.0, 0.35 / max(float(np.hypot(*J[:, 1])), 1e-6))]   # never a slit
+        ctx = carried(p, (ex, ey), J) if f.tipped else squashed(p, ex, k)
+        with ctx:
             FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=st.get('iris_r', 0.95) / kw,
                    pupil_r=st.get('pupil_r', 0.42) / kw)      # a person's own eye (st iris_r: acting chat 6)
             if hood:
@@ -921,7 +1137,10 @@ def mouth(p, f, L, sp, lip_c, rest):
         import mouths
         u = -L['mw'] * 0.22 * f.s                             # the mouth's middle, nearer the corner we see
         cx, my2 = f(u, L['lip13'])
-        with squashed(p, cx, max(0.4, f.k(u, L['lip13']))):
+        if f.tipped:                                              # tipped: carried across and down (note 32)
+            J, _ = f.local(u, L['lip13'])
+            J = np.c_[J[:, 0] * max(1.0, 0.4 / max(float(np.hypot(*J[:, 0])), 1e-6)), J[:, 1]]
+        with (carried(p, (cx, my2), J) if f.tipped else squashed(p, cx, max(0.4, f.k(u, L['lip13'])))):
             mouths.draw(p, dict(sp, lips=True, lip_c=lip_c), cx, my2 - 6, m[2:])
         return True
     rest()
