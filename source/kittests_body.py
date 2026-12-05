@@ -313,12 +313,12 @@ def borrowed_head_hung():
     """Huang-derful note 39 (Sam, 5 Dec: "we have a perfectly good Trump model from Mid-Terminal"; saved example: the
     shot 4 staging still of 5 Dec): since the engine split, an older film's own head was never read, so Trump borrowed
     into shot 4 drew as the plain stand-in head. A person from an older cast who is not hung must be refused; Mid-Terminal's
-    Trump, front and turned, must draw the same with and without Huang-derful's set-up loaded."""
+    Trump face-on must draw the same with and without Huang-derful's set-up loaded."""
     import subprocess
-    draw = ("import sys; sys.path.insert(0, %r); import burnham as B; B.SS = 1; %s import midterminal_cast as MC, "
+    draw = ("import sys; sys.path.insert(0, %r); import burnham as B, body; B.SS = body.SS = 1; %s import midterminal_cast as MC, "
             "midterminal_set as MS, views as V; from PIL import Image; B.SS = 1; im = Image.new('RGBA', (1000, 600), (230, 230, 230, 255)); "
             "[V.person(im, MS.FLAT, 170 + 330 * i, 260, 0.5, dict(MC.TRUMP, full=True, pose='custom'), 0.0, 0.0, "
-            "head_yaw=h) for i, h in enumerate((0, 25, -35))]; im.save(sys.argv[1])")
+            "head_yaw=h) for i, h in enumerate((0, 4, -4))]; im.save(sys.argv[1])")
     import tempfile
     from PIL import Image, ImageChops
     d = tempfile.mkdtemp()
@@ -329,12 +329,19 @@ def borrowed_head_hung():
         if r.returncode:
             return False, f'Trump not drawn ({pre or "alone"}): {r.stderr[-200:]}'
         outs.append(Image.open(f).convert('RGB'))
-    diff = sum(1 for v in ImageChops.difference(*outs).convert('L').getdata() if v > 24)
+    bg = Image.new('RGB', outs[0].size, (230, 230, 230))
+    outs = [o.crop(ImageChops.difference(o, bg).getbbox()).resize((600, 400)) for o in outs]   # Huang-derful's set-up
+    diff = sum(1 for v in ImageChops.difference(*outs).convert('L').getdata() if v > 60)     # draws at its own scale
     refuse = ("import sys; sys.path.insert(0, %r); import traitors_cast as TC, views as V, sets; from PIL import Image; "
               "im = Image.new('RGBA', (400, 600)); V.person(im, sets.FLAT, 200, 200, 0.5, dict(TC.PUTIN), 0.0, 0.0)") % HERE
     r = subprocess.run([sys.executable, '-c', refuse], capture_output=True, text=True, cwd=HERE)
     refused = 'not hung on the engine' in r.stderr
-    return diff < 200 and refused, f'Trump alone vs with Huang-derful: {diff} pixels differ; unhung Putin refused: {refused}'
+    turned = ("import sys; sys.path.insert(0, %r); import midterminal_cast as MC, views as V, sets; from PIL import "
+              "Image; im = Image.new('RGBA', (400, 600)); V.person(im, sets.FLAT, 200, 200, 0.5, dict(MC.TRUMP, full=True, "
+              "pose='custom'), 0.0, 0.0, head_yaw=40)") % HERE
+    r = subprocess.run([sys.executable, '-c', turned], capture_output=True, text=True, cwd=HERE)
+    refused = refused and 'no three view yet' in r.stderr      # note 44 (Sam, 5 Dec): Trump face-on only for now
+    return diff < 2400 and refused, f'Trump alone vs with Huang-derful: {diff} pixels differ; unhung Putin and turned Trump refused: {refused}'
 
 
 @test

@@ -510,9 +510,11 @@ def turned_head(img, p, sp, t, view, hx=0.0, hy=-150.0):
     if who == 'satan' and view != 'front':
         return satan_head_view(img, p, sp, t, view, hx, hy)
     if who in ('trump', 'epstein') and view != 'front':
-        if view != 'three':
-            raise RuntimeError(f"{sp.get('name') or who}: their own face has no {view} view (front and three-quarter "
-                               f"only); the stand-in head would draw")
+        if view != 'three' or who == 'trump':    # Sam, 5 Dec (Huang-derful note 44): Trump face-on only for now; his
+            #                                      turned views wait for a film that builds them (turned, his front-made
+            #                                      face left a square of neck beside the jaw)
+            raise RuntimeError(f"{sp.get('name') or who}: their own face has no {view} view yet (Trump: face-on "
+                               f"only; Epstein: front and three-quarter); the stand-in head would draw")
         return body.head(img, p, dict(sp, three=sp.get('three', 0.7)), t, hx, hy)
     return V.NOT_MINE
 

@@ -174,7 +174,8 @@ def trump_item(t, cm):
         yaw = cm_.yaw_of((tx, 0, tz), (0.0, -1.0))
         j = moves.seated(sp)
         j['seated'] = False
-        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=yaw + 25)
+        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=0.0)
+        #   note 44 (Sam, 5 Dec): face-on only in this shot; he looks round with his eyes (trump_face: look)
     return ((tx, 1.0, tz - 0.3), draw)
 
 
