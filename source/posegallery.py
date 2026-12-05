@@ -51,7 +51,7 @@ import figure as F           # noqa: E402
 import views as V            # noqa: E402
 from ink import INK           # noqa: E402
 
-MODEL = dict(name='Model', skin=(236, 196, 166), hair='crop', hair_c=(84, 62, 44), jacket=(64, 92, 132),
+MODEL = dict(name='Model', stand_in=True, skin=(236, 196, 166), hair='crop', hair_c=(84, 62, 44), jacket=(64, 92, 132),
              sleeve=(64, 92, 132), trousers=(52, 54, 62), shoe=(30, 28, 30), hw=70, hh=90, jaw='round')
 VIEWS = [(0, 'front'), (45, 'three-quarter'), (90, 'side'), (135, 'three-quarter back'), (180, 'behind'),
          (-45, 'mirrored')]   # facing left (Job G: 9 of Sam's 60 body notes came from turned or mirrored views)

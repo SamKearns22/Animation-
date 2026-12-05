@@ -1,0 +1,15 @@
+{
+ "kind": "checked",
+ "parts": [
+  [
+   "huangderful_s4",
+   23.6,
+   27.5,
+   "full"
+  ]
+ ],
+ "faults": [],
+ "untested": [],
+ "limits": [],
+ "sha1": "a44fa521f54b8031bf7f9f4afec12e17c84339ed"
+}

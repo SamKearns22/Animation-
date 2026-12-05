@@ -63,7 +63,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 414: `people_at` Where everyone stands at t (for the clip check): name, x, z.
 - 421: `clip_check` 
 
-## huangderful_s2.py (505 lines)
+## huangderful_s2.py (514 lines)
 - 32: HERE (data)
 - 42: STRUT (data)
 - 43: BEAT (data)
@@ -99,42 +99,57 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 270: `staff` 
 - 304: ARC (data)
 - 305: LENS (data)
-- 306: F0 (data)
-- 309: AH (data)
-- 312: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
-- 320: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
-- 338: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
-- 355: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
-- 402: _CHECK_B (data)
-- 403: HANDS (data)
-- 404: FRAMES (data)
-- 407: `hook` 
-- 460: `people_at` 
-- 471: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
-- 480: SING (data)
-- 483: `_paper` 
-- 489: `render_one` 
+- 307: F0 (data)
+- 310: AH (data)
+- 313: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
+- 321: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
+- 339: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
+- 364: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
+- 411: _CHECK_B (data)
+- 412: HANDS (data)
+- 413: FRAMES (data)
+- 416: `hook` 
+- 469: `people_at` 
+- 480: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
+- 489: SING (data)
+- 492: `_paper` 
+- 498: `render_one` 
 
-## huangderful_s4.py (218 lines)
+## huangderful_s4.py (375 lines)
 - 26: HERE (data)
-- 38: V (data)
-- 40: M (data)
-- 43: NOTE (data)
-- 45: BAND (data)
-- 50: CASH (data)
-- 63: `cash_parts` A stack of banded bundles: one block (green notes, the long sides showing the bundles' edges) with each
-- 106: `cash_items` 
-- 116: FRONT_Z (data)
-- 117: WEST_X (data)
-- 118: JENSEN (data)
-- 123: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
-- 132: DESK_BOX (data)
-- 135: `jensen_item` 
-- 158: `trump_face` Awe, wonder and Christmas joy, looking round at the cash; then (26.4 s on) his loving look at Jensen.
-- 163: `trump_item` 
-- 183: CAM4 (data)
-- 187: `cam4` 
-- 191: `frame` 
+- 39: V (data)
+- 41: M (data)
+- 44: NOTE (data)
+- 46: BAND (data)
+- 47: BAND_D (data)
+- 53: CASH (data)
+- 66: `cash_parts` A stack of banded bundles (note 42, Sam, 5 Dec: "a bit more visual detail into the stacks of money ... They're
+- 89: `_bundle_col` One column of n bundles lying flat (the long side along x), its base centre (ox, oz) in the stack's frame.
+- 136: `cash_foot` The stack's four corners on the plan (x, z).
+- 143: `cash_items` 
+- 155: FRONT_Z (data)
+- 156: WEST_X (data)
+- 157: JENSEN (data)
+- 162: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
+- 171: DESK_BOX (data)
+- 174: `jensen_item` 
+- 199: `_ease` 
+- 204: `_sweep` A value eased between (time, value) keys.
+- 214: LOOK (data)
+- 220: FACE_KEYS (data)
+- 229: `trump_face` Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
+- 242: `trump_joints` Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
+- 255: `trump_item` 
+- 273: `trump_arms_item` Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
+- 311: CAM4 (data)
+- 315: `cam4` 
+- 319: `frame` 
+- 339: `picture` The frame as the clipping check (cover.py) and the send step read it.
+- 344: SHOTS (data)
+- 345: FPS (data)
+- 346: DUR (data)
+- 347: CLIP_SPAN (data)
+- 350: `render_one` 
 
 ## huangderful-people.txt (11 people; a note on a person changes their lines)
 - 3: huang (Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad): head: house huang, hair back, look detail; outfit: jumper , shirt , no tie; extras: leather; trousers: ; shoes: ; body: , man
@@ -149,4 +164,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 80: whitcombe (Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers): body: , woman, build woman; skin: hair: bob, ; face: face_wide , chin_long , nose_long ; eyes: lips: brows: , width lashes; outfit: suit , shirt , no tie, trousers , shoes ; tailoring: shell, v_deep , lapel_w
 - 88: staff (NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return): crowd: staff; count: ; mix: santaclara; hats: ; + i; body (i): , man; , woman; , man; , man; , woman; , man; , woman; , man; , woman; , man; , woman; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie; jumper , shirt , no tie, sleeves short, trainers; jumper , shirt , no tie; suit , shirt , no tie, open collar; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie, trainers; suit , shirt , no tie, open collar; jumper , shirt , no tie, trainers; jumper , shirt , no tie, sleeves short; extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip;; hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ;
 
-(The shared code this film uses, 356 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 358 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)

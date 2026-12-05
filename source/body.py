@@ -570,7 +570,21 @@ def head(img, p, sp, t, hx, hy):
     f = HEADS.get(sp.get('who'))
     if f is None:
         borrowed_head_refused(sp)
+        stand_in_refused(sp)
     return f(img, p, sp, t, hx, hy) if f else tilted(plain_head)(img, p, sp, t, hx, hy)
+
+
+def stand_in_refused(sp, view='front'):
+    """Huang-derful note 40 (Sam, 5 Dec: "we don't create any characters with that old plain stand-in code anymore
+    ... I was hoping that the ability for you to even access that type of character creation had been removed and
+    archived"): the plain stand-in head (plain_head, views' plain_head_view) draws only a tool's own grey test
+    figure that says so (sp['stand_in'] = True). Any other person reaching it is refused: hang their own head (the
+    people kit: people.install; an older film's cast: traitors_cast.hang). Finished films draw from their saved
+    copies (freeze.py), so none needs it. Kittest stand_in_fenced."""
+    if not sp.get('stand_in'):
+        raise RuntimeError(f"{sp.get('name') or sp.get('who') or 'someone'} ({view}): would be drawn with the old "
+                           f"plain stand-in head (retired, Sam 5 Dec): give them their own head (people.install, or "
+                           f"traitors_cast.hang for an older film's cast)")
 
 
 def borrowed_head_refused(sp):

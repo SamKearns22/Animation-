@@ -161,7 +161,13 @@ def jensen(t):
             for sd, sg in (('L', 1), ('R', -1)):                    # legs split fore and aft, arms flung out
                 f = j['foot' + sd]
                 j['foot' + sd] = (f[0], f[1] - 90 * split, f[2] + sg * 260 * split)
-            _arms(j, sp, 150 - 20 * (1 - split), 125 + 15 * split, 345)
+            # arms fore and aft with the legs, as a leap reads from the side (note 49's round, 5 Dec: flung out to
+            # the sides, the near arm crossed his face once the closer lens of note 45 showed him big, 16.7-16.9 s)
+            for sd, fwd in (('R', 1), ('L', -1)):
+                sh = j['sh' + sd]
+                up = 120 if fwd > 0 else 60
+                A.arm_keys(j, sp, sd, 0.0, [(0.0, ((sh[0] + (40 if sd == 'R' else -40) * split, sh[1] - up * split
+                                                    + 150 * (1 - split), sh[2] + fwd * 300 * split), 'down', 'palm'))])
             face['brow_up'] = face.get('brow_up', 0.0) + 0.02
         else:                                                       # knees take the weight, then he rises
             k = math.sin(math.pi * min(1.0, (t - JUMP[1]) / 0.25))
@@ -302,7 +308,8 @@ def staff(i, t, B):
 
 # ---------------------------------------------------------------------------------------------- shot 3: the dancers
 ARC = [(-1.75, 2.0), (-1.15, 2.6), (-0.55, 3.2), (0.55, 3.2), (1.15, 2.6), (1.75, 2.0)]   # Sam's note 29: a chevron pointing at us
-LENS = {2: 2.2, 3: 1.4}      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
+LENS = {2: 3.2, 3: 1.4}   # shot 2: 2.2 -> 3.2 (note 45, Sam's pick 2, 5 Dec: "closer still")
+FOLLOW, AIM_Y, LEAD = 1.0, 0.85, -0.5   # note 45: how far shot 2's aim follows Jensen (0: the fixed keys as approved)      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
 F0 = NS.F
 
 
@@ -346,6 +353,14 @@ def cam_keys():
     shot2 = ([(0.0, (cx, 1.45, zs[0][1]))] + [(t, (cx, 1.45, z)) for t, z in zs] + [(40.0, (cx, 1.45, zs[-1][1]))],
              [(0.0, (tx, 1.05, zs[0][1] - 2.0))] + [(t, (tx, 1.05, z - 2.0)) for t, z in zs] +
              [(40.0, (tx, 1.05, zs[-1][1] - 2.0))])
+    if FOLLOW:                  # note 45 (Sam, 5 Dec: "zoom in a bit on Jensen during scene 2"): the longer lens keeps
+        aim = []                # him in the middle: the aim follows his path, smoothed over 0.8 s so it never jerks,
+        for k in range(int(T2 * 10), int(T3 * 10) + 1):                  # set a touch low so he stands above the words
+            t = k / 10.0
+            xs = [_path(t + d / 10.0) for d in range(-4, 5)]
+            x, z = sum(q[0] for q in xs) / len(xs), sum(q[1] for q in xs) / len(xs)
+            aim.append((t, (tx + (x - tx) * FOLLOW, AIM_Y, z - LEAD)))
+        shot2 = (shot2[0], [(0.0, aim[0][1])] + aim + [(40.0, aim[-1][1])])
     shot3 = ([(0.0, (0.0, 1.5, 7.4)), (T3, (0.0, 1.5, 7.4)), (END2, (0.0, 1.5, 6.6)), (40.0, (0.0, 1.5, 6.6))],
              [(0.0, (0.0, 1.05, 2.4)), (40.0, (0.0, 1.05, 2.4))])
     return shot2, shot3

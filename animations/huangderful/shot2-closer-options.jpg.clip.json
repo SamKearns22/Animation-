@@ -1,0 +1,17 @@
+{
+ "kind": "checked",
+ "parts": [
+  [
+   "huangderful_s2",
+   13.8,
+   20.6,
+   "feet"
+  ]
+ ],
+ "faults": [],
+ "untested": [],
+ "limits": [
+  "huangderful_s2 13.8-20.6 s: feet check only (people against scenery and each other); the full check cannot see this painter's drawing yet"
+ ],
+ "sha1": "52a2f2e8a8c948bd8e2082780546086cd33255b8"
+}
