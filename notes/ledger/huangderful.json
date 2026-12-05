@@ -6318,72 +6318,79 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.71,
+   "cost": 1.53,
    "src": "estimate",
    "sid": "session_01J1JB7XuT16jX9Shx4PMRpW",
-   "steps": 62,
-   "hist_k": 138,
+   "steps": 119,
+   "hist_k": 202,
    "kinds": {
-    "film-file search": 2.7,
-    "tool search": 32.6,
-    "renders": 1.6,
-    "pictures": 7.3,
-    "small shell commands (listing, moving, copying)": 0.9,
+    "film-file search": 4.4,
+    "tool search": 30.3,
+    "page.py": 0.3,
+    "renders": 2.4,
+    "pictures": 5.8,
+    "small shell commands (listing, moving, copying)": 0.6,
     "app tools (chats, files sent)": 0.6,
-    "running checks and tools": 0.9,
-    "Claude's words (thinking and writing)": 33.2,
-    "start-up reading": 18.2,
-    "messages and reminders": 2.0
+    "running checks and tools": 0.4,
+    "reading notes": 0.1,
+    "edit results": 1.1,
+    "Claude's words (thinking and writing)": 36.6,
+    "start-up reading": 15.2,
+    "messages and reminders": 2.1
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 42,
+    "film-file search": 10,
+    "tool search": 85,
     "whole-file .py read": 0,
-    "page.py": 0,
+    "page.py": 1,
     "routine": 0,
-    "renders": 3,
+    "renders": 6,
     "pictures": 9,
-    "other": 4
+    "other": 7
    },
    "split": {
-    "usd": 2.5994,
-    "total": 2.5994,
+    "usd": 5.585,
+    "total": 5.585,
     "floor_k": 42,
     "blocks": {
-     "new writes": 29.7,
-     "Claude's words": 27.1,
-     "start-up floor": 22.5,
-     "carried history": 20.8
+     "carried history": 33.1,
+     "Claude's words": 25.7,
+     "new writes": 23.0,
+     "start-up floor": 18.2
     },
     "origins": {
-     "Claude's words": 41.0,
-     "start-up floor": 22.5,
-     "result: tool search": 20.2,
-     "result: pictures": 10.3,
+     "Claude's words": 43.7,
+     "result: tool search": 22.1,
+     "start-up floor": 18.2,
+     "result: pictures": 8.5,
+     "result: film-file search": 3.2,
      "messages and reminders": 2.5,
-     "result: film-file search": 2.5,
-     "result: other": 0.8,
-     "result: renders": 0.2
+     "result: other": 1.1,
+     "Claude's edits": 0.3,
+     "result: renders": 0.2,
+     "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 22.5,
-     "reading kit code": 15.0,
-     "thinking": 14.5,
-     "writing code": 14.4,
-     "looking at pictures": 10.3,
-     "commands": 9.2,
-     "start-up and handover tools": 3.1,
-     "reading film code": 2.5,
-     "running checks and tools": 1.9,
-     "messages to Sam": 1.7,
-     "the app's notices and reminders": 1.6,
-     "writing notes": 1.2,
+     "start-up reading (rules, tools, first files)": 18.2,
+     "writing code": 17.6,
+     "reading kit code": 15.1,
+     "thinking": 13.2,
+     "commands": 10.2,
+     "looking at pictures": 8.5,
+     "start-up and handover tools": 2.4,
+     "running checks and tools": 2.2,
+     "reading film code": 1.8,
+     "messages to Sam": 1.8,
+     "renders": 1.7,
+     "the app's notices and reminders": 1.7,
+     "reading notes": 1.6,
+     "writing notes": 1.1,
      "app tools (chats, files sent)": 0.8,
-     "our hooks (start-up, checks after each step)": 0.6,
-     "background-job notices": 0.2,
-     "renders": 0.2,
-     "small shell commands (listing, moving, copying)": 0.2,
-     "reading notes": 0.1
+     "our hooks (start-up, checks after each step)": 0.5,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "reading guides": 0.5,
+     "background-job notices": 0.3,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -6395,68 +6402,70 @@
      [
       "source/midterminal.py",
       2.4,
-      0.0379
+      0.0621
      ],
      [
       "/tmp/claude-0/s/906890211265/scratchpad/cmp.png",
       1.6,
-      0.0278
+      0.0442
      ],
      [
       "/tmp/claude-0/s/906890211265/scratchpad/mtf.png",
       1.6,
-      0.0269
+      0.0433
      ],
      [
       "/tmp/claude-0/s/906890211265/scratchpad/cmp30.png",
       1.6,
-      0.0246
+      0.041
      ],
      [
       "source/people.py",
       1.4,
-      0.0242
+      0.0381
      ],
      [
       "source/traitors_cast.py",
       0.8,
-      0.012
+      0.0203
      ],
      [
       "source/burnham.py",
       0.7,
-      0.0108
+      0.0183
      ],
      [
       "source/huangderful_s4.py",
       0.5,
-      0.0088
+      0.0138
      ],
      [
       "source/huangderful.py",
       0.5,
-      0.0088
+      0.0138
      ],
      [
       "source/turnhead.py",
       0.5,
-      0.0077
+      0.0126
      ],
      [
       "source/midterminal_cast.py",
       0.5,
-      0.0069
+      0.0116
      ]
     ],
-    "base_pct": 17.9
+    "base_pct": 16.1
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 3
+     "before show": 6,
+     "miss": 2,
+     "after show": 2
     },
     "other": {
-     "other": 10,
+     "other": 15,
      "shared:handover.py": 1,
      "shared:people.py": 3,
      "shared:people_parts.py": 1,
@@ -6466,16 +6475,24 @@
      "shared:traitors_cast.py": 2,
      "shared:burnham.py": 3,
      "shared:freeze.py": 1,
-     "shared:body.py": 1,
+     "shared:body.py": 3,
      "shared:views.py": 1,
      "shared:views_d.py": 1,
-     "shared:kittests_body.py": 4,
-     "shared:kittests.py": 1,
-     "film notes": 1,
-     "shared:plainwords.py": 1
+     "shared:kittests_body.py": 7,
+     "shared:kittests.py": 2,
+     "film notes": 12,
+     "shared:plainwords.py": 1,
+     "shared:cover.py": 4,
+     "shared:humancheck.py": 1,
+     "shared:finish.py": 4,
+     "shared:staging.py": 1,
+     "shared:midterminal_set.py": 2,
+     "shared:sets.py": 1,
+     "shared:film_engine.py": 4,
+     "guides": 4
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -6881,6 +6898,456 @@
       "for b in claude/huangderful-next-section claude/create-claude-md-oe8z4g; do git ",
       "",
       1294
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      57
+     ],
+     [
+      63,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "Open rule requests",
+      "",
+      4552
+     ],
+     [
+      64,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "only need him front on",
+      "",
+      1
+     ],
+     [
+      65,
+      "film",
+      "before show",
+      "source/midterminal_cast.py source/huangderful_s4.py source/sets*.py",
+      "stand-in head would draw",
+      "",
+      932
+     ],
+     [
+      66,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_body.py'; s=open(p).read() old=\"head_yaw=h)",
+      "",
+      278
+     ],
+     [
+      67,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "fail\\|differ",
+      "",
+      158
+     ],
+     [
+      68,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "fail\\|pass\\|differ",
+      "",
+      158
+     ],
+     [
+      69,
+      "film",
+      "before show",
+      "source/huangderful.py source/sets.py",
+      "B_ *=\\|import.*as B_\\|\\.SS *=",
+      "",
+      301
+     ],
+     [
+      70,
+      "film",
+      "before show",
+      "source/huangderful.py source/body.py source/views*.py source/sets.py",
+      "B_",
+      "",
+      64
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "body.SS = 1",
+      "",
+      263
+     ],
+     [
+      73,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "send\\|deliver\\|finish",
+      "",
+      7377
+     ],
+     [
+      75,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "def sendgate\\|def _sendgate\\|sendgate",
+      "",
+      3833
+     ],
+     [
+      76,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/humancheck.py",
+      "clip\\|cover",
+      "",
+      1184
+     ],
+     [
+      77,
+      "other",
+      "shared:staging.py",
+      "source/staging.py source/film_engine.py",
+      "render_gate\\|def gate",
+      "",
+      2922
+     ],
+     [
+      78,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/clipcheck.py",
+      "^def record",
+      "",
+      2185
+     ],
+     [
+      79,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "^def picture_fn",
+      "",
+      741
+     ],
+     [
+      80,
+      "film",
+      "miss",
+      "source/huangderful_s4.py source/cover.py",
+      "python3 - <<'EOF' p='source/huangderful_s4.py'; s=open(p).read() old=\"\\n\\nif __n",
+      "",
+      285
+     ],
+     [
+      81,
+      "film",
+      "miss",
+      "source/huangderful_s4.py source/sets.py source/midterminal_set.py",
+      "draw_parts\\|def items\\|def render",
+      "",
+      7935
+     ],
+     [
+      82,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py source/cover.py",
+      "def new_film",
+      "",
+      3149
+     ],
+     [
+      83,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py source/sets.py",
+      "^VISITOR_CHAIRS\\|^DESK\\b\\|^DESK =\\|^DESK_CHAIR\\|^def credenza_parts\\|^def wood_c",
+      "",
+      1025
+     ],
+     [
+      84,
+      "other",
+      "shared:sets.py",
+      "source/sets.py source/midterminal_set.py",
+      "^import sets\\|as S\\b",
+      "",
+      265
+     ],
+     [
+      85,
+      "film",
+      "after show",
+      "source/huangderful_s4.py",
+      "s four corners on the plan (x, z).\"\"\"\n    w, d = NOTE[0] * across, NOTE[2] * dee",
+      "",
+      1088
+     ],
+     [
+      86,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import huangderful_s4 as H",
+      "",
+      639
+     ],
+     [
+      87,
+      "film",
+      "after show",
+      "source/huangderful_s4.py source/cover.py",
+      ", S.rest_faults(",
+      "",
+      1368
+     ],
+     [
+      88,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/humancheck.py source/film_engine.py source/preflight*.py",
+      "clipcheck\\|cover_faults",
+      "",
+      1526
+     ],
+     [
+      89,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "preflight\\|def render\\b\\|def render(",
+      "",
+      774
+     ],
+     [
+      90,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 110,135p source/film_engine.py; sed -n 300,334p source/film_engine.py",
+      "",
+      3965
+     ],
+     [
+      91,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "awk 'NR>=288 && NR<=470 && /return|os.replace|print\\(.*render|def /{print NR\": \"",
+      "",
+      386
+     ],
+     [
+      92,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 418,458p source/film_engine.py",
+      "",
+      2605
+     ],
+     [
+      93,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "humancheck._side\\|hc\\.\\|carry\\|def main\\|shutil.copy\\|os.replace",
+      "",
+      791
+     ],
+     [
+      94,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -n 318,334p source/finish.py",
+      "",
+      1101
+     ],
+     [
+      96,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/rule-history.md",
+      "^\\*?\\*?[0-9]{2,3}\\.",
+      "",
+      367
+     ],
+     [
+      97,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/rule-history.md",
+      "(^|\\| ?|\\*\\*)(9[0-9]|10[0-9])[ .:|*]",
+      "",
+      5866
+     ],
+     [
+      98,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^\\| (99|100|101) \\|",
+      "",
+      3
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/*.md guides/*.md",
+      "archiv",
+      "",
+      751
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "one route\\|one-route\\|old route\\|retire",
+      "",
+      1024
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git merge --no-edit origin/claude/huangderful-next-se",
+      "",
+      170
+     ],
+     [
+      104,
+      "other",
+      "film notes",
+      "notes/learn/perch/__pycache__/practice.cpython-313.pyc notes/kittest-stamps.tsv",
+      "git checkout -- notes/learn/perch/__pycache__/practice.cpython-313.pyc && git ad",
+      "",
+      199
+     ],
+     [
+      105,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/rule-history.md",
+      "^\\| (99|100) \\|",
+      "",
+      292
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "notes/*.md",
+      "route\\|kit\\|keep",
+      "",
+      252
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "notes/one-route-kit*.md notes/*route*.md",
+      "archiv\\|retired\\|removed",
+      "",
+      442
+     ],
+     [
+      108,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md",
+      "head -40 notes/one-route-kit.md | cut -c1-400",
+      "",
+      6105
+     ],
+     [
+      109,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md notes/pose-test.md notes/ledger/sam/*.md",
+      "plain head\\|old head\\|stand-in\\|bald",
+      "",
+      1655
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md",
+      "Change 3\\|change 3\\|isolat",
+      "",
+      258
+     ],
+     [
+      111,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md",
+      "^## ",
+      "",
+      1439
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md",
+      "sed -n 40,50p notes/one-route-kit.md | cut -c1-600; sed -n 76,82p notes/one-rout",
+      "",
+      3223
+     ],
+     [
+      113,
+      "other",
+      "film notes",
+      "notes/one-route-kit.md",
+      "sed -n 82,84p notes/one-route-kit.md | cut -c1-600",
+      "",
+      279
+     ],
+     [
+      114,
+      "other",
+      "shared:body.py",
+      "source/*.py source/body.py source/views_d.py",
+      "plain_head\\b\\|plain_head(",
+      "",
+      340
+     ],
+     [
+      115,
+      "other",
+      "shared:body.py",
+      "source/body.py source/views_d.py source/kittests.py",
+      "^import body\\|^B = \\|import body as B",
+      "",
+      742
+     ],
+     [
+      116,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "love to get an animatic",
+      "",
+      1
      ]
     ]
    },
