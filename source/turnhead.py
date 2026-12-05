@@ -395,8 +395,9 @@ def silhouette(f, step=0.01):
 
 
 TIP_PIVOT = (0.85, -0.15)   # (v, z) the tipped head turns about: behind and below the ear, the top of the neck
-#                             (photos, notes/learn/head-tip: tipped about 33 degrees down the ear rose 0.26 face heights
-#                             over the eyes; up about 40 it fell 0.4 under them; this pivot gives 0.26 and 0.36)
+#                             (photos, notes/learn/head-tip: tipped about 33 degrees down the ear rose about 0.2 face
+#                             heights over the eyes; tipped well back, 40-50, it fell 0.3-0.45 under them; this pivot
+#                             gives 0.20 at 33 down and 0.27 at 40 back)
 
 
 TIP_HIDE = (0.12, 0.3)   # a tipped head's nose / mouth drawn while the face there faces us more than this
