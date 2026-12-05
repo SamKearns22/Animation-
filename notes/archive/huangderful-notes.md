@@ -181,3 +181,28 @@ Scene 1 history (moved from Where things stand, 5 Dec): Before that v12 SENT (v1
 ## Moved from Where things stand (scene-2 chat 8, 5 Dec)
 - **Sam asked (5 Dec, word for word): "What would this film be like if it did all the same things but on a 2D plane? I think the 3D/2D is making it look like slop."** Answered in scene-2 chat 6 (an older chat; chat 7 had moved on to animatic 2) (what a flat version looks like, and a side-by-side test still of shot 4 offered); waiting for his pick.
 - **2D test (2D chat, 5 Dec): BUILT and SENT.** Sam (5 Dec, word for word): "Redesign the imagery and movements of this film to work as a 2D execution. Try it on shot 1 all the way to the end of the first line" and (this chat) "build shot 1 to the end of the first line as flat painted backdrops with the people moving across them, beside version 13". Built: `source/huangderful_2d.py` (note 50): shot 1, 0-12.3 s, same people, dances, faces, title and words as v13 (borrowed, unchanged); the world is flat painted layers (sky, clouds, far hills, city, the NVIDIA front as one flat painting with the carpet painted in perspective, near wings) and the camera only slides down and zooms in (layers at their own distances, so near ones move faster). Clip and side-by-side with v13 SENT: animations/drafts/huang-derful-2d-test.mp4, animations/drafts/huang-derful-2d-vs-v13.mp4. Waiting for Sam's pick (question 1: carry the 2D look on through shots 2-4, or keep v13).
+
+## (Moved by scene-2 chat 8) Shots and the acting list (rule 74; feelings and gestures from guides/acting-set.md; section 1's rows: notes/archive/huangderful-notes.md)
+| line | who | shot and why | face | body | lands on |
+|---|---|---|---|---|---|
+
+| 2 "With congressional hearings," | Jensen | 2: the side camera slides along with him (Sam Y) | proud, big | turns from the doors' end and skips down the carpet, arms swinging high and loose | "With" (13.8 s) |
+| 2 | Jensen | 2 | proud, big; looks from one senator to the other | skips into the gap between Barlow and Dunmore and throws an arm round each one's shoulders | "congressional" (14.3 s) |
+| 2 | Jensen | 2 | proud, big | a squeeze and a sway, both senators pulled in, his head tilts to Barlow | "hearings" (15.2 s) |
+| 2 | Barlow | 2 | irritated, big (Sam: "angry, or at least displeased"); eyes on Jensen | stands stiff, arms at his sides; when hugged, leans away from Jensen and rocks with the sway, no help given | "congressional" (14.3 s) |
+| 2 | Dunmore | 2 | irritated, big; eyes on Jensen | arms folded (passed pose); squeezed, they stay folded; a short glare up at him | "hearings" (15.2 s) |
+| 2 | Whitcombe | 2 | irritated, middle; eyes on Jensen | hands on hips (passed pose, by the check only: looked at by eye before use); her head turns to follow him past | "the" (16.4 s) |
+| 2 "the employees cheering," | Jensen | 2 | proud, big, brows up | lets go, two quick steps, a big theatrical jump forward (legs split, arms flung out), lands with knees bent and rises | "the" (16.4 s), lands 17.0 s |
+| 2 | Jensen | 2 | proud, big | skips on toward the staff, arms open to them | "cheering" (17.4 s) |
+| 2 | eight-plus staff | 2 | proud, big or middle, each their own (no cheering face in the passed set: proud with the mouth open, as singing) ; eyes on Jensen | cheering as in the news photos: phones held up filming him, clapping, a fist punched up, both arms up; each starts on their own beat | "employees" (16.5 s) |
+| 2 "you will be revered!" | Jensen | 2 | proud, big | a small leap in front of the staff, lands, then a slow majestic bow, one arm sweeping across his body, turned about 35 degrees to the camera so the whole bow is seen | "you" (18.0 s), bow "be" (18.8 s) |
+| 2 | Jensen | 2 | proud, big; eyes and head up to the sky | rises from the bow, both arms up and out (section 1's V, held), chest up | "revered" (19.1-20.6 s) |
+| 2 | staff | 2 | proud, big; eyes on Jensen | the cheer peaks as he rises: phones higher, arms up | "revered" (19.1 s) |
+| 2 | senators (behind, small) | 2 | irritated; eyes on Jensen | stay where he left them; Barlow brushes off his shoulder | "revered" (19.1 s) |
+| 3 "It's the most Huang-derful time..." (Jensen heard, not seen) | six dancers | 3: cut to the dancers at the doors (Sam's answer 2: about 3 s) | sincere, middle (a soft, warm smile; lids a touch lowered) | a new slow dance on the choir's long "ah": half-time sway, arms rise and float down like candle flames, heads tilt, a slow turn of the wrists; each a touch off the others | "It's" (20.7 s), "most" (21.4 s) |
+
+Acting notes sent to Sam: 4 Dec 2026 (in the reply with the section 1 rough clip)
+Crowd variety offered to Sam: 4 Dec 2026 (each dancer a touch off the beat, bigger or smaller moves, her own sway and smile, two turn to watch Jensen)
+Acting notes sent to Sam: 5 Dec 2026 (section 2, shots 2 and 3, every person; in the plan reply)
+Crowd variety offered to Sam: 5 Dec 2026 (section 2: staff each cheer their own way and beat, some bounce; senators each cross their own way; dancers off each other's timing, two eyes closed). Sam: Y except the dancers, who stay in time with each other
+
