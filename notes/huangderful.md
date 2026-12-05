@@ -3,14 +3,11 @@
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Newest work:** branch claude/huangderful-next-section (also on the main line). Scene 1 is the scene-1 chat's (branch claude/huangderful-scene1; it edits the set too).
 - **Rules that bite next:** 98 (touching: every touch looked at full size before a clip goes), 87 (two rounds with no gain: stop and say what to learn), 91 (learn first).
-- **Done (scene-2 chat 5, 5 Dec):** perch practice clip (Sam Y, note 38 fixed in the shared jacket: kittest far_collar_wing_turned); shot 4 staged in `source/huangderful_s4.py` (camera, Jensen's perch with its contact check, Trump seated, the cash prop); still sent.
-- **FIRST (notes 39-43):** notes 42 (more detail on the cash) and 43 (the pictures behind Trump are grey blocks) too; notes 40 (the old stand-in drawing still reachable) and 41 (the cash clipping into the chairs; why the clipping tools never ran) as written in the table.
-- **Note 39:** Trump in the shot 4 still is NOT Mid-Terminal's Trump: Huang-derful's set-up, loaded first, swaps his face drawing for an old plain fallback head. Draw him by Mid-Terminal's own route, prove him identical to a Mid-Terminal frame, add the check, re-send the still (the still Sam has is void).
-- **Next (Opus, high: shot 4 moving, note 37):** after Sam's Y on the staging still: Trump's new faces (joyful grin, loving look; a sheet first), his look round and the turn to Jensen, Jensen's swing and singing (the practice's joints), then an animatic of shot 4 offered; extend `source/huangderful_join.sh` for shot 4 (song unbroken to 27.5 s). Plan: "Shot 4 staging" below.
-- **Sam asked (5 Dec, word for word): "I'd love to get an animatic on this film when you're ready."** An animatic (a rough moving version with the voice) of the whole film so far, sections 1 and 2 with shot 4 moving, once notes 40-43 are in and shot 4 moves.
-- **Sam (5 Dec, word for word): "Please get started on the animatic."** Started scene-2 chat 6, ahead of notes 42-43.
+- **Done (scene-2 chat 6, 5 Dec):** note 39 (Trump hung on the engine again, matches Mid-Terminal; kittest borrowed_head_hung); note 44 (Sam: Trump face-on only this shot; turned views refused); rule 99 + note 41 (clipstamp.py at the send; set and cash named for the clipping check; cash on measured tops; kittest clipstamp_send_refused); Trump's new faces (midterminal_cast.trump_head keys wide, grin, teeth); shot 4 moving; animatic 1 sent (Sam asked: "Please get started on the animatic").
+- **FIRST:** Sam's Y/N on animatic 1 (any notes on it written word for word first). Then note 40: finish the stand-in fence (the patch and the 16 crashed tests are named in note 40's row).
+- **Next (Opus, high):** notes 42 (cash detail: a close sheet at full size first) and 43 (framed pictures on the credenza; Mid-Terminal's posted frames unchanged), then shot 4 again (`python3 source/huangderful_s4.py frames /tmp/w/s4 30`, then `S4ONLY=1 SCRATCH=/tmp/w bash source/huangderful_join.sh`, then clipstamp.stamp_parts as in chat 6's commit). Known: the subtitle line ends at the cut to shot 4.
 - **Animatic 1 SENT (scene-2 chat 6, 5 Dec):** animations/drafts/huang-derful-animatic1.mp4 (0-27.5 s; sections 1-2 reused, shot 4 new; stamp: sections 1-2 feet check only, shot 4 full check, all clean). Waiting for Sam Y/N. Known: the subtitle line ends at the cut to shot 4.
-- **Needs Sam:** the Hook Text (his); Y on the shot 4 staging still once re-sent with the real Trump (note 39). (Perch practice: Sam's Y, 5 Dec.)
+- **Needs Sam:** the Hook Text (his); Y/N on animatic 1.
 - **Seen, not fixed (scene-2 chat 4):** shot 3, the leftmost dancer's raised hand passes in front of her face (about 22.7 s).
 - **Read:** guides/job-packs.md "A pose kit job" and guides/pose-kits.md; this file's "Section 2 staging" and notes 27-32.
 - **Open rule requests:** none (rule 99 written, scene-2 chat 6: was Sam, 5 Dec, word for word: "I think that every time you send me a picture, the clipping checks should be run, as it is our most common problem on new image delivery.") A rule for every film: the send step runs the clipping checks on every picture and clip before it goes to Sam, and refuses one that fails or was never checked (with note 41's fix). Write it into the rulebook and rule-history (the rule-change route), and the send hook.
@@ -157,4 +154,4 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 23.86% of a week (2026-12-05)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 26.69% of a week (2026-12-05)
