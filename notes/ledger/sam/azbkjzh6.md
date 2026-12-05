@@ -45,3 +45,6 @@ Just move through all the jobs in your own time on the right model
 ### 2026-12-05T22:01:10
 N
 
+### 2026-12-05T22:02:47
+You say some fixes are running on the stronger model, Opus, but I don't see that session?
+
