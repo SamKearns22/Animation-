@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## brexit_is_done.py (530 lines)
+## brexit_is_done.py (550 lines)
 - 31: HERE (data)
 - 39: READ_TIMES (data)
 - 41: ON_SCREEN (data)
@@ -53,28 +53,29 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 306: `head_life` Rule 74: the head tilts and nods on the voice (headlife): the loudness of Sam's take, on their own line only.
 - 325: `face_sp` The moves kit's seam: who's build with the face for a mood, lips on their own line, blinks, head life.
 - 336: _MOVES (data)
-- 339: `acted` (face sp, joints) for who's block in shot at film time t (story/brexit-is-done-moves.txt).
-- 352: _DESC (data)
-- 353: _PAINT (data)
-- 355: MAY (data)
-- 360: `_cam` 
-- 364: `_paint` 
-- 369: `may_shot` 
-- 383: `standing` `who` standing on the ground at depth d (m) through level camera L, body centre at screen X.
-- 394: KEMI (data)
-- 397: `kemi_shot` 
-- 412: BLAIR (data)
-- 415: `blair_shot` 
-- 433: `_alone` `who` alone on a clear layer at t (the shared general audit: kitinputs.alone_audit, through ALONE).
-- 448: ALONE (data)
-- 454: `picture` 
-- 463: `frame_image` 
-- 469: GROWLS (data)
-- 473: GROWL_MUTES (data)
-- 474: BED_DIP_DB (data)
-- 475: VOICE_OVER_BED_DB (data)
-- 478: `soundtrack` Sam's voices, and the growl bed under shots 2 and 3 (fading in over 0.25 s at the cut to Kemi).
-- 495: `main` 
+- 339: `_acting_side` Open Wounds' side of the kit (chat 14): stand-in timing until Sam records; May and Blair on the sitting kit's
+- 358: `acted` (face sp, joints) for who's block in shot at film time t (story/brexit-is-done-moves.txt).
+- 372: _DESC (data)
+- 373: _PAINT (data)
+- 375: MAY (data)
+- 380: `_cam` 
+- 384: `_paint` 
+- 389: `may_shot` 
+- 403: `standing` `who` standing on the ground at depth d (m) through level camera L, body centre at screen X.
+- 414: KEMI (data)
+- 417: `kemi_shot` 
+- 432: BLAIR (data)
+- 435: `blair_shot` 
+- 453: `_alone` `who` alone on a clear layer at t (the shared general audit: kitinputs.alone_audit, through ALONE).
+- 468: ALONE (data)
+- 474: `picture` 
+- 483: `frame_image` 
+- 489: GROWLS (data)
+- 493: GROWL_MUTES (data)
+- 494: BED_DIP_DB (data)
+- 495: VOICE_OVER_BED_DB (data)
+- 498: `soundtrack` Sam's voices, and the growl bed under shots 2 and 3 (fading in over 0.25 s at the cut to Kemi).
+- 515: `main` 
 
 ## brexit_is_done_action.py (1031 lines)
 - 36: HERE (data)
@@ -271,4 +272,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 58: keys look:
 - 59: idle: roll shifts
 
-(The shared code this film uses, 327 files, is mapped in story/brexit-is-done-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 348 files, is mapped in story/brexit-is-done-page-shared.md: show and find search it too; do not read it whole.)

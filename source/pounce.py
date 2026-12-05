@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""MAP  pounce: any leap, pounce or attack by an animal or a person: a wolf's spring, a dog, a big cat, a man leaping
+from a rooftop, a tackle (Sam, 4 Dec, Right first time, "Cause and effect": Open Wounds note 13, the wolves jumped OVER
+the man and went past him, yet he fell; "it really is a job about all pouncing, leaping, animal attack, not just wolves").
+
+The tool holds what the film used to place by hand (rule 5, physical things behave physically; the tools hold the limits):
+
+  plan(kind, start, target, t_launch, t_hit)   a Pounce: coil, spring, ballistic flight that ENDS on the target's strike
+                                               spot at t_hit (so it cannot go past), then `ride` on the target.
+  Pounce.at(t)                                 the strike point (the paws, jaws, hands or shoulder that make contact):
+                                               (x, depth, height) in metres in the film's own world, every frame.
+  Pounce.phase(t)                              'wait', 'coil', 'air', 'ride' (never 'air' outside launch..hit: no float).
+  Pounce.body_drop(t)                          how far the body crouches (m) in the coil, for the drawing to squash.
+  check(p, target_at, t_react)                 [faults in plain words]: the strike lands on the target at t_hit; it never
+                                               passes the target first; the victim reacts only after contact; the ride
+                                               stays on the target; the jump is one the kind of animal can make; the
+                                               coil and flight last long enough to be read (readtime).
+
+`target_at(t)` is the target's strike spot (x, depth, height) at time t: the film gives where the victim's chest, hips or
+back is, from the victim's own drawing (touching.spot gives the picture point of a place on a drawn body).
+A kind the tool does not know raises NeedsLearning with a plain sentence (what it would first need), never a guess.
+
+    python3 source/pounce.py demo            prints the arcs of a wolf, a cat and a man
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+G = 9.81                      # m/s squared
+TOL = 0.25                    # m: the strike lands this near its spot (about a hand's width across: forepaws, hands)
+RIDE_TOL = 0.35               # m: while riding the victim down, the strike spot stays this near their spot
+# what each kind can do (m, m/s): longest leap on the flat, launch speed it can give, how long it needs to coil
+KINDS = {
+    'wolf':     dict(reach=4.0, speed=8.5, coil=0.35),
+    'dog':      dict(reach=3.0, speed=7.5, coil=0.30),
+    'cat':      dict(reach=5.5, speed=10.0, coil=0.45),     # lion, leopard, tiger
+    'monkey':   dict(reach=3.0, speed=7.0, coil=0.30),
+    'bird':     dict(reach=8.0, speed=14.0, coil=0.25),     # a swoop (it glides: the arc is a dive, not a ballistic jump)
+    'human':    dict(reach=2.8, speed=6.5, coil=0.40),      # a tackle, a leap onto someone, a flying kick
+    'snake':    dict(reach=1.0, speed=5.0, coil=0.40),
+}
+
+
+class NeedsLearning(Exception):
+    """A kind of attack the tool cannot do yet. str() is a plain sentence for Sam."""
+
+
+class Pounce:
+    def __init__(self, kind, start, target, t_launch, t_hit, ride=0.0, target_at=None):
+        self.kind, self.start, self.target = kind, tuple(start), tuple(target)
+        self.t_launch, self.t_hit, self.ride, self.target_at = t_launch, t_hit, ride, target_at
+        self.coil = KINDS[kind]['coil']
+        T = t_hit - t_launch
+        self.T = T
+        dz = target[2] - start[2]
+        self.vz = dz / T + G * T / 2                      # the vertical launch speed that ends at the target's height
+
+    def phase(self, t):
+        if t < self.t_launch - self.coil:
+            return 'wait'
+        if t < self.t_launch:
+            return 'coil'
+        if t < self.t_hit:
+            return 'air'
+        return 'ride' if t <= self.t_hit + self.ride else 'done'
+
+    def at(self, t):
+        """The strike point at time t."""
+        if t <= self.t_launch:
+            return self.start
+        if t >= self.t_hit:
+            if self.target_at is not None and t <= self.t_hit + self.ride:
+                return tuple(self.target_at(t))            # riding them down: the strike stays on their body
+            return self.target if self.target_at is None else tuple(self.target_at(min(t, self.t_hit + self.ride)))
+        s = (t - self.t_launch) / self.T
+        x = self.start[0] + (self.target[0] - self.start[0]) * s
+        d = self.start[1] + (self.target[1] - self.start[1]) * s
+        u = t - self.t_launch
+        z = self.start[2] + self.vz * u - G * u * u / 2
+        return (x, d, z)
+
+    def body_drop(self, t):
+        """How far the body sinks (m) as it coils to spring; 0 when not coiling; springs back up in the last 0.1 s."""
+        if self.phase(t) != 'coil':
+            return 0.0
+        f = (t - (self.t_launch - self.coil)) / self.coil
+        return 0.25 * math.sin(min(1.0, f) * math.pi / 2) ** 2 * (1.0 if f < 0.8 else max(0.0, (1.0 - f) / 0.2))
+
+    def apex(self):
+        return max(self.at(self.t_launch + self.T * k / 40)[2] for k in range(41))
+
+
+def plan(kind, start, target, t_launch, t_hit, ride=0.0, target_at=None):
+    """A Pounce from `start` to the target's strike spot, landing at t_hit. `target` is the spot AT t_hit (a film whose
+    victim moves gives target_at(t) too, for the ride). A kind the tool does not know, or a leap that kind cannot
+    make, raises NeedsLearning (a plain sentence for Sam: what to learn or change), never a stretched jump."""
+    if kind not in KINDS:
+        raise NeedsLearning(f"The pounce tool can't yet do a '{kind}': it would first need what that animal can do "
+                            f"(how far it leaps, how fast it launches, how long it coils); it knows {', '.join(KINDS)}.")
+    if t_hit <= t_launch:
+        raise NeedsLearning('A leap needs time in the air: the strike must come after the launch.')
+    p = Pounce(kind, start, target, t_launch, t_hit, ride, target_at)
+    k = KINDS[kind]
+    run = math.dist(start[:2], target[:2])
+    if run > k['reach'] + 1e-6:
+        raise NeedsLearning(f"A {kind} cannot leap {run:.1f} m (about {k['reach']:.1f} m at most): stand them closer, or "
+                            "have it run in first and spring the last stretch.")
+    return p
+
+
+def check(p, target_at, t_react, read_min=0.5, fps=30):
+    """Plain-words faults for a Pounce `p` against the victim's own spot `target_at(t)` and the time they start to react."""
+    faults = []
+    k = KINDS[p.kind]
+    miss = math.dist(p.at(p.t_hit), target_at(p.t_hit))
+    if miss > TOL:
+        faults.append(f'the strike lands {miss:.2f} m from the body at {p.t_hit:.2f} s (at most {TOL}): it does not land on them')
+    # never past the target before contact: the horizontal run to the target only shrinks; and it ends at it
+    last = math.dist(p.start[:2], target_at(p.t_launch)[:2])
+    n = max(2, int((p.t_hit - p.t_launch) * fps))
+    for i in range(1, n):
+        t = p.t_launch + (p.t_hit - p.t_launch) * i / n
+        a, b = p.at(t), target_at(t)
+        d = math.dist(a[:2], b[:2])
+        va = (p.target[0] - p.start[0], p.target[1] - p.start[1])
+        to_t = (b[0] - a[0], b[1] - a[1])
+        if va[0] * to_t[0] + va[1] * to_t[1] < -1e-9 and d > TOL:      # it is beyond them now: it went past
+            faults.append(f'at {t:.2f} s it is {d:.2f} m past the body before it has struck: it jumped over them')
+            break
+        last = d
+    if t_react < p.t_hit - 1e-6:
+        faults.append(f'the victim reacts at {t_react:.2f} s, before the strike lands at {p.t_hit:.2f} s')
+    if p.ride and p.target_at is not None:
+        for i in range(0, 11):
+            t = p.t_hit + p.ride * i / 10
+            m = math.dist(p.at(t), target_at(t))
+            if m > RIDE_TOL:
+                faults.append(f'riding them down, at {t:.2f} s it is {m:.2f} m off the body: it floats off them')
+                break
+    v = math.hypot(p.vz, math.dist(p.start[:2], p.target[:2]) / p.T)
+    if v > k['speed'] * 1.25:
+        faults.append(f"a {p.kind} launches at {v:.1f} m/s here (about {k['speed']:.1f} at most): longer in the air, or closer")
+    air = [t for t in (p.t_launch + p.T * i / 30 for i in range(31)) if p.at(t)[2] < p.start[2] - 0.02 and
+           p.at(t)[2] < p.target[2] - 0.02]
+    if air and p.at(p.t_launch + p.T * 0.5)[2] < min(p.start[2], p.target[2]) - 0.02:
+        faults.append('it dips under both its start and the target in mid-leap: it is not springing (too long in the air)')
+    if p.T + p.coil < read_min:
+        faults.append(f'the coil and leap last {p.T + p.coil:.2f} s: too quick to read (at least {read_min})')
+    return faults
+
+
+def _demo():
+    for kind, a, b in (('wolf', (0, 0, 0.5), (3.0, 0, 1.2)), ('cat', (0, 0, 0.7), (4.5, 0, 1.4)),
+                       ('human', (0, 0, 1.0), (2.2, 0, 1.2))):
+        p = plan(kind, a, b, 1.0, 1.0 + (0.45 if kind != 'cat' else 0.6))
+        print(kind, 'apex %.2f m' % p.apex(), check(p, lambda t, b=b: b, p.t_hit) or 'fine')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['demo']:
+        _demo()
+    else:
+        print(__doc__)
