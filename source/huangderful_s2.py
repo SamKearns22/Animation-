@@ -302,7 +302,8 @@ def staff(i, t, B):
 
 # ---------------------------------------------------------------------------------------------- shot 3: the dancers
 ARC = [(-1.75, 2.0), (-1.15, 2.6), (-0.55, 3.2), (0.55, 3.2), (1.15, 2.6), (1.75, 2.0)]   # Sam's note 29: a chevron pointing at us
-LENS = {2: 2.2, 3: 1.4}      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
+LENS = {2: 2.2, 3: 1.4}
+FOLLOW, AIM_Y, LEAD = 0.0, 1.05, 2.0   # note 45: how far shot 2's aim follows Jensen (0: the fixed keys as approved)      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
 F0 = NS.F
 
 
@@ -346,6 +347,14 @@ def cam_keys():
     shot2 = ([(0.0, (cx, 1.45, zs[0][1]))] + [(t, (cx, 1.45, z)) for t, z in zs] + [(40.0, (cx, 1.45, zs[-1][1]))],
              [(0.0, (tx, 1.05, zs[0][1] - 2.0))] + [(t, (tx, 1.05, z - 2.0)) for t, z in zs] +
              [(40.0, (tx, 1.05, zs[-1][1] - 2.0))])
+    if FOLLOW:                  # note 45 (Sam, 5 Dec: "zoom in a bit on Jensen during scene 2"): the longer lens keeps
+        aim = []                # him in the middle: the aim follows his path, smoothed over 0.8 s so it never jerks,
+        for k in range(int(T2 * 10), int(T3 * 10) + 1):                  # set a touch low so he stands above the words
+            t = k / 10.0
+            xs = [_path(t + d / 10.0) for d in range(-4, 5)]
+            x, z = sum(q[0] for q in xs) / len(xs), sum(q[1] for q in xs) / len(xs)
+            aim.append((t, (tx + (x - tx) * FOLLOW, AIM_Y, z - LEAD)))
+        shot2 = (shot2[0], [(0.0, aim[0][1])] + aim + [(40.0, aim[-1][1])])
     shot3 = ([(0.0, (0.0, 1.5, 7.4)), (T3, (0.0, 1.5, 7.4)), (END2, (0.0, 1.5, 6.6)), (40.0, (0.0, 1.5, 6.6))],
              [(0.0, (0.0, 1.05, 2.4)), (40.0, (0.0, 1.05, 2.4))])
     return shot2, shot3

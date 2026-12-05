@@ -453,7 +453,36 @@ def trump_head(img, p, sp, t, hx, hy):
             p.line(open_curve(f.pts(arc), 3), INK, 2.6)
             for sgn in (-1, 1):                        # the corners tucked up into the cheeks
                 p.line(curve(f.pts([(sgn * mw * 0.92, y0 - up * 0.7), (sgn * mw * 1.06, y0 - up * 1.15)]), 2), INK, 2.0)
-    if sp.get('grin') is not None and not str(sp.get('mouth', 'rest')).startswith('v:'):
+    def smirk(k, teeth):
+        """Huang-derful shot 4 (Sam, 5 Dec, note 47: "Trump's face -- let's go for mean spirited greed"): a closed,
+        one-sided smirk. k 0..1: how far our right corner is hitched up and out (our left corner stays flat and a
+        touch down); teeth: a sliver of the top teeth bared on the raised side. Mid-Terminal never sets it."""
+        mw, y0 = L['mw'] * 0.6, L['lip13']
+        line = [(-mw, y0 + 0.012), (-mw * 0.45, y0 + 0.006), (mw * 0.15, y0 + 0.0), (mw * 0.65, y0 - 0.022 * k),
+                (mw * 1.08, y0 - 0.055 * k)]
+        low = [(mw * 0.95, y0 - 0.04 * k), (mw * 0.45, y0 + 0.022 - 0.01 * k), (-mw * 0.1, y0 + 0.034),
+               (-mw * 0.6, y0 + 0.03), (-mw * 0.95, y0 + 0.016)]
+        p.poly(curve(f.pts(line + low), 3), (196, 116, 98), None)       # the lower lip, thin, fuller on the flat side
+        if teeth:
+            top = [(-mw * 0.05, y0 + 0.002), (mw * 0.45, y0 - 0.008 * k), (mw * 0.85, y0 - 0.038 * k)]
+            bot = [(mw * 0.8, y0 - 0.026 * k), (mw * 0.45, y0 + 0.008), (0.0, y0 + 0.012)]
+            p.poly(curve(f.pts(top + bot), 3), (250, 248, 240), INK, 1.4)
+        p.line(open_curve(f.pts(line), 3), INK, 2.6)
+        p.line(curve(f.pts([(mw * 1.0, y0 - 0.075 * k), (mw * 1.12, y0 - 0.045 * k), (mw * 1.1, y0 - 0.01)]), 2), INK, 2.0)
+        p.line(curve(f.pts([(L['nw'] * 0.6, L['nose_y'] + 0.005), (mw + 0.05, y0 - 0.06 * k),
+                            (mw + 0.04, y0 + 0.01)]), 3), sd, 2.2)       # the cheek bunched up on the smirking side
+    if sp.get('crease'):                               # note 47: brows pulled down and in read as mean only when
+        fr = sp.get('frown', 0.012)                    # their lower edge is inked (his brows are pale on tan skin),
+        for sgn in (-1, 1):                            # with the crease between them
+            uv = P4.brow_uv(L, 0.04, sp.get('brow_up', 0.0) if not isinstance(sp.get('brow_up'), (tuple, list))
+                            else sp['brow_up'][0 if sgn < 0 else 1], fr)
+            p.line(curve(f.pts([(sgn * u, v) for u, v in uv[3:]]), 3), dk((186, 140, 86), 0.55), 2.0)
+            xi = L['ecx'] - 0.69 * L['ew']
+            p.line(curve(f.pts([(sgn * xi * 0.35, L['brow_y'] - 0.03), (sgn * xi * 0.22, L['brow_y'] + 0.025)]), 2),
+                   sd, 2.0)
+    if sp.get('smirk') is not None and not str(sp.get('mouth', 'rest')).startswith('v:'):
+        smirk(sp['smirk'], sp.get('teeth', False))
+    elif sp.get('grin') is not None and not str(sp.get('mouth', 'rest')).startswith('v:'):
         grin(sp['grin'], sp.get('teeth', True))
     elif sp.get('pout'):                               # the rosebud pout, for a moment that wants it
         TC.talk_or(p, dict(sp, lips=True, lip_c=(196, 116, 98)), t, fx, my - 6, pout)

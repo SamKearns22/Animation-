@@ -439,7 +439,7 @@ def cap(p, view, sp, hx, hy):
 
 # ---------------------------------------------------------------------------------------------- the cast
 def _officer(name, skin, top, legs, vest, mask_c, shoulders, height, hw=72, hh=90, **kw):
-    return dict(name=name, skin=skin, hw=hw, hh=hh, jaw='square', hair='crop', hair_c=(40, 32, 28), brow_c=(40, 32, 28),
+    return dict(name=name, stand_in=True, skin=skin, hw=hw, hh=hh, jaw='square', hair='crop', hair_c=(40, 32, 28), brow_c=(40, 32, 28),
                 outfit='jumper', jacket=top, sleeve=top, trousers=legs, shoe=(30, 28, 26), shoulders=shoulders,
                 vest=vest, mask=mask_c, cap_c=(30, 32, 40), glove=(26, 26, 30), mouth='set', brows='serious',
                 height=height, full=True, pose='custom', seed=hash(name) % 97, **kw)

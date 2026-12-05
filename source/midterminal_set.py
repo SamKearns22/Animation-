@@ -592,8 +592,68 @@ def credenza_parts():
     parts = [obox((x, 0.0, z), (2.0, 0.78, 0.42), 180, {'all': WOOD, 'top': WOOD_L})]
     for k, u in enumerate((-0.8, -0.5, -0.2, 0.15, 0.45, 0.78)):
         h = 0.22 + 0.06 * (k % 2)
-        parts.append(obox((x + u, 0.78, z), (0.18, h, 0.03), 180, {'all': GOLD, 'front': (190, 196, 204)}))
+        ex = {'front': _framed(x + u, z, h, k)} if FRAMED_PICTURES else None
+        parts.append(obox((x + u, 0.78, z), (0.18, h, 0.03), 180, {'all': GOLD, 'front': (190, 196, 204)}, extras=ex))
     return parts
+
+
+FRAMED_PICTURES = False     # Huang-derful note 43 (Sam, 5 Dec: "make sure that the pictures behind Trump aren't just grey
+#                             blocks of nothing"): a picture in each frame. Off: Mid-Terminal as posted, unchanged.
+_SKY, _GRASS, _GOLDP = (150, 196, 232), (96, 160, 84), (222, 184, 70)
+
+
+def _framed(cx, z, h, k):
+    """The picture inside one frame on the credenza (seen from the room): a cream mat, then a simple scene, no faces.
+    (lx, ly) are metres across the frame from its middle (our left negative) and up from its foot."""
+    w = 0.18
+
+    def at(lx, ly):
+        return (cx - lx, 0.78 + ly, z - 0.0165)
+
+    def rect(cm, p, x0, y0, x1, y1, c, ink=None, lw=0):
+        cm.poly(p, [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)], c, ink, lw)
+
+    def draw(img, cm, p):
+        m, top = 0.018, h - 0.018
+        x0, x1 = -w / 2 + m, w / 2 - m
+        rect(cm, p, -w / 2 + 0.008, 0.008, w / 2 - 0.008, h - 0.008, (238, 228, 204))          # the mat
+        mid = 0.018 + (top - 0.018) * 0.45
+        if k == 0:            # a golf green and its flag
+            rect(cm, p, x0, mid, x1, top, _SKY); rect(cm, p, x0, m, x1, mid, _GRASS)
+            cm.poly(p, [at(x0, mid), at(x1 * 0.2, mid + 0.03), at(x1, mid)], (124, 186, 100), None, 0)
+            cm.line(p, [at(0.01, mid + 0.01), at(0.01, mid + 0.09)], (60, 60, 60), 1.2)
+            cm.poly(p, [at(0.01, mid + 0.09), at(0.045, mid + 0.075), at(0.01, mid + 0.06)], (220, 40, 50), None, 0)
+        elif k == 1:          # a gold tower against the sky
+            rect(cm, p, x0, m, x1, top, _SKY)
+            rect(cm, p, -0.03, m, 0.03, top - 0.03, _GOLDP, (150, 120, 40), 1.0)
+            for j in range(5):
+                yy = m + 0.03 + j * (top - m - 0.07) / 5
+                cm.line(p, [at(-0.03, yy), at(0.03, yy)], (170, 136, 50), 0.8)
+        elif k == 2:          # the flag
+            n = 7
+            for j in range(n):
+                rect(cm, p, x0, m + (top - m) * j / n, x1, m + (top - m) * (j + 1) / n,
+                     (200, 40, 50) if j % 2 == 0 else (246, 244, 238))
+            rect(cm, p, x0, m + (top - m) * 0.5, 0.0, top, (40, 60, 130))
+        elif k == 3:          # a sunset over the sea
+            rect(cm, p, x0, mid, x1, top, (246, 170, 90)); rect(cm, p, x0, m, x1, mid, (60, 110, 170))
+            r = 0.025
+            cm.poly(p, [at(r * math.cos(a), mid + r * math.sin(a)) for a in [j * math.pi / 8 for j in range(9)]],
+                    (252, 220, 110), None, 0)
+        elif k == 4:          # a mountain with snow on top
+            rect(cm, p, x0, m, x1, top, _SKY)
+            pk = top - 0.04
+            cm.poly(p, [at(x0, m), at(0.0, pk), at(x1, m)], (120, 128, 140), None, 0)
+            cm.poly(p, [at(-0.018, pk - 0.04), at(0.0, pk), at(0.018, pk - 0.04)], (250, 250, 250), None, 0)
+            rect(cm, p, x0, m, x1, m + 0.03, _GRASS)
+        else:                 # the White House on its lawn
+            rect(cm, p, x0, mid, x1, top, _SKY); rect(cm, p, x0, m, x1, mid, _GRASS)
+            rect(cm, p, -0.05, mid - 0.01, 0.05, mid + 0.05, (248, 248, 244), (150, 150, 150), 0.8)
+            cm.poly(p, [at(-0.02, mid + 0.05), at(0.0, mid + 0.068), at(0.02, mid + 0.05)], (248, 248, 244),
+                    (150, 150, 150), 0.8)
+            for j in range(-2, 3):
+                cm.line(p, [at(j * 0.008, mid - 0.005), at(j * 0.008, mid + 0.045)], (190, 190, 186), 0.8)
+    return draw
 
 
 def flag_parts(x, z, kind):

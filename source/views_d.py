@@ -75,6 +75,7 @@ def plain_head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
     same design (hair kind and colour, beard kind, eyes, brows, nose, glasses, mouth shapes)."""
     if view == 'front':
         return B.head(img, p, sp, t, hx, hy)
+    B.stand_in_refused(sp, view)                 # note 40 (Sam, 5 Dec): the turned stand-in head, retired too
     hw, hh, skin = sp.get('hw', 72), sp.get('hh', 90), sp['skin']
     c, side_c, kind, length = _hair(sp)
     bc = sp.get('brow_c', B.dk(c, 0.8))

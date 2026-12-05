@@ -119,16 +119,16 @@ BREAD = (120, 112, 86)
 FELT = (112, 86, 60)
 
 # ------------------------------------------------------------------------------------------------ the people
-PATRIOT = dict(name='Patriot', who='patriot', skin=P_SKIN, hw=76, hh=92, jaw='round', hair='bald', hair_c=BALA,
+PATRIOT = dict(name='Patriot', stand_in=True, who='patriot', skin=P_SKIN, hw=76, hh=92, jaw='round', hair='bald', hair_c=BALA,
                brow_c=(104, 74, 54), brow_w=4.4, outfit='jumper', jacket=JACKET, sleeve=SLEEVE, trousers=COMBAT,
                shoe=(22, 20, 22), shoulders=168, bottom=500, balaclava=True, patches=True, belly=True, cargo=True,
                mouth='rest', seed=31)
-GUNNER = dict(name='Gunner', who='gunner', skin=(226, 190, 164), hw=66, hh=96, jaw='long', hair='crop',
+GUNNER = dict(name='Gunner', stand_in=True, who='gunner', skin=(226, 190, 164), hw=66, hh=96, jaw='long', hair='crop',
               hair_c=(120, 92, 64), brow_c=(92, 70, 52), brow_w=4.6, beard='stubble',
               beard_c=(110, 90, 72), nose='long', lid=2, creases=1, mouth='set', outfit='jumper', jacket=TUNIC_G,
               sleeve=TUNIC_G, collar_c=COLLAR_G, trousers=TROUSER_G, shoe=(24, 22, 22), shoulders=156, bottom=515,
               helmet=True, net=True, boots=True, kit='gunner', seed=32)
-LOADER = dict(name='Loader', who='loader', skin=(240, 206, 186), hw=66, hh=86, jaw='round', hair='crop',
+LOADER = dict(name='Loader', stand_in=True, who='loader', skin=(240, 206, 186), hw=66, hh=86, jaw='round', hair='crop',
               hair_c=(196, 160, 100), brow_c=(170, 134, 84), brow_w=3.4, mouth='line', outfit='jumper', jacket=TUNIC_L,
               sleeve=TUNIC_L, collar_c=TUNIC_L, trousers=TROUSER_L, shoe=(64, 46, 34), shoulders=142, bottom=515,
               helmet=True, gaiters=True, kit='loader', seed=33)
