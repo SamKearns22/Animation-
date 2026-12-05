@@ -295,3 +295,4 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
 - NEXT (4) a small phone-size picture from each tool as it makes a piece; (5) the start-of-film kit tests under 15 minutes (71 now).
   Estimate: about 5% of a week (phone pictures 2, test time 3). This chat: about 2.3% of a week (process).
 - Handover check notes (chat 8): FREEZE flags animations/dwpd-final.mp4 as in no film's frozen list: not this job's (DWP'd's filing), left for its chat. App cost recorded from the cost watch (2.4% of a week, about $8.9; the session record gives no dollar figure).
+- Kit tests touched by this chat's changes (113, 41 min): 105 pass; the reds huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description, shoulder_cap_seen fail the same on the main line without these changes (checked in a clean copy): not this chat's; left for their owners. lashes_ride_the_lid fixed here.

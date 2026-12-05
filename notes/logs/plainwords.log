@@ -210,3 +210,4 @@
 {"chat": "47fecb2d", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-05 02:32"}
 {"chat": "de0193ea", "event": "block", "faults": [["word", "drawing tools"]], "t": "2026-12-05 06:55"}
 {"chat": "de0193ea", "event": "let-through", "faults": [["word", "main line"]], "reply": "I committed the last changes and pushed them to the main line and to this chat's own branch. The only change left over was the picture of the fall, now with the paper look added.\n\nMy question is still open: should bars in front of a person be spaced wide enough by default that we always see their face? Y or N.", "t": "2026-12-05 07:15"}
+{"chat": "9e5519f4", "event": "let-through", "faults": [["word", "main line"]], "reply": "Everything so far is saved to this chat's own branch. I'll push to the main line once the background test run finishes. Then I'll send you the wolf clip and start the medium-effort chat for jobs 4 and 5.", "t": "2026-12-05 09:16"}
