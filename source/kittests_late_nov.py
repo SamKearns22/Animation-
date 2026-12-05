@@ -1308,7 +1308,10 @@ def window_seen_through():
         ys, xs = np.nonzero(red)
         inside = len(xs) > 2000
         spill = int(((xs < xl - 8) | (xs > xr + 8) | (ys < yt - 8) | (ys > yb_ + 8)).sum()) if len(xs) else 0
-        bx = int(lc.P(*win.P(0.0, (win.z0 + win.z1) / 2, D_))[0])   # the middle bar, at the outer face
+        import places_rooms as PR                                    # the window's own first bar (the window has 2 bars spread 2
+        nb = PR.bar_count(win.x0, win.x1, int(win.args['bars']), win.args)   # now, not a middle one: the test assumed 3)
+        bar_at = PR.bar_x(win.x0, win.x1, nb, 0, win.args)
+        bx = int(lc.P(*win.P(bar_at, (win.z0 + win.z1) / 2, D_))[0])   # that bar, at the outer face
         row = int((yt + yb_) / 2)
         barred = not red[row, bx - 2:bx + 3].any()
         B.SS = ss

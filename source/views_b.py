@@ -690,11 +690,14 @@ def arm(p, j2, side, sp, shape=None):
         quad = [(sh[0] + nx, sh[1] + ny), (end[0] + nx * tp, end[1] + ny * tp), (end[0] - nx * tp, end[1] - ny * tp),
                 (sh[0] - nx, sh[1] - ny)]
         if sp.get('one_line'):             # Right first time, limit 1 (new films): the sleeve's root end lies on the dress's own
-            root = _root_off_cloth(p, quad[3], quad[0], sp['jacket'])   # cloth, so it has no line there (a black bar
-            p.poly(quad, sp['jacket'], None)  # across her shoulder); the two sides and the cuff keep theirs. Where the
-            p.line(quad, INK, 2.4)            # root crosses anything else (side-on: the bare skin of the neck opening)
-            for run in root:                  # it keeps its line (Huang-derful scene-2 chat 4: onepart, Xia, Yan, Hua)
-                p.line(run, INK, 2.4)
+            root = _root_off_cloth(p, quad[3], quad[0], sp['jacket'])   # where the root crosses anything but its own
+            p.poly(quad, sp['jacket'], None)  # cloth, so it has no line there (a black bar across her shoulder); the two sides
+            f0 = up / (0.55 + up)                     # the sleeve's first part, from its root to the shoulder joint, lies on
+            a = (quad[0][0] + (quad[1][0] - quad[0][0]) * f0, quad[0][1] + (quad[1][1] - quad[0][1]) * f0)   # the dress:
+            b = (quad[3][0] + (quad[2][0] - quad[3][0]) * f0, quad[3][1] + (quad[2][1] - quad[3][1]) * f0)   # no sides there
+            p.line([a, quad[1], quad[2], b], INK, 2.4)   # the two sides from the joint, and the cuff, keep their line
+            for run in root:                  # cloth (side-on: the bare skin of the neck opening) it keeps its line
+                p.line(run, INK, 2.4)         # (Huang-derful scene-2 chat 4: onepart on Xia, Yan, Hua side-on)
         else:
             p.poly(quad, sp['jacket'], INK, 2.4)
         return
