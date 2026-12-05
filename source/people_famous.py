@@ -663,6 +663,9 @@ def zip_back(img, p, sp, t):
     p.poly([(-w0, -6), (w0, -6), (w1, 26), (-w1, 26)], sp['jacket'], INK, 2.2)
 
 
+FAR_TOP = -4.0          # turned three-quarter, the far collar wing is drawn only below this (the body's top; above, the neck)
+
+
 def leather_top(img, p, sp, t):
     """Jensen Huang's black leather jacket, worn OPEN (Sam on cast v1, 3 Dec: "I want an open jacket look, black
     t-shirt beneath"): a cafe-racer cut. The two fronts hang apart from the collar to the hem, the matt black T-shirt
@@ -689,14 +692,24 @@ def leather_top(img, p, sp, t):
     p.line(open_curve([(x - 4, y) for x, y in right[:-1]] + [(right[-1][0] - 4, b - 10)], 3), silver, 2.0)   # zip
     p.poly([(right[-1][0] - 8, b - 22), (right[-1][0] - 1, b - 22), (right[-1][0] - 1, b - 6),
             (right[-1][0] - 8, b - 6)], silver, INK, 1.0)                                   # its pull at the hem
+    # Huang-derful note 38 (Sam, 5 Dec: "a stray line above his collar"): turned three-quarter, the far wing (x > 0 on
+    # the wrap) rose above the body's top beside the neck, where the wrap has no body: its points piled on the body's
+    # edge 10-25 units past the neck's far side, a thin spike standing apart from the neck (measured, 5 Dec). Turned,
+    # the far wing's part above the body's top (FAR_TOP) is behind the neck and not drawn; its snap tab, turned away,
+    # neither.
+    turned = getattr(p, 'view', '') == 'three'
     for sgn in (-1, 1):                                          # the stand collar's two wings, open and turned out
         inner = -26 if sgn < 0 else 28
+        if turned and sgn > 0:
+            p.poly(curve([(inner - 4, FAR_TOP), (54, FAR_TOP), (62, 16), (inner + 2, 30)], 2), dk(jk, 0.92), INK, 2.4)
+            continue
         wing = [(inner - sgn * 4, -30), (sgn * 54, -38), (sgn * 62, 16), (inner + sgn * 2, 30)]
         p.poly(curve(wing, 2), dk(jk, 0.92), INK, 2.4)
         p.line([(inner - sgn * 1, -28), (sgn * 52, -34)], sheen, 2.4)                    # the light on its top edge
-    p.poly([(34, -16), (60, -22), (62, -4), (36, 0)], dk(jk, 0.92), INK, 1.6)            # the snap tab
-    for x in (43, 54):
-        p.poly(oval(x, -10, 4.0, 4.0, 8), silver, INK, 0.9)
+    if not turned:
+        p.poly([(34, -16), (60, -22), (62, -4), (36, 0)], dk(jk, 0.92), INK, 1.6)        # the snap tab
+        for x in (43, 54):
+            p.poly(oval(x, -10, 4.0, 4.0, 8), silver, INK, 0.9)
     for sgn in (-1, 1):                                          # the chest seams, double stitched, to the fronts' edges
         a, c = (sgn * 0.9 * sw, 126), (sgn * 34, 112)
         p.line(open_curve([a, (sgn * 0.55 * sw, 104), c], 3), INK, 1.8)

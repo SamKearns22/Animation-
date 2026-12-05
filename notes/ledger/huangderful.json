@@ -6053,6 +6053,227 @@
    "stage": "learn",
    "account": "B",
    "model": "opus"
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "kQFHdnt6",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7VgBVMVwn5kQFHdnt6",
+   "src": "app",
+   "usd": 3.59,
+   "cost": 0.98,
+   "stage": "learn",
+   "account": "B",
+   "model": "opus",
+   "steps": 69,
+   "hist_k": 170,
+   "kinds": {
+    "film-file search": 4.3,
+    "tool search": 30.4,
+    "page.py": 0.8,
+    "renders": 1.8,
+    "pictures": 5.0,
+    "edit results": 3.0,
+    "reading notes": 0.8,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "app tools (chats, files sent)": 0.3,
+    "running checks and tools": 0.1,
+    "Claude's words (thinking and writing)": 34.5,
+    "start-up reading": 16.6,
+    "messages and reminders": 1.5
+   },
+   "calls": {
+    "film-file search": 7,
+    "tool search": 38,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 9,
+    "other": 11
+   },
+   "split": {
+    "usd": 3.5977,
+    "total": 3.5977,
+    "floor_k": 42,
+    "blocks": {
+     "new writes": 28.6,
+     "carried history": 27.8,
+     "Claude's words": 25.0,
+     "start-up floor": 18.6
+    },
+    "origins": {
+     "Claude's words": 38.7,
+     "result: tool search": 25.9,
+     "start-up floor": 18.6,
+     "result: pictures": 6.7,
+     "result: film-file search": 6.0,
+     "messages and reminders": 1.7,
+     "Claude's edits": 1.0,
+     "result: page.py": 0.8,
+     "result: other": 0.4,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 18.6,
+     "thinking": 17.2,
+     "reading kit code": 16.2,
+     "commands": 8.6,
+     "looking at pictures": 6.7,
+     "writing notes": 6.5,
+     "reading film code": 5.8,
+     "writing code": 5.5,
+     "start-up and handover tools": 3.2,
+     "reading notes": 3.1,
+     "reading guides": 2.0,
+     "messages to Sam": 1.9,
+     "running checks and tools": 1.8,
+     "the app's notices and reminders": 0.9,
+     "background-job notices": 0.5,
+     "renders": 0.5,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "tool lookups": 0.2,
+     "git and saving": 0.1,
+     "edit results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/huangderful_s2.py",
+      5.3,
+      0.0983
+     ],
+     [
+      "source/sitting_b.py",
+      4.7,
+      0.0847
+     ],
+     [
+      "source/sitting.py",
+      4.1,
+      0.0768
+     ],
+     [
+      "source/sitting_c.py",
+      3.0,
+      0.0532
+     ],
+     [
+      "source/midterminal_set.py",
+      2.9,
+      0.0493
+     ],
+     [
+      "guides/pose-kits.md",
+      2.4,
+      0.0466
+     ],
+     [
+      "/tmp/claude-0/s/853358677991/scratchpad/pf.jpg",
+      3.2,
+      0.036
+     ],
+     [
+      "/home/user/animation-/references/sitting/legs-dangling-from-desk-edge.jpg",
+      1.6,
+      0.0289
+     ],
+     [
+      "/tmp/claude-0/s/853358677991/scratchpad/try1.jpg",
+      1.6,
+      0.0263
+     ],
+     [
+      "/tmp/claude-0/s/853358677991/scratchpad/sheet1.jpg",
+      1.6,
+      0.0235
+     ],
+     [
+      "/tmp/claude-0/s/853358677991/scratchpad/sheet2.jpg",
+      1.6,
+      0.0226
+     ],
+     [
+      "/tmp/claude-0/s/853358677991/scratchpad/one.png",
+      1.6,
+      0.0212
+     ],
+     [
+      "notes/learn/perch/refs/resolute-perch-01.jpg",
+      1.6,
+      0.0197
+     ],
+     [
+      "notes/learn/perch/refs/desk-perch-03.jpg",
+      1.6,
+      0.0197
+     ],
+     [
+      "source/midterminal_cast.py",
+      1.7,
+      0.0179
+     ],
+     [
+      "notes/learn/head-tip/README.md",
+      1.1,
+      0.0145
+     ],
+     [
+      "source/people.py",
+      0.8,
+      0.0143
+     ],
+     [
+      "source/pose_test.py",
+      0.8,
+      0.0143
+     ],
+     [
+      "source/huangderful.py",
+      0.5,
+      0.0081
+     ],
+     [
+      "notes/learn/head-tip/practice.py",
+      0.4,
+      0.0079
+     ],
+     [
+      "notes/learn/perch/README.md",
+      0.6,
+      0.0074
+     ],
+     [
+      "source/huangderful_join.sh",
+      0.5,
+      0.0052
+     ],
+     [
+      "source/wikifetch.py",
+      0.4,
+      0.0049
+     ],
+     [
+      "source/gta_rehearse.py",
+      0.4,
+      0.0041
+     ],
+     [
+      "notes/huangderful.md",
+      0.3,
+      0.004
+     ]
+    ],
+    "base_pct": 14.3
+   }
   }
  ],
  "checks": {},
@@ -6172,6 +6393,10 @@
   {
    "date": "2026-12-05",
    "spent": 22.88
+  },
+  {
+   "date": "2026-12-05",
+   "spent": 23.86
   }
  ],
  "notes_tags": {
@@ -6180,7 +6405,8 @@
   "27": "CONTACT (no tool: the hands were pasted over by the scene's own code; test clips pass no send check; seen once as \"odd\" and not settled)",
   "28": "none (a choice)",
   "29": "none (a choice)",
-  "37": "-"
+  "37": "-",
+  "38": "-"
  },
  "stages": [
   {

@@ -37,3 +37,8 @@ tip_switch_off_unchanged, 69 heads, fingerprints in locked-mainline.json):**
   top outside the head, or the neck stretched past 1.5 times its length (the head lifted off the body).
 
 **Practice sheet:** `practice.py OUT [hat]` (front, three-quarter, side; tips -40 to +60).
+
+**Fingerprints refreshed (5 Dec, scene-2 chat 5, note 38):** the leather jacket's far collar wing no longer sticks up
+beside the neck when Jensen is turned three-quarter (people_famous.leather_top; kittest far_collar_wing_turned). That
+changed only Jensen's 12 three-quarter pictures here (front and side identical; the change is a patch about 16 x 34
+pixels at the collar, checked old against new), so locked-mainline.json was written again.
