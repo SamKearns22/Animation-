@@ -45,6 +45,8 @@ KITLOG = os.path.join(LOGS, 'kittests-last.log')     # local to the chat's machi
 STATE = os.path.expanduser('~/.claude/watcher')
 
 PROMISES = {
+    'methods.py': ('a new film\'s notes get the proven way to draw each kind of thing it has, and say plainly which kinds have no proven way yet, at its start', 'kittest methods_read_at_start'),
+    'phonelook.py': ('a new or changed person, place or pose gets one phone-size picture the moment the tool makes it, with a line saying where; finished films draw nothing', 'kittest phone_picture_as_each_piece_is_made'),
     'actingset.py': ('a film after DWP\'d draws its feelings and gestures from the set Sam passed, never a guessed setting; DWP\'d and earlier films are untouched', 'kittest acting_set_automatic'),
     # hooks (.claude/settings.json)
     'setup.sh': ('the tools are installed and the newest main line is fetched before Sam\'s first message',

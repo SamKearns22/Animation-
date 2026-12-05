@@ -4,3 +4,4 @@ notes/ledger/app-costs.tsv merge=ledger
 notes/ledger/sam/*.md merge=union
 notes/kittest-stamps.tsv merge=union
 notes/kittest-films.tsv merge=union
+notes/phone/made.tsv merge=union

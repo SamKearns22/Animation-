@@ -60,6 +60,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
+- **A `LOOK (phone size)` line (Right first time 3):** the people, places or pose tool just made a new or changed piece and drew it as a phone shows it (`notes/phone/FILM/`): open that picture then, as a viewer, before building on it.
 - At the end: each new thing that passed the critique gets a row in the catalogue's "Passed the critique".
 - **Every picture for Sam carries the paper look (rule S7, Sam 3 Dec):** `house_look.for_sam` on the whole frame, then crop (a film's `still()`); checks read the clean frame.
 

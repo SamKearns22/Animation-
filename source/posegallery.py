@@ -290,7 +290,13 @@ AVOID = {                  # views a pose fails the hand check in (rule 41): a f
 
 def pose(name, sp):
     """A gallery pose by name, for this person."""
-    return next(f for n, f, _ in GALLERY if n == name)(sp)
+    fn = next(f for n, f, _ in GALLERY if n == name)
+    try:                                          # Right first time 3: a phone-size picture of a new or changed pose
+        import phonelook
+        phonelook.made('kit', 'pose', name, phonelook.pose_text(fn))
+    except Exception as e:                        # the picture is a help, never in the film's way
+        print(f'phonelook: no picture ({e})', file=sys.stderr)
+    return fn(sp)
 
 
 # ------------------------------------------------------------------------------------------------ the sheet

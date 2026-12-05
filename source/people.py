@@ -1002,6 +1002,16 @@ def people_file(film):
     return os.path.join(ROOT, 'story', f'{film}-people.txt')
 
 
+def _phone_look(film, ds):
+    """phonelook.made for each person whose description is new or changed (drawn in another process; never a stop)."""
+    try:
+        import phonelook
+        for w, d in ds.items():
+            phonelook.made(film, 'person', w, phonelook.person_text(d))
+    except Exception as e:                        # the picture is a help, never in the film's way
+        print(f'phonelook: no picture ({e})', file=sys.stderr)
+
+
 def load(film):
     """The film's people file -> {who: engine person} (crowds apart: crowds())."""
     ds = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' not in d}
@@ -1009,6 +1019,7 @@ def load(film):
     if no:
         raise DescriptionError(f"{film}: {', '.join(no)}: the body line must say woman or man "
                                f"(e.g. 'body: 1.70 m, woman'; Sam's note 5)")
+    _phone_look(film, ds)                         # Right first time 3: a phone-size picture of a new or changed person
     for d in ds.values():
         d['_new'] = True
         d['pony_edge'] = True                     # crowd pool chat 1: turned ponytails hang from the back edge
