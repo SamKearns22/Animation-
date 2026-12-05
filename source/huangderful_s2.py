@@ -161,7 +161,13 @@ def jensen(t):
             for sd, sg in (('L', 1), ('R', -1)):                    # legs split fore and aft, arms flung out
                 f = j['foot' + sd]
                 j['foot' + sd] = (f[0], f[1] - 90 * split, f[2] + sg * 260 * split)
-            _arms(j, sp, 150 - 20 * (1 - split), 125 + 15 * split, 345)
+            # arms fore and aft with the legs, as a leap reads from the side (note 49's round, 5 Dec: flung out to
+            # the sides, the near arm crossed his face once the closer lens of note 45 showed him big, 16.7-16.9 s)
+            for sd, fwd in (('R', 1), ('L', -1)):
+                sh = j['sh' + sd]
+                up = 120 if fwd > 0 else 60
+                A.arm_keys(j, sp, sd, 0.0, [(0.0, ((sh[0] + (40 if sd == 'R' else -40) * split, sh[1] - up * split
+                                                    + 150 * (1 - split), sh[2] + fwd * 300 * split), 'down', 'palm'))])
             face['brow_up'] = face.get('brow_up', 0.0) + 0.02
         else:                                                       # knees take the weight, then he rises
             k = math.sin(math.pi * min(1.0, (t - JUMP[1]) / 0.25))
@@ -302,8 +308,8 @@ def staff(i, t, B):
 
 # ---------------------------------------------------------------------------------------------- shot 3: the dancers
 ARC = [(-1.75, 2.0), (-1.15, 2.6), (-0.55, 3.2), (0.55, 3.2), (1.15, 2.6), (1.75, 2.0)]   # Sam's note 29: a chevron pointing at us
-LENS = {2: 2.2, 3: 1.4}
-FOLLOW, AIM_Y, LEAD = 0.0, 1.05, 2.0   # note 45: how far shot 2's aim follows Jensen (0: the fixed keys as approved)      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
+LENS = {2: 3.2, 3: 1.4}   # shot 2: 2.2 -> 3.2 (note 45, Sam's pick 2, 5 Dec: "closer still")
+FOLLOW, AIM_Y, LEAD = 1.0, 0.85, -0.5   # note 45: how far shot 2's aim follows Jensen (0: the fixed keys as approved)      # each shot's lens against the set's own (a longer lens: people bigger, the set closer behind)
 F0 = NS.F
 
 

@@ -215,20 +215,43 @@ LOOK = [(23.6, 0.8), (24.3, 0.8), (24.9, -0.6), (25.4, -0.6), (25.9, 0.7), (26.2
 #      the cash: our right, our left, right again; then to Jensen (our left) from 26.4 s (Sam: face-on only, note 44)
 
 
+# Trump's face over the shot (note 47 greed; note 49, Sam, 5 Dec: "make his expressions more fluid as they move ... he's
+# really pleased with himself"): every value eased between these keys, nothing switched in a step (the teeth too)
+FACE_KEYS = [  # time, frown, brow_up (our left, our right), lid4, squint, smirk, teeth
+    (23.6, 0.05, (-0.01, 0.01), 0.30, 0.20, 0.35, 0.0),     # the cut: taking it in, a first curl of the lip
+    (24.3, 0.08, (-0.03, 0.02), 0.42, 0.35, 0.85, 0.6),     # greed spreading as his eyes go over the cash
+    (25.2, 0.08, (-0.03, 0.03), 0.45, 0.40, 1.05, 1.0),     # the full greedy smirk, teeth bared
+    (26.2, 0.08, (-0.03, 0.03), 0.45, 0.42, 1.10, 1.0),
+    (26.9, 0.06, (-0.02, 0.045), 0.50, 0.48, 1.15, 0.35),   # to Jensen: smug, very pleased with himself
+    (27.5, 0.06, (-0.02, 0.05), 0.52, 0.50, 1.15, 0.3)]
+
+
 def trump_face(t):
-    """Mean-spirited greed (Sam, 5 Dec, note 47: "Trump's face -- let's go for mean spirited greed"; was awe, wonder
-    and joy), looking round at the cash with his eyes (face-on, note 44): brows pulled down and in, one cocked, eyes
-    narrowed, a one-sided smirk baring a sliver of teeth (midterminal_cast.trump_head smirk, crease); then (26.4 s on)
-    his look at Jensen: the same narrowed eyes over a closed, satisfied smirk (the brief's loving look, made greedy)."""
+    """Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
+    (face-on, note 44), then at Jensen: FACE_KEYS eased (midterminal_cast.trump_head smirk and crease)."""
     f = dict(look=_sweep(t, LOOK), crease=True, mouth='rest')
-    k = _ease((t - 23.75) / 0.4)                   # the smirk spreads as he takes in the cash
-    if t < 26.35:
-        f.update(frown=0.08, brow_up=(-0.03, 0.01), lid4=0.42, squint=0.35, smirk=0.55 + 0.45 * k, teeth=k > 0.5)
-    else:                                          # to Jensen: satisfied, the teeth hidden, lids lower still
-        f.update(frown=0.06, brow_up=(-0.02, 0.02), lid4=0.46, squint=0.4, smirk=1.0, teeth=False)
+    f['frown'] = _sweep(t, [(k[0], k[1]) for k in FACE_KEYS])
+    f['brow_up'] = tuple(_sweep(t, [(k[0], k[2][i]) for k in FACE_KEYS]) for i in (0, 1))
+    for n, col in (('lid4', 3), ('squint', 4), ('smirk', 5), ('teeth', 6)):
+        f[n] = _sweep(t, [(k[0], k[col]) for k in FACE_KEYS])
     if 25.15 <= t < 25.27:                         # one blink
         f['blink'] = True
     return f
+
+
+def trump_joints(sp, arms=True):
+    """Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
+    out at its back edge, the forearms across it and the hands together in the middle, smug (the desk top is 0.76 m
+    up: y 236 in his seated frame). Face-on, forearms pointed at the lens showed only two lumps at the edge."""
+    import moves
+    import sitting as SIT
+    j = moves.seated(sp)
+    j['seated'] = False
+    if arms:
+        for s_, sg in (('L', -1), ('R', 1)):
+            a = SIT.arm_rest((45.0, 236.0, 260.0), 236.0, 'fist')       # the kit's resting forearm (rule 78)
+            V.arm_to(j, s_, (sg * a['hand'][0], a['hand'][1], a['hand'][2]), a['pole'], 'fist')
+    return j
 
 
 def trump_item(t, cm):
@@ -243,11 +266,47 @@ def trump_item(t, cm):
         (Xf, Yf), _ = cm_.project((tx, 0.0, tz - 0.05))
         s = (Yf - Yn) / 928.0
         yaw = cm_.yaw_of((tx, 0, tz), (0.0, -1.0))
-        j = moves.seated(sp)
-        j['seated'] = False
-        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=0.0)
+        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, trump_joints(sp),
+                 head_yaw=0.0)
         #   note 44 (Sam, 5 Dec): face-on only in this shot; he looks round with his eyes (trump_face: look)
     return ((tx, 1.0, tz - 0.3), draw)
+
+
+def trump_arms_item(t, cm):
+    """Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
+    near). So after the desk, his arms alone are painted again: the pixels that change when only the sleeves' and
+    skin's colours change (the torso and the desk untouched), from the same drawing. Sorted just nearer than the desk
+    (ref (0, 0.5, 3.0)); the cash on the desk nearer still paints over them as it should."""
+    import numpy as np
+    _, base = trump_item(t, cm)
+
+    def draw(img, cm_):
+        a = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        b = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        base(a, cm_)
+        _keyed(b, cm_)
+        A, Bk = np.asarray(a).astype(int), np.asarray(b).astype(int)
+        m = (np.abs(A[..., :3] - Bk[..., :3]).sum(-1) > 24) & (A[..., 3] > 0)
+        m[:int(top_line), :] = False                          # above the desk's back edge he is already right
+        lay = a.copy()
+        from PIL import ImageFilter                           # grown 2 px each way to take in the arms' ink outlines
+        mk = Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))
+        mk = Image.fromarray((np.asarray(mk) > 0) & (A[..., 3] > 0)).convert('L').point(lambda v: 255 if v else 0)
+        mk = Image.fromarray(np.where(np.arange(img.size[1])[:, None] < int(top_line), 0, np.asarray(mk)).astype('uint8'))
+        lay.putalpha(mk)
+        img.alpha_composite(lay) if img.mode == 'RGBA' else img.paste(lay, (0, 0), lay)
+
+    def _keyed(b, cm_):
+        old = MC.TRUMP
+        k = dict(old, sleeve=(255, 0, 255), skin=(0, 255, 255))
+        MC.TRUMP = k
+        try:
+            trump_item(t, cm_)[1](b, cm_)
+        finally:
+            MC.TRUMP = old
+    back = (0.0, DESK_H, MS.DESK[1] + DESK_D / 2)
+    top_line = cm.project(back)[0][1]
+    return ((0.0, 0.5, MS.DESK[1] - 0.03), draw)
 
 
 # --------------------------------------------------------------------------------------------------------- camera
@@ -264,7 +323,7 @@ def frame(t, faults=None):
     B.SS = 1
     cm = cam4(t)
     img = Image.new('RGBA', (1080, 1920), (0, 0, 0, 255))
-    people = [(r[0], r[2], fn) for r, fn in (jensen_item(t, cm, faults), trump_item(t, cm))]
+    people = [(r[0], r[2], fn) for r, fn in (jensen_item(t, cm, faults), trump_item(t, cm), trump_arms_item(t, cm))]
     MS_items = MS.items
     extra = cash_items()
 

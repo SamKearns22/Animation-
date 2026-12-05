@@ -463,9 +463,10 @@ def trump_head(img, p, sp, t, hx, hy):
         low = [(mw * 0.95, y0 - 0.04 * k), (mw * 0.45, y0 + 0.022 - 0.01 * k), (-mw * 0.1, y0 + 0.034),
                (-mw * 0.6, y0 + 0.03), (-mw * 0.95, y0 + 0.016)]
         p.poly(curve(f.pts(line + low), 3), (196, 116, 98), None)       # the lower lip, thin, fuller on the flat side
-        if teeth:
+        tk = float(teeth)                              # note 49: how far the teeth show (0..1), so it can ease
+        if tk > 0.05:
             top = [(-mw * 0.05, y0 + 0.002), (mw * 0.45, y0 - 0.008 * k), (mw * 0.85, y0 - 0.038 * k)]
-            bot = [(mw * 0.8, y0 - 0.026 * k), (mw * 0.45, y0 + 0.008), (0.0, y0 + 0.012)]
+            bot = [(mw * 0.8, y0 - 0.038 * k + 0.012 * tk), (mw * 0.45, y0 - 0.006 + 0.014 * tk), (0.0, y0 + 0.002 + 0.01 * tk)]
             p.poly(curve(f.pts(top + bot), 3), (250, 248, 240), INK, 1.4)
         p.line(open_curve(f.pts(line), 3), INK, 2.6)
         p.line(curve(f.pts([(mw * 1.0, y0 - 0.075 * k), (mw * 1.12, y0 - 0.045 * k), (mw * 1.1, y0 - 0.01)]), 2), INK, 2.0)
