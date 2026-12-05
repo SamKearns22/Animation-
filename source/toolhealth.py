@@ -16,7 +16,7 @@ per tool for Sam: working / partly (what it misses) / broken / not built.
 MAP
   Rec ............. the records, read once and lazily (git last 7 days, ledger rows, Sam's messages, show logs, plain-
                     words log, settings hooks); a kittest passes its own saved example in place of any part
-  TOOLS ........... id, Sam's name, promise (one plain sentence), reach(R), use(R); R13 listed as not built
+  TOOLS ........... id, Sam's name, promise (one plain sentence), reach(R), use(R); R13 (printout and picture limits) built 5 Dec
   check(R) ........ [(tool, reach, use, line)]; line() the one plain line for Sam
   at_start(film) .. kitfilm.at_start / begin: the report with the kit tests at a film's start, saved to
                     notes/logs/toolhealth.txt (and printed by handover start)
@@ -642,6 +642,41 @@ def missing(why):
     return lambda R: ('missing', why)
 
 
+def limits_reach(R):
+    """R13: the limits hook is switched on before every step and its own test passes. Always 'partly' at best, said
+    plainly: Claude Code lets a hook cut a printout only by changing the step before it runs, so search results,
+    outside tools' answers and pictures that do not come from a picture file are out of its reach; and a long printout
+    is cut to its first and last lines, not to its faults."""
+    try:
+        hooks = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))['hooks'].get('PreToolUse', [])
+    except (OSError, ValueError, KeyError):
+        hooks = []
+    on = [g.get('matcher', '') for g in hooks for h in g.get('hooks', []) if 'limits.py' in h.get('command', '')]
+    if not on:
+        return 'broken', 'it is not switched on (no step before each tool runs it)'
+    if not any(m in ('*', '') or ('Bash' in m and 'Read' in m) for m in on):
+        return 'broken', f'it is switched on only for {on[0]}, not for shell commands and file reads'
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('limits', os.path.join(ROOT, '.claude', 'hooks', 'limits.py'))
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        if L.test():
+            return 'broken', 'its own test fails'
+    return 'partly', ('it cuts shell printouts and whole-file reads and stops a second loose picture file, but cannot '
+                      'reach search results, outside tools or pictures not opened as files, and keeps the first and '
+                      'last lines rather than only the faults')
+
+
+def limits_use(R):
+    import hookran
+    t = hookran.last('limits.py')
+    if t and t > (datetime.now(timezone.utc) - timedelta(days=DAYS)).timestamp():
+        return 'ok', 'seen running in a chat this week'
+    return 'partly', 'switched on but not yet seen running in a chat on this machine'
+
+
 def catalogue_reach(R):
     """The kit list: every file a row names exists, and no film opened since 25 Nov has a build with no row."""
     sys.path.insert(0, os.path.join(ROOT, 'source'))
@@ -682,7 +717,7 @@ TOOLS = [
     ('body', 'The body check on finished films', 'no finished film reaches Sam without its body check and fresh critique', body_reach, body_use),
     ('cast', 'The cast check', 'every woman in a cast is drawn and read as a woman, every man as a man', cast_reach, cast_use),
     ('limits', 'Printout and picture limits', 'long printouts are cut to the faults and pictures go on one sheet',
-     missing('not built yet (a reserve job Sam has listed)'), missing('not built yet')),
+     limits_reach, limits_use),
 ]
 RANK = {'ok': 0, 'partly': 1, 'broken': 2, 'missing': 3}
 
