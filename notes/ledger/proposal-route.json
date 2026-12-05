@@ -28410,6 +28410,1209 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "9e5519f4",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.41,
+   "src": "estimate",
+   "sid": "session_01J1JB7YdfGeK6SffGCLbwtr",
+   "steps": 147,
+   "hist_k": 274,
+   "kinds": {
+    "tool search": 31.1,
+    "whole-file .py read": 0.4,
+    "page.py": 0.7,
+    "renders": 1.4,
+    "pictures": 7.8,
+    "small shell commands (listing, moving, copying)": 1.5,
+    "running checks and tools": 2.0,
+    "edit results": 3.5,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 37.7,
+    "start-up reading": 13.0,
+    "messages and reminders": 0.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 113,
+    "whole-file .py read": 2,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 8,
+    "pictures": 18,
+    "other": 22
+   },
+   "split": {
+    "usd": 8.8278,
+    "total": 8.8278,
+    "floor_k": 41,
+    "blocks": {
+     "carried history": 36.6,
+     "Claude's words": 26.1,
+     "new writes": 21.2,
+     "start-up floor": 16.0
+    },
+    "origins": {
+     "Claude's words": 46.3,
+     "result: tool search": 27.6,
+     "start-up floor": 16.0,
+     "result: pictures": 6.1,
+     "Claude's edits": 1.3,
+     "result: other": 1.2,
+     "messages and reminders": 0.8,
+     "result: page.py": 0.5,
+     "result: renders": 0.2
+    },
+    "named": {
+     "reading kit code": 19.9,
+     "writing code": 19.7,
+     "thinking": 18.9,
+     "start-up reading (rules, tools, first files)": 16.0,
+     "commands": 6.5,
+     "looking at pictures": 6.1,
+     "reading notes": 3.5,
+     "running checks and tools": 3.4,
+     "messages to Sam": 2.3,
+     "start-up and handover tools": 0.8,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "reading guides": 0.8,
+     "our hooks (start-up, checks after each step)": 0.3,
+     "the app's notices and reminders": 0.3,
+     "writing notes": 0.2,
+     "background-job notices": 0.2,
+     "renders": 0.2,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 16,
+    "work_pct": 0.2,
+    "reads": [
+     [
+      "notes/proposals/right-first-time-step0.md",
+      1.8,
+      0.0593
+     ],
+     [
+      "source/preflight.py",
+      1.2,
+      0.04
+     ],
+     [
+      "source/seenchecks.py",
+      0.7,
+      0.0234
+     ],
+     [
+      "source/levelcheck.py",
+      0.7,
+      0.0234
+     ],
+     [
+      "source/lightcheck.py",
+      0.7,
+      0.0234
+     ],
+     [
+      "source/kittests_body.py",
+      0.7,
+      0.0231
+     ],
+     [
+      "source/places.py",
+      0.6,
+      0.019
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.0162
+     ],
+     [
+      "notes/ledger/sam/fgclbwtr.md",
+      0.5,
+      0.0162
+     ]
+    ],
+    "base_pct": 12.3
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "guides": 6,
+     "film notes": 8,
+     "shared:levelcheck.py": 1,
+     "shared:seenchecks.py": 2,
+     "shared:preflight.py": 2,
+     "shared:people.py": 1,
+     "shared:places.py": 2,
+     "shared:kittests.py": 4,
+     "shared:kittests_body.py": 2,
+     "other": 22,
+     "shared:pounce.py": 4,
+     "shared:moves.py": 5,
+     "shared:wolf.py": 1,
+     "shared:views.py": 2,
+     "shared:views_d.py": 2,
+     "shared:brexit_is_done_action.py": 4,
+     "shared:castsheet.py": 1,
+     "shared:lying_c.py": 3,
+     "shared:attack.py": 3,
+     "shared:lying_b.py": 4,
+     "shared:lying_flat.py": 1,
+     "shared:turnhead.py": 4,
+     "shared:facehouse_c.py": 2,
+     "shared:hair3d.py": 6,
+     "shared:kittests_proposals.py": 4,
+     "shared:lying.py": 1,
+     "shared:kitmarks.py": 1,
+     "shared:kittests_drawing.py": 2,
+     "shared:people_before.py": 1,
+     "shared:kitfilm.py": 2,
+     "shared:catalogue.py": 1,
+     "shared:bob3d.py": 1,
+     "shared:methods.py": 2,
+     "shared:handover.py": 2,
+     "shared:ledger.py": 2,
+     "shared:costwatch.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git branch -a | head -20 && python3 source/branches.py s",
+      "",
+      262
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      551
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/ledger/sam/fgclbwtr.md",
+      "sed -n 1,12p guides/job-packs.md && sed -n 116,128p guides/job-packs.md && cat n",
+      "",
+      3812
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "^#",
+      "",
+      1205
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "sed -n 223,400p notes/proposals/right-first-time-step0.md",
+      "",
+      7028
+     ],
+     [
+      5,
+      "other",
+      "shared:levelcheck.py",
+      "source/levelcheck.py source/lightcheck.py source/seenchecks.py",
+      "untested\\|COULD NOT",
+      "",
+      613
+     ],
+     [
+      6,
+      "other",
+      "shared:seenchecks.py",
+      "source/seenchecks.py source/levelcheck.py source/lightcheck.py source/preflight.",
+      "levelcheck\\|lightcheck\\|seenchecks.untested\\|untested(",
+      "",
+      8419
+     ],
+     [
+      7,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/levelcheck source/lightcheck",
+      "LEVEL_PIECES\\|PLACE_VIEWS",
+      "",
+      4825
+     ],
+     [
+      8,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BEFORE_ONE_LINE",
+      "",
+      554
+     ],
+     [
+      9,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "place\\|huang\\|wound",
+      "",
+      252
+     ],
+     [
+      10,
+      "other",
+      "shared:places.py",
+      "source/places.py story/*/places*",
+      "sed -n 160,200p source/places.py && ls story | head -30 && ls story/*/places* 2>",
+      "",
+      2326
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "story/*-places.txt story/*-people.txt",
+      "ls story/*-places.txt story/*-people.txt && python3 -c \" import sys; sys.path.in",
+      "",
+      547
+     ],
+     [
+      14,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "seenchecks.untested\\|def kt_.*untest\\|could_not\\|quiet_checks",
+      "",
+      31
+     ],
+     [
+      15,
+      "other",
+      "shared:preflight.py",
+      "source/*.py source/preflight.py source/kittests.py",
+      "untested(",
+      "",
+      336
+     ],
+     [
+      16,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/*.py",
+      "straight_edges_read_level\\|places_keep_one_light",
+      "",
+      2925
+     ],
+     [
+      18,
+      "other",
+      "shared:seenchecks.py",
+      "source/seenchecks.py source/preflight.py source/kittests_body.py source/kittests",
+      "^import\\|^def \\|^@test",
+      "",
+      318
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_body.py' s=open(p).read() old=\"\"\" checks ne",
+      "",
+      3219
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py --names quiet_checks_say_could_not_test,p",
+      "",
+      138
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import seenchecks as S, im",
+      "",
+      404
+     ],
+     [
+      23,
+      "other",
+      "shared:pounce.py",
+      "source/pounce.py",
+      "^def \\|^class \\|    def ",
+      "",
+      5324
+     ],
+     [
+      24,
+      "other",
+      "shared:pounce.py",
+      "source/pounce.py source/moves.py source/lying_c.py",
+      "def fall",
+      "",
+      3713
+     ],
+     [
+      25,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/lying_c.py",
+      "sed -n 800,900p source/moves.py && sed -n 1,80p source/lying_c.py",
+      "",
+      9771
+     ],
+     [
+      27,
+      "other",
+      "shared:wolf.py",
+      "source/wolf.py source/*.py",
+      "^def ",
+      "",
+      7247
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "notes/learn",
+      "wolf-topple",
+      "",
+      767
+     ],
+     [
+      31,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views*.py",
+      "^def person\\|^def draw\\|^def figure",
+      "",
+      6755
+     ],
+     [
+      32,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/wolf.py",
+      "sed -n 279,300p source/views_d.py && sed -n 563,646p source/wolf.py && sed -n 71",
+      "",
+      7382
+     ],
+     [
+      33,
+      "other",
+      "shared:brexit_is_done_action.py",
+      "source/brexit_is_done_action.py",
+      "wolf\\.\\|views_d\\|person(\\|house_ctx\\|Ctx(",
+      "",
+      1862
+     ],
+     [
+      34,
+      "other",
+      "shared:brexit_is_done_action.py",
+      "source/brexit_is_done_action.py",
+      "sed -n 1,60p source/brexit_is_done_action.py | head -60; sed -n 84,140p source/b",
+      "",
+      8783
+     ],
+     [
+      35,
+      "other",
+      "shared:pounce.py",
+      "source/*.py source/pounce.py",
+      "def ppm",
+      "",
+      6220
+     ],
+     [
+      36,
+      "other",
+      "shared:pounce.py",
+      "source/pounce.py source/places.py",
+      "python3 source/pounce.py demo; sed -n 640,700p source/places.py",
+      "",
+      1699
+     ],
+     [
+      37,
+      "other",
+      "shared:castsheet.py",
+      "source/views*.py source/castsheet.py source/moves.py",
+      "head_lean",
+      "",
+      2394
+     ],
+     [
+      38,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "(t_land, t_down) after the hit for a hard throw backwards: the hips drop from st",
+      "",
+      177
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/w && cd /home/user/Animation- && cat > /tmp/w/strip.py <<'EOF' imp",
+      "",
+      67
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "^\\[",
+      "",
+      9
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "story/huangderful-people.txt",
+      "^[a-z]",
+      "",
+      462
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "^\\['",
+      "",
+      31
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "^\\['",
+      "",
+      31
+     ],
+     [
+      49,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "python3 - <<'EOF' p='source/moves.py' s=open(p).read() old_start = s.index(\" leg",
+      "",
+      2843
+     ],
+     [
+      50,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "^\\['",
+      "",
+      31
+     ],
+     [
+      53,
+      "other",
+      "other",
+      "",
+      "^\\['",
+      "",
+      31
+     ],
+     [
+      55,
+      "other",
+      "shared:brexit_is_done_action.py",
+      "source/brexit_is_done_action.py source/lying.py source/lying*.py",
+      "lying.fall\\|lying\\.draw\\|'3d'",
+      "",
+      1411
+     ],
+     [
+      56,
+      "other",
+      "shared:brexit_is_done_action.py",
+      "source/brexit_is_done_action.py source/lying.py source/lying*.py",
+      "cam3\\s*=",
+      "",
+      4382
+     ],
+     [
+      57,
+      "other",
+      "shared:lying_c.py",
+      "source/brexit_is_done*.py source/lying_c.py",
+      "def set_cam",
+      "",
+      3264
+     ],
+     [
+      58,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py source/kittests_proposals.py",
+      "^def stand",
+      "",
+      1440
+     ],
+     [
+      60,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py",
+      ", flip=1):\n    \"\"\"Thrown hard onto the back (moves.thrown: feet swept, no squat;",
+      "",
+      102
+     ],
+     [
+      63,
+      "other",
+      "shared:attack.py",
+      "source/attack.py",
+      "time python3 source/attack.py sheet /tmp/w/attack.png 2>&1 | tail -15",
+      "",
+      54
+     ],
+     [
+      65,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py",
+      "hair",
+      "",
+      2202
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "source/views*.py",
+      "def _hair",
+      "",
+      4290
+     ],
+     [
+      67,
+      "other",
+      "film notes",
+      "source/*.py story/*-people.txt",
+      "lying\\.\\(draw\\|fall\\|stand\\|draw_volumes\\)",
+      "",
+      416
+     ],
+     [
+      68,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_d.py source/patriots3.py source/brexit_is_done_acti",
+      "lying\\.\\(draw\\|fall\\|stand\\|draw_volumes\\)",
+      "",
+      1274
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "source/patriots5*.py source/disgraced*.py source/milburn*.py source/huang*.py",
+      "import lying\\|lying\\.",
+      "",
+      31
+     ],
+     [
+      70,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py source/lying*.py",
+      "V._hair(sp)",
+      "",
+      3423
+     ],
+     [
+      74,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py",
+      "^def .*(k, sp",
+      "",
+      309
+     ],
+     [
+      75,
+      "other",
+      "shared:lying_b.py",
+      "source/lying_b.py",
+      "def draw_volumes",
+      "",
+      1537
+     ],
+     [
+      76,
+      "other",
+      "shared:lying_flat.py",
+      "source/lying_flat.py",
+      "head\\|hair",
+      "",
+      4054
+     ],
+     [
+      77,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/lying_flat.py source/views*.py",
+      "def head_view",
+      "",
+      2111
+     ],
+     [
+      81,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 940,1030p source/turnhead.py",
+      "",
+      5726
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "source/*.py source/house*.py source/turnhead*.py source/facehouse*.py",
+      "def hair",
+      "",
+      617
+     ],
+     [
+      83,
+      "other",
+      "shared:turnhead.py",
+      "source/facehouse*.py source/turnhead.py",
+      "\\.hair = \\|hair=\\|def _hair\\|P.hair\\b",
+      "",
+      1562
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "source/facehouse*.py source/head3d*.py",
+      "turnhead.register\\|TH.register\\|register(",
+      "",
+      254
+     ],
+     [
+      85,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 505,600p source/facehouse_c.py",
+      "",
+      4845
+     ],
+     [
+      86,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def draw",
+      "",
+      3252
+     ],
+     [
+      87,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def seen_mask",
+      "",
+      3830
+     ],
+     [
+      88,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^def _box",
+      "",
+      2506
+     ],
+     [
+      89,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py story/*-people.txt",
+      "cut=\\|'cut'",
+      "",
+      617
+     ],
+     [
+      90,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/freeze.py",
+      "self.tipped\\|self.pitch",
+      "",
+      888
+     ],
+     [
+      91,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/freeze.py",
+      "sed -n 66,82p source/turnhead.py; sed -n 1,12p source/freeze.py; ls store/source",
+      "",
+      2076
+     ],
+     [
+      92,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "^import math\\|^import",
+      "",
+      75
+     ],
+     [
+      95,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 335,352p source/hair3d.py",
+      "",
+      882
+     ],
+     [
+      102,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/*.py",
+      "pounce_victim_falls_by_the_hit",
+      "",
+      6540
+     ],
+     [
+      103,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py",
+      "^def bars_leave_a_face_between_them",
+      "",
+      4051
+     ],
+     [
+      104,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "s own lying pose (no pop). A knock-out (a\n    haymaker to the head) is still the",
+      "",
+      860
+     ],
+     [
+      106,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/kittests_proposals.py source/kittests.py",
+      "python3 - <<'EOF' p='source/moves.py' s=open(p).read() old=\"\"\" leg = max(leg, fl",
+      "",
+      100
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -2 import sys; sys.path.insert(0,'source') import ",
+      "",
+      92
+     ],
+     [
+      108,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "(timeout 3000 python3 source/kittests.py --changed > /tmp/w/kt_changed.txt 2>&1;",
+      "",
+      130
+     ],
+     [
+      114,
+      "other",
+      "shared:lying.py",
+      "source/lying.py source/lying_flat.py",
+      "sed -n 211,226p source/lying.py; sed -n 242,300p source/lying_flat.py",
+      "",
+      5225
+     ],
+     [
+      117,
+      "other",
+      "shared:attack.py",
+      "source/attack.py",
+      "k = (RIDE_HI - lift)",
+      "",
+      1118
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^ok\\|passed",
+      "",
+      398
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      452
+     ],
+     [
+      123,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^\\s*File\\|^\\s\\s",
+      "",
+      374
+     ],
+     [
+      124,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "python3 source/kitmarks.py mark lashes_ride_the_lid known \"right-first-time\" \"re",
+      "",
+      310
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def lashes_ride_the_lid",
+      "",
+      292
+     ],
+     [
+      126,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py story/grand-theft-autism-people.txt source/people.py",
+      "body",
+      "",
+      3519
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "source/people*.py",
+      "must say woman or man",
+      "",
+      795
+     ],
+     [
+      128,
+      "other",
+      "shared:people_before.py",
+      "source/people_before.py",
+      "sed -n 40,60p source/people_before.py",
+      "",
+      1170
+     ],
+     [
+      129,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests.py",
+      "python3 - <<'EOF' p='source/kittests_drawing.py' s=open(p).read() old=\"\"\" cast, ",
+      "",
+      76
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      352
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      267
+     ],
+     [
+      132,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "method table\\|step 2\\|Step 2",
+      "",
+      6818
+     ],
+     [
+      133,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "start\\|plan\\|brief",
+      "",
+      5300
+     ],
+     [
+      134,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "^def ",
+      "",
+      4182
+     ],
+     [
+      135,
+      "other",
+      "shared:kitfilm.py",
+      "source/kitfilm.py",
+      "sed -n 143,262p source/kitfilm.py",
+      "",
+      6560
+     ],
+     [
+      136,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      " ",
+      "",
+      4075
+     ],
+     [
+      137,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md guides/film-quality-rules.md",
+      "Solid 3D haircut\\|back of the head\\|seen from behind\\|crowds varied\\|from a real",
+      "",
+      2494
+     ],
+     [
+      138,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/kit-catalogue.md",
+      "^| 97 ",
+      "",
+      1810
+     ],
+     [
+      139,
+      "other",
+      "shared:bob3d.py",
+      "story/huangderful-people.txt source/bob3d.py",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import people ds=people.pa",
+      "",
+      317
+     ],
+     [
+      140,
+      "other",
+      "film notes",
+      "story/huangderful-people.txt",
+      "sed -n 10,30p story/huangderful-people.txt; python3 -c \" import sys; sys.path.in",
+      "",
+      1383
+     ],
+     [
+      141,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/bob3d.py",
+      "def flat_hair",
+      "",
+      3826
+     ],
+     [
+      144,
+      "other",
+      "shared:methods.py",
+      "source/methods.py source/kitfilm.py source/kittests*.py",
+      "hair\\|NO PROVEN",
+      "",
+      1626
+     ],
+     [
+      145,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "\n",
+      "",
+      126
+     ],
+     [
+      146,
+      "other",
+      "shared:methods.py",
+      "guides/job-packs.md source/methods.py guides/methods.md",
+      "^FAIL",
+      "",
+      152
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "",
+      "git status --short | head -30",
+      "",
+      549
+     ],
+     [
+      149,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      65
+     ],
+     [
+      150,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 265,300p guides/film-quality-rules.md",
+      "",
+      3420
+     ],
+     [
+      151,
+      "other",
+      "shared:handover.py",
+      "source/handover.py source/ledger.py",
+      "appcost\\|process",
+      "",
+      3066
+     ],
+     [
+      152,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/ledger/*.tsv notes/ledger",
+      "right-first-time",
+      "",
+      1047
+     ],
+     [
+      153,
+      "other",
+      "shared:costwatch.py",
+      "source/*.py source/costwatch.py source/ledger.py",
+      "COST WATCH",
+      "",
+      720
+     ],
+     [
+      154,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 206,225p source/ledger.py; python3 -c \" import sys; sys.path.insert(0,'so",
+      "",
+      1001
+     ],
+     [
+      155,
+      "other",
+      "other",
+      ".claude/hooks",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); sys.path.insert(0,'.claude",
+      "",
+      32
+     ],
+     [
+      156,
+      "other",
+      "other",
+      "",
+      "^FAIL\\|^kittests:\\|^EXIT",
+      "",
+      286
+     ],
+     [
+      157,
+      "other",
+      "shared:attack.py",
+      "notes/proposals/right-first-time-step0.md source/attack.py notes/learn/cause-eff",
+      "s leap and the man",
+      "",
+      351
+     ],
+     [
+      158,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 600 python3 source/handover.py end 2>&1 | tail -30",
+      "",
+      1276
+     ],
+     [
+      164,
+      "other",
+      "other",
+      "",
+      "^EXIT",
+      "",
+      742
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
