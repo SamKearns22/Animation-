@@ -19,3 +19,6 @@ Continue
 ### 2026-12-05T16:49:22
 What would this film be like if it did all the same things but on a 2D plane? I think the 3D/2D is making it look like slop.
 
+### 2026-12-05T16:53:02
+Redesign the imagery and movements of this film to work as a 2D execution. Try it on shot 1 all the way to the end of the first line
+
