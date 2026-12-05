@@ -270,6 +270,8 @@ def pose(j, sp, cloth=True, whole=False):
         _spread(P, R, j, sunk, lim)
     if seat is not None and sy is not None and sp.get('bare_seat'):
         _settle(P, R, seat, sy)
+    if cloth and sp.get('leg_drape'):           # R7 (5 Dec): the trouser leg as one flowing shape over the knee; the
+        soft = soft | _drape(P, R, j)          # cloth it moved rests on the seat's edge too (never through it)
     for _ in range(PRESS_ROUNDS):                # the seat and the other leg both press: settled in turn
         if seat is not None and sy is not None:
             over, lim = _cushion(P, seat, sy)
@@ -277,6 +279,88 @@ def pose(j, sp, cloth=True, whole=False):
             P[on, 1] = lim[on]
         _press_legs(P, R, j)
     return P, R
+
+
+# ------------------------------------------------------------------ R7 (5 Dec): one flowing seated leg in trousers
+# Sam (24 Nov, again 25-26 Nov): "No bum/circular knees", "the legs look awful", "knee to calf area could have smoother,
+# less rugged lines". Read off the seated reference photos (notes/learn/seated/refs: man-3q, man-side, man-front-a,
+# woman-3q): in trousers the thigh, knee and shin read as ONE shape: (1) behind the bent knee the cloth spans from the
+# thigh's underside to the calf in a soft curve (no V notch: the bent skin's crease is hidden by the cloth); (2) below
+# the knee the trouser leg hangs from the knee's widest point, so from the front and the side the shin is never
+# narrower than the knee just above it (no knee lobe sticking out past the shin). The measured body bent at 90 degrees
+# gave both faults (its skin creases behind the knee; the trouser shell was a fixed tube below the knee, narrower than
+# the pressed thigh's end). Switched on by the spec's leg_drape (people: every film not in BEFORE_LEG_DRAPE).
+DRAPE_F = 0.55          # the cloth's curve behind the knee: radius (rest decimetres, 5.5 cm; at 0.3 the V came back)
+DRAPE_BAND = 0.55       # the thigh's underside and the calf's back measured from this far from the knee to 3 times it
+DRAPE_IN, DRAPE_OUT = 110.0, 200.0   # the knee's smoothing: whole within this far of the knee joint, none past the other
+#                                      (person units: 17 and 30 cm, so the thigh's last third and the shin's top half)
+DRAPE_ROUNDS = 12       # smoothing rounds
+DRAPE_DEEP = 1.5        # behind the knee, flesh this many curve radii inside the outline moves out to the cloth
+
+
+def _drape(P, R, j):
+    """The seated trouser leg as one flowing shape (above): the cloth across the back of the bent knee, then the knee
+    and the thigh's end smoothed as one piece. Returns which points it moved (they rest on the seat like the thigh)."""
+    import views as V
+    side = _legside(R)
+    G = R['G']
+    s0 = (V.THIGH + V.SHIN) / np.mean([np.linalg.norm(R['J']['knee' + s] - R['J']['hip' + s])
+                                        + np.linalg.norm(R['J']['ankle' + s] - R['J']['knee' + s]) for s in 'LR'])
+    F, Bd = DRAPE_F * s0, DRAPE_BAND * s0
+    zone = np.zeros(len(P))
+    moved = np.zeros(len(P), bool)
+    for ks, sel in (('L', side > 0.5), ('R', side < -0.5)):
+        hip = np.array(j['hip' + ks], float)
+        K = np.array(V.knee_of(j, ks), float)
+        ft = np.array(j['foot' + ks], float)
+        a, b = _u(hip - K), _u(ft - K)
+        if a @ b < -0.8:                        # a near-straight leg (standing): nothing bends, nothing to span
+            continue
+        e2 = _u(b - (b @ a) * a)               # the bending plane: e1 along the thigh (to the hip), e2 towards the shin
+        nrm = np.cross(a, e2)
+        legw = G[:, 1:3].sum(1) + G[:, 4:6].sum(1)
+        idx = np.where(sel & (legw > 0.3))[0]
+        zone = np.maximum(zone, np.clip((DRAPE_OUT - np.linalg.norm(P - K, axis=1)) / (DRAPE_OUT - DRAPE_IN), 0, 1)
+                          * (legw > 0.3) * sel)
+        q = P[idx] - K
+        x, y, w = q @ a, q @ e2, q @ nrm
+        b2 = np.array([b @ a, b @ e2])
+        n_t = np.array([0.0, 1.0])
+        n_s = _u(np.array([1.0, 0.0]) - b2[0] * b2)
+        # (1) the cloth behind the knee: the thigh's underside and the calf's back measured from the points themselves
+        thigh = (G[idx, 1] + G[idx, 4]) > 0.6
+        shin = (G[idx, 2] + G[idx, 5]) > 0.6
+        t_band = thigh & (x > Bd) & (x < 3 * Bd)
+        s_proj = q @ b
+        s_band = shin & (s_proj > Bd) & (s_proj < 3 * Bd)
+        if t_band.sum() < 5 or s_band.sum() < 5:
+            continue
+        q2 = np.stack([x, y], 1)
+        # the leg as seen along the knee's axis (its side view): the thigh's underside and the calf's back are the
+        # outermost points there, whatever their depth across the leg; the cloth spans the corner between them
+        R1 = np.percentile(y[t_band], 98)
+        R2 = np.percentile((q2 @ n_s)[s_band], 98)
+        O = np.linalg.solve(np.array([n_t, n_s]), np.array([R1 + F, R2 + F]))   # the curve's centre
+        T1, T2 = O - F * n_t, O - F * n_s
+        inner = (y > R1 - DRAPE_DEEP * F) & ((q2 @ n_s) > R2 - DRAPE_DEEP * F)
+        corner = ((q2 - T1) @ np.array([1.0, 0.0]) < 0) & ((q2 - T2) @ b2 < 0) & inner
+        d = q2 - O
+        dn = np.linalg.norm(d, axis=1)
+        m = corner & (dn > F)
+        q2n = q2.copy()
+        q2n[m] = O + d[m] / dn[m, None] * F
+        P[idx] = K + q2n[:, :1] * a + q2n[:, 1:] * e2 + w[:, None] * nrm
+        moved[idx[m]] = True
+    # (2) the knee and the thigh's end as one smooth piece of cloth: the surface smoothed there (Taubin's way: a smoothing
+    # step, then a slight swelling one, so the leg keeps its size; ringed creases and the pressed thigh's dent before
+    # the knee go, the shape stays), fading out to the untouched leg
+    if zone.any():
+        A = _adjacency(R)
+        wz = (zone * zone * (3 - 2 * zone))[:, None]
+        for _ in range(DRAPE_ROUNDS):
+            for lam in (0.5, -0.53):
+                P += lam * wz * (A @ P - P)
+    return moved | (zone > 0)
 
 
 def _upper(j, sp, v, J, h, H_, sx, s0, Rl):

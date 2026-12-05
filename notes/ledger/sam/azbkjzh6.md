@@ -45,3 +45,20 @@ Just move through all the jobs in your own time on the right model
 ### 2026-12-05T22:01:10
 N
 
+### 2026-12-05T22:02:47
+You say some fixes are running on the stronger model, Opus, but I don't see that session?
+
+### 2026-12-05T22:03:25
+Y
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-05T22:03:51
+I don't understand anything about print outs or even what that means so I can't advise
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
+### 2026-12-05T22:08:41
+Will that have any negative consequences
+
+### 2026-12-05T22:09:10
+Keep 120
+
