@@ -68,10 +68,16 @@ STAFF += [(4.9, 13.0), (2.4, 17.0), (3.4, 11.6), (4.9, 15.2), (4.4, 14.3), (4.4,
 STAFF = [(x, z + DOWN) for x, z in STAFF]                            # note 53: the crowd moved down with the senators
 STAFF[0], STAFF[2], STAFF[5] = (2.4, 13.6), (1.4, 17.1), (2.9, 15.6)   # moved down, three were in snow clumps: the nearest
 #   clear places (clip check)
-CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone']
-CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45]     # each their own beat (rule 94)
-CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0]
-BOUNCE = {2, 6, 9, 12, 15}                                                  # some bounce on their toes
+STAFF += [(2.4, 14.9), (1.4, 14.2), (4.8, 13.7), (4.0, 19.2), (1.4, 19.2), (5.0, 19.2), (5.0, 12.8), (1.2, 12.6)]   # note 56
+#   (Sam, 5 Dec: "Please add more white tech bros to the employee crowd"): eight more of the people file's techbros, in
+#   the gaps (2.4, 14.9) and round the back and the edges of the crowd, 0.8 m or more from anyone and clear of the bow spot
+CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone',
+         'clap', 'fist', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms']                         # (note 56: eight more)
+CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45,
+            .75, .12, .48, .92, .22, .62, .38, .88]     # each their own beat (rule 94)
+CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0,
+           .9, 1.1, 1.0, .85, 1.15, 1.05, .95, 1.1]
+BOUNCE = {2, 6, 9, 12, 15, 19, 23}                                                 # some bounce on their toes
 
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.

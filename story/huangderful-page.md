@@ -63,95 +63,161 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 414: `people_at` Where everyone stands at t (for the clip check): name, x, z.
 - 421: `clip_check` 
 
-## huangderful_s2.py (514 lines)
+## huangderful_2d.py (777 lines)
+- 35: HERE (data)
+- 43: INK (data)
+- 45: F2 (data)
+- 46: SS (data)
+- 48: END (data)
+- 51: `ground` Painting point (u, v) of the floor at x metres across, z metres out from the doors (toward us).
+- 57: `scale_at` 
+- 64: KEYS (data)
+- 69: `cam` 
+- 74: `class Cam` 
+- 89: `class Group` Shapes collected in world units on one layer (Z), then drawn at twice size into a crop and shrunk onto the
+- 204: `piece` 
+- 214: SKY (data)
+- 218: `cloud` A flat puffy cloud: a row of round lumps on a flat base; an ink rim round the whole, a pale blue underside.
+- 236: `at_start` World (X, Y) on layer Z that the opening frame shows at screen (sx, sy): far layers are laid out by eye.
+- 243: CLOUDS (data)
+- 248: `clouds` 
+- 255: `far_layer` Snow-capped blue mountains and the golden California hills, far beyond the building.
+- 280: `towers` Silicon Valley behind the campus: a few glass towers of different heights peeking over the roof.
+- 308: GLASS (data)
+- 309: WALL (data)
+- 310: BULBS (data)
+- 313: `logo` The NVIDIA logo at its own shape (never stretched), h tall, centred on (x, y).
+- 319: `bulbs` 
+- 327: `wreath` 
+- 335: `swag` 
+- 340: `building` 
+- 369: `lobby` What shows through the open doorway: a warm lobby with its tree (hidden until the doors open, note 23).
+- 387: `doors` The two glass doors, hinged at the doorway's sides. Shut, they fill it; as they burst open (6.5 s) each leaf
+- 417: `candy_cane` 
+- 428: `shrub` 
+- 443: `palm` 
+- 462: `porch` The porch on its two columns, the big NVIDIA sign on it, garlands, lights and wreaths (v13's dressing).
+- 487: `forecourt` The ground, painted in perspective: snow with grass showing (California), a grey apron, the red carpet from th
+- 523: TUFTS (data)
+- 528: `_spill` 
+- 537: `frontage` Set dressing standing on the forecourt by the building: the candy canes framing the doors (a matched pair),
+- 551: `xmas_tree` 
+- 566: `present` 
+- 574: `drift` A long low snow drift, rounded down at both ends; its bottom runs well below the frame, so nothing on it ever
+- 588: `snowman` 
+- 605: `monument` 
+- 613: NEAR_Z (data)
+- 616: `wings` Wings either side, much nearer than the building, at the bottom corners of the opening frame: they rise and
+- 641: FLAKES (data)
+- 644: `snowfall` Each layer of flakes drawn where it belongs: the far one behind the building, the near ones in front of all.
+- 653: `_flakes` 
+- 672: `person` v13's one route for every person (note 15), placed on the painting: feet where the painted floor is, size from
+- 705: `cast_items` Everyone at t, as v13 places and poses them: (z, draw args).
+- 721: `picture` The frame without the title and sing-along words (the checks read the clean picture).
+- 742: `frame_image` 
+- 747: NAME (data)
+- 748: HAS (data)
+- 749: SHOTS (data)
+- 750: SHOT_CAST (data)
+- 751: SHOT_MARKS (data)
+- 752: DUR (data)
+- 752: BLACK_AT (data)
+- 753: HOOK (data)
+- 758: `render` 
+
+## huangderful_s2.py (564 lines)
 - 32: HERE (data)
 - 42: STRUT (data)
 - 43: BEAT (data)
 - 44: CAST (data)
-- 47: SEN (data)
-- 48: SEN_BACK (data)
-- 51: SEN_HUG (data)
-- 52: HUG (data)
-- 54: STAFF (data)
-- 56: CHEER (data)
-- 57: CHEER_PH (data)
-- 58: CHEER_A (data)
-- 59: BOUNCE (data)
-- 64: PATH (data)
-- 67: JUMP (data)
-- 67: LEAP (data)
-- 67: BOW (data)
-- 67: REV (data)
-- 70: SIDE (data)
-- 74: `_path` 
-- 82: `_ease` 
-- 91: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
-- 106: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
-- 118: FACE (data)
-- 121: `_arms` 
-- 126: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
-- 131: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
-- 207: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
-- 221: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
-- 228: `senator` 
-- 259: _STAFF_SP (data)
-- 262: `staff_sp` 
-- 270: `staff` 
-- 304: ARC (data)
-- 305: LENS (data)
-- 307: F0 (data)
-- 310: AH (data)
-- 313: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
-- 321: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
-- 339: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
-- 364: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
-- 411: _CHECK_B (data)
-- 412: HANDS (data)
-- 413: FRAMES (data)
-- 416: `hook` 
-- 469: `people_at` 
-- 480: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
-- 489: SING (data)
-- 492: `_paper` 
-- 498: `render_one` 
+- 52: DOWN (data)
+- 53: SEN (data)
+- 56: SEN_BACK (data)
+- 60: SEN_HUG (data)
+- 61: HUG (data)
+- 63: STAFF (data)
+- 65: N_STAFF (data)
+- 68: STAFF (data)
+- 71: CHEER (data)
+- 72: CHEER_PH (data)
+- 73: CHEER_A (data)
+- 74: BOUNCE (data)
+- 79: PATH (data)
+- 85: JUMP (data)
+- 85: LEAP (data)
+- 85: BOW (data)
+- 85: REV (data)
+- 88: SIDE (data)
+- 92: `_path` 
+- 100: `_ease` 
+- 109: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
+- 124: `_travel` (speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen'
+- 135: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
+- 151: FACE (data)
+- 154: `_arms` 
+- 159: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
+- 164: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
+- 248: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
+- 262: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
+- 269: `senator` 
+- 307: _STAFF_SP (data)
+- 310: `staff_sp` 
+- 319: `staff` 
+- 353: ARC (data)
+- 354: LENS (data)
+- 356: F0 (data)
+- 359: AH (data)
+- 362: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
+- 370: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
+- 388: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
+- 414: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
+- 461: _CHECK_B (data)
+- 462: HANDS (data)
+- 463: FRAMES (data)
+- 466: `hook` 
+- 519: `people_at` 
+- 530: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
+- 539: SING (data)
+- 542: `_paper` 
+- 548: `render_one` 
 
-## huangderful_s4.py (375 lines)
+## huangderful_s4.py (380 lines)
 - 26: HERE (data)
-- 39: V (data)
-- 41: M (data)
-- 44: NOTE (data)
-- 46: BAND (data)
-- 47: BAND_D (data)
-- 53: CASH (data)
-- 66: `cash_parts` A stack of banded bundles (note 42, Sam, 5 Dec: "a bit more visual detail into the stacks of money ... They're
-- 89: `_bundle_col` One column of n bundles lying flat (the long side along x), its base centre (ox, oz) in the stack's frame.
-- 136: `cash_foot` The stack's four corners on the plan (x, z).
-- 143: `cash_items` 
-- 155: FRONT_Z (data)
-- 156: WEST_X (data)
-- 157: JENSEN (data)
-- 162: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
-- 171: DESK_BOX (data)
-- 174: `jensen_item` 
-- 199: `_ease` 
-- 204: `_sweep` A value eased between (time, value) keys.
-- 214: LOOK (data)
-- 220: FACE_KEYS (data)
-- 229: `trump_face` Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
-- 242: `trump_joints` Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
-- 255: `trump_item` 
-- 273: `trump_arms_item` Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
-- 311: CAM4 (data)
-- 315: `cam4` 
-- 319: `frame` 
-- 339: `picture` The frame as the clipping check (cover.py) and the send step read it.
-- 344: SHOTS (data)
-- 345: FPS (data)
-- 346: DUR (data)
-- 347: CLIP_SPAN (data)
-- 350: `render_one` 
+- 40: V (data)
+- 42: M (data)
+- 45: NOTE (data)
+- 47: BAND (data)
+- 48: BAND_D (data)
+- 54: CASH (data)
+- 67: `cash_parts` A stack of banded bundles (note 42, Sam, 5 Dec: "a bit more visual detail into the stacks of money ... They're
+- 90: `_bundle_col` One column of n bundles lying flat (the long side along x), its base centre (ox, oz) in the stack's frame.
+- 137: `cash_foot` The stack's four corners on the plan (x, z).
+- 144: `cash_items` 
+- 156: FRONT_Z (data)
+- 157: WEST_X (data)
+- 158: JENSEN (data)
+- 163: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
+- 172: DESK_BOX (data)
+- 175: `jensen_item` 
+- 202: `_ease` 
+- 207: `_sweep` A value eased between (time, value) keys.
+- 217: LOOK (data)
+- 223: FACE_KEYS (data)
+- 232: `trump_face` Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
+- 245: `trump_joints` Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
+- 260: `trump_item` 
+- 278: `trump_arms_item` Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
+- 316: CAM4 (data)
+- 320: `cam4` 
+- 324: `frame` 
+- 344: `picture` The frame as the clipping check (cover.py) and the send step read it.
+- 349: SHOTS (data)
+- 350: FPS (data)
+- 351: DUR (data)
+- 352: CLIP_SPAN (data)
+- 355: `render_one` 
 
-## huangderful-people.txt (11 people; a note on a person changes their lines)
+## huangderful-people.txt (12 people; a note on a person changes their lines)
 - 3: huang (Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad): head: house huang, hair back, look detail; outfit: jumper , shirt , no tie; extras: leather; trousers: ; shoes: ; body: , man
 - 12: mei (Dancer mei (invented; red floral dress, long hair family)): body: , woman, shoulders , build woman; skin: hair: long, ; face: face_wide , eye_size , nose_long , jaw_wide , chin_long ; eyes: lips: brows: , width lashes nose: small soft; outfit: dress , dress , sleeves short, trousers , shoes ; extras: skirt, flowers
 - 20: lin (Dancer lin (invented; red floral dress, long hair family)): body: , woman, shoulders , build woman; skin: hair: long, ; face: face_wide , chin_long , eye_tilt , lip_top , nose_long ; eyes: lips: brows: , width lashes nose: straight soft; outfit: dress , dress , sleeves short, trousers , shoes ; extras: skirt, flowers
@@ -163,5 +229,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 72: dunmore (Senator Dunmore (invented): shorter and broad, grey hair thin on top, charcoal suit, pale blue shirt,): body: , man, shoulders , build stout, neck ; skin: hair: receding, ; face: face_wide , jaw_wide , chin_long ; eyes: brows: , width glasses: ; outfit: suit , shirt , tie , trousers , shoes
 - 80: whitcombe (Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers): body: , woman, build woman; skin: hair: bob, ; face: face_wide , chin_long , nose_long ; eyes: lips: brows: , width lashes; outfit: suit , shirt , no tie, trousers , shoes ; tailoring: shell, v_deep , lapel_w
 - 88: staff (NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return): crowd: staff; count: ; mix: santaclara; hats: ; + i; body (i): , man; , woman; , man; , man; , woman; , man; , woman; , man; , woman; , man; , woman; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie; jumper , shirt , no tie, sleeves short, trainers; jumper , shirt , no tie; suit , shirt , no tie, open collar; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie, trainers; suit , shirt , no tie, open collar; jumper , shirt , no tie, trainers; jumper , shirt , no tie, sleeves short; extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip;; hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ;
+- 111: techbros (more of NVIDIA's cheering employees (Sam, Dec, note : "Add more employees (white male tech bros)").): crowd: techbros; count: ; mix: light ; hats: ; + i; body (i): , man; , man; , man; , man; , man; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; hair (i): side; crop; short; side; crop; short; beard (i): stubble ; boxed ; stubble ; ; boxed ; stubble ; trousers (i): ; ; ; ; ; ; shoes (i): ; ; ; ; ;
 
-(The shared code this film uses, 358 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 361 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)

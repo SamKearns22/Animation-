@@ -1062,8 +1062,11 @@ def crowds(film):
 
 def crowd_person(d, i, s=0, job=None):
     """Crowd member i as the engine's person (their own look; the film adds what they are doing)."""
-    sp = person(dict(member(d, i, s, job), crowd_member=True))
-    if d.get('seat_r7'):
+    m = dict(member(d, i, s, job), crowd_member=True)
+    if m.get('beard') and m.get('hair_style') not in ('bald', 'none'):     # note 58 (Sam, 5 Dec: "make sure crowd
+        m['beard'] = tuple(m.get('hair_c', (40, 32, 28)))                  # characters have the same colour facial hair
+    sp = person(m)                                                         # to their head hair"): a crowd member's
+    if d.get('seat_r7'):                                                   # beard is cut from their hair's colour
         sp['seat_r7'] = True
     if d.get('crowd_defaults', True):               # GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a member made on the fly
         import people_parts as PP                   # was never hung on the engine, so its body's 'bald' stand-in drew
