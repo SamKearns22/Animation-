@@ -442,7 +442,11 @@ def setup(t):
     shot2, shot3 = cam_keys()
     NS.CAM, NS.TGT = shot2 if t < T3 else shot3
     NS.F = F0 * LENS[2 if t < T3 else 3]
-    NS.HOOK, NS.POST = hook, _paper
+    NS.HOOK, NS.POST = hook, (HD.post if SING[0] else _paper)   # Sam, 5 Dec, note 33: section 1's sing-along words
+#                                                                   and bouncing ball on section 2 too (HD.LINES 2-3)
+
+
+SING = [True]                                       # the sing-along words on (off: the clean picture, for checks)
 
 
 def _paper(img, t):

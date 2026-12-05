@@ -295,9 +295,12 @@ def hook(t, C, B):
 # ---------------------------------------------------------------- sing-along
 LINES = [
     [("It's", 6.65), ("the", 7.0), ("most", 7.2), ("Huang-derful", 7.95), ("time", 8.8), ("of", 9.9), ("the", 10.5), ("year", 10.7)],
-    [("With", 13.6), ("congressional", 14.3), ("hearings,", 15.2), ("the", 16.4), ("employees", 16.5), ("cheering", 17.4), ("you", 18.0), ("will", 18.5), ("be", 18.8), ("revered!", 19.1)],
+    [("With", 13.6), ("congressional", 14.3), ("hearings,", 15.2)],                 # line 2 in its three parts, each on
+    [("the", 16.4), ("employees", 16.5), ("cheering", 17.4)],                       # its own (Sam, 5 Dec, note 34)
+    [("you", 18.0), ("will", 18.5), ("be", 18.8), ("revered!", 19.1)],
     [("It's", 20.7), ("the", 21.2), ("most", 21.4), ("Huang-derful", 22.0), ("time", 22.9), ("of", 23.6), ("the", 24.5), ("year", 24.8)]]
-SHOW = [(6.5, END + 1), (12.8, 20.65), (20.6, 27.0)]
+SHOW = [(6.5, END + 1), (12.8, 16.25), (16.25, 17.85), (17.85, 20.65), (20.6, 27.0)]   # each part comes up just before
+#                                                                                         its first word
 LF = ImageFont.truetype(FONT, 62); TF = ImageFont.truetype(FONT, 168)
 
 def lyric_layout(words, y):
