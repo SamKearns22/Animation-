@@ -1,0 +1,9 @@
+# Sam's messages, chat cse_01J1JB7XaQXniJmgFoK3gR28 (handover.py log)
+
+### 2026-12-05T14:12:45
+Continue work on animatic. Notes:
+
+Let's zoom in a bit on Jensen during scene 2 and let's make sure scene 3 has the lyrics continuing below. Work on the film as mentioned. Trump's face -- let's go for mean spirited greed
+
+Gosh my singing is terrible
+
