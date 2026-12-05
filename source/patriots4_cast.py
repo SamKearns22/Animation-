@@ -69,7 +69,7 @@ import traitors_cast as TC       # noqa: E402  (Claudia's head; installs the hea
 import patriots3_cast as P3      # noqa: E402  (the Patriot)
 import views as V                # noqa: E402
 import mouths                    # noqa: E402
-from ed import INK, curve, oval  # noqa: E402
+from ed import INK, curve, open_curve, oval  # noqa: E402
 
 dk, blend = TC.dk, TC.blend
 FONT = os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf')
@@ -231,9 +231,9 @@ def nose(p, f, L, skin):
     sd = dk(skin, 0.72)
     p.line(f.pts([(-0.025, L['eye_y'] + 0.02), (-0.04, y - 0.07)]), sd, 1.8)
     for sgn in (-1, 1):                                # the wings: a curve round each side of the nose's base
-        p.line(curve(f.pts([(sgn * nw * 0.32, y - 0.075), (sgn * nw * 0.5, y - 0.045), (sgn * nw * 0.46, y - 0.012),
+        p.line(open_curve(f.pts([(sgn * nw * 0.32, y - 0.075), (sgn * nw * 0.5, y - 0.045), (sgn * nw * 0.46, y - 0.012),
                             (sgn * nw * 0.26, y - 0.002)]), 3), INK, 1.8)
-    p.line(curve(f.pts([(-nw * 0.2, y - 0.002), (-0.03, y + 0.005), (0.0, y - 0.004), (0.03, y + 0.005),
+    p.line(open_curve(f.pts([(-nw * 0.2, y - 0.002), (-0.03, y + 0.005), (0.0, y - 0.004), (0.03, y + 0.005),
                         (nw * 0.2, y - 0.002)]), 3), INK, 1.6)
     for sgn in (-1, 1):
         p.poly(oval(*f(sgn * nw * 0.2, y - 0.016), 5, 3, 10), dk(skin, 0.5), None)
@@ -254,7 +254,7 @@ def lips(p, f, L, sp, lip_c, fx_my):
                            (0.0, l17), (-hw * 0.5, l17 - 0.01)]), 3)
         p.poly(top, dk(lip_c, 0.86), INK, 1.5)
         p.poly(bot, lip_c, INK, 1.5)
-        p.line(curve(f.pts([(-hw, l13 - 0.006 * smile), (-hw * 0.3, l13 + 0.004), (hw * 0.3, l13 + 0.004),
+        p.line(open_curve(f.pts([(-hw, l13 - 0.006 * smile), (-hw * 0.3, l13 + 0.004), (hw * 0.3, l13 + 0.004),
                             (hw, l13 - 0.006 * sr)]), 3), INK, 2.2)
     TC.talk_or(p, dict(sp, lips=True, lip_c=lip_c), 0.0, fx, my, rest)
 
@@ -436,7 +436,7 @@ def bash_head(img, p, sp, t, hx, hy):
     for a, b in (((-0.2, -0.34), (-0.06, 0.14)), ((-0.04, -0.38), (0.06, 0.02)), ((0.14, -0.38), (0.24, -0.02)),
                  ((-0.34, -0.16), (-0.22, 0.14)), ((0.28, -0.28), (0.38, 0.14)), ((-0.4, 0.1), (-0.46, 0.4)),
                  ((0.42, 0.1), (0.48, 0.4))):
-        p.line(curve(f.pts([a, ((a[0] + b[0]) / 2 + 0.03, (a[1] + b[1]) / 2), b]), 3), S_HAIR_L, 1.8)
+        p.line(open_curve(f.pts([a, ((a[0] + b[0]) / 2 + 0.03, (a[1] + b[1]) / 2), b]), 3), S_HAIR_L, 1.8)
     return fx
 
 
@@ -501,7 +501,7 @@ def claudia_head(img, p, sp, t, hx, hy):
     for k in range(9):                                 # the fringe's blunt ends and a sheen across the crown
         u = -fw * 0.42 + k * fw * 0.105
         p.line(f.pts([(u, fr - 0.2), (u + 0.01, fr - 0.01)]), (50, 50, 60), 1.2)
-    p.line(curve(f.pts([(-0.26, -0.2), (0.0, -0.25), (0.26, -0.2)]), 3), TC.C_SHEEN, 2.4)
+    p.line(open_curve(f.pts([(-0.26, -0.2), (0.0, -0.25), (0.26, -0.2)]), 3), TC.C_SHEEN, 2.4)
     for sgn in (-1, 1):
         p.line(f.pts([(sgn * (fw * 0.5 + 0.08), 0.2), (sgn * (fw * 0.5 + 0.15), 1.4)]), TC.C_SHEEN, 1.8)
     return fx
@@ -515,7 +515,7 @@ def claudia4_torso(img, p, sp, t):
         p.poly(curve([(0, -6), (sgn * 22, -16), (sgn * 28, -2), (sgn * 18, 4)], 3), CREAM, INK, 1.6)
         p.poly([(sgn * 2, -2), (sgn * 14, 40), (sgn * 6, 44), (sgn * 0, 4)], dk(CREAM, 0.95), INK, 1.4)
     p.ell(0, -4, 7, 6, dk(CREAM, 0.92), INK, 1.4)
-    p.line(curve([(-30, -20), (-20, 30), (0, 52), (20, 30), (30, -20)], 4), GOLD, 2.4)     # the gold chain
+    p.line(open_curve([(-30, -20), (-20, 30), (0, 52), (20, 30), (30, -20)], 4), GOLD, 2.4)     # the gold chain
     for sgn in (-1, 1):
         p.poly([(sgn * 42, -2), (sgn * 66, 30), (sgn * 46, 110), (sgn * 62, 150), (sgn * 6, 250), (sgn * 24, 150)],
                sp.get('jacket', (30, 28, 32)), INK, 2.2)

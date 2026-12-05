@@ -257,7 +257,7 @@ def vance_head(img, p, sp, t, hx, hy):
                     (ex + sgn * ww * 1.12, ey + h * 0.15), (ex + sgn * ww * 0.6, ey - h * 0.55),
                     (ex + sgn * ww * 0.05, ey - h * 0.92)]
             p.poly(hood, skin, None)
-            p.line(curve([(ex + sgn * ww * 0.05, ey - h * 0.92), (ex + sgn * ww * 0.6, ey - h * 0.55),
+            p.line(open_curve([(ex + sgn * ww * 0.05, ey - h * 0.92), (ex + sgn * ww * 0.6, ey - h * 0.55),
                           (ex + sgn * ww * 1.12, ey + h * 0.15)], 3), INK, 2.4)
     up = look['brow']
     raise_ = tuple(b + sp.get('brow_up', 0.0) for b in up) if isinstance(up, tuple) else up + sp.get('brow_up', 0.0)
@@ -322,7 +322,7 @@ def vance_hair_lines(p, f, L, strokes, parting):
         ends = [(sgn * (fw * 0.5 + 0.004), 0.24), (sgn * (fw * 0.5 + 0.012), 0.32)]
         if hasattr(f, 'wrap'):                                 # turned: on the sideburn, just in front of the ear
             ends = [(f.wrap(0.27, -87), 0.27), (f.wrap(0.35, -87), 0.35)]
-        p.line(curve(f.pts(ends), 2), (150, 142, 136), 2.2)
+        p.line(open_curve(f.pts(ends), 2), (150, 142, 136), 2.2)
 
 
 def MC_inside(poly, q):
@@ -351,11 +351,11 @@ def vance_mouth(p, f, L, kind, lip=None, skin=None, wide=1.12, gap=0.0, creases=
         if gap:
             p.poly(curve(f.pts([(-gap / 2, l13 - 0.008), (gap / 2, l13 - 0.008), (gap / 2.4, l13 + 0.016 + tb),
                                 (-gap / 2.4, l13 + 0.016 + tb)]), 2), (70, 26, 30), None)
-        p.line(curve(f.pts([(-hw, l13 - 0.03), (-hw * 0.5, l0 + 0.004), (0.0, l0 + 0.008), (hw * 0.5, l0 + 0.004),
+        p.line(open_curve(f.pts([(-hw, l13 - 0.03), (-hw * 0.5, l0 + 0.004), (0.0, l0 + 0.008), (hw * 0.5, l0 + 0.004),
                             (hw, l13 - 0.03)]), 3), dk(lip, 0.8), 3.0)                   # the thin top lip
         for sgn in (-1, 1):                                                                # smile creases
             if creases:
-                p.line(curve(f.pts([(sgn * (hw + 0.03), l13 - 0.07 * creases), (sgn * (hw + 0.03 + 0.02 * creases),
+                p.line(open_curve(f.pts([(sgn * (hw + 0.03), l13 - 0.07 * creases), (sgn * (hw + 0.03 + 0.02 * creases),
                                     l13 - 0.02), (sgn * (hw + 0.035), l13 + 0.03 * creases)]), 3),
                        dk(skin, 0.75 - 0.05 * (creases - 1)), 1.6 * creases)
         return
@@ -371,10 +371,10 @@ def vance_mouth(p, f, L, kind, lip=None, skin=None, wide=1.12, gap=0.0, creases=
     bot = curve(f.pts(line + [(hw * 0.5, l17 - 0.012 - b * 0.3), (0.0, l17 - 0.004), (-hw * 0.5, l17 - 0.012 - a * 0.3)]), 3)
     p.poly(top, dk(lip, 0.86), INK, 1.5)
     p.poly(bot, lip, INK, 1.5)
-    p.line(curve(f.pts(line), 3), INK, 2.4)
+    p.line(open_curve(f.pts(line), 3), INK, 2.4)
     for sgn, e in ((-1, a), (1, b)):                                                       # a dimple at a raised corner
         if e > 0.01:
-            p.line(curve(f.pts([(sgn * (hw + 0.012), l13 - e - 0.02), (sgn * (hw + 0.022), l13 - e + 0.004)]), 2),
+            p.line(open_curve(f.pts([(sgn * (hw + 0.012), l13 - e - 0.02), (sgn * (hw + 0.022), l13 - e + 0.004)]), 2),
                    dk(skin, 0.75), 1.6)
 
 
@@ -450,7 +450,7 @@ def man_head(img, p, sp, t, hx, hy):
         if sgn < 0 and f.tq > 0.5:
             continue
         p.poly(curve(f.pts(up(man_side(L, sgn))), 3), M_HAIR, INK, 2.0)
-    p.line(curve(f.pts([(-0.12, -0.14), (-0.04, -0.17), (0.04, -0.16)]), 3), (246, 214, 196), 3.0)   # pate shine
+    p.line(open_curve(f.pts([(-0.12, -0.14), (-0.04, -0.17), (0.04, -0.16)]), 3), (246, 214, 196), 3.0)   # pate shine
     # the black goatee: moustache joined round the mouth to a short block on the chin
     p.poly(curve(f.pts(man_goatee(L)), 4), M_HAIR, None)
     lid, gaze, frown, smile = man_mood(sp)

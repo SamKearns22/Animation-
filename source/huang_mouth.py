@@ -66,8 +66,8 @@ def house_mouth(p, f, L, kind, lip=None, skin=None, wide=1.12, gap=0.0, creases=
     bot = curve(f.pts(line + [(hw * 0.5, l17 - 0.012 - b * 0.3), (0.0, l17 - 0.004), (-hw * 0.5, l17 - 0.012 - a * 0.3)]), 3)
     p.poly(top, dk(lip, 0.86), INK, 1.5)
     p.poly(bot, lip, INK, 1.5)
-    p.line(curve(f.pts(line), 3), INK, 2.4)
+    p.line(open_curve(f.pts(line), 3), INK, 2.4)
     for sgn, e in ((-1, a), (1, b)):                                                       # a dimple at a raised corner
         if e > 0.01:
-            p.line(curve(f.pts([(sgn * (hw + 0.012), l13 - e - 0.02), (sgn * (hw + 0.022), l13 - e + 0.004)]), 2),
+            p.line(open_curve(f.pts([(sgn * (hw + 0.012), l13 - e - 0.02), (sgn * (hw + 0.022), l13 - e + 0.004)]), 2),
                    dk(skin, 0.75), 1.6)

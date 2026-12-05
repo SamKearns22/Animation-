@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import people_parts as PP         # noqa: E402  (the house head size, gaze)
-from people_parts import FA, dk, INK, curve, oval  # noqa: E402
+from people_parts import FA, dk, INK, curve, open_curve, oval  # noqa: E402
 import body as B  # noqa: E402,F401
 from faces import blend  # noqa: E402
 
@@ -173,7 +173,7 @@ def hair(p, f, L):
     for k, (u, ln) in enumerate(((-0.24, 0.24), (-0.13, 0.3), (-0.03, 0.27), (0.08, 0.31), (0.18, 0.25),
                                  (0.27, 0.2))):           # brushed up and over to our right, uneven
         u *= c / 0.4
-        p.line(curve(f.pts([(u, hl - 0.03), (u + 0.03, hl - 0.03 - ln * 0.6), (u + 0.08, hl - 0.03 - ln)]), 3),
+        p.line(open_curve(f.pts([(u, hl - 0.03), (u + 0.03, hl - 0.03 - ln * 0.6), (u + 0.08, hl - 0.03 - ln)]), 3),
                HAIR_L if k % 2 else dk(HAIR, 0.7), 1.6)
     p.poly(curve(f.pts([(-c * 0.3, hl - 0.04), (-c * 0.22, -0.3), (-c * 0.02, -0.41), (-c * 0.1, -0.29),
                         (-c * 0.14, hl - 0.04)]), 3), blend(HAIR, HAIR_L, 0.5), None)   # the light on the quiff
@@ -183,8 +183,8 @@ def long_nose(p, f, L, skin):
     """A broad nose, straight bridge and a round tip (w02, w06): the tip's ball and the wings, P4's nostrils."""
     nw, y = L['nw'], L['nose_y']
     sd = dk(skin, 0.76)
-    p.line(curve(f.pts([(-0.03, L['eye_y'] + 0.02), (-0.04, (L['eye_y'] + y) / 2), (-nw * 0.24, y - 0.065)]), 3), sd, 1.7)
-    p.line(curve(f.pts([(-nw * 0.26, y - 0.03), (-nw * 0.2, y - 0.075), (0.0, y - 0.088), (nw * 0.2, y - 0.075),
+    p.line(open_curve(f.pts([(-0.03, L['eye_y'] + 0.02), (-0.04, (L['eye_y'] + y) / 2), (-nw * 0.24, y - 0.065)]), 3), sd, 1.7)
+    p.line(open_curve(f.pts([(-nw * 0.26, y - 0.03), (-nw * 0.2, y - 0.075), (0.0, y - 0.088), (nw * 0.2, y - 0.075),
                         (nw * 0.26, y - 0.03)]), 4), dk(skin, 0.84), 1.5)
     FA.nose(p, f, L, skin)
 
@@ -195,12 +195,12 @@ def smirk_lines(p, f, L, skin, smile):
     nw, ny, mw, l13 = L['nw'], L['nose_y'], L['mw'], L['lip13']
     sd = dk(skin, 0.74)
     for sgn in (-1, 1):
-        p.line(curve(f.pts([(sgn * nw * 0.56, ny - 0.03), (sgn * (mw * 0.62 + 0.02), ny + 0.05),
+        p.line(open_curve(f.pts([(sgn * nw * 0.56, ny - 0.03), (sgn * (mw * 0.62 + 0.02), ny + 0.05),
                             (sgn * (mw * 0.62 + 0.012), l13 + 0.04)]), 3), sd, 2.0)
         if smile > 0.2:                                   # the corner tucked in: a short curl (the dimple)
-            p.line(curve(f.pts([(sgn * mw * 0.5, l13 - 0.012), (sgn * (mw * 0.56), l13 - 0.02),
+            p.line(open_curve(f.pts([(sgn * mw * 0.5, l13 - 0.012), (sgn * (mw * 0.56), l13 - 0.02),
                                 (sgn * mw * 0.57, l13 + 0.008)]), 3), dk(skin, 0.7), 1.6)
-        p.line(curve(f.pts([(sgn * L['fw'] * 0.36, 0.5), (sgn * L['fw'] * 0.3, 0.535), (sgn * nw * 0.7, 0.535)]), 3),
+        p.line(open_curve(f.pts([(sgn * L['fw'] * 0.36, 0.5), (sgn * L['fw'] * 0.3, 0.535), (sgn * nw * 0.7, 0.535)]), 3),
                dk(skin, 0.88), 1.4)                       # the top of the round cheek
 
 
@@ -221,7 +221,7 @@ def smirk(p, f, L, smile):
     p.line(f.pts(line), INK, 2.4)
     for sgn in (-1, 1):                                   # the corners tucked into the cheeks
         x0, y0 = sgn * hw, yl(sgn)
-        p.line(curve(f.pts([(x0 - sgn * 0.004, y0 - 0.014), (x0 + sgn * 0.008, y0 - 0.002),
+        p.line(open_curve(f.pts([(x0 - sgn * 0.004, y0 - 0.014), (x0 + sgn * 0.008, y0 - 0.002),
                             (x0 + sgn * 0.002, y0 + 0.012)]), 3), INK, 1.8)
 
 
@@ -231,16 +231,16 @@ def crinkles(p, f, L, skin, smile):
     for sgn in (-1, 1):
         cx, ey, w = sgn * L['ecx'], L['eye_y'], L['ew'] * 0.6
         k = max(smile, 0.0)                              # chat 4: the round cheeks push up under the eyes
-        p.line(curve(f.pts([(cx - sgn * w * 0.8, ey + 0.03 - 0.01 * k), (cx, ey + 0.05 - 0.012 * k),
+        p.line(open_curve(f.pts([(cx - sgn * w * 0.8, ey + 0.03 - 0.01 * k), (cx, ey + 0.05 - 0.012 * k),
                             (cx + sgn * w * 1.0, ey + 0.05 - 0.012 * k)]), 3), sh, 1.8)   # outer end lower: the droop
-        p.line(curve(f.pts([(cx - sgn * w, ey - 0.032), (cx, ey - 0.042), (cx + sgn * w * 1.15, ey + 0.004)]), 3),
+        p.line(open_curve(f.pts([(cx - sgn * w, ey - 0.032), (cx, ey - 0.042), (cx + sgn * w * 1.15, ey + 0.004)]), 3),
                dk(skin, 0.86), 1.5)                       # the hood
-        p.line(curve(f.pts([(cx - sgn * w * 0.5, ey + 0.075 - 0.01 * k), (cx + sgn * w * 0.2, ey + 0.085 - 0.012 * k),
+        p.line(open_curve(f.pts([(cx - sgn * w * 0.5, ey + 0.075 - 0.01 * k), (cx + sgn * w * 0.2, ey + 0.085 - 0.012 * k),
                             (cx + sgn * w * 0.9, ey + 0.065 - 0.012 * k)]), 3), dk(skin, 0.86), 1.4)   # the bag
         if smile > 0.0:                                   # crow's feet, fanned (his twinkle)
             ox = cx + sgn * w * 1.2
             for dy in (-0.016, 0.004, 0.024):
-                p.line(curve(f.pts([(ox, ey + dy * 0.3), (ox + sgn * 0.026, ey + dy * 1.2),
+                p.line(open_curve(f.pts([(ox, ey + dy * 0.3), (ox + sgn * 0.026, ey + dy * 1.2),
                                     (ox + sgn * 0.045, ey + dy * 2.0)]), 3), sh, 1.4)
 
 
@@ -263,7 +263,7 @@ def mouth(p, f, L, kind):
                         (0.0, l13 + 0.026), (-hw * 0.6, l13 + 0.03)]), 3), (250, 248, 240), None)    # top teeth
     p.poly(curve(f.pts([(-hw * 0.55, l17 + 0.006), (0.0, l17 + 0.0), (hw * 0.55, l17 + 0.006), (hw * 0.45, l17 + 0.02),
                         (0.0, l17 + 0.024), (-hw * 0.45, l17 + 0.02)]), 3), (240, 238, 230), None)   # bottom teeth
-    p.line(curve(f.pts([(-hw * 0.7, l13 + 0.03), (0.0, l13 + 0.035), (hw * 0.7, l13 + 0.03)]), 3), (200, 196, 190), 1.2)
+    p.line(open_curve(f.pts([(-hw * 0.7, l13 + 0.03), (0.0, l13 + 0.035), (hw * 0.7, l13 + 0.03)]), 3), (200, 196, 190), 1.2)
 
 
 # ---------------------------------------------------------------------------------------------- his head

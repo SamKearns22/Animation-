@@ -541,7 +541,10 @@ def facehouse_whole_head():
     import facehouse as FH
     import people
     import turnhead as TH
-    held = {'burnham': '4f13fdafb1c7d29d2c492a16fbe949c4', 'badenoch': '286fdc3a67bb7b6714d99414c330f955'}
+    held = {'burnham': '311de45509b590e0aa9fbe66b0ddd04a', 'badenoch': 'f2a3177b2b2dc7bfd857aa1e0577ca5f'}
+    # re-held 5 Dec (reserve job R17, lines that loop back): faces.nose's open line under the nostrils was drawn on
+    # the closed curve and ran straight back across them; now open. Only the nose's underside changed (Andy 556 dots,
+    # Kemi 346, rows 470-510 of 1038); was burnham 4f13fdafb1c7d29d2c492a16fbe949c4, badenoch 286fdc3a67bb...f955.
     # re-held 26 Nov (Open Wounds chat 30, Sam's note 21: Kemi's mouth and eye lines "make her look less like the
     # real life Kemi"): her age lines off (age_boost 0; facehouse.line_faults), nothing else changed
     # re-held 21 Nov (check repairs 2): both changed at aa09376a only (Sam, 20 Nov: one smooth shoulder line), found by
@@ -855,7 +858,9 @@ def facehouse_walliams_kit_person():
     import turnhead as TH
     from PIL import Image
     from satire_style import install_circle_hands
-    held = '31d28a85f8b5cb406696cad7c9819aa9'    # FH.draw('walliams', 'detail') on 22 Nov: the head Sam approved
+    held = '3edd9102798bbfc1c95494213c85de8f'    # FH.draw('walliams', 'detail') on 22 Nov: the head Sam approved
+    # re-held 5 Dec (reserve job R17): only the stray straight line under the nostrils is gone (884 dots, rows 453-533
+    # of 1038; the nose's open line had been drawn on the closed curve). Was 31d28a85f8b5cb406696cad7c9819aa9.
     cast = people.load('facetool')
     if 'walliams' not in cast:
         return False, 'no walliams in the face tool people file'

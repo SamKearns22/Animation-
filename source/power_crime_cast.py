@@ -1048,7 +1048,7 @@ def horror(sp, level):
                          (hx - hw * 0.5, hy + hh * 1.0 + drop), (fx, hy + hh * 1.06 + drop), (hx + hw * 0.5, hy + hh * 1.0 + drop),
                          (hx + hw * 0.9, hy + hh * 0.7 + drop * 0.5), (hx + hw * 0.98, hy + hh * 0.3)], 4)
             p.poly(jaw, skin, None)
-            p.line(jaw[1:-1], INK, 2.6)                      # the jaw's edge only (no line across the cheeks)
+            p.line(jaw[1:24], INK, 2.6)                      # the jaw's edge only (no line across the cheeks; R17: [1:-1] kept half the way back)
             stub = curve([(hx - hw * 0.96, hy + 20), (hx - hw * 0.9, hy + hh * 0.66 + drop * 0.5),
                           (hx - hw * 0.5, hy + hh * 0.98 + drop), (fx, hy + hh * 1.04 + drop), (hx + hw * 0.5, hy + hh * 0.98 + drop),
                           (hx + hw * 0.9, hy + hh * 0.66 + drop * 0.5), (hx + hw * 0.96, hy + 20), (fx + 34, hy + 44),
