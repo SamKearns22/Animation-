@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 26.0% of a week; spent 14.07% (-11.93); 8 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 26.0% of a week; spent 15.96% (-10.04); 9 chats, 0 rounds, 0 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -27,3 +27,4 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-04 | c57zLjHf | app | opus | process |  | 0.82 | 3.0 | 0 | 0 |
 | 2026-12-04 | Uc3pCTNV | app | opus | process |  | 0.04 | 0.13 | 0 | 0 |
 | 2026-12-05 | fGCLbwtr | app | opus | process |  | 2.43 | 8.9 | 0 | 0 |
+| 2026-12-05 | sDhi9QaZ | app | opus | process |  | 1.89 | 6.9 | 0 | 0 |
