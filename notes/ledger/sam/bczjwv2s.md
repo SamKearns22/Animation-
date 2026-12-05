@@ -7,3 +7,6 @@ Huang-derful, scene-2 chat 9 (files named huangderful). Opus, high effort. Read 
 Please make sure crowd characters have the same colour facial hair to their head hair. How many hair styles do we have to play with, also?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-05T22:37:20
+Don't render until beards/hair fixed. How many men's styles in our kit?
+
