@@ -553,9 +553,18 @@ def _rows(path=RECORD):
 
 
 def write_green(results, path=RECORD):
-    """results: [(name, reads, secs)] for tests that passed. Appends, then keeps the newest KEEP lines per test."""
+    """results: [(name, reads, secs)] for tests that passed. Appends, then keeps the newest KEEP lines per test. Held
+    under a lock (kittests --jobs: several runs write the record at once; right first time step 4, 5 Dec)."""
     if not results:
         return
+    import fcntl
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + '.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _write_green(results, path)
+
+
+def _write_green(results, path):
     tag = setup_tag()
     cache = {}
     now = datetime.now(timezone.utc).isoformat(timespec='minutes')

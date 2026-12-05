@@ -347,6 +347,8 @@ def kit_tests_per_film():
     d = tempfile.mkdtemp()
     rec, sp, log, reds = (os.path.join(d, n) for n in ('films.tsv', 'start.txt', 'kit.log', 'reds.log'))
     launched = []
+    was_start = KF.AT_START
+    KF.AT_START = True                                   # the start machinery below is kept, switched off (Sam, 5 Dec)
     nd = os.path.join(d, 'notes')                        # Sam, 26 Nov (crowd pool chat 1, saved example: the crowd
     os.makedirs(nd)                                      # pool job's first chat started all 81 tests): a film starts
     open(os.path.join(nd, 'zz-film.md'), 'w').write('# zz\n\nScreenplay and title: given 26 Nov\n')   # when Sam gives
@@ -382,14 +384,22 @@ def kit_tests_per_film():
     _, r_git = KS.traced(lambda: KS.tracer()._program(['git', '-C', root, 'push'], None))
     KS.write_green([('zz_old', {'source/kitfilm.py'}, 1.0)], os.path.join(d, 'stamps.tsv'))   # the real record's
     new_real = KF.never_green(['zz_old', 'zz_new'], os.path.join(d, 'stamps.tsv'))               # shape (end crashed
-    ok = (new_real == ['zz_new'] and example and caught_old and not now_setup and launched == [1, 4] and 'first chat' in first[-1]
+    KF.AT_START = False                                  # Sam, 5 Dec: no run at a film's start; the first chat never waits
+    open(os.path.join(nd, 'zz-off.md'), 'w').write('# zz\n\nScreenplay and title: given 5 Dec\n')
+    n_before = len(launched)
+    off = KF.at_start('zz-off', 'chatO', rec, sp, stale_fn=lambda: ['t1'], launch_fn=lambda: launched.append(9),
+                      notes_dir=nd)
+    off_gate = g(first_fn=lambda s: True, busy_fn=lambda: True, new_fn=lambda: [], major_fn=lambda: '')
+    off_ok = len(launched) == n_before and 'end' in off[-1] and off_gate == []
+    KF.AT_START = was_start
+    ok = (off_ok and new_real == ['zz_new'] and example and caught_old and not now_setup and launched == [1, 4] and 'first chat' in first[-1]
           and 'not yet' in pool[-1] and 'starts' in began and late_ok and ended and no_final_gate
           and 'not this chat' in again[-1] and not tool
           and KF.started_here('chatA', rec) and not KF.started_here('chatB', rec)
           and wait_first and 'STILL RUNNING' in wait_first[0] and ran[0] == ['t1'] and not end_first
           and mid == [] and ran[1:] == [['t_new']] and not mid_new
           and small == '' and 'Y or N' in big and 'source/kitstamps.py' not in (r_git or set()))
-    return ok, (f'pool job (no screenplay): {pool[-1][:40]}; begun mid-chat: {late_ok}; lessons end row: {ended}; '
+    return ok, (f'end only (Sam, 5 Dec): {off_ok}; pool job (no screenplay): {pool[-1][:40]}; begun mid-chat: {late_ok}; lessons end row: {ended}; '
                 f'final gate off: {no_final_gate}; '
                 f'new test found: {new_real}; old start-up hook caught: {len(caught_old)}; now: {len(now_setup)}; launches {launched}; '
                 f'first chat waits: {wait_first[:1]}; runs {ran}; mid-film chat: {mid or "no run, no wait"}; '

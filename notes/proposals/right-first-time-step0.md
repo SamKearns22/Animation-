@@ -308,3 +308,12 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   poses, The Patriot 5's cell (first tries were wrong and fixed: the figure too small, the close cut the head, the pose drawn
   at double size). Finished films: DWP'd and The Patriot 5, three frames each, 0 dots changed. Kittest
   phone_picture_as_each_piece_is_made; watcher promises for phonelook.py and methods.py (methods was UNLISTED); Build pack line.
+- (5) Sam, mid-item (5 Dec): "I wonder if the kit tests are necessary anymore in general, or at least to run them at the
+  beginning and the end of the film. Maybe we just leave them as something that gets done at the end of the film. Obviously,
+  if they can be made quicker or more useful or less cluttered, then we should do so, but otherwise I think we're doing it too
+  much with very little benefit." DONE: no kit run at a film's start (`kitfilm.AT_START` False: `begin` and the film's first
+  chat neither start nor wait for one; the handover gate's first-chat wait is off); the end (`kitfilm.py lessons FILM`) runs the
+  stale tests 4 at once (`kittests.py --jobs N`: split by each test's last time, longest first; `kitstamps.write_green` now
+  holds a lock so the runs can write the record together). Found on the way: the old start run was serial on 1 of 4 processors
+  and the background run was cut off at 30 min, so a full start run (75 min of tests) never finished. Rule 90 and its history
+  updated with Sam's words; kittest kit_tests_per_film checks the end-only switch.
