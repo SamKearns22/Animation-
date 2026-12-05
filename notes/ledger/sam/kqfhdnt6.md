@@ -12,3 +12,6 @@ I think also the point is that we don't create any characters with that old plai
 ### 2026-12-05T09:51:36
 I'd like you to put a bit more visual detail into the stacks of money as well. They're a bit rudimentary. And make sure that the pictures behind Trump aren't just grey blocks of nothing.
 
+### 2026-12-05T09:52:35
+I think that every time you send me a picture, the clipping checks should be run, as it is our most common problem on new image delivery.
+
