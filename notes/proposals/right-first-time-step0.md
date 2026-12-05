@@ -264,3 +264,6 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
 - (5 Dec, later) The sleeve's two sides now start at the shoulder joint, not at its root: no line across the dress with the arm raised
   (looked at: notes/learn/arms-newcast/mei-sleeve-after2.png, four poses). Seen, left: the sleeve's top corner juts a little above her
   shoulder line when the arm is out or down (the old boxy cap, a look not a fault; not asked for).
+- (5 Dec) kittest window_seen_through was red (nobody marked it): it looked for a MIDDLE bar, but The Patriot 5's window has 2 bars
+  (spread 2) and no middle one, so "bar over it" was always False. Test now finds the window's own first bar (places_rooms.bar_x).
+  Passes. No drawing changed.
