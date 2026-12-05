@@ -3,3 +3,6 @@
 ### 2026-12-05T09:56:33
 Wtf
 
+### 2026-12-05T09:58:55
+I think in this particular shot we only need him front on, so we can work on his other poses in a different film that uses him. Otherwise, proceed.
+
