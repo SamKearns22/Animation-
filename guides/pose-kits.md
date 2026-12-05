@@ -72,6 +72,8 @@ very close, or a limb at the lens | no | close-up, close up, extreme close, poin
 - The whole person in 3D, clothes included (mode 'whole'): looked worse (judges 2.7 against 3.0; Sam: "The 3D looks
   much worse" on model-body-all).
 - Checks that pass numbers while the picture is wrong (chat 10: every seated check 0 on spread legs).
+- Moving the 3D body's points one by one to make cloth (R7 chats 16-17): the seat press undid it and the cloth tore;
+  cloth that spans hollows is a rule on the drawn shape (solid_seat._knee_cloth), the same in every view.
 
 ## Not yet proven (open with a "what must be learned" step, not this format)
 Standing and moving poses on the body; Kemi, Blair or anyone but May in mode 'body'; clothes other than a jacket over

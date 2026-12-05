@@ -270,8 +270,6 @@ def pose(j, sp, cloth=True, whole=False):
         _spread(P, R, j, sunk, lim)
     if seat is not None and sy is not None and sp.get('bare_seat'):
         _settle(P, R, seat, sy)
-    if cloth and sp.get('leg_drape'):           # R7 (5 Dec): the trouser leg as one flowing shape over the knee; the
-        soft = soft | _drape(P, R, j)          # cloth it moved rests on the seat's edge too (never through it)
     for _ in range(PRESS_ROUNDS):                # the seat and the other leg both press: settled in turn
         if seat is not None and sy is not None:
             over, lim = _cushion(P, seat, sy)
@@ -279,88 +277,6 @@ def pose(j, sp, cloth=True, whole=False):
             P[on, 1] = lim[on]
         _press_legs(P, R, j)
     return P, R
-
-
-# ------------------------------------------------------------------ R7 (5 Dec): one flowing seated leg in trousers
-# Sam (24 Nov, again 25-26 Nov): "No bum/circular knees", "the legs look awful", "knee to calf area could have smoother,
-# less rugged lines". Read off the seated reference photos (notes/learn/seated/refs: man-3q, man-side, man-front-a,
-# woman-3q): in trousers the thigh, knee and shin read as ONE shape: (1) behind the bent knee the cloth spans from the
-# thigh's underside to the calf in a soft curve (no V notch: the bent skin's crease is hidden by the cloth); (2) below
-# the knee the trouser leg hangs from the knee's widest point, so from the front and the side the shin is never
-# narrower than the knee just above it (no knee lobe sticking out past the shin). The measured body bent at 90 degrees
-# gave both faults (its skin creases behind the knee; the trouser shell was a fixed tube below the knee, narrower than
-# the pressed thigh's end). Switched on by the spec's leg_drape (people: every film not in BEFORE_LEG_DRAPE).
-DRAPE_F = 0.55          # the cloth's curve behind the knee: radius (rest decimetres, 5.5 cm; at 0.3 the V came back)
-DRAPE_BAND = 0.55       # the thigh's underside and the calf's back measured from this far from the knee to 3 times it
-DRAPE_IN, DRAPE_OUT = 110.0, 200.0   # the knee's smoothing: whole within this far of the knee joint, none past the other
-#                                      (person units: 17 and 30 cm, so the thigh's last third and the shin's top half)
-DRAPE_ROUNDS = 12       # smoothing rounds
-DRAPE_DEEP = 1.5        # behind the knee, flesh this many curve radii inside the outline moves out to the cloth
-
-
-def _drape(P, R, j):
-    """The seated trouser leg as one flowing shape (above): the cloth across the back of the bent knee, then the knee
-    and the thigh's end smoothed as one piece. Returns which points it moved (they rest on the seat like the thigh)."""
-    import views as V
-    side = _legside(R)
-    G = R['G']
-    s0 = (V.THIGH + V.SHIN) / np.mean([np.linalg.norm(R['J']['knee' + s] - R['J']['hip' + s])
-                                        + np.linalg.norm(R['J']['ankle' + s] - R['J']['knee' + s]) for s in 'LR'])
-    F, Bd = DRAPE_F * s0, DRAPE_BAND * s0
-    zone = np.zeros(len(P))
-    moved = np.zeros(len(P), bool)
-    for ks, sel in (('L', side > 0.5), ('R', side < -0.5)):
-        hip = np.array(j['hip' + ks], float)
-        K = np.array(V.knee_of(j, ks), float)
-        ft = np.array(j['foot' + ks], float)
-        a, b = _u(hip - K), _u(ft - K)
-        if a @ b < -0.8:                        # a near-straight leg (standing): nothing bends, nothing to span
-            continue
-        e2 = _u(b - (b @ a) * a)               # the bending plane: e1 along the thigh (to the hip), e2 towards the shin
-        nrm = np.cross(a, e2)
-        legw = G[:, 1:3].sum(1) + G[:, 4:6].sum(1)
-        idx = np.where(sel & (legw > 0.3))[0]
-        zone = np.maximum(zone, np.clip((DRAPE_OUT - np.linalg.norm(P - K, axis=1)) / (DRAPE_OUT - DRAPE_IN), 0, 1)
-                          * (legw > 0.3) * sel)
-        q = P[idx] - K
-        x, y, w = q @ a, q @ e2, q @ nrm
-        b2 = np.array([b @ a, b @ e2])
-        n_t = np.array([0.0, 1.0])
-        n_s = _u(np.array([1.0, 0.0]) - b2[0] * b2)
-        # (1) the cloth behind the knee: the thigh's underside and the calf's back measured from the points themselves
-        thigh = (G[idx, 1] + G[idx, 4]) > 0.6
-        shin = (G[idx, 2] + G[idx, 5]) > 0.6
-        t_band = thigh & (x > Bd) & (x < 3 * Bd)
-        s_proj = q @ b
-        s_band = shin & (s_proj > Bd) & (s_proj < 3 * Bd)
-        if t_band.sum() < 5 or s_band.sum() < 5:
-            continue
-        q2 = np.stack([x, y], 1)
-        # the leg as seen along the knee's axis (its side view): the thigh's underside and the calf's back are the
-        # outermost points there, whatever their depth across the leg; the cloth spans the corner between them
-        R1 = np.percentile(y[t_band], 98)
-        R2 = np.percentile((q2 @ n_s)[s_band], 98)
-        O = np.linalg.solve(np.array([n_t, n_s]), np.array([R1 + F, R2 + F]))   # the curve's centre
-        T1, T2 = O - F * n_t, O - F * n_s
-        inner = (y > R1 - DRAPE_DEEP * F) & ((q2 @ n_s) > R2 - DRAPE_DEEP * F)
-        corner = ((q2 - T1) @ np.array([1.0, 0.0]) < 0) & ((q2 - T2) @ b2 < 0) & inner
-        d = q2 - O
-        dn = np.linalg.norm(d, axis=1)
-        m = corner & (dn > F)
-        q2n = q2.copy()
-        q2n[m] = O + d[m] / dn[m, None] * F
-        P[idx] = K + q2n[:, :1] * a + q2n[:, 1:] * e2 + w[:, None] * nrm
-        moved[idx[m]] = True
-    # (2) the knee and the thigh's end as one smooth piece of cloth: the surface smoothed there (Taubin's way: a smoothing
-    # step, then a slight swelling one, so the leg keeps its size; ringed creases and the pressed thigh's dent before
-    # the knee go, the shape stays), fading out to the untouched leg
-    if zone.any():
-        A = _adjacency(R)
-        wz = (zone * zone * (3 - 2 * zone))[:, None]
-        for _ in range(DRAPE_ROUNDS):
-            for lam in (0.5, -0.53):
-                P += lam * wz * (A @ P - P)
-    return moved | (zone > 0)
 
 
 def _upper(j, sp, v, J, h, H_, sx, s0, Rl):
@@ -862,6 +778,13 @@ def draw(p, j, yaw, sp, scale=2):
     if (mode == 'body' or bare) and SMOOTH_R:   # R7 chat 14 (Sam, 26 Nov, notes 3-4: "knee to calf area could have
         _smooth(zb, pb, ob, ab, SMOOTH_R * scale)   # smoother, less rugged lines"; the crotch's ragged ends): each leg's
         m = ob >= 0                             # and the trunk's outline smoothed (notches filled, steps rounded)
+    if mode == 'body' and sp.get('knee_cloth') and not skirt:   # R7 chat 17: the trouser leg spans the knee's
+        def _px(pt):                            # hollows (one flowing shape, thigh to shin), in every view alike
+            dd = -pt[0] * math.sin(a) + pt[2] * math.cos(a)
+            return np.array(p.cam.P(pt[0] * math.cos(a) + pt[2] * math.sin(a), pt[1] + V._E[0] * dd), float) * scale \
+                - np.array([x0, y0], float)
+        _knee_cloth(zb, pb, ob, ab, j, _px)
+        m = ob >= 0
     if whole:                                   # the suit per dot (model_body.suit_parts), in this drawing's part ids
         # her jacket buttoned with a V (the flat kit's women's jackets), his open over the shirt, unless the spec says
         mp = MB.suit_parts(ab[ob == 0][:, :3], ab[ob == 0][:, 7:12], M,
@@ -1175,6 +1098,87 @@ def _smooth(zb, pb, ob, ab, r):
             any_obj = ob >= 0
         if cut.any():
             zb[cut], pb[cut], ob[cut], ab[cut] = np.inf, -1, -1, 0
+
+
+DECI = 65.0             # person units in a decimetre (the drawn figure: 1 cm about 6.5 units)
+KNEE_CLOTH_R = 0.55     # knee_cloth: the trousers' curve over the knee's hollows (rest decimetres: 5.5 cm; the seated
+#                         photos, notes/learn/seated/refs: the back of a bent knee in trousers is a soft curve of 5-6 cm)
+KNEE_CLOTH_EASE = 60    # ... the fill's depth eased over this many rounds
+KNEE_CLOTH_REACH = 2.6  # ... only hollows within this far of the knee joint (26 cm: the thigh's end, the knee, the
+#                         calf's top), never the crotch, the bottom or the ankle
+
+
+def _knee_cloth(zb, pb, ob, ab, j, px):
+    """R7 chat 17 (Sam, 24 Nov: "No bum/circular knees"; 5 Dec: the bum accepted, the legs and knees left). In trousers
+    the thigh, knee and shin read as ONE shape: the cloth spans the hollows the bent leg makes under it. Each leg's
+    drawn shape, near its knee, has every inward corner rounded to KNEE_CLOTH_R (a disc closing, the same rule in every
+    view): (a) side: the V behind the bent knee; (b) front: the dent where the pressed thigh meets the narrower knee;
+    (c) three-quarter: the notch on the shin's back below the seat's edge. The cloth may lie over the other leg where
+    it is nearer (in the side view the far leg showed in the V), never over anything nearer, never on the trunk.
+    Filled dots take their nearest leg dot's attributes, their depth eased smoothly across. (Chat 16-17 tried moving the 3D body's points
+    instead: a small curve left the V, a big one webbed the calf, and points moved alone tore the cloth; chat 17's
+    finding was that the seat press, run after, lifted the thigh 5 cm under the cloth.) Check: knee_faults."""
+    import cv2
+    from scipy import ndimage
+    import views as V
+    o0 = ob == 0
+    lab = np.where(ab[..., 6] > 0.5, 1, np.where(ab[..., 6] < -0.5, 2, 3))
+    lab[~o0] = 0
+    for k, ks in ((1, 'L'), (2, 'R')):
+        L = lab == k
+        if L.sum() < 50:
+            continue
+        K = np.array(V.knee_of(j, ks), float)
+        A = np.array(j['foot' + ks], float)
+        unit = np.linalg.norm(px(K) - px(A)) / max(1e-6, np.linalg.norm(K - A))   # dots per person unit, at the leg
+        r = int(round(KNEE_CLOTH_R * DECI * unit))
+        reach = KNEE_CLOTH_REACH * DECI
+        if r < 2:
+            continue
+        near_k = L & (np.linalg.norm(ab[..., 3:6] - K, axis=-1) < reach)
+        if not near_k.any():
+            continue
+        ys, xs = np.where(near_k)
+        pad = 2 * r + 2
+        y0_, y1_ = max(0, ys.min() - pad), min(L.shape[0], ys.max() + pad + 1)
+        x0_, x1_ = max(0, xs.min() - pad), min(L.shape[1], xs.max() + pad + 1)
+        Lb = L[y0_:y1_, x0_:x1_]
+        disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+        Cb = cv2.morphologyEx(np.pad(Lb, r + 1).astype(np.uint8), cv2.MORPH_CLOSE, disc)[r + 1:-r - 1, r + 1:-r - 1] > 0
+        add = np.zeros_like(L)
+        add[y0_:y1_, x0_:x1_] = Cb & ~Lb
+        if not add.any():
+            continue
+        _, (iy, ix) = ndimage.distance_transform_edt(~L, return_indices=True)
+        ty, tx = iy[add], ix[add]
+        ok = near_k[ty, tx]                     # only hollows whose cloth comes from the knee's own part of the leg
+        ay, ax = np.where(add)
+        ay, ax, ty, tx = ay[ok], ax[ok], ty[ok], tx[ok]
+        here = lab[ay, ax]
+        free = ob[ay, ax] < 0
+        behind = (here == 3 - k) & (zb[ty, tx] < zb[ay, ax])   # the other leg, further away than this leg's cloth
+        keep = free | behind
+        ay, ax, ty, tx = ay[keep], ax[keep], ty[keep], tx[keep]
+        zb[ay, ax], pb[ay, ax], ob[ay, ax], ab[ay, ax] = zb[ty, tx], pb[ty, tx], ob[ty, tx], ab[ty, tx]
+        lab[ay, ax] = k
+        # the cloth's depth eased smoothly across the fill (each filled dot its neighbours' mean): a filled dot copying
+        # its nearest dot's depth jumped where that switched from thigh to calf, and the jump drew as a fold, a loose
+        # tick in the three-quarter view (chat 17)
+        fill = np.zeros_like(L)
+        fill[ay, ax] = True
+        if fill.any():
+            fy, fx = np.where(fill)
+            by0, by1, bx0, bx1 = max(0, fy.min() - 2), fy.max() + 3, max(0, fx.min() - 2), fx.max() + 3
+            Z = zb[by0:by1, bx0:bx1].copy()
+            Fm = fill[by0:by1, bx0:bx1]
+            mine = (lab[by0:by1, bx0:bx1] == k) & np.isfinite(Z)
+            for _ in range(KNEE_CLOTH_EASE):
+                Zp = np.pad(np.where(mine, Z, 0.0), 1)
+                Wp = np.pad(mine.astype(float), 1)
+                sm = Zp[:-2, 1:-1] + Zp[2:, 1:-1] + Zp[1:-1, :-2] + Zp[1:-1, 2:]
+                wn = Wp[:-2, 1:-1] + Wp[2:, 1:-1] + Wp[1:-1, :-2] + Wp[1:-1, 2:]
+                Z[Fm] = np.where(wn[Fm] > 0, sm[Fm] / np.maximum(wn[Fm], 1), Z[Fm])
+            zb[by0:by1, bx0:bx1][Fm] = Z[Fm]
 
 
 FOLD_MIN = 40           # mode 'body': a fold line (a depth jump inside one part) shorter than this many dots (at the
@@ -1570,6 +1574,72 @@ def rugged_faults(img, sp):
     k = notch.sum() / (W * W)
     LAST_RUGGED[0] = k
     return ['rugged outline: notches %.4f' % k] if k > RUGGED else []
+
+
+KNEE_BEND = 0.5          # knee_faults: an inward turn of the leg's outline sharper than this (radians, about 29 degrees,
+#                          over arms a tenth of the leg's width: a 5 cm soft curve behind the knee turns about 0.4)
+KNEE_ARM = 0.1           # ... the arms' length, a share of the leg's width
+KNEE_NEAR = 0.6          # ... only near the knee: within this share of the shin's length of the knee joint
+
+
+def knee_faults(img, sp=None):
+    """R7 chat 17 (Sam, 24 Nov: "No bum/circular knees"; 5 Dec, after the bum was accepted: the legs and knees are what
+    is left). In trousers the thigh, knee and shin read as one shape (the seated photos, notes/learn/seated/refs): the
+    outline near the knee never turns sharply inwards. Reads the picture's own leg shapes (the last draw's per-leg map)
+    and finds, on each leg's outline where it meets the room, the chair or the leg behind it, the sharpest inward turn
+    within KNEE_NEAR of the knee: (a) side: the V behind the bent knee; (b) front: the dent where the pressed thigh
+    meets the narrower knee; (c) three-quarter: a notch or bump on the shin's back below the seat's edge. Returns one
+    line per fault. Kittest knee_one_shape."""
+    import cv2
+    from scipy import ndimage
+    import views as V
+    if 'ls' not in LAST or 'j' not in LAST:
+        return []
+    ls, shown, ky, kz, j = LAST['ls'], LAST['shown'], LAST['ky'], LAST['zk'], LAST['j']
+    a_img = np.asarray(img.convert('RGB')).astype(int)
+    H, W = ls.shape
+    near_leg = {1: (ls == 1).sum(), 2: (ls == 2).sum()}
+    out = []
+    for side, ks in ((1, 'L'), (2, 'R')):
+        lm = ndimage.binary_fill_holes(ndimage.binary_closing(ls == side, iterations=2))
+        lab, n = ndimage.label(lm)
+        if n == 0:
+            continue
+        lm = lab == (1 + int(np.argmax(ndimage.sum(lm, lab, range(1, n + 1)))))
+        w = 2 * np.percentile(ndimage.distance_transform_edt(lm)[lm], 99)
+        s = max(4, int(round(KNEE_ARM * w)))
+        cs, _ = cv2.findContours(lm.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        c = max(cs, key=len)[:, 0, :].astype(float)
+        m = len(c)
+        if m < 4 * s:
+            continue
+        r = np.arange(m)
+        p_, n_ = c[(r - s) % m] - c, c[(r + s) % m] - c
+        ang = np.arctan2(p_[:, 0] * n_[:, 1] - p_[:, 1] * n_[:, 0], (p_ * n_).sum(1))
+        bend = np.sign(ang) * (np.pi - np.abs(ang))
+        t = c[(r + 2) % m] - c[(r - 2) % m]
+        nr = np.stack([t[:, 1], -t[:, 0]], 1)
+        nr /= np.linalg.norm(nr, axis=1, keepdims=True) + 1e-9
+        o = np.round(c + 4 * nr).astype(int)
+        if lm[np.clip(o[:, 1], 0, H - 1), np.clip(o[:, 0], 0, W - 1)].mean() > 0.5:
+            nr, o = -nr, np.round(c - 4 * nr).astype(int)
+        ox, oy = np.clip(o[:, 0], 0, W - 1), np.clip(o[:, 1], 0, H - 1)
+        sh = ndimage.binary_dilation(shown, iterations=1)
+        other = 3 - side
+        front = near_leg[side] > 1.3 * near_leg[other]
+        col = a_img[oy, ox]
+        room = ((col.min(1) > 200) | (np.abs(col - [58, 60, 68]).sum(1) <= 16) | (np.abs(col - [84, 86, 96]).sum(1) <= 16)
+                | (col.max(1) < 31))
+        seen = (~sh[oy, ox] & room) | (front & (ls[oy, ox] == other))   # the room or chair, or a leg behind this one
+        inn = np.round(c - 4 * nr).astype(int)
+        iy, ix = np.clip(inn[:, 1], 0, H - 1), np.clip(inn[:, 0], 0, W - 1)
+        K, A = np.array(V.knee_of(j, ks), float), np.array(j['foot' + ks], float)
+        zone = np.hypot(ky[iy, ix] - K[1], kz[iy, ix] - K[2]) < KNEE_NEAR * np.hypot(*(K - A)[1:])
+        v = np.where(seen & zone, -bend, 0.0)
+        k = int(np.argmax(v))
+        if v[k] > KNEE_BEND:
+            out.append('%s knee: the outline turns in sharply (%.2f) at %d,%d' % (ks, v[k], c[k][0], c[k][1]))
+    return out
 
 
 def back_clip_faults(img, sp):
