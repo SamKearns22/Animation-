@@ -369,6 +369,7 @@ def bent_neck_fault(sp, lean=25.0, bent=True):
 
 
 TIP_VIEWS = ('front', 'three', 'side', 'three_back', 'back')
+TIP_REFUSE = [True]     # a broken tipped head stops the drawing (tip_faults); the practice sheet turns it off to show
 
 
 def _tips(j, sp, sp_draw, hv):
@@ -380,6 +381,16 @@ def _tips(j, sp, sp_draw, hv):
     return sp_draw.get('who') in TH.PEOPLE or bool(sp_draw.get('kit_house'))   # (a house head turns by its own Person)
 
 
+def _tip_hy(sp):
+    """The head's anchor as the head kit draws it: a house head is lifted (its bigger face grows upwards)."""
+    hy = -150.0 + sp['head_dy']
+    kh = sp.get('kit_house')
+    if kh:
+        import people_parts as PP
+        hy = PP._lift(hy) - kh.get('neck_up', 0.0) * 172.0
+    return hy
+
+
 def _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean, nod, roll, j, view):
     """The frame a 3D-tipped head is drawn in: upright and full size (no flat squash or tilt), moved so the head's
     own neck point, once tipped, lands on the top of the neck where the leaned trunk carries it. The tip itself
@@ -388,7 +399,7 @@ def _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean
     base = L if squash is None else Tilted(L0, dy=L.piv * (1 - squash))
     pitch = lean + NOD_DEG * nod + (j.get('head_lean', 0.0) if view not in ('front', 'back') else 0.0)
     sp_draw['pitch3d'] = pitch
-    hy = -150.0 + sp_draw['head_dy']
+    hy = _tip_hy(sp_draw)
     top = hy - 72 + 10 * (sp_draw.get('down', 0.0))   # (the nod's own 'down' is never a slide: down_tip)
     cx = hdx + sp_draw.get('turn', 0.0) * 12
     X, Y = TH.tip_xy(TH.YAW.get(hv, 0), pitch, 0.0, 1.0, 0.0)
@@ -407,6 +418,7 @@ def _tipped_frame(L0, L, squash, up, mirror, head_mirror, hdx, sp_draw, hv, lean
 
 TIP_NECK = {'front': (-40, 40), 'three': (-24, 44), 'side': (-30, 34), 'three_back': (-34, 30), 'back': (-40, 40)}
 #           the neck's width at the collar, each view (the torso's own neck pieces: views_c.torso_view, body.torso)
+TIP_NECK_MOST = 1.5     # a tipped head's neck no longer than this times its upright length (tip_faults)
 TIP_NECK_TOP = (0.88, -0.06, 0.15, 0.17)   # the neck's top inside the head: row v, middle z, half width, half depth
 #                                            (face heights; it meets the skull's underside round TIP_PIVOT)
 
@@ -421,7 +433,7 @@ def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
     base = [up.P(x, y) for x in np.linspace(l, r, 7) for y in (-20.0, 6.0)]
     v, zc, rx, rz = TIP_NECK_TOP
     yaw = TH.YAW.get(hv, 0)
-    hy = -150.0 + sp['head_dy']
+    hy = _tip_hy(sp)
     top_y = hy - 72 + 10 * (sp.get('down', 0.0) - sp.get('down_tip', 0.0))
     cx = sp.get('head_dx', 0.0) + sp.get('turn', 0.0) * 12
     tops = []
@@ -440,6 +452,36 @@ def _tipped_neck(img, before, up, F, sp, hv, view, mirrored):
     a_[clothes] = 0
     lay.putalpha(Image.fromarray(a_))
     img.alpha_composite(lay)
+    ref = abs(up.S(1.0)) * abs(-7.0 - (top_y + v * TH.H))          # the neck's length upright, collar to top
+    return [tuple(q) for q in hull], dict(tops=[tuple(q) for q in tops], base=tuple(np.mean(base, 0)), ref=ref)
+
+
+def tip_faults(drawn):
+    """Note 32's check (Sam's Y, 5 Dec: a check that refuses a broken head): on a head drawn tipped, every eye sits
+    inside the head's outline (the face never slides off the skull) and the neck's top is inside the head (the head
+    never sits off its neck). drawn: j2['_drawn']. Returns fault lines, [] when whole."""
+    import cv2
+    import turnhead as TH
+    t = drawn.get('tip')
+    if not t:
+        return []
+    F, tf = t['frame'], t['tf']
+    sil = getattr(tf, 'drawn_outline', None) or [(x, y) for x, y, _, _ in TH.silhouette(tf)]
+    head = np.array([F.P(x, y) for x, y in sil], np.float32)
+    out = []
+    grow = 0.02 * TH.H * abs(F.S(1.0))             # a hair's width of slack (the outline's ink)
+    for e in drawn.get('eyes', []):
+        if cv2.pointPolygonTest(head, tuple(map(float, e['white'])), True) < -grow:
+            out.append(f"tipped head ({t['pitch']:.0f} deg): an eye is off the skull at {tuple(round(v) for v in e['white'])}")
+    nk = t.get('neck_top')
+    if nk:
+        c = np.mean(np.array(nk['tops'], float), 0)
+        stretch = float(np.hypot(*(c - np.array(nk['base'])))) / max(nk['ref'], 1e-6)
+        if stretch > TIP_NECK_MOST:
+            out.append(f"tipped head ({t['pitch']:.0f} deg): lifted off the body (the neck {stretch:.1f} times its length)")
+        if cv2.pointPolygonTest(head, (float(c[0]), float(c[1])), True) < -grow:
+            out.append(f"tipped head ({t['pitch']:.0f} deg): the head sits off its neck (the neck's top is outside it)")
+    return out
 
 
 class _Shifted:
@@ -682,8 +724,12 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         c, fw, fh = face_box(img, up_head, sp_draw, t, hv, hdx, -150.0 + sp_draw['head_dy'])   # never slides it
         up_head = Pitched(up_head, NOD_DEG * nod, c, fw, fh, hv)                                # (note 26)
         sp_draw['down'] = sp_draw.get('down', 0.0) + 0.35 * nod
+    neck_top = None
     if tip and tip_neck is not None:
-        _tipped_neck(img, tip_neck, up, up_head, sp_draw, hv, view, head_mirror != mirror)
+        _, neck_top = _tipped_neck(img, tip_neck, up, up_head, sp_draw, hv, view, head_mirror != mirror)
+    if tip:
+        import turnhead as _TH
+        _TH.LAST_TIPPED[0] = None
     head_pen = Eyes(B.Pen(img, up_head))
     # what was drawn, for the facing check (Sam, 24 Oct): the head never turned past the shoulder, and seen from behind
     # nothing he holds out in front of him is drawn over his back
@@ -722,10 +768,18 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         d = np.abs(np.asarray(img.crop(hair_box), np.int16) - np.asarray(hair_was, np.int16)).max(-1) > 0
         head_paint = d if d.any() else None
     j2['_drawn']['eyes'] = head_pen.found         # each eye's white and pupil on screen, for the look check (rule 43)
+    if tip:
+        import turnhead as _TH
+        if _TH.LAST_TIPPED[0] is not None:
+            sp_draw['_tf'] = _TH.LAST_TIPPED[0]
     j2['_drawn']['head_at'] = tuple(up_head.P(*(sp_draw['_tf'].at(0.0, 0.42) if tip and '_tf' in sp_draw else
                                                 (hdx, -150.0 + sp_draw.get('head_dy', 0.0)))))   # mid-face on screen,
     if tip and '_tf' in sp_draw:
-        j2['_drawn']['tip'] = dict(pitch=sp_draw.get('pitch3d', 0.0), frame=up_head, tf=sp_draw['_tf'])
+        j2['_drawn']['tip'] = dict(pitch=sp_draw.get('pitch3d', 0.0), frame=up_head, tf=sp_draw['_tf'], neck_top=neck_top)
+        bad = tip_faults(j2['_drawn'])            # refused, never drawn broken (note 32; TIP_REFUSE off: reported only)
+        j2['_drawn']['tip_faults'] = bad
+        if bad and TIP_REFUSE[0]:
+            raise ValueError('; '.join(bad))
     #                                              after lean, roll and nod (movesize.py: does a named nod read?)
     j2['_drawn']['mouth'] = head_pen.mouth_seen(sp_draw, hv)   # rule 13
     j2['_drawn']['head_mirror'] = head_mirror

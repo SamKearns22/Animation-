@@ -577,7 +577,9 @@ def solid_cut_front(img, p, f, L, sp, head_pts):
     import turnhead as TH
     key = _turn_person(sp)
     _, prof, widths = TH.PEOPLE[key].build(sp)
-    hair3d.draw(img, p, hair3d.front_frame(f, L, prof, widths), sp['kit_house']['cut'], sp['hair_c'], head_pts)
+    tf = sp.get('_tf') if sp.get('pitch3d') is not None else None   # tipped (note 32): the solid head's own frame
+    ff = tf if tf is not None else hair3d.front_frame(f, L, prof, widths)
+    hair3d.draw(img, p, ff, sp['kit_house']['cut'], sp['hair_c'], head_pts)
 
 
 def _turn_hair0(img, p, f, L, sp):
@@ -934,8 +936,8 @@ def install_turned():
 
     def head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
         kh = sp.get('kit_house')
-        if kh and (view in TH.YAW or (view == 'front' and sp.get('pitch3d') is not None)):   # tipped: the solid head from
-            key = _turn_person(sp)                                                 # the front too (note 32)
+        if kh and view in TH.YAW:
+            key = _turn_person(sp)
             with PP._Big():
                 return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')) or bool(kh.get('balaclava'))),
                                t, view, hx, PP._lift(hy) - kh.get('neck_up', 0.0) * 172.0)   # note 20, as the front

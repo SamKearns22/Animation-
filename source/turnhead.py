@@ -36,6 +36,7 @@ import cv2
 
 from ink import INK, curve, oval
 
+LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
 NECK = {'three': (-24, 40), 'side': (-26, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
 
@@ -73,6 +74,8 @@ class TurnFace:
         self.pt = math.radians(pitch or 0.0)       # the head tipped in 3D (chin down: +) about the top of the neck
         self.pc, self.ps = math.cos(self.pt), math.sin(self.pt)   # (TIP_PIVOT; 0: every old head exactly as before)
         self._most = None
+        if self.tipped:
+            LAST_TIPPED[0] = self                  # what is worn on the head (a hat) rides this frame
         self.three = abs(yaw) < 60                 # the three-quarter front: a flat face plan (PLAN3)
         self.c, self.s = math.cos(self.th), math.sin(self.th)
         self.widths = widths
@@ -551,6 +554,8 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
     carries on down from the nape and the throat; from behind it rises into the head)."""
     sil = silhouette(f)
     poly = [(x, y) for x, y, _, _ in sil]
+    if f.tipped:
+        f.drawn_outline = poly                     # the outline as drawn (views.tip_faults measures against it)
     if fill:
         p.poly(poly, skin, None)
     if not ink:
