@@ -12,3 +12,8 @@ Shot 2
 
 2. Y but please make his expressions more fluid as they move, and make sure his arms at on the table and he's really pleased with himself
 
+### 2026-12-05T19:17:36
+Add more employees (white male tech bros)
+
+Add Christmas hat to Jensen in the end scene and snow outside White House and decorations to White House.
+
