@@ -9,3 +9,6 @@ Estimate weekly usage expenditure for the remainder of right first time jobs
 ### 2026-12-05T08:44:40
 My other account has been working through the list above. Check what's left to do, please.
 
+### 2026-12-05T08:47:14
+Write me a handover that I can copy and paste into that account
+
