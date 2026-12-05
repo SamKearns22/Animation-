@@ -2022,6 +2022,191 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-05",
+   "chat": "f291f9eb",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.12,
+   "src": "estimate",
+   "sid": "session_01GznaAUFkrMfmeJAzbKjzH6",
+   "steps": 13,
+   "hist_k": 73,
+   "kinds": {
+    "tool search": 21.9,
+    "running checks and tools": 2.3,
+    "start-up reading": 55.4,
+    "Claude's words (thinking and writing)": 19.8,
+    "messages and reminders": 0.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 10,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.4452,
+    "total": 0.4452,
+    "floor_k": 53,
+    "blocks": {
+     "start-up floor": 62.2,
+     "new writes": 17.8,
+     "Claude's words": 17.3,
+     "carried history": 2.7
+    },
+    "origins": {
+     "start-up floor": 62.2,
+     "Claude's words": 22.2,
+     "result: tool search": 15.0,
+     "messages and reminders": 0.6
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 62.2,
+     "reading notes": 13.8,
+     "thinking": 7.1,
+     "commands": 6.1,
+     "writing notes": 4.3,
+     "messages to Sam": 3.0,
+     "writing code": 1.8,
+     "reading files outside the project (scratch, logs)": 0.6,
+     "our hooks (start-up, checks after each step)": 0.5,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/r16-startup-trim.md",
+      4.0,
+      0.017
+     ],
+     [
+      "notes/next-jobs.md",
+      1.8,
+      0.0087
+     ]
+    ],
+    "base_pct": 14.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 3,
+     "film notes": 7
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "*.md",
+      "reserve",
+      "",
+      932
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -5 && ls notes | head -40",
+      "",
+      751
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "reserve|safety|15%|every film|normal film|patriots ?2|cost-diagnos|diagnos",
+      "",
+      9204
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "sed -n 1,53p notes/next-jobs.md | cut -c1-400",
+      "",
+      7066
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "python3 - <<'EOF' p='notes/next-jobs.md' s=open(p).read() reps=[ (\"- **R2. Chain",
+      "",
+      212
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
+      "",
+      103
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md",
+      "C1|C2|C3|C4",
+      "",
+      1584
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md",
+      "sed -n 1,30p notes/r16-startup-trim.md | cut -c1-700; sed -n 56,120p notes/r16-s",
+      "",
+      8519
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/r16-startup-trim.md",
+      "r16|trim",
+      "",
+      4507
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/archive/r16-startup-trim-notes.md notes/r16-startup-trim.md",
+      "^- \\*?\\*?C[1-4]|C[1-4][ :.(]",
+      "",
+      3008
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
