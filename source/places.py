@@ -171,7 +171,14 @@ def places_file(film):
 
 def load(film):
     with open(places_file(film), encoding='utf-8') as f:
-        return parse(f.read())
+        desc = parse(f.read())
+    try:                                          # Right first time 3: a phone-size picture of a new or changed view
+        import phonelook
+        for v, text in phonelook.place_texts(film, desc).items():
+            phonelook.made(film, 'place', v, text)
+    except Exception as e:                        # the picture is a help, never in the film's way
+        print(f'phonelook: no picture ({e})', file=sys.stderr)
+    return desc
 
 
 # ---------------------------------------------------------------------------------------------- colours

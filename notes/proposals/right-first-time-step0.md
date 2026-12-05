@@ -296,3 +296,15 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   Estimate: about 5% of a week (phone pictures 2, test time 3). This chat: about 2.3% of a week (process).
 - Handover check notes (chat 8): FREEZE flags animations/dwpd-final.mp4 as in no film's frozen list: not this job's (DWP'd's filing), left for its chat. App cost recorded from the cost watch (2.4% of a week, about $8.9; the session record gives no dollar figure).
 - Kit tests touched by this chat's changes (113, 41 min): 105 pass; the reds huw_closed_mouth_level, disgraced_animatic3_beats, people_from_a_description, shoulder_cap_seen fail the same on the main line without these changes (checked in a clean copy): not this chat's; left for their owners. lashes_ride_the_lid fixed here.
+
+## State (5 Dec, chat 9: items 4 and 5 of Sam's "what's left")
+- (4) DONE: `source/phonelook.py`. The people tool (people.load), the places tool (places.load) and the pose gallery
+  (posegallery.pose) each call `phonelook.made` for every piece they make; a person, place view or pose whose description is new
+  or changed since the record (notes/phone/made.tsv, words hashed; merge=union) is drawn ONCE, at once, in another process, as a
+  phone shows it (each tile 360 x 640, a third of the film frame): a person in five turns full length plus the face close; a
+  place view as the kit paints it; a pose on the plain model from five views. One line says where: "LOOK (phone size): ...
+  notes/phone/FILM/KIND-NAME.png". Everything that existed today is in the baseline (122 pieces, no picture), so finished films
+  draw nothing. Off while the kit tests run. Looked at full and phone size: Huang, Mei, Barlow, the shrug and hands-on-hips
+  poses, The Patriot 5's cell (first tries were wrong and fixed: the figure too small, the close cut the head, the pose drawn
+  at double size). Finished films: DWP'd and The Patriot 5, three frames each, 0 dots changed. Kittest
+  phone_picture_as_each_piece_is_made; watcher promises for phonelook.py and methods.py (methods was UNLISTED); Build pack line.
