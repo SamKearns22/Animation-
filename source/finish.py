@@ -328,6 +328,7 @@ def main():
     sys.path.insert(0, HERE)
     import humancheck                              # the finished video carries its clean render's body check record
     humancheck.copy_record(src, dst)               # (faults, names, critique): the send gate reads it (Change 1)
+    __import__('clipstamp').carry(src, dst)        # rule 99: the clipping check's stamp goes with it
     if 'animatic' in os.path.basename(dst):        # rule P16 (Sam, 15 Nov): the latest animatic and its clean render are
         import shutil                              # kept on GitHub, so a fix to a few seconds is a splice, not a redraw
         keep = os.path.join(os.path.dirname(HERE), 'animations', 'drafts')

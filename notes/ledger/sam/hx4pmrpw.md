@@ -6,3 +6,6 @@ Wtf
 ### 2026-12-05T09:58:55
 I think in this particular shot we only need him front on, so we can work on his other poses in a different film that uses him. Otherwise, proceed.
 
+### 2026-12-05T10:13:39
+I'd love to get an animatic on this film when you're ready.
+

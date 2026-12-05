@@ -679,28 +679,46 @@ def console_parts(a):
     return parts
 
 
+SURFACES = {}
+
+
+def surface(name):
+    """Note 41: the measured top of a piece things rest on (sets.top_face), by name: 'desk', 'credenza', 'coffee
+    table', 'visitor chair 1' / '2' (their seats)."""
+    if name not in SURFACES:
+        made = {'desk': desk_parts, 'credenza': credenza_parts, 'coffee table': coffee_table_parts}
+        if name.startswith('visitor chair '):
+            x, z = VISITOR_CHAIRS[int(name.split()[-1]) - 1]
+            parts = wood_chair_parts(x, z, 0.0)
+        else:
+            parts = made[name]()
+        SURFACES[name] = S.top_face(parts)
+    return SURFACES[name]
+
+
 def items(people=None):
     """Everything standing in the room, each (reference point, draw(img, cam)), drawn far to near after the floor.
     people: [(x, z, draw)]."""
     out = []
 
-    def part_item(parts, ref):
-        return (ref, lambda img, cm, parts=parts: draw_parts(img, cm, parts, _pen(img)))
-    out.append(part_item(credenza_parts(), (0.0, 0.5, 4.75)))
-    for x, z, kind in FLAGS:
-        out.append(part_item(flag_parts(x, z, kind), (x, 1.5, z)))
-    out.append(part_item(leather_chair_parts(*DESK_CHAIR, 180.0), (DESK_CHAIR[0], 0.8, DESK_CHAIR[1] + 0.1)))
-    out.append(part_item(desk_parts(), (DESK[0], 0.5, DESK[1])))
-    for x, z in VISITOR_CHAIRS:
-        out.append(part_item(wood_chair_parts(x, z, 0.0), (x, 0.5, z)))
-    for (x, z), yaw in zip(SOFAS, (90.0, -90.0)):
-        out.append(part_item(sofa_parts(x, z, yaw), (x, 0.5, z)))
-    out.append(part_item(coffee_table_parts(), (0.0, 0.4, -2.7)))
-    for x, z in ARMCHAIRS:
-        out.append(part_item(armchair_parts(x, z, 0.0), (x, 0.5, z)))
-    out.append(part_item(clock_parts(), wp(157.0, 1.0, 0.3)))
-    for a in PORTRAITS:
-        out.append(part_item(console_parts(a), wp(a, 0.5, 0.3)))
+    def part_item(parts, ref, name, flat=False):      # named for the clipping check (Huang-derful note 41: the
+        return (ref, lambda img, cm, parts=parts: draw_parts(img, cm, parts, _pen(img), cover_name=name,   # set was
+                                                               cover_flat=flat))                           # unseen)
+    out.append(part_item(credenza_parts(), (0.0, 0.5, 4.75), 'credenza', True))
+    for i, (x, z, kind) in enumerate(FLAGS):
+        out.append(part_item(flag_parts(x, z, kind), (x, 1.5, z), f'flag {i + 1}'))
+    out.append(part_item(leather_chair_parts(*DESK_CHAIR, 180.0), (DESK_CHAIR[0], 0.8, DESK_CHAIR[1] + 0.1), 'desk chair'))
+    out.append(part_item(desk_parts(), (DESK[0], 0.5, DESK[1]), 'desk', True))
+    for i, (x, z) in enumerate(VISITOR_CHAIRS):
+        out.append(part_item(wood_chair_parts(x, z, 0.0), (x, 0.5, z), f'visitor chair {i + 1}'))
+    for i, ((x, z), yaw) in enumerate(zip(SOFAS, (90.0, -90.0))):
+        out.append(part_item(sofa_parts(x, z, yaw), (x, 0.5, z), f'sofa {i + 1}'))
+    out.append(part_item(coffee_table_parts(), (0.0, 0.4, -2.7), 'coffee table', True))
+    for i, (x, z) in enumerate(ARMCHAIRS):
+        out.append(part_item(armchair_parts(x, z, 0.0), (x, 0.5, z), f'armchair {i + 1}'))
+    out.append(part_item(clock_parts(), wp(157.0, 1.0, 0.3), 'clock'))
+    for i, a in enumerate(PORTRAITS):
+        out.append(part_item(console_parts(a), wp(a, 0.5, 0.3), f'console {i + 1}'))
     for x, z, fn in people or []:
         out.append(((x, 1.0, z), fn))
     return out

@@ -44,19 +44,20 @@ NOTE = (0.156, 0.012, 0.066)        # a bundle of 100 notes: 156 x 66 mm, about 
 GREEN, GREEN_D, GREEN_L = (150, 178, 130), (112, 140, 96), (184, 206, 160)
 BAND = (236, 214, 150)              # the paper band round each bundle
 
-# (x, z, across, deep, layers, turn degrees, height it stands on): random-looking, placed by hand clear of the people
+# (x, z, across, deep, layers, turn degrees, what it rests on: None the floor, else a named surface of the set whose
+# measured top it stands on: note 41): random-looking, placed by hand clear of the people
 # and the line from the lens to Jensen (Sam: "large stacks of cash all around him", "random stacks of cash all about
 # the space")
 CASH = [
-    (0.45, 3.0, 3, 2, 16, 8, 0.76), (0.78, 2.92, 2, 2, 10, -14, 0.76), (0.2, 3.12, 2, 1, 6, 25, 0.76),   # on the desk
-    (-0.25, 3.1, 2, 1, 9, -10, 0.76),
-    (1.25, 3.25, 4, 3, 30, 5, 0.0), (1.3, 2.7, 3, 2, 22, -20, 0.0), (-1.3, 3.4, 3, 3, 26, 12, 0.0),   # by the desk
-    (0.9, 4.0, 3, 2, 34, 0, 0.0), (-0.8, 4.05, 3, 2, 28, -8, 0.0),                                    # behind Trump
-    (1.9, 2.0, 4, 3, 18, 30, 0.0), (-2.1, 2.2, 3, 3, 24, -25, 0.0), (2.3, 3.1, 3, 2, 40, 15, 0.0),
-    (-2.4, 3.3, 4, 2, 36, 40, 0.0), (0.0, -2.7, 3, 2, 8, 10, 0.4),                                     # coffee table
-    (1.6, 1.2, 2, 2, 12, -35, 0.0), (-1.7, 1.0, 3, 2, 14, 20, 0.0), (0.05, 4.7, 4, 2, 10, 0, 0.75),  # credenza
-    (0.25, 2.15, 3, 2, 14, 18, 0.0), (0.5, 1.35, 2, 2, 20, -12, 0.0), (-0.15, 1.05, 3, 1, 6, 40, 0.0),  # the floor
-    (0.85, 1.95, 2, 2, 7, -6, 0.46), (-0.85, 1.95, 2, 1, 5, 15, 0.46),                                 # on the chairs
+    (0.45, 3.0, 3, 2, 16, 8, 'desk'), (0.7, 2.92, 2, 2, 10, -14, 'desk'), (0.2, 3.12, 2, 1, 6, 25, 'desk'),   # on the desk
+    (-0.25, 3.1, 2, 1, 9, -10, 'desk'),
+    (1.25, 3.25, 4, 3, 30, 5, None), (1.3, 2.7, 3, 2, 22, -20, None), (-1.3, 3.4, 3, 3, 26, 12, None),   # by the desk
+    (0.9, 4.0, 3, 2, 34, 0, None), (-0.8, 4.05, 3, 2, 28, -8, None),                                    # behind Trump
+    (1.9, 2.0, 4, 3, 18, 30, None), (-2.1, 2.2, 3, 3, 24, -25, None), (2.3, 3.1, 3, 2, 40, 15, None),
+    (-2.4, 3.3, 4, 2, 36, 40, None), (0.0, -2.7, 3, 2, 8, 10, 'coffee table'),                                     # coffee table
+    (1.6, 1.2, 2, 2, 12, -35, None), (-1.7, 1.0, 3, 2, 14, 20, None), (0.05, 4.7, 4, 2, 10, 0, 'credenza'),  # credenza
+    (0.25, 2.15, 3, 2, 14, 18, None), (0.5, 1.35, 2, 2, 20, -12, None), (-0.15, 1.05, 3, 1, 6, 40, None),  # the floor
+    (0.85, 1.95, 2, 2, 7, -6, 'visitor chair 2'), (-0.85, 1.95, 2, 1, 5, 15, 'visitor chair 1'),                                 # on the chairs
 ]
 
 
@@ -103,11 +104,30 @@ def cash_parts(x, z, across, deep, layers, turn, on=0.0):
                  lw=1.8)]
 
 
+def cash_foot(x, z, across, deep, turn):
+    """The stack's four corners on the plan (x, z)."""
+    w, d = NOTE[0] * across, NOTE[2] * deep * 2.2
+    at = MS._at(x, z, turn)
+    return [(q[0], q[2]) for q in (at(-w / 2, 0, -d / 2), at(w / 2, 0, -d / 2), at(w / 2, 0, d / 2), at(-w / 2, 0, d / 2))]
+
+
+def cash_faults():
+    """Note 41: every stack resting on furniture stands at its measured top and lies wholly on it (sets.rest_faults)."""
+    out = []
+    for i, (x, z, a, d, n, turn, rest) in enumerate(CASH):
+        if rest is not None:
+            out += S.rest_faults(f'cash {i + 1} on the {rest}', cash_foot(x, z, a, d, turn), MS.surface(rest),
+                                 MS.surface(rest)[0])
+    return out
+
+
 def cash_items():
     out = []
-    for x, z, a, d, n, turn, on in CASH:
+    for i, (x, z, a, d, n, turn, rest) in enumerate(CASH):
+        on = MS.surface(rest)[0] if rest is not None else 0.0       # note 41: the furniture's measured top
         parts = cash_parts(x, z, a, d, n, turn, on)
-        out.append(((x, on + 0.1, z), lambda img, cm, parts=parts: draw_parts(img, cm, parts, MS._pen(img))))
+        out.append(((x, on + 0.1, z), lambda img, cm, parts=parts, i=i: draw_parts(img, cm, parts, MS._pen(img),
+                                                                                  cover_name=f'cash {i + 1}')))
     return out
 
 
@@ -139,6 +159,7 @@ def jensen_item(t, cm, faults=None):
     j['chair_draw'] = lambda *a, **k: None
     j['mid'], j['pre'] = [], []
     if faults is not None:
+        faults += cash_faults()
         faults += PR.faults(j, t) + PR.S.perch_box_faults(j, t, to_world, DESK_BOX, 'Jensen')
     x, z = JENSEN['x'], JENSEN['z']
 
@@ -174,7 +195,8 @@ def trump_item(t, cm):
         yaw = cm_.yaw_of((tx, 0, tz), (0.0, -1.0))
         j = moves.seated(sp)
         j['seated'] = False
-        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=yaw + 25)
+        V.person(img, S.FLAT, Xf, Yf - 928 * s, s, dict(sp, full=True, pose='custom'), t, yaw, j, head_yaw=0.0)
+        #   note 44 (Sam, 5 Dec): face-on only in this shot; he looks round with his eyes (trump_face: look)
     return ((tx, 1.0, tz - 0.3), draw)
 
 
@@ -206,12 +228,26 @@ def frame(t, faults=None):
     return img
 
 
+
+def picture(t):
+    """The frame as the clipping check (cover.py) and the send step read it."""
+    return frame(t)
+
+
+SHOTS = [('4', 23.6, 27.5)]
+FPS = 12
+DUR = 27.5
+CLIP_SPAN = (23.6, 27.5)
+
 if __name__ == '__main__':
     if sys.argv[1] == 'still':
         t = float(sys.argv[3]) if len(sys.argv) > 3 else 24.5
         fs = []
         import house_look
         house_look.for_sam(frame(t, fs).convert('RGB')).save(sys.argv[2])     # rule S7: Sam sees the paper look
-        print('still:', sys.argv[2], '| faults:', len(fs))
+        import clipstamp                     # rule 99 (Sam, 5 Dec): clipping-checked and stamped as it is made
+        rec = clipstamp.stamp(sys.argv[2], sys.modules[__name__], [t], fs)
+        fs = rec['faults'] + rec['untested']
+        print('still:', sys.argv[2], '| faults (clipping, resting, perch):', len(fs))
         for f in fs:
             print('  ', f)
