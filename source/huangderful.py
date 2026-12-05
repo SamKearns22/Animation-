@@ -299,7 +299,7 @@ LINES = [
     [("the", 16.4), ("employees", 16.5), ("cheering", 17.4)],                       # its own (Sam, 5 Dec, note 34)
     [("you", 18.0), ("will", 18.5), ("be", 18.8), ("revered!", 19.1)],
     [("It's", 20.7), ("the", 21.2), ("most", 21.4), ("Huang-derful", 22.0), ("time", 22.9), ("of", 23.6), ("the", 24.5), ("year", 24.8)]]
-SHOW = [(6.5, END + 1), (12.8, 16.25), (16.25, 17.85), (17.85, 20.65), (20.6, 27.0)]   # each part comes up just before
+SHOW = [(6.5, 12.8), (12.8, 16.25), (16.25, 17.85), (17.85, 20.65), (20.6, 27.0)]   # each part comes up just before
 #                                                                                         its first word
 LF = ImageFont.truetype(FONT, 62); TF = ImageFont.truetype(FONT, 168)
 

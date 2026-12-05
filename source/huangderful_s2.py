@@ -38,7 +38,8 @@ import santa_hat                  # noqa: E402
 import touching as TC             # noqa: E402  one person's hand on another (Sam's Y, 5 Dec, note 27)  the turned hat (side-on and from behind; scene 1 keeps its own)
 
 NS, V, AS, A = HD.NS, HD.V, HD.AS, HD.A
-T2, T3, END2 = 13.8, 20.6, 23.6
+T2, T3, END2 = 12.3, 20.6, 23.6     # (Sam, 5 Dec, note 35: section 2 starts where section 1 ends, the song unbroken; was 13.8)
+STRUT = 13.5                        # until then Jensen dances down the carpet towards the senators (note 35), then skips
 BEAT = HD.BEAT
 CAST = HD.CAST
 
@@ -59,7 +60,8 @@ BOUNCE = {2, 6, 9}                                                  # some bounc
 
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.
-PATH = [(13.8, 0.0, 6.0), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (16.08, HUG[0], HUG[1]),
+# (12.3-13.5, note 35: he struts from in front of the dancers, where section 1 leaves him, towards the senators)
+PATH = [(12.3, 0.0, 6.3), (13.5, 0.75, 6.75), (14.3, 1.8, 6.6), (14.45, 1.8, 7.55), (14.55, HUG[0], HUG[1]), (16.08, HUG[0], HUG[1]),
         (16.32, 0.6, 8.05), (16.42, 0.3, 8.3), (17.0, 0.0, 11.0), (17.25, 0.25, 11.4), (17.95, 0.15, 12.6), (18.3, 0.3, 13.5),
         (20.6, 0.3, 13.5)]                # behind Barlow into the gap; out to the side before the jump (clip check)
 JUMP = (16.42, 17.0); LEAP = (18.0, 18.3); BOW = (18.4, 19.1); REV = 19.1
@@ -84,6 +86,21 @@ def _ease(a, b, t):
 # ------------------------------------------------------------------------------------------------------ the skip
 moves.GAITS.setdefault('skip', dict(sps=2.7, step=0.95, lift=175, duty=0.42, swing=0.95, bend=1.1, lean=3, float=34,
                                     kick=0.3, bias=0.08))
+
+
+def strut_pose(sp, t):
+    """Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
+    down the carpet at the path's pace (0.73 m/s: 2.2 steps a second, 0.33 m each, so the feet never slide), a bounce
+    on every step, the arms flourishing up and out in turn, the shoulders rolling."""
+    sps, step = 2.2, 0.33
+    j = moves.gait(sp, t, 'walk', stride=step / V.M_PER_UNIT, steps_per_s=sps)
+    cyc = (t * sps / 2.0) % 1.0
+    for sd, ph in (('L', 0.0), ('R', 0.5)):
+        sw = math.sin(2 * math.pi * (cyc + ph))
+        HD.reach(j, sd, 115 + 55 * max(0.0, sw), 330, 'out')    # one arm sweeps up over his head as its side steps
+    j['bob'] = j.get('bob', 0.0) - 14 * abs(math.sin(math.pi * 2 * cyc))
+    j['head_roll'] = 4.0 * math.sin(2 * math.pi * cyc)
+    return j
 
 
 def skip_pose(sp, t):
@@ -118,7 +135,9 @@ def jensen(t):
     face = dict(FACE, blink=1.0 if (t % 3.1) < .12 else 0.0)
     yaw, hug = 72.0, False                                          # skipping down the carpet: seen side-on
     lift = 0.0
-    if t < 14.55 or 16.42 <= t < JUMP[0] or 17.0 + 0.25 <= t < LEAP[0]:
+    if t < STRUT:                                                   # note 35: dancing down the carpet to them
+        j = strut_pose(sp, t - T2)
+    elif t < 14.55 or 16.42 <= t < JUMP[0] or 17.0 + 0.25 <= t < LEAP[0]:
         j = skip_pose(sp, t - T2)
         if t < 14.55:
             yaw = 72.0 - 58.0 * _ease(14.3, 14.55, t)               # turning to us as he slots in
@@ -287,6 +306,17 @@ LENS = {2: 2.2, 3: 1.4}      # each shot's lens against the set's own (a longer 
 F0 = NS.F
 
 
+AH = (19.0, 24.8)       # the backing choir's long "ah" (music/parody-chorus/choir-times.md, +-0.3 s)
+
+
+def ah_mouth(t):
+    """The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir's
+    "ah", easing open over its first 0.3 s; before it, the dancers' usual open smile."""
+    if t < AH[0]:
+        return 'v:etc'
+    return 'v:O' if t < AH[0] + 0.3 else 'v:AI'
+
+
 def dancer3(name, idx, t):
     """Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec)."""
     sp = CAST[name]
@@ -309,7 +339,8 @@ def cam_keys():
     """Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
     the carpet at him (about 25 degrees back towards the doors), sliding with him and easing to a stop on "revered".
     Shot 3: in front of the dancers at 1.6 m, a slow push in."""
-    zs = [(13.8, 8.8), (14.6, 10.3), (15.9, 10.6), (16.4, 11.0), (17.0, 13.0), (18.0, 15.2), (18.6, 16.1),
+    zs = [(12.3, 8.5), (13.5, 8.75),                               # (12.3-13.5: note 35, sliding with his strut)
+          (13.8, 8.8), (14.6, 10.3), (15.9, 10.6), (16.4, 11.0), (17.0, 13.0), (18.0, 15.2), (18.6, 16.1),
           (19.4, 16.4), (20.6, 16.5)]
     cx, tx = -5.5 * SIDE, 0.4 * SIDE
     shot2 = ([(0.0, (cx, 1.45, zs[0][1]))] + [(t, (cx, 1.45, z)) for t, z in zs] + [(40.0, (cx, 1.45, zs[-1][1]))],
@@ -408,7 +439,7 @@ def hook(t, C, B):
         for idx, (name, dx, dz, mir) in enumerate(HD.DANCERS):     # the six still dancing at the doors behind him
             fy = _toward(dx, dz, dx, dz + 1.0, B)                    # (they had vanished from shot 2)
             dface = dict(AS.feeling('proud', HD.SMILE[name]), blink=1.0 if ((t + idx * .7) % 3.4) < .12 else 0.0)
-            it = item(CAST[name], name, dx, dz, HD.dancer_pose(CAST[name], name, t, mir, idx % 3), 'v:etc', C, B, t,
+            it = item(CAST[name], name, dx, dz, HD.dancer_pose(CAST[name], name, t, mir, idx % 3), ah_mouth(t), C, B, t,
                       fy, dface)
             if it:
                 items.append(it)
@@ -420,7 +451,7 @@ def hook(t, C, B):
     else:
         for idx, (name, (x, z)) in enumerate(zip(('xia', 'lin', 'mei', 'yan', 'jing', 'hua'), ARC)):
             j, face = dancer3(name, idx, t)
-            it = item(CAST[name], name, x, z, j, 'v:etc', C, B, t, 0.0, face)
+            it = item(CAST[name], name, x, z, j, ah_mouth(t), C, B, t, 0.0, face)
             if it:
                 items.append(it)
     return items
