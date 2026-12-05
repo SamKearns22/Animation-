@@ -789,13 +789,14 @@ def phone_picture_as_each_piece_is_made():
             ink = (np.abs(t - t[2, 2]).sum(axis=2) > 30)
             out.append((ink.mean(), ink[:, :3].any() or ink[:, -3:].any()))
         return out
-    per = P.draw_person('huangderful', 'mei')
+    import phonelook_draw as PD
+    per = PD.draw_person('huangderful', 'mei')
     if per.size != (10 + 6 * (P.PHONE[0] + 10), P.PHONE[1] + 60):
         bad.append(f'person picture size {per.size}')
     for i, (share, cut) in enumerate(tiles(per, 6)):
         if share < 0.03 or (cut and i < 5):
             bad.append(f'person tile {i}: {share:.3f} drawn, cut at a side {cut}')
-    for i, (share, cut) in enumerate(tiles(P.draw_pose('shrug'), 5)):
+    for i, (share, cut) in enumerate(tiles(PD.draw_pose('shrug'), 5)):
         if share < 0.03 or cut:
             bad.append(f'pose tile {i}: {share:.3f} drawn, cut at a side {cut}')
     seen = P.seen(P.RECORD)
