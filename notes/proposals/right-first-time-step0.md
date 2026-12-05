@@ -256,3 +256,8 @@ tips down and up (Huang-derful note 32, Sam's Y), then the bow and "revered".
   a spread never carries a bar into the frame. The Patriot 5's places file says 'face gap 0' on every window and moonbeam (57
   lines), so its bars are as drawn. Kittest bars_leave_a_face_between_them passes. NOTE: kittest window_seen_through is red with and
   without this change (cell_grate_in: bar over it False), not marked by anyone; not looked into here. Not looked at on a drawing.
+- (5 Dec) Arms looked at on the new cast (Huang, Mei, Barlow; five poses; full and phone size: notes/learn/arms-newcast/). Arm across the
+  face, hands, grip, point all read. FOUND AND FIXED (new films only): Mei's short sleeve had a black bar across its root on her own dress;
+  views_b.arm now draws it with no root line when sp['one_line'] (kittest short_sleeve_has_no_bar_at_its_root). STILL SEEN: a thin
+  line from the sleeve's underside runs across the dress when her arm is raised (not fixed). Doorway arrivals (OW 15): audit.py cannot
+  run on Open Wounds (it has no scene(t)), so not confirmable; the cause named in the notes (corridor with no depth) was fixed in the place.
