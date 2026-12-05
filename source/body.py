@@ -568,7 +568,20 @@ HAIR_BEHIND = {}            # a look's own hair behind the head, by who (people.
 def head(img, p, sp, t, hx, hy):
     """A look's own head (HEADS), else the plain head, turned by sp['tilt']."""
     f = HEADS.get(sp.get('who'))
+    if f is None:
+        borrowed_head_refused(sp)
     return f(img, p, sp, t, hx, hy) if f else tilted(plain_head)(img, p, sp, t, hx, hy)
+
+
+def borrowed_head_refused(sp):
+    """Note 39 (Huang-derful, 5 Dec; Sam: "we have a perfectly good Trump model from Mid-Terminal"): a person with
+    their own head in an older film's cast (traitors_cast.HEADS: Trump, Satan, Vance...) but not hung on this engine
+    would draw as the plain stand-in head. Refused: hang them first (traitors_cast.hang). Kittest borrowed_head_hung."""
+    TC = sys.modules.get('traitors_cast')
+    who = sp.get('who')
+    if TC is not None and who in getattr(TC, 'HEADS', {}):
+        raise RuntimeError(f"{sp.get('name') or who}: their own head (from their own film's cast) is not hung on the "
+                           f"engine, so the plain stand-in head would draw: call traitors_cast.hang('{who}') first")
 
 
 def hair_back(p, sp, hx, hy, hw, hh):

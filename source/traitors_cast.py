@@ -517,6 +517,18 @@ def hair_back(p, sp, hx, hy, hw, hh):
 
 B.head, B.torso, B.hair_back = head, torso, hair_back
 
+
+def hang(*whos):
+    """Note 39 (Huang-derful, 5 Dec): since the engine split (26 Nov) people are drawn by body.py, which never reads the
+    hooks above, so an older film's own head (Trump, Satan...) fell back to the plain head when borrowed. Hang each
+    named person's own head and torso on the engine (body.HEADS, body.TORSOS), as blessed.py does. body.head refuses
+    a person who is in HEADS here but not hung (kittest borrowed_head_hung)."""
+    import body
+    for w in whos:
+        body.HEADS[w] = HEADS[w]
+        if w in TORSOS:
+            body.TORSOS[w] = TORSOS[w]
+
 TRUMP = dict(who='trump', name='Trump', skin=T_SKIN, hw=80, hh=92, head_dy=16, outfit='suit', jacket=(32, 40, 70),
              shirt=(246, 246, 244), tie=(196, 28, 40), shoulders=172, full=True, pose='custom')
 PUTIN = dict(who='putin', name='Putin', skin=P_SKIN, hw=70, hh=88, head_dy=10, outfit='suit', jacket=(42, 46, 58),

@@ -454,6 +454,7 @@ def trump_head(img, p, sp, t, hx, hy):
 # ---------------------------------------------------------------------------------------------- the hooks
 TC.HEADS.update(satan=satan_head, epstein=epstein_head, trump=trump_head)
 TC.TORSOS.update(satan=satan_torso, epstein=epstein_torso)
+TC.hang('satan', 'epstein', 'trump')        # note 39 (Huang-derful): the engine draws their own heads
 _head_view, _arm, _person = V.head_view, V.arm, V.person
 
 
@@ -497,6 +498,27 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
 
 
 V.head_view, V.arm, V.person = head_view, arm, person
+
+
+def turned_head(img, p, sp, t, view, hx=0.0, hy=-150.0):
+    """Note 39 (Huang-derful, 5 Dec): views.py now picks a turned head from V.TURNED_HEADS and never calls the patched
+    V.head_view above, so a turned Trump or Epstein drew the plain stand-in head. Their own measured face, turned
+    (patriots4's way, as Epstein's was); Satan's own turned head. A view their own face has no drawing for (side, back)
+    is refused rather than drawn as the stand-in. Kittest borrowed_head_hung."""
+    import body
+    who = sp.get('who')
+    if who == 'satan' and view != 'front':
+        return satan_head_view(img, p, sp, t, view, hx, hy)
+    if who in ('trump', 'epstein') and view != 'front':
+        if view != 'three':
+            raise RuntimeError(f"{sp.get('name') or who}: their own face has no {view} view (front and three-quarter "
+                               f"only); the stand-in head would draw")
+        return body.head(img, p, dict(sp, three=sp.get('three', 0.7)), t, hx, hy)
+    return V.NOT_MINE
+
+
+if 'midterminal' not in V.TURNED_HEADS:
+    V.TURNED_HEADS['midterminal'] = turned_head
 
 
 # ---------------------------------------------------------------------------------------------- the people
