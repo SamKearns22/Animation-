@@ -26889,84 +26889,106 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.11,
+   "cost": 0.66,
    "src": "estimate",
    "sid": "session_01J1JB7VXsvFjcUQUeA27drj",
-   "steps": 11,
-   "hist_k": 69,
+   "steps": 89,
+   "hist_k": 163,
    "kinds": {
-    "tool search": 25.1,
-    "start-up reading": 56.7,
-    "Claude's words (thinking and writing)": 17.8,
-    "messages and reminders": 0.4
+    "tool search": 37.5,
+    "pictures": 1.8,
+    "app tools (chats, files sent)": 2.5,
+    "running checks and tools": 4.4,
+    "Claude's words (thinking and writing)": 35.6,
+    "start-up reading": 17.7,
+    "messages and reminders": 0.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 10,
+    "tool search": 74,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
     "renders": 0,
-    "pictures": 0,
-    "other": 0
+    "pictures": 4,
+    "other": 8
    },
    "split": {
-    "usd": 0.3915,
-    "total": 0.3915,
+    "usd": 2.4089,
+    "total": 2.4089,
     "floor_k": 45,
     "blocks": {
-     "start-up floor": 58.6,
-     "new writes": 24.1,
-     "Claude's words": 14.6,
-     "carried history": 2.7
+     "Claude's words": 32.0,
+     "start-up floor": 24.4,
+     "carried history": 24.0,
+     "new writes": 19.6
     },
     "origins": {
-     "start-up floor": 58.6,
-     "result: tool search": 22.6,
-     "Claude's words": 18.4,
-     "messages and reminders": 0.4
+     "Claude's words": 49.2,
+     "start-up floor": 24.4,
+     "result: tool search": 23.4,
+     "result: pictures": 1.9,
+     "messages and reminders": 0.8,
+     "result: other": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 58.6,
-     "reading notes": 21.2,
-     "writing code": 5.3,
-     "commands": 4.8,
-     "thinking": 4.6,
-     "messages to Sam": 3.7,
-     "small shell commands (listing, moving, copying)": 0.8,
-     "git and saving": 0.6,
-     "our hooks (start-up, checks after each step)": 0.2,
-     "the app's notices and reminders": 0.1
+     "start-up reading (rules, tools, first files)": 24.4,
+     "writing code": 23.5,
+     "thinking": 12.4,
+     "reading notes": 11.2,
+     "commands": 10.6,
+     "reading kit code": 9.9,
+     "messages to Sam": 2.6,
+     "looking at pictures": 1.9,
+     "reading guides": 0.8,
+     "running checks and tools": 0.5,
+     "git and saving": 0.4,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "renders": 0.3,
+     "the app's notices and reminders": 0.2,
+     "background-job notices": 0.1,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 45,
-    "work_step": null,
-    "work_pct": null,
+    "work_step": 20,
+    "work_pct": 0.14,
     "reads": [
      [
       "notes/proposals/right-first-time-step0.md",
       6.3,
-      0.0273
+      0.0765
      ],
      [
       "story/right-first-time-page-shared.md",
       3.1,
-      0.014
+      0.0378
+     ],
+     [
+      "source/views_b.py",
+      1.4,
+      0.0157
+     ],
+     [
+      "source/burnham_b.py",
+      1.1,
+      0.0123
      ],
      [
       "notes/proposals/right-first-time.md",
       0.9,
-      0.0039
+      0.0107
      ],
      [
       "notes/ledger/sam/uea27drj.md",
       0.9,
-      0.0039
+      0.0107
      ]
     ],
-    "base_pct": 11.7
+    "base_pct": 16.8
    },
    "search": {
     "show": 0,
@@ -26974,10 +26996,41 @@
      "no show": 0
     },
     "other": {
-     "shared:plainwords.py": 2,
-     "other": 1,
-     "film notes": 6,
-     "guides": 1
+     "shared:plainwords.py": 4,
+     "other": 15,
+     "film notes": 8,
+     "guides": 1,
+     "shared:figure.py": 2,
+     "shared:limbs.py": 1,
+     "shared:hands.py": 1,
+     "shared:views_b.py": 1,
+     "shared:body.py": 3,
+     "shared:burnham_b.py": 1,
+     "shared:kittests.py": 6,
+     "shared:pounce.py": 2,
+     "shared:kittests_proposals.py": 2,
+     "shared:moves.py": 3,
+     "shared:lying_c.py": 1,
+     "shared:views.py": 1,
+     "shared:views_d.py": 1,
+     "shared:lying.py": 1,
+     "shared:acting.py": 1,
+     "shared:people_parts.py": 1,
+     "shared:kittests_drawing.py": 1,
+     "shared:onepart.py": 1,
+     "shared:preflight.py": 3,
+     "shared:tiktok_overlay.py": 1,
+     "shared:kittests_faces.py": 1,
+     "shared:cover.py": 1,
+     "shared:actcheck.py": 1,
+     "shared:appsafe.py": 2,
+     "shared:finish.py": 1,
+     "shared:places_rooms.py": 1,
+     "shared:levelcheck.py": 1,
+     "shared:huangderful.py": 1,
+     "shared:places.py": 1,
+     "shared:lightcheck.py": 1,
+     "shared:house_look.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -27071,6 +27124,582 @@
       "cat > /tmp/d.txt <<'EOF' Where the \"Right First Time\" job stands: the tools now ",
       "",
       16
+     ],
+     [
+      10,
+      "other",
+      "shared:figure.py",
+      "source/figure.py",
+      "HAND\\b",
+      "",
+      375
+     ],
+     [
+      11,
+      "other",
+      "shared:limbs.py",
+      "source/*.py source/views*.py source/limbs.py source/hands*.py",
+      "'grip'",
+      "",
+      2490
+     ],
+     [
+      12,
+      "other",
+      "shared:hands.py",
+      "source/views*.py source/*.py source/hands.py source/people_parts.py",
+      "def hand\\b",
+      "",
+      607
+     ],
+     [
+      13,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/kit.py",
+      "def hand",
+      "",
+      5590
+     ],
+     [
+      14,
+      "other",
+      "shared:body.py",
+      "source/body.py",
+      "def gesture_hand",
+      "",
+      31
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "source/*.py",
+      "def gesture_hand",
+      "",
+      525
+     ],
+     [
+      16,
+      "other",
+      "shared:burnham_b.py",
+      "source/burnham_b.py",
+      "grip",
+      "",
+      4512
+     ],
+     [
+      17,
+      "other",
+      "shared:figure.py",
+      "source/figure.py source/kittest* guides/job-packs.md",
+      "kittest",
+      "",
+      836
+     ],
+     [
+      18,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 500 python3 source/kittests.py --help 2>&1 | head -8; (timeout 400 pytho",
+      "",
+      179
+     ],
+     [
+      19,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/pounce.py source/moves.py",
+      "^def \\|^class ",
+      "",
+      1497
+     ],
+     [
+      20,
+      "other",
+      "shared:pounce.py",
+      "source/pounce.py",
+      "sed -n 1,166p source/pounce.py",
+      "",
+      9311
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "source/*.py notes/checks/*",
+      "pounce_lands_on_the_body",
+      "",
+      213
+     ],
+     [
+      22,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "pounce_lands",
+      "",
+      5279
+     ],
+     [
+      25,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "python3 - <<'EOF' s = open('source/kittests_proposals.py').read() s = s.replace(",
+      "",
+      141
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md",
+      "cat >> notes/proposals/right-first-time-step0.md <<'EOF' ## State (5 Dec, chat a",
+      "",
+      293
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
+      "",
+      109
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "git push -q origin HEAD:claude/create-claude-md-oe8z4g 2>&1 | tail -2; git push ",
+      "",
+      4
+     ],
+     [
+      29,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "cat > /tmp/d.txt <<'EOF' Step 1 and step 2 are in, pushed to the main line. 1: d",
+      "",
+      134
+     ],
+     [
+      31,
+      "other",
+      "shared:pounce.py",
+      "source/pounce.py source/kittests_proposals.py source/kittests.py",
+      "python3 - <<'EOF' s = open('source/pounce.py').read() s = s.replace(\"def knock(p",
+      "",
+      141
+     ],
+     [
+      32,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 300 python3 source/kittests.py blows_move_the_victim_by_weight 2>&1 | ta",
+      "",
+      88
+     ],
+     [
+      33,
+      "other",
+      "shared:moves.py",
+      "source/views*.py source/moves.py source/acting.py source/people*.py",
+      "def .*fall\\|def .*lying\\|def .*tip\\|def .*knock\\|def .*collapse",
+      "",
+      1024
+     ],
+     [
+      34,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/*.py source/views.py",
+      "moves.fall\\|M.fall(",
+      "",
+      3362
+     ],
+     [
+      35,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/pounce.py source/lying_c.py",
+      "\n        if not self.falls:\n            return None, False, self.shift(t)\n      ",
+      "",
+      1269
+     ],
+     [
+      36,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py source/lying.py source/kittests.py",
+      ", flip=1):\", \"def fall(sp, t, t0, x, z, facing, ground=0.0, pose=",
+      "",
+      196
+     ],
+     [
+      37,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_d.py source/lying.py source/cover.py source/kittest",
+      "^def person\\|^def render\\|^def sheet\\|^def contact_sheet",
+      "",
+      1060
+     ],
+     [
+      38,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/kittests_faces.py",
+      "views_d.person(\\|VD.person(",
+      "",
+      2326
+     ],
+     [
+      39,
+      "other",
+      "shared:lying.py",
+      "source/*.py source/lying.py",
+      "\\.person(img",
+      "",
+      609
+     ],
+     [
+      40,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "^import\\|^from",
+      "",
+      1359
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "notes/learn/cause-effect notes/learn/cause-effect/wolf-topple-full.png notes/lea",
+      "mkdir -p notes/learn/cause-effect && python3 - <<'EOF' 2>&1 | tail -8 import sys",
+      "",
+      25
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' 2>&1 | tail -8 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "notes/learn/cause-effect/wolf-topple-phone.png notes/learn/cause-effect/wolf-top",
+      "python3 - <<'EOF' 2>&1 | tail -8 import sys; sys.path.insert(0,'source') import ",
+      "",
+      2
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "notes/learn/cause-effect/wolf-topple-full.png notes/learn/cause-effect/wolf-topp",
+      "python3 - <<'EOF' 2>&1 | tail -8 import sys; sys.path.insert(0,'source') import ",
+      "",
+      2
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "notes/learn/cause-effect/wolf-topple-full.png notes/learn/cause-effect/wolf-topp",
+      "python3 - <<'EOF' 2>&1 | tail -8 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
+     ],
+     [
+      50,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/proposals/right-first-time-step0.md notes/learn/cause-e",
+      "timeout 300 python3 source/kittests.py pounce_victim_falls_by_the_hit blows_move",
+      "",
+      90
+     ],
+     [
+      51,
+      "other",
+      "shared:body.py",
+      "source/body.py source/limbs.py",
+      "^class Pen",
+      "",
+      4767
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "source/*.py notes/learn",
+      "\\.part(",
+      "",
+      1634
+     ],
+     [
+      53,
+      "other",
+      "shared:people_parts.py",
+      "notes/*.md notes/proposals notes/learn/one-part source/people_parts.py",
+      "one-part\\|pen.part",
+      "",
+      2664
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "notes/proposals/right-first-time-step0.md notes/learn/one-part",
+      "one part|one-part|pen.part|stray",
+      "",
+      229
+     ],
+     [
+      55,
+      "other",
+      "shared:body.py",
+      "source/body.py notes/learn/one-part source/kittests_drawing.py notes/*.md notes/",
+      "limit 1",
+      "",
+      2715
+     ],
+     [
+      56,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/*.py source/kittests_drawing.py notes/proposals/startup-reading/helper-a.",
+      "^def .*ink.*part\\|^def .*part.*ink\\|def stray\\|def inside_ink\\|def no_ink",
+      "",
+      1062
+     ],
+     [
+      57,
+      "other",
+      "shared:onepart.py",
+      "source/onepart.py source/kittests_drawing.py",
+      "sed -n 1,40p source/onepart.py | cut -c1-200; sed -n 1051,1062p source/kittests_",
+      "",
+      4173
+     ],
+     [
+      58,
+      "other",
+      "shared:kittests.py",
+      "notes/proposals/right-first-time-step0.md source/kittests.py",
+      "sed -n 144,165p notes/proposals/right-first-time-step0.md; (timeout 400 python3 ",
+      "",
+      2275
+     ],
+     [
+      59,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/tiktok*.py source/seenchecks.py source/hook_text.py g",
+      "safe_area\\|SAFE_\\|app-safe\\|buttons",
+      "",
+      1189
+     ],
+     [
+      60,
+      "other",
+      "shared:tiktok_overlay.py",
+      "guides/tiktok-design.md source/tiktok_overlay.py",
+      "^def ",
+      "",
+      4234
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "source/*.py",
+      "SAFE_X1\\|safe area\\|safe_area",
+      "",
+      311
+     ],
+     [
+      62,
+      "other",
+      "shared:kittests_faces.py",
+      "source/kittests_faces.py notes/archive/disgraced-notes.md notes/disgraced.md sou",
+      "safe",
+      "",
+      867
+     ],
+     [
+      63,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/actcheck.py",
+      "sed -n 1,40p source/cover.py | cut -c1-200; sed -n 53,73p source/actcheck.py | c",
+      "",
+      3542
+     ],
+     [
+      64,
+      "other",
+      "shared:actcheck.py",
+      "source/actcheck.py source/cover.py",
+      "def cover_faults",
+      "",
+      2657
+     ],
+     [
+      65,
+      "other",
+      "shared:appsafe.py",
+      "source/appsafe.py guides/tiktok-design.md source/kittests_proposals.py source/ki",
+      "cat > source/appsafe.py <<'EOF' #!/usr/bin/env python3 \"\"\"MAP appsafe: does ever",
+      "",
+      84
+     ],
+     [
+      66,
+      "other",
+      "shared:finish.py",
+      "source/finish.py source/preflight.py",
+      "cover_faults\\|readable_faults",
+      "",
+      422
+     ],
+     [
+      67,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "sed -n 590,625p source/preflight.py | cut -c1-170",
+      "",
+      3072
+     ],
+     [
+      69,
+      "other",
+      "shared:appsafe.py",
+      "source/appsafe.py",
+      "^(disgraced|huwbris|dwpd)\\.py",
+      "",
+      81
+     ],
+     [
+      70,
+      "other",
+      "shared:places_rooms.py",
+      "notes/archive/patriots5-notes.md source/sitting*.py source/places_rooms.py",
+      "^| 23\\|^23\\|23:",
+      "",
+      1662
+     ],
+     [
+      71,
+      "other",
+      "shared:levelcheck.py",
+      "source/levelcheck.py source/kittests_proposals.py source/kittests.py",
+      "cat > source/levelcheck.py <<'EOF' #!/usr/bin/env python3 \"\"\"MAP levelcheck: is ",
+      "",
+      82
+     ],
+     [
+      73,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/finish.py source/signoff.py source/takes.py",
+      "takes.clean\\|takes import\\|import takes\\|\\.clean(",
+      "",
+      608
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "source/*.py",
+      "takes.clean\\|T.clean(\\|takes\\.clean",
+      "",
+      466
+     ],
+     [
+      75,
+      "other",
+      "shared:huangderful.py",
+      "source/huangderful.py source/voices.py",
+      "m4a\\|voices\\|audiokit\\|import ",
+      "",
+      956
+     ],
+     [
+      76,
+      "other",
+      "shared:places.py",
+      "source/kittests*.py source/places.py source/sets.py",
+      "def cell_views_one_light",
+      "",
+      2191
+     ],
+     [
+      77,
+      "other",
+      "shared:lightcheck.py",
+      "source/lightcheck.py source/kittests_proposals.py source/preflight.py source/kit",
+      "cat > source/lightcheck.py <<'EOF' #!/usr/bin/env python3 \"\"\"MAP lightcheck: doe",
+      "",
+      81
+     ],
+     [
+      78,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/proposals/right-first-time-step0.md source/onepart.py n",
+      "must use takes.clean",
+      "",
+      134
+     ],
+     [
+      79,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "t confirm is fixed.\nChecks: the new checks only judge what a film names, so a fi",
+      "",
+      16
+     ],
+     [
+      81,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "def for_sam",
+      "",
+      531
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/learn/cause-effect/wolf-topple-full.png",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      2
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "notes/learn/cause-effect/wolf-topple-full.png",
+      "python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.insert(0,'source') import ",
+      "",
+      31
      ]
     ]
    },
