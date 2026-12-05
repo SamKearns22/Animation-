@@ -111,16 +111,6 @@ def cash_foot(x, z, across, deep, turn):
     return [(q[0], q[2]) for q in (at(-w / 2, 0, -d / 2), at(w / 2, 0, -d / 2), at(w / 2, 0, d / 2), at(-w / 2, 0, d / 2))]
 
 
-def cash_faults():
-    """Note 41: every stack resting on furniture stands at its measured top and lies wholly on it (sets.rest_faults)."""
-    out = []
-    for i, (x, z, a, d, n, turn, rest) in enumerate(CASH):
-        if rest is not None:
-            out += S.rest_faults(f'cash {i + 1} on the {rest}', cash_foot(x, z, a, d, turn), MS.surface(rest),
-                                 MS.surface(rest)[0])
-    return out
-
-
 def cash_items():
     out = []
     for i, (x, z, a, d, n, turn, rest) in enumerate(CASH):
@@ -159,7 +149,8 @@ def jensen_item(t, cm, faults=None):
     j['chair_draw'] = lambda *a, **k: None
     j['mid'], j['pre'] = [], []
     if faults is not None:
-        faults += cash_faults()
+        faults += S.resting_faults([(f'cash {i + 1} on the {c[6]}', cash_foot(*c[:4], c[5]), c[6], None)   # note 41
+                                    for i, c in enumerate(CASH)], MS.surface)
         faults += PR.faults(j, t) + PR.S.perch_box_faults(j, t, to_world, DESK_BOX, 'Jensen')
     x, z = JENSEN['x'], JENSEN['z']
 

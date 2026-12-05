@@ -1459,6 +1459,16 @@
    "example": "notes/sam-notes/huangderful/n27-floating-hand.jpg (Sam, 5 Dec: \"What's the hole in our process that would allow a clip like this to still happen\")",
    "notes": "check: touching.check refuses a hand off its spot (the test proves it on an out-of-reach pair and a placed hand; the live hug in huangderful_s2 refused both faults Sam's still came from: out of reach, and a sway that took the arm off); partly: the test does not read Sam's saved still itself (a floating hand is no longer drawable through the tool)",
    "kind_before": "none"
+  },
+  "99": {
+   "anchor": "Every picture and clip is clipping-checked before it is sent to Sam",
+   "rule": "Every picture and clip is clipping-checked before it is sent; the send refuses one never checked, changed since, with a clipping fault, or with a part the check could not see; resting things stand on the furniture's measured top.",
+   "status": "partly",
+   "tests": [
+    "clipstamp_send_refused"
+   ],
+   "example": "notes/sam-notes/huangderful/n41-cash-in-chairs.png (Sam, 5 Dec: \"there is clipping where the money is sitting on chairs ... we should be done with clipping as a problem now\")",
+   "notes": "check: the test proves the send gate refuses an unchecked, changed or faulted picture and passes a clean one; sets.rest_faults catches the saved still's stack (0.46 m against the seat's measured 0.50 m); partly: the test does not redraw the saved still itself, and painters the full check cannot record (huangderful sections 1-2) get the feet check only, named in the stamp"
   }
  },
  "_baseline": {
