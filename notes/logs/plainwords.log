@@ -225,3 +225,4 @@
 {"chat": "bdcfd5bc", "event": "let-through", "faults": [["word", "main line"]], "reply": "I've saved everything to the main line. The finished film isn't made yet, so I'm still waiting on your pick:\n\n1. Render the film again so the check can run (my pick; it costs a full render).\n2. You type \"Override\" to skip that one check.", "t": "2026-12-06 12:38"}
 {"chat": "bdcfd5bc", "event": "let-through", "faults": [["word", "main line"]], "reply": "The last change was an automatic log entry of your \"Override\". It's now saved to the main line, so nothing is left unsaved. The finished film was already sent.", "t": "2026-12-06 13:23"}
 {"chat": "bdcfd5bc", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-06 15:16"}
+{"chat": "bdcfd5bc", "event": "block", "faults": [["word", "body check"]], "t": "2026-12-06 16:46"}
