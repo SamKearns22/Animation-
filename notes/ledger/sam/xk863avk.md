@@ -16,3 +16,6 @@ Override.
 
 What was the problem check?
 
+### 2026-12-06T15:23:26
+So can this check be adjust so that Not Applicable is a potential answer?
+
