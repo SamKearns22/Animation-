@@ -9229,80 +9229,83 @@
    "model": "sonnet",
    "stage": "final",
    "round": null,
-   "cost": 1.15,
+   "cost": 1.46,
    "notes": 0,
    "repeats": [],
    "src": "estimate",
    "sid": "session_01GznaAU173UcnrnXK863avk",
-   "steps": 140,
-   "hist_k": 210,
+   "steps": 184,
+   "hist_k": 234,
    "kinds": {
-    "film-file search": 1.5,
-    "tool search": 9.5,
+    "film-file search": 1.4,
+    "tool search": 9.6,
     "page.py": 0.1,
-    "routine": 0.9,
-    "renders": 3.6,
-    "pictures": 2.9,
-    "app tools (chats, files sent)": 1.1,
-    "running checks and tools": 0.3,
-    "messages and reminders": 26.2,
-    "start-up reading": 21.3,
-    "Claude's words (thinking and writing)": 18.2,
-    "memory lapses (re-paying for the whole chat after a gap)": 14.2
+    "routine": 1.0,
+    "renders": 3.2,
+    "pictures": 3.5,
+    "app tools (chats, files sent)": 1.2,
+    "tool lookups": 0.1,
+    "running checks and tools": 0.2,
+    "messages and reminders": 28.0,
+    "start-up reading": 21.2,
+    "Claude's words (thinking and writing)": 19.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 11.4
    },
    "calls": {
     "film-file search": 7,
-    "tool search": 49,
+    "tool search": 58,
     "whole-file .py read": 0,
     "page.py": 1,
-    "routine": 5,
-    "renders": 16,
-    "pictures": 9,
-    "other": 12
+    "routine": 6,
+    "renders": 18,
+    "pictures": 11,
+    "other": 19
    },
    "split": {
-    "usd": 4.2144,
-    "total": 4.2144,
+    "usd": 5.3595,
+    "total": 5.3595,
     "floor_k": 54,
     "blocks": {
-     "carried history": 35.7,
-     "new writes": 30.0,
-     "start-up floor": 23.0,
-     "Claude's words": 11.3
+     "carried history": 41.5,
+     "new writes": 25.4,
+     "start-up floor": 22.6,
+     "Claude's words": 10.5
     },
     "origins": {
-     "messages and reminders": 28.4,
-     "start-up floor": 23.0,
-     "Claude's words": 19.7,
-     "cache re-write": 15.4,
-     "result: tool search": 8.3,
-     "result: pictures": 3.3,
+     "messages and reminders": 29.8,
+     "start-up floor": 22.6,
+     "Claude's words": 20.3,
+     "cache re-write": 12.1,
+     "result: tool search": 8.7,
+     "result: pictures": 4.3,
      "result: film-file search": 1.1,
      "result: renders": 0.4,
-     "result: routine": 0.2,
-     "result: other": 0.1
+     "result: other": 0.3,
+     "result: routine": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 23.0,
-     "the app's notices and reminders": 22.5,
-     "memory lapses (re-paying for the whole chat)": 15.4,
-     "commands": 9.4,
-     "our hooks (start-up, checks after each step)": 4.8,
-     "thinking": 4.1,
-     "looking at pictures": 3.3,
-     "writing code": 3.3,
-     "renders": 3.0,
-     "messages to Sam": 2.7,
-     "reading kit code": 2.3,
-     "reading notes": 2.2,
+     "start-up reading (rules, tools, first files)": 22.6,
+     "the app's notices and reminders": 22.4,
+     "memory lapses (re-paying for the whole chat)": 12.1,
+     "commands": 9.8,
+     "our hooks (start-up, checks after each step)": 5.3,
+     "looking at pictures": 4.3,
+     "thinking": 4.2,
+     "writing code": 3.2,
+     "renders": 3.1,
+     "messages to Sam": 2.9,
+     "reading kit code": 2.5,
+     "reading notes": 2.3,
+     "background-job notices": 2.1,
      "start-up and handover tools": 1.8,
-     "background-job notices": 1.1,
      "reading film code": 0.3,
-     "writing notes": 0.3,
-     "small shell commands (listing, moving, copying)": 0.2,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "writing notes": 0.2,
      "git and saving": 0.1,
-     "app tools (chats, files sent)": 0.1,
-     "reading guides": 0.1
+     "running checks and tools": 0.1,
+     "reading guides": 0.1,
+     "tool lookups": 0.1
     },
     "leftover": 0.0
    },
@@ -9314,15 +9317,15 @@
      [
       "source/finish.py",
       1.8,
-      0.0302
+      0.0382
      ],
      [
       "guides/job-packs.md",
       0.9,
-      0.0153
+      0.0192
      ]
     ],
-    "base_pct": 18.0
+    "base_pct": 18.6
    },
    "search": {
     "show": 1,
@@ -9334,14 +9337,15 @@
     "other": {
      "shared:handover.py": 1,
      "film notes": 7,
-     "other": 25,
+     "other": 31,
      "shared:finish.py": 6,
      "shared:cover.py": 1,
      "guides": 1,
-     "shared:humancheck.py": 1,
+     "shared:humancheck.py": 2,
      "shared:kittests_body.py": 1,
-     "shared:nvidia_swoop.py": 5,
-     "shared:clipstamp.py": 1
+     "shared:nvidia_swoop.py": 6,
+     "shared:clipstamp.py": 1,
+     "shared:touching.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -9849,6 +9853,87 @@
       "until [ -f /tmp/w/done ]; do sleep 5; done; ls /tmp/w/r1 | wc -l; ls /tmp/w/r2 |",
       "",
       95
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Huang-derful: grass blades kept thin near the ca",
+      "",
+      158
+     ],
+     [
+      100,
+      "other",
+      "shared:nvidia_swoop.py",
+      "source/nvidia_swoop.py",
+      "pkill -f render_all.sh; pkill -f huangderful; sleep 1; cd /home/user/Animation- ",
+      "",
+      84
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Huang-derful: grass patches removed (Sam) Co-Aut",
+      "",
+      158
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"logs Co-Authored-By: Claude Sonnet 5.5 <noreply@",
+      "",
+      124
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "until [ -f /tmp/w/done ]; do sleep 10; done; ls /tmp/w/r2 | grep -c png",
+      "",
+      267
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -q -m \"logs Co-Authored-By: Claude Sonnet 5.5 <noreply@an",
+      "",
+      381
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "ls /tmp/w/done 2>&1; ls /tmp/w/r2 | grep -c png; pgrep -f render_all.sh | head -",
+      "",
+      67
+     ],
+     [
+      118,
+      "other",
+      "shared:touching.py",
+      "source/touching.py source/humancheck.py",
+      "python3 source/touching.py looked /tmp/w/r2 2>&1 | tail -2; sed -n 479,520p sour",
+      "",
+      2399
+     ],
+     [
+      119,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py source/override.py",
+      "sed -n 543,600p source/humancheck.py; python3 source/override.py status",
+      "",
+      2441
      ]
     ]
    },
