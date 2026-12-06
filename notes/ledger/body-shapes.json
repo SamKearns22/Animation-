@@ -1,0 +1,21 @@
+{
+ "film": "body-shapes",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-06",
+   "chat": "yFSiAkTm",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaASXb3jugqGyFSiAkTm",
+   "src": "app",
+   "usd": 5.49,
+   "cost": 1.5,
+   "stage": "process",
+   "account": "A",
+   "model": "opus"
+  }
+ ],
+ "checks": {}
+}
