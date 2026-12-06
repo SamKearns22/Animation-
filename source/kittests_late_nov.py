@@ -1822,3 +1822,75 @@ def verdicts_counted_from_notes():
     real = sum(v['real'] for v in c.values())
     ok = len(r) >= 20 and meant >= 15 and real >= 3 and 'layers (drawn over)' in c
     return ok, f'{len(r)} rows on Open Wounds; all films: {real} real, {meant} meant'
+
+
+@test
+def crowd_beard_matches_hair():
+    """Note 58 (Sam, 5 Dec: "make sure crowd characters have the same colour facial hair to their head hair"): every
+    crowd member of every film's people file who has a beard colour and hair on their head wears the beard in the hair's
+    colour (a bald head keeps its own)."""
+    import glob
+    import people
+    bad, n = [], 0
+    for f in sorted(glob.glob(os.path.join(HERE, '..', 'story', '*-people.txt'))):
+        film = os.path.basename(f)[:-len('-people.txt')]
+        try:
+            crowds = people.crowds(film)
+        except Exception:
+            continue
+        for k, d in crowds.items():
+            for i in range(int(d.get('crowd_n', 0) or 0)):
+                try:
+                    sp = people.crowd_person(d, i)
+                except Exception:
+                    continue
+                b = (sp.get('kit_face') or {}).get('beard')
+                if b is None or people.member(d, i).get('hair_style') in ('bald', 'none'):
+                    continue
+                n += 1
+                if tuple(b) != tuple(sp['hair_c']):
+                    bad.append(f'{film} {k} {i + 1}: beard {tuple(b)} vs hair {tuple(sp["hair_c"])}')
+    return (not bad), (f'{n} bearded crowd members, each beard in the hair colour' if not bad else '; '.join(bad[:4]))
+
+
+class _RecPen:
+    def __init__(self):
+        self.polys = []
+
+    def poly(self, pts, fill, line=None, lw=0):
+        self.polys.append((list(map(tuple, pts)), fill))
+
+
+@test
+def santa_hat_one_size():
+    """Note 57 (Sam, 5 Dec: "the Santa hat's dimensions in sequence 2 are not the same as 1 and 3"): the hat scene 1 and
+    the Oval Office draw (huangderful.santa_prop), shot 2's flat hat (santa_hat.santa_prop) and shot 2's solid hat on a
+    tipped head (santa_hat.solid_points) are one size: the flat makers draw the same polygons on the same head, and the
+    solid hat's crown stands as high over the band, and its pompom as high, as the flat hat's (within 0.06 face heights)."""
+    import numpy as np
+    import hat_size as HS
+    import huangderful as HD
+    import santa_hat as SH
+    out = []
+    for view in ('front', 'three'):
+        a, b = _RecPen(), _RecPen()
+        HD.santa_prop(2.0)(a, view, {'hw': 66}, 500, 600)
+        SH.santa_prop(2.0)(b, view, {'hw': 66}, 500, 600)
+        ya = min(q[1] for pl, _ in a.polys for q in pl)
+        yb = min(q[1] for pl, _ in b.polys for q in pl)
+        wa = max(q[0] for pl, _ in a.polys for q in pl) - min(q[0] for pl, _ in a.polys for q in pl)
+        wb = max(q[0] for pl, _ in b.polys for q in pl) - min(q[0] for pl, _ in b.polys for q in pl)
+        if abs(wa - wb) > 1.0 or abs((600 - ya) - (600 - yb)) > 6.0:   # (the band sits 4 px higher in shot 2: its glasses)
+            out.append(f'{view}: scene 1 hat {wa:.0f} px wide, {600 - ya:.0f} high; shot 2 flat {wb:.0f}, {600 - yb:.0f}')
+    box = HS.front_box()
+    crown, flop, fur = SH.solid_points(0.0)
+    cloth = np.concatenate([crown, flop])
+    top = SH.HAT_BRIM - cloth[:, 1].min()
+    pom_h = SH.HAT_BRIM - fur[-1][1]
+    if abs(top - (-box['top'])) > 0.06:
+        out.append(f'solid hat crown {top:.2f} face heights over the band, flat hat {-box["top"]:.2f}')
+    if abs(pom_h - (-box['pom'][1])) > 0.06:
+        out.append(f'solid hat pompom {pom_h:.2f} over the band, flat hat {-box["pom"][1]:.2f}')
+    if abs(fur[-1][3] - box['pom'][2]) > 0.005:
+        out.append('pompom size differs')
+    return (not out), ('one size: flat and solid hats agree' if not out else '; '.join(out))

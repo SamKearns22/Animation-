@@ -1,0 +1,17 @@
+{
+ "kind": "checked",
+ "film": "huangderful",
+ "times": [
+  13.0,
+  14.5,
+  16.0,
+  17.8,
+  19.5,
+  20.3,
+  22.0,
+  25.0
+ ],
+ "faults": [],
+ "untested": [],
+ "sha1": "d680118cfa185290b27b6c51fce05cb429fed2ef"
+}

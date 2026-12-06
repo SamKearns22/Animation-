@@ -77,11 +77,11 @@ COLOURS = {   # the house's skin tones (burnham) and plain words for clothes and
     'white': (246, 246, 246), 'grey': (134, 136, 140), 'red': (170, 26, 34), 'blonde': (214, 184, 120),
     'ginger': (150, 70, 40), 'dark brown': (62, 42, 32), 'light brown': (150, 108, 66), 'silver': (196, 192, 186)}
 HAIR_STYLES = ('crop', 'bald', 'side', 'bob', 'long', 'curly', 'bun', 'pony', 'receding', 'none', 'curls', 'knot',
-               'short', 'shag')
+               'short', 'shag', 'slick', 'taper', 'fringe')    # (note 59: the last three, men's professional cuts)
 FAMOUS_HAIR = ('curls', 'knot')     # a measured head's hair (people_famous): long loose curls, or pulled into a topknot
 BEHIND = {'crop': 'crop', 'bald': 'bald', 'side': 'side', 'bob': 'bob', 'long': 'long', 'curly': 'wavy', 'bun': 'crop',
           'pony': 'crop', 'receding': 'bald', 'none': 'bald', 'curls': 'wavy', 'knot': 'crop', 'short': 'crop',
-          'shag': 'long'}   # the engine's hair for the side and back views
+          'shag': 'long', 'slick': 'crop', 'taper': 'crop', 'fringe': 'crop'}   # the engine's hair for the side and back views
 OUTFITS = ('suit', 'jumper', 'dress', 'blouse')
 DEFAULTS = dict(hw=66, hh=96, head_dy=10, full=True, pose='custom', shoulders=150, height=1.75, shoe=(30, 26, 24),
                 trousers=(50, 50, 56), shirt=(246, 246, 246), tie=None)
@@ -1069,8 +1069,11 @@ def crowds(film):
 
 def crowd_person(d, i, s=0, job=None):
     """Crowd member i as the engine's person (their own look; the film adds what they are doing)."""
-    sp = person(dict(member(d, i, s, job), crowd_member=True))
-    if d.get('seat_r7'):
+    m = dict(member(d, i, s, job), crowd_member=True)
+    if m.get('beard') and m.get('hair_style') not in ('bald', 'none'):     # note 58 (Sam, 5 Dec: "make sure crowd
+        m['beard'] = tuple(m.get('hair_c', (40, 32, 28)))                  # characters have the same colour facial hair
+    sp = person(m)                                                         # to their head hair"): a crowd member's
+    if d.get('seat_r7'):                                                   # beard is cut from their hair's colour
         sp['seat_r7'] = True
     if d.get('crowd_defaults', True):               # GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a member made on the fly
         import people_parts as PP                   # was never hung on the engine, so its body's 'bald' stand-in drew
