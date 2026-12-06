@@ -326,7 +326,6 @@ def _torso_cloth(img, p, sp, view, seated=False):
         body = torso_outline(sp, view, bottom)
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
-        _bare_neck(p, sp, [(-22.2, -40), (40.3, -40), (45.2, -4), (-20.5, -4)])
         if out == 'suit' and sp.get('sex') == 'woman' and not tie and sp.get('shell'):   # the round-necked top
             B._shell_neckline(p, sp, jc, sc, skin, bottom, body, o, (0.8, 0.6))           # (Huang-derful, 5 Dec)
         elif out == 'suit' and sp.get('sex') == 'woman' and not tie:   # Change 2 (chat 6): as body._womans_neckline
@@ -382,6 +381,8 @@ def _torso_cloth(img, p, sp, view, seated=False):
             p.poly([(o - 34, -4), (o + 30, -4), (o + 18, 46), (o, 62), (o - 22, 46)], skin, INK, 2.0)
         elif 'vest_c' not in sp:                  # bare tops (vest, tank): no neckline at all (Sam, GTA chat 9)
             p.line(oval(o - 4, -2, 40, 18, 20, 0.2, math.pi - 0.2), INK, 2.4)
+        _bare_neck(p, sp, [(-22.2, -40), (40.3, -40), (45.2, -4), (-20.5, -4)],   # after the neckline
+                   opening=(o - 34, o + 30) if out == 'dress' else None)
         if sp.get('rosette'):
             p.ell(o - 70, 120, 20, 20, (40, 156, 72), INK, 2.4)
             p.ell(o - 70, 120, 8, 8, (248, 248, 240), INK, 1.4)
@@ -397,7 +398,6 @@ def _torso_cloth(img, p, sp, view, seated=False):
         body = torso_outline(sp, view, bottom)
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
-        _bare_neck(p, sp, [(-28.5, -40), (28.5, -40), (32.6, -5), (-29.5, -5)], front_flare=False)
         if out in ('suit', 'blouse'):
             p.poly([(4, -14), (36, -6), (34, 24), (16, 12)], sc, INK, 2.0)
             if tie:
@@ -408,7 +408,20 @@ def _torso_cloth(img, p, sp, view, seated=False):
                 line = [(min(x, sd[1] - 8.0) if sd else x, y) for (x, y), sd in zip(line, sides)]
             p.line(line, jd, 2.2)
         elif out == 'dress':
-            p.poly([(10, -10), (40, -4), (36, 40), (14, 24)], skin, None)
+            # the V seen side on (Sam, 6 Dec: the neck flows into the torso from any angle): the skin runs on from
+            # the throat down the chest's front to the V's depth, its one edge a curve from behind the neck's foot
+            # (was a box of skin inside the dress under the neck, with straight sides: a neck cut into pieces)
+            fx = lambda y: (_span(body, y) or (0, 40))[1] - 1.0        # noqa: E731  the chest's front edge
+            vee = open_curve([(8, -7), (18, 14), (fx(44) - 14, 40), (fx(56) - 1, 56)], 4)
+            p.poly(vee + [(fx(40), 40), (fx(20), 20), (fx(4), 4), (fx(-4) - 4, -6)], skin, None)
+            p.line(vee, INK, 2.2)
+        _bare_neck(p, sp, [(-28.5, -40), (28.5, -40), (32.6, -5), (-29.5, -5)], front_flare=False,   # after it
+                   opening=(8, 60) if out == 'dress' else None)
+        if out == 'dress' and B.skin_foot(sp):    # the throat runs on into the chest's line in one curve (it met
+            fx = lambda y: (_span(body, y) or (0, 40))[1]                 # noqa: E731  the dress's top a step out)
+            throat = open_curve([(31.0, -26), (32.8, -10), (fx(4) - 3, 2), (fx(14), 14)], 3)
+            p.poly(throat + [(fx(14) - 6, 16), (24, 10), (26, -26)], skin, None)
+            p.line(throat, INK, 2.6)
         if sp.get('rosette'):
             p.ell(d * 0.7, 120, 16, 20, (40, 156, 72), INK, 2.4)
         if sp.get('lanyard'):
@@ -433,6 +446,8 @@ def _torso_cloth(img, p, sp, view, seated=False):
         body = torso_outline(sp, view, bottom, B.ink_units(p))
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
+        if out == 'dress' and B.skin_foot(sp):
+            _back_scoop(p, sp, nw, nx, ny)
         if out in ('suit', 'blouse'):
             if not sp.get('collar_off'):              # lying_flat draws it round the neck's foot instead (Job I, 18)
                 cw0, cw1 = back_neck(-12, nw) + 6, back_neck(8, nw) + 6                  # the collar round the neck
@@ -443,22 +458,26 @@ def _torso_cloth(img, p, sp, view, seated=False):
             p.line([(off, bottom - 110), (off, bottom)], INK, 2.2)
 
 
-def _bare_neck(p, sp, q, front_flare=True):
-    """A bare top (vest, tank; people.py sets vest_c): one neck and body, no line across the neck's foot (Sam, GTA
-    chat 9: "the neck and the torso are one continuing part"). The body's top edge there is painted out; the neck's
-    sides run on down, flaring into the shoulders' line. q: the neck's quad from y -40 down to the body's top edge (TL, TR, BR, BL)."""
-    if 'vest_c' not in sp or sp.get('neck_off'):
-        return
-    (x0, y0), (x1, _), (x2, y2), (x3, _) = q
-    p.poly([(x0, y0), (x1, y0), (x2 + 1, y2 + 9), (x3 - 1, y2 + 9)], sp['skin'], None)   # q's foot: the body's top edge
-    for (xa, xb, sg) in ((x0, x3, -1), (x1, x2, 1)):
-        if sg > 0 and not front_flare:            # from the side the throat curves on into the chest's line (it
-            throat = open_curve([(xa, y0), (xb + 4, y2 - 12), (xb + 10, y2 - 1), (xb + 16, y2 + 6)], 3)
-            p.poly(throat + [(xb, y2 + 9), (xa, y2)], sp['skin'], None)   # left a notch of background under the jaw)
-            p.line(throat, INK, 2.6)
-            continue
-        p.line(open_curve([(xa, y0), (xa + (xb - xa) * 0.7, y0 + (y2 - y0) * 0.7),
-                           (xb + sg * 3, y2 - 1), (xb + sg * 9, y2 + 1)], 3), INK, 2.6)
+def _back_scoop(p, sp, nw=1.0, nx=0.0, ny=0.0):
+    """A dress from behind (Sam, 6 Dec: the neck flows into the torso "from any angle"): the dress's back is cut in a
+    shallow scoop below the neck, so the neck's own flared sides (views.back_neck) run on down into the scoop's edge
+    as one line; the body's flat top edge across the neck's foot (a neck cut off from its back) is covered in skin.
+    The neck's sides are redrawn on their own points (no second, near-parallel line)."""
+    cw = back_neck(-4, nw) + 1.0
+    scoop = open_curve([(-cw, -4), (-cw * 0.55, 10), (0, 16), (cw * 0.55, 10), (cw, -4)], 4)
+    lean = lambda y: ((10 - y) / 90 * nx, (10 - y) / 90 * ny)     # noqa: E731  (a leaning neck's top moves)
+    ys = [-24, -18, -12, -8, -4]
+    side = {sg: [(lean(y)[0] + sg * back_neck(y, nw), y + lean(y)[1]) for y in ys] for sg in (-1, 1)}
+    p.poly(side[-1] + scoop + side[1][::-1], sp['skin'], None)
+    p.line(scoop, INK, 2.2)
+    for sg in (-1, 1):
+        p.line(side[sg] + [(sg * cw, -4)], INK, 2.6)
+
+
+def _bare_neck(p, sp, q, front_flare=True, opening=None):
+    """One neck and chest in a turned view: body.neck_flow (Sam, GTA chat 9 for bare tops; 6 Dec for every neck that
+    runs into bare skin). Called after the view's neckline is drawn."""
+    B.neck_flow(p, sp, q, front_flare, opening)
 
 
 # ------------------------------------------------------------------------------------- one outfit in every view

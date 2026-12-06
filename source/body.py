@@ -839,6 +839,56 @@ def _womans_neckline(p, sp, jc, sc, skin, bottom, body=None):
     p.ell(6, dpt + 50, 5, 5, jd, None)
 
 
+def skin_foot(sp):
+    """The neck runs on into bare skin below it (a dress's open neckline, a bare top): neck and chest are then ONE
+    part, so no line may cross the neck's foot (Sam, 6 Dec: "a neck that flows into the torso like our arms flow into
+    the shoulders and torso. No bifurcated segments, from any angle"; GTA chat 9 fixed it for bare tops only)."""
+    return not sp.get('neck_off') and ('vest_c' in sp or sp.get('outfit') == 'dress')
+
+
+def neck_flow(p, sp, q, front_flare=True, opening=None):
+    """One neck and chest (skin_foot): the body's top edge and the neckline's top edge across the neck's foot are
+    covered in skin, and each side of the neck that runs into the opening carries on as ONE line, curving out into
+    the opening's top corner, where the neckline's own edge and the shoulder's line carry on (the arm's way into the
+    shoulder: limbs._one_line). A side of the neck that goes behind cloth (the far side, turned) keeps the cloth's
+    edge over it. Drawn AFTER the clothes, so no neckline drawn later can put the line back.
+    q: the neck's quad from y -40 down to the body's top edge (TL, TR, BR, BL), in the torso's units; opening: the
+    neckline's top corners (x left, x right) at the body's top edge, None for a bare top (all skin)."""
+    if not skin_foot(sp):
+        return
+    from ink import open_curve
+    (x0, y0), (x1, _), (x2, y2), (x3, _) = q
+    xl, xr = opening if opening else (x3 - 9, x2 + 9)
+    flows = {-1: xl <= x3 + 1, 1: x2 - 1 <= xr}
+    left, right = (xl if flows[-1] else max(x3, xl)), (xr if flows[1] else min(x2, xr))
+    edge = {}
+    for (xa, xb, sg, xc) in ((x0, x3, -1, xl), (x1, x2, 1, xr)):
+        if not flows[sg]:
+            continue
+        if sg > 0 and not front_flare:            # from the side the throat curves on into the chest's line (it
+            if opening:                           # left a notch of background under the jaw); a dress's chest
+                edge[sg] = [(xa - 2, y0), (xb - 2, y2), (xb - 1.5, y2 + 9)]   # outline carries the neck's on
+                continue                          # (a second curve there read as a crease: drawn only bare)
+            edge[sg] = open_curve([(xa, y0), (xb + 4, y2 - 12), (xb + 10, y2 - 1), (xb + 16, y2 + 6)], 3)
+            continue
+        ys = [y0 + (y2 - 14 - y0) * k / 6 for k in range(7)]            # straight on the neck's own edge, then
+        st = [(xa + (xb - xa) * (y - y0) / (y2 - y0), y) for y in ys]   # one curve out into the opening's corner
+        (sx, sy), cx = st[-1], xb + sg * 1.5
+        end = (xc + sg * 0.5, y2 + 0.5)
+        tail = [((1 - u) ** 2 * sx + 2 * u * (1 - u) * cx + u * u * end[0],
+                 (1 - u) ** 2 * sy + 2 * u * (1 - u) * (y2 - 1) + u * u * end[1]) for u in [k / 8 for k in range(1, 9)]]
+        edge[sg] = st + tail
+    # a side going behind cloth keeps the cloth's top edge over it (the fill stops just above it); the fill's foot
+    # steps in under the opening's corners (its sides close in going down), so no skin shows past the neckline
+    lft = edge.get(-1, [(left, y0 + 20), (left, y2 - 5)])
+    rgt = edge.get(1, [(right, y0 + 20), (right, y2 - 5)])
+    ins = 4.0 if opening else 0.0
+    p.poly(lft + [(lft[-1][0] + ins, y2 + 9), (rgt[-1][0] - ins, y2 + 9)] + rgt[::-1], sp['skin'], None)
+    for sg, e in edge.items():
+        if front_flare or sg < 0 or not opening:
+            p.line(e, INK, 2.6)
+
+
 def plain_torso(img, p, sp, t):
     out = sp.get('outfit', 'suit')
     skin = sp['skin']
@@ -890,6 +940,8 @@ def plain_torso(img, p, sp, t):
         p.poly(body, jc, INK, 2.6)
         if 'vest_c' not in sp:                   # bare tops (vest, tank): no neckline at all (Sam, GTA chat 9)
             p.line(oval(0, -2, 46, 22, 24, 0.2, math.pi - 0.2), INK, 2.4)
+    if out != 'vest':                            # (people_parts.vest_torso joins its own)
+        neck_flow(p, sp, [(-33.8, -40), (33.8, -40), (35.5, -4), (-35.5, -4)], opening=(-46, 46))   # the dress's V
     if sp.get('lanyard'):  # the conference pass, still round the neck
         lc = sp.get('lanyard_c', (196, 26, 52))
         p.line([(-34, 0), (-16, 200)], lc, 6)
