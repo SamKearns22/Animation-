@@ -9365,6 +9365,10 @@
   {
    "date": "2026-12-05",
    "spent": 31.78
+  },
+  {
+   "date": "2026-12-06",
+   "spent": 33.24
   }
  ],
  "notes_tags": {
@@ -9372,7 +9376,12 @@
   "17": "none",
   "37": "-",
   "53": "MOTION? (first find why: the closer lens of note 45 (3.2) shows each skip's steps big, the aim follows him (FOLLOW), and the path PATH has short legs between the senators and the staff; compare animatic 1 and 3 frame by frame at 13.8-17.5 s before changing anything)",
-  "54": "none (a choice)"
+  "54": "none (a choice)",
+  "55": "CLIP CHECK (blind inside one thing): sets.draw_parts paints a thing's parts far to near by each part's MIDDLE point; seen close and from above, a chair's seat middle is nearer the lens than its back panel's, so the seat is painted over the back it should sit behind (left chair), and the legs over the seat. cover.thing records the whole chair as ONE layer (one near-far range), so the clipping check, which only compares one thing against another, never sees an order fault inside a thing; cash resting on a seat is excused as \"resting on\". Not looked at full size this chat: shot 4 was reused unchanged from animatic 3 with a clean stamp.",
+  "56": "none (a choice)",
+  "57": "MISTAKE (one hat, two makers): shot 2 draws the turned hat from `source/santa_hat.py` (santa_prop / draw3d, its own band and crown sizes), while scene 1 and the Oval Office shot use `huangderful.santa_prop`; nothing ties their sizes together",
+  "58": "MISTAKE (the people file gave a beard its own colour, and a head its own): people.crowd_person now cuts a crowd member's beard from their hair colour (bald heads keep their own); kittest crowd_beard_matches_hair",
+  "59": "none (a choice)"
  },
  "stages": [
   {
