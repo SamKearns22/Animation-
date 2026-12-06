@@ -219,6 +219,7 @@ def main():
     if take(rest, '--centre', 0) is not None:
         extra.append('--centre')
     named = take(rest, '--faults-named', 0) is not None
+    nocaps = take(rest, '--no-captions', 0) is not None   # only when Sam says the film needs no added captions
     name = take(rest, '--film')
     if not name:
         sys.exit('finish REFUSED (rule 62): give --film NAME: the captions come from the film\'s caption_at')
@@ -310,8 +311,11 @@ def main():
                             '-shortest', '-c:v', 'copy', '-c:a', 'aac', quiet], check=True)
             step = quiet
         subbed = os.path.join(tmp, 'subbed.mp4')   # rule 62: captions burned in here, never in the picture render
-        burn_subtitles(film, step, subbed)
-        step = subbed
+        if nocaps:                                 # Sam, 6 Dec: Huang-derful already shows its sing-along words in the picture
+            print('no captions burned in (--no-captions: the film draws its own sing-along words)')
+        else:
+            burn_subtitles(film, step, subbed)
+            step = subbed
         fast = os.path.join(tmp, 'fast.mp4')       # rule 70: 1.1x, voices at their pitch; Hook Text and sign-off after,
         speed_up(step, fast, SUB.SPEED)            # so the 0.5 s pop and the 1 s sign-off keep their own timing
         step = fast
