@@ -1,11 +1,11 @@
 # Next jobs (the project's shared job list; each job keeps its own section)
 
-## Where things stand: reserve jobs sweep (5 Dec, chat session_01GznaAUFkrMfmeJAzbKjzH6, Sonnet, ended on red)
+## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
 Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) partly done; 9 known fixes (R9) done; 5 (R15) labelled and test planned, Sam said N to running it (5 Dec); 10-12 closed (R2-R5, R11).
 Done since: 3 looping lines (R17). 4 seated legs (R7): front, three-quarter and side done 5 Dec; back in reserves 6 Dec (Sam) with the crossed-legs step open.
-Next: job 6 body shapes (R1, Opus high, proposal route first; R7 done 5 Dec, chat 17), then job 8 half-turn heads (R6, Opus high; R17 done). Each its own chat. Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
-Needs Sam: nothing. Printout cut-off stays at 120 lines (Sam, 5 Dec: "Keep 120").
+Next: job 8 half-turn heads (R6, Opus high; R17 done), its own chat, when Sam says go (6 Dec: asked Y/N, with Y/N on the full kit check after R7's shared change). Job 6 body shapes (R1) BACK IN RESERVES (Sam, 6 Dec: "Let's return this into reserves for now"). Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
+Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit check after R7's shared change. Printout cut-off stays at 120 lines (Sam, 5 Dec: "Keep 120").
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
@@ -23,6 +23,7 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
   female." Several builds in the people kit (about six for men, six for women), each in every view, seated and
   standing, with its own clothes cut. Starts from the woman's body if Open Wounds adopts it
   (notes/proposals/womans-build.md). Through the proposal route first; Opus high.
+  - **R1 BACK IN RESERVES (Sam, 6 Dec: "Let's return this into reserves for now"; he wants to save usage).** Chat session_01GznaASXb3jugqGyFSiAkTm got as far as: notes/proposals/body-shapes.md (Problem, Facts, Record), the chat's own idea (body-shapes/chat.md) and helper B's plan (helper-b.md: one body description that every view and the seated body draw from; about 9.5% of a week once). Helper A was cut off by the usage limit (no file): next time run helper A again (`propose.py pack body-shapes` prints its line), then judge, record, show. The seated legs R1 leans on are R7, also back in reserves (crossed-legs step open).
 - **R2. CLOSED (Sam, 5 Dec: the check audit removed or merged most of what it planned; nothing still needed is lost). Chain A, rule proofs (Milburn lessons; last chat session_01U3pKQzjJ6Hbt9H5jkEg1t1):** next as in
   notes/proposal-route.md "Next (chain A, chat 6)": the back-view body check, rule 41's legs (a bent knee), a copy of
   v4 with the car's solids, audit.py's saved example; audit_door_through_officer is written, not run. Opus high.
