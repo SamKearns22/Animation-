@@ -9229,9 +9229,384 @@
    "model": "sonnet",
    "stage": "final",
    "round": null,
-   "cost": 0.29,
+   "cost": 0.56,
    "notes": 0,
-   "repeats": []
+   "repeats": [],
+   "src": "estimate",
+   "sid": "session_01GznaAU173UcnrnXK863avk",
+   "steps": 51,
+   "hist_k": 148,
+   "kinds": {
+    "film-file search": 1.0,
+    "tool search": 8.3,
+    "routine": 1.6,
+    "renders": 1.5,
+    "app tools (chats, files sent)": 0.4,
+    "tool lookups": 0.1,
+    "memory lapses (re-paying for the whole chat after a gap)": 29.7,
+    "messages and reminders": 23.8,
+    "start-up reading": 22.1,
+    "Claude's words (thinking and writing)": 11.5
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 27,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 5,
+    "renders": 5,
+    "pictures": 0,
+    "other": 4
+   },
+   "split": {
+    "usd": 2.042,
+    "total": 2.042,
+    "floor_k": 54,
+    "blocks": {
+     "new writes": 50.1,
+     "start-up floor": 23.7,
+     "carried history": 17.4,
+     "Claude's words": 8.8
+    },
+    "origins": {
+     "cache re-write": 31.8,
+     "messages and reminders": 25.5,
+     "start-up floor": 23.7,
+     "Claude's words": 12.3,
+     "result: tool search": 5.6,
+     "result: film-file search": 0.7,
+     "result: renders": 0.2,
+     "result: routine": 0.2
+    },
+    "named": {
+     "memory lapses (re-paying for the whole chat)": 31.8,
+     "start-up reading (rules, tools, first files)": 23.7,
+     "the app's notices and reminders": 22.5,
+     "commands": 6.5,
+     "our hooks (start-up, checks after each step)": 2.9,
+     "renders": 2.6,
+     "thinking": 2.2,
+     "messages to Sam": 2.0,
+     "reading notes": 1.8,
+     "start-up and handover tools": 1.8,
+     "writing code": 1.3,
+     "writing notes": 0.4,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "reading kit code": 0.1,
+     "git and saving": 0.1,
+     "reading guides": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 12,
+    "work_pct": 0.2,
+    "reads": [
+     [
+      "source/finish.py",
+      1.8,
+      0.0142
+     ],
+     [
+      "guides/job-packs.md",
+      0.9,
+      0.0074
+     ]
+    ],
+    "base_pct": 13.4
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 3
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "film notes": 6,
+     "other": 10,
+     "shared:finish.py": 6,
+     "shared:cover.py": 1,
+     "guides": 1,
+     "shared:humancheck.py": 1,
+     "shared:kittests_body.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status | head -5; git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tai",
+      "",
+      10978
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/huangderful.md guides/job-packs.md",
+      "hook text",
+      "",
+      121
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/huangderful.md guides/job-packs.md",
+      "hook text",
+      "",
+      317
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git status | head -5; git log --oneline -3; git ls-remote origin claude/create-c",
+      "",
+      694
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git fetch origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git rev-parse FE",
+      "",
+      164
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/huangderful.md guides/job-packs.md",
+      "hook text",
+      "",
+      487
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/huangderful.md source/data guides/job-packs.md",
+      "hook.text\\|hooktext",
+      "",
+      3554
+     ],
+     [
+      8,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "hook",
+      "",
+      7202
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/huangderful.py source/finish.py",
+      "HOOK",
+      "",
+      3429
+     ],
+     [
+      10,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "ls animations/drafts/ | grep -i huang; (time python3 source/finish.py animations",
+      "",
+      2650
+     ],
+     [
+      11,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "pip install soundfile 2>&1 | tail -1; (time python3 source/finish.py animations/",
+      "",
+      736
+     ],
+     [
+      12,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -n 81,98p source/finish.py",
+      "",
+      610
+     ],
+     [
+      13,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "sed -i \"83s/.*/ if not getattr(film, 'HOOK', None):/\" source/finish.py && (time ",
+      "",
+      464
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/huangderful.md source/data/huangderful",
+      "readable\\|## Exceptions",
+      "",
+      702
+     ],
+     [
+      15,
+      "other",
+      "shared:cover.py",
+      "notes/huangderful.md source/cover.py",
+      "SIDE\\|def ",
+      "",
+      9182
+     ],
+     [
+      16,
+      "other",
+      "shared:finish.py",
+      "source/finish.py",
+      "git checkout -B claude/create-claude-md-oe8z4g origin/claude/create-claude-md-oe",
+      "",
+      63
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      28
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "git add notes/logs/plainwords.log && git commit -q -m \"plainwords log Co-Authore",
+      "",
+      63
+     ],
+     [
+      21,
+      "other",
+      "guides",
+      "guides/tiktok-design.md guides/film-quality-rules.md",
+      "sendcheck\\|send",
+      "",
+      969
+     ],
+     [
+      22,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "send",
+      "",
+      1060
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "git add -A notes animations/huang-derful-final.mp4* source 2>/dev/null; git comm",
+      "",
+      74
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "git pull --rebase origin claude/create-claude-md-oe8z4g 2>&1 | tail -2; git push",
+      "",
+      169
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"logs Co-Authored-By: Claude Sonnet 5.5 <noreply@",
+      "",
+      250
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A && git commit -q -m \"logs Co-Authored-B",
+      "",
+      152
+     ],
+     [
+      32,
+      "film",
+      "before show",
+      "source/finish.py source/huangderful.py",
+      "nosub\\|no-sub\\|no_sub\\|SUBTITLES\\|def caption_at",
+      "",
+      1061
+     ],
+     [
+      33,
+      "film",
+      "before show",
+      "source/finish.py source/huangderful.py",
+      "sed -n 105,120p source/finish.py; sed -n 244,252p source/finish.py; sed -n 305,3",
+      "",
+      2669
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"finish.py: --no-captions (Sam: Huang-derful draw",
+      "",
+      158
+     ],
+     [
+      38,
+      "other",
+      "film notes",
+      "notes/huangderful.md",
+      "sed -i 's/(Sonnet, 6 Dec): FINAL made and sent/(Sonnet, 6 Dec): FINAL made and s",
+      "",
+      158
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "^import\\|^from",
+      "",
+      2101
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"finish.py: readable check answers NOT APPLICABLE",
+      "",
+      158
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
