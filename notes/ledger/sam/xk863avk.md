@@ -19,3 +19,6 @@ What was the problem check?
 ### 2026-12-06T15:23:26
 So can this check be adjust so that Not Applicable is a potential answer?
 
+### 2026-12-06T15:30:04
+Any ideas on how to improve the visuals on this? The trees are blocky in places, the grass on the green patches is weird...idk something isn't right. The Oval Office bit is fine
+
