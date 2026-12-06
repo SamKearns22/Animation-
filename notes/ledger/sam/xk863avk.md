@@ -6,3 +6,8 @@ No line needed this time.
 ### 2026-12-06T13:18:06
 Override
 
+### 2026-12-06T15:15:11
+Confusing -- it added one line of subtitle but not the rest.
+
+I should have been clearer -- because the sing-a-long section is already present I don't want subtitles in this video.
+
