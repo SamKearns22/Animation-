@@ -125,7 +125,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 753: HOOK (data)
 - 758: `render` 
 
-## huangderful_s2.py (566 lines)
+## huangderful_s2.py (569 lines)
 - 32: HERE (data)
 - 42: STRUT (data)
 - 43: BEAT (data)
@@ -174,11 +174,11 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 464: HANDS (data)
 - 465: FRAMES (data)
 - 468: `hook` 
-- 521: `people_at` 
-- 532: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
-- 541: SING (data)
-- 544: `_paper` 
-- 550: `render_one` 
+- 524: `people_at` 
+- 535: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
+- 544: SING (data)
+- 547: `_paper` 
+- 553: `render_one` 
 
 ## huangderful_s4.py (382 lines)
 - 26: HERE (data)

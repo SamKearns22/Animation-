@@ -682,10 +682,10 @@ def blob_v(cx, cy, cz, rx, ry, c, seed=0, n=14):
         a = 2 * math.pi * i / n; k = 1 + .14 * math.sin(3 * a + seed) + .07 * math.sin(7 * a + seed * 2)
         pts.append((cx + rx * math.cos(a) * k, cy + ry * math.sin(a) * k, cz))
     return quad(pts, c, np.array([0, 0, 1.]))
-def blob_h(cx, cz, rx, rz, c, seed=0, n=12):
+def blob_h(cx, cz, rx, rz, c, seed=0, n=30):
     pts = []
     for i in range(n):
-        a = 2 * math.pi * i / n; k = 1 + .18 * math.sin(3 * a + seed) + .08 * math.sin(5 * a + seed * 3)
+        a = 2 * math.pi * i / n; k = 1 + .14 * math.sin(3 * a + seed) + .07 * math.sin(5 * a + seed * 3) + .06 * math.sin(11 * a + seed * 2) + .04 * math.sin(17 * a + seed)
         pts.append((cx + rx * math.cos(a) * k, .03, cz + rz * math.sin(a) * k))
     return ("decal", quad(pts, c, np.array([0, 1, 0.])))
 def ridge(z, x0, x1, step, base, amp, seed, c, cap=None, rough=1.0):
@@ -773,7 +773,9 @@ def world2():
         if abs(x) < 7.5: continue
         spots.append((x, z, rng.uniform(1.5, 4.2), rng.uniform(1, 2.6)))
     for k, (x, z, rx, rz) in enumerate(spots):
+        S.append(blob_h(x, z, rx * 1.12, rz * 1.12, (176, 196, 150), k + 40))      # a thin pale rim: snow melting into grass
         S.append(blob_h(x, z, rx, rz, (104, 168, 72), k))
+        S.append(blob_h(x + rx * .08, z - rz * .08, rx * .62, rz * .6, (126, 184, 88), k + 7))   # lighter middle, so it is not one flat colour
         for q in range(7):
             tx = x + rng.uniform(-rx * .7, rx * .7); tz = z + rng.uniform(-rz * .6, rz * .6); hh = rng.uniform(.25, .55)
             S.append(("line", [np.array([tx - .12, .03, tz]), np.array([tx - .02, .03 + hh, tz]), np.array([tx + .02, .03, tz])], (52, 112, 52), 3))
@@ -810,8 +812,8 @@ def mound_outline(c, rx, rz, h, seed, C, B):
     of them. Solid from every side and from above."""
     pts = []
     for k, (yy, kk) in enumerate(((0.0, 1.0), (.45, .88), (.8, .58), (1.0, .12))):
-        for a in np.linspace(0, 2 * math.pi, 14)[:-1]:
-            wob_ = 1 + .16 * math.sin(3 * a + seed) + .07 * math.sin(5 * a + 2 * seed)
+        for a in np.linspace(0, 2 * math.pi, 36)[:-1]:
+            wob_ = 1 + .12 * math.sin(3 * a + seed) + .05 * math.sin(5 * a + 2 * seed) + .03 * math.sin(9 * a + seed)
             pts.append(np.array(proj(c + np.array([rx * kk * wob_ * math.cos(a), h * yy, rz * kk * wob_ * math.sin(a)]), C, B)))
     if proj(c, C, B)[2] < .5: return None                      # only a mound behind the lens is dropped
     pts = [np.array([p[0], p[1], max(p[2], .5)]) for p in pts]   # points past the near plane are held on it (the lump grows off the edge, never vanishes)
@@ -825,7 +827,11 @@ def mound_outline(c, rx, rz, h, seed, C, B):
     for q in reversed(sp_):
         while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0: hi.pop()
         hi.append(q)
-    return lo[:-1] + hi[:-1]
+    hull = lo[:-1] + hi[:-1]
+    for _ in range(3):                                         # Sam, 6 Dec: snow lumps read as faceted rocks; round every corner
+        hull = [q for i, o in enumerate(hull) for q in ((.75 * o[0] + .25 * hull[(i + 1) % len(hull)][0], .75 * o[1] + .25 * hull[(i + 1) % len(hull)][1]),
+                                                       (.25 * o[0] + .75 * hull[(i + 1) % len(hull)][0], .25 * o[1] + .75 * hull[(i + 1) % len(hull)][1]))]
+    return hull
 BLV, BLV_END = 2.6, 60          # red half-width (the sign by the path stands just clear of the grey edge), length
 SCENE = SCENE + world2()
 
