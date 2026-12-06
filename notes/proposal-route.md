@@ -115,4 +115,4 @@ claude/festive-archimedes-c2uemp, claude/lucid-archimedes-z91suc, claude/jolly-r
 The work itself: notes/proposals/right-first-time-step0.md. FREEZE 35 (baseline 34): the same 35 at this chat's start
 and end (traced there): earlier main-line work.
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 175.71% of a week (2026-12-06)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 175.89% of a week (2026-12-06)
