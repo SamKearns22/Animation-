@@ -15,7 +15,7 @@ views film by film in `story/metrics.md`.
 - [x] Real Patriots Follow ➡️ — patriots5 (29 Nov)
 - [x] Follow to have your legacy dragged through the mud by unscrupulous haters who don't understand your plight — disgraced (30 Nov; Sam's own line, his words exactly)
 - [x] Follow or there will be problems with your payment — dwpd (04 Dec; Sam's own line, his words, replaces "Don't miss the next one 👉")
-- [ ] Follow or the beaver cries 👉
+- [x] Follow or the beaver cries 👉 — huangderful (06 Dec)
 - [ ] Follow for weekly chaos 👉
 - [ ] One tap. Zero regrets 👉
 - [ ] Definitely don't follow 👉
