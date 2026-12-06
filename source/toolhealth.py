@@ -701,6 +701,36 @@ def catalogue_use(R):
     return ('ok' if ok else 'partly'), msg
 
 
+def plangate_reach(R):
+    """Wired as a hook on every file edit and at the end of each turn, and the saved habit plans are refused."""
+    import plangate as G
+    if not any(ev == 'PreToolUse' and 'plangate.py hook' in c for ev, _, c in R.hooks):
+        return 'broken', 'it is not switched on for file edits'
+    if not any(ev == 'Stop' and 'plangate.py stop' in c for ev, _, c in R.hooks):
+        return 'partly', 'it misses plans written by a shell command (the end-of-turn catch is not switched on)'
+    old = open(os.path.join(ROOT, 'notes', 'plangate', 'neck-plan-6dec.md'), encoding='utf-8').read()
+    if not all(G.text_faults(sec) for _, sec in G.sections(old)):
+        return 'broken', 'it lets through the plan written from habit on 6 Dec'
+    return 'ok', 'it stops a plan without the eight answers, and one answered with a check alone'
+
+
+def plangate_use(R):
+    """Every plan added to the job list since the gate went in carries its eight answers."""
+    import plangate as G
+    first = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%h', '--', 'source/plangate.py'], cwd=ROOT,
+                           capture_output=True, text=True).stdout.split()
+    if not first:
+        return 'ok', 'no plans saved since it went in yet'
+    rel = 'notes/next-jobs.md'
+    before = subprocess.run(['git', 'show', f'{first[-1]}~1:{rel}'], cwd=ROOT, capture_output=True, text=True).stdout
+    after = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+    new = G.added_plans(before, after)
+    bad = G.text_faults(after, new) if new else []
+    if bad:
+        return 'partly', f'{_plural(len(bad), "plan")} got past it without the answers, e.g. {bad[0][:60]}'
+    return 'ok', f'{_plural(len(new), "new plan")} saved since it went in, each with its eight answers'
+
+
 TOOLS = [
     ('handover', 'The handover', 'nothing Sam says or decides is lost between one chat and the next', handover_reach, handover_use),
     ('costwatch', 'The cost watch', 'every step is priced and a chat hands over in time at amber and red', costwatch_reach, costwatch_use),
@@ -718,6 +748,8 @@ TOOLS = [
     ('cast', 'The cast check', 'every woman in a cast is drawn and read as a woman, every man as a man', cast_reach, cast_use),
     ('limits', 'Printout and picture limits', 'long printouts are cut to the faults and pictures go on one sheet',
      limits_reach, limits_use),
+    ('plangate', 'The plan gate', 'no plan for a build or fix is saved until it answers Sam\'s two aims and seven points',
+     plangate_reach, plangate_use),
 ]
 RANK = {'ok': 0, 'partly': 1, 'broken': 2, 'missing': 3}
 
