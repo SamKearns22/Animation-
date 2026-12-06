@@ -90,3 +90,5 @@
 2026-12-06T15:20+00:00	bdcfd5bc	sam	Override. What was the problem check?
 2026-12-06T15:20+00:00	bdcfd5bc	skipped	finish REFUSED (could-not-test 3): a listed thing is under a caption or the Hook Text: fix it, or answer each line in the notes' "## Exceptions" (--faults-named no longer passes a list)
 2026-12-06T15:21+00:00	bdcfd5bc	skipped	send guard (body check / rule 89 / clipping rule 99): /home/user/Animation-/animations/huang-derful-final.mp4: no body check record. Render it with a writer that runs the body check (film_engine render, gta_rehearse clip, or humancheck.Writer), or finish.py from such a render.
+2026-12-06T16:48+00:00	bdcfd5bc	sam	Override
+2026-12-06T16:49+00:00	bdcfd5bc	skipped	send guard (body check / rule 89 / clipping rule 99): /home/user/Animation-/animations/huang-derful-final.mp4: no body check record. Render it with a writer that runs the body check (film_engine render, gta_rehearse clip, or humancheck.Writer), or finish.py from such a render. | huang-derful-final.m
