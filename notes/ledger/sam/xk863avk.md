@@ -69,3 +69,6 @@ Adding checks isn't the same as 'right first time'
 ### 2026-12-06T17:03:26
 How were you able to formulate a plan to fix a build without consulting our important primary rules like Statement One or Right First Time?
 
+### 2026-12-06T17:04:00
+How do we prevent you from forgetting again? It doesn't work if you don't use it.
+
