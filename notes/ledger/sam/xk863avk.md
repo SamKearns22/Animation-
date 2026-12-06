@@ -11,3 +11,8 @@ Confusing -- it added one line of subtitle but not the rest.
 
 I should have been clearer -- because the sing-a-long section is already present I don't want subtitles in this video.
 
+### 2026-12-06T15:20:03
+Override.
+
+What was the problem check?
+
