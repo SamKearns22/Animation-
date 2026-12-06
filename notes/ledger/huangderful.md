@@ -88,3 +88,6 @@ A new chat's start and re-learning cost 13% of the film (4.66% of a week over 14
 - 2026-12-05 470a2d5a: step-1 context 41k; first real work at step 26 (0.8% of a week); read before it: .claude/projects/-home-user-Animation-/470a2d5a-fe07-504f-8c41-537d6fad3133/tool-results/b1ttlpvz9.txt 8.1k, source/huangderful.py 7.3k, source/cover.py 2.3k, source/clipstamp.py 2.2k, source/nvidia_swoop.py 1.9k, /tmp/v13/sheet.jpg 1.6k
 - 2026-12-05 009f733d: step-1 context 52k; first real work at step 23 (0.18% of a week); read before it: source/sets.py 6k, source/huangderful_s4.py 3.3k, source/cover.py 2.4k, source/huangderful_s2.py 2.3k, /tmp/w/s4_before.png 1.6k, /tmp/w/chairs_before.png 1.6k
 - 2026-12-06 bdcfd5bc: step-1 context 54k; first real work at step 12 (0.2% of a week); read before it: source/finish.py 1.8k, guides/job-packs.md 0.9k
+
+## After the film
+huangderful: 34.7% of a week, against the last 3 films' average 24.5% (dwpd 24.67, r7 32.79, right-first-time 15.96): 1.4x.
