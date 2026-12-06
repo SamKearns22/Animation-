@@ -633,7 +633,7 @@ def render(args):
             if a[4] is not None:
                 d.line(pts + [pts[0]], fill=a[4] + (255,), width=OW if a[4] == INK else 2, joint="curve")
         elif kind == "line":
-            pts = [to_screen(*p) for p in a[2]]; w = max(1, int(a[4] * F / max(a[0], 1) / 38)); d.line(pts, fill=a[3] + (255,), width=w)
+            pts = [to_screen(*p) for p in a[2]]; w = max(1, min(4, int(a[4] * F / max(a[0], 1) / 38))); d.line(pts, fill=a[3] + (255,), width=w)   # Sam, 6 Dec: near grass blades were fat green bars; blades stay thin
         elif kind == "dot":
             x, y = to_screen(*a[2]); r = max(1.2, a[4] * F / a[2][2]); tw = .75 + .25 * math.sin(t * 6 + x * .1)
             d.ellipse((x - r, y - r, x + r, y + r), fill=a[3] + (255,), outline=INK + (255,), width=2 if r > 3 else 0)
