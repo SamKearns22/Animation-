@@ -9,3 +9,4 @@
 2026-12-04T09:04+00:00	HDf9BbPJ	switch	want sonnet, got claude-opus-5-5
 2026-12-04T18:18+00:00	c6wTJz1X	switch	want opus, got claude-sonnet-5-5
 2026-12-05T19:52+00:00	FoK3gR28	refused	create_session without model: Huang-derful scene-2 chat 8
+2026-12-06T09:21+00:00	bcZjwv2S	refused	create_session without model: Huang-derful scene-2 chat 10: fix the Oval Office chair orde
