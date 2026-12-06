@@ -19,6 +19,6 @@
  "limits": [
   "huangderful_s2 12.3-23.6 s (shots 2-3): its render runs the clip check first (clipcheck.render_gate, passed 6 Dec); every touch looked at full size, as drawn and in the glow view (rule 98)"
  ],
- "sha1": "9d65da972806322ca52d95880b455b3473fa1a34",
+ "sha1": "1afcddff8b21b755925561001fb38c9d2427b650",
  "made_from": "huang-derful-animatic7.mp4"
 }
