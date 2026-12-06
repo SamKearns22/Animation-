@@ -55,3 +55,8 @@ For the dancers it found their neck is a separate tube with its own outline, and
 
 Untrue. Necks were fixed long ago.
 
+### 2026-12-06T16:59:40
+It's posted now and too late.
+
+Make sure all human characters have a neck that flows into the torso like our arms flow into the shoulders and torso. No bifurcated segments, from any angle.
+
