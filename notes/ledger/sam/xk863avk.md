@@ -63,3 +63,6 @@ Make sure all human characters have a neck that flows into the torso like our ar
 ### 2026-12-06T17:00:15
 Posted-day steps?
 
+### 2026-12-06T17:01:49
+Adding checks isn't the same as 'right first time'
+
