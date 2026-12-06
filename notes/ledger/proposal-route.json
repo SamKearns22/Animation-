@@ -29865,6 +29865,112 @@
    "cost": 1.42,
    "notes": 0,
    "repeats": []
+  },
+  {
+   "date": "2026-12-06",
+   "chat": "166315fa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.07,
+   "src": "estimate",
+   "sid": "session_01GznaAUYRhXdLSpN5fKqZZQ",
+   "steps": 4,
+   "hist_k": 53,
+   "kinds": {
+    "tool search": 4.0,
+    "start-up reading": 89.7,
+    "Claude's words (thinking and writing)": 6.0,
+    "messages and reminders": 0.4
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 3,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.2431,
+    "total": 0.2431,
+    "floor_k": 52,
+    "blocks": {
+     "start-up floor": 92.8,
+     "Claude's words": 5.2,
+     "new writes": 1.9,
+     "carried history": 0.1
+    },
+    "origins": {
+     "start-up floor": 92.8,
+     "Claude's words": 6.2,
+     "result: tool search": 0.6,
+     "messages and reminders": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 92.8,
+     "commands": 3.4,
+     "messages to Sam": 1.4,
+     "thinking": 1.4,
+     "reading kit code": 0.5,
+     "our hooks (start-up, checks after each step)": 0.4,
+     "reading files outside the project (scratch, logs)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 52,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [],
+    "base_pct": 6.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 2,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "\\bmuse\\b",
+      "",
+      153
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "muse",
+      "",
+      1083
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/learn notes/proposals/gifted-account.md notes/archive/remakes-handovers.md",
+      "muse",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
