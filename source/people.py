@@ -264,6 +264,10 @@ BEFORE_ONE_LINE = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool',
 # film's arms are judged against the head from the 3D pose (views_d.over_head_mask, out_of_head); films before keep
 # their drawing (their shots set j['on_face'] / j['arm_front'] by hand)
 BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
+# R7 chat 17 (Sam, 5 Dec: "Y, finish the seated legs"): a new film's seated trousers span the knee's hollows
+# (solid_seat._knee_cloth: no V behind the knee, no dent at the thigh's end, no notch on the shin); every film with a
+# cast before then keeps its legs as drawn (no approved picture moves)
+BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1044,6 +1048,9 @@ def load(film):
     if film not in BEFORE_ARM_DEPTH:              # views_d: arms against the head by depth (new films)
         for sp in out.values():
             sp['arm_depth'] = True
+    if film not in BEFORE_KNEE_CLOTH:             # solid_seat: the trousers one shape over the knee (new films)
+        for sp in out.values():
+            sp['knee_cloth'] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):

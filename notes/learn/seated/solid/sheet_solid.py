@@ -36,6 +36,9 @@ def tile(who, yaw, pose, full=False):
         ends = SO.stray_ink(rgb, sp, where=inner)
         if ends:
             chk['stray ink'] = ends
+        knee = SO.knee_faults(rgb, sp)          # R7 chat 17: the knee one shape with the leg (no V, dent or notch)
+        if knee:
+            chk['knee'] = knee
         tone = SO.leg_tone_faults(rgb, sp)      # note 7: one leg colour in every pose (crossed too)
         if tone:
             chk['leg tone'] = tone
