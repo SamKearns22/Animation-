@@ -205,3 +205,9 @@ Saves about 2-4% on any film where a chat breaks or drops a note. Lost: nothing.
   dropped: already how we work.)
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 0% of 15%; forecast not yet planned (2026-11-25)
+
+## Neck that flows into the torso, every person, every angle (Sam, 6 Dec, after Huang-derful was posted; tool job, Opus high to design)
+Sam, word for word: "Make sure all human characters have a neck that flows into the torso like our arms flow into the shoulders and torso. No bifurcated segments, from any angle."
+- Seen (scene-2 chat 11, 8 s close-up of the dancers): a thin dark line where the neck meets the dress; Huang's own neck (other route) has none. Sam says necks were fixed "long ago": the only fix found is bench_move_d.neck_column (22 Nov, "Fix to human standard neck", a solid 3D tube for the skinned bodies), not the flat people's route (people.py -> views.py). Find where Sam saw a good neck (ask him once, plainly), then reuse that route.
+- Plan with proven methods: the arm route (one_line: arm and shoulder one part) is the model; build the same for neck + collar + upper torso on every flat person, front, side, three-quarter, back. A checker over every person, every frame, every angle that reports a neck drawn as a separate piece (humancheck._joined style). Kittest on a saved example (the Huang-derful dancers, 8 s). Practise on one character first, send Sam a before/after close-up, then all people kits.
+- Not Sonnet's job (design); the posted Huang-derful stays as posted (frozen).
