@@ -66,3 +66,6 @@ Posted-day steps?
 ### 2026-12-06T17:01:49
 Adding checks isn't the same as 'right first time'
 
+### 2026-12-06T17:03:26
+How were you able to formulate a plan to fix a build without consulting our important primary rules like Statement One or Right First Time?
+
