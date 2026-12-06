@@ -274,7 +274,10 @@ def main():
             print('Hook Text check: clear of everything listed')
     import cover                                  # could-not-test (3, Sam's pick 1, 22 Nov): what the film lists (name
     side = src + cover.SIDE                       # cards, signs, KEEP_CLEAR) measured against the captions and the Hook
-    if os.path.exists(side):                      # Text on the frames the render actually drew (its boxes, kept beside
+    if nocaps and not hook:                       # Sam, 6 Dec: no captions and no Hook Text = nothing to be under: NOT APPLICABLE
+        rfaults = []
+        print('readable check: NOT APPLICABLE (no captions and no Hook Text added, so nothing can cover a listed thing)')
+    elif os.path.exists(side):                      # Text on the frames the render actually drew (its boxes, kept beside
         import json                               # the clean video), never re-drawn from the code
         with open(side) as fh:
             rfaults = cover.readable_faults(film, json.load(fh), film.HOOK if hook and (hook, extra) == (ftext, fflags)
@@ -290,7 +293,7 @@ def main():
     if rfaults:
         __import__('override').refuse('finish REFUSED (could-not-test 3): a listed thing is under a caption or the Hook Text: fix it, or '
                  'answer each line in the notes\' "## Exceptions" (--faults-named no longer passes a list)')
-    if not rfaults:
+    if not rfaults and not (nocaps and not hook):
         print('readable check: every listed thing clear of the captions and Hook Text, on the frames drawn')
     import film_engine                            # could-not-test (1): a check that could not test stops here even with
     why = None if name[0].endswith('_story') else film_engine.untested_fault(name[0])   # (rule 96: not for a story post)

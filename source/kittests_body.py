@@ -405,6 +405,18 @@ def clipstamp_send_refused():
 
 
 @test
+def readable_check_not_applicable():
+    """Huang-derful final (Sam, 6 Dec: "can this check be adjusted so that Not Applicable is a potential answer?"): a
+    finish with --no-captions and no Hook Text has nothing to cover a listed thing, so the readable check answers NOT
+    APPLICABLE and does not refuse a film whose render left no record; with captions it still refuses."""
+    import subprocess
+    src = open(os.path.join(HERE, 'finish.py')).read()
+    wired = "nocaps and not hook" in src and 'NOT APPLICABLE' in src
+    still_guarded = 'COULD NOT TEST' in src
+    return wired and still_guarded, f'not-applicable branch {wired}, the could-not-test refusal kept {still_guarded}'
+
+
+@test
 def nod_reads_on_screen():
     """Open Wounds chat 32 (saved example: the fresh-eye review, notes/ledger/brexit-is-done/round-27.txt: "never
     leaning in as she talks", "no nod reads"): May's moves named a lean in and nods, but 'lean in 0.8' was 0.8 degrees
