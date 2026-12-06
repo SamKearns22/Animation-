@@ -30,6 +30,7 @@ import huangderful as HD          # noqa: E402  the cast, the voice (mouths), th
 import practice as PR             # noqa: E402  the perch Sam passed
 import midterminal_set as MS      # noqa: E402  the Oval Office
 MS.CHRISTMAS = True               # note 52: snow outside, a wreath on each window, a garland (Mid-Terminal keeps its own)
+MS.PER_PIXEL = True               # note 55: every pixel of the furniture and cash shows the nearest part
 MS.FRAMED_PICTURES = True         # note 43: a picture in each frame on the credenza (Mid-Terminal keeps its own)
 import midterminal_cast as MC     # noqa: E402  Trump
 import sets as S                  # noqa: E402
@@ -147,7 +148,8 @@ def cash_items():
         on = MS.surface(rest)[0] if rest is not None else 0.0       # note 41: the furniture's measured top
         parts = cash_parts(x, z, a, d, n, turn, on, seed=i)
         out.append(((x, on + 0.1, z), lambda img, cm, parts=parts, i=i: draw_parts(img, cm, parts, MS._pen(img),
-                                                                                  cover_name=f'cash {i + 1}')))
+                                                                                  cover_name=f'cash {i + 1}',
+                                                                                  per_pixel=MS.PER_PIXEL)))
     return out
 
 

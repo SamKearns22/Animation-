@@ -606,11 +606,70 @@ def _ray_over(pc, ot, frame, holes=()):
     return int(len(ys) * bad / len(pick) * pc['k'] ** 2) if bad > len(pick) // 2 else 0
 
 
+PART_TOL = 0.03        # m: a part shown over another counts only where the other is nearer than this along the lens
+
+
+def part_faults(parts, frame):
+    """Huang-derful note 55 (the visitor chairs: a seat painted over its own back, a leg over its seat, never seen,
+    because the check judged a whole piece as one layer and only one piece against another). Every part of a set
+    piece (sets.draw_parts records each with its depth per pixel): where the frame shows part b's own colour but part
+    a, which also covers that pixel, is nearer there along the lens, b is drawn over a. Inside one piece and between
+    pieces alike. [(further, nearer, px)]."""
+    out = []
+    for i, a in enumerate(parts):
+        for b in parts[i + 1:]:
+            x0, y0 = max(a['box'][0], b['box'][0]), max(a['box'][1], b['box'][1])
+            x1, y1 = min(a['box'][2], b['box'][2]), min(a['box'][3], b['box'][3])
+            if x1 <= x0 or y1 <= y0:
+                continue
+
+            def cut(r):
+                sx, sy = x0 - r['box'][0], y0 - r['box'][1]
+                return (r['mask'][sy:sy + y1 - y0, sx:sx + x1 - x0],
+                        r['px'][sy:sy + y1 - y0, sx:sx + x1 - x0, :3].astype(np.int16),
+                        r['zmap'][sy:sy + y1 - y0, sx:sx + x1 - x0])
+            ma, pa, za = cut(a)
+            mb, pb, zb = cut(b)
+            both = ma & mb
+            if both.sum() < MIN_PX:
+                continue
+            f = frame[y0:y1, x0:x1, :3].astype(np.int16)
+            differ = np.abs(pa - pb).max(-1) > 40
+            shows_a = both & differ & (np.abs(f - pa).max(-1) <= 6)
+            shows_b = both & differ & (np.abs(f - pb).max(-1) <= 6)
+            b_wrong = shows_b & (za < zb - PART_TOL)
+            a_wrong = shows_a & (zb < za - PART_TOL)
+            for further, nearer, m, zn in ((b, a, b_wrong, za), (a, b, a_wrong, zb)):
+                if m.sum() < MIN_PX:
+                    continue
+                for o in parts:                       # a pixel a third part explains (the chair's own back, the same
+                    if o is a or o is b:              # wood as its leg, nearer than both) is nobody's proof
+                        continue
+                    ox0, oy0 = max(x0, o['box'][0]), max(y0, o['box'][1])
+                    ox1, oy1 = min(x1, o['box'][2]), min(y1, o['box'][3])
+                    if ox1 <= ox0 or oy1 <= oy0:
+                        continue
+                    sx, sy = ox0 - o['box'][0], oy0 - o['box'][1]
+                    om = o['mask'][sy:sy + oy1 - oy0, sx:sx + ox1 - ox0]
+                    op = o['px'][sy:sy + oy1 - oy0, sx:sx + ox1 - ox0, :3].astype(np.int16)
+                    oz = o['zmap'][sy:sy + oy1 - oy0, sx:sx + ox1 - ox0]
+                    sub = (slice(oy0 - y0, oy1 - y0), slice(ox0 - x0, ox1 - x0))
+                    same = om & (np.abs(f[sub] - op).max(-1) <= 6) & ~(oz > zn[sub] + PART_TOL)
+                    m[sub] &= ~same
+                m = _solid(m)
+                n = int(m.sum())
+                if n >= MIN_PX:
+                    out.append((further, nearer, n))
+    return out
+
+
 def faults(items, frame, allowed=lambda a, b: False):
     """[(further, nearer, px)]: a further thing drawn over a nearer one where they overlap on screen."""
     if frame.shape[1] != 1080 and items:
         pass
-    out = _turned_faults(items)
+    parts = [it for it in items if it.get('kind') == 'part']
+    items = [it for it in items if it.get('kind') != 'part']
+    out = _turned_faults(items) + part_faults(parts, frame)
     items = _merge(items)
     holes = [o for o in items if o.get('box3') and o['box3']['opening']]
     for i, a in enumerate(items):

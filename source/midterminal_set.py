@@ -690,6 +690,9 @@ def credenza_parts():
     return parts
 
 
+PER_PIXEL = False           # Huang-derful note 55 (Sam, 5 Dec: the visitor chairs' seat painted over its back): each pixel
+#                             of the furniture shows the nearest part (sets.draw_parts per_pixel). Off: Mid-Terminal as
+#                             posted, unchanged.
 FRAMED_PICTURES = False     # Huang-derful note 43 (Sam, 5 Dec: "make sure that the pictures behind Trump aren't just grey
 #                             blocks of nothing"): a picture in each frame. Off: Mid-Terminal as posted, unchanged.
 _SKY, _GRASS, _GOLDP = (150, 196, 232), (96, 160, 84), (222, 184, 70)
@@ -856,7 +859,7 @@ def items(people=None):
 
     def part_item(parts, ref, name, flat=False):      # named for the clipping check (Huang-derful note 41: the
         return (ref, lambda img, cm, parts=parts: draw_parts(img, cm, parts, _pen(img), cover_name=name,   # set was
-                                                               cover_flat=flat))                           # unseen)
+                                                               cover_flat=flat, per_pixel=PER_PIXEL))      # unseen)
     out.append(part_item(credenza_parts(), (0.0, 0.5, 4.75), 'credenza', True))
     for i, (x, z, kind) in enumerate(FLAGS):
         out.append(part_item(flag_parts(x, z, kind), (x, 1.5, z), f'flag {i + 1}'))
@@ -883,8 +886,12 @@ def render(img, cm, people=None):
     walls(img, cm)
     wall_things(img, cm)
     floor(img, cm)
-    for ref, fn in sorted(items(people), key=lambda it: -math.dist(it[0], cm.pos)):
-        fn(img, cm)
+    S.ZBUF[0] = np.full((img.size[1], img.size[0]), np.inf, np.float32) if PER_PIXEL else None
+    try:
+        for ref, fn in sorted(items(people), key=lambda it: -math.dist(it[0], cm.pos)):
+            fn(img, cm)
+    finally:
+        S.ZBUF[0] = None
     return img
 
 
