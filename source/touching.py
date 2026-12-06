@@ -20,6 +20,9 @@ How it works, for each frame:
      point or edge where it is drawn; reach, check, log and the full-size sheet are shared with people.
   8. `spread()` / `check_apart()`: two hands given one target are staggered, never mirrored on one dot. `check_side()`:
      a contact is met from the side the plan names, as the camera sees it.
+  9. `glow()`: the see-through view (Sam, 6 Dec, note 61): the toucher's parts hidden behind or inside the other
+     person tinted and outlined in a glow over the finished frame; `log(..., tile=, at=)` keeps what it needs, and
+     the touch sheet shows every touch twice, as drawn and in the glow view (an arm through a chest shows at once).
   NEEDS LEARNING: a place or a kind of touch the tool cannot do yet raises NeedsLearning with a plain sentence for Sam
   (what it would first need to learn) and logs it in notes/learn/touching/needs.md; never a faked stand-in.
 
@@ -31,6 +34,7 @@ record is unlooked (send_faults).
     python3 source/touching.py sheet FRAMES_DIR        the full-size touch sheet (FRAMES_DIR/touch-sheet.png)
     python3 source/touching.py looked FRAMES_DIR       after looking at it (refused until the sheet is newer than the log)
     python3 source/touching.py pending                 touch records not yet looked at
+    (the glow view on any frame: glow(frame, the person's tile as pasted, x, y))
 """
 import json
 import math
@@ -149,6 +153,39 @@ def perch(touched, tile, x, y):
     return px, touched.oy + top + rows[0] + PERCH_SINK * r
 
 
+def glow(frame, tile, ox, oy, col=(0, 230, 255)):
+    """Note 61 (Sam, 6 Dec: "apply your glow visual tool to his arms so you can actually see how it goes through
+    them"): the see-through view. Where the toucher's drawing (tile, pasted at (ox, oy)) is covered in the finished
+    frame by someone else, its hidden part is tinted and outlined in a bright glow over the frame, so an arm's real
+    path behind or through another body can be judged by eye. Returns a new RGB image (the frame is not changed)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    f = np.asarray(frame.convert('RGB')).astype(np.int16)
+    t = np.asarray(tile.convert('RGBA'))
+    H, W = f.shape[:2]
+    x0, y0 = max(0, int(ox)), max(0, int(oy))
+    x1, y1 = min(W, int(ox) + t.shape[1]), min(H, int(oy) + t.shape[0])
+    sub = t[y0 - int(oy):y1 - int(oy), x0 - int(ox):x1 - int(ox)]
+    mine = sub[..., 3] > 128
+    seen = mine & (np.abs(f[y0:y1, x0:x1] - sub[..., :3].astype(np.int16)).max(-1) <= 40)   # (the paper look)
+    hid = np.zeros((H, W), bool)
+    hid[y0:y1, x0:x1] = mine & ~seen
+    m = Image.fromarray((hid * 255).astype('uint8'))
+    hid = np.asarray(m.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))) > 0   # specks off
+    full = np.zeros((H, W), bool)
+    full[y0:y1, x0:x1] = mine
+    fm = Image.fromarray((full * 255).astype('uint8'))
+    edge = (np.asarray(fm.filter(ImageFilter.MaxFilter(5))) > 0) & ~(np.asarray(fm.filter(ImageFilter.MinFilter(3))) > 0)
+    edge &= np.asarray(Image.fromarray((hid * 255).astype('uint8')).filter(ImageFilter.MaxFilter(7))) > 0
+    out = f.astype(np.float32)
+    c = np.array(col, np.float32)
+    out[hid] = out[hid] * 0.55 + c * 0.45
+    halo = np.asarray(Image.fromarray((edge * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(4))) / 255.0
+    out = out * (1 - halo[..., None] * 0.8) + c * halo[..., None] * 0.8
+    out[edge] = c
+    return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+
+
 def spot(touched, where, which=None, toucher=None, tile=None):
     """The picture point of `where` on the touched person's drawing (they must be drawn: touched.pts).
     which: 'left' / 'right' (their own), 'near' / 'far' (from the toucher, a Placed), or None for the middle ones.
@@ -205,6 +242,26 @@ def reach(j, side, toucher, target, shape='palm', pole='down', depth=0.0, amount
                          'stand them closer')
     V.arm_to(j, side, p, pole, shape)
     return p
+
+
+SLEEVE = 30.0      # person units: half an arm's drawn width (the sleeve lies ON a shoulder line, not across it)
+
+
+def drape(j, side, toucher, target, over, shape='palm', amount=1.0):
+    """Note 61 (Sam, 6 Dec: the hands "clip through the senator's shoulders rather than perch on top of them"; the
+    glow view showed both arms running down through the senators' chests, the elbows bent down by the 'down' pole).
+    An arm laid over someone's shoulders from behind: the hand on `target` (perch() on the far shoulder), the elbow
+    bent towards `over` (a picture point on the near shoulder's top line, perch() on the near side), raised by half a
+    sleeve so the arm rests along the top of the shoulders. Returns the hand target in body units (as reach)."""
+    lift = SLEEVE * toucher.sr * toucher.k
+    p_over = toucher.body(over[0], over[1] - lift)
+    p_hand = toucher.body(target[0], target[1])
+    sh = j['sh' + side]
+    mid = tuple((a + b) / 2 for a, b in zip(sh, p_hand))
+    d = tuple(a - b for a, b in zip(p_over, mid))
+    sg = -1 if side == 'L' else 1
+    pole = (d[0] * sg, d[1], d[2] - 0.5 * (abs(d[0]) + abs(d[1])))     # and a little back: behind their neck
+    return reach(j, side, toucher, target, shape=shape, pole=pole, amount=amount)
 
 
 def hand_point(toucher, side):
@@ -338,13 +395,25 @@ def pull(x, z, toward, amount):
 
 
 # ------------------------------------------------------------------------------- rule 98: every touch seen full size
-def log(frames, t, point, who):
+def log(frames, t, point, who, tile=None, at=None, size=420):
     """Record a touch drawn into a frame (any process; one line each). The first in a folder opens a record that the
-    send gate holds until the sheet is made and looked at."""
+    send gate holds until the sheet is made and looked at. tile, at: the toucher's own drawing as pasted at `at`
+    (Sam, 6 Dec, note 61: "build that into the project and make sure it's used for similar layering situations"): a
+    window of it round the point is kept, so the sheet shows each touch again in the glow view (glow())."""
     os.makedirs(frames, exist_ok=True)
     first = not os.path.exists(os.path.join(frames, 'touches.jsonl'))
+    row = {'t': round(t, 4), 'x': round(point[0], 1), 'y': round(point[1], 1), 'who': who}
+    if tile is not None and at is not None:
+        h = size // 2
+        x0, y0 = int(point[0]) - h, int(point[1]) - h
+        d = os.path.join(frames, 'touch-tiles')
+        os.makedirs(d, exist_ok=True)
+        name = f"{int(round(t * 10000)):08d}-{''.join(c if c.isalnum() else '_' for c in who)}.png"
+        tile.crop((x0 - int(at[0]), y0 - int(at[1]), x0 - int(at[0]) + size, y0 - int(at[1]) + size)).save(
+            os.path.join(d, name))
+        row.update(tile=name, tx=x0, ty=y0)
     with open(os.path.join(frames, 'touches.jsonl'), 'a', encoding='utf-8') as f:
-        f.write(json.dumps({'t': round(t, 4), 'x': round(point[0], 1), 'y': round(point[1], 1), 'who': who}) + '\n')
+        f.write(json.dumps(row) + '\n')
     if first:
         _rec_add({'frames': os.path.abspath(frames), 'made': time.time(), 'looked': False})
 
@@ -382,16 +451,29 @@ def sheet(frames, fps=None, size=420, per_row=6):
         im = Image.open(p).convert('RGB')
         h = size // 2
         c = im.crop((int(r['x']) - h, int(r['y']) - h, int(r['x']) + h, int(r['y']) + h))
+        g = None
+        tp = os.path.join(frames, 'touch-tiles', r.get('tile', ''))
+        if r.get('tile') and os.path.exists(tp):            # the same moment in the glow view: what of the toucher
+            g = glow(im, Image.open(tp), r['tx'], r['ty'])  # is hidden behind or inside the other person
+            g = g.crop((int(r['x']) - h, int(r['y']) - h, int(r['x']) + h, int(r['y']) + h))
+            ImageDraw.Draw(g).text((6, 6), 'glow: hidden parts', fill=(255, 255, 255))
         ImageDraw.Draw(c).text((6, 6), f"{r['t']:.2f}s {r['who']}", fill=(255, 255, 255))
-        crops.append(c)
+        crops.append((c, g))
     if not crops:
         return None
     n = len(crops)
-    out = Image.new('RGB', (size * min(per_row, n), size * math.ceil(n / per_row)), (60, 60, 60))
-    for i, c in enumerate(crops):
-        out.paste(c, ((i % per_row) * size, (i // per_row) * size))
+    tall = 2 * size if any(g is not None for _, g in crops) else size
+    out = Image.new('RGB', (size * min(per_row, n), tall * math.ceil(n / per_row)), (60, 60, 60))
+    for i, (c, g) in enumerate(crops):
+        out.paste(c, ((i % per_row) * size, (i // per_row) * tall))
+        if g is not None:
+            out.paste(g, ((i % per_row) * size, (i // per_row) * tall + size))
     dst = os.path.join(frames, 'touch-sheet.png')
     out.save(dst)
+    blind = sum(1 for _, g in crops if g is None)
+    if blind:                                       # note 61: every touch is seen in the glow view too
+        print(f'touching: COULD NOT GLOW {blind} of {n} touches: logged without the toucher\'s drawing; pass '
+              f'tile= (their tile as pasted) and at= (where) to touching.log')
     return dst
 
 

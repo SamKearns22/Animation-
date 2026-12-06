@@ -479,9 +479,11 @@ def hook(t, C, B):
         out, spots = {}, {}
         if hug:                  # Jensen's hands on the senators' far shoulders, found on their own drawings (touching)
             def before(jj, me):
-                for side, who in HANDS:
-                    spots[side] = TC.spot(drawn[who]['placed'], 'shoulder', 'far', me, tile=drawn[who]['tile'])   # note 61: on top
-                    TC.reach(jj, side, me, spots[side], shape='palm', pole='down', amount=_ease(14.55, 14.75, t))
+                for side, who in HANDS:                  # note 61: the hand perched on the far shoulder, the arm
+                    pl, tl = drawn[who]['placed'], drawn[who]['tile']   # laid along the tops of the shoulders
+                    spots[side] = TC.spot(pl, 'shoulder', 'far', me, tile=tl)
+                    over = TC.spot(pl, 'shoulder', 'near', me, tile=tl)
+                    TC.drape(jj, side, me, spots[side], over, shape='palm', amount=_ease(14.55, 14.75, t))
             out['before'] = before
         it = item(CAST['huang'], 'huang', x, z, j, m, C, B, t, yaw, face, hat=True, out=out)
         if it:
@@ -493,7 +495,8 @@ def hook(t, C, B):
                         continue
                     TC.check(me, side, spots[side], f"{who}'s far shoulder")
                     if FRAMES:
-                        TC.log(FRAMES, t, spots[side], f'huang {side} on {who}')
+                        TC.log(FRAMES, t, spots[side], f'huang {side} on {who}', tile=out['tile'],
+                               at=(me.ox, me.oy))           # note 61: the sheet shows the glow view too
                 nearest = min(it2[0] for it2 in items if it2 is not it)
                 if TC.on_top(it[0], nearest):
                     items.append((nearest - 0.05, "custom", TC.hand_over(out['tile'], me, 'LR')))
