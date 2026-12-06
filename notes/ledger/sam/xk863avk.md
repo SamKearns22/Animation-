@@ -47,3 +47,6 @@ Override
 ### 2026-12-06T16:56:31
 The dancer's necks never got fixed
 
+### 2026-12-06T16:57:01
+Why would it be left as a 'known gap'
+
