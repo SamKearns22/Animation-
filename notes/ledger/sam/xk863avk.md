@@ -50,3 +50,8 @@ The dancer's necks never got fixed
 ### 2026-12-06T16:57:01
 Why would it be left as a 'known gap'
 
+### 2026-12-06T16:57:50
+For the dancers it found their neck is a separate tube with its own outline, and nothing in the project joins a neck to the shoulders when someone faces the camera. 
+
+Untrue. Necks were fixed long ago.
+
