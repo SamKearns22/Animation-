@@ -125,7 +125,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 753: HOOK (data)
 - 758: `render` 
 
-## huangderful_s2.py (570 lines)
+## huangderful_s2.py (566 lines)
 - 32: HERE (data)
 - 42: STRUT (data)
 - 43: BEAT (data)
@@ -135,87 +135,86 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 56: SEN_BACK (data)
 - 60: SEN_HUG (data)
 - 61: HUG (data)
-- 63: STAFF (data)
 - 65: N_STAFF (data)
-- 68: STAFF (data)
-- 74: CHEER (data)
-- 76: CHEER_PH (data)
-- 78: CHEER_A (data)
-- 80: BOUNCE (data)
-- 85: PATH (data)
-- 91: JUMP (data)
-- 91: LEAP (data)
-- 91: BOW (data)
-- 91: REV (data)
-- 94: SIDE (data)
-- 98: `_path` 
-- 106: `_ease` 
-- 115: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
-- 130: `_travel` (speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen'
-- 141: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
-- 157: FACE (data)
-- 160: `_arms` 
-- 165: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
-- 170: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
-- 254: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
-- 268: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
-- 275: `senator` 
-- 313: _STAFF_SP (data)
-- 316: `staff_sp` 
-- 325: `staff` 
-- 359: ARC (data)
-- 360: LENS (data)
-- 362: F0 (data)
-- 365: AH (data)
-- 368: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
-- 376: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
-- 394: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
-- 420: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
-- 467: _CHECK_B (data)
-- 468: HANDS (data)
-- 469: FRAMES (data)
-- 472: `hook` 
-- 525: `people_at` 
-- 536: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
-- 545: SING (data)
-- 548: `_paper` 
-- 554: `render_one` 
+- 66: STAFF (data)
+- 70: CHEER (data)
+- 72: CHEER_PH (data)
+- 74: CHEER_A (data)
+- 76: BOUNCE (data)
+- 81: PATH (data)
+- 87: JUMP (data)
+- 87: LEAP (data)
+- 87: BOW (data)
+- 87: REV (data)
+- 90: SIDE (data)
+- 94: `_path` 
+- 102: `_ease` 
+- 111: `strut_pose` Note 35 (Sam, 5 Dec: "He can be dancing down the aisle towards the senators"): a showman's strut on the beat,
+- 126: `_travel` (speed m/s, yaw) of Jensen's path at t, the yaw facing the way he goes (written for the first side, as jensen'
+- 137: `skip_pose` A skip: the run's step with a hop (float) and a high knee, arms swung high and open (a showman's skip).
+- 153: FACE (data)
+- 156: `_arms` 
+- 161: `hug_sway` The squeeze-and-sway on "hearings" (15.1-15.7 s): one sway for all three, so the arms stay on.
+- 166: `jensen` (x, z, joints, mouth, face, yaw, hug) at t (shot 2).
+- 250: `look_at` (yaw, head turn) for someone at (x, z) watching (tx, tz) (Sam's note 31: the staff faced us). Facing someone w
+- 264: `_toward` The yaw (the kit's: 0 faces the lens, + faces screen right) of someone at (x, z) facing (tx, tz).
+- 271: `senator` 
+- 309: _STAFF_SP (data)
+- 312: `staff_sp` 
+- 321: `staff` 
+- 355: ARC (data)
+- 356: LENS (data)
+- 358: F0 (data)
+- 361: AH (data)
+- 364: `ah_mouth` The dancers' mouths (Sam, 5 Dec, note 36: "have their mouths open for the angelic singing"): open on the choir
+- 372: `dancer3` Slow and soulful on the choir's "ah", half time, every dancer in time with the others (Sam, 5 Dec).
+- 390: `cam_keys` Shot 2: beside the carpet on the sign's side, x -5.0, 1.6 m up, a little ahead of Jensen and aimed back across
+- 416: `item` A person on the set, turned `yaw`, drawn NOW on their own tile (so a touch can find their real body points);
+- 463: _CHECK_B (data)
+- 464: HANDS (data)
+- 465: FRAMES (data)
+- 468: `hook` 
+- 521: `people_at` 
+- 532: `setup` Point the set at this section at time t: the shot's camera (a cut at T3), its people, no words yet.
+- 541: SING (data)
+- 544: `_paper` 
+- 550: `render_one` 
 
-## huangderful_s4.py (380 lines)
+## huangderful_s4.py (382 lines)
 - 26: HERE (data)
-- 40: V (data)
-- 42: M (data)
-- 45: NOTE (data)
-- 47: BAND (data)
-- 48: BAND_D (data)
-- 54: CASH (data)
-- 67: `cash_parts` A stack of banded bundles (note 42, Sam, 5 Dec: "a bit more visual detail into the stacks of money ... They're
-- 90: `_bundle_col` One column of n bundles lying flat (the long side along x), its base centre (ox, oz) in the stack's frame.
-- 137: `cash_foot` The stack's four corners on the plan (x, z).
-- 144: `cash_items` 
-- 156: FRONT_Z (data)
-- 157: WEST_X (data)
-- 158: JENSEN (data)
-- 163: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
-- 172: DESK_BOX (data)
-- 175: `jensen_item` 
-- 202: `_ease` 
-- 207: `_sweep` A value eased between (time, value) keys.
-- 217: LOOK (data)
-- 223: FACE_KEYS (data)
-- 232: `trump_face` Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
-- 245: `trump_joints` Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
-- 260: `trump_item` 
-- 278: `trump_arms_item` Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
-- 316: CAM4 (data)
-- 320: `cam4` 
-- 324: `frame` 
-- 344: `picture` The frame as the clipping check (cover.py) and the send step read it.
-- 349: SHOTS (data)
-- 350: FPS (data)
-- 351: DUR (data)
-- 352: CLIP_SPAN (data)
-- 355: `render_one` 
+- 41: V (data)
+- 43: M (data)
+- 46: NOTE (data)
+- 48: BAND (data)
+- 49: BAND_D (data)
+- 55: CASH (data)
+- 68: `cash_parts` A stack of banded bundles (note 42, Sam, 5 Dec: "a bit more visual detail into the stacks of money ... They're
+- 91: `_bundle_col` One column of n bundles lying flat (the long side along x), its base centre (ox, oz) in the stack's frame.
+- 138: `cash_foot` The stack's four corners on the plan (x, z).
+- 145: `cash_items` 
+- 158: FRONT_Z (data)
+- 159: WEST_X (data)
+- 160: JENSEN (data)
+- 165: `to_world` A point of Jensen's body frame (x his right, y down, z forward; person units) to the room (metres).
+- 174: DESK_BOX (data)
+- 177: `jensen_item` 
+- 204: `_ease` 
+- 209: `_sweep` A value eased between (time, value) keys.
+- 219: LOOK (data)
+- 225: FACE_KEYS (data)
+- 234: `trump_face` Mean-spirited greed (note 47), very pleased with himself (note 49), looking round at the cash with his eyes
+- 247: `trump_joints` Seated; arms (note 49, Sam: "make sure his arms [are] on the table"): forearms level on the desk top, elbows
+- 262: `trump_item` 
+- 280: `trump_arms_item` Note 49: his forearms and hands lie ON the desk top, but he is drawn behind the desk (the set paints far to
+- 318: CAM4 (data)
+- 322: `cam4` 
+- 326: `frame` 
+- 346: `picture` The frame as the clipping check (cover.py) and the send step read it.
+- 351: SHOTS (data)
+- 352: FPS (data)
+- 353: DUR (data)
+- 354: CLIP_SPAN (data)
+- 357: `render_one` 
 
 ## huangderful-people.txt (12 people; a note on a person changes their lines)
 - 3: huang (Jensen Huang, NVIDIA's founder and boss: silver hair swept up and back, thin half-rim glasses, the broad): head: house huang, hair back, look detail; outfit: jumper , shirt , no tie; extras: leather; trousers: ; shoes: ; body: , man
@@ -229,6 +228,6 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 72: dunmore (Senator Dunmore (invented): shorter and broad, grey hair thin on top, charcoal suit, pale blue shirt,): body: , man, shoulders , build stout, neck ; skin: hair: receding, ; face: face_wide , jaw_wide , chin_long ; eyes: brows: , width glasses: ; outfit: suit , shirt , tie , trousers , shoes
 - 80: whitcombe (Senator Whitcombe (invented): older woman, silver-white bob, black jacket over a white top, black trousers): body: , woman, build woman; skin: hair: bob, ; face: face_wide , chin_long , nose_long ; eyes: lips: brows: , width lashes; outfit: suit , shirt , no tie, trousers , shoes ; tailoring: shell, v_deep , lapel_w
 - 88: staff (NVIDIA's cheering employees (invented people, no real faces). From the news photos of his return): crowd: staff; count: ; mix: santaclara; hats: ; + i; body (i): , man; , woman; , man; , man; , woman; , man; , woman; , man; , woman; , man; , woman; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie; jumper , shirt , no tie, sleeves short, trainers; jumper , shirt , no tie; suit , shirt , no tie, open collar; jumper , shirt , no tie; jumper , shirt , no tie; jumper , shirt , no tie, trainers; suit , shirt , no tie, open collar; jumper , shirt , no tie, trainers; jumper , shirt , no tie, sleeves short; extras (i): zip; zip; ; ; scarf; ; ; ; ; ; zip;; hair (i): short; long; receding; side; bob; crop; bun; curly; pony; crop; long; short; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ;
-- 111: techbros (more of NVIDIA's cheering employees (Sam, Dec, note : "Add more employees (white male tech bros)").): crowd: techbros; count: ; mix: light ; hats: ; + i; body (i): , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; lanyard; zip, lanyard; hair (i): side; crop; short; side; crop; short; short; side; crop; short; side; crop; short; side; beard (i): stubble ; boxed ; stubble ; ; boxed ; stubble ; boxed ; ; stubble ; stubble ; ; boxed ; stubble ;; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ; ; ;
+- 111: techbros (more of NVIDIA's cheering employees (Sam, Dec, note : "Add more employees (white male tech bros)").): crowd: techbros; count: ; mix: light ; hats: ; + i; body (i): , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; , man; outfit (i): jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, open collar, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; jumper , shirt , no tie, trainers; extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; lanyard; zip, lanyard; hair (i): slick; fringe; taper; side; receding; crop; slick; taper; fringe; short; side; curly; crop; slick; hair colour (i): ; ; ; ; ; ; ; ; ; ; ; ; ; ; beard (i): stubble ; boxed ; stubble ; ; boxed ; stubble ; boxed ; ; stubble ; stubble ; ; boxed ; stubble ;; trousers (i): ; ; ; ; ; ; ; ; ; ; ; ; ; ; shoes (i): ; ; ; ; ; ; ; ; ; ; ; ; ;
 
-(The shared code this film uses, 362 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 363 files, is mapped in story/huangderful-page-shared.md: show and find search it too; do not read it whole.)
