@@ -36,13 +36,16 @@ STYLES = {
     'curly': dict(hl=-0.08, prof=dict(hair_low=0.5, nape=0.74, volume=0.12), curls=True),
     'long': dict(hl=-0.14, prof=dict(hair_low=0.6, nape=0.8, volume=0.05), long=1.55),
     'side': dict(hl=-0.08, prof=dict(hair_low=0.44, nape=0.7, volume=0.035), parting=True),
+    'slick': dict(hl=-0.2, prof=dict(hair_low=0.4, nape=0.66, volume=0.02)),         # note 59: the three professional
+    'taper': dict(hl=-0.2, prof=dict(hair_low=0.28, nape=0.58, volume=0.03)),        # men's cuts, from behind: slick
+    'fringe': dict(hl=0.0, prof=dict(hair_low=0.36, nape=0.62, volume=0.015)),       # (combed back), taper (short, lifted
     'knot': dict(hl=-0.1, prof=dict(hair_low=0.4, nape=0.66, volume=0.02), knot=True),
     'none': dict(hl=None, prof=dict(), bare=True),
     'wig': dict(hl=-0.2, prof=dict(hair_low=0.7, nape=0.82, volume=0.16), curls=True, rolls=True),   # chat 15:
 }   # the judge's white bench wig turned (the front's extra 'wig': rolled curls over the crown, a roll over each ear)
 TURNED = {'crop': 'crop', 'bald': 'bald', 'side': 'side', 'bob': 'bob', 'long': 'long', 'curly': 'curly',
           'bun': 'knot', 'receding': 'receding', 'none': 'none', 'pony': 'pony', 'short': 'short',
-          'shag': 'long'}   # shag (Milburn note 3) turns as long hair: front only so far   # kit hair -> from behind
+          'shag': 'long', 'slick': 'slick', 'taper': 'taper', 'fringe': 'fringe'}   # shag (Milburn note 3) turns as long hair: front only so far   # kit hair -> from behind
 HIDES_EARS = ('bob', 'long', 'curly', 'wig', 'shag')       # hair over the ears: none drawn on top of it
 
 
@@ -213,6 +216,8 @@ def _hair(img, p, f, L, sp, look):
 STRAIGHT = ('long', 'shag')                                  # turned long hair hangs straight, as from the front
 OWN_FRONT = {                                                  # kit hair -> its front hairline (the cap, design units)
     'crop': lambda L, fc: PP.crop_cap(L),
+    'slick': lambda L, fc: PP.men_cap(L, 'slick'), 'taper': lambda L, fc: PP.men_cap(L, 'taper'),
+    'fringe': lambda L, fc: PP.men_cap(L, 'fringe'),     # note 59
     'long': lambda L, fc: PP._press_cap(L, -0.08),
     'shag': lambda L, fc: [(-L['fw'] * 0.5 - 0.03, 0.5), (-L['fw'] * 0.5 - 0.04, 0.05), (-0.26, -0.47), (0.0, -0.52),
                            (0.26, -0.47), (L['fw'] * 0.5 + 0.04, 0.05), (L['fw'] * 0.5 + 0.03, 0.5),
@@ -224,6 +229,9 @@ def _own_front(p, f, L, fc, hc, skin):
     """The front head's own hair-over-the-face piece drawn on the turned head (shag: fringe, roots, the blue chunk,
     temple layers; long: the cap and its strands), then the shag's near peekaboo panel down the side."""
     if fc['hair'] == 'crop':
+        return
+    if fc['hair'] in PP.MEN_CUTS:                              # note 59: the cap is the turned hair's own; its strands
+        PP.men_front(p, f, L, hc, fc['hair'], fill=False)
         return
     PP._hair_front(p, f, L, fc, hc, skin)
     sc = fc.get('hair_streak')

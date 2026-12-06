@@ -11,6 +11,8 @@ import math
 
 import numpy as np
 
+import hat_size as HS
+
 
 def santa_prop(bounce=0.0):
     """The Santa hat as a HEAD PROP (Sam, 4 Dec, note 16; the section-2 chat found the old one slid over his eyes when he
@@ -36,8 +38,8 @@ def santa_prop(bounce=0.0):
         brim = hy - (78.0 if side else 86.0)       # 5 Dec: the band low on the brow, the glasses' top rim just showing
         P = lambda dx, dy: (hx + ox + dx * sx, brim + dy)
         fb = bounce * .5
-        crown = [P(-116, -10), P(-116, -52), P(-102, -94), P(-74, -124), P(-38, -142), P(0, -150), P(36, -145), P(72, -130), P(102, -98), P(116, -52), P(116, -10)]
-        flop = [P(30, -134), P(82, -126), P(122, -100), P(148, -62), P(154, -26), P(134, -22), P(126, -56), P(102, -84), P(60, -104)]
+        crown = [P(*q) for q in HS.CROWN]
+        flop = [P(*q) for q in HS.FLOP]
         if side:                                   # side-on the crown leans back towards the tip, hugging the skull
             crown = [(x_ - 0 * max(0.0, (brim - 10 - y_) / 140), y_ + 30 * max(0.0, (hx + ox - x_) / 116) ** 2) for x_, y_ in crown]
         if side:                                   # the tip hangs down the back of the head, lower than from the front
@@ -50,19 +52,19 @@ def santa_prop(bounce=0.0):
         p.poly(crown, RED, DARK, 2.0)
         if not side:
             p.poly(flop, RED, DARK, 2.0)
-        dip = (lambda dx: 34 * max(0.0, -dx / 126.0) ** 1.5) if side else (lambda dx: 20 * (dx / 126.0) ** 2)
+        dip = (lambda dx: 34 * max(0.0, -dx / 126.0) ** 1.5) if side else (lambda dx: HS.BAND['dip'] * (dx / 126.0) ** 2)
         def disc(c, r): return [(c[0] + r * math.cos(q * .449) * sx, c[1] + r * math.sin(q * .449)) for q in range(14)]
-        blobs = [(P(dx, -18 + dip(dx)), 16) for dx in range(-110, 111, 22)] + [(P(dx, 20 + dip(dx)), 17) for dx in range(-110, 111, 22)]
-        top = [P(dx, -20 + dip(dx)) for dx in range(-126, 127, 14)]; bot = [P(dx, 20 + dip(dx)) for dx in range(126, -127, -14)]
-        pc = P(-146, 40) if side else P(146 * m, -12); pc = (pc[0], pc[1] + fb)
+        blobs = [(P(dx, HS.BAND['rows'][0] + dip(dx)), HS.BAND['radii'][0]) for dx in range(-HS.BAND['reach'], HS.BAND['reach'] + 1, HS.BAND['step'])] + [(P(dx, HS.BAND['rows'][1] + dip(dx)), HS.BAND['radii'][1]) for dx in range(-HS.BAND['reach'], HS.BAND['reach'] + 1, HS.BAND['step'])]
+        E_ = HS.BAND['edge']; top = [P(dx, HS.BAND['edge_rows'][0] + dip(dx)) for dx in range(-E_, E_ + 1, 14)]; bot = [P(dx, HS.BAND['edge_rows'][1] + dip(dx)) for dx in range(E_, -E_ - 1, -14)]
+        pc = P(-146, 40) if side else P(HS.POM['at'][0] * m, HS.POM['at'][1]); pc = (pc[0], pc[1] + fb)
         if side:                                   # the pompom first: it hangs behind the band, partly hidden
-            for pad, col in ((2.5, FUR_E), (0.0, FUR)):
-                p.poly(disc(pc, 25 + pad), col, None, 0)
-        for pad, col in ((2.5, FUR_E), (0.0, FUR)):                    # two passes: a grey rim, then white over it
+            for pad, col in ((HS.BAND['rim'], FUR_E), (0.0, FUR)):
+                p.poly(disc(pc, HS.POM['r'] + pad), col, None, 0)
+        for pad, col in ((HS.BAND['rim'], FUR_E), (0.0, FUR)):                    # two passes: a grey rim, then white over it
             p.poly(top + bot, col, None, 0)
             for c, r_ in blobs: p.poly(disc(c, r_ + pad), col, None, 0)
             if not side:
-                p.poly(disc(pc, 25 + pad), col, None, 0)
+                p.poly(disc(pc, HS.POM['r'] + pad), col, None, 0)
     return draw
 
 
@@ -77,8 +79,11 @@ HAT_R = (0.66, 0.62)    # the band's half width across and front to back: snug o
 #                         as a halo when he tipped back), the lumps' size bringing it to the flat band's 126 + 17
 HAT_ZC = -0.14          # the middle of the band front to back (the skull's middle with its hair)
 HAT_DIP = (0.116, 0.2)  # the band lower over the ears / at the back (the flat hat's dip, front and side)
-CONE = dict(length=1.8, straight=0.2, bend=178.0, back=22.0,
+CONE = dict(length=1.25, straight=0.0, bend=165.0, back=10.0,
             width=[(0.0, 1.0), (0.3, 0.86), (0.6, 0.47), (0.85, 0.22), (1.0, 0.1)])
+#   note 57 (Sam, 5 Dec): fitted to hat_size.py's flat hat (the one scenes 1 and 3 show): the crown the same height over
+#   the band (0.87 face heights, was 1.21: the old length 1.8, straight 0.2, bend 178 stood the tip up 40% taller) and the
+#   pompom the same height over it; kittest santa_hat_one_size keeps them together
 #   the cloth: a cone up from the band whose top bends over his LEFT side and hangs (a Santa hat's flop, one piece):
 #   its middle line `length` long (face heights), straight for the first `straight` of it, then bending `bend` degrees
 #   over to his left and `back` degrees towards the back of the head; `width` its size along it (1: the band's)

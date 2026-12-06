@@ -420,6 +420,8 @@ def _front_head(img, p, sp, t, hx, hy):
         buzz_front(p, f, L, hc)
     elif fc['hair'] == 'crop':                                  # a short crop: a low straight hairline, the skull's shape
         crop_front(p, f, L, hc, hl)
+    elif fc['hair'] in MEN_CUTS:                              # note 59: slick, taper, fringe
+        men_front(p, f, L, hc, fc['hair'])
     elif fc['hair'] == 'none':                                # under a wig (the judge): the wig is drawn after
         pass
     elif fc['hair'] == 'bald':                                # shaved: a shine on the dome, dark short sides
@@ -485,6 +487,46 @@ def crop_cap(L, hl=-0.06):
     return [(-e - 0.01, 0.3), (-e - 0.02, 0.04), (-e + 0.04, -0.22), (-0.24, -0.38), (0.0, -0.43), (0.24, -0.38),
             (e - 0.04, -0.22), (e + 0.02, 0.04), (e + 0.01, 0.3), (e - 0.02, 0.3), (c + 0.01, 0.12), (c - 0.03, 0.02),
             (c * 0.7, hl), (0.0, hl - 0.012), (-c * 0.7, hl), (-c + 0.03, 0.02), (-c - 0.01, 0.12), (-e + 0.02, 0.3)]
+
+# Note 59 (Sam, 5 Dec: "build three more common styles for men that would appear in a professional environment"):
+# 'slick' (combed straight back off a high hairline, tight sides), 'taper' (short tapered sides, a fuller top lifted
+# up and back) and 'fringe' (short sides, a short textured fringe forward over the brow). One cap each (design units,
+# as crop_cap): the front draws it, the turned head carries the same hairline (people_turned.OWN_FRONT).
+MEN_CUTS = ('slick', 'taper', 'fringe')
+
+
+def men_cap(L, kind):
+    e, c = L['fw'] * 0.5, L['fhw'] * 0.5
+    if kind == 'slick':
+        return [(-e - 0.01, 0.28), (-e - 0.02, 0.02), (-e + 0.04, -0.24), (-0.24, -0.43), (0.0, -0.49), (0.24, -0.43),
+                (e - 0.04, -0.24), (e + 0.02, 0.02), (e + 0.01, 0.28), (e - 0.03, 0.26), (c + 0.01, 0.04),
+                (c - 0.02, -0.03), (c * 0.7, -0.12), (0.0, -0.17), (-c * 0.7, -0.12), (-c + 0.02, -0.03), (-c - 0.01, 0.04),
+                (-e + 0.03, 0.26)]
+    if kind == 'taper':
+        return [(-e + 0.0, 0.16), (-e - 0.02, -0.04), (-e + 0.02, -0.24), (-0.26, -0.44), (-0.1, -0.5), (0.12, -0.51),
+                (0.28, -0.44), (e - 0.02, -0.24), (e + 0.02, -0.04), (e, 0.16), (e - 0.04, 0.1), (c, 0.02),
+                (c - 0.02, -0.05), (c * 0.6, -0.12), (0.0, -0.16), (-c * 0.6, -0.12), (-c + 0.02, -0.05), (-c, 0.02),
+                (-e + 0.04, 0.1)]
+    return [(-e - 0.01, 0.3), (-e - 0.02, 0.04), (-e + 0.04, -0.22), (-0.24, -0.4), (0.0, -0.45), (0.24, -0.4),
+            (e - 0.04, -0.22), (e + 0.02, 0.04), (e + 0.01, 0.3), (e - 0.02, 0.3), (c + 0.01, 0.1), (c * 0.88, 0.0),
+            (c * 0.65, -0.06), (c * 0.4, -0.02), (c * 0.15, -0.08), (-c * 0.15, -0.03), (-c * 0.4, -0.08), (-c * 0.65, -0.03),
+            (-c * 0.88, -0.01), (-c - 0.01, 0.1), (-e + 0.02, 0.3)]
+
+
+def men_front(p, f, L, hc, kind, fill=True):
+    """One of the three professional men's cuts from the front: the cap, then its strands."""
+    c = L['fhw'] * 0.5
+    if fill:
+        p.poly(curve(f.pts(men_cap(L, kind)), 2), hc, INK, 2.4)
+    d = dk(hc, 0.72)
+    for k in range(7):
+        u = -c * 0.75 + k * c * 0.25
+        if kind == 'slick':                                   # combed back: long strokes from the hairline up and over
+            p.line(open_curve(f.pts([(u, -0.17), (u * 0.8, -0.3), (u * 0.5, -0.4)]), 3), d, 1.3)
+        elif kind == 'taper':                                 # lifted: strokes rising and leaning back off the front
+            p.line(open_curve(f.pts([(u * 0.9, -0.15), (u * 0.8 + 0.04, -0.36), (u * 0.55 + 0.06, -0.4)]), 3), d, 1.3)
+        else:                                                 # a textured fringe: short strokes down to its ragged edge
+            p.line(open_curve(f.pts([(u * 0.8, -0.2), (u * 0.9, -0.1), (u, 0.0)]), 3), d, 1.3)
 
 
 def crop_front(p, f, L, hc, hl=-0.06, fill=True):

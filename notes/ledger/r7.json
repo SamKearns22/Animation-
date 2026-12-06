@@ -7835,77 +7835,80 @@
    "stage": "process",
    "account": "A",
    "model": "opus",
-   "steps": 154,
-   "hist_k": 284,
+   "steps": 174,
+   "hist_k": 302,
    "kinds": {
-    "tool search": 21.2,
-    "whole-file .py read": 1.9,
+    "tool search": 16.6,
+    "whole-file .py read": 1.4,
     "page.py": 0.1,
-    "renders": 5.3,
-    "pictures": 4.6,
-    "small shell commands (listing, moving, copying)": 2.2,
-    "app tools (chats, files sent)": 0.9,
-    "running checks and tools": 2.2,
-    "reading kit code": 2.2,
+    "renders": 4.3,
+    "pictures": 4.1,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "app tools (chats, files sent)": 1.0,
+    "running checks and tools": 1.6,
+    "reading kit code": 1.6,
     "tool lookups": 0.1,
-    "reading notes": 0.5,
-    "reading chat records": 0.2,
-    "Claude's words (thinking and writing)": 35.1,
-    "start-up reading": 15.3,
-    "messages and reminders": 8.4
+    "reading notes": 0.7,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 31.4,
+    "memory lapses (re-paying for the whole chat after a gap)": 14.5,
+    "start-up reading": 13.2,
+    "messages and reminders": 7.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 75,
+    "tool search": 80,
     "whole-file .py read": 5,
     "page.py": 1,
     "routine": 0,
-    "renders": 8,
-    "pictures": 21,
-    "other": 41
+    "renders": 11,
+    "pictures": 24,
+    "other": 49
    },
    "split": {
-    "usd": 9.6838,
-    "total": 9.6838,
+    "usd": 13.394,
+    "total": 13.394,
     "floor_k": 54,
     "blocks": {
-     "carried history": 35.3,
-     "Claude's words": 25.6,
-     "start-up floor": 20.1,
-     "new writes": 19.0
+     "new writes": 32.3,
+     "carried history": 31.6,
+     "Claude's words": 20.2,
+     "start-up floor": 16.0
     },
     "origins": {
-     "Claude's words": 46.2,
-     "start-up floor": 20.1,
-     "result: tool search": 14.5,
-     "messages and reminders": 11.0,
-     "result: pictures": 5.9,
-     "result: other": 1.9,
+     "Claude's words": 38.1,
+     "cache re-write": 17.6,
+     "start-up floor": 16.0,
+     "result: tool search": 11.8,
+     "messages and reminders": 9.4,
+     "result: pictures": 5.2,
+     "result: other": 1.7,
      "result: renders": 0.2,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "thinking": 20.4,
-     "start-up reading (rules, tools, first files)": 20.1,
-     "writing code": 15.8,
-     "commands": 7.8,
-     "reading kit code": 6.4,
-     "looking at pictures": 5.9,
-     "our hooks (start-up, checks after each step)": 5.4,
-     "the app's notices and reminders": 5.0,
-     "small shell commands (listing, moving, copying)": 3.8,
-     "reading notes": 2.2,
-     "reading guides": 1.3,
+     "memory lapses (re-paying for the whole chat)": 17.6,
+     "thinking": 16.5,
+     "start-up reading (rules, tools, first files)": 16.0,
+     "writing code": 12.6,
+     "commands": 6.7,
+     "reading kit code": 5.3,
+     "looking at pictures": 5.2,
+     "our hooks (start-up, checks after each step)": 4.8,
+     "the app's notices and reminders": 4.0,
+     "small shell commands (listing, moving, copying)": 3.1,
+     "reading notes": 1.8,
      "messages to Sam": 1.1,
-     "start-up and handover tools": 1.1,
+     "reading guides": 1.0,
      "writing notes": 1.0,
+     "start-up and handover tools": 0.9,
      "app tools (chats, files sent)": 0.8,
      "background-job notices": 0.6,
      "tool lookups": 0.5,
      "renders": 0.2,
      "running checks and tools": 0.2,
-     "reading chat records": 0.1,
-     "git and saving": 0.1
+     "helper and chat prompts": 0.1,
+     "reading chat records": 0.1
     },
     "leftover": 0.0
    },
@@ -7917,80 +7920,80 @@
      [
       "source/solid_seat.py",
       7.4,
-      0.198
+      0.2247
      ],
      [
       "guides/pose-kits.md",
       2.3,
-      0.0696
+      0.0777
      ],
      [
       "notes/r7.md",
       1.7,
-      0.0573
+      0.0635
      ],
      [
       "notes/learn/seated/r7-legs-drape-5dec.jpg",
       1.6,
-      0.0462
+      0.052
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/turns.png",
       1.6,
-      0.0442
+      0.05
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/knee.png",
       1.6,
-      0.0428
+      0.0485
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/cc2.png",
       1.8,
-      0.0402
+      0.0465
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/refs.jpg",
       1.6,
-      0.0387
+      0.0445
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/cc.jpg",
       1.6,
-      0.0376
+      0.0433
      ],
      [
       "source/people.py",
       0.6,
-      0.021
+      0.0233
      ],
      [
       "guides/job-packs.md",
       0.6,
-      0.0187
-     ],
-     [
-      "source/views_d.py",
-      0.4,
-      0.0144
-     ],
-     [
-      "source/views_b.py",
-      0.4,
-      0.0144
+      0.0208
      ],
      [
       "notes/learn/seated/solid/sheet_solid.py",
       0.5,
-      0.0143
+      0.016
+     ],
+     [
+      "source/views_d.py",
+      0.4,
+      0.016
+     ],
+     [
+      "source/views_b.py",
+      0.4,
+      0.016
      ],
      [
       "/tmp/claude-0/s/221037394107/scratchpad/r7/c1.png",
       0.2,
-      0.0036
+      0.0042
      ]
     ],
-    "base_pct": 15.6
+    "base_pct": 12.8
    }
   }
  ],

@@ -59,19 +59,21 @@ SEN_BACK = {'barlow': (0.7, 7.15 + DOWN), 'dunmore': (1.45, 8.6 + DOWN)}   # whe
 # Jensen's shoulder with the arm reaching 0.61 m; now beside him across the picture, each half a step nearer the lens).
 SEN_HUG = {'barlow': (0.85, 7.62 + DOWN), 'dunmore': (1.15, 8.4 + DOWN)}
 HUG = (1.45, 7.85 + DOWN)                # Jensen between the first two, a little behind them (his arms go round)
-_rows = [(1.9, (11.8, 13.8, 15.0, 16.6)), (2.9, (12.6, 14.2, 15.8, 17.4)), (3.9, (12.4, 13.5, 15.1, 16.7))]
-STAFF = [(x, z) for x, zs in _rows for z in zs]                     # Sam, 5 Dec: 12 people
-STAFF[1], STAFF[3], STAFF[6] = (1.9, 14.0), (1.9, 16.0), (2.9, 15.6)  # clear of the snow clumps on the turned side (note 28)
-N_STAFF = len(STAFF)                                                 # the first crowd (people file: staff)
-STAFF += [(4.9, 13.0), (2.4, 17.0), (3.4, 11.6), (4.9, 15.2), (4.4, 14.3), (4.4, 16.0)]   # note 50 (Sam, 5 Dec: "Add
-#   more employees (white male tech bros)"): six more, the people file's techbros, in the gaps between the rows
-STAFF = [(x, z + DOWN) for x, z in STAFF]                            # note 53: the crowd moved down with the senators
-STAFF[0], STAFF[2], STAFF[5] = (2.4, 13.6), (1.4, 17.1), (2.9, 15.6)   # moved down, three were in snow clumps: the nearest
-#   clear places (clip check)
-CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone']
-CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45]     # each their own beat (rule 94)
-CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0]
-BOUNCE = {2, 6, 9, 12, 15}                                                  # some bounce on their toes
+# Note 60 (Sam, 5 Dec: "space the crowd out a bit more reasonably"): the employees (the first 12 the people file's staff,
+# then its 14 techbros) laid out afresh: staggered rows 1.05 m apart, 1.1 m across, so nobody is nearer than 0.98 m to
+# anyone, in a shuffled order so the two crowds mix; each spot clear of the snow clumps and 1.6 m from the bow spot.
+N_STAFF = 12                                                         # the first crowd (people file: staff)
+STAFF = [(4.55, 16.05), (5.1, 19.2), (4.0, 15.0), (1.9, 15.0), (1.8, 17.3), (5.65, 18.15), (4.55, 18.15), (4.0, 19.2),
+         (2.9, 15.0), (1.8, 19.2), (2.9, 19.2), (5.1, 15.0), (2.35, 18.15), (2.9, 12.9), (5.1, 17.1), (4.55, 13.95),
+         (2.45, 13.95), (4.0, 12.9), (5.65, 16.05), (2.3, 15.9), (4.0, 17.1), (3.45, 13.95), (5.65, 13.95), (2.9, 17.2),
+         (3.45, 18.15), (4.95, 13.0)]
+CHEER = ['phone', 'clap', 'arms', 'fist', 'clap', 'phone', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms', 'fist', 'phone', 'arms', 'fist', 'clap', 'phone',
+         'clap', 'fist', 'arms', 'phone', 'fist', 'clap', 'phone', 'arms']                         # (note 56: eight more)
+CHEER_PH = [0.0, .3, .55, .15, .7, .4, .1, .85, .6, .25, .5, .95, .35, .8, .05, .65, .2, .45,
+            .75, .12, .48, .92, .22, .62, .38, .88]     # each their own beat (rule 94)
+CHEER_A = [1.0, .8, 1.1, .9, 1.05, .85, .95, 1.0, 1.15, .9, .8, 1.0, 1.2, 1.0, 1.1, 1.15, .95, 1.0,
+           .9, 1.1, 1.0, .85, 1.15, 1.05, .95, 1.1]
+BOUNCE = {2, 6, 9, 12, 15, 19, 23}                                                 # some bounce on their toes
 
 # Jensen's path: (t, x, z, what). Speeds measured from the plan: a skip about 2.6 m/s; the jump 2.6 m in 0.6 s
 # (a 0.44 m rise: g t^2 / 8); the small leap 0.9 m in 0.3 s.

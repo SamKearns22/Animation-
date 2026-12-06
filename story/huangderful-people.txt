@@ -113,14 +113,15 @@ shoes (i): 236 236 232; 236 236 232; 22 22 24; 120 120 124; 236 236 232; 70 50 4
 # and zip hoodies in grey, navy and black, a light blue shirt open at the neck, khaki chinos, white trainers, lanyards,
 # beards and a cap or two.
 crowd: techbros
-count: 6
+count: 14
 mix: light 1.0
 hats: 0
 seed: 2400 + i
-body (i): 1.83 m, man; 1.79 m, man; 1.86 m, man; 1.77 m, man; 1.81 m, man; 1.84 m, man
-outfit (i): jumper 140 144 150, shirt 140 144 150, no tie, trainers; jumper 36 44 70, shirt 36 44 70, no tie, trainers; jumper 26 26 30, shirt 26 26 30, no tie, trainers; jumper 150 186 220, shirt 150 186 220, no tie, open collar, trainers; jumper 92 96 104, shirt 92 96 104, no tie, trainers; jumper 30 60 50, shirt 30 60 50, no tie, trainers
-extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard
-hair (i): side; crop; short; side; crop; short
-beard (i): stubble 0.8; boxed 120 90 60; stubble 0.84; ; boxed 150 110 70; stubble 0.8
-trousers (i): 196 176 136; 186 166 124; 70 74 84; 196 176 136; 46 66 110; 186 166 124
-shoes (i): 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236
+body (i): 1.83 m, man; 1.79 m, man; 1.86 m, man; 1.77 m, man; 1.81 m, man; 1.84 m, man; 1.80 m, man; 1.85 m, man; 1.78 m, man; 1.82 m, man; 1.87 m, man; 1.76 m, man; 1.83 m, man; 1.80 m, man
+outfit (i): jumper 140 144 150, shirt 140 144 150, no tie, trainers; jumper 36 44 70, shirt 36 44 70, no tie, trainers; jumper 26 26 30, shirt 26 26 30, no tie, trainers; jumper 150 186 220, shirt 150 186 220, no tie, open collar, trainers; jumper 92 96 104, shirt 92 96 104, no tie, trainers; jumper 30 60 50, shirt 30 60 50, no tie, trainers; jumper 54 62 80, shirt 54 62 80, no tie, trainers; jumper 120 126 134, shirt 120 126 134, no tie, trainers; jumper 22 22 26, shirt 22 22 26, no tie, trainers; jumper 176 200 226, shirt 176 200 226, no tie, open collar, trainers; jumper 40 48 66, shirt 40 48 66, no tie, trainers; jumper 100 104 112, shirt 100 104 112, no tie, trainers; jumper 34 70 96, shirt 34 70 96, no tie, trainers; jumper 28 28 32, shirt 28 28 32, no tie, trainers
+extras (i): zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; zip, lanyard; lanyard; zip; zip, lanyard; zip; lanyard; zip, lanyard
+hair (i): slick; fringe; taper; side; receding; crop; slick; taper; fringe; short; side; curly; crop; slick
+hair colour (i): 62 42 32; 186 148 96; 28 24 22; 150 108 66; 176 170 164; 150 70 40; 34 30 28; 96 60 40; 62 42 32; 214 184 120; 40 32 28; 110 76 50; 120 112 106; 150 108 66
+beard (i): stubble 0.8; boxed 120 90 60; stubble 0.84; ; boxed 150 110 70; stubble 0.8; boxed 130 100 60; ; stubble 0.82; stubble 0.8; ; boxed 110 80 50; stubble 0.84; 
+trousers (i): 196 176 136; 186 166 124; 70 74 84; 196 176 136; 46 66 110; 186 166 124; 186 166 124; 196 176 136; 56 60 70; 196 176 136; 186 166 124; 70 74 84; 196 176 136; 46 66 110
+shoes (i): 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236; 240 240 236
