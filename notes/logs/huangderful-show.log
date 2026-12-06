@@ -1,3 +1,4 @@
 2026-12-04T12:48:35	-	-	parts.py:100	details pop in as the camera moves; distance cut-off, level of detail	m8sjcLsH	parts.py,huangderful.py,camfeel.py,kitinputs.py,leanout.py,places.py,rig.py,shocking.py,bench_move_d.py
 2026-12-05T14:15:33	2	-	huangderful_s2.py:338	camera follows Jensen along the carpet, focal length zoom	FoK3gR28	huangderful_s2.py,whale.py,huangderful.py,viewchecks.py,facehouse_c.py,gta_cars.py,shocking.py,seascape.py
 2026-12-05T22:25:38	4	25.0	views_b.py:772	visitor chairs drawn in wrong order, parts of a set piece	bcZjwv2S	views_b.py,huangderful_s2.py,model_body.py,huangderful_s4.py,bob3d.py,cover.py,people.py,sets.py,clipcheck.py,prepper_set.py,newsdesk_set.py
+2026-12-06T10:33:07	2	15.0	huangderful_s4.py:280	Huang's hands clip through the senators' shoulders rather than perch on top of them	gRd55Jkq	huangderful_s4.py,huangderful_s2.py,grips.py,handcheck.py,huangderful.py,views_d.py,sets.py,huang_jacket.py

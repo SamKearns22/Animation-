@@ -123,9 +123,36 @@ class Placed:
         return self.screen(*self.pts[key][:2])
 
 
-def spot(touched, where, which=None, toucher=None):
+PERCH_IN = 0.3      # a hand perched on a shoulder sits this share of the way from the shoulder joint to the neck
+PERCH_SINK = 0.3    # its middle this many hand radii below the shoulder's drawn top line (the fingers over the top)
+
+
+def perch(touched, tile, x, y):
+    """Huang-derful note 61 (Sam, 6 Dec: "Huang's hands clip through the senator's shoulders rather than perch on top
+    of them"): the shoulder joint lies at the shoulder's outer corner, so a hand put there (lifted a fixed amount) sat
+    half off the body, cut by the outline. On the touched person's own drawing (their tile as pasted at (ox, oy)): the
+    point PERCH_IN of the way in towards the neck, at the top line of the shoulder as drawn there, PERCH_SINK hand
+    radii down: the hand rests ON the top of the shoulder. None if the drawing shows no shoulder line there."""
+    import numpy as np
+    (ax, ay), (bx, by) = touched.point('shL'), touched.point('shR')
+    nx = (ax + bx) / 2
+    px = x + (nx - x) * PERCH_IN
+    a = np.asarray(tile)[..., 3]
+    col = int(round(px - touched.ox))
+    if not 0 <= col < a.shape[1]:
+        return None
+    r = HAND_R * touched.sr * touched.k
+    top = int(max(0, y - touched.oy - 6 * r))
+    rows = np.nonzero(a[top:int(y - touched.oy + 3 * r), col] > 128)[0]
+    if not len(rows):
+        return None
+    return px, touched.oy + top + rows[0] + PERCH_SINK * r
+
+
+def spot(touched, where, which=None, toucher=None, tile=None):
     """The picture point of `where` on the touched person's drawing (they must be drawn: touched.pts).
-    which: 'left' / 'right' (their own), 'near' / 'far' (from the toucher, a Placed), or None for the middle ones."""
+    which: 'left' / 'right' (their own), 'near' / 'far' (from the toucher, a Placed), or None for the middle ones.
+    tile: the touched person's drawing as pasted; a shoulder is then found as drawn (perch: on top, note 61)."""
     if where in LEARN:
         raise needs_learning(f'a hand on the {where}', LEARN[where])
     if where not in SPOTS:
@@ -149,6 +176,10 @@ def spot(touched, where, which=None, toucher=None):
             x, y = near if which == 'near' else (pb if near is pa else pa)
         else:
             x, y = pa if which in ('left', None) else pb
+    if where == 'shoulder' and tile is not None:
+        p = perch(touched, tile, x, y)
+        if p is not None:
+            return p
     return x, y + lift * touched.sr * touched.k
 
 

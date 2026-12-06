@@ -480,7 +480,7 @@ def hook(t, C, B):
         if hug:                  # Jensen's hands on the senators' far shoulders, found on their own drawings (touching)
             def before(jj, me):
                 for side, who in HANDS:
-                    spots[side] = TC.spot(drawn[who]['placed'], 'shoulder', 'far', me)
+                    spots[side] = TC.spot(drawn[who]['placed'], 'shoulder', 'far', me, tile=drawn[who]['tile'])   # note 61: on top
                     TC.reach(jj, side, me, spots[side], shape='palm', pole='down', amount=_ease(14.55, 14.75, t))
             out['before'] = before
         it = item(CAST['huang'], 'huang', x, z, j, m, C, B, t, yaw, face, hat=True, out=out)

@@ -1042,15 +1042,11 @@ def load(film):
     for sp in out.values():                       # DWP'd (Sam's 1 Y, 2 Dec): the bob is the solid 3D bob (bob3d),
         if sp.get('kit_face', {}).get('hair') == 'bob':   # the same haircut from every side
             sp['kit_face']['hair_solid'] = True
-    if film not in BEFORE_ONE_LINE:               # limbs.ONE_LINE: the shoulder join as one part (new films)
-        for sp in out.values():
-            sp['one_line'] = True
-    if film not in BEFORE_ARM_DEPTH:              # views_d: arms against the head by depth (new films)
-        for sp in out.values():
-            sp['arm_depth'] = True
-    if film not in BEFORE_KNEE_CLOTH:             # solid_seat: the trousers one shape over the knee (new films)
-        for sp in out.values():
-            sp['knee_cloth'] = True
+    nf = new_film_flags(film)                     # note 62: ONE list of the new-film switches, shared with crowds()
+    for sp in out.values():                       # limbs.ONE_LINE: the shoulder join as one part; views_d: arms
+        for k in NEW_FILM_KEYS:                   # against the head by depth; solid_seat: the trousers one shape
+            if nf.get(k):                         # over the knee (each: new films only)
+                sp[k] = True
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
@@ -1064,6 +1060,33 @@ def crowds(film):
     out = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' in d}
     for d in out.values():
         d.update(crowd_defaults=True, crowd_sex=True, seat_r7=True, crowd_pool=True)   # the kit's one way (chat 4)
+        d['new_film'] = new_film_flags(film)
+    return out
+
+
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth')   # the person switches a new film's people all carry; the
+#                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
+#                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
+#                 new_film_people_all_new)
+
+
+def new_film_flags(film):
+    """Huang-derful note 62 (Sam, 6 Dec: "some members of the crowd and all of the Chinese dancers use an old body
+    kit with necks and arms that aren't one flowing body ... I think this is from the earlier error where the film
+    wasn't initially loaded with all the correct kits"). The new-film drawing switches load() stamps on a film's
+    named people, as {key: True}; crowds() hands the same to every crowd member (crowd_person), which never had them:
+    a crowd member's arm met the shoulder as a separate part while the named cast's flowed."""
+    import hair3d
+    out = {}
+    if film not in BEFORE_ONE_LINE:
+        out['one_line'] = True
+    if film not in BEFORE_ARM_DEPTH:
+        out['arm_depth'] = True
+    if film not in BEFORE_KNEE_CLOTH:
+        out['knee_cloth'] = True
+    if film not in hair3d.BEFORE_SOLID_HAIR:
+        out['grin_scaled'] = True
+    out['hair_solid'] = True
     return out
 
 
@@ -1075,6 +1098,14 @@ def crowd_person(d, i, s=0, job=None):
     sp = person(m)                                                         # to their head hair"): a crowd member's
     if d.get('seat_r7'):                                                   # beard is cut from their hair's colour
         sp['seat_r7'] = True
+    nf = d.get('new_film') or {}                   # note 62: the new-film switches the named cast have (crowds())
+    for k in NEW_FILM_KEYS:
+        if nf.get(k):
+            sp[k] = True
+    if nf.get('grin_scaled') and sp.get('kit_house') is not None:
+        sp['kit_house']['grin_scaled'] = True
+    if nf.get('hair_solid') and sp.get('kit_face', {}).get('hair') == 'bob':
+        sp['kit_face']['hair_solid'] = True
     if d.get('crowd_defaults', True):               # GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a member made on the fly
         import people_parts as PP                   # was never hung on the engine, so its body's 'bald' stand-in drew
         if sp['who'] not in PP.B.HEADS:            # (every walker and cop a bald man); hang its own head and torso.
