@@ -80,7 +80,7 @@ def load_film(name):
 
 def film_hook(film):
     """The film's HOOK as finish.py's own arguments: (text, [flags])."""
-    if not hasattr(film, 'HOOK'):
+    if not getattr(film, 'HOOK', None):
         return '', []
     text, opts = film.HOOK
     flags = []
