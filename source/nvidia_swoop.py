@@ -214,10 +214,23 @@ def tinsel(a, b, sag, c, seg=14, tw=0.0, thick=3):
 def tree(x, z, h=6.5):
     S = []
     S += box(x - .25, x + .25, 0, .9, z - .25, z + .25, (92, 62, 40))
-    for k in range(4):
+    for k in range(4):                                  # Sam, 6 Dec: blocky trees: each tier is a drooping, scalloped skirt, not a plain triangle
         r = (h * .42) * (1 - k * .21); y0 = .8 + k * h * .2; y1 = y0 + h * .34
-        S.append(card((x, 0, z), [(-r, y0), (r, y0), (0, y1)], (24, 112 - k * 6, 52), -.002 * k))
+        L, R = [], []
+        for i in range(9):                              # sides bow outwards low down, like boughs hanging under their own weight
+            u = i / 8; yy = y1 - (y1 - y0) * u; ww = r * (u ** 1.15) * (1 + .07 * math.sin(u * 7 + k))
+            L.append((-ww, yy)); R.append((ww, yy))
+        sc = []
+        for i in range(1, 6):                           # scalloped lower edge: five soft bulges
+            a_ = math.pi * i / 6
+            sc.append((r * (1 - 2 * i / 6), y0 - .09 * (1 + math.sin(a_ * 3 + k)) * (1 if i % 2 else .3)))
+        outline = R + sc + L[::-1]
+        S.append(card((x, 0, z), outline, (24, 112 - k * 6, 52), -.002 * k))
         S.append(card((x, 0, z), [(-r * .55, y0 + .02), (r * .05, y0 + .02), (0, y1 - .05)], (18, 92, 44), -.002 * k - .001))
+        cap = [(0, y1)] + [(-ww_ * .9, yy_) for ww_, yy_ in [(r * (j / 8) ** 1.15, y1 - (y1 - y0) * j / 8) for j in range(1, 4)]] \
+            + [(-r * .1, y1 - (y1 - y0) * .22), (r * .12, y1 - (y1 - y0) * .3)] \
+            + [(ww_ * .9, yy_) for ww_, yy_ in [(r * (j / 8) ** 1.15, y1 - (y1 - y0) * j / 8) for j in (3, 2, 1)]]
+        S.append(card((x, 0, z), cap, (240, 244, 252), -.002 * k - .0015))   # a little snow along each tier's top
     S.append(("dot", np.array([x, .8 + h * .2 * 3 + h * .36, z]), (255, 220, 90), 0.5))
     rng = np.random.default_rng(int(abs(x * 7 + z)))
     for _ in range(26):
@@ -709,8 +722,13 @@ def palm(x, z, h, seed=0):
     for i in range(9):
         a = 2 * math.pi * i / 9 + seed; c, sn = math.cos(a), math.sin(a)
         L = 3.4 + .5 * math.sin(i * 2.3 + seed); w = .55
-        base = np.array([cx, h, z]); mid = base + np.array([L * .5 * c, 1.3, L * .5 * sn]); tip = base + np.array([L * c, -.3 - .6 * (i % 2), L * sn]); perp = np.array([-sn, 0, c]) * w
-        S.append(("poly", [base, mid + perp, tip, mid - perp], (54, 150, 78) if i % 2 else (38, 120, 64)))
+        base = np.array([cx, h, z]); d_ = np.array([c, 0, sn]); perp = np.array([-sn, 0, c])
+        side_a, side_b = [], []
+        for j in range(9):                              # Sam, 6 Dec: stiff pointed leaves: a curved frond, widest at the middle, with a notched edge
+            u = j / 8; pos = base + d_ * L * u + np.array([0, 1.4 * math.sin(math.pi * u * .8) - (.3 + .6 * (i % 2)) * u * u * 2.2, 0])
+            wd = .6 * math.sin(math.pi * min(1, u * 1.05)) * (1 if j % 2 else .62)
+            side_a.append(pos + perp * wd); side_b.append(pos - perp * wd)
+        S.append(("poly", side_a + side_b[::-1], (54, 150, 78) if i % 2 else (38, 120, 64)))
     for i in range(3): S.append(("ball", np.array([cx + .25 * math.cos(i * 2.1), h - .35, z + .25 * math.sin(i * 2.1) + .2]), (118, 78, 44), .22))
     # Christmas on the palm: a string of lights spiralling up the trunk and a red bow at the crown
     for k in range(14):
