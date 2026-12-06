@@ -1,0 +1,23 @@
+{
+ "kind": "checked",
+ "parts": [
+  [
+   "huangderful",
+   0.0,
+   12.3,
+   "full"
+  ],
+  [
+   "huangderful_s4",
+   23.6,
+   27.5,
+   "full"
+  ]
+ ],
+ "faults": [],
+ "untested": [],
+ "limits": [
+  "huangderful_s2 12.3-23.6 s (shots 2-3): checked when drawn in scene-2 chat 9 (its render runs the clip check first); unchanged since animatic 5"
+ ],
+ "sha1": "133b77e43d228e7d2db017f1db03d1cc52f43402"
+}
