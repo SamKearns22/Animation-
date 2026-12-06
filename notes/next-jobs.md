@@ -6,6 +6,7 @@ Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) p
 Done since: 3 looping lines (R17). 4 seated legs (R7): front, three-quarter and side done 5 Dec; back in reserves 6 Dec (Sam) with the crossed-legs step open.
 Next: job 8 half-turn heads (R6, Opus high; R17 done), its own chat, when Sam says go (6 Dec: asked Y/N, with Y/N on the full kit check after R7's shared change). Job 6 body shapes (R1) BACK IN RESERVES (Sam, 6 Dec: "Let's return this into reserves for now"). Also fix the 9 film chats that ran on Opus when handed to Sonnet (R15 finding; Huwbris 30 Nov, DWP'd 4 Dec after the guard); no test needed.
 Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit check after R7's shared change. Printout cut-off stays at 120 lines (Sam, 5 Dec: "Keep 120").
+For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4 not in films.json; who-uses-this index older than hairsheet/hat_size/huangderful; kittests_late_nov MAP stale.
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
