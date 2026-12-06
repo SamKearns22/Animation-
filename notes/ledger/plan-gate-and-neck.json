@@ -1,0 +1,21 @@
+{
+ "film": "plan-gate-and-neck",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-06",
+   "chat": "vA4B5Gqu",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaASFPxkxCZrvA4B5Gqu",
+   "src": "app",
+   "usd": 6.17,
+   "cost": 1.69,
+   "stage": "process",
+   "account": "A",
+   "model": "opus"
+  }
+ ],
+ "checks": {}
+}
