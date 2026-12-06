@@ -9229,80 +9229,80 @@
    "model": "sonnet",
    "stage": "final",
    "round": null,
-   "cost": 0.87,
+   "cost": 1.15,
    "notes": 0,
    "repeats": [],
    "src": "estimate",
    "sid": "session_01GznaAU173UcnrnXK863avk",
-   "steps": 96,
-   "hist_k": 190,
+   "steps": 140,
+   "hist_k": 210,
    "kinds": {
-    "film-file search": 1.6,
-    "tool search": 9.6,
-    "page.py": 0.2,
-    "routine": 1.1,
-    "renders": 4.1,
-    "pictures": 2.3,
-    "app tools (chats, files sent)": 1.0,
-    "tool lookups": 0.1,
-    "messages and reminders": 23.7,
-    "start-up reading": 20.6,
-    "memory lapses (re-paying for the whole chat after a gap)": 18.3,
-    "Claude's words (thinking and writing)": 17.4
+    "film-file search": 1.5,
+    "tool search": 9.5,
+    "page.py": 0.1,
+    "routine": 0.9,
+    "renders": 3.6,
+    "pictures": 2.9,
+    "app tools (chats, files sent)": 1.1,
+    "running checks and tools": 0.3,
+    "messages and reminders": 26.2,
+    "start-up reading": 21.3,
+    "Claude's words (thinking and writing)": 18.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 14.2
    },
    "calls": {
     "film-file search": 7,
-    "tool search": 44,
+    "tool search": 49,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 5,
-    "renders": 14,
-    "pictures": 8,
-    "other": 9
+    "renders": 16,
+    "pictures": 9,
+    "other": 12
    },
    "split": {
-    "usd": 3.1985,
-    "total": 3.1985,
+    "usd": 4.2144,
+    "total": 4.2144,
     "floor_k": 54,
     "blocks": {
-     "new writes": 37.2,
-     "carried history": 27.5,
-     "start-up floor": 22.8,
-     "Claude's words": 12.5
+     "carried history": 35.7,
+     "new writes": 30.0,
+     "start-up floor": 23.0,
+     "Claude's words": 11.3
     },
     "origins": {
-     "messages and reminders": 26.2,
-     "start-up floor": 22.8,
-     "cache re-write": 20.3,
-     "Claude's words": 19.2,
-     "result: tool search": 7.6,
-     "result: pictures": 2.3,
-     "result: film-file search": 1.0,
-     "result: renders": 0.3,
+     "messages and reminders": 28.4,
+     "start-up floor": 23.0,
+     "Claude's words": 19.7,
+     "cache re-write": 15.4,
+     "result: tool search": 8.3,
+     "result: pictures": 3.3,
+     "result: film-file search": 1.1,
+     "result: renders": 0.4,
      "result: routine": 0.2,
      "result: other": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 22.8,
-     "the app's notices and reminders": 22.1,
-     "memory lapses (re-paying for the whole chat)": 20.3,
-     "commands": 9.1,
+     "start-up reading (rules, tools, first files)": 23.0,
+     "the app's notices and reminders": 22.5,
+     "memory lapses (re-paying for the whole chat)": 15.4,
+     "commands": 9.4,
+     "our hooks (start-up, checks after each step)": 4.8,
      "thinking": 4.1,
-     "our hooks (start-up, checks after each step)": 4.1,
+     "looking at pictures": 3.3,
      "writing code": 3.3,
-     "renders": 2.8,
-     "looking at pictures": 2.3,
-     "messages to Sam": 2.3,
-     "reading notes": 2.1,
-     "reading kit code": 1.8,
+     "renders": 3.0,
+     "messages to Sam": 2.7,
+     "reading kit code": 2.3,
+     "reading notes": 2.2,
      "start-up and handover tools": 1.8,
+     "background-job notices": 1.1,
+     "reading film code": 0.3,
      "writing notes": 0.3,
-     "reading film code": 0.2,
      "small shell commands (listing, moving, copying)": 0.2,
      "git and saving": 0.1,
-     "reading guides": 0.1,
      "app tools (chats, files sent)": 0.1,
-     "background-job notices": 0.1
+     "reading guides": 0.1
     },
     "leftover": 0.0
    },
@@ -9314,15 +9314,15 @@
      [
       "source/finish.py",
       1.8,
-      0.0223
+      0.0302
      ],
      [
       "guides/job-packs.md",
       0.9,
-      0.0114
+      0.0153
      ]
     ],
-    "base_pct": 16.2
+    "base_pct": 18.0
    },
    "search": {
     "show": 1,
@@ -9334,7 +9334,7 @@
     "other": {
      "shared:handover.py": 1,
      "film notes": 7,
-     "other": 20,
+     "other": 25,
      "shared:finish.py": 6,
      "shared:cover.py": 1,
      "guides": 1,
@@ -9804,6 +9804,51 @@
       "pkill -f render_all.sh; pkill -f huangderful; sleep 1; sed -i 's#^rm -rf.*#rm -r",
       "",
       2
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Huang-derful: trees drawn as drooping scalloped ",
+      "",
+      158
+     ],
+     [
+      89,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A && git commit -q -m \"logs Co-Authored-B",
+      "",
+      157
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "git add -A; git commit -q -m \"logs Co-Authored-By: Claude Sonnet 5.5 <noreply@an",
+      "",
+      381
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"logs Co-Authored-By: Claude Sonnet 5.5 <noreply@",
+      "",
+      124
+     ],
+     [
+      93,
+      "other",
+      "other",
+      "",
+      "until [ -f /tmp/w/done ]; do sleep 5; done; ls /tmp/w/r1 | wc -l; ls /tmp/w/r2 |",
+      "",
+      95
      ]
     ]
    },
