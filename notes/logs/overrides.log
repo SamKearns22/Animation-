@@ -83,3 +83,6 @@
 2026-12-04T11:18+00:00	549d0dbc	sam	Override the checks
 2026-12-04T13:08+00:00	549d0dbc	sam	Override
 2026-12-04T13:08+00:00	549d0dbc	skipped	send guard (body check / rule 89): /home/user/Animation-/animations/dwpd-final.mp4: no fresh critique of this video (rule 89). Run critique.py pack on its frames, a NEW helper, then: python3 source/humancheck.py critiqued /home/user/Animation-/animations/dwpd-final.mp4 PACKDIR
+2026-12-06T13:18+00:00	bdcfd5bc	sam	Override
+2026-12-06T13:19+00:00	bdcfd5bc	skipped	finish REFUSED (could-not-test 3): a listed thing is under a caption or the Hook Text: fix it, or answer each line in the notes' "## Exceptions" (--faults-named no longer passes a list)
+2026-12-06T13:22+00:00	bdcfd5bc	skipped	send guard (body check / rule 89 / clipping rule 99): /home/user/Animation-/animations/huang-derful-final.mp4: no body check record. Render it with a writer that runs the body check (film_engine render, gta_rehearse clip, or humancheck.Writer), or finish.py from such a render.

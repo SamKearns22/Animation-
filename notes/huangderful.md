@@ -1,7 +1,7 @@
 # Notes for Huang-derful (Christmas musical satire; one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Newest work:** main line claude/create-claude-md-oe8z4g (scene-2 chat 10, 6 Dec). Animatic 7 (animations/drafts/huang-derful-animatic7.mp4, stamped clean) is the cut for the final.
+- **Newest work:** scene-2 chat 11 (Sonnet, 6 Dec): FINAL made and sent: animations/huang-derful-final.mp4 (26 s, from animatic 7, no Hook Text: Sam, "No line needed this time"). The readable check could not run (animatic 7 is spliced, no .readable.json): skipped by Sam's typed Override. finish.py now accepts HOOK = None. Not yet posted: when Sam says it is posted, add it to source/data/freeze/films.json and run freeze.py tag --push; check the cost estimate (job pack).
 - **Sam (6 Dec, word for word): "Handover to sonnet chat for final render."** = his clear Y for the final on animatic 7. He did not take up the dancers' front-neck offer (question 1): closed for this film, do not ask again.
 - **Rules that bite next:** 70, 75, 52 (the Final and posting pack).
 - **Done (scene-2 chat 10):** note 55 (furniture drawn nearest-part-per-pixel, the clipping check judges every part), note 61 (arms laid along the senators' shoulders, touching.drape/perch; the glow view built into the touch sheet), note 62 (crowd members get the new-film drawing: people.new_film_flags, NEW_FILM_KEYS; kittests set_piece_parts_in_order, new_film_people_all_new, arm_round_shoulders_rests_on_top, glow_shows_hidden_arm).
@@ -127,4 +127,4 @@ Voice times: the film jumps from voice 12.3 to 13.8 (the cut between sections); 
 Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 33.24% of a week (2026-12-06)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 33.4% of a week (2026-12-06)
