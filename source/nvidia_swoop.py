@@ -790,13 +790,7 @@ def world2():
         x = rng.uniform(-70, 70); z = rng.uniform(4, 75)
         if abs(x) < 7.5: continue
         spots.append((x, z, rng.uniform(1.5, 4.2), rng.uniform(1, 2.6)))
-    for k, (x, z, rx, rz) in enumerate(spots):
-        S.append(blob_h(x, z, rx * 1.12, rz * 1.12, (176, 196, 150), k + 40))      # a thin pale rim: snow melting into grass
-        S.append(blob_h(x, z, rx, rz, (104, 168, 72), k))
-        S.append(blob_h(x + rx * .08, z - rz * .08, rx * .62, rz * .6, (126, 184, 88), k + 7))   # lighter middle, so it is not one flat colour
-        for q in range(7):
-            tx = x + rng.uniform(-rx * .7, rx * .7); tz = z + rng.uniform(-rz * .6, rz * .6); hh = rng.uniform(.25, .55)
-            S.append(("line", [np.array([tx - .12, .03, tz]), np.array([tx - .02, .03 + hh, tz]), np.array([tx + .02, .03, tz])], (52, 112, 52), 3))
+    # (Sam, 6 Dec: "Maybe just remove the grass then": the grass patches and their tufts are no longer drawn; the snow is plain)
     # NVIDIA logo, big and obvious, above the doors
     S.append(("logo", [(-4.1, 10.2, .06), (4.1, 10.2, .06), (4.1, 6.6, .06), (-4.1, 6.6, .06)]))
     for k in range(24):
