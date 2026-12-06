@@ -60,3 +60,6 @@ It's posted now and too late.
 
 Make sure all human characters have a neck that flows into the torso like our arms flow into the shoulders and torso. No bifurcated segments, from any angle.
 
+### 2026-12-06T17:00:15
+Posted-day steps?
+
