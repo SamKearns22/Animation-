@@ -1,0 +1,14 @@
+{
+ "kind": "checked",
+ "film": "coplifting",
+ "times": [
+  4.2,
+  4.6,
+  5.0,
+  5.4,
+  5.8
+ ],
+ "faults": [],
+ "untested": [],
+ "sha1": "5622c03ea2fd3e9c2f0a59478ddcdb067e1da867"
+}

@@ -145,3 +145,47 @@ Look.md named the bottle, bag, doughnuts and signs correctly. Missed: the shelf 
 3. Same officer pose in 1-5: suggested line: a body not in the beat still shows a breath or glance.
 4. Panel 6 size jump from the crop: suggested line: wide and close panels keep one scale of people.
 
+== critique, round 1 pass 3 (2026-12-07): 13 fault(s), 2 can't tell
+-- look.md --
+1: Bearded man in yellow vest, "POL ICE" label, shop, partly cut "GR S" sign, small man behind, green bag.
+2: Same as 1; small man in black at left shelves, cut "GR S" sign, "POL ICE" vest.
+3: Same shop; small man leans, hand behind back, "POL ICE" vest, cut "GR S" sign, calm.
+4: Pale woman in navy polo, round "o" mouth, surprised; braided-bun woman from behind; "nd", "GREGGS", "greggs".
+5: Same room; pale woman, small open mouth, tired; braided-bun woman behind; "nd", "GREGGS", "greggs".
+6: Same room; pale woman, wide open smiling mouth, happy; braided-bun woman behind; "nd", "GREGGS", "greggs".
+-- result.md --
+## Faults
+FAULT A1 P2 [1-3]: grabber is tiny and far behind the officer, face unreadable. No scowl, no grabbing beat. Panels 1-3 barely differ.
+FAULT A1 [1-3]: brief says a side-wall product fridge. Cold look read ordinary shelves, no fridge doors.
+FAULT A1 [1-3]: brief says two officers. Only one is drawn, and he fills the frame. The black sleeves beside him can be read as his own arms, so the grabber's arm is lost.
+FAULT P1 [1-3]: the grabber's hand and the green bag barely touch. Nothing is held or shoved in, and the product is not visible.
+FAULT P6 P10 [1-3]: officer's ball hands hover at the counter edge. His right arm is cut off at the frame edge, so it is unclear where the hands rest.
+FAULT P5 [1-3]: the black sleeve on the officer's left comes out beside the vest and not from the shoulder. It reads as a second person's arm.
+FAULT O1 O2 [1-3]: sign reads "GR S". The officer's head hides the letters, so it does not read as Greggs.
+FAULT O1 [1-3]: vest label reads "POL ICE" with an odd gap. It looks like two words.
+FAULT A1 P2 P8 [4-6]: brief shows one young woman from behind who glances back over her shoulder. The glance is not shown: the braided woman's head is almost straight back in 4-6, with no eye or cheek turning toward the lens. The glance is given to a front-facing second woman who is not in the brief.
+FAULT P12 [4-6]: the front woman's mouth changes on every panel (round "o", small slit, wide laugh) with no speaker named. The mouth is not tied to any line.
+FAULT P2 [4-6]: her expression jumps from surprised to bored to laughing. None is the brief's glance.
+FAULT A4 O4 [4-6]: her face is cut by the left frame edge, and "nd" is a stray cropped sign fragment. She is also much larger in frame than the woman at the machine.
+FAULT O3 [4-6]: the "greggs" logo on the polo is a smeared yellow scrawl, not readable at phone size.
+CAN'T TELL P14 [4-6]: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.
+CAN'T TELL P4 [1-6]: no references were supplied (the check sheet says "no reference"). A face crop beside each cast-sheet tile would show it.
+
+## Checked
+1-6
+
+## Cold look
+I named the big officer in the yellow vest, the "POL ICE" label, the small man behind, the green bag and the shop. I got these wrong or missed them:
+- I called the grabber "small" and never said hoodie, scowl or grabbing, because none read.
+- I saw shelves, not a fridge.
+- I counted one officer, not two.
+- I named a pale front-facing woman who is not in the brief, and I could not name any glance.
+- I read the sign as "GR S", and the cropped "nd" fragment looks like a mistake.
+
+## Not on the list
+- Officer is stiff and frozen across 1-3, with no movement between panels. Suggested line: each beat panel differs visibly from its neighbour.
+- Grabber's hoodie is not readable as a hoodie (no hood). Suggested line: named clothing is recognisable at phone size.
+- Wrong person made the focus. Suggested line: the brief's subject is the largest, clearest thing in the panel.
+- Cropped stray text at the frame edge. Suggested line: no half-cut words from the set at an edge.
+- Camera and set mismatch between 1-3 (shop front) and 4-6 (counter wall). Suggested line: the same room can be recognised across shots.
+
