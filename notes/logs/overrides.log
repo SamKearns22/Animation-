@@ -94,3 +94,4 @@
 2026-12-06T16:49+00:00	bdcfd5bc	skipped	send guard (body check / rule 89 / clipping rule 99): /home/user/Animation-/animations/huang-derful-final.mp4: no body check record. Render it with a writer that runs the body check (film_engine render, gta_rehearse clip, or humancheck.Writer), or finish.py from such a render. | huang-derful-final.m
 2026-12-07T15:29+00:00	2eed3a1a	sam	Override the board and continue building the film
 2026-12-07T15:29+00:00	2eed3a1a	sam	Override the board and continue building the film
+2026-12-07T15:34+00:00	2eed3a1a	skipped	chain guard (create_session without a model)
