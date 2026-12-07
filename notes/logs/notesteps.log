@@ -81,3 +81,7 @@
 2026-12-05	009f733d-36eb-51da-9215-cfa0f4b4f15d	14	57: one Santa hat size for the whole film
 2026-12-05	009f733d-36eb-51da-9215-cfa0f4b4f15d	18	58: crowd beard colour matches head hair; how many hair styles
 2026-12-05	009f733d-36eb-51da-9215-cfa0f4b4f15d	21	59: three more men's hair styles, vary crowd hair, space the crowd, render
+2026-12-07	be5e1e96-1332-5c2c-a6ba-d1d10ecd8110	20	the employee's round stand_at EMP_ROUND coffee worktop oven
+2026-12-07	be5e1e96-1332-5c2c-a6ba-d1d10ecd8110	20	Build: the employee's work moves (coffee, oven tray, worktop), rehearsal clip
+2026-12-07	be5e1e96-1332-5c2c-a6ba-d1d10ecd8110	20	Build 2: write coplifting_work.py and wire it in
+2026-12-07	be5e1e96-1332-5c2c-a6ba-d1d10ecd8110	20	Build 3: hands landing on the oven, cup; the kit's back-view fix and its test
