@@ -352,13 +352,14 @@ def display_counter(p, img, cam, a, t):
     F.poly(p, [(0, V, gt), (L, V, gt), (L, V + 0.01, gt + 0.03), (0, V + 0.01, gt + 0.03)], a['trim'], INK, 1.0)
 
 
-BAKE_KINDS = [  # (name, base colour, top colour, length m along the tray, depth m, height m, shape)
-    ('sausage roll', (206, 140, 62), (232, 180, 98), 0.13, 0.05, 0.035, 'roll'),
-    ('steak bake', (200, 134, 58), (228, 172, 92), 0.11, 0.08, 0.04, 'bake'),
-    ('doughnut pink', (214, 160, 96), (238, 142, 172), 0.085, 0.085, 0.035, 'ring'),
-    ('doughnut choc', (214, 160, 96), (98, 60, 42), 0.085, 0.085, 0.035, 'ring'),
-    ('yum yum', (214, 152, 76), (240, 216, 164), 0.12, 0.045, 0.03, 'twist'),
-    ('cookie', (200, 146, 84), (172, 116, 64), 0.08, 0.08, 0.014, 'disc'),
+BAKE_KINDS = [  # (name, side colour, top colour, length m along the tray, depth m, height m, shape)
+    # each drawn from Greggs' own photo (references/coplifting/bakes/; Sam, 7 Dec: "a Greggs reference for each")
+    ('sausage roll', (214, 140, 56), (236, 168, 70), 0.14, 0.045, 0.035, 'roll'),     # a golden log, slashes, meat ends
+    ('steak bake', (210, 146, 64), (236, 186, 100), 0.13, 0.085, 0.04, 'bake'),       # a puffed lozenge, slanted scores
+    ('pink jammie', (224, 150, 176), (240, 160, 196), 0.08, 0.08, 0.05, 'ball'),      # a pink ball, white stripes
+    ('ring doughnut', (210, 150, 80), (226, 170, 96), 0.085, 0.085, 0.032, 'ring'),   # a sugared ring
+    ('yum yum', (204, 120, 44), (228, 150, 64), 0.14, 0.05, 0.035, 'twist'),          # a plaited twist, white glaze
+    ('cookie', (196, 140, 80), (206, 156, 92), 0.08, 0.08, 0.014, 'disc'),            # a flat disc, chocolate chunks
 ]
 
 
@@ -390,57 +391,93 @@ def _hull(pts):
     return lo[:-1] + hi[:-1]
 
 
+def _stripe(p, F, a, b, z, wd, colour):
+    """A thin mark lying on a bake's top from local (u, v) a to b."""
+    du, dv = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(du, dv) or 1.0
+    ou, ov = -dv / n * wd / 2, du / n * wd / 2
+    F.poly(p, [(a[0] + ou, a[1] + ov, z), (b[0] + ou, b[1] + ov, z), (b[0] - ou, b[1] - ov, z),
+               (a[0] - ou, a[1] - ov, z)], colour, None, 1)
+
+
 def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
-    """One bake on a tray: its golden side, its rounded top, and its marks (a roll's scores, a ring's hole, a yum
-    yum's twist, a bake's pastry lines)."""
-    r = min(w, dv) * (0.5 if shape in ('ring', 'disc') else 0.3)
-    outline = _round_rect(u, v, u + w, v + dv, r)
-    # ONE solid (Sam, 7 Dec: "pink and brown separate circles?"): the foot and the top outlines were drawn as two
-    # shapes, which part when seen from above at an angle; the bake is now the hull of both (its side, golden), its
-    # top laid on it, so a doughnut is one cake with icing on, never two discs.
+    """One bake on a tray as ONE solid (Sam, 7 Dec: "pink and brown separate circles?"): the hull of its foot and its
+    top in the bake's own colour, its top laid on it, then what names it, from Greggs' photos: a sausage roll's
+    slanted slashes and the pale meat at each end; a steak bake's pointed ends and slanted scores; a pink jammie's
+    white stripes; a ring doughnut's hole and sugar; a yum yum's plait and white glaze; a cookie's chocolate chunks."""
     pc = F.pc
-    qa = pc.poly3([F.W(a_, b_, z) for a_, b_ in outline])
-    qb = pc.poly3([F.W(a_, b_, z + ht) for a_, b_ in outline])
+    cu, cv = u + w / 2, v + dv / 2
+    if shape == 'bake':                                # a lozenge: the ends taper to a point
+        foot = [(u, cv), (u + w * 0.2, v), (u + w * 0.8, v), (u + w, cv), (u + w * 0.8, v + dv), (u + w * 0.2, v + dv)]
+    elif shape in ('ball', 'ring', 'disc'):
+        foot = [(cu + w / 2 * math.cos(t_ * math.pi / 8), cv + dv / 2 * math.sin(t_ * math.pi / 8)) for t_ in range(16)]
+    else:
+        foot = _round_rect(u, v, u + w, v + dv, min(w, dv) * 0.45)
+    if shape == 'ball':                                # a sphere's outline is a circle from anywhere: drawn so,
+        x, zz, d = F.W(cu, cv, z + ht / 2)             # pink, with white stripes slanting across it
+        cd = pc.cam_d(x, d)
+        if cd < 0.2:
+            return
+        X, Y = pc.P(x, zz, d)
+        r = w / 2 * pc.L.ppm(cd) / pc.k
+        p.ell(X, Y, r, r * 0.92, top, INK, 0.9)
+        cs, sn = math.cos(0.6), math.sin(0.6)          # stripes are chords of the circle, slanting 35 degrees
+        for k in range(-2, 3):
+            off = k * r * 0.34
+            half_ = math.sqrt(max(0.0, (r * 0.9) ** 2 - off ** 2))
+            mx, my = X - sn * off, Y + cs * off
+            ax, ay, bx, by = mx - cs * half_, my - sn * half_, mx + cs * half_, my + sn * half_
+            ox, oy = -sn * r * 0.05, cs * r * 0.05
+            p.poly([(ax + ox, ay + oy), (bx + ox, by + oy), (bx - ox, by - oy), (ax - ox, ay - oy)], (252, 242, 246), None, 1)
+        p.ell(X - r * 0.35, Y - r * 0.4, r * 0.18, r * 0.1, (250, 214, 228), None, 1)    # its shine
+        return
+    flat = shape in ('ring', 'disc')                   # pastries bulge: foot and top narrower than the middle
+    def ring_(f_):
+        return [(cu + (a_ - cu) * f_, cv + (b_ - cv) * f_) for a_, b_ in foot]
+    qa = pc.poly3([F.W(a_, b_, z) for a_, b_ in ring_(1.0 if flat else 0.88)])
+    qm = pc.poly3([F.W(a_, b_, z + ht * 0.45) for a_, b_ in foot])
+    topo = ring_(0.9 if flat else 0.74)
+    qb = pc.poly3([F.W(a_, b_, z + ht) for a_, b_ in topo])
     if not qa or not qb:
         return
-    p.poly(_hull(qa + qb), dk(col, 0.82), INK, 0.9)
-    if shape == 'ring':                                # dough top, then the icing ring inset on it
-        p.poly(qb, col, None, 0.9)
-        ice = _round_rect(u + w * 0.08, v + dv * 0.08, u + w * 0.92, v + dv * 0.92, min(w, dv) * 0.42)
-        F.poly(p, [(a_, b_, z + ht + 0.002) for a_, b_ in ice], top, INK, 0.7)
-    else:
-        p.poly(qb, top, None, 0.9)
-    if shape == 'roll':                                # the sausage showing at each end (what names it)
-        for (ua, ub) in ((u - 0.001, u + 0.022), (u + w - 0.022, u + w + 0.001)):
-            meat = _round_rect(ua, v + dv * 0.22, ub, v + dv * 0.78, 0.008, 2)
-            F.poly(p, [(a_, b_, z + ht * 0.55) for a_, b_ in meat], (176, 96, 78), INK, 0.8)
-        for k in range(3):
-            uu = u + w * (0.25 + 0.25 * k)
-            F.poly(p, [(uu - 0.006, v + dv * 0.25, z + ht + 0.001), (uu + 0.004, v + dv * 0.25, z + ht + 0.001),
-                       (uu + 0.012, v + dv * 0.75, z + ht + 0.001), (uu + 0.002, v + dv * 0.75, z + ht + 0.001)],
-                   dk(top, 0.72), None, 1)
+    p.poly(_hull(qa + (qm or []) + qb), dk(col, 0.86), INK, 0.9)
+    zt = z + ht + 0.001
+    p.poly(qb, top, None, 0.9)
+    if shape == 'roll':
+        for k in range(5):                             # slanted slashes along the top
+            uu = u + w * (0.16 + 0.17 * k)
+            _stripe(p, F, (uu, v + dv * 0.2), (uu + 0.012, v + dv * 0.8), zt, 0.004, dk(top, 0.72))
+        for ue in (u + 0.004, u + w - 0.004):          # the meat showing at each end
+            mid = pc.poly3([F.W(ue, cv + dv * 0.3 * math.cos(t_ * math.pi / 4), z + ht * 0.5 + ht * 0.3 * math.sin(t_ * math.pi / 4))
+                            for t_ in range(8)])
+            if mid:
+                p.poly(mid, (232, 196, 176), INK, 0.7)
+    elif shape == 'bake':
+        for k in range(5):
+            uu = u + w * (0.18 + 0.15 * k)
+            _stripe(p, F, (uu, v + dv * 0.15), (uu + 0.02, v + dv * 0.85), zt, 0.004, dk(top, 0.75))
     elif shape == 'ring':
-        hole = _round_rect(u + w * 0.38, v + dv * 0.38, u + w * 0.62, v + dv * 0.62, min(w, dv) * 0.12)
-        F.poly(p, [(a, b, z + ht + 0.001) for a, b in hole], dk(col, 0.7), INK, 0.8)
-    elif shape == 'twist':
-        for k in range(3):
-            uu = u + w * (0.2 + 0.3 * k)
-            F.poly(p, [(uu, v + 0.004, z + ht + 0.001), (uu + 0.012, v + 0.004, z + ht + 0.001),
-                       (uu + 0.03, v + dv - 0.004, z + ht + 0.001), (uu + 0.018, v + dv - 0.004, z + ht + 0.001)],
-                   dk(top, 0.8), None, 1)
-    elif shape == 'bake':                              # the steak bake's diagonal score lines, both ways
-        for k in range(3):
-            for sgn in (1, -1):
-                ua = u + w * (0.2 + 0.25 * k)
-                F.poly(p, [(ua, v + dv * 0.2, z + ht + 0.001), (ua + 0.005, v + dv * 0.2, z + ht + 0.001),
-                           (ua + 0.005 + sgn * 0.02, v + dv * 0.8, z + ht + 0.001), (ua + sgn * 0.02, v + dv * 0.8, z + ht + 0.001)],
-                       dk(top, 0.7), None, 1)
+        hole = [(cu + w * 0.14 * math.cos(t_ * math.pi / 6), cv + dv * 0.14 * math.sin(t_ * math.pi / 6)) for t_ in range(12)]
+        F.poly(p, [(a_, b_, zt) for a_, b_ in hole], (90, 70, 56), INK, 0.8)
+        rr = random.Random(int(u * 997 + v * 331))
+        for _ in range(6):                             # sugar
+            a_, r_ = rr.uniform(0, 6.28), rr.uniform(0.2, 0.42)
+            su, sv = cu + w * r_ * math.cos(a_), cv + dv * r_ * math.sin(a_)
+            _stripe(p, F, (su, sv), (su + 0.006, sv), zt, 0.005, (252, 248, 236))
+    elif shape == 'twist':                             # the plait's lobes, then the glaze zigzag
+        for k in range(4):
+            lu = u + w * (0.06 + 0.23 * k)
+            lobe = _round_rect(lu, v + dv * (0.1 if k % 2 else 0.25), lu + w * 0.22, v + dv * (0.75 if k % 2 else 0.9), dv * 0.25, 2)
+            F.poly(p, [(a_, b_, zt) for a_, b_ in lobe], dk(top, 0.9), INK, 0.6)
+        for k in range(6):
+            uu = u + w * (0.1 + 0.15 * k)
+            _stripe(p, F, (uu, v + dv * 0.15), (uu + w * 0.07, v + dv * 0.85), zt + 0.001, 0.004, (250, 246, 236))
     elif shape == 'disc':
-        rr = random.Random(int(u * 1000) + int(v * 777))      # chips scattered (critique r0 p2: three in a row
-        for k in range(5):                                        # read as a smiley face)
-            cu, cv = u + w * rr.uniform(0.2, 0.75), v + dv * rr.uniform(0.2, 0.75)
-            F.poly(p, [(cu, cv, z + ht + 0.001), (cu + 0.01, cv, z + ht + 0.001), (cu + 0.01, cv + 0.01, z + ht + 0.001),
-                       (cu, cv + 0.01, z + ht + 0.001)], (70, 44, 30), None, 1)
+        rr = random.Random(int(u * 1000) + int(v * 777))
+        for _ in range(5):
+            cu_, cv_ = u + w * rr.uniform(0.25, 0.7), v + dv * rr.uniform(0.25, 0.7)
+            F.poly(p, [(cu_, cv_, zt), (cu_ + 0.012, cv_, zt), (cu_ + 0.012, cv_ + 0.01, zt), (cu_, cv_ + 0.01, zt)],
+                   (72, 44, 30), None, 1)
 
 
 def _bakes(p, F, L, v0, v1, z, a, tier):
@@ -708,7 +745,7 @@ def chiller_items(a_or_piece, face=None):
 def _chiller_slots(L, V):
     """The products' places: (u0, u1, v front, shelf z, kind, index), shelf by shelf, left to right."""
     slots, k = [], 0
-    width = {'water': 0.075, 'drink': 0.075, 'sandwich': 0.13, 'baguette': 0.1, 'salad': 0.16}
+    width = {'water': 0.075, 'drink': 0.075, 'sandwich': 0.13, 'baguette': 0.08, 'salad': 0.16}
     for z, kind_ in CHILLER_SHELVES:
         w = width[kind_]
         n = max(1, int((L - 0.08) / (w + 0.02)))
@@ -783,6 +820,10 @@ def _product(p, F, kind_, u0, u1, v0, V, z, idx):
     distance, so a bottle seen from the fridge's side is still a whole bottle, the row overlapping like real stock.
     A second one stands behind each (drawn first)."""
     pc = F.pc
+    if kind_ == 'baguette':                            # lying on its side (Sam, 7 Dec): its length runs along the
+        for lvl in (0.0, 0.075):                       # shelf in true perspective, its height faces the lens; two high
+            _baguette(p, pc, F, u0, u1, v0 + 0.06, z + lvl, idx + int(lvl * 100))
+        return
     for dv in (0.14, 0.0):
         x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
         cd = pc.cam_d(x, d)
@@ -791,6 +832,34 @@ def _product(p, F, kind_, u0, u1, v0, V, z, idx):
         X, Y = pc.P(x, zz, d)
         k = pc.L.ppm(cd) / pc.k                        # local units per metre at this distance
         _card(p, kind_, X, Y, k, idx + (7 if dv else 0))
+
+
+def _baguette(p, pc, F, u0, u1, v, z, idx):
+    """A Greggs baguette in its clear wrap, lying on its side pointing into the fridge: a long loaf (golden crust, slashes, the filling at
+    its seam), a clear film round it with a shine, and the paper label band round its middle."""
+    ends = []                                          # pointing into the fridge (front end to back end), so
+    for vv in (v - 0.04, v + 0.4):                     # the seating side, looking along the shelves, sees its length
+        x, zz, d = F.W((u0 + u1) / 2, vv, z)
+        cd = pc.cam_d(x, d)
+        if cd < 0.2:
+            return
+        ends.append((pc.P(x, zz, d), pc.L.ppm(cd) / pc.k))
+    (A, ka), (B, kb) = ends
+
+    def band(t0, t1, h0, h1):                          # the loaf's side between fractions t0..t1, heights h0..h1 m
+        P0 = (A[0] + (B[0] - A[0]) * t0, A[1] + (B[1] - A[1]) * t0)
+        P1 = (A[0] + (B[0] - A[0]) * t1, A[1] + (B[1] - A[1]) * t1)
+        k0, k1 = ka + (kb - ka) * t0, ka + (kb - ka) * t1
+        return [(P0[0], P0[1] - h0 * k0), (P1[0], P1[1] - h0 * k1), (P1[0], P1[1] - h1 * k1), (P0[0], P0[1] - h1 * k0)]
+    loaf = band(0.02, 0.98, 0.004, 0.06)
+    p.poly(loaf, (214, 156, 82), INK, 1.0)
+    p.poly(band(0.06, 0.94, 0.026, 0.036), [(120, 170, 80), (230, 160, 150), (240, 210, 120)][idx % 3], None, 1)
+    for t_ in (0.2, 0.4, 0.6, 0.8):
+        p.poly(band(t_, t_ + 0.03, 0.042, 0.056), (176, 116, 56), None, 1)
+    p.poly(band(0.0, 1.0, 0.0, 0.068), None, (150, 170, 184), 1.0)              # the clear film
+    p.poly(band(0.1, 0.85, 0.058, 0.064), (244, 248, 252), None, 1)             # its shine
+    p.poly(band(0.42, 0.58, 0.0, 0.068), (244, 240, 230), INK, 0.8)             # the paper label band
+    p.poly(band(0.44, 0.56, 0.028, 0.04), GREGGS_BLUE, None, 1)
 
 
 def _card(p, kind_, X, Y, k, idx):
