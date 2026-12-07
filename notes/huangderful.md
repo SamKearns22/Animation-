@@ -128,3 +128,6 @@ Decisions made:
 - The satire template's flat world cannot carry the 3D swoop: the film keeps nvidia_swoop.py and offers the template's handles to the checks (said to Sam).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 33.4% of a week (2026-12-06)
+
+## Not kit (new files that are not reusable kit; tool-health-fix 1, 7 Dec)
+| not kit | huangderful_2d.py | this film's own 2D redesign test of shot 1 (Sam, 5 Dec); not reusable kit |

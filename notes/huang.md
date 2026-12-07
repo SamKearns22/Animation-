@@ -188,3 +188,6 @@
 | kit | notes/learn/hair-in-satire/lesson.md | what cartoonists do with hair and facial hair (chat 4) |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.69% of a week (2026-12-03)
+
+## Not kit (new files that are not reusable kit; tool-health-fix 1, 7 Dec)
+| not kit | parody_chorus.py | Huang-derful's own song layout (its three sung lines on the backing track); this film only |

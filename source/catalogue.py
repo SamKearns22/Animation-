@@ -41,6 +41,7 @@ tables (one line each below: section, name, how to draw it).
     stage_faults(FILM, STAGE)                                 rule 28's stop at the end of a build chat (handover end;
                                                               kittest catalogue_rows_before_build_ends)
 """
+import glob
 import os
 import re
 import subprocess
@@ -242,6 +243,9 @@ def new_builds(film, since=None, added=None, kinds=None, title=None):
                                  '--', 'source/', 'story/').split() if since] if since else []
     out = []
     stem = film.replace('-', '_')
+    other_films = {os.path.basename(n)[:-3].replace('-', '_') for n in glob.glob(os.path.join(root, 'notes', '*.md'))
+                   if os.path.isfile(os.path.join(root, 'source', os.path.basename(n)[:-3].replace('-', '_') + '.py'))}
+    other_films.discard(stem)
     for f in sorted(set(added)):
         base = os.path.basename(f)
         if f.startswith('story/'):
@@ -258,6 +262,10 @@ def new_builds(film, since=None, added=None, kinds=None, title=None):
             head = open(os.path.join(root, f), encoding='utf-8').read(1500)
         except OSError:
             continue
+        if re.match(r'(#![^\n]*\n)?\s*[rR]?("""|\'\'\')\s*PART OF ', head):
+            continue                                   # a part of a bigger file: it is listed under that file
+        if any(name == o or name.startswith(o + '_') for o in other_films):
+            continue                                   # another film's own code (huangderful.py is not huang's build)
         if name.startswith(stem + '_') or _names_film(head, film, title):
             out.append(('file', f))
     if kinds is None and since:                      # pieces in the places kit now that were not there at the start
@@ -277,10 +285,11 @@ def new_builds(film, since=None, added=None, kinds=None, title=None):
 def unlisted(film, text=None, notes=None, **kw):
     """The film's new builds no catalogue row names (by file path, file name or piece name), less those excused."""
     root = os.path.join(HERE, '..')
-    text = text if text is not None else open(CATALOGUE, encoding='utf-8').read()
-    store = os.path.join(root, 'store', 'guides', 'kit-catalogue-stored.md')
-    if os.path.exists(store) and text is None:
-        text += open(store, encoding='utf-8').read()
+    if text is None:                                   # tool-health-fix 1: the stored list was never read (the
+        text = open(CATALOGUE, encoding='utf-8').read()  # test ran after text was set)
+        store = os.path.join(root, 'store', 'guides', 'kit-catalogue-stored.md')
+        if os.path.exists(store):
+            text += open(store, encoding='utf-8').read()
     if notes is None:
         try:
             notes = open(os.path.join(root, 'notes', f'{film}.md'), encoding='utf-8').read()
@@ -302,9 +311,9 @@ def unlisted(film, text=None, notes=None, **kw):
 
 
 def stage_faults(film, stage, **kw):
-    """STOP lines for the handover at the end of a build stage: each new build with no catalogue row."""
-    if not film or (stage or '').strip().lower() not in BUILD_STAGES:
-        return []
+    """STOP lines for the handover at the end of any stage of a film: each new build with no catalogue row."""
+    if not film:          # tool-health-fix 1 (7 Dec): was the four build stages only, and 24 builds slipped through
+        return []         # chats that ended at other stages; now every stage of a film
     what = {'file': 'the file', 'story': 'the story file', 'piece': 'the places kit piece'}
     return [f'STOP: CATALOGUE: {what[k]} {n} is new since {film} began and has no row in guides/kit-catalogue.md '
             f'(rule 28): add one (what it is in plain words, where it lives, how to see it), or a notes row '

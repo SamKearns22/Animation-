@@ -196,6 +196,23 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
 | Frozen copies: a film keeps its own copy of new shared pieces; says which is shared, which the film's, and whether the shared one moved on | `source/frozen.py` freeze/status | Huang chat 2 (Sam's 6) |
 | Jensen Huang (NVIDIA): silver swept-back hair, half-rim glasses, broad grin, open leather jacket | `story/huang-people.txt`, facehouse CAST 'huang' | Sam: "good enough" 3 Dec (cast v4) |
 
+**Added 7 Dec (tool-health-fix 1: built since 25 Nov, had no row):**
+- **A leap onto someone:** `source/pounce.py` (any leap, pounce or attack by an animal or a person: the path, the
+  push-off, the landing ON the target, never past them) and `source/attack.py` (the leap and the victim's fall drawn
+  as one piece a film calls). Built for Open Wounds (brexit-is-done), note 13. Its kit tests are in the proposals set.
+- **Heads clear of TikTok's buttons:** `source/appsafe.py` (every person's head stays out of the app's own buttons
+  and tabs on the phone screen; Disgraced note N2, Huw hidden by the buttons). Pre-flight runs it.
+- **Every picture clipping-checked before Sam sees it:** `source/clipstamp.py` (rule 99, 5 Dec; the send guard
+  refuses a picture or clip with no clean clipping record).
+- **Drawn frames kept between chats:** `source/framestore.py` (DWP'd chat 14, 4 Dec: animatic frames saved so a new
+  chat does not redraw them).
+- **Old sides of the people kit for finished films:** `source/people_before.py` (tool audit chat 4, 3 Dec: a finished
+  film redraws exactly as it was; new films never touch it).
+- **Hair seen from every side:** `source/hairsheet.py` (the kit's men's cuts at 0, 45, 90, 135, 180 degrees on one
+  sheet; `python3 source/hairsheet.py OUT.png [style ...] [--beard]`). Huang-derful note 59.
+- **One hat size through a film:** `source/hat_size.py` (one size for a hat across every shot and every maker of it;
+  Huang-derful note 57, the Santa hat). Reuse for any worn prop drawn by more than one piece of code.
+
 ## Passed the critique (filed by `critique.py record` on a clean pass: reuse as KNOWN)
 | thing | what it is | film, round, pass, date | where it is drawn |
 |---|---|---|---|

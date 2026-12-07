@@ -1759,10 +1759,27 @@ def catalogue_rows_before_build_ends():
     plan = C.stage_faults('patriots5', 'plan', text=before, notes='', **kw)
     want = ('shoulder_tower', 'moonbeam', 'patriots5-places.txt')
     caught = all(any(w in f for f in was) for w in want)
-    ok = caught and not is_ and not any('moonbeam' in f for f in excused) and not plan and not C.faults()
+    ok = caught and not is_ and not any('moonbeam' in f for f in excused) and bool(plan) and not C.faults()   # plan stops too (tool-health-fix 1, 7 Dec)
     return ok, f'this morning: {len(was)} stops (shoulder tower, cell, pieces caught: {caught}); now: {len(is_)}; ' \
         f'excused row honoured: {not any("moonbeam" in f for f in excused)}; plan chat stopped: {bool(plan)}; ' \
         f'row files missing: {len(C.faults())}'
+
+
+@test
+def kit_list_every_stage():
+    """Tool-health-fix 1 (Sam, 7 Dec; his first pick): 24 builds made since 25 Nov had no kit list row, because the stop
+    fired only at the four build stages and the stored list was never read. Real cases: Open Wounds' pounce and attack,
+    Disgraced's TikTok-button check, Huang-derful's hat size; now listed, and a build with no row stops a chat ending
+    at ANY stage; a part of a bigger file and another film's own code are not counted."""
+    import catalogue as C
+    kw = dict(since='2026-11-25', added=['source/pounce.py', 'source/sitting_b.py', 'source/huangderful.py'], kinds=[])
+    stops = C.stage_faults('brexit-is-done', 'final', text='', notes='', **kw)
+    huang = C.unlisted('huang', text='', notes='', since='2026-11-25', added=['source/huangderful.py'], kinds=[])
+    now = sum(len(C.unlisted(f)) for f in ('brexit-is-done', 'disgraced', 'dwpd', 'huang', 'huangderful'))
+    bad = ([f'final stage not stopped: {stops}'] if not any('pounce' in x for x in stops) else []) + \
+          ([f'a part counted: {stops}'] if any('sitting_b' in x for x in stops) else []) + \
+          ([f'another film\'s file counted: {huang}'] if huang else []) + ([f'{now} builds still unlisted'] if now else [])
+    return not bad, '; '.join(bad) or 'stop at every stage; parts and other films\' files not counted; the five films all listed'
 
 
 # ------------------------------------------------------------------------------------------------ tool-health-fix (7 Dec)
