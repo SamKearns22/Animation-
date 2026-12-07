@@ -29,3 +29,5 @@
 2026-12-04T12:02+00:00	places_from_a_description	green	tool audit		01J1JB7XhsVaYAg382iyJpxz	passed again (was known)
 2026-12-05T22:00+00:00	far_shoulder_one_line_weight	green	right-first-time		01GznaAUFkrMfmeJAzbKjzH6	passed again (was known)
 2026-12-06T18:01+00:00	open_collar_from_the_side	green	right-first-time		01GznaASFPxkxCZrvA4B5Gqu	passed again (was known)
+2026-12-07T15:24+00:00	checks_follow_the_drawing	known	Patriots 5 record	2026-12-14	01GznaAThY7GHnTtDKSE6tb3	fails the same on the main line before coplifting chat 5's changes (checked with the old places.py and cover.py)
+2026-12-07T15:24+00:00	set_piece_parts_in_order	known	container setup	2026-12-14	01GznaAThY7GHnTtDKSE6tb3	this container lacks the soundfile Python library; not a code fault
