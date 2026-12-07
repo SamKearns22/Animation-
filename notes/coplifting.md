@@ -9,7 +9,8 @@
 - **Sam's notes round 2 (07 Dec), done:** each bake redrawn from Greggs' own photo (references/coplifting/bakes/: sausage roll, steak bake, pink jammie, yum yum): bulging solids, pink jammie a striped ball (screen circle), ring doughnut sugared; baguettes lie on their side in clear film pointing into the fridge (places_shop._baguette). No Greggs chiller photo found (the one found was generic, deleted): baguettes follow Sam's words.
 - **Round 3 (07 Dec), done:** Sam's baguette photo (references/coplifting/bakes/greggs-baguettes-sam.jpg): wire baskets of round-ended wrapped baguettes lying along the shelf, dark price tags (places_shop._basket, _baguette). Sam asked "What are these?" of sausage rolls and steak bakes: a top drawn smaller than its base read as two pieces (a mistake): top now 95% of the base, one solid.
 - **Round 4 (07 Dec), done:** Sam: steak bakes and sausage rolls "don't look like the items": now lofted shaded solids (places_shop._pastry): roll a round orange-glazed log with slashes, pale flaky sides, meat ends, spaced on the tray; bake a wide puffed pillow pinched at the ends, scores. Sam: "continue the work in a separate chat" (opened at the end of chat 4).
-- **Needs Sam:** his word on the shop picture (fifth version).
+- **Round 5 (07 Dec), done:** Sam ("Great" on the pastries) then: seating-side bakes in the wrong order (far doughnuts over near ones: rows drawn back to front for the counter side only; a mistake): places_shop._bakes now sorts every bake far to near from the lens; ring holes larger.
+- **Needs Sam:** his word on the shop picture (sixth version).
 - **Next:** Sam's notes on the shop, then source/coplifting.py from satire_template (scene with the cast in the two views; people depths in the places file), the shot board.
 - **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log) and the freeze/* branches: not merged, on purpose.

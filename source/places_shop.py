@@ -460,7 +460,7 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
             uu = u + w * (0.18 + 0.15 * k)
             _stripe(p, F, (uu, v + dv * 0.15), (uu + 0.02, v + dv * 0.85), zt, 0.004, dk(top, 0.75))
     elif shape == 'ring':
-        hole = [(cu + w * 0.14 * math.cos(t_ * math.pi / 6), cv + dv * 0.14 * math.sin(t_ * math.pi / 6)) for t_ in range(12)]
+        hole = [(cu + w * 0.19 * math.cos(t_ * math.pi / 6), cv + dv * 0.19 * math.sin(t_ * math.pi / 6)) for t_ in range(12)]
         F.poly(p, [(a_, b_, zt) for a_, b_ in hole], (90, 70, 56), INK, 0.8)
         rr = random.Random(int(u * 997 + v * 331))
         for _ in range(6):                             # sugar
@@ -593,12 +593,17 @@ def _bakes(p, F, L, v0, v1, z, a, tier):
             dp_draw = dp
         else:
             dp_draw = None
-        for r in range(rows - 1, -1, -1):
+        bw, bd = (tw - 0.06) / per - 0.014, dp_draw or (v1 - v0 - 0.04) / rows - 0.014
+        todo = []
+        for r in range(rows):
             vv = v0 + 0.02 + r * (v1 - v0 - 0.04) / rows
             for j in range(per):
                 u = k * tw + 0.03 + j * (tw - 0.06) / per
-                _bake(p, F, shape, col, top, u, vv, (tw - 0.06) / per - 0.014,
-                      dp_draw or (v1 - v0 - 0.04) / rows - 0.014, z + 0.004, ht)
+                todo.append((F.dist(u + bw / 2, vv + bd / 2, z), u, vv))
+        # far to near FROM THIS LENS (Sam, 7 Dec: on the seating side the far doughnuts lay over the near ones: the
+        # rows were drawn back to front as the counter side sees them, and the seating side looks the other way)
+        for _, u, vv in sorted(todo, key=lambda q: -q[0]):
+            _bake(p, F, shape, col, top, u, vv, bw, bd, z + 0.004, ht)
 
 
 @kind('back counter', params={'colour': 'c', 'top': 'c', 'face': 's', 'doors': 'n'},
