@@ -2189,6 +2189,33 @@
      "5 S3 P2: the right-wall fridge is a thin blue canopy with shelves, not an open-front fridge with drinks and sandwich stock.",
      "1 O5 P4: small black boxes sit on the counter edge with no contact, and the till slab tilts. The tray at the right edge appears to hang in air over the counter "
     ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "moves",
+    "date": "2026-12-07",
+    "hunt": 1,
+    "faults": 14,
+    "cant_tell": 2,
+    "open": [
+     "1-5 P7: robber's lower body - only one grey leg and one shoe show, thin and stiff; the other leg is missing, so legs are not the same length and weight is uncle",
+     "1-5 P1: bag for life - hangs from a hand at hip level but sits on the counter rail line with no visible grip; in 4 the bag sits apart from his hand.",
+     "2 P3: robber's reaching arm - one long straight thin tube from shoulder to shelf, no elbow, no bend.",
+     "2 P5: reaching arm - starts at the chest edge, not in one line out of the shoulder.",
+     "2 O5: no red bottle in his hand at the top shelf; the brief says his hand is closed on it, so the hand grips nothing.",
+     "3 A1 P2: bottle is held at shoulder height beside the shelf, not carried down toward the bag; the beat \"carrying down\" does not read.",
+     "4 P11: head droops forward at hip height with no neck; it is small against the body and reads as a hunched blob, not \"bent from the hips\".",
+     "4-5 O3: salad box is not nameable at phone size - a few pixels of green/white on the bag, not a clear box; in 4 no box is in his hand on the low shelf.",
+     "5 P12: mouth is open with no line of speech.",
+     "1-5 P2: robber's face shows no feeling; the officer's face is out of frame, so \"police ignore him\" has no acting.",
+     "1-5 O1: officer's vest sign is cut to \"CE\"; the word POLICE does not read.",
+     "1-5 O4: officer is huge and cropped against the tiny robber; his arm, thicker than the robber's whole body, dominates the frame.",
+     "1-5 P3: officer's arm - thick sleeve bends out sideways with a ball hand on the rail; the arm has no clear shoulder join (P5 too).",
+     "6 P8: officers face the lens as a pair, and the robber is a speck; he cannot be read behind them at phone size.",
+     "1-6 P14: eyes are too small to judge; a full-size face crop would show it.",
+     "1-6 P4: no reference beside any panel; a face crop beside the cast sheet would show hair and beard."
+    ]
    }
   ],
   "lines": {
@@ -2201,19 +2228,19 @@
     "false": 0
    },
    "P1": {
-    "faults": 8,
+    "faults": 9,
     "false": 0
    },
    "O3": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "A1": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P3": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "O2": {
@@ -2225,7 +2252,7 @@
     "false": 0
    },
    "O1": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "S5": {
@@ -2233,7 +2260,7 @@
     "false": 0
    },
    "O5": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P4": {
@@ -2245,7 +2272,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "S6": {
@@ -2253,12 +2280,48 @@
     "false": 0
    },
    "P2": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "O4": {
+    "faults": 2,
+    "false": 0
+   },
+   "P7": {
     "faults": 1,
     "false": 0
+   },
+   "P11": {
+    "faults": 1,
+    "false": 0
+   },
+   "P12": {
+    "faults": 1,
+    "false": 0
+   },
+   "P8": {
+    "faults": 1,
+    "false": 0
+   },
+   "12": {
+    "faults": 0,
+    "false": 1
+   },
+   "13": {
+    "faults": 0,
+    "false": 1
+   },
+   "15": {
+    "faults": 0,
+    "false": 1
+   },
+   "6": {
+    "faults": 0,
+    "false": 1
+   },
+   "7": {
+    "faults": 0,
+    "false": 1
    }
   }
  },

@@ -105,3 +105,43 @@ look.md for panel 1 said "stands by shelves", which missed that he is not reachi
 2. Robber's legs and clothing are dull grey against a grey floor and fridge. Suggested line: the main actor stands out in colour from the set behind him.
 3. Officer's arm is a huge black shape that dominates panels 1-5. Suggested line: a foreground arm is not larger than the action behind it.
 
+== critique, round 1 pass 2 (2026-12-07): 14 fault(s), 2 can't tell
+-- look.md --
+1: Bearded officer in yellow vest "CE" sign, arm out; grey-haired man in black, green bag, shelves.
+2: Same; grey-haired man reaches arm up to top shelf; officer's arm still out.
+3: Man holds red bottle by shelf, green bag below; officer unchanged, vest reads "CE".
+4: Man bends low, grey head down at lower shelf by green bag; officer unchanged.
+5: Man upright again, mouth open, green bag with item on top; officer unchanged.
+6: Two officers, vests "POLICE", behind counter; "GREGGS" sign, pink doughnuts, pastries; tiny man, green bag, right.
+-- result.md --
+## Faults
+FAULT P7 [1-5]: robber's lower body - only one grey leg and one shoe show, thin and stiff; the other leg is missing, so legs are not the same length and weight is unclear.
+FAULT P1 [1-5]: bag for life - hangs from a hand at hip level but sits on the counter rail line with no visible grip; in 4 the bag sits apart from his hand.
+FAULT P3 [2]: robber's reaching arm - one long straight thin tube from shoulder to shelf, no elbow, no bend.
+FAULT P5 [2]: reaching arm - starts at the chest edge, not in one line out of the shoulder.
+FAULT O5 [2]: no red bottle in his hand at the top shelf; the brief says his hand is closed on it, so the hand grips nothing.
+FAULT A1 P2 [3]: bottle is held at shoulder height beside the shelf, not carried down toward the bag; the beat "carrying down" does not read.
+FAULT P11 [4]: head droops forward at hip height with no neck; it is small against the body and reads as a hunched blob, not "bent from the hips".
+FAULT O3 [4-5]: salad box is not nameable at phone size - a few pixels of green/white on the bag, not a clear box; in 4 no box is in his hand on the low shelf.
+FAULT P12 [5]: mouth is open with no line of speech.
+FAULT P2 [1-5]: robber's face shows no feeling; the officer's face is out of frame, so "police ignore him" has no acting.
+FAULT O1 [1-5]: officer's vest sign is cut to "CE"; the word POLICE does not read.
+FAULT O4 [1-5]: officer is huge and cropped against the tiny robber; his arm, thicker than the robber's whole body, dominates the frame.
+FAULT P3 [1-5]: officer's arm - thick sleeve bends out sideways with a ball hand on the rail; the arm has no clear shoulder join (P5 too).
+FAULT P8 [6]: officers face the lens as a pair, and the robber is a speck; he cannot be read behind them at phone size.
+CAN'T TELL P14 [1-6]: eyes are too small to judge; a full-size face crop would show it.
+CAN'T TELL P4 [1-6]: no reference beside any panel; a face crop beside the cast sheet would show hair and beard.
+CAN'T TELL A4 [1-6]: no Hook Text frame given; a frame with the box laid on would show it.
+
+## Checked
+1-6
+
+## Cold look
+Look.md named the bottle, bag, doughnuts and signs correctly. Missed: the shelf items in 4-5 (I called them "item"), no neck in 4, and the single leg. I read the vest as "CE", which is the fault itself; in 6 I did not name the counter glass line cutting the officers.
+
+## Not on the list
+1. Counter rail passes in front of the officer's hand and the bag the same way in every panel: suggested line: rail and glass cut no hand or face.
+2. Fridge shelf food all tiny stripes: suggested line: stock reads as food at phone size.
+3. Same officer pose in 1-5: suggested line: a body not in the beat still shows a breath or glance.
+4. Panel 6 size jump from the crop: suggested line: wide and close panels keep one scale of people.
+
