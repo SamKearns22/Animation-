@@ -496,77 +496,77 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 2.29,
+   "cost": 3.68,
    "src": "estimate",
    "sid": "session_01GznaAS9osKbLpGpCGnFSAz",
-   "steps": 93,
-   "hist_k": 295,
+   "steps": 118,
+   "hist_k": 347,
    "kinds": {
-    "film-file search": 2.1,
-    "tool search": 20.5,
-    "page.py": 1.3,
-    "renders": 5.4,
-    "pictures": 3.7,
-    "app tools (chats, files sent)": 1.2,
-    "small shell commands (listing, moving, copying)": 0.6,
-    "reading kit code": 0.3,
-    "edit results": 12.3,
-    "running checks and tools": 2.5,
-    "reading notes": 0.2,
-    "helper results": 0.2,
-    "Claude's words (thinking and writing)": 37.3,
-    "start-up reading": 8.5,
-    "messages and reminders": 3.9
+    "film-file search": 1.3,
+    "tool search": 14.0,
+    "page.py": 0.9,
+    "renders": 6.3,
+    "pictures": 3.5,
+    "app tools (chats, files sent)": 1.8,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "reading kit code": 0.2,
+    "edit results": 7.6,
+    "running checks and tools": 1.9,
+    "reading notes": 0.1,
+    "helper results": 0.1,
+    "Claude's words (thinking and writing)": 33.6,
+    "messages and reminders": 20.8,
+    "start-up reading": 7.3
    },
    "calls": {
     "film-file search": 3,
-    "tool search": 50,
+    "tool search": 55,
     "whole-file .py read": 0,
     "page.py": 3,
     "routine": 0,
-    "renders": 5,
-    "pictures": 16,
-    "other": 18
+    "renders": 10,
+    "pictures": 22,
+    "other": 26
    },
    "split": {
-    "usd": 8.1116,
-    "total": 8.1116,
+    "usd": 13.182,
+    "total": 13.182,
     "floor_k": 54,
     "blocks": {
-     "Claude's words": 36.4,
-     "carried history": 26.7,
-     "new writes": 23.8,
-     "start-up floor": 13.1
+     "new writes": 38.8,
+     "Claude's words": 26.6,
+     "carried history": 25.0,
+     "start-up floor": 9.6
     },
     "origins": {
-     "Claude's words": 57.5,
-     "start-up floor": 13.1,
-     "result: tool search": 12.4,
-     "messages and reminders": 6.0,
-     "result: pictures": 5.2,
-     "Claude's edits": 3.1,
-     "result: page.py": 1.5,
-     "result: other": 0.8,
+     "Claude's words": 44.1,
+     "messages and reminders": 27.3,
+     "start-up floor": 9.6,
+     "result: tool search": 9.0,
+     "result: pictures": 4.8,
+     "Claude's edits": 2.3,
+     "result: other": 1.6,
+     "result: page.py": 1.1,
      "result: film-file search": 0.3
     },
     "named": {
-     "thinking": 26.8,
-     "writing code": 23.7,
-     "start-up reading (rules, tools, first files)": 13.1,
-     "looking at pictures": 5.2,
-     "reading kit code": 5.0,
-     "messages to Sam": 4.4,
-     "commands": 4.3,
-     "our hooks (start-up, checks after each step)": 4.1,
-     "reading notes": 3.7,
-     "start-up and handover tools": 2.3,
-     "the app's notices and reminders": 1.7,
-     "reading guides": 1.7,
-     "running checks and tools": 1.6,
-     "writing notes": 1.2,
-     "app tools (chats, files sent)": 0.7,
-     "helper and chat prompts": 0.2,
-     "background-job notices": 0.2
+     "the app's notices and reminders": 23.5,
+     "writing code": 19.6,
+     "thinking": 19.0,
+     "start-up reading (rules, tools, first files)": 9.6,
+     "looking at pictures": 4.8,
+     "reading kit code": 3.7,
+     "our hooks (start-up, checks after each step)": 3.5,
+     "commands": 3.5,
+     "messages to Sam": 3.4,
+     "reading notes": 2.7,
+     "start-up and handover tools": 1.6,
+     "app tools (chats, files sent)": 1.5,
+     "reading guides": 1.2,
+     "running checks and tools": 1.1,
+     "writing notes": 0.8,
+     "background-job notices": 0.2,
+     "helper and chat prompts": 0.1
     },
     "leftover": 0.0
    },
@@ -578,85 +578,85 @@
      [
       "source/places.py",
       9.0,
-      0.1844
+      0.2183
      ],
      [
       "notes/coplifting.md",
       3.7,
-      0.0869
+      0.1009
      ],
      [
       "source/places_rooms.py",
       2.7,
-      0.0517
+      0.0618
      ],
      [
       "guides/satire.md",
       1.9,
-      0.046
-     ],
-     [
-      "story/disgraced-places.txt",
-      2.0,
-      0.0448
+      0.0534
      ],
      [
       "story/patriots5-places.txt",
       2.0,
-      0.0447
+      0.0523
+     ],
+     [
+      "story/disgraced-places.txt",
+      2.0,
+      0.0522
      ],
      [
       "/home/user/Animation-/references/coplifting/shop/greggs-counter-flemingate.jpg",
       1.6,
-      0.0335
+      0.0396
      ],
      [
       "guides/job-packs.md",
       1.5,
-      0.0335
+      0.0393
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.033
+      0.039
      ],
      [
       "source/body.py",
       1.4,
-      0.027
+      0.0322
      ],
      [
       "source/places_outside.py",
       0.8,
-      0.0153
+      0.0183
      ],
      [
       "source/benchmark.py",
       0.6,
-      0.013
+      0.0153
      ],
      [
       "source/setparts.py",
       0.4,
-      0.0072
+      0.0087
      ],
      [
       "/home/user/Animation-/references/coplifting/shop/greggs-looking-out.jpg",
       0.2,
-      0.0036
+      0.0042
      ],
      [
       "/home/user/Animation-/references/coplifting/shop/greggs-guardian.jpg",
       0.2,
-      0.0036
+      0.0042
      ],
      [
       "/home/user/Animation-/references/coplifting/shop/greggs-eco.jpg",
       0.2,
-      0.0036
+      0.0042
      ]
     ],
-    "base_pct": 11.2
+    "base_pct": 8.7
    },
    "search": {
     "show": 3,
@@ -666,7 +666,7 @@
      "after show": 2
     },
     "other": {
-     "other": 8,
+     "other": 11,
      "shared:handover.py": 1,
      "guides": 3,
      "film notes": 5,
@@ -680,7 +680,7 @@
      "shared:places_shop.py": 7,
      "shared:critique.py": 4,
      "shared:kitsaved.py": 3,
-     "shared:clipstamp.py": 2
+     "shared:clipstamp.py": 4
     },
     "ticked": 0,
     "edited film code": true,
@@ -1161,6 +1161,51 @@
       "python3 -c \" import sys; sys.path.insert(0,'source') import places, house_look f",
       "",
       31
+     ],
+     [
+      95,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      89
+     ],
+     [
+      96,
+      "other",
+      "other",
+      "",
+      "git merge -q --no-edit FETCH_HEAD 2>&1|tail -1; git log --oneline -1",
+      "",
+      110
+     ],
+     [
+      110,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py notes/coplifting.md",
+      "python3 source/clipstamp.py none animations/coplifting/greggs-shop.jpg \"two empt",
+      "",
+      31
+     ],
+     [
+      116,
+      "other",
+      "shared:clipstamp.py",
+      "source/fonts/DejaVuSans-Bold.ttf source/clipstamp.py notes/coplifting.md",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import places, house_look f",
+      "",
+      31
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "git log --oneline -2; git status --short | head -3; git fetch -q origin claude/c",
+      "",
+      300
      ]
     ]
    },
