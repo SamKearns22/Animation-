@@ -102,7 +102,7 @@ def turn_in(view, facing):
 def frame(view, stand=None, t=None):
     s = _setup()
     B, V, PL, P, D = s['B'], s['V'], s['PL'], s['P'], s['D']
-    stand = stand or {w: STAND[w] for w in IN_VIEW[view]}
+    stand = {w: STAND[w] for w in IN_VIEW[view]} if stand is None else stand   # {} = nobody (the empty room)
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     L = PL.LevelCam.of(D, view)
@@ -168,10 +168,10 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     j = CAST.pose(sp, st['fill'], 'L', yaw)
     if not T['grab'] <= t < T['crazy']:
         return sp, j, None
-    j['lean'] = st['lean']
+    j['lean'], j['bob'] = st['lean'], st['bob']     # bob: the knee dip for the low shelf (feet stay on the floor)
     V.arm_to(j, 'L', _GR.bag_hand(st), 'down', 'fist')
     where, val, shape = _GR.hand(st)
-    placed = _TC.Placed(sx, sole_y, k, yaw, lean=st['lean'], name='the robber')
+    placed = _TC.Placed(sx, sole_y, k, yaw, lean=st['lean'], bob=st['bob'], name='the robber')
     touch = None
     if where in ('item', 'from'):
         g = _GR.GRABS[st['i']][0]

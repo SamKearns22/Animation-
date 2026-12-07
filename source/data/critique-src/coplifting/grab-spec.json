@@ -1,0 +1,66 @@
+{
+ "round": 11,
+ "stage": "notes",
+ "panels": [
+  {
+   "t": 45.9,
+   "crop": null,
+   "is": "Shot 17 of a vertical phone cartoon, flat house style (circle hands are the house style). Seen from behind the shop counter of a Greggs bakery: two police officers in yellow vests stand at the front (officer 1, white, rotund, nearest; officer 2, bearded Middle Eastern, a step behind to the right) and pay no notice while, at the far left, a pale man in his fifties in a faded black hoodie (the robber) robs the product fridge: his near hand holds a green bag for life up and open, his far hand reaches up into the top shelf of drink bottles and grabs one.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 46.3,
+   "crop": null,
+   "is": "Shot 17 of a vertical phone cartoon, flat house style (circle hands are the house style). Seen from behind the shop counter of a Greggs bakery: two police officers in yellow vests stand at the front (officer 1, white, rotund, nearest; officer 2, bearded Middle Eastern, a step behind to the right) and pay no notice while, at the far left, a pale man in his fifties in a faded black hoodie (the robber) robs the product fridge: his near hand holds a green bag for life up and open, his far hand has yanked a bottle back and shoves it down into the bag with a flat hand.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 50.15,
+   "crop": null,
+   "is": "Shot 17 of a vertical phone cartoon, flat house style (circle hands are the house style). Seen from behind the shop counter of a Greggs bakery: two police officers in yellow vests stand at the front (officer 1, white, rotund, nearest; officer 2, bearded Middle Eastern, a step behind to the right) and pay no notice while, at the far left, a pale man in his fifties in a faded black hoodie (the robber) robs the product fridge: his near hand holds a green bag for life up and open, his far hand reaches the low salad shelf: he bends his knees and drops down to it, a small tip forward.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 45.9,
+   "crop": [
+    0,
+    780,
+    300,
+    1380
+   ],
+   "is": "Close-up at full size, same moment: the robber alone, his far hand up on a drink bottle on the top shelf; the slot it came from is now empty.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 50.15,
+   "crop": [
+    0,
+    780,
+    300,
+    1380
+   ],
+   "is": "Close-up at full size, same moment: the robber alone, knees bent, dropping to the low salad shelf, the bag held at his side.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  }
+ ]
+}

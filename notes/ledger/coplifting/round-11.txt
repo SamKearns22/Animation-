@@ -1,0 +1,31 @@
+== critique, round 11 pass 1 (2026-12-07): 9 fault(s), 1 can't tell
+-- look.md --
+1: Shop interior, GREGGS sign; police officer talking, bearded colleague behind, shopper far left; vest says POLICE.
+2: Same shot, officer mouth round and open, arms out; GREGGS sign, POLICE vest, shopper at left.
+3: Officer smiling, hands on belt; bearded colleague behind; GREGGS sign, POLICE vest; shopper far left.
+4: Grey-haired man in dark jacket reaches up to fridge shelf, holds green bag; dark yellow-edged figure foreground.
+5: Same man turns, head lowered, green bag low; fridge shelves, dark yellow-edged figure foreground right.
+-- result.md --
+## Faults
+FAULT A1 P1 [2, 3]: far left - the robbery does not read. The robber is tiny and half hidden behind the officer. I read him as a shopper. The bag is not clearly held up and open, and no bottle grab, shove into the bag, or knee-bend drop shows.
+FAULT A1 P1 [4, 5]: the bag hangs closed at hip height, not held up and open. On 4 the raised hand shows no bottle and no empty slot, and the fist does not clearly grip anything. On 5 the knees are not bent and the figure is not dropping to the low salad shelf. It reads as a lean.
+FAULT P2 [1, 2, 3]: officer 1 faces the lens with mouth open or smiling. The brief says both officers pay no notice. Neither officer looks toward the robbery or shows being oblivious.
+FAULT P11 [1, 2, 3]: officer 1 has no neck. The oversized head sits straight on the vest block. Officer 1's head is also much bigger than the references show, and the body is a flat trapezoid with no belly.
+FAULT P5 [1, 2, 3]: officer 1's black sleeves start as stepped blocks at the top corners of the vest, not out of a shoulder in one line.
+FAULT P3 [3]: officer 1's arms are bent into hard angles with thick forearms. They look rubbery and different in width from panels 1-2.
+FAULT P7 [1, 2, 3]: officer 1's legs are grey slabs cut off by the counter edge, with no feet. The legs are grey where the reference has dark trousers.
+FAULT A2 [4, 5]: a dark figure with a yellow edge fills the lower right foreground. The brief says the robber is alone.
+FAULT P11 [4, 5]: the robber's head sits on the hood with no visible neck. His face is stubbled in profile, and the reference robber looks cleaner.
+CAN'T TELL P1 [1]: whether the far hand touches a bottle. A full-size crop of the far left would show it.
+
+## Checked
+1-5
+
+## Cold look
+I named "a shopper" at the far left, not a robber. The brief wants a robber stealing from the fridge, and the picture did not carry that. I never saw an open bag, a bottle, or the drop. I wrote that the officer was "talking", so I missed that the officers should be ignoring the robbery. I called the foreground figure on 4 and 5 "dark yellow-edged" without knowing it was a person.
+
+## Not on the list
+- Foreground figures covering a close-up that should be the subject alone. Suggested line: a close-up shows only its named subject, with nothing in front of it.
+- Key action too small at phone size. Suggested line: the main action fills enough of a vertical frame to read without zooming.
+- Officer 1 looking at the camera in a shot where he should be oblivious. Suggested line: gaze direction matches the narrative awareness of each character.
+
