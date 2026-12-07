@@ -20,3 +20,6 @@ What are these?
 ### 2026-12-07T14:44:30
 Continue the work in a seperate chat. In this chat, rework the steak beak and sausage rolls as they don't look like the items in question.
 
+### 2026-12-07T14:51:31
+Great. Look at the layout of the bakes of the the seating side and ensure they are correct in terms of perspective.
+
