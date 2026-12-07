@@ -299,11 +299,12 @@ def plan_hands(st):
     if task in ('check', 'fetch'):
         sp = S.oven_spots(oven, st['door'])
         shut = S.oven_spots(oven, 0.0)['handle']
-        if u < 0.3:
-            hands['R'] = ('rest', shut, _span(u, 0.0, 0.3), u >= 0.3)
+        if u < 0.3:                                  # the door with her left hand: the oven is on her left
+            hands['L'] = ('rest', shut, _span(u, 0.0, 0.3), u >= 0.3)
+            st['lean'] = _door_lean(1.0) * _span(u, 0.0, 0.3)
         elif u < 0.7:
-            hands['R'] = (sp['handle'], sp['handle'], 1.0, True)
-            st['lean'] = -4.0 * _span(u, 0.3, 0.5)
+            hands['L'] = (sp['handle'], sp['handle'], 1.0, True)
+            st['lean'] = _door_lean(1.0 - _span(u, 0.3, 0.7))
         slide = 0.0
         if task == 'check':
             slide = HALF * (_span(u, 0.95, 1.25) - _span(u, 1.75, 2.05))
@@ -323,7 +324,7 @@ def plan_hands(st):
             rims = _tray_pts(tr[0], tr[1], tr[2], tr[3], 'rims')
             for sd in 'LR':
                 if u < 0.95:
-                    hands[sd] = ('rest' if sd == 'L' else S.oven_spots(oven, 1.0)['handle'], corners[sd],
+                    hands[sd] = ('rest' if sd == 'R' else S.oven_spots(oven, 1.0)['handle'], corners[sd],
                                  _span(u, 0.7, 0.95), u >= 0.95)
                 elif task == 'fetch' and 1.4 <= u < 1.6:
                     w = _span(u, 1.4, 1.6)
@@ -335,26 +336,29 @@ def plan_hands(st):
             if task == 'fetch':
                 st['lean'] -= 6.0 * _span(u, 1.6, 1.95)
         if task == 'check' and u >= 2.05:
-            back = _tray_pts(*_oven_tray(st, 0.0), 'corners')['L']
-            hands['L'] = (back, 'rest', _span(u, 2.05, 2.3), False)
+            back = _tray_pts(*_oven_tray(st, 0.0), 'corners')['R']
+            hands['R'] = (back, 'rest', _span(u, 2.05, 2.3), False)
             flat = S.oven_spots(oven, st['door'])['handle']
             if u < 2.3:
-                hands['R'] = ('rest', S.oven_spots(oven, 1.0)['handle'], _span(u, 2.05, 2.3), u >= 2.3)
+                hands['L'] = (_tray_pts(*_oven_tray(st, 0.0), 'corners')['L'], S.oven_spots(oven, 1.0)['handle'],
+                              _span(u, 2.05, 2.3), u >= 2.3)
             elif u < 2.7:
-                hands['R'] = (flat, flat, 1.0, True)
+                hands['L'] = (flat, flat, 1.0, True)
             else:
-                hands['R'] = (S.oven_spots(oven, 0.0)['handle'], 'rest', _span(u, 2.7, 2.95), False)
-            st['lean'] = 25.0 - 10.0 * _span(u, 2.05, 2.3) - 15.0 * _span(u, 2.7, 2.95)
+                hands['L'] = (S.oven_spots(oven, 0.0)['handle'], 'rest', _span(u, 2.7, 2.95), False)
+            st['lean'] = (25.0 * (1 - _span(u, 2.05, 2.3)) if u < 2.3 else _door_lean(_span(u, 2.3, 2.7)) if u < 2.7
+                          else _door_lean(1.0) * (1 - _span(u, 2.7, 2.95)))
     elif task == 'shut':
         sp = S.oven_spots(oven, st['door'])
         flat = S.oven_spots(oven, 1.0)['handle']
         if u < 0.25:
-            hands['R'] = ('rest', flat, _span(u, 0.0, 0.25), u >= 0.25)
+            hands['L'] = ('rest', flat, _span(u, 0.0, 0.25), u >= 0.25)
         elif u < 0.65:
-            hands['R'] = (sp['handle'], sp['handle'], 1.0, True)
+            hands['L'] = (sp['handle'], sp['handle'], 1.0, True)
         else:
-            hands['R'] = (S.oven_spots(oven, 0.0)['handle'], 'rest', _span(u, 0.65, 0.85), False)
-        st['lean'] = 15.0 * _span(u, 0.25, 0.5) * (1 - _span(u, 0.65, 0.85))
+            hands['L'] = (S.oven_spots(oven, 0.0)['handle'], 'rest', _span(u, 0.65, 0.85), False)
+        st['lean'] = (0.0 if u < 0.25 else _door_lean(_span(u, 0.25, 0.65)) if u < 0.65
+                      else _door_lean(1.0) * (1 - _span(u, 0.65, 0.85)))
     elif task == 'set':
         c = _carried(dict(st, facing=180.0))
         w = _span(u, 0.0, 0.45)
@@ -427,6 +431,13 @@ def plan_hands(st):
     return hands
 
 
+def _door_lean(shut):
+    """Her lean while her hand is on the oven door's handle, `shut` 0 (flat) to 1 (closed): upright while the
+    handle swings up past her chest (leaning in there folded her elbow: the arm guard), in only at the top, where
+    the closed handle is just past her standing reach."""
+    return 15.0 * max(0.0, (shut - 0.5) / 0.5)
+
+
 def _holding(st):
     """Standing still with the tray in her hands: after a fetch, before she sets off."""
     t0 = st['seg'][0]
@@ -448,7 +459,9 @@ def pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         j = MV.gait(sp, st['walk'], 'brisk', stride=PACE / MV.GAITS['brisk']['sps'] / unit)
     else:
         j = V.standing(sp)
-    hands = plan_hands(st)
+    # plan_hands names her hands as she has them (her right towards +x when her back is to camera A); the people kit
+    # draws its 'R' arm on our right when facing us, so on our LEFT from behind: its sides are hers swapped
+    hands = {('R' if sd == 'L' else 'L'): v for sd, v in plan_hands(st).items()}
     j['lean'] = j.get('lean', 0.0) + st['lean']
     placed = TC.Placed(sx, sole_y, k, yaw, lean=j['lean'], bob=j.get('bob', 0.0), name='the employee')
     ctx = _Ctx(view, L, placed, cd, unit)

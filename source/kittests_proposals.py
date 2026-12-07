@@ -458,6 +458,37 @@ def touching_lands_on_things():
 
 
 @test
+def touching_lands_from_behind():
+    """Coplifting chat 8: the employee, her back to camera A, reached the tray with both hands and each landed on the
+    MIRROR spot (6-7 hand widths off; the check stopped the frame): Placed.body flipped the picture for a person seen
+    straight from behind, while the kit draws the back view unflipped. Seen from behind (180 and -180) and from in
+    front, a hand sent to a point left or right of the body lands on it."""
+    import touching as TC
+    import people
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    sp = dict(people.install(dict(people.load('huangderful')))['huang'])
+    cam = B.Cam(1.0, 540, 960)
+    bad = []
+    for yaw in (180.0, -180.0, 0.0):
+        for side, dx in (('R', -150), ('L', 150), ('R', 150), ('L', -150)):
+            pl = TC.Placed(450, 1000, 0.4, yaw, 0.0, 1.0, 120, 0, name='test')
+            j = V.standing(sp)
+            pt = pl.screen(dx, 300)
+            try:
+                TC.reach(j, side, pl, pt, 'fist', 'down', 60.0)
+                pl.pts = V.person(Image.new('RGBA', (900, 1100), (0, 0, 0, 0)), cam, pl.fx, pl.fy - 928 * pl.sr,
+                                  pl.sr, sp, 0.0, yaw, j)
+                TC.check(pl, side, pt, 'the spot')
+            except TC.TouchFault as e:
+                bad.append(f'yaw {yaw:.0f}, {side} hand to {"right" if dx > 0 else "left"}: {e}')
+    return not bad, '; '.join(bad[:3]) or 'hands land on their spots from behind and in front'
+
+
+@test
 def touching_two_hands_apart_and_side():
     """Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Wounds 27): two hands sent to one
     target are staggered, not mirrored on one dot (a pose with both on one dot is refused); a contact on the wrong side

@@ -116,7 +116,8 @@ class Placed:
         lens than the body's middle: the inverse of views.project for the drawn view."""
         X, Y = self.units(sx, sy)
         deg, mirror = V.snap(self.yaw)
-        X *= -1 if mirror else 1
+        X *= -1 if mirror and deg not in (0, 180) else 1    # the kit draws front and back unmirrored (Coplifting
+        # chat 8: with her back to us, snap's mirror flag for 180 sent every hand of the employee to its mirror spot)
         a = math.radians(deg)
         x = X * math.cos(a) - depth * math.sin(a)
         z = X * math.sin(a) + depth * math.cos(a)
