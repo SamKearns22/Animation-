@@ -165,7 +165,7 @@ Read this again before every message that asks me to decide something. (Sam, 19 
   Personally as I need to see it in motion to make any judgement, delete from standard filmmaking practice." And,
   correcting my first reading: "Not what I said. Sometimes images are useful. The contact sheet you sent was not and I
   don't need to see that particular thing." So: no contact sheet (a grid of a clip's drawings) is ever sent to Sam, and
-  no plan, job pack or handover names one as a step. Other pictures for Sam stay as before; movement he judges in a clip.
+  no plan, job pack or handover names one as a step. Every other picture or clip for Sam stays exactly as before (no new rule about videos).
   (I cannot play video, so to look at a clip myself I still open its drawings: my own looking, never sent.)
 
 ### Rules are permanent
