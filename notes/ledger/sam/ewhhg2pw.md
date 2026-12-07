@@ -6,3 +6,6 @@ Why are our most advanced tools for your visual understanding of the film's elem
 ### 2026-12-07T21:44:01
 All wrong. I refer to the colour visual tool and the glow tool, both of which you successfully used in previous complex shots. I asked for them to become standard tools in Grand Theft Autism and DWP'd. What happened?
 
+### 2026-12-07T21:49:56
+I want a tool that allows you to understand the movements of people and objects so that you can 'see' the problems in your movement shots before I have to tell you about them. The glow tool seemed to fix the arm problem and the other colour tool helped with the complicated Jason shot. Design a permanent tool that can use the outline of ambitious and complicated shots (such as the robber shot we are working on) and render them into something you can 'see', understand and monitor. It can be based on either prior seeing experiment, or something new, it just needs to work from this film and all films onwards so you aren't building complex and expensive animation in the dark.
+
