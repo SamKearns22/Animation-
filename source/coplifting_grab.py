@@ -26,13 +26,18 @@ from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + 
 # What he takes, in order: built and checked by plan_grabs() (each must show on screen at that moment and be within
 # his reach: Sam, 7 Dec: "the bottle that he picks up just suddenly appears in his hand. It's not one of the objects
 # that's before him"). (chiller index, lean forward in degrees for its shelf.)
-GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (45, 0.0), (21, 38.0), (32, 0.0), (1263, 8.0), (44, 0.0), (35, 0.0),
-         (1262, 8.0), (47, 0.0), (31, 0.0), (20, 38.0), (34, 0.0), (1254, 8.0), (42, 0.0), (30, 0.0), (1253, 8.0),
-         (19, 38.0), (1252, 8.0)]   # plan_grabs(), chat 10: whole slots, camera B at eye level; every one seen and in reach
+GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (45, 0.0), (32, 0.0), (1263, 8.0), (44, 0.0), (35, 0.0), (1262, 8.0),
+         (47, 0.0), (31, 0.0), (20, 14.0), (34, 0.0), (1254, 8.0), (1253, 8.0), (19, 14.0), (41, 0.0), (1252, 8.0),
+         (1261, 8.0), (49, 0.0)]   # plan_grabs(), chat 11: at least SHARE of each product's own picture shows, in reach
 WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 262, 47, 31, 20, 43, 34,
         BAG_LOAF + 254, 42, 30, BAG_LOAF + 253, 19, 41, 29, BAG_LOAF + 252, 22, 40, 28, BAG_LOAF + 261, 49, 36,
         BAG_LOAF + 260, 18, 39, 50, BAG_LOAF + 251, 48, 37, BAG_LOAF + 250, 51]   # front slots: each take empties one (taken)
-LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 38.0, 'water': 45.0}
+LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 14.0, 'water': 14.0}
+# chat 11 (looked: at 38 degrees from the hips his head left the picture's left edge on the low shelf, and the folded
+# body read as a bent tube): the low shelf is reached by bending the KNEES. DIP: the body drops this much (person
+# units, 928 = his height to the soles; the feet stay on the floor, the knees bend: views' `bob`), on the same
+# curve as the lean; the hips tip only LEAN.
+DIP = {'salad': 190.0, 'water': 190.0}
 BACK_LUNGE = 0.0                  # (chat 10: a whole slot is taken at once, so no reach to the one behind)
 MAX_BEND = 42.0                   # degrees from the hips at most (only the low salad shelf needs it)
 LUNGE = 4.0                       # every reach throws his weight in a little (Sam: "really forceful grabbing");
@@ -87,9 +92,9 @@ def taken(g):
 
 def at(t, t0, t1):
     """What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab under
-    way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1)."""
+    way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1, bob=the knee dip in person units)."""
     starts = times(t0, t1)
-    gone, held, cur, u, fill, lean, pushed, jolt = [], None, None, 0.0, FILL0, 0.0, False, 0.0
+    gone, held, cur, u, fill, lean, pushed, jolt, bob = [], None, None, 0.0, FILL0, 0.0, False, 0.0, 0.0
     for i, s in enumerate(starts):
         g, ln = GRABS[i]
         if t < s:
@@ -105,10 +110,11 @@ def at(t, t0, t1):
                 held = g
                 pushed = u >= YANK
             full = min(MAX_BEND, ln + LUNGE)
-            lean = full * _snap(u / REACH) if u < GRIP else full * (1 - _ease((u - GRIP) / (YANK - GRIP)))
+            w = _snap(u / REACH) if u < GRIP else 1 - _ease((u - GRIP) / (YANK - GRIP))
+            lean, bob = full * w, DIP.get(kind_of(g), 0.0) * w
             if YANK <= u < CYCLE:
                 jolt = math.sin(math.pi * min(1.0, (u - YANK) / (CYCLE - YANK)))
-    return dict(gone=gone, held=held, pushed=pushed, i=cur, u=u, fill=min(1.0, fill), lean=lean, jolt=jolt)
+    return dict(gone=gone, held=held, pushed=pushed, i=cur, u=u, fill=min(1.0, fill), lean=lean, jolt=jolt, bob=bob)
 
 
 def chiller_gone(state):
@@ -194,17 +200,27 @@ def card_prop(g, under_palm=False, side='R'):
 
 def plan_grabs(view='side_b'):
     """Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
-    and that the eye sees go: the full picture, his hand back over the bag (the end of the yank), with and without
-    this take, must differ by at least SEEN dots (chat 10: the old test looked at the START of the grab, before his
-    arm moved, so a bottle hidden behind him, or one whose twin stood behind it, passed). Whether a seen take is big
-    enough on a phone is Sam's call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's.
-    Prints each verdict; returns the list."""
+    and that the eye sees go. Chat 11 (Sam, 7 Dec: "use the glow tool ... or the colour-seeing tool ... to see and
+    understand our complicated shots, first time"): at the end of the yank (his hand back over the bag) the product's
+    OWN picture is the change its take makes in the empty room (nobody drawn); what shows is the change it makes with
+    everyone drawn; a take counts only when at least SHARE of its own picture shows. (Chat 10 counted changed dots, so a
+    slot half behind his head or the bag passed on a sliver.) Whether a seen take is big enough on a phone is Sam's
+    call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's. Prints each verdict; returns
+    the list."""
     import numpy as np
     import coplifting as C
     import touching as TC
     keep, real = [], C._GR.chiller_gone
     t0, t1 = C.T['grab'], C.T['crazy']
     n = int((t1 - t0) // CYCLE)
+
+    def look(stand, gone, tl):
+        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in gone)
+        try:
+            return np.asarray(C.frame(view, stand, tl).convert('RGB')).astype(int)
+        finally:
+            C._GR.chiller_gone = real
+
     for g in WANT:
         if len(keep) >= n:
             break
@@ -217,25 +233,21 @@ def plan_grabs(view='side_b'):
             print(f'  {g} ({kind_of(g)}): out of reach: {e}')
             continue
         tl = ts + YANK                            # his hand back over the bag, the product in his fist
-        st = at(ts, t0, t1)                       # the shelf just before this take
+        before = at(ts, t0, t1)['gone']           # the shelf just before this take
         stand = {w: p for w, p in C.stand_at(tl).items() if w in C.IN_VIEW[view]}
-
-        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'])
-        a = np.asarray(C.frame(view, stand, tl)).astype(int)
-        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'] + taken(g))
-        b = np.asarray(C.frame(view, stand, tl)).astype(int)
-        C._GR.chiller_gone = real
-        seen = int((np.abs(a - b).sum(2) > 30).sum())
-        if seen < SEEN:
-            print(f'  {g} ({kind_of(g)}): hidden ({seen} dots show)')
+        own = (np.abs(look({}, before, tl) - look({}, before + taken(g), tl)).sum(2) > 30)
+        seen = own & (np.abs(look(stand, before, tl) - look(stand, before + taken(g), tl)).sum(2) > 30)
+        share = seen.sum() / own.sum() if own.any() else 0.0
+        if share < SHARE:
+            print(f'  {g} ({kind_of(g)}): hidden ({share:.0%} of its {int(own.sum())} dots show)')
             continue
-        print(f'  {g} ({kind_of(g)}): ok, {seen} dots show')
+        print(f'  {g} ({kind_of(g)}): ok, {share:.0%} of its {int(own.sum())} dots show')
         keep = trial
     GRABS[:] = keep                               # (no buttons check here: Sam, chat 10, "we moved him already ...
     return keep                                   # Right First Time and not implement useless checks")
 
 
-SEEN = 60                         # dots that must change when a take leaves the shelf (a hidden one changes ~0)
+SHARE = 0.6                       # the part of a product's own picture that must show as it goes ("most": half is not)
 
 
 def rehearse(out, t0=44.4, t1=48.6, frames=None):
@@ -250,7 +262,8 @@ def rehearse(out, t0=44.4, t1=48.6, frames=None):
     hc = HC.Writer(os.path.basename(out))           # the body check, every person, every drawing
     frames = frames or os.path.splitext(out)[0] + '-frames'
     os.makedirs(frames, exist_ok=True)
-    box = (30, 960 - 360, 30 + 405, 960 + 360)                    # 405 x 720 round him (at the left now): 9 x 16
+    box = (0, 740, 405, 1460)        # 405 x 720 round him, 9 x 16 (chat 11: camera B moved in chat 10; his drawn box
+                                     # is x 54-194, y 844-1358 at full size, measured with seeing.py whereis)
     n0, n1 = int(round(t0 * 12)), int(round(t1 * 12))
     for n in range(n0, n1):
         t = n / 12
