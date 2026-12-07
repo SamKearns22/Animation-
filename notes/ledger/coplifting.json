@@ -1288,15 +1288,117 @@
   },
   {
    "date": "2026-12-07",
-   "chat": "5215094c",
-   "model": "opus",
-   "stage": "moves",
+   "chat": "1a8qLsBu",
    "round": null,
-   "cost": 2.46,
-   "notes": 4,
-   "repeats": [
-    "the bottle appeared from nowhere | a check that a taken product changes the picture (now kittest piece_setting_changes_over_time and plan_grabs)"
-   ]
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaARcwyuUVZa1a8qLsBu",
+   "src": "app",
+   "usd": 7.01,
+   "cost": 1.92,
+   "stage": "moves",
+   "account": "A",
+   "model": "opus",
+   "steps": 153,
+   "hist_k": 264,
+   "kinds": {
+    "film-file search": 8.5,
+    "tool search": 20.8,
+    "whole-file .py read": 0.7,
+    "page.py": 1.5,
+    "renders": 2.0,
+    "pictures": 4.3,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "edit results": 1.2,
+    "running checks and tools": 2.6,
+    "app tools (chats, files sent)": 0.4,
+    "helper results": 0.3,
+    "reading notes": 0.1,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 34.9,
+    "start-up reading": 14.1,
+    "messages and reminders": 7.6
+   },
+   "calls": {
+    "film-file search": 23,
+    "tool search": 81,
+    "whole-file .py read": 1,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 10,
+    "pictures": 16,
+    "other": 17
+   },
+   "split": {
+    "usd": 8.5311,
+    "total": 8.5311,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 34.4,
+     "Claude's words": 26.6,
+     "new writes": 19.6,
+     "start-up floor": 19.4
+    },
+    "origins": {
+     "Claude's words": 47.9,
+     "start-up floor": 19.4,
+     "result: tool search": 11.3,
+     "messages and reminders": 10.4,
+     "result: film-file search": 4.8,
+     "result: pictures": 4.2,
+     "result: page.py": 1.0,
+     "result: other": 0.5,
+     "Claude's edits": 0.4,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 19.4,
+     "thinking": 19.2,
+     "writing code": 15.3,
+     "commands": 9.9,
+     "our hooks (start-up, checks after each step)": 6.8,
+     "reading kit code": 6.5,
+     "looking at pictures": 4.2,
+     "reading film code": 3.4,
+     "the app's notices and reminders": 2.7,
+     "start-up and handover tools": 2.4,
+     "running checks and tools": 2.3,
+     "messages to Sam": 2.1,
+     "writing notes": 1.5,
+     "reading notes": 1.5,
+     "background-job notices": 0.9,
+     "reading guides": 0.5,
+     "renders": 0.5,
+     "helper and chat prompts": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "app tools (chats, files sent)": 0.2,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 14,
+    "work_pct": 0.15,
+    "reads": [
+     [
+      "source/kittests_drawing.py",
+      1.4,
+      0.0488
+     ],
+     [
+      "source/kittests.py",
+      1.2,
+      0.041
+     ],
+     [
+      "source/posegallery.py",
+      0.4,
+      0.0117
+     ]
+    ],
+    "base_pct": 17.5
+   }
   }
  ],
  "checks": {},
@@ -1410,10 +1512,6 @@
   {
    "date": "2026-12-07",
    "spent": 14.02
-  },
-  {
-   "date": "2026-12-07",
-   "spent": 15.67
   }
  ],
  "critique": {
