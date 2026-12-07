@@ -2523,11 +2523,32 @@
      "1-6 P14: robber's eyes are a few pixels; a full-size face crop would show it.",
      "1-6 P4: no reference tiles; the cast sheet would show hair and colouring."
     ]
+   },
+   {
+    "round": 8,
+    "pass": 1,
+    "stage": "moves",
+    "date": "2026-12-07",
+    "hunt": 1,
+    "faults": 8,
+    "cant_tell": 2,
+    "open": [
+     "1 A1 P1: coffee machine area - no paper cup anywhere in the employee's hands or on the counter; the lifted-cup action is not drawn, she just stands with her bac",
+     "2 A1 P1: holding oven, left - the glass door is not pulled down flat; the oven is closed and full of trays, and her left arm is not shown doing anything.",
+     "3 A1 P1 P6: employee - she stands with an arm raised towards the oven, but no tray of sausage rolls slides out and no two hands hold anything.",
+     "4 A1 P1 P8: employee - she is turned sideways but not walking; no tray in both hands, and one arm reaches towards the manager instead. The oven door is not down",
+     "5 A1 P1: employee - no tray, nothing lowered onto the counter; she stands still beside the manager, and her back view does not show a worktop.",
+     "1,4-5 P10: employee and manager - the employee's body is drawn into the manager's shoulder and side, so they merge into one shape instead of one standing behind",
+     "2-5 P12 P2: manager's mouth - open, round or grinning in panels where the brief gives her no words; in 3 it reads as surprise, not the calm of the beat. Mouth s",
+     "1-5 A2 P4: employee's hair - the reference has a bun or ponytail that rises above the head; ours is a tall narrow braid column that reads as a different style, ",
+     "3 P3: employee's raised arm - hand and elbow are hidden by the oven, so the bend cannot be judged. A full-size crop of that arm would show it.",
+     "2-5 M2: timing - the strips and times were not given, only single frames. A frame strip would show it."
+    ]
    }
   ],
   "lines": {
    "A2": {
-    "faults": 4,
+    "faults": 5,
     "false": 0
    },
    "S3": {
@@ -2535,7 +2556,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 11,
+    "faults": 16,
     "false": 0
    },
    "O3": {
@@ -2543,7 +2564,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 3,
+    "faults": 8,
     "false": 0
    },
    "P3": {
@@ -2571,7 +2592,7 @@
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "S1": {
@@ -2587,7 +2608,7 @@
     "false": 0
    },
    "P2": {
-    "faults": 6,
+    "faults": 7,
     "false": 0
    },
    "O4": {
@@ -2603,11 +2624,11 @@
     "false": 0
    },
    "P12": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P8": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "12": {
@@ -2633,6 +2654,14 @@
    "2": {
     "faults": 0,
     "false": 1
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P10": {
+    "faults": 1,
+    "false": 0
    }
   }
  },

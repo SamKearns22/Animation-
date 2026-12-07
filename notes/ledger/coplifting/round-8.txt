@@ -1,0 +1,33 @@
+== critique, round 8 pass 1 (2026-12-07): 8 fault(s), 2 can't tell
+-- look.md --
+1: Blonde bakery worker, mouth open, beside a dark-haired braided colleague facing away; signs Bakes HOT, Coffee TASTY, Breakfast READY, GREGGS.
+2: Braided worker facing away at left, blonde worker mouth open at right; "Every coffee is freshly ground", GREGGS.
+3: Braided worker reaching toward oven at left, blonde worker mouth round surprised; HOT, TASTY, READY, GREGGS signs.
+4: Braided worker turned sideways, arm toward blonde worker who smiles; "Every coffee is freshly ground", GREGGS.
+5: Closer view: blonde worker mouth open, braided colleague back turned beside her; Bakes HOT, Coffee TASTY, Breakfast READY, GREGGS.
+-- result.md --
+## Faults
+FAULT A1 P1 [1]: coffee machine area - no paper cup anywhere in the employee's hands or on the counter; the lifted-cup action is not drawn, she just stands with her back to us.
+FAULT A1 P1 [2]: holding oven, left - the glass door is not pulled down flat; the oven is closed and full of trays, and her left arm is not shown doing anything.
+FAULT A1 P1 P6 [3]: employee - she stands with an arm raised towards the oven, but no tray of sausage rolls slides out and no two hands hold anything.
+FAULT A1 P1 P8 [4]: employee - she is turned sideways but not walking; no tray in both hands, and one arm reaches towards the manager instead. The oven door is not down behind her.
+FAULT A1 P1 [5]: employee - no tray, nothing lowered onto the counter; she stands still beside the manager, and her back view does not show a worktop.
+FAULT P10 [1, 4, 5]: employee and manager - the employee's body is drawn into the manager's shoulder and side, so they merge into one shape instead of one standing behind the other.
+FAULT P12 P2 [2, 3, 4, 5]: manager's mouth - open, round or grinning in panels where the brief gives her no words; in 3 it reads as surprise, not the calm of the beat. Mouth should close between lines.
+FAULT A2 P4 [1-5]: employee's hair - the reference has a bun or ponytail that rises above the head; ours is a tall narrow braid column that reads as a different style, and her skin and head look smaller and darker than the reference face.
+CAN'T TELL P3 [3]: employee's raised arm - hand and elbow are hidden by the oven, so the bend cannot be judged. A full-size crop of that arm would show it.
+CAN'T TELL M2 [2-5]: timing - the strips and times were not given, only single frames. A frame strip would show it.
+
+## Checked
+1-5
+
+## Cold look
+look.md named the manager and the braided colleague correctly, and the signs. It missed that no cup and no tray appear in any panel, and that the oven door is closed in 2. It also read panel 4 as an arm held out towards the manager, which is a wrong reading of what should be a tray carried. I read panel 3 as reaching, not sliding a tray, so the brief's action was not named.
+
+## Not on the list
+- Oven colour: the brief says a black cabinet, ours is a glowing orange-fronted unit. Suggested line: set pieces match the brief's colours and materials.
+- Employee height: she looks shorter than the manager in 4 and 5, though the reference has her only 3 cm shorter. Suggested line: relative heights match the reference sheet in the same panel.
+- Shot 6 frames show nearly the same pose in 2 to 5. Suggested line: each panel differs visibly from the one before.
+- Ceiling cameras and signs are cropped at the frame edge. Suggested line: nothing cut half-way at the border draws the eye.
+- The manager never looks at the employee or at the customer. Suggested line: gaze points at a named target on every beat.
+

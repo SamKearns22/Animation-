@@ -1,0 +1,11 @@
+{
+ "round": 8,
+ "stage": "moves",
+ "panels": [
+  {"t": 5.1, "is": "Shot 2, the counter seen from the shop floor. The manager (blonde, front) speaks. Behind her, the young black employee (back to us) works at the coffee machine: she has just lifted a finished paper cup out from under the spout and is moving it to set it down on the counter at her left. Flat cartoon house style; circle hands are the house style. No voices yet.", "parts": "APM", "refs": ["source/data/critique-src/coplifting/cast.jpg"], "closeups": false},
+  {"t": 13.75, "is": "Shot 6, same view. The employee (back to us) stands back from the holding oven (black cabinet, left) and has pulled its glass door down flat with her left hand.", "parts": "APM", "refs": ["source/data/critique-src/coplifting/cast.jpg"], "closeups": false},
+  {"t": 14.4, "is": "Shot 6. The employee leans into the holding oven and slides the top tray of sausage rolls out towards her with both hands.", "parts": "APM", "refs": ["source/data/critique-src/coplifting/cast.jpg"], "closeups": false},
+  {"t": 15.6, "is": "Shot 6. The employee walks briskly to the right, side-on, carrying the tray of sausage rolls in both hands in front of her; the oven door is still down behind her.", "parts": "APM", "refs": ["source/data/critique-src/coplifting/cast.jpg"], "closeups": false},
+  {"t": 16.4, "is": "Shot 6. Back to us again at the worktop, she lowers the tray onto the counter in front of her.", "parts": "APM", "refs": ["source/data/critique-src/coplifting/cast.jpg"], "closeups": false}
+ ]
+}
