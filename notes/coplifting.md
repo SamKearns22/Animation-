@@ -6,6 +6,7 @@
 - **RESUMED (7 Dec 10:35):** the helper tools are mended (16 of 16 working; notes/tool-health-fix.md). Sam: "Once the fixes are done, switch back to the film."
 - **Done (chat 2, 07 Dec):** the acting list (below; sent to Sam). The two hairstyles learned as solid 3D haircuts (hair3d: a tail and a bun on a pulled-back cut; `cut NAME` on the people file's hair line; kittest tied_hair_solid); three versions each sent: renders/coplifting/manager-ponytail-3-versions.png, employee-braided-bun-3-versions.png.
 - **Sam's picks (07 Dec):** "2 on both": the manager's ponytail 2 (longer and fuller, hair3d pony_low_2) and the employee's bun 2 (high on top, braid_bun_2); set in story/coplifting-people.txt. Tied hair is now a proven method (methods.py hair_tied).
+- **Sam's Y (07 Dec):** both women's body shapes right as drawn (references/coplifting/*-build.json).
 - **Needs Sam:** nothing.
 - **Next:** Opus high: the cast picture (Build pack, rule 89 critique): the two officers (police uniform), the robber (hood down, short thinning grey-brown hair, grey stubble), Greggs uniforms, bag for life.
 - **Read:** guides/job-packs.md Build.
