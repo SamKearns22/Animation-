@@ -27,13 +27,13 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-07 woUZpPfZ (plan): 43 steps, history 118k at the end; Claude's words (thinking and writing) 30.2%, start-up reading 26.6%, tool search 22.3%, renders 14.9%, messages and reminders 3.3%, app tools (chats, files sent) 1.3%, small shell commands (listing, moving, copying) 0.9%, reading chat records 0.3%, tool lookups 0.1%
-- 2026-12-07 rTWFt11L (learn): 108 steps, history 252k at the end; Claude's words (thinking and writing) 35.1%, tool search 29.5%, start-up reading 13.2%, renders 7.6%, messages and reminders 5.8%, pictures 4.5%, film-file search 1.8%, page.py 1.6%, reading notes 0.6%, app tools (chats, files sent) 0.2%, reading chat records 0.1%
+- 2026-12-07 rTWFt11L (learn): 128 steps, history 262k at the end; Claude's words (thinking and writing) 35.8%, tool search 28.3%, start-up reading 13.8%, renders 6.6%, messages and reminders 6.6%, pictures 4.5%, film-file search 1.6%, page.py 1.4%, reading notes 0.7%, app tools (chats, files sent) 0.5%, small shell commands (listing, moving, copying) 0.2%, reading chat records 0.1%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-07 woUZpPfZ (plan): start-up floor 36.6%, Claude's words 28.9%, new writes 22.6%, carried history 12%. Biggest origins: Claude's words 41.6%, start-up floor 36.6%, result: tool search 14.3%. Leftover 0%
-- 2026-12-07 rTWFt11L (learn): carried history 31%, Claude's words 27.7%, new writes 23.4%, start-up floor 17.9%. Biggest origins: Claude's words 47.4%, result: tool search 20.3%, start-up floor 17.9%. Leftover 0%
+- 2026-12-07 rTWFt11L (learn): carried history 35.7%, Claude's words 25.4%, new writes 21%, start-up floor 17.8%. Biggest origins: Claude's words 46.4%, result: tool search 20.3%, start-up floor 17.8%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 46% of the film (1.18% of a week over 2 chats: start 1.11, re-learning 0.07; 0.59% a chat; step-1 context re-read is 17% of a chat on average); checked against the app on 2 chats: measured 2.46% vs app 2.56% (-4%). Over 0.5% a chat: a warm handover goes to Sam through the proposal route.
+A new chat's start and re-learning cost 46% of the film (1.19% of a week over 2 chats: start 1.11, re-learning 0.08; 0.59% a chat; step-1 context re-read is 17% of a chat on average); checked against the app on 2 chats: measured 2.78% vs app 2.56% (+8%). Over 0.5% a chat: a warm handover goes to Sam through the proposal route.
 - 2026-12-07 woUZpPfZ: step-1 context 53k; first real work at step 36 (0.55% of a week); read before it: notes/_template.md 2k, guides/satire.md 2k, guides/job-packs.md 1.8k, guides/film-quality-rules.md 1.8k, source/people.py 1.5k, notes/ledger/sam/wouzppfz.md 1.2k
 - 2026-12-07 rTWFt11L: step-1 context 54k; first real work at step 39 (0.56% of a week); read before it: source/hair3d.py 6.2k, guides/acting-set.md 3.6k, source/people.py 3.1k, source/facehouse_c.py 2k, source/bob3d.py 1.9k, source/people_turned.py 1.6k

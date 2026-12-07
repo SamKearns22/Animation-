@@ -165,71 +165,75 @@
    "stage": "learn",
    "account": "A",
    "model": "opus",
-   "steps": 108,
-   "hist_k": 252,
+   "steps": 128,
+   "hist_k": 262,
    "kinds": {
-    "film-file search": 1.8,
-    "tool search": 29.5,
-    "page.py": 1.6,
-    "renders": 7.6,
+    "film-file search": 1.6,
+    "tool search": 28.3,
+    "page.py": 1.4,
+    "renders": 6.6,
     "pictures": 4.5,
-    "reading notes": 0.6,
-    "app tools (chats, files sent)": 0.2,
+    "reading notes": 0.7,
+    "app tools (chats, files sent)": 0.5,
     "reading chat records": 0.1,
-    "Claude's words (thinking and writing)": 35.1,
-    "start-up reading": 13.2,
-    "messages and reminders": 5.8
+    "small shell commands (listing, moving, copying)": 0.2,
+    "Claude's words (thinking and writing)": 35.8,
+    "start-up reading": 13.8,
+    "messages and reminders": 6.6
    },
    "calls": {
     "film-file search": 4,
-    "tool search": 71,
+    "tool search": 80,
     "whole-file .py read": 0,
     "page.py": 2,
     "routine": 0,
     "renders": 11,
     "pictures": 15,
-    "other": 5
+    "other": 12
    },
    "split": {
-    "usd": 6.7467,
-    "total": 6.7467,
+    "usd": 7.8939,
+    "total": 7.8939,
     "floor_k": 54,
     "blocks": {
-     "carried history": 31.0,
-     "Claude's words": 27.7,
-     "new writes": 23.4,
-     "start-up floor": 17.9
+     "carried history": 35.7,
+     "Claude's words": 25.4,
+     "new writes": 21.0,
+     "start-up floor": 17.8
     },
     "origins": {
-     "Claude's words": 47.4,
+     "Claude's words": 46.4,
      "result: tool search": 20.3,
-     "start-up floor": 17.9,
-     "messages and reminders": 7.9,
-     "result: pictures": 5.1,
-     "result: other": 0.8,
+     "start-up floor": 17.8,
+     "messages and reminders": 8.6,
+     "result: pictures": 5.4,
+     "result: other": 0.9,
      "result: renders": 0.2,
      "result: page.py": 0.2,
      "result: film-file search": 0.1
     },
     "named": {
-     "thinking": 19.8,
-     "start-up reading (rules, tools, first files)": 17.9,
-     "writing code": 16.2,
+     "thinking": 18.7,
+     "start-up reading (rules, tools, first files)": 17.8,
+     "writing code": 15.5,
      "reading kit code": 9.9,
-     "commands": 7.3,
-     "our hooks (start-up, checks after each step)": 5.5,
-     "looking at pictures": 5.1,
-     "reading notes": 5.1,
-     "writing notes": 3.2,
+     "commands": 7.5,
+     "our hooks (start-up, checks after each step)": 5.9,
+     "looking at pictures": 5.4,
+     "reading notes": 5.0,
+     "writing notes": 3.3,
+     "the app's notices and reminders": 2.7,
      "start-up and handover tools": 2.5,
-     "the app's notices and reminders": 2.4,
      "reading guides": 1.9,
+     "messages to Sam": 1.1,
      "running checks and tools": 1.0,
-     "messages to Sam": 0.9,
      "small shell commands (listing, moving, copying)": 0.8,
      "renders": 0.2,
+     "helper and chat prompts": 0.2,
      "app tools (chats, files sent)": 0.1,
-     "reading chat records": 0.1
+     "reading chat records": 0.1,
+     "tool lookups": 0.1,
+     "background-job notices": 0.1
     },
     "leftover": 0.0
    },
@@ -241,90 +245,90 @@
      [
       "source/hair3d.py",
       6.2,
-      0.1476
+      0.1699
      ],
      [
       "guides/acting-set.md",
       3.6,
-      0.0918
+      0.1047
      ],
      [
       "source/people.py",
       3.1,
-      0.0642
+      0.0752
      ],
      [
       "source/facehouse_c.py",
       2.0,
-      0.0459
+      0.0531
      ],
      [
       "source/bob3d.py",
       1.9,
-      0.0435
+      0.0501
      ],
      [
       "source/people_turned.py",
       1.6,
-      0.0347
+      0.0404
      ],
      [
       "notes/coplifting.md",
       1.3,
-      0.0337
+      0.0383
      ],
      [
       "guides/satire.md",
       1.3,
-      0.0337
+      0.0383
      ],
      [
       "notes/coplifting-beats.md",
       1.1,
-      0.0291
+      0.0332
      ],
      [
       "source/people_parts.py",
       1.0,
-      0.022
+      0.0256
      ],
      [
       "source/turnhead.py",
       1.0,
-      0.0206
+      0.0242
      ],
      [
       "source/body.py",
       0.8,
-      0.0188
+      0.0216
      ],
      [
       "notes/learn/bob-3d/README.md",
       0.6,
-      0.0146
+      0.0167
      ],
      [
       "story/grand-theft-autism-people.txt",
       0.5,
-      0.0107
+      0.0126
      ],
      [
       "source/facehouse_b.py",
       0.4,
-      0.0099
+      0.0115
      ],
      [
       "story/disgraced-people.txt",
       0.4,
-      0.0099
+      0.0115
      ],
      [
       "story/huang-people.txt",
       0.4,
-      0.0085
+      0.0098
      ]
     ],
-    "base_pct": 15.6
+    "base_pct": 15.8
    }
   }
  ],
