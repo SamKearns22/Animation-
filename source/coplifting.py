@@ -43,7 +43,7 @@ STAND = {
                                        # her head clear of the app's buttons in camera A, x 900)
     'officer1': (0.62, 5.45, 180.0),   # at the counter, side by side, facing the manager
     'officer2': (-0.12, 5.45, 180.0),
-    'robber': (-1.38, 2.75, -90.0),    # at the fridge, side-on, filling his bag
+    'robber': (-1.45, 2.75, -90.0),    # at the fridge, side-on, filling his bag (chat 7: -1.38 -> -1.45, in reach)
 }
 IN_VIEW = {'side_a': ['manager', 'employee'],
            'side_b': ['officer1', 'officer2', 'robber']}
@@ -154,27 +154,27 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         return sp, j, None
     j['lean'] = st['lean']
     V.arm_to(j, 'L', _GR.bag_hand(st), 'down', 'fist')
-    where, amount = _GR.hand_target(st)
+    where, val, shape = _GR.hand(st)
     placed = _TC.Placed(sx, sole_y, k, yaw, lean=st['lean'], name='the robber')
     touch = None
-    if where == 'item':
+    if where in ('item', 'from'):
         g = _GR.GRABS[st['i']][0]
         piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
         _, (x, z, d) = S.chiller_grip(piece, g)
         icx, icd = cam_xd(view, x, d)
         pt = L.p(icx, icd, z)
         depth = (cd - icd) / (0.00152 * sp.get('height', 1.75) / 1.75)
-        if amount >= 1.0:
+        if where == 'item' and val >= 1.0:
             _TC.reach(j, 'R', placed, pt, 'fist', 'down', depth)
             touch = (placed, pt)
         else:
             p_item = placed.body(*pt, depth)
-            V.arm_to(j, 'R', tuple(a + (b - a) * amount for a, b in zip(_GR.DROP, p_item)), 'down', 'fist')
+            a, b = (_GR.INTO, p_item) if where == 'item' else (p_item, _GR.ABOVE)
+            V.arm_to(j, 'R', tuple(q + (r - q) * val for q, r in zip(a, b)), 'down', 'fist')
     else:
-        V.arm_to(j, 'R', _GR.DROP, 'down', 'fist')
-    if st['held'] is not None:                     # the product in his fist from the shelf to the bag
-        piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
-        j['props'] = list(j['props']) + [_GR.card_prop(S.chiller_grip(piece, st['held'])[0], st['held'])]
+        V.arm_to(j, 'R', val, 'down', shape)
+    if st['held'] is not None:                     # the product from the shelf to the bag: drawn before the bag,
+        j['props'] = [_GR.card_prop(st['held'], st['pushed'])] + list(j['props'])   # whose front hides it going in
     return sp, j, touch
 
 

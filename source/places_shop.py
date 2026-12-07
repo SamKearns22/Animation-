@@ -893,6 +893,7 @@ def logo(p, img, cam, a, t):
 
 # ================================================================================================ the chiller
 LOAF_GONE = 1000       # chiller `gone`: one loaf out of a baguette basket (_basket), not the whole basket
+BACK_GONE = 2000       # chiller `gone`: the product standing behind the front one (BACK_GONE + its index)
 CHILLER_SHELVES = [  # (height of the shelf m, what stands on it)
     (0.32, 'water'), (0.64, 'salad'), (0.96, 'baguette'), (1.28, 'sandwich'), (1.6, 'drink')]
 DRINK_COLOURS = [(240, 130, 30), (60, 140, 210), (200, 40, 50), (90, 170, 70), (250, 210, 60), (160, 90, 170)]
@@ -920,12 +921,14 @@ def chiller_grip(a_or_piece, g):
     pc = a_or_piece['piece'] if isinstance(a_or_piece, dict) else a_or_piece
     a = a_or_piece if isinstance(a_or_piece, dict) else pc.args
     F, L, V = _frame(a, '+x')
+    back = g >= BACK_GONE
+    g = g - BACK_GONE if back else g
     slot = (g - LOAF_GONE) // 10 if g >= LOAF_GONE else g
     u0, u1, v0, z, kind_, _ = next(s for s in _chiller_slots(L, V) if s[5] == slot)
     if g >= LOAF_GONE:
         dv, dz = LOAF_ROWS[(g - LOAF_GONE) % 10]
         return kind_, F.W((u0 + u1) / 2, v0 + dv, z + dz + 0.03)
-    return kind_, F.W((u0 + u1) / 2, v0 + 0.05, z + CARD_H[kind_] * 0.5)
+    return kind_, F.W((u0 + u1) / 2, v0 + 0.05 + (0.14 if back else 0.0), z + CARD_H[kind_] * 0.5)
 
 
 def _chiller_slots(L, V):
@@ -985,7 +988,8 @@ def chiller(p, img, cam, a, t):
     slots = _chiller_slots(L, V)
     for zs, kind_ in CHILLER_SHELVES:
         F.poly(p, [(0, 0.02, zs), (L, 0.02, zs), (L, V, zs), (0, V, zs)], mix(a['inside'], (140, 150, 160), 0.3), INK, 1.2)
-        row = [s for s in slots if s[3] == zs and s[5] not in gone and a.get('only') in (None, s[4])]
+        row = [s for s in slots if s[3] == zs and not (s[5] in gone and (s[5] + BACK_GONE in gone or s[4] == 'baguette'))
+               and a.get('only') in (None, s[4])]
         row.sort(key=lambda s: -F.dist((s[0] + s[1]) / 2, s[2], zs))
         for (u0, u1, v0, z, kk, idx) in row:
             _product(p, F, kk, u0, u1, v0, V, z, idx, gone)
@@ -1018,6 +1022,8 @@ def _product(p, F, kind_, u0, u1, v0, V, z, idx, gone=()):
         _basket(p, F, u0, u1, v0, z, idx, gone)        # sam.jpg): a wire basket of baguettes lying along the shelf
         return
     for dv in (0.14, 0.0):
+        if (idx + BACK_GONE if dv else idx) in gone:   # taken: the front one (its index), the one behind (BACK_GONE +)
+            continue
         x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
         cd = pc.cam_d(x, d)
         if cd < 0.2:

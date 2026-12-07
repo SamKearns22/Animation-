@@ -2216,6 +2216,26 @@
      "1-6 P14: eyes are too small to judge; a full-size face crop would show it.",
      "1-6 P4: no reference beside any panel; a face crop beside the cast sheet would show hair and beard."
     ]
+   },
+   {
+    "round": 2,
+    "pass": 1,
+    "stage": "moves",
+    "date": "2026-12-07",
+    "hunt": 1,
+    "faults": 6,
+    "cant_tell": 3,
+    "open": [
+     "2-3,5 A1 P1: robber's hands - no red bottle or salad box is ever drawn; panel 2 hand is open mid-shelf, panel 3 carries nothing, panel 5 holds no box.",
+     "1-5 P1: bag handle - bag hangs low at the hip, not held up in panel 1; the hand sits above the handle with a gap.",
+     "4 P2: bend - he leans over the rail, hand dipping into the bag, not grabbing a low-shelf box.",
+     "5 P8: face turns left, away from the fridge, while body and arm face the shelf.",
+     "4 O2: bent body and head overlap shelf and rail with no clear in-front/behind order.",
+     "6 O4: robber is tiny beside the officers; his reach and bag cannot be read at phone size.",
+     "1-6 P12: mouths unreadable; a close crop of each mouth would show it.",
+     "1-6 P14: robber's eyes are a few pixels; a full-size face crop would show it.",
+     "1-6 P4: no reference tiles; the cast sheet would show hair and colouring."
+    ]
    }
   ],
   "lines": {
@@ -2228,7 +2248,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 9,
+    "faults": 11,
     "false": 0
    },
    "O3": {
@@ -2236,7 +2256,7 @@
     "false": 0
    },
    "A1": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P3": {
@@ -2244,7 +2264,7 @@
     "false": 0
    },
    "O2": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "O6": {
@@ -2280,11 +2300,11 @@
     "false": 0
    },
    "P2": {
-    "faults": 5,
+    "faults": 6,
     "false": 0
    },
    "O4": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P7": {
@@ -2300,7 +2320,7 @@
     "false": 0
    },
    "P8": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "12": {
@@ -2320,6 +2340,10 @@
     "false": 1
    },
    "7": {
+    "faults": 0,
+    "false": 2
+   },
+   "2": {
     "faults": 0,
     "false": 1
    }

@@ -1,0 +1,31 @@
+== critique, round 2 pass 1 (2026-12-07): 6 fault(s), 3 can't tell
+-- look.md --
+1: Police officer's bearded edge, "CE" vest; man in black reaches shelf, green bag, calm.
+2: Same view; man's hand raised to shelf, officer's arm out, tense, nothing said.
+3: Man turned away facing shelf, bag held low; officer's arm still, quiet.
+4: Man bends over, hand dipping into green bag; sneaky, officer unaware at left.
+5: Man upright, face turned left, bag at hip, nervous glance; "CE" vest.
+6: Two police officers in yellow vests, "POLICE", "GREGGS" sign, pastries, distant man, shop.
+-- result.md --
+## Faults
+FAULT A1 P1 [2, 3, 5]: robber's hands - no red bottle or salad box is ever drawn; panel 2 hand is open mid-shelf, panel 3 carries nothing, panel 5 holds no box.
+FAULT P1 [1-5]: bag handle - bag hangs low at the hip, not held up in panel 1; the hand sits above the handle with a gap.
+FAULT P2 [4]: bend - he leans over the rail, hand dipping into the bag, not grabbing a low-shelf box.
+FAULT P8 [5]: face turns left, away from the fridge, while body and arm face the shelf.
+FAULT O2 [4]: bent body and head overlap shelf and rail with no clear in-front/behind order.
+FAULT O4 [6]: robber is tiny beside the officers; his reach and bag cannot be read at phone size.
+CAN'T TELL P12 [1-6]: mouths unreadable; a close crop of each mouth would show it.
+CAN'T TELL P14 [1-6]: robber's eyes are a few pixels; a full-size face crop would show it.
+CAN'T TELL P4 [1-6]: no reference tiles; the cast sheet would show hair and colouring.
+
+## Checked
+1-6
+
+## Cold look
+Robber, bag, shelves and officers named right, but I missed the bottle (1-3) and salad box (4-5) because they are not drawn. I wrote "calm", "tense", "nervous", feelings the pictures do not clearly show; panel 5 read as a glance, not a straighten (A1).
+
+## Not on the list
+Panels 1-5 are a tight crop on one officer's arm; panel 6 is wide, so framing jumps. suggested line: crop matches the brief's framing.
+Officer's pose shows no sign of ignoring the robber. suggested line: background people's poses show the beat's attitude.
+Robber's legs are thin and half hidden by the rail. suggested line: legs and feet visible, same length.
+

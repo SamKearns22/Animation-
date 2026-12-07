@@ -22,18 +22,32 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from places_shop import LOAF_GONE as BAG_LOAF   # a single loaf: BAG_LOAF + its basket's index * 10 + loaf (3, 4 on top)
-# (chiller index, lean forward in degrees): sandwiches and drinks at his chest and above, the baguettes' top loaves
-# a little lower, the salads on the low shelf with a bend from the hips; the products nearest his reaching side first
-GRABS = [(32, 0), (45, 0), (31, 0), (BAG_LOAF + 254, 8), (44, 0), (19, 38), (33, 0), (BAG_LOAF + 253, 8), (43, 0),
-         (18, 38)]
-CYCLE = 1.7                # seconds a grab takes, reach to the next reach
-PHASES = (0.5, 0.68, 1.2, 1.38)   # the hand on the product, leaving it with it, at the bag, back on its way
-FILL0, FILL_STEP = 0.2, 0.08      # the bag's fill when he comes in (a few things already), and per product
+from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + basket * 10 + loaf; behind: BACK_GONE +
+# What he takes, in order: built and checked by plan_grabs() (each must show on screen at that moment and be within
+# his reach: Sam, 7 Dec: "the bottle that he picks up just suddenly appears in his hand. It's not one of the objects
+# that's before him"). (chiller index, lean forward in degrees for its shelf.)
+GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (47, 0.0), (21, 38.0), (34, 0.0), (1262, 8.0), (45, 0.0), (20, 38.0),
+         (2020, 52.0), (44, 0.0), (32, 0.0), (1254, 8.0), (1253, 8.0), (2032, 14.0), (31, 0.0), (2022, 52.0),
+         (1252, 8.0), (2043, 14.0), (42, 0.0), (2019, 52.0)]   # plan_grabs(), 7 Dec: every one seen and in reach
+WANT = [46, 33, BAG_LOAF + 264, 47, 21, 34, 48, BAG_LOAF + 262, 45, BACK_GONE + 33, 20, BACK_GONE + 46,
+        BAG_LOAF + 263, BACK_GONE + 47, BACK_GONE + 34, 49, BAG_LOAF + 261, BACK_GONE + 21, BACK_GONE + 48,
+        BAG_LOAF + 260, 35, BACK_GONE + 45, BACK_GONE + 20, 44, 32, BACK_GONE + 49, BACK_GONE + 35,
+        BAG_LOAF + 254, 22, BACK_GONE + 44, 43, BAG_LOAF + 253, BACK_GONE + 32, 19, 31, BACK_GONE + 22, BAG_LOAF + 252,
+        BACK_GONE + 43, 42, BACK_GONE + 19, 30]
+LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 38.0, 'water': 45.0}
+BACK_LUNGE = 14.0                 # one standing behind: he throws himself further into the fridge
+MAX_BEND = 45.0                   # degrees from the hips at most (70 folded him flat, his head in the fridge)
+LUNGE = 18.0                      # every reach throws his weight in a little (Sam: "really forceful grabbing")
+# One grab, pacey (Sam, 7 Dec: "make the movements more pacey, like a robber who's shoving everything into his
+# bags"): a snap reach, a short grip, a yank back over the bag, a shove down into it with the flat hand, out again.
+CYCLE = 0.8
+REACH, GRIP, YANK, SHOVE = 0.2, 0.27, 0.47, 0.63      # the end of each phase (s into the grab); out until CYCLE
+FILL0, FILL_STEP = 0.2, 0.04      # the bag's fill when he comes in, and per product
 BAG_HAND = (-80.0, 330.0, 95.0)   # his left fist, torso frame (x across, y down, z forward): the bag up in front
-DROP = (-45.0, 370.0, 135.0)      # his right fist over the bag's open mouth: the product shows going in over the rim
+ABOVE = (-45.0, 395.0, 105.0)     # his right fist just over the bag's mouth (the rim is 134 units below the left fist)
+INTO = (-45.0, 478.0, 98.0)       # the flat hand shoved down into the mouth: the product goes in behind the bag's front
 BAG_SIDE = (-95.0, 400.0, 0.0)    # the bag hand when he bends: down at his side, clear of the low shelf
-                                  # (critique r1: the bag hid the salad and his hand on it)
+JOLT = 22.0                       # the bag hand dips this much as he shoves (the push has weight)
 
 
 def _ease(u):
@@ -41,83 +55,175 @@ def _ease(u):
     return u * u * (3 - 2 * u)
 
 
+def _snap(u):
+    """Fast out, hard stop (a grab, not a reach for a cup)."""
+    u = max(0.0, min(1.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def kind_of(g):
+    import places_shop as S
+    g = g - BACK_GONE if g >= BACK_GONE else g
+    if g >= BAG_LOAF:
+        return 'baguette'
+    return next(k for (_, _, _, _, k, i) in S._chiller_slots(1.6, 0.5) if i == g)
+
+
 def times(t0, t1):
-    """The start of each grab between t0 (he starts) and t1 (he stops: no new reach after t1 - CYCLE)."""
+    """The start of each grab between t0 (he starts) and t1 (he stops)."""
     n = min(len(GRABS), int((t1 - t0) // CYCLE))
     return [t0 + i * CYCLE for i in range(n)]
 
 
 def at(t, t0, t1):
-    """What is happening at t: dict(gone=[...], held=grab or None, i=the grab under way (or None), u=seconds into
-    it, fill=the bag, lean=degrees)."""
+    """What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab under
+    way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1)."""
     starts = times(t0, t1)
-    gone, held, cur, u, fill, lean = [], None, None, 0.0, FILL0, 0.0
+    gone, held, cur, u, fill, lean, pushed, jolt = [], None, None, 0.0, FILL0, 0.0, False, 0.0
     for i, s in enumerate(starts):
         g, ln = GRABS[i]
         if t < s:
             break
         u = t - s
-        if u >= PHASES[0] + 0.09:              # his hand closes on it: off the shelf
+        if u >= REACH + 0.03:                  # his hand closes on it: off the shelf
             gone.append(g)
-        if u >= PHASES[2] + 0.09:              # let go over the bag
+        if u >= SHOVE:                         # shoved in: in the bag
             fill += FILL_STEP
         if u < CYCLE or i == len(starts) - 1:
             cur = i
-            if PHASES[0] + 0.09 <= u < PHASES[2] + 0.09:
+            if REACH + 0.03 <= u < SHOVE:
                 held = g
-            # the lean comes with the reach and goes as he straightens to the bag
-            lean = ln * (_ease(u / PHASES[0]) if u < PHASES[1] else 1 - _ease((u - PHASES[1]) / (PHASES[2] - PHASES[1])))
-    return dict(gone=gone, held=held, i=cur, u=u, fill=min(1.0, fill), lean=lean)
+                pushed = u >= YANK
+            full = min(MAX_BEND, ln + LUNGE)
+            lean = full * _snap(u / REACH) if u < GRIP else full * (1 - _ease((u - GRIP) / (YANK - GRIP)))
+            if YANK <= u < CYCLE:
+                jolt = math.sin(math.pi * min(1.0, (u - YANK) / (CYCLE - YANK)))
+    return dict(gone=gone, held=held, pushed=pushed, i=cur, u=u, fill=min(1.0, fill), lean=lean, jolt=jolt)
 
 
 def chiller_gone(state):
     return ' '.join(str(g) for g in state['gone'])
 
 
-def hand_target(state):
-    """Where the reaching hand is going: 'item' (amount 0..1 from the bag to the product), 'bag', or 'rest'."""
+def hand(state):
+    """The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape)."""
     if state['i'] is None:
-        return 'rest', 0.0
+        return 'at', INTO, 'fist'
     u = state['u']
-    a, b, c, d = PHASES
-    if u < a:
-        return 'item', _ease(u / a)
-    if u < b:
-        return 'item', 1.0
-    if u < c:
-        return 'item', 1.0 - _ease((u - b) / (c - b))
-    if u < d or state['i'] == len(GRABS) - 1 or u >= CYCLE:
-        return 'bag', 1.0
-    return 'item', 0.0
+    if u < REACH:
+        return 'item', _snap(u / REACH), 'fist'
+    if u < GRIP:
+        return 'item', 1.0, 'fist'
+    if u < YANK:
+        return 'from', _ease((u - GRIP) / (YANK - GRIP)), 'fist'
+    if u < SHOVE:
+        w = _snap((u - YANK) / (SHOVE - YANK))
+        return 'at', tuple(a + (b - a) * w for a, b in zip(ABOVE, INTO)), 'palm'
+    if state['i'] == len(GRABS) - 1:
+        return 'at', INTO, 'palm'
+    return 'at', INTO, 'palm'
 
 
 def bag_hand(state):
-    """His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf."""
+    """His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
+    he shoves."""
     i = state['i']
-    full = GRABS[i][1] if i is not None else 0
-    w = state['lean'] / full if full else 0.0
-    return tuple(a + (b - a) * w for a, b in zip(BAG_HAND, BAG_SIDE))
+    full = min(MAX_BEND, GRABS[i][1] + LUNGE) if i is not None else 0
+    w = min(1.0, state['lean'] / full) if full and GRABS[i][1] > 0 else 0.0
+    x, y, z = tuple(a + (b - a) * w for a, b in zip(BAG_HAND, BAG_SIDE))
+    return x, y + JOLT * state['jolt'], z
 
 
-def card_prop(kind_, idx, side='R'):
-    """The product he carries, in his fist (its middle in the hand): the chiller's own front-on picture of it."""
+class _Flat:
+    """Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand."""
+    def __init__(self, cx, cy, k):
+        self.cx, self.cy, self.k = cx, cy, k
+        self.L = self
+
+    def ppm(self, cd):
+        return self.k
+
+    def cam_d(self, x, d):
+        return 1.0
+
+    def P(self, x, zz, d):
+        return self.cx + x * self.k, self.cy - zz * self.k
+
+    def W(self, u, v, z):
+        return u, z, v
+
+
+def card_prop(g, under_palm=False, side='R'):
+    """The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
+    colour): in his fist by its middle, or under his flat hand as he shoves it down. Drawn before the bag, so the
+    bag's front covers what is inside its mouth."""
     import places_shop as S
     import views as V
     k = 1.0 / V.M_PER_UNIT
-    h = S.CARD_H[kind_]
+    kind_ = kind_of(g)
+    back = g >= BACK_GONE
+    idx = g - BACK_GONE if back else g
+    h = S.CARD_H[kind_] if g < BAG_LOAF or back else 0.07
 
     def draw(p, j2):
         wx, wy = j2['wr' + side]
         ex, ey = j2['el' + side]
         n = math.hypot(wx - ex, wy - ey) or 1.0
-        hx, hy = wx + (wx - ex) / n * 22, wy + (wy - ey) / n * 22
-        S._card(p, kind_, hx, hy + h * k * 0.5, k, idx)
+        off = 30 if under_palm else 22
+        hx, hy = wx + (wx - ex) / n * off, wy + (wy - ey) / n * off
+        foot = hy + h * k * (1.0 if under_palm else 0.5)
+        if idx >= BAG_LOAF:                   # a wrapped loaf from the basket, lying across his hand
+            f = _Flat(hx, foot, k)
+            S._baguette(p, f, f, -0.17, 0.17, 0.0, 0.0, idx - BAG_LOAF + 100 * 0)
+        else:
+            S._card(p, kind_, hx, foot, k, idx + (7 if back else 0))
     draw.side = side
     return draw
 
 
-def rehearse(out, t0=47.3, t1=50.8, frames=None):
-    """Rule 8's rehearsal clip: two grabs (a drink, then a salad from the low shelf with the bend) in shot 17, the
+def plan_grabs(view='side_b'):
+    """Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
+    and that show on screen when he reaches (at least SEEN dots of the picture change when it is taken). Prints each
+    verdict; returns the list."""
+    import numpy as np
+    import coplifting as C
+    import touching as TC
+    keep, real = [], C._GR.chiller_gone
+    t0, t1 = C.T['grab'], C.T['crazy']
+    n = int((t1 - t0) // CYCLE)
+    for g in WANT:
+        if len(keep) >= n:
+            break
+        trial = keep + [(g, LEAN[kind_of(g)] + (BACK_LUNGE if g >= BACK_GONE else 0.0))]
+        GRABS[:] = trial
+        ts = t0 + (len(trial) - 1) * CYCLE
+        try:
+            C.picture(ts + REACH + 0.01)
+        except TC.TouchFault as e:
+            print(f'  {g} ({kind_of(g)}): out of reach: {e}')
+            continue
+        st = at(ts, t0, t1)
+        stand = {w: p for w, p in C.stand_at(ts).items() if w in C.IN_VIEW[view]}
+        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'])
+        a = np.asarray(C.frame(view, stand, ts)).astype(int)
+        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'] + [g])
+        b = np.asarray(C.frame(view, stand, ts)).astype(int)
+        C._GR.chiller_gone = real
+        seen = int((np.abs(a - b).sum(2) > 30).sum())
+        if seen < SEEN:
+            print(f'  {g} ({kind_of(g)}): hidden ({seen} dots show)')
+            continue
+        print(f'  {g} ({kind_of(g)}): ok, {seen} dots show')
+        keep = trial
+    GRABS[:] = keep
+    return keep
+
+
+SEEN = 100                        # dots of the picture a product must cover to be taken (it is seen to be there)
+
+
+def rehearse(out, t0=44.4, t1=48.6, frames=None):
+    """Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
     film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two
     each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98)."""
     import subprocess

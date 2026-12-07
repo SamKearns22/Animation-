@@ -1101,3 +1101,32 @@ def one_part_backup_sees_sams_faults():
     return ok, (f'clean cast faults {len(clean)}; dots moved by recording {moved}; Huw as drawn {len(huw)}; hair '
                 f'piece caught: {[f for f in hair if "line inside" in f][:1] or "NO"}; white on the neck caught: '
                 f'{[f for f in white if "no line between" in f][:1] or "NO"}')
+
+
+@test
+def piece_setting_changes_over_time():
+    """Coplifting chat 7 (Sam: the bottle "suddenly appears in his hand ... not one of the objects before him"):
+    places.paint_with kept its pieces between frames with the settings read at the first frame, so the fridge's
+    `gone` changed per frame and the shelves never emptied (the product in his hand was a second copy). A piece now
+    re-reads a changed line (Piece.fresh). The fridge emptied must change the picture; the old way (fresh off) not."""
+    import numpy as np
+    import coplifting as C
+    import places as PL
+    G = ['']
+    real_gone, real_fresh = C._GR.chiller_gone, PL.Piece.fresh
+    C._GR.chiller_gone = lambda st: G[0]
+    st = {'robber': C.STAND['robber']}
+
+    def changed():
+        G[0] = ''
+        a = np.asarray(C.frame('side_b', st, 40.0)).astype(int)
+        G[0] = ' '.join(str(i) for i in range(30, 36))
+        b = np.asarray(C.frame('side_b', st, 40.0)).astype(int)
+        return int((np.abs(a - b).sum(2) > 30).sum())
+    try:
+        now = changed()
+        PL.Piece.fresh = lambda self: self
+        old = changed()
+    finally:
+        C._GR.chiller_gone, PL.Piece.fresh = real_gone, real_fresh
+    return now > 200 and old == 0, f'dots changed by taking six sandwiches: now {now}, the old way {old}'

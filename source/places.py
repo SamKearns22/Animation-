@@ -312,6 +312,19 @@ class Piece:
         else:
             self.ox, self.oy = 0.0, 0.0
         self.args = self._args()
+        self._raw_seen = repr(sorted(self.it['raw'].items()))
+
+    def fresh(self):
+        """Coplifting chat 7 (Sam: the robber's bottle "suddenly appears in his hand ... not one of the objects
+        before him"): paint_with keeps its pieces between frames, so a setting changed over time (a fridge's `gone`,
+        a door's `open`) was never read again and the change silently did nothing. Re-read the settings when the
+        piece's line changed since they were last read."""
+        seen = repr(sorted(self.it['raw'].items()))
+        if seen != self._raw_seen:
+            keep = {k: self.args[k] for k in ('feed', 'through') if k in self.args}
+            self.args, self._raw_seen = self._args(), seen
+            self.args.update(keep)
+        return self
 
     def cam_xd(self, x, d):
         """A plan point (x, depth) as the camera's (across, depth)."""
@@ -605,6 +618,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
     cover.view(v)
     for what, it in order:
         if what == 'piece':
+            it.fresh()
             it.args['feed'] = feed
             it.args['through'] = beyond
             with cover.piece(img, it):
@@ -612,6 +626,7 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
         else:
             it(img)
     for p in rest:
+        p.fresh()
         p.args['feed'] = feed
         p.args['through'] = beyond                    # chat 8: a window on its own layer still shows who is beyond
         with cover.piece(img, p):
