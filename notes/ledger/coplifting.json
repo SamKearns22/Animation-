@@ -330,6 +330,163 @@
     ],
     "base_pct": 15.8
    }
+  },
+  {
+   "date": "2026-12-07",
+   "chat": "s56jGGtE",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaASM23u7NYJs56jGGtE",
+   "src": "app",
+   "usd": 9.31,
+   "cost": 2.54,
+   "stage": "cast",
+   "account": "A",
+   "model": "opus",
+   "steps": 149,
+   "hist_k": 290,
+   "kinds": {
+    "film-file search": 6.7,
+    "tool search": 26.7,
+    "whole-file .py read": 0.4,
+    "page.py": 1.2,
+    "renders": 1.7,
+    "pictures": 3.9,
+    "app tools (chats, files sent)": 1.1,
+    "edit results": 3.0,
+    "helper results": 0.2,
+    "reading chat records": 0.1,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "Claude's words (thinking and writing)": 34.1,
+    "start-up reading": 14.0,
+    "messages and reminders": 6.8
+   },
+   "calls": {
+    "film-file search": 19,
+    "tool search": 95,
+    "whole-file .py read": 1,
+    "page.py": 7,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 17,
+    "other": 9
+   },
+   "split": {
+    "usd": 9.0327,
+    "total": 9.0327,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 36.3,
+     "Claude's words": 24.9,
+     "new writes": 20.9,
+     "start-up floor": 17.9
+    },
+    "origins": {
+     "Claude's words": 43.6,
+     "result: tool search": 20.9,
+     "start-up floor": 17.9,
+     "messages and reminders": 8.7,
+     "result: pictures": 4.8,
+     "Claude's edits": 1.6,
+     "result: other": 1.3,
+     "result: page.py": 0.6,
+     "result: film-file search": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 17.9,
+     "thinking": 17.3,
+     "writing code": 16.1,
+     "reading kit code": 14.1,
+     "commands": 9.7,
+     "our hooks (start-up, checks after each step)": 6.7,
+     "looking at pictures": 4.8,
+     "start-up and handover tools": 2.7,
+     "reading guides": 2.4,
+     "reading notes": 2.2,
+     "messages to Sam": 1.9,
+     "the app's notices and reminders": 1.8,
+     "app tools (chats, files sent)": 1.2,
+     "running checks and tools": 0.5,
+     "background-job notices": 0.2,
+     "helper and chat prompts": 0.2,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 51,
+    "work_pct": 0.66,
+    "reads": [
+     [
+      "source/people.py",
+      6.9,
+      0.2114
+     ],
+     [
+      "source/power_crime_cast.py",
+      4.5,
+      0.1381
+     ],
+     [
+      "source/people_parts.py",
+      3.1,
+      0.0837
+     ],
+     [
+      "notes/coplifting.md",
+      2.4,
+      0.0756
+     ],
+     [
+      "/tmp/claude-0/s/776865875329/scratchpad/sheet0.jpg",
+      1.6,
+      0.0479
+     ],
+     [
+      "source/disguise.py",
+      1.2,
+      0.0372
+     ],
+     [
+      "guides/film-quality-rules.md",
+      1.0,
+      0.0347
+     ],
+     [
+      "source/patriots5_cast.py",
+      1.1,
+      0.0311
+     ],
+     [
+      "source/agelines.py",
+      0.9,
+      0.0254
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.023
+     ],
+     [
+      "story/coplifting-people.txt",
+      0.6,
+      0.0204
+     ],
+     [
+      "source/views.py",
+      0.6,
+      0.0168
+     ],
+     [
+      "source/people_turned.py",
+      0.2,
+      0.0059
+     ]
+    ],
+    "base_pct": 16.1
+   }
   }
  ],
  "checks": {},
@@ -401,110 +558,6 @@
   {
    "date": "2026-12-07",
    "spent": 2.56
-  },
-  {
-   "date": "2026-12-07",
-   "spent": 2.56
   }
- ],
- "critique": {
-  "passes": [
-   {
-    "round": 1,
-    "pass": 1,
-    "stage": "cast",
-    "date": "2026-12-07",
-    "hunt": 1,
-    "faults": 9,
-    "cant_tell": 4,
-    "open": [
-     "1-3 P4 O4: Officer 1 - brief says rotund and thick-set, but he is the same slim build and same narrow face as Officer 2 in front, side and head views.",
-     "1-3 O5 A1: both officers - no duty belt anywhere; the vest just ends over black trousers. Brief lists it.",
-     "2-3 O1: officers' vests - the word POLICE is on the vest in panel 1 but missing in the panel 2 close-up chest. Panel 3 side view cannot show it, so check the ba",
-     "2 P4 A1: employee - her polo has no name badge (brief says the polo has one). Her hair is cropped at the top, so the high bun cannot be seen. The manager's low ",
-     "1,3 P1 O5: robber's bag - hand floats above the bag with a gap, and there is no handle joining them. Panel 1 rows 2 and 3 show the same.",
-     "3 P5: officers' side view - the black arm starts in the middle of the vest top at the collar, not at a shoulder. It reads as an arm growing from the chest.",
-     "2-3 P11 P4: robber - neck is a pinker, warmer colour than his pale grey face, so the head looks stuck on. Check the other heads too (the manager's neck looks sl",
-     "3 O4: robber's bag is about twice his shoulder width and hangs at knee level, so it is oversized against him. Joggers show only a small stub below it.",
-     "2-3 A4 O6: dark stray fragments along the top edge of both panels, which look like cropped shoes from the row above. Also the officers' and robber's shoes touch",
-     "3 P13: the hood lying on the robber's back - only a grey lump on the shoulder. A back view or a larger crop would show it.",
-     "2 P14: robber's eyes under heavy brows - the pupils are tiny. A tighter crop of the eyes would show whether they stay whole.",
-     "1 P2: scowl and mean look at phone size. Only the panel 2 face reads as a scowl; the panel 1 face is a few pixels. A phone-size crop of the faces would show it.",
-     "1 O1: the column labels and heights are unreadable at phone size. A larger label would show them."
-    ]
-   },
-   {
-    "round": 1,
-    "pass": 2,
-    "stage": "cast",
-    "date": "2026-12-07",
-    "hunt": 2,
-    "faults": 7,
-    "cant_tell": 2,
-    "open": [
-     "1-2 P4: manager's hair - brief says straight straw-blonde hair in a low ponytail. Front views show a tight cap with grid lines that reads as a beanie or helmet.",
-     "1-3 O4 P4: Officer 1 - brief says rotund, thick-set, the broadest of the five. He is drawn the same width as Officer 2, and in side view his vest is no deeper. ",
-     "1,3 P1: robber's bag - the fist sits on top of the bag with no handles in it. The bag hangs below the hand with a gap, so it is not gripped. The side view is th",
-     "1-3 P2: robber - \"scowling and mean\" is only the brows. The eyes are tiny and the mouth is a small flat line, so at phone size (panel 1) and in the side tile (p",
-     "1,3 O3: officers' kit - the duty belt is only a plain black band at the vest hem, with no pouches, holster or cuffs. The side view shows no body camera, and the",
-     "1 O1: the size labels and the vest word POLICE are unreadable at phone size. The Greggs logo is a scribbly hand-drawn \"greggs\", not the real yellow-on-blue word",
-     "3 P5: officers' arms in side view - the black sleeve is a straight strip laid over the middle of the vest from the top edge. It does not grow out of a shoulder.",
-     "1 P7: true heights (1.65 to 1.80 m) - the heads and feet are within a few pixels of each other. A sheet with a ruler line, or a side-by-side height chart, would",
-     "1 P13: manager \"willowy\" - she is the same width as the employee. A sheet that puts the two bodies on a shared outline would show it."
-    ],
-    "fixed": "bag handles now show between fist and rim (longer drop); the bag fuller, food higher over the rim",
-    "left": []
-   }
-  ],
-  "lines": {
-   "P4": {
-    "faults": 5,
-    "false": 1
-   },
-   "O4": {
-    "faults": 3,
-    "false": 0
-   },
-   "O5": {
-    "faults": 2,
-    "false": 0
-   },
-   "A1": {
-    "faults": 2,
-    "false": 0
-   },
-   "O1": {
-    "faults": 2,
-    "false": 2
-   },
-   "P1": {
-    "faults": 2,
-    "false": 0
-   },
-   "P5": {
-    "faults": 2,
-    "false": 1
-   },
-   "P11": {
-    "faults": 1,
-    "false": 0
-   },
-   "A4": {
-    "faults": 1,
-    "false": 0
-   },
-   "O6": {
-    "faults": 1,
-    "false": 0
-   },
-   "P2": {
-    "faults": 1,
-    "false": 1
-   },
-   "O3": {
-    "faults": 1,
-    "false": 1
-   }
-  }
- }
+ ]
 }
