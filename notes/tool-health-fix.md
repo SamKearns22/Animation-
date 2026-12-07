@@ -79,3 +79,9 @@ Health check misses from before 7 Dec are named, not counted (toolhealth.FIX_DAT
 Sam, 7 Dec (mid-job): "Once the fixes are done, switch back to the film." Next: Coplifting (notes/coplifting.md).
 
 ## Not kit (new files that are tools or this film's one-off pieces)
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.73% of a week (2026-12-07)
+
+## Handover (7 Dec, chat 1)
+Open rule requests: none.
+Named, not merged (logs only): claude/wizardly-fermi-27yl91 (notes/logs/plainwords.log).
