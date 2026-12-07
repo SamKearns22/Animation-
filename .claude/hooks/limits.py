@@ -11,8 +11,11 @@ WHAT CLAUDE CODE LETS A HOOK DO (checked 5 Dec, honest limits)
     a line saying how many were dropped, where the whole printout is kept and how to ask for a part;
   - a whole-file read (no offset or limit given) of a text file over 120 lines is limited to its first 120 lines,
     with the same kind of line (an explicit offset/limit is always obeyed: that is how a part is asked for).
-  NOT covered: the search tools (Grep, Glob; their own result caps apply), web pages, outside tools, and a command run
-  in the background or one that calls 'exit' (wrapping would lose its printout; it runs as it was).
+  tool-health-fix 7 (7 Dec): a cut keeps every fault line from the middle too (up to 30); Grep gets a cap of 80 lines
+  unless one is given; an outside (MCP) tool's long answer is cut AFTER it runs (PostToolUse 'updatedMCPToolOutput',
+  tested live on 7 Dec: 200 lines came back as 101). NOT covered: Glob (its own cap of 100 files), web pages read by
+  a helper (they come back as its short report), a picture from a web browser, and a command run in the background
+  or one that calls 'exit' (wrapping would lose its printout; it runs as it was).
   Pictures: a hook sees a picture only when Claude opens a picture file with the Read tool (.png .jpg .jpeg .gif
   .webp). A second picture opened within 3 steps of the last is refused once with "put these on one sheet" and the
   one-step sheet command; asking for the same picture again goes through (a single detail can still be looked at).
@@ -37,6 +40,8 @@ HERE = os.path.abspath(__file__)
 STATE = os.path.expanduser('~/.claude/limits')
 KEEP = '/tmp/claude-limits'
 CAP, HEAD, TAIL = 120, 70, 30           # past 120 lines: first 70 + last 30 come back
+MCP_CHARS = 12000                       # an outside tool's answer longer than this is cut too
+GREP_CAP = 80                           # search results: at most 80 lines unless a cap is given
 NEAR = 3                                # a second picture within 3 steps of the last is refused once
 IMG = re.compile(r'\.(png|jpe?g|gif|webp)$', re.I)
 MARK = 'limits.py cut'                  # a wrapped command carries this; never wrapped twice
@@ -48,15 +53,32 @@ def note(dropped, a, b, n, path):
             f"Put  # all  in the command to print it whole.]")
 
 
+FAULT_RE = re.compile(r'\b(?:FAIL(?:ED|S)?|[Ee]rror|ERROR|Traceback|Exception|STOP|REFUSED|[Rr]efused|broken|partly|'
+                      r'WARN(?:ING)?|[Ff]atal|[Dd]enied|BAD|[Mm]issing|not found)\b')
+FAULT_MAX = 30                          # tool-health-fix 7: up to 30 fault lines from the cut middle are kept
+
+
 def cut_text(text, path):
+    """Past CAP lines: the first HEAD and last TAIL lines, AND every fault line in between (up to FAULT_MAX: errors,
+    FAIL, STOP, refused, partly, broken ...), each cut run marked (tool-health-fix 7, Sam 7 Dec: the cut kept the
+    first and last lines, not the faults, so a fault in the middle of a long printout was never seen)."""
     lines = text.split('\n')
     if lines and lines[-1] == '':
         lines = lines[:-1]
     n = len(lines)
     if n <= CAP:
         return '\n'.join(lines), 0
-    a, b = HEAD + 1, n - TAIL
-    return '\n'.join(lines[:HEAD] + [note(b - a + 1, a, b, n, path)] + lines[n - TAIL:]), b - a + 1
+    keep = [i for i in range(HEAD, n - TAIL) if FAULT_RE.search(lines[i])][:FAULT_MAX]
+    out, prev, dropped, first = lines[:HEAD], HEAD, 0, True
+    for i in keep + [n - TAIL]:
+        if i > prev:
+            a, b = prev + 1, i
+            out.append(note(b - a + 1, a, b, n, path) if first else f'[LIMITS: lines {a}-{b} cut]')
+            first, dropped = False, dropped + b - a + 1
+        if i < n - TAIL:
+            out.append(lines[i])
+        prev = i + 1
+    return '\n'.join(out + lines[n - TAIL:]), dropped
 
 
 def wrap(cmd, background=False):
@@ -111,6 +133,11 @@ def decide(inp, state_dir=STATE):
         if w:
             tin['command'] = w
             out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': tin}}
+    elif name == 'Grep' and tin.get('head_limit') in (None, 0):
+        # tool-health-fix 7: search results get the same kind of cap (the tool's own default is 250 lines)
+        tin['head_limit'] = GREP_CAP
+        out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': tin, 'additionalContext':
+               f'[LIMITS: search results capped at {GREP_CAP}; give head_limit and offset to see more.]'}}
     elif name == 'Read':
         path = tin.get('file_path', '')
         if IMG.search(path):
@@ -177,6 +204,36 @@ def sheet(out, paths, width=540, cols=None):
     return out
 
 
+def cut_mcp(inp):
+    """PostToolUse on an outside (MCP) tool: a long text answer is cut the same way, the whole kept in a file
+    (tool-health-fix 7; Claude Code lets a hook replace an outside tool's answer: updatedMCPToolOutput)."""
+    resp = inp.get('tool_response')
+    changed = [False]
+
+    def one(t):
+        if not isinstance(t, str) or (t.count('\n') + t.count('\\n') < CAP and len(t) < MCP_CHARS):
+            return t
+        if t.count('\n') < CAP:                 # one long line (a JSON answer): split at its own line breaks
+            t = t.replace('\\n', '\n')
+        os.makedirs(KEEP, exist_ok=True)
+        path = os.path.join(KEEP, f'mcp-{os.getpid()}-{int(time.time() * 1000) % 100000}.txt')
+        open(path, 'w', encoding='utf-8').write(t)
+        changed[0] = True
+        return cut_text(t, path)[0]
+    if isinstance(resp, str):
+        new = one(resp)
+    elif isinstance(resp, list):
+        new = [dict(b, text=one(b.get('text'))) if isinstance(b, dict) and b.get('type') == 'text' else b for b in resp]
+    elif isinstance(resp, dict) and isinstance(resp.get('content'), list):
+        new = dict(resp, content=[dict(b, text=one(b.get('text'))) if isinstance(b, dict) and b.get('type') == 'text'
+                                  else b for b in resp['content']])
+    else:
+        return None
+    if not changed[0]:
+        return None
+    return {'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'updatedMCPToolOutput': new}}
+
+
 def main():
     try:                                   # Sam, 21 Nov: every switched-on step leaves a 'seen running' mark
         sys.path.insert(0, os.path.join(ROOT, 'source'))
@@ -185,7 +242,8 @@ def main():
     except Exception:
         pass
     try:
-        out = decide(json.load(sys.stdin))
+        inp = json.load(sys.stdin)
+        out = cut_mcp(inp) if inp.get('hook_event_name') == 'PostToolUse' else decide(inp)
     except Exception:
         return                             # never break a chat over a limit
     if out:

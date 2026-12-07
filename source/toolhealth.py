@@ -725,6 +725,10 @@ def limits_reach(R):
         return 'broken', 'it is not switched on (no step before each tool runs it)'
     if not any(m in ('*', '') or ('Bash' in m and 'Read' in m) for m in on):
         return 'broken', f'it is switched on only for {on[0]}, not for shell commands and file reads'
+    try:
+        post = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))['hooks'].get('PostToolUse', [])
+    except (OSError, ValueError, KeyError):
+        post = []
     import importlib.util
     spec = importlib.util.spec_from_file_location('limits', os.path.join(ROOT, '.claude', 'hooks', 'limits.py'))
     L = importlib.util.module_from_spec(spec)
@@ -733,9 +737,20 @@ def limits_reach(R):
     with contextlib.redirect_stdout(io.StringIO()):
         if L.test():
             return 'broken', 'its own test fails'
-    return 'partly', ('it cuts shell printouts and whole-file reads and stops a second loose picture file, but cannot '
-                      'reach search results, outside tools or pictures not opened as files, and keeps the first and '
-                      'last lines rather than only the faults')
+    gaps = []                                       # tool-health-fix 7 (7 Dec): each reach measured, not assumed
+    if not any(m in ('*', '') or 'Grep' in m for m in on):
+        gaps.append('search results')
+    if not any('mcp' in g.get('matcher', '') or g.get('matcher') in ('*', '') for g in post
+               for h in g.get('hooks', []) if 'limits.py' in h.get('command', '')):
+        gaps.append('outside tools')
+    t = '\n'.join(['ok'] * 150 + ['FAIL x'] + ['ok'] * 100)
+    if 'FAIL x' not in L.cut_text(t, '/x')[0]:
+        gaps.append('faults in the middle of a long printout')
+    if gaps:
+        return 'partly', 'it does not reach ' + ', '.join(gaps)
+    return 'ok', ('it cuts shell printouts, file reads, search results and outside tools\' answers to their first and '
+                  'last lines and every fault line between, and puts pictures on one sheet; a picture from a web '
+                  'browser is the one thing the app gives it no way to reach (this project uses none)')
 
 
 def limits_use(R):

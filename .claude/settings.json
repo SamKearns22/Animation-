@@ -106,6 +106,16 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/limits.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreToolUse": [

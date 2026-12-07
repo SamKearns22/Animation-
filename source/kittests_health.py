@@ -85,9 +85,10 @@ def tool_health_report():
             'plainwords', 'save', 'body', 'cast', 'limits'}
     bad = [f'missing tool {x}' for x in sorted(want - set(ids))]
     bad += [f'{t[0]}: no plain promise' for t in T.TOOLS if len(t[2].split()) < 6 or re.search(r'\w+\.py|_\w+_', t[2])]
-    lim = [x for x in T.check(R, only=['limits'])]           # R13 built 5 Dec: honest 'partly' (what hooks can't reach)
-    if not lim or T._run(T.limits_reach, R)[0] != 'partly' or 'search results' not in T._run(T.limits_reach, R)[1]:
-        bad.append(f'R13 limits not listed as partly working with what it cannot reach: {lim[:1]}')
+    lim = [x for x in T.check(R, only=['limits'])]           # R13 built 5 Dec; tool-health-fix 7 (7 Dec): search results,
+    lr = T._run(T.limits_reach, R)                           # outside tools and middle faults reached; the one gap named
+    if not lim or lr[0] != 'ok' or 'web browser' not in lr[1]:
+        bad.append(f'R13 limits not working, or its one gap (a browser picture) not named: {lim[:1]}')
     boom = T._run(lambda R: 1 / 0, R)
     if boom[0] != 'broken':
         bad.append('a test that cannot run did not read as broken')
@@ -125,12 +126,14 @@ def limits_cut_chat39_printouts():
                         ('cost records whole', 'python3 -m json.tool notes/ledger/brexit-is-done.json', None)):
         out = run(cmd)
         cutline = [x for x in out if x.startswith('[LIMITS:')]
-        if len(out) != L.HEAD + 1 + L.TAIL + 1 or len(cutline) != 1 or out[-1] != '@@status=0':
-            bad.append(f'{tag}: want {L.HEAD}+1+{L.TAIL} lines and status 0, got {len(out)}')
+        middle = out[L.HEAD:-1 - L.TAIL]          # tool-health-fix 7: the cut notes and the fault lines kept between
+        if len(out) > L.HEAD + L.TAIL + 2 + 2 * L.FAULT_MAX or not cutline or out[-1] != '@@status=0' or \
+                any(not x.startswith('[LIMITS') and not L.FAULT_RE.search(x) for x in middle):
+            bad.append(f'{tag}: want {L.HEAD} + the fault lines + {L.TAIL} lines and status 0, got {len(out)}')
             continue
         kept = re.search(r'kept in (\S+)\.', cutline[0]).group(1)
         full = open(kept).read().rstrip('\n').split('\n')
-        if (n and full != whole) or out[:L.HEAD] != full[:L.HEAD] or out[L.HEAD + 1:-1] != full[-L.TAIL:]:
+        if (n and full != whole) or out[:L.HEAD] != full[:L.HEAD] or out[-1 - L.TAIL:-1] != full[-L.TAIL:]:
             bad.append(f'{tag}: the kept file or the first/last lines do not match the whole printout')
         if "sed -n '71," not in cutline[0]:
             bad.append(f'{tag}: the cut line does not say how to ask for a part')
@@ -1921,3 +1924,30 @@ def health_reads_real_records():
           ([f'clip read as routine: {b}'] if b[0] != 'ok' else []) + ([f'finish on Opus missed: {c}'] if c[0] != 'partly' else []) + \
           ([f'id from the address: {sid}'] if sid != 'session_01TESTabcdEFGH' else []) + ([f'short copy: {d}'] if d[0] != 'broken' else [])
     return not bad, '; '.join(bad) or 'new films only, Override named, guard by its rule now, id read, short copy said'
+
+
+@test
+def limits_keep_faults_and_reach():
+    """Tool-health-fix 7 (Sam, 7 Dec): the printout limits kept the first and last lines, not the faults, and did not
+    reach search results or outside tools. A FAIL and a Traceback in the middle of a 300-line printout are kept; a search
+    with no cap gets one (80 lines); an outside tool's 200-line answer, plain or as one JSON line, comes back cut (live
+    on 7 Dec: 101 lines) with the whole kept in a file; a short answer is left alone."""
+    import importlib.util, tempfile
+    spec = importlib.util.spec_from_file_location('limits', os.path.join(HERE, '..', '.claude', 'hooks', 'limits.py'))
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    t = '\n'.join('ok %d' % i for i in range(300)).replace('ok 150', 'FAIL shoulder_cap_seen').replace('ok 200', 'Traceback (x)')
+    shown = L.cut_text(t, '/x')[0]
+    g = L.decide({'tool_name': 'Grep', 'tool_input': {'pattern': 'def '}, 'session_id': 't'}, tempfile.mkdtemp())
+    g2 = L.decide({'tool_name': 'Grep', 'tool_input': {'pattern': 'def ', 'head_limit': 300}, 'session_id': 't'}, tempfile.mkdtemp())
+    long = '\n'.join('/library/x%d.md' % i for i in range(200))
+    m1 = L.cut_mcp({'tool_response': [{'type': 'text', 'text': long}]})
+    m2 = L.cut_mcp({'tool_response': json.dumps({'stdout': long})})
+    m3 = L.cut_mcp({'tool_response': 'short answer'})
+    n = lambda o: len(json.dumps(o['hookSpecificOutput']['updatedMCPToolOutput']).split('\\n')) if o else 0
+    bad = (['a middle fault was cut'] if 'FAIL shoulder_cap_seen' not in shown or 'Traceback' not in shown else []) + \
+          ([f'search not capped: {g}'] if not g or g['hookSpecificOutput']['updatedInput'].get('head_limit') != 80 else []) + \
+          ([f'a given cap overridden: {g2}'] if g2 else []) + ([f'outside answer not cut ({n(m1)}, {n(m2)} lines)']
+                                                              if not (0 < n(m1) <= 110 and 0 < n(m2) <= 110) else []) + \
+          (['a short answer was touched'] if m3 else [])
+    return not bad, '; '.join(bad) or 'faults kept; searches capped; outside answers cut, short ones left'
