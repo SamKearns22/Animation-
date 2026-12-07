@@ -1275,6 +1275,1065 @@
    "cost": 2.23,
    "notes": 1,
    "repeats": []
+  },
+  {
+   "date": "2026-12-07",
+   "chat": "77adf371",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.02,
+   "src": "estimate",
+   "sid": "session_01GznaAT8ifHRwpNgzgUWTkG",
+   "steps": 131,
+   "hist_k": 244,
+   "kinds": {
+    "film-file search": 3.7,
+    "tool search": 26.5,
+    "page.py": 2.3,
+    "renders": 5.8,
+    "pictures": 2.4,
+    "edit results": 2.3,
+    "reading notes": 0.1,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "running checks and tools": 0.8,
+    "reading chat records": 0.1,
+    "reading files outside the project (scratch, logs)": 0.1,
+    "app tools (chats, files sent)": 0.1,
+    "Claude's words (thinking and writing)": 35.1,
+    "start-up reading": 14.8,
+    "messages and reminders": 5.2
+   },
+   "calls": {
+    "film-file search": 7,
+    "tool search": 93,
+    "whole-file .py read": 0,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 11,
+    "pictures": 7,
+    "other": 10
+   },
+   "split": {
+    "usd": 7.4082,
+    "total": 7.4082,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 33.5,
+     "Claude's words": 26.6,
+     "new writes": 20.5,
+     "start-up floor": 19.5
+    },
+    "origins": {
+     "Claude's words": 46.3,
+     "start-up floor": 19.5,
+     "result: tool search": 18.2,
+     "messages and reminders": 6.9,
+     "result: pictures": 3.1,
+     "result: film-file search": 3.0,
+     "Claude's edits": 1.4,
+     "result: other": 0.6,
+     "result: page.py": 0.6,
+     "result: renders": 0.3
+    },
+    "named": {
+     "thinking": 21.0,
+     "start-up reading (rules, tools, first files)": 19.5,
+     "writing code": 16.1,
+     "reading kit code": 13.7,
+     "commands": 8.1,
+     "our hooks (start-up, checks after each step)": 6.6,
+     "looking at pictures": 3.1,
+     "reading notes": 2.8,
+     "start-up and handover tools": 2.5,
+     "messages to Sam": 2.0,
+     "reading film code": 1.1,
+     "renders": 0.6,
+     "writing notes": 0.6,
+     "reading guides": 0.6,
+     "running checks and tools": 0.5,
+     "tool lookups": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "the app's notices and reminders": 0.2,
+     "git and saving": 0.2,
+     "reading chat records": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 30,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/places.py",
+      5.9,
+      0.1642
+     ],
+     [
+      "source/places_shop.py",
+      4.9,
+      0.1397
+     ],
+     [
+      "source/coplifting.py",
+      2.2,
+      0.0639
+     ],
+     [
+      "story/coplifting-places.txt",
+      1.5,
+      0.0436
+     ],
+     [
+      ".claude/settings.json",
+      0.6,
+      0.0158
+     ],
+     [
+      "source/humancheck.py",
+      0.6,
+      0.0158
+     ]
+    ],
+    "base_pct": 17.3
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 4,
+     "after show": 3
+    },
+    "other": {
+     "other": 18,
+     "shared:handover.py": 4,
+     "guides": 6,
+     "shared:places_shop.py": 5,
+     "shared:places_parts.py": 1,
+     "shared:places.py": 9,
+     "shared:humancheck.py": 1,
+     "shared:clipstamp.py": 2,
+     "shared:propsheet.py": 3,
+     "shared:kittests_proposals.py": 2,
+     "film notes": 4,
+     "shared:appsafe.py": 1,
+     "shared:disgraced.py": 5,
+     "shared:acting.py": 22,
+     "shared:actingset.py": 2,
+     "shared:sheet.py": 2,
+     "shared:cover.py": 5,
+     "shared:kittests.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      293
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git diff notes/logs/overrides.log | head -20; git log --oneline -3 origin/claude",
+      "",
+      1260
+     ],
+     [
+      2,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git checkout notes/logs/overrides.log && git checkout --detach origin/claude/cre",
+      "",
+      310
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAThY7GHnTtDKSE6tb3 --film coplift",
+      "",
+      11566
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaAThY7GHnTtDKSE6tb3 --film coplift",
+      "",
+      343
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      552
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n '1,13p;62,73p;125,131p' guides/job-packs.md",
+      "",
+      3446
+     ],
+     [
+      8,
+      "film",
+      "miss",
+      "source/places.py source/places_shop.py source/coplifting.py",
+      "^def \\|^KINDS\\|^PLAN_KINDS\\|^[A-Z_]* = ",
+      "",
+      2051
+     ],
+     [
+      9,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "sed -n 1,98p source/places_shop.py && sed -n 1195,1220p source/places_shop.py &&",
+      "",
+      4653
+     ],
+     [
+      10,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py",
+      "def kind\\b\\|def kind(",
+      "",
+      1569
+     ],
+     [
+      11,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py source/places_parts.py source/*.py",
+      "^@kind",
+      "",
+      4567
+     ],
+     [
+      12,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "prop\\|place",
+      "",
+      441
+     ],
+     [
+      13,
+      "film",
+      "miss",
+      "source/coplifting.py story/coplifting-places.txt",
+      "^##\\|^\\[",
+      "",
+      4827
+     ],
+     [
+      14,
+      "film",
+      "miss",
+      "story/coplifting-places.txt",
+      "sed -n 1,75p story/coplifting-places.txt",
+      "",
+      6037
+     ],
+     [
+      15,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 1,60p source/places.py",
+      "",
+      3677
+     ],
+     [
+      16,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 185,330p source/places.py",
+      "",
+      4516
+     ],
+     [
+      17,
+      "film",
+      "miss",
+      "source/places.py source/coplifting.py",
+      "^def ",
+      "",
+      4075
+     ],
+     [
+      18,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 554,620p source/places.py; sed -n 61,110p source/places.py",
+      "",
+      6466
+     ],
+     [
+      19,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "sed -n 283,365p source/places_shop.py; sed -n 628,660p source/places_shop.py",
+      "",
+      7394
+     ],
+     [
+      20,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "sed -n 884,1000p source/places_shop.py",
+      "",
+      7014
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "source/*.py .claude/settings.json source/sendguard*.py",
+      "send guard",
+      "",
+      43
+     ],
+     [
+      23,
+      "other",
+      "other",
+      ".claude/settings.json source/*.py",
+      "SendUserFile",
+      "",
+      1276
+     ],
+     [
+      24,
+      "other",
+      "shared:humancheck.py",
+      ".claude/settings.json source/humancheck.py",
+      "sed -n 115,160p .claude/settings.json; sed -n 515,600p source/humancheck.py",
+      "",
+      4656
+     ],
+     [
+      25,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py source/phonelook.py",
+      "override",
+      "",
+      1249
+     ],
+     [
+      26,
+      "other",
+      "shared:places.py",
+      "source/places.py source/people_parts.py source/*.py",
+      "B.canvas\\|def canvas",
+      "",
+      2908
+     ],
+     [
+      27,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "class LevelCam",
+      "",
+      4685
+     ],
+     [
+      28,
+      "other",
+      "shared:places.py",
+      "source/places.py source/*.py",
+      "self.x0\\b\\|self.x0 =",
+      "",
+      1449
+     ],
+     [
+      29,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py source/places.py",
+      "def dist\\|def box3",
+      "",
+      738
+     ],
+     [
+      32,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "display counter\\|chiller",
+      "",
+      615
+     ],
+     [
+      34,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "time python3 source/propsheet.py sheet coplifting \"display counter / sausage rol",
+      "",
+      540
+     ],
+     [
+      36,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py notes/props/coplifting",
+      "python3 - <<'EOF' p='source/propsheet.py' s=open(p).read() old=\"\"\" done = set() ",
+      "",
+      554
+     ],
+     [
+      39,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests*.py source/kittests_proposals.py",
+      "^def test_\\|^@test\\|^TESTS\\|def kt_",
+      "",
+      3772
+     ],
+     [
+      40,
+      "other",
+      "shared:kittests_proposals.py",
+      "source/kittests_proposals.py source/kittests.py",
+      "kittests_proposals",
+      "",
+      4296
+     ],
+     [
+      43,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| [0-9]* ",
+      "",
+      16
+     ],
+     [
+      44,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| 99 ",
+      "",
+      451
+     ],
+     [
+      45,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^| 100 ",
+      "",
+      1
+     ],
+     [
+      46,
+      "other",
+      "guides",
+      "guides/rule-history.md",
+      "tail -3 guides/rule-history.md | cut -c1-300",
+      "",
+      359
+     ],
+     [
+      48,
+      "film",
+      "after show",
+      "source/coplifting.py",
+      "git add -A && git commit -qm \"Prop sheet rule (rule 100, Sam's Y 7 Dec): propshe",
+      "",
+      2762
+     ],
+     [
+      49,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "employee",
+      "",
+      2127
+     ],
+     [
+      52,
+      "other",
+      "shared:appsafe.py",
+      "source/appsafe.py",
+      "x\\b\\|right\\|left\\|=\\s*(",
+      "",
+      716
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "warn\\|LOOK",
+      "",
+      60
+     ],
+     [
+      59,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py source/appsafe.py",
+      "^def faults\\|^def check\\|^def main",
+      "",
+      392
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      597
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      37
+     ],
+     [
+      63,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "sed -n 1,60p source/disgraced.py | head -70",
+      "",
+      3824
+     ],
+     [
+      64,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "^def state",
+      "",
+      3478
+     ],
+     [
+      65,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "disgraced\\|coplifting",
+      "",
+      6019
+     ],
+     [
+      66,
+      "other",
+      "shared:acting.py",
+      "source/acting.py story/*-moves.txt",
+      "stand",
+      "",
+      1635
+     ],
+     [
+      67,
+      "other",
+      "shared:disgraced.py",
+      "story/disgraced-moves.txt source/disgraced.py",
+      "def _acting_side",
+      "",
+      5308
+     ],
+     [
+      68,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "^def word_at\\|^def face_sp\\|^def screen_s\\|^SPAN\\|^SHOT_ID\\|^T = \\|^WHO\\|^def _e",
+      "",
+      5692
+     ],
+     [
+      69,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py source/mouths.py source/figure.py",
+      "^MOODS\\|^TRACK\\|^BLINKS\\|^HEARD",
+      "",
+      3814
+     ],
+     [
+      70,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      4183
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import actingset as AS; pr",
+      "",
+      2938
+     ],
+     [
+      72,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "def check_list",
+      "",
+      2714
+     ],
+     [
+      73,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "def block_key",
+      "",
+      4436
+     ],
+     [
+      74,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "def set_mood\\|def uses_set",
+      "",
+      1922
+     ],
+     [
+      75,
+      "other",
+      "shared:acting.py",
+      "story/*-moves.txt source/acting.py",
+      "^gesture:",
+      "",
+      36
+     ],
+     [
+      76,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "gestures",
+      "",
+      1693
+     ],
+     [
+      77,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/actingset.py",
+      "sed -n 960,990p source/acting.py; sed -n 361,372p source/actingset.py; python3 -",
+      "",
+      2143
+     ],
+     [
+      79,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/figure.py",
+      "def face(",
+      "",
+      2015
+     ],
+     [
+      80,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "def _face\\b\\|def _face(",
+      "",
+      1983
+     ],
+     [
+      81,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "^    '[a-z ]*'",
+      "",
+      798
+     ],
+     [
+      82,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "'clasp low'\\|'hand low front'\\|'press'\\|'lap fwd'",
+      "",
+      1364
+     ],
+     [
+      83,
+      "film",
+      "after show",
+      "source/coplifting.py source/views.py source/filmkit.py",
+      "^def frame",
+      "",
+      827
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "source/views*.py",
+      "^def person",
+      "",
+      103
+     ],
+     [
+      85,
+      "film",
+      "after show",
+      "source/coplifting.py story/coplifting-moves.txt source/acting.py notes/copliftin",
+      "text",
+      "",
+      2
+     ],
+     [
+      87,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "warn",
+      "",
+      667
+     ],
+     [
+      88,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "def register\\|FILMS = \\|import_module\\|disgraced",
+      "",
+      345
+     ],
+     [
+      89,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 1418,1432p source/acting.py",
+      "",
+      367
+     ],
+     [
+      90,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "warn",
+      "",
+      667
+     ],
+     [
+      91,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "warn",
+      "",
+      1223
+     ],
+     [
+      92,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "nothing lands on",
+      "",
+      661
+     ],
+     [
+      93,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 1240,1246p source/acting.py",
+      "",
+      291
+     ],
+     [
+      94,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "warn",
+      "",
+      57
+     ],
+     [
+      96,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "warn\\|^LOOK",
+      "",
+      166
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      31
+     ],
+     [
+      98,
+      "other",
+      "other",
+      "",
+      " 2>&1 | grep -v -i ",
+      "",
+      778
+     ],
+     [
+      99,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "def face_at",
+      "",
+      831
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      1003
+     ],
+     [
+      103,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n '/^def _slot_actors/,/^def install/p' source/places.py",
+      "",
+      1315
+     ],
+     [
+      104,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n '/^def turned_order/,/^def _inside/p' source/places.py; sed -n '/^def _be",
+      "",
+      5305
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      370
+     ],
+     [
+      106,
+      "other",
+      "shared:sheet.py",
+      "source/sheet.py",
+      "warn\\|^LOOK",
+      "",
+      48
+     ],
+     [
+      108,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      309
+     ],
+     [
+      109,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def person\\|head_yaw\\|def record\\|'head'",
+      "",
+      125
+     ],
+     [
+      110,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 295,400p source/cover.py",
+      "",
+      5433
+     ],
+     [
+      111,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 727,760p source/cover.py",
+      "",
+      1278
+     ],
+     [
+      112,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      862
+     ],
+     [
+      113,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/focus.py source/actingset.py source/movesize.py",
+      "\\.person(",
+      "",
+      519
+     ],
+     [
+      114,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 195,215p source/acting.py",
+      "",
+      953
+     ],
+     [
+      115,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def paused\\|def off\\|contextmanager",
+      "",
+      675
+     ],
+     [
+      116,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/acting.py source/focus.py",
+      "python3 - <<'EOF' p='source/cover.py' s=open(p).read() old=\"\"\"def begin(mode='co",
+      "",
+      588
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "warn\\|^LOOK",
+      "",
+      21
+     ],
+     [
+      118,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 1700 python3 source/kittests.py > /tmp/claude-0/s/671188395674/scratchpa",
+      "",
+      267
+     ],
+     [
+      119,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^## Where things stand",
+      "",
+      1550
+     ],
+     [
+      121,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -i '9s/then her work moves\\./then her work moves. Her round: done in chat 6;",
+      "",
+      119
+     ],
+     [
+      124,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "end\\|usage\\|python3",
+      "",
+      840
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "sleep 1; tail -5 /tmp/claude-0/-home-user-Animation-/77adf371-8f13-5a88-b814-35c",
+      "",
+      90
+     ],
+     [
+      126,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py end --film coplifting 2>&1 | tail -25",
+      "",
+      701
+     ],
+     [
+      129,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Coplifting chat 6: the acting (moves file, acting ",
+      "",
+      139
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
