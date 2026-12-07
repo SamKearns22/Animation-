@@ -4,3 +4,6 @@
 Why are kit tests running? Why are two kit tests running? Why are they running on Opus High?
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-07T16:28:59
+Tell me
+
