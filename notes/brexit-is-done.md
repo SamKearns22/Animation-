@@ -180,3 +180,6 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 | 3 "Well, in my opinion..." | Blair | 3: single, the grin then the lunge | genial, sincere, chuckle, big grin | hand on chest, breezy shrug, grin held 1.5 s | "Hague", then the lunge |
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 71.88% of a week (2026-11-27)
+
+## Not kit (new files that are not reusable kit; tool-health-fix 1, 7 Dec)
+| not kit | ow_room_plan.py | this film's own room plan from above (note 15): where each guest and wolf goes, shot 3 only |

@@ -210,6 +210,12 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
   film redraws exactly as it was; new films never touch it).
 - **Hair seen from every side:** `source/hairsheet.py` (the kit's men's cuts at 0, 45, 90, 135, 180 degrees on one
   sheet; `python3 source/hairsheet.py OUT.png [style ...] [--beard]`). Huang-derful note 59.
+- **Does a nod or lean read on screen:** `source/movesize.py` (a named nod or lean must move enough to be seen at
+  phone size; Open Wounds chat 32, the fresh-eye review saw "no nod reads").
+- **The paperwork a film needs, asked once:** `source/planning.py` (one list of the plan, benchmark, checks and acting
+  list a film still lacks, asked once instead of on every run; check audit B4, 26 Nov).
+- **Pictures from Wikimedia:** `source/wikifetch.py` (downloads reference photos the way Wikimedia accepts, slowly and
+  with a named client; Open Wounds chat 39).
 - **One hat size through a film:** `source/hat_size.py` (one size for a hat across every shot and every maker of it;
   Huang-derful note 57, the Santa hat). Reuse for any worn prop drawn by more than one piece of code.
 

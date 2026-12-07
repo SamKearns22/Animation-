@@ -82,7 +82,22 @@ class Rec:
                         cur[3].append(ln.strip())
         return out
 
+    def _load_added_films(self):
+        """Videos in animations/ (not drafts) first added in the last 7 days, on any branch."""
+        return sorted(set(_git('log', '--remotes', '--all', f'--since={self.since.isoformat()}', '--diff-filter=A',
+                               '--name-only', '--format=', '--', 'animations/*.mp4').split()) - {''})
+
     def _load_on_main(self):
+        # tool-health-fix 5 (7 Dec): on a short copy (a fresh chat holds only the last ~70 commits) a week's older work
+        # looked missing from the main line ("5 of 8 chats ... no work on the main line", a false alarm). The week's
+        # history is fetched first; a stale git lock left by a stopped fetch (over 10 minutes old) is cleared.
+        if _git('rev-parse', '--is-shallow-repository').strip() == 'true':
+            lock = os.path.join(ROOT, '.git', 'shallow.lock')
+            if os.path.exists(lock) and os.path.getmtime(lock) < datetime.now().timestamp() - 600:
+                os.remove(lock)
+            _git('fetch', '-q', f'--shallow-since={(self.since - timedelta(days=2)).date().isoformat()}', 'origin', MAIN)
+            if not _git('log', '-1', '--format=%H', 'origin/' + MAIN, f'--until={self.since.isoformat()}').strip():
+                self.short_copy = True
         ref = 'origin/' + MAIN if _git('rev-parse', '--verify', '-q', 'origin/' + MAIN).strip() else 'HEAD'
         return set(_git('log', ref, f'--since={self.since.isoformat()}', '--format=%H').split())
 
@@ -292,8 +307,17 @@ def modelguard_use(R):
     except OSError:
         log = ''
     began = _git('log', '--format=%cI', '--diff-filter=A', '--', 'notes/logs/modelguard.log').split()[-1:] or ['']
-    tried = [r for r in R.rows if r.get('model') in ('opus', 'fable') and (r.get('calls') or {}).get('routine')
-             and r.get('date', '') > began[0][:10]]                  # the log began on that day: later days only
+    import modelguard
+
+    def ran_routine(r):
+        """tool-health-fix 4b (7 Dec): the row's commands judged by the guard's rule as it is now, when the row keeps
+        them (chat 1ea51afe's 5 'routine' steps of 30 Nov were short clips an older count took for routine work)."""
+        cmds = [x[4] for x in ((r.get('search') or {}).get('list') or []) if len(x) > 4]
+        if cmds:
+            return any(modelguard.routine(c) for c in cmds)
+        return bool((r.get('calls') or {}).get('routine'))
+    tried = [r for r in R.rows if r.get('model') in ('opus', 'fable') and r.get('date', '') > began[0][:10]
+             and ran_routine(r)]                                     # the log began on that day: later days only
     slipped = [r for r in tried if (r.get('sid') or r.get('chat', ''))[-8:].lower() not in log]
     if slipped:
         return 'partly', (f'{_plural(len(slipped), "Opus chat")} ran routine work this week with no refusal logged '
@@ -504,16 +528,19 @@ def kittests_use(R):
 def ledger_reach(R):
     if not any(ev == 'Stop' and 'ledger.py auto' in c for ev, _, c in R.hooks):
         return 'broken', 'the automatic cost row is not switched on'
-    bare = [r for r in R.rows if not r.get('sid')]
+    # tool-health-fix 5 (7 Dec): rows written before the chat id was read a second way are named, not counted
+    bare = [r for r in R.rows if not r.get('sid') and r.get('date', '') >= FIX_DATE]
+    old = [r for r in R.rows if not r.get('sid') and r.get('date', '') < FIX_DATE]
     rowed = {(r.get('sid') or '')[-8:].lower() for r in R.rows}
-    worked = {s.lower() for _, _, s, fs in R.commits if s and any(not f.startswith('notes/ledger/') for f in fs)}
+    worked = {s.lower() for _, t, s, fs in R.commits if s and t[:10] >= FIX_DATE
+              and any(not f.startswith('notes/ledger/') for f in fs)}
     none = sorted(worked - rowed)
-    if bare and len(none) > max(1, len(worked) // 10):
-        return 'partly', (f'{len(bare)} of {len(R.rows)} cost rows this week do not say which chat they belong to, so '
-                          f'{len(none)} of {len(worked)} chats that saved work cannot be matched to a cost')
+    if bare:
+        return 'partly', f'{len(bare)} of {len(R.rows)} cost rows since {FIX_DATE} do not say which chat they belong to'
     if len(none) > max(1, len(worked) // 10):
-        return 'partly', f'{len(none)} of {len(worked)} chats that saved work this week have no cost row'
-    return 'ok', f'{len(worked) - len(none)} of {len(worked)} chats that saved work this week have a cost row'
+        return 'partly', f'{len(none)} of {len(worked)} chats that saved work since {FIX_DATE} have no cost row'
+    return 'ok', (f'{len(worked) - len(none)} of {len(worked)} chats that saved work since {FIX_DATE} have a cost row'
+                  + (f'; {len(old)} rows from before it name no chat (the chat\'s id was not read then)' if old else ''))
 
 
 def ledger_use(R):
@@ -585,6 +612,9 @@ def save_reach(R):
 
 
 def save_use(R):
+    on_main = R.on_main
+    if R.__dict__.get('short_copy'):
+        return 'broken', 'cannot judge: this copy of the project holds less than a week of history and could not fetch more'
     worked = {}
     for h, t, s, fs in R.commits:
         if s:
@@ -600,6 +630,17 @@ def save_use(R):
                   + (f', or a separate copy named in the notes ({len(named)})' if named else ''))
 
 
+def _is_final(humancheck, path):
+    """humancheck.is_final as a real send sees it: the kit tests switch on 'every video is final' (SENDGATE_ALL) for
+    themselves, and toolhealth imports them (catalogue_use), so the switch is set aside here (tool-health-fix 6)."""
+    was = os.environ.pop('SENDGATE_ALL', None)
+    try:
+        return humancheck.is_final(path)
+    finally:
+        if was is not None:
+            os.environ['SENDGATE_ALL'] = was
+
+
 def body_reach(R):
     import humancheck
     if not any(ev == 'PreToolUse' and 'humancheck.py sendgate' in c for ev, _, c in R.hooks):
@@ -608,20 +649,30 @@ def body_reach(R):
                      + glob.glob(os.path.join(ROOT, 'notes', 'archive', '*.md')))
     finals = [f for f in glob.glob(os.path.join(ROOT, 'animations', '*-vertical.mp4'))
               + glob.glob(os.path.join(ROOT, 'animations', '*-story.mp4')) if os.path.basename(f) in notes]
-    blind = [os.path.basename(f) for f in finals if not humancheck.is_final(f)]
+    blind = [os.path.basename(f) for f in finals if not _is_final(humancheck, f)]
     if blind:
         return 'partly', f'it does not know {blind[0]} is a finished film'
     return 'ok', f'it knows all {len(finals)} finished films'
 
 
 def body_use(R):
+    """Finished films first saved this week (tool-health-fix 6, 7 Dec: was every film a commit touched, so 50 old
+    films moved or re-saved read as new) each have a body check record, or were sent by Sam's own Override (his
+    choice, named; never a tool miss)."""
     import humancheck
-    new = sorted({f for _, t, _, fs in R.commits for f in fs if re.match(r'animations/[^/]+\.mp4$', f)})
+    new = sorted({f for f in R.added_films if _is_final(humancheck, os.path.join(ROOT, f))})
     bare = [f for f in new if os.path.exists(os.path.join(ROOT, f)) and humancheck.load(os.path.join(ROOT, f)) is None]
+    try:
+        over = open(os.path.join(ROOT, 'notes', 'logs', 'overrides.log'), encoding='utf-8').read()
+    except OSError:
+        over = ''
+    chosen = [f for f in bare if os.path.basename(f) in over]
+    bare = [f for f in bare if f not in chosen]
     if bare:
-        return 'partly', f'{_plural(len(bare), "finished film")} saved this week have no body check record'
-    return 'ok', (f'{_plural(len(new), "finished film")} this week, each with its record' if new
-                  else 'no finished film this week (clips and animatics go as made, Sam 26 Nov)')
+        return 'partly', f'{_plural(len(bare), "finished film")} first saved this week have no body check record (e.g. {bare[0]})'
+    said = f'; {_plural(len(chosen), "film")} sent by Sam\'s Override, his choice (e.g. {os.path.basename(chosen[0])})' if chosen else ''
+    return 'ok', (f'{_plural(len(new) - len(chosen), "finished film")} first saved this week, each with its record' if new
+                  else 'no finished film first saved this week (clips and animatics go as made, Sam 26 Nov)') + said
 
 
 def cast_reach(R):

@@ -1891,3 +1891,33 @@ def plain_words_learns_from_sam():
           (['"explain why" taught as confusion'] if more else []) + (['closing line only saved'] if 'by hand' not in whole else []) + \
           (['no everyday wording offered'] if 'main copy of the project' not in swap else [])
     return not bad, '; '.join(bad) or 'reads after another check, learns Sam\'s words, whole reply kept, swap offered'
+
+
+@test
+def health_reads_real_records():
+    """Tool-health-fix 4b-6 (Sam, 7 Dec): four false readings in the health check itself. (1) Finished films: only
+    those first saved this week count (50 old ones a commit touched were read as new), and one Sam sent with his
+    Override is his choice (Huang-derful's final, 6 Dec); (2) the model guard judges a chat's saved commands by its rule
+    as it is now (chat 1ea51afe's short clips were counted as routine work); (3) a chat whose id the app gives only in
+    its address is still named on its cost row; (4) on a copy too short to judge, saving says so, never "partly"."""
+    import ledger as L
+    T, _ = _health_rec()
+    a = T.body_use(T.Rec(added_films=['animations/huang-derful-final.mp4']))
+    b = T.modelguard_use(T.Rec(rows=[{'model': 'opus', 'date': '2099-01-01', 'chat': 'x', 'calls': {'routine': 5},
+                                      'search': {'list': [[1, '', '', '', 'python3 source/disgraced.py clip 2 4']]}}]))
+    c = T.modelguard_use(T.Rec(rows=[{'model': 'opus', 'date': '2099-01-01', 'chat': 'qqzzqq77', 'calls': {'routine': 1},
+                                      'search': {'list': [[1, '', '', '', 'python3 source/finish.py dam OUT.mp4']]}}]))
+    env = {k: os.environ.pop(k, None) for k in ('CLAUDE_CODE_REMOTE_SESSION_ID', 'CLAUDE_CODE_REMOTE_SDK_URL')}
+    os.environ['CLAUDE_CODE_REMOTE_SDK_URL'] = 'https://api.anthropic.com/v1/code/sessions/cse_01TESTabcdEFGH'
+    try:
+        sid = L.this_sid()
+    finally:
+        os.environ.pop('CLAUDE_CODE_REMOTE_SDK_URL', None)
+        os.environ.update({k: v for k, v in env.items() if v is not None})
+    r = T.Rec(commits=[], on_main=set())
+    r.short_copy = True
+    d = T.save_use(r)
+    bad = ([f'override send: {a}'] if a[0] != 'ok' or 'Override' not in a[1] else []) + \
+          ([f'clip read as routine: {b}'] if b[0] != 'ok' else []) + ([f'finish on Opus missed: {c}'] if c[0] != 'partly' else []) + \
+          ([f'id from the address: {sid}'] if sid != 'session_01TESTabcdEFGH' else []) + ([f'short copy: {d}'] if d[0] != 'broken' else [])
+    return not bad, '; '.join(bad) or 'new films only, Override named, guard by its rule now, id read, short copy said'

@@ -671,6 +671,9 @@ def _put_measure(row, m):
 def this_sid():
     """This chat's id in the app ('session_...'), from the cloud session's environment; None elsewhere."""
     r = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '')
+    if '_' not in r:                 # tool-health-fix 5 (7 Dec): 15 rows in a week named no chat; the app also gives
+        m = re.search(r'/sessions/(?:cse|session)_(\w+)', os.environ.get('CLAUDE_CODE_REMOTE_SDK_URL', ''))  # it here
+        r = 'cse_' + m.group(1) if m else ''
     return 'session_' + r.split('_', 1)[1] if '_' in r else None
 
 
