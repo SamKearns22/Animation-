@@ -1,6 +1,6 @@
 {
  "film": "coplifting",
- "estimate": 20.0,
+ "estimate": 22.0,
  "chats": [
   {
    "date": "2026-12-07",
@@ -315,6 +315,11 @@
  ],
  "checks": {},
  "stages": [
+  {
+   "name": "learn",
+   "pct": 2.0,
+   "done": null
+  },
   {
    "name": "cast",
    "pct": 4.0,

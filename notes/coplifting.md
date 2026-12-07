@@ -166,3 +166,12 @@ Total about 20% of a week: over the 15% aim (the shop, the robber's grabbing and
 - The cops never turn round, even on "right behind us?" (deadpan).
 - The seating area is empty: no other customers.
 - No sound effects or music (voices only), unless Sam asks.
+
+## Sam's answers to the plan (07 Dec)
+- 1: manager's hair tied back or long (option 2): needs learning first (no proven way for long hair or a ponytail). Pick: a low ponytail, tied back, as a food worker would; practise the solid ponytail on her and show Sam three versions.
+- 2: employee's hair in braids up in a bun (option 2): needs learning first; practise and show three versions.
+- 3: robber's hood DOWN. Pick: short, thinning, greasy grey-brown hair (proven short haircut) with grey stubble.
+- 4: Y, about 20% (now 22% with the two hair lessons).
+- 5: Y: the 19 shots and the staging picks are locked.
+- 6: "Explain more": answered in the next reply; nothing changed.
+Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
