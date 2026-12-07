@@ -20,3 +20,23 @@ shot 16 ee057c92a4 manager
 shot 17 9443fe9bea officer1,officer2,robber
 shot 18 ee057c92a4 manager
 shot 19 b5ef97bc0d officer1,officer2,robber
+board shot-board.jpg delivered=1796657185 drawn=1796657166 commit=527fc14d6 moves=0 (07 Dec 15:26)
+shot 1 e49be4d7d1 officer1,officer2
+shot 2 10a9a29b5b manager
+shot 3 e49be4d7d1 officer1,officer2
+shot 4 10a9a29b5b manager
+shot 5 e49be4d7d1 officer1,officer2
+shot 6 10a9a29b5b manager
+shot 7 e49be4d7d1 officer1,officer2
+shot 8 10a9a29b5b manager
+shot 9 e49be4d7d1 officer1,officer2
+shot 10 10a9a29b5b manager
+shot 11 e49be4d7d1 officer1,officer2
+shot 12 10a9a29b5b manager
+shot 13 e49be4d7d1 officer1,officer2
+shot 14 e01d46c673 manager
+shot 15 0b47e30ca1 officer1,officer2,robber
+shot 16 e01d46c673 manager
+shot 17 0b47e30ca1 officer1,officer2,robber
+shot 18 e01d46c673 manager
+shot 19 193653bd00 officer1,officer2,robber

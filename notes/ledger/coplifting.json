@@ -1308,6 +1308,16 @@
    }
   },
   {
+   "name": "board",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-07",
+    "spent": 9.37,
+    "steps": 22
+   },
+   "unplanned": true
+  },
+  {
    "name": "moves",
    "pct": 5.0,
    "done": null

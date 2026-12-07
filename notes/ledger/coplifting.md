@@ -13,6 +13,7 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 | cast | 4 |  |  |  |
 | sets | 4 |  |  |  |
 | board | 1 | 2026-12-07 | 9.11 | 114 |
+| board (unplanned) | 0 | 2026-12-07 | 9.37 | 22 |
 | moves | 5 |  |  |  |
 | animatic1 | 1.5 |  |  |  |
 | round | 3.5 |  |  |  |
