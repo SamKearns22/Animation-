@@ -1332,3 +1332,47 @@ def neck_flows_into_torso():
     return ok, (f'now: lines across {[(v, len(now[v])) for v in now]}, skin below from behind '
                 f'{now_below["back"]}/{now_below["three_back"]}; old: lines across {[(v, len(old[v])) for v in old]}, '
                 f'skin below from behind {old_below["back"]}')
+
+
+@test
+def prop_sheet_rule():
+    """Sam's Y (7 Dec, Coplifting: seven rounds of notes on the shop's bakes and fridge; "how do we get that accuracy
+    first time?"): a NEW prop kind refuses to draw without its own reference photo; with one, the send guard still
+    refuses a picture of the film until the kind's sheet (alone, close up, from each camera that sees it, beside the
+    photo) is drawn from the current code and looked at. Kinds from before the rule are free."""
+    import places as PL
+    import propsheet as PS
+    keep_before, keep_reg = PS.before(), PS.register()
+    try:
+        desc = PS._film_desc('coplifting')
+        v = desc['views']['side_a']
+        it = next(i for i in v['items'] if i['kind'] == 'till')
+        PS._CACHE['before'] = keep_before - {'till'}          # pretend the till is a new kind
+        PS._CACHE['reg'] = {k: p for k, p in keep_reg.items() if k != 'till'}
+        try:
+            PL.Piece(v, it, v['place']['colours'])
+            refused = False
+        except PS.NoPhoto:
+            refused = True
+        PS._CACHE['reg'] = dict(keep_reg, till=['references/coplifting/shop/greggs-counter-flemingate.jpg'])
+        PL.Piece(v, it, v['place']['colours'])                # with a photo it draws
+        rec = PS._record('coplifting')
+        PS._save('coplifting', {k: r for k, r in rec.items() if k != 'till'})
+        try:
+            gate_no_sheet = PS.send_faults(os.path.join(os.path.dirname(HERE), 'animations', 'coplifting', 'x.jpg'))
+            PS.sheet('coplifting', 'till', desc)
+            gate_unlooked = PS.faults('coplifting')
+            r = PS._record('coplifting')
+            r['till']['looked'] = 'test look'
+            PS._save('coplifting', r)
+            gate_ready = PS.faults('coplifting')
+        finally:
+            PS._save('coplifting', rec)
+        PS._CACHE['before'] = keep_before
+        free = PS.faults('coplifting')
+    finally:
+        PS._CACHE['before'], PS._CACHE['reg'] = keep_before, keep_reg
+    ok = (refused and any('till' in g and 'sheet' in g for g in gate_no_sheet)
+          and any('look' in g for g in gate_unlooked) and not gate_ready and not free)
+    return ok, (f'refused without photo {refused}; gate without sheet {gate_no_sheet}; unlooked {gate_unlooked}; '
+                f'ready {gate_ready}; old kinds free {free}')

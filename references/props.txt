@@ -1,0 +1,11 @@
+# Each prop kind's own reference photo(s) (prop sheet rule, Sam's Y, 7 Dec 2026; source/propsheet.py).
+# A line: KIND: path; path       or     KIND / ITEM: path       (paths from the project's top folder)
+# A kind not in references/props-before.txt is not drawn until it has a line here.
+
+# Coplifting (the Greggs shop)
+display counter: references/coplifting/shop/greggs-counter-flemingate.jpg
+display counter / sausage roll: references/coplifting/bakes/sausage-roll.png
+display counter / steak bake: references/coplifting/bakes/steak-bake.png
+display counter / pink jammie: references/coplifting/bakes/pink-doughnut.png
+display counter / yum yum: references/coplifting/bakes/yum-yum.jpg
+chiller / baguette: references/coplifting/bakes/greggs-baguettes-sam.jpg

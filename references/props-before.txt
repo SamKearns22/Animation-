@@ -1,0 +1,134 @@
+# Prop kinds that stood before the prop sheet rule (Sam's Y, 7 Dec 2026): free of it.
+arched gate
+arched window
+back counter
+barred window
+basin
+bench
+blanket from above
+block
+bollard
+book
+bookcase
+brick front
+brick marks
+cafe chair
+cafe table
+caged clock
+can
+candlestick
+carpet
+cctv sticker
+ceiling dome
+cell door
+chair back
+chandelier
+chiller
+chiller / baguette
+chiller / drink
+chiller / salad
+chiller / sandwich
+chiller / water
+clock
+cloud
+coaster
+coffee machine
+coffee shelf
+concrete frame
+cone
+cot along wall
+cot from above
+curtain
+dirt
+display counter
+display counter / sausage roll
+display counter / steak bake
+display counter / pink jammie
+display counter / ring doughnut
+display counter / yum yum
+display counter / cookie
+door
+door leaf
+double doors
+entrance
+fireplace
+flicker
+flood light
+floor tiles
+folder
+gavel
+gavel block
+glass screen
+glow
+grated window
+ground
+heap
+heras fence
+hoarding
+holding oven
+lamp post
+lines
+logo
+mantel clock
+menu screen
+microphone
+moonbeam
+moulded seat
+name card
+night
+night sky
+notepad
+notice
+noticeboard
+outer wall
+oval
+painting
+pallet
+panelled
+panels
+papers
+pilaster
+pin phone
+pinboard
+pipe
+pipe stack
+plan room
+planted wall
+pool table
+portacabin
+portrait
+prison bed
+razor wire
+room
+row
+royal arms
+scaffold
+shelf
+shop front
+sign board
+skip
+sky
+skyline
+slats
+small sign
+solid
+stair rail
+steps
+street window
+stroke
+studs
+table top
+tall glass
+till
+toilet
+tower crane
+tree
+tumbler
+vent
+wall tv
+wash
+water jug
+window
+window grid
+wired door
+witness box

@@ -278,6 +278,7 @@ class Piece:
         import places_parts as PP
         self.view, self.it, self.words = view, it, words
         self.kind = PP.KINDS[it['kind']]
+        __import__('propsheet').need_photo(it['kind'])   # Sam's Y (7 Dec): a new prop kind is drawn from its photo
         raw = it['raw']
         self.L = level(view)
         self.d0, self.d1 = _range(raw['depth']) if 'depth' in raw else (None, None)

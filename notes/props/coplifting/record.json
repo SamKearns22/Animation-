@@ -1,0 +1,182 @@
+{
+ "back counter": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/back-counter.jpg"
+ },
+ "cafe chair": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/cafe-chair.jpg"
+ },
+ "cafe table": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/cafe-table.jpg"
+ },
+ "ceiling dome": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/ceiling-dome.jpg"
+ },
+ "chiller": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/chiller.jpg"
+ },
+ "chiller / baguette": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/bakes/greggs-baguettes-sam.jpg"
+  ],
+  "sheet": "notes/props/coplifting/chiller--baguette.jpg"
+ },
+ "chiller / drink": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/chiller--drink.jpg"
+ },
+ "chiller / salad": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/chiller--salad.jpg"
+ },
+ "chiller / sandwich": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/chiller--sandwich.jpg"
+ },
+ "chiller / water": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/chiller--water.jpg"
+ },
+ "coffee machine": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/coffee-machine.jpg"
+ },
+ "coffee shelf": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/coffee-shelf.jpg"
+ },
+ "display counter": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/shop/greggs-counter-flemingate.jpg"
+  ],
+  "sheet": "notes/props/coplifting/display-counter.jpg"
+ },
+ "display counter / cookie": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/display-counter--cookie.jpg"
+ },
+ "display counter / pink jammie": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/bakes/pink-doughnut.png"
+  ],
+  "sheet": "notes/props/coplifting/display-counter--pink-jammie.jpg"
+ },
+ "display counter / ring doughnut": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/display-counter--ring-doughnut.jpg"
+ },
+ "display counter / sausage roll": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/bakes/sausage-roll.png"
+  ],
+  "sheet": "notes/props/coplifting/display-counter--sausage-roll.jpg"
+ },
+ "display counter / steak bake": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/bakes/steak-bake.png"
+  ],
+  "sheet": "notes/props/coplifting/display-counter--steak-bake.jpg"
+ },
+ "display counter / yum yum": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [
+   "references/coplifting/bakes/yum-yum.jpg"
+  ],
+  "sheet": "notes/props/coplifting/display-counter--yum-yum.jpg"
+ },
+ "floor tiles": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/floor-tiles.jpg"
+ },
+ "holding oven": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/holding-oven.jpg"
+ },
+ "logo": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/logo.jpg"
+ },
+ "menu screen": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/menu-screen.jpg"
+ },
+ "plan room": {
+  "code": "ed159a3cf77b",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/plan-room.jpg"
+ },
+ "shop front": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/shop-front.jpg"
+ },
+ "slats": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/slats.jpg"
+ },
+ "solid": {
+  "code": "ed159a3cf77b",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/solid.jpg"
+ },
+ "till": {
+  "code": "a6c1811ca919",
+  "looked": null,
+  "photos": [],
+  "sheet": "notes/props/coplifting/till.jpg"
+ }
+}

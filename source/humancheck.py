@@ -531,6 +531,10 @@ def sendgate():
             why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += __import__('clipstamp').send_faults(f if os.path.isabs(f) else os.path.join(root, f))   # rule 99
+        try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
+            why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        except Exception as e:
+            why.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
     if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
         try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
             why += __import__('touching').send_faults()

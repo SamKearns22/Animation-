@@ -284,10 +284,17 @@ def _street(p, pc, x0, x1, d, a):
 
 
 # ================================================================================================ counters and till
+def _counter_focus(a, item):
+    """Where the prop sheet's close-up looks for one bake (propsheet.py): the middle of the case at mid-glass."""
+    F, L, V = _frame(a, '-d')
+    return (*F.W(L / 2, V / 2, (a['base top'] + a['glass top']) / 2), 0.62)
+
+
 @kind('display counter', params={'base': 'c', 'trim': 'c', 'back': 'c', 'glass top': 'n', 'base top': 'n',
-                                 'face': 's', 'seed': 'n', 'tiers': 'n'},
+                                 'face': 's', 'seed': 'n', 'tiers': 'n', 'only': 's'},
       defaults={'base': (226, 226, 222), 'trim': STEEL, 'back': (204, 208, 212), 'glass top': 1.25, 'base top': 0.7,
-                'face': '-d', 'tiers': 3}, plan=True)
+                'face': '-d', 'tiers': 3}, plan=True,
+      items=lambda: [b[0] for b in BAKE_KINDS], focus=_counter_focus)
 def display_counter(p, img, cam, a, t):
     """A serving counter of glass display cases (x: its length, depth: front to back, z 0 to its glass top). The
     customer's side (`face`) shows a white base and a glass front over tiers of bakes on dark trays; the staff's side a
@@ -635,6 +642,8 @@ def _bakes(p, F, L, v0, v1, z, a, tier):
     tw = L / trays
     for k in range(trays):
         name, col, top, ln, dp, ht, shape = BAKE_KINDS[(k + tier * 2 + int(a.get('seed', 5))) % len(BAKE_KINDS)]
+        if a.get('only'):                              # the prop sheet: one kind of bake alone on every tray
+            name, col, top, ln, dp, ht, shape = next(b for b in BAKE_KINDS if b[0] == a['only'])
         F.poly(p, [(k * tw + 0.015, v0 + 0.01, z + 0.002), ((k + 1) * tw - 0.015, v0 + 0.01, z + 0.002),
                    ((k + 1) * tw - 0.015, v1 - 0.01, z + 0.002), (k * tw + 0.015, v1 - 0.01, z + 0.002)],
                (40, 40, 44), INK, 0.8)
@@ -914,10 +923,18 @@ def _chiller_slots(L, V):
     return slots
 
 
+def _chiller_focus(a, item):
+    """Where the prop sheet's close-up looks for one product (propsheet.py): the middle of its shelf."""
+    F, L, V = _frame(a, '+x')
+    z = next(zz for zz, k in CHILLER_SHELVES if k == item)
+    return (*F.W(L / 2, 0.1, z + 0.12), 0.62)
+
+
 @kind('chiller', params={'body': 'c', 'inside': 'c', 'header': 'c', 'face': 's', 'gone': 'nums', 'seed': 'n',
-                         'bays': 'n'},
+                         'bays': 'n', 'only': 's'},
       defaults={'body': (52, 56, 64), 'inside': (226, 236, 242), 'header': GREGGS_BLUE, 'face': '+x', 'gone': (),
-                'bays': 2}, plan=True)
+                'bays': 2}, plan=True,
+      items=lambda: sorted({k for _, k in CHILLER_SHELVES}), focus=_chiller_focus)
 def chiller(p, img, cam, a, t):
     """An open-front product fridge against a wall (x, depth: its footprint; z: floor to top; `face`: the way its open
     front looks): dark end panels, a blue header canopy with a lit strip, a pale lit inside, five shelves with white
@@ -949,7 +966,7 @@ def chiller(p, img, cam, a, t):
     slots = _chiller_slots(L, V)
     for zs, kind_ in CHILLER_SHELVES:
         F.poly(p, [(0, 0.02, zs), (L, 0.02, zs), (L, V, zs), (0, V, zs)], mix(a['inside'], (140, 150, 160), 0.3), INK, 1.2)
-        row = [s for s in slots if s[3] == zs and s[5] not in gone]
+        row = [s for s in slots if s[3] == zs and s[5] not in gone and a.get('only') in (None, s[4])]
         row.sort(key=lambda s: -F.dist((s[0] + s[1]) / 2, s[2], zs))
         for (u0, u1, v0, z, kk, idx) in row:
             _product(p, F, kk, u0, u1, v0, V, z, idx)
