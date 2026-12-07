@@ -45,3 +45,17 @@
 - "Cop 2: God, it is a scourge, you know. An absolute scourge.": scourge: nothing fits: build new, and say so; know: nothing fits: build new, and say so; absolute scourge: nothing fits: build new, and say so
 - "Cop 1: I hate that this is happening to you and I just want you to kno": hate: nothing fits: build new, and say so; happening: nothing fits: build new, and say so; want: nothing fits: build new, and say so; know: nothing fits: build new, and say so
 - "Cop 2: Big sucks.": big sucks: Water burst when a big body breaks the surface, flat house style, in m [`source/flying_whales_fx.py` (`burst_parts`, `draw]
+
+
+## Sam's answers to the plan (07 Dec)
+- 1: manager's hair tied back or long (option 2): needs learning first (no proven way for long hair or a ponytail). Pick: a low ponytail, tied back, as a food worker would; practise the solid ponytail on her and show Sam three versions.
+- 2: employee's hair in braids up in a bun (option 2): needs learning first; practise and show three versions.
+- 3: robber's hood DOWN. Pick: short, thinning, greasy grey-brown hair (proven short haircut) with grey stubble.
+- 4: Y, about 20% (now 22% with the two hair lessons).
+- 5: Y: the 19 shots and the staging picks are locked.
+- 6: "Explain more": answered in the next reply; nothing changed.
+Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
+
+Beat sheet agreed by Sam: 07 Dec (choice, not a mistake: keep the manager resigned and tired throughout; her lines changed to match).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.52% of a week (2026-12-07)

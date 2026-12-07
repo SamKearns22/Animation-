@@ -12,7 +12,7 @@
 - **Round 5 (07 Dec), done:** Sam ("Great" on the pastries) then: seating-side bakes in the wrong order (far doughnuts over near ones: rows drawn back to front for the counter side only; a mistake): places_shop._bakes now sorts every bake far to near from the lens; ring holes larger.
 - **Round 6 (07 Dec), done:** Sam "Are those the shapes of donuts?": no, pucks with a dot (a mistake); ring doughnuts are now true shaded rings (places_shop._torus: rounded sides, open hole, pale fryer band, sugar), drawn far to near.
 - **Sam: "Perfect" on the shop (seventh version, 07 Dec).** Sam asked how to get that accuracy first time. Proposed (awaiting his Y): a tool that, for every new prop kind, refuses to draw it without its own reference photo, and draws it alone, close up, from every camera that sees it, beside the photo, before any picture goes to Sam.
-- **Needs Sam:** his word on the shot board.
+- **Sam: "Override the board and continue building the film" (07 Dec, chat 5):** board passed by his Override. His check: the employee never moves on the board (a gap, not a choice): give her a round in the 9 counter-side shots (coffee machine, holding oven tray, back) in stand_at(t), then her work moves.
 - **Next:** FIRST the prop sheet tool Sam said Y to (his open rule request, the line above) (a process job, costed apart; chat 5 made no new prop kinds). Then Sam's notes on the board; then the moves (acting list): talking and eyelines, the robber's grabbing loop (touching tool, rehearsal clip first, rule 8), the employee's work loop, his walk out; then the first animatic (offer it first). Read: guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log); freeze/huangderful, freeze/dwpd, freeze/patriots5, freeze/patriots5+patriots5-story, freeze/disgraced (finished films kept frozen): not merged, on purpose.
 - **Cost:** chat 4 about 1.9% of a week (the cost watch's figure); chat 5: the session record gave no cost figure (get_session had no usage), not recorded.
@@ -181,15 +181,5 @@ phone (checked on the shot board; otherwise "clear", acting-set rule).
 Questions before writing it: none needed; the agreed beat sheet settled every line's tone (resigned manager; kind, useless officers).
 Acting notes sent to Sam: 07 Dec
 
-## Sam's answers to the plan (07 Dec)
-- 1: manager's hair tied back or long (option 2): needs learning first (no proven way for long hair or a ponytail). Pick: a low ponytail, tied back, as a food worker would; practise the solid ponytail on her and show Sam three versions.
-- 2: employee's hair in braids up in a bun (option 2): needs learning first; practise and show three versions.
-- 3: robber's hood DOWN. Pick: short, thinning, greasy grey-brown hair (proven short haircut) with grey stubble.
-- 4: Y, about 20% (now 22% with the two hair lessons).
-- 5: Y: the 19 shots and the staging picks are locked.
-- 6: "Explain more": answered in the next reply; nothing changed.
-Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
 
-Beat sheet agreed by Sam: 07 Dec (choice, not a mistake: keep the manager resigned and tired throughout; her lines changed to match).
-
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 9.37% of a week (2026-12-07)
+(Sam's answers to the plan, 07 Dec: moved to notes/archive/coplifting-notes.md in chat 5.)
