@@ -63,10 +63,10 @@
 - 22: HERE (data)
 - 29: GRABS (data)
 - 32: WANT (data)
-- 37: LEAN (data)
-- 38: BACK_LUNGE (data)
-- 39: MAX_BEND (data)
-- 40: LUNGE (data)
+- 35: LEAN (data)
+- 36: BACK_LUNGE (data)
+- 37: MAX_BEND (data)
+- 38: LUNGE (data)
 - 43: CYCLE (data)
 - 46: BAG_HAND (data)
 - 47: ABOVE (data)
@@ -77,15 +77,16 @@
 - 58: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
 - 64: `kind_of` 
 - 72: `times` The start of each grab between t0 (he starts) and t1 (he stops).
-- 78: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde ¦ r way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1).
-- 104: `chiller_gone` 
-- 108: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
-- 127: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as ¦ he shoves.
-- 137: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
-- 156: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same ¦ colour): in his fist by its middle, or under his flat hand as he shoves it down. Drawn before the bag, so the bag's front covers what is inside its mouth.
-- 184: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes) ¦ and that show on screen when he reaches (at least SEEN dots of the picture change when it is taken). Prints each verdict; returns the list.
-- 226: SEEN (data)
-- 229: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the ¦ film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98).
+- 78: `taken` What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or ¦ salad box comes out WITH the one standing behind it (both in his fist), so the slot empties to the fridge's pale back wall. Taking the front one alone showed its twin behind: the eye saw no change. A loaf: that one loaf.
+- 88: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde ¦ r way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1).
+- 114: `chiller_gone` 
+- 118: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
+- 137: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as ¦ he shoves.
+- 147: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
+- 166: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same ¦ colour): in his fist by its middle, or under his flat hand as he shoves it down. Drawn before the bag, so the bag's front covers what is inside its mouth.
+- 195: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes) ¦ and that the eye sees go: the full picture, his hand back over the bag (the end of the yank), with and without this take, must differ by at least SEEN dots (chat 10: the old test looked at the START of the grab, before his arm moved, so a bottle hidden behind him, or one whose twin stood behind it, passed). Whether a seen take is big enough on a phone is Sam's call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's. Prints each verdict; returns the list.
+- 242: SEEN (data)
+- 245: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the ¦ film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98).
 
 ## +coplifting_work.py (more of the same file, for a whole-project find)
 - 1: (the file) The employee's work behind the manager (Coplifting, chat 8; Sam's brief row 6: "stressed in the background making coffees, taking trays out the holding oven, attending to her tasks"; Sam on the board, 7 Dec: "the employee never moves"). She is seen only in camera A, from behind, so every task is one that reads from behind (rule 64): an arm up to the coffee machine's screen, a cup lifted out and set down at her side, the oven door pulled down, her lean into the oven, a tray carried side-on. Every thing she moves comes from somewhere and goes somewhere (Sam's grab notes: no product appearing in a hand or vanishing in the air): the cup she lifts out stays on the counter; the fresh cup comes off the stack by the milk jug; the tray leaves the oven (its `trays` goes down) and stays on the worktop; the door she opens is shut again. Her hands land on each thing with the touching tool (check_thing every frame they touch). ROUND ............. her afternoon: ('walk', place, t) sets off at t; ('do', task, t) starts a task at t (None: on arrival). Places: STAND_AT (x, depth, facing). Tasks: coffee, check (the oven: open, half out, back, shut), fetch (a tray out of the oven, carried), set (the tray down on the worktop), shut (the oven door), tidy (straightening the rolls on the worktop tray, loops till she leaves) timeline() ........ ROUND as timed pieces: (t0, t1, kind, what) at(t) ............. everything at t: where she stands, the task and its time, the door, the trays, the cups pose(...) ......... her joints at t (and what her hands touch, to check after drawing) things(...) ....... the loose things at t drawn in the room: cups set down, the tray on the worktop pieces(D, t) ...... the shop pieces' settings at t (the oven's door and trays, the machine's cup, the cup stack) rehearse(out) ..... rule 8's clip: python3 source/coplifting_work.py rehearse OUT.mp4
@@ -101,32 +102,34 @@
 - 54: CARRY (data)
 - 56: JIGGLE (data)
 - 60: `_ease` 
-- 65: `_span` 
-- 69: `_dist` 
-- 73: _TL (data)
-- 76: `timeline` ROUND as timed pieces (t0, t1, kind, what): 'stay' at a place, 'walk' (what: (from, to, carrying)), 'do' a tas ¦ k (what: (task, place)); tidy runs till she next sets off.
-- 112: `_done` How many of `task` have reached time at_u into them by t.
-- 121: `at` Everything about the employee's work at t: x, d, facing; seg (t0, t1, kind, what) and u (s into it); the ¦ oven's door (0 shut, 1 flat) and trays; the machine's cup; cups set down; the stack's top; the tray in play (None, or (frame, place, x, d, z, facing, rolls, cut)); what each hand does.
-- 165: `_nudges` How far her straightening has gone by t: nudge g (one roll, g % 9) is pushed straight from 0.25 to 0.45 s ¦ into it; returns (nudges fully done, (g, share) of the one under way or None).
-- 181: `_rolls` The worktop tray's rolls at t: each starts askew (JIGGLE) and lies straight once she has pushed it.
-- 193: `pieces` Set the shop pieces' settings for t (every view: the same oven, machine and stack).
-- 208: `_oven_trays` The trays the oven draws itself: all those in it, less one while a check has the top one out on its runner.
-- 216: `_machine_cup` 1 when a cup stands under the spout: lifted out at 1.4 s into a coffee, a fresh one put there at 2.5 s.
-- 225: `class _Ctx` The employee as placed in a view this frame: plan points to picture points and to her body's frame.
-- 241: `_pc` 
-- 248: `_rest` A hand hanging relaxed, a little in front of the hip (torso frame).
-- 253: `_tray_pts` Hand spots on a tray (its middle at plan (cx, cd), floor z, turned facing): 'corners' (the near edge, a ¦ hand's width in from each corner), 'rims' (each side's rim, halfway back), 'under' (its middle, beneath).
-- 264: `_oven_tray` The top tray drawn out of the oven by `slide` m: (x, z, d, facing) of its middle and floor.
-- 274: `_carried` A carried tray's (x, z, d, facing): in front of her, at CARRY.
-- 280: `plan_hands` What each hand does at this moment: {side: (a, b, w, contact)}: a and b are 'rest' or plan points (x, z, d), ¦ w the share of the way from a to b; contact: the hand is ON b (w 1) and is checked. Also the tray in play and the cup in hand (into st), and her lean.
-- 434: `_door_lean` Her lean while her hand is on the oven door's handle, `shut` 0 (flat) to 1 (closed): upright while the ¦ handle swings up past her chest (leaning in there folded her elbow: the arm guard), in only at the top, where the closed handle is just past her standing reach.
-- 441: `_holding` Standing still with the tray in her hands: after a fetch, before she sets off.
-- 448: `pose` (sp, joints, touches, draw_first) for the employee at t: her body (standing, or the brisk gait walking), her ¦ hands on what they hold (touching.reach), her lean and glance. touches: [(side, picture point, what)] to check after drawing; draw_first: [draw(img)] the thing in her hands, drawn before her (her hands go over it).
-- 498: `_pen` 
-- 505: `_tray_draw` 
-- 522: `_cup_draw` 
-- 533: `things` The loose things standing in the room at t, as painter actors (depth from the lens, draw(img), plan box): ¦ the cups she has set down and the tray on the worktop.
-- 561: `rehearse` Rule 8's rehearsal clip: her coffee (shot 2) and the tray out of the oven, carried and set down (shot 6), the ¦ whole of camera A as the film shows it (paper look), at 12 drawings a second.
+- 65: GLANCE (data)
+- 66: GLANCE_DEG (data)
+- 69: `_span` 
+- 73: `_dist` 
+- 77: _TL (data)
+- 80: `timeline` ROUND as timed pieces (t0, t1, kind, what): 'stay' at a place, 'walk' (what: (from, to, carrying)), 'do' a tas ¦ k (what: (task, place)); tidy runs till she next sets off.
+- 116: `_done` How many of `task` have reached time at_u into them by t.
+- 125: `at` Everything about the employee's work at t: x, d, facing; seg (t0, t1, kind, what) and u (s into it); the ¦ oven's door (0 shut, 1 flat) and trays; the machine's cup; cups set down; the stack's top; the tray in play (None, or (frame, place, x, d, z, facing, rolls, cut)); what each hand does.
+- 169: `_nudges` How far her straightening has gone by t: nudge g (one roll, g % 9) is pushed straight from 0.25 to 0.45 s ¦ into it; returns (nudges fully done, (g, share) of the one under way or None).
+- 185: `_rolls` The worktop tray's rolls at t: each starts askew (JIGGLE) and lies straight once she has pushed it.
+- 197: `pieces` Set the shop pieces' settings for t (every view: the same oven, machine and stack).
+- 212: `_oven_trays` The trays the oven draws itself: all those in it, less one while a check has the top one out on its runner.
+- 220: `_machine_cup` 1 when a cup stands under the spout: lifted out at 1.4 s into a coffee, a fresh one put there at 2.5 s.
+- 229: `class _Ctx` The employee as placed in a view this frame: plan points to picture points and to her body's frame.
+- 245: `_pc` 
+- 252: `_rest` A hand hanging relaxed, a little in front of the hip (torso frame).
+- 257: `_tray_pts` Hand spots on a tray (its middle at plan (cx, cd), floor z, turned facing): 'corners' (the near edge, a ¦ hand's width in from each corner), 'rims' (each side's rim, halfway back), 'under' (its middle, beneath).
+- 268: `_oven_tray` The top tray drawn out of the oven by `slide` m: (x, z, d, facing) of its middle and floor.
+- 278: `_carried` A carried tray's (x, z, d, facing): in front of her, at CARRY.
+- 284: `plan_hands` What each hand does at this moment: {side: (a, b, w, contact)}: a and b are 'rest' or plan points (x, z, d), ¦ w the share of the way from a to b; contact: the hand is ON b (w 1) and is checked. Also the tray in play and the cup in hand (into st), and her lean.
+- 440: `_door_lean` Her lean while her hand is on the oven door's handle, `shut` 0 (flat) to 1 (closed): upright while the ¦ handle swings up past her chest (leaning in there folded her elbow: the arm guard), in only at the top, where the closed handle is just past her standing reach.
+- 447: `_holding` Standing still with the tray in her hands: after a fetch, before she sets off.
+- 454: `pose` (sp, joints, touches, draw_first) for the employee at t: her body (standing, or the brisk gait walking), her ¦ hands on what they hold (touching.reach), her lean and glance. touches: [(side, picture point, what)] to check after drawing; draw_first: [draw(img)] the thing in her hands, drawn before her (her hands go over it).
+- 504: `_pen` 
+- 511: `_tray_draw` 
+- 528: `_cup_draw` 
+- 539: `things` The loose things standing in the room at t, as painter actors (depth from the lens, draw(img), plan box): ¦ the cups she has set down and the tray on the worktop.
+- 567: `rehearse` Rule 8's rehearsal clip: her coffee (shot 2) and the tray out of the oven, carried and set down (shot 6), the ¦ whole of camera A as the film shows it (paper look), at 12 drawings a second.
 
 ## actcheck.py (311 lines)
 - 1: (the file) actcheck: does the drawn acting carry the acting list? (Sam, 29 Nov, Patriots 5 notes on animatic 6: "the acting notes you provided earlier in the build have not been convincingly implemented in many scenes. Often, you describe the acting required in context very well in your plan but only get it right when I ask you to take a look at those same notes a second time.") Why it was missed: rule 74's checks proved the acting list was written and sent, and that a talking head moves at all (preflight.head_life_faults); nothing measured the drawing against the list. A head that bobs 2 px passed, so shots 3, 5, 6 and 10 of Patriots 5 went to Sam with the list's "eager", "sincerely touched", "big hand gestures" and "startles" barely visible. This check measures, from the recorded drawing (cover.py splits every person into body, arms and head), how much each acting person moves, at phone size, in head-heights, and compares it with Sam's own good example: the Patriot's "Jesus Christ, lads" in Patriots 3 (a new big arm pose about twice a second, eyes darting). MAP sample 40 ........ track(film, who, t0, t1, fps): per time, each part's box, centre and far point (the hand end of an arm: hand_end, the arm pixel furthest from the body's centre, or from the frame edge cutting it) and a small grey copy of the head (the face) measure 90 ....... energy(track): hand beats a second (a hand moving more than BEAT_HH head-heights in a third of a second, counted once per move), hand travel a second, head travel, face changes (the head's own drawing changing inside its box: eyes, brows, mouth) rows 150 ......... ROWS in the film (ACT_ROWS: (shot, who, kind, t0, t1) shot-relative, kind 'talk' or 'react'); face_step(), face_faults() .. the face from the settings the drawing used (views_d.face_settings, recorded by cover): a change is the settings moving FACE_UNIT; saucer eyes (WIDE_MAX) where Sam did not ask for them (the film's FACE_ASKED), and wide eyes then a half-shut droop (Sam's notes 36, 44) faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19) example .......... notes/learn/acting-weak/ (Sam's 29 Nov words; the measured numbers of the good and weak shots) python3 source/actcheck.py FILM every ACT_ROWS row of the film python3 source/actcheck.py FILM SHOT WHO [KIND] one row (the whole shot) gate ............. gate(name): finish.py stops an animatic unless the last full run was on this code, all PASS

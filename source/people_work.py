@@ -71,12 +71,19 @@ def word(p, cx, cy, text, h, col, stroke, pitch=1.0):
     """`text` in stroked letters, centred on (cx, cy), letters h tall (x-height for lower case)."""
     if _mirrored(p, cx, cy):
         p = PP._Flip(p, cx)
-    adv = h * 0.95 * pitch
-    x = cx - adv * len(text) / 2 + adv * 0.08
+    # Each letter takes its own width plus one even gap (Sam, chat 10: "'Police' text has sloppy pagination": every
+    # letter got the same box, so the thin I stood in a wide hole: "POL I CE").
+    def span(ch):
+        xs = [gx for st in GLYPHS.get(ch, []) for gx, _ in st] or [0.0, 0.5]
+        return min(xs), max(xs)
+    gap = h * 0.3 * pitch
+    total = sum((span(ch)[1] - span(ch)[0]) * h for ch in text) + gap * (len(text) - 1)
+    x = cx - total / 2
     for ch in text:
+        lo, hi = span(ch)
         for st in GLYPHS.get(ch, []):
-            p.line([(x + gx * h, cy - h / 2 + gy * h) for gx, gy in st], col, stroke)
-        x += adv
+            p.line([(x + (gx - lo) * h, cy - h / 2 + gy * h) for gx, gy in st], col, stroke)
+        x += (hi - lo) * h + gap
 
 
 def _outline(sp):
