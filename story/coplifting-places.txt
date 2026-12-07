@@ -41,6 +41,7 @@ slats: x -2.4 to 2.6, z 0.92 to 3.0, depth 8.4, face -d, colour wood, line colou
 solid: x 1.86 to 1.96, z 0.92 to 1.32, depth 7.95 to 8.05, colour 246 244 238, line 1.2 (a stack of paper cups)
 solid: x 1.98 to 2.08, z 0.92 to 1.22, depth 7.95 to 8.05, colour 246 244 238, line 1.2 (a second stack of cups)
 solid: x 0.58 to 0.7, z 0.92 to 1.06, depth 7.9 to 8.0, colour 200 204 210, line 1.2 (the milk jug)
+solid: x 0.38 to 0.46, z 0.92 to 1.22, depth 7.8 to 7.88, colour 246 244 238, line 1.2 (the cups to hand by the milk jug)
 coffee shelf: x -1.12 to 0.62, z 1.68 to 2.22, depth 8.25 to 8.4, seed 1 (the coffee shelf and slogan)
 logo: x 0.72 to 1.62, z 1.8 to 2.14, depth 8.4, face -d (the Greggs sign on the back wall)
 menu screen: x -0.94 to -0.16, z 2.32 to 2.84, depth 8.4, title Bakes, word HOT, accent 240 90 60, picture bake (menu screen one)

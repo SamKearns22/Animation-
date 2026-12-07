@@ -740,10 +740,57 @@ def coffee_machine(p, img, cam, a, t):
                (L * 0.44, -0.008, z0 + H * 0.44)], STEEL, INK, 1.0)
     F.box3(p, L * 0.15, L * 0.85, -0.04, V * 0.3, z0, z0 + 0.03, (90, 94, 100), 1.0)
     if a['cup']:
-        F.poly(p, [(L * 0.4, -0.02, z0 + 0.03), (L * 0.6, -0.02, z0 + 0.03), (L * 0.63, -0.02, z0 + 0.15),
-                   (L * 0.37, -0.02, z0 + 0.15)], (246, 244, 238), INK, 1.0)
-        F.poly(p, [(L * 0.385, -0.021, z0 + 0.08), (L * 0.615, -0.021, z0 + 0.08), (L * 0.62, -0.021, z0 + 0.11),
-                   (L * 0.38, -0.021, z0 + 0.11)], GREGGS_BLUE, None, 1)
+        paper_cup(p, F, L * 0.5, -0.02, z0 + 0.03, L * 0.1)
+
+
+def paper_cup(p, F, u, v, z, half=0.05):
+    """A white Greggs paper cup with its blue band, its foot's middle at local (u, v, z), facing the frame's lens
+    side: the machine's own cup, and the same cup in the employee's hand or set down (Coplifting chat 8)."""
+    F.poly(p, [(u - half, v, z), (u + half, v, z), (u + half * 1.3, v, z + 0.12), (u - half * 1.3, v, z + 0.12)],
+           (246, 244, 238), INK, 1.0)
+    F.poly(p, [(u - half * 1.15, v - 0.001, z + 0.05), (u + half * 1.15, v - 0.001, z + 0.05),
+               (u + half * 1.2, v - 0.001, z + 0.08), (u - half * 1.2, v - 0.001, z + 0.08)], GREGGS_BLUE, None, 1)
+
+
+class At(Face):
+    """A local frame for a loose thing in the plan (Coplifting chat 8: a tray in the employee's hands, a cup set down):
+    its middle at plan (x, d), turned `facing` (plan degrees, as a person's: 180 faces +d, 90 faces +x); u runs to its
+    right, v forward, z is height. Drawn with any piece's lens (`pc`)."""
+
+    def __init__(self, pc, x, d, facing=180.0):
+        self.pc, self.face = pc, 'at'
+        a = math.radians(facing)
+        self.f = (math.sin(a), -math.cos(a))          # forward on the plan (x, d)
+        self.r = (-math.cos(a), -math.sin(a))         # its right
+        self.o = (x, d)
+        self.len, self.v_len, self.box = 0.0, 0.0, (x, x, d, d)
+
+    def W(self, u, v, z):
+        return (self.o[0] + u * self.r[0] + v * self.f[0], z, self.o[1] + u * self.r[1] + v * self.f[1])
+
+    def N(self, nu, nv, nz):
+        return (nu * self.r[0] + nv * self.f[0], nz, nu * self.r[1] + nv * self.f[1])
+
+
+TRAY_W, TRAY_D = 0.53, 0.4          # a holding oven tray (m): across the oven's opening, front to back
+TRAY_ROLLS = [(-0.16 + 0.16 * i, -0.13 + 0.13 * r) for r in range(3) for i in range(3)]   # 9 rolls: (u, v) middles
+
+
+def tray(p, F, z, rolls=None, cut=None):
+    """One holding oven tray of sausage rolls in frame F (its middle at local u 0, v 0; z its floor): a dark steel
+    sheet with a low rim and the display case's own sausage rolls on it (BAKE_KINDS, from Greggs' photo), far rows
+    first. rolls: [(u, v)] where each roll's middle is (TRAY_ROLLS when None). cut: draw only the part with v below it
+    (a tray half out of the oven: the rest is inside, behind the oven's front)."""
+    hw, hd = TRAY_W / 2, TRAY_D / 2
+    v1 = hd if cut is None else min(hd, cut)
+    if v1 <= -hd:
+        return
+    F.box3(p, -hw, hw, -hd, v1, z, z + 0.012, (70, 72, 78), 1.0, faces=('front', 'left', 'right', 'top', 'back'))
+    name, col, top, ln, dp, ht, shape = BAKE_KINDS[0]
+    for u, v in sorted(rolls if rolls is not None else TRAY_ROLLS, key=lambda q: -F.dist(q[0], q[1], z)):
+        if v + dp / 2 > v1:
+            continue
+        _bake(p, F, shape, col, top, u - ln / 2, v - dp / 2, ln, dp, z + 0.012, ht)
 
 
 @kind('holding oven', params={'colour': 'c', 'face': 's', 'open': 'n', 'trays': 'n', 'glow': 'c'},
@@ -789,6 +836,32 @@ def holding_oven(p, img, cam, a, t):
     F.poly(p, [dp(i0 - 0.02, 0), dp(i1 + 0.02, 0), dp(i1 + 0.02, 1), dp(i0 - 0.02, 1)], None, STEEL, 2.2)
     F.poly(p, [dp(i0 + 0.05, 0.9), dp(i1 - 0.05, 0.9), dp(i1 - 0.05, 0.97), dp(i0 + 0.05, 0.97)], STEEL, INK, 1.0)
     _tint(img, cam, pc, F, [dp(i0, 0), dp(i1, 0), dp(i1, 1), dp(i0, 1)], (255, 240, 220), 0.1)   # warm glass, no slash
+
+
+def oven_spots(pc, open_=0.0, trays=3):
+    """Where the employee's hands go on the holding oven (Coplifting chat 8), as plan points (x, z, d), from the same
+    numbers holding_oven draws with: 'handle' (the door's handle bar's middle at `open_`), 'hinge' (the door's
+    hinge line's middle), 'top' (the top tray's middle at the front of its runner, its floor height), and the frame
+    F itself (for trays drawn sliding out)."""
+    F = Face(pc, '-d', 0.0, pc.x1 - pc.x0, (pc.d1 - pc.d0) if pc.d1 is not None else 0.0)
+    L = pc.x1 - pc.x0
+    i0, i1, j0, j1 = 0.05, L - 0.05, pc.z0 + 0.06, pc.z1 - 0.12
+    hh = j1 - j0 + 0.04
+    ang = math.radians(90.0 * max(0.0, min(1.0, open_)))
+    n = int(trays)
+    top = j0 + 0.03 + (n - 1) * (j1 - j0 - 0.06) / max(1, n) + 0.006 if n else None
+    return {'handle': F.W(L / 2, -0.01 - math.sin(ang) * hh * 0.935, j0 - 0.02 + math.cos(ang) * hh * 0.935),
+            'hinge': F.W(L / 2, -0.01, j0 - 0.02), 'top': None if top is None else F.W((i0 + i1) / 2, 0.0, top),
+            'F': F, 'reach': hh * 0.935}
+
+
+def machine_spots(pc):
+    """Where hands go on a coffee machine (plan points (x, z, d)), from coffee_machine's own numbers: 'screen' (the
+    touch screen's middle), 'cup' (the cup's foot on the drip tray), 'grip' (the cup's middle)."""
+    F = Face(pc, '-d', 0.0, pc.x1 - pc.x0, (pc.d1 - pc.d0) if pc.d1 is not None else 0.0)
+    L, H = pc.x1 - pc.x0, pc.z1 - pc.z0
+    return {'screen': F.W(L * 0.5, -0.005, pc.z0 + H * 0.74), 'cup': F.W(L * 0.5, -0.02, pc.z0 + 0.03),
+            'grip': F.W(L * 0.5, -0.02, pc.z0 + 0.09)}
 
 
 # ================================================================================================ screens, shelf, logo

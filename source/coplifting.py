@@ -14,8 +14,8 @@ MAP
   stills ................ both views: python3 source/coplifting.py stills OUT_DIR
   BENCHMARK ............. rule 3 (from the notes' list)
   LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats
-  EMP_ROUND, employee_at  the employee's round behind the manager (coffee, worktop, oven), a different task each
-                          counter-side shot
+  employee_at ........... the employee's round behind the manager: coplifting_work.ROUND (coffee, the oven, the
+                          worktop; her work moves, the things she moves, a different task each counter-side shot)
   stand_at(t), picture(t)  who stands where at t; the frame at t (the board draws it)
 """
 import math
@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from PIL import Image  # noqa: E402
 import coplifting_grab as _GR  # noqa: E402
+import coplifting_work as _WK  # noqa: E402
 import touching as _TC  # noqa: E402
 
 FILM = 'coplifting'
@@ -103,7 +104,7 @@ def frame(view, stand=None, t=None):
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     L = PL.LevelCam.of(D, view)
-    actors, touch = [], None
+    actors, touch, work = [], None, None
     for who, (x, d, facing) in stand.items():
         cx, cd = cam_xd(view, x, d)
         if cd < 0.4:
@@ -115,28 +116,41 @@ def frame(view, stand=None, t=None):
                 sp, joints, hy = got
         k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole_y = L.p(cx, cd, 0.0)
+        first = []
         if who == 'robber' and t is not None:
             sp, joints, touch = robber_pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
+        if who == 'employee' and t is not None:
+            sp, joints, hy, work, first = _WK.pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
         box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
         actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
-                       hy=hy, who=who: DRAWN.__setitem__(who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j,
-                                                                       head_yaw=hy)), box))
+                       hy=hy, who=who, first=first: ([f(im) for f in first], DRAWN.__setitem__(
+                           who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j, head_yaw=hy))), box))
     # a turned camera: every piece and person painted far to near by their distance from THIS lens (places.paint_with;
     # the back/mid/front layers go by plan depth, which says nothing on a turned camera)
     for v in D['views'].values():                    # the fridge empties as he takes (every view sees the same shelves)
         for it in v['items']:
             if it['kind'] == 'chiller':
                 it['raw']['gone'] = _GR.chiller_gone(_GR.at(t, T['grab'], T['crazy'])) if t is not None else ''
+    _WK.pieces(D, t)                                 # the oven's door and trays, the machine's cup, the cup stack
+    if t is not None:
+        actors += _WK.things(view, t)                # the cups she has set down, the tray on the worktop
     PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'))
     if touch:                                       # his hand closed on the product: did it land on it? (touching
         placed, pt = touch                           # tool: a frame whose hand missed is not made)
         placed.pts = DRAWN['robber']
         _TC.check_thing(placed, 'R', pt, who='the product he takes')
         GRAB_TOUCH[t] = (pt, placed)
+    if work:                                        # the employee's hands on what she holds (the same check)
+        WORK_TOUCH[t] = []
+        for sd, pt, what in work[1]:
+            work[0].pts = DRAWN['employee']
+            _TC.check_thing(work[0], sd, pt, who=what)
+            WORK_TOUCH[t].append((pt, work[0]))
     return img.convert('RGB')
 
 
+WORK_TOUCH = {}                                     # t -> [(picture point, placed)] the employee's hands on things
 GRAB_TOUCH = {}                                     # t -> (picture point, placed) of each frame his hand is on a product
 
 
@@ -226,31 +240,12 @@ for _n in ('15', '17', '19'):
 DOOR = (-1.75, 1.35, 0.0)          # just inside the door, facing out to the street
 
 
-# The employee's round behind the manager (Sam, 7 Dec, on the board: "the employee never moves"): her three places
-# at the back counter, each in camera A and clear of the app's edges, back to the shop floor (she never looks up).
-# Each of the 9 counter-side shots catches her at a different task; a walk shows in shots 6, 10 and 14.
-EMP_AT = {'coffee': (0.85, 7.55, 180.0),     # coffee machine one: making a coffee
-          'worktop': (0.05, 7.55, 180.0),    # the worktop between: setting down a tray, bagging an order
-          'oven': (-0.55, 7.55, 180.0)}      # the holding oven: a tray out
-EMP_ROUND = [(0.0, 'coffee'), (6.5, 'worktop'), (12.0, 'oven'), (15.2, 'worktop'), (17.0, 'coffee'),
-             (26.5, 'oven'), (31.0, 'worktop'), (37.5, 'coffee'), (41.0, 'oven'), (48.0, 'worktop'), (56.0, 'coffee')]
-EMP_PACE = 1.15                    # metres a second: a brisk walk behind the counter
-
-
+# The employee's round behind the manager (Sam, 7 Dec, on the board: "the employee never moves"): her places at the
+# back counter, each in camera A, back to the shop floor; chat 8: her work at each (coplifting_work.ROUND).
 def employee_at(t):
-    """(x, depth, facing) of the employee at t: at each step of EMP_ROUND she sets off from where she was to the
-    next place, walking side-on (facing her way: 90 towards +x, -90 towards -x), then turns back to her work."""
-    here = EMP_AT[EMP_ROUND[0][1]]
-    for t0, place in EMP_ROUND[1:]:
-        to = EMP_AT[place]
-        dur = abs(to[0] - here[0]) / EMP_PACE
-        if t < t0:
-            return here
-        if t < t0 + dur:
-            u = (t - t0) / dur
-            return (here[0] + (to[0] - here[0]) * u, here[1], 90.0 if to[0] > here[0] else -90.0)
-        here = to
-    return here
+    """(x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places)."""
+    st = _WK.at(t)
+    return (st['x'], st['d'], st['facing'])
 
 
 def shot_of(t):
