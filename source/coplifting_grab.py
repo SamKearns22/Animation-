@@ -29,15 +29,15 @@ from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + 
 GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (47, 0.0), (21, 38.0), (1262, 8.0), (45, 0.0), (1263, 8.0), (35, 0.0),
          (44, 0.0), (32, 0.0), (2049, 14.0), (2035, 14.0), (1254, 8.0), (43, 0.0), (1253, 8.0), (19, 38.0), (31, 0.0),
          (1252, 8.0), (30, 0.0)]   # plan_grabs(), 7 Dec chat 9, on the fridge's new wall: every one seen and in reach
-WANT = [46, 33, BAG_LOAF + 264, 47, 21, 34, 48, BAG_LOAF + 262, 45, BACK_GONE + 33, 20, BACK_GONE + 46,
-        BAG_LOAF + 263, BACK_GONE + 47, BACK_GONE + 34, 49, BAG_LOAF + 261, BACK_GONE + 21, BACK_GONE + 48,
-        BAG_LOAF + 260, 35, BACK_GONE + 45, BACK_GONE + 20, 44, 32, BACK_GONE + 49, BACK_GONE + 35,
-        BAG_LOAF + 254, 22, BACK_GONE + 44, 43, BAG_LOAF + 253, BACK_GONE + 32, 19, 31, BACK_GONE + 22, BAG_LOAF + 252,
-        BACK_GONE + 43, 42, BACK_GONE + 19, 30]
+WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 262, 47, 31, 20, 43, 34,
+        BAG_LOAF + 254, 42, 30, BAG_LOAF + 253, 19, 41, 29, BAG_LOAF + 252, 22, 40, 28, BAG_LOAF + 261, 49, 36,
+        BAG_LOAF + 260, 18, 39, 50, BAG_LOAF + 251, 48, 37, BAG_LOAF + 250, 51]   # front slots: each take empties one (taken)
 LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 38.0, 'water': 45.0}
-BACK_LUNGE = 14.0                 # one standing behind: he throws himself further into the fridge
-MAX_BEND = 45.0                   # degrees from the hips at most (70 folded him flat, his head in the fridge)
-LUNGE = 18.0                      # every reach throws his weight in a little (Sam: "really forceful grabbing")
+BACK_LUNGE = 0.0                  # (chat 10: a whole slot is taken at once, so no reach to the one behind)
+MAX_BEND = 42.0                   # degrees from the hips at most (only the low salad shelf needs it)
+LUNGE = 4.0                       # every reach throws his weight in a little (Sam: "really forceful grabbing");
+# chat 10, Sam 7 Dec: "he's leaning far too forward with his head": 18 tipped him 18-26 degrees at every eye-level
+# shelf, his head a head-width over the shelf; the force now comes from the snap and the shove, not the lean
 # One grab, pacey (Sam, 7 Dec: "make the movements more pacey, like a robber who's shoving everything into his
 # bags"): a snap reach, a short grip, a yank back over the bag, a shove down into it with the flat hand, out again.
 CYCLE = 0.85                      # (was 0.8: on the new wall 20 products pass the plan, 20 x 0.85 fills the stretch)
@@ -75,6 +75,16 @@ def times(t0, t1):
     return [t0 + i * CYCLE for i in range(n)]
 
 
+def taken(g):
+    """What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or
+    salad box comes out WITH the one standing behind it (both in his fist), so the slot empties to the fridge's pale
+    back wall. Taking the front one alone showed its twin behind: the eye saw no change. A loaf: that one loaf."""
+    if BAG_LOAF <= g < BACK_GONE:
+        return [g]
+    g = g - BACK_GONE if g >= BACK_GONE else g
+    return [g, g + BACK_GONE]
+
+
 def at(t, t0, t1):
     """What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab under
     way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1)."""
@@ -86,7 +96,7 @@ def at(t, t0, t1):
             break
         u = t - s
         if u >= REACH + 0.03:                  # his hand closes on it: off the shelf
-            gone.append(g)
+            gone += taken(g)
         if u >= SHOVE:                         # shoved in: in the bag
             fill += FILL_STEP
         if u < CYCLE or i == len(starts) - 1:
@@ -175,16 +185,20 @@ def card_prop(g, under_palm=False, side='R'):
         if idx >= BAG_LOAF:                   # a wrapped loaf from the basket, lying across his hand
             f = _Flat(hx, foot, k)
             S._baguette(p, f, f, -0.17, 0.17, 0.0, 0.0, idx - BAG_LOAF + 100 * 0)
-        else:
-            S._card(p, kind_, hx, foot, k, idx + (7 if back else 0))
+        else:                                 # the pair from one slot: the one from behind a little up and back
+            S._card(p, kind_, hx - 6, foot - 8, k, idx + 7)
+            S._card(p, kind_, hx, foot, k, idx)
     draw.side = side
     return draw
 
 
 def plan_grabs(view='side_b'):
     """Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
-    and that show on screen when he reaches (at least SEEN dots of the picture change when it is taken). Prints each
-    verdict; returns the list."""
+    and that the eye sees go: the full picture, his hand back over the bag (the end of the yank), with and without
+    this take, must differ by at least SEEN dots (chat 10: the old test looked at the START of the grab, before his
+    arm moved, so a bottle hidden behind him, or one whose twin stood behind it, passed). Whether a seen take is big
+    enough on a phone is Sam's call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's.
+    Prints each verdict; returns the list."""
     import numpy as np
     import coplifting as C
     import touching as TC
@@ -202,12 +216,14 @@ def plan_grabs(view='side_b'):
         except TC.TouchFault as e:
             print(f'  {g} ({kind_of(g)}): out of reach: {e}')
             continue
-        st = at(ts, t0, t1)
-        stand = {w: p for w, p in C.stand_at(ts).items() if w in C.IN_VIEW[view]}
+        tl = ts + YANK                            # his hand back over the bag, the product in his fist
+        st = at(ts, t0, t1)                       # the shelf just before this take
+        stand = {w: p for w, p in C.stand_at(tl).items() if w in C.IN_VIEW[view]}
+
         C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'])
-        a = np.asarray(C.frame(view, stand, ts)).astype(int)
-        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'] + [g])
-        b = np.asarray(C.frame(view, stand, ts)).astype(int)
+        a = np.asarray(C.frame(view, stand, tl)).astype(int)
+        C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in st['gone'] + taken(g))
+        b = np.asarray(C.frame(view, stand, tl)).astype(int)
         C._GR.chiller_gone = real
         seen = int((np.abs(a - b).sum(2) > 30).sum())
         if seen < SEEN:
@@ -223,7 +239,7 @@ def plan_grabs(view='side_b'):
     return keep
 
 
-SEEN = 100                        # dots of the picture a product must cover to be taken (it is seen to be there)
+SEEN = 60                         # dots that must change when a take leaves the shelf (a hidden one changes ~0)
 
 
 def rehearse(out, t0=44.4, t1=48.6, frames=None):
