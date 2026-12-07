@@ -4,7 +4,8 @@ Kind: tool job (process work, own cost line: `ledger.py appcost tool-health-fix 
 Asked in Coplifting's plan chat (session_01GznaARi3KVNDuGwoUZpPfZ). Coplifting is held until this is done.
 Coplifting's beat sheet: agreed by Sam on 7 Dec (recorded by the Coplifting chat; do not ask again).
 
-## Where things stand (7 Dec, chat 1, session_01GznaAShenHYanuKpFETo2G)
+## Where things stand (7 Dec, end of chat 1, session_01GznaAShenHYanuKpFETo2G)
+Job DONE: 15 of 16 working (the 16th is this chat until its push). Next: Coplifting. Open rule requests: none.
 `toolhealth.py` on 7 Dec 09:48 said 9 of 16 working. Since the 7 Dec list was written, the model guard and the cost
 records read "working" (nothing to do), and "Saving to GitHub" newly read "partly": that one was a false alarm (this
 copy held only the last 71 commits of history, so older chats' work looked missing; with history fetched it reads
@@ -80,8 +81,8 @@ Sam, 7 Dec (mid-job): "Once the fixes are done, switch back to the film." Next: 
 
 ## Not kit (new files that are tools or this film's one-off pieces)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.73% of a week (2026-12-07)
 
 ## Handover (7 Dec, chat 1)
-Open rule requests: none.
 Named, not merged (logs only): claude/wizardly-fermi-27yl91 (notes/logs/plainwords.log).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.73% of a week (2026-12-07)
