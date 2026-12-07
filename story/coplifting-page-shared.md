@@ -9,42 +9,42 @@
 - 34: HAS (data)
 - 35: TITLE (data)
 - 41: STAND (data)
-- 49: IN_VIEW (data)
-- 53: BENCHMARK (data)
-- 66: _S (data)
-- 69: `_setup` 
-- 84: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 93: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 100: `frame` 
-- 153: WORK_TOUCH (data)
-- 154: GRAB_TOUCH (data)
-- 157: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the ¦ product's picture point) while his hand is on it, else None. Before the first grab and after he stops: the bag hanging at his side (its fill so far).
-- 197: _SCRIPT (data)
-- 219: DUR (data)
-- 222: SHOT_VIEW (data)
-- 223: SHOTS (data)
-- 235: T (data)
-- 237: SHOT_CAST (data)
-- 240: DOOR (data)
-- 245: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
-- 251: `shot_of` 
-- 255: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
-- 272: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 286: WHO (data)
-- 287: ROW0 (data)
-- 288: ACT_ID (data)
-- 289: ACT_SPAN (data)
-- 299: `act_of` 
-- 303: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by ¦ their length, as the lips are; Sam's takes replace this.
-- 318: TRACK (data)
-- 321: BLINKS (data)
-- 325: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the ¦ kit (the passed set); the eyes go where the block's focus keys say.
-- 336: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 344: DRAWN (data)
-- 345: _MOVES (data)
-- 348: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places ¦ them; marks unused); head moves sized from each camera's distance.
-- 364: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the ¦ employee's work and the robber's grabbing come in their own blocks later: drawn standing till then).
-- 378: `stills` 
+- 51: IN_VIEW (data)
+- 55: BENCHMARK (data)
+- 68: _S (data)
+- 71: `_setup` 
+- 86: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 95: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 102: `frame` 
+- 155: WORK_TOUCH (data)
+- 156: GRAB_TOUCH (data)
+- 159: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the ¦ product's picture point) while his hand is on it, else None. Before the first grab and after he stops: the bag hanging at his side (its fill so far).
+- 199: _SCRIPT (data)
+- 221: DUR (data)
+- 224: SHOT_VIEW (data)
+- 225: SHOTS (data)
+- 237: T (data)
+- 239: SHOT_CAST (data)
+- 242: DOOR (data)
+- 247: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 253: `shot_of` 
+- 257: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
+- 274: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 288: WHO (data)
+- 289: ROW0 (data)
+- 290: ACT_ID (data)
+- 291: ACT_SPAN (data)
+- 301: `act_of` 
+- 305: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by ¦ their length, as the lips are; Sam's takes replace this.
+- 320: TRACK (data)
+- 323: BLINKS (data)
+- 327: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the ¦ kit (the passed set); the eyes go where the block's focus keys say.
+- 338: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 346: DRAWN (data)
+- 347: _MOVES (data)
+- 350: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places ¦ them; marks unused); head moves sized from each camera's distance.
+- 366: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the ¦ employee's work and the robber's grabbing come in their own blocks later: drawn standing till then).
+- 380: `stills` 
 
 ## +coplifting_cast.py (more of the same file, for a whole-project find)
 - 1: (the file) Coplifting's cast picture (chat 3, 7 Dec; rule 89): the five people in costume from the people file (story/coplifting-people.txt; clothes in source/people_work.py), the robber carrying his bag for life. pose(sp, bag) ..... the standing pose; bag: 0..1 (the robber's bag for life in his near hand), None: no bag draw(img, cam, x, y, s, sp, yaw, bag) .. one figure lineup(OUT) ....... the cast picture for Sam: row 1 all five front on at their true heights (the bag full); row 2 the same turned three-quarter; row 3 side-on as camera B sees them (the officers side by side, the robber side-on with the bag); row 4 their heads, front on, larger. The house paper look on the whole picture (rule S7). Also writes the clean picture (OUT with -clean) for the checks and the critique. python3 source/coplifting_cast.py lineup OUT.jpg
@@ -84,9 +84,9 @@
 - 137: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as ¦ he shoves.
 - 147: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
 - 166: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same ¦ colour): in his fist by its middle, or under his flat hand as he shoves it down. Drawn before the bag, so the bag's front covers what is inside its mouth.
-- 195: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes) ¦ and that the eye sees go: the full picture, his hand back over the bag (the end of the yank), with and without this take, must differ by at least SEEN dots (chat 10: the old test looked at the START of the grab, before his arm moved, so a bottle hidden behind him, or one whose twin stood behind it, passed). Whether a seen take is big enough on a phone is Sam's call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's. Prints each verdict; returns the list.
-- 242: SEEN (data)
-- 245: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the ¦ film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98).
+- 195: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes) ¦ and that the eye sees go. Chat 11 (Sam, 7 Dec: "use the glow tool ... or the colour-seeing tool ... to see and understand our complicated shots, first time"): at the end of the yank (his hand back over the bag) the product's OWN picture is the change its take makes in the empty room (nobody drawn); what shows is the change it makes with everyone drawn; a take counts only when at least SHARE of its own picture shows. (Chat 10 counted changed dots, so a slot half behind his head or the bag passed on a sliver.) Whether a seen take is big enough on a phone is Sam's call (Sam, 7 Dec: "I will decide if it is too small for a phone"), not this test's. Prints each verdict; returns the list.
+- 244: SHARE (data)
+- 247: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the ¦ film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98).
 
 ## +coplifting_work.py (more of the same file, for a whole-project find)
 - 1: (the file) The employee's work behind the manager (Coplifting, chat 8; Sam's brief row 6: "stressed in the background making coffees, taking trays out the holding oven, attending to her tasks"; Sam on the board, 7 Dec: "the employee never moves"). She is seen only in camera A, from behind, so every task is one that reads from behind (rule 64): an arm up to the coffee machine's screen, a cup lifted out and set down at her side, the oven door pulled down, her lean into the oven, a tray carried side-on. Every thing she moves comes from somewhere and goes somewhere (Sam's grab notes: no product appearing in a hand or vanishing in the air): the cup she lifts out stays on the counter; the fresh cup comes off the stack by the milk jug; the tray leaves the oven (its `trays` goes down) and stays on the worktop; the door she opens is shut again. Her hands land on each thing with the touching tool (check_thing every frame they touch). ROUND ............. her afternoon: ('walk', place, t) sets off at t; ('do', task, t) starts a task at t (None: on arrival). Places: STAND_AT (x, depth, facing). Tasks: coffee, check (the oven: open, half out, back, shut), fetch (a tray out of the oven, carried), set (the tray down on the worktop), shut (the oven door), tidy (straightening the rolls on the worktop tray, loops till she leaves) timeline() ........ ROUND as timed pieces: (t0, t1, kind, what) at(t) ............. everything at t: where she stands, the task and its time, the door, the trays, the cups pose(...) ......... her joints at t (and what her hands touch, to check after drawing) things(...) ....... the loose things at t drawn in the room: cups set down, the tray on the worktop pieces(D, t) ...... the shop pieces' settings at t (the oven's door and trays, the machine's cup, the cup stack) rehearse(out) ..... rule 8's clip: python3 source/coplifting_work.py rehearse OUT.mp4
@@ -3907,7 +3907,7 @@
 - 270: `walliams_head` 
 - 275: `_head` 
 
-## people_work.py (333 lines)
+## people_work.py (340 lines)
 - 1: (the file) people_work: work clothes for the people kit (Coplifting cast, 7 Dec; Sam's brief rows 5-9: Greggs uniforms for the manager and the employee, the two officers' police uniforms, the robber's black hoodie and bag for life). Each piece is a people-file extra (`extras: polo, badge` and so on), drawn in the front torso's own units and wrapped round the turned body (views.WrapPen), with its own back where it shows from behind (people.turned()). polo_torso ........ a shop's polo shirt: a flat two-point collar, a placket with two buttons, the shop's logo on the wearer's left chest (Greggs: yellow lower-case 'greggs' on a blue tab); `polo_back` the collar's band from behind badge_torso ....... a white name badge on the wearer's right chest (the manager) police_torso ...... a UK response officer's hi-vis vest cover over a black top: hi-vis yellow, a silver band round the body, POLICE in black on a silver chest panel, a radio on the shoulder, a body camera, the black duty belt with pouches and buckle at the waist; `police_back` POLICE across the back hoodie_torso ...... a black pullover hoodie: the hood lying back round the neck (Patriot 5's disguise.hood made a kit piece), its edges crossing at the throat, two drawstrings, the pouch pocket, a ribbed hem; `hoodie_back` the hood lying on the upper back bag_prop(fill) .... a large woven bag for life hanging from the right hand by its two handles; fill 0 (empty, flat and folded) to 1 (stuffed, bulging); a prop for the pose's 'props' list Lettering is stroked (people_parts' glyph way), so it wraps with the body and never reads backwards (_Flip).
 - 25: HERE (data)
 - 35: GREGGS_BLUE (data)
@@ -3919,20 +3919,20 @@
 - 45: GLYPHS (data)
 - 61: `_mirrored` True when the pen draws mirrored here (a turned or flipped body): lettering is then flipped back about cx.
 - 70: `word` `text` in stroked letters, centred on (cx, cy), letters h tall (x-height for lower case).
-- 82: `_outline` 
-- 93: `_inside` Points kept under the body's top edge and inside its sides (a piece never pokes past the body's outline).
-- 100: `polo_torso` The Greggs polo (navy, long sleeves: the outfit's jumper and shirt in the polo's colour): a flat collar lying ¦ round the neck with its two points down the front, a placket with two buttons (the top one open: a small V of skin), the logo on the wearer's left chest (our right, front on).
-- 121: `polo_back` The polo from behind: the collar's band across the back of the neck.
-- 127: `badge_torso` A white name badge on the wearer's right chest (our left, front on): the manager's.
-- 137: `_vest_hem` 
-- 141: `_belt` The black duty belt at the waist: a buckle at the front; pouches (cuffs, spray, baton) on the hips.
-- 157: `police_torso` The hi-vis vest cover worn by UK response officers, over a black long-sleeved top (the outfit: jumper and ¦ shirt black): yellow from the shoulders to the waist, a round neck, the armholes cut in so the black shoulders show; a silver band round the body; a silver panel across the chest lettered POLICE in black; the radio clipped on the wearer's left shoulder (our right), the body camera on the right chest; the duty belt below it.
-- 188: `police_side` The vest seen side-on (its own drawing: the front's lettering wrapped round the side broke POLICE into 'LICE' ¦ and 'POL', cast picture 1): the yellow side from under the arm to the hem, the silver band round the body, the radio's edge on the front of the shoulder, the belt with a pouch on the hip. No lettering shows side-on.
-- 209: `police_strap_over` views.HEAD_WEAR (drawn after the arms): side-on, the vest's shoulder strap lies OVER the top of the arm, so ¦ the black sleeve starts under the strap (critique 1, cast: "the black arm starts at the collar ... reads as an arm growing from the chest"). The head prop's frame: the neck's foot at hy + 150 (disguise.blanket).
-- 222: `police_back` The vest cover from behind: yellow, the silver band, POLICE across the shoulders; the belt.
-- 239: `hoodie_torso` A black pullover hoodie, hood down (Sam's answer 3, 7 Dec): the hood lies back round the neck (its rolled edge ¦ shows above each shoulder, as disguise.hood), its two edges cross at the throat; two pale drawstrings hang from the crossing; the pouch pocket across the belly with its slanted openings; a ribbed band at the hem. Seams in a lighter grey so they read on black.
-- 273: `hoodie_back` The hood lying on the upper back (disguise.hood's back), its centre seam; the ribbed hem.
-- 286: `bag_prop` A large woven bag for life hanging from one fist by its two handles (Sam's brief row 9: "large bag for ¦ life"): about 40 cm wide, 36 tall and 16 deep (a supermarket's large bag). Carried at the side its broad face runs front to back: `face` 0 shows the narrow end (seen from the front), 1 the broad face (side-on); for a turn of yaw degrees, abs(sin(yaw)). Empty (fill 0) it hangs flat and folded; full (1) it bulges and the tops of a sandwich box, a bottle and a baguette show over the rim. The handles run up into the fist (critique 1, cast: "hand floats above the bag with a gap"); drawn behind the hand (draw.held). Person units.
+- 89: `_outline` 
+- 100: `_inside` Points kept under the body's top edge and inside its sides (a piece never pokes past the body's outline).
+- 107: `polo_torso` The Greggs polo (navy, long sleeves: the outfit's jumper and shirt in the polo's colour): a flat collar lying ¦ round the neck with its two points down the front, a placket with two buttons (the top one open: a small V of skin), the logo on the wearer's left chest (our right, front on).
+- 128: `polo_back` The polo from behind: the collar's band across the back of the neck.
+- 134: `badge_torso` A white name badge on the wearer's right chest (our left, front on): the manager's.
+- 144: `_vest_hem` 
+- 148: `_belt` The black duty belt at the waist: a buckle at the front; pouches (cuffs, spray, baton) on the hips.
+- 164: `police_torso` The hi-vis vest cover worn by UK response officers, over a black long-sleeved top (the outfit: jumper and ¦ shirt black): yellow from the shoulders to the waist, a round neck, the armholes cut in so the black shoulders show; a silver band round the body; a silver panel across the chest lettered POLICE in black; the radio clipped on the wearer's left shoulder (our right), the body camera on the right chest; the duty belt below it.
+- 195: `police_side` The vest seen side-on (its own drawing: the front's lettering wrapped round the side broke POLICE into 'LICE' ¦ and 'POL', cast picture 1): the yellow side from under the arm to the hem, the silver band round the body, the radio's edge on the front of the shoulder, the belt with a pouch on the hip. No lettering shows side-on.
+- 216: `police_strap_over` views.HEAD_WEAR (drawn after the arms): side-on, the vest's shoulder strap lies OVER the top of the arm, so ¦ the black sleeve starts under the strap (critique 1, cast: "the black arm starts at the collar ... reads as an arm growing from the chest"). The head prop's frame: the neck's foot at hy + 150 (disguise.blanket).
+- 229: `police_back` The vest cover from behind: yellow, the silver band, POLICE across the shoulders; the belt.
+- 246: `hoodie_torso` A black pullover hoodie, hood down (Sam's answer 3, 7 Dec): the hood lies back round the neck (its rolled edge ¦ shows above each shoulder, as disguise.hood), its two edges cross at the throat; two pale drawstrings hang from the crossing; the pouch pocket across the belly with its slanted openings; a ribbed band at the hem. Seams in a lighter grey so they read on black.
+- 280: `hoodie_back` The hood lying on the upper back (disguise.hood's back), its centre seam; the ribbed hem.
+- 293: `bag_prop` A large woven bag for life hanging from one fist by its two handles (Sam's brief row 9: "large bag for ¦ life"): about 40 cm wide, 36 tall and 16 deep (a supermarket's large bag). Carried at the side its broad face runs front to back: `face` 0 shows the narrow end (seen from the front), 1 the broad face (side-on); for a turn of yaw degrees, abs(sin(yaw)). Empty (fill 0) it hangs flat and folded; full (1) it bulges and the tops of a sandwich box, a bottle and a baguette show over the rim. The handles run up into the fist (critique 1, cast: "hand floats above the bag with a gap"); drawn behind the hand (draw.held). Person units.
 
 ## phonelook.py (145 lines)
 - 1: (the file) phonelook: a small phone-size picture from each tool the moment it makes a piece (Right first time point 3; plan step 3, notes/proposals/right-first-time.md: "each tool that makes a person, pose or set gives one small phone-size sheet the moment it is made, looked at then, as a viewer, piece by piece; not saved up for the animatic"). made() ........... called by the tools that make a piece: people.load (each person in the film's people file), places.load (each view in the film's places file), posegallery.pose (each gallery pose). A piece whose description is new or changed since the record (its words hashed) gets its picture drawn at once in a separate process (so nothing the drawing sets can touch the film being drawn) and one line printed: "LOOK (phone size): what, where". Seen before: nothing, no cost. draw() ........... (phonelook_draw.py, its own program) the picture itself, each tile one phone screen (360 x 640, a third of the film's 1080 x 1920): person: front, three-quarter, side, three-quarter behind, behind (a full-length shot), then the face close (head and shoulders), true colours, the film's own stamps (people.load) place: the view painted by the kit alone (places.picture), no cast pose: the pose on the plain model from five views (posegallery.test), at film scale baseline() ....... (phonelook_draw.py) marks every piece that exists now as seen, with no picture (finished films are never redrawn) RECORD ........... notes/phone/made.tsv (committed, merge=union): film, kind, name, hash, date, picture OFF .............. no picture while the kit tests run (KITTESTS_RUNNING) or with PHONELOOK=off Finished films: their pieces are in the baseline, so nothing is drawn for them and none of their frames change (the picture is made in another process; the tools' return values are untouched). python3 source/phonelook.py draw FILM person|place|pose NAME [OUT.png] draw one now (pose: FILM is 'kit') python3 source/phonelook.py baseline mark everything that exists as seen python3 source/phonelook.py list [FILM] the pictures made, newest last
