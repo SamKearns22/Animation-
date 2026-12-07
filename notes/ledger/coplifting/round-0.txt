@@ -1,0 +1,65 @@
+== critique, round 0 pass 1 (2026-12-07): 8 fault(s), 0 can't tell
+-- look.md --
+1: Bakery shop interior, menu boards "Bakes HOT", "Coffee TASTY", "Breakfast READY", "Every coffee is freshly ground", "GREGGS", pastry trays, oven.
+2: Wide shop view, "GREGGS" sign, window, blue chairs, ceiling tiles, pastry trays in foreground, empty, calm.
+3: Close view of display trays: pink iced doughnuts, chocolate cookies, pastries, glass glare streak.
+4: Oven with glowing pastries, black till, coffee machine with blue screen, counter, no people.
+5: Tall drinks and sandwich fridge shelves, blue canopy, bottles, glass reflections, tilted empty aisle.
+-- result.md --
+## Faults
+FAULT A2 S3 P1 [2, 3]: display counters - drawn as flat open trays seen from above, no glass cases, no stacked shelves; references show multi-tier glass cases with a front panel. Panel 2 should show the backs with sliding doors, not trays facing the camera.
+FAULT O3 A1 P3 [1, 2, 4]: bakes - sausage rolls, yum yums, steak bakes are not nameable; tan ovals and bars. Only pink doughnuts and cookies read.
+FAULT O2 O6 P1 [2, 3, 4, 5]: white diagonal streak - reads as a crack, pole or stick through the bakes, oven and fridge, not glass reflection. It sits in front of the bakes and slashes them.
+FAULT O1 A2 P1 [3, 4]: menu screens - wording "Bakes HOT / Coffee TASTY / Breakfast READY" does not match references (TASTY, HOT, READY with drink and food pictures). Screens are tiny flat boards, no pictures. Slogan band lacks the real wording and the pictures beside it.
+FAULT S5 P1 [4]: back wall - blank cream void, no wood panelling, no green pledge band, no posters. Panel 4 is half empty wall.
+FAULT O5 P4 [1]: till and small black boxes - float on the counter, no feet, grey shadow blocks hang under the counter edge. Coffee machines are cropped to one grey block with a blue screen, not machines.
+FAULT S3 S5 P2 []: street, tables and wood slat wall - shop front is blank grey and pink bands, no people, no high street, no visible café tables (chairs only). Fridge on right is cut off at the edge.
+FAULT O3 S1 P5 [2]: product fridge - reads as a dark shelf frame under a blue canopy. Drinks, sandwiches, baguettes, salad boxes are not nameable. Tilt is steep, a brown blob is cut off at lower right, and the glass lines confuse the view.
+FAULT S6 P1 [2]: set differs between shots - panel 1 has no ceiling slats or wood side walls, and the floor is not shown. Panel 2 floor is pale tile where the references show a brown floor.
+CAN'T TELL P2 [1]: does the GREGGS sign read the right way round at full size, and is the logo colour right. Picture needed: panel 2 sign at full size.
+
+## Checked
+1-5
+
+## Cold look
+Missed: panel 5 is a product fridge (I called it a tilted aisle); the bakes in 3 were just "pastries"; the oven in 4 looked like a glowing box. I did not name the glass cases in 1 or 3 as cases, because they read as open trays. I named "GREGGS" and the menu words correctly. That confirms O3 and A1 faults above.
+
+## Not on the list
+- Colour and light: set is bright and flat, references are warm and dark with ceiling spotlights. suggested line: S10 The set's light and colour match the references.
+- Crop: key items cut by panel edges (machines, fridge, oven). suggested line: S11 Nothing the brief names is cut off by the frame.
+- Props missing from the brief: free-standing wooden display stand and the posters. suggested line: S12 Every large furnishing in the references is in the set.
+
+== critique, round 0 pass 2 (2026-12-07): 9 fault(s), 0 can't tell
+-- look.md --
+1: Bakery counter, menu boards "Bakes HOT", "Coffee TASTY", "Breakfast READY", "Every coffee is freshly ground", GREGGS sign, oven, donuts; empty shop.
+2: Wide shop interior, GREGGS sign, blue chairs, window, till screen, trays of donuts and pastries foreground; no people.
+3: Close view of glass display trays: pink donuts, chocolate donuts, cookies, pastry rolls; glare streaks.
+4: Oven with pastries glowing, wood wall, coffee machine with blue screen, black till, counter; no people.
+5: Tall view of drinks and sandwich shelves, blue canopy, bottles, glass shelves, floor; no people.
+-- result.md --
+## Faults
+FAULT A2 S3 P1 [3, 4]: display cases are open flat trays seen from above, with no glass tiers or case body. The references show stacked glass shelves with mixed bakes.
+FAULT A2 S3 P1 [4]: coffee machines are blank grey boxes with one blue screen. The references show distinct machines with cups and dispensers. Menu screens are tiny text lines with no photos or drink pictures.
+FAULT S5 P1 [2, 4]: back wall and counter are flat wood and white slabs with no detail. The references have a slat-and-wood ceiling feature, posters and shelving.
+FAULT S3 P2 [1]: view out is a blank window strip. There is no high street, no door, and no Greggs sign over the window from inside. Café tables are missing, and only tiny chairs show.
+FAULT O4 P2 [1]: chairs and the fridge are tiny against the counter trays. Scale between foreground and distant set is off.
+FAULT S3 P2 [5]: the right-wall fridge is a thin blue canopy with shelves, not an open-front fridge with drinks and sandwich stock.
+FAULT O3 P3 [1]: the cookies read as smiley faces (two eyes and a mouth). The brief's yum yums are missing. The zigzag steak bakes and sausage rolls are hard to tell apart at phone size.
+FAULT O6 P3 [1, 4]: white glare streaks lie over the glass and the oven door as flat white slashes, not a real reflection.
+FAULT O5 P4 [1]: small black boxes sit on the counter edge with no contact, and the till slab tilts. The tray at the right edge appears to hang in air over the counter edge.
+FAULT A2 S1 P5 [-]: the crop is a tall sliver of shelving. It shows bottles and small boxes, with no clear sandwiches, baguettes or salad boxes. A bake tray floats at the bottom right.
+FAULT O1 P1 [-]: menu screen words are too small to read, and "Breakfast" is only readable at full size.
+
+## Checked
+1-5
+
+## Cold look
+I named bakery, menu boards, GREGGS sign, oven, and donuts correctly. I missed that the cases are open trays, not glass cases. I missed the smiley cookies, the missing street view and the missing café tables. I called P5 "sandwich shelves" though no sandwiches show.
+
+## Not on the list
+- Nothing in the set is lit like the references (warm light, dark ceiling), so the flat white look is wrong. Suggested line: S10 lighting and mood match the reference.
+- Ceiling is a bare white grid with no slats, and it fills a large part of panel 2. Suggested line: S11 ceiling matches the reference.
+- Ours is a clean vector style with no wear or clutter (cups, price tags, notices). Suggested line: S12 counter clutter that real shops have.
+
+critique, pass 2: faults fixed as one list: cookie chips scattered (no smiley), glass glare made faint, oven door a warm tint instead of a slash; left open: ['3-4 A2 S3 P1: display cases are open flat trays seen from above, with no glass tiers or case body. The references show stacked glass shelves with mixed bakes.', '4 A2 S3 P1: coffee machines are blank grey boxes with one blue screen. The references show distinct machines with cups and dispensers. Menu screens are tiny tex', '2,4 S5 P1: back wall and counter are flat wood and white slabs with no detail. The references have a slat-and-wood ceiling feature, posters and shelving.', '1 S3 P2: view out is a blank window strip. There is no high street, no door, and no Greggs sign over the window from inside. Café tables are missing, and only t', '1 O4 P2: chairs and the fridge are tiny against the counter trays. Scale between foreground and distant set is off.', '5 S3 P2: the right-wall fridge is a thin blue canopy with shelves, not an open-front fridge with drinks and sandwich stock.', '1 O5 P4: small black boxes sit on the counter edge with no contact, and the till slab tilts. The tray at the right edge appears to hang in air over the counter ']
+

@@ -1,0 +1,910 @@
+#!/usr/bin/env python3
+"""MAP  The places kit's shop pieces (Coplifting, chat 4, 7 Dec): a high-street bakery café (a Greggs) in true depth,
+so ONE plan in metres gives every camera on it (the counter side and the seating side see the same shop). Every kind
+here is a plan kind (plan=True): written in the plan's metres, turned for any camera (at X D, facing A), each face
+drawn only where the lens sees it. Registered into places_parts.KINDS (places_parts imports this file at its end).
+
+Pieces: `shop front` (the glass front onto the street, a door that can open, the street and the opposite shops seen
+through it), `display counter` (glass-fronted case of bakes on trays, opaque steel back), `back counter` (cupboards
+and worktop), `coffee machine`, `holding oven` (glass door, trays of bakes inside, a door that can open), `till`,
+`menu screen` (a dark screen: title, price rows, an accent word, a picture), `coffee shelf` (wood shelf of coffee bags
+and a slogan band), `chiller` (open-front product fridge: drinks, sandwiches, baguettes, salad boxes; `gone` takes
+products away, `chiller_items` lists where each one is), `cafe table`, `cafe chair`, `ceiling dome` (downlight or
+CCTV camera), `floor tiles`, `slats` (wood slat cladding on a wall), `logo` (the blue Greggs sign).
+
+Map: helpers 30 | shop front 95 | counters, till 200 | coffee machine, oven 300 | screens, shelf, logo 390 |
+     chiller 480 | tables, chairs 610 | ceiling, floor, slats 660
+"""
+import math
+import random
+
+from PIL import Image, ImageDraw
+
+from ink import INK
+from places_parts import kind, mix, dk
+
+GREGGS_BLUE = (0, 84, 150)
+GREGGS_ORANGE = (246, 160, 30)
+STEEL = (188, 192, 196)
+GLASS_LINE = (120, 140, 150)
+
+
+# ================================================================================================ helpers
+class Face:
+    """A local frame on the plan for a piece that can face any of four ways: u along its front (left to right as
+    you face it), v into it (0 at the front), z up. face '-d': its front looks towards smaller plan depth (towards
+    the shop front), '+d' towards larger, '+x' and '-x' likewise."""
+
+    def __init__(self, pc, face, u0, u1, v_len):
+        self.pc, self.face = pc, face
+        x0, x1, d0, d1 = pc.x0, pc.x1, pc.d0, pc.d1 if pc.d1 is not None else pc.d0
+        self.box = (x0, x1, d0, d1)
+        self.len = u1 - u0
+        self.v_len = v_len
+
+    def W(self, u, v, z):
+        x0, x1, d0, d1 = self.box
+        f = self.face
+        if f == '-d':                   # front at d0, looking towards smaller d (camera A's way back): u along +x
+            return (x0 + u, z, d0 + v)
+        if f == '+d':                   # front at d1, looking towards larger d: u along -x
+            return (x1 - u, z, d1 - v)
+        if f == '+x':                   # front at x1, looking towards larger x: u along +d
+            return (x1 - v, z, d0 + u)
+        return (x0 + v, z, d1 - u)      # '-x': front at x0, u along -d
+
+    def N(self, nu, nv, nz):
+        """A local direction (along u, into v, up) as a plan normal (x, z, d)."""
+        f = self.face
+        if f == '-d':
+            return (nu, nz, nv)
+        if f == '+d':
+            return (-nu, nz, -nv)
+        if f == '+x':
+            return (-nv, nz, nu)
+        return (nv, nz, -nu)
+
+    def poly(self, p, pts, fill, line=INK, lw=1.6, normal=None):
+        """A flat polygon of local points (u, v, z); drawn only where the lens sees its normal side (if given)."""
+        P3 = [self.W(*q) for q in pts]
+        if normal is not None and not self.pc.sees(*P3[0], *self.N(*normal)):
+            return False
+        q = self.pc.poly3(P3)
+        if q:
+            p.poly(q, fill, line, lw)
+        return bool(q)
+
+    def box3(self, p, u0, u1, v0, v1, z0, z1, col, lw=1.6, faces=('front', 'top', 'left', 'right', 'back')):
+        """A local box: the faces the lens sees, far ones first."""
+        F = {'back': ([(u0, v1, z0), (u1, v1, z0), (u1, v1, z1), (u0, v1, z1)], (0, 1, 0), dk(col, 0.88)),
+             'left': ([(u0, v0, z0), (u0, v1, z0), (u0, v1, z1), (u0, v0, z1)], (-1, 0, 0), dk(col, 0.82)),
+             'right': ([(u1, v0, z0), (u1, v1, z0), (u1, v1, z1), (u1, v0, z1)], (1, 0, 0), dk(col, 0.82)),
+             'bottom': ([(u0, v0, z0), (u1, v0, z0), (u1, v1, z0), (u0, v1, z0)], (0, 0, -1), dk(col, 0.7)),
+             'top': ([(u0, v0, z1), (u1, v0, z1), (u1, v1, z1), (u0, v1, z1)], (0, 0, 1), mix(col, (255, 255, 255), 0.12)),
+             'front': ([(u0, v0, z0), (u1, v0, z0), (u1, v0, z1), (u0, v0, z1)], (0, -1, 0), col)}
+        for name in ('bottom', 'back', 'left', 'right', 'top', 'front'):
+            if name in faces or (name == 'bottom'):
+                if name == 'bottom' and 'bottom' not in faces:
+                    continue
+                pts, n, c = F[name]
+                self.poly(p, pts, c, INK, lw, n)
+
+    def dist(self, u, v, z):
+        """The lens's distance to a local point (for far-to-near order)."""
+        x, z_, d = self.W(u, v, z)
+        cx, cd, cz = self.pc.cam_at
+        return math.sqrt((x - cx) ** 2 + (d - cd) ** 2 + (z_ - cz) ** 2)
+
+
+def _pp(p, q, fill, line=INK, lw=1.6):
+    """A polygon from poly3 (nothing when it lies behind the lens)."""
+    if q:
+        p.poly(q, fill, line, lw)
+
+
+def _face_of(a, default):
+    return a.get('face') or default
+
+
+def _frame(a, default_face):
+    pc = a['piece']
+    f = _face_of(a, default_face)
+    if f in ('-d', '+d'):
+        u_len, v_len = pc.x1 - pc.x0, (pc.d1 - pc.d0) if pc.d1 is not None else 0.0
+    else:
+        u_len, v_len = (pc.d1 - pc.d0) if pc.d1 is not None else 0.0, pc.x1 - pc.x0
+    return Face(pc, f, 0.0, u_len, v_len), u_len, v_len
+
+
+def _screen_poly(pc, cam, P3):
+    """Plan points as screen (canvas) points, for masks."""
+    q = pc.poly3(P3)
+    return [cam.P(*pt) for pt in q] if q else []
+
+
+def _tint(img, cam, pc, F, pts, colour=(214, 232, 240), alpha=0.22):
+    """A pane of glass (local points): the colour laid over what is behind it at `alpha`, so things show through."""
+    q = _screen_poly(pc, cam, [F.W(*q_) for q_ in pts])
+    if not q:
+        return
+    xs, ys = [v[0] for v in q], [v[1] for v in q]
+    x0, y0 = max(0, int(min(xs)) - 1), max(0, int(min(ys)) - 1)
+    x1, y1 = min(img.width, int(max(xs)) + 2), min(img.height, int(max(ys)) + 2)
+    if x1 <= x0 or y1 <= y0:
+        return
+    mask = Image.new('L', (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(mask).polygon([(x - x0, y - y0) for x, y in q], fill=int(255 * alpha))
+    img.paste(Image.new(img.mode, mask.size, colour + ((255,) if img.mode == 'RGBA' else ())), (x0, y0), mask)
+
+
+def _text(img, cam, pc, F, text, u, v, z, width_m, colour):
+    """Lettering on a face square to the lens (a sign, a screen), centred at local (u, v, z), `width_m` wide."""
+    import setparts as SP
+    x, z_, d = F.W(u, v, z)
+    if pc.cam_d(x, d) < 0.15 or not pc.sees(x, z_, d, *F.N(0, -1, 0)):
+        return                                   # behind the lens, or seen from behind: no lettering
+    lx, ly = pc.P(x, z_, d)
+    a_, _ = pc.P(*F.W(u - width_m / 2, v, z))
+    b_, _ = pc.P(*F.W(u + width_m / 2, v, z))
+    w = abs(b_ - a_)
+    if w > 2:
+        SP.sign(img, cam, text, lx, ly, w, colour)
+
+
+# ================================================================================================ the shop front
+@kind('shop front', params={'frame': 'c', 'wall': 'c', 'door': 'nums', 'open': 'n', 'panes': 'n', 'sill': 'n',
+                            'head': 'n', 'street': 's', 'seed': 'n'},
+      defaults={'frame': (54, 58, 64), 'wall': (232, 230, 224), 'door': (1.2, 2.2), 'open': 0.0, 'panes': 3,
+                'sill': 0.35, 'head': 2.55, 'street': 'shops'}, plan=True)
+def shop_front(p, img, cam, a, t):
+    """The shop's glass front seen from inside (x: its width, z: floor to ceiling, depth: its plane). A low stall
+    riser, glass panes split by thin mullions up to the head, a wall band above; a glass door at `door` (x from, to)
+    that swings in by `open` (0 shut, 1 at 90 degrees, hinged on its left as seen from inside). Through the glass: the
+    pavement, the kerb, the road, and a row of shop fronts across the street with flats above (drawn behind and clipped
+    to the glass, so nothing spills past the frame)."""
+    import body as B
+    pc = a['piece']
+    x0, x1, z0, z1, d = pc.x0, pc.x1, pc.z0, pc.z1, pc.d0
+    if not pc.sees(x0, z0, d, 0, 0, 1):
+        return
+    sill, head = a['sill'], a['head']
+    dx0, dx1 = a['door'][:2]
+    # the street, on its own layer, clipped to the glass
+    lay = Image.new(img.mode, img.size, (0, 0, 0, 0) if img.mode == 'RGBA' else (0, 0, 0))
+    lp = B.Pen(lay, cam)
+    _street(lp, pc, x0, x1, d, a)
+    mask = Image.new('L', img.size, 0)
+    md = ImageDraw.Draw(mask)
+    holes = [[(x0, sill, d), (dx0, sill, d), (dx0, head, d), (x0, head, d)],
+             [(dx1, sill, d), (x1, sill, d), (x1, head, d), (dx1, head, d)],
+             [(dx0, 0.0, d), (dx1, 0.0, d), (dx1, head, d), (dx0, head, d)]]
+    for h in holes:
+        q = _screen_poly(pc, cam, h)
+        if q:
+            md.polygon(q, fill=255)
+    img.paste(lay, (0, 0), mask)
+    # a faint glass sheen and two reflection streaks per pane
+    sheen = Image.new(img.mode, img.size, (214, 232, 240, 255) if img.mode == 'RGBA' else (214, 232, 240))
+    img.paste(sheen, (0, 0), mask.point(lambda v: v * 30 // 255))
+    rnd = random.Random(int(a.get('seed', 3)))
+    # the wall: band above the head, riser below the sill, the panes' frame
+    fr, lw = a['frame'], 1.8
+    _pp(p, pc.poly3([(x0, head, d), (x1, head, d), (x1, z1, d), (x0, z1, d)]), a['wall'], INK, 2.0)
+    for (u0, u1) in ((x0, dx0), (dx1, x1)):
+        if u1 - u0 < 0.05:
+            continue
+        _pp(p, pc.poly3([(u0, z0, d), (u1, z0, d), (u1, sill, d), (u0, sill, d)]), dk(a['wall'], 0.9), INK, 2.0)
+        n = max(1, int(round(a['panes'] * (u1 - u0) / max(0.1, (x1 - x0) - (dx1 - dx0)))))
+        for k in range(n + 1):
+            u = u0 + (u1 - u0) * k / n
+            w = 0.05 if 0 < k < n else 0.07
+            _pp(p, pc.poly3([(u - w / 2, sill, d - 0.01), (u + w / 2, sill, d - 0.01), (u + w / 2, head, d - 0.01),
+                             (u - w / 2, head, d - 0.01)]), fr, INK, 1.2)
+        for k in range(n):
+            ua = u0 + (u1 - u0) * (k + rnd.uniform(0.2, 0.5)) / n
+            q = _screen_poly(pc, cam, [(ua, sill + 0.5, d - 0.02), (ua + 0.12, sill + 0.5, d - 0.02),
+                                       (ua + 0.42, head - 0.4, d - 0.02), (ua + 0.3, head - 0.4, d - 0.02)])
+            if q:
+                m2 = Image.new('L', img.size, 0)
+                ImageDraw.Draw(m2).polygon(q, fill=50)
+                img.paste(Image.new(img.mode, img.size, (255, 255, 255) + ((255,) if img.mode == 'RGBA' else ())), (0, 0), m2)
+        _pp(p, pc.poly3([(u0, sill - 0.03, d - 0.02), (u1, sill - 0.03, d - 0.02), (u1, sill + 0.03, d - 0.02),
+                         (u0, sill + 0.03, d - 0.02)]), fr, INK, 1.2)
+        _pp(p, pc.poly3([(u0, head - 0.04, d - 0.02), (u1, head - 0.04, d - 0.02), (u1, head + 0.02, d - 0.02),
+                         (u0, head + 0.02, d - 0.02)]), fr, INK, 1.2)
+    # the door frame, then the door leaf (glass in a dark frame, a long push bar), swung in about its left hinge
+    for (u, w) in ((dx0, 0.07), (dx1, 0.07)):
+        _pp(p, pc.poly3([(u - w / 2, 0, d - 0.01), (u + w / 2, 0, d - 0.01), (u + w / 2, head, d - 0.01),
+                         (u - w / 2, head, d - 0.01)]), fr, INK, 1.4)
+    ang = math.radians(90.0 * max(0.0, min(1.0, a['open'])))
+    hinge = dx1                                  # seen from inside, facing the street: hinge on the right in plan x
+    W = dx1 - dx0 - 0.06
+
+    def leaf(s, z, v=0.0):                       # s 0 at the hinge to 1 at the free edge; v off the leaf's face
+        return (hinge - math.cos(ang) * W * s + math.sin(ang) * v, z, d - 0.03 + math.sin(ang) * W * s + math.cos(ang) * v)
+    outer = [leaf(0, 0.02), leaf(1, 0.02), leaf(1, head - 0.04), leaf(0, head - 0.04)]
+    q = pc.poly3(outer)
+    if q:
+        p.poly(q, None, INK, 2.0)
+        for (sa, sb, za, zb) in ((0, 0.1, 0.02, head - 0.04), (0.9, 1.0, 0.02, head - 0.04), (0, 1, 0.02, 0.22),
+                                 (0, 1, head - 0.16, head - 0.04)):
+            r = pc.poly3([leaf(sa, za), leaf(sb, za), leaf(sb, zb), leaf(sa, zb)])
+            if r:
+                p.poly(r, fr, INK, 1.2)
+        bar = pc.poly3([leaf(0.12, 1.0, -0.04), leaf(0.88, 1.0, -0.04), leaf(0.88, 1.05, -0.04), leaf(0.12, 1.05, -0.04)])
+        if bar:
+            p.poly(bar, STEEL, INK, 1.2)
+
+
+def _street(p, pc, x0, x1, d, a):
+    """The street beyond the glass (plan depths below d): pavement, kerb, road, the far pavement and a row of shops
+    with flats above, the sky over them."""
+    far = d - 13.0
+    wide0, wide1 = x0 - 14, x1 + 14
+    sky = pc.poly3([(wide0, 4.0, far - 0.5), (wide1, 4.0, far - 0.5), (wide1, 30, far - 0.5), (wide0, 30, far - 0.5)])
+    if sky:
+        p.poly(sky, (196, 214, 228), None)
+    rnd = random.Random(int(a.get('seed', 3)) + 11)
+    u = wide0
+    fronts = [((176, 64, 56), (238, 230, 214)), ((44, 70, 112), (226, 220, 206)), ((60, 120, 84), (236, 228, 210)),
+              ((214, 170, 60), (222, 214, 200)), ((120, 60, 110), (238, 232, 220)), ((70, 70, 76), (230, 224, 212))]
+    k = 0
+    while u < wide1:
+        w = rnd.uniform(4.5, 6.5)
+        band, brick_ = fronts[k % len(fronts)]
+        brick = mix((176, 120, 92), brick_, rnd.uniform(0.0, 0.6))
+        _pp(p, pc.poly3([(u, 0, far), (u + w, 0, far), (u + w, 8.0, far), (u, 8.0, far)]), brick, INK, 1.6)
+        _pp(p, pc.poly3([(u + 0.2, 0, far + 0.01), (u + w - 0.2, 0, far + 0.01), (u + w - 0.2, 2.6, far + 0.01),
+                         (u + 0.2, 2.6, far + 0.01)]), (150, 172, 184), INK, 1.4)
+        _pp(p, pc.poly3([(u + 0.1, 2.6, far + 0.02), (u + w - 0.1, 2.6, far + 0.02), (u + w - 0.1, 3.2, far + 0.02),
+                         (u + 0.1, 3.2, far + 0.02)]), band, INK, 1.4)
+        for j in range(3):
+            wx = u + w * (0.18 + 0.3 * j)
+            _pp(p, pc.poly3([(wx, 4.0, far + 0.01), (wx + 0.9, 4.0, far + 0.01), (wx + 0.9, 5.4, far + 0.01),
+                             (wx, 5.4, far + 0.01)]), (120, 146, 164), INK, 1.2)
+        u += w
+        k += 1
+    ground = [(wide0, 0, far), (wide1, 0, far), (wide1, 0, d - 0.05), (wide0, 0, d - 0.05)]
+    _pp(p, pc.poly3(ground), (186, 182, 174), None)
+    road = [(wide0, 0.0, far + 2.5), (wide1, 0.0, far + 2.5), (wide1, 0.0, d - 3.0), (wide0, 0.0, d - 3.0)]
+    _pp(p, pc.poly3(road), (104, 106, 112), None)
+    for dd in (d - 3.0, far + 2.5):
+        _pp(p, pc.poly3([(wide0, 0.0, dd - 0.12), (wide1, 0.0, dd - 0.12), (wide1, 0.0, dd + 0.12), (wide0, 0.0, dd + 0.12)]),
+               (150, 148, 142), INK, 1.2)
+    mid = (d - 3.0 + far + 2.5) / 2
+    xx = wide0
+    while xx < wide1:
+        _pp(p, pc.poly3([(xx, 0.0, mid - 0.06), (xx + 1.5, 0.0, mid - 0.06), (xx + 1.5, 0.0, mid + 0.06),
+                         (xx, 0.0, mid + 0.06)]), (236, 236, 230), None)
+        xx += 3.0
+    for k in range(int((wide1 - wide0) / 2.4)):            # paving joints on the near pavement
+        xx = wide0 + k * 2.4
+        _pp(p, pc.poly3([(xx, 0.0, d - 2.9), (xx + 0.02, 0.0, d - 2.9), (xx + 0.02, 0.0, d - 0.05), (xx, 0.0, d - 0.05)]),
+               (164, 160, 152), None)
+
+
+# ================================================================================================ counters and till
+@kind('display counter', params={'base': 'c', 'trim': 'c', 'back': 'c', 'glass top': 'n', 'base top': 'n',
+                                 'face': 's', 'seed': 'n', 'tiers': 'n'},
+      defaults={'base': (226, 226, 222), 'trim': STEEL, 'back': (204, 208, 212), 'glass top': 1.25, 'base top': 0.7,
+                'face': '-d', 'tiers': 3}, plan=True)
+def display_counter(p, img, cam, a, t):
+    """A serving counter of glass display cases (x: its length, depth: front to back, z 0 to its glass top). The
+    customer's side (`face`) shows a white base and a glass front over tiers of bakes on dark trays; the staff's side a
+    plain steel back with sliding-door lines (opaque: whoever stands behind is hidden below the glass top)."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    bt, gt = a['base top'], a['glass top']
+    tiers = int(a['tiers'])
+    front_seen = pc.sees(*F.W(0, 0, 0.5), *F.N(0, -1, 0))
+    rnd = random.Random(int(a.get('seed', 5)))
+
+    def glass_front():                                 # the customer's side: glass over the base, streaks, posts
+        _tint(img, cam, pc, F, [(0, 0, bt), (L, 0, bt), (L, 0, gt), (0, 0, gt)])
+        F.poly(p, [(0, 0, bt), (L, 0, bt), (L, 0, gt), (0, 0, gt)], None, INK, 1.6)
+        for k in range(max(1, int(L / 0.7))):          # a soft sheen band, not a hard streak (critique r0: a
+            u = (k + rnd.uniform(0.25, 0.55)) * L / max(1, int(L / 0.7))   # white bar read as a stick)
+            _tint(img, cam, pc, F, [(u, -0.005, bt + 0.04), (u + 0.08, -0.005, bt + 0.04), (u + 0.14, -0.005, gt - 0.03),
+                                    (u + 0.06, -0.005, gt - 0.03)], (255, 255, 255), 0.08)
+        for u in (0.0, L):
+            F.poly(p, [(u - 0.015, -0.01, bt), (u + 0.015, -0.01, bt), (u + 0.015, -0.01, gt + 0.02),
+                       (u - 0.015, -0.01, gt + 0.02)], a['trim'], INK, 1.0)
+
+    def back_panel(outside):                           # the staff's side: glass sliding doors in steel frames
+        _tint(img, cam, pc, F, [(0, V, bt), (L, V, bt), (L, V, gt), (0, V, gt)])
+        n = max(1, int(L / 0.7))
+        for k in range(n):
+            u0, u1 = L * k / n, L * (k + 1) / n
+            for (a0, a1, b0, b1) in ((u0, u0 + 0.025, bt, gt), (u1 - 0.025, u1, bt, gt), (u0, u1, bt, bt + 0.03),
+                                     (u0, u1, gt - 0.03, gt)):
+                F.poly(p, [(a0, V + 0.004 * k, b0), (a1, V + 0.004 * k, b0), (a1, V + 0.004 * k, b1),
+                           (a0, V + 0.004 * k, b1)], a['trim'], INK, 0.9)
+            if outside:
+                hu = u1 - 0.09 if k % 2 else u0 + 0.05
+                F.poly(p, [(hu, V + 0.01, bt + (gt - bt) * 0.35), (hu + 0.03, V + 0.01, bt + (gt - bt) * 0.35),
+                           (hu + 0.03, V + 0.01, bt + (gt - bt) * 0.65), (hu, V + 0.01, bt + (gt - bt) * 0.65)],
+                       dk(a['back'], 0.55), INK, 0.8)
+
+    def inside():                                      # the tiers of trays, each with its bakes and a steel lip
+        for k in range(tiers):
+            z = bt + 0.03 + k * (gt - bt - 0.1) / tiers
+            vv = 0.08 + k * 0.12                       # the tiers step back (towards the staff) as they go up
+            F.poly(p, [(0, vv, z), (L, vv, z), (L, V - 0.05, z), (0, V - 0.05, z)], (70, 72, 76), INK, 1.2)
+            _bakes(p, F, L, vv, V - 0.05, z, a, k)
+            F.poly(p, [(0, vv - 0.01, z - 0.025), (L, vv - 0.01, z - 0.025), (L, vv - 0.01, z), (0, vv - 0.01, z)],
+                   a['trim'], INK, 1.0)
+
+    if front_seen:
+        back_panel(False)
+        inside()
+        F.box3(p, 0, L, 0, V, 0, bt, a['base'], 1.8, faces=('front', 'left', 'right'))
+        glass_front()
+    else:
+        F.box3(p, 0, L, 0, V, 0, bt, a['back'], 1.8, faces=('back', 'left', 'right'))
+        glass_front()
+        inside()
+        back_panel(True)
+    for u in (0.0, L):                                 # the end frames, the glass top's rim
+        F.poly(p, [(u, 0, bt), (u, V, bt), (u, V, gt), (u, 0, gt)], None, INK, 1.4)
+    _tint(img, cam, pc, F, [(0, 0, gt), (L, 0, gt), (L, V, gt), (0, V, gt)], alpha=0.12)
+    F.poly(p, [(0, 0, gt), (L, 0, gt), (L, V, gt), (0, V, gt)], None, GLASS_LINE, 1.4)
+    F.poly(p, [(0, -0.01, gt), (L, -0.01, gt), (L, -0.01, gt + 0.03), (0, -0.01, gt + 0.03)], a['trim'], INK, 1.0)
+    F.poly(p, [(0, V, gt), (L, V, gt), (L, V + 0.01, gt + 0.03), (0, V + 0.01, gt + 0.03)], a['trim'], INK, 1.0)
+
+
+BAKE_KINDS = [  # (name, base colour, top colour, length m along the tray, depth m, height m, shape)
+    ('sausage roll', (206, 140, 62), (232, 180, 98), 0.13, 0.05, 0.035, 'roll'),
+    ('steak bake', (200, 134, 58), (228, 172, 92), 0.11, 0.08, 0.04, 'bake'),
+    ('doughnut pink', (214, 160, 96), (238, 142, 172), 0.085, 0.085, 0.035, 'ring'),
+    ('doughnut choc', (214, 160, 96), (98, 60, 42), 0.085, 0.085, 0.035, 'ring'),
+    ('yum yum', (214, 152, 76), (240, 216, 164), 0.12, 0.045, 0.03, 'twist'),
+    ('cookie', (200, 146, 84), (172, 116, 64), 0.08, 0.08, 0.014, 'disc'),
+]
+
+
+def _round_rect(u0, v0, u1, v1, r, n=4):
+    """A rounded rectangle's outline in (u, v), corner radius r."""
+    pts = []
+    for (cu, cv, a0) in ((u1 - r, v0 + r, -90), (u1 - r, v1 - r, 0), (u0 + r, v1 - r, 90), (u0 + r, v0 + r, 180)):
+        for k in range(n + 1):
+            a = math.radians(a0 + 90 * k / n)
+            pts.append((cu + r * math.cos(a), cv + r * math.sin(a)))
+    return pts
+
+
+def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
+    """One bake on a tray: its golden side, its rounded top, and its marks (a roll's scores, a ring's hole, a yum
+    yum's twist, a bake's pastry lines)."""
+    r = min(w, dv) * (0.5 if shape in ('ring', 'disc') else 0.3)
+    outline = _round_rect(u, v, u + w, v + dv, r)
+    F.poly(p, [(a, b, z) for a, b in outline], dk(col, 0.85), INK, 0.9)              # the foot (its side seen below)
+    F.poly(p, [(a, b, z + ht) for a, b in outline], top, INK, 0.9)
+    if shape == 'roll':                                # the sausage showing at each end (what names it)
+        for (ua, ub) in ((u - 0.001, u + 0.022), (u + w - 0.022, u + w + 0.001)):
+            meat = _round_rect(ua, v + dv * 0.22, ub, v + dv * 0.78, 0.008, 2)
+            F.poly(p, [(a_, b_, z + ht * 0.55) for a_, b_ in meat], (176, 96, 78), INK, 0.8)
+        for k in range(3):
+            uu = u + w * (0.25 + 0.25 * k)
+            F.poly(p, [(uu - 0.006, v + dv * 0.25, z + ht + 0.001), (uu + 0.004, v + dv * 0.25, z + ht + 0.001),
+                       (uu + 0.012, v + dv * 0.75, z + ht + 0.001), (uu + 0.002, v + dv * 0.75, z + ht + 0.001)],
+                   dk(top, 0.72), None, 1)
+    elif shape == 'ring':
+        hole = _round_rect(u + w * 0.38, v + dv * 0.38, u + w * 0.62, v + dv * 0.62, min(w, dv) * 0.12)
+        F.poly(p, [(a, b, z + ht + 0.001) for a, b in hole], dk(col, 0.7), INK, 0.8)
+    elif shape == 'twist':
+        for k in range(3):
+            uu = u + w * (0.2 + 0.3 * k)
+            F.poly(p, [(uu, v + 0.004, z + ht + 0.001), (uu + 0.012, v + 0.004, z + ht + 0.001),
+                       (uu + 0.03, v + dv - 0.004, z + ht + 0.001), (uu + 0.018, v + dv - 0.004, z + ht + 0.001)],
+                   dk(top, 0.8), None, 1)
+    elif shape == 'bake':                              # the steak bake's diagonal score lines, both ways
+        for k in range(3):
+            for sgn in (1, -1):
+                ua = u + w * (0.2 + 0.25 * k)
+                F.poly(p, [(ua, v + dv * 0.2, z + ht + 0.001), (ua + 0.005, v + dv * 0.2, z + ht + 0.001),
+                           (ua + 0.005 + sgn * 0.02, v + dv * 0.8, z + ht + 0.001), (ua + sgn * 0.02, v + dv * 0.8, z + ht + 0.001)],
+                       dk(top, 0.7), None, 1)
+    elif shape == 'disc':
+        rr = random.Random(int(u * 1000) + int(v * 777))      # chips scattered (critique r0 p2: three in a row
+        for k in range(5):                                        # read as a smiley face)
+            cu, cv = u + w * rr.uniform(0.2, 0.75), v + dv * rr.uniform(0.2, 0.75)
+            F.poly(p, [(cu, cv, z + ht + 0.001), (cu + 0.01, cv, z + ht + 0.001), (cu + 0.01, cv + 0.01, z + ht + 0.001),
+                       (cu, cv + 0.01, z + ht + 0.001)], (70, 44, 30), None, 1)
+
+
+def _bakes(p, F, L, v0, v1, z, a, tier):
+    """Rows of bakes on one tray tier: one kind per tray, trays across the case, back rows first."""
+    trays = max(1, int(L / 0.42))
+    tw = L / trays
+    for k in range(trays):
+        name, col, top, ln, dp, ht, shape = BAKE_KINDS[(k + tier * 2 + int(a.get('seed', 5))) % len(BAKE_KINDS)]
+        F.poly(p, [(k * tw + 0.015, v0 + 0.01, z + 0.002), ((k + 1) * tw - 0.015, v0 + 0.01, z + 0.002),
+                   ((k + 1) * tw - 0.015, v1 - 0.01, z + 0.002), (k * tw + 0.015, v1 - 0.01, z + 0.002)],
+               (40, 40, 44), INK, 0.8)
+        per = max(1, int((tw - 0.04) / (ln + 0.018)))
+        rows = max(1, int((v1 - v0 - 0.02) / (dp + 0.018)))
+        for r in range(rows - 1, -1, -1):
+            vv = v0 + 0.02 + r * (v1 - v0 - 0.04) / rows
+            for j in range(per):
+                u = k * tw + 0.03 + j * (tw - 0.06) / per
+                _bake(p, F, shape, col, top, u, vv, (tw - 0.06) / per - 0.014, (v1 - v0 - 0.04) / rows - 0.014,
+                      z + 0.004, ht)
+
+
+@kind('back counter', params={'colour': 'c', 'top': 'c', 'face': 's', 'doors': 'n'},
+      defaults={'colour': (236, 234, 228), 'top': (64, 66, 70), 'face': '-d', 'doors': 0}, plan=True)
+def back_counter(p, img, cam, a, t):
+    """The work counter along the back wall (x: its length, depth: front to wall, z: 0 to its worktop): cupboard
+    doors with small handles, a kick plate, a dark worktop."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z1 = pc.z1
+    F.box3(p, 0, L, 0.03, V, 0, 0.1, dk(a['colour'], 0.6), 1.4, faces=('front', 'left', 'right'))
+    F.box3(p, 0, L, 0, V, 0.1, z1 - 0.04, a['colour'], 1.8, faces=('front', 'left', 'right'))
+    n = int(a['doors']) or max(1, int(L / 0.5))
+    for k in range(n):
+        u0, u1 = L * k / n + 0.015, L * (k + 1) / n - 0.015
+        F.poly(p, [(u0, -0.005, 0.14), (u1, -0.005, 0.14), (u1, -0.005, z1 - 0.08), (u0, -0.005, z1 - 0.08)],
+               mix(a['colour'], (255, 255, 255), 0.3), INK, 1.0, normal=(0, -1, 0))
+        hu = u1 - 0.06 if k % 2 == 0 else u0 + 0.04
+        F.poly(p, [(hu, -0.01, z1 - 0.2), (hu + 0.02, -0.01, z1 - 0.2), (hu + 0.02, -0.01, z1 - 0.12),
+                   (hu, -0.01, z1 - 0.12)], STEEL, INK, 0.8, normal=(0, -1, 0))
+    F.box3(p, -0.01, L + 0.01, -0.02, V, z1 - 0.04, z1, a['top'], 1.6, faces=('front', 'top', 'left', 'right'))
+
+
+@kind('till', params={'colour': 'c', 'face': 's'}, defaults={'colour': (52, 54, 60), 'face': '+d'}, plan=True)
+def till(p, img, cam, a, t):
+    """A shop till on a counter (x, depth: its footprint; z: the counter top to the screen's top): a low base, a
+    screen on a short neck tilted to the staff (`face`: the way the screen looks), and a card reader beside it."""
+    F, L, V = _frame(a, '+d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    col = a['colour']
+    F.box3(p, 0, L, 0, V, z0, z0 + 0.07, col, 1.4)
+    F.box3(p, L * 0.4, L * 0.6, V * 0.45, V * 0.6, z0 + 0.07, z0 + 0.16, dk(col, 0.9), 1.2)
+    sc = [(0.02, V * 0.35, z0 + 0.16), (L - 0.02, V * 0.35, z0 + 0.16), (L - 0.02, V * 0.6, z1), (0.02, V * 0.6, z1)]
+    back = [(0.02, V * 0.37, z0 + 0.16), (L - 0.02, V * 0.37, z0 + 0.16), (L - 0.02, V * 0.62, z1), (0.02, V * 0.62, z1)]
+    if F.poly(p, sc, (34, 36, 42), INK, 1.4, normal=(0, -1, 0.4)):       # the bezel, the lit screen, its buttons
+        def at(uf, vf):
+            return (0.02 + (L - 0.04) * uf, V * (0.35 + 0.25 * vf), z0 + 0.16 + (z1 - z0 - 0.16) * vf)
+        F.poly(p, [at(0.06, 0.08), at(0.94, 0.08), at(0.94, 0.92), at(0.06, 0.92)], (226, 236, 246), None, 1)
+        for j in range(3):
+            for i in range(3):
+                F.poly(p, [at(0.1 + i * 0.28, 0.14 + j * 0.25), at(0.32 + i * 0.28, 0.14 + j * 0.25),
+                           at(0.32 + i * 0.28, 0.32 + j * 0.25), at(0.1 + i * 0.28, 0.32 + j * 0.25)],
+                       [GREGGS_BLUE, (70, 160, 90), (240, 170, 40)][(i + j) % 3], None, 1)
+    else:
+        F.poly(p, back, col, INK, 1.4)
+    # the card reader on its stand
+    F.box3(p, L + 0.03, L + 0.11, V * 0.3, V * 0.5, z0, z0 + 0.12, (40, 42, 46), 1.0)
+
+
+# ================================================================================================ coffee and the oven
+@kind('coffee machine', params={'colour': 'c', 'face': 's', 'cup': 'n'},
+      defaults={'colour': (196, 200, 206), 'face': '-d', 'cup': 1}, plan=True)
+def coffee_machine(p, img, cam, a, t):
+    """A bean-to-cup coffee machine (x, depth: footprint; z: worktop to top): a brushed steel body, a dark hopper
+    lid, a small blue touch screen, the dark spout bay with a white paper cup on the drip tray."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    H = z1 - z0
+    col = a['colour']
+    F.box3(p, 0, L, 0, V, z0, z1 - 0.06, col, 1.8)
+    F.box3(p, L * 0.15, L * 0.85, V * 0.2, V * 0.8, z1 - 0.06, z1, (50, 46, 44), 1.4)
+    if not pc.sees(*F.W(0, 0, z0 + 0.1), *F.N(0, -1, 0)):
+        return
+    # the screen, the spout bay, the drip tray, the cup
+    F.poly(p, [(L * 0.3, -0.005, z0 + H * 0.66), (L * 0.7, -0.005, z0 + H * 0.66), (L * 0.7, -0.005, z0 + H * 0.82),
+               (L * 0.3, -0.005, z0 + H * 0.82)], (24, 26, 34), INK, 1.2)
+    F.poly(p, [(L * 0.34, -0.008, z0 + H * 0.69), (L * 0.66, -0.008, z0 + H * 0.69), (L * 0.66, -0.008, z0 + H * 0.79),
+               (L * 0.34, -0.008, z0 + H * 0.79)], (70, 150, 230), None, 1)
+    F.poly(p, [(L * 0.2, -0.005, z0 + 0.04), (L * 0.8, -0.005, z0 + 0.04), (L * 0.8, -0.005, z0 + H * 0.55),
+               (L * 0.2, -0.005, z0 + H * 0.55)], (44, 46, 52), INK, 1.4)
+    F.poly(p, [(L * 0.42, -0.008, z0 + H * 0.5), (L * 0.58, -0.008, z0 + H * 0.5), (L * 0.56, -0.008, z0 + H * 0.44),
+               (L * 0.44, -0.008, z0 + H * 0.44)], STEEL, INK, 1.0)
+    F.box3(p, L * 0.15, L * 0.85, -0.04, V * 0.3, z0, z0 + 0.03, (90, 94, 100), 1.0)
+    if a['cup']:
+        F.poly(p, [(L * 0.4, -0.02, z0 + 0.03), (L * 0.6, -0.02, z0 + 0.03), (L * 0.63, -0.02, z0 + 0.15),
+                   (L * 0.37, -0.02, z0 + 0.15)], (246, 244, 238), INK, 1.0)
+        F.poly(p, [(L * 0.385, -0.021, z0 + 0.08), (L * 0.615, -0.021, z0 + 0.08), (L * 0.62, -0.021, z0 + 0.11),
+                   (L * 0.38, -0.021, z0 + 0.11)], GREGGS_BLUE, None, 1)
+
+
+@kind('holding oven', params={'colour': 'c', 'face': 's', 'open': 'n', 'trays': 'n', 'glow': 'c'},
+      defaults={'colour': (44, 46, 50), 'face': '-d', 'open': 0.0, 'trays': 3, 'glow': (246, 176, 92)}, plan=True)
+def holding_oven(p, img, cam, a, t):
+    """The heated holding oven the bakes are kept warm in (x, depth: footprint; z: worktop to top): a black steel
+    cabinet, a lit warm inside with trays of sausage rolls on runners, a glass door with a steel handle that swings
+    down (`open` 0 shut, 1 flat), and a small red light on the control strip."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    H = z1 - z0
+    col = a['colour']
+    F.box3(p, 0, L, 0, V, z0, z1, col, 1.8, faces=('left', 'right', 'top', 'back'))
+    if not pc.sees(*F.W(0, 0, z0 + 0.1), *F.N(0, -1, 0)):
+        return
+    # the front frame round the opening, the lit inside, the trays
+    i0, i1, j0, j1 = 0.05, L - 0.05, z0 + 0.06, z1 - 0.12
+    F.poly(p, [(0, 0, z0), (L, 0, z0), (L, 0, z1), (0, 0, z1)], col, INK, 1.8)
+    F.poly(p, [(i0, 0.002, j0), (i1, 0.002, j0), (i1, 0.002, j1), (i0, 0.002, j1)], a['glow'], INK, 1.2)
+    F.poly(p, [(i0, 0.004, j0), (i1, 0.004, j0), (i1, 0.004, j0 + 0.02), (i0, 0.004, j0 + 0.02)], dk(a['glow'], 0.8), None, 1)
+    n = int(a['trays'])
+    for k in range(n):
+        z = j0 + 0.03 + k * (j1 - j0 - 0.06) / max(1, n)
+        F.poly(p, [(i0 + 0.01, 0.006, z), (i1 - 0.01, 0.006, z), (i1 - 0.01, 0.006, z + 0.012), (i0 + 0.01, 0.006, z + 0.012)],
+               STEEL, INK, 0.8)
+        m = max(1, int((i1 - i0) / 0.12))
+        for j in range(m):
+            u = i0 + 0.02 + j * (i1 - i0 - 0.04) / m
+            w = (i1 - i0 - 0.04) / m - 0.015
+            F.poly(p, [(u, 0.007, z + 0.012), (u + w, 0.007, z + 0.012), (u + w, 0.007, z + 0.045), (u, 0.007, z + 0.045)],
+                   (222, 158, 76), INK, 0.8)
+    F.poly(p, [(0.02, -0.003, z1 - 0.1), (L - 0.02, -0.003, z1 - 0.1), (L - 0.02, -0.003, z1 - 0.02),
+               (0.02, -0.003, z1 - 0.02)], (30, 30, 34), INK, 1.0)
+    F.poly(p, [(L - 0.1, -0.005, z1 - 0.075), (L - 0.07, -0.005, z1 - 0.075), (L - 0.07, -0.005, z1 - 0.045),
+               (L - 0.1, -0.005, z1 - 0.045)], (220, 40, 40), None, 1)
+    # the door: glass in a steel frame, hinged at its foot, swinging down and out towards the lens
+    ang = math.radians(90.0 * max(0.0, min(1.0, a['open'])))
+    hh = j1 - j0 + 0.04
+
+    def dp(u, s):                                 # s 0 at the hinge to 1 at the top edge
+        return (u, -0.01 - math.sin(ang) * hh * s, j0 - 0.02 + math.cos(ang) * hh * s)
+    F.poly(p, [dp(i0 - 0.02, 0), dp(i1 + 0.02, 0), dp(i1 + 0.02, 1), dp(i0 - 0.02, 1)], None, STEEL, 2.2)
+    F.poly(p, [dp(i0 + 0.05, 0.9), dp(i1 - 0.05, 0.9), dp(i1 - 0.05, 0.97), dp(i0 + 0.05, 0.97)], STEEL, INK, 1.0)
+    _tint(img, cam, pc, F, [dp(i0, 0), dp(i1, 0), dp(i1, 1), dp(i0, 1)], (255, 240, 220), 0.1)   # warm glass, no slash
+
+
+# ================================================================================================ screens, shelf, logo
+@kind('menu screen', params={'title': 's', 'word': 's', 'accent': 'c', 'face': 's', 'rows': 'n', 'picture': 's'},
+      defaults={'title': 'Coffee', 'word': '', 'accent': (250, 214, 60), 'face': '-d', 'rows': 7, 'picture': 'cup'},
+      plan=True)
+def menu_screen(p, img, cam, a, t):
+    """A digital menu board on a wall (x, z: its face; depth: the wall face it hangs on; `face` the way it looks):
+    a black screen in a thin frame, a white title at the top left, rows of price lines, an accent word in colour on
+    the right, and a picture under it (a coffee cup, a sausage roll, a bag of bakes)."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    H = z1 - z0
+    F.box3(p, 0, L, -0.05, 0, z0, z1, (30, 30, 34), 1.8, faces=('front', 'left', 'right', 'top'))
+    if not pc.sees(*F.W(0, -0.05, z0), *F.N(0, -1, 0)):
+        return
+    v = -0.052
+    F.poly(p, [(0.03, v, z0 + 0.03), (L - 0.03, v, z0 + 0.03), (L - 0.03, v, z1 - 0.03), (0.03, v, z1 - 0.03)],
+           (14, 16, 30), None, 1)
+    _text(img, cam, pc, F, a['title'], L * 0.25, v - 0.001, z1 - H * 0.16, L * 0.3, (240, 240, 236))
+    n = int(a['rows'])
+    for k in range(n):
+        z = z1 - H * 0.32 - k * H * 0.55 / n
+        F.poly(p, [(0.06, v - 0.001, z), (L * 0.32, v - 0.001, z), (L * 0.32, v - 0.001, z + 0.012),
+                   (0.06, v - 0.001, z + 0.012)], (212, 214, 220), None, 1)
+        F.poly(p, [(L * 0.37, v - 0.001, z), (L * 0.45, v - 0.001, z), (L * 0.45, v - 0.001, z + 0.012),
+                   (L * 0.37, v - 0.001, z + 0.012)], (212, 214, 220), None, 1)
+    if a['word']:
+        _text(img, cam, pc, F, a['word'], L * 0.76, v - 0.001, z1 - H * 0.22, L * 0.38, a['accent'])
+    pu, pz = L * 0.76, z0 + H * 0.33
+    if a['picture'] == 'cup':
+        F.poly(p, [(pu - 0.06, v - 0.002, pz - 0.1), (pu + 0.06, v - 0.002, pz - 0.1), (pu + 0.08, v - 0.002, pz + 0.1),
+                   (pu - 0.08, v - 0.002, pz + 0.1)], (246, 244, 238), INK, 1.0)
+        F.poly(p, [(pu - 0.068, v - 0.003, pz - 0.02), (pu + 0.068, v - 0.003, pz - 0.02), (pu + 0.072, v - 0.003, pz + 0.03),
+                   (pu - 0.072, v - 0.003, pz + 0.03)], GREGGS_BLUE, None, 1)
+    else:
+        for j, du in enumerate((-0.1, 0.0, 0.1)):
+            F.poly(p, [(pu + du - 0.05, v - 0.002, pz - 0.05 + j * 0.02), (pu + du + 0.05, v - 0.002, pz - 0.05 + j * 0.02),
+                       (pu + du + 0.05, v - 0.002, pz + 0.01 + j * 0.02), (pu + du - 0.05, v - 0.002, pz + 0.01 + j * 0.02)],
+                   (224, 162, 80), INK, 1.0)
+
+
+@kind('coffee shelf', params={'wood': 'c', 'band': 'c', 'text': 's', 'face': 's', 'bags': 'n'},
+      defaults={'wood': (196, 150, 104), 'band': (30, 30, 34), 'text': 'Every coffee is freshly ground',
+                'face': '-d', 'bags': 0}, plan=True)
+def coffee_shelf(p, img, cam, a, t):
+    """A wood-framed shelf unit on the back wall (x, z: its face; depth: from the wall out): a dark slogan band with
+    white lettering along the top, one shelf of coffee bags (white and blue) under it, the wood frame round both."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    H = z1 - z0
+    w = a['wood']
+    F.box3(p, 0, L, 0, V, z0, z1, w, 1.8, faces=('front', 'left', 'right', 'top'))
+    if not pc.sees(*F.W(0, 0, z0), *F.N(0, -1, 0)):
+        return
+    F.poly(p, [(0.05, -0.002, z1 - H * 0.42), (L - 0.05, -0.002, z1 - H * 0.42), (L - 0.05, -0.002, z1 - 0.05),
+               (0.05, -0.002, z1 - 0.05)], a['band'], INK, 1.2)
+    if a['text']:
+        _text(img, cam, pc, F, a['text'], L / 2, -0.003, z1 - H * 0.235, min(L * 0.8, 1.9), (244, 244, 240))
+    F.poly(p, [(0.05, -0.002, z0 + 0.05), (L - 0.05, -0.002, z0 + 0.05), (L - 0.05, -0.002, z1 - H * 0.42 - 0.03),
+               (0.05, -0.002, z1 - H * 0.42 - 0.03)], dk(w, 0.62), INK, 1.2)
+    n = int(a['bags']) or max(1, int((L - 0.1) / 0.13))
+    bh = min(0.22, (z1 - H * 0.42 - 0.03) - (z0 + 0.06) - 0.02)
+    for k in range(n):
+        u = 0.07 + k * (L - 0.14) / n
+        bw = (L - 0.14) / n - 0.025
+        c = (240, 240, 236) if k % 3 else (42, 66, 120)
+        F.poly(p, [(u, -0.004, z0 + 0.06), (u + bw, -0.004, z0 + 0.06), (u + bw * 0.95, -0.004, z0 + 0.06 + bh),
+                   (u + bw * 0.05, -0.004, z0 + 0.06 + bh)], c, INK, 1.0)
+        F.poly(p, [(u + bw * 0.2, -0.005, z0 + 0.06 + bh * 0.35), (u + bw * 0.8, -0.005, z0 + 0.06 + bh * 0.35),
+                   (u + bw * 0.8, -0.005, z0 + 0.06 + bh * 0.6), (u + bw * 0.2, -0.005, z0 + 0.06 + bh * 0.6)],
+               GREGGS_BLUE if k % 3 else (240, 240, 236), None, 1)
+
+
+@kind('logo', params={'colour': 'c', 'text': 's', 'face': 's'},
+      defaults={'colour': GREGGS_BLUE, 'text': 'GREGGS', 'face': '+d'}, plan=True)
+def logo(p, img, cam, a, t):
+    """The shop's sign (x, z: its face; depth: the wall face it is fixed to): a blue panel, the four orange squares
+    of the mark at its left and the name in bold white lettering."""
+    F, L, V = _frame(a, '+d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    H = z1 - z0
+    F.box3(p, 0, L, -0.04, 0, z0, z1, a['colour'], 1.8, faces=('front', 'left', 'right', 'top'))
+    if not pc.sees(*F.W(0, -0.04, z0), *F.N(0, -1, 0)):
+        return
+    s = H * 0.26
+    cu, cz = H * 0.62, (z0 + z1) / 2
+    for (du, dz) in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
+        u_, z_ = cu + du * (s / 2 + 0.006), cz + dz * (s / 2 + 0.006)
+        F.poly(p, [(u_ - s / 2, -0.042, z_ - s / 2), (u_ + s / 2, -0.042, z_ - s / 2), (u_ + s / 2, -0.042, z_ + s / 2),
+                   (u_ - s / 2, -0.042, z_ + s / 2)], GREGGS_ORANGE, None, 1)
+    tw = L - H * 1.35
+    _text(img, cam, pc, F, a['text'], H * 1.15 + tw / 2, -0.043, cz, tw * 0.94, (250, 250, 250))
+
+
+# ================================================================================================ the chiller
+CHILLER_SHELVES = [  # (height of the shelf m, what stands on it)
+    (0.32, 'water'), (0.64, 'salad'), (0.96, 'baguette'), (1.28, 'sandwich'), (1.6, 'drink')]
+DRINK_COLOURS = [(240, 130, 30), (60, 140, 210), (200, 40, 50), (90, 170, 70), (250, 210, 60), (160, 90, 170)]
+
+
+def chiller_items(a_or_piece, face=None):
+    """Every product in a chiller as (index, kind, plan point (x, z, d) at its front middle): what a hand reaches for
+    (the touching tool's target) and what `gone` takes away by index."""
+    pc = a_or_piece['piece'] if isinstance(a_or_piece, dict) else a_or_piece
+    a = a_or_piece if isinstance(a_or_piece, dict) else pc.args
+    F, L, V = _frame(a, '+x')
+    out = []
+    for (u0, u1, v0, z, kind_, k) in _chiller_slots(L, V):
+        out.append((k, kind_, F.W((u0 + u1) / 2, v0, z + 0.05)))
+    return out
+
+
+def _chiller_slots(L, V):
+    """The products' places: (u0, u1, v front, shelf z, kind, index), shelf by shelf, left to right."""
+    slots, k = [], 0
+    width = {'water': 0.075, 'drink': 0.075, 'sandwich': 0.13, 'baguette': 0.1, 'salad': 0.16}
+    for z, kind_ in CHILLER_SHELVES:
+        w = width[kind_]
+        n = max(1, int((L - 0.08) / (w + 0.02)))
+        for j in range(n):
+            u0 = 0.06 + j * (L - 0.12) / n
+            slots.append((u0, u0 + w, 0.06, z, kind_, k))
+            k += 1
+    return slots
+
+
+@kind('chiller', params={'body': 'c', 'inside': 'c', 'header': 'c', 'face': 's', 'gone': 'nums', 'seed': 'n',
+                         'bays': 'n'},
+      defaults={'body': (52, 56, 64), 'inside': (226, 236, 242), 'header': GREGGS_BLUE, 'face': '+x', 'gone': (),
+                'bays': 2}, plan=True)
+def chiller(p, img, cam, a, t):
+    """An open-front product fridge against a wall (x, depth: its footprint; z: floor to top; `face`: the way its open
+    front looks): dark end panels, a blue header canopy with a lit strip, a pale lit inside, five shelves with white
+    price strips, and its products facing out: bottles of water low down, salad boxes, baguettes in paper, sandwich
+    wedges, bright drinks bottles at the top. `gone` lists products taken (by index, chiller_items)."""
+    F, L, V = _frame(a, '+x')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    gone = {int(g) for g in (a['gone'] or ())}
+    body = a['body']
+    # the inside back and the base
+    F.poly(p, [(0, V, z0), (L, V, z0), (L, V, z1), (0, V, z1)], a['inside'], INK, 1.6)
+    F.box3(p, 0, L, 0, V, z0, 0.22, body, 1.6, faces=('front', 'top', 'left', 'right'))
+    for k in range(6):                                 # the base's air grille
+        u = 0.05 + k * (L - 0.1) / 6
+        F.poly(p, [(u, -0.004, 0.06), (u + (L - 0.1) / 6 - 0.03, -0.004, 0.06), (u + (L - 0.1) / 6 - 0.03, -0.004, 0.16),
+                   (u, -0.004, 0.16)], dk(body, 0.6), None, 1, normal=(0, -1, 0))
+    nb = int(a['bays'])
+    # far end panel first (the one the lens is not beside)
+    left_far = F.dist(0, 0, 1) > F.dist(L, 0, 1)
+    ends = [(0, -0.04), (L, L + 0.04)] if left_far else [(L, L + 0.04), (0, -0.04)]
+    def end_panel(u0, u1):                             # glass end panels in a dark frame: the products show
+        lo, hi = min(u0, u1), max(u0, u1)              # through from an angle, as on a real multideck
+        um = (lo + hi) / 2
+        F.poly(p, [(um, -0.02, 0.22), (um, V, 0.22), (um, V, z1 - 0.26), (um, -0.02, z1 - 0.26)], None, INK, 1.6)
+        F.box3(p, lo, hi, -0.02, 0.02, z0, z1, body, 1.4, faces=('front', 'left', 'right'))
+        _tint(img, cam, pc, F, [(um, 0.0, 0.22), (um, V, 0.22), (um, V, z1 - 0.26), (um, 0.0, z1 - 0.26)], alpha=0.12)
+    end_panel(*ends[0])
+    slots = _chiller_slots(L, V)
+    for zs, kind_ in CHILLER_SHELVES:
+        F.poly(p, [(0, 0.02, zs), (L, 0.02, zs), (L, V, zs), (0, V, zs)], mix(a['inside'], (140, 150, 160), 0.3), INK, 1.2)
+        row = [s for s in slots if s[3] == zs and s[5] not in gone]
+        row.sort(key=lambda s: -F.dist((s[0] + s[1]) / 2, s[2], zs))
+        for (u0, u1, v0, z, kk, idx) in row:
+            _product(p, F, kk, u0, u1, v0, V, z, idx)
+        F.poly(p, [(0, 0.0, zs - 0.035), (L, 0.0, zs - 0.035), (L, 0.0, zs + 0.005), (0, 0.0, zs + 0.005)],
+               (244, 244, 240), INK, 1.0)
+        for b in range(nb):                            # the price tickets on the strip
+            for j in range(4):
+                u = (b + (j + 0.5) / 4) * L / nb
+                F.poly(p, [(u - 0.02, -0.002, zs - 0.03), (u + 0.02, -0.002, zs - 0.03), (u + 0.02, -0.002, zs),
+                           (u - 0.02, -0.002, zs)], (250, 210, 60) if (j + b) % 2 else (230, 80, 70), None, 1)
+    # the header canopy with its lit strip, the near end panel last
+    F.box3(p, -0.04, L + 0.04, -0.1, V, z1 - 0.26, z1, a['header'], 1.8, faces=('front', 'left', 'right', 'top', 'bottom'))
+    F.poly(p, [(0, -0.101, z1 - 0.22), (L, -0.101, z1 - 0.22), (L, -0.101, z1 - 0.19), (0, -0.101, z1 - 0.19)],
+           GREGGS_ORANGE, None, 1, normal=(0, -1, 0))
+    F.poly(p, [(0, -0.1, z1 - 0.26), (L, -0.1, z1 - 0.26), (L, 0.2, z1 - 0.26), (0, 0.2, z1 - 0.26)],
+           (250, 250, 236), INK, 1.0, normal=(0, 0, -1))
+    for b in range(1, nb):                             # a thin front post between the bays (the shelves run on)
+        u = b * L / nb
+        F.box3(p, u - 0.012, u + 0.012, -0.01, 0.03, 0.22, z1 - 0.26, body, 1.0, faces=('front', 'left', 'right'))
+    end_panel(*ends[1])
+
+
+def _product(p, F, kind_, u0, u1, v0, V, z, idx):
+    rnd = random.Random(idx * 31 + 7)
+    w = u1 - u0
+    if kind_ in ('drink', 'water'):
+        c = DRINK_COLOURS[idx % len(DRINK_COLOURS)] if kind_ == 'drink' else (200, 226, 244)
+        h = 0.24 if kind_ == 'drink' else 0.26
+        for dv in (0.12, 0.0):                         # a second bottle behind each
+            F.poly(p, [(u0 + 0.01, v0 + dv, z), (u1 - 0.01, v0 + dv, z), (u1 - 0.01, v0 + dv, z + h * 0.72),
+                       (u0 + w * 0.65, v0 + dv, z + h * 0.85), (u0 + w * 0.65, v0 + dv, z + h),
+                       (u0 + w * 0.35, v0 + dv, z + h), (u0 + w * 0.35, v0 + dv, z + h * 0.85),
+                       (u0 + 0.01, v0 + dv, z + h * 0.72)], c, INK, 1.0)
+            F.poly(p, [(u0 + 0.01, v0 + dv - 0.001, z + h * 0.3), (u1 - 0.01, v0 + dv - 0.001, z + h * 0.3),
+                       (u1 - 0.01, v0 + dv - 0.001, z + h * 0.52), (u0 + 0.01, v0 + dv - 0.001, z + h * 0.52)],
+                   (250, 250, 246) if kind_ == 'drink' else GREGGS_BLUE, INK, 0.6)
+            F.poly(p, [(u0 + w * 0.35, v0 + dv - 0.001, z + h * 0.94), (u0 + w * 0.65, v0 + dv - 0.001, z + h * 0.94),
+                       (u0 + w * 0.65, v0 + dv - 0.001, z + h), (u0 + w * 0.35, v0 + dv - 0.001, z + h)],
+                   (230, 230, 226) if kind_ == 'water' else dk(c, 0.7), INK, 0.8)
+    elif kind_ == 'sandwich':                          # a wedge pack standing on its back edge, the label up front
+        h = 0.15
+        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0 + 0.08, z + h), (u0, v0 + 0.08, z + h)], (232, 240, 236), INK, 1.0)
+        F.poly(p, [(u0 + 0.015, v0 + 0.015, z + 0.03), (u1 - 0.015, v0 + 0.015, z + 0.03),
+                   (u1 - 0.015, v0 + 0.05, z + 0.1), (u0 + 0.015, v0 + 0.05, z + 0.1)],
+               [(236, 210, 150), (210, 120, 80), (140, 180, 90)][idx % 3], INK, 0.8)
+        F.poly(p, [(u0 + 0.01, v0 + 0.06, z + 0.115), (u1 - 0.01, v0 + 0.06, z + 0.115),
+                   (u1 - 0.01, v0 + 0.07, z + 0.135), (u0 + 0.01, v0 + 0.07, z + 0.135)], GREGGS_BLUE, None, 1)
+    elif kind_ == 'baguette':                          # a baguette in a paper bag, standing, its crust peeping out
+        h = 0.27
+        F.poly(p, [(u0 + 0.02, v0 + 0.02, z + h - 0.05), (u1 - 0.02, v0 + 0.02, z + h - 0.05),
+                   (u1 - 0.03, v0 + 0.02, z + h + 0.02), (u0 + 0.03, v0 + 0.02, z + h + 0.02)], (210, 150, 80), INK, 1.0)
+        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0, z + h - 0.03), (u0, v0, z + h - 0.03)], (236, 226, 200), INK, 1.0)
+        F.poly(p, [(u0 + 0.015, v0 - 0.001, z + h * 0.4), (u1 - 0.015, v0 - 0.001, z + h * 0.4),
+                   (u1 - 0.015, v0 - 0.001, z + h * 0.5), (u0 + 0.015, v0 - 0.001, z + h * 0.5)], GREGGS_BLUE, None, 1)
+    else:                                              # a salad box: a clear tub, greens and tomato inside, blue lid
+        h = 0.1
+        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0, z + h), (u0, v0, z + h)], (210, 232, 214), INK, 1.0)
+        for j in range(4):
+            uu = u0 + 0.015 + j * (w - 0.03) / 4
+            c = (90, 160, 70) if j % 2 == 0 else (210, 60, 50)
+            F.poly(p, [(uu, v0 - 0.001, z + 0.02), (uu + (w - 0.03) / 4 - 0.008, v0 - 0.001, z + 0.02),
+                       (uu + (w - 0.03) / 4 - 0.008, v0 - 0.001, z + 0.065 + rnd.uniform(0, 0.015)),
+                       (uu, v0 - 0.001, z + 0.06)], c, None, 1)
+        F.poly(p, [(u0 - 0.005, v0, z + h), (u1 + 0.005, v0, z + h), (u1 + 0.005, v0 + 0.12, z + h),
+                   (u0 - 0.005, v0 + 0.12, z + h)], (70, 120, 180), INK, 1.0)
+
+
+# ================================================================================================ tables and chairs
+@kind('cafe table', params={'top': 'c', 'leg': 'c', 'height': 'n'},
+      defaults={'top': (150, 104, 66), 'leg': (40, 42, 46), 'height': 0.74}, plan=True)
+def cafe_table(p, img, cam, a, t):
+    """A small café table (x, depth: the top's footprint): a wood top on one dark post and a cross foot."""
+    pc = a['piece']
+    x0, x1, d0, d1 = pc.x0, pc.x1, pc.d0, pc.d1
+    h = a['height']
+    xm, dm = (x0 + x1) / 2, (d0 + d1) / 2
+    F = Face(pc, '+d', 0, x1 - x0, d1 - d0)
+    # the foot, the post, the top (far to near is the order they stack)
+    for (ax0, ax1, ad0, ad1) in ((xm - 0.24, xm + 0.24, dm - 0.03, dm + 0.03), (xm - 0.03, xm + 0.03, dm - 0.24, dm + 0.24)):
+        _pbox(p, pc, ax0, ax1, 0.0, 0.03, ad0, ad1, a['leg'])
+    _pbox(p, pc, xm - 0.03, xm + 0.03, 0.03, h - 0.03, dm - 0.03, dm + 0.03, a['leg'])
+    _pbox(p, pc, x0, x1, h - 0.03, h, d0, d1, a['top'])
+
+
+def _pbox(p, pc, x0, x1, z0, z1, d0, d1, col, lw=1.4):
+    """A plan box (x, z, depth ranges): the faces the lens sees."""
+    F = {'top': ([(x0, z1, d0), (x1, z1, d0), (x1, z1, d1), (x0, z1, d1)], (0, 1, 0), mix(col, (255, 255, 255), 0.12)),
+         'bottom': ([(x0, z0, d0), (x1, z0, d0), (x1, z0, d1), (x0, z0, d1)], (0, -1, 0), dk(col, 0.7)),
+         'left': ([(x0, z0, d0), (x0, z1, d0), (x0, z1, d1), (x0, z0, d1)], (-1, 0, 0), dk(col, 0.8)),
+         'right': ([(x1, z0, d0), (x1, z1, d0), (x1, z1, d1), (x1, z0, d1)], (1, 0, 0), dk(col, 0.8)),
+         'back': ([(x0, z0, d1), (x1, z0, d1), (x1, z1, d1), (x0, z1, d1)], (0, 0, 1), dk(col, 0.9)),
+         'front': ([(x0, z0, d0), (x1, z0, d0), (x1, z1, d0), (x0, z1, d0)], (0, 0, -1), col)}
+    for name in ('bottom', 'back', 'left', 'right', 'front', 'top'):
+        pts, n, c = F[name]
+        if pc.sees(*pts[0], *n):
+            q = pc.poly3(pts)
+            if q:
+                p.poly(q, c, INK, lw)
+
+
+@kind('cafe chair', params={'colour': 'c', 'leg': 'c', 'face': 's'},
+      defaults={'colour': GREGGS_BLUE, 'leg': (40, 42, 46), 'face': '+d'}, plan=True)
+def cafe_chair(p, img, cam, a, t):
+    """A café chair (x, depth: its footprint; `face`: the way a sitter on it looks): four thin legs, a seat at
+    0.46 m, a back 0.4 m tall at the side away from its face."""
+    F, L, V = _frame(a, '+d')
+    pc = a['piece']
+    col, leg = a['colour'], a['leg']
+    sz = 0.46
+    parts = []
+    for (u, v) in ((0.03, 0.03), (L - 0.03, 0.03), (0.03, V - 0.03), (L - 0.03, V - 0.03)):
+        parts.append((F.dist(u, v, 0.2), 'leg', (u - 0.015, u + 0.015, v - 0.015, v + 0.015, 0, sz - 0.03, leg)))
+    parts.append((F.dist(L / 2, V / 2, sz), 'seat', (0, L, 0, V, sz - 0.03, sz, col)))
+    parts.append((F.dist(L / 2, V - 0.02, sz + 0.25), 'back', (0, L, V - 0.035, V, sz + 0.05, sz + 0.42, col)))
+    parts.append((F.dist(L / 2, V - 0.02, sz + 0.02), 'post', (0.04, L - 0.04, V - 0.03, V - 0.01, sz, sz + 0.06, leg)))
+    for _, _, (u0, u1, v0, v1, z0, z1, c) in sorted(parts, key=lambda q: -q[0]):
+        F.box3(p, u0, u1, v0, v1, z0, z1, c, 1.2, faces=('front', 'back', 'left', 'right', 'top', 'bottom'))
+
+
+# ================================================================================================ ceiling, floor, slats
+@kind('ceiling dome', params={'r': 'n', 'colour': 'c', 'type': 's'},
+      defaults={'r': 0.08, 'colour': (250, 248, 236), 'type': 'light'}, plan=True)
+def ceiling_dome(p, img, cam, a, t):
+    """A round fitting on the ceiling (at X Z: its middle on the plan, Z the ceiling's height; depth its plan depth):
+    type 'light', a flush downlight (a white ring, a glowing middle); 'cctv', a CCTV camera's smoked dome under a white
+    collar."""
+    pc = a['piece']
+    x, zc, d = pc.x0, pc.z0, pc.d0
+    r = a['r']
+
+    def ring(rr, z, n=20):
+        return [(x + rr * math.cos(2 * math.pi * k / n), z, d + rr * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    if a['type'] == 'cctv':
+        q = pc.poly3(ring(r, zc - 0.005))
+        if q:
+            p.poly(q, (240, 240, 236), INK, 1.2)
+        for k in range(4):                         # the dome: rings stepping down and in
+            rr = r * 0.85 * math.cos(k * math.pi / 8)
+            z = zc - 0.02 - r * 0.85 * math.sin(k * math.pi / 8)
+            q = pc.poly3(ring(rr, z))
+            if q:
+                p.poly(q, mix((46, 48, 56), (90, 96, 110), k / 4), INK if k == 0 else None, 1.2)
+        return
+    q = pc.poly3(ring(r, zc - 0.003))
+    if q:
+        p.poly(q, (226, 226, 222), INK, 1.0)
+    q = pc.poly3(ring(r * 0.7, zc - 0.004))
+    if q:
+        p.poly(q, a['colour'], None, 1)
+
+
+@kind('floor tiles', params={'colour': 'c', 'joint': 'c', 'every': 'n'},
+      defaults={'colour': (196, 192, 186), 'joint': (170, 166, 160), 'every': 0.6}, plan=True)
+def floor_tiles(p, img, cam, a, t):
+    """Tile joints on a floor (x, depth: the area; z its height): lines `every` m both ways."""
+    pc = a['piece']
+    x0, x1, d0, d1, z = pc.x0, pc.x1, pc.d0, pc.d1, pc.z0 + 0.002
+    e = a['every']
+    w = 0.012
+    x = x0 + e
+    while x < x1 - 1e-3:
+        q = pc.poly3([(x - w, z, d0), (x + w, z, d0), (x + w, z, d1), (x - w, z, d1)])
+        if q:
+            p.poly(q, a['joint'], None, 1)
+        x += e
+    d = d0 + e
+    while d < d1 - 1e-3:
+        q = pc.poly3([(x0, z, d - w), (x1, z, d - w), (x1, z, d + w), (x0, z, d + w)])
+        if q:
+            p.poly(q, a['joint'], None, 1)
+        d += e
+
+
+@kind('slats', params={'colour': 'c', 'line colour': 'c', 'every': 'n', 'face': 's'},
+      defaults={'colour': (186, 142, 96), 'line colour': (150, 108, 70), 'every': 0.09, 'face': '-d'}, plan=True)
+def slats(p, img, cam, a, t):
+    """Wood slat cladding on a wall (x or depth along the wall, z: its height; `face` the way the wall looks): a wood
+    panel ruled with upright grooves `every` m."""
+    F, L, V = _frame(a, '-d')
+    pc = a['piece']
+    z0, z1 = pc.z0, pc.z1
+    if not F.poly(p, [(0, 0, z0), (L, 0, z0), (L, 0, z1), (0, 0, z1)], a['colour'], INK, 1.6, normal=(0, -1, 0)):
+        return
+    u = a['every']
+    while u < L - 1e-3:
+        F.poly(p, [(u - 0.006, -0.001, z0), (u + 0.006, -0.001, z0), (u + 0.006, -0.001, z1), (u - 0.006, -0.001, z1)],
+               a['line colour'], None, 1)
+        u += a['every']

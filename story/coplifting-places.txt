@@ -1,0 +1,64 @@
+# Coplifting: the Greggs shop (places kit; chat 4, 7 Dec). ONE plan in metres (the shared `## plan` block): x across
+# (as camera A sees it, + to the right), depth from the street (the shop front at 1.0) to the back wall (8.4), z up.
+# Both cameras are views on the same plan, so the counter seen from the front and from behind is one counter.
+# Locked by Sam (07 Dec): camera A on the shop floor, straight on at the counter (the manager; the employee working
+# behind her at the coffee machine and the holding oven); camera B behind the counter, straight on out (both officers
+# at the counter, the seating area, the street window and door, the product fridge on the side wall behind them).
+# Picks: the fridge stands on the left wall (screen right in B) near the front, so the robber is side-on to B and
+# clear of the officers; the door is in the front's corner beside it, so he walks out without crossing them; the
+# middle of the counter is lower (1.0 m) so the officers' duty belts show over it in B ("hands on his belt").
+# References: references/coplifting/shop/ (counter, looking out, shop front, a side-wall chiller).
+
+# place: greggs
+colours: wall 242 238 230 | ceiling 236 234 230 | floor 168 150 132 | joint 146 128 112 | blue 0 84 150 | wood 190 146 100 | wood dark 150 108 70
+
+## plan (the shop, every camera)
+plan room: x -2.4 to 2.6, z 0 to 3.0, depth 1.0 to 8.4, back wall, left wall, right wall, floor floor, ceiling ceiling, line 2.0 (the shop)
+floor tiles: x -2.4 to 2.6, z 0, depth 1.0 to 8.4, colour floor, joint joint, every 0.6 (the floor tiles)
+floor tiles: x -2.4 to 2.6, z 2.998, depth 1.0 to 8.4, colour ceiling, joint 224 222 216, every 0.6 (the ceiling tiles)
+shop front: x -2.4 to 2.6, z 0 to 3.0, depth 1.0, door -2.2 -1.3, panes 4, seed 3 (the shop front)
+logo: x 0.2 to 1.7, z 2.62 to 2.94, depth 1.06, face +d (the Greggs sign over the window, inside)
+slats: x 2.6 to 2.6, z 0 to 3.0, depth 1.0 to 5.6, face -x (the wood slats on the seating wall)
+chiller: x -2.4 to -1.75, z 0 to 2.05, depth 2.0 to 3.6, face +x, bays 2, seed 4 (the product fridge)
+cafe table: x 1.55 to 2.25, z 0 to 0.74, depth 1.7 to 2.4 (table by the window)
+cafe chair: x 1.7 to 2.1, z 0 to 0.88, depth 1.25 to 1.65, face +d (its chair, window side)
+cafe chair: x 1.7 to 2.1, z 0 to 0.88, depth 2.45 to 2.85, face -d (its chair, room side)
+cafe table: x 1.55 to 2.25, z 0 to 0.74, depth 3.4 to 4.1 (table by the wall)
+cafe chair: x 1.7 to 2.1, z 0 to 0.88, depth 2.95 to 3.35, face +d (its chair, front side)
+cafe chair: x 1.7 to 2.1, z 0 to 0.88, depth 4.15 to 4.55, face -d (its chair, back side)
+cafe table: x 0.1 to 0.8, z 0 to 0.74, depth 2.3 to 3.0 (the middle table)
+cafe chair: x 0.25 to 0.65, z 0 to 0.88, depth 1.85 to 2.25, face +d (its chair, front side)
+cafe chair: x 0.25 to 0.65, z 0 to 0.88, depth 3.05 to 3.45, face -d (its chair, back side)
+display counter: x -2.4 to -0.65, z 0 to 1.25, depth 5.9 to 6.7, glass top 1.25, base top 0.7, seed 2 (the left display case)
+display counter: x -0.65 to 0.85, z 0 to 1.0, depth 5.9 to 6.7, glass top 1.0, base top 0.5, tiers 2, seed 5 (the low middle case)
+display counter: x 0.85 to 1.9, z 0 to 1.25, depth 5.9 to 6.7, glass top 1.25, base top 0.7, seed 3 (the right display case)
+till: x 0.45 to 0.8, z 1.0 to 1.3, depth 6.25 to 6.6, face +d (the till)
+back counter: x -2.4 to 2.6, z 0 to 0.92, depth 7.75 to 8.4 (the back counter)
+holding oven: x -1.0 to -0.35, z 0.92 to 1.5, depth 7.85 to 8.35, trays 3 (the holding oven)
+coffee machine: x 0.75 to 1.25, z 0.92 to 1.62, depth 7.85 to 8.35 (coffee machine one)
+coffee machine: x 1.32 to 1.82, z 0.92 to 1.62, depth 7.85 to 8.35, cup 0 (coffee machine two)
+slats: x -2.4 to 2.6, z 0.92 to 3.0, depth 8.4, face -d, colour wood, line colour wood dark, every 0.11 (the wood back wall over the back counter)
+coffee shelf: x -1.12 to 0.62, z 1.68 to 2.22, depth 8.25 to 8.4, seed 1 (the coffee shelf and slogan)
+logo: x 0.72 to 1.62, z 1.8 to 2.14, depth 8.4, face -d (the Greggs sign on the back wall)
+menu screen: x -0.94 to -0.16, z 2.32 to 2.84, depth 8.4, title Bakes, word HOT, accent 240 90 60, picture bake (menu screen one)
+menu screen: x -0.12 to 0.66, z 2.32 to 2.84, depth 8.4, title Coffee, word TASTY, accent 120 210 230, picture cup (menu screen two)
+menu screen: x 0.7 to 1.48, z 2.32 to 2.84, depth 8.4, title Breakfast, word READY, accent 250 214 60, picture bake (menu screen three)
+ceiling dome: at -0.6 3.0, depth 7.6, r 0.07, type cctv (CCTV over the oven)
+ceiling dome: at 1.3 3.0, depth 7.4, r 0.07, type cctv (CCTV over the coffee)
+ceiling dome: at 0.27 3.0, depth 7.8, r 0.06, type light (downlight over the back counter)
+ceiling dome: at -1.5 3.0, depth 7.3, r 0.06, type light (downlight, back left)
+ceiling dome: at 0.3 3.0, depth 6.3, r 0.07, type cctv (CCTV over the till)
+ceiling dome: at -1.3 3.0, depth 2.6, r 0.07, type cctv (CCTV over the fridge)
+ceiling dome: at -1.75 3.0, depth 1.6, r 0.07, type cctv (CCTV by the door)
+ceiling dome: at 1.6 3.0, depth 3.0, r 0.06, type light (downlight over the tables)
+ceiling dome: at 0.0 3.0, depth 4.4, r 0.06, type light (downlight, middle)
+ceiling dome: at 0.0 3.0, depth 2.2, r 0.06, type light (downlight, front)
+ceiling dome: at -1.2 3.0, depth 4.6, r 0.06, type light (downlight over the queue)
+
+## view: side_a (camera A: the shop floor, straight on at the counter; the manager, the employee behind her)
+camera: up 1.55, horizon 760, lens 1500, at 0.27 4.4, facing 0
+people: manager 2.6, employee 3.2
+
+## view: side_b (camera B: behind the counter, straight on out; both officers, the seating, the door, the fridge)
+camera: up 1.45, horizon 900, lens 1000, at 0.0 7.6, facing 180
+people: officers 2.15, robber 4.4

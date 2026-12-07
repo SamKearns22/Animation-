@@ -1,17 +1,16 @@
 # Notes for Coplifting (one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Rules that bite next:** 41, 89 (sets critique), 24 (cost: film 4.6% so far of the 22% plan), Right first time 1 (the shop is new).
-- **Done:** plan chat 1 (beat sheet, 19 shots locked, 22% Y); chat 2: acting list sent, both tied hairstyles (Sam: "2 on both"), both women's builds Y.
-- **Done (chat 3, 07 Dec):** the cast picture, all five in costume: animations/coplifting/cast-picture.jpg (sent). New kit pieces in source/people_work.py (polo, badge, police vest with own side view and strap over the arm, duty belt, hoodie, bag for life `bag_prop`), `creased: K` face lines, `beard: stubble K, colour C`; robber's scowl = acting set irritated clear (coplifting_cast.FACE). Critique hunts 1-2 fixed (`critique.py fixed`); casts checks match and build clean; kittest work_clothes_every_view passes. Robber's hair: pale short crop (the buzz's front stipple does not turn: castsheet match).
-- **Needs Sam:** nothing. Sam on the cast picture (07 Dec): "These are good. A bit of facial stubble on cop 1 please": done (light brown stubble; choice, not a mistake), picture re-sent.
-- **Next:** Opus high: the Greggs shop (two flat paintings, counter side A and seating/fridge side B; places kit), sets critique.
+- **Rules that bite next:** 41, 89, 24 (cost: film about 6.5% so far of the 22% plan), 3 (benchmark goes into the film code), Right first time 1.
+- **Done:** plan chat 1 (beat sheet, 19 shots locked, 22% Y); chat 2: acting list, hairstyles, builds; chat 3: cast picture (Sam: "These are good", stubble added).
+- **Done (chat 4, 07 Dec):** the Greggs shop: ONE plan in story/coplifting-places.txt (`## plan` block, new in places.py: shared plan pieces, every view draws them) with cameras side_a (at 0.27 4.4, facing 0) and side_b (at 0 7.6, facing 180). New plan kinds in source/places_shop.py: shop front (street through glass, door `open`), display counter, back counter, till, coffee machine, holding oven (`open`, `trays`), menu screen, coffee shelf, logo, chiller (`gone`, `chiller_items` for the robber's grabs), cafe table/chair, ceiling dome (light/cctv), floor tiles, slats. places.turned_order: a room now paints before what stands in it (kitsaved places unchanged). Picture sent: animations/coplifting/greggs-shop.jpg. Critique r0 hunts 1-2 done, `fixed`; left open (named): menu screens without photos, plain coffee machines, fridge small at B's frame edge (locked side wall), scale, till boxes.
+- **Benchmark (rule 3) for the film code's BENCHMARK:** refs references/coplifting/shop/; items: menu screens, glass bake cases, coffee machines, coffee shelf + slogan, blue Greggs sign, till, ceiling with CCTV domes, side-wall chiller, glass shop front + door, café tables and blue chairs (all done).
+- **Needs Sam:** his word on the shop picture.
+- **Next:** Sam's notes on the shop, then source/coplifting.py from satire_template (scene with the cast in the two views; people depths in the places file), the shot board.
 - **Read:** guides/job-packs.md Build.
-- **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log: not merged, on purpose. freeze/huangderful, freeze/dwpd, freeze/patriots5+patriots5-story, freeze/patriots5, freeze/disgraced, freeze/disgraced+huwbris-story are finished films' frozen copies: not merged, on purpose.
+- **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log) and the freeze/* branches: not merged, on purpose.
 - **Open rule requests:** none.
-- **Cost:** chat 3 recorded at its own estimate, $9.31 (the app gave no figure: get_session had no usage).
-| not kit | coplifting-people.txt | the film's own people file (its cast), read by the people kit; not a shared piece |
-- **For Claude:** film code so far: source/coplifting_cast.py (cast picture); the film itself starts from source/satire_template.py as source/coplifting.py.
+- **Cost:** chat 4 about 1.9% of a week (the cost watch's figure).
 
 ## Kit found at the start
 (kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)

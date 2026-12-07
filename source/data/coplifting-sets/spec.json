@@ -1,0 +1,82 @@
+{
+ "round": 0,
+ "stage": "sets",
+ "panels": [
+  {
+   "img": "source/data/coplifting-sets/side_a.png",
+   "crop": null,
+   "is": "Camera A: inside a Greggs bakery, from the shop floor, straight on at the serving counter: glass display cases of bakes on dark trays, a till, the back counter with a holding oven and coffee machines, a coffee shelf and slogan band, a blue Greggs sign, three menu screens, a suspended ceiling with CCTV domes. Empty: the manager and employee are added later",
+   "parts": "SO",
+   "set": "side_a",
+   "refs": [
+    "references/coplifting/shop/greggs-counter-flemingate.jpg",
+    "references/coplifting/shop/greggs-eco.jpg"
+   ],
+   "beat": "the manager behind the counter answers the police"
+  },
+  {
+   "img": "source/data/coplifting-sets/side_b.png",
+   "crop": null,
+   "is": "Camera B: the same Greggs from behind the counter, straight on out to the street: the backs of the display cases with sliding glass doors, the till screen, the customer floor, caf\u00e9 tables and blue chairs, a wood slat wall, the glass shop front and door onto the high street, the Greggs sign over the window, an open-front product fridge on the right wall. Empty: two police officers will stand at the counter, a shoplifter at the fridge",
+   "parts": "SO",
+   "set": "side_b",
+   "refs": [
+    "references/coplifting/shop/greggs-looking-out.jpg",
+    "references/coplifting/shop/greggs-eco.jpg",
+    "references/coplifting/shop/greggs-guardian.jpg"
+   ],
+   "beat": "two officers at the counter while a man empties the fridge behind them"
+  },
+  {
+   "img": "source/data/coplifting-sets/side_a.png",
+   "crop": [
+    0,
+    1300,
+    1080,
+    1920
+   ],
+   "is": "Detail of camera A: the display counter's bakes (sausage rolls, doughnuts, yum yums, cookies, steak bakes) through the glass",
+   "parts": "SO",
+   "set": "side_a",
+   "refs": [
+    "references/coplifting/shop/greggs-counter-flemingate.jpg"
+   ],
+   "beat": "",
+   "new": "Greggs display counter"
+  },
+  {
+   "img": "source/data/coplifting-sets/side_a.png",
+   "crop": [
+    0,
+    780,
+    1080,
+    1250
+   ],
+   "is": "Detail of camera A: the back counter: holding oven with trays of sausage rolls, coffee machines",
+   "parts": "SO",
+   "set": "side_a",
+   "refs": [
+    "references/coplifting/shop/greggs-counter-flemingate.jpg"
+   ],
+   "beat": "",
+   "new": "Greggs back counter"
+  },
+  {
+   "img": "source/data/coplifting-sets/side_b.png",
+   "crop": [
+    780,
+    760,
+    1080,
+    1300
+   ],
+   "is": "Detail of camera B: the product fridge on the side wall (drinks, sandwiches, baguettes, salad boxes, water), seen from an angle",
+   "parts": "SO",
+   "set": "side_b",
+   "refs": [
+    "references/coplifting/shop/greggs-eco.jpg"
+   ],
+   "beat": "",
+   "new": "Greggs product fridge"
+  }
+ ]
+}

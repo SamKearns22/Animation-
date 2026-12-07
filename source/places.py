@@ -19,6 +19,8 @@ THE LANGUAGE (one piece per line; params split by ', '; colours are 'R G B', a w
                                            calls it, for the page)
     camera: up 1.6, horizon 850, lens 1500       a level camera (verticals stay vertical): height in metres, the
                                                  horizon's screen row, the lens in pixels (centre 540 unless given)
+    ## plan (the shop, every camera)   ONE plan shared by every view of the place: plan pieces only (plan kinds,
+                                       in the plan's metres); each view draws them through its own camera
     people: judge 3.571, brand 2.5     where the view's people stand (metres from the lens): pieces nearer than all of
                                        them draw over them, between: the middle layer, the rest behind
     KIND: x -3.36 to 3.36, z 0 to 6.6, depth 6, step 0.48, seed 3 (the panelled wall)
@@ -70,6 +72,12 @@ def parse(text):
             place = places.setdefault(m.group(1), {'colours': {}, 'views': []})
             view = None
             continue
+        if re.match(r'##\s*plan\b', line):              # Coplifting chat 4 (7 Dec): ONE plan shared by every view
+            if place is None:                           # of the place (plan kinds only, in the plan's metres): each
+                raise DescriptionError(f'line {n}: a plan before any place')   # camera draws the same pieces, so
+            view = place.setdefault('plan', {'place': place, 'camera': {}, 'people': {}, 'items': [],   # the two sides
+                                             'name': '(plan)', 'refs': []})    # of a counter cannot drift apart
+            continue
         m = re.match(r'##\s*view:\s*(\S+)', line)
         if m:
             if place is None:
@@ -96,6 +104,8 @@ def parse(text):
             continue
         if view is None:
             raise DescriptionError(f'line {n}: "{key}" before any view')
+        if key in ('camera', 'people') and view.get('name') == '(plan)':
+            raise DescriptionError(f'line {n}: the shared plan has no {key}: give it to each view')
         if key == 'camera':
             cam = {}
             for part in val.split(','):
@@ -137,7 +147,14 @@ def parse(text):
                 raise DescriptionError(f'line {n}: {k} given twice')
             it['raw'][k] = v.strip()
         _check(it, PP.KINDS[key], n)
+        if view.get('name') == '(plan)' and not PP.KINDS[key].get('plan'):
+            raise DescriptionError(f'line {n}: "{key}" is not a plan piece (it is placed in a camera\'s metres): '
+                                   f'give it to one view, not the shared plan')
         view['items'].append(it)
+    for pl in places.values():                         # the shared plan's pieces go first in each of its views
+        if 'plan' in pl:                                # (a turned camera orders them by the lens anyway)
+            for v in pl['views']:
+                views[v]['items'][:0] = [dict(it, raw=dict(it['raw'])) for it in pl['plan']['items']]
     for v, d in views.items():
         if d['camera'] is None:
             raise DescriptionError(f'view {v}: no camera line')
@@ -456,6 +473,9 @@ def turned_order(ps):
     for i in range(n):
         for j in range(i + 1, n):
             s = _behind(boxes[i], boxes[j], o)
+            ri, rj = ps[i].it['kind'] in _ROOMS, ps[j].it['kind'] in _ROOMS
+            if ri != rj and _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j]):
+                s = 1 if ri else -1                    # Coplifting chat 4: a room before what stands in it (a sign
             oi, oj = ps[i].it['kind'] in _OPENINGS, ps[j].it['kind'] in _OPENINGS
             if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
                 s = 1 if oj else -1                                    # an opening over the wall it is cut in
@@ -479,6 +499,14 @@ def turned_order(ps):
         k = min(k, dist[i])
         keys.append(k)
     return [(keys[q], ps[i]) for q, i in enumerate(out)]
+
+
+_ROOMS = {'plan room', 'room'}
+
+
+def _inside(a, b, tol=1e-3):
+    """Whether box a lies within box b (touching its faces counts)."""
+    return all(a[2 * k] >= b[2 * k] - tol and a[2 * k + 1] <= b[2 * k + 1] + tol for k in range(3))
 
 
 _OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
@@ -638,6 +666,9 @@ def lines(film):
     out, view = [], ''
     for n, raw in enumerate(open(p, encoding='utf-8'), 1):
         ln = raw.split('  #')[0].strip()
+        if re.match(r'##\s*plan\b', ln):
+            view = 'plan'
+            continue
         m = re.match(r'##\s*view:\s*(\S+)\s*(?:\(([^)]*)\))?', ln)
         if m:
             view = m.group(1) + (f' ({m.group(2)})' if m.group(2) else '')
