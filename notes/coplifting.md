@@ -15,7 +15,8 @@
 - **Next:** Sam's notes on the shop, then source/coplifting.py from satire_template (scene with the cast in the two views; people depths in the places file), the shot board.
 - **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log) and the freeze/* branches: not merged, on purpose.
-- **Open rule requests:** none.
+- **Sam: "Perfect" on the shop (seventh version, 07 Dec).** Sam asked how to get that accuracy first time. Proposed (awaiting his Y): a tool that, for every new prop kind, refuses to draw it without its own reference photo, and draws it alone, close up, from every camera that sees it, beside the photo, before any picture goes to Sam.
+- **Open rule requests:** the prop sheet above (Sam's Y needed).
 - **Cost:** chat 4 about 1.9% of a week (the cost watch's figure).
 
 ## Kit found at the start
