@@ -9127,60 +9127,69 @@
    "round": null,
    "notes": 0,
    "repeats": [],
-   "model": "sonnet",
-   "cost": 0.08,
+   "model": "opus",
+   "cost": 0.37,
    "src": "estimate",
    "sid": "session_01GznaATvgPdG6xdewHhg2pw",
-   "steps": 12,
-   "hist_k": 72,
+   "steps": 24,
+   "hist_k": 92,
    "kinds": {
-    "film-file search": 4.4,
-    "tool search": 17.7,
-    "page.py": 2.5,
-    "start-up reading": 44.3,
-    "Claude's words (thinking and writing)": 25.1,
-    "messages and reminders": 5.9
+    "film-file search": 1.1,
+    "tool search": 13.3,
+    "page.py": 0.6,
+    "edit results": 5.6,
+    "running checks and tools": 1.4,
+    "memory lapses (re-paying for the whole chat after a gap)": 38.8,
+    "Claude's words (thinking and writing)": 20.9,
+    "start-up reading": 15.0,
+    "messages and reminders": 3.2
    },
    "calls": {
     "film-file search": 2,
-    "tool search": 7,
+    "tool search": 14,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
     "renders": 0,
     "pictures": 0,
-    "other": 0
+    "other": 2
    },
    "split": {
-    "usd": 0.3018,
-    "total": 0.3018,
+    "usd": 1.3689,
+    "total": 1.3689,
     "floor_k": 52,
     "blocks": {
-     "start-up floor": 47.7,
-     "new writes": 26.7,
-     "Claude's words": 21.6,
-     "carried history": 3.9
+     "new writes": 60.5,
+     "Claude's words": 18.2,
+     "start-up floor": 16.9,
+     "carried history": 4.4
     },
     "origins": {
-     "start-up floor": 47.7,
-     "Claude's words": 27.0,
-     "result: tool search": 15.2,
-     "messages and reminders": 6.4,
-     "result: film-file search": 1.9,
-     "result: page.py": 1.7
+     "cache re-write": 43.8,
+     "Claude's words": 23.6,
+     "start-up floor": 16.9,
+     "result: tool search": 10.4,
+     "messages and reminders": 3.6,
+     "Claude's edits": 0.7,
+     "result: film-file search": 0.6,
+     "result: page.py": 0.5
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 47.7,
-     "commands": 12.2,
-     "messages to Sam": 11.1,
-     "reading guides": 9.3,
-     "reading notes": 7.2,
-     "our hooks (start-up, checks after each step)": 6.3,
-     "thinking": 3.8,
-     "start-up and handover tools": 1.7,
-     "small shell commands (listing, moving, copying)": 0.6,
-     "messages from Sam": 0.1,
-     "renders": 0.1
+     "memory lapses (re-paying for the whole chat)": 43.8,
+     "start-up reading (rules, tools, first files)": 16.9,
+     "thinking": 8.1,
+     "reading notes": 5.7,
+     "messages to Sam": 5.5,
+     "commands": 5.2,
+     "writing notes": 3.7,
+     "our hooks (start-up, checks after each step)": 3.0,
+     "reading guides": 2.7,
+     "start-up and handover tools": 2.1,
+     "writing code": 1.8,
+     "renders": 0.7,
+     "the app's notices and reminders": 0.3,
+     "messages from Sam": 0.2,
+     "small shell commands (listing, moving, copying)": 0.2
     },
     "leftover": 0.0
    },
@@ -9192,15 +9201,15 @@
      [
       "guides/film-quality-rules.md",
       1.0,
-      0.0048
+      0.006
      ],
      [
       "guides/job-packs.md",
       1.0,
-      0.0048
+      0.006
      ]
     ],
-    "base_pct": 19.1
+    "base_pct": 8.8
    },
    "search": {
     "show": 1,
@@ -9211,10 +9220,11 @@
     },
     "other": {
      "guides": 3,
-     "other": 1,
+     "other": 4,
      "shared:touching.py": 1,
      "shared:preflight.py": 1,
-     "film notes": 1
+     "film notes": 4,
+     "shared:seeing.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -9299,6 +9309,69 @@
       "glow|colour|standard|Grand Theft|DWP",
       "",
       2995
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git branch --show-current; git status --short; git add",
+      "",
+      257
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git push origin HEAD:claude/create-claude-md-oe8z4g 2>",
+      "",
+      181
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "guides/proposal-route notes/*.md notes/seeing-test.md",
+      "cop|seeing|propos",
+      "",
+      4807
+     ],
+     [
+      13,
+      "other",
+      "film notes",
+      "notes/seeing-test/scores.md notes/coplifting.md",
+      "cd /home/user/Animation-; cat notes/seeing-test/scores.md | cut -c1-300 | head -",
+      "",
+      9557
+     ],
+     [
+      14,
+      "other",
+      "shared:seeing.py",
+      "notes/coplifting.md source/seeing.py source/cover.py",
+      "Sam, chat 9 (07 Dec), on the grab clip",
+      "",
+      3282
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "notes/proposal-route.md guides/film-quality-rules.md source/coplifting*.py",
+      "proposal route\\|propose.py",
+      "",
+      6516
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git add -A && git commit -q -m \"Movement monitor: desi",
+      "",
+      31
      ]
     ]
    },
