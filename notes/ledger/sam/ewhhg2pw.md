@@ -9,3 +9,6 @@ All wrong. I refer to the colour visual tool and the glow tool, both of which yo
 ### 2026-12-07T21:49:56
 I want a tool that allows you to understand the movements of people and objects so that you can 'see' the problems in your movement shots before I have to tell you about them. The glow tool seemed to fix the arm problem and the other colour tool helped with the complicated Jason shot. Design a permanent tool that can use the outline of ambitious and complicated shots (such as the robber shot we are working on) and render them into something you can 'see', understand and monitor. It can be based on either prior seeing experiment, or something new, it just needs to work from this film and all films onwards so you aren't building complex and expensive animation in the dark.
 
+### 2026-12-07T21:51:36
+This tool must be applicable to any conceivable situation
+
