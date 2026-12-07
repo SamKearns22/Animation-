@@ -204,8 +204,10 @@ def px_curve(move, sp, yaw=0.0, table=None):
                 j[c] = j.get(c, 0.0) + k * (v[0] if isinstance(v, tuple) else v)
             ss, B.SS = B.SS, 1
             try:
-                jj = V.person(Image.new('RGBA', (1080, 1920)), B.Cam(1.0, 540, 960), 540, 1200, 1.0, dict(sp), 0.0,
-                              yaw, j)
+                import cover                            # a measuring draw: not part of the picture being checked
+                with cover.unseen():
+                    jj = V.person(Image.new('RGBA', (1080, 1920)), B.Cam(1.0, 540, 960), 540, 1200, 1.0, dict(sp),
+                                  0.0, yaw, j)
             finally:
                 B.SS = ss
             d = jj.get('_drawn') or {}
@@ -1241,6 +1243,8 @@ def check(film_name):
                 times.append(clock(m['a']))
                 if m.get('b'):
                     times.append(clock(m['b']))
+            times += _gesture_mains(b, clock)              # a passed gesture's main move, a slow blink (chat 6)
+            times += [clock(a_) for _, a_, _ in ((b['face'] or {}).get('blink') or [])]
             if b['lands']:
                 at = clock(b['lands'])
                 if not times or min(abs(x - at) for x in times) > 0.3:
@@ -1331,6 +1335,16 @@ def acting_rows(path):
     return rows
 
 
+def _gesture_mains(b, clock):
+    """When each of a block's passed gestures makes its main move (its first channel's third key: after the before)."""
+    import actingset as AS
+    out = []
+    for gname, at in b.get('gestures') or []:
+        k = next(iter(AS.gesture(gname)[2].values()))
+        out.append(clock(at) + (k[2][0] if len(k) > 2 else k[-1][0]))
+    return out
+
+
 def check_list(film_name):
     """The acting list itself against the moves file (rule 74): every row with someone moving has a block (matched
     by the row's first column: '1', 'montage', '(face change)'), and the row's 'lands on' word, when it is a word of
@@ -1366,6 +1380,8 @@ def check_list(film_name):
             for side, keys in b['hands']:
                 times += [k for k, _ in hand_keys(keys, side, 150, clock, dict(PLACES, **desc['places']))]
             times += [clock(m_['a']) for m_ in b['body']] + [clock(m_['b']) for m_ in b['body'] if m_.get('b')]
+            times += _gesture_mains(b, clock)                # Coplifting chat 6: a passed gesture's main move and a
+            times += [clock(a_) for _, a_, _ in ((b['face'] or {}).get('blink') or [])]   # slow blink land too
             near = min((abs(x - at) for x in times), default=99)
             if best is None or near < best[0]:
                 best = (near, at, b['shot'])
@@ -1409,6 +1425,14 @@ def main():
         print(__doc__.split('MAP  library')[0])
         return 2
     if a[0] == 'check':
+        if a[1] not in FILMS:                          # the film's own file registers its side when imported
+            import importlib
+            try:
+                importlib.import_module(a[1].replace('-', '_'))
+            except ImportError:
+                pass
+            if 'acting' in sys.modules:                # run as a script, the film registered with the module copy
+                FILMS.update(sys.modules['acting'].FILMS)
         f = check(a[1]) + check_list(a[1])
         print('\n'.join(f) if f else f'{a[1]} moves: every block reads and lands on its word')
     return 1 if f else 0

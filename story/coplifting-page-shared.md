@@ -2,31 +2,35 @@
 
 
 ## +coplifting.py (more of the same file, for a whole-project find)
-- 1: (the file) Coplifting (notes/coplifting.md): two police officers at a Greggs counter, evasive, while the manager tells them about the daily robber, who comes back and fills a bag from the fridge behind them. Chat 5 build: the shop (story/coplifting-places.txt, ONE plan, two locked cameras: side_a on the shop floor straight on at the counter, side_b behind the counter straight out), the cast (story/coplifting-people.txt) standing where the plan puts them. Started from source/satire_template.py's tables (BENCHMARK, SHOT_CAST, HAS); the drawing follows source/disgraced.py (places kit painter, people kit, views.person). Voices, timing and moves come once Sam's takes arrive. MAP STAND ................. where each person stands on the PLAN (x across as camera A sees it, depth from the street) and which way they face (degrees on the plan: 0 faces camera A, 180 faces camera B) IN_VIEW ............... who each camera draws (side_b's lens stands where the manager would be: she is left out) frame(view, stand) .... one view painted with the people standing: pieces and people far to near from the lens stills ................ both views: python3 source/coplifting.py stills OUT_DIR BENCHMARK ............. rule 3 (from the notes' list) LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats stand_at(t), picture(t) who stands where at t; the frame at t (the board draws it)
-- 23: HERE (data)
-- 27: FILM (data)
-- 28: NAME (data)
-- 29: HAS (data)
-- 30: TITLE (data)
-- 36: STAND (data)
-- 43: IN_VIEW (data)
-- 47: BENCHMARK (data)
-- 60: _S (data)
-- 63: `_setup` 
-- 78: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 87: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 94: `frame` 
-- 121: _SCRIPT (data)
-- 143: DUR (data)
-- 146: SHOT_VIEW (data)
-- 147: SHOTS (data)
-- 159: T (data)
-- 161: SHOT_CAST (data)
-- 164: DOOR (data)
-- 167: `shot_of` 
-- 171: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
-- 187: `picture` The frame at t without captions: the shot's view with whoever is in it.
-- 193: `stills` 
+- 1: (the file) Coplifting (notes/coplifting.md): two police officers at a Greggs counter, evasive, while the manager tells them about the daily robber, who comes back and fills a bag from the fridge behind them. Chat 5 build: the shop (story/coplifting-places.txt, ONE plan, two locked cameras: side_a on the shop floor straight on at the counter, side_b behind the counter straight out), the cast (story/coplifting-people.txt) standing where the plan puts them. Started from source/satire_template.py's tables (BENCHMARK, SHOT_CAST, HAS); the drawing follows source/disgraced.py (places kit painter, people kit, views.person). Voices, timing and moves come once Sam's takes arrive. MAP STAND ................. where each person stands on the PLAN (x across as camera A sees it, depth from the street) and which way they face (degrees on the plan: 0 faces camera A, 180 faces camera B) IN_VIEW ............... who each camera draws (side_b's lens stands where the manager would be: she is left out) frame(view, stand) .... one view painted with the people standing: pieces and people far to near from the lens stills ................ both views: python3 source/coplifting.py stills OUT_DIR BENCHMARK ............. rule 3 (from the notes' list) LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats EMP_ROUND, employee_at the employee's round behind the manager (coffee, worktop, oven), a different task each counter-side shot stand_at(t), picture(t) who stands where at t; the frame at t (the board draws it)
+- 25: HERE (data)
+- 29: FILM (data)
+- 30: NAME (data)
+- 31: HAS (data)
+- 32: TITLE (data)
+- 38: STAND (data)
+- 46: IN_VIEW (data)
+- 50: BENCHMARK (data)
+- 63: _S (data)
+- 66: `_setup` 
+- 81: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 90: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 97: `frame` 
+- 124: _SCRIPT (data)
+- 146: DUR (data)
+- 149: SHOT_VIEW (data)
+- 150: SHOTS (data)
+- 162: T (data)
+- 164: SHOT_CAST (data)
+- 167: DOOR (data)
+- 173: EMP_AT (data)
+- 176: EMP_ROUND (data)
+- 178: EMP_PACE (data)
+- 181: `employee_at` (x, depth, facing) of the employee at t: at each step of EMP_ROUND she sets off from where she was to the ¦ next place, walking side-on (facing her way: 90 towards +x, -90 towards -x), then turns back to her work.
+- 197: `shot_of` 
+- 201: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
+- 218: `picture` The frame at t without captions: the shot's view with whoever is in it.
+- 224: `stills` 
 
 ## +coplifting_cast.py (more of the same file, for a whole-project find)
 - 1: (the file) Coplifting's cast picture (chat 3, 7 Dec; rule 89): the five people in costume from the people file (story/coplifting-people.txt; clothes in source/people_work.py), the robber carrying his bag for life. pose(sp, bag) ..... the standing pose; bag: 0..1 (the robber's bag for life in his near hand), None: no bag draw(img, cam, x, y, s, sp, yaw, bag) .. one figure lineup(OUT) ....... the cast picture for Sam: row 1 all five front on at their true heights (the bag full); row 2 the same turned three-quarter; row 3 side-on as camera B sees them (the officers side by side, the robber side-on with the bag); row 4 their heads, front on, larger. The house paper look on the whole picture (rule S7). Also writes the clean picture (OUT with -clean) for the checks and the critique. python3 source/coplifting_cast.py lineup OUT.jpg

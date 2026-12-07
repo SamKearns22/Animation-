@@ -3,31 +3,35 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (208 lines)
-- 23: HERE (data)
-- 27: FILM (data)
-- 28: NAME (data)
-- 29: HAS (data)
-- 30: TITLE (data)
-- 36: STAND (data)
-- 43: IN_VIEW (data)
-- 47: BENCHMARK (data)
-- 60: _S (data)
-- 63: `_setup` 
-- 78: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 87: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 94: `frame` 
-- 121: _SCRIPT (data)
-- 143: DUR (data)
-- 146: SHOT_VIEW (data)
-- 147: SHOTS (data)
-- 159: T (data)
-- 161: SHOT_CAST (data)
-- 164: DOOR (data)
-- 167: `shot_of` 
-- 171: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
-- 187: `picture` The frame at t without captions: the shot's view with whoever is in it.
-- 193: `stills` 
+## coplifting.py (239 lines)
+- 25: HERE (data)
+- 29: FILM (data)
+- 30: NAME (data)
+- 31: HAS (data)
+- 32: TITLE (data)
+- 38: STAND (data)
+- 46: IN_VIEW (data)
+- 50: BENCHMARK (data)
+- 63: _S (data)
+- 66: `_setup` 
+- 81: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 90: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 97: `frame` 
+- 124: _SCRIPT (data)
+- 146: DUR (data)
+- 149: SHOT_VIEW (data)
+- 150: SHOTS (data)
+- 162: T (data)
+- 164: SHOT_CAST (data)
+- 167: DOOR (data)
+- 173: EMP_AT (data)
+- 176: EMP_ROUND (data)
+- 178: EMP_PACE (data)
+- 181: `employee_at` (x, depth, facing) of the employee at t: at each step of EMP_ROUND she sets off from where she was to the
+- 197: `shot_of` 
+- 201: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+- 218: `picture` The frame at t without captions: the shot's view with whoever is in it.
+- 224: `stills` 
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)

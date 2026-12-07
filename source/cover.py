@@ -78,6 +78,19 @@ def recording():
     return REC[0] is not None
 
 
+@contextlib.contextmanager
+def unseen():
+    """A drawing made only to measure (the acting kit's hidden figure that sizes a head move: Coplifting chat 6) is
+    not part of the picture: the recording is paused round it, or it was counted as a person drawn over the cast."""
+    import views
+    keep, tap = REC[0], views.TAP[0]
+    REC[0], views.TAP[0] = None, None
+    try:
+        yield
+    finally:
+        REC[0], views.TAP[0] = keep, tap
+
+
 def begin(mode='cover'):
     REC[0] = _Rec(mode)
     import views

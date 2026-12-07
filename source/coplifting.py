@@ -94,7 +94,7 @@ def turn_in(view, facing):
     return t - 360.0 if t > 180.0 else t
 
 
-def frame(view, stand=None):
+def frame(view, stand=None, t=None):
     s = _setup()
     B, V, PL, P, D = s['B'], s['V'], s['PL'], s['P'], s['D']
     stand = stand or {w: STAND[w] for w in IN_VIEW[view]}
@@ -106,13 +106,18 @@ def frame(view, stand=None):
         cx, cd = cam_xd(view, x, d)
         if cd < 0.4:
             raise ValueError(f'{who} stands behind or at the lens of {view} ({cd:.2f} m)')
-        sp = dict(P[who])
+        sp, joints, hy = dict(P[who]), None, None
+        if t is not None:
+            got = state(who, t)
+            if got:
+                sp, joints, hy = got
         k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole_y = L.p(cx, cd, 0.0)
         h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
         box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
-        actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing):
-                       V.person(im, cam, sx, ny, k, sp, 0.0, yaw), box))
+        actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
+                       hy=hy, who=who: DRAWN.__setitem__(who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j,
+                                                                       head_yaw=hy)), box))
     # a turned camera: every piece and person painted far to near by their distance from THIS lens (places.paint_with;
     # the back/mid/front layers go by plan depth, which says nothing on a turned camera)
     PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'))
@@ -216,9 +221,109 @@ def stand_at(t):
 
 
 def picture(t):
-    """The frame at t without captions: the shot's view with whoever is in it."""
+    """The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt)."""
     view = SHOT_VIEW[shot_of(t)]
-    return frame(view, {w: p for w, p in stand_at(t).items() if w in IN_VIEW[view]})
+    return frame(view, {w: p for w, p in stand_at(t).items() if w in IN_VIEW[view]}, t)
+
+
+# ================================================================================================ the acting
+# The moves kit (source/acting.py) reads story/coplifting-moves.txt: one block per acting-list row (rule 74) and per
+# person in its shot. Its "shots" are the ROWS: each line of the script is a stretch of the film (r17 .. r48, the brief's
+# row numbers, as the acting list in notes/coplifting.md), from just before the line to just before the next; the cuts
+# stay SHOTS. Stand-in timing until Sam records: the words spread over each line by their length (word_at).
+import figure as F         # noqa: E402
+import mouths              # noqa: E402
+
+WHO = {'c1': 'officer1', 'c2': 'officer2', 'm': 'manager'}
+ROW0 = 17                                   # the brief's row of line 1 (rows 17-48 are the script)
+ACT_ID = [f'r{ROW0 + i}' for i in range(len(LINES))]
+ACT_SPAN = {}
+for _i, _ln in enumerate(LINES):
+    _a = 0.0 if _i == 0 else max(0.0, _ln['start'] - 0.2)
+    if _i:
+        ACT_SPAN[ACT_ID[_i - 1]] = (ACT_SPAN[ACT_ID[_i - 1]][0], _a)
+    ACT_SPAN[ACT_ID[_i]] = (_a, DUR)
+for _n, _ln in enumerate(LINES, 1):         # beats: sN a line's start, eN its end (any block may time from them)
+    T[f's{_n}'], T[f'e{_n}'] = _ln['start'], _ln['end']
+
+
+def act_of(t):
+    return next((k for k in ACT_ID if ACT_SPAN[k][0] <= t < ACT_SPAN[k][1]), ACT_ID[-1])
+
+
+def word_at(n, words, k=1):
+    """When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+    their length, as the lips are; Sam's takes replace this."""
+    ln = LINES[n - 1]
+    ws, want = ln['text'].split(), [w.strip('.,?!').lower() for w in words.split()]
+    lens = [len(w) + 1 for w in ws]
+    seen = 0
+    for i in range(len(ws)):
+        if [w.strip('.,?!').lower() for w in ws[i:i + len(want)]] == want:
+            seen += 1
+            if seen == k:
+                return ln['start'] + (ln['end'] - ln['start']) * sum(lens[:i]) / float(sum(lens))
+    raise KeyError(f'line {n} has no {words!r}')
+
+
+TRACK = {w: sorted((ln['start'] + a, ln['start'] + b, sh) for ln in LINES if ln['who'] == c
+                   for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])]))
+         for c, w in WHO.items()}
+BLINKS = {w: F.blinks(seed, 0.5, DUR, talking=True) for w, seed in
+          (('manager', 23), ('officer1', 29), ('officer2', 31), ('employee', 37), ('robber', 41))}
+
+
+def face_sp(shot, who, t, mood, shades=None):
+    """The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+    kit (the passed set); the eyes go where the block's focus keys say."""
+    d = dict(_setup()['P'][who])
+    d['look'] = 0.0
+    shape = mouths.at(TRACK.get(who, []), t)
+    d['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
+    d['blink'] = F.blinking(t, BLINKS[who])
+    return d
+
+
+def screen_s(shot, who, t):
+    """views.person's scale for who in the row's shot (the moves kit sizes head moves from it)."""
+    view = SHOT_VIEW[shot_of(ACT_SPAN[shot][0] + 0.01)]
+    x, d, _ = stand_at(ACT_SPAN[shot][0] + 0.01).get(who, STAND.get(who, (0.0, 3.0, 0.0)))
+    L = _setup()['PL'].LevelCam.of(_setup()['D'], view)
+    return L.ppm(cam_xd(view, x, d)[1]) * 0.00152
+
+
+DRAWN = {}
+_MOVES = {}
+
+
+def _acting_side():
+    """Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+    them; marks unused); head moves sized from each camera's distance."""
+    import coplifting as M
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.ACT_SPAN[shot],
+        ground=lambda on, x, d: None, props={}, extras={}, seats={},
+        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/coplifting.md', hooks={},
+        stands_in={}, screen_s=M.screen_s, shot_names=M.ACT_ID)
+
+
+import acting as _AC       # noqa: E402  the kit holds no film: each film hands it its own side
+_AC.register(FILM, _acting_side)
+
+
+def state(who, t):
+    """(sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+    employee's work and the robber's grabbing come in their own blocks later: drawn standing till then)."""
+    if not _MOVES:
+        _MOVES.update(desc=_AC.load(FILM), film=_AC.film_side(FILM))
+    m = _MOVES
+    row = act_of(t)
+    key = _AC.block_key(row, who, m['desc']['shots'])
+    if key not in m['desc']['shots'] or m['desc']['shots'][key]['who'] != who:
+        return None
+    sp, _, _, j, hy = _AC.person(m['desc'], m['film'], key, t)
+    return sp, j, hy
 
 
 def stills(out_dir):

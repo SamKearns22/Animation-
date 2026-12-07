@@ -259,8 +259,8 @@ def face_at(keys, t):
     out = {}
     for c in names:
         if c in ('blink', 'shout'):
-            out[c] = next((d.get(c) for tk, d in reversed(keys) if tk <= t), False)
-            continue
+            out[c] = next((d[c] for tk, d in reversed(keys) if tk <= t and c in d), False)   # the last key that
+            continue                                     # SETS it (a later key without it left None: chat 6, startle)
         out[c] = keyed([(tk, d.get(c, 0.0 if c != 'lid4' else REST['lid4'])) for tk, d in keys], t)
     return out
 
