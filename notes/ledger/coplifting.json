@@ -330,6 +330,163 @@
     ],
     "base_pct": 15.8
    }
+  },
+  {
+   "date": "2026-12-07",
+   "chat": "s56jGGtE",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaASM23u7NYJs56jGGtE",
+   "src": "app",
+   "usd": 9.31,
+   "cost": 2.54,
+   "stage": "cast",
+   "account": "A",
+   "model": "opus",
+   "steps": 149,
+   "hist_k": 290,
+   "kinds": {
+    "film-file search": 6.7,
+    "tool search": 26.7,
+    "whole-file .py read": 0.4,
+    "page.py": 1.2,
+    "renders": 1.7,
+    "pictures": 3.9,
+    "app tools (chats, files sent)": 1.1,
+    "edit results": 3.0,
+    "helper results": 0.2,
+    "reading chat records": 0.1,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "Claude's words (thinking and writing)": 34.1,
+    "start-up reading": 14.0,
+    "messages and reminders": 6.8
+   },
+   "calls": {
+    "film-file search": 19,
+    "tool search": 95,
+    "whole-file .py read": 1,
+    "page.py": 7,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 17,
+    "other": 9
+   },
+   "split": {
+    "usd": 9.0327,
+    "total": 9.0327,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 36.3,
+     "Claude's words": 24.9,
+     "new writes": 20.9,
+     "start-up floor": 17.9
+    },
+    "origins": {
+     "Claude's words": 43.6,
+     "result: tool search": 20.9,
+     "start-up floor": 17.9,
+     "messages and reminders": 8.7,
+     "result: pictures": 4.8,
+     "Claude's edits": 1.6,
+     "result: other": 1.3,
+     "result: page.py": 0.6,
+     "result: film-file search": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 17.9,
+     "thinking": 17.3,
+     "writing code": 16.1,
+     "reading kit code": 14.1,
+     "commands": 9.7,
+     "our hooks (start-up, checks after each step)": 6.7,
+     "looking at pictures": 4.8,
+     "start-up and handover tools": 2.7,
+     "reading guides": 2.4,
+     "reading notes": 2.2,
+     "messages to Sam": 1.9,
+     "the app's notices and reminders": 1.8,
+     "app tools (chats, files sent)": 1.2,
+     "running checks and tools": 0.5,
+     "background-job notices": 0.2,
+     "helper and chat prompts": 0.2,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 51,
+    "work_pct": 0.66,
+    "reads": [
+     [
+      "source/people.py",
+      6.9,
+      0.2114
+     ],
+     [
+      "source/power_crime_cast.py",
+      4.5,
+      0.1381
+     ],
+     [
+      "source/people_parts.py",
+      3.1,
+      0.0837
+     ],
+     [
+      "notes/coplifting.md",
+      2.4,
+      0.0756
+     ],
+     [
+      "/tmp/claude-0/s/776865875329/scratchpad/sheet0.jpg",
+      1.6,
+      0.0479
+     ],
+     [
+      "source/disguise.py",
+      1.2,
+      0.0372
+     ],
+     [
+      "guides/film-quality-rules.md",
+      1.0,
+      0.0347
+     ],
+     [
+      "source/patriots5_cast.py",
+      1.1,
+      0.0311
+     ],
+     [
+      "source/agelines.py",
+      0.9,
+      0.0254
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.023
+     ],
+     [
+      "story/coplifting-people.txt",
+      0.6,
+      0.0204
+     ],
+     [
+      "source/views.py",
+      0.6,
+      0.0168
+     ],
+     [
+      "source/people_turned.py",
+      0.2,
+      0.0059
+     ]
+    ],
+    "base_pct": 16.1
+   }
   }
  ],
  "checks": {},
