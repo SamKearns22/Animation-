@@ -1469,6 +1469,16 @@
    ],
    "example": "notes/sam-notes/huangderful/n41-cash-in-chairs.png (Sam, 5 Dec: \"there is clipping where the money is sitting on chairs ... we should be done with clipping as a problem now\")",
    "notes": "check: the test proves the send gate refuses an unchecked, changed or faulted picture and passes a clean one; sets.rest_faults catches the saved still's stack (0.46 m against the seat's measured 0.50 m); partly: the test does not redraw the saved still itself, and painters the full check cannot record (huangderful sections 1-2) get the feet check only, named in the stamp"
+  },
+  "100": {
+   "rule": "Every new prop kind is drawn from its own reference photo and looked at alone, close up, from every camera that sees it, beside the photo, before any picture of the film goes to Sam (Sam's Y, 7 Dec).",
+   "status": "proven",
+   "tests": [
+    "prop_sheet_rule"
+   ],
+   "example": "kittest prop_sheet_rule: 7 Dec, Coplifting: the Greggs bakes took seven rounds of Sam's notes (\"Are those the shapes of donuts?\", sausage rolls and steak bakes \"don't look like the items\"); the till, made a new kind with no photo, is refused by the kit; with a photo, the send step refuses a picture until its sheet is drawn and looked at",
+   "notes": "",
+   "kind_before": "none"
   }
  },
  "_baseline": {

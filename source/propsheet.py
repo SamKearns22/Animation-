@@ -197,9 +197,13 @@ def _paint_alone(desc, view, it, item, close=True):
     if close and pc.turned:
         alone['camera'] = _close_view(v, pc, item)
     d2 = {'places': desc['places'], 'views': {view: alone}}
-    img = PPa.B.canvas((255, 255, 255))
-    cam = PPa.B.Cam(1.0, 540, 960)
-    PL.paint_with(img, d2, view, cam, 0.0, [], layers=('back', 'mid', 'front'))
+    ss, PPa.B.SS = PPa.B.SS, 1                         # the film's size; the kit is left as it was found
+    try:                                               # (no people drawn: nothing else of the people kit is set)
+        img = PPa.B.canvas((255, 255, 255))
+        cam = PPa.B.Cam(1.0, 540, 960)
+        PL.paint_with(img, d2, view, cam, 0.0, [], layers=('back', 'mid', 'front'))
+    finally:
+        PPa.B.SS = ss
     img = img.convert('RGB')
     if close and pc.turned:
         return img.crop((0, 420, 1080, 1500)), True
@@ -234,18 +238,12 @@ def code_key(kind_name):
     return hashlib.sha1(open(src, 'rb').read()).hexdigest()[:12]
 
 
-def _setup_people():
-    import people_parts as PPa
-    from satire_style import install_circle_hands
-    install_circle_hands(PPa.B)
-    PPa.B.SS = 1
 
 
 def sheet(film, name, desc=None):
     """Draw NAME's sheet: its photo(s), then the prop alone from each camera that sees it. Returns the path."""
     from PIL import Image, ImageDraw, ImageFont
     import phonelook
-    _setup_people()
     desc = desc or _film_desc(film)
     kind_name, _, item = name.partition(SEP)
     found = uses(film, desc).get(name)

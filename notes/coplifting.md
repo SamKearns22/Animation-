@@ -8,9 +8,10 @@
 - **The shop (Sam's notes rounds 1-7, 07 Dec), done:** bakes from Greggs' own photos, baguettes from Sam's photo, pastries lofted, doughnuts true rings, far-to-near order; Sam: "Perfect" (seventh version). Each round in full: notes/archive/coplifting-notes.md.
 - **Sam: "Override the board and continue building the film" (07 Dec, chat 5):** board passed by his Override. His check: the employee never moves on the board (a gap, not a choice): give her a round in the 9 counter-side shots (coffee machine, holding oven tray, back) in stand_at(t), then her work moves. Her round: done in chat 6; her work moves still to come.
 - **Done (chat 6, 07 Dec):** (1) the prop sheet rule Sam said Y to: rule 100, source/propsheet.py (photo register references/props.txt; kinds from before the rule free: references/props-before.txt; sheets notes/props/FILM/; the kit refuses a new kind with no photo; the send step refuses a picture while a new kind lacks its looked-at sheet; kittest prop_sheet_rule; a kind's `items`/`focus`, `only` draws one bake or product alone). Process work. All 28 shop sheets drawn as its first use. (2) Sam's board note: the employee's round (EMP_ROUND: coffee 0.85, worktop 0.05, oven -0.55, all at depth 7.55; a different task each counter-side shot, walks seen in 6, 10, 14; coffee spot 1.0 -> 0.85 so her head clears the app's buttons). (3) The acting: story/coplifting-moves.txt (rows r17-r48 = the brief's rows; coplifting.ACT_SPAN; faces and gestures from the passed set; eyes by focus keys; officers' hands at the belt); `acting.py check coplifting` clean. Kit fixes: actingset.face_at (a gesture's blink after its first key crashed: startle), cover.unseen (the acting kit's hidden measuring figure was counted as a person in the picture), acting check counts gestures and slow blinks as moves. Clipping and app-edge checks clean at 12 acting moments.
-- **Next:** the robber's grabbing loop (touching tool on chiller_items, `gone` takes each product; grey rehearsal clip first, rule 8), the employee's work moves on her round (coffee, a tray out of the oven: holding oven `open`/`trays`), his walk out of the door (a gait, not the slide), the manager's hands on the counter; then offer Sam the first rough test cut (animatic) and wait for his yes. Read: guides/job-packs.md Build.
+- **Next:** the robber's grabbing loop (touching tool on chiller_items, `gone` takes each product; grey rehearsal clip first, rule 8), the employee's work moves on her round (coffee, a tray out of the oven: holding oven `open`/`trays`), his walk out of the door (a gait, not the slide), the manager's hands on the counter; head life from the voice (HEAD_LIFE, headlife.HeadLife: needs Sam's recordings, so it comes with his takes); then offer Sam the first rough test cut (animatic) and wait for his yes. Read: guides/job-packs.md Build.
+- **Open rule requests:** none (the prop sheet request is now rule 100).
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log); freeze/huangderful, freeze/dwpd, freeze/patriots5, freeze/patriots5+patriots5-story, freeze/disgraced (finished films kept frozen): not merged, on purpose.
-- **Cost:** chat 4 about 1.9% of a week (the cost watch's figure); chat 5: the session record gave no cost figure (get_session had no usage), not recorded. Chat 6: no figure either (the session record shows no usage); the prop sheet tool is process work, the rest film work.
+- **Cost:** chat 4 about 1.9% of a week; chat 5 not recorded; chat 6 about 2.2% (the cost watch's figure; the automatic ledger line said 2.02% mid-chat; the session record gives no dollar figure, so no appcost line). The prop sheet tool is process work, the rest film work.
 
 ## Kit found at the start
 (kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
@@ -136,43 +137,43 @@ phone (checked on the shot board; otherwise "clear", acting-set rule).
 
 | line | who | shot and why | face | body | lands on |
 |---|---|---|---|---|---|
-| 17 "Hey, we heard there was, uh, a robbery." | Officer 1 | B: setup, both officers | curious slight; eyes on her | hands on his belt, still; a small head tilt | "uh" (tilt) |
-| 17 (listening) | Officer 2 | B | bored slight; eyes on her | still | - |
-| 18 "Four hours ago." | Manager | A: the flatness is the joke | bored slight (lids a third down, flat brows); eyes on them | still, hands on the counter | none: no move at all |
-| 18 (behind her) | Employee | A, background | irritated slight (lips pressed: stressed) | the work loop: coffee machine, trays from the oven; never looks up | - |
-| 19 "That's nuts." | Officer 2 | B | sincere slight | a small head shake | "nuts" |
-| 20 "Tell us about it." | Officer 1 | B | sincere slight, eyes on Officer 2 then her | a slow nod, agreeing | "about" |
-| 21 "It's the usual guy." | Manager | A | bored slight | still; one slow blink | "usual" (blink) |
-| 22 "What guy?" | Officer 1 | B | curious slight | head tilt | "guy" |
-| 23 "Yeah, what guy?" | Officer 2 | B | curious slight | the same head tilt, a beat after Officer 1's | "what" |
-| 24 "The one who does this every day." | Manager | A | bored slight, eyes steady on them | still | "every day" (slow blink) |
-| 25 "Every day?" | Officer 1 | B | startled slight (brows up, a blink, small widening of the eyes), settles | head pulls back a touch | "day" |
-| 26 "Wow, that must... suck!" | Officer 2 | B | curious slight while searching, then proud slight | a nod, pleased | "suck" |
-| 27 "Yeah. It does." | Manager | A | bored slight | no movement at all | - |
-| 28 "Huge bummer." | Officer 1 | B | sincere slight | a small head shake | "bummer" |
-| 29 "So what's he look like." | Officer 2 | B | bored slight (lazy), no notebook | thumbs in his vest | - |
-| 30 "Same as last time I called you. Which was yesterday." | Manager | A | bored slight; exasperated slight (eyes close for a beat) | still | "yesterday" (eyes close) |
-| 31 "Yesterday..." | Officer 1 | B | sheepish slight: eyes slide away from her | a small shift of weight | "Yesterday" |
-| 32 "No... I would recall that..." | Officer 2 | B | sheepish slight, eyes away | a small head shake | "recall" |
-| 33 "And the day before." | Manager | A | bored slight | still | - |
-| 34 "No way." | Officer 1 | B | startled slight (the same as line 25) | head pulls back a touch | "way" |
-| 35 "Every day for months. Oh look, he's back." | Manager | A | bored slight; eyes drift past the officers' shoulders to the door and fridge | head stays still: only the eyes move | "Oh" (eyes go) |
-| 36 "You got any CCTV of this guy." | Officer 2 | B: the robber in plain sight behind them | proud slight | lean in | "CCTV" |
-| 36 (behind them) | Robber | B | irritated clear (narrowed lids, brows down: the scowl), never looks at the police | grabbing from the fridge into the bag, unhurried | - |
-| 37 "So much." | Manager | A | defeated slight | a sigh first (the breath out), then the line | "So" |
-| 38 "Damn, you should show that to someone." | Officer 1 | B, robber still grabbing | sincere slight | palms up | "someone" |
-| 39 "Could help." | Officer 2 | B | sincere slight | a nod | "help" |
-| 40 "Help someone find him." | Officer 1 | B | sincere slight | a nod | "find" |
-| 41 "Someone should definitely stop this guy." | Officer 2 | B | sincere clear | a firm nod | "definitely" |
-| 42 "He's right there." | Manager | A | bored slight; eyes on the robber, not on them | a small nod towards him | "there" |
-| 43 "Like, right behind us?" | Officer 1 | B | curious slight; eyes stay on her | no head turn (deadpan, staging pick) | "behind" |
-| 44 "That's crazy." | Officer 2 | B | curious slight | a small head shake | "crazy" |
-| 44-48 (behind them) | Robber | B | irritated clear | stops grabbing after "That's crazy", lifts the full bag, walks out of the door behind them | "That's crazy" (stops) |
-| 45 "So crazy." | Officer 1 | B | sincere slight | a nod | "crazy" |
-| 46 "God, it is a scourge, you know. An absolute scourge." | Officer 2 | B | sincere clear | a slow head shake | "scourge" (both) |
-| 47 "I hate that this is happening to you, and I just want you to know that we think it... super sucks." | Officer 1 | B | sincere clear | hand to chest | "know" (hand), "super" |
-| 48 "Big sucks." | Officer 2 | B | sincere clear | a nod | "Big" |
-| every B shot (listening) | the other officer | B | the speaker's feeling, one strength lower | still, small breathing only | - |
+| 17 "Hey, we heard there was, uh, a robbery." | Officer 1 | B (shot 1): setup, both officers | curious slight; eyes on her | hands on his belt, still; a small head tilt | "uh" (tilt) |
+| 17 (listening) | Officer 2 | B (shot 1) | bored slight; eyes on her | still | - |
+| 18 "Four hours ago." | Manager | A (shot 2): the flatness is the joke | bored slight (lids a third down, flat brows); eyes on them | still, hands on the counter | none: no move at all |
+| 18 (behind her) | Employee | A (shot 2), background | irritated slight (lips pressed: stressed) | the work loop: coffee machine, trays from the oven; never looks up | - |
+| 19 "That's nuts." | Officer 2 | B (shot 3) | sincere slight | a small head shake | "nuts" |
+| 20 "Tell us about it." | Officer 1 | B (shot 3) | sincere slight, eyes on Officer 2 then her | a slow nod, agreeing | "about" |
+| 21 "It's the usual guy." | Manager | A (shot 4) | bored slight | still; one slow blink | "usual" (blink) |
+| 22 "What guy?" | Officer 1 | B (shot 5) | curious slight | head tilt | "guy" |
+| 23 "Yeah, what guy?" | Officer 2 | B (shot 5) | curious slight | the same head tilt, a beat after Officer 1's | "what" |
+| 24 "The one who does this every day." | Manager | A (shot 6) | bored slight, eyes steady on them | still | "every day" (slow blink) |
+| 25 "Every day?" | Officer 1 | B (shot 7) | startled slight (brows up, a blink, small widening of the eyes), settles | head pulls back a touch | "day" |
+| 26 "Wow, that must... suck!" | Officer 2 | B (shot 7) | curious slight while searching, then proud slight | a nod, pleased | "suck" |
+| 27 "Yeah. It does." | Manager | A (shot 8) | bored slight | no movement at all | - |
+| 28 "Huge bummer." | Officer 1 | B (shot 9) | sincere slight | a small head shake | "bummer" |
+| 29 "So what's he look like." | Officer 2 | B (shot 9) | bored slight (lazy), no notebook | thumbs in his vest | - |
+| 30 "Same as last time I called you. Which was yesterday." | Manager | A (shot 10) | bored slight; exasperated slight (eyes close for a beat) | still | "yesterday" (eyes close) |
+| 31 "Yesterday..." | Officer 1 | B (shot 11) | sheepish slight: eyes slide away from her | a small shift of weight | "Yesterday" |
+| 32 "No... I would recall that..." | Officer 2 | B (shot 11) | sheepish slight, eyes away | a small head shake | "recall" |
+| 33 "And the day before." | Manager | A (shot 12) | bored slight | still | - |
+| 34 "No way." | Officer 1 | B (shot 13) | startled slight (the same as line 25) | head pulls back a touch | "way" |
+| 35 "Every day for months. Oh look, he's back." | Manager | A (shot 14) | bored slight; eyes drift past the officers' shoulders to the door and fridge | head stays still: only the eyes move | "Oh" (eyes go) |
+| 36 "You got any CCTV of this guy." | Officer 2 | B (shot 15): the robber in plain sight behind them | proud slight | lean in | "CCTV" |
+| 36 (behind them) | Robber | B (shot 15) | irritated clear (narrowed lids, brows down: the scowl), never looks at the police | grabbing from the fridge into the bag, unhurried | - |
+| 37 "So much." | Manager | A (shot 16) | defeated slight | a sigh first (the breath out), then the line | "So" |
+| 38 "Damn, you should show that to someone." | Officer 1 | B (shot 17), robber still grabbing | sincere slight | palms up | "someone" |
+| 39 "Could help." | Officer 2 | B (shot 17) | sincere slight | a nod | "help" |
+| 40 "Help someone find him." | Officer 1 | B (shot 17) | sincere slight | a nod | "find" |
+| 41 "Someone should definitely stop this guy." | Officer 2 | B (shot 17) | sincere clear | a firm nod | "definitely" |
+| 42 "He's right there." | Manager | A (shot 18) | bored slight; eyes on the robber, not on them | a small nod towards him | "there" |
+| 43 "Like, right behind us?" | Officer 1 | B (shot 19) | curious slight; eyes stay on her | no head turn (deadpan, staging pick) | "behind" |
+| 44 "That's crazy." | Officer 2 | B (shot 19) | curious slight | a small head shake | "crazy" |
+| 44-48 (behind them) | Robber | B (shot 19) | irritated clear | stops grabbing after "That's crazy", lifts the full bag, walks out of the door behind them | "That's crazy" (stops) |
+| 45 "So crazy." | Officer 1 | B (shot 19) | sincere slight | a nod | "crazy" |
+| 46 "God, it is a scourge, you know. An absolute scourge." | Officer 2 | B (shot 19) | sincere clear | a slow head shake | "scourge" (both) |
+| 47 "I hate that this is happening to you, and I just want you to know that we think it... super sucks." | Officer 1 | B (shot 19) | sincere clear | hand to chest | "know" (hand), "super" |
+| 48 "Big sucks." | Officer 2 | B (shot 19) | sincere clear | a nod | "Big" |
+| every B shot (listening) | the other officer | B (shots 1, 3, 5, 7, 9, 11, 13, 15, 17, 19) | the speaker's feeling, one strength lower | still, small breathing only | - |
 
 Questions before writing it: none needed; the agreed beat sheet settled every line's tone (resigned manager; kind, useless officers).
 Acting notes sent to Sam: 07 Dec
