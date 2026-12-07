@@ -1,6 +1,6 @@
 # Coplifting: the beat sheet
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 07 Dec 2026 (with his fix: the manager stays resigned and tired throughout)
 
 The whole film in one line: the manager has given up expecting help, and the officers are kind, sorry and completely useless. Nobody raises their voice. The laughs come from the gap between what is happening and how calmly everyone talks about it.
 
@@ -14,7 +14,7 @@ Officer 1: "Hey, we heard there was, uh, a robbery."
 **Shot 2: the manager**
 Manager: "Four hours ago."
 - Wants: nothing from them; she's just stating it.
-- Feels: tired, not even angry any more.
+- Feels: resigned and tired, not even angry any more.
 - Notice: her flat face; the employee rushing about behind her.
 - Laugh: "Four hours", said without any feeling.
 
@@ -33,7 +33,7 @@ Officer 1: "Tell us about it."
 **Shot 4: the manager**
 Manager: "It's the usual guy."
 - Wants: to save time; they should know him.
-- Feels: worn down.
+- Feels: resigned and tired.
 - Notice: "usual".
 - Laugh: small, on "usual".
 
@@ -47,7 +47,7 @@ Officer 1: "What guy?" / Officer 2: "Yeah, what guy?"
 **Shot 6: the manager**
 Manager: "The one who does this every day."
 - Wants: them to finally get it.
-- Feels: patient in a way that's lost all hope.
+- Feels: resigned and tired.
 - Notice: "every day" said plainly.
 - Laugh: none (setup for the next shot).
 
@@ -66,7 +66,7 @@ Officer 2: "Wow, that must... suck!"
 **Shot 8: the manager**
 Manager: "Yeah. It does."
 - Wants: nothing.
-- Feels: dead inside.
+- Feels: resigned and tired.
 - Notice: no movement at all.
 - Laugh: the flatness.
 
@@ -80,7 +80,7 @@ Officer 1: "Huge bummer." / Officer 2: "So what's he look like."
 **Shot 10: the manager**
 Manager: "Same as last time I called you. Which was yesterday."
 - Wants: to remind them, without much hope.
-- Feels: dry.
+- Feels: resigned and tired.
 - Notice: the pause before "Which was yesterday".
 - Laugh: "yesterday".
 
@@ -93,8 +93,8 @@ Officer 1: "Yesterday..." / Officer 2: "No... I would recall that..."
 
 **Shot 12: the manager**
 Manager: "And the day before."
-- Wants: to press the point a little.
-- Feels: the faintest enjoyment of catching them.
+- Wants: to state the next fact.
+- Feels: resigned and tired.
 - Notice: still flat.
 - Laugh: the stacking.
 
@@ -108,7 +108,7 @@ Officer 1: "No way."
 **Shot 14: the manager**
 Manager: "Every day for months." Her eyes drift past them. "Oh look, he's back."
 - Wants: nothing; she's seen it all.
-- Feels: resigned.
+- Feels: resigned and tired.
 - Notice: her eyes go past the officers' shoulders; no alarm in her voice.
 - Laugh: "Oh look, he's back", said like spotting a regular customer.
 - The employee keeps working; she doesn't look up.
@@ -127,7 +127,7 @@ The robber:
 **Shot 16: the manager**
 Manager: "So much."
 - Wants: nothing.
-- Feels: bleakly amused.
+- Feels: resigned and tired.
 - Notice: tiny pause before.
 - Laugh: "So much".
 
@@ -140,8 +140,8 @@ Officer 1: "Damn, you should show that to someone." / Officer 2: "Could help." /
 
 **Shot 18: the manager**
 Manager: "He's right there."
-- Wants: one last try.
-- Feels: flat; she knows how this ends.
+- Wants: to point out the obvious, once.
+- Feels: resigned and tired; she knows how this ends.
 - Notice: her eyes on the robber, not them; a small nod towards him.
 - Laugh: the plainest possible line.
 

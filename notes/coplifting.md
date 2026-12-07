@@ -5,7 +5,7 @@
 - **Done:** plan chat 1 (07 Dec): brief checklist, 19 shots locked (Sam Y), estimate 22% (Sam Y), Sam's answers below, beat sheet sent (notes/coplifting-beats.md).
 - **HELD (Sam, 7 Dec: "fix those first"):** the eight helper tools are mended first: notes/next-jobs.md "NOW". Then this film resumes.
 - **Next:** on resuming, Opus high: Sam's Y on the beat sheet; the acting list (rule 74); practise the low ponytail and the braided bun (three versions each to Sam); then the cast picture.
-- **Needs Sam:** Y on the beat sheet, or his fixes (asked 07 Dec).
+- **Needs Sam:** nothing. Beat sheet agreed 07 Dec (choice: the manager resigned and tired throughout).
 - **Read:** guides/job-packs.md Plan (to finish), then Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
 - **Open rule requests:** none.
@@ -183,3 +183,4 @@ Total about 20% of a week: over the 15% aim (the shop, the robber's grabbing and
 Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.67% of a week (2026-12-07)
+Beat sheet agreed by Sam: 07 Dec (choice, not a mistake: keep the manager resigned and tired throughout; her lines changed to match).
