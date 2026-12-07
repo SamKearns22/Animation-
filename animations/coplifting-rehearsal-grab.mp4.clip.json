@@ -2,14 +2,37 @@
  "kind": "checked",
  "film": "coplifting",
  "times": [
-  44.6,
+  44.4,
+  44.65,
+  44.9,
+  45.15,
   45.4,
-  46.2,
-  47.0,
-  47.8,
-  48.4
+  45.65,
+  45.9,
+  46.15,
+  46.4,
+  46.65,
+  46.9,
+  47.15,
+  47.4,
+  47.65,
+  47.9,
+  48.15,
+  48.4,
+  48.65,
+  48.9,
+  49.15,
+  49.4,
+  49.65,
+  49.9,
+  50.15,
+  50.4,
+  50.65,
+  50.9
  ],
- "faults": [],
+ "faults": [
+  "44.40 s (shot 17): officer2 body (1.70 m away) is drawn over officer1 armR (1.28 m, nearer): passes through it on screen (23 of 27 frames checked, up to 182 px)"
+ ],
  "untested": [],
- "sha1": "05498b8e7f83a7f8b49312fd0ed3b2451c736299"
+ "sha1": "009673d4299963c4536bb58e0de1a485f8d141dc"
 }
