@@ -9,6 +9,21 @@ Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit ch
 For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4 not in films.json; who-uses-this index older than hairsheet/hat_size/huangderful; kittests_late_nov MAP stale.
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
+## NOW (Sam, 7 Dec: "Sounds like we should fix those first"): mend the eight partly-working helper tools
+Asked in Coplifting's plan chat (session_01GznaARi3KVNDuGwoUZpPfZ). Coplifting is HELD at the beat sheet until this is done.
+Process work: cost it with `ledger.py appcost tool-health-fix COST --stage process`, never under the film (Sam, 2 Dec).
+Tool job pack (guides/job-packs.md, "A tool job"): Opus high to design, medium to build; the next chat writes its own plan (the plan gate needs its block).
+The eight, from `python3 source/toolhealth.py` on 7 Dec (Sam's priority: the kit list first, it matters most for films):
+1. The kit list search: 22 new builds have no catalogue row (e.g. source/attack.py for brexit-is-done). Add the rows, and make a new build without a row impossible to miss.
+2. The handover: saves chat-written messages (opening instructions, system notices) as if Sam typed them (7 this week).
+3. The cost watch: 15 chats this week with no step count; 1 chat past red without handing over (1ea51afe, 431 thousand).
+4. The model guard: 1 Opus chat ran routine work with no refusal logged (1ea51afe, 30 Nov).
+5. The cost records: 15 of 109 rows this week name no chat.
+6. The plain-words checker: Sam asked for explanations 11 times since it went in; only 1 new word learned; 71 replies through still unclear.
+7. The body check on finished films: 1 finished film this week with no record.
+8. Printout and picture limits: cannot reach search results, outside tools, pictures not opened as files; keeps first and last lines, not the faults.
+Done means: toolhealth.py says each is "working" on a real-use test, each fix has its kittest, and Sam is told in plain words what changed. Then Coplifting resumes (notes/coplifting.md "Where things stand").
+
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Closed 5 Dec: R2, R3, R4, R5, R11. Branches seen at the 5 Dec start, log or settings files only, left unmerged and named here: wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892.
 Each waits until Sam names it. No chat starts one, opens a chat for one, or asks Sam about one until then.

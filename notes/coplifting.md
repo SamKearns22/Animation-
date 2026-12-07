@@ -1,9 +1,15 @@
 # Notes for Coplifting (one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Newest work:** plan chat 1 (07 Dec): brief checklist, kit lookups, estimate, first questions sent to Sam.
+- **Rules that bite next:** 74 (beat sheet and acting list), Statement Two (two new hairstyles learned first), 24 (cost).
+- **Done:** plan chat 1 (07 Dec): brief checklist, 19 shots locked (Sam Y), estimate 22% (Sam Y), Sam's answers below, beat sheet sent (notes/coplifting-beats.md).
+- **HELD (Sam, 7 Dec: "fix those first"):** the eight helper tools are mended first: notes/next-jobs.md "NOW". Then this film resumes.
+- **Next:** on resuming, Opus high: Sam's Y on the beat sheet; the acting list (rule 74); practise the low ponytail and the braided bun (three versions each to Sam); then the cast picture.
+- **Needs Sam:** Y on the beat sheet, or his fixes (asked 07 Dec).
+- **Read:** guides/job-packs.md Plan (to finish), then Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
-- **Next:** Sam's answers to the plan questions; then the beat sheet (rule 74) and the acting list; then the cast sheet.
+- **Open rule requests:** none.
+- **For Claude:** no film code yet; start from source/satire_template.py as source/coplifting.py.
 
 
 Screenplay and title: given 07 Dec 2026 (the film's start: kit tests, rule 90)
