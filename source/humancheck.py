@@ -413,6 +413,26 @@ def _lying(e):
 
 
 # ---------------------------------------------------------------------------------------------- per clip
+def _monitor(out, times):
+    """The movement monitor on a clip drawn by a film's own clip code (rehearsals), not the engine: the film is the
+    clip's name up to its first '-' (animations/FILM-rehearsal-....mp4). Advice only; said when it cannot run."""
+    film = os.path.basename(out).split('-')[0].split('.')[0]
+    if not times or not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), film + '.py')):
+        return
+    runs, ts = [], sorted(times)                      # separate moments in one clip are watched separately
+    for t in ts:
+        if runs and t - runs[-1][1] <= 0.2:
+            runs[-1][1] = t
+        else:
+            runs.append([t, t])
+    try:
+        import monitor
+        for a, z in runs:
+            monitor.auto(film, (a, z + 1 / 12), None)
+    except Exception as e:
+        print(f'movement monitor could not run: {type(e).__name__}: {e}', flush=True)
+
+
 class Writer:
     """Collects one clip's faults: one line per person and kind (first time, how many drawings)."""
 
@@ -421,6 +441,7 @@ class Writer:
         frame_begin()
 
     def frame(self, t, faults):
+        self.times = getattr(self, 'times', []) + [t]          # the clip's span, for the movement monitor
         for t0, who, kind, text in faults:
             k = (who, kind, text.split(' (')[0])
             if k not in self.found:
@@ -435,6 +456,7 @@ class Writer:
         """Write OUT.bodycheck.txt; a fault without its own written answer holds the video aside and stops.
         named-lines change 2 (Sam's Y, 23 Nov; rule 59): `named` alone no longer passes the list (GTA's 11 named in one
         go); each line needs its row in the film's notes ("## Exceptions"), read from `notes` (the notes' text)."""
+        _monitor(out, getattr(self, 'times', []))       # Sam's Y and Y, 7 Dec: every clip, whoever draws it
         import waivers
         lines = self.lines()
         done, left = waivers.split(lines, notes or '') if lines else ([], [])

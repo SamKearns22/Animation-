@@ -405,16 +405,31 @@ def check_beats(case, F, fr, beats):
 
 def _check_take(case, F, fr, b):
     """Where the hand closes, the scene (not the people) visibly changes at phone size, and stays changed."""
+    if b.get('hand') == 'any':                     # the plan does not say which hand: either may show it
+        tries = [dict(b, hand=h) for h in ('R', 'L')]
+        rs = [_check_take(case, F, fr, c) for c in tries]
+        k = max(range(2), key=lambda j: (not rs[j], not any(r[1] == 'blind' for r in rs[j]),
+                                         (tries[j].get('_seen') or {}).get('clear', -1)))
+        if '_seen' in tries[k]:
+            b['_seen'] = tries[k]['_seen']
+        if all(c.get('_off') for c in tries):
+            b['_off'] = True
+        return rs[k]
     i = _idx(F, b['t'])
     P = _points(F[i]).get(b['who'], {})
     hp = P.get('hand' + b.get('hand', 'R'))
-    if hp is None:
-        return [(b['t'], 'blind', f"{b['who']}'s {b.get('hand', 'R')} hand is not drawn at this moment, so the "
-                 f"take of {b.get('what', 'it')} cannot be judged", dict(beat=b))]
     i0, i1 = _idx(F, b['t'] - 0.12), _idx(F, b['t'] + b.get('after', 0.6))
     r = int(b.get('reach_px', 34))
-    x, y = int(hp[0]), int(hp[1])
-    box = (max(0, x - r), max(0, y - r), min(W, x + r), min(H, y + r))
+    if hp is not None:
+        x, y = int(hp[0]), int(hp[1])
+        box = (max(0, x - r), max(0, y - r), min(W, x + r), min(H, y + r))
+    else:                                         # the hand is hidden (seen from behind): judge all round the person,
+        rs = [q for q in F[i]['things'] if q['owner'] == b['who']]      # where a viewer would see the thing change
+        if not rs:                                # another camera at this moment: nothing for a viewer to see
+            b['_off'] = True
+            return []
+        box = (max(0, min(q['box'][0] for q in rs) - r), max(0, min(q['box'][1] for q in rs) - r),
+               min(W, max(q['box'][2] for q in rs) + r), min(H, max(q['box'][3] for q in rs) + r))
     A, B = Image.open(fr[i0]), Image.open(fr[i1])
     pa, pb = _person_mask(case, i0, F), _person_mask(case, i1, F)
     s = PHONE
@@ -611,7 +626,7 @@ def fault_picture(case, F, fr, row, out, n):
                    max(r['box'][2] for r in rs), max(r['box'][3] for r in rs))
         else:
             box = (0, 0, W, H)
-    pad = 40
+    pad = 90                                       # wide enough to show where the thing went, not just the hand
     x0, y0 = max(0, box[0] - pad), max(0, box[1] - pad)
     x1, y1 = min(W, max(box[2] + pad, x0 + 120)), min(H, max(box[3] + pad, y0 + 120))
     i0, i1 = info.get('i0', max(0, i - 2)), info.get('i1', min(len(fr) - 1, i + 2))
@@ -667,6 +682,10 @@ def analyse(case, beats=None):
     for n, r in enumerate(rows, 1):
         p = fault_picture(case, F, fr, r, out, n) if n <= 24 else ''
         lines.append(f"  {r[0]:6.2f} s  {r[1]:8s} {r[2]}" + (f"  [{os.path.basename(p)}]" if p else ''))
+    off = [b for b in beats if b.get('_off')]
+    if off:
+        lines.append(f"  off screen (another camera then): {len(off)} planned moment(s): " +
+                     ', '.join(f"{b['t']:.2f} {b['who']} {b['does']} {b.get('what', '')}" for b in off[:4]))
     took = [b for b in beats if '_seen' in b]
     if took:
         lines.append(f"  beats seen clearly: {sum(1 for b in took if b['_seen']['clear'] >= b.get('min_phone_px', 12))}"
@@ -711,12 +730,20 @@ def spans(film, dur, pad=0.6, join=1.5):
     return [tuple(x) for x in out]
 
 
+_DONE = set()
+
+
 def auto(film, span, dur):
     """Called by the film engine after every clip (span) and animatic (span None): a clip is watched whole; an
     animatic, every stretch the film's beat list marks. Advice only; the report's path is printed for Claude to open
     (the pictures, at phone size and full size where things meet) before anything is sent."""
     if not film:
         return
+    if span:
+        span = (round(span[0], 2), round(span[1], 2))
+        if (film, span) in _DONE:                 # the engine and the body check both ask: once is enough
+            return
+        _DONE.add((film, span))
     todo = [span] if span else spans(film, dur)
     if not todo:
         print(f'movement monitor: {film} has no beat list (source/{film}_monitor.py), so only clips are watched; '
