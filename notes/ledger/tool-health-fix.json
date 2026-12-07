@@ -1,0 +1,133 @@
+{
+ "film": "tool-health-fix",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-07",
+   "chat": "KpFETo2G",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01GznaAShenHYanuKpFETo2G",
+   "src": "app",
+   "usd": 10.0,
+   "cost": 2.73,
+   "stage": "process",
+   "account": "A",
+   "model": "opus",
+   "steps": 139,
+   "hist_k": 276,
+   "kinds": {
+    "tool search": 30.9,
+    "page.py": 0.4,
+    "renders": 3.6,
+    "small shell commands (listing, moving, copying)": 2.8,
+    "edit results": 0.6,
+    "running checks and tools": 0.4,
+    "start-up and handover tools": 0.7,
+    "reading kit code": 1.5,
+    "app tools (chats, files sent)": 1.1,
+    "reading chat records": 0.3,
+    "Claude's words (thinking and writing)": 33.5,
+    "start-up reading": 16.3,
+    "messages and reminders": 8.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 113,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 0,
+    "other": 17
+   },
+   "split": {
+    "usd": 8.6486,
+    "total": 8.6486,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 34.1,
+     "Claude's words": 24.6,
+     "start-up floor": 20.8,
+     "new writes": 20.5
+    },
+    "origins": {
+     "Claude's words": 42.9,
+     "start-up floor": 20.8,
+     "result: tool search": 18.6,
+     "messages and reminders": 10.2,
+     "result: other": 6.6,
+     "result: page.py": 0.5,
+     "Claude's edits": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.8,
+     "writing code": 20.2,
+     "thinking": 13.2,
+     "reading kit code": 8.3,
+     "small shell commands (listing, moving, copying)": 7.3,
+     "commands": 7.1,
+     "our hooks (start-up, checks after each step)": 6.8,
+     "start-up and handover tools": 4.0,
+     "the app's notices and reminders": 3.3,
+     "reading notes": 1.8,
+     "running checks and tools": 1.7,
+     "app tools (chats, files sent)": 1.6,
+     "writing notes": 1.6,
+     "messages to Sam": 1.2,
+     "reading guides": 0.6,
+     "reading chat records": 0.2,
+     "background-job notices": 0.2,
+     "renders": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 31,
+    "work_pct": 0.43,
+    "reads": [
+     [
+      "source/toolhealth.py",
+      4.3,
+      0.1323
+     ],
+     [
+      "source/ledger.py",
+      2.2,
+      0.0628
+     ],
+     [
+      "source/handover.py",
+      1.9,
+      0.0577
+     ],
+     [
+      ".claude/hooks/costwatch.py",
+      1.6,
+      0.0446
+     ],
+     [
+      "source/plangate.py",
+      1.4,
+      0.0442
+     ],
+     [
+      "notes/catalogue-finder-job.md",
+      1.0,
+      0.0313
+     ],
+     [
+      "source/costwatch.py",
+      0.0,
+      0.0008
+     ]
+    ],
+    "base_pct": 15.7
+   }
+  }
+ ],
+ "checks": {}
+}
