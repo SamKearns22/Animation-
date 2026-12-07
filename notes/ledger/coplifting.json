@@ -3837,19 +3837,40 @@
      "4-6 P14: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.",
      "1-6 P4: no references were supplied (the check sheet says \"no reference\"). A face crop beside each cast-sheet tile would show it."
     ]
+   },
+   {
+    "round": 11,
+    "pass": 1,
+    "stage": "notes",
+    "date": "2026-12-07",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 1,
+    "open": [
+     "2-3 A1 P1: far left - the robbery does not read. The robber is tiny and half hidden behind the officer. I read him as a shopper. The bag is not clearly held up ",
+     "4-5 A1 P1: the bag hangs closed at hip height, not held up and open. On 4 the raised hand shows no bottle and no empty slot, and the fist does not clearly grip ",
+     "1-3 P2: officer 1 faces the lens with mouth open or smiling. The brief says both officers pay no notice. Neither officer looks toward the robbery or shows being",
+     "1-3 P11: officer 1 has no neck. The oversized head sits straight on the vest block. Officer 1's head is also much bigger than the references show, and the body ",
+     "1-3 P5: officer 1's black sleeves start as stepped blocks at the top corners of the vest, not out of a shoulder in one line.",
+     "3 P3: officer 1's arms are bent into hard angles with thick forearms. They look rubbery and different in width from panels 1-2.",
+     "1-3 P7: officer 1's legs are grey slabs cut off by the counter edge, with no feet. The legs are grey where the reference has dark trousers.",
+     "4-5 A2: a dark figure with a yellow edge fills the lower right foreground. The brief says the robber is alone.",
+     "4-5 P11: the robber's head sits on the hood with no visible neck. His face is stubbled in profile, and the reference robber looks cleaner.",
+     "1 P1: whether the far hand touches a bottle. A full-size crop of the far left would show it."
+    ]
    }
   ],
   "lines": {
    "A2": {
-    "faults": 4,
-    "false": 0
+    "faults": 5,
+    "false": 1
    },
    "S3": {
     "faults": 5,
     "false": 0
    },
    "P1": {
-    "faults": 12,
+    "faults": 14,
     "false": 0
    },
    "O3": {
@@ -3857,11 +3878,11 @@
     "false": 0
    },
    "A1": {
-    "faults": 7,
+    "faults": 9,
     "false": 0
    },
    "P3": {
-    "faults": 5,
+    "faults": 6,
     "false": 0
    },
    "O2": {
@@ -3893,7 +3914,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 3,
+    "faults": 4,
     "false": 0
    },
    "S6": {
@@ -3901,19 +3922,19 @@
     "false": 0
    },
    "P2": {
-    "faults": 9,
-    "false": 0
+    "faults": 10,
+    "false": 1
    },
    "O4": {
     "faults": 4,
     "false": 0
    },
    "P7": {
-    "faults": 1,
-    "false": 0
+    "faults": 2,
+    "false": 1
    },
    "P11": {
-    "faults": 1,
+    "faults": 3,
     "false": 0
    },
    "P12": {
