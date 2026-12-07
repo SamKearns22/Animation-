@@ -71,3 +71,20 @@ caught, at most one false alarm across the passed moves (seeing test c03, c05, c
 1. Build on the robber shot first (live, notes known). 2. Replay the proof cases. 3. Switch on for all films via
 `kitfilm.py begin` and film_engine. Needs Sam's Y, and his Y that it runs by itself (an exception to "checks are
 advised, not automatic", 26 Nov).
+
+## Built (7 Dec, chat modest-faraday; Sam's Y and Y)
+- `source/monitor.py` (record, colour/glow/paths pictures, general checks, beats), `source/coplifting_monitor.py`
+  (the robber's takes from his plan), `film_engine.render` calls `monitor.auto` after every clip and animatic;
+  kittest `monitor_sees_movement_faults` (made-up shot: catches a hidden take, a lean, wrong order, a blind beat;
+  passes a good take): PASS. About 2 minutes per 4 s of Coplifting; 3D street films about 6x slower.
+- Proof on what Sam saw: Coplifting grab clip (commit d98ff43db): caught BOTH his notes (head 23 degrees at eye-level
+  shelves; 3 of 5 takes not seen at phone size), nothing false. Today's code: lean fixed, 3 of 5 takes still unseen
+  (handed to the robber chat). GTA c06 (Jason's legs outside the door, Sam's note 8): NOT caught; the monitor says
+  why ("blind": 14% of the picture and Jason come from GTA's own 3D drawing list, no true distances). GTA c10 (passed):
+  4 false alarms left, all the old record losing the cop and a hydrant for a frame while the camera swerves.
+  Huang note 61: cannot replay (the version Sam saw was never saved on its own).
+- Lessons built in: a plan's own numbers never excuse a fault (lean judged by where the hands work); a check judges
+  what the eye sees (pops must show in the picture; covered is not vanished); a moving camera moves whole people
+  (heads and hands judged against their own body); things with size allow their own depth (a cop in his car).
+- Next (to make "any situation" true): record GTA-style 3D people and vehicles through the recorder
+  (cover.person/thing around their drawing) so a person in a car is seen; first new film with a 3D vehicle does it.

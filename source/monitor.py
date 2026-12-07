@@ -52,10 +52,11 @@ LENS = 1500.0 / 2                      # px per metre at 1 m depth, at the recor
 PHONE = 0.5                            # phone size against the record: a 1080 film seen about 270 wide
 MIN_PX = 40                            # px at record size: less is outline noise
 SPEED = {'head': 3.0, 'body': 3.5, 'hand': 7.0}     # m/s: a person at a frantic pace stays under these
-LEAN_UP = 15.0                         # degrees of head ahead of hips while the hands work above the hips: a reach
+LEAN_UP = 20.0                         # degrees of head ahead of hips while the hands work above the hips: a reach
 #                                        at chest or eye height needs no bend (Sam, 7 Dec: the robber's 18-26 at eye-level
 #                                        shelves was "leaning far too forward with his head"); the film's own plan
-#                                        never excuses it (the plan was the fault)
+#                                        never excuses it (the plan was the fault; he measured 22-23); 20, not 15:
+#                                        GTA's cop aiming over his car at 18 was passed by Sam
 LEAN_LOW = 50.0                        # with a hand below the hips (reaching low), a bend from the hips
 PERSON_DEPTH = 0.25                    # m: one person's arm and another's body closer than this are side by side
 CHANGE = 32                            # 0-255: a colour step the eye sees at phone size
@@ -63,6 +64,8 @@ SEEN_SHARE = 0.5                       # of a change, at least this share must b
 BEAT_WORDS = ('takes', 'puts', 'touches', 'appears', 'vanishes', 'moves')
 SURFACE = ('room', 'floor', 'ceiling', 'wall', 'tiles', 'ground', 'road', 'sky', 'sea', 'grass', 'pavement', 'rug',
            'mat', 'carpet', 'backdrop', 'street')   # span every distance: never 'in front of' anyone
+AIRY = ('effect', 'smoke', 'fire', 'flame', 'light', 'glow', 'spark', 'dust', 'steam', 'shadow', 'beam', 'mist',
+        'cloud', 'haze', 'flash', 'splash')     # see-through or weightless: nothing is 'behind' them wrongly
 GLOW = (0, 230, 255)
 WRONG = (255, 40, 40)
 
@@ -145,11 +148,13 @@ def facts(case):
 
 # ---------------------------------------------------------------------------------------------- checks
 def _cut(fr, i):
+    """A cut: the picture changes a lot on average, or almost everywhere (two shots in the same colours)."""
     if i == 0:
         return False
     a = np.asarray(Image.open(fr[i - 1]).convert('L'), np.float32)
     b = np.asarray(Image.open(fr[i]).convert('L'), np.float32)
-    return np.abs(a - b).mean() > seeing.CUT
+    d = np.abs(a - b)
+    return d.mean() > seeing.CUT or (d > 20).mean() > 0.6
 
 
 def _edge(box, pad=4):
@@ -159,12 +164,16 @@ def _edge(box, pad=4):
 def _surface(r):
     n = (r['kind'] + ' ' + r['name']).lower()
     b = r['box']
-    return any(w in n for w in SURFACE) or r['painted'] > 0.2 * W * H or \
+    return any(w in n for w in SURFACE + AIRY) or r['painted'] > 0.2 * W * H or \
         (b[2] - b[0]) * (b[3] - b[1]) > 0.5 * W * H          # spans most of the picture: a room, a backdrop
 
 
 def _tol(o):
-    return PERSON_DEPTH if o['person'] else 0.05
+    """How far apart two distances must be to mean front and behind: a thing's depth is its middle, so anything
+    with size (a car someone sits in, a counter someone stands at) allows half its own width in metres."""
+    if o['person']:
+        return PERSON_DEPTH
+    return max(0.05, 0.5 * (o['box'][2] - o['box'][0]) * o['depth'] / LENS)
 
 
 def check_order(F):
@@ -172,12 +181,18 @@ def check_order(F):
     out, last = [], {}
     for f in F:
         by = {r['k']: r for r in f['things']}
+        names = [r['name'] for r in f['things']]
+        twice = {n for n in names if names.count(n) > 1}   # one name, several things: who is who is unknown
         for r in f['things']:
-            if not r.get('covered') or r['depth'] is None:
+            if r['depth'] is None or r['name'] in twice or r['kind'] == 'item':
                 continue
+            for key in ('covered', 'over'):            # a film's own sorted list draws in depth order by itself:
+                r[key] = {j: px for j, px in r.get(key, {}).items()     # only names or keys could disagree there
+                          if not (r['kind'] == 'item' and by.get(int(j), {}).get('kind') == 'item')
+                          and by.get(int(j), {}).get('name') not in twice}
             for j, px in r['covered'].items():
                 o = by.get(int(j))
-                if o and not _surface(o) and o['depth'] is not None and o['depth'] > r['depth'] + _tol(o) and px >= MIN_PX \
+                if o and not _surface(o) and o['kind'] != 'item' and o['depth'] is not None and o['depth'] > r['depth'] + _tol(o) and px >= MIN_PX \
                         and o['owner'] != r['owner']:
                     key = (r['name'], o['name'])
                     if last.get(key, -9) < f['t'] - 0.5:
@@ -187,7 +202,7 @@ def check_order(F):
                     last[key] = f['t']
             for j, px in r.get('over', {}).items():      # the other way: drawn over something nearer
                 o = by.get(int(j))
-                if o and not _surface(o) and o['depth'] is not None and r['depth'] > o['depth'] + _tol(o) + (0.4 if not o['person'] else 0):
+                if o and not _surface(o) and o['kind'] != 'item' and o['depth'] is not None and r['depth'] > o['depth'] + _tol(o) + (0.4 if not o['person'] else 0):
                     key = (o['name'], r['name'], 'over')
                     if last.get(key, -9) < f['t'] - 0.5:
                         out.append((f['t'], 'order', f"{r['name']} shows in front of {o['name']}, which is nearer "
@@ -208,7 +223,16 @@ def _pop_seen(fr, i, fa, fb, name):
     region = np.isin(ia, ka) ^ np.isin(ib, kb)
     a, b = _phone(Image.open(fr[i - 1])), _phone(Image.open(fr[i]))
     reg = np.asarray(Image.fromarray((region * 255).astype('uint8')).resize(a.shape[1::-1], Image.BOX)) > 127
-    return int((reg & (np.abs(a - b).max(-1) > CHANGE)).sum()) >= 12
+    changed = reg & (np.abs(a - b).max(-1) > CHANGE)
+    if reg.sum() and changed.sum() < 0.4 * reg.sum():
+        return False                  # it still looks the same there: the record lost it, the picture did not
+    return int(changed.sum()) >= 12
+
+
+def _same(ra, rb):
+    """One thing in two frames, or two things sharing a name? Its distance cannot change by a quarter in a step."""
+    da, db = ra.get('depth'), rb.get('depth')
+    return da is None or db is None or abs(da - db) <= 0.25 * max(da, db)
 
 
 def check_pops(F, fr):
@@ -220,16 +244,21 @@ def check_pops(F, fr):
         b = {r['name']: r for r in F[i]['things']}
         for n in set(a) | set(b):
             ra, rb = a.get(n), b.get(n)
-            sa, sb = (ra['seen'] if ra else 0), (rb['seen'] if rb else 0)
+            if ra and rb and not _same(ra, rb):
+                continue                           # two different things that share a name (a crowd's 'walker')
+            sa, sb = (ra['painted'] if ra else 0), (rb['painted'] if rb else 0)   # drawn or not: being covered by
+            #                                        someone walking in front is no pop
             big = max(sa, sb)
             if big < 150 or min(sa, sb) > 0.25 * big:
                 continue
             r = ra if sa > sb else rb
-            if _edge(r['box']) or not _pop_seen(fr, i, F[i - 1], F[i], n):
+            case = os.path.dirname(os.path.dirname(fr[i]))
+            pad = 4 if _still(fr, i, case) else int(0.15 * W)   # a moving camera carries things out in a step
+            if _edge(r['box'], pad) or not _pop_seen(fr, i, F[i - 1], F[i], n):
                 continue
             if r['person'] or r['part'] != 'thing':
                 word = 'vanishes' if sa > sb else 'appears'
-                out.append((F[i]['t'], 'pops', f"{n} {word} between two frames ({sa} to {sb} dots seen), "
+                out.append((F[i]['t'], 'pops', f"{n} {word} between two frames ({sa} to {sb} dots drawn), "
                             "not at the edge and with no cut", dict(who=n)))
     return out
 
@@ -237,9 +266,10 @@ def check_pops(F, fr):
 def _points(f):
     """Each person's head, hips and hands this frame: {owner: {head: (x, y, depth), ...}}."""
     P = {}
+    bodies = [r['owner'] for r in f['things'] if r['person'] and r['part'] == 'body']
     for r in f['things']:
-        if not r['person'] or r['depth'] is None:
-            continue
+        if not r['person'] or r['depth'] is None or r['kind'] == 'item' or bodies.count(r['owner']) > 1:
+            continue                                  # (several people under one name: whose hand is whose is unknown)
         d = P.setdefault(r['owner'], {})
         if r['part'] == 'head':
             d['head'] = (*r['mid'], r['depth'])
@@ -252,24 +282,50 @@ def _points(f):
     return P
 
 
+def _still(fr, i, case):
+    """Is the camera still between frames i-1 and i? (Scenery, not people, barely changes.)"""
+    a = np.asarray(Image.open(fr[i - 1]).convert('L'), np.float32)
+    b = np.asarray(Image.open(fr[i]).convert('L'), np.float32)
+    ppl = _person_mask(case, i - 1, None) | _person_mask(case, i, None)
+    d = np.abs(a - b)[~ppl]
+    return d.size == 0 or d.mean() < 4.0
+
+
 def check_speed(F, fr, fps):
+    """Heads and hands are judged against their own body (a moving camera or a ride moves the whole person: that
+    is no fault); a whole body only while the camera is still."""
     out, last = [], {}
+    case = os.path.dirname(os.path.dirname(fr[0]))
     for i in range(1, len(F)):
         if _cut(fr, i):
             continue
         a, b = _points(F[i - 1]), _points(F[i])
+        still = None
         for who in set(a) & set(b):
+            if 'body' not in a[who] or 'body' not in b[who]:
+                continue
+            (bx0, by0, bd0), (bx1, by1, bd1) = a[who]['body'], b[who]['body']
+            if abs(bd0 - bd1) > 0.25 * max(bd0, bd1):
+                continue                           # a different person under the same name
             for p in set(a[who]) & set(b[who]):
                 if p == 'hips':
                     continue
                 (x0, y0, d0), (x1, y1, d1) = a[who][p], b[who][p]
-                m = math.hypot(x1 - x0, y1 - y0) * ((d0 + d1) / 2) / LENS
-                v = m * fps
+                if p == 'body':
+                    if still is None:
+                        still = _still(fr, i, case)
+                    if not still:
+                        continue
+                    dx, dy = x1 - x0, y1 - y0
+                else:
+                    dx, dy = (x1 - bx1) - (x0 - bx0), (y1 - by1) - (y0 - by0)
+                v = math.hypot(dx, dy) * ((d0 + d1) / 2) / LENS * fps
                 kind = 'hand' if p.startswith('hand') else p
                 if v > SPEED[kind] and last.get((who, p), -9) < F[i]['t'] - 0.3:
                     last[(who, p)] = F[i]['t']
-                    out.append((F[i]['t'], 'speed', f"{who}'s {_say(p)} moves {v:.1f} m a second in one step "
-                                f"({SPEED[kind]:.0f} at most for a {kind}): a jump, not a move", dict(who=who)))
+                    out.append((F[i]['t'], 'speed', f"{who}'s {_say(p)} moves {v:.1f} m a second "
+                                f"{'' if p == 'body' else 'against the body '}in one step ({SPEED[kind]:.0f} at most "
+                                f"for a {kind}): a jump, not a move", dict(who=who)))
     return out
 
 
@@ -315,7 +371,7 @@ def _phone(img):
     return np.asarray(img.convert('RGB').resize((int(W * PHONE), int(H * PHONE)), Image.BOX), np.int16)
 
 
-def _person_mask(case, i, F):
+def _person_mask(case, i, F=None):
     ids, painted, lm = _load(case, i)
     m = np.zeros((H, W), bool)
     for k, L in enumerate(lm):
@@ -603,6 +659,11 @@ def analyse(case, beats=None):
     if unowned > 0.02 * W * H:
         lines.append(f"  blind: up to {100 * unowned / (W * H):.0f}% of the picture is drawn by nothing the record "
                      "knows: wrap it (cover.thing) so the monitor can see it")
+    untrue = sorted({r['name'] for f in F for r in f['things'] if r['kind'] == 'item' and r['person']})
+    if untrue:
+        lines.append(f"  blind: {len(untrue)} people come from the film's own drawing list, whose distances are only "
+                     "sorting keys, so their order, speed and lean are NOT checked (" + ', '.join(untrue[:6]) +
+                     (' ...' if len(untrue) > 6 else '') + "): draw them through the people kit to be checked")
     for n, r in enumerate(rows, 1):
         p = fault_picture(case, F, fr, r, out, n) if n <= 24 else ''
         lines.append(f"  {r[0]:6.2f} s  {r[1]:8s} {r[2]}" + (f"  [{os.path.basename(p)}]" if p else ''))
