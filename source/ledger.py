@@ -760,7 +760,7 @@ def appcost(film, usd, transcript=None, sid=None, restarts=0, usage=None, check=
     with open(app, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     if app == APP and stage_name(stage) and account:      # the film's own row carries the three at once
-        stamp_row(film, 'session_' + sid, usd, stage_name(stage), account, est['model'], day)
+        stamp_row(film, 'session_' + sid, usd, stage_name(stage), account, est['model'], day, transcript=transcript)
     head = '# date\tsession\tfilm\tapp_usd\testimate_usd\tmain\thelpers\trestart_records\trestarts_app\tgap\tflag\n'
     old = open(check, encoding='utf-8').read().splitlines()[1:] if os.path.exists(check) else []
     old = [ln for ln in old if ln.split('\t')[1:2] != [sid]]
@@ -885,8 +885,34 @@ def account_set(letter, path=None, uuid=None, today=None, email=None):
     return letter
 
 
-def stamp_row(film, sid, usd, stage, account, model, day):
-    """The film's (or job's) own row for this chat: the app's real cost, its stage and account, pushed at once."""
+def measure_of(sid, film, transcript=None):
+    """Tool-health-fix 3 (7 Dec: 15 chats in a week had a real cost row but no step count): this chat's step measure,
+    from its own record when it is on this machine, else from a row of the same chat filed under another record (the
+    estimate's film guess can be wrong: 10 such rows sat under proposal-route). None when neither has it."""
+    if transcript and os.path.exists(transcript):
+        try:
+            import stepcost
+            m = stepcost.measure(transcript, film)
+            if m and m.get('steps'):
+                return dict(steps=m['steps'], hist_k=m['hist'] // 1000, kinds=m['kinds'], calls=m['calls'],
+                            **{k: m[k] for k in ('split', 'start') if m.get(k)})   # the search list stays on the
+                                                                                    # estimate row: it is long
+        except Exception:
+            pass
+    for f in sorted(glob.glob(os.path.join(DIR, '*.json'))):
+        try:
+            d = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        for c in d.get('chats', []) if isinstance(d, dict) else []:
+            if isinstance(c, dict) and c.get('sid') == sid and c.get('steps'):
+                return {k: c[k] for k in ('steps', 'hist_k', 'kinds', 'calls', 'split', 'start') if k in c}
+    return None
+
+
+def stamp_row(film, sid, usd, stage, account, model, day, transcript=None):
+    """The film's (or job's) own row for this chat: the app's real cost, its stage and account, and its step measure
+    (tool-health-fix 3), pushed at once."""
     sys.path.insert(0, os.path.join(ROOT, '.claude', 'hooks'))
     import costwatch
     d = load(film)
@@ -896,6 +922,9 @@ def stamp_row(film, sid, usd, stage, account, model, day):
         d['chats'].append(row)
     row.update(sid=sid, src='app', usd=round(usd, 3), cost=round(usd / costwatch.WEEK_USD * 100, 2), stage=stage,
                account=account, model=model or row.get('model'))
+    m = measure_of(sid, film, transcript)
+    if m and m['steps'] >= row.get('steps', 0):
+        row.update(m)
     store(d)
     try:
         push_row(film, row)

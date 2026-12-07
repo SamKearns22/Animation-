@@ -1763,3 +1763,82 @@ def catalogue_rows_before_build_ends():
     return ok, f'this morning: {len(was)} stops (shoulder tower, cell, pieces caught: {caught}); now: {len(is_)}; ' \
         f'excused row honoured: {not any("moonbeam" in f for f in excused)}; plan chat stopped: {bool(plan)}; ' \
         f'row files missing: {len(C.faults())}'
+
+
+# ------------------------------------------------------------------------------------------------ tool-health-fix (7 Dec)
+@test
+def saver_skips_other_chats():
+    """Tool-health-fix 2 (Sam, 7 Dec: "Sounds like we should fix those first"): in a week the message saver kept 8
+    messages written by chats as Sam's (another chat's message arriving mid-reply, which the chat record never shows as
+    a typed line, and a pasted chain opening); 36 in all were taken out of the saved logs. Real cases from those logs:
+    each is refused; Sam's own short answers, and a message of his that names a job and a model, are kept."""
+    import handover as H
+    robot = ['<cross-session-message from-session="session_01GznaARi3KVNDuGwoUZpPfZ">\nThe following was sent by '
+             'another Claude Code session', 'For Claude: Tool audit job, chat 5 (another account). Opus, high effort. '
+             'First check you can save to GitHub; if not, stop and tell Sam.', 'Tool job, chat 1 (Opus, high). Sam, 7 Dec',
+             '<agent-message from="abbf9dda84ba06212">done</agent-message>']
+    sam = ['2. 2\n3. Hood down\n4. Y\n5. Y\n6. Explain more', 'Y', 'Budget job chat 2: use Sonnet please',
+           "I don't understand anything about print outs"]
+    bad = [f'saved as Sam: {r[:40]!r}' for r in robot if H._is_sam(r)] + [f'lost: {s[:40]!r}' for s in sam if not H._is_sam(s)]
+    return not bad, '; '.join(bad) or f'{len(robot)} chat-written messages refused, {len(sam)} of Sam\'s kept'
+
+
+@test
+def cost_red_repeats():
+    """Tool-health-fix 3 (Sam, 7 Dec): chat 1ea51afe (30 Nov) was told once at red and ran on to 431 thousand words of
+    history, 322 steps. Past red the warning now comes back every 10 steps with the count since red; between those it
+    stays quiet (one line, not one per step)."""
+    import importlib.util, io, contextlib, tempfile
+    spec = importlib.util.spec_from_file_location('costwatch', os.path.join(HERE, '..', '.claude', 'hooks', 'costwatch.py'))
+    C = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(C)
+    tmp = tempfile.mkdtemp()
+    C.STATE_DIR = os.path.join(tmp, 'state')
+    path = os.path.join(tmp, 'chat.jsonl')
+    said = []
+
+    def steps(n, start):
+        with open(path, 'a') as f:
+            for k in range(start, start + n):
+                f.write(json.dumps({'type': 'assistant', 'timestamp': '2099-01-01T00:00:00Z', 'message': {
+                    'id': f'm{k}', 'model': 'claude-sonnet', 'usage': {'cache_read_input_tokens': 400_000}}}) + '\n')
+        out, stdin = io.StringIO(), sys.stdin
+        sys.stdin = io.StringIO(json.dumps({'transcript_path': path, 'hook_event_name': 'PostToolUse'}))
+        try:
+            with contextlib.redirect_stdout(out):
+                C.main()
+        finally:
+            sys.stdin = stdin
+        said.append(out.getvalue())
+    steps(5, 0)                 # reaches red: the first warning
+    steps(4, 5)                 # 4 past: quiet
+    steps(6, 9)                 # 10 past: again
+    steps(3, 15)                # quiet
+    want = [('RED' in said[0] and 'AGAIN' not in said[0]), not said[1], 'AGAIN (10 steps past red)' in said[2], not said[3]]
+    names = ['first red', 'quiet at 4', 'again at 10', 'quiet after']
+    bad = [n for n, ok in zip(names, want) if not ok]
+    return not bad, ('missing: ' + ', '.join(bad) + f' ({[x[:60] for x in said]})') if bad else 'red said at once, again every 10 steps'
+
+
+@test
+def cost_row_carries_steps():
+    """Tool-health-fix 3 (Sam, 7 Dec): 15 chats in a week had a real-cost row and no step count; 10 of them had the
+    count on a stray row of the same chat under another record (proposal-route, tool-audit-job). The real-cost row
+    now takes its count from the chat's own record, or from such a stray row; the health test counts a chat whose
+    count is on any of its rows as measured."""
+    import ledger as L
+    T, _ = _health_rec()
+    sid = 'session_01GznaAUmRnscTkeTEST0001'
+    rows = [{'sid': sid, 'src': 'app', 'date': '2026-12-08', 'chat': 'TEST0001'},
+            {'sid': sid, 'src': 'estimate', 'date': '2026-12-08', 'chat': 'aaaa', 'steps': 140, 'hist_k': 300}]
+    a = T.costwatch_reach(T.Rec(rows=rows, hooks=[('PostToolUse', '*', 'python3 .claude/hooks/costwatch.py')]))
+    b = T.costwatch_reach(T.Rec(rows=rows[:1], hooks=[('PostToolUse', '*', 'python3 .claude/hooks/costwatch.py')]))
+    real = L.measure_of('session_01GznaAUDoesNotExist', 'x')
+    import glob as G
+    one = None
+    for f in G.glob(os.path.join(HERE, '..', 'notes', 'ledger', 'proposal-route.json')):
+        one = next((c['sid'] for c in json.load(open(f))['chats'] if c.get('sid') and c.get('steps')), None)
+    found = L.measure_of(one, 'right-first-time') if one else None
+    bad = ([f'count on a stray row: {a}'] if a[0] != 'ok' else []) + ([f'no count at all: {b}'] if b[0] != 'partly' else []) + \
+          ([f'unknown chat measured: {real}'] if real else []) + ([f'stray row not found ({one})'] if one and not found else [])
+    return not bad, '; '.join(bad) or 'a stray row\'s count is found and carried; a chat with none is named'

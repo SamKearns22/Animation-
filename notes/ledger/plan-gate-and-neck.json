@@ -14,7 +14,134 @@
    "cost": 1.69,
    "stage": "process",
    "account": "A",
-   "model": "opus"
+   "model": "opus",
+   "steps": 125,
+   "hist_k": 208,
+   "kinds": {
+    "tool search": 30.3,
+    "page.py": 1.5,
+    "renders": 0.1,
+    "pictures": 5.4,
+    "edit results": 2.7,
+    "running checks and tools": 1.7,
+    "reading notes": 0.4,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "reading chat records": 0.1,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 33.6,
+    "start-up reading": 19.1,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 86,
+    "whole-file .py read": 0,
+    "page.py": 5,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 19,
+    "other": 17
+   },
+   "split": {
+    "usd": 6.472,
+    "total": 6.472,
+    "floor_k": 54,
+    "blocks": {
+     "carried history": 29.0,
+     "Claude's words": 26.2,
+     "start-up floor": 25.7,
+     "new writes": 19.0
+    },
+    "origins": {
+     "Claude's words": 45.1,
+     "start-up floor": 25.7,
+     "result: tool search": 14.1,
+     "messages and reminders": 5.8,
+     "result: pictures": 5.1,
+     "Claude's edits": 1.7,
+     "result: page.py": 1.4,
+     "result: other": 1.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 25.7,
+     "thinking": 17.4,
+     "writing code": 16.3,
+     "reading kit code": 9.6,
+     "commands": 9.3,
+     "our hooks (start-up, checks after each step)": 5.5,
+     "looking at pictures": 5.1,
+     "messages to Sam": 2.5,
+     "reading notes": 2.2,
+     "start-up and handover tools": 2.0,
+     "writing notes": 1.2,
+     "reading guides": 0.9,
+     "running checks and tools": 0.7,
+     "reading chat records": 0.5,
+     "git and saving": 0.4,
+     "the app's notices and reminders": 0.2,
+     "small shell commands (listing, moving, copying)": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 14,
+    "work_pct": 0.27,
+    "reads": [
+     [
+      ".claude/settings.json",
+      1.7,
+      0.0516
+     ],
+     [
+      "source/kittests.py",
+      1.0,
+      0.0292
+     ],
+     [
+      "guides/job-packs.md",
+      0.7,
+      0.0207
+     ],
+     [
+      "notes/next-jobs.md",
+      0.7,
+      0.0207
+     ],
+     [
+      "source/humancheck.py",
+      0.7,
+      0.0194
+     ],
+     [
+      ".claude/hooks/triggerguard.py",
+      0.7,
+      0.0194
+     ],
+     [
+      "source/kittests_health.py",
+      0.6,
+      0.0159
+     ],
+     [
+      "story/huangderful-staging.txt",
+      0.5,
+      0.0133
+     ],
+     [
+      "source/override.py",
+      0.5,
+      0.0131
+     ],
+     [
+      "source/kittests_proposals.py",
+      0.5,
+      0.0131
+     ]
+    ],
+    "base_pct": 18.9
+   }
   }
  ],
  "checks": {}

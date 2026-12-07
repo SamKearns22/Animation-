@@ -29,6 +29,7 @@ CTX_AMBER, CTX_RED = 250_000, 370_000   # Sam's Y, 17 Nov (chat-size-and-model):
 CHAT_AMBER, CHAT_RED = 3.0, 5.0   # % of the week spent by this one chat
 AMBER_DO = ("Chats aim at about 100 steps: finish the stage or fix in hand (up to about 150 steps), "
             "never hand over mid-fix, then hand over")
+RED_AGAIN = 10           # past red, the warning repeats every 10 steps (tool-health-fix 3, 7 Dec)
 GAP_MIN = 55             # cache lasts an hour; after that the history reloads
 LEVELS = ["green", "amber", "red"]
 STATE_DIR = os.path.expanduser("~/.claude/costwatch")
@@ -170,12 +171,20 @@ def main():
         elif lv == 1:
             msgs.append(f"COST WATCH AMBER: {describe(st, pct)}. {AMBER_DO}; start no new round of notes "
                         "or new build here. Put a 'Cost: amber' line in your reply.")
-    elif lv > said:  # PostToolUse: speak only when the level goes up
+    elif lv > said:  # PostToolUse: speak when the level goes up
         if lv == 2:
+            st["red_at"] = st["red_said"] = st.get("steps", 0)
             msgs.append(f"COST WATCH RED: {describe(st, pct)}. Finish the command in hand, save, then write "
                         "the handover and stop; tell Sam 'Cost: red. New chat needed.'")
         else:
             msgs.append(f"COST WATCH AMBER: {describe(st, pct)}. {AMBER_DO}.")
+    elif lv == 2 and st.get("steps", 0) - st.get("red_said", st.get("steps", 0)) >= RED_AGAIN:
+        # tool-health-fix 3 (Sam, 7 Dec): chat 1ea51afe was told once at red and ran on to 431k (322 steps);
+        # past red the warning comes back every RED_AGAIN steps, with the count since red
+        st["red_said"] = st.get("steps", 0)
+        msgs.append(f"COST WATCH RED, AGAIN ({st['steps'] - st.get('red_at', st['steps'])} steps past red): "
+                    f"{describe(st, pct)}. Stop new work now: save, write the handover and tell Sam "
+                    "'Cost: red. New chat needed.' Only Sam's typed 'override' goes on.")
 
     st["said"] = LEVELS[max(lv, said if event != "UserPromptSubmit" else lv)]
     json.dump(st, open(sp, "w"))

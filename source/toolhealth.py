@@ -34,10 +34,10 @@ sys.path.insert(0, os.path.join(ROOT, '.claude', 'hooks'))
 MAIN = 'claude/create-claude-md-oe8z4g'
 DAYS = 7
 OUT = os.path.join(ROOT, 'notes', 'logs', 'toolhealth.txt')
+FIX_DATE = '2026-12-07'                       # tool-health-fix (Sam, 7 Dec): misses from before it are named, not counted
 RED_K = 370                                   # the cost watch's red line (thousand words of history)
-CHAIN_RE = re.compile(r'First check you can (?:save|push) to GitHub|^\s*(?:Animation project|Open Wounds)'
-                      r'[^\n]{0,80}\bchat \w+\b.*\b(?:Opus|Sonnet)\b', re.I | re.S)
-NOT_SAM_RE = re.compile(r'^\s*(?:<task-notification>|\[SYSTEM NOTIFICATION|<system-reminder>)'
+from handover import CHAIN_RE, NOT_SAM as _NOT_SAM      # one pattern, shared with the saver (tool-health-fix 2)
+NOT_SAM_RE = re.compile(r'^\s*(?:' + '|'.join(re.escape(x) for x in _NOT_SAM) + ')'
                         r'|The following was sent by another Claude Code session')
 
 
@@ -239,10 +239,13 @@ def handover_use(R):
 def costwatch_reach(R):
     if not any(ev == 'PostToolUse' and 'costwatch.py' in c and m in ('*', '') for ev, m, c in R.hooks):
         return 'broken', 'it is not run after every step'
-    bare = [r for r in R.rows if r.get('sid') and not r.get('steps')]
-    if bare:
-        return 'partly', f'{_plural(len(bare), "chat")} this week have no step count'
-    return 'ok', 'every step is priced'
+    measured = {r.get('sid') for r in R.rows if r.get('steps')}
+    bare = {r['sid']: r for r in R.rows if r.get('sid') and not r.get('steps') and r['sid'] not in measured}
+    new = [r for r in bare.values() if r.get('date', '') >= FIX_DATE]       # tool-health-fix 3: the real-cost row now
+    if new:                                                                # takes its own count at the chat's end
+        return 'partly', f'{_plural(len(new), "chat")} this week have no step count (e.g. chat {new[0].get("chat")})'
+    old = f'; {_plural(len(bare), "older chat")} from before {FIX_DATE} were measured on machines now gone' if bare else ''
+    return 'ok', 'every step is priced and every chat\'s cost row carries its step count' + old
 
 
 def costwatch_use(R):

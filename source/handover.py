@@ -56,7 +56,13 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGDIR = os.path.join(ROOT, 'notes', 'ledger', 'sam')
 NOT_SAM = ('<task-notification', '[SYSTEM NOTIFICATION', 'Stop hook feedback', '[Image:', '<system-reminder',
-           '<command-', 'Caveat:', '<local-command', '[Request interrupted', '<agent-message', '[Subagent hand-back')
+           '<command-', 'Caveat:', '<local-command', '[Request interrupted', '<agent-message', '[Subagent hand-back',
+           '<cross-session-message')        # tool-health-fix 2 (7 Dec): another chat's message, not Sam's typing
+# A chat's opening instructions written by the chain (pasted or sent), never Sam's own words: one pattern, shared with
+# toolhealth's handover test (tool-health-fix 2, 7 Dec: 8 such messages were saved as Sam's in a week).
+CHAIN_RE = re.compile(r'First check you can (?:save|push) to GitHub|^\s*(?:For Claude:\s*)?(?:Animation project|Open Wounds)'
+                      r'[^\n]{0,80}\bchat \w+\b.*\b(?:Opus|Sonnet)\b'
+                      r'|^\s*(?:For Claude:\s*)?[A-Z][\w -]{2,40} job,? chat \w+ \((?:Opus|Sonnet|Fable)\b', re.S)
 STOP = set('''about above after again also among apart because been before being below between both but can cant
 could does doesnt dont down each even every explain from have having here hers into just keep like make more most much
 must need needs only other over same seem shall should some still such than that thats their them then there these
@@ -76,7 +82,7 @@ def _text(content):
 
 def _is_sam(text):
     t = text.strip()
-    return bool(t) and not t.startswith(NOT_SAM)
+    return bool(t) and not t.startswith(NOT_SAM) and not CHAIN_RE.search(t)
 
 
 def sam_messages(path):
