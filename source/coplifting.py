@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Coplifting (notes/coplifting.md): two police officers at a Greggs counter, evasive, while the manager tells them
+about the daily robber, who comes back and fills a bag from the fridge behind them. Chat 5 build: the shop
+(story/coplifting-places.txt, ONE plan, two locked cameras: side_a on the shop floor straight on at the counter,
+side_b behind the counter straight out), the cast (story/coplifting-people.txt) standing where the plan puts them.
+Started from source/satire_template.py's tables (BENCHMARK, SHOT_CAST, HAS); the drawing follows source/disgraced.py
+(places kit painter, people kit, views.person). Voices, timing and moves come once Sam's takes arrive.
+
+MAP
+  STAND ................. where each person stands on the PLAN (x across as camera A sees it, depth from the street)
+                          and which way they face (degrees on the plan: 0 faces camera A, 180 faces camera B)
+  IN_VIEW ............... who each camera draws (side_b's lens stands where the manager would be: she is left out)
+  frame(view, stand) .... one view painted with the people standing: pieces and people far to near from the lens
+  stills ................ both views: python3 source/coplifting.py stills OUT_DIR
+  BENCHMARK ............. rule 3 (from the notes' list)
+  LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats
+  stand_at(t), picture(t)  who stands where at t; the frame at t (the board draws it)
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from PIL import Image  # noqa: E402
+
+FILM = 'coplifting'
+NAME = FILM
+HAS = {'people', 'rooms', 'voices', 'props'}
+TITLE = ('COPLIFTING',)
+
+# ---- where people stand, on the shop's ONE plan (metres; story/coplifting-places.txt): the counters' front is at
+# depth 5.9, the till at x 0.45-0.8, the back counter at 7.75, the fridge on the left wall (x -2.4 to -1.75, depth
+# 2.0 to 3.6). facing: 0 = towards camera A (out to the street), 180 = towards camera B (in to the counter),
+# 90 = towards +x (the seating wall), -90 = towards -x (the fridge wall).
+STAND = {
+    'manager': (0.42, 7.0, 0.0),       # behind the till, facing the officers
+    'employee': (1.0, 7.55, 180.0),    # at coffee machine one, back to the shop floor, working
+    'officer1': (0.62, 5.45, 180.0),   # at the counter, side by side, facing the manager
+    'officer2': (-0.12, 5.45, 180.0),
+    'robber': (-1.38, 2.75, -90.0),    # at the fridge, side-on, filling his bag
+}
+IN_VIEW = {'side_a': ['manager', 'employee'],
+           'side_b': ['officer1', 'officer2', 'robber']}
+
+# Rule 3: the 8-10 things that make a Greggs recognisable, each with how ours has it (refs: references/coplifting/shop/)
+BENCHMARK = [dict(place='greggs', refs=['references/coplifting/shop'], at=1.0, items=[
+    ('menu screens over the back counter', 'three screens with titles, a word and a photo panel (places_shop menu screen)'),
+    ('glass bake cases full of bakes', 'three display counters: sausage rolls, steak bakes, pink jammies, yum yums, doughnuts'),
+    ('coffee machines on the back counter', 'two machines, cup stacks and a milk jug'),
+    ('coffee shelf with the slogan', 'coffee shelf piece'),
+    ('blue Greggs sign', 'logo on the back wall and over the window inside'),
+    ('the till on the counter', 'till piece on the low middle case'),
+    ('ceiling with CCTV domes', 'ceiling tiles, five CCTV domes and downlights'),
+    ('side-wall product fridge', 'chiller: baguettes in wire baskets, sandwiches, drinks, salads'),
+    ('glass shop front and door', 'shop front with panes and the door, the street through the glass'),
+    ('cafe tables and blue chairs', 'three cafe tables, six chairs, wood slats on the seating wall'),
+])]
+
+_S = {}
+
+
+def _setup():
+    if not _S:
+        import people
+        import people_parts as PP
+        import places as PL
+        from satire_style import install_circle_hands
+        install_circle_hands(PP.B)
+        PP.B.SS = 1                               # drawn at the film's size (as every satire film), so the clipping
+                                                  # check's layers and the frame are the same size
+        _S['B'], _S['V'], _S['PL'] = PP.B, PP.V, PL
+        _S['P'] = people.install(people.load(FILM))
+        _S['D'] = PL.load(FILM)
+    return _S
+
+
+def cam_xd(view, x, d):
+    """A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd."""
+    c = _setup()['D']['views'][view]['camera']
+    ax, ad = c.get('at', (0.0, 0.0))
+    fa = math.radians(c.get('facing', 0.0))
+    rx, rd = x - ax, d - ad
+    return rx * math.cos(fa) - rd * math.sin(fa), rx * math.sin(fa) + rd * math.cos(fa)
+
+
+def turn_in(view, facing):
+    """A plan facing as views.person's turn in this view (0 = facing the lens)."""
+    c = _setup()['D']['views'][view]['camera']
+    t = (facing - c.get("facing", 0.0)) % 360.0
+    return t - 360.0 if t > 180.0 else t
+
+
+def frame(view, stand=None):
+    s = _setup()
+    B, V, PL, P, D = s['B'], s['V'], s['PL'], s['P'], s['D']
+    stand = stand or {w: STAND[w] for w in IN_VIEW[view]}
+    img = B.canvas((255, 255, 255))
+    cam = B.Cam(1.0, 540, 960)
+    L = PL.LevelCam.of(D, view)
+    actors = []
+    for who, (x, d, facing) in stand.items():
+        cx, cd = cam_xd(view, x, d)
+        if cd < 0.4:
+            raise ValueError(f'{who} stands behind or at the lens of {view} ({cd:.2f} m)')
+        sp = dict(P[who])
+        k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
+        sx, sole_y = L.p(cx, cd, 0.0)
+        h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
+        box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
+        actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing):
+                       V.person(im, cam, sx, ny, k, sp, 0.0, yaw), box))
+    # a turned camera: every piece and person painted far to near by their distance from THIS lens (places.paint_with;
+    # the back/mid/front layers go by plan depth, which says nothing on a turned camera)
+    PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'))
+    return img.convert('RGB')
+
+
+# ---- the script on stand-in times (about 2.6 words a second, 0.45 s between lines; Sam's takes replace them).
+# who: c1 officer 1, c2 officer 2, m the manager. Words exactly as Sam's brief (notes' checklist rows 17-48).
+_SCRIPT = [
+    ('c1', 'Hey, we heard there was, uh, a robbery.'), ('m', 'Four hours ago.'),
+    ('c2', "That's nuts."), ('c1', 'Tell us about it.'), ('m', "It's the usual guy."),
+    ('c1', 'What guy?'), ('c2', 'Yeah, what guy?'), ('m', 'The one who does this every day.'),
+    ('c1', 'Every day?'), ('c2', 'Wow, that must... suck!'), ('m', 'Yeah. It does.'),
+    ('c1', 'Huge bummer.'), ('c2', "So what's he look like."),
+    ('m', 'Same as last time I called you. Which was yesterday.'),
+    ('c1', 'Yesterday...'), ('c2', 'No... I would recall that...'), ('m', 'And the day before.'),
+    ('c1', 'No way.'), ('m', "Every day for months. Oh look, he's back."),
+    ('c2', 'You got any CCTV of this guy.'), ('m', 'So much.'),
+    ('c1', 'Damn, you should show that to someone.'), ('c2', 'Could help.'), ('c1', 'Help someone find him.'),
+    ('c2', 'Someone should definitely stop this guy.'), ('m', "He's right there."),
+    ('c1', 'Like, right behind us?'), ('c2', "That's crazy."), ('c1', 'So crazy.'),
+    ('c2', 'God, it is a scourge, you know. An absolute scourge.'),
+    ('c1', 'I hate that this is happening to you and I just want you to know that we think it... super sucks.'),
+    ('c2', 'Big sucks.'),
+]
+LINES, _t = [], 0.6
+for _w, _x in _SCRIPT:
+    _d = max(0.8, len(_x.split()) / 2.6)
+    LINES.append(dict(who=_w, text=_x, start=round(_t, 2), end=round(_t + _d, 2)))
+    _t += _d + 0.45
+DUR = round(_t + 1.2, 2)
+# the 19 shots (notes' shot table): a cut every time the other side of the counter speaks; side B (the officers) on
+# the officers' lines, side A (the manager) on hers. Shot n starts 0.2 s before its first line.
+SHOT_VIEW = {}
+SHOTS = []
+for _i, ln in enumerate(LINES):
+    _v = 'side_a' if ln['who'] == 'm' else 'side_b'
+    if not SHOTS or SHOT_VIEW[SHOTS[-1][0]] != _v:
+        _n = str(len(SHOTS) + 1)
+        SHOT_VIEW[_n] = _v
+        _st = 0.0 if not SHOTS else max(0.0, ln['start'] - 0.2)
+        if SHOTS:
+            SHOTS[-1] = (SHOTS[-1][0], SHOTS[-1][1], _st)
+        SHOTS.append((_n, _st, DUR))
+assert len(SHOTS) == 19, len(SHOTS)
+# beats (the board's key moments): "he's back", the robber at the fridge, "He's right there", he stops, he leaves
+T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there': LINES[25]['start'],
+     'crazy': LINES[27]['end'], 'out': LINES[30]['start']}
+SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
+for _n in ('15', '17', '19'):
+    SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
+DOOR = (-1.75, 1.35, 0.0)          # just inside the door, facing out to the street
+
+
+def shot_of(t):
+    return next((s[0] for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1][0])
+
+
+def stand_at(t):
+    """Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+    the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks
+    out of the door during the last lines."""
+    out = {w: STAND[w] for w in ('manager', 'employee', 'officer1', 'officer2')}
+    if t >= T['back']:
+        if t < T['crazy'] + 0.6:
+            out['robber'] = STAND['robber']
+        else:
+            u = min(1.0, (t - T['crazy'] - 0.6) / 4.0)
+            (x0, d0, _), (x1, d1, f1) = STAND['robber'], DOOR
+            if u < 1.0:
+                out['robber'] = (x0 + (x1 - x0) * u, d0 + (d1 - d0) * u, f1)
+    return out
+
+
+def picture(t):
+    """The frame at t without captions: the shot's view with whoever is in it."""
+    view = SHOT_VIEW[shot_of(t)]
+    return frame(view, {w: p for w, p in stand_at(t).items() if w in IN_VIEW[view]})
+
+
+def stills(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    out = []
+    for v in IN_VIEW:
+        p = os.path.join(out_dir, f'still-{v}.jpg')
+        frame(v).save(p, quality=88)
+        out.append(p)
+        print(p)
+    return out
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['stills']:
+        stills(sys.argv[2])
+    else:
+        print(__doc__)

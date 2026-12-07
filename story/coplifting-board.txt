@@ -1,0 +1,135 @@
+# Coplifting: the shot board's rows (rough.py board). Cameras: story/coplifting-places.txt (side_a, side_b); shot table: notes/coplifting.md.
+# Camera A is drawn from where the officers stand (a clean single on the manager, the staging pick Sam said yes to), so they are not in it.
+shot 1
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Hey, we heard there was, uh, a robbery.")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 2
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("Four hours ago.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 3
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 2 ("That's nuts."); officer 1 ("Tell us about it.")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 4
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("It's the usual guy.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 5
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("What guy?"); officer 2 ("Yeah, what guy?")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 6
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("The one who does this every day.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 7
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Every day?"); officer 2 ("Wow, that must... suck!")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 8
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("Yeah. It does.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 9
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Huge bummer."); officer 2 ("So what's he look like.")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 10
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("Same as last time I called you. Which was yesterday.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 11
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Yesterday..."); officer 2 ("No... I would recall that...")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 12
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("And the day before.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 13
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("No way.")
+focus: the two officers' faces, the speaker's mouth; their empty, evasive looks
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 14
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("Every day for months. Oh look, he's back.")
+focus: the manager's eyes drifting past the officers to the fridge on "Oh look, he's back"
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 15
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 2 ("You got any CCTV of this guy.")
+focus: the officers' faces, and behind them on the right the robber filling his bag at the fridge
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 16
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("So much.")
+focus: the manager's face, flat and tired, eyes on the officers (just right of the lens)
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 17
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Damn, you should show that to someone."); officer 2 ("Could help."); officer 1 ("Help someone find him."); officer 2 ("Someone should definitely stop this guy.")
+focus: the officers' faces, and behind them on the right the robber filling his bag at the fridge
+next focus: the manager's face
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 18
+camera: counter side, straight on at the counter (Sam's locked camera A): the manager waist up behind the till, the employee working behind her
+lead: the manager ("He's right there.")
+focus: the manager's flat stare past the officers at the robber: "He's right there"
+next focus: the officers' faces
+match: she looks just right of the lens, where the officers stand; they look just left of it
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)
+shot 19
+camera: seating side, straight out from behind the counter (Sam's locked camera B): both officers waist up at the counter, the seating, window and door behind
+lead: officer 1 ("Like, right behind us?"); officer 2 ("That's crazy."); officer 1 ("So crazy."); officer 2 ("God, it is a scourge, you know. An absolute scourge."); officer 1 ("I hate that this is happening to you and I just want you to know that we think it... super sucks."); officer 2 ("Big sucks.")
+focus: the officers' faces; the robber stops after "That's crazy" and walks out of the door behind them
+next focus: end of the film
+match: they look just left of the lens, at the manager; the robber stays at the fridge on screen right across the cuts
+choices: none (Sam's shot style: straight on, a cut each time the other side speaks)

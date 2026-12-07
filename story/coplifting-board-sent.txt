@@ -1,0 +1,22 @@
+# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).
+# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); then one line per shot: shot NAME FRAMES-DIGEST CAST
+board shot-board.jpg delivered=1796656357 drawn=1796656336 commit=bfb1f9ac0 moves=0 (07 Dec 15:12)
+shot 1 c86308bb24 officer1,officer2
+shot 2 6d68642c65 manager
+shot 3 c86308bb24 officer1,officer2
+shot 4 6d68642c65 manager
+shot 5 c86308bb24 officer1,officer2
+shot 6 6d68642c65 manager
+shot 7 c86308bb24 officer1,officer2
+shot 8 6d68642c65 manager
+shot 9 c86308bb24 officer1,officer2
+shot 10 6d68642c65 manager
+shot 11 c86308bb24 officer1,officer2
+shot 12 6d68642c65 manager
+shot 13 c86308bb24 officer1,officer2
+shot 14 ee057c92a4 manager
+shot 15 9443fe9bea officer1,officer2,robber
+shot 16 ee057c92a4 manager
+shot 17 9443fe9bea officer1,officer2,robber
+shot 18 ee057c92a4 manager
+shot 19 b5ef97bc0d officer1,officer2,robber

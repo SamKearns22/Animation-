@@ -446,40 +446,47 @@ def _behind(a, b, o):
                 votes.add(1)
             elif o[k] < a1 + 1e-3:
                 votes.add(-1)
-        elif b1 <= a0 + 1e-3:
-            if o[k] > a0 - 1e-3:
-                votes.add(-1)
+            else:
+                return 0                         # Coplifting chat 5: the lens inside the gap: every ray to a goes one
+        elif b1 <= a0 + 1e-3:                    # way, every ray to b the other, so they never overlap on screen and
+            if o[k] > a0 - 1e-3:                 # must not vote on another axis (a chair -> ceiling dome -> side wall
+                votes.add(-1)                    # chain painted the seating wall over the chairs in camera B)
             elif o[k] < b1 + 1e-3:
                 votes.add(1)
+            else:
+                return 0
     return votes.pop() if len(votes) == 1 else 0
 
 
-def turned_order(ps):
+def turned_order(ps, actors=()):
     """Patriot 5, 28 Nov (Sam: "Why is the prison on stilts", note 17): on an angled camera a piece's plan depth says
     nothing about its distance from the lens, so a hand order in the set file was the only fix. Shared since chat 14:
     the turned pieces with a depth are put far to near by the planes that part their boxes (the lens on one side of a
     plane sees what is on that side in front); boxes no plane parts (a window in its wall, a room round its contents)
     keep the file's order. [(key, piece)] in painting order, the keys camera depths falling far to near, so a film's
     actors slot in by their own depth. Pieces not turned, or with no depth, are not passed in."""
-    n = len(ps)
-    if n == 0:
+    # actors (Coplifting chat 5): [(plan box, tag)] sorted WITH the pieces by the same tests (a person is a box too);
+    # then the answer is [('piece', p) or ('actor', tag)] in painting order.
+    n = len(ps) + len(actors)
+    if not ps:
         return []
     o = None
-    boxes = [_box3(p) for p in ps]
+    boxes = [_box3(p) for p in ps] + [b for b, _ in actors]
+    kinds = [p.it['kind'] for p in ps] + ['actor'] * len(actors)
     o = (ps[0].cam_at[0], ps[0].cam_at[2], ps[0].cam_at[1])          # x, z (height), d: the boxes' own axes
-    dist = [ps[i].cam_d(0.5 * (b[0] + b[1]), 0.5 * (b[4] + b[5])) for i, b in enumerate(boxes)]
+    dist = [ps[0].cam_d(0.5 * (b[0] + b[1]), 0.5 * (b[4] + b[5])) for i, b in enumerate(boxes)]
     after = [set() for _ in range(n)]                                  # i -> pieces painted after i
     need = [0] * n
     for i in range(n):
         for j in range(i + 1, n):
             s = _behind(boxes[i], boxes[j], o)
-            ri, rj = ps[i].it['kind'] in _ROOMS, ps[j].it['kind'] in _ROOMS
+            ri, rj = kinds[i] in _ROOMS, kinds[j] in _ROOMS
             if ri != rj and _inside(boxes[j] if ri else boxes[i], boxes[i] if ri else boxes[j]):
                 s = 1 if ri else -1                    # Coplifting chat 4: a room before what stands in it (a sign
-            oi, oj = ps[i].it['kind'] in _OPENINGS, ps[j].it['kind'] in _OPENINGS
+            oi, oj = kinds[i] in _OPENINGS, kinds[j] in _OPENINGS
             if oi != oj and not _apart(boxes[i], boxes[j], 0.01):
                 s = 1 if oj else -1                                    # an opening over the wall it is cut in
-            if s == 0 and ps[i].it['kind'] not in ('plan room', 'room') and ps[j].it['kind'] not in ('plan room', 'room'):
+            if s == 0 and kinds[i] not in ('plan room', 'room') and kinds[j] not in ('plan room', 'room'):
                 if _apart(boxes[i], boxes[j]):
                     continue                                           # parted, but neither can cover the other
             a, b = (i, j) if s >= 0 else (j, i)                        # no plane: the file's order
@@ -494,14 +501,25 @@ def turned_order(ps):
         for b in after[i]:
             need[b] -= 1
         out.append(i)
+    if actors:
+        return [('piece', ps[i]) if i < len(ps) else ('actor', actors[i - len(ps)][1]) for i in out]
+    # Coplifting chat 5: a piece round the lens (the room, a floor or ceiling, a side wall running past it) or wholly
+    # behind it has no distance an actor can stand in front of or behind: it keeps the key so far. Before, the shop's
+    # room (its middle 0.3 m from camera A) made every later piece "nearer" than the manager, painting her over.
+    def near_far(b):
+        ds = [ps[0].cam_d(x, d) for x in (b[0], b[1]) for d in (b[4], b[5])]
+        return min(ds), max(ds)
     keys, k = [], float('inf')
     for i in out:
-        k = min(k, dist[i])
+        lo, hi = near_far(boxes[i])
+        if hi > 0.05 and not (lo <= 0.3 and ps[i].it['kind'] in _ROOMS | _SURFACES):
+            k = min(k, dist[i])
         keys.append(k)
     return [(keys[q], ps[i]) for q, i in enumerate(out)]
 
 
 _ROOMS = {'plan room', 'room'}
+_SURFACES = {'floor tiles', 'slats', 'floor', 'carpet', 'ceiling'}     # laid across a room: the lens can stand over them
 
 
 def _inside(a, b, tol=1e-3):
@@ -578,9 +596,13 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
                             [p for p in ps if depth_of(p.it) is None or 'layer' in p.it['raw']])
     deep, rest = _SORTED[key]
     todo = [(d, 0, k, ('piece', p)) for k, (d, p) in enumerate(deep)]
-    todo += [(d, 1, k, ('actor', fn)) for k, (d, fn) in enumerate(actors)]
+    if actors and all(getattr(p, 'turned', False) for _, p in deep) and 'facing' in v['camera']:
+        order = _slot_actors(deep, actors)            # Coplifting chat 5: a turned camera's people slotted in by count
+    else:
+        todo += [(a[0], 1, k, ('actor', a[1])) for k, a in enumerate(actors)]
+        order = [q[3] for q in sorted(todo, key=lambda q: (-q[0], q[1], q[2]))]
     cover.view(v)
-    for d, _, _, (what, it) in sorted(todo, key=lambda q: (-q[0], q[1], q[2])):
+    for what, it in order:
         if what == 'piece':
             it.args['feed'] = feed
             it.args['through'] = beyond
@@ -594,6 +616,31 @@ def paint_with(img, desc, view, cam, t, actors, layers=('back', 'mid'), feed=Non
         with cover.piece(img, p):
             p.draw(img, cam, t)
 
+
+def _slot_actors(deep, actors):
+    """Coplifting chat 5: a turned camera's people painted in among its pieces. Actors given a plan box, (depth,
+    draw, (x0, x1, z0, z1, d0, d1)), are sorted WITH the pieces (turned_order: a person is a box, ordered by the same
+    plane test). An actor with no box goes where the fewest pieces are wrongly placed by depth (a running depth key
+    had put the back wall over the manager)."""
+    ps = [p for _, p in deep]
+    boxed = [(a[2], (a[0], a[1])) for a in actors if len(a) > 2]
+    order = turned_order(ps, boxed) if boxed else [('piece', p) for p in ps]
+    order = [('actor', a[1]) if w == 'actor' else (w, a) for w, a in order]
+
+    def span(p):
+        b = _box3(p)
+        ds = [p.cam_d(x, d) for x in (b[0], b[1]) for d in (b[4], b[5])]
+        return min(ds), max(ds)
+    for a in actors:
+        if len(a) > 2:
+            continue
+        d, fn = a[0], a[1]
+        sp = [span(it) if w == 'piece' else (0.0, 0.0) for w, it in order]
+        wrong = lambda i: (sum(1 for lo, hi in sp[:i] if 0.05 < hi < d - 0.02)        # noqa: E731
+                           + sum(1 for lo, hi in sp[i:] if lo > d + 0.02))
+        i = min(range(len(order) + 1), key=lambda i: (wrong(i), -i))
+        order.insert(i, ('actor', fn))
+    return order
 
 def install(desc, film_sets):
     """The film's BACK, MID and FRONT tables (the painters it calls) filled from the description."""

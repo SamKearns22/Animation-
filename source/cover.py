@@ -269,7 +269,10 @@ def piece(img, p):
     if box3 is not None:                                    # chat 17: the lens's depths of its corners (a long wall
         try:                                                # seen side-on runs from near to far, never one depth)
             ds = [p.cam_d(x, d) for x in (p.x0, p.x1) for d in box3['box'][4:]]
-            rng = (min(min(ds), rng[0]), max(max(ds), rng[1]))   # (never narrower than the plan's own range)
+            if p.cam_at[:2] != (0.0, 0.0) and max(ds) > 0.05:  # Coplifting chat 5: a lens moved onto the plan (at X D):
+                rng = (max(0.05, min(ds)), max(ds))              # plan depths are not distances from it (the shop's
+            else:                                                # wall slats read "1.00 m away" from camera B, 6 m off)
+                rng = (min(min(ds), rng[0]), max(max(ds), rng[1]))   # (never narrower than the plan's own range)
         except Exception:
             pass
     _add(img, _diff(before, img), name=p.it.get('name') or p.it['kind'], owner=p.it.get('name') or p.it['kind'],
@@ -503,6 +506,10 @@ def _excused(near, far):
 
 ROOMS = {'plan room', 'room'}
 OPENINGS = {'grated window', 'window', 'barred window', 'street window', 'arched window', 'door', 'double doors'}
+# Coplifting chat 5: glass-fronted pieces a person stands behind and shows through (the bake cases' clear sliding doors
+# read as the person "drawn over" the case). Their painting order against people is set by places.turned_order's
+# boxes, the same plane test as every piece, so only the see-through is excused here.
+GLAZED = {'display counter', 'holding oven', 'chiller'}
 
 
 def _hit(b3, X, Y):
@@ -679,7 +686,8 @@ def faults(items, frame, allowed=lambda a, b: False):
             if bool(a.get('box3')) != bool(b.get('box3')):      # chat 17: an angled piece against someone: its depth
                 pc_, ot = (a, b) if a.get('box3') else (b, a)    # where they overlap, along the lens's line
                 if ot.get('kind') == 'person' and not ot.get('through') and not (    # people in the open only
-                        pc_['box3']['opening'] or pc_.get('kind') in ROOMS or _excused(pc_, ot) or allowed(pc_, ot)):
+                        pc_['box3']['opening'] or pc_.get('kind') in ROOMS | GLAZED or _excused(pc_, ot)
+                        or allowed(pc_, ot)):
                     n = _ray_over(pc_, ot, frame, holes)
                     if n >= MIN_PX:
                         out.append((ot, pc_, n))
