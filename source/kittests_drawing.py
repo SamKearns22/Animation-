@@ -127,13 +127,14 @@ def pose_gallery():
     """Rule 42: every gallery pose passes the hand check from every view except those its AVOID lists. A view avoided
     because it was SEEN wrong on the sheet (no check catches it yet, the reason says "seen on the sheet") need not
     fail the hand check; every other avoided view must still fail it (else the kit got better: free the view)."""
+    import body as B
     import posegallery as PG
-    argv = sys.argv
+    argv, ss = sys.argv, B.SS
     sys.argv = ['posegallery', os.path.join(HERE, 'data', 'pose-gallery.jpg')]
     try:
         bad = PG.main()
     finally:
-        sys.argv = argv
+        sys.argv, B.SS = argv, ss                   # 7 Dec: the gallery sets B.SS = 1; later tests drew at the wrong size
     want = {n: {k for k, why in v.items() if 'seen on the sheet' not in why} for n, v in PG.AVOID.items()}
     want = {n: v for n, v in want.items() if v}
     got = {n: v for n, v in PG.results.items() if v}
@@ -896,6 +897,7 @@ def far_shoulder_one_line_weight():
     import views as V
     P = people.load('disgraced')
     people.install(P)
+    B.SS = 2                                        # measured at the normal size, whatever ran before (7 Dec)
     sp = dict(P['huw'], one_line=True)
 
     def thick(a, box):
@@ -932,6 +934,7 @@ def open_collar_from_the_side():
     import views as V
     P = people.load('disgraced')
     people.install(P)
+    B.SS = 2                                        # measured at the normal size, whatever ran before (7 Dec)
 
     def pieces(on):
         sp = dict(P['huw'], one_line=on)
