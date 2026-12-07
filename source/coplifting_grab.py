@@ -31,7 +31,9 @@ CYCLE = 1.7                # seconds a grab takes, reach to the next reach
 PHASES = (0.5, 0.68, 1.2, 1.38)   # the hand on the product, leaving it with it, at the bag, back on its way
 FILL0, FILL_STEP = 0.2, 0.08      # the bag's fill when he comes in (a few things already), and per product
 BAG_HAND = (-80.0, 330.0, 95.0)   # his left fist, torso frame (x across, y down, z forward): the bag up in front
-DROP = (-45.0, 420.0, 125.0)      # his right fist over the bag's open mouth, between the handles
+DROP = (-45.0, 370.0, 135.0)      # his right fist over the bag's open mouth: the product shows going in over the rim
+BAG_SIDE = (-95.0, 400.0, 0.0)    # the bag hand when he bends: down at his side, clear of the low shelf
+                                  # (critique r1: the bag hid the salad and his hand on it)
 
 
 def _ease(u):
@@ -89,6 +91,14 @@ def hand_target(state):
     return 'item', 0.0
 
 
+def bag_hand(state):
+    """His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf."""
+    i = state['i']
+    full = GRABS[i][1] if i is not None else 0
+    w = state['lean'] / full if full else 0.0
+    return tuple(a + (b - a) * w for a, b in zip(BAG_HAND, BAG_SIDE))
+
+
 def card_prop(kind_, idx, side='R'):
     """The product he carries, in his fist (its middle in the hand): the chiller's own front-on picture of it."""
     import places_shop as S
@@ -113,7 +123,9 @@ def rehearse(out, t0=47.3, t1=50.8, frames=None):
     import subprocess
     import coplifting as C
     import house_look
+    import humancheck as HC
     import touching as TC
+    hc = HC.Writer(os.path.basename(out))           # the body check, every person, every drawing
     frames = frames or os.path.splitext(out)[0] + '-frames'
     os.makedirs(frames, exist_ok=True)
     box = (830 - 203, 960 - 360, 830 + 202, 960 + 360)            # 405 x 720 round him: 9 x 16
@@ -121,7 +133,9 @@ def rehearse(out, t0=47.3, t1=50.8, frames=None):
     for n in range(n0, n1):
         t = n / 12
         C.GRAB_TOUCH.clear()
+        HC.frame_begin()
         im = C.picture(t)
+        hc.frame(t, HC.frame_end(t))
         im.save(os.path.join(frames, f'f{n:05d}.png'))
         if t in C.GRAB_TOUCH:
             TC.log(frames, t, C.GRAB_TOUCH[t][0], 'the robber on a product')
@@ -129,6 +143,8 @@ def rehearse(out, t0=47.3, t1=50.8, frames=None):
         look.save(os.path.join(frames, f'c{n - n0:05d}.jpg'), quality=92)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '12', '-i', os.path.join(frames, 'c%05d.jpg'),
                     '-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out], check=True)
+    notes = os.path.join(HERE, '..', 'notes', 'coplifting.md')
+    hc.finish(out, notes=open(notes).read())
     return out
 
 

@@ -153,7 +153,7 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     if not T['grab'] <= t < T['crazy']:
         return sp, j, None
     j['lean'] = st['lean']
-    V.arm_to(j, 'L', _GR.BAG_HAND, 'down', 'fist')
+    V.arm_to(j, 'L', _GR.bag_hand(st), 'down', 'fist')
     where, amount = _GR.hand_target(st)
     placed = _TC.Placed(sx, sole_y, k, yaw, lean=st['lean'], name='the robber')
     touch = None

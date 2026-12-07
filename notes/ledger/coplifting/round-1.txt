@@ -70,3 +70,38 @@ Missed or wrong: I read the logo as "gr egs" when it is "greggs". I did not name
 
 critique, pass 2: faults fixed as one list: bag handles now show between fist and rim (longer drop); the bag fuller, food higher over the rim
 
+== critique, round 1 pass 1 (2026-12-07): 9 fault(s), 3 can't tell
+-- look.md --
+1: Bearded officer's cropped shoulder in foreground; grey-haired man in black stands by shelves holding green bag.
+2: Grey-haired man reaches up toward top shelf; officer in foreground unaware, cropped "CE" vest.
+3: Grey-haired man holds a red bottle by the shelf; green bag in other hand.
+4: Man hunches down, tucking something into green bag, face turned away; officer still foreground.
+5: Man stands upright again, green bag full, looking sideways; officer unmoving in foreground.
+6: Two police officers in yellow vests behind counter, bakery goods, "GREGGS" sign, tiny man far back.
+-- result.md --
+## Faults
+FAULT A1 P2 [1]: robber's far arm hangs down; no reach for a drink. The bag is held low at the hip, not held up. Beat not shown.
+FAULT P1 [1-5]: officer's ball hand floats just above the counter rail with a gap; it does not rest on it.
+FAULT P3 P5 [2]: reaching arm is one long straight thin stick from the shoulder, no elbow bend. Hand sits on the fridge canopy edge, not closed on a bottle.
+FAULT A1 O3 [4, 5]: no salad box is visible in his hand or in the bag. Panel 5 shows nothing being dropped in. The beat reads as bending only.
+FAULT P1 [3]: red bottle is held up at shoulder height beside the shelf, not carried down to the bag. Hand and bottle gap unclear.
+FAULT P7 [1-3, 5]: only one thin grey leg and one shoe show under the bag. Legs look unequal and weightless.
+FAULT P7 P8 [4]: bent from the hips, but legs and feet are lost behind the bag. The bend reads as a lean, head near the shelf edge.
+FAULT O4 A1 [6]: robber is a tiny figure at the far edge, barely readable at phone size. His action cannot be seen.
+FAULT O5 [1-5]: green bag hangs without a clear hand on its handles. It overlaps his legs and floats.
+CAN'T TELL P14 [1-5]: eyes are a few pixels at this size. A full-size face crop would show it.
+CAN'T TELL P4 [1-6]: no reference beside any panel. A cast-sheet tile for each person would show it.
+CAN'T TELL A4 [1-6]: no Hook Text frame supplied. A frame with the Hook Text box and TikTok buttons would show it.
+CAN'T TELL P12 [6]: officers' mouths are too small to judge. A full-size crop would show it.
+
+## Checked
+1-6 (all lines answered; the ones above are the ones that failed or could not be seen)
+
+## Cold look
+look.md for panel 1 said "stands by shelves", which missed that he is not reaching. For panel 4 I wrote "tucking something into bag". That named an action the picture does not show, and no salad box was seen. For panel 5 I wrote "bag full", which is not shown either. For panel 3 I did not say the bottle is held high. Panels 2 and 6 were named correctly. Panel 6 gave the officers, the counter and the sign.
+
+## Not on the list
+1. Foreground officer is cropped so hard that only "CE" of the vest word shows; his face is off frame. Suggested line: the main foreground person keeps enough face or word to be named.
+2. Robber's legs and clothing are dull grey against a grey floor and fridge. Suggested line: the main actor stands out in colour from the set behind him.
+3. Officer's arm is a huge black shape that dominates panels 1-5. Suggested line: a foreground arm is not larger than the action behind it.
+
