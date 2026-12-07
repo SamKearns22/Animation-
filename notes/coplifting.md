@@ -180,4 +180,4 @@ Acting notes sent to Sam: 07 Dec
 
 (Sam's answers to the plan, 07 Dec: moved to notes/archive/coplifting-notes.md in chat 5.)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 16.22% of a week (2026-12-07)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 18.9% of a week (2026-12-07)
