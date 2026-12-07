@@ -372,13 +372,44 @@ def _round_rect(u0, v0, u1, v1, r, n=4):
     return pts
 
 
+def _hull(pts):
+    """The convex hull of 2D points (the outline of a solid seen from anywhere: its foot and top together)."""
+    pts = sorted(set((round(x, 3), round(y, 3)) for x, y in pts))
+    if len(pts) < 3:
+        return pts
+
+    def half(ps):
+        out = []
+        for q in ps:
+            while len(out) >= 2 and ((out[-1][0] - out[-2][0]) * (q[1] - out[-2][1])
+                                     - (out[-1][1] - out[-2][1]) * (q[0] - out[-2][0])) <= 0:
+                out.pop()
+            out.append(q)
+        return out
+    lo, hi = half(pts), half(pts[::-1])
+    return lo[:-1] + hi[:-1]
+
+
 def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
     """One bake on a tray: its golden side, its rounded top, and its marks (a roll's scores, a ring's hole, a yum
     yum's twist, a bake's pastry lines)."""
     r = min(w, dv) * (0.5 if shape in ('ring', 'disc') else 0.3)
     outline = _round_rect(u, v, u + w, v + dv, r)
-    F.poly(p, [(a, b, z) for a, b in outline], dk(col, 0.85), INK, 0.9)              # the foot (its side seen below)
-    F.poly(p, [(a, b, z + ht) for a, b in outline], top, INK, 0.9)
+    # ONE solid (Sam, 7 Dec: "pink and brown separate circles?"): the foot and the top outlines were drawn as two
+    # shapes, which part when seen from above at an angle; the bake is now the hull of both (its side, golden), its
+    # top laid on it, so a doughnut is one cake with icing on, never two discs.
+    pc = F.pc
+    qa = pc.poly3([F.W(a_, b_, z) for a_, b_ in outline])
+    qb = pc.poly3([F.W(a_, b_, z + ht) for a_, b_ in outline])
+    if not qa or not qb:
+        return
+    p.poly(_hull(qa + qb), dk(col, 0.82), INK, 0.9)
+    if shape == 'ring':                                # dough top, then the icing ring inset on it
+        p.poly(qb, col, None, 0.9)
+        ice = _round_rect(u + w * 0.08, v + dv * 0.08, u + w * 0.92, v + dv * 0.92, min(w, dv) * 0.42)
+        F.poly(p, [(a_, b_, z + ht + 0.002) for a_, b_ in ice], top, INK, 0.7)
+    else:
+        p.poly(qb, top, None, 0.9)
     if shape == 'roll':                                # the sausage showing at each end (what names it)
         for (ua, ub) in ((u - 0.001, u + 0.022), (u + w - 0.022, u + w + 0.001)):
             meat = _round_rect(ua, v + dv * 0.22, ub, v + dv * 0.78, 0.008, 2)
@@ -585,6 +616,10 @@ def menu_screen(p, img, cam, a, t):
     if a['word']:
         _text(img, cam, pc, F, a['word'], L * 0.76, v - 0.001, z1 - H * 0.22, L * 0.38, a['accent'])
     pu, pz = L * 0.76, z0 + H * 0.33
+    F.poly(p, [(pu - 0.16, v - 0.0015, z0 + 0.05), (pu + 0.16, v - 0.0015, z0 + 0.05), (pu + 0.16, v - 0.0015, pz + 0.14),
+               (pu - 0.16, v - 0.0015, pz + 0.14)], (120, 80, 52), None, 1)      # the photo's warm table behind the food
+    F.poly(p, [(pu - 0.16, v - 0.0016, z0 + 0.05), (pu + 0.16, v - 0.0016, z0 + 0.05), (pu + 0.16, v - 0.0016, z0 + 0.1),
+               (pu - 0.16, v - 0.0016, z0 + 0.1)], (156, 110, 72), None, 1)
     if a['picture'] == 'cup':
         F.poly(p, [(pu - 0.06, v - 0.002, pz - 0.1), (pu + 0.06, v - 0.002, pz - 0.1), (pu + 0.08, v - 0.002, pz + 0.1),
                    (pu - 0.08, v - 0.002, pz + 0.1)], (246, 244, 238), INK, 1.0)
@@ -743,48 +778,61 @@ def chiller(p, img, cam, a, t):
 
 
 def _product(p, F, kind_, u0, u1, v0, V, z, idx):
+    """One product as a flat picture standing on its shelf and turned to face the lens (Sam, 7 Dec: "drawn in a 2D way
+    that works for this perspective (currently we see wafer thin waters)"): its true width and height at its
+    distance, so a bottle seen from the fridge's side is still a whole bottle, the row overlapping like real stock.
+    A second one stands behind each (drawn first)."""
+    pc = F.pc
+    for dv in (0.14, 0.0):
+        x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
+        cd = pc.cam_d(x, d)
+        if cd < 0.2:
+            continue
+        X, Y = pc.P(x, zz, d)
+        k = pc.L.ppm(cd) / pc.k                        # local units per metre at this distance
+        _card(p, kind_, X, Y, k, idx + (7 if dv else 0))
+
+
+def _card(p, kind_, X, Y, k, idx):
+    """The product's front-on picture, its foot's middle at (X, Y), k units a metre."""
     rnd = random.Random(idx * 31 + 7)
-    w = u1 - u0
+
+    def R(x0, y0, x1, y1):                             # a rectangle in metres from the foot's middle (y up)
+        return [(X + x0 * k, Y - y0 * k), (X + x1 * k, Y - y0 * k), (X + x1 * k, Y - y1 * k), (X + x0 * k, Y - y1 * k)]
     if kind_ in ('drink', 'water'):
-        c = DRINK_COLOURS[idx % len(DRINK_COLOURS)] if kind_ == 'drink' else (200, 226, 244)
-        h = 0.24 if kind_ == 'drink' else 0.26
-        for dv in (0.12, 0.0):                         # a second bottle behind each
-            F.poly(p, [(u0 + 0.01, v0 + dv, z), (u1 - 0.01, v0 + dv, z), (u1 - 0.01, v0 + dv, z + h * 0.72),
-                       (u0 + w * 0.65, v0 + dv, z + h * 0.85), (u0 + w * 0.65, v0 + dv, z + h),
-                       (u0 + w * 0.35, v0 + dv, z + h), (u0 + w * 0.35, v0 + dv, z + h * 0.85),
-                       (u0 + 0.01, v0 + dv, z + h * 0.72)], c, INK, 1.0)
-            F.poly(p, [(u0 + 0.01, v0 + dv - 0.001, z + h * 0.3), (u1 - 0.01, v0 + dv - 0.001, z + h * 0.3),
-                       (u1 - 0.01, v0 + dv - 0.001, z + h * 0.52), (u0 + 0.01, v0 + dv - 0.001, z + h * 0.52)],
-                   (250, 250, 246) if kind_ == 'drink' else GREGGS_BLUE, INK, 0.6)
-            F.poly(p, [(u0 + w * 0.35, v0 + dv - 0.001, z + h * 0.94), (u0 + w * 0.65, v0 + dv - 0.001, z + h * 0.94),
-                       (u0 + w * 0.65, v0 + dv - 0.001, z + h), (u0 + w * 0.35, v0 + dv - 0.001, z + h)],
-                   (230, 230, 226) if kind_ == 'water' else dk(c, 0.7), INK, 0.8)
-    elif kind_ == 'sandwich':                          # a wedge pack standing on its back edge, the label up front
-        h = 0.15
-        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0 + 0.08, z + h), (u0, v0 + 0.08, z + h)], (232, 240, 236), INK, 1.0)
-        F.poly(p, [(u0 + 0.015, v0 + 0.015, z + 0.03), (u1 - 0.015, v0 + 0.015, z + 0.03),
-                   (u1 - 0.015, v0 + 0.05, z + 0.1), (u0 + 0.015, v0 + 0.05, z + 0.1)],
-               [(236, 210, 150), (210, 120, 80), (140, 180, 90)][idx % 3], INK, 0.8)
-        F.poly(p, [(u0 + 0.01, v0 + 0.06, z + 0.115), (u1 - 0.01, v0 + 0.06, z + 0.115),
-                   (u1 - 0.01, v0 + 0.07, z + 0.135), (u0 + 0.01, v0 + 0.07, z + 0.135)], GREGGS_BLUE, None, 1)
-    elif kind_ == 'baguette':                          # a baguette in a paper bag, standing, its crust peeping out
-        h = 0.27
-        F.poly(p, [(u0 + 0.02, v0 + 0.02, z + h - 0.05), (u1 - 0.02, v0 + 0.02, z + h - 0.05),
-                   (u1 - 0.03, v0 + 0.02, z + h + 0.02), (u0 + 0.03, v0 + 0.02, z + h + 0.02)], (210, 150, 80), INK, 1.0)
-        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0, z + h - 0.03), (u0, v0, z + h - 0.03)], (236, 226, 200), INK, 1.0)
-        F.poly(p, [(u0 + 0.015, v0 - 0.001, z + h * 0.4), (u1 - 0.015, v0 - 0.001, z + h * 0.4),
-                   (u1 - 0.015, v0 - 0.001, z + h * 0.5), (u0 + 0.015, v0 - 0.001, z + h * 0.5)], GREGGS_BLUE, None, 1)
-    else:                                              # a salad box: a clear tub, greens and tomato inside, blue lid
-        h = 0.1
-        F.poly(p, [(u0, v0, z), (u1, v0, z), (u1, v0, z + h), (u0, v0, z + h)], (210, 232, 214), INK, 1.0)
-        for j in range(4):
-            uu = u0 + 0.015 + j * (w - 0.03) / 4
-            c = (90, 160, 70) if j % 2 == 0 else (210, 60, 50)
-            F.poly(p, [(uu, v0 - 0.001, z + 0.02), (uu + (w - 0.03) / 4 - 0.008, v0 - 0.001, z + 0.02),
-                       (uu + (w - 0.03) / 4 - 0.008, v0 - 0.001, z + 0.065 + rnd.uniform(0, 0.015)),
-                       (uu, v0 - 0.001, z + 0.06)], c, None, 1)
-        F.poly(p, [(u0 - 0.005, v0, z + h), (u1 + 0.005, v0, z + h), (u1 + 0.005, v0 + 0.12, z + h),
-                   (u0 - 0.005, v0 + 0.12, z + h)], (70, 120, 180), INK, 1.0)
+        w, h = 0.07, (0.24 if kind_ == 'drink' else 0.26)
+        c = DRINK_COLOURS[idx % len(DRINK_COLOURS)] if kind_ == 'drink' else (196, 226, 246)
+        body = [(X - w / 2 * k, Y), (X + w / 2 * k, Y), (X + w / 2 * k, Y - h * 0.68 * k), (X + w * 0.18 * k, Y - h * 0.84 * k),
+                (X + w * 0.18 * k, Y - h * 0.95 * k), (X - w * 0.18 * k, Y - h * 0.95 * k), (X - w * 0.18 * k, Y - h * 0.84 * k),
+                (X - w / 2 * k, Y - h * 0.68 * k)]
+        p.poly(body, c, INK, 1.0)
+        p.poly(R(-w / 2, h * 0.3, w / 2, h * 0.55), (250, 250, 246) if kind_ == 'drink' else GREGGS_BLUE, INK, 0.7)
+        p.poly(R(-w * 0.2, h * 0.94, w * 0.2, h), (240, 240, 236) if kind_ == 'water' else dk(c, 0.65), INK, 0.8)
+        if kind_ == 'water':
+            p.poly(R(-w * 0.32, h * 0.08, -w * 0.18, h * 0.6), (236, 246, 252), None, 1)
+    elif kind_ == 'sandwich':                          # a wedge pack on its end: the triangle of bread and filling
+        w, h = 0.12, 0.13
+        p.poly([(X - w / 2 * k, Y), (X + w / 2 * k, Y), (X + w / 2 * k, Y - h * k)], (238, 222, 184), INK, 1.0)
+        fill = [(236, 200, 110), (206, 110, 80), (120, 170, 80)][idx % 3]
+        p.poly([(X - w * 0.18 * k, Y - 0.012 * k), (X + w * 0.38 * k, Y - 0.012 * k), (X + w * 0.38 * k, Y - h * 0.68 * k)],
+               fill, None, 1)
+        p.poly([(X - w / 2 * k, Y), (X + w / 2 * k, Y), (X + w / 2 * k, Y - h * k)], None, (120, 140, 150), 1.2)
+        p.poly(R(-w / 2, 0.0, w / 2, 0.025), GREGGS_BLUE, INK, 0.8)
+    elif kind_ == 'baguette':                          # a paper bag standing up, the loaf's end out of the top
+        w, h = 0.08, 0.27
+        p.poly([(X - w * 0.25 * k, Y - (h - 0.03) * k), (X + w * 0.3 * k, Y - (h - 0.03) * k),
+                (X + w * 0.22 * k, Y - (h + 0.05) * k), (X - w * 0.2 * k, Y - (h + 0.05) * k)], (210, 150, 76), INK, 1.0)
+        p.poly(R(-w / 2, 0.0, w / 2, h - 0.02), (240, 230, 206), INK, 1.0)
+        p.poly(R(-w / 2, h * 0.45, w / 2, h * 0.56), GREGGS_BLUE, None, 1)
+    else:                                              # a salad box: a clear tub of greens and tomato, a blue lid
+        w, h = 0.15, 0.09
+        p.poly([(X - w / 2 * k, Y), (X + w / 2 * k, Y), (X + w * 0.54 * k, Y - h * k), (X - w * 0.54 * k, Y - h * k)],
+               (214, 236, 214), INK, 1.0)
+        for j in range(5):
+            cx = X + (-w * 0.38 + j * w * 0.19) * k
+            cy = Y - (0.03 + rnd.uniform(0, 0.02)) * k
+            p.ell(cx, cy, 0.022 * k, 0.018 * k, (90, 160, 70) if j % 2 == 0 else (210, 60, 50), None, 1)
+        p.poly(R(-w * 0.56, h, w * 0.56, h + 0.018), (70, 120, 180), INK, 1.0)
 
 
 # ================================================================================================ tables and chairs
