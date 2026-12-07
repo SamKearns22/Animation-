@@ -892,6 +892,7 @@ def logo(p, img, cam, a, t):
 
 
 # ================================================================================================ the chiller
+LOAF_GONE = 1000       # chiller `gone`: one loaf out of a baguette basket (_basket), not the whole basket
 CHILLER_SHELVES = [  # (height of the shelf m, what stands on it)
     (0.32, 'water'), (0.64, 'salad'), (0.96, 'baguette'), (1.28, 'sandwich'), (1.6, 'drink')]
 DRINK_COLOURS = [(240, 130, 30), (60, 140, 210), (200, 40, 50), (90, 170, 70), (250, 210, 60), (160, 90, 170)]
@@ -907,6 +908,24 @@ def chiller_items(a_or_piece, face=None):
     for (u0, u1, v0, z, kind_, k) in _chiller_slots(L, V):
         out.append((k, kind_, F.W((u0 + u1) / 2, v0, z + 0.05)))
     return out
+
+
+CARD_H = {'drink': 0.24, 'water': 0.26, 'sandwich': 0.13, 'baguette': 0.27, 'salad': 0.09}   # _card's heights (m)
+LOAF_ROWS = [(0.26, 0.0), (0.16, 0.0), (0.06, 0.0), (0.21, 0.055), (0.11, 0.055)]       # _basket's loaves (dv, dz)
+
+
+def chiller_grip(a_or_piece, g):
+    """Where a hand closes on product g (a chiller index, or LOAF_GONE + basket * 10 + loaf): (kind, plan point
+    (x, z, d)): a bottle, sandwich or salad box at the middle of the front one, a loaf at its middle in the basket."""
+    pc = a_or_piece['piece'] if isinstance(a_or_piece, dict) else a_or_piece
+    a = a_or_piece if isinstance(a_or_piece, dict) else pc.args
+    F, L, V = _frame(a, '+x')
+    slot = (g - LOAF_GONE) // 10 if g >= LOAF_GONE else g
+    u0, u1, v0, z, kind_, _ = next(s for s in _chiller_slots(L, V) if s[5] == slot)
+    if g >= LOAF_GONE:
+        dv, dz = LOAF_ROWS[(g - LOAF_GONE) % 10]
+        return kind_, F.W((u0 + u1) / 2, v0 + dv, z + dz + 0.03)
+    return kind_, F.W((u0 + u1) / 2, v0 + 0.05, z + CARD_H[kind_] * 0.5)
 
 
 def _chiller_slots(L, V):
@@ -969,7 +988,7 @@ def chiller(p, img, cam, a, t):
         row = [s for s in slots if s[3] == zs and s[5] not in gone and a.get('only') in (None, s[4])]
         row.sort(key=lambda s: -F.dist((s[0] + s[1]) / 2, s[2], zs))
         for (u0, u1, v0, z, kk, idx) in row:
-            _product(p, F, kk, u0, u1, v0, V, z, idx)
+            _product(p, F, kk, u0, u1, v0, V, z, idx, gone)
         F.poly(p, [(0, 0.0, zs - 0.035), (L, 0.0, zs - 0.035), (L, 0.0, zs + 0.005), (0, 0.0, zs + 0.005)],
                (244, 244, 240), INK, 1.0)
         for b in range(nb):                            # the price tickets on the strip
@@ -989,14 +1008,14 @@ def chiller(p, img, cam, a, t):
     end_panel(*ends[1])
 
 
-def _product(p, F, kind_, u0, u1, v0, V, z, idx):
+def _product(p, F, kind_, u0, u1, v0, V, z, idx, gone=()):
     """One product as a flat picture standing on its shelf and turned to face the lens (Sam, 7 Dec: "drawn in a 2D way
     that works for this perspective (currently we see wafer thin waters)"): its true width and height at its
     distance, so a bottle seen from the fridge's side is still a whole bottle, the row overlapping like real stock.
     A second one stands behind each (drawn first)."""
     pc = F.pc
     if kind_ == 'baguette':                            # Sam's photo (references/coplifting/bakes/greggs-baguettes-
-        _basket(p, F, u0, u1, v0, z, idx)              # sam.jpg): a wire basket of baguettes lying along the shelf
+        _basket(p, F, u0, u1, v0, z, idx, gone)        # sam.jpg): a wire basket of baguettes lying along the shelf
         return
     for dv in (0.14, 0.0):
         x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
@@ -1047,17 +1066,19 @@ def _baguette(p, pc, F, u0, u1, v, z, idx):
     p.poly(capsule(0.03, 0.97, 0.0, 0.07), None, (170, 186, 196), 0.9)          # the clear film round it
 
 
-def _basket(p, F, u0, u1, v0, z, idx):
+def _basket(p, F, u0, u1, v0, z, idx, gone=()):
     """A wire basket tilted forward on the shelf, a pile of wrapped baguettes in it (three below, two on top, each
-    lying along the shelf), its front wires over them and a dark price tag clipped to its front edge."""
+    lying along the shelf), its front wires over them and a dark price tag clipped to its front edge. A loaf taken
+    one at a time: LOAF_GONE + the basket's index * 10 + the loaf (0-4; 3 and 4 on top) in the chiller's `gone`."""
     wire = (70, 72, 78)
     vb, ht = v0 + 0.32, 0.11
     F.poly(p, [(u0, vb, z), (u1, vb, z), (u1, vb, z + ht + 0.04), (u0, vb, z + ht + 0.04)], None, wire, 1.0)
     for k in range(1, 8):                              # the back and floor wires
         uu = u0 + (u1 - u0) * k / 8
         F.poly(p, [(uu, v0, z + 0.003), (uu, vb, z + 0.003)], None, wire, 0.6)
-    rows = [(0.26, 0.0), (0.16, 0.0), (0.06, 0.0), (0.21, 0.055), (0.11, 0.055)]
-    for j, (dv, dz) in enumerate(rows):                # far rows first, the top pair last
+    for j, (dv, dz) in enumerate(LOAF_ROWS):                # far rows first, the top pair last
+        if LOAF_GONE + idx * 10 + j in gone:
+            continue
         sh = 0.012 * ((j * 7 + idx) % 3)
         _baguette(p, F.pc, F, u0 + 0.015 + sh, u1 - 0.03 + sh, v0 + dv, z + 0.004 + dz, idx * 5 + j)
     for k in range(5):                                 # the front wires

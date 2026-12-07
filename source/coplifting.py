@@ -25,6 +25,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from PIL import Image  # noqa: E402
+import coplifting_grab as _GR  # noqa: E402
+import touching as _TC  # noqa: E402
 
 FILM = 'coplifting'
 NAME = FILM
@@ -101,7 +103,7 @@ def frame(view, stand=None, t=None):
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     L = PL.LevelCam.of(D, view)
-    actors = []
+    actors, touch = [], None
     for who, (x, d, facing) in stand.items():
         cx, cd = cam_xd(view, x, d)
         if cd < 0.4:
@@ -113,6 +115,8 @@ def frame(view, stand=None, t=None):
                 sp, joints, hy = got
         k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole_y = L.p(cx, cd, 0.0)
+        if who == 'robber' and t is not None:
+            sp, joints, touch = robber_pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
         box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
         actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
@@ -120,8 +124,58 @@ def frame(view, stand=None, t=None):
                                                                        head_yaw=hy)), box))
     # a turned camera: every piece and person painted far to near by their distance from THIS lens (places.paint_with;
     # the back/mid/front layers go by plan depth, which says nothing on a turned camera)
+    for v in D['views'].values():                    # the fridge empties as he takes (every view sees the same shelves)
+        for it in v['items']:
+            if it['kind'] == 'chiller':
+                it['raw']['gone'] = _GR.chiller_gone(_GR.at(t, T['grab'], T['crazy'])) if t is not None else ''
     PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'))
+    if touch:                                       # his hand closed on the product: did it land on it? (touching
+        placed, pt = touch                           # tool: a frame whose hand missed is not made)
+        placed.pts = DRAWN['robber']
+        _TC.check_thing(placed, 'R', pt, who='the product he takes')
+        GRAB_TOUCH[t] = (pt, placed)
     return img.convert('RGB')
+
+
+GRAB_TOUCH = {}                                     # t -> (picture point, placed) of each frame his hand is on a product
+
+
+def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
+    """The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
+    product's picture point) while his hand is on it, else None. Before the first grab and after he stops: the bag
+    hanging at his side (its fill so far)."""
+    import coplifting_cast as CAST
+    import places_shop as S
+    V = _setup()['V']
+    sp = dict(sp, **CAST.FACE['robber'])
+    st = _GR.at(t, T['grab'], T['crazy'])
+    j = CAST.pose(sp, st['fill'], 'L', yaw)
+    if not T['grab'] <= t < T['crazy']:
+        return sp, j, None
+    j['lean'] = st['lean']
+    V.arm_to(j, 'L', _GR.BAG_HAND, 'down', 'fist')
+    where, amount = _GR.hand_target(st)
+    placed = _TC.Placed(sx, sole_y, k, yaw, lean=st['lean'], name='the robber')
+    touch = None
+    if where == 'item':
+        g = _GR.GRABS[st['i']][0]
+        piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
+        _, (x, z, d) = S.chiller_grip(piece, g)
+        icx, icd = cam_xd(view, x, d)
+        pt = L.p(icx, icd, z)
+        depth = (cd - icd) / (0.00152 * sp.get('height', 1.75) / 1.75)
+        if amount >= 1.0:
+            _TC.reach(j, 'R', placed, pt, 'fist', 'down', depth)
+            touch = (placed, pt)
+        else:
+            p_item = placed.body(*pt, depth)
+            V.arm_to(j, 'R', tuple(a + (b - a) * amount for a, b in zip(_GR.DROP, p_item)), 'down', 'fist')
+    else:
+        V.arm_to(j, 'R', _GR.DROP, 'down', 'fist')
+    if st['held'] is not None:                     # the product in his fist from the shelf to the bag
+        piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
+        j['props'] = list(j['props']) + [_GR.card_prop(S.chiller_grip(piece, st['held'])[0], st['held'])]
+    return sp, j, touch
 
 
 # ---- the script on stand-in times (about 2.6 words a second, 0.45 s between lines; Sam's takes replace them).
