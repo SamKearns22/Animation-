@@ -69,3 +69,9 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 - **Round 5 (07 Dec), done:** Sam ("Great" on the pastries) then: seating-side bakes in the wrong order (far doughnuts over near ones: rows drawn back to front for the counter side only; a mistake): places_shop._bakes now sorts every bake far to near from the lens; ring holes larger.
 - **Round 6 (07 Dec), done:** Sam "Are those the shapes of donuts?": no, pucks with a dot (a mistake); ring doughnuts are now true shaded rings (places_shop._torus: rounded sides, open hole, pale fryer band, sugar), drawn far to near.
 - **Sam: "Perfect" on the shop (seventh version, 07 Dec).** Sam asked how to get that accuracy first time. Proposed (awaiting his Y): a tool that, for every new prop kind, refuses to draw it without its own reference photo, and draws it alone, close up, from every camera that sees it, beside the photo, before any picture goes to Sam.
+
+
+(Moved in chat 6, 07 Dec)
+## Kit found at the start
+(kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
+- no brief checklist in the notes yet: write it, then `python3 source/kitfilm.py lookups coplifting`

@@ -13,9 +13,6 @@
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log); freeze/huangderful, freeze/dwpd, freeze/patriots5, freeze/patriots5+patriots5-story, freeze/disgraced (finished films kept frozen): not merged, on purpose.
 - **Cost:** chat 4 about 1.9% of a week; chat 5 not recorded; chat 6 about 2.2% (the cost watch's figure; the automatic ledger line said 2.02% mid-chat; the session record gives no dollar figure, so no appcost line). The prop sheet tool is process work, the rest film work.
 
-## Kit found at the start
-(kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
-- no brief checklist in the notes yet: write it, then `python3 source/kitfilm.py lookups coplifting`
 ## The brief as a checklist (CLAUDE.md, 18 Oct): every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word) | done? |
 |---|------|------|
@@ -181,4 +178,4 @@ Acting notes sent to Sam: 07 Dec
 
 (Sam's answers to the plan, 07 Dec: moved to notes/archive/coplifting-notes.md in chat 5.)
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 11.6% of a week (2026-12-07)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 14.02% of a week (2026-12-07)
