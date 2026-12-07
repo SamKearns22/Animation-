@@ -118,20 +118,26 @@ METHODS = [
            "new films judge the arm against the head from the 3D pose itself (views_d.over_head_mask): never a per-shot "
            "'arm_front' setting", 'views_d (arm_depth)', 'an arm fading into the head (The Patriot 5 notes 29, 37, 40)',
            'kittest arm_judged_against_the_head'),
+    Method('hair_tied', 'Hair tied back: a low ponytail, braids up in a bun (any invented or real person)',
+           r'\bponytail|\bbraid|\bbun\b|tied back',
+           "a pulled-back solid cut with hair3d's tail (hidden by the neck and back where they are nearer) or bun (braid "
+           "rows up to it); `hair: pony, C, cut NAME` in the people file; three versions on a practice sheet "
+           "(hairpractice.py) to Sam first. Sam picked pony_low_2 and braid_bun_2 (Coplifting, 7 Dec)",
+           'hair3d.py (CUTS pony_low*, braid_bun*, _tail, _bun, BODY_*); hairpractice.py',
+           'the flat ponytail piece per view (pony_edge), hair drawn over the neck from the front',
+           'kittest tied_hair_solid'),
     Method('staging', 'Staging Sam gave a reference for', r'\breference|\blike in\b|\bas in the\b',
            "stage from Sam's reference first, then fit the shot (Fix the drawing, never the shot)",
            "the plan's staging notes", "two-shot staging that ignored his reference (DWP'd)", ''),
 ]
 
 GAPS = [
-    ('hair, long (past the shoulders), loose braids, curls, an afro: no solid cut built yet (a low ponytail and braids '
-     'up in a bun: practised 7 Dec, Coplifting; hair3d tail and bun, three versions each on hairpractice.py sheets; '
-     'proven once Sam picks)',
-     r'\blong hair|\bbraid|\bponytail|\bcurl|\bafro|\bdreadlock',
-     "build the solid cut first (the bob's method extended down the back; a tied style: hair3d's tail or bun on a "
-     "pulled-back cut, `hair: pony, C, cut NAME` in the people file), practise on the film's own person, show Sam "
-     "three versions (python3 source/hairpractice.py FILM WHO OUT CUTS...); until then rule 97's guard "
-     "(hair3d.flat_hair) flags the flat pieces"),
+    ('hair, long (past the shoulders), loose braids, curls, an afro: no solid cut built yet (tied hair, a ponytail '
+     'or a braided bun, is proven: hair_tied)',
+     r'\blong hair|\bloose braids|\bcurl|\bafro|\bdreadlock',
+     "build the solid cut first (the bob's method extended down the back; hair3d's tail is the start for long hair "
+     "hanging down the back), practise on the film's own person, show Sam three versions (hairpractice.py); until "
+     "then rule 97's guard (hair3d.flat_hair) flags the flat pieces"),
     ('a leap by any animal but a wolf (dog, big cat, bird): the path tool knows them, the drawing has only the wolf',
      r'\bdog\b|\blion|\btiger|\bleopard|\bbear\b|\bbird\b|\bhawk|\beagle',
      'draw that animal side on in leap, ride and land poses first (attack.py raises NeedsLearning)'),

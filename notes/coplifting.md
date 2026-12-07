@@ -5,9 +5,10 @@
 - **Done:** plan chat 1 (07 Dec): brief checklist, 19 shots locked (Sam Y), estimate 22% (Sam Y), Sam's answers below, beat sheet sent (notes/coplifting-beats.md).
 - **RESUMED (7 Dec 10:35):** the helper tools are mended (16 of 16 working; notes/tool-health-fix.md). Sam: "Once the fixes are done, switch back to the film."
 - **Done (chat 2, 07 Dec):** the acting list (below; sent to Sam). The two hairstyles learned as solid 3D haircuts (hair3d: a tail and a bun on a pulled-back cut; `cut NAME` on the people file's hair line; kittest tied_hair_solid); three versions each sent: renders/coplifting/manager-ponytail-3-versions.png, employee-braided-bun-3-versions.png.
-- **Needs Sam:** 1 which ponytail (1, 2 or 3; my pick 2); 2 which bun (1, 2 or 3; my pick 2).
-- **Next:** Opus high: set the picked cuts in story/coplifting-people.txt (pony_low_N, braid_bun_N), then the cast picture: the two officers (police uniform), the robber (hood down, short thinning grey-brown hair, grey stubble), Greggs uniforms, bag for life.
-- **Read:** guides/job-packs.md Plan (to finish), then Build.
+- **Sam's picks (07 Dec):** "2 on both": the manager's ponytail 2 (longer and fuller, hair3d pony_low_2) and the employee's bun 2 (high on top, braid_bun_2); set in story/coplifting-people.txt. Tied hair is now a proven method (methods.py hair_tied).
+- **Needs Sam:** nothing.
+- **Next:** Opus high: the cast picture (Build pack, rule 89 critique): the two officers (police uniform), the robber (hood down, short thinning grey-brown hair, grey stubble), Greggs uniforms, bag for life.
+- **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
 - **Open rule requests:** none.
 - **For Claude:** no film code yet; start from source/satire_template.py as source/coplifting.py.

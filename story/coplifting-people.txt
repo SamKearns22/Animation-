@@ -3,9 +3,9 @@
 
 # manager: The Greggs assistant manager (Sam's brief: white, 45, straw-coloured straight hair, willowy, professional,
 # exasperated but totally used to being robbed). Hair tied back in a low ponytail (Sam's answer 1: tied back; a food
-# worker's low ponytail), one solid 3D haircut (hair3d 'pony_low').
+# worker's low ponytail), one solid 3D haircut (hair3d 'pony_low_2': Sam's pick, 7 Dec, longer and fuller).
 body: 1.72 m, shoulders 136, head 60 x 96, neck 0.85, hem 470, build woman, arms 25, legs 1.02, woman
-skin: 238 204 184 | hair: pony, 206 184 132, cut pony_low
+skin: 238 204 184 | hair: pony, 206 184 132, cut pony_low_2
 face: jaw_wide --, chin_long +, face_wide -, eye_size 0.02, eye_open 0.02, lip_low +, mouth_wide -
 eyes: 108 122 128 | lips: 190 110 112 | brows: 150 126 92, width 3.2, thick 0.03
 lashes
@@ -13,9 +13,9 @@ rest smile: -0.4
 outfit: jumper 40 44 62, shirt 236 232 226, no tie, open collar, trousers 40 42 50, shoes 30 30 32
 
 # employee: The Greggs employee (Sam's brief: 19, black, female, stressed in the background making coffees, taking
-# trays out of the holding oven). Hair in braids up in a bun (Sam's answer 2), one solid 3D haircut (hair3d 'braid_bun').
+# trays out of the holding oven). Hair in braids up in a bun (Sam's answer 2), one solid 3D haircut (hair3d 'braid_bun_2': Sam's pick, 7 Dec, high on top).
 body: 1.65 m, shoulders 138, head 62 x 94, neck 0.85, hem 450, build woman, arms 27, legs 0.98, woman
-skin: 122 80 58 | hair: bun, 34 26 24, cut braid_bun
+skin: 122 80 58 | hair: bun, 34 26 24, cut braid_bun_2
 face: jaw_wide -, chin_long -, eye_size 0.03, eye_open 0.03, lip_low ++, lip_top +, nose_wide +
 eyes: 60 40 30 | lips: 120 72 70 | brows: 30 22 20, width 3.6, thick 0.05
 lashes
