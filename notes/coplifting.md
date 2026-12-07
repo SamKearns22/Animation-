@@ -9,12 +9,13 @@
 - **Sam's notes round 2 (07 Dec), done:** each bake redrawn from Greggs' own photo (references/coplifting/bakes/: sausage roll, steak bake, pink jammie, yum yum): bulging solids, pink jammie a striped ball (screen circle), ring doughnut sugared; baguettes lie on their side in clear film pointing into the fridge (places_shop._baguette). No Greggs chiller photo found (the one found was generic, deleted): baguettes follow Sam's words.
 - **Round 3 (07 Dec), done:** Sam's baguette photo (references/coplifting/bakes/greggs-baguettes-sam.jpg): wire baskets of round-ended wrapped baguettes lying along the shelf, dark price tags (places_shop._basket, _baguette). Sam asked "What are these?" of sausage rolls and steak bakes: a top drawn smaller than its base read as two pieces (a mistake): top now 95% of the base, one solid.
 - **Round 4 (07 Dec), done:** Sam: steak bakes and sausage rolls "don't look like the items": now lofted shaded solids (places_shop._pastry): roll a round orange-glazed log with slashes, pale flaky sides, meat ends, spaced on the tray; bake a wide puffed pillow pinched at the ends, scores. Sam: "continue the work in a separate chat" (opened at the end of chat 4).
-- **Needs Sam:** his word on the shop picture (fifth version) and on the shot board.
-- **Next:** Sam's notes on the board; then the moves (acting list): talking and eyelines, the robber's grabbing loop (touching tool, rehearsal clip first, rule 8), the employee's work loop, his walk out; then the first animatic (offer it first).
-- **Read:** guides/job-packs.md Build.
+- **Round 5 (07 Dec), done:** Sam ("Great" on the pastries) then: seating-side bakes in the wrong order (far doughnuts over near ones: rows drawn back to front for the counter side only; a mistake): places_shop._bakes now sorts every bake far to near from the lens; ring holes larger.
+- **Round 6 (07 Dec), done:** Sam "Are those the shapes of donuts?": no, pucks with a dot (a mistake); ring doughnuts are now true shaded rings (places_shop._torus: rounded sides, open hole, pale fryer band, sugar), drawn far to near.
+- **Sam: "Perfect" on the shop (seventh version, 07 Dec).** Sam asked how to get that accuracy first time. Proposed (awaiting his Y): a tool that, for every new prop kind, refuses to draw it without its own reference photo, and draws it alone, close up, from every camera that sees it, beside the photo, before any picture goes to Sam.
+- **Needs Sam:** his word on the shot board.
+- **Next:** FIRST the prop sheet tool Sam said Y to (his open rule request, the line above) (a process job, costed apart; chat 5 made no new prop kinds). Then Sam's notes on the board; then the moves (acting list): talking and eyelines, the robber's grabbing loop (touching tool, rehearsal clip first, rule 8), the employee's work loop, his walk out; then the first animatic (offer it first). Read: guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log); freeze/huangderful, freeze/dwpd, freeze/patriots5, freeze/patriots5+patriots5-story, freeze/disgraced (finished films kept frozen): not merged, on purpose.
-- **Open rule requests:** none.
-- **Cost:** chat 4 about 1.9% of a week (the cost watch's figure).
+- **Cost:** chat 4 about 1.9% of a week (the cost watch's figure); chat 5: the session record gave no cost figure (get_session had no usage), not recorded.
 
 ## Kit found at the start
 (kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)

@@ -357,7 +357,7 @@ BAKE_KINDS = [  # (name, side colour, top colour, length m along the tray, depth
     ('sausage roll', (214, 140, 56), (240, 170, 72), 0.15, 0.055, 0.05, 'roll'),     # a golden log, slashes, meat ends
     ('steak bake', (210, 146, 64), (240, 184, 92), 0.15, 0.1, 0.045, 'bake'),       # a puffed lozenge, slanted scores
     ('pink jammie', (224, 150, 176), (240, 160, 196), 0.08, 0.08, 0.05, 'ball'),      # a pink ball, white stripes
-    ('ring doughnut', (210, 150, 80), (226, 170, 96), 0.085, 0.085, 0.032, 'ring'),   # a sugared ring
+    ('ring doughnut', (210, 150, 80), (226, 170, 96), 0.09, 0.09, 0.036, 'ring'),   # a sugared ring
     ('yum yum', (204, 120, 44), (228, 150, 64), 0.14, 0.05, 0.035, 'twist'),          # a plaited twist, white glaze
     ('cookie', (196, 140, 80), (206, 156, 92), 0.08, 0.08, 0.014, 'disc'),            # a flat disc, chocolate chunks
 ]
@@ -431,6 +431,8 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
             p.poly([(ax + ox, ay + oy), (bx + ox, by + oy), (bx - ox, by - oy), (ax - ox, ay - oy)], (252, 242, 246), None, 1)
         p.ell(X - r * 0.35, Y - r * 0.4, r * 0.18, r * 0.1, (250, 214, 228), None, 1)    # its shine
         return
+    if shape == 'ring':                                # Sam (7 Dec, "Are those the shapes of donuts?"): a puck with
+        return _torus(p, F, col, u, v, w, dv, z, ht)   # a dot was not; now a real shaded ring, its hole open
     if shape in ('roll', 'bake'):                      # Sam (7 Dec): neither looked like the real thing; both are
         return _pastry(p, F, shape, col, top, u, v, w, dv, z, ht)      # now shaded solids (lofted, lit from above)
     flat = shape in ('ring', 'disc')                   # pastries bulge: foot and top narrower than the middle
@@ -460,7 +462,7 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
             uu = u + w * (0.18 + 0.15 * k)
             _stripe(p, F, (uu, v + dv * 0.15), (uu + 0.02, v + dv * 0.85), zt, 0.004, dk(top, 0.75))
     elif shape == 'ring':
-        hole = [(cu + w * 0.14 * math.cos(t_ * math.pi / 6), cv + dv * 0.14 * math.sin(t_ * math.pi / 6)) for t_ in range(12)]
+        hole = [(cu + w * 0.19 * math.cos(t_ * math.pi / 6), cv + dv * 0.19 * math.sin(t_ * math.pi / 6)) for t_ in range(12)]
         F.poly(p, [(a_, b_, zt) for a_, b_ in hole], (90, 70, 56), INK, 0.8)
         rr = random.Random(int(u * 997 + v * 331))
         for _ in range(6):                             # sugar
@@ -481,6 +483,55 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
             cu_, cv_ = u + w * rr.uniform(0.25, 0.7), v + dv * rr.uniform(0.25, 0.7)
             F.poly(p, [(cu_, cv_, zt), (cu_ + 0.012, cv_, zt), (cu_ + 0.012, cv_ + 0.01, zt), (cu_, cv_ + 0.01, zt)],
                    (72, 44, 30), None, 1)
+
+
+def _torus(p, F, col, u, v, w, dv, z, ht):
+    """A ring doughnut as a true ring (a torus): rounded puffy sides, a wide hole the tray shows through, lit from
+    above (golden top, darker underside) with a pale band round its middle where it floated in the fryer, and a
+    dusting of sugar on top. Its faces are drawn far to near from the lens, so it reads right from either side."""
+    pc = F.pc
+    cu, cv = u + w / 2, v + dv / 2
+    R, r = w * 0.31, w * 0.19                          # the ring's radius and the tube's (the hole about 0.24 w across)
+    hz = ht / (2 * r)                                  # squashed a little: a doughnut is flatter than a tube
+    na, nb = 18, 8
+    def pt(i, j):
+        a_, b_ = 2 * math.pi * i / na, 2 * math.pi * j / nb
+        rr = R + r * math.cos(b_)
+        return (cu + rr * math.cos(a_), cv + rr * math.sin(a_), z + r * hz * (1 + math.sin(b_)))
+    faces = []
+    for i in range(na):
+        for j in range(nb):
+            q = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]
+            a_, b_ = 2 * math.pi * (i + 0.5) / na, 2 * math.pi * (j + 0.5) / nb
+            nl = (math.cos(b_) * math.cos(a_), math.cos(b_) * math.sin(a_), math.sin(b_))      # (u, v, up)
+            P3 = [F.W(*q_) for q_ in q]
+            mid = tuple(sum(q_[k] for q_ in P3) / 4 for k in range(3))
+            n = F.N(nl[0], nl[1], nl[2])
+            if not pc.sees(*mid, *n):
+                continue
+            up = nl[2]
+            c = mix(dk(col, 0.72), (226, 150, 64), max(0.0, up) ** 0.7)               # golden top, dark underside
+            if abs(up) < 0.35:
+                c = mix(c, (246, 222, 170), 0.55)                                    # the pale fryer band
+            faces.append((F.dist(*q[0]) + F.dist(*q[2]), q, c))
+    for _, q, c in sorted(faces, key=lambda f_: -f_[0]):
+        r_ = pc.poly3([F.W(*q_) for q_ in q])
+        if r_:
+            p.poly(r_, c, c, 0.6)
+    rr_ = random.Random(int(u * 997 + v * 331))
+    for _ in range(7):                                 # sugar on the top
+        a_ = rr_.uniform(0, 6.28)
+        q = pt(0, 0)
+        su, sv = cu + R * math.cos(a_) * rr_.uniform(0.8, 1.2), cv + R * math.sin(a_) * rr_.uniform(0.8, 1.2)
+        _stripe(p, F, (su, sv), (su + 0.005, sv), z + 2 * r * hz + 0.001, 0.004, (252, 248, 236))
+    outer = pc.poly3([F.W(cu + (R + r) * math.cos(2 * math.pi * k / 24), cv + (R + r) * math.sin(2 * math.pi * k / 24), z + r * hz)
+                      for k in range(24)])
+    top_ = pc.poly3([F.W(cu + (R + r * 0.5) * math.cos(2 * math.pi * k / 24), cv + (R + r * 0.5) * math.sin(2 * math.pi * k / 24),
+                         z + 2 * r * hz * 0.93) for k in range(24)])
+    base = pc.poly3([F.W(cu + (R + r * 0.6) * math.cos(2 * math.pi * k / 24), cv + (R + r * 0.6) * math.sin(2 * math.pi * k / 24), z)
+                     for k in range(24)])
+    if outer and top_ and base:
+        p.poly(_hull(outer + top_ + base), None, INK, 0.9)
 
 
 def _pastry(p, F, shape, col, top, u, v, w, dv, z, ht):
@@ -593,12 +644,17 @@ def _bakes(p, F, L, v0, v1, z, a, tier):
             dp_draw = dp
         else:
             dp_draw = None
-        for r in range(rows - 1, -1, -1):
+        bw, bd = (tw - 0.06) / per - 0.014, dp_draw or (v1 - v0 - 0.04) / rows - 0.014
+        todo = []
+        for r in range(rows):
             vv = v0 + 0.02 + r * (v1 - v0 - 0.04) / rows
             for j in range(per):
                 u = k * tw + 0.03 + j * (tw - 0.06) / per
-                _bake(p, F, shape, col, top, u, vv, (tw - 0.06) / per - 0.014,
-                      dp_draw or (v1 - v0 - 0.04) / rows - 0.014, z + 0.004, ht)
+                todo.append((F.dist(u + bw / 2, vv + bd / 2, z), u, vv))
+        # far to near FROM THIS LENS (Sam, 7 Dec: on the seating side the far doughnuts lay over the near ones: the
+        # rows were drawn back to front as the counter side sees them, and the seating side looks the other way)
+        for _, u, vv in sorted(todo, key=lambda q: -q[0]):
+            _bake(p, F, shape, col, top, u, vv, bw, bd, z + 0.004, ht)
 
 
 @kind('back counter', params={'colour': 'c', 'top': 'c', 'face': 's', 'doors': 'n'},
