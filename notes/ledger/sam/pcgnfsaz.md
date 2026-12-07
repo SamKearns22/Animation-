@@ -7,3 +7,6 @@ The fridge stock needs more work, drawn in a 2D way that works for this perspect
 
 Follow through on your other notes
 
+### 2026-12-07T13:00:37
+Bake shapes are better but still need more work. Would get a Greggs reference for each, shouldn't be hard to find them. Fridge is a lot better but i would also look up how their baguettes look (lying on their side in clear wrapping)
+
