@@ -541,21 +541,33 @@ def plain_reach(R):
 
 
 def plain_use(R):
+    """Tool-health-fix 4 (7 Dec): real use since the fix. Each time Sam said he did not follow (not a request for more
+    detail or reasons, which is no word fault), the whole reply was saved and now fails the checker, and his own words
+    went on its list; and no reply went through unread because another check sent it back first. Before the fix it
+    names what happened (13 of 16 saved "explain" replies were requests for more; 4 were saved as their last line)."""
     import plainwords
     log = R.plainlog
     if not log:
         return 'broken', 'it has never logged a reply'
-    t0 = min(x.get('t', '9') for x in log)
+    t0 = max(min(x.get('t', '9') for x in log), FIX_DATE)
     confused = [(t, x) for t, x, _ in _real_sam(R) if t.replace('T', ' ')[:16] >= t0 and plainwords.CONFUSED_RE.search(x)]
     learned, ex = R.learned
-    lets = [x for x in log if x.get('event') == 'let-through']
-    if confused:
-        return 'partly', (f'since it went in Sam asked for something to be explained {_plural(len(confused), "time")} '
-                          f'(e.g. "{confused[0][1][:50]}"), and {len(learned)} new words were learned from that'
-                          + (f'; {_plural(len(lets), "reply", "replies")} went through still unclear' if lets else ''))
+    words = {w.get('word') for w in learned}
+    missed = [(t, x) for t, x in confused if not any(w in words for w in plainwords.sam_terms(x))
+              and not [e for e in ex if e.startswith('bad-') and t[5:10].replace('-', '') in e]]
+    lets = [x for x in log if x.get('event') == 'let-through' and x.get('t', '') >= t0]
+    score = plainwords.score()
+    wrong = [n for n, (want, fs) in score.items() if (want == 'fail') != bool(fs)]
+    if wrong:
+        return 'partly', f'{_plural(len(wrong), "saved example")} it still reads wrongly (e.g. {wrong[0]})'
+    if missed:
+        return 'partly', f'Sam did not follow a reply and nothing was learned from it (e.g. "{missed[0][1][:50]}")'
     if lets:
-        return 'partly', f'{_plural(len(lets), "reply", "replies")} went to Sam still holding words it flagged'
-    return 'ok', f'{sum(1 for x in log if x.get("event") == "block")} replies were sent back and rewritten; none reached Sam unclear'
+        return 'partly', f'{_plural(len(lets), "reply", "replies")} went to Sam still holding words it flagged after rewriting'
+    before = [x for x in log if x.get('event') == 'let-through' and x.get('t', '') < FIX_DATE]
+    return 'ok', (f'{_plural(len(confused), "time")} Sam did not follow since {FIX_DATE}, each learned from; every saved '
+                  f'example read right ({len(score)}); before {FIX_DATE}, {len(before)} replies went through once another '
+                  f'check had sent them back')
 
 
 def save_reach(R):

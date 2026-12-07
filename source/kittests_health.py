@@ -310,16 +310,16 @@ def finder_use_skips_trials():
 @test
 def tool_health_plain_words_misses():
     """R14 part on the plain-words misses: (1) the 26 Nov 23:09 reply let through still holding "drawing tools"
-    (notes/logs/plainwords.log) makes the real-use test partly; (2) Sam asking for an explanation after the checker
+    (notes/logs/plainwords.log) makes the real-use test partly (dates moved past the 7 Dec fix, tool-health-fix 4: misses before it are named, not counted); (2) Sam asking for an explanation after the checker
     went in is a miss; (3) the checker reads only the replies, so file captions, push notices and question boxes are
     a reach gap; with a hook on each, the reach is whole; with none on replies, broken."""
     T, _ = _health_rec()
     let = {"chat": "2fda13cc", "event": "let-through", "faults": [["word", "drawing tools"]],
-           "reply": "For example, the results of the tests that prove the drawing tools still work", "t": "2026-11-26 23:09"}
-    blk = {"chat": "2fda13cc", "event": "block", "faults": [["word", "handover"]], "t": "2026-11-26 23:10"}
+           "reply": "For example, the results of the tests that prove the drawing tools still work", "t": "2026-12-08 23:09"}
+    blk = {"chat": "2fda13cc", "event": "block", "faults": [["word", "handover"]], "t": "2026-12-08 23:10"}
     a = T.plain_use(T.Rec(plainlog=[blk, let], sam=[]))
-    b = T.plain_use(T.Rec(plainlog=[blk], sam=[('2026-11-26T23:20:00', 'I don\'t understand what the finder is', 'x.md')]))
-    c = T.plain_use(T.Rec(plainlog=[blk], sam=[('2026-11-26T23:20:00', 'Y', 'x.md')]))
+    b = T.plain_use(T.Rec(plainlog=[blk], sam=[('2026-12-08T23:20:00', 'I don\'t understand what the finder is', 'x.md')]))
+    c = T.plain_use(T.Rec(plainlog=[blk], sam=[('2026-12-08T23:20:00', 'Y', 'x.md')]))
     stop = [('Stop', '', 'python3 source/plainwords.py hook')]
     d = T.plain_reach(T.Rec(hooks=stop))
     e = T.plain_reach(T.Rec(hooks=stop + [('PreToolUse', m, 'python3 source/plainwords.py pre') for m in
@@ -1859,3 +1859,35 @@ def cost_row_carries_steps():
     bad = ([f'count on a stray row: {a}'] if a[0] != 'ok' else []) + ([f'no count at all: {b}'] if b[0] != 'partly' else []) + \
           ([f'unknown chat measured: {real}'] if real else []) + ([f'stray row not found ({one})'] if one and not found else [])
     return not bad, '; '.join(bad) or 'a stray row\'s count is found and carried; a chat with none is named'
+
+
+@test
+def plain_words_learns_from_sam():
+    """Tool-health-fix 4 (Sam, 7 Dec; he asked for things to be explained 11 times, and 1 word was learned): (1) a reply
+    another check sent back first is still read and sent back once by this one (71 had gone through unread); (2) Sam's
+    own words are learned ("what do you mean doing it by hand", "'a film isn't set up for them'", "print outs");
+    (3) "Explain why this is fine" asks for reasons, not plainer words, and teaches nothing; (4) the whole reply is
+    saved, not its closing line; (5) the refusal gives the everyday wording ("main line", let through 48 times)."""
+    import plainwords as P, tempfile
+    log = os.path.join(tempfile.mkdtemp(), 'pw.log')
+    with open(log, 'w') as f:
+        f.write(json.dumps({'chat': 'abcd1234', 'event': 'block', 't': '2099-01-01 00:00'}) + '\n')
+    first = P.blocked_lately('zzzz9999', log=log)
+    again = P.blocked_lately('abcd1234', log=log)
+    terms = [P.sam_terms(x) for x in ('Can I just ask, what do you mean doing it by hand? Because you don\'t have a hand.',
+                                      "What do you mean 'a film isn't set up for them'",
+                                      "I don't understand anything about print outs or even what that means")]
+    more = P.CONFUSED_RE.search('Explain why this is fine.')
+    rec = os.path.join(tempfile.mkdtemp(), 'c.jsonl')
+    with open(rec, 'w') as f:
+        f.write(json.dumps({'type': 'user', 'message': {'content': 'go'}}) + '\n')
+        for t in ('Need: 1 or 2, done by hand.', 'Saved: the records are on GitHub.'):
+            f.write(json.dumps({'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': t}]}}) + '\n')
+        f.write(json.dumps({'type': 'user', 'message': {'content': '<cross-session-message>x</cross-session-message>'}}) + '\n')
+    whole = P._last_reply(rec)
+    swap = P.say([('word', 'main line', 'Saved to the main line.')])
+    bad = (['another check first waved it through'] if first else []) + (['looped after its own block'] if not again else []) + \
+          [f'not learned: {t}' for t, want in zip(terms, ('by hand', "film isn't set up for them", 'print outs')) if want not in t] + \
+          (['"explain why" taught as confusion'] if more else []) + (['closing line only saved'] if 'by hand' not in whole else []) + \
+          (['no everyday wording offered'] if 'main copy of the project' not in swap else [])
+    return not bad, '; '.join(bad) or 'reads after another check, learns Sam\'s words, whole reply kept, swap offered'

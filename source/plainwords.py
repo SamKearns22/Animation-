@@ -52,9 +52,21 @@ CODE_OK = {'TikTok', 'YouTube', 'iPhone', 'iPad', 'GitHub', 'CranbriJoos', 'iOS'
            'PowerPoint', 'WhatsApp', 'LinkedIn', 'McDonald', 'McDonalds', 'MacBook'}
 EXPLAIN_RE = re.compile(r'\s*(?:\(|[-–—:]\s|,?\s*(?:which|that|meaning|means|is a|is an|are|is the|, a|, an|, the|i\.e\.))',
                         re.I)
-CONFUSED_RE = re.compile(r"\b(?:i\s+don'?t\s+understand|i\s+do\s+not\s+understand|don'?t\s+follow|"
-                         r"i'?m\s+lost|what\s+do(?:es)?\s+(?:you|that|this|it)\s+mean|explain|in\s+simple\s+language|"
-                         r"simpler|plain\s+(?:words|english|language))\b", re.I)
+CONFUSED_RE = re.compile(r"\b(?:i\s+don'?t\s+(?:really\s+)?understand|i\s+do\s+not\s+understand|don'?t\s+follow|"
+                         r"i'?m\s+lost|what\s+do(?:es)?\s+(?:you|that|this|it)\s+mean|what\s+does\s+.{1,40}\s+mean|"
+                         r"in\s+(?:simple|plain)\s+(?:language|words|english)|plain\s+(?:words|english|language)|simpler|"
+                         r"explain\s+(?:it|them|this|that)?\s*(?:very\s+)?clearly|because\s+you\s+don'?t\s+have)\b", re.I)
+# tool-health-fix 4 (Sam, 7 Dec): "Explain why this is fine", "Explain current activity", "Explain 1 in detail" ask for
+# MORE (reasons, detail), not for plainer words; they were saved as plain-words failures the checker could never catch
+# (13 of 16 saved examples). A request for more is logged as such, never taught as a word.
+MORE_RE = re.compile(r"\bexplain\b|\bin\s+more\s+detail\b|\btell\s+me\s+more\b", re.I)
+# The everyday wording for the words that slipped most (let through 48 times: "main line").
+SAY_INSTEAD = {'main line': 'the main copy of the project on GitHub', 'hook': 'an automatic step the app runs',
+               'handover': 'the notes passed to the next chat', 'kit': 'the parts already built',
+               'kit test': 'a test of the drawing tools', 'chain': 'the run of chats, each opening the next',
+               'finder': 'the code search', 'watcher': 'the tool that checks the other tools ran',
+               'pre-flight': 'the checks before a full render', 'drawing tools': 'the parts already built',
+               'body check': 'the check on bodies in the finished film', 'guard': 'the automatic stop'}
 
 
 def words():
@@ -180,7 +192,8 @@ def say(fs, limit=12):
              'chatlong': 'chat length given as a cause (Sam, 26 Nov: never, unless admitting the handover tool is broken)',
              'hooksuggest': 'a Hook Text offered to Sam (Sam, 27 Nov: never suggest one; leave it blank until he gives it)',
              'oldtitle': "a film called by an old name (Sam, 3 Dec: call every film by its title; source/data/titles.json)"}
-    return '\n'.join(f'- "{w}" ({kinds[k]}): "{s[:140]}"' for k, w, s in fs[:limit])
+    return '\n'.join(f'- "{w}" ({kinds[k]}' + (f'; say instead: "{SAY_INSTEAD[w.lower()]}"' if k == 'word' and
+                      w.lower() in SAY_INSTEAD else '') + f'): "{s[:140]}"' for k, w, s in fs[:limit])
 
 
 def block_reason(fs):
@@ -209,13 +222,53 @@ def _last_reply(path):
         except ValueError:
             continue
         msg = e.get('message') or {}
-        if e.get('type') == 'user' and isinstance(msg.get('content'), str):
+        if e.get('type') == 'user' and isinstance(msg.get('content'), str) and \
+                not msg['content'].lstrip().startswith(('<', '[')):      # a notice or another chat's message is not Sam
             texts = []
         elif e.get('type') == 'assistant':
             for c in msg.get('content') or []:
                 if isinstance(c, dict) and c.get('type') == 'text':
                     texts.append(c['text'])
-    return texts[-1] if texts else ''
+    # tool-health-fix 4 (7 Dec): was texts[-1], the LAST text block only ("Saved: the records ... are on GitHub."),
+    # so 4 of 5 messages Sam did not follow were saved as their closing line and taught nothing. The whole reply now.
+    return '\n\n'.join(texts) if texts else ''
+
+
+def blocked_lately(chat, minutes=20, log=None):
+    """This checker itself sent a reply of this chat back in the last `minutes` (so this is its second try)."""
+    try:
+        lines = open(log or LET_LOG, encoding='utf-8').read().splitlines()[-200:]
+    except OSError:
+        return False
+    since = time.strftime('%Y-%m-%d %H:%M', time.localtime(time.time() - minutes * 60))
+    for ln in reversed(lines):
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get('chat') == chat and r.get('t', '') >= since:
+            return r.get('event') == 'block'
+    return False
+
+
+def sam_terms(text):
+    """The words Sam himself asked about (tool-health-fix 4): a quoted phrase ('a film isn't set up for them'), what
+    he does not understand "about X", what "doing X" or "X" means, "explain the X"."""
+    out = []
+    for m in re.finditer(r"(?:(?<=\s)|^)['\"‘“]([^\"”\n]{3,50}?)['\"’”](?=\s|[.,;:?!)]|$)", text, re.M):
+        out.append(m.group(1))
+    for pat in (r"(?:understand|follow)\s+(?:anything\s+)?about\s+([\w -]{3,40}?)(?:\s+or\b|[.,;?!]|$)",
+                r"what\s+do(?:es)?\s+you\s+mean\s+(?!by\b)((?:doing\s+)?[\w -]{3,40}?)(?:\?|[.,;!]|\s+because\b|$)",
+                r"what\s+do(?:es)?\s+you\s+mean\s+by\s+([\w -]{3,40}?)(?:\?|[.,;!]|$)",
+                r"what\s+does\s+([\w -]{3,40}?)\s+mean", r"what\s+(?:is|are)\s+(?:a|an|the)\s+([\w -]{3,30}?)(?:\?|$)",
+                r"explain\s+(?:a\s+bit\s+more\s+about\s+)?the\s+([\w -]{3,30}?)\s+(?:that|you|which)\b"):
+        out += [m.group(1) for m in re.finditer(pat, text, re.I | re.M)]
+    clean = []
+    for t in out:
+        t = re.sub(r'^(?:(?:doing|the|a|an|it|this|that)\s+)+', '', t.strip().lower()).strip(' .')
+        if t and t not in clean and t not in EVERYDAY and len(t.split()) <= 6:
+            clean.append(t)
+    return clean
 
 
 def hook(stdin=None):
@@ -228,9 +281,11 @@ def hook(stdin=None):
     chat = os.path.basename(data.get('transcript_path') or 'unknown')[:8]
     if not fs:
         return 0
-    if data.get('stop_hook_active'):          # the second try (or another hook blocked first): never loop; leave a trace
+    if data.get('stop_hook_active') and blocked_lately(chat):   # its own second try: never loop; leave a trace
         _log({'chat': chat, 'event': 'let-through', 'faults': [list(f[:2]) for f in fs], 'reply': reply[:3000]})
         return 0
+    # tool-health-fix 4 (7 Dec): stop_hook_active is also set when ANOTHER check (the plan gate, the handover check)
+    # sent the reply back first; that waved 71 replies through unread by this one. Now it sends back once itself.
     try:
         sys.path.insert(0, os.path.join(ROOT, 'source'))
         if __import__('override').skip('plain-words check: ' + ', '.join(f[1] for f in fs), data.get('transcript_path'),
@@ -306,6 +361,8 @@ def learn(stdin=None, sam_text=None, reply=None):
         sam_text = data.get('prompt') or ''
         reply = _last_reply(data.get('transcript_path'))
     if not CONFUSED_RE.search(sam_text or '') or not (reply or '').strip():
+        if MORE_RE.search(sam_text or ''):      # a request for more detail or reasons: logged, never taught as words
+            _log({'event': 'asked-more', 'sam': (sam_text or '')[:300]})
         return 0
     n = 1 + max([int(m.group(1)) for f in glob.glob(os.path.join(EX, 'bad-*.md'))
                  for m in [re.match(r'bad-(\d+)', os.path.basename(f))] if m] or [0])
@@ -314,7 +371,7 @@ def learn(stdin=None, sam_text=None, reply=None):
         f.write(f'# Saved example (auto, {time.strftime("%d %b %H:%M")})\nSam\'s reply: "{sam_text.strip()[:300]}"\n\n'
                 f'## The message as sent\n\n{reply.strip()}\n')
     d = words()
-    for t in _terms(reply):
+    for t in sam_terms(sam_text) + _terms(reply):
         if t not in EVERYDAY and t not in [w.lower() for w in d['words']]:
             d['words'].append(t)
             d['learned'].append({'word': t, 'from': os.path.basename(path), 't': time.strftime('%Y-%m-%d %H:%M')})
