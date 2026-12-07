@@ -547,5 +547,16 @@
   },
   "save": "4c72d59cd",
   "posted": "2026-12-06"
+ },
+ "dwpd": {
+  "module": "dwpd",
+  "videos": [
+   "dwpd-final.mp4"
+  ],
+  "saves": {
+   "dwpd-final.mp4": "109e4206f"
+  },
+  "save": "109e4206f",
+  "posted": "2026-12-04"
  }
 }
