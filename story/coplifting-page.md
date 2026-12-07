@@ -3,49 +3,49 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (344 lines)
+## coplifting.py (393 lines)
 - 25: HERE (data)
-- 29: FILM (data)
-- 30: NAME (data)
-- 31: HAS (data)
-- 32: TITLE (data)
-- 38: STAND (data)
-- 46: IN_VIEW (data)
-- 50: BENCHMARK (data)
-- 63: _S (data)
-- 66: `_setup` 
-- 81: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 90: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 97: `frame` 
-- 129: _SCRIPT (data)
-- 151: DUR (data)
-- 154: SHOT_VIEW (data)
-- 155: SHOTS (data)
-- 167: T (data)
-- 169: SHOT_CAST (data)
-- 172: DOOR (data)
-- 178: EMP_AT (data)
-- 181: EMP_ROUND (data)
-- 183: EMP_PACE (data)
-- 186: `employee_at` (x, depth, facing) of the employee at t: at each step of EMP_ROUND she sets off from where she was to the
-- 202: `shot_of` 
-- 206: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
-- 223: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 237: WHO (data)
-- 238: ROW0 (data)
-- 239: ACT_ID (data)
-- 240: ACT_SPAN (data)
-- 250: `act_of` 
-- 254: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
-- 269: TRACK (data)
-- 272: BLINKS (data)
-- 276: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
-- 287: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 295: DRAWN (data)
-- 296: _MOVES (data)
-- 299: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
-- 315: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
-- 329: `stills` 
+- 32: FILM (data)
+- 33: NAME (data)
+- 34: HAS (data)
+- 35: TITLE (data)
+- 41: STAND (data)
+- 49: IN_VIEW (data)
+- 53: BENCHMARK (data)
+- 66: _S (data)
+- 69: `_setup` 
+- 84: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 93: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 100: `frame` 
+- 153: WORK_TOUCH (data)
+- 154: GRAB_TOUCH (data)
+- 157: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
+- 197: _SCRIPT (data)
+- 219: DUR (data)
+- 222: SHOT_VIEW (data)
+- 223: SHOTS (data)
+- 235: T (data)
+- 237: SHOT_CAST (data)
+- 240: DOOR (data)
+- 245: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 251: `shot_of` 
+- 255: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+- 272: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 286: WHO (data)
+- 287: ROW0 (data)
+- 288: ACT_ID (data)
+- 289: ACT_SPAN (data)
+- 299: `act_of` 
+- 303: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+- 318: TRACK (data)
+- 321: BLINKS (data)
+- 325: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+- 336: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 344: DRAWN (data)
+- 345: _MOVES (data)
+- 348: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+- 364: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+- 378: `stills` 
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)
@@ -58,6 +58,74 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 54: `draw` 
 - 59: `lineup` 
 
+## coplifting_grab.py (265 lines)
+- 22: HERE (data)
+- 29: GRABS (data)
+- 32: WANT (data)
+- 37: LEAN (data)
+- 38: BACK_LUNGE (data)
+- 39: MAX_BEND (data)
+- 40: LUNGE (data)
+- 43: CYCLE (data)
+- 46: BAG_HAND (data)
+- 47: ABOVE (data)
+- 48: INTO (data)
+- 49: BAG_SIDE (data)
+- 50: JOLT (data)
+- 53: `_ease` 
+- 58: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
+- 64: `kind_of` 
+- 72: `times` The start of each grab between t0 (he starts) and t1 (he stops).
+- 78: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde
+- 104: `chiller_gone` 
+- 108: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
+- 127: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
+- 137: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
+- 156: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
+- 184: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
+- 226: SEEN (data)
+- 229: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
+
+## coplifting_work.py (599 lines)
+- 28: HERE (data)
+- 31: PACE (data)
+- 32: STAND_AT (data)
+- 37: ROUND (data)
+- 48: LONG (data)
+- 49: TIDY (data)
+- 50: CUP_SPOTS (data)
+- 51: STACK (data)
+- 53: WORK_TRAY (data)
+- 54: CARRY (data)
+- 56: JIGGLE (data)
+- 60: `_ease` 
+- 65: `_span` 
+- 69: `_dist` 
+- 73: _TL (data)
+- 76: `timeline` ROUND as timed pieces (t0, t1, kind, what): 'stay' at a place, 'walk' (what: (from, to, carrying)), 'do' a tas
+- 112: `_done` How many of `task` have reached time at_u into them by t.
+- 121: `at` Everything about the employee's work at t: x, d, facing; seg (t0, t1, kind, what) and u (s into it); the
+- 165: `_nudges` How far her straightening has gone by t: nudge g (one roll, g % 9) is pushed straight from 0.25 to 0.45 s
+- 181: `_rolls` The worktop tray's rolls at t: each starts askew (JIGGLE) and lies straight once she has pushed it.
+- 193: `pieces` Set the shop pieces' settings for t (every view: the same oven, machine and stack).
+- 208: `_oven_trays` The trays the oven draws itself: all those in it, less one while a check has the top one out on its runner.
+- 216: `_machine_cup` 1 when a cup stands under the spout: lifted out at 1.4 s into a coffee, a fresh one put there at 2.5 s.
+- 225: `class _Ctx` The employee as placed in a view this frame: plan points to picture points and to her body's frame.
+- 241: `_pc` 
+- 248: `_rest` A hand hanging relaxed, a little in front of the hip (torso frame).
+- 253: `_tray_pts` Hand spots on a tray (its middle at plan (cx, cd), floor z, turned facing): 'corners' (the near edge, a
+- 264: `_oven_tray` The top tray drawn out of the oven by `slide` m: (x, z, d, facing) of its middle and floor.
+- 274: `_carried` A carried tray's (x, z, d, facing): in front of her, at CARRY.
+- 280: `plan_hands` What each hand does at this moment: {side: (a, b, w, contact)}: a and b are 'rest' or plan points (x, z, d),
+- 434: `_door_lean` Her lean while her hand is on the oven door's handle, `shut` 0 (flat) to 1 (closed): upright while the
+- 441: `_holding` Standing still with the tray in her hands: after a fetch, before she sets off.
+- 448: `pose` (sp, joints, touches, draw_first) for the employee at t: her body (standing, or the brisk gait walking), her
+- 498: `_pen` 
+- 505: `_tray_draw` 
+- 522: `_cup_draw` 
+- 533: `things` The loose things standing in the room at t, as painter actors (depth from the lens, draw(img), plan box):
+- 561: `rehearse` Rule 8's rehearsal clip: her coffee (shot 2) and the tray out of the oven, carried and set down (shot 6), the
+
 ## coplifting-people.txt (5 people; a note on a person changes their lines)
 - 6: manager (The Greggs assistant manager (Sam's brief: white, , straw-coloured straight hair, willowy, professional,): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: pony, , cut pony_low_ ; face: jaw_wide --, chin_long +, face_wide -, eye_size , eye_open , lip_low +, mouth_wide -; eyes: lips: brows: , width , thick ; lashes; rest smile: ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: polo, badge
 - 18: employee (The Greggs employee (Sam's brief: , black, female, stressed in the background making coffees, taking): body: , shoulders , head x , neck , hem , build woman, arms , legs , woman; skin: hair: bun, , cut braid_bun_ ; face: jaw_wide -, chin_long -, eye_size , eye_open , lip_low ++, lip_top +, nose_wide +; eyes: lips: brows: , width , thick ; lashes; soft; rest smile: ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: polo
@@ -65,52 +133,53 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 42: officer (Officer (Sam's brief: male, thirties, Middle Eastern, bearded; also evasive). The same uniform.): body: , shoulders , head x , neck , hem , build man, arms , legs , man; skin: hair: short, ; beard: boxed ; face: chin_long +, nose_long ++, jaw_wide +, eye_size ; eyes: lips: brows: , width , thick ; rest smile: ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: police
 - 52: robber (The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street,): body: , shoulders , head x , neck , hem , build man, arms , legs , man; skin: hair: crop, ; beard: stubble , colour ; creased: ; face: jaw_wide -, chin_long +, face_wide -, eye_size , nose_long +, lip_low -; eyes: lips: brows: , width , thick ; rest smile: ; outfit: jumper , shirt , no tie, trousers , shoes ; extras: hoodie
 
-## coplifting-places.txt (44 pieces; a note on a place changes its line: open that line)
+## coplifting-places.txt (45 pieces; a note on a place changes its line: open that line)
 ### plan
-- 16: plan room (the shop)
-- 17: the floor tiles
-- 18: the ceiling tiles
-- 19: the shop front
-- 20: logo (the Greggs sign over the window, inside)
-- 21: the wood slats on the seating wall
-- 22: chiller (the product fridge)
-- 23: table by the window
-- 24: its chair, window side
-- 25: its chair, room side
-- 26: table by the wall
-- 27: its chair, front side
-- 28: its chair, back side
-- 29: the middle table
-- 30: its chair, front side
-- 31: its chair, back side
-- 32: display counter (the left display case)
-- 33: display counter (the low middle case)
-- 34: display counter (the right display case)
-- 35: the till
-- 36: the back counter
-- 37: the holding oven
-- 38: coffee machine one
-- 39: coffee machine two
-- 40: slats (the wood back wall over the back counter)
-- 41: solid (a stack of paper cups)
-- 42: solid (a second stack of cups)
-- 43: solid (the milk jug)
-- 44: the coffee shelf and slogan
-- 45: logo (the Greggs sign on the back wall)
-- 46: menu screen one
-- 47: menu screen two
-- 48: menu screen three
-- 49: ceiling dome (CCTV over the oven)
-- 50: ceiling dome (CCTV over the coffee)
-- 51: ceiling dome (downlight over the back counter)
-- 52: ceiling dome (downlight, back left)
-- 53: ceiling dome (CCTV over the till)
-- 54: ceiling dome (CCTV over the fridge)
-- 55: ceiling dome (CCTV by the door)
-- 56: ceiling dome (downlight over the tables)
-- 57: ceiling dome (downlight, middle)
-- 58: ceiling dome (downlight, front)
-- 59: ceiling dome (downlight over the queue)
+- 17: plan room (the shop)
+- 18: the floor tiles
+- 19: the ceiling tiles
+- 20: the shop front
+- 21: logo (the Greggs sign over the window, inside)
+- 22: the wood slats on the seating wall
+- 23: chiller (the product fridge)
+- 24: table by the window
+- 25: its chair, window side
+- 26: its chair, room side
+- 27: table by the wall
+- 28: its chair, front side
+- 29: its chair, back side
+- 30: the middle table
+- 31: its chair, front side
+- 32: its chair, back side
+- 33: display counter (the left display case)
+- 34: display counter (the low middle case)
+- 35: display counter (the right display case)
+- 36: the till
+- 37: the back counter
+- 38: the holding oven
+- 39: coffee machine one
+- 40: coffee machine two
+- 41: slats (the wood back wall over the back counter)
+- 42: solid (a stack of paper cups)
+- 43: solid (a second stack of cups)
+- 44: solid (the milk jug)
+- 45: solid (the cups to hand by the milk jug)
+- 46: the coffee shelf and slogan
+- 47: logo (the Greggs sign on the back wall)
+- 48: menu screen one
+- 49: menu screen two
+- 50: menu screen three
+- 51: ceiling dome (CCTV over the oven)
+- 52: ceiling dome (CCTV over the coffee)
+- 53: ceiling dome (downlight over the back counter)
+- 54: ceiling dome (downlight, back left)
+- 55: ceiling dome (CCTV over the till)
+- 56: ceiling dome (CCTV over the fridge)
+- 57: ceiling dome (CCTV by the door)
+- 58: ceiling dome (downlight over the tables)
+- 59: ceiling dome (downlight, middle)
+- 60: ceiling dome (downlight, front)
+- 61: ceiling dome (downlight over the queue)
 
 ## coplifting-moves.txt (286 lines; a note on a move changes its line: open that line)
 ### r17 (officer1)
@@ -510,4 +579,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 404: both: belt start
 - 405: idle: roll shifts
 
-(The shared code this film uses, 370 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 372 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)

@@ -95,6 +95,10 @@ class Placed:
         self.fx, self.fy, self.sr, self.yaw, self.sway, self.k, self.ox, self.oy = fx, fy, sr, yaw, sway, k, ox, oy
         self.lean, self.bob, self.pts, self.name = lean, bob, pts, name
         self.ny = fy - 928 * sr + bob * sr                    # the neck base on the tile (held3d.body_point's Yn)
+        deg, mir = V.snap(yaw)                                # facing left: the drawing is mirrored (views.person draws
+        self.mir = -1.0 if mir and deg not in (0, 180) else 1.0   # it through a flipped frame, but returns the points
+        # unflipped: Coplifting chat 9, the robber facing left: his hand drew ON the product, the check read it as 10
+        # hand widths off). Front and back views are never mirrored (chat 8).
 
     def _turn(self, x, y, back=False):
         a = math.radians(self.sway if not back else -self.sway)        # PIL turns the tile anticlockwise on screen
@@ -103,21 +107,19 @@ class Placed:
 
     def screen(self, X, Y):
         """Person units (as views.person returns them) -> picture pixels."""
-        x, y = self._turn(self.fx + X * self.sr, self.ny + Y * self.sr)
+        x, y = self._turn(self.fx + X * self.mir * self.sr, self.ny + Y * self.sr)
         return self.ox + x * self.k, self.oy + y * self.k
 
     def units(self, sx, sy):
         """Picture pixels -> person units (the inverse of screen)."""
         x, y = self._turn((sx - self.ox) / self.k, (sy - self.oy) / self.k, back=True)
-        return (x - self.fx) / self.sr, (y - self.ny) / self.sr
+        return (x - self.fx) / self.sr * self.mir, (y - self.ny) / self.sr
 
     def body(self, sx, sy, depth=0.0):
         """Picture pixels -> a hand target in this person's torso frame (before the lean), `depth` units nearer the
         lens than the body's middle: the inverse of views.project for the drawn view."""
-        X, Y = self.units(sx, sy)
-        deg, mirror = V.snap(self.yaw)
-        X *= -1 if mirror and deg not in (0, 180) else 1    # the kit draws front and back unmirrored (Coplifting
-        # chat 8: with her back to us, snap's mirror flag for 180 sent every hand of the employee to its mirror spot)
+        X, Y = self.units(sx, sy)          # (units undoes the left-facing mirror; front and back are never mirrored)
+        deg = V.snap(self.yaw)[0]
         a = math.radians(deg)
         x = X * math.cos(a) - depth * math.sin(a)
         z = X * math.sin(a) + depth * math.cos(a)

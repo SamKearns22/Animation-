@@ -35,16 +35,16 @@ HAS = {'people', 'rooms', 'voices', 'props'}
 TITLE = ('COPLIFTING',)
 
 # ---- where people stand, on the shop's ONE plan (metres; story/coplifting-places.txt): the counters' front is at
-# depth 5.9, the till at x 0.45-0.8, the back counter at 7.75, the fridge on the left wall (x -2.4 to -1.75, depth
+# depth 5.9, the till at x 0.45-0.8, the back counter at 7.75, the fridge on the right wall (x 1.75 to 2.4, depth
 # 2.0 to 3.6). facing: 0 = towards camera A (out to the street), 180 = towards camera B (in to the counter),
-# 90 = towards +x (the seating wall), -90 = towards -x (the fridge wall).
+# 90 = towards +x (the fridge wall), -90 = towards -x (the seating wall).
 STAND = {
     'manager': (0.42, 7.0, 0.0),       # behind the till, facing the officers
     'employee': (0.85, 7.55, 180.0),   # at coffee machine one, back to the shop floor, working (0.85, not 1.0:
                                        # her head clear of the app's buttons in camera A, x 900)
-    'officer1': (0.62, 5.45, 180.0),   # at the counter, side by side, facing the manager
-    'officer2': (-0.12, 5.45, 180.0),
-    'robber': (-1.45, 2.75, -90.0),    # at the fridge, side-on, filling his bag (chat 7: -1.38 -> -1.45, in reach)
+    'officer1': (0.25, 5.45, 180.0),   # at the counter, side by side, facing the manager (chat 9, 7 Dec: moved 0.37 and 0.13 m
+    'officer2': (-0.25, 5.45, 180.0),  # towards the camera's middle so the robber, now left in B, is not hidden behind officer 1)
+    'robber': (1.45, 2.95, 90.0),     # at the fridge (now on the right wall: Sam, 7 Dec, buttons), side-on, filling his bag
 }
 IN_VIEW = {'side_a': ['manager', 'employee'],
            'side_b': ['officer1', 'officer2', 'robber']}
@@ -237,7 +237,7 @@ T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there'
 SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
 for _n in ('15', '17', '19'):
     SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
-DOOR = (-1.75, 1.35, 0.0)          # just inside the door, facing out to the street
+DOOR = (1.75, 1.35, 0.0)          # just inside the door, facing out to the street
 
 
 # The employee's round behind the manager (Sam, 7 Dec, on the board: "the employee never moves"): her places at the

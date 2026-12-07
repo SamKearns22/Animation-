@@ -26,9 +26,9 @@ from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + 
 # What he takes, in order: built and checked by plan_grabs() (each must show on screen at that moment and be within
 # his reach: Sam, 7 Dec: "the bottle that he picks up just suddenly appears in his hand. It's not one of the objects
 # that's before him"). (chiller index, lean forward in degrees for its shelf.)
-GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (47, 0.0), (21, 38.0), (34, 0.0), (1262, 8.0), (45, 0.0), (20, 38.0),
-         (2020, 52.0), (44, 0.0), (32, 0.0), (1254, 8.0), (1253, 8.0), (2032, 14.0), (31, 0.0), (2022, 52.0),
-         (1252, 8.0), (2043, 14.0), (42, 0.0), (2019, 52.0)]   # plan_grabs(), 7 Dec: every one seen and in reach
+GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (47, 0.0), (21, 38.0), (1262, 8.0), (45, 0.0), (1263, 8.0), (35, 0.0),
+         (44, 0.0), (32, 0.0), (2049, 14.0), (2035, 14.0), (1254, 8.0), (43, 0.0), (1253, 8.0), (19, 38.0), (31, 0.0),
+         (1252, 8.0), (30, 0.0)]   # plan_grabs(), 7 Dec chat 9, on the fridge's new wall: every one seen and in reach
 WANT = [46, 33, BAG_LOAF + 264, 47, 21, 34, 48, BAG_LOAF + 262, 45, BACK_GONE + 33, 20, BACK_GONE + 46,
         BAG_LOAF + 263, BACK_GONE + 47, BACK_GONE + 34, 49, BAG_LOAF + 261, BACK_GONE + 21, BACK_GONE + 48,
         BAG_LOAF + 260, 35, BACK_GONE + 45, BACK_GONE + 20, 44, 32, BACK_GONE + 49, BACK_GONE + 35,
@@ -40,7 +40,7 @@ MAX_BEND = 45.0                   # degrees from the hips at most (70 folded him
 LUNGE = 18.0                      # every reach throws his weight in a little (Sam: "really forceful grabbing")
 # One grab, pacey (Sam, 7 Dec: "make the movements more pacey, like a robber who's shoving everything into his
 # bags"): a snap reach, a short grip, a yank back over the bag, a shove down into it with the flat hand, out again.
-CYCLE = 0.8
+CYCLE = 0.85                      # (was 0.8: on the new wall 20 products pass the plan, 20 x 0.85 fills the stretch)
 REACH, GRIP, YANK, SHOVE = 0.2, 0.27, 0.47, 0.63      # the end of each phase (s into the grab); out until CYCLE
 FILL0, FILL_STEP = 0.2, 0.04      # the bag's fill when he comes in, and per product
 BAG_HAND = (-80.0, 330.0, 95.0)   # his left fist, torso frame (x across, y down, z forward): the bag up in front
@@ -216,6 +216,10 @@ def plan_grabs(view='side_b'):
         print(f'  {g} ({kind_of(g)}): ok, {seen} dots show')
         keep = trial
     GRABS[:] = keep
+    import appsafe                                # Sam, 7 Dec: his head, hands and what he holds clear of the app's buttons
+    ts = [t0 + i * CYCLE + ph for i in range(len(keep)) for ph in (REACH, GRIP, YANK, SHOVE)]
+    safe = appsafe.faults(C, ts)
+    print('  app safe area (head, hands, held things): ' + ('; '.join(safe) if safe else 'all clear'))
     return keep
 
 
@@ -234,7 +238,7 @@ def rehearse(out, t0=44.4, t1=48.6, frames=None):
     hc = HC.Writer(os.path.basename(out))           # the body check, every person, every drawing
     frames = frames or os.path.splitext(out)[0] + '-frames'
     os.makedirs(frames, exist_ok=True)
-    box = (830 - 203, 960 - 360, 830 + 202, 960 + 360)            # 405 x 720 round him: 9 x 16
+    box = (30, 960 - 360, 30 + 405, 960 + 360)                    # 405 x 720 round him (at the left now): 9 x 16
     n0, n1 = int(round(t0 * 12)), int(round(t1 * 12))
     for n in range(n0, n1):
         t = n / 12

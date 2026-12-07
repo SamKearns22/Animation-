@@ -62,6 +62,10 @@ def _ease(u):
     return u * u * (3 - 2 * u)
 
 
+GLANCE = (0.5, 0.85, 1.1, 1.5)      # into a coffee (s): the look starts, is full, starts back, is back
+GLANCE_DEG = 45.0
+
+
 def _span(u, a, b):
     return _ease((u - a) / (b - a)) if b > a else float(u >= b)
 
@@ -400,8 +404,10 @@ def plan_hands(st):
             hands['R'] = (m['screen'], m['screen'], 1.0, True)
         elif u < 0.65:
             hands['R'] = (m['screen'], 'rest', _span(u, 0.45, 0.65), False)
-        if 0.65 <= u < 1.15:
-            st['head'] = -math.sin(math.pi * _span(u, 0.65, 1.15))   # a glance back over her shoulder at the oven
+        if GLANCE[0] <= u < GLANCE[3]:           # a look back over her shoulder at the oven (Sam, 7 Dec: the half-second
+            # flick "feels robotic"): ease in, hold, ease out over a second; her head peaks at 45 degrees off the back
+            # view, the middle of the three-quarter-back drawing (70 reached the side drawing: a pop)
+            st['head'] = -GLANCE_DEG / 70.0 * _span(u, GLANCE[0], GLANCE[1]) * (1.0 - _span(u, GLANCE[2], GLANCE[3]))
         foot = None
         grip = lambda P: (P[0], P[1] + 0.06, P[2])                     # noqa: E731  a cup's middle above its foot
         if 1.15 <= u < 1.35:

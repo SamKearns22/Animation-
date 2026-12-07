@@ -487,6 +487,37 @@ def touching_lands_from_behind():
                 bad.append(f'yaw {yaw:.0f}, {side} hand to {"right" if dx > 0 else "left"}: {e}')
     return not bad, '; '.join(bad[:3]) or 'hands land on their spots from behind and in front'
 
+@test
+def touching_lands_turned_left():
+    """Coplifting chat 9 (Sam's buttons note: the robber moved to face left): views.person draws a left-facing person
+    through a flipped frame but returns its points unflipped, so the touch check read his reaching hand 10 hand widths
+    from the product it was drawn on. Placed now flips the points (turned left or right, 45 and 90 degrees), so a hand
+    sent to a spot left or right of the body lands on it and the check passes."""
+    import touching as TC
+    import people
+    import people_parts as PP
+    from PIL import Image
+    from satire_style import install_circle_hands
+    B, V = PP.B, PP.V
+    install_circle_hands(B)
+    sp = dict(people.install(dict(people.load('huangderful')))['huang'])
+    cam = B.Cam(1.0, 540, 960)
+    bad = []
+    for yaw in (90.0, -90.0, 45.0, -45.0):
+        for side, dx in (('R', -150), ('L', 150), ('R', 150), ('L', -150)):
+            pl = TC.Placed(450, 1000, 0.4, yaw, 0.0, 1.0, 120, 0, name='test')
+            j = V.standing(sp)
+            pt = pl.screen(dx, 300)
+            try:
+                TC.reach(j, side, pl, pt, 'fist', 'down', 60.0)
+                pl.pts = V.person(Image.new('RGBA', (900, 1100), (0, 0, 0, 0)), cam, pl.fx, pl.fy - 928 * pl.sr,
+                                  pl.sr, sp, 0.0, yaw, j)
+                TC.check(pl, side, pt, 'the spot')
+            except TC.TouchFault as e:
+                bad.append(f'yaw {yaw:.0f}, {side} hand to {"right" if dx > 0 else "left"}: {e}')
+    return not bad, '; '.join(bad[:3]) or 'hands land on their spots turned left and right'
+
+
 
 @test
 def touching_two_hands_apart_and_side():
@@ -871,7 +902,17 @@ def heads_stay_clear_of_the_app():
         bad.append('a body under the buttons was refused (only heads count)')
     if A.faults_from_items([head('Huw', 250, 300, 75, 95)], (960, 540)):
         bad.append('a half-size frame was not scaled')
-    return not bad, '; '.join(bad) or 'head under buttons, tabs and bar refused; middle, body and scaled frame passed'
+    # Coplifting, Sam 7 Dec: the check read heads only; a person's hands and what they hold must be clear too
+    def arm(who, x0, y0, w=60, h=120):
+        return dict(name=who + ' armR', mask=np.ones((h, w), np.uint8), box=(x0, y0, x0 + w, y0 + h))
+    f = A.faults_from_items([arm('robber', 880, 800)])
+    if not f or 'hand' not in f[0] or 'buttons' not in f[0]:
+        bad.append(f'a hand under the buttons was passed or unnamed: {f}')
+    if not A.faults_from_items([arm('robber', 830, 800)]):
+        bad.append('a hand whose held product (30 dots out) reaches under the buttons was passed')
+    if A.faults_from_items([arm('robber', 600, 800)]):
+        bad.append('a hand in the middle was refused')
+    return not bad, '; '.join(bad) or 'head and hand under buttons, tabs and bar refused; middle, body and scaled frame passed'
 
 
 @test
