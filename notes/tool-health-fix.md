@@ -53,4 +53,29 @@ Gate (Statement One and Right first time):
   Sam's own words, and another check's block waved replies through; both are mended inside the tool.
 - 7 choices not mistakes: Sam's Override sends are his choice and are named as such, never counted as tool misses.
 
+## Done (chat 1, 7 Dec; branch claude/tool-health-fix-chat1, also on the main line)
+Tool health on 7 Dec 10:31: 15 of 16 working; the 16th (saving) is only this chat until its push.
+- 1 Kit list: 13 rows added (pounce, attack, appsafe, clipstamp, framestore, people_before, hairsheet, hat_size,
+  movesize, planning, wikifetch); not-kit lines for ow_room_plan, huangderful_2d, parody_chorus. The stop fires at
+  every stage of a film; parts of bigger files and other films' files are not counted; the stored list is read.
+  Kittest kit_list_every_stage (catalogue_rows_before_build_ends updated: the plan stage stops too).
+- 2 Handover: other chats' messages and chain openings are never saved as Sam's (handover.CHAIN_RE, shared with
+  toolhealth); 36 such entries taken out of the saved logs (all checked: none was Sam's). Kittest saver_skips_other_chats.
+- 3 Cost watch: the real-cost row takes its step count from the chat's own record or a stray row (ledger.measure_of;
+  9 rows filled); red repeats every 10 steps. Kittests cost_red_repeats, cost_row_carries_steps.
+- 4 Plain words: reads a reply another check sent back first; learns Sam's own words (sam_terms); "explain why" is a
+  request for more, not confusion (12 examples renamed more-*; 4 mis-saved ones lost-*: only their closing line was
+  kept, now the whole reply is); everyday swaps offered (SAY_INSTEAD). Kittest plain_words_learns_from_sam.
+- 4b Model guard: judged by its rule as it is now (chat 1ea51afe's clips were counted as routine by an older count).
+- 5 Cost records: the chat id is also read from the app's address; rows before 7 Dec that name no chat are named.
+  Saving: the health check fetches the week's history first (a short copy gave a false "partly"); stale lock cleared.
+- 6 Body check: only films first saved this week; a film Sam sent by Override is named as his choice (Huang-derful
+  final). The kit tests' "every video is final" switch is set aside inside the health check (it read 50 films).
+- 7 Printouts: fault lines kept from the middle; search results capped at 80 lines; outside tools' long answers cut
+  after they run (tested live: 200 lines -> 101). Gap left: a picture from a web browser (the project uses none).
+  Kittest limits_keep_faults_and_reach (limits_cut_chat39_printouts and tool_health_report updated).
+- 8 DWP'd's final is in the finished-films list; bookmarks pushed.
+Health check misses from before 7 Dec are named, not counted (toolhealth.FIX_DATE): their records cannot be mended.
+Sam, 7 Dec (mid-job): "Once the fixes are done, switch back to the film." Next: Coplifting (notes/coplifting.md).
+
 ## Not kit (new files that are tools or this film's one-off pieces)
