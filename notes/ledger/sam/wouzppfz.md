@@ -108,3 +108,6 @@ Cop 2: Big sucks.
 5. Y
 6. Explain more
 
+### 2026-12-07T09:41:48
+Sounds like we should fix those first.
+
