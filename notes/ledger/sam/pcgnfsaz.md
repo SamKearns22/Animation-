@@ -13,3 +13,7 @@ Bake shapes are better but still need more work. Would get a Greggs reference fo
 ### 2026-12-07T13:03:34
 Greggs baguettes on sale
 
+### 2026-12-07T13:04:17
+What are these?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
