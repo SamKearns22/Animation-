@@ -434,13 +434,14 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
     flat = shape in ('ring', 'disc')                   # pastries bulge: foot and top narrower than the middle
     def ring_(f_):
         return [(cu + (a_ - cu) * f_, cv + (b_ - cv) * f_) for a_, b_ in foot]
-    qa = pc.poly3([F.W(a_, b_, z) for a_, b_ in ring_(1.0 if flat else 0.88)])
+    qa = pc.poly3([F.W(a_, b_, z) for a_, b_ in ring_(1.0 if flat else 0.94)])
     qm = pc.poly3([F.W(a_, b_, z + ht * 0.45) for a_, b_ in foot])
-    topo = ring_(0.9 if flat else 0.74)
+    topo = ring_(0.9 if flat else 0.95)                # Sam (7 Dec, "What are these?"): a top much smaller than its
+    # base read as a pale piece sat on a brown slab; the top is nearly the bake's full size, the side a sliver
     qb = pc.poly3([F.W(a_, b_, z + ht) for a_, b_ in topo])
     if not qa or not qb:
         return
-    p.poly(_hull(qa + (qm or []) + qb), dk(col, 0.86), INK, 0.9)
+    p.poly(_hull(qa + (qm or []) + qb), dk(col, 0.92), INK, 0.9)
     zt = z + ht + 0.001
     p.poly(qb, top, None, 0.9)
     if shape == 'roll':
@@ -745,7 +746,7 @@ def chiller_items(a_or_piece, face=None):
 def _chiller_slots(L, V):
     """The products' places: (u0, u1, v front, shelf z, kind, index), shelf by shelf, left to right."""
     slots, k = [], 0
-    width = {'water': 0.075, 'drink': 0.075, 'sandwich': 0.13, 'baguette': 0.08, 'salad': 0.16}
+    width = {'water': 0.075, 'drink': 0.075, 'sandwich': 0.13, 'baguette': 0.36, 'salad': 0.16}
     for z, kind_ in CHILLER_SHELVES:
         w = width[kind_]
         n = max(1, int((L - 0.08) / (w + 0.02)))
@@ -820,9 +821,8 @@ def _product(p, F, kind_, u0, u1, v0, V, z, idx):
     distance, so a bottle seen from the fridge's side is still a whole bottle, the row overlapping like real stock.
     A second one stands behind each (drawn first)."""
     pc = F.pc
-    if kind_ == 'baguette':                            # lying on its side (Sam, 7 Dec): its length runs along the
-        for lvl in (0.0, 0.075):                       # shelf in true perspective, its height faces the lens; two high
-            _baguette(p, pc, F, u0, u1, v0 + 0.06, z + lvl, idx + int(lvl * 100))
+    if kind_ == 'baguette':                            # Sam's photo (references/coplifting/bakes/greggs-baguettes-
+        _basket(p, F, u0, u1, v0, z, idx)              # sam.jpg): a wire basket of baguettes lying along the shelf
         return
     for dv in (0.14, 0.0):
         x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
@@ -835,11 +835,11 @@ def _product(p, F, kind_, u0, u1, v0, V, z, idx):
 
 
 def _baguette(p, pc, F, u0, u1, v, z, idx):
-    """A Greggs baguette in its clear wrap, lying on its side pointing into the fridge: a long loaf (golden crust, slashes, the filling at
+    """A Greggs baguette in its clear wrap, lying on its side along the shelf: a long loaf (golden crust, slashes, the filling at
     its seam), a clear film round it with a shine, and the paper label band round its middle."""
-    ends = []                                          # pointing into the fridge (front end to back end), so
-    for vv in (v - 0.04, v + 0.4):                     # the seating side, looking along the shelves, sees its length
-        x, zz, d = F.W((u0 + u1) / 2, vv, z)
+    ends = []                                          # its length along the shelf, its height facing the lens
+    for u in (u0, u1):
+        x, zz, d = F.W(u, v, z)
         cd = pc.cam_d(x, d)
         if cd < 0.2:
             return
@@ -851,15 +851,51 @@ def _baguette(p, pc, F, u0, u1, v, z, idx):
         P1 = (A[0] + (B[0] - A[0]) * t1, A[1] + (B[1] - A[1]) * t1)
         k0, k1 = ka + (kb - ka) * t0, ka + (kb - ka) * t1
         return [(P0[0], P0[1] - h0 * k0), (P1[0], P1[1] - h0 * k1), (P1[0], P1[1] - h1 * k1), (P0[0], P0[1] - h1 * k0)]
-    loaf = band(0.02, 0.98, 0.004, 0.06)
-    p.poly(loaf, (214, 156, 82), INK, 1.0)
-    p.poly(band(0.06, 0.94, 0.026, 0.036), [(120, 170, 80), (230, 160, 150), (240, 210, 120)][idx % 3], None, 1)
-    for t_ in (0.2, 0.4, 0.6, 0.8):
-        p.poly(band(t_, t_ + 0.03, 0.042, 0.056), (176, 116, 56), None, 1)
-    p.poly(band(0.0, 1.0, 0.0, 0.068), None, (150, 170, 184), 1.0)              # the clear film
-    p.poly(band(0.1, 0.85, 0.058, 0.064), (244, 248, 252), None, 1)             # its shine
-    p.poly(band(0.42, 0.58, 0.0, 0.068), (244, 240, 230), INK, 0.8)             # the paper label band
-    p.poly(band(0.44, 0.56, 0.028, 0.04), GREGGS_BLUE, None, 1)
+    def capsule(t0, t1, h0, h1, n=6):                  # the loaf's outline with round ends (as in Sam's photo)
+        P0 = (A[0] + (B[0] - A[0]) * t0, A[1] + (B[1] - A[1]) * t0)
+        P1 = (A[0] + (B[0] - A[0]) * t1, A[1] + (B[1] - A[1]) * t1)
+        k0, k1 = ka + (kb - ka) * t0, ka + (kb - ka) * t1
+        r0, r1, m0, m1 = (h1 - h0) / 2 * k0, (h1 - h0) / 2 * k1, (h0 + h1) / 2 * k0, (h0 + h1) / 2 * k1
+        side = 1 if P1[0] >= P0[0] else -1
+        pts = []
+        for i in range(n + 1):                         # the far end's cap, then the near end's
+            t_ = math.pi / 2 - math.pi * i / n
+            pts.append((P1[0] + side * r1 * 0.7 * math.cos(t_), P1[1] - m1 - r1 * math.sin(t_)))
+        for i in range(n + 1):
+            t_ = -math.pi / 2 - math.pi * i / n
+            pts.append((P0[0] + side * r0 * 0.7 * math.cos(t_), P0[1] - m0 - r0 * math.sin(t_)))
+        return pts
+    p.poly(capsule(0.06, 0.94, 0.004, 0.064), (226, 168, 92), INK, 1.0)          # the golden loaf
+    p.poly(band(0.1, 0.9, 0.03, 0.04), [(120, 170, 80), (230, 150, 140), (240, 210, 120)][idx % 3], None, 1)  # filling
+    for t_ in (0.25, 0.45, 0.65):
+        p.poly(band(t_, t_ + 0.04, 0.048, 0.058), (190, 128, 62), None, 1)       # the crust's slashes
+    p.poly(band(0.15, 0.8, 0.054, 0.06), (252, 240, 220), None, 1)              # its shine through the film
+    p.poly(capsule(0.03, 0.97, 0.0, 0.07), None, (170, 186, 196), 0.9)          # the clear film round it
+
+
+def _basket(p, F, u0, u1, v0, z, idx):
+    """A wire basket tilted forward on the shelf, a pile of wrapped baguettes in it (three below, two on top, each
+    lying along the shelf), its front wires over them and a dark price tag clipped to its front edge."""
+    wire = (70, 72, 78)
+    vb, ht = v0 + 0.32, 0.11
+    F.poly(p, [(u0, vb, z), (u1, vb, z), (u1, vb, z + ht + 0.04), (u0, vb, z + ht + 0.04)], None, wire, 1.0)
+    for k in range(1, 8):                              # the back and floor wires
+        uu = u0 + (u1 - u0) * k / 8
+        F.poly(p, [(uu, v0, z + 0.003), (uu, vb, z + 0.003)], None, wire, 0.6)
+    rows = [(0.26, 0.0), (0.16, 0.0), (0.06, 0.0), (0.21, 0.055), (0.11, 0.055)]
+    for j, (dv, dz) in enumerate(rows):                # far rows first, the top pair last
+        sh = 0.012 * ((j * 7 + idx) % 3)
+        _baguette(p, F.pc, F, u0 + 0.015 + sh, u1 - 0.03 + sh, v0 + dv, z + 0.004 + dz, idx * 5 + j)
+    for k in range(5):                                 # the front wires
+        uu = u0 + (u1 - u0) * k / 4
+        F.poly(p, [(uu, v0, z), (uu, v0, z + ht), (uu + 0.002, v0, z + ht), (uu + 0.002, v0, z)], None, wire, 0.7)
+    F.poly(p, [(u0, v0, z + ht), (u1, v0, z + ht)], None, wire, 1.2)
+    F.poly(p, [(u0, v0, z + 0.04), (u1, v0, z + 0.04)], None, wire, 0.7)
+    tu = (u0 + u1) / 2
+    F.poly(p, [(tu - 0.05, v0 - 0.01, z + 0.0), (tu + 0.05, v0 - 0.01, z + 0.0), (tu + 0.05, v0 - 0.01, z + 0.06),
+               (tu - 0.05, v0 - 0.01, z + 0.06)], (40, 42, 48), INK, 0.8)
+    F.poly(p, [(tu, v0 - 0.012, z + 0.03), (tu + 0.04, v0 - 0.012, z + 0.03), (tu + 0.04, v0 - 0.012, z + 0.055),
+               (tu, v0 - 0.012, z + 0.055)], (244, 244, 240), None, 1)
 
 
 def _card(p, kind_, X, Y, k, idx):

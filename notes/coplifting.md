@@ -7,7 +7,8 @@
 - **Benchmark (rule 3) for the film code's BENCHMARK:** refs references/coplifting/shop/; items: menu screens, glass bake cases, coffee machines, coffee shelf + slogan, blue Greggs sign, till, ceiling with CCTV domes, side-wall chiller, glass shop front + door, café tables and blue chairs (all done).
 - **Sam's notes on the shop (07 Dec), done:** bakes were two discs (foot and top drawn apart: now one solid, hull of both, icing inset: places_shop._bake); fridge stock thin from the angle (now front-on product pictures at true size: places_shop._card); menu screens got photo panels, cup stacks and a milk jug by the coffee. Re-sent.
 - **Sam's notes round 2 (07 Dec), done:** each bake redrawn from Greggs' own photo (references/coplifting/bakes/: sausage roll, steak bake, pink jammie, yum yum): bulging solids, pink jammie a striped ball (screen circle), ring doughnut sugared; baguettes lie on their side in clear film pointing into the fridge (places_shop._baguette). No Greggs chiller photo found (the one found was generic, deleted): baguettes follow Sam's words.
-- **Needs Sam:** his word on the shop picture (third version).
+- **Round 3 (07 Dec), done:** Sam's baguette photo (references/coplifting/bakes/greggs-baguettes-sam.jpg): wire baskets of round-ended wrapped baguettes lying along the shelf, dark price tags (places_shop._basket, _baguette). Sam asked "What are these?" of sausage rolls and steak bakes: a top drawn smaller than its base read as two pieces (a mistake): top now 95% of the base, one solid.
+- **Needs Sam:** his word on the shop picture (fourth version).
 - **Next:** Sam's notes on the shop, then source/coplifting.py from satire_template (scene with the cast in the two views; people depths in the places file), the shot board.
 - **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 (old plainwords log) and the freeze/* branches: not merged, on purpose.
