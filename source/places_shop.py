@@ -354,8 +354,8 @@ def display_counter(p, img, cam, a, t):
 
 BAKE_KINDS = [  # (name, side colour, top colour, length m along the tray, depth m, height m, shape)
     # each drawn from Greggs' own photo (references/coplifting/bakes/; Sam, 7 Dec: "a Greggs reference for each")
-    ('sausage roll', (214, 140, 56), (236, 168, 70), 0.14, 0.045, 0.035, 'roll'),     # a golden log, slashes, meat ends
-    ('steak bake', (210, 146, 64), (236, 186, 100), 0.13, 0.085, 0.04, 'bake'),       # a puffed lozenge, slanted scores
+    ('sausage roll', (214, 140, 56), (240, 170, 72), 0.15, 0.055, 0.05, 'roll'),     # a golden log, slashes, meat ends
+    ('steak bake', (210, 146, 64), (240, 184, 92), 0.15, 0.1, 0.045, 'bake'),       # a puffed lozenge, slanted scores
     ('pink jammie', (224, 150, 176), (240, 160, 196), 0.08, 0.08, 0.05, 'ball'),      # a pink ball, white stripes
     ('ring doughnut', (210, 150, 80), (226, 170, 96), 0.085, 0.085, 0.032, 'ring'),   # a sugared ring
     ('yum yum', (204, 120, 44), (228, 150, 64), 0.14, 0.05, 0.035, 'twist'),          # a plaited twist, white glaze
@@ -431,6 +431,8 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
             p.poly([(ax + ox, ay + oy), (bx + ox, by + oy), (bx - ox, by - oy), (ax - ox, ay - oy)], (252, 242, 246), None, 1)
         p.ell(X - r * 0.35, Y - r * 0.4, r * 0.18, r * 0.1, (250, 214, 228), None, 1)    # its shine
         return
+    if shape in ('roll', 'bake'):                      # Sam (7 Dec): neither looked like the real thing; both are
+        return _pastry(p, F, shape, col, top, u, v, w, dv, z, ht)      # now shaded solids (lofted, lit from above)
     flat = shape in ('ring', 'disc')                   # pastries bulge: foot and top narrower than the middle
     def ring_(f_):
         return [(cu + (a_ - cu) * f_, cv + (b_ - cv) * f_) for a_, b_ in foot]
@@ -481,6 +483,101 @@ def _bake(p, F, shape, col, top, u, v, w, dv, z, ht):
                    (72, 44, 30), None, 1)
 
 
+def _pastry(p, F, shape, col, top, u, v, w, dv, z, ht):
+    """A sausage roll or a steak bake as a real shaded solid, from Greggs' photos (references/coplifting/bakes/):
+    cross-sections lofted along its length, each face lit from above (bright glazed top, darker sides), so a sausage
+    roll is a round golden log with slanted slashes, flaky pale layers at its foot and pale meat at its open ends,
+    and a steak bake a wide puffed pillow whose ends pinch flat, with slanted score lines over its glazed top."""
+    pc = F.pc
+    cv = v + dv / 2
+    nu, nk = 9, 10                                     # sections along it, points round each
+    rings = []
+    for i in range(nu + 1):
+        t_ = i / nu
+        uu = u + w * t_
+        if shape == 'bake':                            # the pillow pinches flat towards its ends
+            s_ = 1.0 - 0.45 * abs(2 * t_ - 1) ** 2.2
+            hh = ht * (1.0 - 0.75 * abs(2 * t_ - 1) ** 3)
+            half = dv / 2 * s_
+        else:
+            half, hh = dv / 2, ht
+        ring = []
+        for j in range(nk + 1):                        # from one foot over the top to the other
+            a_ = math.pi * j / nk
+            c_, sn_ = math.cos(a_), math.sin(a_)
+            if shape == 'bake':
+                sn_ = sn_ ** 0.45                      # a flatter, puffier top
+            ring.append((uu, cv - c_ * half, z + hh * sn_))
+        rings.append(ring)
+    L_ = (0.3, 0.85, -0.45)                            # light from above, a little from the front and the right
+    faces = []
+    for i in range(nu):
+        for j in range(nk):
+            q = [rings[i][j], rings[i + 1][j], rings[i + 1][j + 1], rings[i][j + 1]]
+            P3 = [F.W(*pt) for pt in q]
+            a3, b3, c3 = P3[0], P3[1], P3[3]
+            e1 = [b3[k] - a3[k] for k in range(3)]
+            e2 = [c3[k] - a3[k] for k in range(3)]
+            n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
+            ln = math.sqrt(sum(x_ * x_ for x_ in n)) or 1.0
+            n = [x_ / ln for x_ in n]
+            if n[1] < 0:
+                n = [-x_ for x_ in n]                  # outward is upward on this shell
+            if not pc.sees(*P3[0], *n) and not pc.sees(*P3[2], *n):
+                continue
+            lit = max(0.0, n[0] * L_[0] + n[1] * L_[1] + n[2] * L_[2])
+            mid = tuple(sum(pt[k] for pt in q) / 4 for k in range(3))
+            faces.append((F.dist(*mid), q, lit, j))
+    outline = []
+    for _, q, _, _ in faces:
+        r_ = pc.poly3([F.W(*pt) for pt in q])
+        outline += r_
+    if not outline:
+        return
+    p.poly(_hull(outline), dk(col, 0.78), None, 1)
+    for _, q, lit, j in sorted(faces, key=lambda f_: -f_[0]):
+        up = abs(F.N(0, 0, 1)[1]) and None             # (the photos: a rich orange glazed top, pale flaky sides)
+        mid3 = [F.W(*pt) for pt in q]
+        e1 = [mid3[1][k] - mid3[0][k] for k in range(3)]
+        e2 = [mid3[3][k] - mid3[0][k] for k in range(3)]
+        nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
+        upf = abs(nn[1]) / (math.sqrt(sum(x_ * x_ for x_ in nn)) or 1.0)
+        c = mix((236, 172, 92), (212, 112, 30), min(1.0, upf ** 1.5))
+        c = mix(c, (255, 226, 160), max(0.0, lit - 0.85) * 2.0)
+        r_ = pc.poly3([F.W(*pt) for pt in q])
+        if r_:
+            p.poly(r_, c, c, 0.6)
+    lift = 0.002
+    if shape == 'roll':
+        for i in range(1, nu, 2):                      # slanted slashes over the top
+            a0 = rings[i][nk // 2 - 2]
+            b0 = rings[i + 1][nk // 2 + 2]
+            F.poly(p, [(a0[0], a0[1], a0[2] + lift), (a0[0] + 0.004, a0[1], a0[2] + lift),
+                       (b0[0] + 0.004, b0[1], b0[2] + lift), (b0[0], b0[1], b0[2] + lift)], (150, 72, 24), (150, 72, 24), 1.4)
+        for i in (0, nu):                              # the open ends: pastry ring round pale meat
+            ring = rings[i]
+            q = pc.poly3([F.W(*pt) for pt in ring])
+            if q:
+                p.poly(q, (240, 206, 150), INK, 0.7)
+            inner = [(pt[0], cv + (pt[1] - cv) * 0.62, z + (pt[2] - z) * 0.62 + ht * 0.12) for pt in ring]
+            q = pc.poly3([F.W(*pt) for pt in inner])
+            if q:
+                p.poly(q, (226, 190, 172), None, 1)
+        for side in (0, nk):                           # the flaky pale layers along its foot
+            for k in range(2):
+                zz = z + ht * (0.12 + 0.12 * k)
+                F.poly(p, [(u + w * 0.05, rings[0][side][1], zz), (u + w * 0.95, rings[0][side][1], zz),
+                           (u + w * 0.95, rings[0][side][1], zz + 0.002), (u + w * 0.05, rings[0][side][1], zz + 0.002)],
+                       (246, 214, 160), None, 1)
+    else:
+        for i in range(2, nu - 1, 2):                  # slanted scores over the puffed top
+            a0 = rings[i - 1][2]
+            b0 = rings[i + 1][nk - 2]
+            F.poly(p, [(a0[0], a0[1], a0[2] + lift), (a0[0] + 0.005, a0[1], a0[2] + lift),
+                       (b0[0] + 0.005, b0[1], b0[2] + lift), (b0[0], b0[1], b0[2] + lift)], (176, 104, 40), None, 1)
+    p.poly(_hull(outline), None, INK, 0.9)
+
+
 def _bakes(p, F, L, v0, v1, z, a, tier):
     """Rows of bakes on one tray tier: one kind per tray, trays across the case, back rows first."""
     trays = max(1, int(L / 0.42))
@@ -491,13 +588,17 @@ def _bakes(p, F, L, v0, v1, z, a, tier):
                    ((k + 1) * tw - 0.015, v1 - 0.01, z + 0.002), (k * tw + 0.015, v1 - 0.01, z + 0.002)],
                (40, 40, 44), INK, 0.8)
         per = max(1, int((tw - 0.04) / (ln + 0.018)))
-        rows = max(1, int((v1 - v0 - 0.02) / (dp + 0.018)))
+        rows = max(1, int((v1 - v0 - 0.02) / (dp + (0.05 if shape == 'roll' else 0.018))))   # rolls apart, so each
+        if shape == 'roll':                                                                   # shows its round top
+            dp_draw = dp
+        else:
+            dp_draw = None
         for r in range(rows - 1, -1, -1):
             vv = v0 + 0.02 + r * (v1 - v0 - 0.04) / rows
             for j in range(per):
                 u = k * tw + 0.03 + j * (tw - 0.06) / per
-                _bake(p, F, shape, col, top, u, vv, (tw - 0.06) / per - 0.014, (v1 - v0 - 0.04) / rows - 0.014,
-                      z + 0.004, ht)
+                _bake(p, F, shape, col, top, u, vv, (tw - 0.06) / per - 0.014,
+                      dp_draw or (v1 - v0 - 0.04) / rows - 0.014, z + 0.004, ht)
 
 
 @kind('back counter', params={'colour': 'c', 'top': 'c', 'face': 's', 'doors': 'n'},
