@@ -96,6 +96,12 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   ends with the CranbriJoos sign-off** (the beaver sipping from the carton, my slurp, 1.6 s): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
   `HOOK`), from the clean render in `source/data/`.
+- **The movement monitor runs by itself (Sam's Y and Y, 7 Dec; rulebook, "Checks are advised"):** after every clip
+  and animatic the engine runs `monitor.auto`: what each drawn thing really does (order, pops, speed, lean, and the
+  film's beats: takes, puts, touches, appears, vanishes, moves) with three pictures (colour, glow, paths). Open
+  `source/data/monitor/FILM/T0-T1/monitor/` (report.txt, sheet-*, paths-*, fault-*) BEFORE sending; tell Sam only real
+  faults. A new film writes `source/FILM_monitor.py` (monitor_beats) at Build, one line per complicated moment; a beat
+  it cannot check yet prints "blind": practise it, never pass it. Any shot by hand: `python3 source/monitor.py FILM T0 T1`.
 - **The every-frame watch (Sam's Y, 27 Nov; seeing test):** named in the one-line check offer before every clip or
   animatic (about 1 minute a second of film to render plus the look). On his Y: `seeing.py render CASE --film MOD
   --span T0 T1`, then `seeing.py watch CASE --film NAME`: only frames changed since that film's last watch are shown

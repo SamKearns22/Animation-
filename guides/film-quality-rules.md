@@ -237,6 +237,10 @@ _For clips, animatics and finals:_
   the job's notes, results in `notes/learn/`): no kit tests, body check or critique; sent as made. The body check runs
   only when asked (`BODYCHECK=1`); kit tests at a major film's start (when I give the screenplay and title) and end (when I ask for the film's lessons) only (kittest `practice_mode`, `kit_tests_per_film`).
   **Always test anything we build** (its own kit test, run once).
+  **The one exception: the movement monitor runs by itself (Sam's Y and Y, 7 Dec)** on every complicated shot (two or
+  more people moving, anything held or moved, any contact) at blocking and before every clip or animatic, for every
+  film from Coplifting on: "This tool must be applicable to any conceivable situation." What it is and why:
+  notes/proposals/movement-monitor.md; the tool: `source/monitor.py`.
 - **No check sheet before an animatic unless I ask**: render the animatic and send it; my notes come on the animatic itself.
   **No animatic while a shot is missing anyone the brief puts in it**: say so instead.
 - **"Override" skips everything between me and that one ask (Sam's pick, 23 Nov):** when my own latest message has
