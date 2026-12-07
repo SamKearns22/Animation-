@@ -11,6 +11,8 @@ MAP
                  are flagged for a new film (hair3d.flat_hair)
   tied_hair_solid() Coplifting (7 Dec): the low ponytail is hidden by the neck from the front and seen from the side;
                  a high bun is round on top, never cut flat by the hair's box (both faults seen while practising)
+  work_clothes_every_view() Coplifting cast (7 Dec): the polo, police vest and hoodie drawn in every turn; side-on
+                 the vest has its own drawing (no broken POLICE); the robber's grey stubble is the same grey turned
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
@@ -505,3 +507,40 @@ def tied_hair_solid():
     ok = front < 30 and side > 800 and old_front > 300 and top < 0.4 and old_top < 0.4
     return ok, (f'ponytail below the chin: front {front} px (old fault {old_front}), side {side} px; bun top rows '
                 f'{top:.2f} of its width (without the taller box {old_top:.2f})')
+
+
+@test
+def work_clothes_every_view():
+    """Coplifting chat 3 (7 Dec; people_work.py): each new piece shows in every turn (front, three-quarter, side,
+    behind); side-on the vest is its own drawing, so POLICE is never wrapped into 'LICE' / 'POL' (cast picture 1);
+    the arm hangs whole over the hi-vis (limbs.KEEP_OVER: no yellow glow under the arm); the robber's stubble is his
+    own grey in the front and the side (the old turned stubble was a brown patch with no grain)."""
+    import numpy as np
+    from PIL import Image
+    import people as PE
+    import people_parts as PP
+    import people_work as PW
+    import limbs
+    from satire_style import install_circle_hands
+    install_circle_hands(PP.B)
+    PP.B.SS = 1
+    ppl = PE.install(dict(PE.load('coplifting')))
+    cam = PP.B.Cam(1.0, 540, 960)
+
+    def px(who, yaw, col, tol=24):
+        tile = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        PP.V.person(tile, cam, 540, 700, 1.2, dict(ppl[who]), 0.0, yaw)
+        a = np.asarray(tile.convert('RGB')).astype(int)
+        return int((np.abs(a - np.array(col)).sum(2) < tol).sum())
+    out = []
+    vest = [px('officer1', y, PW.HIVIS) for y in (0, 45, 90, 180)]
+    out.append(min(vest) > 3000)
+    out.append(PE.turned()['police'].get('own', {}).get('side') is PW.police_side)
+    out.append(PW.HIVIS in limbs.KEEP_OVER)
+    rob = ppl['robber']
+    grey = PP.stub_tone(rob['skin'], rob['kit_face'])
+    stub = [px('robber', y, grey, 8) for y in (0, 90)]
+    out.append(min(stub) > 300)
+    polo = [px('employee', y, PP.dk(tuple(ppl['employee']['jacket']), 1.0), 6) for y in (0, 90, 180)]
+    out.append(min(polo) > 2000)
+    return all(out), f'vest yellow px by turn {vest}; side own drawing {out[1]}; arm kept whole {out[2]}; grey stubble px front, side {stub}; polo px {polo}'

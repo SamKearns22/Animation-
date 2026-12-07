@@ -667,6 +667,8 @@ def _fact(d, key, val, people):
         d['nose'] = val.strip()
     elif key == 'soft':                            # GTA (20 Nov): a young, pretty face (no eye bags, faint folds)
         d['soft'] = True
+    elif key == 'creased':                         # Coplifting (7 Dec, the robber): a weathered face at rest
+        d['creased'] = float(val) if val.strip() else 1.0   # (people_parts.creased: forehead, frown, crow's feet ...)
     elif key == 'deep set':
         d['deep_set'] = True
     elif key == 'body':
@@ -749,6 +751,11 @@ def _fact(d, key, val, people):
             d['beard'] = colour(rest)                          # (Danny's ginger-brown, not the photo's grey read)
         elif kind == 'stubble':
             d['stub'] = float(rest or 0.84)
+            for q in parts[1:]:                    # Coplifting (7 Dec): 'colour C', stubble in its own colour (grey)
+                w, _, c = q.partition(' ')
+                if w != 'colour':
+                    raise DescriptionError('beard: stubble K, colour C')
+                d['stub_c'] = colour(c)
         elif kind == 'boxed':
             d['beard'] = colour(rest)
         elif kind == 'short':                      # B1 (27 Nov): a house head's solid short full beard, colour C
@@ -882,9 +889,9 @@ def person(d):
             sp['lash_lid'] = True
     fc = dict(m=dict(d.get('face_m', {})), iris=d.get('eyes', (70, 60, 50)), lip=d.get('lips', (190, 120, 110)),
               brow=sp['brow_c'], hair='crop' if style == 'short' else style, turned=style)
-    for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('beard', 'beard'), ('freckles', 'freckles'),
+    for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('stub_c', 'stub_c'), ('beard', 'beard'), ('freckles', 'freckles'),
                   ('glasses', 'glasses'), ('brow_thick', 'brow_thick'), ('lashes', 'lashes'), ('pencil', 'pencil'),
-                  ('glasses_thick', 'glasses_thick'), ('hair_big', 'hair_big'), ('hair_streak', 'hair_streak'), ('hair_loose', 'hair_loose'), ('soft', 'soft'), ('hoops', 'hoops'), ('pony_high', 'pony_high'), ('stud_k', 'stud_k'),
+                  ('glasses_thick', 'glasses_thick'), ('hair_big', 'hair_big'), ('hair_streak', 'hair_streak'), ('hair_loose', 'hair_loose'), ('soft', 'soft'), ('creased', 'creased'), ('hoops', 'hoops'), ('pony_high', 'pony_high'), ('stud_k', 'stud_k'),
                   ('hair_buzz', 'hair_buzz'), ('hair_messy', 'hair_messy'), ('hair_cut', 'cut'),
                   ('piercings', 'piercings'), ('nose', 'nose')):
         if k in d:
@@ -1122,6 +1129,7 @@ def crowd_person(d, i, s=0, job=None):
 def _extras():
     import people_parts as PP
     import people_famous as PF
+    import people_work as PW
     return {'wig': ('head', PP.wig_head), 'robe': ('torso', PP.robe_torso), 'officer': ('torso', PP.officer_torso),
             'open shirt': ('torso', PF.open_shirt), 'crucifix': ('torso', PF.crucifix), 'lanyard': ('torso', PF.lanyard), 'scarf': ('torso', PF.scarf),
             'zip': ('torso', PF.zip_top), 'tracksuit': ('torso', PF.tracksuit_top), 'open collar': ('torso', PP.collar_torso),
@@ -1131,7 +1139,9 @@ def _extras():
             'scoop': ('torso', PP.scoop_torso), 'headphones': ('torso', PP.headphones_torso),
             'vest': ('torso', PP.vest_torso), 'tank': ('torso', PP.vest_torso),
             'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso),
-            'leather': ('torso', PF.leather_top)}
+            'leather': ('torso', PF.leather_top),
+            'polo': ('torso', PW.polo_torso), 'badge': ('torso', PW.badge_torso),       # Coplifting (7 Dec):
+            'police': ('torso', PW.police_torso), 'hoodie': ('torso', PW.hoodie_torso)}  # people_work.py
 
 
 def turned():
@@ -1139,6 +1149,7 @@ def turned():
     (None: nothing of it shows from behind); 'own', a bespoke drawing for a view, in place of the front's wrapped."""
     import people_parts as PP
     import people_famous as PF
+    import people_work as PW
     return {'robe': dict(back=PP.robe_back), 'officer': dict(back=PP.officer_back), 'open shirt': dict(back=None),
             'crucifix': dict(back=None), 'lanyard': dict(back=None), 'scarf': dict(back=PF.scarf_back), 'zip': dict(back=PF.zip_back), 'tracksuit': dict(back=PF.tracksuit_back),
             'open collar': dict(back=None, own={'three': PP.collar_three, 'side': PP.collar_side}), 'flowers': dict(back=PP.flowers_torso),
@@ -1147,7 +1158,9 @@ def turned():
             'scoop': dict(back=None), 'headphones': dict(back=PP.headphones_back, own={v: PP.headphones_view(v) for v in PP.PHONES_YAW}),
             'vest': dict(back=PP.vest_back, own={'side': PP.vest_side}),
             'tank': dict(back=PP.vest_back, own={'side': PP.vest_side}),
-            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back)}
+            'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back),
+            'polo': dict(back=PW.polo_back), 'badge': dict(back=None), 'police': dict(back=PW.police_back, own={'side': PW.police_side}),
+            'hoodie': dict(back=PW.hoodie_back)}
 
 
 def pieces(sp):
@@ -1203,7 +1216,8 @@ def _head_parts():
 
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
-          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather')
+          'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
+          'polo', 'badge', 'police', 'hoodie')
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 
@@ -1238,6 +1252,9 @@ def install(cast):
     import people_hats as PH                     # craft change 1: a crowd member's beanie or cap, every view
     if PH.draw not in V.HEAD_WEAR:
         V.HEAD_WEAR.append(PH.draw)
+    import people_work as PW
+    if PW.police_strap_over not in V.HEAD_WEAR:        # Coplifting: the vest's strap over the arm, side-on
+        V.HEAD_WEAR.append(PW.police_strap_over)
     if PP.headphones_over_neck not in V.HEAD_WEAR:   # GTA chat 10: from behind the neck is drawn after the torso's
         V.HEAD_WEAR.append(PP.headphones_over_neck)  # props, so the band round its back is drawn again over it
     for sp in cast.values():                     # one person may have several looks (Brand's four): the head and

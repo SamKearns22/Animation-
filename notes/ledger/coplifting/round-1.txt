@@ -1,0 +1,72 @@
+== critique, round 1 pass 1 (2026-12-07): 9 fault(s), 4 can't tell
+-- look.md --
+1: Five cartoon figures, front, back, side, faces; tiny labels "Assistant manager (1.72 m)", "Employee", "Officer", "Robber".
+2: Five neutral head-and-shoulder portraits: blonde woman, dark-skinned woman, two police vests, grey-haired scowling man in hoodie.
+3: Three side views: two in yellow police vests, one grey-haired man in black holding green bag.
+-- result.md --
+## Faults
+FAULT P4 O4 [1, 2, 3]: Officer 1 - brief says rotund and thick-set, but he is the same slim build and same narrow face as Officer 2 in front, side and head views.
+FAULT O5 A1 [1, 2, 3]: both officers - no duty belt anywhere; the vest just ends over black trousers. Brief lists it.
+FAULT O1 [2, 3]: officers' vests - the word POLICE is on the vest in panel 1 but missing in the panel 2 close-up chest. Panel 3 side view cannot show it, so check the back view too.
+FAULT P4 A1 [2]: employee - her polo has no name badge (brief says the polo has one). Her hair is cropped at the top, so the high bun cannot be seen. The manager's low ponytail is also not shown from the front; it is only in the side view.
+FAULT P1 O5 [3, 1]: robber's bag - hand floats above the bag with a gap, and there is no handle joining them. Panel 1 rows 2 and 3 show the same.
+FAULT P5 [3]: officers' side view - the black arm starts in the middle of the vest top at the collar, not at a shoulder. It reads as an arm growing from the chest.
+FAULT P11 P4 [2, 3]: robber - neck is a pinker, warmer colour than his pale grey face, so the head looks stuck on. Check the other heads too (the manager's neck looks slightly different from her face).
+FAULT O4 [3]: robber's bag is about twice his shoulder width and hangs at knee level, so it is oversized against him. Joggers show only a small stub below it.
+FAULT A4 O6 [2, 3]: dark stray fragments along the top edge of both panels, which look like cropped shoes from the row above. Also the officers' and robber's shoes touch or cut at the bottom edge of panel 3.
+CAN'T TELL P13 [3]: the hood lying on the robber's back - only a grey lump on the shoulder. A back view or a larger crop would show it.
+CAN'T TELL P14 [2]: robber's eyes under heavy brows - the pupils are tiny. A tighter crop of the eyes would show whether they stay whole.
+CAN'T TELL P2 [1]: scowl and mean look at phone size. Only the panel 2 face reads as a scowl; the panel 1 face is a few pixels. A phone-size crop of the faces would show it.
+CAN'T TELL O1 [1]: the column labels and heights are unreadable at phone size. A larger label would show them.
+
+## Checked
+1-3
+
+## Cold look
+My look.md named the people, the vests, the bag, the labels and the scowl. It missed:
+- The word "greggs" on the polos and the POLICE vest text (I wrote only "police vests").
+- The missing duty belt and the missing employee badge.
+- The bag handle gap.
+- That the robber's side view carries no visible hood.
+- That Officer 1 reads as slim rather than rotund. I did not call the officers different in build, which was my miss.
+- That "blonde woman" and "dark-skinned woman" were not named by role, which is fine in a cold look.
+
+## Not on the list
+- Stray fragments and cropped feet at panel edges. suggested line: "No panel has pieces of other figures or cut-off feet at its edge."
+- Neck and face colour matching on every person. suggested line: "Neck, face and hands are the same skin colour."
+- Whether each person's build is clearly different from the others (slim, thick-set, willowy). suggested line: "Each person's body shape matches the brief's build, and no two figures look like the same template."
+- Prop handles and grips. suggested line: "A held bag shows its handles and the hand closes on them."
+- Readable text at phone size. suggested line: "Small labels and logos read at phone size, or are left off."
+
+== critique, round 1 pass 2 (2026-12-07): 7 fault(s), 2 can't tell
+-- look.md --
+1: Character sheet, five standing people in front, back, side rows plus faces; labels "Manager (1.72 m)", "Employee (1.65 m)", "Officer 1 (1.78 m)", "Officer 2 (1.80 m)", "Robber (1.74 m)"; green bag.
+2: Five close-up faces: blond woman, braided dark-skinned woman, brown-haired man, bearded man, grey stubbled man; yellow vests; blue "gr egs" logos.
+3: Three side-view men: two in yellow vests, grey-haired man in black carrying large green bag; neutral, standing.
+-- result.md --
+## Faults
+FAULT P4 [1, 2]: manager's hair - brief says straight straw-blonde hair in a low ponytail. Front views show a tight cap with grid lines that reads as a beanie or helmet. No ponytail on the front or three-quarter rows. Only the side-on tile hints at hair behind the head.
+FAULT O4 P4 [1, 2, 3]: Officer 1 - brief says rotund, thick-set, the broadest of the five. He is drawn the same width as Officer 2, and in side view his vest is no deeper. His face is the same narrow oval, with no heavier jaw or neck. The body-type brief is missed in every row.
+FAULT P1 [1, 3]: robber's bag - the fist sits on top of the bag with no handles in it. The bag hangs below the hand with a gap, so it is not gripped. The side view is the clearest. The bag is also not visibly "full": it has a flat top with two items poking out.
+FAULT P2 [1, 2, 3]: robber - "scowling and mean" is only the brows. The eyes are tiny and the mouth is a small flat line, so at phone size (panel 1) and in the side tile (panel 3) he reads as neutral, not mean. The creases vanish in panel 1 and 3. In side view the stubble is a pale blob on the cheek, not on the jaw.
+FAULT O3 [1, 3]: officers' kit - the duty belt is only a plain black band at the vest hem, with no pouches, holster or cuffs. The side view shows no body camera, and the radio sits on the very back edge of the vest at the shoulder, poking above the vest outline. The kit does not read as a police belt or radio.
+FAULT O1 [1]: the size labels and the vest word POLICE are unreadable at phone size. The Greggs logo is a scribbly hand-drawn "greggs", not the real yellow-on-blue wordmark. In panel 1 the logo is a blur.
+FAULT P5 [3]: officers' arms in side view - the black sleeve is a straight strip laid over the middle of the vest from the top edge. It does not grow out of a shoulder. It reads as a stripe, not an arm.
+CAN'T TELL P7 [1]: true heights (1.65 to 1.80 m) - the heads and feet are within a few pixels of each other. A sheet with a ruler line, or a side-by-side height chart, would show it.
+CAN'T TELL P13 [1]: manager "willowy" - she is the same width as the employee. A sheet that puts the two bodies on a shared outline would show it.
+
+## Checked
+1-3
+
+## Cold look
+Missed or wrong: I read the logo as "gr egs" when it is "greggs". I did not name the name badge, the POLICE text, the ponytail or bun, or the scowl. I did not note the ponytail's absence either. I called panel 3 "neutral", so the robber's scowl did not read in the side tile. I called the manager just "blond woman", with nothing about a ponytail. That is the cold-look sign that the ponytail does not read as a ponytail and the hair looks like a cap. Nothing in the cold look said "rotund", so Officer 1's build also did not read.
+
+## Not on the list
+1. Robber's face colour is paler than his neck in panel 2 (the neck is pinker). Suggested line: P4b "Face, neck and ears are one skin colour on every person."
+2. Robber's hair is a solid cap, not "short thinning" as briefed. Suggested line: P4c "Hair density and hairline match the brief's words (thinning, receding, tied back)."
+3. The robber's hoodie sleeves and drawstrings are near-black on black and vanish at phone size. Suggested line: O3b "Dark clothing keeps visible edges and folds at phone size."
+4. Officer legs are thin under a bulky vest in side view. Suggested line: P11b "Torso, leg and arm widths stay in believable proportion in side view."
+5. The three-quarter row's bag swaps hand relative to the front row, so the bag hangs from a different side. Suggested line: P8b "A held prop stays in the same hand in every row of a sheet."
+
+critique, pass 2: faults fixed as one list: bag handles now show between fist and rim (longer drop); the bag fuller, food higher over the rim
+

@@ -1,0 +1,41 @@
+{
+ "round": 1,
+ "stage": "cast",
+ "panels": [
+  {
+   "img": "source/data/critique-src/coplifting/cast.jpg",
+   "is": "The cast of a deadpan cartoon about shoplifting at a Greggs bakery in Britain, all INVENTED people (no real faces), at true heights. Columns: the assistant manager (white woman, 45, straw-blonde straight hair in a low ponytail, willowy, navy Greggs polo with the yellow-on-blue Greggs logo and, hers only, a white name badge), the employee (black woman, 19, braids up in a high bun, the same polo), Officer 1 (white man, thirties, a bit rotund and thick-set: the broadest of the five), Officer 2 (Middle Eastern man, thirties, bearded), both UK response officers in a hi-vis yellow vest cover with POLICE, radio, body camera and duty belt over a black long-sleeved top, no hats indoors, and the robber (pale man, fifties, creased weathered face, short thinning grey-brown hair, grey stubble, scowling and mean, black hoodie with the hood down, grey joggers, a large green bag for life full of stolen food in his hand). Rows: front, three-quarter, side-on (the film shows the officers front on across the counter and the robber side-on at the fridge behind them), then heads and chests larger. Flat cartoon house style, circle hands by design. Seen at phone size.",
+   "parts": "APO",
+   "refs": [],
+   "closeups": false,
+   "new": "Coplifting work clothes (Greggs polo, police vest, hoodie, bag for life, creased face, grey stubble)",
+   "drawn": "people_work.police_torso"
+  },
+  {
+   "img": "source/data/critique-src/coplifting/cast.jpg",
+   "crop": [
+    0,
+    2640,
+    1940,
+    3340
+   ],
+   "is": "Detail: the five heads and upper chests front on, larger (manager, employee, Officer 1, Officer 2, robber). The robber should read as weathered (creases), grey-stubbled and scowling; the women's polo collars; the officers' vest tops with radio and body camera (the POLICE panel is lower, outside this crop); the hoodie's hood lying round the neck and its drawstrings.",
+   "parts": "APO",
+   "refs": [],
+   "closeups": false
+  },
+  {
+   "img": "source/data/critique-src/coplifting/cast.jpg",
+   "crop": [
+    780,
+    1780,
+    1940,
+    2640
+   ],
+   "is": "Detail: the two officers and the robber side-on (as camera B sees the robber at the fridge): the vest seen from the side with its strap over the shoulder and the duty belt, the hoodie's hood lying on his back, the bag for life seen broad side-on hanging from his fist, full of food.",
+   "parts": "APO",
+   "refs": [],
+   "closeups": false
+  }
+ ]
+}

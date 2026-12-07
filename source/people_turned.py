@@ -275,7 +275,11 @@ def _marks(pen, f, L, sp):
            (e * 0.7, 0.62), (L['mw'] * 0.75, L['lip17'] + 0.04), (0.0, L['lip17'] + 0.03),
            (-L['mw'] * 0.75, L['lip17'] + 0.04), (-e * 0.7, 0.62)]
     if fc.get('stub'):
-        pen.poly(curve(f.pts(jaw), 3), dk(skin, fc['stub']), None)
+        pen.poly(curve(f.pts(jaw), 3), PP.stub_tone(skin, fc), None)
+        if fc.get('stub_c') is not None:                       # new (Coplifting): the front's lip shade and grain too
+            pen.poly(curve(f.pts([(-L['mw'] * 0.6, L['lip0'] - 0.005), (0.0, L['nose_y'] + 0.01),
+                                  (L['mw'] * 0.6, L['lip0'] - 0.005), (0.0, L['lip0'] + 0.01)]), 3), PP.stub_tone(skin, fc), None)
+            PP.stub_dots(pen, f, L, fc, skin, len(sp.get('who', '')))
     if fc.get('beard'):
         b = fc['beard']
         pen.poly(curve(f.pts(jaw), 3), b, INK, 1.6)

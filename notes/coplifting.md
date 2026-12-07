@@ -1,22 +1,14 @@
 # Notes for Coplifting (one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Rules that bite next:** 74 (beat sheet and acting list), Statement Two (two new hairstyles learned first), 24 (cost).
-- **Done:** plan chat 1 (07 Dec): brief checklist, 19 shots locked (Sam Y), estimate 22% (Sam Y), Sam's answers below, beat sheet sent (notes/coplifting-beats.md).
-- **RESUMED (7 Dec 10:35):** the helper tools are mended (16 of 16 working; notes/tool-health-fix.md). Sam: "Once the fixes are done, switch back to the film."
-- **Done (chat 2, 07 Dec):** the acting list (below; sent to Sam). The two hairstyles learned as solid 3D haircuts (hair3d: a tail and a bun on a pulled-back cut; `cut NAME` on the people file's hair line; kittest tied_hair_solid); three versions each sent: renders/coplifting/manager-ponytail-3-versions.png, employee-braided-bun-3-versions.png.
-- **Sam's picks (07 Dec):** "2 on both": the manager's ponytail 2 (longer and fuller, hair3d pony_low_2) and the employee's bun 2 (high on top, braid_bun_2); set in story/coplifting-people.txt. Tied hair is now a proven method (methods.py hair_tied).
-- **Sam's Y (07 Dec):** both women's body shapes right as drawn (references/coplifting/*-build.json).
-- **Needs Sam:** nothing.
-- **Next:** Opus high: the cast picture (Build pack, rule 89 critique): the two officers (police uniform), the robber (hood down, short thinning grey-brown hair, grey stubble), Greggs uniforms, bag for life.
+- **Rules that bite next:** 41, 89 (sets critique), 24 (cost: film 4.6% so far of the 22% plan), Right first time 1 (the shop is new).
+- **Done:** plan chat 1 (beat sheet, 19 shots locked, 22% Y); chat 2: acting list sent, both tied hairstyles (Sam: "2 on both"), both women's builds Y.
+- **Done (chat 3, 07 Dec):** the cast picture, all five in costume: animations/coplifting/cast-picture.jpg (sent). New kit pieces in source/people_work.py (polo, badge, police vest with own side view and strap over the arm, duty belt, hoodie, bag for life `bag_prop`), `creased: K` face lines, `beard: stubble K, colour C`; robber's scowl = acting set irritated clear (coplifting_cast.FACE). Critique hunts 1-2 fixed (`critique.py fixed`); casts checks match and build clean; kittest work_clothes_every_view passes. Robber's hair: pale short crop (the buzz's front stipple does not turn: castsheet match).
+- **Needs Sam:** Y or N on the cast picture (asked 07 Dec).
+- **Next:** on Sam's Y: Opus high: the Greggs shop (two flat paintings, counter side A and seating/fridge side B; places kit), sets critique. On notes: Notes round on the cast first.
 - **Read:** guides/job-packs.md Build.
-- **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
+- **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log: not merged, on purpose. The freeze/* branches (huangderful, dwpd, patriots5, disgraced) are finished films' frozen copies: not merged, on purpose.
 - **Open rule requests:** none.
-| not kit | coplifting-people.txt | the film's own people file (its cast), read by the people kit; not a shared piece |
-- **For Claude:** no film code yet; start from source/satire_template.py as source/coplifting.py.
-
-
-Screenplay and title: given 07 Dec 2026 (the film's start: kit tests, rule 90)
 
 ## Kit found at the start
 (kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
@@ -113,7 +105,7 @@ Unmeasured: none; every row is priced from the nearest past film (Disgraced 20.7
 | thing, build or risky move | KNOWN (where) or NEW | why | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|
 | Manager, employee, two cops, robber (invented faces) | KNOWN: people kit (people.py), woman's build, boxed beard | no likeness work | cast | 1.5 | Disgraced cast | |
-| Police uniform | KNOWN-ish: Met officers in source/power_crime_cast.py, moved into the people kit | hi-vis over black | cast | 0.5 | Disgraced cast | |
+| Police uniform | KNOWN-ish: Met officers in source/power_crime_cast.py, moved into the people kit | hi-vis over black | cast | 0.5 | Disgraced cast | chat 3 (cast, all rows): 2.0 |
 | Black hoodie with hood up | NEW | hood is a new garment, front and side | cast | 1 | Disgraced cast | |
 | Greggs uniform, bag for life | NEW | flat parts on the people kit; bag fills up | cast | 1 | Disgraced cast | |
 | The Greggs shop: two flat paintings (counter side, seating side) with fridge, coffee machine, holding oven | NEW | one plan in metres, one painting per camera | sets | 4 | DWP'd sets | |

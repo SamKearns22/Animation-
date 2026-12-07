@@ -355,16 +355,10 @@ def _front_head(img, p, sp, t, hx, hy):
            (e * 0.7, 0.62), (L['mw'] * 0.75, L['lip17'] + 0.04), (0.0, L['lip17'] + 0.03),
            (-L['mw'] * 0.75, L['lip17'] + 0.04), (-e * 0.7, 0.62)]
     if fc.get('stub'):                                        # stubble: a shade over the jaw and the upper lip
-        p.poly(curve(f.pts(jaw), 3), dk(skin, fc['stub']), None)
+        p.poly(curve(f.pts(jaw), 3), stub_tone(skin, fc), None)
         p.poly(curve(FF.mouth.pts([(-L['mw'] * 0.6, L['lip0'] - 0.005), (0.0, L['nose_y'] + 0.01),
-                            (L['mw'] * 0.6, L['lip0'] - 0.005), (0.0, L['lip0'] + 0.01)]), 3), dk(skin, fc['stub']), None)
-        rng = np.random.default_rng(len(who))
-        light = fc['stub'] >= 0.9                          # a very light fade (GTA chat 9, Jason): finer, fainter
-        for _ in range(110 if light else 60):
-            u, v = rng.uniform(-e * 0.8, e * 0.8), rng.uniform(0.62 if light else 0.7, 0.96)
-            if abs(u) < L['jw'] * 0.5 * (1.0 - (v - 0.82) * 2.2):
-                p.poly(oval(*f(u, v), *((1.0, 1.0) if light else (1.6, 1.6)), 6),
-                       dk(skin, fc['stub'] - (0.06 if light else 0.12)), None)
+                            (L['mw'] * 0.6, L['lip0'] - 0.005), (0.0, L['lip0'] + 0.01)]), 3), stub_tone(skin, fc), None)
+        stub_dots(p, f, L, fc, skin, len(who))
         o = curve(f.pts(outl), 4)                             # the face's ink back over the stubble's edge (line-work
         p.line(o + o[:1], INK, 2.6)                           # check, chat 3: the jaw lost its outline)
     if fc.get('beard'):                                       # a short boxed beard and a moustache
@@ -477,6 +471,70 @@ def face_detail(p, f, L, fc, skin, seen=_all_seen):
                                 (sgn * L['mw'] * 0.76, L['lip13'] + 0.03)]), 3), dk(skin, 0.78), 1.6)
     if not fc.get('beard') and not soft and seen(0.0, 0.93):
         p.line(open_curve(f.pts([(-0.025, 0.93), (0.0, 0.94), (0.025, 0.93)]), 3), dk(skin, 0.8), 1.4)
+    if fc.get('creased'):
+        creased(p, f, L, skin, fc['creased'], seen)
+
+
+def creased(p, f, L, skin, k=1.0, seen=_all_seen):
+    """Coplifting (Sam's brief row 9, 7 Dec: the robber, fifties, "creased lines on his face (years on the street,
+    alcohol)"): a weathered face at rest, from the agelines tool's six creases (agelines.LINES) drawn by hand on an
+    invented face: forehead lines across the brow even at rest, the two frown lines between the brows, crow's feet
+    fanning from the outer eye corners, a second fold under each eye bag, the cheek hollow, and marionette lines down
+    from the mouth corners. Darker skin, never ink (as smile_crease); k (people file `creased K`) scales how dark.
+    Face units, so the turned head draws the same lines (people_turned calls face_detail with its own pen and seen)."""
+    sh = dk(skin, 0.84 - 0.08 * k)
+    w = 1.3 + 0.5 * k
+    top = L['brow_y'] - 0.05
+    for j, gap in enumerate((0.03, 0.064, 0.098)):              # the forehead: three soft lines, broken in the middle
+        for sgn in (-1, 1):
+            pts = [(sgn * u, top - gap - 0.006 * (1 - (u / 0.3) ** 2)) for u in (0.03 + 0.012 * j, 0.12, 0.21, 0.28 - 0.03 * j)]
+            pts = [q for q in pts if seen(*q)]
+            if len(pts) >= 2:
+                p.line(open_curve(f.pts(pts), 3), sh, w - 0.3 * j)
+    for sgn in (-1, 1):
+        if seen(sgn * 0.024, L['brow_y']):                      # the frown's two short lines between the brows
+            p.line(open_curve(f.pts([(sgn * 0.022, L['brow_y'] + 0.025), (sgn * 0.026, L['brow_y'] - 0.01),
+                                     (sgn * 0.034, L['brow_y'] - 0.04)]), 3), sh, w)
+        cx, ey, ew = sgn * L['ecx'], L['eye_y'], L['ew']
+        for d in (-0.026, 0.0, 0.028):                          # crow's feet
+            a = (cx + sgn * ew * 1.02, ey + d * 0.6)
+            b = (cx + sgn * ew * 1.42, ey + d * 1.5)
+            if seen(*a) and seen(*b):
+                p.line(f.pts([a, b]), sh, w - 0.2)
+        if seen(cx, ey + 0.09):                                 # a second fold under the eye bag
+            p.line(open_curve(f.pts([(cx - sgn * ew * 0.4, ey + 0.088), (cx + sgn * ew * 0.2, ey + 0.1),
+                                     (cx + sgn * ew * 0.9, ey + 0.078)]), 3), sh, w - 0.2)
+        if seen(sgn * (L['ecx'] + 0.02), L['nose_y'] + 0.02):   # the cheek hollow under the cheekbone
+            p.line(open_curve(f.pts([(sgn * (L['ecx'] + ew * 0.7), L['nose_y'] - 0.04),
+                                     (sgn * (L['ecx'] + ew * 0.5), L['nose_y'] + 0.05),
+                                     (sgn * (L['ecx'] + ew * 0.2), L['lip0'] - 0.01)]), 3), dk(skin, 0.9 - 0.04 * k), w)
+        if seen(sgn * L['mw'] * 0.8, L['lip13'] + 0.06):        # marionette lines down from the mouth corners
+            p.line(open_curve(f.pts([(sgn * L['mw'] * 0.78, L['lip13'] + 0.035), (sgn * L['mw'] * 0.84, L['lip13'] + 0.08),
+                                     (sgn * L['mw'] * 0.8, L['lip13'] + 0.12)]), 3), sh, w)
+
+
+def stub_tone(skin, fc, dots=False):
+    """Stubble's colour over the skin: a darker skin (dk by `stub`), or with `stub_c` (people file: `beard: stubble
+    0.8, colour C`; Coplifting's robber, Sam's answer 3: grey stubble) the skin mixed towards that colour, the dots
+    more so."""
+    light = fc['stub'] >= 0.9
+    if fc.get('stub_c') is None:
+        return dk(skin, fc['stub'] - ((0.06 if light else 0.12) if dots else 0.0))
+    a = min(0.85, (1.0 - fc['stub']) * 2.0 + (0.35 if dots else 0.0))
+    return tuple(int(s_ * (1 - a) + c * a) for s_, c in zip(skin, fc['stub_c']))
+
+
+def stub_dots(p, f, L, fc, skin, seed, seen=None):
+    """The stubble's grain: small dots over the jaw (the front's, and the turned face's with its own seen)."""
+    e = L['fw'] * 0.5
+    rng = np.random.default_rng(seed)
+    light = fc['stub'] >= 0.9                          # a very light fade (GTA chat 9, Jason): finer, fainter
+    for _ in range(110 if light else 60):
+        u, v = rng.uniform(-e * 0.8, e * 0.8), rng.uniform(0.62 if light else 0.7, 0.96)
+        inner = 0.84 if fc.get('stub_c') is not None else 1.0   # coloured stubble (new): kept off the chin's edge
+        if abs(u) < L['jw'] * 0.5 * inner * (1.0 - (v - 0.82) * 2.2) and v < 0.96 - 0.04 * (1 - inner) / 0.16 \
+                and (seen is None or seen(u, v)):
+            p.poly(oval(*f(u, v), *((1.0, 1.0) if light else (1.6, 1.6)), 6), stub_tone(skin, fc, True), None)
 
 
 def pencil(p, f, L, fc):

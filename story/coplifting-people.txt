@@ -1,4 +1,6 @@
-# Coplifting's people (7 Dec, chat 2: the hair practice first; the officers and the robber come with the cast picture).
+# Coplifting's people (7 Dec, chat 2: the hair practice first; chat 3: the officers, the robber and every costume).
+# Costumes (people_work.py): the Greggs polo (navy, the yellow-on-blue logo), the manager's name badge, the police
+# hi-vis vest cover and duty belt over a black top, the robber's black hoodie with the hood down.
 # All invented. Seen across the Greggs counter, waist up and standing. `python3 source/people.py sheet coplifting OUT.jpg`.
 
 # manager: The Greggs assistant manager (Sam's brief: white, 45, straw-coloured straight hair, willowy, professional,
@@ -10,7 +12,8 @@ face: jaw_wide --, chin_long +, face_wide -, eye_size 0.02, eye_open 0.02, lip_l
 eyes: 108 122 128 | lips: 190 110 112 | brows: 150 126 92, width 3.2, thick 0.03
 lashes
 rest smile: -0.4
-outfit: jumper 40 44 62, shirt 236 232 226, no tie, open collar, trousers 40 42 50, shoes 30 30 32
+outfit: jumper 30 38 70, shirt 30 38 70, no tie, trousers 34 36 44, shoes 30 30 32
+extras: polo, badge
 
 # employee: The Greggs employee (Sam's brief: 19, black, female, stressed in the background making coffees, taking
 # trays out of the holding oven). Hair in braids up in a bun (Sam's answer 2), one solid 3D haircut (hair3d 'braid_bun_2': Sam's pick, 7 Dec, high on top).
@@ -21,4 +24,38 @@ eyes: 60 40 30 | lips: 120 72 70 | brows: 30 22 20, width 3.6, thick 0.05
 lashes
 soft
 rest smile: -0.3
-outfit: jumper 40 44 62, shirt 236 232 226, no tie, trousers 40 42 50, shoes 30 30 32
+outfit: jumper 30 38 70, shirt 30 38 70, no tie, trousers 34 36 44, shoes 30 30 32
+extras: polo
+
+# officer1: Officer 1 (Sam's brief: male, thirties, white, a bit rotund and thick set; evasive). A response officer:
+# black long-sleeved top under the hi-vis vest cover, the duty belt (his hands rest on it), no hat indoors.
+body: 1.78 m, shoulders 186, head 76 x 96, neck 1.3, hem 520, build stout, arms 40, legs 1.0, man
+skin: 236 196 172 | hair: crop, 120 86 56
+face: jaw_wide ++, face_wide ++, chin_long -, eye_size -0.02, nose_wide +, lip_low +
+eyes: 96 112 124 | lips: 186 120 112 | brows: 110 80 54, width 4.0, thick 0.05
+rest smile: -0.3
+outfit: jumper 22 22 26, shirt 22 22 26, no tie, trousers 22 22 26, shoes 18 18 20
+extras: police
+
+# officer2: Officer 2 (Sam's brief: male, thirties, Middle Eastern, bearded; also evasive). The same uniform.
+body: 1.80 m, shoulders 146, head 62 x 100, neck 1.05, hem 505, build man, arms 30, legs 1.04, man
+skin: 196 146 108 | hair: short, 30 26 24
+beard: boxed 32 26 24
+face: chin_long +, nose_long ++, jaw_wide +, eye_size -0.01
+eyes: 58 40 30 | lips: 160 100 90 | brows: 28 22 20, width 4.4, thick 0.07
+rest smile: -0.3
+outfit: jumper 22 22 26, shirt 22 22 26, no tie, trousers 22 22 26, shoes 18 18 20
+extras: police
+
+# robber: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street,
+# alcohol), black hoodie, large bag for life, constantly scowling and mean looking). Sam's answer 3: the hood DOWN;
+# short, thinning, greasy grey-brown hair (the short crop, pale so it reads thin; the buzz's front stipple does not turn), grey stubble. Grey tracksuit bottoms, worn trainers. The bag: people_work.bag_prop.
+body: 1.74 m, shoulders 140, head 62 x 100, neck 0.95, hem 515, build man, arms 27, legs 1.0, man
+skin: 232 188 170 | hair: crop, 140 128 114
+beard: stubble 0.8, colour 150 146 140
+creased: 1.5
+face: jaw_wide -, chin_long +, face_wide -, eye_size -0.03, nose_long +, lip_low -
+eyes: 104 112 112 | lips: 170 116 110 | brows: 92 84 76, width 4.2, thick 0.05
+rest smile: -0.8
+outfit: jumper 24 22 24, shirt 24 22 24, no tie, trousers 122 124 130, shoes 70 70 74
+extras: hoodie

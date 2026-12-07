@@ -402,5 +402,105 @@
    "date": "2026-12-07",
    "spent": 2.56
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-07",
+    "hunt": 1,
+    "faults": 9,
+    "cant_tell": 4,
+    "open": [
+     "1-3 P4 O4: Officer 1 - brief says rotund and thick-set, but he is the same slim build and same narrow face as Officer 2 in front, side and head views.",
+     "1-3 O5 A1: both officers - no duty belt anywhere; the vest just ends over black trousers. Brief lists it.",
+     "2-3 O1: officers' vests - the word POLICE is on the vest in panel 1 but missing in the panel 2 close-up chest. Panel 3 side view cannot show it, so check the ba",
+     "2 P4 A1: employee - her polo has no name badge (brief says the polo has one). Her hair is cropped at the top, so the high bun cannot be seen. The manager's low ",
+     "1,3 P1 O5: robber's bag - hand floats above the bag with a gap, and there is no handle joining them. Panel 1 rows 2 and 3 show the same.",
+     "3 P5: officers' side view - the black arm starts in the middle of the vest top at the collar, not at a shoulder. It reads as an arm growing from the chest.",
+     "2-3 P11 P4: robber - neck is a pinker, warmer colour than his pale grey face, so the head looks stuck on. Check the other heads too (the manager's neck looks sl",
+     "3 O4: robber's bag is about twice his shoulder width and hangs at knee level, so it is oversized against him. Joggers show only a small stub below it.",
+     "2-3 A4 O6: dark stray fragments along the top edge of both panels, which look like cropped shoes from the row above. Also the officers' and robber's shoes touch",
+     "3 P13: the hood lying on the robber's back - only a grey lump on the shoulder. A back view or a larger crop would show it.",
+     "2 P14: robber's eyes under heavy brows - the pupils are tiny. A tighter crop of the eyes would show whether they stay whole.",
+     "1 P2: scowl and mean look at phone size. Only the panel 2 face reads as a scowl; the panel 1 face is a few pixels. A phone-size crop of the faces would show it.",
+     "1 O1: the column labels and heights are unreadable at phone size. A larger label would show them."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-07",
+    "hunt": 2,
+    "faults": 7,
+    "cant_tell": 2,
+    "open": [
+     "1-2 P4: manager's hair - brief says straight straw-blonde hair in a low ponytail. Front views show a tight cap with grid lines that reads as a beanie or helmet.",
+     "1-3 O4 P4: Officer 1 - brief says rotund, thick-set, the broadest of the five. He is drawn the same width as Officer 2, and in side view his vest is no deeper. ",
+     "1,3 P1: robber's bag - the fist sits on top of the bag with no handles in it. The bag hangs below the hand with a gap, so it is not gripped. The side view is th",
+     "1-3 P2: robber - \"scowling and mean\" is only the brows. The eyes are tiny and the mouth is a small flat line, so at phone size (panel 1) and in the side tile (p",
+     "1,3 O3: officers' kit - the duty belt is only a plain black band at the vest hem, with no pouches, holster or cuffs. The side view shows no body camera, and the",
+     "1 O1: the size labels and the vest word POLICE are unreadable at phone size. The Greggs logo is a scribbly hand-drawn \"greggs\", not the real yellow-on-blue word",
+     "3 P5: officers' arms in side view - the black sleeve is a straight strip laid over the middle of the vest from the top edge. It does not grow out of a shoulder.",
+     "1 P7: true heights (1.65 to 1.80 m) - the heads and feet are within a few pixels of each other. A sheet with a ruler line, or a side-by-side height chart, would",
+     "1 P13: manager \"willowy\" - she is the same width as the employee. A sheet that puts the two bodies on a shared outline would show it."
+    ],
+    "fixed": "bag handles now show between fist and rim (longer drop); the bag fuller, food higher over the rim",
+    "left": []
+   }
+  ],
+  "lines": {
+   "P4": {
+    "faults": 5,
+    "false": 1
+   },
+   "O4": {
+    "faults": 3,
+    "false": 0
+   },
+   "O5": {
+    "faults": 2,
+    "false": 0
+   },
+   "A1": {
+    "faults": 2,
+    "false": 0
+   },
+   "O1": {
+    "faults": 2,
+    "false": 2
+   },
+   "P1": {
+    "faults": 2,
+    "false": 0
+   },
+   "P5": {
+    "faults": 2,
+    "false": 1
+   },
+   "P11": {
+    "faults": 1,
+    "false": 0
+   },
+   "A4": {
+    "faults": 1,
+    "false": 0
+   },
+   "O6": {
+    "faults": 1,
+    "false": 0
+   },
+   "P2": {
+    "faults": 1,
+    "false": 1
+   },
+   "O3": {
+    "faults": 1,
+    "false": 1
+   }
+  }
+ }
 }
