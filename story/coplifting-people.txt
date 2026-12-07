@@ -31,6 +31,8 @@ extras: polo
 # black long-sleeved top under the hi-vis vest cover, the duty belt (his hands rest on it), no hat indoors.
 body: 1.78 m, shoulders 186, head 76 x 96, neck 1.3, hem 520, build stout, arms 40, legs 1.0, man
 skin: 236 196 172 | hair: crop, 120 86 56
+beard: stubble 0.86, colour 120 90 64
+# (Sam, 7 Dec, on the cast picture: "A bit of facial stubble on cop 1 please"; brown, his hair's colour)
 face: jaw_wide ++, face_wide ++, chin_long -, eye_size -0.02, nose_wide +, lip_low +
 eyes: 96 112 124 | lips: 186 120 112 | brows: 110 80 54, width 4.0, thick 0.05
 rest smile: -0.3

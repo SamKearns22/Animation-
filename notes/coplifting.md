@@ -4,8 +4,8 @@
 - **Rules that bite next:** 41, 89 (sets critique), 24 (cost: film 4.6% so far of the 22% plan), Right first time 1 (the shop is new).
 - **Done:** plan chat 1 (beat sheet, 19 shots locked, 22% Y); chat 2: acting list sent, both tied hairstyles (Sam: "2 on both"), both women's builds Y.
 - **Done (chat 3, 07 Dec):** the cast picture, all five in costume: animations/coplifting/cast-picture.jpg (sent). New kit pieces in source/people_work.py (polo, badge, police vest with own side view and strap over the arm, duty belt, hoodie, bag for life `bag_prop`), `creased: K` face lines, `beard: stubble K, colour C`; robber's scowl = acting set irritated clear (coplifting_cast.FACE). Critique hunts 1-2 fixed (`critique.py fixed`); casts checks match and build clean; kittest work_clothes_every_view passes. Robber's hair: pale short crop (the buzz's front stipple does not turn: castsheet match).
-- **Needs Sam:** Y or N on the cast picture (asked 07 Dec).
-- **Next:** on Sam's Y: Opus high: the Greggs shop (two flat paintings, counter side A and seating/fridge side B; places kit), sets critique. On notes: Notes round on the cast first.
+- **Needs Sam:** nothing. Sam on the cast picture (07 Dec): "These are good. A bit of facial stubble on cop 1 please": done (light brown stubble; choice, not a mistake), picture re-sent.
+- **Next:** Opus high: the Greggs shop (two flat paintings, counter side A and seating/fridge side B; places kit), sets critique. On notes: Notes round on the cast first.
 - **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log: not merged, on purpose. The freeze/* branches (huangderful, dwpd, patriots5, disgraced) are finished films' frozen copies: not merged, on purpose.
 - **Open rule requests:** none.
