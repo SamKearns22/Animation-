@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## disgraced.py (473 lines)
+## disgraced.py (492 lines)
 - 17: HERE (data)
 - 25: FILM (data)
 - 27: SHOT_VIEWS (data)
@@ -42,23 +42,24 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 307: `face_sp` The moves kit's seam: who's build with the face for a mood, lips on their own lines, blinks; eyes on the
 - 323: `screen_s` views.person's scale for who in shot (the moves kit sizes head moves from it: R8 A3).
 - 330: _MOVES (data)
-- 333: `shot_at` 
-- 337: `state` (sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md).
-- 353: DRAWN (data)
-- 357: ZOOM (data)
-- 362: `_zoom_spans` 
-- 367: `zoom_at` The camera's zoom at t (1.0 outside the zooming shots): eased from z0 to z1 over the span, held after it in it
-- 376: `frame_at` 
-- 406: AIM (data)
-- 407: LOOK_AWAY (data)
-- 411: `_eyeline` 
-- 424: ROOM_SHIFT (data)
-- 427: FACES (data)
-- 429: KEEP_CLEAR (data)
-- 432: SEAT_POSE (data)
-- 444: `picture` the critique tool asks a film for its frame by this name
-- 449: `voice_track` Sam's takes on the film's clock as one track DUR long, each cleaned by the SHARED cleaner takes.clean (hum and
-- 473: HOOK (data)
+- 333: `_acting_side` Disgraced's side of the kit (chat 5): stand-in timing until Sam records; both men in the sitting kit's armchai
+- 351: `shot_at` 
+- 355: `state` (sp, joints) for 'j' or 'h' at t, from the moves file (the acting list in notes/disgraced.md).
+- 372: DRAWN (data)
+- 376: ZOOM (data)
+- 381: `_zoom_spans` 
+- 386: `zoom_at` The camera's zoom at t (1.0 outside the zooming shots): eased from z0 to z1 over the span, held after it in it
+- 395: `frame_at` 
+- 425: AIM (data)
+- 426: LOOK_AWAY (data)
+- 430: `_eyeline` 
+- 443: ROOM_SHIFT (data)
+- 446: FACES (data)
+- 448: KEEP_CLEAR (data)
+- 451: SEAT_POSE (data)
+- 463: `picture` the critique tool asks a film for its frame by this name
+- 468: `voice_track` Sam's takes on the film's clock as one track DUR long, each cleaned by the SHARED cleaner takes.clean (hum and
+- 492: HOOK (data)
 
 ## disgraced_render.py (55 lines)
 - 13: HERE (data)
@@ -266,4 +267,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 137: body: sink back start
 - 138: idle: roll shifts
 
-(The shared code this film uses, 376 files, is mapped in story/disgraced-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 364 files, is mapped in story/disgraced-page-shared.md: show and find search it too; do not read it whole.)
