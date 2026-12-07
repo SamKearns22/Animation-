@@ -249,11 +249,14 @@ def costwatch_reach(R):
 
 
 def costwatch_use(R):
-    over = [r for r in R.rows if (r.get('hist_k') or 0) > RED_K]
+    over = [r for r in R.rows if (r.get('hist_k') or 0) > RED_K and r.get('date', '') >= FIX_DATE]
+    before = [r for r in R.rows if (r.get('hist_k') or 0) > RED_K and r.get('date', '') < FIX_DATE]
     if over:
         return 'partly', (f'{_plural(len(over), "chat")} this week went past the red line without handing over '
                           f'(e.g. chat {over[0].get("chat")}, {over[0].get("hist_k")} thousand)')
-    return 'ok', f'no chat went past the red line ({len(R.rows)} chats this week)'
+    return 'ok', (f'no chat went past the red line ({len(R.rows)} chats this week)' + (
+        f'; {_plural(len(before), "chat")} did before {FIX_DATE}, when red was said only once (e.g. chat '
+        f'{before[0].get("chat")})' if before else ''))
 
 
 def routine_commands(texts=None):
