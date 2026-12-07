@@ -162,10 +162,11 @@ Read this again before every message that asks me to decide something. (Sam, 19 
   plainly that the handover tool failed, what broke and the fix (checked: the plain-words check stops it; kittest
   `never_blame_long_chats`).
 - **No contact sheets in film-making practice (Sam, 7 Dec, permanent):** "'Contact sheet' a useless tool for me
-  Personally as I need to see it in motion to make any judgement, delete from standard filmmaking practice." So
-  nothing is ever sent to Sam as a sheet of stills for judging movement: he gets the clip, in motion. No plan, job pack or
-  handover names a contact sheet as a step. (I cannot play video: to look at a clip myself I still open its drawings,
-  which is the seeing tool's own "watch"; that is my looking, never a step or a deliverable.)
+  Personally as I need to see it in motion to make any judgement, delete from standard filmmaking practice." And,
+  correcting my first reading: "Not what I said. Sometimes images are useful. The contact sheet you sent was not and I
+  don't need to see that particular thing." So: no contact sheet (a grid of a clip's drawings) is ever sent to Sam, and
+  no plan, job pack or handover names one as a step. Other pictures for Sam stay as before; movement he judges in a clip.
+  (I cannot play video, so to look at a clip myself I still open its drawings: my own looking, never sent.)
 
 ### Rules are permanent
 - **No rule without a working check** (Sam's Y, 23 Nov): a rule counts only when its check has caught a saved example
