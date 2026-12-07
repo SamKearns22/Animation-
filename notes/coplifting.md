@@ -188,4 +188,4 @@ Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
 
 Beat sheet agreed by Sam: 07 Dec (choice, not a mistake: keep the manager resigned and tired throughout; her lines changed to match).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.56% of a week (2026-12-07)
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 5.1% of a week (2026-12-07)
