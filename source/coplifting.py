@@ -42,8 +42,8 @@ STAND = {
     'manager': (0.42, 7.0, 0.0),       # behind the till, facing the officers
     'employee': (0.85, 7.55, 180.0),   # at coffee machine one, back to the shop floor, working (0.85, not 1.0:
                                        # her head clear of the app's buttons in camera A, x 900)
-    'officer1': (0.1, 5.45, 180.0),    # at the counter, side by side, facing the manager (chat 9, 7 Dec: moved 0.37 and 0.13 m
-    'officer2': (-0.4, 5.45, 180.0),  # towards the camera's middle so the robber, now left in B, is not hidden behind officer 1)
+    'officer1': (0.15, 5.45, 180.0),   # at the counter, side by side, facing the manager (chat 9, 7 Dec: moved 0.37 and 0.13 m
+    'officer2': (-0.3, 5.45, 180.0),  # towards the camera's middle so the robber, now left in B, is not hidden behind officer 1)
     'robber': (1.45, 2.95, 90.0),     # at the fridge (now on the right wall: Sam, 7 Dec, buttons), side-on, filling his bag
 }
 IN_VIEW = {'side_a': ['manager', 'employee'],

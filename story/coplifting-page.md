@@ -58,7 +58,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 54: `draw` 
 - 59: `lineup` 
 
-## coplifting_grab.py (285 lines)
+## coplifting_grab.py (281 lines)
 - 22: HERE (data)
 - 29: GRABS (data)
 - 32: WANT (data)
@@ -84,9 +84,8 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 147: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
 - 166: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
 - 195: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
-- 245: SEEN (data)
-- 246: PHONE (data)
-- 249: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
+- 242: SEEN (data)
+- 245: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
 
 ## coplifting_work.py (605 lines)
 - 28: HERE (data)

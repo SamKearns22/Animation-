@@ -15,6 +15,12 @@
 colours: wall 242 238 230 | ceiling 236 234 230 | floor 168 150 132 | joint 146 128 112 | blue 0 84 150 | wood 190 146 100 | wood dark 150 108 70
 
 ## plan (the shop, every camera)
+# Sam, chat 10 (07 Dec): "The glass display area is too deep, too, let's bring the camera forward but also reduce the size
+# of that top display surface area by 50%": the three display cases 0.8 -> 0.4 m deep (front kept at 5.9, where the
+# officers stand; the till moved onto the shallower top); camera B 0.4 m forward (7.6 -> 7.2: the same gap to the counter's back).
+# Then Sam: "Camera up a little bit, eye level with police, closer to police, we shouldn't see the service-side of the
+# counter": camera B up 1.45 -> 1.68 (the officers' eyes), at 6.65 (0.35 m behind the counter's back: from there the
+# frame's bottom edge looks down past the counter's back edge, so its staff side is below the picture).
 plan room: x -2.4 to 2.4, z 0 to 3.0, depth 1.0 to 8.4, back wall, left wall, right wall, floor floor, ceiling ceiling, line 2.0 (the shop)
 floor tiles: x -2.4 to 2.4, z 0, depth 1.0 to 8.4, colour floor, joint joint, every 0.6 (the floor tiles)
 floor tiles: x -2.4 to 2.4, z 2.998, depth 1.0 to 8.4, colour ceiling, joint 224 222 216, every 0.6 (the ceiling tiles)
@@ -31,10 +37,10 @@ cafe chair: x -2.1 to -1.7, z 0 to 0.88, depth 4.15 to 4.55, face -d (its chair,
 cafe table: x -0.8 to -0.1, z 0 to 0.74, depth 2.3 to 3.0 (the middle table)
 cafe chair: x -0.65 to -0.25, z 0 to 0.88, depth 1.85 to 2.25, face +d (its chair, front side)
 cafe chair: x -0.65 to -0.25, z 0 to 0.88, depth 3.05 to 3.45, face -d (its chair, back side)
-display counter: x -2.4 to -0.65, z 0 to 1.25, depth 5.9 to 6.7, glass top 1.25, base top 0.7, seed 2 (the left display case)
-display counter: x -0.65 to 0.85, z 0 to 1.0, depth 5.9 to 6.7, glass top 1.0, base top 0.5, tiers 2, seed 5 (the low middle case)
-display counter: x 0.85 to 1.9, z 0 to 1.25, depth 5.9 to 6.7, glass top 1.25, base top 0.7, seed 3 (the right display case)
-till: x 0.45 to 0.8, z 1.0 to 1.3, depth 6.25 to 6.6, face +d (the till)
+display counter: x -2.4 to -0.65, z 0 to 1.25, depth 5.9 to 6.3, glass top 1.25, base top 0.7, seed 2 (the left display case)
+display counter: x -0.65 to 0.85, z 0 to 1.0, depth 5.9 to 6.3, glass top 1.0, base top 0.5, tiers 2, seed 5 (the low middle case)
+display counter: x 0.85 to 1.9, z 0 to 1.25, depth 5.9 to 6.3, glass top 1.25, base top 0.7, seed 3 (the right display case)
+till: x 0.45 to 0.8, z 1.0 to 1.3, depth 5.93 to 6.28, face +d (the till)
 back counter: x -2.4 to 2.4, z 0 to 0.92, depth 7.75 to 8.4 (the back counter)
 holding oven: x -1.0 to -0.35, z 0.92 to 1.5, depth 7.85 to 8.35, trays 3 (the holding oven)
 coffee machine: x 0.75 to 1.25, z 0.92 to 1.62, depth 7.85 to 8.35 (coffee machine one)
@@ -66,5 +72,5 @@ camera: up 1.55, horizon 760, lens 1500, at 0.27 4.4, facing 0
 people: manager 2.6, employee 3.2
 
 ## view: side_b (camera B: behind the counter, straight on out; both officers, the seating, the door, the fridge)
-camera: up 1.45, horizon 900, lens 1000, at 0.0 7.6, facing 180
-people: officers 2.15, robber 4.4
+camera: up 1.68, horizon 900, lens 1000, at 0.0 6.65, facing 180
+people: officers 1.2, robber 3.7
