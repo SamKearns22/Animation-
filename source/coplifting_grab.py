@@ -26,9 +26,9 @@ from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + 
 # What he takes, in order: built and checked by plan_grabs() (each must show on screen at that moment and be within
 # his reach: Sam, 7 Dec: "the bottle that he picks up just suddenly appears in his hand. It's not one of the objects
 # that's before him"). (chiller index, lean forward in degrees for its shelf.)
-GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (47, 0.0), (21, 38.0), (1262, 8.0), (45, 0.0), (1263, 8.0), (35, 0.0),
-         (44, 0.0), (32, 0.0), (2049, 14.0), (2035, 14.0), (1254, 8.0), (43, 0.0), (1253, 8.0), (19, 38.0), (31, 0.0),
-         (1252, 8.0), (30, 0.0)]   # plan_grabs(), 7 Dec chat 9, on the fridge's new wall: every one seen and in reach
+GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (45, 0.0), (21, 38.0), (32, 0.0), (1263, 8.0), (44, 0.0), (35, 0.0),
+         (1262, 8.0), (47, 0.0), (31, 0.0), (20, 38.0), (34, 0.0), (1254, 8.0), (42, 0.0), (30, 0.0), (1253, 8.0),
+         (19, 38.0), (1252, 8.0)]   # plan_grabs(), chat 10: whole slots, camera B at eye level; every one seen and in reach
 WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 262, 47, 31, 20, 43, 34,
         BAG_LOAF + 254, 42, 30, BAG_LOAF + 253, 19, 41, 29, BAG_LOAF + 252, 22, 40, 28, BAG_LOAF + 261, 49, 36,
         BAG_LOAF + 260, 18, 39, 50, BAG_LOAF + 251, 48, 37, BAG_LOAF + 250, 51]   # front slots: each take empties one (taken)
@@ -231,12 +231,8 @@ def plan_grabs(view='side_b'):
             continue
         print(f'  {g} ({kind_of(g)}): ok, {seen} dots show')
         keep = trial
-    GRABS[:] = keep
-    import appsafe                                # Sam, 7 Dec: his head, hands and what he holds clear of the app's buttons
-    ts = [t0 + i * CYCLE + ph for i in range(len(keep)) for ph in (REACH, GRIP, YANK, SHOVE)]
-    safe = appsafe.faults(C, ts)
-    print('  app safe area (head, hands, held things): ' + ('; '.join(safe) if safe else 'all clear'))
-    return keep
+    GRABS[:] = keep                               # (no buttons check here: Sam, chat 10, "we moved him already ...
+    return keep                                   # Right First Time and not implement useless checks")
 
 
 SEEN = 60                         # dots that must change when a take leaves the shelf (a hidden one changes ~0)
