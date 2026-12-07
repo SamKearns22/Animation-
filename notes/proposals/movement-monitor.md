@@ -18,6 +18,25 @@ animation in the dark."
 - Robber grab (Coplifting note, 7 Dec): `coplifting_grab` SEEN counted changed dots, yet Sam saw products not leave.
   A check that measures something other than what the eye sees is the failure this tool must not repeat.
 
+## Any conceivable situation (Sam, 7 Dec, word for word: "This tool must be applicable to any conceivable situation")
+- Nothing in it is about grabs or shops. It knows only general kinds: **things** (people, animals, vehicles, props,
+  liquids, smoke and sparks, scenery, text, the camera itself) and **facts** about them (where, which way, who holds
+  or carries what, what rests on what, who is in front, what is hidden inside what, how fast, what appears or
+  vanishes).
+- **General physical checks, on every shot of every film, no setup:** nothing passes through anything solid unless
+  listed; anything held has a holder and moves with it; anything not held rests on something or falls; nothing pops
+  in or out; no limb or body reaches a speed or lean past its kind's limit (person, animal, vehicle each have their
+  own); a camera move keeps its feel; whatever the plan says changes (taken, opened, broken, filled) visibly changes
+  at phone size.
+- **The film's own plan** adds its beats in the same words: "X takes Y", "X opens Y", "X sits on Y", "X hits Y",
+  "X looks at Y", "Y falls", "Y fills" and so on. A beat in words the tool cannot check yet is named to Sam at once.
+- **Every drawn dot is owned:** a film fails at its start if anything on screen was drawn outside the record (the
+  seeing test's blind spot: wolves, GTA's 3D Jason). New kinds of drawing (3D, own-drawn creatures, effects) get
+  wrapped, so the record never has holes.
+- **When a situation is new** (a kind of thing or beat the tool has never handled), the film's start says so in
+  plain words, like the "no proven way yet" list, and it is practised first. It never quietly passes something it
+  cannot see.
+
 ## The tool (one module, every film through film_engine)
 1. **Truth record**, every frame, written by the engine as it draws (not guessed from pictures): per person head,
    hands, hips, lean angle, which drawing (front/three/side/back); per prop its spot, holder (shelf/hand/bag/none),
@@ -38,7 +57,7 @@ animation in the dark."
    meet, and tells Sam only real faults.
 
 ## Proof before it is switched on
-Replay saved notes from the code as Sam saw it: robber products not leaving and head lean (Coplifting), Huang's arms
+Across different kinds, not one film: Replay saved notes from the code as Sam saw it: robber products not leaving and head lean (Coplifting), Huang's arms
 through shoulders (note 61), Jason's legs through the door (GTA c06), Open Wounds' seated sway (23.1). Pass: all
 caught, at most one false alarm across the passed moves (seeing test c03, c05, c07, c10, c15). Kit test per case.
 
