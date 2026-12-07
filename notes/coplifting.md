@@ -11,6 +11,7 @@
 - **Read:** guides/job-packs.md Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
 - **Open rule requests:** none.
+| not kit | coplifting-people.txt | the film's own people file (its cast), read by the people kit; not a shared piece |
 - **For Claude:** no film code yet; start from source/satire_template.py as source/coplifting.py.
 
 
@@ -71,50 +72,7 @@ Screenplay and title: given 07 Dec 2026 (the film's start: kit tests, rule 90)
 | 47 | Cop 1: I hate that this is happening to you and I just want you to know that we think it…super sucks. |  |
 | 48 | Cop 2: Big sucks. |  |
 
-## Kit found at the start
-(kitfilm begin, 07 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
-- "Real event: an epidemic of unchecked shoplifting on British high stree": real event: People from a description (the people kit; ranking item 4, 14 Nov; APP [`source/people.py` (`parse`, `load`, `crowds`, `cr]; police struggle: Declasse Tulip and VCPD cruiser [3D cars, whole and crashed]; epidemic: nothing fits: build new, and say so; unchecked shoplifting: nothing fits: build new, and say so
-- "Joke: police attend reports of shoplifting at a Greggs and show a tota": police attend reports: Moves from the acting list (the moves kit; ranking item 7, 14 Nov; APP [`source/acting.py` (`parse`, `load`, `pose`, `face]; shoplifting: nothing fits: build new, and say so; show: nothing fits: build new, and say so; total inability: nothing fits: build new, and say so
-- "Joke style: deadpan": style: Dusk sky and sea, flat house style, for one locked camera 8 m above th [`source/seascape.py` (`paint(t, glows)`, `CAM`, `s]; deadpan: nothing fits: build new, and say so
-- "Greggs Assistant Manager: white, 45, straw-coloured straight hair, wil": straw-coloured straight hair: People from a description (the people kit; ranking item 4, 14 Nov; APP [`source/people.py` (`parse`, `load`, `crowds`, `cr]; white: White House north front, flat painting for one locked camera (Islamoco [`source/islamocommunism_set.py` (`paint(t)`; `SHIF]; willowy: nothing fits: build new, and say so; professional: nothing fits: build new, and say so
-- "Greggs employee: 19, black, female, stressed in the background making ": holding oven: A held 3D prop through any 3D camera with the holder's hands put on it [now in the kit: `source/held3d.py` (28 Oct); the f]; black: Open black leather jacket over a black T-shirt (cafe-racer: stand coll [`source/people_famous.py` leather_top, leather_bac]; employee: nothing fits: build new, and say so; female: nothing fits: build new, and say so
-- "Officer 1: male, thirties, white, a bit rotund and thick set. Evasive": officer: People from a description (the people kit; ranking item 4, 14 Nov; APP [`source/people.py` (`parse`, `load`, `crowds`, `cr]; male: Bare seated male lower body (kit, Sam 2 Dec 2026): waist to feet, no c [`source/solid_seat.py` spec `bare_seat=True` with ]; white: White House north front, flat painting for one locked camera (Islamoco [`source/islamocommunism_set.py` (`paint(t)`; `SHIF]; thirties: nothing fits: build new, and say so
-- "Officer 2: male, thirties, Middle Eastern, bearded. Also evasive": officer: People from a description (the people kit; ranking item 4, 14 Nov; APP [`source/people.py` (`parse`, `load`, `crowds`, `cr]; male: Bare seated male lower body (kit, Sam 2 Dec 2026): waist to feet, no c [`source/solid_seat.py` spec `bare_seat=True` with ]; thirties: nothing fits: build new, and say so; middle: nothing fits: build new, and say so
-- "Robber: male, fifties, pale skin, creased lines on his face (years on ": black hoodie: The small-boat disguise (Patriot 5 cast chat 4, 28 Nov; brief row 17,  [`source/disguise.py` (`dress(sp, j, kit)`, `life_j]; male: Bare seated male lower body (kit, Sam 2 Dec 2026): waist to feet, no c [`source/solid_seat.py` spec `bare_seat=True` with ]; face: A famous person's head from their photos in one sitting: three heads ( [`source/facepick.py` (MAP; `make`, `draw_head`, `t]; fifties: nothing fits: build new, and say so
-- "Shot style: straight on from different sides of the Greggs counter": straight: Running straight at the lens: the front-on gait (low knees, small floa [`moves.py` (`GAITS['front_run']`, `front_run_arms`]; style: Dusk sky and sea, flat house style, for one locked camera 8 m above th [`source/seascape.py` (`paint(t, glows)`, `CAM`, `s]; different sides: nothing fits: build new, and say so; counter: nothing fits: build new, and say so
-- "Side A faces the manager and the background employee": faces: A famous person's head from their photos in one sitting: three heads ( [`source/facepick.py` (MAP; `make`, `draw_head`, `t]; manager: nothing fits: build new, and say so; background employee: nothing fits: build new, and say so
-- "Side B faces the seating area, the cops, and the product fridge": faces: A famous person's head from their photos in one sitting: three heads ( [`source/facepick.py` (MAP; `make`, `draw_head`, `t]; seating area: nothing fits: build new, and say so; cops: nothing fits: build new, and say so; product fridge: nothing fits: build new, and say so
-- "180 automatically every time the relevant side speaks": time: Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 N [`source/words.py` (`times`, `text`, `track`, `at_w]; automatically: nothing fits: build new, and say so; relevant: nothing fits: build new, and say so; speaks: nothing fits: build new, and say so
-- "From 'Oh look, he's back': as we jump back to the cops, the robber gra": drink bottles: London house: living room (green carpet, panelled walls, sofa, TV, dri [`source/prepper_set.py` (plan: `prepper_plan.py`)]; jump: nothing fits: build new, and say so; cops: nothing fits: build new, and say so; robber grabs sandwiches: nothing fits: build new, and say so
-- "The police pay no notice": notice: Ad-Vanced Notice (8 Nov), flat paintings, one per camera, real metres: [`source/ad_vanced_notice_sets.py` (`study_back(t)`]; police pay: Declasse Tulip and VCPD cruiser [3D cars, whole and crashed]
-- "The robber finally stops and walks away during the final lines": walks away during: Moves from the acting list (the moves kit; ranking item 7, 14 Nov; APP [`source/acting.py` (`parse`, `load`, `pose`, `face]; final lines: `--nostamp` for a clip to splice into a final (rule 47) [`source/satire_template.py` (`final ... --nostamp`]; robber finally stops: nothing fits: build new, and say so
-- "Cop 1: Hey, we heard there was, uh, a robbery.": heard: The hiss check heard only between lines (rule S3) [`source/filmkit.py` (`hiss_check(voice=)`)]; robbery: nothing fits: build new, and say so
-- "M: Four hours ago.": hours ago: nothing fits: build new, and say so
-- "Cop 2: That’s nuts.": nuts: nothing fits: build new, and say so
-- "Cop 1: Tell us about it.": tell: nothing fits: build new, and say so
-- "M: It’s the usual guy.": guy: nothing fits: build new, and say so
-- "Cop 1: What guy?": guy: nothing fits: build new, and say so
-- "Cop 2: Yeah, what guy?": guy: nothing fits: build new, and say so
-- "M: The one who does this every day.": day: nothing fits: build new, and say so
-- "Cop 1: *quietly astounded* Every day?": quietly astounded: nothing fits: build new, and say so; day: nothing fits: build new, and say so
-- "Cop 2: wow, that must…suck!": must suck: A real person's photos must be OF that person (The Patriot 5, 28 Nov;  [`source/whophotos.py`]; wow: nothing fits: build new, and say so
-- "Cop 1: Huge bummer.": huge bummer: nothing fits: build new, and say so
-- "Cop 2: So what’s he look like.": acting only: the acting list (the moves kit), nothing to look up
-- "M: Same as last time I called you. Which was yesterday.": last time: Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 N [`source/words.py` (`times`, `text`, `track`, `at_w]; same: nothing fits: build new, and say so; called: nothing fits: build new, and say so; yesterday: nothing fits: build new, and say so
-- "Cop 2: No…I would recall that…": would recall: nothing fits: build new, and say so
-- "M: and the day before.": day: nothing fits: build new, and say so
-- "M: Every day for months. *eyes drifting* Oh look, he’s back.": day: nothing fits: build new, and say so; months: nothing fits: build new, and say so; drifting: nothing fits: build new, and say so
-- "Cop 2: You got any CCTV of this guy.": guy: nothing fits: build new, and say so
-- "M: So much.": much: nothing fits: build new, and say so
-- "Cop 1: Damn, you should show that to someone.": should show: nothing fits: build new, and say so; someone: nothing fits: build new, and say so
-- "Cop 2: Could help.": could help: nothing fits: build new, and say so
-- "Cop 1: Help someone find him.": someone find: nothing fits: build new, and say so
-- "Cop 2: Someone should definitely stop this guy.": someone should definitely stop: nothing fits: build new, and say so; guy: nothing fits: build new, and say so
-- "Cop 2: That’s crazy.": crazy: nothing fits: build new, and say so
-- "Cop 1: So crazy.": crazy: nothing fits: build new, and say so
-- "Cop 2: God, it is a scourge, you know. An absolute scourge.": scourge: nothing fits: build new, and say so; know: nothing fits: build new, and say so; absolute scourge: nothing fits: build new, and say so
-- "Cop 1: I hate that this is happening to you and I just want you to kno": hate: nothing fits: build new, and say so; happening: nothing fits: build new, and say so; want: nothing fits: build new, and say so; know: nothing fits: build new, and say so
-- "Cop 2: Big sucks.": big sucks: Water burst when a big body breaks the surface, flat house style, in m [`source/flying_whales_fx.py` (`burst_parts`, `draw]
+## Kit found at the start (the full rows: notes/archive/coplifting-notes.md; the methods below carry what to use)
 
 ## Methods for this film (read before planning)
 (methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
@@ -232,5 +190,6 @@ Acting notes sent to Sam: 07 Dec
 - 6: "Explain more": answered in the next reply; nothing changed.
 Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
 
-Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.67% of a week (2026-12-07)
 Beat sheet agreed by Sam: 07 Dec (choice, not a mistake: keep the manager resigned and tired throughout; her lines changed to match).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 2.56% of a week (2026-12-07)
