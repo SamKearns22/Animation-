@@ -98,6 +98,41 @@ CUTS = {
         ramp=0.04, fall=3.0, lean=-0.04, flow='back'),
 }
 
+# Coplifting (7 Dec; Sam's answers 1 and 2: the manager's hair tied back, the employee's braids up in a bun). Hair
+# pulled back lies close to the skull, smooth from the hairline straight back; the ears show (the edge runs over them);
+# what is gathered is a solid of its own joined to the shell: a TAIL (a tube from the tie at the nape hanging down the
+# back, full just under the tie, tapering to its tip; lying against the neck and the upper back) or a BUN (a coil
+# sitting on the skull). The neck and back hide the tail where they are nearer (BODY, the occluder): from the front a
+# low ponytail is not seen at all. Strands run along the tail; on a braided cut the rows of braids run from the
+# hairline up to the bun (zigzag plaits) and coil round it.
+#   tail  dict(v, length, w, tie, back, swing, flat)   v: the tie's row at the back of the head; length: to the tip
+#         (face heights); w: its widest half width; tie: the band's half width; back: how far it stands off the head
+#         under the tie; swing: its tip moved sideways (the person's own side); flat: depth / width of its section
+#   bun   dict(psi, v, r, h, rows, coils)   where it sits (angle round the head, row), its radius and half height
+#         (along the skull's outward way); rows: braid rows from the hairline to it (0: smooth, combed back); coils
+#         of braid round it
+_PULLED = dict(
+    edge=[(0, -0.12), (20, -0.112), (35, -0.085), (45, -0.05), (55, 0.0), (65, 0.05), (75, 0.1), (86, 0.15),
+          (98, 0.22), (108, 0.3), (118, 0.42), (135, 0.56), (155, 0.63), (180, 0.66)],
+    top=[(-1.0, 0.03), (-0.5, 0.032), (0.0, 0.034), (0.5, 0.032), (1.0, 0.026)],
+    low=[(0, 0.018), (60, 0.014), (100, 0.012), (140, 0.016), (180, 0.02)],
+    ramp=0.025, fall=2.0, lean=0.0, flow='back', smooth=160)
+CUTS['pony_low'] = dict(_PULLED, tail=dict(v=0.52, length=0.95, w=0.11, tie=0.045, back=0.04, swing=0.03, flat=0.65))
+CUTS['braid_bun'] = dict(_PULLED, top=[(-1.0, 0.05), (-0.5, 0.05), (0.0, 0.05), (0.5, 0.048), (1.0, 0.042)],
+                         low=[(0, 0.036), (60, 0.032), (100, 0.03), (140, 0.032), (180, 0.036)],
+                         bun=dict(psi=180, v=-0.22, r=0.24, h=0.16, rows=22, coils=5))
+# three versions of each for Sam, pushed by different amounts (Right first time 1: practise, show three):
+# the ponytail 1 neat to the shoulder blades, 2 longer and fuller, 3 longer still with loose wisps (a long shift);
+# the bun 1 on the back of the crown, 2 high on the crown (seen over the top from the front), 3 a big high bun of
+# thicker braids
+CUTS['pony_low_2'] = dict(CUTS['pony_low'], tail=dict(CUTS['pony_low']['tail'], length=1.2, w=0.135, tie=0.05,
+                                                       swing=0.05))
+CUTS['pony_low_3'] = dict(CUTS['pony_low'], tail=dict(CUTS['pony_low']['tail'], length=1.35, w=0.14, tie=0.05,
+                                                       swing=0.07, v=0.56), loose=(9, 0.07, 3))
+CUTS['braid_bun_2'] = dict(CUTS['braid_bun'], bun=dict(CUTS['braid_bun']['bun'], v=-0.42, r=0.25, h=0.17))
+CUTS['braid_bun_3'] = dict(CUTS['braid_bun'], bun=dict(CUTS['braid_bun']['bun'], v=-0.44, r=0.33, h=0.22, rows=16,
+                                                       coils=5, bw=0.024))
+
 
 
 def _pushed(name, k, over, part_w, temple, low_k):
@@ -271,6 +306,11 @@ class Solid:
         self.n = n                                          # (the skull's outward way: the flat light and dark areas)
         self.t, self.edge = t, edge
         self.X, self.Z, self.z0, self.w = X, Z, z0, w
+        self.extra, self.extra_paths, self.extra_kinds = np.zeros((0, 3)), [], []
+        if cut.get('tail'):
+            _tail(self, cut['tail'], sg)
+        if cut.get('bun'):
+            _bun(self, cut['bun'], sg)
 
     def points(self, layers=7):
         """Every point of the solid between the skull and the outer surface: (x, v, z)."""
@@ -278,7 +318,161 @@ class Solid:
         for k in np.linspace(0.0, 1.0, layers):
             q = self.skull + (self.outer - self.skull) * k
             out.append(q[self.inside])
-        return np.concatenate(out)
+        return np.concatenate(out + [self.extra])
+
+
+# ---------------------------------------------------------------------------------------------- tied hair (Coplifting)
+def _smooth01(q):
+    q = np.clip(q, 0, 1)
+    return q * q * (3 - 2 * q)
+
+
+def _outer_at(S, psi, v):
+    """The hair's outer surface point and the skull's outward way at angle psi, row v (the nearest grid point)."""
+    i = int(np.clip(np.searchsorted(S.vs, v), 0, len(S.vs) - 1))
+    j = int(np.argmin(np.abs((S.psi - psi + 180) % 360 - 180)))
+    return S.outer[i, j].copy(), S.n[i, j].copy()
+
+
+# The people kit's drawn neck and upper back in the head's frame (face heights; measured 7 Dec off the kit's own
+# standing figure at 0, 45 and 90 degrees: the neck 0.21 across and 0.18 deep each side of z 0, the shoulders
+# flaring from row 1.3 to their full width by 1.6, the back 0.46 behind)
+BODY_V = [0.6, 1.25, 1.3, 1.4, 1.5, 1.6, 2.4]
+BODY_W = [0.21, 0.21, 0.29, 0.41, 0.65, 0.85, 0.9]
+BODY_BACK = [-0.18, -0.18, -0.2, -0.38, -0.44, -0.46, -0.47]
+BODY_FRONT = [0.18, 0.18, 0.19, 0.35, 0.42, 0.43, 0.46]
+
+
+def body_back(S, v):
+    """The back of the neck and upper back at row v (z, face heights): the line a hanging tail lies against."""
+    return np.interp(np.asarray(v, float), BODY_V, BODY_BACK)
+
+
+def _tube(c, T, r, flat, n_a=40, layers=(0.35, 0.7, 1.0)):
+    """Points filling a tube round the centre line c (n, 3) with tangents T, half widths r across and r * flat deep."""
+    a = np.radians(np.arange(0, 360, 360 / n_a))
+    N1 = np.array([1.0, 0.0, 0.0])
+    N2 = np.cross(T, N1)
+    N2 /= np.maximum(np.linalg.norm(N2, axis=1, keepdims=True), 1e-9)
+    out = []
+    for k in layers:
+        q = (c[:, None, :] + k * r[:, None, None] * np.cos(a)[None, :, None] * N1
+             + k * flat * r[:, None, None] * np.sin(a)[None, :, None] * N2[:, None, :])
+        out.append(q.reshape(-1, 3))
+    return np.concatenate(out), N1, N2
+
+
+def _tail(S, t, sg):
+    """The ponytail: a tie at the back of the head at row t['v'], the tail hanging from it against the neck and back."""
+    B, nb = _outer_at(S, 180.0, t['v'])
+    n = 260
+    s = np.linspace(0.0, 1.0, n)
+    L = t['length']
+    v = B[1] + L * s
+    out = t['back'] * np.sin(np.clip(s / 0.22, 0, 1) * np.pi / 2)       # out from the head under the tie, then down
+    r = t['w'] * (0.5 + 0.5 * _smooth01(s / 0.18)) * (1 - 0.82 * _smooth01((s - 0.3) / 0.7) ** 1.3)
+    r[s < 0.035] = t['tie']
+    lie = body_back(S, v) - r * t['flat'] - 0.006                     # lying on the upper back (never floating off
+    k = _smooth01((v - B[1]) / max(1.4 - B[1], 0.1))                  # it): from the tie it eases onto the back by
+    z = np.minimum((B[2] - out) * (1 - k) + lie * k, lie)              # the shoulders, never into the neck
+    x = sg * t.get('swing', 0.0) * s ** 2
+    c = np.stack([x, v, z], -1)
+    T = np.gradient(c, axis=0)
+    T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
+    pts, N1, N2 = _tube(c, T, r, t['flat'])
+    S.extra = np.concatenate([S.extra, pts])
+    for k, a in enumerate(np.radians(np.arange(0, 360, 360 / 14))):   # strands along it (from just under the tie)
+        e = 0.92 + 0.06 * ((k * 7) % 5) / 4
+        j = (s > 0.05) & (s < e)
+        q = c[j] + 0.97 * r[j, None] * (np.cos(a) * N1 + t['flat'] * np.sin(a) * N2[j])
+        S.extra_paths.append(q)
+        S.extra_kinds.append('tail')
+    for sj in (0.012, 0.024):                                          # the band round the tie
+        jj = int(sj * (n - 1))
+        a = np.radians(np.arange(0, 361, 6))
+        q = c[jj] + (r[jj] + 0.006) * (np.cos(a)[:, None] * N1 + t['flat'] * np.sin(a)[:, None] * N2[jj])
+        S.extra_paths.append(q)
+        S.extra_kinds.append('tie')
+    S.tail_c, S.tail_r = c, r
+
+
+def _bun(S, b, sg):
+    """The bun: a coil of hair sitting on the skull (an oblate solid along the skull's outward way), with braid rows
+    from the hairline up to it when b['rows'] > 0."""
+    psi_b = sg * b['psi'] if abs(b['psi']) < 180 else 180.0
+    P0, n0 = _outer_at(S, psi_b, b['v'])
+    n0 = n0 / np.linalg.norm(n0)
+    u = np.cross(n0, [0.0, 0.0, 1.0]) if abs(n0[2]) < 0.9 else np.cross(n0, [0.0, 1.0, 0.0])
+    u /= np.linalg.norm(u)
+    w = np.cross(n0, u)
+    R, H = b['r'], b['h']
+    C = P0 + n0 * (H * 0.55)                                     # sunk a little into the shell: it sits on the head
+    pts = []
+    for k in (0.3, 0.6, 0.85, 1.0):
+        for e in np.linspace(-1.0, 1.0, 41):
+            rr = R * k * np.sqrt(max(0.0, 1 - e * e)) ** 0.8      # a fat round coil, flatter top
+            a = np.radians(np.arange(0, 360, 3.0))
+            q = C + e * H * k * n0 + rr * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * w)
+            pts.append(q)
+    S.extra = np.concatenate([S.extra] + pts)
+    S.bun_c, S.bun_n, S.bun_r, S.bun_h = C, n0, R, H
+    bw = b.get('bw', 0.016)                                      # a braid's zigzag half width
+    for c in range(b.get('coils', 0)):                           # the braids coiled round the bun, top to rim
+        th = np.radians(np.arange(0, 360 * 1.05, 2.0)) + c * 1.3
+        e = 0.95 - 0.95 * (c + np.linspace(0, 1, len(th))) / max(1, b['coils'])
+        rr = R * 1.01 * np.sqrt(np.clip(1 - e * e, 0, 1)) ** 0.8
+        zig = bw * np.where((np.arange(len(th)) // 2) % 2 == 0, 1.0, -1.0)
+        q = C + (e * H + zig)[:, None] * n0 + rr[:, None] * (np.cos(th)[:, None] * u + np.sin(th)[:, None] * w)
+        S.extra_paths.append(q)
+        S.extra_kinds.append('braid')
+    if not b.get('rows'):
+        return
+    O = S.outer
+    P = O[S.inside]
+    tree = None
+    try:
+        from scipy.spatial import cKDTree
+        tree = cKDTree(P)
+    except ImportError:
+        pass
+    base = C - n0 * H * 0.6                                       # the bun's foot on the head
+    for k in range(b['rows']):                                    # braid rows: hairline to the bun, on the surface
+        ps = -180 + 360 * (k + 0.5) / b['rows']
+        j = int(np.argmin(np.abs((S.psi - ps + 180) % 360 - 180)))
+        ei = int(np.clip(np.searchsorted(S.vs, S.edge[j]) - 2, 0, len(S.vs) - 1))
+        A = O[ei, j]
+        tt = np.linspace(0.0, 1.0, 90)
+        line = A[None, :] + (base - A)[None, :] * tt[:, None]
+        q = line.copy()
+        if tree is not None:
+            hc = np.array([0.0, 0.2, S.z0])                          # pushed out from the head's middle onto the hair
+            d = q - hc
+            d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+            for it in range(3):
+                _, ix = tree.query(q)
+                rad = np.linalg.norm(P[ix] - hc, axis=1)
+                q = hc + d * rad[:, None]
+        q = q + 0.004 * (q - np.array([0.0, 0.2, S.z0])) / np.maximum(np.linalg.norm(q - np.array([0.0, 0.2, S.z0]),
+                                                                                        axis=1, keepdims=True), 1e-9)
+        dirn = np.gradient(q, axis=0)
+        side = np.cross(dirn, q - np.array([0.0, 0.2, S.z0]))
+        side /= np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-9)
+        far = np.linalg.norm(q - base, axis=1) > R * 0.85          # stop where the bun covers it
+        zig = bw * 0.8 * np.where((np.arange(len(q)) // 2) % 2 == 0, 1.0, -1.0)
+        q = q + zig[:, None] * side
+        S.extra_paths.append(q[far])
+        S.extra_kinds.append('braid')
+
+
+# the body that hides a hanging tail (the neck and the upper back, face heights round the head's own frame)
+def _body_points(S):
+    out = []
+    a = np.radians(np.arange(0, 360, 2.0))
+    for v in np.arange(0.55, 2.3, 0.01):
+        aw = np.interp(v, BODY_V, BODY_W)
+        zb, zf = np.interp(v, BODY_V, BODY_BACK), np.interp(v, BODY_V, BODY_FRONT)
+        out.append(np.stack([aw * np.sin(a), np.full(len(a), v), (zb + zf) / 2 + (zf - zb) / 2 * np.cos(a)], -1))
+    return np.concatenate(out)
 
 
 # ---------------------------------------------------------------------------------------------- on screen
@@ -337,7 +531,7 @@ def front_frame(f, L, prof, widths):
 TURN_BOX = 30.0    # degrees: a head whose drawing frame is turned (or tipped) further than this gets the wide box
 
 
-def _box(img_size, cam, f):
+def _box(img_size, cam, f, low=None, high=None):
     """The pixel box the haircut is worked out in, round the head's top c0, and sc (frame pixels a head height).
     Right first time (5 Dec: Huang thrown back by a wolf lay bald): a head turned with a leaning body (lean -80:
     the frame itself turned) was measured along the screen's x only, so sc shrank to cos(turn) of the head and the
@@ -352,6 +546,14 @@ def _box(img_size, cam, f):
     a, b, c, d = 1.2, 0.9, 1.2, 1.4                       # round an upright head (its top at c0)
     if turn > TURN_BOX or tip > TURN_BOX:                 # the crown swings out past the upright box
         a, b, c, d = 2.0, 2.0, 2.0, 2.0
+    if high is not None:                                  # a high bun (Coplifting): up to its top
+        b = max(b, -high + 0.25)
+        if turn > TURN_BOX or tip > TURN_BOX:
+            a, c, d = max(a, -high + 0.25), max(c, -high + 0.25), max(d, -high + 0.25)
+    if low is not None:                                   # a hanging tail (Coplifting): down to its tip
+        d = max(d, low + 0.25)
+        if turn > TURN_BOX or tip > TURN_BOX:
+            a, b, c = max(a, low + 0.25), max(b, low + 0.25), max(c, low + 0.25)
     x0, y0 = int(max(0, c0[0] - a * sc)), int(max(0, c0[1] - b * sc))
     x1, y1 = int(min(W, c0[0] + c * sc)), int(min(Hh, c0[1] + d * sc))
     if x1 - x0 < 2 or y1 - y0 < 2:
@@ -382,7 +584,9 @@ def seen_mask(img_size, cam, f, cut, head_poly):
     if _mirrored(cam, f):                                 # drawn as the other turn flipped: the cut flipped too,
         cut = mirror_cut(cut)                             # so the flip puts its parting back on its own side
     S = Solid(f, cut)
-    box, sc = _box(img_size, cam, f)
+    tail = getattr(S, 'tail_c', None)
+    high = float(S.extra[:, 1].min()) if len(S.extra) else None
+    box, sc = _box(img_size, cam, f, None if tail is None else float(tail[:, 1].max()), high)
     if box is None:
         return None
     x0, y0 = box[:2]
@@ -406,6 +610,11 @@ def seen_mask(img_size, cam, f, cut, head_poly):
     q = np.array([cam.P(*pt) for pt in head_poly], float) - (x0, y0)
     cv2.fillPoly(hm, [np.round(q).astype(np.int32)], 255)
     behind = (hm > 0) & ~(hz > headz)
+    if tail is not None:                                  # (Coplifting) the neck and back hide a hanging tail
+        bp = _body_points(S)
+        bz, _ = _splat(cam, f, bp[:, 0], bp[:, 2], bp[:, 1], box)
+        bz = _grow(bz, r + 1)
+        behind = behind | (np.isfinite(bz) & ~(hz > bz))
     m = ((hair > 0) & ~behind).astype(np.uint8) * 255
     if cut.get('cover_edge'):                             # (chat 5, Sam's note 26: "those two bald bits") the drawn
         k = max(2, int(round(sc * cut['cover_edge'])))    # head is its own shape, not the solid's skull: where a thin
@@ -670,8 +879,12 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
     d = ImageDraw.Draw(layer)
     dark = tuple(int(c * 0.74) for c in hc) + (255,)
     light = tuple(min(255, int(c + (255 - c) * 0.55)) for c in hc) + (255,)
+    braid = tuple(min(255, int(c + (255 - c) * 0.3)) for c in hc) + (255,) if sum(hc) < 240 else dark
     tol = 0.03
     paths, kinds = _strand_paths(S)
+    if (S.cut.get('bun') or {}).get('rows'):             # (Coplifting) braided: the braid rows are the strands
+        paths, kinds = [], []
+    paths, kinds = list(paths) + list(S.extra_paths), list(kinds) + list(S.extra_kinds)
     for n, (P, kind) in enumerate(zip(paths, kinds)):
         sx, sy, Z = _screen(cam, f, P)
         seg, run = [], []
@@ -688,6 +901,14 @@ def _strands(img, base, f, S, hz, fill, x0, y0, hc):
         if len(run) > 1:
             seg.append(run)
         for run in seg:
+            if kind in ('tie', 'braid'):                  # (Coplifting) the band round the tie: dark and thick;
+                if len(run) < 3:                          # a braid: its zigzag kept (every point), a light line
+                    continue
+                if kind == 'tie':
+                    d.line(run, fill=tuple(int(c * 0.35) for c in hc) + (255,), width=base.w(3.2))
+                else:
+                    d.line(run, fill=braid, width=base.w(1.3))
+                continue
             if len(run) < 10:
                 continue
             run = run[::3] + run[-1:]
@@ -914,7 +1135,8 @@ def flat_hair(film, people_=None):
         if kh:
             if kh.get('hair') != 'bald' and not kh.get('cut'):
                 out.append(f"{who}: hair '{kh.get('hair')}' drawn as flat pieces per view (give it a solid cut)")
-        elif fc.get('hair') not in (None, 'bald', 'none') and not (fc.get('hair') == 'bob' and fc.get('hair_solid')):
+        elif fc.get('hair') not in (None, 'bald', 'none') and not (fc.get('hair') == 'bob' and fc.get('hair_solid')) \
+                and not fc.get('cut'):
             out.append(f"{who}: hair '{fc.get('hair')}' drawn as flat pieces per view (give it a solid cut)")
     return out
 

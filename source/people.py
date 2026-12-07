@@ -714,6 +714,9 @@ def _fact(d, key, val, people):
             if q.strip() == 'loose':                   # GTA (20 Nov): a middle parting and loose strands by the face
                 d['hair_loose'] = True
                 continue
+            if w == 'cut':                             # Coplifting (7 Dec, rule 97): an invented person's one solid
+                d['hair_cut'] = c.strip()              # 3D haircut, a hair3d.CUTS name (ponytail, braided bun)
+                continue
             if w == 'streaks':                         # Milburn note (Sam, 17 Nov): strands of a second colour
                 d['hair_streak'] = colour(c)
                 continue
@@ -882,7 +885,7 @@ def person(d):
     for k, fk in (('face_k', 'k'), ('stub', 'stub'), ('beard', 'beard'), ('freckles', 'freckles'),
                   ('glasses', 'glasses'), ('brow_thick', 'brow_thick'), ('lashes', 'lashes'), ('pencil', 'pencil'),
                   ('glasses_thick', 'glasses_thick'), ('hair_big', 'hair_big'), ('hair_streak', 'hair_streak'), ('hair_loose', 'hair_loose'), ('soft', 'soft'), ('hoops', 'hoops'), ('pony_high', 'pony_high'), ('stud_k', 'stud_k'),
-                  ('hair_buzz', 'hair_buzz'), ('hair_messy', 'hair_messy'),
+                  ('hair_buzz', 'hair_buzz'), ('hair_messy', 'hair_messy'), ('hair_cut', 'cut'),
                   ('piercings', 'piercings'), ('nose', 'nose')):
         if k in d:
             fc[fk] = d[k]

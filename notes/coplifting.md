@@ -4,8 +4,9 @@
 - **Rules that bite next:** 74 (beat sheet and acting list), Statement Two (two new hairstyles learned first), 24 (cost).
 - **Done:** plan chat 1 (07 Dec): brief checklist, 19 shots locked (Sam Y), estimate 22% (Sam Y), Sam's answers below, beat sheet sent (notes/coplifting-beats.md).
 - **RESUMED (7 Dec 10:35):** the helper tools are mended (16 of 16 working; notes/tool-health-fix.md). Sam: "Once the fixes are done, switch back to the film."
-- **Next:** Opus high: the acting list (rule 74); practise the low ponytail and the braided bun (three versions each to Sam); then the cast picture.
-- **Needs Sam:** nothing. Beat sheet agreed 07 Dec (choice: the manager resigned and tired throughout).
+- **Done (chat 2, 07 Dec):** the acting list (below; sent to Sam). The two hairstyles learned as solid 3D haircuts (hair3d: a tail and a bun on a pulled-back cut; `cut NAME` on the people file's hair line; kittest tied_hair_solid); three versions each sent: renders/coplifting/manager-ponytail-3-versions.png, employee-braided-bun-3-versions.png.
+- **Needs Sam:** 1 which ponytail (1, 2 or 3; my pick 2); 2 which bun (1, 2 or 3; my pick 2).
+- **Next:** Opus high: set the picked cuts in story/coplifting-people.txt (pony_low_N, braid_bun_N), then the cast picture: the two officers (police uniform), the robber (hood down, short thinning grey-brown hair, grey stubble), Greggs uniforms, bag for life.
 - **Read:** guides/job-packs.md Plan (to finish), then Build.
 - **Branches named:** claude/wizardly-fermi-27yl91 holds only an older copy of notes/logs/plainwords.log (it would delete 79 log lines): not merged, on purpose.
 - **Open rule requests:** none.
@@ -172,6 +173,54 @@ Total about 20% of a week: over the 15% aim (the shop, the robber's grabbing and
 - The cops never turn round, even on "right behind us?" (deadpan).
 - The seating area is empty: no other customers.
 - No sound effects or music (voices only), unless Sam asks.
+
+## The acting list (rule 74; written from the agreed beat sheet, 07 Dec; every feeling and gesture from the passed set)
+Camera A: a single on the manager (her flat face is the joke). Camera B: both officers side by side (their faces and
+the robber behind them together are the joke). Slight faces only where the face is over about 100 dots tall on the
+phone (checked on the shot board; otherwise "clear", acting-set rule).
+
+| line | who | shot and why | face | body | lands on |
+|---|---|---|---|---|---|
+| 17 "Hey, we heard there was, uh, a robbery." | Officer 1 | B: setup, both officers | curious slight; eyes on her | hands on his belt, still; a small head tilt | "uh" (tilt) |
+| 17 (listening) | Officer 2 | B | bored slight; eyes on her | still | - |
+| 18 "Four hours ago." | Manager | A: the flatness is the joke | bored slight (lids a third down, flat brows); eyes on them | still, hands on the counter | none: no move at all |
+| 18 (behind her) | Employee | A, background | irritated slight (lips pressed: stressed) | the work loop: coffee machine, trays from the oven; never looks up | - |
+| 19 "That's nuts." | Officer 2 | B | sincere slight | a small head shake | "nuts" |
+| 20 "Tell us about it." | Officer 1 | B | sincere slight, eyes on Officer 2 then her | a slow nod, agreeing | "about" |
+| 21 "It's the usual guy." | Manager | A | bored slight | still; one slow blink | "usual" (blink) |
+| 22 "What guy?" | Officer 1 | B | curious slight | head tilt | "guy" |
+| 23 "Yeah, what guy?" | Officer 2 | B | curious slight | the same head tilt, a beat after Officer 1's | "what" |
+| 24 "The one who does this every day." | Manager | A | bored slight, eyes steady on them | still | "every day" (slow blink) |
+| 25 "Every day?" | Officer 1 | B | startled slight (brows up, a blink, small widening of the eyes), settles | head pulls back a touch | "day" |
+| 26 "Wow, that must... suck!" | Officer 2 | B | curious slight while searching, then proud slight | a nod, pleased | "suck" |
+| 27 "Yeah. It does." | Manager | A | bored slight | no movement at all | - |
+| 28 "Huge bummer." | Officer 1 | B | sincere slight | a small head shake | "bummer" |
+| 29 "So what's he look like." | Officer 2 | B | bored slight (lazy), no notebook | thumbs in his vest | - |
+| 30 "Same as last time I called you. Which was yesterday." | Manager | A | bored slight; exasperated slight (eyes close for a beat) | still | "yesterday" (eyes close) |
+| 31 "Yesterday..." | Officer 1 | B | sheepish slight: eyes slide away from her | a small shift of weight | "Yesterday" |
+| 32 "No... I would recall that..." | Officer 2 | B | sheepish slight, eyes away | a small head shake | "recall" |
+| 33 "And the day before." | Manager | A | bored slight | still | - |
+| 34 "No way." | Officer 1 | B | startled slight (the same as line 25) | head pulls back a touch | "way" |
+| 35 "Every day for months. Oh look, he's back." | Manager | A | bored slight; eyes drift past the officers' shoulders to the door and fridge | head stays still: only the eyes move | "Oh" (eyes go) |
+| 36 "You got any CCTV of this guy." | Officer 2 | B: the robber in plain sight behind them | proud slight | lean in | "CCTV" |
+| 36 (behind them) | Robber | B | irritated clear (narrowed lids, brows down: the scowl), never looks at the police | grabbing from the fridge into the bag, unhurried | - |
+| 37 "So much." | Manager | A | defeated slight | a sigh first (the breath out), then the line | "So" |
+| 38 "Damn, you should show that to someone." | Officer 1 | B, robber still grabbing | sincere slight | palms up | "someone" |
+| 39 "Could help." | Officer 2 | B | sincere slight | a nod | "help" |
+| 40 "Help someone find him." | Officer 1 | B | sincere slight | a nod | "find" |
+| 41 "Someone should definitely stop this guy." | Officer 2 | B | sincere clear | a firm nod | "definitely" |
+| 42 "He's right there." | Manager | A | bored slight; eyes on the robber, not on them | a small nod towards him | "there" |
+| 43 "Like, right behind us?" | Officer 1 | B | curious slight; eyes stay on her | no head turn (deadpan, staging pick) | "behind" |
+| 44 "That's crazy." | Officer 2 | B | curious slight | a small head shake | "crazy" |
+| 44-48 (behind them) | Robber | B | irritated clear | stops grabbing after "That's crazy", lifts the full bag, walks out of the door behind them | "That's crazy" (stops) |
+| 45 "So crazy." | Officer 1 | B | sincere slight | a nod | "crazy" |
+| 46 "God, it is a scourge, you know. An absolute scourge." | Officer 2 | B | sincere clear | a slow head shake | "scourge" (both) |
+| 47 "I hate that this is happening to you, and I just want you to know that we think it... super sucks." | Officer 1 | B | sincere clear | hand to chest | "know" (hand), "super" |
+| 48 "Big sucks." | Officer 2 | B | sincere clear | a nod | "Big" |
+| every B shot (listening) | the other officer | B | the speaker's feeling, one strength lower | still, small breathing only | - |
+
+Questions before writing it: none needed; the agreed beat sheet settled every line's tone (resigned manager; kind, useless officers).
+Acting notes sent to Sam: 07 Dec
 
 ## Sam's answers to the plan (07 Dec)
 - 1: manager's hair tied back or long (option 2): needs learning first (no proven way for long hair or a ponytail). Pick: a low ponytail, tied back, as a food worker would; practise the solid ponytail on her and show Sam three versions.

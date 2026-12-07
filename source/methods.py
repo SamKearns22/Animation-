@@ -124,10 +124,14 @@ METHODS = [
 ]
 
 GAPS = [
-    ('hair, long (past the shoulders), braids, ponytail, curls, an afro: no solid cut built yet',
+    ('hair, long (past the shoulders), loose braids, curls, an afro: no solid cut built yet (a low ponytail and braids '
+     'up in a bun: practised 7 Dec, Coplifting; hair3d tail and bun, three versions each on hairpractice.py sheets; '
+     'proven once Sam picks)',
      r'\blong hair|\bbraid|\bponytail|\bcurl|\bafro|\bdreadlock',
-     "build the solid cut first (the bob's method extended down the back), practise on the film's own person, show Sam "
-     "three versions; until then rule 97's guard (hair3d.flat_hair) flags the flat pieces"),
+     "build the solid cut first (the bob's method extended down the back; a tied style: hair3d's tail or bun on a "
+     "pulled-back cut, `hair: pony, C, cut NAME` in the people file), practise on the film's own person, show Sam "
+     "three versions (python3 source/hairpractice.py FILM WHO OUT CUTS...); until then rule 97's guard "
+     "(hair3d.flat_hair) flags the flat pieces"),
     ('a leap by any animal but a wolf (dog, big cat, bird): the path tool knows them, the drawing has only the wolf',
      r'\bdog\b|\blion|\btiger|\bleopard|\bbear\b|\bbird\b|\bhawk|\beagle',
      'draw that animal side on in leap, ride and land poses first (attack.py raises NeedsLearning)'),

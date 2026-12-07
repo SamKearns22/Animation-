@@ -9,6 +9,8 @@ MAP
   grin_small_same() Huang chat 2: the grin on the full figure keeps the close-up's look (its lines' share)
   solid_haircut() rule 97: Jensen's swept-back hair is one solid 3D cut (hair3d) from every side; the old flat pieces
                  are flagged for a new film (hair3d.flat_hair)
+  tied_hair_solid() Coplifting (7 Dec): the low ponytail is hidden by the neck from the front and seen from the side;
+                 a high bun is round on top, never cut flat by the hair's box (both faults seen while practising)
   solid_bob() .. the bob check (bob3d.faults) catches the old pieced-together bob Sam called "terrible" and passes the
                  solid one; the solid bob's front keeps the people kit's front shape (bob3d.front_match)
 """
@@ -448,3 +450,58 @@ def far_collar_wing_turned():
     exec(compile(src, PF.__file__, 'exec'), ns)
     before = spikes(ns['leather_top'])
     return not now and bool(before), f'far wing points above the body beside the neck: now {len(now)}, old drawing {len(before)}'
+
+
+@test
+def tied_hair_solid():
+    """Coplifting chat 2 (7 Dec; Statement Two: the ponytail and the braided bun learned before the cast). Two faults
+    seen while practising, (a) held by the tool: the tail was drawn over the neck and jumper where the body is nearer
+    (the body's depth measured wrong); from the front a low ponytail must not be seen below the chin, and from the
+    side it must be (below the jaw); the old fault (no body in front of it) is caught; (b) a high bun looked cut
+    flat on the practice sheet: that was the sheet's own crop (fixed in hairpractice), not the hair's working box,
+    which now also grows to fit any bun; its top rows must stay narrow (round)."""
+    import numpy as np
+    import people as PE
+    import hair3d
+    import hairpractice as HP
+    from satire_style import install_circle_hands
+    import people_parts as PP
+    install_circle_hands(PP.B)
+    PP.B.SS = 1
+    ppl = PE.install(dict(PE.load('coplifting')))
+
+    def hair_px(who, cut, yaw):
+        sp = dict(ppl[who])
+        sp['kit_face'] = dict(sp['kit_face'], cut=cut)
+        _, g = HP._render(sp, yaw, 2.2 * sp['height'] / 1.75)
+        a = g['clean']
+        m = np.abs(a - np.array(sp['hair_c'])).sum(2) < 20
+        chin = hair3d._screen(g['cam'], g['f'], np.array([[0.0, 1.08, 0.0]]))[1][0]
+        return m, int(chin)
+
+    def pony():
+        m0, c0 = hair_px('manager', 'pony_low', 0)
+        m9, c9 = hair_px('manager', 'pony_low', 90)
+        return int(m0[c0:].sum()), int(m9[c9:].sum())
+
+    def bun_top():
+        m, _ = hair_px('employee', 'braid_bun_3', 90)
+        rows = np.nonzero(m.any(1))[0]
+        w = m.sum(1)
+        return float(w[rows[0]:rows[0] + 3].mean() / max(1, w.max()))
+    front, side = pony()
+    top = bun_top()
+    keep_body, keep_box = hair3d._body_points, hair3d._box
+    hair3d._body_points = lambda S: np.array([[0.0, 9.0, -9.0]])
+    try:
+        old_front, _ = pony()
+    finally:
+        hair3d._body_points = keep_body
+    hair3d._box = lambda img_size, cam, f, low=None, high=None: keep_box(img_size, cam, f, low, None)
+    try:
+        old_top = bun_top()
+    finally:
+        hair3d._box = keep_box
+    ok = front < 30 and side > 800 and old_front > 300 and top < 0.4 and old_top < 0.4
+    return ok, (f'ponytail below the chin: front {front} px (old fault {old_front}), side {side} px; bun top rows '
+                f'{top:.2f} of its width (without the taller box {old_top:.2f})')

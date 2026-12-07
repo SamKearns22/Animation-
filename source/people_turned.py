@@ -100,6 +100,10 @@ def _hair(img, p, f, L, sp, look):
         _shine(p, f, sp['skin'])
     H = TH.H
     fc = sp['kit_face']
+    if fc.get('cut'):                                          # Coplifting (rule 97): the person's one solid haircut
+        import hair3d
+        hair3d.draw(img, p, f, fc['cut'], hc, [(x, y) for x, y, _, _ in TH.silhouette(f)])
+        return
     if style == 'bob' and fc.get('hair_solid'):                # DWP'd (Sam's 1 Y, 2 Dec): one 3D bob for every view
         import bob3d
         bob3d.draw(img, p, f, L, hc, [(x, y) for x, y, _, _ in TH.silhouette(f)], curve(PP._outline(L), 4))

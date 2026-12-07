@@ -8,7 +8,8 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 
 | stage | planned % | done | spent at its end | steps |
 |---|---|---|---|---|
-| learn | 2 |  |  |  |
+| learn | 2 | 2026-12-07 | 0.67 | 78 |
+| learn (unplanned) | 0 | 2026-12-07 | 0.67 | 1 |
 | cast | 4 |  |  |  |
 | sets | 4 |  |  |  |
 | board | 1 |  |  |  |

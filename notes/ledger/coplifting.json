@@ -158,7 +158,21 @@
   {
    "name": "learn",
    "pct": 2.0,
-   "done": null
+   "done": {
+    "date": "2026-12-07",
+    "spent": 0.67,
+    "steps": 78
+   }
+  },
+  {
+   "name": "learn",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-07",
+    "spent": 0.67,
+    "steps": 1
+   },
+   "unplanned": true
   },
   {
    "name": "cast",

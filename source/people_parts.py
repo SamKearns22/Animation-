@@ -343,6 +343,8 @@ def _front_head(img, p, sp, t, hx, hy):
     fw, fhw = L['fw'], L['fhw']
     e, c = fw * 0.5, fhw * 0.5
     solid = fc['hair'] == 'bob' and fc.get('hair_solid')      # DWP'd (Sam's 1 Y, 2 Dec): the bob as one 3D haircut,
+    if fc.get('cut'):                                         # Coplifting (rule 97): an invented person's solid cut
+        solid = 'cut'                                         # (hair3d), drawn after the face like the bob
     if fc['hair'] in LONG_STYLES and not solid:               # drawn after the face (bob3d), front and turned alike
         _hair_mass(p, f, L, fc, hc)
     if fc['hair'] not in ('bob', 'long', 'curly', 'shag'):
@@ -412,7 +414,9 @@ def _front_head(img, p, sp, t, hx, hy):
     fx, my = FF.mouth(0.0, L['lip13'])
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))
     hl = -0.06
-    if solid:
+    if solid == 'cut':
+        solid_cut(img, p, f, L, sp, outl)
+    elif solid:
         solid_bob(img, p, f, L, sp, outl)
     elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
         _hair_front(p, f, L, fc, hc, skin)
@@ -606,6 +610,17 @@ def solid_bob(img, p, f, L, sp, outl):
     _, prof, widths = TH.PEOPLE[PT.look(sp)['key']].build(sp)
     tf = bob3d.front_frame(f, L, prof, widths)
     bob3d.draw(img, p, tf, L, sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4), curve(outl, 4))
+
+
+def solid_cut(img, p, f, L, sp, outl):
+    """The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun):
+    the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees."""
+    import hair3d
+    import people_turned as PT
+    PT.register(sp)
+    _, prof, widths = TH.PEOPLE[PT.look(sp)['key']].build(sp)
+    tf = hair3d.front_frame(f, L, prof, widths)
+    hair3d.draw(img, p, tf, sp['kit_face']['cut'], sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
 
 
 def _hair_mass(p, f, L, fc, hc):
