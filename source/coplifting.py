@@ -14,6 +14,8 @@ MAP
   stills ................ both views: python3 source/coplifting.py stills OUT_DIR
   BENCHMARK ............. rule 3 (from the notes' list)
   LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats
+  EMP_ROUND, employee_at  the employee's round behind the manager (coffee, worktop, oven), a different task each
+                          counter-side shot
   stand_at(t), picture(t)  who stands where at t; the frame at t (the board draws it)
 """
 import math
@@ -35,7 +37,8 @@ TITLE = ('COPLIFTING',)
 # 90 = towards +x (the seating wall), -90 = towards -x (the fridge wall).
 STAND = {
     'manager': (0.42, 7.0, 0.0),       # behind the till, facing the officers
-    'employee': (1.0, 7.55, 180.0),    # at coffee machine one, back to the shop floor, working
+    'employee': (0.85, 7.55, 180.0),   # at coffee machine one, back to the shop floor, working (0.85, not 1.0:
+                                       # her head clear of the app's buttons in camera A, x 900)
     'officer1': (0.62, 5.45, 180.0),   # at the counter, side by side, facing the manager
     'officer2': (-0.12, 5.45, 180.0),
     'robber': (-1.38, 2.75, -90.0),    # at the fridge, side-on, filling his bag
@@ -164,6 +167,33 @@ for _n in ('15', '17', '19'):
 DOOR = (-1.75, 1.35, 0.0)          # just inside the door, facing out to the street
 
 
+# The employee's round behind the manager (Sam, 7 Dec, on the board: "the employee never moves"): her three places
+# at the back counter, each in camera A and clear of the app's edges, back to the shop floor (she never looks up).
+# Each of the 9 counter-side shots catches her at a different task; a walk shows in shots 6, 10 and 14.
+EMP_AT = {'coffee': (0.85, 7.55, 180.0),     # coffee machine one: making a coffee
+          'worktop': (0.05, 7.55, 180.0),    # the worktop between: setting down a tray, bagging an order
+          'oven': (-0.55, 7.55, 180.0)}      # the holding oven: a tray out
+EMP_ROUND = [(0.0, 'coffee'), (6.5, 'worktop'), (12.0, 'oven'), (15.2, 'worktop'), (17.0, 'coffee'),
+             (26.5, 'oven'), (31.0, 'worktop'), (37.5, 'coffee'), (41.0, 'oven'), (48.0, 'worktop'), (56.0, 'coffee')]
+EMP_PACE = 1.15                    # metres a second: a brisk walk behind the counter
+
+
+def employee_at(t):
+    """(x, depth, facing) of the employee at t: at each step of EMP_ROUND she sets off from where she was to the
+    next place, walking side-on (facing her way: 90 towards +x, -90 towards -x), then turns back to her work."""
+    here = EMP_AT[EMP_ROUND[0][1]]
+    for t0, place in EMP_ROUND[1:]:
+        to = EMP_AT[place]
+        dur = abs(to[0] - here[0]) / EMP_PACE
+        if t < t0:
+            return here
+        if t < t0 + dur:
+            u = (t - t0) / dur
+            return (here[0] + (to[0] - here[0]) * u, here[1], 90.0 if to[0] > here[0] else -90.0)
+        here = to
+    return here
+
+
 def shot_of(t):
     return next((s[0] for s in SHOTS if s[1] <= t < s[2]), SHOTS[-1][0])
 
@@ -172,7 +202,8 @@ def stand_at(t):
     """Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
     the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks
     out of the door during the last lines."""
-    out = {w: STAND[w] for w in ('manager', 'employee', 'officer1', 'officer2')}
+    out = {w: STAND[w] for w in ('manager', 'officer1', 'officer2')}
+    out['employee'] = employee_at(t)
     if t >= T['back']:
         if t < T['crazy'] + 0.6:
             out['robber'] = STAND['robber']
