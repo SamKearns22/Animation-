@@ -9119,6 +9119,190 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-07",
+   "chat": "68b3cbe6",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.08,
+   "src": "estimate",
+   "sid": "session_01GznaATvgPdG6xdewHhg2pw",
+   "steps": 12,
+   "hist_k": 72,
+   "kinds": {
+    "film-file search": 4.4,
+    "tool search": 17.7,
+    "page.py": 2.5,
+    "start-up reading": 44.3,
+    "Claude's words (thinking and writing)": 25.1,
+    "messages and reminders": 5.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.3018,
+    "total": 0.3018,
+    "floor_k": 52,
+    "blocks": {
+     "start-up floor": 47.7,
+     "new writes": 26.7,
+     "Claude's words": 21.6,
+     "carried history": 3.9
+    },
+    "origins": {
+     "start-up floor": 47.7,
+     "Claude's words": 27.0,
+     "result: tool search": 15.2,
+     "messages and reminders": 6.4,
+     "result: film-file search": 1.9,
+     "result: page.py": 1.7
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 47.7,
+     "commands": 12.2,
+     "messages to Sam": 11.1,
+     "reading guides": 9.3,
+     "reading notes": 7.2,
+     "our hooks (start-up, checks after each step)": 6.3,
+     "thinking": 3.8,
+     "start-up and handover tools": 1.7,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "messages from Sam": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 52,
+    "work_step": 6,
+    "work_pct": 0.05,
+    "reads": [
+     [
+      "guides/film-quality-rules.md",
+      1.0,
+      0.0048
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0048
+     ]
+    ],
+    "base_pct": 19.1
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 1,
+     "miss": 1,
+     "after show": 0
+    },
+    "other": {
+     "guides": 3,
+     "other": 1,
+     "shared:touching.py": 1,
+     "shared:preflight.py": 1,
+     "film notes": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "automatic|auto-run|runs automatically|not in automatic|manual",
+      "",
+      3663
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "look|see|view|critique|nametest|contact sheet|phone size",
+      "",
+      4460
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "seeing|critique|nametest|castjudge|jury",
+      "",
+      7903
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "colo|glow|grand|gta|autism|dwp|lumin|light|vis",
+      "",
+      1291
+     ],
+     [
+      4,
+      "film",
+      "before show",
+      "source/lightcheck.py guides/*.md notes/*.md source/grand_theft_autism.py source/",
+      "glow|colou?r.?(visual|vision|view|map|tool)|lightcheck",
+      "",
+      3159
+     ],
+     [
+      6,
+      "other",
+      "shared:touching.py",
+      "source/touching.py notes/seeing-test.md source/grand_theft_autism.py source/gta_",
+      "touching|glow|seeing",
+      "",
+      6682
+     ],
+     [
+      7,
+      "other",
+      "shared:preflight.py",
+      "notes/dwpd*.md notes/grand* notes/gta* notes/handover* source/preflight.py sourc",
+      "standard tool|every film|all films|glow",
+      "",
+      301
+     ],
+     [
+      8,
+      "film",
+      "miss",
+      "notes/ledger/sam/ewhhg2pw.md guides/kit-catalogue.md notes/dwpd.md source/dwpd.p",
+      "glow|colour (visual|view)|standard",
+      "",
+      1887
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/proposals/better-seeing-tools.md notes/ledger notes/logs",
+      "glow|colour|standard|Grand Theft|DWP",
+      "",
+      2995
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
