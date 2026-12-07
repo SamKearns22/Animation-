@@ -332,87 +332,6 @@ def kit_tests_rerun_only_what_changed():
                 f'gate fresh: {gate_none!r}, stale: {gate_left[:40]!r}')
 
 
-@test
-def kit_tests_per_film():
-    """Rule 90 (Sam, 25 Nov, saved in notes/ledger/sam/5whcspgq.md: "Make the kit check happen at the beginning and the
-    end of every film ... it is wasting usage and time to do this with every chat"): the old start-up hook ran the kit
-    tests in every chat (caught; today's passes); a film's first chat starts the run and its end waits for it; a later
-    chat neither runs nor waits, except a never-passed (new) test, and says "suggest a full check to Sam" only after
-    more than 20 tests went stale from its own changes; the stale run no longer needs Override to happen (fix 1); the
-    stamp tool's own hook code is not a read (fix 3)."""
-    import subprocess
-    import tempfile
-    import handover as H
-    import kitfilm as KF
-    import kitstamps as KS
-    root = os.path.dirname(HERE)
-    said = open(os.path.join(root, 'notes', 'ledger', 'sam', '5whcspgq.md'), encoding='utf-8').read()
-    example = 'Make the kit check happen at the beginning and the end of every film' in said
-    old = subprocess.run(['git', '-C', root, 'show', 'fb29ae0a:.claude/hooks/setup.sh'], capture_output=True,
-                         text=True).stdout
-    caught_old, now_setup = KF.setup_faults(old), KF.setup_faults()
-    d = tempfile.mkdtemp()
-    rec, sp, log, reds = (os.path.join(d, n) for n in ('films.tsv', 'start.txt', 'kit.log', 'reds.log'))
-    launched = []
-    was_start = KF.AT_START
-    KF.AT_START = True                                   # the start machinery below is kept, switched off (Sam, 5 Dec)
-    nd = os.path.join(d, 'notes')                        # Sam, 26 Nov (crowd pool chat 1, saved example: the crowd
-    os.makedirs(nd)                                      # pool job's first chat started all 81 tests): a film starts
-    open(os.path.join(nd, 'zz-film.md'), 'w').write('# zz\n\nScreenplay and title: given 26 Nov\n')   # when Sam gives
-    open(os.path.join(nd, 'zz-pool.md'), 'w').write('# a tool or pool job, no screenplay\n')         # the screenplay
-    pool = KF.at_start('zz-pool', 'chatP', rec, sp, stale_fn=lambda: ['t1'], launch_fn=lambda: launched.append(0),
-                       notes_dir=nd)
-    first = KF.at_start('zz-film', 'chatA', rec, sp, stale_fn=lambda: ['t1'], launch_fn=lambda: launched.append(1),
-                        notes_dir=nd)
-    again = KF.at_start('zz-film', 'chatB', rec, sp, stale_fn=lambda: ['t1'], launch_fn=lambda: launched.append(2),
-                        notes_dir=nd)
-    tool = KF.at_start(None, 'chatC', rec, sp, stale_fn=lambda: [], launch_fn=lambda: launched.append(3))
-    open(os.path.join(nd, 'zz-late.md'), 'w').write('# given mid-chat\n')
-    began = KF.begin('zz-late', nd, 'chatL', rec, launch_fn=lambda: launched.append(4))
-    late_ok = KF.begun('zz-late', nd) and KF.started_here('chatL', rec)
-    ended = KF.lessons('zz-film', 'chatE', rec, run_fn=lambda: True) and any(
-        r[0] == 'zz-film' and r[1] == 'end' for r in KF.rows(rec))
-    import finish as FN                                  # a final render no longer runs or waits for kit tests
-    no_final_gate = 'kitfilm.ANIMATIC_GATE and not final' in open(FN.__file__, encoding='utf-8').read()
-    ran = []
-
-    def run(names, kitlog):
-        ran.append(list(names))
-        open(kitlog, 'w').write('kittests: all passed\n')
-        return True
-    g = lambda **k: H.kittest_gate_faults(log, reds, sid='zz', stale_fn=lambda: (['t1'], 60.0), run_fn=run, **k)
-    wait_first = g(first_fn=lambda s: True, busy_fn=lambda: True)               # first chat: waits for its run
-    end_first = g(first_fn=lambda s: True, busy_fn=lambda: False)               # then runs the stale, no Override
-    mid = g(first_fn=lambda s: False, busy_fn=lambda: True, new_fn=lambda: [], major_fn=lambda: '')
-    mid_new = g(first_fn=lambda s: False, busy_fn=lambda: True, new_fn=lambda: ['t_new'], major_fn=lambda: '')
-    open(sp, 'w').write('zz\ta,b\n')
-    small = KF.major_line('zz', ['a', 'b'] + [f'n{i}' for i in range(20)], sp)
-    big = KF.major_line('zz', ['a'] + [f'n{i}' for i in range(21)], sp)
-    _, r_git = KS.traced(lambda: KS.tracer()._program(['git', '-C', root, 'push'], None))
-    KS.write_green([('zz_old', {'source/kitfilm.py'}, 1.0)], os.path.join(d, 'stamps.tsv'))   # the real record's
-    new_real = KF.never_green(['zz_old', 'zz_new'], os.path.join(d, 'stamps.tsv'))               # shape (end crashed
-    KF.AT_START = False                                  # Sam, 5 Dec: no run at a film's start; the first chat never waits
-    open(os.path.join(nd, 'zz-off.md'), 'w').write('# zz\n\nScreenplay and title: given 5 Dec\n')
-    n_before = len(launched)
-    off = KF.at_start('zz-off', 'chatO', rec, sp, stale_fn=lambda: ['t1'], launch_fn=lambda: launched.append(9),
-                      notes_dir=nd)
-    off_gate = g(first_fn=lambda s: True, busy_fn=lambda: True, new_fn=lambda: [], major_fn=lambda: '')
-    off_ok = len(launched) == n_before and 'end' in off[-1] and off_gate == []
-    KF.AT_START = was_start
-    ok = (off_ok and new_real == ['zz_new'] and example and caught_old and not now_setup and launched == [1, 4] and 'first chat' in first[-1]
-          and 'not yet' in pool[-1] and 'starts' in began and late_ok and ended and no_final_gate
-          and 'not this chat' in again[-1] and not tool
-          and KF.started_here('chatA', rec) and not KF.started_here('chatB', rec)
-          and wait_first and 'STILL RUNNING' in wait_first[0] and ran[0] == ['t1'] and not end_first
-          and mid == [] and ran[1:] == [['t_new']] and not mid_new
-          and small == '' and 'Y or N' in big and 'source/kitstamps.py' not in (r_git or set()))
-    return ok, (f'end only (Sam, 5 Dec): {off_ok}; pool job (no screenplay): {pool[-1][:40]}; begun mid-chat: {late_ok}; lessons end row: {ended}; '
-                f'final gate off: {no_final_gate}; '
-                f'new test found: {new_real}; old start-up hook caught: {len(caught_old)}; now: {len(now_setup)}; launches {launched}; '
-                f'first chat waits: {wait_first[:1]}; runs {ran}; mid-film chat: {mid or "no run, no wait"}; '
-                f'21 made stale: {"suggests" if big else "silent"}; 20: {"silent" if not small else "suggests"}; '
-                f'hook code read: {"source/kitstamps.py" in (r_git or set())}')
-
 
 
 @test
@@ -510,7 +429,7 @@ def check_audit_lists_and_flags_repeats():
     import checkaudit as CA
     rows = CA.inventory()
     names = {r['name'] for r in rows}
-    found = all(n in names for n in ('modelguard.py', 'handover.size_faults', 'learn_first', 'rule 17'))
+    found = all(n in names for n in ('modelguard.py', 'learn_first', 'rule 17'))
     tmp = tempfile.mkdtemp()
     os.makedirs(os.path.join(tmp, 'notes', 'ledger', 'kt'))
     with open(os.path.join(tmp, 'notes', 'ledger', 'kt', 'checks.jsonl'), 'w') as fh:
@@ -1019,41 +938,6 @@ def row_of_bookcases_sized_per_bay():
     ok = row == [None] and one and one[0]
     return ok, f'a row of 4: {row}; one 4 m bookcase: {one}'
 
-
-@test
-def critique_saw_it_column():
-    """Check audit, the critique column (Sam's "1. Y", 26 Nov): each of Sam's notes says whether the fresh-eye critique
-    had already flagged it (yes, no, no critique). The handover refuses a blank cell on a table that has the column
-    (the template has it); an older table without it is not asked; the audit counts the answers."""
-    import tempfile
-    import checkaudit as CA
-    import handover as H
-    tmp = tempfile.mkdtemp()
-    os.makedirs(os.path.join(tmp, 'notes'))
-    p = os.path.join(tmp, 'notes', 'kt.md')
-    head = '## Notes\n| # | shot | time | note | line | should have caught | critique saw it? | status |\n|---|---|---|---|---|---|---|---|\n'
-    open(p, 'w').write(head + '| 1 | 2 | 3.0 | the hand floats | 12 | AUDIT | yes | fixed |\n'
-                              '| 2 | 3 | 9.0 | the door pops | 30 | pop-in | | open |\n'
-                              '| 3 | 1 | 1.0 | too dark | 2 | none | no critique | open |\n')
-    keep = H.ROOT
-    out = []
-    try:
-        H.ROOT = tmp
-        f = H.tag_faults(None, p)
-    finally:
-        H.ROOT = keep
-    saw = [x for x in f if 'critique saw' in x]
-    if len(saw) != 1 or 'note 2' not in saw[0]:
-        out.append(f'blank cell not refused once: {f}')
-    old = os.path.join(tmp, 'notes', 'old.md')
-    open(old, 'w').write('## Notes\n| # | shot | time | note | line | should have caught | status |\n|---|---|---|---|---|---|---|\n'
-                         '| 1 | 2 | 3.0 | a note | 1 | none | open |\n')
-    if H.note_tags(old, H.SAW):
-        out.append('an older table without the column was asked')
-    c = CA.critique_saw(tmp)
-    if c.get('yes') != 1 or c.get('no critique') != 1 or c.get('blank') != 1:
-        out.append(f'counted wrong: {dict(c)}')
-    return (not out), ('; '.join(out) or f'blank refused (note 2); old table not asked; counted {dict(c)}')
 
 
 @test

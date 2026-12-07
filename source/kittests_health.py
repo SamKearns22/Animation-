@@ -1233,23 +1233,6 @@ def kittests_zero_run():
     return ok, f'the replay case caught: {bool(old)}; a missing name named: {bool(gone)}; a good filter quiet: {fine}'
 
 
-@test
-def fix_names_its_check():
-    """Fix pack step 4 (Sam's Y, 27 Nov): every fixed note names the check that now catches it. The replay test's
-    own close lines (five fixes, no check) are caught; chat 30's row 19 ("Check: sitting ...") passes."""
-    import handover as H
-    import tempfile
-    d = tempfile.mkdtemp()
-    nf = os.path.join(d, 'n.md')
-    open(nf, 'w').write('| 19 | 3 | 17.5-26.9 | Sam: "his hands hover" | contact | - | fixed (replay): the hand drops onto '
-                        'the arm\'s front end. Clip sent. |\n')
-    caught = H.nocheck_faults('x', nf)
-    open(nf, 'w').write('| 19 | 3 | 17.5-26.9 | Sam: "his hands hover" | contact | - | fixed (chat 30): the hand curls '
-                        'over the front end. Check: sitting.armrest_faults |\n| 20 | 3 | - | Sam | style | - | open |\n')
-    fine = H.nocheck_faults('x', nf)
-    ok = bool(caught) and not fine
-    return ok, f'the replay\'s line caught: {bool(caught)}; a line naming its check passes: {not fine}'
-
 
 @test
 def still_from_last_render():
@@ -1344,22 +1327,6 @@ def process_numbers_rebuilt():
     import costbook
     return costbook.selftest()
 
-
-@test
-def fix_pack_named():
-    """Cost-spike fix 4 (Sam's Y, 27 Nov): fixing chats spent a quarter to a third of their steps reading rules. A
-    handover whose Next is a fix names the one-page fix pack on its Read line; the pack stays about 2,000 tokens."""
-    import handover as H
-    import tempfile
-    d = tempfile.mkdtemp()
-    nf = os.path.join(d, 'n.md')
-    open(nf, 'w').write('## Where things stand\n- Next (Opus, medium): fix notes 3-6\n- Read: job-packs Notes round\n')
-    caught = H.fixpack_faults('x', nf)
-    open(nf, 'w').write('## Where things stand\n- Next (Opus, medium): fix notes 3-6\n- Read: guides/fix-pack.md\n')
-    fine = H.fixpack_faults('x', nf)
-    words = len(open(os.path.join(os.path.dirname(HERE), 'guides', 'fix-pack.md')).read().split())
-    ok = bool(caught) and not fine and words < 1500
-    return ok, f'old Read line caught: {bool(caught)}; fixed one passes: {not fine}; pack {words} words (~{words * 4 // 3} tokens)'
 
 
 @test

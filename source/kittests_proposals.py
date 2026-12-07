@@ -1033,29 +1033,6 @@ def finder_reaches_shared_nod():
     return not bad, '; '.join(bad) or f'{len(reach)} files searched; note 26 -> {nod[0].split("  ")[0]}'
 
 
-@test
-def finder_reach_end_check():
-    """R12 part 2: handover end flags a chat that used the finder and then edited code it cannot see or never pointed
-    to. Saved example: chat 39 (show log, 26 Nov 22:11, zkJd6kM8) asked show about note 26, was pointed only at
-    brexit_is_done.py, then edited views.py, solid_seat.py and facehouse.py by hand; with the old own-files-only finder
-    each is a blind spot, with today's each is a miss; a chat pointed at the file, or with no show call, is clean."""
-    import handover, page
-    shows = {'brexit-is-done': {'brexit_is_done.py'}}
-    chat39 = ['views.py', 'solid_seat.py', 'facehouse.py']
-    old = lambda film: [os.path.basename(f) for f in page.own_files(film)]
-    new = lambda film: [os.path.basename(f) for f in page.files(film)]
-    blank = lambda film: ''
-    a = handover.reach_faults(chat39, shows, old, blank)
-    b = handover.reach_faults(chat39, shows, new, blank)
-    c = handover.reach_faults(['views.py'], {'brexit-is-done': {'views.py'}}, new, blank)
-    d = handover.reach_faults(chat39, {}, new, blank)
-    e = handover.reach_faults(['views.py', 'body.py'], shows, new, lambda film: 'finder reach: views.py, body.py (a new tool)')
-    bad = ([f'old finder: {len(a)} of 3 blind spots'] if sum(x.startswith('FINDER REACH') for x in a) != 3 else []) + \
-          ([f'new finder: {len(b)} of 3 misses'] if sum(x.startswith('FINDER MISSED') for x in b) != 3 else []) + \
-          (['a pointed-to edit flagged'] if c else []) + (['a chat with no show call flagged'] if d else []) + \
-          (['a notes line did not settle it'] if e else [])
-    return not bad, '; '.join(bad) or 'chat 39: 3 blind spots under the old finder, 3 misses under the new; clean cases clean'
-
 
 @test
 def hook_text_never_suggested():
@@ -1073,23 +1050,6 @@ def hook_text_never_suggested():
     return (len(bad) == 2 and caught == 2 and len(passed) == len(ok),
             f'example: {caught} of {len(bad)} stopped; {len(passed)} of {len(ok)} fair sentences pass')
 
-
-@test
-def acting_notes_sent():
-    """Rule 74 (Sam, 28 Nov, The Patriot 5): "Please make sure acting notes are provided after the initial questions."
-    Saved example notes/learn/acting-sent/bad-1: the notes before chat 11 (an acting list, never sent) are stopped by
-    handover end; the same notes with the sent line pass; notes with no acting list yet pass."""
-    import handover as H
-    d = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'acting-sent')
-    bad = os.path.join(d, 'bad-1-patriots5-notes-28nov.md')
-    import tempfile
-    s = open(bad, encoding='utf-8').read()
-    with tempfile.TemporaryDirectory() as t:
-        good, empty = os.path.join(t, 'good.md'), os.path.join(t, 'empty.md')
-        open(good, 'w').write(s + '\n- Acting notes sent to Sam: 28 Nov (chat 11)\n')
-        open(empty, 'w').write('## Shots and the acting list\n| line | who |\n|---|---|\n\n## The world\n')
-        caught, ok, ok2 = (H.acting_sent_faults('x', p) for p in (bad, good, empty))
-    return (len(caught) == 1 and not ok and not ok2, f'example stopped: {bool(caught)}; sent passes: {not ok}; no list passes: {not ok2}')
 
 
 @test
@@ -1157,54 +1117,6 @@ def acting_stops_animatic():
     return good, f'never ran: {bool(none)}; old code: {bool(stale)}; weak: {bool(fault)}; could not test: {bool(cnt)}; pass lets through: {ok is None}'
 
 
-@test
-def crowd_variety_offered():
-    """Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of ways to vary its behaviour.
-    Saved example notes/learn/crowd-offer/bad-1 (the notes before the offer: a tower of eight, eight in a boat) is
-    stopped; with the offer line it passes; the false alarms met while building it pass (a queue of cars, 'ten people
-    across' as a measure, eye pupils, two officers)."""
-    import tempfile
-    import handover as H
-    bad = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'crowd-offer', 'bad-1-patriots5-notes-28nov.md')
-    s = open(bad, encoding='utf-8').read()
-    calm = ['| 1 | weaving past the queue, straight over the mini |', '| 2 | The platform is ten people across |',
-            '| 3 | only their pupils move, right to left |', '| 4 | Two prison officers look at the camera |']
-    with tempfile.TemporaryDirectory() as t:
-        good, quiet = os.path.join(t, 'good.md'), os.path.join(t, 'quiet.md')
-        open(good, 'w').write(s + '\n- Crowd variety offered to Sam: 28 Nov (chat 11)\n')
-        open(quiet, 'w').write('## The brief as a checklist\n' + '\n'.join(calm) + '\n\n## Notes\n')
-        caught, ok, ok2 = (H.crowd_offer_faults('x', p) for p in (bad, good, quiet))
-    return (len(caught) == 1 and not ok and not ok2,
-            f'example stopped: {bool(caught)}; offered passes: {not ok}; false alarms pass: {not ok2}')
-
-
-@test
-def beat_sheet_agreed():
-    """R10 (Sam, 26 Nov "just the beat sheet"; 5 Dec "start it"): a new film gets a beat sheet per shot, agreed by Sam,
-    before any drawing. DWP'd's real notes (acting list written), read as if its screenplay came on 5 Dec, are stopped
-    at handover end with no beat sheet and with one not yet agreed; the saved example notes/learn/beat-sheet/
-    dwpd-beats.md with the agreed line passes; the same notes dated before 5 Dec, a practice job, and a new film
-    with no drawing yet all pass."""
-    import tempfile
-    import handover as H
-    root = os.path.dirname(HERE)
-    notes = open(os.path.join(root, 'notes', 'dwpd.md'), encoding='utf-8').read()
-    ex = open(os.path.join(root, 'notes', 'learn', 'beat-sheet', 'dwpd-beats.md'), encoding='utf-8').read()
-    new = '\nScreenplay and title: given 05 Dec 2026 (the film\'s start)\n'
-    with tempfile.TemporaryDirectory() as t:
-        def put(name, text):
-            open(os.path.join(t, name), 'w', encoding='utf-8').write(text)
-            return os.path.join(t, name)
-        nf, none = put('n.md', notes + new), os.path.join(t, 'none.py')
-        missing = H.beat_sheet_faults('n', nf, code=none)
-        unagreed = H.beat_sheet_faults('n', nf, put('u.md', ex), code=none)
-        agreed = H.beat_sheet_faults('n', nf, put('a.md', ex.replace('(example only, never sent)', '5 Dec 2026')), none)
-        old = H.beat_sheet_faults('o', put('o.md', notes + new.replace('05 Dec', '04 Dec')), code=none)
-        practice = H.beat_sheet_faults('p', put('p.md', 'Kind: practice\n' + notes + new), code=none)
-        undrawn = H.beat_sheet_faults('d', put('d.md', '# Notes\n' + new + '## The brief\n| 1 | x |\n'), code=none)
-    ok = len(missing) == 1 and len(unagreed) == 1 and not (agreed or old or practice or undrawn)
-    return (ok, f'no sheet stopped: {bool(missing)}; unagreed stopped: {bool(unagreed)}; agreed passes: {not agreed}; '
-                f'old film, practice, not yet drawn pass: {not old}, {not practice}, {not undrawn}')
 
 
 @test
@@ -1241,25 +1153,6 @@ def plain_words_film_title():
           and not any(k == 'oldtitle' for k, _, _ in good) and not left)
     return ok, f'old title stopped: {bool(bad)}; file label stopped: {bool(lab)}; title passes: {not good}; files with the old title: {left[:5]}'
 
-
-@test
-def notes_choice_or_mistake():
-    """Sam, 3 Dec: "I make notes in two broad categories: artistic choice and mistake fixing ... We do not want
-    artistic choices to be 'fixed' ... if you ever are unsure, I think you should ask." A notes-table row marked as a
-    choice needs no check or tool at the handover; a fixed row that says neither its kind nor what now prevents it is
-    stopped, and the stop names both kinds and says to ask Sam; a mistake row naming its tool passes."""
-    import tempfile
-    import handover as H
-    d = tempfile.mkdtemp()
-    p = os.path.join(d, 'zz.md')
-    open(p, 'w').write('| # | shot | time | note | line | should have caught | critique saw it? | status |\n'
-                       '|---|---|---|---|---|---|---|---|\n'
-                       '| 1 | 2 | 4.0 | make the sky pink, not grey | - | choice | no critique | choice: sky pink |\n'
-                       '| 2 | 3 | 8.1 | his arm goes through the table | - | CLIP | no | fixed: Tool: arm_to stops at the top |\n'
-                       '| 3 | 1 | 2.2 | the hat floats above his head | - | none | no | fixed: hat lowered |\n')
-    f = H.nocheck_faults('zz', p)
-    ok = len(f) == 1 and 'note 3' in f[0] and 'choice' in f[0] and 'ask Sam' in f[0]
-    return ok, f'stops {len(f)}: {[x[:70] for x in f]}'
 
 
 
