@@ -4,15 +4,17 @@
  "chats": [
   {
    "date": "2026-12-07",
-   "chat": "f41b680f",
-   "stage": "auto",
+   "chat": "woUZpPfZ",
    "round": null,
    "notes": 0,
    "repeats": [],
-   "model": "opus",
-   "cost": 0.39,
-   "src": "estimate",
    "sid": "session_01GznaARi3KVNDuGwoUZpPfZ",
+   "src": "app",
+   "usd": 2.45,
+   "cost": 0.67,
+   "stage": "plan",
+   "account": "A",
+   "model": "opus",
    "steps": 23,
    "hist_k": 94,
    "kinds": {
@@ -117,200 +119,7 @@
      ]
     ],
     "base_pct": 15.0
-   },
-   "search": {
-    "show": 0,
-    "film": {
-     "no show": 0
-    },
-    "other": {
-     "guides": 3,
-     "film notes": 5,
-     "shared:branches.py": 1,
-     "shared:kitfilm.py": 1,
-     "shared:catalogue.py": 2,
-     "shared:people.py": 1,
-     "shared:ledger.py": 2,
-     "other": 3,
-     "shared:people_parts.py": 1
-    },
-    "ticked": 0,
-    "edited film code": false,
-    "list": [
-     [
-      0,
-      "other",
-      "guides",
-      "guides/job-packs.md",
-      "^#",
-      "",
-      1956
-     ],
-     [
-      1,
-      "other",
-      "film notes",
-      "guides/job-packs.md notes/ledger/sam/wouzppfz.md",
-      "sed -n 1,62p guides/job-packs.md && sed -n 137,200p guides/job-packs.md && cat n",
-      "",
-      9712
-     ],
-     [
-      2,
-      "other",
-      "shared:branches.py",
-      "notes/logs/plainwords.log source/branches.py",
-      "git branch --show-current && git fetch -q origin claude/wizardly-fermi-27yl91 cl",
-      "",
-      1680
-     ],
-     [
-      3,
-      "other",
-      "shared:kitfilm.py",
-      "source/kitfilm.py",
-      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1|tail -2; pytho",
-      "",
-      2556
-     ],
-     [
-      4,
-      "other",
-      "film notes",
-      "notes/_template.md guides/film-quality-rules.md guides/satire.md",
-      "^#",
-      "",
-      7653
-     ],
-     [
-      5,
-      "other",
-      "guides",
-      "guides/film-quality-rules.md guides/satire.md",
-      "sed -n 198,260p guides/film-quality-rules.md; sed -n 12,81p guides/satire.md",
-      "",
-      9765
-     ],
-     [
-      6,
-      "other",
-      "shared:catalogue.py",
-      "notes/*.md notes/ledger source/catalogue.py",
-      "ls -t notes/*.md | head -8; ls notes/ledger | head; python3 source/catalogue.py ",
-      "",
-      428
-     ],
-     [
-      7,
-      "other",
-      "film notes",
-      "notes/coplifting.md notes/huangderful.md",
-      "^## \\|Estimate\\|estimate",
-      "",
-      2560
-     ],
-     [
-      8,
-      "other",
-      "shared:catalogue.py",
-      "source/catalogue.py",
-      "for q in \"police officer in uniform\" \"shop counter\" \"fridge with sandwiches\" \"ho",
-      "",
-      2570
-     ],
-     [
-      9,
-      "other",
-      "shared:people.py",
-      "source/people.py",
-      "sed -n 1,60p source/people.py | cut -c1-200",
-      "",
-      6119
-     ],
-     [
-      10,
-      "other",
-      "shared:ledger.py",
-      "source/ledger.py",
-      "python3 source/ledger.py 2>&1 | head -30",
-      "",
-      209
-     ],
-     [
-      11,
-      "other",
-      "shared:ledger.py",
-      "source/ledger.py notes/ledger/*.md notes/ledger/huangderful.md",
-      "stage",
-      "",
-      2759
-     ],
-     [
-      12,
-      "other",
-      "other",
-      "notes/ledger/",
-      "^$",
-      "",
-      2396
-     ],
-     [
-      13,
-      "other",
-      "guides",
-      "guides/methods.md",
-      "^## \\|^### \\|^- \\*\\*",
-      "",
-      63
-     ],
-     [
-      15,
-      "other",
-      "shared:people_parts.py",
-      "guides/satire.md source/people_parts.py",
-      "^## \\|^### ",
-      "",
-      1914
-     ],
-     [
-      16,
-      "other",
-      "other",
-      "notes/proposals/ notes/*.md",
-      "estimates proposal\\|proposals/estimates",
-      "",
-      746
-     ],
-     [
-      17,
-      "other",
-      "film notes",
-      "notes/_template.md",
-      "python3 - <<'EOF' import re p='notes/_template.md'; s=open(p).read() s=re.sub(r\"",
-      "",
-      218
-     ],
-     [
-      19,
-      "other",
-      "film notes",
-      "notes/coplifting.md",
-      "Methods for this film",
-      "",
-      298
-     ],
-     [
-      22,
-      "other",
-      "other",
-      "",
-      "git add -A && git commit -qm \"Coplifting: plan, brief checklist, shots, estimate",
-      "",
-      210
-     ]
-    ]
-   },
-   "notes_auto": 0
+   }
   }
  ],
  "checks": {},
