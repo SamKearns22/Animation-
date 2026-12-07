@@ -181,3 +181,5 @@ Total about 20% of a week: over the 15% aim (the shop, the robber's grabbing and
 - 5: Y: the 19 shots and the staging picks are locked.
 - 6: "Explain more": answered in the next reply; nothing changed.
 Beat sheet sent to Sam: 07 Dec (notes/coplifting-beats.md).
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 0.67% of a week (2026-12-07)

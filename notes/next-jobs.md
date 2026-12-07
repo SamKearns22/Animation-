@@ -23,6 +23,7 @@ The eight, from `python3 source/toolhealth.py` on 7 Dec (Sam's priority: the kit
 7. The body check on finished films: 1 finished film this week with no record.
 8. Printout and picture limits: cannot reach search results, outside tools, pictures not opened as files; keeps first and last lines, not the faults.
 Done means: toolhealth.py says each is "working" on a real-use test, each fix has its kittest, and Sam is told in plain words what changed. Then Coplifting resumes (notes/coplifting.md "Where things stand").
+Also left by the 7 Dec handover check (not Coplifting's): animations/dwpd-final.mp4 is in no film in source/data/freeze/films.json (add it, then `freeze.py tag --push`).
 
 ## Reserve jobs (Sam, 23 Nov ~22:05: "add that to our reserve job list ... we aren't doing those right this second")
 Closed 5 Dec: R2, R3, R4, R5, R11. Branches seen at the 5 Dec start, log or settings files only, left unmerged and named here: wizardly-fermi-27yl91, optimistic-hopper-u0w6tg, r16-floor-all, r16-floor-deny, trusting-babbage-a1n892.
