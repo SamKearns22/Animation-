@@ -16,3 +16,6 @@ All good except for the weird quick side head turn she does, feels robotic.
 
 What do you cover in end of chat checks?
 
+### 2026-12-07T20:04:55
+Honestly you can probably get rid of that entire check function except for the films notes bit
+
