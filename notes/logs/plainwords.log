@@ -246,3 +246,5 @@
 {"chat": "4b2b35af", "event": "block", "faults": [["word", "kit"]], "t": "2026-12-08 14:16"}
 {"chat": "1d1b8c38", "event": "block", "faults": [["word", "that"]], "t": "2026-12-08 14:57"}
 {"chat": "3cbb79d5", "event": "block", "faults": [["word", "handover"], ["word", "drawing tools"], ["word", "that"]], "t": "2026-12-08 15:13"}
+{"chat": "3cbb79d5", "event": "block", "faults": [["word", "that"], ["chatlong", "chats are long"], ["word", "handover"]], "t": "2026-12-08 15:22"}
+{"chat": "3cbb79d5", "event": "let-through", "faults": [["word", "that"]], "reply": "Three changed lines. The rest of my last message stands.\n\n- **Your words:** I quoted you on 26 Nov. You said the tool that passes notes to the next chat was built to save usage, and you were told it works as intended. Your instruction was to stop raising chat size as a reason for anything unless I admit that tool is broken. It is a permanent rule.\n- **My slip:** I broke it twice in the cost breakdown. Please ignore my \"shorter chats\" suggestion.\n- **Admission:** Nothing shows that tool is broken, so I have no admission to make.", "t": "2026-12-08 15:23"}
