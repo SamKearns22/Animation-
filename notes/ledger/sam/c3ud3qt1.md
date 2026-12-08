@@ -6,3 +6,7 @@ Why 70 mins?
 ### 2026-12-08T15:03:26
 You do know to use any duplicate frames from the now-saved Animatic 1, which is standard practice for this project
 
+### 2026-12-08T15:04:41
+A lot has changed so I doubt any of them will be relevant. I was making a point that once again you were selectively ignoring processes that should be guaranteed
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
