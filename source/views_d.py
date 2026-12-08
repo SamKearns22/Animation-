@@ -549,6 +549,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     # DWP'd chat 8 (Sam, 3 Dec: "a clear barrier between the shoulder and the torso", the coach three-quarter, both
     # forearms forward on the desk): the far arm drawn behind her had the jumper's own outline run over the top of its
     # shoulder. j['over']: arms drawn after the body, with the one-outline join at the shoulder (limbs._fillet)
+    if sp.get('one_line'):                         # Sam, 8 Dec: every new film's people are built with the best kits, never an
+        j = dict(j)                                # opt-in: an arm beside the body is ALWAYS drawn after it with the one-outline
+        j['over'] = set(j.get('over', ())) | (set('LR') - behind)     # join (limbs._fillet), never as a separate piece
     behind -= set(j.get('over', ()))
     if view in ('back', 'three_back'):            # hands in front of him: hidden by his back (Sam); three-quarter back
         behind |= {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10   # too (Job G: palms together

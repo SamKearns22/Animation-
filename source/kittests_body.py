@@ -1897,3 +1897,25 @@ def arm_across_face_leaves_no_nose_speck():
     win[580:605, 630:665] = True                    # the nose tip, where the speck was
     n = int((skin & win).sum())
     return n == 0, f'skin dots at the nose tip inside the sleeve: {n} (was 12)'
+
+
+@test
+def arms_one_outline_by_default():
+    """Sam, 8 Dec (Coplifting employee: "why aren't they one flowing body?... It shouldn't have to have been a thing you
+    needed to switch on"): in every NEW film (people.load's 'one_line') an arm beside the body is drawn after it with the
+    one-outline shoulder join, with nothing set by the film. The same person drawn with the switch off (an old film's
+    drawing) differs at the shoulders, so the default is really doing it."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, 'source')
+    import coplifting as C
+    s = C._setup()
+    B, V, P = s['B'], s['V'], s['P']
+    out = []
+    for flag in (True, False):
+        sp = dict(P['employee'], one_line=flag)
+        img = B.canvas((255, 255, 255))
+        V.person(img, B.Cam(1.0, 540, 960), 270, 800, 1.0, sp, 0.0, 180.0, None)
+        out.append(np.asarray(img.convert('RGB'), int))
+    diff = int((np.abs(out[0] - out[1]).sum(axis=2) > 30).sum())
+    return diff > 30, f'{diff} pixels differ at the shoulders between the new default and the old drawing'
