@@ -1,0 +1,7 @@
+The solid room: coplifting 57.83-64.33 s, 27 frames at 12 a second
+  THROUGH: RAN on 27 frames of 27
+  SEEN: RAN on 27 frames of 27
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 4 frames of 27
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  nothing found

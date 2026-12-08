@@ -515,7 +515,7 @@ def seen_through(r, frame, items):
             xy = _screen(r, p)
             if xy is None or not _shows(items, frame, who, xy):
                 continue
-            hit = set()
+            hit, cross = set(), []
             for pl in r.plates:
                 if not pl['opaque'] or pl['glass'] or _is_floor(pl) or pl['owner'] in hit:
                     continue
@@ -532,10 +532,13 @@ def seen_through(r, frame, items):
                 if u > 0.97 or (1 - u) * np.linalg.norm(p - eye) < 0.12:
                     continue                               # at the part itself (a hand on a surface)
                 if _inside(pl['pts'], n, eye + (p - eye) * u):
-                    if _shows(items, frame, pl['owner'], xy, piece=True):
-                        continue                           # the panel's own paint is there too (a dark hoodie behind a
-                    hit.add(pl['owner'])                   # dark door frame): the eye sees the frame, not him
-                    out.append((who, s.part, pl['owner'] + _what(pl), xy))
+                    hit.add(pl['owner'])
+                    cross.append(pl)
+            # the paint of ANY solid thing between him and the lens there explains the dot (a dark hoodie behind a
+            # dark door frame: the eye sees the frame, not him; Coplifting chat 15: two posts stood in front of the
+            # robber outside, and the dot was the OTHER post's paint, so only asking the one tested was fooled)
+            if cross and not any(_shows(items, frame, o, xy, piece=True) for o in {q['owner'] for q in cross}):
+                out += [(who, s.part, pl['owner'] + _what(pl), xy) for pl in {q['owner']: q for q in cross}.values()]
     return out
 
 
@@ -649,7 +652,7 @@ def snapshot(r, frame, items):
     for who, P in r.people.items():               # only what gaze() and hand_at() read (a pose holds drawing code)
         heads[who] = dict(P={k: P[k] for k in ('solids', 'yaw', 'face', 'lean') if k in P})
     return dict(held=held, placed=placed, heads=heads, ppl=_people_phone(items, frame.shape), frame=_phone(frame),
-                k=PHONE_W / frame.shape[1])
+                k=PHONE_W / frame.shape[1], cam=repr(sorted((r.cam or {}).items())))
 
 
 def _people_phone(items, shape):
@@ -685,6 +688,9 @@ def events(snaps):
     ts = sorted(snaps)
     for t_prev, t in zip(ts, ts[1:]):
         a, b = snaps[t_prev], snaps[t]
+        if a.get('cam') != b.get('cam'):          # a cut to another camera: everything changes, nothing happened
+            continue                              # (Coplifting chat 15: a sandwich taken while the other camera was
+            #                                       on screen read as 'taken looking away' on the cut back)
         gone = {k: v for k, v in a['placed'].items() if k not in b['placed']}
         new = {k: v for k, v in b['placed'].items() if k not in a['placed']}
         took = [k for k in b['held'] if k not in a['held'] and b['held'][k]['hand'] != 'bag']
