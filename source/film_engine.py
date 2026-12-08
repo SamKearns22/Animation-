@@ -454,11 +454,6 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         clipstamp.stamp_render(main, out, span[0] if span else 0.0, min(span[1], dur) if span else dur, fps)
     except Exception as e:                        # a stamp that could not be made: the send step refuses the clip
         print(f'clipping check (rule 99) could not run: {type(e).__name__}: {e}', flush=True)
-    try:                                          # the movement monitor (Sam's Y and Y, 7 Dec): runs by itself
-        import monitor
-        monitor.auto(film, (span[0], min(span[1], dur)) if span else None, dur)
-    except Exception as e:                        # advice only: a monitor that could not run is said, never hidden
-        print(f'movement monitor could not run: {type(e).__name__}: {e}', flush=True)
     import preflight as _pf                       # named-lines: each body line answered in the film's notes
     _np = _pf.notes_path(main, film)
     hc.finish(out, named='--body-named' in sys.argv, notes=open(_np).read() if os.path.exists(_np) else '')

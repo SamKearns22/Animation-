@@ -1,10 +1,9 @@
 The solid room: coplifting 44.40-51.00 s, 80 frames at 12 a second
-  THROUGH: RAN on 80 of 80 frames
-  SEEN: RAN on 80 of 80 frames
-  ITEMS: RAN on 27 of 80 frames
-  LOOK: RAN on 6 of 80 frames
-  BLIND: officer1 could not be placed in the room (no pose or no places camera)
-  BLIND: officer2 could not be placed in the room (no pose or no places camera)
+  THROUGH: RAN on 80 frames of 80
+  SEEN: RAN on 80 frames of 80
+  ITEMS: RAN on 27 frames of 80
+  LOOK: RAN on 21 frames of 80
+  SIZE: RAN on 22 events
   44.40-50.98 s  THROUGH  the drinks on their shelf tops into the product fridge's level panel at 1.79 m by 5 cm (worst at 44.40 s)  [world-01.jpg]
   44.98-45.15 s  THROUGH  robber forearmR into the product fridge's upright 0 cm wide, 0.96-1.07 m up (glass) by 3 cm (worst at 44.98 s)  [world-02.jpg]
   45.82-45.98 s  THROUGH  robber forearmR into the product fridge's level panel at 1.60 m by 4 cm (worst at 45.82 s)  [world-03.jpg]
@@ -33,3 +32,9 @@ The solid room: coplifting 44.40-51.00 s, 80 frames at 12 a second
   49.65-49.65 s  ITEMS    robber: handR holds 2 sandwichs drawn over each other  [world-26.jpg]
   50.23-50.23 s  ITEMS    robber: handR holds 2 salads drawn over each other  [world-27.jpg]
   50.40-50.57 s  ITEMS    robber: handL holds 2 salads drawn over each other  [world-28.jpg]
+  46.82-46.82 s  LOOK     robber takes a sandwich with handR while his face points 75 degrees away from it (30 at most)  [world-29.jpg]
+  48.48-48.48 s  LOOK     robber takes a drink with handR while his face points 49 degrees away from it (30 at most)  [world-30.jpg]
+  50.23-50.23 s  LOOK     robber takes a salad with handR while his face points 69 degrees away from it (30 at most)  [world-31.jpg]
+  45.98-45.98 s  SIZE     robber takes a drink, but at phone size the place hardly changes (6 dots, 12 needed; 33 dots of it hidden by people)  [world-32.jpg]
+  45.98-45.98 s  SIZE     robber takes a drink, but at phone size the place hardly changes (7 dots, 12 needed; 121 dots of it hidden by people)  [world-33.jpg]
+  49.40-49.40 s  SIZE     robber takes a sandwich, but at phone size the place hardly changes (8 dots, 12 needed; 38 dots of it hidden by people)  [world-34.jpg]

@@ -14,10 +14,6 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 ## Plan (Opus, high): the brief, staging, questions, the estimate
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - When Sam gives the screenplay and title: `python3 source/kitfilm.py begin FILM` (the film's start: the kit tests run in the background; rule 90). It also writes "Kit found at the start" into the notes (B3, 27 Nov): the catalogue's rows per brief line, and the face tool started for each real person whose front photos are filed as `references/faces/NAME/NN-front-WHERE.jpg` and named in the brief (no brief yet: `kitfilm.py lookups FILM` once it is written). File a new person's photos there before `begin`.
-- **Mark the moves the monitor will watch (Sam, 8 Dec, every film):** while estimating, each movement that is NEW
-  or ambitious (hands taking, carrying, putting; touching; crowds; a moving camera; NO PROVEN WAY YET) gets a beat with
-  `new=True` in `source/FILM_monitor.py` (example: source/coplifting_monitor.py); name them to Sam in the plan's one
-  line: "Watched by the movement monitor while built: ...".
 - **Read the film's "Methods for this film" before planning** (Right first time step 2, 5 Dec): `kitfilm.py begin` writes the proven way for each kind of thing the film has (hair by style, likeness, a woman's build, sitting, seen from behind, crowds, light, touching, lying, attacks, nods) and each kind with NO PROVEN WAY YET (practise it first or tell Sam plainly). Again after the brief or cast changes: `python3 source/methods.py film FILM`; all of them: `guides/methods.md`.
 - When Sam asks for the film's lessons: `python3 source/kitfilm.py lessons FILM` first (the film's end: the kit tests; rule 90).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/preflight.md` Stage 1-2; `guides/satire.md` Start, Getting it right first time, The acting list;
@@ -100,11 +96,9 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   ends with the CranbriJoos sign-off** (the beaver sipping from the carton, my slurp, 1.6 s): `python3
   source/finish.py CLEAN.mp4 animations/NAME-vertical.mp4 --film NAME` (or `["Hook Text"]` for a film with no
   `HOOK`), from the clean render in `source/data/`.
-- **The movement monitor (Sam's Y and Y, 7 Dec; narrowed 8 Dec):** by itself only on moves marked `new=True` in
-  `source/FILM_monitor.py` (monitor_beats) until each comes out clean (notes/monitor/FILM-passed.tsv); the rest only on
-  Sam's ask (`MONITOR=1` before the render, or `python3 source/monitor.py FILM T0 T1`), named in the one-line check
-  offer. After a run, open `source/data/monitor/FILM/T0-T1/monitor/` (report.txt, sheet-*, paths-*, fault-*) BEFORE
-  sending; tell Sam only real faults. A beat it cannot check yet prints "blind": practise it, never pass it.
+- **The solid room (world.py, Sam 8 Dec):** runs inside every clip stamp by itself; a fault stops the send. Its
+  report and a ringed picture per fault: `source/data/world/FILM/T0-T1/`. Open the pictures BEFORE fixing; by hand:
+  `python3 source/world.py FILM T0 T1`.
 - **The every-frame watch (Sam's Y, 27 Nov; seeing test):** named in the one-line check offer before every clip or
   animatic (about 1 minute a second of film to render plus the look). On his Y: `seeing.py render CASE --film MOD
   --span T0 T1`, then `seeing.py watch CASE --film NAME`: only frames changed since that film's last watch are shown

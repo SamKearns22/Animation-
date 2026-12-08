@@ -599,6 +599,12 @@ def main():
         if cover.picture_fn(film) is not None:
             cf, cu = cover.cover_faults(film, clipcheck._times(film, 3)[0])
             shared += cf
+            import world                        # the solid room (Sam, 8 Dec: "Build and implement"): THROUGH, SEEN,
+            wf, wu, wran = world.stamp_lines(film, clipcheck._times(film, 3)[0],   # ITEMS, LOOK, SIZE on the same
+                                             os.path.join(ROOT, 'source', 'data', 'world', name.replace('_', '-'), 'preflight'))
+            shared += wf                        # frames; someone it could not place is a stop (untested), never a pass
+            untested += wu
+            print('Checks: ' + world.checks_line(wran))
             import appsafe                      # Right first time: no head under TikTok's buttons, tabs or bar. Printed,
             for x in appsafe.faults(film, clipcheck._times(film, 3)[0]):   # not a stop: a camera is Sam's (move the
                 print('NOTE (app safe area): ' + x)                         # people, never the shot)

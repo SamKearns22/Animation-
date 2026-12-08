@@ -39,7 +39,14 @@ TOL = 0.015            # m: a part passing into a panel by less is a touch (a ha
 FLOOR = 0.06           # m: level panels this low are floors and ground: feet stand on them
 EYES = 50.0            # degrees: a face turned further than this from the hand that is reaching is not looking at it
 LOOK_FOR = 0.3         # s: ... for at least this long (a glance away mid-move is fine)
-REACH = 0.82           # a hand this far out (of the arm's full length from the shoulder) is reaching
+REACH_FWD = 0.45       # a hand out in front of the shoulder by this share of the arm's length is reaching
+EYES_TAKE = 30.0       # degrees: as a hand closes on a thing, the face points within this of it (Sam, 8 Dec: "does
+#                        not change where he is looking to adapt to that item's position")
+PHONE_W = 270          # px: a 1080-wide film as a phone shows it in the feed
+PHONE_NEED = 12        # dots at phone size that must change where a thing is taken, put, appears or vanishes
+PHONE_PAD = 8          # dots round the thing's own box at phone size (the monitor's 34 record px)
+CHANGE = 32            # 0-255: a colour step the eye sees at phone size
+SETTLE = 0.6           # s: it must still be changed this long after
 HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the person's depth) is in that hand
 PERSON_MIN = 0.03      # m: two people passing into each other by more than this
 
@@ -317,6 +324,9 @@ def measure(film, t):
         finally:
             rc = cover.end()
     _room_walls(r, film)
+    # a person drawn before the places view starts (a sizing or face-box pass off the picture) is not in the room:
+    # only someone never placed in the room this frame is blind (chat 14: both officers were listed blind so)
+    r.blind = sorted({(w, y) for w, y in r.blind if w not in r.people})
     return r, np.asarray(im.convert('RGB')), rc.items
 
 
@@ -548,33 +558,175 @@ def item_faults(r):
     return out
 
 
+def gaze(P):
+    """(the head's centre, the unit way the face points) in the camera's metres, from the head as DRAWN: its own turn
+    (the face's head_yaw, not the body's), the trunk's lean, the nod (views' NOD_DEG a unit) and the tip."""
+    sol = {s.part: s for s in P.get('solids', [])}
+    if 'head' not in sol:
+        return None
+    import views as views_c
+    f = P.get('face') or {}
+    yaw = math.radians(float(f['head_yaw']) if 'head_yaw' in f else P['yaw'])
+    pitch = math.radians(P.get('lean', 0.0) + views_c.NOD_DEG * float(f.get('nod', 0.0)) + float(f.get('tip', 0.0)))
+    g = np.array((math.sin(yaw) * math.cos(pitch), -math.sin(pitch), -math.cos(yaw) * math.cos(pitch)))
+    return sol['head'].a, g
+
+
+def angle_to(P, pt):
+    """Degrees between the way the face points and the point pt (None: no head)."""
+    hg = gaze(P)
+    if hg is None:
+        return None
+    v = np.asarray(pt, float) - hg[0]
+    return math.degrees(math.acos(max(-1.0, min(1.0, (hg[1] @ v) / (np.linalg.norm(v) or 1.0)))))
+
+
+def hand_at(P, sd):
+    for s in P.get('solids', []):
+        if s.part == 'hand' + sd:
+            return s.a
+    return None
+
+
 def looking(r):
-    """{who: (angle between the face's way and the reaching hand, side)} for a person reaching this frame."""
+    """{who: (angle between the face's way and the reaching hand, side)} for a person reaching this frame. Reaching
+    (chat 14: 'the arm 82% straight' ran on 6 frames of 80): the hand is out in front of the body by more than
+    REACH_FWD of the arm's length, and above the hips."""
     out = {}
     for who, P in r.people.items():
         sol = {s.part: s for s in P.get('solids', [])}
         if 'head' not in sol:
             continue
-        head = sol['head'].a
+        a = math.radians(P['yaw'])
+        fwd = np.array((math.sin(a), 0.0, -math.cos(a)))
         best = None
         for sd in 'LR':
             if 'arm' + sd not in sol or 'hand' + sd not in sol:
                 continue
             sh, el, wr = sol['arm' + sd].a, sol['arm' + sd].b, sol['forearm' + sd].b
             full = np.linalg.norm(el - sh) + np.linalg.norm(wr - el)
-            if full < 1e-6 or np.linalg.norm(wr - sh) < REACH * full or wr[1] < sh[1] - 0.25:
+            if full < 1e-6 or (wr - sh) @ fwd < REACH_FWD * full or wr[1] < sh[1] - 0.45:
                 continue                                    # not reaching (or a hand hanging low by the hips)
-            f = P.get('face') or {}
-            yaw = math.radians(float(f['head_yaw']) if 'head_yaw' in f else P['yaw'])   # the head's own turn
-            pitch = math.radians(P.get('lean', 0.0) + 2.9 * float(f.get('nod', 0.0)))
-            g = np.array((math.sin(yaw) * math.cos(pitch), -math.sin(pitch), -math.cos(yaw) * math.cos(pitch)))
-            v = wr - head
-            ang = math.degrees(math.acos(max(-1.0, min(1.0, (g @ v) / (np.linalg.norm(v) or 1.0)))))
-            if best is None or ang > best[0]:
+            ang = angle_to(P, wr)
+            if ang is not None and (best is None or ang > best[0]):
                 best = (round(ang, 1), sd)
         if best:
             out[who] = best
     return out
+
+
+def snapshot(r, frame, items):
+    """What the item checks need from one frame, kept small: who holds what in which hand (with its box and the hand's
+    point), every shelf and loose product's box, each person's head and gaze, the people's paint at phone size."""
+    held = {}
+    lens = float(r.cam['lens']) if r.cam else 1000.0
+    for it in r.items:
+        if it.get('where') != 'person':
+            continue
+        P = r.people.get(it.get('who'))
+        if P is None:
+            continue
+        bx = ((it['box'][0] + it['box'][2]) / 2, (it['box'][1] + it['box'][3]) / 2)
+        near = HELD_M * lens / P['cd']
+        sd = min(P.get('wrists', {}).items(), key=lambda kv: math.hypot(bx[0] - kv[1][0], bx[1] - kv[1][1]),
+                 default=(None, None))[0]
+        if sd is not None and math.hypot(bx[0] - P['wrists'][sd][0], bx[1] - P['wrists'][sd][1]) >= near:
+            sd = 'bag'                                     # in his keeping but not at a hand: a bag, a pocket
+        held[(it['who'], it['kind'], it['var'])] = dict(hand=sd, box=it['box'], kind=it['kind'])
+    placed = {}
+    for it in r.items:
+        if it.get('where') in ('shelf', 'loose'):
+            placed[(it.get('piece'), it.get('slot'), it['kind'], it['var'])] = it['box']
+    heads = {}
+    for who, P in r.people.items():               # only what gaze() and hand_at() read (a pose holds drawing code)
+        heads[who] = dict(P={k: P[k] for k in ('solids', 'yaw', 'face', 'lean') if k in P})
+    return dict(held=held, placed=placed, heads=heads, ppl=_people_phone(items, frame.shape), frame=_phone(frame),
+                k=PHONE_W / frame.shape[1])
+
+
+def _people_phone(items, shape):
+    """Where any person's paint is, at phone size (a 1080 film seen PHONE_W wide): a mask."""
+    from PIL import Image
+    h, w = shape[:2]
+    m = np.zeros((h, w), bool)
+    for it in items:
+        if it.get('kind') != 'person' or 'mask' not in it:
+            continue
+        k, b = it['k'], it['box']
+        mk = it['mask']
+        big = np.asarray(Image.fromarray((mk * 255).astype('uint8')).resize(
+            (max(1, int(round(mk.shape[1] * k))), max(1, int(round(mk.shape[0] * k)))), Image.NEAREST)) > 0
+        x0, y0 = int(round(b[0] * k)), int(round(b[1] * k))
+        x1, y1 = min(w, x0 + big.shape[1]), min(h, y0 + big.shape[0])
+        if x1 > x0 and y1 > y0:
+            m[y0:y1, x0:x1] |= big[:y1 - y0, :x1 - x0]
+    return _phone(m.astype('uint8') * 255) > 0
+
+
+def _phone(a):
+    from PIL import Image
+    im = Image.fromarray(a)
+    ph = PHONE_W / im.size[0]
+    return np.asarray(im.resize((PHONE_W, int(round(im.size[1] * ph))), Image.BOX), np.int16)
+
+
+def events(snaps):
+    """Every take, put, appear and vanish in the span, from the item record (no film lists its grabs): [dict(t, does,
+    who, hand, kind, box (where it came from or went, screen px), at (the frame's time))]."""
+    out = []
+    ts = sorted(snaps)
+    for t_prev, t in zip(ts, ts[1:]):
+        a, b = snaps[t_prev], snaps[t]
+        gone = {k: v for k, v in a['placed'].items() if k not in b['placed']}
+        new = {k: v for k, v in b['placed'].items() if k not in a['placed']}
+        took = [k for k in b['held'] if k not in a['held'] and b['held'][k]['hand'] != 'bag']
+        put = [k for k in a['held'] if a['held'][k]['hand'] != 'bag' and
+               (k not in b['held'] or b['held'][k]['hand'] == 'bag')]
+        used = set()
+        for k in took:
+            who, kind, var = k
+            src = [g for g in gone if g[2] == kind and g not in used]
+            hb = b['held'][k]['box']
+            hc = ((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2)
+            box = None
+            if src:
+                g = min(src, key=lambda g: math.hypot((gone[g][0] + gone[g][2]) / 2 - hc[0],
+                                                      (gone[g][1] + gone[g][3]) / 2 - hc[1]))
+                used.add(g)
+                box = gone[g]
+            out.append(dict(t=t, does='takes', who=who, hand=b['held'][k]['hand'], kind=kind, box=box or hb,
+                            from_shelf=box is not None, prev=t_prev))
+        for k in put:
+            who, kind, var = k
+            out.append(dict(t=t, does='puts', who=who, hand=a['held'][k]['hand'], kind=kind, box=a['held'][k]['box'],
+                            prev=t_prev))
+        for g, bx in gone.items():
+            if g not in used:
+                out.append(dict(t=t, does='vanishes', who=None, hand=None, kind=g[2], box=bx, prev=t_prev))
+        for g, bx in new.items():
+            out.append(dict(t=t, does='appears', who=None, hand=None, kind=g[2], box=bx, prev=t_prev))
+    return out
+
+
+def phone_change(snaps, ev, fps):
+    """How many dots change at phone size where the event happens (clear of anyone), from a beat before it to
+    SETTLE s after: the thing must visibly go or come, and stay so."""
+    ts = sorted(snaps)
+    t_a = ev['prev']
+    t_b = min(ts, key=lambda q: abs(q - (ev['t'] + SETTLE)))
+    A, B = snaps[t_a]['frame'], snaps[t_b]['frame']
+    k = snaps[t_a]['k']
+    x0, y0, x1, y1 = ev['box']
+    pad = PHONE_PAD
+    bx = (max(0, int(x0 * k) - pad), max(0, int(y0 * k) - pad), int(math.ceil(x1 * k)) + pad,
+          int(math.ceil(y1 * k)) + pad)
+    win = np.zeros(A.shape[:2], bool)
+    win[bx[1]:bx[3], bx[0]:bx[2]] = True
+    ppl = snaps[t_a]['ppl'] | snaps[t_b]['ppl']
+    diff = np.abs(A - B).max(-1) > CHANGE
+    if ev['does'] == 'puts':                       # into a bag he carries: his own paint moves there anyway, so the
+        return int((bx[2] - bx[0] - 2 * pad) * (bx[3] - bx[1] - 2 * pad)), 0   # thing itself must be big enough to see
+    return int((diff & win & ~ppl).sum()), int((win & ppl).sum())
 
 
 # ---------------------------------------------------------------------------------------------- the run
@@ -600,43 +752,93 @@ def _runs(rows, dt):
     return sorted(res, key=lambda q: (q[0], str(q[2])))
 
 
-def check(film, t0, t1, fps=12, out=None, log=print):
-    """Measure every frame of t0..t1 at fps and check it. Returns (lines, ran) and writes report + pictures to out."""
-    n = int(round((t1 - t0) * fps)) + 1
-    times = [round(t0 + i / fps, 4) for i in range(n)]
-    rows = {'THROUGH': [], 'SEEN': [], 'ITEMS': [], 'LOOK': []}
-    ran = {'THROUGH': 0, 'SEEN': 0, 'ITEMS': 0, 'LOOK': 0}
-    blind, frames = set(), {}
-    for t in times:
-        r, fr, items = measure(film, t)
-        for who, why in r.blind:
-            blind.add((who, why))
-        if r.cam is None:
+CHECKS = ('THROUGH', 'SEEN', 'ITEMS', 'LOOK', 'SIZE')
+
+
+def _frame(args):
+    """One frame measured and checked (a worker: everything it returns is small and plain)."""
+    film_name, t = args
+    film = sys.modules.get(film_name) or importlib.import_module(film_name)
+    r, fr, items = measure(film, t)
+    res = dict(t=t, blind=list(r.blind), rows={c: [] for c in CHECKS}, ran={c: 0 for c in CHECKS}, snap=None)
+    if r.cam is None:
+        return res
+    rows, ran = res['rows'], res['ran']
+    res['snap'] = snapshot(r, fr, items)
+    if r.people:
+        ran['THROUGH'] = ran['SEEN'] = 1
+        for who, part, thing, pen, at in through(r):
+            rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
+        for who, part, thing, xy in seen_through(r, fr, items):
+            rows['SEEN'].append((t, (who, part, thing), 1, xy))
+        for who, (ang, sd) in looking(r).items():
+            ran['LOOK'] += 1
+            if ang > EYES:
+                hand = hand_at(r.people[who], sd)
+                rows['LOOK'].append((t, (who, sd, 'reach'), ang, _screen(r, hand) if hand is not None else None))
+    if any(it.get('where') == 'person' for it in r.items):
+        ran['ITEMS'] = 1
+        for what, who, detail in item_faults(r):
+            rows['ITEMS'].append((t, (what, who, detail), 1, None))
+    return res
+
+
+def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
+    """Measure every frame of t0..t1 at fps (or the given times) and check it. Returns (lines, ran) and writes report
+    + pictures to out. Frames are measured side by side (one worker per processor) when there are many."""
+    if times is None:
+        n = int(round((t1 - t0) * fps)) + 1
+        times = [round(t0 + i / fps, 4) for i in range(n)]
+    times = sorted(times)
+    name = film.__name__
+    args = [(name, t) for t in times]
+    if pool and len(args) > 4:
+        from multiprocessing import Pool
+        with Pool(os.cpu_count()) as p:
+            res = p.map(_frame, args, chunksize=2)
+    else:
+        res = [_frame(a) for a in args]
+    rows = {c: [] for c in CHECKS}
+    ran = {c: 0 for c in CHECKS}
+    blind, snaps = set(), {}
+    for q in res:
+        blind |= {tuple(b) for b in q['blind']}
+        for c in CHECKS:
+            rows[c] += q['rows'][c]
+            ran[c] += q['ran'][c]
+        if q['snap'] is not None:
+            snaps[q['t']] = q['snap']
+    evs = events(snaps)
+    ts = sorted(snaps)
+    for ev in evs:                                  # every take: the face turns to the thing as the hand closes on it
+        ran['SIZE'] += 1
+        dots, hid = phone_change(snaps, ev, fps)
+        if dots < PHONE_NEED:
+            word = {'takes': 'takes', 'puts': 'puts away', 'appears': 'appears:', 'vanishes': 'vanishes:'}[ev['does']]
+            who = f"{ev['who']} " if ev['who'] else ''
+            rows['SIZE'].append((ev['t'], (who + word, ev['kind'], dots, hid), 1,
+                                 ((ev['box'][0] + ev['box'][2]) / 2, (ev['box'][1] + ev['box'][3]) / 2)))
+        if ev['does'] != 'takes' or ev['hand'] in (None, 'bag'):
             continue
-        if r.people:
-            ran['THROUGH'] += 1
-            ran['SEEN'] += 1
-            for who, part, thing, pen, at in through(r):
-                rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
-            for who, part, thing, xy in seen_through(r, fr, items):
-                rows['SEEN'].append((t, (who, part, thing), 1, xy))
-            for who, (ang, sd) in looking(r).items():
-                ran['LOOK'] += 1
-                if ang > EYES:
-                    hand = next((s for s in r.people[who]['solids'] if s.part == 'hand' + sd), None)
-                    rows['LOOK'].append((t, (who, sd), ang, _screen(r, hand.a) if hand is not None else None))
-        if any(it.get('where') == 'person' for it in r.items):
-            ran['ITEMS'] += 1
-            for what, who, detail in item_faults(r):
-                rows['ITEMS'].append((t, (what, who, detail), 1, None))
-        frames[t] = fr
-    dt = 1.0 / fps
+        ran['LOOK'] += 1
+        win = [q for q in ts if ev['t'] - 0.25 <= q <= ev['t']]
+        angs = []
+        for q in win:
+            P = snaps[q]['heads'].get(ev['who'], {}).get('P')
+            hp = hand_at(P, ev['hand']) if P else None
+            if hp is not None:
+                a = angle_to(P, hp)
+                if a is not None:
+                    angs.append(a)
+        if angs and min(angs) > EYES_TAKE:
+            rows['LOOK'].append((ev['t'], (ev['who'], ev['hand'], 'take', ev['kind'], ev['t']), round(min(angs), 1),
+                                 ((ev['box'][0] + ev['box'][2]) / 2, (ev['box'][1] + ev['box'][3]) / 2)))
+    dt = float(np.median(np.diff(times))) if len(times) > 1 else 1.0 / fps
     lines = []
-    for chk in ('THROUGH', 'SEEN', 'ITEMS', 'LOOK'):
+    for chk in CHECKS:
         for a, b, key, worst, tw, xy, cnt in _runs(rows[chk], dt):
-            if chk == 'LOOK' and b - a + dt < LOOK_FOR:
+            if chk == 'LOOK' and key[2] == 'reach' and b - a + dt < LOOK_FOR:
                 continue
-            span = f'{a:.2f}' if a == b else f'{a:.2f}-{b:.2f}'
             if chk == 'THROUGH':
                 who, part, thing = key
                 txt = f'{who} {part} into {thing} by {worst * 100:.0f} cm (worst at {tw:.2f} s)'
@@ -645,22 +847,35 @@ def check(film, t0, t1, fps=12, out=None, log=print):
                 txt = f'{who} {part} shows though {thing} stands between it and the camera'
             elif chk == 'ITEMS':
                 txt = f'{key[1]}: {key[2]}'
+            elif chk == 'SIZE':
+                txt = (f'{key[0]} a {key[1]}, but at phone size the place hardly changes ({key[2]} dots, {PHONE_NEED} '
+                       f'needed; {key[3]} dots of it hidden by people)')
+            elif key[2] == 'take':
+                txt = (f'{key[0]} takes a {key[3]} with hand{key[1]} while his face points {worst:.0f} degrees away '
+                       f'from it ({EYES_TAKE:.0f} at most)')
             else:
                 txt = f'{key[0]} reaches with hand{key[1]} while his face points {worst:.0f} degrees away from it'
             lines.append(dict(t0=a, t1=b, check=chk, text=txt, at=tw, xy=xy))
     ran_lines = []
-    for chk, k in ran.items():
+    for chk in CHECKS:
+        k = ran[chk]
+        unit = 'events' if chk == 'SIZE' else 'frames'
         if k:
-            ran_lines.append(f'{chk}: RAN on {k} of {len(times)} frames')
+            ran_lines.append(f'{chk}: RAN on {k} {unit}' + ('' if chk == 'SIZE' else f' of {len(times)}'))
         else:
-            why = {'ITEMS': 'nobody carries a product in this span', 'LOOK': 'nobody reaches in this span'}.get(
+            why = {'ITEMS': 'nobody carries a product in this span',
+                   'LOOK': 'nobody reaches or takes anything in this span',
+                   'SIZE': 'nothing is taken, put, appears or vanishes in this span'}.get(
                 chk, 'no person could be placed in the room')
             ran_lines.append(f'{chk}: DID NOT RUN ({why})')
     for who, why in sorted(blind):
         ran_lines.append(f'BLIND: {who} could not be placed in the room ({why})')
     if out:
         os.makedirs(out, exist_ok=True)
-        _pictures(lines, frames, out)
+        for f in os.listdir(out):
+            if f.startswith('world-') and f.endswith('.jpg'):
+                os.remove(os.path.join(out, f))
+        _pictures(lines, film, out)
         with open(os.path.join(out, 'report.txt'), 'w') as f:
             f.write(f'The solid room: {getattr(film, "FILM", film.__name__)} {t0:.2f}-{t1:.2f} s, {len(times)} frames '
                     f'at {fps} a second\n')
@@ -670,16 +885,19 @@ def check(film, t0, t1, fps=12, out=None, log=print):
                 f.write(f"  {ln['t0']:.2f}-{ln['t1']:.2f} s  {ln['check']:8s} {ln['text']}  [world-{i:02d}.jpg]\n")
             if not lines:
                 f.write('  nothing found\n')
+        with open(os.path.join(out, 'events.json'), 'w') as f:
+            json.dump([{k: v for k, v in e.items()} for e in evs], f, indent=0, default=float)
     return lines, ran_lines
 
 
-def _pictures(lines, frames, out):
+def _pictures(lines, film, out):
     from PIL import Image, ImageDraw
+    import cover
+    pic, drawn = cover.picture_fn(film), {}
     for i, ln in enumerate(lines, 1):
-        fr = frames.get(ln['at'])
-        if fr is None:
-            continue
-        im = Image.fromarray(fr)
+        if ln['at'] not in drawn:
+            drawn[ln['at']] = pic(ln['at']).convert('RGB')
+        im = drawn[ln['at']].copy()
         d = ImageDraw.Draw(im)
         if ln['xy']:
             x, y = ln['xy']
@@ -687,6 +905,33 @@ def _pictures(lines, frames, out):
             box = (max(0, int(x) - 300), max(0, int(y) - 400), min(1080, int(x) + 300), min(1920, int(y) + 400))
             im = im.crop(box)
         im.convert('RGB').save(os.path.join(out, f'world-{i:02d}.jpg'), quality=85)
+
+
+def stamp_lines(film, times, out=None):
+    """For a clip stamp or pre-flight: (faults, untested, ran) on those frames. faults stop the send; untested (someone
+    who could not be placed in the room) stops it too; ran says, per check, RAN or DID NOT RUN (the Checks line)."""
+    times = sorted(float(t) for t in times)
+    if not times:
+        return [], [], ['solid room: DID NOT RUN (no frames)']
+    lines, ran = check(film, times[0], times[-1], times=times, out=out)
+    faults = [f"{ln['t0']:.2f}-{ln['t1']:.2f} s: solid room {ln['check']}: {ln['text']}" for ln in lines]
+    untested = [f'solid room: COULD NOT TEST: {x[len("BLIND: "):]}' for x in ran if x.startswith('BLIND')]
+    return faults, untested, [x for x in ran if not x.startswith('BLIND')]
+
+
+def checks_line(ran):
+    """The Checks line's solid-room part: each check, ran or did not run and why (Sam, 8 Dec: a check that cannot see
+    is never a pass). ran: world's lines, from one span or several (a check ran if it ran in any)."""
+    state = {}
+    for x in ran:
+        if ':' not in x:
+            continue
+        name, rest = (q.strip() for q in x.split(':', 1))
+        if 'DID NOT RUN' in rest:
+            state.setdefault(name, 'did not run ' + rest[rest.find('('):] if '(' in rest else 'did not run')
+        else:
+            state[name] = 'ran'
+    return 'solid room: ' + (', '.join(f'{k} {v}' for k, v in state.items()) or 'did not run')
 
 
 def main(argv):
