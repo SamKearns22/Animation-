@@ -1,4 +1,4 @@
-# Moves by numbers: the robber's method, written up for the rulebook (draft, 8 Dec; waiting for Sam's Y)
+# Moves by numbers: the robber's method, written up for the rulebook (8 Dec; Sam: "extrapolated into a standard process, into a tool that any film can use": BUILT, rule 102)
 
 Sam, 8 Dec (Coplifting animatic 2 chat): "The robber result after switching to pure mathematics as a way of animating
 has been extremely successful ... this method of animating movement needs to become a principle way of working,
@@ -46,3 +46,19 @@ Move the robber's pieces into the shared kit as one move planner any film calls 
 reach, the spots they may stand on. It tries them (coarse first), keeps what passes, picks spots and order, plans the
 steps with planted feet, solves the arms, and prints each try's verdict. Its own kit test: the robber's grabs come out
 the same. The plan check gets one line: a NEW move with no planner run is named before building.
+
+## Built (8 Dec, this chat)
+- `source/moveplan.py`: the order of work (its MAP, steps 1-8) and the robber's planner with nothing of the robber in
+  it: sweep, judge_with, seen_share, assign, timeline, arm_to (level_pole), scan (12ths, 48ths only round a fault),
+  record / plan_faults; `demo` on a made-up shelf. coplifting_grab.py is NOT changed (its frames stay saved).
+- `world.py` LAYER: where two people cross on screen, the nearer must be drawn in front (clean over all of Coplifting
+  2-58 s at 1 a second; catches officer 1 put behind officer 2 in the room but drawn in front).
+- The plan check: preflight.gate_warnings names a NEW move row with no recorded plan (films begun from 9 Dec).
+- methods.py row 'moves' (a new film's "Methods for this film" lists it); rulebook row 102, rule history, catalogue,
+  job packs (Plan, Build, Notes round).
+- Kittests: moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front, moveplan_scan_and_plan_check.
+## Not yet (said to Sam)
+- One body's own parts crossing (an arm over its own face): the people kit paints a person as one layer; LAYER needs
+  each part's paint from views_d to see it.
+- How a body looks (the neck showing): the Coplifting head job's "neck shows" measure.
+- Props held or carried against other people (LAYER is people with people today); falling, piling, cloth.

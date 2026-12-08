@@ -17,6 +17,10 @@ geometry. It knows no film: every film drawn with the places kit (rooms, shops, 
                   SEEN        a person's part shows on screen although a solid panel stands between it and the lens
                   ITEMS       a hand holds two products at once; a product in a hand is still on the shelf too
                   LOOK        a hand reaches out while the face points well away from it (EYES degrees, LOOK_FOR s)
+                  LAYER       where two people's parts cross on screen, the one further from the lens is drawn over
+                              the nearer one (who is in front of whom; Sam, 8 Dec: "people and objects interacting,
+                              layering over each other"; moves by numbers, rule 102). One body's own parts (an arm
+                              over its own face) are not seen yet: the people kit paints a person as one layer
                   every check says RAN or DID NOT RUN (and why): a check that cannot see is never a pass
   report ........ check(film, t0, t1, fps): faults as runs ("45.08-45.33 s  THROUGH  robber handR into the product
                   fridge's post by 4 cm"), and a picture per fault (the frame, the place ringed) for Claude to look at
@@ -768,7 +772,44 @@ def _runs(rows, dt):
     return sorted(res, key=lambda q: (q[0], str(q[2])))
 
 
-CHECKS = ('THROUGH', 'SEEN', 'ITEMS', 'LOOK', 'SIZE')
+LAYER_GAP = 0.15       # m: two parts this much apart in depth have a clear front and back (closer: no call)
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    u = 0.0 if not ab.any() else float(np.clip((p - a) @ ab / (ab @ ab), 0.0, 1.0))
+    return float(np.linalg.norm(p - (a + ab * u)))
+
+
+def layered(r, frame, items):
+    """[(far who, far part, near who, near part, xy)]: rule 102 (who is in front of whom). Where a part of one
+    person lies on screen over a part of another, and the two stand clearly apart in depth (LAYER_GAP), the nearer
+    one's paint must be what shows at the nearer part's middle. A fault is the further one's paint showing there and
+    the nearer one's not (when both or neither match, the colours cannot tell: no call)."""
+    out, seen = [], set()
+    names = sorted(r.people)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            for sa in r.people[a].get('solids', []):
+                for sb in r.people[b].get('solids', []):
+                    if sa.part.startswith(('foot', 'shin')) or sb.part.startswith(('foot', 'shin')):
+                        continue
+                    (nw, ns), (fw, fs) = ((a, sa), (b, sb)) if sa.centre[2] < sb.centre[2] else ((b, sb), (a, sa))
+                    if fs.centre[2] - ns.centre[2] < LAYER_GAP or (fw, fs.part, nw, ns.part) in seen:
+                        continue
+                    xy, fa, fb = _screen(r, ns.centre), _screen(r, fs.a), _screen(r, fs.b)
+                    if xy is None or fa is None or fb is None:
+                        continue
+                    rad = fs.r * float(r.cam['lens']) / max(fs.centre[2], 0.05)
+                    if _seg_dist(np.array(xy), np.array(fa), np.array(fb)) > rad * 0.8:
+                        continue                           # they do not cross on screen there
+                    if _shows(items, frame, fw, xy) and not _shows(items, frame, nw, xy):
+                        seen.add((fw, fs.part, nw, ns.part))
+                        out.append((fw, fs.part, nw, ns.part, xy))
+    return out
+
+
+CHECKS = ('THROUGH', 'SEEN', 'ITEMS', 'LOOK', 'SIZE', 'LAYER')
 
 
 def _frame(args):
@@ -787,6 +828,10 @@ def _frame(args):
             rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
         for who, part, thing, xy in seen_through(r, fr, items):
             rows['SEEN'].append((t, (who, part, thing), 1, xy))
+        if len(r.people) > 1:
+            ran['LAYER'] = 1
+            for fw, fp, nw, np_, xy in layered(r, fr, items):
+                rows['LAYER'].append((t, (fw, fp, nw, np_), 1, xy))
         for who, (ang, sd) in looking(r).items():
             ran['LOOK'] += 1
             if ang > EYES:
@@ -863,6 +908,8 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
                 txt = f'{who} {part} shows though {thing} stands between it and the camera'
             elif chk == 'ITEMS':
                 txt = f'{key[1]}: {key[2]}'
+            elif chk == 'LAYER':
+                txt = f'{key[0]} {key[1]} is drawn over {key[2]} {key[3]}, who stands nearer the camera'
             elif chk == 'SIZE':
                 txt = (f'{key[0]} a {key[1]}, but at phone size the place hardly changes ({key[2]} dots, {PHONE_NEED} '
                        f'needed; {key[3]} dots of it hidden by people)')
@@ -881,7 +928,8 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
         else:
             why = {'ITEMS': 'nobody carries a product in this span',
                    'LOOK': 'nobody reaches or takes anything in this span',
-                   'SIZE': 'nothing is taken, put, appears or vanishes in this span'}.get(
+                   'SIZE': 'nothing is taken, put, appears or vanishes in this span',
+                   'LAYER': 'fewer than two people placed in the room'}.get(
                 chk, 'no person could be placed in the room')
             ran_lines.append(f'{chk}: DID NOT RUN ({why})')
     for who, why in sorted(blind):

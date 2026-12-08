@@ -354,6 +354,7 @@ def gate_warnings(film, name, has):
     if not re.search(r'^\s*[-*]?\s*\**Rehearsal clips sent\**:\**[ \t]*[^\s(*]', text, re.M | re.I):
         out.append('no "Rehearsal clips sent: DATE, FILE" (or "none: why") line in the notes (rule 8: the 3-4 riskiest '
                    'moves as 2-3 s clips before the rest)')
+    out += moves_by_numbers_faults(name, path, text)
     src = getattr(film, '__file__', '') or ''
     if src.endswith('.py') and os.path.exists(src):
         lines = open(src).read().splitlines()
@@ -362,6 +363,19 @@ def gate_warnings(film, name, has):
         if len(lines) > 1000:
             out.append(f'{os.path.basename(src)} is {len(lines)} lines: split it, one file per group of shots (rule 61)')
     return out
+
+
+def moves_by_numbers_faults(name, path, text):
+    """Rule 102 (Sam, 8 Dec): every NEW move in the plan table has its numbers plan (moveplan.record) before it is
+    drawn. Films whose notes began before the rule (moveplan.STARTED) are not asked."""
+    import subprocess
+    import moveplan
+    try:
+        first = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%ad', '--date=short', '--', path],
+                               capture_output=True, text=True, timeout=20).stdout.split()
+    except Exception:
+        first = []
+    return moveplan.plan_faults(name, text, started=first[-1] if first else '9999-12-31')
 
 
 def head_life_faults(film):
