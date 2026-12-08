@@ -1629,7 +1629,7 @@
 - 190: `_left` named-lines change 2 (Sam's Y, 23 Nov; rule 59): the lines with no written answer of their own in the film's ¦ notes (blind ones always). --faults-named no longer passes a list; it is only reported.
 - 209: `main` 
 
-## focus.py (218 lines)
+## focus.py (220 lines)
 - 1: (the file) focus (front-on focus C2, Sam: "Y to all", 19 Nov; notes/proposals/front-on-focus.md, Final version). Where a front-on person is looking, shown the BoJack way (notes/proposals/front-on-focus/bojack-sheet.jpg) on their own front face, so glasses, hair, beards and piercings keep their front design. One setting in the person's spec: sp['focus'] -1 (looking to screen left) .. 0 (straight out) .. +1 (screen right) sp['focus_tilt'] optional: the head's tilt in degrees (default 6 x focus: the top leans toward the look) sp['focus_turn'] optional: 0..1, how much of the shallow turn (default 1: about 15 degrees at full focus) sp['focus_eyes'] optional: the pupils' own focus (the moves kit's `keys focus` sets it 0.17 s ahead: eyes lead) It MOVES WHOLE PIECES, never warps pixels: both pupils toward the corner; the eyes, brows, glasses, nose, mouth and the lines round them slide toward the look inside the unchanged outline (the nose and mouth further than the eyes, the near eye a touch more than the far one: a real head turned about 15 degrees, measured off a sphere, at about 85%: hunt 1 (19 Nov) could not read the direction at phone size at 60%); the nose tip turned further than its bridge; the brows uneven (the brow on the look's side up, the other down); the far ear tucked a little behind the head, the near one out; the whole head tilted up to 6 degrees round the chin. Hair, ears' shape, the outline, beards' jaw, stubble stay where the front head draws them (tilted with the head). focus 0 with no tilt hands back the head's own Face: every finished film draws exactly as before (kittest focus_front_heads holds Andy, Kemi, a Milburn frame and a Protest Tiers frame pixel for pixel). Used by facehouse._head (the house head) and people_parts._front_head (the people kit's invented faces): F = focus.Focus(face, sp, L) then draw each part through F.whole / F.eyes / F.brows / F.lens / F.nose / F.mouth / F.lines / F.ears / F.marks (piercings), and give the eyes focus.look(sp) python3 source/focus.py sheet OUT.jpg Andy and Kemi at focus -1, 0, +1, phone size, and one close-up Map: amounts 45 | Piece 60 | Focus 90 | sheet 155
 - 32: TILT (data)
 - 33: LOOK (data)
@@ -1637,17 +1637,18 @@
 - 36: BROW_UP (data)
 - 38: MOUTH (data)
 - 39: LINES (data)
-- 40: HAIR (data)
-- 41: EARS (data)
-- 46: `amounts` (focus, tilt in degrees, turn) for a person's spec; all zero when they look straight out.
-- 54: `look` The eyes' sideways look with the focus added (the pupils lead).
-- 61: `class Piece` A face mapper (f(u, v) -> pixels, f.pts) that slides one part of the face as a whole: du across, plus a ¦ per-side slide and lift (index 0 our left, u < 0; 1 our right) for parts drawn once a side (eyes, brows, lenses, ears), a tip(v) for the nose, and the head's tilt (rot). Points at or past `edge` (glasses' arms at the ears) stay on the head. Anything else (tq, hx, cx, top, x) is the head's own Face.
-- 87: `class Focus` The pieces of one front head, for one frame. Off (focus 0, no tilt): every piece IS the head's Face.
-- 139: `class ByHeight` Small marks drawn anywhere on the face (piercings): each goes with the piece at its height.
-- 157: BOX (data)
-- 160: `_cast` 
-- 169: `bust` One person in a medium shot, drawn the way films draw them, at this focus; the head-and-shoulders box, ¦ w pixels wide.
-- 182: `sheet` Each person at focus left, 0, right, at about the size a medium shot shows on a phone (the sheet is a ¦ phone's width), labelled; then one close-up of the first at 0 and right.
+- 40: HAIR_YAW (data)
+- 42: HAIR (data)
+- 43: EARS (data)
+- 48: `amounts` (focus, tilt in degrees, turn) for a person's spec; all zero when they look straight out.
+- 56: `look` The eyes' sideways look with the focus added (the pupils lead).
+- 63: `class Piece` A face mapper (f(u, v) -> pixels, f.pts) that slides one part of the face as a whole: du across, plus a ¦ per-side slide and lift (index 0 our left, u < 0; 1 our right) for parts drawn once a side (eyes, brows, lenses, ears), a tip(v) for the nose, and the head's tilt (rot). Points at or past `edge` (glasses' arms at the ears) stay on the head. Anything else (tq, hx, cx, top, x) is the head's own Face.
+- 89: `class Focus` The pieces of one front head, for one frame. Off (focus 0, no tilt): every piece IS the head's Face.
+- 141: `class ByHeight` Small marks drawn anywhere on the face (piercings): each goes with the piece at its height.
+- 159: BOX (data)
+- 162: `_cast` 
+- 171: `bust` One person in a medium shot, drawn the way films draw them, at this focus; the head-and-shoulders box, ¦ w pixels wide.
+- 184: `sheet` Each person at focus left, 0, right, at about the size a medium shot shows on a phone (the sheet is a ¦ phone's width), labelled; then one close-up of the first at 0 and right.
 
 ## follow_line.py (60 lines)
 - 1: (the file) The follow line on the sign-off (rule 52, Sam 12 Nov): one line per film, taken in order from story/follow-lines.md and ticked off with the film's name; the same film keeps its line on every later finish. python3 follow_line.py what is left, and which film had which line follow_line.line_for(NAME) the film's line (claims the next one the first time); SystemExit when used up
@@ -1882,7 +1883,7 @@
 - 480: `_splat` Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pixel.
 - 502: `_grow` Fill the gaps between splatted points (the nearest depth wins).
 - 510: `_outline_of` 
-- 524: `front_frame` A TurnFace at 0 degrees laid exactly on the front head's frame (same middle, same top).
+- 524: `front_frame` A TurnFace at yaw degrees (0 = straight out) laid exactly on the front head's frame (same middle, same top).
 - 531: TURN_BOX (data)
 - 534: `_box` The pixel box the haircut is worked out in, round the head's top c0, and sc (frame pixels a head height). ¦ Right first time (5 Dec: Huang thrown back by a wolf lay bald): a head turned with a leaning body (lean -80: the frame itself turned) was measured along the screen's x only, so sc shrank to cos(turn) of the head and the upright box cut the hair off square (from about 60 degrees; gone by 80). sc is now the frame's own length (the same number for an upright frame), and a frame turned or tipped past TURN_BOX gets a box wide every way.
 - 564: `_screen` Points (x, v, z) to screen (sx, sy) and depth Z (larger = nearer), as bob3d._splat places them.
@@ -3862,7 +3863,7 @@
 - 92: `hardhat` A site hard hat in sp['hat_c']: a high dome over the crown with a raised ridge down the middle, a brim all rou ¦ nd (wider at the front: the peak), sitting at the brow so the face shows below it.
 - 114: `draw` views.HEAD_WEAR: the kit's hat on a crowd member who has one (never over a film's own headwear).
 
-## people_parts.py (1593 lines)
+## people_parts.py (1598 lines)
 - 1: (the file) The people kit's drawing parts (ranking item 4, overnight chat 4, 14 Nov), LIFTED out of blessed_cast.py unchanged in look: every invented face is the average face (patriots4) pushed its own way, at the house's bigger head size, with lips, brows, a nose, ears, eye bags, shaped hair, stubble or a beard, glasses, freckles. A person's face card rides in their own spec (sp['kit_face']), so nothing is keyed by name. people.py reads the descriptions and hangs these parts on the engine; no film imports this file until Sam approves the kit. Map: gaze 23 | head size 31 | outline 49 | hair cap 62 | torsos (robe, officer; their backs, the open collar: chat 15) 70 | wig | the front face 129 | hair mass 241 | hair front 279 | glasses 313
 - 23: LONG_STYLES (data)
 - 26: `gaze` This film's gaze_dy is a share of the eye's half-height (-1 up .. 1 down); traitors_cast.eye takes drawing uni ¦ ts (found 11 Nov, cast chat 8: -0.7 moved the pupils under a pixel, so no planned eye move showed).
@@ -3912,52 +3913,53 @@
 - 624: `_bead` One silver ball: ink rim, a white glint up-left (reads as metal at phone size).
 - 630: `piercings` `piercings: brow, lip, nose` (any of them; bare `piercings` = all three), silver, front head (Milburn note 2): ¦ a bar through the outer end of her left brow (our right) with a ball each side, a hoop through the lower lip off centre (our left), a stud on the nostril wing (our right).
 - 663: `solid_bob` The front view of the solid bob (bob3d): the same 3D haircut the turned views are cut from, at 0 degrees.
-- 673: `solid_cut` The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun): ¦ the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees.
-- 684: `_hair_mass` The hair seen round and below the head from the front (drawn before the face): a bob to the jaw, long hair ¦ over the shoulders, a mass of curls, a bun on the crown (the press pack's haircuts, seen from the front).
-- 729: `messy_bun` A big messy bun of curls piled high on the crown (her, GTA chat 9): overlapping lumps of curls, loops of ¦ curl inside, a few curls springing loose off the top.
-- 750: `_rr` A radius in face units as the picture's x and y radii.
-- 755: `messy_front` Her curls swept up to the bun (GTA chat 9): curly texture over the crown, and loose ringlets falling by ¦ each temple to the cheek (no fringe).
-- 776: `_strand` One wavy strand of hair: a thick ribbon with a dark edge and a lighter line along it.
-- 783: `_streaked_mass` Milburn note 1 (Sam, 17 Nov: "blue and purple as different strands, not a single block"): the curly mass ¦ drawn as wavy strands from the crown to the edge, blue and purple in turn, so both colours read at phone size.
-- 799: `streaked_front` The hair over the forehead as short wavy strands in both colours (the fringe of the streaked mass).
-- 813: `_shag_dims` 
-- 818: `_jag` A choppy edge from x0 to x1: tips and notches at uneven spacing and depth (note 3 r1: even teeth read as a ¦ saw blade); each tip a narrow point, each notch a wider curve.
-- 833: `shag_mass` The shag behind and round the head: crown, cheeks wider, two curtains to the shoulders, the neck between.
-- 861: `shag_front` Over the forehead: dark roots on the crown, a heavy choppy fringe to the brows (a chunk of the second colour ¦ in it), and a layer falling past each temple to the cheek, so the hair hangs round the face.
-- 892: `_bare_side` The hair at one side of a bald or thinning head, from the front (Sam, 5 Dec, note 26: it "rises too high by th ¦ e temples and looks like little devil horns": it ran up and IN over the temple to 0.16 above the forehead's top). Measured (the real photo, McFadden; references/huangderful/hair-back/01 from behind): the side hair stops about level with the top of the ear (the brow row) and lies along the head's edge; its top is rounded, never hooked in.
-- 902: `_hair_front` The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass, ¦ hair drawn back to the bun or a ponytail, a grey horseshoe round a bald crown (receding).
-- 976: `_glasses` Thin-framed glasses round both eyes, a bridge across the nose; thick: heavy rectangular frames (Milburn).
-- 1001: `flowers_torso` A woollen jumper's knitted flowers: small five-petal flowers in a loose grid down the front (or back).
-- 1016: `crest_torso` A football shirt: white trim round the collar and a small crest on the wearer's left chest.
-- 1028: `skirt_torso` A full, flared ('blooming') skirt from the waist to just below the knee, with soft folds (Milburn, 17 Nov).
-- 1042: `_inside` Half the torso's width at height y (the body tapers from the shoulders to a hem at 0.85), padded in.
-- 1049: `palms_torso` A dark shirt's palm-leaf print (Jason, GTA): long pointed leaves with a mid-rib, two tones, in a loose ¦ scatter at varied angles, kept inside the shirt's outline (front, and the same seen from behind).
-- 1075: `biker_torso` A black leather biker jacket worn open (Lucia, GTA): a white vest top between wide lapels with silver ¦ studs, the off-centre zip running down one front, a gold chain with a small pendant on the vest.
-- 1109: `biker_back` The biker jacket from behind: its collar round the neck and a yoke seam across the shoulders.
-- 1116: `class _Scaled` A pen that scales and moves every point (a small picture drawn bigger: the unicorn).
-- 1131: `unicorn_torso` A jumper's knitted unicorn being sick rainbows (her, GTA): a white unicorn head in profile on the chest, gold ¦ horn, pink and purple mane, mouth open, a rainbow pouring down the jumper in six bands.
-- 1160: `scoop_torso` A fitted top with a wide scoop neck (Lucia in the game's first hours): bare skin to the scoop, a soft line ¦ under it, a fine gold chain with a small pendant.
-- 1172: `headphones_torso` Big over-ear headphones resting round the neck (her, GTA), from the front: the 3D prop at yaw 0.
-- 1177: `headphones_back` 
-- 1181: PHONES_YAW (data)
-- 1184: `headphones_view` 
-- 1188: `headphones_over_neck` views.HEAD_WEAR: seen from behind (or three-quarter behind) the band round the back of the neck is nearer ¦ than the neck, which the head draws after the torso's props: the band again, over it (Sam, GTA chat 10: "they don't go around the back of her neck").
-- 1196: `headphones3d` The headphones as one solid 3D prop round the neck (Sam, GTA chat 9: "drawn on in 2D ... it needs to be a 3D ¦ prop"; chat 10: the first prop "clip[s] through her body ... more 2D than before"). Real over-ear headphones worn round the neck: the band lies on the shoulders round the back of the neck; each cup hangs on the collarbone, its pad flat on the chest and its shell facing out. Each cup is two solid drums (the soft pad, then the hard shell), every rim a true circle in 3D, so it is thick and round from every side; its back rests ON the chest's surface (the torso's section at that height), never inside it. Sizes are real: a cup about two-thirds of the head's width. Body units (views.project): neck base at 0, 0, y down, z towards the face.
-- 1346: VEST (data)
-- 1353: `_vest_kind` 
-- 1357: `_top_y` The highest point of the outline straight above x (the shoulder's top there).
-- 1366: `_bez` 
-- 1371: `vest_outline` The top's outline on the front (or back) body: the scoop, a strap over each shoulder, the armhole curving down ¦ to the side at ya, the body's own sides to the hem.
-- 1390: `vest_torso` The sleeveless top on the front; Jason's vest carries its LEONIDA sunset print and his thin silver chain, ¦ Lucia's tank a fine gold chain with a small pendant.
-- 1420: `_leonida` The vest's print (Sam's key art): a setting sun in bands, a palm, LEONIDA in a hand-drawn line above.
-- 1449: `class _Flip` A pen mirrored about x = cx (the print drawn so it reads the right way on a mirrored drawing).
-- 1464: _GLYPH (data)
-- 1471: `vest_back` The top seen from behind: the same straps and armholes, a shallow neck.
-- 1476: `vest_side` The top in profile: the side of the body below the armhole, which rises in a U to the strap at the chest's ¦ front and at the back (each outline point pushed down onto the armhole's curve).
-- 1495: `workwear_torso` Open Wounds (23 Nov, Kemi on site; Sam's photo): a two-tone work jacket over the outfit's own (navy) ¦ jacket. Her photo, as Sam's note on cast v1 asked ("the orange is gone from her clothes"): ORANGE over the shoulders (a yoke from the collar out to the sleeves, which are the outfit's orange `sleeves`), the chest NAVY, an orange band round the waist with a silver reflective stripe, navy below it to the hem; a zip. Colours: `work_c` (orange), the outfit's jacket the navy. Front coordinates; the turned views wrap it (views.WrapPen), so it turns with her.
-- 1541: BLOUSE_STRIPES (data)
-- 1544: `pattern_torso` Open Wounds chat 2 (May's interview photo; Sam on cast v1: she must read clearly as a woman at full ¦ height): the shirt seen in the jacket's opening becomes a patterned silk blouse, wavy vertical stripes in `pattern` colours (her photo's orange, teal, plum, mustard, cream, blue). Drawn on its own layer and kept only where the shirt's colour already shows, so it follows the lapels and collar in every view (the turned views' WrapPen carries the stripes round with the body).
-- 1566: `on_layer` A piece drawn on its own clear layer through the same pen (a WrapPen keeps its wrap), then laid on the picture ¦ only where `keep(picture as float RGB array)` is True: the piece can never paint outside the cloth it belongs on. Used by the patterned blouse (only on the shirt) and, new films, every print on clothes (people.PRINTS: never over the shirt, collar or skin; Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar").
+- 673: HAIR_YAW_SIGN (data)
+- 676: `solid_cut` The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun): ¦ the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees.
+- 689: `_hair_mass` The hair seen round and below the head from the front (drawn before the face): a bob to the jaw, long hair ¦ over the shoulders, a mass of curls, a bun on the crown (the press pack's haircuts, seen from the front).
+- 734: `messy_bun` A big messy bun of curls piled high on the crown (her, GTA chat 9): overlapping lumps of curls, loops of ¦ curl inside, a few curls springing loose off the top.
+- 755: `_rr` A radius in face units as the picture's x and y radii.
+- 760: `messy_front` Her curls swept up to the bun (GTA chat 9): curly texture over the crown, and loose ringlets falling by ¦ each temple to the cheek (no fringe).
+- 781: `_strand` One wavy strand of hair: a thick ribbon with a dark edge and a lighter line along it.
+- 788: `_streaked_mass` Milburn note 1 (Sam, 17 Nov: "blue and purple as different strands, not a single block"): the curly mass ¦ drawn as wavy strands from the crown to the edge, blue and purple in turn, so both colours read at phone size.
+- 804: `streaked_front` The hair over the forehead as short wavy strands in both colours (the fringe of the streaked mass).
+- 818: `_shag_dims` 
+- 823: `_jag` A choppy edge from x0 to x1: tips and notches at uneven spacing and depth (note 3 r1: even teeth read as a ¦ saw blade); each tip a narrow point, each notch a wider curve.
+- 838: `shag_mass` The shag behind and round the head: crown, cheeks wider, two curtains to the shoulders, the neck between.
+- 866: `shag_front` Over the forehead: dark roots on the crown, a heavy choppy fringe to the brows (a chunk of the second colour ¦ in it), and a layer falling past each temple to the cheek, so the hair hangs round the face.
+- 897: `_bare_side` The hair at one side of a bald or thinning head, from the front (Sam, 5 Dec, note 26: it "rises too high by th ¦ e temples and looks like little devil horns": it ran up and IN over the temple to 0.16 above the forehead's top). Measured (the real photo, McFadden; references/huangderful/hair-back/01 from behind): the side hair stops about level with the top of the ear (the brow row) and lies along the head's edge; its top is rounded, never hooked in.
+- 907: `_hair_front` The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass, ¦ hair drawn back to the bun or a ponytail, a grey horseshoe round a bald crown (receding).
+- 981: `_glasses` Thin-framed glasses round both eyes, a bridge across the nose; thick: heavy rectangular frames (Milburn).
+- 1006: `flowers_torso` A woollen jumper's knitted flowers: small five-petal flowers in a loose grid down the front (or back).
+- 1021: `crest_torso` A football shirt: white trim round the collar and a small crest on the wearer's left chest.
+- 1033: `skirt_torso` A full, flared ('blooming') skirt from the waist to just below the knee, with soft folds (Milburn, 17 Nov).
+- 1047: `_inside` Half the torso's width at height y (the body tapers from the shoulders to a hem at 0.85), padded in.
+- 1054: `palms_torso` A dark shirt's palm-leaf print (Jason, GTA): long pointed leaves with a mid-rib, two tones, in a loose ¦ scatter at varied angles, kept inside the shirt's outline (front, and the same seen from behind).
+- 1080: `biker_torso` A black leather biker jacket worn open (Lucia, GTA): a white vest top between wide lapels with silver ¦ studs, the off-centre zip running down one front, a gold chain with a small pendant on the vest.
+- 1114: `biker_back` The biker jacket from behind: its collar round the neck and a yoke seam across the shoulders.
+- 1121: `class _Scaled` A pen that scales and moves every point (a small picture drawn bigger: the unicorn).
+- 1136: `unicorn_torso` A jumper's knitted unicorn being sick rainbows (her, GTA): a white unicorn head in profile on the chest, gold ¦ horn, pink and purple mane, mouth open, a rainbow pouring down the jumper in six bands.
+- 1165: `scoop_torso` A fitted top with a wide scoop neck (Lucia in the game's first hours): bare skin to the scoop, a soft line ¦ under it, a fine gold chain with a small pendant.
+- 1177: `headphones_torso` Big over-ear headphones resting round the neck (her, GTA), from the front: the 3D prop at yaw 0.
+- 1182: `headphones_back` 
+- 1186: PHONES_YAW (data)
+- 1189: `headphones_view` 
+- 1193: `headphones_over_neck` views.HEAD_WEAR: seen from behind (or three-quarter behind) the band round the back of the neck is nearer ¦ than the neck, which the head draws after the torso's props: the band again, over it (Sam, GTA chat 10: "they don't go around the back of her neck").
+- 1201: `headphones3d` The headphones as one solid 3D prop round the neck (Sam, GTA chat 9: "drawn on in 2D ... it needs to be a 3D ¦ prop"; chat 10: the first prop "clip[s] through her body ... more 2D than before"). Real over-ear headphones worn round the neck: the band lies on the shoulders round the back of the neck; each cup hangs on the collarbone, its pad flat on the chest and its shell facing out. Each cup is two solid drums (the soft pad, then the hard shell), every rim a true circle in 3D, so it is thick and round from every side; its back rests ON the chest's surface (the torso's section at that height), never inside it. Sizes are real: a cup about two-thirds of the head's width. Body units (views.project): neck base at 0, 0, y down, z towards the face.
+- 1351: VEST (data)
+- 1358: `_vest_kind` 
+- 1362: `_top_y` The highest point of the outline straight above x (the shoulder's top there).
+- 1371: `_bez` 
+- 1376: `vest_outline` The top's outline on the front (or back) body: the scoop, a strap over each shoulder, the armhole curving down ¦ to the side at ya, the body's own sides to the hem.
+- 1395: `vest_torso` The sleeveless top on the front; Jason's vest carries its LEONIDA sunset print and his thin silver chain, ¦ Lucia's tank a fine gold chain with a small pendant.
+- 1425: `_leonida` The vest's print (Sam's key art): a setting sun in bands, a palm, LEONIDA in a hand-drawn line above.
+- 1454: `class _Flip` A pen mirrored about x = cx (the print drawn so it reads the right way on a mirrored drawing).
+- 1469: _GLYPH (data)
+- 1476: `vest_back` The top seen from behind: the same straps and armholes, a shallow neck.
+- 1481: `vest_side` The top in profile: the side of the body below the armhole, which rises in a U to the strap at the chest's ¦ front and at the back (each outline point pushed down onto the armhole's curve).
+- 1500: `workwear_torso` Open Wounds (23 Nov, Kemi on site; Sam's photo): a two-tone work jacket over the outfit's own (navy) ¦ jacket. Her photo, as Sam's note on cast v1 asked ("the orange is gone from her clothes"): ORANGE over the shoulders (a yoke from the collar out to the sleeves, which are the outfit's orange `sleeves`), the chest NAVY, an orange band round the waist with a silver reflective stripe, navy below it to the hem; a zip. Colours: `work_c` (orange), the outfit's jacket the navy. Front coordinates; the turned views wrap it (views.WrapPen), so it turns with her.
+- 1546: BLOUSE_STRIPES (data)
+- 1549: `pattern_torso` Open Wounds chat 2 (May's interview photo; Sam on cast v1: she must read clearly as a woman at full ¦ height): the shirt seen in the jacket's opening becomes a patterned silk blouse, wavy vertical stripes in `pattern` colours (her photo's orange, teal, plum, mustard, cream, blue). Drawn on its own layer and kept only where the shirt's colour already shows, so it follows the lapels and collar in every view (the turned views' WrapPen carries the stripes round with the body).
+- 1571: `on_layer` A piece drawn on its own clear layer through the same pen (a WrapPen keeps its wrap), then laid on the picture ¦ only where `keep(picture as float RGB array)` is True: the piece can never paint outside the cloth it belongs on. Used by the patterned blouse (only on the shirt) and, new films, every print on clothes (people.PRINTS: never over the shirt, collar or skin; Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar").
 
 ## people_turned.py (421 lines)
 - 1: (the file) Turned heads for the people kit's invented people (ranking item 4, overnight chat 4d, 14 Nov). Rule: a person is drawn the same in every view. Any kit person with an invented front face (sp['kit_face']) turns through turnhead: their own face card's layout carried round the head, their own iris, brow and lip colours, their haircut from behind (the press pack's turned haircuts, LIFTED unchanged in look from blessed_cast.py: Blessed note 4, 'the journalists are blob people'), stubble, a boxed beard, freckles and glasses held round the head. Before this, a kit person seen from the side or behind fell back to the engine's plain generic head (curly read as long, the face card was lost). One turnhead Person per look (who, skin, hair, face), under the key 'kit:...', built when a shot first needs it. No film imports this until Sam approves the kit. Map: haircuts from behind 21 | the press pack's pieces (lifted) 41 | face marks held round 113 | the Person 143 (look 144, register 154, ON/KEYED 170) | install 174
