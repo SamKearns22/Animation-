@@ -43,3 +43,6 @@ Why did you choose not to use the tool that already exists and how is it differe
 ### 2026-12-08T09:01:17
 How many of November's errors would have been caught if the list had been wrote? How was I supposed to know this part of the process was being ignored?
 
+### 2026-12-08T09:07:52
+What do you need in order to mathematically understand our content in a way that prevents these problems?
+
