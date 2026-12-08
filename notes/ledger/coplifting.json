@@ -12158,58 +12158,70 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.08,
+   "cost": 0.35,
    "src": "estimate",
    "sid": "session_01GznaATXswJN4Sbc3ud3qT1",
-   "steps": 8,
-   "hist_k": 61,
+   "steps": 63,
+   "hist_k": 123,
    "kinds": {
-    "tool search": 7.0,
+    "tool search": 15.4,
     "routine": 1.1,
-    "app tools (chats, files sent)": 2.7,
-    "start-up reading": 80.2,
-    "Claude's words (thinking and writing)": 7.6,
-    "messages and reminders": 1.5
+    "renders": 1.6,
+    "pictures": 0.8,
+    "app tools (chats, files sent)": 4.2,
+    "tool lookups": 0.1,
+    "start-up reading": 38.9,
+    "Claude's words (thinking and writing)": 22.6,
+    "messages and reminders": 15.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 3,
+    "tool search": 33,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 3
+    "routine": 3,
+    "renders": 3,
+    "pictures": 1,
+    "other": 7
    },
    "split": {
-    "usd": 0.3064,
-    "total": 0.3064,
+    "usd": 1.2748,
+    "total": 1.2748,
     "floor_k": 54,
     "blocks": {
-     "start-up floor": 83.9,
-     "new writes": 8.9,
-     "Claude's words": 6.2,
-     "carried history": 1.0
+     "start-up floor": 43.8,
+     "new writes": 21.7,
+     "Claude's words": 18.0,
+     "carried history": 16.6
     },
     "origins": {
-     "start-up floor": 83.9,
-     "Claude's words": 7.9,
-     "result: tool search": 6.1,
-     "messages and reminders": 1.6,
-     "result: other": 0.3,
-     "result: routine": 0.1
+     "start-up floor": 43.8,
+     "Claude's words": 25.5,
+     "messages and reminders": 17.1,
+     "result: tool search": 6.5,
+     "result: other": 6.3,
+     "result: pictures": 0.6,
+     "result: routine": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 83.9,
-     "commands": 6.0,
-     "reading notes": 6.0,
-     "our hooks (start-up, checks after each step)": 1.5,
-     "messages to Sam": 1.3,
-     "thinking": 0.6,
-     "app tools (chats, files sent)": 0.3,
-     "background-job notices": 0.1,
+     "start-up reading (rules, tools, first files)": 43.8,
+     "the app's notices and reminders": 10.3,
+     "commands": 9.0,
+     "thinking": 5.8,
+     "our hooks (start-up, checks after each step)": 5.2,
+     "messages to Sam": 5.0,
+     "writing code": 4.5,
+     "app tools (chats, files sent)": 4.4,
+     "reading notes": 3.2,
+     "reading kit code": 2.0,
+     "tool lookups": 1.8,
+     "background-job notices": 1.6,
+     "writing notes": 1.2,
+     "renders": 1.0,
+     "looking at pictures": 0.6,
+     "small shell commands (listing, moving, copying)": 0.4,
      "git and saving": 0.1,
-     "renders": 0.1
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -12218,7 +12230,7 @@
     "work_step": 4,
     "work_pct": 0.07,
     "reads": [],
-    "base_pct": 12.5
+    "base_pct": 26.6
    },
    "search": {
     "show": 0,
@@ -12226,8 +12238,10 @@
      "no show": 0
     },
     "other": {
-     "other": 1,
-     "film notes": 2
+     "other": 22,
+     "film notes": 3,
+     "shared:framestore.py": 6,
+     "shared:film_engine.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -12258,6 +12272,276 @@
       "coplifting-clean",
       "",
       1204
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "source/*.py",
+      "kept frames\\|none online",
+      "",
+      2591
+     ],
+     [
+      8,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      "sed -n 1,60p source/framestore.py; git ls-remote --heads origin 'frames/*' 2>&1 ",
+      "",
+      3616
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "git fetch --depth 1 origin +refs/heads/frames/coplifting-540x960-ss1:refs/frames",
+      "",
+      276
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "pgrep -a git; ls .git/*.lock .git/refs/framestore/*.lock .git/shallow.lock 2>/de",
+      "",
+      53
+     ],
+     [
+      12,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      "rm .git/shallow.lock && python3 source/framestore.py fetch coplifting 2>&1 | tai",
+      "",
+      87
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "sleep 20; head -8 /tmp/claude-0/s/290705876316/scratchpad/render.log | cut -c1-3",
+      "",
+      603
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      118
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      28
+     ],
+     [
+      20,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py source/framestore.py",
+      "stamp",
+      "",
+      3279
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "notes/logs/plainwords.log",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git add notes/logs/plainwo",
+      "",
+      136
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      32
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      28
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "git commit -qam \"Plain-words check log Co-Authored-By: Claude Sonnet 5.5 <norepl",
+      "",
+      31
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      435
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "source/data/coplifting-clean.mp4",
+      "coplifting.py final",
+      "",
+      490
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "date; sed -n 20,40p /tmp/claude-0/s/290705876316/scratchpad/render.log | cut -c1",
+      "",
+      1872
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/data/coplifting-picture-checks.txt",
+      "coplifting.py final",
+      "",
+      651
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      986
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      267
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "source/data",
+      "git add -A notes source/data && git commit -qm \"Coplifting animatic 2 render: pi",
+      "",
+      31
+     ],
+     [
+      32,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      "kept frames",
+      "",
+      1069
+     ],
+     [
+      33,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 338,352p source/film_engine.py",
+      "",
+      918
+     ],
+     [
+      34,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      ", ",
+      "",
+      88
+     ],
+     [
+      35,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      "T=/tmp/claude-0/s/290705876316/scratchpad/t; rm -rf $T; mkdir -p $T; python3 sou",
+      "",
+      192
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "coplifting|git",
+      "",
+      4
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' import sys;sys.path.insert(0,'source') import framestore as f pr",
+      "",
+      192
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "git update-ref -d refs/framestore/y; T=/tmp/claude-0/s/290705876316/scratchpad/t",
+      "",
+      408
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      ",",
+      "",
+      49
+     ],
+     [
+      40,
+      "other",
+      "shared:framestore.py",
+      "source/framestore.py",
+      ", ",
+      "",
+      141
+     ],
+     [
+      44,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "python3 - <<'E' p='notes/coplifting.md' L=open(p).read().split('\\n') for i,l in ",
+      "",
+      95
      ]
     ]
    },
