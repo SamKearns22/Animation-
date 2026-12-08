@@ -100,3 +100,6 @@ A new chat's start and re-learning cost 17% of the film (7.04% of a week over 17
 - 2026-12-08 4b2b35af: step-1 context 54k; first real work at step 22 (0.28% of a week); read before it: /tmp/claude-0/s/409668502181/scratchpad/emp/sheet.png 3.2k, notes/ledger/sam/ydhsbmir.md 2.8k, source/views_d.py 2.3k, source/views_b.py 1.4k, source/coplifting.py 1k, source/satire_style.py 0.6k
 - 2026-12-08 1d1b8c38: step-1 context 54k; first real work at step 39 (0.43% of a week); read before it: source/views_d.py 6.3k, /tmp/claude-0/s/631286779103/scratchpad/eyes.png 3.4k, source/coplifting.py 2.5k, source/world.py 1.7k, /tmp/claude-0/s/631286779103/scratchpad/b/sheet.png 1.6k, notes/coplifting.md 1.4k
 - 2026-12-08 a197bbba: step-1 context 54k; first real work at step 4 (0.07% of a week); read before it: 
+
+## After the film
+coplifting: 40.79% of a week, against the last 3 films' average 27.9% (r7 32.79, right-first-time 15.96, huangderful 34.96): 1.5x.
