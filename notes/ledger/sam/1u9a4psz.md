@@ -1,0 +1,7 @@
+# Sam's messages, chat cse_01GznaAS2x7CvS1S1u9A4psZ (handover.py log)
+
+### 2026-12-08T09:18:35
+Ignore above. 
+
+Produce animatic for new film.
+
