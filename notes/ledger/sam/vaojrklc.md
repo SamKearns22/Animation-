@@ -46,3 +46,6 @@ How many of November's errors would have been caught if the list had been wrote?
 ### 2026-12-08T09:07:52
 What do you need in order to mathematically understand our content in a way that prevents these problems?
 
+### 2026-12-08T09:10:05
+And how would this new system replace or augment the checks and tools we already have?
+
