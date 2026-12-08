@@ -125,6 +125,7 @@ def frame(view, stand=None, t=None):
         first = []
         if who == 'robber' and t is not None:
             sp, joints, touch = robber_pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
+            hy = joints.pop('_head_yaw', hy)      # chat 14: his head turned to the product he goes for
         if who == 'employee' and t is not None:
             sp, joints, hy, work, first = _WK.pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         if who == 'manager' and t is not None and view == 'side_a':
@@ -297,12 +298,17 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         if where == 'item' and val >= 1.0:
             _TC.reach(j, 'R', placed, pt, 'fist', 'down', depth)
             touch = (placed, pt)
-        else:
-            p_item = placed.body(*pt, depth)
-            a, b = (_GR.INTO, p_item) if where == 'item' else (p_item, _GR.ABOVE)
-            V.arm_to(j, 'R', tuple(q + (r - q) * val for q, r in zip(a, b)), 'down', 'fist')
+        else:                                      # chat 14 (the solid room: his hand rose through the shelf edges
+            p_item = placed.body(*pt, depth)       # from below on a straight line from the bag): out to a point just
+            unit = 0.00152 * sp.get('height', 1.75) / 1.75   # in front of the product, at its height, then in
+            near = (p_item[0], p_item[1], p_item[2] - _GR.APPROACH / unit)
+            k = _GR.SPLIT if where == 'item' else 1.0 - _GR.SPLIT
+            path = [_GR.INTO, near, p_item] if where == 'item' else [p_item, near, _GR.ABOVE]
+            q, r, w = (path[0], path[1], val / k) if val < k else (path[1], path[2], (val - k) / (1.0 - k))
+            V.arm_to(j, 'R', tuple(a + (b - a) * w for a, b in zip(q, r)), 'down', 'fist')
     else:
         V.arm_to(j, 'R', val, 'down', shape)
+    _look_at_product(view, j, t, yaw)
     if st['held'] is not None:                     # the product from the shelf to the bag: drawn before the bag,
         j['props'] = [_GR.card_prop(st['held'], st['pushed'])] + list(j['props'])   # whose front hides it going in
         if not st['pushed']:                       # chat 12 (looked: 46.0 and 46.85 s): the product was painted over his
@@ -312,6 +318,53 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     return sp, j, touch
 
 
+LOOK_LEAD = 0.18      # s: his eyes go to the product this long before his hand sets off (the eyes lead the hand)
+HEAD_TURN = 45.0      # degrees: side to three-quarter (views.snap's next drawing), towards us only
+NOD_RANGE = (-8.0, 14.0)   # nod units (views.NOD_DEG each): up for the top shelf, down for the low one
+
+
+def _look_at_product(view, j, t, yaw):
+    """Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just
+    before each reach until his fist closes, his head turns and tips to the product (its own grip point on the shelf),
+    then eases back as he yanks it to the bag. Sets j['nod'] and j['_head_yaw'] (views' head turn)."""
+    import places_shop as S
+    import views as V
+    starts = _GR.times(T['grab'], T['crazy'])
+    best = None
+    for i, s0 in enumerate(starts):
+        if s0 - LOOK_LEAD <= t < s0 + _GR.YANK:
+            if t < s0:
+                w = _GR._ease((t - (s0 - LOOK_LEAD)) / LOOK_LEAD)
+            elif t < s0 + _GR.GRIP:
+                w = 1.0
+            else:
+                w = 1.0 - _GR._ease((t - s0 - _GR.GRIP) / (_GR.YANK - _GR.GRIP))
+            if best is None or w > best[1]:
+                best = (i, w)
+    if best is None or best[1] <= 0.0:
+        return
+    i, w = best
+    piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
+    _, (x, z, d) = S.chiller_grip(piece, _GR.GRABS[i][0])
+    icx, icd = cam_xd(view, x, d)
+    hx, hd, _ = STAND['robber']
+    hcx, hcd = cam_xd(view, hx, hd)
+    st = _GR.at(t, T['grab'], T['crazy'])
+    unit = 0.00152 * _setup()['P']['robber'].get('height', 1.75) / 1.75
+    hz = _setup()['P']['robber'].get('height', 1.75) * 0.9 - st['bob'] * unit
+    vx, vz, vy = icx - hcx, icd - hcd, z - hz
+    want = math.degrees(math.atan2(vx, -vz))
+    off = (want - yaw + 180.0) % 360.0 - 180.0         # the head is drawn in five turns: side, or the three-quarter
+    toward = -1.0 if yaw > 0 else 1.0                  # turned TOWARDS us (the three-quarter back read as the back of
+    if off * toward > HEAD_TURN / 2 and w > 0.5:       # his head in the low reach, looked chat 14); any other way
+        j['_head_yaw'] = yaw + HEAD_TURN * toward      # stays side-on, and the nod does the rest
+    else:
+        j['_head_yaw'] = yaw
+    pitch = math.degrees(math.atan2(-vy, math.hypot(vx, vz))) - st['lean']
+    nod = max(NOD_RANGE[0], min(NOD_RANGE[1], pitch / V.NOD_DEG))
+    j['nod'] = j.get('nod', 0.0) + nod * w
+
+
 # ---- the walk out (chat 12; Sam's brief row 16: "The robber finally stops and walks away during the final lines").
 # He stops after "That's crazy", lets the full bag down to his side (LOWER s), then walks out at an unhurried pace:
 # the kit's 'walk' gait (moves.gait: two steps a second, each foot planted on the floor and sliding back exactly as
@@ -319,7 +372,30 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
 # plan: from the fridge to just inside the door, out through it (he pushes the glass door open with his right hand;
 # the door swings out and its closer brings it back once he is clear), across the pavement, then left along the street
 # and out of sight past the shop front's end. Outside he is seen only through the glass (paint_with's `beyond`).
-WALK = [(1.45, 2.95), (1.75, 1.45), (1.75, -0.35), (3.3, -0.35)]   # plan points (x, depth)
+# chat 14 (Sam, 8 Dec: "He clips through the fridge and the door"): the hand-made path cut the fridge's front corner
+# (it headed for the door before he was past the fridge's end). The route is now PLANNED on the places file's own
+# floor plan (world.route: every piece's footprint, the door's opening, his half-width with the bag world.BODY_R
+# clear), from where he stands to just outside the door, then left along the street.
+OUTSIDE = (1.75, -0.35)            # just outside the door (its opening x 1.3 to 2.2), then along the street
+STREET_END = (3.3, -0.35)
+_WALK = []
+
+
+def walk_route():
+    if not _WALK:
+        import world
+        _WALK[:] = world.route(_setup()['D'], STAND['robber'][:2], OUTSIDE) + [STREET_END]
+    return _WALK
+
+
+def door_x():
+    """Where his route crosses the shop front's plane (x)."""
+    for (xa, da), (xb, db) in zip(walk_route(), walk_route()[1:]):
+        if (da - FRONT_D) * (db - FRONT_D) <= 0 and da != db:
+            return xa + (xb - xa) * (da - FRONT_D) / (da - db)
+    return OUTSIDE[0]
+
+
 WALK_V = 0.9                       # m/s: the 'walk' gait's own speed (2 steps a second x 0.45 m), so no sliding
 LOWER = 0.6                        # s: the bag comes down from in front of him to his side, then he sets off
 TURN = 0.45                        # s: each change of direction turned through (the drawing passes three-quarter)
@@ -339,9 +415,16 @@ def robber_walk(t):
     if t < t0:
         x, d, f = STAND['robber']
         return dict(x=x, d=d, facing=f, walk=None, lower=max(0.0, (t - T['crazy']) / LOWER))
-    s, el = (t - t0) * WALK_V, t - t0
     prev = STAND['robber'][2]
-    for (xa, da), (xb, db) in zip(WALK, WALK[1:]):
+    (xa, da), (xb, db) = walk_route()[:2]
+    first = math.degrees(math.atan2(xb - xa, -(db - da)))
+    if t < t0 + TURN:                              # chat 14 (the solid room: his first step went into the fridge's
+        x, d, _ = STAND['robber']                  # base as he turned while walking): he turns on the spot first
+        return dict(x=x, d=d, facing=_ang(prev, first, (t - t0) / TURN), walk=None, lower=1.0)
+    t0 += TURN
+    prev = first
+    s, el = (t - t0) * WALK_V, t - t0
+    for (xa, da), (xb, db) in zip(walk_route(), walk_route()[1:]):
         ln = math.hypot(xb - xa, db - da)
         f = math.degrees(math.atan2(xb - xa, -(db - da)))
         if s <= ln:
@@ -359,7 +442,7 @@ def door_open(t):
     clear of its swing the closer brings it back (1.2 s)."""
     if t < T['crazy']:
         return 0.0
-    bar = (DOOR_HINGE - WALK[1][0]) / DOOR_W
+    bar = (DOOR_HINGE - door_x()) / DOOR_W
     ang, clear = 0.0, None
     for k in range(int((t - T['crazy']) * 24) + 1):
         tt = T['crazy'] + k / 24.0
@@ -476,6 +559,9 @@ assert len(SHOTS) == 19, len(SHOTS)
 # beats (the board's key moments): "he's back", the robber at the fridge, "He's right there", he stops, he leaves
 T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there': LINES[25]['start'],
      'crazy': LINES[27]['end'], 'out': LINES[30]['start']}
+# Sam, 8 Dec: "I'd like that fridge to be at least 40% empty by the time he leaves. It's fine to imply that more was
+# taken whilst we are facing the other way": products go during camera A's shots while he grabs (coplifting_grab.OFF)
+_GR.plan_offscreen([(a, b) for n, a, b in SHOTS if SHOT_VIEW[n] == 'side_a' and a < T['crazy'] and b > T['grab']])
 SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
 for _n in ('15', '17', '19'):
     SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']

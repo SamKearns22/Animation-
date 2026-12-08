@@ -977,7 +977,10 @@ def logo(p, img, cam, a, t):
 LOAF_GONE = 1000       # chiller `gone`: one loaf out of a baguette basket (_basket), not the whole basket
 BACK_GONE = 2000       # chiller `gone`: the product standing behind the front one (BACK_GONE + its index)
 CHILLER_SHELVES = [  # (height of the shelf m, what stands on it)
-    (0.32, 'water'), (0.64, 'salad'), (0.96, 'baguette'), (1.28, 'sandwich'), (1.6, 'drink')]
+    (0.32, 'water'), (0.64, 'salad'), (0.96, 'baguette'), (1.28, 'sandwich'), (1.52, 'drink')]
+# (chat 14, Coplifting; Sam, 8 Dec: "The drink is a different shape to the item he picks up": the top shelf at 1.6 stood
+#  the 0.24 m bottles 5 cm up into the 2.05 m fridge's 0.26 m header canopy, so their tops were hidden and the shelf's
+#  drinks read short; at 1.52 their tops are 3 cm under it. The solid room (world.py THROUGH) checks it every frame.)
 DRINK_COLOURS = [(240, 130, 30), (60, 140, 210), (200, 40, 50), (90, 170, 70), (250, 210, 60), (160, 90, 170)]
 
 
@@ -1035,9 +1038,9 @@ def _chiller_focus(a, item):
 
 
 @kind('chiller', params={'body': 'c', 'inside': 'c', 'header': 'c', 'face': 's', 'gone': 'nums', 'seed': 'n',
-                         'bays': 'n', 'only': 's'},
+                         'bays': 'n', 'only': 's', 'deep': 'n'},
       defaults={'body': (52, 56, 64), 'inside': (226, 236, 242), 'header': GREGGS_BLUE, 'face': '+x', 'gone': (),
-                'bays': 2}, plan=True,
+                'bays': 2, 'deep': 2}, plan=True,
       items=lambda: sorted({k for _, k in CHILLER_SHELVES}), focus=_chiller_focus)
 def chiller(p, img, cam, a, t):
     """An open-front product fridge against a wall (x, depth: its footprint; z: floor to top; `face`: the way its open
@@ -1048,7 +1051,9 @@ def chiller(p, img, cam, a, t):
     pc = a['piece']
     z0, z1 = pc.z0, pc.z1
     gone = {int(g) for g in (a['gone'] or ())}
-    body = a['body']
+    if int(a.get('deep', 2)) == 1:                     # stocked one deep (Coplifting chat 14, Sam: "two drinks overlaid":
+        gone |= {s[5] + BACK_GONE for s in _chiller_slots(L, V) if s[4] != 'baguette'}   # one product per hand,
+    body = a['body']                                   # and a take still empties its slot to the pale back wall)
     # the inside back and the base
     F.poly(p, [(0, V, z0), (L, V, z0), (L, V, z1), (0, V, z1)], a['inside'], INK, 1.6)
     F.box3(p, 0, L, 0, V, z0, 0.22, body, 1.6, faces=('front', 'top', 'left', 'right'))

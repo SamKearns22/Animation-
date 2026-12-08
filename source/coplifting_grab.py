@@ -32,7 +32,11 @@ GRABS = [(46, 0.0), (33, 0.0), (1264, 8.0), (45, 0.0), (32, 0.0), (1263, 8.0), (
 WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 262, 47, 31, 20, 43, 34,
         BAG_LOAF + 254, 42, 30, BAG_LOAF + 253, 19, 41, 29, BAG_LOAF + 252, 22, 40, 28, BAG_LOAF + 261, 49, 36,
         BAG_LOAF + 260, 18, 39, 50, BAG_LOAF + 251, 48, 37, BAG_LOAF + 250, 51]   # front slots: each take empties one (taken)
-LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 14.0, 'water': 14.0}
+LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 6.0, 'water': 6.0}
+# (chat 14, the solid room: at 14 + LUNGE degrees his head went into the fridge's front for the low shelves; the knee
+#  dip does the lowering, the hips tip less)
+APPROACH = 0.17    # m: the reach passes this far in front of the product, at its height, before going in (chat 14)
+SPLIT = 0.6        # the share of the reach spent getting there
 # chat 11 (looked: at 38 degrees from the hips his head left the picture's left edge on the low shelf, and the folded
 # body read as a bent tube): the low shelf is reached by bending the KNEES. DIP: the body drops this much (person
 # units, 928 = his height to the soles; the feet stay on the floor, the knees bend: views' `bob`), on the same
@@ -81,13 +85,11 @@ def times(t0, t1):
 
 
 def taken(g):
-    """What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or
-    salad box comes out WITH the one standing behind it (both in his fist), so the slot empties to the fridge's pale
-    back wall. Taking the front one alone showed its twin behind: the eye saw no change. A loaf: that one loaf."""
-    if BAG_LOAF <= g < BACK_GONE:
-        return [g]
-    g = g - BACK_GONE if g >= BACK_GONE else g
-    return [g, g + BACK_GONE]
+    """What one grab takes off the shelf: ONE product (chat 14, Sam 8 Dec: "The drink he picks up is two drinks
+    overlaid on one another": chat 10 took the front one with its twin behind, both in his fist, so the slot emptied).
+    The fridge is now stocked one deep (its places line: deep 1), so the one product empties its slot to the pale back
+    wall and the eye sees it go. A loaf: that one loaf."""
+    return [g]
 
 
 def at(t, t0, t1):
@@ -95,6 +97,9 @@ def at(t, t0, t1):
     way (or None), u=seconds into it, fill=the bag, lean=degrees, jolt=0..1, bob=the knee dip in person units)."""
     starts = times(t0, t1)
     gone, held, cur, u, fill, lean, pushed, jolt, bob = [], None, None, 0.0, FILL0, 0.0, False, 0.0, 0.0
+    for tc, gs in OFF:                         # taken while camera A was on screen
+        if t >= tc:
+            gone += gs
     for i, s in enumerate(starts):
         g, ln = GRABS[i]
         if t < s:
@@ -191,8 +196,7 @@ def card_prop(g, under_palm=False, side='R'):
         if idx >= BAG_LOAF:                   # a wrapped loaf from the basket, lying across his hand
             f = _Flat(hx, foot, k)
             S._baguette(p, f, f, -0.17, 0.17, 0.0, 0.0, idx - BAG_LOAF + 100 * 0)
-        else:                                 # the pair from one slot: the one from behind a little up and back
-            S._card(p, kind_, hx - 6, foot - 8, k, idx + 7)
+        else:                                 # one product in his fist (chat 14: one per hand)
             S._card(p, kind_, hx, foot, k, idx)
     draw.side = side
     return draw
@@ -212,6 +216,8 @@ def plan_grabs(view='side_b'):
     import touching as TC
     keep, real = [], C._GR.chiller_gone
     t0, t1 = C.T['grab'], C.T['crazy']
+    off = list(OFF)
+    OFF[:] = []                                   # (planned afterwards from what he leaves: plan_offscreen)
     n = int((t1 - t0) // CYCLE)
 
     def look(stand, gone, tl):
@@ -221,7 +227,7 @@ def plan_grabs(view='side_b'):
         finally:
             C._GR.chiller_gone = real
 
-    for g in WANT:
+    for g in WANT + [x for x in _all_items() if x not in WANT]:
         if len(keep) >= n:
             break
         trial = keep + [(g, LEAN[kind_of(g)] + (BACK_LUNGE if g >= BACK_GONE else 0.0))]
@@ -231,6 +237,10 @@ def plan_grabs(view='side_b'):
             C.picture(ts + REACH + 0.01)
         except TC.TouchFault as e:
             print(f'  {g} ({kind_of(g)}): out of reach: {e}')
+            continue
+        why = _solid_faults(g, ts)                # chat 14: the solid room at the reach (Sam, 8 Dec: "He clips
+        if why:                                   # through the fridge right hand door to take a sandwich, and does
+            print(f'  {g} ({kind_of(g)}): {why}')  # not change where he is looking")
             continue
         tl = ts + YANK                            # his hand back over the bag, the product in his fist
         before = at(ts, t0, t1)['gone']           # the shelf just before this take
@@ -243,8 +253,67 @@ def plan_grabs(view='side_b'):
             continue
         print(f'  {g} ({kind_of(g)}): ok, {share:.0%} of its {int(own.sum())} dots show')
         keep = trial
+    OFF[:] = off
     GRABS[:] = keep                               # (no buttons check here: Sam, chat 10, "we moved him already ...
     return keep                                   # Right First Time and not implement useless checks")
+
+
+def _all_items():
+    """Every product in the fridge: each slot (one deep) and each basket loaf, nearest his reach first."""
+    import places_shop as S
+    out = []
+    for (u0, u1, v0, z, kind_, k) in S._chiller_slots(1.6, 0.5):
+        if kind_ == 'baguette':
+            out += [BAG_LOAF + k * 10 + j for j in range(len(S.LOAF_ROWS))]
+        else:
+            out.append(k)
+    return out
+
+
+def _solid_faults(g, ts):
+    """Why grab g (starting at ts) is refused by the solid room, or '': through the frames of the reach, the grip
+    and the yank, any part of him passing into the fridge (its posts, shelves, canopy); at the grip, his face (as
+    drawn) more than world.EYES_TAKE from the product."""
+    import coplifting as C
+    import world
+    for tt in (ts + REACH * 0.5, ts + REACH + 0.01, ts + GRIP, ts + (GRIP + YANK) / 2):
+        r, _, _ = world.measure(C, tt)
+        for who, part, thing, pen, _ in world.through(r):
+            if who == 'robber':
+                return f'refused: his {part} passes {pen * 100:.0f} cm into {thing} at {tt - ts:.2f} s into the grab'
+        if abs(tt - (ts + REACH + 0.01)) < 1e-6 and 'robber' in r.people:
+            P = r.people['robber']
+            ang = world.angle_to(P, world.hand_at(P, 'R'))
+            if ang is not None and ang > world.EYES_TAKE:
+                return f'refused: his face points {ang:.0f} degrees from it as his hand closes'
+    return ''
+
+
+# Products taken while camera A is on screen (Sam, 8 Dec: "I'd like that fridge to be at least 40% empty by the time
+# he leaves. It's fine to imply that more was taken whilst we are facing the other way"): [(time, [products])], set
+# by plan_offscreen() from the film's own cuts. Counted into `gone` from that time (the bag is already full by then).
+OFF = []
+EMPTY_AT_LEAST = 0.4
+
+
+def plan_offscreen(cuts, margin=4):
+    """cuts: [(start, end)] of camera-A shots while he grabs. Spreads enough products over them that at least
+    EMPTY_AT_LEAST of the fridge is gone when he leaves (plus `margin`), never one he grabs on screen, taken evenly
+    along every shelf so the emptying shows all over."""
+    import places_shop as S
+    every = _all_items()
+    mine = {g for g, _ in GRABS}
+    need = max(0, int(math.ceil(EMPTY_AT_LEAST * len(every))) + margin - len(GRABS))
+    pool = [g for g in every if g not in mine]
+    pick = pool[::max(1, len(pool) // max(1, need))][:need] if need else []
+    total = sum(b - a for a, b in cuts) or 1.0
+    OFF[:] = []
+    k = 0
+    for i, (a, b) in enumerate(cuts):
+        m = len(pick) - k if i == len(cuts) - 1 else int(round(len(pick) * (b - a) / total))
+        OFF.append((a + 0.1, pick[k:k + m]))
+        k += m
+    return OFF
 
 
 SHARE = 0.6                       # the part of a product's own picture that must show as it goes ("most": half is not)

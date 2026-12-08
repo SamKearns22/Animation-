@@ -37,7 +37,8 @@ sys.path.insert(0, HERE)
 
 TOL = 0.015            # m: a part passing into a panel by less is a touch (a hand resting on a counter)
 FLOOR = 0.06           # m: level panels this low are floors and ground: feet stand on them
-EYES = 50.0            # degrees: a face turned further than this from the hand that is reaching is not looking at it
+EYES = 70.0            # degrees: a face turned further than this from a hand reaching out is not looking at it (chat 14:
+#                        50 flagged his door push, a hand out at his side; taking a thing is held to EYES_TAKE)
 LOOK_FOR = 0.3         # s: ... for at least this long (a glance away mid-move is fine)
 REACH_FWD = 0.45       # a hand out in front of the shoulder by this share of the arm's length is reaching
 EYES_TAKE = 30.0       # degrees: as a hand closes on a thing, the face points within this of it (Sam, 8 Dec: "does
@@ -479,14 +480,15 @@ def _screen(r, p):
     return cen + p[0] * lens / p[2], hz - (p[1] - up) * lens / p[2]
 
 
-def _shows(items, frame, who, xy):
-    """Does the finished frame show this person's own paint at screen point xy (1080 x 1920)?"""
+def _shows(items, frame, who, xy, piece=False):
+    """Does the finished frame show this person's own paint at screen point xy (1080 x 1920)? (piece=True: who is a
+    places piece's owner name, and the question is whether ITS paint explains the pixel.)"""
     x, y = xy
     if not (0 <= x < frame.shape[1] and 0 <= y < frame.shape[0]):
         return False
     pix = frame[int(y), int(x)].astype(int)
     for it in items:
-        if it.get('owner') != who or it.get('kind') != 'person':
+        if it.get('owner') != who or (it.get('kind') == 'person') == piece:
             continue
         k = it['k']
         X, Y = int(x / k), int(y / k)
@@ -528,7 +530,9 @@ def seen_through(r, frame, items):
                 if u > 0.97 or (1 - u) * np.linalg.norm(p - eye) < 0.12:
                     continue                               # at the part itself (a hand on a surface)
                 if _inside(pl['pts'], n, eye + (p - eye) * u):
-                    hit.add(pl['owner'])
+                    if _shows(items, frame, pl['owner'], xy, piece=True):
+                        continue                           # the panel's own paint is there too (a dark hoodie behind a
+                    hit.add(pl['owner'])                   # dark door frame): the eye sees the frame, not him
                     out.append((who, s.part, pl['owner'] + _what(pl), xy))
     return out
 
@@ -566,7 +570,9 @@ def gaze(P):
         return None
     import views as views_c
     f = P.get('face') or {}
-    yaw = math.radians(float(f['head_yaw']) if 'head_yaw' in f else P['yaw'])
+    hy = float(f['head_yaw']) if 'head_yaw' in f else float(P['yaw'])
+    deg, left = views_c.snap(hy)                       # the head is DRAWN in five turns (front, three-quarter, side,
+    yaw = math.radians(-deg if left else deg)          # three-quarter back, back): the turn a viewer sees is the drawn one
     pitch = math.radians(P.get('lean', 0.0) + views_c.NOD_DEG * float(f.get('nod', 0.0)) + float(f.get('tip', 0.0)))
     g = np.array((math.sin(yaw) * math.cos(pitch), -math.sin(pitch), -math.cos(yaw) * math.cos(pitch)))
     return sol['head'].a, g
@@ -905,6 +911,152 @@ def _pictures(lines, film, out):
             box = (max(0, int(x) - 300), max(0, int(y) - 400), min(1080, int(x) + 300), min(1920, int(y) + 400))
             im = im.crop(box)
         im.convert('RGB').save(os.path.join(out, f'world-{i:02d}.jpg'), quality=85)
+
+
+# ---------------------------------------------------------------------------------------------- routes
+BODY_R = 0.32          # m: a walking person's half-width with arms swinging and a bag at the side, for routes
+STEP_GRID = 0.05       # m: the route planner's grid
+
+
+def floor_plan(D, below=1.9):
+    """[(name, x0, x1, d0, d1)]: every piece of the plan a walking body could hit (anything starting below `below` m),
+    as its footprint on the floor; the plan room's walls and a shop front's wall either side of its door as thin
+    strips. From the places file itself (every film drawn with the places kit), so no film lists its own."""
+    import places
+    seen, out = set(), []
+    for v in D['views'].values():
+        for it in v['items']:
+            raw, kind_ = it.get('raw') or {}, it['kind']
+            key = (kind_, tuple(sorted(raw.items())))
+            if key in seen or 'x' not in raw or 'depth' not in raw or kind_ in ('floor tiles', 'logo'):
+                continue
+            seen.add(key)
+            x0, x1 = places._range(raw['x'])
+            d0, d1 = places._range(raw['depth'])
+            z0 = places._range(raw.get('z', '0'))[0]
+            name = it.get('name') or kind_
+            if kind_ == 'plan room':
+                for wall, box in (('left', (x0, x0, d0, d1)), ('right', (x1, x1, d0, d1)), ('back', (x0, x1, d1, d1))):
+                    if raw.get(wall) == 'wall':
+                        out.append((f'the room\'s {wall} wall', *box))
+                continue
+            if z0 >= below:
+                continue
+            if 'door' in raw:                           # a wall with a door: the wall either side of the opening
+                a, b = (float(q) for q in raw['door'].split()[:2])
+                out += [(name, x0, a, d0, d1), (name, b, x1, d0, d1)]
+                continue
+            out.append((name, x0, x1, d0, d1))
+    return out
+
+
+def doors(D):
+    """[(x0, x1, depth)]: every door opening in the plan (a wall piece with `door a b` at one depth)."""
+    import places
+    out = []
+    for v in D['views'].values():
+        for it in v['items']:
+            raw = it.get('raw') or {}
+            if 'door' in raw and 'depth' in raw:
+                d0, d1 = places._range(raw['depth'])
+                a, b = (float(q) for q in raw['door'].split()[:2])
+                if abs(d1 - d0) < 1e-6 and (a, b, d0) not in out:
+                    out.append((a, b, d0))
+    return out
+
+
+DOOR_RUN = 0.45        # m: a doorway is walked through square and through its middle, from this far either side
+
+
+def route(D, start, goal, r=BODY_R, grid=STEP_GRID):
+    """As _route, but a doorway on the way is passed through its middle, square to the wall (people do; and a body
+    carrying a bag on one side then clears both posts): the walk is planned to the door's middle point this side,
+    straight through, and on from the far side."""
+    for a, b, d in doors(D):
+        if (start[1] - d) * (goal[1] - d) < 0:
+            m, sgn = (a + b) / 2, (1.0 if start[1] > d else -1.0)
+            p0, p1 = (m, d + sgn * DOOR_RUN), (m, d - sgn * DOOR_RUN)
+            return _route(D, start, p0, r, grid)[:-1] + [p0, p1] + _route(D, p1, goal, r, grid)[1:]
+    return _route(D, start, goal, r, grid)
+
+
+def _route(D, start, goal, r=BODY_R, grid=STEP_GRID):
+    """The shortest walk on the floor from start to goal (plan points (x, depth)) keeping r clear of every piece of the
+    plan (floor_plan): a grid search, then pulled straight between corners. A start or goal inside the clearance (he
+    stands close to a counter) is left by the straightest way out. Returns [(x, depth), ...] or raises ValueError when
+    no way exists (say so to Sam; never walk through)."""
+    import heapq
+    obs = floor_plan(D)
+    xs = [o[1] for o in obs] + [o[2] for o in obs] + [start[0], goal[0]]
+    ds = [o[3] for o in obs] + [o[4] for o in obs] + [start[1], goal[1]]
+    X0, D0 = min(xs) - 1.0, min(ds) - 1.0
+    nx, nd = int((max(xs) + 1.0 - X0) / grid) + 1, int((max(ds) + 1.0 - D0) / grid) + 1
+    gx, gd = np.meshgrid(X0 + np.arange(nx) * grid, D0 + np.arange(nd) * grid, indexing='ij')
+    clear = np.full((nx, nd), 9.0)
+    for _, x0, x1, d0, d1 in obs:
+        dx = np.maximum(np.maximum(x0 - gx, gx - x1), 0.0)
+        dd = np.maximum(np.maximum(d0 - gd, gd - d1), 0.0)
+        clear = np.minimum(clear, np.hypot(dx, dd))
+    cell = lambda p: (int(round((p[0] - X0) / grid)), int(round((p[1] - D0) / grid)))
+    s, g = cell(start), cell(goal)
+    free = clear >= r
+
+    def ok(a, b):                                       # a step from cell a to b: free, or climbing out of the tight
+        return free[b] or clear[b] > clear[a] + 1e-9    # spot round the start or goal
+    dist, prev, pq = {s: 0.0}, {}, [(0.0, 0.0, s)]
+    while pq:
+        _, c, a = heapq.heappop(pq)
+        if a == g:
+            break
+        if c > dist[a] + 1e-9:
+            continue
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                b = (a[0] + di, a[1] + dj)
+                if (di or dj) and 0 <= b[0] < nx and 0 <= b[1] < nd and (ok(a, b) or b == g):
+                    nc = c + math.hypot(di, dj) * grid + (0.0 if free[b] else grid * 4)
+                    if nc < dist.get(b, 1e18):
+                        dist[b], prev[b] = nc, a
+                        heapq.heappush(pq, (nc + math.hypot(b[0] - g[0], b[1] - g[1]) * grid, nc, b))
+    if g not in dist:
+        raise ValueError(f'no way on foot from {start} to {goal} keeping {r} m clear of the plan')
+    path = [g]
+    while path[-1] != s:
+        path.append(prev[path[-1]])
+    path.reverse()
+
+    def line_free(a, b):
+        n = max(abs(b[0] - a[0]), abs(b[1] - a[1])) * 2 + 1
+        for u in np.linspace(0, 1, int(n)):
+            q = (int(round(a[0] + (b[0] - a[0]) * u)), int(round(a[1] + (b[1] - a[1]) * u)))
+            if not free[q] and q not in (s, g) and clear[q] < min(clear[a], clear[b]) - 1e-9 or \
+                    (not free[q] and free[a] and free[b]):
+                return False
+        return True
+    pts, i = [path[0]], 0
+    while i < len(path) - 1:
+        j = len(path) - 1
+        while j > i + 1 and not line_free(path[i], path[j]):
+            j -= 1
+        pts.append(path[j])
+        i = j
+    out = [tuple(start)] + [(round(X0 + a * grid, 3), round(D0 + b * grid, 3)) for a, b in pts[1:-1]] + [tuple(goal)]
+    return out
+
+
+def route_clearance(D, pts, r=BODY_R):
+    """[(point, the piece it comes too near, how near m)] along a walk (every 5 cm): a check on any hand-made route."""
+    obs = floor_plan(D)
+    bad = []
+    for (xa, da), (xb, db) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(xb - xa, db - da) / 0.05))
+        for u in np.linspace(0, 1, n + 1):
+            x, d = xa + (xb - xa) * u, da + (db - da) * u
+            for nm, x0, x1, d0, d1 in obs:
+                c = math.hypot(max(x0 - x, x - x1, 0.0), max(d0 - d, d - d1, 0.0))
+                if c < r - 0.02:
+                    bad.append(((round(x, 2), round(d, 2)), nm, round(c, 2)))
+    return bad
 
 
 def stamp_lines(film, times, out=None):

@@ -27,7 +27,7 @@ floor tiles: x -2.4 to 2.4, z 2.998, depth 1.0 to 8.4, colour ceiling, joint 224
 shop front: x -2.4 to 2.4, z 0 to 3.0, depth 1.0, door 1.3 2.2, panes 4, seed 3 (the shop front)
 logo: x 0.2 to 1.7, z 2.62 to 2.94, depth 1.06, face +d (the Greggs sign over the window, inside)
 slats: x -2.4 to -2.4, z 0 to 3.0, depth 1.0 to 5.6, face +x (the wood slats on the seating wall)
-chiller: x 1.75 to 2.4, z 0 to 2.05, depth 2.0 to 3.6, face -x, bays 2, seed 4 (the product fridge)
+chiller: x 1.75 to 2.4, z 0 to 2.05, depth 2.0 to 3.6, face -x, bays 2, deep 1, seed 4 (the product fridge)
 cafe table: x -2.25 to -1.55, z 0 to 0.74, depth 1.7 to 2.4 (table by the window)
 cafe chair: x -2.1 to -1.7, z 0 to 0.88, depth 1.25 to 1.65, face +d (its chair, window side)
 cafe chair: x -2.1 to -1.7, z 0 to 0.88, depth 2.45 to 2.85, face -d (its chair, room side)
