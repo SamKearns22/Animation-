@@ -481,15 +481,16 @@ def pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
             continue
         if on:
             pt, depth = ctx.pic(b)
-            TC.reach(j, sd, placed, pt, 'fist', 'out' if away else 'down', depth)   # from behind the elbow shows out
+            TC.reach(j, sd, placed, pt, 'fist', 'down', depth)   # (arms drawn over the body with one outline: see the j['over'] below)
             touches.append((sd, pt, 'what her hand is on'))
         else:
             pa = _rest(sd) if a == 'rest' else ctx.body(a)
             pb = _rest(sd) if b == 'rest' else ctx.body(b)
             p = tuple(q + (r - q) * w for q, r in zip(pa, pb))
-            V.arm_to(j, sd, p, 'out' if away else 'down', 'fist')
+            V.arm_to(j, sd, p, 'down', 'fist')
         if away and j['wr' + sd][2] > j['sh' + sd][2] + 10:
-            j['behind'] = set(j.get('behind', set())) | {sd}     # reaching away from us: her back covers the arm
+            j['over'] = set(j.get('over', set())) | {sd}   # Sam, 8 Dec: shoulder and arm one flowing shape: drawn after the
+            #                                              body with limbs._fillet's one outline (DWP'd chat 8's join)
     hy = None
     if st['head']:
         hy = yaw + 70.0 * st['head']
