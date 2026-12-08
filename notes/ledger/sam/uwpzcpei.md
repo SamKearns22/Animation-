@@ -6,3 +6,7 @@ These three chats successfully built an ambitious animation movement in a way th
 ### 2026-12-08T21:09:12
 I essentially want this methodology, which was successful, to be extrapolated into a standard process, into a tool that any film can use to manage animation complexity.
 
+### 2026-12-08T21:10:06
+Do you agree that this will help us manage complex animations where people and objects are interacting, layering over each other, etc
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
