@@ -48,7 +48,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   (B1; `--says beard=stubble|full|grey` overrides; `beard: short C` in the people file). `people.colour_faults(FILM)` names skin, hair or beard far from
   the photo; put it right with the file's `skin:` / `beard: boxed C` lines.
 - Each stage's end: `ledger.py stage FILM NAME` also keeps that stage's steps (for comparing films later).
-- Bite: 24, 74, 1, 38, 8, 11. Tools: `ledger.py estimate`, `plan.py`, `catalogue.py`, `rough.py board` (then `sent --board`).
+- Bite: 24, 74, 1, 38, 8, 11, 102 (each NEW move row: its numbers plan, `moveplan.py`). Tools: `ledger.py estimate`, `plan.py`, `catalogue.py`, `rough.py board` (then `sent --board`).
 - **Reference photos and reporting (full network access since 12 Nov):** I send 2-3 when I have them; otherwise search
   once, slowly, 3 per place at most: **news pages and press photo galleries first** (Al Jazeera galleries, AP, Reuters,
   euronews, dpa, local papers), free libraries (Wikimedia, Geograph, Openverse, Pexels, Unsplash) only when the news
@@ -63,7 +63,8 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
-- Bite: 41, 89, 3, 28, 61, 83. Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
+- Bite: 41, 89, 3, 28, 61, 83, 102. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
+- Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
   shot's frame at phone size plus one 2x crop, marked `"glimpse": true`.
@@ -79,7 +80,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - Read: the notes printout `handover.py start --film` gives (Where things stand and the unticked notes; startup-fixes 3), not the file; then, for each note, ONE look at the code:
   `python3 source/page.py FILM show "note words"` (~40 numbered lines of the functions it touches). No greps or sed
   ranges on film files first; only if `show` misses, `page.py FILM find` or a second `show` in the thing's own words.
-- Bite: 30, 87, 89 (with 56, 76, 79 in it), 88. Tools: `critique.py where/before`, `final OUT --small --span T0 T1`.
+- Bite: 30, 87, 89 (with 56, 76, 79 in it), 88, 102 (a move note: fixed in the numbers plan, then every body part looked at where it changed). Tools: `critique.py where/before`, `final OUT --small --span T0 T1`.
 - A note about framing or staging (where people are, the camera, what is in frame): `staging.py restage FILM SHOTS
   --note N "words"`, then 2-3 numbered framings (`staging.py options`, one the script's camera line), Sam's number
   (`staging.py pick`), the shot as built on the board (`rough.py board FILM OUT.jpg --shots S`); a clip of that shot

@@ -1,0 +1,8 @@
+The solid room: coplifting 46.00-46.00 s, 1 frames at 1 a second
+  THROUGH: RAN on 1 frames of 1
+  SEEN: RAN on 1 frames of 1
+  ITEMS: RAN on 1 frames of 1
+  LOOK: RAN on 1 frames of 1
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 1 frames of 1
+  nothing found

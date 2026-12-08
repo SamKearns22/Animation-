@@ -91,6 +91,19 @@ METHODS = [
            "a touch it can't do yet is said to Sam plainly",
            'touching.py (Placed, spot, reach, check); figure.HAND grip', "a hand floating on Barlow's chest (Huang-derful 27)",
            'rule 98; kittests touching_lands_on_things, touching_lands_or_refuses'),
+    Method('moves', 'A new or complex move: reaching, taking, carrying, stepping, opening, moving through a set, '
+           'people and things passing in front of each other',
+           r'\bgrab|\breach|\btakes?\b|\bpicks? up|\bcarr(y|ies)|\bsteps?\b|\bwalks? (in|out|through|past|off)|'
+           r'\bopens?\b|\bdoor\b|\bshelf|\bshelves|\bfridge|\bbehind (him|her|them)|\bin front of|\bpasses\b',
+           'moves by numbers: the room as solids in metres; every target tried from every sensible standing spot by '
+           'the standard tests before drawing; only what passed is planned; arms and feet solved from where hands '
+           'and feet must be, feet pinned to the floor; checked every 12th of a second, finer only round a fault; '
+           'after any change every body part looked at',
+           'moveplan.py (sweep, judge_with, assign, timeline, arm_to, scan, record); world.py (THROUGH, SEEN, '
+           'LAYER, LOOK); stepup.py (feet)',
+           'moves posed by eye then fixed note by note (Coplifting robber, chats 7-13: through the fridge and door, '
+           'two drinks in one hand)',
+           'rule 102; kittests moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front'),
     Method('lying', 'Someone lying down, or seen from a high camera',
            r'\blying\b|\blies\b|\blay\b|on the floor|on the ground|\bcollapses?\b|from above',
            'the 3D body from the person\'s own design (face down, on the back, curled, slumped); a fall hands over to it '
