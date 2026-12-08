@@ -4,8 +4,8 @@ lists what must stay readable in KEEP_CLEAR [(name, box_at)], box_at(t) -> (x0, 
 frame (or None when not in view), and its Hook Text in HOOK = (text, {'y': .., 'x': .., 'until': .., 'centre': ..})
 with the same settings finish.py is given. preflight.py runs it; each fault names the time and the thing covered.
 Rule 75 (tool job, 11 Nov): a film with HOOK but no KEEP_CLEAR is refused, never skipped quietly (finish.py and
-pre-flight both call faults), and `plan_faults` is pre-flight's animatic gate: no animatic until the Hook Text is
-planned (HOOK and KEEP_CLEAR both written).
+pre-flight both call faults), and `plan_faults` is no longer a gate (Sam, 8 Dec: the Hook Text sometimes comes to him late in the project; no
+animatic waits for it). A film without HOOK just has no Hook Text card until Sam gives one.
 
     python3 source/hookcheck.py FILM
 """
@@ -30,17 +30,9 @@ def hook_box(text, y=880, x=None, centre=False, w=None, **_):
 
 
 def plan_faults(film):
-    """Rule 75: the Hook Text is planned at the first animatic: the film's HOOK (text and place) and KEEP_CLEAR
-    (what it must never cover; [] only if truly nothing). Returns what is missing (empty: planned)."""
-    out = []
-    if getattr(film, 'NO_HOOK', None):                  # Sam's own word, with the date, in the film's NO_HOOK
-        return out
-    if not hasattr(film, 'HOOK'):
-        out.append('rule 75: no Hook Text plan: write HOOK = (text, {"y": ...}) before the first animatic')
-    if not hasattr(film, 'KEEP_CLEAR'):
-        out.append('rule 75: no KEEP_CLEAR: list the faces, action and signs the Hook Text must not cover '
-                   '[(name, box_at)], so the Hook Text check can run')
-    return out
+    """Sam, 8 Dec: the Hook Text is NOT required for an animatic (it often comes to him later). Never a gate: always
+    empty. Once a film has a HOOK, faults() still checks it covers nothing important."""
+    return []
 
 
 def faults(film):
