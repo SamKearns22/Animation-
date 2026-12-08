@@ -181,7 +181,15 @@ def hook_suggested(sent):
 CHAT_LONG_RE = re.compile(r"\b(long|longer|lengthy)\s+(chats?|histor(y|ies)|conversations?)\b|"
                           r"\b(chats?|histor(y|ies)|conversations?)\s+(is|are|was|were|ran|runs?|gets?|got|grows?|grew|"
                           r"getting|growing)\s+(too\s+|so\s+|very\s+|quite\s+)?long\b|"
-                          r"\bhistory\s+(is\s+|has\s+)?(long|grown|growing)\b", re.I)
+                          r"\bhistory\s+(is\s+|has\s+)?(long|grown|growing)\b|"
+                          # Sam, 8 Dec: any wording of chat size as a cost or a fix (shorter/smaller/big chats, chat size,
+                          # chats ending at 300k, past the 200k limit, restarts costing)
+                          r"\b(shorter|smaller|big|bigger|large|larger|heavy|heavier)\s+(chats?|histor(y|ies)|conversations?)\b|"
+                          r"\b(chat|conversation|history)\s+(size|length)\b|"
+                          r"\bchats?\b.{0,40}\b\d{2,3}\s?k\b|"
+                          r"\b\d{2,3}\s?k\b.{0,25}\blimit\b|"
+                          r"\b(starting|restarting)\s+(each\s+|every\s+)?(new\s+)?chats?\b.{0,30}\bcosts?\b|"
+                          r"\bnew\s+chats?\b.{0,40}\bre-?(reads?|learns?|learning)\b", re.I)
 OWN_TOOL_RE = re.compile(r"\b(my|our|the)\s+(own\s+)?(handover|hand-over|chat[- ]handover)\s+tool\b.{0,60}"
                          r"\b(broken|failed|failing|not working|didn't work)\b", re.I)
 
