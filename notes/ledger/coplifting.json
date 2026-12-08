@@ -13911,62 +13911,79 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.08,
+   "cost": 0.35,
    "src": "estimate",
    "sid": "session_01GznaASp6EGy7gCUSEWGsHD",
-   "steps": 9,
-   "hist_k": 60,
+   "steps": 59,
+   "hist_k": 128,
    "kinds": {
-    "film-file search": 0.9,
-    "tool search": 7.5,
-    "app tools (chats, files sent)": 0.8,
-    "reading files outside the project (scratch, logs)": 0.5,
-    "start-up reading": 80.0,
-    "Claude's words (thinking and writing)": 8.5,
-    "messages and reminders": 1.8
+    "film-file search": 3.1,
+    "tool search": 14.4,
+    "page.py": 0.8,
+    "routine": 0.9,
+    "renders": 2.7,
+    "pictures": 2.7,
+    "app tools (chats, files sent)": 3.8,
+    "reading files outside the project (scratch, logs)": 0.1,
+    "reading kit code": 0.8,
+    "start-up reading": 36.1,
+    "Claude's words (thinking and writing)": 22.6,
+    "messages and reminders": 12.0
    },
    "calls": {
-    "film-file search": 1,
-    "tool search": 5,
+    "film-file search": 7,
+    "tool search": 25,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 2
+    "page.py": 1,
+    "routine": 2,
+    "renders": 5,
+    "pictures": 5,
+    "other": 6
    },
    "split": {
-    "usd": 0.3093,
-    "total": 0.3093,
+    "usd": 1.2669,
+    "total": 1.2669,
     "floor_k": 54,
     "blocks": {
-     "start-up floor": 85.2,
-     "Claude's words": 7.0,
-     "new writes": 7.0,
-     "carried history": 0.8
+     "start-up floor": 42.4,
+     "new writes": 23.2,
+     "Claude's words": 18.8,
+     "carried history": 15.5
     },
     "origins": {
-     "start-up floor": 85.2,
-     "Claude's words": 9.0,
-     "result: tool search": 3.0,
-     "messages and reminders": 1.9,
-     "result: other": 0.8,
-     "result: film-file search": 0.1
+     "start-up floor": 42.4,
+     "Claude's words": 26.6,
+     "messages and reminders": 14.1,
+     "result: tool search": 5.5,
+     "result: other": 4.4,
+     "result: pictures": 2.9,
+     "result: film-file search": 2.0,
+     "result: renders": 0.8,
+     "result: page.py": 0.8,
+     "result: routine": 0.5
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 85.2,
-     "commands": 6.1,
-     "thinking": 2.1,
-     "our hooks (start-up, checks after each step)": 1.8,
-     "reading notes": 1.3,
-     "reading guides": 1.0,
-     "app tools (chats, files sent)": 0.8,
-     "messages to Sam": 0.8,
-     "small shell commands (listing, moving, copying)": 0.4,
-     "start-up and handover tools": 0.2,
-     "running checks and tools": 0.1,
-     "git and saving": 0.1,
-     "background-job notices": 0.1
+     "start-up reading (rules, tools, first files)": 42.4,
+     "commands": 9.4,
+     "the app's notices and reminders": 7.8,
+     "thinking": 7.1,
+     "our hooks (start-up, checks after each step)": 5.4,
+     "writing code": 4.6,
+     "app tools (chats, files sent)": 4.3,
+     "looking at pictures": 2.9,
+     "messages to Sam": 2.6,
+     "reading notes": 2.1,
+     "writing notes": 2.0,
+     "start-up and handover tools": 1.6,
+     "small shell commands (listing, moving, copying)": 1.4,
+     "reading kit code": 1.4,
+     "running checks and tools": 1.3,
+     "helper and chat prompts": 0.9,
+     "background-job notices": 0.8,
+     "renders": 0.8,
+     "reading guides": 0.5,
+     "reading film code": 0.2,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -13978,21 +13995,28 @@
      [
       "guides/job-packs.md",
       0.6,
-      0.0026
+      0.0055
      ]
     ],
-    "base_pct": 14.2
+    "base_pct": 25.1
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 1
+     "before show": 3,
+     "miss": 4,
+     "after show": 0
     },
     "other": {
-     "film notes": 1,
+     "film notes": 4,
      "shared:branches.py": 1,
-     "guides": 2,
-     "other": 1
+     "guides": 3,
+     "other": 9,
+     "shared:preflight.py": 1,
+     "shared:film_engine.py": 1,
+     "shared:focus.py": 2,
+     "shared:people_parts.py": 2,
+     "shared:hair3d.py": 2
     },
     "ticked": 0,
     "edited film code": false,
@@ -14050,6 +14074,240 @@
       "sleep 100; cat /tmp/claude-0/-home-user-Animation-/d52f619d-4f91-5f1b-837b-6198f",
       "",
       391
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/d52f619d-4f91-5f1b-837b-6198feab33e8/tas",
+      "",
+      4266
+     ],
+     [
+      9,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py notes/coplifting.md notes/logs/overrides.log",
+      "Override",
+      "",
+      3167
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/coplifting.py source/data",
+      "redo\\|final OUT",
+      "",
+      276
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/coplifting.py source/data/coplifting-sets",
+      "sed -n 1000,1025p source/coplifting.py; ls source/data/coplifting-sets | head",
+      "",
+      1154
+     ],
+     [
+      13,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "redo\\|reuse",
+      "",
+      1169
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "notes/logs/overrides.log",
+      "git add notes/logs/overrides.log && git commit -qm \"Coplifting chat 19: override",
+      "",
+      266
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "git stash -q && git pull -q --no-rebase origin claude/create-claude-md-oe8z4g 2>",
+      "",
+      493
+     ],
+     [
+      19,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "handover check\\|handover.py",
+      "",
+      2027
+     ],
+     [
+      22,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -i 's/\\*\\*Chat 19 (8 Dec): animatic 3 SENT\\*\\* (animations\\/coplifting-anima",
+      "",
+      884
+     ],
+     [
+      23,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -i 's/\\*\\*Chat 19 (8 Dec): animatic 3 SENT\\*\\*/**Chat 19 (8 Dec): animatic 3",
+      "",
+      73
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -qm \"Coplifting chat 19: final notes and logs\" && git p",
+      "",
+      73
+     ],
+     [
+      29,
+      "film",
+      "miss",
+      "story/coplifting-people.txt source/focus.py",
+      "sed -n 1,12p story/coplifting-people.txt | cut -c1-600; sed -n 95,150p source/fo",
+      "",
+      3870
+     ],
+     [
+      30,
+      "film",
+      "miss",
+      "source/coplifting.py",
+      "focus\\|_head_yaw",
+      "",
+      428
+     ],
+     [
+      31,
+      "film",
+      "miss",
+      "source/coplifting.py notes/coplifting.md",
+      "manager",
+      "",
+      4003
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -30 import sys; sys.path.insert(0,'source') import c",
+      "",
+      130
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -30 import sys; sys.path.insert(0,'source') import c",
+      "",
+      31
+     ],
+     [
+      34,
+      "film",
+      "miss",
+      "source/coplifting.py",
+      "_head_yaw\\|hy = \\|yaw",
+      "",
+      1966
+     ],
+     [
+      40,
+      "other",
+      "shared:focus.py",
+      "source/focus.py source/views_d.py source/hair3d.py source/people.py",
+      "focus\\.\\|F.HAIR\\|\\.hair(",
+      "",
+      2121
+     ],
+     [
+      41,
+      "other",
+      "shared:focus.py",
+      "source/*.py source/focus.py",
+      "F\\.hair\\|\\.hair(\\|focus.*hair\\|hair.*focus",
+      "",
+      1352
+     ],
+     [
+      42,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/hair3d.py source/people.py source/views_d.py sourc",
+      "\\.hair\\b",
+      "",
+      469
+     ],
+     [
+      43,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "def solid_cut",
+      "",
+      2333
+     ],
+     [
+      44,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "def front_frame",
+      "",
+      2698
+     ],
+     [
+      45,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/people_parts.py source/focus.py source/*.py",
+      "focus.HAIR\\|F.HAIR\\|\\.HAIR",
+      "",
+      1712
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "/tmp/claude-0/s/386383567858/scratchpad/sign.png",
+      "",
+      31
+     ],
+     [
+      48,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/386383567858/scratchpad && python3 - <<'E' import re p='/tmp/c",
+      "",
+      31
+     ],
+     [
+      50,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "python3 - <<'E' p='notes/coplifting.md'; s=open(p).read() s=s.replace(\"- **(Done",
+      "",
+      73
      ]
     ]
    },
