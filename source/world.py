@@ -515,7 +515,7 @@ def seen_through(r, frame, items):
             xy = _screen(r, p)
             if xy is None or not _shows(items, frame, who, xy):
                 continue
-            hit = set()
+            hit, cross = set(), []
             for pl in r.plates:
                 if not pl['opaque'] or pl['glass'] or _is_floor(pl) or pl['owner'] in hit:
                     continue
@@ -532,10 +532,13 @@ def seen_through(r, frame, items):
                 if u > 0.97 or (1 - u) * np.linalg.norm(p - eye) < 0.12:
                     continue                               # at the part itself (a hand on a surface)
                 if _inside(pl['pts'], n, eye + (p - eye) * u):
-                    if _shows(items, frame, pl['owner'], xy, piece=True):
-                        continue                           # the panel's own paint is there too (a dark hoodie behind a
-                    hit.add(pl['owner'])                   # dark door frame): the eye sees the frame, not him
-                    out.append((who, s.part, pl['owner'] + _what(pl), xy))
+                    hit.add(pl['owner'])
+                    cross.append(pl)
+            # the paint of ANY solid thing between him and the lens there explains the dot (a dark hoodie behind a
+            # dark door frame: the eye sees the frame, not him; Coplifting chat 15: two posts stood in front of the
+            # robber outside, and the dot was the OTHER post's paint, so only asking the one tested was fooled)
+            if cross and not any(_shows(items, frame, o, xy, piece=True) for o in {q['owner'] for q in cross}):
+                out += [(who, s.part, pl['owner'] + _what(pl), xy) for pl in {q['owner']: q for q in cross}.values()]
     return out
 
 

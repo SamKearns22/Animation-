@@ -4,5 +4,4 @@ The solid room: coplifting 57.83-64.33 s, 27 frames at 12 a second
   ITEMS: DID NOT RUN (nobody carries a product in this span)
   LOOK: RAN on 4 frames of 27
   SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
-  63.83-63.83 s  SEEN     robber body shows though the product fridge's upright 4 cm wide, 0.00-2.05 m up stands between it and the camera  [world-01.jpg]
-  63.83-63.83 s  SEEN     robber body shows though the shop front's upright 8 cm wide, 0.02-2.51 m up stands between it and the camera  [world-02.jpg]
+  nothing found

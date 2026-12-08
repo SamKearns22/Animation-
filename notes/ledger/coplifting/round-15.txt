@@ -1,0 +1,30 @@
+== critique, round 15 pass 1 (2026-12-08): 6 fault(s), 0 can't tell
+-- look.md --
+1: Man in dark jacket looks down, carrying green bag by shop fridges; yellow-vest officer's back foreground.
+2: Same man reaches up to top shelf, bottle near face, green bag held; officer foreground.
+3: Man stands side-on, frowning, green bag in hand by fridges; officer's shoulder foreground.
+4: Man bends, grabs bread from shelf, head down, green bag hanging; officer foreground.
+5: Bearded policeman faces camera, calm; vest reads "POLICE"; shop sign "GREGGS" cut off; man far behind.
+6: Closer policeman, uneasy face, vest "POLICE", sign "GREGGS" cut off; small man with green bag behind.
+-- result.md --
+## Faults
+FAULT A1 P5 [6]: robber is a tiny figure standing far back inside the shop, not pushing through the glass door, and no door is shown. Panel 6 shows him in the same spot inside, not walking along the street outside through the window. Action in brief is not readable at phone size.
+FAULT A1 P1 [4]: salad box is not readable. Hand is low and the green bag is half hidden behind the officer's arm, so "takes a salad box" reads as bending or looking down. In panel 4 the sandwich is read only as bread/an unclear object.
+FAULT A1 P3 [1-2, 4]: robber's step sideways is not visible. He stands still, side-on, with the bag hanging at his side rather than held in front of him.
+FAULT M3 P6 [5]: the officer's face changes between 5 and 6: eyes, brows, mouth and head tilt are different and the face looks squeezed/off-model.
+FAULT M3 P1 [2-3]: robber changes size and screen position between panels 1, 2 and 3 within one shot (small and low in 1, larger and higher in 2-3). The bag's hand position also changes (hip in 2, low in 3).
+FAULT M1 P5 [6]: robber's position and size are near identical across two shots about 1.2 s apart, so no movement or exit is visible.
+
+## Checked
+1-6
+
+## Cold look
+look.md named a "man in a dark jacket", not a hoodie. It named the bread but not the salad box, and a bottle correctly. For 5 and 6 I read "man far behind", which matches what is drawn but not the brief (he should be exiting through a door and walking outside). I also called panel 6's expression "uneasy" where panel 5 is "calm"; that is the face inconsistency above.
+
+## Not on the list
+- Officer fills the foreground in all six panels and covers part of the robber and bag; suggested line: the action sits clear of foreground figures.
+- "GREGGS" sign is cut off by the officer's head in 5 and 6; suggested line: any sign shown reads in full.
+- A real brand name appears; suggested line: no real brand names unless the brief asks.
+- Robber's feet and legs are hidden or lost in 2-3; suggested line: standing people show feet on the floor.
+- Officer is not in the brief for these panels; suggested line: every figure in a panel is in the brief.
+

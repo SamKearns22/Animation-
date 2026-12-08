@@ -10632,6 +10632,23 @@
      "4-6 P14: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.",
      "1-6 P4: no references were supplied (the check sheet says \"no reference\"). A face crop beside each cast-sheet tile would show it."
     ]
+   },
+   {
+    "round": 15,
+    "pass": 1,
+    "stage": "moves",
+    "date": "2026-12-08",
+    "hunt": 1,
+    "faults": 6,
+    "cant_tell": 0,
+    "open": [
+     "6 A1 P5: robber is a tiny figure standing far back inside the shop, not pushing through the glass door, and no door is shown. Panel 6 shows him in the same spot",
+     "4 A1 P1: salad box is not readable. Hand is low and the green bag is half hidden behind the officer's arm, so \"takes a salad box\" reads as bending or looking do",
+     "1-2,4 A1 P3: robber's step sideways is not visible. He stands still, side-on, with the bag hanging at his side rather than held in front of him.",
+     "5 M3 P6: the officer's face changes between 5 and 6: eyes, brows, mouth and head tilt are different and the face looks squeezed/off-model.",
+     "2-3 M3 P1: robber changes size and screen position between panels 1, 2 and 3 within one shot (small and low in 1, larger and higher in 2-3). The bag's hand posi",
+     "6 M1 P5: robber's position and size are near identical across two shots about 1.2 s apart, so no movement or exit is visible."
+    ]
    }
   ],
   "lines": {
@@ -10644,7 +10661,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 12,
+    "faults": 14,
     "false": 0
    },
    "O3": {
@@ -10652,11 +10669,11 @@
     "false": 0
    },
    "A1": {
-    "faults": 7,
+    "faults": 10,
     "false": 0
    },
    "P3": {
-    "faults": 5,
+    "faults": 6,
     "false": 0
    },
    "O2": {
@@ -10688,7 +10705,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "S6": {
@@ -10744,7 +10761,7 @@
     "false": 1
    },
    "P6": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P10": {
@@ -10752,6 +10769,14 @@
     "false": 0
    },
    "A4": {
+    "faults": 1,
+    "false": 0
+   },
+   "M3": {
+    "faults": 2,
+    "false": 0
+   },
+   "M1": {
     "faults": 1,
     "false": 0
    }
