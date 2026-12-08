@@ -19,6 +19,7 @@ MAP
   stand_at(t), picture(t)  who stands where at t; the frame at t (the board draws it)
 """
 import math
+import numpy as np
 import os
 import sys
 
@@ -39,7 +40,10 @@ TITLE = ('COPLIFTING',)
 # 2.0 to 3.6). facing: 0 = towards camera A (out to the street), 180 = towards camera B (in to the counter),
 # 90 = towards +x (the fridge wall), -90 = towards -x (the seating wall).
 STAND = {
-    'manager': (0.42, 7.0, 0.0),       # behind the till, facing the officers
+    'manager': (0.42, 6.6, 0.0),       # behind the till, facing the officers (chat 13: acting list row 18 "hands on
+                                       # the counter": from 7.0 the counter top (back edge 6.3, 1.0 m high) was out
+                                       # of her reach, so one step in; x kept: further left she hid the employee's
+                                       # worktop, where she sets the tray down)
     'employee': (0.85, 7.55, 180.0),   # at coffee machine one, back to the shop floor, working (0.85, not 1.0:
                                        # her head clear of the app's buttons in camera A, x 900)
     'officer1': (0.05, 5.45, 180.0),   # at the counter, facing the manager (chat 10: camera B at their eye level and
@@ -106,7 +110,7 @@ def frame(view, stand=None, t=None):
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     L = PL.LevelCam.of(D, view)
-    actors, touch, work, beyond = [], None, None, []
+    actors, touch, work, beyond, hands = [], None, None, [], None
     for who, (x, d, facing) in stand.items():
         cx, cd = cam_xd(view, x, d)
         if cd < 0.4:
@@ -123,11 +127,17 @@ def frame(view, stand=None, t=None):
             sp, joints, touch = robber_pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         if who == 'employee' and t is not None:
             sp, joints, hy, work, first = _WK.pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
+        if who == 'manager' and t is not None and view == 'side_a':
+            joints, hands = manager_hands(view, L, sp, joints, x, d, sx, sole_y, k, turn_in(view, facing))
         h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
         box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
         drawn = (cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
                        hy=hy, who=who, first=first: ([f(im) for f in first], DRAWN.__setitem__(
                            who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j, head_yaw=hy))), box)
+        if who == 'manager' and hands:              # her hands lie ON the counter top: laid again over the case
+            actors.append(_hands_over(view, L, cam, sx, sole_y - 928 * k, k, sp, t, turn_in(view, facing), joints,
+                                      hy, hands))
+            hands = (hands, None)
         if d < FRONT_D and view == 'side_b':        # outside on the pavement: seen through the glass (chat 12)
             beyond.append(drawn[:2])
         else:
@@ -151,6 +161,11 @@ def frame(view, stand=None, t=None):
         placed.pts = DRAWN['robber']
         _TC.check_thing(placed, 'R', pt, who='the product he takes')
         GRAB_TOUCH[t] = (pt, placed)
+    if hands:                                       # her palms on the counter top (the same check)
+        placed, spots = hands[0]
+        placed.pts = DRAWN['manager']
+        for sd, pt in spots:
+            _TC.check_thing(placed, sd, pt, who='the counter top')
     if work:                                        # the employee's hands on what she holds (the same check)
         WORK_TOUCH[t] = []
         for sd, pt, what in work[1]:
@@ -159,6 +174,95 @@ def frame(view, stand=None, t=None):
             WORK_TOUCH[t].append((pt, work[0]))
     return img.convert('RGB')
 
+
+# The manager's hand on the counter (acting list row 18, "still, hands on the counter"; chat 13): her right hand flat on
+# the middle case's glass top (1.0 m, its back edge at depth 6.3) just left of the till's card reader (x 0.34; 0.28
+# touched its side). Her left hangs relaxed: on her left the counter is the till (on its base, behind its screen, the
+# hand showed only as a pale sliver: read as a thing on the till, looked at chat 13). Laid on the PICTURE
+# (touching.reach): the counter is 0.4 m nearer the lens than her body, so a place in her own units drew the hand
+# 60 px above it (hovering).
+COUNTER_HANDS = {'L': (0.25, 6.22, 1.0)}      # the kit's 'L' arm: our left (her right) as she faces us
+
+
+def manager_hands(view, L, sp, joints, x, d, sx, sole_y, k, yaw):
+    """(joints, (placed, [(side, picture point)])): her hands laid flat on the counter top."""
+    j = joints if joints is not None else _setup()["V"].standing(sp)
+    unit = 0.00152 * sp.get('height', 1.75) / 1.75
+    placed = _TC.Placed(sx, sole_y, k, yaw, lean=j.get('lean', 0.0), bob=j.get('bob', 0.0), name='the manager')
+    spots = []
+    for sd, (px, pd, pz) in COUNTER_HANDS.items():   # the kit's 'R' arm is on our right when she faces us
+        pt = L.p(*cam_xd(view, px, pd), pz)
+        _TC.reach(j, sd, placed, pt, 'palm', 'down', (d - pd) / unit)
+        spots.append((sd, pt))
+    return j, (placed, spots)
+
+
+def _hands_over(view, L, cam, sx, ny, k, sp, t, yaw, j, hy, hands):
+    """An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case
+    (painted far to near, the whole case is nearer the lens than her body; the hands rest on its top)."""
+    from PIL import ImageDraw
+    placed, spots = hands
+    edge = L.p(*cam_xd(view, COUNTER_HANDS['L'][0], 6.3), 1.035)[1]                                   # the back
+    # rail's top (the case's frame, 3.5 cm): above it she is behind nothing; below it her forearms lie over the rail
+
+    def draw(im):
+        layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        pts = _setup()['V'].person(layer, cam, sx, ny, k, sp, t or 0.0, yaw, j, head_yaw=hy)
+        placed.pts = pts
+        m = Image.new('L', im.size, 0)
+        dr = ImageDraw.Draw(m)
+        r = _TC.HAND_R * placed.sr * placed.k + 2.5           # the drawn hand and its ink line, no more (a wider cut
+        for sd, _ in spots:                                     # took a ring of her shirt from behind it)
+            (wx, wy), (ex, ey) = placed.point('wr' + sd), placed.point('el' + sd)
+            n = math.hypot(wx - ex, wy - ey) or 1.0                 # the drawn circle hand: 12 units past the wrist
+            hx, hy2 = wx + (wx - ex) / n * 12 * placed.sr * placed.k, wy + (wy - ey) / n * 12 * placed.sr * placed.k
+            dr.ellipse((hx - r, hy2 - r, hx + r, hy2 + r), fill=255)
+            hw = (_TC.SLEEVE + 1.0) * placed.sr * placed.k          # the forearm over the back rail, its own width
+            ux, uy = (ex - wx) / n, (ey - wy) / n
+            dr.polygon([(wx - uy * hw, wy + ux * hw), (wx + uy * hw, wy - ux * hw),
+                        (ex + uy * hw, ey - ux * hw), (ex - uy * hw, ey + ux * hw)], fill=255)
+        dr.rectangle((0, 0, im.size[0], int(edge)), fill=0)      # above the back edge she is behind nothing
+        # the till and its card reader stand nearer the lens than her forearm: where they are painted, they stay
+        xs = [L.p(*cam_xd(view, tx, td), tz) for tx in (0.3, 0.85) for td in (5.93, 6.3) for tz in (1.0, 1.3)]
+        box = tuple(int(v) for v in (min(p[0] for p in xs), min(p[1] for p in xs), max(p[0] for p in xs),
+                                     max(p[1] for p in xs)))
+        under = im.crop(box).convert('RGB')
+        till = Image.new('L', under.size, 0)
+        px_u, px_t = under.load(), till.load()
+        for yy in range(under.size[1]):
+            for xx in range(under.size[0]):
+                r_, g_, b_ = px_u[xx, yy]
+                if max(r_, g_, b_) < 80 and b_ - r_ < 15:            # dark grey, not her navy sleeve: the till
+                    px_t[xx, yy] = 255
+        m.paste(0, box, till)
+        part = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        part.paste(layer, (0, 0), m)
+        im.alpha_composite(part)
+    near = cam_xd(view, 0.2, FRONT_CASE_D - 0.05)[1]
+    return (near, draw, (0.0, 0.4, 0.9, 1.1, FRONT_CASE_D - 0.06, FRONT_CASE_D - 0.04))
+
+
+FRONT_CASE_D = 5.9                                  # the display cases' front (story/coplifting-places.txt)
+def face_box(who, t):
+    """The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
+    (rule 75's KEEP_CLEAR: the Hook Text must not cover a face)."""
+    view = SHOT_VIEW[shot_of(t)]
+    at = stand_at(t)
+    if who not in IN_VIEW[view] or who not in at:
+        return None
+    x, d, _ = at[who]
+    s = _setup()
+    L = s['PL'].LevelCam.of(s['D'], view)
+    cx, cd = cam_xd(view, x, d)
+    if cd < 0.4:
+        return None
+    h = s['P'][who].get('height', 1.75)
+    xa, ya = L.p(cx - 0.16, cd, h + 0.04)
+    xb, yb = L.p(cx + 0.16, cd, h - 0.3)
+    return (min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb))
+
+
+KEEP_CLEAR = [(f'{w} face', (lambda t, w=w: face_box(w, t))) for w in ('manager', 'officer1', 'officer2', 'robber')]
 
 WORK_TOUCH = {}                                     # t -> [(picture point, placed)] the employee's hands on things
 GRAB_TOUCH = {}                                     # t -> (picture point, placed) of each frame his hand is on a product
@@ -375,6 +479,10 @@ T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there'
 SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
 for _n in ('15', '17', '19'):
     SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
+# Rule 38: who must face the lens in each shot (posecheck's front-on check; a mark is a word of the drawn name): the
+# manager in camera A, both officers in camera B. The robber (side-on at the fridge, then walking out) and the
+# employee (her back to us, working) are not marked: their turn is the staging.
+SHOT_MARKS = {n: (['manager'] if v == 'side_a' else ['officer 1', 'officer 2']) for n, v in SHOT_VIEW.items()}
 DOOR = (1.75, 1.35, 0.0)          # just inside the door, facing out to the street
 
 
@@ -455,6 +563,27 @@ def word_at(n, words, k=1):
 TRACK = {w: sorted((ln['start'] + a, ln['start'] + b, sh) for ln in LINES if ln['who'] == c
                    for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])]))
          for c, w in WHO.items()}
+# Rule 74: each speaker's head tilts and nods on their own lines (headlife), from the STAND-IN syllables until Sam's
+# takes give the loudness (as patriots5.head_life); laid on the head by views (sp['head_life'], face_sp), on top of
+# the moves file's nods and shakes. Keyed by the script's speaker codes (LINES' 'who'), as pre-flight reads it.
+HEAD_LIFE = {}
+
+
+def head_life(code):
+    if code not in HEAD_LIFE:
+        import headlife
+        fps = headlife.FPS
+        env = np.zeros(int(DUR * fps) + 2)
+        for a, b, sh in TRACK.get(WHO[code], ()):
+            if sh != 'rest':
+                env[int(a * fps):int(b * fps) + 1] = 0.6
+        HEAD_LIFE[code] = headlife.HeadLife(env, 0.0, fps=fps, seed=53 + len(HEAD_LIFE))
+    return HEAD_LIFE[code]
+
+
+for _c in WHO:                       # filled at load, so the checks see it
+    head_life(_c)
+_CODE = {w: c for c, w in WHO.items()}
 BLINKS = {w: F.blinks(seed, 0.5, DUR, talking=True) for w, seed in
           (('manager', 23), ('officer1', 29), ('officer2', 31), ('employee', 37), ('robber', 41))}
 
@@ -467,6 +596,8 @@ def face_sp(shot, who, t, mood, shades=None):
     shape = mouths.at(TRACK.get(who, []), t)
     d['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     d['blink'] = F.blinking(t, BLINKS[who])
+    if who in _CODE:
+        d['head_life'] = HEAD_LIFE[_CODE[who]]
     return d
 
 

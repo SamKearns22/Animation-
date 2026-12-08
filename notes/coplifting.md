@@ -13,7 +13,9 @@
 - **Sam, chat 8 (07 Dec), on the end-of-chat check (handover.py end), word for word:** "Honestly you can probably get rid of that entire check function except for the films notes bit" **DONE chat 9:** `end` runs the film's-notes check only (every ask of Sam's carried in the notes); the other checks and their 12 kit tests are gone; it runs in 0.06 s.
 - **Sam, chat 9 (07 Dec), on the grab clip, word for word:** "he's leaning far too forward with his head and he's not actually taking the items that are there and removing them -- he reaches his hands in but the items don't change. You could move the police officers a little over to the right safely without interfering with the buttons. I think you should make a genuine effort to look at what you have made -- you have the tools to do so. It's no good to anyone to provide something that 'you haven't seen'. Open a chat for seeing, analysing and improving the robber part and a seperate one for producing an animatic of what we have so far." **Chat 10 (07 Dec) DONE, looked at (contact sheets, shelf crops): head lean (LUNGE 18 -> 4, MAX_BEND 42: upright now, a tip as he reaches); a take empties a whole slot (coplifting_grab.taken: the front one AND its twin behind, which hid every take); plan_grabs' seen test now looks after the yank, with him drawn; GRABS re-planned (20); the hoodie a faded black 50 48 52 (apart from the sleeve: seen); POLICE letters spaced by their own widths (people_work.word). Sam's chat 10 notes, word for word, all DONE: "The glass display area is too deep, too, let's bring the camera forward but also reduce the size of that top display surface area by 50%" (cases 0.8 -> 0.4 m, till moved on); "Camera up a little bit, eye level with police, closer to police, we shouldn't see the service-side of the counter" (B up 1.68 at 6.65); "Have cop 2 stand back two steps, so he's slightly behind his colleague" + "move cop 2 a tiny bit to the right" (officer2 -0.38, 4.9; officer1 0.05); "'Police' text has sloppy pagination"; "I will decide if it is too small for a phone" (no phone-size judging); "You don't need to run a check for the buttons as we moved him already. Please adapt to Right First Time and not implement useless checks" (appsafe out of plan_grabs). **Chat 11 (07 Dec) DONE, looked at:** seeing.py whereis + touching.glow on shot 17 (camera B's new place: his drawn box x 54-194, y 844-1358 at full size): at the end of a yank most slots show whole; the bag hides the low salads 21-22, his head and shoulder 36, 37, 51. plan_grabs now keeps a take only when SHARE (60%) of the product's OWN picture (its change in the empty room) shows with everyone drawn; GRABS re-planned (20; 21 dropped at 50%). Found while looking: frame(view, {}) drew everyone (now {} = the empty room). Seen and fixed: at the low salad shelf he folded 38 degrees and half his head left the picture's left edge; now he bends his KNEES (coplifting_grab DIP 190 units, views' bob; hips tip 14). Clip re-made, crop box on his new place: animations/coplifting-rehearsal-grab.mp4 (44.4-51.0 s, sent). Critique hunt 1 (source/data/critique/coplifting/r11-p1): phone-size lines are Sam's call; false alarms marked (officers face the lens: they talk to the manager; the crop's dark shape is officer 1); real ones for Sam's view: officer 1's arm hides the robber's legs, so the knee dip may read only as his head ducking; the bag hangs at hip height in the close-up. **Sam, chat 11 (07 Dec), word for word:** "'Contact sheet' a useless tool for me Personally as I need to see it in motion to make any judgement, delete from standard filmmaking practice" Then: "Not what I said. Sometimes images are useful. The contact sheet you sent was not and I don't need to see that particular thing." DONE: rulebook, Messages to me (no contact sheet sent to Sam or named as a step; other pictures as before). **Grab clip NOT sent (chat 11):** the clipping check (cover.py faults/_over, rule 99) says officer2's body is drawn over officer1's right arm (44.4 s, 23 of 27 frames, up to 182 px); seeing.py's layers show officer1's arm on top in 12,258 of 12,284 dots: both sleeves are black, so a colour match blames the wrong officer (a false alarm in the TOOL: fix it to read the recorded drawing order, then re-stamp: clipstamp.py check). Sent only if Sam types Override. Also seen at full size: at 46.75 s his hand on drink 44 cannot be seen (behind his head or the fridge post): find which, fix the drawing.
 - **Sam, chat 12 (08 Dec), word for word:** "Finish all essential elements that would get us to the stage of passing over to a rendering chat for Animatic 1" then "Let's get this wrapped up." **DONE chat 12, looked at:** (1) clipping check TOOL fix: cover.painted_first (two people, the far one painted wholly before the near one: not a fault; records carry `seq`, the paint order), kittest painted_first_not_over; cover._excused now also excuses a person seen THROUGH an opening against the room (was one way only). Grab clip re-stamped clean and SENT. (2) The 'hand on drink 44' fault was really: a carried product was painted over his fist (46.0, 46.85 s: the fist vanished, the product floated); now j['grip']/['wrap'] R while held (not while shoving into the bag), looked: fist over bottle and sandwich. (3) The walk out (coplifting.robber_walk/robber_leaving/door_open): bag lowered 0.6 s after "That's crazy", then moves.gait 'walk' at 0.9 m/s (its own speed: no sliding), bag heavy at his LEFT side (kit's 'back' drawing swaps sides: looked, fixed), turns through three-quarter, pushes the shop door OUT (places_shop shop front `open` < 0 now swings out), seen through the glass outside (shop front draws paint_with's `beyond` on its street layer, clipped), turns left along the pavement and out of sight past the front's end (64.4 s); the door shuts on its closer. Clip animations/coplifting-rehearsal-walkout.mp4 (57.8-64.4 s), clean, SENT. Critique hunt 1 (source/data/critique/coplifting/r12-p1): size lines are Sam's call; officers' mouths move because they speak in shot 19 (helper's brief said no words: false); arm shapes and stubble are the passed cast; real ones to look at if Sam agrees: at 61.0 s the open door's push bar crosses his hips (the leaf drawn over him as he passes), and outside (62.8 s) he may read as still inside, far down the shop. Movement monitor on the grab clip: 4 takes (45.08, 45.93, 47.63, 50.18 s) whose empty slot is mostly behind his body at that moment: Sam's call (phone size is his).
-- **Next (Build, before the render chat):** (a) the manager's hands on the counter (acting list row 18: "still, hands on the counter"; story/coplifting-moves.txt has no hand place for her: add a `place` on the counter top and `both: NAME at start` in her blocks, touching tool on the counter surface, look at it in camera A); (b) pre-flight refusals (`preflight.py coplifting OUT --text`): tick the 48 brief-checklist rows against the film; SHOT_MARKS; KEEP_CLEAR (faces in each camera); HEAD_LIFE stand-in from the stand-in syllables (copy patriots5.head_life: TRACK -> envelope -> headlife.HeadLife) until Sam's takes; (c) rule 11 warning: the rough sheet of new things (rough.py sheet) if pre-flight still asks. Then hand to the Checks and animatic chat (Sonnet): silent animatic 1 on stand-in timing, subtitles, sign-off, Hook Text blank unless Sam gives his (as Disgraced's first animatic). Sam's views on the grab, walk-out and glance clips still to come. Open: kittest arm_round_shoulders_rests_on_top fails here only for want of `soundfile` (not this film's).
+- **Done (chat 13, 08 Dec), looked at:** (a) the manager's hand on the counter (acting list row 18): from 7.0 the counter top (1.0 m, back edge 6.3) was out of her reach, so she stands one step in (STAND 0.42, 6.6; a little bigger in camera A); her right palm laid on the glass top by the PICTURE (coplifting.manager_hands: touching.reach + check_thing; a place in her own units hovered 60 px above, the counter being 0.4 m nearer the lens) and painted again over the case (_hands_over: the hand and the forearm below the back rail, the till and card reader kept in front). Her left hangs relaxed: on her left the counter is the till (a hand on its base showed only as a pale sliver, read as a thing; looked). Further left she hid the employee's worktop, so her x is kept. Elbows down (out read as hands on hips). Moves file: `code: manager_hands` in her 9 blocks. Sam HAS NOT SEEN the step in. (b) Pre-flight (--text): the 48 brief rows ticked (all 32 lines word for word against the film); SHOT_MARKS (manager in A, both officers in B; robber and employee turned by the staging); KEEP_CLEAR (coplifting.face_box: each face in its shot's camera); HEAD_LIFE stand-in from the stand-in syllables (coplifting.head_life, on views' sp['head_life'] via face_sp) until Sam's takes. Pre-flight now refuses ONLY for the Hook Text (Sam's). Rule 11 warning left: the rough sheet is a contact sheet (Sam: never send one).
+- **Sam, 08 Dec 08:24 (to the robber chat, 'Robber movement sequences testing', branch claude/beautiful-albattani-36zice), word for word:** "The robber stealing sequence and walk-out sequence have both come back riddled with error. It's time to test our new movement tool. Please look carefully at the robber's clips and report back on what the problems are." That chat is on it (running when chat 13 ended).
+- **Next (Checks and animatic, Sonnet):** FIRST merge claude/beautiful-albattani-36zice (`source/branches.py scan`) and read its lines here; if its robber fixes are not done, ask Sam one Y/N (animatic 1 now with the robber as he saw it, or wait for the fixes; pick: wait) and stop. Then: silent animatic 1 on stand-in timing, subtitles, sign-off. Hook Text: Sam's (asked chat 13); if he has not given it, the first animatic needs his typed Override for the Hook Text refusal only (never suggest one). Pre-flight in full, render, finish.py, look at it at phone size, send in the chat; offer the movement monitor and the every-frame watch in one line. Sam's views on the grab, walk-out and glance clips still to come. Tool fault seen chat 13: handover.py start printed STOP (model) for an Opus build chat while its own MODEL line said Opus builds first (the guard reads 'Sonnet' in the Next line); not fixed.
 - **The movement monitor (Sam's Y and Y, 7 Dec, chat modest-faraday; runs by itself after every clip and animatic):** for the robber chat: `python3 source/monitor.py coplifting 44.4 48.6` (about 2 min) gives the takes that do not show at phone size (today 3 of 5: 45.08 sandwich, 45.93 baguette, 48.48 baguette: each slot mostly behind his body) with before/after/glow/colour crops; on the version Sam saw it also caught the head lean (23 degrees, now 3-4). Beats: source/coplifting_monitor.py (reads the grab plan; change nothing there). Fix until the report says nothing, then send. Also (chat modest-faraday, 7 Dec): the monitor now runs by itself on rehearsal clips too (humancheck.Writer.finish), and knows the employee's work (cups at 1.4/2.5 s into each coffee, tray out 0.95 s into fetch, down 0.45 s into set): her tray put down at 16.26 s lands almost wholly behind her own body (a sliver under her elbow): looked at full size, real.
 - **Sam, chat 8 (07 Dec), on the full kit check:** "Look at kit tests at end of film unless it effects current film": so no `kittests.py --stale` now; run it when Coplifting is finished, or sooner only if a red test touches this film.
 - **Open rule requests:** none (the prop sheet request is now rule 100).
@@ -23,55 +25,55 @@
 ## The brief as a checklist (CLAUDE.md, 18 Oct): every detail of Sam's brief and notes, ticked before the first animatic
 | # | from the brief or a note (copied word for word) | done? |
 |---|------|------|
-| 1 | Title: Coplifting |  |
-| 2 | Real event: an epidemic of unchecked shoplifting on British high streets that the police struggle to control |  |
-| 3 | Joke: police attend reports of shoplifting at a Greggs and show a total inability to help |  |
-| 4 | Joke style: deadpan |  |
-| 5 | Greggs Assistant Manager: white, 45, straw-coloured straight hair, willowy, professional, exasperated but totally used to being robbed |  |
-| 6 | Greggs employee: 19, black, female, stressed in the background making coffees, taking trays out the holding oven, attending to her tasks |  |
-| 7 | Officer 1: male, thirties, white, a bit rotund and thick set. Evasive |  |
-| 8 | Officer 2: male, thirties, Middle Eastern, bearded. Also evasive |  |
-| 9 | Robber: male, fifties, pale skin, creased lines on his face (years on the street, alcohol), black hoodie, large bag for life, constantly scowling and mean looking |  |
-| 10 | Shot style: straight on from different sides of the Greggs counter |  |
-| 11 | Side A faces the manager and the background employee |  |
-| 12 | Side B faces the seating area, the cops, and the product fridge |  |
-| 13 | 180 automatically every time the relevant side speaks |  |
-| 14 | From 'Oh look, he's back': as we jump back to the cops, the robber grabs sandwiches, drink bottles, baguettes, salad boxes out of the product fridge and dumps them into a bag for life |  |
-| 15 | The police pay no notice |  |
-| 16 | The robber finally stops and walks away during the final lines |  |
-| 17 | Cop 1: Hey, we heard there was, uh, a robbery. |  |
-| 18 | M: Four hours ago. |  |
-| 19 | Cop 2: That’s nuts. |  |
-| 20 | Cop 1: Tell us about it. |  |
-| 21 | M: It’s the usual guy. |  |
-| 22 | Cop 1: What guy? |  |
-| 23 | Cop 2: Yeah, what guy? |  |
-| 24 | M: The one who does this every day. |  |
-| 25 | Cop 1: *quietly astounded* Every day? |  |
-| 26 | Cop 2: wow, that must…suck! |  |
-| 27 | M: Yeah. It does. |  |
-| 28 | Cop 1: Huge bummer. |  |
-| 29 | Cop 2: So what’s he look like. |  |
-| 30 | M: Same as last time I called you. Which was yesterday. |  |
-| 31 | Cop 1: Yesterday… |  |
-| 32 | Cop 2: No…I would recall that… |  |
-| 33 | M: and the day before. |  |
-| 34 | Cop 1: No way. |  |
-| 35 | M: Every day for months. *eyes drifting* Oh look, he’s back. |  |
-| 36 | Cop 2: You got any CCTV of this guy. |  |
-| 37 | M: So much. |  |
-| 38 | Cop 1: Damn, you should show that to someone. |  |
-| 39 | Cop 2: Could help. |  |
-| 40 | Cop 1: Help someone find him. |  |
-| 41 | Cop 2: Someone should definitely stop this guy. |  |
-| 42 | M: He’s right there. |  |
-| 43 | Cop 1: Like, right behind us? |  |
-| 44 | Cop 2: That’s crazy. |  |
-| 45 | Cop 1: So crazy. |  |
-| 46 | Cop 2: God, it is a scourge, you know. An absolute scourge. |  |
-| 47 | Cop 1: I hate that this is happening to you and I just want you to know that we think it…super sucks. |  |
-| 48 | Cop 2: Big sucks. |  |
-| 49 | Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" line (rule 8) |  |
+| 1 | Title: Coplifting | Y (chat 13): the film's TITLE, COPLIFTING |
+| 2 | Real event: an epidemic of unchecked shoplifting on British high streets that the police struggle to control | Y: the story (police can't stop a daily shoplifter); no caption claims a statistic |
+| 3 | Joke: police attend reports of shoplifting at a Greggs and show a total inability to help | Y: the script word for word; officers answer the report while the robber fills his bag behind them |
+| 4 | Joke style: deadpan | Y: every face from the 'slight' moods (bored, sincere, curious); no mugging |
+| 5 | Greggs Assistant Manager: white, 45, straw-coloured straight hair, willowy, professional, exasperated but totally used to being robbed | Y: the cast picture Sam passed (chat 3, "These are good"); her navy polo, badge; still at the counter, her right palm on it (chat 13) |
+| 6 | Greggs employee: 19, black, female, stressed in the background making coffees, taking trays out the holding oven, attending to her tasks | Y: her round behind the manager: coffee x4, the oven checks, tray out and set down (chat 8; Sam: "All good", head turn fixed chat 9) |
+| 7 | Officer 1: male, thirties, white, a bit rotund and thick set. Evasive | Y: the passed cast picture (chat 3) |
+| 8 | Officer 2: male, thirties, Middle Eastern, bearded. Also evasive | Y: the passed cast picture (chat 3) |
+| 9 | Robber: male, fifties, pale skin, creased lines on his face (years on the street, alcohol), black hoodie, large bag for life, constantly scowling and mean looking | Y: the passed cast picture (stubble added chat 3); faded black hoodie (chat 10), bag for life |
+| 10 | Shot style: straight on from different sides of the Greggs counter | Y: two locked cameras straight on, one each side of the counter (Sam locked 07 Dec) |
+| 11 | Side A faces the manager and the background employee | Y: camera A: the manager, the employee behind her |
+| 12 | Side B faces the seating area, the cops, and the product fridge | Y: camera B: the officers, the seating, the fridge (on the right wall, Sam 7 Dec) |
+| 13 | 180 automatically every time the relevant side speaks | Y: a cut every time the other side speaks (19 shots, built from the script) |
+| 14 | From 'Oh look, he's back': as we jump back to the cops, the robber grabs sandwiches, drink bottles, baguettes, salad boxes out of the product fridge and dumps them into a bag for life | Y: from "he's back" (shot 15 on) he takes sandwiches, bottles, baguettes and salad boxes into the bag (20 takes; grab clip sent) |
+| 15 | The police pay no notice | Y: the officers' eyes stay on the manager all through (focus keys); no look round |
+| 16 | The robber finally stops and walks away during the final lines | Y: he lowers the bag after "That's crazy" and walks out of the door during the last lines (walk-out clip sent) |
+| 17 | Cop 1: Hey, we heard there was, uh, a robbery. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 18 | M: Four hours ago. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 19 | Cop 2: That’s nuts. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 20 | Cop 1: Tell us about it. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 21 | M: It’s the usual guy. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 22 | Cop 1: What guy? | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 23 | Cop 2: Yeah, what guy? | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 24 | M: The one who does this every day. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 25 | Cop 1: *quietly astounded* Every day? | Y: word for word; 'quietly astounded': a small startle on "day", then curious (moves r25) |
+| 26 | Cop 2: wow, that must…suck! | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 27 | M: Yeah. It does. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 28 | Cop 1: Huge bummer. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 29 | Cop 2: So what’s he look like. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 30 | M: Same as last time I called you. Which was yesterday. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 31 | Cop 1: Yesterday… | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 32 | Cop 2: No…I would recall that… | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 33 | M: and the day before. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 34 | Cop 1: No way. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 35 | M: Every day for months. *eyes drifting* Oh look, he’s back. | Y: word for word; 'eyes drifting': her eyes slide off to the robber on "Oh" (moves r35) |
+| 36 | Cop 2: You got any CCTV of this guy. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 37 | M: So much. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 38 | Cop 1: Damn, you should show that to someone. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 39 | Cop 2: Could help. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 40 | Cop 1: Help someone find him. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 41 | Cop 2: Someone should definitely stop this guy. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 42 | M: He’s right there. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 43 | Cop 1: Like, right behind us? | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 44 | Cop 2: That’s crazy. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 45 | Cop 1: So crazy. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 46 | Cop 2: God, it is a scourge, you know. An absolute scourge. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 47 | Cop 1: I hate that this is happening to you and I just want you to know that we think it…super sucks. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 48 | Cop 2: Big sucks. | Y: in the film word for word (checked chat 13); stand-in timing until Sam records |
+| 49 | Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" line (rule 8) | Y: rehearsal clips sent: the employee's work, grab, glance, walk-out (chats 8-12) |
 
 ## Kit found at the start (the full rows: notes/archive/coplifting-notes.md; the methods below carry what to use)
 

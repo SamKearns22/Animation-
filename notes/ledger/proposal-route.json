@@ -30923,6 +30923,322 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-08",
+   "chat": "5ef054ea",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.19,
+   "src": "estimate",
+   "sid": "session_01GznaASmfsn5qYJJkfSZR92",
+   "steps": 27,
+   "hist_k": 80,
+   "kinds": {
+    "tool search": 32.0,
+    "app tools (chats, files sent)": 0.7,
+    "small shell commands (listing, moving, copying)": 0.9,
+    "start-up reading": 35.4,
+    "Claude's words (thinking and writing)": 28.2,
+    "messages and reminders": 2.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 23,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 3
+   },
+   "split": {
+    "usd": 0.7084,
+    "total": 0.7084,
+    "floor_k": 53,
+    "blocks": {
+     "start-up floor": 49.6,
+     "Claude's words": 29.2,
+     "new writes": 15.3,
+     "carried history": 5.9
+    },
+    "origins": {
+     "start-up floor": 49.6,
+     "Claude's words": 39.5,
+     "result: tool search": 6.3,
+     "messages and reminders": 4.0,
+     "result: other": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 49.6,
+     "writing code": 19.0,
+     "thinking": 9.8,
+     "commands": 9.1,
+     "reading notes": 3.4,
+     "our hooks (start-up, checks after each step)": 3.1,
+     "reading guides": 1.6,
+     "messages to Sam": 1.6,
+     "reading kit code": 1.0,
+     "background-job notices": 0.9,
+     "app tools (chats, files sent)": 0.5,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "running checks and tools": 0.1,
+     "the app's notices and reminders": 0.1,
+     "git and saving": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 53,
+    "work_step": 5,
+    "work_pct": 0.1,
+    "reads": [
+     [
+      "source/monitor.py",
+      2.1,
+      0.0131
+     ],
+     [
+      "guides/job-packs.md",
+      1.3,
+      0.0085
+     ],
+     [
+      "source/seeing.py",
+      0.4,
+      0.0023
+     ]
+    ],
+    "base_pct": 19.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 2,
+     "shared:monitor.py": 6,
+     "other": 13,
+     "shared:kittests.py": 1,
+     "shared:handover.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "tool job",
+      "",
+      378
+     ],
+     [
+      1,
+      "other",
+      "shared:monitor.py",
+      "guides/job-packs.md source/monitor.py source/seeing.py",
+      "frames\\|cache\\|def ",
+      "",
+      5320
+     ],
+     [
+      2,
+      "other",
+      "shared:monitor.py",
+      "source/monitor.py source/seeing.py",
+      "sed -n 701,720p source/monitor.py; sed -n 203,240p source/seeing.py",
+      "",
+      2886
+     ],
+     [
+      3,
+      "other",
+      "shared:monitor.py",
+      "source/monitor.py source/kittests.py notes/monitor",
+      "monitor",
+      "",
+      6999
+     ],
+     [
+      4,
+      "other",
+      "shared:monitor.py",
+      "source/monitor.py",
+      "python3 - <<'EOF' p='source/monitor.py' s=open(p).read() new=''' # ---- time est",
+      "",
+      683
+     ],
+     [
+      5,
+      "other",
+      "shared:monitor.py",
+      "source/monitor.py source/coplifting*.py",
+      "python3 - <<'EOF' p='source/monitor.py' s=open(p).read() a=\"\"\" word = _minutes(s",
+      "",
+      522
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "^Movement monitor: (about|under|took|no earlier)",
+      "",
+      267
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "monitor",
+      "",
+      13
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "../notes/monitor/timings.tsv",
+      "cat /tmp/claude-0/s/218311713179/scratchpad/acc.txt; cat ../notes/monitor/timing",
+      "",
+      1939
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "layers$",
+      "",
+      651
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "^def main",
+      "",
+      426
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "python3 kittests.py monitor_time_estimate 2>&1 | grep -B8 TypeError | head -20",
+      "",
+      194
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='kittests.py' s=open(p).read() i=s.index('def monitor_time_e",
+      "",
+      65
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "",
+      "if __name__ == '__main__'",
+      "",
+      91
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "",
+      "python3 - <<'EOF' p='kittests.py' s=open(p).read() t=''' @test def monitor_time_",
+      "",
+      78
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "layers$",
+      "",
+      400
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/monitor/timings.tsv",
+      "cat /tmp/claude-0/-home-user-Animation-/5ef054ea-5f14-5e8b-8444-501ac2eb709c/tas",
+      "",
+      1012
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "../notes/monitor/timings.tsv",
+      "^Movement monitor: (about|under|took|no earlier)",
+      "",
+      267
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "../notes/monitor/timings.tsv",
+      "python3 - <<'EOF' p='monitor.py' s=open(p).read() a=s[s.index(\" print(f'Movement",
+      "",
+      398
+     ],
+     [
+      22,
+      "other",
+      "shared:monitor.py",
+      "../notes/monitor/timings.tsv notes/monitor/timings.tsv source/monitor.py source/",
+      "sed -i '6d;4d' ../notes/monitor/timings.tsv && sed -i 's/^\\(.*\\)$/\\1/' ../notes/",
+      "",
+      208
+     ],
+     [
+      23,
+      "other",
+      "shared:kittests.py",
+      "notes/kittest-stamps.tsv source/kittests.py",
+      "git checkout -q notes/kittest-stamps.tsv; git fetch -q origin claude/create-clau",
+      "",
+      266
+     ],
+     [
+      24,
+      "other",
+      "guides",
+      "notes/kittest-stamps.tsv guides/film-quality-rules.md source/handover*.py",
+      "handover",
+      "",
+      2341
+     ],
+     [
+      25,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py end 2>&1 | tail -15",
+      "",
+      59
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

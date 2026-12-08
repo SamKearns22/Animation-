@@ -24,6 +24,8 @@ happen (FILM_monitor.monitor_beats, optional). From that it writes three picture
                                    stays changed; how much of the change his own body hides
                     touches        the hand's outline meets the thing's outline, without passing through it
                     appears / vanishes / moves   the named thing does so, visibly, at phone size
+  time .......... before every run one plain line says how long it will take (from notes/monitor/timings.tsv, every
+                  earlier run; a film with no record gets 2 sample frames timed first); after, the real time
   auto .......... after every clip and animatic: by itself ONLY on beats marked new=True not yet passed (Sam, 8 Dec);
                   everything else on Sam's ask (MONITOR=1)
   report ........ out/report.txt, out/sheet-*.jpg (overview), out/fault-NN.jpg (each fault: before, after, glow,
@@ -698,13 +700,144 @@ def analyse(case, beats=None):
     return rows
 
 
+# ---- time estimate (Sam, 8 Dec: "an accurate estimate of how long it will take to run on any particular job") ----
+TIMINGS = os.path.join(HERE, '..', 'notes', 'monitor', 'timings.tsv')
+TIMING_COLS = ('date', 'film', 't0', 't1', 'frames', 'draw_s', 'check_s', 'est_s')
+CHECK_PER_FRAME = 0.2                  # s: about 10 s of checking per 50 frames, until a film has its own record
+
+
+def _timings(path=None):
+    """Every earlier run as a dict; a missing or damaged line is skipped, never fatal."""
+    rows = []
+    try:
+        with open(path or TIMINGS) as fh:
+            for ln in fh.read().splitlines()[1:]:
+                v = ln.split('\t')
+                if len(v) >= 7:
+                    try:
+                        rows.append(dict(film=v[1], t0=float(v[2]), t1=float(v[3]), frames=int(v[4]),
+                                         draw=float(v[5]), check=float(v[6])))
+                    except ValueError:
+                        pass
+    except OSError:
+        pass
+    return rows
+
+
+def _record_timing(film, t0, t1, frames, draw_s, check_s, est_s, path=None):
+    path = path or TIMINGS
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    new = not os.path.exists(path)
+    with open(path, 'a') as fh:
+        if new:
+            fh.write('\t'.join(TIMING_COLS) + '\n')
+        fh.write('\t'.join([__import__('datetime').date.today().isoformat(), film, f'{t0:.2f}', f'{t1:.2f}',
+                            str(frames), f'{draw_s:.1f}', f'{check_s:.1f}',
+                            '' if est_s is None else f'{est_s:.0f}']) + '\n')
+
+
+def estimate(film, t0, t1, rows, drawn=False, sample=None):
+    """(seconds, number of earlier runs used, how). Drawing is the film's cost per frame, from earlier runs of the
+    same film (those overlapping this span first); checking is the same for every film. `drawn`: the frames
+    are already on disk, so only the checking is left. `sample`: seconds per frame measured just now."""
+    mine = [r for r in rows if r['film'] == film and r['frames'] > 0 and r['draw'] > 0]
+    fps = round(mine[-1]['frames'] / (mine[-1]['t1'] - mine[-1]['t0'])) if mine else 12
+    n = max(1, int(round((t1 - t0) * (fps or 12))))
+    allr = [r for r in rows if r['frames'] > 0 and r['check'] > 0]
+    chk = (sum(r['check'] for r in allr) / sum(r['frames'] for r in allr)) if allr else CHECK_PER_FRAME
+    if drawn:
+        return n * chk, len(mine), 'cached'
+    near = [r for r in mine if r['t0'] < t1 and r['t1'] > t0] or mine
+    if near:
+        per = sum(r['draw'] for r in near) / sum(r['frames'] for r in near)
+        return n * (per + chk), len(near), 'runs'
+    if sample:
+        return n * (sample + chk), 0, 'sample'
+    return None, 0, 'none'
+
+
+def _sample_cost(film, t0, t1, src=None):
+    """Seconds to draw one frame of this film in this span: one warm-up frame (loading the film's code), then one
+    timed frame from the middle of the span, both thrown away."""
+    import tempfile
+    import time
+    cwd = os.getcwd()
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            seeing.frames(src or HERE, film, t0, t0 + 0.09, os.path.join(d, 'a'))
+            mid = t0 + (t1 - t0) / 2
+            a = time.time()
+            m = seeing.frames(src or HERE, film, mid, mid + 0.09, os.path.join(d, 'b'))
+            return (time.time() - a) / max(1, len(m['times']))
+    finally:
+        os.chdir(cwd)
+
+
+def _minutes(s):
+    return 'under 1 minute' if s < 60 else f'about {max(1, round(s / 60))} minute' + ('' if round(s / 60) <= 1 else 's')
+
+
+def _mins_secs(s):
+    return f'{s:.0f} seconds' if s < 90 else f'{int(s // 60)} min {int(s % 60):02d} s'
+
+
+def say_estimate(film, t0, t1, drawn=False, src=None, path=None):
+    """Prints the one plain line before a run; returns the estimated seconds (None if it cannot say)."""
+    rows = _timings(path)
+    sample = None
+    sec, k, how = estimate(film, t0, t1, rows, drawn)
+    if how == 'none':
+        print(f'Movement monitor: no earlier run of {film}; timing 2 sample frames first ...', flush=True)
+        try:
+            sample = _sample_cost(film, t0, t1, src)
+        except Exception as e:      # an estimate must never stop the run
+            print(f'Movement monitor: could not time the sample ({type(e).__name__}); running without an estimate',
+                  flush=True)
+            return None
+        sec, k, how = estimate(film, t0, t1, rows, drawn, sample)
+    word = _minutes(sec) if sec >= 60 else f'about {max(5, round(sec / 5) * 5)} seconds'
+    src_say = {'runs': f'from {k} earlier run{"" if k == 1 else "s"}', 'sample': 'from 2 sample frames: no earlier run yet',
+               'cached': 'frames already drawn, checking only'}[how]
+    print(f'Movement monitor: {word} for {t0:.1f}-{t1:.1f} s of {film} ({src_say})', flush=True)
+    return sec
+
+
 def run(film, t0, t1, out=None, fresh=False, src=None):
     """src: a copy of source/ at an older commit (a replay of what Sam saw); its own film code gives the beats."""
+    import time
     out = os.path.abspath(out or os.path.join(HERE, 'data', 'monitor', film, f'{t0:.2f}-{t1:.2f}'))
-    if fresh or not os.path.exists(os.path.join(out, 'meta.json')):
+    drawn = not fresh and os.path.exists(os.path.join(out, 'meta.json'))
+    est = say_estimate(film, t0, t1, drawn, src)
+    t_draw = 0.0
+    if not drawn:
         cwd = os.getcwd()
+        a = time.time()
         seeing.frames(src or HERE, film, t0, t1, out)
+        t_draw = time.time() - a
         os.chdir(cwd)
+    t_chk = time.time()
+    try:
+        return _run_check(film, t0, t1, out, src)
+    finally:
+        t_chk = time.time() - t_chk
+        _finish(film, t0, t1, out, drawn, t_draw, t_chk, est)
+
+
+def _finish(film, t0, t1, out, drawn, t_draw, t_chk, est):
+    try:
+        with open(os.path.join(out, 'meta.json')) as fh:
+            n = len(json.load(fh)['times'])
+    except (OSError, ValueError, KeyError):
+        return
+    total = t_draw + t_chk
+    if est:
+        d = 100 * (total - est) / est
+        print(f'Movement monitor: took {_mins_secs(total)}, estimate was {_mins_secs(est)} ({d:+.0f}%)', flush=True)
+    if not drawn:                       # a cached run's drawing time is not the film's: record only real drawing
+        _record_timing(film, t0, t1, n, t_draw, t_chk, est)
+
+
+def _run_check(film, t0, t1, out, src):
     if src:                                      # the beats from the film as it was, this copy's monitor list
         import importlib.util
         sys.path.insert(0, os.path.abspath(src))
