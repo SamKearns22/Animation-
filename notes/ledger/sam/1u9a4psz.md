@@ -62,3 +62,8 @@ No
 N
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-08T13:56:37
+You don't understand. For every film, all characters are built with our best available tools and kits. I have tried to ensure that you drawing from archived and redundant methods impossible. 
+
+It shouldn't have to have been a thing you needed to 'switch on'.
+
