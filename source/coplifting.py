@@ -106,7 +106,7 @@ def frame(view, stand=None, t=None):
     img = B.canvas((255, 255, 255))
     cam = B.Cam(1.0, 540, 960)
     L = PL.LevelCam.of(D, view)
-    actors, touch, work = [], None, None
+    actors, touch, work, beyond = [], None, None, []
     for who, (x, d, facing) in stand.items():
         cx, cd = cam_xd(view, x, d)
         if cd < 0.4:
@@ -125,19 +125,27 @@ def frame(view, stand=None, t=None):
             sp, joints, hy, work, first = _WK.pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         h, half = sp.get('height', 1.75), (0.3 if sp.get('build') == 'stout' else 0.25)
         box = (x - half, x + half, 0.0, h, d - 0.15, d + 0.15)        # the person's room on the plan, for the order
-        actors.append((cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
+        drawn = (cd, lambda im, sx=sx, ny=sole_y - 928 * k, k=k, sp=sp, yaw=turn_in(view, facing), j=joints,
                        hy=hy, who=who, first=first: ([f(im) for f in first], DRAWN.__setitem__(
-                           who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j, head_yaw=hy))), box))
+                           who, V.person(im, cam, sx, ny, k, sp, t or 0.0, yaw, j, head_yaw=hy))), box)
+        if d < FRONT_D and view == 'side_b':        # outside on the pavement: seen through the glass (chat 12)
+            beyond.append(drawn[:2])
+        else:
+            actors.append(drawn)
     # a turned camera: every piece and person painted far to near by their distance from THIS lens (places.paint_with;
     # the back/mid/front layers go by plan depth, which says nothing on a turned camera)
     for v in D['views'].values():                    # the fridge empties as he takes (every view sees the same shelves)
         for it in v['items']:
             if it['kind'] == 'chiller':
                 it['raw']['gone'] = _GR.chiller_gone(_GR.at(t, T['grab'], T['crazy'])) if t is not None else ''
+    for v in D['views'].values():                    # the shop door: shut, or pushed open by him going out (chat 12)
+        for it in v['items']:
+            if it['kind'] == 'shop front':
+                it['raw']['open'] = str(round(door_open(t), 4)) if t is not None else '0'
     _WK.pieces(D, t)                                 # the oven's door and trays, the machine's cup, the cup stack
     if t is not None:
         actors += _WK.things(view, t)                # the cups she has set down, the tray on the worktop
-    PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'))
+    PL.paint_with(img, D, view, cam, 0.0, actors, layers=('back', 'mid', 'front'), beyond=beyond)
     if touch:                                       # his hand closed on the product: did it land on it? (touching
         placed, pt = touch                           # tool: a frame whose hand missed is not made)
         placed.pts = DRAWN['robber']
@@ -165,6 +173,8 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     V = _setup()['V']
     sp = dict(sp, **CAST.FACE['robber'])
     st = _GR.at(t, T['grab'], T['crazy'])
+    if t >= T['crazy']:
+        return sp, robber_leaving(sp, t, st, yaw), None
     j = CAST.pose(sp, st['fill'], 'L', yaw)
     if not T['grab'] <= t < T['crazy']:
         return sp, j, None
@@ -191,7 +201,133 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         V.arm_to(j, 'R', val, 'down', shape)
     if st['held'] is not None:                     # the product from the shelf to the bag: drawn before the bag,
         j['props'] = [_GR.card_prop(st['held'], st['pushed'])] + list(j['props'])   # whose front hides it going in
+        if not st['pushed']:                       # chat 12 (looked: 46.0 and 46.85 s): the product was painted over his
+            j['grip'], j['wrap'] = {'R'}, {'R'}    # fist, which vanished and the product floated: his fist goes over
+                                                   # its middle (the arm stays behind it; not while shoving it in,
+                                                   # where the bag's front must cover his hand)
     return sp, j, touch
+
+
+# ---- the walk out (chat 12; Sam's brief row 16: "The robber finally stops and walks away during the final lines").
+# He stops after "That's crazy", lets the full bag down to his side (LOWER s), then walks out at an unhurried pace:
+# the kit's 'walk' gait (moves.gait: two steps a second, each foot planted on the floor and sliding back exactly as
+# fast as he moves on, so no foot skates), the bag hanging heavy at his left side (its arm barely swings). Path on the
+# plan: from the fridge to just inside the door, out through it (he pushes the glass door open with his right hand;
+# the door swings out and its closer brings it back once he is clear), across the pavement, then left along the street
+# and out of sight past the shop front's end. Outside he is seen only through the glass (paint_with's `beyond`).
+WALK = [(1.45, 2.95), (1.75, 1.45), (1.75, -0.35), (3.3, -0.35)]   # plan points (x, depth)
+WALK_V = 0.9                       # m/s: the 'walk' gait's own speed (2 steps a second x 0.45 m), so no sliding
+LOWER = 0.6                        # s: the bag comes down from in front of him to his side, then he sets off
+TURN = 0.45                        # s: each change of direction turned through (the drawing passes three-quarter)
+FRONT_D = 1.0                      # the shop front's plane (story/coplifting-places.txt: depth 1.0, door x 1.3 to 2.2)
+DOOR_HINGE, DOOR_W = 2.2, 0.84
+
+
+def _ang(a, b, w):
+    d = (b - a + 180.0) % 360.0 - 180.0
+    return a + d * max(0.0, min(1.0, w))
+
+
+def robber_walk(t):
+    """Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down)
+    for t after "That's crazy"; gone=True once he is past the end of the shop front."""
+    t0 = T['crazy'] + LOWER
+    if t < t0:
+        x, d, f = STAND['robber']
+        return dict(x=x, d=d, facing=f, walk=None, lower=max(0.0, (t - T['crazy']) / LOWER))
+    s, el = (t - t0) * WALK_V, t - t0
+    prev = STAND['robber'][2]
+    for (xa, da), (xb, db) in zip(WALK, WALK[1:]):
+        ln = math.hypot(xb - xa, db - da)
+        f = math.degrees(math.atan2(xb - xa, -(db - da)))
+        if s <= ln:
+            w = s / ln
+            turned = _ang(prev, f, (s / WALK_V) / TURN)
+            return dict(x=xa + (xb - xa) * w, d=da + (db - da) * w, facing=turned, walk=el, lower=1.0)
+        s -= ln
+        prev = f
+    return dict(gone=True)
+
+
+def door_open(t):
+    """The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as he
+    walks through (the push bar crosses his path BAR of the way from the hinge), held at most 75 degrees; once he is
+    clear of its swing the closer brings it back (1.2 s)."""
+    if t < T['crazy']:
+        return 0.0
+    bar = (DOOR_HINGE - WALK[1][0]) / DOOR_W
+    ang, clear = 0.0, None
+    for k in range(int((t - T['crazy']) * 24) + 1):
+        tt = T['crazy'] + k / 24.0
+        w = robber_walk(tt)
+        if w.get('gone') or w['walk'] is None:
+            continue
+        if clear is None and ang > 0 and w['d'] < FRONT_D - 1.05:
+            clear = tt                             # his back is past the leaf's free edge
+        if clear is None:
+            palm_d = w['d'] - 0.5 * _push(w)
+            u = (FRONT_D - palm_d) / (DOOR_W * bar)
+            if u > 0:
+                ang = max(ang, min(75.0, math.degrees(math.asin(min(1.0, u)))))
+    if clear is not None:
+        ang *= 1.0 - _ease_c((t - clear) / 1.2)
+    return -ang / 90.0
+
+
+def _ease_c(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def _push(w):
+    """0..1: his right hand up on the door from 0.7 m before it till his body is through."""
+    if w.get('gone') or w['walk'] is None:
+        return 0.0
+    d = w['d']
+    return _ease_c((FRONT_D + 0.75 - d) / 0.35) * (1.0 - _ease_c((FRONT_D - 0.25 - d) / 0.3))
+
+
+def robber_leaving(sp, t, st, yaw):
+    """His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
+    with a small swing, the right hand pushing the door."""
+    import coplifting_cast as CAST
+    import moves as MV
+    V = _setup()['V']
+    w = robber_walk(t)
+    base = V.standing(sp)
+    if w.get('gone'):
+        return CAST.pose(sp, st['fill'], 'L', yaw)
+    if w['walk'] is None:                          # lowering the bag from in front of him to his side
+        j = CAST.pose(sp, st['fill'], 'L', yaw)
+        end = _GR.at(T['crazy'] - 1e-3, T['grab'], T['crazy'])
+        a, b = _GR.bag_hand(end), base['wrL']
+        e = _ease_c(w['lower'])
+        V.arm_to(j, 'L', tuple(q + (r - q) * e for q, r in zip(a, b)), 'down', 'fist')
+        return j
+    unit = 0.00152 * sp.get('height', 1.75) / 1.75
+    g = MV.GAITS['walk']
+    j = MV.gait(sp, w['walk'], 'walk', stride=WALK_V / g['sps'] / unit)
+    deg = V.snap(yaw)[0]
+    # his LEFT hand carries the bag; the kit's straight-back drawing is its front drawing turned round, so there its
+    # 'R' arm is his left (looked, chat 12: with 'L' the bag jumped to his right hand as the drawing went three-quarter
+    # back -> back)
+    bag, free = ('R', 'L') if V.VIEWS[deg] == 'back' else ('L', 'R')
+    gl, hang = j['wr' + bag], base['wr' + bag]     # the bag arm: hangs heavy, a third of the gait's swing
+    V.arm_to(j, bag, (hang[0] + (6.0 if bag == 'R' else -6.0), hang[1], hang[2] + (gl[2] - hang[2]) * 0.3),
+             'down', 'fist')
+    pw = _push(w)
+    if pw > 0:                                     # the free palm forward onto the door's push bar
+        r0 = j['wr' + free]
+        tgt = (60.0 if free == 'R' else -60.0, 380.0, 300.0)
+        V.arm_to(j, free, tuple(q + (r - q) * pw for q, r in zip(r0, tgt)), 'down', 'palm' if pw > 0.5 else 'fist')
+    j['props'] = list(j.get('props', [])) + [CAST.PW.bag_prop(st['fill'], bag, face=abs(math.sin(math.radians(yaw))))]
+    j['grip'] = set(j.get('grip', set())) | {bag}
+    j.setdefault('hand', {})[bag] = 'fist'
+    if V.VIEWS[deg] in ('back', 'three_back'):     # walking away: what reaches forward is behind his back
+        for sd in 'LR':
+            if j['wr' + sd][2] > j['sh' + sd][2] + 10:
+                j['behind'] = set(j.get('behind', set())) | {sd}
+    return j
 
 
 # ---- the script on stand-in times (about 2.6 words a second, 0.45 s between lines; Sam's takes replace them).
@@ -261,13 +397,12 @@ def stand_at(t):
     out = {w: STAND[w] for w in ('manager', 'officer1', 'officer2')}
     out['employee'] = employee_at(t)
     if t >= T['back']:
-        if t < T['crazy'] + 0.6:
+        if t < T['crazy']:
             out['robber'] = STAND['robber']
         else:
-            u = min(1.0, (t - T['crazy'] - 0.6) / 4.0)
-            (x0, d0, _), (x1, d1, f1) = STAND['robber'], DOOR
-            if u < 1.0:
-                out['robber'] = (x0 + (x1 - x0) * u, d0 + (d1 - d0) * u, f1)
+            w = robber_walk(t)                      # chat 12: his walk out (robber_walk), through the door
+            if not w.get('gone'):
+                out['robber'] = (w['x'], w['d'], w['facing'])
     return out
 
 

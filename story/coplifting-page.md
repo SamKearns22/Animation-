@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (395 lines)
+## coplifting.py (399 lines)
 - 25: HERE (data)
 - 32: FILM (data)
 - 33: NAME (data)
@@ -20,32 +20,32 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 155: WORK_TOUCH (data)
 - 156: GRAB_TOUCH (data)
 - 159: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
-- 199: _SCRIPT (data)
-- 221: DUR (data)
-- 224: SHOT_VIEW (data)
-- 225: SHOTS (data)
-- 237: T (data)
-- 239: SHOT_CAST (data)
-- 242: DOOR (data)
-- 247: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
-- 253: `shot_of` 
-- 257: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
-- 274: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 288: WHO (data)
-- 289: ROW0 (data)
-- 290: ACT_ID (data)
-- 291: ACT_SPAN (data)
-- 301: `act_of` 
-- 305: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
-- 320: TRACK (data)
-- 323: BLINKS (data)
-- 327: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
-- 338: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 346: DRAWN (data)
-- 347: _MOVES (data)
-- 350: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
-- 366: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
-- 380: `stills` 
+- 203: _SCRIPT (data)
+- 225: DUR (data)
+- 228: SHOT_VIEW (data)
+- 229: SHOTS (data)
+- 241: T (data)
+- 243: SHOT_CAST (data)
+- 246: DOOR (data)
+- 251: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 257: `shot_of` 
+- 261: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+- 278: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 292: WHO (data)
+- 293: ROW0 (data)
+- 294: ACT_ID (data)
+- 295: ACT_SPAN (data)
+- 305: `act_of` 
+- 309: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+- 324: TRACK (data)
+- 327: BLINKS (data)
+- 331: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+- 342: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 350: DRAWN (data)
+- 351: _MOVES (data)
+- 354: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+- 370: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+- 384: `stills` 
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)
@@ -58,34 +58,38 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 54: `draw` 
 - 59: `lineup` 
 
-## coplifting_grab.py (284 lines)
+## coplifting_grab.py (290 lines)
 - 22: HERE (data)
 - 29: GRABS (data)
 - 32: WANT (data)
 - 35: LEAN (data)
-- 36: BACK_LUNGE (data)
-- 37: MAX_BEND (data)
-- 38: LUNGE (data)
-- 43: CYCLE (data)
-- 46: BAG_HAND (data)
-- 47: ABOVE (data)
-- 48: INTO (data)
-- 49: BAG_SIDE (data)
-- 50: JOLT (data)
-- 53: `_ease` 
-- 58: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
-- 64: `kind_of` 
-- 72: `times` The start of each grab between t0 (he starts) and t1 (he stops).
-- 78: `taken` What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or
-- 88: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde
-- 114: `chiller_gone` 
-- 118: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
-- 137: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
-- 147: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
-- 166: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
-- 195: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
-- 244: SHARE (data)
-- 247: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
+- 40: DIP (data)
+- 41: BACK_LUNGE (data)
+- 42: MAX_BEND (data)
+- 43: LUNGE (data)
+- 48: CYCLE (data)
+- 51: BAG_HAND (data)
+- 52: ABOVE (data)
+- 53: INTO (data)
+- 54: BAG_SIDE (data)
+- 55: JOLT (data)
+- 58: `_ease` 
+- 63: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
+- 69: `kind_of` 
+- 77: `times` The start of each grab between t0 (he starts) and t1 (he stops).
+- 83: `taken` What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or
+- 93: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde
+- 120: `chiller_gone` 
+- 124: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
+- 143: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
+- 153: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
+- 172: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
+- 201: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
+- 250: SHARE (data)
+- 253: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
+
+## coplifting_monitor.py (17 lines)
+- 11: `monitor_beats` 
 
 ## coplifting_work.py (605 lines)
 - 28: HERE (data)
@@ -582,4 +586,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 404: both: belt start
 - 405: idle: roll shifts
 
-(The shared code this film uses, 372 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 374 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)

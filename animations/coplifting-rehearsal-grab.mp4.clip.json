@@ -30,9 +30,7 @@
   50.65,
   50.9
  ],
- "faults": [
-  "44.40 s (shot 17): officer2 body (1.70 m away) is drawn over officer1 armR (1.28 m, nearer): passes through it on screen (23 of 27 frames checked, up to 182 px)"
- ],
+ "faults": [],
  "untested": [],
- "sha1": "009673d4299963c4536bb58e0de1a485f8d141dc"
+ "sha1": "3fc1471f0dd26397358617ffbcc8ab3aa270ff4f"
 }
