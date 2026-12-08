@@ -43,6 +43,21 @@ def _git(root, *a, env=None, inp=None):
                           env={**os.environ, **(env or {})})
 
 
+def _clear_stale_locks(root):
+    """Remove git's lock files when no git job is running (a killed fetch leaves one). True if any went."""
+    ps = subprocess.run(['ps', '-eo', 'stat=,comm='], capture_output=True, text=True).stdout.splitlines()
+    if any(l.split()[1:2] == ['git'] and not l.split()[0].startswith('Z') for l in ps if l.split()):
+        return False                              # a git job really is running (a finished, uncollected one is 'Z')
+    gd = _git(root, 'rev-parse', '--absolute-git-dir').stdout.strip()
+    gone = False
+    for dp, _, fs in os.walk(gd):
+        for f in fs:
+            if f.endswith('.lock'):
+                os.remove(os.path.join(dp, f))
+                gone = True
+    return gone
+
+
 def fetch(cache, film, root=None, remote='origin'):
     """Into an empty cache: the film's kept frames from the online store. Returns how many pictures came."""
     root = root or ROOT
@@ -51,10 +66,19 @@ def fetch(cache, film, root=None, remote='origin'):
     have = sum(1 for f in os.listdir(cache) if f.endswith('.png')) if os.path.isdir(cache) else 0
     if have > 5:
         return 0
-    r = _git(root, 'fetch', '--depth', '1', remote, f'+refs/heads/{key(cache)}:refs/framestore/{os.path.basename(cache)}')
-    if r.returncode:
+    ref = f'+refs/heads/{key(cache)}:refs/framestore/{os.path.basename(cache)}'
+    there = _git(root, 'ls-remote', '--heads', remote, key(cache))
+    if there.returncode == 0 and not there.stdout.strip():
         print(f'kept frames: none online for {key(cache)} (all frames will be drawn)', flush=True)
         return 0
+    r = _git(root, 'fetch', '--depth', '1', remote, ref)
+    if r.returncode:                              # chat 17: a stale git lock made this fail and it read as "none online"
+        if _clear_stale_locks(root):
+            r = _git(root, 'fetch', '--depth', '1', remote, ref)
+    if r.returncode:
+        raise SystemExit(f'STOP: the online store has frames for {key(cache)} but they could not be fetched '
+                         f'({(r.stderr or "")[-200:].strip()}). Fix this first (a full redraw is about an hour); '
+                         'FRAMESTORE=0 skips the store on purpose.')
     os.makedirs(cache, exist_ok=True)
     arc = subprocess.run(['git', '-C', root, 'archive', f'refs/framestore/{os.path.basename(cache)}'],
                          capture_output=True)
