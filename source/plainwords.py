@@ -417,6 +417,29 @@ def main(argv):
         fs = faults(text)
         print(say(fs, 99) or 'plain: no faults')
         return 1 if fs else 0
+    if cmd == 'draft':
+        # Sam, 8 Dec: "you've identified a problem and left it existing". The Stop hook only speaks after Sam has seen a
+        # reply, so this runs BEFORE sending: the word check plus the message rules the hook cannot judge safely (they
+        # would false-alarm and make Sam read twice). Prints the text to send, byte for byte, only when it passes.
+        text = sys.stdin.read() if len(argv) < 2 or argv[1] == '-' else open(argv[1], encoding='utf-8').read()
+        fs = faults(text)
+        adv = []
+        lines = [l for l in text.splitlines() if l.strip()]
+        qs = [l for l in lines if '?' in l]
+        if qs and not any(re.match(r'\s*(\*\*)?Need', l) for l in lines):
+            adv.append('a question but no "Need:" line saying what is needed and Y/N or a number (CLAUDE.md, Messages to me)')
+        if len(qs) > 1 and not any(re.match(r'\s*\d+[.)]', l) for l in qs):
+            adv.append('several questions not numbered, my pick first')
+        if len(lines) > 30:
+            adv.append(f'{len(lines)} lines; about 10 unless Sam asked for more')
+        out = say(fs, 99) if fs else ''
+        if adv:
+            out += ('\n' if out else '') + 'rules: ' + '; '.join(adv)
+        if out:
+            print(out)
+            return 1
+        print('draft passes. Send this exactly, unchanged:\n---\n' + text.rstrip())
+        return 0
     if cmd == 'score':
         bad = 0
         for b, (want, fs) in score().items():

@@ -1342,3 +1342,22 @@ def prop_sheet_rule():
           and any('look' in g for g in gate_unlooked) and not gate_ready and not free)
     return ok, (f'refused without photo {refused}; gate without sheet {gate_no_sheet}; unlooked {gate_unlooked}; '
                 f'ready {gate_ready}; old kinds free {free}')
+
+
+@test
+def draft_check_before_sending():
+    """Sam, 8 Dec: rules were broken in every chat and the after-the-event check only spoke once he had read the reply.
+    `plainwords.py draft` runs before sending: it stops a chat-size blame, a question with no "Need:" line, and several
+    unnumbered questions, and prints a passing draft back to send unchanged."""
+    import subprocess
+    import sys as _s
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    def run(x):
+        r = subprocess.run([_s.executable, os.path.join(here, 'plainwords.py'), 'draft', '-'], input=x,
+                           capture_output=True, text=True)
+        return r.returncode, r.stdout
+    bad = [run('Shorter chats help.')[0], run('Which one? 1 or 2?')[0]]
+    good = run('Done: widened.\n\nNeed: Y or N to carry on?\n')
+    ok = all(b == 1 for b in bad) and good[0] == 0 and 'Send this exactly' in good[1]
+    return ok, f'blocked {bad}; clean draft returned {good[0]}'
