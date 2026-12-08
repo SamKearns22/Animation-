@@ -521,9 +521,9 @@ def _outline_of(m, x0, y0, big_frac=0.03, smooth=90):
     return out
 
 
-def front_frame(f, L, prof, widths):
-    """A TurnFace at 0 degrees laid exactly on the front head's frame (same middle, same top)."""
-    tf = TH.TurnFace(f.cx, f.top + 72, 0.0, L, prof, widths)
+def front_frame(f, L, prof, widths, yaw=0.0):
+    """A TurnFace at yaw degrees (0 = straight out) laid exactly on the front head's frame (same middle, same top)."""
+    tf = TH.TurnFace(f.cx, f.top + 72, yaw, L, prof, widths)
     tf.cx, tf.top = f.cx, f.top
     return tf
 

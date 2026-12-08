@@ -670,6 +670,9 @@ def solid_bob(img, p, f, L, sp, outl):
     bob3d.draw(img, p, tf, L, sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4), curve(outl, 4))
 
 
+HAIR_YAW_SIGN = 1.0
+
+
 def solid_cut(img, p, f, L, sp, outl, hair_f=None):
     """The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun):
     the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees."""
@@ -677,7 +680,9 @@ def solid_cut(img, p, f, L, sp, outl, hair_f=None):
     import people_turned as PT
     PT.register(sp)
     _, prof, widths = TH.PEOPLE[PT.look(sp)['key']].build(sp)
-    tf = hair3d.front_frame(hair_f or f, L, prof, widths)     # hair_f: the haircut turns with the head (focus.HAIR)
+    import focus as FO                                   # Sam 8 Dec, twice ("the hair slips when she turns her head"): the
+    fo, _, tn = FO.amounts(sp)                           # first fix only slid the flat shape 6%; the solid haircut now
+    tf = hair3d.front_frame(f, L, prof, widths, yaw=FO.HAIR_YAW * fo * tn * HAIR_YAW_SIGN)   # turns by the head's own angle
     hair3d.draw(img, p, tf, sp['kit_face']['cut'], sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
 
 
