@@ -24,15 +24,16 @@ happen (FILM_monitor.monitor_beats, optional). From that it writes three picture
                                    stays changed; how much of the change his own body hides
                     touches        the hand's outline meets the thing's outline, without passing through it
                     appears / vanishes / moves   the named thing does so, visibly, at phone size
-  auto .......... film_engine.render calls auto(film, span, dur) after every clip and animatic: runs by itself
+  auto .......... after every clip and animatic: by itself ONLY on beats marked new=True not yet passed (Sam, 8 Dec);
+                  everything else on Sam's ask (MONITOR=1)
   report ........ out/report.txt, out/sheet-*.jpg (overview), out/fault-NN.jpg (each fault: before, after, glow,
                   cropped at 2x); every line "T s  CHECK  what", plain words
 
     python3 source/monitor.py FILM T0 T1 [--out DIR] [--fresh] [--src OLD_SOURCE_COPY]   render (cached), check, draw
     python3 source/monitor.py again CASE_DIR                        check and draw an existing render again
 
-A film adds beats in source/FILM_monitor.py:
-    def monitor_beats(t0, t1): return [dict(t=45.2, who='robber', does='takes', hand='R', what='a drink', lean=8)]
+A film adds beats in source/FILM_monitor.py (new=True: a new or ambitious move, built for the first time):
+    def monitor_beats(t0, t1): return [dict(t=45.2, who='robber', does='takes', hand='R', what='a drink', new=True)]
 """
 import glob
 import json
@@ -731,12 +732,39 @@ def spans(film, dur, pad=0.6, join=1.5):
 
 
 _DONE = set()
+PASSED = os.path.join(os.path.dirname(HERE), 'notes', 'monitor')   # FILM-passed.tsv: new moves that came out clean
+
+
+def _key(b):
+    return f"{b['who']}|{b['does']}|{b.get('what', '')}|{b['t']:.2f}"
+
+
+def passed(film):
+    p = os.path.join(PASSED, f'{film}-passed.tsv')
+    return set(open(p).read().split('\n')) - {''} if os.path.exists(p) else set()
+
+
+def _mark_passed(film, beats, rows):
+    """A new move with no fault within 0.6 s for its person is passed: the monitor stops running on it by itself."""
+    ok = []
+    for b in beats:
+        hit = any(abs(r[0] - b['t']) <= 0.6 and (r[3].get('beat') is b or b['who'] in (r[3].get('who') or ''))
+                  for r in rows)
+        if not hit and not b.get('_off'):
+            ok.append(_key(b))
+    if ok:
+        os.makedirs(PASSED, exist_ok=True)
+        with open(os.path.join(PASSED, f'{film}-passed.tsv'), 'a') as fh:
+            fh.write('\n'.join(ok) + '\n')
+    return ok
 
 
 def auto(film, span, dur):
-    """Called by the film engine after every clip (span) and animatic (span None): a clip is watched whole; an
-    animatic, every stretch the film's beat list marks. Advice only; the report's path is printed for Claude to open
-    (the pictures, at phone size and full size where things meet) before anything is sent."""
+    """Called after every clip (span) and animatic (span None) by the film engine and by any film's own clip code
+    (humancheck.Writer.finish). Sam, 8 Dec: "I should manually ask for the tool to be used except in the case where
+    you are building a new or ambitious movement for the first time". So by itself it watches only the film's beats
+    marked new=True that have not yet come out clean (notes/monitor/FILM-passed.tsv); everything else only when Sam
+    asks (MONITOR=1 before the render, or `monitor.py FILM T0 T1`). Advice only; Claude opens the pictures first."""
     if not film:
         return
     if span:
@@ -744,13 +772,33 @@ def auto(film, span, dur):
         if (film, span) in _DONE:                 # the engine and the body check both ask: once is enough
             return
         _DONE.add((film, span))
-    todo = [span] if span else spans(film, dur)
-    if not todo:
-        print(f'movement monitor: {film} has no beat list (source/{film}_monitor.py), so only clips are watched; '
-              'add its complicated moments', flush=True)
-        return
+    asked = os.environ.get('MONITOR') == '1'
+    if asked:
+        todo = [span] if span else spans(film, dur)
+    else:
+        done = passed(film)
+        fresh = [b for b in beats_for(film, span[0] if span else 0.0, span[1] if span else (dur or 9999.0))
+                 if b.get('new') and _key(b) not in done]
+        if not fresh:
+            print(f'movement monitor: not run here (no new or ambitious move still to pass); Sam can ask for it '
+                  '(MONITOR=1)', flush=True)
+            return
+        todo = []
+        for t in sorted(b['t'] for b in fresh):
+            a, z = max(0.0, t - 0.6), t + 0.6
+            if span:
+                a, z = max(a, span[0]), min(z, span[1])
+            if todo and a - todo[-1][1] < 1.5:
+                todo[-1][1] = z
+            else:
+                todo.append([a, z])
     for t0, t1 in todo:
         rows = run(film, round(t0, 2), round(t1, 2), fresh=True)
+        if not asked:
+            inside = [b for b in fresh if t0 <= b['t'] < t1]
+            n = len(_mark_passed(film, inside, rows))
+            print(f'movement monitor: {n} of {len(inside)} new moves came out clean (they will not be watched by '
+                  'themselves again)', flush=True)
         print(f"movement monitor: {len(rows)} to look at in {t0:.2f}-{t1:.2f} s; open "
               f"source/data/monitor/{film}/{t0:.2f}-{t1:.2f}/monitor/ before sending", flush=True)
 
