@@ -49,3 +49,6 @@ Are these fixed or not fixed?
 
 Why aren't they one flowing body?
 
+### 2026-12-08T13:50:46
+I'm certain you already know how to draw a combined human body from behind.
+
