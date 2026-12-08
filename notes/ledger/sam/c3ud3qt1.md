@@ -16,3 +16,7 @@ I don't see a plan for fixing the fact that you ignored an important part of the
 ### 2026-12-08T19:24:24
 Override
 
+### 2026-12-08T20:36:39
+The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly. 
+What are the factors that made this so successful and how can we implement it for all animation going forward?
+
