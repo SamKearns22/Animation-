@@ -38,3 +38,6 @@ The manager’s hair doesn’t turn with her head. Also, she looks in the wrong 
 
 There are numerous arm positioning deformities with the background employee.
 
+### 2026-12-08T13:41:43
+Y. I don't need animatic 2 until all notes are fixed.
+
