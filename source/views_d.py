@@ -556,9 +556,18 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     behind -= set(j.get('over', ()))
     if view in ('back', 'three_back'):            # hands in front of him: hidden by his back (Sam); three-quarter back
         behind |= {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10   # too (Job G: palms together
-                   and (view == 'three_back' or abs(j2['wr' + sd][0]) < abs(j2['sh' + sd][0]) * 0.75)
-                   and j2['wr' + sd][1] > j2['sh' + sd][1]}    # a hand raised past the shoulder (into an oven) shows
-        #  beside the head, so the arm is drawn after the back, one outline (Coplifting chat 15, Sam 8 Dec)
+                   and (view == 'three_back' or abs(j2['wr' + sd][0]) < abs(j2['sh' + sd][0]) * 0.75)}
+    # Coplifting chat 15 (Sam, 8 Dec: a line across her shoulder, then "what is this": a forearm drawn across her
+    # back): a hand reaching in front of her and raised past the shoulder (into an oven) from behind. The arm is drawn
+    # AFTER the back, joined at the shoulder with one outline, and then her back covers every part of it lying over
+    # her body away from the shoulder (the forearm and hand are in front of her, so hidden): _cover_far_arm
+    tucked = set()
+    if view == 'back' and sp.get('one_line'):
+        tucked = {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10
+                  and (sd not in behind or j2['wr' + sd][1] < j2['sh' + sd][1] + 40)}
+        behind -= tucked
+        j = dict(j)
+        j['over'] = set(j.get('over', ())) | tucked
         #  showed a hand on his back). A hanging arm (the hand out beside the hips, not in front of the body) is not
         #  hidden: drawn after the back, so it joins the shoulder with one outline as from the front (Sam, GTA chat 9:
         #  "a line bisecting his arm and shoulder" from the back: the back's outline was drawn over the arm)
@@ -705,7 +714,10 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     keep = _neck_keep(img, p, j2) if over else None
     for sd in arms_far:
         if sd not in behind and sd not in lap_arms:
+            was = np.asarray(img).copy() if sd in tucked else None
             arm(p, j2, sd, sp)
+            if was is not None:
+                _cover_far_arm(img, p, j2, sd, sp, was)
     if keep is not None:
         _neck_restore(img, keep, sp, p)
     if any(getattr(d, 'held', False) for d in j.get('props', [])) and not j.get('grip'):
@@ -904,6 +916,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
             j2['_drawn'].setdefault('over_head', []).append(sd)
     for draw in j.get('face_props', []):
         draw(p, j2)
+    if sp.get('one_line') and view in ('back', 'three_back'):   # last: after the arms, the neck's guard, the head
+        for sd in 'LR':                                         # and any arm laid over it
+            _shoulder_specks(img, p, j2, sd, sp)
     return j2
 
 
@@ -1081,6 +1096,57 @@ def _neck_keep(img, p, j2):
     if x1 <= x0 or y1 <= y0:
         return None
     return (x0, y0, x1, y1, c, r, np.asarray(img.crop((x0, y0, x1, y1))).copy())
+
+
+def _shoulder_specks(img, p, j2, sd, sp):
+    """Coplifting chat 15: the body's old shoulder line, half covered by the join, left a faint DOTTED line across
+    the sleeve. Round the shoulder joint, a dot unlike the sleeve with nearly all its neighbours sleeve is painted
+    in the sleeve's colour (a real line has its own dots beside it, so it stays)."""
+    from PIL import Image as _I
+    sx, sy = p.cam.P(*j2['sh' + sd][:2])
+    r = int(p.cam.S(sp.get('arm_w', 30) * 3.0))
+    W, H = img.size
+    x0, y0, x1, y1 = max(0, int(sx) - r), max(0, int(sy) - r), min(W, int(sx) + r), min(H, int(sy) + r)
+    if x1 - x0 < 3 or y1 - y0 < 3:
+        return
+    a = np.asarray(img.crop((x0, y0, x1, y1))).copy()
+    cloth = np.array(sp.get('sleeve', sp.get('jacket', (0, 0, 0))))[:3]
+    near = np.abs(a[..., :3].astype(int) - cloth).sum(-1)
+    is_cloth = near < 24
+    n = np.zeros(is_cloth.shape, int)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dx or dy:
+                n += np.roll(np.roll(is_cloth, dy, 0), dx, 1)
+    speck = ~is_cloth & (near < 200) & (n >= 6)
+    speck[[0, -1], :] = False
+    speck[:, [0, -1]] = False
+    if speck.any():
+        a[speck, :3] = cloth
+        img.paste(_I.fromarray(a), (x0, y0))
+
+
+def _cover_far_arm(img, p, j2, sd, sp, snap):
+    """Her back covers an arm reaching in front of her (seen from behind): every pixel the arm changed inside her
+    body's outline is put back, except round the shoulder joint, where the arm joins the body in one outline."""
+    import limbs
+    from PIL import Image as _I, ImageDraw as _D
+    body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+    if body is None:
+        return
+    W, H = img.size
+    m = _I.new('L', (W, H), 0)
+    _D.Draw(m).polygon([tuple(q) for q in body], fill=255)
+    inside = np.asarray(m) > 0
+    sx, sy = p.cam.P(*j2['sh' + sd][:2])
+    r = p.cam.S(sp.get('arm_w', 30) * 1.6)
+    yy, xx = np.mgrid[0:H, 0:W]
+    away = (xx - sx) ** 2 + (yy - sy) ** 2 > r * r
+    now = np.asarray(img).copy()
+    back = inside & away & (np.abs(now.astype(int) - snap.astype(int)).sum(-1) > 0)
+    if back.any():
+        now[back] = snap[back]
+        img.paste(_I.fromarray(now), (0, 0))
 
 
 def _own(before, sp, p, x0, y0):
