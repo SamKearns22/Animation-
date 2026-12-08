@@ -20,3 +20,8 @@ Override
 The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly. 
 What are the factors that made this so successful and how can we implement it for all animation going forward?
 
+### 2026-12-08T20:38:43
+No work needs to be done on the film at this moment. But this method of animating movement needs to become a principle way of working, especially for complex shots.
+
+How can I trust you to implement this successfully?
+
