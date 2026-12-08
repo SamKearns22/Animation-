@@ -100,6 +100,228 @@
     "pictures": 0,
     "other": 10
    }
+  },
+  {
+   "date": "2026-12-08",
+   "chat": "3cbb79d5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.15,
+   "src": "estimate",
+   "sid": "session_01GznaASA4yv7jejFVSsgoCA",
+   "steps": 12,
+   "hist_k": 86,
+   "kinds": {
+    "tool search": 20.2,
+    "renders": 11.1,
+    "start-up reading": 42.3,
+    "Claude's words (thinking and writing)": 23.5,
+    "messages and reminders": 2.9
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 11,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.5413,
+    "total": 0.5413,
+    "floor_k": 52,
+    "blocks": {
+     "start-up floor": 49.4,
+     "new writes": 25.3,
+     "Claude's words": 22.3,
+     "carried history": 3.0
+    },
+    "origins": {
+     "start-up floor": 49.4,
+     "Claude's words": 27.5,
+     "result: tool search": 19.7,
+     "messages and reminders": 3.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 49.4,
+     "thinking": 12.9,
+     "reading notes": 10.1,
+     "start-up and handover tools": 8.2,
+     "writing code": 4.7,
+     "messages to Sam": 3.7,
+     "commands": 3.6,
+     "our hooks (start-up, checks after each step)": 3.3,
+     "writing notes": 2.6,
+     "reading kit code": 0.9,
+     "reading guides": 0.5,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 52,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/coplifting.md",
+      4.2,
+      0.0196
+     ],
+     [
+      "notes/ledger/coplifting.md",
+      3.2,
+      0.0137
+     ],
+     [
+      "notes/cost-diagnosis.md",
+      1.5,
+      0.007
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      0.8,
+      0.0036
+     ],
+     [
+      "source/ledger.py",
+      0.4,
+      0.0019
+     ],
+     [
+      "notes/cost-line-to-sam.txt",
+      0.4,
+      0.0019
+     ],
+     [
+      "notes/archive/coplifting-handovers.md",
+      0.1,
+      0.0006
+     ]
+    ],
+    "base_pct": 10.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "guides": 1,
+     "other": 2,
+     "shared:ledger.py": 3,
+     "film notes": 5
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "guides",
+      "guides/*.md",
+      "budget\\|allowance\\|cost",
+      "",
+      1634
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "week.*allowance\\|% of a week\\|usage log\\|spend",
+      "",
+      2633
+     ],
+     [
+      2,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger source/ledger.py source/costbreak.py notes/cost-line-to-sam.txt",
+      "cd /home/user/Animation-; ls notes/ledger; head -40 source/ledger.py; python3 so",
+      "",
+      3225
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/cost-diagnosis.md notes/coplifting*.md",
+      "cd /home/user/Animation-; cat notes/cost-diagnosis.md | head -60; wc -l notes/co",
+      "",
+      5864
+     ],
+     [
+      4,
+      "other",
+      "shared:ledger.py",
+      "notes/coplifting.md source/ledger.py notes/ledger/coplifting",
+      "cd /home/user/Animation-; sed -n 1,70p notes/coplifting.md; python3 source/ledge",
+      "",
+      16653
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/ledger/coplifting.json notes/ledger/app-costs.tsv",
+      "cd /home/user/Animation-; python3 -c \" import json;d=json.load(open('notes/ledge",
+      "",
+      3135
+     ],
+     [
+      6,
+      "other",
+      "shared:ledger.py",
+      "notes/ledger/coplifting.json source/ledger.py",
+      "cd /home/user/Animation-; python3 - <<'E' import json,collections d=json.load(op",
+      "",
+      4226
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/ledger/coplifting.json notes/archive notes/archive/coplifting-handovers.md",
+      "^## \\|^- \\*\\*Chat\\|^- \\*\\*Done",
+      "",
+      1786
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/ledger/coplifting.md notes/archive",
+      "cd /home/user/Animation-; cat notes/ledger/coplifting.md | cut -c1-300 | head -9",
+      "",
+      12745
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md",
+      "chat [0-9]* \\|^## \\|^- \\*\\*Done",
+      "",
+      6702
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/archive/coplifting-handovers.md notes/archive/coplifting-notes.md",
+      "sam, \\|note",
+      "",
+      590
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
