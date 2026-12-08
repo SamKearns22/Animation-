@@ -41,8 +41,10 @@ EYES = 70.0            # degrees: a face turned further than this from a hand re
 #                        50 flagged his door push, a hand out at his side; taking a thing is held to EYES_TAKE)
 LOOK_FOR = 0.3         # s: ... for at least this long (a glance away mid-move is fine)
 REACH_FWD = 0.45       # a hand out in front of the shoulder by this share of the arm's length is reaching
-EYES_TAKE = 30.0       # degrees: as a hand closes on a thing, the face points within this of it (Sam, 8 Dec: "does
-#                        not change where he is looking to adapt to that item's position")
+EYES_TAKE = 40.0       # degrees: as a hand closes on a thing, the face points within this of it (Sam, 8 Dec: "does
+#                        not change where he is looking to adapt to that item's position": that take was 75). 40, not
+#                        30: a head drawn in five turns (views.snap) lands up to 22 off by itself; tipped to the thing,
+#                        within 40 reads as looking at it
 PHONE_W = 270          # px: a 1080-wide film as a phone shows it in the feed
 PHONE_NEED = 12        # dots at phone size that must change where a thing is taken, put, appears or vanishes
 PHONE_PAD = 8          # dots round the thing's own box at phone size (the monitor's 34 record px)

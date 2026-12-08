@@ -37,6 +37,8 @@ LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 6.0, 'water': 6
 #  dip does the lowering, the hips tip less)
 APPROACH = 0.17    # m: the reach passes this far in front of the product, at its height, before going in (chat 14)
 SPLIT = 0.6        # the share of the reach spent getting there
+GRIP_HIGH = 0.25   # his fist closes this share of the product's height above its middle
+POLE = 'out'       # the reaching elbow (views.arm_to): out to the side, so the forearm comes in level over the shelf's edge
 # chat 11 (looked: at 38 degrees from the hips his head left the picture's left edge on the low shelf, and the folded
 # body read as a bent tube): the low shelf is reached by bending the KNEES. DIP: the body drops this much (person
 # units, 928 = his height to the soles; the feet stay on the floor, the knees bend: views' `bob`), on the same
@@ -238,7 +240,15 @@ def plan_grabs(view='side_b'):
         except TC.TouchFault as e:
             print(f'  {g} ({kind_of(g)}): out of reach: {e}')
             continue
-        why = _solid_faults(g, ts)                # chat 14: the solid room at the reach (Sam, 8 Dec: "He clips
+        except Exception as e:                    # the figure guard refuses the pose (chat 14: an arm it cannot draw)
+            print(f'  {g} ({kind_of(g)}): refused by the figure check: {str(e)[:120]}')
+            continue
+        try:
+            why = _solid_faults(g, ts)
+        except Exception as e:                    # a frame of the grab the figure guard refuses
+            why = f'refused by the figure check: {str(e)[:120]}'
+        if not why:
+            pass                                  # chat 14: the solid room at the reach (Sam, 8 Dec: "He clips
         if why:                                   # through the fridge right hand door to take a sandwich, and does
             print(f'  {g} ({kind_of(g)}): {why}')  # not change where he is looking")
             continue
@@ -319,7 +329,7 @@ def plan_offscreen(cuts, margin=4):
 SHARE = 0.6                       # the part of a product's own picture that must show as it goes ("most": half is not)
 
 
-def rehearse(out, t0=44.4, t1=48.6, frames=None):
+def rehearse(out, t0=44.4, t1=48.6, frames=None, box=(0, 740, 405, 1460)):
     """Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
     film's own set and people, cropped round him at twice size (12 drawings a second, played at 24 fps, held two
     each). Each frame with his hand on a product is logged for the full-size touch sheet (rule 98)."""
@@ -331,8 +341,8 @@ def rehearse(out, t0=44.4, t1=48.6, frames=None):
     hc = HC.Writer(os.path.basename(out))           # the body check, every person, every drawing
     frames = frames or os.path.splitext(out)[0] + '-frames'
     os.makedirs(frames, exist_ok=True)
-    box = (0, 740, 405, 1460)        # 405 x 720 round him, 9 x 16 (chat 11: camera B moved in chat 10; his drawn box
-                                     # is x 54-194, y 844-1358 at full size, measured with seeing.py whereis)
+    # box: 405 x 720 round him at the fridge, 9 x 16 (chat 11: camera B moved in chat 10; his drawn box is x 54-194,
+    # y 844-1358 at full size, measured with seeing.py whereis); None: the whole frame (the walk out)
     n0, n1 = int(round(t0 * 12)), int(round(t1 * 12))
     for n in range(n0, n1):
         t = n / 12
@@ -343,17 +353,24 @@ def rehearse(out, t0=44.4, t1=48.6, frames=None):
         im.save(os.path.join(frames, f'f{n:05d}.png'))
         if t in C.GRAB_TOUCH:
             TC.log(frames, t, C.GRAB_TOUCH[t][0], 'the robber on a product')
-        look = house_look.for_sam(im).convert('RGB').crop(box).resize((1080, 1920), 3)
+        look = house_look.for_sam(im).convert('RGB')
+        look = look.crop(box).resize((1080, 1920), 3) if box else look.resize((1080, 1920), 3)
         look.save(os.path.join(frames, f'c{n - n0:05d}.jpg'), quality=92)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '12', '-i', os.path.join(frames, 'c%05d.jpg'),
                     '-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out], check=True)
     notes = os.path.join(HERE, '..', 'notes', 'coplifting.md')
     hc.finish(out, notes=open(notes).read())
+    import clipstamp                                # chat 14 (Sam, 8 Dec): every clip stamps itself: the clipping
+    rec = clipstamp.stamp(out, C, [n / 12 for n in range(n0, n1, 3)])   # check and the solid room, a fault stops the send
+    for x in rec['faults'] + rec['untested']:
+        print('  ' + x)
+    print(clipstamp.checks_line(rec))
     return out
 
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['rehearse']:
-        print(rehearse(sys.argv[2]))
+        a = sys.argv[2:]
+        print(rehearse(a[0], *(float(x) for x in a[1:3]), box=None if '--whole' in a else (0, 740, 405, 1460)))
     else:
         print(__doc__)

@@ -291,12 +291,14 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     if where in ('item', 'from'):
         g = _GR.GRABS[st['i']][0]
         piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
-        _, (x, z, d) = S.chiller_grip(piece, g)
+        kind_, (x, z, d) = S.chiller_grip(piece, g)
+        if g < _GR.BAG_LOAF:                       # chat 14: held in its upper part, so his arm passes over the
+            z += _GR.GRIP_HIGH * S.CARD_H[kind_]   # shelf's front edge (the sandwich shelf is at his shoulder)
         icx, icd = cam_xd(view, x, d)
         pt = L.p(icx, icd, z)
         depth = (cd - icd) / (0.00152 * sp.get('height', 1.75) / 1.75)
         if where == 'item' and val >= 1.0:
-            _TC.reach(j, 'R', placed, pt, 'fist', 'down', depth)
+            _TC.reach(j, 'R', placed, pt, 'fist', _GR.POLE, depth)
             touch = (placed, pt)
         else:                                      # chat 14 (the solid room: his hand rose through the shelf edges
             p_item = placed.body(*pt, depth)       # from below on a straight line from the bag): out to a point just
@@ -305,7 +307,7 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
             k = _GR.SPLIT if where == 'item' else 1.0 - _GR.SPLIT
             path = [_GR.INTO, near, p_item] if where == 'item' else [p_item, near, _GR.ABOVE]
             q, r, w = (path[0], path[1], val / k) if val < k else (path[1], path[2], (val - k) / (1.0 - k))
-            V.arm_to(j, 'R', tuple(a + (b - a) * w for a, b in zip(q, r)), 'down', 'fist')
+            V.arm_to(j, 'R', tuple(a + (b - a) * w for a, b in zip(q, r)), _GR.POLE if where == 'item' else 'down', 'fist')
     else:
         V.arm_to(j, 'R', val, 'down', shape)
     _look_at_product(view, j, t, yaw)
@@ -401,6 +403,8 @@ LOWER = 0.6                        # s: the bag comes down from in front of him 
 TURN = 0.45                        # s: each change of direction turned through (the drawing passes three-quarter)
 FRONT_D = 1.0                      # the shop front's plane (story/coplifting-places.txt: depth 1.0, door x 1.3 to 2.2)
 DOOR_HINGE, DOOR_W = 2.2, 0.84
+PALM_LEAD = 0.06                   # m: the leaf kept this far ahead of his palm's middle (chat 14: the solid room found his
+#                                   forearm 4 cm into the glass: the palm's own thickness and the arm behind it)
 
 
 def _ang(a, b, w):
@@ -452,7 +456,7 @@ def door_open(t):
         if clear is None and ang > 0 and w['d'] < FRONT_D - 1.05:
             clear = tt                             # his back is past the leaf's free edge
         if clear is None:
-            palm_d = w['d'] - 0.5 * _push(w)
+            palm_d = w['d'] - 0.5 * _push(w) - PALM_LEAD * (_push(w) > 0)
             u = (FRONT_D - palm_d) / (DOOR_W * bar)
             if u > 0:
                 ang = max(ang, min(75.0, math.degrees(math.asin(min(1.0, u)))))
