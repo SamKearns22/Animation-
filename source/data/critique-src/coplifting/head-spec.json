@@ -1,0 +1,76 @@
+{
+ "round": 15,
+ "stage": "notes",
+ "panels": [
+  {
+   "t": 48.1,
+   "crop": null,
+   "is": "Shot 17 of a vertical phone cartoon, flat house style (circle hands are the house style). Seen from behind the shop counter of a Greggs bakery: two police officers in yellow vests at the front pay no notice while, at the far left, a pale man in his fifties in a faded black hoodie (the robber) robs the product fridge, a green bag for life in his near hand. His far arm reaches up to the top shelf of drink bottles, passing behind his head.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 45.0,
+   "crop": [
+    0,
+    760,
+    330,
+    1200
+   ],
+   "is": "Close-up at full size, same moment: the robber alone. His head sits on a visible neck above his hoodie's collar, tipped only a little; he bends his knees and leans a little to reach a low shelf with his far hand, looking down at it.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 48.1,
+   "crop": [
+    0,
+    760,
+    330,
+    1200
+   ],
+   "is": "Close-up at full size, same moment: the robber alone. His head sits on a visible neck above his hoodie's collar, tipped only a little; his far arm reaches up to a top-shelf bottle and passes behind his head; only his fist shows in front of his face, on the bottle.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 48.95,
+   "crop": [
+    0,
+    760,
+    330,
+    1200
+   ],
+   "is": "Close-up at full size, same moment: the robber alone. His head sits on a visible neck above his hoodie's collar, tipped only a little; his far hand reaches a middle shelf in front of him.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  },
+  {
+   "t": 50.6,
+   "crop": [
+    0,
+    760,
+    330,
+    1200
+   ],
+   "is": "Close-up at full size, same moment: the robber alone. His head sits on a visible neck above his hoodie's collar, tipped only a little; he bends his knees to the low salad shelf, looking down at it.",
+   "parts": "APM",
+   "refs": [
+    "source/data/critique-src/coplifting/cast.jpg"
+   ],
+   "closeups": false
+  }
+ ]
+}
