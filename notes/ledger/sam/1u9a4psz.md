@@ -41,3 +41,6 @@ There are numerous arm positioning deformities with the background employee.
 ### 2026-12-08T13:41:43
 Y. I don't need animatic 2 until all notes are fixed.
 
+### 2026-12-08T13:47:15
+Well, hold on, are the arms fixed or aren't they?
+
