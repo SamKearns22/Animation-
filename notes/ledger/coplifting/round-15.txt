@@ -28,3 +28,37 @@ look.md named a "man in a dark jacket", not a hoodie. It named the bread but not
 - Robber's feet and legs are hidden or lost in 2-3; suggested line: standing people show feet on the floor.
 - Officer is not in the brief for these panels; suggested line: every figure in a panel is in the brief.
 
+== critique, round 15 pass 1 (2026-12-08): 6 fault(s), 5 can't tell
+-- look.md --
+1: Two police officers in yellow vests, "POLICE", bakery sign "GREGGS", shopper behind; stiff, neutral faces.
+2: Side-view man in dark hoodie reaching into shelf, holding green basket, frowning; black blob lower right.
+3: Same man stretching arm up to top shelf bottles, basket hanging, intent look; black shape lower right.
+4: Man leans left, arm out toward sandwich shelf, basket low, scowling; black shape lower right.
+5: Man lower in frame, hand at bottom shelf, head bowed, frowning; black shape lower right.
+-- result.md --
+## Faults
+FAULT P11 [2, 3, 4, 5]: robber's head - no neck shows; the big head sits straight on the hood and shoulders like a bobblehead, and is oversized for the body. In 2 and 5 it is tipped well down, not "a little", and the chin and face lap onto the chest. In panel 1 the robber is too small to show a neck at all.
+FAULT P5 [2, 3, 4]: robber's far arm - it starts from the front of the chest below the chin, not from a shoulder. In 3 it crosses in front of the neck and jaw instead of passing behind the head, so the brief's "only the fist shows in front of the face" is not met. In 4 it also starts mid-chest.
+FAULT P4 [2, 3, 4, 5]: robber's face and hair - the reference has pale grey short hair and open eyes. Ours is a flat beige-grey cap with a hard edge, a big pink blotch on the cheek (reads as a bruise or smudge, not stubble), and the eyes are narrowed to a slit under a heavy brow, so how open they are does not match.
+FAULT A1 [2, 3, 4, 5]: lower right corner - a flat black rounded shape that reads as nothing (a blob). It is not named in the brief.
+FAULT A2 P1 [5]: the green bag for life is missing; no bag or handle is in his near hand, though it is in the reference and in the other panels.
+FAULT A2 [2]: bag handle hangs from the fingertips at the bottom edge and the bag body is out of frame, so the grip cannot be read.
+CAN'T TELL P7 [2, 5]: bent knees and feet are cropped out; a picture of the whole body at the low shelf would show it.
+CAN'T TELL P14 [2, 3, 4, 5]: eyes are too small and dark to show pupil and shine; a larger face crop would show it.
+CAN'T TELL M3 [2-5]: head size and position look different from panel to panel (small in 2, large in 3, 4); the frame strip would show whether it holds through the move.
+CAN'T TELL P6 [3]: the fist at the top bottle shows no clear grip; a full-size crop would show it.
+CAN'T TELL P12 [1]: no speech beat shown; mouths on officers are fine closed.
+
+## Checked
+1-5 (all lines were looked at; those with no entry above were fine or are not shown)
+
+## Cold look
+Wrong: in panel 1 I called the robber "a shopper" and did not read him as robbing; I named the officers as stiff with neutral faces, and missed that the brief wants them paying no notice. I did not name the fridge or its drink bottles clearly. In 2-5 I read the head tip as a frown and did not name the missing neck. I named the black shape as a blob, which is itself the A1 fault. Missed: the bag absent in 5.
+
+## Not on the list
+1. Robber's head is bigger than the bottles on the shelf and the shelf scale is off against him; suggested line: "People are the right size against props and set."
+2. Side-on man against a flat front-on shelf and fridge, with no depth; suggested line: "Person and set share the same viewpoint."
+3. Hair drawn as a hard-edged cap; suggested line: "Hair has believable shape and strands."
+4. Face texture (pink cheek patch) reads as injury; suggested line: "Skin shading does not read as a wound or dirt."
+5. Heads and arms overlapping to hide the neck, which reads as a cut-out; suggested line: "No overlap used to hide an unfinished join."
+

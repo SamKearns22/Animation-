@@ -1,3 +1,4 @@
 2026-12-07T17:41:09	-	-	coplifting.py:235	the employee's round stand_at EMP_ROUND coffee worktop oven	kJ2K4Dp8	coplifting.py,places_shop.py,coplifting-people.txt,prepper_fx.py,prepper_set.py
 2026-12-07T20:28:52	-	-	coplifting_work.py:280	glance back at the coffee machine head turn	wGXmXx8k	coplifting_work.py,coplifting.py,figure.py,facehouse_c.py,humancheck.py,prepper.py
 2026-12-08T08:20:07	-	-	acting.py:276	moves file place line format: x y z, pole, grip, world	TKMV1FwX	acting.py,maps.py,places.py,held3d.py,power_crime.py,jason3d_film.py
+2026-12-08T14:41:57	-	47.0	views_d.py:508	robber head tips too far down at low shelf, neck hidden, far arm over face	HAjzFrSZ	views_d.py,coplifting.py,facehouse_c.py,lying.py,shoulder_tower.py,coplifting-people.txt,power_crime.py,prepper_robot.py
