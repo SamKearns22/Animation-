@@ -6,3 +6,26 @@ The robber stealing sequence and walk-out sequence have both come back riddled w
 ### 2026-12-08T08:37:18
 How is it going
 
+### 2026-12-08T08:47:30
+These were not the main problems I had hoped the tool would catch.
+
+In the stealing sequence:
+
+The drink he picks up is two drinks overlaid on one another
+
+The drink is a different shape to the item he picks up
+
+The drink he takes does not disappear from the fridge when he takes it.
+
+He clips through the fridge right hand door to take a sandwich, and does not change where he is looking to adapt to that item's position 
+
+
+The walk out:
+
+He clips through the fridge and the door. This should never have been sent to me as the clipping is so outrageously egregious.
+
+
+
+This suggests that the tool we have built does not allow you to see. If you could 'see' the fridge, the items, the characters, the door, you would have seen these problems.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
