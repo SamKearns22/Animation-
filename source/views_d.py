@@ -1201,6 +1201,14 @@ def _neck_restore(img, keep, sp, p=None):
     was_cloth = np.abs(before[..., :3].astype(int) - cloth).sum(-1) < 40
     changed = np.abs(now[..., :3].astype(int) - before[..., :3]).sum(-1) > 0
     back = disc & changed & ~was_cloth & (before[..., 3] > 0)
+    # Sam 8 Dec, "hand clip noticed at 43 seconds" (cop 1's raised hand across his chest, the disc reached down to his
+    # vest panel and put the panel back over his hand, so the hand showed as a cut-off half-disc with the panel's
+    # lettering in skin colour): the disc is for the collar, never for a hand, which is nearer than the body it lies on
+    hand = np.zeros_like(back)
+    for col in (sp.get('skin'), sp.get('glove')):
+        if col is not None:
+            hand |= np.abs(now[..., :3].astype(int) - np.array(col[:3])).sum(-1) < 30
+    back &= ~(hand & (yy > c[1] + 0.25 * r))      # (below the collar only: a bare arm over the collar still goes back)
     if p is not None and back.any():              # Coplifting chat 15 (Sam, 8 Dec: "a shoulder with a chunk missing"):
         back &= _own(before, sp, p, x0, y0)       # only HER neck and collar come back, never the room behind her (a
     #                                               raised arm's top inside the disc was cut back to the oven behind)
