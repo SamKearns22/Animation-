@@ -35,6 +35,8 @@ WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 2
 LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 6.0, 'water': 6.0}
 # (chat 14, the solid room: at 14 + LUNGE degrees his head went into the fridge's front for the low shelves; the knee
 #  dip does the lowering, the hips tip less)
+RISE = {'baguette': 0.12}   # m: the elbow this far above the hand: a loaf lies low in its basket, behind the
+#                             basket's front lip, so the hand comes over the lip and down onto it (chat 15)
 APPROACH = 0.17    # m: the reach passes this far in front of the product, at its height, before going in (chat 14)
 SPLIT = 0.6        # the share of the reach spent getting there
 GRIP_HIGH = 0.25   # his fist closes this share of the product's height above its middle
@@ -61,6 +63,41 @@ BAG_SIDE = (-95.0, 400.0, 0.0)    # the bag hand when he bends: down at his side
 JOLT = 22.0                       # the bag hand dips this much as he shoves (the push has weight)
 
 
+def level_pole(j, side, target, lean=0.0, shape='fist', rise=0.0):
+    """Chat 15 (the solid room: his forearm went 2-4 cm into the shelf the product stood on, whichever preset elbow
+    way was tried; the shelves are 24 cm apart and his shoulder is level with the sandwich shelf). How a person really
+    takes a thing off a shelf at chest height: the forearm comes in LEVEL through the gap, the elbow out to the side
+    at the hand's height, outside the fridge. Returns the pole (views.arm_to's elbow way, as for the right arm) that
+    puts his elbow on the arm's circle at the hand's height in the room (the torso's `lean` taken off), the outward
+    one of the two; where no elbow is that high, the highest it can be. `rise` (person units): the elbow this much
+    above the hand (a loaf in a basket is taken from above, over the basket's front lip)."""
+    import views as V
+    sg = -1 if side == 'L' else 1
+    S = j['sh' + side]
+    l1, l2 = V.F.UPPER * 0.98, V.F.FORE * 0.98 + V.F.HAND.get(shape, 14)
+    d = V._sub(target, S)
+    dist = math.sqrt(V._dot(d, d)) or 1e-6
+    dist = min(max(dist, abs(l1 - l2) + 1e-3), l1 + l2 - 1e-3)
+    n = V._unit(d)
+    along = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
+    h = math.sqrt(max(0.0, l1 * l1 - along * along))
+    C = V._add(S, V._mul(n, along))
+    a = math.radians(lean)
+    wu = (0.0, -math.cos(a), -math.sin(a))             # the room's up, in the torso's frame (y down, z forward)
+    u = V._sub(wu, V._mul(n, V._dot(wu, n)))
+    u = V._unit(u) if V._dot(u, u) > 1e-9 else V._unit((n[1], -n[0], 0.0))
+    v = (n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0])
+    T = V._add(S, V._mul(n, dist))
+    K = V._dot(V._sub(C, T), wu) - rise                # the elbow's height over (the hand + rise) on the circle:
+    A = h * V._dot(u, wu)                               # K + A cos th (v is level: no sin term)
+    c = max(-1.0, min(1.0, -K / A)) if abs(A) > 1e-9 else 1.0
+    th = math.acos(c)                                   # two elbows at that height: +th and -th; the outward one
+    Es = [V._add(C, V._add(V._mul(u, h * math.cos(x)), V._mul(v, h * math.sin(x)))) for x in (th, -th)]
+    E = max(Es, key=lambda e: sg * e[0])
+    pv = V._unit(V._sub(E, C))
+    return (sg * pv[0], pv[1], pv[2])
+
+
 def _ease(u):
     u = max(0.0, min(1.0, u))
     return u * u * (3 - 2 * u)
@@ -80,10 +117,61 @@ def kind_of(g):
     return next(k for (_, _, _, _, k, i) in S._chiller_slots(1.6, 0.5) if i == g)
 
 
+# ---- where he stands (chat 15): each grab is taken from in front of its product. With every check of the solid room
+# only 5 of 70 products passed from one spot (31 out of reach, 17 too far round to look at, 15 his forearm on a shelf
+# edge), so he works along the fridge: a few spots (depths on the plan, x and facing as STAND), a sidestep between
+# them (coplifting.frame draws it with stepup: each sole a room point, planted, the lifted foot arcing over the floor).
+HOME_D = 2.95                     # m: the spot of his LAST grab: where the walk out starts (coplifting.STAND)
+X_AT = 1.45                       # m: his plan x at every spot (0.3 m from the fridge's front, as chat 9 placed him)
+STEP = 0.7                        # s: one sidestep (lead foot 0-0.5 of it, trailing foot 0.5-1)
+STEP_MAX = 0.4                    # m: the most one sidestep covers (feet 0.2 apart: 0.6 apart at its widest)
+
+
+def _d(i):
+    return GRABS[i][2] if len(GRABS[i]) > 2 else HOME_D
+
+
+def plan_time(t0, t1):
+    """[('step', start, d_from, d_to) or ('grab', start, i)] between t0 and t1: grabs one after another, a sidestep
+    (STEP; two if the move is longer than STEP_MAX) whenever the next grab's spot differs; nothing starts that cannot
+    finish before t1."""
+    out, t, d = [], t0, (_d(0) if GRABS else HOME_D)
+    for i in range(len(GRABS)):
+        nd = _d(i)
+        n = 0 if abs(nd - d) < 1e-6 else int(math.ceil(abs(nd - d) / STEP_MAX - 1e-9))
+        if t + n * STEP + CYCLE > t1 + 1e-6:
+            break
+        for k in range(n):
+            a, b = d + (nd - d) * k / n, d + (nd - d) * (k + 1) / n
+            out.append(('step', t, a, b))
+            t += STEP
+        d = nd
+        out.append(('grab', t, i))
+        t += CYCLE
+    return out
+
+
 def times(t0, t1):
     """The start of each grab between t0 (he starts) and t1 (he stops)."""
-    n = min(len(GRABS), int((t1 - t0) // CYCLE))
-    return [t0 + i * CYCLE for i in range(n)]
+    return [e[1] for e in plan_time(t0, t1) if e[0] == 'grab']
+
+
+def spot(t, t0, t1):
+    """Where he stands at t: (d, None) on a spot, or (d, (d_from, d_to, u)) part way through a sidestep (u 0-1).
+    Before the first grab: its spot; after the last: the last one's spot (HOME_D, where the walk out starts)."""
+    plan = plan_time(t0, t1)
+    d = _d(0) if GRABS else HOME_D
+    for e in plan:
+        if e[1] > t:
+            break
+        if e[0] == 'step':
+            if t < e[1] + STEP:
+                u = (t - e[1]) / STEP
+                return e[2] + (e[3] - e[2]) * _ease(u), (e[2], e[3], u)
+            d = e[3]
+        else:
+            d = _d(e[2])
+    return d, None
 
 
 def taken(g):
@@ -103,7 +191,7 @@ def at(t, t0, t1):
         if t >= tc:
             gone += gs
     for i, s in enumerate(starts):
-        g, ln = GRABS[i]
+        g, ln = GRABS[i][:2]
         if t < s:
             break
         u = t - s
@@ -268,6 +356,67 @@ def plan_grabs(view='side_b'):
     return keep                                   # Right First Time and not implement useless checks")
 
 
+def judge(g, d, view='side_b', before=()):
+    """Chat 15: can he take product g standing at depth d, by every check plan_grabs uses (the touching tool's reach,
+    the figure guard, the solid room through and look, at least SHARE of its own picture seen to go)? Judged as a
+    lone grab at the start of the grabbing (camera B is on screen then), `before` already gone. Returns
+    ('ok', share) or (why, share)."""
+    import numpy as np
+    import coplifting as C
+    import touching as TC
+    keep, off, real = list(GRABS), list(OFF), C._GR.chiller_gone
+    t0, t1 = C.T['grab'], C.T['crazy']
+    ts = t0
+    try:
+        OFF[:] = []
+        GRABS[:] = [(g, LEAN[kind_of(g)] + (BACK_LUNGE if g >= BACK_GONE else 0.0), d)]
+        try:
+            C.picture(ts + REACH + 0.01)
+        except TC.TouchFault as e:
+            return f'out of reach: {str(e)[:90]}', 0.0
+        except Exception as e:
+            return f'refused by the figure check: {str(e)[:90]}', 0.0
+        try:
+            why = _solid_faults(g, ts)
+        except Exception as e:
+            why = f'refused by the figure check: {str(e)[:90]}'
+        if why:
+            return why, 0.0
+        tl = ts + YANK
+        before = list(before)
+
+        def look(stand, gone):
+            C._GR.chiller_gone = lambda s_: ' '.join(str(x) for x in gone)
+            try:
+                return np.asarray(C.frame(view, stand, tl).convert('RGB')).astype(int)
+            finally:
+                C._GR.chiller_gone = real
+        stand = {w: p for w, p in C.stand_at(tl).items() if w in C.IN_VIEW[view]}
+        own = (np.abs(look({}, before) - look({}, before + taken(g))).sum(2) > 30)
+        seen = own & (np.abs(look(stand, before) - look(stand, before + taken(g))).sum(2) > 30)
+        share = seen.sum() / own.sum() if own.any() else 0.0
+        return ('ok' if share >= SHARE else f'hidden ({share:.0%} shows)'), share
+    finally:
+        GRABS[:], OFF[:] = keep, off
+
+
+def _judge_job(a):
+    g, d = a
+    return g, d, judge(g, d)
+
+
+def sweep(spots, reach=0.45, procs=4):
+    """judge() for every product within `reach` m (along the fridge) of each spot, `procs` at a time.
+    {(g, d): (verdict, share)}."""
+    import multiprocessing as mp
+    import places_shop as S
+    import coplifting as C
+    piece = next(p for p in C._setup()['PL'].pieces(C._setup()['D'], 'side_b') if p.it['kind'] == 'chiller')
+    jobs = [(g, d) for d in spots for g in _all_items() if abs(S.chiller_grip(piece, g)[1][2] - d) <= reach]
+    with mp.get_context('fork').Pool(procs) as pool:
+        return {(g, d): v for g, d, v in pool.imap_unordered(_judge_job, jobs)}
+
+
 def _all_items():
     """Every product in the fridge: each slot (one deep) and each basket loaf, nearest his reach first."""
     import places_shop as S
@@ -312,7 +461,7 @@ def plan_offscreen(cuts, margin=4):
     along every shelf so the emptying shows all over."""
     import places_shop as S
     every = _all_items()
-    mine = {g for g, _ in GRABS}
+    mine = {e[0] for e in GRABS}
     need = max(0, int(math.ceil(EMPTY_AT_LEAST * len(every))) + margin - len(GRABS))
     pool = [g for g in every if g not in mine]
     pick = pool[::max(1, len(pool) // max(1, need))][:need] if need else []

@@ -126,6 +126,10 @@ def frame(view, stand=None, t=None):
         if who == 'robber' and t is not None:
             sp, joints, touch = robber_pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
             hy = joints.pop('_head_yaw', hy)      # chat 14: his head turned to the product he goes for
+            stepped = robber_step(view, L, joints, t, sp, facing)
+            if stepped:                            # chat 15: a sidestep along the fridge, his soles on the floor
+                sx, neck_y, k, joints = stepped
+                sole_y = neck_y + 928 * k
         if who == 'employee' and t is not None:
             sp, joints, hy, work, first = _WK.pose(view, L, sp, t, sx, sole_y, k, turn_in(view, facing), cd)
         if who == 'manager' and t is not None and view == 'side_a':
@@ -297,17 +301,28 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         icx, icd = cam_xd(view, x, d)
         pt = L.p(icx, icd, z)
         depth = (cd - icd) / (0.00152 * sp.get('height', 1.75) / 1.75)
+        p_item = placed.body(*pt, depth)
+        unit = 0.00152 * sp.get('height', 1.75) / 1.75
+        rise = _GR.RISE.get(kind_, 0.0) / unit
+        lvl = _GR.level_pole(j, 'R', p_item, st['lean'], rise=rise)   # chat 15: the forearm in level, elbow out
         if where == 'item' and val >= 1.0:
-            _TC.reach(j, 'R', placed, pt, 'fist', _GR.POLE, depth)
+            _TC.reach(j, 'R', placed, pt, 'fist', lvl, depth)
             touch = (placed, pt)
         else:                                      # chat 14 (the solid room: his hand rose through the shelf edges
-            p_item = placed.body(*pt, depth)       # from below on a straight line from the bag): out to a point just
-            unit = 0.00152 * sp.get('height', 1.75) / 1.75   # in front of the product, at its height, then in
-            near = (p_item[0], p_item[1], p_item[2] - _GR.APPROACH / unit)
+            # from below on a straight line from the bag): out to a point just in front of the product, at its
+            # height, then in; a loaf (chat 15): the point is above its basket's lip, and down onto it
+            near = (p_item[0], p_item[1] - rise, p_item[2] - _GR.APPROACH / unit * (0.5 if rise else 1.0))
             k = _GR.SPLIT if where == 'item' else 1.0 - _GR.SPLIT
             path = [_GR.INTO, near, p_item] if where == 'item' else [p_item, near, _GR.ABOVE]
             q, r, w = (path[0], path[1], val / k) if val < k else (path[1], path[2], (val - k) / (1.0 - k))
-            V.arm_to(j, 'R', tuple(a + (b - a) * w for a, b in zip(q, r)), _GR.POLE if where == 'item' else 'down', 'fist')
+            hp = tuple(a + (b - a) * w for a, b in zip(q, r))
+            # the elbow: level with the hand from the point in front of the shelf inwards; on the stretch to and
+            # from the bag it turns smoothly from hanging down to that
+            near_bag = (1.0 - val / k if val < k else 0.0) if where == 'item' else \
+                (0.0 if val < k else (val - k) / (1.0 - k))
+            pl = _GR.level_pole(j, 'R', hp, st['lean'], rise=rise)
+            dn = V.POLES['down']
+            V.arm_to(j, 'R', hp, tuple(a + (b - a) * near_bag for a, b in zip(pl, dn)), 'fist')
     else:
         V.arm_to(j, 'R', val, 'down', shape)
     _look_at_product(view, j, t, yaw)
@@ -318,6 +333,74 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
                                                    # its middle (the arm stays behind it; not while shoving it in,
                                                    # where the bag's front must cover his hand)
     return sp, j, touch
+
+
+STEP_LIFT = 0.05      # m: the lifted foot clears the floor by this much mid-step
+
+
+def _rest_feet(view, L, j, dd, yaw, unit, room):
+    """The room points of his two soles as the ordinary drawing puts them, standing at depth dd (so a sidestep starts
+    and ends exactly on the standing drawing: no jump at either end). {'L': (x, d, 0), 'R': ...}, room sides."""
+    import stepup as SU
+    import views as V
+    view_deg, mirror = V.snap(yaw)
+    if view_deg in (0, 180):
+        mirror = False
+    m = -1 if mirror else 1
+    leg = {'L': 'R', 'R': 'L'} if mirror else {'L': 'L', 'R': 'R'}
+    cx, cd = cam_xd(view, _GR.X_AT, dd)
+    sx, sy = L.p(cx, cd, 0.0)
+    k = L.ppm(cd) * unit
+    neck = sy - 928 * k
+    bob, dz = j.get('bob', 0.0), j.get('dz', 0.0)
+    (ox, oy), _ = V.project((0.0, 0.0, dz), view_deg)
+    out = {}
+    for sd in 'LR':
+        (px, py), _ = V.project(j['foot' + leg[sd]], view_deg)
+        ax, ay = sx + m * (px + ox) * k, neck + (bob + py + oy) * k
+
+        def err(x, d):
+            tx, ty = room.screen(x, d, 0.0)
+            return tx - ax, ty - SU.ANKLE_UP * room.scale(x, d) - ay
+        x, d = _GR.X_AT, dd
+        for _ in range(12):                        # Newton on the floor: the sole whose ankle is drawn there
+            e0 = err(x, d)
+            ex, ed = err(x + 1e-4, d), err(x, d + 1e-4)
+            a, b, c, dd_ = (ex[0] - e0[0]) / 1e-4, (ed[0] - e0[0]) / 1e-4, (ex[1] - e0[1]) / 1e-4, (ed[1] - e0[1]) / 1e-4
+            det = a * dd_ - b * c
+            if abs(det) < 1e-9:
+                break
+            x, d = x - (dd_ * e0[0] - b * e0[1]) / det, d - (-c * e0[0] + a * e0[1]) / det
+        out[sd] = (x, d, 0.0)
+    return out
+
+
+def robber_step(view, L, j, t, sp, facing):
+    """Chat 15: his sidestep along the fridge between grab spots (coplifting_grab.spot), drawn with stepup: each sole
+    a room point, the one leading the move (his left going towards camera B, his right going away) lifted and set
+    down first, then the other; a planted sole never moves on the floor (stepup.slides, the no-skate rule). Returns
+    (screen x, neck y, scale, joints) or None when he is not stepping."""
+    if t is None or not T['grab'] <= t < T['crazy']:
+        return None
+    d, stp = _GR.spot(t, T['grab'], T['crazy'])
+    if stp is None:
+        return None
+    import stepup as SU
+    d0, d1, u = stp
+    h = sp.get('height', 1.75)
+    unit = 0.00152 * h / 1.75
+    room = SU.Room(_setup()['D'], view, h)
+    room.mpu = unit                                # this film's person unit (frame's k), so the ends match exactly
+    yaw = turn_in(view, facing)
+    F0, F1 = (_rest_feet(view, L, j, dd, yaw, unit, room) for dd in (d0, d1))
+    lead = 'L' if d1 > d0 else 'R'                 # facing +x, his left side is towards +depth
+    trail = 'R' if lead == 'L' else 'L'
+    ul, ut = min(1.0, u / 0.5), max(0.0, (u - 0.5) / 0.5)
+    feet = {lead: SU.arc(F0[lead], F1[lead], ul, STEP_LIFT), trail: SU.arc(F0[trail], F1[trail], ut, STEP_LIFT)}
+    planted = tuple(sd for sd, w in ((lead, ul), (trail, ut)) if w <= 0.0 or w >= 1.0) or (trail,)
+    X, neck_y, s, yaw2, j2 = SU.place(room, j, (_GR.X_AT, d), facing, feet, planted)
+    assert abs(yaw2 - yaw) < 1e-6, (yaw2, yaw)
+    return X, neck_y, s, j2
 
 
 LOOK_LEAD = 0.18      # s: his eyes go to the product this long before his hand sets off (the eyes lead the hand)
@@ -349,7 +432,7 @@ def _look_at_product(view, j, t, yaw):
     piece = next(p for p in _setup()['PL'].pieces(_setup()['D'], view) if p.it['kind'] == 'chiller')
     _, (x, z, d) = S.chiller_grip(piece, _GR.GRABS[i][0])
     icx, icd = cam_xd(view, x, d)
-    hx, hd, _ = STAND['robber']
+    hx, hd, _ = stand_at(t)['robber']              # chat 15: where he stands for this grab
     hcx, hcd = cam_xd(view, hx, hd)
     st = _GR.at(t, T['grab'], T['crazy'])
     unit = 0.00152 * _setup()['P']['robber'].get('height', 1.75) / 1.75
@@ -595,8 +678,8 @@ def stand_at(t):
     out = {w: STAND[w] for w in ('manager', 'officer1', 'officer2')}
     out['employee'] = employee_at(t)
     if t >= T['back']:
-        if t < T['crazy']:
-            out['robber'] = STAND['robber']
+        if t < T['crazy']:                          # chat 15: at the spot in front of what he takes (or stepping)
+            out['robber'] = (_GR.X_AT, _GR.spot(t, T['grab'], T['crazy'])[0], STAND['robber'][2])
         else:
             w = robber_walk(t)                      # chat 12: his walk out (robber_walk), through the door
             if not w.get('gone'):
