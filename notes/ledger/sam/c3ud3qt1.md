@@ -10,3 +10,6 @@ You do know to use any duplicate frames from the now-saved Animatic 1, which is 
 A lot has changed so I doubt any of them will be relevant. I was making a point that once again you were selectively ignoring processes that should be guaranteed
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-08T15:06:12
+I don't see a plan for fixing the fact that you ignored an important part of the process. Just an acknowledgement and a sorry, neither of which are helpful.
+
