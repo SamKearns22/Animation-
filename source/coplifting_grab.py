@@ -40,8 +40,12 @@ LEAN = {'drink': 0.0, 'sandwich': 0.0, 'baguette': 8.0, 'salad': 6.0, 'water': 6
 #  dip does the lowering, the hips tip less)
 RISE = {'baguette': 0.07}   # m: the elbow this far above the hand: a loaf lies low in its basket, behind the
 #                             basket's front lip, so the hand comes over the lip and down onto it (chat 15)
+LOAF_LIFT = 0.10  # m: a loaf comes up this far as it comes out over its basket's lip (chat 15)
+LOAF_OUT = 0.06   # m: ... to this far in front of the fridge's front, before it heads down to the bag
 LOAF_TOP = 0.03   # m: a loaf's grip point above its middle (its top: chat 15)
 APPROACH = 0.17    # m: the reach passes this far in front of the product, at its height, before going in (chat 14)
+LIFT_SHARE = 0.5   # chat 15: the reach first lifts the hand to the shelf's height close to his body (this share
+LIFT_FWD = 0.3     # of the way to the point in front of it, this share forward), then thrusts it in level
 SPLIT = 0.6        # the share of the reach spent getting there
 GRIP_HIGH = 0.25   # his fist closes this share of the product's height above its middle
 POLE = 'out'       # the reaching elbow (views.arm_to): out to the side, so the forearm comes in level over the shelf's edge
@@ -474,7 +478,8 @@ def _solid_faults(g, ts):
     drawn) more than world.EYES_TAKE from the product."""
     import coplifting as C
     import world
-    for tt in (ts + REACH * 0.5, ts + REACH + 0.01, ts + GRIP, ts + (GRIP + YANK) / 2):
+    # chat 15: every 48th of a second from the reach to the shove (four moments, then every 24th, missed a loaf's arm)
+    for tt in sorted({ts + k / 48.0 for k in range(1, int(SHOVE * 48) + 1)} | {ts + REACH + 0.01}):
         r, _, _ = world.measure(C, tt)
         for who, part, thing, pen, _ in world.through(r):
             if who == 'robber':

@@ -313,23 +313,42 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
         else:                                      # chat 14 (the solid room: his hand rose through the shelf edges
             # from below on a straight line from the bag): out to a point just in front of the product, at its
             # height, then in; a loaf (chat 15): the point is above its basket's lip, and down onto it
-            near = (p_item[0], p_item[1] - rise, p_item[2] - _GR.APPROACH / unit * (0.5 if rise else 1.0))
+            # (chat 15, the solid room: from a point still over the basket his hand dipped through the basket's
+            #  front on its way down to the bag: a loaf is lifted up and OUT past the fridge's front first)
+            front = float(piece.it['raw']['x'].split('to')[0])
+            if not rise:
+                near = (p_item[0], p_item[1], p_item[2] - _GR.APPROACH / unit)
+            elif where == 'item':                  # in: down onto it from over the basket (chat 15)
+                near = (p_item[0], p_item[1] - rise, p_item[2] - _GR.APPROACH / unit * 0.5)
+            else:                                  # out: up and out past the front, then down to the bag
+                out = max(_GR.APPROACH, x - front + _GR.LOAF_OUT)
+                near = (p_item[0], p_item[1] - _GR.LOAF_LIFT / unit, p_item[2] - out / unit)
             k = _GR.SPLIT if where == 'item' else 1.0 - _GR.SPLIT
-            path = [_GR.INTO, near, p_item] if where == 'item' else [p_item, near, _GR.ABOVE]
-            q, r, w = (path[0], path[1], val / k) if val < k else (path[1], path[2], (val - k) / (1.0 - k))
-            hp = tuple(a + (b - a) * w for a, b in zip(q, r))
+            if where == 'item':                    # chat 15: up close to his body to the shelf's height first,
+                lift = (near[0], near[1], _GR.INTO[2] + _GR.LIFT_FWD * (near[2] - _GR.INTO[2]))   # then thrust in
+                k1 = k * _GR.LIFT_SHARE
+                hp = (_mix(_GR.INTO, lift, val / k1) if val < k1 else _mix(lift, near, (val - k1) / (k - k1))
+                      if val < k else _mix(near, p_item, (val - k) / (1.0 - k)))
+            else:
+                path = [p_item, near, _GR.ABOVE]
+                q, r, w = (path[0], path[1], val / k) if val < k else (path[1], path[2], (val - k) / (1.0 - k))
+                hp = tuple(a + (b - a) * w for a, b in zip(q, r))
             # the elbow: level with the hand from the point in front of the shelf inwards; on the stretch to and
             # from the bag it turns smoothly from hanging down to that
             # (chat 15: pulling it out, once his hand is in front of the shelf a level elbow could only go forward
             #  into the fridge or into his chest: the yank drives the elbow BACK, quickly)
-            pl = _GR.level_pole(j, 'R', hp, st['lean'], rise=rise)
+            lift = max(0.0, p_item[1] - hp[1])     # a loaf coming up out of its basket: the elbow stays where it
+            pl = _GR.level_pole(j, 'R', hp, st['lean'], rise=max(0.0, rise - lift))   # was (chat 15)
             if where == 'item':
-                pole = _mix(pl, V.POLES['down'], 1.0 - val / k if val < k else 0.0)
-            elif val < k:
-                pole = pl
-            else:                                  # back first, then down by his side as the hand nears the bag
-                w2 = (val - k) / (1.0 - k)         # (chat 15: 'back' all the way folded the elbow across his chest)
-                pole = _mix(pl, YANK_POLE, _GR._ease(w2 / 0.35)) if w2 < 0.35 else \
+                # hanging down as it lifts, level as it goes in (chat 15)
+                k1 = k * _GR.LIFT_SHARE
+                pole = V.POLES['down'] if val < k1 else _mix(V.POLES['down'], pl, _GR._ease((val - k1) / (k - k1))) \
+                    if val < k else pl
+            else:                                  # back from the moment he yanks, then down by his side as the
+                w2 = (val - k) / (1.0 - k)         # hand nears the bag (chat 15: 'back' all the way folded the elbow
+                sw = k + 0.35 * (1.0 - k)          # across his chest; level until out, it poked under the shelf)
+                s0 = k if rise else 0.0            # a loaf: only once it is up out of the basket
+                pole = _mix(pl, YANK_POLE, _GR._ease((val - s0) / (sw - s0))) if val < sw else \
                     _mix(YANK_POLE, V.POLES['down'], _GR._ease((w2 - 0.35) / 0.65))
             V.arm_to(j, 'R', hp, pole, 'fist')
     else:

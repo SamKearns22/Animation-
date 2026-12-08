@@ -649,7 +649,7 @@ def snapshot(r, frame, items):
     for who, P in r.people.items():               # only what gaze() and hand_at() read (a pose holds drawing code)
         heads[who] = dict(P={k: P[k] for k in ('solids', 'yaw', 'face', 'lean') if k in P})
     return dict(held=held, placed=placed, heads=heads, ppl=_people_phone(items, frame.shape), frame=_phone(frame),
-                k=PHONE_W / frame.shape[1])
+                k=PHONE_W / frame.shape[1], cam=repr(sorted((r.cam or {}).items())))
 
 
 def _people_phone(items, shape):
@@ -685,6 +685,9 @@ def events(snaps):
     ts = sorted(snaps)
     for t_prev, t in zip(ts, ts[1:]):
         a, b = snaps[t_prev], snaps[t]
+        if a.get('cam') != b.get('cam'):          # a cut to another camera: everything changes, nothing happened
+            continue                              # (Coplifting chat 15: a sandwich taken while the other camera was
+            #                                       on screen read as 'taken looking away' on the cut back)
         gone = {k: v for k, v in a['placed'].items() if k not in b['placed']}
         new = {k: v for k, v in b['placed'].items() if k not in a['placed']}
         took = [k for k in b['held'] if k not in a['held'] and b['held'][k]['hand'] != 'bag']
