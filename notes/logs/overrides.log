@@ -109,3 +109,5 @@
 2026-12-08T19:25+00:00	a197bbba	skipped	send guard (body check / rule 89 / clipping rule 99): coplifting-animatic2.mp4: clipping fault: 4.00-4.00 s: solid room THROUGH: employee armL into coffee machine one's panel 0.30 m wide, 0.96-1.31 m up by 3 cm (worst at 4.00 s) | coplifting-animatic2.mp4: clipping fault: 4.00-4.00 s: solid room THR
 2026-12-08T19:25+00:00	a197bbba	skipped	plain-words check: that
 2026-12-08T21:33+00:00	d52f619d	sam	Coplifting, chat 19 (Sonnet; chat 18's handover, 8 Dec). First check you can save to GitHub; if not, stop and tell Sam. Read CLAUDE.md and notes/coplifting.md "Where things stand" (the "Chat 18" and "Next (Sonnet): animatic 3" lines). Job: animatic 3 only, with the pack "Checks and animatic" in guid
+2026-12-08T22:30+00:00	d52f619d	sam	Override
+2026-12-08T22:30+00:00	d52f619d	skipped	send guard (body check / rule 89 / clipping rule 99): coplifting-animatic3.mp4: clipping fault: 4.00-4.00 s: solid room THROUGH: employee armL into coffee machine one's panel 0.30 m wide, 0.96-1.31 m up by 3 cm (worst at 4.00 s) | coplifting-animatic3.mp4: clipping fault: 4.00-4.00 s: solid room THR
