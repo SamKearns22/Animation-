@@ -9,3 +9,6 @@ What is this
 ### 2026-12-08T14:27:21
 I don't really care about kit checks right now. Do that at the end of the film.
 
+### 2026-12-08T14:28:36
+If the viewer can't see it, it's fine
+
