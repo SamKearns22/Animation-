@@ -9540,72 +9540,73 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.82,
+   "cost": 2.61,
    "src": "estimate",
    "sid": "session_01GznaAUxZX6tLKisDdizd8h",
-   "steps": 84,
-   "hist_k": 218,
+   "steps": 127,
+   "hist_k": 262,
    "kinds": {
-    "film-file search": 12.3,
-    "tool search": 12.0,
-    "whole-file .py read": 0.7,
-    "page.py": 0.3,
-    "pictures": 0.3,
-    "running checks and tools": 7.0,
+    "film-file search": 11.5,
+    "tool search": 11.0,
+    "whole-file .py read": 0.8,
+    "page.py": 0.2,
+    "renders": 0.3,
+    "pictures": 0.2,
+    "running checks and tools": 6.2,
     "small shell commands (listing, moving, copying)": 1.2,
     "app tools (chats, files sent)": 0.1,
-    "reading kit code": 0.2,
-    "messages and reminders": 30.9,
-    "Claude's words (thinking and writing)": 29.1,
-    "start-up reading": 5.8
+    "reading kit code": 0.3,
+    "messages and reminders": 33.7,
+    "Claude's words (thinking and writing)": 30.2,
+    "start-up reading": 4.2
    },
    "calls": {
-    "film-file search": 22,
-    "tool search": 36,
-    "whole-file .py read": 2,
+    "film-file search": 29,
+    "tool search": 51,
+    "whole-file .py read": 3,
     "page.py": 1,
     "routine": 0,
-    "renders": 0,
+    "renders": 2,
     "pictures": 1,
-    "other": 20
+    "other": 31
    },
    "split": {
-    "usd": 6.6758,
-    "total": 6.6758,
+    "usd": 9.5581,
+    "total": 9.5581,
     "floor_k": 54,
     "blocks": {
-     "new writes": 37.5,
-     "Claude's words": 28.1,
-     "carried history": 26.4,
-     "start-up floor": 8.0
+     "carried history": 38.2,
+     "new writes": 29.9,
+     "Claude's words": 26.3,
+     "start-up floor": 5.6
     },
     "origins": {
-     "messages and reminders": 42.4,
-     "Claude's words": 40.0,
-     "start-up floor": 8.0,
-     "result: tool search": 4.5,
-     "result: film-file search": 2.4,
-     "result: other": 1.2,
-     "result: whole-file .py read": 0.7,
-     "result: pictures": 0.7,
-     "result: page.py": 0.2
+     "messages and reminders": 45.0,
+     "Claude's words": 40.3,
+     "start-up floor": 5.6,
+     "result: tool search": 4.4,
+     "result: film-file search": 2.1,
+     "result: other": 1.3,
+     "result: whole-file .py read": 0.5,
+     "result: pictures": 0.5,
+     "result: page.py": 0.1
     },
     "named": {
-     "the app's notices and reminders": 39.1,
-     "thinking": 21.3,
+     "the app's notices and reminders": 40.8,
+     "thinking": 19.9,
      "writing code": 14.2,
-     "start-up reading (rules, tools, first files)": 8.0,
-     "commands": 3.8,
-     "our hooks (start-up, checks after each step)": 3.0,
-     "reading kit code": 2.4,
-     "reading film code": 2.2,
+     "start-up reading (rules, tools, first files)": 5.6,
+     "commands": 5.0,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "reading kit code": 2.7,
+     "reading film code": 1.9,
      "small shell commands (listing, moving, copying)": 1.9,
-     "reading notes": 0.9,
-     "messages to Sam": 0.7,
+     "messages to Sam": 1.2,
      "running checks and tools": 0.7,
-     "looking at pictures": 0.7,
-     "tool lookups": 0.5,
-     "background-job notices": 0.3,
+     "reading notes": 0.6,
+     "tool lookups": 0.6,
+     "looking at pictures": 0.5,
+     "background-job notices": 0.4,
      "start-up and handover tools": 0.2
     },
     "leftover": 0.0
@@ -9636,23 +9637,24 @@
       0.0153
      ]
     ],
-    "base_pct": 12.3
+    "base_pct": 13.0
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 4,
      "miss": 3,
-     "after show": 15
+     "after show": 22
     },
     "other": {
      "shared:branches.py": 1,
-     "other": 23,
+     "other": 31,
      "film notes": 2,
      "shared:stepup.py": 1,
      "shared:patriots5_cell.py": 2,
-     "shared:world.py": 5,
-     "shared:views.py": 2
+     "shared:world.py": 11,
+     "shared:views.py": 2,
+     "shared:plainwords.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -10178,6 +10180,821 @@
       "timeout 1700 python3 source/world.py coplifting 38.2 58.1 --out /tmp/claude-0/s/",
       "",
       692
+     ],
+     [
+      82,
+      "film",
+      "after show",
+      "source/coplifting.py source/coplifting_grab.py notes/learn/plain-words/ notes/le",
+      "git add -A source/coplifting.py source/coplifting_grab.py notes/learn/plain-word",
+      "",
+      45
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/-home-user-Animation-/16447a95-c671-52ac-8fe4-c948cdc6a2c0/tas",
+      "",
+      4079
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "robber",
+      "",
+      2626
+     ],
+     [
+      85,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "LOOK",
+      "",
+      2004
+     ],
+     [
+      86,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 820,846p source/world.py; sed -n '/^def events/,/^def phone_change/p' sou",
+      "",
+      3473
+     ],
+     [
+      87,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "r.cam\\b\\|r.cam =\\|self.cam\\|cam=",
+      "",
+      2198
+     ],
+     [
+      88,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "placed",
+      "",
+      120
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import coplifting as C, cop",
+      "",
+      614
+     ],
+     [
+      93,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "employee\\|manager",
+      "",
+      267
+     ],
+     [
+      95,
+      "film",
+      "after show",
+      "source/coplifting.py source/coplifting_grab.py",
+      "ts + REACH + 0.01) < 1e-6",
+      "",
+      1037
+     ],
+     [
+      96,
+      "film",
+      "after show",
+      "source/coplifting.py",
+      " ok ",
+      "",
+      577
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/claude-0/s/568416353362/scratchpad/diag.py 32 2.95 0.0,0.04,0.08 2>",
+      "",
+      1193
+     ],
+     [
+      98,
+      "film",
+      "after show",
+      "source/coplifting.py",
+      "k = _GR.SPLIT if where",
+      "",
+      1398
+     ],
+     [
+      99,
+      "film",
+      "after show",
+      "source/coplifting.py source/coplifting_grab.py",
+      "^LIFT_SHARE\\|^SPLIT",
+      "",
+      187
+     ],
+     [
+      100,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "employee\\|manager",
+      "",
+      546
+     ],
+     [
+      101,
+      "film",
+      "after show",
+      "source/coplifting_grab.py",
+      "k / 48.0\\|every 48th",
+      "",
+      651
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "git add source/ && git commit -qm \"Coplifting chat 15 (in progress): reach lifts",
+      "",
+      6
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A notes/ source/ && git commit -qm \"Coplifti",
+      "",
+      60
+     ],
+     [
+      107,
+      "other",
+      "other",
+      "",
+      "j.py",
+      "",
+      2531
+     ],
+     [
+      110,
+      "other",
+      "other",
+      "",
+      "git add -A notes/ && git commit -qm \"Coplifting chat 15: logs Co-Authored-By: Cl",
+      "",
+      255
+     ],
+     [
+      112,
+      "film",
+      "after show",
+      "source/coplifting_grab.py source/world.py",
+      "\",\"\")\ns=s.replace(\"2.45, 3.1, 2.95: the far end, the near end, then a small shuf",
+      "",
+      692
+     ],
+     [
+      116,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "that\\b",
+      "",
+      16
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-08",
+   "chat": "4b2b35af",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.92,
+   "src": "estimate",
+   "sid": "session_01GznaASzam222VSyDHsBMiR",
+   "steps": 78,
+   "hist_k": 158,
+   "kinds": {
+    "film-file search": 0.9,
+    "tool search": 26.0,
+    "page.py": 0.4,
+    "renders": 0.8,
+    "pictures": 8.4,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 28.1,
+    "start-up reading": 22.8,
+    "messages and reminders": 11.2
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 51,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 18,
+    "other": 5
+   },
+   "split": {
+    "usd": 3.3555,
+    "total": 3.3555,
+    "floor_k": 54,
+    "blocks": {
+     "start-up floor": 27.2,
+     "carried history": 26.8,
+     "new writes": 24.8,
+     "Claude's words": 21.3
+    },
+    "origins": {
+     "Claude's words": 33.6,
+     "start-up floor": 27.2,
+     "messages and reminders": 13.4,
+     "result: pictures": 12.4,
+     "result: tool search": 11.7,
+     "result: film-file search": 0.8,
+     "result: other": 0.7,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 27.2,
+     "thinking": 13.5,
+     "looking at pictures": 12.4,
+     "writing code": 12.0,
+     "the app's notices and reminders": 9.3,
+     "reading kit code": 7.8,
+     "commands": 6.9,
+     "our hooks (start-up, checks after each step)": 4.1,
+     "reading notes": 2.6,
+     "messages to Sam": 1.1,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "reading film code": 0.8,
+     "tool lookups": 0.7,
+     "start-up and handover tools": 0.2,
+     "git and saving": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 22,
+    "work_pct": 0.28,
+    "reads": [
+     [
+      "/tmp/claude-0/s/409668502181/scratchpad/emp/sheet.png",
+      3.2,
+      0.0633
+     ],
+     [
+      "notes/ledger/sam/ydhsbmir.md",
+      2.8,
+      0.0595
+     ],
+     [
+      "source/views_d.py",
+      2.3,
+      0.0437
+     ],
+     [
+      "source/views_b.py",
+      1.4,
+      0.0254
+     ],
+     [
+      "source/coplifting.py",
+      1.0,
+      0.0208
+     ],
+     [
+      "source/satire_style.py",
+      0.6,
+      0.012
+     ]
+    ],
+    "base_pct": 22.5
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 2,
+     "after show": 0
+    },
+    "other": {
+     "other": 15,
+     "film notes": 1,
+     "shared:branches.py": 1,
+     "shared:satire_style.py": 1,
+     "shared:views_d.py": 9,
+     "shared:views_b.py": 3,
+     "shared:limbs.py": 12,
+     "shared:limits.py": 1,
+     "shared:kittest.py": 1,
+     "shared:kittests.py": 5,
+     "shared:kittests_body.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      845
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git show --stat 9f9b25211 | head -20; git show 289316c2d --stat | head; ",
+      "",
+      849
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/coplifting.md notes/ledger/sam/1u9a4psz.md notes/ledger/sam/ydhsbmir.md",
+      "git show origin/claude/create-claude-md-oe8z4g:notes/coplifting.md | head -50; g",
+      "",
+      11156
+     ],
+     [
+      3,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git branch --show-current && git checkout --detach origin/claude/create-claude-m",
+      "",
+      64
+     ],
+     [
+      5,
+      "other",
+      "shared:satire_style.py",
+      "source/satire_style.py",
+      "sed -n 80,170p source/satire_style.py",
+      "",
+      2309
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "source/coplifting*.py source/coplifting*",
+      "emp_sheet\\|def stand_at\\|def frame(",
+      "",
+      202
+     ],
+     [
+      7,
+      "film",
+      "miss",
+      "source/coplifting.py",
+      "side_a\\b\\|^side_a\\|side_a =",
+      "",
+      3022
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/409668502181/scratchpad/emp && cat > /tmp/claude-0/s/40",
+      "",
+      12
+     ],
+     [
+      10,
+      "film",
+      "miss",
+      "source/coplifting.py",
+      "sed -n 585,610p source/coplifting.py",
+      "",
+      1079
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/409668502181/scratchpad && sed -i \"s/im=C.frame('side_a', sta",
+      "",
+      12
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "source/*.py source/satire_style",
+      "gesture_hand",
+      "",
+      1763
+     ],
+     [
+      14,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "def hand\\b\\|def hand(\\|def _person\\|_fillet\\|V.hand\\|hand(",
+      "",
+      436
+     ],
+     [
+      15,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 540,570p source/views_d.py; sed -n 640,730p source/views_d.py",
+      "",
+      8182
+     ],
+     [
+      16,
+      "other",
+      "shared:views_d.py",
+      "source/views*.py source/views_d.py",
+      "^def hand\\|^def arm\\b\\|^def arm(\\|^def arm_",
+      "",
+      315
+     ],
+     [
+      17,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 600,760p source/views_b.py",
+      "",
+      5407
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "sed -n 71,131p /tmp/claude-limits/print-990-10641.txt",
+      "",
+      4025
+     ],
+     [
+      19,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "depth\\[\\|depth =\\|j2\\[.depth\\|j2 = ",
+      "",
+      808
+     ],
+     [
+      20,
+      "other",
+      "shared:views_d.py",
+      "source/*.py source/views_d.py",
+      "j2.items()\\|in j2:\\|for k in j2\\|j2.keys()",
+      "",
+      1072
+     ],
+     [
+      21,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/limbs.py",
+      "limbs._fillet\\|def _fillet",
+      "",
+      916
+     ],
+     [
+      22,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py source/views_d.py",
+      "): a\n    if far and shape != 'none':            # hand reaching AWAY from us is ",
+      "",
+      12
+     ],
+     [
+      31,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 225,330p source/limbs.py",
+      "",
+      6804
+     ],
+     [
+      32,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "_fillet(",
+      "",
+      3466
+     ],
+     [
+      33,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "pad\\|def \\|sh\\b\\|el\\b\\|raised\\|ul =",
+      "",
+      904
+     ],
+     [
+      34,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 444,468p source/limbs.py",
+      "",
+      1702
+     ],
+     [
+      35,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "X0, Y0 = cam.P(\\*sh)",
+      "",
+      574
+     ],
+     [
+      36,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "cam\\|bx0\\|body =",
+      "",
+      735
+     ],
+     [
+      37,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -i 's/ bx = \\[cam.P(\\*v) for v in body\\]/ bx = [tuple(v) for v in body] # th",
+      "",
+      57
+     ],
+     [
+      39,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "cd /tmp/claude-0/s/409668502181/scratchpad/emp && python3 -c \" from PIL import I",
+      "",
+      73
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/409668502181/scratchpad/dbg.py <<'EOF' import sys; sys.pat",
+      "",
+      31
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/409668502181/scratchpad/dbg2.py <<'EOF' import sys; sys.pa",
+      "",
+      458
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/409668502181/scratchpad/dbg2.py <<'EOF' import sys; sys.pa",
+      "",
+      124
+     ],
+     [
+      44,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "def _inside\\|NOJOIN = \\|drawn = \\|drawn.append",
+      "",
+      600
+     ],
+     [
+      45,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 384,396p source/limbs.py",
+      "",
+      1032
+     ],
+     [
+      46,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "cp source/limbs.py /tmp/claude-0/s/409668502181/scratchpad/limbs.bak && python3 ",
+      "",
+      123
+     ],
+     [
+      49,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "cp source/limbs.py /tmp/claude-0/s/409668502181/scratchpad/limbs.new && python3 ",
+      "",
+      291
+     ],
+     [
+      50,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "cp /tmp/claude-0/s/409668502181/scratchpad/limbs.new source/limbs.py && python3 ",
+      "",
+      57
+     ],
+     [
+      53,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "def _neck_keep",
+      "",
+      1598
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "source/views*.py",
+      "^NECK_KEEP",
+      "",
+      133
+     ],
+     [
+      57,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/limbs.py",
+      "_neck_restore(img, keep, sp)\\|keep = _neck_keep",
+      "",
+      274
+     ],
+     [
+      58,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "a shoulder with a chunk missing",
+      "",
+      57
+     ],
+     [
+      61,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      " or abs(j2[",
+      "",
+      57
+     ],
+     [
+      64,
+      "other",
+      "shared:kittest.py",
+      "source/kittest.py",
+      "ls source | grep -i kittest; timeout 1200 python3 source/kittest.py 2>&1 | tail ",
+      "",
+      349
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "usage\\|run\\|python3",
+      "",
+      448
+     ],
+     [
+      66,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "argv\\|__main__",
+      "",
+      491
+     ],
+     [
+      67,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "sed -n 493,534p source/kittests.py | head -40",
+      "",
+      2292
+     ],
+     [
+      68,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 1800 python3 source/kittests.py --changed --jobs 4 2>&1 | tail -25",
+      "",
+      651
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def arms_one_outline_by_default",
+      "",
+      1618
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "^TESTS\\|TESTS.append\\|TESTS +=\\|arms_one_outline_by_default",
+      "",
+      139
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kittests_body.py",
+      "sed -n 50,60p source/kittests.py; sed -n 1895,1903p source/kittests_body.py",
+      "",
+      463
+     ],
+     [
+      72,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "). (1) A hand reaching AWAY from the lens is drawn before its sleeve\n    (views_",
+      "",
+      460
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/409668502181/scratchpad/dbg4.py <<'EOF' import sys; sys.pa",
+      "",
+      22
+     ],
+     [
+      74,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py source/kittests.py",
+      "sed -i 's/ return far and not near and n < 60, / return far and not near and n <",
+      "",
+      86
+     ],
+     [
+      75,
+      "other",
+      "other",
+      "",
+      "sleep 1; cat /tmp/claude-0/-home-user-Animation-/4b2b35af-1578-5435-9583-c2078ca",
+      "",
+      31
      ]
     ]
    },
