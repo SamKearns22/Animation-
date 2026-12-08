@@ -52,3 +52,6 @@ Why aren't they one flowing body?
 ### 2026-12-08T13:50:46
 I'm certain you already know how to draw a combined human body from behind.
 
+### 2026-12-08T13:54:17
+You simply should not be able to draw bodies and body parts separately like that any more. It shouldn't even occur to you draw like that.
+
