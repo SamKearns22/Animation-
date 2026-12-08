@@ -14056,7 +14056,19 @@
    "notes_auto": 0
   }
  ],
- "checks": {},
+ "checks": {
+  "quick check": {
+   "runs": 1,
+   "faults": 76,
+   "kinds": {
+    "S7": 1,
+    "house style": 2,
+    "other": 58,
+    "script/mouth": 11,
+    "seenchecks COULD NOT TEST": 4
+   }
+  }
+ },
  "stages": [
   {
    "name": "learn",

@@ -255,3 +255,5 @@
 {"chat": "a197bbba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-08 20:38"}
 {"chat": "a197bbba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-08 21:07"}
 {"chat": "a197bbba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-08 21:16"}
+{"chat": "d52f619d", "event": "block", "faults": [["word", "pre-flight"]], "t": "2026-12-08 21:36"}
+{"chat": "d52f619d", "event": "let-through", "faults": [["word", "ledger"]], "reply": "The overrides log and ledger notes are saved to GitHub. The animatic is still drawing.", "t": "2026-12-08 21:46"}

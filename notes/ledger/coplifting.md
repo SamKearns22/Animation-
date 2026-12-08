@@ -112,3 +112,6 @@ A new chat's start and re-learning cost 19% of the film (8.26% of a week over 20
 - 2026-12-08 1326e421: step-1 context 53k; first real work at step 41 (0.67% of a week); read before it: notes/coplifting.md 6k, guides/film-quality-rules.md 6.3k, source/coplifting_grab.py 4.2k, source/world.py 2.2k, source/stepup.py 0.9k, notes/ledger/sam/c3ud3qt1.md 0.7k
 - 2026-12-08 c5af655e: step-1 context 54k; first real work at step 33 (0.48% of a week); read before it: source/coplifting.py 8k, /tmp/claude-0/s/878177668662/scratchpad/row.png 1.6k, source/coplifting_work.py 1.1k, guides/job-packs.md 0.9k, source/page.py 0.8k, source/acting.py 0.9k
 - 2026-12-08 d52f619d: step-1 context 54k; first real work at step 5 (0.07% of a week); read before it: guides/job-packs.md 0.6k
+
+## Checks (runs, faults, by kind)
+- quick check: 1 runs, 76 faults (other 58, script/mouth 11, seenchecks COULD NOT TEST 4, house style 2, S7 1)
