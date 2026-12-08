@@ -1,0 +1,7 @@
+The solid room: coplifting 44.42-50.92 s, 27 frames at 12 a second
+  THROUGH: RAN on 27 frames of 27
+  SEEN: RAN on 27 frames of 27
+  ITEMS: RAN on 7 frames of 27
+  LOOK: RAN on 10 frames of 27
+  SIZE: RAN on 9 events
+  nothing found
