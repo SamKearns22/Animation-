@@ -29,3 +29,6 @@ Show me an image of what you see with this new tool.
 
 Ensure this applies to all future films.
 
+### 2026-12-08T08:33:24
+Please can we add a feature to the tool whereby it provides an accurate estimate of how long it will take to run on any particular job?
+
