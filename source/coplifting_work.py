@@ -489,8 +489,7 @@ def pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
             p = tuple(q + (r - q) * w for q, r in zip(pa, pb))
             V.arm_to(j, sd, p, 'down', 'fist')
         if away and j['wr' + sd][2] > j['sh' + sd][2] + 10:
-            j['over'] = set(j.get('over', set())) | {sd}   # Sam, 8 Dec: shoulder and arm one flowing shape: drawn after the
-            #                                              body with limbs._fillet's one outline (DWP'd chat 8's join)
+            pass                                   # (the one-outline shoulder join is the kit's own default: views_d)
     hy = None
     if st['head']:
         hy = yaw + 70.0 * st['head']
