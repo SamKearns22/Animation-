@@ -71,3 +71,4 @@ references/faces/*/draft/
 notes/kittest-stamps.tsv.lock
 .claude/worktrees/
 source/data/monitor/
+source/data/world/**/*.jpg
