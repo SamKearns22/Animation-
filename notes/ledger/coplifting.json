@@ -5196,79 +5196,177 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.07,
+   "cost": 2.51,
    "src": "estimate",
    "sid": "session_01GznaASDjGCWcNUqAMQ2V7L",
-   "steps": 4,
-   "hist_k": 59,
+   "steps": 134,
+   "hist_k": 250,
    "kinds": {
-    "tool search": 3.5,
-    "reading chat records": 2.8,
-    "app tools (chats, files sent)": 4.1,
-    "start-up reading": 74.3,
-    "Claude's words (thinking and writing)": 10.5,
-    "messages and reminders": 4.8
+    "film-file search": 6.5,
+    "tool search": 17.2,
+    "whole-file .py read": 0.1,
+    "page.py": 0.1,
+    "renders": 1.6,
+    "pictures": 2.1,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 1.1,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "running checks and tools": 0.3,
+    "reading kit code": 0.1,
+    "helper results": 0.1,
+    "messages and reminders": 34.5,
+    "Claude's words (thinking and writing)": 24.0,
+    "start-up reading": 11.1
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 2,
-    "whole-file .py read": 0,
-    "page.py": 0,
+    "film-file search": 21,
+    "tool search": 81,
+    "whole-file .py read": 1,
+    "page.py": 1,
     "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 2
+    "renders": 3,
+    "pictures": 13,
+    "other": 23
    },
    "split": {
-    "usd": 0.2464,
-    "total": 0.2464,
+    "usd": 8.9896,
+    "total": 8.9896,
     "floor_k": 54,
     "blocks": {
-     "start-up floor": 76.8,
-     "new writes": 13.6,
-     "Claude's words": 9.3,
-     "carried history": 0.4
+     "new writes": 37.8,
+     "carried history": 30.4,
+     "Claude's words": 18.4,
+     "start-up floor": 13.3
     },
     "origins": {
-     "start-up floor": 76.8,
-     "Claude's words": 10.9,
-     "result: other": 5.9,
-     "messages and reminders": 5.0,
-     "result: tool search": 1.3
+     "messages and reminders": 41.2,
+     "Claude's words": 28.7,
+     "start-up floor": 13.3,
+     "result: tool search": 9.8,
+     "result: film-file search": 3.9,
+     "result: pictures": 2.2,
+     "result: other": 0.8,
+     "result: page.py": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 76.8,
-     "commands": 5.1,
-     "background-job notices": 4.1,
-     "messages to Sam": 3.9,
-     "app tools (chats, files sent)": 3.6,
-     "reading chat records": 2.3,
-     "thinking": 1.9,
-     "start-up and handover tools": 0.9,
-     "our hooks (start-up, checks after each step)": 0.9,
-     "git and saving": 0.4,
-     "the app's notices and reminders": 0.1
+     "our hooks (start-up, checks after each step)": 29.2,
+     "thinking": 14.0,
+     "start-up reading (rules, tools, first files)": 13.3,
+     "the app's notices and reminders": 10.6,
+     "writing code": 7.3,
+     "commands": 5.3,
+     "reading kit code": 4.9,
+     "reading film code": 3.5,
+     "reading notes": 3.2,
+     "looking at pictures": 2.2,
+     "reading guides": 1.0,
+     "writing notes": 0.9,
+     "background-job notices": 0.9,
+     "messages to Sam": 0.8,
+     "start-up and handover tools": 0.6,
+     "app tools (chats, files sent)": 0.5,
+     "messages from Sam": 0.5,
+     "helper and chat prompts": 0.3,
+     "running checks and tools": 0.3,
+     "renders": 0.2,
+     "reading chat records": 0.2,
+     "small shell commands (listing, moving, copying)": 0.2
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 54,
-    "work_step": null,
-    "work_pct": null,
-    "reads": [],
-    "base_pct": 12.0
+    "work_step": 38,
+    "work_pct": 0.46,
+    "reads": [
+     [
+      "notes/coplifting.md",
+      4.4,
+      0.1095
+     ],
+     [
+      "source/coplifting.py",
+      2.6,
+      0.0615
+     ],
+     [
+      "source/cover.py",
+      2.0,
+      0.0427
+     ],
+     [
+      "/tmp/claude-0/s/376614374452/scratchpad/ov_frame.png",
+      1.8,
+      0.0365
+     ],
+     [
+      "/tmp/claude-0/s/376614374452/scratchpad/ov_arm.png",
+      1.6,
+      0.0335
+     ],
+     [
+      "guides/job-packs.md",
+      1.3,
+      0.0329
+     ],
+     [
+      "source/clipstamp.py",
+      0.7,
+      0.0158
+     ],
+     [
+      "source/patriots5.py",
+      0.7,
+      0.0155
+     ],
+     [
+      "source/headlife.py",
+      0.6,
+      0.0135
+     ],
+     [
+      "guides/film-quality-rules.md",
+      0.5,
+      0.0121
+     ]
+    ],
+    "base_pct": 14.6
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 0
+     "before show": 10,
+     "miss": 3,
+     "after show": 8
     },
     "other": {
-     "other": 1,
-     "shared:branches.py": 1
+     "other": 21,
+     "shared:branches.py": 2,
+     "shared:handover.py": 2,
+     "film notes": 9,
+     "guides": 6,
+     "shared:preflight.py": 2,
+     "shared:headlife.py": 1,
+     "shared:dwpd.py": 1,
+     "shared:patriots5.py": 1,
+     "shared:cover.py": 8,
+     "shared:clipstamp.py": 3,
+     "shared:kittests.py": 1,
+     "shared:kittests_drawing.py": 3,
+     "shared:views.py": 3,
+     "shared:body.py": 1,
+     "shared:views_draw.py": 1,
+     "shared:views_d.py": 1,
+     "shared:places_shop.py": 4,
+     "shared:places.py": 4,
+     "shared:places_parts.py": 1,
+     "shared:places_rooms.py": 1,
+     "shared:places_site.py": 1,
+     "shared:freeze.py": 1,
+     "shared:critique.py": 3
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -5287,6 +5385,906 @@
       "opencv|scipy|soundfile|imageio",
       "",
       611
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20; git log --oneline -2",
+      "",
+      181
+     ],
+     [
+      5,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "opencv|scipy|soundfile|imageio",
+      "",
+      474
+     ],
+     [
+      6,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git add -A && git commit -qm \"Overrides log (automatic)\" && git merge -q --no-ed",
+      "",
+      2729
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^#",
+      "",
+      781
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -n 1,135p notes/coplifting.md",
+      "",
+      17450
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      552
+     ],
+     [
+      10,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 62,111p guides/job-packs.md",
+      "",
+      5320
+     ],
+     [
+      11,
+      "other",
+      "shared:preflight.py",
+      "source/coplifting* source/data source/preflight.py",
+      "ls source/coplifting* ; ls animations | grep -i copl; ls source/data | grep -i c",
+      "",
+      2226
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/coplifting*.py source/coplifting.py source/data/coplifting*",
+      "^[A-Z_]* *=\\|^def \\|^class ",
+      "",
+      2917
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "sed -n 1,60p source/coplifting.py; sed -n 195,300p source/coplifting.py",
+      "",
+      6651
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "guides/film-quality-rules.md notes/coplifting.md notes/archive/coplifting-notes.",
+      "takes\\b\\|sam's takes\\|stand-in voice\\|stand-in timing\\|tts\\|voice",
+      "",
+      4254
+     ],
+     [
+      15,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "sed -n 205,220p guides/film-quality-rules.md; ls; ls voices 2>/dev/null | head; ",
+      "",
+      2033
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "source/audio",
+      "cop|greg",
+      "",
+      451
+     ],
+     [
+      17,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "upload\\|recording\\|record ",
+      "",
+      2106
+     ],
+     [
+      18,
+      "other",
+      "film notes",
+      "notes/archive/disgraced-notes.md notes/archive",
+      "takes\\|voices arrived\\|recording",
+      "",
+      4691
+     ],
+     [
+      19,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "def head_life_faults",
+      "",
+      2578
+     ],
+     [
+      20,
+      "other",
+      "shared:headlife.py",
+      "source/headlife.py source/*.py",
+      "def \\|class ",
+      "",
+      2351
+     ],
+     [
+      21,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py source/milburn.py source/patriots5.py",
+      "HEAD_LIFE\\|headlife",
+      "",
+      1463
+     ],
+     [
+      22,
+      "other",
+      "shared:patriots5.py",
+      "source/patriots5.py",
+      "sed -n 215,260p source/patriots5.py",
+      "",
+      2754
+     ],
+     [
+      23,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "sed -n 300,395p source/coplifting.py",
+      "",
+      3790
+     ],
+     [
+      30,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def _over\\|def faults",
+      "",
+      3491
+     ],
+     [
+      31,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 686,760p source/cover.py",
+      "",
+      3156
+     ],
+     [
+      32,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "head -c 1500 animations/coplifting-rehearsal-grab.mp4.clip.json; echo; sed -n 1,",
+      "",
+      2922
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/376614374452/scratchpad/ov.py <<'EOF' import sys; sys.path",
+      "",
+      448
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "sed -i 's/^print(C.faults(items, fr))/print([(x[\"owner\"],x[\"name\"],y[\"owner\"],y[",
+      "",
+      1913
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/claude-0/s/376614374452/scratchpad/ov.py <<'EOF' from PIL import Ima",
+      "",
+      22
+     ],
+     [
+      39,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "def _merge",
+      "",
+      2476
+     ],
+     [
+      40,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 150,260p source/cover.py; sed -n 310,345p source/cover.py",
+      "",
+      4689
+     ],
+     [
+      41,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "seq",
+      "",
+      300
+     ],
+     [
+      42,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "s yellow vest along its edge).\\\"\\\"\\\"\n    if far.get(",
+      "",
+      858
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 /tmp/claude-0/s/376614374452/scratchpad/ov.py 2>&1 | tail -3",
+      "",
+      1208
+     ],
+     [
+      44,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^def kt_\\|^def test_",
+      "",
+      245
+     ],
+     [
+      45,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests*.py source/kittests_drawing.py",
+      "import cover\\|cover\\.\\(faults\\|_over\\)",
+      "",
+      3873
+     ],
+     [
+      46,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "sed -n 410,440p source/kittests_drawing.py; tail -5 source/kittests_drawing.py",
+      "",
+      1696
+     ],
+     [
+      47,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests.py",
+      "cat >> source/kittests_drawing.py <<'EOF' @test def painted_first_not_over(): \"\"",
+      "",
+      79
+     ],
+     [
+      49,
+      "film",
+      "before show",
+      "source/coplifting_grab.py",
+      "sed -n 1,60p source/coplifting_grab.py",
+      "",
+      4860
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/376614374452/scratchpad/g44.py <<'EOF' import sys; sys.pat",
+      "",
+      326
+     ],
+     [
+      51,
+      "film",
+      "before show",
+      "source/coplifting_grab.py",
+      "def at",
+      "",
+      827
+     ],
+     [
+      53,
+      "film",
+      "before show",
+      "source/coplifting.py source/coplifting_grab.py",
+      "def plan_grabs",
+      "",
+      6001
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/376614374452/scratchpad/g44b.py <<'EOF' import sys; sys.pa",
+      "",
+      107
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/376614374452/scratchpad/g44c.py <<'EOF' import sys; sys.pa",
+      "",
+      31
+     ],
+     [
+      60,
+      "film",
+      "before show",
+      "source/coplifting_grab.py",
+      "def card_prop",
+      "",
+      2435
+     ],
+     [
+      61,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "props'\\]\\|'props'\\|\\.side\\b\\|behind_hand\\|under_hand\\|in_fist",
+      "",
+      79
+     ],
+     [
+      62,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "props",
+      "",
+      196
+     ],
+     [
+      63,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py source/coplifting",
+      "\\.get('props'\\|\\['props'\\]",
+      "",
+      2783
+     ],
+     [
+      64,
+      "other",
+      "shared:body.py",
+      "source/body.py source/limbs.py source/parts.py",
+      "props",
+      "",
+      31
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "source/*.py",
+      "'props'",
+      "",
+      953
+     ],
+     [
+      66,
+      "other",
+      "shared:views_draw.py",
+      "source/views_draw.py source/views*.py",
+      "props",
+      "",
+      1096
+     ],
+     [
+      67,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 600,640p source/views_d.py; sed -n 700,720p source/views_d.py; sed -n 865",
+      "",
+      5994
+     ],
+     [
+      68,
+      "film",
+      "before show",
+      "source/coplifting_grab.py",
+      "sed -n 105,135p source/coplifting_grab.py",
+      "",
+      1194
+     ],
+     [
+      69,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "python3 - <<'EOF' p='source/coplifting.py'; s=open(p).read() old=\"\"\" j['props'] ",
+      "",
+      31
+     ],
+     [
+      71,
+      "film",
+      "before show",
+      "source/coplifting_grab.py",
+      "sed -n 253,300p source/coplifting_grab.py",
+      "",
+      1939
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "time timeout 1200 python3 -c \" import sys; sys.path.insert(0,'source') import co",
+      "",
+      651
+     ],
+     [
+      75,
+      "film",
+      "miss",
+      "source/coplifting_work.py source/moves.py",
+      "gait\\|walk\\|stride",
+      "",
+      5159
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source') import coplifting as M prin",
+      "",
+      555
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "nproc; cd /home/user/Animation- && cat > /tmp/claude-0/s/376614374452/scratchpad",
+      "",
+      1
+     ],
+     [
+      79,
+      "film",
+      "miss",
+      "story/coplifting-places.txt",
+      "door",
+      "",
+      776
+     ],
+     [
+      80,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "door",
+      "",
+      1858
+     ],
+     [
+      81,
+      "film",
+      "miss",
+      "source/coplifting.py source/places.py",
+      "def .*through\\|through=",
+      "",
+      3216
+     ],
+     [
+      82,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "sed -n 155,250p source/places_shop.py",
+      "",
+      5954
+     ],
+     [
+      83,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "^def kind",
+      "",
+      31
+     ],
+     [
+      84,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py source/*.py",
+      "^from\\|^import\\|def kind",
+      "",
+      309
+     ],
+     [
+      85,
+      "other",
+      "shared:places_parts.py",
+      "source/places_parts.py source/places.py",
+      "def _args\\|def args\\|raw\\[",
+      "",
+      2354
+     ],
+     [
+      86,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "tail -5 /tmp/claude-0/-home-user-Animation-/6e9ba2ef-d1e6-5d6a-ad6f-5c422075091b",
+      "",
+      124
+     ],
+     [
+      88,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 378,415p source/places.py",
+      "",
+      1862
+     ],
+     [
+      89,
+      "other",
+      "shared:cover.py",
+      "source/*.py source/cover.py",
+      "clip_since(\\|cover.through\\|_CV.through\\|def through",
+      "",
+      1127
+     ],
+     [
+      90,
+      "other",
+      "shared:places_rooms.py",
+      "source/places_rooms.py",
+      "sed -n 650,690p source/places_rooms.py",
+      "",
+      2645
+     ],
+     [
+      91,
+      "film",
+      "after show",
+      "source/moves.py source/coplifting_work.py source/coplifting_cast.py",
+      "^GAITS",
+      "",
+      5140
+     ],
+     [
+      92,
+      "film",
+      "after show",
+      "source/coplifting_work.py",
+      "sed -n 120,175p source/coplifting_work.py",
+      "",
+      2314
+     ],
+     [
+      95,
+      "other",
+      "guides",
+      "source/*.py guides/*.md",
+      "learn-first\\|learn_first\\|LEARN_FIRST",
+      "",
+      829
+     ],
+     [
+      96,
+      "other",
+      "guides",
+      "guides/pose-kits.md",
+      "awk '/## The Learn-First rule/,/^## [^T]/' guides/pose-kits.md | head -40",
+      "",
+      3398
+     ],
+     [
+      97,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "def paint_with",
+      "",
+      800
+     ],
+     [
+      98,
+      "other",
+      "shared:places.py",
+      "source/places.py",
+      "sed -n 589,660p source/places.py",
+      "",
+      4262
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "source/places*.py",
+      "'through'",
+      "",
+      717
+     ],
+     [
+      100,
+      "other",
+      "shared:places_site.py",
+      "source/places_site.py source/people_work.py",
+      "def bag_prop",
+      "",
+      2209
+     ],
+     [
+      101,
+      "other",
+      "shared:places_shop.py",
+      "source/places_shop.py",
+      "pave\\|kerb\\|road\\|d -",
+      "",
+      800
+     ],
+     [
+      102,
+      "film",
+      "after show",
+      "source/coplifting.py source/coplifting_grab.py",
+      "def turn_in",
+      "",
+      1249
+     ],
+     [
+      105,
+      "film",
+      "after show",
+      "source/places_shop.py source/coplifting.py source/coplifting*.py source/rough.py",
+      "\nnew=",
+      "",
+      86
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/376614374452/scratchpad/wk.py <<'EOF' import sys; sys.path",
+      "",
+      31
+     ],
+     [
+      109,
+      "film",
+      "after show",
+      "source/coplifting.py",
+      "R",
+      "",
+      31
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "",
+      "cat /tmp/claude-0/s/376614374452/scratchpad/mon.txt | tail -15",
+      "",
+      1084
+     ],
+     [
+      114,
+      "film",
+      "after show",
+      "notes/coplifting.md notes/coplifting-acting.md story/coplifting-moves.txt notes/",
+      "hands on the counter\\|counter.*hand\\|hand.*counter",
+      "",
+      7437
+     ],
+     [
+      115,
+      "film",
+      "after show",
+      "notes/coplifting.md story/coplifting-moves.txt",
+      "manager",
+      "",
+      1962
+     ],
+     [
+      116,
+      "film",
+      "after show",
+      "story/coplifting-moves.txt",
+      "sed -n 1,40p story/coplifting-moves.txt",
+      "",
+      1832
+     ],
+     [
+      118,
+      "other",
+      "other",
+      "",
+      "ls -la animations/coplifting-rehearsal-walkout.mp4 animations/coplifting-rehears",
+      "",
+      1653
+     ],
+     [
+      119,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "T=$(python3 -c \"print(' '.join(str(round(57.8+0.3*i,2)) for i in range(22)))\"); ",
+      "",
+      709
+     ],
+     [
+      120,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/clipstamp.py source/kittests.py",
+      "python3 - <<'EOF' p='source/cover.py'; s=open(p).read() old=\"\"\" if far.get('thro",
+      "",
+      141
+     ],
+     [
+      123,
+      "other",
+      "shared:freeze.py",
+      "source/data/freeze/films.json source/freeze.py",
+      "python3 - <<'EOF' import json; p='source/data/freeze/films.json'; d=json.load(op",
+      "",
+      248
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "^M \\|^A ",
+      "",
+      280
+     ],
+     [
+      125,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      186
+     ],
+     [
+      126,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -n 19,22p notes/coplifting.md | cut -c1-400",
+      "",
+      855
+     ],
+     [
+      127,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "sed -n 15,18p notes/coplifting.md | cut -c1-80; git diff fb5370274~3 origin/clau",
+      "",
+      314
+     ],
+     [
+      129,
+      "other",
+      "shared:handover.py",
+      "notes/coplifting.md source/handover.py",
+      "^<<<<<<<\\|^>>>>>>>",
+      "",
+      585
+     ],
+     [
+      130,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "epic-mayer",
+      "",
+      31
+     ],
+     [
+      133,
+      "other",
+      "shared:critique.py",
+      "source/data/critique/coplifting/ source/data/critique/coplifting/r11-p1 source/d",
+      "ls source/data/critique/coplifting/ | tail -4; ls source/data/critique/copliftin",
+      "",
+      3265
+     ],
+     [
+      134,
+      "other",
+      "other",
+      "source/data/critique-src/coplifting/grab-spec.json",
+      "cat source/data/critique-src/coplifting/grab-spec.json | head -40",
+      "",
+      2303
+     ],
+     [
+      135,
+      "other",
+      "shared:critique.py",
+      "source/data/critique-src/coplifting/grab-spec.json source/data/critique-src/copl",
+      "\nwalk=[(59.6,",
+      "",
+      431
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "source/data/critique/coplifting/r12-p1/ source/data/critique/coplifting/r12-p1/r",
+      "ls source/data/critique/coplifting/r12-p1/; cat source/data/critique/coplifting/",
+      "",
+      2302
+     ],
+     [
+      138,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/coplifting/r12-p1 source/humancheck.py",
+      "python3 source/critique.py record coplifting source/data/critique/coplifting/r12",
+      "",
+      783
+     ],
+     [
+      140,
+      "other",
+      "film notes",
+      "notes/coplifting.md source/data/critique/coplifting/r12-p1",
+      "python3 - <<'EOF' p='notes/coplifting.md'; s=open(p).read() old=\"Clip animations",
+      "",
+      71
      ]
     ]
    },
