@@ -249,3 +249,4 @@
 {"chat": "a197bbba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-08 15:05"}
 {"chat": "a197bbba", "event": "block", "faults": [["word", "kit"], ["word", "kit test"]], "t": "2026-12-08 15:06"}
 {"chat": "a197bbba", "event": "let-through", "faults": [["word", "drawing tools"]], "reply": "**Lost:** the automatic test of this fix. You said tests of the drawing tools wait until the end of the film, so I'll list it in the notes instead.", "t": "2026-12-08 15:06"}
+{"chat": "a197bbba", "event": "block", "faults": [["word", "main line"]], "t": "2026-12-08 15:25"}
