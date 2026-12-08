@@ -19,6 +19,7 @@ MAP
   stand_at(t), picture(t)  who stands where at t; the frame at t (the board draws it)
 """
 import math
+import numpy as np
 import os
 import sys
 
@@ -242,6 +243,27 @@ def _hands_over(view, L, cam, sx, ny, k, sp, t, yaw, j, hy, hands):
 
 
 FRONT_CASE_D = 5.9                                  # the display cases' front (story/coplifting-places.txt)
+def face_box(who, t):
+    """The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
+    (rule 75's KEEP_CLEAR: the Hook Text must not cover a face)."""
+    view = SHOT_VIEW[shot_of(t)]
+    at = stand_at(t)
+    if who not in IN_VIEW[view] or who not in at:
+        return None
+    x, d, _ = at[who]
+    s = _setup()
+    L = s['PL'].LevelCam.of(s['D'], view)
+    cx, cd = cam_xd(view, x, d)
+    if cd < 0.4:
+        return None
+    h = s['P'][who].get('height', 1.75)
+    xa, ya = L.p(cx - 0.16, cd, h + 0.04)
+    xb, yb = L.p(cx + 0.16, cd, h - 0.3)
+    return (min(xa, xb), min(ya, yb), max(xa, xb), max(ya, yb))
+
+
+KEEP_CLEAR = [(f'{w} face', (lambda t, w=w: face_box(w, t))) for w in ('manager', 'officer1', 'officer2', 'robber')]
+
 WORK_TOUCH = {}                                     # t -> [(picture point, placed)] the employee's hands on things
 GRAB_TOUCH = {}                                     # t -> (picture point, placed) of each frame his hand is on a product
 
@@ -457,6 +479,10 @@ T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there'
 SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
 for _n in ('15', '17', '19'):
     SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
+# Rule 38: who must face the lens in each shot (posecheck's front-on check; a mark is a word of the drawn name): the
+# manager in camera A, both officers in camera B. The robber (side-on at the fridge, then walking out) and the
+# employee (her back to us, working) are not marked: their turn is the staging.
+SHOT_MARKS = {n: (['manager'] if v == 'side_a' else ['officer 1', 'officer 2']) for n, v in SHOT_VIEW.items()}
 DOOR = (1.75, 1.35, 0.0)          # just inside the door, facing out to the street
 
 
@@ -537,6 +563,27 @@ def word_at(n, words, k=1):
 TRACK = {w: sorted((ln['start'] + a, ln['start'] + b, sh) for ln in LINES if ln['who'] == c
                    for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])]))
          for c, w in WHO.items()}
+# Rule 74: each speaker's head tilts and nods on their own lines (headlife), from the STAND-IN syllables until Sam's
+# takes give the loudness (as patriots5.head_life); laid on the head by views (sp['head_life'], face_sp), on top of
+# the moves file's nods and shakes. Keyed by the script's speaker codes (LINES' 'who'), as pre-flight reads it.
+HEAD_LIFE = {}
+
+
+def head_life(code):
+    if code not in HEAD_LIFE:
+        import headlife
+        fps = headlife.FPS
+        env = np.zeros(int(DUR * fps) + 2)
+        for a, b, sh in TRACK.get(WHO[code], ()):
+            if sh != 'rest':
+                env[int(a * fps):int(b * fps) + 1] = 0.6
+        HEAD_LIFE[code] = headlife.HeadLife(env, 0.0, fps=fps, seed=53 + len(HEAD_LIFE))
+    return HEAD_LIFE[code]
+
+
+for _c in WHO:                       # filled at load, so the checks see it
+    head_life(_c)
+_CODE = {w: c for c, w in WHO.items()}
 BLINKS = {w: F.blinks(seed, 0.5, DUR, talking=True) for w, seed in
           (('manager', 23), ('officer1', 29), ('officer2', 31), ('employee', 37), ('robber', 41))}
 
@@ -549,6 +596,8 @@ def face_sp(shot, who, t, mood, shades=None):
     shape = mouths.at(TRACK.get(who, []), t)
     d['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     d['blink'] = F.blinking(t, BLINKS[who])
+    if who in _CODE:
+        d['head_life'] = HEAD_LIFE[_CODE[who]]
     return d
 
 
