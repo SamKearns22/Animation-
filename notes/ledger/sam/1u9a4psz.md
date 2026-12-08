@@ -19,3 +19,6 @@ Please delete the requirement that animatics need hook texts. Sometimes that com
 We are 40mins into this task
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-08T10:10:29
+Override checks and send
+
