@@ -55,3 +55,7 @@ How confident are you that this tool will solve all future clipping problems?
 ### 2026-12-08T09:16:58
 Build and implement.
 
+### 2026-12-08T09:33:59
+Is there any reason to keep the new and expensive movement monitor tool or should we delete it in its entirety?
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
