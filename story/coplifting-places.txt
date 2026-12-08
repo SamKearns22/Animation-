@@ -69,7 +69,7 @@ ceiling dome: at -1.2 3.0, depth 4.6, r 0.06, type light (downlight over the que
 
 ## view: side_a (camera A: the shop floor, straight on at the counter; the manager, the employee behind her)
 camera: up 1.55, horizon 760, lens 1500, at 0.27 4.4, facing 0
-people: manager 2.6, employee 3.2
+people: manager 2.2, employee 3.2
 
 ## view: side_b (camera B: behind the counter, straight on out; both officers, the seating, the door, the fridge)
 camera: up 1.68, horizon 900, lens 1000, at 0.0 6.65, facing 180

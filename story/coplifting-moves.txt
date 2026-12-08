@@ -26,6 +26,7 @@ idle: roll 1 shifts 83 1.0 1.8
 ## r18: manager, line 2
 row: 18 "Four hours ago." | bored slight
 face: bored slight
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r19: officer2, line 3, lands on "nuts"
@@ -61,6 +62,7 @@ idle: roll 1 shifts 83 1.0 1.8
 ## r21: manager, line 5, lands on "usual"
 row: 21 "It's the usual guy." | bored slight | blink shut from "usual" to "usual" +0.4
 face: bored slight | blink shut from "usual" to "usual" +0.4
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r22: officer1, line 6, lands on "guy"
@@ -96,6 +98,7 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r24: manager, line 8, lands on "every"
 row: 24 "The one who does this every day." | bored slight | blink shut from "every" to "every" +0.45
 face: bored slight | blink shut from "every" to "every" +0.45
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r25: officer1, line 9, lands on "day"
@@ -131,6 +134,7 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r27: manager, line 11
 row: 27 "Yeah. It does." | bored slight
 face: bored slight
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r28: officer1, line 12, lands on "bummer"
@@ -165,6 +169,7 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r30: manager, line 14, lands on "yesterday"
 row: 30 "Same as last time I called you. Which was yesterday." | bored slight | exasperated slight from "yesterday" -0.2 | blink shut from "yesterday" to "yesterday" +0.5
 face: bored slight | exasperated slight from "yesterday" -0.2 | blink shut from "yesterday" to "yesterday" +0.5
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r31: officer1, line 15, lands on "yesterday"
@@ -200,6 +205,7 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r33: manager, line 17
 row: 33 "And the day before." | bored slight
 face: bored slight
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r34: officer1, line 18, lands on "way"
@@ -221,6 +227,7 @@ idle: roll 1 shifts 83 1.0 1.8
 row: 35 "Every day for months. Oh look, he's back." | bored slight
 face: bored slight
 keys focus: 0 at start | 0 at "oh" -0.17 | -0.6 at "oh" +0.15
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r36: officer2, line 20, lands on "cctv"
@@ -243,6 +250,7 @@ row: 37 "So much." | defeated slight
 face: defeated slight
 gesture: sigh from start
 keys lid: 0.2 at "so" -0.1 | 0.32 at "so" +0.2
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r38: officer1, line 22, lands on "someone"
@@ -310,6 +318,7 @@ row: 42 "He's right there." | bored slight
 face: bored slight
 keys focus: -0.6 at start
 gesture: nod from "there" -0.46
+code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r43: officer1, line 27, lands on "behind"
