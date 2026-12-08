@@ -43,3 +43,6 @@ The rule is being worked on in a different chat, delete your version.
 
 It shouldn't take 70 mins as half the film will be already drawn and unchanged.
 
+### 2026-12-08T21:16:01
+The check that caught 150 faults should be deleted or amended by an opus chat as those faults are false positives. Make a plan for that.
+
