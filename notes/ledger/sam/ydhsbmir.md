@@ -12,3 +12,6 @@ I don't really care about kit checks right now. Do that at the end of the film.
 ### 2026-12-08T14:28:36
 If the viewer can't see it, it's fine
 
+### 2026-12-08T14:35:53
+Override. Stop the kit tests.
+
