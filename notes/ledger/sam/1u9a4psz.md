@@ -25,3 +25,16 @@ Override checks and send
 ### 2026-12-08T12:41:45
 Continue
 
+### 2026-12-08T13:19:18
+Feedback:
+
+Let’s adjust the arms of both police so they are a bit more ‘at  ease’.
+
+Cop 1’s gasp on ‘every day’ falls into the uncanny valley. Let’s make a more reserved reaction instead. An eyebrow raise, perhaps. Same as ‘no way’, feels weird to look at, let’s make it a more reserved reaction like a small widening of the eyes.
+
+Cop 2 starts to stare at the back of Cop 1’s head rather than at the Greggs manager.
+
+The manager’s hair doesn’t turn with her head. Also, she looks in the wrong direction as we had to move the robber’s location.
+
+There are numerous arm positioning deformities with the background employee.
+
