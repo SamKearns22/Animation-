@@ -44,3 +44,8 @@ Y. I don't need animatic 2 until all notes are fixed.
 ### 2026-12-08T13:47:15
 Well, hold on, are the arms fixed or aren't they?
 
+### 2026-12-08T13:49:17
+Are these fixed or not fixed?
+
+Why aren't they one flowing body?
+
