@@ -1,0 +1,703 @@
+#!/usr/bin/env python3
+"""MAP  world: the solid room (Sam, 8 Dec: "I don't know how to proceed without you having a reliable ability to see what
+you've produced"; "I need this tool to be useful in all animating circumstances"). The movement monitor looked at flat
+pictures; this reads the drawing's OWN measurements instead, as each frame is drawn, and checks them with plain
+geometry. It knows no film: every film drawn with the places kit (rooms, shops, yards) and the people kit
+(views.person) is measured with no setup.
+
+  record ........ measure(film, t): draws frame t once with the recorders on (and cover's layers, for what shows):
+                    plates  every flat 3D panel any places piece draws (Piece.poly3: walls, posts, door leaves, a
+                            fridge's sides, back, canopy and shelves), in the CAMERA's metres (X across, Y up, Z away);
+                            glass (places_shop._tint) marked see-through; the plan room's walls added as plates
+                    people  each person's solids (clipcheck.person_solids: torso, head, arms, hands, legs) placed in the
+                            room from where the kit drew them: depth from where the soles meet the floor, size from that
+                    items   every product picture (places_shop._card): on a shelf (its slot) or in someone's hand / bag
+                            (the nearest wrist), its screen box; shelf products also as upright solids in the room
+  checks ........ THROUGH     a person's part, or a product, passes into a panel or another person (by more than TOL)
+                  SEEN        a person's part shows on screen although a solid panel stands between it and the lens
+                  ITEMS       a hand holds two products at once; a product in a hand is still on the shelf too
+                  LOOK        a hand reaches out while the face points well away from it (EYES degrees, LOOK_FOR s)
+                  every check says RAN or DID NOT RUN (and why): a check that cannot see is never a pass
+  report ........ check(film, t0, t1, fps): faults as runs ("45.08-45.33 s  THROUGH  robber handR into the product
+                  fridge's post by 4 cm"), and a picture per fault (the frame, the place ringed) for Claude to look at
+
+    python3 source/world.py FILM T0 T1 [--fps 12] [--out DIR]     measure, check, report, pictures
+"""
+import contextlib
+import importlib
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+TOL = 0.015            # m: a part passing into a panel by less is a touch (a hand resting on a counter)
+FLOOR = 0.06           # m: level panels this low are floors and ground: feet stand on them
+EYES = 50.0            # degrees: a face turned further than this from the hand that is reaching is not looking at it
+LOOK_FOR = 0.3         # s: ... for at least this long (a glance away mid-move is fine)
+REACH = 0.82           # a hand this far out (of the arm's full length from the shoulder) is reaching
+HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the person's depth) is in that hand
+PERSON_MIN = 0.03      # m: two people passing into each other by more than this
+
+REC = [None]
+
+
+class _World:
+    def __init__(self):
+        self.plates, self.people, self.items = [], {}, []
+        self.cam = None            # the places view's camera dict (up, horizon, lens, centre, at, facing)
+        self.view = None
+        self.glass = 0
+        self.card_ctx = None       # ('shelf', piece, slot) while a shelf's product is drawn
+        self.person = None         # who is being drawn now (the views tap)
+        self.blind = []            # people that could not be placed in the room
+        self.piece = None
+        self.by_id = {}            # id(poly3's result) -> its plate (a pen drawing it marks it drawn, filled or not)
+
+
+# ---------------------------------------------------------------------------------------------- recording
+def _poly3(orig):
+    def poly3(self, pts, near=0.08):
+        r = REC[0]
+        if r is not None and len(pts) >= 3:
+            try:
+                q = []
+                for x, z, d in pts:
+                    cx, cd = self.cam_xd(x, d)
+                    q.append((cx, z, cd))
+                pl = dict(owner=self.it.get('name') or self.it['kind'], kind=self.it['kind'],
+                          pts=np.array(q, float), glass=r.glass > 0, drawn=False, opaque=False)
+                r.plates.append(pl)
+            except Exception:
+                pl = None
+            res = orig(self, pts, near)
+            if pl is not None and res:
+                pl['_res'] = res                           # kept alive: its id names it when a pen draws it
+                r.by_id[id(res)] = pl
+            return res
+        return orig(self, pts, near)
+    return poly3
+
+
+def _pen_poly(orig):
+    def poly(self, pts, fill, *a, **k):
+        r = REC[0]
+        if r is not None:
+            pl = r.by_id.get(id(pts))
+            if pl is not None:
+                pl['drawn'] = True
+                pl['opaque'] = pl['opaque'] or fill is not None
+        return orig(self, pts, fill, *a, **k)
+    return poly
+
+
+def _tint(orig):
+    def tint(*a, **k):
+        r = REC[0]
+        if r is not None:
+            r.glass += 1
+        try:
+            return orig(*a, **k)
+        finally:
+            if r is not None:
+                r.glass -= 1
+    return tint
+
+
+def _product(orig):
+    def product(p, F, kind_, u0, u1, v0, V, z, idx, gone=()):
+        r = REC[0]
+        if r is None:
+            return orig(p, F, kind_, u0, u1, v0, V, z, idx, gone)
+        keep = r.card_ctx
+        pc = F.pc
+        foot = []
+        for dv in (0.14, 0.0):
+            x, zz, d = F.W((u0 + u1) / 2, v0 + 0.05 + dv, z)
+            cx, cd = pc.cam_xd(x, d)
+            foot.append((idx + (7 if dv else 0), (cx, zz, cd), (idx + 1000 if dv else idx) in gone))
+        r.card_ctx = ('shelf', pc.it.get('name') or pc.it['kind'], idx, foot, kind_)
+        try:
+            return orig(p, F, kind_, u0, u1, v0, V, z, idx, gone)
+        finally:
+            r.card_ctx = keep
+    return product
+
+
+def _card(orig):
+    def card(p, kind_, X, Y, k, idx):
+        r = REC[0]
+        if r is None:
+            return orig(p, kind_, X, Y, k, idx)
+        import body as B
+        pts = []
+        po = p.poly
+
+        def rec_poly(q, *a, **kw):
+            pts.extend(q)
+            return po(q, *a, **kw)
+        p.poly = rec_poly
+        try:
+            out = orig(p, kind_, X, Y, k, idx)
+        finally:
+            del p.poly
+        if pts:
+            sc = [p.cam.P(*q) for q in pts]
+            xs, ys = [s[0] / B.SS for s in sc], [s[1] / B.SS for s in sc]
+            box = (min(xs), min(ys), max(xs), max(ys))
+            ctx = r.card_ctx
+            it = dict(kind=kind_, var=idx, box=box, n=len(r.items))
+            if ctx is not None and ctx[0] == 'shelf':
+                it.update(where='shelf', piece=ctx[1], slot=ctx[2])
+                for var, foot, _ in ctx[3]:
+                    if var == idx:
+                        it['foot'] = foot
+            elif r.person is not None:
+                it.update(where='person', who=r.person['who'])
+            else:
+                it.update(where='loose')
+            r.items.append(it)
+        return out
+    return card
+
+
+def _view(orig):
+    def view(v):
+        r = REC[0]
+        if r is not None and v is not None:
+            r.view = v.get('name')
+            r.cam = dict(v.get('camera') or {})
+        return orig(v)
+    return view
+
+
+def _tap(orig):
+    def tap(stage, img, **kw):
+        r = REC[0]
+        if r is not None:
+            try:
+                _tap_world(r, stage, img, kw)
+            except Exception as e:                       # never break a drawing: the person goes on the blind list
+                if r.person is not None:
+                    r.blind.append((r.person.get('who'), f'{type(e).__name__}: {e}'))
+                    r.person = None
+        return orig(stage, img, **kw)
+    return tap
+
+
+def _tap_world(r, stage, img, kw):
+    import body as B
+    if stage == 'start':
+        import cover
+        sp = kw['sp']
+        rc = cover.REC[0]
+        who = (getattr(rc, 'alias', None) if rc is not None else None) or sp.get('cast') or sp.get('who') \
+            or sp.get('name') or 'someone'
+        r.person = dict(who=who)
+        j = kw.get('j')
+        c = r.cam
+        if j is None or not c:
+            r.blind.append((who, 'no pose or no places camera'))
+            r.person = None
+            return
+        cam = kw['cam']
+        z = getattr(cam, 'z', 1.0)
+        sx = (kw['x'] - cam.cx) * z + 540.0
+        s = kw['s'] * z
+        sole = (kw['y'] + 928.0 * kw['s'] - cam.cy) * z + 960.0
+        up, hz, lens, cen = float(c['up']), float(c['horizon']), float(c['lens']), float(c.get('centre', 540.0))
+        if sole - hz > 4.0 and not j.get('seated'):
+            cd = up * lens / (sole - hz)                  # the soles on the floor: depth from where they meet it
+        else:
+            import views as V
+            cd = lens * V.M_PER_UNIT * float(sp.get('height', 1.75)) / 1.75 / s
+        cx = (sx - cen) * cd / lens
+        unit = s * cd / lens                              # metres per person unit, as drawn
+        import clipcheck as C
+        keep = C.U
+        C.U = unit
+        try:
+            sol = C.person_solids(who, j, cx, cd, float(kw.get('yaw') or 0.0), sp)
+        finally:
+            C.U = keep
+        L = kw['L']
+        wr = {}
+        for sd in 'LR':
+            q = kw['j2'].get('wr' + sd)
+            if q is not None:
+                P = L.P(*q)
+                wr[sd] = (P[0] / B.SS, P[1] / B.SS)
+        r.person.update(solids=sol, yaw=float(kw.get('yaw') or 0.0), cd=cd, cx=cx, unit=unit, wrists=wr,
+                        lean=float(j.get('lean', 0.0)), j=j)
+        r.people[who] = r.person
+    elif stage == 'head' and r.person is not None:
+        r.person['face'] = kw.get('face') or {}
+    elif stage == 'head_end':
+        r.person = None
+
+
+@contextlib.contextmanager
+def recording():
+    """The recorders on (with cover's layers) for one drawing; yields the record."""
+    import places
+    import places_shop as S
+    import cover
+    import body as B
+    saved = [(B.Pen, 'poly', B.Pen.poly), (places.Piece, 'poly3', places.Piece.poly3), (S, '_tint', S._tint), (S, '_product', S._product),
+             (S, '_card', S._card), (cover, 'view', cover.view), (cover, '_tap', cover._tap)]
+    places.Piece.poly3 = _poly3(places.Piece.poly3)
+    B.Pen.poly = _pen_poly(B.Pen.poly)
+    S._tint, S._product, S._card = _tint(S._tint), _product(S._product), _card(S._card)
+    cover.view, cover._tap = _view(cover.view), _tap(cover._tap)
+    _patch_view_users(cover.view)
+    REC[0] = _World()
+    try:
+        yield REC[0]
+    finally:
+        REC[0] = None
+        for obj, name, fn in saved:
+            setattr(obj, name, fn)
+        _patch_view_users(cover.view)
+
+
+def _patch_view_users(fn):
+    """Modules that took `from cover import view` keep their own name: point them at fn (none do today; cheap)."""
+    for m in list(sys.modules.values()):
+        if m is not None and getattr(m, '__name__', '').startswith('places') and getattr(m, 'view', None) is not None \
+                and getattr(getattr(m, 'view'), '__module__', '') in ('cover', __name__):
+            m.view = fn
+
+
+def _room_walls(r, film):
+    """The plan room's walls (its `plan room:` line: x, depth and z ranges) as plates, in the camera's metres."""
+    try:
+        D = film._setup()['D']
+        cam = D['views'][r.view]['camera']
+    except Exception:
+        return
+    room = None
+    for v in D['views'].values():
+        for it in v['items']:
+            if it['kind'] == 'plan room':
+                room = it['raw']
+    if room is None:
+        return
+    import places
+    x0, x1 = places._range(room['x'])
+    z0, z1 = places._range(room.get('z', '0 to 3'))
+    d0, d1 = places._range(room['depth'])
+    ax, ad = cam.get('at', (0.0, 0.0))
+    fa = math.radians(cam.get('facing', 0.0))
+
+    def C(x, z, d):
+        rx, rd = x - ax, d - ad
+        return (rx * math.cos(fa) - rd * math.sin(fa), z, rx * math.sin(fa) + rd * math.cos(fa))
+    walls = {'left wall': [(x0, z0, d0), (x0, z0, d1), (x0, z1, d1), (x0, z1, d0)],
+             'right wall': [(x1, z0, d0), (x1, z0, d1), (x1, z1, d1), (x1, z1, d0)],
+             'back wall': [(x0, z0, d1), (x1, z0, d1), (x1, z1, d1), (x0, z1, d1)]}
+    for nm, pts in walls.items():
+        if nm.split()[0] in str(room) or True:
+            r.plates.append(dict(owner=f'the room\'s {nm}', kind='wall', pts=np.array([C(*p) for p in pts]),
+                                 glass=False, drawn=True, opaque=True))
+
+
+def measure(film, t):
+    """(record, frame RGB array, cover's layer items) for film time t."""
+    import cover
+    pic = cover.picture_fn(film)
+    with recording() as r:
+        cover.begin('cover').film = getattr(film, 'FILM', film.__name__).replace('_', '-')
+        cover.OPEN[0] = 0
+        try:
+            im = pic(t)
+        finally:
+            rc = cover.end()
+    _room_walls(r, film)
+    return r, np.asarray(im.convert('RGB')), rc.items
+
+
+# ---------------------------------------------------------------------------------------------- geometry
+def _plane(P):
+    c = P.mean(0)
+    n = np.cross(P[1] - P[0], P[2] - P[0])
+    if np.linalg.norm(n) < 1e-9 and len(P) > 3:
+        n = np.cross(P[2] - P[0], P[3] - P[0])
+    nn = np.linalg.norm(n)
+    return c, (n / nn if nn > 1e-9 else None)
+
+
+def _inside(P, n, q):
+    """Is q (on the plane) inside the convex-or-not polygon P (crossing count in the plane's own 2D frame)."""
+    a = P[1] - P[0]
+    a = a / (np.linalg.norm(a) or 1.0)
+    b = np.cross(n, a)
+    pts = [((p - P[0]) @ a, (p - P[0]) @ b) for p in P]
+    x, y = (q - P[0]) @ a, (q - P[0]) @ b
+    inside = False
+    for i in range(len(pts)):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % len(pts)]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-12) + x1:
+            inside = not inside
+    return inside
+
+
+def _pt_seg(p, a, b):
+    d = b - a
+    L = d @ d
+    u = 0.0 if L < 1e-12 else max(0.0, min(1.0, (p - a) @ d / L))
+    return np.linalg.norm(p - (a + d * u))
+
+
+def seg_poly(a, b, P, c=None, n=None):
+    """The shortest distance from segment a-b to polygon P (0 when the segment passes through it)."""
+    if n is None:
+        c, n = _plane(P)
+    if n is None:
+        return 9.0
+    da, db = (a - c) @ n, (b - c) @ n
+    if da * db < 0:                                   # it crosses the plane: where?
+        q = a + (b - a) * (da / (da - db))
+        if _inside(P, n, q):
+            return 0.0
+    best = 9.0
+    for u in np.linspace(0, 1, 7):
+        p = a + (b - a) * u
+        dp = (p - c) @ n
+        q = p - n * dp
+        if _inside(P, n, q):
+            best = min(best, abs(dp))
+        else:
+            for i in range(len(P)):
+                best = min(best, _pt_seg(p, P[i], P[(i + 1) % len(P)]))
+    return best
+
+
+def _bbox(P):
+    return P.min(0), P.max(0)
+
+
+# ---------------------------------------------------------------------------------------------- checks
+def _what(pl):
+    """A panel in plain words: its shape and height ("an upright 4 cm wide, 0.2-1.8 m up")."""
+    P = pl['pts']
+    lo, hi = P.min(0), P.max(0)
+    w = max(hi[0] - lo[0], hi[2] - lo[2])
+    h = hi[1] - lo[1]
+    glass = ' (glass)' if pl.get('glass') or not pl.get('opaque') else ''
+    if h < 0.01:
+        return f"'s level panel at {lo[1]:.2f} m{glass}"
+    if w < 0.12:
+        return f"'s upright {w * 100:.0f} cm wide, {lo[1]:.2f}-{hi[1]:.2f} m up{glass}"
+    return f"'s panel {w:.2f} m wide, {lo[1]:.2f}-{hi[1]:.2f} m up{glass}"
+
+
+def _is_floor(pl):
+    P = pl['pts']
+    return (P[:, 1].max() - P[:, 1].min()) < 0.01 and P[:, 1].max() < FLOOR
+
+
+def _near(pl, lo, hi, pad):
+    a, b = pl['_bb']
+    return (a <= hi + pad).all() and (b >= lo - pad).all()
+
+
+def _prep(r):
+    if not getattr(r, '_prepped', False):            # a panel worked out but never drawn (a mask's outline) is not there
+        r.plates = [pl for pl in r.plates if pl.get('drawn') or pl.get('glass')]
+        r._prepped = True
+    for pl in r.plates:
+        if '_bb' not in pl:
+            pl['_bb'] = _bbox(pl['pts'])
+            pl['_cn'] = _plane(pl['pts'])
+
+
+def through(r):
+    """[(who, part, thing, how deep m)]: a person's part (or a shelf product) passing into a panel or another person."""
+    _prep(r)
+    out = []
+    for who, P in r.people.items():
+        for s in P.get('solids', []):
+            lo, hi = np.minimum(s.a, s.b), np.maximum(s.a, s.b)
+            best = {}
+            for pl in r.plates:
+                if not _near(pl, lo, hi, s.r) or _is_floor(pl):
+                    continue
+                c, n = pl['_cn']
+                pen = s.r - seg_poly(s.a, s.b, pl['pts'], c, n)
+                if pen > TOL and pen > best.get(pl['owner'], (0, None))[0]:
+                    best[pl['owner']] = (pen, pl)
+            for owner, (pen, pl) in best.items():
+                out.append((who, s.part, owner + _what(pl), round(pen, 3), (s.a + s.b) / 2))
+    import clipcheck as C
+    names = sorted(r.people)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            for sa in r.people[a].get('solids', []):
+                for sb in r.people[b].get('solids', []):
+                    o = C.overlap(sa, sb)
+                    if o > PERSON_MIN:
+                        out.append((a, sa.part, f'{b}\'s {sb.part}', round(o, 3), (sa.centre + sb.centre) / 2))
+    for it in r.items:                                     # a product standing inside its own fixture
+        if it.get('where') != 'shelf' or 'foot' not in it:
+            continue
+        cx, z, cd = it['foot']
+        h = (it['box'][3] - it['box'][1]) * cd / float(r.cam['lens'])
+        a, b = np.array((cx, z + 0.012, cd)), np.array((cx, z + h, cd))
+        for pl in r.plates:
+            if pl['owner'] != it['piece'] or not _near(pl, np.minimum(a, b), np.maximum(a, b), 0.02):
+                continue
+            c, n = pl['_cn']
+            if n is not None and abs(n[1]) > 0.95 and abs(pl['pts'][:, 1].mean() - z) < 0.02:
+                continue                                   # the shelf it stands on
+            if seg_poly(a, b, pl['pts'], c, n) == 0.0:
+                out.append((f"the {it['kind']}s on their shelf", "tops", pl['owner'] + _what(pl),
+                            round(z + h - min(pl['pts'][:, 1].max(), max(z, pl['pts'][:, 1].min())), 3),
+                            (a + b) / 2))
+                break
+    return out
+
+
+def _screen(r, p):
+    c = r.cam
+    lens, hz, up, cen = float(c['lens']), float(c['horizon']), float(c['up']), float(c.get('centre', 540.0))
+    if p[2] < 0.05:
+        return None
+    return cen + p[0] * lens / p[2], hz - (p[1] - up) * lens / p[2]
+
+
+def _shows(items, frame, who, xy):
+    """Does the finished frame show this person's own paint at screen point xy (1080 x 1920)?"""
+    x, y = xy
+    if not (0 <= x < frame.shape[1] and 0 <= y < frame.shape[0]):
+        return False
+    pix = frame[int(y), int(x)].astype(int)
+    for it in items:
+        if it.get('owner') != who or it.get('kind') != 'person':
+            continue
+        k = it['k']
+        X, Y = int(x / k), int(y / k)
+        b = it['box']
+        if b[0] <= X < b[2] and b[1] <= Y < b[3] and it['mask'][Y - b[1], X - b[0]]:
+            px = it['px'][Y - b[1], X - b[0]][:3].astype(int)
+            if np.abs(px - pix).max() <= 40:
+                return True
+    return False
+
+
+def seen_through(r, frame, items):
+    """[(who, part, thing)]: a part that shows on screen although a solid (not glass) panel is between it and the lens."""
+    _prep(r)
+    out = []
+    eye = np.array((0.0, float(r.cam['up']), 0.0))
+    for who, P in r.people.items():
+        for s in P.get('solids', []):
+            if s.part.startswith(('foot', 'shin')):
+                continue
+            p = s.centre
+            xy = _screen(r, p)
+            if xy is None or not _shows(items, frame, who, xy):
+                continue
+            hit = set()
+            for pl in r.plates:
+                if not pl['opaque'] or pl['glass'] or _is_floor(pl) or pl['owner'] in hit:
+                    continue
+                lo, hi = np.minimum(eye, p), np.maximum(eye, p)
+                if not _near(pl, lo, hi, 0.0):
+                    continue
+                c, n = pl['_cn']
+                if n is None:
+                    continue
+                da, db = (eye - c) @ n, (p - c) @ n
+                if da * db >= 0:
+                    continue
+                u = da / (da - db)
+                if u > 0.97 or (1 - u) * np.linalg.norm(p - eye) < 0.12:
+                    continue                               # at the part itself (a hand on a surface)
+                if _inside(pl['pts'], n, eye + (p - eye) * u):
+                    hit.add(pl['owner'])
+                    out.append((who, s.part, pl['owner'] + _what(pl), xy))
+    return out
+
+
+def item_faults(r):
+    """[(what, who, detail)]: two products in one hand; a product in a hand that is still on its shelf."""
+    out = []
+    shelf = {(it['kind'], it['var']) for it in r.items if it.get('where') == 'shelf'}
+    for who, P in r.people.items():
+        held = {}
+        lens = float(r.cam['lens'])
+        for it in r.items:
+            if it.get('where') != 'person' or it.get('who') != who:
+                continue
+            bx = ((it['box'][0] + it['box'][2]) / 2, (it['box'][1] + it['box'][3]) / 2)
+            near = HELD_M * lens / P['cd']
+            for sd, w in P.get('wrists', {}).items():
+                if math.hypot(bx[0] - w[0], bx[1] - w[1]) < near:
+                    held.setdefault(sd, []).append(it)
+                    break
+        for sd, its in held.items():
+            if len(its) > 1:
+                out.append(('two at once', who, f"hand{sd} holds {len(its)} {its[0]['kind']}s drawn over each other"))
+            for it in its:
+                if (it['kind'], it['var']) in shelf:
+                    out.append(('still on the shelf', who, f"the {it['kind']} in hand{sd} is still drawn on the shelf"))
+    return out
+
+
+def looking(r):
+    """{who: (angle between the face's way and the reaching hand, side)} for a person reaching this frame."""
+    out = {}
+    for who, P in r.people.items():
+        sol = {s.part: s for s in P.get('solids', [])}
+        if 'head' not in sol:
+            continue
+        head = sol['head'].a
+        best = None
+        for sd in 'LR':
+            if 'arm' + sd not in sol or 'hand' + sd not in sol:
+                continue
+            sh, el, wr = sol['arm' + sd].a, sol['arm' + sd].b, sol['forearm' + sd].b
+            full = np.linalg.norm(el - sh) + np.linalg.norm(wr - el)
+            if full < 1e-6 or np.linalg.norm(wr - sh) < REACH * full or wr[1] < sh[1] - 0.25:
+                continue                                    # not reaching (or a hand hanging low by the hips)
+            f = P.get('face') or {}
+            yaw = math.radians(float(f['head_yaw']) if 'head_yaw' in f else P['yaw'])   # the head's own turn
+            pitch = math.radians(P.get('lean', 0.0) + 2.9 * float(f.get('nod', 0.0)))
+            g = np.array((math.sin(yaw) * math.cos(pitch), -math.sin(pitch), -math.cos(yaw) * math.cos(pitch)))
+            v = wr - head
+            ang = math.degrees(math.acos(max(-1.0, min(1.0, (g @ v) / (np.linalg.norm(v) or 1.0)))))
+            if best is None or ang > best[0]:
+                best = (round(ang, 1), sd)
+        if best:
+            out[who] = best
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- the run
+def _runs(rows, dt):
+    """[(t0, t1, key, worst, t_at_worst, extra, frames)] from per-frame rows (t, key, value, extra): runs of one key."""
+    by = {}
+    for t, key, val, extra in rows:
+        by.setdefault(key, {})
+        if t not in by[key] or (isinstance(val, (int, float)) and val > by[key][t][0]):
+            by[key][t] = (val, extra)
+    res = []
+    for key, d in by.items():
+        ts = sorted(d)
+        run = [ts[0]]
+        for t in ts[1:] + [None]:
+            if t is not None and t - run[-1] <= dt * 1.5:
+                run.append(t)
+                continue
+            tw = max(run, key=lambda q: d[q][0] if isinstance(d[q][0], (int, float)) else 0)
+            res.append((run[0], run[-1], key, d[tw][0], tw, d[tw][1], len(run)))
+            if t is not None:
+                run = [t]
+    return sorted(res, key=lambda q: (q[0], str(q[2])))
+
+
+def check(film, t0, t1, fps=12, out=None, log=print):
+    """Measure every frame of t0..t1 at fps and check it. Returns (lines, ran) and writes report + pictures to out."""
+    n = int(round((t1 - t0) * fps)) + 1
+    times = [round(t0 + i / fps, 4) for i in range(n)]
+    rows = {'THROUGH': [], 'SEEN': [], 'ITEMS': [], 'LOOK': []}
+    ran = {'THROUGH': 0, 'SEEN': 0, 'ITEMS': 0, 'LOOK': 0}
+    blind, frames = set(), {}
+    for t in times:
+        r, fr, items = measure(film, t)
+        for who, why in r.blind:
+            blind.add((who, why))
+        if r.cam is None:
+            continue
+        if r.people:
+            ran['THROUGH'] += 1
+            ran['SEEN'] += 1
+            for who, part, thing, pen, at in through(r):
+                rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
+            for who, part, thing, xy in seen_through(r, fr, items):
+                rows['SEEN'].append((t, (who, part, thing), 1, xy))
+            for who, (ang, sd) in looking(r).items():
+                ran['LOOK'] += 1
+                if ang > EYES:
+                    hand = next((s for s in r.people[who]['solids'] if s.part == 'hand' + sd), None)
+                    rows['LOOK'].append((t, (who, sd), ang, _screen(r, hand.a) if hand is not None else None))
+        if any(it.get('where') == 'person' for it in r.items):
+            ran['ITEMS'] += 1
+            for what, who, detail in item_faults(r):
+                rows['ITEMS'].append((t, (what, who, detail), 1, None))
+        frames[t] = fr
+    dt = 1.0 / fps
+    lines = []
+    for chk in ('THROUGH', 'SEEN', 'ITEMS', 'LOOK'):
+        for a, b, key, worst, tw, xy, cnt in _runs(rows[chk], dt):
+            if chk == 'LOOK' and b - a + dt < LOOK_FOR:
+                continue
+            span = f'{a:.2f}' if a == b else f'{a:.2f}-{b:.2f}'
+            if chk == 'THROUGH':
+                who, part, thing = key
+                txt = f'{who} {part} into {thing} by {worst * 100:.0f} cm (worst at {tw:.2f} s)'
+            elif chk == 'SEEN':
+                who, part, thing = key
+                txt = f'{who} {part} shows though {thing} stands between it and the camera'
+            elif chk == 'ITEMS':
+                txt = f'{key[1]}: {key[2]}'
+            else:
+                txt = f'{key[0]} reaches with hand{key[1]} while his face points {worst:.0f} degrees away from it'
+            lines.append(dict(t0=a, t1=b, check=chk, text=txt, at=tw, xy=xy))
+    ran_lines = []
+    for chk, k in ran.items():
+        if k:
+            ran_lines.append(f'{chk}: RAN on {k} of {len(times)} frames')
+        else:
+            why = {'ITEMS': 'nobody carries a product in this span', 'LOOK': 'nobody reaches in this span'}.get(
+                chk, 'no person could be placed in the room')
+            ran_lines.append(f'{chk}: DID NOT RUN ({why})')
+    for who, why in sorted(blind):
+        ran_lines.append(f'BLIND: {who} could not be placed in the room ({why})')
+    if out:
+        os.makedirs(out, exist_ok=True)
+        _pictures(lines, frames, out)
+        with open(os.path.join(out, 'report.txt'), 'w') as f:
+            f.write(f'The solid room: {getattr(film, "FILM", film.__name__)} {t0:.2f}-{t1:.2f} s, {len(times)} frames '
+                    f'at {fps} a second\n')
+            for ln in ran_lines:
+                f.write('  ' + ln + '\n')
+            for i, ln in enumerate(lines, 1):
+                f.write(f"  {ln['t0']:.2f}-{ln['t1']:.2f} s  {ln['check']:8s} {ln['text']}  [world-{i:02d}.jpg]\n")
+            if not lines:
+                f.write('  nothing found\n')
+    return lines, ran_lines
+
+
+def _pictures(lines, frames, out):
+    from PIL import Image, ImageDraw
+    for i, ln in enumerate(lines, 1):
+        fr = frames.get(ln['at'])
+        if fr is None:
+            continue
+        im = Image.fromarray(fr)
+        d = ImageDraw.Draw(im)
+        if ln['xy']:
+            x, y = ln['xy']
+            d.ellipse((x - 40, y - 40, x + 40, y + 40), outline=(255, 0, 255), width=6)
+            box = (max(0, int(x) - 300), max(0, int(y) - 400), min(1080, int(x) + 300), min(1920, int(y) + 400))
+            im = im.crop(box)
+        im.convert('RGB').save(os.path.join(out, f'world-{i:02d}.jpg'), quality=85)
+
+
+def main(argv):
+    film_name, t0, t1 = argv[0], float(argv[1]), float(argv[2])
+    fps = int(argv[argv.index('--fps') + 1]) if '--fps' in argv else 12
+    out = argv[argv.index('--out') + 1] if '--out' in argv else os.path.join(
+        HERE, 'data', 'world', film_name, f'{t0:.2f}-{t1:.2f}')
+    film = importlib.import_module(film_name.replace('-', '_'))
+    lines, ran = check(film, t0, t1, fps, out)
+    print(open(os.path.join(out, 'report.txt')).read(), end='')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
