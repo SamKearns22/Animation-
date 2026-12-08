@@ -100,136 +100,14 @@ face: bored slight | blink shut from "every" to "every" +0.45
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
-## r25: officer1, line 9, lands on "day"
-row: 25 "Every day?" | startled slight | curious slight from end +0.4
-face: curious slight | startled slight from "day" -0.25 | curious slight from end +0.4
-body: nod -0.3 from "day" -0.25 over 0.4
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 72 1.0 1.8
-
-## r25: officer2, line 9
-row: every B shot (listening): officer2 | curious slight, eyes on her | still, small breathing only
-face: curious slight
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 83 1.0 1.8
-
-## r26: officer2, line 10, lands on "suck"
-row: 26 "Wow, that must... suck!" | curious slight | proud slight from "suck" -0.1
-face: curious slight | proud slight from "suck" -0.1
-gesture: nod from "suck" -0.46
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 73 1.0 1.8
-
-## r26: officer1, line 10
-row: every B shot (listening): officer1 | curious slight, eyes on her | still, small breathing only
-face: curious slight
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 82 1.0 1.8
-
-## r27: manager, line 11
-row: 27 "Yeah. It does." | bored slight
-face: bored slight
-code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
-idle: roll 1 shifts 71 1.0 1.8
-
-## r28: officer1, line 12, lands on "bummer"
-row: 28 "Huge bummer." | sincere slight
-face: sincere slight
-gesture: head shake from "bummer" -0.46
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 72 1.0 1.8
-
-## r28: officer2, line 12
-row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small breathing only
-face: sincere slight
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 83 1.0 1.8
-
-## r29: officer2, line 13
-row: 29 "So what's he look like." | bored slight
-face: bored slight
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 73 1.0 1.8
-
-## r29: officer1, line 13
-row: every B shot (listening): officer1 | bored slight, eyes on her | still, small breathing only
-face: bored slight
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 82 1.0 1.8
-
-## r30: manager, line 14, lands on "yesterday"
-row: 30 "Same as last time I called you. Which was yesterday." | bored slight | exasperated slight from "yesterday" -0.2 | blink shut from "yesterday" to "yesterday" +0.5
-face: bored slight | exasperated slight from "yesterday" -0.2 | blink shut from "yesterday" to "yesterday" +0.5
-code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
-idle: roll 1 shifts 71 1.0 1.8
-
-## r31: officer1, line 15, lands on "yesterday"
-row: 31 "Yesterday..." | sheepish slight
-face: sheepish slight
-keys focus: 0.1 at start | 0.1 at "yesterday" -0.2 | -0.7 at "yesterday" +0.1
-body: roll 2.5 from "yesterday" -0.1 over 0.5
-both: rest at start
-idle: roll 1 shifts 72 1.0 1.8
-
-## r31: officer2, line 15
-row: every B shot (listening): officer2 | sheepish slight, eyes on her | still, small breathing only
-face: sheepish slight
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 83 1.0 1.8
-
-## r32: officer2, line 16, lands on "recall"
-row: 32 "No... I would recall that..." | sheepish slight
-face: sheepish slight
-keys focus: 0.6 at start
-gesture: head shake from "recall" -0.46
-both: rest at start
-idle: roll 1 shifts 73 1.0 1.8
-
-## r32: officer1, line 16
-row: every B shot (listening): officer1 | sheepish slight, eyes on her | still, small breathing only
-face: sheepish slight
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 82 1.0 1.8
-
-## r33: manager, line 17
-row: 33 "And the day before." | bored slight
-face: bored slight
-code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
-idle: roll 1 shifts 71 1.0 1.8
-
-## r34: officer1, line 18, lands on "way"
-row: 34 "No way." | startled slight | curious slight from end +0.4
-face: curious slight | startled slight from "way" -0.25 | curious slight from end +0.4
-body: nod -0.3 from "way" -0.25 over 0.4
-keys focus: 0.1 at start
-both: rest at start
-idle: roll 1 shifts 72 1.0 1.8
-
-## r34: officer2, line 18
-row: every B shot (listening): officer2 | curious slight, eyes on her | still, small breathing only
-face: curious slight
-keys focus: 0 at start
-both: rest at start
-idle: roll 1 shifts 83 1.0 1.8
-
-## r35: manager, line 19, lands on "oh"
-row: 35 "Every day for months. Oh look, he's back." | bored slight
+## r35: manager, line 9, lands on "oh"
+row: 35 "Oh look, he's back." (Sam, 8 Dec: "Every day for months." cut, kept in reserve/coplifting) | bored slight
 face: bored slight
 keys focus: 0 at start | 0 at "oh" -0.17 | 0.6 at "oh" +0.15
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
-## r36: officer2, line 20, lands on "cctv"
+## r36: officer2, line 10, lands on "cctv"
 row: 36 "You got any CCTV of this guy." | proud slight
 face: proud slight
 gesture: lean in from "cctv" -0.42
@@ -237,14 +115,14 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r36: officer1, line 20
+## r36: officer1, line 10
 row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r37: manager, line 21, lands on "so"
+## r37: manager, line 11, lands on "so"
 row: 37 "So much." | defeated slight
 face: defeated slight
 gesture: sigh from start
@@ -252,7 +130,7 @@ keys lid: 0.2 at "so" -0.1 | 0.32 at "so" +0.2
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
-## r38: officer1, line 22, lands on "someone"
+## r38: officer1, line 12, lands on "someone"
 row: 38 "Damn, you should show that to someone." | sincere slight
 face: sincere slight
 gesture: palms up from "someone" -1.33
@@ -260,14 +138,14 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
-## r38: officer2, line 22
+## r38: officer2, line 12
 row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 83 1.0 1.8
 
-## r39: officer2, line 23, lands on "help"
+## r39: officer2, line 13, lands on "help"
 row: 39 "Could help." | sincere slight
 face: sincere slight
 gesture: nod from "help" -0.46
@@ -275,14 +153,14 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r39: officer1, line 23
+## r39: officer1, line 13
 row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r40: officer1, line 24, lands on "find"
+## r40: officer1, line 14, lands on "find"
 row: 40 "Help someone find him." | sincere slight
 face: sincere slight
 gesture: nod from "find" -0.46
@@ -290,14 +168,14 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
-## r40: officer2, line 24
+## r40: officer2, line 14
 row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 83 1.0 1.8
 
-## r41: officer2, line 25, lands on "definitely"
+## r41: officer2, line 15, lands on "definitely"
 row: 41 "Someone should definitely stop this guy." | sincere clear
 face: sincere clear
 gesture: nod from "definitely" -0.46
@@ -305,14 +183,14 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r41: officer1, line 25
+## r41: officer1, line 15
 row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r42: manager, line 26, lands on "there"
+## r42: manager, line 16, lands on "there"
 row: 42 "He's right there." | bored slight
 face: bored slight
 keys focus: 0.6 at start
@@ -320,7 +198,7 @@ gesture: nod from "there" -0.46
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
-## r43: officer1, line 27, lands on "behind"
+## r43: officer1, line 17, lands on "behind"
 row: 43 "Like, right behind us?" | curious slight
 face: curious slight
 body: tilt 1.0 from "behind" -0.1 to "behind" +0.5, rise 0.25, fall 0.3
@@ -328,14 +206,14 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
-## r43: officer2, line 27
+## r43: officer2, line 17
 row: every B shot (listening): officer2 | curious slight, eyes on her | still, small breathing only
 face: curious slight
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 83 1.0 1.8
 
-## r44: officer2, line 28, lands on "crazy"
+## r44: officer2, line 18, lands on "crazy"
 row: 44 "That's crazy." | curious slight
 face: curious slight
 gesture: head shake from "crazy" -0.46
@@ -343,14 +221,14 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r44: officer1, line 28
+## r44: officer1, line 18
 row: every B shot (listening): officer1 | curious slight, eyes on her | still, small breathing only
 face: curious slight
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r45: officer1, line 29, lands on "crazy"
+## r45: officer1, line 19, lands on "crazy"
 row: 45 "So crazy." | sincere slight
 face: sincere slight
 gesture: nod from "crazy" -0.46
@@ -358,14 +236,14 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
-## r45: officer2, line 29
+## r45: officer2, line 19
 row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 83 1.0 1.8
 
-## r46: officer2, line 30, lands on "scourge"
+## r46: officer2, line 20, lands on "scourge"
 row: 46 "God, it is a scourge, you know. An absolute scourge." | sincere clear
 face: sincere clear
 gesture: head shake from "scourge" -0.46
@@ -374,14 +252,14 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r46: officer1, line 30
+## r46: officer1, line 20
 row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r47: officer1, line 31, lands on "know"
+## r47: officer1, line 21, lands on "know"
 row: 47 "I hate that this is happening to you and I just want you to know that we think it... super sucks." | sincere clear
 face: sincere clear
 gesture: hand to chest from "know" -0.92
@@ -390,14 +268,14 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
-## r47: officer2, line 31
+## r47: officer2, line 21
 row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 83 1.0 1.8
 
-## r48: officer2, line 32, lands on "big"
+## r48: officer2, line 22, lands on "big"
 row: 48 "Big sucks." | sincere clear
 face: sincere clear
 gesture: nod from "big" -0.46
@@ -405,7 +283,7 @@ keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
 
-## r48: officer1, line 32
+## r48: officer1, line 22
 row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small breathing only
 face: sincere slight
 keys focus: 0.1 at start

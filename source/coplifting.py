@@ -284,6 +284,10 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     st = _GR.at(t, T['grab'], T['crazy'])
     if t >= T['crazy']:
         return sp, robber_leaving(sp, t, st, yaw), None
+    if t < T['grab']:                              # Sam, 8 Dec: his walk in, the empty bag at his side
+        w = robber_arrive(t)
+        if w['walk'] is not None:
+            return sp, robber_leaving(sp, t, st, yaw, w), None
     j = CAST.pose(sp, st['fill'], 'L', yaw)
     if not T['grab'] <= t < T['crazy']:
         return sp, j, None
@@ -576,12 +580,110 @@ def robber_walk(t):
     return dict(gone=True)
 
 
+# ---- the walk in (Sam, 8 Dec: "walking down the street and into the shop on 'That's nuts'", "On 'what guy' he comes
+# through the door"). Planned like the walk out: along the pavement from past the shop front's far end (seen through
+# the glass all the way), then world.route on the places file's floor plan through the doorway's middle to his first
+# grab spot. The same 'walk' gait (no skating), timed so his body crosses the doorway at T['door_in'] and his last step
+# ends a whole gait cycle in (the pose he then stands in is the one the walk out starts from). The door: the shop's
+# glass door swings both ways on its floor spring, so going in he pushes it IN with his free palm, as he pushes it out
+# going out (door_open).
+STREET_START = (-3.3, -0.35)       # past the shop front's far end (x -2.4), on the pavement
+_IN = []
+
+
+def arrive_route():
+    if not _IN:
+        import world
+        _IN[:] = [STREET_START] + world.route(_setup()['D'], OUTSIDE, (_GR.X_AT, _GR._d(0)))
+    return _IN
+
+
+def _route_len(pts, upto_d=None):
+    """Metres along pts; with upto_d, only till the walk first crosses that depth."""
+    s = 0.0
+    for (xa, da), (xb, db) in zip(pts, pts[1:]):
+        ln = math.hypot(xb - xa, db - da)
+        if upto_d is not None and (da - upto_d) * (db - upto_d) <= 0 and da != db:
+            return s + ln * (upto_d - da) / (db - da)
+        s += ln
+    return s
+
+
+FRONT_END = -2.4                   # the shop front's far end: where camera B first sees him through the glass
+#                                   (looked, 8 Dec: the officers' heads then hide the pavement till a gap between them
+#                                   and the doorway; the camera is locked, so the timing puts him at the window's end
+#                                   on "That's nuts" and at the door on "What guy?")
+
+
+def _arrive_times():
+    """(t0 he sets off, t1 his last step lands, phase, v): v the walking speed that puts him at the front's end at
+    T['in'] and through the doorway at T['door_in'] (about 1 m/s, a brisk walk; the gait's stride follows it, so no
+    skating); phase shifts the gait so the walk ends on a whole cycle."""
+    pts = arrive_route()
+    lead = FRONT_END - STREET_START[0]
+    v = (_route_len(pts, FRONT_D) - lead) / (T['door_in'] - T['in'])
+    t0 = T['in'] - lead / v
+    dur = _route_len(pts) / v
+    return t0, t0 + dur, math.ceil(dur) - dur, v
+
+
+def robber_arrive(t):
+    """Where the robber is as he comes in: dict(x, d, facing, walk, lower=1.0, arriving=True); walk None before he sets
+    off (he is out of sight past the shop front) and once he has turned to the fridge. gone=True before he sets off."""
+    t0, t1, phase, v = _arrive_times()
+    pts = arrive_route()
+    if t < t0:
+        return dict(gone=True, walk=None, x=pts[0][0], d=pts[0][1], facing=90.0)
+    end_f = STAND['robber'][2]
+    if t >= t1:
+        (xa, da), (xb, db) = pts[-2:]
+        last = math.degrees(math.atan2(xb - xa, -(db - da)))
+        return dict(x=xb, d=db, facing=_ang(last, end_f, (t - t1) / TURN) % 360, walk=None, lower=1.0, arriving=True)
+    s, prev = (t - t0) * v, None
+    for (xa, da), (xb, db) in zip(pts, pts[1:]):
+        ln = math.hypot(xb - xa, db - da)
+        f = math.degrees(math.atan2(xb - xa, -(db - da)))
+        prev = f if prev is None else prev
+        if s <= ln:
+            return dict(x=xa + (xb - xa) * s / ln, d=da + (db - da) * s / ln, facing=_ang(prev, f, (s / v) / TURN) % 360,
+                        walk=t - t0 + phase, lower=1.0, arriving=True, v=v)
+        s -= ln
+        prev = f
+    return dict(x=pts[-1][0], d=pts[-1][1], facing=end_f, walk=None, lower=1.0, arriving=True)
+
+
+def _door_in(t):
+    """0..1 the door swung IN as he comes through (as door_open's push out, mirrored)."""
+    t0, t1, _, _ = _arrive_times()
+    if t < t0:
+        return 0.0
+    bar = (DOOR_HINGE - door_x()) / DOOR_W
+    ang, clear = 0.0, None
+    for k in range(int((min(t, t1) - t0) * 24) + 1):
+        tt = t0 + k / 24.0
+        w = robber_arrive(tt)
+        if w.get('gone') or w['walk'] is None:
+            continue
+        if clear is None and ang > 0 and w['d'] > FRONT_D + 1.05:
+            clear = tt
+        if clear is None:
+            palm_d = w['d'] + 0.5 * _push(w) + PALM_LEAD * (_push(w) > 0)
+            u = (palm_d - FRONT_D) / (DOOR_W * bar)
+            if u > 0:
+                ang = max(ang, min(DOOR_MAX, math.degrees(math.asin(min(1.0, u)))))
+    if clear is None and t >= t1:
+        clear = t1
+    if clear is not None:
+        ang *= 1.0 - _ease_c((t - clear) / 1.2)
+    return ang / 90.0
+
+
 def door_open(t):
     """The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as he
     walks through (the push bar crosses his path BAR of the way from the hinge), held at most DOOR_MAX degrees; once he is
     clear of its swing the closer brings it back (1.2 s)."""
     if t < T['crazy']:
-        return 0.0
+        return _door_in(t)
     bar = (DOOR_HINGE - door_x()) / DOOR_W
     ang, clear = 0.0, None
     for k in range(int((t - T['crazy']) * 24) + 1):
@@ -610,17 +712,17 @@ def _push(w):
     """0..1: his right hand up on the door from 0.7 m before it till his body is through."""
     if w.get('gone') or w['walk'] is None:
         return 0.0
-    d = w['d']
-    return _ease_c((FRONT_D + 0.75 - d) / 0.35) * (1.0 - _ease_c((FRONT_D - 0.25 - d) / 0.3))
+    x = FRONT_D - w['d'] if w.get('arriving') else w['d'] - FRONT_D    # how far he still is from the doorway
+    return _ease_c((0.75 - x) / 0.35) * (1.0 - _ease_c((-0.25 - x) / 0.3))
 
 
-def robber_leaving(sp, t, st, yaw):
+def robber_leaving(sp, t, st, yaw, w=None):
     """His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
-    with a small swing, the right hand pushing the door."""
+    with a small swing, the right hand pushing the door. w: robber_arrive's for the walk in (his empty bag)."""
     import coplifting_cast as CAST
     import moves as MV
     V = _setup()['V']
-    w = robber_walk(t)
+    w = robber_walk(t) if w is None else w
     base = V.standing(sp)
     if w.get('gone'):
         return CAST.pose(sp, st['fill'], 'L', yaw)
@@ -633,7 +735,7 @@ def robber_leaving(sp, t, st, yaw):
         return j
     unit = 0.00152 * sp.get('height', 1.75) / 1.75
     g = MV.GAITS['walk']
-    j = MV.gait(sp, w['walk'], 'walk', stride=WALK_V / g['sps'] / unit)
+    j = MV.gait(sp, w['walk'], 'walk', stride=w.get('v', WALK_V) / g['sps'] / unit)
     deg = V.snap(yaw)[0]
     # his LEFT hand carries the bag; the kit's straight-back drawing is its front drawing turned round, so there its
     # 'R' arm is his left (looked, chat 12: with 'L' the bag jumped to his right hand as the drawing went three-quarter
@@ -663,11 +765,9 @@ _SCRIPT = [
     ('c1', 'Hey, we heard there was, uh, a robbery.'), ('m', 'Four hours ago.'),
     ('c2', "That's nuts."), ('c1', 'Tell us about it.'), ('m', "It's the usual guy."),
     ('c1', 'What guy?'), ('c2', 'Yeah, what guy?'), ('m', 'The one who does this every day.'),
-    ('c1', 'Every day?'), ('c2', 'Wow, that must... suck!'), ('m', 'Yeah. It does.'),
-    ('c1', 'Huge bummer.'), ('c2', "So what's he look like."),
-    ('m', 'Same as last time I called you. Which was yesterday.'),
-    ('c1', 'Yesterday...'), ('c2', 'No... I would recall that...'), ('m', 'And the day before.'),
-    ('c1', 'No way.'), ('m', "Every day for months. Oh look, he's back."),
+    # Sam, 8 Dec ("The joke lands too late"): from "Every day?" to "Every day for months." cut; kept whole, with their
+    # acting, in reserve/coplifting (README.md there says how to put a scene back)
+    ('m', "Oh look, he's back."),
     ('c2', 'You got any CCTV of this guy.'), ('m', 'So much.'),
     ('c1', 'Damn, you should show that to someone.'), ('c2', 'Could help.'), ('c1', 'Help someone find him.'),
     ('c2', 'Someone should definitely stop this guy.'), ('m', "He's right there."),
@@ -676,6 +776,7 @@ _SCRIPT = [
     ('c1', 'I hate that this is happening to you and I just want you to know that we think it... super sucks.'),
     ('c2', 'Big sucks.'),
 ]
+ROWS = list(range(17, 25)) + list(range(35, 49))   # each line's brief row (rows 25-34 in reserve since 8 Dec)
 LINES, _t = [], 0.6
 for _w, _x in _SCRIPT:
     _d = max(0.8, len(_x.split()) / 2.6)
@@ -695,16 +796,23 @@ for _i, ln in enumerate(LINES):
         if SHOTS:
             SHOTS[-1] = (SHOTS[-1][0], SHOTS[-1][1], _st)
         SHOTS.append((_n, _st, DUR))
-assert len(SHOTS) == 19, len(SHOTS)
+assert len(SHOTS) == 11, len(SHOTS)       # 19 till Sam's cut (8 Dec)
 # beats (the board's key moments): "he's back", the robber at the fridge, "He's right there", he stops, he leaves
-T = {'back': LINES[18]['start'] + 1.6, 'grab': LINES[19]['start'] + 0.5, 'there': LINES[25]['start'],
-     'crazy': LINES[27]['end'], 'out': LINES[30]['start']}
+_L = {r: ln for r, ln in zip(ROWS, LINES)}           # by the brief's row, so a cut never renumbers the beats
+T = {'back': _L[35]['start'] + 0.3, 'grab': _L[36]['start'] + 0.5, 'there': _L[42]['start'],
+     'crazy': _L[44]['end'], 'out': _L[47]['start']}
+# Sam, 8 Dec: "The robber should be walking down the street and into the shop on 'That's nuts'" and "On 'what guy' he
+# comes through the door": he is on the street, seen through the glass, from "That's nuts"; his body crosses the
+# doorway on officer 1's "What guy?"; he walks on to the fridge (robber_arrive)
+T['in'] = _L[19]['start']
+T['door_in'] = _L[22]['start'] + 0.3
 # Sam, 8 Dec: "I'd like that fridge to be at least 40% empty by the time he leaves. It's fine to imply that more was
 # taken whilst we are facing the other way": products go during camera A's shots while he grabs (coplifting_grab.OFF)
 _GR.plan_offscreen([(a, b) for n, a, b in SHOTS if SHOT_VIEW[n] == 'side_a' and a < T['crazy'] and b > T['grab']])
 SHOT_CAST = {n: (['manager'] if v == 'side_a' else ['officer1', 'officer2']) for n, v in SHOT_VIEW.items()}
-for _n in ('15', '17', '19'):
-    SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
+for _n, _a, _b in SHOTS:                     # camera B from his walk in along the street (Sam, 8 Dec) to the end
+    if SHOT_VIEW[_n] == 'side_b' and _b > T['in']:
+        SHOT_CAST[_n] = SHOT_CAST[_n] + ['robber']
 # Rule 38: who must face the lens in each shot (posecheck's front-on check; a mark is a word of the drawn name): the
 # manager in camera A, both officers in camera B. The robber (side-on at the fridge, then walking out) and the
 # employee (her back to us, working) are not marked: their turn is the staging.
@@ -730,7 +838,11 @@ def stand_at(t):
     out of the door during the last lines."""
     out = {w: STAND[w] for w in ('manager', 'officer1', 'officer2')}
     out['employee'] = employee_at(t)
-    if t >= T['back']:
+    if t < T['grab']:                               # Sam, 8 Dec: walking in from the street (robber_arrive)
+        w = robber_arrive(t)
+        if not w.get('gone'):
+            out['robber'] = (w['x'], w['d'], w['facing'])
+    elif t >= T['grab']:
         if t < T['crazy']:                          # chat 15: at the spot in front of what he takes (or stepping)
             out['robber'] = (_GR.X_AT, _GR.spot(t, T['grab'], T['crazy'])[0], STAND['robber'][2])
         else:
@@ -755,8 +867,7 @@ import figure as F         # noqa: E402
 import mouths              # noqa: E402
 
 WHO = {'c1': 'officer1', 'c2': 'officer2', 'm': 'manager'}
-ROW0 = 17                                   # the brief's row of line 1 (rows 17-48 are the script)
-ACT_ID = [f'r{ROW0 + i}' for i in range(len(LINES))]
+ACT_ID = [f'r{r}' for r in ROWS]            # each line's brief row (ROWS: a cut line keeps no row)
 ACT_SPAN = {}
 for _i, _ln in enumerate(LINES):
     _a = 0.0 if _i == 0 else max(0.0, _ln['start'] - 0.2)
