@@ -17,3 +17,8 @@ Each new chat re-reads the rules and notes before doing any work. Across the fil
 
 And yet rules are being broken in every chat?
 
+### 2026-12-08T15:27:06
+• In 5 chats the biggest single cost was the automatic reminder and check messages added after every step, 31 to 37% of each chat and about 4.9% of a week in all. It was not drawing work.
+
+Explain this in detail.
+
