@@ -1131,3 +1131,28 @@ def piece_setting_changes_over_time():
     finally:
         C._GR.chiller_gone, PL.Piece.fresh = real_gone, real_fresh
     return now > 200 and old == 0, f'dots changed by taking six sandwiches: now {now}, the old way {old}'
+
+
+@test
+def painted_first_not_over():
+    """Coplifting chat 12: the clipping check said officer 2's yellow vest was drawn over officer 1's black arm (44.4 s)
+    because the arm, recorded alone on a clear layer, sits a pixel or two off the arm painted in the body. Officer 2 was
+    painted wholly before officer 1, so he cannot cover him: two people in paint order far-then-near are not a fault;
+    the same records with the far one painted after the near one still are."""
+    import numpy as np
+    import cover
+    fr = np.zeros((40, 40, 3), np.uint8)
+    fr[:, :] = (222, 236, 52)                         # the frame: the far one's colour shows over the near one's edge
+
+    def rec(name, owner, rng, col, seq):
+        px = np.zeros((40, 40, 4), np.uint8)
+        px[..., :3], px[..., 3] = col, 255
+        return dict(name=name, owner=owner, rng=rng, flat=False, surface=None, bottom=None, on=None, text='',
+                    kind='person', through=False, box=(0, 0, 40, 40), mask=np.ones((40, 40), bool), px=px, k=1.0,
+                    size=(1080, 1920), seq=(seq, seq))
+    near = rec('officer1 armR', 'officer1', (1.1, 1.3), (24, 20, 22), 5)
+    far = rec('officer2 body', 'officer2', (1.7, 1.9), (222, 236, 52), 2)
+    in_order = cover.faults([dict(far), dict(near)], fr)
+    out_of_order = cover.faults([dict(near, seq=(1, 1)), dict(far, seq=(3, 3))], fr)
+    return not in_order and len(out_of_order) == 1, \
+        f'far painted first: {len(in_order)} fault(s); far painted after: {len(out_of_order)}'

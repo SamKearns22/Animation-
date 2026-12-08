@@ -1,0 +1,40 @@
+== critique, round 12 pass 1 (2026-12-08): 11 fault(s), 2 can't tell
+-- look.md --
+1: Shop interior, two police officers, one talking mouth open, sign "GREGGS" cut off, "POLICE" vest, shopper behind.
+2: Same two officers, front officer mouth open surprised, "GREGGS" sign, "POLICE" vest, shopper left.
+3: Same officers, front one smiling slightly, arms bent at belt, "POLICE", "GREGGS", shopper far left.
+4: Grey-haired bearded man in dark hoodie reaches up to shelf, holds green bag; officer's shoulder foreground.
+5: Man in hoodie leans at fridge shelves, green bag in hand, looking down; officer's arm foreground.
+6: Front officer neutral face, bearded officer behind, "POLICE", "GREGGS", man far left with green bag.
+7: Man in hoodie seen from behind at shelves, green bag; officer's face edge and vest foreground.
+8: Two officers, front one lips pursed, bearded one frowning, "POLICE", "GREGGS", shopper tiny at left.
+9: Man with green bag walks away between shelves, tiny; officer's shoulder and vest foreground.
+10: Two officers, front one pursed mouth, bearded one smirking, "POLICE", "GREGGS", shopper small at left.
+11: Man with green bag far down aisle, looking sideways; officer's face edge and vest foreground.
+-- result.md --
+## Faults
+FAULT A1 P1 [1-3, 10]: robber is tiny at far left (cut by the frame edge on 3); bag held up and open, bottle grab, shove into bag, crouch and walking off all unreadable.
+FAULT A1 [4]: raised fist holds no bottle and no empty slot shows; the bag hangs closed low, not held up and open.
+FAULT P7 [3, 5, 6, 7]: no bent knees or drop on 3 and 5 (stands/leans at the waist, head floats forward); 6 and 7 stand with no stride.
+FAULT A1 P10 [8, 9]: no open, swinging door is shown; a glass-door bar crosses his body on 9, so he is not stepping through it.
+FAULT A1 [11]: he looks to be inside the shop behind the shelves, not outside on the pavement; 10 too small to read side-on.
+FAULT P1 [11]: bag hangs below the hand with a gap.
+FAULT P12 [1, 2, 3, 6, 8, 10]: officer 1's mouth opens wide on 1-2 and changes on 3, 6, 8, 10; officer 2's mouth changes on 8 and 10, with no words in the brief.
+FAULT P2 [1, 2, 8, 10]: officers look surprised or talk, frown or smirk; the brief says they pay no notice.
+FAULT P5 P3 [1, 2, 3, 6, 8, 10]: black arms start as wide blobs at the vest edge and bend into a V to the belt, like rubber.
+FAULT P5 [7, 9, 11]: the foreground officer's arm is one huge black curve with a clipped badge, starting inside the chest.
+FAULT P4 [1, 3, 6]: officer 1's beard is heavier than the reference stubble and varies between panels.
+CAN'T TELL P5 [4, 5]: the bottle, empty slot and bag held at the side; a sharper close-up of the hand and shelf would show them.
+CAN'T TELL M2 [1, 2]: the grab and shove are only 0.4 s apart; a strip of frames would show the pace.
+
+## Checked
+1-11
+
+## Cold look
+look.md read the robber's action on 1-3 as only a "shopper", and named no police-not-noticing. It called 10 and 11 a man "far down aisle", so the outside-pavement beat did not read. It called 8 and 9 a man "walks away between shelves", so the door beat missed.
+
+## Not on the list
+- The GREGGS sign is cropped by the officer's head; suggested line: a shop sign stays readable.
+- The robber is far smaller than the officers on 1-3; suggested line: the beat's actor is big enough to read at phone size.
+- Black letterbox bars under panels 1, 3, 6, 8, 10; suggested line: no unfilled frame area.
+

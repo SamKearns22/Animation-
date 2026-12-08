@@ -159,7 +159,8 @@ def _text(img, cam, pc, F, text, u, v, z, width_m, colour):
 def shop_front(p, img, cam, a, t):
     """The shop's glass front seen from inside (x: its width, z: floor to ceiling, depth: its plane). A low stall
     riser, glass panes split by thin mullions up to the head, a wall band above; a glass door at `door` (x from, to)
-    that swings in by `open` (0 shut, 1 at 90 degrees, hinged on its left as seen from inside). Through the glass: the
+    that swings in by `open` (0 shut, 1 at 90 degrees, hinged on its left as seen from inside; -1 swung out). Through
+    the glass: the
     pavement, the kerb, the road, and a row of shop fronts across the street with flats above (drawn behind and clipped
     to the glass, so nothing spills past the frame)."""
     import body as B
@@ -182,6 +183,14 @@ def shop_front(p, img, cam, a, t):
         q = _screen_poly(pc, cam, h)
         if q:
             md.polygon(q, fill=255)
+    if a.get('through'):                         # who is outside (paint_with's `beyond`: Coplifting chat 12, the robber
+        import cover                             # leaving): on the street's layer, far to near, so the glass, its
+        n0 = cover.mark()                        # sheen, the frames and the door leaf all come over them
+        keyed = [(float('inf'), n, fn) if callable(fn) else (fn[0], n, fn[1]) for n, fn in enumerate(a['through'])]
+        with cover.through():
+            for _, _, fn in sorted(keyed, key=lambda q: (-q[0], q[1])):
+                fn(lay)
+        cover.clip_since(n0, mask)               # the check sees them cut to the glass too
     img.paste(lay, (0, 0), mask)
     # a faint glass sheen and two reflection streaks per pane
     sheen = Image.new(img.mode, img.size, (214, 232, 240, 255) if img.mode == 'RGBA' else (214, 232, 240))
@@ -216,7 +225,7 @@ def shop_front(p, img, cam, a, t):
     for (u, w) in ((dx0, 0.07), (dx1, 0.07)):
         _pp(p, pc.poly3([(u - w / 2, 0, d - 0.01), (u + w / 2, 0, d - 0.01), (u + w / 2, head, d - 0.01),
                          (u - w / 2, head, d - 0.01)]), fr, INK, 1.4)
-    ang = math.radians(90.0 * max(0.0, min(1.0, a['open'])))
+    ang = math.radians(90.0 * max(-1.0, min(1.0, a['open'])))   # below 0: swung OUT, onto the pavement (chat 12)
     hinge = dx1                                  # seen from inside, facing the street: hinge on the right in plan x
     W = dx1 - dx0 - 0.06
 
@@ -828,7 +837,7 @@ def holding_oven(p, img, cam, a, t):
     F.poly(p, [(L - 0.1, -0.005, z1 - 0.075), (L - 0.07, -0.005, z1 - 0.075), (L - 0.07, -0.005, z1 - 0.045),
                (L - 0.1, -0.005, z1 - 0.045)], (220, 40, 40), None, 1)
     # the door: glass in a steel frame, hinged at its foot, swinging down and out towards the lens
-    ang = math.radians(90.0 * max(0.0, min(1.0, a['open'])))
+    ang = math.radians(90.0 * max(-1.0, min(1.0, a['open'])))   # below 0: swung OUT, onto the pavement (chat 12)
     hh = j1 - j0 + 0.04
 
     def dp(u, s):                                 # s 0 at the hinge to 1 at the top edge

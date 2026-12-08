@@ -249,7 +249,9 @@ def _add(img, rec, **kw):
     kw.setdefault('through', THROUGH[0])
     bb, m, px = rec
     k = 1080.0 / img.size[0]                       # supersampled pictures: boxes kept at 1080 x 1920
-    REC[0].items.append(dict(kw, box=bb, mask=m, px=px, k=k, size=img.size))
+    r = REC[0]
+    r.seq = getattr(r, 'seq', 0) + 1               # the paint order (Coplifting chat 12: who was painted first)
+    r.items.append(dict(kw, box=bb, mask=m, px=px, k=k, size=img.size, seq=(r.seq, r.seq)))
 
 
 @contextlib.contextmanager
@@ -452,8 +454,21 @@ def _merge(items):
             sl = (slice(by, by + b['mask'].shape[0]), slice(bx, bx + b['mask'].shape[1]))
             px[sl][b['mask']] = b['px'][b['mask']]
             m[sl] |= b['mask']
-        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px)
+        sq = [b['seq'] for b in (a, it) if b.get('seq')]
+        out[k] = dict(a, box=(x0, y0, x1, y1), mask=m, px=px,
+                      seq=(min(q[0] for q in sq), max(q[1] for q in sq)) if sq else None)
     return list(out.values())
+
+
+def painted_first(far, near):
+    """Two people, the further one painted wholly before any of the nearer one: paint order alone keeps the nearer one
+    on top, so a colour mismatch there is the record's own edge (an arm recorded alone on a clear layer is a pixel or
+    two off the arm painted in the body), not a fault (Coplifting chat 12: officer 1's black arm, drawn last, judged
+    covered by officer 2's yellow vest along its edge)."""
+    if far.get('kind') != 'person' or near.get('kind') != 'person':
+        return False
+    fs, ns = far.get('seq'), near.get('seq')
+    return bool(fs and ns and fs[1] < ns[0])
 
 
 def _over(a, b, frame, others=()):
@@ -510,6 +525,9 @@ def _excused(near, far):
     camera looks down on the surface, so what sits on it covers it (Milburn's hands on his papers: no fault)."""
     if far.get('through') and near.get('kind') != 'person' and not near.get('through'):
         return True                                  # seen through a doorway: the painter clips them to it
+    if near.get('through') and far.get('kind') != 'person' and not far.get('through'):
+        return True                                  # the same the other way round (Coplifting chat 12: the robber
+                                                     # outside, read as nearer than the shop front he is seen through)
     if near['flat'] and far.get('bottom') is not None and near.get('surface') is not None:
         return far['bottom'] >= near['surface'] - REST   # a resting hand's lowest drawn edge dips below the top
     if near.get('on') and near['on'] == far['name'] or far.get('on') and far['on'] == near['name']:
@@ -711,7 +729,7 @@ def faults(items, frame, allowed=lambda a, b: False):
                 near, far = b, a
             else:
                 continue                            # side by side in depth
-            if _excused(near, far) or allowed(near, far):
+            if _excused(near, far) or allowed(near, far) or painted_first(far, near):
                 continue
             n, _ = _over(near, far, frame, [o for o in items if o is not near and o is not far])
             if n >= MIN_PX:
