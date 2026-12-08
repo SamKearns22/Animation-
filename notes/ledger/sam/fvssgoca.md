@@ -12,3 +12,8 @@ Why are you breaking rules so often right now? It makes getting anything done re
 ### 2026-12-08T15:25:15
 Y
 
+### 2026-12-08T15:26:35
+Each new chat re-reads the rules and notes before doing any work. Across the film that is about 17% of the cost, or 7% of a week.
+
+And yet rules are being broken in every chat?
+
