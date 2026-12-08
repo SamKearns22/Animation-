@@ -243,10 +243,16 @@ _For clips, animatics and finals:_
   the job's notes, results in `notes/learn/`): no kit tests, body check or critique; sent as made. The body check runs
   only when asked (`BODYCHECK=1`); kit tests at a major film's start (when I give the screenplay and title) and end (when I ask for the film's lessons) only (kittest `practice_mode`, `kit_tests_per_film`).
   **Always test anything we build** (its own kit test, run once).
-  **The one exception: the movement monitor runs by itself (Sam's Y and Y, 7 Dec)** on every complicated shot (two or
-  more people moving, anything held or moved, any contact) at blocking and before every clip or animatic, for every
-  film from Coplifting on: "This tool must be applicable to any conceivable situation." What it is and why:
-  notes/proposals/movement-monitor.md; the tool: `source/monitor.py`.
+  **The movement monitor (Sam's Y and Y, 7 Dec; narrowed by Sam, 8 Dec):** it runs by itself ONLY on a new or
+  ambitious movement being built for the first time, until it comes out clean; everything else only when I ask.
+  Sam, 8 Dec: "I should manually ask for the tool to be used except in the case where you are building a new or
+  ambitious movement for the first time. So for example, if I gave you the screenplay for this current film now, you
+  would run it on the employee and robber movements automatically as you have already judged them as something that
+  could have a high likelihood of error." And: "Ensure this applies to all future films." At the plan, each movement
+  the estimate calls NEW, or that is ambitious (hands taking, carrying or putting things; touching; crowds; a moving
+  camera; anything the "Methods for this film" list calls NO PROVEN WAY YET), is marked `new=True` in
+  `source/FILM_monitor.py`; offer the monitor in the check line for the rest. (Design: notes/proposals/movement-monitor.md;
+  kittest `monitor_runs_by_itself_only_on_new_moves`.)
 - **No check sheet before an animatic unless I ask**: render the animatic and send it; my notes come on the animatic itself.
   **No animatic while a shot is missing anyone the brief puts in it**: say so instead.
 - **"Override" skips everything between me and that one ask (Sam's pick, 23 Nov):** when my own latest message has

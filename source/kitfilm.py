@@ -157,6 +157,31 @@ def begun(film, notes_dir=None):
         return False
 
 
+def monitor_list(film):
+    """Sam, 8 Dec ("Ensure this applies to all future films"): every film starts with source/FILM_monitor.py, the
+    list of its new or ambitious moves that the movement monitor watches by itself while they are built (new=True);
+    filled in at the plan (job-packs, Plan). Never overwrites one that exists."""
+    mod = _norm(film).replace('-', '_').replace(' ', '_')
+    p = os.path.join(ROOT, 'source', f'{mod}_monitor.py')
+    if os.path.exists(p):
+        return p
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(f'''"""MAP  {film}'s moves for the movement monitor (source/monitor.py). Sam, 8 Dec: it watches by itself only
+a NEW or ambitious move being built for the first time (new=True), until it comes out clean; the rest on his ask.
+Fill in at the plan: one line per such moment (who, does: takes/puts/touches/appears/vanishes/moves, what, the
+time from the film's own plan). Example: source/coplifting_monitor.py.
+
+  monitor_beats(t0, t1) .. the list
+"""
+
+
+def monitor_beats(t0, t1):
+    return []      # e.g. dict(t=12.4, who='robber', does='takes', hand='R', what='a drink', new=True)
+''')
+    print(f'movement monitor: wrote {os.path.relpath(p, ROOT)}: fill in the new or ambitious moves at the plan')
+    return p
+
+
 def begin(film, notes_dir=None, sid=None, path=None, launch_fn=None):
     """Sam gave the screenplay and title in this chat: the start line in the notes, the start row, the run."""
     p = os.path.join(notes_dir or os.path.join(ROOT, 'notes'), f'{_norm(film)}.md')
@@ -164,6 +189,8 @@ def begin(film, notes_dir=None, sid=None, path=None, launch_fn=None):
         with open(p, 'a', encoding='utf-8') as f:
             f.write(f'\nScreenplay and title: given {datetime.now(timezone.utc):%d %b %Y} (the film\'s start: kit tests, rule 90)\n')
     sid = sid or sid_now()
+    if notes_dir is None:
+        monitor_list(film)                       # Sam, 8 Dec: the moves the movement monitor watches while built
     if not any(_norm(r[0]) == _norm(film) and r[1] == 'start' for r in rows(path)):
         _add(_norm(film), 'start', sid, path)
         if AT_START:

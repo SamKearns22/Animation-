@@ -88,3 +88,10 @@ advised, not automatic", 26 Nov).
   (heads and hands judged against their own body); things with size allow their own depth (a cop in his car).
 - Next (to make "any situation" true): record GTA-style 3D people and vehicles through the recorder
   (cover.person/thing around their drawing) so a person in a car is seen; first new film with a 3D vehicle does it.
+
+## Narrowed (Sam, 8 Dec)
+"I should manually ask for the tool to be used except in the case where you are building a new or ambitious movement
+for the first time ... Ensure this applies to all future films." Built: monitor.auto watches by itself only beats
+marked new=True not yet passed (notes/monitor/FILM-passed.tsv); MONITOR=1 or `monitor.py FILM T0 T1` on his ask;
+kitfilm.begin writes every new film's source/FILM_monitor.py; job-packs Plan marks the moves; kittest
+monitor_runs_by_itself_only_on_new_moves PASS. Picture sent: animations/movement-monitor-what-it-sees.jpg.
