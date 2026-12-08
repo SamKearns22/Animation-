@@ -25,3 +25,6 @@ Explain this in detail.
 ### 2026-12-08T15:30:35
 Would the message checker be value for money?
 
+### 2026-12-08T15:31:45
+Then you've identified a problem and provided a bad solution and now are leaving the problem existing as it is
+
