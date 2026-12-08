@@ -354,6 +354,9 @@ def robber_pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
     else:
         V.arm_to(j, 'R', val, 'down', shape)
     _look_at_product(view, j, t, yaw)
+    deg_, _ = V.snap(yaw)                          # chat 16 (Sam, 8 Dec: "broke the head and neck entirely"): the
+    if V.project(j['shR'], deg_)[1] < V.project(j['shL'], deg_)[1]:   # far arm reaching up to the top shelf passes
+        j['behind'] = set(j.get('behind', set())) | {'R'}             # BEHIND his head, never over his face
     if st['held'] is not None:                     # the product from the shelf to the bag: drawn before the bag,
         j['props'] = [_GR.card_prop(st['held'], st['pushed'])] + list(j['props'])   # whose front hides it going in
         if not st['pushed']:                       # chat 12 (looked: 46.0 and 46.85 s): the product was painted over his

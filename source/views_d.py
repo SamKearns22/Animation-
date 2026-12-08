@@ -309,12 +309,31 @@ BENT_NECK = {'side': ([(-26, -80), (24, -80), (34, 8), (-30, 8)]),
 FACE_KEYS = ('wide', 'lid4', 'look', 'look_v', 'brow_up', 'frown', 'smile', 'mouth', 'blink', 'anger')
 
 
+# Coplifting chat 16 (Sam, 8 Dec, on the grab clip: "So you fixed the grabs but broke the head and neck entirely";
+# his chat 9 note "leaning far too forward with his head" come back): the film tipped the head as far as the look
+# needed (40 degrees down at a low shelf: the face sank into the chest, no neck; 23 up: the neck stretched long and
+# thin). The chat 10 fix was a number in the film (LUNGE), so the next film reach brought it back. The limit is now
+# the kit's: a head tips on its neck at most NECK_NOD (nod units, views_c.NOD_DEG each; down +), and the EYES look the
+# rest of the way, up to EYE_DEG (a real eye turns about 30 degrees before the head must follow). world.gaze counts
+# the eyes (face settings' eye_pitch), so the looking check reads where he truly looks.
+NECK_NOD = (-3.0, 5.0)
+EYE_DEG = 30.0
+
+
+def neck_nod(nod):
+    """(the nod as drawn, held within NECK_NOD; the degrees of pitch left over for the eyes, within EYE_DEG)."""
+    held = max(NECK_NOD[0], min(NECK_NOD[1], nod))
+    rest = (nod - held) * NOD_DEG
+    return held, max(-EYE_DEG, min(EYE_DEG, rest))
+
+
 def face_settings(sp, head_yaw, nod=0.0, roll=0.0, tip=0.0):
     """The face as the code draws it (Patriots 5 chat 27, actcheck's face measure; Sam's notes 24, 36, 44): the house
     face's settings (eyes wide, lid, look, brows, frown, smile, mouth, blink) and the head's turn (degrees), nod, roll
     and tip, for whoever records the drawing (cover's 'head' tap)."""
     f = {k: sp[k] for k in FACE_KEYS if k in sp}
-    f.update(head_yaw=float(head_yaw or 0.0), nod=float(nod or 0.0), roll=float(roll or 0.0), tip=float(tip or 0.0))
+    f.update(head_yaw=float(head_yaw or 0.0), nod=float(nod or 0.0), roll=float(roll or 0.0), tip=float(tip or 0.0),
+             eye_pitch=float(sp.get('_eye_pitch', 0.0)))   # degrees the eyes look down (+) past the head (neck_nod)
     return f
 
 
@@ -545,6 +564,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     hips_far = sorted('LR', key=lambda sd: depth['hip' + sd])
     arms_far = sorted('LR', key=lambda sd: depth['sh' + sd])
     behind = set(j.get('behind', set()))
+    film_behind = set(behind)
     if view in ('three', 'side', 'three_back'):
         behind.add(arms_far[0])
     # DWP'd chat 8 (Sam, 3 Dec: "a clear barrier between the shoulder and the torso", the coach three-quarter, both
@@ -739,6 +759,12 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     life = sp.get('head_life')                    # head acting from the voice (headlife.py) or set by hand in the pose
     roll, nod = life.at_time(t) if life is not None and t is not None else (0.0, 0.0)
     roll, nod = roll + j.get('head_roll', 0.0), nod + j.get('nod', 0.0)
+    if sp.get('one_line'):                        # new films: the neck always shows (Coplifting chat 16)
+        nod, sp_draw['_eye_pitch'] = neck_nod(nod)
+        if sp_draw['_eye_pitch']:                 # the eyes look the rest of the way (the coloured part up or down)
+            import faces as _FA
+            share = max(-1.0, min(1.0, sp_draw['_eye_pitch'] / EYE_DEG))
+            sp_draw['gaze_dy'] = sp_draw.get('gaze_dy', 0.0) + share * 0.0508 * _FA.H / 1.8 * 0.85
     if roll:                                      # tipped sideways about the top of the neck
         up_head = Rolled(up_head, roll, (hdx, -50.0 + sp_draw['head_dy']))
     tip = _tips(j, sp, sp_draw, hv)
@@ -897,8 +923,8 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
                 hand(p, j2, sd, sp, j2.get('hand', {}).get(sd, 'fist'))
     if sp.get('arm_depth') and head_paint is not None and img.mode == 'RGBA':
         for sd in 'LR':                            # Right first time, limit 2: the rest of any arm in front of the face
-            if sd in overed:
-                continue
+            if sd in overed or sd in film_behind:  # an arm the film puts behind (Coplifting chat 16: the far
+                continue                           # arm to the top shelf was laid over his face, j['behind'] ignored)
             m = over_head_mask(j, sd, sp_draw, lean, view_deg, L, head_paint, hair_box, img.size)
             if m is None:
                 continue

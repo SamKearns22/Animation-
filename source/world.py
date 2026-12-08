@@ -569,7 +569,8 @@ def item_faults(r):
 
 def gaze(P):
     """(the head's centre, the unit way the face points) in the camera's metres, from the head as DRAWN: its own turn
-    (the face's head_yaw, not the body's), the trunk's lean, the nod (views' NOD_DEG a unit) and the tip."""
+    (the face's head_yaw, not the body's), the trunk's lean, the nod (views' NOD_DEG a unit), the tip and the eyes'
+    own look up or down past the head (Coplifting chat 16: the kit holds the head's tip, the eyes do the rest)."""
     sol = {s.part: s for s in P.get('solids', [])}
     if 'head' not in sol:
         return None
@@ -578,7 +579,8 @@ def gaze(P):
     hy = float(f['head_yaw']) if 'head_yaw' in f else float(P['yaw'])
     deg, left = views_c.snap(hy)                       # the head is DRAWN in five turns (front, three-quarter, side,
     yaw = math.radians(-deg if left else deg)          # three-quarter back, back): the turn a viewer sees is the drawn one
-    pitch = math.radians(P.get('lean', 0.0) + views_c.NOD_DEG * float(f.get('nod', 0.0)) + float(f.get('tip', 0.0)))
+    pitch = math.radians(P.get('lean', 0.0) + views_c.NOD_DEG * float(f.get('nod', 0.0)) + float(f.get('tip', 0.0))
+                         + float(f.get('eye_pitch', 0.0)))   # the eyes look past the head's tip (views_d.neck_nod)
     g = np.array((math.sin(yaw) * math.cos(pitch), -math.sin(pitch), -math.cos(yaw) * math.cos(pitch)))
     return sol['head'].a, g
 
