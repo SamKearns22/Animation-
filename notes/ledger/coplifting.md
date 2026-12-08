@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 22.0% of a week; spent 43.59% (+21.59); 21 chats, 0 rounds, 1 notes, 0 repeated.**
+**Estimate 22.0% of a week; spent 43.67% (+21.67); 22 chats, 0 rounds, 1 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -44,6 +44,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-08 | a197bbba | est | sonnet | auto |  | 0.65 |  | 0 | 0 |
 | 2026-12-08 | 1326e421 | est | opus | auto |  | 1.2 |  | 0 | 0 |
 | 2026-12-08 | c5af655e | est | opus | auto |  | 1.03 |  | 0 | 0 |
+| 2026-12-08 | d52f619d | est | sonnet | auto |  | 0.08 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-07 woUZpPfZ (plan): 43 steps, history 118k at the end; Claude's words (thinking and writing) 30.2%, start-up reading 26.6%, tool search 22.3%, renders 14.9%, messages and reminders 3.3%, app tools (chats, files sent) 1.3%, small shell commands (listing, moving, copying) 0.9%, reading chat records 0.3%, tool lookups 0.1%
@@ -65,6 +66,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-08 a197bbba (auto): 71 steps, history 126k at the end; memory lapses (re-paying for the whole chat after a gap) 39.1%, start-up reading 23.1%, Claude's words (thinking and writing) 14.8%, messages and reminders 9.3%, tool search 9.1%, app tools (chats, files sent) 2.6%, renders 0.9%, routine 0.6%, pictures 0.5%
 - 2026-12-08 1326e421 (auto): 74 steps, history 185k at the end; Claude's words (thinking and writing) 30%, tool search 27.2%, start-up reading 19.9%, messages and reminders 5.9%, film-file search 5.2%, reading chat records 3.7%, edit results 3.3%, renders 2.6%, running checks and tools 1.5%, reading notes 0.7%, small shell commands (listing, moving, copying) 0.1%
 - 2026-12-08 c5af655e (auto): 72 steps, history 162k at the end; Claude's words (thinking and writing) 31.6%, start-up reading 22.7%, film-file search 19.4%, tool search 11.9%, running checks and tools 5.3%, messages and reminders 4%, pictures 2.2%, small shell commands (listing, moving, copying) 1.4%, renders 0.8%, page.py 0.6%, app tools (chats, files sent) 0.2%
+- 2026-12-08 d52f619d (auto): 9 steps, history 60k at the end; start-up reading 80%, Claude's words (thinking and writing) 8.5%, tool search 7.5%, messages and reminders 1.8%, film-file search 0.9%, app tools (chats, files sent) 0.8%, reading files outside the project (scratch, logs) 0.5%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-07 woUZpPfZ (plan): start-up floor 36.6%, Claude's words 28.9%, new writes 22.6%, carried history 12%. Biggest origins: Claude's words 41.6%, start-up floor 36.6%, result: tool search 14.3%. Leftover 0%
@@ -86,9 +88,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-08 a197bbba (auto): new writes 53.7%, start-up floor 24.6%, Claude's words 11.1%, carried history 10.6%. Biggest origins: cache re-write 41.7%, start-up floor 24.6%, Claude's words 15.8%. Leftover 0%
 - 2026-12-08 1326e421 (auto): Claude's words 26.2%, start-up floor 25.9%, new writes 24.1%, carried history 23.9%. Biggest origins: Claude's words 39.1%, start-up floor 25.9%, result: tool search 17%. Leftover 0%
 - 2026-12-08 c5af655e (auto): start-up floor 30.3%, Claude's words 27.3%, new writes 23%, carried history 19.4%. Biggest origins: Claude's words 42.2%, start-up floor 30.3%, result: film-file search 9.9%. Leftover 0%
+- 2026-12-08 d52f619d (auto): start-up floor 85.2%, Claude's words 7%, new writes 7%, carried history 0.8%. Biggest origins: start-up floor 85.2%, Claude's words 9%, result: tool search 3%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 19% of the film (8.19% of a week over 19 chats: start 7.71, re-learning 0.48; 0.43% a chat; step-1 context re-read is 15% of a chat on average); checked against the app on 4 chats: measured 7.58% vs app 7.02% (+8%).
+A new chat's start and re-learning cost 19% of the film (8.26% of a week over 20 chats: start 7.78, re-learning 0.48; 0.41% a chat; step-1 context re-read is 15% of a chat on average); checked against the app on 4 chats: measured 7.58% vs app 7.02% (+8%).
 - 2026-12-07 woUZpPfZ: step-1 context 53k; first real work at step 36 (0.55% of a week); read before it: notes/_template.md 2k, guides/satire.md 2k, guides/job-packs.md 1.8k, guides/film-quality-rules.md 1.8k, source/people.py 1.5k, notes/ledger/sam/wouzppfz.md 1.2k
 - 2026-12-07 rTWFt11L: step-1 context 54k; first real work at step 39 (0.56% of a week); read before it: source/hair3d.py 6.2k, guides/acting-set.md 3.6k, source/people.py 3.1k, source/facehouse_c.py 2k, source/bob3d.py 1.9k, source/people_turned.py 1.6k
 - 2026-12-07 s56jGGtE: step-1 context 54k; first real work at step 51 (0.66% of a week); read before it: source/people.py 6.9k, source/power_crime_cast.py 4.5k, source/people_parts.py 3.1k, notes/coplifting.md 2.4k, /tmp/claude-0/s/776865875329/scratchpad/sheet0.jpg 1.6k, source/disguise.py 1.2k
@@ -108,3 +111,4 @@ A new chat's start and re-learning cost 19% of the film (8.19% of a week over 19
 - 2026-12-08 a197bbba: step-1 context 54k; first real work at step 4 (0.07% of a week); read before it: 
 - 2026-12-08 1326e421: step-1 context 53k; first real work at step 41 (0.67% of a week); read before it: notes/coplifting.md 6k, guides/film-quality-rules.md 6.3k, source/coplifting_grab.py 4.2k, source/world.py 2.2k, source/stepup.py 0.9k, notes/ledger/sam/c3ud3qt1.md 0.7k
 - 2026-12-08 c5af655e: step-1 context 54k; first real work at step 33 (0.48% of a week); read before it: source/coplifting.py 8k, /tmp/claude-0/s/878177668662/scratchpad/row.png 1.6k, source/coplifting_work.py 1.1k, guides/job-packs.md 0.9k, source/page.py 0.8k, source/acting.py 0.9k
+- 2026-12-08 d52f619d: step-1 context 54k; first real work at step 5 (0.07% of a week); read before it: guides/job-packs.md 0.6k
