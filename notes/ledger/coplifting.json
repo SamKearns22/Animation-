@@ -5541,6 +5541,30 @@
      "4-6 P14: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.",
      "1-6 P4: no references were supplied (the check sheet says \"no reference\"). A face crop beside each cast-sheet tile would show it."
     ]
+   },
+   {
+    "round": 12,
+    "pass": 1,
+    "stage": "notes",
+    "date": "2026-12-08",
+    "hunt": 1,
+    "faults": 11,
+    "cant_tell": 2,
+    "open": [
+     "1-3,10 A1 P1: robber is tiny at far left (cut by the frame edge on 3); bag held up and open, bottle grab, shove into bag, crouch and walking off all unreadable.",
+     "4 A1: raised fist holds no bottle and no empty slot shows; the bag hangs closed low, not held up and open.",
+     "3,5-7 P7: no bent knees or drop on 3 and 5 (stands/leans at the waist, head floats forward); 6 and 7 stand with no stride.",
+     "8-9 A1 P10: no open, swinging door is shown; a glass-door bar crosses his body on 9, so he is not stepping through it.",
+     "11 A1: he looks to be inside the shop behind the shelves, not outside on the pavement; 10 too small to read side-on.",
+     "11 P1: bag hangs below the hand with a gap.",
+     "1-3,6,8,10 P12: officer 1's mouth opens wide on 1-2 and changes on 3, 6, 8, 10; officer 2's mouth changes on 8 and 10, with no words in the brief.",
+     "1-2,8,10 P2: officers look surprised or talk, frown or smirk; the brief says they pay no notice.",
+     "1-3,6,8,10 P5 P3: black arms start as wide blobs at the vest edge and bend into a V to the belt, like rubber.",
+     "7,9,11 P5: the foreground officer's arm is one huge black curve with a clipped badge, starting inside the chest.",
+     "1,3,6 P4: officer 1's beard is heavier than the reference stubble and varies between panels.",
+     "4-5 P5: the bottle, empty slot and bag held at the side; a sharper close-up of the hand and shelf would show them.",
+     "1-2 M2: the grab and shove are only 0.4 s apart; a strip of frames would show the pace."
+    ]
    }
   ],
   "lines": {
@@ -5553,7 +5577,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 12,
+    "faults": 14,
     "false": 0
    },
    "O3": {
@@ -5561,11 +5585,11 @@
     "false": 0
    },
    "A1": {
-    "faults": 7,
+    "faults": 11,
     "false": 0
    },
    "P3": {
-    "faults": 5,
+    "faults": 6,
     "false": 0
    },
    "O2": {
@@ -5589,7 +5613,7 @@
     "false": 0
    },
    "P4": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "S1": {
@@ -5597,7 +5621,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 3,
+    "faults": 5,
     "false": 0
    },
    "S6": {
@@ -5605,7 +5629,7 @@
     "false": 0
    },
    "P2": {
-    "faults": 9,
+    "faults": 10,
     "false": 0
    },
    "O4": {
@@ -5613,7 +5637,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "P11": {
@@ -5621,7 +5645,7 @@
     "false": 0
    },
    "P12": {
-    "faults": 2,
+    "faults": 3,
     "false": 0
    },
    "P8": {
@@ -5657,7 +5681,7 @@
     "false": 0
    },
    "P10": {
-    "faults": 1,
+    "faults": 2,
     "false": 0
    },
    "A4": {
