@@ -25,3 +25,16 @@ No work needs to be done on the film at this moment. But this method of animatin
 
 How can I trust you to implement this successfully?
 
+### 2026-12-08T21:06:50
+The joke lands too late in my current screenplay.
+
+- The robber should be walking down the street and into the shop on 'That's nuts'
+
+- on 'what guy' he comes through the door.
+
+- after 'the one who does this every day', jump straight to her saying 'oh look, he's back'. Keep the scenes in between in a reserve folder just in case we use them again.
+
+Otherwise the quality of the film is good and the remaining problems are about my screenplay and not your production.
+
+Handover to Opus medium to fix.
+
