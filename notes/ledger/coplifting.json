@@ -6289,6 +6289,282 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-08",
+   "chat": "8061bbc2",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.46,
+   "src": "estimate",
+   "sid": "session_01GznaAVNQiuSP57VaojRKLC",
+   "steps": 33,
+   "hist_k": 107,
+   "kinds": {
+    "film-file search": 0.6,
+    "tool search": 15.3,
+    "renders": 1.9,
+    "pictures": 9.4,
+    "running checks and tools": 0.4,
+    "small shell commands (listing, moving, copying)": 5.2,
+    "tool lookups": 1.3,
+    "start-up reading": 38.0,
+    "Claude's words (thinking and writing)": 25.6,
+    "messages and reminders": 2.3
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 15,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 9,
+    "other": 7
+   },
+   "split": {
+    "usd": 1.6791,
+    "total": 1.6791,
+    "floor_k": 52,
+    "blocks": {
+     "start-up floor": 43.0,
+     "new writes": 26.3,
+     "Claude's words": 21.0,
+     "carried history": 9.7
+    },
+    "origins": {
+     "start-up floor": 43.0,
+     "Claude's words": 29.0,
+     "result: pictures": 12.8,
+     "result: tool search": 10.5,
+     "messages and reminders": 2.6,
+     "result: other": 1.6,
+     "result: film-file search": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 43.0,
+     "thinking": 13.7,
+     "looking at pictures": 12.8,
+     "reading notes": 7.5,
+     "writing code": 6.9,
+     "commands": 6.4,
+     "our hooks (start-up, checks after each step)": 2.3,
+     "reading guides": 2.2,
+     "messages to Sam": 2.0,
+     "tool lookups": 1.6,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "reading film code": 0.3,
+     "background-job notices": 0.2,
+     "the app's notices and reminders": 0.2,
+     "start-up and handover tools": 0.2,
+     "reading kit code": 0.1,
+     "running checks and tools": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 52,
+    "work_step": 9,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "notes/coplifting.md",
+      5.1,
+      0.0672
+     ],
+     [
+      "notes/ledger/sam/ewhhg2pw.md",
+      1.1,
+      0.0139
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0131
+     ],
+     [
+      "source/monitor.py",
+      1.0,
+      0.0131
+     ],
+     [
+      "source/coplifting_monitor.py",
+      0.4,
+      0.0054
+     ],
+     [
+      "notes/ledger/sam/vaojrklc.md",
+      0.0,
+      0.0006
+     ]
+    ],
+    "base_pct": 18.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "other": 9,
+     "film notes": 3,
+     "shared:monitor.py": 1,
+     "shared:limits.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "cd /home/user/Animation-; git status | head -5; git log --oneline -5; python3 so",
+      "",
+      928
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "notes/handover*",
+      "cd /home/user/Animation-; git fetch origin claude/create-claude-md-oe8z4g 2>&1|t",
+      "",
+      828
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "cd /home/user/Animation-; git merge --no-edit FETCH_HEAD 2>&1|tail -2; git show ",
+      "",
+      20145
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/ledger/sam/vaojrklc.md notes/ledger/sam notes/coplifting.md",
+      "monitor|movement tool|sam,? chat 1[23]",
+      "",
+      373
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/ledger/sam/ewhhg2pw.md guides/job-packs.md",
+      "movement",
+      "",
+      4314
+     ],
+     [
+      5,
+      "other",
+      "shared:monitor.py",
+      "guides/job-packs.md source/monitor.py",
+      "cd /home/user/Animation-; sed -n 95,125p guides/job-packs.md; head -60 source/mo",
+      "",
+      8260
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/data/monitor/coplifting/ source/coplifting_monitor.py",
+      "cd /home/user/Animation-; ls source/data/monitor/coplifting/ 2>&1; cat source/co",
+      "",
+      1732
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ls animations/coplifting-rehearsal-grab-frames | head;",
+      "",
+      282
+     ],
+     [
+      14,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "cd /home/user/Animation-; python3 .claude/hooks/limits.py sheet /tmp/claude-limi",
+      "",
+      28
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; ls animations/coplifting-rehearsal-grab-frames | sed -",
+      "",
+      453
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'EOF' from PIL import Image, ImageDraw t0=",
+      "",
+      94
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -3 /tmp/mon_grab.log; tail -3 /tmp/mon_walk.log 2>/dev/null",
+      "",
+      334
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "report|Traceback|Error",
+      "",
+      267
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "report|Traceback|Error",
+      "",
+      611
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "source/data/monitor/coplifting/*",
+      "cd /home/user/Animation-; for d in 44.4-51.0 57.8-64.4; do f=$(ls -d source/data",
+      "",
+      146
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "source/data",
+      "layers$",
+      "",
+      1037
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -6539,30 +6815,6 @@
      "4-6 P14: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.",
      "1-6 P4: no references were supplied (the check sheet says \"no reference\"). A face crop beside each cast-sheet tile would show it."
     ]
-   },
-   {
-    "round": 12,
-    "pass": 1,
-    "stage": "notes",
-    "date": "2026-12-08",
-    "hunt": 1,
-    "faults": 11,
-    "cant_tell": 2,
-    "open": [
-     "1-3,10 A1 P1: robber is tiny at far left (cut by the frame edge on 3); bag held up and open, bottle grab, shove into bag, crouch and walking off all unreadable.",
-     "4 A1: raised fist holds no bottle and no empty slot shows; the bag hangs closed low, not held up and open.",
-     "3,5-7 P7: no bent knees or drop on 3 and 5 (stands/leans at the waist, head floats forward); 6 and 7 stand with no stride.",
-     "8-9 A1 P10: no open, swinging door is shown; a glass-door bar crosses his body on 9, so he is not stepping through it.",
-     "11 A1: he looks to be inside the shop behind the shelves, not outside on the pavement; 10 too small to read side-on.",
-     "11 P1: bag hangs below the hand with a gap.",
-     "1-3,6,8,10 P12: officer 1's mouth opens wide on 1-2 and changes on 3, 6, 8, 10; officer 2's mouth changes on 8 and 10, with no words in the brief.",
-     "1-2,8,10 P2: officers look surprised or talk, frown or smirk; the brief says they pay no notice.",
-     "1-3,6,8,10 P5 P3: black arms start as wide blobs at the vest edge and bend into a V to the belt, like rubber.",
-     "7,9,11 P5: the foreground officer's arm is one huge black curve with a clipped badge, starting inside the chest.",
-     "1,3,6 P4: officer 1's beard is heavier than the reference stubble and varies between panels.",
-     "4-5 P5: the bottle, empty slot and bag held at the side; a sharper close-up of the hand and shelf would show them.",
-     "1-2 M2: the grab and shove are only 0.4 s apart; a strip of frames would show the pace."
-    ]
    }
   ],
   "lines": {
@@ -6575,7 +6827,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 14,
+    "faults": 12,
     "false": 0
    },
    "O3": {
@@ -6583,11 +6835,11 @@
     "false": 0
    },
    "A1": {
-    "faults": 11,
+    "faults": 7,
     "false": 0
    },
    "P3": {
-    "faults": 6,
+    "faults": 5,
     "false": 0
    },
    "O2": {
@@ -6611,7 +6863,7 @@
     "false": 0
    },
    "P4": {
-    "faults": 3,
+    "faults": 2,
     "false": 0
    },
    "S1": {
@@ -6619,7 +6871,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 5,
+    "faults": 3,
     "false": 0
    },
    "S6": {
@@ -6627,7 +6879,7 @@
     "false": 0
    },
    "P2": {
-    "faults": 10,
+    "faults": 9,
     "false": 0
    },
    "O4": {
@@ -6635,7 +6887,7 @@
     "false": 0
    },
    "P7": {
-    "faults": 2,
+    "faults": 1,
     "false": 0
    },
    "P11": {
@@ -6643,7 +6895,7 @@
     "false": 0
    },
    "P12": {
-    "faults": 3,
+    "faults": 2,
     "false": 0
    },
    "P8": {
@@ -6679,7 +6931,7 @@
     "false": 0
    },
    "P10": {
-    "faults": 2,
+    "faults": 1,
     "false": 0
    },
    "A4": {
