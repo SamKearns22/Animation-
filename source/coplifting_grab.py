@@ -26,12 +26,13 @@ from places_shop import LOAF_GONE as BAG_LOAF, BACK_GONE   # a loaf: BAG_LOAF + 
 # What he takes, in order: built and checked by plan_grabs() (each must show on screen at that moment and be within
 # his reach: Sam, 7 Dec: "the bottle that he picks up just suddenly appears in his hand. It's not one of the objects
 # that's before him"). (chiller index, lean forward in degrees for its shelf.)
-GRABS = [(49, 0.0, 2.45), (35, 0.0, 2.45), (1262, 8.0, 2.45), (21, 6.0, 2.45), (50, 0.0, 2.45), (1264, 8.0, 2.45),
-         (22, 6.0, 2.45), (51, 0.0, 2.45), (42, 0.0, 3.1), (31, 0.0, 3.1), (1254, 8.0, 3.1), (18, 6.0, 3.1),
-         (43, 0.0, 3.1), (44, 0.0, 2.95), (32, 0.0, 2.95), (1253, 8.0, 2.95), (19, 6.0, 2.95), (45, 0.0, 2.95)]
+GRABS = [(49, 0.0, 2.45), (35, 0.0, 2.45), (21, 6.0, 2.45), (50, 0.0, 2.45), (1264, 8.0, 2.45), (22, 6.0, 2.45),
+         (51, 0.0, 2.45), (42, 0.0, 3.1), (31, 0.0, 3.1), (1254, 8.0, 3.1), (18, 6.0, 3.1), (43, 0.0, 3.1),
+         (30, 0.0, 3.1), (44, 0.0, 2.95), (32, 0.0, 2.95), (46, 0.0, 2.95), (19, 6.0, 2.95), (45, 0.0, 2.95)]
 # (chat 15) (chiller index, lean forward in degrees, the spot's depth where he stands): sweep() judged every product
 # from 8 spots with every check (31 of 70 pass from in front of them; 5 did from his one spot); plan_spots(order
-# 2.45, 3.1, 2.95: the far end, the near end, then a small shuffle back to where the walk out starts)
+# 2.45, 3.1, 2.95: the far end, the near end, then a small shuffle back to where the walk out starts); then judged
+# every 48th of a second: loaves 1262 and 1253 grazed a basket divider / the shelf above, swapped for 30 and 46
 WANT = [46, 33, BAG_LOAF + 264, 45, 21, 32, BAG_LOAF + 263, 44, 35, BAG_LOAF + 262, 47, 31, 20, 43, 34,
         BAG_LOAF + 254, 42, 30, BAG_LOAF + 253, 19, 41, 29, BAG_LOAF + 252, 22, 40, 28, BAG_LOAF + 261, 49, 36,
         BAG_LOAF + 260, 18, 39, 50, BAG_LOAF + 251, 48, 37, BAG_LOAF + 250, 51]   # front slots: each take empties one (taken)
@@ -478,8 +479,9 @@ def _solid_faults(g, ts):
     drawn) more than world.EYES_TAKE from the product."""
     import coplifting as C
     import world
-    # chat 15: every 48th of a second from the reach to the shove (four moments, then every 24th, missed a loaf's arm)
-    for tt in sorted({ts + k / 48.0 for k in range(1, int(SHOVE * 48) + 1)} | {ts + REACH + 0.01}):
+    # a few moments of the reach, grip and yank: a quick first sift (chat 15, Sam: every 48th of a second "seems
+    # crazy"); the judge is the solid room over the film's own pictures (world.py over the whole grab span)
+    for tt in (ts + REACH * 0.25, ts + REACH * 0.5, ts + REACH + 0.01, ts + GRIP, ts + (GRIP + YANK) / 2, ts + YANK):
         r, _, _ = world.measure(C, tt)
         for who, part, thing, pen, _ in world.through(r):
             if who == 'robber':
