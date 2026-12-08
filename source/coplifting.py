@@ -744,6 +744,15 @@ def stills(out_dir):
     return out
 
 
+import subtitles as SUB  # noqa: E402
+PIECE_FIX = {}
+
+
+def caption_at(t):
+    """The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive."""
+    return SUB.caption_at(LINES, t, PIECE_FIX)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['stills']:
         stills(sys.argv[2])
