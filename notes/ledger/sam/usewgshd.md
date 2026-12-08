@@ -15,3 +15,6 @@ The handover you gave was completely wrong. Why?
 ### 2026-12-08T23:01:23
 Y. Please don't do that again.
 
+### 2026-12-08T23:02:02
+I want you to fix the two specific problems I've told you to fix.
+
