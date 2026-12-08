@@ -409,7 +409,7 @@ def _front_head(img, p, sp, t, hx, hy):
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))
     hl = -0.06
     if solid == 'cut':
-        solid_cut(img, p, f, L, sp, outl)
+        solid_cut(img, p, f, L, sp, outl, FF.hair)
     elif solid:
         solid_bob(img, p, f, L, sp, outl)
     elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
@@ -670,14 +670,14 @@ def solid_bob(img, p, f, L, sp, outl):
     bob3d.draw(img, p, tf, L, sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4), curve(outl, 4))
 
 
-def solid_cut(img, p, f, L, sp, outl):
+def solid_cut(img, p, f, L, sp, outl, hair_f=None):
     """The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun):
     the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees."""
     import hair3d
     import people_turned as PT
     PT.register(sp)
     _, prof, widths = TH.PEOPLE[PT.look(sp)['key']].build(sp)
-    tf = hair3d.front_frame(f, L, prof, widths)
+    tf = hair3d.front_frame(hair_f or f, L, prof, widths)     # hair_f: the haircut turns with the head (focus.HAIR)
     hair3d.draw(img, p, tf, sp['kit_face']['cut'], sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
 
 

@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (661 lines)
+## coplifting.py (772 lines)
 - 26: HERE (data)
 - 33: FILM (data)
 - 34: NAME (data)
@@ -17,56 +17,67 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 90: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
 - 99: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
 - 106: `frame` 
-- 184: COUNTER_HANDS (data)
-- 187: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
-- 200: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case
-- 245: FRONT_CASE_D (data)
-- 246: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
-- 265: KEEP_CLEAR (data)
-- 267: WORK_TOUCH (data)
-- 268: GRAB_TOUCH (data)
-- 271: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
-- 322: WALK (data)
-- 323: WALK_V (data)
-- 324: LOWER (data)
-- 325: TURN (data)
-- 326: FRONT_D (data)
-- 330: `_ang` 
-- 335: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down)
-- 356: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as 
-- 381: `_ease_c` 
-- 386: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
-- 394: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
-- 439: _SCRIPT (data)
-- 461: DUR (data)
-- 464: SHOT_VIEW (data)
-- 465: SHOTS (data)
-- 477: T (data)
-- 479: SHOT_CAST (data)
-- 485: SHOT_MARKS (data)
-- 486: DOOR (data)
-- 491: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
-- 497: `shot_of` 
-- 501: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
-- 517: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 531: WHO (data)
-- 532: ROW0 (data)
-- 533: ACT_ID (data)
-- 534: ACT_SPAN (data)
-- 544: `act_of` 
-- 548: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
-- 563: TRACK (data)
-- 569: HEAD_LIFE (data)
-- 572: `head_life` 
-- 586: _CODE (data)
-- 587: BLINKS (data)
-- 591: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
-- 604: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 612: DRAWN (data)
-- 613: _MOVES (data)
-- 616: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
-- 632: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
-- 646: `stills` 
+- 185: COUNTER_HANDS (data)
+- 188: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
+- 201: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case
+- 246: FRONT_CASE_D (data)
+- 247: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
+- 266: KEEP_CLEAR (data)
+- 268: WORK_TOUCH (data)
+- 269: GRAB_TOUCH (data)
+- 272: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
+- 323: LOOK_LEAD (data)
+- 324: HEAD_TURN (data)
+- 325: NOD_RANGE (data)
+- 328: `_look_at_product` Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just
+- 381: OUTSIDE (data)
+- 382: STREET_END (data)
+- 383: _WALK (data)
+- 386: `walk_route` 
+- 393: `door_x` Where his route crosses the shop front's plane (x).
+- 401: WALK_V (data)
+- 402: LOWER (data)
+- 403: TURN (data)
+- 404: FRONT_D (data)
+- 406: PALM_LEAD (data)
+- 410: `_ang` 
+- 415: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down)
+- 443: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as 
+- 468: `_ease_c` 
+- 473: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
+- 481: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
+- 526: _SCRIPT (data)
+- 548: DUR (data)
+- 551: SHOT_VIEW (data)
+- 552: SHOTS (data)
+- 564: T (data)
+- 569: SHOT_CAST (data)
+- 575: SHOT_MARKS (data)
+- 576: DOOR (data)
+- 581: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 587: `shot_of` 
+- 591: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+- 607: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 621: WHO (data)
+- 622: ROW0 (data)
+- 623: ACT_ID (data)
+- 624: ACT_SPAN (data)
+- 634: `act_of` 
+- 638: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+- 653: TRACK (data)
+- 659: HEAD_LIFE (data)
+- 662: `head_life` 
+- 676: _CODE (data)
+- 677: BLINKS (data)
+- 681: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+- 694: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 702: DRAWN (data)
+- 703: _MOVES (data)
+- 706: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+- 722: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+- 736: `stills` 
+- 748: PIECE_FIX (data)
+- 751: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)
@@ -79,39 +90,44 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 54: `draw` 
 - 59: `lineup` 
 
-## coplifting_grab.py (290 lines)
+## coplifting_grab.py (376 lines)
 - 22: HERE (data)
 - 29: GRABS (data)
 - 32: WANT (data)
 - 35: LEAN (data)
-- 40: DIP (data)
-- 41: BACK_LUNGE (data)
-- 42: MAX_BEND (data)
-- 43: LUNGE (data)
-- 48: CYCLE (data)
-- 51: BAG_HAND (data)
-- 52: ABOVE (data)
-- 53: INTO (data)
-- 54: BAG_SIDE (data)
-- 55: JOLT (data)
-- 58: `_ease` 
-- 63: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
-- 69: `kind_of` 
-- 77: `times` The start of each grab between t0 (he starts) and t1 (he stops).
-- 83: `taken` What one grab takes off the shelf (chat 10, Sam 7 Dec: "the items don't change"): a front bottle, sandwich or
-- 93: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde
-- 120: `chiller_gone` 
-- 124: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
-- 143: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
-- 153: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
-- 172: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
-- 201: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
-- 250: SHARE (data)
-- 253: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
-
-## coplifting_monitor.py (28 lines)
-- 14: WORK (data)
-- 18: `monitor_beats` 
+- 38: APPROACH (data)
+- 39: SPLIT (data)
+- 40: GRIP_HIGH (data)
+- 41: POLE (data)
+- 46: DIP (data)
+- 47: BACK_LUNGE (data)
+- 48: MAX_BEND (data)
+- 49: LUNGE (data)
+- 54: CYCLE (data)
+- 57: BAG_HAND (data)
+- 58: ABOVE (data)
+- 59: INTO (data)
+- 60: BAG_SIDE (data)
+- 61: JOLT (data)
+- 64: `_ease` 
+- 69: `_snap` Fast out, hard stop (a grab, not a reach for a cup).
+- 75: `kind_of` 
+- 83: `times` The start of each grab between t0 (he starts) and t1 (he stops).
+- 89: `taken` What one grab takes off the shelf: ONE product (chat 14, Sam 8 Dec: "The drink he picks up is two drinks
+- 97: `at` What is happening at t: dict(gone=[...], held=grab or None, pushed (held under his flat hand), i=the grab unde
+- 127: `chiller_gone` 
+- 131: `hand` The reaching hand: ('item', amount from INTO to the product, shape) or ('at', point, shape).
+- 150: `bag_hand` His left fist: up in front (the bag open) standing; down at his side as he bends for the low shelf; a dip as
+- 160: `class _Flat` Draws a basket loaf in a person's own units: the shop kit's _baguette, lying across his hand.
+- 179: `card_prop` The product he carries, drawn exactly as it stood on the shelf (the chiller's own picture of it, the same
+- 207: `plan_grabs` Build GRABS from WANT, keeping only products he can reach (the touching tool, at the moment his hand closes)
+- 271: `_all_items` Every product in the fridge: each slot (one deep) and each basket loaf, nearest his reach first.
+- 283: `_solid_faults` Why grab g (starting at ts) is refused by the solid room, or '': through the frames of the reach, the grip
+- 305: OFF (data)
+- 306: EMPTY_AT_LEAST (data)
+- 309: `plan_offscreen` cuts: [(start, end)] of camera-A shots while he grabs. Spreads enough products over them that at least
+- 329: SHARE (data)
+- 332: `rehearse` Rule 8's rehearsal clip: five grabs in shot 17 (round 2, Sam 7 Dec: pacey, shoved in), the
 
 ## coplifting_work.py (605 lines)
 - 28: HERE (data)
@@ -210,411 +226,409 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 67: ceiling dome (downlight, front)
 - 68: ceiling dome (downlight over the queue)
 
-## coplifting-moves.txt (295 lines; a note on a move changes its line: open that line)
+## coplifting-moves.txt (293 lines; a note on a move changes its line: open that line)
 ### r17 (officer1)
-- 12: row: 17 "Hey, we heard there was, uh, a robbery." | curious slight
+- 11: row: 17 "Hey, we heard there was, uh, a robbery." | curious slight
 ### r officer
-- 13: face: curious slight
-- 14: body: tilt uh uh
-- 15: keys focus: start
-- 16: both: belt start
-- 17: idle: roll shifts
+- 12: face: curious slight
+- 13: body: tilt uh uh
+- 14: keys focus: start
+- 15: both: rest start
+- 16: idle: roll shifts
 ### r17 (officer2)
-- 20: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
+- 19: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
 ### r officer
-- 21: face: curious slight
-- 22: keys focus: start
-- 23: both: belt start
-- 24: idle: roll shifts
+- 20: face: curious slight
+- 21: keys focus: start
+- 22: both: rest start
+- 23: idle: roll shifts
 ### r18 (manager)
-- 27: row: 18 "Four hours ago." | bored slight
+- 26: row: 18 "Four hours ago." | bored slight
 ### r manager
-- 28: face: bored slight
-- 29: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 30: idle: roll shifts
+- 27: face: bored slight
+- 28: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 29: idle: roll shifts
 ### r19 (officer2)
-- 33: row: 19 "That's nuts." | sincere slight
+- 32: row: 19 "That's nuts." | sincere slight
 ### r officer
-- 34: face: sincere slight
-- 35: gesture: head shake nuts
-- 36: keys focus: start
-- 37: both: belt start
-- 38: idle: roll shifts
+- 33: face: sincere slight
+- 34: gesture: head shake nuts
+- 35: keys focus: start
+- 36: both: rest start
+- 37: idle: roll shifts
 ### r19 (officer1)
-- 41: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 40: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 42: face: sincere slight
-- 43: keys focus: start
-- 44: both: belt start
-- 45: idle: roll shifts
+- 41: face: sincere slight
+- 42: keys focus: start
+- 43: both: rest start
+- 44: idle: roll shifts
 ### r20 (officer1)
-- 48: row: 20 "Tell us about it." | sincere slight
+- 47: row: 20 "Tell us about it." | sincere slight
 ### r officer
-- 49: face: sincere slight
-- 50: keys focus: start | about | about
-- 51: gesture: nod about
-- 52: both: belt start
-- 53: idle: roll shifts
+- 48: face: sincere slight
+- 49: keys focus: start | about | about
+- 50: gesture: nod about
+- 51: both: rest start
+- 52: idle: roll shifts
 ### r20 (officer2)
-- 56: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 55: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 57: face: sincere slight
-- 58: keys focus: start
-- 59: both: belt start
-- 60: idle: roll shifts
+- 56: face: sincere slight
+- 57: keys focus: start
+- 58: both: rest start
+- 59: idle: roll shifts
 ### r21 (manager)
-- 63: row: 21 "It's the usual guy." | bored slight | blink shut from "usual" to "usual" +0.
+- 62: row: 21 "It's the usual guy." | bored slight | blink shut from "usual" to "usual" +0.
 ### r manager
-- 64: face: bored slight | blink shut usual usual
-- 65: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 66: idle: roll shifts
+- 63: face: bored slight | blink shut usual usual
+- 64: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 65: idle: roll shifts
 ### r22 (officer1)
-- 69: row: 22 "What guy?" | curious slight
+- 68: row: 22 "What guy?" | curious slight
 ### r officer
-- 70: face: curious slight
-- 71: body: tilt guy guy
-- 72: keys focus: start
-- 73: both: belt start
-- 74: idle: roll shifts
+- 69: face: curious slight
+- 70: body: tilt guy guy
+- 71: keys focus: start
+- 72: both: rest start
+- 73: idle: roll shifts
 ### r22 (officer2)
-- 77: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
+- 76: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
 ### r officer
-- 78: face: curious slight
-- 79: keys focus: start
-- 80: both: belt start
-- 81: idle: roll shifts
+- 77: face: curious slight
+- 78: keys focus: start
+- 79: both: rest start
+- 80: idle: roll shifts
 ### r23 (officer2)
-- 84: row: 23 "Yeah, what guy?" | curious slight
+- 83: row: 23 "Yeah, what guy?" | curious slight
 ### r officer
-- 85: face: curious slight
-- 86: body: tilt what what
-- 87: keys focus: start
-- 88: both: belt start
-- 89: idle: roll shifts
+- 84: face: curious slight
+- 85: body: tilt what what
+- 86: keys focus: start
+- 87: both: rest start
+- 88: idle: roll shifts
 ### r23 (officer1)
-- 92: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
+- 91: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
 ### r officer
-- 93: face: curious slight
-- 94: keys focus: start
-- 95: both: belt start
-- 96: idle: roll shifts
+- 92: face: curious slight
+- 93: keys focus: start
+- 94: both: rest start
+- 95: idle: roll shifts
 ### r24 (manager)
-- 99: row: 24 "The one who does this every day." | bored slight | blink shut from "every" t
+- 98: row: 24 "The one who does this every day." | bored slight | blink shut from "every" t
 ### r manager
-- 100: face: bored slight | blink shut every every
-- 101: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 102: idle: roll shifts
+- 99: face: bored slight | blink shut every every
+- 100: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 101: idle: roll shifts
 ### r25 (officer1)
-- 105: row: 25 "Every day?" | startled slight | curious slight from end +0.4
+- 104: row: 25 "Every day?" | startled slight | curious slight from end +0.4
 ### r officer
-- 106: face: startled slight | curious slight end
-- 107: gesture: startle day
-- 108: keys focus: start
-- 109: both: belt start
-- 110: idle: roll shifts
+- 105: face: startled slight | curious slight end
+- 106: keys focus: start
+- 107: both: rest start
+- 108: idle: roll shifts
 ### r25 (officer2)
-- 113: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
+- 111: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
 ### r officer
-- 114: face: curious slight
-- 115: keys focus: start
-- 116: both: belt start
-- 117: idle: roll shifts
+- 112: face: curious slight
+- 113: keys focus: start
+- 114: both: rest start
+- 115: idle: roll shifts
 ### r26 (officer2)
-- 120: row: 26 "Wow, that must... suck!" | curious slight | proud slight from "suck" -0.1
+- 118: row: 26 "Wow, that must... suck!" | curious slight | proud slight from "suck" -0.1
 ### r officer
-- 121: face: curious slight | proud slight suck
-- 122: gesture: nod suck
-- 123: keys focus: start
-- 124: both: belt start
-- 125: idle: roll shifts
+- 119: face: curious slight | proud slight suck
+- 120: gesture: nod suck
+- 121: keys focus: start
+- 122: both: rest start
+- 123: idle: roll shifts
 ### r26 (officer1)
-- 128: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
+- 126: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
 ### r officer
-- 129: face: curious slight
-- 130: keys focus: start
-- 131: both: belt start
-- 132: idle: roll shifts
+- 127: face: curious slight
+- 128: keys focus: start
+- 129: both: rest start
+- 130: idle: roll shifts
 ### r27 (manager)
-- 135: row: 27 "Yeah. It does." | bored slight
+- 133: row: 27 "Yeah. It does." | bored slight
 ### r manager
-- 136: face: bored slight
-- 137: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 138: idle: roll shifts
+- 134: face: bored slight
+- 135: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 136: idle: roll shifts
 ### r28 (officer1)
-- 141: row: 28 "Huge bummer." | sincere slight
+- 139: row: 28 "Huge bummer." | sincere slight
 ### r officer
-- 142: face: sincere slight
-- 143: gesture: head shake bummer
-- 144: keys focus: start
-- 145: both: belt start
-- 146: idle: roll shifts
+- 140: face: sincere slight
+- 141: gesture: head shake bummer
+- 142: keys focus: start
+- 143: both: rest start
+- 144: idle: roll shifts
 ### r28 (officer2)
-- 149: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 147: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 150: face: sincere slight
-- 151: keys focus: start
-- 152: both: belt start
-- 153: idle: roll shifts
+- 148: face: sincere slight
+- 149: keys focus: start
+- 150: both: rest start
+- 151: idle: roll shifts
 ### r29 (officer2)
-- 156: row: 29 "So what's he look like." | bored slight
+- 154: row: 29 "So what's he look like." | bored slight
 ### r officer
-- 157: face: bored slight
-- 158: keys focus: start
-- 159: both: belt start
-- 160: idle: roll shifts
+- 155: face: bored slight
+- 156: keys focus: start
+- 157: both: rest start
+- 158: idle: roll shifts
 ### r29 (officer1)
-- 163: row: every B shot (listening): officer1 | bored slight, eyes on her | still, small b
+- 161: row: every B shot (listening): officer1 | bored slight, eyes on her | still, small b
 ### r officer
-- 164: face: bored slight
-- 165: keys focus: start
-- 166: both: belt start
-- 167: idle: roll shifts
+- 162: face: bored slight
+- 163: keys focus: start
+- 164: both: rest start
+- 165: idle: roll shifts
 ### r30 (manager)
-- 170: row: 30 "Same as last time I called you. Which was yesterday." | bored slight | exasp
+- 168: row: 30 "Same as last time I called you. Which was yesterday." | bored slight | exasp
 ### r manager
-- 171: face: bored slight | exasperated slight yesterday | blink shut yesterday yesterday
-- 172: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 173: idle: roll shifts
+- 169: face: bored slight | exasperated slight yesterday | blink shut yesterday yesterday
+- 170: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 171: idle: roll shifts
 ### r31 (officer1)
-- 176: row: 31 "Yesterday..." | sheepish slight
+- 174: row: 31 "Yesterday..." | sheepish slight
 ### r officer
-- 177: face: sheepish slight
-- 178: keys focus: start | yesterday | yesterday
-- 179: body: roll yesterday
-- 180: both: belt start
-- 181: idle: roll shifts
+- 175: face: sheepish slight
+- 176: keys focus: start | yesterday | yesterday
+- 177: body: roll yesterday
+- 178: both: rest start
+- 179: idle: roll shifts
 ### r31 (officer2)
-- 184: row: every B shot (listening): officer2 | sheepish slight, eyes on her | still, smal
+- 182: row: every B shot (listening): officer2 | sheepish slight, eyes on her | still, smal
 ### r officer
-- 185: face: sheepish slight
-- 186: keys focus: start
-- 187: both: belt start
-- 188: idle: roll shifts
+- 183: face: sheepish slight
+- 184: keys focus: start
+- 185: both: rest start
+- 186: idle: roll shifts
 ### r32 (officer2)
-- 191: row: 32 "No... I would recall that..." | sheepish slight
+- 189: row: 32 "No... I would recall that..." | sheepish slight
 ### r officer
-- 192: face: sheepish slight
-- 193: keys focus: start
-- 194: gesture: head shake recall
-- 195: both: belt start
-- 196: idle: roll shifts
+- 190: face: sheepish slight
+- 191: keys focus: start
+- 192: gesture: head shake recall
+- 193: both: rest start
+- 194: idle: roll shifts
 ### r32 (officer1)
-- 199: row: every B shot (listening): officer1 | sheepish slight, eyes on her | still, smal
+- 197: row: every B shot (listening): officer1 | sheepish slight, eyes on her | still, smal
 ### r officer
-- 200: face: sheepish slight
-- 201: keys focus: start
-- 202: both: belt start
-- 203: idle: roll shifts
+- 198: face: sheepish slight
+- 199: keys focus: start
+- 200: both: rest start
+- 201: idle: roll shifts
 ### r33 (manager)
-- 206: row: 33 "And the day before." | bored slight
+- 204: row: 33 "And the day before." | bored slight
 ### r manager
-- 207: face: bored slight
-- 208: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 209: idle: roll shifts
+- 205: face: bored slight
+- 206: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 207: idle: roll shifts
 ### r34 (officer1)
-- 212: row: 34 "No way." | startled slight | curious slight from end +0.4
+- 210: row: 34 "No way." | startled slight | curious slight from end +0.4
 ### r officer
-- 213: face: startled slight | curious slight end
-- 214: gesture: startle way
-- 215: keys focus: start
-- 216: both: belt start
-- 217: idle: roll shifts
+- 211: face: startled slight | curious slight end
+- 212: keys focus: start
+- 213: both: rest start
+- 214: idle: roll shifts
 ### r34 (officer2)
-- 220: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
+- 217: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
 ### r officer
-- 221: face: curious slight
-- 222: keys focus: start
-- 223: both: belt start
-- 224: idle: roll shifts
+- 218: face: curious slight
+- 219: keys focus: start
+- 220: both: rest start
+- 221: idle: roll shifts
 ### r35 (manager)
-- 227: row: 35 "Every day for months. Oh look, he's back." | bored slight
+- 224: row: 35 "Every day for months. Oh look, he's back." | bored slight
 ### r manager
-- 228: face: bored slight
-- 229: keys focus: start | oh | oh
-- 230: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 231: idle: roll shifts
+- 225: face: bored slight
+- 226: keys focus: start | oh | oh
+- 227: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 228: idle: roll shifts
 ### r36 (officer2)
-- 234: row: 36 "You got any CCTV of this guy." | proud slight
+- 231: row: 36 "You got any CCTV of this guy." | proud slight
 ### r officer
-- 235: face: proud slight
-- 236: gesture: lean in cctv
-- 237: keys focus: start
-- 238: both: belt start
-- 239: idle: roll shifts
+- 232: face: proud slight
+- 233: gesture: lean in cctv
+- 234: keys focus: start
+- 235: both: rest start
+- 236: idle: roll shifts
 ### r36 (officer1)
-- 242: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 239: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 243: face: sincere slight
-- 244: keys focus: start
-- 245: both: belt start
-- 246: idle: roll shifts
+- 240: face: sincere slight
+- 241: keys focus: start
+- 242: both: rest start
+- 243: idle: roll shifts
 ### r37 (manager)
-- 249: row: 37 "So much." | defeated slight
+- 246: row: 37 "So much." | defeated slight
 ### r manager
-- 250: face: defeated slight
-- 251: gesture: sigh start
-- 252: keys lid: so | so
-- 253: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 254: idle: roll shifts
+- 247: face: defeated slight
+- 248: gesture: sigh start
+- 249: keys lid: so | so
+- 250: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 251: idle: roll shifts
 ### r38 (officer1)
-- 257: row: 38 "Damn, you should show that to someone." | sincere slight
+- 254: row: 38 "Damn, you should show that to someone." | sincere slight
 ### r officer
-- 258: face: sincere slight
-- 259: gesture: palms up someone
-- 260: keys focus: start
-- 261: both: belt start
-- 262: idle: roll shifts
+- 255: face: sincere slight
+- 256: gesture: palms up someone
+- 257: keys focus: start
+- 258: both: rest start
+- 259: idle: roll shifts
 ### r38 (officer2)
-- 265: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 262: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 266: face: sincere slight
-- 267: keys focus: start
-- 268: both: belt start
-- 269: idle: roll shifts
+- 263: face: sincere slight
+- 264: keys focus: start
+- 265: both: rest start
+- 266: idle: roll shifts
 ### r39 (officer2)
-- 272: row: 39 "Could help." | sincere slight
+- 269: row: 39 "Could help." | sincere slight
 ### r officer
-- 273: face: sincere slight
-- 274: gesture: nod help
-- 275: keys focus: start
-- 276: both: belt start
-- 277: idle: roll shifts
+- 270: face: sincere slight
+- 271: gesture: nod help
+- 272: keys focus: start
+- 273: both: rest start
+- 274: idle: roll shifts
 ### r39 (officer1)
-- 280: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 277: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 281: face: sincere slight
-- 282: keys focus: start
-- 283: both: belt start
-- 284: idle: roll shifts
+- 278: face: sincere slight
+- 279: keys focus: start
+- 280: both: rest start
+- 281: idle: roll shifts
 ### r40 (officer1)
-- 287: row: 40 "Help someone find him." | sincere slight
+- 284: row: 40 "Help someone find him." | sincere slight
 ### r officer
-- 288: face: sincere slight
-- 289: gesture: nod find
-- 290: keys focus: start
-- 291: both: belt start
-- 292: idle: roll shifts
+- 285: face: sincere slight
+- 286: gesture: nod find
+- 287: keys focus: start
+- 288: both: rest start
+- 289: idle: roll shifts
 ### r40 (officer2)
-- 295: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 292: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 296: face: sincere slight
-- 297: keys focus: start
-- 298: both: belt start
-- 299: idle: roll shifts
+- 293: face: sincere slight
+- 294: keys focus: start
+- 295: both: rest start
+- 296: idle: roll shifts
 ### r41 (officer2)
-- 302: row: 41 "Someone should definitely stop this guy." | sincere clear
+- 299: row: 41 "Someone should definitely stop this guy." | sincere clear
 ### r officer
-- 303: face: sincere clear
-- 304: gesture: nod definitely
-- 305: keys focus: start
-- 306: both: belt start
-- 307: idle: roll shifts
+- 300: face: sincere clear
+- 301: gesture: nod definitely
+- 302: keys focus: start
+- 303: both: rest start
+- 304: idle: roll shifts
 ### r41 (officer1)
-- 310: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 307: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 311: face: sincere slight
-- 312: keys focus: start
-- 313: both: belt start
-- 314: idle: roll shifts
+- 308: face: sincere slight
+- 309: keys focus: start
+- 310: both: rest start
+- 311: idle: roll shifts
 ### r42 (manager)
-- 317: row: 42 "He's right there." | bored slight
+- 314: row: 42 "He's right there." | bored slight
 ### r manager
-- 318: face: bored slight
-- 319: keys focus: start
-- 320: gesture: nod there
-- 321: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
-- 322: idle: roll shifts
+- 315: face: bored slight
+- 316: keys focus: start
+- 317: gesture: nod there
+- 318: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
+- 319: idle: roll shifts
 ### r43 (officer1)
-- 325: row: 43 "Like, right behind us?" | curious slight
+- 322: row: 43 "Like, right behind us?" | curious slight
 ### r officer
-- 326: face: curious slight
-- 327: body: tilt behind behind
-- 328: keys focus: start
-- 329: both: belt start
-- 330: idle: roll shifts
+- 323: face: curious slight
+- 324: body: tilt behind behind
+- 325: keys focus: start
+- 326: both: rest start
+- 327: idle: roll shifts
 ### r43 (officer2)
-- 333: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
+- 330: row: every B shot (listening): officer2 | curious slight, eyes on her | still, small
 ### r officer
-- 334: face: curious slight
-- 335: keys focus: start
-- 336: both: belt start
-- 337: idle: roll shifts
+- 331: face: curious slight
+- 332: keys focus: start
+- 333: both: rest start
+- 334: idle: roll shifts
 ### r44 (officer2)
-- 340: row: 44 "That's crazy." | curious slight
+- 337: row: 44 "That's crazy." | curious slight
 ### r officer
-- 341: face: curious slight
-- 342: gesture: head shake crazy
-- 343: keys focus: start
-- 344: both: belt start
-- 345: idle: roll shifts
+- 338: face: curious slight
+- 339: gesture: head shake crazy
+- 340: keys focus: start
+- 341: both: rest start
+- 342: idle: roll shifts
 ### r44 (officer1)
-- 348: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
+- 345: row: every B shot (listening): officer1 | curious slight, eyes on her | still, small
 ### r officer
-- 349: face: curious slight
-- 350: keys focus: start
-- 351: both: belt start
-- 352: idle: roll shifts
+- 346: face: curious slight
+- 347: keys focus: start
+- 348: both: rest start
+- 349: idle: roll shifts
 ### r45 (officer1)
-- 355: row: 45 "So crazy." | sincere slight
+- 352: row: 45 "So crazy." | sincere slight
 ### r officer
-- 356: face: sincere slight
-- 357: gesture: nod crazy
-- 358: keys focus: start
-- 359: both: belt start
-- 360: idle: roll shifts
+- 353: face: sincere slight
+- 354: gesture: nod crazy
+- 355: keys focus: start
+- 356: both: rest start
+- 357: idle: roll shifts
 ### r45 (officer2)
-- 363: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 360: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 364: face: sincere slight
-- 365: keys focus: start
-- 366: both: belt start
-- 367: idle: roll shifts
+- 361: face: sincere slight
+- 362: keys focus: start
+- 363: both: rest start
+- 364: idle: roll shifts
 ### r46 (officer2)
-- 370: row: 46 "God, it is a scourge, you know. An absolute scourge." | sincere clear
+- 367: row: 46 "God, it is a scourge, you know. An absolute scourge." | sincere clear
 ### r officer
-- 371: face: sincere clear
-- 372: gesture: head shake scourge
-- 373: gesture: head shake absolute
-- 374: keys focus: start
-- 375: both: belt start
-- 376: idle: roll shifts
+- 368: face: sincere clear
+- 369: gesture: head shake scourge
+- 370: gesture: head shake absolute
+- 371: keys focus: start
+- 372: both: rest start
+- 373: idle: roll shifts
 ### r46 (officer1)
-- 379: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 376: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 380: face: sincere slight
-- 381: keys focus: start
-- 382: both: belt start
-- 383: idle: roll shifts
+- 377: face: sincere slight
+- 378: keys focus: start
+- 379: both: rest start
+- 380: idle: roll shifts
 ### r47 (officer1)
-- 386: row: 47 "I hate that this is happening to you and I just want you to know that we th
+- 383: row: 47 "I hate that this is happening to you and I just want you to know that we th
 ### r officer
-- 387: face: sincere clear
-- 388: gesture: hand chest know
-- 389: gesture: nod super
-- 390: keys focus: start
-- 391: both: belt start
-- 392: idle: roll shifts
+- 384: face: sincere clear
+- 385: gesture: hand chest know
+- 386: gesture: nod super
+- 387: keys focus: start
+- 388: both: rest start
+- 389: idle: roll shifts
 ### r47 (officer2)
-- 395: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
+- 392: row: every B shot (listening): officer2 | sincere slight, eyes on her | still, small
 ### r officer
-- 396: face: sincere slight
-- 397: keys focus: start
-- 398: both: belt start
-- 399: idle: roll shifts
+- 393: face: sincere slight
+- 394: keys focus: start
+- 395: both: rest start
+- 396: idle: roll shifts
 ### r48 (officer2)
-- 402: row: 48 "Big sucks." | sincere clear
+- 399: row: 48 "Big sucks." | sincere clear
 ### r officer
-- 403: face: sincere clear
-- 404: gesture: nod big
-- 405: keys focus: start
-- 406: both: belt start
-- 407: idle: roll shifts
+- 400: face: sincere clear
+- 401: gesture: nod big
+- 402: keys focus: start
+- 403: both: rest start
+- 404: idle: roll shifts
 ### r48 (officer1)
-- 410: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
+- 407: row: every B shot (listening): officer1 | sincere slight, eyes on her | still, small
 ### r officer
-- 411: face: sincere slight
-- 412: keys focus: start
-- 413: both: belt start
-- 414: idle: roll shifts
+- 408: face: sincere slight
+- 409: keys focus: start
+- 410: both: rest start
+- 411: idle: roll shifts
 
-(The shared code this film uses, 375 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 373 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)

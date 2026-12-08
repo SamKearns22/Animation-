@@ -37,6 +37,7 @@ BROW_UP = (0.012, -0.03)  # (near, far: the look's side) brow heights: the look'
 NOSE, TIP = 0.1, 0.05   # the bridge slides NOSE, the tip that much further
 MOUTH = 0.1
 LINES = 0.09
+HAIR = 0.06             # a solid haircut (hair3d) rides the turn (Sam, Coplifting 8 Dec: "her hair doesn't turn with her head")
 EARS = (0.015, -0.04)     # the near ear out, the far ear tucked behind the head
 # These are the kept strength. Option 1 (1.7x these, 20 Nov) was refused by Sam: "the facial features have slid
 # over so far that they no longer look human" (notes/proposals/front-on-focus/retirement-and-handover.md, chat 2b).
@@ -93,7 +94,7 @@ class Focus:
         self.f, self.tilt, self.on = f, tilt, bool(f or tilt)
         if not self.on:
             self.whole = self.eyes = self.brows = self.lens = self.nose = self.mouth = self.lines = self.ears = base
-            self.marks = base
+            self.marks = self.hair = base
             return
         rot = None
         if tilt:
@@ -128,6 +129,7 @@ class Focus:
         self.nose = Piece(base, du=NOSE * k, tip=lambda v: TIP * k * max(0.0, min(1.0, (v - eye_y) / span)), rot=rot)
         self.mouth = Piece(base, du=MOUTH * k, rot=rot)
         self.lines = Piece(base, du=LINES * k, rot=rot)
+        self.hair = Piece(base, du=HAIR * k, rot=rot)
         ears = [0.0, 0.0]                                     # the far ear in (toward the middle), the near one out
         ears[far], ears[near] = -math.copysign(EARS[1], k) * abs(k), -math.copysign(EARS[0], k) * abs(k)
         self.ears = Piece(base, side=tuple(ears), rot=rot)
