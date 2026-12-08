@@ -582,6 +582,34 @@ def main():
     sys.exit(1 if bad else 0)
 
 
+@test
+def monitor_time_estimate():
+    """The movement monitor's time estimate (Sam, 8 Dec): made-up timings give the right sum, the same-span runs
+    count first, a film with no record says so, cached frames cost only the checking, a damaged file is skipped."""
+    import tempfile
+    import monitor as M
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, 'timings.tsv')
+    assert M._timings(p) == []
+    M._record_timing('filmA', 0.0, 5.0, 60, 120.0, 12.0, None, p)       # 2 s a frame, 0.2 s checking
+    M._record_timing('filmA', 10.0, 15.0, 60, 240.0, 12.0, 100, p)      # 4 s a frame, far from the span below
+    with open(p, 'a') as fh:
+        fh.write('junk line\n')
+    rows = M._timings(p)
+    assert len(rows) == 2, rows
+    sec, k, how = M.estimate('filmA', 1.0, 3.0, rows)                   # overlaps only the first: 24 frames
+    assert how == 'runs' and k == 1 and abs(sec - 24 * 2.2) < 0.01, (sec, k, how)
+    sec, k, how = M.estimate('filmA', 6.0, 8.0, rows)                   # overlaps neither: both count, 3 s a frame
+    assert k == 2 and abs(sec - 24 * 3.2) < 0.01, (sec, k)
+    sec, k, how = M.estimate('filmA', 1.0, 3.0, rows, drawn=True)
+    assert how == 'cached' and abs(sec - 24 * 0.2) < 0.01, (sec, how)
+    assert M.estimate('filmB', 1.0, 3.0, rows)[2] == 'none'
+    sec, k, how = M.estimate('filmB', 0.0, 5.0, rows, sample=1.0)       # no record: the sample stands in
+    assert how == 'sample' and k == 0 and abs(sec - 60 * 1.2) < 0.01, (sec, how)
+    assert M._minutes(100) == 'about 2 minutes' and M._minutes(30) == 'under 1 minute'
+    return True, 'estimates from made-up timings are right'
+
+
 if __name__ == '__main__':
     main()
 
