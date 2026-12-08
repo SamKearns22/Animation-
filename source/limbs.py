@@ -89,6 +89,15 @@ def _normals(spine):
     return np.stack([-t[:, 1], t[:, 0]], 1) / (np.hypot(*t.T)[:, None] + 1e-9)
 
 
+def _near(pt, poly, d):
+    """The shoulder joint within d pixels of the body's outline, outside it (Coplifting chat 15, Sam, 8 Dec: "a
+    shoulder with a chunk missing"): an arm raised from behind has its joint just past the body's sloping shoulder
+    line, and without the join its round top left a notch of background there."""
+    import cv2
+    c = np.asarray(poly, np.float32).reshape(-1, 1, 2)
+    return cv2.pointPolygonTest(c, (float(pt[0]), float(pt[1])), True) > -d
+
+
 def _inside(pt, poly):
     x, y = pt
     c = False
@@ -391,7 +400,7 @@ def install(B):
             body = None
         elif ONE_LINE[0]:                                # a new film: the body its torso handed over (hand_body)
             body = BODY.get((me[0], me[1]))
-            body = body if body is not None and _inside(shp, body) else None
+            body = body if body is not None and (_inside(shp, body) or _near(shp, body, p.cam.S(w))) else None
         else:
             body = next((pts for who, big, pts in reversed(drawn) if big and who == me and _inside(shp, pts)), None)
         busy.append(1)
@@ -460,7 +469,14 @@ def install(B):
                 zone[np.asarray(fore) > 0] = 0
                 # the body, beyond the rectangle so its edge is found right up to the rectangle's sides, and far enough
                 # for the shoulder's fillet to see the real body past them (one-route-kit chat 5)
-                pad = max(8, int(cam.S(w * 0.9)) + 4)
+                # Coplifting chat 15 (Sam, 8 Dec: "a shoulder with a chunk missing"): an arm raised to or above level
+                # leaves a wide V between its top and the body's sloping shoulder, too wide for the small rounding: a
+                # second, larger rounding on the NECK's side of the upper arm only (never the armpit)
+                Xw, Yw = cam.P(*wr)                                       # the hand raised past the shoulder (the
+                wl = math.hypot(Xw - X0, Yw - Y0) or 1.0                  # forearm up, the elbow low) counts too
+                lift = min(1.0, max(0.0, (0.1 - min(uy, (Yw - Y0) / wl)) / 0.4))
+                r_top = cam.S(w * (0.9 + 1.8 * lift))
+                pad = max(8, int(cam.S(w * 0.9)) + 4, int(r_top) + 4 if lift > 0 else 0)
                 bm = Image.new('L', (W + 2 * pad, H + 2 * pad), 0)   # edge is found right up to the rectangle's sides
                 ImageDraw.Draw(bm).polygon([(x - bx0 + pad, y - by0 + pad) for x, y in body], fill=255)
                 k = 2 * (q.w(2.6) // 2) + 3
@@ -506,6 +522,15 @@ def install(B):
             if body is not None:                             # the notch where the sleeve's top meets the shoulder
                 _fillet(p.img, bx0, by0, a > 8, np.asarray(bm) > 127, zone, np.asarray(fore) > 0,
                         np.asarray(fill_m) > 0, sleeve, q.w(2.6), cam.S(w * 0.9), pad)
+                if lift > 0 and ONE_LINE[0]:
+                    bx = [tuple(v) for v in body]                          # the body, in picture pixels
+                    top = min(y for _, y in bx)
+                    nk = (sum(x for x, y in bx if y < top + 0.15 * ul) / max(1, sum(1 for x, y in bx if y < top + 0.15 * ul))
+                          - bx0, top - by0)                                   # the neck: the body's top, in the box
+                    side_n = (nk[0] - X0) * (-uy) + (nk[1] - Y0) * ux       # which side of the upper arm it lies on
+                    upper = ((xx - X0) * (-uy) + (yy - Y0) * ux) * side_n > 0
+                    _fillet(p.img, bx0, by0, a > 8, np.asarray(bm) > 127, zone * upper * (along < 0.7 * ul),
+                            np.asarray(fore) > 0, np.asarray(fill_m) > 0, sleeve, q.w(2.6), r_top, pad)
                 if ONE_LINE[0]:
                     near_body = np.asarray(bm.filter(ImageFilter.MaxFilter(k)))[pad:pad + H, pad:pad + W] > 127
                     _lone_bits(p.img, bx0, by0, kept, sleeve, q.w(2.6), (zone > 0) & near_body,

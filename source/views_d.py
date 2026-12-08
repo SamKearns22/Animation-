@@ -537,6 +537,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     for k in ('shL', 'shR', 'elL', 'elR', 'wrL', 'wrR'):
         j2[k], depth[k] = project(leaned(j[k], lean), view_deg)
     j2['hand'] = j.get('hand', {})
+    j2['depth'] = depth                        # nearer the lens = larger (views_b.hand_beyond_cuff: a hand reaching away)
     j2['yaw'] = view_deg                       # so a prop can project its own 3D shape (a steering wheel)
     sp_draw = dict(sp)
     sp_draw['head_dy'] = sp.get('head_dy', 0) + j.get('head_dy', 0)
@@ -555,7 +556,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     behind -= set(j.get('over', ()))
     if view in ('back', 'three_back'):            # hands in front of him: hidden by his back (Sam); three-quarter back
         behind |= {sd for sd in 'LR' if depth['wr' + sd] < depth['sh' + sd] - 10   # too (Job G: palms together
-                   and (view == 'three_back' or abs(j2['wr' + sd][0]) < abs(j2['sh' + sd][0]) * 0.75)}
+                   and (view == 'three_back' or abs(j2['wr' + sd][0]) < abs(j2['sh' + sd][0]) * 0.75)
+                   and j2['wr' + sd][1] > j2['sh' + sd][1]}    # a hand raised past the shoulder (into an oven) shows
+        #  beside the head, so the arm is drawn after the back, one outline (Coplifting chat 15, Sam 8 Dec)
         #  showed a hand on his back). A hanging arm (the hand out beside the hips, not in front of the body) is not
         #  hidden: drawn after the back, so it joins the shoulder with one outline as from the front (Sam, GTA chat 9:
         #  "a line bisecting his arm and shoulder" from the back: the back's outline was drawn over the arm)
@@ -704,7 +707,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         if sd not in behind and sd not in lap_arms:
             arm(p, j2, sd, sp)
     if keep is not None:
-        _neck_restore(img, keep, sp)
+        _neck_restore(img, keep, sp, p)
     if any(getattr(d, 'held', False) for d in j.get('props', [])) and not j.get('grip'):
         raise ValueError(f"{sp.get('name', 'someone')} holds a prop with no hand in front of it: set j['grip']")
     for draw in ([] if held_behind else [d for d in j.get('props', []) if d not in under]):
@@ -1080,7 +1083,23 @@ def _neck_keep(img, p, j2):
     return (x0, y0, x1, y1, c, r, np.asarray(img.crop((x0, y0, x1, y1))).copy())
 
 
-def _neck_restore(img, keep, sp):
+def _own(before, sp, p, x0, y0):
+    """Where the picture before the arms was this person: her skin (the neck) or inside the body her torso handed
+    its arms (limbs.BODY: the collar, the shoulders)."""
+    import limbs
+    from PIL import Image as _I, ImageDraw as _D
+    H, W = before.shape[:2]
+    skin = np.array(sp.get('skin', (0, 0, 0)))[:3]
+    mine = np.abs(before[..., :3].astype(int) - skin).sum(-1) < 40
+    body = limbs.BODY.get((limbs._who(p.cam), id(p.img)))
+    if body is not None:
+        m = _I.new('L', (W, H), 0)
+        _D.Draw(m).polygon([(x - x0, y - y0) for x, y in body], fill=255)
+        mine |= np.asarray(m) > 0
+    return mine
+
+
+def _neck_restore(img, keep, sp, p=None):
     """Put back what the arms painted over inside the neck's disc, where it was not the sleeve's own cloth."""
     x0, y0, x1, y1, c, r, before = keep
     now = np.asarray(img.crop((x0, y0, x1, y1))).copy()
@@ -1090,6 +1109,9 @@ def _neck_restore(img, keep, sp):
     was_cloth = np.abs(before[..., :3].astype(int) - cloth).sum(-1) < 40
     changed = np.abs(now[..., :3].astype(int) - before[..., :3]).sum(-1) > 0
     back = disc & changed & ~was_cloth & (before[..., 3] > 0)
+    if p is not None and back.any():              # Coplifting chat 15 (Sam, 8 Dec: "a shoulder with a chunk missing"):
+        back &= _own(before, sp, p, x0, y0)       # only HER neck and collar come back, never the room behind her (a
+    #                                               raised arm's top inside the disc was cut back to the oven behind)
     if back.any():
         now[back] = before[back]
         from PIL import Image as _I

@@ -724,15 +724,28 @@ def sleeved_arm(p, j2, side, sp, shape=None):
     sh, el, wr = j2['sh' + side], j2['el' + side], j2['wr' + side]
     import limbs as LB
     yaw = j2.get('yaw')
+    shape = shape or j2.get('hand', {}).get(side, 'fist')
+    far = hand_beyond_cuff(j2, side)       # Coplifting chat 15 (Sam, 8 Dec: "hands stuck to the back of a human arm"): a
+    if far and shape != 'none':            # hand reaching AWAY from us is further than the sleeve: drawn first, so the
+        hand(p, j2, side, sp, shape)       # sleeve covers it and only what lies beyond the cuff shows (kittest far_hand_behind_sleeve)
     LB.RIM_ON[0] = yaw is None or 20 < abs(((yaw + 180) % 360) - 180) < 160   # as sleeve_colour's old 'turned'
     with F.allow('a skeleton arm, checked in 3D (check_arm3); on screen it may be foreshortened'):
         B.arm(p, sh, el, wr, PROBE[side][0] if PROBE else sleeve_colour(sp, yaw),
               **({'w': sp['arm_w'], 'bulge': sp.get('arm_bulge', 0.0)} if 'arm_w' in sp else {}))
     if sp.get('bangles') and not PROBE:
         bangles(p, el, wr, sp.get('arm_w', 30), side)
-    shape = shape or j2.get('hand', {}).get(side, 'fist')
-    if shape != 'none':
+    if shape != 'none' and not far:
         hand(p, j2, side, sp, shape)
+
+
+def hand_beyond_cuff(j2, side, gap=12.0):
+    """True when the forearm points away from the camera (the wrist further than the elbow by more than `gap`, in
+    the rig's units): the hand then lies behind the sleeve's end, never on top of it. Needs j2['depth'] (views_d sets
+    it: larger is nearer the lens); without it, False (the old order)."""
+    d = j2.get('depth')
+    if not d or ('wr' + side) not in d or ('el' + side) not in d:
+        return False
+    return d['wr' + side] < d['el' + side] - gap
 
 
 BANGLES = {'L': [((236, 186, 60), 0.92, 6.0), ((206, 210, 220), 0.83, 5.0), ('beads', 0.74, 0)],   # bold enough to
