@@ -144,13 +144,18 @@ def probe(t, draw):
     return pic, (t, err, log, drawn, turned, hands, heads, looks, generic)
 
 
+def _draw(film):
+    """A film's picture function: frame_image(t) or, for newer films, picture(t) (as audit, critique, cover do)."""
+    return getattr(film, 'frame_image', None) or film.picture
+
+
 def _check_frame(i):
-    return probe(i / _FPS, _FILM.frame_image)[1]
+    return probe(i / _FPS, _draw(_FILM))[1]
 
 
 def _turn_frame(t):
     import posecheck
-    fs = [f for f in probe(t, _FILM.frame_image)[1][5] if f['kind'] == 'turned from the lens']
+    fs = [f for f in probe(t, _draw(_FILM))[1][5] if f['kind'] == 'turned from the lens']
     return fs, sorted(posecheck.HIT)
 
 
@@ -408,7 +413,7 @@ def cast_faults(film, roster):
 def _sheet_tile(k):
     t = k + 0.5
     try:
-        im = _FILM.frame_image(t).convert('RGB').resize((B.W, B.H))
+        im = _draw(_FILM)(t).convert('RGB').resize((B.W, B.H))
     except Exception:                           # a drawing the figure guard stopped: a grey tile (the pass reports it)
         im = Image.new('RGB', (B.W, B.H), (90, 90, 90))
     d = ImageDraw.Draw(im, 'RGBA')

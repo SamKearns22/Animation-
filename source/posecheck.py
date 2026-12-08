@@ -304,7 +304,7 @@ def look(name, times, out_dir):
     shots = list(getattr(film, 'SHOTS', []))
     tiles = []
     for t in times:
-        im = film.frame_image(t).convert('RGB')
+        im = (getattr(film, 'frame_image', None) or film.picture)(t).convert('RGB')
         im = im.resize((LOOK_W, round(im.height * LOOK_W / im.width)), Image.LANCZOS)
         shot = next((str(s[0]) for s in shots if s[1] <= t < s[2]), '?')
         lab = Image.new('RGB', (LOOK_W, 24), (255, 255, 255))

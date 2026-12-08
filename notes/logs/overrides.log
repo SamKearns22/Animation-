@@ -100,3 +100,5 @@
 2026-12-08T09:58+00:00	40047096	skipped	plain-words check: hook
 2026-12-08T10:01+00:00	40047096	skipped	plain-words check: hook, main line
 2026-12-08T10:06+00:00	40047096	skipped	plain-words check: pre-flight
+2026-12-08T10:09+00:00	40047096	skipped	plain-words check: pre-flight
+2026-12-08T10:10+00:00	40047096	sam	Override checks and send
