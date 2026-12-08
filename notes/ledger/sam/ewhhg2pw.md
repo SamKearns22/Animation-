@@ -18,3 +18,14 @@ Y and Y
 ### 2026-12-07T22:24:34
 Is this tool ready to be used for our current film?
 
+### 2026-12-08T08:06:46
+What is the name of this tool?
+
+Due to the time added when it is used, I think I should manually ask for the tool to be used except in the case where you are building a new or ambitious movement for the first time.
+
+So for example, if I gave you the screenplay for this current film now, you would run it on the employee and robber movements automatically as you have already judged them as something that could have a high likelihood of error.
+
+Show me an image of what you see with this new tool.
+
+Ensure this applies to all future films.
+
