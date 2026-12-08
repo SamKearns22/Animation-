@@ -1919,3 +1919,32 @@ def arms_one_outline_by_default():
         out.append(np.asarray(img.convert('RGB'), int))
     diff = int((np.abs(out[0] - out[1]).sum(axis=2) > 30).sum())
     return diff > 30, f'{diff} pixels differ at the shoulders between the new default and the old drawing'
+
+
+@test
+def raised_arms_whole_from_behind():
+    """Sam, 8 Dec (Coplifting employee, reaching into the oven from behind: "hands stuck to the back of a human arm,
+    and a shoulder with a chunk missing"). (1) A hand reaching AWAY from the lens is drawn before its sleeve
+    (views_b.hand_beyond_cuff), so only what lies beyond the cuff shows. (2) The neck's guard (views_d._neck_restore)
+    puts back only her neck and collar, never the room behind her: with the guard off, the picture at 10.8 s differs
+    from the real one in almost nothing (it cut a straight-edged bite out of each raised shoulder before)."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, 'source')
+    import coplifting as C
+    s = C._setup()
+    V = s['V']
+    far = V.hand_beyond_cuff({'depth': {'wrL': -40.0, 'elL': 10.0}}, 'L')
+    near = V.hand_beyond_cuff({'depth': {'wrL': 40.0, 'elL': 10.0}}, 'L')
+    t = 10.8
+    stand = {w: p for w, p in C.stand_at(t).items() if w in C.IN_VIEW['side_a']}
+    real = np.asarray(C.frame('side_a', stand, t).convert('RGB'), int)
+    keep = V._neck_restore
+    try:
+        V._neck_restore = lambda *a, **k: None
+        off = np.asarray(C.frame('side_a', stand, t).convert('RGB'), int)
+    finally:
+        V._neck_restore = keep
+    n = int((np.abs(real - off).sum(axis=2) > 30).sum())
+    return far and not near and n < 300, (f'hand away from the lens behind the sleeve: {far}, towards it in front: '
+                                         f'{not near}; pixels the neck guard changed: {n} (was 2090: the bites; her own collar a few dozen)')

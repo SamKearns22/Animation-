@@ -103,3 +103,5 @@
 2026-12-08T10:09+00:00	40047096	skipped	plain-words check: pre-flight
 2026-12-08T10:10+00:00	40047096	sam	Override checks and send
 2026-12-08T10:18+00:00	40047096	skipped	plain-words check: main line
+2026-12-08T14:35+00:00	4b2b35af	sam	Override. Stop the kit tests.
+2026-12-08T14:35+00:00	4b2b35af	skipped	send guard (body check / rule 89 / clipping rule 99): coplifting-worker-arms.jpg: clipping fault: 16.00-16.00 s: solid room THROUGH: employee forearmL into the back counter's level panel at 0.99 m by 4 cm (worst at 16.00 s) | coplifting-worker-arms.jpg: clipping fault: 16.00-16.00 s: solid room THRO

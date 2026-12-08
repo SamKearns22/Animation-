@@ -10391,72 +10391,73 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.46,
+   "cost": 1.75,
    "src": "estimate",
    "sid": "session_01GznaASzam222VSyDHsBMiR",
-   "steps": 116,
-   "hist_k": 196,
+   "steps": 139,
+   "hist_k": 206,
    "kinds": {
-    "film-file search": 0.7,
-    "tool search": 23.2,
+    "film-file search": 0.9,
+    "tool search": 21.7,
     "page.py": 0.3,
-    "renders": 1.4,
-    "pictures": 9.4,
-    "small shell commands (listing, moving, copying)": 2.6,
-    "tool lookups": 0.1,
-    "app tools (chats, files sent)": 0.4,
-    "running checks and tools": 0.9,
-    "Claude's words (thinking and writing)": 30.9,
-    "start-up reading": 19.7,
-    "messages and reminders": 10.4
+    "renders": 1.2,
+    "pictures": 9.5,
+    "small shell commands (listing, moving, copying)": 2.3,
+    "app tools (chats, files sent)": 0.6,
+    "running checks and tools": 1.0,
+    "Claude's words (thinking and writing)": 31.6,
+    "start-up reading": 20.0,
+    "messages and reminders": 10.9
    },
    "calls": {
-    "film-file search": 2,
-    "tool search": 65,
+    "film-file search": 3,
+    "tool search": 76,
     "whole-file .py read": 0,
     "page.py": 1,
     "routine": 0,
     "renders": 4,
     "pictures": 28,
-    "other": 15
+    "other": 22
    },
    "split": {
-    "usd": 5.3438,
-    "total": 5.3438,
+    "usd": 6.3869,
+    "total": 6.3869,
     "floor_k": 54,
     "blocks": {
-     "carried history": 32.6,
-     "start-up floor": 24.0,
-     "Claude's words": 22.2,
-     "new writes": 21.2
+     "carried history": 36.7,
+     "start-up floor": 23.6,
+     "Claude's words": 20.5,
+     "new writes": 19.1
     },
     "origins": {
-     "Claude's words": 37.6,
-     "start-up floor": 24.0,
-     "result: pictures": 13.3,
-     "messages and reminders": 12.7,
-     "result: tool search": 10.4,
-     "result: other": 1.0,
-     "result: film-file search": 0.7,
+     "Claude's words": 37.2,
+     "start-up floor": 23.6,
+     "result: pictures": 13.5,
+     "messages and reminders": 12.8,
+     "result: tool search": 10.5,
+     "result: other": 1.2,
+     "result: film-file search": 0.8,
      "result: page.py": 0.2
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 24.0,
-     "writing code": 15.2,
-     "thinking": 14.6,
-     "looking at pictures": 13.3,
-     "the app's notices and reminders": 8.0,
+     "start-up reading (rules, tools, first files)": 23.6,
+     "writing code": 14.6,
+     "thinking": 14.1,
+     "looking at pictures": 13.5,
+     "the app's notices and reminders": 7.8,
+     "commands": 7.3,
      "reading kit code": 6.9,
-     "commands": 6.8,
-     "our hooks (start-up, checks after each step)": 4.4,
-     "reading notes": 2.4,
+     "our hooks (start-up, checks after each step)": 4.8,
+     "reading notes": 2.5,
+     "messages to Sam": 1.2,
      "small shell commands (listing, moving, copying)": 1.1,
-     "messages to Sam": 1.0,
-     "tool lookups": 0.8,
-     "reading film code": 0.7,
-     "background-job notices": 0.2,
+     "tool lookups": 0.9,
+     "reading film code": 0.8,
+     "background-job notices": 0.3,
+     "app tools (chats, files sent)": 0.2,
      "start-up and handover tools": 0.2,
-     "git and saving": 0.1
+     "git and saving": 0.1,
+     "running checks and tools": 0.1
     },
     "leftover": 0.0
    },
@@ -10468,46 +10469,46 @@
      [
       "/tmp/claude-0/s/409668502181/scratchpad/emp/sheet.png",
       3.2,
-      0.0852
+      0.0985
      ],
      [
       "notes/ledger/sam/ydhsbmir.md",
       2.8,
-      0.0785
+      0.0901
      ],
      [
       "source/views_d.py",
       2.3,
-      0.0595
+      0.0691
      ],
      [
       "source/views_b.py",
       1.4,
-      0.0347
+      0.0403
      ],
      [
       "source/coplifting.py",
       1.0,
-      0.0278
+      0.032
      ],
      [
       "source/satire_style.py",
       0.6,
-      0.0159
+      0.0183
      ]
     ],
-    "base_pct": 21.1
+    "base_pct": 21.2
    },
    "search": {
     "show": 1,
     "film": {
      "before show": 0,
      "miss": 2,
-     "after show": 0
+     "after show": 1
     },
     "other": {
-     "other": 18,
-     "film notes": 2,
+     "other": 24,
+     "film notes": 5,
      "shared:branches.py": 1,
      "shared:satire_style.py": 1,
      "shared:views_d.py": 18,
@@ -10516,7 +10517,8 @@
      "shared:limits.py": 1,
      "shared:kittest.py": 1,
      "shared:kittests.py": 5,
-     "shared:kittests_body.py": 2
+     "shared:kittests_body.py": 2,
+     "shared:clipstamp.py": 2
     },
     "ticked": 0,
     "edited film code": true,
@@ -11123,6 +11125,114 @@
       "git add source/views_d.py source/views_b.py source/limbs.py source/kittests_body",
       "",
       6
+     ],
+     [
+      115,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      56
+     ],
+     [
+      116,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv notes/logs/plainwords.log",
+      "git add notes/kittest-stamps.tsv notes/logs/plainwords.log && git commit -qm \"Te",
+      "",
+      31
+     ],
+     [
+      119,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "timeout 600 python3 source/clipstamp.py check coplifting review/coplifting-worke",
+      "",
+      1042
+     ],
+     [
+      120,
+      "film",
+      "after show",
+      "source/coplifting_work.py",
+      "0\\.9[0-9]\\|counter\\|COUNTER\\|BACK_TOP\\|top =",
+      "",
+      1464
+     ],
+     [
+      122,
+      "other",
+      "other",
+      "",
+      "git add -A notes source 2>/dev/null; git status --short | head -5; git commit -q",
+      "",
+      27
+     ],
+     [
+      123,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py source/clipstamp",
+      "usage\\|none\\|accept\\|unseen\\|python3 source/clipstamp",
+      "",
+      296
+     ],
+     [
+      125,
+      "other",
+      "other",
+      "",
+      "git push -q origin claude/coplifting-arms-c15 2>&1 | tail -2; git status -sb | h",
+      "",
+      65
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit FET",
+      "",
+      213
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/ledger/coplifting.md",
+      "git diff --name-only --diff-filter=U; git diff notes/ledger/coplifting.md | head",
+      "",
+      19
+     ],
+     [
+      130,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      4880
+     ],
+     [
+      131,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^<<<<<<<\\|^>>>>>>>",
+      "",
+      4
+     ],
+     [
+      132,
+      "other",
+      "other",
+      "",
+      "timeout 600 python3 /tmp/claude-0/s/409668502181/scratchpad/emp_sheet.py 2>&1 | ",
+      "",
+      12
      ]
     ]
    },
@@ -11377,23 +11487,6 @@
      "4-6 P14: pupils on the front woman look half under the lid at phone size. A full-size face crop would show whether they stay inside the outline.",
      "1-6 P4: no references were supplied (the check sheet says \"no reference\"). A face crop beside each cast-sheet tile would show it."
     ]
-   },
-   {
-    "round": 15,
-    "pass": 1,
-    "stage": "moves",
-    "date": "2026-12-08",
-    "hunt": 1,
-    "faults": 6,
-    "cant_tell": 0,
-    "open": [
-     "6 A1 P5: robber is a tiny figure standing far back inside the shop, not pushing through the glass door, and no door is shown. Panel 6 shows him in the same spot",
-     "4 A1 P1: salad box is not readable. Hand is low and the green bag is half hidden behind the officer's arm, so \"takes a salad box\" reads as bending or looking do",
-     "1-2,4 A1 P3: robber's step sideways is not visible. He stands still, side-on, with the bag hanging at his side rather than held in front of him.",
-     "5 M3 P6: the officer's face changes between 5 and 6: eyes, brows, mouth and head tilt are different and the face looks squeezed/off-model.",
-     "2-3 M3 P1: robber changes size and screen position between panels 1, 2 and 3 within one shot (small and low in 1, larger and higher in 2-3). The bag's hand posi",
-     "6 M1 P5: robber's position and size are near identical across two shots about 1.2 s apart, so no movement or exit is visible."
-    ]
    }
   ],
   "lines": {
@@ -11406,7 +11499,7 @@
     "false": 0
    },
    "P1": {
-    "faults": 14,
+    "faults": 12,
     "false": 0
    },
    "O3": {
@@ -11414,11 +11507,11 @@
     "false": 0
    },
    "A1": {
-    "faults": 10,
+    "faults": 7,
     "false": 0
    },
    "P3": {
-    "faults": 6,
+    "faults": 5,
     "false": 0
    },
    "O2": {
@@ -11450,7 +11543,7 @@
     "false": 0
    },
    "P5": {
-    "faults": 5,
+    "faults": 3,
     "false": 0
    },
    "S6": {
@@ -11506,7 +11599,7 @@
     "false": 1
    },
    "P6": {
-    "faults": 2,
+    "faults": 1,
     "false": 0
    },
    "P10": {
@@ -11514,14 +11607,6 @@
     "false": 0
    },
    "A4": {
-    "faults": 1,
-    "false": 0
-   },
-   "M3": {
-    "faults": 2,
-    "false": 0
-   },
-   "M1": {
     "faults": 1,
     "false": 0
    }
