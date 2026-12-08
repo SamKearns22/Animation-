@@ -481,13 +481,13 @@ def pose(view, L, sp, t, sx, sole_y, k, yaw, cd):
             continue
         if on:
             pt, depth = ctx.pic(b)
-            TC.reach(j, sd, placed, pt, 'fist', 'down', depth)
+            TC.reach(j, sd, placed, pt, 'fist', 'out' if away else 'down', depth)   # from behind the elbow shows out
             touches.append((sd, pt, 'what her hand is on'))
         else:
             pa = _rest(sd) if a == 'rest' else ctx.body(a)
             pb = _rest(sd) if b == 'rest' else ctx.body(b)
             p = tuple(q + (r - q) * w for q, r in zip(pa, pb))
-            V.arm_to(j, sd, p, 'down', 'fist')
+            V.arm_to(j, sd, p, 'out' if away else 'down', 'fist')
         if away and j['wr' + sd][2] > j['sh' + sd][2] + 10:
             j['behind'] = set(j.get('behind', set())) | {sd}     # reaching away from us: her back covers the arm
     hy = None
