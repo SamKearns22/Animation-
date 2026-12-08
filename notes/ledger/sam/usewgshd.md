@@ -9,3 +9,6 @@ The hair slips when she turns her head again
 ### 2026-12-08T22:39:41
 Hand clip noticed at 43 seconds
 
+### 2026-12-08T22:59:52
+The handover you gave was completely wrong. Why?
+
