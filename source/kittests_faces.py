@@ -328,15 +328,15 @@ def eyes_cut_to_the_outline():
 
 @test
 def hook_text_planned():
-    """Rule 75 (tool job, 11 Nov): a film with HOOK but no KEEP_CLEAR was skipped quietly; now it is refused, and
-    pre-flight's gate stops an animatic with no Hook Text plan."""
+    """Rule 75 (tool job, 11 Nov): a film with HOOK but no KEEP_CLEAR was skipped quietly; now it is refused; but (Sam, 8 Dec)
+    an animatic never waits for a Hook Text: no plan is no gate."""
     import types
     import hookcheck
     no_keep = types.SimpleNamespace(HOOK=('Hook', {'y': 880}))
     no_plan = types.SimpleNamespace()
     planned = types.SimpleNamespace(HOOK=('Hook', {'y': 880}), KEEP_CLEAR=[('face', lambda t: (0, 0, 50, 50))])
     a, b, c = hookcheck.faults(no_keep), hookcheck.plan_faults(no_plan), hookcheck.faults(planned) + hookcheck.plan_faults(planned)
-    return bool(a) and len(b) == 2 and not c, f'no KEEP_CLEAR: {len(a)} fault; no plan: {len(b)} gate(s); planned: {len(c)}'
+    return bool(a) and not b and not c, f'no KEEP_CLEAR: {len(a)} fault; no plan: {len(b)} gate(s) (Sam, 8 Dec: none); planned: {len(c)}'
 
 
 @test
