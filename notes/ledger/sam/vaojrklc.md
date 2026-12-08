@@ -49,3 +49,6 @@ What do you need in order to mathematically understand our content in a way that
 ### 2026-12-08T09:10:05
 And how would this new system replace or augment the checks and tools we already have?
 
+### 2026-12-08T09:15:02
+How confident are you that this tool will solve all future clipping problems?
+
