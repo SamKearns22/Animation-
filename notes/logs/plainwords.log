@@ -251,3 +251,4 @@
 {"chat": "3cbb79d5", "event": "block", "faults": [["chatlong", "chat size"], ["word", "that"]], "t": "2026-12-08 15:25"}
 {"chat": "3cbb79d5", "event": "let-through", "faults": [["chatlong", "shorter chats"]], "reply": "Two changed lines. The rest of my last message stands.\n\n- The word check now blocks my replies whenever they blame a chat's length for cost, however I phrase it.\n- It also blocks the exact slips I made in the cost breakdown, such as suggesting shorter chats or counting each restart as a cost.", "t": "2026-12-08 15:25"}
 {"chat": "3cbb79d5", "event": "block", "faults": [["word", "hook"], ["chatlong", "chat size"]], "t": "2026-12-08 15:26"}
+{"event": "asked-more", "sam": "• In 5 chats the biggest single cost was the automatic reminder and check messages added after every step, 31 to 37% of each chat and about 4.9% of a week in all. It was not drawing work.\n\nExplain this in detail.", "t": "2026-12-08 15:27"}
