@@ -67,3 +67,6 @@ You don't understand. For every film, all characters are built with our best ava
 
 It shouldn't have to have been a thing you needed to 'switch on'.
 
+### 2026-12-08T13:58:59
+The arms still have obvious faults. You've sent me images of hands stuck to the back of a human arm, and a shoulder with a chunk missing.
+
