@@ -32,3 +32,6 @@ This suggests that the tool we have built does not allow you to see. If you coul
 ### 2026-12-08T08:49:32
 I don't know how to proceed without you having a reliable ability to see what you've produced. Otherwise we are stuck in an eternal cycle of new actions and movements taking 30% of a week and several days to fix.
 
+### 2026-12-08T08:51:35
+I need this tool to be useful in all animating circumstances, not just this one. We will always be building new movements and actions.
+
