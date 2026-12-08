@@ -35,3 +35,8 @@ I don't know how to proceed without you having a reliable ability to see what yo
 ### 2026-12-08T08:51:35
 I need this tool to be useful in all animating circumstances, not just this one. We will always be building new movements and actions.
 
+### 2026-12-08T08:59:54
+Why the clipping came back after an earlier note: since 18 Oct the project has had a check that treats people and things as solid shapes and catches anything passing through anything. This film was never given its solid shapes, and the new tool was never joined to that check. So nothing could have caught him walking through the fridge and the door.
+
+Why did you choose not to use the tool that already exists and how is it different from what you are proposing
+
