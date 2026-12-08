@@ -29,3 +29,6 @@ He clips through the fridge and the door. This should never have been sent to me
 This suggests that the tool we have built does not allow you to see. If you could 'see' the fridge, the items, the characters, the door, you would have seen these problems.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-08T08:49:32
+I don't know how to proceed without you having a reliable ability to see what you've produced. Otherwise we are stuck in an eternal cycle of new actions and movements taking 30% of a week and several days to fix.
+
