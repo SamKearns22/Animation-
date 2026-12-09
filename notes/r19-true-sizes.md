@@ -92,3 +92,12 @@ Gate (Statement One and Right first time):
   is the only seen touch at 9.8 s) pass.
 - Not done: no film's moves changed yet (Q1); things' panels were already recorded as drawn (places kit), and only the
   oven's opening needed marking in the shop; other films' openings unchecked.
+
+## Sam, 9 Dec, on the four touches sent: "It looks like the hands are resting naturally on the glass. These are all false positives. No visual evidence of a problem"
+- Q1 answered N: the moves are not changed. The 21 shop-stretch lines are FALSE (a mistake in the tool, rule 7), and
+  the R18 part-2 test (_collides: does the thing's paint cover the limb round the meeting place) let them through. A
+  note given twice (rule 6): R18 part 2 fixed it by reading the picture with one layer per person, which cannot tell
+  "hand drawn in front of the glass" from "glass drawn over the hand". NEXT (fresh chat, tool job): find why _collides
+  passes these four (manager 8.4 s case glass; employee 9.72 s oven door, 16.3 s counter edge, 9.8 s oven corner),
+  mend it in the tool, proof both ways again (the robber's grabs still caught). Learning need named in R18: each body
+  part painted as its own layer.
