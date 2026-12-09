@@ -605,7 +605,35 @@ def unseen(r, frame, items, who, part, at, thing=''):
             return f"behind {pl['owner']}{_what(pl)}"
     if not _shows(items, frame, who, xy) and not (entered and _shows(items, frame, entered, xy, piece=True)):
         return 'not drawn there (something else covers it)'
+    me = next((x for x in r.people[who].get('solids', []) if x.part == part), None)
+    if entered and me is not None and not _collides(r, frame, items, who, me, at, entered):
+        return 'drawn in front of it: no collision shows'
     return ''
+
+
+def _collides(r, frame, items, who, s, at, entered):
+    """R18 part 2 (Sam, 9 Dec: "a character moving in front of an object ... That's not the same as a clipping issue,
+    whereby those two things collide"): does the PICTURE show part s going into `entered` at the meeting place `at`?
+    Yes when, round that place, the thing's paint covers some of the part (the limb vanishes into it); no when the
+    part is drawn wholly in front of it there."""
+    eye = np.array((0.0, float(r.cam['up']), 0.0))
+    ab = s.b - s.a
+    L = float(np.linalg.norm(ab))
+    k = float(np.clip((at - s.a) @ ab / (L * L), 0, 1)) if L > 1e-6 else 0.0
+    v = at - eye
+    v = v / (np.linalg.norm(v) or 1.0)
+    side = np.cross(v, ab / L) if L > 1e-6 else np.cross(v, (0.0, 1.0, 0.0))
+    side = side / (np.linalg.norm(side) or 1.0)
+    span = (s.r * 1.5 / L) if L > 1e-6 else 0.0
+    for kk in np.linspace(max(0.0, k - span), min(1.0, k + span), 5):
+        c = s.a + ab * kk
+        for w in (-0.7, -0.35, 0.0, 0.35, 0.7):
+            xy = _screen(r, c + side * s.r * w)
+            if xy is None or not (0 <= xy[0] < frame.shape[1] and 0 <= xy[1] < frame.shape[0]):
+                continue
+            if _shows(items, frame, entered, xy, piece=True) and not _shows(items, frame, who, xy):
+                return True
+    return False
 
 
 def _screen(r, p):
@@ -659,6 +687,8 @@ def seen_through(r, frame, items):
                 c, n = pl['_cn']
                 if n is None:
                     continue
+                if seg_poly(s.a, s.b, pl['pts'], c, n) < s.r:
+                    continue                               # R18 part 2: what it rests on: drawn in front is fine
                 da, db = (eye - c) @ n, (p - c) @ n
                 if da * db >= 0:
                     continue

@@ -10,6 +10,13 @@
   8 Dec (the old film at commit 01616fd, 44.4-51 s and 57.8-64.4 s, whose faults Sam saw: "He clips through the fridge
   right hand door") are all still caught. (5) Send Sam before/after counts and example pictures; the mend goes in for
   good only on his yes; a kittest holds both ways. The film is not touched.
+- Plan (R18 part 2, Sam 9 Dec: "Keep the mended tool. The pictures above with the circles don't show faults, they
+  just show a character moving in front of an object. That's not the same as a clipping issue, whereby those two
+  things collide"): a part counts as clipping only where the PICTURE shows the collision: at the meeting place the
+  thing it goes into is drawn over part of it (the limb vanishes into it). A limb drawn wholly in front of the thing
+  it touches is not listed. The SEEN look ("shows through a solid thing between it and the lens") skips the thing a
+  part rests on (drawn in front of what it touches is fine). Proof both ways again: the 13 left fall away; the
+  robber's grabs stay caught. Then onto the main line (his Y).
 
 Gate (Statement One and Right first time):
 - S1 quality and cost: the check stays as strict on real faults (proved on the robber's known-bad grabs); cost kept low by reusing the old film copy and the check's own pictures, process work, under 3% of a week.
