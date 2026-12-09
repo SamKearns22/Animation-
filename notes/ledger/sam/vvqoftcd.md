@@ -66,3 +66,6 @@ Why this solution? What will it make better or cheaper to execute
 ### 2026-12-09T21:39:52
 What are the 8 ask rules
 
+### 2026-12-09T21:40:44
+Is rule 7 necessary under right first time
+
