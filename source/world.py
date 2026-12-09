@@ -59,6 +59,8 @@ SETTLE = 0.6           # s: it must still be changed this long after
 HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the person's depth) is in that hand
 PERSON_MIN = 0.03      # m: two people passing into each other by more than this
 SEEN_GAP = 0.03        # m: what stands this close in front of a part's meeting point does not hide it (R18)
+FAR_SIDE = 0.2         # a meeting point whose skin faces away from the lens by more than this (cosine) is
+#                        on the part's own far side: the part itself hides it (R18)
 SEEN_SMALL = 0.5       # a panel narrower AND shorter than this share of a part's width hides none of it (R18:
 #                        a 2 x 1 cm tray lip 'standing in front of' her hand)
 
@@ -521,6 +523,37 @@ def _meet(s, pl):
     return p + (w - p) / d * min(s.r, d)
 
 
+def _far_side(s, at, eye, pl=None):
+    """Is the place where part s meets a panel (room point `at`) on the part's own far side, so the part itself hides
+    it from the lens? A skin point (the part rests on the panel): its skin faces away from the lens. A part passing
+    right through the panel (`at` on its middle line): the ring where its skin meets the panel's plane (pl) faces
+    away all round, that is every point of that ring lies behind the part itself (R18: her body under the oven's
+    front edge, her back to us)."""
+    import clipcheck as C
+    ab = s.b - s.a
+    k = float(np.clip((at - s.a) @ ab / max(1e-9, ab @ ab), 0, 1)) if ab @ ab > 1e-12 else 0.0
+    out_ = at - (s.a + ab * k)
+    v = at - eye
+    if np.linalg.norm(out_) > s.r * 0.5:                        # a skin point
+        return out_ @ v / (np.linalg.norm(out_) * np.linalg.norm(v)) > FAR_SIDE
+    if pl is None:
+        return False
+    c, n = pl['_cn']
+    u = np.cross(n, (1.0, 0.0, 0.0) if abs(n[0]) < 0.9 else (0.0, 1.0, 0.0))
+    u /= np.linalg.norm(u)
+    w = np.cross(n, u)
+    ring = [at + (u * math.cos(a) + w * math.sin(a)) * s.r * 0.98 for a in np.linspace(0, 2 * math.pi, 12, False)]
+    ring = [q for q in ring if _inside(pl['pts'], n, q)]
+    if not ring:
+        return False
+    for q in ring:
+        d = q - eye
+        L = float(np.linalg.norm(d))
+        if C._seg_seg(eye, eye + d * (1 - 0.015 / L), s.a, s.b) >= s.r * 0.97:
+            return False                                       # this bit of the ring is in the open: seen
+    return True
+
+
 def unseen(r, frame, items, who, part, at, thing=''):
     """R18 (Sam, 8 Dec: the ~145 hand touches on Coplifting were false; chat 15: "if the viewer can't see it, it's
     fine"): why the place where `who`'s `part` meets `thing` (room point `at`, from _meet) cannot be seen, or '' when
@@ -537,18 +570,18 @@ def unseen(r, frame, items, who, part, at, thing=''):
     dist = float(np.linalg.norm(v))
     if dist < 0.2:
         return ''
-    near = eye + v * (1 - 0.01 / dist)                       # 1 cm short of the meeting point
-    stop = eye + v * (1 - min(0.9, (SEEN_GAP + 0.05) / dist))  # ... and clear of the part round it
+    stop = eye + v * (1 - min(0.9, (SEEN_GAP + 0.05) / dist))  # the line of sight, clear of the part round it
+    entered = thing.split("'s ")[0] if thing else None
+    pl_ = next((q for q in r.plates if q['owner'] == entered and q['_cn'][1] is not None
+                and seg_poly(at, at, q['pts'], *q['_cn']) < 0.005), None)
     for ow, P in r.people.items():
         for s in P.get('solids', []):
             if ow == who and s.part == part:
-                inside = C._seg_seg(at, at, s.a, s.b) < s.r * 0.5   # a crossing point: on its middle line
-                if not inside and C._seg_seg(eye, near, s.a, s.b) < s.r * 0.9:
+                if _far_side(s, at, eye, pl_):
                     return f"on the far side of {who}'s {part}"
                 continue
             if C._seg_seg(eye, stop, s.a, s.b) < s.r:
                 return f"behind {ow}'s {'own ' if ow == who else ''}{s.part}"
-    entered = thing.split("'s ")[0] if thing else None
     for pl in r.plates:
         if not pl.get('opaque') or pl.get('glass') or _is_floor(pl):
             continue
