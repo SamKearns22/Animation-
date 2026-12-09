@@ -47,3 +47,13 @@ Gate (Statement One and Right first time):
   every thing's measured shape must match the thing AS DRAWN (its openings, depth, edges), and every person's parts
   as drawn, so moving round, reaching into and touching things is judged accurately. Real-world sizes only as a guide
   where a drawing gives no depth. Waits for Sam's Y on this changed plan.
+
+## Sam, 9 Dec: "Consider a more elegant solution." Proposed (waits for his Y): ONE set of numbers for drawing and checking
+- The solid room stops estimating anything back from the picture. It reads the numbers the frame is drawn FROM: each
+  person's place in the plan (the film's staging, not the soles), each limb's drawn thickness (the people kit's own
+  outline widths), each piece's panels (already recorded as drawn, places kit). Drawing and check then agree by
+  construction; nothing to size or tune.
+- The movers (walks, reaches, grabs: world.route, coplifting_grab, moves) plan with the same shapes, so a hand is put
+  ON a surface or INTO an opening and a wrong touch cannot be drawn; the check stays as a backstop.
+- Proof both ways as R18. The child chat (session_01U3pKQyaCcjmgJoyikDSNrp, branch claude/r19-true-sizes) holds work
+  that partly fits (sizes read off the people kit's drawing); it waits.
