@@ -762,18 +762,18 @@ def robber_leaving(sp, t, st, yaw, w=None):
 # ---- the script on stand-in times (about 2.6 words a second, 0.45 s between lines; Sam's takes replace them).
 # who: c1 officer 1, c2 officer 2, m the manager. Words exactly as Sam's brief (notes' checklist rows 17-48).
 _SCRIPT = [
-    ('c1', 'Hey, we heard there was, uh, a robbery.'), ('m', 'Four hours ago.'),
-    ('c2', "That's nuts."), ('c1', 'Tell us about it.'), ('m', "It's the usual guy."),
-    ('c1', 'What guy?'), ('c2', 'Yeah, what guy?'), ('m', 'The one who does this every day.'),
+    ('c1', 'Hey, we heard there was, uh, shoplifting.'), ('m', 'Four hours ago.'),
+    ('c2', "That's…nuts."), ('c1', 'Tell us about it.'), ('m', "It's the usual guy."),
+    ('c1', 'What guy?'), ('c2', 'Yeah, what guy?'), ('m', 'The one I call you about every day.'),
     # Sam, 8 Dec ("The joke lands too late"): from "Every day?" to "Every day for months." cut; kept whole, with their
     # acting, in reserve/coplifting (README.md there says how to put a scene back)
     ('m', "Oh look, he's back."),
-    ('c2', 'You got any CCTV of this guy.'), ('m', 'So much.'),
-    ('c1', 'Damn, you should show that to someone.'), ('c2', 'Could help.'), ('c1', 'Help someone find him.'),
-    ('c2', 'Someone should definitely stop this guy.'), ('m', "He's right there."),
+    ('c2', 'You got any, like, CCTV of this guy?'), ('m', 'Yeah. Send it to you daily.'),
+    ('c1', 'Damn, you should, like, show that to someone.'), ('c2', 'Could help.'), ('c1', 'Help someone find him.'),
+    ('c2', 'Someone should definitely stop this guy.'), ('m', "He's literally right there."),
     ('c1', 'Like, right behind us?'), ('c2', "That's crazy."), ('c1', 'So crazy.'),
     ('c2', 'God, it is a scourge, you know. An absolute scourge.'),
-    ('c1', 'I hate that this is happening to you and I just want you to know that we think it... super sucks.'),
+    ('c1', 'We hate that this is happening to you and we think it…totally sucks.'),
     ('c2', 'Big sucks.'),
 ]
 ROWS = list(range(17, 25)) + list(range(35, 49))   # each line's brief row (rows 25-34 in reserve since 8 Dec)
