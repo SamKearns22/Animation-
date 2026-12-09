@@ -101,3 +101,20 @@ Gate (Statement One and Right first time):
   passes these four (manager 8.4 s case glass; employee 9.72 s oven door, 16.3 s counter edge, 9.8 s oven corner),
   mend it in the tool, proof both ways again (the robber's grabs still caught). Learning need named in R18: each body
   part painted as its own layer.
+
+## R19 part 2 (Sam's Y, 9 Dec, to "do both: mend the recorder first, then the hand-resting step the default for new films' moves"; plan to Sam first)
+- Sam asked: can "seeing by dots" become a proper tool to see any drawn thing; how it runs beside the measured room;
+  had he built one before (yes: cover.py 22 Nov, each person split into body, each arm and head as layers;
+  seeing.py whereis 26 Nov, each layer one flat colour in drawing order); is it the best solution. Agreed answer:
+  the measured room plans the space (who stands where, what touches, reach); the dots record is the check's eyes
+  (what shows, what is on top); a fault only where both agree; a disagreement the other way (numbers fine, picture
+  wrong) is listed too.
+- Steps: (1) find where a person's arm and hand stop being recorded as their own layers (best guess: new films'
+  one-line shoulder join, limbs.ONE_LINE / views_d person tap, paints arm and body as one; world.py MAP: LAYER says
+  "the people kit paints a person as ONE layer"); (2) mend cover's recorder so each hand and arm is its own dots on
+  every frame the solid room looks at; (3) world._collides reads those dots: a touch is listed only where the
+  thing's paint covers dots of the limb; (4) proof both ways: Coplifting 4.8-19.5 s's 21 lines (Sam: "all false
+  positives") to none; the robber's old grabs (01616fd) all still caught, and the head at 50.23 s; (5) then
+  truesize.on_surface the default in the movers (views.arm_to callers in NEW films; finished films untouched).
+  Cost aim 2-4% of a week, process. First merge claude/r19-true-sizes (not yet on the main line: in with this job,
+  on Sam's one yes).
