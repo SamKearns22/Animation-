@@ -2602,73 +2602,77 @@
    "repeats": [],
    "sid": "session_01U3pKQxnQ4jV2W84yWB9Lfw",
    "src": "app",
-   "usd": 4.6,
-   "cost": 1.26,
+   "usd": 5.4,
+   "cost": 1.48,
    "stage": "process",
    "account": "C",
    "model": "opus",
-   "steps": 93,
-   "hist_k": 167,
+   "steps": 111,
+   "hist_k": 181,
    "kinds": {
-    "tool search": 35.2,
-    "whole-file .py read": 0.9,
-    "page.py": 1.2,
-    "renders": 1.3,
-    "reading notes": 4.5,
-    "reading chat records": 0.9,
-    "small shell commands (listing, moving, copying)": 0.5,
-    "reading files outside the project (scratch, logs)": 0.4,
-    "start-up and handover tools": 1.4,
-    "running checks and tools": 0.8,
-    "Claude's words (thinking and writing)": 33.7,
+    "tool search": 34.0,
+    "whole-file .py read": 0.7,
+    "page.py": 1.0,
+    "renders": 1.1,
+    "reading notes": 4.0,
+    "reading chat records": 0.8,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "reading files outside the project (scratch, logs)": 0.3,
+    "start-up and handover tools": 1.2,
+    "running checks and tools": 0.7,
+    "edit results": 1.0,
+    "Claude's words (thinking and writing)": 34.7,
     "start-up reading": 13.5,
-    "messages and reminders": 5.7
+    "messages and reminders": 6.6
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 73,
+    "tool search": 88,
     "whole-file .py read": 1,
     "page.py": 3,
     "routine": 0,
     "renders": 1,
     "pictures": 0,
-    "other": 16
+    "other": 19
    },
    "split": {
-    "usd": 4.2348,
-    "total": 4.2348,
+    "usd": 5.088,
+    "total": 5.088,
     "floor_k": 41,
     "blocks": {
-     "Claude's words": 29.3,
-     "carried history": 27.8,
-     "new writes": 23.8,
-     "start-up floor": 19.1
+     "carried history": 31.5,
+     "Claude's words": 28.0,
+     "new writes": 21.9,
+     "start-up floor": 18.5
     },
     "origins": {
-     "Claude's words": 47.6,
-     "result: tool search": 21.5,
-     "start-up floor": 19.1,
-     "messages and reminders": 8.1,
+     "Claude's words": 47.5,
+     "result: tool search": 21.1,
+     "start-up floor": 18.5,
+     "messages and reminders": 9.0,
      "result: other": 3.5,
+     "Claude's edits": 0.2,
      "result: whole-file .py read": 0.1,
      "result: page.py": 0.1
     },
     "named": {
-     "thinking": 22.4,
-     "start-up reading (rules, tools, first files)": 19.1,
-     "reading notes": 15.7,
-     "writing code": 13.0,
-     "commands": 9.0,
-     "our hooks (start-up, checks after each step)": 7.9,
+     "thinking": 20.4,
+     "start-up reading (rules, tools, first files)": 18.5,
+     "reading notes": 15.1,
+     "writing code": 13.2,
+     "commands": 9.8,
+     "our hooks (start-up, checks after each step)": 8.4,
      "start-up and handover tools": 4.1,
      "reading kit code": 3.8,
-     "writing notes": 2.5,
+     "writing notes": 3.0,
+     "messages to Sam": 1.3,
      "reading chat records": 1.2,
-     "messages to Sam": 0.7,
+     "the app's notices and reminders": 0.5,
      "running checks and tools": 0.3,
-     "the app's notices and reminders": 0.2,
      "reading guides": 0.1,
-     "background-job notices": 0.1
+     "git and saving": 0.1,
+     "background-job notices": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
     },
     "leftover": 0.0
    },
@@ -2680,45 +2684,45 @@
      [
       "notes/r16-startup-trim.md",
       5.5,
-      0.1328
+      0.1508
      ],
      [
       "source/stepcost.py",
       3.2,
-      0.0665
+      0.0769
      ],
      [
       "notes/ledger/app-costs.tsv",
       2.0,
-      0.0471
+      0.0537
      ],
      [
       "notes/next-jobs.md",
       0.4,
-      0.0102
+      0.0116
      ],
      [
       "notes/ledger/kinds.tsv",
       0.4,
-      0.0081
+      0.0093
      ],
      [
       "guides/job-packs.md",
       0.3,
-      0.0061
+      0.0069
      ],
      [
       "notes/ledger/accounts.tsv",
       0.2,
-      0.0056
+      0.0064
      ],
      [
       "/tmp/claude-0/s/478588966298/scratchpad/probe.txt",
       0.0,
-      0.0003
+      0.0004
      ]
     ],
-    "base_pct": 16.4
+    "base_pct": 16.3
    }
   }
  ],
