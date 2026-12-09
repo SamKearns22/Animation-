@@ -1,0 +1,37 @@
+# R19: true sizes in the solid room, every person and thing in the Satire films (Sam, 9 Dec; tool job, Opus high to design, medium to build)
+
+Sam, 9 Dec: "I would have guessed it could use the mathematics of location within the space to understand 1) where
+things stand relative to other things and 2) whether they are inappropriately colliding or clipping." Then: "Expand
+that job so that all measurements of all objects and characters are appropriate for our Satire films."
+
+Why (R18, notes/r18-clipping-mend.md): the solid room (source/world.py) measures people as rough stand-ins
+(clipcheck.person_solids: a hand is a 9 cm ball, a forearm 8 cm thick, a torso 22 cm, one size for every build) and
+places each person's depth from the feet with a few cm of slack. So a hand lying flat on a counter measures 3-4 cm
+"into" it, the same as the robber's real faults; R18 had to lean on the picture to tell them apart, and 10 harmless
+lines are left (her arm on the oven's open door, near the counter top with the tray).
+
+## Plan
+
+- Plan (R19): (1) PEOPLE: every body part's solid sized from the drawing itself, per person and per pose (the outline
+  the people kit draws: views/figure widths for hand, forearm, upper arm, torso front-to-back and across, thigh, shin,
+  foot, head and neck), in metres from the person's own height on screen; each build (the stocky officer, slim
+  employee) gets its own; no fixed radii. Hands flat (a box or slab at real palm thickness, about 3 cm), not balls.
+  (2) DEPTH: where each person stands, tightened to the cm: from the feet AND the drawn size of the head together,
+  cross-checked, the slack measured and printed. (3) THINGS: every places-kit piece in the Satire films (shop, police,
+  office, street, house, car pieces) checked against real-world sizes (counter 90-100 cm high, oven door glass, fridge
+  shelves 24 cm apart, door 2.0-2.1 m, chair seat 45 cm ...): a table of each piece's size against the real one, wrong
+  ones mended IN the kit so the drawing and the room agree. (4) Then the solid room's TOL becomes a real touch (skin
+  meets surface: 0.5 cm), and R18's picture test stays as a second look. (5) Proof both ways, as R18: Coplifting
+  4.8-19.5 s falls to the real ones (target 0 for the employee); the robber's known-bad grabs of 8 Dec (old film at
+  commit 01616fd) all still caught; one more Satire film's sets measured. Sam sees before/after counts and pictures;
+  in for good on his yes. Films are not touched except where (3) finds a wrong-sized piece: that is shown to Sam first.
+
+Gate (Statement One and Right first time):
+- S1 quality and cost: the check gets the accuracy Sam asked for; cost kept down by reusing R18's proof scripts, the old film copy and the kit's own outline numbers; process work, aim under 5% of a week, stop and ask at 8%.
+- 1 proven methods: sizes read from the people kit's own drawing numbers (the outline is the proven drawing); real-world sizes from published measurements; practised on Coplifting before any other film.
+- 2 tools hold the limits: the true sizes go INTO the tool that builds each person's solids (clipcheck.person_solids) and into the places kit pieces, so a wrong size cannot be measured or drawn; no after-the-event filter.
+- 3 look as a viewer while building: each sized person drawn with their solids outlined over them at full size where hand meets thing, and at phone size, before it is used.
+- 4 views the drawing can carry: no new views; the film's shots are not touched.
+- 5 physical: built into the tool: a hand rests on a surface at its real thickness, bodies have their real depth, things their real sizes, so touching, resting and passing through are told apart by plain geometry.
+- 6 note given twice: Sam's clipping notes (8 Dec robber, 9 Dec R18) were fixed by reading the picture; the first fix did not hold all the way because the measured sizes were never made true: this job puts them in the tool.
+- 7 choices not mistakes: a mistake in a tool (rough sizes give false faults); no artistic choice; any piece resized in a film is shown to Sam first as it may change a look.

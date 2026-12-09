@@ -2004,6 +2004,36 @@ def layer_check_sees_who_is_in_front():
 
 
 @test
+def solid_room_lists_only_seen_touches():
+    """R18 (Sam, 8 Dec: the ~145 hand touches on Coplifting were false; "if the viewer can't see it, it's fine"):
+    at 9.8 s the employee's hands, arms and body at the oven, her back to the lens, are measured going into it and
+    every one is judged hidden (behind her own back, or on her body's far side), and so is the manager's forearm
+    behind his own hand. Both ways: at 46 s the robber's forearm put straight through the product fridge's panels is
+    judged seen wherever the lens sees that panel (the robber's grabs, 8 Dec: "He clips through the fridge right
+    hand door"), so the mend cannot quiet a pass-through the viewer can see."""
+    import sys
+    sys.path.insert(0, 'source')
+    import coplifting as C
+    import world as W
+    r, fr, items = W.measure(C, 9.8)
+    rows = [(w, p, W.unseen(r, fr, items, w, p, at, th)) for w, p, th, _, at in W.through(r) if w in r.people]
+    r2, fr2, items2 = W.measure(C, 46.0)
+    W._prep(r2)
+    arm = [x for x in r2.people['robber']['solids'] if x.part == 'forearmR'][0]
+    seen = tried = 0
+    for pl in r2.plates:
+        c, n = pl['_cn']
+        if pl['owner'] != 'the product fridge' or n is None or W._screen(r2, c) is None:
+            continue
+        arm.a, arm.b = c - n * 0.1, c + n * 0.1                 # straight through the panel's middle
+        tried += 1
+        seen += not W.unseen(r2, fr2, items2, 'robber', 'forearmR', c, pl['owner'] + W._what(pl))
+    ok = len(rows) >= 5 and all(why for _, _, why in rows) and tried and seen >= tried // 3
+    return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden "
+                f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge seen at {seen} of {tried} panels")
+
+
+@test
 def moveplan_scan_and_plan_check():
     """Rule 102: scan() looks every 12th of a second and every 48th only round a fault (Sam, 8 Dec: "Every 48th of a
     second seems crazy"); the plan check names a NEW move row with no numbers plan and is quiet once one is recorded,

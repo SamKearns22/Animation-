@@ -267,6 +267,10 @@
 {"chat": "fab776c3", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 09:28"}
 {"chat": "fab776c3", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 10:16"}
 {"chat": "fab776c3", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 11:06"}
+{"chat": "4ad454ba", "event": "block", "faults": [["word", "this"], ["word", "that"]], "t": "2026-12-09 18:58"}
+{"chat": "4ad454ba", "event": "let-through", "faults": [["word", "this"]], "reply": "I've saved the trial version of the mended check to this job's own copy on GitHub. It isn't in use for the films yet: it goes in for good only when you say yes. The two tests that prove it are still running.", "t": "2026-12-09 19:10"}
+{"chat": "4ad454ba", "event": "block", "faults": [["word", "this"]], "t": "2026-12-09 19:17"}
+{"chat": "4ad454ba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 20:12"}
 {"chat": "9359088a", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 18:56"}
 {"chat": "6b3d3b6e", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 18:52"}
 {"chat": "6b3d3b6e", "event": "block", "faults": [["word", "this"]], "t": "2026-12-09 18:57"}
@@ -277,3 +281,6 @@
 {"chat": "06eae292", "event": "block", "faults": [["word", "that"], ["word", "this"], ["word", "main line"]], "t": "2026-12-09 19:09"}
 {"chat": "9359088a", "event": "block", "faults": [["word", "that"], ["word", "main line"]], "t": "2026-12-09 19:14"}
 {"chat": "6b3d3b6e", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 20:07"}
+{"chat": "4ad454ba", "event": "block", "faults": [["word", "that"], ["word", "in the room"], ["word", "this"]], "t": "2026-12-09 20:42"}
+{"chat": "4ad454ba", "event": "let-through", "faults": [["word", "this"]], "reply": "You're right, and the tool already uses the maths of where things stand.\n\nEvery fault it lists comes from measuring, in 3D, where each person and object stands in the shop.\n\nAt measurements this rough, the shop worker's false faults and the robber's real ones both come out at 2 to 5 cm, so the measuring can't tell them apart on its own.", "t": "2026-12-09 20:42"}
+{"chat": "4ad454ba", "event": "block", "faults": [["label", "R19"], ["word", "this"]], "t": "2026-12-09 20:44"}
