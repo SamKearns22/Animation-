@@ -74,7 +74,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 | 16 | Direction holds across a cut unless the plan says it swaps. | `viewchecks.direction_faults` (`movers(t)`) |
 | 17 | Anything nearer the camera hides whatever is behind it, every object against every other, practice clips included; only overlaps the scene means are allowed, each listed with a reason. | `viewchecks.hide_faults`; `viewchecks.layer_faults` |
 | 18 | Every joke prop at least 40 px (of 1920) at phone size. | `viewchecks.readability_faults` (`JOKE_PROPS`) |
-| 19 | Every check ends PASS, FAULT or COULD NOT TEST, never silent; COULD NOT TEST stops the animatic like a fault; each step is one command with a short summary filtered to the faults. | `report.py`; `round.py`; pre-flight (clipcheck: no `solids(t)`/`layers(t)` is COULD NOT TEST) |
+| 19 | Every check ends PASS, FAULT or COULD NOT TEST, never silent; COULD NOT TEST is listed like a fault, advice only (rule 93, 9 Dec: nothing stops an animatic); each step is one command with a short summary filtered to the faults. | `report.py`; `round.py`; pre-flight (clipcheck: no `solids(t)`/`layers(t)` is COULD NOT TEST) |
 | 57 | Nothing flips from in front to behind (or back) between two frames of a shot unless planned (`ORDER_SWAPS`). | `clipcheck.flip_faults` on the film's `draw_order(t)` |
 | 58 | Pre-flight runs only the checks for what the film contains (`HAS`: people, rooms, voices, effects, props); each skipped check is named in one line with why. | `preflight.py` |
 | 59 | Pre-flight must have run on the code as it is now; every fault left has its own written answer in the film's exceptions list; pre-flight is the ~1 min check and the animatic render runs the picture checks while it draws; a final starts only on the picture-checked stamp; no check is left off, empty or put off without Sam's yes. (Checks advise, never lock: rule 93.) | `film_engine.render`; `preflight.py` (`probe`, `picture_faults`); `waivers.split`; `waivers.py todo FILM`; `finish.py` (`kitstamps.finish_gate`); kittests `render_lock`, `named_lines_each_answered` |
@@ -252,7 +252,7 @@ _For clips, animatics and finals:_
   SIZE (each take, put, appear or vanish changes the picture at phone size; the movement monitor's one kept test), LAYER
   (where two people cross on screen, the one nearer the lens is drawn in front; rule 102).
   It knows no film and needs no list: the takes come from its own record of the products. It runs inside every clip
-  stamp (clipstamp.py; no clip or animatic sends with a fault) and each check says RAN or DID NOT RUN.
+  stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.
 - **No check sheet before an animatic unless I ask**: render the animatic and send it; my notes come on the animatic itself.
   **No animatic while a shot is missing anyone the brief puts in it**: say so instead.
 - **"Override" skips everything between me and that one ask (Sam's pick, 23 Nov):** when my own latest message has
