@@ -43,7 +43,8 @@
   "96b",
   "every view is cut from it",
   "in the room",
-  "none"
+  "none",
+  "@parent"
  ],
  "learned": [
   {
@@ -105,6 +106,11 @@
    "word": "none",
    "from": "bad-11-auto-09dec.md",
    "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "@parent",
+   "from": "bad-12-auto-09dec.md",
+   "t": "2026-12-09 21:19"
   }
  ]
 }
