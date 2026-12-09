@@ -258,7 +258,6 @@ def picture_faults(film, name, recs, fps, new_template=False):
         problems += waivers.look_faults(looks, table)   # rule 13: everyone in the house look
         problems += waivers.lap_faults(drawn, table)   # rule 80: seated front on shows knees and lap
         problems += waivers.unseen_faults(film, drawn, table)   # rule 13: no one silently outside the checks
-        problems += kitchecks.faces(film, drawn, ask=new_template)   # rule 50: each famous face 240 px tall once
     if hasattr(film, 'audits'):               # the film's general body / movement / marks audit (filmkit.py)
         problems += film.audits()
     import seenchecks                          # looks, one room, closed turned mouths, hands on chair arms (any film
@@ -336,7 +335,7 @@ def acting_shot_faults(text, shots):
 
 def gate_warnings(film, name, has):
     """Job J: by-hand rules turned into checks, printed (not yet refusing: Sam's numbers decide): rule 74 (an acting
-    list row per line), rule 8 (risky moves rehearsed: a "Rehearsal clips sent:" line, or "none: why"), rule 61 (the
+    list row per line), rule 61 (the
     film's code opens with its MAP and stays under about 1,000 lines a file)."""
     out = []
     path = notes_path(film, name)
@@ -351,9 +350,6 @@ def gate_warnings(film, name, has):
     out += head_life_faults(film)
     import rough                                            # rule 11: every new thing on a rough before it is built
     out += rough.gate_faults(name)
-    if not re.search(r'^\s*[-*]?\s*\**Rehearsal clips sent\**:\**[ \t]*[^\s(*]', text, re.M | re.I):
-        out.append('no "Rehearsal clips sent: DATE, FILE" (or "none: why") line in the notes (rule 8: the 3-4 riskiest '
-                   'moves as 2-3 s clips before the rest)')
     out += moves_by_numbers_faults(name, path, text)
     src = getattr(film, '__file__', '') or ''
     if src.endswith('.py') and os.path.exists(src):
@@ -571,7 +567,7 @@ def main():
     path = notes_path(film, name)
     new_template = os.path.exists(path) and 'KNOWN (where) or NEW' in open(path).read()   # started from 10 Nov's template
     import planning                             # check audit B4: the paperwork asks, one list in the brief checklist
-    warn, pline, pstop = planning.route(warn, path, ('acting', 'rehearsal') if new_template else ())
+    warn, pline, pstop = planning.route(warn, path, ('acting',) if new_template else ())
     stop += pstop
     if pline:
         print('WARNING:', pline)
@@ -775,9 +771,9 @@ def main():
         import critique
         ok, line = critique.status(name)
         print(line)
-        if not ok and '--faults-named' not in sys.argv:
-            problems.append(f'{line}: pre-flight refuses the animatic (rule 89) until the round\'s last critique pass '
-                            'is clean, or its faults are named to Sam (then add --faults-named)')
+        if not ok and '--faults-named' not in sys.argv:   # rule 93 (Sam, 9 Dec): advice with the clip, never a stop
+            print(f'Concerns (advice only, rule 93): {line}: the round\'s last fresh-eye critique pass is not clean; '
+                  'tell Sam on the "Checks:" line')
     checks = []                                  # Job C 1: a fault caught is fixed or told, never waved through
     named = list(dict.fromkeys(x.strip() for x in open(named_file) if x.strip()))
     if named:

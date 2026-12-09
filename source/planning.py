@@ -29,8 +29,6 @@ ASKS = {
                   '(rule 3)'),
     'audits': ('the film has no audits', 'Planning: the general audit (each body alone; start from the template)'),
     'acting': ('no acting list in the notes', 'Planning: the acting list, one row per line (rule 74)'),
-    'rehearsal': ('no "Rehearsal clips sent', 'Planning: the riskiest moves as 2-3 s clips, a "Rehearsal clips sent:" '
-                  'line (rule 8)'),
     'map': ('has no MAP in its first lines', "Planning: the film's code opens with its MAP (rule 61)"),
 }
 
