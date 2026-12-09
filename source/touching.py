@@ -277,6 +277,7 @@ def hand_point(toucher, side):
     return toucher.screen(wx + (wx - ex) / n * off, wy + (wy - ey) / n * off)
 
 
+# BUILT-IN 98 | A touch between two people is placed by the touching tool on the other person's own drawing; a missed hand is not drawn. | test: touching_lands_or_refuses
 def check(toucher, side, target, who=''):
     """After the toucher is drawn (toucher.pts): the hand must be on its spot. Raises TouchFault (the frame is not made)."""
     if toucher.pts is None or ('wr' + side) not in toucher.pts:

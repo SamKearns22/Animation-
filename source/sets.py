@@ -326,6 +326,7 @@ def blob3(img, cam, p, pts, fill, line=INK, lw=2.0):
         p.poly(hull, fill, line, lw)
 
 
+# BUILT-IN 99 | Every picture and clip is clipping-checked before it is sent; concerns go with the file, never block it. | test: clipstamp_send_refused
 def top_face(parts):
     """Huang-derful note 41 (Sam, 5 Dec: money "sitting on chairs" clipped into them; it had been put at a typed
     height under the seat's real top): the surface a thing can rest on, measured from the furniture's own drawing: the
@@ -748,6 +749,7 @@ def portals(cam, film_or_plan, here=None, depth=3):
     return out
 
 
+# BUILT-IN 2 | Doorways and windows show the real next room. | test: none named
 def house(img, cam, film_or_plan, t=0.0, paint=None, here=None):
     """Draw the set through `cam`: every space seen through an opening first (deepest first), each clipped to its
     opening, then the camera's own room over them. paint(img, cam, space) draws a space (default plain_room)."""
@@ -880,6 +882,7 @@ def _door_leaf_solid(CC, P, name, angle):
     return CC.card('DOOR ' + name.upper(), 'leaf', base, u, np.array((0.0, o.get('head', 2.0) - 0.04, 0.0)), 0.02)
 
 
+# BUILT-IN 17 | Every frame is checked for one true depth order: nothing passes through anything, nearer hides farther, the order never flips unplanned, painted sets do not overlap, feet stand on the floor. | test: none named
 def solids(film, t=0.0):
     """Rule 5: the set's solids at time t as audit Things (kind 'set'): every wall cut round its openings (pieces by
     an opening named as its frame), every THING, every door leaf at film.door_angles(t) ({name: degrees}, 0 = shut).

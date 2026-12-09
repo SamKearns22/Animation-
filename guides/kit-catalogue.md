@@ -236,46 +236,7 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
 
 ## Built in (the kit does it on every film; these were rules until 9 Dec, Sam's sorting pass)
 
-Nobody needs to read these: the drawing, render, finishing step, send step or pre-run check does them. Each keeps its test. The old rule wording is in `guides/rule-history.md`.
-
-| What the kit does by itself (old rule number) | Where it lives |
-|---|---|
-| Every arm is drawn joined to the body in one flowing outline, for every person, with no setting to remember. (rule 101) | `views_d._person` (`one_line` people); `views.check_arm3`; kittest `arms_one_outline_by_default` |
-| A new prop kind is not drawn without its own reference photo; before pictures go out it is looked at alone from every camera, and the send step advises if not. (rule 100) | `propsheet.need_photo`, `propsheet.send_faults` in `humancheck.sendgate` (kittest `prop_sheet_rule`) |
-| A touch between two people is placed by the touching tool on the other person's own drawing; a missed hand is not drawn. (rule 98) | `touching.check` (TouchFault), `touching.send_faults` in humancheck's send gate (kittest `touching_lands_or_refuses`) |
-| A render that fails or is stopped leaves no old file standing in for it. (rule 66) | `film_engine.render`; `kittests.py render_leaves_no_old_file` |
-| Every review copy shows the film time and shot in a corner. (rule 29) | `film_engine.render` stamp |
-| A small fix is spliced into a finished film; a full redraw needs your Y. (rule 47) | `film_engine.render` (`--full-ok`); `kittests.py nostamp` |
-| Every drawn frame is saved as soon as it is whole, so a re-run redraws only what changed; frames are kept between chats. (rule 95) | `film_engine.frame_kept`, `_code_print`, `--redo-frames`, `framestore.py`; kittests `drawn_frames_are_kept`, `frames_kept_between_chats` |
-| Every check ends PASS, FAULT or COULD NOT TEST, never silent. (rule 19) | `report.py`; `round.py`; pre-flight (clipcheck: no `solids(t)`/`layers(t)` is COULD NOT TEST) |
-| Every picture and clip is clipping-checked before it is sent; concerns go with the file, never block it. (rule 99) | `clipstamp.py` (the stamp beside each file; `send_faults` in humancheck's send gate; renders stamp themselves; finish.py carries it); `sets.top_face`, ... |
-| The sign-off lasts 1 second and each word of the follow line starts with a capital. (rule 52) | `signoff.py`, `follow_line.line_for` (via `finish.py`); kittest `follow_line_on_signoff` |
-| Captions (series style), the headline card and the sign-off are added at the finishing step; every animatic and final is delivered at 1.1x. The Hook Text itself is Sam's. (rule 70) | `subtitles.py`; `voices.caption_start_check`; `finish.py --film NAME` with `hookcheck.py`; `hookcheck.plan_faults`; `hook_text.py`; kittests `subtitles_readable`, ... |
-| House look: every drawing sits on paper, with soft light and shadow; the engine alone applies it. (rule S7) | `film_engine.look_faults` (pre-flight); `paperlook.faults` (finish.py measures the clean render itself: a film that draws its own frames and skips the engine is ... |
-| Video joins always at 24 frames a second. (rule S4) | `source/join.py`; kittest `joins_at_24` |
-| A story post (a scene cut from a finished film) needs no new checks or sign-off. (rule 103) | `finish.py` (name ending `_story`), `humancheck.send_faults` (file ending `-story.mp4`); kittest `story_post_needs_no_checks` |
-| Cost watch: amber and red limits are measured after every step and warn automatically. (rule 85) | automatic (`.claude/hooks/costwatch.py`; kittest `cost_watch_lines`); `ledger.py auto` |
-| The kit tests run only at a film's end, four at once. (rule 90) | `kitfilm.py` (`at_start`, `setup_faults`, `major_line`); `handover.py` kit gate; finish.py's kit gate; kittest `kit_tests_per_film`; every red marked real / out of ... |
-| An animatic is one command: it checks while it draws and hands the advice over with the clip. (rule 59) | `film_engine.render` (`lock_fault`, advice only); `preflight.py` (`probe`, `picture_faults`, `HAS`); `waivers.split`; `waivers.py todo FILM`; `finish.py` ... |
-| Sounds and references go to GitHub; files over about 10 MB are listed at handover. (rule 37) | `ledger.py log` (or `kept`; kittest `sounds_and_references_kept`) |
-| Every frame is checked for one true depth order: nothing passes through anything, nearer hides farther, the order never flips unplanned, painted sets do not overlap, feet stand on the floor. (rule 17) | `audit.py` (`scene(t)`, `ALLOWED_CONTACTS`; `sets.solids`); `viewchecks.hide_faults`, `viewchecks.layer_faults`; `clipcheck.flip_faults` on the film's ... |
-| Nothing pops in or out of view. (rule 6) | `audit.py` (`ALLOWED_POPS`); critique M1 |
-| Recordings are checked against the script; mouths open once per syllable. (rule 7) | `voices.py --film` |
-| Anyone crossing the screen keeps their direction after a cut unless the plan reverses it. (rule 16) | `viewchecks.direction_faults` (`movers(t)`) |
-| Every joke prop is at least 40 px at phone size. (rule 18) | `viewchecks.readability_faults` (`JOKE_PROPS`) |
-| Held things aim in 3D with the holder's body. (rule 20) | `viewchecks.turn_faults` |
-| My set dressing is shown clear of every action spot. (rule 22) | `audit.py`; critique S1 |
-| Doorways and windows show the real next room. (rule 2) | `sets.house`; `sets.portal_faults` |
-| Poses come from the tested gallery; every arm ends in a visible hand; held things are held as people hold them; no standing bob; no rest before a cut; turns swap drawings. (rule 41) | `handcheck.py` every frame; `views.check_arm3` (kittest `elbow_folded_back_is_a_stop`); `posecheck.py` (kittest `phone_size_poses`); `posegallery.py`, `sitting.py ... |
-| Every head move is at least 22 px so a stranger sees it. (rule 92) | `movesize.early` (the quick check) and `movesize.py FILM --new`; kittest `early_move_size` |
-| Pupils and irises stay inside the eye outline. (rule S5) | every cast's eyes cut to the outline (`eyekit`); `housestyle.eye_faults`; critique P14 |
-| Bullet holes and marks only on real surfaces. (rule S8) | `kitchecks.marks` |
-| Riding uses real pace speeds and the rider's seat matches the pace. (rule S10) | `mounts.check` |
-| Anyone seated front on shows knees and lap; sitting never dips the head. (rule 80) | `sitting.py` checks (`check_no_sink`, the lap); `waivers.lap_faults`; critique P7 |
-| People lying down or seen from high have real depth. (rule L1) | `lying.py`; critique P7 |
-| Falling pieces settle flat side down, never overlap, with shadow only where they touch. (rule 32) | `lying.py contact_faults` (bodies); pieces by hand (tilt at landing) |
-| Every check lives in the shared kit and runs on every film and person; anyone left out has a written reason. (rule 13) | `kitchecks.py`; `waivers.gate_faults`, `waivers.unseen_faults`, `waivers.look_faults`; `setcheck.moving_faults`; `kitchecks.mouths`; `preflight.picture_faults` (TURN ... |
-| Planning cannot be skipped: no blank brief answers, every shot names who is in it. Today the pre-run check still REFUSES to run until the brief is filled in and the shot board is delivered, which clashes with rule 93 (flagged to Sam, 9 Dec). (rule 14) | `preflight.gates`, `cast_faults` |
-| Every new film's code opens with a short MAP so a note can be found fast. (rule 61) | `preflight.gate_warnings` |
-| One sound per hit, only with it in frame. (rule S9) | `kitchecks.sounds` |
-| A hand moving an object is drawn over it; a resting hand keeps 3 cm clear. (rule S2) | `kitchecks` (`TOUCHES`, `FREE_MOVES`) |
+Nobody needs to read these: the drawing, render, finishing step, send step or pre-run check does them. The table is
+read from the tags beside the code, so it cannot drift: `python3 source/builtin.py` prints it (rule, what it does,
+where, its test); `builtin.py untested` lists the ones with no test named. To change one, change its `# BUILT-IN` line
+beside the code. The old rule wording is in `guides/rule-history.md`.

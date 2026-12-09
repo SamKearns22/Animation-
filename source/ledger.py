@@ -53,6 +53,7 @@ MAP
 
 A chat is tagged by its transcript; logging the same chat again replaces its row, so nothing is counted twice.
 """
+# BUILT-IN 37 | Sounds and references go to GitHub; files over about 10 MB are listed at handover. | test: sounds_and_references_kept
 import argparse, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datetime import date, datetime, timezone

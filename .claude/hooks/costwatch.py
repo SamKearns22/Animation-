@@ -14,6 +14,7 @@ dearer write price. Prices are list $ per million tokens, fitted to this account
 own chat records (Nov 2026); WEEK_USD is a week's allowance at list price, set on 13 Nov (Job O) so Blessed's recorded dollars (about
 $137: $101 from the app, $36 estimated for 11 Nov chats the app cannot show) read 80% of a week, as Sam saw it (was 290). Both are estimates: good to about +-20%.
 """
+# BUILT-IN 85 | Cost watch: amber and red limits are measured after every step and warn automatically. | test: cost_watch_lines
 import glob, json, os, re, sys, time
 from datetime import datetime
 

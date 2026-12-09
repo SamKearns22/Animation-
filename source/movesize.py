@@ -151,6 +151,7 @@ def wording(film_name):
     return out
 
 
+# BUILT-IN 92 | Every head move is at least 22 px so a stranger sees it. | test: early_move_size
 def early(film_name, seen=None, save=True):
     """The head moves new or changed since the last early check, measured now; then the 'small/curt' lines.
     seen: the moves already measured as reading (default: the film's movesize-seen.json)."""

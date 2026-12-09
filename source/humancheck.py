@@ -469,6 +469,7 @@ def copy_record(src, dst):
         _save(dst, dict(rec, video=os.path.basename(dst), made=os.path.getmtime(dst)))
 
 
+# BUILT-IN 103 | A story post (a scene cut from a finished film) needs no new checks or sign-off. | test: story_post_needs_no_checks
 def send_faults(video):
     """Why this video may not go to Sam yet ([] = it may)."""
     if not os.path.exists(video) or os.path.getmtime(video) < START or not is_final(video):
