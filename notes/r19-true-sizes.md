@@ -35,3 +35,9 @@ Gate (Statement One and Right first time):
 - 5 physical: built into the tool: a hand rests on a surface at its real thickness, bodies have their real depth, things their real sizes, so touching, resting and passing through are told apart by plain geometry.
 - 6 note given twice: Sam's clipping notes (8 Dec robber, 9 Dec R18) were fixed by reading the picture; the first fix did not hold all the way because the measured sizes were never made true: this job puts them in the tool.
 - 7 choices not mistakes: a mistake in a tool (rough sizes give false faults); no artistic choice; any piece resized in a film is shown to Sam first as it may change a look.
+
+## Held (Sam, 9 Dec: "I would have thought you'd have proposed this as a plan first before proceeding")
+- The R18 chat opened the R19 chat straight after Sam's "Expand that job", without showing him the plan. The new chat
+  was told to stop and wait. The plan went to Sam for Y/N. For a tool fix (rule 2): the chain guard on create_session
+  could refuse to open a job's chat until Sam's Y on its plan is recorded; not built (that chat ran out of room); a job
+  for Sam to name.
