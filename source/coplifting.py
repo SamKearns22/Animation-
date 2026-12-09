@@ -886,7 +886,7 @@ def word_at(n, words, k=1):
     """When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
     their length, as the lips are; Sam's takes replace this."""
     ln = LINES[n - 1]
-    ws, want = ln['text'].split(), [w.strip('.,?!').lower() for w in words.split()]
+    ws, want = ln['text'].replace('…', ' ').split(), [w.strip('.,?!').lower() for w in words.split()]
     lens = [len(w) + 1 for w in ws]
     seen = 0
     for i in range(len(ws)):

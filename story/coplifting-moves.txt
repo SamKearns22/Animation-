@@ -8,7 +8,7 @@
 
 
 ## r17: officer1, line 1, lands on "uh"
-row: 17 "Hey, we heard there was, uh, a robbery." | curious slight
+row: 17 "Hey, we heard there was, uh, shoplifting." | curious slight
 face: curious slight
 body: tilt 1.5 from "uh" -0.1 to "uh" +0.6, rise 0.25, fall 0.3
 keys focus: 0.1 at start
@@ -29,7 +29,7 @@ code: manager_hands (her right palm on the counter top, laid on the picture by t
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r19: officer2, line 3, lands on "nuts"
-row: 19 "That's nuts." | sincere slight
+row: 19 "That's…nuts." | sincere slight
 face: sincere slight
 gesture: head shake from "nuts" -0.46
 keys focus: 0 at start
@@ -95,7 +95,7 @@ both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
 ## r24: manager, line 8, lands on "every"
-row: 24 "The one who does this every day." | bored slight | blink shut from "every" to "every" +0.45
+row: 24 "The one I call you about every day." | bored slight | blink shut from "every" to "every" +0.45
 face: bored slight | blink shut from "every" to "every" +0.45
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
@@ -108,7 +108,7 @@ code: manager_hands (her right palm on the counter top, laid on the picture by t
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r36: officer2, line 10, lands on "cctv"
-row: 36 "You got any CCTV of this guy." | proud slight
+row: 36 "You got any, like, CCTV of this guy?" | proud slight
 face: proud slight
 gesture: lean in from "cctv" -0.42
 keys focus: 0 at start
@@ -122,16 +122,16 @@ keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
-## r37: manager, line 11, lands on "so"
-row: 37 "So much." | defeated slight
+## r37: manager, line 11, lands on "daily"
+row: 37 "Yeah. Send it to you daily." | defeated slight
 face: defeated slight
 gesture: sigh from start
-keys lid: 0.2 at "so" -0.1 | 0.32 at "so" +0.2
+keys lid: 0.2 at "daily" -0.1 | 0.32 at "daily" +0.2
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
 
 ## r38: officer1, line 12, lands on "someone"
-row: 38 "Damn, you should show that to someone." | sincere slight
+row: 38 "Damn, you should, like, show that to someone." | sincere slight
 face: sincere slight
 gesture: palms up from "someone" -1.33
 keys focus: 0.1 at start
@@ -191,7 +191,7 @@ both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
 ## r42: manager, line 16, lands on "there"
-row: 42 "He's right there." | bored slight
+row: 42 "He's literally right there." | bored slight
 face: bored slight
 keys focus: 0.6 at start
 gesture: nod from "there" -0.46
@@ -260,10 +260,10 @@ both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
 ## r47: officer1, line 21, lands on "know"
-row: 47 "I hate that this is happening to you and I just want you to know that we think it... super sucks." | sincere clear
+row: 47 "We hate that this is happening to you and we think it…totally sucks." | sincere clear
 face: sincere clear
-gesture: hand to chest from "know" -0.92
-gesture: nod from "super" -0.46
+gesture: hand to chest from "hate" -0.92
+gesture: nod from "totally" -0.46
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
