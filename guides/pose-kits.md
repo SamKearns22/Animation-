@@ -20,7 +20,7 @@ you start unless I say otherwise." So another tool is allowed; name it and why i
 3. **Lower garments, each its own layer**: trousers as a shell on the body, the seat, shoes, the lap opening. Each
    new look sits behind a flag on the pose (`lap_open`, `leg_gap`), so locked poses and posted films cannot move.
 
-## The Learn-First rule (rule 91, Sam, 26 Nov)
+## The Learn-First rule (rule 86 since 9 Dec, merged from 91; Sam, 26 Nov)
 **Changed by Sam (26 Nov): before a new pose, remind Sam of these suggestions in one line, each with its time; he picks
 which to do, if any. Nothing waits on them unless he picks.** (Was: learn first, then build.) Sam: standing, running
 and sitting work on the body tool (the pose test's practice clips; May). Proven means on a sheet Sam passed with its checks green. The start check prints the rule and the

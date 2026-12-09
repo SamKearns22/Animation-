@@ -60,7 +60,7 @@ flagged), and makes a contact sheet with the safe area. A film needs `BLACK_AT` 
 - **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.
 - **In front and behind (rule 57):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
-  (`python3 source/sheet.py FILM TIMES...`, rule 48).
+  (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
 - **Tests:** `python3 source/kittests.py` after any change to a shared check (a few minutes).
 - **Then review the motion yourself before sending:** a strip of frames across every shot, every corner (a frozen
   figure, a clip, an empty or crowded corner shows only in motion).

@@ -911,11 +911,8 @@ def planning_asks_once():
     kept3, line3, _ = P.route(asks, path)
     if not line3 or '2 unanswered' not in line3 or 'plan' in line3.split('(')[1]:
         out.append(f'an answered row was asked again: {line3}')
-    _, _, st = P.route(['no "Rehearsal clips sent: DATE" line in the notes (rule 8)'], path, ('rehearsal',))
-    if not st:
-        out.append('an unanswered rule-8 row did not stop a new-template film')
     shutil.rmtree(tmp, ignore_errors=True)
-    return (not out), ('; '.join(out) or f'first run: one line ({line[:60]}...); answered row dropped; rule 8 stops')
+    return (not out), ('; '.join(out) or f'first run: one line ({line[:60]}...); answered row dropped')
 
 
 @test

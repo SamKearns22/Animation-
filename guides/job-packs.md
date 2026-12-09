@@ -88,7 +88,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
-- Bite: 59, 67, 14, 89 (the critique gate), 75. Tools: `preflight.py NAME OUT --text`, then in full; `finish.py`.
+- Bite: 59 (the animatic is one command), 14, 89 (critique, advice only), 70. Tools: the render; `preflight.py NAME OUT --text` if wanted; `finish.py`.
 - **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are

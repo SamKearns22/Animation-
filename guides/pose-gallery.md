@@ -6,7 +6,7 @@ pose that is not here is built new, listed in the film's plan, and added here on
 **See them all:** `python3 source/posegallery.py [OUT.jpg] [--all]` draws each pose on a plain model from the front,
 three-quarter, side, three-quarter back, behind and mirrored (three-quarter facing left), each picture cropped round
 the whole body, in the house style (circle hands), runs the hand check (rule 41, `handcheck.py`) on every drawing,
-and saves one labelled sheet (rule 48). Since Job G (9 Nov) the hand check also stops: a hand drawn over his body
+and saves one labelled sheet (retired rule 48). Since Job G (9 Nov) the hand check also stops: a hand drawn over his body
 when it is behind it; a hand inside the body; a hand off its arm (a gap all round); a point that doesn't read (the
 forearm aims at or away from the lens), a bent pointing arm (`views.aim` straightens it) or a hidden finger; a hand
 hovering over, sinking into or off the edge of what it rests on, or off its grip (`grips.py`); and the pose

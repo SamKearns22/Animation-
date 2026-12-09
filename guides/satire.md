@@ -306,9 +306,9 @@ The list is shown to Sam with the brief questions, and ticked on the check sheet
   fonts.gstatic.com/s/e/notoemoji/latest/<hex>/512.png).
 
 ## Before every render
-**One full pre-flight per round (rule 67):** make every fix first; run `python3 source/preflight.py NAME OUT_DIR --text`
-(the quick check: script, mouths, subtitles, shot lengths, in seconds, no frame drawn) until it is clean; then the full
-pre-flight once, with the render after it in the same background chain (`&&`). It never writes a pass stamp.
+**An animatic is one command (rule 59, Sam, 9 Dec):** make every fix, then render. The render runs the checks while it
+draws and hands every concern over with the clip (rule 93). The quick check `python3 source/preflight.py NAME OUT_DIR --text`
+(script, mouths, subtitles, shot lengths, in seconds, no frame drawn) is an optional tool of mine, never a required step.
 **The full pre-flight is incremental (rule 59):** the first run on a film (about 2 minutes) fingerprints every frame;
 after that a small fix re-checks only the changed frames and takes about 75 seconds, nothing changed about 65.
 It says "incremental" or "full (why)" in its first lines; `--full` forces the full pass.
