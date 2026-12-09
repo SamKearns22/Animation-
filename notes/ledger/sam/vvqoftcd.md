@@ -63,3 +63,6 @@ Is this the most elegant approach
 ### 2026-12-09T21:37:18
 Why this solution? What will it make better or cheaper to execute
 
+### 2026-12-09T21:39:52
+What are the 8 ask rules
+
