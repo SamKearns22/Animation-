@@ -60,9 +60,10 @@ HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the p
 PERSON_MIN = 0.03      # m: two people passing into each other by more than this
 SEEN_GAP = 0.03        # m: what stands this close in front of a part's meeting point does not hide it (R18)
 NECK_R = 0.07          # m: the neck (and a bun of hair) between head and body, for what hides what (R18)
-SEEN_IN_FRONT = 0.25   # m: a panel hides a part only standing this far in front of it (R18 part 2: a few cm is the
-#                        room's own depth slack, and the picture shows a body moving in front of a thing)
-COLLIDE_HITS = 2       # looks round a meeting place where the thing's paint covers the limb's middle (R18 part 2)
+SEEN_IN_FRONT = 0.12   # m: a panel hides a part only standing this far in front of it (R18 part 2: 0.25 lost
+#                        two of the robber's real ones and cleared only two of the employee's)
+COLLIDE_HITS = 1       # looks round a meeting place where the thing's paint covers the limb (R18 part 2: 2, and only
+#                        the limb's middle, lost the robber's arm through the fridge door, a real fault)
 FAR_SIDE = 0.2         # a meeting point whose skin faces away from the lens by more than this (cosine) is
 #                        on the part's own far side: the part itself hides it (R18)
 SEEN_SMALL = 0.5       # a panel narrower AND shorter than this share of a part's width hides none of it (R18:
@@ -631,7 +632,7 @@ def _collides(r, frame, items, who, s, at, entered):
     hits = 0
     for kk in np.linspace(max(0.0, k - span), min(1.0, k + span), 5):
         c = s.a + ab * kk
-        for w in (-0.3, 0.0, 0.3):                            # the limb's middle: its drawn outline is thinner
+        for w in (-0.7, -0.35, 0.0, 0.35, 0.7):
             xy = _screen(r, c + side * s.r * w)
             if xy is None or not (0 <= xy[0] < frame.shape[1] and 0 <= xy[1] < frame.shape[0]):
                 continue
