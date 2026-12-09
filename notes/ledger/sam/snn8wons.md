@@ -3,3 +3,6 @@
 ### 2026-12-09T20:00:40
 Keep the mended tool. The pictures above with the circles don't show faults, they just show a character moving in front of an object. That's not the same as a clipping issue, whereby those two things collide.
 
+### 2026-12-09T20:41:51
+I would have guessed it could use the mathematics of location within the space to understand 1) where things stand relative to other things and 2) whether they are inappropriately colliding or clipping.
+
