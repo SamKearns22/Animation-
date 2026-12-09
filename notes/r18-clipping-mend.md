@@ -20,3 +20,29 @@ Gate (Statement One and Right first time):
 - 5 physical: built into the tool: a hand or forearm may rest ON a surface (pressing into its face from the open side, the bone never crossing it) but may not pass through it, round its edge, or into it from behind.
 - 6 note given twice: Sam has not given this note before; it is the first mend of this check's touch allowance (TOL 1.5 cm, which was too tight for a resting hand).
 - 7 choices not mistakes: a mistake in a tool (it lists touches as faults), so the tool changes; no artistic choice involved.
+
+## Result (9 Dec, session_01U3pKR2kDi4YjaMsNN8wons): WAITS FOR SAM'S YES before it joins the main line
+
+- Sorted by looking (Coplifting 4.8-19.5 s, the ~145 lines; rerun gave 137): every employee/manager line was FALSE to
+  a viewer. 118 THROUGH lines: her hands, arms and body at the oven, coffee machine and back counter with her back to
+  the lens (hidden by her own back, neck or bun); the manager's forearm into the cake cabinet's back glass, hidden by
+  his own hand. 13 SEEN lines: her hand/arm "behind" tray lips 1-2 cm big and the counter top she rests on.
+- What tells them apart (measured, not guessed): NOT depth. The robber's real faults were 2-5 cm deep, the same as the
+  false ones (the hand is a 9 cm ball, a forearm 8 cm thick: a hand lying flat always reads 3-4 cm "in"). What differs
+  is whether the place shows: Sam, chat 15, "if the viewer can't see it, it's fine".
+- The mend (source/world.py, branch claude/r18-clipping-mend): THROUGH lists a part going into a thing only where the
+  lens sees the meeting place (unseen(), _meet(), _far_side()): hidden behind any person's solid (a neck added for
+  this), behind a solid panel, on the part's own far side (for a part right through a panel: the whole ring where it
+  meets the panel faces away), or not drawn there. The thing being gone into never counts as hiding it. Hidden ones are
+  counted on the THROUGH RAN line, never silently. SEEN: a panel smaller than half a part's width hides nothing.
+  A trial SEEN rule (skip what the part rests on) was TAKEN BACK: it quieted 30 of the robber's real SEEN lines.
+- Proof both ways: 4.8-19.5 s 137 -> 19 lines (277 touch-frames counted as hidden). Old film (commit 01616fd, the
+  robber's grabs of 8 Dec, 44.4-51 and 57.8-64.4 s, new rules on the old drawing): 22 of 31 robber THROUGH lines still
+  listed, and every grab moment still caught (the fridge-door grab 58.6-59.8 s by 20+ lines) except one: his head 5 cm
+  into a shelf at 50.07-50.23 s, which is drawn in front of the shelf (looked: reads fine). Kittest
+  solid_room_lists_only_seen_touches (both ways). Robber SEEN 5 (was 35 at 01616fd): the same 5 without this mend
+  (an earlier SEEN change, chat 15), so not this job.
+- Left for Sam (not mended, real by the rule): 8 THROUGH lines, her arm on the oven's bottom edge where the lens sees
+  it (2-4 cm), and 5 SEEN lines, her forearm "behind" the counter top while carrying the tray (a few cm of depth
+  slack). They look fine in the pictures. 6 robber SEEN lines (shop-front post, fridge post 11.5 s) unchanged.
+- Cost: process work, about $8 of the app's figure at the time of writing.
