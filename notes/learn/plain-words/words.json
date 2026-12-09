@@ -37,7 +37,13 @@
   "film isn't set up for them",
   "face measure",
   "that",
-  "this"
+  "this",
+  "you confirm five plain lines",
+  "96a",
+  "96b",
+  "every view is cut from it",
+  "in the room",
+  "none"
  ],
  "learned": [
   {
@@ -69,6 +75,36 @@
    "word": "this",
    "from": "bad-10-auto-09dec.md",
    "t": "2026-12-09 09:18"
+  },
+  {
+   "word": "you confirm five plain lines",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "96a",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "96b",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "every view is cut from it",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "in the room",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
+  },
+  {
+   "word": "none",
+   "from": "bad-11-auto-09dec.md",
+   "t": "2026-12-09 19:58"
   }
  ]
 }

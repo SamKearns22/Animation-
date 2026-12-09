@@ -526,25 +526,31 @@ def sendgate():
     files = (data.get('tool_input') or {}).get('files') or []
     root = data.get('cwd') or os.getcwd()
     why = []
+    advice = []                                  # rule 93 (Sam, 9 Dec): rules 98, 99 and 100 advise with the file, never block it
     for f in files:
+        p = f if os.path.isabs(f) else os.path.join(root, f)
         if os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm'):
-            why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
-        why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
-        why += __import__('clipstamp').send_faults(f if os.path.isabs(f) else os.path.join(root, f))   # rule 99
-        try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
-            why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+            why += send_faults(p)
+        why += paper_faults(p)
+        advice += __import__('clipstamp').send_faults(p)   # rule 99, advice only
+        try:                                     # the prop sheet rule (rule 100): new prop kinds looked at first, advice only
+            advice += __import__('propsheet').send_faults(p)
         except Exception as e:
-            why.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
+            advice.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
     if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
-        try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
-            why += __import__('touching').send_faults()
-        except Exception as e:                   # the gate cannot read the touch record: that is itself a reason
-            why.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
-    if why and __import__('override').skip('send guard (body check / rule 89 / clipping rule 99): ' + ' | '.join(why), data.get('transcript_path'), sys.stderr):
+        try:                                     # rule 98: every touch looked at full size first, advice only
+            advice += __import__('touching').send_faults()
+        except Exception as e:
+            advice.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
+    if why and __import__('override').skip('send guard (body check / rule 89 / paper look S7): ' + ' | '.join(why), data.get('transcript_path'), sys.stderr):
         why = []
     if why:
-        print('send REFUSED (body check / rule 89 / paper look S7 / clipping check rule 99):\n' + '\n'.join(why), file=sys.stderr)
+        print('send REFUSED (body check / rule 89 / paper look S7):\n' + '\n'.join(why), file=sys.stderr)
         return 2
+    if advice:                                   # sent anyway; the advice goes to Sam in the same message (a "Checks:" line)
+        print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'additionalContext':
+              'ADVICE sent with the file (rule 93; rules 98, 99, 100 never block). Put each in your message to Sam in plain words, '
+              'on a "Checks:" line:\n' + '\n'.join(advice)}}))
     return 0
 
 
