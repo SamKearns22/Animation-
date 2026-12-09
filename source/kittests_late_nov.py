@@ -1517,6 +1517,9 @@ def drawn_frames_are_kept():
     ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and len(changed) == 12
     return ok, (f'crash left {len(done)} frames kept; re-run drew {again}; one named frame drew {one}; '
                 f'changed code drew {len(changed)}')
+
+
+@test
 def start_card_steps():
     """R16 C2 (Sam's "Okay", 29 Nov; saved examples tests/start-card/): the start card names, in the start step,
     the code the next chat went on to read. Cost-spike chat 3's handover was followed by chat d251ebda, which spent
@@ -1538,10 +1541,20 @@ def start_card_steps():
                  '"3. Proposed cuts'):
         if want not in card:
             out.append(f'R16 chat 1: {want} not on the card')
+    # R16 part 2 (9 Dec): Coplifting's handovers had no For Claude line, so the card named no code and its chats took
+    # a median 33 steps before their first change (chat d30e6d65 hand-read world.py in 7 pieces and views_d's nod).
+    # The card now takes module.name from the whole handover, and names a handover over STAND_CHARS.
+    card = '\n'.join(handover.start_card(os.path.join(here, 'coplifting-9dec.md')))
+    for want in ('source/world.py:', 'source/views_d.py:', 'neck_nod', '_neck_restore', 'source/views_b.py:',
+                 'HANDOVER SIZE: 14,'):
+        if want not in card:
+            out.append(f'Coplifting 9 Dec: {want} not on the card')
+    if 'NOT FOUND' in card:
+        out.append('Coplifting 9 Dec: a name the handover gives was NOT FOUND (views_d.x is indexed as views.x)')
     names = handover._code_names('For Claude: stepcost.nosuchthing, ledgers notes, people._house')
     if ('stepcost', 'nosuchthing', 'def') not in names or any(m == 'ledgers' for m, _, _ in names):
         out.append(f'names read wrongly: {names}')
-    return not out, '; '.join(out) or 'both saved starts: every file the next chat read is on the card, with lines'
+    return not out, '; '.join(out) or 'three saved starts: every file the next chat read is on the card, with lines'
 
 
 @test
