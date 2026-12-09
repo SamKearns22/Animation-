@@ -60,3 +60,6 @@ Y, proceed with the sorting pass
 ### 2026-12-09T21:33:21
 Is this the most elegant approach
 
+### 2026-12-09T21:37:18
+Why this solution? What will it make better or cheaper to execute
+
