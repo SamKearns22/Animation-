@@ -39,8 +39,8 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
   **Part 2 (9 Dec, session_01U3pKQxnQ4jV2W84yWB9Lfw): checked against Coplifting (notes/r16-startup-trim.md section 11).
   Start-up 97k -> 42-54k and a step 13-25% cheaper, but a chat costs the same (chats run longer). Coplifting's
   re-learning doubled (33 steps a chat): its handovers named no code. Built: start card finds code in the whole
-  handover and names an oversized one (kittest start_card_steps, now really run). Waits on Sam: the chain guard adding
-  the start step to every new chat's opening message.**
+  handover and names an oversized one (kittest start_card_steps, now really run). On Sam's Y (9 Dec) the chain guard now adds
+  the start step to every new chat's opening message. Proof: the next film's re-learning steps against 33.**
 - **R1. Body shapes (Sam, 23 Nov):** "I do think we need multiple body shapes in our kit, maybe 6 for male and
   female." Several builds in the people kit (about six for men, six for women), each in every view, seated and
   standing, with its own clothes cut. Starts from the woman's body if Open Wounds adopts it

@@ -11,7 +11,8 @@ MAP
   family() ...... a model id -> 'opus', 'sonnet', 'haiku', 'fable' or ''.
   expect() ...... `chainguard.py expect MODEL` (handover.py start calls it from the film notes' Next line): this chat
                   should run on MODEL. Kept in ~/.claude/chainguard/CHAT.
-  decide() ...... the hook. PreToolUse on create_session: refused without an explicit `model` (the handover's).
+  decide() ...... the hook. PreToolUse on create_session: refused without an explicit `model` (the handover's);
+                  with one, start_line() adds the start card's command to an opening message lacking it (R16, Sam's Y).
                   PostToolUse on every tool: when this chat's newest reply came from another family than expected
                   (at start, or switched partway), one line: stop, open the right chat. Said again only if the model
                   changes again. "Override" in Sam's latest message skips both (logged).
@@ -80,12 +81,48 @@ def _log(kind, detail, log):
         pass
 
 
-def decide(inp, state=STATE, log=LOG, served=None):
+START = 'handover.py start'
+
+
+def _parent_film():
+    """This chat's session id (session_..., from the app's address) and its ledger record's film or job, for the
+    start line; ('', '') when unknown (then nothing is added)."""
+    sid = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '')
+    sid = 'session_' + sid.split('_', 1)[1] if '_' in sid else ''
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'source'))
+        import handover, ledger
+        return sid, ledger.film_of(handover.this_record()) or ''
+    except Exception:
+        return sid, ''
+
+
+def start_line(tin, parent=None, film=None):
+    """R16 part 2 (Sam's Y, 9 Dec): the next chat's opening message always names the start card. Coplifting's chats
+    took a median 33 steps (0.41% of a week each, ~22% of a chat) before their first real change, against 14-20 on
+    the films before, hand-reading notes and kit code the start card prints in one step. When the prompt lacks
+    `handover.py start`, the line is added to it (nothing refused, nothing asked)."""
+    prompt = str(tin.get('prompt') or '')
+    if not prompt or START in prompt:
+        return None
+    if parent is None:
+        parent, film = _parent_film()
+    if not parent:
+        return None
+    line = f'python3 source/{START} {parent}' + (f' --film {film}' if film else '')
+    new = dict(tin, prompt=prompt.rstrip() + '\n\nFirst step, before anything else (the start card: the notes, the '
+                                              f'pack and the code to open, in one step): `{line}`')
+    return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': new}}
+
+
+def decide(inp, state=STATE, log=LOG, served=None, parent=None, film=None):
     name = str(inp.get('tool_name', ''))
     tin = inp.get('tool_input') or {}
     if inp.get('hook_event_name', 'PreToolUse') == 'PreToolUse':
-        if not name.endswith(CREATE) or str(tin.get('model') or '').strip():
+        if not name.endswith(CREATE):
             return None
+        if str(tin.get('model') or '').strip():
+            return start_line(tin, parent, film)
         if _override('chain guard (create_session without a model)', inp):
             _log('override', 'create_session without model', log)
             return None
@@ -149,8 +186,20 @@ def test():
     C = 'mcp__claude-code-remote__create_session'
     if not decide({'tool_name': C, 'tool_input': {'prompt': 'animatic', 'title': 'chat 37'}}, st, log):
         bad.append('create_session without a model was allowed')
-    if decide({'tool_name': C, 'tool_input': {'prompt': 'animatic', 'model': 'sonnet'}}, st, log):
+    if 'deny' in json.dumps(decide({'tool_name': C, 'tool_input': {'prompt': 'animatic', 'model': 'sonnet'}}, st, log,
+                                   parent='session_01TEST', film='coplifting')):
         bad.append('create_session with a model was refused')
+    # R16 part 2 (Sam's Y, 9 Dec): Coplifting chat 8's opening message (chainguard.log, 7 Dec) named no start card
+    seed = "Coplifting chat 8: Sam's view on the grabs, then the employee's arms. Read notes/coplifting.md."
+    got = decide({'tool_name': C, 'tool_input': {'prompt': seed, 'model': 'opus', 'title': 't'}}, st, log,
+                 parent='session_01TEST', film='coplifting')
+    new = ((got or {}).get('hookSpecificOutput') or {}).get('updatedInput') or {}
+    if (not new.get('prompt', '').startswith(seed) or new.get('model') != 'opus' or new.get('title') != 't'
+            or 'handover.py start session_01TEST --film coplifting' not in new['prompt']):
+        bad.append(f'start line not added to an opening message without one: {new}')
+    if decide({'tool_name': C, 'tool_input': {'prompt': 'Run python3 source/handover.py start session_01X --film r7',
+                                                'model': 'opus'}}, st, log, parent='session_01TEST', film='r7'):
+        bad.append('start line added twice')
     if decide({'tool_name': 'Bash', 'tool_input': {'command': 'echo create_session'}}, st, log):
         bad.append('a Bash command was refused')
     tr = os.path.join(d, 'animatic.jsonl')
