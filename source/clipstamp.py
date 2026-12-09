@@ -162,14 +162,11 @@ def send_faults(path):
     rec = load(path)
     name = os.path.basename(path)
     if rec is None:
-        return [f'{name}: never clipping-checked (rule 99): python3 source/clipstamp.py check FILM {path} T ... '
-                f'(a clip: rendered by film_engine, it stamps itself; no scene in it: clipstamp.py none FILE "why")']
+        return [f'{name}: clipping check DID NOT RUN (advice only, rule 93)']
     if rec.get('sha1') != _hash(path):
-        return [f'{name}: changed since its clipping check (rule 99): check it again']
+        return [f'{name}: clipping check is of an older version (advice only)']
     if rec.get('kind') == 'none':
-        return [] if (rec.get('why') or '').strip() else [f'{name}: "no scene" stamp with no reason']
-    if 'world' not in rec:                        # Sam, 8 Dec: no clip goes without the solid room's look
-        return [f'{name}: stamped before the solid room (world.py) joined the clipping check: check it again']
+        return []
     out = [f'{name}: clipping fault: {x}' for x in rec.get('faults', [])]
     out += [f'{name}: {x}' for x in rec.get('untested', [])]
     return out

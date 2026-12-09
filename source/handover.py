@@ -285,6 +285,8 @@ def open_notes(notes_path):
 
 
 CARD_LINES = 60                                            # a section printed on the start card, at most
+STAND_CHARS = 4000                                         # a handover longer than this is named on the card
+CARD_NAMES = 14                                            # code names taken from a handover with no For Claude line
 
 
 def _sections(text, level=2):
@@ -351,14 +353,26 @@ def start_card(notes_path, packs=None, idx=None):
         if any(re.match(re.escape(n) + r'\.', head) for n in nums) or any(q.lower() in head.lower() for q in quoted):
             out.append(f'START CARD, notes: {os.path.relpath(notes_path, ROOT)} "{head}"')
             out += body.split('\n')[:CARD_LINES]
+    stand = _sections(text).get(next((h for h in secs if re.match(r'(?i)where things stand', h)), ''), '')
+    if len(stand) > STAND_CHARS:                       # R16 part 2: Coplifting's was 14.7k characters (~3.7k tokens,
+        arch = os.path.join('notes', 'archive', os.path.basename(notes_path)[:-3] + '-handovers.md')   # carried every
+        out.append(f'HANDOVER SIZE: {len(stand):,} characters, over {STAND_CHARS:,} (other films 1.7-2.9k; it is '
+                   f'carried in every step). First edit of this chat: move the earlier chats\' finished lines to '
+                   f'{arch}, word for word; keep every open or NOT FIXED line here.')   # step; others 0.4-0.7k)
     names = _code_names(forc)
+    head = 'START CARD, code to open (file:first-last line, read only these lines):'
+    if not names:                                      # R16 part 2 (9 Dec): Coplifting's 18 handovers had no For Claude
+        names = [x for x in _code_names(stand) if x[2] == 'def'][:CARD_NAMES]   # line, so this never ran (re-learning
+        if names:                                      # 33 steps a chat, was 14-20): take module.name from the whole
+            head = ('START CARD, code the handover names (it has no "For Claude" line; file:first-last line, read '
+                    'only these lines):')              # handover instead; FILE.py words there are too loose to trust
     if names:
         if idx is None:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import touch
             idx = touch.load()
         defs = idx['defs']
-        out.append('START CARD, code to open (file:first-last line, read only these lines):')
+        out.append(head)
         for mod, n, kind in names:
             if kind == 'file':
                 import glob
@@ -366,7 +380,9 @@ def start_card(notes_path, packs=None, idx=None):
                 out.append(f'  {mod}: {len(hits)} file(s)' if hits else f'  {mod}: NOT FOUND')
                 continue
             ids = [i for i in defs if i == f'{mod}.{n}' or i.startswith(f'{mod}.') and i.endswith('.' + n)
-                   or re.match(re.escape(mod) + r'(_\w+)?\.' + re.escape(n) + '$', i)]
+                   or re.match(re.escape(mod) + r'(_\w+)?\.' + re.escape(n) + '$', i)
+                   or i == f"{mod.split('_')[0]}.{n}" and defs[i]['file'].endswith(f'/{mod}.py')]   # views_d.x is
+                                                                       # indexed as views.x (one module in parts)
             if kind == 'cmd' or not ids:
                 f = os.path.join(ROOT, 'source', mod + '.py')
                 hit = None

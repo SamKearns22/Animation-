@@ -153,3 +153,5 @@ coplifting	01GznaARg7yJae4crTWFt11L	2026-12-07T11:10	chat end (appcost)	6.920	0.
 coplifting	01GznaASM23u7NYJs56jGGtE	2026-12-07T12:04	chat end (appcost)	9.310	0.000	0.000	0.0		opus	cast	A
 coplifting	01GznaARcwyuUVZa1a8qLsBu	2026-12-07T17:34	chat end (appcost)	7.010	0.000	0.000	0.0		opus	moves	A
 r18-clipping-mend	01U3pKR2kDi4YjaMsNN8wons	2026-12-09T19:43	chat end (appcost)	8.500	0.000	0.000	0.0		opus	process	C
+r13-limits	01U3pKQzxKAcFx2pubNFowSo	2026-12-09T18:58	chat end (appcost)	1.500	0.000	0.000	0.0		opus	process	C
+r16-startup-trim	01U3pKQxnQ4jV2W84yWB9Lfw	2026-12-09T20:04	chat end (appcost)	5.400	0.000	0.000	0.0		opus	process	C

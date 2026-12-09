@@ -3,3 +3,43 @@
 ### 2026-12-09T18:51:51
 There has been a few incidents recently where you have added a rule or designed and implemented a check without my Y or N first. Can you list the newer rules and checks you've built without express permission?
 
+### 2026-12-09T18:56:41
+Can you make a plan for condensing, improving and reorganising our rule sheet so that you read less, but what you do read is more useful and structured?
+
+### 2026-12-09T19:00:31
+Why did you send two identical responses?
+
+### 2026-12-09T19:01:25
+Y to step 1, list the rules
+
+### 2026-12-09T19:58:03
+Rules for deletion:
+8
+50
+
+Questions:
+1. Rules 86 and 91 seem similar, can they be combined?
+2. 41 and 101, are they proposing the same thing? Should there not be a single rule about flowing outlines for characters?
+3. Does 63 need to be a rule? Or is it just a build that exists in our kits for that circumstance.
+4. Does 65 need to be a rule? This seems to be just for our balaclava'd characters.
+5. 77 seems odd, what does 'you confirm five plain lines' mean?
+6. Why is one rule listed as '96a' and '96b', they are not even related in content
+7. Rule 97, what does 'every view is cut from it' mean?
+8. Rule 102 -- it says 'in the room' but of course not every film takes place within a room, so that's confusing.
+9. Do you understand what rule 16 is saying? Is there a better way of saying that?
+10. Same question as above but for rule 43. 
+11. Many rules are asking for a similar thing which is for the visual order of a scene (in other words, what is in front of what) to be respected. Perhaps some of those rules could be combined into something with stronger meaning.
+12. Does rule 58 work as intended?
+13. Rule 67 -- as I'm trying to build a system that is Right First Time, it now seems tedious and slow to run these huge checks every time I need an animatic. Is there a better way?
+14. Rule 72 is confusing, does it belong here?
+15. Rule 48 is meaningless AI verbiage. I cannot fathom what was meant here.
+16. Explain rule 88 to me.
+17. Is rule 89 effective?
+
+
+Other notes:
+
+Rule 93 should be dominant. Whilst I like the work that is done by 98,99, 100, I would still prefer it delivers its advice along with the animatic rather than blocking.
+
+I agree with your condensing suggestions.
+

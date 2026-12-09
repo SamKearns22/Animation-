@@ -321,6 +321,8 @@ def gate(stdin=None):
     except ValueError:
         return 0
     tool = data.get('tool_name') or ''
+    if tool == 'SendUserFile':                    # 9 Dec: a file's caption never stops a send (12 overrides, false alarms)
+        return 0
     fs = [f for t in texts_of(tool, data.get('tool_input')) for f in faults(t)]
     if not fs:
         return 0

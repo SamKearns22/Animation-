@@ -161,11 +161,12 @@ to chat 5 (this chat at amber, 117 steps).
 - **Locked by Sam:** no film touched; the reminder stays a warning (his Y); notes rounds' lookup must keep 12 of 12 real notes.
 - **Rules that bite next:** 30 (a note given before: the why first), 13 (no rule without a working check), 86 (back-end proposals in plain words).
 - **Done (chat 5, 29 Nov):** section 10: whole-project find folds word endings, reads whole descriptions (past the old cut at half weight), widens building words; old 27 questions 22 -> 22, 10 new ones (written first) 3 -> 6; real notes 12 of 12 (the replay had slipped to 9 of 12 on chat 4's own trials; fixed, kittest finder_use_skips_trials); 7 kit tests pass.
-- **Next:** none until Sam answers; then the chat that gets his answers carries them (Opus high: planning the still gate / rough cameras, section 8 causes B and C).
-- **Needs Sam:** questions 2 and 3 of chat 4's first message (picture checks before he sees stills; every camera roughed out in planning), not asked again.
-- **Read:** guides/job-packs.md, A tool job; this file, sections 8-10.
+- **Done (part 2, 9 Dec):** section 11: the cost per chat checked against Coplifting; start card finds code in the whole handover and names an oversized one (kittest start_card_steps).
+- **Next:** none for R16 until the next film's ledger shows its re-learning steps (against 33); then a short Sonnet check. Earlier: none until Sam answers; then the chat that gets his answers carries them (Opus high: planning the still gate / rough cameras, section 8 causes B and C).
+- **Needs Sam:** nothing new (his Y, 9 Dec: chainguard.start_line built). Older: questions 2 and 3 of chat 4's first message (picture checks before he sees stills; every camera roughed out in planning), not asked again.
+- **Read:** guides/job-packs.md, A tool job; this file, sections 8-11.
 - **Open rule requests:** none.
-- **For Claude:** page.py _stem/_head/BUILD_SAME/TAIL in find(..., 'all'); toolhealth BOOKKEEPING; patriots5-page.md is 55% of its code (brexit 17%), unchanged by chat 5: older than this job, a later tool job's.
+- **For Claude:** handover.start_card, handover.STAND_CHARS, chainguard.decide; page.py _stem/_head/BUILD_SAME/TAIL in find(..., 'all'); toolhealth BOOKKEEPING; patriots5-page.md is 55% of its code (brexit 17%), unchanged by chat 5: older than this job, a later tool job's.
 
 ## 10. Word forms, whole descriptions, building words (chat 5, 29 Nov, Opus medium)
 Sam's words carried from chat 4: "This job has been run multiple times." "Before we go onto anything else, this needs to be assured."
@@ -194,3 +195,32 @@ Branches claude/r16-floor-deny and claude/r16-floor-all: chat 1's start-up test 
 No app cost figure: get_session (no id) has no usage figure (only context and worker_epoch 1).
 
 Cost line (recorded every handover; shown to Sam only on a problem): film so far 4.26% of a week (2026-11-29)
+
+## 11. Part 2: did the cuts lower the cost per chat? (9 Dec, session_01U3pKQxnQ4jV2W84yWB9Lfw, Opus high)
+Measured from the ledgers (chats of 20+ steps; usd from each chat's own usage):
+| Chats | n | $ a chat | steps | $ a step | start-up | re-learning steps (median) |
+|---|---|---|---|---|---|---|
+| Patriot 5 before the cut (28-29 Nov) | 9 | 6.33 | 91 | 0.069 | 97k | 18 |
+| Patriot 5 after | 22 | 6.40 | 111 | 0.058 | 58k | 18 |
+| dwpd / huangderful (accounts B, C) | 14 / 12 | 6.98 / 7.97 | 131 / 153 | 0.053 / 0.052 | 42k | 14 / 20 |
+| Coplifting (account A, newest) | 21 | 6.94 | 116 | 0.060 | 54k | **33** |
+**Answer:** the start-up cut is real (97k -> 42k; 54k on account A, the add-ons Sam kept: C1 no) and a step costs
+13-25% less, but a chat costs no less: chats run longer (91 -> 116-153 steps). This chat's own start-up: 41.8k.
+**Coplifting's re-learning doubled:** median 33 steps (0.41% of a week, ~22% of each chat) before the first change.
+Causes, measured: (1) none of its 18 handovers had a "For Claude" line (dwpd none either), so C2's card printed no
+code; e.g. chat d30e6d65 hand-read world.py in 7 pieces and views_d's nod; (2) its handover grew to 14.7k
+characters (~3.7k tokens; other films 1.7-2.9k), re-read at every step; it also has no Next line.
+**Built (tool, kit test):** start card takes module.name from the whole handover when there is no For Claude line
+(14 names, file:lines; views_d.x found as views.x) and prints HANDOVER SIZE over 4,000 characters (move finished
+lines to the archive, open ones stay). Kittest start_card_steps: third saved start tests/start-card/coplifting-9dec.md
+(fails on the old code, passes now). Found: start_card_steps had lost its @test line, so it never ran since 29 Nov;
+put back. Proof of saving: NOT YET; the next film's median re-learning steps against 33 (and 14-20).
+**Built on Sam's Y (9 Dec, same chat; the app had refused the hook change before his yes):** chainguard.start_line: when a chat opens
+the next one, add `python3 source/handover.py start PARENT --film FILM` to an opening message that lacks it (parent
+from CLAUDE_CODE_REMOTE_SESSION_ID, film from ledger.film_of; never refuses). Kittest in chainguard test(): Coplifting
+chat 8's opening message gets the line; one that has it is left alone (kittest chain_model_lock runs it: passes; a live trial added the line with this chat's id and job).
+Branches named at the Y (not merged, not R16's): claude/r18-clipping-mend (R18's live work), claude/stoic-einstein-ubj17q (plainwords and kittests_proposals, another chat's), claude/friendly-wozniak-c9upu6 and claude/epic-mayer-s9x95g (plainwords log only).
+**Open, measured only:** "the app's notices" = 8.9% of Coplifting's cost (two chats 29% and 40%; 1-2% on most films).
+Its chats are on account A and cannot be opened from here, so not explained; may be a measuring fault (records the
+app never sends, shared in by size). Also: limits.py's rewritten commands are saved as hook records (~290 tokens each)
+and counted as "our hooks" though likely never sent (R13's file; not touched).
