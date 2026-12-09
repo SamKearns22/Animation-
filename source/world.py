@@ -13,7 +13,9 @@ geometry. It knows no film: every film drawn with the places kit (rooms, shops, 
                             room from where the kit drew them: depth from where the soles meet the floor, size from that
                     items   every product picture (places_shop._card): on a shelf (its slot) or in someone's hand / bag
                             (the nearest wrist), its screen box; shelf products also as upright solids in the room
-  checks ........ THROUGH     a person's part, or a product, passes into a panel or another person (by more than TOL)
+  checks ........ THROUGH     a person's part, or a product, passes into a panel or another person (by more than TOL),
+                              where the viewer can see it (R18, unseen(): a touch hidden behind a body or a solid
+                              panel is counted on the RAN line, not listed)
                   SEEN        a person's part shows on screen although a solid panel stands between it and the lens
                   ITEMS       a hand holds two products at once; a product in a hand is still on the shelf too
                   LOOK        a hand reaches out while the face points well away from it (EYES degrees, LOOK_FOR s)
@@ -56,6 +58,9 @@ CHANGE = 32            # 0-255: a colour step the eye sees at phone size
 SETTLE = 0.6           # s: it must still be changed this long after
 HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the person's depth) is in that hand
 PERSON_MIN = 0.03      # m: two people passing into each other by more than this
+SEEN_GAP = 0.03        # m: what stands this close in front of a part's meeting point does not hide it (R18)
+SEEN_SMALL = 0.5       # a panel narrower AND shorter than this share of a part's width hides none of it (R18:
+#                        a 2 x 1 cm tray lip 'standing in front of' her hand)
 
 REC = [None]
 
@@ -448,7 +453,7 @@ def through(r):
                 if pen > TOL and pen > best.get(pl['owner'], (0, None))[0]:
                     best[pl['owner']] = (pen, pl)
             for owner, (pen, pl) in best.items():
-                out.append((who, s.part, owner + _what(pl), round(pen, 3), (s.a + s.b) / 2))
+                out.append((who, s.part, owner + _what(pl), round(pen, 3), _meet(s, pl)))
     import clipcheck as C
     names = sorted(r.people)
     for i, a in enumerate(names):
@@ -477,6 +482,60 @@ def through(r):
                 break
     return out
 
+
+
+def _meet(s, pl):
+    """The point of part s (a person's solid) nearest panel pl: where the two meet (R18: the report rings it and the
+    seen test looks there; the part's middle could be a forearm's length away)."""
+    c, n = pl['_cn']
+    if n is None or s.kind != 'capsule' or np.allclose(s.a, s.b):
+        return (s.a + s.b) / 2
+    best = None
+    for u in np.linspace(0, 1, 9):
+        p = s.a + (s.b - s.a) * u
+        d = seg_poly(p, p, pl['pts'], c, n)
+        if best is None or d < best[0]:
+            best = (d, p)
+    return best[1]
+
+
+def unseen(r, frame, items, who, part, at):
+    """R18 (Sam, 8 Dec: the ~145 hand touches on Coplifting were false; chat 15: "if the viewer can't see it, it's
+    fine"): why the place where `who`'s `part` meets a panel (room point `at`) cannot be seen, or '' when it can.
+    Hidden: off the picture; behind any person's solid (her own back, another person) between it and the lens; behind
+    a solid drawn panel (glass hides nothing); or the person's own paint not showing there in the finished frame.
+    A part going into a thing where the viewer can see it is still a fault (the robber's grabs, Sam 8 Dec)."""
+    import clipcheck as C
+    xy = _screen(r, at)
+    if xy is None or not (0 <= xy[0] < frame.shape[1] and 0 <= xy[1] < frame.shape[0]):
+        return 'off the picture'
+    eye = np.array((0.0, float(r.cam['up']), 0.0))
+    v = at - eye
+    dist = float(np.linalg.norm(v))
+    if dist < 0.2:
+        return ''
+    stop = eye + v * (1 - min(0.9, (SEEN_GAP + 0.05) / dist))      # the line of sight, stopping short of the part
+    for ow, P in r.people.items():
+        for s in P.get('solids', []):
+            if ow == who and s.part == part:
+                continue
+            if C._seg_seg(eye, stop, s.a, s.b) < s.r:
+                return f"behind {ow}'s {'own ' if ow == who else ''}{s.part}"
+    for pl in r.plates:
+        if not pl.get('opaque') or pl.get('glass') or _is_floor(pl):
+            continue
+        c, n = pl['_cn']
+        if n is None:
+            continue
+        da, db = (eye - c) @ n, (stop - c) @ n
+        if da * db >= 0:
+            continue
+        q = eye + (stop - eye) * (da / (da - db))
+        if _inside(pl['pts'], n, q):
+            return f"behind {pl['owner']}{_what(pl)}"
+    if not _shows(items, frame, who, xy):
+        return 'not drawn there (something else covers it)'
+    return ''
 
 def _screen(r, p):
     c = r.cam
@@ -535,6 +594,9 @@ def seen_through(r, frame, items):
                 u = da / (da - db)
                 if u > 0.97 or (1 - u) * np.linalg.norm(p - eye) < 0.12:
                     continue                               # at the part itself (a hand on a surface)
+                lo_, hi_ = pl['_bb']
+                if max(hi_[0] - lo_[0], hi_[2] - lo_[2]) < 2 * s.r * SEEN_SMALL and hi_[1] - lo_[1] < 2 * s.r * SEEN_SMALL:
+                    continue                               # R18: a tray lip or a button cannot hide a hand
                 if _inside(pl['pts'], n, eye + (p - eye) * u):
                     hit.add(pl['owner'])
                     cross.append(pl)
@@ -825,6 +887,9 @@ def _frame(args):
     if r.people:
         ran['THROUGH'] = ran['SEEN'] = 1
         for who, part, thing, pen, at in through(r):
+            if who in r.people and unseen(r, fr, items, who, part, at):
+                res['hidden'] = res.get('hidden', 0) + 1       # R18: a touch the viewer cannot see is not listed
+                continue
             rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
         for who, part, thing, xy in seen_through(r, fr, items):
             rows['SEEN'].append((t, (who, part, thing), 1, xy))
@@ -862,7 +927,9 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     rows = {c: [] for c in CHECKS}
     ran = {c: 0 for c in CHECKS}
     blind, snaps = set(), {}
+    hidden = 0
     for q in res:
+        hidden += q.get('hidden', 0)
         blind |= {tuple(b) for b in q['blind']}
         for c in CHECKS:
             rows[c] += q['rows'][c]
@@ -924,7 +991,9 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
         k = ran[chk]
         unit = 'events' if chk == 'SIZE' else 'frames'
         if k:
-            ran_lines.append(f'{chk}: RAN on {k} {unit}' + ('' if chk == 'SIZE' else f' of {len(times)}'))
+            ran_lines.append(f'{chk}: RAN on {k} {unit}' + ('' if chk == 'SIZE' else f' of {len(times)}')
+                             + (f'; {hidden} touches hidden from the lens not listed (behind a body or a solid panel)'
+                                if chk == 'THROUGH' and hidden else ''))
         else:
             why = {'ITEMS': 'nobody carries a product in this span',
                    'LOOK': 'nobody reaches or takes anything in this span',
