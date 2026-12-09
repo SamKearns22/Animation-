@@ -9,3 +9,6 @@ Can you make a plan for condensing, improving and reorganising our rule sheet so
 ### 2026-12-09T19:00:31
 Why did you send two identical responses?
 
+### 2026-12-09T19:01:25
+Y to step 1, list the rules
+
