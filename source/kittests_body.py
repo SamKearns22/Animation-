@@ -519,7 +519,6 @@ def camera_measured_on_background():
     the 'pan' was May's chop and lean, measured over the whole frame, and Sam was asked to soften it). The camera is
     measured on the background above everyone drawn: over May's lean in on 'remember' the whole frame must read a
     shift and the band none; a real pan (the frame slid 6 thumb px) must still read on the band."""
-    import numpy as np
     import kitinputs as KI
     import cover
     import brexit_is_done as F
@@ -2031,6 +2030,45 @@ def solid_room_lists_only_seen_touches():
     ok = len(rows) >= 5 and all(why for _, _, why in rows) and tried and seen >= tried // 3
     return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden "
                 f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge seen at {seen} of {tried} panels")
+
+
+@test
+def solid_room_true_sizes():
+    """R19 (Sam, 9 Dec: "all measurements of all objects and characters are appropriate for our Satire films"): each
+    person's solids are measured off the people kit's own drawing of them (truesize.sizes), so the head reaches the
+    drawn top of the hair (the old head was a ball at the chin); a hand is a slab at most 5 cm thick (a fist; 3 cm open), not a 9 cm
+    ball; a touch is 0.5 cm. Both ways on the places
+    kit: a forearm put straight in through the holding oven's doorway is not a pass-through (places_shop.HOLE), the
+    same forearm through its side panel is."""
+    import sys
+    sys.path.insert(0, 'source')
+    import numpy as np
+    import coplifting as C
+    import world as W
+    r, fr, items = W.measure(C, 9.72)
+    W._prep(r)
+    man = r.people['manager']
+    head = [x for x in man['solids'] if x.part == 'head'][0]
+    hands = [x for x in man['solids'] if x.part.startswith('hand')]
+    thin = min(2 * x.r for x in hands)
+    top = max(head.a[1], head.b[1]) + head.r
+    neck = [x for x in man['solids'] if x.part == 'body'][0]
+    tall = top - max(neck.a[1], neck.b[1])
+    arm = [x for x in r.people['employee']['solids'] if x.part == 'forearmL'][0]
+    hole, side = r.holes[0], None
+    c, n = hole['_cn']
+    for pl in r.plates:
+        if pl['owner'] == hole['owner'] and pl['_cn'][1] is not None and abs(pl['_cn'][1][0]) > 0.9:
+            side = pl
+    arm.a, arm.b = c - n * 0.15, c + n * 0.15
+    into = [x for x in W.through(r) if x[1] == 'forearmL' and x[2].startswith(hole['owner'])]
+    sc, sn = side['_cn']
+    arm.a, arm.b = sc - sn * 0.15, sc + sn * 0.15
+    side_hit = [x for x in W.through(r) if x[1] == 'forearmL' and x[2].startswith(hole['owner'])]
+    ok = thin <= 0.051 and tall > 0.25 and W.TOL <= 0.005 and not into and bool(side_hit)
+    return ok, (f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the shoulders; TOL '
+                f'{W.TOL * 100:.1f} cm; forearm in through the oven doorway: {len(into)} faults; through its side: '
+                f'{len(side_hit)}')
 
 
 @test
