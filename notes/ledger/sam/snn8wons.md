@@ -12,3 +12,6 @@ Expand that job so that all measurements of all objects and characters are appro
 ### 2026-12-09T21:09:39
 I would have thought you'd have proposed this as a plan first before proceeding.
 
+### 2026-12-09T21:15:46
+I think it matters less to me whether it is real size or not, what matters is that you can navigate the objects appropriately and accurately
+
