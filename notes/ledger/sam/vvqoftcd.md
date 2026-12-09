@@ -57,3 +57,6 @@ All these rules are fine in practice but I question if they need to be 'rules' t
 ### 2026-12-09T21:20:15
 Y, proceed with the sorting pass
 
+### 2026-12-09T21:33:21
+Is this the most elegant approach
+
