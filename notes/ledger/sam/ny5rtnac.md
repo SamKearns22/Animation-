@@ -15,3 +15,6 @@ Officer 1: Hey, we heard there was, uh, shoplifting. Manager: Four hours ago.�
 Manager: Yeah. Send it to you daily. Officer 1: Damn, you should, like, show that to someone. Officer 2: Could help. Officer 1: Help someone find him. Officer 2: Someone should definitely stop this guy. Manager: He's literally right there. Officer 1: Like, right behind us? Officer 2: That's crazy. Officer 1: So crazy. Officer 2: God, it is a scourge, you know. An absolute scourge. Officer 1: We hate that this is happening to you and we think it…totally sucks. Officer 2: Big sucks.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-09T09:30:53
+Y
+
