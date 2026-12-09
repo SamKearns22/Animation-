@@ -314,3 +314,5 @@ From "Checks are advised, not automatic":
   (where two people cross on screen, the one nearer the lens is drawn in front; rule 102).
   It knows no film and needs no list: the takes come from its own record of the products. It runs inside every clip
   stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.
+
+Sam, 9 Dec ("Yy"): rule 59 wins over the 26 Nov line. The 26 Nov wording that was replaced, word for word: "Before a clip or animatic, one line names the checks I'd run, why now and how long; they run on my Y or when I ask. Finals keep their checks."

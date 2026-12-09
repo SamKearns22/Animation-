@@ -188,8 +188,8 @@ _For clips, animatics and finals:_
 - **Frame-by-frame line checks only when I ask (Sam, 26 Nov):** "please no longer do this automatically. Please suggest
   when you think it's needed." Suggest one in a line when it's needed; run it only on my word.
 - **Checks are advised, not automatic (Sam, 26 Nov):** "sometimes I just need an animatic or a clip to see how
-  something moves. It doesn't have to be perfect." Before a clip or animatic, one line names the checks I'd run, why
-  now and how long; they run on my Y or when I ask. Finals keep their checks. **Practice clips** (`Kind: practice` in
+  something moves. It doesn't have to be perfect." An animatic is one command: the checks run inside it while it draws and the advice comes with the clip
+  (rule 59, Sam, 9 Dec); no separate step first. Finals keep their checks. **Practice clips** (`Kind: practice` in
   the job's notes, results in `notes/learn/`): no kit tests, body check or critique; sent as made. The body check runs
   only when asked (`BODYCHECK=1`); kit tests at a major film's start (when I give the screenplay and title) and end (when I ask for the film's lessons) only (kittest `practice_mode`, `kit_tests_per_film`).
   **Always test anything we build** (its own kit test, run once).
