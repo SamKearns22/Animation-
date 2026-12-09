@@ -15,3 +15,6 @@ Can this 'seeing by dots' method become a proper tool that allows you to 'see' a
 ### 2026-12-09T21:44:12
 How would that tool run alongside our current mathematics based approach to planning complex shots?
 
+### 2026-12-09T21:44:48
+Have I tried to build a tool like this in the project before?
+
