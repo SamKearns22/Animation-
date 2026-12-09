@@ -3067,64 +3067,66 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.39,
+   "cost": 0.8,
    "src": "estimate",
    "sid": "session_01U3pKQyp8GLEJVXVvQoftcD",
-   "steps": 53,
-   "hist_k": 127,
+   "steps": 98,
+   "hist_k": 192,
    "kinds": {
-    "tool search": 27.1,
-    "renders": 13.4,
-    "small shell commands (listing, moving, copying)": 1.2,
-    "running checks and tools": 0.3,
-    "Claude's words (thinking and writing)": 35.2,
-    "start-up reading": 19.1,
-    "messages and reminders": 3.7
+    "tool search": 33.3,
+    "renders": 8.8,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "running checks and tools": 1.2,
+    "Claude's words (thinking and writing)": 36.7,
+    "start-up reading": 14.9,
+    "messages and reminders": 4.4
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 38,
+    "tool search": 77,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 8,
+    "renders": 11,
     "pictures": 0,
-    "other": 3
+    "other": 5
    },
    "split": {
-    "usd": 1.4275,
-    "total": 1.4275,
+    "usd": 2.9374,
+    "total": 2.9374,
     "floor_k": 57,
     "blocks": {
-     "Claude's words": 38.9,
-     "start-up floor": 29.1,
-     "new writes": 19.5,
-     "carried history": 12.5
+     "Claude's words": 36.5,
+     "start-up floor": 22.9,
+     "carried history": 22.3,
+     "new writes": 18.2
     },
     "origins": {
-     "Claude's words": 53.5,
-     "start-up floor": 29.1,
-     "result: tool search": 11.1,
-     "messages and reminders": 5.6,
+     "Claude's words": 56.5,
+     "start-up floor": 22.9,
+     "result: tool search": 13.3,
+     "messages and reminders": 6.7,
      "result: other": 0.5,
      "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 29.1,
-     "thinking": 19.5,
-     "writing code": 14.9,
-     "commands": 10.5,
-     "messages to Sam": 8.6,
-     "reading guides": 7.1,
-     "our hooks (start-up, checks after each step)": 5.3,
-     "git and saving": 2.1,
-     "reading kit code": 0.9,
-     "reading notes": 0.8,
-     "small shell commands (listing, moving, copying)": 0.5,
-     "running checks and tools": 0.2,
+     "thinking": 23.2,
+     "start-up reading (rules, tools, first files)": 22.9,
+     "writing code": 15.9,
+     "commands": 10.0,
+     "reading guides": 6.8,
+     "our hooks (start-up, checks after each step)": 6.3,
+     "messages to Sam": 6.2,
+     "reading kit code": 3.4,
+     "git and saving": 1.5,
+     "writing notes": 1.2,
+     "reading notes": 0.7,
+     "renders": 0.6,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "running checks and tools": 0.3,
+     "the app's notices and reminders": 0.2,
      "messages from Sam": 0.2,
-     "renders": 0.1,
-     "the app's notices and reminders": 0.1
+     "start-up and handover tools": 0.1
     },
     "leftover": 0.0
    },
@@ -3136,20 +3138,20 @@
      [
       "guides/film-quality-rules.md",
       2.8,
-      0.0234
+      0.0359
      ],
      [
       "guides/rule-history.md",
       2.3,
-      0.0211
+      0.0316
      ],
      [
       "notes/critic-bench.tsv",
       0.6,
-      0.0031
+      0.0056
      ]
     ],
-    "base_pct": 20.8
+    "base_pct": 18.9
    },
    "search": {
     "show": 0,
@@ -3157,13 +3159,21 @@
      "no show": 0
     },
     "other": {
-     "other": 12,
-     "guides": 12,
-     "shared:plainwords.py": 5,
-     "shared:preflight.py": 2,
+     "other": 21,
+     "guides": 25,
+     "shared:plainwords.py": 6,
+     "shared:preflight.py": 6,
      "film notes": 2,
      "shared:beardkit.py": 1,
-     "shared:humancheck.py": 4
+     "shared:humancheck.py": 5,
+     "shared:kitchecks.py": 3,
+     "shared:kittests_running.py": 1,
+     "shared:film_engine.py": 2,
+     "shared:override.py": 1,
+     "shared:moves.py": 1,
+     "shared:kittests_late_nov.py": 1,
+     "shared:sentences.py": 1,
+     "shared:ruleproofs.py": 1
     },
     "ticked": 4,
     "edited film code": false,
@@ -3509,6 +3519,357 @@
       "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
       "",
       61
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "notes/logs",
+      "^??",
+      "",
+      33
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "rule (5|6|8|16|17|41|43|48|50|57|58|59|63|65|67|72|77|83|86|88|89|91|97|101|102)",
+      "",
+      428
+     ],
+     [
+      51,
+      "other",
+      "shared:kitchecks.py",
+      "source/kitchecks.py source/*.py guides/*.md",
+      "def faces",
+      "",
+      2315
+     ],
+     [
+      52,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/planning.py source/kittests_late_nov.py source/checkr",
+      "sed -n 335,362p source/preflight.py; sed -n 255,265p source/preflight.py; sed -n",
+      "",
+      5843
+     ],
+     [
+      53,
+      "other",
+      "shared:kittests_running.py",
+      "source/kittests_running.py source/kitchecks.py source/*.py",
+      "'rehearsal'\\|\\",
+      "",
+      4719
+     ],
+     [
+      54,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/planning.py source/kittests_late_nov.py source/kitche",
+      "faces()\\|famous_face_size\\|FACE_MIN",
+      "",
+      524
+     ],
+     [
+      55,
+      "other",
+      "shared:kitchecks.py",
+      "source/kitchecks.py source/kittests_running.py",
+      "FACE_MIN",
+      "",
+      1157
+     ],
+     [
+      56,
+      "other",
+      "shared:kitchecks.py",
+      "source/kitchecks.py source/kittests_running.py",
+      "sed -i '33d' source/kitchecks.py && sed -i 's/, CUT_TAIL, FACE_MIN$/, CUT_TAIL/'",
+      "",
+      401
+     ],
+     [
+      57,
+      "other",
+      "shared:film_engine.py",
+      "source/*.py source/film_engine.py",
+      "faults-named\\|faults_named",
+      "",
+      4066
+     ],
+     [
+      58,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 116,160p source/film_engine.py; sed -n 300,345p source/film_engine.py",
+      "",
+      5580
+     ],
+     [
+      59,
+      "other",
+      "shared:override.py",
+      "source/override.py source/film_engine.py",
+      "def advise",
+      "",
+      1145
+     ],
+     [
+      60,
+      "other",
+      "shared:humancheck.py",
+      "guides/job-packs.md source/humancheck.py source/critique.py",
+      "pre-flight\\|preflight",
+      "",
+      2154
+     ],
+     [
+      61,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py source/finish.py source/humancheck.py",
+      "critique",
+      "",
+      2258
+     ],
+     [
+      62,
+      "other",
+      "shared:preflight.py",
+      "source/preflight.py",
+      "sed -n 764,795p source/preflight.py | cut -c1-200",
+      "",
+      2026
+     ],
+     [
+      64,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/mouths.py source/*.py",
+      "^def gait",
+      "",
+      2662
+     ],
+     [
+      65,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/*.md",
+      "^\\| *$n \\|",
+      "",
+      3063
+     ],
+     [
+      66,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/pose-kits.md guides/critique-checklist.md",
+      ")],\n                102:[(",
+      "",
+      549
+     ],
+     [
+      67,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/satire.md guides/job-packs.md guides/rule-hi",
+      "Pictures",
+      "",
+      2249
+     ],
+     [
+      69,
+      "other",
+      "shared:kittests_late_nov.py",
+      "source/kittests_late_nov.py source/kittests.py",
+      "^def .*",
+      "",
+      1363
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && timeout 300 python3 - <<'EOF' 2>&1 | tail -8 ",
+      "",
+      136
+     ],
+     [
+      71,
+      "other",
+      "guides",
+      "notes/logs guides/film-quality-rules.md",
+      "cd /home/user/Animation- && git add -A guides source notes/logs 2>/dev/null; git",
+      "",
+      149
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "^??",
+      "",
+      233
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "notes/kittest-stamps.tsv",
+      "^??",
+      "",
+      111
+     ],
+     [
+      75,
+      "other",
+      "guides",
+      "source/*.py",
+      "film-quality-rules",
+      "",
+      860
+     ],
+     [
+      76,
+      "other",
+      "shared:sentences.py",
+      "source/sentences.py source/ruleproofs.py source/checkaudit.py source/kittests_he",
+      "film-quality-rules",
+      "",
+      1007
+     ],
+     [
+      77,
+      "other",
+      "shared:ruleproofs.py",
+      "source/ruleproofs.py source/checkaudit.py source/sentences.py source/kittests_he",
+      "RULEBOOK",
+      "",
+      6456
+     ],
+     [
+      78,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For planning and building\\|For clips, animatics\\|For the end of every chat\\|For ",
+      "",
+      807
+     ],
+     [
+      79,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 14,20p guides/job-packs.md | cut -c1-420; echo ...; sed -n 62,66p guides/",
+      "",
+      2621
+     ],
+     [
+      80,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md",
+      "^## \\|^| #\\|^|---\\|^|--",
+      "",
+      2249
+     ],
+     [
+      81,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "awk 'NR>=13 && NR<=92 && !/^\\| *[0-9]+ \\|/ && !/^$/' guides/film-quality-rules.m",
+      "",
+      1277
+     ],
+     [
+      82,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^## ",
+      "",
+      1379
+     ],
+     [
+      83,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md guides/satire.md guides/preflig",
+      "\\b(rules?|Rule) (5|8|50|57|58|62|63|65|67|72|75|83|88|91|48)\\b",
+      "",
+      1060
+     ],
+     [
+      84,
+      "other",
+      "guides",
+      "guides/satire.md guides/preflight.md guides/tiktok-design.md",
+      "rule 59)",
+      "",
+      43
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "ruleproofs\\|film-quality-rules",
+      "",
+      312
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "ruleproofs",
+      "",
+      204
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "notes/logs notes/kittest-stamps.tsv",
+      "awk 'NR<=789 && /^def /{n=$0} END{print n}' kittests_body.py; timeout 200 python",
+      "",
+      386
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && timeout 100 python3 - <<'EOF' 2>&1 | tr ';' '",
+      "",
+      279
+     ],
+     [
+      89,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^\\| (S2|S3|S4|S5|S7|S8|S9|S10|S11|S12|L1) \\|",
+      "",
+      1207
+     ],
+     [
+      92,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "sed -i 's/- A hand that moves an object is drawn over it;/- A hand moving an obj",
+      "",
+      900
      ]
     ]
    },
