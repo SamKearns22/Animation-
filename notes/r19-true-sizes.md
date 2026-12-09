@@ -41,3 +41,9 @@ Gate (Statement One and Right first time):
   was told to stop and wait. The plan went to Sam for Y/N. For a tool fix (rule 2): the chain guard on create_session
   could refuse to open a job's chat until Sam's Y on its plan is recorded; not built (that chat ran out of room); a job
   for Sam to name.
+
+## Sam's steer (9 Dec): "it matters less to me whether it is real size or not, what matters is that you can navigate the objects appropriately and accurately"
+- So: step (3) changes. No resizing of things to real-world sizes (the 40 cm cake cabinets stay as drawn). Instead
+  every thing's measured shape must match the thing AS DRAWN (its openings, depth, edges), and every person's parts
+  as drawn, so moving round, reaching into and touching things is judged accurately. Real-world sizes only as a guide
+  where a drawing gives no depth. Waits for Sam's Y on this changed plan.
