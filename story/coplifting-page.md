@@ -263,7 +263,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 
 ## coplifting-moves.txt (207 lines; a note on a move changes its line: open that line)
 ### r17 (officer1)
-- 11: row: 17 "Hey, we heard there was, uh, a robbery." | curious slight
+- 11: row: 17 "Hey, we heard there was, uh, shoplifting." | curious slight
 ### r officer
 - 12: face: curious slight
 - 13: body: tilt uh uh
@@ -284,7 +284,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 28: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
 - 29: idle: roll shifts
 ### r19 (officer2)
-- 32: row: 19 "That's nuts." | sincere slight
+- 32: row: 19 "That's…nuts." | sincere slight
 ### r officer
 - 33: face: sincere slight
 - 34: gesture: head shake nuts
@@ -350,7 +350,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 94: both: rest start
 - 95: idle: roll shifts
 ### r24 (manager)
-- 98: row: 24 "The one who does this every day." | bored slight | blink shut from "every" t
+- 98: row: 24 "The one I call you about every day." | bored slight | blink shut from "every
 ### r manager
 - 99: face: bored slight | blink shut every every
 - 100: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
@@ -363,7 +363,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 107: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
 - 108: idle: roll shifts
 ### r36 (officer2)
-- 111: row: 36 "You got any CCTV of this guy." | proud slight
+- 111: row: 36 "You got any, like, CCTV of this guy?" | proud slight
 ### r officer
 - 112: face: proud slight
 - 113: gesture: lean in cctv
@@ -378,15 +378,15 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 122: both: rest start
 - 123: idle: roll shifts
 ### r37 (manager)
-- 126: row: 37 "So much." | defeated slight
+- 126: row: 37 "Yeah. Send it to you daily." | defeated slight
 ### r manager
 - 127: face: defeated slight
 - 128: gesture: sigh start
-- 129: keys lid: so | so
+- 129: keys lid: daily | daily
 - 130: code: manager_hands her right palm on the counter top laid on the picture by touching.reach: the c
 - 131: idle: roll shifts
 ### r38 (officer1)
-- 134: row: 38 "Damn, you should show that to someone." | sincere slight
+- 134: row: 38 "Damn, you should, like, show that to someone." | sincere slight
 ### r officer
 - 135: face: sincere slight
 - 136: gesture: palms up someone
@@ -446,7 +446,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 190: both: rest start
 - 191: idle: roll shifts
 ### r42 (manager)
-- 194: row: 42 "He's right there." | bored slight
+- 194: row: 42 "He's literally right there." | bored slight
 ### r manager
 - 195: face: bored slight
 - 196: keys focus: start
@@ -515,11 +515,11 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 259: both: rest start
 - 260: idle: roll shifts
 ### r47 (officer1)
-- 263: row: 47 "I hate that this is happening to you and I just want you to know that we th
+- 263: row: 47 "We hate that this is happening to you and we think it…totally sucks." | sin
 ### r officer
 - 264: face: sincere clear
-- 265: gesture: hand chest know
-- 266: gesture: nod super
+- 265: gesture: hand chest hate
+- 266: gesture: nod totally
 - 267: keys focus: start
 - 268: both: rest start
 - 269: idle: roll shifts
