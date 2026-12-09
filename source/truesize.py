@@ -7,15 +7,16 @@ measured 3-4 cm "into" it. Here each person is drawn ONCE, alone, by the kit its
 the drawn limb across its bone, the torso across (front) and front to back (side), the hand's breadth and length,
 the head, the foot. In person units (1 unit = 1 px at scale 1), so the room turns them into metres from the person's
 own height on screen, as it already does for the bones. A size the drawing cannot give (a hand's thickness: the
-drawing is flat) comes from published adult measurements (REAL), scaled to the person's height.
+drawing is flat) comes from a real hand's.
 
-  sizes(sp) ...... {part: person units} for one person (cached by build): arm, forearm, thigh, shin (widths), hand
-                   (breadth, length), body (across, deep, at chest and waist), head (across, deep), foot (length, tall)
-  REAL ........... adult sizes in metres for a 1.75 m person (ANSUR II / Pheasant, "Bodyspace"): the range a drawn
-                   part is held to (a drawn part outside it is reported by `table`, never silently clamped)
-  table(sp) ...... the drawn sizes in cm beside the real range, for Sam and the notes
-
-    python3 source/truesize.py FILM          every person the film draws (at its first frames): the table
+  kit_widths(sp) . each limb's width from the people kit's own numbers (arm_w, leg widths): what the drawing is
+                   drawn FROM (Sam's Y, 9 Dec: one set of numbers for drawing and checking)
+  sizes(sp) ...... {part: person units} for one person (cached by build): arm, forearm, thigh, shin (the kit's
+                   numbers; '... drawn' the read-out beside them, a cross-check), hand (breadth, length), body
+                   (across, deep, at chest and waist, and where its middle sits), head (top, chin, across, deep),
+                   foot (heel, toe)
+  Real sizes are NOT used (Sam, 9 Dec: "what matters is that you can navigate the objects appropriately and
+  accurately"), except a hand's thickness, which a flat drawing cannot give (PALM_THICK, FIST_THICK).
 """
 import math
 import os
@@ -28,11 +29,6 @@ sys.path.insert(0, HERE)
 
 PALM_THICK = 0.030     # m: an open hand's thickness at the knuckles (ANSUR II hand thickness, about 2.6-3.3 cm)
 FIST_THICK = 0.050     # m: a closed fist, palm to back of the fingers
-# adult sizes for a 1.75 m person, metres (low, high): diameters for limbs (ANSUR II circumference / pi), breadths
-REAL = {'arm': (0.085, 0.120), 'forearm': (0.065, 0.095), 'thigh': (0.140, 0.200), 'shin': (0.095, 0.130),
-        'hand breadth': (0.075, 0.095), 'hand length': (0.170, 0.205), 'body across': (0.300, 0.420),
-        'body deep': (0.200, 0.300), 'head across': (0.145, 0.165), 'head deep': (0.185, 0.205),
-        'foot length': (0.240, 0.285)}
 NECK_Y = 400.0
 _CACHE = {}
 
@@ -97,6 +93,23 @@ def _pose(sp, front):
     return j
 
 
+INK_W = 2.6             # person units: the house outline round every limb (limbs.arm: Pen w 2.6)
+
+
+def kit_widths(sp):
+    """Each limb's drawn width (person units, outline to outline) straight from the people kit's own numbers: the
+    arm from limbs._arm_spine (half width w x (1.15 - 0.42 s), w = sp['arm_w'] or 30, upper arm s 0.25, forearm
+    s 0.75), the legs from views_b.leg (half widths at hip, knee and ankle: a man's 48, 38, 27; views.WOMAN_LEG for a
+    woman's figure; times sp['leg_k']). R19 (Sam's Y, 9 Dec: one set of numbers for drawing and checking)."""
+    import views as V
+    w = float(sp.get('arm_w', 30.0))
+    k = float(sp.get('leg_k', 1.0))
+    hip, knee, ankle = V.WOMAN_LEG if sp.get('figure') in V.WOMAN_LEGS else (48.0, 38.0, 27.0)
+    return {'arm': 2 * w * (1.15 - 0.42 * 0.25) * (1 + 0.05) + INK_W,
+            'forearm': 2 * w * (1.15 - 0.42 * 0.75) * (1 - 0.05) + INK_W,
+            'thigh': (hip + knee) * k + INK_W, 'shin': (knee + ankle) * k + INK_W}
+
+
 def sizes(sp):
     """{part: size in person units}, measured off the kit's own drawing of this person (cached by build)."""
     k = _key(sp)
@@ -125,9 +138,11 @@ def sizes(sp):
             while t < 200 and mf[int(round((wr + d * t)[1])), int(round((wr + d * t)[0]))]:
                 t += 1
             hl.append(float(t))
-        for nm, v in w.items():
+        kit = kit_widths(sp)
+        for nm, v in w.items():                      # the kit's own width numbers; the drawn read-out beside them
             v = [x for x in v if x > 0]
-            out[nm] = float(np.median(v)) if v else None
+            out[nm + ' drawn'] = float(np.median(v)) if v else None
+            out[nm] = kit.get(nm) or out[nm + ' drawn']
         out['hand breadth'] = float(np.median(hb))
         out['hand length'] = float(np.median(hl))
         hx = lambda y: _run(mf, np.array((540.0, NECK_Y + y)), np.array((0.0, 1.0)))
@@ -161,118 +176,14 @@ def sizes(sp):
     return out
 
 
-def table(sp, height=None):
-    """Lines: each part's drawn size in cm (for this person's height) beside the real adult range."""
+def on_surface(point, normal, shape='palm'):
+    """The point to give views.arm_to so a hand of this shape lies ON a surface, not in it (R19, Sam's Y 9 Dec: the
+    movers plan with the same shapes the solid room checks): `point` where it touches (torso frame, person units),
+    `normal` the surface's outward direction there; lifted by half the hand's thickness, the size
+    clipcheck._true_solids gives the hand, so a planned touch is a touch to the check too (within world.TOL)."""
+    import clipcheck as C
     import views as V
-    s = sizes(sp)
-    if '_error' in s:
-        return [f'  could not measure: {s["_error"]}']
-    h = height or float(sp.get('height', 1.75))
-    m = V.M_PER_UNIT * h / 1.75
-    lines = []
-    for nm, (lo, hi) in REAL.items():
-        v = s.get(nm)
-        if v is None:
-            lines.append(f'  {nm:13s}  not measured')
-            continue
-        cm, f = v * m * 100, h / 1.75
-        tag = '' if lo * f * 0.85 <= v * m <= hi * f * 1.15 else '   <- outside the real range'
-        lines.append(f'  {nm:13s} {cm:5.1f} cm   (real {lo * f * 100:.0f}-{hi * f * 100:.0f}){tag}')
-    return lines
-
-
-# ------------------------------------------------------------------------------------------------- things
-# Real sizes (metres) of the places kit's pieces that people stand at, sit on, lean on or reach into: published
-# furniture and shop-fitting sizes (UK worktop 0.90 m, BS EN 1116; cafe table 0.72-0.76 m; chair seat 0.43-0.47 m;
-# multideck chiller 1.9-2.1 m; serve-over counter 1.1-1.35 m high, 0.8-1.1 m deep; door 1.98-2.04 m, BS 4787).
-# 'top': the top's height off the floor; 'high': top to bottom; 'wide' along its face; 'deep' front to back.
-THINGS = {
-    'back counter': {'top': (0.86, 0.95), 'deep': (0.55, 0.75)},
-    'display counter': {'top': (1.00, 1.40), 'deep': (0.70, 1.10)},
-    'cafe table': {'top': (0.71, 0.77), 'wide': (0.55, 0.95)},
-    'cafe chair': {'top': (0.76, 0.95)},
-    'chiller': {'high': (1.85, 2.15), 'deep': (0.60, 0.90)},
-    'holding oven': {'high': (0.45, 0.80), 'wide': (0.55, 1.10), 'deep': (0.45, 0.70)},
-    'coffee machine': {'high': (0.45, 0.75), 'wide': (0.45, 0.95), 'deep': (0.45, 0.65)},
-    'till': {'high': (0.20, 0.45)},
-    'door': {'high': (1.98, 2.20), 'wide': (0.70, 1.00)},
-    'double doors': {'high': (1.98, 3.00), 'wide': (1.40, 2.00)},
-    'cell door': {'high': (1.95, 2.10), 'wide': (0.70, 0.95)},
-    'bookcase': {'high': (1.80, 2.40)},
-    'cot along wall': {'top': (0.35, 0.55)},
-    'prison bed': {'top': (0.40, 0.55)},
-    'pool table': {'top': (0.74, 0.82)},
-    'witness box': {'high': (1.00, 1.25)},
-    'skip': {'high': (0.90, 1.70)},
-    'heras fence': {'high': (1.95, 2.10)},
-    'fireplace': {'high': (1.05, 1.80)},
-    'basin': {'top': (0.78, 0.92)},
-    'moulded seat': {'top': (0.40, 0.50)},
-    'plan room': {'high': (2.30, 3.60)},
-    'room': {'high': (2.30, 3.60)},
-}
-
-
-def _sized(it):
-    """A plan item's measured sizes (metres) from its own plan line: top, high, wide, deep (None where it gives none)."""
-    import places
-    r = it['raw']
-    try:
-        x0, x1 = places._range(r['x']) if 'x' in r else (None, None)
-        z0, z1 = places._range(r['z']) if 'z' in r else (None, None)
-        d0, d1 = places._range(r['depth']) if 'depth' in r and 'to' in str(r['depth']) else (None, None)
-    except Exception:
-        return {}
-    across, along = (x1 - x0 if x0 is not None else None), (d1 - d0 if d0 is not None else None)
-    if str(r.get('face', '')).endswith('x'):                # facing across the room: its width runs with the depth
-        across, along = along, across
-    return {'top': z1, 'high': None if z0 is None else z1 - z0, 'wide': across, 'deep': along, 'floor': z0}
-
-
-def things(film):
-    """Lines: every piece of this film's sets the real-size table knows, its plan size beside the real one."""
-    import places
-    D = places.parse(open(places.places_file(film), encoding='utf-8').read())
-    out, seen = [], set()
-    for vn, v in D['views'].items():
-        for it in v['items']:
-            k = it['kind']
-            key = (it.get('name'), k)
-            if k not in THINGS or key in seen:
-                continue
-            seen.add(key)
-            m = _sized(it)
-            for what, (lo, hi) in THINGS[k].items():
-                val = m.get(what)
-                if val is None:
-                    continue
-                if what == 'top' and m.get('floor') not in (None, 0.0):
-                    val, note = m['high'], ' (its foot is not at 0 in this view: measured top to foot)'
-                else:
-                    note = ''
-                ok = lo - 0.005 <= val <= hi + 0.005
-                out.append(dict(film=film, view=vn, kind=k, name=it.get('name') or k, what=what, size=val, lo=lo,
-                                hi=hi, ok=ok, note=note))
-    return out
-
-
-def main(argv):
-    if not argv:
-        print(__doc__)
-        return 0
-    import glob
-    films = argv if argv[0] != 'all' else sorted(os.path.basename(p)[:-11] for p in
-                                                  glob.glob(os.path.join(HERE, '..', 'story', '*-places.txt')))
-    for f in films:
-        rows = things(f)
-        bad = [r for r in rows if not r['ok']]
-        print(f'{f}: {len(rows)} sizes of {len({(r["name"], r["kind"]) for r in rows})} pieces against the real ones; '
-              f'{len(bad)} outside')
-        for r in bad:
-            print(f'  {r["kind"]:16s} {r["name"][:44]:44s} {r["what"]:5s} {r["size"]:.2f} m  '
-                  f'(real {r["lo"]:.2f}-{r["hi"]:.2f}){r["note"]}')
-    return 0
-
-
-if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    th = (PALM_THICK if shape in C.FLAT_HANDS else FIST_THICK) / V.M_PER_UNIT
+    n = np.asarray(normal, float)
+    n = n / (np.linalg.norm(n) or 1.0)
+    return tuple(float(v) for v in np.asarray(point, float) + n * th / 2)

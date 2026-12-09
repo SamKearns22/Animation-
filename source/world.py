@@ -264,6 +264,11 @@ def _tap_world(r, stage, img, kw):
         by_feet = up * lens / (sole - hz) if sole - hz > 4.0 and not j.get('seated') else None
         cd = by_feet if by_feet is not None else by_size  # the soles on the floor: depth from where they meet it
         cx = (sx - cen) * cd / lens
+        staged = sp.get('_plan_at')                       # R19 (Sam's Y, 9 Dec: one set of numbers): a film that hands
+        if staged is not None:                            # over its staging (camera metres across, away) is read as is
+            by_feet = cd if by_feet is not None else None
+            cx, cd = float(staged[0]), float(staged[1])
+            by_size = cd
         unit = s * cd / lens                              # metres per person unit, as drawn
         sol = (who, dict(j), cx, cd, float(kw.get('yaw') or 0.0), dict(sp), unit)   # built after the frame (R19:
         #   the true sizes draw this person once off the picture, never in the middle of drawing them)
@@ -1149,7 +1154,7 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
         ran_lines.append(f'BLIND: {who} could not be placed in the room ({why})')
     for who, v in sorted(slack.items()):                # R19: where each stands, by the feet and by the drawn size
         v = np.abs(v)
-        ran_lines.append(f'DEPTH: {who} placed by the feet; the drawn size agrees within {np.median(v) * 100:.0f} cm '
+        ran_lines.append(f'DEPTH: {who} placed by the feet (or the staging); the other agrees within {np.median(v) * 100:.0f} cm '
                          f'(worst {v.max() * 100:.0f} cm, {len(v)} frames)')
     if out:
         os.makedirs(out, exist_ok=True)

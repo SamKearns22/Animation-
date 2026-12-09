@@ -57,3 +57,23 @@ Gate (Statement One and Right first time):
   ON a surface or INTO an opening and a wrong touch cannot be drawn; the check stays as a backstop.
 - Proof both ways as R18. The child chat (session_01U3pKQyaCcjmgJoyikDSNrp, branch claude/r19-true-sizes) holds work
   that partly fits (sizes read off the people kit's drawing); it waits.
+- **Sam's Y, 9 Dec** (to the one-set-of-numbers plan; relayed by the R18 chat sNN8wons). Built in
+  session_01U3pKQyaCcjmgJoyikDSNrp, branch claude/r19-true-sizes.
+
+## Built (session_01U3pKQyaCcjmgJoyikDSNrp; on the main line only on Sam's yes)
+- source/truesize.py: each person drawn ONCE off the picture by the people kit (front, arms out; side, arms forward)
+  and measured: limbs from the kit's own width numbers (kit_widths: limbs._arm_spine, views_b.leg's 48/38/27,
+  WOMAN_LEG, arm_w, leg_k), the drawn read-out kept beside them as a cross-check (within 6% for all five Coplifting
+  people); the head from the drawn top of the hair to the chin (the old solid was a 10 cm ball at the chin, so the top
+  of every head went unchecked), the torso across and front to back per build, the hand's breadth and length, the
+  shoe. Only a hand's thickness is a real size (3 cm open, 5 cm fist): a flat drawing gives none.
+- clipcheck.person_solids uses them (_true_solids; TRUE_SIZES[0] False rebuilds the old stand-ins for a before/after);
+  hands are flat slabs, lying palm down unless the forearm hangs or is raised.
+- world.py: solids built after the frame is drawn (_build_solids); TOL 1.5 -> 0.5 cm; a film may hand over its
+  staging (sp['_plan_at'] = camera metres across, away) and is then read as is; DEPTH line: feet vs drawn size
+  (Coplifting: 0 cm, all five people, every frame: its people are drawn straight from their staging, so it needs no
+  change); openings: places_shop.HOLE marks the holding oven's lit inside as its doorway, cut out of its front
+  (_in_hole: THROUGH, SEEN, unseen()).
+- truesize.on_surface(point, normal, shape): the arm_to target that puts a hand ON a surface at its checked thickness,
+  for the movers. Not yet used by any film's moves (that changes pictures: Sam's look first).
+- Real-size table dropped (Sam's steer). Kittest solid_room_true_sizes.

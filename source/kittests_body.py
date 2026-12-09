@@ -2038,7 +2038,9 @@ def solid_room_true_sizes():
     person's solids are measured off the people kit's own drawing of them (truesize.sizes), so the head reaches the
     drawn top of the hair (the old head was a ball at the chin); a hand is a slab at most 5 cm thick (a fist; 3 cm open), not a 9 cm
     ball; a touch is 0.5 cm. Both ways on the places
-    kit: a forearm put straight in through the holding oven's doorway is not a pass-through (places_shop.HOLE), the
+    kit: the limbs' widths come from the kit's own numbers (truesize.kit_widths) and agree with the drawing within
+    10%; a hand planned ON a surface (truesize.on_surface) is lifted by exactly half its checked thickness; a forearm
+    put straight in through the holding oven's doorway is not a pass-through (places_shop.HOLE), the
     same forearm through its side panel is."""
     import sys
     sys.path.insert(0, 'source')
@@ -2065,8 +2067,15 @@ def solid_room_true_sizes():
     sc, sn = side['_cn']
     arm.a, arm.b = sc - sn * 0.15, sc + sn * 0.15
     side_hit = [x for x in W.through(r) if x[1] == 'forearmL' and x[2].startswith(hole['owner'])]
-    ok = thin <= 0.051 and tall > 0.25 and W.TOL <= 0.005 and not into and bool(side_hit)
-    return ok, (f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the shoulders; TOL '
+    import truesize as T
+    sz = T.sizes(dict(C._setup()['P']['manager']))
+    agree = max((abs(sz[k] - sz[k + ' drawn']) / sz[k + ' drawn'] for k in ('arm', 'forearm', 'thigh', 'shin')
+                 if sz.get(k + ' drawn')), default=1.0)
+    lift = T.on_surface((0.0, 300.0, 200.0), (0.0, -1.0, 0.0), 'palm')[1]
+    ok = (thin <= 0.051 and tall > 0.25 and W.TOL <= 0.005 and not into and bool(side_hit) and agree < 0.1
+          and abs((300.0 - lift) * 2 * 0.00152 - T.PALM_THICK) < 1e-6)
+    return ok, (f'kit width numbers vs the drawing: within {agree * 100:.0f}%; '
+                f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the torso's top line; TOL '
                 f'{W.TOL * 100:.1f} cm; forearm in through the oven doorway: {len(into)} faults; through its side: '
                 f'{len(side_hit)}')
 
