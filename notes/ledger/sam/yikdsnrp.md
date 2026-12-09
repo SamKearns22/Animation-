@@ -12,3 +12,6 @@ How will you fix the false alarms?
 ### 2026-12-09T21:43:11
 Can this 'seeing by dots' method become a proper tool that allows you to 'see' any drawn thing?
 
+### 2026-12-09T21:44:12
+How would that tool run alongside our current mathematics based approach to planning complex shots?
+
