@@ -36,7 +36,8 @@
   "by hand",
   "film isn't set up for them",
   "face measure",
-  "that"
+  "that",
+  "this"
  ],
  "learned": [
   {
@@ -63,6 +64,11 @@
    "word": "that",
    "from": "bad-9-auto-08dec.md",
    "t": "2026-12-08 13:08"
+  },
+  {
+   "word": "this",
+   "from": "bad-10-auto-09dec.md",
+   "t": "2026-12-09 09:18"
   }
  ]
 }
