@@ -6,3 +6,6 @@ Keep the mended tool. The pictures above with the circles don't show faults, the
 ### 2026-12-09T20:41:51
 I would have guessed it could use the mathematics of location within the space to understand 1) where things stand relative to other things and 2) whether they are inappropriately colliding or clipping.
 
+### 2026-12-09T20:43:35
+Expand that job so that all measurements of all objects and characters are appropriate for our Satire films.
+
