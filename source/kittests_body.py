@@ -2027,8 +2027,12 @@ def solid_room_lists_only_seen_touches():
         arm.a, arm.b = c - n * 0.1, c + n * 0.1                 # straight through the panel's middle
         tried += 1
         seen += not W.unseen(r2, fr2, items2, 'robber', 'forearmR', c, pl['owner'] + W._what(pl))
-    ok = len(rows) >= 5 and all(why for _, _, why in rows) and tried and seen >= tried // 3
-    return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden "
+    # R19 (true sizes): her left hand and forearm 2 cm into the oven's OUTER corner (gripping its side edge) are no
+    # longer hidden by an oversized stand-in body; they are the only seen ones allowed, and every other stays hidden
+    corner = [p for w, p, why in rows if not why]
+    ok = (len(rows) >= 5 and sum(1 for *_, w in rows if w) >= 5 and set(corner) <= {'forearmL', 'handL'}
+          and tried and seen >= tried // 3)
+    return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden, seen {corner} "
                 f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge seen at {seen} of {tried} panels")
 
 
@@ -2075,7 +2079,7 @@ def solid_room_true_sizes():
     ok = (thin <= 0.051 and tall > 0.25 and W.TOL <= 0.005 and not into and bool(side_hit) and agree < 0.1
           and abs((300.0 - lift) * 2 * 0.00152 - T.PALM_THICK) < 1e-6)
     return ok, (f'kit width numbers vs the drawing: within {agree * 100:.0f}%; '
-                f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the torso's top line; TOL '
+                f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the torso top line; TOL '
                 f'{W.TOL * 100:.1f} cm; forearm in through the oven doorway: {len(into)} faults; through its side: '
                 f'{len(side_hit)}')
 
