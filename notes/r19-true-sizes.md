@@ -57,3 +57,4 @@ Gate (Statement One and Right first time):
   ON a surface or INTO an opening and a wrong touch cannot be drawn; the check stays as a backstop.
 - Proof both ways as R18. The child chat (session_01U3pKQyaCcjmgJoyikDSNrp, branch claude/r19-true-sizes) holds work
   that partly fits (sizes read off the people kit's drawing); it waits.
+- Sam's Y (9 Dec) to the one-set-of-numbers plan; the R19 chat (session_01U3pKQyaCcjmgJoyikDSNrp) told to go ahead.
