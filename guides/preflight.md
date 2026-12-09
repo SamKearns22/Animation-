@@ -40,7 +40,7 @@ is in git history.)
 ## Stage 3: before the first animatic (automatic)
 `python3 source/preflight.py FILM OUT_DIR` (all cores; the full list of what it runs: `guides/satire.md`, "Before every
 render"). It runs only the checks for what the film contains (`HAS` in the film: people, rooms, voices, effects,
-props; rule 58) and says which it skipped. It draws every 3rd frame (the checks inside the drawing code), checks the
+props; rule 59) and says which it skipped. It draws every 3rd frame (the checks inside the drawing code), checks the
 hands on every frame, checks captions (2 rows of 42 characters, 700 px, readable speed) and shot lengths (over 8 s is
 flagged), and makes a contact sheet with the safe area. A film needs `BLACK_AT` or `DUR`.
 - **The render lock (rule 59):** pre-flight leaves a pass stamp for the code as it is now. The animatic and the final
@@ -58,7 +58,7 @@ flagged), and makes a contact sheet with the safe area. A film needs `BLACK_AT` 
 - **Looks (rule 43):** log each look with `filmkit.eyeline(..., aim=YAW_TO_TARGET, drawn=j2, at=NAME)`; meant looks
   away in `LOOKS_OK`, passed as `check_eyelines(allow=LOOKS_OK)`; `filmkit.look_sheet(picture, records, OUT)`.
 - **Poses (rule 41):** pick from `guides/pose-gallery.md`; a new pose goes through `source/posegallery.py` first.
-- **In front and behind (rule 57):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
+- **In front and behind (rule 17):** the film's `draw_order(t)` (names, back to front); planned swaps in `ORDER_SWAPS`.
 - **After an edit to one action:** `python3 source/FILM.py check` (seconds to minutes), then ONE small sheet
   (`python3 source/sheet.py FILM TIMES...`, retired rule 48).
 - **Tests:** `python3 source/kittests.py` after any change to a shared check (a few minutes).

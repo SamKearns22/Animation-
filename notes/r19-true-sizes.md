@@ -35,3 +35,25 @@ Gate (Statement One and Right first time):
 - 5 physical: built into the tool: a hand rests on a surface at its real thickness, bodies have their real depth, things their real sizes, so touching, resting and passing through are told apart by plain geometry.
 - 6 note given twice: Sam's clipping notes (8 Dec robber, 9 Dec R18) were fixed by reading the picture; the first fix did not hold all the way because the measured sizes were never made true: this job puts them in the tool.
 - 7 choices not mistakes: a mistake in a tool (rough sizes give false faults); no artistic choice; any piece resized in a film is shown to Sam first as it may change a look.
+
+## Held (Sam, 9 Dec: "I would have thought you'd have proposed this as a plan first before proceeding")
+- The R18 chat opened the R19 chat straight after Sam's "Expand that job", without showing him the plan. The new chat
+  was told to stop and wait. The plan went to Sam for Y/N. For a tool fix (rule 2): the chain guard on create_session
+  could refuse to open a job's chat until Sam's Y on its plan is recorded; not built (that chat ran out of room); a job
+  for Sam to name.
+
+## Sam's steer (9 Dec): "it matters less to me whether it is real size or not, what matters is that you can navigate the objects appropriately and accurately"
+- So: step (3) changes. No resizing of things to real-world sizes (the 40 cm cake cabinets stay as drawn). Instead
+  every thing's measured shape must match the thing AS DRAWN (its openings, depth, edges), and every person's parts
+  as drawn, so moving round, reaching into and touching things is judged accurately. Real-world sizes only as a guide
+  where a drawing gives no depth. Waits for Sam's Y on this changed plan.
+
+## Sam, 9 Dec: "Consider a more elegant solution." Proposed (waits for his Y): ONE set of numbers for drawing and checking
+- The solid room stops estimating anything back from the picture. It reads the numbers the frame is drawn FROM: each
+  person's place in the plan (the film's staging, not the soles), each limb's drawn thickness (the people kit's own
+  outline widths), each piece's panels (already recorded as drawn, places kit). Drawing and check then agree by
+  construction; nothing to size or tune.
+- The movers (walks, reaches, grabs: world.route, coplifting_grab, moves) plan with the same shapes, so a hand is put
+  ON a surface or INTO an opening and a wrong touch cannot be drawn; the check stays as a backstop.
+- Proof both ways as R18. The child chat (session_01U3pKQyaCcjmgJoyikDSNrp, branch claude/r19-true-sizes) holds work
+  that partly fits (sizes read off the people kit's drawing); it waits.
