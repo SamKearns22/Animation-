@@ -47,6 +47,33 @@ IMG = re.compile(r'\.(png|jpe?g|gif|webp)$', re.I)
 MARK = 'limits.py cut'                  # a wrapped command carries this; never wrapped twice
 
 
+LIVE = os.path.join(STATE, 'live.log')      # R13 (9 Dec): each real cut and refusal, for tool health's real-use test
+
+
+def live(kind, what, log=None):
+    if os.environ.get('LIMITS_NOLOG') and not log:   # test cuts are not real use (a test gives its own log)
+        return
+    try:
+        os.makedirs(os.path.dirname(log or LIVE), exist_ok=True)
+        with open(log or LIVE, 'a') as f:
+            f.write(f'{int(time.time())}\t{kind}\t{what}\n')
+    except OSError:
+        pass
+
+
+def live_seen(days=7, log=None):
+    """{kind: count} of real cuts ('cut', 'read', 'grep', 'mcp') and picture refusals ('picture') in the last days."""
+    since, seen = time.time() - days * 86400, {}
+    try:
+        for ln in open(log or LIVE):
+            t, k = ln.split('\t')[:2]
+            if float(t) >= since:
+                seen[k] = seen.get(k, 0) + 1
+    except (OSError, ValueError):
+        pass
+    return seen
+
+
 def note(dropped, a, b, n, path):
     return (f"[LIMITS: {dropped} lines cut here (lines {a}-{b} of {n}). The whole printout is kept in {path}. "
             f"To see a part: sed -n '{a},{min(b, a + 99)}p' {path} (keep each ask under {CAP} lines), or grep in it. "
@@ -86,9 +113,10 @@ def wrap(cmd, background=False):
     file, then printed cut; the command's own exit status is kept. None: run it as it was."""
     if not cmd.strip() or background or MARK in cmd or re.search(r'#\s*all\b', cmd):
         return None
-    if re.search(r'(^|[;&|\n(\s])(exit|exec|logout)\b', cmd):
-        return None
-    return (f'mkdir -p {KEEP}; __limits_o={KEEP}/print-$$-$RANDOM.txt; {{\n{cmd}\n}} > "$__limits_o" 2>&1 < /dev/null; '
+    # R13 (9 Dec): a command that calls exit or exec runs in a sub-shell, so exit ends only that and the printout
+    # still comes back cut (a folder change inside it does not carry; the command ended anyway)
+    o, c = ('(', ')') if re.search(r'(^|[;&|\n(\s])(exit|exec|logout)\b', cmd) else ('{', '}')
+    return (f'mkdir -p {KEEP}; __limits_o={KEEP}/print-$$-$RANDOM.txt; {o}\n{cmd}\n{c} > "$__limits_o" 2>&1 < /dev/null; '
             f'__limits_s=$?; python3 "{HERE}" cut "$__limits_o"; (exit $__limits_s)')
 
 
@@ -149,6 +177,7 @@ def decide(inp, state_dir=STATE):
                 why = SAY_SHEET.format(near=NEAR, last=last['path'], this=path)
                 out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
                                               'permissionDecisionReason': why}}
+                live('picture', path, None if state_dir == STATE else os.path.join(state_dir, 'live.log'))
             if not out:
                 st['pic'] = {'step': st['step'], 'path': path}
         elif tin.get('offset') is None and tin.get('limit') is None:
@@ -159,6 +188,7 @@ def decide(inp, state_dir=STATE):
                        f"limit (e.g. offset {CAP + 1}, limit 100), or use the code finder for the lines a note touches.]")
                 out = {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'updatedInput': tin,
                                               'additionalContext': say}}
+                live('read', path, None if state_dir == STATE else os.path.join(state_dir, 'live.log'))
     json.dump(st, open(sp, 'w'))
     return out
 
@@ -172,7 +202,9 @@ def cut_file(path):
     shown, dropped = cut_text(text, path)
     if shown:
         print(shown)
-    if not dropped:
+    if dropped:
+        live('cut', path)
+    else:
         try:
             os.remove(path)
         except OSError:
@@ -219,6 +251,7 @@ def cut_mcp(inp):
         path = os.path.join(KEEP, f'mcp-{os.getpid()}-{int(time.time() * 1000) % 100000}.txt')
         open(path, 'w', encoding='utf-8').write(t)
         changed[0] = True
+        live('mcp', path)
         return cut_text(t, path)[0]
     if isinstance(resp, str):
         new = one(resp)
@@ -253,6 +286,7 @@ def main():
 def test():
     """Self-test on plain cases; the kit tests (kittests_health limits_*) use chat 39's own examples."""
     import subprocess, tempfile
+    os.environ['LIMITS_NOLOG'] = '1'
     bad = []
     d = tempfile.mkdtemp()
     w = wrap('cd /tmp && seq 1 500; false')
@@ -260,7 +294,11 @@ def test():
     lines = r.stdout.strip().split('\n')
     if len(lines) != HEAD + 1 + TAIL + 1 or 'LIMITS: 400 lines cut' not in r.stdout or 'status=1 dir=/tmp' not in lines[-1]:
         bad.append(f'wrap: want 101 lines, 400 cut, status 1 and cd kept; got {len(lines)} lines, last {lines[-1]!r}')
-    for c in ('seq 1 500 # all', 'exit 3', ''):
+    w = wrap('cd /tmp; seq 1 500; exit 3')
+    r = subprocess.run(['bash', '-c', w + '; echo "status=$?"'], capture_output=True, text=True)
+    if 'LIMITS: 400 lines cut' not in r.stdout or 'status=3' not in r.stdout:
+        bad.append(f'exit: want its printout cut and status 3; got {r.stdout[-120:]!r}')
+    for c in ('seq 1 500 # all', ''):
         if wrap(c):
             bad.append(f'wrapped {c!r}, which must run as it was')
     st = os.path.join(d, 'st')

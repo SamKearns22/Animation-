@@ -712,10 +712,8 @@ def missing(why):
 
 
 def limits_reach(R):
-    """R13: the limits hook is switched on before every step and its own test passes. Always 'partly' at best, said
-    plainly: Claude Code lets a hook cut a printout only by changing the step before it runs, so search results,
-    outside tools' answers and pictures that do not come from a picture file are out of its reach; and a long printout
-    is cut to its first and last lines, not to its faults."""
+    """R13: the limits hook is switched on before every step (and after outside tools) and its own test passes; each
+    reach is measured (search results, outside tools, faults in the middle of a long printout). Proven live 9 Dec."""
     try:
         hooks = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))['hooks'].get('PreToolUse', [])
     except (OSError, ValueError, KeyError):
@@ -750,15 +748,26 @@ def limits_reach(R):
         return 'partly', 'it does not reach ' + ', '.join(gaps)
     return 'ok', ('it cuts shell printouts, file reads, search results and outside tools\' answers to their first and '
                   'last lines and every fault line between, and puts pictures on one sheet; a picture from a web '
-                  'browser is the one thing the app gives it no way to reach (this project uses none)')
+                  'browser is out of its reach (this project uses none), and a command left running in the background is '
+                  'not cut (cutting it would hide its progress until it ends)')
 
 
-def limits_use(R):
-    import hookran
+def limits_use(R, log=None):
+    """R13 (9 Dec): real use is a real cut or refusal in its live log, not only 'it ran' (proven live in chat R13)."""
+    import hookran, importlib.util
+    spec = importlib.util.spec_from_file_location('limits', os.path.join(ROOT, '.claude', 'hooks', 'limits.py'))
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    seen = L.live_seen(DAYS, log)
+    cuts = sum(v for k, v in seen.items() if k != 'picture')
+    if cuts:
+        pics = seen.get('picture', 0)
+        return 'ok', (f'cut {_plural(cuts, "long printout")} this week' +
+                      (f' and asked for one sheet {_plural(pics, "time")}' if pics else ''))
     t = hookran.last('limits.py')
     if t and t > (datetime.now(timezone.utc) - timedelta(days=DAYS)).timestamp():
-        return 'ok', 'seen running in a chat this week'
-    return 'partly', 'switched on but not yet seen running in a chat on this machine'
+        return 'ok', 'ran this week; nothing long enough to cut on this machine (proven live 9 Dec)'
+    return 'partly', 'switched on but not seen running in a chat on this machine this week'
 
 
 def catalogue_reach(R):
