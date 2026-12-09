@@ -6,3 +6,6 @@
 ### 2026-12-09T21:35:55
 It looks like the hands are resting naturally on the glass. These are all false positives. No visual evidence of a problem
 
+### 2026-12-09T21:38:29
+How will you fix the false alarms?
+
