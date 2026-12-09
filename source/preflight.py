@@ -279,6 +279,7 @@ def notes_path(film, name):
     return old if not os.path.exists(path) and os.path.exists(old) else path
 
 
+# BUILT-IN 14 | Planning cannot be skipped: no blank brief answers, every shot names who is in it. Today the pre-run check still REFUSES to run until the brief is filled in and the shot board is delivered, which clashes with rule 93 (flagged to Sam, 9 Dec). | test: none named
 def gates(film, name):
     """Rule 14: what stops pre-flight before it starts: a blank row in the brief checklist, rule 11's shot board
     (rough.board_gate); rule 75: no Hook Text plan (HOOK and KEEP_CLEAR). Returns the reasons (empty: go)."""
@@ -333,6 +334,7 @@ def acting_shot_faults(text, shots):
             'guides/satire.md "The acting list")' for s in shots if str(s) not in covered]
 
 
+# BUILT-IN 61 | Every new film's code opens with a short MAP so a note can be found fast. | test: none named
 def gate_warnings(film, name, has):
     """Job J: by-hand rules turned into checks, printed (not yet refusing: Sam's numbers decide): rule 74 (an acting
     list row per line), rule 61 (the

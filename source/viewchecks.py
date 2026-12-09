@@ -85,6 +85,7 @@ def _blank_like(d):
     return blank
 
 
+# BUILT-IN 20 | Held things aim in 3D with the holder's body. | test: none named
 def turn_faults(poses, tested=None):
     """Redraw each logged person-with-a-prop alone at every 30 degrees. poses: kitchecks.POSES entries (where, name,
     sp, joints, t). Returns faults; `tested` (a set) skips a person and prop already turned."""
@@ -251,6 +252,7 @@ def cuts(film):
     return out
 
 
+# BUILT-IN 16 | Anyone crossing the screen keeps their direction after a cut unless the plan reverses it. | test: none named
 def direction_faults(film):
     """Rule 16: across every cut, each mover keeps its screen direction and its side of everyone on screen."""
     if not hasattr(film, 'movers'):
@@ -717,6 +719,7 @@ def _measure(film, name, t, at, size):
     return x, y, abs(float(pr[1][1]) - y)
 
 
+# BUILT-IN 18 | Every joke prop is at least 40 px at phone size. | test: none named
 def readability_faults(film):
     """Rule 18: every prop a joke needs is at least READABLE px on screen (of 1920) wherever it is listed."""
     if not hasattr(film, 'JOKE_PROPS'):

@@ -74,6 +74,7 @@ From the film's lists:
 
     python3 source/kitchecks.py FILM        every check (draws every 2nd frame for the facing check: minutes)
 """
+# BUILT-IN S2 | A hand moving an object is drawn over it; a resting hand keeps 3 cm clear. | test: none named
 import fnmatch
 import importlib
 import math
@@ -692,6 +693,7 @@ def _unit_m():
 
 
 # ------------------------------------------------------------------------------------------------ from the lists
+# BUILT-IN S8 | Bullet holes and marks only on real surfaces. | test: none named
 def marks(film):
     """Every mark (bullet hole, scorch) sits on a real surface: within 3 cm of a wall piece or a THING, or on a room's
     floor or ceiling; never in an opening (Prepper note 18)."""
@@ -717,6 +719,7 @@ def marks(film):
     return out
 
 
+# BUILT-IN S9 | One sound per hit, only with it in frame. | test: none named
 def sounds(film):
     """A sound tied to a thing (SOUND_SOURCES) plays only with the thing in frame, and once per hit (Prepper note 23)."""
     src = getattr(film, 'SOUND_SOURCES', None)
@@ -777,6 +780,7 @@ def _rest_gap(r, s):
     return float(np.linalg.norm(np.array(r['arms'][s][1]) - rest) / (Fg.UPPER + Fg.FORE))
 
 
+# BUILT-IN 41 | Poses come from the tested gallery; every arm ends in a visible hand; held things are held as people hold them; no standing bob; no rest before a cut; turns swap drawings. | test: elbow_folded_back_is_a_stop, phone_size_poses
 def cut_rests(film, records):
     """Rule 72 (Job L; was by hand on the check sheet): from the drawing pass, a standing person's arm that is clearly
     posed (wrist over FAR_REST arm lengths from hanging) and then hangs at rest (under NEAR_REST) within the last

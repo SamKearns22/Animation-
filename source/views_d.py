@@ -524,6 +524,7 @@ class _Shifted:
         return self.L.S(v)
 
 
+# BUILT-IN 101 | Every arm is drawn joined to the body in one flowing outline, for every person, with no setting to remember. | test: arms_one_outline_by_default
 def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     import limbs
     limbs.NEXT[0] += 1                            # a new drawing: his arms join only the body drawn now (rule 81)

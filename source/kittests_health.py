@@ -1964,3 +1964,16 @@ def limits_proven_live():
     if u[0] != 'ok' or 'cut 1 long printout' not in u[1]:
         bad.append(f'tool health real-use reading: {u}')
     return not bad, '; '.join(bad) or 'printout cut live and replayed; exit commands cut; refusal and cuts logged'
+
+
+@test
+def built_in_table_from_tags():
+    """Sam, 9 Dec (the sorting pass): the "Built in" table is read from the BUILT-IN tags beside the code, never typed
+    in a second place. builtin.py must find the 39 tags of the rules that left the rulebook, each in one place, and
+    every test a tag names must exist."""
+    import builtin
+    tags = builtin.tags()
+    rules = [t[0] for t in tags]
+    bad = builtin.faults()
+    ok = len(tags) >= 39 and len(set(rules)) == len(rules) and not bad
+    return ok, f'{len(tags)} tags, {len(set(rules))} different rules; faults: {bad[:2] or "none"}'

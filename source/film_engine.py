@@ -46,6 +46,7 @@ DRAW_FPS, FILE_FPS = 12, 24     # rule S7: drawings a second, frames a second in
 HOUSE_LOOK = True                # rule S7 on for every film (Sam, 12 Nov: Y); False only to look at a film without it
 
 
+# BUILT-IN S7 | House look: every drawing sits on paper, with soft light and shadow; the engine alone applies it. | test: house_look_once_in_pairs, paper_look_on_every_render
 def look_faults(film):
     """Rule S7, for pre-flight: the house look is the engine's alone (a film never lays its own paper, so it goes on
     once), and the film is drawn at 12 a second, so its 24 fps file has every frame in a pair; a film drawn at 24
@@ -175,6 +176,7 @@ def _code_print():
     return h.hexdigest()
 
 
+# BUILT-IN 95 | Every drawn frame is saved as soon as it is whole, so a re-run redraws only what changed; frames are kept between chats. | test: drawn_frames_are_kept, frames_kept_between_chats
 def frame_kept(path, code):
     """Rule (Sam's Y, 29 Nov): a drawn frame is kept. It is kept when its stamp (written last, after the picture and
     its check records are saved) names the code that is running now; a crash leaves finished frames stamped, so a
@@ -285,6 +287,10 @@ def stamp(im, t, shot):
     return im
 
 
+# BUILT-IN 59 | An animatic is one command: it checks while it draws and hands the advice over with the clip. | test: named_lines_each_answered, render_lock
+# BUILT-IN 47 | A small fix is spliced into a finished film; a full redraw needs your Y. | test: none named
+# BUILT-IN 29 | Every review copy shows the film time and shot in a corner. | test: none named
+# BUILT-IN 66 | A render that fails or is stopped leaves no old file standing in for it. | test: none named
 def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, write_wav, set_ss, crf=20,
            reuse=False, redo=(), preset='slow', span=None, stamp=None, lock=None, look=None):
     """picture(t) -> image without captions or title; overlay(img, t) -> img with them; shot_of(t) -> shot name;

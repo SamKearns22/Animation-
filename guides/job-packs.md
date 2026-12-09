@@ -63,7 +63,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
-- Bite: 17, 101, 41, 97, 3, 28, 61, 102. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
+- Bite: 97, 3, 28, 102, 96, 78 (rules that need reading); what the kit does by itself is the "Built in" table in `guides/kit-catalogue.md`. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
 - Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its
@@ -88,7 +88,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Checks and animatic (Sonnet): pre-flight, check sheet, render, send
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/satire.md` Before every render, Render, If a check fails; `guides/preflight.md` Stage 3.
-- Bite: 59 (the animatic is one command), 14, 89 (critique, advice only), 70. Tools: the render; `preflight.py NAME OUT --text` if wanted; `finish.py`.
+- Bite: 93, 89 (critique, advice only). The animatic is one command and the checks run inside it ("Built in", `guides/kit-catalogue.md`). Tools: the render; `preflight.py NAME OUT --text` if wanted; `finish.py`.
 - **Routine writing (R16, Sam's Y, 29 Nov):** routine steps are chained into one command (pre-flight, render and
   `finish.py` in one step, each stopping the chain on a fault); no thinking written out on a routine step; notes
   lines in the handover's own words, never restated. The handover check names a routine chat whose own words are
@@ -109,7 +109,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 
 ## Final and posting (Sonnet)
 - Read: the rulebook's Working with Sam, "For clips, animatics and finals"; `guides/tiktok-design.md` The video file, Sign-off, Posting; `guides/preflight.md` Stage 5.
-- Bite: 70, 52, 47, 37. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
+- Bite: 93. Captions, sign-off, splicing and file keeping are "Built in" (`guides/kit-catalogue.md`); the Hook Text is Sam's. Tools: `finish.py CLEAN OUT --film NAME`, `ledger.py log/audit`.
 - Routine writing as in Checks and animatic (R16): chained commands, no written-out thinking, notes in the handover's words.
 - The day a film is posted: add it to `source/data/freeze/films.json`, then `python3 source/freeze.py tag --push` (its bookmark
   at the save its final video came from). The handover check refuses a video in `animations/` that no film lists.

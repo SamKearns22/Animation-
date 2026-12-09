@@ -54,3 +54,24 @@ Proceed
 ### 2026-12-09T21:18:29
 All these rules are fine in practice but I question if they need to be 'rules' that have to be read rather than a part of the kits you use in the first place.
 
+### 2026-12-09T21:20:15
+Y, proceed with the sorting pass
+
+### 2026-12-09T21:33:21
+Is this the most elegant approach
+
+### 2026-12-09T21:37:18
+Why this solution? What will it make better or cheaper to execute
+
+### 2026-12-09T21:39:52
+What are the 8 ask rules
+
+### 2026-12-09T21:40:44
+Is rule 7 necessary under right first time
+
+### 2026-12-09T21:41:32
+Please go ahead with the trimmed plan
+
+### 2026-12-09T21:48:22
+Yy
+

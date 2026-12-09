@@ -31,6 +31,7 @@ The setup hook no longer starts any kit run (setup.sh); finish.py's gate before 
     python3 source/kitfilm.py lessons FILM       Sam asked for the film's lessons: the film's end (the stale tests)
     python3 source/kitfilm.py status [FILM]      the films' start / end rows
 """
+# BUILT-IN 90 | The kit tests run only at a film's end, four at once. | test: kit_reds_marked
 import os
 import subprocess
 import sys

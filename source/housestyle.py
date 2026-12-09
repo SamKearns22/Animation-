@@ -35,6 +35,7 @@ def faults(film, B, has=None):
     return out
 
 
+# BUILT-IN S5 | Pupils and irises stay inside the eye outline. | test: none named
 def eye_faults(film):
     """Rule S5 (tool job, 11 Nov): a film's own cast files that draw a pupil must cut it to the eye's outline
     (eyekit, or clip_convex as remakes_cast does); burnham's stock faces already do. The film's own file only passes eye settings (mood pupil=1.1) to them, so it is not read."""
