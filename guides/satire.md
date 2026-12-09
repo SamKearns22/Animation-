@@ -12,7 +12,7 @@ Sound · Overlays and Hook Text · Before every render (pre-flight) · Render ·
 ## Start
 1. Copy `source/satire_template.py` to `source/NAME.py`; set `NAME`, and change only its STORY section (title, cast,
    where people stand, who looks at whom, lines, shots, actions as beats). Everything else is already wired in. Set
-   `HAS` to what the film contains (people, rooms, voices, effects, props; rule 58): pre-flight then runs only the
+   `HAS` to what the film contains (people, rooms, voices, effects, props; rule 59): pre-flight then runs only the
    checks for those, and the lists for the rest stay empty.
    **Build only what the camera shows (rules 54, 24):** before splitting anything into parts, decide how its ending
    looks and which parts the camera sees break; give each new build its own cost in the estimate.
@@ -204,7 +204,7 @@ into Roadster unasked). Suggest a sign gag as a question with the cast sheet, an
 - Plan big moves in the floor plan first: a fallen body is long; place action seen in two shots with
   `filmkit.visible_spots`.
 - Anything that changes stays changed (a smear, a broken window): list it and probe it (`filmkit.probe_marks`).
-- **Collisions and pop-ins: `source/audit.py`** (rules 5 and 6 of `guides/film-quality-rules.md`, 21 Oct). Every film
+- **Collisions and pop-ins: `source/audit.py`** (rules 17 and 6 of `guides/film-quality-rules.md`, 21 Oct). Every film
   gives `scene(t)`: its own `picture(t)` run with the drawing switched off (`audit.Recorder`), catching every person
   (`audit.placed`, from their pose, props included) and every set piece as solids; copy `power_crime.scene()` (3D sets)
   or the template's (flat films). Meant contacts go in `ALLOWED_CONTACTS` and meant pop-ins in `ALLOWED_POPS`, each
@@ -316,7 +316,7 @@ It says "incremental" or "full (why)" in its first lines; `--full` forces the fu
 alone, seconds to minutes). It runs only the checks for what the film's `HAS` lists, and names the rest. **The render
 lock (rule 59):** an animatic or final will not start unless pre-flight passed on the code as it is now (any code
 change means running it again); every fault left needs its own written answer in the notes (rule 59; no switch passes a list). It also checks,
-from the film's `draw_order(t)`, that nothing flips from in front to behind in one frame (rule 57; planned swaps in
+from the film's `draw_order(t)`, that nothing flips from in front to behind in one frame (rule 17; planned swaps in
 `ORDER_SWAPS`; Flying Whales note 16). It runs: the plan checks (mouths move for every phrase, the voice sits at least 6 dB above
 everything else, subtitles printed as text: proofread them now), the general audit (each body alone: in pieces, popping,
 stretching, frozen; actions, including elbows staying on their own side; eyelines; the title clear of everyone), and a
@@ -339,7 +339,7 @@ be meant: put each to Sam with a recommended answer, and change nothing until he
 - `python3 source/NAME.py final source/data/NAME-clean.mp4`: the final (full size, 1080 x 1920; needs pre-flight's
   pass: rule 59), with no
   subtitles; then `python3 source/finish.py source/data/NAME-clean.mp4 animations/NAME-vertical.mp4 --film NAME`:
-  subtitles (rule 70), the Hook Text from `HOOK` after its check (rule 75), the sign-off. A subtitle wording or timing
+  subtitles (rule 70), the Hook Text from `HOOK` after its check (rule 70), the sign-off. A subtitle wording or timing
   note, or a Hook Text move: change `LINES`/`HOOK` and run `finish.py` again (seconds, no render).
 - **A fault in one piece is a fault of its kind (rule 56):** fix and test every piece like it, not only the one Sam
   named (Flying Whales notes 8 and 15: the helideck fixed, the stair tower left).
