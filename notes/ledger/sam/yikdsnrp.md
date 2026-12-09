@@ -9,3 +9,6 @@ It looks like the hands are resting naturally on the glass. These are all false 
 ### 2026-12-09T21:38:29
 How will you fix the false alarms?
 
+### 2026-12-09T21:43:11
+Can this 'seeing by dots' method become a proper tool that allows you to 'see' any drawn thing?
+
