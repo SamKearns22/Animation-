@@ -77,3 +77,18 @@ Gate (Statement One and Right first time):
 - truesize.on_surface(point, normal, shape): the arm_to target that puts a hand ON a surface at its checked thickness,
   for the movers. Not yet used by any film's moves (that changes pictures: Sam's look first).
 - Real-size table dropped (Sam's steer). Kittest solid_room_true_sizes.
+
+## Result (9 Dec, session_01U3pKQyaCcjmgJoyikDSNrp): waits for Sam's yes
+- Shop stretch 4.8-19.5 s: 16 -> 21 lines. None is a collision a viewer sees (looked: manager's hanging hand 3 cm
+  into the middle case's back glass, 4.8-18.7 s; employee's arm on the oven's open door 2-4 cm; her left hand 2 cm
+  into the oven's OUTER corner, gripping its side, 9.8 and 14.2 s; her forearm 3 cm into the back counter's top edge,
+  16.3 s; 7 SEEN as before). They are real overlaps in the shared numbers, made by the moves (hands placed by
+  views.arm_to with no thickness), and hidden before only because the old body was oversized. Mended where they are
+  made: the moves place hands with truesize.on_surface (Sam's Q1), not by quieting the check.
+- Old robber film (01616fd, 44.4-51 and 57.8-64.4 s, today's check on the old drawing): every grab moment still
+  caught (fridge-door grab 58.6-59.8 s by 10 lines, 44.98, 45.15, 45.8-46.0, 49.2-49.4, 61.6 s), and his head into the
+  fridge shelf at 50.23 s, which R18 missed, is now caught (the head now reaches the drawn hair).
+- Kittests: solid_room_true_sizes (new) and solid_room_lists_only_seen_touches (R18's, settled: the oven-corner grip
+  is the only seen touch at 9.8 s) pass.
+- Not done: no film's moves changed yet (Q1); things' panels were already recorded as drawn (places kit), and only the
+  oven's opening needed marking in the shop; other films' openings unchecked.
