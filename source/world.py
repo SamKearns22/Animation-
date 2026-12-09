@@ -485,26 +485,49 @@ def through(r):
 
 
 def _meet(s, pl):
-    """The point of part s (a person's solid) nearest panel pl: where the two meet (R18: the report rings it and the
-    seen test looks there; the part's middle could be a forearm's length away)."""
+    """Where part s (a person's solid) meets panel pl, in the room (R18: the report rings it and unseen() looks
+    there). A part whose middle line passes through the panel: that crossing point. Otherwise the skin point that
+    presses on the panel: the nearest point of its middle line, moved its own radius towards the panel."""
     c, n = pl['_cn']
-    if n is None or s.kind != 'capsule' or np.allclose(s.a, s.b):
+    if n is None:
         return (s.a + s.b) / 2
+    a, b = s.a, s.b
+    da, db = (a - c) @ n, (b - c) @ n
+    if da * db < 0:
+        q = a + (b - a) * (da / (da - db))
+        if _inside(pl['pts'], n, q):
+            return q
     best = None
-    for u in np.linspace(0, 1, 9):
-        p = s.a + (s.b - s.a) * u
-        d = seg_poly(p, p, pl['pts'], c, n)
+    for u in (np.linspace(0, 1, 9) if not np.allclose(a, b) else (0.0,)):
+        p = a + (b - a) * u
+        dp = (p - c) @ n
+        q = p - n * dp
+        if _inside(pl['pts'], n, q):
+            d, w = abs(dp), q
+        else:
+            d, w = 9.0, None
+            P = pl['pts']
+            for i in range(len(P)):
+                e0, e1 = P[i], P[(i + 1) % len(P)]
+                t = np.clip((p - e0) @ (e1 - e0) / max(1e-9, (e1 - e0) @ (e1 - e0)), 0, 1)
+                x = e0 + (e1 - e0) * t
+                if np.linalg.norm(p - x) < d:
+                    d, w = float(np.linalg.norm(p - x)), x
         if best is None or d < best[0]:
-            best = (d, p)
-    return best[1]
+            best = (d, p, w)
+    d, p, w = best
+    if w is None or d < 1e-6:
+        return p
+    return p + (w - p) / d * min(s.r, d)
 
 
-def unseen(r, frame, items, who, part, at):
+def unseen(r, frame, items, who, part, at, thing=''):
     """R18 (Sam, 8 Dec: the ~145 hand touches on Coplifting were false; chat 15: "if the viewer can't see it, it's
-    fine"): why the place where `who`'s `part` meets a panel (room point `at`) cannot be seen, or '' when it can.
-    Hidden: off the picture; behind any person's solid (her own back, another person) between it and the lens; behind
-    a solid drawn panel (glass hides nothing); or the person's own paint not showing there in the finished frame.
-    A part going into a thing where the viewer can see it is still a fault (the robber's grabs, Sam 8 Dec)."""
+    fine"): why the place where `who`'s `part` meets `thing` (room point `at`, from _meet) cannot be seen, or '' when
+    it can. Hidden: off the picture; on the part's own far side (a hand pressing the oven door with its back to us);
+    behind any other solid of a person (her own back, another person) or a solid drawn panel (glass hides nothing);
+    or the person's paint not showing there. The thing being gone into never counts as hiding it: an arm vanishing
+    into a shelf is the fault itself (the robber's grabs, Sam 8 Dec: "He clips through the fridge right hand door")."""
     import clipcheck as C
     xy = _screen(r, at)
     if xy is None or not (0 <= xy[0] < frame.shape[1] and 0 <= xy[1] < frame.shape[0]):
@@ -514,16 +537,23 @@ def unseen(r, frame, items, who, part, at):
     dist = float(np.linalg.norm(v))
     if dist < 0.2:
         return ''
-    stop = eye + v * (1 - min(0.9, (SEEN_GAP + 0.05) / dist))      # the line of sight, stopping short of the part
+    near = eye + v * (1 - 0.01 / dist)                       # 1 cm short of the meeting point
+    stop = eye + v * (1 - min(0.9, (SEEN_GAP + 0.05) / dist))  # ... and clear of the part round it
     for ow, P in r.people.items():
         for s in P.get('solids', []):
             if ow == who and s.part == part:
+                inside = C._seg_seg(at, at, s.a, s.b) < s.r * 0.5   # a crossing point: on its middle line
+                if not inside and C._seg_seg(eye, near, s.a, s.b) < s.r * 0.9:
+                    return f"on the far side of {who}'s {part}"
                 continue
             if C._seg_seg(eye, stop, s.a, s.b) < s.r:
                 return f"behind {ow}'s {'own ' if ow == who else ''}{s.part}"
+    entered = thing.split("'s ")[0] if thing else None
     for pl in r.plates:
         if not pl.get('opaque') or pl.get('glass') or _is_floor(pl):
             continue
+        if pl['owner'] == entered and _near(pl, at, at, 0.15):
+            continue                                           # the thing it goes into, right there
         c, n = pl['_cn']
         if n is None:
             continue
@@ -533,9 +563,10 @@ def unseen(r, frame, items, who, part, at):
         q = eye + (stop - eye) * (da / (da - db))
         if _inside(pl['pts'], n, q):
             return f"behind {pl['owner']}{_what(pl)}"
-    if not _shows(items, frame, who, xy):
+    if not _shows(items, frame, who, xy) and not (entered and _shows(items, frame, entered, xy, piece=True)):
         return 'not drawn there (something else covers it)'
     return ''
+
 
 def _screen(r, p):
     c = r.cam
@@ -588,6 +619,8 @@ def seen_through(r, frame, items):
                 c, n = pl['_cn']
                 if n is None:
                     continue
+                if seg_poly(s.a, s.b, pl['pts'], c, n) < s.r:
+                    continue                               # R18: what the part rests on or against (THROUGH's job)
                 da, db = (eye - c) @ n, (p - c) @ n
                 if da * db >= 0:
                     continue
@@ -887,7 +920,7 @@ def _frame(args):
     if r.people:
         ran['THROUGH'] = ran['SEEN'] = 1
         for who, part, thing, pen, at in through(r):
-            if who in r.people and unseen(r, fr, items, who, part, at):
+            if who in r.people and unseen(r, fr, items, who, part, at, thing):
                 res['hidden'] = res.get('hidden', 0) + 1       # R18: a touch the viewer cannot see is not listed
                 continue
             rows['THROUGH'].append((t, (who, part, thing), pen, _screen(r, at)))
