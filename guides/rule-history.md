@@ -303,3 +303,14 @@ Sam, 9 Dec: "I question if they need to be rules that have to be read rather tha
 | 89 | **Critique, advice only** (rule 93): before a send, everything new is drawn alone at full size beside its references and critiqued cold by ONE fresh helper (a Glimpse only in its frame at phone size, one 2x crop); a fault found once is fixed in every piece of its kind; two hunts per stage, no third; every person in a full panel gets a close-up. Its faults go to Sam on a "Checks:" line and never block work. Measured 13-14 Nov: a fresh helper caught 24 of 57 known faults (Sonnet) and 15 of 57 (Opus), with about as many wrong remarks as right ones, at about 0.1-0.2% of a week a time: a cheap extra look, not a safety net; faults are fixed inside the tools. | `critique.py` (pack, where, a fresh Sonnet helper with `guides/critique-checklist.md`); `preflight.py` prints the critique status as advice |
 | 96 | Milburn's table scenes (Andy, Pat, Milburn) are the minimum for facial and physical acting (Sam, 30 Nov): every person on screen, talking or listening, has a face that acts (brows, lids, the mouth's corners, where they look), changing on the words, and body moves big enough to see; a talking film's acting lives in its moves file, never hand-written in film code. | `acting.face_faults` (in pre-flight; kittest `acting_at_milburn_standard`); `acting.py check FILM`; `movesize.py FILM` |
 | 78 | Anyone resting on a surface shows the weight (elbow bent slightly, forearm forward and turned a little, nothing below the surface); a limb reaching out ends in a clear shape, never half hidden. | critique P1, P7 (beside `references/body-weight/`); and `kitchecks` rests (the film's `RESTS`) |
+
+## Moved out of Working with Sam, 9 Dec 2026 (word for word)
+From "Checks are advised, not automatic":
+  **The solid room (Sam, 8 Dec: "Build and implement"; replaces the movement monitor, deleted on Sam's "1", 8 Dec):**
+  `source/world.py` reads every drawing's own measurements (each places panel, each person's solids, each product)
+  and checks THROUGH (a part or product passing into a panel or person), SEEN (a part showing through a solid panel),
+  ITEMS (two products in one hand; a taken product still on its shelf), LOOK (the face turned to what the hand takes),
+  SIZE (each take, put, appear or vanish changes the picture at phone size; the movement monitor's one kept test), LAYER
+  (where two people cross on screen, the one nearer the lens is drawn in front; rule 102).
+  It knows no film and needs no list: the takes come from its own record of the products. It runs inside every clip
+  stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.

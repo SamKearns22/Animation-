@@ -193,14 +193,7 @@ _For clips, animatics and finals:_
   the job's notes, results in `notes/learn/`): no kit tests, body check or critique; sent as made. The body check runs
   only when asked (`BODYCHECK=1`); kit tests at a major film's start (when I give the screenplay and title) and end (when I ask for the film's lessons) only (kittest `practice_mode`, `kit_tests_per_film`).
   **Always test anything we build** (its own kit test, run once).
-  **The solid room (Sam, 8 Dec: "Build and implement"; replaces the movement monitor, deleted on Sam's "1", 8 Dec):**
-  `source/world.py` reads every drawing's own measurements (each places panel, each person's solids, each product)
-  and checks THROUGH (a part or product passing into a panel or person), SEEN (a part showing through a solid panel),
-  ITEMS (two products in one hand; a taken product still on its shelf), LOOK (the face turned to what the hand takes),
-  SIZE (each take, put, appear or vanish changes the picture at phone size; the movement monitor's one kept test), LAYER
-  (where two people cross on screen, the one nearer the lens is drawn in front; rule 102).
-  It knows no film and needs no list: the takes come from its own record of the products. It runs inside every clip
-  stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.
+  **The solid room check** (`source/world.py`, Sam, 8 Dec: "Build and implement") runs inside every clip stamp, advice only (rule 93); its full description is in `guides/rule-history.md` and the tool's own header.
 - **No check sheet before an animatic unless I ask**: render the animatic and send it; my notes come on the animatic itself.
   **No animatic while a shot is missing anyone the brief puts in it**: say so instead.
 - **"Override" skips everything between me and that one ask (Sam's pick, 23 Nov):** when my own latest message has
