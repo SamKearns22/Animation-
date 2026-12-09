@@ -59,6 +59,7 @@ SETTLE = 0.6           # s: it must still be changed this long after
 HELD_M = 0.16          # m: a product this close to a wrist (on screen, at the person's depth) is in that hand
 PERSON_MIN = 0.03      # m: two people passing into each other by more than this
 SEEN_GAP = 0.03        # m: what stands this close in front of a part's meeting point does not hide it (R18)
+NECK_R = 0.07          # m: the neck (and a bun of hair) between head and body, for what hides what (R18)
 FAR_SIDE = 0.2         # a meeting point whose skin faces away from the lens by more than this (cosine) is
 #                        on the part's own far side: the part itself hides it (R18)
 SEEN_SMALL = 0.5       # a panel narrower AND shorter than this share of a part's width hides none of it (R18:
@@ -575,7 +576,13 @@ def unseen(r, frame, items, who, part, at, thing=''):
     pl_ = next((q for q in r.plates if q['owner'] == entered and q['_cn'][1] is not None
                 and seg_poly(at, at, q['pts'], *q['_cn']) < 0.005), None)
     for ow, P in r.people.items():
-        for s in P.get('solids', []):
+        sol = list(P.get('solids', []))
+        hd = next((x for x in sol if x.part == 'head'), None)
+        bd = next((x for x in sol if x.part == 'body'), None)
+        if hd is not None and bd is not None:                  # the neck and hair between them (no solid of its own)
+            top = bd.a if bd.a[1] > bd.b[1] else bd.b
+            sol.append(C.capsule(ow, 'neck', hd.a, top, NECK_R))
+        for s in sol:
             if ow == who and s.part == part:
                 if _far_side(s, at, eye, pl_):
                     return f"on the far side of {who}'s {part}"
@@ -652,8 +659,6 @@ def seen_through(r, frame, items):
                 c, n = pl['_cn']
                 if n is None:
                     continue
-                if seg_poly(s.a, s.b, pl['pts'], c, n) < s.r:
-                    continue                               # R18: what the part rests on or against (THROUGH's job)
                 da, db = (eye - c) @ n, (p - c) @ n
                 if da * db >= 0:
                     continue
