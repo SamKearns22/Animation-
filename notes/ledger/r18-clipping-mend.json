@@ -1,0 +1,161 @@
+{
+ "film": "r18-clipping-mend",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-09",
+   "chat": "sNN8wons",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR2kDi4YjaMsNN8wons",
+   "src": "app",
+   "usd": 8.5,
+   "cost": 2.32,
+   "stage": "process",
+   "account": "C",
+   "model": "opus",
+   "steps": 143,
+   "hist_k": 216,
+   "kinds": {
+    "tool search": 25.9,
+    "whole-file .py read": 0.6,
+    "page.py": 0.2,
+    "renders": 3.6,
+    "pictures": 3.7,
+    "small shell commands (listing, moving, copying)": 4.8,
+    "app tools (chats, files sent)": 1.3,
+    "edit results": 0.4,
+    "running checks and tools": 1.9,
+    "reading kit code": 0.3,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 34.3,
+    "start-up reading": 15.6,
+    "messages and reminders": 7.1
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 84,
+    "whole-file .py read": 2,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 12,
+    "other": 40
+   },
+   "split": {
+    "usd": 6.8051,
+    "total": 6.8051,
+    "floor_k": 41,
+    "blocks": {
+     "carried history": 32.9,
+     "Claude's words": 26.0,
+     "start-up floor": 20.6,
+     "new writes": 20.5
+    },
+    "origins": {
+     "Claude's words": 45.2,
+     "start-up floor": 20.6,
+     "result: tool search": 18.9,
+     "messages and reminders": 9.4,
+     "result: pictures": 3.2,
+     "result: other": 2.2,
+     "Claude's edits": 0.2,
+     "result: page.py": 0.1,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 20.6,
+     "thinking": 18.7,
+     "writing code": 15.3,
+     "reading kit code": 11.6,
+     "commands": 9.3,
+     "our hooks (start-up, checks after each step)": 7.2,
+     "small shell commands (listing, moving, copying)": 6.3,
+     "looking at pictures": 3.2,
+     "background-job notices": 1.7,
+     "messages to Sam": 1.4,
+     "reading notes": 1.0,
+     "renders": 0.7,
+     "running checks and tools": 0.7,
+     "writing notes": 0.6,
+     "the app's notices and reminders": 0.4,
+     "app tools (chats, files sent)": 0.4,
+     "git and saving": 0.3,
+     "start-up and handover tools": 0.1,
+     "reading chat records": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 75,
+    "work_pct": 0.86,
+    "reads": [
+     [
+      "source/world.py",
+      6.6,
+      0.1809
+     ],
+     [
+      "source/coplifting_grab.py",
+      1.5,
+      0.0448
+     ],
+     [
+      "/tmp/claude-0/s/689258986436/scratchpad/sheet-0.jpg",
+      1.6,
+      0.0393
+     ],
+     [
+      "/tmp/claude-0/s/689258986436/scratchpad/look1.jpg",
+      1.6,
+      0.0381
+     ],
+     [
+      "/tmp/claude-0/s/689258986436/scratchpad/look2.jpg",
+      1.6,
+      0.0338
+     ],
+     [
+      "source/data/world/coplifting/4.80-19.50/report.txt",
+      1.1,
+      0.0326
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0324
+     ],
+     [
+      "source/places_shop.py",
+      1.2,
+      0.0275
+     ],
+     [
+      "source/kittests_body.py",
+      0.8,
+      0.0227
+     ],
+     [
+      "source/data/world/coplifting/57.80-64.40/report.txt",
+      0.5,
+      0.0134
+     ],
+     [
+      "source/data/world/coplifting/44.40-51.00/report.txt",
+      0.5,
+      0.0134
+     ],
+     [
+      "source/clipcheck.py",
+      0.2,
+      0.0039
+     ]
+    ],
+    "base_pct": 15.7
+   }
+  }
+ ],
+ "checks": {}
+}
