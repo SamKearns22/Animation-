@@ -297,13 +297,13 @@ def kit_tests_rerun_only_what_changed():
     import kitfilm                                                         # a final never waits for kit tests; an
     import override                                                        # animatic only while ANIMATIC_GATE is on
     import propose
-    real = (K.finish_gate, override.refuse, propose.open_letthroughs, finish.load_film, sys.argv,
+    real = (K.finish_gate, override.advise, propose.open_letthroughs, finish.load_film, sys.argv,
             kitfilm.ANIMATIC_GATE, os.environ.pop('KITTESTS_RUNNING', None))
     said, loaded = [], []
     try:
         K.finish_gate = lambda: 'zz_test without a pass on the current files'
         propose.open_letthroughs = lambda: []
-        override.refuse = lambda msg, path=None: (_ for _ in ()).throw(SystemExit(msg))
+        override.advise = lambda msg, path=None: (_ for _ in ()).throw(SystemExit(msg))
         finish.load_film = lambda n: loaded.append(n) or (_ for _ in ()).throw(SystemExit('loaded'))
         kitfilm.ANIMATIC_GATE = True
         for dst in ('zz-animatic.mp4', 'out.mp4'):
@@ -315,7 +315,7 @@ def kit_tests_rerun_only_what_changed():
             except Exception as e:
                 said.append(f'ran on: {e}')
     finally:
-        K.finish_gate, override.refuse, propose.open_letthroughs, finish.load_film, sys.argv, kitfilm.ANIMATIC_GATE, ke = real
+        K.finish_gate, override.advise, propose.open_letthroughs, finish.load_film, sys.argv, kitfilm.ANIMATIC_GATE, ke = real
         if ke:
             os.environ['KITTESTS_RUNNING'] = ke
     gate_none = K.finish_gate(stale_fn=lambda: ([], {}))
@@ -1517,6 +1517,9 @@ def drawn_frames_are_kept():
     ok = bool(done) and len(done) < 12 and not redrawn_done and only_missing and one == [3] and len(changed) == 12
     return ok, (f'crash left {len(done)} frames kept; re-run drew {again}; one named frame drew {one}; '
                 f'changed code drew {len(changed)}')
+
+
+@test
 def start_card_steps():
     """R16 C2 (Sam's "Okay", 29 Nov; saved examples tests/start-card/): the start card names, in the start step,
     the code the next chat went on to read. Cost-spike chat 3's handover was followed by chat d251ebda, which spent
@@ -1538,10 +1541,20 @@ def start_card_steps():
                  '"3. Proposed cuts'):
         if want not in card:
             out.append(f'R16 chat 1: {want} not on the card')
+    # R16 part 2 (9 Dec): Coplifting's handovers had no For Claude line, so the card named no code and its chats took
+    # a median 33 steps before their first change (chat d30e6d65 hand-read world.py in 7 pieces and views_d's nod).
+    # The card now takes module.name from the whole handover, and names a handover over STAND_CHARS.
+    card = '\n'.join(handover.start_card(os.path.join(here, 'coplifting-9dec.md')))
+    for want in ('source/world.py:', 'source/views_d.py:', 'neck_nod', '_neck_restore', 'source/views_b.py:',
+                 'HANDOVER SIZE: 14,'):
+        if want not in card:
+            out.append(f'Coplifting 9 Dec: {want} not on the card')
+    if 'NOT FOUND' in card:
+        out.append('Coplifting 9 Dec: a name the handover gives was NOT FOUND (views_d.x is indexed as views.x)')
     names = handover._code_names('For Claude: stepcost.nosuchthing, ledgers notes, people._house')
     if ('stepcost', 'nosuchthing', 'def') not in names or any(m == 'ledgers' for m, _, _ in names):
         out.append(f'names read wrongly: {names}')
-    return not out, '; '.join(out) or 'both saved starts: every file the next chat read is on the card, with lines'
+    return not out, '; '.join(out) or 'three saved starts: every file the next chat read is on the card, with lines'
 
 
 @test
@@ -1926,3 +1939,30 @@ def glow_shows_hidden_arm():
         TC.REC = keep
     ok = hidden and end and bg and sh.size == (100, 200)
     return ok, f'hidden middle glows {hidden}, seen end untouched {end}, background untouched {bg}, sheet {sh.size}'
+
+
+@test
+def checks_advise_never_lock():
+    """Rule 93 (Sam, 26 Nov; built 9 Dec after 36 Overrides): nothing on the animatic route stops an animatic or its
+    send. The send hook exits 0 with a clean-looking and a faulty video; the finishing step calls refuse only for the
+    finished-film-kept-safe case; a caption never stops a send."""
+    import io
+    import json
+    import re
+    import tempfile
+    import humancheck
+    src = open(os.path.join(HERE, 'finish.py')).read()
+    refusals = re.findall(r"override'\)\.refuse\(\s*'([^']{0,40})", src)
+    only_safe = all('finished film kept safe' in r for r in refusals) and len(refusals) == 1
+    d = tempfile.mkdtemp()
+    clip = os.path.join(d, 'x-animatic.mp4')
+    open(clip, 'wb').write(b'0')
+    old = (sys.stdin, humancheck.send_faults, sys.stderr)
+    try:
+        humancheck.send_faults = lambda v: ['body fault 1', 'no fresh-eye critique']
+        sys.stdin = io.StringIO(json.dumps({'tool_input': {'files': [clip]}, 'cwd': d}))
+        sys.stderr = io.StringIO()
+        code = humancheck.sendgate()
+    finally:
+        sys.stdin, humancheck.send_faults, sys.stderr = old
+    return only_safe and code == 0, f'finish refusals left: {refusals}; send with faults exits {code}'

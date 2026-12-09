@@ -442,16 +442,9 @@ class Writer:
                    answered=len(done), made=os.path.getmtime(out) if os.path.exists(out) else None)
         _save(out, rec)
         print('\n'.join(lines) or f'body check ({self.label}): clean, every person, every drawing', flush=True)
-        if lines and left:
-            held = os.path.splitext(out)[0] + '.held.mp4'
-            if os.path.exists(out):
-                os.replace(out, held)
-                _save(held, dict(rec, video=os.path.basename(held), out=out))
-            sys.exit(f'clip STOPPED (body check): {len(left)} of {len(lines)} line(s) above without their own written '
-                     f'answer. The video is held as {held}. Fix them and render again, or answer each in the film\'s '
-                     f'notes ("## Exceptions": | `the exact words` | - | why | looked at | chosen or real | owner |), '
-                     f'then: python3 source/humancheck.py name {held} --film FILM' +
-                     (' (--named / --body-named no longer pass the list)' if named else ''))
+        if lines and left:                        # rule 93: advice, never a stop; the video stays where it is
+            print(f'Concerns (advice only, rule 93): {len(left)} of {len(lines)} body line(s) above, shown under the '
+                  f'animatic; circled stills with why on Sam\'s ask', flush=True)
 
 def _side(video):
     return video + '.bodycheck.json'
@@ -484,15 +477,12 @@ def send_faults(video):
         return []
     rec = load(video)
     if rec is None:
-        return [f'{video}: no body check record. Render it with a writer that runs the body check (film_engine render, '
-                f'gta_rehearse clip, or humancheck.Writer), or finish.py from such a render.']
+        return [f'{video}: body check DID NOT RUN on this video (advice only, rule 93)']
     out = []
     if rec.get('faults') and not rec.get('named'):
-        out.append(f'{video}: {len(rec["faults"])} body fault(s) not named to Sam: fix, or humancheck.py name VIDEO "why"'
-                   f' and say each in the message ("Checks:" line).')
+        out.append(f'{video}: {len(rec["faults"])} body fault(s) (advice only): say each under the animatic ("Checks:" line).')
     if not rec.get('critique'):
-        out.append(f'{video}: no fresh critique of this video (rule 89). Run critique.py pack on its frames, a NEW '
-                   f'helper, then: python3 source/humancheck.py critiqued {video} PACKDIR')
+        out.append(f'{video}: no fresh-eye critique yet (advice only; rule 89)')
     return out
 
 
@@ -526,31 +516,25 @@ def sendgate():
     files = (data.get('tool_input') or {}).get('files') or []
     root = data.get('cwd') or os.getcwd()
     why = []
-    advice = []                                  # rule 93 (Sam, 9 Dec): rules 98, 99 and 100 advise with the file, never block it
     for f in files:
-        p = f if os.path.isabs(f) else os.path.join(root, f)
         if os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm'):
-            why += send_faults(p)
-        why += paper_faults(p)
-        advice += __import__('clipstamp').send_faults(p)   # rule 99, advice only
-        try:                                     # the prop sheet rule (rule 100): new prop kinds looked at first, advice only
-            advice += __import__('propsheet').send_faults(p)
+            why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        why += __import__('clipstamp').send_faults(f if os.path.isabs(f) else os.path.join(root, f))   # rule 99
+        try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
+            why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
-            advice.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
+            why.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
     if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
-        try:                                     # rule 98: every touch looked at full size first, advice only
-            advice += __import__('touching').send_faults()
-        except Exception as e:
-            advice.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
-    if why and __import__('override').skip('send guard (body check / rule 89 / paper look S7): ' + ' | '.join(why), data.get('transcript_path'), sys.stderr):
-        why = []
-    if why:
-        print('send REFUSED (body check / rule 89 / paper look S7):\n' + '\n'.join(why), file=sys.stderr)
-        return 2
-    if advice:                                   # sent anyway; the advice goes to Sam in the same message (a "Checks:" line)
+        try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
+            why += __import__('touching').send_faults()
+        except Exception as e:                   # the gate cannot read the touch record: that is itself a reason
+            why.append(f'touch record unreadable ({type(e).__name__}): python3 source/touching.py pending')
+    if why:                                      # rule 93 (Sam, 26 Nov; 9 Dec): the send always goes; concerns are listed
+        print('Concerns under this send (advice only, rule 93; the file is sent):\n' + '\n'.join(why), file=sys.stderr)
         print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'additionalContext':
-              'ADVICE sent with the file (rule 93; rules 98, 99, 100 never block). Put each in your message to Sam in plain words, '
-              'on a "Checks:" line:\n' + '\n'.join(advice)}}))
+              'ADVICE sent with the file (rule 93: nothing blocks a send). Put each concern in your message to Sam in plain words, '
+              'on a "Checks:" line:\n' + '\n'.join(why)}}))
     return 0
 
 
