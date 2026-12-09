@@ -15,74 +15,74 @@
    "stage": "process",
    "account": "C",
    "model": "opus",
-   "steps": 195,
-   "hist_k": 268,
+   "steps": 218,
+   "hist_k": 283,
    "kinds": {
-    "tool search": 24.2,
-    "whole-file .py read": 0.4,
+    "tool search": 23.0,
+    "whole-file .py read": 0.3,
     "page.py": 0.2,
-    "renders": 3.1,
-    "pictures": 4.0,
-    "small shell commands (listing, moving, copying)": 3.5,
-    "app tools (chats, files sent)": 1.8,
-    "edit results": 1.2,
-    "running checks and tools": 1.6,
-    "reading kit code": 0.3,
+    "renders": 2.9,
+    "pictures": 4.1,
+    "small shell commands (listing, moving, copying)": 3.2,
+    "app tools (chats, files sent)": 2.2,
+    "edit results": 1.0,
+    "running checks and tools": 1.7,
+    "reading kit code": 0.2,
     "reading chat records": 0.2,
-    "Claude's words (thinking and writing)": 37.1,
-    "start-up reading": 14.0,
-    "messages and reminders": 8.6
+    "Claude's words (thinking and writing)": 37.9,
+    "start-up reading": 13.8,
+    "messages and reminders": 9.2
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 107,
+    "tool search": 111,
     "whole-file .py read": 2,
     "page.py": 2,
     "routine": 0,
-    "renders": 7,
+    "renders": 8,
     "pictures": 13,
-    "other": 55
+    "other": 64
    },
    "split": {
-    "usd": 10.1937,
-    "total": 10.1937,
+    "usd": 11.6379,
+    "total": 11.6379,
     "floor_k": 41,
     "blocks": {
-     "carried history": 40.7,
-     "Claude's words": 24.0,
-     "new writes": 17.7,
-     "start-up floor": 17.6
+     "carried history": 44.0,
+     "Claude's words": 22.6,
+     "start-up floor": 16.9,
+     "new writes": 16.5
     },
     "origins": {
-     "Claude's words": 46.7,
-     "result: tool search": 17.7,
-     "start-up floor": 17.6,
-     "messages and reminders": 10.8,
-     "result: pictures": 4.0,
-     "result: other": 2.6,
+     "Claude's words": 46.5,
+     "result: tool search": 17.4,
+     "start-up floor": 16.9,
+     "messages and reminders": 11.3,
+     "result: pictures": 4.2,
+     "result: other": 3.0,
      "Claude's edits": 0.4,
      "result: page.py": 0.1,
      "result: whole-file .py read": 0.1
     },
     "named": {
-     "thinking": 17.7,
-     "start-up reading (rules, tools, first files)": 17.6,
-     "writing code": 15.3,
-     "reading kit code": 10.8,
-     "commands": 9.2,
-     "our hooks (start-up, checks after each step)": 8.1,
+     "thinking": 17.2,
+     "start-up reading (rules, tools, first files)": 16.9,
+     "writing code": 15.4,
+     "reading kit code": 10.6,
+     "commands": 9.0,
+     "our hooks (start-up, checks after each step)": 8.4,
      "small shell commands (listing, moving, copying)": 6.1,
-     "looking at pictures": 4.0,
-     "messages to Sam": 2.3,
-     "writing notes": 2.0,
-     "background-job notices": 1.8,
-     "reading notes": 0.9,
+     "looking at pictures": 4.2,
+     "messages to Sam": 2.6,
+     "writing notes": 1.9,
+     "background-job notices": 1.9,
+     "app tools (chats, files sent)": 1.0,
      "the app's notices and reminders": 0.9,
-     "renders": 0.7,
-     "app tools (chats, files sent)": 0.6,
+     "reading notes": 0.9,
+     "helper and chat prompts": 0.8,
+     "renders": 0.6,
      "running checks and tools": 0.6,
-     "helper and chat prompts": 0.5,
-     "reading chat records": 0.3,
+     "reading chat records": 0.4,
      "git and saving": 0.3,
      "start-up and handover tools": 0.1
     },
@@ -96,65 +96,65 @@
      [
       "source/world.py",
       6.6,
-      0.2423
+      0.2695
      ],
      [
       "source/coplifting_grab.py",
       1.5,
-      0.0592
+      0.0656
      ],
      [
       "/tmp/claude-0/s/689258986436/scratchpad/sheet-0.jpg",
       1.6,
-      0.0543
+      0.0609
      ],
      [
       "/tmp/claude-0/s/689258986436/scratchpad/look1.jpg",
       1.6,
-      0.0531
+      0.0597
      ],
      [
       "/tmp/claude-0/s/689258986436/scratchpad/look2.jpg",
       1.6,
-      0.0488
+      0.0554
      ],
      [
       "source/data/world/coplifting/4.80-19.50/report.txt",
       1.1,
-      0.0425
+      0.0469
      ],
      [
       "guides/job-packs.md",
       1.0,
-      0.0417
+      0.0458
      ],
      [
       "source/places_shop.py",
       1.2,
-      0.0386
+      0.0435
      ],
      [
       "source/kittests_body.py",
       0.8,
-      0.0299
+      0.033
      ],
      [
       "source/data/world/coplifting/57.80-64.40/report.txt",
       0.5,
-      0.0177
+      0.0196
      ],
      [
       "source/data/world/coplifting/44.40-51.00/report.txt",
       0.5,
-      0.0177
+      0.0196
      ],
      [
       "source/clipcheck.py",
       0.2,
-      0.0056
+      0.0063
      ]
     ],
-    "base_pct": 14.3
+    "base_pct": 14.0
    }
   },
   {
