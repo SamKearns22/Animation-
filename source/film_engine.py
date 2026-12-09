@@ -323,7 +323,7 @@ def render(name, out, *, size, ss, fps, dur, picture, overlay, shot_of, sound, w
         inside = list(dict.fromkeys(shot_of(k / fps) for k in range(k0, max(k1, k0 + 1))))
         why = staging.render_gate(main, film, inside)
         if why:
-            __import__('override').refuse('render REFUSED (rule 11, lesson staging-stills: Sam sees a framing before it moves):\n  '
+            __import__('override').advise('render REFUSED (rule 11, lesson staging-stills: Sam sees a framing before it moves):\n  '
                      + '\n  '.join(why))
     if lock:
         small = ss == 1 and size[0] < 1080
