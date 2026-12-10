@@ -1977,3 +1977,59 @@ def built_in_table_from_tags():
     bad = builtin.faults()
     ok = len(tags) >= 39 and len(set(rules)) == len(rules) and not bad
     return ok, f'{len(tags)} tags, {len(set(rules))} different rules; faults: {bad[:2] or "none"}'
+
+
+@test
+def likeness_pass_noted_and_advised():
+    """Sam, 10 Dec (R20): a famous head's likeness check is on record; the cast sheet advises when a person with photos
+    has none. A person whose drawing came 1st passes; one never checked, or placed 3rd, is advised."""
+    import castsheet
+    import likeness
+    import tempfile
+    d = tempfile.mkdtemp()
+    log = os.path.join(d, 'passes.tsv')
+    open(log, 'w').write('may\t0.7\t1\nblair\t0.4\t3\n')
+    ok = likeness.passed('may', log) and not likeness.passed('blair', log) and not likeness.passed('kemi', log)
+    adv = castsheet.likeness_advice('brexit-is-done', {'kemi': {}, 'may': {}, 'nobody': {}},
+                                    passed=lambda w: likeness.passed(w, log))
+    ok = ok and any('kemi' in a for a in adv) and not any('may' in a for a in adv) and not any('nobody' in a for a in adv)
+    return ok, f'advice: {adv}'
+
+
+@test
+def voice_polish_on_by_default():
+    """Sam, 10 Dec (R20): the softer voice polish and the evening of loud stretches are on for every film unless a film
+    turns them off by hand."""
+    import mossad_audio as MA
+    return MA.POLISH is True, f'POLISH is {MA.POLISH}'
+
+
+@test
+def people_must_say_woman_or_man():
+    """Sam, 10 Dec (R20): loading a film's people refuses a person with no woman or man in the body line."""
+    import people
+    import tempfile
+    d = tempfile.mkdtemp()
+    old = people.people_file
+    f = os.path.join(d, 'x-people.txt')
+    people.people_file = lambda film: f
+    try:
+        open(f, 'w').write('# ann: Ann\nbody: 1.70 m, shoulders 164, head 70 x 90\nskin: 236 190 168 | hair: none, 240 238 230\n')
+        try:
+            people.load('x')
+            got = False
+        except Exception as e:
+            got = 'woman or man' in str(e)
+    finally:
+        people.people_file = old
+    return got, 'an unmarked person is refused'
+
+
+@test
+def preflight_brief_gate_advises():
+    """Sam, 10 Dec (R20, rule 93): a blank brief or an undelivered shot board is printed as a warning; the pre-run check
+    no longer stops on it. The reasons still come from gates(); main() prints them and never adds them to the stop list."""
+    import re
+    src = open(os.path.join(HERE, 'preflight.py')).read()
+    m = re.search(r"stop = \[\]\n    for x in gates\(film, name\):.*?print\('WARNING:', x\)", src, re.S)
+    return bool(m) and 'stop = gates(film, name)' not in src, 'gates() output is printed as a warning only'

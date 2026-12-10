@@ -322,8 +322,8 @@ everything else, subtitles printed as text: proofread them now), the general aud
 stretching, frozen; actions, including elbows staying on their own side; eyelines; the title clear of everyone), and a
 contact sheet with the safe area, and the shared checks (housestyle, plan, benchmark, sets, audit with kitchecks,
 viewchecks, clipcheck, voices, hookcheck, musiccheck, linecheck, sizes, landmarks: see 'Getting it right first time').
-Fix every fault, or list a deliberate one (`FAST_OK`/`allow`/`ALLOWED`/`LINE_OK`) with its reason. It REFUSES to start
-(rule 14) while the brief checklist in the film's notes has a blank "done?" row or the notes have no "Composition sheet
+Fix every fault, or list a deliberate one (`FAST_OK`/`allow`/`ALLOWED`/`LINE_OK`) with its reason. It ADVISES (rule 14; never refuses, rule 93, 10 Dec)
+when the brief checklist in the film's notes has a blank "done?" row or the notes have no "Composition sheet
 sent: DATE, FILE" line, and fails a shot missing anyone in `SHOT_CAST`. It prints a short summary; every fault goes to
 `OUT_DIR/NAME-preflight.txt` (rule 19). Every `--small` or `--span` render has the film time and shot in its top-left
 corner (rule 29).

@@ -26,3 +26,8 @@ part of the kit, not rules to read ("Right first time").
 4. Rule 14: the pre-run check's refusal to run until the brief is filled in and the shot board is delivered becomes advice only (rule 93); say so in the rulebook's tool-list line and its history.
 5. Add the saved example for rule 102 to source/rule_proofs.json from Sam's own words (notes/ledger/sam, rule-history "Rule 102"), so the saved-example test passes.
 - Next (Opus, medium; chain after the room tone chat has pushed: fetch and merge the main line first): do 1, 3 (nothing), 4, 5; then price 2 as three plain proposals sent to Sam as one numbered Y/N message. Each automatic one: the old row leaves the rulebook, a BUILT-IN tag goes beside the code (`builtin.py`), a test is named.
+
+## Chat 3 (10 Dec): done
+- Done: rules 49, S12, S11 built in (tags, kittests); rule 14 refusal now advice only; rule 102 saved example added; room tone (S3) left to the other chat.
+- Sent to Sam: three priced proposals (hair ~1.5%, beards ~1%, eye-lines ~1% of a week, estimates). Waiting on Y/N each. No building until Y.
+- Open: rule_proofs_gate fails on an earlier rule ("No contact sheets", CLAUDE.md) with no proof entry: not mine, not fixed. Row S3 still in the rulebook until the room tone chat pushes.
