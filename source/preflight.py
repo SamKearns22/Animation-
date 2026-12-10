@@ -279,7 +279,7 @@ def notes_path(film, name):
     return old if not os.path.exists(path) and os.path.exists(old) else path
 
 
-# BUILT-IN 14 | Planning cannot be skipped: no blank brief answers, every shot names who is in it. Today the pre-run check still REFUSES to run until the brief is filled in and the shot board is delivered, which clashes with rule 93 (flagged to Sam, 9 Dec). | test: none named
+# BUILT-IN 14 | Planning cannot be skipped: no blank brief answers, every shot names who is in it. The pre-run check only ADVISES when the brief is not filled in or the shot board is not delivered; it no longer refuses (rule 93, Sam's Y, 10 Dec). | test: preflight_brief_gate_advises
 def gates(film, name):
     """Rule 14: what stops pre-flight before it starts: a blank row in the brief checklist, rule 11's shot board
     (rough.board_gate); rule 75: no Hook Text plan (HOOK and KEEP_CLEAR). Returns the reasons (empty: go)."""
@@ -550,7 +550,9 @@ def main():
     skipped = [c for c, on in runs.items() if not on]
     if skipped:
         print('skipped (the film has no ' + ', '.join(k for k in KINDS if k not in has) + '; HAS): ' + '; '.join(skipped))
-    stop = gates(film, name)   # rule 14: refuse while the brief or the sheet is not done
+    stop = []
+    for x in gates(film, name):   # rule 14, advice only (rule 93, Sam 10 Dec): the brief or the sheet not done is said, never a stop
+        print('WARNING:', x)
     import waivers                              # rule 13: every exception has a written reason in the notes
     wf, wlist = waivers.gate_faults(film)
     print(f'exceptions: {len(wlist)}' + (' (every one in the report file)' if wlist else ''))

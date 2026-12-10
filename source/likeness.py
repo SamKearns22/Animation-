@@ -81,6 +81,7 @@ import numpy as np                                    # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont   # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 MODELS = os.path.join(HERE, 'models')
 SANS = os.path.join(HERE, 'fonts', 'DejaVuSans-Bold.ttf')
 SANS_R = SANS
@@ -881,6 +882,7 @@ def check(photo, ours, out, face=None, ours_face=None, others=(), bias=None):
         lines.append(('(no average-face twin of this drawing: the style\'s own pull is NOT taken away; read with care)',
                       (150, 110, 0)))
     score = None
+    pos = None
     if B is None:
         lines.append(('The face finder cannot see a face in our drawing at all.', (180, 0, 0)))
         lines.append(('That alone is a warning: eyes, nose and mouth may be too small or too far from a face\'s layout.',
@@ -972,7 +974,31 @@ def check(photo, ours, out, face=None, ours_face=None, others=(), bias=None):
     print(out)
     for t, _ in lines:
         print(' ', t)
+    _record_pass(A.get('name') or os.path.basename(photo), score, pos)
     return score
+
+
+# BUILT-IN 49 | Every famous head's likeness check is written down when it is run, so the cast sheet can advise when a head has none. | test: likeness_pass_noted_and_advised
+PASSES = os.path.join(ROOT, 'notes', 'logs', 'likeness-passes.tsv')
+
+
+def _record_pass(name, score, pos):
+    """One line per run of `check`: who, score, place in the line-up (1 = the right person)."""
+    try:
+        os.makedirs(os.path.dirname(PASSES), exist_ok=True)
+        with open(PASSES, 'a') as fh:
+            fh.write(f"{str(name).lower().replace(' ', '-')}\t{score}\t{pos if pos else '-'}\n")
+    except OSError:
+        pass
+
+
+def passed(who, path=None):
+    """True when `check` has been run for this person and the drawing came 1st in the line-up."""
+    p = path or PASSES
+    if not os.path.exists(p):
+        return False
+    w = who.lower().replace(' ', '-')
+    return any(ln.split('\t')[0] in (w,) and ln.rstrip('\n').split('\t')[2:3] == ['1'] for ln in open(p))
 
 
 # --------------------------------------------------------------------------------------------------------- main

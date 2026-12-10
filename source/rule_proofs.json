@@ -1441,6 +1441,17 @@
    "example": "kittest prop_sheet_rule: 7 Dec, Coplifting: the Greggs bakes took seven rounds of Sam's notes (\"Are those the shapes of donuts?\", sausage rolls and steak bakes \"don't look like the items\"); the till, made a new kind with no photo, is refused by the kit; with a photo, the send step refuses a picture until its sheet is drawn and looked at",
    "notes": "",
    "kind_before": "none"
+  },
+  "102": {
+   "rule": "Moves by numbers: every new or complex move is worked out in numbers in the film's own solid 3D space (every target tried from every sensible spot, only what passed drawn) before anything is drawn.",
+   "anchor": "| 102 | **ASK (the film must call the tool; not yet automatic):** **Moves by numbers**",
+   "status": "partly",
+   "tests": [
+    "moves_by_numbers_plans_like_the_robber",
+    "layer_check_sees_who_is_in_front",
+    "moveplan_scan_and_plan_check"
+   ],
+   "example": "Sam, 8 Dec (Coplifting animatic 2 chat): \"The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly.\" and \"this method of animating movement needs to become a principle way of working, especially for complex shots.\" kittest moves_by_numbers_plans_like_the_robber plans the robber's grabs from the same tries (31 of 70 passed, 5 from one spot) and keeps the failure that came before: the head sank into the chest because no measure saw how a body looks. Partly: one body's own parts crossing, how a body looks, and falling or bending things are not yet seen (said to Sam plainly)."
   }
  },
  "_baseline": {
