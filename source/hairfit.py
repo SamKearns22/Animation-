@@ -448,9 +448,10 @@ EAR_HAIR = {'over the ear': (91, 0.235), 'in front of the ear': (74, 0.33), 'abo
 BARE_YAWS = (0, 45, 90, 135, 180, -45, -90, -135)
 
 
-def bare_patches(sp, yaws=BARE_YAWS):
+def bare_patches(sp, yaws=BARE_YAWS, ear=None):
     """Skin where his photos have hair (EAR_HAIR), as a viewer sees each drawn view: [(yaw, side, place)] for every
-    point that faces the camera and shows mostly skin round it (a patch a twentieth of a face across)."""
+    point that faces the camera and shows mostly skin round it (a patch a twentieth of a face across). `ear`: the
+    places to test (None: Huang's EAR_HAIR; {} for anyone else: only skin past the hair's edge is looked for)."""
     import hair3d
     keep = hair3d.seen_mask
     seen = []
@@ -496,7 +497,7 @@ def bare_patches(sp, yaws=BARE_YAWS):
                 if st[k, cv2.CC_STAT_AREA] >= 12:
                     out.append((yaw, 'our left' if st[k, 0] + st[k, 2] / 2 < a.shape[1] / 2 else 'our right',
                                 f"skin past the hair's edge ({st[k, cv2.CC_STAT_AREA]} px)"))
-            for place, (deg, v) in EAR_HAIR.items():
+            for place, (deg, v) in (EAR_HAIR if ear is None else ear).items():
                 for sgn, side in ((-1, 'his right'), (1, 'his left')):
                     x, z = f.ring(sgn * deg, v)
                     x, z = float(x), float(z)
