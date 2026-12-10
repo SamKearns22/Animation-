@@ -291,3 +291,4 @@
 {"chat": "4ad454ba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 21:36"}
 {"event": "asked-more", "sam": "Explain 3\n\nAgain, room tone shouldn't be a check we need anymore and can be deleted entirely from project.", "t": "2026-12-10 03:49"}
 {"chat": "6b3d3b6e", "event": "block", "faults": [["word", "handover"]], "t": "2026-12-10 03:50"}
+{"chat": "6e761308", "event": "block", "faults": [["word", "this"], ["label", "R20"]], "t": "2026-12-10 03:54"}
