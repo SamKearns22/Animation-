@@ -119,6 +119,14 @@ Gate (Statement One and Right first time):
   Cost aim 2-4% of a week, process. First merge claude/r19-true-sizes (not yet on the main line: in with this job,
   on Sam's one yes).
 
+## Where things stand (10 Dec, session_01U3pKR2m165QyM42i3fWWEk, Opus): R19 part 2 DONE, on the main line (Sam's Y)
+- Rules that bite next: 6 (a note given twice: this was R18's), 7 (choices vs mistakes), 102 (moves by numbers).
+- Done: touch check reads each limb's own drawn dots (shop 21 -> 0; robber's door crossing and shop-front post caught);
+  moveplan.rest_on the default for hands on surfaces in new moves; kittest solid_room_reads_each_limbs_dots. 1.6%.
+- Next: back to the chat that opened this job (session_01U3pKQyaCcjmgJoyikDSNrp): Coplifting resumes from there.
+- Needs Sam: nothing. Read: guides/job-packs.md "A tool job" only if the check is touched again.
+- For Claude: world.limb_dots / on_top / _limb_shows / _limb_over; _collides_solid kept for parts with no layer.
+
 ## R19 part 2 built (Sam's Y, 10 Dec; session_01U3pKR2m165QyM42i3fWWEk; on the main line only on Sam's yes)
 - Branches the start listed, not this job's and left alone: claude/friendly-wozniak-c9upu6 and claude/epic-mayer-s9x95g
   (only notes/logs/plainwords.log), claude/stoic-einstein-ubj17q (kittests_proposals, plainwords, kittest stamps:
