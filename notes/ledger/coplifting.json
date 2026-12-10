@@ -16488,6 +16488,158 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-10",
+   "chat": "a06406d9",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.07,
+   "src": "estimate",
+   "sid": "session_01U3pKQydrso93yMQvt1iaNF",
+   "steps": 10,
+   "hist_k": 50,
+   "kinds": {
+    "film-file search": 3.0,
+    "tool search": 9.5,
+    "renders": 2.1,
+    "app tools (chats, files sent)": 1.0,
+    "start-up reading": 70.7,
+    "Claude's words (thinking and writing)": 10.7,
+    "messages and reminders": 2.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 5,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.2685,
+    "total": 0.2685,
+    "floor_k": 41,
+    "blocks": {
+     "start-up floor": 75.8,
+     "new writes": 13.3,
+     "Claude's words": 9.0,
+     "carried history": 1.9
+    },
+    "origins": {
+     "start-up floor": 75.8,
+     "Claude's words": 11.5,
+     "result: tool search": 6.4,
+     "messages and reminders": 3.1,
+     "result: renders": 1.4,
+     "result: film-file search": 0.9,
+     "result: other": 0.9
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 75.8,
+     "commands": 8.4,
+     "start-up and handover tools": 5.6,
+     "our hooks (start-up, checks after each step)": 3.0,
+     "renders": 2.4,
+     "thinking": 2.1,
+     "messages to Sam": 1.0,
+     "app tools (chats, files sent)": 0.9,
+     "small shell commands (listing, moving, copying)": 0.4,
+     "git and saving": 0.4,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": 3,
+    "work_pct": 0.05,
+    "reads": [],
+    "base_pct": 13.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 2
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 4
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git branch --show-current && git push --dry-run origin HEAD 2>&1 | tail -3; pyth",
+      "",
+      8814
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git status | head -3; git branch -a | head; git push --dry-run origin HEAD:refs/",
+      "",
+      569
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git checkout -q --detach && git log --oneline -1; git rev-parse origin/claude/cr",
+      "",
+      126
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git reflog | head -5; git merge-base --is-ancestor HEAD origin/claude/create-cla",
+      "",
+      367
+     ],
+     [
+      5,
+      "film",
+      "before show",
+      "guides/job-packs.md source/coplifting.py",
+      "final\\|--small\\|def main\\|argv",
+      "",
+      1838
+     ],
+     [
+      6,
+      "film",
+      "before show",
+      "source/coplifting.py source/data/coplifting-animatic6-clean.mp4",
+      "ls animations | grep -i coplift; (time python3 source/coplifting.py final source",
+      "",
+      267
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "sleep 240; tail -5 /tmp/claude-0/s/033054088185/scratchpad/render.log; ls /home/",
+      "",
+      393
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
