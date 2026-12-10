@@ -1977,3 +1977,18 @@ def built_in_table_from_tags():
     bad = builtin.faults()
     ok = len(tags) >= 39 and len(set(rules)) == len(rules) and not bad
     return ok, f'{len(tags)} tags, {len(set(rules))} different rules; faults: {bad[:2] or "none"}'
+
+
+@test
+def newest_next_line_counts():
+    """Sam, 10 Dec (two Opus chats opened on a notes file whose first Next line still said Sonnet; each opened a chat
+    of its own, about 91 cents wasted): the NEWEST Next line names the model everywhere, and more than one is flagged."""
+    import tempfile
+    import handover as H
+    d = tempfile.mkdtemp()
+    f = os.path.join(d, 'n.md')
+    open(f, 'w').write('- Next (Sonnet, medium): old\n\n## Sam, 10 Dec\n- Next (Opus, medium; a fix): newer\n')
+    got = H.next_model('x', f)
+    flagged = [m for m in H.model_faults('x', f) if m.startswith('NEXT:')]
+    ok = got == 'opus' and len(flagged) == 1
+    return ok, f'model read: {got}; flagged: {len(flagged)}'
