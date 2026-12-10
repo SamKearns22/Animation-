@@ -1174,6 +1174,116 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-10",
+   "chat": "2defe685",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.06,
+   "src": "estimate",
+   "sid": "session_01U3pKR2R7kE9ZBFLWi3RtNb",
+   "steps": 6,
+   "hist_k": 45,
+   "kinds": {
+    "tool search": 11.2,
+    "git and saving": 2.5,
+    "app tools (chats, files sent)": 7.1,
+    "start-up reading": 57.0,
+    "Claude's words (thinking and writing)": 18.9,
+    "messages and reminders": 3.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 3,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 2
+   },
+   "split": {
+    "usd": 0.2264,
+    "total": 0.2264,
+    "floor_k": 41,
+    "blocks": {
+     "start-up floor": 67.6,
+     "Claude's words": 17.1,
+     "new writes": 14.3,
+     "carried history": 1.0
+    },
+    "origins": {
+     "start-up floor": 67.6,
+     "Claude's words": 22.4,
+     "result: tool search": 4.6,
+     "messages and reminders": 3.8,
+     "result: other": 1.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 67.6,
+     "commands": 9.0,
+     "helper and chat prompts": 8.5,
+     "start-up and handover tools": 4.6,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "messages to Sam": 2.6,
+     "thinking": 2.3,
+     "app tools (chats, files sent)": 1.5
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [],
+    "base_pct": 16.6
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "shared:plainwords.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      4283
+     ],
+     [
+      3,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "printf '%s\\n' \"This chat opened on a bigger, dearer model than the job was plann",
+      "",
+      196
+     ],
+     [
+      4,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "printf '%s\\n' \"I opened on a bigger, dearer model than the job was planned for, ",
+      "",
+      16
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
