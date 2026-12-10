@@ -52,7 +52,7 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 ## Working with Sam: the checks (the rules are word for word in the next section)
 | CLAUDE.md section | Rules (old numbers) | Check |
 |---|---|---|
-| Messages to me | M1, M2, M3, M4, M5, M7, P5, P16, P17; never "your chats are long"; back-end proposals in fixed fields | `propose.py` (fields, `plain`, `reader` as advice, `blocks`); `plainwords.py`; kittests `plain_check_fields`, `plain_words_one_resend`, `plain_words_film_title`, `never_blame_long_chats`; the rest by hand |
+| Messages to me | M1, M2, M3, M4, M5, M7, P5, P16, P17; never "your chats are long"; back-end proposals in fixed fields | `propose.py` (fields, `plain`, `reader` as advice, `blocks`); kittest `plain_check_fields`; the rest by hand |
 | Asking me before you go on | P2, P3 (rule 14: the pre-run check only ADVISES when the brief is not filled in or the shot board is not delivered, rule 93, 10 Dec), P4, P7 | by hand; `preflight.cast_faults`; `preflight.gates` (advice); `finish.py` on the animatic's clean render |
 | Rules are permanent | P1; the proposal route | `propose.py hook`; `propose.py review` at film end; handover search |
 | Models and chats | 31, P14, P10, P8 (rule 74), P9 (rule 19); chats open the next chat | by hand; models: handover.py (start and end) |
@@ -96,7 +96,7 @@ time ... it does not stop notes occurring and hours are wasted on tests that are
    a numbered question to Sam, never a guess.
 
 ### Working with me
-Read this again before every message that asks me to decide something. (Sam, 19 Nov. If this isn't followed, the next step is a checker that sends a message back: notes/proposals/plain-check.md, option 1.) **Checked on every message (Sam, 26 Nov).** A checker reads every message before it reaches me and sends it back to be rewritten if it breaks this; every "I don't understand" or "explain" from me saves that message as a new example and its words go on the checker's list. The model is the 26 Nov explanation of the failing tests: "We have small automatic tests that make sure an old mistake you once spotted hasn't come back..." (examples: notes/learn/plain-words/; the checker: built in R8 chat 2, notes/check-audit.md.) The checker is `source/plainwords.py`, run on every reply (kittest `plain_words_every_message`).
+Read this again before every message that asks me to decide something. (Sam, 19 Nov. If this isn't followed, the next step is a checker that sends a message back: notes/proposals/plain-check.md, option 1.) **No checker (Sam, 10 Dec): every plain-words check was deleted; CLAUDE.md "Speaking to Sam" holds what he wants, and the message must be right first time.**
 
 ### Messages to me
 - **Back-end proposals are explained plainly.** Anything I propose that you can't see (a
@@ -105,8 +105,7 @@ Read this again before every message that asks me to decide something. (Sam, 19 
 - **Never tell me my chats are long (Sam, 26 Nov, permanent):** "You built a chat handover tool to save usage. You
   confirmed today that it is working as intended. Stop telling me chats are long unless you are admitting that your
   own tool is broken." Chat length is never given as a cause of cost or a reason for anything; if it matters, say
-  plainly that the handover tool failed, what broke and the fix (checked: the plain-words check stops it; kittest
-  `never_blame_long_chats`).
+  plainly that the handover tool failed, what broke and the fix.
 - **No contact sheets in film-making practice (Sam, 7 Dec, permanent):** "'Contact sheet' a useless tool for me
   Personally as I need to see it in motion to make any judgement, delete from standard filmmaking practice." And,
   correcting my first reading: "Not what I said. Sometimes images are useful. The contact sheet you sent was not and I
@@ -180,7 +179,7 @@ _For clips, animatics and finals:_
   clean render); a check sheet, when I ask for one, shows the Hook Text frame.
 - **The Hook Text is mine (Sam, 27 Nov):** "You never need to suggest hook texts to me. Leave that blank until I
   provide it." Never offer a wording; if none is given by the first animatic, ask for it (checked: the plain-words
-  check stops a suggested one; kittest `hook_text_never_suggested`).
+  check stops a suggested one).
 - **Frame-by-frame line checks only when I ask (Sam, 26 Nov):** "please no longer do this automatically. Please suggest
   when you think it's needed." Suggest one in a line when it's needed; run it only on my word.
 - **Checks are advised, not automatic (Sam, 26 Nov):** "sometimes I just need an animatic or a clip to see how

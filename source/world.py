@@ -41,7 +41,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-TOL = 0.015            # m: a part passing into a panel by less is a touch (a hand resting on a counter)
+TOL = 0.005            # m: a part passing into a panel by less is a touch: skin meeting a surface (R19: the parts are
+#                        their true drawn sizes, a hand its real thickness, so 0.5 cm; 1.5 cm before, for rough sizes)
 FLOOR = 0.06           # m: level panels this low are floors and ground: feet stand on them
 EYES = 70.0            # degrees: a face turned further than this from a hand reaching out is not looking at it (chat 14:
 #                        50 flagged his door push, a hand out at his side; taking a thing is held to EYES_TAKE)
@@ -86,6 +87,26 @@ class _World:
 
 
 # ---------------------------------------------------------------------------------------------- recording
+def _build_solids(r):
+    """Each person's solids from what the tap kept (clipcheck.person_solids at the true sizes, truesize.py), once the
+    frame is drawn."""
+    import clipcheck as C
+    for P in r.people.values():
+        args = P.get('solids')
+        if not isinstance(args, tuple):
+            continue
+        who, j, cx, cd, yaw, sp, unit = args
+        keep = C.U
+        C.U = unit
+        try:
+            P['solids'] = C.person_solids(who, j, cx, cd, yaw, sp)
+        except Exception as e:
+            P['solids'] = []
+            r.blind.append((f'{who} (body)', f'{type(e).__name__}: {e}'))
+        finally:
+            C.U = keep
+
+
 def _poly3(orig):
     def poly3(self, pts, near=0.08):
         r = REC[0]
@@ -95,8 +116,10 @@ def _poly3(orig):
                 for x, z, d in pts:
                     cx, cd = self.cam_xd(x, d)
                     q.append((cx, z, cd))
+                ps = sys.modules.get('places_shop')
                 pl = dict(owner=self.it.get('name') or self.it['kind'], kind=self.it['kind'],
-                          pts=np.array(q, float), glass=r.glass > 0, drawn=False, opaque=False)
+                          pts=np.array(q, float), glass=r.glass > 0, drawn=False, opaque=False,
+                          hole=bool(ps is not None and getattr(ps, 'HOLE', [0])[0] > 0))
                 r.plates.append(pl)
             except Exception:
                 pl = None
@@ -236,20 +259,20 @@ def _tap_world(r, stage, img, kw):
         s = kw['s'] * z
         sole = (kw['y'] + 928.0 * kw['s'] - cam.cy) * z + 960.0
         up, hz, lens, cen = float(c['up']), float(c['horizon']), float(c['lens']), float(c.get('centre', 540.0))
-        if sole - hz > 4.0 and not j.get('seated'):
-            cd = up * lens / (sole - hz)                  # the soles on the floor: depth from where they meet it
-        else:
-            import views as V
-            cd = lens * V.M_PER_UNIT * float(sp.get('height', 1.75)) / 1.75 / s
+        import views as V
+        by_size = lens * V.M_PER_UNIT * float(sp.get('height', 1.75)) / 1.75 / s   # depth from the drawn size
+        by_feet = up * lens / (sole - hz) if sole - hz > 4.0 and not j.get('seated') else None
+        cd = by_feet if by_feet is not None else by_size  # the soles on the floor: depth from where they meet it
         cx = (sx - cen) * cd / lens
+        staged = sp.get('_plan_at')                       # R19 (Sam's Y, 9 Dec: one set of numbers): a film that hands
+        if staged is not None:                            # over its staging (camera metres across, away) is read as is
+            by_feet = cd if by_feet is not None else None
+            cx, cd = float(staged[0]), float(staged[1])
+            by_size = cd
         unit = s * cd / lens                              # metres per person unit, as drawn
-        import clipcheck as C
-        keep = C.U
-        C.U = unit
-        try:
-            sol = C.person_solids(who, j, cx, cd, float(kw.get('yaw') or 0.0), sp)
-        finally:
-            C.U = keep
+        sol = (who, dict(j), cx, cd, float(kw.get('yaw') or 0.0), dict(sp), unit)   # built after the frame (R19:
+        #   the true sizes draw this person once off the picture, never in the middle of drawing them)
+        r.person['slack'] = None if by_feet is None else by_feet - by_size
         L = kw['L']
         wr = {}
         for sd in 'LR':
@@ -343,6 +366,7 @@ def measure(film, t):
         finally:
             rc = cover.end()
     _room_walls(r, film)
+    _build_solids(r)
     # a person drawn before the places view starts (a sizing or face-box pass off the picture) is not in the room:
     # only someone never placed in the room this frame is blind (chat 14: both officers were listed blind so)
     r.blind = sorted({(w, y) for w, y in r.blind if w not in r.people})
@@ -437,11 +461,24 @@ def _near(pl, lo, hi, pad):
 def _prep(r):
     if not getattr(r, '_prepped', False):            # a panel worked out but never drawn (a mask's outline) is not there
         r.plates = [pl for pl in r.plates if pl.get('drawn') or pl.get('glass')]
+        r.holes = [pl for pl in r.plates if pl.get('hole')]   # R19: an opening (places_shop.HOLE) is not a solid:
+        r.plates = [pl for pl in r.plates if not pl.get('hole')]   # it cuts its own piece's panels
         r._prepped = True
-    for pl in r.plates:
+    for pl in r.plates + getattr(r, 'holes', []):
         if '_bb' not in pl:
             pl['_bb'] = _bbox(pl['pts'])
             pl['_cn'] = _plane(pl['pts'])
+
+
+def _in_hole(r, pl, q, near=0.02):
+    """Is point q (on or by panel pl) inside an opening of pl's own piece (R19: an oven's doorway)?"""
+    for h in getattr(r, 'holes', ()):
+        if h['owner'] != pl['owner']:
+            continue
+        c, n = h['_cn']
+        if n is not None and abs((q - c) @ n) < near and _inside(h['pts'], n, q - n * ((q - c) @ n)):
+            return True
+    return False
 
 
 def through(r):
@@ -457,6 +494,8 @@ def through(r):
                     continue
                 c, n = pl['_cn']
                 pen = s.r - seg_poly(s.a, s.b, pl['pts'], c, n)
+                if pen > TOL and r.holes and _in_hole(r, pl, _meet(s, pl)):
+                    continue                               # reaching in through the piece's own opening
                 if pen > TOL and pen > best.get(pl['owner'], (0, None))[0]:
                     best[pl['owner']] = (pen, pl)
             for owner, (pen, pl) in best.items():
@@ -605,7 +644,7 @@ def unseen(r, frame, items, who, part, at, thing=''):
         if da * db >= 0:
             continue
         q = eye + (stop - eye) * (da / (da - db))
-        if _inside(pl['pts'], n, q):
+        if _inside(pl['pts'], n, q) and not _in_hole(r, pl, q):
             return f"behind {pl['owner']}{_what(pl)}"
     if not _shows(items, frame, who, xy) and not (entered and _shows(items, frame, entered, xy, piece=True)):
         return 'not drawn there (something else covers it)'
@@ -615,7 +654,116 @@ def unseen(r, frame, items, who, part, at, thing=''):
     return ''
 
 
+LIMB_RING = 1.5        # R19 part 2: the drawn limb's own dots looked at lie within this many limb widths of the meeting
+#                        place on screen
+LIMB_EDGE = 1          # px (layer scale): the limb's own outline dots left out (soft edges blend with what is behind)
+LIMB_HITS = 3          # ... and the thing's paint must cover at least this many of them
+LIMB_SHARE = 0.08      # ... and at least this share of them (a stray dot where the outline meets glass is no collision)
+
+
+def _limb_layers(items, who, part):
+    """R19 part 2: the layers the people kit recorded for this part, each drawn alone (cover._arm: each arm with its
+    hand is its own layer; the head its own; legs and torso the body). [] when the part has no layer of its own."""
+    side = part[-1] if part[-1:] in ('L', 'R') and part.startswith(('arm', 'forearm', 'hand')) else None
+    name = f'{who} arm{side}' if side else (f'{who} head' if part == 'head' else f'{who} body')
+    return [it for it in items if it.get('owner') == who and it.get('kind') == 'person' and it.get('name') == name
+            and 'mask' in it]
+
+
+def limb_dots(r, items, who, s, at):
+    """R19 part 2 (Sam, 9 Dec: the four touches "are all false positives"): the screen points (1080 x 1920) where the
+    drawing put this part, near the meeting place: the dots of its own layer, drawn alone, so they are known even
+    where something was painted over them later. None when the part has no layer of its own."""
+    lays = _limb_layers(items, who, s.part)
+    if not lays:
+        return None
+    c = _screen(r, at)
+    if c is None:
+        return []
+    rad = max(6.0, LIMB_RING * 2 * s.r * float(r.cam['lens']) / max(float(at[2]), 0.05))
+    out = []
+    for it in lays:
+        k, b, m = it['k'], it['box'], it['mask']
+        if LIMB_EDGE:
+            e = m.copy()
+            e[1:] &= m[:-1]; e[:-1] &= m[1:]; e[:, 1:] &= m[:, :-1]; e[:, :-1] &= m[:, 1:]
+            m = e
+        ys, xs = np.nonzero(m)
+        X, Y = (xs + b[0] + 0.5) * k, (ys + b[1] + 0.5) * k
+        near = (X - c[0]) ** 2 + (Y - c[1]) ** 2 <= rad * rad
+        out += list(zip(X[near], Y[near]))
+    if len(out) > 400:
+        out = [out[i] for i in np.linspace(0, len(out) - 1, 400).astype(int)]
+    return out
+
+
+def on_top(items, frame, xy):
+    """R19 part 2: the layer painted on top at screen point xy: the last one recorded whose own dots cover it and
+    whose colour is the frame's there (cover records layers in painting order; a body's record has the arms painted
+    after it cut out, so a far arm drawn first is under the body). None when no layer explains the dot."""
+    x, y = xy
+    if not (0 <= x < frame.shape[1] and 0 <= y < frame.shape[0]):
+        return None
+    pix = frame[int(y), int(x)].astype(int)
+    for it in reversed(items):
+        if 'mask' not in it:
+            continue
+        k, b = it['k'], it['box']
+        X, Y = int(x / k), int(y / k)
+        if b[0] <= X < b[2] and b[1] <= Y < b[3] and it['mask'][Y - b[1], X - b[0]] \
+                and np.abs(it['px'][Y - b[1], X - b[0]][:3].astype(int) - pix).max() <= 40:
+            return it
+    return None
+
+
+def _limb_shows(r, items, frame, who, s, xy):
+    """R19 part 2 (Coplifting's 7 SEEN lines, all false: an officer's dark beard matched the robber's sleeve behind
+    him; the employee's navy back matched her own forearm under it): does the part ITSELF show, not merely some paint
+    of this person's colour? Its own drawn dots round its middle (limb_dots) with its own layer on top (on_top)."""
+    dots = limb_dots(r, items, who, s, s.centre)
+    if dots is None:
+        return _shows(items, frame, who, xy)
+    own = {id(it) for it in _limb_layers(items, who, s.part)}
+    n = sum(1 for d in dots if id(on_top(items, frame, d)) in own)
+    return n >= LIMB_HITS and n >= LIMB_SHARE * len(dots)
+
+
+def _limb_over(r, items, frame, who, s, owners):
+    """R19 part 2 (Coplifting 11.5 s: the robber's arm, by the numbers behind the fridge's end post, is drawn BESIDE
+    it, not over it; 15.05 s: the employee's hand beside the tray's rim): does the picture paint the part's own dots on
+    top of the thing's own paint (both layers there, the part's on top) in at least LIMB_HITS places? None when the
+    part has no layer of its own (then the old one-dot look decides)."""
+    dots = limb_dots(r, items, who, s, s.centre)
+    if dots is None:
+        return None
+    own = {id(it) for it in _limb_layers(items, who, s.part)}
+    under = [it for it in items if it.get('owner') in owners and it.get('kind') != 'person' and 'mask' in it]
+    n = 0
+    for d in dots:
+        if id(on_top(items, frame, d)) not in own:
+            continue
+        for it in under:
+            k, b = it['k'], it['box']
+            X, Y = int(d[0] / k), int(d[1] / k)
+            if b[0] <= X < b[2] and b[1] <= Y < b[3] and it['mask'][Y - b[1], X - b[0]]:
+                n += 1
+                break
+    return n >= LIMB_HITS
+
+
 def _collides(r, frame, items, who, s, at, entered):
+    """R19 part 2: the part's own drawn dots near the meeting place (limb_dots); a collision shows where the thing's
+    paint covers enough of them (the limb vanishes into it). R18 part 2's looks round the part's solid shape stay only
+    for a part with no layer of its own: the solid is a little off the drawn limb, so its side looks landed beside the
+    drawn hand, on the glass, and listed hands resting in front of it (Coplifting's 21 lines)."""
+    dots = limb_dots(r, items, who, s, at)
+    if dots is None:
+        return _collides_solid(r, frame, items, who, s, at, entered)
+    hits = sum(1 for xy in dots if _shows(items, frame, entered, xy, piece=True) and not _shows(items, frame, who, xy))
+    return hits >= LIMB_HITS and hits >= LIMB_SHARE * len(dots)
+
+
+def _collides_solid(r, frame, items, who, s, at, entered):
     """R18 part 2 (Sam, 9 Dec: "a character moving in front of an object ... That's not the same as a clipping issue,
     whereby those two things collide"): does the PICTURE show part s going into `entered` at the meeting place `at`?
     Yes when, round that place, the thing's paint covers some of the part (the limb vanishes into it); no when the
@@ -680,7 +828,7 @@ def seen_through(r, frame, items):
                 continue
             p = s.centre
             xy = _screen(r, p)
-            if xy is None or not _shows(items, frame, who, xy):
+            if xy is None or not _limb_shows(r, items, frame, who, s, xy):
                 continue
             hit, cross = set(), []
             for pl in r.plates:
@@ -703,12 +851,14 @@ def seen_through(r, frame, items):
                 lo_, hi_ = pl['_bb']
                 if max(hi_[0] - lo_[0], hi_[2] - lo_[2]) < 2 * s.r * SEEN_SMALL and hi_[1] - lo_[1] < 2 * s.r * SEEN_SMALL:
                     continue                               # R18: a tray lip or a button cannot hide a hand
-                if _inside(pl['pts'], n, eye + (p - eye) * u):
+                if _inside(pl['pts'], n, eye + (p - eye) * u) and not _in_hole(r, pl, eye + (p - eye) * u):
                     hit.add(pl['owner'])
                     cross.append(pl)
             # the paint of ANY solid thing between him and the lens there explains the dot (a dark hoodie behind a
             # dark door frame: the eye sees the frame, not him; Coplifting chat 15: two posts stood in front of the
             # robber outside, and the dot was the OTHER post's paint, so only asking the one tested was fooled)
+            if cross and _limb_over(r, items, frame, who, s, {q['owner'] for q in cross}) is False:
+                continue                                   # R19 part 2: the picture shows the part beside it, not over it
             if cross and not any(_shows(items, frame, o, xy, piece=True) for o in {q['owner'] for q in cross}):
                 out += [(who, s.part, pl['owner'] + _what(pl), xy) for pl in {q['owner']: q for q in cross}.values()]
     return out
@@ -992,6 +1142,7 @@ def _frame(args):
     res['snap'] = snapshot(r, fr, items)
     if r.people:
         ran['THROUGH'] = ran['SEEN'] = 1
+        res['slack'] = {w: P['slack'] for w, P in r.people.items() if P.get('slack') is not None}
         for who, part, thing, pen, at in through(r):
             if who in r.people and unseen(r, fr, items, who, part, at, thing):
                 res['hidden'] = res.get('hidden', 0) + 1       # R18: a touch the viewer cannot see is not listed
@@ -1034,8 +1185,11 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     ran = {c: 0 for c in CHECKS}
     blind, snaps = set(), {}
     hidden = 0
+    slack = {}
     for q in res:
         hidden += q.get('hidden', 0)
+        for w, v in q.get('slack', {}).items():
+            slack.setdefault(w, []).append(v)
         blind |= {tuple(b) for b in q['blind']}
         for c in CHECKS:
             rows[c] += q['rows'][c]
@@ -1109,6 +1263,10 @@ def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
             ran_lines.append(f'{chk}: DID NOT RUN ({why})')
     for who, why in sorted(blind):
         ran_lines.append(f'BLIND: {who} could not be placed in the room ({why})')
+    for who, v in sorted(slack.items()):                # R19: where each stands, by the feet and by the drawn size
+        v = np.abs(v)
+        ran_lines.append(f'DEPTH: {who} placed by the feet (or the staging); the other agrees within {np.median(v) * 100:.0f} cm '
+                         f'(worst {v.max() * 100:.0f} cm, {len(v)} frames)')
     if out:
         os.makedirs(out, exist_ok=True)
         for f in os.listdir(out):

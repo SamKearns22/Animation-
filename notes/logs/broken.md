@@ -11,3 +11,4 @@
   - named 2026-11-23 13:51 | saver | chain A chat 5: the 20 Nov 03:29 miss is the one one-route-kit chat 4 named: Sam's words are saved in notes/ledger/sam/vqz9upsk.md
   - named 2026-11-23 21:50 | override.py prompt | brexit chat 3: seen running in this chat (its mark is fresh: the hook line and hookran mark work); the 11:09 flag came from a chat started by a system message, which fires no UserPromptSubmit
   - named 2026-11-24 00:16 | notrun | brexit chat 7: again a chat started by a system message (no typed prompt, so no UserPromptSubmit fires); brexit chat 3 saw the hook running with a fresh mark (named 23 Nov 21:50 under the wrong id, so this line stayed)
+- 2026-12-10 04:25 | notrun:6e279bd6 | propose.py hook is switched on (Stop) but has never been seen running here: check its hook line and that it leaves its mark (source/hookran.py)

@@ -1,3 +1,13 @@
+# Speaking to Sam (Sam, 10 Dec; replaces every plain-words check, which are all deleted)
+**Get it right the first time, in one message. No checker reads it afterwards, so none will send it back.**
+- Write for someone who has never seen the project: say what each thing is and what it does for the film, in everyday
+  words. No file names, labels, codes or jargon.
+- Say only what matters, about 10 lines. If you need something, the first line says what ("Need: Y or N for the animatic").
+- One line per note; anything taken away or added gets its own "Lost: …" / "Added: …" line.
+- Questions are numbered, each answered by a number or Y/N, your pick first; every open decision in one message.
+- Say where a finished file is, and send it in the chat (I only have an iPhone and this app).
+- Never tell me chats are long. Never suggest a Hook Text.
+
 # Statement One: top quality, within 15% of a week (Sam, 22 Nov)
 
 **Every film aims at the quality Sam's notes and the rulebook ask for, and costs no more than 15% of a week's
@@ -36,8 +46,6 @@ and drawing, not to catch it afterwards. In short (the full seven points are in 
    a tool. Unsure which: ask Sam.
 
 # Working with me
-
-**Plain words, always.** Every message to me is in plain words. Any technical word is explained where it appears, or replaced by a simpler one. I can't follow code names, file names or jargon. **Checked on every message (Sam, 26 Nov).** Every message to me is written for someone who has never seen the project: each thing I'm asked about says what it is and what it does for the film, in everyday words. No file names, labels or codes (like "A1" or "Q2"), and no project words, unless the same sentence explains them in everyday words.
 
 **Make choices for me**:
 pick what's best, do it, say briefly what and why. **Always say where the finished file is** and how to open it. I
