@@ -1160,6 +1160,82 @@
 - 167: `_faults` 
 - 201: `main` 
 
+## castjudge.py (97 lines)
+- 1: (the file) The blind judge's outline sheet for ANY film's cast (Patriots 5 chat 6; generalised from notes/learn/kemi-build/judge.py so every film gets it): each person headless, black, front / 3/4 / back / seated 3/4, shuffled, numbered, about 300 px tall (phone size). The key goes to notes/judge/FILM-key.json; the judges' answers go to notes/judge/FILM-cast.json (castsheet.judge_faults reads it). python3 source/castjudge.py FILM OUT.jpg [who ...] python3 source/castjudge.py record FILM SHEET ANSWERS.json (ANSWERS: {"A": [{"n","said","conf","why"}], ...})
+- 14: HERE (data)
+- 15: ROOT (data)
+- 17: VIEWS (data)
+- 20: `sheet` 
+- 70: `record` Middle verdict of the judges per figure (by confidence signed by sex: man +, woman -), as castsheet reads.
+
+## castsheet.py (1142 lines)
+- 1: (the file) castsheet (Open Wounds chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool (chat 1 cut crops of the people sheet by hand and cut the three-quarter figures in half: n1 "these side images appear cut off?"), and the FRONT | THREE-QUARTER MATCH check (n2 Blair "not the same person and haircut as presented in the straight on view"; n3 Kemi "the orange is gone from her clothes"). sheet each person a row: their reference photo, the head front and three-quarter at ONE scale, the full figure front and three-quarter at one scale. Every figure is drawn on a big tile and its own box found; a box touching the tile's edge is REFUSED (EdgeFault), never cropped (note n1). match front and three-quarter drawn at one scale; each colour the front shows (quantised: hair, skin, jacket, sleeves, hat...) measured in both: its height (top to bottom over the figure's height) and its share of the figure. A colour whose height changes past 15%, or which loses past half its share (or is gone), is a fault: one person must read as the same person, haircut and clothes in every view. Tested on Sam's saved notes (`selftest`: the cast v1 pictures he marked must fail, and why). NOT SEEN (a gap, chat 3): LAYERING. match counts colours, never which piece lies on top, so a piece worn over the clothes drawn across the collar passes (Sam on cast v2, n6: "Kemi's orange detailing travels over her white collar"; notes/sam-notes/brexit-cast-v2/n6-*.jpg). To see it, the check would need each piece's own pixels (drawn once alone) to test that an over-piece never covers the collar or lapels. Nor does it know a build (n5: both women on the man's body): it compares a person with herself. python3 source/castsheet.py sheet FILM OUT.jpg [WHO ...] the sheet (refuses on a figure touching an edge) python3 source/castsheet.py match FILM [WHO ...] front | 3/4 faults, one line each python3 source/castsheet.py build FILM [WHO ...] woman or man in every view; each woman on HER build; no line up from the crotch (note 8) python3 source/castsheet.py selftest the checks on Sam's saved notes (n2, n3, n5, n7) (build also runs onepart.part_faults: no line inside a part, no colour touching another without its line; Right first time, limit 1, the one backup, new films only)
+- 34: HERE (data)
+- 36: ROOT (data)
+- 37: BG (data)
+- 38: LIMIT (data)
+- 41: `class EdgeFault` 
+- 46: `_setup` 
+- 60: `draw` One person at `yaw`, full figure, on a big white tile; returns (RGB array, box (x0, y0, x1, y1)).
+- 72: `box` 
+- 80: `touches` 
+- 85: `pair` Front and three-quarter at one scale: [(array, box)], refused if either touches its tile's edge.
+- 97: `palette` The front's main colours inside its box (k-means on its non-white pixels), ink left out.
+- 112: `measures` For each colour: its top and bottom as heights over the box's FOOT (the feet, or the head crop's cut line: ¦ the same place in both views; the top is no anchor, it is where the hair itself may have gone wrong), over the front's height `href` (one scale), and its share of the figure's coloured pixels.
+- 145: `compare` Faults between a front (array, box) and a three-quarter (array, box) of the same person at one scale.
+- 175: `match` 
+- 190: `_on_paper` The white tile round the figure (the white joined to the edge; never teeth or eye whites) in the paper's own ¦ colour, as the films and the hair sheets draw on it, so the paper look shows (rule S7; Huang chat 6).
+- 203: `_head` The head and shoulders: the figure's top down to 0.3 of its height (the hat, hair and collar).
+- 215: `sheet` 
+- 275: BOXES (data)
+- 278: `_refs` A reference photo per person: the people file's comment names it (`references/FILM/NAME*.jpg`).
+- 291: SELFTEST (data)
+- 292: CASES (data)
+- 300: `selftest` 
+- 347: SHAPE_VIEWS (data)
+- 348: BANDS (data)
+- 351: `_width_at` 
+- 359: `torso_shape` Chest, waist and hip widths of the person's torso in a view (body units), as the drawing makes it.
+- 370: `reads_as` 
+- 374: `front_widths` Bust, waist, hip over the outer shoulder (the arm tops: 2 (sw + 20.5)), at the measuring step's heights.
+- 383: `_measured` 
+- 390: `likeness_advice` Advice lines (never a stop, rule 93): a person with reference photos in references/FILM/ but no likeness pass.
+- 406: `build_faults` One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build ¦ is not hers (or was never measured from her photos).
+- 449: CROTCH_MAX (data)
+- 452: `crotch_line` An RGB picture of a standing figure's legs on white (feet at the bottom): the ink line running up from the ¦ crotch through the trousers, over the legs' width there (0: none). None when the legs never part.
+- 499: `crotch_faults` Every standing person front and back: the line up from the crotch (crotch_line) under CROTCH_MAX.
+- 527: TEETH_MIN (data)
+- 531: `teeth_share` The teeth's share of the open mouth in an RGB picture (None: no open mouth).
+- 549: `doubled_points` A closed curve through the same point twice in a row overshoots into a spike (Sam's note 11, chat 7: "a stray ¦ line comes off the top of his smile on the right": the grin's outline ended its top edge and began its lower edge on the same corner). The number of such points.
+- 564: R7_TEST_TROUSERS (data)
+- 565: R7_BOTTOM_SHARE (data)
+- 566: R7_EXAMPLES (data)
+- 572: R7_EXAMPLE_INK (data)
+- 577: `_near` 
+- 581: BALL_ROUND (data)
+- 584: `ball_knees` Trouser-coloured patches shut inside an ink ring and round: a knee drawn as a ball.
+- 606: `cloth` The trousers in a picture in each tone the kit draws them: their own colour, the far or under leg in shadow ¦ and a lap lit from above (views.R7_FAR, R7_LAP; R7 chat 4: the bottom under a crossed leg's shaded under leg was split off and read as no bottom).
+- 618: `no_bottom` The jacket's hem with no bottom under it: along the hem, the share of its width where the next thing below ¦ (past the hem's ink line) is the trousers; where a hand lies under the edge, the column is not judged. Returns (share, hem colour, columns). The jacket is found whole: its shaded folds count as jacket, and it is joined up across what crosses it (hands resting on the hem, a vest's stripes: R7 chat 2, 25 Nov, when the front views and Kemi's vest were read as having no bottom), so its hem is its real lowest edge in each column.
+- 699: `unmark` Sam's pen marks taken off a marked picture: each marked pixel takes the nearest unmarked one's colour.
+- 708: R7_TONE (data)
+- 711: `leg_tones` The cloth's tones in a picture: [(brightness as a share of the trousers', share of the cloth's pixels)], the ¦ main one first. Only pixels of the trousers' own hue count (chairs, ink and skin are another hue).
+- 728: `one_tone` Two legs or the lap in one flat tone (R7 judges, chat 3: "the far leg merges with the near leg: one dark ¦ mass"; front: "no visible knees"): an ink edge on dark cloth hardly shows, so overlapping legs need a second tone (the far leg in shadow) and a lap seen from the front its lit top. None, or the main tone's share.
+- 740: `seated_look` The faults a viewer would see in one seated picture (an RGB array). tones: the view shows two legs overlapping ¦ or a lap (front and three-quarter; not the side, where the far leg is hidden).
+- 759: `seated_example_faults` The seated look run on each saved example (R7_EXAMPLES): every one must be caught.
+- 772: R7_POSES (data)
+- 773: R7_YAWS (data)
+- 776: `seated_look_faults` Every cast member drawn seated (R7_POSES, from the front, three-quarter both ways and the side), each picture ¦ read as a viewer (seated_look). Only people on R7's lower body (sp['seat_r7']: every new film); force: as if on. raw: the drawing as Sam saw it (the ring knee, no bottom), to prove the look still catches it.
+- 829: `seated_faults` Every cast member seated (three-quarter both ways, the sitting kit's upright, which crosses a woman's legs): ¦ a knee drawn as a ball (an outlined ring the size of the knee at a knee point) or no bottom on the seat (the jacket's square hem meeting the seat with nothing under it). Sam, 24 Nov, Open Wounds: "No bum/circular knees" (notes/learn/seated/no-bum-circular-knees-sam.jpg). raw=True: the drawing as Sam saw it (the ring, no bottom).
+- 899: `teeth_faults` 
+- 925: JUDGE_MIN (data)
+- 926: JUDGES (data)
+- 929: JUDGE_FILES (data)
+- 933: `_same_outlines` Redraw the judge's outline sheet from the current drawing code (notes/learn/kemi-build/judge.py, its fixed ¦ shuffle) and say whether it matches the judged sheet pixel for pixel (JPEG of the same pixels: no difference).
+- 957: `_same_outlines_any` castjudge.py's outlines redrawn from the current code (its fixed shuffle, the key kept) match the judged sheet ¦ pixel for pixel: the judges' record is about this exact picture.
+- 982: `judge_faults` OFF by default (Sam, 28 Nov: "Shall we get rid of the gender check? ... I can simply check myself" - Y). The t ¦ hree fresh judges flipped Danny and officer 1 on unchanged drawings and blocked the handover. The measured check (build_faults: hip-to-waist in every view) stays. CAST_JUDGE=1 turns this look back on; castjudge.py still makes the sheet.
+- 1037: `_n5_picture` The saved n5 picture's own front figure: hip over waist of its silhouette (the head and feet left out by the ¦ tile's box: arms included, as Sam saw it), so the selftest proves its redraw is the picture's state.
+- 1053: `build_selftest` Trusted only when it catches Sam's notes 5 and 7 and passes Lucia (a woman) and Blair (a man).
+
 ## catalogue.py (550 lines)
 - 1: (the file) catalogue: the kit catalogue's thumbnail sheet (guides/kit-catalogue.md; guides/film-quality-rules.md, rule 28): every set, person, creature, prop and effect already built, drawn small on one sheet, so planning a film starts by looking at what can be reused instead of reading file names. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) draw_one() ..... Draw entry k to the file `out` (run in a process of its own). _tile() ........ sheet() ........ faults() ....... Each entry's file exists, and every file a catalogue row names (`source/...`, `story _git() ......... film_start() ... When the film's notes were first written (git), or None. _names_film() .. new_builds() ... [(kind, name)] the film built since `since` (default its start): ('file', 'source/x. unlisted() ..... The film's new builds no catalogue row names (by file path, file name or piece name) stage_faults() .. STOP lines for the handover at the end of a build stage: each new build with no cata _words() ....... _rows() ........ [(cells, words of the whole row, words of its name cell, words of its file cell)] of find() ......... The kit catalogue's rows that best match plain words: [(score, what it is, where it _say() ......... A brief line's description alone: no shot labels, no spoken lines, no notes in brack phrases() ...... The short things a brief line names, its acting and names taken out: "We are in a Br acting_only() .. True when a brief line names nothing to build: only acting, feeling, names and spoke answer() ....... What `find` prints: 'acting' for acting alone, else the best rows ([] = nothing fits lookup() ....... A brief line looked up the smart way (tool job, 2 Dec): 'acting' for a line of actin tables: HERE, FONT, TILE, ENTRIES, SECTIONS, BUILD_STAGES, GLUE, SAME, POINT, STOP, ACTING, BREAK, WEAK tables: NOTHING, CATALOGUE, PEOPLE Each entry draws itself in its own process (films patch the shared drawing code differently, so they never share one), from the kit's picture or cast sheet; a finished film's piece shows its picture saved once (source/data/catalogue-tiles/: its code is in the store); an entry that fails is a red tile saying why, never a crash. When a film's building stage ends, add its new sets, people, props and effects here AND to the catalogue's tables (one line each below: section, name, how to draw it). python3 source/catalogue.py OUT.jpg [SECTION ...] the sheet (Sets, People, Creatures, Props, Effects) python3 source/catalogue.py find "WHAT THE FILM NEEDS" the kit catalogue's best rows for those plain words (replay test 2, Sam's Y 27 Nov: a new film's chat spent 5-6 steps a famous person finding the face tool; SAME turns everyday words into the catalogue's own; kittest catalogue_find_famous_face; tool job 2 Dec: POINT, rare words count more, acting lines skipped, "nothing fits" when weak; kittest catalogue_finder_right_first, measured on source/data/catalogue-find/) lookup(LINE) / phrases(LINE) a brief line as short phrases (kitfilm's start lookups) stage_faults(FILM, STAGE) rule 28's stop at the end of a build chat (handover end; kittest catalogue_rows_before_build_ends)
 - 54: HERE (data)
@@ -2762,7 +2838,7 @@
 - 446: `_in_parallel` Right first time step 4 (Sam's list item 5, 5 Dec: "the start-of-film tests under 15 minutes", 71 then, all on ¦ one of the machine's 4 processors): the picked tests split over `jobs` runs of this file, each its own process, balanced by each test's last green time (the longest first, each to the least loaded run). Each run writes its own stamps (kitstamps.write_green holds a lock) and prints its own FAIL lines; one total line at the end.
 - 486: `main` python3 source/kittests.py [WORD] [--stale] [--names a,b] [--touching NAME] [--changed [REF]]: --touching runs ¦ the kit tests whose calls reach NAME, --changed those reaching the functions edited since HEAD (source/touch.py). WORD runs the tests whose name holds it; --stale only the tests whose files changed since their last green (source/kitstamps.py, Sam's pick 1, 25 Nov). Every green test leaves a stamp of the files it read in notes/kittest-stamps.tsv.
 
-## kittests_health.py (1937 lines)
+## kittests_health.py (1990 lines)
 - 1: (the file) kittests_health: kit tests on R14 the tool health check, rule 85, the cost fixes (17 Nov) and the cost-spike fix (27 Nov). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) tool_health_report() ........ R14 (Sam, 26 Nov: "how can I know if all essential tools are working?"): every essen limits_cut_chat39_printouts() .. R13 (Sam, 26 Nov, Open Wounds chat 39: "Why would you only partly keep to it?", rule limits_pictures_one_sheet() .. R13 (Sam, 26 Nov, Open Wounds chat 39: "Why not?" to one sheet of pictures, rule 48) tool_health_finder_head_bob() .. R14 part on R12's note: chat 39 (26 Nov 22:11, zkJd6kM8) asked the finder about note finder_reaches_whole_project() .. R16 (Sam, 29 Nov: "On the 27th I was assured the code lookup could now reach 100% of finder_use_skips_trials() ... R16 chat 5: the real-notes replay (toolhealth finder_use) said 9 of 12 on 29 Nov wit tool_health_handover_records() .. R14 part on the handover: (1) the chain's opening message for R12 (26 Nov 23:15, sav tool_health_guard_and_saving() .. R14 parts on the model guard and saving: a routine command the guides give that the cost_rows_reach_the_main_line() .. startup-fixes 1 (Sam, 16 Nov): 7 of 9 chats' cost rows sat on side branches; each ro branch_printout_lists_only_real_work() .. startup-fixes 2 (Sam, 16 Nov): chats read all ~254 branches at start; the start now notes_printout_reads_only_open_notes() .. startup-fixes 3 (Sam, 16 Nov): chats read the whole notes file at start (~3.6k token process_work_is_never_billed_to_a_film() .. Sam, 16 Nov: chat 7406486e built a startup fix but was billed to European Protests, claude_md_sentences_never_lost() .. startup fixes 4 (Sam's Y, 16 Nov): CLAUDE.md text may move only word for word (to th phone_size_poses() .......... Craft change 2 (Sam, 16 Nov): pre-flight refuses a film with people and no SHOT_MARK drawn_angle_every_film() .... C1 (front-on focus, Sam: Y to all, 19 Nov): pre-flight reads the DRAWN angle on ever focus_front_heads() ......... C2 (front-on focus, Sam: Y to all, 19 Nov): the focus setting on both front heads (f crowd_heads_hung() .......... GTA shot 4 (Sam's notes 5, 10, 14, 20 Nov): a crowd member made on the fly (crowd_pe crowds_varied() ............. Craft change 1 (Sam, 16 Nov): the sameness check: EPR's gold hats (9 of 20 hats), on shot_board_every_shot() ..... Craft-step2 learn step (craft chat 7, 17 Nov): rough.py's board draws EVERY shot of board_gate_refusals() ....... Rule 11's gate (craft chat 8, 18 Nov): the pre-flight refuses a new film until its s cost_watch_lines() .......... Rule 85 (Sam's Y, 17 Nov): amber at 250k of history, red at 370k; the warning lines model_guard_stops_routine_on_opus() .. Model guard (Sam's 1, 17 Nov): on 16 Nov the Opus fix chats spliced the animatic wit scheduled_task_guard() ...... Scheduled-task guard (Sam, 26 Nov): Open Wounds chat 17 made a scheduled task that s message_saver_keeps_typed_messages() .. Message saver (handover.py log): nothing Sam typed was saved after 16 Nov 19:02, bec finder_reminder_per_chat() .. finder-use (Sam's 1, 17 Nov): the per-day flag went silent for every chat once any c watcher_catches_last_weeks_four() .. early-warning (Sam's 1, 17 Nov): the number to beat. Last week's four silent failure finished_films_keep_their_bookmark() .. One route to the kit, Change 1 (Sam's Y, 20 Nov): every finished film has a bookmark story_post_drawn_in_saved_copy() .. One route to the kit, chat 6 (Sam, 3 Dec: a finished film can never be changed by la kittests_zero_run() ......... Replay test (27 Nov): `kittests.py --touching facehouse.age_lines` on an older copy fix_names_its_check() ....... Fix pack step 4 (Sam's Y, 27 Nov): every fixed note names the check that now catches still_from_last_render() .... Savings 1 (Sam, 27 Nov: "Why do you redraw the still rather than taking the one you finder_knows_sams_words() ... Savings 2 (Sam's go, 27 Nov): "too many wrinkles on her face, she looks older" found touch_index() ............... Cost-spike fix 1-2 (Sam's Y, 27 Nov): "what uses this, which checks rerun" is answer notes_step_counter() ........ Cost-spike fix 3 (Sam's Y, 27 Nov): a chat stuck on one note (chat 30: ~35 steps a n maps_on_big_files() ......... Cost-spike fix 5 (Sam's Y, 27 Nov): 176 of 318 code files had no MAP (rule 61 had no chain_model_lock() .......... Cost-spike fix 6 (Sam's Y, 27 Nov): the Brexit animatic chat was handed over for Son app_cost_gap() .............. Cost-spike fix 7 (Sam's Y, 27 Nov): chat 36 was estimated at $4.71 and the app said chat_cost_three() ........... Sam's Y, 2 Dec: Sam works from three Claude accounts and only the project is shared, process_numbers_rebuilt() ... Sam's Y, 2 Dec: the process breakdown's numbers (cost per film and per stage, notes, fix_pack_named() ............ Cost-spike fix 4 (Sam's Y, 27 Nov): fixing chats spent a quarter to a third of their catalogue_find_famous_face() .. Replay test 2 (Sam's Y, 27 Nov): a new film's chat spent 5-6 steps a famous person f hair_piece_fits() ........... Replay test 2 (Sam's Y, 27 Nov): Ocasio-Cortez's long straight hair has no hair piec colour_against_photo() ...... Replay test 2 (Sam's Y, 27 Nov): El-Sayed came out pale with a grey beard (the face _b_diff_colour() ............ The median colour, in picture a, of the pixels where pictures a and b differ (what o _b_beard_form() ............. How a drawn beard reads: the share of its pixels in one flat colour near the beard's beard_has_form() ............ Sam, 27 Nov (notes/learn/beard-black-shape): "the main problem with the beard is tha short_beard_solid() ......... B1 (replay test 2, Sam's Y, 27 Nov): El-Sayed's black beard was drawn as stubble wit long_hair_piece() ........... B2 (replay test 2, Sam's Y, 27 Nov): Ocasio-Cortez came out in May's bob (no piece f long_hair_one_piece() ....... B2, rule 89 hunt 1 critique (27 Nov): the long straight hair seen from behind read a cost_line_for_sam() ......... Sam's Y, 28 Nov ("look at the ledger after each Patriot 5 chat and send a short cost start_lookups_no_chance_matches() .. Sam, 28 Nov ("make sure all the cost saving fixes are working"): The Patriot 5's sta start_lookups() ............. B3 (replay test 2, Sam's Y, 27 Nov): the plan chat spent 5-6 steps a real person fin skin_whole_face() ........... B4 (replay test 2, Sam's Y, 27 Nov): El-Sayed came out pale: the face tool read his stage_steps_saved() ......... Replay test 2 (Sam's Y, 27 Nov): the 4 Nov opening's steps could not be compared (th _catalogue_cases() .......... _right_first() .............. Whether the finder's first answer for `text` is a right one (`good`: a pattern on th catalogue_finder_right_first() .. Tool job (Sam's Y, 2 Dec): the catalogue finder was good on named things but poor on catalogue_rows_before_build_ends() .. Rule 28's check (tool job, Sam's Y, 2 Dec; was "by hand"): Disgraced had 0 catalogue kit_list_every_stage() ...... Tool-health-fix 1 (Sam, 7 Dec; his first pick): 24 builds made since 25 Nov had no k saver_skips_other_chats() ... Tool-health-fix 2 (Sam, 7 Dec: "Sounds like we should fix those first"): in a week t cost_red_repeats() .......... Tool-health-fix 3 (Sam, 7 Dec): chat 1ea51afe (30 Nov) was told once at red and ran cost_row_carries_steps() .... Tool-health-fix 3 (Sam, 7 Dec): 15 chats in a week had a real-cost row and no step c health_reads_real_records() .. Tool-health-fix 4b-6 (Sam, 7 Dec): four false readings in the health check itself. ( limits_proven_live() ......... R13 (9 Dec): the limits seen working live, replayed; exit commands cut; real-use log limits_keep_faults_and_reach() .. Tool-health-fix 7 (Sam, 7 Dec): the printout limits kept the first and last lines, n Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
 - 84: `tool_health_report` R14 (Sam, 26 Nov: "how can I know if all essential tools are working?"): every essential tool is listed with a ¦ plain promise, a reach test and a real-use test; the report is one plain line per tool; the printout and picture limits (R13, not built) are listed as not built; a test that cannot run reads as broken, never as working; every reach test runs on the project as it is now without failing to run.
 - 115: `limits_cut_chat39_printouts` R13 (Sam, 26 Nov, Open Wounds chat 39: "Why would you only partly keep to it?", rule 19): chat 39 printed whol ¦ e code (the nod fix in views.py) and whole cost tables. Through the limits hook's wrapper: (1) the whole of views.py comes back as 70 + 30 lines and one 'lines cut' line naming the kept file, which holds every line; (2) Open Wounds' whole cost records the same; (3) a 100-line part (chat 39's 60-100 line code prints are UNDER the 120 line limit Sam's job set, so they pass whole: said plainly, not hidden); (4) the exit status and a cd still carry; (5) '# all' prints whole; (6) a whole read of views.py is limited to 120 lines, an explicit part is obeyed.
@@ -2828,7 +2904,11 @@
 - 1849: `limits_keep_faults_and_reach` Tool-health-fix 7 (Sam, 7 Dec): the printout limits kept the first and last lines, not the faults, and did not ¦ reach search results or outside tools. A FAIL and a Traceback in the middle of a 300-line printout are kept; a search with no cap gets one (80 lines); an outside tool's 200-line answer, plain or as one JSON line, comes back cut (live on 7 Dec: 101 lines) with the whole kept in a file; a short answer is left alone.
 - 1876: `limits_proven_live` R13 (Sam named it, 9 Dec): the limits were switched on 5 Dec but never seen running. Chat R13 saw all four liv ¦ e: `cat .claude/settings.json` (270 lines) came back as 70 + 30 lines and the 'lines cut' line; two pictures opened together, the second refused once with 'one sheet'. Replayed here, plus: a command that calls exit is cut too (it ran uncut before) with its exit status kept; each real cut and refusal goes in the live log that tool health reads for its real-use test (self-test cuts do not count).
 - 1913: `built_in_table_from_tags` Sam, 9 Dec (the sorting pass): the "Built in" table is read from the BUILT-IN tags beside the code, never type ¦ d in a second place. builtin.py must find the 39 tags of the rules that left the rulebook, each in one place, and every test a tag names must exist.
-- 1926: `newest_next_line_counts` Sam, 10 Dec (two Opus chats opened on a notes file whose first Next line still said Sonnet; each opened a chat ¦ of its own, about 91 cents wasted): the NEWEST Next line names the model everywhere, and more than one is flagged.
+- 1926: `likeness_pass_noted_and_advised` Sam, 10 Dec (R20): a famous head's likeness check is on record; the cast sheet advises when a person with phot ¦ os has none. A person whose drawing came 1st passes; one never checked, or placed 3rd, is advised.
+- 1943: `voice_polish_on_by_default` Sam, 10 Dec (R20): the softer voice polish and the evening of loud stretches are on for every film unless a fi ¦ lm turns them off by hand.
+- 1951: `people_must_say_woman_or_man` Sam, 10 Dec (R20): loading a film's people refuses a person with no woman or man in the body line.
+- 1972: `preflight_brief_gate_advises` Sam, 10 Dec (R20, rule 93): a blank brief or an undelivered shot board is printed as a warning; the pre-run ch ¦ eck no longer stops on it. The reasons still come from gates(); main() prints them and never adds them to the stop list.
+- 1979: `newest_next_line_counts` Sam, 10 Dec (two Opus chats opened on a notes file whose first Next line still said Sonnet; each opened a chat ¦ of its own, about 91 cents wasted): the NEWEST Next line names the model everywhere, and more than one is flagged.
 
 ## landmarks.py (47 lines)
 - 1: (the file) Body landmarks (Sam, 18 Oct: the skirts first started at the knee, not the waist; Jenrick came out a squat dwarf). Where the waist, hips, knees and ankles are on the people's skeleton (views.py units: y down from the neck base), drawn as guide lines across a cast sheet, and a check that clothes start and end where real ones do. A film lists its clothes in OUTFIT = {who: {'jacket hem': y, 'skirt top': y, 'skirt hem': y, 'trouser top': y, 'blouse hem': y}} (person units, as drawn) and real heights in HEIGHTS = {who: metres}; preflight.py runs faults(). landmarks.draw(d, x, y_neck, s, width) the guide lines on a cast sheet panel
@@ -3005,61 +3085,65 @@
 - 25: `light_faults` 
 - 42: `film_faults` 
 
-## likeness.py (1014 lines)
+## likeness.py (1040 lines)
 - 1: (the file) Likeness tools (after Halo No-No, 31 Oct: people did not recognise Damon in Roadster; Farage and Musk each took several passes). Measuring by eye on compare.py's guide lines was the weak step, so this measures for us. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _d() .............. _eye_w() .......... _ipd() ............ _ang() ............ Rise from a to b in degrees (y up), mirrored so both sides read the same way. _model() .......... _landmarker() ..... canonical() ....... The average face (MediaPipe's canonical model, centimetres, y up, z towards us). _detect() ......... _boxes() .......... Face boxes (x, y, w, h) from OpenCV's YuNet detector, which finds small faces in big find_faces() ...... Every face in the photo: points in the photo's pixels (x, y, depth), the expression pick_face() ....... frontal() ......... The face turned to look straight at us and scaled onto the average face (centimetres measure() ......... baseline() ........ The average real face and how much faces vary, measured on every usable face in refe is_smiling() ...... out_of_100() ...... 'wider than 93 in 100 faces' from a difference in spreads. differences() ..... Each measure against real faces, in spreads (0 = the middle of the crowd, 1 = more t build_average() ... Measure every face in references/ and refs/ (turned under 25 degrees, at least 40 pi _segmenter() ...... segment() ......... Hair, face skin and accessories round one face: a crop twice the face's size, each p big_shapes() ...... What reads first at phone size: hair (outline, volume, fringe, colour), beard, glass _own_region() ..... Only the hair touching this face's top (a neighbour's hair in the crop is dropped). describe_shapes() .. _name_col() ....... analyse() ......... Measure one person over one or more photos. push_words() ...... card() ............ _flat() ........... A photo colour made flat for the house style: a little cleaner and lighter. _dk() ............. _smooth() ......... head() ............ A front-on head in the house style (flat fills, black outlines, hands-off), drawn fr _mix() ............ _fit2d() .......... The 2D similarity (turn, scale, shift) taking src points onto dst. _outline() ........ The biggest region's outer edge, in order (a simple border walk on a coarse grid). check() ........... _opts() ........... tables: HERE, MODELS, SANS, SANS_R, URLS, OVAL, LIPS_OUT, LIPS_IN, EYE_R, EYE_L, BROW_R, BROW_L, MEASURES tables: NOTICE, _CACHE, AVERAGE, INK A face finder (MediaPipe's face mesh: 478 points on a face) reads each photo. The face is turned to face the camera and laid over an AVERAGE face (MediaPipe's own model of one); what makes a person recognisable is how they differ from that average (the caricaturist's rule: find the difference, push it further). A second model marks hair, skin, and accessories such as glasses, for the big shapes (hair outline, beard, glasses) that read first at phone size. python3 source/likeness.py average rebuild source/likeness_average.json (the average real face) from every face in references/ and refs/; run it when a film's references are filed, so the crowd grows. python3 source/likeness.py card PHOTO [PHOTO ...] OUT.jpg [--face N] [--name NAME] the face card: what is distinctive, strongest first, with how far to push each; the JSON beside it holds every measure. Several photos of one person: the measures are averaged and any that disagree are marked unsure. python3 source/likeness.py head PHOTO OUT.png [--face N] [--push 1.6] a starter head in house style drawn from the measurements, each difference pushed (1 = the photo, 1.6 = 60% further). A starting point to restyle by hand, never the finished head. Also saves OUT-average.png: the average face drawn the same way, so check can take away what the drawing style itself does. python3 source/likeness.py check PHOTO OURS.png OUT.jpg [--face N] [--ours-face N] [--others PHOTO ...] [--bias AVERAGE.png] our drawing measured the same way: every distinctive measure must go the SAME way as the photo's, and at least as far (a feature pushed the wrong way is the commonest cause of "who is that?"). Adds the phone-size strip (both faces at the sizes they appear in a vertical video) and, with --others, a line-up: our drawing must sit closer to its own person than to anyone else. --bias (or OURS-average.png beside OURS) is the average face drawn in the same style; without it, the style's own pull is left in. --face N picks a face when a photo holds several (0 = leftmost). Small faces in big photos are found by searching crops. Models live in source/models/ (downloaded at session start by .claude/hooks/setup.sh, never on GitHub).
 - 83: HERE (data)
-- 84: MODELS (data)
-- 85: SANS (data)
-- 86: SANS_R (data)
-- 87: URLS (data)
-- 95: OVAL (data)
-- 97: LIPS_OUT (data)
-- 98: LIPS_IN (data)
-- 99: EYE_R (data)
-- 100: EYE_L (data)
-- 101: BROW_R (data)
-- 102: BROW_L (data)
-- 105: `_d` 
-- 109: `_eye_w` 
-- 113: `_ipd` 
-- 118: `_ang` Rise from a to b in degrees (y up), mirrored so both sides read the same way.
-- 125: MEASURES (data)
-- 146: NOTICE (data)
-- 150: `_model` 
-- 158: _CACHE (data)
-- 161: `_landmarker` 
-- 171: `canonical` The average face (MediaPipe's canonical model, centimetres, y up, z towards us).
-- 180: `_detect` 
-- 194: `_boxes` Face boxes (x, y, w, h) from OpenCV's YuNet detector, which finds small faces in big photos; the photo is ¦ also tried enlarged so faces under 40 pixels are found.
-- 213: `find_faces` Every face in the photo: points in the photo's pixels (x, y, depth), the expression scores, the face box. ¦ The face finder only sees faces that fill a good part of the picture, so smaller ones are looked for in enlarged crops.
-- 252: `pick_face` 
-- 264: `frontal` The face turned to look straight at us and scaled onto the average face (centimetres, y up).
-- 280: `measure` 
-- 284: AVERAGE (data)
-- 287: `baseline` The average real face and how much faces vary, measured on every usable face in references/ and refs/ ¦ (`likeness.py average` rebuilds it). Smiling or talking photos are compared with smiling faces, since a grin widens the mouth and narrows the eyes. Falls back to MediaPipe's model face if the file is missing.
-- 304: `is_smiling` 
-- 309: `out_of_100` 'wider than 93 in 100 faces' from a difference in spreads.
-- 314: `differences` Each measure against real faces, in spreads (0 = the middle of the crowd, 1 = more than about 84 in 100 ¦ faces, 2 = more than about 98 in 100): + bigger, - smaller; strongest first.
-- 332: `build_average` Measure every face in references/ and refs/ (turned under 25 degrees, at least 40 pixels) and keep the ¦ middle value and spread of each measure, for straight and smiling faces, and the middle face shape.
-- 366: `_segmenter` 
-- 375: `segment` Hair, face skin and accessories round one face: a crop twice the face's size, each pixel labelled ¦ (0 background, 1 hair, 2 body skin, 3 face skin, 4 clothes, 5 accessories such as glasses).
-- 389: `big_shapes` What reads first at phone size: hair (outline, volume, fringe, colour), beard, glasses, skin colour.
-- 449: `_own_region` Only the hair touching this face's top (a neighbour's hair in the crop is dropped).
-- 465: `describe_shapes` 
-- 496: `_name_col` 
-- 507: `analyse` Measure one person over one or more photos.
-- 550: `push_words` 
-- 555: `card` 
-- 623: INK (data)
-- 626: `_flat` A photo colour made flat for the house style: a little cleaner and lighter.
-- 633: `_dk` 
-- 637: `_smooth` 
-- 643: `head` A front-on head in the house style (flat fills, black outlines, hands-off), drawn from the measured face with ¦ every difference from the average pushed `push` times: the start for a likeness head, to restyle by hand.
-- 814: `_mix` 
-- 818: `_fit2d` The 2D similarity (turn, scale, shift) taking src points onto dst.
-- 833: `_outline` The biggest region's outer edge, in order (a simple border walk on a coarse grid).
-- 862: `check` 
-- 979: `_opts` 
+- 84: ROOT (data)
+- 85: MODELS (data)
+- 86: SANS (data)
+- 87: SANS_R (data)
+- 88: URLS (data)
+- 96: OVAL (data)
+- 98: LIPS_OUT (data)
+- 99: LIPS_IN (data)
+- 100: EYE_R (data)
+- 101: EYE_L (data)
+- 102: BROW_R (data)
+- 103: BROW_L (data)
+- 106: `_d` 
+- 110: `_eye_w` 
+- 114: `_ipd` 
+- 119: `_ang` Rise from a to b in degrees (y up), mirrored so both sides read the same way.
+- 126: MEASURES (data)
+- 147: NOTICE (data)
+- 151: `_model` 
+- 159: _CACHE (data)
+- 162: `_landmarker` 
+- 172: `canonical` The average face (MediaPipe's canonical model, centimetres, y up, z towards us).
+- 181: `_detect` 
+- 195: `_boxes` Face boxes (x, y, w, h) from OpenCV's YuNet detector, which finds small faces in big photos; the photo is ¦ also tried enlarged so faces under 40 pixels are found.
+- 214: `find_faces` Every face in the photo: points in the photo's pixels (x, y, depth), the expression scores, the face box. ¦ The face finder only sees faces that fill a good part of the picture, so smaller ones are looked for in enlarged crops.
+- 253: `pick_face` 
+- 265: `frontal` The face turned to look straight at us and scaled onto the average face (centimetres, y up).
+- 281: `measure` 
+- 285: AVERAGE (data)
+- 288: `baseline` The average real face and how much faces vary, measured on every usable face in references/ and refs/ ¦ (`likeness.py average` rebuilds it). Smiling or talking photos are compared with smiling faces, since a grin widens the mouth and narrows the eyes. Falls back to MediaPipe's model face if the file is missing.
+- 305: `is_smiling` 
+- 310: `out_of_100` 'wider than 93 in 100 faces' from a difference in spreads.
+- 315: `differences` Each measure against real faces, in spreads (0 = the middle of the crowd, 1 = more than about 84 in 100 ¦ faces, 2 = more than about 98 in 100): + bigger, - smaller; strongest first.
+- 333: `build_average` Measure every face in references/ and refs/ (turned under 25 degrees, at least 40 pixels) and keep the ¦ middle value and spread of each measure, for straight and smiling faces, and the middle face shape.
+- 367: `_segmenter` 
+- 376: `segment` Hair, face skin and accessories round one face: a crop twice the face's size, each pixel labelled ¦ (0 background, 1 hair, 2 body skin, 3 face skin, 4 clothes, 5 accessories such as glasses).
+- 390: `big_shapes` What reads first at phone size: hair (outline, volume, fringe, colour), beard, glasses, skin colour.
+- 450: `_own_region` Only the hair touching this face's top (a neighbour's hair in the crop is dropped).
+- 466: `describe_shapes` 
+- 497: `_name_col` 
+- 508: `analyse` Measure one person over one or more photos.
+- 551: `push_words` 
+- 556: `card` 
+- 624: INK (data)
+- 627: `_flat` A photo colour made flat for the house style: a little cleaner and lighter.
+- 634: `_dk` 
+- 638: `_smooth` 
+- 644: `head` A front-on head in the house style (flat fills, black outlines, hands-off), drawn from the measured face with ¦ every difference from the average pushed `push` times: the start for a likeness head, to restyle by hand.
+- 815: `_mix` 
+- 819: `_fit2d` The 2D similarity (turn, scale, shift) taking src points onto dst.
+- 834: `_outline` The biggest region's outer edge, in order (a simple border walk on a coarse grid).
+- 863: `check` 
+- 982: PASSES (data)
+- 985: `_record_pass` One line per run of `check`: who, score, place in the line-up (1 = the right person).
+- 995: `passed` True when `check` has been run for this person and the drawing came 1st in the line-up.
+- 1005: `_opts` 
 
 ## limbs.py (568 lines)
 - 1: (the file) limbs: the new arm and leg SHAPES for the people library (burnham.py), everything else in the look unchanged. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _lit() ......... _resample() .... _normals() ..... _inside() ...... _big() ......... A piece big enough to be the body (a torso is over 200 units tall and 80 wide); a he _smooth() ...... class _Shifted .. A camera whose picture starts at (x0, y0) of the real one: an arm drawn on its own s _who() ......... The same person's pen, even when the film makes a fresh one to redraw an arm on top, hand_body() .... The torso hands its arms its own outline (pts in the pen's units), just BEFORE drawi _trim_sliver() .. Put back what lay under an arm where it shows only as a sliver outside the body's ou fresh() ........ A new drawing of this person on this picture begins: no body handed yet (an arm draw _shade() ....... The film's shading (a dark band: hard-edged, or blurred when ink.HARD is False), kep _arm_spine() ... _fillet() ...... One outline from the collar over the shoulder and down the arm (Ad-Vanced Notice not class one_line .. `with limbs.one_line(sp):` round drawing one person: the arms take ONE_LINE when the _one_line() .... Right first time, limit 1 (4 Dec): near the shoulder the arm and the body are ONE pa _lone_bits() ... After the shoulder's rounding (_fillet): a piece of the arm's line over the body tha install() ...... Swap the people library's arms and legs for the new shapes. Returns a function that tables: NO_CREASE, HERE, INK, RIM_ON, DARK_RIM, LENS, BIG_ONLY, BODY, BEHIND, NOJOIN, KEEP_OVER, HEAD, WRIST tables: AUDIT_FRAME, ONE_LINE, ARMPIT Arms: one continuous sleeve, fuller at the shoulder and tapering to the wrist, with a real but gently rounded elbow. It comes out from behind the body's edge at the shoulder (the part over the body near the shoulder is hidden), so the body's own outline stays crisp over the join. Drawn as a solid tube, so a sharp elbow cannot fold. Legs: one smooth shape: fuller at the thigh, in at the knee, a little calf, slim at the ankle; a gentle curve through the knee. Pockets and seams drawn on a leg follow its shape. Shoes unchanged. Legs and arms are flat: no darker shadow side (Sam, 14 Nov). Nothing in any film changes: the shapes are swapped in memory while a picture or video is drawn. (Every film made from the satire template switches these on itself.) The October tryouts that drew two finished films (The Patriots 3, Cry Minister) with these limbs were moved to the store on 3 Dec 2026 (tool audit stage 2): store/source/limbs_trials.py.
@@ -3461,7 +3545,7 @@
 - 1386: `sheet` 
 - 1404: `main` 
 
-## mossad_audio.py (528 lines)
+## mossad_audio.py (529 lines)
 - 1: (the file) Mossad: cleaning and levelling Sam's recordings (source/audio/mossad-*.m4a). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) lufs() ........... Integrated loudness (ITU-R BS.1770-4, mono), in LUFS. true_peak_db() ... The highest peak, measured between the samples too (4x oversampled), in dBTP. dehum() .......... debird() ......... Bird whistles out: in each moment, any pitch between 4 and 10 kHz standing WHISTLE_D debird_low() ..... Birds at 2.4-4 kHz (Patriots 4, note 31: debird's 4 kHz floor missed Claudia's, wavy denoise() ........ Gentle spectral noise reduction, learnt from the quietest tenth of the recording. edges() .......... A short fade at the very start and end of a recording so it never clicks. gentle_level() ... Even out loud and soft words the way a studio does: the volume eases down only on st even_out() ....... Long loud stretches (an explosion, a run of shouting) eased toward the rest of the f smooth_limit() ... A last guard on the few bursts left over (at most 3 dB of them): the volume eases do master() ......... The whole film's sound: levelled gently, set to -16 LUFS (or quieter if the loudest limit_check() .... Faults for the plan checks: limiting deeper than 3 dB anywhere (it sounds like crack limit_db() ....... How hard the limiting pressed anywhere (dB): the most that `after` sits below `befor smooth_tail() .... After the last voiced sound of a piece, the hiss of its final "s" or "k" only ever d restore_tail() ... The last consonant back: where the clean-up (smooth_tail, denoise) pressed the hiss _bands() ......... (edge, hiss): the 2-5 kHz band and the 6-16 kHz band, each against the 200-1000 Hz b polish() ......... The softer voice: one smooth tone curve (warmth up, the 2-5 kHz edge and the high tr line() ........... A recording, cleaned and set to the shared line loudness. noise_floor_db() .. pauses() ......... Where the speech starts and stops: (start, end) of each stretch of talk, in seconds. speech() ......... The stretches of real speech: phrases (pauses) whose loudness reaches min_level of t split_at() ....... Split one stretch of speech in two at the quietest moment nearest `share` of the way gate() ........... Keep only the speech: each phrase from a hair before to a hair after, with short fad write_wav() ...... main() ........... tables: HERE, FILES, LINE_LUFS, MAX_CUT_DB, WHISTLE_DB, LOW_BIRDS, MASTER_LUFS, MAX_LIMIT_DB, CACHE tables: RESTORE_TAIL, POLISH, WARMTH_DB, EDGE_TARGET, EDGE_CUT, SHELF_DB, DEESS_MAX_DB Each recording is cleaned gently, then every line is set to the same loudness: - hum: a gentle high-pass below the voice (75 Hz), plus a notch on any mains hum found (50 Hz and its harmonics); - birdsong: whistles (pure tones 4-10 kHz standing far above their neighbours, found frame by frame) cut back to the level around them; a voice is never that narrow there, so it is untouched (Patriots 4, Sam, 1 Nov: birds tweeting under Claudia's first line, heard by voices.py as extra syllables); - hiss and room noise: spectral noise reduction learnt from the file's own quiet parts, limited to about 10 dB and smoothed over time and pitch, so the voice never sounds underwater or watery; - loudness: measured the broadcast way (ITU-R BS.1770, K-weighted, gated), every line set to the same level. - polish (Job D, Sam, 9 Nov: "too brash and abrasive to listen to"): a little warmth, the 2-5 kHz edge and the treble eased by how bright the take is, and the s-sounds tamed only while they hiss (see `polish`). No echo, no pitch change, no change to the timing. The voices play as recorded, only softer-edged. Usage: python3 mossad_audio.py report loudness, noise and pauses of each file, before and after python3 mossad_audio.py wavs OUT_DIR cleaned, levelled copies to listen to python3 mossad_audio.py soft NAME [NAME ...] how much edge and hiss each take has, before and after the polish
 - 60: HERE (data)
 - 61: FILES (data)
@@ -3488,22 +3572,22 @@
 - 321: CACHE (data)
 - 324: RESTORE_TAIL (data)
 - 327: `restore_tail` The last consonant back: where the clean-up (smooth_tail, denoise) pressed the hiss or burst of a final "k" or ¦ "t" down to nothing, the original is put back (cross-faded over 5 ms), then the last 0.45 s of speech has its high band (above 3 kHz) doubled, so the consonant reads on a phone speaker (Ad-Vanced Notice, Sam, 9 Nov: "the k in jerk is cut off", "the t at the end of fault").
-- 357: POLISH (data)
-- 358: WARMTH_DB (data)
-- 359: EDGE_TARGET (data)
-- 360: EDGE_CUT (data)
-- 361: SHELF_DB (data)
-- 362: DEESS_MAX_DB (data)
-- 365: `_bands` (edge, hiss): the 2-5 kHz band and the 6-16 kHz band, each against the 200-1000 Hz body, in dB.
-- 375: `polish` The softer voice: one smooth tone curve (warmth up, the 2-5 kHz edge and the high treble eased; the edge ¦ eased more on a bright take, never less than 1.5 dB), then a de-esser that turns the band above 4.5 kHz down only in the moments an "s" or "sh" hisses about as loud as the voice under it (up to 5 dB, easing in over 5 ms and out over 60 ms, so the s is softened, never lisped). Loudness is set afterwards, so the line's level is unchanged.
-- 407: `line` A recording, cleaned and set to the shared line loudness.
-- 423: `noise_floor_db` 
-- 429: `pauses` Where the speech starts and stops: (start, end) of each stretch of talk, in seconds.
-- 452: `speech` The stretches of real speech: phrases (pauses) whose loudness reaches min_level of the recording's loudest ¦ moment. Quieter stretches are handling noise, breaths or mumbling (Andrew the Hutt: a quiet second of fumbling before "Yes" was taken for the word, and the caption and mouth ran a second early).
-- 463: `split_at` Split one stretch of speech in two at the quietest moment nearest `share` of the way through (0-1).
-- 477: `gate` Keep only the speech: each phrase from a hair before to a hair after, with short fades, and true silence ¦ between (Sam's breaths and phone handling at the start, end and between phrases are gone). Andrew the Hutt.
-- 493: `write_wav` 
-- 501: `main` 
+- 358: POLISH (data)
+- 359: WARMTH_DB (data)
+- 360: EDGE_TARGET (data)
+- 361: EDGE_CUT (data)
+- 362: SHELF_DB (data)
+- 363: DEESS_MAX_DB (data)
+- 366: `_bands` (edge, hiss): the 2-5 kHz band and the 6-16 kHz band, each against the 200-1000 Hz body, in dB.
+- 376: `polish` The softer voice: one smooth tone curve (warmth up, the 2-5 kHz edge and the high treble eased; the edge ¦ eased more on a bright take, never less than 1.5 dB), then a de-esser that turns the band above 4.5 kHz down only in the moments an "s" or "sh" hisses about as loud as the voice under it (up to 5 dB, easing in over 5 ms and out over 60 ms, so the s is softened, never lisped). Loudness is set afterwards, so the line's level is unchanged.
+- 408: `line` A recording, cleaned and set to the shared line loudness.
+- 424: `noise_floor_db` 
+- 430: `pauses` Where the speech starts and stops: (start, end) of each stretch of talk, in seconds.
+- 453: `speech` The stretches of real speech: phrases (pauses) whose loudness reaches min_level of the recording's loudest ¦ moment. Quieter stretches are handling noise, breaths or mumbling (Andrew the Hutt: a quiet second of fumbling before "Yes" was taken for the word, and the caption and mouth ran a second early).
+- 464: `split_at` Split one stretch of speech in two at the quietest moment nearest `share` of the way through (0-1).
+- 478: `gate` Keep only the speech: each phrase from a hair before to a hair after, with short fades, and true silence ¦ between (Sam's breaths and phone handling at the start, end and between phrases are gone). Andrew the Hutt.
+- 494: `write_wav` 
+- 502: `main` 
 
 ## mounts.py (676 lines)
 - 1: (the file) mounts: a horse (or donkey, or pony) to ride, side-on, in the house style, with a rider on top. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _rot() ....... _ik() ........ 2D two-bone: the middle joint on the `pole` side (a direction). Returns (middle, str _ease() ...... class Frame .. Horse frame -> world: x forward, y down, ground at 0, scaled like a person (flip: fa _tube() ...... A tapering limb through the points, outlined (a hoof or a strand of tail on the same class Mount .. check() ...... Every gait sampled finely: planted hooves never slide on the ground, no leg stretche scene() ...... A field that slides past: sky, far hills (slow), grass, fence posts and tufts (at th frame() ...... picture() .... One still for the kit catalogue's sheet: the mount cantering with a rider. reel_frame() .. reel() ....... sheet() ...... Each gait across one row: n drawings through one stride (cropped to the horse). tables: HERE, M, FH, GAITS, RIDING, LEGS, COATS, KINDS, BODY, POLL, NECK_PIVOT, CENTRE, SEAT, STIRRUP, SHOULDER tables: HIP, ROOT, FRONT, HIND, HEAD_LEN, GROUND_Y, SCALE, SECTIONS python3 source/mounts.py reel OUT.mp4 the test reel: standing, walk, trot, canter, gallop, a donkey (540 x 960) python3 source/mounts.py sheet OUT.jpg key drawings of every gait on one sheet (for checking) python3 source/mounts.py check the checks on every gait (hooves planted, legs and rider in reach) In a film: m = Mount('horse') # or Mount('donkey'), Mount('horse', coat='grey') m.draw(img, cam, gx, gy, s, t, 'canter', rider=ZACK, flip=False) gx, gy: the ground point under the withers (world); s: the same scale as the people (person units). The film slides the world past at m.speed(gait, s) pixels a second (like driving: the mount stays put, the ground moves). Built from Muybridge's photographs (The Horse in Motion, 1878: Sallie Gardner, standing and at the gallop) and the standard footfall orders: walk four beats (LH LF RH RF), trot two (diagonal pairs), canter three (trailing hind, the diagonal pair, the leading fore, then a moment in the air), gallop four with the legs gathered under the belly in the air (never stretched out like a rocking horse). Everything is in person units (1 unit = 1.52 mm): a horse stands 1.6 m at the withers. Side view only (facing right, or left with flip=True).
@@ -4101,7 +4185,7 @@
 - 778: `render` 
 - 799: `main` 
 
-## people.py (1386 lines)
+## people.py (1387 lines)
 - 1: (the file) People from a description (ranking item 4; overnight chat 4, 14 Nov). A person is a short block of plain lines (about 10-15) in the film's people file, `story/FILM-people.txt`; this kit turns each block into the engine's person (views.person: every view, circle hands) and hangs the tested drawing parts (people_parts.py, lifted out of the film files) on it. A mouth, a neck, ears, brows and eye bags come by default; the cast sheet and the checks come free. No film imports this until Sam approves the kit (overnight run, answer 2). THE LANGUAGE (one fact per line, or several on a line split by ' | '; colours are 'R G B' or a word in COLOURS) # who: Their name starts a person (who: one word, used in the film's code) like: OTHER start from another person in the file, then change what follows body: 1.78 m, shoulders 156, head 66 x 96, neck 1.1, hem 500, legs 1.2 (only the height is needed) skin: olive hair: crop, 40 32 28 (crop bald side bob long curly bun pony receding none); 'streaks C': curly strands of a second colour through the first (the goth's blue in purple, Milburn note 1) face: jaw_wide +0.04, nose_long ++, size 0.86 (pushes on the average face; + is one step, ++ two: STEPS) eyes: 90 110 130 | lips: 190 122 112 | brows: 150 140 132, width 4.4, thick 0.06 beard: stubble 0.82 | beard: boxed 46 40 38 | beard: short 30 26 26 | glasses: 40 36 34 | freckles | lashes | piercings: brow, lip, nose outfit: suit navy, shirt white, tie 120 30 40 (or 'no tie'), trousers 50 50 56, sleeves .., shoes .., dress .. (suit, jumper, dress, blouse); 'open collar': the shirt open at the neck (chat 15) extras: wig, robe, officer, open shirt, crucifix, scarf, zip, flowers, crest, skirt (parts that sit on top: EXTRAS) (Milburn, 17 Nov: `hair: curly, C, big` | `beard: pencil C` | `glasses: C, thick` | extras flowers (a jumper's knitted flowers), crest (a football shirt's badge and white collar trim)) (GTA, 20 Nov: `outfit: ..., sleeves short` | extras palms (a leaf-print shirt), biker (a leather biker jacket over a white vest, gold chain), unicorn (a jumper's unicorn being sick rainbows), scoop (a fitted top's scoop neck and gold chain), headphones (over-ear, round the neck) | chat 9: `hair: crop, C, buzz` (a buzz cut), `hair: bun, C, messy` (curly hair piled in a messy high bun, curls loose by the face), `bangles` (both wrists) | `soft`: a young face, no eye bags | `hair: pony, C, loose`) (GTA characters chat, 20 Nov: `body: ..., build man|woman, arms 36 muscle` (body.FIGS: a man's taper, a woman's waist and hips; thicker, muscled arms) | `outfit: ..., shorts knee|crop, camo, fray, trainers` | extras vest (wide straps, LEONIDA print, silver chain), tank (thin straps, gold chain): sleeveless, on a skin body, bare arms) One outfit in every view (face tool chat 15): each extra and the open collar is drawn turned too (TURNED below): its front drawing wrapped round the turned body (views.WrapPen), its own back where it shows from behind (the belt, the sash, the scarf round the neck, the top's collar), a bespoke view where Sam has seen one (the open collar at three-quarter); the wig turns with the head (people_turned's 'wig'). Kittest outfit_every_view. seed: 92 (only to keep an old film's picture exactly; new people leave it out) A real person (chat 4c; people_famous.py: Brand's way, every colour from here): head: measured references/FILM/likeness/NAME-card.json, push 1.6 (the likeness card's measures) tune: jaw_wide 25.0, nose_long 5.0 | deep set (how far each measure is pushed) hair: curls, 80 62 48, light 112 90 72, grey 156 146 136 (or: knot) (long loose curls; pulled into a topknot) beard: full, moustache C, cheeks C, chin C, grain C mood NAME: brow 0.03, frown -0.01, lid 0.14, squint 0.45, mouth grin (adds to the house moods, people_famous) look of: OTHER the same person in another look (Brand's four); the film knows them by one name head: part walliams a bespoke head too much its own for lines (HEAD_PARTS; test only) A crowd (chat 4d; Blessed's press pack, 31 people from 16 lines): its lines apply to every member, and crowd: press starts it (the film asks for member i; s is the shot's seed; job what they do) hair (i+2s): short; bob; pony member i takes item (i + 2s) of the list (any fact: skin, jacket, face...) when hair bob; long: body: 1.64 m facts for the members that fit (when hair ..., when job tv; boom: ...) taller (7i+s): 0; 0.05 | seed: 600 + i | hair seed: 500 | hair colour: C | jacket: C | brows: darker hair 0.8 trousers: darker jacket 0.6 Crowds varied by default (craft change 1, 16 Nov): what a crowd's lines leave unsaid comes per member from EPR's mix (skin, haircut, build, hair colour, face, tops, trousers, shoes, a hat on some: varied() below). Its own lines: mix: paris | hats: 0.3 | count: 40 | same: top because WHY (MIXES; a hat share; the crowd's size; alike on purpose) The pooled crowd pack (crowd pool chat 1, Sam 26 Nov): every film's crowds draw from one pool of every crowd look used before (POOL_*: pool_varied below); 'mix: pool PLACE' puts an older crowd on it; pooled(i, place) is one passer-by with no people file. Kittest crowd_pool. Turned heads (chat 4d; people_turned.py): every invented face turns with its own face card, colours, haircut, beard and glasses (Blessed's press pack's way); before, the side and back were the engine's plain head. python3 source/people.py sheet FILM OUT.jpg front, side, back of everyone in the file, true heights python3 source/people.py describe FILM the film's people, as the page shows them Map: colours 55 | steps 70 | parse 81 (a crowd's lines 129, member 166) | the engine's person 324 (a real person 366; crowds 391) | install 401 (each look's head and torso 437; faults 454) | sheet 464 | lines for the page 643 | main 655
 - 69: HERE (data)
 - 71: ROOT (data)
@@ -4173,34 +4257,34 @@
 - 999: `_famous` A measured head (people_famous): the likeness card, the beard, the curls, the moods, from the lines.
 - 1015: `people_file` 
 - 1019: `_phone_look` phonelook.made for each person whose description is new or changed (drawn in another process; never a stop).
-- 1029: `load` The film's people file -> {who: engine person} (crowds apart: crowds()).
-- 1067: `crowds` The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the ¦ woman's body for crowd women, R7's seated lower body and the pooled pack.
-- 1077: NEW_FILM_KEYS (data)
-- 1083: `new_film_flags` Huang-derful note 62 (Sam, 6 Dec: "some members of the crowd and all of the Chinese dancers use an old body ¦ kit with necks and arms that aren't one flowing body ... I think this is from the earlier error where the film wasn't initially loaded with all the correct kits"). The new-film drawing switches load() stamps on a film's named people, as {key: True}; crowds() hands the same to every crowd member (crowd_person), which never had them: a crowd member's arm met the shoulder as a separate part while the named cast's flowed.
-- 1103: `crowd_person` Crowd member i as the engine's person (their own look; the film adds what they are doing).
-- 1129: `_extras` 
-- 1147: `turned` Each torso piece in the turned views (chat 15: one outfit in every view): 'back', its drawing seen from behind ¦ (None: nothing of it shows from behind); 'own', a bespoke drawing for a view, in place of the front's wrapped.
-- 1166: `pieces` The torso pieces this look wears, in the order drawn: the open collar (the outfit's), then the extras.
-- 1174: WORN_OVER (data)
-- 1177: `NEW_ONLY` Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones).
-- 1183: TURNED_ON (data)
-- 1184: FILM_TURNED (data)
-- 1185: DREW (data)
-- 1188: `kit_torso_view` views.TORSO_EXTRAS: this look's torso pieces in a turned view.
-- 1208: `_head_parts` 
-- 1218: EXTRAS (data)
-- 1221: HEAD_PARTS (data)
-- 1224: `head_faults` Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"): ¦ a crowd-pack person drawn while the pack is not installed falls back to the old default head (bald, no hard hat). One line when so; [] when the pack's own head will draw. Kittest crowd_head_installed.
-- 1237: `install` Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person).
-- 1268: `kit_head` The look's own head: a head extra (the wig), a measured or named part, or the invented front face.
-- 1277: `kit_torso` The look's torso pieces, in the order written (open collar, open shirt, crucifix, scarf...); none: the plain ¦ torso. A head that repaints the neck (braids) lays the collar again itself (neck_redrawn).
-- 1287: PRINTS (data)
-- 1290: `_draw_piece` One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept ¦ off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar.
-- 1309: `faults` Blessed's notes 5, 13, 15, 45 (a repeated note): a face on the house head draws no mouth at rest. Everyone the ¦ kit builds must be drawn by the kit's own face (or a part over it).
-- 1320: YAWS (data)
-- 1323: `sheet` Every person in the people file at five turns (front, three-quarter, side, three-quarter behind, behind) at ¦ true heights, a 1.75 m person's scale; each crowd's first `crowd` members after them.
-- 1362: `cast_sheet` The catalogue's tile: the kit's test cast (Blessed's invented people).
-- 1368: `lines` Each person's description, one page line each, for page.py (a note on a person changes these lines, not ¦ code): [(line number of the person's block, 'who (Name): their facts')].
+- 1030: `load` The film's people file -> {who: engine person} (crowds apart: crowds()).
+- 1068: `crowds` The film's crowds -> {who: description}; crowd_person(d, i, s, job) draws member i: the crowd defaults, the ¦ woman's body for crowd women, R7's seated lower body and the pooled pack.
+- 1078: NEW_FILM_KEYS (data)
+- 1084: `new_film_flags` Huang-derful note 62 (Sam, 6 Dec: "some members of the crowd and all of the Chinese dancers use an old body ¦ kit with necks and arms that aren't one flowing body ... I think this is from the earlier error where the film wasn't initially loaded with all the correct kits"). The new-film drawing switches load() stamps on a film's named people, as {key: True}; crowds() hands the same to every crowd member (crowd_person), which never had them: a crowd member's arm met the shoulder as a separate part while the named cast's flowed.
+- 1104: `crowd_person` Crowd member i as the engine's person (their own look; the film adds what they are doing).
+- 1130: `_extras` 
+- 1148: `turned` Each torso piece in the turned views (chat 15: one outfit in every view): 'back', its drawing seen from behind ¦ (None: nothing of it shows from behind); 'own', a bespoke drawing for a view, in place of the front's wrapped.
+- 1167: `pieces` The torso pieces this look wears, in the order drawn: the open collar (the outfit's), then the extras.
+- 1175: WORN_OVER (data)
+- 1178: `NEW_ONLY` Turned drawings for new films only (people.load stamps 'one_line'; BEFORE_ONE_LINE keep the old ones).
+- 1184: TURNED_ON (data)
+- 1185: FILM_TURNED (data)
+- 1186: DREW (data)
+- 1189: `kit_torso_view` views.TORSO_EXTRAS: this look's torso pieces in a turned view.
+- 1209: `_head_parts` 
+- 1219: EXTRAS (data)
+- 1222: HEAD_PARTS (data)
+- 1225: `head_faults` Sam, 26 Nov (pose-test: "these low-resolution, early film, bald practice heads ... I don't want to see them"): ¦ a crowd-pack person drawn while the pack is not installed falls back to the old default head (bald, no hard hat). One line when so; [] when the pack's own head will draw. Kittest crowd_head_installed.
+- 1238: `install` Hang each person's head and torso parts on the engine (traitors_cast's hooks, read by views.person).
+- 1269: `kit_head` The look's own head: a head extra (the wig), a measured or named part, or the invented front face.
+- 1278: `kit_torso` The look's torso pieces, in the order written (open collar, open shirt, crucifix, scarf...); none: the plain ¦ torso. A head that repaints the neck (braids) lays the collar again itself (neck_redrawn).
+- 1288: PRINTS (data)
+- 1291: `_draw_piece` One torso piece. New films (people.load stamps 'one_line'): a print (PRINTS) goes on its own layer and is kept ¦ off whatever the clothes drew on the body's cloth: shirt, collar, lapels (body.Pen.cover, people_parts.on_layer), so no print can cross a collar, whatever its coordinates (Sam on Open Wounds cast v2, n6: "Kemi's orange detailing travels over her white collar"; its first fix was in her drawing's coordinates only). Films before keep drawing it straight on. Kittest print_never_on_collar.
+- 1310: `faults` Blessed's notes 5, 13, 15, 45 (a repeated note): a face on the house head draws no mouth at rest. Everyone the ¦ kit builds must be drawn by the kit's own face (or a part over it).
+- 1321: YAWS (data)
+- 1324: `sheet` Every person in the people file at five turns (front, three-quarter, side, three-quarter behind, behind) at ¦ true heights, a 1.75 m person's scale; each crowd's first `crowd` members after them.
+- 1363: `cast_sheet` The catalogue's tile: the kit's test cast (Blessed's invented people).
+- 1369: `lines` Each person's description, one page line each, for page.py (a note on a person changes these lines, not ¦ code): [(line number of the person's block, 'who (Name): their facts')].
 
 ## people_famous.py (758 lines)
 - 1: (the file) The people kit's measured famous faces (ranking item 4; overnight chat 4c, 14 Nov). A real person's head is their likeness card's measures (likeness.py) pushed and tuned, drawn the Brand way: a full beard in three colours, long loose curls (or pulled into a topknot), deep-set eyes, the house moods. LIFTED unchanged in look from blessed_cast.py (Brand, Blessed chats 1-11); every colour, the card, the push, the tune and the moods come from the person's description lines (people.py builds sp['kit_famous']), nothing is keyed by name. Front on here; every turned view through turnhead (a Person registered per face, 'kit:WHO'). Torso extras: open shirt, crucifix, scarf, zip. Map: the house moods 26 | beard 51 | hair 108 | extras on the face 240 | turned hair 318 | the head 389 | turned head 460 | torsos 488 | install 524
@@ -4898,7 +4982,7 @@
 - 343: `_wrap` Words in lines no wider than `width` pixels (a word too long alone is cut to fit).
 - 362: `main` 
 
-## preflight.py (813 lines)
+## preflight.py (815 lines)
 - 1: (the file) Pre-flight: catch problems before the animatic, not after the final render (lesson of The Patriots 2, which took many renders because faults were found by eye, one round at a time). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) install_probes() ..... The picture checks' probes, put in before any drawing worker is started (pre-flight probe() .............. Draw one frame (draw(t)) with the probes on. Returns (the picture or None, what the _check_frame() ....... _turn_frame() ........ turn_sample() ........ Rule 38 (C1, front-on focus, 19 Nov): before the animatic, three frames of every sho picture_faults() ..... The faults from the drawing pass (recs: probe()'s records, one a frame), and who is _notes_file() ........ notes_path() ......... The film's notes; a finished film's are in notes/archive/ (2 Nov: every film before gates() .............. Rule 14: what stops pre-flight before it starts: a blank row in the brief checklist, acting_shot_faults() .. Rule 74 (Sam, 20 Nov, GTA shot 4: "no acting notes anywhere"): every shot gets actin gate_warnings() ...... Job J: by-hand rules turned into checks, printed (not yet refusing: Sam's numbers de head_life_faults() ... Rule 74 (Sam, 11 Nov: Remakes' KG and Link talked with still heads although Job K's cast_faults() ........ Rule 14 / CLAUDE.md (25 Oct): every shot has everyone the brief puts in it, on scree _sheet_tile() ........ _in_child() .......... Run fn(*args) in a forked child and return its result (a list of fault strings): wha _text_only() ......... `preflight.py NAME OUT --text` (film-quality-rules 67): after the shared checks, onl untested_waived() .... could-not-test: the COULD NOT TEST lines the notes' "## Exceptions" excuses: a row f main() ............... tables: ROOT, SAFE, KINDS, SKIP_WHY, MAX_SHOT, _FILM, _FPS, _TURNED, TURN_SAMPLES, COVER_BEFORE Works on any film module that has frame_image(t) and SHOTS [(name, start, end)], plus optionally caption_at(t) and BLACK_AT / DUR. It: 1. turns on the figure guard (every arm drawn is measured; see figure.py) and runs every module-level check, then the shared checks (housestyle: the template's style on; audit: collisions and pop-ins, from the film's scene(t), a FAULT if the film has none; clipcheck: solids, drawing order, teleports, contacts; hookcheck: the Hook Text clear of signs; musiccheck: song joins; linecheck: outlines; sizes: real sizes; landmarks: clothes against the body), each only if the film defines what it needs; 2. checks the captions: at most 700 px wide in at most 2 rows of 42 characters, on screen long enough to read (about 17 characters a second at most), never empty between pieces of one line; 3. names shots over 8 s on an info line (not a fault: Sam, 13 Nov); 4. the picture checks (every frame drawn with the probes: hands, facing, copies, mouths, turns, poses, the film's audits) run in the animatic render while it draws (rule 59, 13 Nov: one drawing pass); --pictures runs them here instead, with 5. a contact sheet (one frame a second, safe-area guides drawn on). Every list is one line per fault, grouped by check, shot and who, with its time span and count (report.group). Before any of it, it REFUSES to run (rule 14) while the film's brief checklist (notes/NAME.md, "The brief as a checklist") has a blank "done?" row, or before the shot board has reached Sam (rule 11, rough.board_gate: every shot on a delivered board, nobody missing from SHOT_CAST, the first board before the first move; films begun before 18 Nov keep the old "Composition sheet sent: DATE, FILE" line); and it fails a film whose shot is missing anyone the brief puts in it (SHOT_CAST, against the audit's roster). It prints a short summary; the full list goes to OUT_DIR/NAME-preflight.txt (rule 19). The shared kit's checks (kitchecks.py, rule 13) run here on every film: facing on the drawing pass, marks, sounds, and (inside the audit) hands on what they touch, props held, resting hands clear. handcheck.py (rule 41) probes everyone drawn, on every frame: every arm ends in a visible hand. So do viewchecks.py's (rules S7, 16-18, 20): effect shapes, readability, direction across a cut, effects hidden behind figures, and on the drawing pass every held prop turned through every view. Usage: python3 preflight.py patriots2 OUT_DIR before the animatic (~1 min; the render checks the pictures) python3 preflight.py patriots2 OUT_DIR --pictures the picture checks here too, and the contact sheet python3 preflight.py patriots2 OUT_DIR --audit list every fault, pictures included (for a finished film) python3 preflight.py patriots2 OUT_DIR --span 4 5 the picture checks on those seconds only (testing a fix) ... --faults-named the round's critique faults are named to Sam (rule 89): the animatic may go ahead
 - 72: ROOT (data)
 - 73: SAFE (data)
@@ -6791,81 +6875,6 @@
 - 35: PER_POSE (data)
 - 38: `prune` Delete the per-pose pieces (clothes and hair made for one pose, ~0.1-0.5 GB each) not used since ¦ `older_than` (a time.time()): an animation makes one for nearly every drawing, and they would fill the disk. Heads, hands and the set's shadows are kept.
 
-## castjudge.py (97 lines)
-- 1: (the file) The blind judge's outline sheet for ANY film's cast (Patriots 5 chat 6; generalised from notes/learn/kemi-build/judge.py so every film gets it): each person headless, black, front / 3/4 / back / seated 3/4, shuffled, numbered, about 300 px tall (phone size). The key goes to notes/judge/FILM-key.json; the judges' answers go to notes/judge/FILM-cast.json (castsheet.judge_faults reads it). python3 source/castjudge.py FILM OUT.jpg [who ...] python3 source/castjudge.py record FILM SHEET ANSWERS.json (ANSWERS: {"A": [{"n","said","conf","why"}], ...})
-- 14: HERE (data)
-- 15: ROOT (data)
-- 17: VIEWS (data)
-- 20: `sheet` 
-- 70: `record` Middle verdict of the judges per figure (by confidence signed by sex: man +, woman -), as castsheet reads.
-
-## castsheet.py (1123 lines)
-- 1: (the file) castsheet (Open Wounds chat 2, 23 Nov; Sam's notes on cast v1). The cast sheet Sam sees, built by a tool (chat 1 cut crops of the people sheet by hand and cut the three-quarter figures in half: n1 "these side images appear cut off?"), and the FRONT | THREE-QUARTER MATCH check (n2 Blair "not the same person and haircut as presented in the straight on view"; n3 Kemi "the orange is gone from her clothes"). sheet each person a row: their reference photo, the head front and three-quarter at ONE scale, the full figure front and three-quarter at one scale. Every figure is drawn on a big tile and its own box found; a box touching the tile's edge is REFUSED (EdgeFault), never cropped (note n1). match front and three-quarter drawn at one scale; each colour the front shows (quantised: hair, skin, jacket, sleeves, hat...) measured in both: its height (top to bottom over the figure's height) and its share of the figure. A colour whose height changes past 15%, or which loses past half its share (or is gone), is a fault: one person must read as the same person, haircut and clothes in every view. Tested on Sam's saved notes (`selftest`: the cast v1 pictures he marked must fail, and why). NOT SEEN (a gap, chat 3): LAYERING. match counts colours, never which piece lies on top, so a piece worn over the clothes drawn across the collar passes (Sam on cast v2, n6: "Kemi's orange detailing travels over her white collar"; notes/sam-notes/brexit-cast-v2/n6-*.jpg). To see it, the check would need each piece's own pixels (drawn once alone) to test that an over-piece never covers the collar or lapels. Nor does it know a build (n5: both women on the man's body): it compares a person with herself. python3 source/castsheet.py sheet FILM OUT.jpg [WHO ...] the sheet (refuses on a figure touching an edge) python3 source/castsheet.py match FILM [WHO ...] front | 3/4 faults, one line each python3 source/castsheet.py build FILM [WHO ...] woman or man in every view; each woman on HER build; no line up from the crotch (note 8) python3 source/castsheet.py selftest the checks on Sam's saved notes (n2, n3, n5, n7) (build also runs onepart.part_faults: no line inside a part, no colour touching another without its line; Right first time, limit 1, the one backup, new films only)
-- 34: HERE (data)
-- 36: ROOT (data)
-- 37: BG (data)
-- 38: LIMIT (data)
-- 41: `class EdgeFault` 
-- 46: `_setup` 
-- 60: `draw` One person at `yaw`, full figure, on a big white tile; returns (RGB array, box (x0, y0, x1, y1)).
-- 72: `box` 
-- 80: `touches` 
-- 85: `pair` Front and three-quarter at one scale: [(array, box)], refused if either touches its tile's edge.
-- 97: `palette` The front's main colours inside its box (k-means on its non-white pixels), ink left out.
-- 112: `measures` For each colour: its top and bottom as heights over the box's FOOT (the feet, or the head crop's cut line: ¦ the same place in both views; the top is no anchor, it is where the hair itself may have gone wrong), over the front's height `href` (one scale), and its share of the figure's coloured pixels.
-- 145: `compare` Faults between a front (array, box) and a three-quarter (array, box) of the same person at one scale.
-- 175: `match` 
-- 190: `_on_paper` The white tile round the figure (the white joined to the edge; never teeth or eye whites) in the paper's own ¦ colour, as the films and the hair sheets draw on it, so the paper look shows (rule S7; Huang chat 6).
-- 203: `_head` The head and shoulders: the figure's top down to 0.3 of its height (the hat, hair and collar).
-- 215: `sheet` 
-- 275: BOXES (data)
-- 278: `_refs` A reference photo per person: the people file's comment names it (`references/FILM/NAME*.jpg`).
-- 291: SELFTEST (data)
-- 292: CASES (data)
-- 300: `selftest` 
-- 347: SHAPE_VIEWS (data)
-- 348: BANDS (data)
-- 351: `_width_at` 
-- 359: `torso_shape` Chest, waist and hip widths of the person's torso in a view (body units), as the drawing makes it.
-- 370: `reads_as` 
-- 374: `front_widths` Bust, waist, hip over the outer shoulder (the arm tops: 2 (sw + 20.5)), at the measuring step's heights.
-- 383: `_measured` 
-- 389: `build_faults` One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build ¦ is not hers (or was never measured from her photos).
-- 432: CROTCH_MAX (data)
-- 435: `crotch_line` An RGB picture of a standing figure's legs on white (feet at the bottom): the ink line running up from the ¦ crotch through the trousers, over the legs' width there (0: none). None when the legs never part.
-- 482: `crotch_faults` Every standing person front and back: the line up from the crotch (crotch_line) under CROTCH_MAX.
-- 510: TEETH_MIN (data)
-- 514: `teeth_share` The teeth's share of the open mouth in an RGB picture (None: no open mouth).
-- 532: `doubled_points` A closed curve through the same point twice in a row overshoots into a spike (Sam's note 11, chat 7: "a stray ¦ line comes off the top of his smile on the right": the grin's outline ended its top edge and began its lower edge on the same corner). The number of such points.
-- 547: R7_TEST_TROUSERS (data)
-- 548: R7_BOTTOM_SHARE (data)
-- 549: R7_EXAMPLES (data)
-- 555: R7_EXAMPLE_INK (data)
-- 560: `_near` 
-- 564: BALL_ROUND (data)
-- 567: `ball_knees` Trouser-coloured patches shut inside an ink ring and round: a knee drawn as a ball.
-- 589: `cloth` The trousers in a picture in each tone the kit draws them: their own colour, the far or under leg in shadow ¦ and a lap lit from above (views.R7_FAR, R7_LAP; R7 chat 4: the bottom under a crossed leg's shaded under leg was split off and read as no bottom).
-- 601: `no_bottom` The jacket's hem with no bottom under it: along the hem, the share of its width where the next thing below ¦ (past the hem's ink line) is the trousers; where a hand lies under the edge, the column is not judged. Returns (share, hem colour, columns). The jacket is found whole: its shaded folds count as jacket, and it is joined up across what crosses it (hands resting on the hem, a vest's stripes: R7 chat 2, 25 Nov, when the front views and Kemi's vest were read as having no bottom), so its hem is its real lowest edge in each column.
-- 682: `unmark` Sam's pen marks taken off a marked picture: each marked pixel takes the nearest unmarked one's colour.
-- 691: R7_TONE (data)
-- 694: `leg_tones` The cloth's tones in a picture: [(brightness as a share of the trousers', share of the cloth's pixels)], the ¦ main one first. Only pixels of the trousers' own hue count (chairs, ink and skin are another hue).
-- 711: `one_tone` Two legs or the lap in one flat tone (R7 judges, chat 3: "the far leg merges with the near leg: one dark ¦ mass"; front: "no visible knees"): an ink edge on dark cloth hardly shows, so overlapping legs need a second tone (the far leg in shadow) and a lap seen from the front its lit top. None, or the main tone's share.
-- 723: `seated_look` The faults a viewer would see in one seated picture (an RGB array). tones: the view shows two legs overlapping ¦ or a lap (front and three-quarter; not the side, where the far leg is hidden).
-- 742: `seated_example_faults` The seated look run on each saved example (R7_EXAMPLES): every one must be caught.
-- 755: R7_POSES (data)
-- 756: R7_YAWS (data)
-- 759: `seated_look_faults` Every cast member drawn seated (R7_POSES, from the front, three-quarter both ways and the side), each picture ¦ read as a viewer (seated_look). Only people on R7's lower body (sp['seat_r7']: every new film); force: as if on. raw: the drawing as Sam saw it (the ring knee, no bottom), to prove the look still catches it.
-- 812: `seated_faults` Every cast member seated (three-quarter both ways, the sitting kit's upright, which crosses a woman's legs): ¦ a knee drawn as a ball (an outlined ring the size of the knee at a knee point) or no bottom on the seat (the jacket's square hem meeting the seat with nothing under it). Sam, 24 Nov, Open Wounds: "No bum/circular knees" (notes/learn/seated/no-bum-circular-knees-sam.jpg). raw=True: the drawing as Sam saw it (the ring, no bottom).
-- 882: `teeth_faults` 
-- 908: JUDGE_MIN (data)
-- 909: JUDGES (data)
-- 912: JUDGE_FILES (data)
-- 916: `_same_outlines` Redraw the judge's outline sheet from the current drawing code (notes/learn/kemi-build/judge.py, its fixed ¦ shuffle) and say whether it matches the judged sheet pixel for pixel (JPEG of the same pixels: no difference).
-- 940: `_same_outlines_any` castjudge.py's outlines redrawn from the current code (its fixed shuffle, the key kept) match the judged sheet ¦ pixel for pixel: the judges' record is about this exact picture.
-- 965: `judge_faults` OFF by default (Sam, 28 Nov: "Shall we get rid of the gender check? ... I can simply check myself" - Y). The t ¦ hree fresh judges flipped Danny and officer 1 on unchanged drawings and blocked the handover. The measured check (build_faults: hip-to-waist in every view) stays. CAST_JUDGE=1 turns this look back on; castjudge.py still makes the sheet.
-- 1020: `_n5_picture` The saved n5 picture's own front figure: hip over waist of its silhouette (the head and feet left out by the ¦ tile's box: arms included, as Sam saw it), so the selftest proves its redraw is the picture's state.
-- 1036: `build_selftest` Trusted only when it catches Sam's notes 5 and 7 and passes Lucia (a woman) and Blair (a man).
-
 ## character.py (183 lines)
 - 1: (the file) The mother, built on MakeHuman's measured human (see mhuman.py and guides/yuletide/character-anatomy.md). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) base_body() ... The shaped MakeHuman body (the mother's unless another character's shape and face ar _grid_of() .... head_grid() ... Head and neck with an expression (the mother smiling, unless another character is gi _hand_faces() .. Faces of one hand and wrist: those whose vertices are mostly moved by hand bones. right_hand() .. Right hand closed round the handle. Grid in the handle frame: x along the handle tow left_hand() ... A hand lying relaxed (the mother's left on the meat, unless another character or sid hands() ....... tables: SHAPE, FACE, SMILE, HANDLE_R, HAND_BONES Produces the pieces the scene needs, each as a distance grid in its own local frame: - her head and neck, in head coordinates (origin midway between the eyeballs, x to her left, y up, z out of the face - the same frame the hair, eyes and face shading already use), smiling; - her right hand closed round the cleaver handle, in a frame fixed to the handle; - her left hand resting on the meat, in a frame fixed to the palm. Everything is cached on disk, keyed by the code and settings, since each piece takes a minute or two.
 - 25: SHAPE (data)
@@ -8696,52 +8705,6 @@
 - 92: `draw` 
 - 102: `baseline` Every piece that exists now, marked seen with no picture (finished films: never drawn).
 - 129: `main` 
-
-## plainwords.py (399 lines)
-- 1: (the file) plainwords: every message to Sam is read for plain words before it reaches him (Sam, 26 Nov: CLAUDE.md "Checked on every message"; R8 chat 2). A Stop hook (a script the chat app runs each time a chat finishes a reply; it can send the reply back once with a reason) reads the reply and sends it back ONCE to be rewritten when it holds a file name, a label or code ("R8", "A1", "Q2"), or a project word without an everyday explanation in the same sentence. It never loops: on the second try (stop_hook_active) it lets the reply through and logs it (LET_LOG). When Sam types "I don't understand" / "explain" (and the like), the message he replied to is saved as a new example in notes/learn/plain-words/ and the project words it used go on the checker's list (WORDS), so the same words are caught next time. MAP WORDS .............. notes/learn/plain-words/words.json: project words that need an everyday explanation where they appear ({"words": [...], "learned": [{"word", "from", "t"}]}) faults(text) ....... [(kind, what, sentence)]: kinds 'file' (file names, paths), 'code' (snake_case, CamelCase, `backticks`), 'label' (R8, A1, Q2, N8 ...), 'word' (a listed project word, unexplained) explained(sent, w) . the sentence explains the word: brackets, a dash, "which/that/meaning/means/is a/: " after it skip_line(line) .... lines that may hold code names: "For Claude:" (the handover's line for them), quoted blocks gate() ............. PreToolUse hook (Sam's answer 3, 5 Dec: "make the plain-words check thorough"): the caption on a file sent to Sam, a push notification, and a question box's questions and choices are read like a reply; a fault refuses the tool call (exit 2) BEFORE Sam sees anything, so he never gets two; Override skips. texts_of(tool, input) picks the words Sam will read. learn() ............ UserPromptSubmit hook: Sam's "I don't understand"/"explain" saves the last reply as bad-N and adds its flagged and quoted/bold terms to WORDS score() ............ the saved examples: bad-* must fail, good-* must pass (kittest plain_words_every_message) python3 source/plainwords.py check FILE|- print the faults in a message (exit 1 if any) python3 source/plainwords.py score run the saved examples python3 source/plainwords.py gate | learn (hooks; read the hook's JSON on stdin)
-- 36: ROOT (data)
-- 37: EX (data)
-- 38: WORDS (data)
-- 39: LET_LOG (data)
-- 40: STATE (data)
-- 42: FILE_RE (data)
-- 45: CODE_RE (data)
-- 46: LABEL_RE (data)
-- 47: URL_RE (data)
-- 49: LABEL_OK (data)
-- 50: CODE_OK (data)
-- 52: EXPLAIN_RE (data)
-- 54: CONFUSED_RE (data)
-- 61: MORE_RE (data)
-- 63: SAY_INSTEAD (data)
-- 71: `words` 
-- 79: `_sentences` Sentences, one per line piece; markdown marks dropped, so '**kit tests**' reads as 'kit tests'.
-- 92: `skip_line` 
-- 100: EVERYDAY (data)
-- 103: GLOSS_RE (data)
-- 107: `explained` True when the sentence explains the word: right after it, or with a gloss anywhere in the sentence.
-- 117: `faults` 
-- 148: `old_titles` [(old name, title)] from source/data/titles.json: a film called by its old name in a message to Sam is ¦ stopped (Sam, 3 Dec, the third time: "that film is named 'Open Wounds'").
-- 161: HOOK_RE (data)
-- 162: SUGGEST_RE (data)
-- 164: NO_SUGGEST_RE (data)
-- 165: QUOTED_RE (data)
-- 168: `hook_suggested` True when the sentence offers Sam a wording for the Hook Text (opening caption).
-- 180: CHAT_LONG_RE (data)
-- 184: OWN_TOOL_RE (data)
-- 188: `say` 
-- 198: `block_reason` 
-- 206: `_log` 
-- 213: `_last_reply` The chat's last reply text (all text blocks of the last assistant turn, after Sam's last real message).
-- 236: `blocked_lately` This checker itself sent a reply of this chat back in the last `minutes` (so this is its second try).
-- 253: `sam_terms` The words Sam himself asked about (tool-health-fix 4): a quoted phrase ('a film isn't set up for them'), what ¦ he does not understand "about X", what "doing X" or "X" means, "explain the X".
-- 273: `texts_of` The words Sam reads from a tool call: a sent file's caption, a push notification, a question box.
-- 289: `gate` PreToolUse hook: refuse (exit 2) a caption, notification or question box Sam could not follow.
-- 318: `_terms` Terms a confusing message leaned on: its flagged project words and labels, and quoted or bold phrases.
-- 328: `learn` Sam's "I don't understand" / "explain": save the message he replied to, and add its terms to the list.
-- 357: `example_text` 
-- 362: `score` {name: (expected, faults)} over the saved examples: bad-* must fail, good-* must pass.
-- 372: `main` 
 
 ## popcheck.py (99 lines)
 - 1: (the file) popcheck: finds things that POP in a clip, so Sam never has to circle them (Sam, 4 Dec: "a more advanced tool to spot pop-ins in a video"). What a pop is: a piece of the picture that appears, vanishes, jumps or changes layer between one frame and the next without having moved there. Smooth motion is not a pop (the whole picture slides as the camera moves), so the tool first measures how every little patch of picture moved (optical flow), slides the previous frame along that motion to where the next frame should be, and looks at what is still wrong: a blob that is not explained by any movement. python3 source/popcheck.py FRAMES_DIR [--fps 30] [--sheet OUT.jpg] [--max 12] FRAMES_DIR holds f00000.png ...; prints each pop as: time, frame, where on the screen (top/middle/bottom, left/centre/right), its size; and with --sheet writes a picture of the worst ones (frame before | frame after | the blob marked). What it ignores on purpose: the falling snow (tiny blobs), the lyric box and title (screen-fixed text, passed with --skip-top/--skip-bottom as fractions), and the very edges of the picture where new scenery enters. It reports blobs, not frames: a person swaying is not a pop, a candy cane that swaps layer with the door is.
