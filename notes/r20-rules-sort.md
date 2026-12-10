@@ -14,3 +14,7 @@ part of the kit, not rules to read ("Right first time").
 - Read: `guides/film-quality-rules.md`; `guides/kit-catalogue.md` "Built in"; `guides/rule-history.md` "Changes of 9 Dec" and
   "Sorting pass".
 - For Claude: source/builtin.py (tags, `check`, `untested`); kittest `built_in_table_from_tags`.
+
+## Sam, 10 Dec
+- Sam: "Explain 3" (moves by numbers: answered in chat) and "room tone shouldn't be a check we need anymore and can be deleted entirely from project."
+- Next (Opus, medium; a fix): delete room tone entirely: rule S3 (already out of the rulebook? no: it is an ASK row), `filmkit.hiss_check` and its kittest `hiss_heard_only_between_lines`, the calls in the films (about 17 files: grep -il "room tone|hiss" source), `rule_proofs.json` entry, catalogue lines, and any code that ADDS room tone. Keep every film's output sound as it is today unless a film actually lays room tone. Tell Sam what went (one "Lost:" line). Then the other four ASK questions still wait on Sam.
