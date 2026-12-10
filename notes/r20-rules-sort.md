@@ -36,3 +36,10 @@ Sam's Y: keep only the core, drop the rest, tell Sam nothing unless a core check
 - Ownership per fault (the whole id), expiring after 7 days, so a new fault is never silenced by an old entry.
 - Update the kittest `watcher_catches_last_weeks_four`; the watcher's own docstring; the kit list line in handover start.
 - Next (Opus, medium; a fix to a tool, process work costed apart): do the above; run `python3 source/watcher.py check` before and after and report both counts to Sam in plain words (numbers by topic, no codes).
+## Done 10 Dec (R21): the watcher trimmed
+- Before: 17 complaints (12 rule paperwork, 5 "no promise written"), 0 live faults. After: none; the core checks hold.
+- Kept: every helper (hook) wired to a real file and seen running (this covers the message saver, the chain guard and the code finder reminder, each a hook); no built tool left switched off.
+- Dropped from the watcher: the rule paperwork (ruleproofs.py and its handover-end gate unchanged), the "no promise" complaints (`watcher.py unlisted` by hand), the kit-list check (kit list vs Sam's Y; one fault ever, 17 Nov), the daily count line, and the RULES line at chat start.
+- Ownership: per fault (kind:hash of its text), 7 days from its line on notes/logs/broken.md; the old kind-only lines own nothing now.
+- Kittest `watcher_catches_last_weeks_four` rewritten (core only, ownership and expiry, silent Stop, one block per new fault); passes with `tools_switched_on` and `tool_health_report`.
+- Next: nothing for R21. The R20 ASK work above (items 1, 4, 5, and pricing 2) is the open line.

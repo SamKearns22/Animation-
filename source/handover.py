@@ -33,7 +33,7 @@ MAP
                      show call is the live reminder's (.claude/hooks/finderwarn.py)
   model ............ in end and start: the Next line may not join Opus work with Sonnet work (render, finish.py,
                      sending, filing) nor give Sonnet a fix or build (Sam, 15 Nov: chat 30 rendered on Opus)
-  watcher .......... in start: the watcher's standing BROKEN list and any system with no promise (source/watcher.py)
+  watcher .......... in start: the watcher's standing BROKEN list, any unwired tool, the kit-test marks (source/watcher.py; R21)
   shared ........... in end (named-lines change 3): a check fix written in one film's code stops the handover until
                      moved to the shared tools or Sam says it stays (shared_faults, film_check_fixes)
   kittest .......... in end (named-lines change 4, on chain A's gate): a kit test red at two handovers in a row, or

@@ -1133,54 +1133,61 @@ def finder_reminder_per_chat():
 
 @test
 def watcher_catches_last_weeks_four():
-    """early-warning (Sam's 1, 17 Nov): the number to beat. Last week's four silent failures, each from its own kind
-    of record. Since the check audit (Sam's Y, 26 Nov, C1-C3) the saver, the model guard and the finder reminder are
-    each their own live check (their own kit tests), so the watcher keeps one: the kit list behind Sam's Y (people kit,
-    before 16 Nov), quiet on today's list; and a new system with no promise is flagged (Sam: "it needs to adapt to new
-    systems we build too")."""
-    import tempfile, shutil, subprocess
+    """early-warning (Sam's 1, 17 Nov), trimmed by R21 (Sam's Y, 10 Dec, "go with the trimmed version"). The watcher
+    keeps only its core live checks (every helper wired and running, no built tool left off) and is silent unless one
+    is broken. Proven here: (1) the rule paperwork and "no promise" complaints are no longer its faults (they made 17
+    of the 17 "still broken" in Sam's meaningless daily line); (2) a fault is owned by its whole id for 7 days, so a
+    new fault of a kind already on the list is said (10 Dec: owned by kind silenced it) and an 8-day-old line owns
+    nothing; (3) the end-of-reply step says nothing when the checks hold (no daily line) and blocks once with the
+    plain "Broken:" line for a new fault, never twice in one chat."""
+    import io, tempfile, shutil
+    from contextlib import redirect_stdout
     from datetime import datetime, timezone, timedelta
     import watcher as W
-    tmp = tempfile.mkdtemp()
     bad = []
-
-    def rec(tag, lines):
-        p = os.path.join(tmp, tag + '.jsonl')
-        with open(p, 'w') as f:
-            for d in lines:
-                f.write(json.dumps(d) + '\n')
-        return p
-    use = lambda i, c, model='claude-opus-5-5': {'type': 'assistant', 'message': {'model': model, 'content': [
-        {'type': 'tool_use', 'id': f't{i}', 'name': 'Bash', 'input': {'command': c}}]}}
-    res = lambda i, text: {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': f't{i}',
-                                                                      'content': text}]}}
+    tmp = tempfile.mkdtemp()
+    keep = (W.wiring_faults, W.unwired, W.STATE, W.subprocess.Popen, W.owned)
     try:
-        old = subprocess.run(['git', 'show', '2362763f:guides/kit-catalogue.md'], cwd=W.ROOT, capture_output=True,
-                             text=True).stdout
-        if not any('people kit' in f for f in W.kit_faults(text=old)):
-            bad.append('kits: the 14-16 Nov people kit line was not flagged')
-        if W.kit_faults():
-            bad.append(f'kits: false alarm on today\'s list: {W.kit_faults()}')
-        root = os.path.join(tmp, 'root')            # a system built tomorrow, with no promise
-        for d in ('.claude', 'source', 'guides'):
-            os.makedirs(os.path.join(root, d))
-        json.dump({'hooks': {'Stop': [{'hooks': [{'command': 'python3 "$CLAUDE_PROJECT_DIR"/source/newthing.py hook'}]}]}},
-                  open(os.path.join(root, '.claude', 'settings.json'), 'w'))
-        open(os.path.join(root, 'source', 'handover.py'), 'w').write('def new_faults(film):\n    pass\n')
-        open(os.path.join(root, 'source', 'newtool.py'), 'w').write('')
-        open(os.path.join(root, 'guides', 'job-packs.md'), 'w').write('Tools: `newtool.py OUT`\n')
-        real, W.ROOT = W.ROOT, root
-        try:
-            u = W.unlisted()
-        finally:
-            W.ROOT = real
-        if set(u) != {'newthing.py hook', 'new_faults', 'newtool.py'}:
-            bad.append(f'adapting: new systems not all flagged: {u}')
-        if W.unlisted():
-            bad.append(f'a system today has no promise: {W.unlisted()}')
+        W.wiring_faults = lambda path=None: []
+        W.unwired = lambda settings_text=None: []
+        if W.check(None):
+            bad.append(f'checks: faults beyond the core: {W.check(None)}')
+        a = 'hooks|a hook points at a missing file: source/gone.py'
+        b = 'hooks|a hook points at a missing file: source/other.py'
+        now = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        line = lambda when, f: f'- {when:%Y-%m-%d %H:%M} | {W.fault_id(f)} | {f.split("|", 1)[1]}\n'
+        fresh = '- 2026-11-20 10:00 | hooks | an old kind-only line\n' + line(now - timedelta(days=2), a)
+        own = W.owned(fresh, now)
+        if W.fault_id(a) not in own:
+            bad.append('ownership: a fault on the list 2 days ago is not owned')
+        if W.fault_id(b) in own:
+            bad.append('ownership: a new fault of the same kind was silenced by another fault\'s line')
+        if W.owned(line(now - timedelta(days=8), a), now):
+            bad.append('ownership: an 8-day-old line still owns its fault (7-day expiry)')
+        W.STATE = os.path.join(tmp, 'state')
+        W.subprocess.Popen = lambda *x, **k: None            # no write to the main line from a test
+        W.owned = lambda text=None, now=None: set()
+        rec = os.path.join(tmp, 'chat.jsonl')
+        open(rec, 'w').write('')
+
+        def run():
+            out = io.StringIO()
+            with redirect_stdout(out):
+                W.stop(io.StringIO(json.dumps({'transcript_path': rec})))
+            return out.getvalue().strip()
+        if run():
+            bad.append(f'stop: spoke with every check holding: {run()}')
+        W.wiring_faults = lambda path=None: [a]
+        first, second = run(), run()
+        if '"decision": "block"' not in first or 'Broken:' not in first:
+            bad.append(f'stop: a new fault did not block with the plain line: {first[:120]}')
+        if second:
+            bad.append('stop: the same fault blocked twice in one chat')
     finally:
+        W.wiring_faults, W.unwired, W.STATE, W.subprocess.Popen, W.owned = keep
         shutil.rmtree(tmp, ignore_errors=True)
-    return not bad, '; '.join(bad) or ('the people-kit line caught, quiet on today\'s kit list; a new hook, check and tool with no promise flagged')
+    return not bad, '; '.join(bad) or ('core checks only; owned per fault for 7 days (a new fault of the same kind '
+                                       'is said, an 8-day line owns nothing); silent when all holds, one block per new fault')
 
 
 @test
