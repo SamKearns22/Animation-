@@ -551,52 +551,6 @@ def ledger_use(R):
     return 'ok', f'{len(priced)} of {len(R.rows)} chats this week are priced'
 
 
-CHANNELS = [('Stop', '', 'replies'), ('PreToolUse', 'SendUserFile', 'the captions on files sent to Sam'),
-            ('PreToolUse', 'PushNotification', 'push notifications'),
-            ('PreToolUse', 'AskUserQuestion', 'question boxes')]
-
-
-def plain_reach(R):
-    def covered(ev, m):
-        return any(e == ev and 'plainwords' in c and (not m or re.search(mm or '.', m)) for e, mm, c in R.hooks)
-    miss = [what for ev, m, what in CHANNELS if not covered(ev, m)]
-    if 'replies' in miss:
-        return 'broken', 'the replies to Sam are not read'
-    if miss:
-        return 'partly', f'it reads the replies but not {", ".join(miss[:-1]) + " or " + miss[-1] if len(miss) > 1 else miss[0]}'
-    return 'ok', 'it reads every way text reaches Sam'
-
-
-def plain_use(R):
-    """Tool-health-fix 4 (7 Dec): real use since the fix. Each time Sam said he did not follow (not a request for more
-    detail or reasons, which is no word fault), the whole reply was saved and now fails the checker, and his own words
-    went on its list; and no reply went through unread because another check sent it back first. Before the fix it
-    names what happened (13 of 16 saved "explain" replies were requests for more; 4 were saved as their last line)."""
-    import plainwords
-    log = R.plainlog
-    if not log:
-        return 'broken', 'it has never logged a reply'
-    t0 = max(min(x.get('t', '9') for x in log), FIX_DATE)
-    confused = [(t, x) for t, x, _ in _real_sam(R) if t.replace('T', ' ')[:16] >= t0 and plainwords.CONFUSED_RE.search(x)]
-    learned, ex = R.learned
-    words = {w.get('word') for w in learned}
-    missed = [(t, x) for t, x in confused if not any(w in words for w in plainwords.sam_terms(x))
-              and not [e for e in ex if e.startswith('bad-') and t[5:10].replace('-', '') in e]]
-    lets = [x for x in log if x.get('event') == 'let-through' and x.get('t', '') >= t0]
-    score = plainwords.score()
-    wrong = [n for n, (want, fs) in score.items() if (want == 'fail') != bool(fs)]
-    if wrong:
-        return 'partly', f'{_plural(len(wrong), "saved example")} it still reads wrongly (e.g. {wrong[0]})'
-    if missed:
-        return 'partly', f'Sam did not follow a reply and nothing was learned from it (e.g. "{missed[0][1][:50]}")'
-    if lets:
-        return 'partly', f'{_plural(len(lets), "reply", "replies")} went to Sam still holding words it flagged after rewriting'
-    before = [x for x in log if x.get('event') == 'let-through' and x.get('t', '') < FIX_DATE]
-    return 'ok', (f'{_plural(len(confused), "time")} Sam did not follow since {FIX_DATE}, each learned from; every saved '
-                  f'example read right ({len(score)}); before {FIX_DATE}, {len(before)} replies went through once another '
-                  f'check had sent them back')
-
-
 def save_reach(R):
     import branches
     try:
@@ -835,7 +789,6 @@ TOOLS = [
     ('packs', 'The job packs', 'each stage reads only its own short reading list, and everything it names exists', packs_reach, packs_use),
     ('kittests', 'Kit tests only when needed', 'the checks on the drawing tools run at a film\'s start and end, and only the ones whose files changed', kittests_reach, kittests_use),
     ('ledger', 'The cost records', 'every chat\'s cost is written down so each film\'s cost is known', ledger_reach, ledger_use),
-    ('plainwords', 'The plain-words checker', 'nothing reaches Sam in words he would need explained', plain_reach, plain_use),
     ('save', 'Saving to GitHub', 'every chat\'s work reaches the main copy of the project', save_reach, save_use),
     ('body', 'The body check on finished films', 'no finished film reaches Sam without its body check and fresh critique', body_reach, body_use),
     ('cast', 'The cast check', 'every woman in a cast is drawn and read as a woman, every man as a man', cast_reach, cast_use),

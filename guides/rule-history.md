@@ -330,3 +330,6 @@ The rulebook row S3 ("No added room tone; the hiss check listens only in the gap
 `hiss_heard_only_between_lines`, its `rule_proofs.json` entry, its catalogue line and the `hiss_check` call in seven films
 (Ad-vanced Notice, Islamocommunism, Midterminal, Poker Mon, Power Crime, Terfwarts, the satire template) were removed. No film
 added room tone (each laid zeros), so no finished sound changes. The old wording above stays as it was.
+
+## Plain-words checks deleted (Sam, 10 Dec, word for word: "The plain words method you've built has failed. I don't want to receive repeat messages or changed line updates anymore, they are never useful. Just get rid of all of it, please, it's all useless. Put a concise 'Speaking to Sam' message near the top of our MD with what I want and make it right first time, no more stupid checks or systems that don't notice how little value they are providing.")
+Removed: `source/plainwords.py` (the after-reply stop check, the caption/notification/question-box gate, the learn step, the Hook Text, chat-length and old-title word checks), its hook entries in `.claude/settings.json`, its watcher promises, its tool-health entry, its kit tests, rule entries N29 and W17, the saved examples and log. CLAUDE.md now opens with "Speaking to Sam". Earlier wording of every rule stays in this file above.
