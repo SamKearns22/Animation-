@@ -403,6 +403,50 @@ def likeness_advice(film, cast=None, passed=None):
     return out
 
 
+# BUILT-IN 97 | Cast sheet build looks from every side for skin showing past a solid haircut's edge and advises (the solid cut itself is the standard for new films). | test: beard_and_hair_advice_on_cast_sheet
+def hair_advice(film, cast=None, bare=None):
+    """Advice lines (never a stop, rule 93): skin showing past the edge of a solid 3D haircut (hairfit.bare_patches, from
+    every side) for each person drawn with one. Rule 97, built in: it runs on every cast sheet build."""
+    cast = cast if cast is not None else _setup(film, None)[0]
+    if bare is None:
+        import hairfit
+        bare = lambda sp: hairfit.bare_patches(sp, ear={})    # noqa: E731  (the ear points are one person's photos)
+    out = []
+    for w, sp in cast.items():
+        if not sp.get('hair_cut'):
+            continue
+        try:
+            bp = bare(sp)
+        except Exception as e:                                # advice only: a hair tool failing never stops the sheet
+            out.append(f"ADVICE {w}: hair check could not run ({str(e)[:80]})")
+            continue
+        for yaw, side, place in bp[:4]:
+            out.append(f"ADVICE {w}: hair: {place} seen from {yaw} degrees, {side}")
+    return out
+
+
+# BUILT-IN 77 | Cast sheet build compares the beard tool's reading of each person's photos with the beard drawn and advises on a mismatch (no by-eye confirmation asked of Sam). | test: beard_and_hair_advice_on_cast_sheet
+def beard_advice(film, cast=None, root=None):
+    """Advice lines: the beard tool's reading of a person's photos (references/faces/WHO/pick/WHO-beard.json) against
+    the beard they are drawn with. Replaces asking Sam to confirm the five beard lines by eye (rule 77, built in)."""
+    import json
+    cast = cast if cast is not None else _setup(film, None)[0]
+    root = root or os.path.join(ROOT, 'references', 'faces')
+    out = []
+    for w, sp in cast.items():
+        key = str(w).lower().replace(' ', '-')
+        f = os.path.join(root, key, 'pick', key + '-beard.json')
+        if not os.path.exists(f):
+            continue
+        cov = float(json.load(open(f)).get('coverage', 0))
+        drawn = bool(sp.get('beard'))
+        if cov >= 0.2 and not drawn:
+            out.append(f"ADVICE {w}: the photos show a beard (covers {cov:.0%} of the lower face) but none is drawn")
+        elif cov < 0.1 and drawn:
+            out.append(f"ADVICE {w}: a beard is drawn but the photos show a clean face (covers {cov:.0%})")
+    return out
+
+
 def build_faults(film, who=None, cast=None, measured=None):
     """One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build
     is not hers (or was never measured from her photos)."""
@@ -1134,7 +1178,7 @@ if __name__ == '__main__':
               + seated_faults(a[1], a[2:] or None)
               + judge_faults(a[1], a[2:] or None)
               + __import__('onepart').part_faults(a[1], a[2:] or None))
-        for x in likeness_advice(a[1]):
+        for x in likeness_advice(a[1]) + hair_advice(a[1]) + beard_advice(a[1]):
             print(x)
         print('\n'.join(fs) or 'build: every woman reads as a woman, every man as a man, each woman on her own build')
         sys.exit(1 if fs else 0)

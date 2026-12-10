@@ -855,7 +855,19 @@ def stand_at(t):
 def picture(t):
     """The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt)."""
     view = SHOT_VIEW[shot_of(t)]
-    return frame(view, {w: p for w, p in stand_at(t).items() if w in IN_VIEW[view]}, t)
+    st = stand_at(t)
+    img = frame(view, {w: p for w, p in st.items() if w in IN_VIEW[view]}, t)
+    # rule 43, built in (autolook): where each speaker must look, from THIS camera, logged for the eye check
+    import autolook
+    autolook.log_frame(t, view, st, LOOKS_AT, cam_xd, DRAWN, IN_VIEW[view])
+    return img
+
+
+# Who looks at whom (the acting list: the officers face the manager, she faces them). Where someone looks away on
+# purpose (her eyes go to the robber on "Oh look, he's back") it is listed in LOOK_AWAY with the reason.
+LOOKS_AT = {'officer1': ['manager'], 'officer2': ['manager'], 'manager': ['officer1', 'officer2']}
+LOOK_AWAY = []
+frame_at = picture
 
 
 # ================================================================================================ the acting

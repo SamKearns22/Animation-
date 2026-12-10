@@ -1988,3 +1988,32 @@ def newest_next_line_counts():
     flagged = [m for m in H.model_faults('x', f) if m.startswith('NEXT:')]
     ok = got == 'opus' and len(flagged) == 1
     return ok, f'model read: {got}; flagged: {len(flagged)}'
+
+
+@test
+def autolook_notices_officers_looking_the_wrong_way():
+    """Sam, 10 Dec (R20): Coplifting's officers must look at the manager, who stands beside the lens of camera B (about
+    20 degrees to screen left of officer 1). The drawing step works the turn out from the camera; a face drawn with its
+    pupils to the right is a fault, one drawn with them to the left is not. Cheap: no frame is drawn."""
+    import autolook
+    import filmkit
+    import coplifting as M
+    me = M.cam_xd('side_b', *M.STAND['officer1'][:2])
+    mg = M.cam_xd('side_b', *M.STAND['manager'][:2])
+    a = autolook.aim(me, mg)
+    eye = lambda off: {'view': 'front', 'head': 'front', 'head_mirror': False, 'eyes': [{'off': (off, 0.0)}] * 2}   # noqa: E731
+    wrong = filmkit.look_fault(filmkit.drawn_look(eye(0.2)), a)
+    right = filmkit.look_fault(filmkit.drawn_look(eye(-0.2)), a)
+    ok = -25 < a < -15 and wrong and 'other way' in wrong and right is None
+    return ok, f'aim {a:+.1f} degrees; pupils right: {wrong}; pupils left: {right}'
+
+
+@test
+def beard_and_hair_advice_on_cast_sheet():
+    """Sam, 10 Dec (R20): the cast sheet build advises when the beard drawn disagrees with what the photos show, and
+    when skin shows past a solid haircut; both are advice only."""
+    import castsheet
+    b = castsheet.beard_advice('x', {'tommo': {'beard': [1]}, 'huw-edwards': {'beard': None}})
+    h = castsheet.hair_advice('x', {'a': {'hair_cut': 'bob'}, 'b': {}}, bare=lambda sp: [(90, 'our left', 'skin past the hair')])
+    ok = len(b) == 1 and 'tommo' in b[0] and len(h) == 1 and h[0].startswith('ADVICE a:')
+    return ok, f'beard {b}; hair {h}'

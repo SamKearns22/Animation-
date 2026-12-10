@@ -47,3 +47,7 @@ Sam's Y: keep only the core, drop the rest, tell Sam nothing unless a core check
 - Ownership: per fault (kind:hash of its text), 7 days from its line on notes/logs/broken.md; the old kind-only lines own nothing now.
 - Kittest `watcher_catches_last_weeks_four` rewritten (core only, ownership and expiry, silent Stop, one block per new fault); passes with `tools_switched_on` and `tool_health_report`.
 - Next: nothing for R21. The R20 ASK work above (items 1, 4, 5, and pricing 2) is the open line.
+
+## Chat 3 part 2 (10 Dec): Sam said "Do all 3" (beards, hair, eye-lines)
+- Done: autolook.py (rule 43), castsheet beard_advice + hair_advice, tags and kittests; Coplifting test: the tool finds the officers looking the wrong way.
+- Open: redraw officers' eyes (needs Sam's Y); officer 2 under the 15-degree limit; general hair photo comparison.
