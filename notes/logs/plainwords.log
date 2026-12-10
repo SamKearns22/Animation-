@@ -291,6 +291,10 @@
 {"chat": "4ad454ba", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 21:36"}
 {"event": "asked-more", "sam": "Explain 3\n\nAgain, room tone shouldn't be a check we need anymore and can be deleted entirely from project.", "t": "2026-12-10 03:49"}
 {"chat": "6b3d3b6e", "event": "block", "faults": [["word", "handover"]], "t": "2026-12-10 03:50"}
+<<<<<<< Updated upstream
 {"chat": "6b3d3b6e", "event": "let-through", "faults": [["word", "handover"]], "reply": "Saved to GitHub. The only change was the log file the handover check writes. Nothing new for you.", "t": "2026-12-10 03:53"}
 {"event": "asked-more", "sam": "Please look for the function causing the illegible watcher message in your last response and explain it", "t": "2026-12-10 03:55"}
 {"chat": "6e761308", "event": "block", "faults": [["word", "this"], ["label", "R20"]], "t": "2026-12-10 03:54"}
+=======
+{"chat": "2defe685", "event": "block", "faults": [["word", "this"], ["word", "that"]], "t": "2026-12-10 03:57"}
+>>>>>>> Stashed changes
