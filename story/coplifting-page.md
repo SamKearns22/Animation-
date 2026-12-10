@@ -3,7 +3,7 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (1019 lines)
+## coplifting.py (1031 lines)
 - 26: HERE (data)
 - 33: FILM (data)
 - 34: NAME (data)
@@ -75,25 +75,27 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 831: `shot_of` 
 - 835: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
 - 855: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 869: WHO (data)
-- 870: ACT_ID (data)
-- 871: ACT_SPAN (data)
-- 881: `act_of` 
-- 885: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
-- 900: TRACK (data)
-- 906: HEAD_LIFE (data)
-- 909: `head_life` 
-- 923: _CODE (data)
-- 924: BLINKS (data)
-- 928: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
-- 941: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 949: DRAWN (data)
-- 950: _MOVES (data)
-- 953: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
-- 969: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
-- 983: `stills` 
-- 995: PIECE_FIX (data)
-- 998: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
+- 868: LOOKS_AT (data)
+- 869: LOOK_AWAY (data)
+- 881: WHO (data)
+- 882: ACT_ID (data)
+- 883: ACT_SPAN (data)
+- 893: `act_of` 
+- 897: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+- 912: TRACK (data)
+- 918: HEAD_LIFE (data)
+- 921: `head_life` 
+- 935: _CODE (data)
+- 936: BLINKS (data)
+- 940: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+- 953: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 961: DRAWN (data)
+- 962: _MOVES (data)
+- 965: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+- 981: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+- 995: `stills` 
+- 1007: PIECE_FIX (data)
+- 1010: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)
@@ -546,4 +548,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 290: both: rest start
 - 291: idle: roll shifts
 
-(The shared code this film uses, 375 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 376 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
