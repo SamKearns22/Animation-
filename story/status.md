@@ -1,6 +1,6 @@
-Coplifting: planned (19 shots, 22%), beat sheet sent. R19 part 2 done 10 Dec: the touch check reads each hand's own drawn dots (on the main line).
-Waiting: Sam Y on the beat sheet.
-Next: tool job (notes/next-jobs.md "NOW"), Opus high, own chat; then Coplifting resumes.
+Coplifting: animatic 5 sent; Sam's acting note fixed 10 Dec (calmer deadpan faces, fewer nods; on the main line).
+Waiting: nothing (Sam said yes to animatic 6).
+Next: animatic 6, Sonnet, its own chat.
 Patriots 5: posted (Sam, 2 Dec); final and story post saved, bookmarked, notes archived.
 Disgraced: brief saved as a checklist (chat 1).
 Waiting: nothing from Sam yet.
