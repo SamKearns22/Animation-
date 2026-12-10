@@ -864,7 +864,6 @@ def checks():
         voiced = [(ln['start'] + a, ln['start'] + b) for ln in LINES if ln['_voice'] is not None
                   for a, b in ln['_stretches']]                  # (lines still waiting for Sam's take have no voice)
         faults += filmkit.voice_balance(voice, rest, SR, voiced)
-        faults += filmkit.hiss_check(mix, SR, BLACK_AT, voice=voice + rest)
     for t in np.arange(T['swivel'], T['cut2'], 1 / FPS):           # the sitting kit's own checks, every frame seated
         j, _, _ = study_j(float(t))
         faults += [f'{t:.2f} s: {f}' for f in sitting.check_frame(j, float(t), 'Vance in the study')]

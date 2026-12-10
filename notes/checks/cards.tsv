@@ -60,7 +60,6 @@ render lock	film_engine.check_mouths	film_engine.py	none	0	none	0	0/0	NO TEST
 shared check	filmkit.silhouette_audit	filmkit.py	kittests_body.named_lines_shared_inputs_milburn	0	none	0	0/0	NO LABEL
 shared check	filmkit.check_joints	filmkit.py	none	0	none	0	0/0	NO TEST
 shared check	filmkit.check_eyelines	filmkit.py	kittests_drawing.looks_at_the_shot_camera,kittests_faces.turned_eyes_on_target,kittests_drawing.nostamp_in_the_template	0	none	0	0/0	NO LABEL
-shared check	filmkit.hiss_check	filmkit.py	kittests_drawing.hiss_heard_only_between_lines	0	none	0	0/0	NO LABEL
 shared check	freeze.cmd_check	freeze.py	none	0	none	0	0/0	NO TEST
 shared check	freeze.count_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	0/0	NO LABEL
 shared check	freeze.bookmark_faults	freeze.py	kittests_health.finished_films_keep_their_bookmark	0	none	0	0/0	NO LABEL
@@ -271,7 +270,6 @@ rule	rule 61	rulebook	round_page	0	rule 61	0	0/0	ok
 rule (by hand)	rule 87	rulebook	none	0	rule 87	0	0/0	NO TEST
 rule (by hand)	rule 88	rulebook	none	0	rule 88	0	0/0	NO TEST
 rule	rule 89	rulebook	critique_record,critique_library,critique_closeups	0	rule 89	0	0/0	ok
-rule	rule S3	rulebook	hiss_heard_only_between_lines	0	rule S3	0	0/0	ok
 rule	rule S4	rulebook	none	0	rule S4	0	0/0	NO TEST
 rule	rule S9	rulebook	none	0	rule S9	0	0/0	NO TEST
 rule	rule S11	rulebook	none	0	rule S11	0	0/0	NO TEST

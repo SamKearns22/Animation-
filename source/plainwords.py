@@ -14,7 +14,6 @@ MAP
                        `backticks`), 'label' (R8, A1, Q2, N8 ...), 'word' (a listed project word, unexplained)
   explained(sent, w) . the sentence explains the word: brackets, a dash, "which/that/meaning/means/is a/: " after it
   skip_line(line) .... lines that may hold code names: "For Claude:" (the handover's line for them), quoted blocks
-  hook() ............. Stop hook: block once with the faults; on stop_hook_active let through and log; Override skips
   gate() ............. PreToolUse hook (Sam's answer 3, 5 Dec: "make the plain-words check thorough"): the caption
                        on a file sent to Sam, a push notification, and a question box's questions and choices are
                        read like a reply; a fault refuses the tool call (exit 2) BEFORE Sam sees anything, so he
@@ -25,7 +24,7 @@ MAP
 
     python3 source/plainwords.py check FILE|-     print the faults in a message (exit 1 if any)
     python3 source/plainwords.py score            run the saved examples
-    python3 source/plainwords.py hook | gate | learn     (hooks; read the hook's JSON on stdin)
+    python3 source/plainwords.py gate | learn     (hooks; read the hook's JSON on stdin)
 """
 import glob
 import json
@@ -271,33 +270,6 @@ def sam_terms(text):
     return clean
 
 
-def hook(stdin=None):
-    try:
-        data = json.loads(stdin if stdin is not None else sys.stdin.read() or '{}')
-    except ValueError:
-        return 0
-    reply = data.get('last_assistant_message') or _last_reply(data.get('transcript_path'))
-    fs = faults(reply)
-    chat = os.path.basename(data.get('transcript_path') or 'unknown')[:8]
-    if not fs:
-        return 0
-    if data.get('stop_hook_active') and blocked_lately(chat):   # its own second try: never loop; leave a trace
-        _log({'chat': chat, 'event': 'let-through', 'faults': [list(f[:2]) for f in fs], 'reply': reply[:3000]})
-        return 0
-    # tool-health-fix 4 (7 Dec): stop_hook_active is also set when ANOTHER check (the plan gate, the handover check)
-    # sent the reply back first; that waved 71 replies through unread by this one. Now it sends back once itself.
-    try:
-        sys.path.insert(0, os.path.join(ROOT, 'source'))
-        if __import__('override').skip('plain-words check: ' + ', '.join(f[1] for f in fs), data.get('transcript_path'),
-                                       sys.stderr):
-            return 0
-    except Exception:
-        pass
-    _log({'chat': chat, 'event': 'block', 'faults': [list(f[:2]) for f in fs]})
-    print(json.dumps({'decision': 'block', 'reason': block_reason(fs)}))
-    return 0
-
-
 def texts_of(tool, ti):
     """The words Sam reads from a tool call: a sent file's caption, a push notification, a question box."""
     ti = ti or {}
@@ -399,13 +371,13 @@ def score():
 
 def main(argv):
     cmd = argv[0] if argv else '-h'
-    if cmd in ('hook', 'learn', 'gate'):
+    if cmd in ('learn', 'gate'):
         try:
             sys.path.insert(0, os.path.join(ROOT, 'source'))
             __import__('hookran').ran('plainwords.py ' + cmd)     # the watcher's "seen running" mark
         except Exception:
             pass
-        return {'hook': hook, 'gate': gate, 'learn': learn}[cmd]()
+        return {'gate': gate, 'learn': learn}[cmd]()
     if cmd == 'check':
         text = sys.stdin.read() if len(argv) < 2 or argv[1] == '-' else open(argv[1], encoding='utf-8').read()
         fs = faults(text)

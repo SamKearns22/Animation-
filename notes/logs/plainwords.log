@@ -295,3 +295,7 @@
 {"event": "asked-more", "sam": "Please look for the function causing the illegible watcher message in your last response and explain it", "t": "2026-12-10 03:55"}
 {"chat": "6e761308", "event": "block", "faults": [["word", "this"], ["label", "R20"]], "t": "2026-12-10 03:54"}
 {"chat": "2defe685", "event": "block", "faults": [["word", "this"], ["word", "that"]], "t": "2026-12-10 03:57"}
+{"chat": "93a91f8a", "event": "block", "faults": [["word", "that"], ["word", "main line"], ["word", "this"]], "t": "2026-12-10 04:01"}
+{"chat": "93a91f8a", "event": "let-through", "faults": [["word", "that"], ["word", "this"]], "reply": "Room tone is gone from the project, as you asked.\n\nLost: the check that listened for a steady hiss under a film, and the rule for it. No film ever laid room tone, so no finished sound changes.\n\nThe rulebook, the list of tools and seven films are updated. The old wording stays in the history file. Nothing for you to open.\n\nI didn't run the full test suite, because it was too slow here. I only checked that each changed file still loads and that the rule counts still add up.\n\nYour other four questions are still waiting on you, and I haven't started them.\n\nThe work is saved on GitHub, in both the main copy of the project and this chat's own copy.", "t": "2026-12-10 04:02"}
+{"chat": "93a91f8a", "event": "block", "faults": [["word", "that"]], "t": "2026-12-10 04:04"}
+{"chat": "51747908", "event": "block", "faults": [["word", "that"]], "t": "2026-12-10 04:08"}

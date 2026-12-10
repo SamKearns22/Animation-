@@ -526,7 +526,6 @@ def checks():
             'pokemon' in ln['text'].lower() for ln in LINES):
         faults.append('the word Pokemon is used (Sam: never; only Poker Mon)')
     mix, voice, rest = soundtrack(stems=True)
-    faults += filmkit.hiss_check(mix, SR, BLACK_AT)
     for q in filmkit.sound_questions({'voice': voice, 'background': rest, 'mix': mix}, SR,
                                      cuts=[a for _, a, _ in SHOTS[1:]], end=BLACK_AT):
         print('QUESTION FOR SAM:', q)
