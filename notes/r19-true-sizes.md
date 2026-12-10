@@ -118,3 +118,36 @@ Gate (Statement One and Right first time):
   truesize.on_surface the default in the movers (views.arm_to callers in NEW films; finished films untouched).
   Cost aim 2-4% of a week, process. First merge claude/r19-true-sizes (not yet on the main line: in with this job,
   on Sam's one yes).
+
+## R19 part 2 built (Sam's Y, 10 Dec; session_01U3pKR2m165QyM42i3fWWEk; on the main line only on Sam's yes)
+- Branches the start listed, not this job's and left alone: claude/friendly-wozniak-c9upu6 and claude/epic-mayer-s9x95g
+  (only notes/logs/plainwords.log), claude/stoic-einstein-ubj17q (kittests_proposals, plainwords, kittest stamps:
+  another chat's work).
+- (1) Found: nothing stops recording a person's arm and hand as their own layer. cover._arm records each arm WITH its
+  hand alone on a clear layer, at Coplifting too (employee armR/armL, body, head; the manager twice). The fault was
+  the reader: world._collides looked at 25 points round the part's SOLID shape, which sits a little off the drawn
+  limb, so its side points landed beside the drawn hand, on the glass (8.4 s: 10 of 25 points on glass, none on the
+  hand). SEEN had the same fault the other way: _shows asks "does any paint of this person's colour show here", so the
+  officer's dark beard passed for the robber's sleeve behind him (5.97 s) and the employee's navy back for her own
+  forearm under it (15.3-15.7 s).
+- (2)-(3) Mended in world.py (cover needed nothing): limb_dots (the part's own drawn dots near the meeting place, from
+  its own layer, edges left out); on_top (the layer painted on top at a dot: last recorded whose dots cover it and
+  whose colour is the frame's); _collides now needs the thing's paint over >= 3 and >= 8% of the limb's own dots
+  (_collides_solid, the old looks, only for a part with no layer of its own); seen_through needs the part's OWN layer
+  on top round its middle (_limb_shows) and its paint over the panel's own paint (_limb_over): the robber's arm by
+  the fridge post at 11.5 s and the employee's hand by the tray rim at 15.05 s are drawn BESIDE them, not over.
+- (4) Proof both ways (12 a second): Coplifting 4.8-19.5 s 21 -> 0 lines (THROUGH 14 -> 0, SEEN 7 -> 0). Old robber
+  film (01616fd, today's world/clipcheck/truesize loaded before its own source, worktree in the scratchpad): still
+  caught: the fridge-door grab 59.38-59.8 s (SEEN: the open door's edge across his forearm), 59.88 s (body into the
+  door post), 60.47 s, 61.63 s (hand vanishing into the shop-front post, 90 of 274 dots covered). No longer listed:
+  44.98, 45.15, 45.8-46.0, 49.2-49.4 s (forearm across the top shelf's front while reaching in), 50.23 s (head by the
+  shelf), 58.6-59.3 s (arm hanging at the door): in every one the limb is drawn wholly in front of the fridge (0 of
+  its dots covered), which Sam's R18 part 2 rule says is not clipping, and they read fine to me at full size. The R18
+  and R19 looks caught them only by the same off-the-limb points that made the shop's false lines. Sam judges them
+  (pictures notes/r19-part2-dropped.jpg; robber caught: notes/r19-part2-robber.jpg; shop: notes/r19-part2-shop.jpg).
+- (5) moveplan.rest_on(j, side, point, normal, shape='palm'): the default for a hand meeting a surface in new films'
+  moves (written into moveplan's ORDER OF WORK, step 5): truesize.on_surface lifts the target half a real hand's
+  thickness, moveplan.arm_to solves the elbow. Nothing calls it yet; finished films draw from their saved copies.
+- Kittest solid_room_reads_each_limbs_dots (new): 6 hand/forearm touches the old looks listed at 8.4 and 9.8 s all
+  clear; the oven painted over her hand's dots caught; rest_on's contact point within 0.01 units. R18's
+  solid_room_lists_only_seen_touches and R19's solid_room_true_sizes still pass.
