@@ -10,67 +10,72 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 1.39,
+   "cost": 1.73,
    "src": "estimate",
    "sid": "session_01U3pKQyp8GLEJVXVvQoftcD",
-   "steps": 149,
-   "hist_k": 263,
+   "steps": 154,
+   "hist_k": 270,
    "kinds": {
-    "tool search": 27.9,
-    "renders": 7.4,
-    "small shell commands (listing, moving, copying)": 1.8,
-    "running checks and tools": 3.6,
-    "reading guides": 2.5,
-    "Claude's words (thinking and writing)": 39.5,
-    "start-up reading": 12.6,
-    "messages and reminders": 4.7
+    "tool search": 23.5,
+    "renders": 6.0,
+    "small shell commands (listing, moving, copying)": 1.5,
+    "running checks and tools": 2.9,
+    "reading guides": 2.0,
+    "app tools (chats, files sent)": 0.2,
+    "Claude's words (thinking and writing)": 36.2,
+    "memory lapses (re-paying for the whole chat after a gap)": 12.0,
+    "start-up reading": 11.3,
+    "messages and reminders": 4.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 98,
+    "tool search": 100,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 16,
+    "renders": 17,
     "pictures": 0,
-    "other": 20
+    "other": 21
    },
    "split": {
-    "usd": 5.0892,
-    "total": 5.0892,
+    "usd": 6.3442,
+    "total": 6.3442,
     "floor_k": 57,
     "blocks": {
-     "Claude's words": 35.1,
-     "carried history": 30.2,
-     "start-up floor": 19.0,
-     "new writes": 15.8
+     "new writes": 29.8,
+     "Claude's words": 29.2,
+     "carried history": 25.5,
+     "start-up floor": 15.6
     },
     "origins": {
-     "Claude's words": 59.8,
-     "start-up floor": 19.0,
-     "result: tool search": 12.8,
-     "messages and reminders": 7.1,
-     "result: other": 1.2,
-     "result: renders": 0.2
+     "Claude's words": 50.0,
+     "cache re-write": 16.6,
+     "start-up floor": 15.6,
+     "result: tool search": 10.6,
+     "messages and reminders": 6.0,
+     "result: other": 1.0,
+     "result: renders": 0.1
     },
     "named": {
-     "thinking": 26.0,
-     "start-up reading (rules, tools, first files)": 19.0,
-     "writing code": 14.8,
-     "commands": 8.3,
-     "our hooks (start-up, checks after each step)": 6.7,
-     "reading guides": 6.7,
-     "messages to Sam": 5.5,
-     "writing notes": 5.2,
-     "reading kit code": 3.4,
-     "git and saving": 1.2,
-     "reading notes": 0.8,
-     "small shell commands (listing, moving, copying)": 0.7,
-     "renders": 0.7,
-     "running checks and tools": 0.5,
-     "the app's notices and reminders": 0.2,
+     "thinking": 21.8,
+     "memory lapses (re-paying for the whole chat)": 16.6,
+     "start-up reading (rules, tools, first files)": 15.6,
+     "writing code": 12.2,
+     "commands": 6.8,
+     "our hooks (start-up, checks after each step)": 5.6,
+     "reading guides": 5.5,
+     "messages to Sam": 4.6,
+     "writing notes": 4.5,
+     "reading kit code": 2.8,
+     "git and saving": 1.0,
+     "reading notes": 0.7,
+     "small shell commands (listing, moving, copying)": 0.5,
+     "renders": 0.5,
+     "running checks and tools": 0.4,
+     "the app's notices and reminders": 0.3,
+     "helper and chat prompts": 0.2,
      "start-up and handover tools": 0.2,
-     "messages from Sam": 0.2
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -82,20 +87,20 @@
      [
       "guides/film-quality-rules.md",
       2.8,
-      0.0501
+      0.0515
      ],
      [
       "guides/rule-history.md",
       2.3,
-      0.0436
+      0.0447
      ],
      [
       "notes/critic-bench.tsv",
       0.6,
-      0.0084
+      0.0087
      ]
     ],
-    "base_pct": 16.6
+    "base_pct": 13.8
    },
    "search": {
     "show": 0,
@@ -104,7 +109,7 @@
     },
     "other": {
      "other": 24,
-     "guides": 32,
+     "guides": 33,
      "shared:plainwords.py": 6,
      "shared:preflight.py": 8,
      "film notes": 4,
@@ -122,7 +127,7 @@
      "shared:report.py": 1,
      "shared:builtin.py": 2,
      "shared:kitfilm.py": 1,
-     "shared:handover.py": 2
+     "shared:handover.py": 3
     },
     "ticked": 4,
     "edited film code": false,
@@ -1008,6 +1013,24 @@
       "cat > notes/r20-rules-sort.md <<'EOF' # R20: sort the rulebook (Sam, 9 Dec; proc",
       "",
       59
+     ],
+     [
+      134,
+      "other",
+      "guides",
+      "notes/*.md source/*.py",
+      "room tone\\|room_tone\\|hiss",
+      "",
+      1406
+     ],
+     [
+      135,
+      "other",
+      "shared:handover.py",
+      "notes/r20-rules-sort.md notes/kittest-stamps.tsv source/handover.py",
+      "room tone|hiss",
+      "",
+      116
      ]
     ]
    },
