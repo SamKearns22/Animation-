@@ -300,3 +300,4 @@
 {"chat": "c6686db8", "event": "block", "faults": [["word", "that"]], "t": "2026-12-09 21:47"}
 {"chat": "c6686db8", "event": "let-through", "faults": [["word", "that"]], "reply": "Your standing rule is that the tools should stop a mistake happening, not just catch it afterwards, and changing the moves at the source follows it.", "t": "2026-12-09 21:47"}
 {"chat": "c6686db8", "event": "block", "faults": [["label", "R19"], ["word", "that"]], "t": "2026-12-09 21:48"}
+{"chat": "c6686db8", "event": "block", "faults": [["word", "this"], ["word", "handover"], ["word", "none"]], "t": "2026-12-10 04:26"}
