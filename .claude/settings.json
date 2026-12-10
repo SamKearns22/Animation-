@@ -26,11 +26,6 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/override.py prompt"
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plainwords.py learn",
-            "timeout": 10
           }
         ]
       }
@@ -130,16 +125,6 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plangate.py hook",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "SendUserFile|PushNotification|AskUserQuestion",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plainwords.py gate",
             "timeout": 10
           }
         ]
