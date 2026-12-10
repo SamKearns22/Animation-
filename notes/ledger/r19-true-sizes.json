@@ -1,0 +1,121 @@
+{
+ "film": "r19-true-sizes",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-10",
+   "chat": "2i3fWWEk",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKR2m165QyM42i3fWWEk",
+   "src": "app",
+   "usd": 5.7,
+   "cost": 1.56,
+   "stage": "process",
+   "account": "C",
+   "model": "opus",
+   "steps": 101,
+   "hist_k": 187,
+   "kinds": {
+    "tool search": 38.5,
+    "page.py": 0.6,
+    "pictures": 2.7,
+    "running checks and tools": 0.6,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "reading chat records": 0.2,
+    "reading notes": 2.0,
+    "Claude's words (thinking and writing)": 35.0,
+    "start-up reading": 10.0,
+    "memory lapses (re-paying for the whole chat after a gap)": 5.3,
+    "messages and reminders": 4.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 80,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 10,
+    "other": 8
+   },
+   "split": {
+    "usd": 5.7455,
+    "total": 5.7455,
+    "floor_k": 42,
+    "blocks": {
+     "Claude's words": 32.1,
+     "new writes": 28.2,
+     "carried history": 24.6,
+     "start-up floor": 15.1
+    },
+    "origins": {
+     "Claude's words": 53.1,
+     "start-up floor": 15.1,
+     "result: tool search": 13.2,
+     "cache re-write": 8.0,
+     "messages and reminders": 7.2,
+     "result: pictures": 2.7,
+     "result: other": 0.4,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "thinking": 28.0,
+     "start-up reading (rules, tools, first files)": 15.1,
+     "writing code": 14.2,
+     "commands": 9.4,
+     "reading kit code": 8.4,
+     "memory lapses (re-paying for the whole chat)": 8.0,
+     "our hooks (start-up, checks after each step)": 6.0,
+     "git and saving": 2.8,
+     "looking at pictures": 2.7,
+     "the app's notices and reminders": 1.2,
+     "messages to Sam": 0.9,
+     "reading notes": 0.9,
+     "start-up and handover tools": 0.7,
+     "writing notes": 0.6,
+     "running checks and tools": 0.4,
+     "reading chat records": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "reading guides": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 29,
+    "work_pct": 0.43,
+    "reads": [
+     [
+      "source/world.py",
+      5.7,
+      0.1291
+     ],
+     [
+      "source/cover.py",
+      3.0,
+      0.067
+     ],
+     [
+      "notes/r19-true-sizes.md",
+      0.3,
+      0.0081
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.0043
+     ],
+     [
+      "source/views_b.py",
+      0.2,
+      0.0036
+     ]
+    ],
+    "base_pct": 13.2
+   }
+  }
+ ],
+ "checks": {}
+}

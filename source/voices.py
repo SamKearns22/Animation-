@@ -78,6 +78,7 @@ Usage:
       FILM is the module name in source/ (power_crime). The mouth part draws nothing but runs the film's picture
       code on every frame (about a minute for a 50 s film on 4 cores). Pre-flight runs it too (check()).
 """
+# BUILT-IN 7 | Recordings are checked against the script; mouths open once per syllable. | test: none named
 import difflib
 import fnmatch
 import hashlib
@@ -313,6 +314,7 @@ START_TOL = 0.3      # rule 62: a subtitle piece comes up within 0.3 s of its fi
 INNER_TOL = 0.6      # a word inside a phrase is placed from counted syllables, good to about 0.3 s itself
 
 
+# BUILT-IN 70 | Captions (series style), the headline card and the sign-off are added at the finishing step; every animatic and final is delivered at 1.1x. The Hook Text itself is Sam's. | test: caption_check_at_delivered_speed, finish_captions_by_default, finish_delivers_at_one_point_one, subtitles_readable
 def caption_start_check(film, lines):
     """Rule 62's timing (Job L; was by hand): each subtitle piece comes up within 0.3 s of when its first word is said
     in Sam's take. The word's time comes from the take's own syllable peaks (word_times), not from the subtitle code,

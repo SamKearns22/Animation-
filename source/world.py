@@ -654,7 +654,116 @@ def unseen(r, frame, items, who, part, at, thing=''):
     return ''
 
 
+LIMB_RING = 1.5        # R19 part 2: the drawn limb's own dots looked at lie within this many limb widths of the meeting
+#                        place on screen
+LIMB_EDGE = 1          # px (layer scale): the limb's own outline dots left out (soft edges blend with what is behind)
+LIMB_HITS = 3          # ... and the thing's paint must cover at least this many of them
+LIMB_SHARE = 0.08      # ... and at least this share of them (a stray dot where the outline meets glass is no collision)
+
+
+def _limb_layers(items, who, part):
+    """R19 part 2: the layers the people kit recorded for this part, each drawn alone (cover._arm: each arm with its
+    hand is its own layer; the head its own; legs and torso the body). [] when the part has no layer of its own."""
+    side = part[-1] if part[-1:] in ('L', 'R') and part.startswith(('arm', 'forearm', 'hand')) else None
+    name = f'{who} arm{side}' if side else (f'{who} head' if part == 'head' else f'{who} body')
+    return [it for it in items if it.get('owner') == who and it.get('kind') == 'person' and it.get('name') == name
+            and 'mask' in it]
+
+
+def limb_dots(r, items, who, s, at):
+    """R19 part 2 (Sam, 9 Dec: the four touches "are all false positives"): the screen points (1080 x 1920) where the
+    drawing put this part, near the meeting place: the dots of its own layer, drawn alone, so they are known even
+    where something was painted over them later. None when the part has no layer of its own."""
+    lays = _limb_layers(items, who, s.part)
+    if not lays:
+        return None
+    c = _screen(r, at)
+    if c is None:
+        return []
+    rad = max(6.0, LIMB_RING * 2 * s.r * float(r.cam['lens']) / max(float(at[2]), 0.05))
+    out = []
+    for it in lays:
+        k, b, m = it['k'], it['box'], it['mask']
+        if LIMB_EDGE:
+            e = m.copy()
+            e[1:] &= m[:-1]; e[:-1] &= m[1:]; e[:, 1:] &= m[:, :-1]; e[:, :-1] &= m[:, 1:]
+            m = e
+        ys, xs = np.nonzero(m)
+        X, Y = (xs + b[0] + 0.5) * k, (ys + b[1] + 0.5) * k
+        near = (X - c[0]) ** 2 + (Y - c[1]) ** 2 <= rad * rad
+        out += list(zip(X[near], Y[near]))
+    if len(out) > 400:
+        out = [out[i] for i in np.linspace(0, len(out) - 1, 400).astype(int)]
+    return out
+
+
+def on_top(items, frame, xy):
+    """R19 part 2: the layer painted on top at screen point xy: the last one recorded whose own dots cover it and
+    whose colour is the frame's there (cover records layers in painting order; a body's record has the arms painted
+    after it cut out, so a far arm drawn first is under the body). None when no layer explains the dot."""
+    x, y = xy
+    if not (0 <= x < frame.shape[1] and 0 <= y < frame.shape[0]):
+        return None
+    pix = frame[int(y), int(x)].astype(int)
+    for it in reversed(items):
+        if 'mask' not in it:
+            continue
+        k, b = it['k'], it['box']
+        X, Y = int(x / k), int(y / k)
+        if b[0] <= X < b[2] and b[1] <= Y < b[3] and it['mask'][Y - b[1], X - b[0]] \
+                and np.abs(it['px'][Y - b[1], X - b[0]][:3].astype(int) - pix).max() <= 40:
+            return it
+    return None
+
+
+def _limb_shows(r, items, frame, who, s, xy):
+    """R19 part 2 (Coplifting's 7 SEEN lines, all false: an officer's dark beard matched the robber's sleeve behind
+    him; the employee's navy back matched her own forearm under it): does the part ITSELF show, not merely some paint
+    of this person's colour? Its own drawn dots round its middle (limb_dots) with its own layer on top (on_top)."""
+    dots = limb_dots(r, items, who, s, s.centre)
+    if dots is None:
+        return _shows(items, frame, who, xy)
+    own = {id(it) for it in _limb_layers(items, who, s.part)}
+    n = sum(1 for d in dots if id(on_top(items, frame, d)) in own)
+    return n >= LIMB_HITS and n >= LIMB_SHARE * len(dots)
+
+
+def _limb_over(r, items, frame, who, s, owners):
+    """R19 part 2 (Coplifting 11.5 s: the robber's arm, by the numbers behind the fridge's end post, is drawn BESIDE
+    it, not over it; 15.05 s: the employee's hand beside the tray's rim): does the picture paint the part's own dots on
+    top of the thing's own paint (both layers there, the part's on top) in at least LIMB_HITS places? None when the
+    part has no layer of its own (then the old one-dot look decides)."""
+    dots = limb_dots(r, items, who, s, s.centre)
+    if dots is None:
+        return None
+    own = {id(it) for it in _limb_layers(items, who, s.part)}
+    under = [it for it in items if it.get('owner') in owners and it.get('kind') != 'person' and 'mask' in it]
+    n = 0
+    for d in dots:
+        if id(on_top(items, frame, d)) not in own:
+            continue
+        for it in under:
+            k, b = it['k'], it['box']
+            X, Y = int(d[0] / k), int(d[1] / k)
+            if b[0] <= X < b[2] and b[1] <= Y < b[3] and it['mask'][Y - b[1], X - b[0]]:
+                n += 1
+                break
+    return n >= LIMB_HITS
+
+
 def _collides(r, frame, items, who, s, at, entered):
+    """R19 part 2: the part's own drawn dots near the meeting place (limb_dots); a collision shows where the thing's
+    paint covers enough of them (the limb vanishes into it). R18 part 2's looks round the part's solid shape stay only
+    for a part with no layer of its own: the solid is a little off the drawn limb, so its side looks landed beside the
+    drawn hand, on the glass, and listed hands resting in front of it (Coplifting's 21 lines)."""
+    dots = limb_dots(r, items, who, s, at)
+    if dots is None:
+        return _collides_solid(r, frame, items, who, s, at, entered)
+    hits = sum(1 for xy in dots if _shows(items, frame, entered, xy, piece=True) and not _shows(items, frame, who, xy))
+    return hits >= LIMB_HITS and hits >= LIMB_SHARE * len(dots)
+
+
+def _collides_solid(r, frame, items, who, s, at, entered):
     """R18 part 2 (Sam, 9 Dec: "a character moving in front of an object ... That's not the same as a clipping issue,
     whereby those two things collide"): does the PICTURE show part s going into `entered` at the meeting place `at`?
     Yes when, round that place, the thing's paint covers some of the part (the limb vanishes into it); no when the
@@ -719,7 +828,7 @@ def seen_through(r, frame, items):
                 continue
             p = s.centre
             xy = _screen(r, p)
-            if xy is None or not _shows(items, frame, who, xy):
+            if xy is None or not _limb_shows(r, items, frame, who, s, xy):
                 continue
             hit, cross = set(), []
             for pl in r.plates:
@@ -748,6 +857,8 @@ def seen_through(r, frame, items):
             # the paint of ANY solid thing between him and the lens there explains the dot (a dark hoodie behind a
             # dark door frame: the eye sees the frame, not him; Coplifting chat 15: two posts stood in front of the
             # robber outside, and the dot was the OTHER post's paint, so only asking the one tested was fooled)
+            if cross and _limb_over(r, items, frame, who, s, {q['owner'] for q in cross}) is False:
+                continue                                   # R19 part 2: the picture shows the part beside it, not over it
             if cross and not any(_shows(items, frame, o, xy, piece=True) for o in {q['owner'] for q in cross}):
                 out += [(who, s.part, pl['owner'] + _what(pl), xy) for pl in {q['owner']: q for q in cross}.values()]
     return out

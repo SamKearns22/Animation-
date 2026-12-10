@@ -7,6 +7,7 @@ read again at every step) and the one fault that mattered was easy to miss.
 prints:  pre-flight: 14 fault(s) -- AUDIT PASSES THROUGH 7, plan 2, caption 1 ... (full list: OUT_DIR/film-preflight.txt)
          then the first FIRST faults, one line each, cut to WIDTH characters.
 """
+# BUILT-IN 19 | Every check ends PASS, FAULT or COULD NOT TEST, never silent. | test: none named
 import os
 import re
 

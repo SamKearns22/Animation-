@@ -1026,6 +1026,7 @@ def _phone_look(film, ds):
         print(f'phonelook: no picture ({e})', file=sys.stderr)
 
 
+# BUILT-IN S12 | Every person is marked woman or man (loading the people file refuses an unmarked one); the cast sheet build then checks each reads as that sex in every view. | test: womens_builds, people_must_say_woman_or_man
 def load(film):
     """The film's people file -> {who: engine person} (crowds apart: crowds())."""
     ds = {w: d for w, d in parse(open(people_file(film)).read()).items() if 'crowd' not in d}

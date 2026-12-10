@@ -52,6 +52,8 @@ above eye level, so from a high camera a person stayed an upright flat picture.
     python3 source/lying.py sheet OUT.jpg     the test sheet (three people, every pose, four camera heights)
     python3 source/lying.py check             contacts for every pose and person, and the fall's hand-over
 """
+# BUILT-IN 32 | Falling pieces settle flat side down, never overlap, with shadow only where they touch. | test: none named
+# BUILT-IN L1 | People lying down or seen from high have real depth. | test: none named
 import math
 import os
 import sys

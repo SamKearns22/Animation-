@@ -8,6 +8,7 @@ silent piece gets silence), then joined end to end.
   frames(path), rate(path)              counted frames; the frame rate as written
   python3 source/join.py OUT.mp4 A.mp4 B.mp4 ...
 """
+# BUILT-IN S4 | Video joins always at 24 frames a second. | test: joins_at_24
 import os
 import re
 import subprocess

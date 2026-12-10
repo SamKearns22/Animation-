@@ -95,6 +95,7 @@ class NoPhoto(ValueError):
     pass
 
 
+# BUILT-IN 100 | A new prop kind is not drawn without its own reference photo; before pictures go out it is looked at alone from every camera, and the send step advises if not. | test: prop_sheet_rule
 def need_photo(kind_name):
     """places.Piece: a new kind (or a new item of it) is not drawn without its own reference photo."""
     if os.environ.get('PROPSHEET_OFF'):

@@ -64,6 +64,8 @@ A film joins in by giving, besides SHOTS, FPS, DUR and cam_for(t):
       (or --out) (rule 19).
 Also run by preflight.py through the film's audits(): return audit.check(film) there.
 """
+# BUILT-IN 22 | My set dressing is shown clear of every action spot. | test: none named
+# BUILT-IN 6 | Nothing pops in or out of view. | test: none named
 import fnmatch
 import importlib
 import math

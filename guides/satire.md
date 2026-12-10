@@ -284,8 +284,6 @@ The list is shown to Sam with the brief questions, and ticked on the check sheet
 - **Cut a recording only in a moment of silence** (Sam, 16 Oct): find the quiet gap before the first wanted word (loudness in
   20 ms steps), cut there and lay silence in front; never start earlier to be safe (a scrap of the word before is heard).
 - **No added room tone** (The Traitors): the levelling lifts it into audible static. Silence between lines stays silent.
-  The hiss check listens only in those silences (`filmkit.hiss_check(mix, SR, end, voice=voice)`, rule S3): it looks
-  for a steady high "sss" (noise laid under the film), never the "s" sounds in speech.
 - Never squash the voice to make it loud: `MA.master` evens out loud stretches gently (down over 30 ms, back over
   300 ms), masters at -16 LUFS and limits by 3 dB at most (checked: `MA.limit_check`). Phone takes peak about 20 dB over
   their average; squashed 8 dB to reach -14 LUFS, they crackled on a phone.
@@ -322,8 +320,8 @@ everything else, subtitles printed as text: proofread them now), the general aud
 stretching, frozen; actions, including elbows staying on their own side; eyelines; the title clear of everyone), and a
 contact sheet with the safe area, and the shared checks (housestyle, plan, benchmark, sets, audit with kitchecks,
 viewchecks, clipcheck, voices, hookcheck, musiccheck, linecheck, sizes, landmarks: see 'Getting it right first time').
-Fix every fault, or list a deliberate one (`FAST_OK`/`allow`/`ALLOWED`/`LINE_OK`) with its reason. It REFUSES to start
-(rule 14) while the brief checklist in the film's notes has a blank "done?" row or the notes have no "Composition sheet
+Fix every fault, or list a deliberate one (`FAST_OK`/`allow`/`ALLOWED`/`LINE_OK`) with its reason. It ADVISES (rule 14; never refuses, rule 93, 10 Dec)
+when the brief checklist in the film's notes has a blank "done?" row or the notes have no "Composition sheet
 sent: DATE, FILE" line, and fails a shot missing anyone in `SHOT_CAST`. It prints a short summary; every fault goes to
 `OUT_DIR/NAME-preflight.txt` (rule 19). Every `--small` or `--span` render has the film time and shot in its top-left
 corner (rule 29).

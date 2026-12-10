@@ -2085,6 +2085,61 @@ def solid_room_true_sizes():
 
 
 @test
+def solid_room_reads_each_limbs_dots():
+    """R19 part 2 (Sam, 9 Dec, on four touches: "the hands are resting naturally on the glass. These are all false
+    positives"): the touch check reads each arm's and hand's OWN drawn dots (cover records each arm with its hand as
+    its own layer), not looks round its solid shape, which land beside the drawn hand, on the glass. 8.4 s: the
+    manager's hanging hand at the middle case's glass, and 9.8 s: the employee's hand and forearm at the oven, are
+    drawn in front: no collision. Both ways: the same frame with the oven painted over her hand's own dots (the limb
+    vanishing into it) is a collision. And moveplan.rest_on, the default for a hand meeting a surface in new films'
+    moves, puts the hand's contact point half a real hand's thickness off the surface."""
+    import sys
+    sys.path.insert(0, 'source')
+    import numpy as np
+    import coplifting as C
+    import world as W
+    import moveplan as M
+    import truesize as T
+    import views as V
+    found, clear, caught = [], [], None
+    for t in (8.4, 9.8):
+        r, fr, items = W.measure(C, t)
+        for who, part, thing, pen, at in W.through(r):
+            ent = thing.split("'s ")[0]
+            if not part.startswith(('forearm', 'hand')) or who not in r.people:
+                continue
+            s = next(x for x in r.people[who]['solids'] if x.part == part)
+            if W._collides_solid(r, fr, items, who, s, at, ent):   # what the old looks listed
+                found.append((t, who, part))
+                clear.append(not W._collides(r, fr, items, who, s, at, ent))
+                if caught is None and who == 'employee':
+                    dots = W.limb_dots(r, items, who, s, at)
+                    fr2 = fr.copy()
+                    box = [int(min(x for x, _ in dots)), int(min(y for _, y in dots)),
+                           int(max(x for x, _ in dots)) + 1, int(max(y for _, y in dots)) + 1]
+                    m = np.zeros((box[3] - box[1], box[2] - box[0]), bool)
+                    for x, y in dots:
+                        m[int(y) - box[1], int(x) - box[0]] = True
+                        fr2[int(y), int(x)] = (201, 122, 37)
+                    px = np.zeros(m.shape + (4,), np.uint8)
+                    px[...] = (201, 122, 37, 255)
+                    fake = dict(owner=ent, kind='piece', name=ent, k=1.0, box=tuple(box), mask=m, px=px)
+                    caught = W._collides(r, fr2, items + [fake], who, s, at, ent)
+    j = V.standing({'height': 1.75})
+    pt, up = (60.0, 330.0, 200.0), (0.0, -1.0, 0.0)
+    M.rest_on(j, 'R', pt, up, 'palm')
+    wr, el = j['wrR'], j['elR']
+    d = np.subtract(wr, el)
+    tip = np.add(wr, d / np.linalg.norm(d) * V.F.HAND['palm'])
+    want = np.add(pt, np.multiply(up, T.PALM_THICK / V.M_PER_UNIT / 2))
+    miss = float(np.linalg.norm(tip - want))
+    ok = len(found) >= 3 and all(clear) and caught is True and miss < 1.0
+    return ok, (f'{len(found)} hand/forearm touches the old looks listed at 8.4 and 9.8 s, {sum(clear)} clear now '
+                f'({found[:3]}); the oven painted over her hand: {"caught" if caught else "MISSED"}; rest_on: contact '
+                f'{miss:.2f} units off a palm\'s half thickness above the counter')
+
+
+@test
 def moveplan_scan_and_plan_check():
     """Rule 102: scan() looks every 12th of a second and every 48th only round a fault (Sam, 8 Dec: "Every 48th of a
     second seems crazy"); the plan check names a NEW move row with no numbers plan and is quiet once one is recorded,

@@ -511,6 +511,7 @@ class Mount:
 
 
 # ------------------------------------------------------------------------------------------------ checks
+# BUILT-IN S10 | Riding uses real pace speeds and the rider's seat matches the pace. | test: none named
 def check(mount=None, gaits=None):
     """Every gait sampled finely: planted hooves never slide on the ground, no leg stretches, the rider reaches."""
     import body as B_

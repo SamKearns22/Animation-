@@ -914,7 +914,6 @@ def checks():
     if any(ln['_voice'] is not None for ln in LINES):
         mix, voice, rest = soundtrack(stems=True)
         faults += filmkit.voice_balance(voice, rest, SR, windows)
-        faults += filmkit.hiss_check(mix, SR, BLACK_AT, voice=voice + rest)
     if faults:
         raise ValueError('check: ' + '; '.join(faults))
 

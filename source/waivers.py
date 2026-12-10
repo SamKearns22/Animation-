@@ -92,6 +92,7 @@ def entries(film):
     return out
 
 
+# BUILT-IN 13 | Every check lives in the shared kit and runs on every film and person; anyone left out has a written reason. | test: none named
 def gate_faults(film, text=None):
     """Rule 13 at pre-flight's gate: (faults, listing). Each exception in the film's settings needs a row in the notes'
     exceptions table with a reason and where it was looked at full size; the listing names every one."""
@@ -178,6 +179,7 @@ def look_faults(log, table=()):
     return out
 
 
+# BUILT-IN 80 | Anyone seated front on shows knees and lap; sitting never dips the head. | test: none named
 def lap_faults(drawn, table=()):
     """Rule 80 (Sam, 7 Nov): anyone seated front on (the front or three-quarter view) shows knees and lap (views.py
     draws them when the pose sets j['lap']: sitting.py's poses do; the old moves.seated does not). A lap below the

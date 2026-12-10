@@ -658,16 +658,6 @@
    "plan": "extend the send gate to new stills of the film (not check sheets or report pages); needs Sam's Y on the proposal route, since it changes every picture send",
    "kind_before": "judge"
   },
-  "S3": {
-   "rule": "No added background hiss; the hiss check listens only between lines.",
-   "status": "proven",
-   "tests": [
-    "hiss_heard_only_between_lines"
-   ],
-   "example": "kittest hiss_heard_only_between_lines: Rule S3 (Flying Whales): speech full of \"s\" sounds is not hiss; noise in the gaps between lines still is.",
-   "notes": "",
-   "kind_before": "code"
-  },
   "S4": {
    "rule": "Video joins always at 24 frames a second.",
    "status": "next",
@@ -919,8 +909,7 @@
    "status": "proven",
    "tests": [
     "plain_check_fields",
-    "proposal_route_hook",
-    "plain_words_every_message"
+    "proposal_route_hook"
    ],
    "example": "notes/learn/plain-words/bad-1-first-report-reply.md, bad-2-two-small-items.md (Sam: \"Let's move through these one at a time in simple language\", \"I don't understand\"); good-1-failing-tests.md passes",
    "notes": "CR (plain words failed in the 19 Nov review chat)",
@@ -1126,17 +1115,6 @@
    "notes": "check: propose.py hook locked_line.",
    "kind_before": "none"
   },
-  "N29": {
-   "rule": "One message, never twice: if a checker stops a reply after Sam has seen it, the resend is only the changed line, never the whole message again.",
-   "anchor": "One message, never twice (Sam, 22 Nov):",
-   "status": "partly",
-   "tests": [
-    "plain_words_one_resend"
-   ],
-   "example": "Sam, 22 Nov 23:18: \"You keep sending me messages twice\" (chat 56d8e5c4: the guard stopped a reply at 23:16:58 and the whole reply was sent again at 23:17:10; saved as notes/proposals/guard-film-questions/example-22nov.json). kittest guard_one_correction replays it: the block now names question 2 and asks for one Correction line; the whole resend is caught (logged as a full repeated reply and a let-through), a right one-liner is cleared.",
-   "notes": "check: propose.py hook (guard-film-questions Change 1, chain B chat 4, 23 Nov). Partly: the proposal guard only; the watcher's daily-line stop (watcher.py stop) still asks for a resend, which is precheck-reply's Change 2 (waits on Sam's pick).",
-   "kind_before": "none"
-  },
   "S12": {
    "rule": "Women's bodies: every woman reads as a woman in every view and is drawn on her own measured build.",
    "anchor": "| S12 | **Women's bodies (Sam, 23 Nov, notes 5 and 7):**",
@@ -1252,10 +1230,8 @@
   "N36": {
    "rule": "Never tell Sam his chats are long unless admitting the handover tool is broken.",
    "anchor": "Never tell me my chats are long (Sam, 26 Nov, permanent):",
-   "status": "proven",
-   "tests": [
-    "never_blame_long_chats"
-   ],
+   "status": "cannot yet",
+   "tests": [],
    "example": "Sam, 26 Nov (Open Wounds chat 39): \"Stop telling me chats are long unless you are admitting that your own tool is broken.\" kittest never_blame_long_chats: chat 39's own reply (long chats as a cause of cost) is stopped by the plain-words check; a sentence owning the handover tool's failure passes.",
    "notes": "Entry written by R8 chat 3 (the handover check found the rule with none; the rule, check and test came from Open Wounds chat 39).",
    "kind_before": "new"
@@ -1263,19 +1239,15 @@
   "N37": {
    "rule": "Never suggest a Hook Text to Sam; leave it blank until he provides it.",
    "anchor": "The Hook Text is mine (Sam, 27 Nov):",
-   "status": "proven",
-   "tests": [
-    "hook_text_never_suggested"
-   ],
+   "status": "cannot yet",
+   "tests": [],
    "example": "Sam, 27 Nov (The Patriot 5 plan chat): \"You never need to suggest hook texts to me. Leave that blank until I provide it.\" Saved example notes/learn/plain-words/bad-7-hook-suggest-27nov.md; kittest hook_text_never_suggested runs the plain-words check on it.",
    "notes": "Entry written by patriots5 chat 2 (the handover check found the rule with none; the rule, check and test came from the plan chat)."
   },
   "W16": {
    "rule": "The Hook Text is Sam's: never suggest one; leave it blank until he gives it.",
-   "status": "proven",
-   "tests": [
-    "hook_text_never_suggested"
-   ],
+   "status": "cannot yet",
+   "tests": [],
    "anchor": "The Hook Text is mine (Sam, 27 Nov):",
    "example": "notes/learn/plain-words/bad-7-hook-suggest-27nov.md: the Patriot 5 plan chat's two sentences offering \"Danny Tommo is behind bars\" (Sam, 27 Nov: \"You never need to suggest hook texts to me. Leave that blank until I provide it.\")",
    "notes": "Sam's Y, 27 Nov; check: plainwords.hook_suggested",
@@ -1325,16 +1297,6 @@
    "notes": "Sam 30 Nov: \"learn from the Andy-Pat-Milburn scenes from Milburn for an example of good acting. That is the minimum standard we need for facial acting\" / \"And physical acting\"",
    "kind_before": "none",
    "done": "30 Nov (Disgraced chat 5)"
-  },
-  "W17": {
-   "rule": "Run the plain-words check on a draft before sending it to Sam; fix every flagged word first.",
-   "anchor": "Check the draft before sending (Sam, 2 Dec, permanent):",
-   "status": "cannot yet",
-   "tests": [],
-   "example": "Sam, 2 Dec (CLAUDE.md): the plain-words check ran only after he had seen a reply, so a block made him read two messages",
-   "notes": "added by the tool audit chat 1 (2 Dec): the rule came in commit 700f1291 without its entry, which stopped every handover",
-   "learn": "a step that runs on a reply before Sam sees it; the app gives no such step today, so the chat runs python3 source/plainwords.py check - on its draft by hand",
-   "kind_before": "none"
   },
   "W-process-apart": {
    "rule": "Work on improving the process between films is costed separately and never counts toward a film's 15% of a week (Sam, 2 Dec).",
@@ -1479,6 +1441,17 @@
    "example": "kittest prop_sheet_rule: 7 Dec, Coplifting: the Greggs bakes took seven rounds of Sam's notes (\"Are those the shapes of donuts?\", sausage rolls and steak bakes \"don't look like the items\"); the till, made a new kind with no photo, is refused by the kit; with a photo, the send step refuses a picture until its sheet is drawn and looked at",
    "notes": "",
    "kind_before": "none"
+  },
+  "102": {
+   "rule": "Moves by numbers: every new or complex move is worked out in numbers in the film's own solid 3D space (every target tried from every sensible spot, only what passed drawn) before anything is drawn.",
+   "anchor": "| 102 | **ASK (the film must call the tool; not yet automatic):** **Moves by numbers**",
+   "status": "partly",
+   "tests": [
+    "moves_by_numbers_plans_like_the_robber",
+    "layer_check_sees_who_is_in_front",
+    "moveplan_scan_and_plan_check"
+   ],
+   "example": "Sam, 8 Dec (Coplifting animatic 2 chat): \"The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly.\" and \"this method of animating movement needs to become a principle way of working, especially for complex shots.\" kittest moves_by_numbers_plans_like_the_robber plans the robber's grabs from the same tries (31 of 70 passed, 5 from one spot) and keeps the failure that came before: the head sank into the chest because no measure saw how a body looks. Partly: one body's own parts crossing, how a body looks, and falling or bending things are not yet seen (said to Sam plainly)."
   }
  },
  "_baseline": {

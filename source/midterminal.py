@@ -676,7 +676,6 @@ def checks():
                 raw[s:s + len(ln['_voice'])] += ln['_voice'][:n - s]
         faults += MA.limit_check(raw, int(BLACK_AT * SR))
     mix, voice, rest = soundtrack(stems=True)
-    faults += filmkit.hiss_check(mix, SR, BLACK_AT, voice=voice + rest)
     for q in filmkit.sound_questions({'voice': voice, 'background': rest, 'mix': mix}, SR,
                                      cuts=[a for _, a, _ in SHOTS[1:]], end=BLACK_AT):
         print('QUESTION FOR SAM:', q)
