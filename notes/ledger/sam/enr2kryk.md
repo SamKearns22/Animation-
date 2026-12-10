@@ -11,3 +11,6 @@ Produce a more elegant plan that understands all three points deeply and offers 
 ### 2026-12-10T04:25:30
 What benefit would 3 bring?
 
+### 2026-12-10T04:27:01
+Do all 3. See if what you build notices that the two cops are looking in the wrong place and not 'at' the manager in Coplifting
+
