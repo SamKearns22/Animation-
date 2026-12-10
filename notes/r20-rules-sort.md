@@ -18,3 +18,11 @@ part of the kit, not rules to read ("Right first time").
 ## Sam, 10 Dec
 - Sam: "Explain 3" (moves by numbers: answered in chat) and "room tone shouldn't be a check we need anymore and can be deleted entirely from project."
 - Next (Opus, medium; a fix): delete room tone entirely: rule S3 (already out of the rulebook? no: it is an ASK row), `filmkit.hiss_check` and its kittest `hiss_heard_only_between_lines`, the calls in the films (about 17 files: grep -il "room tone|hiss" source), `rule_proofs.json` entry, catalogue lines, and any code that ADDS room tone. Keep every film's output sound as it is today unless a film actually lays room tone. Tell Sam what went (one "Lost:" line). Then the other four ASK questions still wait on Sam.
+
+## Sam, 10 Dec: "follow your recommendations for the ASK questions" (all five = Y to my pick)
+1. Make the small ones automatic: likeness of famous heads (the cast sheet advises when a head has no likeness pass), woman or man marked on every person, voice polish (the finishing step applies it by default). Room tone is NOT in this list: Sam had it deleted entirely (another chat).
+2. Hair, beards and eye-lines: one priced proposal each (what it makes, cost, steps), no building until Sam says Y to a price.
+3. Moves by numbers: leave as a tool the film calls, with its warning. Nothing to do.
+4. Rule 14: the pre-run check's refusal to run until the brief is filled in and the shot board is delivered becomes advice only (rule 93); say so in the rulebook's tool-list line and its history.
+5. Add the saved example for rule 102 to source/rule_proofs.json from Sam's own words (notes/ledger/sam, rule-history "Rule 102"), so the saved-example test passes.
+- Next (Opus, medium; chain after the room tone chat has pushed: fetch and merge the main line first): do 1, 3 (nothing), 4, 5; then price 2 as three plain proposals sent to Sam as one numbered Y/N message. Each automatic one: the old row leaves the rulebook, a BUILT-IN tag goes beside the code (`builtin.py`), a test is named.
