@@ -31,6 +31,8 @@ MAP
   reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search
                      for that film (a blind spot), or one no show call pointed to (reach_faults); a chat with no
                      show call is the live reminder's (.claude/hooks/finderwarn.py)
+  nextmodel ........ (Sam, 10 Dec) `handover.py nextmodel --film NAME` prints the model the NEWEST Next line names: run it
+                     BEFORE create_session and open the chat on that model; more than one Next line is flagged at start
   model ............ in end and start: the Next line may not join Opus work with Sonnet work (render, finish.py,
                      sending, filing) nor give Sonnet a fix or build (Sam, 15 Nov: chat 30 rendered on Opus)
   watcher .......... in start: the watcher's standing BROKEN list, any unwired tool, the kit-test marks (source/watcher.py; R21)
@@ -461,8 +463,11 @@ def model_faults(film, notes=None):
     p = notes or os.path.join(ROOT, 'notes', f'{film}.md')
     if not film and not notes or not os.path.exists(p):
         return []
-    nxt = next((ln for ln in open(p, encoding='utf-8') if ln.lstrip('- *').lower().startswith('next')), '')
+    lines = next_lines(p)
+    nxt = (lines or [''])[-1]                                  # the NEWEST Next line counts (Sam, 10 Dec)
     out = []
+    if len(lines) > 1:
+        out.append(f'NEXT: the notes hold {len(lines)} Next lines; the newest one counts. Move the old ones to the archive so one is left')
     if re.search(r'\bopus\b', nxt, re.I) and not re.search(r'\bsonnet\b', nxt, re.I) and ROUTINE.search(nxt):
         out.append('MODEL: the Next line gives Opus routine work ("' + ROUTINE.search(nxt).group(0) + '"): split it, '
                    'Opus for the fix, then a Sonnet chat (opened by the Opus one) for the render, finish.py and sending '
@@ -950,12 +955,22 @@ def learn_first_lines(film=None, text=None):
     return [LEARN_FIRST] + need if need else []
 
 
+def next_lines(path):
+    """Every 'Next' line of a film's notes, oldest first. Sam, 10 Dec: a stale 'Next (Sonnet)' line left above newer
+    'Next (Opus)' lines made two new chats read the wrong model and open chats of their own (about 91 cents wasted).
+    The NEWEST Next line is the one that counts everywhere (next_model, model_faults); more than one is flagged."""
+    try:
+        return [ln for ln in open(path, encoding='utf-8') if ln.lstrip('- *').lower().startswith('next')]
+    except OSError:
+        return []
+
+
 def next_model(film, notes=None):
     """The model the film notes' Next line gives the next chat: the first model named on it ('' when none)."""
     p = notes or (film and os.path.join(ROOT, 'notes', f'{film}.md'))
     if not p or not os.path.exists(p):
         return ''
-    nxt = next((ln for ln in open(p, encoding='utf-8') if ln.lstrip('- *').lower().startswith('next')), '')
+    nxt = (next_lines(p) or [''])[-1]                          # the NEWEST Next line counts (Sam, 10 Dec)
     m = re.search(r'opus|sonnet|haiku|fable', nxt, re.I)
     return m.group(0).lower() if m else ''
 
@@ -1020,6 +1035,10 @@ def main(argv):
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
         return report(faults, f'(end of chat, {film})')
+    if cmd == 'nextmodel':                      # Sam, 10 Dec: run this BEFORE create_session and use what it prints
+        want = next_model(opt('--film'), opt('--notes'))
+        print(want or 'none named: the notes have no Next line with a model')
+        return 0 if want else 1
     if cmd == 'start':
         tail = pos[0].split('_')[-1][-8:].lower()
         p = os.path.join(LOGDIR, f'{tail}.md')
