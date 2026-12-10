@@ -28,3 +28,12 @@ part of the kit, not rules to read ("Right first time").
 - Next (Opus, medium; chain after the room tone chat has pushed: fetch and merge the main line first): do 1, 3 (nothing), 4, 5; then price 2 as three plain proposals sent to Sam as one numbered Y/N message. Each automatic one: the old row leaves the rulebook, a BUILT-IN tag goes beside the code (`builtin.py`), a test is named.
 
 ## Done 10 Dec (chat 2): room tone deleted entirely (rule row S3, hiss_check, its kit test, proofs entry, catalogue lines, calls in 7 films). No film laid room tone, so no sound changes. The other four ASK questions: see 'follow your recommendations' above.
+## R21 (Sam, 10 Dec): trim the watcher ("Y, go with the trimmed version")
+Sam found the watcher's daily line meaningless ("Watcher: 42 systems checked, 17 still broken (on the list, each owned)") and asked if it is useful at all. Findings (source/watcher.py `stop()` about lines 384-425; `owned()` about line 373): "owned" matched by CATEGORY (the word before |), so any new fault in a category already on notes/logs/broken.md (rules, unlisted) was silently treated as owned, and the 7-day expiry in its docstring is never checked; 12 of the 17 faults were rule-paperwork (ruleproofs: a rule with no saved example, or naming a kittest that does not exist), 5 were "no promise written" for tools.
+Sam's Y: keep only the core, drop the rest, tell Sam nothing unless a core check is broken.
+- KEEP (live checks): the saver of Sam's messages; chat hand-offs (the chain opening the next chat, the main-line save); every automatic helper (hook) still runs; the code finder reminder if it is cheap.
+- DROP from the watcher: the ruleproofs faults (ruleproofs.py and its handover-end gate stay as they are; only the watcher stops repeating them) and the "UNLISTED: has no promise" complaints.
+- Stop step: silent unless a kept check is broken; then ONE plain line for Sam ("Broken: what, in plain words; fixing it first"). No daily count line.
+- Ownership per fault (the whole id), expiring after 7 days, so a new fault is never silenced by an old entry.
+- Update the kittest `watcher_catches_last_weeks_four`; the watcher's own docstring; the kit list line in handover start.
+- Next (Opus, medium; a fix to a tool, process work costed apart): do the above; run `python3 source/watcher.py check` before and after and report both counts to Sam in plain words (numbers by topic, no codes).
