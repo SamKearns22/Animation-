@@ -1121,6 +1121,9 @@ def layered(r, frame, items):
                     rad = fs.r * float(r.cam['lens']) / max(fs.centre[2], 0.05)
                     if _seg_dist(np.array(xy), np.array(fa), np.array(fb)) > rad * 0.8:
                         continue                           # they do not cross on screen there
+                    dots = limb_dots(r, items, nw, ns, ns.centre)    # where the drawing really put the nearer part (the
+                    if dots:                                          # solid's middle can sit off its drawn limb: a false call)
+                        xy = (float(np.mean([d[0] for d in dots])), float(np.mean([d[1] for d in dots])))
                     if _shows(items, frame, fw, xy) and not _shows(items, frame, nw, xy):
                         seen.add((fw, fs.part, nw, ns.part))
                         out.append((fw, fs.part, nw, ns.part, xy))

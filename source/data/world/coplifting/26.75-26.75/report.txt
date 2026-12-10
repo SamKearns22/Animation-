@@ -1,0 +1,11 @@
+The solid room: coplifting 26.75-26.75 s, 1 frames at 12 a second
+  THROUGH: RAN on 1 frames of 1
+  SEEN: RAN on 1 frames of 1
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: DID NOT RUN (nobody reaches or takes anything in this span)
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 1 frames of 1
+  DEPTH: officer1 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: officer2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 1 frames)
+  DEPTH: robber placed by the feet (or the staging); the other agrees within 2 cm (worst 2 cm, 1 frames)
+  nothing found
