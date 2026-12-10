@@ -147,12 +147,15 @@ Gate (Statement One and Right first time):
   full size, 50.23 s the least sure (shelf and head close). The R18 and R19 looks caught them by the same
   off-the-limb points that made the shop's false lines. Sam judges them (notes/r19-part2-dropped.jpg; caught:
   notes/r19-part2-robber.jpg; shop: notes/r19-part2-shop.jpg).
-- GAP found (there before this job too): once through the door (59.92-60.75 s, every 12th of a second) the robber
-  stands INSIDE the fridge behind its closed glass and nothing is listed: no panel is crossed, and SEEN skips glass.
-  The check has no "a person inside a thing" look. Proposed to Sam as the next tool job, not built.
+- (Withdrawn, Sam 10 Dec: "He isn't 'standing in a fridge'".) I claimed a gap: the robber inside the fridge at
+  59.92-60.75 s. Wrong: measured, he stands in the aisle 42 cm past the fridge's far end (body z 5.11 m, fridge ends
+  4.69 m), seen through its glass end. I judged by eye from the picture before measuring. Lesson: measure the room
+  before naming a fault from a picture.
 - (5) moveplan.rest_on(j, side, point, normal, shape='palm'): the default for a hand meeting a surface in new films'
   moves (written into moveplan's ORDER OF WORK, step 5): truesize.on_surface lifts the target half a real hand's
   thickness, moveplan.arm_to solves the elbow. Nothing calls it yet; finished films draw from their saved copies.
 - Kittest solid_room_reads_each_limbs_dots (new): 6 hand/forearm touches the old looks listed at 8.4 and 9.8 s all
   clear; the oven painted over her hand's dots caught; rest_on's contact point within 0.01 units. R18's
   solid_room_lists_only_seen_touches and R19's solid_room_true_sizes still pass.
+- Sam, 10 Dec: Q1 Y ("there are no problems": the robber moments no longer listed are fine); Q2 Y (onto the main
+  line, done); Q3 N (the "inside the fridge" gap was my mistake, above).
