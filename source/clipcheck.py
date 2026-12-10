@@ -238,6 +238,9 @@ def person_solids(owner, j, X, Z, yaw=0.0, sp=None, roll=0.0):
         dx, dy = (x * math.cos(a) + z * math.sin(a)) * U, (SOLE - y - bob) * U
         dx, dy = dx * math.cos(rr) - dy * math.sin(rr), dx * math.sin(rr) + dy * math.cos(rr)
         return np.array((X + dx, dy, Z + (x * math.sin(a) - z * math.cos(a)) * U))
+    ts = _true_sizes(sp)
+    if ts:
+        return _true_solids(owner, j, W, ts)
     out = []
     for dx in (-60, 60):                                     # the torso: two capsules side by side, shoulders to hips
         out.append(capsule(owner, 'body', W((dx, 60, 0), True), W((dx * 0.8, 440, 0)), 0.11))
@@ -256,6 +259,83 @@ def person_solids(owner, j, X, Z, yaw=0.0, sp=None, roll=0.0):
         out.append(capsule(owner, 'shin' + side, knee, foot, 0.05))
         out.append(capsule(owner, 'foot' + side, foot, W(np.add(j['foot' + side], (0, 25, 90))), 0.04))
     return out
+
+
+def _true_sizes(sp):
+    """This person's measured sizes (truesize.py, R19: read off the kit's own drawing of them), or None (no build
+    given, or the drawing could not be measured: then the rough stand-ins below)."""
+    if not sp or not TRUE_SIZES[0]:
+        return None
+    try:
+        import truesize
+        ts = truesize.sizes(sp)
+    except Exception:
+        return None
+    return None if '_error' in ts or ts.get('arm') is None else ts
+
+
+TRUE_SIZES = [True]      # R19: off only to rebuild the old stand-ins for a before/after count
+
+
+def _true_solids(owner, j, W, ts):
+    """R19 (Sam, 9 Dec: "all measurements of all objects and characters are appropriate"): every part at the size the
+    kit draws it for this person, in person units (W turns them into the room's metres from their height on screen).
+    Limbs: round, the drawn width across the bone. Torso: a row of capsules as wide across as drawn (front) and as deep
+    front to back as drawn (side on), its middle where the drawing puts it. Head: upright, from the drawn top of the
+    hair to the chin, as wide as the skull and as deep as the profile. Hands: flat, the drawn breadth and length past
+    the wrist, at a real hand's thickness (truesize.PALM_THICK, a fist FIST_THICK, never more than drawn), lying palm
+    down unless the forearm hangs or is raised (then the palm faces in, its breadth forward)."""
+    import truesize as TS
+    out = []
+    hd = j.get('head_dy', 0.0)
+    for nm, y0, y1, k in (('body', 60.0, 440.0, ''),):
+        acr, dep = (ts['body across'] + ts['waist across']) / 2, (ts['body deep'] + ts['waist deep']) / 2
+        r = dep / 2
+        z0, z1 = ts.get('body z', 0.0), ts.get('waist z', 0.0)
+        top, bot = max(0.0, ts['body across'] / 2 - r), max(0.0, ts['waist across'] / 2 - r)
+        n = max(2, int(math.ceil(2 * max(top, bot) / r)) + 1)
+        for u in np.linspace(-1, 1, n):
+            out.append(capsule(owner, nm, W((u * top, y0 + r * 0.5, z0), True), W((u * bot, y1, z1), True), r * U))
+    rh = min(ts['head across'], ts['head deep']) / 2
+    top, chin = ts['head top'] + hd, ts['chin'] + hd
+    a, b = top + rh, chin - rh
+    if b < a:
+        a = b = (top + chin) / 2
+    hz = ts.get('head z', 0.0) * 0.5
+    out.append(capsule(owner, 'head', W((0.0, a, hz), True), W((0.0, b, hz), True), rh * U))
+    pal, fis = TS.PALM_THICK / V.M_PER_UNIT, TS.FIST_THICK / V.M_PER_UNIT
+    for side in 'LR':
+        sh, el, wr = W(j['sh' + side], True), W(j['el' + side], True), W(j['wr' + side], True)
+        out.append(capsule(owner, 'arm' + side, sh, el, ts['arm'] / 2 * U))
+        out.append(capsule(owner, 'forearm' + side, el, wr, ts['forearm'] / 2 * U))
+        shape = j.get('hand', {}).get(side, 'fist')
+        if shape != 'none':
+            e3, w3 = np.asarray(j['el' + side], float), np.asarray(j['wr' + side], float)
+            d = w3 - e3
+            d = d / (np.linalg.norm(d) or 1.0)
+            if abs(d[1]) < 0.8:                              # palm down: its breadth level, across the forearm
+                v = np.cross(d, (0.0, -1.0, 0.0))
+            else:                                            # hanging or raised: the palm faces in, breadth forward
+                v = np.array((0.0, 0.0, 1.0)) - d * d[2]
+            v = v / (np.linalg.norm(v) or 1.0)
+            th = min(pal if shape in FLAT_HANDS else fis, ts['hand breadth'], ts['hand length'])
+            r = th / 2
+            ln, br = max(ts['hand length'], th), ts['hand breadth']
+            for off in np.linspace(-(br / 2 - r), br / 2 - r, 3):
+                p, q = w3 + v * off + d * r, w3 + v * off + d * (ln - r)
+                out.append(capsule(owner, 'hand' + side, W(tuple(p), True), W(tuple(q), True), r * U))
+        hip, foot = W(j['hip' + side]), W(j['foot' + side])
+        knee = W(V.knee_of(j, side))
+        out.append(capsule(owner, 'thigh' + side, hip, knee, ts['thigh'] / 2 * U))
+        out.append(capsule(owner, 'shin' + side, knee, foot, ts['shin'] / 2 * U))
+        f3 = j['foot' + side]                                # the shoe: heel to toe as drawn side on (the test
+        fy = f3[1] + (SOLE - V.ANKLE_Y) - 22.0               # pose's ankle at z 6), 44 units tall, on the sole
+        out.append(capsule(owner, 'foot' + side, W((f3[0], fy, f3[2] + ts['heel z'] - 6.0 + 22.0)),
+                           W((f3[0], fy, f3[2] + ts['toe z'] - 6.0 - 22.0)), 22.0 * U))
+    return out
+
+
+FLAT_HANDS = ('palm', 'flap', 'quote', 'point', 'thumb', 'open', 'flat', 'wave')
 
 
 # ------------------------------------------------------------------------------------------------- the checks

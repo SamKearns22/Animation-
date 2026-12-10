@@ -18,7 +18,9 @@ another person, moving through a set, anyone passing in front of anyone):
                      by kind; timeline(at, order, t0, t1, cycle, step, step_max): fitted to the shot's time, the
                      steps between spots counted. Nothing is drawn that did not pass
   5 the body ....... arm_to(j, side, target): the elbow solved from where the hand must be (out to the side, never
-                     folded across); stepup.place / arc / slides: each foot pinned to a room point, no slide;
+                     folded across); a hand meeting a surface (resting, pressing, leaning, a palm on a counter or
+                     glass): rest_on(j, side, point, normal), the default (R19 part 2, Sam's Y 9 Dec): the hand put
+                     ON the surface at a real hand's thickness (truesize.on_surface), never into it; stepup.place / arc / slides: each foot pinned to a room point, no slide;
                      limits a body cannot pass live in the drawing kit (views_d.neck_nod: the eyes do the rest)
   6 the check ...... scan(faults, t0, t1): every 12th of a second, every 48th only round a fault (Sam, 8 Dec: "Every
                      48th of a second seems crazy"); world.check over the clip before it is sent (clipstamp does)
@@ -191,6 +193,20 @@ def arm_to(j, side, target, lean=0.0, shape='fist', rise=0.0):
     E = max(Es, key=lambda e: (sg * (e[0] - S[0]) > 0, -e[2]))
     pv = V._unit(V._sub(E, C))
     return (sg * pv[0], pv[1], pv[2])
+
+
+def rest_on(j, side, point, normal, shape='palm', lean=0.0, rise=0.0):
+    """The default for a hand meeting a surface in every new film's moves (R19 part 2, Sam's Y 9 Dec: "the hand-resting
+    step the default for new films' moves"): `point` where the hand touches (person units, the torso's frame),
+    `normal` the surface's outward direction there (a counter top: up, (0, -1, 0); a wall or glass facing the person:
+    towards them). The hand is lifted off it by half its real thickness (truesize.on_surface: 3 cm open, 5 cm a fist),
+    the same size the solid room checks, so the planned touch is a touch and not a pass into the surface; the elbow
+    from arm_to above. Finished films never call it (they draw from their saved copies). Returns j."""
+    import truesize
+    import views as V
+    tgt = truesize.on_surface(point, normal, shape)
+    V.arm_to(j, side, tgt, arm_to(j, side, tgt, lean, shape, rise), shape)
+    return j
 
 
 # ---------------------------------------------------------------------------------------------- 6 the check

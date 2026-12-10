@@ -1,4 +1,4 @@
-Coplifting: planned (19 shots, 22%), beat sheet sent; HELD while the eight helper tools are mended (Sam, 7 Dec).
+Coplifting: planned (19 shots, 22%), beat sheet sent. R19 part 2 done 10 Dec: the touch check reads each hand's own drawn dots (on the main line).
 Waiting: Sam Y on the beat sheet.
 Next: tool job (notes/next-jobs.md "NOW"), Opus high, own chat; then Coplifting resumes.
 Patriots 5: posted (Sam, 2 Dec); final and story post saved, bookmarked, notes archived.

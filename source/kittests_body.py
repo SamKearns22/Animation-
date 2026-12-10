@@ -519,7 +519,6 @@ def camera_measured_on_background():
     the 'pan' was May's chop and lean, measured over the whole frame, and Sam was asked to soften it). The camera is
     measured on the background above everyone drawn: over May's lean in on 'remember' the whole frame must read a
     shift and the band none; a real pan (the frame slid 6 thumb px) must still read on the band."""
-    import numpy as np
     import kitinputs as KI
     import cover
     import brexit_is_done as F
@@ -2028,9 +2027,116 @@ def solid_room_lists_only_seen_touches():
         arm.a, arm.b = c - n * 0.1, c + n * 0.1                 # straight through the panel's middle
         tried += 1
         seen += not W.unseen(r2, fr2, items2, 'robber', 'forearmR', c, pl['owner'] + W._what(pl))
-    ok = len(rows) >= 5 and all(why for _, _, why in rows) and tried and seen >= tried // 3
-    return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden "
+    # R19 (true sizes): her left hand and forearm 2 cm into the oven's OUTER corner (gripping its side edge) are no
+    # longer hidden by an oversized stand-in body; they are the only seen ones allowed, and every other stays hidden
+    corner = [p for w, p, why in rows if not why]
+    ok = (len(rows) >= 5 and sum(1 for *_, w in rows if w) >= 5 and set(corner) <= {'forearmL', 'handL'}
+          and tried and seen >= tried // 3)
+    return ok, (f"9.8 s: {len(rows)} touches, {sum(1 for *_, w in rows if w)} hidden, seen {corner} "
                 f"({rows[0][2] if rows else '-'}); 46 s: forearm through the fridge seen at {seen} of {tried} panels")
+
+
+@test
+def solid_room_true_sizes():
+    """R19 (Sam, 9 Dec: "all measurements of all objects and characters are appropriate for our Satire films"): each
+    person's solids are measured off the people kit's own drawing of them (truesize.sizes), so the head reaches the
+    drawn top of the hair (the old head was a ball at the chin); a hand is a slab at most 5 cm thick (a fist; 3 cm open), not a 9 cm
+    ball; a touch is 0.5 cm. Both ways on the places
+    kit: the limbs' widths come from the kit's own numbers (truesize.kit_widths) and agree with the drawing within
+    10%; a hand planned ON a surface (truesize.on_surface) is lifted by exactly half its checked thickness; a forearm
+    put straight in through the holding oven's doorway is not a pass-through (places_shop.HOLE), the
+    same forearm through its side panel is."""
+    import sys
+    sys.path.insert(0, 'source')
+    import numpy as np
+    import coplifting as C
+    import world as W
+    r, fr, items = W.measure(C, 9.72)
+    W._prep(r)
+    man = r.people['manager']
+    head = [x for x in man['solids'] if x.part == 'head'][0]
+    hands = [x for x in man['solids'] if x.part.startswith('hand')]
+    thin = min(2 * x.r for x in hands)
+    top = max(head.a[1], head.b[1]) + head.r
+    neck = [x for x in man['solids'] if x.part == 'body'][0]
+    tall = top - max(neck.a[1], neck.b[1])
+    arm = [x for x in r.people['employee']['solids'] if x.part == 'forearmL'][0]
+    hole, side = r.holes[0], None
+    c, n = hole['_cn']
+    for pl in r.plates:
+        if pl['owner'] == hole['owner'] and pl['_cn'][1] is not None and abs(pl['_cn'][1][0]) > 0.9:
+            side = pl
+    arm.a, arm.b = c - n * 0.15, c + n * 0.15
+    into = [x for x in W.through(r) if x[1] == 'forearmL' and x[2].startswith(hole['owner'])]
+    sc, sn = side['_cn']
+    arm.a, arm.b = sc - sn * 0.15, sc + sn * 0.15
+    side_hit = [x for x in W.through(r) if x[1] == 'forearmL' and x[2].startswith(hole['owner'])]
+    import truesize as T
+    sz = T.sizes(dict(C._setup()['P']['manager']))
+    agree = max((abs(sz[k] - sz[k + ' drawn']) / sz[k + ' drawn'] for k in ('arm', 'forearm', 'thigh', 'shin')
+                 if sz.get(k + ' drawn')), default=1.0)
+    lift = T.on_surface((0.0, 300.0, 200.0), (0.0, -1.0, 0.0), 'palm')[1]
+    ok = (thin <= 0.051 and tall > 0.25 and W.TOL <= 0.005 and not into and bool(side_hit) and agree < 0.1
+          and abs((300.0 - lift) * 2 * 0.00152 - T.PALM_THICK) < 1e-6)
+    return ok, (f'kit width numbers vs the drawing: within {agree * 100:.0f}%; '
+                f'manager: hands {thin * 100:.1f} cm thick, head top {tall * 100:.0f} cm over the torso top line; TOL '
+                f'{W.TOL * 100:.1f} cm; forearm in through the oven doorway: {len(into)} faults; through its side: '
+                f'{len(side_hit)}')
+
+
+@test
+def solid_room_reads_each_limbs_dots():
+    """R19 part 2 (Sam, 9 Dec, on four touches: "the hands are resting naturally on the glass. These are all false
+    positives"): the touch check reads each arm's and hand's OWN drawn dots (cover records each arm with its hand as
+    its own layer), not looks round its solid shape, which land beside the drawn hand, on the glass. 8.4 s: the
+    manager's hanging hand at the middle case's glass, and 9.8 s: the employee's hand and forearm at the oven, are
+    drawn in front: no collision. Both ways: the same frame with the oven painted over her hand's own dots (the limb
+    vanishing into it) is a collision. And moveplan.rest_on, the default for a hand meeting a surface in new films'
+    moves, puts the hand's contact point half a real hand's thickness off the surface."""
+    import sys
+    sys.path.insert(0, 'source')
+    import numpy as np
+    import coplifting as C
+    import world as W
+    import moveplan as M
+    import truesize as T
+    import views as V
+    found, clear, caught = [], [], None
+    for t in (8.4, 9.8):
+        r, fr, items = W.measure(C, t)
+        for who, part, thing, pen, at in W.through(r):
+            ent = thing.split("'s ")[0]
+            if not part.startswith(('forearm', 'hand')) or who not in r.people:
+                continue
+            s = next(x for x in r.people[who]['solids'] if x.part == part)
+            if W._collides_solid(r, fr, items, who, s, at, ent):   # what the old looks listed
+                found.append((t, who, part))
+                clear.append(not W._collides(r, fr, items, who, s, at, ent))
+                if caught is None and who == 'employee':
+                    dots = W.limb_dots(r, items, who, s, at)
+                    fr2 = fr.copy()
+                    box = [int(min(x for x, _ in dots)), int(min(y for _, y in dots)),
+                           int(max(x for x, _ in dots)) + 1, int(max(y for _, y in dots)) + 1]
+                    m = np.zeros((box[3] - box[1], box[2] - box[0]), bool)
+                    for x, y in dots:
+                        m[int(y) - box[1], int(x) - box[0]] = True
+                        fr2[int(y), int(x)] = (201, 122, 37)
+                    px = np.zeros(m.shape + (4,), np.uint8)
+                    px[...] = (201, 122, 37, 255)
+                    fake = dict(owner=ent, kind='piece', name=ent, k=1.0, box=tuple(box), mask=m, px=px)
+                    caught = W._collides(r, fr2, items + [fake], who, s, at, ent)
+    j = V.standing({'height': 1.75})
+    pt, up = (60.0, 330.0, 200.0), (0.0, -1.0, 0.0)
+    M.rest_on(j, 'R', pt, up, 'palm')
+    wr, el = j['wrR'], j['elR']
+    d = np.subtract(wr, el)
+    tip = np.add(wr, d / np.linalg.norm(d) * V.F.HAND['palm'])
+    want = np.add(pt, np.multiply(up, T.PALM_THICK / V.M_PER_UNIT / 2))
+    miss = float(np.linalg.norm(tip - want))
+    ok = len(found) >= 3 and all(clear) and caught is True and miss < 1.0
+    return ok, (f'{len(found)} hand/forearm touches the old looks listed at 8.4 and 9.8 s, {sum(clear)} clear now '
+                f'({found[:3]}); the oven painted over her hand: {"caught" if caught else "MISSED"}; rest_on: contact '
+                f'{miss:.2f} units off a palm\'s half thickness above the counter')
 
 
 @test

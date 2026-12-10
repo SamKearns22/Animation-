@@ -122,6 +122,10 @@ def _screen_poly(pc, cam, P3):
     return [cam.P(*pt) for pt in q] if q else []
 
 
+HOLE = [0]   # R19: while above 0, what a piece draws is an opening in its own front (an oven's doorway, seen as the lit
+#              inside): the solid room (world.py) cuts it out of that piece's panels, so a hand reaching in is not a fault
+
+
 def _tint(img, cam, pc, F, pts, colour=(214, 232, 240), alpha=0.22):
     """A pane of glass (local points): the colour laid over what is behind it at `alpha`, so things show through."""
     q = _screen_poly(pc, cam, [F.W(*q_) for q_ in pts])
@@ -819,7 +823,11 @@ def holding_oven(p, img, cam, a, t):
     # the front frame round the opening, the lit inside, the trays
     i0, i1, j0, j1 = 0.05, L - 0.05, z0 + 0.06, z1 - 0.12
     F.poly(p, [(0, 0, z0), (L, 0, z0), (L, 0, z1), (0, 0, z1)], col, INK, 1.8)
-    F.poly(p, [(i0, 0.002, j0), (i1, 0.002, j0), (i1, 0.002, j1), (i0, 0.002, j1)], a['glow'], INK, 1.2)
+    HOLE[0] += 1                                  # R19: the lit inside is the doorway, not a panel: the solid room
+    try:                                          # cuts it out of the front (hands reach in through it)
+        F.poly(p, [(i0, 0.002, j0), (i1, 0.002, j0), (i1, 0.002, j1), (i0, 0.002, j1)], a['glow'], INK, 1.2)
+    finally:
+        HOLE[0] -= 1
     F.poly(p, [(i0, 0.004, j0), (i1, 0.004, j0), (i1, 0.004, j0 + 0.02), (i0, 0.004, j0 + 0.02)], dk(a['glow'], 0.8), None, 1)
     n = int(a['trays'])
     for k in range(n):
