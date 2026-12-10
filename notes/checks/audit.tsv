@@ -70,7 +70,6 @@ render lock	film_engine.check_mouths	film_engine.py					track: [(t0, t1, shape)]
 shared check	filmkit.silhouette_audit	filmkit.py					actors: {name: (times, draw)} where draw(t) returns that character ALONE on a transparent RGBA picture. Returns a list of faults, each saying who, when and what
 shared check	filmkit.check_joints	filmkit.py					Generic body rules for any pose given as {name: (x, y)}. Each rule is a tuple: ('angle', a, b, c, lo, hi) the angle at joint b stays between lo and hi degrees (
 shared check	filmkit.check_eyelines	filmkit.py					Everyone looks at whoever they are dealing with (twice a fighter stared at nothing). Returns faults. Looks logged with `aim` and `drawn` are measured from the d
-shared check	filmkit.hiss_check	filmkit.py					A steady hiss is a FAULT, never a question: white noise laid under a film as "room tone" comes up with the mastering and hisses through every quiet moment. The 
 shared check	freeze.copy_faults	freeze.py					finish.py, on a story post (rule 96): a story cut from a finished film must be drawn in that film's saved copy (freeze.py run), never from today's code, which m
 shared check	freeze.cmd_check	freeze.py					
 shared check	freeze.count_faults	freeze.py					For the handover check: a rise in any count is a fault; a fall is welcome (use --lower to keep it).
@@ -317,7 +316,6 @@ kit test	nostamp_in_the_template	kittests_drawing.py					Rule 47 / Build list it
 kit test	order_flip_mid_shot	kittests_drawing.py					Rule 57 (Flying Whales note 16): a smoke column sent behind the rig at one instant is caught; a planned swap is not.
 kit test	near_thing_after_the_haze	kittests_drawing.py					Rule 57 (critic bench, Remakes note 73): a near flower box drawn before the haze is caught; after it, clear; a film that says it hazes but never names 'haze' in
 kit test	townsfolk_not_in_the_house_walls	kittests_drawing.py					Rule 13 (critic bench, Remakes note 68): S11's townsfolk as Sam saw them (two in the house fronts) are caught against the street's SET_FEET; as fixed, clear.
-kit test	hiss_heard_only_between_lines	kittests_drawing.py					Rule S3 (Flying Whales): speech full of "s" sounds is not hiss; noise in the gaps between lines still is.
 kit test	could_not_test_cover	kittests_drawing.py					could-not-test (Sam's pick 1, 22 Nov): the clipping check is fed by the drawing itself (cover.py). A further thing drawn over a nearer one is a fault; a hand re
 kit test	could_not_test_readable	kittests_drawing.py					could-not-test (3): a name card the render drew under the caption is a fault; one clear above it is not.
 kit test	named_lines_each_answered	kittests_drawing.py					named-lines change 2 (Sam's Y, 23 Nov; rule 59): Milburn's 61 lines went past every round under one switch; each warning now needs its own written answer, blind
@@ -728,7 +726,6 @@ rule	rule 61	rulebook					`preflight.gate_warnings`
 rule (by hand)	rule 87	rulebook					by hand; framing notes: `staging.py` (rule 11)
 rule (by hand)	rule 88	rulebook					by hand
 rule	rule 89	rulebook					`critique.py` (pack, where, a fresh Sonnet helper with `guides/critique-checklist.md`); pre-flight refuses until the last pass is clean or `--faults-named`
-rule	rule S3	rulebook					`filmkit.hiss_check(voice=)`
 rule	rule S4	rulebook					`source/join.py`; kittest `joins_at_24`
 rule	rule S9	rulebook					`kitchecks.sounds`
 rule	rule S11	rulebook					automatic: `mossad_audio.POLISH`; `mossad_audio.py soft NAME`

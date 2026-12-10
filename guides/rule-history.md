@@ -316,3 +316,9 @@ From "Checks are advised, not automatic":
   stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.
 
 Sam, 9 Dec ("Yy"): rule 59 wins over the 26 Nov line. The 26 Nov wording that was replaced, word for word: "Before a clip or animatic, one line names the checks I'd run, why now and how long; they run on my Y or when I ask. Finals keep their checks."
+
+## Room tone deleted (Sam, 10 Dec, word for word: "room tone shouldn't be a check we need anymore and can be deleted entirely from project.")
+The rulebook row S3 ("No added room tone; the hiss check listens only in the gaps between lines."), `filmkit.hiss_check`, its kit test
+`hiss_heard_only_between_lines`, its `rule_proofs.json` entry, its catalogue line and the `hiss_check` call in seven films
+(Ad-vanced Notice, Islamocommunism, Midterminal, Poker Mon, Power Crime, Terfwarts, the satire template) were removed. No film
+added room tone (each laid zeros), so no finished sound changes. The old wording above stays as it was.
