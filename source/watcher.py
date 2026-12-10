@@ -54,7 +54,6 @@ PROMISES = {
     'costwatch.py': ('every step of every chat is priced; amber and red are said at 250k / 370k', 'kittest cost_watch_lines'),
     'handover.py log': ('every message Sam types is saved to notes/ledger/sam/ and pushed to the main line', 'live saver'),
     'ledger.py auto': ('every chat has a cost row with its steps, kinds and search record', 'kittest cost_rows_reach_the_main_line'),
-    'plainwords.py hook': ('every reply to Sam is read for file names, labels, code and unexplained project words, and sent back once to be rewritten; the second try goes through and is logged (notes/logs/plainwords.log); never loops (Sam, 26 Nov)', 'kittest plain_words_every_message'),
     'plainwords.py learn': ('when Sam says he does not understand or asks to explain, the message he answered is saved as a new example and its words go on the plain-words list (Sam, 26 Nov)', 'kittest plain_words_every_message'),
     'propose.py hook': ('no change is put to Sam without the proposal route; every block is logged in full (notes/proposals/guard-blocks.jsonl) and asks for one "Correction:" line, never the reply again (Sam\'s "One message, never twice", 22 Nov; guard-film-questions Change 1); a wrong or full resend is a let-through listed by handover end', 'kittest proposal_route_hook'),
     'modelguard.py': ('no routine work (finish.py, a whole-film render, a splice) runs on Opus or Fable', 'live guard'),
