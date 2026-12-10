@@ -121,9 +121,8 @@ both: rest at start
 idle: roll 1 shifts 82 1.0 1.8
 
 ## r37: manager, line 11, lands on "daily"
-row: 37 "Yeah. Send it to you daily." | defeated slight
-face: defeated slight
-gesture: sigh from start
+row: 37 "Yeah. Send it to you daily." | bored slight
+face: bored slight
 keys lid: 0.2 at "daily" -0.1 | 0.32 at "daily" +0.2
 code: manager_hands (her right palm on the counter top, laid on the picture by touching.reach: the counter is nearer the lens than she is)
 idle: roll 1 shifts 71 1.0 1.8
