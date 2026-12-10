@@ -316,3 +316,17 @@ From "Checks are advised, not automatic":
   stamp (clipstamp.py; advice only, rule 93: a fault is listed under the clip or animatic, which still goes) and each check says RAN or DID NOT RUN.
 
 Sam, 9 Dec ("Yy"): rule 59 wins over the 26 Nov line. The 26 Nov wording that was replaced, word for word: "Before a clip or animatic, one line names the checks I'd run, why now and how long; they run on my Y or when I ask. Finals keep their checks."
+
+## Changes of 10 Dec 2026 (R20 chat 3: Sam, "follow your recommendations for the ASK questions")
+- Rule 49 (famous heads pass the likeness check): `likeness.py check` now writes each run to `notes/logs/likeness-passes.tsv`; `castsheet.py build` advises (never stops) when a person with reference photos has no first-in-line-up pass. Row left the rulebook; BUILT-IN tag in likeness.py; kittest `likeness_pass_noted_and_advised`.
+- Rule S12 (woman or man on every person): already forced by `people.load` (an unmarked person is refused) and checked in every view by `castsheet.py build`. Row left the rulebook; tag in people.py; kittests `womens_builds`, `people_must_say_woman_or_man`.
+- Rule S11 (voice polish): `mossad_audio.POLISH` is on by default. Row left the rulebook; tag beside it; kittest `voice_polish_on_by_default`.
+- Rule S3 (room tone): NOT touched here; Sam had it deleted entirely by another chat (session_01U3pKQzNe86E5gqPHaARfF8).
+- Rule 14 (pre-run check refusal): the refusal on a blank brief checklist or an undelivered shot board is now advice only (rule 93). `preflight.main` prints `gates()` as WARNING and no longer adds it to the stop list; the tool-list line in the rulebook says so; kittest `preflight_brief_gate_advises`. Other pre-run stops (exceptions without a reason, pose checks, new-film acting notes) are unchanged: Sam's answer named only the brief and the board.
+- Rule 102 (moves by numbers): left as a tool the film calls, with its warning (Sam's Y). Its saved example is now in `source/rule_proofs.json` from Sam's own words, so the saved-example test can pass.
+- Rules 97 (hair), 77 (beards), 43 (eye-lines): each priced as a proposal to Sam; nothing built until he says Y to a price.
+## Room tone deleted (Sam, 10 Dec, word for word: "room tone shouldn't be a check we need anymore and can be deleted entirely from project.")
+The rulebook row S3 ("No added room tone; the hiss check listens only in the gaps between lines."), `filmkit.hiss_check`, its kit test
+`hiss_heard_only_between_lines`, its `rule_proofs.json` entry, its catalogue line and the `hiss_check` call in seven films
+(Ad-vanced Notice, Islamocommunism, Midterminal, Poker Mon, Power Crime, Terfwarts, the satire template) were removed. No film
+added room tone (each laid zeros), so no finished sound changes. The old wording above stays as it was.

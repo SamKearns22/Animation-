@@ -354,6 +354,7 @@ def restore_tail(raw, x):
 # Ad-Vanced Notice (Sam, 9 Nov): "the audio of my dialogue was too brash and abrasive to listen to". Nothing was broken
 # (loudness and brightness like the films before); nothing softened the voice at all, and a phone speaker exaggerates
 # exactly the 2-5 kHz edge and the s-sounds. So every line gets the gentle polish a studio would give it:
+# BUILT-IN S11 | Every film's voices get the softer polish and long loud stretches are evened in the master; off only if Sam asks. | test: voice_polish_on_by_default
 POLISH = True               # a film can turn it off (MA.POLISH = False) to hear the old sound
 WARMTH_DB = 1.5             # a broad lift round 220 Hz: body, so the edge isn't all there is
 EDGE_TARGET = -11.0         # the 2-5 kHz band against the 200-1000 Hz body (dB) a comfortable take sits at

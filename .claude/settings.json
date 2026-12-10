@@ -55,11 +55,6 @@
           },
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plainwords.py hook",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/source/plangate.py stop",
             "timeout": 20
           }

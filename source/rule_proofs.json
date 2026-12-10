@@ -658,16 +658,6 @@
    "plan": "extend the send gate to new stills of the film (not check sheets or report pages); needs Sam's Y on the proposal route, since it changes every picture send",
    "kind_before": "judge"
   },
-  "S3": {
-   "rule": "No added background hiss; the hiss check listens only between lines.",
-   "status": "proven",
-   "tests": [
-    "hiss_heard_only_between_lines"
-   ],
-   "example": "kittest hiss_heard_only_between_lines: Rule S3 (Flying Whales): speech full of \"s\" sounds is not hiss; noise in the gaps between lines still is.",
-   "notes": "",
-   "kind_before": "code"
-  },
   "S4": {
    "rule": "Video joins always at 24 frames a second.",
    "status": "next",
@@ -1126,17 +1116,6 @@
    "notes": "check: propose.py hook locked_line.",
    "kind_before": "none"
   },
-  "N29": {
-   "rule": "One message, never twice: if a checker stops a reply after Sam has seen it, the resend is only the changed line, never the whole message again.",
-   "anchor": "One message, never twice (Sam, 22 Nov):",
-   "status": "partly",
-   "tests": [
-    "plain_words_one_resend"
-   ],
-   "example": "Sam, 22 Nov 23:18: \"You keep sending me messages twice\" (chat 56d8e5c4: the guard stopped a reply at 23:16:58 and the whole reply was sent again at 23:17:10; saved as notes/proposals/guard-film-questions/example-22nov.json). kittest guard_one_correction replays it: the block now names question 2 and asks for one Correction line; the whole resend is caught (logged as a full repeated reply and a let-through), a right one-liner is cleared.",
-   "notes": "check: propose.py hook (guard-film-questions Change 1, chain B chat 4, 23 Nov). Partly: the proposal guard only; the watcher's daily-line stop (watcher.py stop) still asks for a resend, which is precheck-reply's Change 2 (waits on Sam's pick).",
-   "kind_before": "none"
-  },
   "S12": {
    "rule": "Women's bodies: every woman reads as a woman in every view and is drawn on her own measured build.",
    "anchor": "| S12 | **Women's bodies (Sam, 23 Nov, notes 5 and 7):**",
@@ -1479,6 +1458,17 @@
    "example": "kittest prop_sheet_rule: 7 Dec, Coplifting: the Greggs bakes took seven rounds of Sam's notes (\"Are those the shapes of donuts?\", sausage rolls and steak bakes \"don't look like the items\"); the till, made a new kind with no photo, is refused by the kit; with a photo, the send step refuses a picture until its sheet is drawn and looked at",
    "notes": "",
    "kind_before": "none"
+  },
+  "102": {
+   "rule": "Moves by numbers: every new or complex move is worked out in numbers in the film's own solid 3D space (every target tried from every sensible spot, only what passed drawn) before anything is drawn.",
+   "anchor": "| 102 | **ASK (the film must call the tool; not yet automatic):** **Moves by numbers**",
+   "status": "partly",
+   "tests": [
+    "moves_by_numbers_plans_like_the_robber",
+    "layer_check_sees_who_is_in_front",
+    "moveplan_scan_and_plan_check"
+   ],
+   "example": "Sam, 8 Dec (Coplifting animatic 2 chat): \"The robber result after switching to pure mathematics as a way of animating has been extremely successful. It has executed the thievery and the exit perfectly.\" and \"this method of animating movement needs to become a principle way of working, especially for complex shots.\" kittest moves_by_numbers_plans_like_the_robber plans the robber's grabs from the same tries (31 of 70 passed, 5 from one spot) and keeps the failure that came before: the head sank into the chest because no measure saw how a body looks. Partly: one body's own parts crossing, how a body looks, and falling or bending things are not yet seen (said to Sam plainly)."
   }
  },
  "_baseline": {

@@ -7,28 +7,33 @@ Why: chat switching, the people kit and the code finder all failed silently last
 later; the message saver stopped on 16 Nov 19:02 and nobody saw. Checks read notes, background steps hid errors,
 and a seen fault had no owner.
 
+R21 (Sam's Y, 10 Dec, "go with the trimmed version"): the watcher keeps only its core live checks: every automatic
+helper is wired to a real file and seen running (the saver of Sam's messages, the chain guard, the code finder
+reminder and the rest are each a hook), and no built tool is left switched off. It no longer repeats the rule
+paperwork (ruleproofs.py and its handover-end gate do that) nor "has no promise" complaints (`watcher.py unlisted`
+stays, by hand), and it has no daily count line. It is silent unless a core check is broken. A fault is owned by its
+whole id (kind:hash of its text) for 7 days only, so a new fault is never silenced by an old entry of the same kind.
+
 MAP
   PROMISES ........ one entry per system: id, promise (plain words), proof: a live check below, 'kittest NAME', or
-                    'named: why there is no live check'. A NEW hook, handover check or pack tool must add its entry
-                    here (and a kittest) or the watcher flags it as UNLISTED at every chat start and Stop.
+                    'named: why there is no live check' (read by toolhealth.py and checkcards.py; a missing entry is
+                    listed by hand with `watcher.py unlisted`, never at start or Stop, R21)
   systems() ....... what exists now, found by reading: every hook command in .claude/settings.json, every
                     *_faults check in source/handover.py, every source tool the job packs name (guides/job-packs.md)
-  live checks ..... saver (Sam's typed messages in this chat's record vs his saved log), guard (routine work that ran
-                    on Opus), finder (film code edited with no show and no reminder), kits (kit list vs Sam's
-                    recorded Y's), kittests (the last background run's FAILs), hooks (every hook file runs)
-  BROKEN .......... notes/logs/broken.md on the main line: a standing list; a fault stays until its check passes
-                    again or a chat names it (`watcher.py name ID "why"`); `handover.py start` lists it first
-  stop ............ Stop hook: runs the live checks (a few seconds); a NEW fault blocks once with the line for Sam
-                    ("Broken: ...; fixing it first") and a push; once a day it asks for the "Watcher: N checks ran,
-                    all held" line, so a silent watcher is itself a sign
-  start ........... in handover.py start: the BROKEN list, UNLISTED systems, the last kittest run's FAILs
-  rules ........... ruleproofs.py (lesson 7): every rule's proof; a broken one or a new rule with no example is a
-                    fault here and a STOP at handover end; one RULES line at start
-  replay .......... the number to beat: last week's four failures, each caught from its own record (kittest
-                    watcher_catches_last_weeks_four)
+  live checks ..... the core only (R21): hooks (every hook command points at a real file, the watcher is wired, every
+                    promised hook file is wired), notrun (a switched-on hook never seen running here), unwired (a
+                    built tool nothing switches on)
+  fault_id() ...... kind:hash of the whole fault text: the id a fault is owned by
+  BROKEN .......... notes/logs/broken.md on the main line: a standing list; a fault is owned for 7 days from its
+                    line (added or named, `watcher.py name ID "why"`), then it is said again if still broken
+  stop ............ Stop hook: runs the core checks (a few seconds); silent when they hold; a fault not owned blocks
+                    once with ONE plain line for Sam ("Broken: what, in plain words; fixing it first"). No daily line
+  start ........... in handover.py start: the BROKEN list, any unwired tool, the kit-test marks
+  replay .......... kittest watcher_catches_last_weeks_four: the trimmed checks, ownership per fault with its expiry,
+                    a silent Stop when all holds
 
     python3 source/watcher.py check            (all live checks on this chat; prints faults)
-    python3 source/watcher.py unlisted         (systems with no promise)
+    python3 source/watcher.py unlisted         (by hand: systems with no promise)
     python3 source/watcher.py name ID "why"    (a chat owns a fault: named, off the standing list)
     python3 source/watcher.py kittests-bg      (a film's first chat, kitfilm.at_start: the stale kit tests in the background, result to notes/logs)
 """
@@ -40,7 +45,7 @@ sys.path.insert(0, os.path.join(ROOT, 'source'))
 sys.path.insert(0, os.path.join(ROOT, '.claude', 'hooks'))
 LOGS = os.path.join(ROOT, 'notes', 'logs')
 BROKEN = 'notes/logs/broken.md'
-DAYS = 'notes/logs/watcher-days.log'           # the days the alive line was asked for (main line)
+OWN_DAYS = 7                                    # R21: a fault is owned this long from its line in BROKEN
 KITLOG = os.path.join(LOGS, 'kittests-last.log')     # local to the chat's machine: the background run's result
 STATE = os.path.expanduser('~/.claude/watcher')
 
@@ -54,7 +59,6 @@ PROMISES = {
     'costwatch.py': ('every step of every chat is priced; amber and red are said at 250k / 370k', 'kittest cost_watch_lines'),
     'handover.py log': ('every message Sam types is saved to notes/ledger/sam/ and pushed to the main line', 'live saver'),
     'ledger.py auto': ('every chat has a cost row with its steps, kinds and search record', 'kittest cost_rows_reach_the_main_line'),
-    'plainwords.py hook': ('every reply to Sam is read for file names, labels, code and unexplained project words, and sent back once to be rewritten; the second try goes through and is logged (notes/logs/plainwords.log); never loops (Sam, 26 Nov)', 'kittest plain_words_every_message'),
     'plainwords.py learn': ('when Sam says he does not understand or asks to explain, the message he answered is saved as a new example and its words go on the plain-words list (Sam, 26 Nov)', 'kittest plain_words_every_message'),
     'propose.py hook': ('no change is put to Sam without the proposal route; every block is logged in full (notes/proposals/guard-blocks.jsonl) and asks for one "Correction:" line, never the reply again (Sam\'s "One message, never twice", 22 Nov; guard-film-questions Change 1); a wrong or full resend is a let-through listed by handover end', 'kittest proposal_route_hook'),
     'modelguard.py': ('no routine work (finish.py, a whole-film render, a splice) runs on Opus or Fable', 'live guard'),
@@ -62,7 +66,7 @@ PROMISES = {
     'humancheck.py sendgate': ('no clip reaches Sam without a body check record, clean or each line answered in the notes (named-lines)', 'kittest body_send_gate'),
     'finderwarn.py': ('a chat that hand-searches a film\'s code before using the finder is told so at once', 'live finder'),
     'limits.py': ('a shell printout past 120 lines comes back as its first 70 and last 30 lines with how to ask for a part; a whole-file read past 120 lines reads the first 120; a second picture file opened within 3 steps is refused once with "put these on one sheet" (R13)', 'kittest limits_cut_chat39_printouts'),
-    'watcher.py stop': ('every promise here is checked at the end of every reply; a daily line shows it is alive', 'live hooks'),
+    'watcher.py stop': ('the core checks (every helper wired and running, no built tool left off) run at the end of every reply; silent unless one is broken, then one plain line for Sam (R21)', 'kittest watcher_catches_last_weeks_four'),
     # handover checks (source/handover.py)
     'model_faults': ('a Next line never joins Opus work with Sonnet work', 'named: the old word check; replaced by modelguard.py once it has caught everything this caught'),
     'kept_report_faults': ('a kept animatic or clean render has its body-check record beside it, found at hand-over, not at the send', 'kittest kept_report_travels'),
@@ -147,23 +151,6 @@ def unlisted():
 
 
 # ------------------------------------------------------------------------------------------------ live checks
-def kit_faults(root=ROOT, text=None):
-    """The kit list (guides/kit-catalogue.md) carries no "NOT for films until Sam approves" on a kit Sam said Y to."""
-    cat = text if text is not None else open(os.path.join(root, 'guides', 'kit-catalogue.md'), encoding='utf-8').read()
-    said = ''
-    for p in [os.path.join(root, 'notes', 'morning-report.md')] + glob.glob(os.path.join(root, 'notes', 'ledger', 'sam', '*.md')):
-        try:
-            said += open(p, encoding='utf-8').read().lower() + '\n'
-        except OSError:
-            pass
-    out = []
-    for line in cat.splitlines():
-        m = re.search(r'\(the ([\w ]+? kit);[^)]*NOT for films until Sam approves', line)
-        if m and re.search(re.escape(m.group(1).lower()) + r' approved \(y\)', said):
-            out.append(f'kits|the kit list still says the {m.group(1)} is NOT for films, but Sam approved it (Y)')
-    return out
-
-
 def wiring_faults(path=None):
     """check audit C5 (Sam's Y, 26 Nov): one check that every switched-on step is wired, points at a real file, and
     has been seen running (was two: hook_faults and ran_faults)."""
@@ -315,42 +302,44 @@ def ran_faults(path=None):
     return out
 
 
-def _rule_faults():
-    """Lesson 7 step 2: a rule whose proof broke (its kittest fails on its saved example) or a new rule with none."""
-    import ruleproofs
-    return ruleproofs.faults()
-
-
 def check(path, film=None):
     faults = []
     # check audit (Sam's Y, 26 Nov): the saver, model-guard, finder and kit-test re-checks are gone (C1-C4: the live
-    # step itself is the check: handover.py log, modelguard.py, finderwarn.py, kitfilm.py); the wiring checks are one (C5)
-    for fn in (kit_faults, lambda: wiring_faults(path), unwired, _rule_faults):
+    # step itself is the check: handover.py log, modelguard.py, finderwarn.py, kitfilm.py); the wiring checks are one (C5).
+    # R21 (Sam's Y, 10 Dec): only the core stays: every helper wired and running, no built tool left off. Dropped: the
+    # kit-list check, the rule paperwork (ruleproofs.py at handover end) and the "no promise" complaints.
+    for fn in (lambda: wiring_faults(path), unwired):
         try:
             faults += fn()
         except Exception as e:                      # a check that breaks is itself a fault, never hidden
             faults.append(f'watcher|a check crashed: {type(e).__name__}: {e}')
-    faults += [f'unlisted|{s} has no promise in the watcher (source/watcher.py PROMISES): add one and a kittest'
-               for s in unlisted()]
     return faults
+
+
+def fault_id(f):
+    """R21: a fault is owned by its whole text, not its kind: 'kind:hash' (8 hex of the text after the |)."""
+    import hashlib
+    kind, _, what = f.partition('|')
+    return kind + ':' + hashlib.sha1(what.strip().encode()).hexdigest()[:8]
 
 
 # ------------------------------------------------------------------------------------------------ the standing list
 def _put_broken(new=(), named=None):
-    """Add faults to / remove one from notes/logs/broken.md on the main line (in the background)."""
+    """Add faults to / name one on notes/logs/broken.md on the main line (in the background). Each line carries the
+    fault's whole id (fault_id), so ownership is per fault (R21)."""
     import mainline
     day = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')
 
     def fn(old):
         lines = [ln for ln in (old or '# Broken (watcher.py): each stays until fixed or named\n\n').splitlines(True)]
-        have = {ln.split(' | ')[1] for ln in lines if ln.startswith('- ') and ' | ' in ln}
+        have = owned(''.join(lines))
         if named:
             lines = [ln for ln in lines if not (ln.startswith('- ') and ln.split(' | ')[1:2] == [named[0]])]
-            lines.append(f'- named {day} | {named[0]} | {named[1]}\n'.replace('- named', '  - named', 1))
+            lines.append(f'  - named {day} | {named[0]} | {named[1]}\n')
         for f in new:
-            sid, what = f.split('|', 1)
-            if sid not in have:
-                lines.append(f'- {day} | {sid} | {what}\n')
+            fid = fault_id(f)
+            if fid not in have:
+                lines.append(f'- {day} | {fid} | {f.split("|", 1)[1]}\n')
         return ''.join(lines)
     return mainline.to_main({BROKEN: fn}, 'watcher: broken list', root=ROOT)
 
@@ -370,19 +359,28 @@ def standing():
     return [ln[2:].strip() for ln in _main_text(BROKEN).splitlines() if ln.startswith('- ')]
 
 
-def owned():
-    """Fault ids already on the list or named in the last 7 days: a later chat is not stopped for them again
-    (handover.py start lists them instead)."""
+def owned(text=None, now=None):
+    """R21: the fault ids (fault_id: kind:hash) whose line on the list, added or named, is under OWN_DAYS old. A
+    whole id only: an old line of the same kind never silences a new fault, and after 7 days a fault still broken is
+    said again. Old lines that name only a kind (before 10 Dec) own nothing."""
+    now = now or datetime.now(timezone.utc)
     ids = set()
-    for ln in _main_text(BROKEN).splitlines():
+    for ln in (_main_text(BROKEN) if text is None else text).splitlines():
         parts = [x.strip() for x in ln.split(' | ')]
-        if len(parts) >= 3:
+        if len(parts) < 3 or ':' not in parts[1]:
+            continue
+        m = re.search(r'(\d{4}-\d\d-\d\d)(?: (\d\d:\d\d))?', parts[0])
+        if not m:
+            continue
+        when = datetime.fromisoformat(m.group(1) + 'T' + (m.group(2) or '00:00')).replace(tzinfo=timezone.utc)
+        if (now - when).total_seconds() < OWN_DAYS * 86400:
             ids.add(parts[1])
     return ids
 
 
 def stop(stdin=None):
-    """Stop hook. Quiet when all holds (but once a day asks for the alive line)."""
+    """Stop hook (R21): silent unless a core check is broken. A fault neither said in this chat nor owned (its whole
+    id on the list under 7 days) blocks once, asking for ONE plain line for Sam. No daily line."""
     try:
         inp = json.load(stdin or sys.stdin)
     except ValueError:
@@ -392,47 +390,32 @@ def stop(stdin=None):
         return
     os.makedirs(STATE, exist_ok=True)
     sp = os.path.join(STATE, os.path.basename(path) + '.json')
-    st = {'said': [], 'runs': 0}
+    st = {'said': []}
     try:
         st.update(json.load(open(sp)))
     except (OSError, ValueError):
         pass
     faults = check(path)
-    st['runs'] += 1
-    have = owned()
-    new = [f for f in faults if f not in st['said'] and f.split('|', 1)[0] not in have]
-    day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    alive = day in _main_text(DAYS) or st.get('alive') == day
-    say = []
-    if new:
-        st['said'] += new
-        subprocess.Popen([sys.executable, os.path.abspath(__file__), '_put', json.dumps(new)],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-        say.append('WATCHER: ' + ' | '.join(f.split('|', 1)[1] for f in new) + '. Put ONE plain line at the top of '
-                   'your reply to Sam: "Broken: <what, in plain words>; fixing it first", send a push notification, '
-                   'then fix it, or name it with: python3 source/watcher.py name ID "why" (ID is the word before | '
-                   'in notes/logs/broken.md).')
-    elif not alive:
-        n = len([s for s in PROMISES if not PROMISES[s][1].startswith('named')])
-        held = 'all held' if not faults else f'{len(faults)} still broken (on the list, each owned)'
-        say.append(f'WATCHER (once a day): end your reply to Sam with one line: "Watcher: {n} systems checked, '
-                   f'{held}." (a day with no such line means the watcher itself is down).')
-    if say and not new:
-        st['alive'] = day
-        subprocess.Popen([sys.executable, os.path.abspath(__file__), '_day', f'{day}\t{st["runs"]} runs here\n'],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    have = owned() if faults else set()
+    new = [f for f in faults if f not in st['said'] and fault_id(f) not in have]
+    if not new:
+        return
+    st['said'] += new
     json.dump(st, open(sp, 'w'))
-    if say and __import__('override').skip('watcher stop: ' + ' '.join(say), inp.get('transcript_path') if isinstance(inp, dict) else None, sys.stderr):
-        say = []
-    if say:
-        print(json.dumps({'decision': 'block', 'reason': ' '.join(say)}))
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), '_put', json.dumps(new)],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    say = ('WATCHER: ' + ' | '.join(f.split('|', 1)[1] for f in new) + '. Put ONE plain line at the top of your reply '
+           'to Sam: "Broken: <what, in plain words>; fixing it first", then fix it, or name it with: python3 '
+           'source/watcher.py name ID "why" (ID: ' + ', '.join(fault_id(f) for f in new) + '; owned for 7 days).')
+    if __import__('override').skip('watcher stop: ' + say, path, sys.stderr):
+        return
+    print(json.dumps({'decision': 'block', 'reason': say}))
 
 
 def start_lines():
-    """For handover.py start: the standing list, systems with no promise, the last kit-test FAILs."""
+    """For handover.py start: the standing list, any unwired tool, the open kit-test marks (R21: no UNLISTED lines,
+    no rules line; ruleproofs.py speaks for itself at handover end)."""
     out = [f'BROKEN (watcher, fix or name first): {b}' for b in standing()]
-    out += [f'UNLISTED (watcher): {s} has no promise; add one to source/watcher.py PROMISES and a kittest'
-            for s in unlisted()]
     out += [f'UNWIRED (watcher): {f.split("|", 1)[1]}' for f in unwired()]
     try:                                            # tool job (Sam's Y, 2 Dec): the open kit-test marks
         import kitmarks
@@ -441,11 +424,6 @@ def start_lines():
             out.append(ln)
     except Exception as e:
         out.append(f'BROKEN (watcher): the kit-test marks could not be read ({e})')
-    try:                                            # lesson 7 step 2: where the rules stand, worst first
-        import ruleproofs
-        out.append(ruleproofs.start_line())
-    except Exception as e:
-        out.append(f'BROKEN (watcher): the rule list could not be read ({e})')
     return out
 
 
@@ -457,11 +435,6 @@ def main(argv):
             stop()
         except Exception:
             pass                                   # never break a chat; wiring_faults sees a missing wire
-        return 0
-    if cmd == '_day':
-        import mainline
-        mainline.to_main({DAYS: lambda old: None if old and argv[1][:10] in old else (old or '') + argv[1]},
-                         'watcher: alive today', root=ROOT)
         return 0
     if cmd == '_put':
         _put_broken(json.loads(argv[1]))

@@ -386,6 +386,23 @@ def _measured(film, w):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+# (rule 49, built in: see likeness.py) the cast sheet build advises when a person with photos has no likeness pass.
+def likeness_advice(film, cast=None, passed=None):
+    """Advice lines (never a stop, rule 93): a person with reference photos in references/FILM/ but no likeness pass."""
+    import glob
+    import likeness
+    cast = cast if cast is not None else _setup(film, None)[0]
+    passed = passed or likeness.passed
+    out = []
+    for w in cast:
+        key = str(w).lower().replace(' ', '-')
+        photos = [f for f in glob.glob(os.path.join(ROOT, 'references', film.replace('_', '-'), key + '-*'))
+                  if f.lower().endswith(('.jpg', '.jpeg', '.png')) and 'build' not in f]
+        if photos and not passed(key):
+            out.append(f"ADVICE {w}: has photos but no likeness check on record (python3 source/likeness.py check ...)")
+    return out
+
+
 def build_faults(film, who=None, cast=None, measured=None):
     """One line per fault: a woman drawn on a man's shape (any view), a man drawn on a woman's, a woman whose build
     is not hers (or was never measured from her photos)."""
@@ -1117,6 +1134,8 @@ if __name__ == '__main__':
               + seated_faults(a[1], a[2:] or None)
               + judge_faults(a[1], a[2:] or None)
               + __import__('onepart').part_faults(a[1], a[2:] or None))
+        for x in likeness_advice(a[1]):
+            print(x)
         print('\n'.join(fs) or 'build: every woman reads as a woman, every man as a man, each woman on her own build')
         sys.exit(1 if fs else 0)
     else:
