@@ -971,7 +971,8 @@ def _acting_side():
         line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.ACT_SPAN[shot],
         ground=lambda on, x, d: None, props={}, extras={}, seats={},
         sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/coplifting.md', hooks={},
-        stands_in={}, screen_s=M.screen_s, shot_names=M.ACT_ID)
+        stands_in={}, screen_s=M.screen_s, shot_names=M.ACT_ID,
+        deadpan=dict(face=0.5, listen=0.0, talk=0.6))   # Sam 10 Dec: faces 'too much' (acting.deadpan)
 
 
 import acting as _AC       # noqa: E402  the kit holds no film: each film hands it its own side

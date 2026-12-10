@@ -159,9 +159,34 @@ def at(trk, t):
 
 
 # ------------------------------------------------------------------------------------------- drawing
+class _Scaled:
+    """A pen that draws everything scaled about (cx, cy): kx across, ky down (line widths kept)."""
+    def __init__(self, p, cx, cy, kx, ky):
+        self.p, self.cx, self.cy, self.kx, self.ky = p, cx, cy, kx, ky
+
+    def _pt(self, q):
+        return (self.cx + (q[0] - self.cx) * self.kx, self.cy + (q[1] - self.cy) * self.ky)
+
+    def line(self, pts, *a, **k):
+        return self.p.line([self._pt(q) for q in pts], *a, **k)
+
+    def poly(self, pts, *a, **k):
+        return self.p.poly([self._pt(q) for q in pts], *a, **k)
+
+    def ell(self, x, y, rx, ry, *a, **k):
+        x, y = self._pt((x, y))
+        return self.p.ell(x, y, rx * self.kx, ry * self.ky, *a, **k)
+
+    def __getattr__(self, n):
+        return getattr(self.p, n)
+
+
 def draw(p, sp, fx, my, shape, ink=(24, 20, 22)):
     """One mouth shape in the series' flat style, centred at (fx, my) in the person's units (burnham.mouth's place)."""
     from ink import curve
+    k = sp.get('talk_scale')
+    if k and k != 1.0:                       # a deadpan film's smaller talking mouth (acting.deadpan)
+        p = _Scaled(p, fx, my, 0.5 + 0.5 * k, k)
     lip = sp.get('lip_c', (198, 96, 104)) if sp.get('lips') else (150, 80, 84)
     dark, teeth, tongue = (70, 26, 30), (248, 248, 242), (196, 90, 96)
     if sp.get('sing_smile') and shape in ('rest', 'etc', 'E', 'AI', 'O'):   # a smiling feeling from the acting set

@@ -1088,15 +1088,19 @@ def person(desc, film, key, t):
     if sm:                                    # a passed feeling (actingset.py), on the film's own build and lips
         import actingset as AS
         sp = film['sp'](shot, who, t, 'neutral', shades)
+        base = dict(sp)
         sp.update((AS.patriot_feeling if who in film.get('eyes_only', ()) else AS.feeling)(*sm))
     else:
         sp = film['sp'](shot, who, t, mood, shades)
+        base = None
     gface = j.pop('_gface', {})
     for c, v in gface.items():                # a gesture's face lies over the mood (lids: from the resting 0.08)
         if isinstance(v, bool):
             sp[c] = v
         else:
             sp[c] = _add_channel(sp.get(c, 0.08 if c == 'lid4' else 0.0), v - 0.08 if c == 'lid4' else v)
+    if film.get('deadpan') and base is not None:
+        deadpan(sp, base, film['deadpan'], listening='listening' in (b.get('row') or ''))
     if b['face'] and (b['face']['gaze'] or b['face']['eased']):
         sp['gaze_dy'] = gaze
     ex = face_extras(desc, film, key, t)
@@ -1121,6 +1125,30 @@ def person(desc, film, key, t):
         mark = film['mark'](shot, who)
     return sp, mark, yaw, j, hy
 
+
+# A deadpan film (Coplifting, Sam 10 Dec: "some parts not appropriate or too much"): the set's slight faces still
+# read as pleading brows, a sly side-eye and laughing mouths at phone size. A film side's 'deadpan' dict tones every
+# passed feeling (and a gesture's face) down towards the person's own resting face, so no face can act more than it:
+#   face   share of the feeling kept (0.5: half a slight); listen: the same for a listener ('(listening)' rows);
+#   talk   the talking mouth's size (mouths.draw reads sp['talk_scale']); look: the mood's own sideways eye drift kept.
+DEADPAN = dict(face=0.5, listen=0.0, talk=0.6, look=0.0)
+
+
+def deadpan(sp, base, dp, listening=False):
+    """Tone sp's feeling channels down towards base (the person's neutral face), in place; see DEADPAN."""
+    import actingset as AS
+    dp = dict(DEADPAN, **(dp if isinstance(dp, dict) else {}))
+    k = dp['listen'] if listening else dp['face']
+    for c in AS.CHANNELS:
+        v = sp.get(c)
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            continue
+        r = base.get(c, AS.REST.get(c, 0.0))
+        r = r if isinstance(r, (int, float)) and not isinstance(r, bool) else 0.0
+        sp[c] = r + (dp['look'] if c == 'look' else k) * (v - r)
+    sp['sing_smile'] = sp.get('corners', 0.0) >= 0.6
+    sp['talk_scale'] = dp['talk']
+    return sp
 
 def channel(desc, film, key, ch, t):
     """One channel of a block at t (a hook: gates2_head, guard_eyes)."""
