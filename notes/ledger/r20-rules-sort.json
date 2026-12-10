@@ -1938,62 +1938,70 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.21,
+   "cost": 0.54,
    "src": "estimate",
    "sid": "session_01U3pKR2WVhZ61xjENr2kRYk",
-   "steps": 39,
-   "hist_k": 90,
+   "steps": 81,
+   "hist_k": 162,
    "kinds": {
-    "tool search": 35.0,
-    "renders": 10.5,
+    "tool search": 34.9,
+    "whole-file .py read": 0.8,
+    "renders": 9.6,
+    "pictures": 0.5,
     "app tools (chats, files sent)": 0.4,
-    "edit results": 0.9,
-    "Claude's words (thinking and writing)": 28.9,
-    "start-up reading": 19.6,
-    "messages and reminders": 4.6
+    "edit results": 0.4,
+    "small shell commands (listing, moving, copying)": 1.0,
+    "Claude's words (thinking and writing)": 32.5,
+    "start-up reading": 13.6,
+    "messages and reminders": 6.3
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 31,
-    "whole-file .py read": 0,
+    "tool search": 59,
+    "whole-file .py read": 1,
     "page.py": 0,
     "routine": 0,
-    "renders": 6,
-    "pictures": 0,
-    "other": 3
+    "renders": 10,
+    "pictures": 1,
+    "other": 6
    },
    "split": {
-    "usd": 0.7653,
-    "total": 0.7653,
+    "usd": 1.9845,
+    "total": 1.9845,
     "floor_k": 41,
     "blocks": {
-     "Claude's words": 30.5,
-     "start-up floor": 28.3,
-     "new writes": 25.3,
-     "carried history": 15.9
+     "Claude's words": 32.2,
+     "carried history": 24.1,
+     "new writes": 23.9,
+     "start-up floor": 19.8
     },
     "origins": {
-     "Claude's words": 41.7,
-     "start-up floor": 28.3,
-     "result: tool search": 23.1,
-     "messages and reminders": 6.6,
-     "Claude's edits": 0.2,
-     "result: renders": 0.1,
-     "result: other": 0.1
+     "Claude's words": 47.2,
+     "result: tool search": 22.4,
+     "start-up floor": 19.8,
+     "messages and reminders": 9.1,
+     "result: pictures": 0.8,
+     "result: other": 0.5,
+     "Claude's edits": 0.1,
+     "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 28.3,
-     "writing code": 24.7,
-     "running checks and tools": 9.4,
-     "commands": 8.0,
-     "thinking": 6.9,
-     "our hooks (start-up, checks after each step)": 6.4,
-     "reading guides": 4.9,
-     "reading kit code": 4.8,
-     "start-up and handover tools": 2.7,
-     "messages to Sam": 2.2,
-     "reading notes": 1.4,
-     "the app's notices and reminders": 0.1,
+     "writing code": 20.7,
+     "start-up reading (rules, tools, first files)": 19.8,
+     "thinking": 15.3,
+     "reading kit code": 8.2,
+     "commands": 8.1,
+     "our hooks (start-up, checks after each step)": 7.0,
+     "running checks and tools": 6.2,
+     "reading guides": 3.8,
+     "messages to Sam": 3.2,
+     "start-up and handover tools": 1.9,
+     "reading notes": 1.9,
+     "the app's notices and reminders": 1.7,
+     "looking at pictures": 0.8,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "background-job notices": 0.3,
+     "app tools (chats, files sent)": 0.2,
      "renders": 0.1
     },
     "leftover": 0.0
@@ -2006,15 +2014,15 @@
      [
       "source/builtin.py",
       2.1,
-      0.0161
+      0.0251
      ],
      [
       "notes/r20-rules-sort.md",
       0.9,
-      0.0066
+      0.0102
      ]
     ],
-    "base_pct": 20.8
+    "base_pct": 16.9
    },
    "search": {
     "show": 0,
@@ -2023,16 +2031,26 @@
     },
     "other": {
      "shared:handover.py": 2,
-     "film notes": 3,
+     "film notes": 5,
      "shared:builtin.py": 1,
      "shared:mossad_audio.py": 1,
-     "guides": 6,
+     "guides": 7,
      "shared:preflight.py": 2,
      "shared:castsheet.py": 1,
      "shared:likeness.py": 3,
      "shared:kittests_health.py": 5,
      "shared:kittests.py": 3,
-     "other": 4
+     "other": 9,
+     "shared:beardkit.py": 1,
+     "shared:hair3d.py": 2,
+     "shared:filmkit.py": 3,
+     "shared:hairfit.py": 3,
+     "shared:hookran.py": 1,
+     "shared:propose.py": 2,
+     "shared:coplifting.py": 5,
+     "shared:autolook.py": 1,
+     "shared:people_parts.py": 1,
+     "shared:people.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -2315,6 +2333,258 @@
       "git push origin HEAD:refs/heads/claude/r20-rules-sort-chat3 2>&1 | tail -1",
       "",
       60
+     ],
+     [
+      40,
+      "other",
+      "shared:beardkit.py",
+      "source/beardkit.py source/bob3d.py guides/kit-catalogue.md",
+      "beardkit\\|bob3d\\|hairfit",
+      "",
+      5804
+     ],
+     [
+      41,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/people*.py source/castsheet.py source/film_engine.py",
+      "hair\\|beard",
+      "",
+      2072
+     ],
+     [
+      42,
+      "other",
+      "shared:hair3d.py",
+      "source/*.py source/hair3d.py source/hairfit.py story/*.txt source/people.py sour",
+      "hair3d\\|hairfit",
+      "",
+      5853
+     ],
+     [
+      43,
+      "other",
+      "shared:filmkit.py",
+      "source/*.py source/filmkit.py source/facehouse.py source/facehouse_b.py source/f",
+      "eyeline(\\|check_eyelines(\\|look_sheet(",
+      "",
+      3545
+     ],
+     [
+      44,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py source/facepick.py source/views.py source/seenchecks.py source",
+      "^PHOTOS\\|^def ",
+      "",
+      3261
+     ],
+     [
+      45,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py source/satire_template.py source/*.py",
+      "LOOKS_AT\\|LOOK_AWAY",
+      "",
+      2288
+     ],
+     [
+      47,
+      "other",
+      "shared:hookran.py",
+      ".claude/settings.json source/hookran.py source/watcher.py",
+      "propose",
+      "",
+      1760
+     ],
+     [
+      48,
+      "other",
+      "shared:propose.py",
+      "source/propose.py /.claude/watcher/ran",
+      "hookran\\|def main\\|def hook",
+      "",
+      237
+     ],
+     [
+      49,
+      "other",
+      "shared:propose.py",
+      "source/propose.py /.claude/watcher/ran",
+      "sed -n 955,970p source/propose.py; echo '{}' | python3 source/propose.py hook; e",
+      "",
+      515
+     ],
+     [
+      50,
+      "other",
+      "film notes",
+      "story/coplifting-people.txt",
+      "manager\\|cop",
+      "",
+      714
+     ],
+     [
+      51,
+      "other",
+      "film notes",
+      "source/coplifting*.py notes/coplifting-acting.md",
+      "eyeline\\|LOOKS_AT\\|LOOK_AWAY\\|look_at\\|'look'\\|\\",
+      "",
+      1410
+     ],
+     [
+      52,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "sed -n 800,830p source/coplifting.py | cut -c1-180; sed -n 865,960p source/copli",
+      "",
+      5681
+     ],
+     [
+      53,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "^STAND\\|^def stand_at\\|^def cam_xd\\|views.person\\|V.person\\|def frame_at\\|def dr",
+      "",
+      2598
+     ],
+     [
+      54,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "^SHOT_VIEW",
+      "",
+      5457
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -8 import sys;sys.path.insert(0,'source') import cop",
+      "",
+      161
+     ],
+     [
+      57,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py source/*.py source/patriots3.py source/seenchecks.py",
+      "def view_yaw",
+      "",
+      6374
+     ],
+     [
+      58,
+      "other",
+      "shared:filmkit.py",
+      "source/filmkit.py",
+      "sed -n 355,417p source/filmkit.py | cut -c1-200; python3 - <<'E' 2>&1 | tail -5 ",
+      "",
+      3407
+     ],
+     [
+      59,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "frame(\\|def shot_of\\|def stand_at\\|^DUR\\|def frame_at\\|^LOOK",
+      "",
+      3364
+     ],
+     [
+      60,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "sed -n 828,862p source/coplifting.py | cut -c1-190",
+      "",
+      1724
+     ],
+     [
+      61,
+      "other",
+      "shared:autolook.py",
+      "source/autolook.py source/coplifting.py",
+      "officer1",
+      "",
+      21
+     ],
+     [
+      62,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -15 import sys;sys.path.insert(0,'/home/user/Animati",
+      "",
+      2867
+     ],
+     [
+      63,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -15 import sys;sys.path.insert(0,'/home/user/Animati",
+      "",
+      651
+     ],
+     [
+      64,
+      "other",
+      "shared:hairfit.py",
+      "source/hairfit.py",
+      "sed -n 440,520p source/hairfit.py | cut -c1-170; sed -n 145,182p source/hairfit.",
+      "",
+      6562
+     ],
+     [
+      66,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/beardkit.py",
+      "hair_cut\\|'solid'\\|solid =",
+      "",
+      614
+     ],
+     [
+      67,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facepick.py",
+      "'beard'",
+      "",
+      2364
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "",
+      "until [ -s /tmp/claude-0/-home-user-Animation-/c4595860-ca0e-5ee7-9475-b8694fb73",
+      "",
+      1917
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "",
+      "python3 - <<'E' 2>&1 | tail -8 import sys;sys.path.insert(0,'source') import cop",
+      "",
+      251
+     ],
+     [
+      76,
+      "other",
+      "guides",
+      "",
+      "plainwords\\|plain-words",
+      "",
+      340
      ]
     ]
    },
