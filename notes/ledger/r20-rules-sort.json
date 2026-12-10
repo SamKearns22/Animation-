@@ -1064,6 +1064,116 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-10",
+   "chat": "6e761308",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.06,
+   "src": "estimate",
+   "sid": "session_01U3pKQzNe86E5gqPHaARfF8",
+   "steps": 5,
+   "hist_k": 45,
+   "kinds": {
+    "tool search": 10.8,
+    "app tools (chats, files sent)": 9.6,
+    "start-up reading": 57.5,
+    "Claude's words (thinking and writing)": 18.8,
+    "messages and reminders": 3.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 3,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.216,
+    "total": 0.216,
+    "floor_k": 41,
+    "blocks": {
+     "start-up floor": 67.7,
+     "Claude's words": 17.1,
+     "new writes": 14.7,
+     "carried history": 0.5
+    },
+    "origins": {
+     "start-up floor": 67.7,
+     "Claude's words": 22.2,
+     "result: tool search": 4.8,
+     "messages and reminders": 3.8,
+     "result: other": 1.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 67.7,
+     "helper and chat prompts": 10.0,
+     "commands": 6.9,
+     "start-up and handover tools": 4.8,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "thinking": 3.6,
+     "messages to Sam": 1.7,
+     "app tools (chats, files sent)": 1.5
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 41,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [],
+    "base_pct": 14.0
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 1,
+     "shared:handover.py": 1,
+     "shared:plainwords.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git fetch origin claude/create-claude-md-oe8z4g 2>&1 ",
+      "",
+      112
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git log --oneline -1 HEAD; git log --oneline -1 FETCH_HEAD; git checkout --detac",
+      "",
+      4379
+     ],
+     [
+      3,
+      "other",
+      "shared:plainwords.py",
+      "source/plainwords.py",
+      "printf '%s\\n' \"Nothing done here: this chat opened on the wrong helper (the dear",
+      "",
+      16
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}
