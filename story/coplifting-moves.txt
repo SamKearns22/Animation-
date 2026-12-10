@@ -31,7 +31,6 @@ idle: roll 1 shifts 71 1.0 1.8
 ## r19: officer2, line 3, lands on "nuts"
 row: 19 "That's…nuts." | sincere slight
 face: sincere slight
-gesture: head shake from "nuts" -0.46
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
@@ -47,7 +46,6 @@ idle: roll 1 shifts 82 1.0 1.8
 row: 20 "Tell us about it." | sincere slight
 face: sincere slight
 keys focus: 0.8 at start | 0.8 at "about" -0.5 | 0.1 at "about" -0.2
-gesture: nod from "about" -0.46
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
@@ -148,7 +146,6 @@ idle: roll 1 shifts 83 1.0 1.8
 ## r39: officer2, line 13, lands on "help"
 row: 39 "Could help." | sincere slight
 face: sincere slight
-gesture: nod from "help" -0.46
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
@@ -163,7 +160,6 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r40: officer1, line 14, lands on "find"
 row: 40 "Help someone find him." | sincere slight
 face: sincere slight
-gesture: nod from "find" -0.46
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
@@ -216,7 +212,6 @@ idle: roll 1 shifts 83 1.0 1.8
 ## r44: officer2, line 18, lands on "crazy"
 row: 44 "That's crazy." | curious slight
 face: curious slight
-gesture: head shake from "crazy" -0.46
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
@@ -231,7 +226,6 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r45: officer1, line 19, lands on "crazy"
 row: 45 "So crazy." | sincere slight
 face: sincere slight
-gesture: nod from "crazy" -0.46
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
@@ -247,7 +241,6 @@ idle: roll 1 shifts 83 1.0 1.8
 row: 46 "God, it is a scourge, you know. An absolute scourge." | sincere clear
 face: sincere clear
 gesture: head shake from "scourge" -0.46
-gesture: head shake from "absolute" -0.1
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
@@ -263,7 +256,6 @@ idle: roll 1 shifts 82 1.0 1.8
 row: 47 "We hate that this is happening to you and we think it…totally sucks." | sincere clear
 face: sincere clear
 gesture: hand to chest from "hate" -0.92
-gesture: nod from "totally" -0.46
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
@@ -278,7 +270,6 @@ idle: roll 1 shifts 83 1.0 1.8
 ## r48: officer2, line 22, lands on "big"
 row: 48 "Big sucks." | sincere clear
 face: sincere clear
-gesture: nod from "big" -0.46
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
