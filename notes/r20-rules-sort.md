@@ -26,3 +26,5 @@ part of the kit, not rules to read ("Right first time").
 4. Rule 14: the pre-run check's refusal to run until the brief is filled in and the shot board is delivered becomes advice only (rule 93); say so in the rulebook's tool-list line and its history.
 5. Add the saved example for rule 102 to source/rule_proofs.json from Sam's own words (notes/ledger/sam, rule-history "Rule 102"), so the saved-example test passes.
 - Next (Opus, medium; chain after the room tone chat has pushed: fetch and merge the main line first): do 1, 3 (nothing), 4, 5; then price 2 as three plain proposals sent to Sam as one numbered Y/N message. Each automatic one: the old row leaves the rulebook, a BUILT-IN tag goes beside the code (`builtin.py`), a test is named.
+
+## Done 10 Dec (chat 2): room tone deleted entirely (rule row S3, hiss_check, its kit test, proofs entry, catalogue lines, calls in 7 films). No film laid room tone, so no sound changes. The other four ASK questions: see 'follow your recommendations' above.

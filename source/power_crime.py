@@ -1547,7 +1547,6 @@ def checks():
     faults += E.check_mouths(sorted(x for w in TRACK for x in TRACK[w]), windows)
     mix, voice, rest = soundtrack(stems=True)
     faults += filmkit.voice_balance(voice, rest, SR, windows)
-    faults += filmkit.hiss_check(mix, SR, BLACK_AT)
     if any('ACTION' in c.upper() for _, _, c in _chunks()):
         faults.append('the words Palestine Action appear in a subtitle')
     for q in filmkit.sound_questions({'voice': voice, 'background': rest, 'mix': mix}, SR,

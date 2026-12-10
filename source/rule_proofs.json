@@ -658,16 +658,6 @@
    "plan": "extend the send gate to new stills of the film (not check sheets or report pages); needs Sam's Y on the proposal route, since it changes every picture send",
    "kind_before": "judge"
   },
-  "S3": {
-   "rule": "No added background hiss; the hiss check listens only between lines.",
-   "status": "proven",
-   "tests": [
-    "hiss_heard_only_between_lines"
-   ],
-   "example": "kittest hiss_heard_only_between_lines: Rule S3 (Flying Whales): speech full of \"s\" sounds is not hiss; noise in the gaps between lines still is.",
-   "notes": "",
-   "kind_before": "code"
-  },
   "S4": {
    "rule": "Video joins always at 24 frames a second.",
    "status": "next",

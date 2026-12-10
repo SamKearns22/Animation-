@@ -97,7 +97,6 @@ Columns: id; the rule (short, from the list); its check as the rulebook names it
 | 87 | Each of your notes is restated in one line with its fix (and a marked still) before fixing. | by hand (the reply to the notes; 'fails twice' from the seen-before mark, rule 30) | by hand | by hand | no | - |
 | 88 | One check sheet per round of notes; after that, only the frames that changed. | by hand | by hand | by hand | no | - |
 | 89 | Critique before every send: everything new is drawn alone beside its references and judged cold. | `critique.py` (`pack` adds the close-ups from the film's scene(t) or the spec's "people" boxes; a fresh Sonnet helper (S | judge | judge: runs only when a chat runs it | yes: critique_record, critique_library, critique_closeups, critique_each_fault_once, critic_bench_scores (6 more) | M1, M3 (goth hair: first look "not yet critiqued"); GTA shot 4 v4 went out on a point check plus a judgement at full size that missed 16 notes |
-| S3 | No added background hiss; the hiss check listens only between lines. | `filmkit.hiss_check(voice=)` | code | on | yes: hiss_heard_only_between_lines | - |
 | S4 | Video joins always at 24 frames a second. | by hand | by hand | by hand | no | - |
 | S9 | One sound per hit, and only when the hit is on screen. | `kitchecks.sounds` | code | on | no | M26 (uzi sound in scene 3; not recorded whether it ran) |
 | S11 | The softer voice polish on every film. | automatic: `mossad_audio.POLISH` (on by default); `mossad_audio.py soft NAME` shows each take before and after | code | on by default | no | - |
