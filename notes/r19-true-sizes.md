@@ -138,13 +138,18 @@ Gate (Statement One and Right first time):
   the fridge post at 11.5 s and the employee's hand by the tray rim at 15.05 s are drawn BESIDE them, not over.
 - (4) Proof both ways (12 a second): Coplifting 4.8-19.5 s 21 -> 0 lines (THROUGH 14 -> 0, SEEN 7 -> 0). Old robber
   film (01616fd, today's world/clipcheck/truesize loaded before its own source, worktree in the scratchpad): still
-  caught: the fridge-door grab 59.38-59.8 s (SEEN: the open door's edge across his forearm), 59.88 s (body into the
-  door post), 60.47 s, 61.63 s (hand vanishing into the shop-front post, 90 of 274 dots covered). No longer listed:
+  caught: the walk through the closed right-hand fridge door at the frame he crosses it, 59.88 s (body into the
+  door's post), and 61.63 s (hand vanishing into the shop-front post, 90 of 274 dots covered). No longer listed:
   44.98, 45.15, 45.8-46.0, 49.2-49.4 s (forearm across the top shelf's front while reaching in), 50.23 s (head by the
-  shelf), 58.6-59.3 s (arm hanging at the door): in every one the limb is drawn wholly in front of the fridge (0 of
-  its dots covered), which Sam's R18 part 2 rule says is not clipping, and they read fine to me at full size. The R18
-  and R19 looks caught them only by the same off-the-limb points that made the shop's false lines. Sam judges them
-  (pictures notes/r19-part2-dropped.jpg; robber caught: notes/r19-part2-robber.jpg; shop: notes/r19-part2-shop.jpg).
+  shelf), 58.6-59.8 s (arm hanging by the door; 59.38-59.8 SEEN was his own BACK matching his sleeve's colour, 393 of
+  400 dots his body; 60.47 s the fridge painted over his forearm, not the forearm showing). In each the limb is drawn
+  wholly in front (0 of its dots covered), which Sam's R18 part 2 rule says is not clipping; they read fine to me at
+  full size, 50.23 s the least sure (shelf and head close). The R18 and R19 looks caught them by the same
+  off-the-limb points that made the shop's false lines. Sam judges them (notes/r19-part2-dropped.jpg; caught:
+  notes/r19-part2-robber.jpg; shop: notes/r19-part2-shop.jpg).
+- GAP found (there before this job too): once through the door (59.92-60.75 s, every 12th of a second) the robber
+  stands INSIDE the fridge behind its closed glass and nothing is listed: no panel is crossed, and SEEN skips glass.
+  The check has no "a person inside a thing" look. Proposed to Sam as the next tool job, not built.
 - (5) moveplan.rest_on(j, side, point, normal, shape='palm'): the default for a hand meeting a surface in new films'
   moves (written into moveplan's ORDER OF WORK, step 5): truesize.on_surface lifts the target half a real hand's
   thickness, moveplan.arm_to solves the elbow. Nothing calls it yet; finished films draw from their saved copies.
