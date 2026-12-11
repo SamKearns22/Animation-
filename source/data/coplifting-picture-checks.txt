@@ -50,9 +50,9 @@ picture checks (coplifting): 57 fault(s)
 - MOUTH: The robber in 5 at 11.8 s: turned mouth too long: 52% of the face across (over 36%) (rule 30, Sam 29 Nov)
 - MOUTH: The robber in 7 at 20.5 s: turned mouth runs round to the far cheek: its far corner -0% of the face from the edge (under 12%) (rule 30, Sam 29 Nov)
 - MOUTH: The robber in 9 at 29.8 s: turned mouth runs round to the far cheek: its far corner -0% of the face from the edge (under 12%) (rule 30, Sam 29 Nov)
-- PROP TURN: 3 5.17s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 120 degrees: what they hold is drawn over their back  [15 like it: shot 3, 5.17-7.58 s]
-- PROP TURN: 5 10.42s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 120 degrees: what they hold is drawn over their back  [20 like it: shot 5, 10.42-13.00 s]
+- PROP TURN: 3 5.17s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 120 degrees: what they hold is drawn over their back  [14 like it: shot 3, 5.17-7.58 s]
+- PROP TURN: 5 10.42s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 120 degrees: what they hold is drawn over their back  [21 like it: shot 5, 10.42-13.00 s]
 - PROP TURN: 7 18.75s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 120 degrees: what they hold is drawn over their back  [14 like it: shot 7, 18.75-22.25 s]
-- PROP TURN: 9 27.08s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 180 degrees: what they hold is drawn over their back  [22 like it: shot 9, 27.08-33.83 s]
+- PROP TURN: 9 27.08s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 180 degrees: what they hold is drawn over their back  [21 like it: shot 9, 27.08-33.83 s]
 - PROP TURN: 9 31.08s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, could not be drawn at 30 degrees: figure check: 9 31.08s: an arm: elbow folded back across the body (elbow on the 
-- PROP TURN: 11 39.67s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 180 degrees: what they hold is drawn over their back  [16 like it: shot 11, 39.67-46.00 s]
+- PROP TURN: 11 39.67s: The robber (Sam's brief: male, fifties, pale skin, creased lines on his face (years on the street, turned to 180 degrees: what they hold is drawn over their back  [15 like it: shot 11, 39.67-45.42 s]
