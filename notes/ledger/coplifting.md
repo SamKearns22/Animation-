@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 22.0% of a week; spent 47.52% (+25.52); 26 chats, 0 rounds, 1 notes, 0 repeated.**
+**Estimate 22.0% of a week; spent 47.61% (+25.61); 27 chats, 0 rounds, 1 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -49,6 +49,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-09 | fab776c3 | est | sonnet | auto |  | 0.33 |  | 0 | 0 |
 | 2026-12-10 | 0a21191f | est | opus | auto |  | 1.08 |  | 0 | 0 |
 | 2026-12-10 | a06406d9 | est | sonnet | auto |  | 0.41 |  | 0 | 0 |
+| 2026-12-11 | 5a3197fa | est | sonnet | auto |  | 0.09 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-07 woUZpPfZ (plan): 43 steps, history 118k at the end; Claude's words (thinking and writing) 30.2%, start-up reading 26.6%, tool search 22.3%, renders 14.9%, messages and reminders 3.3%, app tools (chats, files sent) 1.3%, small shell commands (listing, moving, copying) 0.9%, reading chat records 0.3%, tool lookups 0.1%
@@ -75,6 +76,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-09 fab776c3 (auto): 64 steps, history 105k at the end; start-up reading 36.1%, Claude's words (thinking and writing) 26.8%, tool search 10.8%, film-file search 9%, messages and reminders 6.9%, pictures 2.8%, renders 1.9%, small shell commands (listing, moving, copying) 1.7%, app tools (chats, files sent) 1.3%, running checks and tools 1.1%, page.py 0.9%, routine 0.7%
 - 2026-12-10 0a21191f (auto): 70 steps, history 150k at the end; start-up reading 27%, memory lapses (re-paying for the whole chat after a gap) 21.1%, Claude's words (thinking and writing) 19.5%, tool search 12.4%, film-file search 6.1%, pictures 5.3%, messages and reminders 4.4%, renders 2.7%, page.py 0.4%, app tools (chats, files sent) 0.3%, git and saving 0.3%, reading notes 0.3%, small shell commands (listing, moving, copying) 0.2%, reading kit code 0.1%
 - 2026-12-10 a06406d9 (auto): 69 steps, history 104k at the end; start-up reading 24%, Claude's words (thinking and writing) 22.5%, memory lapses (re-paying for the whole chat after a gap) 16.2%, tool search 14.9%, film-file search 6.8%, messages and reminders 5.6%, pictures 4.7%, renders 2.1%, page.py 1.7%, app tools (chats, files sent) 0.6%, small shell commands (listing, moving, copying) 0.6%, routine 0.3%
+- 2026-12-11 5a3197fa (auto): 6 steps, history 68k at the end; start-up reading 74.6%, tool search 13.2%, Claude's words (thinking and writing) 9.6%, messages and reminders 2.5%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-07 woUZpPfZ (plan): start-up floor 36.6%, Claude's words 28.9%, new writes 22.6%, carried history 12%. Biggest origins: Claude's words 41.6%, start-up floor 36.6%, result: tool search 14.3%. Leftover 0%
@@ -101,9 +103,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-09 fab776c3 (auto): start-up floor 45.3%, Claude's words 23.3%, new writes 17.6%, carried history 13.8%. Biggest origins: start-up floor 45.3%, Claude's words 33.6%, messages and reminders 8.7%. Leftover 0%
 - 2026-12-10 0a21191f (auto): new writes 41.4%, start-up floor 28.7%, carried history 16.3%, Claude's words 13.6%. Biggest origins: start-up floor 28.7%, cache re-write 22.5%, Claude's words 20.8%. Leftover 0%
 - 2026-12-10 a06406d9 (auto): new writes 37%, start-up floor 29.7%, Claude's words 19%, carried history 14.3%. Biggest origins: start-up floor 29.7%, Claude's words 27.8%, cache re-write 20.1%. Leftover 0%
+- 2026-12-11 5a3197fa (auto): start-up floor 76.2%, new writes 14.9%, Claude's words 8.3%, carried history 0.6%. Biggest origins: start-up floor 76.2%, result: tool search 11.3%, Claude's words 9.8%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 20% of the film (9.32% of a week over 24 chats: start 8.84, re-learning 0.48; 0.39% a chat; step-1 context re-read is 16% of a chat on average); checked against the app on 4 chats: measured 7.58% vs app 7.02% (+8%).
+A new chat's start and re-learning cost 20% of the film (9.32% of a week over 25 chats: start 8.84, re-learning 0.48; 0.37% a chat; step-1 context re-read is 16% of a chat on average); checked against the app on 4 chats: measured 7.58% vs app 7.02% (+8%).
 - 2026-12-07 woUZpPfZ: step-1 context 53k; first real work at step 36 (0.55% of a week); read before it: notes/_template.md 2k, guides/satire.md 2k, guides/job-packs.md 1.8k, guides/film-quality-rules.md 1.8k, source/people.py 1.5k, notes/ledger/sam/wouzppfz.md 1.2k
 - 2026-12-07 rTWFt11L: step-1 context 54k; first real work at step 39 (0.56% of a week); read before it: source/hair3d.py 6.2k, guides/acting-set.md 3.6k, source/people.py 3.1k, source/facehouse_c.py 2k, source/bob3d.py 1.9k, source/people_turned.py 1.6k
 - 2026-12-07 s56jGGtE: step-1 context 54k; first real work at step 51 (0.66% of a week); read before it: source/people.py 6.9k, source/power_crime_cast.py 4.5k, source/people_parts.py 3.1k, notes/coplifting.md 2.4k, /tmp/claude-0/s/776865875329/scratchpad/sheet0.jpg 1.6k, source/disguise.py 1.2k
@@ -128,6 +131,7 @@ A new chat's start and re-learning cost 20% of the film (9.32% of a week over 24
 - 2026-12-09 fab776c3: step-1 context 52k; first real work at step 4 (0.07% of a week); read before it: 
 - 2026-12-10 0a21191f: step-1 context 56k; first real work at step 8 (0.2% of a week); read before it: notes/coplifting.md 7.7k, notes/ledger/coplifting.md 1.5k, story/status.md 0.3k
 - 2026-12-10 a06406d9: step-1 context 41k; first real work at step 3 (0.05% of a week); read before it: 
+- 2026-12-11 5a3197fa: step-1 context 56k; first real work at step None (None% of a week); read before it: notes/coplifting.md 4k, source/facehouse_b.py 1.1k
 
 ## Checks (runs, faults, by kind)
 - quick check: 1 runs, 76 faults (other 58, script/mouth 11, seenchecks COULD NOT TEST 4, house style 2, S7 1)
