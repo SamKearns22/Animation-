@@ -811,6 +811,9 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
         if TAP[0]:                                # the face's settings as drawn (actcheck's face measure: the acting
             TAP[0]('head', img, face=face_settings(sp_draw, yaw if head_yaw is None else head_yaw, nod, roll,
                                                    j.get('head_lean', 0.0)))   # read from them, not from pixels)
+        if hv == 'front':                         # Sam, 10 Dec: the far ear fades out over the front drawing's last
+            lo = ((float(yaw if head_yaw is None else head_yaw) + 180.0) % 360.0) - 180.0   # degrees, so it does not
+            sp_draw['_ear_turn'] = max(-1.0, min(1.0, lo / 22.5))   # pop out at the swap to the turned drawing
         head_view(img, head_pen, sp_draw, t, hv, hdx, -150.0 + sp_draw['head_dy'])
         if TAP[0]:
             TAP[0]('head_end', img)

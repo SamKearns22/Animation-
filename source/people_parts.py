@@ -348,7 +348,7 @@ def _front_head(img, p, sp, t, hx, hy):
     if fc['hair'] in LONG_STYLES and not solid:               # drawn after the face (bob3d), front and turned alike
         _hair_mass(p, f, L, fc, hc)
     if fc['hair'] not in ('bob', 'long', 'curly', 'shag'):
-        FA.ears(p, FF.ears, L, skin)
+        FA.ears(p, FF.ears, L, skin, sp.get('_ear_turn', 0.0))
     outl = _dome_outline(L) if bare_skull(fc) else _outline(L)
     p.poly(curve(f.pts(outl), 4), skin, INK, 2.6)
     jaw = [(-e, 0.5), (-L['jw'] * 0.5, 0.82), (-0.08, 0.98), (0.0, 1.0), (0.08, 0.98), (L['jw'] * 0.5, 0.82), (e, 0.5),

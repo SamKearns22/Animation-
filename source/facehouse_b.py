@@ -348,7 +348,7 @@ def _head(img, p, sp, t, hx, hy):
     if curtains:
         braids_behind(p, f, L, hc, kh, sp)
     if not curtains:                                      # her plaits cover the ears
-        ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0))
+        ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0), sp.get('_ear_turn', 0.0))
     o = curve(f.pts(face_outline(L, -0.42 if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
     if tf is not None:                                    # tipped: the outline is the solid head's own edge
         import turnhead as TH
@@ -439,17 +439,26 @@ def _focus_room(L, kh):
     return _face_u(L, L['eye_y']) - outer - 0.012
 
 
-def ears(p, f, L, skin, k=1.0):
+def ears(p, f, L, skin, k=1.0, turn=0.0):
     """The house ears (FA.ears); `ear_k` in the person's lines (Milburn chat 5, McFadden's): bigger, standing out
-    from the head by as much again."""
+    from the head by as much again. `turn` (-1..1, Sam 10 Dec: "her ear vanishes when she turns"): the head's leftover
+    turn in the front drawing as a share of the 22.5 degrees where views.snap swaps to the turned drawing (which has
+    only the near ear); the far ear (our left for a turn to the right, + ) narrows and slides in to nothing by then."""
     if k == 1.0:
-        return FA.ears(p, f, L, skin)
+        return FA.ears(p, f, L, skin, turn)
+    far = -1 if turn > 0 else 1
+    w = min(1.0, abs(turn))
     for sgn in (-1, 1):
         if sgn < 0 and f.tq > 0.5:
             continue
+        kx = 1.0 - w if (sgn == far and w) else 1.0
+        if kx < 0.12:
+            continue
         ex, ey = f(sgn * (L['fw'] * 0.5 + 0.01 + 0.03 * (k - 1)), 0.42)
-        p.poly(oval(ex, ey, 11 * k * 1.15, 24 * k, 20), skin, INK, 2.4)
-        p.line([(ex - sgn * 2 * k, ey - 10 * k), (ex + sgn * 3 * k, ey), (ex - sgn * 1 * k, ey + 10 * k)], dk(skin, 0.7), 1.4)
+        if kx < 1.0:
+            ex -= sgn * 11 * k * (1.0 - kx)           # slides in behind the cheek as it narrows
+        p.poly(oval(ex, ey, 11 * k * 1.15 * kx, 24 * k, 20), skin, INK, 2.4)
+        p.line([(ex - sgn * 2 * k * kx, ey - 10 * k), (ex + sgn * 3 * k * kx, ey), (ex - sgn * 1 * k * kx, ey + 10 * k)], dk(skin, 0.7), 1.4)
 
 
 def _ear_L(L):

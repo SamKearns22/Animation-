@@ -601,13 +601,22 @@ V_SKIN = (232, 178, 152)          # the house mouth's default skin and lip (fair
 V_LIP = (204, 134, 120)
 
 
-def ears(p, f, L, skin):
+def ears(p, f, L, skin, turn=0.0):
+    """`turn` (-1..1): the head's leftover turn in this front drawing as a share of the 22.5 degrees where views.snap
+    swaps to the turned drawing (near ear only); the far ear (our left for a turn to the right, +) narrows and slides
+    in to nothing by then, so it never pops out at the swap (Sam, 10 Dec)."""
+    far = -1 if turn > 0 else 1
+    w = min(1.0, abs(turn))
     for sgn in (-1, 1):
         if sgn < 0 and f.tq > 0.5:
             continue
+        kx = 1.0 - w if (sgn == far and w) else 1.0
+        if kx < 0.12:
+            continue
         ex, ey = f(sgn * (L['fw'] * 0.5 + 0.01), 0.42)
-        p.poly(oval(ex, ey, 11, 24, 20), skin, INK, 2.4)
-        p.line([(ex - sgn * 2, ey - 10), (ex + sgn * 3, ey), (ex - sgn * 1, ey + 10)], dk(skin, 0.7), 1.4)
+        ex -= sgn * 11 * (1.0 - kx)
+        p.poly(oval(ex, ey, 11 * kx, 24, 20), skin, INK, 2.4)
+        p.line([(ex - sgn * 2 * kx, ey - 10), (ex + sgn * 3 * kx, ey), (ex - sgn * 1 * kx, ey + 10)], dk(skin, 0.7), 1.4)
 
 
 def tufts(pts, amp, step, out=1.0, seed=0):

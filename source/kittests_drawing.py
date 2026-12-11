@@ -70,6 +70,30 @@ def turned_parts_kept():
     return not now and len(old) >= 6, f'now {len(now)} lost, before the fix {len(old)}'
 
 
+@test
+def far_ear_fades_before_the_swap():
+    """Coplifting (Sam, 10 Dec: "her ear vanishes when she turns"): the front head has both ears, the turned drawing
+    (views.snap, 22.5 degrees) only the near one, so the far ear popped out at the swap. Now it narrows to nothing over
+    the front drawing's turn (faces.ears turn): no frame step loses more than a third of its width."""
+    import faces as FA
+    import body as B
+    from PIL import Image
+    widths, ss = [], B.SS
+    B.SS = 1
+    for k in range(0, 24):
+        img = Image.new('RGB', (400, 300), (255, 255, 255))
+        f = FA.Face(200, 150)
+        FA.ears(B.Pen(img, B.Cam(1.0)), f, dict(fw=0.8), (230, 190, 170), turn=k / 22.5)
+        import numpy as np
+        a = np.asarray(img).astype(int)
+        left = a[:, :200, :].sum(-1) != 765
+        cols = np.where(left.any(0))[0]
+        widths.append(0 if not len(cols) else cols.max() - cols.min())
+    B.SS = ss
+    steps = [abs(b - a) for a, b in zip(widths, widths[1:])]
+    return widths[0] > 6 and widths[22] == 0 and max(steps) <= widths[0] / 3 + 1, f'far ear width {widths[0]} -> {widths[22]}, biggest step {max(steps)}'
+
+
 # ------------------------------------------------------------------------------------------------ rule 41: hands
 @test
 def hands_round_the_head():
