@@ -17028,87 +17028,132 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.09,
+   "cost": 0.43,
    "src": "estimate",
    "sid": "session_01U3pKR2pEome99HKseQGpBm",
-   "steps": 6,
-   "hist_k": 68,
+   "steps": 73,
+   "hist_k": 132,
    "kinds": {
-    "tool search": 13.2,
-    "start-up reading": 74.6,
-    "Claude's words (thinking and writing)": 9.6,
-    "messages and reminders": 2.5
+    "film-file search": 3.4,
+    "tool search": 19.3,
+    "page.py": 0.3,
+    "routine": 0.3,
+    "renders": 3.4,
+    "pictures": 5.4,
+    "app tools (chats, files sent)": 1.7,
+    "running checks and tools": 1.2,
+    "small shell commands (listing, moving, copying)": 1.4,
+    "start-up reading": 33.5,
+    "Claude's words (thinking and writing)": 24.7,
+    "messages and reminders": 5.5
    },
    "calls": {
-    "film-file search": 0,
-    "tool search": 7,
+    "film-file search": 7,
+    "tool search": 34,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 0
+    "page.py": 1,
+    "routine": 1,
+    "renders": 11,
+    "pictures": 16,
+    "other": 8
    },
    "split": {
-    "usd": 0.3312,
-    "total": 0.3312,
+    "usd": 1.5736,
+    "total": 1.5736,
     "floor_k": 56,
     "blocks": {
-     "start-up floor": 76.2,
-     "new writes": 14.9,
-     "Claude's words": 8.3,
-     "carried history": 0.6
+     "start-up floor": 39.9,
+     "carried history": 21.0,
+     "Claude's words": 19.7,
+     "new writes": 19.3
     },
     "origins": {
-     "start-up floor": 76.2,
-     "result: tool search": 11.3,
-     "Claude's words": 9.8,
-     "messages and reminders": 2.6
+     "start-up floor": 39.9,
+     "Claude's words": 29.4,
+     "result: tool search": 17.3,
+     "messages and reminders": 6.6,
+     "result: pictures": 3.7,
+     "result: film-file search": 2.6,
+     "result: renders": 0.2,
+     "result: other": 0.1,
+     "result: page.py": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 76.2,
-     "commands": 5.1,
-     "git and saving": 5.0,
-     "thinking": 3.5,
-     "reading notes": 3.2,
-     "our hooks (start-up, checks after each step)": 2.6,
-     "renders": 1.8,
-     "messages to Sam": 1.2,
-     "reading guides": 0.9,
-     "reading kit code": 0.5,
-     "the app's notices and reminders": 0.1
+     "start-up reading (rules, tools, first files)": 39.9,
+     "commands": 10.4,
+     "reading kit code": 10.1,
+     "thinking": 9.0,
+     "writing code": 8.3,
+     "our hooks (start-up, checks after each step)": 6.3,
+     "looking at pictures": 3.7,
+     "reading notes": 3.0,
+     "git and saving": 2.8,
+     "reading film code": 1.8,
+     "messages to Sam": 1.6,
+     "renders": 1.2,
+     "running checks and tools": 0.6,
+     "reading guides": 0.5,
+     "the app's notices and reminders": 0.2,
+     "background-job notices": 0.2,
+     "start-up and handover tools": 0.1,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 56,
-    "work_step": null,
-    "work_pct": null,
+    "work_step": 21,
+    "work_pct": 0.16,
     "reads": [
      [
       "notes/coplifting.md",
       4.0,
-      0.0167
+      0.0437
      ],
      [
       "source/facehouse_b.py",
-      1.1,
-      0.0043
+      1.6,
+      0.0169
+     ],
+     [
+      "source/views_d.py",
+      1.7,
+      0.0159
+     ],
+     [
+      "source/coplifting.py",
+      1.5,
+      0.015
+     ],
+     [
+      "source/faces.py",
+      0.5,
+      0.0055
      ]
     ],
-    "base_pct": 8.5
+    "base_pct": 25.7
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 0
+     "before show": 1,
+     "miss": 1,
+     "after show": 5
     },
     "other": {
-     "other": 1,
+     "other": 8,
      "shared:branches.py": 1,
      "guides": 1,
-     "film notes": 3,
-     "shared:facehouse_b.py": 1
+     "film notes": 5,
+     "shared:facehouse_b.py": 6,
+     "shared:views.py": 3,
+     "shared:body.py": 1,
+     "shared:views_d.py": 1,
+     "shared:people_turned.py": 1,
+     "shared:people_parts.py": 1,
+     "shared:focus.py": 1,
+     "shared:kittests_drawing.py": 4,
+     "shared:faces.py": 1
     },
     "ticked": 0,
     "edited film code": false,
@@ -17175,6 +17220,312 @@
       "Checks and animatic",
       "",
       4283
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch origin claude/create-claude-md-oe8z4g 2>",
+      "",
+      167
+     ],
+     [
+      8,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/faces.py",
+      "def ears",
+      "",
+      4213
+     ],
+     [
+      9,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/views.py source/turnhead.py source/people_turned.py",
+      "_tipped_front",
+      "",
+      6315
+     ],
+     [
+      10,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/*.py source/views.py",
+      "def ears",
+      "",
+      2814
+     ],
+     [
+      11,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "sed -n 350,470p source/coplifting.py",
+      "",
+      5960
+     ],
+     [
+      13,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "head_yaw\\|def head\\|turnhead\\|TurnFace\\|hyaw",
+      "",
+      52
+     ],
+     [
+      14,
+      "other",
+      "shared:views.py",
+      "source/*.py source/coplifting source/views.py",
+      "_head_yaw",
+      "",
+      728
+     ],
+     [
+      15,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "head_yaw",
+      "",
+      31
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "source/*.py",
+      "head_yaw=",
+      "",
+      933
+     ],
+     [
+      17,
+      "other",
+      "shared:body.py",
+      "source/body.py source/people_turned.py source/turnhead.py source/views_*.py",
+      "head_yaw",
+      "",
+      1334
+     ],
+     [
+      18,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 750,830p source/views_d.py; sed -n 325,345p source/views_d.py",
+      "",
+      6776
+     ],
+     [
+      19,
+      "other",
+      "shared:people_turned.py",
+      "source/views*.py source/people_turned.py source/turnhead.py",
+      "def head_view",
+      "",
+      7647
+     ],
+     [
+      22,
+      "film",
+      "miss",
+      "source/coplifting_cast.py notes/coplifting.md",
+      "^def ",
+      "",
+      1853
+     ],
+     [
+      23,
+      "film",
+      "after show",
+      "source/coplifting_cast.py",
+      "sed -n 30,75p source/coplifting_cast.py",
+      "",
+      2087
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/ear && cat > /tmp/ear/sheet.py <<'E' import sys; sys.path.insert(0",
+      "",
+      31
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "source/*.py source/kittests",
+      "ears(",
+      "",
+      1414
+     ],
+     [
+      27,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/people_parts.py",
+      "sed -n 385,400p source/facehouse_b.py; sed -n 340,355p source/people_parts.py; p",
+      "",
+      1888
+     ],
+     [
+      29,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "sed -n 440,452p source/facehouse_b.py",
+      "",
+      681
+     ],
+     [
+      32,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/hair3d.py source/solidhead*.py source/faces.py sou",
+      "ears",
+      "",
+      1540
+     ],
+     [
+      33,
+      "other",
+      "shared:focus.py",
+      "source/focus.py",
+      "class Piece",
+      "",
+      3938
+     ],
+     [
+      40,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py",
+      "^def kt_\\|^def test_\\|^def [a-z_]*():",
+      "",
+      3556
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittest.py",
+      "kittests_drawing",
+      "",
+      921
+     ],
+     [
+      42,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests.py",
+      "^kittest",
+      "",
+      406
+     ],
+     [
+      45,
+      "other",
+      "shared:kittests_drawing.py",
+      "source/kittests_drawing.py source/kittests.py",
+      "python3 - <<'E' f='source/kittests_drawing.py' s=open(f).read() s=s.replace(\" wi",
+      "",
+      86
+     ],
+     [
+      46,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/coplifting.md notes/archive/coplifting-handovers.md so",
+      "^coplifting",
+      "",
+      4618
+     ],
+     [
+      47,
+      "film",
+      "after show",
+      "notes/coplifting.md source/coplifting.py",
+      "^ *$",
+      "",
+      1851
+     ],
+     [
+      49,
+      "film",
+      "after show",
+      "source/coplifting.py notes/ledger/sam/pp9aeprk.md",
+      "sed -n 1015,1040p source/coplifting.py; sed -n 1,3p notes/ledger/sam/pp9aeprk.md",
+      "",
+      1328
+     ],
+     [
+      50,
+      "film",
+      "after show",
+      "source/coplifting.py source/data/coplifting-animatic7-clean.mp4",
+      "(time python3 source/coplifting.py final source/data/coplifting-animatic7-clean.",
+      "",
+      422
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "sleep 5; tail -2 /tmp/render7.log | cut -c1-200",
+      "",
+      108
+     ],
+     [
+      53,
+      "other",
+      "shared:faces.py",
+      "source/faces.py source/facehouse_b.py source/people_parts.py source/views_d.py s",
+      "git add source/faces.py source/facehouse_b.py source/people_parts.py source/view",
+      "",
+      174
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "source/data/coplifting-animatic7-clean.mp4*",
+      "tail -15 /tmp/render7.log | cut -c1-250; ls -la source/data/coplifting-animatic7",
+      "",
+      1821
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "source/coplifting.py",
+      "def shot_of",
+      "",
+      556
+     ],
+     [
+      76,
+      "other",
+      "film notes",
+      "notes/coplifting.md source/data/coplifting-animatic7*",
+      "python3 - <<'E' f='notes/coplifting.md' s=open(f).read() a=s.index(\"- **Sam's no",
+      "",
+      380
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "git add -A notes animations && git commit -q -m \"Coplifting animatic 7: sigh gon",
+      "",
+      172
      ]
     ]
    },
