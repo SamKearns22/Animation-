@@ -17019,6 +17019,166 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-11",
+   "chat": "5a3197fa",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.09,
+   "src": "estimate",
+   "sid": "session_01U3pKR2pEome99HKseQGpBm",
+   "steps": 6,
+   "hist_k": 68,
+   "kinds": {
+    "tool search": 13.2,
+    "start-up reading": 74.6,
+    "Claude's words (thinking and writing)": 9.6,
+    "messages and reminders": 2.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 7,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.3312,
+    "total": 0.3312,
+    "floor_k": 56,
+    "blocks": {
+     "start-up floor": 76.2,
+     "new writes": 14.9,
+     "Claude's words": 8.3,
+     "carried history": 0.6
+    },
+    "origins": {
+     "start-up floor": 76.2,
+     "result: tool search": 11.3,
+     "Claude's words": 9.8,
+     "messages and reminders": 2.6
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 76.2,
+     "commands": 5.1,
+     "git and saving": 5.0,
+     "thinking": 3.5,
+     "reading notes": 3.2,
+     "our hooks (start-up, checks after each step)": 2.6,
+     "renders": 1.8,
+     "messages to Sam": 1.2,
+     "reading guides": 0.9,
+     "reading kit code": 0.5,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 56,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/coplifting.md",
+      4.0,
+      0.0167
+     ],
+     [
+      "source/facehouse_b.py",
+      1.1,
+      0.0043
+     ]
+    ],
+    "base_pct": 8.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 1,
+     "shared:branches.py": 1,
+     "guides": 1,
+     "film notes": 3,
+     "shared:facehouse_b.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5; ls; ls guides | head -30; grep -ril coplift --include=*.md",
+      "",
+      1651
+     ],
+     [
+      1,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | head -20",
+      "",
+      4
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "coplift",
+      "",
+      1805
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/handover* notes/coplifting.md",
+      "git show af67b4a --stat | head; ls notes/ | head -30; ls handover* notes/handove",
+      "",
+      5538
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "head -60 notes/coplifting.md; git log -5 --format='%h %ad %s' --date=short -- no",
+      "",
+      10581
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "recent notes\\|Sam's message",
+      "",
+      786
+     ],
+     [
+      6,
+      "other",
+      "shared:facehouse_b.py",
+      "guides/job-packs.md source/facehouse_b.py source/views.py",
+      "Checks and animatic",
+      "",
+      4283
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
