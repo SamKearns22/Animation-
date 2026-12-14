@@ -409,7 +409,7 @@ def _front_head(img, p, sp, t, hx, hy):
     FA.lips(p, FF.mouth, L, dict(sp, smile=sp.get('smile', -0.4)), fc['lip'], (fx, my - 6))
     hl = -0.06
     if solid == 'cut':
-        solid_cut(img, p, f, L, sp, outl, FF.hair)
+        solid_cut(img, p, f, L, sp, outl, FF.hair, FF.ears)
     elif solid:
         solid_bob(img, p, f, L, sp, outl)
     elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
@@ -673,7 +673,7 @@ def solid_bob(img, p, f, L, sp, outl):
 HAIR_YAW_SIGN = 1.0
 
 
-def solid_cut(img, p, f, L, sp, outl, hair_f=None):
+def solid_cut(img, p, f, L, sp, outl, hair_f=None, ears_f=None):
     """The front view of an invented person's solid haircut (hair3d, rule 97; Coplifting's ponytail and braided bun):
     the same 3D haircut the turned views are cut from, laid on the front head at 0 degrees."""
     import hair3d
@@ -684,6 +684,26 @@ def solid_cut(img, p, f, L, sp, outl, hair_f=None):
     fo, _, tn = FO.amounts(sp)                           # first fix only slid the flat shape 6%; the solid haircut now
     tf = hair3d.front_frame(f, L, prof, widths, yaw=FO.HAIR_YAW * fo * tn * HAIR_YAW_SIGN)   # turns by the head's own angle
     hair3d.draw(img, p, tf, sp['kit_face']['cut'], sp.get('hair_c', (40, 32, 28)), curve(f.pts(outl), 4))
+    if ears_f is not None and sp['kit_face']['hair'] not in ('bob', 'long', 'curly', 'shag'):
+        # Sam, 14 Dec ("she turns to her left, revealing more of her right, yet the right ear is gone"): the turning
+        # haircut swept over the ear the turn reveals. Her hair is behind her ears: draw them again over it, then the
+        # cheek's edge over each ear's inner half (as the first drawing had it), so it sits behind the face, not on it.
+        from PIL import Image, ImageDraw
+        face = [p.cam.P(*q) for q in curve(f.pts(outl), 4)]
+        keep = img.copy()                                  # the head as drawn, hair and all
+        FA.ears(p, ears_f, L, sp['skin'], sp.get('_ear_turn', 0.0))
+        inside = Image.new('L', img.size, 0)               # the face's own area: the ears stay behind it
+        ImageDraw.Draw(inside).polygon(face, fill=255)
+        img.paste(keep, (0, 0), inside)
+        ey = p.cam.P(*f(0.0, 0.42))[1]
+        run = []
+        for q in face + [None]:                            # the cheek's edge only beside the ears (not over the hair)
+            if q is not None and abs(q[1] - ey) < 30 * p.cam.s * 2:
+                run.append(q)
+            elif run:
+                if len(run) > 1:
+                    p.d.line(run, fill=INK, width=p.w(2.6), joint='curve')
+                run = []
 
 
 def _hair_mass(p, f, L, fc, hc):
