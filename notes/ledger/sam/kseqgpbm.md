@@ -6,3 +6,8 @@ Coplifting animatic after recent notes?
 ### 2026-12-11T21:34:46
 Fix outstanding notes then render.
 
+### 2026-12-14T17:39:58
+The head turn at 'tell us about it' doesn't work.
+
+Why was the ear problem not fixed?
+
