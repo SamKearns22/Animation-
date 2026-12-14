@@ -14,3 +14,6 @@ Why was the ear problem not fixed?
 ### 2026-12-14T17:41:44
 She turns to her left, revealing more of her right, yet the right ear is gone.
 
+### 2026-12-14T17:43:27
+It's not about his ear, it's about her ear. His ear is fine, it just makes no sense for him to turn his head in the way he does
+
