@@ -11,3 +11,6 @@ The head turn at 'tell us about it' doesn't work.
 
 Why was the ear problem not fixed?
 
+### 2026-12-14T17:41:44
+She turns to her left, revealing more of her right, yet the right ear is gone.
+
