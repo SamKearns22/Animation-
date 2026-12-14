@@ -45,7 +45,7 @@ idle: roll 1 shifts 82 1.0 1.8
 ## r20: officer1, line 4, lands on "about"
 row: 20 "Tell us about it." | sincere slight
 face: sincere slight
-keys focus: 0.8 at start | 0.8 at "about" -0.5 | 0.1 at "about" -0.2
+keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
 
