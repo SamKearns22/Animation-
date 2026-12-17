@@ -623,7 +623,7 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.08,
+   "cost": 2.0,
    "src": "estimate",
    "sid": "session_01U3pKQzKmyb9k5pTvVgjEe2",
    "steps": 70,
@@ -1999,6 +1999,16 @@
     "spent": 0.85,
     "steps": 62
    }
+  },
+  {
+   "name": "board",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-17",
+    "spent": 4.11,
+    "steps": 42
+   },
+   "unplanned": true
   },
   {
    "name": "moves",

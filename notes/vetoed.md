@@ -4,15 +4,15 @@ Title: Vetoed. Satire-style film (guides/satire.md), built from `source/satire_t
 Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 102 (moves by numbers), 38 (Trump face-on only until his turned head is built), 89 (props critiqued alone)
-- **Done:** plan (17 Dec); build chat 2 (17 Dec): source/vetoed.py (blocking only: marks, timeline, both cameras); shot board sent and recorded (animations/vetoed/shot-board.jpg + beats-board.jpg).
-- **Spent against the estimate (rules 24 and 44):** plan 1.0, board: see ledger (`ledger.py stage vetoed board` ran via sent --board).
-- **Next:** on Sam's Y to the board: moves chat (Opus, high): props in from the side chat (notes/learn/vetoed-props/); moves by numbers (rule 102): the aide's walk-in with the held paper and the lay-down from MARKS['aide_lay'], Trump's stand, pistol from the jacket (prepper_cast.glock), 4 shots, reel; seated forearms on the desk (huangderful_s4 trump_joints + trump_arms_item, copied: its import turns on Christmas); then the axe, pour, match; exits left wait for Sam's answer on Trump's turned views.
-- **Needs Sam:** Y to the board; Y to leaving out the two chairs before the desk; Y on the aide; Y to building Trump's turned views.
-- **Read:** guides/job-packs.md "Build"; guides/satire.md Movement, One set one plan; source/vetoed.py MAP.
-- **Lost / Added:** Lost (asked): the two wooden chairs before the desk. Added: a small flag pin on the aide's lapel (not drawn yet).
+- **Rules that bite next:** 102 (moves by numbers), 89 (new props critiqued alone), 5 (cause and effect on the desk)
+- **Done:** plan; build chat 2: source/vetoed.py; board 1 sent; Sam's answers (below); board 2 sent 17 Dec ~10:50 (animations/vetoed/shot-board.jpg): closer camera, every moment posed with its prop (source/vetoed_props.py: axe, bottle, matchbox, match, held bill; prepper_cast.glock), desk damage per act.
+- **Spent against the estimate (rules 24 and 44):** see ledger (board stage).
+- **Next:** on Sam's Y to board 2: moves chat (Opus, high): the poses in vetoed.trump_pose / aide_pose are the KEY POSES; build the moves between them by numbers (rule 102): walk-in with the bill, lay-down, stand, draw from the jacket, recoil x4, toss, front-on step out and in (moves.gait, facing us: Sam, 17 Dec 4), three heaves, throw, pour, strike, drop, fire growing (fxsprites). Sam needs the work by 12:50 (17 Dec).
+- **Needs Sam:** Y to board 2.
+- **Read:** source/vetoed.py MAP; guides/satire.md Movement.
+- **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
-- **For Claude:** vetoed.py: T (timeline estimates, no takes yet), MARKS, CAMS['desk'] = ((0.45,1.35,-2.0),(0.45,1.25,3.0),1650), WALK 0.7 m/s (faster and he reaches the lens before the cut); B.SS and body.SS both 1 for stills (people draw at body.SS). People: people.install(people.load('vetoed')) (load alone gives the retired stand-in head). Fire: MV.flames on the desk top (placeholder until fxsprites).
+- **For Claude:** CAMS['desk'] ((0.3,1.38,-3.0),(0.3,1.22,3.0),2500); his x+ is screen LEFT (facing us): R hand targets x>0 or the arms cross; VP props take f / k for k times life size; Trump's reaching arms and props are drawn again over the desk (trump_items, Huang-derful's way); BOARD_BEATS feeds rough.py board (new: a long shot's moments).
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -101,6 +101,7 @@ Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every bea
 |---|------|------|------|------|--------------------|------------------|--------|
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- 17 Dec (Sam on board 1): 1 zoom in on the Trump-aide scene, check proportions (true sizes: desk 1.83 x 0.76 m, Trump 1.90 m, aide 1.80 m; the aide nearer the lens), show the pistol, axe and kerosene moments; 2 no chairs (not in the screenplay); 3 the aide's tie is fixed in another chat; 4 no turned views: Trump walks out and back facing us (in line with the series' other films); the work is needed by 12:50.
 - 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
 - 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fix offered, waiting for his Y.
 - 17 Dec (the brief's event, Sam 08:50): Donald Trump vetoes the potentially incriminating Epstein Files Transparency Act.

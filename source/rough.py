@@ -20,7 +20,9 @@ about anything built that never went on a rough.
     python3 source/rough.py check FILM                             what is built but never sent on a rough (rule 11)
     python3 source/rough.py board FILM OUT.jpg [--root DIR]        the shot board (craft-step2): every shot in the
                                  film's SHOTS through its own picture(t): start, key beat, end, and the next shot's
-                                 first frame; app-safe box and frame thirds drawn over; under each shot its row
+                                 first frame; app-safe box and frame thirds drawn over; a film's BOARD_BEATS
+                                 ({shot: [(label, seconds)]}) adds a frame per named moment under its shot (a shot
+                                 over LONG_SHOT seconds without them is named: Vetoed, Sam 17 Dec); under each shot its row
                                  (story/FILM-board.txt: camera, lead, focus, next focus, match, choices; a field
                                  missing is printed red "not planned"). --root: a checkout of an older commit (the
                                  learn step draws from a film's first plan). Leaves OUT.jpg.json beside it.
@@ -424,6 +426,7 @@ def sheet(film, out, every=False, draft=False):
 
 
 # ---------------------------------------------------------------------------------------------- the board
+LONG_SHOT = 8.0                                   # seconds: a longer shot names its moments (BOARD_BEATS)
 BOARD_FIELDS = ('camera', 'lead', 'focus', 'next focus', 'match', 'choices')
 SAFE = (60, 310, 900, 1500)                       # the app's safe area at 1080 x 1920 (preflight.SAFE)
 _GRAB = r"""
@@ -458,9 +461,22 @@ for n, moments in want.items():
             except Exception as e:
                 cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
         done[n].append((lab, round(t, 2), f, cache[f]))
+extra = {}                                       # Vetoed (Sam, 17 Dec: "the board does not show the axe, kerosene
+for n, lst in (getattr(F, 'BOARD_BEATS', None) or {}).items():   # and pistol moments"): every named moment of a
+    if n not in want:                            # long shot gets its own frame, under the shot's row
+        continue
+    extra[n] = []
+    for lab, t in lst:
+        f = os.path.join(out, f'{float(t):.3f}.jpg')
+        if f not in cache:
+            try:
+                im = F.picture(float(t)).convert('RGB'); im.thumbnail((360, 640)); im.save(f, quality=86); cache[f] = ''
+            except Exception as e:
+                cache[f] = f'{type(e).__name__}: {str(e)[:50]}'
+        extra[n].append((lab, round(float(t), 2), f, cache[f]))
 cast = getattr(F, 'SHOT_CAST', {})
 shots = [s for s in shots if not only or s[0] in only]
-print('BOARD' + json.dumps(dict(shots=shots, frames=done, cast={n: cast.get(n) for n, _, _ in shots})))
+print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra, cast={n: cast.get(n) for n, _, _ in shots})))
 """
 
 
@@ -506,7 +522,7 @@ def board(film, out, root=ROOT, only=()):
     got = board_frames(film, root, only=only)
     rows = board_rows(film, root)
     tw, th, gap = 216, 384, 10
-    W = 40 + 4 * (tw + gap) + 30 + 640
+    W = max(40 + 4 * (tw + gap) + 30 + 640, 40 + 6 * (tw + gap))
     sx, sy = tw / 1080, th / 1920
     parts, missing = [], {}
     for n, a, b in got['shots']:
@@ -548,6 +564,21 @@ def board(film, out, root=ROOT, only=()):
                     yy += 22
                 yy += 6
         parts.append(im)
+        ex = got.get('extra', {}).get(n, [])
+        if not ex and b - a > LONG_SHOT:           # Sam, 17 Dec: a long shot drawn as three frames hides its moments
+            print(f'board: shot {n} runs {b - a:.0f} s with three frames: name its moments in the film\'s BOARD_BEATS')
+        per = 6
+        for r0 in range(0, len(ex), per):          # its named moments, six to a row
+            row = Image.new('RGB', (W, th + 40), BG)
+            d = ImageDraw.Draw(row)
+            for i, (lab, t, f, err) in enumerate(ex[r0:r0 + per]):
+                x = 20 + i * (tw + gap)
+                if err or not os.path.exists(f):
+                    d.text((x, 40), f'not drawn: {err}'[:30], font=font(13), fill=(150, 30, 30))
+                    continue
+                row.paste(Image.open(f).convert('RGB').resize((tw, th)), (x, 4))
+                d.text((x, th + 8), f'{lab} {t:.1f}s'[:30], font=font(13), fill=(20, 20, 20))
+            parts.append(row)
     top = Image.new('RGB', (W, 80), BG)
     ImageDraw.Draw(top).text((20, 10), f'{film}: the shot board, {len(got["shots"])} shots: start, key beat, end, '
                              f'next shot (red dashes: the app-safe area; white: thirds)', font=font(24), fill=(20, 20, 20))

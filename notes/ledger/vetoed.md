@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 20.0% of a week; spent 3.19% (-16.81); 3 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 20.0% of a week; spent 4.11% (-15.89); 3 chats, 0 rounds, 0 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -12,6 +12,7 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 | cast | 2.8 |  |  |  |
 | sets | 0.3 |  |  |  |
 | board | 1 | 2026-12-17 | 0.85 | 62 |
+| board (unplanned) | 0 | 2026-12-17 | 4.11 | 42 |
 | moves | 7.4 |  |  |  |
 | animatic1 | 2.2 |  |  |  |
 | round | 5 |  |  |  |
@@ -22,7 +23,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | date | chat | source | model | stage | round | cost % | $ | notes | repeated |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-17 | 809278e6 | est | opus | auto |  | 1.1 |  | 0 | 0 |
-| 2026-12-17 | 65c8a0fb | est | opus | auto |  | 1.08 |  | 0 | 0 |
+| 2026-12-17 | 65c8a0fb | est | opus | auto |  | 2.0 |  | 0 | 0 |
 | 2026-12-17 | 31c9a535 | est | opus | auto |  | 1.01 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
@@ -36,7 +37,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-17 31c9a535 (auto): Claude's words 31.8%, carried history 23.3%, start-up floor 22.8%, new writes 22.2%. Biggest origins: Claude's words 50.1%, start-up floor 22.8%, result: tool search 16.2%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 41% of the film (1.32% of a week over 3 chats: start 1.30, re-learning 0.02; 0.44% a chat; step-1 context re-read is 18% of a chat on average).
+A new chat's start and re-learning cost 32% of the film (1.32% of a week over 3 chats: start 1.30, re-learning 0.02; 0.44% a chat; step-1 context re-read is 18% of a chat on average).
 - 2026-12-17 809278e6: step-1 context 58k; first real work at step 32 (0.42% of a week); read before it: guides/job-packs.md 2.2k, guides/film-quality-rules.md 2.1k, /tmp/vet/strip.jpg 1.6k, notes/_template.md 1.5k, guides/satire.md 1.3k, source/midterminal.py 1.1k
 - 2026-12-17 65c8a0fb: step-1 context 44k; first real work at step 47 (0.69% of a week); read before it: source/midterminal_moves.py 4.6k, source/midterminal.py 4.2k, notes/vetoed.md 3.4k, source/rough.py 3.2k, source/huangderful_s4.py 2.6k, /tmp/claude-0/s/105808530744/scratchpad/exp/all1.jpg 3.2k
 - 2026-12-17 31c9a535: step-1 context 44k; first real work at step 21 (0.19% of a week); read before it: source/toolhealth.py 3.1k, notes/next-jobs.md 3k, guides/job-packs.md 0.5k, notes/tool-health-fix-17dec.md 0.2k

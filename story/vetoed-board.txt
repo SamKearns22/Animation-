@@ -8,9 +8,9 @@ match: he walks towards our left in both shots (to the desk), so the cut keeps h
 choices: he is in the doorway from the first frame (as MidTerminal); the cut comes on his last word and line 2 runs straight on
 
 shot desk
-camera: straight on at the Resolute desk (Sam, 17 Dec, 2), set back 5 m with a long lens, 1.35 m up, locked for the rest of the film
+camera: straight on at the Resolute desk (Sam, 17 Dec, 2), closer (Sam, board 1: zoom in): 6 m back on a longer lens, 1.4 m up, locked for the rest of the film
 lead: the aide (nearest, on the right, body square to us, eyes on Trump), then Trump in the middle
 focus: the paper laid in front of Trump; the stare; each of Trump's acts at the desk top (shots, chops, pour, fire) with his face always up and on the aide
 next focus: none (the last shot; the CranbriJoos sign-off follows)
 match: the aide enters from frame right, half in shot, as he left shot 1 moving left
-choices: the two wooden chairs in front of the desk left out (they hid the desk front and blocked his path); the long lens keeps the aide only a little bigger than Trump; Trump walks out past the desk's left end and leaves frame there; room above him for the axe raised overhead; flames stop below both faces
+choices: no chairs before the desk (Sam: Y); true sizes, the aide looks taller only for standing nearer; Trump steps out left facing us (Sam, 17 Dec); the axe raised above his head with his arms either side of his face; small props drawn bigger than life to read on a phone; each act leaves its mark (holes, cuts, gashes, wet patch); flames stop below both faces
