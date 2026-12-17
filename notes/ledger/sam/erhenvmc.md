@@ -50,3 +50,6 @@ Fix the tie. I also believe Trump can walk in and out of shot in a 'front facing
 ### 2026-12-17T10:37:43
 Is this the tie? Do you think it looks good? Do you think the collar looks good?
 
+### 2026-12-17T10:38:17
+If the tie isn't good, why did you deliver it?
+
