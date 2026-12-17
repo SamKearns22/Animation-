@@ -3,26 +3,30 @@
  "film": "vetoed",
  "times": [
   25.5,
+  26.0,
   26.3,
-  27.15,
-  27.5,
-  27.9,
-  28.15,
-  28.62,
-  28.9,
-  29.3,
+  26.4,
+  26.6,
+  27.0,
+  27.4,
+  27.8,
+  28.1,
+  28.3,
+  28.5,
+  28.6,
+  29.0,
   29.6,
-  29.77,
   30.2,
-  30.5,
+  30.8,
   31.5,
-  32.4
+  32.2
  ],
  "faults": [
-  "25.50 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 3 (6.37 m, nearer): passes through it on screen (15 of 15 frames checked, up to 1078 px)",
-  "25.50 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 4 (6.25 m, nearer): passes through it on screen (15 of 15 frames checked, up to 1260 px)",
-  "25.50 s (shot desk): desk (5.59 m away) is drawn over trump body (4.17 m, nearer): passes through it on screen (15 of 15 frames checked, up to 24755 px)",
-  "28.62 s (shot desk): desk (5.59 m away) is drawn over trump armR (4.05 m, nearer): passes through it on screen (3 of 15 frames checked, up to 358 px)"
+  "25.50 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 3 (6.37 m, nearer): passes through it on screen (18 of 18 frames checked, up to 1078 px)",
+  "25.50 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 4 (6.25 m, nearer): passes through it on screen (18 of 18 frames checked, up to 1260 px)",
+  "25.50 s (shot desk): desk (5.59 m away) is drawn over trump body (4.17 m, nearer): passes through it on screen (18 of 18 frames checked, up to 24756 px)",
+  "26.00 s (shot desk): desk (5.59 m away) is drawn over trump armL (4.01 m, nearer): passes through it on screen (1 of 18 frames checked, up to 294 px)",
+  "30.80 s (shot desk): desk (5.59 m away) is drawn over trump armR (4.06 m, nearer): passes through it on screen (3 of 18 frames checked, up to 251 px)"
  ],
  "untested": [
   "solid room: COULD NOT TEST: aide could not be placed in the room (no pose or no places camera)",
@@ -36,5 +40,5 @@
   "SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)",
   "LAYER: DID NOT RUN (fewer than two people placed in the room)"
  ],
- "sha1": "740060f406e2674e1389906ee68dafdec0cd1b7f"
+ "sha1": "ee3280b62942acbb3cc981b1bbcc49cb9f0b18d8"
 }
