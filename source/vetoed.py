@@ -667,6 +667,8 @@ def people_at(t):
             out.append(paper_item(t))
         if T['toss'] <= t < T['toss'] + 0.6:
             out.append(flying_gun_item(t))
+        if T['in1'] <= t < T['drop_axe']:
+            out += _axe().held_axe_items(t, T)                  # the held axe over his head and the bill (Sam's note)
         if T['drop_axe'] - 0.2 <= t < T['out2'] + 1.0:
             out += _axe().axe_items(t, T)                       # the axe thrown down (vetoed_axe.py)
         if T['pour'] <= t < T['fire'] + 2.0:

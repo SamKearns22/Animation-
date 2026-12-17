@@ -133,3 +133,40 @@ def axe_items(t, T):
     def draw(im, cam, parts=parts):
         _draw_axe_on(im, parts, False)
     return [(float(mid[0]), float(mid[2]), draw)]
+
+
+def held_axe_items(t, T):
+    """The held axe drawn again over him (Sam, 17 Dec, axe chat 5: "Clipping through neck as he swings, clips through
+    desk line as it lands"). As a held prop the kit draws it BEFORE his head, and the bill's cuts are drawn after him,
+    so his head and the cut covered a blade that is really 40-60 cm nearer us (axe.py measures it: the LAYER test).
+    This item is sorted by the axe's nearest point, so it is drawn over him and the bill; only his fists stay over
+    the haft (cut out of this layer where they grip)."""
+    import vetoed as F
+    if not (T['in1'] <= t < T['drop_axe']):
+        return []
+    c = clip_time(t, T)
+    st, _ = A.state_full(c, A.load_plan())
+    if st.get('butt') is None:
+        return []
+    _, (x, z) = F.trump_at(t)
+    butt = np.asarray(st['butt'], float) + (x - st.get('x', A.X_MARK), 0.0, z - st['z'])
+    parts, sol, _ = A.axe_geom(butt, st['u'], st['b'])
+    cut = A.bite_now(c)
+    u = PR.unit(st['u'])
+    grips = [butt + u * A.GRIP_BUTT, butt + u * st.get('slide', A.GRIP_HIGH)]
+    pts = [np.asarray(p, float) for p in A.axe_points(sol)]
+    near = min(pts, key=lambda p: math.dist(A.CAM.pos, p))
+    from PIL import ImageDraw
+
+    def draw(im, cam, parts=parts, cut=cut, grips=grips):
+        lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        PR.draw_axe(lay, parts, cut)
+        a = lay.getchannel('A')
+        d = ImageDraw.Draw(a)
+        for g in grips:                                     # his fists stay over the haft where they hold it
+            (X, Y), k = A.CAM.project(tuple(float(v) for v in g))
+            r = 1.35 * V.F.HAND['fist'] * A.UNIT * k if k else 30
+            d.ellipse((X - r, Y - r, X + r, Y + r), fill=0)
+        lay.putalpha(a)
+        im.alpha_composite(lay if im.size == lay.size else lay.resize(im.size, Image.LANCZOS))
+    return [(float(near[0]), float(near[2]) - 0.02, draw)]
