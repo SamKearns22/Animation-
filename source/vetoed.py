@@ -28,6 +28,7 @@ MAP
                                                         Sam's voice takes where they fall (gaps left for his sounds)
     python3 source/rough.py board vetoed OUT.jpg        the shot board
 """
+import functools
 import math
 import os
 import sys
@@ -589,8 +590,60 @@ def paper_item(t):
 
 
 def fire_item(t):
-    """The kerosene alight from where the match landed, across the wet only (pourmatch.fire_item, by numbers)."""
-    return _pm().fire_item(t)
+    """The kerosene alight from where the match landed (pourmatch.fire_item, by numbers); then, once the bill has gone
+    up, the fire keeps spreading across the whole desk top (Sam, 17 Dec: "funnier if the flames continue to spread
+    after it burns up the bill"), outward from the wet patch, to the end of the film."""
+    import numpy as np
+    P = _pm()
+    x0, wz, d = P.fire_item(t)
+    cells = []
+    for c, t_on, hmax, seed in _desk_fire_cells():
+        age = t - t_on
+        if age > 0:
+            cells.append((c, hmax * (1 - np.exp(-age * 3.0)), seed))
+    if not cells:
+        return (x0, wz, d)
+
+    def draw(im, c):
+        d(im, c)
+        kk = im.size[0] / 1080.0
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(lay)
+        for w, h, seed in sorted(cells, key=lambda q: -q[0][2]):          # far first
+            (x, y), kc = c.project((w[0], P.TOP, w[2]))
+            MV.flames(dr, x * kk, y * kk, DESK_FIRE_CELL * 1.5 * kc * kk, h * kc * kk, t, seed, n=3, lw=2.0 * kk)
+        im.alpha_composite(lay)
+    return (x0, min(wz, min(q[0][2] for q in cells) - 0.05), draw)
+
+
+DESK_FIRE_CELL = 0.12                             # m: the spreading fire's cells over the desk top
+DESK_FIRE_AFTER = 1.0                             # s after the match lands: the bill has gone up, the spread begins
+DESK_FIRE_SPEED = 0.3                             # m/s: the front creeping across the desk top
+
+
+@functools.lru_cache(None)
+def _desk_fire_cells():
+    """[(centre, time alight, height, seed)] over the desk top (Resolute desk, 1.83 x 0.91 m), lit from the nearest
+    burning wet cell at DESK_FIRE_SPEED; flames no taller than 0.38 m so both faces stay clear above them."""
+    import numpy as np
+    base = _pm().fire_cells_base()
+    if not base:
+        return ()
+    cx, cz = MS.DESK
+    out = []
+    for i, x in enumerate(np.arange(cx - 0.84, cx + 0.85, DESK_FIRE_CELL)):
+        for j, z in enumerate(np.arange(cz - 0.40, cz + 0.41, DESK_FIRE_CELL)):
+            near = min(math.dist((x, z), (q[0][0], q[0][2])) for q in base)
+            if near < DESK_FIRE_CELL:
+                continue                                                     # the wet patch burns already
+            t0 = min(q[1] for q in base) + DESK_FIRE_AFTER
+            r = np.random.default_rng(i * 131 + j * 17 + 5)
+            out.append((np.array((x, P_TOP, z)), t0 + near / DESK_FIRE_SPEED, 0.38 * r.uniform(0.6, 1.0),
+                        int(r.integers(1, 9999))))
+    return tuple(out)
+
+
+P_TOP = 0.766                                     # the desk top (pourmatch.TOP)
 
 
 def flying_gun_item(t):
