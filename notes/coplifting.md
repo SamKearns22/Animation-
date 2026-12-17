@@ -1,3 +1,4 @@
+- **Final render (Sonnet, 17 Dec):** animations/coplifting.mp4 (6.3 MB, 51.8 s) made from a full-size clean render; Hook Text "Attending A Shoplifting Call Out" (Sam 17 Dec) at y 330 on the ceiling, clear of faces. Checks: one solid-room LAYER flag at 26.75 s (officer 2 thigh over officer 1 hand) looked at: his hand is drawn in front, false. Awaiting Sam: post it, then add to freeze films.json.
 # Notes for Coplifting (one file, numbered; mark each done as it is fixed)
 
 ## Where things stand (the ONE handover, 15 lines at most; the earlier ones: notes/archive/coplifting-handovers.md)
