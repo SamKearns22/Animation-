@@ -72,3 +72,6 @@ go ahead with the axe
 ### 2026-12-17T11:35:01
 That's weird as I told that chat to let you build it in the proper way?
 
+### 2026-12-17T11:36:36
+2. I want these movements to be done in alignment with our Right First Time rule. That means we use our best tools for the job and run the full process.
+

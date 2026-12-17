@@ -442,152 +442,39 @@ def trump_pose(t, sp, walking):
             aim = None if t < T['draw'] + 0.8 else tuple(a + (b - a) * r for a, b in zip(AIM3, KICK3))
             j['props'] = [PC.glock('R', 1.0 if _shot_flash(t) else 0.0, aim, size=PROP_K['gun'])]
         fwd = T['draw'] + 0.6 <= t < T['toss'] + 0.1
-    elif T['in1'] <= t < T['out2']:                                      # the axe (stand-in: AXE_KEYS)
-        return _axe_standin(t, j, f, walking)
-    elif T['in2'] <= t < T['fire'] + 0.6:                                # the kerosene, then the match
-        j, fwd = _fuel_and_match(t, j, f)
-        return j, fwd
+    elif T['in1'] <= t < T['drop_axe']:                                  # the axe
+        ph = 'low' if t < T['mark1'] else _chop_phase(t)
+        if ph == 'raised':
+            V.arm_to(j, 'R', (22, -255, 10), 'out', 'fist')         # hands together above the middle of his head,
+            V.arm_to(j, 'L', (-22, -228, 10), 'out', 'fist')         # the arms either side of it: his face stays clear
+            j['props'] = [VP.axe((0.55, -0.75, -0.35), f)]         # (eyes up on the aide between chops)
+        elif ph == 'bite':
+            V.arm_to(j, 'R', (40, 300, 300), 'out', 'fist')
+            V.arm_to(j, 'L', (-10, 340, 260), 'out', 'fist')
+            j['props'] = [VP.axe((-0.12, 0.55, 0.85), f)]
+            fwd = True
+        else:
+            V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
+            V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
+            j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
+    elif T['in2'] <= t < T['matchbox']:                                  # the kerosene
+        if t < T['pour']:
+            V.arm_to(j, 'R', (150, 360, 120), 'down', 'fist')
+            j['props'] = [VP.bottle(0.0, f / PROP_K['bottle'], REC)]
+        else:
+            V.arm_to(j, 'R', (40, 250, 330), 'out', 'fist')
+            tilt = -115.0 * _ease((t - T['pour']) / 0.4)         # tipped towards the bill (our right)
+            j['props'] = [VP.bottle(tilt, f / PROP_K['bottle'], REC)]
+            fwd = True
+    elif T['matchbox'] <= t < T['fire']:                                 # the matchbox and the match
+        V.arm_to(j, 'L', (-170, 200, 200), 'down', 'fist')          # chest high, apart: box in one hand, match in
+        V.arm_to(j, 'R', (120, 170, 240), 'down', 'fist')         # the other, both clear of his face
+        j['props'] = [VP.matchbox(f / PROP_K['match']), VP.match(t >= T['strike'], f / PROP_K['match'], t)]
+        fwd = True
     j['grip'] = {sd for sd in ('L', 'R') if j['props'] and j.get('hand', {}).get(sd) == 'fist'
                  and (sd == 'R' or T['in1'] <= t < T['drop_axe'] or T['matchbox'] <= t < T['fire'])}
     return j, fwd
 
-
-# The axe, STAND-IN until the practice chat's swing (notes/learn/vetoed-props/axe.py) is callable: board 2's three
-# key poses (Sam saw them) blended by numbers. Each heave: wound up slowly (0.55 s) to overhead, a wobble at the top,
-# down in 0.12 s to bite on the beat, stuck for 0.25 s, pulled out to low, a breath with his eyes on the aide, again.
-AXE_POSES = {   # (R hand, L hand, axe aim): his units, x+ OUR RIGHT
-    'low': ((70, 300, 140), (-30, 380, 120), (0.5, -0.8, 0.2)),
-    'raised': ((-110, 40, 170), (-160, -90, 120), (-0.15, -0.95, -0.15)),   # fists at his screen-left shoulder, axe upright by his head (practice chat's passing pose: an arm over the head hid the fists)
-    'bite': ((40, 260, 300), (-10, 300, 270), (-0.12, 0.3, 0.95)),   # face-on the reach barely shows: the tilt puts the blade on the desk top by the bill (frames 17 Dec)
-    'drop': ((150, 520, 120), (60, 520, 110), (0.6, 0.6, 0.3)),         # let go behind the desk (below its top)
-}
-
-
-def _axe_keys():
-    k = [(T['mark1'], 'low')]
-    for i in (1, 2, 3):
-        c = T[f'chop{i}']
-        k += [(c - 0.85, 'low'), (c - 0.3, 'raised'), (c - 0.12, 'raised'), (c, 'bite'), (c + 0.25, 'bite'),
-              (c + 0.55, 'low')]
-    k += [(T['drop_axe'] - 0.2, 'low'), (T['drop_axe'] + 0.1, 'drop')]
-    return sorted(k)
-
-
-def _axe_standin(t, j, f, walking):
-    keys = _axe_keys()
-    if walking or t < keys[0][0]:
-        R, L, aim = AXE_POSES['low']
-        V.arm_to(j, 'R', R, 'down', 'fist')
-        V.arm_to(j, 'L', L, 'down', 'fist')
-        j['props'], j['grip'] = [VP.axe(aim, f)], {'L', 'R'}
-        return j, False
-    rk = [(tt, AXE_POSES[n][0], 'out' if n != 'drop' else 'down', 'fist') for tt, n in keys]
-    lk = [(tt, AXE_POSES[n][1], 'out' if n != 'drop' else 'down', 'fist') for tt, n in keys]
-    ak = [(tt, AXE_POSES[n][2], 'down', 'fist') for tt, n in keys]
-    if t >= T['drop_axe'] + 0.1:                       # empty hands back to his sides before he walks out
-        rk += [(T['out2'], HAND_REST, 'down', 'fist')]
-        lk += [(T['out2'], L_REST, 'down', 'fist')]
-    _put_track(j, 'R', t, rk)
-    _put_track(j, 'L', t, lk)
-    aim = _track(t, ak)[0]
-    up = any(T[f'chop{i}'] - 0.85 <= t < T[f'chop{i}'] - 0.12 for i in (1, 2, 3))
-    j['lean'] = -5.0 if up else (10.0 * max(_blip(t, T[f'chop{i}'], 0.08, 0.4) for i in (1, 2, 3)))
-    j['bob'] = 5.0 * math.sin(t * 2 * math.pi / 1.1) ** 2      # out of breath
-    if t < T['drop_axe'] + 0.08:
-        j['props'], j['grip'] = [VP.axe(aim, f)], {'L', 'R'}
-    else:
-        j['props'], j['grip'] = [], set()
-    fwd = any(T[f'chop{i}'] - 0.1 <= t < T[f'chop{i}'] + 0.5 for i in (1, 2, 3))
-    return j, fwd
-
-
-# The kerosene and the match by numbers (rule 102; his units, x+ OUR RIGHT, y down from the neck, z forward; desk top
-# y 468, front edge z 550). Every hand key and prop change is a row here; the props follow the hands.
-CARRY_BOTTLE = (150, 360, 120)                    # walking in, the bottle low at his side (board 2)
-POUR = (40, 250, 330)                             # arm out over the bill, the bottle tipped (board 2)
-STOW = (160, 540, 40)                             # set down out of sight behind the desk (below its top)
-HAND_REST = (176, 444, 20)                        # V.standing's hand, where the move ends
-POCKET = (-120, 400, 60)                          # his left hand at the jacket pocket: the matchbox comes out
-BOX_UP = (-170, 200, 200)                         # chest high, apart (board 2)
-AT_BOX = (-140, 196, 212)                         # the match taken from / struck on the box's strip
-MATCH_UP = (120, 170, 240)                        # the lit match held up, clear of his face (board 2)
-OVER_BILL = (40, 270, 330)                        # held out over the wet bill, then let go
-L_REST = (-176, 444, 20)
-DROP_FALL = 0.3                                   # s: the match falls 0.42 m from his hand to the desk top
-
-
-def _fuel_keys():
-    pr, mb, st, fi = T['pour'], T['matchbox'], T['strike'], T['fire']
-    R = [(T['mark2'], CARRY_BOTTLE, 'down', 'fist'), (pr, POUR, 'out', 'fist'), (mb - 0.35, POUR, 'out', 'fist'),
-         (mb - 0.05, STOW, 'down', 'fist'), (mb + 0.3, AT_BOX, 'down', 'fist'), (st - 0.12, AT_BOX, 'down', 'fist'),
-         (st + 0.08, MATCH_UP, 'down', 'fist'), (fi - DROP_FALL - 0.3, MATCH_UP, 'down', 'fist'),
-         (fi - DROP_FALL, OVER_BILL, 'out', 'fist'), (fi + 0.6, HAND_REST, 'down', 'fist')]
-    L = [(mb - 0.4, L_REST, 'down', 'fist'), (mb - 0.1, POCKET, 'down', 'fist'), (mb + 0.25, BOX_UP, 'down', 'fist'),
-         (fi, BOX_UP, 'down', 'fist'), (fi + 0.6, L_REST, 'down', 'fist')]
-    return R, L
-
-
-def _fuel_and_match(t, j, f):
-    """(joints, forward) from T['in2'] to T['fire'] + 0.6: walks in with the bottle; arm out and the bottle tipped
-    (0.4 s) over the bill; poured until 0.6 s before the matchbox, righted, and set down behind the desk; the left hand
-    takes the matchbox from his pocket; the right takes a match from it, strikes it across the strip on the beat
-    T['strike'] (lit from then), holds it up, reaches it out over the bill and lets go DROP_FALL before T['fire'],
-    when it lands; then both hands down. Eyes on the aide throughout (trump_sp)."""
-    pr, mb, st, fi = T['pour'], T['matchbox'], T['strike'], T['fire']
-    walking = t < T['mark2']
-    R, L = _fuel_keys()
-    if not walking:
-        _put_track(j, 'R', t, R)
-    else:
-        V.arm_to(j, 'R', CARRY_BOTTLE, 'down', 'fist')
-    if t >= mb - 0.4:
-        _put_track(j, 'L', t, L)
-    fb, fm = f / PROP_K['bottle'], f / PROP_K['match']
-    props, grip = [], set()
-    if t < mb - 0.05:                                  # the bottle (hidden behind the desk as it is set down)
-        tilt = -115.0 * _ease((t - pr) / 0.4) * (1 - _ease((t - (mb - 0.6)) / 0.25)) if t >= pr else 0.0
-        props.append(VP.bottle(tilt, fb, REC))
-        grip.add('R')
-    if mb <= t < fi + 0.4:                             # the matchbox, in the left hand from the pocket
-        props.append(VP.matchbox(fm))
-        grip.add('L')
-    if mb + 0.3 <= t < fi - DROP_FALL:                 # the match, taken from the box, struck on the beat
-        props.append(VP.match(t >= st, fm, t))
-        grip.add('R')
-    j['props'], j['grip'] = props, grip
-    j['lean'] = 4.0 * (_ease((t - (pr - 0.4)) / 0.4) * (1 - _ease((t - (mb - 0.35)) / 0.3)) +
-                       _ease((t - (fi - DROP_FALL - 0.3)) / 0.3) * (1 - _ease((t - fi) / 0.5)))
-    fwd = (pr - 0.2 <= t < mb - 0.3) or (fi - DROP_FALL - 0.2 <= t < fi + 0.3)
-    return j, fwd
-
-
-def falling_match_item(t):
-    """The lit match let go over the bill: it drops from his hand to the desk top (under gravity, DROP_FALL s), and
-    lands where the fire starts (cause and effect)."""
-    f = CAST['trump'].get('height', 1.75) / 1.75
-    m = V.M_PER_UNIT * f
-    x0, z0 = MARKS['trump_stand']
-    hx, hy, hz = OVER_BILL
-    p0 = (x0 + hx * m, 928 * m - hy * m, z0 - hz * m)
-    u = min(DROP_FALL, t - (T['fire'] - DROP_FALL))
-    y = max(0.77, p0[1] - 0.5 * ((p0[1] - 0.77) * 2 / DROP_FALL ** 2) * u * u)
-    pos = (p0[0], y, p0[2])
-
-    def draw(im, c):
-        k = _scale(im)
-        (cx, cy), _ = c.project(pos)
-        (ex, _), _ = c.project((pos[0] + 0.1, pos[1], pos[2]))
-        ppm = abs(ex - cx) * 10.0 * k * PROP_K['match']
-        x, y0 = cx * k, cy * k
-        L = 0.05 * ppm
-        d = ImageDraw.Draw(im)
-        a = math.radians(70 * u / DROP_FALL)                         # tipping over as it falls
-        tip = (x + math.sin(a) * L, y0 - math.cos(a) * L)
-        d.line([(x, y0), tip], fill=INK, width=max(2, int(4 * k)))
-        d.line([(x, y0), tip], fill=VP.MATCH, width=max(1, int(2 * k)))
-        r = 0.014 * ppm
-        d.ellipse((tip[0] - r, tip[1] - 2.4 * r, tip[0] + r, tip[1] + 0.4 * r), fill=VP.FLAME, outline=INK)
-    return (pos[0], MS.DESK[1] - 0.04, draw)
 
 
 PROP_K = dict(gun=1.8, bottle=1.5, match=2.2)   # the small props drawn bigger than life so they read on a phone at
@@ -641,7 +528,7 @@ def trump_items(t, cm):
             lay.putalpha(Image.fromarray((mk & (A[..., 3] > 0)).astype('uint8') * 255))
             im.alpha_composite(lay)
         out.append((0.0, MS.DESK[1] - 0.03, arms))
-    if T['pour'] + 0.3 <= t < T['matchbox'] - 0.55:
+    if T['pour'] + 0.3 <= t < T['matchbox']:
         out.append((0.0, MS.DESK[1] - 0.06, stream))
     return out
 
@@ -709,24 +596,50 @@ def paper_item(t):
 
 
 def fire_item(t):
-    """The desk top burning (MidTerminal's flat flames on the desk's top front edge): it catches where the match
-    landed (on the wet bill) and runs out along the kerosene to the whole top in 1.2 s, the flames rising as it goes."""
-    g = _ease((t - T['fire']) / 1.2)
-    f = CAST['trump'].get('height', 1.75) / 1.75
-    mx = MARKS['trump_stand'][0] + OVER_BILL[0] * V.M_PER_UNIT * f      # where the match landed
+    """The desk top burning (MidTerminal's flat flames, standing on the desk's top front edge), growing in 0.6 s."""
+    grow = _ease((t - T['fire']) / 0.6)
 
     def draw(im, c):
         k = _scale(im)
-        cxw = mx + (0.0 - mx) * g
-        half = 0.08 + (0.85 - 0.08) * g
-        (xl, yl), _ = c.project((cxw - half, 0.76, DESK_FRONT + 0.15))
-        (xr, yr), _ = c.project((cxw + half, 0.76, DESK_FRONT + 0.15))
+        (xl, yl), _ = c.project((-0.85, 0.76, DESK_FRONT + 0.15))
+        (xr, yr), _ = c.project((0.85, 0.76, DESK_FRONT + 0.15))
         (_, yt), _ = c.project((0.0, 0.76 + 0.5, DESK_FRONT + 0.15))
         lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
-        MV.flames(ImageDraw.Draw(lay), (xl + xr) / 2 * k, (yl + yr) / 2 * k, (xr - xl) * k,
-                  (yl - yt) * k * (0.3 + 0.7 * g), t, 11, n=max(2, int(round(9 * (0.25 + 0.75 * g)))), lw=3.0 * k)
+        MV.flames(ImageDraw.Draw(lay), (xl + xr) / 2 * k, (yl + yr) / 2 * k, (xr - xl) * k, (yl - yt) * k * grow,
+                  t, 11, n=9, lw=3.0 * k)
         im.alpha_composite(lay)
     return (0.0, DESK_FRONT - 0.05, draw)
+
+
+def flying_gun_item(t):
+    """The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and out
+    to our left, spinning, under gravity, and leaves the frame in about 0.3 s (cause and effect: the hand flings, the
+    gun goes the way the hand went)."""
+    import prepper_cast as PC
+    u = t - T['toss']
+    f = CAST['trump'].get('height', 1.75) / 1.75
+    m = V.M_PER_UNIT * f
+    x0, z0 = MARKS['trump_stand']
+    p0 = (x0 - 20 * m, 928 * m - 180 * m, z0 - 300 * m)         # his hand at the release, crossing his chest
+    v = (-3.4, 2.4, -0.3)
+    pos = (p0[0] + v[0] * u, p0[1] + v[1] * u - 4.9 * u * u, p0[2] + v[2] * u)
+    spin = -0.3 - 14.0 * u                                        # radians: turning over as it flies
+
+    def draw(im, c):
+        k = _scale(im)
+        (cx, cy), _ = c.project(pos)
+        (ex, _), _ = c.project((pos[0] + 0.1, pos[1], pos[2]))
+        ppm = abs(ex - cx) * 10.0 * k * PROP_K['gun']               # frame pixels per metre of gun
+        cs, sn = math.cos(spin), math.sin(spin)
+        P = lambda a, b: (cx * k + (a * cs - b * sn) * ppm, cy * k + (a * sn + b * cs) * ppm)   # noqa: E731
+        d = ImageDraw.Draw(im)
+        lw = max(2, int(2.2 * k))
+        for shape in ([(-0.095, 0.0), (0.03, 0.0), (0.0, 0.11), (-0.06, 0.11)],         # the grip
+                      [(-0.1, -0.035), (0.09, -0.035), (0.09, 0.0), (-0.1, 0.0)]):        # the slide
+            q = [P(a, b) for a, b in shape]
+            d.polygon(q, fill=PC.GUN)
+            d.line(q + [q[0]], fill=INK, width=lw)
+    return (pos[0], pos[2] - 0.6, draw)
 
 
 def flying_gun_item(t):
@@ -772,8 +685,6 @@ def people_at(t):
             out.append(paper_item(t))
         if T['toss'] <= t < T['toss'] + 0.6:
             out.append(flying_gun_item(t))
-        if T['fire'] - DROP_FALL <= t < T['fire'] + 0.15:
-            out.append(falling_match_item(t))
         if t >= T['fire']:
             out.append(fire_item(t))
     return out
