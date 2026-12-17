@@ -891,121 +891,143 @@ def shoulder_join_one_line():
                 f'one part {new[0]} / {new[1]}')
 
 
-@test
-def armpit_line_starts_high():
-    """Armpit line (Sam, 17 Dec, a new note: "the seam where the inner arm connects to the torso/shoulder area, isn't
-    quite right ... too much open area there"; arm analysis notes/arm-analysis.md). The arm's line over the body
-    started about halfway down the upper arm (limbs.ARMPIT 0.35, set 4 Dec to stop a V crease), so shoulder and arm
-    read as one slab; side on, both edges were hidden, so the arm's top half did not show at all. With limbs.ARMHOLE
-    the line starts at the armpit and rises into the shoulder, fading out (never over the arm's top: Sam, 17 Dec, "one
-    flowing body, not an entirely isolated segmented arm"). Measured in the
-    picture, for a woman (DWP'd's coach) and a man (Coplifting's robber), arms hanging, front, three-quarter and side:
-    how far below the shoulder joint the arm's own ink over the body begins (ink the arm adds, found against the same
-    person drawn with no arms), as a part of the upper arm's length. Today's drawing must be caught (below 0.25 in every view), the seam must start at or above the joint
-    (under 0.05) in every view, and still no loose ink piece over the body (the 4 Dec V). From behind the line seen
-    is the back's own side (the arm hangs behind it), which already runs up near the arm's outer edge: no seam there.
-    Front and three-quarter the line starts under 0.22 below the joint (Sam's four standing photos: the armpit fold
-    0.18-0.23; Sam's pick B, 17 Dec chat 2); side on stays exactly as before (Sam: "far worse than what we had
-    before"). And no ink over the arm's top (judge, 17 Dec, helper A): the ink the seam adds may rise at most 0.03 of the upper
-    arm above the joint, and side on its two lines stay at least 0.08 apart at the top (no closed cap); the first
-    over-the-top seam (CAP up 0.8, both 0.12) must be caught by the same measure."""
+# R22 (Sam's Y, 17 Dec): the measured arm's widths, as shares of the upper arm's length, at 0.15 / 0.5 / 1.0 / 1.3 of it
+# below the shoulder joint (top, mid upper arm, elbow, forearm), drawn by the kit with sleeves painted red: the trial
+# Sam said Y to (notes/proposals/r22/trial/, pages p1-whole and p2-close) drew exactly these (0 dots apart, 17 Dec).
+R22_TARGETS = {
+    'man, suit': {
+        0: dict(top=0.383, mid=0.362, elbow=0.333, fore=0.302),
+        45: dict(top=0.467, mid=0.49, elbow=0.362, fore=0.319),
+        90: dict(top=0.488, mid=0.545, elbow=0.388, fore=0.319),
+        180: dict(top=0.326, mid=0.14, elbow=0.214, fore=0.221),
+    },
+    'woman, polo': {
+        0: dict(top=0.298, mid=0.283, elbow=0.26, fore=0.233),
+        45: dict(top=0.364, mid=0.381, elbow=0.283, fore=0.24),
+        90: dict(top=0.379, mid=0.426, elbow=0.305, fore=0.243),
+        180: dict(top=0.312, mid=0.221, elbow=0.257, fore=0.233),
+    },
+}
+
+
+def r22_measure(sp, yaw, new=True):
+    """The arm in one view, sleeves painted red: widths (shares of the upper arm), the arm's top (below the joint, a
+    share), ink over the middle of a near arm's top (dots: a seam across it), dots of the far arm standing above the
+    body's outline turned (a hump)."""
     import numpy as np
     from scipy import ndimage
     import body as B
     import figure as F
     import limbs
-    import people
     import views as V
-    B.SS = 2
-    who = [people.load('dwpd')['coach'], people.load('coplifting')['robber']]
-    people.install({str(i): sp for i, sp in enumerate(who)})
-    ink = np.array(limbs.INK)
+    red_c, bg_c = (220, 40, 40), (235, 232, 226)
     cam = B.Cam(1.0, 540, 960)
+    if new:
+        sp = dict(sp, one_line=True, arm_r22=True)
+        sp['arm_w'] = limbs.r22_arm_w(sp)
+    else:
+        sp = dict(sp, one_line=True, arm_r22=False)
+    img = B.canvas(bg_c)
+    V.person(img, cam, 540, 700, 1.0, dict(sp, sleeve=red_c), 0.0, yaw, V.standing(sp))
+    a = np.asarray(img.convert('RGB')).astype(int)
+    red = np.abs(a - red_c).sum(2) < 60
+    ink = np.abs(a - np.array(limbs.INK)).sum(2) < 60
+    bg = np.abs(a - bg_c).sum(2) < 20
+    up = F.UPPER * cam.S(1.0)
+    joint = cam.P(540, 700 + F.SHOULDER_Y)[1]
+    cx = cam.P(540, 0)[0]
 
-    def draw(sp, yaw, arms=True):
-        img = B.canvas((235, 232, 226))
-        real = B.arm
-        try:
-            if not arms:
-                B.arm = lambda *a, **k: None
-            V.person(img, cam, 540, 700, 1.0, sp, 0.0, yaw, V.standing(sp))
-        finally:
-            B.arm = real
-        return np.asarray(img.convert('RGB')).astype(int)
+    def width(r):
+        idx = np.flatnonzero(red[int(r)])
+        if not len(idx):
+            return 0
+        cut = np.flatnonzero(np.diff(idx) > 2)
+        return max(e - s_ + 1 for s_, e in zip(np.r_[idx[0], idx[cut + 1]], np.r_[idx[cut], idx[-1]]))
+    out = {k: round(width(joint + f * up) / up, 3) for k, f in (('top', 0.15), ('mid', 0.5), ('elbow', 1.0),
+                                                                 ('fore', 1.3))}
+    out['arm_top'] = round((np.flatnonzero(red.any(1))[0] - joint) / up, 3)
+    deep = ndimage.distance_transform_edt(~bg) > 6                     # inside the figure, off its outline
+    lab, n = ndimage.label(red)
+    mid = np.zeros_like(red)
+    far_side = np.zeros_like(red)
+    turned = 20 < abs(((yaw + 180) % 360) - 180) < 160 and abs(abs(((yaw + 180) % 360) - 180) - 90) > 20
+    if turned:
+        far_side[:, int(cx):] = True                                   # drawn before the body (limbs.BEHIND)
+    for i in range(1, n + 1):
+        k = lab == i
+        if k.sum() < 200 or (k & far_side).sum() > k.sum() / 2:
+            continue
+        t = np.flatnonzero(k.any(1))[0]
+        cols = np.flatnonzero(k[t:int(t + 0.15 * up)].any(0))
+        q = (cols[-1] - cols[0]) / 4
+        mid[int(t - 0.08 * up):int(t + 0.15 * up), int(cols[0] + q):int(cols[-1] - q) + 1] = True
+    out['seam'] = int((ink & ndimage.binary_dilation(red, iterations=3) & deep & mid).sum())
+    bg_above = np.zeros_like(bg)
+    for k in range(1, 7):
+        bg_above[k:] |= bg[:-k]
+    hump = red & bg_above & far_side
+    hump[int(joint + 0.1 * up):] = False
+    out['hump'] = int(hump.sum())
+    return out
 
-    def depth(sp, yaw):
-        a, b = draw(sp, yaw), draw(sp, yaw, False)
-        fig = np.abs(a - np.array([235, 232, 226])).sum(2) > 20
-        up = F.UPPER * cam.S(1.0)
-        joint = int(cam.P(540, 700 + F.SHOULDER_Y)[1])         # the shoulder joint's row (no lean, no tilt)
-        top = joint - int(0.3 * up)
-        inner = ndimage.distance_transform_edt(fig) > 6                                  # inside the outline
-        mine = (np.abs(a - ink).sum(2) < 60) & ~(np.abs(b - ink).sum(2) < 60) & inner      # ink the arms added
-        band = mine[top:joint + int(0.9 * up)]
-        lone = 0
-        all_ink = (np.abs(a - ink).sum(2) < 60)[top:joint + int(0.9 * up)]
-        lab, n = ndimage.label(band)
-        for i in range(1, n + 1):
-            k = lab == i
-            if k.sum() < 400 and not k[-3:].any():                     # a piece ending above the band's foot
-                ring = ndimage.binary_dilation(k, iterations=3) & ~k
-                if not all_ink[ring].any():                             # touching no other line: a loose mark
-                    lone += 1
-        hit = np.flatnonzero(band.any(1))
-        return ((top + hit[0] - joint) / up if len(hit) else 9.0), lone
-    def over_top(sp, yaw):
-        """How far the seam's own ink (armhole on, against off) rises above the joint, and side on the gap between
-        its two lines at the top (both as parts of the upper arm; gap 9 when there is only one line)."""
-        a = draw(dict(sp, one_line=True, armhole=True), yaw)
-        b = draw(dict(sp, one_line=True, armhole=False), yaw)
-        new = (np.abs(a - ink).sum(2) < 60) & ~(np.abs(b - ink).sum(2) < 60)
-        up = F.UPPER * cam.S(1.0)
-        joint = int(cam.P(540, 700 + F.SHOULDER_Y)[1])
-        rows = np.flatnonzero(new.any(1))
-        rise = (joint - rows[0]) / up if len(rows) else -9.0
-        gap = 9.0
-        if yaw == 90:
-            top = new.copy()
-            top[joint + int(0.15 * up):] = False
-            sl = [s[1] for s in ndimage.find_objects(ndimage.label(top, np.ones((3, 3)))[0])]
-            if len(sl) == 2:
-                sl.sort(key=lambda s: s.start)
-                gap = (sl[1].start - sl[0].stop) / up
-            elif len(sl) == 1:
-                gap = 0.0                                   # the two lines joined over the top: a closed cap
-        return rise, gap
 
-    def tops():
-        r = [over_top(sp, yaw) for sp in who for yaw in (0, 45, 90)]
-        return max(x for x, _ in r), min(g for _, g in r)
-    out = {}
-    for on in (False, True):
-        res = []
-        for sp in who:
-            for yaw in (0, 45, 90):
-                res.append(depth(dict(sp, one_line=True, armhole=on), yaw))
-        out[on] = res
-    old, new = out[False], out[True]
-    side = [2, 5]                       # side on stays as before (Sam, 17 Dec chat 2: limbs.side_on)
-    fronts = [d for i, (d, _) in enumerate(new) if i not in side]
-    same_side = all(abs(new[i][0] - old[i][0]) < 0.02 for i in side)
-    rise, gap = tops()
-    was = dict(limbs.CAP)
+def r22_cast():
+    import people
+    H, C = people.load('huangderful'), people.load('coplifting')
+    people.install({'barlow': H['barlow'], 'manager': C['manager']})
+    return [('man, suit', H['barlow']), ('woman, polo', C['manager'])]
+
+
+@test
+def r22_arm_proportions():
+    """R22 arms (Sam, 17 Dec: "Poor performance and proportions on every angle ... get this back to decent human
+    proportions"; "one flowing body"; Sam's Y to build the trial's arm for new films). Measured on a man in a suit and
+    a woman in a polo, sleeves painted red, front, turned, side on and from behind: the arm's width at its top, mid
+    upper arm, elbow and forearm within 10% of the trial Sam passed (R22_TARGETS; the measured body's profile: side on
+    the shoulder muscle is the widest part, the forearm as wide as the elbow for its top half). Side on the arm shows
+    from the shoulder's top (its top at least 0.1 of the upper arm ABOVE the joint; before, it began halfway down).
+    No ink across a near arm's top (front, turned, side: under 15 dots; Sam: "not an entirely isolated segmented
+    arm"), and turned, the far arm never stands above the body's shoulder line (a hump: under 15 dots). Each measure
+    must catch its fault: today's arm (widths, the side-on top), the arm's line started above its top (the outline
+    round the arm's top over the body: a seam), and the far arm's top as wide as the side-on one (a hump)."""
+    import limbs
+    cast = r22_cast()
+    views = (0, 45, 90, 180)
+    bad, worst = [], 0.0
+    for who, sp in cast:
+        for yaw in views:
+            m = r22_measure(sp, yaw)
+            for k, want in R22_TARGETS[who][yaw].items():
+                d = abs(m[k] - want) / max(want, 0.05)
+                worst = max(worst, d)
+                if d > 0.10:
+                    bad.append(f'{who} {yaw}: {k} {m[k]:.3f} (trial {want:.3f})')
+            if yaw == 90 and m['arm_top'] > -0.1:
+                bad.append(f'{who} side on: the arm starts {m["arm_top"]:+.2f} below the joint')
+            if yaw != 180 and m['seam'] >= 15:
+                bad.append(f'{who} {yaw}: {m["seam"]} dots of ink across the arm\'s top')
+            if m['hump'] >= 15:
+                bad.append(f'{who} {yaw}: the far arm stands {m["hump"]} dots over the shoulder')
+    # each measure catches its fault
+    who, sp = cast[0]
+    old0, old90 = r22_measure(sp, 0, new=False), r22_measure(sp, 90, new=False)
+    today_caught = (abs(old0['top'] - R22_TARGETS[who][0]['top']) > 0.1 * R22_TARGETS[who][0]['top']
+                    and old90['arm_top'] > -0.1)
+    keep = limbs.R22_ARMPIT_FRONT, limbs.R22_ARMPIT_SIDE, limbs.R22_FAR
     try:
-        limbs.CAP.update(up=0.8, reach=0.3, both=0.12, thin=0.25, chest=0.0)   # the first seam, over the arm's top
-        cap_rise, cap_gap = tops()
+        limbs.R22_ARMPIT_FRONT = limbs.R22_ARMPIT_SIDE = (-1.5, -1.4)
+        seam_mut = min(r22_measure(sp, y)['seam'] for y in (0, 45, 90))
+        limbs.R22_ARMPIT_FRONT, limbs.R22_ARMPIT_SIDE = keep[:2]
+        limbs.R22_FAR = (1.25, 1.35)
+        hump_mut = r22_measure(sp, 45)['hump']
     finally:
-        limbs.CAP.clear()
-        limbs.CAP.update(was)
-    flat = rise < 0.03 and gap >= 0.08
-    caught = not (cap_rise < 0.03 and cap_gap >= 0.08)
-    ok = (min(d for d, _ in old) > 0.25 and max(fronts) < 0.22 and same_side and sum(l for _, l in new) == 0
-          and flat and caught)
-    f = lambda r: ' '.join(f'{d:.2f}' for d, _ in r)  # noqa: E731
-    return ok, (f'arm line starts below the shoulder joint (part of the upper arm; coach then robber, front/three-quarter/side): '
-                f'today {f(old)}; seam {f(new)}; loose pieces {sum(l for _, l in new)}; over the arm\'s top: seam rises '
-                f'{rise:.3f} above the joint, side-on gap {gap:.2f} (over-the-top seam: {cap_rise:.3f}, gap {cap_gap:.2f}, '
-                f'{"caught" if caught else "NOT caught"}); side on as before: {same_side}')
+        limbs.R22_ARMPIT_FRONT, limbs.R22_ARMPIT_SIDE, limbs.R22_FAR = keep
+    caught = today_caught and seam_mut >= 15 and hump_mut >= 15
+    ok = not bad and caught
+    return ok, (f'{len(cast)} people x {len(views)} views: widths within {100 * worst:.1f}% of the trial'
+                f'{"" if not bad else "; " + "; ".join(bad[:4])}; caught: today\'s arm {today_caught} (front top '
+                f'{old0["top"]:.3f}, side-on top {old90["arm_top"]:+.2f}), a seam over the top {seam_mut} dots, '
+                f'a far-shoulder hump {hump_mut} dots')
 
 
 @test
