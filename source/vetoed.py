@@ -419,6 +419,15 @@ def _recoil(t):
     return max(_blip(t, T[f'shot{i}'], 0.05, 0.25) for i in (1, 2, 3, 4))
 
 
+def _axe():
+    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+    p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import vetoed_axe
+    return vetoed_axe
+
+
 def _pm():
     """The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
     p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
@@ -441,6 +450,9 @@ def trump_pose(t, sp, walking):
     j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
     j['props'] = []
     fwd = False
+    if T['in1'] <= t < T['out2']:                                        # the axe, by moves by numbers (axe chat 4:
+        return _axe().trump_axe(t, j, f, walking, T)                     # notes/learn/vetoed-props/vetoed_axe.py;
+    #                                                                      the board's axe branch below is no longer reached)
     if T['draw'] <= t < T['out1']:                                       # the pistol: drawn, four shots, tossed
         if not walking:
             V.arm_to(j, 'L', (-166, 470, 40), 'back', 'fist')
@@ -671,6 +683,8 @@ def people_at(t):
             out.append(paper_item(t))
         if T['toss'] <= t < T['toss'] + 0.6:
             out.append(flying_gun_item(t))
+        if T['drop_axe'] - 0.2 <= t < T['out2'] + 1.0:
+            out += _axe().axe_items(t, T)                       # the axe thrown down (vetoed_axe.py)
         if T['pour'] <= t < T['fire'] + 2.0:
             out += _pm().items(t)
         if t >= T['fire']:

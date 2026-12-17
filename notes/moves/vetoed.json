@@ -286,5 +286,32 @@
    ]
   ],
   "note": "notes/learn/vetoed-props/pourmatch.py; he stands on the film mark (0.0, 3.45); scan faults: 0; physics: ok"
+ },
+ "axe chops (practice, chat 2)": {
+  "tries": 729,
+  "passed": 73,
+  "plan": [
+   [
+    "carry",
+    0.0
+   ],
+   [
+    "chop 1 bite at (0.36, 2.76)",
+    1.8
+   ],
+   [
+    "chop 2 bite at (0.36, 2.76)",
+    3.2
+   ],
+   [
+    "chop 3 bite at (0.36, 2.76)",
+    4.6
+   ],
+   [
+    "throw",
+    5.6
+   ]
+  ],
+  "note": "notes/learn/vetoed-props/axe.py; swing over his left shoulder, via low on the left; he stands at z 3.45 (the film mark 3.45 is inside the desk); scan faults: 0"
  }
 }

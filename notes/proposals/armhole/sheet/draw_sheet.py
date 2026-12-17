@@ -27,7 +27,7 @@ COLS = [('Suit, front', 'barlow', 0, False), ('Woman, front', 'manager', 0, Fals
 def draw(name, yaw, seated, on, chest=0.0):
     import limbs
     limbs.CAP['chest'] = chest
-    limbs.CAP['up'] = UP if chest else 0.1
+    limbs.CAP['chest_up'] = UP
     sp = dict(cast[name], one_line=True, armhole=on)
     img = B.canvas(BG)
     j = moves.seated(sp) if seated else V.standing(sp)
@@ -48,12 +48,12 @@ def box(img):
 
 tiles = {}
 for title, name, yaw, seated in COLS:
-    old, new = draw(name, yaw, seated, False), draw(name, yaw, seated, True)
+    old = draw(name, yaw, seated, False)
     alt = draw(name, yaw, seated, True, CHEST)
     b = box(old)
     if yaw == 90:                     # side on the head is the widest part up top: drop to the shoulder and arm
         b = (b[0] - 60, b[1] + 480, b[2] + 60, b[3] + 480)
-    tiles[title] = [im.crop(b) for im in (old, new, alt)]
+    tiles[title] = [im.crop(b) for im in (old, alt)]
 TH = 360
 scaled = {k: [t.resize((int(t.width * TH / t.height), TH), Image.LANCZOS) for t in v] for k, v in tiles.items()}
 W = sum(v[0].width for v in scaled.values()) + 20 * (len(scaled) + 1)
@@ -62,18 +62,18 @@ try:
     f2 = ImageFont.truetype('DejaVuSans-Bold.ttf', 26)
 except OSError:
     f1 = f2 = ImageFont.load_default()
-sheet = Image.new('RGB', (W, 140 + 3 * (TH + 70) + 60), 'white')
+sheet = Image.new('RGB', (W, 140 + 2 * (TH + 70) + 60), 'white')
 d = ImageDraw.Draw(sheet)
 d.text((20, 15), 'The arm where it meets the shoulder', font=f1, fill=(20, 20, 20))
-d.text((20, 70), 'Today; then A: the line from the armpit rises into the shoulder and fades; B: it turns into the chest'
-       ' and fades', font=f2, fill=(90, 90, 90))
-for r, lab in enumerate(('Today', 'A: into the shoulder', 'B: into the chest')):
+d.text((20, 70), 'New: the line starts at the armpit and turns briefly into the chest (your B); side on as before',
+       font=f2, fill=(90, 90, 90))
+for r, lab in enumerate(('Today', 'New')):
     y = 130 + r * (TH + 70)
     d.text((20, y), lab, font=f1, fill=(160, 30, 30))
     x = 20
     for k, v in scaled.items():
         sheet.paste(v[r], (x, y + 55))
-        if r == 2:
+        if r == 1:
             d.text((x, y + 60 + TH), k, font=f2, fill=(20, 20, 20))
         x += v[r].width + 20
 sheet.save(sys.argv[1], quality=90)

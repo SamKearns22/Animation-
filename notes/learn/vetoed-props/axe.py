@@ -9,7 +9,7 @@ ever asked what crosses what. Here every pose is judged in the solid room BEFORE
   2 the tries ...... moveplan.sweep: every bite point on the desk from every standing spot; every top of the swing
   3 the judge ...... judge(): the figure guard (his arms drawn by the kit), then THROUGH (axe vs every part of him and
                      the desk; his arms and hands vs his own head and body; him vs the desk), LAYER for the prop (where
-                     the axe covers him on screen it must be nearer the lens there), the FACE test (no arm or axe over
+                     the axe covers him on screen it must be nearer the lens there), the FACE test (no arm over
                      his face on screen), SEEN (the blade's face turned to us by at least half)
   4 the plan ....... the passing bite and top nearest the bill, the swing between them; timeline below
   5 the body ....... both hands on the haft (held3d.body_point: where the camera sees the grip), elbows by
@@ -316,7 +316,7 @@ def _seg_in_head(a, b, hc, pad):
 
 
 def screen_faults(j, sol, body):
-    """On screen: FACE (no arm, hand or axe over his face) and LAYER for the prop (where the axe covers him, it is
+    """On screen: FACE (no arm or hand over his face; the axe may cross it, Sam 17 Dec) and LAYER for the prop (where the axe covers him, it is
     nearer the lens there, so drawing it over him is true)."""
     out = []
     head = [s for s in body if s.part == 'head'][0]
@@ -328,12 +328,19 @@ def screen_faults(j, sol, body):
             b, _ = _scr(s.b)
             if _seg_in_head(a, b, hc, s.r * ka + CLEAR_PX):
                 out.append(f'FACE his {s.part} over his head (face or hair) on screen')
-    for p in axe_points(sol):
-        q, kp = _scr(p)
-        if _in_head(q, hc, 0.017 * kp + CLEAR_PX):
-            out.append('FACE the axe over his head (face or hair) on screen')
-            break
+    # The axe over his head or hair on screen is NOT a fault (Sam, 17 Dec: "It's not a problem if an item goes across
+    # the face or the hair while he's swinging an axe ... it makes sense when somebody is making that movement").
+    # What matters is the drawing order: the held axe is drawn over him, so where it covers his head or hair on
+    # screen it must really be nearer the lens than the front of his head (the hair has no solid: head_box).
     cam = np.asarray(CAM.pos, float)
+    head_front = float(np.linalg.norm(np.asarray(head.a, float) - cam)) - head.r
+    for p in axe_points(sol):
+        q, _ = _scr(p)
+        if _in_head(q, hc, 0.0):
+            d = float(np.linalg.norm(p - cam)) - head_front
+            if d > 0.01:
+                out.append(f'LAYER the axe is drawn over his head or hair but is {d * 100:.0f} cm behind its front')
+                break
     worst = {}
     wrists = [np.asarray(s.b if s.part.startswith('forearm') else s.a, float) for s in body
               if s.part.startswith('forearm')]
@@ -754,7 +761,23 @@ def via_state(M3, z, alpha, phi, poles, slide=0.14, lean=1.0, bob=5.0):
     return top_state((x, y, z - fwd), z, alpha, phi, slide, poles, lean=lean) | dict(bob=bob)
 
 
-VIA_GRID = dict(x=(-0.5, -0.4, -0.3), y=(1.1, 1.25, 1.4), fwd=(0.2, 0.3, 0.4), alpha=(0, 15, 30), phi=(45, 60, 75))
+VIA_GRID = dict(x=(-0.4, -0.3, -0.2, -0.1), y=(1.1, 1.25, 1.4), fwd=(0.2, 0.3, 0.4), phi=(30, 45, 60))
+# chat 4 (tally of every chain fault): (1) via x -0.5/-0.4 put his R (crossing) fist off the haft at nearly every try,
+# so the grid moves towards his middle; (2) the via's swing direction is NOT a free choice: tops lean the swing to
+# his left (alpha ~75), bites ~55, and chat 3's vias (alpha 0-30) twisted the swing plane 75 -> 0 -> 55 half way
+# down, sweeping the axe across his head. A swing stays in one plane: the via's alpha lies between the top's and
+# the bite's (via_alphas).
+
+
+def via_alphas(top, bite):
+    """The via's swing directions: the top's, the bite's and half way (one swing plane, turning only as it falls)."""
+    a0, a1 = float(top['alpha']), float(bite['alpha'])
+    return sorted({round(a0), round((a0 + a1) / 2), round(a1)})
+
+
+def judge_via_alone(key, _spot, z=None):
+    M3, alpha, phi, poles = key
+    return judge_state(via_state(M3, z, alpha, phi, poles), draw=False, seen_min=0.0)
 
 
 def judge_via(key, _spot, a=None, b=None):
@@ -798,6 +821,8 @@ class Plan:
 
 
 S_PULL = 0.8                        # how far back up the swing he wrenches the blade out (0 the top, 1 the bite)
+S_THROW = 0.5                       # chat 4: after the last bite he lifts it half way back up the swing, then flings
+#                                     it (from 0.8 the R fist slid 4-5 cm off the haft as it turned: 0 throws passed)
 LEG_BOWS = [(0, 0, 0), (-0.05, 0.08, 0), (-0.1, 0.1, 0), (-0.1, 0, -0.1), (0, 0.1, -0.1), (-0.15, 0.1, -0.1),
             (0.05, 0.05, -0.15), (-0.2, 0.15, 0), (0.1, 0.1, 0), (0, -0.1, -0.1)]
 
@@ -847,8 +872,8 @@ def segments(pl):
             out.append((t, t + PULL, lambda u: on_swing(pl, 1 - (1 - S_PULL) * ease(u))))
             t += PULL
     mid = t + (RELEASE - t) * 0.45
-    out.append((t, mid, lambda u: on_swing(pl, 1 - (1 - S_PULL) * ease(u))))
-    out.append((mid, RELEASE, lambda u: between(on_swing(pl, S_PULL), pl.throw, ease(u), pl.throw_bow)))
+    out.append((t, mid, lambda u: on_swing(pl, 1 - (1 - S_THROW) * ease(u))))
+    out.append((mid, RELEASE, lambda u: between(on_swing(pl, S_THROW), pl.throw, ease(u), pl.throw_bow)))
     return out
 
 
@@ -1023,6 +1048,8 @@ def faults_at(t):
     pl = load_plan()
     st, ex = state_full(t, pl)
     out = []
+    if st.get('butt') is not None and not in_frame(dict(st, t=t)):
+        return out                                  # chat 4: off screen (walking in from the left): R18, as the plan
     if st.get('butt') is not None:
         v, _ = judge_state(dict(st, t=t), bite_ok=bite_now(t), seen_min=0.0)
         if v != 'ok':
@@ -1059,6 +1086,26 @@ def plan(log=print):
     """Moves by numbers, start to end: bites, tops, the swing between, the carry, the throw; the scan; the record."""
     import json
     z = SPOTS[1]
+    if REUSE and os.path.exists(SWING_FILE):                 # chat 4: the passing swing kept; only what follows
+        d = json.load(open(SWING_FILE))                       # it is planned again (python3 axe.py plan reuse)
+        top, via, bite = (_st(d[k]) for k in ('top', 'via', 'bite'))
+        log('the passing swing reused (axe-swing.json)')
+        vb = vt = {}
+    else:
+        top = None
+    if top is None:
+        top, via, bite, vb, vt = _plan_swing(z, log)
+        if top is None:
+            return None
+        json.dump({k: _js(v) for k, v in dict(top=top, via=via, bite=bite).items()}, open(SWING_FILE, 'w'), indent=1)
+    return _plan_rest(z, top, via, bite, vb, vt, log)
+
+
+SWING_FILE = os.path.join(HERE, 'axe-swing.json')
+REUSE = 'reuse' in sys.argv
+
+
+def _plan_swing(z, log):
     vb = MP.sweep(HAND_TARGETS, (z,), judge_hands, procs=4)
     bites = []
     for (g, _), (v, _) in vb.items():
@@ -1081,9 +1128,11 @@ def plan(log=print):
     chosen, tries = None, {}
     for _, top in tops[:6]:
         for _, bite in bites[:3]:
-            keys = [((x, y, f), a, p, pp) for x in G['x'] for y in G['y'] for f in G['fwd'] for a in G['alpha']
+            keys = [((x, y, f), a, p, pp) for x in G['x'] for y in G['y'] for f in G['fwd'] for a in via_alphas(top, bite)
                     for p in G['phi'] for pp in {top['poles'], bite['poles']}]
-            v = MP.sweep(keys, (z,), functools.partial(judge_via, a=top, b=bite), procs=4)
+            alone = MP.sweep(keys, (z,), functools.partial(judge_via_alone, z=z), procs=4)   # chat 4: the via
+            keys = [k for (k, _), (r, _) in alone.items() if r == 'ok']        # itself first (one judge, not 25)
+            v = MP.sweep(keys, (z,), functools.partial(judge_via, a=top, b=bite), procs=4) if keys else {}
             tries.update({(str(k), id(top), id(bite)): r for (k, _), r in v.items()})
             ok = [k for (k, _), (r, _) in v.items() if r == 'ok']
             if ok:
@@ -1094,11 +1143,15 @@ def plan(log=print):
             break
     if not chosen:
         log('no swing passes: nothing planned')
-        return None
-    top, via, bite = chosen
+        return None, None, None, vb, vt
+    return chosen + (vb, vt)
+
+
+def _plan_rest(z, top, via, bite, vb, vt, log):
+    import json
     pl = Plan(top, top, via, bite)
     carry_s = None
-    for s in (0.45, 0.35, 0.65, 0.75, 0.85):                     # held so while he walks in, at every step
+    for s in (0.45, 0.35, 0.32, 0.3, 0.4, 0.25, 0.2, 0.65, 0.75, 0.85):   # 0.32: chat 4, the only clean walk                     # held so while he walks in, at every step
         st = keyed(pl.down, s)
         bad = 0
         for t in np.arange(WALK[0], WALK[1], 1.0 / 24):
@@ -1111,7 +1164,7 @@ def plan(log=print):
         if not bad:
             carry_s = s
             break
-    start = keyed(pl.down, S_PULL)
+    start = keyed(pl.down, S_THROW)
     vth = MP.sweep(THROW_KEYS, (z,), judge_throw, procs=4)
     throw = None
     for sh, key in sorted([(sh, k) for (k, _), (v, sh) in vth.items() if v == 'ok'], reverse=True):
