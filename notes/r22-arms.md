@@ -108,4 +108,8 @@ Cost so far: chat 1 about 1.9% of a week (learning + trial).
 - Kittest r22_arm_proportions (kittests_drawing): sleeves painted red, man (suit) and woman (polo), 0/45/90/180:
   widths within 10% of the trial (R22_TARGETS), side-on top above the joint, no ink across a near arm's top, no
   far-shoulder hump; catches today's arm, a seam over the top (231 dots) and a far hump (192 dots).
+- Kit tests reaching the changed code (--changed, 149 run): 9 red, every one the same on the code before this chat
+  (named_lines_shared_inputs_milburn, people_from_a_description, hair_fits_photos, old_sides_only_for_finished_films,
+  shoulder_cap_seen, huw_closed_mouth_level, disgraced_animatic3_beats; borrowed_head_hung, neck_flows_into_torso,
+  arm_round_shoulders_rests_on_top, far_collar_wing_turned crash only on 'soundfile' missing in this container).
 - Asked Sam: Q1 Y/N the new arm for new films. On N: the switch is one line (drop 'arm_r22' from NEW_FILM_KEYS).
