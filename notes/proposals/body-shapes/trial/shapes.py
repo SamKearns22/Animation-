@@ -25,7 +25,7 @@ M = dict(
  m_stocky=dict(sex='man', label='Stocky', sw=166, front=((110, 1.0), (200, 1.03), (300, 1.04), (420, 1.03)), hem=1.03,
              side=dict(chest=1.24, waist=1.12, belly=1.16, ub=1.08, lb=1.0, seat=1.02), arms=37, legs=1.28, mh=(.7, .7)),
  m_heavy=dict(sex='man', label='Heavy', sw=160, front=((110, 1.0), (200, 1.12), (300, 1.30), (400, 1.24)), hem=1.14,
-             side=dict(chest=1.26, waist=1.42, belly=1.56, ub=1.06, lb=.98, seat=1.04), arms=36, legs=1.34, mh=(.95, .45)),
+             side=dict(chest=1.26, waist=1.5, belly=1.8, ub=1.06, lb=.98, seat=1.04), arms=36, legs=1.34, mh=(.95, .45)),
  m_older=dict(sex='man', label='Older', sw=134, front=((110, .94), (200, .92), (320, 1.08), (420, 1.05)), hem=1.0,
              side=dict(chest=1.0, waist=1.1, belly=1.34, ub=1.2, lb=.92, seat=.90), arms=27, legs=.94, mh=(.6, .3),
              old=True),
@@ -58,7 +58,7 @@ def side_pts(desc, d, bottom):
     s = desc['side']
     if desc['sex'] == 'man':
         return [(-34, -8), (-d * s['ub'] * .96, 22), (-d * s['ub'], 130), (-d * s['lb'], 320), (-d * s['seat'], bottom),
-                (d * s['belly'] * .96, bottom), (d * s['belly'], 330), (d * s['waist'], 240), (d * s['chest'], 150),
+                (d * s['belly'] * .9, bottom), (d * s['belly'], 350), (d * s['waist'], 245), (d * s['chest'], 150),
                 (d * .92, 30), (30, -6)]
     return [(-34, -8), (-d * s['ub'] * .96, 22), (-d * s['ub'], 120), (-d * s['lb'], 230), (-d * s['seat'], 360),
             (-d * s['seat'] * .97, bottom), (d * s['belly'] * .98, bottom), (d * s['belly'], 340), (d * s['waist'], 230),
@@ -93,7 +93,7 @@ def install():
     def standing(sp):
         j = realst(sp)
         fig = sp.get('figure')
-        if fig not in ALL:
+        if fig not in ALL or not SPLAY[0]:
             return j
         sw, aw = sp.get('shoulders', 150), sp.get('arm_w', 30.0)
         bottom = sp.get('bottom', 470)
@@ -120,6 +120,7 @@ def install():
     SS.build = mbuild
 
 
+SPLAY = [True]      # the first sheet's fixed arm splay; step 1 (learn.py) swings the arms round the body instead
 MUSCLE_R22 = 0.14   # 17 Dec redraw: the athletic arm's swell on the new (R22) arm, half the old 0.28
 
 SUIT_M = 'suit 66 72 84, shirt white, tie 150 40 46'

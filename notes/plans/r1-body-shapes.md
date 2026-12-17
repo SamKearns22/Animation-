@@ -92,3 +92,36 @@ of athletic, heavy, stocky, heavy woman, pear).
   (about 8.5-10% of a week over about four chats; step 1 learn first, about 2.5%).
 - Sam, 17 Dec (after a 5 h gap): "Y" to building the shapes into the kit, step by step (route 1). Step 1 (learn,
   about 2.5%) opened as a fresh chat, Opus high, from this handover.
+
+## Step 1 learn (17 Dec, session_01GznaAVCHXB1sacCytrVCiE chat 3, Opus high; trial only, source/ untouched)
+Code: notes/proposals/body-shapes/trial/learn.py (patched in while drawing), learn_sheet.py, draw.py (the sheet's
+helpers, split from sheet.py). Sheet: notes/proposals/body-shapes/learn/s1-s5 (all 15: front, turned, side, turned
+away, back, seated), seat-test-1/2 (route test), seat-key.txt. Looked at phone size (s1-s5) and full size (arm/body
+joins: heavy man, stocky man, pear, jacked woman; front, turned, seated).
+- Arms go round the body (any pose): each arm tested along its length against the body's oval at that height (front
+  half width, front depth, back depth from the description; may rest into it 0.55 of its half width, as the house
+  man's does). Hanging: the whole arm swings out from the shoulder until it rests on the body. Placed hand (seated):
+  the elbow swings round the shoulder-hand line; if the belly covers the hand, it slides along the thigh to the knee.
+  The heavy man's stiff box and splay are gone (arms rest on the belly); this replaces the first sheet's fixed splay.
+- Side on: the heavy man's belly now shows ahead of the arm: the man's side template has a round belly (deepest at
+  350, the hem tucked under, 0.9) and the heavy description's belly 1.56 -> 1.8, waist 1.42 -> 1.5 (a look choice: Sam
+  may say less).
+- Turned: each edge from the oval's reach at 45 degrees (width AND depth) over the house body's. Measured: it was
+  already close to the front-width scaling (pear hips 1.48 of the waist turned); the "lost hips" were the arms over
+  them and thin thighs, both fixed above.
+- Men's legs: hip joints and feet move out so the thigh's outer edge sits under the hem as the house man's does (0.81
+  of the hem's half width); thickness from 'legs' (heavy 28 units out, stocky 22, others 0-9).
+- Seated (route 1): T = the solid seated body's legs thickened about their bones by 'legs', hips and seat by the
+  description; M = the 3D body's own weight and muscle numbers. Measured: the 3D weight moves the thighs about 10%
+  from thinnest to heaviest (the shapes need 30-45%). Blind judge (fresh, unlabelled, seat-test pages): T 3 (heavy
+  man, pear, heavy woman), M 1 (jacked man: its muscle number reads), same 2 (slim man, slim woman). Kept: T, with
+  the 3D muscle number tried on the jacked shapes in step 2.
+- Muscle swell on the R22 arm: 0.14 (shapes.MUSCLE_R22) holds on jacked man and woman at full size; step 2 sets the
+  kit's 'arms N muscle' to it for new films.
+- Not fixed, named: seated front, the heavy man's arms still lie over his belly's sides (reads heavy; the jacket shows
+  past them below); seated front, the pear's narrow waist shows the chair back through the gap by the arm (true to
+  life, reads as a dark fleck at full size); a small bump on the far shoulder's top, turned (heavy man, jacked woman:
+  the kit's own, there before this step).
+- Step 2 price: about 3.5% of a week (one description read by the eight hand-set places, the arm and leg tools above
+  moved into the kit behind the new-film switch, old build names mapped, finished films' bookmark kept; the arm tool
+  touches every pose, so a bit over the 3% planned). Step 1 itself: about the 2.5% planned.
