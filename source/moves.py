@@ -292,6 +292,45 @@ def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
     return j
 
 
+def front_walk(sp, dist, speed_ms, sps=1.7, kind='walk', sway_m=0.022, bob_m=0.011):
+    """A walk seen from the front, someone coming towards (or across) the lens (Vetoed, 17 Dec: the aide's walk-in
+    'looks ridiculous', gliding at us stiff: a brisk 2.6-step cadence on a 0.6 m/s path, so the legs scissored wide
+    and the feet skated; nothing moved but the legs). What a front view needs (notes/learn/front-walk/README.md):
+      1. steps that match the speed: step length = speed / cadence, the phase read from the DISTANCE walked, so a
+         planted foot never slides whatever the speed does;
+      2. the rise and fall: lowest just after each heel strike, highest as the free foot passes (Williams' down and
+         up), `bob_m` either way, the planted foot kept on the floor through it (more knee at the down);
+      3. the weight shift: the body over the standing foot, `sway_m` each side, peaking as the other foot passes;
+         the hip drops on the free leg's side and the shoulders tilt the other way; the head stays level;
+      4. a narrow track: the feet land nearly in line, never astride.
+    Returns the gait pose with j['_sway'] in person units (+ = the body's x+): the CALLER shifts the whole person
+    across by it (shocking.py / huangderful's way); the feet here are already moved back by it, so they stay put."""
+    step = speed_ms / sps
+    t = dist / speed_ms if speed_ms > 0 else 0.0                # gait time from distance: feet pinned to the floor
+    j = gait(sp, t, kind, stride=step / V.M_PER_UNIT, steps_per_s=sps)
+    cyc = (t * sps / 2.0) % 1.0                                 # L lands at 0, R at 0.5
+    duty = GAITS[kind]['duty']
+    b = bob_m / V.M_PER_UNIT * math.cos(4 * math.pi * (cyc - 0.07))   # + = lower: down just after each contact
+    b -= 3 * math.cos(4 * math.pi * cyc)                        # replaces the gait's own small bob
+    # Weight over L while L is down (cyc 0 .. duty), centred as R passes; the body's L side is x- (gait's feet).
+    w = math.cos(2 * math.pi * (cyc - duty / 2))                # +1 over L, -1 over R
+    sw = -sway_m / V.M_PER_UNIT * w
+    j['bob'] = j['bob'] + b
+    for side, sg in (('L', -1), ('R', 1)):
+        fx, fy, fz = j['foot' + side]
+        j['foot' + side] = (sg * 42 - sw, fy - b, fz)            # a narrow track (not astride); held on the floor
+    tilt = 7.0 * w                                              # units: the free side's hip drops, shoulders opposite
+    for side, sg in (('L', -1), ('R', 1)):
+        hx, hy, hz = j['hip' + side]
+        j['hip' + side] = (hx, hy + sg * tilt, hz)
+        for k in ('sh', 'el', 'wr'):
+            px, py, pz = j[k + side]
+            j[k + side] = (px, py - sg * 0.6 * tilt, pz)
+    j['_sway'] = sw
+    j['meant'] = [(('no hand',), 'a walk seen from the front: weight over the standing foot', 'front')]
+    return j
+
+
 def head_on(actors, t0, t1, gap=3.0, x_lim=3.0, near=0.6, fps=50):
     """Two movers going opposite ways who meet across the frame less than `gap` m apart in depth (Open Wounds chat 13:
     0.8 m apart, two guests met nose to nose and passed through each other; at 0.07 m a wolf ran through a guest; at
