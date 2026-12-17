@@ -10,77 +10,78 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.74,
+   "cost": 2.06,
    "src": "estimate",
    "sid": "session_01U3pKQyrB48XNgherheNVMC",
-   "steps": 129,
-   "hist_k": 207,
+   "steps": 151,
+   "hist_k": 222,
    "kinds": {
-    "film-file search": 0.3,
-    "tool search": 25.5,
-    "page.py": 1.6,
+    "film-file search": 0.2,
+    "tool search": 24.7,
+    "page.py": 1.5,
     "renders": 3.9,
     "pictures": 3.4,
-    "app tools (chats, files sent)": 1.9,
-    "small shell commands (listing, moving, copying)": 0.9,
-    "reading notes": 1.0,
-    "edit results": 2.3,
-    "Claude's words (thinking and writing)": 34.4,
-    "start-up reading": 19.1,
-    "messages and reminders": 5.7
+    "app tools (chats, files sent)": 2.0,
+    "small shell commands (listing, moving, copying)": 0.8,
+    "reading notes": 0.9,
+    "edit results": 1.9,
+    "Claude's words (thinking and writing)": 35.4,
+    "start-up reading": 19.0,
+    "messages and reminders": 6.3
    },
    "calls": {
     "film-file search": 1,
-    "tool search": 73,
+    "tool search": 84,
     "whole-file .py read": 0,
     "page.py": 4,
     "routine": 0,
-    "renders": 13,
+    "renders": 14,
     "pictures": 14,
-    "other": 19
+    "other": 20
    },
    "split": {
-    "usd": 6.3807,
-    "total": 6.3807,
+    "usd": 7.5498,
+    "total": 7.5498,
     "floor_k": 58,
     "blocks": {
-     "carried history": 31.3,
-     "Claude's words": 25.6,
-     "start-up floor": 24.8,
-     "new writes": 18.3
+     "carried history": 34.6,
+     "Claude's words": 24.3,
+     "start-up floor": 24.0,
+     "new writes": 17.0
     },
     "origins": {
-     "Claude's words": 44.7,
-     "start-up floor": 24.8,
-     "result: tool search": 15.7,
-     "messages and reminders": 7.4,
-     "result: pictures": 3.3,
-     "result: other": 1.9,
-     "Claude's edits": 1.2,
+     "Claude's words": 44.6,
+     "start-up floor": 24.0,
+     "result: tool search": 15.6,
+     "messages and reminders": 7.9,
+     "result: pictures": 3.4,
+     "result: other": 2.2,
+     "Claude's edits": 1.1,
      "result: page.py": 0.9,
      "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 24.8,
-     "thinking": 17.3,
-     "writing notes": 10.6,
-     "commands": 9.1,
-     "our hooks (start-up, checks after each step)": 6.7,
-     "reading guides": 5.1,
-     "writing code": 4.7,
-     "reading kit code": 4.3,
-     "looking at pictures": 3.3,
-     "running checks and tools": 3.0,
-     "messages to Sam": 2.9,
-     "reading notes": 2.9,
-     "app tools (chats, files sent)": 1.3,
-     "start-up and handover tools": 1.3,
-     "helper and chat prompts": 1.3,
+     "start-up reading (rules, tools, first files)": 24.0,
+     "thinking": 16.9,
+     "writing notes": 10.8,
+     "commands": 9.2,
+     "our hooks (start-up, checks after each step)": 7.0,
+     "reading guides": 4.9,
+     "reading kit code": 4.5,
+     "writing code": 4.4,
+     "looking at pictures": 3.4,
+     "messages to Sam": 3.3,
+     "running checks and tools": 2.9,
+     "reading notes": 2.8,
+     "app tools (chats, files sent)": 1.7,
+     "start-up and handover tools": 1.2,
+     "helper and chat prompts": 1.2,
+     "the app's notices and reminders": 0.6,
      "small shell commands (listing, moving, copying)": 0.5,
-     "the app's notices and reminders": 0.5,
-     "background-job notices": 0.2,
+     "background-job notices": 0.3,
      "renders": 0.1,
-     "git and saving": 0.1
+     "git and saving": 0.1,
+     "messages from Sam": 0.1
     },
     "leftover": 0.0
    },
@@ -92,60 +93,60 @@
      [
       "guides/job-packs.md",
       2.2,
-      0.0659
+      0.0745
      ],
      [
       "guides/film-quality-rules.md",
       2.1,
-      0.0608
+      0.0692
      ],
      [
       "/tmp/vet/strip.jpg",
       1.6,
-      0.0448
+      0.0511
      ],
      [
       "notes/_template.md",
       1.5,
-      0.0434
+      0.0492
      ],
      [
       "guides/satire.md",
       1.3,
-      0.0375
+      0.0426
      ],
      [
       "source/midterminal.py",
       1.1,
-      0.0341
+      0.0386
      ],
      [
       "notes/ledger/midterminal.md",
       1.2,
-      0.0333
+      0.0379
      ],
      [
       "guides/beat-sheet-template.md",
       1.1,
-      0.0295
+      0.0338
      ],
      [
       "guides/pose-kits.md",
       0.7,
-      0.0182
+      0.0209
      ],
      [
       "story/status.md",
       0.1,
-      0.0025
+      0.0029
      ],
      [
       "notes/midterminal.md",
       0.0,
-      0.0009
+      0.0011
      ]
     ],
-    "base_pct": 21.1
+    "base_pct": 20.9
    },
    "search": {
     "show": 3,
@@ -157,13 +158,13 @@
     "other": {
      "shared:branches.py": 1,
      "guides": 9,
-     "film notes": 9,
+     "film notes": 12,
      "shared:midterminal.py": 3,
      "shared:kitfilm.py": 2,
      "shared:catalogue.py": 1,
      "shared:midterminal_moves.py": 1,
      "shared:ledger.py": 2,
-     "other": 6,
+     "other": 13,
      "shared:handover.py": 2,
      "shared:people.py": 8,
      "shared:people_work.py": 1,
@@ -180,7 +181,7 @@
      "shared:look.py": 1,
      "shared:kittest.py": 1,
      "shared:kittests_drawing.py": 3,
-     "shared:kittests.py": 6
+     "shared:kittests.py": 7
     },
     "ticked": 0,
     "edited film code": true,
@@ -850,6 +851,105 @@
       "^FAIL|^kittests:",
       "",
       267
+     ],
+     [
+      124,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Vetoed note 1: the aide's tie at real width (tai",
+      "",
+      69
+     ],
+     [
+      126,
+      "other",
+      "other",
+      "",
+      "kittests.py --changed --jobs",
+      "",
+      9
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git add -A && git commit -q -m \"Kit test stamps and l",
+      "",
+      97
+     ],
+     [
+      128,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A && git commit -q -m \"Kit test stamps (t",
+      "",
+      97
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "python3 - <<'EOF' p='notes/vetoed.md' s=open(p).read() row=\"| 1 | cast | - | The",
+      "",
+      69
+     ],
+     [
+      130,
+      "other",
+      "other",
+      "",
+      "git status --short | head -5; git add -A && git commit -q -m \"Kit test stamps (t",
+      "",
+      97
+     ],
+     [
+      131,
+      "other",
+      "other",
+      "",
+      "^FAIL|^kittests:",
+      "",
+      174
+     ],
+     [
+      133,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Vetoed: handover after note 2 (tie and collar fi",
+      "",
+      526
+     ],
+     [
+      134,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "^<<<<<<<\\|^=======\\|^>>>>>>>",
+      "",
+      487
+     ],
+     [
+      135,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "sed -n 17,27p notes/vetoed.md",
+      "",
+      1649
+     ],
+     [
+      136,
+      "other",
+      "shared:kittests.py",
+      "notes/vetoed.md source/kittests.py",
+      "^<<<<<<<\\|^>>>>>>>",
+      "",
+      107
      ]
     ]
    },
