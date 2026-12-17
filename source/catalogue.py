@@ -101,9 +101,9 @@ ENTRIES = [
     ('Effects', 'Sparks, smoke', 'prepper_fx.py', ('saved', '35-sparks-smoke.jpg')),
     ('Effects', 'Plasma bolt, blade arc', 'prepper_fx.py', ('saved', '36-plasma-bolt-blade-arc.jpg')),
     ('Effects', 'Flames', 'prepper_fx.py', ('saved', '37-flames.jpg')),
-    ('Props', 'Axe chopping a desk (practice)', 'notes/learn/vetoed-props/practice.py', ('saved', '38-axe-chop-on-a-desk.jpg')),
-    ('Effects', 'Kerosene pour, wet patch (practice)', 'notes/learn/vetoed-props/practice.py', ('saved', '39-kerosene-pour-and-wet-patch.jpg')),
-    ('Effects', 'Match strike, desk catching fire (practice)', 'notes/learn/vetoed-props/practice.py', ('saved', '40-match-strike-and-desk-fire.jpg')),
+    ('Props', 'Axe chopping a desk (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '38-axe-chop-on-a-desk.jpg')),
+    ('Effects', 'Kerosene pour, wet patch (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '39-kerosene-pour-and-wet-patch.jpg')),
+    ('Effects', 'Match strike, desk catching fire (practice) - FAILED, Sam 17 Dec', 'notes/learn/vetoed-props/practice.py', ('saved', '40-match-strike-and-desk-fire.jpg')),
 ]
 SECTIONS = ['Sets', 'People', 'Creatures', 'Props', 'Effects']
 

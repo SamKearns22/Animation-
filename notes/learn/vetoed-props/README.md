@@ -1,3 +1,6 @@
+**REJECTED by Sam, 17 Dec: every axe swing clips through his body and head; none of the moveplan, world, seeing or
+clipping tools were used. Read handover.md first.**
+
 Kind: practice (Vetoed, Sam's Y 17 Dec: "run these on the side so the rest of the project isn't delayed")
 
 # Vetoed's three new moves, practised (chat 1, 17 Dec)
