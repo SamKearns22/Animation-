@@ -207,6 +207,9 @@ def aide_sp(t):
     sp = dict(CAST['aide'], name='aide')
     s = shot_of(t)
     sp['look'] = 0.0 if s == 'door' else -0.8     # shot 2: eyes on Trump (our left), body square to us (Sam, 17 Dec)
+    if s == 'desk' and t >= T['stand']:            # his eyes follow Trump out to the left and back (beat sheet)
+        tx = trump_at(t)[1][0]
+        sp['look'] = -0.8 - 0.2 * min(1.0, max(0.0, -tx / 1.2))
     return sp
 
 
