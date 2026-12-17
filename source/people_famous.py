@@ -651,16 +651,19 @@ def tracksuit_back(img, p, sp, t):
 
 def scarf_back(img, p, sp, t):
     """The scarf from behind (face tool chat 15): round the back of the neck, its two ends gone over the shoulders."""
-    p.poly(curve([(-50, -8), (0, -12), (50, -8), (54, 18), (0, 14), (-54, 18)], 3), SCARF, INK, 2.2)
-    p.line(open_curve([(-44, 4), (0, 0), (44, 4)], 3), dk(SCARF, 0.86), 1.6)
+    d = PP.V.BACK_COLLAR_Y + 8 if PP.V.back_collar_risen(sp) else 0.0   # R6: round the neck at the back collar's height
+    p.poly(curve([(-50, -8 + d), (0, -12 + d), (50, -8 + d), (54, 18 + d * 0.5), (0, 14 + d * 0.5), (-54, 18 + d * 0.5)], 3),
+           SCARF, INK, 2.2)
+    p.line(open_curve([(-44, 4 + d * 0.75), (0, d * 0.75), (44, 4 + d * 0.75)], 3), dk(SCARF, 0.86), 1.6)
 
 
 def zip_back(img, p, sp, t):
     """The tracksuit top from behind (chat 15): its collar round the neck, as the front's (Patriots 5 chat 9: as wide
     as the neck's flare there, views.back_neck, so it wraps the neck instead of the neck spilling past it)."""
     nw = sp.get('neck_w', 1.0)
-    w0, w1 = max(42, PP.V.back_neck(-6, nw) + 6), max(46, PP.V.back_neck(10, nw) + 10)
-    p.poly([(-w0, -6), (w0, -6), (w1, 26), (-w1, 26)], sp['jacket'], INK, 2.2)
+    top = PP.V.BACK_COLLAR_Y if PP.V.back_collar_risen(sp) else -6.0      # R6: up the back of the neck to the chin
+    w0, w1 = max(42, PP.V.back_neck(top, nw) + 6), max(46, PP.V.back_neck(10, nw) + 10)
+    p.poly([(-w0, top), (w0, top), (w1, 26), (-w1, 26)], sp['jacket'], INK, 2.2)
 
 
 FAR_TOP = -4.0          # turned three-quarter, the far collar wing is drawn only below this (the body's top; above, the neck)

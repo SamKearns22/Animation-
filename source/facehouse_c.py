@@ -331,9 +331,15 @@ def long_hair(p, f, L, hc, lk, kh):
 
 
 # ---------------------------------------------------------------------------------------------- glasses
-def glasses(p, f, L, g):
+def glasses(p, f, L, g, thin=None, view=None):
     """The measured frames (face tool: each lens's centre, width, top and bottom in eye widths) in house ink: a
-    rounded box round each eye, an ink edge either side of the frame's colour, the bridge, the arms to the ears."""
+    rounded box round each eye, an ink edge either side of the frame's colour, the bridge, the arms to the ears.
+    thin: a line width: the frame drawn as one thin line in its colour (the people kit's invented faces, R6: the one
+    glasses drawing for every turned head). view 'three_back': only the near arm, from the ear forward to the cheek's
+    edge (the lenses are on the hidden face)."""
+    if view == 'three_back':
+        _near_arm(p, f, L, g, thin)
+        return
     colr = tuple(g.get('colr', (30, 28, 30)))
     half, ew = L['ecx'], L['ew']
     lw = min(g['rim_w'], 0.17) * ew * FA.H
@@ -354,6 +360,12 @@ def glasses(p, f, L, g):
             pts = f.pts([(mx + rx * sg(math.cos(a)), my + ry * sg(math.sin(a))) for a in np.linspace(0, 2 * math.pi, 40)[:-1]])
         else:
             pts = curve(f.pts(box), 3)
+        if thin:
+            p.line(pts + pts[:1], colr, thin)
+            xo = x1 if sgn > 0 else x0
+            ya = y0 + (y1 - y0) * 0.28
+            p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), colr, thin * 0.85)
+            continue
         if g.get('half'):                                  # half-rim frames (Jensen Huang, 3 Dec): a solid bar
             n = len(pts)                                   # along the top, the lens's lower edge a fine clear line
             upper = [q for q in pts if q[1] <= f.pts([(0.0, (y0 + y1) / 2)])[0][1]]
@@ -369,8 +381,35 @@ def glasses(p, f, L, g):
         p.line(f.pts([(xo, ya), (sgn * (L['fw'] * 0.5 + 0.012), ya + 0.01)]), colr, lw * 0.7)
     yb = y0 + (y1 - y0) * 0.3
     br = open_curve(f.pts([(-xi, yb), (0.0, yb - 0.012), (xi, yb)]), 3)
+    if thin:
+        p.line(br, colr, thin * 0.92)
+        return
     p.line(br, INK, lw * 0.8 + 2.0)
     p.line(br, colr, lw * 0.8)
+
+
+def _near_arm(p, f, L, g, thin=None):
+    """Three-quarter behind: the glasses' arm on the near side, from over the ear forward to where the cheek turns
+    out of sight (held on its edge), the only part of the glasses seen."""
+    colr = tuple(g.get('colr', (30, 28, 30)))
+    ew = L['ew']
+    y0 = max(L['eye_y'] + g['top'] * ew, L['brow_y'] - 0.02)
+    y1 = L['eye_y'] + min(g['bot'], 1.0) * ew
+    ya = y0 + (y1 - y0) * 0.28
+    lo, hi = f.visible(ya)
+    for sgn in (-1, 1):
+        ear = sgn * (L['fw'] * 0.5 + 0.03)
+        ps = f.psi(ear, ya)
+        if not any(lo <= q <= hi for q in (ps, ps - 360, ps + 360)):
+            continue
+        xo = sgn * (L['ecx'] + g['cx'] * ew + g['w'] * ew / 2)
+        pts = f.pts([(xo + (ear - xo) * k / 6, ya + 0.01 * k / 6) for k in range(7)])
+        if thin:
+            p.line(pts, colr, thin * 0.85)
+        else:
+            lw = min(g['rim_w'], 0.17) * ew * FA.H
+            p.line(pts, INK, lw * 0.7 + 2.0)
+            p.line(pts, colr, lw * 0.7)
 
 
 # ---------------------------------------------------------------------------------------------- age lines

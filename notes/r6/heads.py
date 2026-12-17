@@ -11,7 +11,11 @@ YAWS = (0, 45, 90, 135, 180)
 FONT = '/home/user/Animation-/source/fonts/DejaVuSans-Bold.ttf'
 
 def cast(film):
-    c = P.install(dict(P.load(film))); B.SS = 1; return c
+    c = P.install(dict(P.load(film))); B.SS = 1
+    if os.environ.get('R6') is not None:          # R6=1: the new turned heads forced on (R6=0: off) for a finished film's people
+        for sp in c.values():
+            sp['turned_r6'] = os.environ['R6'] == '1'
+    return c
 
 def tile(sp, yaw, s, neck=1100):
     im = Image.new('RGBA', (1080, 1920), PAPER + (255,))

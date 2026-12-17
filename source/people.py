@@ -268,6 +268,12 @@ BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
 # (solid_seat._knee_cloth: no V behind the knee, no dent at the thigh's end, no notch on the shin); every film with a
 # cast before then keeps its legs as drawn (no approved picture moves)
 BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
+# R6 (Sam's Y, 17 Dec: "Coplifting takes the new turned heads, finished films keep their look"): the turned heads
+# fixed in the shared drawing (the back collar at the chin, the hair round the head and at the nape, one glasses
+# drawing with arms, the far edge's hair, pale hair inked, the side-on lips, beard and bob); every film cast before
+# keeps its drawing (notes/r6-turned-heads.md)
+BEFORE_TURNED_R6 = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'huang',
+                    'huangderful', 'milburn', 'patriots5', 'protest-tiers')
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1075,7 +1081,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'turned_r6')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1095,6 +1101,8 @@ def new_film_flags(film):
         out['arm_depth'] = True
     if film not in BEFORE_KNEE_CLOTH:
         out['knee_cloth'] = True
+    if film not in BEFORE_TURNED_R6:
+        out['turned_r6'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
     out['hair_solid'] = True

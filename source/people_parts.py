@@ -1022,6 +1022,17 @@ def _glasses(p, f, L, col, thick=False):
 
 
 
+def glasses_turned(p, f, L, col, view):
+    """R6 (Sam's Y, 17 Dec; fault 1: turned, the thin glasses lost their arms, side on the lens shrank to a dot in
+    front of the eye): the famous heads' one glasses drawing (facehouse_c.glasses: each lens's outline carried round
+    the head, the bridge, an arm from each lens to the ear; from three-quarter behind the near arm alone) with this
+    kit's own thin frame in its colour: the same lenses as the front's (_glasses), measured in eye widths."""
+    import facehouse as FC
+    w, h = L['ew'] * 0.78, L['eh'] * 1.15
+    g = dict(colr=tuple(col), cx=0.0, w=2 * w / L['ew'], top=(0.004 - h) / L['ew'], bot=(0.004 + h) / L['ew'],
+             round=0.45, rim_w=0.1)
+    FC.glasses(p, f, L, g, thin=2.6, view=view)
+
 # ------------------------------------------------------------------- Milburn (17 Nov): two tops, kit extras for any film
 def flowers_torso(img, p, sp, t):
     """A woollen jumper's knitted flowers: small five-petal flowers in a loose grid down the front (or back)."""

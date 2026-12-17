@@ -109,3 +109,34 @@ Next: build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec):
 2. Y/N: Coplifting takes the new turned heads too (my pick Y: not finished; its walk-out shows the robber turned).
    Finished films keep their look either way.
 3. Y/N: include the small side-on fixes (point 6, about 0.8%) (my pick Y).
+
+## Build chat 1 (17 Dec, session_01J1JB7ZA7LXrDXp7mXvuLcM, Opus high): DONE
+- Learned first: 12 photos traced and measured, notes/learn/back-head/README.md (refs/ and their licences). The back
+  collar sits at the chin (0.94-1.04 of crown to chin; the front's 1.13-1.16); the hair's foot from behind curves,
+  lowest at the nape, tucking in to the neck; a balding band runs from the ear's top to the nape; strands fan from
+  the crown.
+- Built (on for new films and Coplifting: people.NEW_FILM_KEYS 'turned_r6'; every film in people.BEFORE_TURNED_R6
+  keeps its drawing, checked by each test drawing the old way too):
+  1. Back collar at the chin (faults 3, 4): views.BACK_COLLAR_Y, views.back_rise (the cloth up the neck's foot, the
+     neck's outline unchanged), the suit's shirt and jacket collars, the polo band, the hoodie's hood, the zip top and
+     the scarf from behind; turnhead.neck_over stops at it.
+  2. One glasses drawing (fault 1): people_parts.glasses_turned -> facehouse.glasses (thin=, view=): lenses carried
+     round, the bridge, arms to the ears; three-quarter behind the near arm alone (facehouse_c._near_arm). The front
+     view is unchanged.
+  3. The far edge keeps its hair (fault 2): turnhead.temple_row (from behind the hair reaches down the temple).
+  4. Pale hair inked (fault 6): turnhead.SAME_TOL 3, and hair already drawn in this head counts as hair
+     (turnhead.PRIOR), so a layered cut (Huw) gets no line between its layers.
+  5. Hair turned (fault 5): turnhead.nape_row (NAPE_CURVE: the measured tuck), turnhead.BAND (a bald band where the
+     photos put it), turnhead.strands_round (locks on the hair's surface, lighter on dark hair).
+  6. Side on (fault 7): the lips' arch flatter (turnhead.SIDE_FLAT), the chin's corner rounded (CHIN_ROUND: the full
+     beard no longer ends in a point). Not done: Mei's temple hook (her house hair route, a finished film: left for
+     the check chat to find); the bob over the eye (juror 2, Whitcombe) needs nothing for new films: a new film's bob is
+     the solid bob (bob3d), which has no such fault.
+- Kit tests (kittests_turned.py; each passes new and fails the old drawing): back_head_ends_at_nape,
+  glasses_arms_turned, far_edge_keeps_hair, pale_hair_inked, turned_hair_has_strands. Kept green: back_neck_flares,
+  focus_front_heads, drawn_angle_every_film. turned_heads_for_anyone was already red before this chat (the same crash:
+  'The driver (side)' on the retired stand-in head; marked known, left too long) and is unchanged by this work.
+- Sheet sent to Sam: notes/r6/r6-before-after.jpg (notes/r6/beforeafter.py). heads.py takes R6=1 / R6=0 to force the
+  new or old drawing for a finished film's people.
+- Next: chat 2 (Opus medium): the check (point 7): the whole cast set in five views close up and at phone size,
+  critique pack (rule 89), Mei's hook; then Sam's look.

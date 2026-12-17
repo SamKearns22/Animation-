@@ -1,0 +1,203 @@
+"""kittests_turned: R6, the turned heads (Sam's "Y to all", 17 Dec; notes/r6-turned-heads.md; measured from photos,
+notes/learn/back-head). Each test draws the same people with the new turned heads (sp 'turned_r6', on for new films
+and Coplifting) and with the old (finished films keep it): the new must pass, the old must fail (the fault seen).
+
+MAP
+  back_head_ends_at_nape() from behind the neck is the photos' length (back collar at the chin): crop, bald, bob
+  glasses_arms_turned() .. glasses turned three-quarter and side on reach from the lens to the ear
+  far_edge_keeps_hair() .. three-quarter behind, the far edge above the brow is hair, not a strip of face
+  pale_hair_inked() ...... white hair keeps its ink line on pale paper, from the side and behind
+  turned_hair_has_strands() side on and behind the hair shows strands, and its foot behind is no level cut
+"""
+import numpy as np
+
+from kittests import test
+
+PAPER = (232, 228, 222)
+S = 1.8                                  # the head close up (notes/r6/heads.py's scale)
+C = 1.42 * 172 * S                       # crown to chin, pixels
+
+
+def _cast(film):
+    import people as P
+    import people_parts as PP
+    c = P.install(dict(P.load(film)))
+    PP.B.SS = 1
+    return c
+
+
+def _draw(sp, yaw, new):
+    """sp drawn standing at yaw, the neck at y 1100, with the new turned heads on or off -> RGB array."""
+    from PIL import Image
+    import people_parts as PP
+    B, V = PP.B, PP.V
+    from satire_style import install_circle_hands
+    install_circle_hands(B)
+    sp = dict(sp, turned_r6=new)
+    im = Image.new('RGBA', (1080, 1920), PAPER + (255,))
+    V.person(im, B.Cam(1.0, 540, 960), 540, 1100, S, sp, 0.0, yaw, V.standing(sp))
+    return np.asarray(im.convert('RGB')).astype(int), sp
+
+
+def _near(a, col, tol):
+    return np.all(np.abs(a - np.array(col[:3])) <= tol, axis=2)
+
+
+def _skin_runs(a, sp, x=540):
+    col = a[:, x]
+    skin = np.all(np.abs(col - np.array(sp['skin'][:3])) <= 30, axis=1)
+    runs, y = [], 700
+    while y < 1300:
+        if skin[y]:
+            y0 = y
+            while y < 1300 and skin[y]:
+                y += 1
+            if y - y0 >= 5:
+                runs.append((y0, y))
+        y += 1
+    return runs
+
+
+def _collar_below_chin(sp, new):
+    """(back collar, front collar) below the chin, shares of crown to chin: the chin is where the front's neck
+    begins (its last skin run down the middle), each collar where the last skin run ends, front and behind."""
+    a, sp2 = _draw(sp, 0, new)
+    front = _skin_runs(a, sp2)[-1]
+    b, _ = _draw(sp, 180, new)
+    back = _skin_runs(b, sp2)[-1]
+    chin = front[0]
+    return (back[1] - chin) / C, (front[1] - chin) / C
+
+
+COLLAR_NEAR = 0.06   # photos (notes/learn/back-head): the back collar 0.94-1.04 of crown to chin: within 0.06 of the chin
+
+
+@test
+def back_head_ends_at_nape():
+    """R6 faults 3 and 4 (the long neck from behind, given twice: 19 Nov and The Patriot 5 chat 9; the bald band like
+    a blindfold over a bare band of neck): from behind the clothes' back collar sits at the chin's height, within
+    COLLAR_NEAR of the head (the photos: 0.94-1.04 of crown to chin), so the neck seen from behind is the photos'
+    length, for a crop (Coplifting's officer 1), a bald man (Blessed's inmate 2) and a bob (Blessed's juror 2); the
+    old drawing's back collar sat as low as the front's (over 0.08 below the chin)."""
+    out, ok = [], True
+    for film, who in (('coplifting', 'officer1'), ('blessed', 'inmate2'), ('blessed', 'juror2')):
+        sp = _cast(film)[who]
+        new, front = _collar_below_chin(sp, True)
+        old, _ = _collar_below_chin(sp, False)
+        ok &= abs(new) <= COLLAR_NEAR < 0.08 < old
+        out.append(f'{who} {new:+.2f} (old {old:+.2f}, front {front:+.2f})')
+    return ok, 'back collar below the chin / head: ' + ', '.join(out)
+
+
+@test
+def glasses_arms_turned():
+    """R6 fault 1: turned three-quarter and side on, an invented person's glasses reach from the lens back to the ear
+    (the famous heads' drawing): the frame's pixels span at least 0.2 of the head's height across; the old drawing
+    (two ovals and a bridge, side on a dot in front of the eye) spans under that side on."""
+    sp = _cast('blessed')['juror8']
+    mark = (255, 0, 255)
+    sp = dict(sp, kit_face=dict(sp['kit_face'], glasses=mark))
+    out, ok = [], True
+    for yaw in (45, 90):
+        span = {}
+        for new in (True, False):
+            a, _ = _draw(sp, yaw, new)
+            xs = np.nonzero(_near(a, mark, 40))[1]
+            span[new] = (xs.max() - xs.min()) / C if len(xs) else 0.0
+        ok &= span[True] >= 0.2 and (yaw != 90 or span[False] < 0.2)
+        out.append(f'{yaw} deg {span[True]:.2f} (old {span[False]:.2f})')
+    return ok, 'glasses across / head: ' + ', '.join(out)
+
+
+FAR_BAND = 0.28     # the rows from the crown down this share of the head: above the temple's hairline
+
+
+def _far_skin(sp, new):
+    """Three-quarter behind: of the rows from the crown down FAR_BAND of the head, the share whose far (right) edge
+    has skin just inside its ink."""
+    a, sp = _draw(sp, 135, new)
+    paper = np.all(np.abs(a - np.array(PAPER)) <= 3, axis=2)
+    rows = np.nonzero(~paper[:, 300:780].all(axis=1))[0]
+    crown = int(rows.min())
+    bad = n = 0
+    for y in range(crown + 6, int(crown + FAR_BAND * C)):
+        xs = np.nonzero(~paper[y, 300:780])[0]
+        if not len(xs):
+            continue
+        x = 300 + int(xs.max())
+        n += 1
+        bad += int(np.any(np.all(np.abs(a[y, x - 9:x - 3] - np.array(sp['skin'][:3])) <= 24, axis=1)))
+    return bad / max(1, n)
+
+
+@test
+def far_edge_keeps_hair():
+    """R6 fault 2: three-quarter behind, the far edge from the crown down (FAR_BAND of the head) is hair: skin just
+    inside the ink in under 10% of its rows (the old drawing's sliver clean-up opened the hair away there: a strip
+    of face up to the crown) for Coplifting's officer 1 and Blessed's juror 8."""
+    out, ok = [], True
+    for film, who in (('coplifting', 'officer1'), ('blessed', 'juror8')):
+        sp = _cast(film)[who]
+        new, old = _far_skin(sp, True), _far_skin(sp, False)
+        ok &= new < 0.1 <= old
+        out.append(f'{who} {new:.2f} (old {old:.2f})')
+    return ok, 'far edge rows with skin: ' + ', '.join(out)
+
+
+def _bare_edge(sp, yaw, new):
+    """The share of the hair's edge pixels that touch the paper directly (no ink between)."""
+    import cv2
+    a, sp = _draw(sp, yaw, new)
+    hair = _near(a, sp['hair_c'], 2).astype(np.uint8)
+    paper = _near(a, PAPER, 1).astype(np.uint8)
+    edge = hair - cv2.erode(hair, np.ones((3, 3), np.uint8))
+    touch = edge & cv2.dilate(paper, np.ones((3, 3), np.uint8))
+    return touch.sum() / max(1, edge.sum())
+
+
+@test
+def pale_hair_inked():
+    """R6 fault 6: white hair (Huang-derful's Barlow) keeps its ink line against pale paper side on and from behind:
+    under 5% of the hair's edge touches the paper bare (the old 'same hair' test took paper within 14 of the hair's
+    colour for more hair and left the line off)."""
+    sp = _cast('huangderful')['barlow']
+    out, ok = [], True
+    for yaw in (90, 180):
+        new, old = _bare_edge(sp, yaw, True), _bare_edge(sp, yaw, False)
+        ok &= new < 0.05 <= old
+        out.append(f'{yaw} deg {new:.2f} (old {old:.2f})')
+    return ok, 'white hair edge bare on paper: ' + ', '.join(out)
+
+
+def _hair_marks(sp, yaw, new):
+    """(strand pixels per 1000 of the hair, the foot's spread over the middle 60% of the hair's width as a share of
+    the head, the share of those columns whose foot is within 3 pixels of the lowest: 1 a level cut)."""
+    import turnhead as TH
+    a, sp = _draw(sp, yaw, new)
+    hc = sp['hair_c']
+    hair = _near(a, hc, 4)
+    strand = _near(a, TH.strand_colour(hc), 30) & ~hair
+    box = np.nonzero(hair)
+    y0, y1, x0, x1 = box[0].min(), box[0].max(), box[1].min(), box[1].max()
+    per = 1000.0 * strand[y0:y1, x0:x1].sum() / max(1, hair.sum())
+    feet = np.array([np.nonzero(hair[:, x])[0].max() for x in range(int(x0 + 0.2 * (x1 - x0)), int(x1 - 0.2 * (x1 - x0)))
+                     if hair[:, x].any()])
+    return per, (feet.max() - feet.min()) / C, float(np.mean(feet >= feet.max() - 3))
+
+
+@test
+def turned_hair_has_strands():
+    """R6 fault 5: from the side and behind the hair shows strands (at least 4 strand pixels per 1000 of the hair, in
+    the strand shade: lighter on dark hair, Coplifting's officer 2's black hair; darker on fair) and from behind its
+    foot is no level cut: across the middle 60% it rises at least 0.025 of the head and under 0.7 of it lies at the
+    lowest row (the photos' tuck to the nape). The old drawing's foot: level (0.9 or more at the lowest row)."""
+    out, ok = [], True
+    cast = _cast('coplifting')
+    for who in ('officer1', 'officer2', 'robber'):
+        sp = cast[who]
+        s90, _, _ = _hair_marks(sp, 90, True)
+        s180, rise, flat = _hair_marks(sp, 180, True)
+        _, orise, oflat = _hair_marks(sp, 180, False)
+        ok &= s90 >= 4 and s180 >= 4 and rise >= 0.025 and flat < 0.7 and oflat >= 0.9
+        out.append(f'{who}: strands {s90:.0f}/{s180:.0f} per 1000, foot rise {rise:.3f} level {flat:.2f} (old {orise:.3f}, {oflat:.2f})')
+    return ok, '; '.join(out)

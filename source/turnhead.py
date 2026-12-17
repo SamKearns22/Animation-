@@ -37,6 +37,10 @@ import cv2
 from ink import INK, curve, open_curve, oval
 
 LAST_TIPPED = [None]                        # the last tipped head drawn (views hands it to the hats)
+PRIOR = [None]                              # R6: this head's hair drawn so far (full-frame mask): hair meeting it is one mass
+NEW = [False]                               # R6 (Sam's Y, 17 Dec): this head is a new film's (sp 'turned_r6'): the hair
+#                                             tucked in to the nape, kept to the far edge, strands round the head, pale
+#                                             hair inked (draw() sets it per head; finished films keep their drawing)
 H = 172.0                                   # patriots4's face height in person units (top of forehead to chin)
 NECK = {'three': (-24, 40), 'side': (-26, 24), 'three_back': (-32, 32), 'back': (-32, 32)}   # views.torso_view's neck at its top
 
@@ -391,7 +395,14 @@ def silhouette(f, step=0.01):
     bot = [(far[-1][0] + (near[-1][0] - far[-1][0]) * t, far[-1][1] + (near[-1][1] - far[-1][1]) * t, f.v1, 'bottom')
            for t in np.linspace(0, 1, 12)[1:-1]]
     sil = far + bot + near[::-1]
-    return _smoothed(sil, f) if f.three else sil
+    if f.three:
+        return _smoothed(sil, f)
+    if NEW[0] and 60 <= abs(math.degrees(f.th)) <= 120:   # R6 (fault 7): side on, the flat bottom row met the chin in
+        return _smoothed(sil, f, CHIN_ROUND)              # a hard corner (a full beard ended in a point under the jaw)
+    return sil
+
+
+CHIN_ROUND = 0.03       # R6: the side-on outline smoothed this much (face heights): the chin's corner rounds
 
 
 TIP_PIVOT = (0.85, -0.15)   # (v, z) the tipped head turns about: behind and below the ear, the top of the neck
@@ -695,6 +706,92 @@ DOME_F = (0.0, 0.064, 0.15, 0.23, 0.32, 0.40, 0.49, 0.57)
 DOME_K = (0.55, 0.62, 0.71, 0.83, 0.89, 0.92, 0.96, 1.0)
 
 
+# R6 (notes/learn/back-head: 12 photos, men and women, crop, balding, bob, long, from behind, three-quarter behind
+# and side on). From behind the hair's foot is never a level cut with square corners: it is lowest at the middle of
+# the nape and rises in a curve to behind the ears (by 0.06-0.10 of the head's height in the photos), so the hair
+# tucks IN towards the neck (its foot 0.55-0.65 of the head's widest), the way the skull narrows into it. The
+# sides over the ears keep 'hair_low'; the back's middle keeps 'nape'. NAPE_CURVE shapes the rise between.
+NAPE_CURVE = 2.2
+SAME_TOL = 3        # R6 (fault 6): ink is left off only where the hair meets this SAME colour (a fall drawn behind
+#                     it, drawn exactly in it); the old 14 took pale paper or snow for white hair and left it unlined
+
+
+def nape_row(prof, ap):
+    """R6: the lowest row of hair at ap degrees from the face: 'hair_low' to 90, curving down to 'nape' at 180."""
+    low, nape = prof.get('hair_low', 0.36), prof.get('nape', 0.64)
+    if ap <= 90:
+        return low
+    t = (ap - 90) / 90.0
+    return low + (nape - low) * (1 - (1 - t) ** NAPE_CURVE)
+
+
+def temple_row(prof, ap, f):
+    """R6 (fault 2): seen from behind, the hair over the temple reaches the far edge: the front skip (no hair below
+    the forehead's line, -0.2, nearer the face than 'hair_front') eases down to 'hair_low' at the temple, so the far
+    edge above the brow is hair, not a strip of skin up to the crown. Looking from the front it is as before."""
+    yaw = abs((math.degrees(f.th) + 180) % 360 - 180)
+    if yaw < 100:
+        return -0.2
+    hf = prof.get('hair_front', 84)
+    k = min(1.0, max(0.0, (ap - 50) / max(hf - 50, 1)))
+    return -0.2 + (min(prof.get('hair_low', 0.36), 0.1) + 0.2) * k
+
+
+BAND = (0.3, 0.24, 0.6, 0.72, 0.02)   # R6: a bald band's top at the temples, top behind, foot over the ears, foot behind
+STRANDS = 11        # R6 (fault 5): strand lines on the hair's own surface, from the crown down round the skull to the
+#                     nape and back from the temples, so they turn with the head; a shade darker on fair hair, lighter
+#                     on dark (dark strands on black hair did not show)
+
+
+def strand_colour(colour):
+    lum = 0.3 * colour[0] + 0.59 * colour[1] + 0.11 * colour[2]
+    if lum < 80:
+        return tuple(int(min(255, c + 40 + 0.25 * (255 - c) * 0.3)) for c in colour[:3])
+    return tuple(int(c * 0.72) for c in colour[:3])
+
+
+def strands_round(pen, f, prof, colour, seed=7, lw=1.4):
+    """R6: the hair's strands as curves ON the hair (hair_point), so every view shows the same strands turned:
+    from the crown's whorl fanning down to the nape (the back's middle), and from the temples back and down over the
+    sides. Only the parts on the visible arc are drawn; the caller clips them to the hair's shape."""
+    rng = np.random.default_rng(seed)
+    col = strand_colour(colour)
+    top = max(f.v0, prof.get('hair_top', -9.0)) + 0.04
+    paths = []
+    for k in range(STRANDS):                       # the crown's fan
+        d = (k + 0.5) / STRANDS * 2 - 1
+        end = 180 + d * 100 + rng.uniform(-6, 6)
+        start = 180 + d * 18
+        v0 = max(top, -0.36 + 0.06 * abs(d))
+        ap_end = abs((end + 180) % 360 - 180)
+        v1 = nape_row(prof, ap_end) - 0.04
+        t0 = rng.uniform(0.08, 0.42)               # each a lock: part of the way down, never crown to nape (a
+        t1 = min(1.0, t0 + rng.uniform(0.3, 0.55))  # full set of meridians read as a melon's stripes)
+        paths.append([(start + (end - start) * math.sin(math.pi / 2 * t), v0 + (v1 - v0) * t)
+                      for t in np.linspace(t0, t1, 10)])
+    for sg in (-1, 1):                             # back from the temples over the sides
+        for k in range(3):
+            a0, a1 = sg * (62 + 10 * k), sg * (124 + 14 * k)
+            v0 = max(top, -0.22 + 0.06 * k)
+            v1 = min(prof.get('hair_low', 0.36), 0.3) + 0.05 * k
+            t0 = rng.uniform(0.0, 0.25)
+            t1 = min(1.0, t0 + rng.uniform(0.45, 0.7))
+            paths.append([(a0 + (a1 - a0) * t, v0 + (v1 - v0) * t ** 1.3) for t in np.linspace(t0, t1, 10)])
+    for path in paths:
+        run = []
+        for psi, v in path:
+            lo, hi = f.visible(v)
+            seen = any(lo + 4 <= q <= hi - 4 for q in (psi, psi - 360, psi + 360))
+            if seen and v >= hair_top(prof, abs((psi + 180) % 360 - 180), psi):
+                run.append(hair_point(f, prof, psi, v))
+            elif run:
+                if len(run) > 2:
+                    pen.line(open_curve(run, 2), col, lw)
+                run = []
+        if len(run) > 2:
+            pen.line(open_curve(run, 2), col, lw)
+
+
 def hair(img, p, f, fronts, colour, prof, lw=2.4):
     """The hair as one mass: the person's own front hair shapes (carried round by f) and the back of the head
     (sampled over the rings behind the front hair, down to the nape), filled and inked round as one shape (no line
@@ -703,6 +800,12 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
     cam = base.cam
     W, Hh = img.size
     pts = []
+    if NEW[0] and prof.get('hair_top') is not None:   # R6 (fault 3): a bald man's band of hair, measured (05, 04 and
+        prof = dict(prof, hair_top=min(prof['hair_top'], BAND[0]),   # references/huangderful/hair-back/01): its top
+                    hair_top_back=min(prof.get('hair_top_back', prof['hair_top']), BAND[1]),   # level with the
+                    hair_low=min(prof.get('hair_low', 0.36), BAND[2]), nape=min(prof.get('nape', 0.64), BAND[3]),
+                    hair_ragged=max(prof.get('hair_ragged', 0.0), BAND[4]))   # a broken top edge: stubble, not a strap
+        #   ear's top, rising a little behind, its foot at the nape: a low band (0.4 to 0.86) read as a blindfold
     shell = prof.get('shell')                      # the front's own hair outline [(v, half width)]: the turned mass
     vref = prof.get('shell_ref', -0.25)            # takes its height and width from it (Brexit chat 2, Sam's n2:
     v_start = min(f.v0, shell[0][0]) if shell else f.v0   # "not the same person and haircut" as the front)
@@ -713,9 +816,14 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
         bottom_side = prof.get('hair_low', 0.36)
         for psi in np.arange(lo, hi + 1e-9, 1.5):
             ap = abs((psi + 180) % 360 - 180)
-            vb = bottom_side if ap < 100 else bottom_side + (prof.get('nape', 0.64) - bottom_side) * min(1, (ap - 100) / 30)
-            if v > vb or (ap < prof.get('hair_front', 84) and v > -0.2):
-                continue
+            if NEW[0]:
+                vb = nape_row(prof, ap)
+                if v > vb or (ap < prof.get('hair_front', 84) and v > temple_row(prof, ap, f)):
+                    continue
+            else:
+                vb = bottom_side if ap < 100 else bottom_side + (prof.get('nape', 0.64) - bottom_side) * min(1, (ap - 100) / 30)
+                if v > vb or (ap < prof.get('hair_front', 84) and v > -0.2):
+                    continue
             if v < hair_top(prof, ap, psi):        # a bald pate: hair only in a band round the sides and back
                 continue
             pts.append(cam.P(*hair_point(f, prof, psi, v)))
@@ -753,10 +861,17 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
         k = max(3, len(c) // 60)
         c = np.array([c[np.arange(i - k, i + k + 1) % len(c)].mean(0) for i in range(len(c))])[::2]
         q = [(x + x0, y + y0) for x, y in c]
-        on = _on_same_hair(img, m, x0, y0, q, colour)      # sampled before the fill covers it
+        on = _on_same_hair(img, m, x0, y0, q, colour, tol=SAME_TOL if NEW[0] else 14,   # sampled before the fill
+                           prior=PRIOR[0] if NEW[0] else None)
         d.polygon(q, fill=colour)
         for run in _runs(q, [not k for k in on]):
             d.line(run, fill=INK, width=base.w(lw), joint='curve')
+    if NEW[0]:
+        if PRIOR[0] is None or PRIOR[0].shape != (Hh, W):
+            PRIOR[0] = np.zeros((Hh, W), bool)
+        PRIOR[0][y0:y0 + m.shape[0], x0:x0 + m.shape[1]] |= m > 0
+    if NEW[0] and prof.get('strands', True) and lw:
+        clipped(img, p, (m, x0, y0), lambda pen: strands_round(pen, f, prof, colour))
     return m, x0, y0
 
 
@@ -775,10 +890,11 @@ def poly_on_hair(img, p, pts, colour, lw=2.2):
         d.line(run, fill=INK, width=base.w(lw), joint='curve')
 
 
-def _on_same_hair(img, m, x0, y0, q, colour, r=4, tol=14):
+def _on_same_hair(img, m, x0, y0, q, colour, r=4, tol=14, prior=None):
     """For each outline point, True when the dots just outside the top's shape are already this hair's own colour
     (a long fall drawn behind it): ink there is a line inside one part (onepart check; Huang-derful's Jing and Yan,
-    5 Dec). Outside = not in the mask m, within r dots."""
+    5 Dec). Outside = not in the mask m, within r dots. prior (R6): this head's hair drawn before (a clipped layer
+    under a top): hair too, whatever its shade."""
     a = np.asarray(img.convert('RGB')).astype(int)
     Hh, W = a.shape[:2]
     col = np.array(colour[:3])
@@ -795,7 +911,7 @@ def _on_same_hair(img, m, x0, y0, q, colour, r=4, tol=14):
                 if 0 <= my < m.shape[0] and 0 <= mx < m.shape[1] and m[my, mx]:
                     continue
                 tot += 1
-                same += int(np.abs(a[Y, X] - col).max() <= tol)
+                same += int(np.abs(a[Y, X] - col).max() <= tol or (prior is not None and prior[Y, X]))
         out.append(tot > 0 and same >= 0.6 * tot)
     return out
 
@@ -835,11 +951,11 @@ def clipped(img, p, mask, draw):
     img.alpha_composite(layer)
 
 
-def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0):
+def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0, v_end=None):
     """From behind, the neck is nearer than the jaw: its top drawn again over the head's lower half (up to the nape),
-    so only the near cheek shows beside it."""
+    so only the near cheek shows beside it. v_end: where it stops (R6: just above the back collar, at the chin)."""
     import views as V
-    y0, y1 = f.top + v_top * H, f.top + (f.v1 + 0.04) * H     # down past the head's lowest row
+    y0, y1 = f.top + v_top * H, f.top + ((f.v1 + 0.04) if v_end is None else v_end) * H   # past the head's lowest row
     hx = f.hx
     # chat 9: the body's own neck from behind (views.back_neck: thick, flaring into the shoulders), the same edge
     ys = [y0 + (y1 - y0) * k / 8 for k in range(9)]
@@ -953,6 +1069,8 @@ def draw(img, p, sp, t, view, hx, hy):
     P = PEOPLE[sp['who']]
     L, prof, widths = P.build(sp)
     SEEN.append((P.who, view))
+    NEW[0] = bool(sp.get('turned_r6'))                       # R6: a new film's head (the hair's fixes)
+    PRIOR[0] = None
     f = TurnFace(hx, hy, YAW.get(view, 0), L, prof, widths, sp.get('down', 0.0) - sp.get('down_tip', 0.0),
                  sp.get('turn', 0.0), sp.get('pitch3d'))
     sp['_tf'] = f                                             # what is worn on the head (a hat) rides this frame
@@ -967,7 +1085,8 @@ def draw(img, p, sp, t, view, hx, hy):
         inside(img, p, head, lambda pen: P.face(pen, f, L, sp))
     outline(p, f, view, skin, fill=False)
     if view in ('three_back', 'back') and not sp.get('nape_in_head'):   # lying (lying_flat): its own neck bends up
-        neck_over(p, f, view, sp.get('neck_c', skin), nw=sp.get('neck_w', 1.0))                 # from the collar; drawn again over a tipped head it was a
+        neck_over(p, f, view, sp.get('neck_c', skin), nw=sp.get('neck_w', 1.0),
+                  v_end=0.99 if sp.get('turned_r6') else None)   # R6: the back collar rises to the chin                 # from the collar; drawn again over a tipped head it was a
         #                                               square block, a blindfold with his hair band (Sam, 11 Nov, 18)
     if P.over:
         P.over(img, p, f, L, sp, view)
@@ -990,6 +1109,7 @@ def draw(img, p, sp, t, view, hx, hy):
         ear(p, f, skin)                                       # drawn on top of the hair)
         if view == 'back':                                    # straight from behind: both ears
             ear(p, f, skin, deg=91)
+    NEW[0] = False                                            # R6: only this head
     return fx
 
 
@@ -1121,7 +1241,13 @@ def mouth_frame(f, L, corners=0.0):
     ears); on the narrow turned mouth the lift alone made a steep wedge that read as a pout (acting chat 3)."""
     Lm = dict(L, mw=min(L['mw'], TURN_MW) * (1 + SMILE_WIDEN * max(0.0, min(1.8, corners))), turned=True,
               mw_full=L['mw'])   # the measured width, for an OPEN grin (Huang chat 6: the cap is for closed lips)
-    return Arch(f, Lm['mw'] / 2), Lm           # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
+    depth = ARCH
+    if NEW[0]:                                 # R6 (fault 7): side on, the full arch set the near corner so far back
+        depth *= 1 - SIDE_FLAT * math.sin(f.th) ** 4   # that the closed lips opened into a beak at the profile
+    return Arch(f, Lm['mw'] / 2, depth), Lm    # turned: faces.lips draws corners DOWN as an arch (acting chat 8)
+
+
+SIDE_FLAT = 0.6                  # R6: the lips' arch this much flatter side on (none at three-quarter: 0.06 of it)
 
 
 def grin_frame(f, L):
