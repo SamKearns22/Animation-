@@ -292,7 +292,7 @@ def gait(sp, t, kind='walk', stride=None, steps_per_s=None):
     return j
 
 
-def front_walk(sp, dist, speed_ms, sps=1.7, kind='walk', sway_m=0.022, bob_m=0.011):
+def front_walk(sp, dist, speed_ms, sps=1.7, kind='walk', sway_m=0.022, bob_m=0.011, heading=0.0):
     """A walk seen from the front, someone coming towards (or across) the lens (Vetoed, 17 Dec: the aide's walk-in
     'looks ridiculous', gliding at us stiff: a brisk 2.6-step cadence on a 0.6 m/s path, so the legs scissored wide
     and the feet skated; nothing moved but the legs). What a front view needs (notes/learn/front-walk/README.md):
@@ -303,6 +303,9 @@ def front_walk(sp, dist, speed_ms, sps=1.7, kind='walk', sway_m=0.022, bob_m=0.0
       3. the weight shift: the body over the standing foot, `sway_m` each side, peaking as the other foot passes;
          the hip drops on the free leg's side and the shoulders tilt the other way; the head stays level;
       4. a narrow track: the feet land nearly in line, never astride.
+    heading: degrees between where the body faces and where it travels (facing minus travel, plan degrees), for
+    someone walking a little across while facing ahead (Sam, 17 Dec: a 25-degree turn drew the kit's full 45-degree
+    three-quarter, its weakest view): each foot's stride runs along the travel, so planted feet still never slide.
     Returns the gait pose with j['_sway'] in person units (+ = the body's x+): the CALLER shifts the whole person
     across by it (shocking.py / huangderful's way); the feet here are already moved back by it, so they stay put."""
     step = speed_ms / sps
@@ -318,7 +321,8 @@ def front_walk(sp, dist, speed_ms, sps=1.7, kind='walk', sway_m=0.022, bob_m=0.0
     j['bob'] = j['bob'] + b
     for side, sg in (('L', -1), ('R', 1)):
         fx, fy, fz = j['foot' + side]
-        j['foot' + side] = (sg * 42 - sw, fy - b, fz)            # a narrow track (not astride); held on the floor
+        dx = fz * math.tan(math.radians(heading))                 # the stride along the travel, not the facing
+        j['foot' + side] = (sg * 42 - sw + dx, fy - b, fz)       # a narrow track (not astride); held on the floor
     tilt = 7.0 * w                                              # units: the free side's hip drops, shoulders opposite
     for side, sg in (('L', -1), ('R', 1)):
         hx, hy, hz = j['hip' + side]
