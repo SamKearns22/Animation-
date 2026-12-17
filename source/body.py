@@ -820,6 +820,21 @@ def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
     p.line([(o, dpt + 10), (o, bottom)], jd, 2.2)
 
 
+def real_tie(sp):
+    """The shared kit's real shirt, tie and suit (Vetoed note 2, Sam 17 Dec: "Phenomenal work"; kit since 17 Dec):
+    a man in a suit with a tie, in a film after people.BEFORE_REAL_TIE (people.load stamps 'real_tie'), or anyone
+    whose tailoring sets tie_w. Earlier films keep their ties as drawn."""
+    return bool(sp.get('tie')) and sp.get('sex') != 'woman' and ('tie_w' in sp or bool(sp.get('real_tie')))
+
+
+def tie_sizes(sp):
+    """(tie width x, the shirt's V width x): a real tie is 2.0 (an 8.5 cm blade) in a V 1.6 wide unless the person's
+    tailoring says otherwise; the old kit's tie and V are 1.0. A woman's V never widens."""
+    if real_tie(sp):
+        return sp.get('tie_w', 2.0), sp.get('v_wide', 1.6)
+    return sp.get('tie_w', 1.0), (sp.get('v_wide', 1.0) if sp.get('sex') != 'woman' else 1.0)
+
+
 def _real_tie_front(p, sp, jc, sc, vw, tw, body):
     """Vetoed note 2 (Sam, 17 Dec: "If the tie isn't good, why did you deliver it?"): a shirt, tie and suit as a real
     one is, measured against photos (a four-in-hand under a point collar, a buttoned two-piece): the shirt collar
@@ -968,8 +983,8 @@ def plain_torso(img, p, sp, t):
         # real tie against the shoulders, and the shirt's V half a real one): a person's tailoring may set 'tie_w' (the
         # knot and blade widths, x) and 'v_wide' (the shirt's V and the lapels' inner edge, x; the lapels move out with
         # it). Both default 1.0, so every earlier person draws exactly as before.
-        tw, vw = sp.get('tie_w', 1.0), (sp.get('v_wide', 1.0) if sp.get('sex') != 'woman' else 1.0)
-        real = 'tie_w' in sp and sp.get('tie') and sp.get('sex') != 'woman'
+        real = real_tie(sp)                              # the shared kit's real tie (new films, and tie_w people)
+        tw, vw = tie_sizes(sp)
         if real:                                         # Vetoed note 2: knot, collar, tip behind the button
             lap_y = _real_tie_front(p, sp, jc, sc, vw, tw, body)(44 * vw) + 0.5
         else:
