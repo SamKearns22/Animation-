@@ -35,7 +35,7 @@ FILM = 'coplifting'
 NAME = FILM
 HAS = {'people', 'rooms', 'voices', 'props'}
 TITLE = ('COPLIFTING',)
-HOOK = ('Attending a shoplifting call out \U0001F6A8', {'until': 3.6})   # Sam's Hook Text, 17 Dec (his words)
+HOOK = ('Attending A Shoplifting Call Out \U0001F6A8', {'until': 3.6})   # Sam's Hook Text, 17 Dec (his words)
 
 # ---- where people stand, on the shop's ONE plan (metres; story/coplifting-places.txt): the counters' front is at
 # depth 5.9, the till at x 0.45-0.8, the back counter at 7.75, the fridge on the right wall (x 1.75 to 2.4, depth
