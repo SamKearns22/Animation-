@@ -268,6 +268,12 @@ BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
 # (solid_seat._knee_cloth: no V behind the knee, no dent at the thigh's end, no notch on the shin); every film with a
 # cast before then keeps its legs as drawn (no approved picture moves)
 BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
+# Armpit line (Sam, 17 Dec, a new note: "too much open area" where the inner arm meets the shoulder; the arm analysis,
+# notes/arm-analysis.md): a new film's arm line starts at the armpit and runs up as the sleeve's seam (limbs.ARMHOLE).
+# ARMHOLE_ON stays False until Sam's Y on the before/after sheet; then True and 'armhole' joins NEW_FILM_KEYS.
+# Every film with a cast before then keeps its arms as drawn.
+ARMHOLE_ON = False
+BEFORE_ARMHOLE = BEFORE_KNEE_CLOTH + ('coplifting',)
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1095,6 +1101,8 @@ def new_film_flags(film):
         out['arm_depth'] = True
     if film not in BEFORE_KNEE_CLOTH:
         out['knee_cloth'] = True
+    if ARMHOLE_ON and film not in BEFORE_ARMHOLE:
+        out['armhole'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
     out['hair_solid'] = True
