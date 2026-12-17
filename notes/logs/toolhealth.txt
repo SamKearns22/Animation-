@@ -1,17 +1,17 @@
-Tool health (17 Dec 08:52): 12 of 16 working
+Tool health (17 Dec 22:27): 14 of 16 working
 The handover: working.
 The cost watch: working.
 The model guard: working.
 The chain guard: working.
-The code finder: partly working – asked again now, 0 of 1 of last week's notes lead to the code that was fixed (e.g. "head turn at Tell us about it" was fixed in people_parts.py).
+The code finder: working.
 The finder reminder: working.
-The kit list search: partly working – 2 new builds have no row yet (e.g. source/coplifting_work.py for coplifting).
+The kit list search: partly working – 3 rows point at a file that is not there (catalogue: Axe chopping a desk (practice) - FAILED, Sam 17 Dec: notes/learn/veto).
 The film page: working.
 The job packs: working.
 Kit tests only when needed: working.
 The cost records: working.
 Saving to GitHub: working.
-The body check on finished films: partly working – 1 finished film first saved this week have no body check record (e.g. animations/acting-talking-strip.mp4).
+The body check on finished films: partly working – 1 finished film first saved this week have no body check record (e.g. animations/vetoed/moves-2-pistol.mp4).
 The cast check: working.
 Printout and picture limits: working.
-The plan gate: partly working – 1 plan got past it without the answers, e.g. Logged 13 Nov (Sam: log for now; not started). The one aim: .
+The plan gate: working.

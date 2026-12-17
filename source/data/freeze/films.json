@@ -571,5 +571,16 @@
   "saves": {
    "coplifting-rehearsal-grab.mp4": "3afc08d1"
   }
+ },
+ "vetoed": {
+  "module": "vetoed",
+  "videos": [
+   "vetoed-vertical.mp4"
+  ],
+  "saves": {
+   "vetoed-vertical.mp4": "41a13c321"
+  },
+  "save": "41a13c321",
+  "posted": "2026-12-17"
  }
 }
