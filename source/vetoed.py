@@ -127,6 +127,35 @@ def _cleaned():
 
 
 _cleaned()
+
+
+class _LineHead:
+    """Head acting on one line (rule 74; house style: talking heads tilt and nod on the voice, never a still talking
+    photo): headlife.HeadLife from Sam's cleaned take, level before the line and eased back to level over half a
+    second after it (HeadLife alone holds its last tilt to the end of the film)."""
+
+    def __init__(self, ln):
+        import numpy as np
+        import headlife as HL
+        import takes as TK
+        y = np.asarray(ln['_voice'], float)
+        n = TK.SR // HL.FPS
+        env = np.array([np.sqrt(np.mean(y[i * n:(i + 1) * n] ** 2)) for i in range(len(y) // n)])
+        self.life, self.t0, self.t1 = HL.HeadLife(env, ln['start']), ln['start'], ln['end']
+
+    def at_time(self, t):
+        if t < self.t0:
+            return 0.0, 0.0
+        if t <= self.t1:
+            return self.life.at_time(t)
+        roll, _ = self.life.at_time(self.t1)
+        u = min(1.0, (t - self.t1) / 0.5)
+        return roll * (1 - u * u * (3 - 2 * u)), 0.0
+
+
+HEAD_LIFE = {'aide': _LineHead(L[1]),
+             'trump': False}     # deliberate: Sam's agreed acting (beat sheet, 17 Dec, 2): "Vetoed. I vetoed it." is
+#                                  completely deadpan, "still, staring, only his mouth moves" -- no tilt, no nod
 # The lips (the usual way: words.py heard each take; words.track gives each word's mouth shapes inside its own time).
 # Fitted to where the voice is really loud (audiokit.pauses, SPEECH): speech-to-text put "Mr." over the quiet start
 # of the file (0.0-1.1 s) and heard Trump's "Vetoed" as "V -dode", so those words are set from the script.
@@ -151,6 +180,9 @@ def mouth(who, t):
     shape = mouths.at(TRACK[who], t)
     return 'rest' if shape == 'rest' else 'v:' + shape
 SHOT_CAST = {'door': ['aide'], 'desk': ['trump', 'aide']}
+PROP_SIZES = []                  # none at real size on purpose: the props are drawn bigger than life to read on a phone
+#                                  (PROP_K: gun 1.8x, bottle 1.5x, match 2.2x; Sam told, Lost/Added); the set is MidTerminal's
+SHOT_MARKS = {'door': ['aide'], 'desk': ['trump', 'aide']}   # who stands in each shot (rule 38's front-on check)
 LOOKS_AT = {'aide': 'trump', 'trump': 'aide'}     # Trump never looks away from the aide (brief rows 9, 13, 16)
 # The cameras (pos, look, focal). 'door' is MidTerminal's opening camera unchanged (brief row 3). 'desk' is straight on
 # at the Resolute desk (Sam, 17 Dec, 2). Board 2 (Sam, 17 Dec: "zoom into the Trump-Aide scene more ... we feel a bit
@@ -258,7 +290,7 @@ def trump_at(t):
 
 
 def aide_sp(t):
-    sp = dict(CAST['aide'], name='aide', mouth=mouth('aide', t))
+    sp = dict(CAST['aide'], name='aide', mouth=mouth('aide', t), head_life=HEAD_LIFE['aide'])
     s = shot_of(t)
     sp['look'] = 0.0 if s == 'door' else -0.8     # shot 2: eyes on Trump (our left), body square to us (Sam, 17 Dec)
     if s == 'desk' and t >= T['stand']:            # his eyes follow Trump out to the left and back (beat sheet)
@@ -269,6 +301,7 @@ def aide_sp(t):
 
 def trump_sp(t):
     return dict(CAST['trump'], look=0.8, crease=True, mouth=mouth('trump', t), name='trump')   # eyes on the aide
+#                                                   (no head_life: his deadpan line is still, HEAD_LIFE above)
 
 
 def _hold_paper(j, sp):
@@ -794,6 +827,14 @@ def floor_fire_item(t):
     return (0.0, min(q[0][2] for q in cells) - 0.05, draw)
 
 
+def _effect_flames(img):
+    """The fire's flames alone (the desk top and the rug use the same drawer), for the shape check (rule S7)."""
+    MV.flames(ImageDraw.Draw(img), 540, 1200, 300, 260, 32.0, 7, n=5, lw=2.0)
+
+
+EFFECTS = [('the desk and rug fire', 'flames', _effect_flames)]   # the muzzle flash is the kit pistol's own
+
+
 def flying_gun_item(t):
     """The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and out
     to our left, spinning, under gravity, and leaves the frame in about 0.3 s (cause and effect: the hand flings, the
@@ -896,6 +937,24 @@ def frame_image(t):
     return picture(t)
 
 
+def draw_order(t):
+    """Rule 57: back to front, as MS.render sorts by distance from the camera (the fire sits on the desk)."""
+    if t >= BLACK_AT:
+        return []
+    c = cam_for(t)
+    pos = {'aide': aide_at(t)[:2]} if shot_of(t) == 'desk' else {}
+    if shot_of(t) == 'desk':
+        pos['trump'] = trump_at(t)[1]
+        if t >= T['fire']:
+            pos['fire'] = MS.DESK
+    if not pos:
+        return ['background', 'aide']
+    return ['background'] + sorted(pos, key=lambda w: -math.dist((pos[w][0], 1.0, pos[w][1]), c.pos))
+
+
+frame_at = picture               # the seen-checks draw frames through this (closed mouths on turned faces)
+
+
 def still(t):
     """A still for Sam: the paper look on the whole frame (rule S7)."""
     import house_look
@@ -904,10 +963,14 @@ def still(t):
 
 def _frame_job(a):
     import humancheck as HC
-    t, path = a
-    B.SS = body.SS = 1
+    t, path, ss = a
+    B.SS = body.SS = ss
     HC.frame_begin()
-    still(t).save(path, quality=92)
+    im = picture(t).convert('RGB')
+    if ss != 1:                                     # the final: drawn at twice the size, then smoothed down (MidTerminal's)
+        im = im.resize((1080, 1920), Image.LANCZOS)
+    import house_look
+    house_look.for_sam(im).save(path, quality=95 if ss != 1 else 92)
     return t, HC.frame_end(t)                       # the body check, every person, every drawing
 
 
@@ -927,12 +990,14 @@ def voice_track(t0, t1):
     return out * min(1.0, 0.89 / max(1e-6, float(np.abs(out).max())))
 
 
-def clip(path, t0, t1):
+def clip(path, t0, t1, ss=1):
+    """A clip at 12 a second, 1080 x 1920. ss=1: the animatic (drawn at size); ss=2: the final (guides/satire.md
+    Render: drawn at twice the size and smoothed down, as MidTerminal's final, on this same set and style)."""
     import subprocess
     import tempfile
     from multiprocessing import Pool
     tmp = tempfile.mkdtemp(prefix='vetoed-clip-')
-    jobs = [(t0 + i / FPS, os.path.join(tmp, f'f{i:04d}.jpg')) for i in range(int(round((t1 - t0) * FPS)))]
+    jobs = [(t0 + i / FPS, os.path.join(tmp, f'f{i:04d}.jpg'), ss) for i in range(int(round((t1 - t0) * FPS)))]
     import humancheck as HC
     hc = HC.Writer(os.path.basename(path))
     with Pool(os.cpu_count() or 2) as pool:
@@ -942,7 +1007,7 @@ def clip(path, t0, t1):
     wav = os.path.join(tmp, 'voice.wav')
     A.write_wav(wav, voice_track(t0, t1))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'f%04d.jpg'),
-                    '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', '24',
+                    '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20' if ss == 1 else '17', '-r', '24',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', path], check=True)
     hc.finish(path, notes=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notes',
                                             'vetoed.md')).read())
@@ -967,6 +1032,8 @@ def main():
             print(p)
     elif a[0] == 'clip':
         print(clip(a[1], float(a[2]), float(a[3])))
+    elif a[0] == 'final':                           # the final, after Sam's yes: the whole film, drawn at twice the size
+        print(clip(a[1], 0.0, SHOTS[-1][2], ss=2))
 
 
 B.SS = body.SS = 1               # board, stills: frames at 1080 x 1920 (the render sets its own when it is built)
