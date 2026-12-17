@@ -276,7 +276,11 @@ def knee_one_shape():
     three faults on the default body tool before it (notes/learn/seated/r7-legs-drape-5dec.jpg, chat 16's 'before'
     rows): side, a V behind the knee; front, a dent at the thigh's end; three-quarter, a notch on the shin's back.
     May upright in all three views: with knee_cloth off the check (solid_seat.knee_faults) must find a fault in every
-    view (proves it red); on, none, and no loose ink. New films have it, every film cast before 5 Dec keeps its legs."""
+    view (proves it red); on, none, and no loose ink. New films have it, every film cast before 5 Dec keeps its legs.
+    R7 chat 18 (Sam's marked frame, 6 Dec, Blair crossed: "What's this?", the line between the legs stepping sideways
+    where the top shin passes the under knee; May crossed, a loose dark mark): legs crossed, May, Kemi and Blair. With
+    chat 17's drawing (solid_seat.CROSS_FIX off) the checks must catch Blair's step (knee_faults) and May's mark
+    (crossed_line_faults); with it on, nothing in any of the three, and no loose ink."""
     import castsheet as CS
     import people
     import sitting as S
@@ -298,11 +302,34 @@ def knee_one_shape():
     red = all(res[False, y][0] for y in (0, 45, 90))
     green = all(not res[True, y][0] and not res[True, y][1] for y in (0, 45, 90))
     posted = all(f in people.BEFORE_KNEE_CLOTH for f in ('brexit-is-done', 'dwpd', 'huang', 'patriots5'))
-    ok = red and green and posted
+    cross = {}                                  # R7 chat 18: legs crossed, chat 17's drawing and the fix
+    for fix in (False, True):
+        SO.CROSS_FIX = fix
+        try:
+            for who in ('may', 'kemi', 'blair'):
+                sp = dict(cast[who]); sp.update(seat_r7=True, seat_solid='body', knee_cloth=True)
+                if 'turned_curves' not in sp:
+                    sp.update(turned_curves=0.0, turned_bust=0.6)
+                img = Image.new('RGBA', (1080, 1920), (232, 232, 226, 255))
+                s = 0.5 * sp['height'] / 1.75
+                PP.V.person(img, PP.B.Cam(2.0, 540, 470), 540, 840 - 928 * s, s, sp, 0.0, -45,
+                            S.pose(sp, 'cross, knee over knee'))
+                rgb = img.convert('RGB')
+                ink = SO.stray_ink(rgb, sp, where=ndimage.binary_erosion(SO.LAST['shown'], iterations=6))
+                cross[fix, who] = (SO.knee_faults(rgb, sp), SO.crossed_line_faults(), ink)
+        finally:
+            SO.CROSS_FIX = True
+    c_red = bool(cross[False, 'blair'][0]) and bool(cross[False, 'may'][1])
+    c_green = all(not any(cross[True, w]) for w in ('may', 'kemi', 'blair'))
+    ok = red and green and posted and c_red and c_green
     return ok, ('before (off): ' + '; '.join(f'{y}: {len(res[False, y][0])} fault' for y in (0, 45, 90))
                 + ' | knee cloth on: ' + '; '.join(f'{y}: {res[True, y][0] or "clean"}, loose ink {len(res[True, y][1])}'
                                                    for y in (0, 45, 90))
-                + f' | films cast before 5 Dec kept as drawn: {posted}')
+                + f' | films cast before 5 Dec kept as drawn: {posted}'
+                + f' | crossed, chat 17: Blair step caught {bool(cross[False, "blair"][0])}, May mark caught '
+                  f'{bool(cross[False, "may"][1])}; fixed: ' + '; '.join(
+                      f'{w} ' + ('clean' if not any(cross[True, w]) else str([x for x in cross[True, w] if x]))
+                      for w in ('may', 'kemi', 'blair')))
 
 
 @test

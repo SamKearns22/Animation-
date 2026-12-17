@@ -42,7 +42,17 @@ def tile(who, yaw, pose, full=False):
         tone = SO.leg_tone_faults(rgb, sp)      # note 7: one leg colour in every pose (crossed too)
         if tone:
             chk['leg tone'] = tone
-    return (img.convert('RGB') if full else img.convert('RGB').crop((240, 1180, 840, 1740))), chk
+        line = SO.crossed_line_faults()         # R7 chat 18: no second line beside the crossed legs' line
+        if line:
+            chk['crossed line'] = line
+    out = img.convert('RGB') if full else img.convert('RGB').crop((240, 1180, 840, 1740))
+    flagged = [k for k in ('stray ink', 'knee', 'leg tone', 'crossed line', 'apart faults', 'short top') if chk.get(k)]
+    if flagged and not full:                    # R7 chat 18 (Sam, 6 Dec: chat 17 passed a flagged knee by eye): a
+        from PIL import ImageDraw               # flagged tile carries a red corner on the sheet itself, so a flag
+        d = ImageDraw.Draw(out)                 # can never be waved through unseen
+        d.polygon([(0, 0), (70, 0), (0, 70)], fill=(220, 0, 0))
+    chk['flagged'] = flagged
+    return out, chk
 
 
 if __name__ == '__main__':

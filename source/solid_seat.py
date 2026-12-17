@@ -17,6 +17,9 @@ Nothing changes for any film unless its spec says seat_solid ('legs' or 'whole')
   lay_over(img) .......... after the torso: whatever of the legs lies in front of the torso's front (knees, a crossed
                            top leg) drawn over the jacket, inked where it leaves it
   checks(j, sp, yaw) ..... seat and leg-leg crossings, each clothing part one piece (mesh and picture)
+  _rest_on ............... legs crossed: where the top calf lies flush on the under knee the knee shows (one line
+                           between the legs; R7 chat 18); CREVICE: no fold inked beside that line
+  knee_faults, crossed_line_faults ... the knee one shape with the leg; no second line beside the crossed legs' line
 """
 import math
 import os
@@ -773,17 +776,22 @@ def draw(p, j, yaw, sp, scale=2):
             continue
         BD._fill(np.ascontiguousarray(xy), np.ascontiguousarray(z), np.ascontiguousarray(To, np.int64),
                  np.zeros(len(To), np.int64), zb, pb, ob, oi, 0.01, ab, np.ascontiguousarray(attrs), True)
+    if mode == 'body' and sp.get('knee_cloth') and j.get('cross') and not skirt and CROSS_FIX:   # R7 chat 18: where
+        _rest_on(xy, z, T, zb, pb, ob, ab, attrs, j['cross'])   # the crossed legs lie flush, one edge between them
     m = ob >= 0
     bare = bool(sp.get('bare_seat'))
     if (mode == 'body' or bare) and SMOOTH_R:   # R7 chat 14 (Sam, 26 Nov, notes 3-4: "knee to calf area could have
         _smooth(zb, pb, ob, ab, SMOOTH_R * scale)   # smoother, less rugged lines"; the crotch's ragged ends): each leg's
         m = ob >= 0                             # and the trunk's outline smoothed (notches filled, steps rounded)
+    crevice = 0
     if mode == 'body' and sp.get('knee_cloth') and not skirt:   # R7 chat 17: the trouser leg spans the knee's
         def _px(pt):                            # hollows (one flowing shape, thigh to shin), in every view alike
             dd = -pt[0] * math.sin(a) + pt[2] * math.cos(a)
             return np.array(p.cam.P(pt[0] * math.cos(a) + pt[2] * math.sin(a), pt[1] + V._E[0] * dd), float) * scale \
                 - np.array([x0, y0], float)
         _knee_cloth(zb, pb, ob, ab, j, _px)
+        K_, A_ = np.array(V.knee_of(j, 'L'), float), np.array(j['footL'], float)
+        crevice = CREVICE * DECI * np.linalg.norm(_px(K_) - _px(A_)) / max(1e-6, np.linalg.norm(K_ - A_))
         m = ob >= 0
     if whole:                                   # the suit per dot (model_body.suit_parts), in this drawing's part ids
         # her jacket buttoned with a V (the flat kit's women's jackets), his open over the shirt, unless the spec says
@@ -838,6 +846,11 @@ def draw(p, j, yaw, sp, scale=2):
         soft = np.where((ob == 0) & (ls == 0), 1, 0)
         if bare:                                # the bare kit: the thighs meeting at the groin fold into the trunk's
             soft[groin] = 1                     # one soft mass (no line up from between the thighs into the open)
+        if crevice and j.get('cross') and CROSS_FIX:   # R7 chat 18 (Sam, 6 Dec, May crossed: "a loose dark mark"): where
+            from scipy import ndimage as ND_    # the crossed legs meet, the line between them is the one line; a
+            for k_ in (1, 2):
+                band = (ls == k_) & ND_.binary_dilation(ls == 3 - k_, iterations=max(1, int(round(crevice))))
+                soft[band] = 10 + k_            # fold beside it within CREVICE is a crevice the cloth bridges
         if sp.get('legs_soft'):                 # pose-test (26 Nov, standing and running on the body: a loose crease tick
             soft = np.where(ob == 0, ls + 1, 0)  # inside a bent knee): each leg one soft mass too (only specs that ask)
         edge = _ink(zb, pb, ob, max(2, p.w(2.6)) * scale, soft)   # the trunk is one soft mass:
@@ -972,7 +985,7 @@ def draw(p, j, yaw, sp, scale=2):
     LAST.clear()
     LAST.update(mode=mode, whole=arms, far_ls=far_ls, layer=L, front=full(m & (ab[..., 5] > TORSO_FRONT) & (np.abs(ab[..., 6]) > 0.5)), m=full(m), zk=full(ab[..., 5]),
                 P=P[:nv], T=T, R=R, pb=full(pb, -1), edge=full(edge), between=full(between), ls=full(ls), j=j, sp=sp, yaw=yaw,
-                shown=full(lay[..., 3] > 0), ky=full(ab[..., 4]), foot=foot, box=(x0 // scale, y0 // scale, x1 // scale, y1 // scale))
+                shown=full(lay[..., 3] > 0), ky=full(ab[..., 4]), zb=full(zb, np.inf), foot=foot, box=(x0 // scale, y0 // scale, x1 // scale, y1 // scale))
     return L
 
 
@@ -1106,6 +1119,42 @@ KNEE_CLOTH_R = 0.55     # knee_cloth: the trousers' curve over the knee's hollow
 KNEE_CLOTH_EASE = 60    # ... the fill's depth eased over this many rounds
 KNEE_CLOTH_REACH = 2.6  # ... only hollows within this far of the knee joint (26 cm: the thigh's end, the knee, the
 #                         calf's top), never the crotch, the bottom or the ankle
+
+
+CROSS_FIX = True        # R7 chat 18's crossed-legs drawing (off only for the kittest's before)
+CONTACT = 0.025         # crossed legs: two trouser surfaces this close along the view (metres: 2.5 cm, two cloth
+#                         thicknesses, EASE each) lie flush (R7 chat 18: the top calf on the under knee, 0-2 cm)
+
+
+def _rest_on(xy, z, T, zb, pb, ob, ab, attrs, top):
+    """R7 chat 18 (Sam's marked frame, 6 Dec, Blair crossed: "What's this?": the line between the legs steps sideways
+    where the top shin passes the under knee). Legs crossed, the top calf rests on the under knee: _press_legs lays the
+    calf's points that fell inside the knee onto the knee's surface, so there the two trouser surfaces lie flush
+    (0-2 cm apart along the view) and which leg showed was decided by millimetres: the line between the legs (drawn
+    wherever the leg shown changes) jagged, and followed the knee's edge before jumping back to the calf's own (a
+    sideways step). Where they lie flush the calf is pressed into the knee's shape, so the knee is what shows; the line
+    between the legs is drawn where the calf stands proud of the knee: one smooth edge, as in the crossed photos
+    (notes/learn/seated/refs/*crossed*). The under leg is drawn alone; where the top leg shows and the under leg lies
+    within CONTACT behind it, the under leg's dot is shown. Check: knee_faults; kittest knee_one_shape (crossed)."""
+    side = attrs[T, 6].mean(1)
+    Tu = T[(side > 0.5) if top == 'R' else (side < -0.5)]
+    if not len(Tu):
+        return
+    zu = np.full(zb.shape, np.inf)
+    pu = np.full(zb.shape, -1, np.int64)
+    ou = np.full(zb.shape, -1, np.int64)
+    au = np.zeros_like(ab)
+    BD._fill(np.ascontiguousarray(xy), np.ascontiguousarray(z), np.ascontiguousarray(Tu, np.int64),
+             np.zeros(len(Tu), np.int64), zu, pu, ou, 0, 0.01, au, np.ascontiguousarray(attrs), True)
+    shown_top = (ab[..., 6] < -0.5) if top == 'R' else (ab[..., 6] > 0.5)
+    w = (ob == 0) & shown_top & (ou == 0)
+    w[w] = zu[w] - zb[w] < CONTACT
+    zb[w], pb[w], ob[w], ab[w] = zu[w], pu[w], ou[w], au[w]
+
+
+CREVICE = 0.15          # crossed legs: no fold line inside a leg within this far (rest decimetres: 1.5 cm) of the
+#                         other leg: the trousers bridge the crevice where they meet (R7 chat 18: May's 6 mm crevice,
+#                         11 cm deep, inked a second line beside the line between the legs)
 
 
 def _knee_cloth(zb, pb, ob, ab, j, px):
@@ -1630,7 +1679,14 @@ def knee_faults(img, sp=None):
         col = a_img[oy, ox]
         room = ((col.min(1) > 200) | (np.abs(col - [58, 60, 68]).sum(1) <= 16) | (np.abs(col - [84, 86, 96]).sum(1) <= 16)
                 | (col.max(1) < 31))
-        seen = (~sh[oy, ox] & room) | (front & (ls[oy, ox] == other))   # the room or chair, or a leg behind this one
+        if 'zb' in LAST:                        # R7 chat 18: the leg behind by depth at each point (by area before:
+            zbf = LAST['zb']                    # the under leg's edge was read where the top calf lay over it)
+            behind = (ls[oy, ox] == other) & (zbf[np.clip(np.round(c[:, 1] - 4 * nr[:, 1]).astype(int), 0, H - 1),
+                                                    np.clip(np.round(c[:, 0] - 4 * nr[:, 0]).astype(int), 0, W - 1)]
+                                                 < zbf[oy, ox])
+        else:
+            behind = front & (ls[oy, ox] == other)
+        seen = (~sh[oy, ox] & room) | behind    # the room or chair, or a leg behind this one
         inn = np.round(c - 4 * nr).astype(int)
         iy, ix = np.clip(inn[:, 1], 0, H - 1), np.clip(inn[:, 0], 0, W - 1)
         K, A = np.array(V.knee_of(j, ks), float), np.array(j['foot' + ks], float)
@@ -1639,6 +1695,39 @@ def knee_faults(img, sp=None):
         k = int(np.argmax(v))
         if v[k] > KNEE_BEND:
             out.append('%s knee: the outline turns in sharply (%.2f) at %d,%d' % (ks, v[k], c[k][0], c[k][1]))
+    return out
+
+
+CROSS_LINE_CORE = 0.03  # crossed_line_faults: the line between the legs itself, this share of a leg's width each side
+CROSS_LINE_BAND = 0.1   # ... other ink within this share of a leg's width beside it (about 1.5 cm) is a second line
+CROSS_LINE_MAX = 60     # ... a piece of it longer than this (dots at 1x) is a fault (R7 chat 18: May's loose mark,
+#                         chat 17's drawing, 145; after the fix the largest piece in any crossed tile 25)
+
+
+def crossed_line_faults(img=None, sp=None):
+    """R7 chat 18 (Sam, 6 Dec, May crossed: "a loose dark mark on the top thigh": a crevice between the top calf and
+    the under knee inked a second line beside the line between the legs; no check caught it). Legs crossed only (in
+    the upright side views the legs' own outlines rightly run there): ink running beside the line between the legs,
+    within CROSS_LINE_BAND of a leg's width, in a piece longer than CROSS_LINE_MAX. Reads the last draw's maps.
+    The drawing's own fix: the soft band in draw (CREVICE). Kittest knee_one_shape (crossed)."""
+    from scipy import ndimage
+    if 'between' not in LAST or not (LAST.get('j') or {}).get('cross'):
+        return []
+    bt, ed, ls = LAST['between'], LAST['edge'], LAST['ls']
+    legs = ls > 0
+    if not bt.any() or legs.sum() < 100:
+        return []
+    w = 2 * np.percentile(ndimage.distance_transform_edt(legs)[legs], 99)
+    core = ndimage.binary_dilation(bt, iterations=max(2, int(round(CROSS_LINE_CORE * w))))
+    band = ndimage.binary_dilation(bt, iterations=max(4, int(round(CROSS_LINE_BAND * w)))) & ~core & legs
+    ink = ed & band
+    lab, n = ndimage.label(ink, structure=np.ones((3, 3)))
+    out = []
+    for i, sz in enumerate(ndimage.sum(ink, lab, range(1, n + 1)) if n else [], 1):
+        if sz > CROSS_LINE_MAX:
+            ys, xs = np.where(lab == i)
+            out.append('a second line beside the line between the crossed legs (%d dots) at %d,%d'
+                       % (sz, xs.mean(), ys.mean()))
     return out
 
 
