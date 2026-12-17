@@ -325,16 +325,19 @@ def G():
         # frame apart, a grimace), THEN the eyes open wide and the jaw drops as the head comes back up, a MOVING
         # hold (the gasp closing, the brows easing), the shoulders down, the look round to the noise and back,
         # everything at rest before the end (kittest gesture_ends_without_a_snap). Sizes as passed.
-        'startle': (0, 2.0, {'bob': [(0, 0), (3 * F, 5), (6 * F, 1), (10 * F, -2), (18 * F, 0)],
-                             'nod': [(0, 0), (3 * F, 1.0), (7 * F, -0.6), (12 * F, -0.4), (20 * F, 0)],
-                             'shL': [(0, 0), (3 * F, -10), (8 * F, -9), (16 * F, -4), (24 * F, 1), (30 * F, 0)],
-                             'shR': [(0, 0), (4 * F, -10), (9 * F, -9), (17 * F, -4), (25 * F, 1), (31 * F, 0)],
-                             'look': [(0, 0), (16 * F, 0), (22 * F, 0.5), (32 * F, 0.5), (42 * F, 0)]},
+        # Sam, 17 Dec: "the mouth open for a small beat before it closed ... quarter of a second perhaps too brief":
+        # the gasp stays open about half a second (12 frames, drifting a touch: a moving hold, never dead still),
+        # then closes; the look round after it; the move 2.2 s so all is at rest before its end.
+        'startle': (0, 2.2, {'bob': [(0, 0), (3 * F, 5), (6 * F, 1), (10 * F, -2), (18 * F, 0)],
+                             'nod': [(0, 0), (3 * F, 1.0), (7 * F, -0.6), (14 * F, -0.4), (24 * F, 0)],
+                             'shL': [(0, 0), (3 * F, -10), (8 * F, -9), (18 * F, -5), (28 * F, 1), (34 * F, 0)],
+                             'shR': [(0, 0), (4 * F, -10), (9 * F, -9), (19 * F, -5), (29 * F, 1), (35 * F, 0)],
+                             'look': [(0, 0), (28 * F, 0), (34 * F, 0.5), (41 * F, 0.5), (49 * F, 0)]},
                     [(0, {}), (0.5 * F, dict(blink=True)), (2 * F, dict(frown=0.04, corners=-0.3)),
                      (4 * F, dict(blink=False, frown=0.02, corners=-0.2)),
-                     (8 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)), (14 * F, dict(brow_up=0.08, wide=0.42, jaw=0.55)),
-                     (20 * F, dict(brow_up=0.065, wide=0.32, jaw=0.25)), (30 * F, dict(brow_up=0.04, wide=0.15, jaw=0.05)),
-                     (44 * F, {})], {},
+                     (8 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)), (20 * F, dict(brow_up=0.082, wide=0.44, jaw=0.72)),
+                     (26 * F, dict(brow_up=0.07, wide=0.35, jaw=0.45)), (32 * F, dict(brow_up=0.055, wide=0.25, jaw=0.2)),
+                     (40 * F, dict(brow_up=0.04, wide=0.12, jaw=0.05)), (50 * F, {})], {},
                     'a jump at a sudden noise, then a look round'),
         # SURPRISE (uncanny analysis, Sam's Y 17 Dec): news that takes him aback, said or heard. Coplifting's "Every
         # day?" was drawn with the startle above (a full gasp held two-thirds of a second over his own words, then a

@@ -2112,7 +2112,7 @@ def gesture_ends_without_a_snap():
     and head shake's faces snapped off too. Passes when: every gesture is back at rest by its end, except sigh and
     slump, which end held and which acting.pose then holds (never jumps back) - seen on Coplifting's manager with a
     sigh put on her line; the old startle's keys are caught by the same measure; the startle flinches (eyes shut,
-    shoulders up) before its gasp, and its gasp is never held dead still."""
+    shoulders up) before its gasp, and its open beat (Sam, 17 Dec) always drifts: never four frames dead still."""
     import copy
     import acting as A
     import actingset as AS
@@ -2133,9 +2133,9 @@ def gesture_ends_without_a_snap():
     up = min((tk for tk, v in ch.get('shL', []) if v <= -8), default=None)
     if not shut or gasp is None or up is None or not (shut[0] < gasp and up < gasp):
         out.append('the startle does not flinch (eyes shut, shoulders up) before the gasp')
-    peak = [AS.face_at(fk, gasp + i * F)['jaw'] for i in range(0, 8)]
-    if max(peak) - min(peak) < 0.05:
-        out.append('the startle holds its gasp dead still')
+    peak = [AS.face_at(fk, gasp + i * F)['jaw'] for i in range(0, 13)]     # the open beat (Sam: "a small beat")
+    if any(max(peak[i:i + 4]) - min(peak[i:i + 4]) < 0.004 for i in range(len(peak) - 3)):
+        out.append('the startle holds its gasp dead still (four frames with no movement)')
     desc = A.load('coplifting')
     d2 = copy.deepcopy(desc)
     b = A.block_for(d2, 'r18')
