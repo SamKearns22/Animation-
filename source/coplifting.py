@@ -121,6 +121,8 @@ def frame(view, stand=None, t=None):
             got = state(who, t)
             if got:
                 sp, joints, hy = got
+        if who == 'manager':
+            sp = dict(sp, lip_scale=0.75)         # Sam, 17 Dec: her resting lips 25% smaller (they dwarfed her talking mouth)
         k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole_y = L.p(cx, cd, 0.0)
         first = []
