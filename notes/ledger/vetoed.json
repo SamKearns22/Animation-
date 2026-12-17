@@ -528,6 +528,651 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "65c8a0fb",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.08,
+   "src": "estimate",
+   "sid": "session_01U3pKQzKmyb9k5pTvVgjEe2",
+   "steps": 70,
+   "hist_k": 187,
+   "kinds": {
+    "film-file search": 3.6,
+    "tool search": 25.5,
+    "whole-file .py read": 1.0,
+    "page.py": 5.0,
+    "renders": 3.5,
+    "pictures": 4.3,
+    "small shell commands (listing, moving, copying)": 1.6,
+    "edit results": 4.8,
+    "running checks and tools": 0.3,
+    "app tools (chats, files sent)": 0.9,
+    "Claude's words (thinking and writing)": 32.4,
+    "start-up reading": 12.7,
+    "messages and reminders": 4.3
+   },
+   "calls": {
+    "film-file search": 6,
+    "tool search": 43,
+    "whole-file .py read": 1,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 10,
+    "other": 7
+   },
+   "split": {
+    "usd": 3.9438,
+    "total": 3.9438,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 29.8,
+     "new writes": 29.0,
+     "carried history": 24.2,
+     "start-up floor": 17.0
+    },
+    "origins": {
+     "Claude's words": 43.5,
+     "result: tool search": 23.6,
+     "start-up floor": 17.0,
+     "result: pictures": 6.4,
+     "messages and reminders": 5.7,
+     "Claude's edits": 1.3,
+     "result: whole-file .py read": 1.1,
+     "result: film-file search": 0.6,
+     "result: page.py": 0.6,
+     "result: other": 0.2
+    },
+    "named": {
+     "thinking": 21.1,
+     "start-up reading (rules, tools, first files)": 17.0,
+     "reading kit code": 12.8,
+     "writing code": 11.5,
+     "commands": 7.6,
+     "looking at pictures": 6.4,
+     "our hooks (start-up, checks after each step)": 5.4,
+     "reading notes": 5.1,
+     "start-up and handover tools": 3.9,
+     "small shell commands (listing, moving, copying)": 3.5,
+     "messages to Sam": 2.4,
+     "writing notes": 1.9,
+     "renders": 0.4,
+     "helper and chat prompts": 0.3,
+     "the app's notices and reminders": 0.2,
+     "reading guides": 0.2,
+     "running checks and tools": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 47,
+    "work_pct": 0.69,
+    "reads": [
+     [
+      "source/midterminal_moves.py",
+      4.6,
+      0.074
+     ],
+     [
+      "source/midterminal.py",
+      4.2,
+      0.0681
+     ],
+     [
+      "notes/vetoed.md",
+      3.4,
+      0.0617
+     ],
+     [
+      "source/rough.py",
+      3.2,
+      0.0602
+     ],
+     [
+      "source/huangderful_s4.py",
+      2.6,
+      0.047
+     ],
+     [
+      "/tmp/claude-0/s/105808530744/scratchpad/exp/all1.jpg",
+      3.2,
+      0.0429
+     ],
+     [
+      "source/midterminal_set.py",
+      2.5,
+      0.0376
+     ],
+     [
+      "source/satire_template.py",
+      1.8,
+      0.0341
+     ],
+     [
+      "/home/user/Animation-/animations/coplifting/shot-board.jpg",
+      1.6,
+      0.0249
+     ],
+     [
+      "/tmp/claude-0/s/105808530744/scratchpad/exp/all2.jpg",
+      1.8,
+      0.0216
+     ],
+     [
+      "notes/vetoed-beats.md",
+      0.9,
+      0.0176
+     ],
+     [
+      "source/people.py",
+      0.7,
+      0.011
+     ],
+     [
+      "source/fxsprites.py",
+      0.7,
+      0.0103
+     ],
+     [
+      "story/vetoed-people.txt",
+      0.3,
+      0.0058
+     ],
+     [
+      "story/huangderful-board.txt",
+      0.3,
+      0.0058
+     ],
+     [
+      "story/coplifting-board-sent.txt",
+      0.2,
+      0.0035
+     ],
+     [
+      "story/patriots5-board-sent.txt",
+      0.1,
+      0.0016
+     ]
+    ],
+    "base_pct": 13.9
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 1,
+     "miss": 0,
+     "after show": 5
+    },
+    "other": {
+     "other": 9,
+     "shared:handover.py": 3,
+     "film notes": 6,
+     "guides": 2,
+     "shared:satire_template.py": 2,
+     "shared:rough.py": 4,
+     "shared:huangderful_s4.py": 3,
+     "shared:midterminal_moves.py": 3,
+     "shared:midterminal.py": 3,
+     "shared:midterminal_set.py": 5,
+     "shared:people.py": 1,
+     "shared:fxsprites.py": 1,
+     "shared:sets.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git branch --show-current && git fetch origin claud",
+      "",
+      436
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      7655
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQyrB48XNgherheNVMC --film vetoed ",
+      "",
+      10596
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/vetoed-beats.md",
+      "satire|template|vetoed|huang|midterminal",
+      "",
+      3583
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "awk '/^## Build/,/^## [A-Z][a-z]+ \\(/' guides/job-packs.md | head -60",
+      "",
+      62
+     ],
+     [
+      5,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      457
+     ],
+     [
+      6,
+      "other",
+      "shared:satire_template.py",
+      "guides/satire.md source/satire_template.py source/huangderful_s4.py source/midte",
+      "^#",
+      "",
+      851
+     ],
+     [
+      8,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "def board\\|def sent\\|'board'\\|board",
+      "",
+      7622
+     ],
+     [
+      9,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "board",
+      "",
+      5121
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "story/vetoed-people.txt story/huangderful-board.txt story/*-board-sent.txt",
+      "cat story/vetoed-people.txt; ls story | grep -i vetoed; cat story/huangderful-bo",
+      "",
+      2509
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/vetoed.md story/patriots5-board-sent.txt",
+      "^#",
+      "",
+      1588
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/vetoed.md",
+      "sed -n 17,57p notes/vetoed.md; sed -n 88,144p notes/vetoed.md",
+      "",
+      13526
+     ],
+     [
+      13,
+      "other",
+      "shared:huangderful_s4.py",
+      "source/huangderful_s4.py",
+      "sed -n 1,80p source/huangderful_s4.py",
+      "",
+      5307
+     ],
+     [
+      14,
+      "other",
+      "shared:huangderful_s4.py",
+      "source/huangderful_s4.py",
+      "^def \\|^[A-Z_0-9]* = ",
+      "",
+      1683
+     ],
+     [
+      15,
+      "other",
+      "shared:huangderful_s4.py",
+      "source/huangderful_s4.py",
+      "sed -n 150,382p source/huangderful_s4.py",
+      "",
+      5193
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "sed -n 71,175p /tmp/claude-limits/print-1321-13891.txt",
+      "",
+      5442
+     ],
+     [
+      17,
+      "other",
+      "shared:midterminal_moves.py",
+      "source/midterminal_moves.py",
+      "sed -n 176,203p /tmp/claude-limits/print-1321-13891.txt; cd /home/user/Animation",
+      "",
+      3526
+     ],
+     [
+      18,
+      "other",
+      "shared:midterminal_moves.py",
+      "source/midterminal_moves.py source/midterminal.py",
+      "CAM\\|def shot\\|door_item\\|trump_item\\|SHOTS\\|'1'",
+      "",
+      6751
+     ],
+     [
+      19,
+      "other",
+      "shared:midterminal.py",
+      "source/midterminal.py source/midterminal_moves.py",
+      "SHOT_CAMS\\|^def \\|^[A-Z_]* = ",
+      "",
+      6834
+     ],
+     [
+      20,
+      "other",
+      "shared:midterminal_moves.py",
+      "source/midterminal_moves.py",
+      "sed -n 191,330p source/midterminal_moves.py; sed -n 645,700p source/midterminal_",
+      "",
+      4603
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "sed -n 71,166p /tmp/claude-limits/print-1427-21448.txt",
+      "",
+      4211
+     ],
+     [
+      22,
+      "other",
+      "shared:midterminal.py",
+      "source/midterminal.py",
+      "sed -n 130,215p source/midterminal.py",
+      "",
+      4894
+     ],
+     [
+      23,
+      "other",
+      "shared:midterminal_set.py",
+      "source/audio source/midterminal_set.py",
+      "COMP\\b\\|^COMP",
+      "",
+      1438
+     ],
+     [
+      24,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      4693
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "sed -n 71,108p /tmp/claude-limits/print-1516-19430.txt",
+      "",
+      1258
+     ],
+     [
+      26,
+      "other",
+      "film notes",
+      "story/coplifting-board-sent.txt",
+      "cat story/coplifting-board-sent.txt | head -8; ls animations/*/ 2>/dev/null | gr",
+      "",
+      889
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "story/patriots5-board-sent.txt",
+      "cat story/patriots5-board-sent.txt | head -5; ls animations/patriots5/ 2>/dev/nu",
+      "",
+      394
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "",
+      "sed -n 71,190p /tmp/claude-limits/print-1133-27179.txt",
+      "",
+      9330
+     ],
+     [
+      30,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py",
+      "^def put\\|^def put_seated\\|^def render\\|^def items\\|^def surface",
+      "",
+      2433
+     ],
+     [
+      31,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py source/people",
+      "people.load(",
+      "",
+      2937
+     ],
+     [
+      33,
+      "other",
+      "shared:fxsprites.py",
+      "source/fxsprites.py source/*.py source/fxsprites",
+      "fire_sprite",
+      "",
+      2803
+     ],
+     [
+      34,
+      "other",
+      "shared:midterminal.py",
+      "source/midterminal.py",
+      "sed -n 1,94p source/midterminal.py",
+      "",
+      5223
+     ],
+     [
+      36,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/105808530744/scratchpad/exp && cd /home/user/Animation-",
+      "",
+      671
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/P = people.load('vetoed')/P = people.install(people.load('vetoed'))/\" ",
+      "",
+      44
+     ],
+     [
+      39,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "class Cam",
+      "",
+      3584
+     ],
+     [
+      40,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py",
+      "SS",
+      "",
+      524
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/^B.SS = 1$/B.SS = 1\\nimport body; body.SS = 1/\" /tmp/claude-0/s/105808",
+      "",
+      44
+     ],
+     [
+      43,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py",
+      "sed -n 841,898p source/midterminal_set.py",
+      "",
+      2929
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "cat > /tmp/claude-0/s/105808530744/scratchpad/exp/try2.py <<'EOF' import sys, ma",
+      "",
+      31
+     ],
+     [
+      51,
+      "other",
+      "shared:rough.py",
+      "source/rough.py",
+      "mkdir -p animations/vetoed && time python3 source/rough.py board vetoed animatio",
+      "",
+      248
+     ],
+     [
+      55,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/sheet.py",
+      "def frame_image",
+      "",
+      675
+     ],
+     [
+      58,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "aide_lay=",
+      "",
+      119
+     ],
+     [
+      64,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/handover.py",
+      "python3 source/rough.py sent vetoed animations/vetoed/shot-board.jpg --delivered",
+      "",
+      1926
+     ],
+     [
+      65,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/archive/",
+      "sed -n 1,16p notes/vetoed.md; ls notes/archive/ | grep -i vetoed",
+      "",
+      1944
+     ],
+     [
+      66,
+      "film",
+      "after show",
+      "notes/vetoed.md source/vetoed.py notes/learn/vetoed-props/ guides/job-packs.md g",
+      "python3 - <<'EOF' p='notes/vetoed.md'; s=open(p).read() a=s.index('## Where thin",
+      "",
+      2
+     ],
+     [
+      67,
+      "film",
+      "after show",
+      "source/maps.py source/vetoed.py source/rough.py story/vetoed-board.txt story/vet",
+      "python3 source/maps.py add source/vetoed.py 2>&1 | tail -2; python3 source/rough",
+      "",
+      571
+     ],
+     [
+      68,
+      "film",
+      "after show",
+      "source/rough.py story/vetoed-page.md",
+      "def mark_sent\\|def sent",
+      "",
+      2075
+     ],
+     [
+      69,
+      "film",
+      "after show",
+      "story/vetoed-people.txt",
+      "git log --format=\"%h %ad %s\" --date=format:%H:%M -- story/vetoed-people.txt anim",
+      "",
+      82
+     ],
+     [
+      71,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py end --film vetoed 2>&1 | tail -25",
+      "",
+      51
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
@@ -554,7 +1199,11 @@
   {
    "name": "board",
    "pct": 1.0,
-   "done": null
+   "done": {
+    "date": "2026-12-17",
+    "spent": 0.85,
+    "steps": 62
+   }
   },
   {
    "name": "moves",
