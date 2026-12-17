@@ -25,3 +25,17 @@ movements to be done in alignment with our Right First Time rule. That means we 
 the full process." (Option 2: take them out now and wait for this job's versions, even if the animatic is late.) So
 chat 3 builds the axe, pour, match and fire, all by the full process (moveplan order, seeing, clipstamp, humancheck,
 critique pack), as functions keyed on vetoed.T for trump_pose's hook; the moves chat was asked to remove its versions.
+
+## Split, 17 Dec ~12:00 (Sam's words: "do the wrists and the axe here, and open another chat for the pour and the match strike, as that should be easier")
+- **Axe chat 3 (session_01GznaARrEwU9GGjchF1Q7T5):** the wrists (fists locked in line with the forearms, so a two-handed
+  haft turning cuts through a forearm: the most common swing fault, 103 of ~250 in a tally), then the axe swing.
+  Found here: top-of-swing hands 25-35 cm forward clear the chest graze; still no whole swing passes.
+- **Pour-and-match chat (opened by chat 3):** the kerosene pour, the matchbox, the strike, the drop and the fire, by
+  the full process above, in its own file here (vetoed_pour.py / vetoed_match.py), hooked at source/vetoed.py's
+  trump_pose `elif T['in2'] <= t < T['matchbox']:` and `elif T['matchbox'] <= t < T['fire']:` (board 2's key poses
+  hold those beats now), plus fire_item / people_at. Facts it needs: his mark stays at 3.45 (moves chat); the bill is
+  vetoed.PAPER (x 0.1, z 2.68, desk top y ~0.766): the stream and the match land ON it (rule 5); the bottle and
+  matchbox are drawn flat by source/vetoed_props.py relative to the fist (tilted in the screen plane only), so the
+  hand itself must be over the bill in depth (z ~2.7: a long reach and a lean from 3.45); the film's stream() falls
+  straight down on screen from REC['mouth']. The bottle must leave his hand somewhere physical before the matchbox
+  (lowered behind the desk and let go is the cheapest honest way). Don't edit the axe branch or axe.py.
