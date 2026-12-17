@@ -81,3 +81,12 @@ of athletic, heavy, stocky, heavy woman, pear).
   shoulders R22 left to this job); tiny jacket-line stubs at his waist where the arm meets the body (full size only).
 - Asked Sam again: Q1 twelve as drawn Y/N; Q2 route (1 test both, my pick; 2 3D body; 3 written tables; 4 reserves);
   Q3 height stays its own setting Y/N.
+- Sam, 17 Dec: "1. Y but I would call 'Athletic' something like 'Jacked' as he is really very bulky. 2. I thought you
+  already did build them. 3. Y. 4. The male should have a more reasonable athletic body and the female should have an
+  athletic and jacked body too." Done on the sheet (same chat): the old Athletic man renamed Jacked (id m_athletic);
+  new m_fit (Athletic man: V taper, arms 31, no swell), w_fit (Athletic woman: shoulders 142, narrow waist), w_jacked
+  (Jacked woman: shoulders 164, arms 34 muscle, swell 0.14). Now 15 shapes: men 7, women 8. Pages redrawn
+  (sheet-new-arms/ p1-p4; p4's man is now the Athletic m_fit). Looked at phone size and full size (joins clean).
+- Q2 answered plainly: the shapes exist only on the practice sheet (the kit patched while it draws); films cannot
+  use them yet. Route: my pick 1 (Sam asked me to choose for him). Asked: Y/N go ahead with the build, step by step
+  (about 8.5-10% of a week over about four chats; step 1 learn first, about 2.5%).
