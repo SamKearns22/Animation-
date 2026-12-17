@@ -820,6 +820,57 @@ def _shell_neckline(p, sp, jc, sc, skin, bottom, body, o=0.0, k=(1.0, 1.0)):
     p.line([(o, dpt + 10), (o, bottom)], jd, 2.2)
 
 
+def _real_tie_front(p, sp, jc, sc, vw, tw, body):
+    """Vetoed note 2 (Sam, 17 Dec: "If the tie isn't good, why did you deliver it?"): a shirt, tie and suit as a real
+    one is, measured against photos (a four-in-hand under a point collar, a buttoned two-piece): the shirt collar
+    wraps the neck (its band showing at each side, above the jacket's own collar) and its two points fold down over
+    the knot's top corners; the knot a small tapering wedge, the blade widening out of it with the fold's dimple; the
+    blade runs on behind the jacket where the lapels meet (no shirt below its tip). Only a person whose tailoring sets
+    tie_w (a man's suit with a tie). In the torso's units (about 7.5 to a centimetre at the neck)."""
+    k = tw / 2.0                                         # the tie's own widths (tie_w 2.0 is a real 8.5 cm blade)
+    tie = sp['tie']
+    tdk = dk(tie, 0.72)
+    ein = lambda y: (44 * vw - 22 * vw * (y + 2) / 152) if y < 150 else (22 * vw - (22 * vw - 4) * (y - 150) / 100)
+    # the shirt's opening, down to where the lapels meet (250)
+    e20 = ein(20.0) + 2                                  # its top tucked under the jacket's collar (not over the shoulders)
+    p.poly([(-42, -8), (42, -8), (e20, 20), (22 * vw, 150), (4, 250), (-4, 250), (-22 * vw, 150), (-e20, 20)], sc, INK, 2.2)
+    # the blade: narrow out of the knot, widening fast then slowly (a real blade is near full width a hand below
+    # the knot), kept inside the lapels' inner edges so it runs on behind the jacket
+    y0, y1, h0, h1 = 26.0, 249.0, 7.5 * k, 31.0 * k
+    ys = [y0 + (y1 - y0) * i / 24 for i in range(25)]
+    half = lambda y: min(h0 + (h1 - h0) * (1 - (1 - (y - y0) / (y1 - y0)) ** 3), ein(y) + 2.5 * min(1.0, (250 - y) / 25))
+    right = [(half(y) + 0.6 * k, y) for y in ys]          # the blade hangs a touch to one side of the knot's middle
+    left = [(-half(y) + 0.6 * k, y) for y in ys]
+    p.poly(left + right[::-1], tie, INK, 2.0)
+    p.line([(0.2, 30), (0.8, 42), (1.6, 56)], tdk, 1.8)   # the dimple's fold under the knot
+    # the knot: a small wedge, widest at the collar, tapering to the blade
+    knot = [(-17 * k, -9), (17 * k, -9), (15.5 * k, 7), (11.5 * k, 20), (8 * k, 29), (0, 32), (-8 * k, 29),
+            (-11.5 * k, 20), (-15.5 * k, 7)]
+    p.poly(knot, tie, INK, 2.0)
+    p.line([(-14 * k, 2), (2 * k, 13), (9.5 * k, 24)], tdk, 1.4)   # the wrap's diagonal edge across its face
+    # the shirt collar: its band close round the neck's sides, its two points folding down over the knot's top corners
+    for sg in (-1, 1):
+        leaf = [(sg * 37, -26), (sg * 27, -23.5), (sg * 16, -18.5), (sg * 7, -12.5), (sg * 1.0, -8),
+                (sg * (11 * k + 1), -6), (sg * 37, 46), (sg * 58, 10), (sg * 43, -5)]   # top edge a soft U
+        p.poly(leaf, sc, INK, 2.0)
+    # the jacket's collar round the neck, lower than the shirt's band, its top curving on into the shoulder, its
+    # inner edge hugging the shirt collar down into the lapel's
+    sh = (lambda x: _top_y(body, x)) if body else (lambda x: -4 + 0.275 * max(0.0, x - 40))
+    P0, P1, P2 = (39.0, -15.0), (46.0, sh(46.0)), (64.0, sh(64.0))
+    crv = [((1 - u) ** 2 * P0[0] + 2 * u * (1 - u) * P1[0] + u * u * P2[0],
+            (1 - u) ** 2 * P0[1] + 2 * u * (1 - u) * P1[1] + u * u * P2[1]) for u in [i / 10 for i in range(11)]]
+    inner = [(39.0, -15.0), (42.0, -5.0), (49.0, 5.0), (ein(16.0), 16.0)]
+    for sg in (-1, 1):
+        lap = (sg * 44 * vw, sh(44 * vw) + 0.5)
+        p.poly([(sg * x, y) for x, y in crv] + [lap] + [(sg * x, y) for x, y in inner[::-1]], jc, None)
+        p.line([(sg * x, y) for x, y in crv], INK, 2.2)
+        p.line([(sg * x, y) for x, y in inner], INK, 2.2)
+    # the breast pocket's welt on the wearer's left (every real suit jacket has one)
+    p.poly([(96, 178), (146, 170), (146, 176), (96, 184)], dk(jc, 0.8), None)
+    p.line([(96, 184), (146, 176)], dk(jc, 0.6), 1.6)
+    return sh
+
+
 def _womans_neckline(p, sp, jc, sc, skin, bottom, body=None):
     if sp.get('shell'):
         return _shell_neckline(p, sp, jc, sc, skin, bottom, body)
@@ -913,20 +964,33 @@ def plain_torso(img, p, sp, t):
             _womans_neckline(p, sp, jc, sc, skin, bottom, body)   # finding: May's blouse in the narrow V read as a tie)
             out = '_done'
     if out == 'suit':
-        p.poly([(-40, -4), (40, -4), (22, 150), (0, 230), (-22, 150)], sc, INK, 2.2)
-        if sp.get('tie'):
-            p.poly([(-11, 16), (11, 16), (15, 180), (0, 210), (-15, 180)], sp['tie'], INK, 2.0)
-            p.poly([(-12, -2), (12, -2), (9, 18), (-9, 18)], sp['tie'], INK, 2.0)
+        # Real tie (Vetoed, 17 Dec; Sam: "is the tie appropriately proportional to the character?" - it was about half a
+        # real tie against the shoulders, and the shirt's V half a real one): a person's tailoring may set 'tie_w' (the
+        # knot and blade widths, x) and 'v_wide' (the shirt's V and the lapels' inner edge, x; the lapels move out with
+        # it). Both default 1.0, so every earlier person draws exactly as before.
+        tw, vw = sp.get('tie_w', 1.0), (sp.get('v_wide', 1.0) if sp.get('sex') != 'woman' else 1.0)
+        real = 'tie_w' in sp and sp.get('tie') and sp.get('sex') != 'woman'
+        if real:                                         # Vetoed note 2: knot, collar, tip behind the button
+            lap_y = _real_tie_front(p, sp, jc, sc, vw, tw, body)(44 * vw) + 0.5
+        else:
+            p.poly([(-40 * vw, -4), (40 * vw, -4), (22 * vw, 150), (0, 230), (-22 * vw, 150)], sc, INK, 2.2)
+        if real:
+            pass
+        elif sp.get('tie'):
+            kw = 1.0 + (tw - 1.0) * 0.7                  # the knot widens less than the blade (a real knot is half it)
+            p.poly([(-11 * kw, 16), (11 * kw, 16), (15 * tw, 180), (0, 210), (-15 * tw, 180)], sp['tie'], INK, 2.0)   # narrows into the knot
+            p.poly([(-12 * kw, -2), (12 * kw, -2), (9 * kw, 18), (-9 * kw, 18)], sp['tie'], INK, 2.0)
         else:  # open collar
             p.poly([(-40, -4), (-8, 40), (-20, 54), (-46, 6)], sc, INK, 2.0)
             p.poly([(40, -4), (8, 40), (20, 54), (46, 6)], sc, INK, 2.0)
             p.poly([(-8, 40), (8, 40), (0, 64)], skin, None)
         jd = tuple(int(v * 0.72) for v in jc)
+        dv = 44 * (vw - 1.0) if out == 'suit' else 0.0   # the lapels move out as the V widens (v_wide)
         for sgn in (-1, 1):  # lapels
-            p.poly([(sgn * 44, -2), (sgn * 70, 30), (sgn * 46, 110), (sgn * 62, 150), (sgn * 4, 250), (sgn * 22, 150)],
-                   jc, INK, 2.2)
+            p.poly([(sgn * 44 * vw, lap_y if real else -2), (sgn * (70 + dv), 30), (sgn * (46 + dv), 110), (sgn * (62 + dv), 150),
+                    (sgn * 4, 250), (sgn * 22 * vw, 150)], jc, INK, 2.2)
         p.line([(0, 250), (0, bottom)], jd, 2.2)
-        p.ell(6, 300, 5, 5, jd, None)
+        p.ell(6, 268 if real else 300, 5, 5, jd, None)   # a real jacket's button sits where its lapels meet
     elif out == 'dress':
         dc = sp.get('dress', (190, 30, 44))
         p.poly(body, dc, INK, 2.6)

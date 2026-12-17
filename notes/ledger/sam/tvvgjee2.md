@@ -9,3 +9,6 @@
 
 4. We need that work finished at 12:50 so we will design a front-on movement for his walk back and forth, in line with other animation styles.
 
+### 2026-12-17T10:14:05
+Please write the next stage of production as a handover I can copy and paste
+

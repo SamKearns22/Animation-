@@ -306,6 +306,76 @@ def torso_view(img, p, sp, view, seated=False):
         extra(img, p, sp, view, seated)           # this view too (face tool chat 15: one outfit in every view)
 
 
+def _real_tie_three(p, sp, o, nk, fk, btn, tie, sc, jc, body):
+    """body._real_tie_front turned three-quarter (Vetoed note 2): the shirt collar's band round the neck's sides, its
+    points folding over the knot's top corners (the far point foreshortened), a tapering knot, the blade widening
+    out of it and running on behind the jacket where the V closes (no shirt below its tip), the jacket's collar round
+    the neck below the shirt's. The near side is x < o; the neck runs from about -21 (near) to 44 (far) at its foot."""
+    k = sp.get('tie_w', 1.0) / 2.0
+    tdk = B.dk(tie, 0.72)
+    xn = lambda y: (o - 30 * nk) + (o + 2 - (o - 30 * nk)) * (y + 4) / (btn + 4)    # the V's near and far edges
+    xf = lambda y: (o + 30 * fk) + (o + 2 - (o + 30 * fk)) * (y + 4) / (btn + 4)
+    mid = lambda y: o + 2 * (y + 4) / (btn + 4)
+    y0, y1, h0, h1 = 26.0, btn + 2.0, 7.5 * k, 31.0 * k
+    grow = lambda y: h0 + (h1 - h0) * (1 - (1 - min(1.0, (y - y0) / (y1 - y0))) ** 3)
+    pad = lambda y: 2.5 * min(1.0, (btn - y) / 25)
+    ys = [y0 + (y1 - y0) * i / 24 for i in range(25)]
+    near = [(max(mid(y) - 0.86 * grow(y), xn(y) - pad(y)), y) for y in ys]
+    far = [(min(mid(y) + 0.7 * grow(y), xf(y) + pad(y)), y) for y in ys]
+    p.poly(near + far[::-1], tie, INK, 2.0)
+    p.line([(o + 1.2, 30), (o + 1.6, 42), (o + 2.2, 56)], tdk, 1.8)              # the dimple's fold
+    a, b = 0.86, 0.7                                                              # near and far widths
+    p.poly([(o - 17 * k * a, -9), (o + 17 * k * b, -9), (o + 15.5 * k * b, 7), (o + 11.5 * k * b, 20),
+            (o + 8 * k * b, 29), (o, 32), (o - 8 * k * a, 29), (o - 11.5 * k * a, 20), (o - 15.5 * k * a, 7)],
+           tie, INK, 2.0)
+    p.line([(o - 14 * k * a, 2), (o + 2 * k, 13), (o + 9.5 * k * b, 24)], tdk, 1.4)
+    # the shirt collar: the near point long across the throat, the far one turned away
+    p.poly([(-23, -26), (o - 26, -24), (o - 14, -18), (o - 5, -12), (o - 1, -8), (o - 11 * k * a - 1, -6),
+            (o - 32, 44), (o - 52, 9), (-17, -5)], sc, INK, 2.0)
+    p.poly([(43.5, -22), (o + 1, -8), (o + 11 * k * b + 1, -6), (o + 21, 41), (o + 30, 6), (53, -3), (45.5, -9)],
+           sc, INK, 2.0)
+    # the jacket's collar round the neck, lower than the shirt's band, on into each shoulder
+    sh = (lambda x: B._top_y(body, x)) if body else (lambda x: -7.0)
+    for P0, P2, inner in (((-21.0, -15.0), (-44.0, sh(-44.0)), [(-21.0, -15.0), (-18.0, -4.0), (-14.0, 4.0), (xn(16) - 1, 16.0)]),
+                          ((45.0, -9.5), (62.0, sh(62.0)), [(45.0, -9.5), (49.0, -2.0), (54.0, 5.0), (xf(16) + 1, 16.0)])):
+        P1 = (P0[0] + (P2[0] - P0[0]) * 0.3, sh(P0[0] + (P2[0] - P0[0]) * 0.3))
+        crv = [((1 - u) ** 2 * P0[0] + 2 * u * (1 - u) * P1[0] + u * u * P2[0],
+                (1 - u) ** 2 * P0[1] + 2 * u * (1 - u) * P1[1] + u * u * P2[1]) for u in [i / 10 for i in range(11)]]
+        out_ = 1 if P2[0] > P0[0] else -1                     # on under the lapel's top (no shirt between)
+        p.poly(crv + [(P2[0] + 6 * out_, P2[1] + 1), (P2[0] + 6 * out_, P2[1] + 22)] + inner[::-1], jc, None)
+        p.line(crv, INK, 2.2)
+        p.line(inner, INK, 2.2)
+
+
+def _real_tie_side(p, sp, tie, sc, jc, body):
+    """body._real_tie_front seen side on (Vetoed note 2): the shirt collar's band round the neck, its point folded
+    down at the throat, the knot standing just forward of it, the blade a narrow strip at the chest's very front
+    (it lies flat on the chest, seen edge on) running down behind the jacket where its fronts close; the shirt a
+    sliver between the jacket's opening and the tie."""
+    tdk = B.dk(tie, 0.72)
+    front = lambda y: (_span(body, y) or (0, 90))[1]
+    lap = lambda y: 34 + 0.358 * y                           # the jacket's opening (the lapel's line drawn after)
+    ys = list(range(22, 176, 6))
+
+    def r_edge(y):                                           # the blade's front edge: out of the knot, then on the chest
+        if y >= 64:
+            return front(y) - 1.0
+        u = (y - 22) / 42.0
+        return 46 + (front(64) - 1.0 - 46) * (1 - (1 - u) ** 2)
+    wid = lambda y: 9.0 * min(1.0, max(0.0, (176 - y) / 40)) ** 0.5
+    rt = [(r_edge(y), y) for y in ys]
+    lf = [(r_edge(y) - wid(y), y) for y in ys]
+    # the shirt: from the throat down between the jacket's opening and the tie, closing behind the tie by 90
+    sh = [(lap(y) - 2, y) for y in range(0, 92, 8)] + [(r_edge(92) - wid(92) + 1, 92)]
+    p.poly([(32, -6), (44, -6), (47, 14)] + [(x - 0.5, y) for x, y in lf if y <= 92][::1][::-1][::-1] + sh[::-1], sc, None)
+    p.poly(lf + rt[::-1], tie, INK, 1.8)
+    # the collar's band round the neck (above the jacket), its point at the throat
+    p.poly([(-28, -4), (-26, -20), (8, -16), (33, -12), (37, 4), (32, 22), (20, 10), (6, 0), (-6, -6)], sc, INK, 2.0)
+    # the knot, just forward of the collar at the throat
+    p.poly([(33, -10), (44, -8), (48, 6), (47, 20), (42, 27), (36, 14)], tie, INK, 2.0)
+    p.line([(36, 0), (44, 13)], tdk, 1.4)
+
+
 def _torso_cloth(img, p, sp, view, seated=False):
     """torso_view's clothes, before anything worn over them."""
     sw, skin = sp.get('shoulders', 150), sp['skin']
@@ -354,11 +424,20 @@ def _torso_cloth(img, p, sp, view, seated=False):
             # narrowing to the button, the collar points over it, the knot and a widening blade, and broad lapels
             # lying flat whose inner edge follows the V (the far side narrower, 0.6).
             nk, fk, btn = 1.0, 0.6, 214
-            p.poly([(o - 30 * nk, -4), (o + 30 * fk, -4), (o + 2, btn)], sc, INK, 2.2)
-            p.poly([(o - 10, 6), (o + 9, 6), (o + 6, 30), (o - 7, 30)], tie, INK, 2.0)            # the knot
-            p.poly([(o - 7, 30), (o + 6, 30), (o + 13, 170), (o + 2, 196), (o - 10, 170)], tie, INK, 2.0)
-            p.poly([(o - 30 * nk, -4), (o - 6, 20), (o - 14, 44)], sc, INK, 2.0)                 # collar points
-            p.poly([(o + 30 * fk, -4), (o + 6, 20), (o + 12, 40)], sc, INK, 2.0)
+            if sp.get('sex') != 'woman':              # a man's wider V (tailoring v_wide; Vetoed, 17 Dec)
+                nk, fk = nk * sp.get('v_wide', 1.0), fk * sp.get('v_wide', 1.0)
+            fy = max(-4.0, B._top_y(body, o + 30 * fk) + 1.5) if 'tie_w' in sp else -4   # not above the shoulder
+            p.poly([(o - 30 * nk, -4), (o + 30 * fk, fy), (o + 2, btn)], sc, INK, 2.2)
+            if 'tie_w' in sp and sp.get('sex') != 'woman':    # Vetoed note 2: the real knot, collar and blade
+                _real_tie_three(p, sp, o, nk, fk, btn, tie, sc, jc, body)
+            else:
+                tw = sp.get('tie_w', 1.0)                     # a real tie's width (Vetoed, 17 Dec: body.plain_torso)
+                kw = 1.0 + (tw - 1.0) * 0.7
+                p.poly([(o - 10 * kw, 6), (o + 9 * kw, 6), (o + 6 * kw, 30), (o - 7 * kw, 30)], tie, INK, 2.0)  # the knot
+                p.poly([(o - 7 * kw, 30), (o + 6 * kw, 30), (o + 2 + 11 * min(tw, 1.0), 170), (o + 2, 196),
+                        (o + 2 - 12 * tw, 170)], tie, INK, 2.0)   # the far edge turns away: it stays inside the far lapel
+                p.poly([(o - 30 * nk, -4), (o - 6, 20), (o - 14, 44)], sc, INK, 2.0)                 # collar points
+                p.poly([(o + 30 * fk, -4), (o + 6, 20), (o + 12, 40)], sc, INK, 2.0)
             for sg, k in ((-1, nk), (1, fk)):
                 top = (o + sg * 30 * k, -4)
                 along = lambda y: (top[0] + (o + 2 - top[0]) * (y + 4) / (btn + 4), y)          # on the V's edge
@@ -370,7 +449,9 @@ def _torso_cloth(img, p, sp, view, seated=False):
         elif out in ('suit', 'blouse'):
             p.poly([(o - 28, -4), (o + 26, -4), (o + 14, 150), (o + 2, 220), (o - 18, 150)], sc, INK, 2.2)
             if tie:
-                p.poly([(o - 8, 16), (o + 10, 16), (o + 13, 180), (o + 2, 206), (o - 10, 180)], tie, INK, 2.0)
+                tw = sp.get('tie_w', 1.0)
+                p.poly([(o + 1 - 9 * tw, 16), (o + 1 + 9 * tw, 16), (o + 2 + 11 * tw, 180), (o + 2, 206),
+                        (o + 2 - 12 * tw, 180)], tie, INK, 2.0)
             else:
                 p.poly([(o - 28, -4), (o - 4, 40), (o - 14, 54), (o - 34, 6)], sc, INK, 2.0)
                 p.poly([(o + 26, -4), (o + 6, 38), (o + 14, 50), (o + 30, 6)], sc, INK, 2.0)
@@ -401,9 +482,12 @@ def _torso_cloth(img, p, sp, view, seated=False):
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         if out in ('suit', 'blouse'):
-            p.poly([(4, -14), (36, -6), (34, 24), (16, 12)], sc, INK, 2.0)
-            if tie:
-                p.poly([(30, 10), (42, 12), (d * 0.9, 190), (d * 0.8, 186)], tie, INK, 1.8)
+            if tie and 'tie_w' in sp and sp.get('sex') != 'woman':   # Vetoed note 2: as a real one, side on
+                _real_tie_side(p, sp, tie, sc, jc, body)
+            else:
+                p.poly([(4, -14), (36, -6), (34, 24), (16, 12)], sc, INK, 2.0)
+                if tie:
+                    p.poly([(30, 10), (42, 12), (d * 0.9, 190), (d * 0.8, 186)], tie, INK, 1.8)
             line = [(34, 0), (d * 0.86, 120), (d * 1.0, 290)]
             if sp.get('figure'):                  # chat 7: a build's waist curves in under the line's foot (it hung
                 sides = [_span(body, y) for _, y in line]   # outside a woman's waist): kept inside the front edge

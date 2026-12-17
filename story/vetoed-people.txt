@@ -9,3 +9,5 @@ face: jaw_wide +0.03, chin_long +0.02, face_wide -0.02, eye_size +0.01, nose_lon
 eyes: 90 116 140 | lips: 196 126 114 | brows: 110 80 56, width 3.8
 rest smile: -0.2
 outfit: suit 26 34 64, shirt 246 246 248, tie 176 26 36, trousers 26 34 64, shoes 20 18 16
+# Sam, 17 Dec: "is the tie appropriately proportional?" (it was half a real tie): a real tie and shirt V against his shoulders
+tailoring: tie_w 2.0, v_wide 1.6

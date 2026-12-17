@@ -47,3 +47,15 @@ The aide: is the tie appropriately proportional to the character?
 ### 2026-12-17T09:58:35
 Fix the tie. I also believe Trump can walk in and out of shot in a 'front facing' style.
 
+### 2026-12-17T10:37:43
+Is this the tie? Do you think it looks good? Do you think the collar looks good?
+
+### 2026-12-17T10:38:17
+If the tie isn't good, why did you deliver it?
+
+### 2026-12-17T10:38:48
+Give me a handover I can copy and paste into another chat
+
+### 2026-12-17T10:39:14
+Why did you ask me twice?
+
