@@ -18781,6 +18781,135 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "026591a5",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.08,
+   "src": "estimate",
+   "sid": "session_01U3pKR1pV9zCwC532WExiDB",
+   "steps": 6,
+   "hist_k": 63,
+   "kinds": {
+    "film-file search": 2.8,
+    "tool search": 4.4,
+    "start-up reading": 83.0,
+    "Claude's words (thinking and writing)": 8.1,
+    "messages and reminders": 1.7
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 2,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.3045,
+    "total": 0.3045,
+    "floor_k": 57,
+    "blocks": {
+     "start-up floor": 85.4,
+     "Claude's words": 7.2,
+     "new writes": 7.0,
+     "carried history": 0.4
+    },
+    "origins": {
+     "start-up floor": 85.4,
+     "Claude's words": 8.3,
+     "result: film-file search": 2.3,
+     "result: tool search": 2.2,
+     "messages and reminders": 1.8
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 85.4,
+     "commands": 2.9,
+     "messages to Sam": 2.8,
+     "thinking": 2.5,
+     "our hooks (start-up, checks after each step)": 1.8,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "reading notes": 1.7,
+     "reading film code": 0.7,
+     "reading files outside the project (scratch, logs)": 0.5
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "story/coplifting-page-shared.md",
+      1.0,
+      0.0042
+     ],
+     [
+      "source/coplifting.py",
+      0.4,
+      0.0015
+     ]
+    ],
+    "base_pct": 9.5
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 2
+    },
+    "other": {
+     "other": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "coplift",
+      "",
+      1156
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "dialogue",
+      "",
+      3212
+     ],
+     [
+      2,
+      "film",
+      "before show",
+      "story/coplifting-page-shared.md source/coplifting.py",
+      "script\\|SCRIPT",
+      "",
+      4072
+     ],
+     [
+      3,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation-; sed -n 762,782p source/coplifting.py",
+      "",
+      1498
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {

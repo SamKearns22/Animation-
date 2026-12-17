@@ -1360,6 +1360,157 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "077778c3",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.11,
+   "src": "estimate",
+   "sid": "session_01GznaATtJGGe1siSMruP8qZ",
+   "steps": 8,
+   "hist_k": 65,
+   "kinds": {
+    "tool search": 19.3,
+    "app tools (chats, files sent)": 2.0,
+    "start-up reading": 59.1,
+    "Claude's words (thinking and writing)": 16.0,
+    "messages and reminders": 3.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 6,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.3969,
+    "total": 0.3969,
+    "floor_k": 54,
+    "blocks": {
+     "start-up floor": 62.7,
+     "new writes": 21.9,
+     "Claude's words": 13.7,
+     "carried history": 1.7
+    },
+    "origins": {
+     "start-up floor": 62.7,
+     "Claude's words": 17.0,
+     "result: tool search": 16.3,
+     "messages and reminders": 3.8
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 62.7,
+     "reading notes": 16.3,
+     "commands": 10.1,
+     "messages to Sam": 3.8,
+     "our hooks (start-up, checks after each step)": 3.7,
+     "thinking": 3.2,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/next-jobs.md",
+      3.7,
+      0.0322
+     ],
+     [
+      "notes/r6-turned-heads.md",
+      0.8,
+      0.0066
+     ],
+     [
+      "notes/ledger/sam/smrup8qz.md",
+      0.3,
+      0.0022
+     ]
+    ],
+    "base_pct": 17.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "film notes": 3,
+     "other": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "cd /home/user/Animation-; git status --short | head; git fetch origin claude/cre",
+      "",
+      149
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/ledger/sam/smrup8qz.md",
+      "R6",
+      "",
+      1003
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "half-turn",
+      "",
+      11742
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/r6-turned-heads.md notes/r6/",
+      "cd /home/user/Animation-; sed -n 30,40p notes/next-jobs.md; echo ----; tail -40 ",
+      "",
+      6212
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "notes/ledger/sam/ notes/ledger/sam/*.md",
+      "band",
+      "",
+      577
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "notes/ledger/sam",
+      "cd /home/user/Animation-; for f in $(git log -8 --format= --name-only origin/cla",
+      "",
+      918
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
