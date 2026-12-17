@@ -32,3 +32,6 @@ Whyyyyyyyyy
 ### 2026-12-17T22:06:15
 No, I want you to investigate why a fundamental project rule was broken about object permanence and ensure it doesn't happen again
 
+### 2026-12-17T22:08:45
+Why can essential checks be left off? Shouldn't these things always be on?
+
