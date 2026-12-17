@@ -974,6 +974,8 @@ def pose(desc, film, shot, sp, t):
         for gname, at in b['gestures']:
             g = AS.gesture(gname)
             tt = t - clock(at)
+            if tt > g[1] and not AS.ends_at_rest(g):
+                tt = g[1]                             # a move that ends held (sigh, slump) holds; never a snap back
             if 0.0 <= tt <= g[1]:
                 talks = _talks_during(film, b, clock(at), g[1])
                 for c, v in AS.apply(j, sp, g, tt, scale).items():

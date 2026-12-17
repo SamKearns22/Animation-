@@ -20,6 +20,11 @@ Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head sha
   gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny.
 - Talking strip (every gesture on a talking face with a mood, big and wide-shot size):
   notes/learn/acting-library/talkstrip.py; sent to Sam 17 Dec for pass/fail per gesture.
+- Sam 17 Dec on the strip: all pass except the startle ("falls into the valley ... due to the timing"). FIXED in
+  the kit: the startle re-timed as a reflex (flinch first, then the gasp, a moving hold, the look round, at rest
+  before its end); the nod's and head shake's faces now ease out instead of snapping off; sigh and slump, which end
+  held, are held by acting.pose instead of jumping back. Kittest gesture_ends_without_a_snap. Clip sent:
+  animations/acting-startle-retimed.mp4 (waiting on Sam's pass).
 - NEXT (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
   the features' slide), the eyes on the listener. Needs a small-angle (about 15 degrees) turned front head: the same
   drawing R6's build chat (notes/r6-turned-heads.md) is mending. Start it after R6's build lands, from R6's turnhead,

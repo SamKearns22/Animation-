@@ -2103,3 +2103,49 @@ def gesture_checks_catch_uncanny():
     if any(key + ':' in x and 'beat sheet' in x for x in f):
         out.append('a move the beat sheet names is flagged')
     return not out, '; '.join(out) or 'startle on his own words refused; sizes and beat-sheet moves checked'
+
+
+@test
+def gesture_ends_without_a_snap():
+    """Sam, 17 Dec (the talking strip: "the startle ... falls into the valley ... due to the timing"): the old
+    startle froze at its gasp and then snapped back to rest when it ended (its face and its look round); the nod's
+    and head shake's faces snapped off too. Passes when: every gesture is back at rest by its end, except sigh and
+    slump, which end held and which acting.pose then holds (never jumps back) - seen on Coplifting's manager with a
+    sigh put on her line; the old startle's keys are caught by the same measure; the startle flinches (eyes shut,
+    shoulders up) before its gasp, and its gasp is never held dead still."""
+    import copy
+    import acting as A
+    import actingset as AS
+    import coplifting  # noqa: F401  registers the film's side of the kit
+    out = []
+    held = [n for n in AS.ORDER if not AS.ends_at_rest(AS.gesture(n))]
+    if sorted(held) != ['sigh', 'slump']:
+        out.append(f'gestures that end away from rest: {held} (only sigh and slump may, held by acting.pose)')
+    F = AS.F
+    old = (0, 2.0, {'look': [(0, 0), (24 * F, 0), (30 * F, 0.5), (38 * F, 0.5), (44 * F, -0.3)]},
+           [(0, {}), (6 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)), (12 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)),
+            (40 * F, dict(brow_up=0.04, wide=0.2))], {}, 'old startle')
+    if AS.ends_at_rest(old):
+        out.append('the measure misses the old startle')
+    _, _, ch, fk, _, _ = AS.gesture('startle')
+    shut = [tk for tk, d in fk if d.get('blink') is True]
+    gasp = min((tk for tk, d in fk if d.get('jaw', 0) >= 0.5), default=None)
+    up = min((tk for tk, v in ch.get('shL', []) if v <= -8), default=None)
+    if not shut or gasp is None or up is None or not (shut[0] < gasp and up < gasp):
+        out.append('the startle does not flinch (eyes shut, shoulders up) before the gasp')
+    peak = [AS.face_at(fk, gasp + i * F)['jaw'] for i in range(0, 8)]
+    if max(peak) - min(peak) < 0.05:
+        out.append('the startle holds its gasp dead still')
+    desc = A.load('coplifting')
+    d2 = copy.deepcopy(desc)
+    b = A.block_for(d2, 'r18')
+    b['gestures'] = [('sigh', 'start')]
+    film = A.film_side('coplifting')
+    clock = A.clock_for(film, b)
+    sp = film['sp'](b['shot'], b['who'], clock('start'), 'neutral', None)
+    L = AS.gesture('sigh')[1]
+    end = A.pose(d2, film, 'r18', sp, clock('start') + L - 0.01)[2].get('nod', 0.0)
+    after = A.pose(d2, film, 'r18', sp, clock('start') + L + 0.2)[2].get('nod', 0.0)
+    if abs(end - after) > 0.05:
+        out.append(f'a sigh jumps back when it ends (nod {end:.2f} -> {after:.2f})')
+    return not out, '; '.join(out) or 'every gesture ends at rest or held; the startle flinches first and never freezes'
