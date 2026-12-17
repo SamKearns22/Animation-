@@ -492,22 +492,34 @@ def _recoil(t):
     return max(_blip(t, T[f'shot{i}'], 0.05, 0.25) for i in (1, 2, 3, 4))
 
 
-def _axe():
-    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+def _practice(name):
+    """A practice-folder module, loaded WITHOUT its side effects on the shared kits (Sam, 17 Dec: the desk chair
+    "noticeably changes shape as he's coming back with the axe": practice.py sets MS.DESK_CHAIR = (0, 4.2) when it
+    loads, and the film first loaded it on the axe return's first frame, so the chair jumped back 0.45 m mid-shot).
+    Every setting of the room, the drawing kits and the people kit is put back as it was before the load."""
+    import importlib
+    if name in sys.modules:
+        return sys.modules[name]
     p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
     if p not in sys.path:
         sys.path.insert(0, p)
-    import vetoed_axe
-    return vetoed_axe
+    kits = [MS, MV, MC, B, body, V, people, VP]
+    keep = [(m, k, getattr(m, k)) for m in kits for k in dir(m) if k.isupper() or k in ('SS',)]
+    mod = importlib.import_module(name)
+    for m, k, v in keep:
+        if getattr(m, k, None) is not v:
+            setattr(m, k, v)
+    return mod
+
+
+def _axe():
+    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+    return _practice('vetoed_axe')
 
 
 def _pm():
     """The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
-    p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
-    if p not in sys.path:
-        sys.path.insert(0, p)
-    import pourmatch
-    return pourmatch
+    return _practice('pourmatch')
 
 
 def trump_pose(t, sp, walking):
