@@ -293,13 +293,16 @@ ARMPIT = (0.35, 0.5)  # the arm's line over the body starts at the armpit (a thi
 #                       reaches full width by halfway: where the old fade (0.3 to 0.6) first read as a line
 # Armpit line (Sam, 17 Dec: "the seam where the inner arm connects to the torso/shoulder area, isn't quite right ...
 # too much open area there"): with ARMHOLE on (a person's 'armhole', stamped by people.new_film_flags) the arm's line
-# over the body starts higher (ARMPIT_HIGH) and runs on up as the sleeve's seam (_armhole): a curve up and over the
-# arm's top towards the shoulder, lifting like a pen before the body's outline. Side on, both of the arm's edges are
-# over the body, so the two curves make the shoulder's round cap (before, the arm's top half did not show at all).
+# over the body starts higher (ARMPIT_HIGH) and runs on up (_armhole): a short curve rising into the shoulder that
+# fades out at about the joint's height, NEVER over the arm's top (Sam, 17 Dec: "one flowing body, not an entirely
+# isolated segmented arm"; kittest armpit_line_starts_high refuses ink over the top). Side on, both of the arm's edges
+# are over the body: two short rising lines with a wide gap at the top (before, the arm's top half did not show).
 ARMHOLE = [False]
 ARMPIT_HIGH = (0.18, 0.26)
 SEAMS = []          # the seams waiting for their person to be finished (one_line.__exit__ draws them)
-CAP = dict(a0=0.22, foot=0.65, into=0.06, room=1.2, up=0.1, reach=0.15, both=0.45, margin=1.6, thin=0.0)
+CAP = dict(a0=0.22, foot=0.65, into=0.06, room=1.2, up=0.1, reach=0.15, both=0.45, margin=1.6, thin=0.0, chest=0.0)
+# chest > 0 (judge's look, 17 Dec chat 2, shown to Sam beside the built one): the front line turns INTO the chest instead
+# (ending this many arm half-widths past the arm's inner edge, CAP['up'] below the joint), fading open on the body
 
 
 class one_line:
@@ -347,9 +350,9 @@ def _one_line(a, fill, zone, taper, inside, band, ow):
 def _armhole(img, x0, y0, X0, Y0, ux, uy, ul, foot, inside, fore, ow, sleeve):
     """Armpit line (Sam, 17 Dec): the sleeve's seam. The line already drawn down the arm's side over the body (front on
     the arm's inner edge; from behind the body's own side, which the arm hangs behind; side on, both of the arm's
-    edges) is found in the picture, and from a little below its top a short curve runs on up and over the arm's top
-    towards the shoulder (a quarter of an oval: upright where it leaves the line, level at the top), thinning like a
-    pen lifting, and stopped CAP['margin'] line widths inside the body's outline so it never meets it (no notch, no
+    edges) is found in the picture, and from a little below its top a short curve runs on up into the shoulder,
+    fading out at about the joint's height and never over the arm's top (CAP up 0.1, reach 0.15; side on the two lines
+    keep a wide gap, CAP both); with CAP chest > 0 the front line turns into the chest instead. Stopped CAP['margin'] line widths inside the body's outline so it never meets it (no notch, no
     stuck-on cap: Ad-Vanced Notice note 14). The line is the ink nearest the arm's edge on that side at the window's
     foot that runs down to it (so a lapel, a lanyard or a drawstring is never taken for it). Never over the forearm; an
     arm raised off the body has no such line, so no seam. Solid ink grown out of a line, so no loose piece and no V.
@@ -408,7 +411,10 @@ def _armhole(img, x0, y0, X0, Y0, ux, uy, ul, foot, inside, fore, ow, sleeve):
         slope = np.polyfit(along[below], across[below], 1)[0] if below.sum() > 6 else 0.0
         ce = cc - sg * CAP['reach'] * hw0 if len(lines) == 1 else cc + sg * CAP['both'] * hw0
         ae = -CAP['up'] * hw0
-        if len(lines) == 1 and abs((cmax if ce > cc else cmin) - c0) < CAP['room'] * hw0:
+        chest = CAP['chest'] > 0 and len(lines) == 1
+        if chest:
+            ce = cc + sg * (1 + CAP['chest']) * hw0
+        if len(lines) == 1 and not chest and abs((cmax if ce > cc else cmin) - c0) < CAP['room'] * hw0:
             continue                       # no room to turn over the arm's top (from behind, the back's own side line
             #                                runs up near the arm's outer edge): a seam there only doubles the outline
         lead = 0.35 * (a_s - ae)                                  # leaves along the line's own slant, then rises
@@ -425,7 +431,7 @@ def _armhole(img, x0, y0, X0, Y0, ux, uy, ul, foot, inside, fore, ow, sleeve):
             cv2.circle(lay, (int(round(X * 4)), int(round(Y * 4))), int(round(r * 4)), 255, -1, cv2.LINE_8, 2)
     rgb = crop[..., :3].astype(int)
     cloth = (np.abs(rgb - np.array(sleeve[:3])).sum(2) < 30) | (np.abs(rgb - np.array(_lit(sleeve)[:3])).sum(2) < 30)
-    ok = (lay > 0) & foot & ~fore & (dfig > m) & (cloth | ink)
+    ok = (lay > 0) & (foot | (inside if CAP['chest'] > 0 else False)) & ~fore & (dfig > m) & (cloth | ink)
     if not ok.any():
         return
     crop[ok, :3] = INK
