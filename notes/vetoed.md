@@ -189,3 +189,14 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - Light in a place seen in more than one shot (brief: "light"): light from a real source in the place (window, lamp, moon); the first view of a place is its main style; PLACE_VIEWS names each view so every other one keeps its light. Tool: places.py (places file); lightcheck.py (PLACE_VIEWS). Not: light set per shot (The Patriot 5 notes 39, 44, 47, 48). Proof: kittest places_keep_one_light.
 - A new or complex move: reaching, taking, carrying, stepping, opening, moving through a set, people and things passing in front of each other (brief: "door"): moves by numbers: the room as solids in metres; every target tried from every sensible standing spot by the standard tests before drawing; only what passed is planned; arms and feet solved from where hands and feet must be, feet pinned to the floor; checked every 12th of a second, finer only round a fault; after any change every body part looked at. Tool: moveplan.py (sweep, judge_with, assign, timeline, arm_to, scan, record); world.py (THROUGH, SEEN, LAYER, LOOK); stepup.py (feet). Not: moves posed by eye then fixed note by note (Coplifting robber, chats 7-13: through the fridge and door, two drinks in one hand). Proof: rule 102; kittests moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front.
 - Eyes wide, a stare, shock (brief: "stare"): the house eye that opens wide (the lids open, the coloured part keeps its size so white shows round it). Tool: faces.eyes (wide); turnhead.eyes (st['wide']); the acting set. Not: eyes that could not open (The Patriot 5, 51).
+
+## 17 Dec, final chat: the bottle vanished (Sam, after upload)
+Cause: people_at drew the pour's items only until fire + 2.0 s, and those items included the bottle stood on the desk
+("for the rest of the film"). The bottle went at 32.08 s, as the fire spread. No check read it: the pop-in test needs
+scene(t), which this film lacks; probe_marks is opt-in and no film used it. Source fixed (items from the pour to the end);
+the delivered film was NOT re-rendered (Sam: investigate and prevent, not re-render).
+Prevention: source/permanence.py, run by preflight for every film with people_at: any drawn kind that disappears before
+the film ends is a fault unless the film's LEAVES names it. Checked on the old code: it flags the bottle at 32.08 s.
+Open: the thrown axe leaves the drawing at 23.42 s (it falls below the floor in the flight code); not in LEAVES, so the
+next Vetoed pre-flight stops on it until someone checks where it lands.
+Also found in the final: 4 frames (17.08-17.5 s) came out as a wide room view in the parallel render only; re-drawn singly.

@@ -197,6 +197,10 @@ BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam
     ('chop: up', T['chop1'] - 0.4), ('chop: bite', T['chop1'] + 0.2), ('between chops', T['chop2'] + 0.7),
     ('kerosene in', T['in2'] + 1.0), ('the pour', T['pour'] + 1.0), ('the match', T['strike'] + 0.3),
     ('the desk goes up', T['fire'] + 0.7), ('"Vetoed."', L[3]['start'] + 0.3)]}
+# Drawn things that go on purpose (source/permanence.py): the door shot's own set, the body's poses, what is thrown,
+# held, poured or struck and then gone. The thrown axe is NOT listed: where it lands is unchecked (see notes).
+LEAVES = ('_walk_in', 'door_items', 'trump_items', 'flying_gun_item', 'held_axe_items', 'stream_item',
+          'match_fall_item')
 HOOK = ('President Vetoes Epstein Bill 🇺🇸', {'y': 250})   # Sam's text (17 Dec); placement as MidTerminal's
 
 # The blocking (metres, plan: x east = screen right in shot 2, z north = away from the desk camera).
@@ -916,8 +920,8 @@ def people_at(t):
             out += _axe().held_axe_items(t, T)                  # the held axe over his head and the bill (Sam's note)
         if T['drop_axe'] - 0.2 <= t < T['out2'] + 1.0:
             out += _axe().axe_items(t, T)                       # the axe thrown down (vetoed_axe.py)
-        if T['pour'] <= t < T['fire'] + 2.0:
-            out += _pm().items(t)
+        if T['pour'] <= t:                                      # the bottle stays on the desk to the end (Sam, 17 Dec:
+            out += _pm().items(t)                               # it had been cut off 2 s after the fire); the rest end themselves
         if t >= T['fire']:
             out.append(fire_item(t))
             fl = floor_fire_item(t)

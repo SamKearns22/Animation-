@@ -681,6 +681,8 @@ def main():
         import mounts
         shared += mounts.check()
     shared += kitchecks.marks(film)             # rule 13: marks on real surfaces
+    import permanence                           # Sam, 17 Dec (Vetoed): nothing drawn goes missing on its own
+    shared += permanence.faults(film)
     shared += kitchecks.sounds(film)            # rule 13: a sound tied to a thing only with it in frame, once a hit
     shared += hookcheck.faults(film)            # the Hook Text clear of the signs and readouts listed
     import setcheck
