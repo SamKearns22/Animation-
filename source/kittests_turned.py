@@ -8,6 +8,8 @@ MAP
   far_edge_keeps_hair() .. three-quarter behind, the far edge above the brow is hair, not a strip of face
   pale_hair_inked() ...... white hair keeps its ink line on pale paper, from the side and behind
   turned_hair_has_strands() side on and behind the hair shows strands, and its foot behind is no level cut
+  side_collar_on_body() .. side on, no piece of the clothes floats behind the neck (the polo's risen band; check chat)
+  long_hair_no_temple_hook() turned, no ink line inside long hair at the temple (Mei's hook; check chat)
 """
 import numpy as np
 
@@ -200,4 +202,56 @@ def turned_hair_has_strands():
         _, orise, oflat = _hair_marks(sp, 180, False)
         ok &= s90 >= 4 and s180 >= 4 and rise >= 0.025 and flat < 0.7 and oflat >= 0.9
         out.append(f'{who}: strands {s90:.0f}/{s180:.0f} per 1000, foot rise {rise:.3f} level {flat:.2f} (old {orise:.3f}, {oflat:.2f})')
+    return ok, '; '.join(out)
+
+
+def _cloth_gained(sp):
+    """Side on: pixels of the clothes' colours (the jacket, its lighter collar shade) in the new drawing that the old
+    drawing (the same clothes, collar at the neck's foot) has no cloth at."""
+    col = np.array(sp.get('jacket', (34, 40, 62))[:3])
+    cloth = lambda a: np.all(np.abs(a - col) <= 14, axis=2) | np.all(np.abs(a - np.minimum(col + 10, 255)) <= 6, axis=2)  # noqa: E731
+    a, _ = _draw(sp, 90, True)
+    b, _ = _draw(sp, 90, False)
+    return int((cloth(a) & ~cloth(b)).sum())
+
+
+@test
+def side_collar_on_body():
+    """R6 check chat: side on, the back collar's rise (views.back_collar_risen) drawn through the side's wrap put the
+    polo's band beyond the neck's back edge, a navy block in the air behind the neck (Coplifting's manager and
+    employee). Side on every back piece keeps its collar at the neck's foot (people.kit_torso_view): the new drawing
+    puts cloth nowhere the old has none (under 40 pixels)."""
+    out, ok = [], True
+    cast = _cast('coplifting')
+    for who in ('manager', 'employee', 'robber'):   # the polo twice, the hoodie (the officers' black vest is ink's colour)
+        n = _cloth_gained(cast[who])
+        ok &= n < 40
+        out.append(f'{who}: {n} new cloth pixels')
+    return ok, '; '.join(out)
+
+
+def _ink_in_hair(sp, yaw, new):
+    """Ink dots lying inside the hair: every dot within 6 of them is hair or ink (none is skin or paper)."""
+    import cv2
+    a, _ = _draw(sp, yaw, new)
+    ink = np.all(np.abs(a - np.array((24, 20, 22))) <= 6, axis=2)
+    hair = np.all(np.abs(a - np.array(sp['hair_c'][:3])) <= 6, axis=2)
+    other = (~hair & ~ink).astype(np.uint8)
+    near_other = cv2.dilate(other, np.ones((13, 13), np.uint8)) > 0
+    return int((ink & ~near_other).sum())
+
+
+@test
+def long_hair_no_temple_hook():
+    """R6 check chat: turned, the long hair's front cap (people_parts._hair_front) inked its near edge down the temple
+    where it lies over the fall, a hook of ink inside the hair (Huang-derful's Mei, side on; noted in the R6 analysis,
+    fault 7). New films ink the hairline only where it meets the face (turnhead.line_off_hair): side on and
+    three-quarter, under a third of the old drawing's ink inside the hair, and the old has some."""
+    out, ok = [], True
+    cast = _cast('huangderful')
+    for who in ('mei',):   # (Lin's hair is ink's own colour: not measurable this way; seen fixed on the check sheet)
+        for yaw in (45, 90):
+            n, o = _ink_in_hair(cast[who], yaw, True), _ink_in_hair(cast[who], yaw, False)
+            ok &= o >= 60 and n * 3 <= o
+            out.append(f'{who} {yaw}: {n} (old {o})')
     return ok, '; '.join(out)

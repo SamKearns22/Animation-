@@ -1227,7 +1227,10 @@ def kit_torso_view(img, p, sp, view, seated=False):
         if view in ('three', 'side'):
             _draw_piece(e, _extras()[e][1], img, V.WrapPen(img, p, sp, view, seated), sp, 0.0)
         if tv[e]['back'] and view in ('three_back', 'back', 'side'):
-            _draw_piece(e, tv[e]['back'], img, V.WrapPen(img, p, sp, view, seated, face='back'), sp, 0.0)
+            bsp = dict(sp, turned_r6=False) if view == 'side' else sp   # R6 check chat: side on, a back piece's
+            # risen collar (views.back_collar_risen) wraps past the neck's back edge and floats in the air (the polo's
+            # band behind the manager's neck): side on every back piece keeps its collar at the neck's foot
+            _draw_piece(e, tv[e]['back'], img, V.WrapPen(img, p, sp, view, seated, face='back'), bsp, 0.0)
 
 
 def _head_parts():

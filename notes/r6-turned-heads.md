@@ -102,7 +102,7 @@ Gate (Statement One and Right first time):
 
 ## Sam's answers (17 Dec: "Y to all")
 Y to 1 (the plan), Y to 2 (Coplifting takes the new turned heads; finished films keep their look), Y to 3 (the small side-on fixes).
-Next: build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec): learn the back of the head and hair from behind from photos, then fixes 1-6 in turnhead, people_parts and the views torso, with the five kit tests; chat 2 (Opus medium): the check (point 7) and Sam's sheet.
+Then (done): build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec): learn the back of the head and hair from behind from photos, then fixes 1-6 in turnhead, people_parts and the views torso, with the five kit tests; chat 2 (Opus medium): the check (point 7) and Sam's sheet.
 
 ### Asked (answered above)
 1. Y/N: go ahead with the fix plan (two chats, about 7.5% of a week).
@@ -143,5 +143,34 @@ Next: build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec):
   reruns `kittests.py --changed` once.
 - Sheet sent to Sam: notes/r6/r6-before-after.jpg (notes/r6/beforeafter.py). heads.py takes R6=1 / R6=0 to force the
   new or old drawing for a finished film's people.
-- Next: chat 2 (Opus medium): the check (point 7): the whole cast set in five views close up and at phone size,
+- Then (done below): chat 2 (Opus medium): the check (point 7): the whole cast set in five views close up and at phone size,
   critique pack (rule 89), Mei's hook; then Sam's look.
+
+## Check chat 2 (17 Dec, session_01J1JB7ZA7LXrDXp7mXvuLcM's follow-on, Opus medium): DONE
+- Merged first: claude/great-goldberg-xe0hd0 (one overrides log line).
+- Drawn, new drawing forced on (R6=1): 20 people, five views, close up (notes/r6/check/heads-1-coplifting.jpg,
+  heads-2..4) and at phone size (phone-1-coplifting.jpg, phone-2..4). Coplifting's five first.
+- Found and fixed in the tool (each with a kit test that fails without the fix, passes with it):
+  1. Side on, the risen back collar (build fix 1) floated as a navy block behind the neck (the polo: manager,
+     employee). The side view's wrap put it past the neck's back edge. people.kit_torso_view: side on, a back piece
+     keeps its collar at the neck's foot. Test side_collar_on_body.
+  2. Mei's temple hook (fault 7, left by build chat 1): not her house route but people_parts._hair_front's long cap,
+     its near edge down the temple inked over the fall. turnhead.line_off_hair inks a hairline only where it meets
+     something not this hair (new films). Test long_hair_no_temple_hook. Lin had it too: gone.
+  3. Critique (rule 89, pack source/data/critique/r6-turned-heads/r1-p1, recorded): three-quarter behind, the neck's
+     line stopped above the collar on the far side where the collar dips, the jaw's edge showing as a step (11 of 20).
+     turnhead.collar_ends: each neck edge runs to the collar line at its side. Kept green by the R6 tests.
+- STILL OPEN (asked Sam): balding men from behind (Dunmore, inmate 2): the hair ring (turnhead.BAND) still reads as
+  a band or wrapped beard (the critique says so too: fault 3 not solved to the eye). It is where the photos put it;
+  what reads wrong is its look: thick, solid, darker than a fringe. Proposed: drawn as close-cut hair (thinner,
+  a shade toward the skin, short strokes), matched on the front's side patches. About 0.5% of a week.
+- Critique points left as not this job: Kemi's hard hat width (famous head, front too); my sheet crops; Mei and Lin
+  look alike (cast choice); long dark hair a wide mass from behind (as the old drawing; a long-hair job); beard
+  sliver beside the neck three-quarter behind (the far jaw's beard, measured to show there).
+- Sam's sheet: notes/r6/r6-check.jpg (notes/r6/check/samsheet.py).
+- Wider run (`kittests.py --changed HEAD~6 --jobs 4`, 171 tests): every red was red on the main line before this
+  chat (checked in a copy: named_lines_shared_inputs_milburn, people_from_a_description, hair_fits_photos,
+  old_sides_only_for_finished_films), already marked, or needs 'soundfile' (not installed here); shoulder_join_one_line
+  and body_check_headless red only in the 4-at-once run, green alone, before and after.
+- App cost: get_session gave no usage figure for this chat (none in external_metadata), so no appcost line.
+Next: Sam's answer on the balding band (Y: a small fix chat, Opus medium, turnhead.BAND's look); then R6 is done.

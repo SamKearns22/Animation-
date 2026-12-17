@@ -439,5 +439,56 @@
    }
   }
  ],
- "checks": {}
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-17",
+    "hunt": 1,
+    "faults": 10,
+    "cant_tell": 4,
+    "open": [
+     "7,15 P8 P4: views 4-5 - the beard is a thick dark (7) or grey (15) band wrapped across the whole back of the skull; views 1-2 have detached patches outside the ",
+     "3-5,10 P8: view 4 - a beard sliver hangs down beside the neck, past the jaw (worst on 10), reading as a loose scrap.",
+     "18,24 P11: all views - hard hat far wider than the head, the brim a spiky floating shape in views 3-5; in 24 (row 3) the hat is still the widest part of the fig",
+     "3-4,6,15 P5: stray vertical tick at the shoulder edge in view 3 (3, 4); round black blobs at the shoulder edge in views 2 and 4 (3, 15); black patches in 6.",
+     "1-5,9-10,14-15,17,19 P11: view 4 - a vertical line and a step down one side of the neck, so the neck outline breaks.",
+     "12-13,23 P4: the same person drawn twice, same hair, red top and face; they cannot be told apart at phone size (23 rows 2 and 3 are matching red dresses).",
+     "12-13 P8: views 3-5 - hair is a shapeless black mass much wider than the straight hair in the front view; no neck or ears; it cannot be read as the front's hair",
+     "2,12-13,19 A1: the top of the hair or bun touches or is cut off by the top edge of the panel.",
+     "19 P4: view 1 - the hair outline is jagged and lumpy, but smooth in the other four views.",
+     "11,17 P8: view 3 - the hair block with a flat vertical edge cuts across the forehead, not matching the front fringe.",
+     "21-24 P3 P5 P6 P7 P13: figures are about 130 px wide on the check sheet; full-size figures (arms, hands, feet, sleeves) would show it.",
+     "21-24 P8: face and body direction match in every row I can see, but hands on the right sides and anything on the back cannot be checked; full-size figures would",
+     "21-24 P14 P4 P2: eyes, glasses, beards and any feeling are specks at 130 px; full-size figures would show it.",
+     "21-23 P11: whether the neck is there and the head the right size for the body; full-size figures would show it."
+    ]
+   }
+  ],
+  "lines": {
+   "P8": {
+    "faults": 4,
+    "false": 0
+   },
+   "P4": {
+    "faults": 3,
+    "false": 0
+   },
+   "P11": {
+    "faults": 2,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "A1": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }

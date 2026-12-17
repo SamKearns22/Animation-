@@ -1,0 +1,56 @@
+== critique, round 1 pass 1 (2026-12-17): 10 fault(s), 4 can't tell
+-- look.md --
+1: Blonde woman, navy top, head turning front to back; braid at back. Neutral.
+2: Dark-skinned woman, dark hair in bun, navy top, head turning front to back.
+3: Man, brown hair, yellow-black high-visibility vest, head turning front to back. Neutral.
+4: Bearded dark-haired man, yellow-black vest, head turning front to back. Neutral.
+5: Man, grey-brown hair, short stubble, dark top, head turning front to back.
+6: Elderly white-haired woman, glasses, red jacket, head turning front to back.
+7: Bearded dark-skinned man, grey top, head turning front to back. Neutral.
+8: Woman, tan bob hair with fringe, teal top, head turning front to back.
+9: Grey-haired man, glasses, dark suit, tie, head turning front to back.
+10: Bearded brown-haired man, grey top, head turning front to back. Neutral.
+11: Older grey-haired man, dark top, head turning front to back. Serious.
+12: Woman, long dark hair, red top, head turning front to back. Neutral.
+13: Woman, long dark hair, red top, head turning front to back.
+14: Older white-haired man, dark suit, head turning front to back.
+15: Bald man, glasses, grey beard, dark top, head turning front to back.
+16: Woman, straight grey-white bob, dark top, head turning front to back.
+17: Older woman, grey-beige hair, purple top, head turning front to back.
+18: Dark-skinned woman, white hard hat, long black hair, glasses, orange trim, head turning.
+19: Man, lilac-grey hair, navy jacket, white collar, head turning front to back.
+20: Woman, brown bob with fringe, navy top, head turning front to back.
+21: Full-body turnaround rows: blonde woman navy uniform; bun woman navy; man in POLICE vest; bearded POLICE vest man; grey-haired man.
+22: Full-body turnaround: white-haired person red jacket black sash; grey-top man; teal-top woman; dark suit man; bearded man grey.
+23: Full-body turnaround: dark outfit man; red dress woman twice; navy suit white-haired man; bald man dark suit.
+24: Full-body turnaround: grey-bob woman black suit; purple top woman; hard hat woman orange vest; lilac-haired man; brown-bob woman badge.
+-- result.md --
+## Faults
+FAULT P8 P4 [7, 15]: views 4-5 - the beard is a thick dark (7) or grey (15) band wrapped across the whole back of the skull; views 1-2 have detached patches outside the head outline beside the ears.
+FAULT P8 [3, 4, 5, 10]: view 4 - a beard sliver hangs down beside the neck, past the jaw (worst on 10), reading as a loose scrap.
+FAULT P11 [18, 24]: all views - hard hat far wider than the head, the brim a spiky floating shape in views 3-5; in 24 (row 3) the hat is still the widest part of the figure.
+FAULT P5 [3, 4, 15, 6]: stray vertical tick at the shoulder edge in view 3 (3, 4); round black blobs at the shoulder edge in views 2 and 4 (3, 15); black patches in 6.
+FAULT P11 [1-5, 9, 10, 14, 15, 17, 19]: view 4 - a vertical line and a step down one side of the neck, so the neck outline breaks.
+FAULT P4 [12, 13, 23]: the same person drawn twice, same hair, red top and face; they cannot be told apart at phone size (23 rows 2 and 3 are matching red dresses).
+FAULT P8 [12, 13]: views 3-5 - hair is a shapeless black mass much wider than the straight hair in the front view; no neck or ears; it cannot be read as the front's haircut turned.
+FAULT A1 [2, 12, 13, 19]: the top of the hair or bun touches or is cut off by the top edge of the panel.
+FAULT P4 [19]: view 1 - the hair outline is jagged and lumpy, but smooth in the other four views.
+FAULT P8 [17, 11]: view 3 - the hair block with a flat vertical edge cuts across the forehead, not matching the front fringe.
+CAN'T TELL P3 P5 P6 P7 P13 [21-24]: figures are about 130 px wide on the check sheet; full-size figures (arms, hands, feet, sleeves) would show it.
+CAN'T TELL P8 [21-24]: face and body direction match in every row I can see, but hands on the right sides and anything on the back cannot be checked; full-size figures would show it.
+CAN'T TELL P14 P4 P2 [21-24]: eyes, glasses, beards and any feeling are specks at 130 px; full-size figures would show it.
+CAN'T TELL P11 [21-23]: whether the neck is there and the head the right size for the body; full-size figures would show it.
+
+## Checked
+1-24 (on 21-24, A1 A3 P1 P10 P12 are ok: every row reads as a person, the head faults above were looked for there, nobody holds anything, nothing touches, nobody speaks; the other lines are listed above)
+
+## Cold look
+11: I wrote "serious"; it is a broad smile with teeth, so I got the feeling wrong. 1: I said braid; it is a ponytail with a band. 15 and 7: I read the dark band as a beard or hair, so the wrap-around was not seen cold. Missed: earrings and patterned scarf (17), necklace (16), smile (11). 12 and 13 read as the same person.
+
+## Not on the list
+Two or more panels sharing one template (bob on 8, 16, 20); suggested line: no two people share a head shape or hairstyle outline.
+White and pale hair (6, 14, 16) is low contrast against the cream background; suggested line: every hair colour separates from the backdrop.
+Head views cropped at the bottom through the shoulders; suggested line: every view shows the same shoulder width.
+Panel 11 is the only smile; suggested line: expressions in a set are the same.
+Neck line differing between views; suggested line: the neck outline is continuous in every view.
+

@@ -890,6 +890,38 @@ def poly_on_hair(img, p, pts, colour, lw=2.2):
         d.line(run, fill=INK, width=base.w(lw), joint='curve')
 
 
+def line_off_hair(p, pts, colour, lw=2.4, r=4, tol=SAME_TOL, share=0.92):
+    """R6 check chat: an open hairline (pen units) inked only where it meets something that is not this hair: a point
+    whose dots all round (within r) are already the hair's own colour lies INSIDE the hair (turned, the long cap's
+    near edge down the temple lay over the fall: Mei's ink hook at the temple, side on). The fill is drawn first."""
+    if not NEW[0]:
+        p.line(pts, INK, lw)
+        return
+    from PIL import ImageDraw
+    base = p.pen if hasattr(p, 'pen') else p
+    a = np.asarray(base.img.convert('RGB')).astype(int)
+    Hh, W = a.shape[:2]
+    col = np.array(colour[:3])
+    q = [tuple(base.cam.P(*pt)) for pt in pts]
+    ink = []
+    for x, y in q:
+        xi, yi = int(round(x)), int(round(y))
+        y0, y1, x0, x1 = max(0, yi - r), min(Hh, yi + r + 1), max(0, xi - r), min(W, xi + r + 1)
+        blk = a[y0:y1, x0:x1].reshape(-1, 3)
+        ink.append(not len(blk) or np.mean(np.all(np.abs(blk - col) <= tol, axis=1)) < share)
+    d = ImageDraw.Draw(base.img)
+    run = []
+    for pt, k in zip(q, ink):
+        if k:
+            run.append(pt)
+        else:
+            if len(run) > 1:
+                d.line(run, fill=INK, width=base.w(lw), joint='curve')
+            run = []
+    if len(run) > 1:
+        d.line(run, fill=INK, width=base.w(lw), joint='curve')
+
+
 def _on_same_hair(img, m, x0, y0, q, colour, r=4, tol=14, prior=None):
     """For each outline point, True when the dots just outside the top's shape are already this hair's own colour
     (a long fall drawn behind it): ink there is a line inside one part (onepart check; Huang-derful's Jing and Yan,
@@ -951,7 +983,18 @@ def clipped(img, p, mask, draw):
     img.alpha_composite(layer)
 
 
-def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0, v_end=None):
+def collar_ends(view, nw=1.0):
+    """R6 check chat: where the back collar's line (views.back_rise) meets the neck's two edges, body units: from
+    three-quarter behind it falls towards the front (the far, right side), so the neck's right edge runs on down to it
+    (stopped level at the chin, it left a gap where the jaw's edge showed as a step: the critique, 11 people)."""
+    import views as V
+    c = V.BACK_COLLAR_Y
+    if view == 'three_back':
+        return c - 3 + V.BACK_COLLAR_SAG * 0.65 ** 2, c + 6 + V.BACK_COLLAR_SAG * 1.35 ** 2
+    return c + V.BACK_COLLAR_SAG, c + V.BACK_COLLAR_SAG
+
+
+def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0, v_end=None, ends=None):
     """From behind, the neck is nearer than the jaw: its top drawn again over the head's lower half (up to the nape),
     so only the near cheek shows beside it. v_end: where it stops (R6: just above the back collar, at the chin)."""
     import views as V
@@ -962,6 +1005,9 @@ def neck_over(p, f, view, skin, v_top=0.7, lw=2.6, nw=1.0, v_end=None):
     left = [(hx - V.back_neck(y, nw), y) for y in ys]
     right = [(hx + V.back_neck(y, nw), y) for y in ys]
     p.poly(left + right[::-1], skin, None)
+    if ends:                                          # R6: each edge on down to the collar's line at its side
+        left += [(hx - V.back_neck(y, nw), y) for y in np.linspace(y1, max(y1, ends[0]), 4)[1:]]
+        right += [(hx + V.back_neck(y, nw), y) for y in np.linspace(y1, max(y1, ends[1]), 4)[1:]]
     for edge in (left, right):
         p.line(edge, INK, lw)
 
@@ -1093,7 +1139,8 @@ def draw_head(img, p, sp, t, view, hx, hy):
     outline(p, f, view, skin, fill=False)
     if view in ('three_back', 'back') and not sp.get('nape_in_head'):   # lying (lying_flat): its own neck bends up
         neck_over(p, f, view, sp.get('neck_c', skin), nw=sp.get('neck_w', 1.0),
-                  v_end=0.99 if sp.get('turned_r6') else None)   # R6: the back collar rises to the chin                 # from the collar; drawn again over a tipped head it was a
+                  v_end=0.99 if sp.get('turned_r6') else None,
+                  ends=collar_ends(view, sp.get('neck_w', 1.0)) if sp.get('turned_r6') else None)   # R6: the back collar rises to the chin                 # from the collar; drawn again over a tipped head it was a
         #                                               square block, a blindfold with his hair band (Sam, 11 Nov, 18)
     if P.over:
         P.over(img, p, f, L, sp, view)
