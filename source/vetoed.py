@@ -24,6 +24,8 @@ MAP
 
     python3 source/vetoed.py stills OUT_DIR T [T ...]   stills at these times (seconds; the paper look for Sam)
     python3 source/vetoed.py shots                      the timeline in numbers
+    python3 source/vetoed.py clip OUT.mp4 T0 T1         a stretch for Sam: frames at 12 a second with the paper look,
+                                                        Sam's voice takes where they fall (gaps left for his sounds)
     python3 source/rough.py board vetoed OUT.jpg        the shot board
 """
 import math
@@ -40,6 +42,7 @@ import midterminal_set as MS     # noqa: E402  the Oval Office in 3D
 import midterminal_cast as MC    # noqa: E402  Trump
 import midterminal_moves as MV   # noqa: E402  the door, the walk-in, flat flames
 import people                    # noqa: E402  the aide (story/vetoed-people.txt)
+import vetoed_props as VP        # noqa: E402  the axe, the bottle, the matchbox and match, the held bill
 import views as V                # noqa: E402
 from ed import INK               # noqa: E402
 
@@ -53,30 +56,37 @@ HAS = {'people', 'rooms', 'voices', 'effects', 'props'}
 TITLE = ()                                        # no title (CLAUDE.md)
 WHO = ('aide', 'trump')
 CAST = dict(people.install(people.load(NAME)), trump=MC.TRUMP)
-# The script, word for word (brief rows 4, 6, 19). est: seconds until Sam's takes replace them (he records them).
+# The script as Sam recorded it (17 Dec, his two takes: source/audio/vetoed-mr-president.m4a and vetoed-vetoed.m4a;
+# heard by words.py). Sam's take says "Mr. President, ... Act here for you to sign into law": his own words, played as
+# recorded. The take is one breath across the cut, so it is ONE line (the voice check reads a take per line): the cut
+# falls in its pause after "Act" (take 4.51 s; brief row 6, "continuing seamlessly"). `take`: (from, to) seconds in the
+# file; `at`: where the take's 0 sits on the film's clock. Speech-to-text hears "Act 2 here" (twice, also on the
+# slice alone): written "two" until Sam says otherwise.
 LINES = [
-    dict(n=1, audio='vetoed-1', who='aide', text='Sir, I have the Epstein Files Transparency Act', est=2.9),
-    dict(n=2, audio='vetoed-2', who='aide', text='for you to sign into law.', est=1.5),
-    dict(n=3, audio='vetoed-3', who='trump', text='Vetoed. I vetoed it.', est=1.8),
+    dict(n=1, audio='vetoed-mr-president', who='aide',
+         text='Mr. President, I have the Epstein Files Transparency Act two here for you to sign into law.',
+         take=(0.0, 6.87)),
+    dict(n=3, audio='vetoed-vetoed', who='trump', text='Vetoed. I vetoed it.', take=(0.0, 4.95)),
 ]
 L = {ln['n']: ln for ln in LINES}
+SPEECH = {'vetoed-mr-president': [(0.98, 1.56), (2.26, 4.42), (4.6, 6.51)],     # audiokit.pauses on Sam's takes
+          'vetoed-vetoed': [(1.15, 1.68), (3.2, 3.86)]}
+WORD = {'sign': 5.58, 'vetoed1': 1.15, 'I': 3.2}                               # words.py word starts (take seconds)
 
-# The timeline (beat sheet order; Sam adds every sound himself, so each shot, chop, pour, strike and whoosh is a beat
-# with a clear gap after it). Estimates: the voice takes move the line beats; the silent beats keep their lengths.
+# The timeline (beat sheet order; Sam adds every sound effect himself, so each shot, chop, pour, strike and whoosh is
+# a beat with a clear gap after it). The voice beats come from Sam's takes; the silent beats keep their lengths.
 T = {}
-T['open'], T['wide'] = 0.1, 0.45                  # the door swings open as he pushes it, on "Sir"
-L[1]['start'] = 0.3
-L[1]['end'] = L[1]['start'] + L[1]['est']
+AT1 = 0.3 - 0.98                                  # take 1's clock: "Mr. President" starts at 0.3 s, as he pushes the door
+T['open'], T['wide'] = 0.1, 0.45                  # the door swings open as he pushes it, on "Mr. President"
+L[1]['start'], L[1]['end'] = AT1 + 0.98, AT1 + 6.51
 T['threshold'] = 1.7                              # he crosses into the room
-T['cut2'] = L[1]['end'] + 0.05                    # the cut, line 2 straight on ("continuing seamlessly")
-L[2]['start'] = T['cut2']
-L[2]['end'] = L[2]['start'] + L[2]['est']
-T['lay'] = L[2]['start'] + 0.6                    # the paper goes down on "sign"
-T['back'] = L[2]['end'] + 0.05                    # he steps back to his mark, hands together
+T['cut2'] = AT1 + 4.51                            # the cut in the take's pause, line 2 straight on ("seamlessly")
+T['lay'] = AT1 + WORD['sign']                     # the paper goes down on "sign"
+T['back'] = L[1]['end'] + 0.05                    # he steps back to his mark, hands together
 T['stare'] = T['back'] + 0.6                      # the silence, held too long
-T['stand'] = T['stare'] + 3.0                     # Trump stands
-T['draw'] = T['stand'] + 1.0                      # the pistol from inside his jacket
-T['shot1'] = T['draw'] + 0.8                      # four measured shots
+T['stand'] = T['stare'] + 3.0                     # Trump stands (moves.stand_up, STAND_S)
+T['draw'] = T['stand'] + 1.3                      # the pistol from inside his jacket
+T['shot1'] = T['draw'] + 1.0                      # four measured shots
 T['shot2'], T['shot3'], T['shot4'] = T['shot1'] + 0.7, T['shot1'] + 1.4, T['shot1'] + 2.1
 T['toss'] = T['shot4'] + 0.8                      # the pistol tossed away left
 T['out1'] = T['toss'] + 0.4                       # he walks out left
@@ -94,39 +104,84 @@ T['pour'] = T['mark2'] + 0.4                      # poured over the paper and de
 T['matchbox'] = T['pour'] + 2.0
 T['strike'] = T['matchbox'] + 0.6
 T['fire'] = T['strike'] + 0.8                     # the match dropped: the desk goes up
-L[3]['start'] = T['fire'] + 2.2                   # they stare across the flames, then "Vetoed. I vetoed it."
-L[3]['end'] = L[3]['start'] + L[3]['est']
+AT3 = T['fire'] + 2.2 - WORD['vetoed1']           # they stare across the flames, then "Vetoed. I vetoed it."
+L[3]['start'], L[3]['end'] = AT3 + 1.15, AT3 + 3.86
+for _ln, _at in ((L[1], AT1), (L[3], AT3)):
+    _ln['at'] = _at
+
+
+def _cleaned():
+    """Sam's takes through the SHARED cleaner (takes.clean: hum and hiss out, cut to the speech, tone matched,
+    levelled, faded; registered for the voice check). Each line's `start` is where its cleaned voice begins on the
+    film's clock (the file's own seconds keep their place: the cleaner reports what it cut from the start), `_voice`
+    the voice itself: the film plays and the voice check reads the same thing."""
+    import takes as TK
+    voices, cut = TK.clean('vetoed-', {1: ['mr-president'], 3: ['vetoed']})
+    for n, name in ((1, 'mr-president'), (3, 'vetoed')):
+        ln = L[n]
+        ln['_voice'], ln['_cut'] = voices[n], cut[(n, name)]
+        ln['start'] = ln['at'] + ln['_cut']
+        ln['end'] = ln['start'] + len(voices[n]) / TK.SR
+
+
+_cleaned()
+# The lips (the usual way: words.py heard each take; words.track gives each word's mouth shapes inside its own time).
+# Fitted to where the voice is really loud (audiokit.pauses, SPEECH): speech-to-text put "Mr." over the quiet start
+# of the file (0.0-1.1 s) and heard Trump's "Vetoed" as "V -dode", so those words are set from the script.
+HEARD = {
+    'aide': [(0.98, 1.2, 'Mr.'), (1.2, 1.58, 'President,'), (2.26, 2.32, 'I'), (2.32, 2.46, 'have'), (2.46, 2.58, 'the'),
+             (2.58, 2.98, 'Epstein'), (2.98, 3.42, 'Files'), (3.42, 3.98, 'Transparency'), (3.98, 4.42, 'Act'),
+             (4.6, 4.8, 'two'), (4.8, 5.12, 'here'), (5.12, 5.34, 'for'), (5.34, 5.46, 'you'), (5.46, 5.58, 'to'),
+             (5.58, 5.84, 'sign'), (5.84, 6.12, 'into'), (6.12, 6.45, 'law.')],
+    'trump': [(1.15, 1.68, 'Vetoed.'), (3.2, 3.32, 'I'), (3.32, 3.62, 'vetoed'), (3.62, 3.86, 'it.')]}
 DUR = L[3]['end'] + 1.2                           # held on the deadpan; then the CranbriJoos sign-off (finish.py)
 BLACK_AT = DUR
 
 SHOTS = [('door', 0.0, T['cut2']), ('desk', T['cut2'], DUR)]
+import mouths                    # noqa: E402  lip sync (the shared mouth shapes)
+mouths.install(B)
+import words as _WD              # noqa: E402
+TRACK = {'aide': sorted(_WD.track([(a + AT1, b + AT1, w) for a, b, w in HEARD['aide']])),
+         'trump': sorted(_WD.track([(a + AT3, b + AT3, w) for a, b, w in HEARD['trump']]))}
+
+
+def mouth(who, t):
+    shape = mouths.at(TRACK[who], t)
+    return 'rest' if shape == 'rest' else 'v:' + shape
 SHOT_CAST = {'door': ['aide'], 'desk': ['trump', 'aide']}
 LOOKS_AT = {'aide': 'trump', 'trump': 'aide'}     # Trump never looks away from the aide (brief rows 9, 13, 16)
 # The cameras (pos, look, focal). 'door' is MidTerminal's opening camera unchanged (brief row 3). 'desk' is straight on
-# at the Resolute desk (Sam, 17 Dec, 2), set back with a long lens so the aide (nearer) is not much bigger than Trump,
-# the whole desk and the aide sit inside the app-safe area, Trump's way out on the left leaves frame just past the
-# desk's end, and a raised axe (2.45 m) has headroom.
+# at the Resolute desk (Sam, 17 Dec, 2). Board 2 (Sam, 17 Dec: "zoom into the Trump-Aide scene more ... we feel a bit
+# far away"): further back with a longer lens, so the two fill the width; the desk's ends sit at the frame's edges,
+# Trump steps out past its left end, the raised axe keeps headroom; true sizes (desk 1.83 x 0.76 m, Trump 1.90 m, the
+# aide 1.80 m): the aide only looks taller for standing 1.1 m nearer the lens.
 CAMS = {'door': MV.SHOT_CAMS['door'],
-        'desk': ((0.45, 1.35, -2.0), (0.45, 1.25, 3.0), 1650)}
+        'desk': ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2500)}
+BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam, 17 Dec: the pistol, axe, kerosene)
+    ('paper down', T['lay'] + 0.25), ('the stare', T['stare'] + 1.5), ('shot 1', T['shot1'] + 0.02),
+    ('shots 2-4', T['shot3'] + 0.3), ('out left', T['gone1'] + 0.3), ('axe in', T['in1'] + 0.9),
+    ('chop: up', T['chop1'] - 0.4), ('chop: bite', T['chop1'] + 0.2), ('between chops', T['chop2'] + 0.7),
+    ('kerosene in', T['in2'] + 1.0), ('the pour', T['pour'] + 1.0), ('the match', T['strike'] + 0.3),
+    ('the desk goes up', T['fire'] + 0.7), ('"Vetoed."', L[3]['start'] + 0.3)]}
 HOOK = None                                       # Sam's, when he gives it (never suggested)
 
 # The blocking (metres, plan: x east = screen right in shot 2, z north = away from the desk camera).
 DESK_FRONT = MS.DESK[1] - 0.455                   # the Resolute desk's front face (0.91 deep)
 MARKS = dict(
-    aide_enter=(1.5, 1.85),                       # shot 2's first frame: coming in from frame right, half in shot
-    aide_lay=(0.62, 2.25),                        # at the desk's front, just right of Trump, to lay the paper down
-    aide_mark=(1.0, 2.25),                        # his mark: before the desk, on the right, body square to the lens
-    aide_reel=(1.05, 2.0),                        # one step back on the first shot (he shrinks further back later)
-    aide_fear=(1.08, 1.9),                        # leaning away from the fire
+    aide_enter=(1.12, 2.0),                       # shot 2's first frame: coming in from frame right, half in shot
+    aide_lay=(0.62, 2.36),                        # at the desk's front, just right of Trump, to lay the paper down
+    aide_mark=(0.8, 2.3),                         # his mark: before the desk, on the right, body square to the lens
+    aide_reel=(0.86, 2.08),                       # one step back on the first shot (he shrinks further back later)
+    aide_fear=(0.9, 1.98),                        # leaning away from the fire
     trump_seat=(MS.DESK_CHAIR[0], MS.DESK_CHAIR[1] - 0.05),
     trump_stand=(0.0, 3.45),                      # standing behind the desk, the chair pushed back
-    trump_off=(-2.1, 3.45),                       # out of frame on the left (the frame's edge is about x -1.5 here)
+    trump_off=(-1.75, 3.45),                      # out of frame on the left (the frame's edge is about x -1.1 here)
 )
-PAPER = (0.02, 2.78, 0.216, 0.279, 4.0)           # the bill on the desk: centre x, z, width, depth (US letter), turn
+PAPER = (0.1, 2.68, 0.216, 0.279, 4.0)            # the bill on the desk: centre x, z, width, depth (US letter), turn
 DOOR_PATH = [(MS.wp(MV.DOOR_A, 0.0, -0.9)[0], MS.wp(MV.DOOR_A, 0.0, -0.9)[2]),   # the corridor
              (MS.wp(MV.DOOR_A, 0.0, 1.35)[0], MS.wp(MV.DOOR_A, 0.0, 1.35)[2]),   # straight in past the open leaf
              MARKS['aide_enter']]                                                # on towards the desk
-WALK = 0.7                                        # metres a second: careful and proper (head and shoulders still in
+WALK = 0.6                                        # metres a second: careful and proper (head and shoulders still in
 #                                                   shot at the cut; faster, he reaches the lens and his head is cut)
 
 
@@ -160,12 +215,12 @@ def aide_at(t):
     if shot_of(t) == 'door':
         return None
     lay_arrive = T['lay'] - 0.15
-    keys = [(T['cut2'], MARKS['aide_enter']), (lay_arrive, MARKS['aide_lay']), (T['back'], MARKS['aide_lay']),
+    keys = [(T['cut2'], MARKS['aide_enter']), (lay_arrive, MARKS['aide_lay']), (T['back'] + 0.05, MARKS['aide_lay']),
             (T['back'] + 0.6, MARKS['aide_mark']), (T['shot1'], MARKS['aide_mark']),
-            (T['shot1'] + 0.25, MARKS['aide_reel']), (T['fire'], MARKS['aide_reel']),
+            (T['shot1'] + 0.3, MARKS['aide_reel']), (T['fire'], MARKS['aide_reel']),
             (T['fire'] + 0.4, MARKS['aide_fear'])]
     x, z = _between(t, keys)
-    moving = T['cut2'] <= t < lay_arrive or T['back'] <= t < T['back'] + 0.6
+    moving = T['cut2'] <= t < lay_arrive or T['back'] + 0.05 <= t < T['back'] + 0.6
     return x, z, moving
 
 
@@ -173,65 +228,370 @@ def trump_at(t):
     """('seated' | 'standing', x, z): seated until he stands; out left and back twice (face-on always: rule 38)."""
     if t < T['stand']:
         return 'seated', MARKS['trump_seat']
+    if t < T['stand'] + STAND_S:                       # rising: the hips travel from the seat to his standing mark
+        import moves
+        u = (t - T['stand']) / STAND_S
+        lift = 0.0 if u < 0.18 else moves.ease((u - 0.18) / 0.73)
+        (ax, az), (bx, bz) = MARKS['trump_seat'], MARKS['trump_stand']
+        return 'rising', (ax + (bx - ax) * lift, az + (bz - az) * lift)
     st, off = MARKS['trump_stand'], MARKS['trump_off']
-    keys = [(T['stand'], st), (T['out1'], st), (T['gone1'], off), (T['in1'], off), (T['mark1'], st),
+    keys = [(T['stand'] + STAND_S, st), (T['out1'], st), (T['gone1'], off), (T['in1'], off), (T['mark1'], st),
             (T['out2'], st), (T['gone2'], off), (T['in2'], off), (T['mark2'], st)]
     return 'standing', _between(t, keys)
 
 
 def aide_sp(t):
-    sp = dict(CAST['aide'], name='aide')
+    sp = dict(CAST['aide'], name='aide', mouth=mouth('aide', t))
     s = shot_of(t)
     sp['look'] = 0.0 if s == 'door' else -0.8     # shot 2: eyes on Trump (our left), body square to us (Sam, 17 Dec)
+    if s == 'desk' and t >= T['stand']:            # his eyes follow Trump out to the left and back (beat sheet)
+        tx = trump_at(t)[1][0]
+        sp['look'] = -0.8 - 0.2 * min(1.0, max(0.0, -tx / 1.2))
     return sp
 
 
 def trump_sp(t):
-    return dict(CAST['trump'], look=0.8, crease=True, mouth='rest', name='trump')   # eyes on the aide (our right)
+    return dict(CAST['trump'], look=0.8, crease=True, mouth=mouth('trump', t), name='trump')   # eyes on the aide
+
+
+def _hold_paper(j, sp):
+    """Both hands in front at the waist, the bill held flat between them, its face to us."""
+    for side, sg in (('L', -1), ('R', 1)):
+        V.arm_to(j, side, (sg * 62, 330, 150), 'down', 'fist')
+    j['props'] = [VP.held_paper(sp.get('height', 1.75) / 1.75)]
+    j['grip'] = {'L', 'R'}                             # the fists over the paper's edges
+    return j
+
+
+def _track(t, keys):
+    """(target, pole, shape) at t from timed hand keys [(time, target, pole, shape)]: held before the first and after
+    the last, eased between (moves by numbers, rule 102: every hand's path is these numbers, never a drawn guess).
+    Poles are mixed as vectors (views.POLES), so the elbow swings round smoothly instead of flipping."""
+    def vec(p):
+        return V.POLES[p] if isinstance(p, str) else p
+    if t <= keys[0][0]:
+        return keys[0][1], vec(keys[0][2]), keys[0][3]
+    for (t0, a, pa, sa), (t1, b, pb, sb) in zip(keys, keys[1:]):
+        if t < t1:
+            k = _ease((t - t0) / max(1e-6, t1 - t0))
+            mix = tuple(u + (v - u) * k for u, v in zip(a, b))
+            pole = tuple(u + (v - u) * k for u, v in zip(vec(pa), vec(pb)))
+            return mix, pole, (sa if k < 0.5 else sb)
+    return keys[-1][1], vec(keys[-1][2]), keys[-1][3]
+
+
+def _put_track(j, side, t, keys):
+    tg, pole, shape = _track(t, keys)
+    V.arm_to(j, side, tg, pole, shape)
+    return tg
+
+
+def _blip(t, at, rise=0.05, fall=0.3):
+    """0..1: a jolt arriving `rise` s after `at` and easing away over `fall` s (a flinch, a recoil)."""
+    d = t - at
+    if d < 0 or d > rise + fall:
+        return 0.0
+    return _ease(d / rise) if d < rise else 1.0 - _ease((d - rise) / fall)
+
+
+# The aide's hands in shot 2 (his own units: x his right = our right, y down from the neck, z forward).
+AIDE_CARRY = 62, 330, 150                          # the bill held flat at the waist, in both hands
+AIDE_LAY = 22, 300, 330                            # both hands at arm's length on the desk's near edge
+AIDE_TOGETHER = 8, 350, 110                        # hands together in front, polite
+
+
+def _aide_keys(t):
+    """The lay-down by numbers: he arrives turning to the desk (0.3 s), reaches the bill down (0.45 s, leaning in),
+    lets go on "sign" (T['lay']: the bill is the desk's from then), draws his hands back (0.3 s), turns square to us and
+    steps back to his mark (0.6 s), hands together."""
+    la = T['lay'] - 0.15
+    lay, back = T['lay'], T['back']
+    k = {}
+    for side, sg in (('L', -1), ('R', 1)):
+        cx, cy, cz = AIDE_CARRY
+        lx, ly, lz = AIDE_LAY
+        tx, ty, tz = AIDE_TOGETHER
+        k[side] = [(la - 0.3, (sg * cx, cy, cz), 'down', 'fist'),
+                   (lay - 0.05, (sg * lx, ly, lz), 'down', 'fist'),
+                   (lay + 0.05, (sg * (lx + 6), ly - 6, lz), 'down', 'palm'),
+                   (lay + 0.4, (sg * (tx + 30), ty, tz + 40), 'down', 'fist'),
+                   (back + 0.6, (sg * tx, ty, tz), 'down', 'fist')]
+    return k
+
+
+def aide_pose(t, sp, x, z):
+    """(joints, facing) for the aide in shot 2, moved between the board's key poses by numbers: carrying the bill in,
+    turning to the desk and laying it down, hands back, square to us and back to his mark, hands together; a jolt
+    back on the first shot and a flinch on each of the others (Sam adds the bangs); leaning away from the fire.
+    facing: None = square to the lens, or (share, degrees) = that share of the way turned to `degrees`."""
+    import moves
+    la, lay, back = T['lay'] - 0.15, T['lay'], T['back']
+    walking = T['cut2'] <= t < la or back + 0.05 <= t < back + 0.6 or T['shot1'] <= t < T['shot1'] + 0.3
+    j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
+    turn = _ease((t - (la - 0.3)) / 0.3) * (1.0 - _ease((t - (back - 0.25)) / 0.3))   # to the desk and back again
+    reach = _ease((t - (la - 0.3)) / (lay - la + 0.25)) * (1.0 - _ease((t - lay - 0.05) / 0.35))
+    j['lean'] = 18.0 * reach                           # leaning in over the desk's edge with the reach
+    if t < back + 0.6:
+        keys = _aide_keys(t)
+        for side in ('L', 'R'):
+            _put_track(j, side, t, keys[side])
+        if t < lay:
+            j['props'] = [VP.held_paper(sp.get('height', 1.75) / 1.75)]
+            j['grip'] = {'L', 'R'}                     # the fists over the paper's edges
+        return j, ((turn, -78.0) if turn > 0.01 else None)
+    # On his mark: hands together; the jolt back on the first shot, a flinch on each shot and chop after it.
+    jolt = _ease((t - T['shot1']) / 0.2) if t >= T['shot1'] else 0.0
+    fl = max([_blip(t, T[f'shot{i}'], 0.05, 0.3) for i in (2, 3, 4)] +
+             [_blip(t, T[f'chop{i}'], 0.06, 0.35) for i in (1, 2, 3)])
+    fire = _ease((t - T['fire']) / 0.4) if t >= T['fire'] else 0.0
+    j['lean'] = -6.0 * jolt - 3.0 * fl - 5.0 * fire
+    j['bob'] = 8.0 * fl                                # a small duck on each flinch
+    for side, sg in (('L', -1), ('R', 1)):
+        tx, ty, tz = AIDE_TOGETHER
+        hx, hy, hz = sg * (tx + (102 + 30 * fl) * jolt), ty - (90 + 25 * fl) * jolt, tz + (20 + 40 * fl) * jolt
+        V.arm_to(j, side, (hx, hy, hz), 'down', 'fist')
+    return j, None
 
 
 def aide_item(t):
     sp = aide_sp(t)
     if shot_of(t) == 'door':
         d = max(0.0, 0.6 + WALK * (t - T['open']))       # at the leaf when it opens (he pushes it), then in
-        return MV.trump_item(t, d, sp, pts=DOOR_PATH)        # MidTerminal's walk-in (any person; clipped to the doorway)
+        return MV.trump_item(t, d, sp, pts=DOOR_PATH,      # MidTerminal's walk-in (any person; clipped to the doorway)
+                             arms=lambda jj, c, x, z: _hold_paper(jj, sp))
     x, z, moving = aide_at(t)
+    j, facing = aide_pose(t, sp, x, z)
 
     def draw(im, c):
-        j = None if moving else V.standing(sp)
-        MS.put(im, c, sp, x, z, MS.to_cam(c, x, z), j, t)  # body square to the lens (South Park style; legible first)
+        f = MS.to_cam(c, x, z)                         # square to the lens, or part-way turned to the desk
+        if facing is not None:
+            f = f + (facing[1] - f) * facing[0]
+        MS.put(im, c, sp, x, z, f, j, t)
     return (x, z, draw)
 
 
-def trump_item(t):
+# Trump's acts at the desk, each a pose by beat (Sam, 17 Dec, board 2: the pistol, the axe and the kerosene drawn).
+# Hand targets are in his own units (x his right, y down from the neck, z forward; 1 unit = 1.65 mm for his 1.90 m):
+# the desk top is 0.76 m up (y 468) and its front edge 0.9 m before him (z 550).
+def _chop_phase(t):
+    """'raised' | 'bite' | 'low' within the chops: each heave wound up overhead 0.9 s before, biting from the beat."""
+    for c in (T['chop1'], T['chop2'], T['chop3']):
+        if c - 0.9 <= t < c - 0.12:
+            return 'raised'
+        if c - 0.12 <= t < c + 0.55:
+            return 'bite'
+    return 'low'
+
+
+def _shot_flash(t):
+    return any(0.0 <= t - T[f'shot{i}'] < 0.09 for i in (1, 2, 3, 4))
+
+
+STAND_S = 1.2                                     # s: moves.stand_up, brisk (the kit's 1.6-2 s is an old man's)
+# His gun hand's path (his units, as drawn facing us: x+ is OUR RIGHT for this rig (checked on frames: a target at
+# x 320 put the hand by the aide), y down from the neck, z forward; the desk
+# top is y 468, its front edge z 550): from his side into the jacket at the breast, out and down at the bill, a kick
+# up and back on each shot (recoil), a short wind out and a backhand flick across his chest, letting go towards our
+# left (he walks out that way next).
+TR_REST = (166, 470, 40)                          # where moves.stand_up leaves his hands
+GUN_LAPEL = (-40, 150, 70)                        # inside the jacket, left breast
+GUN_AIM = (60, 270, 300)                          # arm down at the bill (board 2's key pose)
+GUN_KICK = (70, 212, 262)                         # the recoil: muzzle up, hand up and back
+GUN_WIND = (130, 210, 260)
+GUN_FLING = (-110, 160, 320)
+AIM3, KICK3 = (-0.2, 0.75, 0.6), (-0.2, 0.3, 0.9)
+WALK_HAND = (168, 445, 20)                        # about where the gait's swinging hand starts
+
+
+def _gun_keys():
+    d, toss = T['draw'], T['toss']
+    keys = [(d, TR_REST, 'back', 'fist'), (d + 0.35, GUN_LAPEL, 'down', 'fist'), (d + 0.5, GUN_LAPEL, 'down', 'fist'),
+            (d + 0.9, GUN_AIM, 'out', 'fist')]
+    for i in (1, 2, 3, 4):
+        sh = T[f'shot{i}']
+        keys += [(sh, GUN_AIM, 'out', 'fist'), (sh + 0.05, GUN_KICK, 'out', 'fist'), (sh + 0.3, GUN_AIM, 'out', 'fist')]
+    keys += [(toss - 0.3, GUN_AIM, 'out', 'fist'), (toss - 0.08, GUN_WIND, 'down', 'fist'),
+             (toss + 0.1, GUN_FLING, 'down', 'fist'), (T['out1'], WALK_HAND, 'down', 'fist')]
+    return keys
+
+
+def _recoil(t):
+    return max(_blip(t, T[f'shot{i}'], 0.05, 0.25) for i in (1, 2, 3, 4))
+
+
+def trump_pose(t, sp, walking):
+    """(joints, forward): his body for the beat at t; forward = hands reach out over the desk top (drawn over it)."""
+    import moves
+    import prepper_cast as PC
+    f = sp.get('height', 1.75) / 1.75
+    if T['stand'] <= t < T['stand'] + STAND_S:                           # rising from the chair
+        j = moves.stand_up(sp, (t - T['stand']) / STAND_S)
+        j['lean'] *= 0.35                  # seen face-on the kit's 35 degree lean reads as ducking under the desk
+        j['props'] = []
+        return j, False
+    j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
+    j['props'] = []
+    fwd = False
+    if T['draw'] <= t < T['out1']:                                       # the pistol: drawn, four shots, tossed
+        if not walking:
+            V.arm_to(j, 'L', (-166, 470, 40), 'back', 'fist')
+        _put_track(j, 'R', t, _gun_keys())
+        r = _recoil(t)
+        j['lean'] = 4.0 * _ease((t - T['draw'] - 0.5) / 0.4) * (1 - _ease((t - T['toss']) / 0.2)) - 3.0 * r
+        if T['draw'] + 0.4 <= t < T['toss']:                             # in his hand from inside the jacket
+            aim = None if t < T['draw'] + 0.8 else tuple(a + (b - a) * r for a, b in zip(AIM3, KICK3))
+            j['props'] = [PC.glock('R', 1.0 if _shot_flash(t) else 0.0, aim, size=PROP_K['gun'])]
+        fwd = T['draw'] + 0.6 <= t < T['toss'] + 0.1
+    elif T['in1'] <= t < T['drop_axe']:                                  # the axe
+        ph = 'low' if t < T['mark1'] else _chop_phase(t)
+        if ph == 'raised':
+            V.arm_to(j, 'R', (22, -255, 10), 'out', 'fist')         # hands together above the middle of his head,
+            V.arm_to(j, 'L', (-22, -228, 10), 'out', 'fist')         # the arms either side of it: his face stays clear
+            j['props'] = [VP.axe((0.55, -0.75, -0.35), f)]         # (eyes up on the aide between chops)
+        elif ph == 'bite':
+            V.arm_to(j, 'R', (40, 300, 300), 'out', 'fist')
+            V.arm_to(j, 'L', (-10, 340, 260), 'out', 'fist')
+            j['props'] = [VP.axe((-0.12, 0.55, 0.85), f)]
+            fwd = True
+        else:
+            V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
+            V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
+            j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
+    elif T['in2'] <= t < T['matchbox']:                                  # the kerosene
+        if t < T['pour']:
+            V.arm_to(j, 'R', (150, 360, 120), 'down', 'fist')
+            j['props'] = [VP.bottle(0.0, f / PROP_K['bottle'], REC)]
+        else:
+            V.arm_to(j, 'R', (40, 250, 330), 'out', 'fist')
+            tilt = -115.0 * _ease((t - T['pour']) / 0.4)         # tipped towards the bill (our right)
+            j['props'] = [VP.bottle(tilt, f / PROP_K['bottle'], REC)]
+            fwd = True
+    elif T['matchbox'] <= t < T['fire']:                                 # the matchbox and the match
+        V.arm_to(j, 'L', (-170, 200, 200), 'down', 'fist')          # chest high, apart: box in one hand, match in
+        V.arm_to(j, 'R', (120, 170, 240), 'down', 'fist')         # the other, both clear of his face
+        j['props'] = [VP.matchbox(f / PROP_K['match']), VP.match(t >= T['strike'], f / PROP_K['match'], t)]
+        fwd = True
+    j['grip'] = {sd for sd in ('L', 'R') if j['props'] and j.get('hand', {}).get(sd) == 'fist'
+                 and (sd == 'R' or T['in1'] <= t < T['drop_axe'] or T['matchbox'] <= t < T['fire'])}
+    return j, fwd
+
+
+PROP_K = dict(gun=1.8, bottle=1.5, match=2.2)   # the small props drawn bigger than life so they read on a phone at
+#                                                 this distance (as prepper_cast.glock's `size` for a far figure)
+REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
+
+
+def _layer(im, c, sp, x, z, j, t):
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    MS.put(lay, c, sp, x, z, MS.to_cam(c, x, z), j, t)
+    return lay
+
+
+def trump_items(t, cm):
+    """Trump as set items: his body (behind the desk) and, when his hands reach out over the desk top, his arms,
+    hands and props drawn again just nearer than the desk (Huang-derful's trump_arms_item way: the pixels that change
+    when only the sleeves' and skin's colours change, and the props', below the desk's back edge on screen)."""
+    import numpy as np
+    from PIL import ImageFilter
     sp = trump_sp(t)
     how, (x, z) = trump_at(t)
     if how == 'seated':
-        return (x, z - 0.25, lambda im, c: MS.put_seated(im, c, sp, x, z, 180.0, t))   # sorted at the seat's front
-    return (x, z, lambda im, c: MS.put(im, c, sp, x, z, MS.to_cam(c, x, z), V.standing(sp), t))
+        return [(x, z - 0.25, lambda im, c: MS.put_seated(im, c, sp, x, z, 180.0, t))]   # sorted at the seat's front
+    if how == 'rising':
+        j, _ = trump_pose(t, sp, False)
+        return [(x, z - 0.25, lambda im, c: MS.put(im, c, sp, x, z, 180.0, j, t))]
+    st = MARKS['trump_stand']
+    walking = math.dist((x, z), st) > 0.02
+    j, fwd = trump_pose(t, sp, walking)
+    cache = {}
+
+    def body(im, c):
+        cache['a'] = _layer(im, c, sp, x, z, j, t)
+        im.alpha_composite(cache['a'])
+    out = [(x, z, body)]
+    if fwd:
+        def arms(im, c):
+            a = cache['a']
+            k = dict(sp, sleeve=(255, 0, 255), skin=(0, 255, 255))
+            bare = dict(j, props=[])
+            A = np.asarray(a).astype(int)
+            Bk = np.asarray(_layer(im, c, k, x, z, j, t)).astype(int)
+            Cn = np.asarray(_layer(im, c, sp, x, z, bare, t)).astype(int)
+            m = ((np.abs(A[..., :3] - Bk[..., :3]).sum(-1) > 24) | (np.abs(A - Cn).sum(-1) > 24)) & (A[..., 3] > 0)
+            top = c.project((0.0, 0.76, MS.DESK[1] + 0.455))[0][1] * im.size[0] / 1080.0
+            m[:int(top), :] = False                     # above the desk's back edge he is already right
+            mk = Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))
+            mk = np.asarray(mk) > 0
+            mk[:int(top), :] = False
+            lay = a.copy()
+            lay.putalpha(Image.fromarray((mk & (A[..., 3] > 0)).astype('uint8') * 255))
+            im.alpha_composite(lay)
+        out.append((0.0, MS.DESK[1] - 0.03, arms))
+    if T['pour'] + 0.3 <= t < T['matchbox']:
+        out.append((0.0, MS.DESK[1] - 0.06, stream))
+    return out
+
+
+def stream(im, c):
+    """The kerosene falling from the bottle's mouth onto the desk top, and the wet patch spreading under it."""
+    if 'mouth' not in REC:
+        return
+    k = im.size[0] / 1080.0
+    mx, my = REC['mouth']
+    (_, yd), _ = c.project((0.0, 0.762, PAPER[1] + 0.05))
+    d = ImageDraw.Draw(im)
+    pts = [(mx - 4, my), (mx + 4, my), (mx + 3, yd), (mx - 3, yd)]
+    d.polygon([(px * k, py * k) for px, py in pts], fill=VP.FUEL + (255,), outline=INK + (255,))
+    d.ellipse(((mx - 70) * k, (yd - 9) * k, (mx + 70) * k, (yd + 9) * k), fill=(150, 104, 60, 150))
 
 
 def _scale(img):
     return img.size[0] / 1080.0
 
 
+HOLES = [(-0.04, -0.05), (0.03, -0.02), (-0.01, 0.04), (0.045, 0.06)]   # where the four shots land (paper's own m)
+
+
 def paper_item(t):
-    """The bill lying on the desk top in front of Trump (from the lay-down; the held paper is the moves stage's)."""
+    """The bill on the desk top in front of Trump from the lay-down, and what each act leaves (rule 5, cause and
+    effect): a hole per shot; split into pieces by the chops, a gash in the desk top under each; the wet patch of the
+    kerosene from the pour (it stays)."""
     cx, cz, w, dpt, turn = PAPER
     a = math.radians(turn)
     y = 0.766                                      # the desk top (0.76 m) plus a hair
+    shots = sum(t >= T[f'shot{i}'] for i in (1, 2, 3, 4))
+    chops = sum(t >= T[f'chop{i}'] for i in (1, 2, 3))
+    wet = _ease((t - T['pour'] - 0.3) / 1.4) if t >= T['pour'] + 0.3 else 0.0
 
-    def corner(u, v):
-        return (cx + u * math.cos(a) - v * math.sin(a), y, cz + u * math.sin(a) + v * math.cos(a))
+    def P(u, v, dx=0.0, dz=0.0):
+        return (cx + dx + u * math.cos(a) - v * math.sin(a), y, cz + dz + u * math.sin(a) + v * math.cos(a))
 
     def draw(im, c):
-        pts = [corner(-w / 2, -dpt / 2), corner(w / 2, -dpt / 2), corner(w / 2, dpt / 2), corner(-w / 2, dpt / 2)]
-        MS.poly(im, c, pts, (250, 250, 246), INK, 1.6)
-        for k in range(5):                         # the typed lines, seen as a few grey strokes
-            v = -dpt / 2 + 0.05 + k * 0.035
-            MS.lines(im, c, [corner(-w / 2 + 0.03, v), corner(w / 2 - 0.03 - (0.05 if k == 4 else 0), v)],
-                     (150, 150, 150), 1.0)
-    return (cx, cz - 0.3, draw)
+        if wet > 0:                                # the wet patch, darker wood, spreading from under the bill
+            r = 0.12 + 0.3 * wet
+            MS.poly(im, c, [(cx + r * math.cos(k * 0.5) * (1 + 0.15 * math.sin(k * 1.7)), 0.7615,
+                             cz + 0.6 * r * math.sin(k * 0.5)) for k in range(13)], (78, 44, 22), None, 0)
+        for i in range(chops):                     # a gash in the desk top per chop
+            gx = cx - 0.08 + 0.08 * i
+            MS.lines(im, c, [(gx - 0.09, 0.7625, cz - 0.03 + 0.02 * i), (gx + 0.09, 0.7625, cz + 0.01 + 0.02 * i)],
+                     (40, 22, 12), 4.0)
+        cuts = [-w / 2] + [(-0.035, 0.03)[i] for i in range(min(chops, 2))] + [w / 2]
+        cuts = sorted(cuts)
+        for k, (u0, u1) in enumerate(zip(cuts, cuts[1:])):     # each piece of the bill, pushed apart by the chops
+            dx, dz = (k - (len(cuts) - 2) / 2) * 0.035 * min(chops, 2), 0.012 * (k % 2) * chops
+            g = 0.004 if chops else 0.0
+            pts = [P(u0 + g, -dpt / 2, dx, dz), P(u1 - g, -dpt / 2, dx, dz), P(u1 - g, dpt / 2, dx, dz),
+                   P(u0 + g, dpt / 2, dx, dz)]
+            MS.poly(im, c, pts, (236, 232, 214) if wet > 0.3 else (250, 250, 246), INK, 1.6)
+            for r in range(5):                     # the typed lines, seen as a few grey strokes
+                v = -dpt / 2 + 0.05 + r * 0.035
+                MS.lines(im, c, [P(max(u0, -w / 2 + 0.03), v, dx, dz), P(min(u1, w / 2 - 0.03), v, dx, dz)],
+                         (150, 150, 150), 1.0)
+        for i, (hu, hv) in enumerate(HOLES[:shots]):   # the bullet holes, black with a torn pale ring
+            q = P(hu, hv)
+            MS.poly(im, c, [(q[0] + 0.012 * math.cos(k), y + 0.0005, q[2] + 0.012 * math.sin(k))
+                            for k in [n * 0.8 for n in range(8)]], (20, 18, 16), None, 0)
+    return (cx, MS.DESK[1] - 0.015, draw)           # over the desk, under his reaching hands
 
 
 def fire_item(t):
@@ -250,6 +610,37 @@ def fire_item(t):
     return (0.0, DESK_FRONT - 0.05, draw)
 
 
+def flying_gun_item(t):
+    """The pistol after the toss (T['toss']): let go mid-fling from about where his right hand is, it flies up and out
+    to our left, spinning, under gravity, and leaves the frame in about 0.3 s (cause and effect: the hand flings, the
+    gun goes the way the hand went)."""
+    import prepper_cast as PC
+    u = t - T['toss']
+    f = CAST['trump'].get('height', 1.75) / 1.75
+    m = V.M_PER_UNIT * f
+    x0, z0 = MARKS['trump_stand']
+    p0 = (x0 - 20 * m, 928 * m - 180 * m, z0 - 300 * m)         # his hand at the release, crossing his chest
+    v = (-3.4, 2.4, -0.3)
+    pos = (p0[0] + v[0] * u, p0[1] + v[1] * u - 4.9 * u * u, p0[2] + v[2] * u)
+    spin = -0.3 - 14.0 * u                                        # radians: turning over as it flies
+
+    def draw(im, c):
+        k = _scale(im)
+        (cx, cy), _ = c.project(pos)
+        (ex, _), _ = c.project((pos[0] + 0.1, pos[1], pos[2]))
+        ppm = abs(ex - cx) * 10.0 * k * PROP_K['gun']               # frame pixels per metre of gun
+        cs, sn = math.cos(spin), math.sin(spin)
+        P = lambda a, b: (cx * k + (a * cs - b * sn) * ppm, cy * k + (a * sn + b * cs) * ppm)   # noqa: E731
+        d = ImageDraw.Draw(im)
+        lw = max(2, int(2.2 * k))
+        for shape in ([(-0.095, 0.0), (0.03, 0.0), (0.0, 0.11), (-0.06, 0.11)],         # the grip
+                      [(-0.1, -0.035), (0.09, -0.035), (0.09, 0.0), (-0.1, 0.0)]):        # the slide
+            q = [P(a, b) for a, b in shape]
+            d.polygon(q, fill=PC.GUN)
+            d.line(q + [q[0]], fill=INK, width=lw)
+    return (pos[0], pos[2] - 0.6, draw)
+
+
 def people_at(t):
     s = shot_of(t)
     out = []
@@ -257,9 +648,11 @@ def people_at(t):
         out += MV.door_items(MV.door_curve(t, T['open'], T['wide'], 1e9))
     out.append(aide_item(t))
     if s == 'desk':
-        out.append(trump_item(t))
+        out += trump_items(t, cam_for(t))
         if t >= T['lay']:
             out.append(paper_item(t))
+        if T['toss'] <= t < T['toss'] + 0.6:
+            out.append(flying_gun_item(t))
         if t >= T['fire']:
             out.append(fire_item(t))
     return out
@@ -285,6 +678,46 @@ def still(t):
     return house_look.for_sam(picture(t).convert('RGB'))
 
 
+def _frame_job(a):
+    t, path = a
+    B.SS = body.SS = 1
+    still(t).save(path, quality=92)
+    return path
+
+
+def voice_track(t0, t1):
+    """Sam's cleaned takes (_cleaned) on the film's clock between t0 and t1. Nothing else: Sam adds every other sound
+    himself."""
+    import numpy as np
+    import takes as TK
+    sr = TK.SR
+    out = np.zeros(int((t1 - t0) * sr) + 1)
+    for ln in LINES:
+        y = ln['_voice']
+        i0 = int(round((ln['start'] - t0) * sr))
+        lo, hi = max(0, i0), min(len(out), i0 + len(y))
+        if hi > lo:
+            out[lo:hi] += y[lo - i0:hi - i0]
+    return out * min(1.0, 0.89 / max(1e-6, float(np.abs(out).max())))
+
+
+def clip(path, t0, t1):
+    import subprocess
+    import tempfile
+    from multiprocessing import Pool
+    tmp = tempfile.mkdtemp(prefix='vetoed-clip-')
+    jobs = [(t0 + i / FPS, os.path.join(tmp, f'f{i:04d}.jpg')) for i in range(int(round((t1 - t0) * FPS)))]
+    with Pool(os.cpu_count() or 2) as pool:
+        pool.map(_frame_job, jobs, chunksize=2)
+    import audiokit as A
+    wav = os.path.join(tmp, 'voice.wav')
+    A.write_wav(wav, voice_track(t0, t1))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'f%04d.jpg'),
+                    '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', '24',
+                    '-c:a', 'aac', '-b:a', '160k', '-shortest', path], check=True)
+    return path
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] == 'shots':
@@ -301,6 +734,8 @@ def main():
             p = os.path.join(a[1], f'{NAME}-{t:.2f}.jpg')
             still(t).save(p, quality=90)
             print(p)
+    elif a[0] == 'clip':
+        print(clip(a[1], float(a[2]), float(a[3])))
 
 
 B.SS = body.SS = 1               # board, stills: frames at 1080 x 1920 (the render sets its own when it is built)

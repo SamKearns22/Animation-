@@ -4,15 +4,15 @@ Title: Vetoed. Satire-style film (guides/satire.md), built from `source/satire_t
 Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 30 (a note seen twice: the tie), 11 (board answers before moves), 102 (moves by numbers)
-- **Done:** plan, beat sheet agreed, the aide drawn; board sent by chat 2; tie made real width (note 1) but Sam found it not good (note 2): knot a flat block, tip over a white triangle, no collar in the front view.
-- **Spent against the estimate (rules 24 and 44):** plan done; board done (chat 2); see ledger.
-- **Next:** Opus, high: note 2's fix ONLY after Sam's Y (asked): a small tapering knot with the blade widening out of it, the tip running down behind the jacket button, a shirt collar round the neck with two points over the knot (front view: body.plain_torso; turned: views_c), for tailoring tie_w people only. Put it beside a real shirt-and-tie photo at full size and fix every difference before sending (Sam, 17 Dec). Then the kit tests touching the edit (`kittests.py --changed --jobs 4`, run in the background: about 12 min, the last run hung and was stopped), then push to the main line.
-- **Needs Sam:** Y to note 2's fix; chat 2's board questions (the board, the two chairs before the desk).
-- **Read:** guides/job-packs.md "Build"; this file's notes 1-2 and Decisions.
-- **Lost / Added:** Added: a flag pin on the aide (not drawn yet).
+- **Rules that bite next:** 102 (moves by numbers), 89 (new props critiqued alone), 5 (cause and effect on the desk)
+- **Done:** plan; build chat 2: source/vetoed.py; board 1 sent; Sam's answers (below); board 2 sent 17 Dec ~10:50 (animations/vetoed/shot-board.jpg): closer camera, every moment posed with its prop (source/vetoed_props.py: axe, bottle, matchbox, match, held bill; prepper_cast.glock), desk damage per act.
+- **Spent against the estimate (rules 24 and 44):** see ledger (board stage).
+- **Next:** on Sam's Y to board 2: moves chat (Opus, high): the poses in vetoed.trump_pose / aide_pose are the KEY POSES; build the moves between them by numbers (rule 102): walk-in with the bill, lay-down, stand, draw from the jacket, recoil x4, toss, front-on step out and in (moves.gait, facing us: Sam, 17 Dec 4), three heaves, throw, pour, strike, drop, fire growing (fxsprites). Sam needs the work by 12:50 (17 Dec).
+- **Needs Sam:** Y to board 2; Y to the aide's tie and collar fix (notes 1-2: real width done; knot, tip and collar asked, not started; tailoring tie_w / v_wide in body.plain_torso and views_c; kittest tie_real_width passed, the wider run did not finish).
+- **Read:** source/vetoed.py MAP; guides/satire.md Movement.
+- **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
-- **For Claude:** the tie code (tailoring 'tie_w', 'v_wide' in people.TAILORING; body.plain_torso; views_c._torso_cloth; kittest tie_real_width) is on branch claude/admiring-fermi-cv5dgr ONLY, not the main line: merge it first. Practice props chat: rejected by Sam (axe through Trump), a new chat of his own carries it (notes/learn/vetoed-props/handover.md). Trump faces us throughout, walking in and out front-facing (Sam).
+- **For Claude:** CAMS['desk'] ((0.3,1.38,-3.0),(0.3,1.22,3.0),2500); his x+ is screen LEFT (facing us): R hand targets x>0 or the arms cross; VP props take f / k for k times life size; Trump's reaching arms and props are drawn again over the desk (trump_items, Huang-derful's way); BOARD_BEATS feeds rough.py board (new: a long shot's moments).
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -103,6 +103,7 @@ Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every bea
 | 2 | cast | - | Sam on the fixed tie (close-up): "If the tie isn't good, why did you deliver it?" Knot a flat block narrower than the blade under it, the tip stopping short over a white triangle, no shirt collar in the front view | new kind (garment detail) | none: I judged only the width he asked about, at phone size, and passed the rest as acceptable; no real photo beside it at full size | no critique | open: fix offered (knot, tip, collar); waiting for Sam's Y |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- 17 Dec (Sam on board 1): 1 zoom in on the Trump-aide scene, check proportions (true sizes: desk 1.83 x 0.76 m, Trump 1.90 m, aide 1.80 m; the aide nearer the lens), show the pistol, axe and kerosene moments; 2 no chairs (not in the screenplay); 3 the aide's tie is fixed in another chat; 4 no turned views: Trump walks out and back facing us (in line with the series' other films); the work is needed by 12:50.
 - 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
 - 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fixed on his Y: a real-width tie that narrows into the knot and a wider shirt V, in every view (people kit tailoring 'tie_w 2.0, v_wide 1.6'; body.plain_torso, views_c; kittest tie_real_width). Other films unchanged.
 - 17 Dec (the brief's event, Sam 08:50): Donald Trump vetoes the potentially incriminating Epstein Files Transparency Act.

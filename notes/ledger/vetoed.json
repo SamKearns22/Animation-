@@ -3856,6 +3856,736 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "6beeab7e",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.43,
+   "src": "estimate",
+   "sid": "session_01GznaARuXP6rPx4nXtZghZw",
+   "steps": 94,
+   "hist_k": 206,
+   "kinds": {
+    "film-file search": 12.1,
+    "tool search": 15.7,
+    "page.py": 1.8,
+    "renders": 4.7,
+    "pictures": 4.4,
+    "reading notes": 0.5,
+    "small shell commands (listing, moving, copying)": 1.8,
+    "running checks and tools": 0.7,
+    "reading chat records": 2.0,
+    "app tools (chats, files sent)": 1.0,
+    "Claude's words (thinking and writing)": 33.8,
+    "start-up reading": 15.6,
+    "messages and reminders": 5.9
+   },
+   "calls": {
+    "film-file search": 20,
+    "tool search": 42,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 9,
+    "pictures": 8,
+    "other": 17
+   },
+   "split": {
+    "usd": 5.2273,
+    "total": 5.2273,
+    "floor_k": 55,
+    "blocks": {
+     "carried history": 28.1,
+     "Claude's words": 27.6,
+     "new writes": 23.1,
+     "start-up floor": 21.2
+    },
+    "origins": {
+     "Claude's words": 45.8,
+     "start-up floor": 21.2,
+     "result: tool search": 9.4,
+     "messages and reminders": 8.0,
+     "result: film-file search": 6.3,
+     "result: pictures": 4.2,
+     "result: other": 4.1,
+     "result: page.py": 1.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 21.2,
+     "thinking": 21.0,
+     "writing code": 14.7,
+     "commands": 7.8,
+     "our hooks (start-up, checks after each step)": 7.6,
+     "reading kit code": 6.2,
+     "reading film code": 6.0,
+     "looking at pictures": 4.2,
+     "reading chat records": 2.0,
+     "reading notes": 1.5,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "messages to Sam": 1.5,
+     "reading guides": 1.3,
+     "start-up and handover tools": 1.1,
+     "helper and chat prompts": 0.9,
+     "running checks and tools": 0.9,
+     "background-job notices": 0.3,
+     "renders": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 55,
+    "work_step": 16,
+    "work_pct": 0.18,
+    "reads": [
+     [
+      "notes/vetoed.md",
+      1.4,
+      0.0331
+     ],
+     [
+      "source/audiokit.py",
+      1.0,
+      0.0243
+     ],
+     [
+      "source/vetoed.py",
+      0.9,
+      0.0201
+     ],
+     [
+      "notes/vetoed-beats.md",
+      0.8,
+      0.0184
+     ],
+     [
+      "source/page.py",
+      0.7,
+      0.0165
+     ],
+     [
+      "source/takes.py",
+      0.7,
+      0.0157
+     ],
+     [
+      "source/words.py",
+      0.5,
+      0.0121
+     ],
+     [
+      "source/audio/vetoed-mr-president.words.json",
+      0.2,
+      0.0036
+     ],
+     [
+      "source/audio/vetoed-vetoed.words.json",
+      0.2,
+      0.0036
+     ]
+    ],
+    "base_pct": 17.7
+   },
+   "search": {
+    "show": 2,
+    "film": {
+     "before show": 1,
+     "miss": 4,
+     "after show": 15
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "other": 7,
+     "film notes": 1,
+     "shared:audiokit.py": 1,
+     "guides": 1,
+     "shared:takes.py": 1,
+     "shared:words.py": 3,
+     "shared:branches.py": 1,
+     "shared:moveplan.py": 2,
+     "shared:rough.py": 1,
+     "shared:midterminal_set.py": 1,
+     "shared:views.py": 1,
+     "shared:prepper_cast.py": 1,
+     "shared:burnham.py": 2,
+     "shared:views_d.py": 1,
+     "shared:clipstamp.py": 4,
+     "shared:notesteps.py": 2,
+     "shared:disgraced.py": 2,
+     "shared:mouths.py": 1,
+     "shared:midterminal.py": 1,
+     "shared:voices.py": 7
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQzKmyb9k5pTvVgjEe2 --film vetoed ",
+      "",
+      692
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "/root/.claude/uploads/6beeab7e-d980-5757-b937-0e87102b5c58/",
+      "sleep 20; cat /tmp/claude-0/-home-user-Animation-/6beeab7e-d980-5757-b937-0e8710",
+      "",
+      291
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "/root/.claude/uploads/6beeab7e-d980-5757-b937-0e87102b5c58/*.m4a notes/vetoed.md",
+      "Duration|Audio",
+      "",
+      5479
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "whisper|vosk|speech|librosa|numpy|scipy",
+      "",
+      323
+     ],
+     [
+      5,
+      "other",
+      "shared:audiokit.py",
+      "source/audiokit.py",
+      "^def ",
+      "",
+      4107
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "cd /home/user/Animation-; awk '/^## .*Build/{f=1} f&&/^## /&&!/Build/{f=0} f' gu",
+      "",
+      6112
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "faster_whisper",
+      "",
+      80
+     ],
+     [
+      8,
+      "other",
+      "shared:takes.py",
+      "source/takes.py source/voices.py",
+      "cd /home/user/Animation-; ls source/takes.py source/voices.py; sed -n 1,40p sour",
+      "",
+      2702
+     ],
+     [
+      9,
+      "other",
+      "shared:words.py",
+      "source/words.py",
+      "cd /home/user/Animation-; sed -n 1,30p source/words.py; ls audio | head; ls audi",
+      "",
+      2088
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "source/vetoed.py source/*.py",
+      "m4a",
+      "",
+      295
+     ],
+     [
+      11,
+      "other",
+      "shared:words.py",
+      "/root/.claude/uploads/6beeab7e-d980-5757-b937-0e87102b5c58 source/audio/vetoed-v",
+      "cd /home/user/Animation-; U=/root/.claude/uploads/6beeab7e-d980-5757-b937-0e8710",
+      "",
+      182
+     ],
+     [
+      13,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "cd /home/user/Animation-; git fetch origin claude/create-claude-md-oe8z4g 2>&1 |",
+      "",
+      419
+     ],
+     [
+      15,
+      "film",
+      "miss",
+      "source/audio/vetoed-mr-president.words.json source/audio/vetoed-vetoed.words.jso",
+      "cd /home/user/Animation-; cat source/audio/vetoed-mr-president.words.json source",
+      "",
+      1964
+     ],
+     [
+      17,
+      "film",
+      "miss",
+      "/home/user/Animation-/source/vetoed.py",
+      "lines 80+425",
+      "",
+      22985
+     ],
+     [
+      18,
+      "other",
+      "shared:moveplan.py",
+      "source/moveplan.py",
+      "cd /home/user/Animation-; sed -n 1,80p source/moveplan.py",
+      "",
+      5655
+     ],
+     [
+      19,
+      "other",
+      "shared:rough.py",
+      "source/rough.py source/views.py source/moves.py",
+      "python3|^  [a-z]",
+      "",
+      2501
+     ],
+     [
+      20,
+      "film",
+      "miss",
+      "source/vetoed.py",
+      "cd /home/user/Animation-; python3 source/vetoed.py shots | head -60; time python",
+      "",
+      1189
+     ],
+     [
+      23,
+      "other",
+      "shared:moveplan.py",
+      "source/moveplan.py source/moves.py source/midterminal_set.py",
+      "^def record",
+      "",
+      4273
+     ],
+     [
+      24,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py source/moves.py",
+      "^def keyed\\|^def mix_poses\\|^def ease\\|^def lerp",
+      "",
+      3465
+     ],
+     [
+      25,
+      "film",
+      "miss",
+      "source/vetoed_props.py source/prepper_cast.py",
+      "^def ",
+      "",
+      5947
+     ],
+     [
+      26,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "cd /home/user/Animation-; sed -n 183,217p source/views.py; python3 -c \" import s",
+      "",
+      2550
+     ],
+     [
+      27,
+      "other",
+      "shared:prepper_cast.py",
+      "source/prepper_cast.py source/views.py source/burnham.py",
+      "def _one_hand",
+      "",
+      1473
+     ],
+     [
+      28,
+      "other",
+      "shared:burnham.py",
+      "source/burnham.py source/views.py",
+      "'props'\\|props\\b",
+      "",
+      1602
+     ],
+     [
+      29,
+      "other",
+      "shared:burnham.py",
+      "source/burnham.py source/views*.py source/body.py",
+      "class Cam\\b\\|class Cam(",
+      "",
+      2261
+     ],
+     [
+      30,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/burnham.py",
+      "class Local",
+      "",
+      2843
+     ],
+     [
+      33,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "cd /home/user/Animation-; sed -n 1,30p source/clipstamp.py | head -30; nproc",
+      "",
+      2320
+     ],
+     [
+      34,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py",
+      "cd /home/user/Animation-; python3 source/notesteps.py note \"moves 1: re-time to ",
+      "",
+      311
+     ],
+     [
+      36,
+      "film",
+      "after show",
+      "source/vetoed.py source/audio/vetoed-*",
+      "cd /home/user/Animation-; git add -A source/vetoed.py source/audio/vetoed-* && g",
+      "",
+      245
+     ],
+     [
+      38,
+      "film",
+      "after show",
+      "/home/user/Animation-/source/vetoed.py",
+      "lines 196+30",
+      "",
+      1338
+     ],
+     [
+      39,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "(target, pole, shape) at t from timed hand keys [(time, target, pole, shape)]: h",
+      "",
+      209
+     ],
+     [
+      40,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      ",",
+      "",
+      35
+     ],
+     [
+      41,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "s key pose)\nGUN_KICK = (70, 212, 262)                         # the recoil: muzz",
+      "",
+      599
+     ],
+     [
+      42,
+      "film",
+      "after show",
+      "source/vetoed.py source/prepper_cast.py",
+      "^GUN\\b\\|^GUN =",
+      "",
+      138
+     ],
+     [
+      47,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      ",",
+      "",
+      200
+     ],
+     [
+      53,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "cd /home/user/Animation-; timeout 500 python3 source/clipstamp.py check vetoed a",
+      "",
+      1495
+     ],
+     [
+      54,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "Override\\|override",
+      "",
+      115
+     ],
+     [
+      60,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "cd /home/user/Animation-; timeout 500 python3 source/clipstamp.py check vetoed a",
+      "",
+      607
+     ],
+     [
+      62,
+      "film",
+      "after show",
+      "source/vetoed.py notes/moves/vetoed.json",
+      "cd /home/user/Animation-; git add -A source/vetoed.py notes/moves/vetoed.json an",
+      "",
+      416
+     ],
+     [
+      63,
+      "film",
+      "after show",
+      "notes/logs story/vetoed-page*.md",
+      "cd /home/user/Animation-; git add -A notes/logs story/vetoed-page*.md; git commi",
+      "",
+      294
+     ],
+     [
+      67,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "cd /home/user/Animation-; git add -A source/vetoed.py notes/ story/ 2>/dev/null;",
+      "",
+      59
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head",
+      "",
+      28
+     ],
+     [
+      70,
+      "other",
+      "other",
+      "source/data/world/vetoed/",
+      "cd /home/user/Animation-; ls -la source/data/world/vetoed/ | head; du -sh source",
+      "",
+      246
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "source/data/world/vetoed",
+      "cd /home/user/Animation-; git add source/data/world/vetoed && git commit -qm \"Ve",
+      "",
+      74
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g && ",
+      "",
+      167
+     ],
+     [
+      73,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/takes.py",
+      "def clean\\|def timed_lines",
+      "",
+      3368
+     ],
+     [
+      74,
+      "other",
+      "shared:words.py",
+      "source/*.py source/words.py",
+      "takes.clean\\|T_.clean\\|import takes",
+      "",
+      1122
+     ],
+     [
+      75,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "takes\\.\\|WD\\.track\\|words\\.track\\|mouth",
+      "",
+      1146
+     ],
+     [
+      76,
+      "other",
+      "shared:disgraced.py",
+      "source/disgraced.py",
+      "cd /home/user/Animation-; sed -n 60,140p source/disgraced.py; sed -n 465,500p so",
+      "",
+      5841
+     ],
+     [
+      77,
+      "other",
+      "shared:mouths.py",
+      "source/mouths.py source/disgraced.py",
+      "^def at\\b\\|^def at(",
+      "",
+      1138
+     ],
+     [
+      78,
+      "other",
+      "shared:midterminal.py",
+      "source/midterminal.py source/midterminal_moves.py",
+      "mouth",
+      "",
+      839
+     ],
+     [
+      82,
+      "film",
+      "after show",
+      "source/vetoed.py source/voices.py",
+      "python3",
+      "",
+      110
+     ],
+     [
+      83,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "python3 source/voices.py\\|def main\\|sys.argv",
+      "",
+      43
+     ],
+     [
+      84,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "cd /home/user/Animation-; sed -n 670,700p source/voices.py",
+      "",
+      1501
+     ],
+     [
+      85,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "cd /home/user/Animation-; timeout 300 python3 source/voices.py --film vetoed --n",
+      "",
+      954
+     ],
+     [
+      86,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "take_from\\|take_to\\|ln\\.get('\\|ln\\['",
+      "",
+      1713
+     ],
+     [
+      88,
+      "film",
+      "after show",
+      "source/vetoed.py",
+      "L\\[2\\]\\|L\\[1\\]\\|ln\\['take'\\]\\|'take'",
+      "",
+      266
+     ],
+     [
+      89,
+      "film",
+      "after show",
+      "source/vetoed.py source/voices.py",
+      "] = L[2][",
+      "",
+      471
+     ],
+     [
+      90,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "cd /home/user/Animation-; cat /tmp/clip1.log; timeout 400 python3 source/voices.",
+      "",
+      370
+     ],
+     [
+      91,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "_speech'\\] = \\|_speech\\] =\\|'_speech'",
+      "",
+      419
+     ],
+     [
+      92,
+      "other",
+      "shared:voices.py",
+      "source/voices.py",
+      "cd /home/user/Animation-; sed -n 560,600p source/voices.py",
+      "",
+      1898
+     ],
+     [
+      95,
+      "film",
+      "after show",
+      "source/vetoed.py source/clipstamp.py",
+      "cd /home/user/Animation-; timeout 900 python3 source/vetoed.py clip animations/v",
+      "",
+      158
+     ],
+     [
+      96,
+      "film",
+      "after show",
+      "source/vetoed.py source/data",
+      "cd /home/user/Animation-; git add -A source/vetoed.py animations/vetoed notes st",
+      "",
+      31
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

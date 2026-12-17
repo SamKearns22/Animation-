@@ -1032,6 +1032,9 @@ def main(argv):
             film = ledger.film_of(rec)
         nf = opt('--notes')
         checks = [('notes', lambda: _run(turns(rec), film, nf))]     # Sam, 7 Dec: only this one stays
+        if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
+            import catalogue                                            # a film's new build with no kit list row
+            checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
         return report(faults, f'(end of chat, {film})')

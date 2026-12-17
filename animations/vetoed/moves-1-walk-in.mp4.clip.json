@@ -1,0 +1,33 @@
+{
+ "kind": "checked",
+ "film": "vetoed",
+ "times": [
+  0.5,
+  2.0,
+  3.5,
+  4.2,
+  4.85,
+  5.4,
+  7.0
+ ],
+ "faults": [
+  "4.20 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 3 (6.37 m, nearer): passes through it on screen (2 of 7 frames checked, up to 1078 px)",
+  "4.20 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 4 (6.25 m, nearer): passes through it on screen (4 of 7 frames checked, up to 1260 px)",
+  "4.20 s (shot desk): desk (5.59 m away) is drawn over trump armL (4.21 m, nearer): passes through it on screen (4 of 7 frames checked, up to 2794 px)",
+  "4.20 s (shot desk): desk (5.59 m away) is drawn over trump armR (4.21 m, nearer): passes through it on screen (4 of 7 frames checked, up to 2813 px)",
+  "4.20 s (shot desk): desk (5.59 m away) is drawn over trump body (4.33 m, nearer): passes through it on screen (4 of 7 frames checked, up to 17845 px)"
+ ],
+ "untested": [
+  "solid room: COULD NOT TEST: aide could not be placed in the room (no pose or no places camera)",
+  "solid room: COULD NOT TEST: trump could not be placed in the room (no pose or no places camera)"
+ ],
+ "world": [
+  "THROUGH: DID NOT RUN (no person could be placed in the room)",
+  "SEEN: DID NOT RUN (no person could be placed in the room)",
+  "ITEMS: DID NOT RUN (nobody carries a product in this span)",
+  "LOOK: DID NOT RUN (nobody reaches or takes anything in this span)",
+  "SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)",
+  "LAYER: DID NOT RUN (fewer than two people placed in the room)"
+ ],
+ "sha1": "9fd5aae898051c0de66b4cf3cc654528a5d8fdfd"
+}
