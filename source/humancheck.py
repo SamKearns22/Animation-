@@ -93,7 +93,9 @@ def is_final(video):
     p = os.path.realpath(video)
     an = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'animations'))
     b = os.path.basename(p).lower()
-    return p.startswith(an + os.sep) and os.sep + 'drafts' + os.sep not in p and not any(
+    # tool-health-fix 17 Dec, 3: the acting library's practice videos are saved as animations/acting-*.mp4 (the
+    # talking strip, the re-timed startle) and read as finished films with no body check
+    return p.startswith(an + os.sep) and os.sep + 'drafts' + os.sep not in p and not b.startswith('acting-') and not any(
         w in b for w in ('animatic', 'clip', 'draft', 'practice', 'test'))
 
 

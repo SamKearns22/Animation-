@@ -20,12 +20,20 @@ Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head sha
   gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny.
 - Talking strip (every gesture on a talking face with a mood, big and wide-shot size):
   notes/learn/acting-library/talkstrip.py; sent to Sam 17 Dec for pass/fail per gesture.
-- NEXT (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
+- Sam 17 Dec on the strip: all pass except the startle ("falls into the valley ... due to the timing"). FIXED in
+  the kit: the startle re-timed as a reflex (flinch first, then the gasp, a moving hold, the look round, at rest
+  before its end); the nod's and head shake's faces now ease out instead of snapping off; sigh and slump, which end
+  held, are held by acting.pose instead of jumping back. Kittest gesture_ends_without_a_snap. Clip sent:
+  animations/acting-startle-retimed.mp4. Sam then: "the mouth open for a small beat before it closed", "quarter of a
+  second perhaps too brief": the gasp now stays open about half a second (drifting), then closes; the move is 2.2 s.
+  Sam: "Better. All pass." (17 Dec): every gesture in the talking strip and the re-timed startle PASSED.
+- NEXT, waits on R6's build (paused on Sam's other account, below) (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
   the features' slide), the eyes on the listener. Needs a small-angle (about 15 degrees) turned front head: the same
   drawing R6's build chat (notes/r6-turned-heads.md) is mending. Start it after R6's build lands, from R6's turnhead,
   with a sheet first; it also answers Sam's open 14 Dec question 1 (real turned drawings for looks). Opus high.
 
 ## Started 17 Dec (Sam: "Proceed with 3 and 4 in separate chats ... analyse ... for 1 ... make a plan. Create a visual plan for 2")
+- WAITING (Sam, 17 Dec 09:20: "Wait for the other account"): R6 build chat 1 and R7 fix work ran out of usage on Sam's other account; nothing pushed since 08:24 (R6) / 08:45 (R7). Do not restart either here; those chats resume themselves. R7 fix notes from Sam are not saved in the repo.
 - R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5. DONE 17 Dec: one line between crossed legs (May, Kemi, Blair), checks and kittest; sheet notes/learn/seated/r7-crossed-17dec.jpg; notes/r7.md "Chat 18".
 - R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG: DONE 17 Dec
 - R6 half-turn heads, analyse kit and recent films, plan only (Opus high): session_01J1JB7YD4AmoiTP3NJaNLWR. DONE 17 Dec: plan in notes/r6-turned-heads.md; Sam Y to all; build chat opened

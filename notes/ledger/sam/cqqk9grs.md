@@ -23,3 +23,12 @@ Y to all, follow your highest confidence plan.
 ### 2026-12-17T09:11:27
 The startle itself is the only part that falls into the valley here, and I believe it is due to the timing of the action.
 
+### 2026-12-17T09:30:05
+What if we had the mouth open for a small beat before it closed?
+
+### 2026-12-17T09:30:44
+Quarter of a second perhaps too brief.
+
+### 2026-12-17T09:41:34
+Better. All pass.
+

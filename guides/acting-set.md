@@ -33,7 +33,12 @@ Coplifting's first animatic: a full gasp held over "Every day?" and head shakes 
 - **No dropped jaw while the person talks:** the gesture's jaw is left out for the whole gesture.
 - **The pupils ride with the face** in a head shake (no eyes-lead on a swing); a look (point) may lead.
 - **Stillness by default:** once the beat sheet has Move lines, a gesture no Move line names is refused.
-- Tests: gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny.
+- **Every move eases back to rest before it ends** (sigh and slump end held, and stay held): never a snap.
+- **Startle re-timed** (Sam: "Better. All pass.", 17 Dec): the flinch first (eyes shut, head ducks, shoulders up),
+  then the gasp, the mouth open about half a second (drifting), then closing, the look round, all at rest by 2.2 s.
+- Sam passed every gesture in the talking strip (notes/learn/acting-library/talkstrip.py), 17 Dec.
+- Tests: gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny,
+  gesture_ends_without_a_snap.
 
 ## The safe range (the tool holds it)
 - A strength past big is cut to big; under slight is cut to slight. Sam's earlier notes: too small "barely legible",

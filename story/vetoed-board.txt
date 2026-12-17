@@ -1,0 +1,16 @@
+# Vetoed's shot board rows (rule 11; source/rough.py board vetoed OUT.jpg). One block per shot in SHOTS.
+shot door
+camera: MidTerminal's opening camera, unchanged (brief row 3): facing the Oval Office's east door, 1.6 m up, locked
+lead: the aide, coming through the door towards us
+focus: the door swinging open on "Sir", the aide walking in with the bill, his face clear in the open doorway
+next focus: the aide coming in from the right of the desk shot
+match: he walks towards our left in both shots (to the desk), so the cut keeps his direction
+choices: he is in the doorway from the first frame (as MidTerminal); the cut comes on his last word and line 2 runs straight on
+
+shot desk
+camera: straight on at the Resolute desk (Sam, 17 Dec, 2), set back 5 m with a long lens, 1.35 m up, locked for the rest of the film
+lead: the aide (nearest, on the right, body square to us, eyes on Trump), then Trump in the middle
+focus: the paper laid in front of Trump; the stare; each of Trump's acts at the desk top (shots, chops, pour, fire) with his face always up and on the aide
+next focus: none (the last shot; the CranbriJoos sign-off follows)
+match: the aide enters from frame right, half in shot, as he left shot 1 moving left
+choices: the two wooden chairs in front of the desk left out (they hid the desk front and blocked his path); the long lens keeps the aide only a little bigger than Trump; Trump walks out past the desk's left end and leaves frame there; room above him for the axe raised overhead; flames stop below both faces

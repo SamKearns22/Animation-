@@ -35,3 +35,15 @@ Trump: Vetoed. I vetoed it.
 5. Y, run these on the side so the rest of the project isn't delayed
 6. Y
 
+### 2026-12-17T09:30:36
+1. 1
+2. 2
+
+### 2026-12-17T09:57:22
+The aide: is the tie appropriately proportional to the character?
+
+2. I don't believe we will need those poses in this film so N.
+
+### 2026-12-17T09:58:35
+Fix the tie. I also believe Trump can walk in and out of shot in a 'front facing' style.
+

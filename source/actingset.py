@@ -272,7 +272,8 @@ def G():
         # first (the before), two beats of talk, the second smaller, a settle.
         'nod': (0, 1.7, {'nod px': [(0, 0), (4 * F, -4), (11 * F, 16), (17 * F, 2), (23 * F, 11), (31 * F, -2),
                                     (38 * F, 0)]},
-                [(0, {}), (0.2, dict(brow_up=0.015, corners=0.25)), (1.4, dict(brow_up=0.015, corners=0.25))], {},
+                [(0, {}), (0.2, dict(brow_up=0.015, corners=0.25)), (1.4, dict(brow_up=0.015, corners=0.25)),
+                 (1.7, {})], {},                      # eased out, never a snap at the end (17 Dec)
                 'yes, agreeing'),
         # HEAD SHAKE (Sam: "a little bit back and forth, like 'no idea'"): the head turns each way, 2-3 swings, each
         # smaller. The turn is focus.py's front-on turn (Sam's Y, C2): acting's 'head shake' (the face's slide 8.4 and
@@ -284,7 +285,8 @@ def G():
         'head shake': (0, 1.9, {'focus': [(0, 0), (4 * F, 0.15), (11 * F, -0.85), (19 * F, 0.7), (27 * F, -0.45),
                                           (35 * F, 0.15), (42 * F, 0)]},
                        [(0, {}), (0.25, dict(brow_up=0.03, frown=-0.015, corners=-0.5)),
-                        (1.6, dict(brow_up=0.03, frown=-0.015, corners=-0.5))], {}, "no, or 'no idea'"),
+                        (1.6, dict(brow_up=0.03, frown=-0.015, corners=-0.5)), (1.9, {})], {},   # eased out (17 Dec)
+                       "no, or 'no idea'"),
         # SHRUG: shoulders up, one a frame or two before the other (S11), arms up and open, palms up; brows up,
         # corners down; hold; the drop quicker than the rise (S10). The before: a small dip.
         'shrug': (0, 2.0, {'shL': [(0, 0), (4 * F, 4), (12 * F, -14), (30 * F, -13), (36 * F, 3), (42 * F, 0)],
@@ -315,14 +317,27 @@ def G():
                   (40 * F, dict(lid4=0.5, frown=-0.03, brow_up=0.01, jaw=0.1, corners=-0.6)),
                   (60 * F, dict(lid4=0.45, frown=-0.02, corners=-0.5))], {},
                  'the breath in, then the long breath out'),
-        # STARTLE (Startled's how-to): a blink and a small dip, the pop (brows up level, the stare, jaw dropped),
-        # over in under a second, settle; then a look about (Sam). Top size never "cartoony".
-        'startle': (0, 2.0, {'bob': [(0, 0), (3 * F, 3), (6 * F, -6), (14 * F, -4), (22 * F, 0)],
-                             'nod': [(0, 0), (3 * F, 0.5), (6 * F, -1.2), (14 * F, -0.8), (22 * F, 0)],
-                             'look': [(0, 0), (24 * F, 0), (30 * F, 0.5), (38 * F, 0.5), (44 * F, -0.3)]},
-                    [(0, {}), (2 * F, dict(blink=True)), (4 * F, dict(blink=False)),
-                     (6 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)), (12 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)),
-                     (22 * F, dict(brow_up=0.06, wide=0.3, jaw=0.2)), (40 * F, dict(brow_up=0.04, wide=0.2))], {},
+        # STARTLE, re-timed (Sam 17 Dec, the talking strip: "the startle ... falls into the valley ... due to the
+        # timing"). The old one popped straight into a full gasp, held it dead still a quarter second, lingered,
+        # then snapped back to rest when the move ended (the face and the look round). A real startle is a reflex
+        # cascade (Wikipedia "Startle response": the blink first, about 20-40 ms; the head 60-120 ms; the shoulders
+        # about 100-120 ms; the arms after): no before, the FLINCH first (eyes shut, head ducks, shoulders up a
+        # frame apart, a grimace), THEN the eyes open wide and the jaw drops as the head comes back up, a MOVING
+        # hold (the gasp closing, the brows easing), the shoulders down, the look round to the noise and back,
+        # everything at rest before the end (kittest gesture_ends_without_a_snap). Sizes as passed.
+        # Sam, 17 Dec: "the mouth open for a small beat before it closed ... quarter of a second perhaps too brief":
+        # the gasp stays open about half a second (12 frames, drifting a touch: a moving hold, never dead still),
+        # then closes; the look round after it; the move 2.2 s so all is at rest before its end.
+        'startle': (0, 2.2, {'bob': [(0, 0), (3 * F, 5), (6 * F, 1), (10 * F, -2), (18 * F, 0)],
+                             'nod': [(0, 0), (3 * F, 1.0), (7 * F, -0.6), (14 * F, -0.4), (24 * F, 0)],
+                             'shL': [(0, 0), (3 * F, -10), (8 * F, -9), (18 * F, -5), (28 * F, 1), (34 * F, 0)],
+                             'shR': [(0, 0), (4 * F, -10), (9 * F, -9), (19 * F, -5), (29 * F, 1), (35 * F, 0)],
+                             'look': [(0, 0), (28 * F, 0), (34 * F, 0.5), (41 * F, 0.5), (49 * F, 0)]},
+                    [(0, {}), (0.5 * F, dict(blink=True)), (2 * F, dict(frown=0.04, corners=-0.3)),
+                     (4 * F, dict(blink=False, frown=0.02, corners=-0.2)),
+                     (8 * F, dict(brow_up=0.09, wide=0.5, jaw=0.8)), (20 * F, dict(brow_up=0.082, wide=0.44, jaw=0.72)),
+                     (26 * F, dict(brow_up=0.07, wide=0.35, jaw=0.45)), (32 * F, dict(brow_up=0.055, wide=0.25, jaw=0.2)),
+                     (40 * F, dict(brow_up=0.04, wide=0.12, jaw=0.05)), (50 * F, {})], {},
                     'a jump at a sudden noise, then a look round'),
         # SURPRISE (uncanny analysis, Sam's Y 17 Dec): news that takes him aback, said or heard. Coplifting's "Every
         # day?" was drawn with the startle above (a full gasp held two-thirds of a second over his own words, then a
@@ -401,6 +416,22 @@ def split_size(name):
     if len(parts) > 1 and parts[-1] in GSIZE:
         return ' '.join(parts[:-1]), parts[-1]
     return name, None
+
+
+def ends_at_rest(g, tol=1e-6):
+    """True when every channel and the face of gesture g are back at rest by its last key: nothing jumps when it
+    ends. Sigh and slump end held (the breath out, giving up): acting.pose holds their last pose instead."""
+    _, length, ch, fk, hands, _ = g
+    if any(abs(keyed(k, length)) > tol for k in ch.values()):
+        return False
+    end = face_at(fk, length) if fk else {}
+    for c, v in end.items():
+        if isinstance(v, bool):
+            if v:
+                return False
+        elif abs(_mid(v) - (REST['lid4'] if c == 'lid4' else 0.0)) > tol:
+            return False
+    return all(keys[-1][1] == 'rest' for keys in hands.values())
 
 
 def lay(sp, gface):
