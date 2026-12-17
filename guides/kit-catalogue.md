@@ -236,6 +236,7 @@ The follow line on the sign-off (rule 52, 12 Nov): `follow_line.py` (the next li
 | Stacks of cash (banded bundles of green notes in piles of any size, on the floor, a desk, a chair) | a set prop in the burnham engine's 3D, its paper bands and note faces drawn on | Huang-derful, shot 4 staging, 5 Dec | `source/huangderful_s4.py` (`cash_parts`, `CASH`); its still: animations/huangderful/shot4-staging.png |
 | Declasse Tulip and VCPD cruiser | 3D cars, whole and crashed | Grand Theft Autism, cars, hunts 1-2 fixed, 20 Nov | `source/gta_cars.py` |
 | Dire wolves kit: stand, walk, run, leap, land, feed, sit, paw, lunge-recoil, skid; hard hat, hi-vis vest, blood, dust | side-on and front-on wolves with one outline, planted feet, worn things | Open Wounds, cast round 3, hunts 1-2 fixed, 24 Nov | `source/wolf.py` (`pose` + `draw`, `draw_front`) |
+| Vetoed's hand props: an axe through both fists, a 1 L kerosene bottle (tips, records its mouth for the stream), a matchbox and a match (struck: a flame at its tip), the bill held in a hand | flat props drawn from the fists on screen, sized up for a phone (`PROP_K`), tilted in the screen plane only | Vetoed board 2, 17 Dec | `source/vetoed_props.py` (`axe`, `bottle`, `matchbox`, `match`); seen on animations/vetoed/shot-board.jpg |
 
 ## Built in (the kit does it on every film; these were rules until 9 Dec, Sam's sorting pass)
 
