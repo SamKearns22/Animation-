@@ -233,7 +233,7 @@ def _forearm_overlap(haft, fore, grip):
     return out
 
 
-def solid_faults(j, sol, x, z, bite_ok=False, grips=None):
+def solid_faults(j, sol, x, z, bite_ok=False, grips=None, parts=None):
     """THROUGH in metres: the axe vs every part of him and the desk; his arms vs his own head and body; him vs the
     desk. bite_ok: the head may sit BITE m into the top (and no deeper)."""
     out = []
@@ -254,6 +254,32 @@ def solid_faults(j, sol, x, z, bite_ok=False, grips=None):
             lim = BITE + 0.004 if (bite_ok and a.part == 'head' and d.part == 'top') else TOUCH
             if o > lim:
                 out.append(f'THROUGH axe {a.part} into the desk {d.part} by {o * 100:.0f} cm')
+    # DEEP (axe chat 5, Sam's notes): C.overlap measures how far two solids must part, so a thin blade (about 2 cm)
+    # lying wholly inside the desk or him reads at most its own thickness, never more than TOUCH: the carried blade
+    # hung 22 cm inside the desk and passed. Every point of the axe is tested for being inside instead.
+    (dx0, _, dz0), (dx1, _, dz1) = DESK_TOP
+    lim = BITE + 0.004 if bite_ok else TOUCH
+    deep_desk, deep_body = 0.0, {}
+    drawn = axe_points(sol) if parts is None else \
+        [np.asarray(p, float) for k in ('haft', 'haft_side') for p in parts[k]] + \
+        [np.asarray(p, float) for poly in parts['head'] for p in poly]      # the axe as drawn, not its rounder solid
+    if parts is not None:                                                  # (the solid reads 2 cm below the drawn
+        h = [np.asarray(p, float) for p in parts['haft']]                  # edge at the bite)
+        drawn += [h[0] + (h[-1] - h[0]) * u for u in np.linspace(0, 1, 15)] if len(h) >= 2 else []
+    for q in drawn:
+        q = np.asarray(q, float)
+        if dx0 < q[0] < dx1 and dz0 < q[2] < dz1 and 0.0 < q[1] < TOP - lim:
+            deep_desk = max(deep_desk, TOP - q[1])
+        for b in body:
+            if b.part.startswith(('hand', 'forearm')):
+                continue                                    # the fists and forearms round the haft (THROUGH above)
+            d, _ = _pt_seg2(q, np.asarray(b.a, float), np.asarray(b.b, float))
+            if d < b.r - TOUCH:
+                deep_body[b.part] = max(deep_body.get(b.part, 0.0), b.r - d)
+    if deep_desk:
+        out.append(f'DEEP the axe is inside the desk by {deep_desk * 100:.0f} cm')
+    for part, d in sorted(deep_body.items()):
+        out.append(f'DEEP the axe is inside his {part} by {d * 100:.0f} cm')
     by = {s.part: s for s in body}
     for side in 'LR':
         for limb in ('forearm' + side, 'hand' + side):
@@ -433,12 +459,12 @@ def judge_state(st, bite_ok=False, draw=True, seen_min=MP.SEEN_SHARE):
 
     def drawn():
         j, parts, sol, edge, g = pose(st)
-        box.update(j=j, sol=sol, edge=edge, g=g)
+        box.update(j=j, sol=sol, edge=edge, g=g, parts=parts)
         if draw:
             figure_check(j, x, z, st.get('t', 0.0))
 
     def solid():
-        f, body = (solid_faults(box['j'], box['sol'], x, z, bite_ok, box.get('g')) if box['sol']
+        f, body = (solid_faults(box['j'], box['sol'], x, z, bite_ok, box.get('g'), box.get('parts')) if box['sol']
                    else ([], body_solids(box['j'], x, z)))
         f += screen_faults(box['j'], box['sol'], body) if box['sol'] else []
         f += grip_faults(box['j'], box.get('g') or {})
@@ -887,7 +913,12 @@ def segments(pl):
         s_top = TIRE[k]
         t_top = bt - FALL - HOLD_TOP
         if k == 0:                                            # the carry is a point of the swing: up it to the top
-            out.append((t, t_top, lambda u: on_swing(pl, pl.carry_s * (1 - ease(u)))))
+            if getattr(pl, 'carry_own', False):           # its own carry: onto the swing low, then up it
+                tm = t + (t_top - t) * 0.4
+                out.append((t, tm, lambda u: between(pl.carry, on_swing(pl, pl.carry_s), ease(u), pl.carry_bow)))
+                out.append((tm, t_top, lambda u, s0=s_top: on_swing(pl, pl.carry_s + (s0 - pl.carry_s) * ease(u))))
+            else:
+                out.append((t, t_top, lambda u: on_swing(pl, pl.carry_s * (1 - ease(u)))))
         else:
             out.append((t, t_top, lambda u, s0=s_top: on_swing(pl, S_PULL + (s0 - S_PULL) * ease(u))))
         out.append((t_top, bt - FALL, lambda u, s0=s_top: on_swing(pl, s0)))
@@ -946,7 +977,9 @@ def flight(pl, dt):
 
 
 # ---------------------------------------------------------------------------------------------- the carry (walking in)
-CARRY_GRID = dict(x=(-0.2, -0.1, 0.0), y=(1.0, 1.1, 1.2), fwd=(0.25, 0.35, 0.45), phi=(-60, -45, -30), alpha=(60, 75, 90))
+CARRY_GRID = dict(x=(-0.2, -0.1, 0.0), y=(1.0, 1.1, 1.2, 1.3), fwd=(0.25, 0.35, 0.45), phi=(100, 115, 130, 150), alpha=(60, 75, 90))
+#   chat 5: the head DOWN (phi past 90: pointing at the floor in front), hands low: an axe carried, not raised (Sam's
+#   neck note); chat 3's grid (phi -60..-30) held it cocked over his shoulder and was never hooked in
 CARRY_SLIDE = 0.14                  # m: hands together on the haft, as in the swing (apart, the haft rubbed his forearm in the lift)
 STRIDE_T = (0.1, 0.3, 0.5, 0.7, 0.9)   # s: walking phases tried (moves.gait's stride)
 
@@ -1010,6 +1043,9 @@ def load_plan():
     pl.throw = _st(d['throw'])
     pl.throw_bow, pl.carry_s = tuple(d['throw_bow']), d['carry_s']
     pl.carry = keyed(pl.down, pl.carry_s)               # carried in from the left held as at this point of the swing
+    pl.carry_own = d.get('carry_own', False)
+    if pl.carry_own:                                    # chat 5: its own carry (head down), lifted to the top by a leg
+        pl.carry, pl.carry_bow = _st(d['carry']), tuple(d['carry_bow'])
     pl.walk = d.get('walk', True)
     j, _, _, _, _ = pose(pl.throw)
     pl.release_tgt = {sd: tuple(j['_tgt'][sd]) for sd in 'LR'}
@@ -1180,6 +1216,18 @@ def _plan_rest(z, top, via, bite, vb, vt, log):
     import json
     pl = Plan(top, top, via, bite)
     carry_s = None
+
+    def walk_bad(st):
+        bad = 0
+        for t in np.arange(WALK[0], WALK[1], 1.0 / 24):
+            u = (t - WALK[0]) / (WALK[1] - WALK[0])
+            x = X_OFF + (X_MARK - X_OFF) * ease(u)
+            w = dict(st, x=x, walk=u < 0.97, t=t, butt=np.asarray(st['butt'], float) + (x - X_MARK, 0.0, 0.0))
+            if (carry_high(w) or judge_state(w, seen_min=0.0, draw=False)[0] != 'ok') and in_frame(w):
+                bad += 1
+            elif drawing_refused(w):
+                bad += 1
+        return bad
     for s in (0.85, 0.75, 0.95, 0.65, 0.45, 0.35, 0.32, 0.3, 0.4, 0.25, 0.2):   # chat 5: held low first   # 0.32: chat 4, the only clean walk                     # held so while he walks in, at every step
         st = keyed(pl.down, s)
         bad = 0
@@ -1207,6 +1255,22 @@ def _plan_rest(z, top, via, bite, vb, vt, log):
         if not f:
             throw = (th, bw)
             break
+    own = None
+    if carry_s is None:                 # chat 5: a carry of its own (head down, hands low), then a judged lift to the top
+        vc = MP.sweep(CARRY_KEYS, (z,), judge_carry, procs=4)
+        for sh, key in sorted([(sh, k) for (k, _), (v, sh) in vc.items() if v == 'ok'], reverse=True):
+            (x, y, ff), p, a, po = key
+            cst = top_state((x, y, z - ff), z, a, p, CARRY_SLIDE, po, lean=0.0)
+            if walk_bad(cst):
+                continue
+            for js in (0.9, 0.8, 0.7, 0.6, 0.5):   # chat 5: down to the low point of the judged swing (straight to
+                bw = next((b for b in LEG_BOWS if not leg_faults(cst, on_swing(pl, js), b, n=60)), None)   # the top
+                if bw is not None:          # his R fist slid 2-4 cm off the haft), then up the swing itself
+                    break                   # (n=60: at 16 samples a 2 cm forearm fault slipped between them)
+            if bw is not None:
+                own, carry_s = (cst, bw), js
+                log(f'own carry {key}, to the swing at {js}, bow {bw}')
+                break
     walk = carry_s is not None
     if not walk:                                                  # said plainly: no walking carry passes yet
         log('NO walking carry passes where he can be seen: the clip starts on his mark, the axe held ready')
@@ -1214,8 +1278,10 @@ def _plan_rest(z, top, via, bite, vb, vt, log):
     log(f'carry {carry_s}; throw {"found" if throw else "none"}')
     if throw is None:
         return None
-    json.dump({k: _js(v) for k, v in dict(carry=top, top=top, via=via, bite=bite, throw=throw[0]).items()}
-              | dict(carry_s=carry_s, throw_bow=list(throw[1]), walk=walk), open(PLAN_FILE, 'w'), indent=1)
+    json.dump({k: _js(v) for k, v in dict(carry=own[0] if own else top, top=top, via=via, bite=bite,
+                                          throw=throw[0]).items()}
+              | dict(carry_s=carry_s, throw_bow=list(throw[1]), walk=walk, carry_own=bool(own),
+                     carry_bow=list(own[1]) if own else None), open(PLAN_FILE, 'w'), indent=1)
     load_plan.cache_clear()
     pl = load_plan()
     faults = scan()
