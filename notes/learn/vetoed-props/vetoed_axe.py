@@ -77,6 +77,9 @@ def trump_axe(t, j, f, walking, T):
     pl = A.load_plan()
     st, ex = A.state_full(c, pl)
     how, (x, z) = F.trump_at(t)
+    import moves                      # chat 5: his body as axe.py judged it (walking or not, its own clock): the film's
+    j = moves.gait(F.trump_sp(t), c, 'brisk') if st.get('walk') else V.standing(F.trump_sp(t))   # own body folded
+    #                                   the L elbow under 25 degrees at 17.08-17.5 and the kit refused the frames
     j['props'] = []
     j['lean'] = j.get('lean', 0.0) + st.get('lean', 0.0)
     j['bob'] = j.get('bob', 0.0) + st.get('bob', 0.0)
@@ -92,7 +95,8 @@ def trump_axe(t, j, f, walking, T):
         j['grip'] = set()
         return j, False
     butt = np.asarray(st['butt'], float) + (x - st.get('x', A.X_MARK), 0.0, z - st['z'])   # with him, if he is off it
-    A.hold(j, z, butt, st['u'], st.get('slide', A.GRIP_HIGH), x, st.get('poles', ('lvl', 'lvl')))
+    j = A.pose(dict(st, t=c, x=x, z=z, butt=butt))[0]         # chat 5: the very pose axe.py judged (its body, lean, bob
+    j['props'] = []                                           # and fitted arms), with him where the film has him
     parts, _, _ = A.axe_geom(butt, st['u'], st['b'])
     cut = A.bite_now(c)
     centre = butt + PR.unit(st['u']) * 0.45

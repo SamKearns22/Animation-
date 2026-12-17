@@ -396,10 +396,23 @@ def figure_check(j, x, z, t=0.0):
     """The kit's own figure guard on his arms: draw him (small layer) with the guard on; raises when refused."""
     import figure as F
     import burnham as B
+    VB = V                             # views (views_b is part of it)
     F.guard(B)
+    for sd in 'LR':                    # chat 5: the film draws him through views_d, whose 3D arm test refused a carry
+        VB.check_arm3(j, sd, f"trump's {sd} arm")   # this tool's own drawing passed (17.29 s: L elbow under 25 degrees)
     lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
     lying.stand(lay, CAM, SP, x, z, facing_at(x, z), dict(j, props=[]), t, height=H, head_facing=HEAD_FACING,
                 shadow_alpha=0)
+
+
+def drawing_refused(st):
+    """The kit's figure guard on this state, on or off screen: its refusal, or ''."""
+    import figure as F
+    try:
+        figure_check(pose(st)[0], st.get('x', X_MARK), st['z'], st.get('t', 0.0))
+    except F.FigureError as e:
+        return f'DRAWN {e}'
+    return ''
 
 
 def judge_state(st, bite_ok=False, draw=True, seen_min=MP.SEEN_SHARE):
@@ -592,8 +605,10 @@ def landed(st):
     return float(e[0]), float(e[2])
 
 
-HAND_GRID = dict(x=(-0.2, -0.1, 0.0, 0.1), y=(0.95, 1.05, 1.15), fwd=(0.3, 0.4, 0.5))
-ALPHAS = (25, 35, 45, 55)
+HAND_GRID = dict(x=(-0.3, -0.25, -0.2), y=(1.1, 1.15, 1.2), fwd=(0.2, 0.25, 0.3))   # chat 5: from x -0.2 .. 0.1 every
+#   passing bite landed 26+ cm right of the bill; further left the R forearm goes into his body; this patch (measured)
+#   holds the passing bites ON the bill (best 4 cm from its middle)
+ALPHAS = (30, 35, 40)
 SLIDES = (0.14, 0.22)
 
 
@@ -1048,6 +1063,9 @@ def faults_at(t):
     pl = load_plan()
     st, ex = state_full(t, pl)
     out = []
+    why = drawing_refused(dict(st, t=t))            # chat 5: checked on and off screen: the film's drawing stops on it
+    if why:
+        out.append(why)
     if st.get('butt') is not None and not in_frame(dict(st, t=t)):
         return out                                  # chat 4: off screen (walking in from the left): R18, as the plan
     if st.get('butt') is not None:
@@ -1110,8 +1128,8 @@ def _plan_swing(z, log):
     bites = []
     for (g, _), (v, _) in vb.items():
         if v == 'ok':
-            for sh, alpha, slide, poles, land in best_for(g, z)[:3]:
-                if land[1] > 2.65:
+            for sh, alpha, slide, poles, land in best_for(g, z):
+                if abs(land[0] - BILL[0]) < 0.08 and abs(land[1] - BILL[1]) < 0.1:   # chat 5: ON the bill only
                     st = bite_from_hands((g[0], g[1], z - g[2]), z, alpha, slide, poles)
                     bites.append((math.dist(land, BILL) - 0.3 * sh, st))
     bites.sort(key=lambda r: r[0])
@@ -1159,6 +1177,8 @@ def _plan_rest(z, top, via, bite, vb, vt, log):
             x = X_OFF + (X_MARK - X_OFF) * ease(u)
             w = dict(st, x=x, walk=u < 0.97, t=t, butt=np.asarray(st['butt'], float) + (x - X_MARK, 0.0, 0.0))
             if judge_state(w, seen_min=0.0, draw=False)[0] != 'ok' and in_frame(w):
+                bad += 1
+            elif drawing_refused(w):       # chat 5: the kit refuses a bad arm even off screen (the film stops)
                 bad += 1
         log(f'carry at {s}: {bad} walking moments fail where the viewer can see him')
         if not bad:

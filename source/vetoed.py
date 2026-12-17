@@ -451,8 +451,7 @@ def trump_pose(t, sp, walking):
     j['props'] = []
     fwd = False
     if T['in1'] <= t < T['out2']:                                        # the axe, by moves by numbers (axe chat 4:
-        return _axe().trump_axe(t, j, f, walking, T)                     # notes/learn/vetoed-props/vetoed_axe.py;
-    #                                                                      the board's axe branch below is no longer reached)
+        return _axe().trump_axe(t, j, f, walking, T)                     # notes/learn/vetoed-props/vetoed_axe.py)
     if T['draw'] <= t < T['out1']:                                       # the pistol: drawn, four shots, tossed
         if not walking:
             V.arm_to(j, 'L', (-166, 470, 40), 'back', 'fist')
@@ -463,21 +462,6 @@ def trump_pose(t, sp, walking):
             aim = None if t < T['draw'] + 0.8 else tuple(a + (b - a) * r for a, b in zip(AIM3, KICK3))
             j['props'] = [PC.glock('R', 1.0 if _shot_flash(t) else 0.0, aim, size=PROP_K['gun'])]
         fwd = T['draw'] + 0.6 <= t < T['toss'] + 0.1
-    elif T['in1'] <= t < T['drop_axe']:                                  # the axe
-        ph = 'low' if t < T['mark1'] else _chop_phase(t)
-        if ph == 'raised':
-            V.arm_to(j, 'R', (22, -255, 10), 'out', 'fist')         # hands together above the middle of his head,
-            V.arm_to(j, 'L', (-22, -228, 10), 'out', 'fist')         # the arms either side of it: his face stays clear
-            j['props'] = [VP.axe((0.55, -0.75, -0.35), f)]         # (eyes up on the aide between chops)
-        elif ph == 'bite':
-            V.arm_to(j, 'R', (40, 300, 300), 'out', 'fist')
-            V.arm_to(j, 'L', (-10, 340, 260), 'out', 'fist')
-            j['props'] = [VP.axe((-0.12, 0.55, 0.85), f)]
-            fwd = True
-        else:
-            V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
-            V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
-            j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
     elif T['in2'] <= t < T['matchbox']:                                  # the kerosene (practice chat's,
         return _pm().pose(t, sp, walking, j)                             # notes/learn/vetoed-props/pourmatch.py)
     elif T['matchbox'] <= t < T['fire'] + _pm().AFTER:                   # the matchbox, strike, drop (the same)

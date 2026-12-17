@@ -1,3 +1,13 @@
+# Axe chat 5 (17 Dec, session_01U3pKR1RSpRiBi8YFkWxwFy): bite ON the bill; clip sent to Sam. Waiting on his notes.
+- HAND_GRID narrowed to x -0.3..-0.2, y 1.1-1.2, fwd 0.2-0.3, ALPHAS 30-40 (measured: from x -0.2 up the bites landed
+  26+ cm right; further left the R forearm goes into his body); plan keeps only bites ON the bill: lands (0.13, 2.65).
+- The film refused frames 17.08-17.5 (L elbow < 25 degrees): the film fitted the arms onto its OWN body (other lean,
+  standing vs walking). Fixed: vetoed_axe takes axe.py's whole judged pose (A.pose); axe.py's figure check now also runs
+  the film's 3D arm test (check_arm3) on and off screen (drawing_refused, in faults_at and the carry loop).
+- Board's dead axe branch deleted from source/vetoed.py. Clip: animations/vetoed/axe.mp4 (17.0-24.3); clipstamp: only
+  the known desk false lines (desk part over desk part; desk over him where he stands behind it).
+- Pour-and-match chat 3 runs separately (session_01U3pKQygyf6NDxH5d5aRq9q).
+
 # Handover: Vetoed practice, axe chat 4 to axe chat 5 (17 Dec, ~13:35). READ THIS FIRST.
 
 Rules that bite: 102 (moves by numbers), 30, Statement Two, Right First Time. Chat 3's handover is in
