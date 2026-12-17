@@ -100,6 +100,7 @@ Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every bea
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 | 1 | cast | - | The aide's tie: is it in proportion? (it was about half a real tie) | new kind (tie width) | none (no check measured garment widths against real sizes) | no critique | fixed: real tie and V via tailoring tie_w / v_wide; kittest tie_real_width |
+| 2 | cast | - | Sam on the fixed tie (close-up): "If the tie isn't good, why did you deliver it?" Knot a flat block narrower than the blade under it, the tip stopping short over a white triangle, no shirt collar in the front view | new kind (garment detail) | none: I judged only the width he asked about, at phone size, and passed the rest as acceptable; no real photo beside it at full size | no critique | open: fix offered (knot, tip, collar); waiting for Sam's Y |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
