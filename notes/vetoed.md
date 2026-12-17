@@ -8,7 +8,7 @@ Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 - **Done:** plan; build chat 2: source/vetoed.py; board 1 sent; Sam's answers (below); board 2 sent 17 Dec ~10:50 (animations/vetoed/shot-board.jpg): closer camera, every moment posed with its prop (source/vetoed_props.py: axe, bottle, matchbox, match, held bill; prepper_cast.glock), desk damage per act.
 - **Spent against the estimate (rules 24 and 44):** see ledger (board stage).
 - **Next:** on Sam's Y to board 2: moves chat (Opus, high): the poses in vetoed.trump_pose / aide_pose are the KEY POSES; build the moves between them by numbers (rule 102): walk-in with the bill, lay-down, stand, draw from the jacket, recoil x4, toss, front-on step out and in (moves.gait, facing us: Sam, 17 Dec 4), three heaves, throw, pour, strike, drop, fire growing (fxsprites). Sam needs the work by 12:50 (17 Dec).
-- **Needs Sam:** Y to board 2.
+- **Needs Sam:** Y to board 2; Y to the aide's tie and collar fix (notes 1-2: real width done; knot, tip and collar asked, not started; tailoring tie_w / v_wide in body.plain_torso and views_c; kittest tie_real_width passed, the wider run did not finish).
 - **Read:** source/vetoed.py MAP; guides/satire.md Movement.
 - **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
@@ -99,11 +99,13 @@ Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every bea
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
+| 1 | cast | - | The aide's tie: is it in proportion? (it was about half a real tie) | new kind (tie width) | none (no check measured garment widths against real sizes) | no critique | fixed: real tie and V via tailoring tie_w / v_wide; kittest tie_real_width |
+| 2 | cast | - | Sam on the fixed tie (close-up): "If the tie isn't good, why did you deliver it?" Knot a flat block narrower than the blade under it, the tip stopping short over a white triangle, no shirt collar in the front view | new kind (garment detail) | none: I judged only the width he asked about, at phone size, and passed the rest as acceptable; no real photo beside it at full size | no critique | open: fix offered (knot, tip, collar); waiting for Sam's Y |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 17 Dec (Sam on board 1): 1 zoom in on the Trump-aide scene, check proportions (true sizes: desk 1.83 x 0.76 m, Trump 1.90 m, aide 1.80 m; the aide nearer the lens), show the pistol, axe and kerosene moments; 2 no chairs (not in the screenplay); 3 the aide's tie is fixed in another chat; 4 no turned views: Trump walks out and back facing us (in line with the series' other films); the work is needed by 12:50.
 - 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
-- 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fix offered, waiting for his Y.
+- 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fixed on his Y: a real-width tie that narrows into the knot and a wider shirt V, in every view (people kit tailoring 'tie_w 2.0, v_wide 1.6'; body.plain_torso, views_c; kittest tie_real_width). Other films unchanged.
 - 17 Dec (the brief's event, Sam 08:50): Donald Trump vetoes the potentially incriminating Epstein Files Transparency Act.
 - 17 Dec (Sam, note 1): Y, run the prop practice on the side so the rest of the project isn't delayed (side chat, notes/learn/vetoed-props/).
 - 17 Dec (board): desk camera set back 5 m with a long lens; aide marks inside the app-safe area; aide's walk-in 0.7 m/s so he is still in shot at the cut; the two wooden chairs before the desk left out (asked).

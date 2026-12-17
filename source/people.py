@@ -849,7 +849,9 @@ def _fact(d, key, val, people):
         raise DescriptionError(f'unknown line {key!r}')
 
 
-TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell')
+TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell',
+             'tie_w')
+# 'tie_w' (Vetoed, 17 Dec): the tie's width, x (knot and blade); with 'v_wide' on a man's suit, a real-sized tie and V
 # 'shell' (Huang-derful, 5 Dec): a plain round-necked top under the open jacket, no shirt collar, a fine chain
 
 
