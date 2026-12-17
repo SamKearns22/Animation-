@@ -15,3 +15,8 @@ Post the current dialogue in Coplifting
 ### 2026-12-17T14:32:55
 I've sent 22 files of dialogue. Please run through usual audio procedures and send in animatic.
 
+### 2026-12-17T14:33:42
+You have a speech to text tool.
+
+I'm sorry for duplicates, list what you have now in alphabetical order
+
