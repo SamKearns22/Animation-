@@ -6,3 +6,6 @@ Why can't you see that he flips the bottle underneath his armpit? It clips throu
 ### 2026-12-17T13:23:48
 Why can't you see that
 
+### 2026-12-17T13:30:15
+Make bottle 1x life size instead
+
