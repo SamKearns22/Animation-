@@ -14,3 +14,6 @@ Please do an analysis as to why these moments might have occurred and how we can
 
 Ensure you understand the term uncanny valley.
 
+### 2026-12-17T08:29:53
+How confident are you that this will fix uncanny valley related issues going forward?
+
