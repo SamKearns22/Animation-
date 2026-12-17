@@ -161,6 +161,9 @@ def hand_body(p, pts):
         p._cover[1] = pts
 
 
+SLIVER_PROUD = 3.0
+
+
 def _trim_sliver(p, poly, x0, y0, painted, before, after):
     """Put back what lay under an arm where it shows only as a sliver outside the body's outline: arm dots less than
     1.6 line widths outside the body, and not beside a part of the arm that stands out further (a real arm seen past
@@ -177,6 +180,10 @@ def _trim_sliver(p, poly, x0, y0, painted, before, after):
     D = 1.6 * p.w(2.6)
     d = ndimage.distance_transform_edt(~inside)
     proud = arm & (d > D)
+    if proud.any() and ARMHOLE[0]:     # Arm analysis (17 Dec): a bump standing out only a little (the far shoulder in
+        lab, n = ndimage.label(proud)  # three-quarter: a ragged dark rag on top of it) is a sliver too; only a piece
+        big = np.asarray(ndimage.maximum(d, lab, range(1, n + 1)))   # standing SLIVER_PROUD line widths out is arm
+        proud = np.isin(lab, 1 + np.flatnonzero(big > SLIVER_PROUD * p.w(2.6)))
     near = ndimage.distance_transform_edt(~proud) <= D + 1 if proud.any() else np.zeros_like(arm)
     now = np.asarray(p.img.crop((x0, y0, x0 + W, y0 + H)))
     thin = arm & ~near & np.all(now == after, axis=2)
@@ -284,6 +291,15 @@ def _fillet(img, x0, y0, arm, body_big, zone, fore, arm_fill, sleeve, ow, r, pb)
 ONE_LINE = [False]   # Right first time, limit 1 (4 Dec): a new film's shoulder join (views sets it per person)
 ARMPIT = (0.35, 0.5)  # the arm's line over the body starts at the armpit (a third of the way down the upper arm) and
 #                       reaches full width by halfway: where the old fade (0.3 to 0.6) first read as a line
+# Armpit line (Sam, 17 Dec: "the seam where the inner arm connects to the torso/shoulder area, isn't quite right ...
+# too much open area there"): with ARMHOLE on (a person's 'armhole', stamped by people.new_film_flags) the arm's line
+# over the body starts higher (ARMPIT_HIGH) and runs on up as the sleeve's seam (_armhole): a curve up and over the
+# arm's top towards the shoulder, lifting like a pen before the body's outline. Side on, both of the arm's edges are
+# over the body, so the two curves make the shoulder's round cap (before, the arm's top half did not show at all).
+ARMHOLE = [False]
+ARMPIT_HIGH = (0.18, 0.26)
+SEAMS = []          # the seams waiting for their person to be finished (one_line.__exit__ draws them)
+CAP = dict(a0=0.22, foot=0.65, into=0.06, room=1.2, up=0.1, reach=0.15, both=0.45, margin=1.6, thin=0.0)
 
 
 class one_line:
@@ -291,14 +307,21 @@ class one_line:
     (people.load stamps 'one_line' on a new film's people; people.BEFORE_ONE_LINE keep the old join)."""
     def __init__(self, sp):
         self.on = bool((sp or {}).get('one_line'))
+        self.hole = self.on and bool((sp or {}).get('armhole'))
 
     def __enter__(self):
-        self.old = ONE_LINE[0]
-        ONE_LINE[0] = self.on
+        self.old = ONE_LINE[0], ARMHOLE[0]
+        self.mark = len(SEAMS)
+        ONE_LINE[0], ARMHOLE[0] = self.on, self.hole
         return self
 
     def __exit__(self, *a):
-        ONE_LINE[0] = self.old
+        try:                                   # the person is finished: the sleeves' seams go on last (_armhole), on
+            for job in SEAMS[self.mark:]:      # what is really seen (from behind, the back covers the arm's inner
+                _armhole(*job)                 # part after the arm is drawn; long hair falls over the shoulder)
+        finally:
+            del SEAMS[self.mark:]
+            ONE_LINE[0], ARMHOLE[0] = self.old
 
 
 def _one_line(a, fill, zone, taper, inside, band, ow):
@@ -319,6 +342,94 @@ def _one_line(a, fill, zone, taper, inside, band, ow):
     out = a * (1 - zone * inside)
     out[over] = np.where(keep[over], a[over], 0.0)
     return out, over & keep
+
+
+def _armhole(img, x0, y0, X0, Y0, ux, uy, ul, foot, inside, fore, ow, sleeve):
+    """Armpit line (Sam, 17 Dec): the sleeve's seam. The line already drawn down the arm's side over the body (front on
+    the arm's inner edge; from behind the body's own side, which the arm hangs behind; side on, both of the arm's
+    edges) is found in the picture, and from a little below its top a short curve runs on up and over the arm's top
+    towards the shoulder (a quarter of an oval: upright where it leaves the line, level at the top), thinning like a
+    pen lifting, and stopped CAP['margin'] line widths inside the body's outline so it never meets it (no notch, no
+    stuck-on cap: Ad-Vanced Notice note 14). The line is the ink nearest the arm's edge on that side at the window's
+    foot that runs down to it (so a lapel, a lanyard or a drawstring is never taken for it). Never over the forearm; an
+    arm raised off the body has no such line, so no seam. Solid ink grown out of a line, so no loose piece and no V.
+    Drawn when the person is finished (one_line.__exit__), and only on the sleeve's own cloth as it shows then: never
+    over hair, a strap or anything else lying on the shoulder."""
+    import cv2
+    from scipy import ndimage
+    H, W = foot.shape
+    yy, xx = np.mgrid[0:H, 0:W]
+    along = (xx - X0) * ux + (yy - Y0) * uy
+    across = (xx - X0) * (-uy) + (yy - Y0) * ux
+    din = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 3)
+    dfig = cv2.distanceTransform((inside | foot).astype(np.uint8), cv2.DIST_L2, 3)   # in from the figure's outline
+    m = CAP['margin'] * ow
+    crop = np.asarray(img.crop((x0, y0, x0 + W, y0 + H))).copy()
+    ink = (np.abs(crop[..., :3].astype(int) - np.array(INK)).sum(2) < 60)
+    low, high = CAP['a0'] * ul, CAP['foot'] * ul
+    win = ink & foot & (din > 0) & ~fore & (along > -0.2 * ul) & (along < high)   # on or in the body (its edge too)
+    if not win.any():
+        return
+    sect = foot & (np.abs(along - high) < 1.5)                  # the arm across the window's foot
+    if not sect.any():
+        return
+    cmin, cmax = across[sect].min(), across[sect].max()
+    cc, hw0 = 0.5 * (cmin + cmax), 0.5 * (cmax - cmin)
+    lab, n = ndimage.label(win, np.ones((3, 3)))
+    lines = []
+    for sg, edge in ((-1, cmin), (1, cmax)):
+        best = None
+        for i in range(1, n + 1):
+            k = lab == i
+            atf = k & (along > high - 0.04 * ul)               # runs down to the window's foot
+            if not atf.any():
+                continue
+            c_f = across[atf].mean()
+            if (c_f - cc) * sg <= 0.25 * hw0:                    # on this side of the arm, near its edge
+                continue
+            gap = abs(edge - c_f)
+            if best is None or gap < best[0]:
+                best = (gap, k)
+        if best is not None and best[0] < 0.75 * hw0:
+            lines.append((sg, best[1]))
+    if not lines:
+        return
+    lay = np.zeros((H, W), np.uint8)
+    for sg, k in lines:
+        a_top = along[k].min()
+        if a_top < low - 0.12 * ul:                              # the line already runs up past the armpit: no seam
+            continue
+        a_s = min(a_top + CAP['into'] * ul, high - 0.02 * ul)  # leave the line where it is full width
+        row = k & (np.abs(along - a_s) < 1.5)
+        if not row.any():
+            continue
+        c0 = across[row].mean()
+        below = k & (along > a_s) & (along < a_s + 0.12 * ul)   # the line's own slant where the seam leaves it
+        slope = np.polyfit(along[below], across[below], 1)[0] if below.sum() > 6 else 0.0
+        ce = cc - sg * CAP['reach'] * hw0 if len(lines) == 1 else cc + sg * CAP['both'] * hw0
+        ae = -CAP['up'] * hw0
+        if len(lines) == 1 and abs((cmax if ce > cc else cmin) - c0) < CAP['room'] * hw0:
+            continue                       # no room to turn over the arm's top (from behind, the back's own side line
+            #                                runs up near the arm's outer edge): a seam there only doubles the outline
+        lead = 0.35 * (a_s - ae)                                  # leaves along the line's own slant, then rises
+        Q = [np.array([a_s, c0]), np.array([a_s - lead, c0 - slope * lead]),   # upright and turns over the top
+             np.array([ae, c0]), np.array([ae, ce])]
+        dt = ndimage.distance_transform_edt(k)
+        thick = 2 * np.percentile(dt[k], 90)                     # the line's own weight (not a blob where it meets)
+        span = sum(np.hypot(*(Q[i + 1] - Q[i])) for i in range(3))
+        for t in np.linspace(0, 1, max(61, int(span * 3))):   # a third of a dot apart: one stroke, never beads
+            a_, c_ = ((1 - t) ** 3 * Q[0] + 3 * (1 - t) ** 2 * t * Q[1] + 3 * (1 - t) * t ** 2 * Q[2]
+                      + t ** 3 * Q[3])
+            X, Y = X0 + a_ * ux - c_ * uy, Y0 + a_ * uy + c_ * ux
+            r = max(0.75, 0.5 * thick * (1 - (1 - CAP['thin']) * t ** 1.5))
+            cv2.circle(lay, (int(round(X * 4)), int(round(Y * 4))), int(round(r * 4)), 255, -1, cv2.LINE_8, 2)
+    rgb = crop[..., :3].astype(int)
+    cloth = (np.abs(rgb - np.array(sleeve[:3])).sum(2) < 30) | (np.abs(rgb - np.array(_lit(sleeve)[:3])).sum(2) < 30)
+    ok = (lay > 0) & foot & ~fore & (dfig > m) & (cloth | ink)
+    if not ok.any():
+        return
+    crop[ok, :3] = INK
+    img.paste(Image.fromarray(crop), (x0, y0))
 
 
 def _lone_bits(img, x0, y0, kept, sleeve, ow, join=None, fore=None):
@@ -498,7 +609,8 @@ def install(B):
                     fm.ellipse([X_ - R_, Y_ - R_, X_ + R_, Y_ + R_], fill=255)
                 keep_a = a * (1 - zone * inside)
                 if ONE_LINE[0]:
-                    taper = np.clip((along - ARMPIT[0] * ul) / ((ARMPIT[1] - ARMPIT[0]) * ul), 0, 1)
+                    ap = ARMPIT_HIGH if ARMHOLE[0] else ARMPIT
+                    taper = np.clip((along - ap[0] * ul) / ((ap[1] - ap[0]) * ul), 0, 1)
                     taper[np.asarray(fore) > 0] = 1.0
                     keep_a, kept = _one_line(a, np.asarray(fill_m) > 0, zone, taper, inside, cam.S(rim) + 1.5,
                                              q.w(2.6))
@@ -535,6 +647,9 @@ def install(B):
                     near_body = np.asarray(bm.filter(ImageFilter.MaxFilter(k)))[pad:pad + H, pad:pad + W] > 127
                     _lone_bits(p.img, bx0, by0, kept, sleeve, q.w(2.6), (zone > 0) & near_body,
                                np.asarray(fore) > 0)
+                if ONE_LINE[0] and ARMHOLE[0]:
+                    SEAMS.append((p.img, bx0, by0, X0, Y0, ux, uy, ul, a > 8, inside > 0.5, np.asarray(fore) > 0,
+                                  q.w(2.6), sleeve))
         finally:
             busy.pop()
 
