@@ -14,3 +14,6 @@ That's far too much time.
 ### 2026-12-17T11:48:20
 Set another chat going for the pour and match so that work runs alongside
 
+### 2026-12-17T11:48:49
+do the wrists and the axe here, and open another chat for the paw and the match strike, as that should be easier.
+
