@@ -1065,7 +1065,6 @@ def main(argv):
             print(f'BROKEN (watcher): the watcher could not run at start ({e})')
         if opt('--film'):                                        # brexit-is-done chats 22-23 (Sam, 26 Nov): the send
             try:                                                 # gate was first asked at send time, two chats late
-                import glob
                 import humancheck
                 for v in sorted(glob.glob(os.path.join(ROOT, 'animations', 'drafts', f"{opt('--film')}-*.mp4"))):
                     for f in humancheck.send_faults(v):
