@@ -105,7 +105,8 @@ T['pour'] = T['mark2'] + 0.4                      # poured over the paper and de
 T['matchbox'] = T['pour'] + 2.0
 T['strike'] = T['matchbox'] + 0.6
 T['fire'] = T['strike'] + 0.8                     # the match dropped: the desk goes up
-AT3 = T['fire'] + 2.2 - WORD['vetoed1']           # they stare across the flames, then "Vetoed. I vetoed it."
+AT3 = T['fire'] + 4.2 - WORD['vetoed1']           # they stare across the flames (2 s longer: Sam, 17 Dec, "linger on them
+#                                                   staring ... whilst the fire spreads even further"), then "Vetoed. I vetoed it."
 L[3]['start'], L[3]['end'] = AT3 + 1.15, AT3 + 3.86
 for _ln, _at in ((L[1], AT1), (L[3], AT3)):
     _ln['at'] = _at
@@ -164,7 +165,7 @@ BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam
     ('chop: up', T['chop1'] - 0.4), ('chop: bite', T['chop1'] + 0.2), ('between chops', T['chop2'] + 0.7),
     ('kerosene in', T['in2'] + 1.0), ('the pour', T['pour'] + 1.0), ('the match', T['strike'] + 0.3),
     ('the desk goes up', T['fire'] + 0.7), ('"Vetoed."', L[3]['start'] + 0.3)]}
-HOOK = None                                       # Sam's, when he gives it (never suggested)
+HOOK = 'President Vetoes Epstein Bill 🇺🇸'          # Sam's (17 Dec)
 
 # The blocking (metres, plan: x east = screen right in shot 2, z north = away from the desk camera).
 DESK_FRONT = MS.DESK[1] - 0.455                   # the Resolute desk's front face (0.91 deep)
@@ -743,6 +744,54 @@ def _desk_fire_cells():
 
 
 P_TOP = 0.766                                     # the desk top (pourmatch.TOP)
+FLOOR_FIRE_DELAY = 0.5                            # s after the desk's edge is alight: burning kerosene drips over it
+FLOOR_FIRE_SPEED = 0.25                           # m/s: the front creeping over the rug round the desk's base
+FLOOR_FIRE_CLEAR = 0.45                           # m: never under the aide (his mark leaning away from the fire)
+
+
+@functools.lru_cache(None)
+def _floor_fire_cells():
+    """The fire spreading even further (Sam, 17 Dec, the held stare): off the burning desk top onto the rug round its
+    base, along the front and out past both ends (the back is hidden by the desk). Each cell catches FLOOR_FIRE_DELAY
+    after the nearest desk-top cell, then the front creeps at FLOOR_FIRE_SPEED; cause and effect, never under the aide."""
+    import numpy as np
+    top = _desk_fire_cells()
+    if not top:
+        return ()
+    cx, cz = MS.DESK
+    aide = MARKS['aide_fear']
+    out = []
+    for i, x in enumerate(np.arange(cx - 1.30, cx + 1.31, DESK_FIRE_CELL)):
+        for j, z in enumerate(np.arange(cz - 0.80, cz + 0.50, DESK_FIRE_CELL)):
+            if abs(x - cx) < 0.93 and abs(z - cz) < 0.47:
+                continue                                                     # under the desk itself
+            if math.dist((x, z), aide) < FLOOR_FIRE_CLEAR:
+                continue
+            edge = min(top, key=lambda q: math.dist((x, z), (q[0][0], q[0][2])))
+            gap = math.dist((x, z), (edge[0][0], edge[0][2]))
+            r = np.random.default_rng(i * 97 + j * 29 + 11)
+            out.append((np.array((x, 0.0, z)), edge[1] + FLOOR_FIRE_DELAY + gap / FLOOR_FIRE_SPEED,
+                        0.42 * r.uniform(0.6, 1.0), int(r.integers(1, 9999))))
+    return tuple(out)
+
+
+def floor_fire_item(t):
+    """The rug alight round the desk's base (its own item: sorted by its nearest flames, so the desk front is behind
+    it and the aide, nearer, in front)."""
+    import numpy as np
+    cells = [(c, h * (1 - np.exp(-(t - t_on) * 3.0)), seed) for c, t_on, h, seed in _floor_fire_cells() if t > t_on]
+    if not cells:
+        return None
+
+    def draw(im, c):
+        kk = im.size[0] / 1080.0
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(lay)
+        for w, h, seed in sorted(cells, key=lambda q: -q[0][2]):          # far first
+            (x, y), kc = c.project((w[0], 0.0, w[2]))
+            MV.flames(dr, x * kk, y * kk, DESK_FIRE_CELL * 1.5 * kc * kk, h * kc * kk, t, seed, n=3, lw=2.0 * kk)
+        im.alpha_composite(lay)
+    return (0.0, min(q[0][2] for q in cells) - 0.05, draw)
 
 
 def flying_gun_item(t):
@@ -827,6 +876,9 @@ def people_at(t):
             out += _pm().items(t)
         if t >= T['fire']:
             out.append(fire_item(t))
+            fl = floor_fire_item(t)
+            if fl:
+                out.append(fl)
     return out
 
 
