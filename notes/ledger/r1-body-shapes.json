@@ -1,0 +1,161 @@
+{
+ "film": "r1-body-shapes",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "NqmiFtWR",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7XWKTYM7UkNqmiFtWR",
+   "src": "app",
+   "usd": 6.55,
+   "cost": 1.79,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 67,
+   "hist_k": 144,
+   "kinds": {
+    "film-file search": 2.8,
+    "tool search": 29.5,
+    "page.py": 1.8,
+    "renders": 3.6,
+    "pictures": 2.8,
+    "reading notes": 1.8,
+    "helper results": 1.2,
+    "edit results": 1.7,
+    "Claude's words (thinking and writing)": 31.9,
+    "start-up reading": 18.4,
+    "messages and reminders": 4.6
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 48,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 5,
+    "other": 6
+   },
+   "split": {
+    "usd": 3.3549,
+    "total": 3.3549,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 29.9,
+     "start-up floor": 26.4,
+     "new writes": 23.8,
+     "carried history": 19.9
+    },
+    "origins": {
+     "Claude's words": 45.7,
+     "start-up floor": 26.4,
+     "result: tool search": 12.4,
+     "messages and reminders": 6.6,
+     "result: pictures": 3.8,
+     "result: other": 2.5,
+     "result: film-file search": 0.8,
+     "result: page.py": 0.7,
+     "Claude's edits": 0.5,
+     "result: renders": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 26.4,
+     "writing code": 15.8,
+     "thinking": 15.6,
+     "commands": 9.6,
+     "reading notes": 6.7,
+     "reading kit code": 6.1,
+     "our hooks (start-up, checks after each step)": 5.7,
+     "looking at pictures": 3.8,
+     "start-up and handover tools": 3.3,
+     "writing notes": 3.1,
+     "messages to Sam": 1.4,
+     "background-job notices": 0.8,
+     "helper and chat prompts": 0.8,
+     "helper results": 0.4,
+     "running checks and tools": 0.3,
+     "the app's notices and reminders": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 32,
+    "work_pct": 0.46,
+    "reads": [
+     [
+      "source/people.py",
+      3.4,
+      0.0581
+     ],
+     [
+      "source/castsheet.py",
+      2.7,
+      0.0495
+     ],
+     [
+      "notes/proposals/body-shapes.md",
+      2.5,
+      0.0473
+     ],
+     [
+      "source/body.py",
+      1.6,
+      0.0302
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_m_heavy.png",
+      1.6,
+      0.0237
+     ],
+     [
+      "notes/proposals/body-shapes/state.json",
+      0.8,
+      0.0161
+     ],
+     [
+      "source/views_c.py",
+      0.9,
+      0.0149
+     ],
+     [
+      "notes/next-jobs.md",
+      0.7,
+      0.0131
+     ],
+     [
+      "notes/proposals/body-shapes/helper-a.md",
+      0.7,
+      0.0094
+     ],
+     [
+      "story/r1-body-shapes-page.md",
+      0.7,
+      0.0094
+     ],
+     [
+      "source/solid_seat.py",
+      0.5,
+      0.0087
+     ],
+     [
+      "story/brexit-is-done-people.txt",
+      0.3,
+      0.0059
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_w_pear.png",
+      0.2,
+      0.0024
+     ]
+    ],
+    "base_pct": 15.8
+   }
+  }
+ ],
+ "checks": {}
+}
