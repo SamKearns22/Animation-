@@ -1115,14 +1115,9 @@ def person(desc, film, key, t):
         sp = film['sp'](shot, who, t, mood, shades)
         base = None
     gface = j.pop('_gface', {})
-    for c, v in gface.items():                # a gesture's face lies over the mood (lids: from the resting 0.08)
-        if isinstance(v, bool):
-            sp[c] = v
-        else:
-            sp[c] = _add_channel(sp.get(c, 0.08 if c == 'lid4' else 0.0), v - 0.08 if c == 'lid4' else v)
-    if gface:                                 # mood + gesture never past what Sam passed (Sam's Y, 17 Dec)
+    if gface:                                 # a gesture's face over the mood, never past what Sam passed (17 Dec)
         import actingset as AS
-        AS.cap(sp, gface)
+        AS.lay(sp, gface)
     if film.get('deadpan') and base is not None:
         deadpan(sp, base, film['deadpan'], listening='listening' in (b.get('row') or ''))
     if b['face'] and (b['face']['gaze'] or b['face']['eased']):

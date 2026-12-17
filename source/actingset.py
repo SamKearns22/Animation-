@@ -403,6 +403,25 @@ def split_size(name):
     return name, None
 
 
+def lay(sp, gface):
+    """A gesture's face laid over the mood already in sp (changed in place): channels add (lids from the resting
+    0.08), True/False ones set, and the total is cut at what Sam passed (cap). acting.person and the talking strip
+    (notes/learn/acting-library/talkstrip.py) both lay faces this one way."""
+    for c, v in gface.items():
+        if isinstance(v, bool):
+            sp[c] = v
+            continue
+        a = sp.get(c, 0.08 if c == 'lid4' else 0.0)
+        v = v - 0.08 if c == 'lid4' else v
+        if isinstance(a, tuple) or isinstance(v, tuple):
+            a = a if isinstance(a, tuple) else (a, a)
+            v = v if isinstance(v, tuple) else (v, v)
+            sp[c] = tuple(x + y for x, y in zip(a, v))
+        else:
+            sp[c] = a + v
+    return cap(sp, gface)
+
+
 def cap(sp, channels):
     """Each named face channel cut to the largest any passed feeling uses (TOP): a gesture's face laid over a mood
     never goes past what Sam passed (Coplifting's gasp: startled slight + the startle's big face = 1.4 x big)."""
