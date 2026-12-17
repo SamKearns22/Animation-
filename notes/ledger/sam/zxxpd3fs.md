@@ -29,3 +29,6 @@ It disappears as the fires start to spread!!
 Whyyyyyyyyy
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-17T22:06:15
+No, I want you to investigate why a fundamental project rule was broken about object permanence and ensure it doesn't happen again
+
