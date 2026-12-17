@@ -3,15 +3,38 @@
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
 Done: job 1 settled (C1 no, C2-C4 ok); 2 beat sheet (R10) done; 7 limits (R13) done and proven live (9 Dec); 9 known fixes (R9) done; 5 (R15) labelled and test planned, Sam said N to running it (5 Dec); 10-12 closed (R2-R5, R11).
-Done since: 3 looping lines (R17). 4 seated legs (R7): front, three-quarter and side done 5 Dec; back in reserves 6 Dec (Sam) with the crossed-legs step open.
+Done since: 3 looping lines (R17). 4 seated legs (R7): front, three-quarter and side done 5 Dec; crossed-legs step done 17 Dec (chat 18).
 Next: job 8 half-turn heads (R6, Opus high; R17 done), its own chat, when Sam says go (6 Dec: asked Y/N, with Y/N on the full kit check after R7's shared change). Job 6 body shapes (R1) BACK IN RESERVES (Sam, 6 Dec: "Let's return this into reserves for now"). R15 fix DONE (17 Dec): opening a chat on another model than the film's Next line names is now refused (chain guard; kittest chain_model_lock, toolhealth line 'chainguard').
 Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit check after R7's shared change. Printout cut-off stays at 120 lines (Sam, 5 Dec: "Keep 120").
 For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4 not in films.json; who-uses-this index older than hairsheet/hat_size/huangderful; kittests_late_nov MAP stale.
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 
+## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
+Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
+- DONE 17 Dec (in the kit, guides/acting-set.md "Uncanny guards"): head shake pupils ride with the face (no
+  eyes-lead on a swing; point's before re-timed); 'surprise' split from 'startle' (actingset.USE: for / never for);
+  'NAME slight|clear|big' sizes a gesture's face, mood + gesture cut at what Sam passed (actingset.lay / cap); no
+  dropped jaw while the person talks (acting._talks_during); acting.check_gestures: startle over own words, no size
+  on a slight face, a gesture no beat-sheet Move line names; beat-sheet template has a Move line. Kit tests:
+  gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny.
+- Talking strip (every gesture on a talking face with a mood, big and wide-shot size):
+  notes/learn/acting-library/talkstrip.py; sent to Sam 17 Dec for pass/fail per gesture.
+- Sam 17 Dec on the strip: all pass except the startle ("falls into the valley ... due to the timing"). FIXED in
+  the kit: the startle re-timed as a reflex (flinch first, then the gasp, a moving hold, the look round, at rest
+  before its end); the nod's and head shake's faces now ease out instead of snapping off; sigh and slump, which end
+  held, are held by acting.pose instead of jumping back. Kittest gesture_ends_without_a_snap. Clip sent:
+  animations/acting-startle-retimed.mp4. Sam then: "the mouth open for a small beat before it closed", "quarter of a
+  second perhaps too brief": the gasp now stays open about half a second (drifting), then closes; the move is 2.2 s.
+  Sam: "Better. All pass." (17 Dec): every gesture in the talking strip and the re-timed startle PASSED.
+- NEXT, waits on R6's build (paused on Sam's other account, below) (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
+  the features' slide), the eyes on the listener. Needs a small-angle (about 15 degrees) turned front head: the same
+  drawing R6's build chat (notes/r6-turned-heads.md) is mending. Start it after R6's build lands, from R6's turnhead,
+  with a sheet first; it also answers Sam's open 14 Dec question 1 (real turned drawings for looks). Opus high.
+
 ## Started 17 Dec (Sam: "Proceed with 3 and 4 in separate chats ... analyse ... for 1 ... make a plan. Create a visual plan for 2")
-- R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5
+- WAITING (Sam, 17 Dec 09:20: "Wait for the other account"): R6 build chat 1 and R7 fix work ran out of usage on Sam's other account; nothing pushed since 08:24 (R6) / 08:45 (R7). Do not restart either here; those chats resume themselves. R7 fix notes from Sam are not saved in the repo.
+- R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5. DONE 17 Dec: one line between crossed legs (May, Kemi, Blair), checks and kittest; sheet notes/learn/seated/r7-crossed-17dec.jpg; notes/r7.md "Chat 18".
 - R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG: DONE 17 Dec
 - R6 half-turn heads, analyse kit and recent films, plan only (Opus high): session_01J1JB7YD4AmoiTP3NJaNLWR. DONE 17 Dec: plan in notes/r6-turned-heads.md; Sam Y to all; build chat opened
 - R1 body shapes, visual plan only (Opus high): session_01J1JB7XWKTYM7UkNqmiFtWR: DONE 17 Dec, sheet and plan sent; waiting on Sam's numbered answers (notes/plans/r1-body-shapes.md)
@@ -67,7 +90,8 @@ Each waits until Sam names it. No chat starts one, opens a chat for one, or asks
   - **R6 ANALYSED, PLAN WAITS FOR SAM (17 Dec, session_01J1JB7YD4AmoiTP3NJaNLWR):** notes/r6-turned-heads.md; sheet notes/r6/r6-turned-head-faults.jpg (sent). Seven faults, all in the one shared turned-head drawing (turnhead; glasses in people_parts): glasses without arms (invented people), a face strip up the far side three-quarter behind, a blindfold band on bald men from behind, the long neck from behind (the Patriot 5 fix changed only its width), flat hair from side and behind, pale hair without its outline, small side-on mouth/beard/bob faults. Plan: two chats, about 7.5% of a week, five new kit tests; the back of the head and the hair from behind measured from photos first. Sam, 17 Dec: "Y to all" (the plan; Coplifting takes it; the small side-on fixes). Build chat 1 opened (Opus high): session_01J1JB7ZA7LXrDXp7mXvuLcM.
 
 - **R7. A natural seated lower body: bottom, legs and knees (Sam, 24 Nov, Open Wounds note 12: "No bum/circular knees"; "you do not *know* how to draw this part of the body as you couldn't do it on blessed either"; then: "Add ball knee fix to the seated lower body reserve job. The goal of that job will be to fix the bum, legs, knees, so that someone sat down has a natural and flowing lower body").** Goal: anyone seated reads with a natural, flowing lower body, waist to feet, in every view; the knees are part of the leg, never balls (the ball-knee fix belongs to this job). What must be learned first: how a seated hip, bottom, thigh and knee look from the front, three-quarter and side (reference photos of people seated on plain chairs, traced into outlines), then one seated outline drawn as a single shape from waist to knee instead of a box torso plus tubes. Stopgap in the kit since 24 Nov (views.knee_cap, views.seat_bottom, check castsheet.seated_faults): better than before, not yet natural. When done: re-run the blind woman/man judge on the seated views (skipped by Sam's Override, 24 Nov). Sam's picture: notes/learn/seated/no-bum-circular-knees-sam.jpg.
-  - **R7 BACK IN RESERVES (Sam, 6 Dec: "Return this job to reserves, don't implement this yet."), waits until Sam names it.** Chat 17 (5 Dec) made the knees one shape in front, three-quarter and side (solid_seat._knee_cloth, on for new films: Sam Y, 6 Dec; check knee_faults; kittest knee_one_shape). Open, NOT to be started unasked: (1) legs crossed: the line between the legs steps sideways where the top shin passes the under knee (Sam's marked frame, 6 Dec; knee_faults flagged it and chat 17 passed it by eye); (2) May crossed: a loose dark mark on the top thigh; (3) the crossed pose in knee_one_shape; a flagged check never passed by eye. notes/r7.md "Chat 17".
+  - **R7 crossed-legs step DONE (chat 18, 17 Dec; Sam named it 17 Dec).** The line between crossed legs is one smooth edge (solid_seat._rest_on: where the top calf lies flush on the under knee the knee shows); May's loose mark gone (no fold inked within 1.5 cm of the line between crossed legs); knee_faults reads the leg behind by depth; new check crossed_line_faults; kittest knee_one_shape has the crossed pose; flagged sheet tiles carry a red corner. Left open: the blind woman/man judge on the seated views (offered); Sam's look at the sheet. notes/r7.md "Chat 18".
+  - **(History) R7 BACK IN RESERVES (Sam, 6 Dec: "Return this job to reserves, don't implement this yet."), waits until Sam names it.** Chat 17 (5 Dec) made the knees one shape in front, three-quarter and side (solid_seat._knee_cloth, on for new films: Sam Y, 6 Dec; check knee_faults; kittest knee_one_shape). Open, NOT to be started unasked: (1) legs crossed: the line between the legs steps sideways where the top shin passes the under knee (Sam's marked frame, 6 Dec; knee_faults flagged it and chat 17 passed it by eye); (2) May crossed: a loose dark mark on the top thigh; (3) the crossed pose in knee_one_shape; a flagged check never passed by eye. notes/r7.md "Chat 17".
   - **R7, where things stood:** notes/r7.md (moved there by chat 5, 25 Nov). 5 Dec (chat 16): bum accepted; legs and
     knees still not natural (side: V behind the knee; front: dent at the thigh's end; three-quarter: bumpy shin back).
     First cloth-over-the-knee try built behind a switch, off everywhere (solid_seat._drape, leg_drape): side V gone but

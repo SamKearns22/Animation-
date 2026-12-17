@@ -1,0 +1,152 @@
+# Notes for vetoed (one file, numbered; mark each done as it is fixed)
+
+Title: Vetoed. Satire-style film (guides/satire.md), built from `source/satire_template.py` and MidTerminal's Oval
+Office kit. Screenplay and title given by Sam, 17 Dec 2026.
+
+## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
+- **Rules that bite next:** 102 (moves by numbers), 89 (new props critiqued alone), 5 (cause and effect on the desk)
+- **Done (moves chat 3, 17 Dec):** timeline on Sam's two takes (cleaned by takes.clean, lips by words.track, voice check 0 faults); moves by numbers (notes/moves/vetoed.json): walk-in, lay-down, step back, stand, cross-draw, 4 recoils, aide jolt/flinches/eyes, backhand toss; clips 1-2 sent. The axe, pour and match are the practice chat's (session_01GznaAUqd4Kkf8X4YZZuQJN), keyed on vetoed.T. Before: plan; build chat 2: source/vetoed.py; board 1 sent; Sam's answers (below); board 2 sent 17 Dec ~10:50 (animations/vetoed/shot-board.jpg): closer camera, every moment posed with its prop (source/vetoed_props.py: axe, bottle, matchbox, match, held bill; prepper_cast.glock), desk damage per act.
+- **Spent against the estimate (rules 24 and 44):** see ledger (board stage).
+- **Next (17 Dec 11:45):** Sam (in the practice chat, 11:36): the axe, kerosene pour, matchbox, strike, drop and fire are built by practice chat 3 (session_01GznaARrEwU9GGjchF1Q7T5) by moveplan's full order (Right First Time), even if the animatic is late. This chat's stand-in axe and pour/match/fire were TAKEN OUT (git history: commits 'kerosene pour...' and 'axe stand-in...'); those beats hold board 2's key poses (trump_pose branches `elif T['in1'] <= t < T['drop_axe']`, `elif T['in2'] <= t < T['matchbox']`, `elif T['matchbox'] <= t < T['fire']`; fire_item). Chat 3 hooks its functions there and in people_at. Built and sent here: stretches 1-2 (walk-in to the toss and walk-out). Then: the animatic on Sam's Y. Known, not yet fixed: trump_stand z 3.45 puts his belly ~12 cm inside the desk (hidden; solids want >= 3.62); the clipping check reads the desk as farther than Trump (false faults) and the solid room cannot place anyone on this set: a process job. WAS: on Sam's Y to board 2: moves chat (Opus, high): the poses in vetoed.trump_pose / aide_pose are the KEY POSES; build the moves between them by numbers (rule 102): walk-in with the bill, lay-down, stand, draw from the jacket, recoil x4, toss, front-on step out and in (moves.gait, facing us: Sam, 17 Dec 4), three heaves, throw, pour, strike, drop, fire growing (fxsprites). Sam needs the work by 12:50 (17 Dec).
+- **Needs Sam:** Y to board 2. (Tie and collar, note 2: Sam, 17 Dec: "Phenomenal work. This was way more what I was hoping for originally." Done; pocket welt and button kept.)
+- **Read:** source/vetoed.py MAP; guides/satire.md Movement.
+- **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
+- **Open rule requests:** none.
+- **For Claude:** NEVER build a part Sam has given to another chat, however close the deadline (Sam, 17 Dec: "I told you NOT to build those quite explicitly ... Don't do that again"): wait, ask that chat, or tell Sam the part is late. CAMS['desk'] ((0.3,1.38,-3.0),(0.3,1.22,3.0),2500); his x+ is screen LEFT (facing us): R hand targets x>0 or the arms cross; VP props take f / k for k times life size; Trump's reaching arms and props are drawn again over the desk (trump_items, Huang-derful's way); BOARD_BEATS feeds rough.py board (new: a long shot's moments).
+
+## Plan extras (rules 24-26, 54, 55)
+
+Unmeasured share of the total: about a third (the axe, pour and match moves have no past cost).
+
+| thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
+|---|---|---|---|---|---|---|
+| Oval Office, door shot (shot 1) | KNOWN: midterminal_set / midterminal_moves door + walk-in | same camera as MidTerminal shot 1, the aide replaces Trump in the doorway | sets | 0.3 | MidTerminal reuse | |
+| Oval Office, desk camera (shot 2) | KNOWN set, NEW camera | straight on at the Resolute desk: Trump seated middle, aide standing right cheated front-on; Trump leaves frame left and returns | board | 1.0 | coplifting board 2.2 (half: one new camera) | |
+| Trump, seated then standing | KNOWN: midterminal_cast.TRUMP; huangderful_s4 seated at the desk; sitting.py stand_up | front view at the desk | cast | 0.2 | reuse | |
+| Trump walking out left and back (side / three-quarter view) | NEW: his face is front-on only (Sam, 5 Dec, Huang-derful note 44) | his own measured face turned | cast | 2.0 | pose-kits 'turned' about 2% | |
+| Republican aide | NEW (people kit, no likeness) | young man, suit; front, side, back on the cast sheet | cast | 1.0 | coplifting cast 2.5 (four people) | |
+| The bill (a sheet of paper) | NEW, small | shows 4 bullet holes, then chopped into pieces, wet, burning | cast | 0.3 | unmeasured | |
+| Pistol | KNOWN: prepper_cast.glock; prepper_fx muzzle flash | held one-handed, aimed down at the desk | cast | 0.2 | reuse | |
+| Axe | NEW prop | wood handle, steel head; side view only | cast | 0.4 | unmeasured | |
+| Kerosene bottle | NEW prop | side view, tips to pour; stream of liquid | cast | 0.4 | unmeasured | |
+| Matchbox and match | NEW prop | tiny: strike, flame | cast | 0.3 | unmeasured | |
+| Desk on fire, flames to the end | KNOWN: fxsprites fire_sprite | whole desk top burning, they stare across it | moves | 1.0 | MidTerminal flames (unmeasured) | |
+| Move: aide walks in, lays paper down | KNOWN walk-in; NEW lay-down (moveplan) | hand to desk top | moves | 0.6 | coplifting moves 4.6 / 8 | |
+| Move: Trump stands, draws pistol, 4 shots, eyes on aide | NEW (moveplan) | arm down to paper, head up; recoil x4 | moves | 1.0 | coplifting moves | |
+| Move: aide reels back | NEW (acting set) | | moves | 0.3 | | |
+| Move: throw pistol, step off, return with axe | NEW (moveplan) | throw out of frame; walk out/in | moves | 0.6 | | |
+| Move: 3 heaving axe chops, eyes up between | NEW, risky (rule 8 rehearsal) | overhead two-hand swing to the desk; cuts in paper and desk | moves | 1.5 | unmeasured | |
+| Move: pour kerosene, eyes on aide | NEW, risky | bottle tips, stream, wet patch | moves | 1.0 | unmeasured | |
+| Move: strike match, drop, desk catches | NEW, risky | flame grows from the match | moves | 0.8 | unmeasured | |
+| Sounds | Sam adds them himself | gaps left only | animatic1 | 0.0 | | |
+| Animatic 1 | | | animatic1 | 2.0 | huangderful animatic 2.9 | |
+| Notes rounds (2) | | | round | 5.0 | disgraced rounds+fixes 7.4 | |
+| Final | | | final | 1.5 | huangderful final 1.7 | |
+| Plan (this chat) | | | plan | 1.0 | coplifting plan 0.7 | |
+
+Eyelines and holds: shot 1, aide looks ahead to the desk; shot 2, Trump looks at the aide's eyes throughout (never
+at the paper, gun, axe or bottle); the aide looks at Trump, then at the gun, the axe, the fire, and back. Sound
+effects: shots at each "blam" (named in the script). Bleeped words: none.
+
+## The world (rule 1)
+The Oval Office of MidTerminal, unchanged: door, Resolute desk, chair. Shot 1 uses MidTerminal's door camera.
+
+Rehearsal clips sent: (not yet: the chops, the pour and the match, offered to Sam as practice, question 4)
+
+Shot board sent: 17 Dec (animations/vetoed/shot-board.jpg, with beats-board.jpg: every beat of shot 2)
+
+## The brief as a checklist (CLAUDE.md, 18 Oct)
+| # | from the brief or a note (copied word for word) | done? |
+|---|------|------|
+| 1 | Title: Vetoed | |
+| 2 | The satire: The bill arrives on his desk and he stares at his aide as he destroys it in increasingly absurd ways. | |
+| 3 | Shot 1: Facing the Oval Office door (same opening shop from MidTerminal) | |
+| 4 | Republican Aide: (walking in, door opening) Sir, I have the Epstein Files Transperency Act | |
+| 5 | *change camera angle here to show Trump seated at desk, Aide approaching and putting the paper before him* | |
+| 6 | Aide (continuing seamlessly): for you to sign into law. | |
+| 7 | *a moment of silence as Trump stares into the aide's eyes* | |
+| 8 | *Trump stands up and whips out a pistol and starts shooting the piece of paper before him. Blam, blam, blam, blam. Four measured shots.* | |
+| 9 | *At no point does he break eye contact.* | |
+| 10 | *The Aide has reeled back, eyes shocked* | |
+| 11 | *Trump throws away the pistol, steps off screen, and returns with an axe.* | |
+| 12 | *With heaving pathetic movements he begins to strike the paper and the Oval Office desk with the axe.* | |
+| 13 | *He keeps looking up into the Aide's eyes between chops.* | |
+| 14 | *After three mighty chops he throws the axe to the ground and steps off camera* | |
+| 15 | *Trump returns into frame with a bottle of kerosene which he dumps over the paper and desk.* | |
+| 16 | *He doesn't break eye contract with the aide, who is increasingly alarmed,* | |
+| 17 | *as he whips out a match box, lights it, and sets the whole desk on fire.* | |
+| 18 | *They stare at each other across the flames.* | |
+| 19 | Trump: Vetoed. I vetoed it. | |
+| 21 | Sam, 17 Dec, 1: Y (one camera after the cut, Trump walks out and back in on the left) | |
+| 22 | Sam, 17 Dec, 2: Straight on at the desk, the aide standing before the desk to the right, Trump sat in the middle and exiting to left and back again. Framing it where the aide is still front-on towards the camera despite being positioned towards Trump and the events on the desk, South-park style, so that audience legibility is always prioritised. | |
+| 23 | Sam, 17 Dec, 3: Make him in his thirties | |
+| 24 | Sam, 17 Dec, 4: Yes though I will find the sound effects myself as always | |
+| 25 | Sam, 17 Dec, 5: Y, run these on the side so the rest of the project isn't delayed | |
+| 26 | Sam, 17 Dec, 6: Y (the four partly working tools fixed as a separate process job) | |
+| 20 | Every video ends with the CranbriJoos sign-off; Hook Text is Sam's (not given yet) | |
+
+## References as checklists (guides/satire.md)
+| reference | what it shows | ours matches? |
+|---|------|------|
+| MidTerminal's Oval Office (approved) | gold drapes, blue carpet with seal, Resolute desk, door | reused as is |
+
+## Exceptions (rule 13)
+| check | who | why | looked at full size (sheet, panel) |
+|---|---|---|---|
+
+Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every beat)
+
+## Notes
+| # | shot | time | note | line | should have caught | critique saw it? | status |
+|---|------|------|------|------|--------------------|------------------|--------|
+| 1 | cast | - | The aide's tie: is it in proportion? (it was about half a real tie) | new kind (tie width) | none (no check measured garment widths against real sizes) | no critique | fixed: real tie and V via tailoring tie_w / v_wide; kittest tie_real_width |
+| 2 | cast | - | Sam on the fixed tie (close-up): "If the tie isn't good, why did you deliver it?" Knot a flat block narrower than the blade under it, the tip stopping short over a white triangle, no shirt collar in the front view | new kind (garment detail) | none: I judged only the width he asked about, at phone size, and passed the rest as acceptable; no real photo beside it at full size | no critique | fixed 17 Dec (Sam's Y): body._real_tie_front, views_c._real_tie_three / _real_tie_side (tie_w people only): collar band and points, tapering knot with dimple, blade widening fast and running behind the button, jacket collar round the neck, breast pocket welt; checked beside real photos (Savile Row four-in-hand, two open-jacket suits) at full size; kittest tie_real_width passes |
+
+Decisions made (kept so a long session or a new session never has to rediscover them):
+- 17 Dec (Sam on board 1): 1 zoom in on the Trump-aide scene, check proportions (true sizes: desk 1.83 x 0.76 m, Trump 1.90 m, aide 1.80 m; the aide nearer the lens), show the pistol, axe and kerosene moments; 2 no chairs (not in the screenplay); 3 the aide's tie is fixed in another chat; 4 no turned views: Trump walks out and back facing us (in line with the series' other films); the work is needed by 12:50.
+- 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
+- 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fixed on his Y: a real-width tie that narrows into the knot and a wider shirt V, in every view (people kit tailoring 'tie_w 2.0, v_wide 1.6'; body.plain_torso, views_c; kittest tie_real_width). Other films unchanged.
+- 17 Dec (the brief's event, Sam 08:50): Donald Trump vetoes the potentially incriminating Epstein Files Transparency Act.
+- 17 Dec (Sam, note 1): Y, run the prop practice on the side so the rest of the project isn't delayed (side chat, notes/learn/vetoed-props/).
+- 17 Dec (board): desk camera set back 5 m with a long lens; aide marks inside the app-safe area; aide's walk-in 0.7 m/s so he is still in shot at the cut; the two wooden chairs before the desk left out (asked).
+- 17 Dec (Sam's answers): shot 2 is straight on at the desk: Trump seated in the middle, the aide standing before the
+  desk on the right, his body cheated front-on to the camera while his eyes are on Trump (South Park style: the
+  audience reads him first); Trump exits and re-enters on the left. Replaces the side-on proposal.
+- 17 Dec: the aide is a man in his thirties, navy suit, red tie, side parting, flag pin.
+- 17 Dec: Sam adds every sound effect himself; we add none. Leave clear gaps at each shot, chop, pour, strike, whoosh.
+- 17 Dec: the axe, pour and match practice runs in its own side chat (Kind: practice, notes/learn/vetoed-props/);
+  the four tool faults in their own process chat. Neither holds up the film.
+- 17 Dec: the pistol comes from inside his jacket (Sam: 1). Trump's last line is completely deadpan, no smile (Sam: 2). Beat sheet agreed.
+- 17 Dec: everything after the cut is one locked camera (the screenplay names only one change); Trump leaves and
+  re-enters that frame. Shot 2's framing: see Sam's answer above.
+- 17 Dec: the pistol is the kit's Glock, held in one hand pointed down at the paper while his head stays up.
+- 17 Dec: shots fired are sound effects the script names ("Blam"); other effects asked (question 3).
+
+## Kit found at the start
+(kitfilm begin, 17 Dec: the catalogue's best rows per brief line; the face tool per real person filed under references/faces; a row is KNOWN only once a person checks it)
+- "The satire: The bill arrives on his desk and he stares at his aide as ": satire: nothing fits: build new, and say so; bill arrives: nothing fits: build new, and say so; desk: nothing fits: build new, and say so; aide: nothing fits: build new, and say so
+- "Shot 1: Facing the Oval Office door (same opening shop from MidTermina": oval office door: Oval Office (gold drapes, blue carpet; MidTerminal): an oval room in m [`source/midterminal_set.py` (`render(img, cam, peo]
+- "Republican Aide: (walking in, door opening) Sir, I have the Epstein Fi": epstein: nothing fits: build new, and say so; act: nothing fits: build new, and say so
+- "*change camera angle here to show Trump seated at desk, Aide approachi": show trump seated: Sitting kit (8 Nov): measured seats (office chair that reclines and sw [`source/sitting.py` (`Seat`, `Desk`, `pose`, `stan]; change: nothing fits: build new, and say so; desk: nothing fits: build new, and say so; approaching: nothing fits: build new, and say so
+- "Aide (continuing seamlessly): for you to sign into law.": sign: nothing fits: build new, and say so; law: nothing fits: build new, and say so
+- "*a moment of silence as Trump stares into the aide's eyes*": trump: Trump, Putin, Zelensky, Claudia [`source/traitors_cast.py`]; moment: nothing fits: build new, and say so; silence: nothing fits: build new, and say so; aide: nothing fits: build new, and say so
+- "*Trump stands up and whips out a pistol and starts shooting the piece ": trump stands: Trump, Putin, Zelensky, Claudia [`source/traitors_cast.py`]; measured shots: Any measured-face person's head turned (three-quarter, side, three-qua [`source/turnhead.py`: `register(Person(...))` + `i]; piece: Building site and grand-room pieces for the places kit (Open Wounds, 2 [`source/places_site.py` (registered into places_pa]; whips: nothing fits: build new, and say so
+- "*At no point does he break eye contact.*": break eye contact: One labelled contact sheet from any film in one command (was rule 48,  [`source/sheet.py FILM TIMES... [--crop] [--clean]`]; point: nothing fits: build new, and say so
+- "*The Aide has reeled back, eyes shocked*": reeled: nothing fits: build new, and say so
+- "*Trump throws away the pistol, steps off screen, and returns with an a": trump throws away: Trump, Putin, Zelensky, Claudia [`source/traitors_cast.py`]; pistol: nothing fits: build new, and say so; steps: nothing fits: build new, and say so; screen: nothing fits: build new, and say so
+- "*With heaving pathetic movements he begins to strike the paper and the": oval office desk: Oval Office (gold drapes, blue carpet; MidTerminal): an oval room in m [`source/midterminal_set.py` (`render(img, cam, peo]; heaving pathetic movements: Are a group's movements their own? (The Patriot 5, 28 Nov; Sam: "if th [`source/unison.py` (`faults`)]; begins: nothing fits: build new, and say so; strike: nothing fits: build new, and say so
+- "*He keeps looking up into the Aide's eyes between chops.*": keeps: Grin that keeps its look on a small figure (new films: lines shrink wi [`source/faces.py` house_mouth (grin_scaled)]; chops: nothing fits: build new, and say so
+- "*After three mighty chops he throws the axe to the ground and steps of": mighty chops: nothing fits: build new, and say so; throws: nothing fits: build new, and say so; axe: nothing fits: build new, and say so; ground: nothing fits: build new, and say so
+- "*Trump returns into frame with a bottle of kerosene which he dumps ove": bottle: Tins, 2 L bottles, Alexa (whole, smashed, on rod legs with a knife), c [`source/prepper_fx.py`]; trump returns: Trump, Putin, Zelensky, Claudia [`source/traitors_cast.py`]; frame: Nothing flips from in front to behind in one frame within a shot (rule [`source/clipcheck.py` (`flip_faults`; the film's `]; kerosene: nothing fits: build new, and say so
+- "*He doesn't break eye contract with the aide, who is increasingly alar": doesn't break eye contract: Water burst when a big body breaks the surface, flat house style, in m [`source/flying_whales_fx.py` (`burst_parts`, `draw]; aide: nothing fits: build new, and say so; increasingly alarmed: nothing fits: build new, and say so
+- "*as he whips out a match box, lights it, and sets the whole desk on fi": fire: Fire, smoke and water effects, flat house style, in metres through any [`source/fxsprites.py` (`fireball_sprite`, `Puff` +]; match box: The shot board and its gate (rule 11; craft chats 7-8, 17-18 Nov). Eve [`source/rough.py` (`board`, `board_frames`, `board]; whips: nothing fits: build new, and say so; lights: nothing fits: build new, and say so
+- "*They stare at each other across the flames.*": flames: Fire, smoke and water effects, flat house style, in metres through any [`source/fxsprites.py` (`fireball_sprite`, `Puff` +]
+- "Trump: Vetoed. I vetoed it.": trump: Trump, Putin, Zelensky, Claudia [`source/traitors_cast.py`]; vetoed: nothing fits: build new, and say so
+- "Every video ends with the CranbriJoos sign-off; Hook Text is Sam's (no": hook text: Hook Text beside a person, three rows (`--w`); 😅 emoji [`source/hook_text.py`, `1f605.png`]; sam: Word times from Sam's takes (speech-to-text; Open Wounds chat 29, 26 N [`source/words.py` (`times`, `text`, `track`, `at_w]; video ends: nothing fits: build new, and say so; sign-off: nothing fits: build new, and say so
+
+## Methods for this film (read before planning)
+(methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
+- Sitting (chair, bench, bed, car), standing up, sitting down (brief: "seat"): the sitting kit's measured seats and moves; R7's lower body (lap, knee, bum); every straight edge he sits on named in LEVEL_PIECES so it reads level both sides. Tool: sitting.py (Seat, Desk, pose, stand_up, sit_down); moves.seated; levelcheck.py. Not: hand-built legs per shot (DWP'd 3, twice); the bed's edge stepping down beside him (The Patriot 5, 23). Proof: kittest straight_edges_read_level.
+- Light in a place seen in more than one shot (brief: "light"): light from a real source in the place (window, lamp, moon); the first view of a place is its main style; PLACE_VIEWS names each view so every other one keeps its light. Tool: places.py (places file); lightcheck.py (PLACE_VIEWS). Not: light set per shot (The Patriot 5 notes 39, 44, 47, 48). Proof: kittest places_keep_one_light.
+- A new or complex move: reaching, taking, carrying, stepping, opening, moving through a set, people and things passing in front of each other (brief: "door"): moves by numbers: the room as solids in metres; every target tried from every sensible standing spot by the standard tests before drawing; only what passed is planned; arms and feet solved from where hands and feet must be, feet pinned to the floor; checked every 12th of a second, finer only round a fault; after any change every body part looked at. Tool: moveplan.py (sweep, judge_with, assign, timeline, arm_to, scan, record); world.py (THROUGH, SEEN, LAYER, LOOK); stepup.py (feet). Not: moves posed by eye then fixed note by note (Coplifting robber, chats 7-13: through the fridge and door, two drinks in one hand). Proof: rule 102; kittests moves_by_numbers_plans_like_the_robber, layer_check_sees_who_is_in_front.
+- Eyes wide, a stare, shock (brief: "stare"): the house eye that opens wide (the lids open, the coloured part keeps its size so white shows round it). Tool: faces.eyes (wide); turnhead.eyes (st['wide']); the acting set. Not: eyes that could not open (The Patriot 5, 51).

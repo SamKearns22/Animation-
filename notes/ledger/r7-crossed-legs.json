@@ -1,0 +1,179 @@
+{
+ "film": "r7-crossed-legs",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "a1htH5y5",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7ZEhBK5M7Ya1htH5y5",
+   "src": "app",
+   "usd": 6.29,
+   "cost": 1.72,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 114,
+   "hist_k": 213,
+   "kinds": {
+    "tool search": 29.5,
+    "whole-file .py read": 4.9,
+    "page.py": 0.3,
+    "renders": 2.4,
+    "pictures": 7.9,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "edit results": 0.7,
+    "reading kit code": 0.4,
+    "running checks and tools": 0.2,
+    "reading chat records": 0.1,
+    "reading notes": 0.7,
+    "Claude's words (thinking and writing)": 36.8,
+    "start-up reading": 11.5,
+    "messages and reminders": 4.0
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 74,
+    "whole-file .py read": 10,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 4,
+    "pictures": 21,
+    "other": 14
+   },
+   "split": {
+    "usd": 6.2865,
+    "total": 6.2865,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 31.5,
+     "Claude's words": 30.7,
+     "new writes": 21.5,
+     "start-up floor": 16.4
+    },
+    "origins": {
+     "Claude's words": 52.6,
+     "start-up floor": 16.4,
+     "result: tool search": 14.1,
+     "result: pictures": 10.0,
+     "messages and reminders": 5.7,
+     "result: other": 0.6,
+     "result: page.py": 0.3,
+     "Claude's edits": 0.3
+    },
+    "named": {
+     "thinking": 25.0,
+     "writing code": 18.9,
+     "start-up reading (rules, tools, first files)": 16.4,
+     "looking at pictures": 10.0,
+     "reading kit code": 7.5,
+     "commands": 7.0,
+     "reading notes": 5.2,
+     "our hooks (start-up, checks after each step)": 5.0,
+     "messages to Sam": 1.1,
+     "writing notes": 1.0,
+     "small shell commands (listing, moving, copying)": 0.8,
+     "background-job notices": 0.6,
+     "start-up and handover tools": 0.5,
+     "running checks and tools": 0.3,
+     "reading guides": 0.3,
+     "reading chat records": 0.2,
+     "tool lookups": 0.2,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 42,
+    "work_pct": 0.57,
+    "reads": [
+     [
+      "source/solid_seat.py",
+      7.8,
+      0.1881
+     ],
+     [
+      "/tmp/claude-0/s/131506605997/scratchpad/look2.png",
+      1.8,
+      0.044
+     ],
+     [
+      "notes/learn/seated/r7-knees-5dec.jpg",
+      1.6,
+      0.043
+     ],
+     [
+      "/tmp/claude-0/s/131506605997/scratchpad/look1.png",
+      1.6,
+      0.0407
+     ],
+     [
+      "/tmp/claude-0/s/131506605997/scratchpad/z_blair.png",
+      1.8,
+      0.0393
+     ],
+     [
+      "/tmp/claude-0/s/131506605997/scratchpad/look3.png",
+      1.6,
+      0.0379
+     ],
+     [
+      "/tmp/claude-0/s/131506605997/scratchpad/refs.jpg",
+      1.6,
+      0.037
+     ],
+     [
+      "notes/r7.md",
+      1.1,
+      0.0288
+     ],
+     [
+      "notes/learn/seated/solid/sheet_solid.py",
+      1.0,
+      0.0252
+     ],
+     [
+      "source/plangate.py",
+      0.8,
+      0.0219
+     ],
+     [
+      "source/kittests_houseline.py",
+      0.8,
+      0.0219
+     ],
+     [
+      "notes/next-jobs.md",
+      0.8,
+      0.0215
+     ],
+     [
+      "guides/job-packs.md",
+      0.8,
+      0.0215
+     ],
+     [
+      "notes/plangate/neck-plan-6dec.md",
+      0.8,
+      0.0213
+     ],
+     [
+      "notes/learn/seated/r7-knees-5dec.jpg.clip.json",
+      0.4,
+      0.0114
+     ],
+     [
+      "notes/learn/seated/sheet_r7.py",
+      0.4,
+      0.0114
+     ]
+    ],
+    "base_pct": 14.4
+   }
+  }
+ ],
+ "checks": {}
+}

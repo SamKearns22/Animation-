@@ -74,6 +74,9 @@ very close, or a limb at the lens | no | close-up, close up, extreme close, poin
 - Checks that pass numbers while the picture is wrong (chat 10: every seated check 0 on spread legs).
 - Moving the 3D body's points one by one to make cloth (R7 chats 16-17): the seat press undid it and the cloth tore;
   cloth that spans hollows is a rule on the drawn shape (solid_seat._knee_cloth), the same in every view.
+- Letting the nearer surface win where two legs touch (R7 chat 18): crossed, the top calf lies flush on the under knee
+  and millimetres decided the line between the legs (it stepped); where legs lie flush the knee shows and the line is
+  drawn where the calf stands proud (solid_seat._rest_on); no fold inked within 1.5 cm beside it (CREVICE).
 
 ## Not yet proven (open with a "what must be learned" step, not this format)
 Standing and moving poses on the body; Kemi, Blair or anyone but May in mode 'body'; clothes other than a jacket over

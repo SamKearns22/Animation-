@@ -42,8 +42,11 @@ NOT_SAM_RE = re.compile(r'^\s*(?:' + '|'.join(re.escape(x) for x in _NOT_SAM) + 
 
 
 def _git(*a):
+    # tool-health-fix 17 Dec: the week's history fetch takes about a minute; at 60 s it was stopped part way, left a
+    # stale shallow.lock and a short copy (saving 'cannot judge'; plan gate and body check false alarms)
     try:
-        return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, timeout=60).stdout
+        return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True,
+                              timeout=300 if a[:1] == ('fetch',) else 60).stdout
     except (OSError, subprocess.TimeoutExpired):
         return ''
 
@@ -84,8 +87,10 @@ class Rec:
 
     def _load_added_films(self):
         """Videos in animations/ (not drafts) first added in the last 7 days, on any branch."""
-        return sorted(set(_git('log', '--remotes', '--all', f'--since={self.since.isoformat()}', '--diff-filter=A',
-                               '--name-only', '--format=', '--', 'animations/*.mp4').split()) - {''})
+        import catalogue           # tool-health-fix 17 Dec: a short copy's edge commit is not 'first saved' (47 old films)
+        self.on_main               # the week's history first
+        return sorted({f for _, f in catalogue.added_files('--remotes', '--all', f'--since={self.since.isoformat()}',
+                                                     '--', 'animations/*.mp4')})
 
     def _load_on_main(self):
         # tool-health-fix 5 (7 Dec): on a short copy (a fresh chat holds only the last ~70 commits) a week's older work
@@ -440,6 +445,18 @@ def _edits_by_session(R):
 
 
 REPLAY_MAX = 12
+_GENERIC = 'sam note notes dec nov fix fixed chat handover animatic shot film work'
+
+
+def _edit_messages(R):
+    """{(session tail, iso time, file): the save message of the commit that changed it}."""
+    out = {}
+    for h, t, s, fs in R.commits:
+        if s and any(re.match(r'source/[\w]+\.py$', f) for f in fs):
+            msg = _git('log', '-1', '--format=%B', h) or None    # unknown (a kit test's saved example): unfiltered
+            for f in fs:
+                out[(s.lower(), t, os.path.basename(f))] = msg
+    return out
 
 
 def finder_use(R, show_fn=None):
@@ -451,12 +468,18 @@ def finder_use(R, show_fn=None):
     show_fn = show_fn or (lambda film, note: [mod(h.split()[0].split(':')[0]) for h, _ in page.show(film, note, 40)
                                               if not h.startswith('also')])
     edits, tools, cases = _edits_by_session(R), _tools(), []
+    # tool-health-fix 17 Dec, 1: an edit was paired with every note the chat asked before it, so the head-turn note
+    # (Sam's note 1, 14 Dec, still waiting on his answer) was 'fixed' by the ear fix (note 2, people_parts.py) and
+    # counted as a miss. Now an edit pairs with a note only when its save message shares one of the note's words.
+    said = _edit_messages(R)
     for sid, calls in R.shows.items():
         for t, film, pts, note in calls:
             # R16 (29 Nov): a kit test or still.py is never the drawing fix (the finder's own trial runs edited only
             # those, and 9 of 12 'notes' were such trials); with them out, only real fixes are replayed
+            nw = page._note_words(note) - page._words(film.replace('-', ' ') + ' ' + ' '.join(film.split('-')) + ' ' + _GENERIC)
             ed = {f for te, f in edits.get(sid, []) if te[:19] >= t[:19] and f not in tools
-                  and not f.startswith('kittests') and f != 'still.py'}
+                  and not f.startswith('kittests') and f != 'still.py'
+                  and (said.get((sid, te, f)) is None or nw & page._note_words(said[(sid, te, f)]))}
             if ed and note and film in R.page_files:
                 cases.append((t, film, note, ed))
     cases = sorted(cases)[-REPLAY_MAX:]
@@ -801,12 +824,24 @@ def plangate_reach(R):
 def plangate_use(R):
     """Every plan added to the job list since the gate went in carries its eight answers."""
     import plangate as G
-    first = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%h', '--', 'source/plangate.py'], cwd=ROOT,
-                           capture_output=True, text=True).stdout.split()
+    # tool-health-fix 17 Dec, 4: on a short copy the oldest commit held (no parent here) seems to add every file, so
+    # the gate's start was read as that commit, the job list 'before' it came back empty and every old plan (13 Nov)
+    # looked new. The week's history is fetched first (R.on_main), and a commit with no parent here is never the start.
+    R.on_main
+    added = lambda: [r for r in _git('log', '--diff-filter=A', '--format=%h %cI', '--', 'source/plangate.py').split('\n') if r.strip()]
+    real = lambda rows: [r.split()[0] for r in rows if r.strip() and _git('rev-parse', '--verify', '-q', r.split()[0] + '~1').strip()]
+    rows = added()
+    first = real(rows)
+    if not first and rows[-1:] and rows[-1].strip():     # only the short copy's edge: fetch the week before it, once
+        edge = datetime.fromisoformat(rows[-1].split()[1]) - timedelta(days=7)
+        _git('fetch', '-q', f'--shallow-since={edge.date().isoformat()}', 'origin', MAIN)
+        first = real(added())
     if not first:
         return 'ok', 'no plans saved since it went in yet'
     rel = 'notes/next-jobs.md'
-    before = subprocess.run(['git', 'show', f'{first[-1]}~1:{rel}'], cwd=ROOT, capture_output=True, text=True).stdout
+    before = _git('show', f'{first[-1]}~1:{rel}')
+    if not before:
+        return 'partly', f'cannot judge: the job list before the gate went in ({first[-1]}) could not be read'
     after = open(os.path.join(ROOT, rel), encoding='utf-8').read()
     new = G.added_plans(before, after)
     bad = G.text_faults(after, new) if new else []

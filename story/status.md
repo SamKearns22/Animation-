@@ -1,3 +1,6 @@
+Vetoed: plan and board done; the aide's tie fixed for width but Sam found the knot, tip and collar not good (note 2).
+Waiting: Sam's Y to the tie and collar fix; his answers to chat 2's board.
+Next: tie and collar fix (Opus, high) from branch claude/admiring-fermi-cv5dgr, then kit tests, then the main line.
 Coplifting: animatic 5 sent; Sam's acting note fixed 10 Dec (calmer deadpan faces, fewer nods; on the main line).
 Waiting: nothing (Sam said yes to animatic 6).
 Next: animatic 6, Sonnet, its own chat.

@@ -268,12 +268,16 @@ BEFORE_ARM_DEPTH = BEFORE_ONE_LINE
 # (solid_seat._knee_cloth: no V behind the knee, no dent at the thigh's end, no notch on the shin); every film with a
 # cast before then keeps its legs as drawn (no approved picture moves)
 BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
+# The real tie (Vetoed note 2, Sam 17 Dec: "Phenomenal work ... add this tie into our shared kits"): a new film's men
+# in a suit and tie wear a real one (body.real_tie: the collar round the neck, its points over a tapering knot, the
+# blade widening and running on behind the jacket's button); every film with a people file before then keeps its ties
+BEFORE_REAL_TIE = BEFORE_KNEE_CLOTH + ('coplifting',)
 # Armpit line (Sam, 17 Dec, a new note: "too much open area" where the inner arm meets the shoulder; the arm analysis,
 # notes/arm-analysis.md): a new film's arm line starts at the armpit and runs up as the sleeve's seam (limbs.ARMHOLE).
 # ARMHOLE_ON stays False until Sam's Y on the before/after sheet; then True and 'armhole' joins NEW_FILM_KEYS.
 # Every film with a cast before then keeps its arms as drawn.
 ARMHOLE_ON = False
-BEFORE_ARMHOLE = BEFORE_KNEE_CLOTH + ('coplifting',)
+BEFORE_ARMHOLE = BEFORE_KNEE_CLOTH + ('coplifting', 'vetoed')
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -855,7 +859,9 @@ def _fact(d, key, val, people):
         raise DescriptionError(f'unknown line {key!r}')
 
 
-TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell')
+TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell',
+             'tie_w')
+# 'tie_w' (Vetoed, 17 Dec): the tie's width, x (knot and blade); with 'v_wide' on a man's suit, a real-sized tie and V
 # 'shell' (Huang-derful, 5 Dec): a plain round-necked top under the open jacket, no shirt collar, a fine chain
 
 
@@ -1081,7 +1087,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1101,6 +1107,8 @@ def new_film_flags(film):
         out['arm_depth'] = True
     if film not in BEFORE_KNEE_CLOTH:
         out['knee_cloth'] = True
+    if film not in BEFORE_REAL_TIE:
+        out['real_tie'] = True
     if ARMHOLE_ON and film not in BEFORE_ARMHOLE:
         out['armhole'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:

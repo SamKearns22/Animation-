@@ -507,6 +507,55 @@ def _log(film, note, shot, at, res):
                 f'{",".join(dict.fromkeys(h.split()[1 if h.startswith("also ") else 0].split(":")[0] for h, _ in res)) or "-"}\n')
 
 
+# tool-health-fix 17 Dec, 1 (Coplifting, Sam 14 Dec: "the right ear is gone" as she turns): the finder found the ear
+# drawing and the haircut drawing, never the def that draws the ears and THEN lays the hair over them, where the fix
+# went (people_parts._front_head -> solid_cut). A note that something is gone, hidden or missing now also lifts the
+# defs that call the missing part's own drawing: they hold the order things are drawn in.
+GONE = re.compile(r'\b(gone|missing|vanish\w*|disappear\w*|hidden|hid(?:es|ing)?|lost|covered|swallowed|cut off)\b', re.I)
+
+
+def _layer_callers(film, note, seen, n=2):
+    """[(FILE:LINE, name)] the defs in the film's reach that call a drawing named for one of the note's things
+    (ear -> ears(...)), best first by the note's words in their body."""
+    m = GONE.search(note)                                # the missing thing is named beside the word: "the right
+    near = re.findall(r'[a-z]{3,}', note[:m.start()].lower())[-3:] + re.findall(r'[a-z]{3,}', note[m.end():].lower())[:3]
+    raw = set(near) - STOP                               # ear is gone", "a missing hat", "lost his glasses"
+    paths = files(film)
+    named = {}
+    for f in paths:
+        for ln, (end, name) in _defs(f).items():
+            if name in raw or name.rstrip('s') in raw:
+                named[name] = f
+    if not named:
+        return []
+    call = re.compile(r'\b(?:' + '|'.join(map(re.escape, named)) + r')\(')
+    import parts
+    dist, todo = {os.path.basename(f)[:-3]: 0 for f in own_files(film)}, list(own_files(film))
+    while todo:                                          # how many imports from the film's own code: a tie goes to the
+        f = todo.pop(0)                                  # drawing path the film really uses (Coplifting's manager is
+        d = dist[os.path.basename(f)[:-3]]               # drawn by people_parts, not facehouse or a newsdesk head)
+        for m in _imports(f):
+            if m not in dist and os.path.exists(os.path.join(HERE, m + '.py')):
+                fm = parts.family(os.path.join(HERE, m + '.py'))
+                dist.update({m: d + 1}, **{os.path.basename(x)[:-3]: d + 1 for x in fm})
+                todo += fm
+    fam = lambda f: os.path.basename(parts.family(f)[0])[:-3]
+    want, out = _note_words(note), []
+    for f in paths:
+        b = os.path.basename(f)
+        if b.startswith(('kittest', 'page', 'handover')) or fam(f) not in dist:
+            continue                                     # tools and code the film never runs are not its layering
+        lines = open(f, encoding='utf-8').read().splitlines()
+        for ln, (end, name) in _defs(f).items():
+            body = lines[ln:end]
+            if name in named or not any(call.search(x) and not x.lstrip().startswith(('def ', '#')) for x in body):
+                continue
+            where = f'{os.path.basename(f)}:{ln}'
+            if where not in seen:
+                out.append((len(want & _words(' '.join(body).replace('_', ' '))), -dist[fam(f)], where, name))
+    return [(w, nm) for *_, w, nm in sorted(out, key=lambda h: (-h[0], -h[1]))[:n]]
+
+
 def show(film, note, budget=40, shot=None, at=None, who=None):
     """A note's words -> the code to read: [(header, [(line number, text)])], at most ~budget code lines in all.
     The best hit gets the lion's share: the whole def if it fits, else its first lines plus every line holding the
@@ -527,6 +576,10 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
                     hits.append((0, f'{os.path.basename(f)}:{ln}', name))
     if show.deep:                                 # change 2: tables, and defs whose one line names the note's thing
         hits += _deep(film, want, {w for _, w, _ in hits})
+    layer = _layer_callers(film, note, set()) if GONE.search(note) else []
+    if layer:                                     # a part that vanished: where it is drawn and what is drawn after it
+        top, have = max([h[0] for h in hits] + [1]), {w for _, w, _ in hits}
+        hits += [(top, w, n) for w, n in layer if w not in have]
     # words inside a def's body (comments, names) break ties and lift a def whose docstring missed the note
     rescored, mine = [], set(own_files(film))
     for score, where, what in hits:
@@ -553,6 +606,9 @@ def show(film, note, budget=40, shot=None, at=None, who=None):
         if score or body:                         # R12: shared code counts a little less than the film's own
             rescored.append((score * 2 + body - (0 if path in mine else show.shared), where, what, path, ln))
     rescored.sort(key=lambda h: (-h[0], h[3] not in mine))      # R12: a tie goes to the film's own code
+    if layer:                                     # the layering defs come straight after the best hit (shared code
+        lw = {w for w, _ in layer}                # nearly always, so the film's-own lead would bury them)
+        rescored = rescored[:1] + [h for h in rescored if h[1] in lw] + [h for h in rescored[1:] if h[1] not in lw]
     out, left = [], budget
     for i, (score, where, what, path, ln) in enumerate(rescored):
         if left <= 2:                             # each def's header is a line too; at most 3 more as FILE:LINE

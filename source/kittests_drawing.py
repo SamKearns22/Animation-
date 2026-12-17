@@ -1234,3 +1234,96 @@ def painted_first_not_over():
     out_of_order = cover.faults([dict(near, seq=(1, 1)), dict(far, seq=(3, 3))], fr)
     return not in_order and len(out_of_order) == 1, \
         f'far painted first: {len(in_order)} fault(s); far painted after: {len(out_of_order)}'
+
+
+@test
+def tie_real_width():
+    """Vetoed (17 Dec; Sam: "is the tie appropriately proportional to the character?"): the people kit's tie was about
+    half a real one against the shoulders. A man's tailoring 'tie_w' / 'v_wide' draws a real tie: the red blade at mid
+    chest is a fifth to an eighth of the jacket's width (a real 8.5 cm blade on 46 cm shoulders is 1/5.4), and the
+    turned (three-quarter) tie stays inside the jacket's V (no red beyond the far lapel). Without them, unchanged."""
+    import numpy as np
+    from PIL import Image
+    import people as PE
+    import burnham as B
+    import views as V
+    cast = PE.load('vetoed')
+    PE.install(cast)
+    sp = cast['aide']
+    cam = B.Cam(1.0, 540, 960)
+    s = 0.5 * sp['height'] / 1.75
+
+    def red_and_coat(spx):
+        tile = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        V.person(tile, cam, 540, 840 - 928 * s, s, dict(spx), 0.0, 0)
+        a = np.asarray(tile.convert('RGB')).astype(int)
+        red = (a[..., 0] > 140) & (a[..., 1] < 70) & (a[..., 2] < 80)
+        coat = (abs(a[..., 0] - 26) < 20) & (abs(a[..., 1] - 34) < 20) & (abs(a[..., 2] - 64) < 24)
+        rows = np.where(red.any(1))[0]
+        y = int(rows.min() + 0.45 * (rows.max() - rows.min()))
+        xs = np.where(coat[y] | red[y])[0]
+        return red[y].sum(), xs.max() - xs.min()
+    tie, coat = red_and_coat(sp)
+    old_tie, _ = red_and_coat({k: v for k, v in sp.items() if k not in ('tie_w', 'v_wide', 'real_tie')})
+    ratio = coat / max(tie, 1)
+    return 4.5 <= ratio <= 8.0 and old_tie < tie, f'jacket / tie at mid chest {ratio:.1f} (real 5.4); without: {old_tie} px, with: {tie} px'
+
+
+@test
+def real_tie_shared_kit():
+    """The real tie in the shared kit (Sam, 17 Dec: "add this tie into our shared kits"): a new film's man in a suit
+    and tie draws the aide's real tie with no tailoring line (people.load stamps 'real_tie'), pixel for pixel in the
+    front, three-quarter and side views; every film with a people file before then is named in
+    people.BEFORE_REAL_TIE and gets no stamp (its ties stay as drawn)."""
+    import numpy as np
+    from PIL import Image
+    import people as PE
+    import burnham as B
+    import views as V
+    sp = PE.install(PE.load('vetoed'))['aide']
+    cam = B.Cam(1.0, 540, 960)
+    s = 0.5 * sp['height'] / 1.75
+
+    def draw(spx, yaw):
+        tile = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        V.person(tile, cam, 540, 840 - 928 * s, s, dict(spx), 0.0, yaw)
+        return np.asarray(tile.convert('RGB')).astype(int)
+    kit = {k: v for k, v in sp.items() if k not in ('tie_w', 'v_wide')}
+    kit['real_tie'] = True
+    old = {k: v for k, v in kit.items() if k != 'real_tie'}
+    same = [int((abs(draw(sp, y) - draw(kit, y)).sum(2) > 0).sum()) for y in (0, 45, 90)]
+    moved = int((abs(draw(kit, 0) - draw(old, 0)).sum(2) > 0).sum())
+    stamped = [f for f in PE.BEFORE_REAL_TIE if PE.new_film_flags(f).get('real_tie')]
+    new_ok = bool(PE.new_film_flags('a-new-film').get('real_tie'))
+    return same == [0, 0, 0] and moved > 500 and not stamped and new_ok, \
+        f'kit vs aide px {same}; the real tie changes {moved} px; old films stamped {stamped}; new film stamped {new_ok}'
+
+
+@test
+def garment_photo_rule():
+    """Rule 104 (Sam, 17 Dec): a garment's drawing put beside real photos at full size before Sam sees it. The send
+    step advises when a garment's drawing code changed since its recorded look (and is quiet once looked); a look
+    needs a comparison from the current code and eight words."""
+    import json
+    import tempfile
+    import garmentcheck as G
+    keep = G.RECORD
+    try:
+        G.RECORD = os.path.join(tempfile.mkdtemp(), 'record.json')
+        before = G.send_faults('/x/animations/f/a.jpg')
+        key = G.code_key('real tie')
+        json.dump({'real tie': {'sheet_code': key, 'looked_code': key, 'looked': 'x'}}, open(G.RECORD, 'w'))
+        after = G.send_faults('/x/animations/f/a.jpg')
+        json.dump({'real tie': {'sheet_code': 'old', 'looked_code': 'old'}}, open(G.RECORD, 'w'))
+        changed = G.send_faults('/x/animations/f/a.jpg')
+        try:
+            G.main(['looked', 'real tie', 'short words only'])
+            refused = False
+        except SystemExit:
+            refused = True
+    finally:
+        G.RECORD = keep
+    real = G.faults()
+    return bool(before) and not after and bool(changed) and refused and not real, \
+        f'never looked: {len(before)}; looked: {len(after)}; code changed: {len(changed)}; a bare look refused: {refused}; ' \
+        f'the kit now: {real}'

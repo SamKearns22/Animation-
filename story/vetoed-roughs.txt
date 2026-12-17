@@ -1,0 +1,2 @@
+# What Sam has seen on a rough (rule 11; source/rough.py). kind name digest date. Last: animations/vetoed/aide-sheet.jpg (people.py sheet, sent in the plan chat 17 Dec; description unchanged since)
+person aide 14638be3d0 2026-12-17
