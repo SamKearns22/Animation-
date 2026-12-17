@@ -69,3 +69,6 @@ Do you need to wait for the set/filn to be built to practice these clips?
 ### 2026-12-17T10:18:48
 go ahead with the axe
 
+### 2026-12-17T11:35:01
+That's weird as I told that chat to let you build it in the proper way?
+
