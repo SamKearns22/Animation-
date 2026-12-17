@@ -63,3 +63,9 @@ Chat 1 used none of the tools the project built for exactly this kind of move:
 Do not touch notes/vetoed.md or source/vetoed.py (the film chat owns them). Item 4 of job.md (turned views): Sam N,
 do not build.
 
+### 2026-12-17T10:17:53
+Do you need to wait for the set/filn to be built to practice these clips?
+
+### 2026-12-17T10:18:48
+go ahead with the axe
+
