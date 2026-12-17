@@ -1,3 +1,6 @@
+Vetoed: plan chat 1 (17 Dec): brief checklist and plan written; first questions sent to Sam.
+Waiting: Sam's answers 1-7 and his voice recordings.
+Next: beat sheet, acting notes, aide and props, shot board (Opus, high).
 Coplifting: animatic 5 sent; Sam's acting note fixed 10 Dec (calmer deadpan faces, fewer nods; on the main line).
 Waiting: nothing (Sam said yes to animatic 6).
 Next: animatic 6, Sonnet, its own chat.
