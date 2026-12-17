@@ -616,7 +616,8 @@ def top_state(M, z, alpha, phi, slide, poles, lean=-4.0):
     return dict(z=z, butt=M - u * mid, u=u, b=b, slide=slide, poles=poles, lean=lean, bob=0.0, phi=phi, alpha=alpha)
 
 
-TOP_GRID = dict(x=(-0.4, -0.3, -0.2, -0.1, 0.0), y=(1.3, 1.4, 1.5, 1.6, 1.9, 2.0), fwd=(0.15, 0.25, 0.35))
+TOP_GRID = dict(x=(-0.4, -0.3, -0.2, -0.1, 0.0), y=(1.3, 1.4, 1.5, 1.6, 1.9, 2.0), fwd=(0.25, 0.3, 0.35))   # chat 3: 15 cm
+#                                     forward put his crossing forearm 2-3 cm into his chest at the swing's start
 TOP_PHI = (-40, -25, -10, 5)
 TOP_ALPHA = (35, 55, 75)
 TOP_SLIDE = (0.14, 0.3)
