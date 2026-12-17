@@ -472,7 +472,7 @@ def trump_pose(t, sp, walking):
 
 
 
-PROP_K = dict(gun=1.8, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
+PROP_K = dict(gun=1.0, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
 #                                                 this distance (as prepper_cast.glock's `size` for a far figure)
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
@@ -769,3 +769,12 @@ B.SS = body.SS = 1               # board, stills: frames at 1080 x 1920 (the ren
 
 if __name__ == '__main__':
     main()
+
+
+def caption_at(t):
+    """Captions (rule 62) from the kit, on Sam's two takes."""
+    import subtitles as SUB
+    for ln in LINES:
+        ln.setdefault('_stretches', SPEECH[ln['audio']])
+        ln.setdefault('_dur', ln['end'] - ln['start'])
+    return SUB.caption_at(LINES, t)
