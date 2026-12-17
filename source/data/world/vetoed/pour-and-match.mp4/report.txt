@@ -1,4 +1,4 @@
-The solid room: vetoed 25.50-32.40 s, 15 frames at 12 a second
+The solid room: vetoed 25.50-32.20 s, 18 frames at 12 a second
   THROUGH: DID NOT RUN (no person could be placed in the room)
   SEEN: DID NOT RUN (no person could be placed in the room)
   ITEMS: DID NOT RUN (nobody carries a product in this span)

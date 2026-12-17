@@ -345,7 +345,10 @@ def hands(j, t):
 
 
 # ---------------------------------------------------------------------------------------------- the props (drawn)
-PLASTIC, LABEL, LABEL_D, FUEL = (236, 240, 242), (246, 206, 60), (40, 36, 30), (226, 168, 60)
+PLASTIC, LABEL, LABEL_D, FUEL = (236, 240, 242), (250, 246, 232), (40, 36, 30), (226, 168, 60)
+PLASTIC_D, FUEL_D, SHINE, LABEL_RED, RING = (196, 204, 210), (184, 128, 40), (255, 255, 255), (200, 44, 38), (204, 52, 44)
+BOT_Y, SHOULDER_Y, NECK_Y, MOUTH_Y = -0.10, 0.08, 0.15, 0.23     # m from the fist (the mouth where it always was)
+NECK_HW, RING_HW, RING_Y = 0.016, 0.023, 0.165
 BOX, STRIP, MATCH, MATCH_HEAD, BURNT = (66, 104, 170), (120, 74, 50), (232, 208, 160), (196, 40, 36), (52, 34, 26)
 FLAME, FLAME_IN = (238, 120, 30), (252, 214, 80)
 FLAME_M = 0.045                     # m: a match flame, 1.5x the 0.03 first drawn (a dot at phone size: critique r1)
@@ -356,21 +359,110 @@ def _k(name):
     return film().PROP_K[name]
 
 
-def bottle_shapes(p, Q, a, ink=None):
-    """The open kerosene bottle's shapes (metres from the fist, Q -> the pen's points), for the held and the falling
-    bottle alike."""
+FILL_FULL, FILL_LEFT = 0.8, 0.3                   # share of the bottle full: before the pour, after it
+
+
+def fill_at(t):
+    """How full the held bottle is at t: full until tipped right over, drained to FILL_LEFT across the sweep."""
+    k = times()
+    u = min(1.0, max(0.0, (t - k['full']) / max(1e-3, k['up'] - k['full'])))
+    return FILL_FULL + (FILL_LEFT - FILL_FULL) * u
+
+
+def _clip(poly, n, c):
+    """The part of a polygon where n . p <= c (one half-plane, Sutherland-Hodgman)."""
+    out = []
+    for i, P0 in enumerate(poly):
+        P1 = poly[(i + 1) % len(poly)]
+        d0, d1 = n[0] * P0[0] + n[1] * P0[1] - c, n[0] * P1[0] + n[1] * P1[1] - c
+        if d0 <= 0:
+            out.append(P0)
+        if (d0 <= 0) != (d1 <= 0):
+            s_ = d0 / (d0 - d1)
+            out.append((P0[0] + (P1[0] - P0[0]) * s_, P0[1] + (P1[1] - P0[1]) * s_))
+    return out
+
+
+def _area(poly):
+    return 0.5 * abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1])))
+
+
+def _fuel(inside, a, fill):
+    """The fuel inside the bottle (local metres) at tilt a: the share `fill` of the inside, lying where gravity
+    sends it (local 'down' is (-sin a, -cos a)), its surface level across the world."""
+    up = (math.sin(a), math.cos(a))                     # world up in the bottle's own frame
+    hs = [up[0] * x + up[1] * y for x, y in inside]
+    lo, hi, want = min(hs), max(hs), fill * _area(inside)
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if _area(_clip(inside, up, mid)) < want:
+            lo = mid
+        else:
+            hi = mid
+    out = _clip(inside, up, hi)
+    return out if len(out) > 2 else None
+
+
+def _bottle_hw(y):
+    """The bottle's half width (m) at height y (m from the fist): a rounded base, straight sides, round shoulders
+    into a narrow neck (Sam's note 5, 18 Dec: it read as a flat yellow rectangle)."""
+    w, r = BOTTLE_HW, 0.014
+    if y < BOT_Y + r:                                   # the rounded base corners
+        d = (BOT_Y + r - y) / r
+        return w - r + r * math.sqrt(max(0.0, 1 - d * d))
+    if y <= SHOULDER_Y:
+        return w
+    if y <= NECK_Y:                                     # the shoulder: a quarter ellipse down to the neck
+        d = (y - SHOULDER_Y) / (NECK_Y - SHOULDER_Y)
+        return NECK_HW + (w - NECK_HW) * math.sqrt(max(0.0, 1 - d * d))
+    return NECK_HW
+
+
+def _bottle_side(y0, y1, x_of, n=14):
+    """Points up the right side x_of(y) then down the left (-x_of), from y0 to y1."""
+    ys = [y0 + (y1 - y0) * i / n for i in range(n + 1)]
+    return [(x_of(y), y) for y in ys] + [(-x_of(y), y) for y in reversed(ys)]
+
+
+def bottle_shapes(p, Q, a, ink=None, fill=FILL_FULL):
+    """The open kerosene bottle's shapes (metres from the fist, Q -> the pen's points), for the held, falling and
+    standing bottle alike: a round-shouldered plastic bottle (amber fuel showing through, its level falling with the
+    tilt), a shade down its right side and a shine down its left, a cap ring below the threaded open neck, and a
+    wrapped label (red band, a flammable diamond, print lines) curving round the body."""
     from ed import INK
     ink = ink or INK
-    w, h = BOTTLE_HW, 0.26
-    p.poly([Q(-w, -0.1), Q(w, -0.1), Q(w, h - 0.17), Q(0.018, h - 0.09), Q(0.018, h - 0.03),
-            Q(-0.018, h - 0.03), Q(-0.018, h - 0.09), Q(-w, h - 0.17)], PLASTIC, ink, 2.0)
-    level = min(h - 0.12, 0.1 + 0.04 * math.cos(a))
-    p.poly([Q(-w + 0.004, -0.096), Q(w - 0.004, -0.096), Q(w - 0.004, level), Q(-w + 0.004, level)], FUEL,
-           None, 0)
-    p.poly([Q(-w, -0.04), Q(w, -0.04), Q(w, 0.06), Q(-w, 0.06)], LABEL, ink, 1.6)
-    p.poly([Q(-0.012, -0.03), Q(0.014, -0.03), Q(0.016, 0.0), Q(0.0, 0.045), Q(-0.006, 0.012), Q(-0.016, 0.0)],
-           LABEL_D, None, 0)
-    p.line([Q(-0.018, h - 0.03), Q(0.018, h - 0.03)], ink, 2.0)          # the open rim
+    w, top = BOTTLE_HW, MOUTH_Y
+    Qs = lambda pts: [Q(x, y) for x, y in pts]          # noqa: E731
+    out = _bottle_side(BOT_Y, top, lambda y: _bottle_hw(y), 24)
+    p.poly(Qs(out), PLASTIC, None, 0)
+    inset = lambda y: max(0.0, _bottle_hw(y) - 0.005)   # noqa: E731
+    fuel = _fuel(_bottle_side(BOT_Y + 0.005, top, inset, 24), a, fill)   # settles with gravity, whatever the tilt
+    if fuel:
+        p.poly(Qs(fuel), FUEL, None, 0)
+        sh = _clip(fuel, (-1.0, 0.0), -0.45 * w)        # its right side in shade
+        if len(sh) > 2:
+            p.poly(Qs(sh), FUEL_D, None, 0)
+    p.line(Qs([(-0.62 * w, BOT_Y + 0.03), (-0.62 * w, SHOULDER_Y - 0.004),
+               (-0.55 * w, SHOULDER_Y + 0.012)]), SHINE, 2.2)                           # the shine
+    lb, lt, sag = -0.05, 0.045, 0.008                    # the label wraps round: its edges bow down at the middle
+    bow = lambda y, x: y - sag * (1 - (x / w) ** 2)       # noqa: E731
+    xs = [w * (i / 8.0) for i in range(-8, 9)]
+    p.poly(Qs([(x, bow(lb, x)) for x in xs] + [(x, bow(lt, x)) for x in reversed(xs)]), LABEL, None, 0)
+    band = lt - 0.024
+    p.poly(Qs([(x, bow(band, x)) for x in xs] + [(x, bow(lt, x)) for x in reversed(xs)]), LABEL_RED, None, 0)
+    for k_ in (0.0, 0.009):                              # two print lines under the band
+        p.line(Qs([(x, bow(band - 0.012 - k_, x)) for x in xs[2:15]]), LABEL_D, 1.2)
+    cx, cy, d = 0.0, lb + 0.026, 0.017                   # the flammable diamond, a flame in it
+    p.poly(Qs([(cx, cy + d), (cx + d, cy), (cx, cy - d), (cx - d, cy)]), LABEL_RED, ink, 1.0)
+    p.poly(Qs([(cx - 0.006, cy - 0.008), (cx + 0.006, cy - 0.008), (cx + 0.004, cy + 0.002),
+               (cx + 0.001, cy + 0.011), (cx - 0.002, cy + 0.003), (cx - 0.005, cy + 0.006)]), FLAME_IN, None, 0)
+    p.poly(Qs([(x, bow(lb, x)) for x in xs] + [(x, bow(lt, x)) for x in reversed(xs)]), None, ink, 1.2)
+    p.poly(Qs([(-RING_HW, RING_Y), (RING_HW, RING_Y), (RING_HW, RING_Y + 0.011), (-RING_HW, RING_Y + 0.011)]),
+           RING, ink, 1.4)                               # the cap ring (the cap is off: it must pour)
+    for ty in (RING_Y + 0.02, RING_Y + 0.031):           # the neck's screw thread
+        p.line(Qs([(-NECK_HW, ty - 0.003), (NECK_HW, ty + 0.003)]), PLASTIC_D, 1.2)
+    p.line(Qs(out + [out[0]]), ink, 2.0)                 # the outline over everything
+    p.line(Qs([(-NECK_HW, top), (NECK_HW, top)]), ink, 2.0)          # the open rim
 
 
 class FramePen:
@@ -380,7 +472,8 @@ class FramePen:
 
     def poly(self, pts, col, line=None, lw=0):
         q = [(x * self.k, y * self.k) for x, y in pts]
-        self.d.polygon(q, fill=col + (255,))
+        if col is not None:
+            self.d.polygon(q, fill=col + (255,))
         if line:
             self.d.line(q + [q[0]], fill=line + (255,), width=max(1, int(lw * self.k)))
 
@@ -388,7 +481,7 @@ class FramePen:
         self.d.line([(x * self.k, y * self.k) for x, y in pts], fill=col + (255,), width=max(1, int(lw * self.k)))
 
 
-def bottle_prop(tilt):
+def bottle_prop(tilt, fill=FILL_FULL):
     """The kerosene bottle (vetoed_props.bottle's look) with its cap OFF: an open neck (a capped bottle cannot pour)."""
     import burnham as B
     import prepper_cast as PC
@@ -401,10 +494,11 @@ def bottle_prop(tilt):
         up = (-math.sin(a), -math.cos(a))
         rt = (-up[1], up[0])
         Q = lambda x, y: (c[0] + (rt[0] * x + up[0] * y) * u, c[1] + (rt[1] * x + up[1] * y) * u)   # noqa: E731
-        bottle_shapes(p, Q, a)
+        bottle_shapes(p, Q, a, fill=fill)
         mx, my = Q(0.0, 0.26 - 0.03)
         REC['mouth'] = tuple(v / B.SS for v in p.cam.P(mx, my))
         REC['fist'] = tuple(v / B.SS for v in p.cam.P(*c))
+        REC['upx'] = p.cam.S(u) / B.SS if hasattr(p.cam, 'S') else None   # frame px per metre, as drawn
     draw.held = True
     return draw
 
@@ -488,6 +582,7 @@ def pose(t, sp_, walking, j):
         V.arm_to(j, 'R', P()['carry'], 'down', 'fist')
         j['props'] = [bottle_prop(0.0)]
         j['grip'] = {'R'}
+        j['wrap'] = {'R'}                                # the bottle nearer us than his arm: only the fist over it
         return j, False
     hands(j, t)
     u, a, b = _at(t)
@@ -504,13 +599,17 @@ def pose(t, sp_, walking, j):
         lp = None                                        # pocketed
     props = []
     if rp == 'bottle':
-        props.append(bottle_prop(tilt_at(t)))
+        props.append(bottle_prop(tilt_at(t), fill_at(t)))
     if lp == 'box':
         props.append(box_prop())
     if rp == 'match':
         props.append(match_prop(t))
     j['props'] = props
     j['grip'] = {sd for sd, pr in (('R', rp), ('L', lp)) if pr}
+    j['wrap'] = {'R'} if rp == 'bottle' else set()     # the bottle is always nearer us than his forearm (he holds it
+    #                                                    out before him): the arm drawn under it, only the fist over;
+    #                                                    the whole arm over it hid its top half at his side (26.3 s, 18
+    #                                                    Dec: Sam's notes 1 and 3, "it disappears", a third time)
     fwd = k['m'] + 0.15 <= t < k['let'] or k['box'] - 0.1 <= t < k['f'] + 0.3
     return j, fwd
 
@@ -651,7 +750,7 @@ def bottle_fall_item(t):
         u = s / (V.M_PER_UNIT * height() / 1.75) * _k('bottle')
         lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
         Q = lambda x_, y_: (X + x_ * u, Y - y_ * u)        # noqa: E731
-        bottle_shapes(FramePen(ImageDraw.Draw(lay), kk), Q, 0.0)
+        bottle_shapes(FramePen(ImageDraw.Draw(lay), kk), Q, 0.0, fill=FILL_LEFT)
         cut = np.asarray(lay).copy()
         cut[int(Yb * kk):, :, 3] = 0                        # the desk hides it below its far edge
         im.alpha_composite(Image.fromarray(cut))
@@ -670,8 +769,9 @@ def bottle_desk_item(t):
         (X, Y) = px if px else c.project(tuple(W))[0]
         u = s / (V.M_PER_UNIT * height() / 1.75) * _k('bottle')
         Q = lambda x_, y_: (X + x_ * u, Y - y_ * u)        # noqa: E731
-        bottle_shapes(FramePen(ImageDraw.Draw(im), kk), Q, 0.0)
-    return (W[0], W[2], draw)
+        bottle_shapes(FramePen(ImageDraw.Draw(im), kk), Q, 0.0, fill=FILL_LEFT)
+    return (W[0], film().MS.DESK[1] - 0.04, draw)     # sorted ON the desk top (its own z drew it under the desk: a
+    #                                                    2-frame pop at the let-go, 18 Dec)
 
 
 def put_px():
