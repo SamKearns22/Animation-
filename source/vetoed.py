@@ -58,12 +58,14 @@ WHO = ('aide', 'trump')
 CAST = dict(people.install(people.load(NAME)), trump=MC.TRUMP)
 # The script as Sam recorded it (17 Dec, his two takes: source/audio/vetoed-mr-president.m4a and vetoed-vetoed.m4a;
 # heard by words.py). Sam's take says "Mr. President, ... Act here for you to sign into law": his own words, played as
-# recorded. The take is one breath across the cut: line 1 plays the take up to its pause after "Act" (take 4.51 s),
-# line 2 the rest. `take`: (file, from, to) seconds in the take; `at`: where the take's 0 sits on the film's clock.
+# recorded. The take is one breath across the cut, so it is ONE line (the voice check reads a take per line): the cut
+# falls in its pause after "Act" (take 4.51 s; brief row 6, "continuing seamlessly"). `take`: (from, to) seconds in the
+# file; `at`: where the take's 0 sits on the film's clock. Speech-to-text hears "Act 2 here" (twice, also on the
+# slice alone): written "two" until Sam says otherwise.
 LINES = [
-    dict(n=1, audio='vetoed-mr-president', who='aide', text='Mr. President, I have the Epstein Files Transparency Act',
-         take=(0.0, 4.51)),
-    dict(n=2, audio='vetoed-mr-president', who='aide', text='here for you to sign into law.', take=(4.51, 6.87)),
+    dict(n=1, audio='vetoed-mr-president', who='aide',
+         text='Mr. President, I have the Epstein Files Transparency Act two here for you to sign into law.',
+         take=(0.0, 6.87)),
     dict(n=3, audio='vetoed-vetoed', who='trump', text='Vetoed. I vetoed it.', take=(0.0, 4.95)),
 ]
 L = {ln['n']: ln for ln in LINES}
@@ -76,12 +78,11 @@ WORD = {'sign': 5.58, 'vetoed1': 1.15, 'I': 3.2}                               #
 T = {}
 AT1 = 0.3 - 0.98                                  # take 1's clock: "Mr. President" starts at 0.3 s, as he pushes the door
 T['open'], T['wide'] = 0.1, 0.45                  # the door swings open as he pushes it, on "Mr. President"
-L[1]['start'], L[1]['end'] = AT1 + 0.98, AT1 + 4.42
+L[1]['start'], L[1]['end'] = AT1 + 0.98, AT1 + 6.51
 T['threshold'] = 1.7                              # he crosses into the room
 T['cut2'] = AT1 + 4.51                            # the cut in the take's pause, line 2 straight on ("seamlessly")
-L[2]['start'], L[2]['end'] = AT1 + 4.6, AT1 + 6.51
 T['lay'] = AT1 + WORD['sign']                     # the paper goes down on "sign"
-T['back'] = L[2]['end'] + 0.05                    # he steps back to his mark, hands together
+T['back'] = L[1]['end'] + 0.05                    # he steps back to his mark, hands together
 T['stare'] = T['back'] + 0.6                      # the silence, held too long
 T['stand'] = T['stare'] + 3.0                     # Trump stands (moves.stand_up, STAND_S)
 T['draw'] = T['stand'] + 1.3                      # the pistol from inside his jacket
@@ -105,12 +106,48 @@ T['strike'] = T['matchbox'] + 0.6
 T['fire'] = T['strike'] + 0.8                     # the match dropped: the desk goes up
 AT3 = T['fire'] + 2.2 - WORD['vetoed1']           # they stare across the flames, then "Vetoed. I vetoed it."
 L[3]['start'], L[3]['end'] = AT3 + 1.15, AT3 + 3.86
-for _ln, _at in ((L[1], AT1), (L[2], AT1), (L[3], AT3)):
+for _ln, _at in ((L[1], AT1), (L[3], AT3)):
     _ln['at'] = _at
+
+
+def _cleaned():
+    """Sam's takes through the SHARED cleaner (takes.clean: hum and hiss out, cut to the speech, tone matched,
+    levelled, faded; registered for the voice check). Each line's `start` is where its cleaned voice begins on the
+    film's clock (the file's own seconds keep their place: the cleaner reports what it cut from the start), `_voice`
+    the voice itself: the film plays and the voice check reads the same thing."""
+    import takes as TK
+    voices, cut = TK.clean('vetoed-', {1: ['mr-president'], 3: ['vetoed']})
+    for n, name in ((1, 'mr-president'), (3, 'vetoed')):
+        ln = L[n]
+        ln['_voice'], ln['_cut'] = voices[n], cut[(n, name)]
+        ln['start'] = ln['at'] + ln['_cut']
+        ln['end'] = ln['start'] + len(voices[n]) / TK.SR
+
+
+_cleaned()
+# The lips (the usual way: words.py heard each take; words.track gives each word's mouth shapes inside its own time).
+# Fitted to where the voice is really loud (audiokit.pauses, SPEECH): speech-to-text put "Mr." over the quiet start
+# of the file (0.0-1.1 s) and heard Trump's "Vetoed" as "V -dode", so those words are set from the script.
+HEARD = {
+    'aide': [(0.98, 1.2, 'Mr.'), (1.2, 1.58, 'President,'), (2.26, 2.32, 'I'), (2.32, 2.46, 'have'), (2.46, 2.58, 'the'),
+             (2.58, 2.98, 'Epstein'), (2.98, 3.42, 'Files'), (3.42, 3.98, 'Transparency'), (3.98, 4.42, 'Act'),
+             (4.6, 4.8, 'two'), (4.8, 5.12, 'here'), (5.12, 5.34, 'for'), (5.34, 5.46, 'you'), (5.46, 5.58, 'to'),
+             (5.58, 5.84, 'sign'), (5.84, 6.12, 'into'), (6.12, 6.45, 'law.')],
+    'trump': [(1.15, 1.68, 'Vetoed.'), (3.2, 3.32, 'I'), (3.32, 3.62, 'vetoed'), (3.62, 3.86, 'it.')]}
 DUR = L[3]['end'] + 1.2                           # held on the deadpan; then the CranbriJoos sign-off (finish.py)
 BLACK_AT = DUR
 
 SHOTS = [('door', 0.0, T['cut2']), ('desk', T['cut2'], DUR)]
+import mouths                    # noqa: E402  lip sync (the shared mouth shapes)
+mouths.install(B)
+import words as _WD              # noqa: E402
+TRACK = {'aide': sorted(_WD.track([(a + AT1, b + AT1, w) for a, b, w in HEARD['aide']])),
+         'trump': sorted(_WD.track([(a + AT3, b + AT3, w) for a, b, w in HEARD['trump']]))}
+
+
+def mouth(who, t):
+    shape = mouths.at(TRACK[who], t)
+    return 'rest' if shape == 'rest' else 'v:' + shape
 SHOT_CAST = {'door': ['aide'], 'desk': ['trump', 'aide']}
 LOOKS_AT = {'aide': 'trump', 'trump': 'aide'}     # Trump never looks away from the aide (brief rows 9, 13, 16)
 # The cameras (pos, look, focal). 'door' is MidTerminal's opening camera unchanged (brief row 3). 'desk' is straight on
@@ -204,7 +241,7 @@ def trump_at(t):
 
 
 def aide_sp(t):
-    sp = dict(CAST['aide'], name='aide')
+    sp = dict(CAST['aide'], name='aide', mouth=mouth('aide', t))
     s = shot_of(t)
     sp['look'] = 0.0 if s == 'door' else -0.8     # shot 2: eyes on Trump (our left), body square to us (Sam, 17 Dec)
     if s == 'desk' and t >= T['stand']:            # his eyes follow Trump out to the left and back (beat sheet)
@@ -214,7 +251,7 @@ def aide_sp(t):
 
 
 def trump_sp(t):
-    return dict(CAST['trump'], look=0.8, crease=True, mouth='rest', name='trump')   # eyes on the aide (our right)
+    return dict(CAST['trump'], look=0.8, crease=True, mouth=mouth('trump', t), name='trump')   # eyes on the aide
 
 
 def _hold_paper(j, sp):
@@ -648,26 +685,20 @@ def _frame_job(a):
     return path
 
 
-def voice_track(t0, t1, sr=48000):
-    """Sam's takes on the film's clock between t0 and t1 (hum and hiss out, levelled; nothing else: he adds every
-    other sound himself)."""
+def voice_track(t0, t1):
+    """Sam's cleaned takes (_cleaned) on the film's clock between t0 and t1. Nothing else: Sam adds every other sound
+    himself."""
     import numpy as np
-    import audiokit as A
+    import takes as TK
+    sr = TK.SR
     out = np.zeros(int((t1 - t0) * sr) + 1)
     for ln in LINES:
-        x = A.denoise(A.dehum(A.load(os.path.join(HERE, 'audio', ln['audio'] + '.m4a'))))
-        a, b = ln['take']
-        seg = x[int(a * sr):int(b * sr)].copy()
-        n = min(len(seg), int(0.01 * sr))
-        seg[:n] *= np.linspace(0, 1, n)
-        seg[-n:] *= np.linspace(1, 0, n)
-        at = ln['at'] + a - t0                         # where this piece starts in the clip
-        i0 = int(round(at * sr))
-        lo, hi = max(0, i0), min(len(out), i0 + len(seg))
+        y = ln['_voice']
+        i0 = int(round((ln['start'] - t0) * sr))
+        lo, hi = max(0, i0), min(len(out), i0 + len(y))
         if hi > lo:
-            out[lo:hi] += seg[lo - i0:hi - i0]
-    pk = np.max(np.abs(out)) or 1.0
-    return out * (0.5 / pk) if pk > 0.5 else out
+            out[lo:hi] += y[lo - i0:hi - i0]
+    return out * min(1.0, 0.89 / max(1e-6, float(np.abs(out).max())))
 
 
 def clip(path, t0, t1):
