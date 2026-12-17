@@ -1173,6 +1173,715 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "31c9a535",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.01,
+   "src": "estimate",
+   "sid": "session_01U3pKQyhxSapdkLP6guLgc4",
+   "steps": 92,
+   "hist_k": 147,
+   "kinds": {
+    "film-file search": 0.5,
+    "tool search": 27.6,
+    "page.py": 12.7,
+    "renders": 1.8,
+    "running checks and tools": 3.7,
+    "git and saving": 0.2,
+    "app tools (chats, files sent)": 0.5,
+    "Claude's words (thinking and writing)": 32.7,
+    "start-up reading": 14.9,
+    "messages and reminders": 5.4
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 63,
+    "whole-file .py read": 0,
+    "page.py": 18,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 0,
+    "other": 10
+   },
+   "split": {
+    "usd": 3.7087,
+    "total": 3.7087,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 31.8,
+     "carried history": 23.3,
+     "start-up floor": 22.8,
+     "new writes": 22.2
+    },
+    "origins": {
+     "Claude's words": 50.1,
+     "start-up floor": 22.8,
+     "result: tool search": 16.2,
+     "messages and reminders": 8.2,
+     "result: page.py": 2.4,
+     "result: other": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 22.8,
+     "thinking": 17.3,
+     "writing code": 15.9,
+     "commands": 12.9,
+     "our hooks (start-up, checks after each step)": 8.1,
+     "reading kit code": 5.8,
+     "start-up and handover tools": 5.3,
+     "reading notes": 3.8,
+     "messages to Sam": 2.7,
+     "reading guides": 1.4,
+     "running checks and tools": 1.4,
+     "writing notes": 1.2,
+     "git and saving": 0.9,
+     "helper and chat prompts": 0.2,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 21,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "source/toolhealth.py",
+      3.1,
+      0.0715
+     ],
+     [
+      "notes/next-jobs.md",
+      3.0,
+      0.0638
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.0112
+     ],
+     [
+      "notes/tool-health-fix-17dec.md",
+      0.2,
+      0.0052
+     ]
+    ],
+    "base_pct": 19.5
+   },
+   "search": {
+    "show": 6,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 1
+    },
+    "other": {
+     "other": 13,
+     "shared:handover.py": 4,
+     "film notes": 6,
+     "guides": 4,
+     "shared:toolhealth.py": 10,
+     "shared:plangate.py": 5,
+     "shared:humancheck.py": 1,
+     "shared:catalogue.py": 7,
+     "shared:kitfilm.py": 1,
+     "shared:coplifting_work.py": 2,
+     "shared:people_parts.py": 1,
+     "shared:coplifting.py": 1,
+     "shared:kittests_health.py": 1,
+     "shared:kittests.py": 5,
+     "shared:kitmarks.py": 1,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      302
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1|tail -1 && pyth",
+      "",
+      10060
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/tool-health-fix-17dec.md guides/job-packs.md",
+      "A tool job",
+      "",
+      877
+     ],
+     [
+      3,
+      "other",
+      "guides",
+      "guides/job-packs.md source/*.py",
+      "partly working\\|toolhealth\\|tool health",
+      "",
+      1889
+     ],
+     [
+      4,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "git push --dry-run origin HEAD:claude/create-claude-md-oe8z4g 2>&1 | tail -2; wc",
+      "",
+      1118
+     ],
+     [
+      5,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^def \\|^    (\\|name\\b.*:",
+      "",
+      4754
+     ],
+     [
+      6,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 40,200p source/toolhealth.py",
+      "",
+      5159
+     ],
+     [
+      7,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n 415,475p source/toolhealth.py; sed -n 620,670p source/toolhealth.py; sed ",
+      "",
+      7203
+     ],
+     [
+      8,
+      "other",
+      "shared:plangate.py",
+      "notes/next-jobs.md source/plangate.py",
+      "Logged 13 Nov (Sam: log for now; not started)",
+      "",
+      385
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "",
+      "git log -1 --format=%cI 3565128d6; git rev-parse --is-shallow-repository; git fe",
+      "",
+      125
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "",
+      "git fetch",
+      "",
+      58
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "git",
+      "",
+      31
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "rm -f .git/shallow.lock && time git fetch -q --shallow-since=2026-12-01 origin c",
+      "",
+      54
+     ],
+     [
+      13,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      ": working\\.",
+      "",
+      637
+     ],
+     [
+      14,
+      "other",
+      "shared:plangate.py",
+      "notes/next-jobs.md source/plangate.py",
+      "def added_plans",
+      "",
+      1067
+     ],
+     [
+      15,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/next-jobs.md",
+      "def text_faults",
+      "",
+      1850
+     ],
+     [
+      16,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^## ",
+      "",
+      11869
+     ],
+     [
+      17,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/next-jobs.md",
+      "def sections\\|def block_faults\\|def is_plan_line",
+      "",
+      1535
+     ],
+     [
+      22,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "sed -n 1,30p source/plangate.py | cut -c1-200",
+      "",
+      1748
+     ],
+     [
+      24,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/plangate.py",
+      "added = lambda",
+      "",
+      459
+     ],
+     [
+      25,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n '/^def _is_final/,/^def cast_reach/p' source/toolhealth.py; git log --all",
+      "",
+      2727
+     ],
+     [
+      26,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "def is_final",
+      "",
+      1770
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "acting-talking-strip\\|talking-strip",
+      "",
+      150
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "notes/learn/acting-library/talkstrip.py notes/learn/acting-library/",
+      "animations\\|mp4\\|OUT",
+      "",
+      1364
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/talkstrip.py notes/learn/acting-library/README.md",
+      "strip",
+      "",
+      2120
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "notes/learn/acting-library/*.py",
+      "\\.mp4'",
+      "",
+      466
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "notes/learn/acting-library/talkstrip.py notes/learn/acting-library/gestures.py n",
+      "talking-strip.mp4\\|gestures.mp4\\|gestures-woman.mp4",
+      "",
+      391
+     ],
+     [
+      32,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "sed -n '/^def catalogue_reach/,/^def plangate_reach/p' source/toolhealth.py",
+      "",
+      1322
+     ],
+     [
+      33,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/coplifting_work.py",
+      "def unlisted",
+      "",
+      3233
+     ],
+     [
+      34,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/handover.py source/coplifting_work.py",
+      "stage_faults",
+      "",
+      2727
+     ],
+     [
+      35,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "def new_builds",
+      "",
+      2522
+     ],
+     [
+      36,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/coplifting.md",
+      "stage_faults\\|catalogue\\.",
+      "",
+      568
+     ],
+     [
+      37,
+      "other",
+      "shared:catalogue.py",
+      "source/*.py source/catalogue.py",
+      "stage_faults",
+      "",
+      564
+     ],
+     [
+      38,
+      "other",
+      "shared:kitfilm.py",
+      "source/handover*.py source/kitfilm.py source/handover*",
+      "CATALOGUE\\|import catalogue\\|catalogue\\b",
+      "",
+      678
+     ],
+     [
+      39,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "STOP:",
+      "",
+      889
+     ],
+     [
+      40,
+      "other",
+      "guides",
+      "guides/rule-history.md",
+      "7 Dec",
+      "",
+      849
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "notes/*.md notes/archive",
+      "keep only the film's-notes check\\|drop the other end checks\\|only the film's not",
+      "",
+      31
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "notes/logs/handover-end.log notes/*.md",
+      "7 Dec",
+      "",
+      31
+     ],
+     [
+      43,
+      "other",
+      "shared:handover.py",
+      "notes/logs/handover-end.log source/handover.py",
+      "^+",
+      "",
+      451
+     ],
+     [
+      44,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "^def _git",
+      "",
+      466
+     ],
+     [
+      45,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py notes/archive/ source/toolhealth.py",
+      "^import\\|^sys.path",
+      "",
+      135
+     ],
+     [
+      46,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py source/toolhealth.py",
+      "added_files\\|def added\\b",
+      "",
+      472
+     ],
+     [
+      47,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "coplifting",
+      "",
+      3984
+     ],
+     [
+      48,
+      "other",
+      "shared:coplifting_work.py",
+      "guides/kit-catalogue.md source/coplifting_work.py",
+      "^## ",
+      "",
+      1865
+     ],
+     [
+      49,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "sed -n 133,136p guides/kit-catalogue.md | cut -c1-300; sed -n 54p guides/kit-cat",
+      "",
+      1132
+     ],
+     [
+      51,
+      "other",
+      "shared:coplifting_work.py",
+      "source/coplifting_work.py guides/kit-catalogue.md",
+      "coplifting_work.py rehearse",
+      "",
+      1
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "notes/logs/*show*.log",
+      "Tell us about it",
+      "",
+      375
+     ],
+     [
+      53,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "git log --format=\"%h %cI %s\" --since=2026-12-14T17:40 --until=2026-12-14T19:00 -",
+      "",
+      3712
+     ],
+     [
+      59,
+      "other",
+      "shared:coplifting.py",
+      "source/coplifting.py",
+      "python3 -c \" import sys;sys.path.insert(0,'source');import page for s,w,x in pag",
+      "",
+      1831
+     ],
+     [
+      60,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "ear\\b\\|ear is gone\\|Tell us",
+      "",
+      1646
+     ],
+     [
+      76,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/kittests*.py",
+      "def tool_health_finder_head_bob",
+      "",
+      2703
+     ],
+     [
+      77,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/kittests_health.py source/people_parts.py",
+      "_health_rec",
+      "",
+      1439
+     ],
+     [
+      79,
+      "other",
+      "shared:kittests.py",
+      "notes/logs/coplifting-show.log story/coplifting-page-shared.md source/kittests.p",
+      "git checkout -- notes/logs/coplifting-show.log story/coplifting-page-shared.md &",
+      "",
+      649
+     ],
+     [
+      80,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/logs/*-show.log",
+      "page",
+      "",
+      514
+     ],
+     [
+      81,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/logs/*-show.log",
+      "for w in catalogue plangate tool_health body_check sendgate; do echo \"## $w\"; ti",
+      "",
+      548
+     ],
+     [
+      82,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/logs/*-show.log source/toolhealth.py",
+      ": working\\.",
+      "",
+      173
+     ],
+     [
+      83,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "fail\\|FAULT\\|\u2717\\|red",
+      "",
+      518
+     ],
+     [
+      84,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "python3 source/kitmarks.py mark rule_proofs_gate known \"rule proofs (other work)",
+      "",
+      74
+     ],
+     [
+      85,
+      "other",
+      "shared:ledger.py",
+      "notes/tool-health-fix-17dec.md source/ledger.py",
+      "cat >> notes/tool-health-fix-17dec.md <<'EOF' ## DONE (17 Dec, process chat Wb1i",
+      "",
+      102
+     ],
+     [
+      86,
+      "other",
+      "film notes",
+      "notes/tool-health-fix-17dec.md",
+      "sed -i 's/process chat Wb1iBEsj... this chat;/process chat hxSapdkLP6guLgc4;/' n",
+      "",
+      856
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "git merge -q --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -3; git",
+      "",
+      135
+     ],
+     [
+      88,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      ": working\\.",
+      "",
+      434
+     ],
+     [
+      89,
+      "other",
+      "film notes",
+      "notes/learn/acting-library/*.py notes/learn/acting-library/README.md source/*.py",
+      "startle-retimed\\|acting-.*\\.mp4",
+      "",
+      303
+     ],
+     [
+      91,
+      "film",
+      "after show",
+      "notes/tool-health-fix-17dec.md story/vetoed-people.txt",
+      "cat >> notes/tool-health-fix-17dec.md <<'EOF' - After merging (09:48): a second ",
+      "",
+      88
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
