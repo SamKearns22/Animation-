@@ -457,23 +457,101 @@ def trump_pose(t, sp, walking):
             V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
             V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
             j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
-    elif T['in2'] <= t < T['matchbox']:                                  # the kerosene
-        if t < T['pour']:
-            V.arm_to(j, 'R', (150, 360, 120), 'down', 'fist')
-            j['props'] = [VP.bottle(0.0, f / PROP_K['bottle'], REC)]
-        else:
-            V.arm_to(j, 'R', (40, 250, 330), 'out', 'fist')
-            tilt = -115.0 * _ease((t - T['pour']) / 0.4)         # tipped towards the bill (our right)
-            j['props'] = [VP.bottle(tilt, f / PROP_K['bottle'], REC)]
-            fwd = True
-    elif T['matchbox'] <= t < T['fire']:                                 # the matchbox and the match
-        V.arm_to(j, 'L', (-170, 200, 200), 'down', 'fist')          # chest high, apart: box in one hand, match in
-        V.arm_to(j, 'R', (120, 170, 240), 'down', 'fist')         # the other, both clear of his face
-        j['props'] = [VP.matchbox(f / PROP_K['match']), VP.match(t >= T['strike'], f / PROP_K['match'], t)]
-        fwd = True
+    elif T['in2'] <= t < T['fire'] + 0.6:                                # the kerosene, then the match
+        j, fwd = _fuel_and_match(t, j, f)
+        return j, fwd
     j['grip'] = {sd for sd in ('L', 'R') if j['props'] and j.get('hand', {}).get(sd) == 'fist'
                  and (sd == 'R' or T['in1'] <= t < T['drop_axe'] or T['matchbox'] <= t < T['fire'])}
     return j, fwd
+
+
+# The kerosene and the match by numbers (rule 102; his units, x+ OUR RIGHT, y down from the neck, z forward; desk top
+# y 468, front edge z 550). Every hand key and prop change is a row here; the props follow the hands.
+CARRY_BOTTLE = (150, 360, 120)                    # walking in, the bottle low at his side (board 2)
+POUR = (40, 250, 330)                             # arm out over the bill, the bottle tipped (board 2)
+STOW = (160, 540, 40)                             # set down out of sight behind the desk (below its top)
+HAND_REST = (176, 444, 20)                        # V.standing's hand, where the move ends
+POCKET = (-120, 400, 60)                          # his left hand at the jacket pocket: the matchbox comes out
+BOX_UP = (-170, 200, 200)                         # chest high, apart (board 2)
+AT_BOX = (-140, 196, 212)                         # the match taken from / struck on the box's strip
+MATCH_UP = (120, 170, 240)                        # the lit match held up, clear of his face (board 2)
+OVER_BILL = (40, 270, 330)                        # held out over the wet bill, then let go
+L_REST = (-176, 444, 20)
+DROP_FALL = 0.3                                   # s: the match falls 0.42 m from his hand to the desk top
+
+
+def _fuel_keys():
+    pr, mb, st, fi = T['pour'], T['matchbox'], T['strike'], T['fire']
+    R = [(T['mark2'], CARRY_BOTTLE, 'down', 'fist'), (pr, POUR, 'out', 'fist'), (mb - 0.35, POUR, 'out', 'fist'),
+         (mb - 0.05, STOW, 'down', 'fist'), (mb + 0.3, AT_BOX, 'down', 'fist'), (st - 0.12, AT_BOX, 'down', 'fist'),
+         (st + 0.08, MATCH_UP, 'down', 'fist'), (fi - DROP_FALL - 0.3, MATCH_UP, 'down', 'fist'),
+         (fi - DROP_FALL, OVER_BILL, 'out', 'fist'), (fi + 0.6, HAND_REST, 'down', 'fist')]
+    L = [(mb - 0.4, L_REST, 'down', 'fist'), (mb - 0.1, POCKET, 'down', 'fist'), (mb + 0.25, BOX_UP, 'down', 'fist'),
+         (fi, BOX_UP, 'down', 'fist'), (fi + 0.6, L_REST, 'down', 'fist')]
+    return R, L
+
+
+def _fuel_and_match(t, j, f):
+    """(joints, forward) from T['in2'] to T['fire'] + 0.6: walks in with the bottle; arm out and the bottle tipped
+    (0.4 s) over the bill; poured until 0.6 s before the matchbox, righted, and set down behind the desk; the left hand
+    takes the matchbox from his pocket; the right takes a match from it, strikes it across the strip on the beat
+    T['strike'] (lit from then), holds it up, reaches it out over the bill and lets go DROP_FALL before T['fire'],
+    when it lands; then both hands down. Eyes on the aide throughout (trump_sp)."""
+    pr, mb, st, fi = T['pour'], T['matchbox'], T['strike'], T['fire']
+    walking = t < T['mark2']
+    R, L = _fuel_keys()
+    if not walking:
+        _put_track(j, 'R', t, R)
+    else:
+        V.arm_to(j, 'R', CARRY_BOTTLE, 'down', 'fist')
+    if t >= mb - 0.4:
+        _put_track(j, 'L', t, L)
+    fb, fm = f / PROP_K['bottle'], f / PROP_K['match']
+    props, grip = [], set()
+    if t < mb - 0.05:                                  # the bottle (hidden behind the desk as it is set down)
+        tilt = -115.0 * _ease((t - pr) / 0.4) * (1 - _ease((t - (mb - 0.6)) / 0.25)) if t >= pr else 0.0
+        props.append(VP.bottle(tilt, fb, REC))
+        grip.add('R')
+    if mb <= t < fi + 0.4:                             # the matchbox, in the left hand from the pocket
+        props.append(VP.matchbox(fm))
+        grip.add('L')
+    if mb + 0.3 <= t < fi - DROP_FALL:                 # the match, taken from the box, struck on the beat
+        props.append(VP.match(t >= st, fm, t))
+        grip.add('R')
+    j['props'], j['grip'] = props, grip
+    j['lean'] = 4.0 * (_ease((t - (pr - 0.4)) / 0.4) * (1 - _ease((t - (mb - 0.35)) / 0.3)) +
+                       _ease((t - (fi - DROP_FALL - 0.3)) / 0.3) * (1 - _ease((t - fi) / 0.5)))
+    fwd = (pr - 0.2 <= t < mb - 0.3) or (fi - DROP_FALL - 0.2 <= t < fi + 0.3)
+    return j, fwd
+
+
+def falling_match_item(t):
+    """The lit match let go over the bill: it drops from his hand to the desk top (under gravity, DROP_FALL s), and
+    lands where the fire starts (cause and effect)."""
+    f = CAST['trump'].get('height', 1.75) / 1.75
+    m = V.M_PER_UNIT * f
+    x0, z0 = MARKS['trump_stand']
+    hx, hy, hz = OVER_BILL
+    p0 = (x0 + hx * m, 928 * m - hy * m, z0 - hz * m)
+    u = min(DROP_FALL, t - (T['fire'] - DROP_FALL))
+    y = max(0.77, p0[1] - 0.5 * ((p0[1] - 0.77) * 2 / DROP_FALL ** 2) * u * u)
+    pos = (p0[0], y, p0[2])
+
+    def draw(im, c):
+        k = _scale(im)
+        (cx, cy), _ = c.project(pos)
+        (ex, _), _ = c.project((pos[0] + 0.1, pos[1], pos[2]))
+        ppm = abs(ex - cx) * 10.0 * k * PROP_K['match']
+        x, y0 = cx * k, cy * k
+        L = 0.05 * ppm
+        d = ImageDraw.Draw(im)
+        a = math.radians(70 * u / DROP_FALL)                         # tipping over as it falls
+        tip = (x + math.sin(a) * L, y0 - math.cos(a) * L)
+        d.line([(x, y0), tip], fill=INK, width=max(2, int(4 * k)))
+        d.line([(x, y0), tip], fill=VP.MATCH, width=max(1, int(2 * k)))
+        r = 0.014 * ppm
+        d.ellipse((tip[0] - r, tip[1] - 2.4 * r, tip[0] + r, tip[1] + 0.4 * r), fill=VP.FLAME, outline=INK)
+    return (pos[0], MS.DESK[1] - 0.04, draw)
 
 
 PROP_K = dict(gun=1.8, bottle=1.5, match=2.2)   # the small props drawn bigger than life so they read on a phone at
@@ -527,7 +605,7 @@ def trump_items(t, cm):
             lay.putalpha(Image.fromarray((mk & (A[..., 3] > 0)).astype('uint8') * 255))
             im.alpha_composite(lay)
         out.append((0.0, MS.DESK[1] - 0.03, arms))
-    if T['pour'] + 0.3 <= t < T['matchbox']:
+    if T['pour'] + 0.3 <= t < T['matchbox'] - 0.55:
         out.append((0.0, MS.DESK[1] - 0.06, stream))
     return out
 
@@ -595,17 +673,22 @@ def paper_item(t):
 
 
 def fire_item(t):
-    """The desk top burning (MidTerminal's flat flames, standing on the desk's top front edge), growing in 0.6 s."""
-    grow = _ease((t - T['fire']) / 0.6)
+    """The desk top burning (MidTerminal's flat flames on the desk's top front edge): it catches where the match
+    landed (on the wet bill) and runs out along the kerosene to the whole top in 1.2 s, the flames rising as it goes."""
+    g = _ease((t - T['fire']) / 1.2)
+    f = CAST['trump'].get('height', 1.75) / 1.75
+    mx = MARKS['trump_stand'][0] + OVER_BILL[0] * V.M_PER_UNIT * f      # where the match landed
 
     def draw(im, c):
         k = _scale(im)
-        (xl, yl), _ = c.project((-0.85, 0.76, DESK_FRONT + 0.15))
-        (xr, yr), _ = c.project((0.85, 0.76, DESK_FRONT + 0.15))
+        cxw = mx + (0.0 - mx) * g
+        half = 0.08 + (0.85 - 0.08) * g
+        (xl, yl), _ = c.project((cxw - half, 0.76, DESK_FRONT + 0.15))
+        (xr, yr), _ = c.project((cxw + half, 0.76, DESK_FRONT + 0.15))
         (_, yt), _ = c.project((0.0, 0.76 + 0.5, DESK_FRONT + 0.15))
         lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
-        MV.flames(ImageDraw.Draw(lay), (xl + xr) / 2 * k, (yl + yr) / 2 * k, (xr - xl) * k, (yl - yt) * k * grow,
-                  t, 11, n=9, lw=3.0 * k)
+        MV.flames(ImageDraw.Draw(lay), (xl + xr) / 2 * k, (yl + yr) / 2 * k, (xr - xl) * k,
+                  (yl - yt) * k * (0.3 + 0.7 * g), t, 11, n=max(2, int(round(9 * (0.25 + 0.75 * g)))), lw=3.0 * k)
         im.alpha_composite(lay)
     return (0.0, DESK_FRONT - 0.05, draw)
 
@@ -653,6 +736,8 @@ def people_at(t):
             out.append(paper_item(t))
         if T['toss'] <= t < T['toss'] + 0.6:
             out.append(flying_gun_item(t))
+        if T['fire'] - DROP_FALL <= t < T['fire'] + 0.15:
+            out.append(falling_match_item(t))
         if t >= T['fire']:
             out.append(fire_item(t))
     return out
