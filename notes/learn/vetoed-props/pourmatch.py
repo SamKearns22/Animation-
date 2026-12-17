@@ -55,7 +55,8 @@ TOP = 0.766                         # the desk top's surface as the film draws o
 DESK_X, DESK_Z = (-0.95, 0.95), (2.515, 3.485)
 DESK_TOP = ((-0.95, 0.72, 2.515), (0.95, 0.76, 3.485))
 DESK_BODY = ((-0.915, 0.0, 2.545), (0.915, 0.72, 3.455))
-FLOW_AT = 95.0                      # degrees tipped: kerosene runs once the mouth is below the level
+FLOW_AT = 115.0                     # degrees tipped: a half-full bottle runs once its mouth is below the level
+#   (95 let it run while the bottle still turned: the early drops hung above the later, a curl, critique r1-r2)
 EXIT = 0.55                         # m/s out of the mouth
 SPREAD = 0.7                        # m/s: the flame front across the wet
 CELL = 0.06                         # m: fire cells
@@ -169,8 +170,9 @@ def unscreen(H, dX, dY):
 # ('desk', world point) for a palm braced on the top; tilt = the bottle's screen tilt (degrees, + = mouth to our
 # right); lean = degrees forward. The plan file (written by `plan`) sets the numbers the tries chose.
 DEFAULT = dict(pour_a=(0.40, 0.98, 2.70), pour_b=(0.0, 0.98, 2.76), lean=24.0, tilt=118.0,
-               brace=(-0.36, TOP, 3.22), box=(-0.10, 1.12, 3.16), hold=(0.30, 1.28, 3.24),
+               brace=(-0.36, TOP, 3.22), box=(-0.10, 1.12, 3.16), hold=(0.16, 1.30, 3.08),
                drop=(0.05, 0.96, 2.80), drop_lean=20.0, poles='lvl')
+# hold: the lit match held up before his chest (x 0.30 put his arm straight out sideways: 18 Dec look)
 CARRY = (150, 360, 120)             # board 2's key pose: the bottle carried in at the waist (vetoed.trump_pose)
 POCKET = (-150, 430, 40)            # his left jacket pocket (kit L: screen right), where the matchbox lives
 SIDE_R = (150, 440, 70)             # his right hand low at his side, behind the desk: the bottle let go here
@@ -187,7 +189,7 @@ def _plan_file():
 
 
 def P():
-    return dict(DEFAULT, **_plan_file(), **OVERRIDE)
+    return {**DEFAULT, **_plan_file(), **OVERRIDE}      # (dict(**a, **b) refused a key in both)
 
 
 def set_try(d):
@@ -199,7 +201,9 @@ def set_try(d):
 
 
 def drop_fall():
-    return math.sqrt(2 * max(0.01, P()['drop'][1] - TOP) / G)
+    """The lit head's fall (the hand is still at the let-go: the ease ends at rest): from the head, a match's
+    length above the fist as match_prop draws it, to the desk top."""
+    return math.sqrt(2 * max(0.01, P()['drop'][1] + MATCH_L * _k('match') - TOP) / G)
 
 
 def times():
@@ -227,11 +231,11 @@ def keys():
     struck = tuple(BX + (0.20, 0.05, -0.02))            # the stroke carries it away to our right
     return [
         (k['m'], 0.0, ('k', CARRY), ('rest',), 0.0, 'bottle', None),
-        (k['p'], p['lean'], ('w', p['pour_a']), ('desk', p['brace']), 40.0, 'bottle', None),
+        (k['p'], p['lean'], ('w', p['pour_a']), ('desk', p['brace']), math.copysign(40.0, p['tilt']), 'bottle', None),
         (k['full'], p['lean'], ('w', p['pour_a']), ('desk', p['brace']), p['tilt'], 'bottle', None),
         (k['sweep'], p['lean'], ('w', p['pour_b']), ('desk', p['brace']), p['tilt'], 'bottle', None),
-        (k['up'], p['lean'] * 0.6, ('w', tuple(np.add(p['pour_b'], (0, 0.05, 0.04)))), ('desk', p['brace']), 15.0,
-         'bottle', None),
+        (k['up'], p['lean'] * 0.6, ('w', tuple(np.add(p['pour_b'], (0, -0.08, 0.04)))), ('desk', p['brace']),
+         math.copysign(15.0, p['tilt']), 'bottle', None),
         (k['low'], 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, 'bottle', None),
         (k['let'], 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, None, 'box'),
         (k['b'] + 0.05, 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, None, 'box'),
@@ -258,9 +262,23 @@ def _at(t):
     return 0.0, ks[-1], ks[-1]
 
 
+def _lean_u(t, a, b):
+    """The body's share of a lean change: bending over LEADS the hands (he leans, then the hand reaches the desk) and
+    straightening LAGS them (the hand leaves the desk, then he stands up): a hand on a far key while the body is
+    still upright stretched the arm past its length (scan, 18 Dec: 0.97-1.00 between keys)."""
+    raw = (t - a[0]) / max(1e-6, b[0] - a[0]) if b[0] > a[0] else 0.0
+    on_a = {a[2][0], a[3][0]} & {'desk'}
+    on_b = {b[2][0], b[3][0]} & {'desk'}
+    if b[1] > a[1] and on_b and not on_a:
+        return ease(raw / 0.6)
+    if b[1] < a[1] and on_a and not on_b:
+        return ease((raw - 0.4) / 0.6)
+    return ease(raw)
+
+
 def lean_at(t):
     u, a, b = _at(t)
-    return a[1] + (b[1] - a[1]) * u
+    return a[1] + (b[1] - a[1]) * _lean_u(t, a, b)
 
 
 def tilt_at(t):
@@ -300,14 +318,19 @@ def _pole(j, side, q, key):
 def hands(j, t):
     """Puts both arms on their keys at t (the body's lean set first). Returns {side: (target, kind)}."""
     u, a, b = _at(t)
-    j['lean'] = a[1] + (b[1] - a[1]) * u
+    j['lean'] = lean_at(t)
     rest = V.standing(sp())
     out = {}
     for side, i in (('R', 2), ('L', 3)):
         qa, qb = _tgt(j, a[i], side, rest), _tgt(j, b[i], side, rest)
         q = qa + (qb - qa) * u
-        pa, pb = _pole(j, side, qa, a[i]), _pole(j, side, qb, b[i])
-        pole = pa + (pb - pa) * u
+        if a[i][0] in ('w', 'desk') or b[i][0] in ('w', 'desk'):
+            wk = [kk for kk in ((b[i], a[i]) if u >= 0.5 else (a[i], b[i])) if kk[0] in ('w', 'desk')][0]
+            pole = _pole(j, side, q, wk)   # worked out where the hand IS: two blended
+            #                                     elbows swung inside his belly between keys (scan, 18 Dec)
+        else:
+            pa, pb = _pole(j, side, qa, a[i]), _pole(j, side, qb, b[i])
+            pole = pa + (pb - pa) * u
         shape = 'palm' if (b if u >= 0.5 else a)[i][0] == 'desk' else 'fist'
         V.arm_to(j, side, tuple(q), tuple(pole / (np.linalg.norm(pole) or 1)), shape)
         out[side] = (tuple(q), shape)
@@ -319,11 +342,44 @@ def hands(j, t):
 PLASTIC, LABEL, LABEL_D, FUEL = (236, 240, 242), (246, 206, 60), (40, 36, 30), (226, 168, 60)
 BOX, STRIP, MATCH, MATCH_HEAD, BURNT = (66, 104, 170), (120, 74, 50), (232, 208, 160), (196, 40, 36), (52, 34, 26)
 FLAME, FLAME_IN = (238, 120, 30), (252, 214, 80)
+FLAME_M = 0.045                     # m: a match flame, 1.5x the 0.03 first drawn (a dot at phone size: critique r1)
 REC = {}
 
 
 def _k(name):
     return film().PROP_K[name]
+
+
+def bottle_shapes(p, Q, a, ink=None):
+    """The open kerosene bottle's shapes (metres from the fist, Q -> the pen's points), for the held and the falling
+    bottle alike."""
+    from ed import INK
+    ink = ink or INK
+    w, h = BOTTLE_HW, 0.26
+    p.poly([Q(-w, -0.1), Q(w, -0.1), Q(w, h - 0.17), Q(0.018, h - 0.09), Q(0.018, h - 0.03),
+            Q(-0.018, h - 0.03), Q(-0.018, h - 0.09), Q(-w, h - 0.17)], PLASTIC, ink, 2.0)
+    level = min(h - 0.12, 0.1 + 0.04 * math.cos(a))
+    p.poly([Q(-w + 0.004, -0.096), Q(w - 0.004, -0.096), Q(w - 0.004, level), Q(-w + 0.004, level)], FUEL,
+           None, 0)
+    p.poly([Q(-w, -0.04), Q(w, -0.04), Q(w, 0.06), Q(-w, 0.06)], LABEL, ink, 1.6)
+    p.poly([Q(-0.012, -0.03), Q(0.014, -0.03), Q(0.016, 0.0), Q(0.0, 0.045), Q(-0.006, 0.012), Q(-0.016, 0.0)],
+           LABEL_D, None, 0)
+    p.line([Q(-0.018, h - 0.03), Q(0.018, h - 0.03)], ink, 2.0)          # the open rim
+
+
+class FramePen:
+    """A pen on frame pixels (1080 wide units, scaled to the frame) for items drawn outside the kit."""
+    def __init__(self, d, kk):
+        self.d, self.k = d, kk
+
+    def poly(self, pts, col, line=None, lw=0):
+        q = [(x * self.k, y * self.k) for x, y in pts]
+        self.d.polygon(q, fill=col + (255,))
+        if line:
+            self.d.line(q + [q[0]], fill=line + (255,), width=max(1, int(lw * self.k)))
+
+    def line(self, pts, col, lw):
+        self.d.line([(x * self.k, y * self.k) for x, y in pts], fill=col + (255,), width=max(1, int(lw * self.k)))
 
 
 def bottle_prop(tilt):
@@ -339,17 +395,8 @@ def bottle_prop(tilt):
         up = (-math.sin(a), -math.cos(a))
         rt = (-up[1], up[0])
         Q = lambda x, y: (c[0] + (rt[0] * x + up[0] * y) * u, c[1] + (rt[1] * x + up[1] * y) * u)   # noqa: E731
-        w, h = BOTTLE_HW, 0.26
-        p.poly([Q(-w, -0.1), Q(w, -0.1), Q(w, h - 0.17), Q(0.018, h - 0.09), Q(0.018, h - 0.03),
-                Q(-0.018, h - 0.03), Q(-0.018, h - 0.09), Q(-w, h - 0.17)], PLASTIC, INK, 2.0)
-        level = min(h - 0.12, 0.1 + 0.04 * math.cos(a))
-        p.poly([Q(-w + 0.004, -0.096), Q(w - 0.004, -0.096), Q(w - 0.004, level), Q(-w + 0.004, level)], FUEL,
-               None, 0)
-        p.poly([Q(-w, -0.04), Q(w, -0.04), Q(w, 0.06), Q(-w, 0.06)], LABEL, INK, 1.6)
-        p.poly([Q(-0.012, -0.03), Q(0.014, -0.03), Q(0.016, 0.0), Q(0.0, 0.045), Q(-0.006, 0.012), Q(-0.016, 0.0)],
-               LABEL_D, None, 0)
-        p.line([Q(-0.018, h - 0.03), Q(0.018, h - 0.03)], INK, 2.0)          # the open rim
-        mx, my = Q(0.0, h - 0.03)
+        bottle_shapes(p, Q, a)
+        mx, my = Q(0.0, 0.26 - 0.03)
         REC['mouth'] = tuple(v / B.SS for v in p.cam.P(mx, my))
         REC['fist'] = tuple(v / B.SS for v in p.cam.P(*c))
     draw.held = True
@@ -365,10 +412,13 @@ def box_prop():
         u = 1.0 / (V.M_PER_UNIT * height() / 1.75 / _k('match'))
         c, _, _ = PC._one_hand(j2, 'L')
         w, h = 0.055 * u, 0.036 * u
+        sw = 0.016 * u                                  # the strip, wide enough to read (critique r1)
         x0 = c[0] - w * 0.6 if mirrored() else c[0] - w * 0.4
         p.poly([(x0, c[1] - h), (x0 + w, c[1] - h), (x0 + w, c[1]), (x0, c[1])], BOX, INK, 1.8)
-        sx = x0 if mirrored() else x0 + w - 0.008 * u
-        p.poly([(sx, c[1] - h), (sx + 0.008 * u, c[1] - h), (sx + 0.008 * u, c[1]), (sx, c[1])], STRIP, INK, 1.4)
+        p.poly([(x0 + w * 0.15, c[1] - h * 0.7), (x0 + w * 0.7, c[1] - h * 0.7), (x0 + w * 0.7, c[1] - h * 0.3),
+                (x0 + w * 0.15, c[1] - h * 0.3)], (236, 226, 200), None, 0)               # the label
+        sx = x0 if mirrored() else x0 + w - sw
+        p.poly([(sx, c[1] - h), (sx + sw, c[1] - h), (sx + sw, c[1]), (sx, c[1])], STRIP, INK, 1.4)
     draw.held = True
     return draw
 
@@ -409,7 +459,7 @@ def match_prop(t):
         p.line([c, head], MATCH, 2.2)
         p.ell(head[0], head[1], 0.005 * u, 0.007 * u, MATCH_HEAD if st == 'unlit' else BURNT, INK, 1.2)
         if st != 'unlit':
-            flame(p, head, 0.03 * u * (1.0 + 0.9 * fl), t)
+            flame(p, head, FLAME_M * u * (1.0 + 0.35 * fl), t)   # the flare: brief, not a torch
         if st == 'flare':
             rng = np.random.default_rng(int(t * 48))
             for _ in range(5):
@@ -485,12 +535,15 @@ def pour_drops(dt=1.0 / 120):
     out = []
     te = k['p']
     while te < k['let']:
-        if abs(tilt_at(te)) >= FLOW_AT:
+        rising = abs(tilt_at(te + 0.02)) < abs(tilt_at(te)) - 0.4      # tipping back faster than 20 deg/s
+        if abs(tilt_at(te)) >= FLOW_AT and not rising:
             M, ax = mouth_world(te)
-            M2, _ = mouth_world(te + 0.02)
-            if M is not None and M2 is not None:
+            H, H2 = world_hand(te, 'R'), world_hand(te + 0.02, 'R')
+            if M is not None and H is not None and H2 is not None:
                 flow = min(1.0, (abs(tilt_at(te)) - FLOW_AT) / 15 + 0.3)
-                v = ax * EXIT * flow + (M2 - M) / 0.02
+                # the liquid is not spun with the glass: it leaves along the neck with the HAND's speed, and stops
+                # once he tips the bottle back (the mouth swinging up threw drops 0.6 m up and off: 18 Dec look)
+                v = ax * EXIT * flow + (H2 - H) / 0.02
                 A, Bq, Cq = -0.5 * G, v[1], M[1] - TOP
                 s = (-Bq - math.sqrt(max(0.0, Bq * Bq - 4 * A * Cq))) / (2 * A)
                 land = M + v * s + np.array((0, -0.5 * G * s * s, 0))
@@ -526,12 +579,16 @@ def wet_on_bill(t):
 def draw_wet(im, c, t, where='desk'):
     """The patch: dark wet wood on the top; on the bill, a grey soak (drawn after the bill)."""
     F = film()
-    col = (78, 44, 22) if where == 'desk' else (196, 192, 176)
-    for x, z, r in wet_disks(t):
-        if r < 0.003 or (where == 'paper') != on_bill(x, z):
-            continue
-        F.MS.poly(im, c, [(x + r * math.cos(v), 0.7615 if where == 'desk' else 0.7668, z + r * math.sin(v))
+    col = (46, 24, 10) if where == 'desk' else (168, 160, 136)
+    sheen = (150, 112, 70) if where == 'desk' else (226, 224, 214)
+    disks = [d for d in wet_disks(t) if d[2] >= 0.003 and (where == 'paper') == on_bill(d[0], d[1])]
+    y = 0.7615 if where == 'desk' else 0.7668
+    for x, z, r in disks:                              # darker than before: the patch must read (critique r1)
+        F.MS.poly(im, c, [(x + r * math.cos(v), y, z + r * math.sin(v))
                           for v in np.linspace(0, 2 * math.pi, 10)[:-1]], col, None, 0)
+    for x, z, r in disks[::5]:                         # a wet shine: small light glints on the patch
+        F.MS.poly(im, c, [(x - 0.3 * r + 0.35 * r * math.cos(v), y + 0.0002, z - 0.2 * r + 0.12 * r * math.sin(v))
+                          for v in np.linspace(0, 2 * math.pi, 8)[:-1]], sheen, None, 0)
 
 
 def stream_item(t):
@@ -563,7 +620,7 @@ def stream_item(t):
             if len(run) < 2:
                 continue
             q = [tuple(v * k for v in c.project(tuple(w))[0]) for w in reversed(run)]
-            wd = max(3, int(0.016 * c.project(tuple(run[0]))[1] * k))
+            wd = max(4, int(0.026 * c.project(tuple(run[0]))[1] * k))   # 1.5x life like the bottle: reads at phone size (critique r1)
             d.line(q, fill=INK + (255,), width=wd + int(3 * k), joint='curve')
             d.line(q, fill=FUEL + (255,), width=wd, joint='curve')
     zz = float(np.mean([w[2] for _, w in flying])) if flying else 2.8
@@ -572,39 +629,38 @@ def stream_item(t):
 
 # ---------------------------------------------------------------------------------------------- bottle and match falling
 def bottle_fall_item(t):
-    """Let go at his side (k['let']), the bottle drops straight down behind the desk (the desk hides it at once)."""
+    """Let go low at his right side (k['let']), the bottle drops straight down behind the desk: drawn as held (its
+    look and its 1.5x size), and only where the desk does not hide it (above the desk top's far edge on screen)."""
     k = times()
-    F = film()
-    j = V.standing(sp())
-    V.arm_to(j, 'R', SIDE_R, 'down', 'fist')
     x, z = spot()
-    # where the kit draws that fist: the same screen point as this world point at his own depth plus its reach
-    W0 = np.array((x + 0.24, 0.88, z - 0.12))
+    W0 = np.array((x + 0.24, 0.88, z + 0.06))            # at his hip, just behind the desk's far edge (z 3.485)
     a = t - k['let']
     W = W0 + np.array((0, -0.5 * G * a * a, 0))
     s = place(x, z)[2]
 
     def draw(im, c):
-        import burnham as B
-        from ed import INK
         kk = im.size[0] / 1080.0
         (X, Y), _ = c.project(tuple(W))
+        (_, Yb), _ = c.project((float(W[0]), TOP, DESK_Z[1]))
         u = s / (V.M_PER_UNIT * height() / 1.75) * _k('bottle')
-        w, h = BOTTLE_HW * u, 0.36 * u
-        d = ImageDraw.Draw(im)
-        d.rectangle(((X - w) * kk, (Y - h * 0.7) * kk, (X + w) * kk, (Y + h * 0.3) * kk), fill=PLASTIC + (255,),
-                    outline=INK + (255,), width=int(2 * kk))
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        Q = lambda x_, y_: (X + x_ * u, Y - y_ * u)        # noqa: E731
+        bottle_shapes(FramePen(ImageDraw.Draw(lay), kk), Q, 0.0)
+        cut = np.asarray(lay).copy()
+        cut[int(Yb * kk):, :, 3] = 0                        # the desk hides it below its far edge
+        im.alpha_composite(Image.fromarray(cut))
     return (W[0], W[2], draw)
 
 
 def match_fall():
     """(release point, velocity, landing time, landing point) of the dropped match: let go with the hand's speed."""
     k = times()
-    H, H2 = world_hand(k['rel'] - 0.02, 'R'), world_hand(k['rel'], 'R')
+    H, H2 = world_hand(k['rel'] - 0.002, 'R'), world_hand(k['rel'], 'R')
     if H2 is None:
         return None
-    head = H2 + np.array((0, MATCH_L * _k('match') * 0.5, 0))
-    v = (H2 - H) / 0.02 if H is not None else np.zeros(3)
+    head = H2 + np.array((0, MATCH_L * _k('match'), 0))     # the head as drawn: straight up from the fist
+    v = (H2 - H) / 0.002 if H is not None else np.zeros(3)  # the hand's speed AT the let-go (a 0.02 s step read
+    #                                                         0.3 m/s off the ease's tail and threw it 8 cm)
     A, Bq, Cq = -0.5 * G, v[1], head[1] - TOP
     s = (-Bq - math.sqrt(max(0.0, Bq * Bq - 4 * A * Cq))) / (2 * A)
     land = head + v * s + np.array((0, -0.5 * G * s * s, 0))
@@ -619,7 +675,9 @@ def match_fall_item(t):
     head, v, tl, land = mf
     a = min(t, tl) - k['rel']
     W = head + v * a + np.array((0, -0.5 * G * a * a, 0)) if t < tl else land
-    spin = -1.4 * a if t < tl else -1.4 * (tl - k['rel'])
+    th = math.radians(90.0 * min(1.0, a / max(1e-3, tl - k['rel'])))    # head-up as held -> lying flat on landing
+    lie = np.array((-0.94, 0.0, 0.34))                    # the way it falls over (across the desk)
+    tail = W + MATCH_L * _k('match') * (np.array((0, -math.cos(th), 0)) + lie * math.sin(th))
     s = place(*spot())[2]
 
     class Pen:                                           # the flame drawn with frame px (vetoed's flame shapes)
@@ -637,13 +695,12 @@ def match_fall_item(t):
         kk = im.size[0] / 1080.0
         (X, Y), _ = c.project(tuple(W))
         u = s / (V.M_PER_UNIT * height() / 1.75) * _k('match')
-        L = MATCH_L * u
-        e = (X + L * math.sin(spin), Y + L * math.cos(spin))
+        e, _ = c.project(tuple(tail))
         d = ImageDraw.Draw(im)
         d.line([(X * kk, Y * kk), (e[0] * kk, e[1] * kk)], fill=INK + (255,), width=int(4 * kk))
         d.line([(X * kk, Y * kk), (e[0] * kk, e[1] * kk)], fill=MATCH + (255,), width=int(2.2 * kk))
         if t < tl + 0.3:
-            flame(Pen(d, kk), (X, Y), 0.03 * u, t, seed=3)
+            flame(Pen(d, kk), (X, Y), FLAME_M * u, t, seed=3)
     return (W[0], W[2] - 0.02, draw)
 
 
@@ -784,7 +841,8 @@ def faults(t, j=None):
             continue
         L = V.F.UPPER * 0.98 + V.F.FORE * 0.98 + V.F.HAND.get(j['hand'].get(side, 'fist'), 14)
         r = math.dist(j['sh' + side], q) / L
-        if r > REACH_MAX:
+        down = (q[1] - j['sh' + side][1]) / (math.dist(j['sh' + side], q) or 1)
+        if r > REACH_MAX and down < 0.9:                   # a hanging arm is straight (his rest pose: 0.99)
             out.append(f'REACH his {side} arm stretched to {r:.2f} of its length')
     body = body_solids(j)
     desk = desk_solids()
@@ -821,6 +879,16 @@ def faults(t, j=None):
                 lim = TOUCH + (0.03 if j['hand'].get(side) == 'palm' and limb.startswith('hand') else 0.0)
                 if o > lim:
                     out.append(f'THROUGH his {limb} into the desk {d.part} by {o * 100:.0f} cm')
+    for side in 'LR':                                       # the elbow itself never inside his body (the upper
+        if 'arm' + side not in by:                          # arm may lie along his side, so it is not tested)
+            continue
+        el = np.asarray(by['arm' + side].b, float)
+        for s in body:
+            if s.part == 'body':
+                dd, _ = _pt_seg2(el, np.asarray(s.a, float), np.asarray(s.b, float))
+                if s.r - dd > TOUCH:
+                    out.append(f'THROUGH his {side} elbow into his own body by {(s.r - dd) * 100:.0f} cm')
+                    break
     for s in body:
         if s.part in ('head', 'body'):
             for d in desk:
@@ -906,8 +974,9 @@ def scan(log=print):
 
 
 # ---------------------------------------------------------------------------------------------- 2 the tries, 4 plan
-POUR_TRIES = dict(y=(0.95, 1.02, 1.10), lean=(16.0, 20.0, 24.0, 28.0), tilt=(110.0, 120.0, 130.0),
-                  ax=(0.36, 0.42), az=(2.66, 2.72, 2.78), bx=(-0.06, 0.04, 0.14))
+POUR_TRIES = dict(y=(1.02, 1.10, 1.18), lean=(16.0, 20.0, 24.0, 28.0),
+                  tilt=(110.0, 120.0, 130.0, -110.0, -120.0, -130.0),     # - : the mouth to our right (critique r1)
+                  ax=(0.36, 0.42, 0.50), az=(2.66, 2.72, 2.78), bx=(-0.30, -0.18, -0.06, 0.04))
 
 
 def pour_try(g):
@@ -920,7 +989,8 @@ def judge_pour(g, _spot):
     set_try(pour_try(g))
     k = times()
     bad = []
-    for t in (k['full'], (k['full'] + k['sweep']) / 2, k['sweep'], k['up']):
+    for t in (k['full'], (k['full'] + k['sweep']) / 2, k['sweep'], (k['sweep'] + k['up']) / 2,
+              k['up'] - 0.06, k['up']):        # the tip back too (a high pour swung the bottle over his face)
         bad += faults(t)
     bad += [f for f in physics_faults() if 'match' not in f]
     if bad:
@@ -928,18 +998,36 @@ def judge_pour(g, _spot):
     drops = pour_drops()
     on = sum(on_bill(d[4][0], d[4][2]) for d in drops) / len(drops)
     xs = [d[4][0] for d in drops]
-    return 'ok', round(on + (max(xs) - min(xs)) - g[1] / 100.0, 3)       # more on the bill, wider, less bent
+    vx = [d[2][0] for d in drops if abs(d[2][0]) > 0.05]
+    hook = min(sum(v > 0 for v in vx), sum(v < 0 for v in vx)) / max(1, len(vx))   # drops thrown both ways: the
+    #   stream bends back on itself (a hook that read as a saw, critique r1 and r2): the neck must lead the sweep
+    return 'ok', round(on + 1.5 * (max(xs) - min(xs)) - g[1] / 100.0 + 2 * (g[0] - 1.0) - 3 * hook, 3)   # on the bill, wider, less
+    #  bent, and the mouth well above the desk (a 13 cm stream did not read at phone size: critique r1)
 
 
 def drop_tries():
     """Where the lit match is let go: over the wet (each 6 cm cell's middle), at two heights, three leans."""
-    pts = [(round(d[4][0], 3), round(d[4][2], 3)) for d in pour_drops()[::8]]
-    return [(x, y, z, ln) for x, z in pts for y in (0.94, 1.02) for ln in (8.0, 14.0, 20.0)]
+    pts = [(round(d[4][0], 3), round(d[4][2], 3)) for d in pour_drops()[::8] if 0.0 <= d[4][0] <= 0.3]
+    return [(x, y, z, ln) for x, z in pts for y in (1.02, 1.07, 1.12) for ln in (14.0, 19.0, 24.0)]
+
+
+def aim_drop(base, x, y, z, ln):
+    """The fist's let-go point whose falling HEAD lands on (x, z) (the try names where it lands, not the fist)."""
+    d = [x, y, z]
+    for _ in range(3):
+        set_try(dict(base or {}, drop=tuple(d), drop_lean=ln))
+        mf = match_fall()
+        if mf is None:
+            break
+        d[0] += x - mf[3][0]
+        d[2] += z - mf[3][2]
+    set_try(dict(base or {}, drop=tuple(round(v, 4) for v in d), drop_lean=ln))
+    return tuple(round(v, 4) for v in d)
 
 
 def judge_drop(g, _spot, base=None):
     x, y, z, ln = g
-    set_try(dict(base or {}, drop=(x, y, z), drop_lean=ln))
+    aim_drop(base, x, y, z, ln)
     k = times()
     bad = []
     for t in (k['held'] + 0.1, k['rel'] - 0.08, k['rel'] - 0.01):
@@ -949,6 +1037,22 @@ def judge_drop(g, _spot, base=None):
         return '; '.join(sorted(set(bad)))[:300], 0.0
     mf = match_fall()
     return 'ok', round(-math.dist((mf[3][0], mf[3][2]), film().PAPER[:2]) - ln / 100.0, 3)
+
+
+BOX_TRIES = dict(x=(-0.14, -0.08, -0.02), y=(1.14, 1.20, 1.26), z=(2.96, 3.04, 3.12))
+
+
+def judge_box(g, _spot, base=None):
+    """Where the left hand holds the matchbox (the right takes a match, strikes on its strip, holds it up): every
+    24th of a second from the bottle's let-go to the match's."""
+    set_try(dict(base or {}, box=tuple(g)))
+    k = times()
+    bad = []
+    for t in np.arange(k['let'], k['rel'] + 0.01, 1 / 24):
+        bad += faults(float(t))
+    if bad:
+        return '; '.join(sorted(set(bad)))[:300], 0.0
+    return 'ok', round(g[2] - abs(g[0] + 0.08) - abs(g[1] - 1.20), 3)   # near him, centred, chest-low
 
 
 def plan(log=print):
@@ -983,7 +1087,22 @@ def plan(log=print):
             log(f'  {n:4d}  {f}')
         return None
     x, y, z, ln = okd[0][1]
-    chosen = dict(pour, drop=(x, y, z), drop_lean=ln)
+    chosen = dict(pour, drop=aim_drop(pour, x, y, z, ln), drop_lean=ln)
+    bt = list(itertools.product(BOX_TRIES['x'], BOX_TRIES['y'], BOX_TRIES['z']))
+    vb = MP.sweep(bt, (spot()[1],), functools.partial(judge_box, base=chosen), procs=4)
+    okb = sorted([(sh, g) for (g, _), (v, sh) in vb.items() if v == 'ok'], reverse=True)
+    log(f'box: {len(okb)} of {len(bt)} tries pass')
+    if not okb:
+        why = {}
+        for (g, _), (v, _) in vb.items():
+            for f in v.split('; '):
+                why[f.split(' by ')[0][:70]] = why.get(f.split(' by ')[0][:70], 0) + 1
+        for f, n in sorted(why.items(), key=lambda q: -q[1])[:12]:
+            log(f'  {n:4d}  {f}')
+        return None
+    chosen['box'] = okb[0][1]
+    log(f'box chosen: {chosen["box"]}')
+    vd |= vb
     log(f'drop chosen: {chosen["drop"]} lean {ln}')
     json.dump({k: (list(v) if isinstance(v, tuple) else v) for k, v in chosen.items()}, open(PLAN_FILE, 'w'),
               indent=1)

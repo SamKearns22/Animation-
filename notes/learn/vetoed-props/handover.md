@@ -40,7 +40,29 @@ so plainly (the moves chat offered an upright axe at his side, hands low).
 **Needs Sam:** nothing open (he asked for this handover; ask before opening the next chat if he hasn't said).
 **Don't touch:** notes/vetoed.md, the pour/match branches of vetoed.py, the pour-and-match chat's files.
 
-## Pour-and-match chat 1 (session_01GznaAV53Tcsv3LA438v7Je, 17 Dec): STOPPED by Sam mid-plan ("Stop and write a full handover"). READ THIS FIRST if you take the pour.
+## Pour-and-match chat 2 (session_01J1JB7WGWUyTZqWzEqJsXb9, 17-18 Dec): BUILT, clip sent to Sam as the animatic. READ THIS FIRST if you take the pour.
+**State:** hook APPLIED in source/vetoed.py (pourmatch's pose/items/wet/fire; the board's old fire deleted); plan in
+`pourmatch-plan.json` (pour 0.50 -> 0.04 at hand height 1.18, tilt 130, lean 16; box (-0.08, 1.2, 3.12); match let go
+at (0.11, 1.12, 2.80)); scan 0 faults, physics ok; body check clean; clip `animations/vetoed/pour-and-match.mp4`
+(25.0-32.5, `python3 source/vetoed.py clip OUT 25.0 32.5`). Waiting on Sam's notes / Y; no final without his clear yes.
+**Fixed in the tool (pourmatch.py), each from a scan or a look:** (1) the judge read the film's pose, so with the hook
+unapplied it judged board 2's stills (apply the hook BEFORE planning); (2) the match's let-go speed came from a 0.02 s
+step off the ease's tail (0.3 m/s, threw it 8 cm): 0.002 s, head a whole match above the fist, aim_drop aims the head;
+(3) lean leads the hand onto the desk and lags it off (only then); (4) elbows worked out where the hand IS (two blended
+elbows swung inside his belly); a new elbow-in-body test; a hanging arm may be straight (REACH false faults); (5) box
+sweep (judge_box, let..rel every 24th s); (6) kerosene: drops take the HAND's speed, none while tipping back (were
+flung 0.6 m up), FLOW_AT 115 (95 made a curl), stream 1.6x thicker, wet patch darker with a shine; pour tries score
+height, width and no hook (both tip directions tried; -tilt fails ON); up key lowered (high pour swung the bottle over
+his face; the pour judge now checks the tip-back); (7) falling bottle drawn as the bottle, hidden below the desk's far
+edge; landed match lies flat in the room; match flame 1.5x, flare 1.35x; hold point before his chest (was arm straight
+out); matchbox label and wide strip; P() merge bug (dict(**a, **b) crashed with a plan file present).
+**Also:** source/vetoed.py clip now runs humancheck (Writer, OUT.bodycheck.json) - it never did for this film.
+**Left open (said to Sam):** the fire covers the soaked middle (~0.5 m), not the whole desk: a wider pour overstretches
+his arm from his mark (REACH 1.06-1.36); the aide shows no growing alarm in this span (aide_pose: the film/moves chat's);
+the clipping check's 6 desk lines are the known false faults (process job).
+**Don't touch:** axe.py, vetoed_axe.py, the axe branch.
+
+## Pour-and-match chat 1 (session_01GznaAV53Tcsv3LA438v7Je, 17 Dec): STOPPED by Sam mid-plan ("Stop and write a full handover"). (superseded by chat 2 above)
 **State: no clip made, nothing sent to Sam. The film is untouched** (the hook into source/vetoed.py is saved as a
 patch, not applied, so board 2's key poses still hold those beats). Branch: `claude/vetoed-pour-match`.
 **Files (here):** `pourmatch.py` (the whole move, moveplan order: room, tries, judge, plan, body, scan, record; header

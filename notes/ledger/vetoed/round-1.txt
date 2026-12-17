@@ -1,0 +1,89 @@
+== critique, round 1 pass 1 (2026-12-17): 12 fault(s), 2 can't tell
+-- look.md --
+1: Wide office; blond man at desk tips a tube over papers, brown-haired man stands blank-faced.
+2: Close; blond man pours tube contents onto desk papers, brown-haired man in foreground looks bored.
+3: Wide; blond man tilts tube lower over desk papers, brown-haired man stands unmoved.
+4: Wide; blond man stands behind desk, tube gone, papers on desk, brown-haired man waits.
+5: Close; blond man holds a small flame in one hand, other holds blue item; aide looks unimpressed.
+6: Wide; blond man holds tiny flame, aide stands impassive beside desk.
+7: Closer; blond man lights a match or flame above desk papers, aide looks flat, sideways.
+8: Wide; flames burn on desk, both men stand calm, aide deadpan.
+9: Wide; larger fire burns on desk, both men stand calmly, aide expressionless.
+-- result.md --
+## Faults
+FAULT O3 P2 [1, 3]: the bottle is a white and yellow wedge with no cap, label or neck. It reads as a tube or ice-cream cone, not kerosene.
+FAULT O3 P2 [2, 3]: no kerosene is drawn. There is no stream, puddle or wet sheen, so "pour" and "wet desk" never read.
+FAULT P2 [1, 3, 4, 6, 8, 9]: nobody stares at anybody. In the wide panels both men look at the lens, and the director asked for a stare, in 9 across the flames. The aide's face is identical and blank in every panel, with no reaction to the fire.
+FAULT A1 P1 [1]: panel 1 shows the bottle already tipped over the desk. The beat is "comes back carrying" it. Panel 3 repeats panel 1, so the pour does not "sweep".
+FAULT O2 P1 [1, 3]: the bottle tip overlaps the front of the desk, as if poured through it. It does not stay above the desktop.
+FAULT P1 [3]: in panel 3 the hand is low at the desk edge, away from the bottle. The bottle is not held.
+FAULT A1 O3 [4, 5, 6, 7]: the matchbox is a plain blue rectangle with no strip. Panel 4 shows no matchbox or hands, because they are hidden behind the desk.
+FAULT A1 O5 [5]: the "strike" is not drawn. The flame floats in one hand with no match stick, the box is in the other hand, and the two do not touch.
+FAULT A1 [7]: the brief says the match falls onto the bill. Panel 7 has it still held in the hand, so there is no drop and no contact with the paper.
+FAULT O6 [6]: the match flame is a dot at phone size, so the "lit match held up" does not read.
+FAULT M5 [8, 9]: the fire sits at the desk front, away from the paper where the match landed. The desk and paper show no scorch.
+FAULT P5 P13 [2, 5, 7]: the aide's ball hands sit on his jacket front with no wrist or cuff, and the arms merge into the coat.
+CAN'T TELL P14 [2, 5, 7]: the aide's half-lidded eyes, to see whether the pupils stay inside the lids. A full-size face crop would show it.
+CAN'T TELL P4 [all]: no references are given, so faces and hair can't be checked.
+CAN'T TELL O1 [1, 3, 4, 6, 8, 9]: the cut-off red and white checked flag at the left edge. A full-width frame would show it.
+
+## Checked
+1-9 (P7, P8, P10, P11 and P12 found nothing)
+
+## Cold look
+I called the bottle a "tube" (O3 confirmed). I read panel 1 as pouring, not carrying. I missed the matchbox in panel 4. I read panel 5 as a flame or lighter, not a struck match. I read panel 7 as "lights", not "drops". I saw only blank deadpan faces, not a stare.
+
+## Not on the list
+- Same-pose neighbours (1 and 3, 8 and 9) barely change. suggested line: each beat panel differs visibly from the previous one.
+- Props appear or vanish with no hand action, such as the bottle between 3 and 4 and the blue box. suggested line: every prop's entry and exit is shown.
+- Trump's eyes look at the lens in the close panels. suggested line: gaze direction matches the beat in every crop.
+- The fire has no smoke, glow or light on the faces. suggested line: fire lights and marks what is near it.
+
+== critique, round 1 pass 2 (2026-12-17): 8 fault(s), 2 can't tell
+-- look.md --
+1: Blond man at desk tips yellow bottle; stern brown-haired man stands by, hands at sides.
+2: Close: blond man pours yellow bottle over desk papers; brown-haired man blank, unimpressed.
+3: Wide: blond man holds bottle upside down over desk; brown-haired man stands passive.
+4: Wide: blond man stands behind desk, hands low; brown-haired man waits, expressionless.
+5: Close: blond man holds small flame in one hand, card in other; other man bored.
+6: Wide: blond man holds tiny flame and card; brown-haired man stands unmoved.
+7: Close: blond man lowers flame toward desk papers; brown-haired man looks on, deadpan.
+8: Wide: small fire burns on desk; blond man behind it, brown-haired man standing.
+9: Wide: larger fire burns across desk; both men stand calm, unmoved.
+-- result.md --
+## Faults
+FAULT O3 [1-3]: the kerosene bottle is a yellow and white wedge with a curl; it reads as a saw or tube, not a bottle.
+FAULT O5 P1 [2, 3]: the bottle is held at hip or chest height beside his body, not over the bill. No liquid leaves it. The pour is not a pour.
+FAULT M5 O6 [2-9]: no kerosene is ever drawn. There is no stream, no wet sheen on the desk or bill, and no soaking. Panels 5 and 7 show only a thin brown smear. The brief's "wet bill" and "wet desk" are missing.
+FAULT P6 O3 [4]: no matchbox can be seen. His hands are hidden or low behind the desk, and the dropped bottle is not shown.
+FAULT O5 M1 [5, 6]: the flame hovers above his fist with no match stick. The strike on the box is not shown. In 6 the flame is a tiny dot, unreadable at phone size.
+FAULT M2 [7]: the match is still held in his hand at chest height, as in 5. It is not falling onto the bill. The drop is missing.
+FAULT M5 O2 [8, 9]: the fire is a small row of flames drawn over his belt and jacket, on the left half of the desk only. It is not "across the desk". Nothing scorches or chars, and the bill is unharmed.
+FAULT P2 [1-9]: the aide has the same half-lidded blank face and the same pose, hands at hips, in every panel, even with fire beside him. His eyes do not meet Trump's, and neither man stares. Trump shows no menace.
+CAN'T TELL P3 [5, 7]: the forearms fold across the chest. A close crop of each elbow would show whether the arm bends naturally.
+CAN'T TELL P14 [2, 5, 7]: the aide's heavy-lidded eyes are small. A full-size eye crop would show whether the pupils sit inside the outline.
+
+## Checked
+1-9
+
+## Cold look
+My look.md missed or misnamed the following.
+- Panel 1: I wrote "tips" for a bottle that is only carried.
+- Panels 1-3: I named a "yellow bottle", never kerosene, so the bottle failed A1.
+- Panel 4: I missed the matchbox.
+- Panel 5: I read the matchbox as a "card" and the flame as held in the hand, with no match.
+- Panel 7: I read "lowers flame", not a falling match.
+- Panels 2-9: I saw no liquid.
+- Panel 9: I wrote "calm", not "staring across the flames".
+
+## Not on the list
+- Aide stands at the desk end in every wide panel with identical feet and pose. Suggested line: P15 the two people do not repeat one frozen pose across the whole sequence.
+- Flames are drawn in front of the body with no glow or smoke. Suggested line: O7 fire lights and smokes its surroundings (glow on faces and desk, smoke rising).
+- Close panels 2, 5 and 7 crop Trump so that the desk papers are tiny. Suggested line: O8 the key prop is large enough to read in its own beat.
+
+critique, pass 2: faults fixed as one list: kerosene stream thicker and starting only once tipped (no hook); wet patch darker with a shine; pour higher over the desk and wider (46 cm); bottle tipped back low; matchbox label and wide strip; match flame 1.5x; flare smaller; falling bottle drawn as the bottle, hidden by the desk; left open: ['2-9 M5 O6: no kerosene is ever drawn. There is no stream, no wet sheen on the desk or bill, and no soaking. Panels 5 and 7 show only a thin brown smear. The bri', "1-9 P2: the aide has the same half-lidded blank face and the same pose, hands at hips, in every panel, even with fire beside him. His eyes do not meet Trump's, "]
+
+critique, pass 2: faults fixed as one list: kerosene stream thicker and starting only once tipped (no hook); wet patch darker with a shine; pour higher over the desk and wider (46 cm); bottle tipped back low; matchbox label and wide strip; match flame 1.5x; flare smaller; falling bottle drawn as the bottle, hidden by the desk
+
+critique, pass 2: faults fixed as one list: kerosene stream thicker and starting only once tipped (no hook); wet patch darker with a shine; pour higher over the desk and wider (46 cm); bottle tipped back low; matchbox label and wide strip; match flame 1.5x; flare smaller; falling bottle drawn as the bottle, hidden by the desk; left open: ['8-9 M5 O2: the fire is a small row of flames drawn over his belt and jacket, on the left half of the desk only. It is not "across the desk". Nothing scorches or', "1-9 P2: the aide has the same half-lidded blank face and the same pose, hands at hips, in every panel, even with fire beside him. His eyes do not meet Trump's, ", '5,7 P3: the forearms fold across the chest. A close crop of each elbow would show whether the arm bends naturally.', "2,5,7 P14: the aide's heavy-lidded eyes are small. A full-size eye crop would show whether the pupils sit inside the outline."]
+
