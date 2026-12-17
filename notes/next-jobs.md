@@ -33,6 +33,7 @@ Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head sha
   with a sheet first; it also answers Sam's open 14 Dec question 1 (real turned drawings for looks). Opus high.
 
 ## Started 17 Dec (Sam: "Proceed with 3 and 4 in separate chats ... analyse ... for 1 ... make a plan. Create a visual plan for 2")
+- WAITING (Sam, 17 Dec 09:20: "Wait for the other account"): R6 build chat 1 and R7 fix work ran out of usage on Sam's other account; nothing pushed since 08:24 (R6) / 08:45 (R7). Do not restart either here; those chats resume themselves. R7 fix notes from Sam are not saved in the repo.
 - R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5. DONE 17 Dec: one line between crossed legs (May, Kemi, Blair), checks and kittest; sheet notes/learn/seated/r7-crossed-17dec.jpg; notes/r7.md "Chat 18".
 - R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG: DONE 17 Dec
 - R6 half-turn heads, analyse kit and recent films, plan only (Opus high): session_01J1JB7YD4AmoiTP3NJaNLWR. DONE 17 Dec: plan in notes/r6-turned-heads.md; Sam Y to all; build chat opened

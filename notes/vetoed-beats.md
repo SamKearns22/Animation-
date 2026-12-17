@@ -1,6 +1,6 @@
 # Beat sheet: Vetoed
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 17 Dec (he answered both questions and fixed no line: jacket; deadpan last line)
 Acting notes: inside this sheet (every person, every beat, the Move lines), sent to Sam 17 Dec.
 
 **Shot 1: facing the Oval Office door** (MidTerminal's opening)
@@ -38,8 +38,8 @@ The kerosene and the match
 
 Trump: "Vetoed. I vetoed it."
 - Wants: to close the matter.
-- Feels: pleased with himself, petty.
+- Feels: nothing shows: completely deadpan (Sam, 17 Dec: 2).
 - Notice: they stare at each other across the flames.
 - Laugh: "I vetoed it", explaining the obvious.
-- Move: none: still, staring, only his mouth moves.
+- Move: none: still, staring, only his mouth moves; a flat face, no smile.
 - The aide: frozen, eyes wide; no move.
