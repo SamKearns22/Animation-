@@ -1,0 +1,108 @@
+{
+ "film": "tool-health-fix-17dec",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "P6guLgc4",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01U3pKQyhxSapdkLP6guLgc4",
+   "src": "app",
+   "usd": 0.0,
+   "cost": 0.0,
+   "stage": "process",
+   "account": "C",
+   "model": "opus",
+   "steps": 84,
+   "hist_k": 140,
+   "kinds": {
+    "tool search": 28.3,
+    "page.py": 13.0,
+    "renders": 2.0,
+    "running checks and tools": 4.1,
+    "git and saving": 0.2,
+    "Claude's words (thinking and writing)": 31.9,
+    "start-up reading": 15.2,
+    "messages and reminders": 5.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 59,
+    "whole-file .py read": 0,
+    "page.py": 17,
+    "routine": 0,
+    "renders": 2,
+    "pictures": 0,
+    "other": 8
+   },
+   "split": {
+    "usd": 3.329,
+    "total": 3.329,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 31.8,
+     "start-up floor": 23.4,
+     "new writes": 23.2,
+     "carried history": 21.6
+    },
+    "origins": {
+     "Claude's words": 49.1,
+     "start-up floor": 23.4,
+     "result: tool search": 16.7,
+     "messages and reminders": 8.1,
+     "result: page.py": 2.4,
+     "result: other": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.4,
+     "thinking": 17.5,
+     "writing code": 15.4,
+     "commands": 12.7,
+     "our hooks (start-up, checks after each step)": 8.0,
+     "reading kit code": 6.0,
+     "start-up and handover tools": 5.4,
+     "reading notes": 3.9,
+     "messages to Sam": 2.3,
+     "reading guides": 1.4,
+     "running checks and tools": 1.4,
+     "writing notes": 1.2,
+     "git and saving": 0.9,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 21,
+    "work_pct": 0.19,
+    "reads": [
+     [
+      "source/toolhealth.py",
+      3.1,
+      0.067
+     ],
+     [
+      "notes/next-jobs.md",
+      3.0,
+      0.0595
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.0105
+     ],
+     [
+      "notes/tool-health-fix-17dec.md",
+      0.2,
+      0.0049
+     ]
+    ],
+    "base_pct": 19.8
+   }
+  }
+ ],
+ "checks": {}
+}
