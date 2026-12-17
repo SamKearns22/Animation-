@@ -44,3 +44,6 @@ The aide: is the tie appropriately proportional to the character?
 
 2. I don't believe we will need those poses in this film so N.
 
+### 2026-12-17T09:58:35
+Fix the tie. I also believe Trump can walk in and out of shot in a 'front facing' style.
+
