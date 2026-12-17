@@ -26,8 +26,8 @@ Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head sha
   held, are held by acting.pose instead of jumping back. Kittest gesture_ends_without_a_snap. Clip sent:
   animations/acting-startle-retimed.mp4. Sam then: "the mouth open for a small beat before it closed", "quarter of a
   second perhaps too brief": the gasp now stays open about half a second (drifting), then closes; the move is 2.2 s.
-  Clip sent again (waiting on Sam's pass).
-- NEXT (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
+  Sam: "Better. All pass." (17 Dec): every gesture in the talking strip and the re-timed startle PASSED.
+- NEXT, waits on R6's build (paused on Sam's other account, below) (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
   the features' slide), the eyes on the listener. Needs a small-angle (about 15 degrees) turned front head: the same
   drawing R6's build chat (notes/r6-turned-heads.md) is mending. Start it after R6's build lands, from R6's turnhead,
   with a sheet first; it also answers Sam's open 14 Dec question 1 (real turned drawings for looks). Opus high.
