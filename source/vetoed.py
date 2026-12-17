@@ -472,7 +472,7 @@ def trump_pose(t, sp, walking):
 
 
 
-PROP_K = dict(gun=1.8, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
+PROP_K = dict(gun=1.0, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
 #                                                 this distance (as prepper_cast.glock's `size` for a far figure)
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
