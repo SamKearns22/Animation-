@@ -18,6 +18,6 @@ Tools to start from (find with page.py first): moveplan.py (moves by numbers, ru
 fxsprites.py (fire), prepper_fx.py (bottles), midterminal_cast.TRUMP, midterminal_set (desk). Ledger stage "learn",
 job "vetoed-props". Send each clip in the chat as it is made. One message to Sam per clip set, his plain-words rules.
 
-4. (Only on Sam's Y, asked 17 Dec) Trump's own face turned to three-quarter and side, so he can walk out of frame to
+4. NOT WANTED (Sam, 17 Dec: N, "I don't believe we will need those poses in this film"). Was: Trump's own face turned to three-quarter and side, so he can walk out of frame to
    the left and back in (midterminal_cast.turned_head refuses today: "Trump face-on only", Huang-derful note 44: his
    front-made face left a square of neck beside the jaw). Check the film notes for Sam's answer before starting.
