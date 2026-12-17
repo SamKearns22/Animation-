@@ -510,6 +510,9 @@ def lips(p, f, L, sp, lip_c, fx_my):
         return open_mouth(p, f, L, sp, lip_c)
     fx, my = fx_my
     mw, l0, l13, l17 = L['mw'], L['lip0'], L['lip13'], L['lip17']
+    ls = sp.get('lip_scale')                         # Sam, 17 Dec (Coplifting): a person's closed lips thinner (0.75 = 25% less)
+    if ls and ls != 1.0:
+        l0, l17, mw = l13 - (l13 - l0) * ls, l13 + (l17 - l13) * ls, mw * ls     # width as well as thickness
     smile = sp.get('smile', 0.0)
     sr = smile + lop(sp).get('mouth', 0.0)              # our right corner (lifted on a lopsided face)
 
