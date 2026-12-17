@@ -1,0 +1,220 @@
+{
+ "film": "r6-turned-heads",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "3NJaNLWR",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7YD4AmoiTP3NJaNLWR",
+   "src": "app",
+   "usd": 3.7,
+   "cost": 1.01,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 60,
+   "hist_k": 169,
+   "kinds": {
+    "tool search": 27.8,
+    "page.py": 2.1,
+    "renders": 3.3,
+    "pictures": 9.2,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "edit results": 4.8,
+    "running checks and tools": 1.6,
+    "Claude's words (thinking and writing)": 33.8,
+    "start-up reading": 13.7,
+    "messages and reminders": 3.5
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 34,
+    "whole-file .py read": 0,
+    "page.py": 5,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 14,
+    "other": 5
+   },
+   "split": {
+    "usd": 3.3001,
+    "total": 3.3001,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 31.2,
+     "new writes": 30.3,
+     "carried history": 20.5,
+     "start-up floor": 18.0
+    },
+    "origins": {
+     "Claude's words": 44.5,
+     "start-up floor": 18.0,
+     "result: pictures": 16.3,
+     "result: tool search": 14.4,
+     "messages and reminders": 4.6,
+     "Claude's edits": 1.4,
+     "result: page.py": 0.7,
+     "result: other": 0.1
+    },
+    "named": {
+     "thinking": 20.5,
+     "start-up reading (rules, tools, first files)": 18.0,
+     "looking at pictures": 16.3,
+     "commands": 9.7,
+     "writing notes": 8.4,
+     "reading kit code": 6.6,
+     "writing code": 6.0,
+     "reading notes": 5.5,
+     "our hooks (start-up, checks after each step)": 4.2,
+     "start-up and handover tools": 1.4,
+     "messages to Sam": 1.3,
+     "running checks and tools": 1.3,
+     "the app's notices and reminders": 0.3,
+     "renders": 0.1,
+     "reading guides": 0.1,
+     "background-job notices": 0.1,
+     "git and saving": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/z.jpg",
+      3.2,
+      0.0388
+     ],
+     [
+      "source/turnhead.py",
+      2.6,
+      0.0348
+     ],
+     [
+      "source/coplifting_cast.py",
+      1.6,
+      0.0265
+     ],
+     [
+      "source/people_turned.py",
+      1.6,
+      0.0264
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/b.jpg",
+      1.8,
+      0.026
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/c.jpg",
+      1.8,
+      0.0257
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/a.jpg",
+      1.6,
+      0.0246
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/d.jpg",
+      1.8,
+      0.0244
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/e.jpg",
+      1.6,
+      0.0226
+     ],
+     [
+      "source/facehouse_c.py",
+      1.3,
+      0.021
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/cs-all.jpg",
+      1.6,
+      0.0209
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/fr-all.jpg",
+      1.6,
+      0.0203
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0177
+     ],
+     [
+      "notes/next-jobs.md",
+      1.0,
+      0.0177
+     ],
+     [
+      "notes/proposals/front-on-focus/retirement-and-handover.md",
+      1.0,
+      0.0177
+     ],
+     [
+      "source/views.py",
+      1.5,
+      0.0172
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/phone.jpg",
+      1.6,
+      0.0171
+     ],
+     [
+      "/home/user/Animation-/review/r6-turned-head-faults.jpg",
+      1.6,
+      0.0151
+     ],
+     [
+      "source/plangate.py",
+      0.9,
+      0.0086
+     ],
+     [
+      "source/castsheet.py",
+      0.4,
+      0.0066
+     ],
+     [
+      "source/kittests_faces.py",
+      0.4,
+      0.0066
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.4,
+      0.0066
+     ],
+     [
+      "source/people_parts.py",
+      0.4,
+      0.0047
+     ],
+     [
+      "source/ledger.py",
+      0.3,
+      0.0031
+     ],
+     [
+      "source/page.py",
+      0.1,
+      0.0014
+     ]
+    ],
+    "base_pct": 14.3
+   }
+  }
+ ],
+ "checks": {}
+}

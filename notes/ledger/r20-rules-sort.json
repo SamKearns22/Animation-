@@ -2792,6 +2792,1880 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "30cb9e37",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.52,
+   "src": "estimate",
+   "sid": "session_01J1JB7Wb1iBEsjk83twUQjG",
+   "steps": 39,
+   "hist_k": 110,
+   "kinds": {
+    "tool search": 26.8,
+    "page.py": 2.0,
+    "renders": 2.0,
+    "reading chat records": 7.3,
+    "small shell commands (listing, moving, copying)": 0.6,
+    "app tools (chats, files sent)": 0.5,
+    "start-up reading": 27.5,
+    "Claude's words (thinking and writing)": 24.9,
+    "messages and reminders": 8.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 28,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 8
+   },
+   "split": {
+    "usd": 1.8947,
+    "total": 1.8947,
+    "floor_k": 44,
+    "blocks": {
+     "start-up floor": 34.9,
+     "new writes": 27.9,
+     "Claude's words": 22.2,
+     "carried history": 15.1
+    },
+    "origins": {
+     "start-up floor": 34.9,
+     "Claude's words": 31.7,
+     "result: tool search": 15.9,
+     "messages and reminders": 10.5,
+     "result: other": 6.6,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 34.9,
+     "our hooks (start-up, checks after each step)": 10.4,
+     "writing code": 9.3,
+     "commands": 8.3,
+     "thinking": 7.9,
+     "reading kit code": 7.5,
+     "reading chat records": 7.2,
+     "writing notes": 4.6,
+     "reading notes": 4.4,
+     "start-up and handover tools": 3.2,
+     "messages to Sam": 1.3,
+     "running checks and tools": 0.5,
+     "helper and chat prompts": 0.4,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 22,
+    "work_pct": 0.35,
+    "reads": [
+     [
+      ".claude/hooks/chainguard.py",
+      2.9,
+      0.0393
+     ],
+     [
+      "source/handover.py",
+      1.8,
+      0.026
+     ],
+     [
+      ".claude/hooks/modelguard.py",
+      1.6,
+      0.0226
+     ],
+     [
+      "source/toolhealth.py",
+      1.6,
+      0.0186
+     ],
+     [
+      "source/plangate.py",
+      0.9,
+      0.0104
+     ],
+     [
+      "notes/ledger/sam/hdf9bbpj.md",
+      0.6,
+      0.0075
+     ],
+     [
+      "notes/logs/chainguard.log",
+      0.5,
+      0.0065
+     ],
+     [
+      "source/kittests_health.py",
+      0.3,
+      0.003
+     ],
+     [
+      ".claude/settings.json",
+      0.2,
+      0.003
+     ]
+    ],
+    "base_pct": 16.1
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "shared:handover.py": 2,
+     "film notes": 4,
+     "shared:modelguard.py": 2,
+     "shared:chainguard.py": 2,
+     "other": 3,
+     "shared:plangate.py": 3,
+     "shared:kittests.py": 1,
+     "shared:toolhealth.py": 2,
+     "shared:kittests_health.py": 1,
+     "shared:watcher.py": 1,
+     "shared:checkcards.py": 1,
+     "shared:kitmarks.py": 1,
+     "shared:costwatch.py": 4,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      3490
+     ],
+     [
+      1,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/model-test/ guides/job-packs.md",
+      "R15",
+      "",
+      6758
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/model-test/opus-stages.md",
+      "sonnet\\|handed\\|guard",
+      "",
+      5908
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "notes/model-test/opus-stages.md source/handover.py",
+      "awk -F'|' '$7 ~ /sonnet/ && $6 !~ /process/' notes/model-test/opus-stages.md | c",
+      "",
+      7360
+     ],
+     [
+      5,
+      "other",
+      "shared:modelguard.py",
+      ".claude/hooks/ .claude/hooks/modelguard.py .claude/hooks/chainguard.py .claude/s",
+      "guard\\|matcher",
+      "",
+      856
+     ],
+     [
+      6,
+      "other",
+      "shared:modelguard.py",
+      ".claude/hooks/modelguard.py",
+      "cat .claude/hooks/modelguard.py | sed -n 1,181p",
+      "",
+      6574
+     ],
+     [
+      7,
+      "other",
+      "shared:chainguard.py",
+      ".claude/hooks/chainguard.py",
+      "sed -n 1,228p .claude/hooks/chainguard.py # all",
+      "",
+      11577
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "notes/logs/chainguard.log source/data",
+      "HDf9BbPJ\\|hdf9bbpj",
+      "",
+      1955
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/ledger/dwpd.json notes/logs/handover-end.log notes/logs/modelguard.log not",
+      "hdf9bbpj",
+      "",
+      2273
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "$t",
+      "",
+      452
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/dwpd.md",
+      "^- \\*\\*Next\\|^Next\\|Next (",
+      "",
+      122
+     ],
+     [
+      17,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py source/kittests.py source/toolhealth.py",
+      "chain\\|model",
+      "",
+      3479
+     ],
+     [
+      18,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/toolhealth.py",
+      "chain_model_lock\\|modelguard",
+      "",
+      2648
+     ],
+     [
+      19,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py source/*.py",
+      "chain_model_lock",
+      "",
+      2688
+     ],
+     [
+      20,
+      "other",
+      "shared:kittests_health.py",
+      "source/kittests_health.py source/toolhealth.py source/plangate.py",
+      "sed -n 1260,1275p source/kittests_health.py; sed -n 51,75p source/toolhealth.py;",
+      "",
+      2119
+     ],
+     [
+      21,
+      "other",
+      "shared:plangate.py",
+      "notes/next-jobs.md source/plangate.py",
+      "python3 - <<'EOF' p='notes/next-jobs.md'; s=open(p).read() anchor='- **R15 STEP ",
+      "",
+      196
+     ],
+     [
+      22,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/next-jobs.md",
+      "r15\\|chat Wb1",
+      "",
+      3
+     ],
+     [
+      23,
+      "other",
+      "shared:chainguard.py",
+      ".claude/hooks/chainguard.py",
+      "def _override",
+      "",
+      100
+     ],
+     [
+      26,
+      "other",
+      "shared:toolhealth.py",
+      "source/toolhealth.py",
+      "^import\\|sys.path",
+      "",
+      456
+     ],
+     [
+      27,
+      "other",
+      "shared:watcher.py",
+      "source/watcher.py source/kittests*.py source/kittests.py",
+      "chainguard.py'",
+      "",
+      647
+     ],
+     [
+      29,
+      "other",
+      "shared:checkcards.py",
+      "source/checkcards.py",
+      "sed -n 55,80p source/checkcards.py; python3 -c \" import sys;sys.path.insert(0,'s",
+      "",
+      957
+     ],
+     [
+      30,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py source/kittests.py",
+      "python3 source/kitmarks.py mark check_cards_cover_every_check known \"check audit",
+      "",
+      123
+     ],
+     [
+      32,
+      "other",
+      "shared:costwatch.py",
+      "source/costwatch.py source/ledger.py",
+      "appcost\\|chatcost\\|now",
+      "",
+      233
+     ],
+     [
+      33,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py .claude/hooks",
+      "python3 .claude/hooks/costwatch.py now 2>&1 | head -3; python3 -c \" import sys;s",
+      "",
+      97
+     ],
+     [
+      34,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py",
+      "^def ",
+      "",
+      148
+     ],
+     [
+      35,
+      "other",
+      "shared:costwatch.py",
+      ".claude/hooks/costwatch.py .claude/hooks",
+      "sed -n 50,56p .claude/hooks/costwatch.py; python3 -c \" import sys;sys.path[:0]=[",
+      "",
+      1865
+     ],
+     [
+      36,
+      "other",
+      "shared:ledger.py",
+      "notes/next-jobs.md source/ledger.py .claude/hooks/chainguard.py source/toolhealt",
+      "python3 - <<'EOF' p='notes/next-jobs.md'; s=open(p).read() s=s.replace(\"Also fix",
+      "",
+      216
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git log --oneline -1 FETCH",
+      "",
+      220
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "0478d850",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.26,
+   "src": "estimate",
+   "sid": "session_01J1JB7XWKTYM7UkNqmiFtWR",
+   "steps": 100,
+   "hist_k": 176,
+   "kinds": {
+    "tool search": 28.5,
+    "whole-file .py read": 1.2,
+    "page.py": 1.8,
+    "renders": 2.6,
+    "pictures": 3.8,
+    "reading notes": 2.7,
+    "helper results": 0.9,
+    "edit results": 1.2,
+    "app tools (chats, files sent)": 0.7,
+    "reading kit code": 0.2,
+    "Claude's words (thinking and writing)": 33.8,
+    "start-up reading": 16.9,
+    "messages and reminders": 5.7
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 65,
+    "whole-file .py read": 2,
+    "page.py": 4,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 12,
+    "other": 14
+   },
+   "split": {
+    "usd": 4.9389,
+    "total": 4.9389,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 28.0,
+     "carried history": 27.4,
+     "start-up floor": 23.3,
+     "new writes": 21.3
+    },
+    "origins": {
+     "Claude's words": 46.6,
+     "start-up floor": 23.3,
+     "result: tool search": 13.7,
+     "messages and reminders": 7.9,
+     "result: pictures": 4.5,
+     "result: other": 2.4,
+     "result: page.py": 0.6,
+     "Claude's edits": 0.5,
+     "result: renders": 0.5
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.3,
+     "thinking": 15.0,
+     "writing code": 15.0,
+     "commands": 10.0,
+     "reading kit code": 6.6,
+     "our hooks (start-up, checks after each step)": 6.5,
+     "reading notes": 6.2,
+     "looking at pictures": 4.5,
+     "writing notes": 4.0,
+     "start-up and handover tools": 3.3,
+     "messages to Sam": 2.2,
+     "background-job notices": 0.8,
+     "helper and chat prompts": 0.8,
+     "the app's notices and reminders": 0.6,
+     "helper results": 0.4,
+     "running checks and tools": 0.3,
+     "git and saving": 0.2,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      9.6,
+      0.1353
+     ],
+     [
+      "source/people.py",
+      3.4,
+      0.0784
+     ],
+     [
+      "source/castsheet.py",
+      2.7,
+      0.0656
+     ],
+     [
+      "notes/proposals/body-shapes.md",
+      2.5,
+      0.0619
+     ],
+     [
+      "source/body.py",
+      1.6,
+      0.0399
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/pits.png",
+      3.2,
+      0.0354
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_m_heavy.png",
+      1.6,
+      0.0332
+     ],
+     [
+      "source/limbs.py",
+      3.1,
+      0.0308
+     ],
+     [
+      "notes/proposals/body-shapes/state.json",
+      0.8,
+      0.0212
+     ],
+     [
+      "source/views_c.py",
+      0.9,
+      0.0202
+     ],
+     [
+      "notes/next-jobs.md",
+      0.7,
+      0.0172
+     ],
+     [
+      "source/views.py",
+      0.9,
+      0.017
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/zoom.png",
+      1.7,
+      0.0165
+     ],
+     [
+      "source/plangate.py",
+      0.9,
+      0.0158
+     ],
+     [
+      "source/ledger.py",
+      1.0,
+      0.0139
+     ],
+     [
+      "notes/proposals/body-shapes/helper-a.md",
+      0.7,
+      0.0133
+     ],
+     [
+      "story/r1-body-shapes-page.md",
+      0.7,
+      0.0133
+     ],
+     [
+      "source/solid_seat.py",
+      0.5,
+      0.0117
+     ],
+     [
+      "source/propose.py",
+      0.8,
+      0.0113
+     ],
+     [
+      "story/brexit-is-done-people.txt",
+      0.3,
+      0.0079
+     ],
+     [
+      "source/views_d.py",
+      0.4,
+      0.0073
+     ],
+     [
+      "notes/proposals/body-shapes/helper-b.md",
+      0.4,
+      0.0068
+     ],
+     [
+      "source/handover.py",
+      0.3,
+      0.0057
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_w_pear.png",
+      0.2,
+      0.0033
+     ],
+     [
+      "notes/ledger/app-check.tsv",
+      0.1,
+      0.001
+     ],
+     [
+      "notes/ledger/app-costs.tsv",
+      0.1,
+      0.001
+     ],
+     [
+      "notes/logs/handover-end.log",
+      0.1,
+      0.0008
+     ],
+     [
+      "notes/plans/r1-body-shapes.md",
+      0.0,
+      0.0004
+     ]
+    ],
+    "base_pct": 16.1
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 12,
+     "shared:handover.py": 6,
+     "film notes": 10,
+     "shared:propose.py": 4,
+     "shared:body.py": 1,
+     "shared:castsheet.py": 3,
+     "shared:people.py": 7,
+     "shared:solid_seat.py": 1,
+     "shared:views_c.py": 2,
+     "shared:views.py": 3,
+     "shared:sitting_b.py": 1,
+     "shared:limits.py": 3,
+     "shared:views_d.py": 1,
+     "shared:plangate.py": 5,
+     "shared:ledger.py": 3,
+     "shared:limbs.py": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      257
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git log --oneline -3 HEAD && git merge-base --is-ancestor HEAD origin/claude/cre",
+      "",
+      3556
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/next-jobs.md",
+      "A tool job",
+      "",
+      3037
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/proposals/body-shapes* notes/proposals/body-shapes/ not",
+      "sed -n 45,60p notes/next-jobs.md; ls notes/proposals/body-shapes* -d; ls notes/p",
+      "",
+      2742
+     ],
+     [
+      5,
+      "other",
+      "shared:propose.py",
+      "notes/proposals/body-shapes/state.json source/propose.py",
+      "sed -n '71,109p' /tmp/claude-limits/print-1310-20850.txt; cat notes/proposals/bo",
+      "",
+      3396
+     ],
+     [
+      8,
+      "other",
+      "shared:body.py",
+      "source/body.py source/castsheet.py",
+      "^def \\|^    def ",
+      "",
+      6494
+     ],
+     [
+      9,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py story/*-people.txt",
+      "sed -n 1,60p source/castsheet.py; ls story/*-people.txt | head -20",
+      "",
+      3641
+     ],
+     [
+      10,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py story/brexit-is-done-people.txt story/patriots5-people.txt",
+      "build\\|^[A-Za-z]",
+      "",
+      5047
+     ],
+     [
+      12,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/people.py",
+      "sed -n 820,872p source/castsheet.py; sed -n 1030,1045p source/people.py",
+      "",
+      4317
+     ],
+     [
+      13,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def person\\|^def seat_body\\|^def _phone_look",
+      "",
+      1621
+     ],
+     [
+      14,
+      "other",
+      "shared:people.py",
+      "source/people.py story/brexit-is-done-people.txt",
+      "def new_film_flags",
+      "",
+      2676
+     ],
+     [
+      15,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^def people_file",
+      "",
+      812
+     ],
+     [
+      16,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BODY_KEYS\\|SEXED",
+      "",
+      1874
+     ],
+     [
+      17,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "BODY_SPEC *=",
+      "",
+      2805
+     ],
+     [
+      18,
+      "other",
+      "shared:solid_seat.py",
+      "source/solid_seat.py source/castsheet.py",
+      "R7_POSES *=\\|R7_YAWS *=",
+      "",
+      2058
+     ],
+     [
+      19,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "figure\\|fig\\b\\|'stout'\\|'straight'\\|'female'",
+      "",
+      2580
+     ],
+     [
+      20,
+      "other",
+      "shared:views_c.py",
+      "source/views_c.py",
+      "sed -n 513,556p source/views_c.py",
+      "",
+      3610
+     ],
+     [
+      21,
+      "other",
+      "shared:views.py",
+      "source/views.py source/*.py",
+      "^WOMAN_LEGS\\|^WOMAN_LEG \\|^WOMAN_LEG=\\|^WOMAN_SHOE\\|leg_k",
+      "",
+      1345
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "source/.",
+      "s MakeHuman numbers (weight, muscle) -- the same few numbers feed every view.\nM ",
+      "",
+      509
+     ],
+     [
+      23,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py",
+      "^import\\|^from\\|raise ImportError",
+      "",
+      613
+     ],
+     [
+      24,
+      "other",
+      "film notes",
+      "story/*-people.txt",
+      "^head:",
+      "",
+      574
+     ],
+     [
+      25,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "^HAIR_STYLES",
+      "",
+      1547
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "hair",
+      "",
+      657
+     ],
+     [
+      27,
+      "other",
+      "shared:people.py",
+      "story/*-people.txt source/people.py",
+      "^skin:\\|^hair:",
+      "",
+      1540
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "",
+      "skin",
+      "",
+      325
+     ],
+     [
+      31,
+      "other",
+      "shared:limits.py",
+      "/home/user/Animation-/.claude/hooks/limits.py",
+      "dejavu\\|liberation",
+      "",
+      277
+     ],
+     [
+      33,
+      "other",
+      "film notes",
+      "notes/proposals/body-shapes/helper-a.md story/r1-body-shapes-page.md notes/propo",
+      "cat notes/proposals/body-shapes/helper-a.md; head -5 story/r1-body-shapes-page.m",
+      "",
+      5257
+     ],
+     [
+      34,
+      "other",
+      "shared:limits.py",
+      "story/r1-body-shapes-page-shared.md story/r1-body-shapes-page.md /home/user/Anim",
+      "rm story/r1-body-shapes-page-shared.md story/r1-body-shapes-page.md && cat > /tm",
+      "",
+      78
+     ],
+     [
+      37,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/views*.py source/moves.py",
+      "^def stand\\|^def rest_pose\\|^def standing\\|^REST\\b\\|^def neutral",
+      "",
+      1489
+     ],
+     [
+      38,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sed -n 205,240p source/views.py",
+      "",
+      2676
+     ],
+     [
+      39,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sed -n 340,360p source/views.py; python3 -c \" import sys; sys.path.insert(0,'sou",
+      "",
+      848
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "standing(sp)\\|joints=None\\|j = S.pose\\|else 0.0",
+      "",
+      96
+     ],
+     [
+      43,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      ", ",
+      "",
+      33
+     ],
+     [
+      46,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "sed -n 1,60p source/plangate.py",
+      "",
+      3521
+     ],
+     [
+      47,
+      "other",
+      "shared:propose.py",
+      "source/propose.py",
+      "python3 source/propose.py judge body-shapes 2>&1 | tail -8",
+      "",
+      63
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "/home/user/Animation-/notes/proposals/body-shapes/trial /home/user/Animation-/no",
+      "OUTD =\\|sys.path",
+      "",
+      522
+     ],
+     [
+      51,
+      "other",
+      "shared:plangate.py",
+      "notes/plans/ source/plangate.py",
+      "ls notes/plans/ | head; python3 source/plangate.py template",
+      "",
+      297
+     ],
+     [
+      53,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/plans/r1-body-shapes.md source/ledger.py",
+      "python3 source/plangate.py check notes/plans/r1-body-shapes.md; echo rc=$?; pyth",
+      "",
+      398
+     ],
+     [
+      54,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py end -h 2>&1 | head -30",
+      "",
+      59
+     ],
+     [
+      55,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "def end\\|'--film'\\|--job\\|appcost",
+      "",
+      1312
+     ],
+     [
+      56,
+      "other",
+      "shared:handover.py",
+      "notes/logs/handover-end.log source/handover.py",
+      "end\\b\\|end ",
+      "",
+      1390
+     ],
+     [
+      57,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "R1 body shapes, visual plan\\|R1 BACK IN RESERVES",
+      "",
+      716
+     ],
+     [
+      58,
+      "other",
+      "shared:propose.py",
+      "notes/proposals/body-shapes/helper-b.md source/propose.py",
+      "sed -n '/## Proposal/,/## Sam test/p' notes/proposals/body-shapes/helper-b.md | ",
+      "",
+      1730
+     ],
+     [
+      60,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/proposals/body-shapes notes/logs/handover-en",
+      "git add -A notes/plans/r1-body-shapes.md notes/proposals/body-shapes notes/logs/",
+      "",
+      106
+     ],
+     [
+      61,
+      "other",
+      "shared:propose.py",
+      "source/propose.py",
+      "python3 source/propose.py record body-shapes 2>&1 | tail -15; python3 source/pro",
+      "",
+      3016
+     ],
+     [
+      62,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "python3 source/ledger.py auto -h 2>&1 | tail -12; python3 source/ledger.py appco",
+      "",
+      281
+     ],
+     [
+      63,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "def auto\\|def cmd_auto\\|'auto'",
+      "",
+      424
+     ],
+     [
+      64,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "sed -n 283,330p source/ledger.py; sed -n 795,815p source/ledger.py",
+      "",
+      3831
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "/.claude/projects/*/*.jsonl .claude/hooks",
+      "T=$(ls -t ~/.claude/projects/*/*.jsonl 2>/dev/null | head -1); echo $T; python3 ",
+      "",
+      295
+     ],
+     [
+      67,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/next-jobs.md",
+      "git stash -q && python3 source/plangate.py check notes/next-jobs.md | tail -2; g",
+      "",
+      294
+     ],
+     [
+      69,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py notes/plans/r1-body-shapes.md",
+      "python3 source/plangate.py check notes/plans/r1-body-shapes.md && git add -A not",
+      "",
+      791
+     ],
+     [
+      70,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "git diff --name-only --diff-filter=U; git diff notes/next-jobs.md | head -40",
+      "",
+      1725
+     ],
+     [
+      71,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/plans/r1-body-shapes.md notes/ledger/app-check.tsv",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      762
+     ],
+     [
+      72,
+      "other",
+      "film notes",
+      "notes/ledger/app-check.tsv notes/ledger/app-costs.tsv notes/next-jobs.md",
+      "python3 - <<'EOF' p='notes/ledger/app-check.tsv'; s=open(p).read() a=s.index('<<",
+      "",
+      616
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "notes/ledger/app-costs.tsv",
+      "01J1JB7XWKTYM7UkNqmiFtWR",
+      "",
+      161
+     ],
+     [
+      74,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "python3 - <<'EOF' p='notes/logs/handover-end.log'; s=open(p).read() import re s=",
+      "",
+      257
+     ],
+     [
+      75,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git fetch -q origin && git log --oneline -1 origin/claude/create-claude-md-oe8z4",
+      "",
+      145
+     ],
+     [
+      76,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/plans/r1-body-shapes.md",
+      "python3 source/handover.py end --film r1-body-shapes --notes notes/plans/r1-body",
+      "",
+      90
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "",
+      "git commit -qam \"Handover check: R1 body shapes chat end (clean) Co-Authored-By:",
+      "",
+      57
+     ],
+     [
+      86,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 255,360p source/limbs.py",
+      "",
+      6108
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "notes/ledger/sam/",
+      "armpit\\|inner arm\\|under the arm",
+      "",
+      243
+     ],
+     [
+      90,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "ARMPIT\\|def _fillet\\|zone = \\|zone=",
+      "",
+      650
+     ],
+     [
+      91,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 450,530p source/limbs.py",
+      "",
+      6107
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/proposals/armpit-test.jpg",
+      "python3 - <<'EOF' p='notes/next-jobs.md'; s=open(p).read() anchor=\" - **R1 VISUA",
+      "",
+      75
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -3; git push -q origin HEAD:claude/r1-body-shapes-plan 2>&",
+      "",
+      298
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "4b4856e7",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.04,
+   "src": "estimate",
+   "sid": "session_01J1JB7YD4AmoiTP3NJaNLWR",
+   "steps": 71,
+   "hist_k": 177,
+   "kinds": {
+    "film-file search": 0.5,
+    "tool search": 26.6,
+    "page.py": 1.9,
+    "renders": 2.8,
+    "pictures": 8.9,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "edit results": 4.1,
+    "running checks and tools": 1.4,
+    "reading notes": 0.4,
+    "app tools (chats, files sent)": 0.5,
+    "Claude's words (thinking and writing)": 34.7,
+    "start-up reading": 14.0,
+    "messages and reminders": 3.9
+   },
+   "calls": {
+    "film-file search": 2,
+    "tool search": 40,
+    "whole-file .py read": 0,
+    "page.py": 5,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 14,
+    "other": 9
+   },
+   "split": {
+    "usd": 3.8239,
+    "total": 3.8239,
+    "floor_k": 44,
+    "blocks": {
+     "Claude's words": 29.9,
+     "new writes": 27.9,
+     "carried history": 24.3,
+     "start-up floor": 17.9
+    },
+    "origins": {
+     "Claude's words": 44.3,
+     "start-up floor": 17.9,
+     "result: pictures": 16.1,
+     "result: tool search": 14.4,
+     "messages and reminders": 5.0,
+     "Claude's edits": 1.5,
+     "result: page.py": 0.7,
+     "result: other": 0.1
+    },
+    "named": {
+     "thinking": 19.1,
+     "start-up reading (rules, tools, first files)": 17.9,
+     "looking at pictures": 16.1,
+     "commands": 10.7,
+     "writing notes": 7.6,
+     "reading kit code": 6.5,
+     "writing code": 5.9,
+     "reading notes": 5.3,
+     "our hooks (start-up, checks after each step)": 4.7,
+     "messages to Sam": 2.1,
+     "start-up and handover tools": 1.4,
+     "running checks and tools": 1.3,
+     "helper and chat prompts": 0.3,
+     "git and saving": 0.3,
+     "the app's notices and reminders": 0.3,
+     "reading guides": 0.1,
+     "renders": 0.1,
+     "background-job notices": 0.1,
+     "small shell commands (listing, moving, copying)": 0.1,
+     "edit results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/z.jpg",
+      3.2,
+      0.0452
+     ],
+     [
+      "source/turnhead.py",
+      2.6,
+      0.0399
+     ],
+     [
+      "source/coplifting_cast.py",
+      1.6,
+      0.0297
+     ],
+     [
+      "source/people_turned.py",
+      1.6,
+      0.0296
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/b.jpg",
+      1.8,
+      0.0295
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/c.jpg",
+      1.8,
+      0.0292
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/d.jpg",
+      1.8,
+      0.0279
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/a.jpg",
+      1.6,
+      0.0278
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/e.jpg",
+      1.6,
+      0.0258
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/cs-all.jpg",
+      1.6,
+      0.024
+     ],
+     [
+      "source/facehouse_c.py",
+      1.3,
+      0.0236
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/fr-all.jpg",
+      1.6,
+      0.0235
+     ],
+     [
+      "notes/next-jobs.md",
+      1.2,
+      0.0219
+     ],
+     [
+      "/tmp/claude-0/s/928761957186/scratchpad/r6/phone.jpg",
+      1.6,
+      0.0203
+     ],
+     [
+      "source/views.py",
+      1.5,
+      0.0201
+     ],
+     [
+      "guides/job-packs.md",
+      1.0,
+      0.0197
+     ],
+     [
+      "notes/proposals/front-on-focus/retirement-and-handover.md",
+      1.0,
+      0.0197
+     ],
+     [
+      "/home/user/Animation-/review/r6-turned-head-faults.jpg",
+      1.6,
+      0.0183
+     ],
+     [
+      "source/plangate.py",
+      0.9,
+      0.0104
+     ],
+     [
+      "source/castsheet.py",
+      0.4,
+      0.0074
+     ],
+     [
+      "source/kittests_faces.py",
+      0.4,
+      0.0074
+     ],
+     [
+      "source/data/freeze/films.json",
+      0.4,
+      0.0074
+     ],
+     [
+      "source/people_parts.py",
+      0.4,
+      0.0055
+     ],
+     [
+      "source/ledger.py",
+      0.3,
+      0.0037
+     ],
+     [
+      "source/page.py",
+      0.1,
+      0.0016
+     ]
+    ],
+    "base_pct": 14.7
+   },
+   "search": {
+    "show": 5,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 2
+    },
+    "other": {
+     "other": 13,
+     "shared:handover.py": 2,
+     "film notes": 7,
+     "shared:turnhead.py": 2,
+     "shared:castsheet.py": 1,
+     "shared:people_turned.py": 1,
+     "shared:coplifting_cast.py": 2,
+     "shared:people.py": 1,
+     "shared:limits.py": 1,
+     "shared:views.py": 1,
+     "shared:people_parts.py": 1,
+     "shared:ledger.py": 3,
+     "guides": 1,
+     "shared:plangate.py": 4
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git fetch origin claude/create-claude-md-oe8z4g 2>&1 | t",
+      "",
+      533
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git pull --ff-only 2>&1 | tail -2 && python3 source/handover.py start session_01",
+      "",
+      3355
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/next-jobs.md guides/job-packs.md",
+      "R6",
+      "",
+      6601
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/next-jobs.md notes/proposals/front-on-focus/retirement",
+      "sed -n 129,140p guides/job-packs.md; echo ----; sed -n 60,70p notes/next-jobs.md",
+      "",
+      11891
+     ],
+     [
+      5,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/facehouse_c.py source/facehouse.py",
+      "sed -n 1,60p source/turnhead.py; wc -l source/turnhead.py source/facehouse_c.py ",
+      "",
+      7416
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "source/*.py",
+      "turned_heads_for_anyone",
+      "",
+      696
+     ],
+     [
+      8,
+      "other",
+      "shared:castsheet.py",
+      "source/castsheet.py source/kittests_faces.py source/coplifting_cast.py source/da",
+      "sed -n 1,40p source/castsheet.py; sed -n 87,140p source/kittests_faces.py; sed -",
+      "",
+      6241
+     ],
+     [
+      10,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/views*.py",
+      "def head_view",
+      "",
+      6009
+     ],
+     [
+      11,
+      "other",
+      "shared:coplifting_cast.py",
+      "source/coplifting_cast.py",
+      "^def \\|^    def ",
+      "",
+      1967
+     ],
+     [
+      12,
+      "other",
+      "shared:coplifting_cast.py",
+      "source/coplifting_cast.py source/huangderful.py source/dwpd.py source/patriots5_",
+      "^def \\|^CAST\\|^PEOPLE",
+      "",
+      2889
+     ],
+     [
+      13,
+      "other",
+      "shared:people.py",
+      "story/*people*.txt source/people.py",
+      "^def load\\|^def install",
+      "",
+      1257
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "story/*people*.txt",
+      "beard",
+      "",
+      763
+     ],
+     [
+      15,
+      "other",
+      "film notes",
+      "story/*people*.txt",
+      "beard\\|glasses",
+      "",
+      4548
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "/home/user/Animation-/source/fonts/DejaVuSans-Bold.ttf",
+      "mkdir -p /tmp/claude-0/s/928761957186/scratchpad/r6 && cat > /tmp/claude-0/s/928",
+      "",
+      109
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/928761957186/scratchpad/r6; (python3 $S/heads.py $S/b.jpg copl",
+      "",
+      1113
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "for f in blessed grand-theft-autism protest-tiers brexit-is-done; do python3 -c ",
+      "",
+      608
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/928761957186/scratchpad/r6; python3 $S/heads.py $S/d.jpg bless",
+      "",
+      67
+     ],
+     [
+      28,
+      "other",
+      "other",
+      "source/data/freeze/films.json",
+      "copl|dwpd|huang|patriots5|disgr",
+      "",
+      1836
+     ],
+     [
+      29,
+      "other",
+      "film notes",
+      "notes/coplifting.md",
+      "^(copl|dwpd|huang|patriots5|disgr)",
+      "",
+      4661
+     ],
+     [
+      31,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "S=/tmp/claude-0/s/928761957186/scratchpad/r6; python3 .claude/hooks/limits.py sh",
+      "",
+      53
+     ],
+     [
+      40,
+      "other",
+      "shared:views.py",
+      "source/views.py source/people_turned.py source/turnhead.py",
+      "glasses\\|specs",
+      "",
+      5922
+     ],
+     [
+      42,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/facehouse_c.py",
+      "^def _glasses",
+      "",
+      3356
+     ],
+     [
+      43,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 649,762p source/turnhead.py",
+      "",
+      6695
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/928761957186/scratchpad/r6; cat > $S/phone.py <<'EOF' import s",
+      "",
+      11
+     ],
+     [
+      46,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "week",
+      "",
+      1330
+     ],
+     [
+      47,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "^def ",
+      "",
+      1205
+     ],
+     [
+      49,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md guides/job-packs.md source/*.py",
+      "plan gate",
+      "",
+      1111
+     ],
+     [
+      50,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "sed -n 1,60p source/plangate.py",
+      "",
+      3521
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      ",\n  [(film, ",
+      "",
+      88
+     ],
+     [
+      53,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "S=/tmp/claude-0/s/928761957186/scratchpad/r6; sed -i 's/textwrap.wrap(cap, 58)/t",
+      "",
+      296
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "notes/r6 notes/r6/ notes/r6/phone.py notes/r6/faults.py notes/r6/*.py",
+      "sys.argv\\|path.insert",
+      "",
+      628
+     ],
+     [
+      57,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "def is_plan_line",
+      "",
+      584
+     ],
+     [
+      58,
+      "other",
+      "shared:plangate.py",
+      "source/plangate.py",
+      "^PLAN\\s*=\\|^HEAD\\s*=\\|^ROW\\s*=",
+      "",
+      580
+     ],
+     [
+      62,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py notes/r6-turned-heads.md notes/r6 notes/next-jobs.md notes/ledg",
+      "python3 source/ledger.py appcost r6-turned-heads 3.7 --stage process 2>&1 | tail",
+      "",
+      614
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3 4; do git fetch -q origin claude/create-claude-md-oe8z4g && git r",
+      "",
+      438
+     ],
+     [
+      65,
+      "film",
+      "after show",
+      "notes/logs/r20-rules-sort-show.log story/r20-rules-sort-page-shared.md story/r20",
+      "mkdir -p /tmp/claude-0/s/928761957186/scratchpad/aside && mv notes/logs/r20-rule",
+      "",
+      532
+     ],
+     [
+      66,
+      "other",
+      "other",
+      "",
+      "^A \\|^M ",
+      "",
+      97
+     ],
+     [
+      67,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/ledger/app-check.tsv",
+      "git diff notes/next-jobs.md | head -40; git diff notes/ledger/app-check.tsv | he",
+      "",
+      2183
+     ],
+     [
+      68,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/ledger/app-check.tsv",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      988
+     ],
+     [
+      69,
+      "other",
+      "other",
+      "",
+      "for i in 1 2 3 4; do git fetch -q origin claude/create-claude-md-oe8z4g; if git ",
+      "",
+      180
+     ],
+     [
+      70,
+      "film",
+      "after show",
+      "notes/logs/r20-rules-sort-show.log story/r20-rules-sort-page-shared.md story/r20",
+      "A=/tmp/claude-0/s/928761957186/scratchpad/aside; for f in notes/logs/r20-rules-s",
+      "",
+      37
+     ],
+     [
+      73,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 120 python3 source/handover.py end --film r6-turned-heads 2>&1 | head -2",
+      "",
+      60
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {}

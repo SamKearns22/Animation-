@@ -1,57 +1,52 @@
 ## Leak
-Mild. Sam's "maybe 6 for male and female" and the job list's "six men, six women, each in every view" frame the answer as a count of hand-made builds; weighed below as one option, not taken as given. Also: the problem file swaps two note files (tecuvrex.md is GTA 20 Nov "broken many of our rules on body shape"; kypxcgfy.md is Jason's lost bulk, 23 Nov).
+No remedy is stated. "Six men and six women" frames the answer as a count; that is weighed below, not assumed. Two sources are swapped: tecuvrex.md is GTA, 20 Nov; kypxcgfy.md is Jason's bulk, 23 Nov.
 
 ## Results
-- Body-shape notes that reached Sam: 5 in 8 days, 3 films (tecuvrex.md; kypxcgfy.md; Open Wounds notes 5 and 7, notes/brexit-is-done.md row 5 marked "seen before", aq7427vd.md; Patriots 5 belly, twyb2ony.md).
-- Over 28 films, body notes repeat twice as often as other notes, 20% against 11% (notes/proposals/model-body-all.md, step 1).
-- Kemi's one build took 3 chats and 16 judge sheets (notes/learn/kemi-build/judge/). The cost of each build isn't recorded (unchecked); the estimate was 3.3-5% (womans-build.md). Sam, 25 Nov: "Building body kits is costing huge unacceptable expenditure ... This cannot continue" (notes/r7.md).
-- Checked in the code: each build is hand-set by name in up to six places (body.FIGS, FIG_HEM, seat_hem; views_c side outline and TURNED_* tables; views.WOMAN_LEGS). Any place that is missed silently falls back to the house box. 'man' has no side or turned shape (views_c ~501-528, 623). 'woman' isn't in WOMAN_LEGS.
-- Huangderful's 7 women all use 'woman', which the learn step measured with a man's hips (0.80 against 1.0; learn.md). With few shapes, chats fall back on the nearest wrong one.
-- Crowds: every woman gets 'female' and every man the house box (people.py ~341-346).
-- Checks: castsheet.build_faults knows only man or woman. Nothing checks heavy, thin or muscled, the side view or the seated view.
-- A whole 3D-drawn body was tried. Sam: "The 3D looks much worse" (model-body-all.md). The 3D seated legs are in use (r7.md).
-- Gaps: no cost per build; no list of which body types the films' scripts have asked for.
+- Five body notes reached Sam in eight days, across three films (tecuvrex, kypxcgfy, xsxkqfcf "seen before", aq7427vd, twyb2ony). Body notes repeat 20% of the time, against 11% for other notes (proposals/model-body-all.md).
+- Kemi's one build took three chats and 16 judge sheets (learn/kemi-build/judge/). Sam, 25 Nov: "costing huge unacceptable expenditure and producing awful results" (ledger/sam/ss8plxqq.md). Cost per build: unchecked.
+- In the code, each build is a name hand-set in up to six places (body.FIGS; views_c side outline, TURNED_*; views.WOMAN_LEGS; body.seat_hem). A missing name silently falls back to the box. 'man' has no side or turned view. 'stout' and 'woman' use men's legs. 'woman' has a man's hips, 0.80 (learn/womans-build/learn.md).
+- The gap is live. Coplifting, which is on hold, casts 'woman', 'man' and 'stout'. Milburn's "overweight" goth and "stout" lad are the box with wide shoulders.
+- The seated 3D body takes weight and muscle numbers, but these are fixed today (solid_seat.build). A fully 3D-drawn body was rejected: "The 3D looks much worse".
 
 ## The real decision
-Should a body shape be one description that every view, the seated legs, the clothes and the checks all read from, so that any person the script needs comes out right the first time in every later film? A fixed set of twelve hand-made shapes is the narrow version. Two bigger levers: the per-view hand work, and checks that are blind to size.
+Should a body be one description that every view, the seated body, the clothes and the check all read from, for every film? A count of builds is the narrow version.
 
 ## Root cause
-A build isn't one thing. It is a name scattered across views, and each view is solved again by eye. So each new shape costs several chats, and any view that gets missed reverts to the box without warning (Jason's side and turned views; 'stout' on house legs). The checks only know man or woman, so size faults reach Sam. Earlier fixes added one build for one person, the fix-in-a-picture pattern from rule 30, so the next person failed again.
+Each body is made per person, by name, by eye in each view. So it costs chats, any view that is missed falls back to the box without warning, and the next unlisted person gets the box. The check knows only man or woman. Past fixes went into one picture, not the tool (rule 30).
 
 ## Approaches weighed
-A. Hand-build six men and six women in every view: 12 × 3-5%, and it repeats the root cause.
-B. **Reframe:** one measured description (height; shoulder, chest, waist, hip and belly widths and depths; limb thickness). Front, side, three-quarter, back, legs, seat and hem are worked out from it. Named shapes become presets.
-C. Get the depths and widths from 3D-body slices (MakeHuman weight and muscle sliders) but keep the drawing flat, avoiding the 3D look Sam rejected.
-D. **Learn first:** draw today's shapes and three extremes in five views, both as now and computed; a blind judge reads each at phone size.
-E. Status quo: build per film. Already shown to repeat.
-Chosen: D, then B, with C as B's source only if D shows it reads right.
+1. **Twelve named builds**, hand-set in every view: about 40-60% of a week if each costs 3.3-5% (estimate), and the scattering stays. Rejected.
+2. **One description (reframe):** sex, weight, muscle, height and a few shape dials. One function produces every view, the legs and the seated body. Numbers come from size charts and from slicing the 3D body (measured, never drawn). The twelve become presets.
+3. **Clothes cut from the outline.** The learn step found that clothes decide how a body reads at phone size.
+4. **Learn first:** measure the failures before building.
+5. **Keep building per film.** This is the cause. Rejected.
+
+Chosen: 4, then 2, then 3, each its own yes.
 
 ## Proposal
-**Learn (changes nothing, cap 2%):** a sheet of the five builds plus a heavy man, a thin woman and a muscled man, each in five views (seated included) in the house suit. Each is drawn twice: hand-set as now, and computed from one description (depths from size charts, and from MakeHuman slices). A blind judge names the build and the sex at phone size. A cheap reader lists the body types the past briefs asked for, which sets how many presets the kit really needs.
+**Learn (changes nothing, about 1.5%).** A blind-judged sheet of every existing build in six views (including seated), in its own clothes, at phone size, plus a code count of views that fall back to the box. The 3D body sliced at three weight and muscle levels per sex, drawn in the house outline, judged standing and seated. If the sliced 3D body doesn't read in our style, Sam is told what must be learned instead.
 
-**Then one change at a time, each its own yes:**
-1. **One body description (about 3%).** Every view, the legs, the seat and the hem read from it. Old names map to it. Enforced by a kit test: no view code branches on a build name, and finished films keep their bookmark. To beat: the computed versions read right at least as often as the hand-set ones on every existing build, and each extreme reads right in at least 3 of 5 per view.
-2. **Size check (about 1%).** build_faults is extended to the build the cast line states, in all five views (measure plus blind judge). It counts only after it catches Jason's lost bulk, Kemi on May's shape (castsheet ~1048) and the belly.
-3. **Presets and crowds (about 2%).** As many as the census shows, Sam's six and six at most. Crowds pick from them. To beat: the judge names each preset in at least 4 of 5 views; no body note on Sam's sheet.
-4. **Clothes cut from the description (about 1.5%).** Learn.md ranked clothes above the outline. To beat: the judge reads the build through the suit, jumper and dress.
+**Change 1: one description (about 4.5%).** Every view reads one function. Enforced by kit tests: finished films unchanged; no new branch on a build name; every view draws the described shape. To beat: in at least 5 of 6 views, the judge names the intended type for each preset, and nothing falls back to the box.
 
-Total about 9.5% of a week, once, as a reserve job, not inside any film. Today each new build costs an estimated 3.3-5% inside a film's 15%. This pays back after two or three builds.
+**Change 2: clothes from the description (about 2.5%).** To beat: the judge's score with clothes on is no lower than without.
 
-Sam would notice: one sheet first, then each yes in turn; afterwards, varied people and crowds with no body notes. Each change is reviewed when Sam declares the next film complete.
+**Change 3: the check (about 1%).** It checks the described type in all six views, and refuses a cast line that names a body ("overweight") but gives no shape. To beat: it catches the saved cases of Jason, Kemi and the Milburn goth.
+
+The total is about 9.5% of a week once, not charged to one film; afterwards a new body costs a cast line. Sam sets the timing (reserves, 6 Dec).
 
 ## Sam test
-Q1: Yes. An expert removes the hand work behind the repeats, not just adds more shapes.
-Q2: Evidence covers three films, the 28-film count and the code; the census fills the gap in type demand.
-Q3: Root cause shown in code; enforced by a kit test and a check proven on saved faults, not by a chat choosing to follow it.
-Q4: Five approaches weighed; the chosen one tackles the cause.
-Q5: Each step undoes alone; finished films are frozen; nothing is trusted unshown.
-Q6: Sources named; gaps listed below.
-Q7: Sized for every view, seated and clothed; no cheap per-film patch.
-Q8: Each change is made properly or not at all, and reviewed against the next film.
+Q1 Expert: one source drives every view, and learning comes first.
+Q2 Best result: covers every film and view.
+Q3 Comprehensive: enforced by kit tests and the check. Root cause shown in the code.
+Q4 Most intelligent: five approaches weighed.
+Q5 Risk: finished films are locked. Each change can be undone alone. Nothing is built until it is shown to read.
+Q6 Checked: sources named.
+Q7 Not cheap: sized to every view, the clothes and the check.
+Q8 Nothing temporary: made properly, reviewed at the film's end.
 
 ## Lost / Added
-Lost: per-view hand tuning; about 9.5% of a week once.
-Added: one body description, a size check, presets, varied crowd builds, clothes that follow the build.
+Lost: about 9.5% of a week once; hand-tuned build names in new films.
+Added: two or three words of body description per cast line; one judge sheet per cast.
 
 ## Unchecked
-Cost per build; which view showed Jason's loss; whether MakeHuman slices read right in the flat style; how many body types the scripts need; where Patriots 5's 'stout' line lives.
+Cost per past build. Whether the 3D body's heavy or thin settings read flat. How reliable the judge is on heavy versus muscled. All costs are estimates.

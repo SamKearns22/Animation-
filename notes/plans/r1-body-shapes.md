@@ -1,0 +1,70 @@
+# R1 body shapes: the visual plan (17 Dec, session_01J1JB7XWKTYM7UkNqmiFtWR)
+
+Sam, 17 Dec: "Create a visual plan for 2 in a separate chat." A plan only: nothing goes into the kit until Sam's Y.
+
+## What Sam sees
+The sheet, four phone pages (notes/proposals/body-shapes/sheet/): p1 men, p2 women (each beside today's one build,
+in grey), p3 a heavy man and a pear woman front, turned, side and seated, p4 tall and short. Drawn by today's kit with
+each shape's description patched in at run time (notes/proposals/body-shapes/trial/: `R1_OUT=DIR python3
+notes/proposals/body-shapes/trial/sheet.py`); source/ is untouched.
+
+The twelve: men Slim, Average, Athletic, Stocky, Heavy, Older; women Slim, Hourglass (today's woman, 'female'),
+Straight (Kemi's, 'straight'), Pear, Full, Heavy. Tall and short are not shapes: height is already its own setting,
+so any shape can be any height (p4). Old 'man', 'woman', 'stout' map to Average, Hourglass-near and Heavy.
+
+## What the trial showed (looked at phone size and full size, 17 Dec)
+- Front: all twelve read apart at phone size once the arms hang clear of the body's widest point. With today's arm
+  hang (fixed, set by name for two women's builds only) the arms covered waist, hips and belly and the shapes looked
+  alike. The arm hang worked out from the description fixed that in the trial (trial/shapes.py `standing`).
+- Turned: the heavy man holds; the pear woman's hips are lost (the turned outline scales the house outline, it does
+  not know her hip depth).
+- Side: a depth table per shape works, but the near arm hangs over the belly; the pear's seat barely shows.
+- Seated: the seated torso and legs ignore the shape (the heavy man sits at average width; legs thin). The 3D
+  seated body's weight number (patched 0.95) did not visibly thicken the legs in our style: unchecked further.
+- Men's legs never follow a shape (only women's thighs take a width); the heavy man's jacket is a flat wide box.
+
+## Plan: one body description, every view drawn from it
+Each shape is ONE short description in one place: shoulder width; front half-widths at 4-6 heights; side depths
+(chest, waist, belly, upper back, small of back, seat); arm and leg thickness; the seated 3D body's weight and muscle.
+Every view, the arm hang, the legs, the seated body and the clothes read from it; no view code picks by a build's name
+(today a build is hand-set in about eight places: views_c._built_outline, TURNED_SIDE/BUST, WOMAN_LEGS, WOMAN_LEG,
+standing's arm hang, sitting_b's knees, seat_hem, solid_seat.build). Finished films keep their bookmark.
+
+Steps, each shown to Sam before the next (process work, its own Y each; two rounds without gain = stop, rule 87):
+1. Learn (about 2.5%): the three faults above, each practised on the trial before the kit: the turned and side
+   outline from width AND depth (each height an oval, turned), the near arm clear of belly/bust/hips side on; men's
+   legs from leg thickness; the seated torso from the front widths and whether the 3D body's weight reads in our
+   style (if not: thighs from the description's leg width instead). Sheet again: all twelve in five views + seated.
+2. One description in the kit (about 3%): the eight hand-set places read it; old build names map to it.
+3. Clothes over the shape (about 1.5%): the jacket falls from the widest point (a heavy man's jacket curves under the
+   belly, a pear's flares at the hip), suit, jumper, dress, blouse.
+4. Checks and crowds (about 1.5%): the size check in every view (below); a person described heavy, thin or muscled
+   must name a shape; crowds draw from the twelve.
+Total about 8.5-10% of a week, once, over about four chats (helpers: A 11.5%, B 9.5%; Kemi's one build alone took
+three chats and eight versions). R7 overran five times its estimate, so each step is priced again before it starts.
+
+Tests it adds: kittest one_body_description (no view branches on a build name; each of the twelve drawn front,
+turned both ways, side, back and seated with no fault); the size check, castsheet.build_faults extended to measure
+each shape's width and depth against its description in every view, counted only after it catches the saved faults
+(Jason's lost bulk, Kemi on May's shape, the belly lines); the blind judge names each shape at phone size in at least
+4 of 5 views; finished_films_keep_their_bookmark unchanged.
+
+Gate (Statement One and Right first time):
+- S1 Statement One: quality first (every view, seated, clothed, no shape note from Sam); kept cheap by reusing today's draw path and the trial already built, learning on the trial before touching the kit, and one description instead of twelve hand builds (each was 3.3-5% of a film's week).
+- 1 proven methods: front widths are proven (five builds today, trial p1-p2); turned, side, seated and men's legs are NOT proven, so step 1 practises them first and says so plainly if one cannot be done.
+- 2 the tools hold the limits: the fix goes into the drawing tools themselves: every view, the arm hang, legs, seat and clothes read the one description, so a shape cannot be drawn one way front and another turned; checks are only the backstop.
+- 3 look as a viewer while building: each step ends with the twelve at phone size (as p1-p3 were checked today), then full size where arm meets body and jacket meets trousers.
+- 4 views the drawing can carry: front, three-quarter both ways, side, back and seated, the five views the kit already draws; no new angle.
+- 5 physical things behave physically: the arm hangs around the body's widest point (built into the standing pose from the description), clothes fall from the widest point, a heavy body sits wider on the seat.
+- 6 a note given twice: yes (a woman on a man's body twice; a muscled man losing bulk; Kemi's shape): each fix went into one person's table or one view by name, not a shared tool; one description fixes the cause.
+- 7 choices are not mistakes: which twelve shapes, and how heavy or slim each reads, are Sam's choices, asked as questions; only a shape that does not come out as described changes a tool.
+
+## On hold for the arms (Sam, 17 Dec)
+R1 continues only after the whole-arm analysis and armpit fix (chat session_01J1JB7YMYQJD8aCv4NPy8kN) are done and Sam is happy with the arms.
+
+## Proposal route (17 Dec)
+Helpers A and B ran fresh; the blind judge picked helper B's version: shapes taken from the 3D sitting body, tested on
+a sheet first (notes/proposals/body-shapes.md verdict; Critiqued: 8 found, 5 fixed, 3 named). Option 2 was hand-written
+tables. This chat's trial is the hand-table route and already reads front on; the 3D body is unproven standing in our
+style (Sam on the whole 3D person: "The 3D looks much worse"). So Sam is asked: test both on the learn sheet and keep
+the one the blind judge reads better (my pick), or either alone, or back to reserves.
