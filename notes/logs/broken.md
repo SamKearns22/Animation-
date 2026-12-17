@@ -15,3 +15,4 @@
   - named 2026-12-10 04:38 | notrun:f0e9c98e | false alarm: ledger.py auto did run (mark at 04:38); the Stop hooks run side by side, so on a fresh machine the watcher looked before the ledger left its first mark
 - 2026-12-17 09:17 | notrun:6e279bd6 | propose.py hook is switched on (Stop) but has never been seen running here: check its hook line and that it leaves its mark (source/hookran.py)
 - 2026-12-17 09:47 | notrun:1dc20e40 | plangate.py stop is switched on (Stop) but has never been seen running here: check its hook line and that it leaves its mark (source/hookran.py)
+  - named 2026-12-17 13:06 | notrun:f0e9c98e | ledger.py auto has run here: its seen-running mark is on this machine (it runs in the same Stop step as the watcher, so the watcher read before the mark was written)
