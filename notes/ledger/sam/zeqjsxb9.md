@@ -9,3 +9,6 @@ Why can't you see that
 ### 2026-12-17T13:30:15
 Make bottle 1x life size instead
 
+### 2026-12-17T13:34:13
+Stop and write handover in this chat. Include in the handover that the vote itself looks rudimentary (a flat yellow rectangle) and needs work.
+
