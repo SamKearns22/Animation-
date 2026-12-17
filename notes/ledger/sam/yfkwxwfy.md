@@ -33,3 +33,6 @@ you're failing the actual build, you're failing to sense the clips, you're faili
 ### 2026-12-17T14:13:08
 Y
 
+### 2026-12-17T14:13:47
+And I want this done as quick as possible. So if it's easier to build it with multiple chats running at the same time, then do that. Because as far as I know, this is the only thing that's stopping us from doing the animatic. In fact, open a different chat and make the animatic with the bad axe swings, because I need to see what the rest of the film feels like.
+
