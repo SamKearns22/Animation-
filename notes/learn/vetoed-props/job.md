@@ -1,3 +1,5 @@
+**Chat 1 (17 Dec) REJECTED by Sam: start from notes/learn/vetoed-props/handover.md.**
+
 # Practice job: Vetoed's new moves (Kind: practice; Sam's Y, 17 Dec: "run these on the side so the rest of the project isn't delayed")
 
 Grey practice clips (rule 86, guides/pose-kits.md "arms beyond the lap"): no film checks, no critique, sent as made.
