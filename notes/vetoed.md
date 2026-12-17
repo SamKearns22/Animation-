@@ -5,10 +5,10 @@ Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
 - **Rules that bite next:** 74 (beat sheet before drawing), 11 (shot board before any move), 86 (learn first: the chops, pour and match offered as practice)
-- **Done:** plan chat 1 (17 Dec): brief checklist, kit found, estimate (quiet), first questions sent to Sam.
+- **Done:** plan chat 1 (17 Dec): brief checklist, kit found, estimate (quiet); Sam answered 1-6; beat sheet with acting notes sent; practice and tool chats opened on the side.
 - **Spent against the estimate (rules 24 and 44):** plan: est 1.0 / spent (this chat, see ledger)
 - **Next:** this chat waits for Sam's answers; then (same chat or the one it opens, Opus high) beat sheet, acting notes, aide and props on a cast sheet, shot board.
-- **Needs Sam:** questions 1-6 of 17 Dec (camera for shot 2, aide's look, sounds, practice clips, the paper's heading, recordings).
+- **Needs Sam:** Y on the beat sheet (notes/vetoed-beats.md), its two questions, and his voice recordings.
 - **Read:** guides/job-packs.md "Plan" then "Build"; guides/satire.md Start; guides/beat-sheet-template.md.
 - **Lost / Added:** none yet.
 - **Open rule requests:** none.
@@ -21,7 +21,7 @@ Unmeasured share of the total: about a third (the axe, pour and match moves have
 | thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|
 | Oval Office, door shot (shot 1) | KNOWN: midterminal_set / midterminal_moves door + walk-in | same camera as MidTerminal shot 1, the aide replaces Trump in the doorway | sets | 0.3 | MidTerminal reuse | |
-| Oval Office, desk camera (shot 2) | KNOWN set, NEW camera | side-on across the Resolute desk: Trump seated left, aide standing right; Trump leaves frame left and returns | board | 1.0 | coplifting board 2.2 (half: one new camera) | |
+| Oval Office, desk camera (shot 2) | KNOWN set, NEW camera | straight on at the Resolute desk: Trump seated middle, aide standing right cheated front-on; Trump leaves frame left and returns | board | 1.0 | coplifting board 2.2 (half: one new camera) | |
 | Trump, seated then standing | KNOWN: midterminal_cast.TRUMP; sitting.py stand_up | side view at a desk | cast | 0.2 | reuse | |
 | Republican aide | NEW (people kit, no likeness) | young man, suit; front, side, back on the cast sheet | cast | 1.0 | coplifting cast 2.5 (four people) | |
 | The bill (a sheet of paper) | NEW, small | shows 4 bullet holes, then chopped into pieces, wet, burning | cast | 0.3 | unmeasured | |
@@ -37,7 +37,7 @@ Unmeasured share of the total: about a third (the axe, pour and match moves have
 | Move: 3 heaving axe chops, eyes up between | NEW, risky (rule 8 rehearsal) | overhead two-hand swing to the desk; cuts in paper and desk | moves | 1.5 | unmeasured | |
 | Move: pour kerosene, eyes on aide | NEW, risky | bottle tips, stream, wet patch | moves | 1.0 | unmeasured | |
 | Move: strike match, drop, desk catches | NEW, risky | flame grows from the match | moves | 0.8 | unmeasured | |
-| Sounds: 4 shots, 3 chops, pour, match, fire | shots named in the script; rest asked | | animatic1 | 0.2 | | |
+| Sounds | Sam adds them himself | gaps left only | animatic1 | 0.0 | | |
 | Animatic 1 | | | animatic1 | 2.0 | huangderful animatic 2.9 | |
 | Notes rounds (2) | | | round | 5.0 | disgraced rounds+fixes 7.4 | |
 | Final | | | final | 1.5 | huangderful final 1.7 | |
@@ -76,6 +76,12 @@ Shot board sent: (not yet)
 | 17 | *as he whips out a match box, lights it, and sets the whole desk on fire.* | |
 | 18 | *They stare at each other across the flames.* | |
 | 19 | Trump: Vetoed. I vetoed it. | |
+| 21 | Sam, 17 Dec, 1: Y (one camera after the cut, Trump walks out and back in on the left) | |
+| 22 | Sam, 17 Dec, 2: Straight on at the desk, the aide standing before the desk to the right, Trump sat in the middle and exiting to left and back again. Framing it where the aide is still front-on towards the camera despite being positioned towards Trump and the events on the desk, South-park style, so that audience legibility is always prioritised. | |
+| 23 | Sam, 17 Dec, 3: Make him in his thirties | |
+| 24 | Sam, 17 Dec, 4: Yes though I will find the sound effects myself as always | |
+| 25 | Sam, 17 Dec, 5: Y, run these on the side so the rest of the project isn't delayed | |
+| 26 | Sam, 17 Dec, 6: Y (the four partly working tools fixed as a separate process job) | |
 | 20 | Every video ends with the CranbriJoos sign-off; Hook Text is Sam's (not given yet) | |
 
 ## References as checklists (guides/satire.md)
@@ -87,14 +93,23 @@ Shot board sent: (not yet)
 | check | who | why | looked at full size (sheet, panel) |
 |---|---|---|---|
 
+Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every beat)
+
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
+- 17 Dec (Sam's answers): shot 2 is straight on at the desk: Trump seated in the middle, the aide standing before the
+  desk on the right, his body cheated front-on to the camera while his eyes are on Trump (South Park style: the
+  audience reads him first); Trump exits and re-enters on the left. Replaces the side-on proposal.
+- 17 Dec: the aide is a man in his thirties, navy suit, red tie, side parting, flag pin.
+- 17 Dec: Sam adds every sound effect himself; we add none. Leave clear gaps at each shot, chop, pour, strike, whoosh.
+- 17 Dec: the axe, pour and match practice runs in its own side chat (Kind: practice, notes/learn/vetoed-props/);
+  the four tool faults in their own process chat. Neither holds up the film.
+- 17 Dec: the pistol comes from inside his jacket (beat sheet; Sam can change it).
 - 17 Dec: everything after the cut is one locked camera (the screenplay names only one change); Trump leaves and
-  re-enters that frame. Shot 2's framing proposed as side-on across the desk (Trump left, aide right), so both faces
-  and the eye contact read; front-on views (rule 38) would put one of them with his back to us.
+  re-enters that frame. Shot 2's framing: see Sam's answer above.
 - 17 Dec: the pistol is the kit's Glock, held in one hand pointed down at the paper while his head stays up.
 - 17 Dec: shots fired are sound effects the script names ("Blam"); other effects asked (question 3).
 
