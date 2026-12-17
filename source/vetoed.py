@@ -457,7 +457,7 @@ def trump_pose(t, sp, walking):
 # down in 0.12 s to bite on the beat, stuck for 0.25 s, pulled out to low, a breath with his eyes on the aide, again.
 AXE_POSES = {   # (R hand, L hand, axe aim): his units, x+ OUR RIGHT
     'low': ((70, 300, 140), (-30, 380, 120), (0.5, -0.8, 0.2)),
-    'raised': ((22, -255, 10), (-22, -228, 10), (0.55, -0.75, -0.35)),
+    'raised': ((-110, 40, 170), (-160, -90, 120), (-0.15, -0.95, -0.15)),   # fists at his screen-left shoulder, axe upright by his head (practice chat's passing pose: an arm over the head hid the fists)
     'bite': ((40, 260, 300), (-10, 300, 270), (-0.12, 0.3, 0.95)),   # face-on the reach barely shows: the tilt puts the blade on the desk top by the bill (frames 17 Dec)
     'drop': ((150, 520, 120), (60, 520, 110), (0.6, 0.6, 0.3)),         # let go behind the desk (below its top)
 }
