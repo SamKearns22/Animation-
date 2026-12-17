@@ -1,0 +1,107 @@
+# R6: turned heads, analysis and plan (17 Dec, session_01J1JB7YD4AmoiTP3NJaNLWR, Opus high; plan only)
+
+Sam, 17 Dec: "Analyse our current and recent kit drawings for 1 in a separate chat and make a plan." Nothing is
+built yet: the build waits for Sam's Y.
+
+## What was drawn and looked at
+- The kit (people.install, the same route every film uses): 20 people, five views each (front, three-quarter,
+  side, three-quarter behind, behind), heads close up and whole figures at phone size (390 points wide).
+  Men and women; glasses (Dunmore, juror 2, juror 8, Kemi, Huang); beards (officer 2 boxed, officer 1 and robber
+  stubble, inmate 2, Tommo); hair crop, side, bob, long, ponytail, braids, bald, receding, white, black.
+- The recent films: Coplifting animatic 8, DWP'd final, Huang-derful final, The Patriot 5. Front on almost
+  throughout (the 19 Nov front-on default); turned heads seen: Tommo from behind close up (Patriot 5, 19 s), the
+  coach three-quarter (DWP'd), Huang walking (Huang-derful), the employee from behind (Coplifting shot 6).
+- Every turned head in the project is drawn by one shared drawing, turnhead (house heads through
+  facehouse_c.install_turned, invented people through people_turned). Fixing it there fixes everyone.
+- Sheet for Sam: notes/r6/r6-turned-head-faults.jpg. Scripts: notes/r6/heads.py (a row of heads per person, five
+  views: `python3 notes/r6/heads.py OUT.jpg film:who ...`), phone.py (whole figures at phone size), faults.py.
+
+## Faults found (most visible first), with the cause in the code
+1. **Glasses lose their arms when turned** (invented people: Dunmore, jurors 2 and 8). From the side the lens
+   floats in front of the eye with no arm to the ear; three-quarter, no near arm. Cause: two glasses drawings.
+   people_parts._glasses (invented people, drawn by people_turned._over in three and side only) draws two ovals and
+   a bridge, no arms, each oval from two corner points so it shrinks to a dot side on. facehouse_c.glasses (famous
+   heads: Kemi, Huang) draws the arms to the ears and reads right.
+2. **A strip of face runs up the far side to the crown** (every person, three-quarter behind). Cause:
+   turnhead.hair opens the hair mask to remove "slivers" (MORPH_OPEN); the thin band of front hair carried to the
+   far edge is removed with them, so the forehead's skin shows from the crown down, a pasted-on mask edge.
+3. **Bald and balding men: a band like a blindfold from behind** (inmate 2, Dunmore; worst with a dark beard,
+   where it reads as the beard wrapped round). Cause, shared with 4: from behind the head's outline is still the
+   front face's outline carried round, down to chin height, so under the hair's nape row (STYLES 'bald' nape 0.86)
+   there is a band of bare "head" before the neck starts.
+4. **The neck is long from behind** (every short-haired person; The Patriot 5's Tommo close up). Cause: as 3, the
+   back of the head ends at chin height instead of at the nape, and the back collar sits as low as the front's.
+   NOTE GIVEN BEFORE: 19 Nov (famous-turned-now.jpg) and Patriot 5 chat 9 ("long and thin"). The Patriot 5 fix
+   (views.BACK_NECK, back_neck flare) changed the neck's WIDTH only; its length comes from the head's outline, which
+   was never touched. That is why the note came back (rule 30).
+5. **Hair goes flat from the side and behind** (May, Huw, Barlow, Tommo; dark hair becomes a black silhouette).
+   Cause: turnhead.hair fills the back of the head as one flat colour, cut level at the nape row (v > vb) so the
+   bottom is a straight edge; the front piece's strands, sweep and light top are not carried round. Huang-derful's
+   fix (DOME_K) narrowed the dome only, for profiles marked 'dome'. Not seen at phone size in a whole figure; seen
+   in any head-and-shoulders shot.
+6. **White and pale hair loses its outline** (Barlow; also blonde on snow or white walls). Cause:
+   turnhead._on_same_hair leaves the ink off wherever the pixel under the edge is within 14 of the hair's colour, so
+   it treats pale paper as "more hair". At phone size Barlow's head from behind reads as a white brush.
+7. **Small, side on:** closed lips poke out like a beak (most people); a full beard ends in a hard corner below the
+   jaw (officer 2); a bob comes forward over the eye's corner (juror 2, Whitcombe); a stray ink hook at the temple of
+   long hair (Mei). Causes: turnhead.mouth_frame (the lips' arch at 90 degrees), the beard piece held on the jaw edge,
+   the bob's 'shell' carried forward (shell_front).
+- Fine (no fault): the far lens at three-quarter (fixed 19 Nov); ears (fixed 14 Dec in solid_cut); braids and the
+  hard hat; ponytail; the coach at three-quarter in DWP'd.
+
+## What must be learned first (Statement Two)
+- Faults 1, 2, 6 and 7: nothing; the right drawing already exists in the kit or is a plain mistake in the code.
+- Faults 3 and 4 (the back of the head and neck): how the head really ends from behind and three-quarter behind:
+  where the nape hairline sits against the ear, how much of the jaw's corners show, where the back collar sits
+  against the front's. Measured from 6-8 photos (some in references/huangderful/hair-back and notes/learn/back-neck)
+  traced into outlines, the way the knees were learned. Without this the fix would be a guess, and the neck note
+  would come back a third time.
+- Fault 5 (hair from behind): how each haircut looks from the side and behind (crop, side parting, swept, bob, long,
+  balding), from the same photo set: the strands' direction, the nape's taper. Can be drawn well once measured.
+
+## Fix plan (two chats, Opus high to learn and build, then medium to check; on Sam's Y)
+Every fix goes into the shared turned-head drawing, so every person, man or woman, famous or invented, gets it.
+Finished films keep their look (the fix is on for new films; a film opts in), as with the knee fix.
+1. Back of the head ends at the nape (faults 3, 4): from behind (100 degrees and more) turnhead's outline below the
+   ear row follows the measured back-of-skull shape into the nape, the jaw corners showing only at the sides; the
+   neck starts there; the back collar raised to its measured height (views torso, back views). About 2.5% of a week
+   (measuring included).
+2. One glasses drawing (fault 1): the invented people's glasses use the famous heads' drawing (lenses, bridge, arms
+   to the ears; the side lens seen edge on; the arm's end over the ear from three-quarter behind). About 0.8%.
+3. The far edge keeps its hair (fault 2): the sliver clean-up in turnhead.hair stops below the hairline, so the
+   far edge above the brow stays hair; only crumbs are removed. About 0.6%.
+4. Pale hair keeps its outline (fault 6): the ink is left off only where hair meets the same hair, never where it
+   meets the background. About 0.3%.
+5. Hair keeps its shape and strands turned (fault 5): the front's strand lines and light top carried round the
+   head; a soft, tapered nape instead of a level cut; strands on dark hair drawn a shade lighter so they show; each
+   haircut's back measured (point above). About 2%.
+6. The small side-on faults (fault 7): the lips' arch flattened side on, the beard's corner rounded onto the jaw,
+   the bob kept behind the eye, Mei's hook found. About 0.8%.
+7. Check: the whole cast set redrawn in five views, close up and at phone size, critique pack (rule 89), Sam's
+   sheet. About 0.5%.
+Total about 7.5% of a week, process work. This chat (analysis and plan): about 1% of a week.
+
+Tests added (each fails on today's drawing, passes after):
+- back_head_ends_at_nape: from behind, no bare head between the hair and the neck; the neck's length from behind
+  within the measured share of the face height, for bald, crop and bob people.
+- glasses_arms_turned: every glasses wearer at three-quarter and side has an arm from the lens to the ear.
+- far_edge_keeps_hair: three-quarter behind, no skin reaches above the hairline on the far edge.
+- pale_hair_inked: white and blonde hair keep their ink line on pale and snowy backgrounds.
+- turned_hair_has_strands: from side and behind, hair shows strand lines and no straight level bottom edge.
+- Kept green: turned_heads_for_anyone (Vance unchanged), back_neck_flares, focus_front_heads, drawn_angle_every_film.
+
+Gate (Statement One and Right first time):
+- S1 Statement One: Sam's quality for turned heads in every film at about 7.5% of a week, inside 15%; cheap because each fix goes once into the one shared drawing (reuse: the famous heads' glasses, the measured dome), faults caught by five new tests, and the build chat reads only this file and turnhead.
+- 1 proven methods: glasses, the far-edge hair and the pale-hair ink reuse drawings that already work in the kit; the back of the head and the hair from behind are learned first from measured photos traced into outlines (the method that worked for the knees and the dome), and said plainly as not yet drawable until then.
+- 2 the tools hold the limits: each fix goes INTO turnhead (outline from behind, hair, ink), people_turned/people_parts (one glasses drawing) and the views torso (back collar), so the fault cannot be drawn; the five kit tests are only the backstop.
+- 3 look as a viewer while building: each fix looked at on the five-view sheet at phone size first (whole figures, 390 points wide), then close up where head meets neck, hair meets face and glasses meet ears.
+- 4 views the drawing can carry: front, three-quarter, side, three-quarter behind and behind, all already used in films; each holds in the flat style once these faults are fixed; no new view is proposed.
+- 5 physical things behave physically: glasses arms rest on the ears; the head ends where the skull meets the neck; hair falls from the crown and tapers at the nape; the collar sits where the shoulders lift it behind.
+- 6 a note given twice: yes, the long neck from behind (19 Nov, then Patriot 5 chat 9); the first fix widened the neck but its length comes from the head's outline carried round to chin height, never touched; this plan fixes the outline. The flat hair (Huang-derful) was fixed for the dome's width only.
+- 7 choices are not mistakes: all seven are mistakes (what was meant did not come out); no artistic choice is changed; the strength of the hair strands is shown to Sam on the sheet before it is kept.
+
+## Needs Sam
+1. Y/N: go ahead with the fix plan (two chats, about 7.5% of a week).
+2. Y/N: Coplifting takes the new turned heads too (my pick Y: not finished; its walk-out shows the robber turned).
+   Finished films keep their look either way.
+3. Y/N: include the small side-on fixes (point 6, about 0.8%) (my pick Y).
