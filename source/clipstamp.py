@@ -77,10 +77,22 @@ def world_check(film, times, path):
         return [], [f'solid room: COULD NOT TEST ({type(e).__name__}: {e})'], ['solid room: DID NOT RUN (it failed)']
 
 
+def moves_gate(film, times):
+    """Complex-move fault 9 (Sam, 17 Dec): a complex move recorded by moveplan must have passed its every-frame gate
+    before any clip of it is sendable; a look alone is never the check."""
+    import moveplan
+    name = getattr(film, 'FILM', None) or getattr(film, '__name__', str(film))
+    try:
+        return moveplan.send_faults(name.replace('_', '-'), list(times))
+    except Exception as e:                        # a check that could not run is never a pass
+        return [f'moves: COULD NOT TEST ({type(e).__name__}: {e})']
+
+
 def stamp(path, film, times, extra_faults=()):
     """Check and stamp: returns the stamp. extra_faults: the film's own resting/contact checks for those frames."""
     faults, untested = check(film, times)
     wf, wu, ran = world_check(film, times, path)
+    untested = list(untested) + moves_gate(film, times)
     return write(path, dict(kind='checked', film=getattr(film, '__name__', str(film)),
                             times=[round(t, 3) for t in times], faults=list(faults) + list(extra_faults) + wf,
                             untested=list(untested) + wu, world=ran))

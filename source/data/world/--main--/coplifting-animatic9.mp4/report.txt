@@ -1,0 +1,13 @@
+The solid room: coplifting 0.00-55.75 s, 224 frames at 12 a second
+  THROUGH: RAN on 224 frames of 224; 281 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 224 frames of 224
+  ITEMS: RAN on 19 frames of 224
+  LOOK: RAN on 109 frames of 224
+  SIZE: RAN on 22 events
+  LAYER: RAN on 224 frames of 224
+  DEPTH: employee placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 50 frames)
+  DEPTH: manager placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 50 frames)
+  DEPTH: officer1 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 174 frames)
+  DEPTH: officer2 placed by the feet (or the staging); the other agrees within 0 cm (worst 0 cm, 174 frames)
+  DEPTH: robber placed by the feet (or the staging); the other agrees within 0 cm (worst 6 cm, 118 frames)
+  26.75-26.75 s  LAYER    officer2 thighR is drawn over officer1 handR, who stands nearer the camera  [world-01.jpg]

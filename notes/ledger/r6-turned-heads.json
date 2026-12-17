@@ -1511,6 +1511,592 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "fb7b6b95",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.79,
+   "src": "estimate",
+   "sid": "session_01GznaATC9muJqSz1Fmx2EeH",
+   "steps": 63,
+   "hist_k": 134,
+   "kinds": {
+    "tool search": 30.8,
+    "whole-file .py read": 1.0,
+    "pictures": 3.4,
+    "small shell commands (listing, moving, copying)": 0.1,
+    "reading notes": 1.2,
+    "reading chat records": 0.4,
+    "app tools (chats, files sent)": 0.8,
+    "start-up reading": 29.7,
+    "Claude's words (thinking and writing)": 27.9,
+    "messages and reminders": 4.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 49,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 6,
+    "other": 7
+   },
+   "split": {
+    "usd": 2.8945,
+    "total": 2.8945,
+    "floor_k": 57,
+    "blocks": {
+     "start-up floor": 38.3,
+     "Claude's words": 23.6,
+     "new writes": 21.1,
+     "carried history": 16.9
+    },
+    "origins": {
+     "start-up floor": 38.3,
+     "Claude's words": 36.0,
+     "result: tool search": 16.0,
+     "messages and reminders": 5.9,
+     "result: pictures": 3.5,
+     "result: other": 0.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 38.3,
+     "thinking": 12.6,
+     "reading kit code": 11.6,
+     "writing code": 11.4,
+     "commands": 8.1,
+     "our hooks (start-up, checks after each step)": 5.1,
+     "looking at pictures": 3.5,
+     "reading notes": 3.2,
+     "writing notes": 1.8,
+     "messages to Sam": 1.7,
+     "start-up and handover tools": 0.6,
+     "background-job notices": 0.5,
+     "helper and chat prompts": 0.4,
+     "reading chat records": 0.3,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "the app's notices and reminders": 0.3,
+     "running checks and tools": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": 26,
+    "work_pct": 0.38,
+    "reads": [
+     [
+      "source/turnhead.py",
+      3.4,
+      0.0591
+     ],
+     [
+      "source/people_turned.py",
+      2.4,
+      0.0388
+     ],
+     [
+      "/tmp/claude-0/s/696313608268/scratchpad/now_s.jpg",
+      1.6,
+      0.0272
+     ],
+     [
+      "source/people_parts.py",
+      1.7,
+      0.0263
+     ],
+     [
+      "notes/r6-turned-heads.md",
+      1.0,
+      0.0192
+     ],
+     [
+      "notes/r6/heads.py",
+      0.9,
+      0.0166
+     ],
+     [
+      "source/people.py",
+      0.8,
+      0.0122
+     ],
+     [
+      "notes/r6/check/samsheet.py",
+      0.4,
+      0.0073
+     ]
+    ],
+    "base_pct": 22.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 10,
+     "shared:handover.py": 4,
+     "film notes": 3,
+     "shared:turnhead.py": 9,
+     "shared:people_parts.py": 8,
+     "shared:people_turned.py": 3,
+     "shared:people.py": 2,
+     "shared:kittests_turned.py": 3,
+     "shared:kittests.py": 7
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      364
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git push --dry-run origin HEAD:claude/create-claude-md-oe8z4g 2>&1 | tail -2; py",
+      "",
+      1547
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/r6-turned-heads.md source/branches.py",
+      "^BROKEN\\|KIT TEST\\|costbook",
+      "",
+      651
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/r6-turned-heads.md notes/next-jobs.md",
+      "Check chat 2\\|^## Next\\|^## ",
+      "",
+      3586
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/r6-turned-heads.md",
+      "cat /tmp/claude-0/-home-user-Animation-/fb7b6b95-8afd-5a77-9715-55a14fded286/tas",
+      "",
+      4199
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "source/*.py",
+      "BAND",
+      "",
+      5161
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "notes/r6/check/ notes/r6/ notes/r6/check/samsheet.py",
+      "ls notes/r6/check/ notes/r6/ ; head -60 notes/r6/check/samsheet.py",
+      "",
+      1608
+     ],
+     [
+      7,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py notes/r6/heads.py",
+      "band\\|BAND\\|bald",
+      "",
+      3715
+     ],
+     [
+      8,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 700,1000p source/turnhead.py",
+      "",
+      6105
+     ],
+     [
+      9,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 790,900p source/turnhead.py",
+      "",
+      6685
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/r6",
+      "S=/tmp/claude-0/s/696313608268/scratchpad && mkdir -p $S && cd notes/r6 && R6=1 ",
+      "",
+      66
+     ],
+     [
+      13,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people.py source/views.py source/turnhead.py",
+      "hair_top\\|'bald\\|bald'",
+      "",
+      2743
+     ],
+     [
+      14,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/*.py",
+      "turnhead.hair(\\|TH.hair(\\|\\.hair(img",
+      "",
+      3083
+     ],
+     [
+      15,
+      "other",
+      "shared:people_parts.py",
+      "source/*.py source/people_parts.py",
+      "^NEW\\|NEW\\[0\\] =\\|NEW\\[0\\]=\\|turned_r6",
+      "",
+      3131
+     ],
+     [
+      16,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py",
+      "hair_top\\|bald\\|BARE",
+      "",
+      820
+     ],
+     [
+      17,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/turnhead.py",
+      "TH.hair(\\|hair(img",
+      "",
+      3487
+     ],
+     [
+      18,
+      "other",
+      "shared:people_turned.py",
+      "source/people_turned.py source/people_parts.py",
+      "'receding'",
+      "",
+      5237
+     ],
+     [
+      19,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_parts.py source/people.py",
+      "def draw_face\\|def face(",
+      "",
+      701
+     ],
+     [
+      20,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people*.py",
+      "def kit_head\\|def face\\b\\|def head(",
+      "",
+      1217
+     ],
+     [
+      21,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1296,1330p source/people.py",
+      "",
+      1954
+     ],
+     [
+      22,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py",
+      "def front_head",
+      "",
+      2517
+     ],
+     [
+      23,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "def strands\\b\\|clipped(img, p, mask, strands\\|clipped(.*strands",
+      "",
+      264
+     ],
+     [
+      24,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/people_turned.py",
+      "hair_c",
+      "",
+      2114
+     ],
+     [
+      25,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py source/turnhead.py",
+      "^import\\|^from",
+      "",
+      800
+     ],
+     [
+      26,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "\\",
+      "",
+      1305
+     ],
+     [
+      27,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "python3 - <<'EOF' p='source/turnhead.py'; s=open(p).read() s=s.replace(\"\"\" col =",
+      "",
+      1265
+     ],
+     [
+      28,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/people_turned.py",
+      "if style == 'receding'",
+      "",
+      575
+     ],
+     [
+      29,
+      "other",
+      "shared:people_parts.py",
+      "source/people_parts.py notes/r6",
+      "\\",
+      "",
+      66
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "head -30 phone.py",
+      "",
+      653
+     ],
+     [
+      32,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/696313608268/scratchpad; R6=1 timeout 300 python3 phone.py $S/",
+      "",
+      11
+     ],
+     [
+      35,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py source/coplifting*.py",
+      "^def \\|bald\\|blindfold",
+      "",
+      4292
+     ],
+     [
+      36,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py",
+      "sed -n 78,95p source/kittests_turned.py; sed -n 174,207p source/kittests_turned.",
+      "",
+      2935
+     ],
+     [
+      37,
+      "other",
+      "shared:kittests_turned.py",
+      "source/kittests_turned.py source/kittests.py",
+      "s depth as a share of crown to chin, how\n    far its colour lies from the hair",
+      "",
+      491
+     ],
+     [
+      38,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 600 python3 source/kittests.py bald_ring_close_cut back_head_ends_at_nap",
+      "",
+      456
+     ],
+     [
+      39,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/kittests_turned.py /home/user/Animation-/source/kittes",
+      "sed -i 's/^BAND = (0.3, 0.32, 0.46, 0.64, 0.01)/BAND = (0.3, 0.34, 0.46, 0.62, 0",
+      "",
+      76
+     ],
+     [
+      41,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for t in back_head_ends_at_nape glasses_arms_turned far_edge_keeps_hair pale_hai",
+      "",
+      294
+     ],
+     [
+      42,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^ok\\|^PASS",
+      "",
+      24
+     ],
+     [
+      43,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^ok\\|^PASS",
+      "",
+      267
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "sleep 240; cat /tmp/claude-0/-home-user-Animation-/fb7b6b95-8afd-5a77-9715-55a14",
+      "",
+      197
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "sleep 540; tail -3 /tmp/claude-0/s/696313608268/scratchpad/kt.txt",
+      "",
+      251
+     ],
+     [
+      47,
+      "other",
+      "other",
+      "",
+      "^FAIL|NEW RED|ERROR ",
+      "",
+      1971
+     ],
+     [
+      48,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py notes/r6",
+      "cd /home/user/Animation- && git stash -q && timeout 300 python3 source/kittests.",
+      "",
+      312
+     ],
+     [
+      49,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "cd /home/user/Animation- && git stash -q && timeout 300 python3 source/kittests.",
+      "",
+      164
+     ],
+     [
+      50,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "kittests:\\|FAIL",
+      "",
+      133
+     ],
+     [
+      53,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "cd /home/user/Animation- && python3 source/handover.py --help 2>&1 | head -30; g",
+      "",
+      3033
+     ],
+     [
+      54,
+      "other",
+      "film notes",
+      "notes/r6-turned-heads.md notes/r6/r6-ring-before-after.jpg notes/r6/band/samshee",
+      "Sam, 17 Dec: Y to the balding band fix",
+      "",
+      20
+     ],
+     [
+      58,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/r6-turned-heads.md",
+      "^BROKEN\\|^KIT TEST",
+      "",
+      241
+     ],
+     [
+      59,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge -q --no-edit ori",
+      "",
+      209
+     ],
+     [
+      60,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/kittests.py",
+      "kittests:",
+      "",
+      631
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},

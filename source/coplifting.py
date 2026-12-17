@@ -121,6 +121,8 @@ def frame(view, stand=None, t=None):
             got = state(who, t)
             if got:
                 sp, joints, hy = got
+        if who == 'manager':
+            sp = dict(sp, lip_scale=0.75)         # Sam, 17 Dec: her resting lips 25% smaller (they dwarfed her talking mouth)
         k = L.ppm(cd) * 0.00152 * sp.get('height', 1.75) / 1.75
         sx, sole_y = L.p(cx, cd, 0.0)
         first = []
@@ -1024,6 +1026,13 @@ def caption_at(t):
     return SUB.caption_at(LINES, t, PIECE_FIX)
 
 
+def overlay(img, t):
+    c = caption_at(t)
+    if c:
+        SUB.draw(img, c)                            # the kit's look (rule 62), on last so wording never re-renders
+    return img
+
+
 def soundtrack(stems=False):
     import audiokit as AK
     n = int(DUR * AK.SR) + 1
@@ -1047,7 +1056,7 @@ if __name__ == '__main__':
         a = sys.argv[1:]
         small = '--small' in a
         E.render(FILM, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=12, dur=DUR,
-                 picture=picture, overlay=lambda img, t: img, shot_of=shot_of,
+                 picture=picture, overlay=overlay, shot_of=shot_of,
                  sound=soundtrack, write_wav=AK.write_wav,
                  set_ss=lambda v: setattr(_setup()['B'], 'SS', v), crf=26 if small else 20, reuse='--reuse' in a,
                  redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),

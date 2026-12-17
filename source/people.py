@@ -278,12 +278,10 @@ BEFORE_TURNED_R6 = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool'
 # in a suit and tie wear a real one (body.real_tie: the collar round the neck, its points over a tapering knot, the
 # blade widening and running on behind the jacket's button); every film with a people file before then keeps its ties
 BEFORE_REAL_TIE = BEFORE_KNEE_CLOTH + ('coplifting',)
-# Armpit line (Sam, 17 Dec, a new note: "too much open area" where the inner arm meets the shoulder; the arm analysis,
-# notes/arm-analysis.md): a new film's arm line starts at the armpit and runs up as the sleeve's seam (limbs.ARMHOLE).
-# ARMHOLE_ON stays False until Sam's Y on the before/after sheet; then True and 'armhole' joins NEW_FILM_KEYS.
-# Every film with a cast before then keeps its arms as drawn.
-ARMHOLE_ON = False
-BEFORE_ARMHOLE = BEFORE_KNEE_CLOTH + ('coplifting', 'vetoed')
+# R22 arms (Sam's Y, 17 Dec: "build the trial's arm into the kit for new films only"; notes/r22-arms.md): a new
+# film's arm is sized from the measured body per view and shows whole from the shoulder's top (limbs.R22,
+# limbs.r22_arm_w); every film with a cast before then keeps its arms as drawn.
+BEFORE_ARM_R22 = BEFORE_REAL_TIE + ('vetoed',)
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -1076,6 +1074,9 @@ def load(film):
         for k in NEW_FILM_KEYS:                   # against the head by depth; solid_seat: the trousers one shape
             if nf.get(k):                         # over the knee (each: new films only)
                 sp[k] = True
+        if sp.get('arm_r22'):                     # R22: the arm's width from the shoulders and clothes
+            import limbs
+            sp['arm_w'] = limbs.r22_arm_w(sp)
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
@@ -1093,7 +1094,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1117,8 +1118,8 @@ def new_film_flags(film):
         out['turned_r6'] = True
     if film not in BEFORE_REAL_TIE:
         out['real_tie'] = True
-    if ARMHOLE_ON and film not in BEFORE_ARMHOLE:
-        out['armhole'] = True
+    if film not in BEFORE_ARM_R22:
+        out['arm_r22'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
     out['hair_solid'] = True
@@ -1137,6 +1138,9 @@ def crowd_person(d, i, s=0, job=None):
     for k in NEW_FILM_KEYS:
         if nf.get(k):
             sp[k] = True
+    if sp.get('arm_r22'):                          # R22: the arm's width from the shoulders and clothes
+        import limbs
+        sp['arm_w'] = limbs.r22_arm_w(sp)
     if nf.get('grin_scaled') and sp.get('kit_house') is not None:
         sp['kit_house']['grin_scaled'] = True
     if nf.get('hair_solid') and sp.get('kit_face', {}).get('hair') == 'bob':

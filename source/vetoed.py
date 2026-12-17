@@ -105,7 +105,8 @@ T['pour'] = T['mark2'] + 0.4                      # poured over the paper and de
 T['matchbox'] = T['pour'] + 2.0
 T['strike'] = T['matchbox'] + 0.6
 T['fire'] = T['strike'] + 0.8                     # the match dropped: the desk goes up
-AT3 = T['fire'] + 2.2 - WORD['vetoed1']           # they stare across the flames, then "Vetoed. I vetoed it."
+AT3 = T['fire'] + 4.2 - WORD['vetoed1']           # they stare across the flames (2 s longer: Sam, 17 Dec, "linger on them
+#                                                   staring ... whilst the fire spreads even further"), then "Vetoed. I vetoed it."
 L[3]['start'], L[3]['end'] = AT3 + 1.15, AT3 + 3.86
 for _ln, _at in ((L[1], AT1), (L[3], AT3)):
     _ln['at'] = _at
@@ -157,14 +158,14 @@ LOOKS_AT = {'aide': 'trump', 'trump': 'aide'}     # Trump never looks away from 
 # Trump steps out past its left end, the raised axe keeps headroom; true sizes (desk 1.83 x 0.76 m, Trump 1.90 m, the
 # aide 1.80 m): the aide only looks taller for standing 1.1 m nearer the lens.
 CAMS = {'door': MV.SHOT_CAMS['door'],
-        'desk': ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2500)}
+        'desk': ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2750)}   # 10% closer in (Sam, 17 Dec: "the Trump action is too small"; was 2500)
 BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam, 17 Dec: the pistol, axe, kerosene)
     ('paper down', T['lay'] + 0.25), ('the stare', T['stare'] + 1.5), ('shot 1', T['shot1'] + 0.02),
     ('shots 2-4', T['shot3'] + 0.3), ('out left', T['gone1'] + 0.3), ('axe in', T['in1'] + 0.9),
     ('chop: up', T['chop1'] - 0.4), ('chop: bite', T['chop1'] + 0.2), ('between chops', T['chop2'] + 0.7),
     ('kerosene in', T['in2'] + 1.0), ('the pour', T['pour'] + 1.0), ('the match', T['strike'] + 0.3),
     ('the desk goes up', T['fire'] + 0.7), ('"Vetoed."', L[3]['start'] + 0.3)]}
-HOOK = None                                       # Sam's, when he gives it (never suggested)
+HOOK = 'President Vetoes Epstein Bill 🇺🇸'          # Sam's (17 Dec)
 
 # The blocking (metres, plan: x east = screen right in shot 2, z north = away from the desk camera).
 DESK_FRONT = MS.DESK[1] - 0.455                   # the Resolute desk's front face (0.91 deep)
@@ -184,6 +185,17 @@ DOOR_PATH = [(MS.wp(MV.DOOR_A, 0.0, -0.9)[0], MS.wp(MV.DOOR_A, 0.0, -0.9)[2]),  
              MARKS['aide_enter']]                                                # on towards the desk
 WALK = 0.6                                        # metres a second: careful and proper (head and shoulders still in
 #                                                   shot at the cut; faster, he reaches the lens and his head is cut)
+# Shot 2 (Sam, 17 Dec: "walk in from the side of the desk shot and then end up standing in position, then putting the
+# paper down"): from just out of frame on the right (the frame's edge is x 1.46 at the desk's front) straight to his
+# laying spot, a step quicker than the corridor; he stops, settles, then lays it down as "into law" ends. Trump still
+# stands at the same moment, so everything after (pistol, axe, pour, fire, their sounds) is where it was; the
+# silence before he stands is shorter (3.0 -> 2.5 s).
+AIDE_START = (1.75, MARKS['aide_lay'][1])
+WALK2, WALK2_SPS = 0.75, 1.8
+T['arrive'] = T['cut2'] + math.dist(AIDE_START, MARKS['aide_lay']) / WALK2
+T['lay'] = T['arrive'] + 0.65                     # settle 0.2 s, reach 0.3 s, let go (the keys in _aide_keys)
+T['back'] = max(L[1]['end'] + 0.05, T['lay'] + 0.45)
+T['stare'] = T['back'] + 0.6                      # (T['stand'] and all after keep their times)
 
 
 def shot_of(t):
@@ -215,13 +227,17 @@ def aide_at(t):
     """(x, z, walking) for the aide: shot 1 along the door path from just behind the door; shot 2 between marks."""
     if shot_of(t) == 'door':
         return None
-    lay_arrive = T['lay'] - 0.15
-    keys = [(T['cut2'], MARKS['aide_enter']), (lay_arrive, MARKS['aide_lay']), (T['back'] + 0.05, MARKS['aide_lay']),
+    if t < T['arrive']:                                # walking in from the right, at an even pace
+        u = (t - T['cut2']) / (T['arrive'] - T['cut2'])
+        (ax, az), (bx, bz) = AIDE_START, MARKS['aide_lay']
+        return ax + (bx - ax) * u, az + (bz - az) * u, True
+    lay_arrive = T['arrive']
+    keys = [(lay_arrive, MARKS['aide_lay']), (T['back'] + 0.05, MARKS['aide_lay']),
             (T['back'] + 0.6, MARKS['aide_mark']), (T['shot1'], MARKS['aide_mark']),
             (T['shot1'] + 0.3, MARKS['aide_reel']), (T['fire'], MARKS['aide_reel']),
             (T['fire'] + 0.4, MARKS['aide_fear'])]
     x, z = _between(t, keys)
-    moving = T['cut2'] <= t < lay_arrive or T['back'] + 0.05 <= t < T['back'] + 0.6
+    moving = T['back'] + 0.05 <= t < T['back'] + 0.6
     return x, z, moving
 
 
@@ -320,6 +336,13 @@ def _aide_keys(t):
     return k
 
 
+def _aide_moved(t):
+    """Metres the aide has walked in shot 2 since he arrived (sampled along aide_at), for the feet."""
+    n = max(1, int((t - T['arrive']) * 50))
+    pts = [aide_at(T['arrive'] + (t - T['arrive']) * i / n)[:2] for i in range(n + 1)]
+    return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+
+
 def aide_pose(t, sp, x, z):
     """(joints, facing) for the aide in shot 2, moved between the board's key poses by numbers: carrying the bill in,
     turning to the desk and laying it down, hands back, square to us and back to his mark, hands together; a jolt
@@ -327,9 +350,21 @@ def aide_pose(t, sp, x, z):
     facing: None = square to the lens, or (share, degrees) = that share of the way turned to `degrees`."""
     import moves
     la, lay, back = T['lay'] - 0.15, T['lay'], T['back']
-    walking = T['cut2'] <= t < la or back + 0.05 <= t < back + 0.6 or T['shot1'] <= t < T['shot1'] + 0.3
-    j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
-    turn = _ease((t - (la - 0.3)) / 0.3) * (1.0 - _ease((t - (back - 0.25)) / 0.3))   # to the desk and back again
+    if t < T['arrive']:                                # the walk in (moves.front_walk: steps from the distance)
+        d = WALK2 * (t - T['cut2'])
+        j = moves.front_walk(sp, d, WALK2, sps=WALK2_SPS)
+        for side, sg in (('L', -1), ('R', 1)):
+            V.arm_to(j, side, (sg * AIDE_CARRY[0], AIDE_CARRY[1], AIDE_CARRY[2]), 'down', 'fist')
+        j['props'] = [VP.held_paper(sp.get('height', 1.75) / 1.75)]
+        j['grip'] = {'L', 'R'}
+        k = _ease((t - (T['arrive'] - 0.35)) / 0.35)      # the last step swings him a touch towards the desk
+        return j, (1.0, -90.0 + 12.0 * k)
+    walking = back + 0.05 <= t < back + 0.6 or T['shot1'] <= t < T['shot1'] + 0.3
+    if walking:                                        # the short steps back: feet from the distance moved
+        j = moves.front_walk(sp, _aide_moved(t), 0.4, sps=1.7)
+    else:
+        j = V.standing(sp)
+    turn = 1.0 - _ease((t - (back - 0.25)) / 0.3)      # he arrives turned to the desk; square to us again after
     reach = _ease((t - (la - 0.3)) / (lay - la + 0.25)) * (1.0 - _ease((t - lay - 0.05) / 0.35))
     j['lean'] = 18.0 * reach                           # leaning in over the desk's edge with the reach
     if t < back + 0.6:
@@ -354,6 +389,7 @@ def aide_pose(t, sp, x, z):
     return j, None
 
 
+FACE_MAX = 18.0                                   # degrees: the most he turns from the lens in shot 1 (front drawing)
 WALK_SPS = 1.7                                    # his steps a second: a careful, proper pace; each step WALK / WALK_SPS
 #                                                   (0.35 m), so the feet match the floor (Sam, 17 Dec: the walk-in
 #                                                   'looks ridiculous': the brisk 2.6-step gait on this 0.6 m/s path
@@ -366,7 +402,14 @@ def _walk_in(t, d, sp):
     held in both hands rides with his body, lifting a touch as he sinks (it has a little weight of its own)."""
     import moves
     x, z, f0 = MV.trump_path(d, DOOR_PATH)
-    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS)
+    # Square-ish to the lens (Sam, 17 Dec: "when the aide turns 3/4 -- still our weakest visual"): the path bends only
+    # 23-32 degrees off the lens, but past 22.5 the kit draws its full 45-degree three-quarter. He faces within
+    # FACE_MAX of the lens (the front drawing) and steps a little across to follow the path (front_walk heading).
+    tc = MS.to_cam(cam_for(t), x, z)
+    off = ((f0 - tc + 180) % 360) - 180
+    f0, heading = tc + max(-FACE_MAX, min(FACE_MAX, off)), 0.0
+    heading = ((f0 - MV.trump_path(d, DOOR_PATH)[2] + 180) % 360) - 180
+    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS, heading=heading)
     j = _hold_paper(j, sp)
     lag = -0.35 * (j['bob'] - moves.front_walk(sp, max(0.0, d - 0.04), WALK, sps=WALK_SPS)['bob'])
     for side in 'LR':                                  # the hands trail the body's dip by a few hundredths of a second
@@ -401,9 +444,11 @@ def aide_item(t):
         f = MS.to_cam(c, x, z)                         # square to the lens, or part-way turned to the desk
         if facing is not None:
             f = f + (facing[1] - f) * facing[0]
+        m = j.get('_sway', 0.0) * V.M_PER_UNIT * sp.get('height', 1.75) / 1.75   # the weight over the standing foot
+        sx, sz = x - m * math.cos(math.radians(f)), z + m * math.sin(math.radians(f))
         import cover
         with cover.person(im, 'aide', _lens_d(c, x, z)):   # her true distance (as Trump's, axe chat 5)
-            MS.put(im, c, sp, x, z, f, j, t)
+            MS.put(im, c, sp, sx, sz, f, j, t)
     return (x, z, draw)
 
 
@@ -456,22 +501,34 @@ def _recoil(t):
     return max(_blip(t, T[f'shot{i}'], 0.05, 0.25) for i in (1, 2, 3, 4))
 
 
-def _axe():
-    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+def _practice(name):
+    """A practice-folder module, loaded WITHOUT its side effects on the shared kits (Sam, 17 Dec: the desk chair
+    "noticeably changes shape as he's coming back with the axe": practice.py sets MS.DESK_CHAIR = (0, 4.2) when it
+    loads, and the film first loaded it on the axe return's first frame, so the chair jumped back 0.45 m mid-shot).
+    Every setting of the room, the drawing kits and the people kit is put back as it was before the load."""
+    import importlib
+    if name in sys.modules:
+        return sys.modules[name]
     p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
     if p not in sys.path:
         sys.path.insert(0, p)
-    import vetoed_axe
-    return vetoed_axe
+    kits = [MS, MV, MC, B, body, V, people, VP]
+    keep = [(m, k, getattr(m, k)) for m in kits for k in dir(m) if k.isupper() or k in ('SS',)]
+    mod = importlib.import_module(name)
+    for m, k, v in keep:
+        if getattr(m, k, None) is not v:
+            setattr(m, k, v)
+    return mod
+
+
+def _axe():
+    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+    return _practice('vetoed_axe')
 
 
 def _pm():
     """The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
-    p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
-    if p not in sys.path:
-        sys.path.insert(0, p)
-    import pourmatch
-    return pourmatch
+    return _practice('pourmatch')
 
 
 def trump_pose(t, sp, walking):
@@ -533,11 +590,14 @@ def trump_items(t, cm):
     from PIL import ImageFilter
     sp = trump_sp(t)
     how, (x, z) = trump_at(t)
-    if how == 'seated':
-        return [(x, z - 0.25, lambda im, c: MS.put_seated(im, c, sp, x, z, 180.0, t))]   # sorted at the seat's front
+    import cover                                     # his true distance, seated and rising too (complex-move fault
+    if how == 'seated':                              # 2: 9.6-10.2 s read his depth from his drawn size)
+        return [(x, z - 0.25, lambda im, c: (cover.at('trump', _lens_d(c, x, z)),
+                                             MS.put_seated(im, c, sp, x, z, 180.0, t))[1])]   # sorted at the seat's front
     if how == 'rising':
         j, _ = trump_pose(t, sp, False)
-        return [(x, z - 0.25, lambda im, c: MS.put(im, c, sp, x, z, 180.0, j, t))]
+        return [(x, z - 0.25, lambda im, c: (cover.at('trump', _lens_d(c, x, z)),
+                                             MS.put(im, c, sp, x, z, 180.0, j, t))[1])]
     st = MARKS['trump_stand']
     walking = math.dist((x, z), st) > 0.02
     j, fwd = trump_pose(t, sp, walking)
@@ -687,6 +747,54 @@ def _desk_fire_cells():
 
 
 P_TOP = 0.766                                     # the desk top (pourmatch.TOP)
+FLOOR_FIRE_DELAY = 0.5                            # s after the desk's edge is alight: burning kerosene drips over it
+FLOOR_FIRE_SPEED = 0.25                           # m/s: the front creeping over the rug round the desk's base
+FLOOR_FIRE_CLEAR = 0.45                           # m: never under the aide (his mark leaning away from the fire)
+
+
+@functools.lru_cache(None)
+def _floor_fire_cells():
+    """The fire spreading even further (Sam, 17 Dec, the held stare): off the burning desk top onto the rug round its
+    base, along the front and out past both ends (the back is hidden by the desk). Each cell catches FLOOR_FIRE_DELAY
+    after the nearest desk-top cell, then the front creeps at FLOOR_FIRE_SPEED; cause and effect, never under the aide."""
+    import numpy as np
+    top = _desk_fire_cells()
+    if not top:
+        return ()
+    cx, cz = MS.DESK
+    aide = MARKS['aide_fear']
+    out = []
+    for i, x in enumerate(np.arange(cx - 1.30, cx + 1.31, DESK_FIRE_CELL)):
+        for j, z in enumerate(np.arange(cz - 0.80, cz + 0.50, DESK_FIRE_CELL)):
+            if abs(x - cx) < 0.93 and abs(z - cz) < 0.47:
+                continue                                                     # under the desk itself
+            if math.dist((x, z), aide) < FLOOR_FIRE_CLEAR:
+                continue
+            edge = min(top, key=lambda q: math.dist((x, z), (q[0][0], q[0][2])))
+            gap = math.dist((x, z), (edge[0][0], edge[0][2]))
+            r = np.random.default_rng(i * 97 + j * 29 + 11)
+            out.append((np.array((x, 0.0, z)), edge[1] + FLOOR_FIRE_DELAY + gap / FLOOR_FIRE_SPEED,
+                        0.42 * r.uniform(0.6, 1.0), int(r.integers(1, 9999))))
+    return tuple(out)
+
+
+def floor_fire_item(t):
+    """The rug alight round the desk's base (its own item: sorted by its nearest flames, so the desk front is behind
+    it and the aide, nearer, in front)."""
+    import numpy as np
+    cells = [(c, h * (1 - np.exp(-(t - t_on) * 3.0)), seed) for c, t_on, h, seed in _floor_fire_cells() if t > t_on]
+    if not cells:
+        return None
+
+    def draw(im, c):
+        kk = im.size[0] / 1080.0
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(lay)
+        for w, h, seed in sorted(cells, key=lambda q: -q[0][2]):          # far first
+            (x, y), kc = c.project((w[0], 0.0, w[2]))
+            MV.flames(dr, x * kk, y * kk, DESK_FIRE_CELL * 1.5 * kc * kk, h * kc * kk, t, seed, n=3, lw=2.0 * kk)
+        im.alpha_composite(lay)
+    return (0.0, min(q[0][2] for q in cells) - 0.05, draw)
 
 
 def flying_gun_item(t):
@@ -771,6 +879,9 @@ def people_at(t):
             out += _pm().items(t)
         if t >= T['fire']:
             out.append(fire_item(t))
+            fl = floor_fire_item(t)
+            if fl:
+                out.append(fl)
     return out
 
 

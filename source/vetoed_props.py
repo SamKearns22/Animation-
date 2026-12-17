@@ -131,6 +131,8 @@ def held_paper(f=1.0, tilt=-4.0):
         c = _between_fists(j2)
         a = math.radians(tilt)
         yaw = j2.get('yaw', 0.0)       # the sheet turns with his body (Sam, 17 Dec: square to us while he turned, it floated)
+        yaw = max(-66.0, min(66.0, ((yaw + 180) % 360) - 180))   # but never edge-on: side-on he angles it to us a little,
+        #                                                          so the bill still reads (40% of its face at least)
 
         def P(x, y):
             (sx, sy), _ = V.project(((x * math.cos(a) - y * math.sin(a)) * u,

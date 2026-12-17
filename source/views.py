@@ -110,6 +110,15 @@ def snap(yaw):
     return m, y < 0
 
 
+def drawn_snap(yaw):
+    """snap() as views.person DRAWS it: front on (0) and from behind (180) are never mirrored, whichever side of 0 the
+    yaw is (views_d.person). Every tool that aims at the drawing (held3d.body_point, touching) must use this, not
+    snap(): complex-move fault 10 (Vetoed pour, 17 Dec): at yaw -2.7 snap() said mirrored, the drawing was not, and
+    held3d aimed a fist meant for world x -0.42 at +0.33."""
+    deg, mirror = snap(yaw)
+    return deg, (False if deg in (0, 180) else mirror)
+
+
 RAISED_OVER = True     # a hand raised in front of the face is drawn over the head (chat 8; kittests switch it off)
 ARM_EDGE, ARM_EDGE_COLOUR = 5, (128, 134, 150)   # j['arm_front']: the pale edge (px filter size) round an arm drawn over the head
 RAISED_HAND_R = 26     # the house circle hand's radius: a raised hand overlapping the head's edge counts as over it

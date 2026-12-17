@@ -18790,86 +18790,123 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.08,
+   "cost": 0.33,
    "src": "estimate",
    "sid": "session_01U3pKR1pV9zCwC532WExiDB",
-   "steps": 6,
-   "hist_k": 63,
+   "steps": 55,
+   "hist_k": 115,
    "kinds": {
-    "film-file search": 2.8,
-    "tool search": 4.4,
-    "start-up reading": 83.0,
-    "Claude's words (thinking and writing)": 8.1,
-    "messages and reminders": 1.7
+    "film-file search": 15.9,
+    "tool search": 10.7,
+    "routine": 0.4,
+    "renders": 1.5,
+    "pictures": 1.6,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "start-up reading": 37.1,
+    "Claude's words (thinking and writing)": 26.6,
+    "messages and reminders": 5.9
    },
    "calls": {
-    "film-file search": 2,
-    "tool search": 2,
+    "film-file search": 17,
+    "tool search": 21,
     "whole-file .py read": 0,
     "page.py": 0,
-    "routine": 0,
-    "renders": 0,
-    "pictures": 0,
-    "other": 0
+    "routine": 1,
+    "renders": 3,
+    "pictures": 3,
+    "other": 1
    },
    "split": {
-    "usd": 0.3045,
-    "total": 0.3045,
+    "usd": 1.2046,
+    "total": 1.2046,
     "floor_k": 57,
     "blocks": {
-     "start-up floor": 85.4,
-     "Claude's words": 7.2,
-     "new writes": 7.0,
-     "carried history": 0.4
+     "start-up floor": 45.1,
+     "Claude's words": 22.5,
+     "new writes": 18.7,
+     "carried history": 13.7
     },
     "origins": {
-     "start-up floor": 85.4,
-     "Claude's words": 8.3,
-     "result: film-file search": 2.3,
-     "result: tool search": 2.2,
-     "messages and reminders": 1.8
+     "start-up floor": 45.1,
+     "Claude's words": 32.3,
+     "result: film-file search": 7.3,
+     "messages and reminders": 7.2,
+     "result: tool search": 6.2,
+     "result: pictures": 1.1,
+     "result: renders": 0.8
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 85.4,
-     "commands": 2.9,
-     "messages to Sam": 2.8,
-     "thinking": 2.5,
-     "our hooks (start-up, checks after each step)": 1.8,
-     "small shell commands (listing, moving, copying)": 1.7,
-     "reading notes": 1.7,
-     "reading film code": 0.7,
-     "reading files outside the project (scratch, logs)": 0.5
+     "start-up reading (rules, tools, first files)": 45.1,
+     "thinking": 11.4,
+     "commands": 9.9,
+     "writing code": 6.7,
+     "our hooks (start-up, checks after each step)": 6.1,
+     "reading film code": 5.3,
+     "messages to Sam": 3.9,
+     "reading kit code": 1.9,
+     "small shell commands (listing, moving, copying)": 1.5,
+     "renders": 1.4,
+     "running checks and tools": 1.4,
+     "reading guides": 1.4,
+     "looking at pictures": 1.1,
+     "reading notes": 0.9,
+     "background-job notices": 0.6,
+     "writing notes": 0.5,
+     "messages from Sam": 0.4,
+     "reading files outside the project (scratch, logs)": 0.3,
+     "reading chat records": 0.1,
+     "the app's notices and reminders": 0.1
     },
     "leftover": 0.0
    },
    "start": {
     "floor_k": 57,
-    "work_step": null,
-    "work_pct": null,
+    "work_step": 18,
+    "work_pct": 0.14,
     "reads": [
      [
       "story/coplifting-page-shared.md",
       1.0,
-      0.0042
+      0.0092
+     ],
+     [
+      "source/takes.py",
+      1.0,
+      0.0084
+     ],
+     [
+      "source/words.py",
+      0.8,
+      0.0063
+     ],
+     [
+      "source/satire_template.py",
+      0.8,
+      0.0063
      ],
      [
       "source/coplifting.py",
       0.4,
-      0.0015
+      0.0033
      ]
     ],
-    "base_pct": 9.5
+    "base_pct": 25.9
    },
    "search": {
     "show": 0,
     "film": {
-     "no show": 2
+     "no show": 17
     },
     "other": {
-     "other": 2
+     "other": 11,
+     "guides": 5,
+     "shared:takes.py": 1,
+     "shared:words.py": 2,
+     "shared:dwpd.py": 1,
+     "shared:world.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -18906,6 +18943,560 @@
       "cd /home/user/Animation-; sed -n 762,782p source/coplifting.py",
       "",
       1498
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/film-quality-rules.md",
+      "m4a\\|takes arrive\\|voice take\\|transcri\\|whisper",
+      "",
+      129
+     ],
+     [
+      7,
+      "other",
+      "shared:takes.py",
+      "source/takes.py guides/*.md source/audio",
+      "takes.py",
+      "",
+      4050
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "notes/coplifting.md story/coplifting* guides/*.md /root/.claude/uploads/*/.saved",
+      "C1_[0-9]|M_[0-9]|C2_[0-9]",
+      "",
+      611
+     ],
+     [
+      10,
+      "other",
+      "guides",
+      "/root/.claude/uploads/*/ source/*.py guides/*.md",
+      "whisper|vosk|speech|torch|transformers",
+      "",
+      1597
+     ],
+     [
+      11,
+      "other",
+      "shared:words.py",
+      "source/words.py source/satire_template.py",
+      "cd /home/user/Animation-; sed -n 1,45p source/words.py; ls ~/.cache/huggingface/",
+      "",
+      6457
+     ],
+     [
+      12,
+      "other",
+      "shared:words.py",
+      "/root/.claude/uploads/*/ source/words.py",
+      "cd /home/user/Animation-; mkdir -p sounds/coplifting; cd /root/.claude/uploads/*",
+      "",
+      4044
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/coplifting.py guides/job-packs.md",
+      "sounds\\|takes\\.\\|MA\\.\\|words\\|def soundtrack\\|animatic",
+      "",
+      2950
+     ],
+     [
+      14,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "recording\\|takes",
+      "",
+      1507
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/disgraced.py source/brexit_is_done.py source/dwpd.py source/coplifting.py",
+      "timed_lines\\|takes\\.clean\\|SOUNDS\\|def soundtrack\\|def subtitle",
+      "",
+      5124
+     ],
+     [
+      16,
+      "film",
+      "before show",
+      "source/dwpd.py source/coplifting.py",
+      "LINES\\|word_at\\|mouth",
+      "",
+      5679
+     ],
+     [
+      17,
+      "film",
+      "before show",
+      "source/coplifting.py source/words.py source/subtitles.py source/audiokit.py",
+      "def track",
+      "",
+      4121
+     ],
+     [
+      18,
+      "film",
+      "before show",
+      "source/coplifting.py source/audiokit.py",
+      "m",
+      "",
+      698
+     ],
+     [
+      19,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py source/film_engine.py",
+      "return\\|master",
+      "",
+      491
+     ],
+     [
+      20,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation-; sed -i 's/ return AK.master(voice, end=DUR)/ mix, g = ",
+      "",
+      801
+     ],
+     [
+      21,
+      "film",
+      "before show",
+      "source/coplifting.py source/preflight.py",
+      "cd /home/user/Animation-; python3 - <<'EOF' p='source/coplifting.py' s=open(p).r",
+      "",
+      782
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation-; git add sounds/coplifting source/coplifting.py; git st",
+      "",
+      579
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g 2>&",
+      "",
+      266
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "",
+      "tail -c 3500 /tmp/claude-0/-home-user-Animation-/026591a5-0797-593c-b72e-d11b883",
+      "",
+      2206
+     ],
+     [
+      25,
+      "film",
+      "before show",
+      "story/coplifting-moves.txt",
+      "cd /home/user/Animation-; python3 - <<'EOF' 2>&1 | tail -20 import sys,re; sys.p",
+      "",
+      188
+     ],
+     [
+      26,
+      "film",
+      "before show",
+      "story/coplifting-moves.txt source/coplifting.py source/preflight.py",
+      "uh\"",
+      "",
+      423
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "sleep 110; tail -15 /tmp/cp-pre.txt",
+      "",
+      818
+     ],
+     [
+      28,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "FAIL\\|error\\|stop\\|refus",
+      "",
+      935
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "",
+      "sleep 115; tail -2 /tmp/cp-render.txt",
+      "",
+      24
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      267
+     ],
+     [
+      32,
+      "film",
+      "before show",
+      "story/coplifting-moves.txt source/coplifting.py",
+      "cd /home/user/Animation-; git add story/coplifting-moves.txt source/coplifting.p",
+      "",
+      147
+     ],
+     [
+      33,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      129
+     ],
+     [
+      34,
+      "other",
+      "other",
+      "",
+      "tail -5 /tmp/cp-render.txt; ls -la /home/user/Animation-/animations/coplifting-a",
+      "",
+      564
+     ],
+     [
+      35,
+      "other",
+      "guides",
+      "guides/*.md",
+      "not sendable",
+      "",
+      955
+     ],
+     [
+      36,
+      "film",
+      "before show",
+      "source/coplifting.py source/world.py",
+      "LAYER",
+      "",
+      6104
+     ],
+     [
+      37,
+      "film",
+      "before show",
+      "source/coplifting.py source/places.py",
+      "def paint_with",
+      "",
+      2397
+     ],
+     [
+      38,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation-; mkdir -p /tmp/st; python3 source/coplifting.py stills ",
+      "",
+      83
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; python3 - <<'EOF' 2>&1 | tail -3 import sys; sys.path.",
+      "",
+      12
+     ],
+     [
+      41,
+      "other",
+      "shared:world.py",
+      "source/world.py source/*.py",
+      "ALLOWED_LAYER\\|LAYER_OK",
+      "",
+      2405
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status --short | head -8; git add -A animations/co",
+      "",
+      518
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "cf946f94",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "sonnet",
+   "cost": 0.13,
+   "src": "estimate",
+   "sid": "session_01GznaATk3vPGJpWFH4ZF2sx",
+   "steps": 15,
+   "hist_k": 77,
+   "kinds": {
+    "film-file search": 4.7,
+    "tool search": 15.8,
+    "routine": 1.4,
+    "reading guides": 2.0,
+    "start-up reading": 56.6,
+    "Claude's words (thinking and writing)": 15.8,
+    "messages and reminders": 3.7
+   },
+   "calls": {
+    "film-file search": 3,
+    "tool search": 11,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 1,
+    "renders": 0,
+    "pictures": 0,
+    "other": 1
+   },
+   "split": {
+    "usd": 0.4685,
+    "total": 0.4685,
+    "floor_k": 54,
+    "blocks": {
+     "start-up floor": 62.7,
+     "new writes": 19.5,
+     "Claude's words": 13.4,
+     "carried history": 4.3
+    },
+    "origins": {
+     "start-up floor": 62.7,
+     "Claude's words": 17.5,
+     "result: tool search": 10.5,
+     "messages and reminders": 4.1,
+     "result: other": 2.5,
+     "result: film-file search": 2.5,
+     "result: routine": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 62.7,
+     "commands": 10.5,
+     "reading notes": 8.2,
+     "thinking": 5.7,
+     "reading guides": 3.7,
+     "our hooks (start-up, checks after each step)": 3.5,
+     "renders": 2.5,
+     "messages to Sam": 1.2,
+     "reading kit code": 0.8,
+     "background-job notices": 0.6,
+     "small shell commands (listing, moving, copying)": 0.3,
+     "start-up and handover tools": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 54,
+    "work_step": 6,
+    "work_pct": 0.09,
+    "reads": [
+     [
+      "notes/coplifting.md",
+      1.8,
+      0.0094
+     ],
+     [
+      "story/status.md",
+      1.5,
+      0.008
+     ],
+     [
+      "guides/film-quality-rules.md",
+      1.4,
+      0.0075
+     ],
+     [
+      "guides/preflight.md",
+      0.9,
+      0.0044
+     ],
+     [
+      "guides/job-packs.md",
+      0.3,
+      0.0014
+     ],
+     [
+      "story/follow-lines.md",
+      0.3,
+      0.0014
+     ]
+    ],
+    "base_pct": 16.3
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 3
+    },
+    "other": {
+     "other": 6,
+     "guides": 2,
+     "film notes": 3
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "coplift",
+      "",
+      1184
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "/home/user/Animation-/guides/film-quality-rules.md",
+      "^#+ .*(Asking me before|For the end of every chat|final)",
+      "",
+      34
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "story/status.md notes/coplifting.md",
+      "head -60 story/status.md; echo ----; head -60 notes/coplifting.md; ls out | grep",
+      "",
+      12330
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/coplifting.md",
+      "final",
+      "",
+      3474
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/coplifting.md story/follow-lines.md",
+      "animatic 10\\|animatic10\\|hook",
+      "",
+      3381
+     ],
+     [
+      6,
+      "other",
+      "guides",
+      "guides/preflight.md",
+      "Stage 5",
+      "",
+      3626
+     ],
+     [
+      8,
+      "film",
+      "before show",
+      "source/finish.py story/coplifting-page.md",
+      "hook",
+      "",
+      5256
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "source/coplifting.py source/data/coplifting",
+      "^HOOK\\|^TITLE",
+      "",
+      322
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "notes/archive/coplifting-handovers.md notes/handover*.md source/coplifting.py",
+      "coplifting",
+      "",
+      1771
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && mkdir -p data/coplifting && (time python3 cop",
+      "",
+      398
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/coplifting/",
+      "sleep 120; tail -c 600 /tmp/cop-render.log; ls -la /home/user/Animation-/source/",
+      "",
+      651
+     ],
+     [
+      13,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/coplifting/",
+      "tail -c 800 /tmp/cop-render.log; ls -la /home/user/Animation-/source/data/coplif",
+      "",
+      997
+     ],
+     [
+      14,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/coplifting/coplifting-clean.mp4",
+      "[c]oplifting.py",
+      "",
+      828
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/coplifting/",
+      "coplifting.py final",
+      "",
+      267
      ]
     ]
    },
@@ -18914,14 +19505,15 @@
  ],
  "checks": {
   "quick check": {
-   "runs": 1,
-   "faults": 76,
+   "runs": 2,
+   "faults": 107,
    "kinds": {
-    "S7": 1,
-    "house style": 2,
-    "other": 58,
-    "script/mouth": 11,
-    "seenchecks COULD NOT TEST": 4
+    "S7": 2,
+    "house style": 4,
+    "other": 60,
+    "script/mouth": 31,
+    "seenchecks COULD NOT TEST": 6,
+    "caption": 4
    }
   }
  },

@@ -1171,7 +1171,18 @@ def _frame(args):
 
 def check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     """Measure every frame of t0..t1 at fps (or the given times) and check it. Returns (lines, ran) and writes report
-    + pictures to out. Frames are measured side by side (one worker per processor) when there are many."""
+    + pictures to out. Frames are measured side by side (one worker per processor) when there are many. A film
+    finished before 17 Dec keeps the old THROUGH measure (no DEEP: clipcheck.deep, complex-move fault 3)."""
+    import clipcheck as _C
+    keep = _C.DEEP[0]
+    _C.DEEP[0] = not _C.finished_before(film)
+    try:
+        return _check(film, t0, t1, fps, out, log, times, pool)
+    finally:
+        _C.DEEP[0] = keep
+
+
+def _check(film, t0, t1, fps=12, out=None, log=print, times=None, pool=True):
     if times is None:
         n = int(round((t1 - t0) * fps)) + 1
         times = [round(t0 + i / fps, 4) for i in range(n)]
