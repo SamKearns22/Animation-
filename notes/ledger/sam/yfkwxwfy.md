@@ -23,3 +23,7 @@ And it's not just the walk-in, it's when he's swinging the axe. He swings it bac
 ### 2026-12-17T14:05:34
 The tool doesn't work then, because the axe goes through his body, it goes through his arm, it goes through his neck. It has nothing to do with it being drawn over the body. There's nothing wrong with it being drawn over the body. The problem is you've got him swinging his axe through his own physical form multiple times in multiple ways, and you haven't picked up on it. So what the fuck is the problem?
 
+### 2026-12-17T14:10:27
+Clipping through neck as he swings, clips through desk line as it lands
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
