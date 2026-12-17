@@ -12,7 +12,7 @@ Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 - **Read:** source/vetoed.py MAP; guides/satire.md Movement.
 - **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
-- **For Claude:** CAMS['desk'] ((0.3,1.38,-3.0),(0.3,1.22,3.0),2500); his x+ is screen LEFT (facing us): R hand targets x>0 or the arms cross; VP props take f / k for k times life size; Trump's reaching arms and props are drawn again over the desk (trump_items, Huang-derful's way); BOARD_BEATS feeds rough.py board (new: a long shot's moments).
+- **For Claude:** NEVER build a part Sam has given to another chat, however close the deadline (Sam, 17 Dec: "I told you NOT to build those quite explicitly ... Don't do that again"): wait, ask that chat, or tell Sam the part is late. CAMS['desk'] ((0.3,1.38,-3.0),(0.3,1.22,3.0),2500); his x+ is screen LEFT (facing us): R hand targets x>0 or the arms cross; VP props take f / k for k times life size; Trump's reaching arms and props are drawn again over the desk (trump_items, Huang-derful's way); BOARD_BEATS feeds rough.py board (new: a long shot's moments).
 
 ## Plan extras (rules 24-26, 54, 55)
 
