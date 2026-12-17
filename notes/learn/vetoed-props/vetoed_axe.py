@@ -16,7 +16,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -44,15 +44,31 @@ def clip_time(t, T):
     return ca + (t - fa)
 
 
-def _draw_axe_on(img, parts, cut):
-    """axe.py's axe (world solids) through the film's camera onto img (any SS: drawn at 1080 wide, scaled)."""
-    W = img.size[0]
-    if W == 1080:
-        PR.draw_axe(img, parts, cut)
-        return
-    lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
-    PR.draw_axe(lay, parts, cut)
-    img.alpha_composite(lay.resize(img.size, Image.LANCZOS))
+def _blade_rng(parts):
+    """The blade's depth range from the lens (m), for the picture check."""
+    pts = [np.asarray(q, float) for poly in parts['head'] for q in poly]
+    ds = [math.dist(A.CAM.pos, q) for q in pts]
+    return min(ds), max(ds)
+
+
+def _draw_axe_on(img, parts, cut, mask=None):
+    """axe.py's axe (world solids) through the film's camera onto img (any SS: drawn at 1080 wide, scaled). The blade
+    is recorded for the picture check (source/cover.py) at its real depth (Sam, 17 Dec, axe chat 5: the blade was
+    drawn under his head and under the bill's cut and no check could see it: the axe was never recorded). mask: an
+    alpha (1080 x 1920, L) cut out of both layers (his fists over the haft)."""
+    import cover
+    near, far = _blade_rng(parts)
+
+    def lay_of(pp):
+        lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
+        PR.draw_axe(lay, pp, cut)
+        if mask is not None:
+            a = ImageChops.multiply(lay.getchannel('A'), mask)
+            lay.putalpha(a)
+        return lay if img.size == lay.size else lay.resize(img.size, Image.LANCZOS)
+    img.alpha_composite(lay_of(dict(parts, head=([], []))))          # the haft
+    with cover.thing(img, 'axe blade', near, far):
+        img.alpha_composite(lay_of(dict(parts, haft=[], haft_side=[])))   # the blade
 
 
 def _over_desk(parts):
@@ -159,14 +175,11 @@ def held_axe_items(t, T):
     from PIL import ImageDraw
 
     def draw(im, cam, parts=parts, cut=cut, grips=grips):
-        lay = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0))
-        PR.draw_axe(lay, parts, cut)
-        a = lay.getchannel('A')
-        d = ImageDraw.Draw(a)
+        m = Image.new('L', (1080, 1920), 255)
+        d = ImageDraw.Draw(m)
         for g in grips:                                     # his fists stay over the haft where they hold it
             (X, Y), k = A.CAM.project(tuple(float(v) for v in g))
             r = 1.35 * V.F.HAND['fist'] * A.UNIT * k if k else 30
             d.ellipse((X - r, Y - r, X + r, Y + r), fill=0)
-        lay.putalpha(a)
-        im.alpha_composite(lay if im.size == lay.size else lay.resize(im.size, Image.LANCZOS))
+        _draw_axe_on(im, parts, cut, mask=m)
     return [(float(near[0]), float(near[2]) - 0.02, draw)]

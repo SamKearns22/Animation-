@@ -366,7 +366,9 @@ def aide_item(t):
         f = MS.to_cam(c, x, z)                         # square to the lens, or part-way turned to the desk
         if facing is not None:
             f = f + (facing[1] - f) * facing[0]
-        MS.put(im, c, sp, x, z, f, j, t)
+        import cover
+        with cover.person(im, 'aide', _lens_d(c, x, z)):   # her true distance (as Trump's, axe chat 5)
+            MS.put(im, c, sp, x, z, f, j, t)
     return (x, z, draw)
 
 
@@ -477,6 +479,11 @@ PROP_K = dict(gun=1.8, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec:
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
 
+def _lens_d(c, x, z):
+    """A person's chest's distance from the lens (m), for the picture check (source/cover.py)."""
+    return math.dist(c.pos, (x, 1.3, z))
+
+
 def _layer(im, c, sp, x, z, j, t):
     lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
     MS.put(lay, c, sp, x, z, MS.to_cam(c, x, z), j, t)
@@ -502,8 +509,10 @@ def trump_items(t, cm):
     cache = {}
 
     def body(im, c):
-        cache['a'] = _layer(im, c, sp, x, z, j, t)
-        im.alpha_composite(cache['a'])
+        import cover                                # his true distance for the picture check (axe chat 5: guessed
+        with cover.person(im, 'trump', _lens_d(c, x, z)):   # from his drawn size it read 4.2 m, not 6.4 m, so every
+            cache['a'] = _layer(im, c, sp, x, z, j, t)      # thing in front of him was judged the wrong way round)
+            im.alpha_composite(cache['a'])
     out = [(x, z, body)]
     if fwd:
         def arms(im, c):
