@@ -142,4 +142,4 @@ A new chat's start and re-learning cost 19% of the film (9.85% of a week over 27
 - 2026-12-17 026591a5: step-1 context 57k; first real work at step None (None% of a week); read before it: story/coplifting-page-shared.md 1k, source/coplifting.py 0.4k
 
 ## Checks (runs, faults, by kind)
-- quick check: 1 runs, 76 faults (other 58, script/mouth 11, seenchecks COULD NOT TEST 4, house style 2, S7 1)
+- quick check: 2 runs, 107 faults (other 60, script/mouth 31, seenchecks COULD NOT TEST 6, house style 4, caption 4, S7 2)

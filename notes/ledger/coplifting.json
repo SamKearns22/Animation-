@@ -18914,14 +18914,15 @@
  ],
  "checks": {
   "quick check": {
-   "runs": 1,
-   "faults": 76,
+   "runs": 2,
+   "faults": 107,
    "kinds": {
-    "S7": 1,
-    "house style": 2,
-    "other": 58,
-    "script/mouth": 11,
-    "seenchecks COULD NOT TEST": 4
+    "S7": 2,
+    "house style": 4,
+    "other": 60,
+    "script/mouth": 31,
+    "seenchecks COULD NOT TEST": 6,
+    "caption": 4
    }
   }
  },
