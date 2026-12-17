@@ -153,7 +153,7 @@ def _hair(img, p, f, L, sp, look):
                 y0 = f.top + rng.uniform(0.12, 0.66) * H
                 pen.line([(x0, y0), (x0 + rng.uniform(-2, 2), y0 + 0.07 * H)], dk(hc, 0.7), 1.3)
             return
-        for k in range(14 if not st.get('curls') else 0):
+        for k in range(14 if not st.get('curls') and not sp.get('turned_r6') else 0):   # R6: turnhead's own strands
             u = rng.uniform(-0.42, 0.42)
             x0, y0 = bx + u * H * 0.8, f.top - 0.36 * H + abs(u) * 0.2 * H
             pen.line(open_curve([(x0, y0), (x0 + u * 18, y0 + 0.25 * H), (x0 + u * 30, y0 + 0.55 * H)], 3), dk(hc, 0.72), 1.4)
@@ -313,8 +313,11 @@ def seen(f, k=0.18):
 
 
 def _over(img, p, f, L, sp, view):
-    if sp['kit_face'].get('glasses') and view in ('three', 'side'):
-        PP._glasses(p, f, L, sp['kit_face']['glasses'])
+    g = sp['kit_face'].get('glasses')
+    if g and sp.get('turned_r6') and not sp['kit_face'].get('glasses_thick') and view in ('three', 'side', 'three_back'):
+        PP.glasses_turned(p, f, L, g, view)                    # R6: lenses, bridge and arms to the ears (one drawing)
+    elif g and view in ('three', 'side'):
+        PP._glasses(p, f, L, g)
 
 
 # ---------------------------------------------------------------------------------------------- the Person

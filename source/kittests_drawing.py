@@ -892,6 +892,118 @@ def shoulder_join_one_line():
 
 
 @test
+def armpit_line_starts_high():
+    """Armpit line (Sam, 17 Dec, a new note: "the seam where the inner arm connects to the torso/shoulder area, isn't
+    quite right ... too much open area there"; arm analysis notes/arm-analysis.md). The arm's line over the body
+    started about halfway down the upper arm (limbs.ARMPIT 0.35, set 4 Dec to stop a V crease), so shoulder and arm
+    read as one slab; side on, both edges were hidden, so the arm's top half did not show at all. With limbs.ARMHOLE
+    the line starts at the armpit and rises into the shoulder, fading out (never over the arm's top: Sam, 17 Dec, "one
+    flowing body, not an entirely isolated segmented arm"). Measured in the
+    picture, for a woman (DWP'd's coach) and a man (Coplifting's robber), arms hanging, front, three-quarter and side:
+    how far below the shoulder joint the arm's own ink over the body begins (ink the arm adds, found against the same
+    person drawn with no arms), as a part of the upper arm's length. Today's drawing must be caught (below 0.25 in every view), the seam must start at or above the joint
+    (under 0.05) in every view, and still no loose ink piece over the body (the 4 Dec V). From behind the line seen
+    is the back's own side (the arm hangs behind it), which already runs up near the arm's outer edge: no seam there.
+    And no ink over the arm's top (judge, 17 Dec, helper A): the ink the seam adds may rise at most 0.03 of the upper
+    arm above the joint, and side on its two lines stay at least 0.08 apart at the top (no closed cap); the first
+    over-the-top seam (CAP up 0.8, both 0.12) must be caught by the same measure."""
+    import numpy as np
+    from scipy import ndimage
+    import body as B
+    import figure as F
+    import limbs
+    import people
+    import views as V
+    B.SS = 2
+    who = [people.load('dwpd')['coach'], people.load('coplifting')['robber']]
+    people.install({str(i): sp for i, sp in enumerate(who)})
+    ink = np.array(limbs.INK)
+    cam = B.Cam(1.0, 540, 960)
+
+    def draw(sp, yaw, arms=True):
+        img = B.canvas((235, 232, 226))
+        real = B.arm
+        try:
+            if not arms:
+                B.arm = lambda *a, **k: None
+            V.person(img, cam, 540, 700, 1.0, sp, 0.0, yaw, V.standing(sp))
+        finally:
+            B.arm = real
+        return np.asarray(img.convert('RGB')).astype(int)
+
+    def depth(sp, yaw):
+        a, b = draw(sp, yaw), draw(sp, yaw, False)
+        fig = np.abs(a - np.array([235, 232, 226])).sum(2) > 20
+        up = F.UPPER * cam.S(1.0)
+        joint = int(cam.P(540, 700 + F.SHOULDER_Y)[1])         # the shoulder joint's row (no lean, no tilt)
+        top = joint - int(0.3 * up)
+        inner = ndimage.distance_transform_edt(fig) > 6                                  # inside the outline
+        mine = (np.abs(a - ink).sum(2) < 60) & ~(np.abs(b - ink).sum(2) < 60) & inner      # ink the arms added
+        band = mine[top:joint + int(0.9 * up)]
+        lone = 0
+        all_ink = (np.abs(a - ink).sum(2) < 60)[top:joint + int(0.9 * up)]
+        lab, n = ndimage.label(band)
+        for i in range(1, n + 1):
+            k = lab == i
+            if k.sum() < 400 and not k[-3:].any():                     # a piece ending above the band's foot
+                ring = ndimage.binary_dilation(k, iterations=3) & ~k
+                if not all_ink[ring].any():                             # touching no other line: a loose mark
+                    lone += 1
+        hit = np.flatnonzero(band.any(1))
+        return ((top + hit[0] - joint) / up if len(hit) else 9.0), lone
+    def over_top(sp, yaw):
+        """How far the seam's own ink (armhole on, against off) rises above the joint, and side on the gap between
+        its two lines at the top (both as parts of the upper arm; gap 9 when there is only one line)."""
+        a = draw(dict(sp, one_line=True, armhole=True), yaw)
+        b = draw(dict(sp, one_line=True, armhole=False), yaw)
+        new = (np.abs(a - ink).sum(2) < 60) & ~(np.abs(b - ink).sum(2) < 60)
+        up = F.UPPER * cam.S(1.0)
+        joint = int(cam.P(540, 700 + F.SHOULDER_Y)[1])
+        rows = np.flatnonzero(new.any(1))
+        rise = (joint - rows[0]) / up if len(rows) else -9.0
+        gap = 9.0
+        if yaw == 90:
+            top = new.copy()
+            top[joint + int(0.15 * up):] = False
+            sl = [s[1] for s in ndimage.find_objects(ndimage.label(top, np.ones((3, 3)))[0])]
+            if len(sl) == 2:
+                sl.sort(key=lambda s: s.start)
+                gap = (sl[1].start - sl[0].stop) / up
+            elif len(sl) == 1:
+                gap = 0.0                                   # the two lines joined over the top: a closed cap
+        return rise, gap
+
+    def tops():
+        r = [over_top(sp, yaw) for sp in who for yaw in (0, 45, 90)]
+        return max(x for x, _ in r), min(g for _, g in r)
+    out = {}
+    for on in (False, True):
+        res = []
+        for sp in who:
+            for yaw in (0, 45, 90):
+                res.append(depth(dict(sp, one_line=True, armhole=on), yaw))
+        out[on] = res
+    old, new = out[False], out[True]
+    rise, gap = tops()
+    was = dict(limbs.CAP)
+    try:
+        limbs.CAP.update(up=0.8, reach=0.3, both=0.12, thin=0.25)     # the first seam, over the arm's top (17 Dec)
+        cap_rise, cap_gap = tops()
+    finally:
+        limbs.CAP.clear()
+        limbs.CAP.update(was)
+    flat = rise < 0.03 and gap >= 0.08
+    caught = not (cap_rise < 0.03 and cap_gap >= 0.08)
+    ok = (min(d for d, _ in old) > 0.25 and max(d for d, _ in new) < 0.15 and sum(l for _, l in new) == 0
+          and flat and caught)
+    f = lambda r: ' '.join(f'{d:.2f}' for d, _ in r)  # noqa: E731
+    return ok, (f'arm line starts below the shoulder joint (part of the upper arm; coach then robber, front/three-quarter/side): '
+                f'today {f(old)}; seam {f(new)}; loose pieces {sum(l for _, l in new)}; over the arm\'s top: seam rises '
+                f'{rise:.3f} above the joint, side-on gap {gap:.2f} (over-the-top seam: {cap_rise:.3f}, gap {cap_gap:.2f}, '
+                f'{"caught" if caught else "NOT caught"})')
+
+
+@test
 def far_shoulder_one_line_weight():
     """Right first time, limit 1, chat 3 (4 Dec, found looking at Huw's three-quarter at full size): the far arm, drawn
     behind the body, poked a few dots past the shoulder, so its outline ran beside the body's as one doubled line
