@@ -1,24 +1,31 @@
-# Job: checks are accounted for from the moment a scene is planned (Sam, 17 Dec, after Vetoed's vanishing bottle)
+# Job for an Opus planning chat: the existing checks assemble what they need, from the screenplay and planning stage
+(Sam, 17 Dec, after Vetoed's vanishing bottle; NOT a new rule: "I want the existing tools and checks to assemble what
+they need in order to work the first time. None of these tools should be opt-in, they should be built from the
+screenplay and planning stage ... plan an elegant solution whereby all this is ready to go at key early stages of a
+Build. It is madness that the clipping checks and the solid rooms and items check were not filled in for this movie,
+totally unacceptable.")
 
-Sam's words: "All of these checks should be built in a manner where I don't have to worry about them, they are accounted
-for from the moment a scene is planned and constructed." Also: "Why can essential checks be left off? Shouldn't these
-things always be on?"
+## What happened (Vetoed, 17 Dec)
+- The kerosene bottle vanished at 32.08 s: people_at cut the pour's items off at fire + 2.0 s. No check read it.
+- Pre-flight: the solid-room check "cannot read this set"; the collision and pop-in test needs scene(t) (Vetoed has
+  people_at); the clipping check did not run; keep-clear (Hook Text/captions) had no KEEP_CLEAR; probe_marks
+  (permanent marks) is used by no film; PROP_SIZES, ALLOWED, CONTACTS, MOMENTUM, PUSHES, LEVEL_PIECES, PLACE_VIEWS are
+  empty or absent on Vetoed. 4 frames (17.08-17.5 s) came out as a wide room view in the parallel final render only.
+- A first answer exists: source/permanence.py (reads people_at, no opt-in). It is the model, not the whole answer.
 
-Rule 93 still wins (checks advise, never lock): so "always on" means always RUN and always REPORTED, never silently
-skipped; a check that cannot read a film says so on the Checks: line sent with the file.
+## What Sam wants
+Every check is filled in automatically from the screenplay, the plan and the building tools, at the key early stages
+of a Build (screenplay, plan of the world, model sheets/blocking, first animatic), so that each is ready and working
+the first time. No film lists things by hand; no check depends on a film opting in or declaring HAS. Rule 93 still
+stands (checks advise, never lock): nothing is skipped in silence. No new rule is wanted.
 
-Design (proposal, Sam's Y/N on 1 and 2 not yet given; his direction above covers the aim):
-1. One registry, filled as the scene is planned and built: every person, prop, solid, mark, effect, camera, and what
-   must stay clear (faces, action). The planning and building tools (places, moves, props, sets) write into it as a
-   side effect of placing things; a film never lists them by hand.
-2. Every check reads the registry (and the recorded frames), so none needs a film to opt in; HAS is worked out from
-   what was placed, never declared.
-3. A scoreboard printed by pre-flight and put on the Checks: line: each check RAN / COULD NOT READ (why).
-4. A test fails if a check exists that is not on the scoreboard, and if a film module defines its own opt-in list
-   that the registry could have filled.
-5. Per-check Override (Sam's word, one named check), logged.
-Opt-in checks to convert (list sent to Sam, 17 Dec): scene-based collisions and pop-ins; solid room; keep-clear under
-captions and Hook Text; permanent marks (filmkit.probe_marks); prop sizes; contacts, momentum, pushes; level pieces;
-place views' light; anything gated by HAS.
-First step: permanence.py (done, 17 Dec) is the model: reads people_at, needs nothing from the film but LEAVES.
-Not touched: approved films' drawings.
+## Brief for the planner
+1. Inventory every check in pre-flight, finish.py, the world/cover/clipcheck/setcheck/audit/hookcheck/kitchecks
+   families: what input each needs, who fills it today, and why it was empty for Vetoed.
+2. Propose ONE elegant mechanism (e.g. a single scene record written by the planning and building tools as things
+   are placed: people, props, solids, marks, effects, cameras, clear zones, and read from the screenplay's beats) that
+   all checks read; say at which Build stage each part is filled, and how a stage proves it is filled before the next.
+3. Show how Vetoed would have been covered (the bottle, the solid room, clipping, keep-clear) with no extra work from
+   the film.
+4. Order the work in small safe steps that never touch an approved film's drawing; say what each step costs.
+5. Report to Sam in plain words (CLAUDE.md "Speaking to Sam"), numbered questions, your pick first.

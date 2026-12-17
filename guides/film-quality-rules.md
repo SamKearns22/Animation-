@@ -40,7 +40,6 @@ changed; merged numbers are listed at the end of `guides/rule-history.md`.
 | # | Rule | Check |
 |---|---|---|
 | 93 | **Checks advise, never lock; this rule wins over every other (Sam, 9 Dec).** No check refuses, holds or delays an animatic, clip, picture or final Sam asked for; each prints its concerns and delivers them WITH the file, in plain words on a "Checks:" line; on his ask each comes as a circled still with why the drawing went wrong. Rules 98, 99 and 100 advise in the same way. | `override.advise`; `film_engine.render` (`Concerns (advice only, rule 93)`); `humancheck.sendgate` (every send concern, including clipping, touch and prop-sheet, goes with the file); kittest `checks_advise_never_lock`; still to build: the circled stills and the why-line |
-| 105 | **Checks are accounted for from the planning (Sam, 17 Dec, Vetoed's vanishing bottle).** Sam never has to worry about a check: the planning and building tools record every person, prop, solid, mark, effect and clear zone as they are placed, every check reads that record, and none depends on a film opting in or declaring what it holds. A check that cannot read a film is named on the Checks: line (rule 93 still wins: it advises, never locks); nothing is skipped in silence. | `permanence.faults` (the first, 17 Dec); the rest: notes/checks-from-the-start-job.md |
 
 ## Notes, review and sound
 | # | Rule | Check |
