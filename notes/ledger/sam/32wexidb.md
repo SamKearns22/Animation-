@@ -12,3 +12,6 @@ Post the current dialogue in Coplifting
 ### 2026-12-17T14:32:39
 @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/cf24e170-C1_6.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/d2eca415-C1_8.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/a00b5992-C2_9.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/80be9496-M_6.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/2b093c91-C2_7.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/d8feaff1-C2_8.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/b7eaf0f3-C1_7.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/e19c7a6a-C2_6.m4a"
 
+### 2026-12-17T14:32:55
+I've sent 22 files of dialogue. Please run through usual audio procedures and send in animatic.
+
