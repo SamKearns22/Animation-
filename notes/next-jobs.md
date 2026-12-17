@@ -9,6 +9,12 @@ Needs Sam: Y/N start the half-turn heads (R6) in a new chat; Y/N the full kit ch
 For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4 not in films.json; who-uses-this index older than hairsheet/hat_size/huangderful; kittests_late_nov MAP stale.
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
+
+## Started 17 Dec (Sam: "Proceed with 3 and 4 in separate chats ... analyse ... for 1 ... make a plan. Create a visual plan for 2")
+- R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5
+- R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG
+- R6 half-turn heads, analyse kit and recent films, plan only (Opus high): session_01J1JB7YD4AmoiTP3NJaNLWR
+- R1 body shapes, visual plan only (Opus high): session_01J1JB7XWKTYM7UkNqmiFtWR
 ## DONE 7 Dec (notes/tool-health-fix.md): mend the eight partly-working helper tools. Coplifting resumes (Sam: "Once the fixes are done, switch back to the film")
 Asked in Coplifting's plan chat (session_01GznaARi3KVNDuGwoUZpPfZ). Coplifting is HELD at the beat sheet until this is done.
 Process work: cost it with `ledger.py appcost tool-health-fix COST --stage process`, never under the film (Sam, 2 Dec).
