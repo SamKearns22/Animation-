@@ -20,3 +20,6 @@ do the wrists and the axe here, and open another chat for the paw and the match 
 ### 2026-12-17T11:50:42
 And remember, we are using simple circles as our hands. And so I question whether you even need to do wrists turning, because those movements are implied in the simplicity of the circle hand anyway. So this may not actually be an active problem. You can just allow the circles to move in whichever, like it doesn't matter to the viewer about the wrists turning. It might be you're just artificially locking the moves because you're seeing the circle wrists as static. Does that make sense? So we're not actually really changing the wrists because we're using simple circle hands.
 
+### 2026-12-17T12:04:05
+Stop and write a full handover
+
