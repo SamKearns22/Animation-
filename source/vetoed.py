@@ -442,26 +442,62 @@ def trump_pose(t, sp, walking):
             aim = None if t < T['draw'] + 0.8 else tuple(a + (b - a) * r for a, b in zip(AIM3, KICK3))
             j['props'] = [PC.glock('R', 1.0 if _shot_flash(t) else 0.0, aim, size=PROP_K['gun'])]
         fwd = T['draw'] + 0.6 <= t < T['toss'] + 0.1
-    elif T['in1'] <= t < T['drop_axe']:                                  # the axe
-        ph = 'low' if t < T['mark1'] else _chop_phase(t)
-        if ph == 'raised':
-            V.arm_to(j, 'R', (22, -255, 10), 'out', 'fist')         # hands together above the middle of his head,
-            V.arm_to(j, 'L', (-22, -228, 10), 'out', 'fist')         # the arms either side of it: his face stays clear
-            j['props'] = [VP.axe((0.55, -0.75, -0.35), f)]         # (eyes up on the aide between chops)
-        elif ph == 'bite':
-            V.arm_to(j, 'R', (40, 300, 300), 'out', 'fist')
-            V.arm_to(j, 'L', (-10, 340, 260), 'out', 'fist')
-            j['props'] = [VP.axe((-0.12, 0.55, 0.85), f)]
-            fwd = True
-        else:
-            V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
-            V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
-            j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
+    elif T['in1'] <= t < T['out2']:                                      # the axe (stand-in: AXE_KEYS)
+        return _axe_standin(t, j, f, walking)
     elif T['in2'] <= t < T['fire'] + 0.6:                                # the kerosene, then the match
         j, fwd = _fuel_and_match(t, j, f)
         return j, fwd
     j['grip'] = {sd for sd in ('L', 'R') if j['props'] and j.get('hand', {}).get(sd) == 'fist'
                  and (sd == 'R' or T['in1'] <= t < T['drop_axe'] or T['matchbox'] <= t < T['fire'])}
+    return j, fwd
+
+
+# The axe, STAND-IN until the practice chat's swing (notes/learn/vetoed-props/axe.py) is callable: board 2's three
+# key poses (Sam saw them) blended by numbers. Each heave: wound up slowly (0.55 s) to overhead, a wobble at the top,
+# down in 0.12 s to bite on the beat, stuck for 0.25 s, pulled out to low, a breath with his eyes on the aide, again.
+AXE_POSES = {   # (R hand, L hand, axe aim): his units, x+ OUR RIGHT
+    'low': ((70, 300, 140), (-30, 380, 120), (0.5, -0.8, 0.2)),
+    'raised': ((22, -255, 10), (-22, -228, 10), (0.55, -0.75, -0.35)),
+    'bite': ((40, 260, 300), (-10, 300, 270), (-0.12, 0.3, 0.95)),   # face-on the reach barely shows: the tilt puts the blade on the desk top by the bill (frames 17 Dec)
+    'drop': ((150, 520, 120), (60, 520, 110), (0.6, 0.6, 0.3)),         # let go behind the desk (below its top)
+}
+
+
+def _axe_keys():
+    k = [(T['mark1'], 'low')]
+    for i in (1, 2, 3):
+        c = T[f'chop{i}']
+        k += [(c - 0.85, 'low'), (c - 0.3, 'raised'), (c - 0.12, 'raised'), (c, 'bite'), (c + 0.25, 'bite'),
+              (c + 0.55, 'low')]
+    k += [(T['drop_axe'] - 0.2, 'low'), (T['drop_axe'] + 0.1, 'drop')]
+    return sorted(k)
+
+
+def _axe_standin(t, j, f, walking):
+    keys = _axe_keys()
+    if walking or t < keys[0][0]:
+        R, L, aim = AXE_POSES['low']
+        V.arm_to(j, 'R', R, 'down', 'fist')
+        V.arm_to(j, 'L', L, 'down', 'fist')
+        j['props'], j['grip'] = [VP.axe(aim, f)], {'L', 'R'}
+        return j, False
+    rk = [(tt, AXE_POSES[n][0], 'out' if n != 'drop' else 'down', 'fist') for tt, n in keys]
+    lk = [(tt, AXE_POSES[n][1], 'out' if n != 'drop' else 'down', 'fist') for tt, n in keys]
+    ak = [(tt, AXE_POSES[n][2], 'down', 'fist') for tt, n in keys]
+    if t >= T['drop_axe'] + 0.1:                       # empty hands back to his sides before he walks out
+        rk += [(T['out2'], HAND_REST, 'down', 'fist')]
+        lk += [(T['out2'], L_REST, 'down', 'fist')]
+    _put_track(j, 'R', t, rk)
+    _put_track(j, 'L', t, lk)
+    aim = _track(t, ak)[0]
+    up = any(T[f'chop{i}'] - 0.85 <= t < T[f'chop{i}'] - 0.12 for i in (1, 2, 3))
+    j['lean'] = -5.0 if up else (10.0 * max(_blip(t, T[f'chop{i}'], 0.08, 0.4) for i in (1, 2, 3)))
+    j['bob'] = 5.0 * math.sin(t * 2 * math.pi / 1.1) ** 2      # out of breath
+    if t < T['drop_axe'] + 0.08:
+        j['props'], j['grip'] = [VP.axe(aim, f)], {'L', 'R'}
+    else:
+        j['props'], j['grip'] = [], set()
+    fwd = any(T[f'chop{i}'] - 0.1 <= t < T[f'chop{i}'] + 0.5 for i in (1, 2, 3))
     return j, fwd
 
 
