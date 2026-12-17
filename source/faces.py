@@ -119,6 +119,61 @@ def eye(p, ex, ey, sgn, w, h, iris, st, lid_c, liner=2.6, lower=1.4, lashes=Fals
         p.line([tip, (tip[0] + sgn * 7, tip[1] - 5)], INK, liner * 0.8)
 
 
+def profile_eye(p, ex, ey, fwd, w, h, iris, st, lid_c, liner=2.6, lower=1.4, iris_r=0.95, pupil_r=0.42):
+    """An eye seen from the side (Sam, 17 Dec, the Vetoed aide side on: "his eyes are looking directly to the side
+    like he's a fish or a reptile, rather than facing forwards"). The front eye squashed sideways is still an almond
+    with the iris in its middle: it stares out of the side of the head. Side on (Loomis; every profile drawing):
+      - the opening is a WEDGE: its back corner a point, its front open, the upper lid sloping down and back to the
+        corner, the lower lid a short shallow line; it is about half as wide as the eye seen from the front;
+      - the iris is seen EDGE ON: a tall narrow oval pushed right up to the front of the opening, the pupil a sliver at
+        its front; no white in front of it, the white only behind it;
+    fwd: +1 if the face looks to screen right, -1 left. st as faces.eye (lid, closed, gaze_dy, squint); a glance
+    across ('look') moves the iris only a little (from the side it mostly turns towards or away from us)."""
+    us = np.linspace(0.0, 1.0, 9)
+    h = h * 1.25                                                           # side on the opening looks taller for its width
+    X = lambda a: ex + fwd * a * w * 1.6                                   # noqa: E731  forward along the face
+    back = (X(-0.38), ey + h * 0.12)
+    top, front, bot = (X(0.26), ey - h * 0.92), (X(0.42), ey - h * 0.05), (X(0.30), ey + h * 0.62)
+    if st.get('closed'):                                                   # shut: the lid's line, corner to front
+        p.line([(back[0] + (front[0] - back[0]) * u, back[1] + (front[1] + h * 0.35 - back[1]) * u
+                 - h * 0.12 * math.sin(math.pi * u)) for u in us], INK, liner)
+        return
+    lid, squint = st.get('lid', 0.0), st.get('squint', 0.0)
+    bot = (bot[0], bot[1] - h * 0.35 * squint)
+    top_l = (top[0], top[1] + (bot[1] - top[1]) * 0.85 * lid)             # the lid comes down over the front
+    up = [(back[0] + (top_l[0] - back[0]) * u, back[1] + (top_l[1] - back[1]) * u - h * 0.18 * math.sin(math.pi * u))
+          for u in us]                                                     # upper lid: a slight arch back to front
+    fr = [(top_l[0] + (bot[0] - top_l[0]) * u + fwd * w * 0.16 * math.sin(math.pi * u),
+           top_l[1] + (bot[1] - top_l[1]) * u) for u in us[1:-1]]         # the eyeball's front, bulging forward
+    lo = [(bot[0] + (back[0] - bot[0]) * u, bot[1] + (back[1] - bot[1]) * u + h * 0.06 * math.sin(math.pi * u))
+          for u in us]
+    opening = up + fr + lo[:-1]
+    p.poly(opening, (250, 250, 247), None)
+    cx = X(0.30 + 0.04 * st.get('look', 0.0))
+    cy = ey + st.get('gaze_dy', 0.0) - h * 0.05
+
+    def oval(rx, ry, ox=0.0):
+        return [(cx + fwd * ox * 1.3 + rx * 1.3 * math.cos(a), cy + ry * math.sin(a))
+                for a in np.linspace(0, 2 * math.pi, 22, endpoint=False)]
+    cl = opening if _area_signed(opening) < 0 else opening[::-1]
+    ir = clip_convex(cl, oval(h * iris_r * 0.36, h * iris_r * 0.92))
+    if len(ir) >= 3:
+        p.poly(ir, iris, None)
+    pu = clip_convex(cl, oval(h * pupil_r * 0.3, h * pupil_r * 0.95, ox=h * iris_r * 0.16))
+    if len(pu) >= 3:
+        p.poly(pu, INK, None)
+    if lid > 0.02:                                                         # the lowered lid in the skin's shade
+        up_open = [(back[0] + (top[0] - back[0]) * u, back[1] + (top[1] - back[1]) * u - h * 0.18 * math.sin(math.pi * u))
+                   for u in us]
+        p.poly(up_open + up[::-1], lid_c, None)
+    p.line(lo, dk(lid_c, 0.7), lower)
+    p.line(up + [(fr[0][0], fr[0][1])], INK, liner)                        # the upper lid line, over the front's top
+
+
+def _area_signed(pts):
+    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1])) / 2
+
+
 def talk_or(p, sp, t, fx, my, rest):
     m = sp.get('mouth', 'rest')
     if isinstance(m, str) and m.startswith('v:') and m != 'v:rest':

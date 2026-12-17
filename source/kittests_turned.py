@@ -10,6 +10,7 @@ MAP
   turned_hair_has_strands() side on and behind the hair shows strands, and its foot behind is no level cut
   side_collar_on_body() .. side on, no piece of the clothes floats behind the neck (the polo's risen band; check chat)
   long_hair_no_temple_hook() turned, no ink line inside long hair at the temple (Mei's hook; check chat)
+  bald_ring_close_cut() .. from behind a bald man's ring is close-cut hair: thin, a shade toward the skin (fix chat 3)
 """
 import numpy as np
 
@@ -254,4 +255,36 @@ def long_hair_no_temple_hook():
             n, o = _ink_in_hair(cast[who], yaw, True), _ink_in_hair(cast[who], yaw, False)
             ok &= o >= 60 and n * 3 <= o
             out.append(f'{who} {yaw}: {n} (old {o})')
+    return ok, '; '.join(out)
+
+
+def _bald_ring(sp, new):
+    """From behind, down the middle of the back of the head: (the hair ring's depth as a share of crown to chin, how
+    far its colour lies from the hair's toward the skin's, 0 the hair's own, 1 the skin's; the front's side patch
+    pixels in that same colour, within 6)."""
+    a, sp2 = _draw(sp, 180, new)
+    runs = _skin_runs(a, sp2)
+    y0, y1 = runs[0][1], runs[1][0]                       # under the bare pate, above the neck
+    band = a[y0 + 3:y1 - 3, 530:551].reshape(-1, 3)
+    med = np.median(band, axis=0)
+    hc, sk = np.array(sp2['hair_c'][:3], float), np.array(sp2['skin'][:3], float)
+    t = float(np.dot(med - hc, sk - hc) / max(1.0, np.dot(sk - hc, sk - hc)))
+    f, _ = _draw(sp, 0, new)
+    return (y1 - y0) / C, t, int(_near(f, med, 6).sum())
+
+
+@test
+def bald_ring_close_cut():
+    """R6 fix chat 3 (Sam's Y, 17 Dec: the ring round a bald man's head from behind "still reads as a band or
+    blindfold": too thick, too solid, darker than a fringe): from behind the ring is close-cut hair, at most 0.26 of
+    crown to chin deep down the middle, outline included (the old ring 0.35 and more), a shade toward the skin (0.2 to
+    0.45 of the way from the hair's colour), and the same colour as the side patches seen from the front (at least
+    200 of their pixels), for Huang-derful's Dunmore (grey) and Blessed's inmate 2 (black)."""
+    out, ok = [], True
+    for film, who in (('huangderful', 'dunmore'), ('blessed', 'inmate2')):
+        sp = _cast(film)[who]
+        d, t, n = _bald_ring(sp, True)
+        od, ot, _ = _bald_ring(sp, False)
+        ok &= d <= 0.26 and 0.2 <= t <= 0.45 and n >= 200 and not (od <= 0.26 or ot >= 0.2)
+        out.append(f'{who}: depth {d:.2f} shade {t:.2f} front patch px {n} (old depth {od:.2f} shade {ot:.2f})')
     return ok, '; '.join(out)

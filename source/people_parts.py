@@ -413,7 +413,7 @@ def _front_head(img, p, sp, t, hx, hy):
     elif solid:
         solid_bob(img, p, f, L, sp, outl)
     elif fc['hair'] in LONG_STYLES + ('receding', 'pony'):
-        _hair_front(p, f, L, fc, hc, skin)
+        _hair_front(p, f, L, fc, hc, skin, close=bool(sp.get('turned_r6')))
     elif fc['hair'] == 'crop' and fc.get('hair_buzz'):         # GTA chat 9 (Jason): a buzz cut
         buzz_front(p, f, L, hc)
     elif fc['hair'] == 'crop':                                  # a short crop: a low straight hairline, the skull's shape
@@ -424,8 +424,7 @@ def _front_head(img, p, sp, t, hx, hy):
         pass
     elif fc['hair'] == 'bald':                                # shaved: a shine on the dome, dark short sides
         for sgn in (-1, 1):
-            side = _bare_side(L, e, sgn)
-            p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
+            bare_patch(p, f, L, e, sgn, hc, skin, bool(sp.get('turned_r6')))
         if bare_skull(fc):                                    # the shine where the lower dome turns over
             p.poly(oval(*f(0.1, SKULL_CROWN * 0.72), 15, 7, 16, -0.3), B.lt(skin, 1.18), None)
         else:
@@ -924,14 +923,31 @@ def _bare_side(L, e, sgn):
             (sgn * (e - 0.06), bt + 0.04), (sgn * (e - 0.04), 0.14), (sgn * (e - 0.02), 0.42)]
 
 
-def _hair_front(p, f, L, fc, hc, skin):
+def bare_patch(p, f, L, e, sgn, hc, skin, close=False):
+    """One side patch of a bald or balding head, from the front. close (new films, R6 fix chat 3, Sam's Y 17 Dec):
+    close-cut, as the ring round the back is drawn (turnhead.close_cut, a shade toward the skin, short strokes), so
+    the patches and the ring read as the same hair as the head turns."""
+    side = _bare_side(L, e, sgn)
+    if not close:
+        p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
+        return
+    col = TH.close_cut(hc, skin)
+    p.poly(curve(f.pts(side), 3), col, INK, TH.CLOSE_LW)
+    bt = L['brow_y'] - 0.03
+    ts = TH.strand_colour(col)
+    for k in range(7):                                        # short strokes down the patch, as round the back
+        y = bt + 0.05 + 0.034 * k
+        x = sgn * (e - 0.035 + 0.03 * ((k * 0.618) % 1.0))
+        p.line(f.pts([(x, y), (x + sgn * 0.004, y + 0.03)]), ts, 1.0)
+
+
+def _hair_front(p, f, L, fc, hc, skin, close=False):
     """The hair over the forehead (after the face): a fringe for the bob and long hair, curls for the curly mass,
     hair drawn back to the bun or a ponytail, a grey horseshoe round a bald crown (receding)."""
     e, c, st = L['fw'] * 0.5, L['fhw'] * 0.5, fc['hair']
     if st == 'receding':
         for sgn in (-1, 1):
-            side = _bare_side(L, e, sgn)
-            p.poly(curve(f.pts(side), 3), hc, INK, 1.6)
+            bare_patch(p, f, L, e, sgn, hc, skin, close)
         if bare_skull(fc):                                    # the crown's crease, moved down with the dome
             k = SKULL_CROWN / -0.42
             p.line(open_curve(f.pts([(-0.12, -0.3 * k), (0.0, -0.33 * k), (0.12, -0.3 * k)]), 3), dk(skin, 0.86), 1.4)

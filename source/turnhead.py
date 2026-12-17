@@ -737,7 +737,37 @@ def temple_row(prof, ap, f):
     return -0.2 + (min(prof.get('hair_low', 0.36), 0.1) + 0.2) * k
 
 
-BAND = (0.3, 0.24, 0.6, 0.72, 0.02)   # R6: a bald band's top at the temples, top behind, foot over the ears, foot behind
+BAND = (0.3, 0.34, 0.46, 0.62, 0.01)  # R6: a bald band's top at the temples, top behind, foot over the ears, foot behind,
+#   its top edge's wobble. Fix chat 3 (Sam's Y, 17 Dec: from behind the old (0.3, 0.24, 0.6, 0.72) "still reads as a
+#   band or blindfold": too thick, too solid, darker than a fringe): over the ears it now ends where the front's own
+#   side patch ends (people_parts._bare_side, 0.44), so the ring is as deep as the patches seen from the front.
+CLOSE_CUT = 0.3     # R6 fix chat 3: close-cut hair is this share of the way from the hair's colour to the skin's (the
+#                     skin shows through hair cut that short); the front's side patches take the same (close_cut)
+CLOSE_LW = 1.6      # its outline: as thin as the front's side patches (2.4 drew a strap)
+STUBBLE = 150       # short strokes over the band (the long strands made it a wrapped scarf or beard)
+
+
+def close_cut(colour, skin):
+    """R6 fix chat 3: a bald man's close-cut hair (the ring round the back, the side patches from the front)."""
+    return tuple(int(round(c + (s - c) * CLOSE_CUT)) for c, s in zip(colour[:3], skin[:3]))
+
+
+def stubble(pen, f, prof, colour, seed=7, lw=1.0):
+    """R6 fix chat 3: close-cut hair's texture: many short strokes ON the hair's surface (hair_point), each a little
+    way down the skull, so they turn with the head; the caller clips them to the band."""
+    rng = np.random.default_rng(seed)
+    col = strand_colour(colour)
+    for _ in range(STUBBLE):
+        psi = rng.uniform(0, 360)
+        ap = abs((psi + 180) % 360 - 180)
+        v_hi, v_lo = hair_top(prof, ap, psi), nape_row(prof, ap)
+        if ap < prof.get('hair_front', 84) or v_lo - v_hi < 0.04:
+            continue
+        v = rng.uniform(v_hi + 0.01, v_lo - 0.03)
+        lo, hi = f.visible(v)
+        if not any(lo + 3 <= q <= hi - 3 for q in (psi, psi - 360, psi + 360)):
+            continue
+        pen.line([hair_point(f, prof, psi, v), hair_point(f, prof, psi + rng.uniform(-2, 2), v + 0.03)], col, lw)
 STRANDS = 11        # R6 (fault 5): strand lines on the hair's own surface, from the crown down round the skull to the
 #                     nape and back from the temples, so they turn with the head; a shade darker on fair hair, lighter
 #                     on dark (dark strands on black hair did not show)
@@ -792,7 +822,7 @@ def strands_round(pen, f, prof, colour, seed=7, lw=1.4):
             pen.line(open_curve(run, 2), col, lw)
 
 
-def hair(img, p, f, fronts, colour, prof, lw=2.4):
+def hair(img, p, f, fronts, colour, prof, lw=2.4, skin=None):
     """The hair as one mass: the person's own front hair shapes (carried round by f) and the back of the head
     (sampled over the rings behind the front hair, down to the nape), filled and inked round as one shape (no line
     where they meet). fronts: polygons already in head units (f.pts of the front design)."""
@@ -800,11 +830,13 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
     cam = base.cam
     W, Hh = img.size
     pts = []
-    if NEW[0] and prof.get('hair_top') is not None:   # R6 (fault 3): a bald man's band of hair, measured (05, 04 and
-        prof = dict(prof, hair_top=min(prof['hair_top'], BAND[0]),   # references/huangderful/hair-back/01): its top
-                    hair_top_back=min(prof.get('hair_top_back', prof['hair_top']), BAND[1]),   # level with the
-                    hair_low=min(prof.get('hair_low', 0.36), BAND[2]), nape=min(prof.get('nape', 0.64), BAND[3]),
-                    hair_ragged=max(prof.get('hair_ragged', 0.0), BAND[4]))   # a broken top edge: stubble, not a strap
+    close = NEW[0] and prof.get('hair_top') is not None
+    if close:                                      # R6 (fault 3): a bald man's band of hair, measured (05, 04 and
+        prof = dict(prof, hair_top=BAND[0], hair_top_back=BAND[1],   # references/huangderful/hair-back/01): its top
+                    hair_low=BAND[2], nape=BAND[3], hair_ragged=BAND[4])   # level with the ear's top; fix chat 3:
+        if skin is not None:                       # thinner, a shade toward the skin, thin ink, short strokes
+            colour = close_cut(colour, skin)
+        lw = min(lw, CLOSE_LW) if lw else lw
         #   ear's top, rising a little behind, its foot at the nape: a low band (0.4 to 0.86) read as a blindfold
     shell = prof.get('shell')                      # the front's own hair outline [(v, half width)]: the turned mass
     vref = prof.get('shell_ref', -0.25)            # takes its height and width from it (Brexit chat 2, Sam's n2:
@@ -870,7 +902,9 @@ def hair(img, p, f, fronts, colour, prof, lw=2.4):
         if PRIOR[0] is None or PRIOR[0].shape != (Hh, W):
             PRIOR[0] = np.zeros((Hh, W), bool)
         PRIOR[0][y0:y0 + m.shape[0], x0:x0 + m.shape[1]] |= m > 0
-    if NEW[0] and prof.get('strands', True) and lw:
+    if close and lw:
+        clipped(img, p, (m, x0, y0), lambda pen: stubble(pen, f, prof, colour))
+    elif NEW[0] and prof.get('strands', True) and lw:
         clipped(img, p, (m, x0, y0), lambda pen: strands_round(pen, f, prof, colour))
     return m, x0, y0
 
@@ -1210,6 +1244,13 @@ def eyes(p, f, L, st, iris, skin, hood=False):
             n0 = float(np.hypot(*J[:, 0])) or 1.0
             J = np.c_[J[:, 0] * max(1.0, k / n0) if n0 < k else J[:, 0], J[:, 1]]
             J = np.c_[J[:, 0], J[:, 1] * max(1.0, 0.35 / max(float(np.hypot(*J[:, 1])), 1e-6))]   # never a slit
+        side_on = not f.three and not f.tipped and abs(abs((math.degrees(f.th) + 180) % 360 - 180) - 90) < 1
+        if side_on:                                     # Sam, 17 Dec ("like a fish or a reptile"): side on, the eye is
+            fx0 = f(0.0, L['eye_y'])[0]                 # a profile eye (faces.profile_eye), facing the way the nose
+            fwd = 1 if fx0 > ex else -1                 # does, never the front almond squashed
+            FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=2.6,
+                           iris_r=st.get('iris_r', 0.95) / kw, pupil_r=st.get('pupil_r', 0.42) / kw)
+            continue
         ctx = carried(p, (ex, ey), J) if f.tipped else squashed(p, ex, k)
         with ctx:
             FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=st.get('iris_r', 0.95) / kw,

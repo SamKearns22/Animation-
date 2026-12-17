@@ -64,3 +64,31 @@ then to helpers and a judge, before Sam had seen a picture of what was built. Do
 - Plan through the gate: notes/plans/r22-arms.md. Sheet sent: notes/proposals/r22/sheet/arm-today-vs-real.jpg.
 - Asked Sam: Q1 Y/N go to step (a), a trial sheet of the planned look. NEXT on his Y (Opus high): try clothed photos
   via the web page reader (known fix 2), then draw the trial (outside the kit) and look at it phone and full size.
+- Sam, 17 Dec: "1. Y. Keep our circle hands though, that's part of the art style" (kept; written into the plan).
+- Trial DONE (same chat): notes/proposals/r22/trial/ (newarm.py patches limbs at run time; source/ untouched). Pages
+  sent: trial/sheet/p1-whole.jpg, p2-close.jpg (five people, six views). What it does: widths from the measured
+  profile per view (+ clothes' ease), the fill no longer faded at the top, side on both edges rise into the shoulder
+  (ARMPIT blends front (0.2, 0.35) to side (-0.12, -0.05)), the arm starts 0.45 w higher side on, the far arm turned
+  keeps a narrow top (no hump; FAR), from behind the top stays today's size (the back's outline rounds over it).
+  Learned on the way: the body's front outline rounds over a circle of 1.15 x arm_w at the joint (body.ARM_TOP), so the
+  arm's top must match it or a ring/corner shows; the back view's outline uses the default 30.
+  Not fixed (R1's job): the heavy build's square box shoulders front on.
+- Asked Sam: Q1 Y/N build it into the kit for new films (about 3%, then the kittest about 1%).
+- Sam, 17 Dec: "Y" to Q1: build the trial's arm into the kit for new films only, then the kittest. Handed to a fresh
+  chat (cost amber here).
+
+## NEXT CHAT (R22 chat 2, Opus high): build the new arm into the kit
+1. Read notes/plans/r22-arms.md and notes/proposals/r22/trial/newarm.py (the trial: every number and rule there is
+   what Sam said Y to; pages trial/sheet/p1-whole.jpg, p2-close.jpg).
+2. Build into source/limbs.py behind ONE new-film switch (people.NEW_FILM_KEYS, a 'arm_r22' stamp; finished films
+   keep their drawing): the per-view width profile (FRONT / SIDE / far-arm / from-behind tops), the fill not faded
+   at the top, ARMPIT blended by view, the side-on raise (UP_SIDE). The yaw must reach the arm (views_d passes the
+   yaw: see how chat 2 of the armpit line did it, views_d one_line takes the yaw; limbs.side_on). Far arm: the arm
+   drawn before its body (limbs 'back'), not a sign table. arm_w from the shoulder width x the measured share x
+   clothes' ease (newarm.target_w), set in people for new films.
+3. Remove the armpit-line code (ARMHOLE, _armhole, ARMPIT_HIGH, SLIVER_PROUD's switch, kittest armpit_line_starts_high)
+   unless something else uses it.
+4. Kittest from the measured targets (measure.py's method): arm widths per view within 10% of the trial's, the arm
+   present from the shoulder's top side on, no ink across the arm's top, no hump on the far shoulder turned.
+5. Redraw the two pages with the kit (not the trial) and check they match; send to Sam; ask for his Y on new films.
+Cost so far: chat 1 about 1.9% of a week (learning + trial).
