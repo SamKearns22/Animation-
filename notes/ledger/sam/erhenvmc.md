@@ -53,3 +53,6 @@ Is this the tie? Do you think it looks good? Do you think the collar looks good?
 ### 2026-12-17T10:38:17
 If the tie isn't good, why did you deliver it?
 
+### 2026-12-17T10:38:48
+Give me a handover I can copy and paste into another chat
+
