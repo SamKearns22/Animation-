@@ -1,59 +1,22 @@
-# Handover: Vetoed practice moves, chat 1 to chat 2 (17 Dec). READ THIS FIRST.
+# Handover: Vetoed practice moves, chat 2 to chat 3 (17 Dec). READ THIS FIRST.
 
-## Sam's verdict on chat 1's clips, his words
-"It's abundantly clear that you haven't used any of the visualizing / glow tools that we've built and used, or whether
-you've even used the mathematics that we agreed on from coplifting. I don't think any of those have been used in the
-axe tool, in the axe shot, because what you've just provided is laughably inadequate. Every swing clips through his
-entire body, his head, and the fact that you aren't noticing that you're providing that is a serious problem."
-
-**The three clips (axe, pour, match) are REJECTED. Do not reuse their poses or send them again.** The catalogue rows and
-tiles 38-40 that chat 1 added are marked failed (guides/kit-catalogue.md, source/catalogue.py).
-
-## What chat 1 did NOT use (said plainly)
-Chat 1 used none of the tools the project built for exactly this kind of move:
-1. **Moves by numbers (rule 102, Coplifting, `source/moveplan.py`)**: the agreed order is room as solids
-   (`world.measure`), every target tried from every spot (`sweep`), judged by the standard tests (`judge_with`: the
-   figure guard, then `world` THROUGH / LAYER / LOOK: nothing passes through anything, nobody drawn over someone
-   nearer), `assign` / `timeline`, `arm_to` / `rest_on`, `scan` every 12th of a second, `record` to notes/moves/.
-   Chat 1 took ONE piece of it (`moveplan.arm_to`, for the elbows) and skipped the rest: no solids for the axe, his
-   head or his body, no THROUGH test, no scan, no record. The axe's path was keyframes picked by hand, with only a
-   home-made test of hand-to-shoulder distance. Nothing ever asked "does the axe pass through his head or body?", so
-   it did, on every swing.
-2. **The seeing tools (`source/seeing.py`: whereis, outlines, the every-frame watch, close-ups of the busiest part)**:
-   not run once. Chat 1 looked at small contact sheets of a few frames and judged by eye.
-3. **The clipping check (`cover.py` / `clipcheck.py`, stamped on every clip by `clipstamp.py`)**: not run. The
-   send step warned "clipping check DID NOT RUN" on all three clips; chat 1 sent them anyway and told Sam on a
-   "Checks:" line instead of running it.
-4. **The body check (`humancheck.py`)** and the critique pack: not run.
-
-## Why (so the next chat does not repeat it)
-- **The job said "grey practice clips: no film checks, no critique", and chat 1 read that as leave to skip the
-  checking tools.** It meant the film's own gates and the critic. It never meant drop the method (rule 102) or
-  the clipping and seeing tools. Getting it right first time (CLAUDE.md, points 1-3) still applies to practice.
-- **Chat 1 built its own small tools** (reach search, a two-pass desk mask, a "pull it in" step) instead of opening
-  moveplan's whole order and world.py first. Each fix answered the last thing it noticed (hands floating, elbows
-  folded, a mirrored arm), never "what crosses what".
-- **It looked at pictures too small to see a crossing**, saw hands over the face at the swing, and called it
-  "acceptable for a swing". That was the fault itself, seen and waved through.
-- **Its "every frame passes" claim was only the figure check** (arm lengths, elbow angles). That check cannot see
-  a prop passing through the body. Chat 1 reported it as if it covered more.
-
-## What chat 2 does (Opus, high; ledger stage "learn", job "vetoed-props", `--film vetoed`)
-1. Read CLAUDE.md, notes/learn/vetoed-props/job.md (whole), this file, `source/moveplan.py`'s header (THE ORDER OF
-   WORK), `source/world.py` (measure, THROUGH, LAYER, check), `source/seeing.py`'s header. Find with
-   `python3 source/page.py vetoed find "..."` before opening code.
-2. Rebuild the axe by moveplan's order: his body, head and arms and the axe (haft and head) as solids in metres; the
-   desk as a solid; every pose of the swing judged by THROUGH (axe vs head, body, arms, desk) before anything is
-   drawn; only paths that pass are planned; `scan` every 12th of a second, finer round a fault; `record`.
-   The swing that passes may need the body to move (lean back, step, shoulders turn); if the flat person cannot
-   carry a swing that clears the head from straight on, say so plainly, in words Sam can follow (Statement Two).
-   Don't hide it. The camera and shot are locked.
-3. Run the seeing tools and the clipping check on every clip before sending; send nothing with a check unrun.
-4. Then the pour and the match the same way (the bottle and arm vs body, the match hand).
-5. Reusable from chat 1 with care: notes/learn/vetoed-props/practice.py has the room camera, the desk-top physics
-   (blade stopped at the surface, gash, drops falling under gravity, wet patch, fire spreading from where the match
-   lands) and three traps worth keeping (its README, point 6: body.SS, the mirrored square-on facing, 'wrap'
-   props drawing no arm). Its axe poses are NOT reusable.
-
-Do not touch notes/vetoed.md or source/vetoed.py (the film chat owns them). Item 4 of job.md (turned views): Sam N,
-do not build.
+Rules that bite: 102 (moves by numbers: plan, judge, scan, record), 30 (a note given twice), Statement Two.
+**Done (chat 2):** the axe rebuilt by moveplan's order in `axe.py` (here): his body (clipcheck.person_solids), the desk and
+the axe as solids through the film's locked desk camera; one judge for every pose: figure guard, THROUGH (axe vs every
+part of him and the desk, his arms vs his own head and body, him vs the desk), REACH (each fist on its grip, measured
+in the drawing's own frame), LAYER (where the axe covers him it is nearer the lens), FACE (no arm or axe over his drawn
+head, HAIR INCLUDED: head_box), SEEN. Tries: 69 bites and 20 tops pass; the timeline (film beats 17.3/18.7/20.1,
+let go 21.1) runs every raise, fall and pull along one judged swing; the throw is a level sweep out left.
+**Found:** (1) the film's mark (0, 3.45) puts his belly 12 cm inside the desk: he must stand at z 3.62. (2) The solid
+room (world.py) is BLIND on this set (no plates, no people: sets.py's camera, not the places kit): DID NOT RUN on every
+Vetoed frame. (3) Two hands together overhead, seen straight on: an arm always crosses his face (13-60 px); the swing
+goes over his LEFT shoulder (screen left), hands at chest/shoulder height. (4) truesize cannot measure Trump (no side
+view): rough solids, so the 2 cm touch limit (clipcheck.TOUCH). (5) The walking carry fails at 7-15 visible moments.
+**Not sent:** a clip rendered before the hair test had the haft crossing his quiff (in front of him, drawn under the
+hair) on 3 drawings; deleted. With the hair counted, NO swing passes yet (18 top/bite pairs x 486 middle points).
+**Next (Opus, high): finish the axe.** The blocker now is his crossing forearm (kit R) grazing his chest 2-3 cm at the
+start of the swing (s 0.08-0.21), from tops with the hands only 15 cm in front of him: restrict tops to hands 25-35 cm
+forward, blend the elbow to 'front' early, then `python3 notes/learn/vetoed-props/axe.py plan` (~10 min: it saves
+axe-plan.json, scans, records); look at every drawing full size where axe meets head/arm; `clip OUT`; then clipstamp
+(`clipstamp.stamp(path, axe, times)`) and `seeing.py watch` on it before sending. Then the walking carry, pour, match.
+**Needs Sam:** nothing. Handover check: its one STOP is source/vetoed_props.py (the film chat's file) with no kit-catalogue row: the film chat's to add. Fixed here: handover.py crashed (a second `import glob` inside main). **Read:** CLAUDE.md, this file, axe.py's header. Don't touch notes/vetoed.md or source/vetoed.py.

@@ -1,4 +1,5 @@
-**REJECTED by Sam, 17 Dec: every axe swing clips through his body and head; none of the moveplan, world, seeing or
+**Chat 2 (17 Dec): the axe is being rebuilt by numbers in axe.py; no clip yet (handover.md says where it stands).**
+**REJECTED by Sam, 17 Dec (chat 1): every axe swing clips through his body and head; none of the moveplan, world, seeing or
 clipping tools were used. Read handover.md first.**
 
 Kind: practice (Vetoed, Sam's Y 17 Dec: "run these on the side so the rest of the project isn't delayed")
