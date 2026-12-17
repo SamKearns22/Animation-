@@ -9601,74 +9601,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 0.72,
+   "cost": 1.12,
    "src": "estimate",
    "sid": "session_01U3pKR1RSpRiBi8YFkWxwFy",
-   "steps": 62,
-   "hist_k": 125,
+   "steps": 90,
+   "hist_k": 163,
    "kinds": {
-    "film-file search": 4.6,
-    "tool search": 22.5,
-    "renders": 2.2,
-    "pictures": 1.4,
-    "app tools (chats, files sent)": 1.5,
-    "edit results": 2.1,
-    "start-up reading": 33.0,
-    "Claude's words (thinking and writing)": 27.1,
-    "messages and reminders": 5.7
+    "film-file search": 3.3,
+    "tool search": 25.5,
+    "renders": 2.1,
+    "pictures": 2.6,
+    "app tools (chats, files sent)": 1.4,
+    "edit results": 1.4,
+    "reading kit code": 0.2,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "Claude's words (thinking and writing)": 31.1,
+    "start-up reading": 26.4,
+    "messages and reminders": 6.0
    },
    "calls": {
     "film-file search": 9,
-    "tool search": 40,
+    "tool search": 56,
     "whole-file .py read": 0,
     "page.py": 0,
     "routine": 0,
-    "renders": 4,
-    "pictures": 3,
-    "other": 8
+    "renders": 6,
+    "pictures": 6,
+    "other": 11
    },
    "split": {
-    "usd": 2.637,
-    "total": 2.637,
+    "usd": 4.0989,
+    "total": 4.0989,
     "floor_k": 58,
     "blocks": {
-     "start-up floor": 41.8,
-     "Claude's words": 22.8,
-     "new writes": 20.6,
-     "carried history": 14.8
+     "start-up floor": 34.0,
+     "Claude's words": 25.8,
+     "new writes": 20.7,
+     "carried history": 19.6
     },
     "origins": {
-     "start-up floor": 41.8,
-     "Claude's words": 34.3,
-     "result: tool search": 11.4,
-     "messages and reminders": 7.2,
-     "result: pictures": 2.4,
-     "result: film-file search": 1.8,
-     "result: other": 0.7,
+     "Claude's words": 40.1,
+     "start-up floor": 34.0,
+     "result: tool search": 11.0,
+     "messages and reminders": 7.7,
+     "result: pictures": 4.2,
+     "result: film-file search": 1.5,
+     "result: other": 1.0,
      "Claude's edits": 0.4,
      "result: renders": 0.1
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 41.8,
-     "thinking": 10.6,
-     "reading notes": 9.3,
-     "writing code": 8.9,
-     "our hooks (start-up, checks after each step)": 6.4,
-     "writing notes": 5.8,
-     "commands": 5.8,
-     "messages to Sam": 2.7,
-     "looking at pictures": 2.4,
-     "reading film code": 1.3,
-     "reading guides": 1.1,
-     "helper and chat prompts": 1.1,
-     "app tools (chats, files sent)": 0.6,
+     "start-up reading (rules, tools, first files)": 34.0,
+     "thinking": 16.2,
+     "reading notes": 8.6,
+     "writing code": 8.5,
+     "our hooks (start-up, checks after each step)": 6.6,
+     "commands": 6.1,
+     "writing notes": 5.5,
+     "looking at pictures": 4.2,
+     "messages to Sam": 3.4,
+     "reading film code": 1.1,
+     "reading kit code": 0.9,
+     "reading guides": 0.9,
+     "app tools (chats, files sent)": 0.9,
+     "helper and chat prompts": 0.8,
+     "background-job notices": 0.7,
      "running checks and tools": 0.5,
-     "background-job notices": 0.4,
-     "reading kit code": 0.4,
      "small shell commands (listing, moving, copying)": 0.3,
      "renders": 0.2,
      "the app's notices and reminders": 0.2,
-     "messages from Sam": 0.1,
+     "messages from Sam": 0.2,
      "edit results": 0.1
     },
     "leftover": 0.0
@@ -9681,25 +9683,25 @@
      [
       "notes/learn/vetoed-props/handover.md",
       2.5,
-      0.045
+      0.0574
      ],
      [
       "notes/learn/vetoed-props/axe.py",
       1.8,
-      0.0302
+      0.0391
      ],
      [
       "source/vetoed.py",
       0.7,
-      0.0111
+      0.0146
      ],
      [
       "guides/film-quality-rules.md",
       0.3,
-      0.0057
+      0.0073
      ]
     ],
-    "base_pct": 24.2
+    "base_pct": 22.7
    },
    "search": {
     "show": 0,
@@ -9708,12 +9710,13 @@
     },
     "other": {
      "shared:branches.py": 1,
-     "other": 30,
+     "other": 44,
      "guides": 2,
-     "film notes": 1,
+     "film notes": 2,
      "shared:figure.py": 1,
      "shared:views_b.py": 1,
-     "shared:clipstamp.py": 4
+     "shared:clipstamp.py": 4,
+     "shared:views_d.py": 1
     },
     "ticked": 0,
     "edited film code": true,
@@ -10158,6 +10161,150 @@
       "git push -q origin HEAD:claude/vibrant-babbage-bhac3l 2>&1|tail -1; git ls-remot",
       "",
       15
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      36
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "source/data/world/vetoed/axe.mp4/ source/data/world/vetoed",
+      "ls -la source/data/world/vetoed/axe.mp4/ | head; du -sh source/data/world/vetoed",
+      "",
+      358
+     ],
+     [
+      67,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit -q FET",
+      "",
+      251
+     ],
+     [
+      69,
+      "other",
+      "film notes",
+      "notes/learn/vetoed-props/handover.md",
+      "^# \\|^## ",
+      "",
+      651
+     ],
+     [
+      72,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe.py",
+      "def screen_faults",
+      "",
+      2559
+     ],
+     [
+      73,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe.py",
+      "python3 - <<'E' p='notes/learn/vetoed-props/axe.py'; s=open(p).read() old=\"\"\" fo",
+      "",
+      692
+     ],
+     [
+      77,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe.py",
+      "def axe_points",
+      "",
+      2917
+     ],
+     [
+      78,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe.py",
+      "^CLEAR_PX",
+      "",
+      267
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "sleep 420; cat /tmp/axeplan.log | tail -5",
+      "",
+      692
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe-plan.json notes/learn/vetoed-props/axe-swing.json n",
+      "def body_solids",
+      "",
+      1002
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "notes/learn/vetoed-props/axe.py notes/learn/vetoed-props",
+      "git checkout -q notes/learn/vetoed-props/axe.py && cat > /tmp/m.py <<'E' import ",
+      "",
+      452
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/learn/vetoed-props",
+      "cat > /tmp/ov.py <<'E' import sys; sys.path.insert(0,'source'); sys.path.insert(",
+      "",
+      138
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/ov.py <<'E' c=2.45; st,ex=A.state_full(c,pl); st=dict(st,t=c); j,par",
+      "",
+      922
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "cat >> /tmp/ov.py <<'E' import math for c in (0.8,2.35,2.45,2.55,2.75): st,ex=A.",
+      "",
+      297
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "source/views*.py source/midterminal*.py",
+      "'wrap'\\|\\",
+      "",
+      509
+     ],
+     [
+      87,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 640,660p source/views_d.py; sed -n 740,775p source/views_d.py; sed -n 915",
+      "",
+      6237
      ]
     ]
    },
