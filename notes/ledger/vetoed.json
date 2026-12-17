@@ -11395,7 +11395,24 @@
    "notes_auto": 0
   }
  ],
- "checks": {},
+ "checks": {
+  "pre-flight": {
+   "runs": 4,
+   "faults": 31,
+   "kinds": {
+    "ACTING": 1,
+    "EFFECT SHAPES": 2,
+    "S7": 1,
+    "drawing": 9,
+    "house style": 3,
+    "rule 38": 3,
+    "rule 75": 1,
+    "seenchecks COULD NOT TEST": 2,
+    "solid room COULD NOT TEST": 8,
+    "rule 57": 1
+   }
+  }
+ },
  "stages": [
   {
    "name": "plan",

@@ -85,3 +85,6 @@ A new chat's start and re-learning cost 29% of the film (7.25% of a week over 14
 - 2026-12-17 04b12606: step-1 context 44k; first real work at step 7 (0.11% of a week); read before it: notes/learn/vetoed-props/pourmatch.py 1.9k, source/vetoed_props.py 0.6k
 - 2026-12-17 b28dfdcf: step-1 context 58k; first real work at step 17 (0.26% of a week); read before it: notes/learn/vetoed-props/handover.md 2.5k, notes/learn/vetoed-props/axe.py 1.8k, source/vetoed.py 0.7k, guides/film-quality-rules.md 0.3k
 - 2026-12-17 a3103ef5: step-1 context 44k; first real work at step 9 (0.12% of a week); read before it: guides/satire.md 2k, guides/film-quality-rules.md 1.3k, guides/job-packs.md 0.6k
+
+## Checks (runs, faults, by kind)
+- pre-flight: 4 runs, 31 faults (drawing 9, solid room COULD NOT TEST 8, house style 3, rule 38 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1)
