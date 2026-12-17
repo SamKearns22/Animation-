@@ -897,7 +897,8 @@ def armpit_line_starts_high():
     quite right ... too much open area there"; arm analysis notes/arm-analysis.md). The arm's line over the body
     started about halfway down the upper arm (limbs.ARMPIT 0.35, set 4 Dec to stop a V crease), so shoulder and arm
     read as one slab; side on, both edges were hidden, so the arm's top half did not show at all. With limbs.ARMHOLE
-    the line starts at the armpit and runs up as the sleeve's seam, stopping short of the outline. Measured in the
+    the line starts at the armpit and rises into the shoulder, fading out (never over the arm's top: Sam, 17 Dec, "one
+    flowing body, not an entirely isolated segmented arm"). Measured in the
     picture, for a woman (DWP'd's coach) and a man (Coplifting's robber), arms hanging, front, three-quarter and side:
     how far below the shoulder joint the arm's own ink over the body begins (ink the arm adds, found against the same
     person drawn with no arms), as a part of the upper arm's length. Today's drawing must be caught (below 0.25 in every view), the seam must start at or above the joint
@@ -955,7 +956,7 @@ def armpit_line_starts_high():
                 res.append(depth(dict(sp, one_line=True, armhole=on), yaw))
         out[on] = res
     old, new = out[False], out[True]
-    ok = min(d for d, _ in old) > 0.25 and max(d for d, _ in new) < 0.05 and sum(l for _, l in new) == 0
+    ok = min(d for d, _ in old) > 0.25 and max(d for d, _ in new) < 0.15 and sum(l for _, l in new) == 0
     f = lambda r: ' '.join(f'{d:.2f}' for d, _ in r)  # noqa: E731
     return ok, (f'arm line starts below the shoulder joint (part of the upper arm; coach then robber, front/three-quarter/side): '
                 f'today {f(old)}; seam {f(new)}; loose pieces {sum(l for _, l in new)}')

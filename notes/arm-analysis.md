@@ -7,8 +7,8 @@ and full size (zoomed crops). Picture: notes/proposals/arm-analysis/before-after
 
 | # | What a viewer sees | Cause in the code | Mistake or choice | Done |
 |---|---|---|---|---|
-| 1 | The arm's line over the body starts halfway down the upper arm: shoulder and arm one slab (Sam's note) | limbs.ARMPIT (0.35, 0.5) + the join's zone (4 Dec, to stop the V) | Mistake | Fixed behind a switch (limbs._armhole, ARMPIT_HIGH): line from the armpit, curving over as the sleeve's seam |
-| 2 | Side on, the top half of the arm does not show at all (same-colour sleeve) | the same: both edges are over the body, both hidden | Mistake | Fixed by the same seam: the shoulder's round cap |
+| 1 | The arm's line over the body starts halfway down the upper arm: shoulder and arm one slab (Sam's note) | limbs.ARMPIT (0.35, 0.5) + the join's zone (4 Dec, to stop the V) | Mistake | Fixed behind a switch (limbs._armhole, ARMPIT_HIGH): line from the armpit rising into the shoulder and fading out, never over the arm's top (Sam: "one flowing body") |
+| 2 | Side on, the top half of the arm does not show at all (same-colour sleeve) | the same: both edges are over the body, both hidden | Mistake | Fixed by the same line: both edges rise into the shoulder, a wide gap at the top (no closed cap) |
 | 3 | Three-quarter: a ragged dark rag on top of the far shoulder | the far arm pokes a few dots past the body; _trim_sliver keeps it when a tiny part stands out over 1.6 line widths | Mistake | Fixed with the same switch (SLIVER_PROUD 3 line widths) |
 | 4 | Wide shapes (R1 trial: heavy, full; side on the heavy man): the arm lies over the widest point and hides the waist or belly | views.standing sets the hang by name for two women's builds only, never from the body's width | Mistake, for R1 | Not fixed here: needs R1's shape description (R1 step 1 already plans "near arm clear of the body") |
 | 5 | Back view: the line seen is the back's own side, starting near the armpit; no seam | the hanging arm is drawn behind the back from behind (views_d 'tucked') | Correct as drawn | Left as is (a seam there doubled the outline) |
@@ -20,5 +20,5 @@ and full size (zoomed crops). Picture: notes/proposals/arm-analysis/before-after
 
 Switch: people.ARMHOLE_ON (False until Sam's Y; then True, and 'armhole' joins people.NEW_FILM_KEYS); films with a cast
 before it keep their arms (people.BEFORE_ARMHOLE). Kittest armpit_line_starts_high (today 0.41-0.48 of the upper arm
-below the joint; the seam -0.13 to -0.04; no loose piece); shoulder_join_one_line, far_shoulder_one_line_weight and
+below the joint; new -0.02 to 0.06; no loose piece); shoulder_join_one_line, far_shoulder_one_line_weight and
 new_film_people_all_new still pass. Proposal route: notes/proposals/armhole.md (packed; helpers and judge next chat).

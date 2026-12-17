@@ -299,7 +299,7 @@ ARMPIT = (0.35, 0.5)  # the arm's line over the body starts at the armpit (a thi
 ARMHOLE = [False]
 ARMPIT_HIGH = (0.18, 0.26)
 SEAMS = []          # the seams waiting for their person to be finished (one_line.__exit__ draws them)
-CAP = dict(a0=0.22, foot=0.65, into=0.06, room=1.2, up=0.8, reach=0.3, both=0.12, margin=1.6, thin=0.25)
+CAP = dict(a0=0.22, foot=0.65, into=0.06, room=1.2, up=0.1, reach=0.15, both=0.45, margin=1.6, thin=0.0)
 
 
 class one_line:
