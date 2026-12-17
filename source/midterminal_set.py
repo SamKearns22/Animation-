@@ -564,8 +564,67 @@ def floor(img, cm):
     for x in np.arange(-A + 0.3, A, 0.32):              # floorboards running north-south
         zz = BZ * math.sqrt(max(0.0, 1 - (x / A) ** 2)) - 0.02
         lines(img, cm, [(x, 0.001, -zz), (x, 0.001, zz)], FLOOR_L, 1.2)
+    carpet(img, cm)
+
+
+def carpet(img, cm):
+    """carpet_art drawn as shapes ON the floor (Vetoed, Sam 17 Dec: "the floor is noticeably low-res compared to the
+    rest of the room"): the picture was one pixel a centimetre, so near the lens (about 9 screen pixels a centimetre)
+    it was stretched soft with stair-stepped flowers. Same layout, colours and sizes (art pixel = 1 cm; x east,
+    picture up = north), sharp at any distance like the walls and furniture."""
     RX, RZ = 3.8, 4.8
-    paste_tiled(img, cm, -RX, RX, -RZ, RZ, 0.003, carpet_art())
+    W, H = RX * 200, RZ * 200
+    cx, cy = W / 2, H / 2
+    Y = 0.003
+    P = lambda u, v: ((u - cx) / 100.0, Y, (cy - v) / 100.0)          # noqa: E731
+
+    def shape(pts, fill, line=None, lw=0.0):
+        poly(img, cm, [P(u, v) for u, v in pts], fill, line, lw)
+
+    def ring(k, fill, line=None, lw=0.0, n=180):
+        shape([(cx + cx * k * math.cos(t), cy + cy * k * math.sin(t)) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)],
+              fill, line, lw)
+
+    def dot(x, y, r, fill, n=14):
+        shape([(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)], fill)
+
+    def pent(x, y, r, fill):
+        shape([(x + r * math.sin(t), y - r * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 5, endpoint=False)], fill)
+    ring(1.0, RED, INK, 2.0)
+    ring(0.985, GOLD)
+    ring(0.97, BORDER)
+    rng = np.random.default_rng(5)
+    for t in np.linspace(0, 2 * math.pi, 120, endpoint=False):     # the flower garland round the border
+        r = 0.915 + 0.02 * math.sin(t * 9)
+        x, y = cx + cx * r * math.cos(t), cy + cy * r * math.sin(t)
+        dot(x, y, 16, (70, 120, 70), 22)
+        col = [(196, 50, 60), (226, 140, 60), (200, 80, 120)][int(rng.integers(3))]
+        dot(x, y, 10, col, 18)
+        dot(x, y, 4, (246, 220, 120), 12)
+    ring(0.86, GOLD)
+    ring(0.85, NAVY)
+    for t in np.linspace(0, 2 * math.pi, 36, endpoint=False):     # a faint inner ring of small stars in the blue
+        pent(cx + cx * 0.78 * math.cos(t), cy + cy * 0.78 * math.sin(t), 9, lt(NAVY, 1.3))
+    R = 190                                                          # the seal
+    dot(cx, cy, R, GOLD, 64)
+    shape([(cx + R * math.cos(t), cy + R * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False)],
+          GOLD, INK, 1.5)
+    dot(cx, cy, R - 18, NAVY_D, 64)
+    for t in np.linspace(0, 2 * math.pi, 26, endpoint=False):
+        pent(cx + (R - 42) * math.cos(t), cy + (R - 42) * math.sin(t), 9, WHITE)
+    ey = cy + 6                                                      # the eagle, wings spread, a shield on its chest
+    for sgn in (-1, 1):
+        shape([(cx + sgn * 14, ey - 30), (cx + sgn * 110, ey - 80), (cx + sgn * 118, ey - 40), (cx + sgn * 96, ey - 10),
+               (cx + sgn * 104, ey + 6), (cx + sgn * 70, ey + 10), (cx + sgn * 20, ey + 20)], (120, 80, 40))
+    shape([(cx - 20, ey + 30), (cx + 20, ey + 30), (cx + 12, ey + 80), (cx - 12, ey + 80)], (120, 80, 40))
+    dot(cx, ey - 56, 18, WHITE, 16)
+    shape([(cx + 12, ey - 60), (cx + 30, ey - 54), (cx + 12, ey - 48)], GOLD_L)
+    shape([(cx - 24, ey - 30), (cx + 24, ey - 30), (cx + 24, ey - 14), (cx - 24, ey - 14)], (40, 60, 150))
+    shape([(cx - 24, ey - 14), (cx + 24, ey - 14), (cx + 22, ey + 22), (cx, ey + 36), (cx - 22, ey + 22)], WHITE)
+    for k in range(5):
+        x = cx - 20 + k * 10
+        shape([(x - 2.5, ey - 12), (x + 2.5, ey - 12), (x + 2.5, ey + 26 - abs(k - 2) * 4),
+               (x - 2.5, ey + 26 - abs(k - 2) * 4)], RED)
 
 
 # ---------------------------------------------------------------------------------------------- furniture

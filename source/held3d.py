@@ -43,7 +43,7 @@ def through(cam):
 def body_point(cam, x, z, yaw, j, place, height=1.75):
     """world point -> the hand target in this person's frame that the camera sees on the same screen point."""
     Xf, Yf, s, e, c = place
-    deg, mirror = V.snap(yaw)
+    deg, mirror = V.drawn_snap(yaw)          # as the drawing is mirrored (complex-move fault 10: snap() flipped a
     flip = -1 if mirror else 1
     ang = math.radians(deg)
     Yn = Yf - 928 * s + j.get('bob', 0.0) * s
@@ -62,11 +62,13 @@ def body_point(cam, x, z, yaw, j, place, height=1.75):
 
 
 def hold(j, cam, x, z, yaw, place, grips, draw, height=1.75, one_hand=False, reach=1.0, centre=None,
-         shoulders=1.35, pole='down', shape='fist'):
+         shoulders=1.35, pole='down', shape='fist', points=None):
     """Hands on a 3D prop's grips (world points) where the camera sees them; the prop drawn with the hands over it.
     one_hand: only the hand nearest the last grip (resting on it); reach (0-1): part way there from where the hand was;
     centre: a world point in the prop's middle (default the grips' mean), tested against the shoulders' distance from
-    the lens (`shoulders` metres up) for 'wrap'. Returns [(side, target)]."""
+    the lens (`shoulders` metres up) for 'wrap'. points: the prop's own world points as drawn (complex-move faults 1
+    and 2): the prop is recorded for the picture check at their depth, and drawn again over the head where it is
+    nearer the lens than the face (prop_marks). Returns [(side, target)]."""
     target = body_point(cam, x, z, yaw, j, place, height)
     pts = [target(g) for g in grips]
     near = lambda side, q: math.dist(j['sh' + side], q)
@@ -89,4 +91,28 @@ def hold(j, cam, x, z, yaw, place, grips, draw, height=1.75, one_hand=False, rea
     W = centre if centre is not None else tuple(np.mean(np.asarray(grips, float), 0))
     if math.dist(cam.pos, W) < math.dist(cam.pos, (x, shoulders, z)) - 0.15:
         j['wrap'] = set(j['grip'])
+    if points is not None:
+        prop_marks(draw, cam, x, z, points, height)
     return pairs
+
+
+HEAD_UP, HEAD_R = 1.62, 0.11      # m for a 1.75 m person: the head's middle above the floor, and its half width
+
+
+def prop_marks(draw, cam, x, z, points, height=1.75):
+    """Marks a held prop's draw from its world points: draw.depth (nearest and farthest from the lens, for the picture
+    check: cover.py records it as drawn) and draw.over_head (some point lies over the head on screen and every such
+    point is nearer the lens than the head's front: views_d draws it again after the head). Returns draw."""
+    pts = [np.asarray(q, float) for q in points]
+    if not pts:
+        return draw
+    ds = [math.dist(cam.pos, q) for q in pts]
+    draw.depth = (min(ds), max(ds))
+    k = height / 1.75
+    hc = (x, HEAD_UP * k, z)
+    (hx, hy), kk = cam.project(hc)
+    front = math.dist(cam.pos, hc) - HEAD_R * k
+    on = [d for q, d in zip(pts, ds) if math.hypot(cam.project(tuple(q))[0][0] - hx, cam.project(tuple(q))[0][1] - hy)
+          < HEAD_R * k * kk]
+    draw.over_head = bool(on) and all(d < front for d in on)
+    return draw

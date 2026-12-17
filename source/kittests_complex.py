@@ -1,0 +1,348 @@
+"""kittests_complex: the ten faults behind the Vetoed axe (Sam, 17 Dec: "Please ensure that whatever errors
+contributed to this not working the first time around are permanently fixed and won't impact our next attempt at a
+complex move"; notes/learn/process/complex-move-fixes.md). Each test fails on the kit as it was before the fix.
+
+MAP
+  held_prop_over_head() ...... 1: a held prop nearer the lens than his face is drawn over his head (views_d)
+  held_prop_recorded() ....... 2a: the picture check records a held prop at its depth, or names it COULD NOT TEST
+  true_distance_not_guessed() 2b: a strict film with 3D marks may not guess a person's distance from drawn size
+  thin_inside_caught() ....... 3: a 2 cm blade wholly inside a desk is a pass-through (clipcheck.overlap / deep)
+  drawn_pose_is_judged() ..... 4: the film must draw exactly the pose the plan judged (moveplan.as_judged)
+  judge_runs_drawing_checks() 5: the shared judge refuses a pose the drawing would refuse (check_arm3)
+  judge_at_frame_rate() ...... 6: judge and scan test the same drawings; a kept loop lambda is caught
+  held_poses_own_keys() ...... 7: every carry / hold / rest / ready is its own judged key (moveplan.phase_faults)
+  allowance_as_narrow() ...... 8: an allowance waives only the parts Sam's own words name (moveplan.Allowance)
+  no_send_without_gate() ..... 9: a clip of a recorded complex move is not sendable without its every-frame gate
+  aim_not_mirrored_front_on() 10: held3d aims a fist where the drawing puts it, front on (views.drawn_snap)
+"""
+import math
+import os
+import sys
+import tempfile
+
+from kittests import test
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CAM_DESK = ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2500)     # Vetoed's desk camera
+SPOT = (0.0, 3.45)
+
+
+def _scene():
+    import sets as S
+    import lying
+    import midterminal_cast as MC
+    cam = S.Cam(CAM_DESK[0], CAM_DESK[1], focal=CAM_DESK[2])
+    x, z = SPOT
+    return cam, x, z, 1.9, lying.place(cam, x, z, 0.0, 1.9), dict(MC.TRUMP, full=True, pose='custom')
+
+
+def _draw(j, yaw=0.0, img=None):
+    """Him drawn front on through the desk camera (the film's own path: views.person at the lying.place numbers)."""
+    import sets as S
+    import views as V
+    from PIL import Image
+    cam, x, z, h, (Xf, Yf, s, e, c), sp = _scene()
+    img = img or Image.new('RGBA', (1080 * _ss(), 1920 * _ss()), (255, 255, 255, 255))
+    V.person(img, S.FLAT, Xf, Yf - 928 * s, s, sp, 0.0, yaw, j, None, tilt=(e, c))
+    return img
+
+
+def _ss():
+    import body
+    return body.SS
+
+
+def _disc_prop(cam, W, r_m=0.06, colour=(220, 20, 20, 255)):
+    """A held 'prop': a red disc at world point W, drawn through the real camera."""
+    from PIL import ImageDraw
+
+    def draw(p, j2):
+        (X, Y), k = cam.project(W)
+        f = p.img.size[0] / 1080.0
+        r = r_m * k * f
+        ImageDraw.Draw(p.img).ellipse((X * f - r, Y * f - r, X * f + r, Y * f + r), fill=colour)
+    draw.held = True
+    return draw
+
+
+@test
+def held_prop_over_head():
+    """Fault 1: views_d drew held props BEFORE the head, so the axe blade 60 cm in front of his face was covered by
+    his head and neck. A prop marked over_head (held3d.prop_marks, from its points) is drawn again after the head."""
+    import held3d
+    import views as V
+    cam, x, z, h, place, sp = _scene()
+    W = (x, held3d.HEAD_UP * h / 1.75, z - 0.6)              # a blade at his face's height, 60 cm nearer us
+    (X, Y), _ = cam.project(W)
+
+    def red_at(fix):
+        j = V.standing(sp)
+        d = _disc_prop(cam, W)
+        held3d.prop_marks(d, cam, x, z, [W], h)
+        j['props'], j['grip'] = [d], {'R'}
+        keep = V._props_over_head
+        if not fix:
+            V._props_over_head = lambda *a, **k: None
+        try:
+            img = _draw(j)
+        finally:
+            V._props_over_head = keep
+        f = img.size[0] / 1080.0
+        px = img.getpixel((int(X * f), int(Y * f)))
+        return px[0] > 180 and px[1] < 80, d.over_head
+    new, marked = red_at(True)
+    old, _ = red_at(False)
+    return marked and new and not old, f'marked over the head {marked}; blade seen over his face: fixed {new}, ' \
+                                       f'as before {old}'
+
+
+def _rec(film, marks3d=True):
+    import cover
+    r = cover.begin('cover')
+    r.film, r.strict, r.marks3d = film, not cover.finished_before(film), marks3d
+    cover.OPEN[0] = 0
+    return r
+
+
+@test
+def held_prop_recorded():
+    """Fault 2a: the axe was drawn by the film's own function and the picture check never recorded it. A held prop is
+    now recorded as its own thing (judged against him): at its depth (held3d.prop_marks), or, flat in his hands, at
+    his gripping wrists' real depth. A film finished before 17 Dec records as it always did (nothing)."""
+    import cover
+    import held3d
+    import views as V
+    cam, x, z, h, place, sp = _scene()
+    W = (x + 0.15, 1.1, z - 0.4)
+    got = {}
+    for name, depth, film in (('with depth', True, 'kittest-new-film'), ('flat in hand', False, 'kittest-new-film'),
+                              ('finished film', False, 'midterminal')):
+        j = V.standing(sp)
+        d = _disc_prop(cam, W)
+        if depth:
+            held3d.prop_marks(d, cam, x, z, [W], h)
+        j['props'], j['grip'] = [d], {'R'}
+        r = _rec(film)
+        try:
+            cover.at('trump', 6.4)
+            _draw(j, img=_blank())
+        finally:
+            cover.end()
+        got[name] = [(i['owner'], tuple(round(v, 2) for v in i['rng'])) for i in r.items if 'held' in i['name']]
+    near = math.dist(cam.pos, W)
+    ok = (got['with depth'] and abs(got['with depth'][0][1][0] - near) < 0.01 and got['flat in hand']
+          and got['flat in hand'][0][0] != 'trump' and not got['finished film'])
+    return ok, f'recorded: {got}'
+
+
+def _blank():
+    from PIL import Image
+    return Image.new('RGBA', (1080 * _ss(), 1920 * _ss()), (255, 255, 255, 255))
+
+
+@test
+def true_distance_not_guessed():
+    """Fault 2b: people not in a places view had their depth GUESSED from drawn size (Trump read 4.2 m, truly 6.4 m),
+    so real faults were called false alarms. On a strict film with 3D marks a guess is COULD NOT TEST; cover.at gives
+    the true distance in one line. A film finished before 17 Dec keeps its old reading."""
+    import cover
+    import views as V
+    cam, x, z, h, place, sp = _scene()
+    out = {}
+    for name, film, give in (('guessed', 'kittest-new-film', False), ('given', 'kittest-new-film', True),
+                              ('finished film', 'midterminal', False)):
+        r = _rec(film)
+        try:
+            if give:
+                cover.at('trump', 6.4)
+            _draw(V.standing(sp), img=_blank())
+        finally:
+            cover.end()
+        out[name] = any('guessed' in b for b in r.blind)
+    ok = out['guessed'] and not out['given'] and not out['finished film']
+    return ok, f'guess named: new film {out["guessed"]}, with cover.at {out["given"]}, finished film ' \
+               f'{out["finished film"]}'
+
+
+@test
+def thin_inside_caught():
+    """Fault 3: clipcheck.overlap measured how far two solids must part, so a 2 cm blade wholly inside a desk read
+    2 cm (under TOUCH) and passed. Now its depth inside counts (deep), and points_inside tests a DRAWN shape."""
+    import clipcheck as C
+    desk = C.box('desk', 'top', (-0.95, 0.0, 2.5), (0.95, 0.76, 3.5))
+    blade = C.capsule('axe', 'blade', (0.0, 0.5, 2.9), (0.1, 0.5, 2.9), 0.01)      # 26 cm under the top
+    old = C._overlap(blade, desk)
+    new = C.overlap(blade, desk)
+    pts = C.points_inside([(0.05, 0.5, 2.9), (0.05, 0.9, 2.9)], [desk])
+    touching = C.overlap(C.capsule('axe', 'blade', (0.0, 0.775, 2.9), (0.1, 0.775, 2.9), 0.01), desk)
+    ok = old <= C.TOUCH < new and pts and touching <= C.TOUCH
+    return ok, f'blade inside: as before {old * 100:.0f} cm (passed), now {new * 100:.0f} cm; drawn points inside ' \
+               f'{pts}; a blade resting on the top {touching * 100:.1f} cm (a touch)'
+
+
+def _temp_moves():
+    import moveplan as M
+    d = tempfile.mkdtemp()
+    keep = M._path
+    M._path = lambda film: os.path.join(d, f'{film}.json')
+    return keep
+
+
+@test
+def drawn_pose_is_judged():
+    """Fault 4: the film fitted the plan's arms onto its own body, so it drew poses the plan never judged.
+    moveplan.as_judged refuses a drawn pose that is not the judged one at that drawing."""
+    import moveplan as M
+    import views as V
+    cam, x, z, h, place, sp = _scene()
+    j = V.standing(sp)
+    V.arm_to(j, 'R', (60.0, 300.0, 120.0), 'down', 'fist')
+    keep = _temp_moves()
+    try:
+        film = 'kittest-new-film'
+        M.record(film, 'reach', {('a', 0): ('ok', 1.0)}, [('a', 0)], span=(1.0, 1.0), poses={1.0: j}, phases=[],
+                 gated={}, source=os.path.abspath(__file__))
+        same = M.as_judged(film, 'reach', 1.0, dict(j)) is not None
+        other = dict(j, elR=(j['elR'][0] + 15.0, j['elR'][1], j['elR'][2]), lean=4.0)
+        try:
+            M.as_judged(film, 'reach', 1.0, other)
+            refused = False
+        except M.PoseMismatch:
+            refused = True
+    finally:
+        M._path = keep
+    return same and refused, f'the judged pose drawn: passes {same}; another lean and elbow: refused {refused}'
+
+
+@test
+def judge_runs_drawing_checks():
+    """Fault 5: the plan passed a carry that the film's 3D arm test (views.check_arm3) then refused. The shared judge
+    now runs the drawing's checks on the pose it is given, on screen or off."""
+    import moveplan as M
+    import views as V
+    j = V.standing({})
+    sh = j['shR']
+    j['elR'] = (sh[0] + 5.0, sh[1] + V.F.UPPER * 0.97, sh[2])
+    j['wrR'] = (sh[0] + 8.0, sh[1] + V.F.UPPER * 0.97 - V.F.FORE * 0.97, sh[2] + 6.0)   # folded tight, < 25 degrees
+    new, _ = M.judge_with(lambda: j)
+    old, _ = M.judge_with(lambda: None)                  # as before: the drawn pose was never looked at
+    return new != 'ok' and old == 'ok', f'tight elbow: judged now "{new[:70]}"; as before "{old}"'
+
+
+@test
+def judge_at_frame_rate():
+    """Fault 6: the axe's path judge tried 16 even steps and missed a fault the every-frame scan found; and a lambda
+    kept from a loop read the loop's last value. Judge and gate now share moveplan.samples (every drawing), and
+    record() refuses a planning file with a late-binding lambda."""
+    import moveplan as M
+    hit = lambda t: ['THROUGH 2 cm'] if 0.66 <= t <= 0.67 else []         # one drawing (8/12 s) only
+    sixteen = any(hit(1.5 * i / 16) for i in range(17))
+    judge = any(hit(t) for t in M.samples(0.0, 1.5, 12))
+    gate = M.gate(hit, 0.0, 1.5, 12)
+    agree = judge == bool(gate)
+    d = tempfile.mkdtemp()
+    bad, good = os.path.join(d, 'bad.py'), os.path.join(d, 'good.py')
+    src = ('def segs(T):\n    out = []\n    for k in range(3):\n        s_top = T[k]\n'
+           '        out.append((0, 1, lambda u{}: on(s_top * u)))\n    return out\n')
+    open(bad, 'w').write(src.format(''))
+    open(good, 'w').write(src.format(', s_top=s_top'))
+    late = M.late_lambdas(bad), M.late_lambdas(good)
+    ok = not sixteen and judge and agree and late[0] and not late[1]
+    return ok, f'16 steps saw it {sixteen}; every drawing {judge}; gate agrees {agree}; late lambda caught ' \
+               f'{late[0]}, bound version clean {not late[1]}'
+
+
+@test
+def held_poses_own_keys():
+    """Fault 7: the carry was a pose of the swing, never searched as its own (a carry search existed and was never
+    connected). Every held phase (carry, hold, rest, ready) names its own key, judged alone; record() refuses
+    otherwise."""
+    import moveplan as M
+    phases = [('walk in', 'carry', 0.0, 1.2, None), ('swing', 'action', 1.2, 2.0, 'top')]
+    tied = M.phase_faults(phases, {'top': ('ok', 1.0)})
+    own = M.phase_faults([('walk in', 'carry', 0.0, 1.2, 'carry'), phases[1]], {'carry': ('ok', 1.0)})
+    keep = _temp_moves()
+    try:
+        try:
+            M.record('kittest-new-film', 'axe', {}, [], span=(0, 2), poses={0.0: {'lean': 0.0}}, phases=phases,
+                     keys={'top': ('ok', 1.0)}, gated={}, source=os.path.abspath(__file__))
+            refused = False
+        except ValueError:
+            refused = True
+    finally:
+        M._path = keep
+    return bool(tied) and not own and refused, f'carry tied to the swing: {tied}; its own key: {own or "clean"}; ' \
+                                               f'record refused {refused}'
+
+
+@test
+def allowance_as_narrow():
+    """Fault 8: Sam OK'd the axe across his FACE mid-swing; a chat widened it to "any part of him". An Allowance holds
+    Sam's words and waives only faults naming a part those words name."""
+    import moveplan as M
+    words = ("It's not a problem if an item goes across the face or the hair while he's swinging an axe")
+    a = M.Allowance(words, ['face', 'hair'])
+    kept, gone = M.waive(['LAYER the axe over his face', 'THROUGH the axe into his neck by 4 cm',
+                          'THROUGH the axe into his forearmR by 3 cm'], [a])
+    try:
+        M.Allowance(words, ['any part', 'neck'])
+        wide = False
+    except ValueError:
+        wide = True
+    ok = len(gone) == 1 and len(kept) == 2 and wide
+    return ok, f'waived {gone}; kept {kept}; a wider allowance refused {wide}'
+
+
+@test
+def no_send_without_gate():
+    """Fault 9: faulty frames went to Sam on a look alone, twice. A recorded complex move's clip is not sendable
+    without its every-frame gate (clipstamp.stamp adds moveplan.send_faults to what it could not test)."""
+    import json
+    import clipstamp
+    import moveplan as M
+    keep = _temp_moves()
+    try:
+        film = 'kittest-new-film'
+        p = M._path(film)
+        json.dump({'chop': dict(span=[17.0, 24.3])}, open(p, 'w'))
+        ungated = clipstamp.moves_gate(type('F', (), {'__name__': film})(), [17.5, 18.0])
+        json.dump({'chop': dict(span=[17.0, 24.3], gate=dict(faults=0))}, open(p, 'w'))
+        gated = M.send_faults(film, [17.5, 18.0])
+        old = M.send_faults('midterminal', [17.5])
+    finally:
+        M._path = keep
+    return bool(ungated) and not gated and not old, f'no gate: {ungated}; gated clean: {gated or "sendable"}'
+
+
+@test
+def aim_not_mirrored_front_on():
+    """Fault 10 (Vetoed pour, 17 Dec): at yaw -2.7 views.snap said 'mirrored' but the drawing never mirrors a front-on
+    person, so held3d aimed a fist meant for world x -0.42 at +0.33. Aimed through views.drawn_snap, the drawn wrist
+    lands on the aim (within a fist's size); through the old snap it landed far off."""
+    import held3d
+    import views as V
+    cam, x, z, h, place, sp = _scene()
+    W = (-0.3, 1.15, 3.2)
+
+    def miss(fix):
+        j = V.standing(sp)
+        keep = V.drawn_snap
+        if not fix:
+            V.drawn_snap = V.snap
+        try:
+            V.arm_to(j, 'R', held3d.body_point(cam, x, z, -2.7, j, place, h)(W), 'down', 'fist')
+        finally:
+            V.drawn_snap = keep
+        got = {}
+        tap = V.TAP[0]
+        V.TAP[0] = lambda st, img, **k: got.update(k) if st == 'start' else None
+        try:
+            _draw(j, -2.7)
+        finally:
+            V.TAP[0] = tap
+        LT = V.Tilted(got['L'], place[4], 928.0 - j.get('bob', 0.0))
+        sx, sy = [v / _ss() for v in LT.P(*got['j2']['wrR'])]
+        (wx, wy), _ = cam.project(W)
+        return math.hypot(sx - wx, sy - wy)
+    new, old = miss(True), miss(False)
+    return new < 40 and old > 5 * new, f'drawn wrist off the aim: {new:.0f} px now, {old:.0f} px as before'

@@ -178,3 +178,25 @@ Next: fix chat 3 (Opus medium, opened by the status chat): turnhead.BAND drawn a
 toward the skin, short strokes), matched on the front's side patches; Dunmore and inmate 2 from behind, close up and
 phone size; kit test; sheet to Sam. About 0.5% of a week. Then R6 is done and the head-shake job (next-jobs.md
 "Uncanny guards" NEXT) can start.
+
+## Fix chat 3 (17 Dec, session_01GznaATC9muJqSz1Fmx2EeH, opened by status chat session_01GznaATtJGGe1siSMruP8qZ, Opus medium): DONE
+- The bald ring from behind (Dunmore, inmate 2), Sam's "Y": drawn as close-cut hair, in the tool (new films and
+  Coplifting only; finished films keep their drawing):
+  - thinner: turnhead.BAND (0.3, 0.34, 0.46, 0.62): over the ears it ends where the front's side patch ends (0.44
+    in people_parts._bare_side), behind 0.34 to 0.62 (was 0.24 to 0.72);
+  - a shade toward the skin: turnhead.close_cut (CLOSE_CUT 0.3 of the way from the hair's colour to the skin's);
+  - thin ink (CLOSE_LW 1.6, as the front's patches; was 2.4) and short strokes on the hair's surface
+    (turnhead.stubble, 150) in place of the long strands (people_turned's 46 dark strokes off for new films);
+  - matched from the front: people_parts.bare_patch draws the side patches in the same close-cut colour, thin ink
+    and short strokes, for bald and receding men in new films.
+- Kit test bald_ring_close_cut: depth down the middle from behind 0.24 / 0.24 (old 0.49 Dunmore, 0.35 inmate 2),
+  shade 0.30 (old 0.00), the same colour found in the front's patches. Passes now, fails the old drawing.
+  The other seven R6 tests still green.
+- Looked at: both men from behind and three-quarter behind, close up and at phone size (the ring reads as short hair).
+- Wider run (`kittests.py --changed HEAD --jobs 4`, 132 tests): reds all red before this chat (check chat 2's list:
+  hair_fits_photos, the same numbers on the old code; people_from_a_description; shoulder_join_one_line in the
+  4-at-once run; 'soundfile' not installed; the already-marked ones).
+- Sam's sheet: notes/r6/r6-ring-before-after.jpg (notes/r6/band/samsheet.py; "before" drawn from the code before
+  this fix). Sent.
+- R6 DONE. Next: the head-shake job (next-jobs.md "Uncanny guards" NEXT) waits for Sam to say go.
+

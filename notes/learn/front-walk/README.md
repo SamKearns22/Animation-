@@ -18,3 +18,9 @@ What a front-on approach needs (Williams, *The Animator's Survival Kit*, front-v
 
 Tool: `moves.front_walk(sp, dist, speed, sps)` (the caller shifts the person across by j['_sway']); first used in
 `vetoed._walk_in`.
+
+# A face seen from the side (17 Dec, same chat: the aide's side-on eye "like a fish or a reptile")
+The turned-head kit carried the front eye round the head and squashed it: still an almond with the iris in the middle,
+so it stared out of the side of the skull. A profile eye is a wedge opening towards the nose (back corner a point,
+upper lid sloping back to it, short lower lid), the iris seen edge-on as a tall narrow oval at the very front of the
+opening, the white only behind it. Tool: `faces.profile_eye`, used by `turnhead.eyes` for every side-on face.

@@ -23,3 +23,20 @@ I'm sorry for duplicates, list what you have now in alphabetical order
 ### 2026-12-17T14:34:52
 @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/71234379-C1_5.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/83537f87-C2_5.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/ecc399fa-C2_4.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/99107973-C1_4.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/fce26c4f-C2_3.m4a" @"/root/.claude/uploads/026591a5-0797-593c-b72e-d11b883fce00/45e02190-C1_2.m4a"
 
+### 2026-12-17T15:39:10
+If the check is getting the result wrong, why does it have the temerity to block delivery
+
+### 2026-12-17T15:39:57
+Override.
+
+My impression was that we had removed all blocks from animatics being sent
+
+### 2026-12-17T15:40:55
+No subtitles?
+
+### 2026-12-17T15:48:20
+So I think the only problem that I can see is that the manager's lips when she's not speaking are far too big compared to her mouth movements when she is speaking. So I just think her lips need to be reduced in size by 25%. Otherwise, I think I'm done with this film. So after you've done that change in the lip size, maybe just final render.
+
+### 2026-12-17T15:58:03
+Y
+

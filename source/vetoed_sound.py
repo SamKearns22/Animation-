@@ -56,6 +56,15 @@ def _put(out, sr, seg, at, gain):
         out[lo:hi] += gain * seg[lo - i0:hi - i0]
 
 
+def pour_flow(V):
+    """(start, end) in film seconds of the kerosene flowing, read from the pour's own numbers (pourmatch: the bottle
+    past FLOW_AT degrees), never from the beat it starts tipping on."""
+    pm, T = V._pm(), V.T
+    ts = [T['pour'] - 0.5 + i / 100 for i in range(int((T['matchbox'] - T['pour'] + 0.5) * 100))]
+    on = [t for t in ts if abs(pm.tilt_at(t)) >= pm.FLOW_AT]
+    return (on[0], on[-1]) if on else (T['pour'], T['matchbox'] - 0.05)
+
+
 def effects(sr, dur):
     import vetoed as V
     T = V.T
@@ -69,8 +78,9 @@ def effects(sr, dur):
         seg, h = _cut(axe, sr, hit, 0.03, 0.6)
         _put(out, sr, seg, T[k] - h, _db(seg, -19))
     pour = _load('pour', sr)
-    seg, h = _cut(pour, sr, 4.36, 0.05, T['matchbox'] - T['pour'] - 0.05, fade=0.3)
-    _put(out, sr, seg, T['pour'] - h, _db(seg, -25))
+    f0, f1 = pour_flow(V)                         # the gurgle while kerosene really leaves the bottle (Sam, 17 Dec: it
+    seg, h = _cut(pour, sr, 4.36, 0.05, f1 - f0 + 0.15, fade=0.3)   # came in "a bit too soon, a little bit before the
+    _put(out, sr, seg, f0 - h, _db(seg, -25))     # bottle gets tipped": it sat on the beat, the bottle at 40 degrees)
     match = _load('match', sr)
     seg, h = _cut(match, sr, 7.28, 0.15, 0.6 + (T['fire'] - T['strike']), fade=0.3)
     _put(out, sr, seg, T['strike'] - h, _db(seg, -22))

@@ -852,6 +852,16 @@ def shoulder_join_one_line():
     import limbs
     import people
     import views as V
+    import burnham
+    keep_ss = B.SS, burnham.SS                    # (17 Dec: a test run before it, e.g. clipstamp's, left SS at 1:
+    B.SS = burnham.SS = 2                         # 5 lone pieces on the old kit too; measured at the house's 2)
+    try:
+        return _shoulder_join(np, ndimage, B, limbs, people, V)
+    finally:
+        B.SS, burnham.SS = keep_ss
+
+
+def _shoulder_join(np, ndimage, B, limbs, people, V):
     P = people.load('dwpd')
     people.install(P)
     sp0 = P['coach']

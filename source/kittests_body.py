@@ -2159,7 +2159,8 @@ def moveplan_scan_and_plan_check():
     try:
         before = M.plan_faults(film, text, started='2026-12-10')
         old = M.plan_faults(film, text, started='2026-12-01')
-        M.record(film, 'heavy door', {('door', 0.5): ('ok', 1.0)}, [('door', 0.5)])
+        M.record(film, 'heavy door', {('door', 0.5): ('ok', 1.0)}, [('door', 0.5)], span=(0.0, 1.0),
+                 poses={0.5: {'lean': 0.0}}, phases=[], gated={})   # (17 Dec: a new film's record needs them all)
         after = M.plan_faults(film, text, started='2026-12-10')
     finally:
         if os.path.exists(p):
