@@ -22,3 +22,6 @@ Push to the main line claude/create-claude-md-oe8z4g and to your own branch. Fol
 @"/root/.claude/uploads/6beeab7e-d980-5757-b937-0e87102b5c58/4532de8c-Vetoed.m4a" @"/root/.claude/uploads/6beeab7e-d980-5757-b937-0e87102b5c58/0ac203ed-Mr_President.m4a" Dialogue
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-17T10:23:46
+Please be aware that you are building the match, Axe and kerosene moments in a separate chat on this account right now, so please let that chat inform you on those parts
+
