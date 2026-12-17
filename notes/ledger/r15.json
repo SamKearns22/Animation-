@@ -1,0 +1,131 @@
+{
+ "film": "r15",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "83twUQjG",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7Wb1iBEsjk83twUQjG",
+   "src": "app",
+   "usd": 2.2,
+   "cost": 0.6,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 35,
+   "hist_k": 108,
+   "kinds": {
+    "tool search": 27.6,
+    "page.py": 2.1,
+    "renders": 2.2,
+    "reading chat records": 7.5,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "start-up reading": 27.7,
+    "Claude's words (thinking and writing)": 24.1,
+    "messages and reminders": 8.2
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 27,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 0,
+    "other": 6
+   },
+   "split": {
+    "usd": 1.7704,
+    "total": 1.7704,
+    "floor_k": 44,
+    "blocks": {
+     "start-up floor": 35.5,
+     "new writes": 28.9,
+     "Claude's words": 22.1,
+     "carried history": 13.5
+    },
+    "origins": {
+     "start-up floor": 35.5,
+     "Claude's words": 30.9,
+     "result: tool search": 16.1,
+     "messages and reminders": 10.5,
+     "result: other": 6.6,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 35.5,
+     "our hooks (start-up, checks after each step)": 10.4,
+     "writing code": 9.7,
+     "commands": 8.2,
+     "thinking": 8.1,
+     "reading kit code": 7.6,
+     "reading chat records": 7.2,
+     "reading notes": 4.5,
+     "writing notes": 4.3,
+     "start-up and handover tools": 3.2,
+     "messages to Sam": 0.6,
+     "running checks and tools": 0.5,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 22,
+    "work_pct": 0.35,
+    "reads": [
+     [
+      ".claude/hooks/chainguard.py",
+      2.9,
+      0.0372
+     ],
+     [
+      "source/handover.py",
+      1.8,
+      0.0247
+     ],
+     [
+      ".claude/hooks/modelguard.py",
+      1.6,
+      0.0214
+     ],
+     [
+      "source/toolhealth.py",
+      1.6,
+      0.0175
+     ],
+     [
+      "source/plangate.py",
+      0.9,
+      0.0098
+     ],
+     [
+      "notes/ledger/sam/hdf9bbpj.md",
+      0.6,
+      0.0071
+     ],
+     [
+      "notes/logs/chainguard.log",
+      0.5,
+      0.0062
+     ],
+     [
+      "source/kittests_health.py",
+      0.3,
+      0.0028
+     ],
+     [
+      ".claude/settings.json",
+      0.2,
+      0.0028
+     ]
+    ],
+    "base_pct": 15.4
+   }
+  }
+ ],
+ "checks": {}
+}
