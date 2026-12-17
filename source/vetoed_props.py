@@ -130,8 +130,12 @@ def held_paper(f=1.0, tilt=-4.0):
         u = _u(f)
         c = _between_fists(j2)
         a = math.radians(tilt)
-        P = lambda x, y: (c[0] + (x * math.cos(a) - y * math.sin(a)) * u,                       # noqa: E731
-                          c[1] - 0.12 * u + (x * math.sin(a) + y * math.cos(a)) * u)
+        yaw = j2.get('yaw', 0.0)       # the sheet turns with his body (Sam, 17 Dec: square to us while he turned, it floated)
+
+        def P(x, y):
+            (sx, sy), _ = V.project(((x * math.cos(a) - y * math.sin(a)) * u,
+                                     (x * math.sin(a) + y * math.cos(a)) * u, 0.0), yaw)
+            return c[0] + sx, c[1] - 0.12 * u + sy
         w, h = 0.108, 0.14
         p.poly([P(-w, -h), P(w, -h), P(w, h), P(-w, h)], PAPER, INK, 1.8)
         p.line([P(-0.07, -h + 0.03), P(0.07, -h + 0.03)], INK, 2.4)                # the Act's title

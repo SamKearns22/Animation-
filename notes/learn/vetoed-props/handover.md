@@ -1,3 +1,17 @@
+# Axe chat 5, round 2 (17 Dec, after Sam's notes: "through his own neck", "clips through desk line", "the tool
+# doesn't work"). Clip re-sent; waiting on Sam.
+Why it failed (said to Sam): the tools measured 3D but nothing checked the finished picture: (1) the axe was drawn as
+a held prop BEFORE his head and the bill's cut drawn after him, so his head covered a blade 60 cm nearer us (fixed:
+vetoed_axe.held_axe_items draws it again over him, his fists cut out); (2) the picture check (source/cover.py) never
+saw the axe (now recorded: cover.thing 'axe blade' at its true depth) and guessed Trump's and the aide's distance from
+their drawn size (4.2 m, true 6.4 m: now cover.person with _lens_d in source/vetoed.py; that was the 'desk over trump
+body' lines, NOT false alarms). Proven: with (1) off, the check reports his head over the blade; on, clean.
+(3) C.overlap can never exceed a thin slab's thickness, so a blade wholly inside the desk passed: new DEEP test in
+axe.solid_faults on the DRAWN axe points (the solid is 2 cm bigger than the drawing at the bite). (4) The carry is its
+own (CARRY_KEYS, head down, hands low, judged walking) joined to the swing at 0.9 then up it (carry_own in the plan).
+(5) A late-binding lambda in segments() aimed the lift at the wrong swing point (fixed, s0=s_top).
+Still open: 'desk part 2 over desk part 3/4' on every frame of the film (the set's own desk pieces; not looked at).
+
 # Axe chat 5 (17 Dec, session_01U3pKR1RSpRiBi8YFkWxwFy): bite ON the bill; clip sent to Sam. Waiting on his notes.
 - HAND_GRID narrowed to x -0.3..-0.2, y 1.1-1.2, fwd 0.2-0.3, ALPHAS 30-40 (measured: from x -0.2 up the bites landed
   26+ cm right; further left the R forearm goes into his body); plan keeps only bites ON the bill: lands (0.13, 2.65).
