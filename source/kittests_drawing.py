@@ -904,7 +904,9 @@ def armpit_line_starts_high():
     person drawn with no arms), as a part of the upper arm's length. Today's drawing must be caught (below 0.25 in every view), the seam must start at or above the joint
     (under 0.05) in every view, and still no loose ink piece over the body (the 4 Dec V). From behind the line seen
     is the back's own side (the arm hangs behind it), which already runs up near the arm's outer edge: no seam there.
-    And no ink over the arm's top (judge, 17 Dec, helper A): the ink the seam adds may rise at most 0.03 of the upper
+    Front and three-quarter the line starts under 0.22 below the joint (Sam's four standing photos: the armpit fold
+    0.18-0.23; Sam's pick B, 17 Dec chat 2); side on stays exactly as before (Sam: "far worse than what we had
+    before"). And no ink over the arm's top (judge, 17 Dec, helper A): the ink the seam adds may rise at most 0.03 of the upper
     arm above the joint, and side on its two lines stay at least 0.08 apart at the top (no closed cap); the first
     over-the-top seam (CAP up 0.8, both 0.12) must be caught by the same measure."""
     import numpy as np
@@ -984,23 +986,26 @@ def armpit_line_starts_high():
                 res.append(depth(dict(sp, one_line=True, armhole=on), yaw))
         out[on] = res
     old, new = out[False], out[True]
+    side = [2, 5]                       # side on stays as before (Sam, 17 Dec chat 2: limbs.side_on)
+    fronts = [d for i, (d, _) in enumerate(new) if i not in side]
+    same_side = all(abs(new[i][0] - old[i][0]) < 0.02 for i in side)
     rise, gap = tops()
     was = dict(limbs.CAP)
     try:
-        limbs.CAP.update(up=0.8, reach=0.3, both=0.12, thin=0.25)     # the first seam, over the arm's top (17 Dec)
+        limbs.CAP.update(up=0.8, reach=0.3, both=0.12, thin=0.25, chest=0.0)   # the first seam, over the arm's top
         cap_rise, cap_gap = tops()
     finally:
         limbs.CAP.clear()
         limbs.CAP.update(was)
     flat = rise < 0.03 and gap >= 0.08
     caught = not (cap_rise < 0.03 and cap_gap >= 0.08)
-    ok = (min(d for d, _ in old) > 0.25 and max(d for d, _ in new) < 0.15 and sum(l for _, l in new) == 0
+    ok = (min(d for d, _ in old) > 0.25 and max(fronts) < 0.22 and same_side and sum(l for _, l in new) == 0
           and flat and caught)
     f = lambda r: ' '.join(f'{d:.2f}' for d, _ in r)  # noqa: E731
     return ok, (f'arm line starts below the shoulder joint (part of the upper arm; coach then robber, front/three-quarter/side): '
                 f'today {f(old)}; seam {f(new)}; loose pieces {sum(l for _, l in new)}; over the arm\'s top: seam rises '
                 f'{rise:.3f} above the joint, side-on gap {gap:.2f} (over-the-top seam: {cap_rise:.3f}, gap {cap_gap:.2f}, '
-                f'{"caught" if caught else "NOT caught"})')
+                f'{"caught" if caught else "NOT caught"}); side on as before: {same_side}')
 
 
 @test
