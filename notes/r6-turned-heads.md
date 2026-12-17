@@ -100,7 +100,11 @@ Gate (Statement One and Right first time):
 - 6 a note given twice: yes, the long neck from behind (19 Nov, then Patriot 5 chat 9); the first fix widened the neck but its length comes from the head's outline carried round to chin height, never touched; this plan fixes the outline. The flat hair (Huang-derful) was fixed for the dome's width only.
 - 7 choices are not mistakes: all seven are mistakes (what was meant did not come out); no artistic choice is changed; the strength of the hair strands is shown to Sam on the sheet before it is kept.
 
-## Needs Sam
+## Sam's answers (17 Dec: "Y to all")
+Y to 1 (the plan), Y to 2 (Coplifting takes the new turned heads; finished films keep their look), Y to 3 (the small side-on fixes).
+Next: build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec): learn the back of the head and hair from behind from photos, then fixes 1-6 in turnhead, people_parts and the views torso, with the five kit tests; chat 2 (Opus medium): the check (point 7) and Sam's sheet.
+
+### Asked (answered above)
 1. Y/N: go ahead with the fix plan (two chats, about 7.5% of a week).
 2. Y/N: Coplifting takes the new turned heads too (my pick Y: not finished; its walk-out shows the robber turned).
    Finished films keep their look either way.
