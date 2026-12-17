@@ -23,3 +23,7 @@ Tell Sam each in one plain line when done.
 4. Plan gate: the gate's start was read as the short copy's edge (8 or 10 Dec), so every old plan looked new; now
    a parentless commit is never the start and the history back to the real start (6 Dec) is fetched once.
 - Known red marked (not this job): rule_proofs_gate (CLAUDE.md's 10 Dec rule has no rule_proofs entry).
+- After merging (09:48): a second acting practice video (acting-startle-retimed.mp4, copied by hand) read as a film:
+  humancheck.is_final now treats animations/acting-* as practice (kittest part 3). Health 15 of 16: the one left is
+  story/vetoed-people.txt, the Vetoed plan chat's new cast file with no kit list row yet (its chat adds the row;
+  this job may not touch Vetoed's files).
