@@ -1,0 +1,56 @@
+# R22. Arms with decent human proportions, every angle (reserve job; Sam, 17 Dec)
+
+Sam, 17 Dec, after the armpit-line sheets: "N. These results are a failure. Poor performance and proportions on every
+angle. Write into a reserve job handover and tell that reserve job it needs to start with better learning and
+planning." Earlier the same day: "B is the closest by far, but the side-on views are abysmal and far worse than what we
+had before. If you look at what we had before, they were at least one part, and also the new arms are weirdly thin on
+the side look. I feel like we don't need to overcomplicate this. We just need to get this back to decent human
+proportions." First note (17 Dec): "the seam where the inner arm connects to the torso/shoulder area, isn't quite
+right. I believe there is too much open area there." And: "I still want one flowing body, not an entirely isolated
+segmented arm attached to the torso."
+
+Waits until Sam names it (reserve rules). Opus high. R1 (body shapes) waits on this job: Sam wants the arms right first.
+
+## THE FIRST THING THIS JOB DOES: learn, then plan, then show Sam a picture. No code before his yes on the plan.
+Sam's words: start "with better learning and planning". Two chats went straight to tuning where a line starts and stops,
+then to helpers and a judge, before Sam had seen a picture of what was built. Do not repeat that.
+1. **Learn (no code):** gather honest references for every angle: front, three-quarter, side, three-quarter back, back,
+   seated; a man, a woman, a heavy build; clothed (jacket, polo, hoodie, dress). Also several professional flat-style
+   cartoon shows' people in the same views (how the best flat styles join arm and body, and how thick the arm is side
+   on). Today the project holds only four front-on standing men (references/figure-rig/, Sam's, 8 Nov); Wikimedia
+   Commons was rate-limiting on 17 Dec (source/wikifetch.py is the known fix); ask Sam for phone photos as a numbered
+   question if honest references cannot be found.
+2. **Measure proportions, not lines:** per view and build, as parts of the body: shoulder width, the arm's width at the
+   shoulder, mid upper arm, elbow, wrist (side on especially: Sam found the side arm "weirdly thin"), arm length (elbow
+   and wrist heights), how far the hanging arm sits from the body, where the armpit sits, how the shoulder's outline
+   turns into the arm. Measure the same things on today's drawing (views.standing, limbs, figure.UPPER/FORE) and table
+   the differences. The fault Sam sees may be the arm's SHAPE and SIZE, not the line.
+3. **Plan, through the plan gate** (notes/next-jobs.md "FIRST JOB: the plan gate"): what changes in the arm's shape per
+   view, the target numbers from step 2, what stays (finished films keep their drawing; Sam: "don't overcomplicate").
+4. **Show Sam one sheet FIRST** (today beside the planned look, drawn honestly, every angle, phone size and close up)
+   and get his Y before any helpers, judge or build. Then build, then the kittest from the measured targets.
+
+## What was tried and failed (do not repeat as is)
+- Chat 1 (session_01J1JB7YMYQJD8aCv4NPy8kN): the arm's line over the body starts higher (limbs.ARMPIT_HIGH 0.18 vs
+  ARMPIT 0.35) and a seam curls up and over the arm's top. Sam: "one flowing body, not an entirely isolated segmented
+  arm". Then changed to rise into the shoulder and fade (A), but not shown to Sam.
+- Chat 2 (session_01J1JB7YRKrbJivKNKyx8nBQ): judge picked "measure first, then show"; a second look B (the line turns
+  briefly into the chest, CAP chest 0.6 / chest_up -0.3); side on put back as before (limbs.side_on). Sheets:
+  notes/proposals/armhole/sheet/before-after-2.jpg (today, A, B), before-after-3.jpg (today vs B). Sam: N, "a failure
+  ... poor performance and proportions on every angle".
+- All of it is behind people.ARMHOLE_ON = False: NO film draws it. Code: source/limbs.py (_armhole, side_on, CAP,
+  ARMPIT_HIGH, SLIVER_PROUD), source/views_d.py (one_line takes the yaw). Remove or reuse it as the plan decides.
+- Kittest armpit_line_starts_high tests that look (passes); retire or rewrite it with the new targets.
+- Photo measure done (Sam's four front photos only): the armpit fold sits about 0.18-0.23 of the upper arm below the
+  shoulder joint. Only men, front on, low resolution: not enough to plan from.
+- The analysis of the whole arm (ten points): notes/arm-analysis.md. Point 4 (wide builds: the arm hangs over the
+  widest point; the hang is set by name, not from the body's width) belongs in this job's proportions too.
+- Proposal route record: notes/proposals/armhole.md (judge verdict: helper B's version; leak noted: the problem file
+  steered helpers to "the line starts too low").
+
+## Why it failed (for the plan)
+- Fixed the line, not the arm: every fix since 7 Nov moved how much of the arm's ink is hidden; none checked the arm's
+  width, length or shape against a real body per view.
+- Sam saw a picture only after building, helpers and a judge (Right first time, point 3: look as a viewer while
+  building; show before asking).
+- References were too thin (front on, men only) and were gathered after the build, not before.
