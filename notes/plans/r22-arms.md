@@ -51,7 +51,7 @@ and side on no top at all.
 - Side on: the arm covers most of the body's depth at the shoulder; the body shows in front of it and behind it.
 - Heavy builds: the arm rests on the body's side and hangs from the body's width, not from a name (arm analysis point
   4, shared with R1).
-- Kept: arm length, hands, the back view's build (already a separate arm), every finished film's drawing (the people
+- Kept: arm length, the circle hands (Sam, 17 Dec: "Keep our circle hands though, that's part of the art style"), the back view's build (already a separate arm), every finished film's drawing (the people
   switch: new films only). Chats 1-2's armpit-line code (ARMHOLE, its kittest) is removed in the build.
 - Steps, each shown to Sam before the next: (a) a trial sheet of the planned look (code outside the kit, as R1's trial
   did): three builds, five views, seated, clothed (suit, polo, hoodie, dress), at phone size and close up, beside
