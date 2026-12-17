@@ -554,7 +554,11 @@
   {
    "name": "board",
    "pct": 1.0,
-   "done": null
+   "done": {
+    "date": "2026-12-17",
+    "spent": 0.85,
+    "steps": 62
+   }
   },
   {
    "name": "moves",

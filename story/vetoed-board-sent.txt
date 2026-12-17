@@ -1,0 +1,5 @@
+# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).
+# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); then one line per shot: shot NAME FRAMES-DIGEST CAST
+board shot-board.jpg delivered=1797500780 drawn=1797500745 commit=7e776626b moves=0 (17 Dec 09:46)
+shot door d822e47f75 aide
+shot desk 9ab898a98a trump,aide
