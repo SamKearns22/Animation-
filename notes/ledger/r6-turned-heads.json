@@ -214,6 +214,229 @@
     ],
     "base_pct": 14.3
    }
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "7mXvuLcM",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7ZA7LXrDXp7mXvuLcM",
+   "src": "app",
+   "usd": 14.0,
+   "cost": 3.83,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 171,
+   "hist_k": 319,
+   "kinds": {
+    "tool search": 25.0,
+    "whole-file .py read": 1.0,
+    "page.py": 0.8,
+    "pictures": 6.9,
+    "reading kit code": 0.3,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "app tools (chats, files sent)": 0.2,
+    "edit results": 1.3,
+    "running checks and tools": 1.2,
+    "reading notes": 0.1,
+    "reading chat records": 0.1,
+    "Claude's words (thinking and writing)": 30.9,
+    "messages and reminders": 23.2,
+    "start-up reading": 8.5
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 117,
+    "whole-file .py read": 5,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 25,
+    "other": 28
+   },
+   "split": {
+    "usd": 13.1864,
+    "total": 13.1864,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 35.5,
+     "new writes": 33.4,
+     "Claude's words": 20.9,
+     "start-up floor": 10.2
+    },
+    "origins": {
+     "Claude's words": 36.9,
+     "messages and reminders": 27.7,
+     "result: tool search": 14.7,
+     "start-up floor": 10.2,
+     "result: pictures": 8.8,
+     "result: other": 0.9,
+     "Claude's edits": 0.5,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "the app's notices and reminders": 23.4,
+     "thinking": 19.0,
+     "writing code": 10.9,
+     "start-up reading (rules, tools, first files)": 10.2,
+     "reading kit code": 9.5,
+     "looking at pictures": 8.8,
+     "commands": 5.4,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "reading notes": 3.8,
+     "writing notes": 1.1,
+     "messages to Sam": 1.0,
+     "small shell commands (listing, moving, copying)": 0.9,
+     "tool lookups": 0.7,
+     "background-job notices": 0.5,
+     "start-up and handover tools": 0.4,
+     "running checks and tools": 0.2,
+     "reading chat records": 0.1,
+     "reading guides": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 64,
+    "work_pct": 0.88,
+    "reads": [
+     [
+      "source/turnhead.py",
+      8.2,
+      0.2391
+     ],
+     [
+      "notes/r6-turned-heads.md",
+      3.2,
+      0.112
+     ],
+     [
+      "source/views_c.py",
+      3.4,
+      0.0866
+     ],
+     [
+      "source/people_turned.py",
+      3.1,
+      0.0824
+     ],
+     [
+      "source/people.py",
+      2.1,
+      0.0562
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/sheet0.jpg",
+      1.6,
+      0.0525
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/sheet1.jpg",
+      1.6,
+      0.0525
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/sheet2.jpg",
+      1.6,
+      0.0525
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/b/sheet0.jpg",
+      1.6,
+      0.0517
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/b/sheet1.jpg",
+      1.6,
+      0.0517
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/c/sheet0.jpg",
+      1.6,
+      0.0511
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/before/h2_s.jpg",
+      1.8,
+      0.0504
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/photos_sheet.jpg",
+      1.6,
+      0.0502
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/sA.jpg",
+      1.6,
+      0.0491
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/sB.jpg",
+      1.8,
+      0.0486
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/before/h1_s.jpg",
+      1.6,
+      0.0465
+     ],
+     [
+      "source/hair3d.py",
+      1.7,
+      0.0438
+     ],
+     [
+      "source/views.py",
+      0.8,
+      0.0209
+     ],
+     [
+      "notes/learn/photos/sam-29nov-dont-ask-for-photos.md",
+      0.5,
+      0.0167
+     ],
+     [
+      "notes/learn/back-neck/README.md",
+      0.5,
+      0.0166
+     ],
+     [
+      "notes/r6/faults.py",
+      0.5,
+      0.0138
+     ],
+     [
+      "notes/r6/phone.py",
+      0.5,
+      0.0138
+     ],
+     [
+      "notes/r6/heads.py",
+      0.4,
+      0.0119
+     ],
+     [
+      "/tmp/claude-0/s/411823999854/scratchpad/g01.jpg",
+      0.2,
+      0.0048
+     ],
+     [
+      "notes/learn/bob-3d/refs/README.md",
+      0.1,
+      0.0048
+     ],
+     [
+      "notes/learn/knee-band/README.md",
+      0.1,
+      0.002
+     ]
+    ],
+    "base_pct": 10.3
+   }
   }
  ],
  "checks": {}

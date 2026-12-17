@@ -128,6 +128,11 @@ def polo_torso(img, p, sp, t):
 def polo_back(img, p, sp, t):
     """The polo from behind: the collar's band across the back of the neck."""
     col = tuple(sp.get('jacket', (34, 40, 62)))
+    if V.back_collar_risen(sp):                     # R6: the collar's band up the back of the neck (BACK_COLLAR_Y)
+        c, w = V.BACK_COLLAR_Y, V.back_neck(V.BACK_COLLAR_Y) + 3
+        p.poly(curve([(-w, c + 4), (0, c), (w, c + 4), (w + 6, c + 22), (0, c + 30), (-w - 6, c + 22)], 3),
+               lt(col, 10), INK, 1.8)
+        return
     p.poly(curve([(-48, -12), (0, -16), (48, -12), (52, 4), (0, 16), (-52, 4)], 3), lt(col, 10), INK, 1.8)
 
 
@@ -282,9 +287,16 @@ def hoodie_back(img, p, sp, t):
     col = tuple(sp.get('jacket', (22, 20, 22)))
     hood = lt(col, 26)
     sw, bottom, out, edge = _outline(sp)
-    p.poly(curve([(-72, -10), (0, -22), (72, -10), (66, 70), (0, 116), (-66, 70)], 3), hood, INK, 2.2)
-    p.line(open_curve([(0, -18), (0, 112)], 2), lt(col, 62), 1.4)
-    p.line(open_curve([(-44, 2), (0, 84), (44, 2)], 3), dk(hood, 0.7), 1.6)
+    if V.back_collar_risen(sp):                     # R6: the hood's top rises round the back of the neck to the
+        c = V.BACK_COLLAR_Y                         # chin's height, as every back collar (views.BACK_COLLAR_Y)
+        p.poly(curve([(-74, -18), (-46, c + 8), (0, c - 2), (46, c + 8), (74, -18), (66, 70), (0, 116), (-66, 70)], 3),
+               hood, INK, 2.2)
+        p.line(open_curve([(0, c + 2), (0, 112)], 2), lt(col, 62), 1.4)
+        p.line(open_curve([(-44, -10), (0, 80), (44, -10)], 3), dk(hood, 0.7), 1.6)
+    else:
+        p.poly(curve([(-72, -10), (0, -22), (72, -10), (66, 70), (0, 116), (-66, 70)], 3), hood, INK, 2.2)
+        p.line(open_curve([(0, -18), (0, 112)], 2), lt(col, 62), 1.4)
+        p.line(open_curve([(-44, 2), (0, 84), (44, 2)], 3), dk(hood, 0.7), 1.6)
     hb = bottom - 28
     p.line([(-edge(hb) + 2, hb), (edge(hb) - 2, hb)], lt(col, 62), 1.8)
 
