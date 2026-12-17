@@ -138,7 +138,7 @@ def _hair(img, p, f, L, sp, look):
         fronts = []   # cast critique hunt 1: every back view "a flat helmet block"): the front's hairline, carried round
         # to the far side, drew its square cap through the back of the head; from behind only the back's own rings
         # (the skull's round shape, measured) are seen
-    mask = TH.hair(img, p, f, fronts, hc, prof)
+    mask = TH.hair(img, p, f, fronts, hc, prof, skin=sp['skin'])   # R6 fix chat 3: a bald ring close-cut
     rng = np.random.default_rng(look['strand_seed'])
     yaw = math.degrees(f.th)
     bx = f.hx + (0.0 if yaw >= 170 else -0.18 * H)            # the back of the skull on screen
@@ -146,6 +146,8 @@ def _hair(img, p, f, L, sp, look):
     def strands(pen):                                          # the hair's fall: strokes down from the crown
         if own and fc['hair'] == 'crop':                       # a crop's own texture, not long strands
             PP.crop_front(pen, f, L, hc, fill=False)
+            return
+        if style == 'receding' and sp.get('turned_r6'):        # R6 fix chat 3: turnhead's own stubble
             return
         if style == 'receding':                                # Huang-derful (5 Dec, critique hunts 1 AND 2: the
             for k in range(46):                                # fringe behind "reads as a grey beard or mask"): short
