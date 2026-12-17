@@ -105,7 +105,7 @@ PROMISES = {
     'touch.py': ('"what uses this, which checks rerun" is answered exactly in one step', 'kittest touch_index'),
     'touch.py hook': ('after an edit to code the chat is told the one line of kit tests to rerun', 'kittest touch_index'),
     'notesteps.py': ('a note past 12 steps is asked what is stuck; past 20 it stops and is reported', 'kittest notes_step_counter'),
-    'chainguard.py': ('every chat in the chain runs on the model its handover names; create_session always passes one', 'kittest chain_model_lock'),
+    'chainguard.py': ('every chat in the chain runs on the model its handover names; create_session passes the one the Next line names', 'kittest chain_model_lock'),
 }
 
 
