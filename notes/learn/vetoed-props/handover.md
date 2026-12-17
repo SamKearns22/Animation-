@@ -56,6 +56,7 @@ over). Why the checks missed it: prop solids test 3D, not the drawing order. Loo
 class (desk read as farther than Trump x5; solid room cannot place anyone x2).
 **Not done:** vetoed_props.bottle (board-only look) still the old flat one; the fire covers the soaked middle only;
 aide's growing alarm (moves chat's); critique round r2 not run.
+**Sam's Y (18 Dec):** "Yes": the pour and match goes into the animatic as it is. This practice is FINISHED.
 **Don't touch:** axe.py, vetoed_axe.py, the axe branch.
 
 ## Pour-and-match chat 2 (session_01J1JB7WGWUyTZqWzEqJsXb9, 17-18 Dec): STOPPED by Sam mid-fix ("Stop and write handover"). READ THIS FIRST if you take the pour.
