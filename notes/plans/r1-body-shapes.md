@@ -68,3 +68,16 @@ a sheet first (notes/proposals/body-shapes.md verdict; Critiqued: 8 found, 5 fix
 tables. This chat's trial is the hand-table route and already reads front on; the 3D body is unproven standing in our
 style (Sam on the whole 3D person: "The 3D looks much worse"). So Sam is asked: test both on the learn sheet and keep
 the one the blind judge reads better (my pick), or either alone, or back to reserves.
+
+## Redrawn with the new arms (17 Dec, session_01GznaAVCHXB1sacCytrVCiE, Opus high)
+R22 done, so R1 reopened (Sam: "Open the body shapes reserve job"). The trial redrawn by today's kit: every shape now
+wears the R22 arm ('arm_r22' on, checked for all twelve and today's two). Pages: notes/proposals/body-shapes/sheet-new-arms/
+p1-p4 (the 17 Dec first sheet kept in sheet/). Looked at phone size (all four pages) and full size (shoulders and arms
+of athletic, heavy, stocky, heavy woman, pear).
+- Fixed on the sheet (trial only): the athletic's muscle swell (people 'arms N muscle' = arm_bulge 0.28) was tuned on
+  the old thin arm and doubled up on the R22 arm (balloon biceps, club forearms). Trial sets 0.14 on the R22 arm
+  (shapes.MUSCLE_R22). For step 2: the kit's swell must be re-set for the R22 arm (Jason-style 'muscle' in new films).
+- Left for step 1 (named on p3): the heavy man front on, shoulders and splayed arms make a stiff box (the square box
+  shoulders R22 left to this job); tiny jacket-line stubs at his waist where the arm meets the body (full size only).
+- Asked Sam again: Q1 twelve as drawn Y/N; Q2 route (1 test both, my pick; 2 3D body; 3 written tables; 4 reserves);
+  Q3 height stays its own setting Y/N.
