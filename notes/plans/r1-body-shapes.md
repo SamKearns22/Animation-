@@ -90,3 +90,5 @@ of athletic, heavy, stocky, heavy woman, pear).
 - Q2 answered plainly: the shapes exist only on the practice sheet (the kit patched while it draws); films cannot
   use them yet. Route: my pick 1 (Sam asked me to choose for him). Asked: Y/N go ahead with the build, step by step
   (about 8.5-10% of a week over about four chats; step 1 learn first, about 2.5%).
+- Sam, 17 Dec (after a 5 h gap): "Y" to building the shapes into the kit, step by step (route 1). Step 1 (learn,
+  about 2.5%) opened as a fresh chat, Opus high, from this handover.
