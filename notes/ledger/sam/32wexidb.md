@@ -26,3 +26,8 @@ I'm sorry for duplicates, list what you have now in alphabetical order
 ### 2026-12-17T15:39:10
 If the check is getting the result wrong, why does it have the temerity to block delivery
 
+### 2026-12-17T15:39:57
+Override.
+
+My impression was that we had removed all blocks from animatics being sent
+
