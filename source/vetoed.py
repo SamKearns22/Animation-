@@ -197,7 +197,7 @@ BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam
     ('chop: up', T['chop1'] - 0.4), ('chop: bite', T['chop1'] + 0.2), ('between chops', T['chop2'] + 0.7),
     ('kerosene in', T['in2'] + 1.0), ('the pour', T['pour'] + 1.0), ('the match', T['strike'] + 0.3),
     ('the desk goes up', T['fire'] + 0.7), ('"Vetoed."', L[3]['start'] + 0.3)]}
-HOOK = 'President Vetoes Epstein Bill 🇺🇸'          # Sam's (17 Dec)
+HOOK = ('President Vetoes Epstein Bill 🇺🇸', {'y': 250})   # Sam's text (17 Dec); placement as MidTerminal's
 
 # The blocking (metres, plan: x east = screen right in shot 2, z north = away from the desk camera).
 DESK_FRONT = MS.DESK[1] - 0.455                   # the Resolute desk's front face (0.91 deep)
