@@ -184,6 +184,17 @@ DOOR_PATH = [(MS.wp(MV.DOOR_A, 0.0, -0.9)[0], MS.wp(MV.DOOR_A, 0.0, -0.9)[2]),  
              MARKS['aide_enter']]                                                # on towards the desk
 WALK = 0.6                                        # metres a second: careful and proper (head and shoulders still in
 #                                                   shot at the cut; faster, he reaches the lens and his head is cut)
+# Shot 2 (Sam, 17 Dec: "walk in from the side of the desk shot and then end up standing in position, then putting the
+# paper down"): from just out of frame on the right (the frame's edge is x 1.46 at the desk's front) straight to his
+# laying spot, a step quicker than the corridor; he stops, settles, then lays it down as "into law" ends. Trump still
+# stands at the same moment, so everything after (pistol, axe, pour, fire, their sounds) is where it was; the
+# silence before he stands is shorter (3.0 -> 2.5 s).
+AIDE_START = (1.75, MARKS['aide_lay'][1])
+WALK2, WALK2_SPS = 0.75, 1.8
+T['arrive'] = T['cut2'] + math.dist(AIDE_START, MARKS['aide_lay']) / WALK2
+T['lay'] = T['arrive'] + 0.65                     # settle 0.2 s, reach 0.3 s, let go (the keys in _aide_keys)
+T['back'] = max(L[1]['end'] + 0.05, T['lay'] + 0.45)
+T['stare'] = T['back'] + 0.6                      # (T['stand'] and all after keep their times)
 
 
 def shot_of(t):
@@ -215,13 +226,17 @@ def aide_at(t):
     """(x, z, walking) for the aide: shot 1 along the door path from just behind the door; shot 2 between marks."""
     if shot_of(t) == 'door':
         return None
-    lay_arrive = T['lay'] - 0.15
-    keys = [(T['cut2'], MARKS['aide_enter']), (lay_arrive, MARKS['aide_lay']), (T['back'] + 0.05, MARKS['aide_lay']),
+    if t < T['arrive']:                                # walking in from the right, at an even pace
+        u = (t - T['cut2']) / (T['arrive'] - T['cut2'])
+        (ax, az), (bx, bz) = AIDE_START, MARKS['aide_lay']
+        return ax + (bx - ax) * u, az + (bz - az) * u, True
+    lay_arrive = T['arrive']
+    keys = [(lay_arrive, MARKS['aide_lay']), (T['back'] + 0.05, MARKS['aide_lay']),
             (T['back'] + 0.6, MARKS['aide_mark']), (T['shot1'], MARKS['aide_mark']),
             (T['shot1'] + 0.3, MARKS['aide_reel']), (T['fire'], MARKS['aide_reel']),
             (T['fire'] + 0.4, MARKS['aide_fear'])]
     x, z = _between(t, keys)
-    moving = T['cut2'] <= t < lay_arrive or T['back'] + 0.05 <= t < T['back'] + 0.6
+    moving = T['back'] + 0.05 <= t < T['back'] + 0.6
     return x, z, moving
 
 
@@ -320,6 +335,13 @@ def _aide_keys(t):
     return k
 
 
+def _aide_moved(t):
+    """Metres the aide has walked in shot 2 since he arrived (sampled along aide_at), for the feet."""
+    n = max(1, int((t - T['arrive']) * 50))
+    pts = [aide_at(T['arrive'] + (t - T['arrive']) * i / n)[:2] for i in range(n + 1)]
+    return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+
+
 def aide_pose(t, sp, x, z):
     """(joints, facing) for the aide in shot 2, moved between the board's key poses by numbers: carrying the bill in,
     turning to the desk and laying it down, hands back, square to us and back to his mark, hands together; a jolt
@@ -327,9 +349,21 @@ def aide_pose(t, sp, x, z):
     facing: None = square to the lens, or (share, degrees) = that share of the way turned to `degrees`."""
     import moves
     la, lay, back = T['lay'] - 0.15, T['lay'], T['back']
-    walking = T['cut2'] <= t < la or back + 0.05 <= t < back + 0.6 or T['shot1'] <= t < T['shot1'] + 0.3
-    j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
-    turn = _ease((t - (la - 0.3)) / 0.3) * (1.0 - _ease((t - (back - 0.25)) / 0.3))   # to the desk and back again
+    if t < T['arrive']:                                # the walk in (moves.front_walk: steps from the distance)
+        d = WALK2 * (t - T['cut2'])
+        j = moves.front_walk(sp, d, WALK2, sps=WALK2_SPS)
+        for side, sg in (('L', -1), ('R', 1)):
+            V.arm_to(j, side, (sg * AIDE_CARRY[0], AIDE_CARRY[1], AIDE_CARRY[2]), 'down', 'fist')
+        j['props'] = [VP.held_paper(sp.get('height', 1.75) / 1.75)]
+        j['grip'] = {'L', 'R'}
+        k = _ease((t - (T['arrive'] - 0.35)) / 0.35)      # the last step swings him a touch towards the desk
+        return j, (1.0, -90.0 + 12.0 * k)
+    walking = back + 0.05 <= t < back + 0.6 or T['shot1'] <= t < T['shot1'] + 0.3
+    if walking:                                        # the short steps back: feet from the distance moved
+        j = moves.front_walk(sp, _aide_moved(t), 0.4, sps=1.7)
+    else:
+        j = V.standing(sp)
+    turn = 1.0 - _ease((t - (back - 0.25)) / 0.3)      # he arrives turned to the desk; square to us again after
     reach = _ease((t - (la - 0.3)) / (lay - la + 0.25)) * (1.0 - _ease((t - lay - 0.05) / 0.35))
     j['lean'] = 18.0 * reach                           # leaning in over the desk's edge with the reach
     if t < back + 0.6:
@@ -401,9 +435,11 @@ def aide_item(t):
         f = MS.to_cam(c, x, z)                         # square to the lens, or part-way turned to the desk
         if facing is not None:
             f = f + (facing[1] - f) * facing[0]
+        m = j.get('_sway', 0.0) * V.M_PER_UNIT * sp.get('height', 1.75) / 1.75   # the weight over the standing foot
+        sx, sz = x - m * math.cos(math.radians(f)), z + m * math.sin(math.radians(f))
         import cover
         with cover.person(im, 'aide', _lens_d(c, x, z)):   # her true distance (as Trump's, axe chat 5)
-            MS.put(im, c, sp, x, z, f, j, t)
+            MS.put(im, c, sp, sx, sz, f, j, t)
     return (x, z, draw)
 
 

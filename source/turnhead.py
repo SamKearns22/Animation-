@@ -1210,6 +1210,13 @@ def eyes(p, f, L, st, iris, skin, hood=False):
             n0 = float(np.hypot(*J[:, 0])) or 1.0
             J = np.c_[J[:, 0] * max(1.0, k / n0) if n0 < k else J[:, 0], J[:, 1]]
             J = np.c_[J[:, 0], J[:, 1] * max(1.0, 0.35 / max(float(np.hypot(*J[:, 1])), 1e-6))]   # never a slit
+        side_on = not f.three and not f.tipped and abs(abs((math.degrees(f.th) + 180) % 360 - 180) - 90) < 1
+        if side_on:                                     # Sam, 17 Dec ("like a fish or a reptile"): side on, the eye is
+            fx0 = f(0.0, L['eye_y'])[0]                 # a profile eye (faces.profile_eye), facing the way the nose
+            fwd = 1 if fx0 > ex else -1                 # does, never the front almond squashed
+            FA.profile_eye(p, ex, ey, fwd, w, h, iris, st, dk(skin, 0.82), liner=2.6,
+                           iris_r=st.get('iris_r', 0.95) / kw, pupil_r=st.get('pupil_r', 0.42) / kw)
+            continue
         ctx = carried(p, (ex, ey), J) if f.tipped else squashed(p, ex, k)
         with ctx:
             FA.eye(p, ex, ey, sgn, w, h, iris, st, dk(skin, 0.82), liner=2.6, iris_r=st.get('iris_r', 0.95) / kw,
