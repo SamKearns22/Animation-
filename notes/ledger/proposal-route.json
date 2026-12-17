@@ -34355,6 +34355,324 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
+   "chat": "0c3eddca",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.38,
+   "src": "estimate",
+   "sid": "session_01GznaAVCHXB1sacCytrVCiE",
+   "steps": 33,
+   "hist_k": 107,
+   "kinds": {
+    "tool search": 22.4,
+    "whole-file .py read": 2.3,
+    "page.py": 0.3,
+    "pictures": 6.4,
+    "git and saving": 0.7,
+    "reading notes": 6.6,
+    "app tools (chats, files sent)": 1.5,
+    "start-up reading": 29.1,
+    "Claude's words (thinking and writing)": 27.0,
+    "messages and reminders": 3.6
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 17,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 7,
+    "other": 9
+   },
+   "split": {
+    "usd": 1.3966,
+    "total": 1.3966,
+    "floor_k": 57,
+    "blocks": {
+     "start-up floor": 35.7,
+     "new writes": 28.4,
+     "Claude's words": 23.6,
+     "carried history": 12.3
+    },
+    "origins": {
+     "start-up floor": 35.7,
+     "Claude's words": 33.1,
+     "result: tool search": 17.7,
+     "result: pictures": 8.6,
+     "messages and reminders": 4.4,
+     "result: other": 0.3,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 35.7,
+     "thinking": 11.0,
+     "commands": 10.8,
+     "reading notes": 10.6,
+     "looking at pictures": 8.6,
+     "writing notes": 7.0,
+     "our hooks (start-up, checks after each step)": 4.2,
+     "start-up and handover tools": 3.9,
+     "writing code": 2.2,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "messages to Sam": 1.6,
+     "reading kit code": 1.6,
+     "helper and chat prompts": 0.4,
+     "app tools (chats, files sent)": 0.2,
+     "git and saving": 0.2,
+     "the app's notices and reminders": 0.1,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 57,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/plans/r1-body-shapes.md",
+      3.4,
+      0.0444
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      3.2,
+      0.0325
+     ],
+     [
+      "/tmp/claude-0/s/737438300890/scratchpad/r1/p1-men.jpg",
+      1.6,
+      0.0183
+     ],
+     [
+      "/tmp/claude-0/s/737438300890/scratchpad/full.jpg",
+      1.6,
+      0.0171
+     ],
+     [
+      "notes/proposals/body-shapes/trial/sheet.py",
+      1.2,
+      0.0156
+     ],
+     [
+      "/tmp/claude-0/s/737438300890/scratchpad/ath.jpg",
+      1.6,
+      0.0154
+     ],
+     [
+      "notes/proposals/body-shapes/trial/shapes.py",
+      1.0,
+      0.0122
+     ],
+     [
+      "notes/r22-arms.md",
+      1.0,
+      0.0122
+     ],
+     [
+      "source/limbs.py",
+      0.4,
+      0.0038
+     ],
+     [
+      "source/people.py",
+      0.4,
+      0.0038
+     ],
+     [
+      "/tmp/claude-0/s/737438300890/scratchpad/r1/p3-turned-seated.jpg",
+      0.2,
+      0.0018
+     ],
+     [
+      "/tmp/claude-0/s/737438300890/scratchpad/r1/p2-women.jpg",
+      0.2,
+      0.0018
+     ]
+    ],
+    "base_pct": 23.8
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 6,
+     "shared:handover.py": 2,
+     "film notes": 4,
+     "shared:people.py": 1,
+     "shared:limbs.py": 3,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      158
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git log --oneline -1; git log --oneline origin/claude/create-claude-md-oe8z4g..H",
+      "",
+      11230
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/next-jobs.md notes/proposals/body-shapes/tri",
+      "R1\\b\\|R1 ",
+      "",
+      13444
+     ],
+     [
+      4,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git checkout -q --detach o",
+      "",
+      297
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/proposals/body-shapes/trial/*.py notes/r22-arms.md notes/proposals/body-sh",
+      "wc -l notes/proposals/body-shapes/trial/*.py notes/r22-arms.md; sed -n 1,200p no",
+      "",
+      4931
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/proposals/body-shapes/trial/shapes.py notes/r22-arms.md",
+      "cat notes/proposals/body-shapes/trial/shapes.py; sed -n 60,117p notes/r22-arms.m",
+      "",
+      7794
+     ],
+     [
+      7,
+      "other",
+      "other",
+      "",
+      "sed -n '100,181p' /tmp/claude-limits/print-1032-7436.txt",
+      "",
+      4908
+     ],
+     [
+      8,
+      "other",
+      "shared:people.py",
+      "source/people.py source/limbs.py",
+      "arm_r22\\|r22_arm_w\\|NEW_FILM_KEYS\\|BEFORE_ARM_R22",
+      "",
+      2270
+     ],
+     [
+      9,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/ notes/proposals/body-shapes/sheet",
+      "sed -n '71,100p' /tmp/claude-limits/print-1032-7436.txt; ls -la notes/proposals/",
+      "",
+      2216
+     ],
+     [
+      10,
+      "other",
+      "other",
+      "notes/proposals/body-shapes/trial/sheet.py",
+      "mkdir -p /tmp/claude-0/s/737438300890/scratchpad/r1 && time R1_OUT=/tmp/claude-0",
+      "",
+      48
+     ],
+     [
+      19,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "muscle",
+      "",
+      354
+     ],
+     [
+      21,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py source/views*.py source/people.py",
+      "'muscle'\\|\\",
+      "",
+      332
+     ],
+     [
+      22,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py source/people.py",
+      "sed -n 225,250p source/limbs.py; sed -n 700,715p source/people.py",
+      "",
+      3072
+     ],
+     [
+      27,
+      "other",
+      "film notes",
+      "notes/plans/r1-body-shapes.md notes/proposals/body-shapes/sheet-new-arms/ notes/",
+      "R22 arms",
+      "",
+      246
+     ],
+     [
+      29,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 500 python3 source/handover.py end --film proposal-route 2>&1 | tail -40",
+      "",
+      59
+     ],
+     [
+      30,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "git status --short | head; git log --oneline -3; python3 source/ledger.py appcos",
+      "",
+      486
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "git add notes/logs/handover-end.log && git commit -qm \"Handover end log (R1 redr",
+      "",
+      180
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
