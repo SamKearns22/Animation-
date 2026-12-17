@@ -39,3 +39,6 @@ And I want this done as quick as possible. So if it's easier to build it with mu
 ### 2026-12-17T14:15:11
 Rendering an animatic is Sonnet work, and again we have built multiple tools and multiple reminders where you should automatically know that.
 
+### 2026-12-17T14:15:34
+I've fixed it myself, continue your work
+
