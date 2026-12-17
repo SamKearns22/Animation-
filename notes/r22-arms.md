@@ -54,3 +54,13 @@ then to helpers and a judge, before Sam had seen a picture of what was built. Do
 - Sam saw a picture only after building, helpers and a judge (Right first time, point 3: look as a viewer while
   building; show before asking).
 - References were too thin (front on, men only) and were gathered after the build, not before.
+
+## Chat 1 of R22 (17 Dec, session_01GznaARbA5H3z63tPwGhoef, Opus): learning and plan DONE, waiting on Sam
+- Learned and measured (no kit code): the measured 3D body from five sides, three builds plus a heavy woman
+  (notes/proposals/r22/measured/), and today's people with sleeves painted red (notes/proposals/r22/today/); numbers in
+  notes/proposals/r22/measures.json. Professional flat-style turnarounds looked at (not kept: watermarked).
+- Found: the arm's top half is faded into the body on purpose (limbs.ARMPIT fade); side on the arm starts halfway
+  down; the shoulder is a square box corner; the forearm is 15-25% thin; the armpit sits too low. Length is right.
+- Plan through the gate: notes/plans/r22-arms.md. Sheet sent: notes/proposals/r22/sheet/arm-today-vs-real.jpg.
+- Asked Sam: Q1 Y/N go to step (a), a trial sheet of the planned look. NEXT on his Y (Opus high): try clothed photos
+  via the web page reader (known fix 2), then draw the trial (outside the kit) and look at it phone and full size.
