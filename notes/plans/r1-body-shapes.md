@@ -58,3 +58,10 @@ Gate (Statement One and Right first time):
 - 5 physical things behave physically: the arm hangs around the body's widest point (built into the standing pose from the description), clothes fall from the widest point, a heavy body sits wider on the seat.
 - 6 a note given twice: yes (a woman on a man's body twice; a muscled man losing bulk; Kemi's shape): each fix went into one person's table or one view by name, not a shared tool; one description fixes the cause.
 - 7 choices are not mistakes: which twelve shapes, and how heavy or slim each reads, are Sam's choices, asked as questions; only a shape that does not come out as described changes a tool.
+
+## Proposal route (17 Dec)
+Helpers A and B ran fresh; the blind judge picked helper B's version: shapes taken from the 3D sitting body, tested on
+a sheet first (notes/proposals/body-shapes.md verdict; Critiqued: 8 found, 5 fixed, 3 named). Option 2 was hand-written
+tables. This chat's trial is the hand-table route and already reads front on; the 3D body is unproven standing in our
+style (Sam on the whole 3D person: "The 3D looks much worse"). So Sam is asked: test both on the learn sheet and keep
+the one the blind judge reads better (my pick), or either alone, or back to reserves.
