@@ -325,6 +325,43 @@ def modelguard_use(R):
     return 'ok', f'it stopped every routine step tried on Opus this week ({len(tried)})'
 
 
+def chainguard_reach(R):
+    """R15 (17 Dec): the real DWP'd case replayed: chat 14 opened on Opus against a Sonnet Next line is refused, and
+    on Sonnet it is let through."""
+    import tempfile
+    import chainguard
+    d = tempfile.mkdtemp()
+    nf = os.path.join(d, 'dwpd.md')
+    open(nf, 'w').write("- **Next (chat 11, Sonnet):** look at frames 47.0-50.6 s at full size\n")
+    ask = lambda m: str(chainguard.decide({'tool_name': 'mcp__claude-code-remote__create_session',
+                                           'tool_input': {'prompt': "DWP'd chat 14", 'model': m}},
+                                          os.path.join(d, 'st'), os.path.join(d, 'log'), parent='session_x',
+                                          film='dwpd', notes=nf))
+    if "'deny'" not in ask('opus'):
+        return 'broken', "a chat handed to Sonnet can still be opened on Opus (DWP'd chat 14, 4 Dec, replayed)"
+    if "'deny'" in ask('sonnet'):
+        return 'broken', 'a chat opened on the model its Next line names is refused'
+    return 'ok', "it refuses opening a chat on another model than the notes' Next line names (DWP'd chat 14 replayed)"
+
+
+def chainguard_use(R):
+    """Chats this week that ran on another model than their handover named (chainguard.log 'switch' lines), counted
+    only after the R15 fix went in (17 Dec): each one is a chat the opening step let through or Sam opened by hand."""
+    try:
+        lines = open(os.path.join(ROOT, 'notes', 'logs', 'chainguard.log'), encoding='utf-8').read().splitlines()
+    except OSError:
+        lines = []
+    since = max(R.since.isoformat()[:16], '2026-12-17T12')
+    rows = [ln.split('\t') for ln in lines]
+    sw = [r for r in rows if len(r) > 3 and r[2] == 'switch' and r[0][:16] >= since]
+    stopped = [r for r in rows if len(r) > 3 and r[2] == 'refused' and 'Next line' in r[3] and r[0][:16] >= since]
+    if sw:
+        return 'partly', (f'{_plural(len(sw), "chat")} ran on another model than its handover named '
+                          f'(e.g. chat {sw[0][1]}, {sw[0][0][:10]}: {sw[0][3][:40]})')
+    return 'ok', (f'every chat this week opened on the model its handover named '
+                  f'({_plural(len(stopped), "wrong opening")} refused)')
+
+
 def _dyn_imports(path):
     """source/ modules a file loads by name (__import__('x'), importlib.import_module('x')): the plain import scan
     does not see these."""
@@ -782,6 +819,7 @@ TOOLS = [
     ('handover', 'The handover', 'nothing Sam says or decides is lost between one chat and the next', handover_reach, handover_use),
     ('costwatch', 'The cost watch', 'every step is priced and a chat hands over in time at amber and red', costwatch_reach, costwatch_use),
     ('modelguard', 'The model guard', 'routine work (finishing, whole-film renders) never runs on the expensive model', modelguard_reach, modelguard_use),
+    ('chainguard', 'The chain guard', 'a chat handed to Sonnet (or Opus) opens and stays on that model', chainguard_reach, chainguard_use),
     ('finder', 'The code finder', 'a note finds the code it touches in one step, wherever that code lives', finder_reach, finder_use),
     ('finderwarn', 'The finder reminder', 'a chat that searches code by hand before asking the finder is told at once', finderwarn_reach, finderwarn_use),
     ('catalogue', 'The kit list search', 'a film\'s start finds what is already built, says plainly when nothing fits, and every new build is listed', catalogue_reach, catalogue_use),
