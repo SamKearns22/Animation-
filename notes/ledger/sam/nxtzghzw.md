@@ -25,3 +25,6 @@ Push to the main line claude/create-claude-md-oe8z4g and to your own branch. Fol
 ### 2026-12-17T10:23:46
 Please be aware that you are building the match, Axe and kerosene moments in a separate chat on this account right now, so please let that chat inform you on those parts
 
+### 2026-12-17T10:34:42
+The board is fine, we don't need practice clips of walking, I would hope. Make sure dialogue has gone through our usual text-to-speech and audio cleaning processes.
+
