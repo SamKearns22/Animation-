@@ -59,6 +59,9 @@ Gate (Statement One and Right first time):
 - 6 a note given twice: yes (a woman on a man's body twice; a muscled man losing bulk; Kemi's shape): each fix went into one person's table or one view by name, not a shared tool; one description fixes the cause.
 - 7 choices are not mistakes: which twelve shapes, and how heavy or slim each reads, are Sam's choices, asked as questions; only a shape that does not come out as described changes a tool.
 
+## On hold for the arms (Sam, 17 Dec)
+R1 continues only after the whole-arm analysis and armpit fix (chat session_01J1JB7YMYQJD8aCv4NPy8kN) are done and Sam is happy with the arms.
+
 ## Proposal route (17 Dec)
 Helpers A and B ran fresh; the blind judge picked helper B's version: shapes taken from the 3D sitting body, tested on
 a sheet first (notes/proposals/body-shapes.md verdict; Critiqued: 8 found, 5 fixed, 3 named). Option 2 was hand-written

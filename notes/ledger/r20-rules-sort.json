@@ -2592,6 +2592,209 @@
   },
   {
    "date": "2026-12-17",
+   "chat": "8bcec6d1",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.18,
+   "src": "estimate",
+   "sid": "session_01J1JB7WZvyn6wzApdGMF4er",
+   "steps": 12,
+   "hist_k": 60,
+   "kinds": {
+    "tool search": 19.0,
+    "start-up reading": 65.4,
+    "Claude's words (thinking and writing)": 12.3,
+    "messages and reminders": 3.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 11,
+    "whole-file .py read": 0,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 0
+   },
+   "split": {
+    "usd": 0.6414,
+    "total": 0.6414,
+    "floor_k": 42,
+    "blocks": {
+     "start-up floor": 66.7,
+     "new writes": 21.5,
+     "Claude's words": 10.1,
+     "carried history": 1.8
+    },
+    "origins": {
+     "start-up floor": 66.7,
+     "result: tool search": 17.4,
+     "Claude's words": 12.5,
+     "messages and reminders": 3.4
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 66.7,
+     "reading notes": 13.3,
+     "commands": 8.1,
+     "small shell commands (listing, moving, copying)": 3.6,
+     "our hooks (start-up, checks after each step)": 3.3,
+     "thinking": 2.3,
+     "messages to Sam": 2.1,
+     "git and saving": 0.3,
+     "reading guides": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "notes/next-jobs.md",
+      2.9,
+      0.0254
+     ],
+     [
+      "notes/ledger/sam/azbkjzh6.md",
+      1.4,
+      0.0116
+     ],
+     [
+      "notes/r20-rules-sort.md",
+      0.8,
+      0.0062
+     ],
+     [
+      "notes/r19-true-sizes.md",
+      0.5,
+      0.0046
+     ]
+    ],
+    "base_pct": 13.2
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 0
+    },
+    "other": {
+     "other": 2,
+     "shared:openlines.py": 1,
+     "film notes": 8
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "reserve job",
+      "",
+      846
+     ],
+     [
+      1,
+      "other",
+      "shared:openlines.py",
+      "source/openlines.py guides/job-packs.md",
+      "reserve job",
+      "",
+      389
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "guides/*.md story/*.md guides/film-quality-rules.md guides/rule-history.md",
+      "R1[0-9]\\b|reserve",
+      "",
+      582
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "guides/job-packs.md story/coplifting-page.md",
+      "reserve",
+      "",
+      314
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "story/status.md",
+      "reserve",
+      "",
+      31
+     ],
+     [
+      5,
+      "other",
+      "other",
+      "",
+      "reserve job|reserve list|reserves",
+      "",
+      6757
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "^\\- \\*\\*R[0-9]+|^  - \\*\\*R[0-9]+|DONE|done|BACK|parked|closed",
+      "",
+      9543
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/ledger/sam/azbkjzh6.md",
+      "R1[89]|R2[0-9]",
+      "",
+      5423
+     ],
+     [
+      8,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/r19-true-sizes.md notes/r20-rules-sort.md",
+      "sed -n '40,44p;240,300p' notes/next-jobs.md | cut -c1-700; sed -n '54,55p' notes",
+      "",
+      6543
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/r19-true-sizes.md notes/r20-rules-sort.md notes/next-jobs.md",
+      "where things stand|^- (Done|Next|Needs Sam|Open)",
+      "",
+      4665
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/r20-rules-sort.md notes/next-jobs.md",
+      "^## |Next|Done",
+      "",
+      835
+     ]
+    ]
+   },
+   "notes_auto": 0
+  },
+  {
+   "date": "2026-12-17",
    "chat": "30cb9e37",
    "stage": "auto",
    "round": null,
@@ -3003,73 +3206,76 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.97,
+   "cost": 2.26,
    "src": "estimate",
    "sid": "session_01J1JB7XWKTYM7UkNqmiFtWR",
-   "steps": 79,
-   "hist_k": 152,
+   "steps": 100,
+   "hist_k": 176,
    "kinds": {
-    "tool search": 31.5,
-    "page.py": 1.7,
-    "renders": 3.2,
-    "pictures": 2.7,
-    "reading notes": 1.7,
-    "helper results": 1.1,
-    "edit results": 1.5,
-    "app tools (chats, files sent)": 0.6,
-    "Claude's words (thinking and writing)": 32.8,
-    "start-up reading": 18.1,
-    "messages and reminders": 5.1
+    "tool search": 28.5,
+    "whole-file .py read": 1.2,
+    "page.py": 1.8,
+    "renders": 2.6,
+    "pictures": 3.8,
+    "reading notes": 2.7,
+    "helper results": 0.9,
+    "edit results": 1.2,
+    "app tools (chats, files sent)": 0.7,
+    "reading kit code": 0.2,
+    "Claude's words (thinking and writing)": 33.8,
+    "start-up reading": 16.9,
+    "messages and reminders": 5.7
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 59,
-    "whole-file .py read": 0,
-    "page.py": 3,
+    "tool search": 65,
+    "whole-file .py read": 2,
+    "page.py": 4,
     "routine": 0,
     "renders": 5,
-    "pictures": 5,
-    "other": 9
+    "pictures": 12,
+    "other": 14
    },
    "split": {
-    "usd": 3.8627,
-    "total": 3.8627,
+    "usd": 4.9389,
+    "total": 4.9389,
     "floor_k": 44,
     "blocks": {
-     "Claude's words": 29.0,
-     "start-up floor": 25.4,
-     "carried history": 23.1,
-     "new writes": 22.4
+     "Claude's words": 28.0,
+     "carried history": 27.4,
+     "start-up floor": 23.3,
+     "new writes": 21.3
     },
     "origins": {
-     "Claude's words": 46.0,
-     "start-up floor": 25.4,
-     "result: tool search": 13.3,
-     "messages and reminders": 7.2,
-     "result: pictures": 3.8,
-     "result: other": 2.5,
-     "result: page.py": 0.7,
+     "Claude's words": 46.6,
+     "start-up floor": 23.3,
+     "result: tool search": 13.7,
+     "messages and reminders": 7.9,
+     "result: pictures": 4.5,
+     "result: other": 2.4,
+     "result: page.py": 0.6,
      "Claude's edits": 0.5,
      "result: renders": 0.5
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 25.4,
-     "writing code": 14.5,
-     "thinking": 14.5,
-     "commands": 10.4,
-     "reading notes": 6.6,
-     "our hooks (start-up, checks after each step)": 6.2,
-     "reading kit code": 6.0,
-     "writing notes": 4.1,
-     "looking at pictures": 3.8,
-     "start-up and handover tools": 3.4,
-     "messages to Sam": 2.0,
-     "helper and chat prompts": 1.0,
+     "start-up reading (rules, tools, first files)": 23.3,
+     "thinking": 15.0,
+     "writing code": 15.0,
+     "commands": 10.0,
+     "reading kit code": 6.6,
+     "our hooks (start-up, checks after each step)": 6.5,
+     "reading notes": 6.2,
+     "looking at pictures": 4.5,
+     "writing notes": 4.0,
+     "start-up and handover tools": 3.3,
+     "messages to Sam": 2.2,
      "background-job notices": 0.8,
+     "helper and chat prompts": 0.8,
+     "the app's notices and reminders": 0.6,
      "helper results": 0.4,
      "running checks and tools": 0.3,
-     "the app's notices and reminders": 0.2,
-     "git and saving": 0.2
+     "git and saving": 0.2,
+     "app tools (chats, files sent)": 0.1
     },
     "leftover": 0.0
    },
@@ -3080,143 +3286,158 @@
     "reads": [
      [
       "/tmp/claude-limits/sheet.jpg",
-      4.8,
-      0.0727
+      9.6,
+      0.1353
      ],
      [
       "source/people.py",
       3.4,
-      0.0655
+      0.0784
      ],
      [
       "source/castsheet.py",
       2.7,
-      0.0553
+      0.0656
      ],
      [
       "notes/proposals/body-shapes.md",
       2.5,
-      0.0526
+      0.0619
      ],
      [
       "source/body.py",
       1.6,
-      0.0337
+      0.0399
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/pits.png",
+      3.2,
+      0.0354
      ],
      [
       "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_m_heavy.png",
       1.6,
-      0.0272
+      0.0332
+     ],
+     [
+      "source/limbs.py",
+      3.1,
+      0.0308
      ],
      [
       "notes/proposals/body-shapes/state.json",
       0.8,
-      0.0179
+      0.0212
      ],
      [
       "source/views_c.py",
       0.9,
-      0.0168
+      0.0202
      ],
      [
       "notes/next-jobs.md",
       0.7,
-      0.0146
+      0.0172
      ],
      [
       "source/views.py",
       0.9,
-      0.0137
+      0.017
+     ],
+     [
+      "/tmp/claude-0/s/376077105991/scratchpad/r1/zoom.png",
+      1.7,
+      0.0165
      ],
      [
       "source/plangate.py",
       0.9,
-      0.0124
-     ],
-     [
-      "notes/proposals/body-shapes/helper-a.md",
-      0.7,
-      0.0108
-     ],
-     [
-      "story/r1-body-shapes-page.md",
-      0.7,
-      0.0108
+      0.0158
      ],
      [
       "source/ledger.py",
       1.0,
-      0.0102
+      0.0139
+     ],
+     [
+      "notes/proposals/body-shapes/helper-a.md",
+      0.7,
+      0.0133
+     ],
+     [
+      "story/r1-body-shapes-page.md",
+      0.7,
+      0.0133
      ],
      [
       "source/solid_seat.py",
       0.5,
-      0.0098
+      0.0117
      ],
      [
       "source/propose.py",
       0.8,
-      0.0085
+      0.0113
      ],
      [
       "story/brexit-is-done-people.txt",
       0.3,
-      0.0066
+      0.0079
      ],
      [
       "source/views_d.py",
       0.4,
-      0.0059
+      0.0073
      ],
      [
       "notes/proposals/body-shapes/helper-b.md",
       0.4,
-      0.0052
+      0.0068
      ],
      [
       "source/handover.py",
       0.3,
-      0.0043
+      0.0057
      ],
      [
       "/tmp/claude-0/s/376077105991/scratchpad/r1/out/t2_w_pear.png",
       0.2,
-      0.0027
+      0.0033
      ],
      [
       "notes/ledger/app-check.tsv",
       0.1,
-      0.0007
+      0.001
      ],
      [
       "notes/ledger/app-costs.tsv",
       0.1,
-      0.0007
+      0.001
      ],
      [
       "notes/logs/handover-end.log",
       0.1,
-      0.0006
+      0.0008
      ],
      [
       "notes/plans/r1-body-shapes.md",
       0.0,
-      0.0003
+      0.0004
      ]
     ],
-    "base_pct": 16.2
+    "base_pct": 16.1
    },
    "search": {
-    "show": 3,
+    "show": 4,
     "film": {
      "before show": 0,
      "miss": 0,
      "after show": 0
     },
     "other": {
-     "other": 10,
+     "other": 12,
      "shared:handover.py": 6,
-     "film notes": 9,
+     "film notes": 10,
      "shared:propose.py": 4,
      "shared:body.py": 1,
      "shared:castsheet.py": 3,
@@ -3228,7 +3449,8 @@
      "shared:limits.py": 3,
      "shared:views_d.py": 1,
      "shared:plangate.py": 5,
-     "shared:ledger.py": 3
+     "shared:ledger.py": 3,
+     "shared:limbs.py": 3
     },
     "ticked": 0,
     "edited film code": false,
@@ -3763,6 +3985,60 @@
       "git commit -qam \"Handover check: R1 body shapes chat end (clean) Co-Authored-By:",
       "",
       57
+     ],
+     [
+      86,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 255,360p source/limbs.py",
+      "",
+      6108
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "notes/ledger/sam/",
+      "armpit\\|inner arm\\|under the arm",
+      "",
+      243
+     ],
+     [
+      90,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "ARMPIT\\|def _fillet\\|zone = \\|zone=",
+      "",
+      650
+     ],
+     [
+      91,
+      "other",
+      "shared:limbs.py",
+      "source/limbs.py",
+      "sed -n 450,530p source/limbs.py",
+      "",
+      6107
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/proposals/armpit-test.jpg",
+      "python3 - <<'EOF' p='notes/next-jobs.md'; s=open(p).read() anchor=\" - **R1 VISUA",
+      "",
+      75
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git status -sb | head -3; git push -q origin HEAD:claude/r1-body-shapes-plan 2>&",
+      "",
+      298
      ]
     ]
    },
