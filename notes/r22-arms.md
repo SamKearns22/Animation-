@@ -64,3 +64,13 @@ then to helpers and a judge, before Sam had seen a picture of what was built. Do
 - Plan through the gate: notes/plans/r22-arms.md. Sheet sent: notes/proposals/r22/sheet/arm-today-vs-real.jpg.
 - Asked Sam: Q1 Y/N go to step (a), a trial sheet of the planned look. NEXT on his Y (Opus high): try clothed photos
   via the web page reader (known fix 2), then draw the trial (outside the kit) and look at it phone and full size.
+- Sam, 17 Dec: "1. Y. Keep our circle hands though, that's part of the art style" (kept; written into the plan).
+- Trial DONE (same chat): notes/proposals/r22/trial/ (newarm.py patches limbs at run time; source/ untouched). Pages
+  sent: trial/sheet/p1-whole.jpg, p2-close.jpg (five people, six views). What it does: widths from the measured
+  profile per view (+ clothes' ease), the fill no longer faded at the top, side on both edges rise into the shoulder
+  (ARMPIT blends front (0.2, 0.35) to side (-0.12, -0.05)), the arm starts 0.45 w higher side on, the far arm turned
+  keeps a narrow top (no hump; FAR), from behind the top stays today's size (the back's outline rounds over it).
+  Learned on the way: the body's front outline rounds over a circle of 1.15 x arm_w at the joint (body.ARM_TOP), so the
+  arm's top must match it or a ring/corner shows; the back view's outline uses the default 30.
+  Not fixed (R1's job): the heavy build's square box shoulders front on.
+- Asked Sam: Q1 Y/N build it into the kit for new films (about 3%, then the kittest about 1%).
