@@ -303,7 +303,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 46: row: 20 "Tell us about it." | sincere slight
 ### r officer
 - 47: face: sincere slight
-- 48: keys focus: start | about | about
+- 48: keys focus: start
 - 49: both: rest start
 - 50: idle: roll shifts
 ### r20 (officer2)
@@ -366,7 +366,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 109: row: 36 "You got any, like, CCTV of this guy?" | proud slight
 ### r officer
 - 110: face: proud slight
-- 111: gesture: lean in cctv
+- 111: gesture: lean in clear cctv
 - 112: keys focus: start
 - 113: both: rest start
 - 114: idle: roll shifts
@@ -388,7 +388,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 131: row: 38 "Damn, you should, like, show that to someone." | sincere slight
 ### r officer
 - 132: face: sincere slight
-- 133: gesture: palms up someone
+- 133: gesture: palms up clear someone
 - 134: keys focus: start
 - 135: both: rest start
 - 136: idle: roll shifts
