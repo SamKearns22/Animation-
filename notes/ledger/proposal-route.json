@@ -32732,74 +32732,78 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.87,
+   "cost": 2.47,
    "src": "estimate",
    "sid": "session_01GznaARbA5H3z63tPwGhoef",
-   "steps": 104,
-   "hist_k": 249,
+   "steps": 112,
+   "hist_k": 254,
    "kinds": {
-    "tool search": 26.5,
-    "whole-file .py read": 2.5,
-    "page.py": 2.2,
-    "renders": 0.4,
-    "pictures": 6.7,
+    "tool search": 20.9,
+    "whole-file .py read": 1.9,
+    "page.py": 1.7,
+    "renders": 0.3,
+    "pictures": 5.6,
     "app tools (chats, files sent)": 0.9,
-    "small shell commands (listing, moving, copying)": 1.0,
-    "reading notes": 3.3,
-    "edit results": 0.6,
-    "running checks and tools": 0.6,
+    "small shell commands (listing, moving, copying)": 0.7,
+    "reading notes": 2.5,
+    "edit results": 0.4,
+    "running checks and tools": 0.4,
     "git and saving": 0.1,
-    "Claude's words (thinking and writing)": 36.3,
-    "start-up reading": 15.9,
-    "messages and reminders": 3.1
+    "Claude's words (thinking and writing)": 31.8,
+    "memory lapses (re-paying for the whole chat after a gap)": 16.0,
+    "start-up reading": 13.9,
+    "messages and reminders": 2.9
    },
    "calls": {
     "film-file search": 0,
-    "tool search": 55,
+    "tool search": 58,
     "whole-file .py read": 3,
     "page.py": 3,
     "routine": 0,
     "renders": 2,
     "pictures": 21,
-    "other": 21
+    "other": 23
    },
    "split": {
-    "usd": 6.8314,
-    "total": 6.8314,
+    "usd": 9.0256,
+    "total": 9.0256,
     "floor_k": 54,
     "blocks": {
-     "Claude's words": 29.5,
-     "carried history": 26.6,
-     "new writes": 22.8,
-     "start-up floor": 21.2
+     "new writes": 37.2,
+     "Claude's words": 23.0,
+     "carried history": 22.9,
+     "start-up floor": 16.9
     },
     "origins": {
-     "Claude's words": 48.4,
-     "start-up floor": 21.2,
-     "result: pictures": 12.5,
-     "result: tool search": 11.9,
-     "messages and reminders": 4.2,
-     "result: other": 0.9,
-     "result: page.py": 0.5,
-     "Claude's edits": 0.5
+     "Claude's words": 38.7,
+     "cache re-write": 19.5,
+     "start-up floor": 16.9,
+     "result: pictures": 10.2,
+     "result: tool search": 9.5,
+     "messages and reminders": 3.5,
+     "result: other": 0.8,
+     "result: page.py": 0.4,
+     "Claude's edits": 0.4
     },
     "named": {
-     "thinking": 23.5,
-     "start-up reading (rules, tools, first files)": 21.2,
-     "looking at pictures": 12.5,
-     "writing code": 12.1,
-     "commands": 6.8,
-     "writing notes": 5.2,
-     "reading kit code": 5.2,
-     "reading notes": 5.1,
-     "our hooks (start-up, checks after each step)": 3.9,
+     "memory lapses (re-paying for the whole chat)": 19.5,
+     "thinking": 18.4,
+     "start-up reading (rules, tools, first files)": 16.9,
+     "looking at pictures": 10.2,
+     "writing code": 9.8,
+     "commands": 5.5,
+     "reading kit code": 4.2,
+     "reading notes": 4.1,
+     "writing notes": 4.1,
+     "our hooks (start-up, checks after each step)": 3.2,
      "messages to Sam": 1.2,
      "app tools (chats, files sent)": 0.7,
-     "small shell commands (listing, moving, copying)": 0.7,
-     "start-up and handover tools": 0.6,
-     "running checks and tools": 0.6,
-     "the app's notices and reminders": 0.3,
+     "small shell commands (listing, moving, copying)": 0.6,
+     "start-up and handover tools": 0.5,
+     "running checks and tools": 0.5,
+     "the app's notices and reminders": 0.2,
      "reading guides": 0.2,
+     "helper and chat prompts": 0.1,
      "background-job notices": 0.1
     },
     "leftover": 0.0
@@ -32812,197 +32816,197 @@
      [
       "source/mhuman.py",
       3.8,
-      0.0878
+      0.0932
      ],
      [
       "source/limbs.py",
       4.4,
-      0.066
+      0.0723
      ],
      [
       "notes/proposals/r22/sheet/arm-today-vs-real.jpg",
       3.2,
-      0.0579
+      0.0625
      ],
      [
       "/tmp/r22trial/red.jpg",
       3.2,
-      0.0412
+      0.0458
      ],
      [
       "notes/proposals/armhole/sheet/before-after-3.jpg",
       1.6,
-      0.0399
+      0.0422
      ],
      [
       "notes/proposals/r22/today/today-all.jpg",
       1.6,
-      0.0379
+      0.0402
      ],
      [
       "notes/proposals/r22/measured/mh-montage.jpg",
       1.6,
-      0.0353
-     ],
-     [
-      "notes/proposals/r22/today/kit-red-check.jpg",
-      1.6,
-      0.0321
+      0.0376
      ],
      [
       "/tmp/r22trial/turn_close.jpg",
       3.2,
-      0.0311
+      0.0357
+     ],
+     [
+      "notes/proposals/r22/today/kit-red-check.jpg",
+      1.6,
+      0.0344
      ],
      [
       "/tmp/r22refs/flat-all.jpg",
       1.6,
-      0.0304
+      0.0327
      ],
      [
       "source/people.py",
       1.0,
-      0.0245
+      0.0259
      ],
      [
       "/tmp/r22trial/m_suit.jpg",
       1.6,
-      0.0217
-     ],
-     [
-      "notes/proposals/armhole/sheet/draw_sheet.py",
-      0.8,
-      0.0204
-     ],
-     [
-      "notes/r22-arms.md",
-      0.8,
-      0.0197
-     ],
-     [
-      "guides/job-packs.md",
-      0.8,
-      0.0197
-     ],
-     [
-      "notes/arm-analysis.md",
-      0.8,
-      0.0197
-     ],
-     [
-      "source/plangate.py",
-      1.1,
-      0.0196
-     ],
-     [
-      "notes/plans/r1-body-shapes.md",
-      1.1,
-      0.0196
+      0.024
      ],
      [
       "/tmp/r22trial/c_a.jpg",
       1.7,
-      0.0195
+      0.022
+     ],
+     [
+      "notes/proposals/armhole/sheet/draw_sheet.py",
+      0.8,
+      0.0216
      ],
      [
       "/tmp/r22trial/m_a.jpg",
       1.6,
-      0.0188
+      0.0212
      ],
      [
-      "notes/ledger/sam/tpwghoef.md",
-      0.7,
-      0.0188
+      "source/plangate.py",
+      1.1,
+      0.0211
+     ],
+     [
+      "notes/plans/r1-body-shapes.md",
+      1.1,
+      0.0211
+     ],
+     [
+      "notes/r22-arms.md",
+      0.8,
+      0.0209
+     ],
+     [
+      "guides/job-packs.md",
+      0.8,
+      0.0208
+     ],
+     [
+      "notes/arm-analysis.md",
+      0.8,
+      0.0208
      ],
      [
       "/tmp/r22trial/side_close.jpg",
       1.7,
-      0.018
+      0.0205
      ],
      [
-      "source/model_body.py",
-      0.8,
-      0.0174
+      "notes/ledger/sam/tpwghoef.md",
+      0.7,
+      0.0199
      ],
      [
       "/tmp/claude-limits/sheet.jpg",
       1.6,
-      0.0174
+      0.0197
+     ],
+     [
+      "source/model_body.py",
+      0.8,
+      0.0185
      ],
      [
       "notes/proposals/r22/trial/sheet/p1-whole.jpg",
       1.6,
-      0.0145
+      0.0168
      ],
      [
       "notes/proposals/r22/trial/sheet/p2-close.jpg",
       1.6,
-      0.014
+      0.0163
      ],
      [
       "/tmp/r22trial/back_close.jpg",
       1.6,
-      0.0134
+      0.0157
      ],
      [
       "source/wikifetch.py",
       0.6,
-      0.0115
+      0.0123
      ],
      [
       "guides/film-quality-rules.md",
       0.7,
-      0.0112
+      0.0122
      ],
      [
       "source/mh_lab.py",
       0.4,
-      0.0102
+      0.0108
      ],
      [
       "source/truesize.py",
       0.4,
-      0.0102
+      0.0108
      ],
      [
       "source/arm3d_film.py",
       0.4,
-      0.0102
+      0.0108
      ],
      [
       "source/views_c.py",
       0.8,
-      0.0096
+      0.0107
      ],
      [
       "source/views_d.py",
       0.3,
-      0.0053
+      0.0057
      ],
      [
       "notes/proposals/r22/measure.py",
       0.1,
-      0.0021
+      0.0023
      ],
      [
       "notes/proposals/r22/trial/newarm.py",
       0.1,
-      0.0017
+      0.0019
      ],
      [
       "notes/proposals/r22/trial/sheet.py",
       0.1,
-      0.0008
+      0.0009
      ],
      [
       "notes/proposals/r22/measured/mh_views.py",
       0.0,
-      0.0005
+      0.0006
      ],
      [
       "notes/proposals/r22/today/draw_today.py",
       0.0,
-      0.0003
+      0.0004
      ],
      [
       "notes/proposals/r22/trial/pages.py",
@@ -33010,7 +33014,7 @@
       0.0003
      ]
     ],
-    "base_pct": 14.8
+    "base_pct": 12.1
    },
    "search": {
     "show": 3,
@@ -33022,8 +33026,8 @@
     "other": {
      "shared:branches.py": 1,
      "guides": 3,
-     "other": 24,
-     "film notes": 6,
+     "other": 25,
+     "film notes": 7,
      "shared:mh_lab.py": 1,
      "shared:people.py": 2,
      "shared:mhuman.py": 3,
@@ -33033,7 +33037,7 @@
      "shared:views_d.py": 1,
      "shared:wikifetch.py": 2,
      "shared:plangate.py": 1,
-     "shared:limbs.py": 4,
+     "shared:limbs.py": 5,
      "shared:ledger.py": 2,
      "shared:body.py": 1,
      "shared:limits.py": 1
@@ -33535,6 +33539,33 @@
       "s own outline rounds over today",
       "",
       11
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "git status --short | head",
+      "",
+      27
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "story/r22-page-shared.md",
+      "git add story/r22-page-shared.md && git commit -q -m \"R22: code finder page upda",
+      "",
+      4
+     ],
+     [
+      107,
+      "other",
+      "shared:limbs.py",
+      "notes/r22-arms.md notes/plans/r22-arms.md notes/proposals/r22/trial/newarm.py so",
+      "), not a sign table. arm_w from the shoulder width x the measured share x\n   clo",
+      "",
+      41
      ]
     ]
    },
