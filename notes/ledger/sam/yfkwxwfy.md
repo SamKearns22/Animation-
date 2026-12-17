@@ -20,3 +20,6 @@ several times, and it also sweeps for his arm. So what are we doing here? You've
 ### 2026-12-17T14:04:34
 And it's not just the walk-in, it's when he's swinging the axe. He swings it backwards through his body.
 
+### 2026-12-17T14:05:34
+The tool doesn't work then, because the axe goes through his body, it goes through his arm, it goes through his neck. It has nothing to do with it being drawn over the body. There's nothing wrong with it being drawn over the body. The problem is you've got him swinging his axe through his own physical form multiple times in multiple ways, and you haven't picked up on it. So what the fuck is the problem?
+
