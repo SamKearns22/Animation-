@@ -20,3 +20,8 @@ forward, blend the elbow to 'front' early, then `python3 notes/learn/vetoed-prop
 axe-plan.json, scans, records); look at every drawing full size where axe meets head/arm; `clip OUT`; then clipstamp
 (`clipstamp.stamp(path, axe, times)`) and `seeing.py watch` on it before sending. Then the walking carry, pour, match.
 **Needs Sam:** nothing. Handover check: its one STOP is source/vetoed_props.py (the film chat's file) with no kit-catalogue row: the film chat's to add. Fixed here: handover.py crashed (a second `import glob` inside main). **Read:** CLAUDE.md, this file, axe.py's header. Don't touch notes/vetoed.md or source/vetoed.py.
+**Sam, 17 Dec (after the moves chat built a pour, match, fire and axe stand-in itself), his words:** "2. I want these
+movements to be done in alignment with our Right First Time rule. That means we use our best tools for the job and run
+the full process." (Option 2: take them out now and wait for this job's versions, even if the animatic is late.) So
+chat 3 builds the axe, pour, match and fire, all by the full process (moveplan order, seeing, clipstamp, humancheck,
+critique pack), as functions keyed on vetoed.T for trump_pose's hook; the moves chat was asked to remove its versions.

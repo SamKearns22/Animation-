@@ -63,7 +63,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
 - **Find code in ONE step, never by hand first:** `python3 source/page.py FILM find "what you need, in plain words"` (the top of this page).
 - Read: the rulebook's Working with Sam, "For planning and building"; `guides/figure-rig.md` 2-4, 5c (people); `guides/satire.md` Movement, One set one plan; `guides/pose-gallery.md`
   only the rows the film uses; `guides/critique-checklist.md` (what the critique will ask).
-- Bite: 97, 3, 28, 102, 96, 78 (rules that need reading); what the kit does by itself is the "Built in" table in `guides/kit-catalogue.md`. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
+- Bite: 97, 104, 3, 28, 102, 96, 78 (rules that need reading); what the kit does by itself is the "Built in" table in `guides/kit-catalogue.md`. **A new or complex move is built by numbers** (rule 102): follow `source/moveplan.py`'s MAP, steps 1-8, and `record()` the plan before drawing.
 - Tools: `critique.py pack/record`, `posegallery.py`, `compare.py`, `codemap.py`.
 - Critique: ONE pack per stage (`"stage"` in the spec), two hunts, then `critique.py fixed`; a third is refused.
   A Glimpse (rule 24) is the exception to "drawn alone": one view, one pose, no sheet of its own; its panel is its

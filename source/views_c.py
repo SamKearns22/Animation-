@@ -311,7 +311,7 @@ def _real_tie_three(p, sp, o, nk, fk, btn, tie, sc, jc, body):
     points folding over the knot's top corners (the far point foreshortened), a tapering knot, the blade widening
     out of it and running on behind the jacket where the V closes (no shirt below its tip), the jacket's collar round
     the neck below the shirt's. The near side is x < o; the neck runs from about -21 (near) to 44 (far) at its foot."""
-    k = sp.get('tie_w', 1.0) / 2.0
+    k = B.tie_sizes(sp)[0] / 2.0
     tdk = B.dk(tie, 0.72)
     xn = lambda y: (o - 30 * nk) + (o + 2 - (o - 30 * nk)) * (y + 4) / (btn + 4)    # the V's near and far edges
     xf = lambda y: (o + 30 * fk) + (o + 2 - (o + 30 * fk)) * (y + 4) / (btn + 4)
@@ -424,11 +424,11 @@ def _torso_cloth(img, p, sp, view, seated=False):
             # narrowing to the button, the collar points over it, the knot and a widening blade, and broad lapels
             # lying flat whose inner edge follows the V (the far side narrower, 0.6).
             nk, fk, btn = 1.0, 0.6, 214
-            if sp.get('sex') != 'woman':              # a man's wider V (tailoring v_wide; Vetoed, 17 Dec)
-                nk, fk = nk * sp.get('v_wide', 1.0), fk * sp.get('v_wide', 1.0)
-            fy = max(-4.0, B._top_y(body, o + 30 * fk) + 1.5) if 'tie_w' in sp else -4   # not above the shoulder
+            vw = B.tie_sizes(sp)[1]                   # a man's wider V (tailoring v_wide; the real tie's, 17 Dec)
+            nk, fk = nk * vw, fk * vw
+            fy = max(-4.0, B._top_y(body, o + 30 * fk) + 1.5) if B.real_tie(sp) else -4   # not above the shoulder
             p.poly([(o - 30 * nk, -4), (o + 30 * fk, fy), (o + 2, btn)], sc, INK, 2.2)
-            if 'tie_w' in sp and sp.get('sex') != 'woman':    # Vetoed note 2: the real knot, collar and blade
+            if B.real_tie(sp):                        # Vetoed note 2: the real knot, collar and blade (shared kit)
                 _real_tie_three(p, sp, o, nk, fk, btn, tie, sc, jc, body)
             else:
                 tw = sp.get('tie_w', 1.0)                     # a real tie's width (Vetoed, 17 Dec: body.plain_torso)
@@ -482,7 +482,7 @@ def _torso_cloth(img, p, sp, view, seated=False):
         limbs.hand_body(p, body)                  # the arms join this outline (handed before it is drawn)
         p.poly(body, jc, INK, 2.6)
         if out in ('suit', 'blouse'):
-            if tie and 'tie_w' in sp and sp.get('sex') != 'woman':   # Vetoed note 2: as a real one, side on
+            if B.real_tie(sp):                        # Vetoed note 2: as a real one, side on (shared kit)
                 _real_tie_side(p, sp, tie, sc, jc, body)
             else:
                 p.poly([(4, -14), (36, -6), (34, 24), (16, 12)], sc, INK, 2.0)

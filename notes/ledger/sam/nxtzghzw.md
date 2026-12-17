@@ -31,3 +31,10 @@ The board is fine, we don't need practice clips of walking, I would hope. Make s
 ### 2026-12-17T10:44:14
 Y
 
+### 2026-12-17T11:37:58
+I told you NOT to build those quite explicitly.
+
+### 2026-12-17T11:38:33
+Y. Don't do that again.
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
