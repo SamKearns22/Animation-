@@ -17,3 +17,6 @@ Okay, well, the first thing that the axe does is go through his own fucking neck
 ### 2026-12-17T14:04:05
 several times, and it also sweeps for his arm. So what are we doing here? You've taken 2 to 3 hours on this task, and you've done the exact thing that this method is built not to do, which is to not have him clip through himself. He swipes the axe through his own neck and arm. Like, there were so many ways to avoid that. I don't understand. Why has this failed so catastrophically, so expensively? Why has it cost me so much time? And like, the tool was built from the ground up to avoid clipping, and all you've given me is clipping.
 
+### 2026-12-17T14:04:34
+And it's not just the walk-in, it's when he's swinging the axe. He swings it backwards through his body.
+
