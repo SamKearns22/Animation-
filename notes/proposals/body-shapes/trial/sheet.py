@@ -65,22 +65,22 @@ def page(title, sub, rows, out):
 
 O = SH.OUTD
 tc, PP = cast([], today=True)
-men = list(SH.M)
+men = ['m_slim', 'm_average', 'm_fit', 'm_athletic', 'm_stocky', 'm_heavy', 'm_older']
 wom = list(SH.W)
 mc, PP = cast(men)
 cells_m = [(SH.ALL[n]['label'], fig(mc[n], PP), False) for n in men]
 today_m = ('Today', fig(tc['today_m'], PP), True)
-page('Men: six body shapes', 'Grey: today\'s one man. All 1.80 m, same suit',
+page('Men: seven body shapes', 'Grey: today\'s one man. All 1.80 m, same suit',
      [(None, [today_m] + cells_m[:3]), (None, cells_m[3:])], f'{O}/p1-men.jpg')
 wc, PP = cast(wom)
 cells_w = [(SH.ALL[n]['label'], fig(wc[n], PP), False) for n in wom]
 today_w = ('Today', fig(tc['today_w'], PP), True)
-page('Women: six body shapes', 'Grey: today\'s woman (the same as Hourglass). All 1.68 m',
-     [(None, [today_w] + cells_w[:3]), (None, cells_w[3:])], f'{O}/p2-women.jpg')
-NOTES = {'m_heavy': ['Not right yet: seated he goes back to average', 'width; his legs stay thin; side on, the arm', 'hides the belly'],
+page('Women: eight body shapes', 'Grey: today\'s woman (the same as Hourglass). All 1.68 m',
+     [(None, [today_w] + cells_w[:4]), (None, cells_w[4:])], f'{O}/p2-women.jpg')
+NOTES = {'m_heavy': ['Not right yet: front on his shoulders are a stiff', 'box; seated he goes back to average width;', 'his legs stay thin; side on the arm hides the belly'],
          'w_pear': ['Not right yet: turned, side on and seated', 'her hips are lost']}
 rows = []
-for n in ('m_heavy', 'w_pear'):
+for n in NOTES:
     c = mc if n in mc else wc
     sp = c[n]
     rows.append((f"{SH.ALL[n]['label']} {'man' if n in mc else 'woman'}: drawn from one description",
@@ -89,8 +89,8 @@ for n in ('m_heavy', 'w_pear'):
 page('Turned and seated', 'Each shape is drawn from the same few numbers', rows, f'{O}/p3-turned-seated.jpg')
 cells = []
 for h in (1.62, 1.80, 1.95):
-    hc, PP = cast(['m_athletic'], height=h)
-    cells.append((f'{h:.2f} m', fig(hc['m_athletic'], PP), False))
+    hc, PP = cast(['m_fit'], height=h)
+    cells.append((f'{h:.2f} m', fig(hc['m_fit'], PP), False))
 cells2 = []
 for h in (1.52, 1.68, 1.82):
     hc, PP = cast(['w_hourglass'], height=h)

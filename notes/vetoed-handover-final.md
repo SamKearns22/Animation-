@@ -13,11 +13,15 @@ Start: `python3 source/handover.py start <session id> --film vetoed`. Main line:
 2. **Hook Text** (Sam's, 17 Dec): `President Vetoes Epstein Bill 🇺🇸`, already set in `HOOK`.
 3. **Final render** (Sam's instruction):
    - pre-flight (the render lock, rule 59): `python3 source/preflight.py vetoed source/data/preflight-vetoed`
-   - render: `python3 source/vetoed.py clip source/data/vetoed-clean.mp4 0 <DUR>` (DUR from `python3 source/vetoed.py shots`)
+   - DONE (final chat 1, 17 Dec): stills checked (rug fire right); pre-flight passes except the solid room
+     COULD NOT TEST (tool cannot read this set); **Sam typed "Override" (17 Dec)** for this final: render it.
+   - render: `python3 source/vetoed.py final source/data/vetoed-clean.mp4` (the whole film, 12 a second, drawn
+     at 2x and smoothed: the final's quality; ~10-15 min on 4 cores; run it in the background)
    - sound: `python3 source/vetoed_sound.py mix source/data/vetoed-clean.mp4`
    - finish (captions, Hook Text, sign-off): `python3 source/finish.py source/data/vetoed-clean.mp4 animations/vetoed-vertical.mp4 --film vetoed`
-   - Honest gap: vetoed.py has no `final` command; `clip` draws 12 a second at 1080 x 1920 (what every animatic
-     used). Check guides/satire.md "Render" for whether a final must draw more; if so, add it before rendering.
+   - then look at a sheet of the finished film (`python3 .claude/hooks/limits.py sheet` on frames pulled with
+     ffmpeg at 1, 5, 9, 20, 30, 35, 37 s): Hook Text and captions must not cover a face or the action (no
+     KEEP_CLEAR check exists for this film: by eye).
    - send `animations/vetoed-vertical.mp4` to Sam in the chat; push to the main line.
 
 ## Open with Sam (ask in one message, numbered)

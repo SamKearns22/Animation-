@@ -12,3 +12,7 @@ Vetoed: final render. Start with python3 source/handover.py start <this session 
 2. Can he send a new batch of sign-off lines? Only 2 are left.
 6. Tell Sam that the check for anything hidden under the captions couldn't run on this kind of render.
 
+### 2026-12-17T16:30:04
+Override
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
