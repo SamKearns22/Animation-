@@ -35,3 +35,6 @@ No, I want you to investigate why a fundamental project rule was broken about ob
 ### 2026-12-17T22:08:45
 Why can essential checks be left off? Shouldn't these things always be on?
 
+### 2026-12-17T22:09:37
+I think you need to take a look at the opt-in checks and list them, and propose better systems for them switching on or not.
+
