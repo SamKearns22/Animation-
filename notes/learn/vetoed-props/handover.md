@@ -41,6 +41,23 @@ Sam"). Nothing sent to Sam this chat.
 **Pour-and-match:** chat 2 (below) finished, clip sent to Sam, pushed to the main line. Don't touch its files.
 **Needs Sam:** nothing open.
 
+## Pour-and-match chat 3 (session_01U3pKR1RSpRiBi8YFkWxwFy, 18 Dec): clip re-rendered and sent. READ THIS FIRST.
+**Done:** (a) Sam's note 5, the bottle redesigned in bottle_shapes() (pourmatch.py): round shoulders into a neck, a red
+cap ring and screw thread (cap off: it pours), a shade down its right and a shine down its left, a wrapped label
+(red band, flammable diamond, print lines; no readable word: at ~35 px wide on the frame a word is noise). Same size and
+mouth point (MOUTH_Y 0.23), so NO re-plan. (b) The fuel inside now settles with gravity at any tilt (_fuel: a
+half-plane clip of the inside, bisected to the fill share) and drains across the pour (fill_at: FILL_FULL 0.8 ->
+FILL_LEFT 0.3). (c) The 28.5-28.6 pop: the standing bottle was sorted at its own z (3.08), behind the desk, so the desk
+top hid its base; now sorted at DESK z - 0.04. (d) FOUND (rule 30, Sam's notes 1 and 3 a third time): at 26.3-26.4
+the bottle's top half vanished behind his forearm at his side: views_d draws a gripping arm OVER its prop unless
+j['wrap'] names that side. pose() now sets j['wrap'] = {'R'} while the bottle is held (the arm under it, only the fist
+over). Why the checks missed it: prop solids test 3D, not the drawing order. Looked at every frame 25.9-28.75 (sheet).
+**Clip:** animations/vetoed/pour-and-match.mp4 (25.0-32.5), body check clean; clipstamp 7 lines, all the known false
+class (desk read as farther than Trump x5; solid room cannot place anyone x2).
+**Not done:** vetoed_props.bottle (board-only look) still the old flat one; the fire covers the soaked middle only;
+aide's growing alarm (moves chat's); critique round r2 not run.
+**Don't touch:** axe.py, vetoed_axe.py, the axe branch.
+
 ## Pour-and-match chat 2 (session_01J1JB7WGWUyTZqWzEqJsXb9, 17-18 Dec): STOPPED by Sam mid-fix ("Stop and write handover"). READ THIS FIRST if you take the pour.
 **Sam's notes on the clip sent (animations/vetoed/pour-and-match.mp4, the OLD 1.5x-bottle version, still on disk):**
 (1) "he flips the bottle underneath his armpit ... It clips through his arm. Why can't you see that?" (2) "It doesn't
