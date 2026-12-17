@@ -27,3 +27,6 @@ The tool doesn't work then, because the axe goes through his body, it goes throu
 Clipping through neck as he swings, clips through desk line as it lands
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-17T14:12:11
+you're failing the actual build, you're failing to sense the clips, you're failing to tell me what happens in the clip that you're sending me. If you saw it frame by frame, if you actually had the ability to see the person and see the acts, you would already see these things. And we have spent so much time building it. We have spent so much time building tools to solve this precise problem. And I am so tired of building them. What's the point in the glow tool? What's the point in the colour tool? What's the point in this mathematics process if after all that you send me a video of someone chopping an axe through their own fucking neck and you keep telling me it's fine and you keep not understanding what the problem is?
+
