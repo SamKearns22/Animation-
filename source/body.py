@@ -913,18 +913,25 @@ def plain_torso(img, p, sp, t):
             _womans_neckline(p, sp, jc, sc, skin, bottom, body)   # finding: May's blouse in the narrow V read as a tie)
             out = '_done'
     if out == 'suit':
-        p.poly([(-40, -4), (40, -4), (22, 150), (0, 230), (-22, 150)], sc, INK, 2.2)
+        # Real tie (Vetoed, 17 Dec; Sam: "is the tie appropriately proportional to the character?" - it was about half a
+        # real tie against the shoulders, and the shirt's V half a real one): a person's tailoring may set 'tie_w' (the
+        # knot and blade widths, x) and 'v_wide' (the shirt's V and the lapels' inner edge, x; the lapels move out with
+        # it). Both default 1.0, so every earlier person draws exactly as before.
+        tw, vw = sp.get('tie_w', 1.0), (sp.get('v_wide', 1.0) if sp.get('sex') != 'woman' else 1.0)
+        p.poly([(-40 * vw, -4), (40 * vw, -4), (22 * vw, 150), (0, 230), (-22 * vw, 150)], sc, INK, 2.2)
         if sp.get('tie'):
-            p.poly([(-11, 16), (11, 16), (15, 180), (0, 210), (-15, 180)], sp['tie'], INK, 2.0)
-            p.poly([(-12, -2), (12, -2), (9, 18), (-9, 18)], sp['tie'], INK, 2.0)
+            kw = 1.0 + (tw - 1.0) * 0.7                  # the knot widens less than the blade (a real knot is half it)
+            p.poly([(-11 * kw, 16), (11 * kw, 16), (15 * tw, 180), (0, 210), (-15 * tw, 180)], sp['tie'], INK, 2.0)   # narrows into the knot
+            p.poly([(-12 * kw, -2), (12 * kw, -2), (9 * kw, 18), (-9 * kw, 18)], sp['tie'], INK, 2.0)
         else:  # open collar
             p.poly([(-40, -4), (-8, 40), (-20, 54), (-46, 6)], sc, INK, 2.0)
             p.poly([(40, -4), (8, 40), (20, 54), (46, 6)], sc, INK, 2.0)
             p.poly([(-8, 40), (8, 40), (0, 64)], skin, None)
         jd = tuple(int(v * 0.72) for v in jc)
+        dv = 44 * (vw - 1.0) if out == 'suit' else 0.0   # the lapels move out as the V widens (v_wide)
         for sgn in (-1, 1):  # lapels
-            p.poly([(sgn * 44, -2), (sgn * 70, 30), (sgn * 46, 110), (sgn * 62, 150), (sgn * 4, 250), (sgn * 22, 150)],
-                   jc, INK, 2.2)
+            p.poly([(sgn * 44 * vw, -2), (sgn * (70 + dv), 30), (sgn * (46 + dv), 110), (sgn * (62 + dv), 150),
+                    (sgn * 4, 250), (sgn * 22 * vw, 150)], jc, INK, 2.2)
         p.line([(0, 250), (0, bottom)], jd, 2.2)
         p.ell(6, 300, 5, 5, jd, None)
     elif out == 'dress':

@@ -1164,3 +1164,36 @@ def painted_first_not_over():
     out_of_order = cover.faults([dict(near, seq=(1, 1)), dict(far, seq=(3, 3))], fr)
     return not in_order and len(out_of_order) == 1, \
         f'far painted first: {len(in_order)} fault(s); far painted after: {len(out_of_order)}'
+
+
+@test
+def tie_real_width():
+    """Vetoed (17 Dec; Sam: "is the tie appropriately proportional to the character?"): the people kit's tie was about
+    half a real one against the shoulders. A man's tailoring 'tie_w' / 'v_wide' draws a real tie: the red blade at mid
+    chest is a fifth to an eighth of the jacket's width (a real 8.5 cm blade on 46 cm shoulders is 1/5.4), and the
+    turned (three-quarter) tie stays inside the jacket's V (no red beyond the far lapel). Without them, unchanged."""
+    import numpy as np
+    from PIL import Image
+    import people as PE
+    import burnham as B
+    import views as V
+    cast = PE.load('vetoed')
+    PE.install(cast)
+    sp = cast['aide']
+    cam = B.Cam(1.0, 540, 960)
+    s = 0.5 * sp['height'] / 1.75
+
+    def red_and_coat(spx):
+        tile = Image.new('RGBA', (1080, 1920), (232, 228, 222, 255))
+        V.person(tile, cam, 540, 840 - 928 * s, s, dict(spx), 0.0, 0)
+        a = np.asarray(tile.convert('RGB')).astype(int)
+        red = (a[..., 0] > 140) & (a[..., 1] < 70) & (a[..., 2] < 80)
+        coat = (abs(a[..., 0] - 26) < 20) & (abs(a[..., 1] - 34) < 20) & (abs(a[..., 2] - 64) < 24)
+        rows = np.where(red.any(1))[0]
+        y = int(rows.min() + 0.45 * (rows.max() - rows.min()))
+        xs = np.where(coat[y] | red[y])[0]
+        return red[y].sum(), xs.max() - xs.min()
+    tie, coat = red_and_coat(sp)
+    old_tie, _ = red_and_coat({k: v for k, v in sp.items() if k not in ('tie_w', 'v_wide')})
+    ratio = coat / max(tie, 1)
+    return 4.5 <= ratio <= 8.0 and old_tie < tie, f'jacket / tie at mid chest {ratio:.1f} (real 5.4); without: {old_tie} px, with: {tie} px'

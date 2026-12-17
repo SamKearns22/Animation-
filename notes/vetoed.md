@@ -99,10 +99,11 @@ Acting notes sent to Sam: 17 Dec (inside the beat sheet, every person, every bea
 ## Notes
 | # | shot | time | note | line | should have caught | critique saw it? | status |
 |---|------|------|------|------|--------------------|------------------|--------|
+| 1 | cast | - | The aide's tie: is it in proportion? (it was about half a real tie) | new kind (tie width) | none (no check measured garment widths against real sizes) | no critique | fixed: real tie and V via tailoring tie_w / v_wide; kittest tie_real_width |
 
 Decisions made (kept so a long session or a new session never has to rediscover them):
 - 17 Dec (Sam: "I don't believe we will need those poses in this film so N"): no turned views for Trump; he stays facing us and steps sideways out of frame to the left and back in. Choice, not a fault.
-- 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fix offered, waiting for his Y.
+- 17 Dec: Sam asked if the aide's tie is in proportion. Answered: no, about a third of a real tie's width (a real blade is about a fifth of the shoulders; ours about a nineteenth) with no widening below the knot; fixed on his Y: a real-width tie that narrows into the knot and a wider shirt V, in every view (people kit tailoring 'tie_w 2.0, v_wide 1.6'; body.plain_torso, views_c; kittest tie_real_width). Other films unchanged.
 - 17 Dec (the brief's event, Sam 08:50): Donald Trump vetoes the potentially incriminating Epstein Files Transparency Act.
 - 17 Dec (Sam, note 1): Y, run the prop practice on the side so the rest of the project isn't delayed (side chat, notes/learn/vetoed-props/).
 - 17 Dec (board): desk camera set back 5 m with a long lens; aide marks inside the app-safe area; aide's walk-in 0.7 m/s so he is still in shot at the cut; the two wooden chairs before the desk left out (asked).

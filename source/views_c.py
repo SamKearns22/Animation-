@@ -354,9 +354,14 @@ def _torso_cloth(img, p, sp, view, seated=False):
             # narrowing to the button, the collar points over it, the knot and a widening blade, and broad lapels
             # lying flat whose inner edge follows the V (the far side narrower, 0.6).
             nk, fk, btn = 1.0, 0.6, 214
+            if sp.get('sex') != 'woman':              # a man's wider V (tailoring v_wide; Vetoed, 17 Dec)
+                nk, fk = nk * sp.get('v_wide', 1.0), fk * sp.get('v_wide', 1.0)
             p.poly([(o - 30 * nk, -4), (o + 30 * fk, -4), (o + 2, btn)], sc, INK, 2.2)
-            p.poly([(o - 10, 6), (o + 9, 6), (o + 6, 30), (o - 7, 30)], tie, INK, 2.0)            # the knot
-            p.poly([(o - 7, 30), (o + 6, 30), (o + 13, 170), (o + 2, 196), (o - 10, 170)], tie, INK, 2.0)
+            tw = sp.get('tie_w', 1.0)                     # a real tie's width (Vetoed, 17 Dec: body.plain_torso)
+            kw = 1.0 + (tw - 1.0) * 0.7
+            p.poly([(o - 10 * kw, 6), (o + 9 * kw, 6), (o + 6 * kw, 30), (o - 7 * kw, 30)], tie, INK, 2.0)  # the knot
+            p.poly([(o - 7 * kw, 30), (o + 6 * kw, 30), (o + 2 + 11 * min(tw, 1.0), 170), (o + 2, 196),
+                    (o + 2 - 12 * tw, 170)], tie, INK, 2.0)   # the far edge turns away: it stays inside the far lapel
             p.poly([(o - 30 * nk, -4), (o - 6, 20), (o - 14, 44)], sc, INK, 2.0)                 # collar points
             p.poly([(o + 30 * fk, -4), (o + 6, 20), (o + 12, 40)], sc, INK, 2.0)
             for sg, k in ((-1, nk), (1, fk)):
@@ -370,7 +375,9 @@ def _torso_cloth(img, p, sp, view, seated=False):
         elif out in ('suit', 'blouse'):
             p.poly([(o - 28, -4), (o + 26, -4), (o + 14, 150), (o + 2, 220), (o - 18, 150)], sc, INK, 2.2)
             if tie:
-                p.poly([(o - 8, 16), (o + 10, 16), (o + 13, 180), (o + 2, 206), (o - 10, 180)], tie, INK, 2.0)
+                tw = sp.get('tie_w', 1.0)
+                p.poly([(o + 1 - 9 * tw, 16), (o + 1 + 9 * tw, 16), (o + 2 + 11 * tw, 180), (o + 2, 206),
+                        (o + 2 - 12 * tw, 180)], tie, INK, 2.0)
             else:
                 p.poly([(o - 28, -4), (o - 4, 40), (o - 14, 54), (o - 34, 6)], sc, INK, 2.0)
                 p.poly([(o + 26, -4), (o + 6, 38), (o + 14, 50), (o + 30, 6)], sc, INK, 2.0)

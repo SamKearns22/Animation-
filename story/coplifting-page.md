@@ -538,4 +538,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 280: both: rest start
 - 281: idle: roll shifts
 
-(The shared code this film uses, 376 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 377 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
