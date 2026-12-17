@@ -54,30 +54,36 @@ HAS = {'people', 'rooms', 'voices', 'effects', 'props'}
 TITLE = ()                                        # no title (CLAUDE.md)
 WHO = ('aide', 'trump')
 CAST = dict(people.install(people.load(NAME)), trump=MC.TRUMP)
-# The script, word for word (brief rows 4, 6, 19). est: seconds until Sam's takes replace them (he records them).
+# The script as Sam recorded it (17 Dec, his two takes: source/audio/vetoed-mr-president.m4a and vetoed-vetoed.m4a;
+# heard by words.py). Sam's take says "Mr. President, ... Act here for you to sign into law": his own words, played as
+# recorded. The take is one breath across the cut: line 1 plays the take up to its pause after "Act" (take 4.51 s),
+# line 2 the rest. `take`: (file, from, to) seconds in the take; `at`: where the take's 0 sits on the film's clock.
 LINES = [
-    dict(n=1, audio='vetoed-1', who='aide', text='Sir, I have the Epstein Files Transparency Act', est=2.9),
-    dict(n=2, audio='vetoed-2', who='aide', text='for you to sign into law.', est=1.5),
-    dict(n=3, audio='vetoed-3', who='trump', text='Vetoed. I vetoed it.', est=1.8),
+    dict(n=1, audio='vetoed-mr-president', who='aide', text='Mr. President, I have the Epstein Files Transparency Act',
+         take=(0.0, 4.51)),
+    dict(n=2, audio='vetoed-mr-president', who='aide', text='here for you to sign into law.', take=(4.51, 6.87)),
+    dict(n=3, audio='vetoed-vetoed', who='trump', text='Vetoed. I vetoed it.', take=(0.0, 4.95)),
 ]
 L = {ln['n']: ln for ln in LINES}
+SPEECH = {'vetoed-mr-president': [(0.98, 1.56), (2.26, 4.42), (4.6, 6.51)],     # audiokit.pauses on Sam's takes
+          'vetoed-vetoed': [(1.15, 1.68), (3.2, 3.86)]}
+WORD = {'sign': 5.58, 'vetoed1': 1.15, 'I': 3.2}                               # words.py word starts (take seconds)
 
-# The timeline (beat sheet order; Sam adds every sound himself, so each shot, chop, pour, strike and whoosh is a beat
-# with a clear gap after it). Estimates: the voice takes move the line beats; the silent beats keep their lengths.
+# The timeline (beat sheet order; Sam adds every sound effect himself, so each shot, chop, pour, strike and whoosh is
+# a beat with a clear gap after it). The voice beats come from Sam's takes; the silent beats keep their lengths.
 T = {}
-T['open'], T['wide'] = 0.1, 0.45                  # the door swings open as he pushes it, on "Sir"
-L[1]['start'] = 0.3
-L[1]['end'] = L[1]['start'] + L[1]['est']
+AT1 = 0.3 - 0.98                                  # take 1's clock: "Mr. President" starts at 0.3 s, as he pushes the door
+T['open'], T['wide'] = 0.1, 0.45                  # the door swings open as he pushes it, on "Mr. President"
+L[1]['start'], L[1]['end'] = AT1 + 0.98, AT1 + 4.42
 T['threshold'] = 1.7                              # he crosses into the room
-T['cut2'] = L[1]['end'] + 0.05                    # the cut, line 2 straight on ("continuing seamlessly")
-L[2]['start'] = T['cut2']
-L[2]['end'] = L[2]['start'] + L[2]['est']
-T['lay'] = L[2]['start'] + 0.6                    # the paper goes down on "sign"
+T['cut2'] = AT1 + 4.51                            # the cut in the take's pause, line 2 straight on ("seamlessly")
+L[2]['start'], L[2]['end'] = AT1 + 4.6, AT1 + 6.51
+T['lay'] = AT1 + WORD['sign']                     # the paper goes down on "sign"
 T['back'] = L[2]['end'] + 0.05                    # he steps back to his mark, hands together
 T['stare'] = T['back'] + 0.6                      # the silence, held too long
-T['stand'] = T['stare'] + 3.0                     # Trump stands
-T['draw'] = T['stand'] + 1.0                      # the pistol from inside his jacket
-T['shot1'] = T['draw'] + 0.8                      # four measured shots
+T['stand'] = T['stare'] + 3.0                     # Trump stands (moves.stand_up, STAND_S)
+T['draw'] = T['stand'] + 1.3                      # the pistol from inside his jacket
+T['shot1'] = T['draw'] + 1.0                      # four measured shots
 T['shot2'], T['shot3'], T['shot4'] = T['shot1'] + 0.7, T['shot1'] + 1.4, T['shot1'] + 2.1
 T['toss'] = T['shot4'] + 0.8                      # the pistol tossed away left
 T['out1'] = T['toss'] + 0.4                       # he walks out left
@@ -95,8 +101,10 @@ T['pour'] = T['mark2'] + 0.4                      # poured over the paper and de
 T['matchbox'] = T['pour'] + 2.0
 T['strike'] = T['matchbox'] + 0.6
 T['fire'] = T['strike'] + 0.8                     # the match dropped: the desk goes up
-L[3]['start'] = T['fire'] + 2.2                   # they stare across the flames, then "Vetoed. I vetoed it."
-L[3]['end'] = L[3]['start'] + L[3]['est']
+AT3 = T['fire'] + 2.2 - WORD['vetoed1']           # they stare across the flames, then "Vetoed. I vetoed it."
+L[3]['start'], L[3]['end'] = AT3 + 1.15, AT3 + 3.86
+for _ln, _at in ((L[1], AT1), (L[2], AT1), (L[3], AT3)):
+    _ln['at'] = _at
 DUR = L[3]['end'] + 1.2                           # held on the deadpan; then the CranbriJoos sign-off (finish.py)
 BLACK_AT = DUR
 
@@ -134,7 +142,7 @@ PAPER = (0.1, 2.68, 0.216, 0.279, 4.0)            # the bill on the desk: centre
 DOOR_PATH = [(MS.wp(MV.DOOR_A, 0.0, -0.9)[0], MS.wp(MV.DOOR_A, 0.0, -0.9)[2]),   # the corridor
              (MS.wp(MV.DOOR_A, 0.0, 1.35)[0], MS.wp(MV.DOOR_A, 0.0, 1.35)[2]),   # straight in past the open leaf
              MARKS['aide_enter']]                                                # on towards the desk
-WALK = 0.7                                        # metres a second: careful and proper (head and shoulders still in
+WALK = 0.6                                        # metres a second: careful and proper (head and shoulders still in
 #                                                   shot at the cut; faster, he reaches the lens and his head is cut)
 
 
