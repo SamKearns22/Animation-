@@ -534,14 +534,59 @@ def _torso_cloth(img, p, sp, view, seated=False):
         p.poly(body, jc, INK, 2.6)
         if out == 'dress' and B.skin_foot(sp):
             _back_scoop(p, sp, nw, nx, ny)
+        risen = back_collar_risen(sp)
+        if risen:                                     # R6: the clothes' back rises up the neck to the chin's height
+            back_rise(p, jc, nw, nx, ny, view, sw)
         if out in ('suit', 'blouse'):
+            cy = BACK_COLLAR_Y + 4 if risen else -12  # R6: the shirt's collar at the back of the neck (was its foot)
             if not sp.get('collar_off'):              # lying_flat draws it round the neck's foot instead (Job I, 18)
-                cw0, cw1 = back_neck(-12, nw) + 6, back_neck(8, nw) + 6                  # the collar round the neck
-                p.poly([(-cw0, -12), (cw0, -12), (cw1, 8), (-cw1, 8)], sc, INK, 2.0)     # (chat 9: round its flare)
+                cw0, cw1 = back_neck(cy, nw) + 6, back_neck(cy + 20, nw) + 6             # the collar round the neck
+                p.poly([(-cw0, cy), (cw0, cy), (cw1, cy + 20), (-cw1, cy + 20)], sc, INK, 2.0)   # (chat 9: its flare)
             if not sp.get('collar_off'):
-                p.poly([(-44, 6), (44, 6), (40, 26), (-40, 26)], B.dk(jc, 0.85), INK, 2.0)
+                if risen:                             # the jacket's collar under it, then the jacket's back
+                    j0, j1 = back_neck(cy + 16, nw) + 8, back_neck(cy + 36, nw) + 10
+                    p.poly([(-j0, cy + 16), (j0, cy + 16), (j1, cy + 36), (-j1, cy + 36)], B.dk(jc, 0.85), INK, 2.0)
+                else:
+                    p.poly([(-44, 6), (44, 6), (40, 26), (-40, 26)], B.dk(jc, 0.85), INK, 2.0)
             p.line([(off, 26), (off, bottom - 110)], jd, 2.2)
             p.line([(off, bottom - 110), (off, bottom)], INK, 2.2)
+
+
+# R6 (Sam's Y, 17 Dec; notes/learn/back-head): from behind the clothes' back neckline sits at the CHIN's height,
+# not at the front collar's. Measured from photos (two men side on, a woman side on and from behind, three men from
+# behind): crown to the back collar 0.94-1.04 of crown to chin (mean 0.99), the front collar 1.13-1.16. Drawn at the
+# front's height, the neck from behind was about twice as long as the photos' (the 19 Nov and Patriot 5 note; the
+# Patriot 5 fix widened it only). The neck's outline is unchanged (it is the same silhouette front and back): the
+# cloth fills it from the neck's foot up to this line. Body units: the head's chin is at -50 (hy -150).
+BACK_COLLAR_Y = -46.0
+BACK_COLLAR_SAG = 4.0       # the line curves down this much to the neck's sides (it wraps round towards the front)
+
+
+def back_collar_risen(sp):
+    """A person whose clothes rise up the back of the neck: new films (people.NEW_FILM_KEYS 'turned_r6'), clothed
+    to the neck (a bare top or an open dress keeps its skin), not lying with the neck drawn by the bed's pose."""
+    return bool(sp.get('turned_r6')) and not B.skin_foot(sp) and not sp.get('neck_off') and not sp.get('collar_off')
+
+
+def back_rise(p, jc, nw=1.0, nx=0.0, ny=0.0, view='back', sw=150.0):
+    """The cloth over the back of the neck's foot, up to BACK_COLLAR_Y, between the neck's own flared edges
+    (views.back_neck), its top a soft curve inked; the neck's edges inked on down to the shoulders. Three-quarter
+    behind the line falls towards the front (the far, right side)."""
+    lean = lambda y: ((10 - y) / 90 * nx, (10 - y) / 90 * ny)     # noqa: E731  (a leaning neck's top moves)
+    c = BACK_COLLAR_Y
+    w = back_neck(c, nw)
+    xs = np.linspace(-w, w, 17)
+    if view == 'three_back':
+        top = [(x, c - 3 + BACK_COLLAR_SAG * ((x + 0.35 * w) / w) ** 2 + 9 * (x + w) / (2 * w)) for x in xs]
+    else:
+        top = [(x, c + BACK_COLLAR_SAG * (x / w) ** 2) for x in xs]
+    top = [(x + lean(y)[0], y + lean(y)[1]) for x, y in top]
+    side = {sg: [(lean(y)[0] + sg * back_neck(y, nw), y + lean(y)[1]) for y in
+                 np.linspace(top[0 if sg < 0 else -1][1], 12, 9)] for sg in (-1, 1)}
+    p.poly(side[-1][::-1] + top + side[1], jc, None)
+    p.line(top, INK, 2.4)
+    for sg in (-1, 1):
+        p.line(side[sg], INK, 2.6)
 
 
 def _back_scoop(p, sp, nw=1.0, nx=0.0, ny=0.0):
