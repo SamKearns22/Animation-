@@ -34,3 +34,6 @@ My impression was that we had removed all blocks from animatics being sent
 ### 2026-12-17T15:40:55
 No subtitles?
 
+### 2026-12-17T15:48:20
+So I think the only problem that I can see is that the manager's lips when she's not speaking are far too big compared to her mouth movements when she is speaking. So I just think her lips need to be reduced in size by 25%. Otherwise, I think I'm done with this film. So after you've done that change in the lip size, maybe just final render.
+
