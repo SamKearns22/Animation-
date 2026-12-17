@@ -417,7 +417,7 @@ Green is cheap and works well; red is costly and works least well. Nothing yet s
 <!-- NUMBERS: rebuilt by source/costbook.py; do not edit by hand -->
 ## The numbers, rebuilt from the cost records
 
-_Rebuilt 2026-12-02 from every chat's cost record, from all three accounts. Costs are shares of one week's allowance. Work on the process between films is counted on its own and never toward a film's 15% (Sam, 2 Dec). The ratings in the stage pages above are judged by a chat each time these numbers change; the worked-out usage below is only a guide for that._
+_Rebuilt 2026-12-17 from every chat's cost record, from all three accounts. Costs are shares of one week's allowance. Work on the process between films is counted on its own and never toward a film's 15% (Sam, 2 Dec). The ratings in the stage pages above are judged by a chat each time these numbers change; the worked-out usage below is only a guide for that._
 
 ### Films
 
@@ -427,12 +427,12 @@ _Rebuilt 2026-12-02 from every chat's cost record, from all three accounts. Cost
 | Protest Tiers | 12-16 Nov | 64% | 83% | 60 | not counted | not counted | 0.0% |
 | Milburn | 17-18 Nov | 24% | 25% | 20 | not counted | not counted | 0.0% |
 | Grand Theft Autism | 19-23 Nov | 53% | 108% | 58 | 23 | 4 | 21% |
-| Open Wounds | 23 Nov-2 Dec | 52% | 73% | 46 | 16 | 8 | 34% |
+| Open Wounds | 23 Nov-2 Dec | 52% | 72% | 45 | 14 | 7 | 32% |
 | Patriots 5 | 27 Nov-2 Dec | 15% | 67% | 40 | 52 | 7 | 34% |
 | Disgraced | 29 Nov-2 Dec | 15% | 21% | 12 | 34 | 6 | 36% |
-| DWPD | 30 Nov-2 Dec | 15% | 4.4% | 2 | not counted | not counted | 0.0% |
+| DWPD | 30 Nov-4 Dec | 15% | 25% | 15 | 5 | 1 | 31% |
 
-All films: 430% of a week, about 54% each against the 15% aim.
+All films: 449% of a week, about 56% each against the 15% aim.
 
 ### Cost per stage
 
@@ -442,35 +442,60 @@ Only chats whose stage was written down count here; older chats were often writt
 | --- | --- | --- | --- | --- |
 | 1 | The script arrives | 0 | - | not enough records |
 | 2 | Planning and questions | 1 | 3.8% | Medium |
-| 3 | Acting notes and group ideas | 0 | - | not enough records |
+| 3 | Acting notes and group ideas | 1 | 0.1% | Low |
 | 4 | Reference photos | 0 | - | not enough records |
 | 5 | Learning something new first | 1 | 2.8% | Medium |
 | 6 | Cast | 2 | 3.9% | Medium |
 | 7 | Sets and props | 2 | 2.7% | Medium |
 | 8 | Shot board | 1 | 2.0% | Medium |
-| 9 | Building the movement | 2 | 8.4% | High |
+| 9 | Building the movement | 3 | 6.8% | High |
 | 10 | Fresh-eye critique | 0 | - | not enough records |
 | 11 | Pre-flight checks | 1 | 0.2% | Low |
 | 12 | Animatic | 4 | 1.1% | Medium |
-| 13 | Notes rounds | 4 | 8.6% | High |
+| 13 | Notes rounds | 5 | 7.4% | High |
 | 14 | Final and posting | 0 | - | not enough records |
 
 ### Process work between films (on its own line, never part of a film's 15%)
 
 | Job | Dates | Chats | Cost (share of a week) | In the last 7 days |
 | --- | --- | --- | --- | --- |
-| Proposal route (helpers and a blind judge for every change) | 15-29 Nov | 78 | 155% | 23% |
-| Overnight runs and morning reports | 13 Nov-2 Dec | 31 | 72% | 2.3% |
-| Cost investigations | 11-29 Nov | 24 | 37% | 16% |
-| Kit building | 11 Nov-2 Dec | 19 | 36% | 8.5% |
-| Check audits and repairs | 12 Nov-2 Dec | 17 | 33% | 15% |
-| Natural seated lower body | 25-26 Nov | 15 | 31% | 31% |
-| Start-up trim and instructions clean-up | 29 Nov | 7 | 6.4% | 6.4% |
-| Seeing test | 27 Nov | 3 | 5.1% | 5.1% |
+| Proposal route (helpers and a blind judge for every change) | 15 Nov-17 Dec | 98 | 187% | 9.1% |
+| Overnight runs and morning reports | 13 Nov-2 Dec | 31 | 72% | - |
+| coplifting | 7-17 Dec | 30 | 51% | 5.2% |
+| Check audits and repairs | 12 Nov-4 Dec | 21 | 42% | - |
+| Kit building | 11 Nov-3 Dec | 21 | 40% | - |
+| Cost investigations | 11 Nov-8 Dec | 25 | 37% | - |
+| huangderful | 4-6 Dec | 16 | 35% | - |
+| Natural seated lower body | 25 Nov-17 Dec | 18 | 33% | 0.2% |
+| vetoed | 17 Dec | 17 | 29% | 29% |
+| acting-learning | 3-4 Dec | 9 | 18% | - |
+| right-first-time | 4-5 Dec | 9 | 16% | - |
+| huang | 3-4 Dec | 7 | 15% | - |
+| r20-rules-sort | 10-17 Dec | 12 | 14% | 14% |
+| Start-up trim and instructions clean-up | 29 Nov-9 Dec | 10 | 14% | - |
+| r18-clipping-mend | 9 Dec | 3 | 7.9% | - |
+| r6-turned-heads | 17 Dec | 5 | 7.4% | 7.4% |
+| Seeing test | 27 Nov | 3 | 5.1% | - |
+| armpit-line | 17 Dec | 1 | 3.9% | 3.9% |
+| r1-body-shapes | 17 Dec | 2 | 2.8% | 2.8% |
+| tool-health-fix | 7 Dec | 1 | 2.7% | - |
 | Small tool jobs | 11 Nov | 3 | 2.0% | - |
-| Process breakdown and the shared cost record | 2 Dec | 1 | 1.1% | 1.1% |
+| catalogue-finder-job | 3 Dec | 1 | 1.8% | - |
+| r7-crossed-legs | 17 Dec | 1 | 1.7% | 1.7% |
+| plan-gate-and-neck | 6 Dec | 1 | 1.7% | - |
+| r19-true-sizes | 10 Dec | 1 | 1.6% | 1.6% |
+| body-shapes | 6 Dec | 1 | 1.5% | - |
+| acting-learning-handover | 3 Dec | 1 | 1.3% | - |
+| kit-test-marks | 3 Dec | 1 | 1.2% | - |
+| acting-review-3-dec | 3 Dec | 1 | 1.1% | - |
+| Process breakdown and the shared cost record | 2 Dec | 1 | 1.1% | - |
+| r18-clipping-mend-part2 | 9 Dec | 1 | 0.7% | - |
+| r15 | 17 Dec | 1 | 0.6% | 0.6% |
+| plainwords-captions | 4 Dec | 1 | 0.6% | - |
+| r13-limits | 9 Dec | 1 | 0.4% | - |
+| tool-health-fix-17dec | 17 Dec | 1 | 0.0% | - |
 
-All process work: 379% of a week; 108% in the last 7 days.
+All process work: 649% of a week; 75% in the last 7 days.
 
 ### By account
 
@@ -478,7 +503,9 @@ A, B and C are Sam's three Claude accounts, in the order he began using them.
 
 | Account | Chats | Cost |
 | --- | --- | --- |
-| C | 1 | 1.1% |
-| not recorded | 480 | 833% |
+| A | 9 | 13% |
+| B | 18 | 45% |
+| C | 24 | 37% |
+| not recorded | 600 | 1028% |
 
 <!-- /NUMBERS -->
