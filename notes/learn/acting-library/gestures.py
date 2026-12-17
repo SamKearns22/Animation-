@@ -132,7 +132,7 @@ def clip(sp, name, out_dir, who='man'):
         for _ in range(hold):
             im.save(os.path.join(fr, f'{k:04d}.png'))
             k += 1
-    out = os.path.join(out_dir, tag + '.mp4')
+    out = os.path.join(out_dir, tag + '-practice.mp4')   # practice: never read as a finished film (17 Dec)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(fr, '%04d.png'),
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out], check=True)
     return out
@@ -161,4 +161,4 @@ if __name__ == '__main__':
     for p in paths:
         print(p)
     if len(paths) > 1:
-        print(join(paths, os.path.join(out_dir, 'gestures' + ('' if who == 'man' else '-' + who) + '.mp4')))
+        print(join(paths, os.path.join(out_dir, 'gestures' + ('' if who == 'man' else '-' + who) + '-practice.mp4')))

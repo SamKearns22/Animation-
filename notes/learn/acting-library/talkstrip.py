@@ -88,7 +88,7 @@ def clip(sp, name, mood, talks, out_dir):
         for _ in range(hold):
             im.save(os.path.join(fr, f'{k:04d}.png'))
             k += 1
-    out = os.path.join(out_dir, name.replace(' ', '-') + '.mp4')
+    out = os.path.join(out_dir, name.replace(' ', '-') + '-practice.mp4')   # practice: never read as a finished film (17 Dec)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(GS.FPS), '-i',
                     os.path.join(fr, '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', out],
                    check=True)
@@ -104,4 +104,4 @@ if __name__ == '__main__':
     for p in paths:
         print(p)
     if len(paths) > 1:
-        print(GS.join(paths, os.path.join(out_dir, 'talking-strip.mp4')))
+        print(GS.join(paths, os.path.join(out_dir, 'talking-strip-practice.mp4')))
