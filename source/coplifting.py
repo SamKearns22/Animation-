@@ -21,6 +21,7 @@ MAP
 import math
 import numpy as np
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -761,28 +762,37 @@ def robber_leaving(sp, t, st, yaw, w=None):
 
 # ---- the script on stand-in times (about 2.6 words a second, 0.45 s between lines; Sam's takes replace them).
 # who: c1 officer 1, c2 officer 2, m the manager. Words exactly as Sam's brief (notes' checklist rows 17-48).
+# Sam's takes, 17 Dec (sounds/coplifting/NAME.m4a): who, the words as Sam said them (speech-to-text heard), the take.
+# Two lines differ from the brief: C1_1 has no "uh" and asks it; C1_8 says "we want you to know that we think it".
 _SCRIPT = [
-    ('c1', 'Hey, we heard there was, uh, shoplifting.'), ('m', 'Four hours ago.'),
-    ('c2', "That's…nuts."), ('c1', 'Tell us about it.'), ('m', "It's the usual guy."),
-    ('c1', 'What guy?'), ('c2', 'Yeah, what guy?'), ('m', 'The one I call you about every day.'),
+    ('c1', 'Hey, we heard there was a shoplifting?', 'C1_1'), ('m', 'Four hours ago.', 'M_1'),
+    ('c2', "That's nuts.", 'C2_1'), ('c1', 'Tell us about it.', 'C1_2'), ('m', "It's the usual guy.", 'M_2'),
+    ('c1', 'What guy?', 'C1_3'), ('c2', 'Yeah, what guy?', 'C2_3'), ('m', 'The one I call you about every day.', 'M_3'),
     # Sam, 8 Dec ("The joke lands too late"): from "Every day?" to "Every day for months." cut; kept whole, with their
     # acting, in reserve/coplifting (README.md there says how to put a scene back)
-    ('m', "Oh look, he's back."),
-    ('c2', 'You got any, like, CCTV of this guy?'), ('m', 'Yeah. Send it to you daily.'),
-    ('c1', 'Damn, you should, like, show that to someone.'), ('c2', 'Could help.'), ('c1', 'Help someone find him.'),
-    ('c2', 'Someone should definitely stop this guy.'), ('m', "He's literally right there."),
-    ('c1', 'Like, right behind us?'), ('c2', "That's crazy."), ('c1', 'So crazy.'),
-    ('c2', 'God, it is a scourge, you know. An absolute scourge.'),
-    ('c1', 'We hate that this is happening to you and we think it…totally sucks.'),
-    ('c2', 'Big sucks.'),
+    ('m', "Oh look, he's back.", 'M_4'),
+    ('c2', 'You got any, like, CCTV of this guy?', 'C2_4'), ('m', 'Yeah. Send it to you daily.', 'M_5'),
+    ('c1', 'Damn, you should, like, show that to someone.', 'C1_4'), ('c2', 'Could help.', 'C2_5'),
+    ('c1', 'Help someone find him.', 'C1_5'),
+    ('c2', 'Someone should definitely stop this guy.', 'C2_6'), ('m', "He's literally right there.", 'M_6'),
+    ('c1', 'Like, right behind us?', 'C1_6'), ('c2', "That's crazy.", 'C2_7'), ('c1', 'So crazy.', 'C1_7'),
+    ('c2', 'God, it is a scourge, you know. An absolute scourge.', 'C2_8'),
+    ('c1', 'We hate that this is happening to you and we want you to know that we think it totally sucks.', 'C1_8'),
+    ('c2', 'Big sucks.', 'C2_9'),
 ]
 ROWS = list(range(17, 25)) + list(range(35, 49))   # each line's brief row (rows 25-34 in reserve since 8 Dec)
-LINES, _t = [], 0.6
-for _w, _x in _SCRIPT:
-    _d = max(0.8, len(_x.split()) / 2.6)
-    LINES.append(dict(who=_w, text=_x, start=round(_t, 2), end=round(_t + _d, 2)))
-    _t += _d + 0.45
-DUR = round(_t + 1.2, 2)
+SOUNDS = os.path.join(os.path.dirname(HERE), 'sounds', 'coplifting')
+import takes as _TK            # noqa: E402
+try:
+    LINES = _TK.timed_lines(SOUNDS, [(str(i),) + ln for i, ln in enumerate(_SCRIPT)], {'0': 0.6}, draft_wps=2.6)
+except Exception as _e:        # no sound tools: the stand-in clock, so a drawing still draws
+    print(f'coplifting: takes not read ({_e}); stand-in clock', file=sys.stderr)
+    LINES = _TK.timed_lines(SOUNDS, [(str(i),) + ln[:2] + (None,) for i, ln in enumerate(_SCRIPT)], {'0': 0.6})
+import audiokit as _AK         # noqa: E402
+for _ln in LINES:              # the talking stretches and length the subtitles time by
+    _ln['_dur'] = _ln['end'] - _ln['start']
+    _ln['_stretches'] = _AK.pauses(_ln['_voice'], 0.18) if _ln.get('_voice') is not None else [(0.0, _ln['_dur'])]
+DUR = round(LINES[-1]['end'] + 1.2, 2)
 # the 19 shots (notes' shot table): a cut every time the other side of the counter speaks; side B (the officers) on
 # the officers' lines, side A (the manager) on hers. Shot n starts 0.2 s before its first line.
 SHOT_VIEW = {}
@@ -897,20 +907,21 @@ def act_of(t):
 def word_at(n, words, k=1):
     """When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
     their length, as the lips are; Sam's takes replace this."""
-    ln = LINES[n - 1]
-    ws, want = ln['text'].replace('…', ' ').split(), [w.strip('.,?!').lower() for w in words.split()]
-    lens = [len(w) + 1 for w in ws]
+    ln = LINES[n - 1]                      # Sam's takes: the heard time of each word
+    ws = [(w0, re.sub(r"[^a-z']", '', w.lower())) for w0, _, w in ln['words']]
+    want = [re.sub(r"[^a-z']", '', w.lower()) for w in words.replace('…', ' ').split()]
     seen = 0
     for i in range(len(ws)):
-        if [w.strip('.,?!').lower() for w in ws[i:i + len(want)]] == want:
+        if [x for _, x in ws[i:i + len(want)]] == want:
             seen += 1
             if seen == k:
-                return ln['start'] + (ln['end'] - ln['start']) * sum(lens[:i]) / float(sum(lens))
+                return ws[i][0]
     raise KeyError(f'line {n} has no {words!r}')
 
 
-TRACK = {w: sorted((ln['start'] + a, ln['start'] + b, sh) for ln in LINES if ln['who'] == c
-                   for a, b, sh in mouths.track(ln['text'], [(0.0, ln['end'] - ln['start'])]))
+import words as _WD            # noqa: E402
+TRACK = {w: sorted((a, b, sh) for ln in LINES if ln['who'] == c
+                   for a, b, sh in _WD.track([(x, y, wd) for x, y, wd in ln['words']]))
          for c, w in WHO.items()}
 # Rule 74: each speaker's head tilts and nods on their own lines (headlife), from the STAND-IN syllables until Sam's
 # takes give the loudness (as patriots5.head_life); laid on the head by views (sp['head_life'], face_sp), on top of
@@ -1013,6 +1024,20 @@ def caption_at(t):
     return SUB.caption_at(LINES, t, PIECE_FIX)
 
 
+def soundtrack(stems=False):
+    import audiokit as AK
+    n = int(DUR * AK.SR) + 1
+    voice = np.zeros(n)
+    for ln in LINES:
+        if ln['_voice'] is None:
+            continue
+        i = int(ln['start'] * AK.SR)
+        seg = ln['_voice'][:max(0, n - i)]
+        voice[i:i + len(seg)] += seg
+    mix, g = AK.master(voice, n)
+    return mix
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['stills']:
         stills(sys.argv[2])
@@ -1023,7 +1048,7 @@ if __name__ == '__main__':
         small = '--small' in a
         E.render(FILM, a[1], size=(540, 960) if small else (1080, 1920), ss=1 if small else 2, fps=12, dur=DUR,
                  picture=picture, overlay=lambda img, t: img, shot_of=shot_of,
-                 sound=lambda: np.zeros(int(DUR * AK.SR) + 1), write_wav=AK.write_wav,
+                 sound=soundtrack, write_wav=AK.write_wav,
                  set_ss=lambda v: setattr(_setup()['B'], 'SS', v), crf=26 if small else 20, reuse='--reuse' in a,
                  redo=tuple(a[a.index('--redo') + 1].split(',')) if '--redo' in a else (),
                  span=(float(a[a.index('--span') + 1]), float(a[a.index('--span') + 2])) if '--span' in a else None,
