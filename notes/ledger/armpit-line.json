@@ -1,0 +1,246 @@
+{
+ "film": "armpit-line",
+ "estimate": null,
+ "chats": [
+  {
+   "date": "2026-12-17",
+   "chat": "v4NPy8kN",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "sid": "session_01J1JB7YMYQJD8aCv4NPy8kN",
+   "src": "app",
+   "usd": 14.27,
+   "cost": 3.9,
+   "stage": "process",
+   "account": "B",
+   "model": "opus",
+   "steps": 162,
+   "hist_k": 301,
+   "kinds": {
+    "tool search": 20.2,
+    "page.py": 0.2,
+    "renders": 1.7,
+    "pictures": 8.2,
+    "edit results": 0.4,
+    "tool lookups": 0.4,
+    "app tools (chats, files sent)": 0.3,
+    "small shell commands (listing, moving, copying)": 0.2,
+    "reading kit code": 1.3,
+    "running checks and tools": 2.5,
+    "helper results": 0.2,
+    "reading files outside the project (scratch, logs)": 0.1,
+    "Claude's words (thinking and writing)": 29.2,
+    "messages and reminders": 26.7,
+    "start-up reading": 8.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 89,
+    "whole-file .py read": 0,
+    "page.py": 2,
+    "routine": 0,
+    "renders": 5,
+    "pictures": 46,
+    "other": 27
+   },
+   "split": {
+    "usd": 11.9194,
+    "total": 11.9194,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 35.6,
+     "new writes": 33.3,
+     "Claude's words": 21.2,
+     "start-up floor": 9.9
+    },
+    "origins": {
+     "Claude's words": 34.9,
+     "messages and reminders": 32.0,
+     "result: pictures": 12.6,
+     "start-up floor": 9.9,
+     "result: tool search": 9.7,
+     "result: other": 0.4,
+     "Claude's edits": 0.2,
+     "result: page.py": 0.2
+    },
+    "named": {
+     "the app's notices and reminders": 28.0,
+     "thinking": 15.7,
+     "looking at pictures": 12.6,
+     "writing code": 12.4,
+     "start-up reading (rules, tools, first files)": 9.9,
+     "commands": 5.3,
+     "reading kit code": 4.9,
+     "reading notes": 3.2,
+     "our hooks (start-up, checks after each step)": 3.0,
+     "messages to Sam": 0.9,
+     "background-job notices": 0.9,
+     "renders": 0.7,
+     "writing notes": 0.6,
+     "start-up and handover tools": 0.5,
+     "running checks and tools": 0.4,
+     "tool lookups": 0.2,
+     "helper and chat prompts": 0.1,
+     "app tools (chats, files sent)": 0.1,
+     "helper results": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 86,
+    "work_pct": 1.2,
+    "reads": [
+     [
+      "source/limbs.py",
+      7.2,
+      0.22
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today2.jpg",
+      3.4,
+      0.0918
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today3.jpg",
+      3.4,
+      0.0885
+     ],
+     [
+      "notes/proposals/armpit-test.jpg",
+      1.6,
+      0.0491
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today1.jpg",
+      1.6,
+      0.0451
+     ],
+     [
+      "notes/proposals/body-shapes/trial/sheet.py",
+      1.4,
+      0.0419
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today6.jpg",
+      1.8,
+      0.0416
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today4.jpg",
+      1.6,
+      0.0399
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/today5.jpg",
+      1.6,
+      0.0387
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/try2a.jpg",
+      1.8,
+      0.0365
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/try2b.jpg",
+      1.8,
+      0.0359
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/try1.jpg",
+      1.6,
+      0.035
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/try2.jpg",
+      1.6,
+      0.0338
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/r1_wp3.jpg",
+      1.8,
+      0.0331
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/b45.jpg",
+      1.8,
+      0.0321
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/bump2.jpg",
+      1.8,
+      0.0311
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/r1_p1-men.jpg",
+      1.6,
+      0.0309
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/bump3.jpg",
+      1.8,
+      0.0299
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/bump4.jpg",
+      1.8,
+      0.0289
+     ],
+     [
+      "source/onepart.py",
+      1.2,
+      0.0266
+     ],
+     [
+      "source/people.py",
+      1.2,
+      0.0264
+     ],
+     [
+      "source/propose.py",
+      1.1,
+      0.0216
+     ],
+     [
+      "source/posegallery.py",
+      0.7,
+      0.0208
+     ],
+     [
+      "source/phonelook_draw.py",
+      0.7,
+      0.0208
+     ],
+     [
+      "source/views_d.py",
+      0.5,
+      0.0122
+     ],
+     [
+      "source/kittests_drawing.py",
+      0.5,
+      0.0122
+     ],
+     [
+      "source/views.py",
+      0.4,
+      0.01
+     ],
+     [
+      "/tmp/claude-0/s/294783363044/scratchpad/arm/look.py",
+      0.3,
+      0.007
+     ],
+     [
+      "source/kittests.py",
+      0.3,
+      0.0051
+     ]
+    ],
+    "base_pct": 10.9
+   }
+  }
+ ],
+ "checks": {}
+}
