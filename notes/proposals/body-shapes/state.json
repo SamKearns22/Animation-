@@ -1,7 +1,13 @@
 {
- "packed": 1796512986.621872,
+ "packed": 1797494635.373851,
  "problem": "1ee8cc3eabf8b9e5",
  "chat": "bcf1bbe6d0a62122",
  "prompts": "090ab72bc435bcb1",
- "shape": 2
+ "shape": 2,
+ "key": {
+  "V1": "helper A",
+  "V2": "chat",
+  "V3": "helper B"
+ },
+ "judged": 1797495237.747348
 }
