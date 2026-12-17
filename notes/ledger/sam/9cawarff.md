@@ -11,3 +11,6 @@ Claude, I don't put you on Opus to deliver shit looking images. If I wanted a So
 ### 2026-12-17T11:15:07
 Phenomenal work. This was way more what I was hoping for originally.
 
+### 2026-12-17T11:15:55
+Please codify that into rule and add this tie into our shared kits.
+
