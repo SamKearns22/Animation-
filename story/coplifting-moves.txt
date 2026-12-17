@@ -7,10 +7,10 @@
 # The employee's work loop and the robber's grabbing get their own blocks next (rehearsal clip first, rule 8).
 
 
-## r17: officer1, line 1, lands on "uh"
+## r17: officer1, line 1, lands on "shoplifting"
 row: 17 "Hey, we heard there was, uh, shoplifting." | curious slight
 face: curious slight
-body: tilt 1.5 from "uh" -0.1 to "uh" +0.6, rise 0.25, fall 0.3
+body: tilt 1.5 from "shoplifting" -0.1 to "shoplifting" +0.6, rise 0.25, fall 0.3
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8
