@@ -38,3 +38,6 @@ Next, in order: fix the drop aim (a, b above) -> python3 notes/learn/vetoed-prop
 ### 2026-12-17T13:04:20
 Hello, can I just check? Are they failing because it clips into his head, or are they failing because of it goes near his head? Because that doesn't seem like a problem.
 
+### 2026-12-17T13:05:32
+Yes, absolutely. It's not a problem if an item goes across the face or the hair while he's swinging an axe. And I've never implied that that's a problem. In fact, it makes sense when somebody is making that particular movement.
+
