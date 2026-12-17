@@ -16,3 +16,6 @@ You can take references, you don't need me, that's a lie
 
 From an earlier note on the film: I think it is funnier if the flames continue to spread after it burns up the bill.
 
+### 2026-12-17T14:57:53
+Y shrink it
+
