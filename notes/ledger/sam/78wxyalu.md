@@ -11,3 +11,8 @@ The decision to make the props 1.5 times their usual size, I'm not sure where th
 
 You can take references, you don't need me, that's a lie
 
+### 2026-12-17T14:43:57
+@"/root/.claude/uploads/a3103ef5-cb41-55c8-bd32-b76fdbfb67ae/6c81d069-freesound_community-match-box-match-strike-and-lighting-a-match-71327.mp3" @"/root/.claude/uploads/a3103ef5-cb41-55c8-bd32-b76fdbfb67ae/74c3d25a-mrfriends-pistol-shot-233473_2.mp3" @"/root/.claude/uploads/a3103ef5-cb41-55c8-bd32-b76fdbfb67ae/fdc6c9e5-freesound_community-fire-25697.mp3" @"/root/.claude/uploads/a3103ef5-cb41-55c8-bd32-b76fdbfb67ae/e8585d97-nematoki-chopping-wooden-branches-with-axe-401202.mp3" @"/root/.claude/uploads/a3103ef5-cb41-55c8-bd32-b76fdbfb67ae/d9d4d4fb-soul_serenity_sounds-coffee-pouring-243569.mp3" Sound effects: axe chop, match strike and ignite, liquid pouring, pistol shot, flames cracking.
+
+From an earlier note on the film: I think it is funnier if the flames continue to spread after it burns up the bill.
+
