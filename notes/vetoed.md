@@ -205,3 +205,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 
 ## Lessons (18 Dec, kitfilm.py lessons vetoed)
 Posted (Sam, 17 Dec). Lessons not yet acted on: notes/vetoed-lessons.md (8, sent to Sam). End-of-film kit tests: 36 red, named in notes/vetoed-end-reds.md (9 are this container's).
+
+| not kit | vetoed_sound.py | this film's own sound mix: Sam's sound effects placed on Vetoed's beats (pour flow, shots, fire) |
