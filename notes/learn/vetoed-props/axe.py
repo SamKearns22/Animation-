@@ -405,6 +405,17 @@ def figure_check(j, x, z, t=0.0):
                 shadow_alpha=0)
 
 
+CARRY_HEAD_MAX = 1.15    # m: the axe head's top while he walks it in: below his chest (Sam, 17 Dec, axe chat 5: "the first
+#                          thing that the axe does is go through his own neck": carried at 0.65 of the down swing the
+#                          blade sat at his throat; only the head and hair were tested, never the neck)
+
+
+def carry_high(st):
+    """The carried axe's head above his chest (at his neck or face while he walks): a carry fault."""
+    parts, _, _ = axe_geom(np.asarray(st['butt'], float), st['u'], st['b'])
+    return max(float(p[1]) for poly in parts['head'] for p in poly) > CARRY_HEAD_MAX
+
+
 def drawing_refused(st):
     """The kit's figure guard on this state, on or off screen: its refusal, or ''."""
     import figure as F
@@ -1169,14 +1180,16 @@ def _plan_rest(z, top, via, bite, vb, vt, log):
     import json
     pl = Plan(top, top, via, bite)
     carry_s = None
-    for s in (0.45, 0.35, 0.32, 0.3, 0.4, 0.25, 0.2, 0.65, 0.75, 0.85):   # 0.32: chat 4, the only clean walk                     # held so while he walks in, at every step
+    for s in (0.85, 0.75, 0.95, 0.65, 0.45, 0.35, 0.32, 0.3, 0.4, 0.25, 0.2):   # chat 5: held low first   # 0.32: chat 4, the only clean walk                     # held so while he walks in, at every step
         st = keyed(pl.down, s)
         bad = 0
         for t in np.arange(WALK[0], WALK[1], 1.0 / 24):
             u = (t - WALK[0]) / (WALK[1] - WALK[0])
             x = X_OFF + (X_MARK - X_OFF) * ease(u)
             w = dict(st, x=x, walk=u < 0.97, t=t, butt=np.asarray(st['butt'], float) + (x - X_MARK, 0.0, 0.0))
-            if judge_state(w, seen_min=0.0, draw=False)[0] != 'ok' and in_frame(w):
+            if carry_high(w) and in_frame(w):
+                bad += 1
+            elif judge_state(w, seen_min=0.0, draw=False)[0] != 'ok' and in_frame(w):
                 bad += 1
             elif drawing_refused(w):       # chat 5: the kit refuses a bad arm even off screen (the film stops)
                 bad += 1
