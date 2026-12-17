@@ -65,7 +65,7 @@ CAST = dict(people.install(people.load(NAME)), trump=MC.TRUMP)
 # slice alone): written "two" until Sam says otherwise.
 LINES = [
     dict(n=1, audio='vetoed-mr-president', who='aide',
-         text='Mr. President, I have the Epstein Files Transparency Act two here for you to sign into law.',
+         text='Mr. President, I have the Epstein Files Transparency Act Two here for you to sign into law.',
          take=(0.0, 6.87)),
     dict(n=3, audio='vetoed-vetoed', who='trump', text='Vetoed. I vetoed it.', take=(0.0, 4.95)),
 ]
@@ -162,7 +162,7 @@ HEAD_LIFE = {'aide': _LineHead(L[1]),
 HEARD = {
     'aide': [(0.98, 1.2, 'Mr.'), (1.2, 1.58, 'President,'), (2.26, 2.32, 'I'), (2.32, 2.46, 'have'), (2.46, 2.58, 'the'),
              (2.58, 2.98, 'Epstein'), (2.98, 3.42, 'Files'), (3.42, 3.98, 'Transparency'), (3.98, 4.42, 'Act'),
-             (4.6, 4.8, 'two'), (4.8, 5.12, 'here'), (5.12, 5.34, 'for'), (5.34, 5.46, 'you'), (5.46, 5.58, 'to'),
+             (4.6, 4.8, 'Two'), (4.8, 5.12, 'here'), (5.12, 5.34, 'for'), (5.34, 5.46, 'you'), (5.46, 5.58, 'to'),
              (5.58, 5.84, 'sign'), (5.84, 6.12, 'into'), (6.12, 6.45, 'law.')],
     'trump': [(1.15, 1.68, 'Vetoed.'), (3.2, 3.32, 'I'), (3.32, 3.62, 'vetoed'), (3.62, 3.86, 'it.')]}
 DUR = L[3]['end'] + 1.2                           # held on the deadpan; then the CranbriJoos sign-off (finish.py)
