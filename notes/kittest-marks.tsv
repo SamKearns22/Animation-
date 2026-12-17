@@ -35,3 +35,7 @@
 2026-12-17T08:06+00:00	check_cards_cover_every_check	known	check audit (other work)	2026-12-24	01J1JB7Wb1iBEsjk83twUQjG	red before R15's change (same on the main line, 17 Dec): a hook has no promise in watcher.PROMISES; not R15's
 2026-12-17T09:43+00:00	rule_proofs_gate	known	rule proofs (other work)	2026-12-24	01U3pKQyhxSapdkLP6guLgc4	Sam's 10 Dec Speaking-to-Sam rule in CLAUDE.md has no rule_proofs.json entry; found by tool-health-fix 17 Dec, not caused by it
 2026-12-17T10:06+00:00	catalogue_rows_before_build_ends	known	Vetoed practice chat	2026-12-24	01U3pKQyhxSapdkLP6guLgc4	its 3 rows name notes/learn/vetoed-props/practice.py before that file is pushed
+2026-12-17T16:08+00:00	camera_measured_on_background	known	other work	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	fails the same on the kit before the 17 Dec complex-move fixes (checked side by side): name np not defined
+2026-12-17T16:08+00:00	named_lines_shared_inputs_milburn	known	other work	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	fails the same on the kit before the 17 Dec complex-move fixes (checked side by side)
+2026-12-17T16:08+00:00	neck_flows_into_torso	known	container setup	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	this machine has no soundfile library; not a kit fault
+2026-12-17T16:08+00:00	borrowed_head_hung	known	container setup	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	this machine has no soundfile library; not a kit fault
