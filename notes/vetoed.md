@@ -4,15 +4,15 @@ Title: Vetoed. Satire-style film (guides/satire.md), built from `source/satire_t
 Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 102 (moves by numbers), 38 (Trump face-on only until his turned head is built), 89 (props critiqued alone)
-- **Done:** plan (17 Dec); build chat 2 (17 Dec): source/vetoed.py (blocking only: marks, timeline, both cameras); shot board sent and recorded (animations/vetoed/shot-board.jpg + beats-board.jpg).
-- **Spent against the estimate (rules 24 and 44):** plan 1.0, board: see ledger (`ledger.py stage vetoed board` ran via sent --board).
-- **Next:** on Sam's Y to the board: moves chat (Opus, high): props in from the side chat (notes/learn/vetoed-props/); moves by numbers (rule 102): the aide's walk-in with the held paper and the lay-down from MARKS['aide_lay'], Trump's stand, pistol from the jacket (prepper_cast.glock), 4 shots, reel; seated forearms on the desk (huangderful_s4 trump_joints + trump_arms_item, copied: its import turns on Christmas); then the axe, pour, match; exits left wait for Sam's answer on Trump's turned views.
-- **Needs Sam:** Y to the board; Y to leaving out the two chairs before the desk; Y on the aide; Y to building Trump's turned views.
-- **Read:** guides/job-packs.md "Build"; guides/satire.md Movement, One set one plan; source/vetoed.py MAP.
-- **Lost / Added:** Lost (asked): the two wooden chairs before the desk. Added: a small flag pin on the aide's lapel (not drawn yet).
+- **Rules that bite next:** 30 (a note seen twice: the tie), 11 (board answers before moves), 102 (moves by numbers)
+- **Done:** plan, beat sheet agreed, the aide drawn; board sent by chat 2; tie made real width (note 1) but Sam found it not good (note 2): knot a flat block, tip over a white triangle, no collar in the front view.
+- **Spent against the estimate (rules 24 and 44):** plan done; board done (chat 2); see ledger.
+- **Next:** Opus, high: note 2's fix ONLY after Sam's Y (asked): a small tapering knot with the blade widening out of it, the tip running down behind the jacket button, a shirt collar round the neck with two points over the knot (front view: body.plain_torso; turned: views_c), for tailoring tie_w people only. Put it beside a real shirt-and-tie photo at full size and fix every difference before sending (Sam, 17 Dec). Then the kit tests touching the edit (`kittests.py --changed --jobs 4`, run in the background: about 12 min, the last run hung and was stopped), then push to the main line.
+- **Needs Sam:** Y to note 2's fix; chat 2's board questions (the board, the two chairs before the desk).
+- **Read:** guides/job-packs.md "Build"; this file's notes 1-2 and Decisions.
+- **Lost / Added:** Added: a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
-- **For Claude:** vetoed.py: T (timeline estimates, no takes yet), MARKS, CAMS['desk'] = ((0.45,1.35,-2.0),(0.45,1.25,3.0),1650), WALK 0.7 m/s (faster and he reaches the lens before the cut); B.SS and body.SS both 1 for stills (people draw at body.SS). People: people.install(people.load('vetoed')) (load alone gives the retired stand-in head). Fire: MV.flames on the desk top (placeholder until fxsprites).
+- **For Claude:** the tie code (tailoring 'tie_w', 'v_wide' in people.TAILORING; body.plain_torso; views_c._torso_cloth; kittest tie_real_width) is on branch claude/admiring-fermi-cv5dgr ONLY, not the main line: merge it first. Practice props chat: rejected by Sam (axe through Trump), a new chat of his own carries it (notes/learn/vetoed-props/handover.md). Trump faces us throughout, walking in and out front-facing (Sam).
 
 ## Plan extras (rules 24-26, 54, 55)
 
