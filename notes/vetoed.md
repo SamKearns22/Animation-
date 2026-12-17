@@ -16,6 +16,7 @@ Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 - **NEXT (17 Dec, Sam):** final render chat: read notes/vetoed-handover-final.md (the 2 s longer stare and floor fire built, not yet looked at; Hook Text set; final steps).
 - **Sam's Y (18 Dec, pour-and-match chat 3):** the pour and match (animations/vetoed/pour-and-match.mp4, the new bottle) goes into the animatic as it is.
 - **Needs Sam:** Y to board 2. (Tie and collar, note 2: Sam, 17 Dec: "Phenomenal work. This was way more what I was hoping for originally." Done; pocket welt and button kept.)
+- **Complex-move fixes (process job, 17 Dec):** the axe's 10 faults now held by the shared kit (rule 102 (a)-(f); notes/learn/process/complex-move-fixes.md). For Vetoed: seated/rising Trump now gets his true distance (cover.at), the whole axe is recorded at its depth; axe, pour and pistol clips rechecked: no new fault lines. Any NEW move here: moveplan.record needs span, judged poses, held keys and a clean every-frame gate, or the clip will not send.
 - **Read:** source/vetoed.py MAP; guides/satire.md Movement.
 - **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.

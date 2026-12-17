@@ -95,8 +95,8 @@ class Placed:
         self.fx, self.fy, self.sr, self.yaw, self.sway, self.k, self.ox, self.oy = fx, fy, sr, yaw, sway, k, ox, oy
         self.lean, self.bob, self.pts, self.name = lean, bob, pts, name
         self.ny = fy - 928 * sr + bob * sr                    # the neck base on the tile (held3d.body_point's Yn)
-        deg, mir = V.snap(yaw)                                # facing left: the drawing is mirrored (views.person draws
-        self.mir = -1.0 if mir and deg not in (0, 180) else 1.0   # it through a flipped frame, but returns the points
+        deg, mir = V.drawn_snap(yaw)                          # facing left: the drawing is mirrored (views.person draws
+        self.mir = -1.0 if mir else 1.0                           # it through a flipped frame, but returns the points
         # unflipped: Coplifting chat 9, the robber facing left: his hand drew ON the product, the check read it as 10
         # hand widths off). Front and back views are never mirrored (chat 8).
 

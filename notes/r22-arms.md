@@ -92,3 +92,24 @@ then to helpers and a judge, before Sam had seen a picture of what was built. Do
    present from the shoulder's top side on, no ink across the arm's top, no hump on the far shoulder turned.
 5. Redraw the two pages with the kit (not the trial) and check they match; send to Sam; ask for his Y on new films.
 Cost so far: chat 1 about 1.9% of a week (learning + trial).
+
+## Chat 2 of R22 (17 Dec, session_01GznaAVPM2mQ2jghWyoVLQo, Opus high): BUILT into the kit, waiting on Sam's Y
+- Built behind one new-film switch: people.BEFORE_ARM_R22 (every film with a cast today: BEFORE_REAL_TIE + vetoed),
+  'arm_r22' in people.NEW_FILM_KEYS; people.load and crowd_person set arm_w = limbs.r22_arm_w(sp) (the trial's
+  target_w). limbs: R22 / YAW set by one_line(sp, yaw); _r22_widths (FRONT / SIDE blend by view, from behind the
+  back's top R22_BACK_TOP, the far arm = drawn before its body (BODY not yet handed), side-on raise R22_UP_SIDE);
+  _one_line keeps the fill whole under R22; r22_armpit() blends ARMPIT by view. Wrist slimming and a muscular
+  swell still multiply on top.
+- Removed: ARMHOLE, ARMPIT_HIGH, CAP, SEAMS, side_on, _armhole, SLIVER_PROUD and its switch, people.ARMHOLE_ON /
+  BEFORE_ARMHOLE, kittest armpit_line_starts_high.
+- Checked: the kit draws the trial's 30 pictures (five people, six views) to the dot (0 dots apart); today's drawing
+  unchanged in all 30 (0 dots against the code before this chat). Pages redrawn by the kit:
+  notes/proposals/r22/kit/p1-whole.jpg, p2-close.jpg (identical to the trial pages). Sent to Sam.
+- Kittest r22_arm_proportions (kittests_drawing): sleeves painted red, man (suit) and woman (polo), 0/45/90/180:
+  widths within 10% of the trial (R22_TARGETS), side-on top above the joint, no ink across a near arm's top, no
+  far-shoulder hump; catches today's arm, a seam over the top (231 dots) and a far hump (192 dots).
+- Kit tests reaching the changed code (--changed, 149 run): 9 red, every one the same on the code before this chat
+  (named_lines_shared_inputs_milburn, people_from_a_description, hair_fits_photos, old_sides_only_for_finished_films,
+  shoulder_cap_seen, huw_closed_mouth_level, disgraced_animatic3_beats; borrowed_head_hung, neck_flows_into_torso,
+  arm_round_shoulders_rests_on_top, far_collar_wing_turned crash only on 'soundfile' missing in this container).
+- Asked Sam: Q1 Y/N the new arm for new films. On N: the switch is one line (drop 'arm_r22' from NEW_FILM_KEYS).

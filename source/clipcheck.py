@@ -197,8 +197,75 @@ def _box_dist(pts, lo, hi):
     return np.linalg.norm(d, axis=1)
 
 
+def depth_in(pts, s):
+    """How deep each point (N x 3, metres) lies INSIDE solid s (> 0 inside, <= 0 outside): a box by its nearest face,
+    a capsule or card by its radius less the distance to its middle."""
+    pts = np.atleast_2d(np.asarray(pts, float))
+    if s.kind == 'box':
+        lo, hi = np.minimum(s.a, s.b), np.maximum(s.a, s.b)
+        inner = np.minimum(pts - lo, hi - pts).min(1)
+        return np.where(inner > 0, inner, -_box_dist(pts, lo, hi))
+    if s.kind == 'card':
+        return s.r - _card_dist(pts, s)
+    d = s.b - s.a
+    dd = d @ d
+    u = np.clip(((pts - s.a) @ d) / dd, 0, 1) if dd > 1e-12 else np.zeros(len(pts))
+    return s.r - np.linalg.norm(pts - (s.a + u[:, None] * d), axis=1)
+
+
+def _sample(s):
+    """Points through a solid's middle (its axis, sheet or box grid) for the DEEP test."""
+    if s.kind == 'card':
+        return _card_grid(s, 9)
+    if s.kind == 'box':
+        lo, hi = np.minimum(s.a, s.b), np.maximum(s.a, s.b)
+        g = np.linspace(0, 1, 5)
+        return np.array([lo + (hi - lo) * (x, y, z) for x in g for y in g for z in g])
+    return _seg_pts(s)
+
+
+def deep(s1, s2):
+    """DEEP (Vetoed axe, 17 Dec, complex-move fault 3): how far the middle of one solid lies inside the other, plus
+    its own thickness. overlap() below measures how far the two must part along the thinnest way out, so a 2 cm blade
+    wholly inside a desk or a body read at most 2 cm (under TOUCH) and passed. 0 when neither middle is inside."""
+    best = 0.0
+    for a, b in ((s1, s2), (s2, s1)):
+        if a.kind == 'box' and b.kind == 'box':
+            continue                                  # two boxes: overlap() is already exact
+        d = float(depth_in(_sample(a), b).max())
+        if d > 0:
+            best = max(best, d + (a.r if a.kind != 'box' else 0.0))
+    return best
+
+
+def points_inside(points, solids, limit=TOUCH, skip=()):
+    """The shared DEEP test on a DRAWN shape (complex-move fault 3: the axe's solid was 2 cm bigger than its drawing at
+    the bite, so test the points the drawing is made of): {solid name: deepest metres} for every solid that any point
+    lies more than `limit` inside. skip: part-name starts left out (the fists round a haft)."""
+    pts = np.atleast_2d(np.asarray(points, float))
+    out = {}
+    for s in solids:
+        if skip and s.part.startswith(tuple(skip)):
+            continue
+        d = float(depth_in(pts, s).max()) if len(pts) else 0.0
+        if d > limit:
+            out[repr(s)] = max(out.get(repr(s), 0.0), d)
+    return out
+
+
+DEEP = [True]        # overlap() includes deep(): off only inside solid_faults for films finished before 17 Dec
+
+
 def overlap(s1, s2):
-    """How far two solids pass into each other (metres; <= 0 means apart, the gap between them)."""
+    """How far two solids pass into each other (metres; <= 0 means apart, the gap between them). A thin solid wholly
+    inside another reads its depth inside (deep()), not only its thickness (complex-move fault 3)."""
+    o = _overlap(s1, s2)
+    if DEEP[0] and 0 < o <= TOUCH + 0.04:
+        o = max(o, deep(s1, s2))
+    return o
+
+
+def _overlap(s1, s2):
     if s1.kind == 'card' or s2.kind == 'card':                # sampled: plenty for people-sized things
         if s1.kind != 'card':
             s1, s2 = s2, s1
@@ -363,6 +430,21 @@ def _shot(film, t):
 def solid_faults(film, times):
     """Pass-throughs: the first time each pair of owners overlaps (the parts and how deep)."""
     faults, seen = [], set()
+    keep, DEEP[0] = DEEP[0], not finished_before(film)
+    try:
+        return _solid_faults(film, times, faults, seen)
+    finally:
+        DEEP[0] = keep
+
+
+def finished_before(film):
+    """A film finished before the complex-move fixes (17 Dec): its checks keep their old measures (its look is
+    approved and locked); every other film gets the strict ones."""
+    import cover
+    return cover.finished_before(film)
+
+
+def _solid_faults(film, times, faults, seen):
     for t in times:
         sols = film.solids(t)
         for i in range(len(sols)):
