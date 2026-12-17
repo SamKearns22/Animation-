@@ -533,11 +533,14 @@ def trump_items(t, cm):
     from PIL import ImageFilter
     sp = trump_sp(t)
     how, (x, z) = trump_at(t)
-    if how == 'seated':
-        return [(x, z - 0.25, lambda im, c: MS.put_seated(im, c, sp, x, z, 180.0, t))]   # sorted at the seat's front
+    import cover                                     # his true distance, seated and rising too (complex-move fault
+    if how == 'seated':                              # 2: 9.6-10.2 s read his depth from his drawn size)
+        return [(x, z - 0.25, lambda im, c: (cover.at('trump', _lens_d(c, x, z)),
+                                             MS.put_seated(im, c, sp, x, z, 180.0, t))[1])]   # sorted at the seat's front
     if how == 'rising':
         j, _ = trump_pose(t, sp, False)
-        return [(x, z - 0.25, lambda im, c: MS.put(im, c, sp, x, z, 180.0, j, t))]
+        return [(x, z - 0.25, lambda im, c: (cover.at('trump', _lens_d(c, x, z)),
+                                             MS.put(im, c, sp, x, z, 180.0, j, t))[1])]
     st = MARKS['trump_stand']
     walking = math.dist((x, z), st) > 0.02
     j, fwd = trump_pose(t, sp, walking)

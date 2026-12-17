@@ -42,6 +42,7 @@ FLAT = {'papers', 'coaster', 'folder', 'table top', 'rug', 'mat', 'floor'}   # l
 REST = 0.15             # m: how far below a surface a hand resting on it reaches on screen (a cartoon hand is big)
 TORSO = 0.12            # m: a body's half depth
 HAND = 0.045            # m: a hand's radius (clipcheck's hand sphere)
+HELD_REACH = 0.12       # m: a flat held prop (a pistol, a paper) with no depth of its own reaches this far round its fist
 TEXT_KINDS = ('name card', 'sign board', 'notice', 'can')    # pieces with words on them (the readable check)
 
 
@@ -76,6 +77,37 @@ def new_film(r=None):
 
 def recording():
     return REC[0] is not None
+
+
+_FINISHED = []
+
+
+def finished_before(film):
+    """A film finished before the complex-move fixes (17 Dec; source/data/finished-before-1217.json, never added
+    to): its checks keep their old measures. Every other film is strict: an unrecorded held prop and a depth guessed
+    from drawn size on a film with 3D marks are COULD NOT TEST (complex-move fault 2)."""
+    if not _FINISHED:
+        import json
+        d = json.load(open(os.path.join(HERE, 'data', 'finished-before-1217.json')))
+        _FINISHED.append({n.replace('_', '-') for n in d['films'] + d['modules']})
+    name = film if isinstance(film, str) else getattr(film, 'FILM', None) or getattr(film, '__name__', '')
+    return str(name).replace('_', '-') in _FINISHED[0]
+
+
+def at(who, depth):
+    """The one-line way to give a person's TRUE distance from the lens (metres) for this frame, before drawing them
+    (complex-move fault 2: Trump's depth read from his drawn size was 4.2 m, truly 6.4 m, so every 'desk over trump'
+    line was a real blind spot called a false alarm). A film with 3D marks gives it for everyone not in a places view."""
+    r = REC[0]
+    if r is not None:
+        r.depths[who] = float(depth)
+
+
+def held_depth(draw, near, far=None):
+    """Marks a held prop's draw function with its depth from the lens (metres), so the picture check records it as
+    drawn (held3d.hold does this itself from the prop's points)."""
+    draw.depth = (float(near), float(near if far is None else far))
+    return draw
 
 
 @contextlib.contextmanager
@@ -362,6 +394,8 @@ def _tap(stage, img, **kw):
             lens = float(r.view['camera']['lens']) if r.view is not None else LENS   # read from their drawn size (a
             d, est = lens * mu / float(kw['s']), True          # level camera: pixels per metre = lens / depth)
             r.sized.add(who)
+            if getattr(r, 'strict', False) and getattr(r, 'marks3d', False):   # complex-move fault 2: a film with
+                r.blind.add(f'{who} (distance guessed from drawn size)')        # 3D marks knows the true distance
         r.person = dict(who=who, d=d, mu=mu, depth=kw['depth'], snap=img.copy(), snap0=img.copy(), arms=[], body=None)
         r.drawn.append(dict(who=who, d=d, est=est, s=kw.get('s'), yaw=kw.get('yaw'), x=kw.get('x'), y=kw.get('y'),
                             view=r.view['name'] if r.view is not None else None, box=None, k=1080.0 / img.size[0],
@@ -370,6 +404,9 @@ def _tap(stage, img, **kw):
             r.blind.add(who)
         return
     P = r.person
+    if stage in ('prop', 'prop_end'):
+        _held(r, stage, img, kw)
+        return
     if stage == 'head_end' and P is not None and r.drawn and r.drawn[-1]['who'] == P['who']:
         bb = ImageChops.difference(img.convert('RGB'), P['snap0'].convert('RGB')).getbbox()   # (RGBA: alpha only)
         k = r.drawn[-1]['k']
@@ -400,6 +437,38 @@ def _tap(stage, img, **kw):
         _add(img, _diff(P['snap'], img), name=f'{who} head', owner=who, rng=(d - 0.1, d + 0.1), flat=False,
              surface=None, bottom=None, on=None, text='', kind='person', face=P.get('face'))
         r.person = None
+
+
+def _held(r, stage, img, kw):
+    """A held prop (views_d draws it between his arms and his head): recorded at its own depth (draw.depth, which
+    held3d.hold sets from its points), or by a cover.thing inside its draw; on a strict film a flat prop in his hands
+    at his gripping wrists' real depth (the pose's, as his arms are), HELD_REACH round them. Otherwise, on a strict
+    film, COULD NOT TEST (complex-move fault 2: the axe was drawn by the film's own function, never recorded)."""
+    P = r.person
+    if r.mode != 'cover' or P is None:
+        return
+    if stage == 'prop':
+        P['prop_snap'], P['prop_n'] = img.copy(), len(r.items)
+        return
+    draw, snap = kw.get('draw'), P.pop('prop_snap', None)
+    n = P.pop('prop_n', len(r.items))
+    if snap is None:
+        return
+    dep = getattr(draw, 'depth', None)
+    name = getattr(draw, 'cover_name', None) or getattr(draw, '__name__', 'prop')
+    if dep is not None:                           # its own owner: judged against him like anything else (his head
+        _add(img, _diff(snap, img), name=f'{P["who"]} held {name}', owner=f'{P["who"]} held {name}',   # over it)
+             rng=tuple(dep), flat=False, surface=None, bottom=None, on=None, text='', kind='thing')
+    elif len(r.items) > n:
+        return                                    # the prop recorded itself (cover.thing in its draw)
+    elif getattr(r, 'strict', False) and kw.get('grip') and P.get('d') is not None and P.get('depth'):
+        ds = [P['d'] - P['depth']['wr' + sd] * P['mu'] for sd in kw['grip'] if 'wr' + sd in P['depth']]
+        if ds:                                    # a flat prop in his hands: at his gripping hands' real depth (the
+            _add(img, _diff(snap, img), name=f'{P["who"]} held {name}',      # pose's wrists), a hand's size round it
+                 owner=f'{P["who"]} held {name}', rng=(min(ds) - HELD_REACH, max(ds) + HELD_REACH), flat=False,
+                 surface=None, bottom=None, on=None, text='', kind='thing')
+    elif getattr(r, 'strict', False) and getattr(draw, 'held', False):
+        r.blind.add(f'{P["who"]}\'s held prop "{name}" (no depth: held3d.hold(points=...) or cover.held_depth)')
 
 
 _ORIG_ARM = [None]
@@ -758,7 +827,10 @@ def picture_fn(film):
 def record(film, t):
     """(records, frame as an array, blind people) for film time t."""
     pic = picture_fn(film)
-    begin('cover').film = getattr(film, 'FILM', film.__name__).replace('_', '-')
+    r0 = begin('cover')
+    r0.film = getattr(film, 'FILM', film.__name__).replace('_', '-')
+    r0.strict = not finished_before(film) and not finished_before(r0.film)
+    r0.marks3d = bool(getattr(film, 'MARKS', None) or getattr(film, 'CAMS', None))
     OPEN[0] = 0
     try:
         im = pic(t)
@@ -841,7 +913,9 @@ def cover_faults(film, times, pool=True):
         if not who:
             continue
         untested.append(f'clipcheck: COULD NOT TEST (shot {shot}): {", ".join(sorted(who))} drawn with no depth (no '
-                        f'places view lists them): draw them inside cover.person(img, who, depth) (cover.py)')
+                        f'places view lists them): give the true distance, one line before drawing: '
+                        f'cover.at(who, metres) (or cover.person(img, who, depth)); a held prop: held3d.hold(points=) '
+                        f'or cover.held_depth(draw, near, far)')
     return out, untested
 
 

@@ -529,7 +529,7 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     import limbs
     limbs.NEXT[0] += 1                            # a new drawing: his arms join only the body drawn now (rule 81)
     limbs.DRAW[0] = limbs.NEXT[0]
-    view_deg, mirror = snap(yaw)
+    view_deg, mirror = drawn_snap(yaw)             # (views.drawn_snap: the one rule every aiming tool shares)
     if view_deg in (0, 180):                      # front on and from behind the body is never mirrored: either side of
         mirror = False                            # 0 (or 180) degrees his right hand stays where it was (Islamocommunism
     #                                               note 9, Job G's flip test; the head still turns its own way)
@@ -744,7 +744,11 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
     if any(getattr(d, 'held', False) for d in j.get('props', [])) and not j.get('grip'):
         raise ValueError(f"{sp.get('name', 'someone')} holds a prop with no hand in front of it: set j['grip']")
     for draw in ([] if held_behind else [d for d in j.get('props', []) if d not in under]):
+        if TAP[0]:                                # cover.py: each held prop recorded at its own depth (complex-move
+            TAP[0]('prop', img)                   # fault 2: the axe was never recorded, so no check saw it)
         draw(p, j2)
+        if TAP[0]:
+            TAP[0]('prop_end', img, draw=draw, grip=set(j.get('grip') or ()))
     for sd in sorted(j.get('grip', ())):          # a hand gripping a held prop (a fan of cards) is in front of it:
         if not (held_behind and sd in behind):     # its fingers wrap the side we see (Sam, 19 Oct: Poker Mon)
             if sd in j.get('wrap', ()):            # a prop nearer us than his arm (a gun he stands behind): the arm
@@ -944,12 +948,41 @@ def _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, squash):
             lay.putalpha(Image.fromarray(a))
             img.alpha_composite(lay)
             j2['_drawn'].setdefault('over_head', []).append(sd)
+    _props_over_head(img, p, j, j2, sp, held_behind)
     for draw in j.get('face_props', []):
         draw(p, j2)
     if sp.get('one_line') and view in ('back', 'three_back'):   # last: after the arms, the neck's guard, the head
         for sd in 'LR':                                         # and any arm laid over it
             _shoulder_specks(img, p, j2, sd, sp)
     return j2
+
+
+def over_head(draw, j2=None):
+    """Is this held prop drawn again over the head? draw.over_head: True, or a function of the drawn pose (j2)
+    (held3d.hold sets it from the prop's points: any point over the head on screen and nearer the lens than its front,
+    none over it and behind)."""
+    o = getattr(draw, 'over_head', False)
+    return bool(o(j2) if callable(o) else o)
+
+
+def _props_over_head(img, p, j, j2, sp, held_behind=False):
+    """Complex-move fault 1 (Vetoed axe, 17 Dec, "through his own neck"): held props are drawn BEFORE the head, so a
+    blade 60 cm nearer the lens than his face was covered by his head and neck. A held prop marked over_head is drawn
+    again after the head, on its own layer, and the gripping hands again over it (hands stay over what they grip)."""
+    mine = [d for d in j.get('props', []) if getattr(d, 'held', False) and over_head(d, j2)]
+    if held_behind or not mine:
+        return
+    for draw in mine:
+        if TAP[0]:
+            TAP[0]('prop', img)
+        lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        draw(type(p)(lay, p.cam), j2)
+        img.alpha_composite(lay)
+        if TAP[0]:
+            TAP[0]('prop_end', img, draw=draw, grip=set(j.get('grip') or ()))
+    for sd in sorted(j.get('grip', ())):
+        hand(p, j2, sd, sp, j2.get('hand', {}).get(sd, 'fist'))
+    j2['_drawn']['props_over_head'] = len(mine)
 
 
 HEAD_DEEP = 1.0        # the head as a ball for the arm-by-depth rule: as deep as it is wide (hw); hh tall

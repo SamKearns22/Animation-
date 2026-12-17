@@ -113,7 +113,7 @@ def trump_axe(t, j, f, walking, T):
     butt = np.asarray(st['butt'], float) + (x - st.get('x', A.X_MARK), 0.0, z - st['z'])   # with him, if he is off it
     j = A.pose(dict(st, t=c, x=x, z=z, butt=butt))[0]         # chat 5: the very pose axe.py judged (its body, lean, bob
     j['props'] = []                                           # and fitted arms), with him where the film has him
-    parts, _, _ = A.axe_geom(butt, st['u'], st['b'])
+    parts, sol, _ = A.axe_geom(butt, st['u'], st['b'])
     cut = A.bite_now(c)
     centre = butt + PR.unit(st['u']) * 0.45
     wrap = math.dist(A.CAM.pos, centre) < math.dist(A.CAM.pos, (x, 1.35 * A.H / 1.75, z)) - 0.15
@@ -126,6 +126,10 @@ def trump_axe(t, j, f, walking, T):
                 V.arm(p, j2, sd, sp)
         _draw_axe_on(p.img, parts, cut)
     draw.held = True
+    import cover                                            # the whole axe (haft too) recorded at its true depth for
+    ds = [math.dist(A.CAM.pos, q) for q in A.axe_points(sol)]   # the picture check (complex-move fault 2: at 17.125 s
+    cover.held_depth(draw, min(ds), max(ds))                # the haft showed with the blade off frame, unrecorded)
+    draw.cover_name = 'axe'
     j['props'] = [draw]
     if wrap:
         j['wrap'] = {'L', 'R'}
