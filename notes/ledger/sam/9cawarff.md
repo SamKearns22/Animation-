@@ -14,3 +14,7 @@ Phenomenal work. This was way more what I was hoping for originally.
 ### 2026-12-17T11:15:55
 Please codify that into rule and add this tie into our shared kits.
 
+### 2026-12-17T11:16:52
+Make the rule positioning logical and well connected within our rule-set
+(handover log: not found in the chat record after 20 s; saved as Sam's)
+
