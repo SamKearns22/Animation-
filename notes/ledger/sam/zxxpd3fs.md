@@ -38,3 +38,6 @@ Why can essential checks be left off? Shouldn't these things always be on?
 ### 2026-12-17T22:09:37
 I think you need to take a look at the opt-in checks and list them, and propose better systems for them switching on or not.
 
+### 2026-12-17T22:11:52
+All of these checks should be built in a manner where I don't have to worry about them, they are accounted for from the moment a scene is planned and constructed.
+
