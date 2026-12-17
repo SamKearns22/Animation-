@@ -7417,5 +7417,116 @@
    "pct": 1.5,
    "done": null
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "moves",
+    "date": "2026-12-17",
+    "hunt": 1,
+    "faults": 12,
+    "cant_tell": 2,
+    "open": [
+     "1,3 O3 P2: the bottle is a white and yellow wedge with no cap, label or neck. It reads as a tube or ice-cream cone, not kerosene.",
+     "2-3 O3 P2: no kerosene is drawn. There is no stream, puddle or wet sheen, so \"pour\" and \"wet desk\" never read.",
+     "1,3-4,6,8-9 P2: nobody stares at anybody. In the wide panels both men look at the lens, and the director asked for a stare, in 9 across the flames. The aide's f",
+     "1 A1 P1: panel 1 shows the bottle already tipped over the desk. The beat is \"comes back carrying\" it. Panel 3 repeats panel 1, so the pour does not \"sweep\".",
+     "1,3 O2 P1: the bottle tip overlaps the front of the desk, as if poured through it. It does not stay above the desktop.",
+     "3 P1: in panel 3 the hand is low at the desk edge, away from the bottle. The bottle is not held.",
+     "4-7 A1 O3: the matchbox is a plain blue rectangle with no strip. Panel 4 shows no matchbox or hands, because they are hidden behind the desk.",
+     "5 A1 O5: the \"strike\" is not drawn. The flame floats in one hand with no match stick, the box is in the other hand, and the two do not touch.",
+     "7 A1: the brief says the match falls onto the bill. Panel 7 has it still held in the hand, so there is no drop and no contact with the paper.",
+     "6 O6: the match flame is a dot at phone size, so the \"lit match held up\" does not read.",
+     "8-9 M5: the fire sits at the desk front, away from the paper where the match landed. The desk and paper show no scorch.",
+     "2,5,7 P5 P13: the aide's ball hands sit on his jacket front with no wrist or cuff, and the arms merge into the coat.",
+     "2,5,7 P14: the aide's half-lidded eyes, to see whether the pupils stay inside the lids. A full-size face crop would show it.",
+     "1,3-4,6,8-9 O1: the cut-off red and white checked flag at the left edge. A full-width frame would show it."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "moves",
+    "date": "2026-12-17",
+    "hunt": 2,
+    "faults": 8,
+    "cant_tell": 2,
+    "open": [
+     "1-3 O3: the kerosene bottle is a yellow and white wedge with a curl; it reads as a saw or tube, not a bottle.",
+     "2-3 O5 P1: the bottle is held at hip or chest height beside his body, not over the bill. No liquid leaves it. The pour is not a pour.",
+     "2-9 M5 O6: no kerosene is ever drawn. There is no stream, no wet sheen on the desk or bill, and no soaking. Panels 5 and 7 show only a thin brown smear. The bri",
+     "4 P6 O3: no matchbox can be seen. His hands are hidden or low behind the desk, and the dropped bottle is not shown.",
+     "5-6 O5 M1: the flame hovers above his fist with no match stick. The strike on the box is not shown. In 6 the flame is a tiny dot, unreadable at phone size.",
+     "7 M2: the match is still held in his hand at chest height, as in 5. It is not falling onto the bill. The drop is missing.",
+     "8-9 M5 O2: the fire is a small row of flames drawn over his belt and jacket, on the left half of the desk only. It is not \"across the desk\". Nothing scorches or",
+     "1-9 P2: the aide has the same half-lidded blank face and the same pose, hands at hips, in every panel, even with fire beside him. His eyes do not meet Trump's, ",
+     "5,7 P3: the forearms fold across the chest. A close crop of each elbow would show whether the arm bends naturally.",
+     "2,5,7 P14: the aide's heavy-lidded eyes are small. A full-size eye crop would show whether the pupils sit inside the outline."
+    ],
+    "fixed": "kerosene stream thicker and starting only once tipped (no hook); wet patch darker with a shine; pour higher over the desk and wider (46 cm); bottle tipped back low; matchbox label and wide strip; matc",
+    "left": [
+     "8-9 M5 O2: the fire is a small row of flames drawn over his belt and jacket, on the left half of the desk only. It is not \"across the desk\". Nothing scorches or",
+     "1-9 P2: the aide has the same half-lidded blank face and the same pose, hands at hips, in every panel, even with fire beside him. His eyes do not meet Trump's, ",
+     "5,7 P3: the forearms fold across the chest. A close crop of each elbow would show whether the arm bends naturally.",
+     "2,5,7 P14: the aide's heavy-lidded eyes are small. A full-size eye crop would show whether the pupils sit inside the outline."
+    ]
+   }
+  ],
+  "lines": {
+   "O3": {
+    "faults": 5,
+    "false": 0
+   },
+   "P2": {
+    "faults": 4,
+    "false": 0
+   },
+   "A1": {
+    "faults": 4,
+    "false": 0
+   },
+   "P1": {
+    "faults": 4,
+    "false": 0
+   },
+   "O2": {
+    "faults": 2,
+    "false": 0
+   },
+   "O5": {
+    "faults": 3,
+    "false": 0
+   },
+   "O6": {
+    "faults": 2,
+    "false": 0
+   },
+   "M5": {
+    "faults": 3,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "P13": {
+    "faults": 1,
+    "false": 0
+   },
+   "P6": {
+    "faults": 1,
+    "false": 0
+   },
+   "M1": {
+    "faults": 1,
+    "false": 0
+   },
+   "M2": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }
