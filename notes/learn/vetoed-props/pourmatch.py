@@ -66,6 +66,7 @@ BOTTLE_HW = 0.045                   # m: half its width
 MATCH_L = 0.05                      # m: a kitchen match's length beyond the fist (vetoed_props.match)
 TOUCH = C.TOUCH                     # 2 cm: Trump is drawn at rough sizes (no side view: truesize cannot measure him)
 CLEAR_PX = 6                        # px: an arm or a prop at least this far off his head and hair on screen
+WRIST = 0.08                        # m: the forearm's end by the fist, where a held prop may lie (axe.py's rule)
 REACH_MAX = 0.97                    # an arm reaching further than this share of its length is stretched past life
 AFTER = 0.8                         # s after the fire: the hands back to rest, the box pocketed
 PLAN_FILE = os.path.join(HERE, 'pourmatch-plan.json')
@@ -171,7 +172,12 @@ def unscreen(H, dX, dY):
 # right); lean = degrees forward. The plan file (written by `plan`) sets the numbers the tries chose.
 DEFAULT = dict(pour_a=(0.40, 0.98, 2.70), pour_b=(0.0, 0.98, 2.76), lean=24.0, tilt=118.0,
                brace=(-0.36, TOP, 3.22), box=(-0.10, 1.12, 3.16), hold=(0.16, 1.30, 3.08),
-               drop=(0.05, 0.96, 2.80), drop_lean=20.0, poles='lvl')
+               drop=(0.05, 0.96, 2.80), drop_lean=20.0, poles='lvl',
+               carry=(150, 360, 120), put=(0.42, 0.916, 3.10), put_lean=14.0)
+# put: where the bottle is stood on the desk after the pour (the fist a grip above the top: TOP + 0.10 x 1.5).
+#   Sam, 18 Dec: lowered to his side it went INTO his body and vanished; carried at the hip its neck ran up
+#   through his arm into his armpit. Neither was tested: prop_solids only saw the bottle while the hand had a
+#   room point (world_hand), never in his own frame (carry, side). Now the hand is the drawn hand solid.
 # hold: the lit match held up before his chest (x 0.30 put his arm straight out sideways: 18 Dec look)
 CARRY = (150, 360, 120)             # board 2's key pose: the bottle carried in at the waist (vetoed.trump_pose)
 POCKET = (-150, 430, 40)            # his left jacket pocket (kit L: screen right), where the matchbox lives
@@ -230,15 +236,15 @@ def keys():
     at_box = tuple(BX + (0.075, 0.01, -0.01))           # the right fist at the strip (the box's right end on screen)
     struck = tuple(BX + (0.20, 0.05, -0.02))            # the stroke carries it away to our right
     return [
-        (k['m'], 0.0, ('k', CARRY), ('rest',), 0.0, 'bottle', None),
+        (k['m'], 0.0, ('k', p['carry']), ('rest',), 0.0, 'bottle', None),
         (k['p'], p['lean'], ('w', p['pour_a']), ('desk', p['brace']), math.copysign(40.0, p['tilt']), 'bottle', None),
         (k['full'], p['lean'], ('w', p['pour_a']), ('desk', p['brace']), p['tilt'], 'bottle', None),
         (k['sweep'], p['lean'], ('w', p['pour_b']), ('desk', p['brace']), p['tilt'], 'bottle', None),
         (k['up'], p['lean'] * 0.6, ('w', tuple(np.add(p['pour_b'], (0, -0.08, 0.04)))), ('desk', p['brace']),
-         math.copysign(15.0, p['tilt']), 'bottle', None),
-        (k['low'], 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, 'bottle', None),
-        (k['let'], 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, None, 'box'),
-        (k['b'] + 0.05, 0.0, ('k', SIDE_R), ('k', POCKET), 0.0, None, 'box'),
+         p.get('up_tilt', math.copysign(15.0, p['tilt'])), 'bottle', None),
+        (k['low'], p['put_lean'], ('w', p['put']), ('k', POCKET), 0.0, 'bottle', None),      # stood on the desk
+        (k['let'], p['put_lean'], ('w', p['put']), ('k', POCKET), 0.0, None, 'box'),
+        (k['b'] + 0.05, 0.0, ('w', tuple(np.add(p['put'], (-0.08, 0.16, 0.0)))), ('k', POCKET), 0.0, None, 'box'),
         (k['box'], 4.0, ('w', at_box), ('w', p['box']), 0.0, 'match', 'box'),
         (k['take'], 4.0, ('w', tuple(BX + (0.10, 0.03, -0.01))), ('w', p['box']), 0.0, 'match', 'box'),
         (k['s'] - 0.06, 4.0, ('w', at_box), ('w', p['box']), 0.0, 'match', 'box'),
@@ -479,7 +485,7 @@ def pose(t, sp_, walking, j):
     k = times()
     j['props'] = []
     if t < k['m']:                                       # walking in, the bottle carried at the waist (board 2)
-        V.arm_to(j, 'R', CARRY, 'down', 'fist')
+        V.arm_to(j, 'R', P()['carry'], 'down', 'fist')
         j['props'] = [bottle_prop(0.0)]
         j['grip'] = {'R'}
         return j, False
@@ -505,15 +511,15 @@ def pose(t, sp_, walking, j):
         props.append(match_prop(t))
     j['props'] = props
     j['grip'] = {sd for sd, pr in (('R', rp), ('L', lp)) if pr}
-    fwd = k['m'] + 0.15 <= t < k['low'] - 0.1 or k['box'] - 0.1 <= t < k['f'] + 0.3
+    fwd = k['m'] + 0.15 <= t < k['let'] or k['box'] - 0.1 <= t < k['f'] + 0.3
     return j, fwd
 
 
 # ---------------------------------------------------------------------------------------------- the kerosene (physics)
-def mouth_world(t):
+def mouth_world(t, H=None):
     """The bottle's mouth in the room: the drawn bottle (1.5x, tilted in the screen plane) unprojected at the hand's
-    depth. None while the hand is given in his own frame (not pouring)."""
-    H = world_hand(t, 'R')
+    depth (H: the drawn hand; default the hand's room key, None while that is given in his own frame)."""
+    H = world_hand(t, 'R') if H is None else np.asarray(H, float)
     if H is None:
         return None, None
     _, k = scr(H)
@@ -652,6 +658,31 @@ def bottle_fall_item(t):
     return (W[0], W[2], draw)
 
 
+def bottle_desk_item(t):
+    """The bottle stood upright on the desk where he let it go (P()['put']: its fist point), for the rest of the film."""
+    W = np.asarray(P()['put'], float)
+    s = place(*spot())[2]
+
+    px = P().get('put_px')                               # where his hand last DREW it (plan: a frame before let-go)
+
+    def draw(im, c):
+        kk = im.size[0] / 1080.0
+        (X, Y) = px if px else c.project(tuple(W))[0]
+        u = s / (V.M_PER_UNIT * height() / 1.75) * _k('bottle')
+        Q = lambda x_, y_: (X + x_ * u, Y - y_ * u)        # noqa: E731
+        bottle_shapes(FramePen(ImageDraw.Draw(im), kk), Q, 0.0)
+    return (W[0], W[2], draw)
+
+
+def put_px():
+    """The drawn fist's frame point (1080 wide) the frame before the let-go: the standing bottle starts exactly where
+    the held one was drawn (the room point drew it a few cm off: a jump at the let-go, 18 Dec look)."""
+    F = film()
+    REC.pop('fist', None)
+    F.picture(times()['let'] - 0.01)
+    return [round(float(v), 2) for v in REC['fist']] if 'fist' in REC else None
+
+
 def match_fall():
     """(release point, velocity, landing time, landing point) of the dropped match: let go with the hand's speed."""
     k = times()
@@ -753,8 +784,8 @@ def items(t):
     out = []
     if k['p'] <= t < k['let'] + 0.5:
         out.append(stream_item(t))
-    if k['let'] <= t < k['let'] + 0.3:
-        out.append(bottle_fall_item(t))
+    if t >= k['let']:
+        out.append(bottle_desk_item(t))
     if k['rel'] <= t < k['f'] + 1.5:
         it = match_fall_item(t)
         if it:
@@ -810,12 +841,13 @@ def prop_solids(t, j):
     k = times()
     out = []
     names = {getattr(p, '__qualname__', '') for p in j.get('props', [])}
-    H = world_hand(t, 'R')
+    hs = {q.part: np.asarray(q.a, float) for q in body_solids(j) if q.part in ('handR', 'handL')}
+    H = hs.get('handR')                                  # the DRAWN hand, whatever frame its key is in
     if any('bottle_prop' in n for n in names) and H is not None:
-        M, ax = mouth_world(t)
+        M, ax = mouth_world(t, H)
         base = H - ax * BOTTLE_BASE * _k('bottle')
         out.append(C.capsule('prop', 'bottle', base, M, BOTTLE_HW * _k('bottle')))
-    L = world_hand(t, 'L')
+    L = hs.get('handL')
     if any('box_prop' in n for n in names) and L is not None:
         out.append(C.capsule('prop', 'box', L - (0.03, 0, 0), L + (0.03, 0, 0), 0.02 * _k('match')))
     if any('match_prop' in n for n in names) and H is not None:
@@ -852,8 +884,14 @@ def faults(t, j=None):
     wrists = [np.asarray(s.b, float) for s in body if s.part.startswith('forearm')]
     for pr in props:
         for s in body:
-            if s.part.startswith('hand') or s.part == 'forearm' + holder[pr.part]:
+            if s.part.startswith('hand'):
                 continue                                    # the hand holds it (the fist round it)
+            if s.part == 'forearm' + holder[pr.part]:       # only the wrist end may touch what the fist holds (the
+                a_, b_ = np.asarray(s.a, float), np.asarray(s.b, float)   # whole forearm was excused: Sam, 18 Dec,
+                n_ = np.linalg.norm(b_ - a_)                # the bottle's neck up through his arm, never flagged)
+                if n_ <= WRIST + 0.01:
+                    continue
+                s = C.capsule('body', s.part, a_, b_ - (b_ - a_) / n_ * WRIST, s.r)
             o = C.overlap(pr, s)
             if o > TOUCH:
                 out.append(f'THROUGH the {pr.part} into his {s.part} by {o * 100:.0f} cm')
@@ -974,22 +1012,48 @@ def scan(log=print):
 
 
 # ---------------------------------------------------------------------------------------------- 2 the tries, 4 plan
-POUR_TRIES = dict(y=(1.02, 1.10, 1.18), lean=(16.0, 20.0, 24.0, 28.0),
-                  tilt=(110.0, 120.0, 130.0, -110.0, -120.0, -130.0),     # - : the mouth to our right (critique r1)
-                  ax=(0.36, 0.42, 0.50), az=(2.66, 2.72, 2.78), bx=(-0.30, -0.18, -0.06, 0.04))
+POUR_TRIES = dict(y=(1.05, 1.12, 1.20), lean=(12.0, 16.0, 20.0, 24.0),
+                  tilt=(145.0, 155.0, 165.0, -145.0, -155.0, -165.0),   # held up before him, tipped nearly upside down (Sam, 18 Dec:
+                  #   "lift the bottle up in front of him and pour"; 130 swung it under his arm across his body)
+                  ax=(0.22, 0.30, 0.38), az=(2.72, 2.78, 2.84), bx=(-0.10, -0.02, 0.06),
+                  up=(-15.0, 0.0, 15.0))            # upright again leaning away from his elbow, not into his forearm
+CARRY_TRIES = [(150, 300, 150), (160, 320, 180), (140, 280, 200), (170, 330, 160), (130, 300, 220), (160, 280, 170),
+               (150, 360, 120)]                   # his mark is inside the desk (film's known fault): carry above it
+PUT_TRIES = dict(x=(0.36, 0.42, 0.48), z=(3.00, 3.08, 3.16, 3.24), lean=(8.0, 14.0, 20.0))
 
 
 def pour_try(g):
-    y, lean, tilt, ax, az, bx = g
-    return dict(pour_a=(ax, y, az), pour_b=(bx, y, az + 0.05), lean=lean, tilt=tilt)
+    y, lean, tilt, ax, az, bx, up = g
+    return dict(pour_a=(ax, y, az), pour_b=(bx, y, az + 0.05), lean=lean, tilt=tilt, up_tilt=up)
 
 
-def judge_pour(g, _spot):
-    """One pour: the body at the tip, across the sweep and tipped back; the kerosene's landing (ON)."""
-    set_try(pour_try(g))
+def judge_carry(g, _spot):
+    """The bottle carried in at his side (the walk's held pose, the same arm at his mark): bottle vs his arm and body."""
+    set_try(dict(carry=tuple(g)))
+    bad = faults(times()['m'])
+    return ('; '.join(sorted(set(bad)))[:300], 0.0) if bad else ('ok', -abs(g[1] - 400) / 100.0)
+
+
+def judge_put(g, _spot, base=None):
+    """The bottle stood on the desk after the pour: tipped back, carried there, let go, the hand away."""
+    x, z, ln = g
+    set_try(dict(base or {}, put=(x, round(TOP + BOTTLE_BASE * _k('bottle'), 3), z), put_lean=ln))
     k = times()
     bad = []
-    for t in (k['full'], (k['full'] + k['sweep']) / 2, k['sweep'], (k['sweep'] + k['up']) / 2,
+    for t in np.arange(k['up'], k['box'], 1 / 24):
+        bad += faults(float(t))
+    if bad:
+        return '; '.join(sorted(set(bad)))[:300], 0.0
+    return 'ok', round(-ln / 100.0 - abs(z - 3.1), 3)
+
+
+def judge_pour(g, _spot, base=None):
+    """One pour: the body at the tip, across the sweep and tipped back; the kerosene's landing (ON)."""
+    set_try(dict(base or {}, **pour_try(g)))
+    k = times()
+    bad = []
+    for t in (k['m'], (k['m'] + k['p']) / 2, k['p'], (k['p'] + k['full']) / 2,
+              k['full'], (k['full'] + k['sweep']) / 2, k['sweep'], (k['sweep'] + k['up']) / 2,
               k['up'] - 0.06, k['up']):        # the tip back too (a high pour swung the bottle over his face)
         bad += faults(t)
     bad += [f for f in physics_faults() if 'match' not in f]
@@ -1058,9 +1122,17 @@ def judge_box(g, _spot, base=None):
 def plan(log=print):
     import itertools
     film()
+    vc = MP.sweep(CARRY_TRIES, (spot()[1],), judge_carry, procs=4)
+    okc = sorted([(sh, g) for (g, _), (v, sh) in vc.items() if v == 'ok'], reverse=True)
+    log(f'carry: {len(okc)} of {len(CARRY_TRIES)} tries pass')
+    if not okc:
+        for (g, _), (v, _) in vc.items():
+            log(f'  {g}: {v[:160]}')
+        return None
+    carry = dict(carry=okc[0][1])
     T = POUR_TRIES
-    tries = list(itertools.product(T['y'], T['lean'], T['tilt'], T['ax'], T['az'], T['bx']))
-    vp = MP.sweep(tries, (spot()[1],), judge_pour, procs=4)
+    tries = list(itertools.product(T['y'], T['lean'], T['tilt'], T['ax'], T['az'], T['bx'], T['up']))
+    vp = MP.sweep(tries, (spot()[1],), functools.partial(judge_pour, base=carry), procs=4)
     ok = sorted([(sh, g) for (g, _), (v, sh) in vp.items() if v == 'ok'], reverse=True)
     log(f'pour: {len(ok)} of {len(tries)} tries pass')
     if not ok:
@@ -1071,8 +1143,23 @@ def plan(log=print):
         for f, n in sorted(why.items(), key=lambda q: -q[1])[:12]:
             log(f'  {n:4d}  {f}')
         return None
-    pour = pour_try(ok[0][1])
+    pour = dict(carry, **pour_try(ok[0][1]))
     log(f'pour chosen: {pour} (score {ok[0][0]})')
+    pt = list(itertools.product(PUT_TRIES['x'], PUT_TRIES['z'], PUT_TRIES['lean']))
+    vq = MP.sweep(pt, (spot()[1],), functools.partial(judge_put, base=pour), procs=4)
+    okq = sorted([(sh, g) for (g, _), (v, sh) in vq.items() if v == 'ok'], reverse=True)
+    log(f'put: {len(okq)} of {len(pt)} tries pass')
+    if not okq:
+        why = {}
+        for (g, _), (v, _) in vq.items():
+            for f in v.split('; '):
+                why[f.split(' by ')[0][:70]] = why.get(f.split(' by ')[0][:70], 0) + 1
+        for f, n in sorted(why.items(), key=lambda q: -q[1])[:12]:
+            log(f'  {n:4d}  {f}')
+        return None
+    x_, z_, ln_ = okq[0][1]
+    pour.update(put=(x_, round(TOP + BOTTLE_BASE * _k('bottle'), 3), z_), put_lean=ln_)
+    log(f'put chosen: {pour["put"]} lean {ln_}')
     set_try(pour)
     dt = drop_tries()
     vd = MP.sweep(dt, (spot()[1],), functools.partial(judge_drop, base=pour), procs=4)
@@ -1109,6 +1196,11 @@ def plan(log=print):
     OVERRIDE.clear()
     _plan_file.cache_clear()
     set_try({})
+    chosen['put_px'] = put_px()
+    log(f'put drawn at {chosen["put_px"]}')
+    json.dump({k: (list(v) if isinstance(v, tuple) else v) for k, v in chosen.items()}, open(PLAN_FILE, 'w'),
+              indent=1)
+    _plan_file.cache_clear()
     f = scan(log)
     pf = physics_faults()
     log(f'scan: {len(f)} fault times; physics: {"; ".join(pf) or "ok"}')

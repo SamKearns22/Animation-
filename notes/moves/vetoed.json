@@ -249,8 +249,8 @@
   "note": "stand_up 1.2 s (lean x0.35 face-on), lapel cross-draw, recoil kick 0.05 up / 0.25 back per shot, backhand flick across the chest, gun flies off our left under gravity; checked on frames 9.47-15.0"
  },
  "kerosene pour, matchbox, strike, drop (practice)": {
-  "tries": 2664,
-  "passed": 57,
+  "tries": 5922,
+  "passed": 109,
   "plan": [
    [
     "walk in with the bottle",
@@ -277,7 +277,7 @@
     29.28
    ],
    [
-    "match let go over the wet at (0.10, 2.79)",
+    "match let go over the wet at (0.14, 2.78)",
     29.77227629673517
    ],
    [
