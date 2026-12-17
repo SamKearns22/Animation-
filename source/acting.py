@@ -970,11 +970,17 @@ def pose(desc, film, shot, sp, t):
             raise ValueError(f"{b['shot']}: 'gesture:' lines are for films after DWP'd (Sam, 4 Dec)")
         scale = film['screen_s'](b['shot'], b.get('who'), t) if 'screen_s' in film else 1.15
         gface = {}
+        held_eyes = j.get('focus_eyes', j.get('focus', 0.0))    # where the block put the pupils (before any gesture)
         for gname, at in b['gestures']:
             g = AS.gesture(gname)
             tt = t - clock(at)
             if 0.0 <= tt <= g[1]:
+                talks = _talks_during(film, b, clock(at), g[1])
                 for c, v in AS.apply(j, sp, g, tt, scale).items():
+                    if c in ('jaw', 'shout') and talks:
+                        continue                      # never a dropped jaw over his own words (Sam's Y, 17 Dec)
+                    if c == 'focus_eyes' and c not in j:
+                        j[c] = held_eyes              # a swinging face: the pupils ride with it (head shake)
                     if c in EYES:                     # the eyes' focus, look, slide: moved onto the face by person()
                         j[c] = j.get(c, 0.0) + v
                     else:
@@ -988,6 +994,21 @@ def pose(desc, film, shot, sp, t):
         film['extras'][name](j, sp, yaw)
     j['_curve'] = curve
     return mark, yaw, j
+
+
+def _talks_during(film, b, start, length, step=0.1):
+    """True when the block's person is talking (a lip-sync mouth, 'v:...') at any time in [start, start+length]:
+    a gesture's dropped jaw is then left out for the whole gesture, so it neither freezes the talking mouth nor pops
+    in and out between words (Coplifting's "Every day?" gasp, uncanny analysis, Sam's Y 17 Dec)."""
+    key = (id(film), b['shot'], b['who'], round(start, 3), round(length, 3))
+    if key not in _TALKS:
+        n = max(1, int(length / step))
+        _TALKS[key] = any(str(film['sp'](b['shot'], b['who'], start + i * step, 'neutral', None).get('mouth', ''))
+                          .startswith('v:') for i in range(n + 1))
+    return _TALKS[key]
+
+
+_TALKS = {}
 
 
 def clock_for(film, b):
@@ -1094,11 +1115,9 @@ def person(desc, film, key, t):
         sp = film['sp'](shot, who, t, mood, shades)
         base = None
     gface = j.pop('_gface', {})
-    for c, v in gface.items():                # a gesture's face lies over the mood (lids: from the resting 0.08)
-        if isinstance(v, bool):
-            sp[c] = v
-        else:
-            sp[c] = _add_channel(sp.get(c, 0.08 if c == 'lid4' else 0.0), v - 0.08 if c == 'lid4' else v)
+    if gface:                                 # a gesture's face over the mood, never past what Sam passed (17 Dec)
+        import actingset as AS
+        AS.lay(sp, gface)
     if film.get('deadpan') and base is not None:
         deadpan(sp, base, film['deadpan'], listening='listening' in (b.get('row') or ''))
     if b['face'] and (b['face']['gaze'] or b['face']['eased']):
@@ -1373,6 +1392,66 @@ def _gesture_mains(b, clock):
     return out
 
 
+def _move_lines(film_name):
+    """The beat sheet's 'Move:' lines (notes/FILM-beats.md), lower case; [] when it has none (films before 17 Dec)."""
+    path = os.path.join(ROOT, 'notes', f'{film_name}-beats.md')
+    if not os.path.exists(path):
+        return []
+    out = []
+    for ln in open(path, encoding='utf-8'):
+        m = re.match(r'\s*[-*]\s*\**Move:?\**:?\s*(.*)$', ln, re.I)
+        if m:
+            out.append(m.group(1).lower())
+    return out
+
+
+def check_gestures(film_name, desc=None, moves=None):
+    """The uncanny analysis's checks (Sam's Y, 17 Dec), faults in plain words:
+    - a gesture not in the set;
+    - a startle while the person talks (a sudden noise is met in silence; surprise at news is 'surprise');
+    - a gesture with no size on a block whose face is slight ('NAME slight' or 'NAME clear': the writer decides);
+    - stillness by default: once the beat sheet has 'Move:' lines, every gesture is named in one, with its word."""
+    import actingset as AS
+    desc = desc or load(film_name)
+    film = film_side(film_name)
+    if not uses_set(film):
+        return []
+    install_gaits(desc)
+    moves = _move_lines(film_name) if moves is None else moves
+    faults = []
+    for shot in desc['shots']:
+        b = block_for(desc, shot)
+        if b['code'] or not b.get('gestures'):
+            continue
+        clock = clock_for(film, b)
+        f = b['face'] or {}
+        moods = [f.get('mood') or ''] + [m for _, m in f.get('later') or []]
+        slight = any('slight' in str(m).split() for m in moods)
+        for gname, at in b['gestures']:
+            base, size = AS.split_size(gname)
+            if base not in AS.G():
+                faults.append(f'{shot}: "{gname}" is not a gesture in the set ({", ".join(AS.ORDER)})')
+                continue
+            try:
+                start = clock(at)
+            except Exception as e:                          # noqa: BLE001
+                faults.append(f'{shot}: gesture {gname} from {at}: {e}')
+                continue
+            if base == 'startle' and _talks_during(film, b, start, AS.gesture(base)[1]):
+                faults.append(f'{shot}: a startle over his own words: a startle is for a sudden noise, met in '
+                              f'silence; surprise at news is "surprise"')
+            if slight and size is None and AS.gesture(base)[3]:
+                faults.append(f'{shot}: "{base}" on a slight face with no size: write "{base} slight" or '
+                              f'"{base} clear" (its face is drawn at the size passed)')
+            if moves:
+                w = re.findall(r'"([^"]+)"', at)
+                word = w[0].lower() if w else ''
+                if not any(base in mv and (not word or word in mv) for mv in moves):
+                    faults.append(f'{shot}: {base} on "{word}" is not asked for by the beat sheet (its Move lines): '
+                                  f'people stay still unless a beat asks for a move')
+    return faults
+
+
 def check_list(film_name):
     """The acting list itself against the moves file (rule 74): every row with someone moving has a block (matched
     by the row's first column: '1', 'montage', '(face change)'), and the row's 'lands on' word, when it is a word of
@@ -1461,7 +1540,7 @@ def main():
                 pass
             if 'acting' in sys.modules:                # run as a script, the film registered with the module copy
                 FILMS.update(sys.modules['acting'].FILMS)
-        f = check(a[1]) + check_list(a[1])
+        f = check(a[1]) + check_list(a[1]) + check_gestures(a[1])
         print('\n'.join(f) if f else f'{a[1]} moves: every block reads and lands on its word')
     return 1 if f else 0
 

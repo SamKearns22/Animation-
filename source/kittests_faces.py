@@ -1978,3 +1978,128 @@ def acting_set_automatic():
     except ValueError:
         pass
     return not bad, '; '.join(bad) or 'a new film uses the set; DWP\'d and earlier films do not'
+
+
+@test
+def gesture_eyes_with_the_face():
+    """Uncanny analysis (Sam's Y, 17 Dec; Coplifting animatic 1, "Huge bummer": the eyes swung against the head
+    shake). Passes when, for every gesture in the set, frame by frame, the pupils never move one way while the face
+    swings the other (each moving more than a hundredth a frame), and the old head shake's keys (the eyes leading
+    each swing by 4 frames) are caught by the same measure, so the test can see the fault it guards."""
+    import actingset as AS
+
+    def against(fk, ek, length):
+        n, bad = int(length * AS.FPS), 0
+        f0 = e0 = None
+        for i in range(n + 1):
+            t = i / AS.FPS
+            f = AS.keyed(fk, t) if fk else 0.0
+            e = AS.keyed(ek, t) if ek else 0.0
+            if f0 is not None:
+                df, de = f - f0, e - e0
+                if abs(df) > 0.01 and abs(de) > 0.01 and df * de < 0:
+                    bad += 1
+            f0, e0 = f, e
+        return bad
+    F = AS.F
+    old_f = [(0, 0), (4 * F, 0.15), (11 * F, -0.85), (19 * F, 0.7), (27 * F, -0.45), (35 * F, 0.15), (42 * F, 0)]
+    old_e = [(0, 0), (2 * F, 0.2), (7 * F, -0.95), (15 * F, 0.8), (23 * F, -0.5), (31 * F, 0.15), (38 * F, 0)]
+    out = []
+    if against(old_f, old_e, 1.9) < 6:
+        out.append('the measure misses the old head shake')
+    for g in AS.ORDER:
+        _, length, ch, _, _, _ = AS.gesture(g)
+        if 'focus' not in ch:
+            continue
+        k = against(ch['focus'], ch.get('focus_eyes'), length)
+        if k:
+            out.append(f'{g}: eyes against the face on {k} frames')
+    sp = {}
+    face = AS.apply({}, sp, AS.gesture('head shake'), 0.5)
+    if face.get('focus_eyes') != 0.0:
+        out.append('head shake: the pupils are not held (focus_eyes not 0 over the block)')
+    return not out, '; '.join(out) or 'no gesture moves the eyes against the face; the old shake is caught'
+
+
+@test
+def gesture_face_within_passed():
+    """Uncanny analysis (Sam's Y, 17 Dec; Coplifting's "Every day?": startled slight + the startle's big face came
+    to 1.4 x the biggest Sam passed, a gasp held over his words). Passes when: a gesture written 'slight' draws half
+    its face; every gesture over every feeling at 'big', capped (AS.cap, as acting.person does), stays within the
+    passed tops; the old gasp case comes out at the passed top; the surprise has no jaw and no look round."""
+    import actingset as AS
+    out = []
+    g, gs = AS.gesture('startle'), AS.gesture('startle slight')
+    if abs(AS.face_at(gs[3], 0.4).get('brow_up', 0) - 0.5 * AS.face_at(g[3], 0.4).get('brow_up', 0)) > 1e-9:
+        out.append("'startle slight' is not half the startle's face")
+    for name in AS.ORDER:
+        _, length, _, fk, _, _ = AS.gesture(name)
+        for feel in AS.ALL:
+            for i in range(0, int(length * 10) + 1):
+                sp = AS.feeling(feel, 'big')
+                gf = AS.face_at(fk, i / 10.0) if fk else {}
+                for c, v in gf.items():
+                    if c in AS.TOP and not isinstance(v, bool):
+                        a = sp.get(c, 0.0)
+                        sp[c] = (AS._mid(a) if isinstance(a, tuple) else a) + AS._mid(v)
+                AS.cap(sp, gf)
+                over = [c for c in gf if c in AS.TOP and not isinstance(sp.get(c), bool)
+                        and abs(AS._mid(sp.get(c, 0.0))) > AS.TOP[c] + 1e-9]
+                if over:
+                    out.append(f'{name} over {feel}: {over} past what Sam passed')
+                    break
+    sp = AS.feeling('startled', 'slight')
+    gf = AS.face_at(AS.gesture('startle')[3], 0.4)
+    for c in ('brow_up', 'wide'):
+        sp[c] = sp.get(c, 0.0) + gf[c]
+    AS.cap(sp, gf)
+    if sp['brow_up'] > AS.TOP['brow_up'] + 1e-9 or sp['wide'] > AS.TOP['wide'] + 1e-9:
+        out.append('the old gasp is not cut to the passed top')
+    _, _, ch, fk, _, _ = AS.gesture('surprise')
+    if any(d.get('jaw') for _, d in fk) or 'look' in ch:
+        out.append('surprise has a jaw or a look round')
+    return not out, '; '.join(out[:5]) or 'every gesture over every feeling stays within what Sam passed'
+
+
+@test
+def gesture_checks_catch_uncanny():
+    """Uncanny analysis (Sam's Y, 17 Dec): acting.check_gestures, on Coplifting's moves. Passes when: the startle
+    put on officer 1's own line (as on "Every day?" in animatic 1, a line since cut) is refused as a startle over his own words, and its dropped jaw is
+    left out of the drawn face (acting.pose); a head shake on a slight face with no size is flagged; with beat-sheet
+    Move lines, a gesture they don't name is flagged and one they do name is not; and the film as it stands has no
+    gesture fault."""
+    import copy
+    import acting as A
+    import coplifting  # noqa: F401  registers the film's side of the kit
+    out = []
+    now = A.check_gestures('coplifting')
+    if now:
+        out.append(f'Coplifting now: {now[0]}')
+    desc = A.load('coplifting')
+    key = 'r17'                                      # officer 1's "Hey, we heard..." ("Every day?" was cut, 8 Dec)
+    d2 = copy.deepcopy(desc)
+    b = A.block_for(d2, key)
+    b['gestures'] = [('startle', '"heard" -0.25')]
+    f = A.check_gestures('coplifting', desc=d2, moves=[])
+    if not any('startle over his own words' in x for x in f):
+        out.append('a startle over his own line is not refused')
+    film = A.film_side('coplifting')
+    clock = A.clock_for(film, b)
+    if not A._talks_during(film, b, clock('"heard" -0.25'), 2.0):
+        out.append('his line is not seen as talking')
+    j = A.pose(d2, film, key, film['sp'](b['shot'], b['who'], clock('"heard"'), 'neutral', None),
+               clock('"heard" -0.25') + 0.4)[2]
+    if (j.get('_gface') or {}).get('jaw'):
+        out.append('the startle still drops his jaw over his words')
+    b['gestures'] = [('head shake', '"heard" -0.25')]
+    f = A.check_gestures('coplifting', desc=d2, moves=[])
+    if not any('no size' in x for x in f):
+        out.append('a sizeless head shake on a slight face is not flagged')
+    b['gestures'] = [('head shake slight', '"heard" -0.25')]
+    f = A.check_gestures('coplifting', desc=d2, moves=['a small head shake on "scourge"'])
+    if not any('not asked for by the beat sheet' in x for x in f):
+        out.append('a move the beat sheet does not name is not flagged')
+    f = A.check_gestures('coplifting', desc=d2, moves=['a small head shake on "heard"'])
+    if any(key + ':' in x and 'beat sheet' in x for x in f):
+        out.append('a move the beat sheet names is flagged')
+    return not out, '; '.join(out) or 'startle on his own words refused; sizes and beat-sheet moves checked'

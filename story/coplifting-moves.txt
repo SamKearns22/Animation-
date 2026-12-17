@@ -108,7 +108,7 @@ idle: roll 1 shifts 71 1.0 1.8
 ## r36: officer2, line 10, lands on "cctv"
 row: 36 "You got any, like, CCTV of this guy?" | proud slight
 face: proud slight
-gesture: lean in from "cctv" -0.42
+gesture: lean in clear from "cctv" -0.42
 keys focus: 0 at start
 both: rest at start
 idle: roll 1 shifts 73 1.0 1.8
@@ -130,7 +130,7 @@ idle: roll 1 shifts 71 1.0 1.8
 ## r38: officer1, line 12, lands on "someone"
 row: 38 "Damn, you should, like, show that to someone." | sincere slight
 face: sincere slight
-gesture: palms up from "someone" -1.33
+gesture: palms up clear from "someone" -1.33
 keys focus: 0.1 at start
 both: rest at start
 idle: roll 1 shifts 72 1.0 1.8

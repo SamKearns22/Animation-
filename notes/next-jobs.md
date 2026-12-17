@@ -10,6 +10,21 @@ For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 
+## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
+Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
+- DONE 17 Dec (in the kit, guides/acting-set.md "Uncanny guards"): head shake pupils ride with the face (no
+  eyes-lead on a swing; point's before re-timed); 'surprise' split from 'startle' (actingset.USE: for / never for);
+  'NAME slight|clear|big' sizes a gesture's face, mood + gesture cut at what Sam passed (actingset.lay / cap); no
+  dropped jaw while the person talks (acting._talks_during); acting.check_gestures: startle over own words, no size
+  on a slight face, a gesture no beat-sheet Move line names; beat-sheet template has a Move line. Kit tests:
+  gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny.
+- Talking strip (every gesture on a talking face with a mood, big and wide-shot size):
+  notes/learn/acting-library/talkstrip.py; sent to Sam 17 Dec for pass/fail per gesture.
+- NEXT (Sam's 2 = 1): the WHOLE head swings in a head shake (outline, hair, ears move, a real small turn, not only
+  the features' slide), the eyes on the listener. Needs a small-angle (about 15 degrees) turned front head: the same
+  drawing R6's build chat (notes/r6-turned-heads.md) is mending. Start it after R6's build lands, from R6's turnhead,
+  with a sheet first; it also answers Sam's open 14 Dec question 1 (real turned drawings for looks). Opus high.
+
 ## Started 17 Dec (Sam: "Proceed with 3 and 4 in separate chats ... analyse ... for 1 ... make a plan. Create a visual plan for 2")
 - R7 crossed legs (build, Opus high): session_01J1JB7ZEhBK5M7Ya1htH5y5. DONE 17 Dec: one line between crossed legs (May, Kemi, Blair), checks and kittest; sheet notes/learn/seated/r7-crossed-17dec.jpg; notes/r7.md "Chat 18".
 - R15 fix, film chats left on Opus (Opus medium; the cheaper-model test stays N): session_01J1JB7Wb1iBEsjk83twUQjG: DONE 17 Dec
