@@ -769,3 +769,12 @@ B.SS = body.SS = 1               # board, stills: frames at 1080 x 1920 (the ren
 
 if __name__ == '__main__':
     main()
+
+
+def caption_at(t):
+    """Captions (rule 62) from the kit, on Sam's two takes."""
+    import subtitles as SUB
+    for ln in LINES:
+        ln.setdefault('_stretches', SPEECH[ln['audio']])
+        ln.setdefault('_dur', ln['end'] - ln['start'])
+    return SUB.caption_at(LINES, t)
