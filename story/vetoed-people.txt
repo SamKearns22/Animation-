@@ -1,0 +1,13 @@
+# Vetoed's people (17 Dec). Trump comes from MidTerminal (midterminal_cast.TRUMP); only the aide is new.
+# Seen straight on at the Resolute desk, standing, waist up to full length. `python3 source/people.py sheet vetoed OUT.jpg`.
+
+# aide: The Republican aide (Sam's brief: a Republican aide; Sam's answer 3, 17 Dec: "Make him in his thirties").
+# Invented. Navy suit, white shirt, red tie, neat side parting; clean-shaven, earnest. Carries one sheet of paper.
+body: 1.80 m, shoulders 150, head 64 x 94, neck 1.0, man
+skin: 232 192 166 | hair: side, 118 84 56
+face: jaw_wide +0.03, chin_long +0.02, face_wide -0.02, eye_size +0.01, nose_long +0.02, mouth_wide -0.02
+eyes: 90 116 140 | lips: 196 126 114 | brows: 110 80 56, width 3.8
+rest smile: -0.2
+outfit: suit 26 34 64, shirt 246 246 248, tie 176 26 36, trousers 26 34 64, shoes 20 18 16
+# Sam, 17 Dec: "is the tie appropriately proportional?" (it was half a real tie): a real tie and shirt V against his shoulders
+tailoring: tie_w 2.0, v_wide 1.6

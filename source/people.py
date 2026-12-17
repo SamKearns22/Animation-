@@ -274,6 +274,10 @@ BEFORE_KNEE_CLOTH = BEFORE_ONE_LINE + ('huang', 'huangderful')
 # keeps its drawing (notes/r6-turned-heads.md)
 BEFORE_TURNED_R6 = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'huang',
                     'huangderful', 'milburn', 'patriots5', 'protest-tiers')
+# The real tie (Vetoed note 2, Sam 17 Dec: "Phenomenal work ... add this tie into our shared kits"): a new film's men
+# in a suit and tie wear a real one (body.real_tie: the collar round the neck, its points over a tapering knot, the
+# blade widening and running on behind the jacket's button); every film with a people file before then keeps its ties
+BEFORE_REAL_TIE = BEFORE_KNEE_CLOTH + ('coplifting',)
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -855,7 +859,9 @@ def _fact(d, key, val, people):
         raise DescriptionError(f'unknown line {key!r}')
 
 
-TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell')
+TAILORING = ('v_collar', 'v_close', 'v_button', 'lapel_x', 'stripe_w', 'plaid', 'v_wide', 'v_deep', 'lapel_w', 'shell',
+             'tie_w')
+# 'tie_w' (Vetoed, 17 Dec): the tie's width, x (knot and blade); with 'v_wide' on a man's suit, a real-sized tie and V
 # 'shell' (Huang-derful, 5 Dec): a plain round-necked top under the open jacket, no shirt collar, a fine chain
 
 
@@ -1081,7 +1087,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'turned_r6')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1103,6 +1109,8 @@ def new_film_flags(film):
         out['knee_cloth'] = True
     if film not in BEFORE_TURNED_R6:
         out['turned_r6'] = True
+    if film not in BEFORE_REAL_TIE:
+        out['real_tie'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
     out['hair_solid'] = True

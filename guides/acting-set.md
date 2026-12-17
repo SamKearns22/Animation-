@@ -13,7 +13,7 @@ In the film's moves file (`story/FILM-moves.txt`, the acting language in `source
   The set draws it on the film's own person and lips. `acting.py check` accepts these names for a new film.
   The Patriot's eyes-only form: the film lists him in `film['eyes_only']`.
 - **Gestures:** `gesture: shrug from "word"` (also nod, head shake, point, sigh, startle, lean in, slump, palms up,
-  hand to chest): its before, main move, hold and settle from that time, laid over the block's pose and face.
+  hand to chest, surprise): its before, main move, hold and settle from that time, laid over the block's pose and face.
   Standing people (drawn from the standing pose); a gesture line in a film before the set is refused.
 - **In code:** `AS.feeling('smug', 'clear')`, `AS.patriot_feeling(...)`, `AS.gesture('shrug')`,
   `AS.apply(joints, person, gesture, seconds)`; hand places in acting.PLACES as 'g shrug', 'g point', 'g palms up',
@@ -22,6 +22,23 @@ In the film's moves file (`story/FILM-moves.txt`, the acting language in `source
   not (S3, S4). Pair the face with a gesture or a body move.
 - **Choose by the shot:** close up, any strength; wide (face under about 100 dots tall) only clear or big: slight
   does not reach 10 dots there (README "Face-part test").
+
+## Uncanny guards (Sam's Y to all, 17 Dec; why: notes/acting-uncanny-analysis.md)
+Coplifting's first animatic: a full gasp held over "Every day?" and head shakes whose eyes swung against the face.
+- **Size every gesture:** `gesture: surprise slight from "day"` halves its face; `clear` (or nothing) is as passed.
+  On a slight face the size must be written (the check asks). Mood plus gesture is cut at the biggest Sam passed.
+- **Pick by meaning** (`AS.USE`: what each is for and never for). Surprise at news is `surprise` (a blink, brows
+  up level, the eyes a touch wider, no jaw, no look round); `startle` is a sudden noise, met in silence (the check
+  refuses a startle over the person's own words).
+- **No dropped jaw while the person talks:** the gesture's jaw is left out for the whole gesture.
+- **The pupils ride with the face** in a head shake (no eyes-lead on a swing); a look (point) may lead.
+- **Stillness by default:** once the beat sheet has Move lines, a gesture no Move line names is refused.
+- **Every move eases back to rest before it ends** (sigh and slump end held, and stay held): never a snap.
+- **Startle re-timed** (Sam: "Better. All pass.", 17 Dec): the flinch first (eyes shut, head ducks, shoulders up),
+  then the gasp, the mouth open about half a second (drifting), then closing, the look round, all at rest by 2.2 s.
+- Sam passed every gesture in the talking strip (notes/learn/acting-library/talkstrip.py), 17 Dec.
+- Tests: gesture_eyes_with_the_face, gesture_face_within_passed, gesture_checks_catch_uncanny,
+  gesture_ends_without_a_snap.
 
 ## The safe range (the tool holds it)
 - A strength past big is cut to big; under slight is cut to slight. Sam's earlier notes: too small "barely legible",

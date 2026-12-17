@@ -93,7 +93,9 @@ def is_final(video):
     p = os.path.realpath(video)
     an = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'animations'))
     b = os.path.basename(p).lower()
-    return p.startswith(an + os.sep) and os.sep + 'drafts' + os.sep not in p and not any(
+    # tool-health-fix 17 Dec, 3: the acting library's practice videos are saved as animations/acting-*.mp4 (the
+    # talking strip, the re-timed startle) and read as finished films with no body check
+    return p.startswith(an + os.sep) and os.sep + 'drafts' + os.sep not in p and not b.startswith('acting-') and not any(
         w in b for w in ('animatic', 'clip', 'draft', 'practice', 'test'))
 
 
@@ -526,6 +528,10 @@ def sendgate():
             why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
             why.append(f'prop sheet record unreadable ({type(e).__name__}): python3 source/propsheet.py status FILM')
+        try:                                     # rule 104 (Sam, 17 Dec): clothes beside a real photo, full size
+            why += __import__('garmentcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        except Exception as e:
+            why.append(f'garment record unreadable ({type(e).__name__}): python3 source/garmentcheck.py status')
     if any(os.path.splitext(f)[1].lower() in ('.mp4', '.mov', '.gif', '.webm') for f in files):
         try:                                     # rule 98 (Sam's Y, 5 Dec): every touch looked at full size first
             why += __import__('touching').send_faults()

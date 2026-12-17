@@ -14,3 +14,21 @@ Please do an analysis as to why these moments might have occurred and how we can
 
 Ensure you understand the term uncanny valley.
 
+### 2026-12-17T08:29:53
+How confident are you that this will fix uncanny valley related issues going forward?
+
+### 2026-12-17T08:30:46
+Y to all, follow your highest confidence plan.
+
+### 2026-12-17T09:11:27
+The startle itself is the only part that falls into the valley here, and I believe it is due to the timing of the action.
+
+### 2026-12-17T09:30:05
+What if we had the mouth open for a small beat before it closed?
+
+### 2026-12-17T09:30:44
+Quarter of a second perhaps too brief.
+
+### 2026-12-17T09:41:34
+Better. All pass.
+
