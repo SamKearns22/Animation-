@@ -113,3 +113,5 @@ Cost so far: chat 1 about 1.9% of a week (learning + trial).
   shoulder_cap_seen, huw_closed_mouth_level, disgraced_animatic3_beats; borrowed_head_hung, neck_flows_into_torso,
   arm_round_shoulders_rests_on_top, far_collar_wing_turned crash only on 'soundfile' missing in this container).
 - Asked Sam: Q1 Y/N the new arm for new films. On N: the switch is one line (drop 'arm_r22' from NEW_FILM_KEYS).
+- Sam, 17 Dec: "Y" to Q1: the new arm stays on for every new film (already switched on: 'arm_r22' in
+  people.NEW_FILM_KEYS). R22 DONE. R1 (body shapes) was waiting on the arms; it starts only when Sam names it.
