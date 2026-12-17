@@ -28,6 +28,7 @@ MAP
                                                         Sam's voice takes where they fall (gaps left for his sounds)
     python3 source/rough.py board vetoed OUT.jpg        the shot board
 """
+import functools
 import math
 import os
 import sys
@@ -353,12 +354,46 @@ def aide_pose(t, sp, x, z):
     return j, None
 
 
+WALK_SPS = 1.7                                    # his steps a second: a careful, proper pace; each step WALK / WALK_SPS
+#                                                   (0.35 m), so the feet match the floor (Sam, 17 Dec: the walk-in
+#                                                   'looks ridiculous': the brisk 2.6-step gait on this 0.6 m/s path
+#                                                   skated and straddled; moves.front_walk, notes/learn/front-walk)
+
+
+def _walk_in(t, d, sp):
+    """Shot 1: the aide along the door path (MidTerminal's walk-in path and doorway clipping), walking by
+    moves.front_walk: steps from the distance walked, the rise and fall and the weight from foot to foot; the bill
+    held in both hands rides with his body, lifting a touch as he sinks (it has a little weight of its own)."""
+    import moves
+    x, z, f0 = MV.trump_path(d, DOOR_PATH)
+    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS)
+    j = _hold_paper(j, sp)
+    lag = -0.35 * (j['bob'] - moves.front_walk(sp, max(0.0, d - 0.04), WALK, sps=WALK_SPS)['bob'])
+    for side in 'LR':                                  # the hands trail the body's dip by a few hundredths of a second
+        px, py, pz = j['wr' + side]
+        V.arm_to(j, side, (px, py + lag, pz), 'down', 'fist')
+    m = j.pop('_sway') * V.M_PER_UNIT * sp.get('height', 1.75) / 1.75
+
+    def draw(im, c):
+        f = f0
+        sx, sz = x - m * math.cos(math.radians(f)), z + m * math.sin(math.radians(f))   # the body's x+ in plan
+        if MV.behind_wall(x, z):
+            lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            MS.put(lay, c, sp, sx, sz, f, j, t)
+            import numpy as np
+            lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel('A')),
+                                                    np.asarray(MV.opening_mask(im.size, c)))))
+            im.alpha_composite(lay)
+        else:
+            MS.put(im, c, sp, sx, sz, f, j, t)
+    return (x, z, draw)
+
+
 def aide_item(t):
     sp = aide_sp(t)
     if shot_of(t) == 'door':
         d = max(0.0, 0.6 + WALK * (t - T['open']))       # at the leaf when it opens (he pushes it), then in
-        return MV.trump_item(t, d, sp, pts=DOOR_PATH,      # MidTerminal's walk-in (any person; clipped to the doorway)
-                             arms=lambda jj, c, x, z: _hold_paper(jj, sp))
+        return _walk_in(t, d, sp)
     x, z, moving = aide_at(t)
     j, facing = aide_pose(t, sp, x, z)
 
@@ -366,7 +401,9 @@ def aide_item(t):
         f = MS.to_cam(c, x, z)                         # square to the lens, or part-way turned to the desk
         if facing is not None:
             f = f + (facing[1] - f) * facing[0]
-        MS.put(im, c, sp, x, z, f, j, t)
+        import cover
+        with cover.person(im, 'aide', _lens_d(c, x, z)):   # her true distance (as Trump's, axe chat 5)
+            MS.put(im, c, sp, x, z, f, j, t)
     return (x, z, draw)
 
 
@@ -477,6 +514,11 @@ PROP_K = dict(gun=1.0, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec:
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
 
+def _lens_d(c, x, z):
+    """A person's chest's distance from the lens (m), for the picture check (source/cover.py)."""
+    return math.dist(c.pos, (x, 1.3, z))
+
+
 def _layer(im, c, sp, x, z, j, t):
     lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
     MS.put(lay, c, sp, x, z, MS.to_cam(c, x, z), j, t)
@@ -502,8 +544,10 @@ def trump_items(t, cm):
     cache = {}
 
     def body(im, c):
-        cache['a'] = _layer(im, c, sp, x, z, j, t)
-        im.alpha_composite(cache['a'])
+        import cover                                # his true distance for the picture check (axe chat 5: guessed
+        with cover.person(im, 'trump', _lens_d(c, x, z)):   # from his drawn size it read 4.2 m, not 6.4 m, so every
+            cache['a'] = _layer(im, c, sp, x, z, j, t)      # thing in front of him was judged the wrong way round)
+            im.alpha_composite(cache['a'])
     out = [(x, z, body)]
     if fwd:
         def arms(im, c):
@@ -589,8 +633,60 @@ def paper_item(t):
 
 
 def fire_item(t):
-    """The kerosene alight from where the match landed, across the wet only (pourmatch.fire_item, by numbers)."""
-    return _pm().fire_item(t)
+    """The kerosene alight from where the match landed (pourmatch.fire_item, by numbers); then, once the bill has gone
+    up, the fire keeps spreading across the whole desk top (Sam, 17 Dec: "funnier if the flames continue to spread
+    after it burns up the bill"), outward from the wet patch, to the end of the film."""
+    import numpy as np
+    P = _pm()
+    x0, wz, d = P.fire_item(t)
+    cells = []
+    for c, t_on, hmax, seed in _desk_fire_cells():
+        age = t - t_on
+        if age > 0:
+            cells.append((c, hmax * (1 - np.exp(-age * 3.0)), seed))
+    if not cells:
+        return (x0, wz, d)
+
+    def draw(im, c):
+        d(im, c)
+        kk = im.size[0] / 1080.0
+        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(lay)
+        for w, h, seed in sorted(cells, key=lambda q: -q[0][2]):          # far first
+            (x, y), kc = c.project((w[0], P.TOP, w[2]))
+            MV.flames(dr, x * kk, y * kk, DESK_FIRE_CELL * 1.5 * kc * kk, h * kc * kk, t, seed, n=3, lw=2.0 * kk)
+        im.alpha_composite(lay)
+    return (x0, min(wz, min(q[0][2] for q in cells) - 0.05), draw)
+
+
+DESK_FIRE_CELL = 0.12                             # m: the spreading fire's cells over the desk top
+DESK_FIRE_AFTER = 1.0                             # s after the match lands: the bill has gone up, the spread begins
+DESK_FIRE_SPEED = 0.3                             # m/s: the front creeping across the desk top
+
+
+@functools.lru_cache(None)
+def _desk_fire_cells():
+    """[(centre, time alight, height, seed)] over the desk top (Resolute desk, 1.83 x 0.91 m), lit from the nearest
+    burning wet cell at DESK_FIRE_SPEED; flames no taller than 0.38 m so both faces stay clear above them."""
+    import numpy as np
+    base = _pm().fire_cells_base()
+    if not base:
+        return ()
+    cx, cz = MS.DESK
+    out = []
+    for i, x in enumerate(np.arange(cx - 0.84, cx + 0.85, DESK_FIRE_CELL)):
+        for j, z in enumerate(np.arange(cz - 0.40, cz + 0.41, DESK_FIRE_CELL)):
+            near = min(math.dist((x, z), (q[0][0], q[0][2])) for q in base)
+            if near < DESK_FIRE_CELL:
+                continue                                                     # the wet patch burns already
+            t0 = min(q[1] for q in base) + DESK_FIRE_AFTER
+            r = np.random.default_rng(i * 131 + j * 17 + 5)
+            out.append((np.array((x, P_TOP, z)), t0 + near / DESK_FIRE_SPEED, 0.38 * r.uniform(0.6, 1.0),
+                        int(r.integers(1, 9999))))
+    return tuple(out)
+
+
+P_TOP = 0.766                                     # the desk top (pourmatch.TOP)
 
 
 def flying_gun_item(t):

@@ -64,10 +64,7 @@
  ],
  "faults": [
   "17.00 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 3 (6.37 m, nearer): passes through it on screen (59 of 59 frames checked, up to 1066 px)",
-  "17.00 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 4 (6.25 m, nearer): passes through it on screen (59 of 59 frames checked, up to 1260 px)",
-  "17.50 s (shot desk): desk (5.59 m away) is drawn over trump body (4.17 m, nearer): passes through it on screen (52 of 59 frames checked, up to 26066 px)",
-  "23.12 s (shot desk): desk (5.59 m away) is drawn over trump armR (4.06 m, nearer): passes through it on screen (5 of 59 frames checked, up to 975 px)",
-  "23.50 s (shot desk): desk (5.59 m away) is drawn over trump armL (4.00 m, nearer): passes through it on screen (1 of 59 frames checked, up to 238 px)"
+  "17.00 s (shot desk): desk part 2 (5.51 m away) is drawn over desk part 4 (6.25 m, nearer): passes through it on screen (59 of 59 frames checked, up to 1260 px)"
  ],
  "untested": [
   "solid room: COULD NOT TEST: aide could not be placed in the room (no pose or no places camera)",
@@ -81,5 +78,5 @@
   "SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)",
   "LAYER: DID NOT RUN (fewer than two people placed in the room)"
  ],
- "sha1": "e95321449896cd3f2efe8c22d4c464312e6f51c5"
+ "sha1": "17ce8c83919f47bf48a81e21f2256757a1d70eed"
 }
