@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate 20.0% of a week; spent 22.76% (+2.76); 13 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate 20.0% of a week; spent 22.84% (+2.84); 14 chats, 0 rounds, 0 notes, 0 repeated.**
 
 **Stages (tracked quietly):**
 
@@ -35,6 +35,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-17 | 222f6fd8 | est | opus | auto |  | 2.42 |  | 0 | 0 |
 | 2026-12-17 | 04b12606 | est | opus | auto |  | 0.77 |  | 0 | 0 |
 | 2026-12-17 | b28dfdcf | est | opus | auto |  | 1.12 |  | 0 | 0 |
+| 2026-12-17 | a3103ef5 | est | sonnet | auto |  | 0.08 |  | 0 | 0 |
 
 ## Cost by kind of step (share of each chat; measured from its transcript)
 - 2026-12-17 809278e6 (auto): 151 steps, history 222k at the end; Claude's words (thinking and writing) 35.4%, tool search 24.7%, start-up reading 19%, messages and reminders 6.3%, renders 3.9%, pictures 3.4%, app tools (chats, files sent) 2%, edit results 1.9%, page.py 1.5%, reading notes 0.9%, small shell commands (listing, moving, copying) 0.8%, film-file search 0.2%
@@ -50,6 +51,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-17 222f6fd8 (auto): 132 steps, history 270k at the end; Claude's words (thinking and writing) 36.8%, tool search 34%, start-up reading 11.8%, messages and reminders 5.4%, pictures 4.3%, film-file search 2.9%, renders 2.3%, whole-file .py read 1.5%, reading notes 0.4%, app tools (chats, files sent) 0.4%, small shell commands (listing, moving, copying) 0.2%, helper results 0.2%
 - 2026-12-17 04b12606 (auto): 68 steps, history 128k at the end; Claude's words (thinking and writing) 33.2%, tool search 23.5%, start-up reading 16.2%, renders 8.7%, pictures 8%, film-file search 4.5%, messages and reminders 3.4%, reading notes 1%, small shell commands (listing, moving, copying) 0.6%, app tools (chats, files sent) 0.6%, page.py 0.3%
 - 2026-12-17 b28dfdcf (auto): 90 steps, history 163k at the end; Claude's words (thinking and writing) 31.1%, start-up reading 26.4%, tool search 25.5%, messages and reminders 6%, film-file search 3.3%, pictures 2.6%, renders 2.1%, app tools (chats, files sent) 1.4%, edit results 1.4%, reading kit code 0.2%, small shell commands (listing, moving, copying) 0.2%
+- 2026-12-17 a3103ef5 (auto): 3 steps, history 45k at the end; memory lapses (re-paying for the whole chat after a gap) 56.9%, start-up reading 40.2%, Claude's words (thinking and writing) 1.2%, messages and reminders 1.1%, app tools (chats, files sent) 0.7%
 
 ## Where the money went (blocks and origins; leftover = cost nothing explains, aim under 5%)
 - 2026-12-17 809278e6 (auto): carried history 34.6%, Claude's words 24.3%, start-up floor 24%, new writes 17%. Biggest origins: Claude's words 44.6%, start-up floor 24%, result: tool search 15.6%. Leftover 0%
@@ -65,9 +67,10 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-17 222f6fd8 (auto): carried history 32.9%, Claude's words 29.7%, new writes 20.9%, start-up floor 16.6%. Biggest origins: Claude's words 51.9%, start-up floor 16.6%, result: tool search 15.5%. Leftover 0%
 - 2026-12-17 04b12606 (auto): Claude's words 31.9%, start-up floor 24.5%, new writes 23.7%, carried history 19.9%. Biggest origins: Claude's words 50.2%, start-up floor 24.5%, result: tool search 8.7%. Leftover 0%
 - 2026-12-17 b28dfdcf (auto): start-up floor 34%, Claude's words 25.8%, new writes 20.7%, carried history 19.6%. Biggest origins: Claude's words 40.1%, start-up floor 34%, result: tool search 11%. Leftover 0%
+- 2026-12-17 a3103ef5 (auto): new writes 58.5%, start-up floor 40.4%, Claude's words 1.1%. Biggest origins: cache re-write 57.2%, start-up floor 40.4%, Claude's words 1.2%. Leftover 0%
 
 ## Starting each chat
-A new chat's start and re-learning cost 31% of the film (7.13% of a week over 13 chats: start 6.94, re-learning 0.19; 0.55% a chat; step-1 context re-read is 16% of a chat on average). Over 0.5% a chat: a warm handover goes to Sam through the proposal route.
+A new chat's start and re-learning cost 31% of the film (7.13% of a week over 14 chats: start 6.94, re-learning 0.19; 0.51% a chat; step-1 context re-read is 16% of a chat on average). Over 0.5% a chat: a warm handover goes to Sam through the proposal route.
 - 2026-12-17 809278e6: step-1 context 58k; first real work at step 32 (0.42% of a week); read before it: guides/job-packs.md 2.2k, guides/film-quality-rules.md 2.1k, /tmp/vet/strip.jpg 1.6k, notes/_template.md 1.5k, guides/satire.md 1.3k, source/midterminal.py 1.1k
 - 2026-12-17 65c8a0fb: step-1 context 44k; first real work at step 47 (0.69% of a week); read before it: source/midterminal_moves.py 4.6k, source/midterminal.py 4.2k, notes/vetoed.md 3.4k, source/rough.py 3.2k, source/huangderful_s4.py 2.6k, /tmp/claude-0/s/105808530744/scratchpad/exp/all1.jpg 3.2k
 - 2026-12-17 31c9a535: step-1 context 44k; first real work at step 21 (0.19% of a week); read before it: source/toolhealth.py 3.1k, notes/next-jobs.md 3k, guides/job-packs.md 0.5k, notes/tool-health-fix-17dec.md 0.2k
@@ -81,3 +84,4 @@ A new chat's start and re-learning cost 31% of the film (7.13% of a week over 13
 - 2026-12-17 222f6fd8: step-1 context 44k; first real work at step 15 (0.27% of a week); read before it: notes/learn/vetoed-props/pourmatch.py 10.3k, notes/learn/vetoed-props/handover.md 2.2k
 - 2026-12-17 04b12606: step-1 context 44k; first real work at step 7 (0.11% of a week); read before it: notes/learn/vetoed-props/pourmatch.py 1.9k, source/vetoed_props.py 0.6k
 - 2026-12-17 b28dfdcf: step-1 context 58k; first real work at step 17 (0.26% of a week); read before it: notes/learn/vetoed-props/handover.md 2.5k, notes/learn/vetoed-props/axe.py 1.8k, source/vetoed.py 0.7k, guides/film-quality-rules.md 0.3k
+- 2026-12-17 a3103ef5: step-1 context 44k; first real work at step None (None% of a week); read before it: 

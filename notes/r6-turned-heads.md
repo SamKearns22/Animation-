@@ -173,4 +173,8 @@ Then (done): build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 1
   old_sides_only_for_finished_films), already marked, or needs 'soundfile' (not installed here); shoulder_join_one_line
   and body_check_headless red only in the 4-at-once run, green alone, before and after.
 - App cost: get_session gave no usage figure for this chat (none in external_metadata), so no appcost line.
-Next: Sam's answer on the balding band (Y: a small fix chat, Opus medium, turnhead.BAND's look); then R6 is done.
+Sam, 17 Dec 14:2x (status chat session_01GznaATtJGGe1siSMruP8qZ): "Y" to the balding band fix.
+Next: fix chat 3 (Opus medium, opened by the status chat): turnhead.BAND drawn as close-cut hair (thinner, a shade
+toward the skin, short strokes), matched on the front's side patches; Dunmore and inmate 2 from behind, close up and
+phone size; kit test; sheet to Sam. About 0.5% of a week. Then R6 is done and the head-shake job (next-jobs.md
+"Uncanny guards" NEXT) can start.

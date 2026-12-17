@@ -353,12 +353,46 @@ def aide_pose(t, sp, x, z):
     return j, None
 
 
+WALK_SPS = 1.7                                    # his steps a second: a careful, proper pace; each step WALK / WALK_SPS
+#                                                   (0.35 m), so the feet match the floor (Sam, 17 Dec: the walk-in
+#                                                   'looks ridiculous': the brisk 2.6-step gait on this 0.6 m/s path
+#                                                   skated and straddled; moves.front_walk, notes/learn/front-walk)
+
+
+def _walk_in(t, d, sp):
+    """Shot 1: the aide along the door path (MidTerminal's walk-in path and doorway clipping), walking by
+    moves.front_walk: steps from the distance walked, the rise and fall and the weight from foot to foot; the bill
+    held in both hands rides with his body, lifting a touch as he sinks (it has a little weight of its own)."""
+    import moves
+    x, z, f0 = MV.trump_path(d, DOOR_PATH)
+    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS)
+    j = _hold_paper(j, sp)
+    lag = -0.35 * (j['bob'] - moves.front_walk(sp, max(0.0, d - 0.04), WALK, sps=WALK_SPS)['bob'])
+    for side in 'LR':                                  # the hands trail the body's dip by a few hundredths of a second
+        px, py, pz = j['wr' + side]
+        V.arm_to(j, side, (px, py + lag, pz), 'down', 'fist')
+    m = j.pop('_sway') * V.M_PER_UNIT * sp.get('height', 1.75) / 1.75
+
+    def draw(im, c):
+        f = f0
+        sx, sz = x - m * math.cos(math.radians(f)), z + m * math.sin(math.radians(f))   # the body's x+ in plan
+        if MV.behind_wall(x, z):
+            lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            MS.put(lay, c, sp, sx, sz, f, j, t)
+            import numpy as np
+            lay.putalpha(Image.fromarray(np.minimum(np.asarray(lay.getchannel('A')),
+                                                    np.asarray(MV.opening_mask(im.size, c)))))
+            im.alpha_composite(lay)
+        else:
+            MS.put(im, c, sp, sx, sz, f, j, t)
+    return (x, z, draw)
+
+
 def aide_item(t):
     sp = aide_sp(t)
     if shot_of(t) == 'door':
         d = max(0.0, 0.6 + WALK * (t - T['open']))       # at the leaf when it opens (he pushes it), then in
-        return MV.trump_item(t, d, sp, pts=DOOR_PATH,      # MidTerminal's walk-in (any person; clipped to the doorway)
-                             arms=lambda jj, c, x, z: _hold_paper(jj, sp))
+        return _walk_in(t, d, sp)
     x, z, moving = aide_at(t)
     j, facing = aide_pose(t, sp, x, z)
 
@@ -474,7 +508,7 @@ def trump_pose(t, sp, walking):
 
 
 
-PROP_K = dict(gun=1.8, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
+PROP_K = dict(gun=1.0, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
 #                                                 this distance (as prepper_cast.glock's `size` for a far figure)
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
@@ -778,3 +812,12 @@ B.SS = body.SS = 1               # board, stills: frames at 1080 x 1920 (the ren
 
 if __name__ == '__main__':
     main()
+
+
+def caption_at(t):
+    """Captions (rule 62) from the kit, on Sam's two takes."""
+    import subtitles as SUB
+    for ln in LINES:
+        ln.setdefault('_stretches', SPEECH[ln['audio']])
+        ln.setdefault('_dur', ln['end'] - ln['start'])
+    return SUB.caption_at(LINES, t)
