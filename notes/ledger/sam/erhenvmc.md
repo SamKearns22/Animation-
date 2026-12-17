@@ -27,3 +27,11 @@ Aide (continuing seamlessly): for you to sign into law.
 
 Trump: Vetoed. I vetoed it.
 
+### 2026-12-17T09:09:37
+1. Y
+2. Straight on at the desk, the aide standing before the desk to the right, Trump sat in the middle and exiting to left and back again. Framing it where the aide is still front-on towards the camera despite being positioned towards Trump and the events on the desk, South-park style, so that audience legibility is always prioritised. 
+3. Make him in his thirties
+4. Yes though I will find the sound effects myself as always
+5. Y, run these on the side so the rest of the project isn't delayed
+6. Y
+
