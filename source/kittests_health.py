@@ -268,6 +268,9 @@ def finder_layering_and_pairing_17dec():
         T._edit_messages = old
     if r[0] != 'ok':
         bad.append(f'head-turn note paired with the ear fix: {r}')
+    import humancheck                          # part 3: the acting library's practice videos are not finished films
+    if T._is_final(humancheck, os.path.join(HERE, '..', 'animations', 'acting-startle-retimed.mp4')):
+        bad.append('the acting library\'s practice video reads as a finished film')
     return not bad, '; '.join(bad) or 'ear note reaches people_parts._front_head; the head-turn note is not paired with the ear fix'
 
 
