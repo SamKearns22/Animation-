@@ -91,4 +91,4 @@ A new chat's start and re-learning cost 28% of the film (7.57% of a week over 15
 - 2026-12-17 793631cc: step-1 context 44k; first real work at step 24 (0.32% of a week); read before it: source/cover.py 5.6k, source/moveplan.py 3.7k, source/held3d.py 2.4k, notes/learn/vetoed-props/axe.py 2.2k, notes/learn/vetoed-props/vetoed_axe.py 2k, source/views_d.py 1.7k
 
 ## Checks (runs, faults, by kind)
-- pre-flight: 4 runs, 31 faults (drawing 9, solid room COULD NOT TEST 8, house style 3, rule 38 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1)
+- pre-flight: 5 runs, 34 faults (solid room COULD NOT TEST 10, drawing 9, house style 3, rule 38 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1, clipcheck 1)

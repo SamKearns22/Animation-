@@ -97,3 +97,20 @@
   rule 38 (drawn angle): 33.10 s: shot desk: trump is seen three-quarter (face 30 degrees off the lens): draw th -> chosen, Trump looks across at the aide while lighting the fire (beat (looked: source/data/vetoed-sheet.jpg (; owner none (Sam's framing, 17 Dec))
   rule 75: the film has HOOK but no KEEP_CLEAR, so nothing checks what the Hook Text covers: list the faces, act -> real, no KEEP_CLEAR yet; the Hook Text and captions over faces/act (looked: animations/vetoed-vertical.mp4; owner next film: add KEEP_CLEAR to the film template)
 
+== pre-flight (vetoed) (2026-12-17): 3 fault(s)
+- clipcheck: COULD NOT TEST (shot door): aide (distance guessed from drawn size) drawn with no depth (no places view lists them): give the true distance, one line before drawing: cover.at(who, metres) (or cover.person(img, who, depth)); a held prop: held3d.hold(points=) or cover.held_depth(draw, near, far)
+- solid room: COULD NOT TEST: aide could not be placed in the room (no pose or no places camera)
+- solid room: COULD NOT TEST: trump could not be placed in the room (no pose or no places camera)
+  The figure guard (allowed drawings, how often):
+  figure: 110 x  an arm: arm squashed to 206/67 (shorter than 40%: no real arm looks like that) (allowed: a skeleton arm, checked in 3D (check_arm3); on screen it may be foreshortened)
+  figure: 20 x  an arm: elbow folded tighter than 25 degrees (allowed: a skeleton arm, checked in 3D (check_arm3); on screen it may be foreshortened)
+  Answered warnings (8; rule 59, named-lines):
+  ACTING: vetoed has talking lines but no moves file (story/vetoed-moves.txt): its faces and head moves are neve -> chosen, the moves are set by numbers in notes/moves/vetoed.json (rul (looked: clips 1-2 and animatics 2-3, s; owner none)
+  S7: the film lays the house look itself; the engine does it (it would go on twice) -> chosen, this film renders with its own clip/final (no engine), so th (looked: source/data/vetoed-sheet.jpg (; owner none)
+  4.00 s (shot desk): credenza part 1 (7.54 m away) is drawn over credenza part 2 (7.79 m, nearer): passes throu -> real, false: the check misreads the Resolute desk and credenza dep (looked: source/data/vetoed-sheet.jpg (; owner process job (the check, not the drawing): the clipping check on this set)
+  4.00 s (shot desk): desk part 2 (5.52 m away) is drawn over desk part 3 (6.36 m, nearer): passes through it on -> real, false: the check misreads the Resolute desk and credenza dep (looked: source/data/vetoed-sheet.jpg (; owner process job (the check, not the drawing): the clipping check on this set)
+  rule 38 (drawn angle): 0.57 s: shot door: aide is seen side (face 76 degrees off the lens): draw them front on -> real, false: the aide is drawn front-on (within 18 degrees, FACE_M (looked: source/data/vetoed-sheet.jpg (; owner process job (the check, not the drawing): rule 38 reads the drawn view)
+  rule 38 (drawn angle): 9.00 s: shot desk: aide is seen side (face 76 degrees off the lens): draw them front on -> chosen, false: drawn front-on with his eyes on Trump (Sam, 17 Dec 2, (looked: source/data/vetoed-sheet.jpg (; owner none (Sam's framing, 17 Dec))
+  rule 38 (drawn angle): 33.10 s: shot desk: trump is seen three-quarter (face 30 degrees off the lens): draw th -> chosen, Trump looks across at the aide while lighting the fire (beat (looked: source/data/vetoed-sheet.jpg (; owner none (Sam's framing, 17 Dec))
+  rule 75: the film has HOOK but no KEEP_CLEAR, so nothing checks what the Hook Text covers: list the faces, act -> real, no KEEP_CLEAR yet; the Hook Text and captions over faces/act (looked: animations/vetoed-vertical.mp4; owner next film: add KEEP_CLEAR to the film template)
+

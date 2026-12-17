@@ -12729,8 +12729,8 @@
  ],
  "checks": {
   "pre-flight": {
-   "runs": 4,
-   "faults": 31,
+   "runs": 5,
+   "faults": 34,
    "kinds": {
     "ACTING": 1,
     "EFFECT SHAPES": 2,
@@ -12740,8 +12740,9 @@
     "rule 38": 3,
     "rule 75": 1,
     "seenchecks COULD NOT TEST": 2,
-    "solid room COULD NOT TEST": 8,
-    "rule 57": 1
+    "solid room COULD NOT TEST": 10,
+    "rule 57": 1,
+    "clipcheck": 1
    }
   }
  },
