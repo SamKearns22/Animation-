@@ -77,7 +77,7 @@ cells_w = [(SH.ALL[n]['label'], fig(wc[n], PP), False) for n in wom]
 today_w = ('Today', fig(tc['today_w'], PP), True)
 page('Women: six body shapes', 'Grey: today\'s woman (the same as Hourglass). All 1.68 m',
      [(None, [today_w] + cells_w[:3]), (None, cells_w[3:])], f'{O}/p2-women.jpg')
-NOTES = {'m_heavy': ['Not right yet: seated he goes back to average', 'width; his legs stay thin; side on, the arm', 'hides the belly'],
+NOTES = {'m_heavy': ['Not right yet: front on his shoulders are a stiff', 'box; seated he goes back to average width;', 'his legs stay thin; side on the arm hides the belly'],
          'w_pear': ['Not right yet: turned, side on and seated', 'her hips are lost']}
 rows = []
 for n in ('m_heavy', 'w_pear'):

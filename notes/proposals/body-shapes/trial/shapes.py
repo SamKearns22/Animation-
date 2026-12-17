@@ -112,6 +112,8 @@ def install():
     SS.build = mbuild
 
 
+MUSCLE_R22 = 0.14   # 17 Dec redraw: the athletic arm's swell on the new (R22) arm, half the old 0.28
+
 SUIT_M = 'suit 66 72 84, shirt white, tie 150 40 46'
 SUIT_W = 'suit 112 50 86, shirt white, no tie, open collar'
 
@@ -150,4 +152,6 @@ def load(names, height=None, today=False):
             if 'front' in d:
                 sp['figure'] = n
             sp['mh'] = d['mh']
+            if d.get('muscle') and sp.get('arm_r22'):
+                sp['arm_bulge'] = MUSCLE_R22   # the swell was set on the old, thinner arm; on the R22 arm it doubled up
     return out
