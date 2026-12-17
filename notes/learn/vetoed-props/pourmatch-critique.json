@@ -1,0 +1,11 @@
+{"round": 1, "stage": "moves", "panels": [
+ {"t": 26.5, "crop": null, "is": "Trump back at his desk with a kerosene bottle; the aide stands right", "parts": "APOM", "beat": "He comes back carrying a bottle of kerosene, staring at the aide"},
+ {"t": 27.1, "crop": [140, 600, 940, 1300], "is": "the pour: the open bottle tipped over the bill on the desk, his other hand braced on the desk", "parts": "APOM", "beat": "He dumps kerosene over the paper and the desk"},
+ {"t": 27.7, "crop": null, "is": "the pour sweeping across the desk", "parts": "APOM", "beat": "He dumps kerosene over the paper and desk, never breaking eye contact"},
+ {"t": 28.7, "crop": null, "is": "bottle dropped behind the desk; a matchbox from his jacket pocket", "parts": "APOM", "beat": "He whips out a matchbox"},
+ {"t": 29.36, "crop": [140, 600, 940, 1300], "is": "the strike: the match struck on the box's strip, flaring", "parts": "APOM", "beat": "He lights a match"},
+ {"t": 29.7, "crop": null, "is": "the lit match held up before his chest", "parts": "APOM", "beat": "He holds the lit match, staring at the aide"},
+ {"t": 29.95, "crop": [140, 600, 940, 1300], "is": "the lit match falling onto the wet bill", "parts": "APOM", "beat": "He drops the match"},
+ {"t": 30.4, "crop": null, "is": "the kerosene catching where the match landed", "parts": "APOM", "beat": "He sets the desk on fire"},
+ {"t": 32.2, "crop": null, "is": "the fire across the wet desk; they stare at each other across the flames", "parts": "APOM", "beat": "They stare at each other across the flames"}
+], "notes": []}

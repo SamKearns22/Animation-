@@ -285,7 +285,7 @@ def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None)
     tops of the feet, shorter legs). Steeper than HIGH degrees, draw them with lying.stand (in 3D) instead."""
     LAST_TURNED.clear()                           # R7 chat 10: turned_curves_fault reads this person's only
     import limbs
-    with limbs.one_line(sp):                      # a new film's shoulder join as one part (limbs.ONE_LINE)
+    with limbs.one_line(sp, yaw):                 # a new film's shoulder join as one part (limbs.ONE_LINE)
         if tilt is None:
             return _person(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, None)
         old = _E[0]

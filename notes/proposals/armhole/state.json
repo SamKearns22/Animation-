@@ -3,5 +3,13 @@
  "problem": "9f5839842ca4b27a",
  "chat": "e4cb39198191f19e",
  "prompts": "090ab72bc435bcb1",
- "shape": 2
+ "shape": 2,
+ "key": {
+  "V1": "chat",
+  "V2": "helper B",
+  "V3": "helper A"
+ },
+ "judged": 1797512826.729258,
+ "recorded": 1797513097.919496,
+ "pick": "helper B"
 }

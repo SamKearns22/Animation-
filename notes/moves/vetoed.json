@@ -247,5 +247,71 @@
    ]
   ],
   "note": "stand_up 1.2 s (lean x0.35 face-on), lapel cross-draw, recoil kick 0.05 up / 0.25 back per shot, backhand flick across the chest, gun flies off our left under gravity; checked on frames 9.47-15.0"
+ },
+ "kerosene pour, matchbox, strike, drop (practice)": {
+  "tries": 5922,
+  "passed": 109,
+  "plan": [
+   [
+    "walk in with the bottle",
+    25.080000000000002
+   ],
+   [
+    "tip over the bill",
+    26.68
+   ],
+   [
+    "sweep across the desk",
+    27.03
+   ],
+   [
+    "bottle let go at his side",
+    28.58
+   ],
+   [
+    "matchbox from his pocket",
+    28.68
+   ],
+   [
+    "strike",
+    29.28
+   ],
+   [
+    "match let go over the wet at (0.14, 2.78)",
+    29.77227629673517
+   ],
+   [
+    "fire",
+    30.080000000000002
+   ]
+  ],
+  "note": "notes/learn/vetoed-props/pourmatch.py; he stands on the film mark (0.0, 3.45); scan faults: 0; physics: ok"
+ },
+ "axe chops (practice, chat 2)": {
+  "tries": 729,
+  "passed": 73,
+  "plan": [
+   [
+    "carry",
+    0.0
+   ],
+   [
+    "chop 1 bite at (0.36, 2.76)",
+    1.8
+   ],
+   [
+    "chop 2 bite at (0.36, 2.76)",
+    3.2
+   ],
+   [
+    "chop 3 bite at (0.36, 2.76)",
+    4.6
+   ],
+   [
+    "throw",
+    5.6
+   ]
+  ],
+  "note": "notes/learn/vetoed-props/axe.py; swing over his left shoulder, via low on the left; he stands at z 3.45 (the film mark 3.45 is inside the desk); scan faults: 0"
  }
 }

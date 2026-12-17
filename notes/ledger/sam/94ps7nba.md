@@ -41,3 +41,9 @@ Hello, can I just check? Are they failing because it clips into his head, or are
 ### 2026-12-17T13:05:32
 Yes, absolutely. It's not a problem if an item goes across the face or the hair while he's swinging an axe. And I've never implied that that's a problem. In fact, it makes sense when somebody is making that particular movement.
 
+### 2026-12-17T13:32:52
+When you say you're running the full plan, what does that mean?
+
+### 2026-12-17T13:33:03
+Stop and write handover in this chat
+

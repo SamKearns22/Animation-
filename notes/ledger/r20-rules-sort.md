@@ -2,7 +2,7 @@
 
 Written by `source/ledger.py` (do not edit by hand; the record is the .json beside it). Each round's check results and check sheet text are in the folder of the same name.
 
-**Estimate ?% of a week; spent 13.27%; 12 chats, 0 rounds, 0 notes, 0 repeated.**
+**Estimate ?% of a week; spent 13.74%; 12 chats, 0 rounds, 0 notes, 0 repeated.**
 
 Source: **app** = the app’s own figure for that chat (real); **est** = the transcript estimate (chats the app cannot show, or not yet imported with `ledger.py app`).
 
@@ -16,7 +16,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 | 2026-12-10 | c4595860 | est | sonnet | auto |  | 0.54 |  | 0 | 0 |
 | 2026-12-17 | 8bcec6d1 | est | opus | auto |  | 0.18 |  | 0 | 0 |
 | 2026-12-17 | 30cb9e37 | est | opus | auto |  | 0.52 |  | 0 | 0 |
-| 2026-12-17 | 0478d850 | est | opus | auto |  | 2.26 |  | 0 | 0 |
+| 2026-12-17 | 0478d850 | est | opus | auto |  | 2.73 |  | 0 | 0 |
 | 2026-12-17 | 4b4856e7 | est | opus | auto |  | 1.53 |  | 0 | 0 |
 | 2026-12-17 | c6b99159 | est | opus | auto |  | 1.83 |  | 0 | 0 |
 | 2026-12-17 | c49265ce | est | opus | auto |  | 3.72 |  | 0 | 0 |
@@ -30,7 +30,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-10 c4595860 (auto): 81 steps, history 162k at the end; tool search 34.9%, Claude's words (thinking and writing) 32.5%, start-up reading 13.6%, renders 9.6%, messages and reminders 6.3%, small shell commands (listing, moving, copying) 1%, whole-file .py read 0.8%, pictures 0.5%, app tools (chats, files sent) 0.4%, edit results 0.4%
 - 2026-12-17 8bcec6d1 (auto): 12 steps, history 60k at the end; start-up reading 65.4%, tool search 19%, Claude's words (thinking and writing) 12.3%, messages and reminders 3.3%
 - 2026-12-17 30cb9e37 (auto): 39 steps, history 110k at the end; start-up reading 27.5%, tool search 26.8%, Claude's words (thinking and writing) 24.9%, messages and reminders 8.3%, reading chat records 7.3%, page.py 2%, renders 2%, small shell commands (listing, moving, copying) 0.6%, app tools (chats, files sent) 0.5%
-- 2026-12-17 0478d850 (auto): 100 steps, history 176k at the end; Claude's words (thinking and writing) 33.8%, tool search 28.5%, start-up reading 16.9%, messages and reminders 5.7%, pictures 3.8%, reading notes 2.7%, renders 2.6%, page.py 1.8%, whole-file .py read 1.2%, edit results 1.2%, helper results 0.9%, app tools (chats, files sent) 0.7%, reading kit code 0.2%
+- 2026-12-17 0478d850 (auto): 110 steps, history 186k at the end; Claude's words (thinking and writing) 30.4%, tool search 22.4%, memory lapses (re-paying for the whole chat after a gap) 14.7%, start-up reading 14.6%, messages and reminders 5.2%, pictures 3.1%, reading notes 2%, renders 1.9%, app tools (chats, files sent) 1.6%, page.py 1.4%, whole-file .py read 0.9%, edit results 0.9%, helper results 0.7%, reading kit code 0.2%, reading chat records 0.2%
 - 2026-12-17 4b4856e7 (auto): 82 steps, history 188k at the end; Claude's words (thinking and writing) 29.4%, tool search 19.5%, memory lapses (re-paying for the whole chat after a gap) 19.1%, start-up reading 11.8%, pictures 6.7%, messages and reminders 3.9%, edit results 2.8%, renders 2.4%, page.py 1.3%, app tools (chats, files sent) 1.3%, running checks and tools 1%, film-file search 0.3%, small shell commands (listing, moving, copying) 0.2%, reading notes 0.2%
 - 2026-12-17 c6b99159 (auto): 121 steps, history 221k at the end; Claude's words (thinking and writing) 37.2%, tool search 29%, start-up reading 11.5%, pictures 7.8%, whole-file .py read 4.6%, messages and reminders 4.3%, renders 2.3%, reading notes 0.7%, small shell commands (listing, moving, copying) 0.6%, edit results 0.6%, reading kit code 0.4%, app tools (chats, files sent) 0.4%, page.py 0.3%, running checks and tools 0.2%, reading chat records 0.1%
 - 2026-12-17 c49265ce (auto): 177 steps, history 322k at the end; Claude's words (thinking and writing) 30.5%, messages and reminders 24.6%, tool search 24.3%, start-up reading 8.3%, pictures 6.7%, edit results 1.3%, running checks and tools 1.1%, whole-file .py read 1%, page.py 0.7%, small shell commands (listing, moving, copying) 0.5%, app tools (chats, files sent) 0.5%, reading kit code 0.3%, reading notes 0.1%, reading chat records 0.1%
@@ -44,7 +44,7 @@ Source: **app** = the app’s own figure for that chat (real); **est** = the tra
 - 2026-12-10 c4595860 (auto): Claude's words 32.2%, carried history 24.1%, new writes 23.9%, start-up floor 19.8%. Biggest origins: Claude's words 47.2%, result: tool search 22.4%, start-up floor 19.8%. Leftover 0%
 - 2026-12-17 8bcec6d1 (auto): start-up floor 66.7%, new writes 21.5%, Claude's words 10.1%, carried history 1.8%. Biggest origins: start-up floor 66.7%, result: tool search 17.4%, Claude's words 12.5%. Leftover 0%
 - 2026-12-17 30cb9e37 (auto): start-up floor 34.9%, new writes 27.9%, Claude's words 22.2%, carried history 15.1%. Biggest origins: start-up floor 34.9%, Claude's words 31.7%, result: tool search 15.9%. Leftover 0%
-- 2026-12-17 0478d850 (auto): Claude's words 28%, carried history 27.4%, start-up floor 23.3%, new writes 21.3%. Biggest origins: Claude's words 46.6%, start-up floor 23.3%, result: tool search 13.7%. Leftover 0%
+- 2026-12-17 0478d850 (auto): new writes 35.3%, carried history 23.6%, Claude's words 22.7%, start-up floor 18.4%. Biggest origins: Claude's words 38.3%, cache re-write 18.5%, start-up floor 18.4%. Leftover 0%
 - 2026-12-17 4b4856e7 (auto): new writes 42.8%, Claude's words 22.4%, carried history 21.1%, start-up floor 13.7%. Biggest origins: Claude's words 34.3%, cache re-write 22.3%, start-up floor 13.7%. Leftover 0%
 - 2026-12-17 c6b99159 (auto): carried history 32.8%, Claude's words 29.9%, new writes 21.2%, start-up floor 16.2%. Biggest origins: Claude's words 52.2%, start-up floor 16.2%, result: tool search 14.4%. Leftover 0%
 - 2026-12-17 c49265ce (auto): carried history 36.9%, new writes 32.5%, Claude's words 20.8%, start-up floor 9.9%. Biggest origins: Claude's words 36.4%, messages and reminders 29.3%, result: tool search 14.3%. Leftover 0%

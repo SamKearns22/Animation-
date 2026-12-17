@@ -419,6 +419,24 @@ def _recoil(t):
     return max(_blip(t, T[f'shot{i}'], 0.05, 0.25) for i in (1, 2, 3, 4))
 
 
+def _axe():
+    """The axe, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+    p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import vetoed_axe
+    return vetoed_axe
+
+
+def _pm():
+    """The pour and the match, built by moves by numbers in the practice folder (Sam, 17 Dec: Right First Time)."""
+    p = os.path.join(os.path.dirname(HERE), 'notes', 'learn', 'vetoed-props')
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import pourmatch
+    return pourmatch
+
+
 def trump_pose(t, sp, walking):
     """(joints, forward): his body for the beat at t; forward = hands reach out over the desk top (drawn over it)."""
     import moves
@@ -432,6 +450,9 @@ def trump_pose(t, sp, walking):
     j = moves.gait(sp, t, 'brisk') if walking else V.standing(sp)
     j['props'] = []
     fwd = False
+    if T['in1'] <= t < T['out2']:                                        # the axe, by moves by numbers (axe chat 4:
+        return _axe().trump_axe(t, j, f, walking, T)                     # notes/learn/vetoed-props/vetoed_axe.py;
+    #                                                                      the board's axe branch below is no longer reached)
     if T['draw'] <= t < T['out1']:                                       # the pistol: drawn, four shots, tossed
         if not walking:
             V.arm_to(j, 'L', (-166, 470, 40), 'back', 'fist')
@@ -457,27 +478,17 @@ def trump_pose(t, sp, walking):
             V.arm_to(j, 'R', (70, 300, 140), 'down', 'fist')
             V.arm_to(j, 'L', (-30, 380, 120), 'down', 'fist')
             j['props'] = [VP.axe((0.5, -0.8, 0.2), f)]
-    elif T['in2'] <= t < T['matchbox']:                                  # the kerosene
-        if t < T['pour']:
-            V.arm_to(j, 'R', (150, 360, 120), 'down', 'fist')
-            j['props'] = [VP.bottle(0.0, f / PROP_K['bottle'], REC)]
-        else:
-            V.arm_to(j, 'R', (40, 250, 330), 'out', 'fist')
-            tilt = -115.0 * _ease((t - T['pour']) / 0.4)         # tipped towards the bill (our right)
-            j['props'] = [VP.bottle(tilt, f / PROP_K['bottle'], REC)]
-            fwd = True
-    elif T['matchbox'] <= t < T['fire']:                                 # the matchbox and the match
-        V.arm_to(j, 'L', (-170, 200, 200), 'down', 'fist')          # chest high, apart: box in one hand, match in
-        V.arm_to(j, 'R', (120, 170, 240), 'down', 'fist')         # the other, both clear of his face
-        j['props'] = [VP.matchbox(f / PROP_K['match']), VP.match(t >= T['strike'], f / PROP_K['match'], t)]
-        fwd = True
+    elif T['in2'] <= t < T['matchbox']:                                  # the kerosene (practice chat's,
+        return _pm().pose(t, sp, walking, j)                             # notes/learn/vetoed-props/pourmatch.py)
+    elif T['matchbox'] <= t < T['fire'] + _pm().AFTER:                   # the matchbox, strike, drop (the same)
+        return _pm().pose(t, sp, walking, j)
     j['grip'] = {sd for sd in ('L', 'R') if j['props'] and j.get('hand', {}).get(sd) == 'fist'
                  and (sd == 'R' or T['in1'] <= t < T['drop_axe'] or T['matchbox'] <= t < T['fire'])}
     return j, fwd
 
 
 
-PROP_K = dict(gun=1.8, bottle=1.5, match=2.2)   # the small props drawn bigger than life so they read on a phone at
+PROP_K = dict(gun=1.8, bottle=1.0, match=2.2)   # bottle life size (Sam, 18 Dec: at 1.5x it ran through his arm); the small props drawn bigger than life so they read on a phone at
 #                                                 this distance (as prepper_cast.glock's `size` for a far figure)
 REC = {}                                          # where the bottle's mouth was drawn this frame (for the stream)
 
@@ -528,8 +539,6 @@ def trump_items(t, cm):
             lay.putalpha(Image.fromarray((mk & (A[..., 3] > 0)).astype('uint8') * 255))
             im.alpha_composite(lay)
         out.append((0.0, MS.DESK[1] - 0.03, arms))
-    if T['pour'] + 0.3 <= t < T['matchbox']:
-        out.append((0.0, MS.DESK[1] - 0.06, stream))
     return out
 
 
@@ -562,16 +571,14 @@ def paper_item(t):
     y = 0.766                                      # the desk top (0.76 m) plus a hair
     shots = sum(t >= T[f'shot{i}'] for i in (1, 2, 3, 4))
     chops = sum(t >= T[f'chop{i}'] for i in (1, 2, 3))
-    wet = _ease((t - T['pour'] - 0.3) / 1.4) if t >= T['pour'] + 0.3 else 0.0
+    wet = _pm().wet_on_bill(t) if t >= T['pour'] else 0.0      # where the kerosene really landed (pourmatch)
 
     def P(u, v, dx=0.0, dz=0.0):
         return (cx + dx + u * math.cos(a) - v * math.sin(a), y, cz + dz + u * math.sin(a) + v * math.cos(a))
 
     def draw(im, c):
-        if wet > 0:                                # the wet patch, darker wood, spreading from under the bill
-            r = 0.12 + 0.3 * wet
-            MS.poly(im, c, [(cx + r * math.cos(k * 0.5) * (1 + 0.15 * math.sin(k * 1.7)), 0.7615,
-                             cz + 0.6 * r * math.sin(k * 0.5)) for k in range(13)], (78, 44, 22), None, 0)
+        if t >= T['pour']:                         # the wet patch where the drops landed (pourmatch)
+            _pm().draw_wet(im, c, t, 'desk')
         for i in range(chops):                     # a gash in the desk top per chop
             gx = cx - 0.08 + 0.08 * i
             MS.lines(im, c, [(gx - 0.09, 0.7625, cz - 0.03 + 0.02 * i), (gx + 0.09, 0.7625, cz + 0.01 + 0.02 * i)],
@@ -588,6 +595,8 @@ def paper_item(t):
                 v = -dpt / 2 + 0.05 + r * 0.035
                 MS.lines(im, c, [P(max(u0, -w / 2 + 0.03), v, dx, dz), P(min(u1, w / 2 - 0.03), v, dx, dz)],
                          (150, 150, 150), 1.0)
+        if t >= T['pour']:                         # the soak on the bill
+            _pm().draw_wet(im, c, t, 'paper')
         for i, (hu, hv) in enumerate(HOLES[:shots]):   # the bullet holes, black with a torn pale ring
             q = P(hu, hv)
             MS.poly(im, c, [(q[0] + 0.012 * math.cos(k), y + 0.0005, q[2] + 0.012 * math.sin(k))
@@ -596,19 +605,8 @@ def paper_item(t):
 
 
 def fire_item(t):
-    """The desk top burning (MidTerminal's flat flames, standing on the desk's top front edge), growing in 0.6 s."""
-    grow = _ease((t - T['fire']) / 0.6)
-
-    def draw(im, c):
-        k = _scale(im)
-        (xl, yl), _ = c.project((-0.85, 0.76, DESK_FRONT + 0.15))
-        (xr, yr), _ = c.project((0.85, 0.76, DESK_FRONT + 0.15))
-        (_, yt), _ = c.project((0.0, 0.76 + 0.5, DESK_FRONT + 0.15))
-        lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
-        MV.flames(ImageDraw.Draw(lay), (xl + xr) / 2 * k, (yl + yr) / 2 * k, (xr - xl) * k, (yl - yt) * k * grow,
-                  t, 11, n=9, lw=3.0 * k)
-        im.alpha_composite(lay)
-    return (0.0, DESK_FRONT - 0.05, draw)
+    """The kerosene alight from where the match landed, across the wet only (pourmatch.fire_item, by numbers)."""
+    return _pm().fire_item(t)
 
 
 def flying_gun_item(t):
@@ -685,6 +683,10 @@ def people_at(t):
             out.append(paper_item(t))
         if T['toss'] <= t < T['toss'] + 0.6:
             out.append(flying_gun_item(t))
+        if T['drop_axe'] - 0.2 <= t < T['out2'] + 1.0:
+            out += _axe().axe_items(t, T)                       # the axe thrown down (vetoed_axe.py)
+        if T['pour'] <= t < T['fire'] + 2.0:
+            out += _pm().items(t)
         if t >= T['fire']:
             out.append(fire_item(t))
     return out
@@ -711,10 +713,12 @@ def still(t):
 
 
 def _frame_job(a):
+    import humancheck as HC
     t, path = a
     B.SS = body.SS = 1
+    HC.frame_begin()
     still(t).save(path, quality=92)
-    return path
+    return t, HC.frame_end(t)                       # the body check, every person, every drawing
 
 
 def voice_track(t0, t1):
@@ -739,14 +743,19 @@ def clip(path, t0, t1):
     from multiprocessing import Pool
     tmp = tempfile.mkdtemp(prefix='vetoed-clip-')
     jobs = [(t0 + i / FPS, os.path.join(tmp, f'f{i:04d}.jpg')) for i in range(int(round((t1 - t0) * FPS)))]
+    import humancheck as HC
+    hc = HC.Writer(os.path.basename(path))
     with Pool(os.cpu_count() or 2) as pool:
-        pool.map(_frame_job, jobs, chunksize=2)
+        for t, faults in pool.imap(_frame_job, jobs, chunksize=2):
+            hc.frame(t, faults)
     import audiokit as A
     wav = os.path.join(tmp, 'voice.wav')
     A.write_wav(wav, voice_track(t0, t1))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'f%04d.jpg'),
                     '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', '24',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', path], check=True)
+    hc.finish(path, notes=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notes',
+                                            'vetoed.md')).read())
     return path
 
 

@@ -1,46 +1,79 @@
-# Handover: Vetoed practice, axe chat 3 to axe chat 4 (17 Dec, ~12:40). READ THIS FIRST.
+# Handover: Vetoed practice, axe chat 4 to axe chat 5 (17 Dec, ~13:35). READ THIS FIRST.
 
-Rules that bite: 102 (moves by numbers), 30 (a note given twice), Statement Two, Right First Time. Chat 2's handover
-(the method, what failed before, Sam's "laughably inadequate" rejection of chat 1) is in notes/archive/vetoed-handovers.md.
-**Sam's words this chat:** (1) "I want these movements to be done in alignment with our Right First Time rule. That
-means we use our best tools for the job and run the full process." (2) my estimate (1.5-2 h for the axe) was "far too
-much time". (3) "do the wrists and the axe here, and open another chat for the pour and the match strike, as that
-should be easier". (4) "we are using simple circles as our hands ... those movements are implied in the simplicity of
-the circle hand ... you're just artificially locking the moves because you're seeing the circle wrists as static ...
-we're not actually really changing the wrists". (5) "Stop and write a full handover."
-**Split:** the pour, matchbox, strike, drop and fire belong to the pour-and-match chat (session_01GznaAV53Tcsv3LA438v7Je,
-opened by chat 3, Opus high); this job is the axe only. The moves chat removed its stand-ins; board 2's key poses hold
-the beats in source/vetoed.py (hook `elif T['in1'] <= t < T['drop_axe']:`, extend to T['out2']). His mark stays 3.45
-(moves chat's call); the blade must land ON vetoed.PAPER (x 0.1, z 2.68): paper_item cuts it on T['chop1..3'] (rule 5).
-**Done (chat 3), all in axe.py unless named:**
-- Tops: hands 25-35 cm forward (15 cm grazed his chest). Pushed.
-- The wrist, Sam's point (4): MEASURED first: all 61 haft-into-forearm faults were 2-3 cm grazes within 8 cm of the
-  wrist, none deeper. `_forearm_overlap`: the forearm's last 8 cm (WRIST) may take the haft up to 3.5 cm (WRIST_DEEP);
-  the rest of the arm, elbow, body and head keep the 2 cm TOUCH. No drawing change (circle hands). After it, a straight
-  top-to-bite tally: arm faults nearly gone; left: FACE (axe over his head/hair on screen) and REACH (R fist off grip).
-- Planned at the FILM's spot: SPOTS (3.41, 3.45, 3.49), BILL = PAPER (0.1, 2.68), facing_at/V_REST on SPOTS[1]; his
-  torso-vs-desk test skipped below z 3.6 (the known mark fault: belly 12 cm in the desk, the moves chat's), arms, hands
-  and head still tested against the desk. Checked: the film draws him (midterminal_set.put, facing to_cam) where axe.py
-  judges him (lying.place): scale 0.3% apart, same yaw snap (0, no mirror), so judged numbers carry over.
-- `vetoed_axe.py` (new, NOT hooked in, NOT run yet): trump_axe(t, j, f, walking, T) -> (j, fwd) and axe_items(t, T),
-  keyed on T names (clip_time maps in1/mark1/chop1-3/drop_axe/out2 onto axe.py's WALK/BITES/RELEASE); the axe drawn by
-  practice.draw_axe through the film camera; fwd only when every hidden-by-desk axe point is above the desk top.
-  It restores body.SS after importing practice.py (which sets it to 1).
-**Blocker:** `axe.py plan` at 3.45: bites passing 38, tops passing 26, but "no swing passes": no via point gives a
-whole top -> via -> bite chain with no fault (6 tops x 3 bites tried). Chat 3 was about to tally the chain faults
-(scratch script, lost with the container: per top/bite pair, sweep VIA_GRID, count each fault kind and keep the best
-via's list). Do that first (~10 min, 4 processes), then fix the cause in the tool, not a picture. Likely: FACE on the
-fall (the axe crossing his head on screen between top and via) and REACH at the bite from 3.45 (closer to the desk).
-**Next (Opus, high):** tally -> fix -> `python3 notes/learn/vetoed-props/axe.py plan` (~20 min at 4 processes) ->
-look at every drawing full size where the axe meets his head, hair or arms -> hook vetoed_axe into vetoed.py (the one
-elif + people_at line, agreed with the moves chat) -> render the film's axe span (vetoed.clip) -> clipstamp, seeing.py
-watch, humancheck, critique pack -> send Sam the clip. The walking carry: use what the plan gives; if none passes, say
-so plainly (the moves chat offered an upright axe at his side, hands low).
-**Time:** Sam finds the pace far too slow. Keep runs to what's needed; don't re-sweep what has passed.
-**Needs Sam:** nothing open (he asked for this handover; ask before opening the next chat if he hasn't said).
-**Don't touch:** notes/vetoed.md, the pour/match branches of vetoed.py, the pour-and-match chat's files.
+Rules that bite: 102 (moves by numbers), 30, Statement Two, Right First Time. Chat 3's handover is in
+notes/archive/vetoed-handovers.md (the method, the split, the film's spot 3.45 and BILL = PAPER (0.1, 2.68)).
+**Sam's words this chat:** (1) asked whether the swings failed by hitting his head or only by going near it: NONE hit his
+head (checked every fault: the only real contacts were the haft on his own forearm/upper arm); they failed the picture
+test "axe over his head or hair on screen". (2) His Y, word for word: "Yes, absolutely. It's not a problem if an item
+goes across the face or the hair while he's swinging an axe. And I've never implied that that's a problem. In fact, it
+makes sense when somebody is making that particular movement." (Right First Time point 7: that limit was chat 2's
+invention, not Sam's; never put it back.) (3) "When you say you're running the full plan, what does that mean?" (answered
+in the chat's last message.) (4) "Stop and write handover in this chat."
+**Done (chat 4), all in axe.py unless named; pushed:**
+- Tally (what chat 3 lost): middle-of-swing poses alone: 1712 of 1944 failed REACH (R fist off the haft) at via x -0.5/
+  -0.4; whole chains failed FACE because VIA_GRID alpha (0-30) twisted the swing plane 75 (top) -> 0 -> 55 (bite) half
+  way down, sweeping the axe across his head.
+- Fixes in the tool: axe FACE test replaced by a draw-order test (screen_faults: where the held axe covers his head or
+  hair on screen it must be nearer the lens than the head's front; arms keep the FACE test); VIA_GRID moved towards his
+  middle, the via's alpha from via_alphas(top, bite) (one swing plane); each via judged alone before its chain
+  (judge_via_alone: 1 judge, not 25); S_THROW 0.5 (he lifts it half way back up the swing before the throw: from 0.8 no
+  throw passed, R fist 4-5 cm off); carry 0.32 (the only walking carry with no visible fault); scan skips moments he is
+  off screen (R18, as the plan already did).
+- The passing swing is saved in axe-swing.json; `python3 notes/learn/vetoed-props/axe.py plan reuse` replans only the
+  carry, throw, scan and record (~5 min). Plan without `reuse` re-sweeps everything (~10 min).
+- Result: plan + scan 0 fault times; axe-plan.json written; record in notes/moves/vetoed.json.
+- HOOKED into source/vetoed.py: `_axe()` loader; in trump_pose `if T['in1'] <= t < T['out2']: return
+  _axe().trump_axe(...)` before the pistol branch; people_at adds `_axe().axe_items(t, T)` from drop_axe-0.2 to out2+1.
+  The board's old axe branch is left in place but never reached (left so the pour chat's patch merged cleanly):
+  delete it. Merged with the pour chat's hook (both kept); stills at 18.88, 22.75, 27.0 render.
+- Looked (one sheet, phone size, 17.7-22.75): carry and raise over his left shoulder (screen left) read right; the axe
+  crosses his face on the way down (Sam: fine); thrown out to screen left. NOT yet looked at full size.
+**Blocker (must fix before any clip): the bite lands at (0.36, 2.76), 26 cm right of the bill.** Measured: all 38
+passing bites land at x 0.36-0.71, because HAND_GRID x is (-0.2 .. 0.1): the nearest ones sit at the grid's left
+edge, so the search never tried hands far enough to his left; lower alpha also moves the landing left (alpha 45 with
+butt x -0.17 landed 0.38). Paper_item cuts the bill at chop times, so the cut and the blade now disagree in the film.
+**Next (Opus, high):** HAND_GRID x to (-0.5, -0.4, -0.3, -0.2), ALPHAS add 15; in plan() keep only bites that land ON
+the bill (|lx - 0.1| < 0.08, |lz - 2.68| < 0.1) instead of the nearest; delete axe-swing.json (the bite changes the
+swing) and run `axe.py plan` (if no bite lands on the bill, tally its faults first, as chat 4 did); look full size where
+the axe meets his arms and the desk at the bite; delete the board's dead axe branch; render `python3 source/vetoed.py
+clip OUT 17.0 24.3`; clipstamp, seeing.py watch, humancheck, critique pack; send Sam the clip (CLAUDE.md "Speaking to
+Sam"). Nothing sent to Sam this chat.
+**Pour-and-match:** chat 2 (below) finished, clip sent to Sam, pushed to the main line. Don't touch its files.
+**Needs Sam:** nothing open.
 
-## Pour-and-match chat 1 (session_01GznaAV53Tcsv3LA438v7Je, 17 Dec): STOPPED by Sam mid-plan ("Stop and write a full handover"). READ THIS FIRST if you take the pour.
+## Pour-and-match chat 2 (session_01J1JB7WGWUyTZqWzEqJsXb9, 17-18 Dec): STOPPED by Sam mid-fix ("Stop and write handover"). READ THIS FIRST if you take the pour.
+**Sam's notes on the clip sent (animations/vetoed/pour-and-match.mp4, the OLD 1.5x-bottle version, still on disk):**
+(1) "he flips the bottle underneath his armpit ... It clips through his arm. Why can't you see that?" (2) "It doesn't
+make sense for him to have poured that way when he could just lift the bottle up in front of him and pour." (3) "He
+then like puts the bottle into his body and it disappears." (4) "Make bottle 1x life size instead." (5) (stop message)
+"the vote itself looks rudimentary (a flat yellow rectangle) and needs work" - "vote" is almost surely voice-typing for
+BOTTLE (the bottle reads as a flat yellow block: its label band is a plain rectangle); check with Sam in one line if
+unsure. NEEDS WORK, not started: a bottle with real shape (shoulders, neck, cap ring, a label with a printed word,
+shading), critiqued alone (rule 89), drawn by bottle_shapes() in pourmatch.py (and vetoed_props.bottle for the board).
+**Why the armpit clip was missed (tell Sam this if asked again; rule 30):** prop_solids only tested the bottle while
+the hand had a ROOM point (world_hand); in his own frame (the carry at his side, lowering to his side) the bottle was
+never tested. And the holding forearm was excused WHOLE. My own look sampled small sheets and waved the frames through.
+**Fixed in the tool this round (pourmatch.py, uncommitted until this handover's commit):** prop solids from the DRAWN
+hand solids (any key kind); the holding forearm excused only within WRIST (8 cm) of the fist (a wider bottle-radius
+allowance was tried and Sam STOPPED it: reverted); carry tried (CARRY_TRIES, judge_carry; the original (150,360,120)
+passes at 1x); pour held up before him, nearly upside down (tilt 145-165 both ways, up_tilt tried); the bottle is
+STOOD ON THE DESK after the pour (keys 'low'/'let' at P()['put'], judge_put, bottle_desk_item drawn at put_px = where
+the fist last drew it, measured by put_px() a frame before let-go; no more lowering into his side); P() merge bug fixed.
+source/vetoed.py: PROP_K bottle 1.5 -> 1.0 (Sam's 4).
+**Plan (pourmatch-plan.json, at 1x):** carry 7/7, pour 61/5832 (pour_a (0.38,1.2,2.78) -> pour_b (0.06,1.2,2.83),
+tilt 145, up_tilt 15, lean 12), put 10/36 ((0.42,0.866,3.08) lean 14), drop 35/63, box 13/27; scan 0 faults, physics
+ok. Looked full size 25.6-29.0 (20 frames): no clip into arm or body; bottle in front of him throughout.
+**Not done (next, in order):** the bottle redesign (Sam's 5) -> re-plan if its size/shape changes -> render
+`python3 source/vetoed.py clip animations/vetoed/pour-and-match.mp4 25.0 32.5` (the interrupted render left the old
+file) -> clipstamp (6 known desk false lines only) -> look at EVERY frame where the bottle meets him (25.5-28.7),
+full size -> send Sam ONE plain message. Known small: at 28.5-28.55 the held bottle's base is hidden behind the dark
+desk object to his right and the standing one at 28.6 is drawn in front of it (a 2-frame layer pop): fix by drawing
+the held bottle forward over that object or moving put x.
+**Still open from before:** the fire covers the soaked middle (~0.5 m) not the whole desk (his reach); the aide shows no
+growing alarm here (aide_pose: film/moves chat's); fresh-eye critique pack hunt 2 used (r1-p2), so the next round is r2.
+**Don't touch:** axe.py, vetoed_axe.py, the axe branch.
+
+## Pour-and-match chat 1 (session_01GznaAV53Tcsv3LA438v7Je, 17 Dec): STOPPED by Sam mid-plan ("Stop and write a full handover"). (superseded by chat 2 above)
 **State: no clip made, nothing sent to Sam. The film is untouched** (the hook into source/vetoed.py is saved as a
 patch, not applied, so board 2's key poses still hold those beats). Branch: `claude/vetoed-pour-match`.
 **Files (here):** `pourmatch.py` (the whole move, moveplan order: room, tries, judge, plan, body, scan, record; header
