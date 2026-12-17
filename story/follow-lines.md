@@ -17,6 +17,6 @@ views film by film in `story/metrics.md`.
 - [x] Follow or there will be problems with your payment — dwpd (04 Dec; Sam's own line, his words, replaces "Don't miss the next one 👉")
 - [x] Follow or the beaver cries 👉 — huangderful (06 Dec)
 - [x] Follow for weekly chaos 👉 — coplifting (08 Dec)
-- [ ] One tap. Zero regrets 👉
+- [x] One tap. Zero regrets 👉 — vetoed (17 Dec)
 - [ ] Definitely don't follow 👉
 - [ ] Your mum would follow 👉

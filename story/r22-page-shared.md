@@ -10866,100 +10866,102 @@
 - 1022: `set_cam` The level camera as a 3D set camera (lying.py's bodies and floor-placed people need one).
 - 1028: `site_actors` Every background actor of shot 2 at shot time u: [(depth, draw)].
 
-## coplifting.py (1032 lines)
+## coplifting.py (1057 lines)
 - 1: (the file) Coplifting (notes/coplifting.md): two police officers at a Greggs counter, evasive, while the manager tells them about the daily robber, who comes back and fills a bag from the fridge behind them. Chat 5 build: the shop (story/coplifting-places.txt, ONE plan, two locked cameras: side_a on the shop floor straight on at the counter, side_b behind the counter straight out), the cast (story/coplifting-people.txt) standing where the plan puts them. Started from source/satire_template.py's tables (BENCHMARK, SHOT_CAST, HAS); the drawing follows source/disgraced.py (places kit painter, people kit, views.person). Voices, timing and moves come once Sam's takes arrive. MAP STAND ................. where each person stands on the PLAN (x across as camera A sees it, depth from the street) and which way they face (degrees on the plan: 0 faces camera A, 180 faces camera B) IN_VIEW ............... who each camera draws (side_b's lens stands where the manager would be: she is left out) frame(view, stand) .... one view painted with the people standing: pieces and people far to near from the lens stills ................ both views: python3 source/coplifting.py stills OUT_DIR BENCHMARK ............. rule 3 (from the notes' list) LINES, SHOTS, T ....... the script on stand-in times, the 19 shots (SHOT_VIEW: each shot's camera), the beats employee_at ........... the employee's round behind the manager: coplifting_work.ROUND (coffee, the oven, the worktop; her work moves, the things she moves, a different task each counter-side shot) stand_at(t), picture(t) who stands where at t; the frame at t (the board draws it)
-- 26: HERE (data)
-- 33: FILM (data)
-- 34: NAME (data)
-- 35: HAS (data)
-- 36: TITLE (data)
-- 42: STAND (data)
-- 55: IN_VIEW (data)
-- 59: BENCHMARK (data)
-- 72: _S (data)
-- 75: `_setup` 
-- 90: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 99: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 106: `frame` 
-- 189: COUNTER_HANDS (data)
-- 192: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
-- 205: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case ¦ (painted far to near, the whole case is nearer the lens than her body; the hands rest on its top).
-- 250: FRONT_CASE_D (data)
-- 251: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it ¦ (rule 75's KEEP_CLEAR: the Hook Text must not cover a face).
-- 270: KEEP_CLEAR (data)
-- 272: WORK_TOUCH (data)
-- 273: GRAB_TOUCH (data)
-- 276: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the ¦ product's picture point) while his hand is on it, else None. Before the first grab and after he stops: the bag hanging at his side (its fill so far).
-- 373: YANK_POLE (data)
-- 377: `_mix` 
-- 381: STEP_LIFT (data)
-- 384: `_rest_feet` The room points of his two soles as the ordinary drawing puts them, standing at depth dd (so a sidestep starts ¦ and ends exactly on the standing drawing: no jump at either end). {'L': (x, d, 0), 'R': ...}, room sides.
-- 421: `robber_step` Chat 15: his sidestep along the fridge between grab spots (coplifting_grab.spot), drawn with stepup: each sole ¦ a room point, the one leading the move (his left going towards camera B, his right going away) lifted and set down first, then the other; a planted sole never moves on the floor (stepup.slides, the no-skate rule). Returns (screen x, neck y, scale, joints) or None when he is not stepping.
-- 457: STEP_ANKLES (data)
-- 460: LOOK_LEAD (data)
-- 461: HEAD_TURN (data)
-- 462: NOD_RANGE (data)
-- 465: `_look_at_product` Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just ¦ before each reach until his fist closes, his head turns and tips to the product (its own grip point on the shelf), then eases back as he yanks it to the bag. Sets j['nod'] and j['_head_yaw'] (views' head turn).
-- 518: OUTSIDE (data)
-- 519: STREET_END (data)
-- 520: _WALK (data)
-- 523: `walk_route` 
-- 530: `door_x` Where his route crosses the shop front's plane (x).
-- 538: WALK_V (data)
-- 539: LOWER (data)
-- 540: TURN (data)
-- 541: FRONT_D (data)
-- 543: DOOR_MAX (data)
-- 546: PALM_LEAD (data)
-- 550: `_ang` 
-- 555: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down) ¦ for t after "That's crazy"; gone=True once he is past the end of the shop front.
-- 590: STREET_START (data)
-- 591: _IN (data)
-- 594: `arrive_route` 
-- 601: `_route_len` Metres along pts; with upto_d, only till the walk first crosses that depth.
-- 612: FRONT_END (data)
-- 618: `_arrive_times` (t0 he sets off, t1 his last step lands, phase, v): v the walking speed that puts him at the front's end at ¦ T['in'] and through the doorway at T['door_in'] (about 1 m/s, a brisk walk; the gait's stride follows it, so no skating); phase shifts the gait so the walk ends on a whole cycle.
-- 630: `robber_arrive` Where the robber is as he comes in: dict(x, d, facing, walk, lower=1.0, arriving=True); walk None before he se ¦ ts off (he is out of sight past the shop front) and once he has turned to the fridge. gone=True before he sets off.
-- 655: `_door_in` 0..1 the door swung IN as he comes through (as door_open's push out, mirrored).
-- 681: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as  ¦ he walks through (the push bar crosses his path BAR of the way from the hinge), held at most DOOR_MAX degrees; once he is clear of its swing the closer brings it back (1.2 s).
-- 706: `_ease_c` 
-- 711: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
-- 719: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging ¦ with a small swing, the right hand pushing the door. w: robber_arrive's for the walk in (his empty bag).
-- 764: _SCRIPT (data)
-- 779: ROWS (data)
-- 785: DUR (data)
-- 788: SHOT_VIEW (data)
-- 789: SHOTS (data)
-- 801: _L (data)
-- 802: T (data)
-- 812: SHOT_CAST (data)
-- 819: SHOT_MARKS (data)
-- 820: DOOR (data)
-- 825: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
-- 831: `shot_of` 
-- 835: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
-- 855: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 868: LOOKS_AT (data)
-- 869: LOOK_AWAY (data)
-- 881: WHO (data)
-- 882: ACT_ID (data)
-- 883: ACT_SPAN (data)
-- 893: `act_of` 
-- 897: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by ¦ their length, as the lips are; Sam's takes replace this.
-- 912: TRACK (data)
-- 918: HEAD_LIFE (data)
-- 921: `head_life` 
-- 935: _CODE (data)
-- 936: BLINKS (data)
-- 940: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the ¦ kit (the passed set); the eyes go where the block's focus keys say.
-- 953: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 961: DRAWN (data)
-- 962: _MOVES (data)
-- 965: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places ¦ them; marks unused); head moves sized from each camera's distance.
-- 982: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the ¦ employee's work and the robber's grabbing come in their own blocks later: drawn standing till then).
-- 996: `stills` 
-- 1008: PIECE_FIX (data)
-- 1011: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
+- 27: HERE (data)
+- 34: FILM (data)
+- 35: NAME (data)
+- 36: HAS (data)
+- 37: TITLE (data)
+- 43: STAND (data)
+- 56: IN_VIEW (data)
+- 60: BENCHMARK (data)
+- 73: _S (data)
+- 76: `_setup` 
+- 91: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 100: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 107: `frame` 
+- 190: COUNTER_HANDS (data)
+- 193: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
+- 206: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case ¦ (painted far to near, the whole case is nearer the lens than her body; the hands rest on its top).
+- 251: FRONT_CASE_D (data)
+- 252: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it ¦ (rule 75's KEEP_CLEAR: the Hook Text must not cover a face).
+- 271: KEEP_CLEAR (data)
+- 273: WORK_TOUCH (data)
+- 274: GRAB_TOUCH (data)
+- 277: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the ¦ product's picture point) while his hand is on it, else None. Before the first grab and after he stops: the bag hanging at his side (its fill so far).
+- 374: YANK_POLE (data)
+- 378: `_mix` 
+- 382: STEP_LIFT (data)
+- 385: `_rest_feet` The room points of his two soles as the ordinary drawing puts them, standing at depth dd (so a sidestep starts ¦ and ends exactly on the standing drawing: no jump at either end). {'L': (x, d, 0), 'R': ...}, room sides.
+- 422: `robber_step` Chat 15: his sidestep along the fridge between grab spots (coplifting_grab.spot), drawn with stepup: each sole ¦ a room point, the one leading the move (his left going towards camera B, his right going away) lifted and set down first, then the other; a planted sole never moves on the floor (stepup.slides, the no-skate rule). Returns (screen x, neck y, scale, joints) or None when he is not stepping.
+- 458: STEP_ANKLES (data)
+- 461: LOOK_LEAD (data)
+- 462: HEAD_TURN (data)
+- 463: NOD_RANGE (data)
+- 466: `_look_at_product` Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just ¦ before each reach until his fist closes, his head turns and tips to the product (its own grip point on the shelf), then eases back as he yanks it to the bag. Sets j['nod'] and j['_head_yaw'] (views' head turn).
+- 519: OUTSIDE (data)
+- 520: STREET_END (data)
+- 521: _WALK (data)
+- 524: `walk_route` 
+- 531: `door_x` Where his route crosses the shop front's plane (x).
+- 539: WALK_V (data)
+- 540: LOWER (data)
+- 541: TURN (data)
+- 542: FRONT_D (data)
+- 544: DOOR_MAX (data)
+- 547: PALM_LEAD (data)
+- 551: `_ang` 
+- 556: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down) ¦ for t after "That's crazy"; gone=True once he is past the end of the shop front.
+- 591: STREET_START (data)
+- 592: _IN (data)
+- 595: `arrive_route` 
+- 602: `_route_len` Metres along pts; with upto_d, only till the walk first crosses that depth.
+- 613: FRONT_END (data)
+- 619: `_arrive_times` (t0 he sets off, t1 his last step lands, phase, v): v the walking speed that puts him at the front's end at ¦ T['in'] and through the doorway at T['door_in'] (about 1 m/s, a brisk walk; the gait's stride follows it, so no skating); phase shifts the gait so the walk ends on a whole cycle.
+- 631: `robber_arrive` Where the robber is as he comes in: dict(x, d, facing, walk, lower=1.0, arriving=True); walk None before he se ¦ ts off (he is out of sight past the shop front) and once he has turned to the fridge. gone=True before he sets off.
+- 656: `_door_in` 0..1 the door swung IN as he comes through (as door_open's push out, mirrored).
+- 682: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as  ¦ he walks through (the push bar crosses his path BAR of the way from the hinge), held at most DOOR_MAX degrees; once he is clear of its swing the closer brings it back (1.2 s).
+- 707: `_ease_c` 
+- 712: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
+- 720: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging ¦ with a small swing, the right hand pushing the door. w: robber_arrive's for the walk in (his empty bag).
+- 767: _SCRIPT (data)
+- 783: ROWS (data)
+- 784: SOUNDS (data)
+- 795: DUR (data)
+- 798: SHOT_VIEW (data)
+- 799: SHOTS (data)
+- 811: _L (data)
+- 812: T (data)
+- 822: SHOT_CAST (data)
+- 829: SHOT_MARKS (data)
+- 830: DOOR (data)
+- 835: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 841: `shot_of` 
+- 845: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk): ¦ the robber comes back at "Oh look, he's back", fills his bag at the fridge, stops after "That's crazy" and walks out of the door during the last lines.
+- 865: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 878: LOOKS_AT (data)
+- 879: LOOK_AWAY (data)
+- 891: WHO (data)
+- 892: ACT_ID (data)
+- 893: ACT_SPAN (data)
+- 903: `act_of` 
+- 907: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by ¦ their length, as the lips are; Sam's takes replace this.
+- 923: TRACK (data)
+- 929: HEAD_LIFE (data)
+- 932: `head_life` 
+- 946: _CODE (data)
+- 947: BLINKS (data)
+- 951: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the ¦ kit (the passed set); the eyes go where the block's focus keys say.
+- 964: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 972: DRAWN (data)
+- 973: _MOVES (data)
+- 976: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places ¦ them; marks unused); head moves sized from each camera's distance.
+- 993: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the ¦ employee's work and the robber's grabbing come in their own blocks later: drawn standing till then).
+- 1007: `stills` 
+- 1019: PIECE_FIX (data)
+- 1022: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
+- 1027: `soundtrack` 
 
 ## coplifting_cast.py (95 lines)
 - 1: (the file) Coplifting's cast picture (chat 3, 7 Dec; rule 89): the five people in costume from the people file (story/coplifting-people.txt; clothes in source/people_work.py), the robber carrying his bag for life. pose(sp, bag) ..... the standing pose; bag: 0..1 (the robber's bag for life in his near hand), None: no bag draw(img, cam, x, y, s, sp, yaw, bag) .. one figure lineup(OUT) ....... the cast picture for Sam: row 1 all five front on at their true heights (the bag full); row 2 the same turned three-quarter; row 3 side-on as camera B sees them (the officers side by side, the robber side-on with the bag); row 4 their heads, front on, larger. The house paper look on the whole picture (rule S7). Also writes the clean picture (OUT with -clean) for the checks and the critique. python3 source/coplifting_cast.py lineup OUT.jpg
@@ -14335,7 +14337,7 @@
 - 732: `plate` One of the lit white plates set into the ring (refs 1, 4): a white disc in a dark rim.
 - 738: `goblet` A cut-crystal goblet standing at (x, y) = its foot: patterned bowl, short stem, round foot (refs 28-34).
 
-## vetoed.py (771 lines)
+## vetoed.py (780 lines)
 - 1: (the file) Vetoed (notes/vetoed.md, beats notes/vetoed-beats.md): a Republican aide brings Trump the Epstein Files Transparency Act to sign; Trump, staring into the aide's eyes the whole time, shoots it, chops it and burns it with the desk. Built from the satire template (guides/satire.md) the way MidTerminal was: the Oval Office in 3D (midterminal_set), the door and walk-in (midterminal_moves), Trump (midterminal_cast), the aide (people kit, story/vetoed-people.txt). STAGE: the shot board (build chat 2, 17 Dec). Everything here is BLOCKING: where each person is and which way they face at each beat, through the two locked cameras, so the board shows the real framing. No move is built yet (rule 11: the board comes before any move): people stand or sit in plain poses between marks; the held paper, pistol, axe, bottle and match are the moves stage's (the props are practised in their side chat, notes/learn/vetoed-props/). Trump is drawn face-on only (rule 38; his turned head is not built: Sam has been asked). MAP LINES ............ the script, word for word; est seconds until Sam's takes replace them T ................ the timeline: every beat of the beat sheet, in seconds (estimates, from the voice later) SHOTS, CAMS ...... the two shots and their locked cameras: 'door' (MidTerminal's door camera), 'desk' (straight on) MARKS ............ the blocking: where the aide and Trump stand at each beat (metres, plan; x east, z north) aide_at() ........ the aide's floor point and facing at t (shot 1 along the door path, shot 2 between marks) trump_at() ....... Trump at t: seated, standing, out left and back (face-on always) paper_item() ..... the bill lying on the desk top in front of Trump (from the lay-down) fire_item() ...... the desk top burning (MidTerminal's flat flames) from T['fire'] picture() ........ the frame WITHOUT captions (the board, stills, the checks read it) python3 source/vetoed.py stills OUT_DIR T [T ...] stills at these times (seconds; the paper look for Sam) python3 source/vetoed.py shots the timeline in numbers python3 source/vetoed.py clip OUT.mp4 T0 T1 a stretch for Sam: frames at 12 a second with the paper look, Sam's voice takes where they fall (gaps left for his sounds) python3 source/rough.py board vetoed OUT.jpg the shot board
 - 37: HERE (data)
 - 49: FPS (data)
@@ -14420,6 +14422,7 @@
 - 710: `voice_track` Sam's cleaned takes (_cleaned) on the film's clock between t0 and t1. Nothing else: Sam adds every other sound ¦ himself.
 - 726: `clip` 
 - 748: `main` 
+- 774: `caption_at` Captions (rule 62) from the kit, on Sam's two takes.
 
 ## vetoed_props.py (142 lines)
 - 1: (the file) vetoed_props: Vetoed's hand props, drawn in the holder's own screen space like prepper_cast.glock (a draw(p, j2) put in the pose's j['props']): the axe, the kerosene bottle, the matchbox and a lit match, the bill held in two hands. Flat house style: flat fills, one ink outline. Sizes are real, in metres (a person unit is views.M_PER_UNIT times the holder's height / 1.75: pass `f`). MAP axe(aim3, f) ........... a felling axe (0.8 m hickory handle, steel head) through both fists, its head along aim3 bottle(tilt, f, rec) ... a 1 L kerosene bottle in the right fist, tipped `tilt` degrees; rec['mouth'] = frame px matchbox(f) ............ the box in the left fist; match(lit, f): the match in the right fist, a flame when lit held_paper(f) .......... the bill held flat in front in both hands, its face to us
