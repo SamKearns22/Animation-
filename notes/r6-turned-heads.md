@@ -136,6 +136,11 @@ Next: build chat 1 (Opus high, session_01J1JB7ZA7LXrDXp7mXvuLcM, opened 17 Dec):
   glasses_arms_turned, far_edge_keeps_hair, pale_hair_inked, turned_hair_has_strands. Kept green: back_neck_flares,
   focus_front_heads, drawn_angle_every_film. turned_heads_for_anyone was already red before this chat (the same crash:
   'The driver (side)' on the retired stand-in head; marked known, left too long) and is unchanged by this work.
+- The wider run (167 tests the change touches): every red was red before this chat on the main line (checked
+  there), or needs 'soundfile' (not installed here), except shoulder_join_one_line, red once in the 6-at-once run
+  and green alone and in a batch, before and after: the turned head's switch (turnhead.NEW) is now cleared even when
+  a head stops on a fault (turnhead.draw wraps draw_head), so no head can leak it into the next test. The check chat
+  reruns `kittests.py --changed` once.
 - Sheet sent to Sam: notes/r6/r6-before-after.jpg (notes/r6/beforeafter.py). heads.py takes R6=1 / R6=0 to force the
   new or old drawing for a finished film's people.
 - Next: chat 2 (Opus medium): the check (point 7): the whole cast set in five views close up and at phone size,

@@ -1064,13 +1064,20 @@ def register(person):
 
 
 def draw(img, p, sp, t, view, hx, hy):
+    """draw_head with R6's switch (NEW) set for this head only, and cleared even if the drawing stops on a fault."""
+    NEW[0], PRIOR[0] = bool(sp.get('turned_r6')), None
+    try:
+        return draw_head(img, p, sp, t, view, hx, hy)
+    finally:
+        NEW[0], PRIOR[0] = False, None
+
+
+def draw_head(img, p, sp, t, view, hx, hy):
     """A registered person's head from three-quarter (45), the side (90), three-quarter behind (135) or behind,
     facing our right: their own front face carried round the head."""
     P = PEOPLE[sp['who']]
     L, prof, widths = P.build(sp)
     SEEN.append((P.who, view))
-    NEW[0] = bool(sp.get('turned_r6'))                       # R6: a new film's head (the hair's fixes)
-    PRIOR[0] = None
     f = TurnFace(hx, hy, YAW.get(view, 0), L, prof, widths, sp.get('down', 0.0) - sp.get('down_tip', 0.0),
                  sp.get('turn', 0.0), sp.get('pitch3d'))
     sp['_tf'] = f                                             # what is worn on the head (a hat) rides this frame
@@ -1109,7 +1116,6 @@ def draw(img, p, sp, t, view, hx, hy):
         ear(p, f, skin)                                       # drawn on top of the hair)
         if view == 'back':                                    # straight from behind: both ears
             ear(p, f, skin, deg=91)
-    NEW[0] = False                                            # R6: only this head
     return fx
 
 
