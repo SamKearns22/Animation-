@@ -157,7 +157,7 @@ LOOKS_AT = {'aide': 'trump', 'trump': 'aide'}     # Trump never looks away from 
 # Trump steps out past its left end, the raised axe keeps headroom; true sizes (desk 1.83 x 0.76 m, Trump 1.90 m, the
 # aide 1.80 m): the aide only looks taller for standing 1.1 m nearer the lens.
 CAMS = {'door': MV.SHOT_CAMS['door'],
-        'desk': ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2500)}
+        'desk': ((0.3, 1.38, -3.0), (0.3, 1.22, 3.0), 2750)}   # 10% closer in (Sam, 17 Dec: "the Trump action is too small"; was 2500)
 BOARD_BEATS = {'desk': [   # each moment of the long desk shot on the board (Sam, 17 Dec: the pistol, axe, kerosene)
     ('paper down', T['lay'] + 0.25), ('the stare', T['stare'] + 1.5), ('shot 1', T['shot1'] + 0.02),
     ('shots 2-4', T['shot3'] + 0.3), ('out left', T['gone1'] + 0.3), ('axe in', T['in1'] + 0.9),
@@ -388,6 +388,7 @@ def aide_pose(t, sp, x, z):
     return j, None
 
 
+FACE_MAX = 18.0                                   # degrees: the most he turns from the lens in shot 1 (front drawing)
 WALK_SPS = 1.7                                    # his steps a second: a careful, proper pace; each step WALK / WALK_SPS
 #                                                   (0.35 m), so the feet match the floor (Sam, 17 Dec: the walk-in
 #                                                   'looks ridiculous': the brisk 2.6-step gait on this 0.6 m/s path
@@ -400,7 +401,14 @@ def _walk_in(t, d, sp):
     held in both hands rides with his body, lifting a touch as he sinks (it has a little weight of its own)."""
     import moves
     x, z, f0 = MV.trump_path(d, DOOR_PATH)
-    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS)
+    # Square-ish to the lens (Sam, 17 Dec: "when the aide turns 3/4 -- still our weakest visual"): the path bends only
+    # 23-32 degrees off the lens, but past 22.5 the kit draws its full 45-degree three-quarter. He faces within
+    # FACE_MAX of the lens (the front drawing) and steps a little across to follow the path (front_walk heading).
+    tc = MS.to_cam(cam_for(t), x, z)
+    off = ((f0 - tc + 180) % 360) - 180
+    f0, heading = tc + max(-FACE_MAX, min(FACE_MAX, off)), 0.0
+    heading = ((f0 - MV.trump_path(d, DOOR_PATH)[2] + 180) % 360) - 180
+    j = moves.front_walk(sp, d, WALK, sps=WALK_SPS, heading=heading)
     j = _hold_paper(j, sp)
     lag = -0.35 * (j['bob'] - moves.front_walk(sp, max(0.0, d - 0.04), WALK, sps=WALK_SPS)['bob'])
     for side in 'LR':                                  # the hands trail the body's dip by a few hundredths of a second
