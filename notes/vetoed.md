@@ -4,15 +4,15 @@ Title: Vetoed. Satire-style film (guides/satire.md), built from `source/satire_t
 Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 
 ## Where things stand (the ONE handover, 15 lines at most: overwrite it at every stage switch; move the old one to notes/archive/FILM-handovers.md)
-- **Rules that bite next:** 74 (beat sheet before drawing), 11 (shot board before any move), 86 (learn first: the chops, pour and match offered as practice)
-- **Done:** plan chat 1 (17 Dec): brief checklist, kit found, estimate (quiet); Sam answered 1-6; beat sheet with acting notes sent; practice and tool chats opened on the side.
-- **Spent against the estimate (rules 24 and 44):** plan: est 1.0 / spent (this chat, see ledger)
-- **Next:** this chat waits for Sam's answers; then (same chat or the one it opens, Opus high) beat sheet, acting notes, aide and props on a cast sheet, shot board.
-- **Needs Sam:** Y on the beat sheet (notes/vetoed-beats.md), its two questions, and his voice recordings.
-- **Read:** guides/job-packs.md "Plan" then "Build"; guides/satire.md Start; guides/beat-sheet-template.md.
-- **Lost / Added:** none yet.
+- **Rules that bite next:** 11 (shot board before any move), 102 (moves by numbers), 38 (Trump face-on only until his turned head is built)
+- **Done:** plan (17 Dec): brief, Sam's answers, beat sheet agreed with acting notes; the aide drawn (story/vetoed-people.txt; sheet sent: animations/vetoed/aide-sheet.jpg).
+- **Spent against the estimate (rules 24 and 44):** plan: est 1.0 / see ledger.
+- **Next:** build chat 2 (Opus, high): source/vetoed.py from the satire template; shot 1 = MidTerminal's door camera with the aide walking in; shot 2 = Huang-derful shot 4's straight-on desk camera (huangderful_s4 CAM4, trump_item, trump_arms_item), no Christmas, no cash, no Jensen; aide standing before the desk on the right, body front-on, eyes on Trump; the paper; then `rough.py board vetoed` and send it.
+- **Needs Sam:** Y on the aide; Y to building Trump's side and three-quarter views (he must walk out left and back: his face is front-on only today).
+- **Read:** guides/job-packs.md "Build"; guides/satire.md Start, Movement, One set one plan.
+- **Lost / Added:** Added: a small flag pin on the aide's lapel (in the plan Sam saw; not drawn yet).
 - **Open rule requests:** none.
-- **For Claude:** reuse `midterminal_set` (Oval Office, `put_seated`), `midterminal_moves` (door, walk-in; shot 1 = MS.COMP 'door'), `midterminal_cast.TRUMP`, `sitting` (stand_up), `prepper_cast.glock`, `prepper_fx` (muzzle flash, debris), `fxsprites` (fire). New: `source/vetoed.py` from the satire template.
+- **For Claude:** midterminal_set (MS.render, DESK_CHAIR, put_seated), midterminal_moves (door_items, trump_item walk-in: use for the aide), midterminal_cast.TRUMP (raises for any non-front view), huangderful_s4 (cam4, trump_item, trump_arms_item), people.load('vetoed'), prepper_cast.glock, fxsprites fire. Practice side chat: notes/learn/vetoed-props/.
 
 ## Plan extras (rules 24-26, 54, 55)
 
@@ -22,7 +22,8 @@ Unmeasured share of the total: about a third (the axe, pour and match moves have
 |---|---|---|---|---|---|---|
 | Oval Office, door shot (shot 1) | KNOWN: midterminal_set / midterminal_moves door + walk-in | same camera as MidTerminal shot 1, the aide replaces Trump in the doorway | sets | 0.3 | MidTerminal reuse | |
 | Oval Office, desk camera (shot 2) | KNOWN set, NEW camera | straight on at the Resolute desk: Trump seated middle, aide standing right cheated front-on; Trump leaves frame left and returns | board | 1.0 | coplifting board 2.2 (half: one new camera) | |
-| Trump, seated then standing | KNOWN: midterminal_cast.TRUMP; sitting.py stand_up | side view at a desk | cast | 0.2 | reuse | |
+| Trump, seated then standing | KNOWN: midterminal_cast.TRUMP; huangderful_s4 seated at the desk; sitting.py stand_up | front view at the desk | cast | 0.2 | reuse | |
+| Trump walking out left and back (side / three-quarter view) | NEW: his face is front-on only (Sam, 5 Dec, Huang-derful note 44) | his own measured face turned | cast | 2.0 | pose-kits 'turned' about 2% | |
 | Republican aide | NEW (people kit, no likeness) | young man, suit; front, side, back on the cast sheet | cast | 1.0 | coplifting cast 2.5 (four people) | |
 | The bill (a sheet of paper) | NEW, small | shows 4 bullet holes, then chopped into pieces, wet, burning | cast | 0.3 | unmeasured | |
 | Pistol | KNOWN: prepper_cast.glock; prepper_fx muzzle flash | held one-handed, aimed down at the desk | cast | 0.2 | reuse | |
@@ -107,7 +108,7 @@ Decisions made (kept so a long session or a new session never has to rediscover 
 - 17 Dec: Sam adds every sound effect himself; we add none. Leave clear gaps at each shot, chop, pour, strike, whoosh.
 - 17 Dec: the axe, pour and match practice runs in its own side chat (Kind: practice, notes/learn/vetoed-props/);
   the four tool faults in their own process chat. Neither holds up the film.
-- 17 Dec: the pistol comes from inside his jacket (beat sheet; Sam can change it).
+- 17 Dec: the pistol comes from inside his jacket (Sam: 1). Trump's last line is completely deadpan, no smile (Sam: 2). Beat sheet agreed.
 - 17 Dec: everything after the cut is one locked camera (the screenplay names only one change); Trump leaves and
   re-enters that frame. Shot 2's framing: see Sam's answer above.
 - 17 Dec: the pistol is the kit's Glock, held in one hand pointed down at the paper while his head stays up.
