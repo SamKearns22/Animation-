@@ -12986,6 +12986,1130 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "f552e191",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.49,
+   "src": "estimate",
+   "sid": "session_01J1JB7Y1fZgqdmjm8XG9DiK",
+   "steps": 125,
+   "hist_k": 185,
+   "kinds": {
+    "film-file search": 11.9,
+    "tool search": 23.0,
+    "page.py": 0.2,
+    "routine": 0.2,
+    "renders": 2.5,
+    "pictures": 3.1,
+    "reading notes": 0.9,
+    "small shell commands (listing, moving, copying)": 1.3,
+    "reading chat records": 0.2,
+    "app tools (chats, files sent)": 0.3,
+    "Claude's words (thinking and writing)": 30.7,
+    "start-up reading": 18.9,
+    "messages and reminders": 6.9
+   },
+   "calls": {
+    "film-file search": 27,
+    "tool search": 79,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 1,
+    "renders": 8,
+    "pictures": 7,
+    "other": 6
+   },
+   "split": {
+    "usd": 5.4397,
+    "total": 5.4397,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 33.1,
+     "start-up floor": 23.9,
+     "Claude's words": 22.0,
+     "new writes": 20.9
+    },
+    "origins": {
+     "Claude's words": 38.7,
+     "start-up floor": 23.9,
+     "result: tool search": 16.8,
+     "messages and reminders": 8.7,
+     "result: film-file search": 7.1,
+     "result: other": 2.5,
+     "result: pictures": 2.1,
+     "result: page.py": 0.1,
+     "result: renders": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 23.9,
+     "thinking": 20.2,
+     "commands": 9.8,
+     "reading kit code": 8.8,
+     "our hooks (start-up, checks after each step)": 8.0,
+     "reading notes": 6.2,
+     "writing code": 4.3,
+     "start-up and handover tools": 4.2,
+     "writing notes": 3.7,
+     "reading film code": 2.9,
+     "looking at pictures": 2.1,
+     "small shell commands (listing, moving, copying)": 1.8,
+     "running checks and tools": 1.3,
+     "reading guides": 0.5,
+     "renders": 0.5,
+     "messages to Sam": 0.4,
+     "background-job notices": 0.3,
+     "git and saving": 0.3,
+     "the app's notices and reminders": 0.3,
+     "helper and chat prompts": 0.3,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 18,
+    "work_pct": 0.23,
+    "reads": [
+     [
+      "source/handover.py",
+      2.0,
+      0.0588
+     ],
+     [
+      "notes/dumbsday.md",
+      2.0,
+      0.0571
+     ],
+     [
+      "source/dumbsday.py",
+      2.0,
+      0.0552
+     ],
+     [
+      "/tmp/dd/f13.png",
+      1.6,
+      0.0448
+     ],
+     [
+      "/tmp/dd/st13s.png",
+      1.6,
+      0.0436
+     ],
+     [
+      "notes/dumbsday-handover-other-account.md",
+      1.4,
+      0.0417
+     ],
+     [
+      "source/cloth.py",
+      1.4,
+      0.0406
+     ],
+     [
+      "source/people_heroes.py",
+      0.6,
+      0.0175
+     ],
+     [
+      "notes/ledger/sam/m8xg9dik.md",
+      0.1,
+      0.0035
+     ]
+    ],
+    "base_pct": 17.6
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 4,
+     "after show": 23
+    },
+    "other": {
+     "shared:branches.py": 1,
+     "guides": 3,
+     "shared:handover.py": 5,
+     "film notes": 4,
+     "shared:cloth.py": 2,
+     "other": 21,
+     "shared:handcheck.py": 8,
+     "shared:acting.py": 8,
+     "shared:actingset.py": 2,
+     "shared:views.py": 3,
+     "shared:cover.py": 2,
+     "shared:placed.py": 4,
+     "shared:world.py": 6,
+     "shared:ready.py": 1,
+     "shared:clipstamp.py": 3,
+     "shared:humancheck.py": 1,
+     "shared:film_engine.py": 5
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git log --oneline -5 && python3 source/branches.py scan ",
+      "",
+      469
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "handover",
+      "",
+      1691
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "notes/ledger/sam/m8xg9dik.md source/handover.py",
+      "cat notes/ledger/sam/m8xg9dik.md; python3 source/handover.py start --film dumbsd",
+      "",
+      471
+     ],
+     [
+      3,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 1130,1200p source/handover.py; python3 source/handover.py --help 2>&1 | h",
+      "",
+      7940
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "^## ",
+      "",
+      2135
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "sed -n 1,40p notes/dumbsday.md; sed -n 126,134p notes/dumbsday.md; sed -n 191,26",
+      "",
+      7812
+     ],
+     [
+      7,
+      "other",
+      "shared:handover.py",
+      "notes/ledger/sam source/handover.py",
+      "ls -t notes/ledger/sam | head -5; python3 source/handover.py start session_9d6ae",
+      "",
+      11507
+     ],
+     [
+      9,
+      "film",
+      "miss",
+      "source/dumbsday.py source/people_heroes.py",
+      "sed -n 300,386p source/dumbsday.py; sed -n 120,145p source/people_heroes.py",
+      "",
+      4897
+     ],
+     [
+      10,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "^def person",
+      "",
+      2077
+     ],
+     [
+      11,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "^def layer",
+      "",
+      3682
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "notes/dumbsday*",
+      "mkdir -p /tmp/dd && ffmpeg -loglevel error -y -ss 13 -i animations/dumbsday-anim",
+      "",
+      118
+     ],
+     [
+      14,
+      "film",
+      "miss",
+      "source/dumbsday.py notes/phone/dumbsday",
+      "sys.argv\\|argv\\[",
+      "",
+      280
+     ],
+     [
+      15,
+      "film",
+      "miss",
+      "source/dumbsday.py",
+      "sed -n 560,700p source/dumbsday.py",
+      "",
+      5471
+     ],
+     [
+      16,
+      "film",
+      "miss",
+      "source/dumbsday.py",
+      "time python3 source/dumbsday.py stills /tmp/dd/st 13 2>&1 | tail -5 && python3 -",
+      "",
+      41
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "notes/logs/*dumbsday*",
+      "cape",
+      "",
+      1219
+     ],
+     [
+      22,
+      "other",
+      "other",
+      "",
+      "cat animations/dumbsday-animatic1.mp4.faults.json | head -c 1500; echo; cat anim",
+      "",
+      1654
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      215
+     ],
+     [
+      28,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "wc -l story/dumbsday-moves.txt && cat story/dumbsday-moves.txt | head -80",
+      "",
+      4482
+     ],
+     [
+      29,
+      "film",
+      "after show",
+      "source/acting.py story/dumbsday-moves.txt source/dumbsday.py",
+      "place",
+      "",
+      4148
+     ],
+     [
+      30,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "^def ",
+      "",
+      4072
+     ],
+     [
+      31,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "sed -n 760,820p source/handcheck.py",
+      "",
+      1610
+     ],
+     [
+      32,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/dumbsday.py",
+      "^SHOTS\\|^T = \\|^T=",
+      "",
+      6061
+     ],
+     [
+      33,
+      "film",
+      "after show",
+      "source/*.py source/dumbsday.py",
+      "CUT_RESTS_OK",
+      "",
+      664
+     ],
+     [
+      34,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "gesture\\|hold\\|at cut\\|until",
+      "",
+      581
+     ],
+     [
+      35,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 10,60p source/acting.py",
+      "",
+      4932
+     ],
+     [
+      36,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "palms up",
+      "",
+      607
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "source/*.py",
+      "point_bent",
+      "",
+      357
+     ],
+     [
+      38,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "RAISED",
+      "",
+      1124
+     ],
+     [
+      39,
+      "film",
+      "after show",
+      "source/dumbsday.py",
+      "acting",
+      "",
+      509
+     ],
+     [
+      40,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/dumbsday.py",
+      "),\n     (",
+      "",
+      947
+     ],
+     [
+      41,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt",
+      "python3 - <<'EOF' p='story/dumbsday-moves.txt'; s=open(p).read() a='slap at \"tel",
+      "",
+      1049
+     ],
+     [
+      42,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "'nod'",
+      "",
+      1878
+     ],
+     [
+      43,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/acting.py",
+      "python3 - <<'EOF' p='story/dumbsday-moves.txt'; s=open(p).read() a='face: defeat",
+      "",
+      57
+     ],
+     [
+      44,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "(time python3 source/handcheck.py dumbsday /tmp/dd/hc --span 9.8 25.4 --every 2)",
+      "",
+      2643
+     ],
+     [
+      45,
+      "other",
+      "shared:views.py",
+      "source/views.py source/acting.py",
+      "def aim",
+      "",
+      2709
+     ],
+     [
+      46,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "python3 -c \" import sys;sys.path.insert(0,'source') import figure as F, math pri",
+      "",
+      1448
+     ],
+     [
+      47,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "^READ\\|^BENT\\|^SHOWN\\|^FINGER",
+      "",
+      430
+     ],
+     [
+      48,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/acting.py source/handcheck.py",
+      "^place jab",
+      "",
+      1874
+     ],
+     [
+      49,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "sed -n 625,654p source/acting.py",
+      "",
+      1579
+     ],
+     [
+      50,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/acting.py source/handcheck.py",
+      "^$",
+      "",
+      851
+     ],
+     [
+      52,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/acting.py source/handcheck.py",
+      "^$",
+      "",
+      385
+     ],
+     [
+      53,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/actingset.py",
+      "'palm open'\\|'palm up'\\|'g shrug'\\|'open wide'\\|'palm out'",
+      "",
+      946
+     ],
+     [
+      54,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/acting.py source/handcheck.py",
+      "^$",
+      "",
+      72
+     ],
+     [
+      55,
+      "film",
+      "after show",
+      "story/dumbsday-moves.txt source/handcheck.py",
+      "sw+200, 50, 370",
+      "",
+      2963
+     ],
+     [
+      56,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "^$",
+      "",
+      29
+     ],
+     [
+      59,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "OVER\\|touch not listed",
+      "",
+      551
+     ],
+     [
+      60,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "sed -n 41,46p source/handcheck.py; sed -n 255,345p source/handcheck.py",
+      "",
+      6171
+     ],
+     [
+      61,
+      "film",
+      "after show",
+      "source/dumbsday.py",
+      "melt\\|blend\\|twice\\|alpha_composite\\|Image.blend",
+      "",
+      117
+     ],
+     [
+      62,
+      "film",
+      "after show",
+      "source/dumbsday.py",
+      "def picture",
+      "",
+      1856
+     ],
+     [
+      63,
+      "other",
+      "shared:handcheck.py",
+      "source/handcheck.py",
+      "sed -n 606,662p source/handcheck.py",
+      "",
+      2107
+     ],
+     [
+      64,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      762
+     ],
+     [
+      65,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      1704
+     ],
+     [
+      66,
+      "other",
+      "shared:acting.py",
+      "source/acting.py source/views.py source/*.py",
+      "^PROBE\\|PROBE =",
+      "",
+      1417
+     ],
+     [
+      67,
+      "other",
+      "shared:cover.py",
+      "source/cover.py source/*.py",
+      "def unseen",
+      "",
+      2031
+     ],
+     [
+      68,
+      "other",
+      "shared:cover.py",
+      "source/cover.py",
+      "sed -n 108,114p source/cover.py; sed -n 216,222p source/cover.py",
+      "",
+      348
+     ],
+     [
+      70,
+      "other",
+      "shared:views.py",
+      "source/views.py source/handcheck.py",
+      "TAP\\b",
+      "",
+      16
+     ],
+     [
+      71,
+      "other",
+      "other",
+      "source/*.py",
+      "\\.TAP\\b\\|TAP =",
+      "",
+      306
+     ],
+     [
+      72,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views*.py",
+      "TAP",
+      "",
+      1067
+     ],
+     [
+      75,
+      "other",
+      "shared:placed.py",
+      "source/placed.py source/*.py",
+      "_plan_at",
+      "",
+      2456
+     ],
+     [
+      76,
+      "other",
+      "shared:world.py",
+      "source/world.py source/*.py",
+      "_plan_at",
+      "",
+      2123
+     ],
+     [
+      77,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 240,268p source/world.py",
+      "",
+      1299
+     ],
+     [
+      78,
+      "other",
+      "shared:ready.py",
+      "source/ready.py",
+      "^def \\|no pose or no places",
+      "",
+      68
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      267
+     ],
+     [
+      81,
+      "other",
+      "other",
+      "",
+      "sleep 1500; tail -2 /tmp/dd/render.log",
+      "",
+      667
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "",
+      "tail -c 300 /tmp/dd/render.log",
+      "",
+      299
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "dumbsday.py final",
+      "",
+      651
+     ],
+     [
+      84,
+      "other",
+      "other",
+      "",
+      "[d]umbsday.py",
+      "",
+      435
+     ],
+     [
+      85,
+      "other",
+      "other",
+      "",
+      "[d]umbsday",
+      "",
+      1356
+     ],
+     [
+      86,
+      "other",
+      "other",
+      "",
+      "^frame \\|COULD NOT TEST",
+      "",
+      1175
+     ],
+     [
+      87,
+      "other",
+      "shared:placed.py",
+      "source/*.py source/placed.py",
+      "COULD NOT TEST",
+      "",
+      917
+     ],
+     [
+      88,
+      "other",
+      "shared:placed.py",
+      "source/placed.py source/world.py",
+      "sed -n 40,100p source/placed.py; sed -n 1320,1340p source/world.py",
+      "",
+      2983
+     ],
+     [
+      89,
+      "other",
+      "shared:world.py",
+      "source/*.py source/world.py",
+      "clipping check (rule 99)",
+      "",
+      2154
+     ],
+     [
+      90,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "sed -n 1191,1226p source/world.py",
+      "",
+      1791
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      277
+     ],
+     [
+      92,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      159
+     ],
+     [
+      93,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py source/world.py",
+      "getattr(film, '",
+      "",
+      2906
+     ],
+     [
+      94,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "sed -n 66,140p source/clipstamp.py",
+      "",
+      4007
+     ],
+     [
+      95,
+      "film",
+      "after show",
+      "source/dumbsday.py source/placed.py",
+      "def _doom_item",
+      "",
+      2099
+     ],
+     [
+      96,
+      "film",
+      "after show",
+      "source/dumbsday_doom.py source/dumbsday_plan.py",
+      "def put",
+      "",
+      1983
+     ],
+     [
+      97,
+      "other",
+      "shared:placed.py",
+      "source/placed.py source/*.py",
+      "def to_level",
+      "",
+      550
+     ],
+     [
+      98,
+      "film",
+      "after show",
+      "source/dumbsday_coaster.py source/cover.py",
+      "cover.person\\|project(\\|def frame\\|def _rider\\|def rider\\|V.person\\|seated",
+      "",
+      794
+     ],
+     [
+      99,
+      "film",
+      "after show",
+      "source/dumbsday_coaster.py",
+      "sed -n 108,170p source/dumbsday_coaster.py",
+      "",
+      2788
+     ],
+     [
+      100,
+      "other",
+      "shared:world.py",
+      "source/world.py source/humancheck.py",
+      "getattr(film",
+      "",
+      251
+     ],
+     [
+      101,
+      "other",
+      "shared:clipstamp.py",
+      "source/clipstamp.py",
+      "def send_faults",
+      "",
+      1812
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "ls animations/ animations/drafts 2>/dev/null | grep -i coaster; for f in $(ls an",
+      "",
+      31
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "notes/*.md",
+      "\\.py$",
+      "",
+      280
+     ],
+     [
+      105,
+      "other",
+      "shared:humancheck.py",
+      "source/humancheck.py",
+      "def sendgate",
+      "",
+      3290
+     ],
+     [
+      106,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      1638
+     ],
+     [
+      107,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 89,109p guides/job-packs.md",
+      "",
+      2107
+     ],
+     [
+      108,
+      "other",
+      "shared:world.py",
+      "source/world.py",
+      "^def looking",
+      "",
+      2159
+     ],
+     [
+      109,
+      "film",
+      "after show",
+      "source/world.py story/dumbsday-moves.txt",
+      "^EYES\\|^REACH_FWD",
+      "",
+      599
+     ],
+     [
+      111,
+      "other",
+      "other",
+      "",
+      "^$",
+      "",
+      387
+     ],
+     [
+      112,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "def render",
+      "",
+      3622
+     ],
+     [
+      113,
+      "other",
+      "other",
+      "source/data/dumbsday-picture-checks.txt",
+      "picture checks\\|concern\\|frozen\\|CUT:",
+      "",
+      91
+     ],
+     [
+      114,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "sed -n 470,489p source/film_engine.py",
+      "",
+      956
+     ],
+     [
+      115,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "check = \\|check=",
+      "",
+      223
+     ],
+     [
+      116,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py",
+      "def read_pass",
+      "",
+      1205
+     ],
+     [
+      117,
+      "other",
+      "shared:film_engine.py",
+      "source/film_engine.py notes/passes/dumbsday.json",
+      "^PASSES",
+      "",
+      1582
+     ],
+     [
+      118,
+      "film",
+      "after show",
+      "source/finish.py source/dumbsday.py",
+      "^$",
+      "",
+      2397
+     ],
+     [
+      120,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "def next_model",
+      "",
+      1529
+     ],
+     [
+      122,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 900 python3 source/handover.py end --film dumbsday 2>&1 | tail -30",
+      "",
+      640
+     ],
+     [
+      123,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "git add -A notes/dumbsday.md && git status --short | head -15",
+      "",
+      369
+     ],
+     [
+      124,
+      "film",
+      "after show",
+      "source/placed.py story/dumbsday-moves.txt",
+      "git diff source/placed.py story/dumbsday-moves.txt | head -30; git log --oneline",
+      "",
+      2288
+     ],
+     [
+      125,
+      "film",
+      "after show",
+      "source/data/world/--main--/dumbsday-animatic2.mp4 source/placed.py story/dumbsda",
+      "rm -rf animations/dumbsday-animatic2.mp4* \"source/data/world/--main--/dumbsday-a",
+      "",
+      509
+     ],
+     [
+      126,
+      "other",
+      "shared:acting.py",
+      "source/acting.py",
+      "git log --oneline 5d7820603..a5050782a | head -8; python3 source/acting.py check",
+      "",
+      454
+     ],
+     [
+      128,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "session_01J1JB7YHpAv9s4EHd6SUy73",
+      "",
+      8
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
