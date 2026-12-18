@@ -19262,62 +19262,75 @@
    "notes": 0,
    "repeats": [],
    "model": "sonnet",
-   "cost": 0.13,
+   "cost": 0.48,
    "src": "estimate",
    "sid": "session_01GznaATk3vPGJpWFH4ZF2sx",
-   "steps": 15,
-   "hist_k": 77,
+   "steps": 69,
+   "hist_k": 119,
    "kinds": {
-    "film-file search": 4.7,
-    "tool search": 15.8,
-    "routine": 1.4,
-    "reading guides": 2.0,
-    "start-up reading": 56.6,
-    "Claude's words (thinking and writing)": 15.8,
-    "messages and reminders": 3.7
+    "film-file search": 3.0,
+    "tool search": 14.7,
+    "page.py": 0.2,
+    "routine": 1.3,
+    "renders": 1.4,
+    "pictures": 3.1,
+    "reading guides": 1.0,
+    "app tools (chats, files sent)": 0.3,
+    "reading kit code": 0.3,
+    "start-up reading": 29.3,
+    "Claude's words (thinking and writing)": 20.0,
+    "memory lapses (re-paying for the whole chat after a gap)": 19.6,
+    "messages and reminders": 5.8
    },
    "calls": {
-    "film-file search": 3,
-    "tool search": 11,
+    "film-file search": 7,
+    "tool search": 35,
     "whole-file .py read": 0,
-    "page.py": 0,
-    "routine": 1,
-    "renders": 0,
-    "pictures": 0,
-    "other": 1
+    "page.py": 1,
+    "routine": 3,
+    "renders": 5,
+    "pictures": 7,
+    "other": 4
    },
    "split": {
-    "usd": 0.4685,
-    "total": 0.4685,
+    "usd": 1.7436,
+    "total": 1.7436,
     "floor_k": 54,
     "blocks": {
-     "start-up floor": 62.7,
-     "new writes": 19.5,
-     "Claude's words": 13.4,
-     "carried history": 4.3
+     "new writes": 37.2,
+     "start-up floor": 33.4,
+     "Claude's words": 15.5,
+     "carried history": 13.9
     },
     "origins": {
-     "start-up floor": 62.7,
-     "Claude's words": 17.5,
-     "result: tool search": 10.5,
-     "messages and reminders": 4.1,
-     "result: other": 2.5,
-     "result: film-file search": 2.5,
-     "result: routine": 0.2
+     "start-up floor": 33.4,
+     "Claude's words": 22.8,
+     "cache re-write": 22.3,
+     "result: tool search": 8.2,
+     "messages and reminders": 6.6,
+     "result: pictures": 3.2,
+     "result: film-file search": 1.6,
+     "result: other": 1.4,
+     "result: routine": 0.4
     },
     "named": {
-     "start-up reading (rules, tools, first files)": 62.7,
-     "commands": 10.5,
-     "reading notes": 8.2,
-     "thinking": 5.7,
-     "reading guides": 3.7,
-     "our hooks (start-up, checks after each step)": 3.5,
-     "renders": 2.5,
-     "messages to Sam": 1.2,
-     "reading kit code": 0.8,
-     "background-job notices": 0.6,
-     "small shell commands (listing, moving, copying)": 0.3,
-     "start-up and handover tools": 0.2
+     "start-up reading (rules, tools, first files)": 33.4,
+     "memory lapses (re-paying for the whole chat)": 22.3,
+     "commands": 11.6,
+     "thinking": 6.3,
+     "our hooks (start-up, checks after each step)": 4.9,
+     "reading notes": 4.6,
+     "looking at pictures": 3.2,
+     "reading kit code": 3.1,
+     "messages to Sam": 2.6,
+     "writing code": 2.3,
+     "reading guides": 2.0,
+     "renders": 1.5,
+     "background-job notices": 0.9,
+     "the app's notices and reminders": 0.8,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "start-up and handover tools": 0.1,
+     "git and saving": 0.1
     },
     "leftover": 0.0
    },
@@ -19329,48 +19342,51 @@
      [
       "notes/coplifting.md",
       1.8,
-      0.0094
+      0.0193
      ],
      [
       "story/status.md",
       1.5,
-      0.008
+      0.0163
      ],
      [
       "guides/film-quality-rules.md",
       1.4,
-      0.0075
+      0.0152
      ],
      [
       "guides/preflight.md",
       0.9,
-      0.0044
+      0.0093
      ],
      [
       "guides/job-packs.md",
       0.3,
-      0.0014
+      0.0029
      ],
      [
       "story/follow-lines.md",
       0.3,
-      0.0014
+      0.0029
      ]
     ],
-    "base_pct": 16.3
+    "base_pct": 21.2
    },
    "search": {
-    "show": 0,
+    "show": 1,
     "film": {
-     "no show": 3
+     "before show": 5,
+     "miss": 2,
+     "after show": 0
     },
     "other": {
-     "other": 6,
+     "other": 29,
      "guides": 2,
-     "film notes": 3
+     "film notes": 3,
+     "shared:places.py": 1
     },
     "ticked": 0,
-    "edited film code": false,
+    "edited film code": true,
     "list": [
      [
       0,
@@ -19494,6 +19510,258 @@
       "other",
       "other",
       "/home/user/Animation-/source/data/coplifting/",
+      "coplifting.py final",
+      "",
+      267
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "git status --short | head -20",
+      "",
+      26
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "^HOOK",
+      "",
+      916
+     ],
+     [
+      18,
+      "other",
+      "other",
+      "",
+      "sed -i \"37a HOOK = ('Attending a shoplifting call out \\\\\\\\U0001F6A8', {'until': ",
+      "",
+      295
+     ],
+     [
+      19,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation- && git add source/coplifting.py && git commit -q -m \"Co",
+      "",
+      237
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
+      "",
+      692
+     ],
+     [
+      21,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-/source && sed -i \"s/'Attending a shoplifting call out /",
+      "",
+      263
+     ],
+     [
+      22,
+      "film",
+      "before show",
+      "source/coplifting.py",
+      "cd /home/user/Animation- && git add source/coplifting.py && git commit -q -m \"Co",
+      "",
+      161
+     ],
+     [
+      23,
+      "other",
+      "other",
+      "",
+      "git fetch -q origin claude/create-claude-md-oe8z4g && git merge --no-edit FETCH_",
+      "",
+      126
+     ],
+     [
+      24,
+      "other",
+      "other",
+      "/home/user/Animation-/source/data/coplifting/",
+      "coplifting.py final",
+      "",
+      444
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      267
+     ],
+     [
+      27,
+      "other",
+      "other",
+      "",
+      "LAYER",
+      "",
+      284
+     ],
+     [
+      37,
+      "other",
+      "other",
+      "source/data/coplifting",
+      "git add -A -- . ':!source/data/coplifting' && git commit -q -m \"Coplifting: fina",
+      "",
+      46
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "git status --short | head -3; git fetch -q origin claude/create-claude-md-oe8z4g",
+      "",
+      225
+     ],
+     [
+      44,
+      "other",
+      "other",
+      "",
+      "ceiling_dome\\|def ceiling\\|tile",
+      "",
+      2950
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "",
+      "ceiling",
+      "",
+      2758
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "ceiling",
+      "",
+      1821
+     ],
+     [
+      47,
+      "film",
+      "miss",
+      "../story/coplifting-places.txt",
+      "dome\\|ceil\\|grid\\|seam",
+      "",
+      513
+     ],
+     [
+      48,
+      "film",
+      "miss",
+      "../story/coplifting-places.txt",
+      "ceiling\\|tile",
+      "",
+      1187
+     ],
+     [
+      49,
+      "other",
+      "other",
+      "",
+      "def kind\\|rank\\|sortkey\\|sort(",
+      "",
+      3770
+     ],
+     [
+      50,
+      "other",
+      "other",
+      "",
+      "stills",
+      "",
+      236
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/st && python3 coplifting.py stills /tmp/st 2>&1 | tail -3; ls /tmp",
+      "",
+      83
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "",
+      "def test_\\|^def ",
+      "",
+      273
+     ],
+     [
+      55,
+      "other",
+      "other",
+      "",
+      "turned_order",
+      "",
+      5125
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "",
+      "far_ear_fades",
+      "",
+      1264
+     ],
+     [
+      57,
+      "other",
+      "other",
+      "",
+      "^def test\\|^from\\|^import",
+      "",
+      515
+     ],
+     [
+      58,
+      "other",
+      "shared:places.py",
+      "source/places.py source/kittests_drawing.py",
+      "cd /home/user/Animation- && git add source/places.py source/kittests_drawing.py ",
+      "",
+      119
+     ],
+     [
+      60,
+      "other",
+      "other",
+      "",
+      "coplifting.py final",
+      "",
+      401
+     ],
+     [
+      61,
+      "other",
+      "other",
+      "",
       "coplifting.py final",
       "",
       267

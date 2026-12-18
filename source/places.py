@@ -445,6 +445,9 @@ def _box3(p):
     d1 = p.d1 if p.d1 is not None else p.d0
     if p.it['kind'] == 'grated window':
         d1 = p.d0 + float(p.args.get('deep', 0.45))
+    if p.it['kind'] == 'ceiling dome':          # Coplifting, Sam 18 Dec: a dome hangs BELOW the ceiling; its box sat at
+        r = float(p.args.get('r', 0.08))        # the ceiling's own height, so the tile joints (at 2.998) were painted
+        return (p.x0 - r, p.x0 + r, p.z0 - r, p.z0 - 0.003, p.d0 - r, p.d0 + r)   # over it from below
     return (min(p.x0, p.x1), max(p.x0, p.x1), min(p.z0, p.z1), max(p.z0, p.z1), min(p.d0, d1), max(p.d0, d1))
 
 
