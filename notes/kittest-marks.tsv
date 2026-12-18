@@ -48,3 +48,7 @@
 2026-12-18T15:12+00:00	arm_round_shoulders_rests_on_top	out-of-date	environment		01J1JB7ZcveQWRaHSY93JWrX	this container lacks the soundfile module (crash on import), not a drawing fault
 2026-12-18T15:12+00:00	far_collar_wing_turned	out-of-date	environment		01J1JB7ZcveQWRaHSY93JWrX	this container lacks the soundfile module (crash on import), not a drawing fault
 2026-12-18T15:12+00:00	hair_fits_photos	known	Huang hair (hairfit)	2026-12-25	01J1JB7ZcveQWRaHSY93JWrX	fails the same on da9414b, before this chat's changes (0.188 / 0.116): pre-existing
+2026-12-18T15:46+00:00	arm_round_shoulders_rests_on_top	known	container setup	2026-12-25	01J1JB7ZcNeMGdR4b5M5pprA	crashes the same on the code before the front-walk job (18 Dec): its frame file /tmp/kt_arm_round/f00459.png is never written here
+2026-12-18T15:48+00:00	far_collar_wing_turned	green	environment		01J1JB7ZcNeMGdR4b5M5pprA	passed again (was out-of-date)
+2026-12-18T15:49+00:00	hair_fits_photos	out-of-date	Huangderful record (finished film)		01J1JB7ZcNeMGdR4b5M5pprA	fails the same on the code before the front-walk job (18 Dec); the film is finished, so the test needs updating
+2026-12-18T15:49+00:00	kit_people_never_generic	known	Dumbsday likeness chat	2026-12-25	01J1JB7ZcNeMGdR4b5M5pprA	references/faces/evans has photos but no pick yet (that chat's work in progress), 18 Dec
