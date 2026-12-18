@@ -17,3 +17,6 @@ I recommend you Google the character's face Doomsday, or search those terms some
 ### 2026-12-18T14:39:24
 If you truly get stuck and can't find any, then come and ask me specifically for which characters you need.
 
+### 2026-12-18T14:40:18
+I'm not convinced that you need an entire practice chat in order to get Nightcrawler Mystique correct. I don't know what the walking faults are, but sure, you can fix those as well. If there's any other work that can be done while we're waiting for the pictures to come through in terms of this film, then go ahead with that as well.
+
