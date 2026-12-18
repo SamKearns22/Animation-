@@ -1,8 +1,7 @@
-# Rollercoaster ride, front on: grey practice (Dumbsday practice chat 2, 18 Dec): STOPPED EARLY
+# Rollercoaster ride, front on: grey practice (Dumbsday practice chats 2 and 3, 18 Dec)
 
-**State: stopped on request before any clip.** The Dumbsday likeness chat sent word that Sam asked to stop all
-Dumbsday work because usage was running out. No clip was made and Sam has not been asked anything. The next chat
-(any account) picks up from "Next steps" below. Seed: parent chat session_01GznaASpZFvFz1FsfcUcLhc, Sam's Y (18 Dec,
+**State (chat 3): the grey clip is made, `coaster-practice.mp4`, sent to Sam for pass or fail.** Chat 2 stopped on
+request before any clip; chat 3 built it from the plan below. Seed: parent chat session_01GznaASpZFvFz1FsfcUcLhc, Sam's Y (18 Dec,
 Q7 option 1), part (b) of the practice.
 
 ## Proven so far
@@ -43,7 +42,29 @@ Q7 option 1), part (b) of the practice.
   row 1, then the car nose and lap bars over the lower bodies. Simulate first, then draw 4 at a time
   (cloth_practice.clip's way). Check: cloth.faults, plus moveplan.scan over the body numbers.
 
-## Next steps
+## Built in chat 3
+- `source/coaster.py`: the track from the forces it should give (lift 30 degrees at 3 m/s; crest shaped for 0.15 g,
+  no tighter than 5 m; 55 degree drop; pull-out at 3.2 g; 17 m crest to bottom; 18.5 m/s = 67 km/h at the bottom),
+  the car at any time (place, pitch, speed, felt load, bumps as damped jolts with a little roll), the camera rig ahead
+  of the train in the car's smooth frame (4.3 m closing to 2.9 m, about 15 degrees above the riders), the riders'
+  springs (body on the cushion, head on the neck, arms) driven by the felt load. `python3 source/coaster.py track`.
+- `source/coaster_practice.py`: four grey crowd-pack riders (row 2 raised 0.25 m so their faces clear row 1's heads),
+  the car drawn from car-frame boxes, cloth per rider in the world (still air), the track behind with its supports.
+  About 2 minutes for a 5 s clip. `python3 source/coaster_practice.py clip OUT.mp4` / `still OUT.png T ...`.
+- Found and fixed: the cloak's stretch check counted collar pin to collar pin (the body's shape, not the cloth):
+  cloth.faults now skips threads pinned at both ends. At 18 m/s the cloth needs 4x the steps (SUBX).
+- Found (limits, said plainly): hair locks on short hair read as spikes or horns from the front, so short hair has
+  none (it barely moves at this speed anyway); long hair streaming (Thor) needs his own haircut from the heads chat
+  first, then locks wide enough to read as a mass (cloth.locks width=). Raised arms press a hooded cloak: arms close to
+  the head squash the hood, wide arms pull the collar; the hooded rider holds his hands a little narrower (hx0 165),
+  leaving about 7% stretch (limit 6%) at the shoulder, not visible.
+
+- Screaming with excitement on the house heads: `sp['mouth'] = 'v:O'` (a round gasp over the crest) then `'v:AI'`
+  with `sing_smile` (wide open, happy); the old 'open'/'shout' keys barely open a house head's mouth.
+- Draw order that holds: sky and ground, the track, then the car's back wall and SIDES (the raised arms are nearer
+  than the walls' tops), row 2, row 1's seat back, row 1, then the lap bars and the nose.
+
+## Next steps (chat 2's list, now done up to 3)
 1. Build `source/coaster.py` (track, speed, drone camera, rider responses) and `source/coaster_practice.py` (the clip),
    from the plan above and `source/cloth_practice.py`.
 2. Make the grey clip here (notes/learn/coaster/coaster-practice.mp4), look at it at phone size and full size.

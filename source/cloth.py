@@ -297,6 +297,8 @@ class Cloth:
         self.I, self.J, self.S, self.L = self.I[order], self.J[order], self.S[order], self.L[order]   # passes down
         self.C = self.C[order]
         self.main = self.S >= 0.9                       # threads (not bending) for the stretch check
+        pinned = np.isin(self.I, self.pins) & np.isin(self.J, self.pins)   # pin to pin: the body's own shape (a
+        self.main &= ~pinned                            # cloak's collar lifted by a raised arm), not the cloth stretching
         st = self.S >= 0.99                             # along and across: kept out of the body (_push_threads)
         self.TI2, self.TJ2 = self.I[st].copy(), self.J[st].copy()
         self.tether()
@@ -607,7 +609,7 @@ def hood(j, rows=9, cols=17, colour=(54, 78, 58), lining=None, name='hood', head
     return cl
 
 
-def locks(j, colour, n=9, length=0.16, segs=5, name='hair', head=(0.0, -165.0, 0.0), r=138.0, spread=0.85):
+def locks(j, colour, n=9, length=0.16, segs=5, name='hair', head=(0.0, -165.0, 0.0), r=138.0, spread=0.85, width=0.06):
     """Wind-blown hair: n short locks (two points wide, segs long) rooted round the top of the scalp from temple to
     temple, light and floppy. Seen from the front, blown back they stream behind the head and flick out past it."""
     def roots(jj):
@@ -618,7 +620,7 @@ def locks(j, colour, n=9, length=0.16, segs=5, name='hair', head=(0.0, -165.0, 0
             u = i / (n - 1)
             ang = -math.pi / 2 * spread + math.pi * spread * u
             for side in (-1, 1):
-                a2 = ang + side * 0.06
+                a2 = ang + side * width                 # width: half a lock's angle (wider: a mass of hair)
                 out.append(V.leaned((head[0] + r * math.sin(a2), head[1] - r * math.cos(a2) * 0.98, head[2] - 30.0),
                                     lean))
         return np.array(out, float)
