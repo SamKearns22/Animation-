@@ -15,6 +15,9 @@ MAP
                      not carry (asks(): each sentence of a message is one ask; carried(): a notes line holds most of
                      its words, and its note number when it has one: note 47's 'face' half), (3) "clip sent" with no
                      file sent, (4) an 'override' Sam never typed (chat 5 read "don't stop for any Y" as one)
+  table ............ in end (Vetoed lessons fix 4, Sam's Y 18 Dec): each NOTE of Sam's (a time, or a word for what looked
+                     wrong: is_note) needs its own row in the film's one notes table, "should have caught" and "given
+                     before" filled (table_faults; STOP lines), side chats included
   start ............ first thing in the next chat: `start PARENT_SESSION` reads the saved log from (1) and runs (2)
                      against the notes as they stand; a chat with no log falls back to `dump`
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
