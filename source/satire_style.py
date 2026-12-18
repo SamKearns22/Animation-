@@ -94,9 +94,14 @@ def install_circle_hands(B, r=26):
         d = (wr[0] - el[0], wr[1] - el[1])
         n = math.hypot(*d) or 1.0
         cx, cy = wr[0] + d[0] / n * 12, wr[1] + d[1] / n * 12
+        # A forearm aimed at the lens (Dumbsday chat 2, 18 Dec: Thor's and Reed's points at Doom, who stands behind
+        # the camera, read as a thumbs-up: a full-length finger drawn up the screen) is short on the picture; the
+        # finger shortens with it (k: the forearm's drawn length over its true length, figure.FORE), and once it is
+        # mostly towards the viewer the fingertip is drawn over the fist (pointing AT us), not beside it.
+        k = min(1.0, n / 168.0)
         if shape == 'point':                     # one finger, its tip's join painted over (Sam, Ad-Vanced Notice 39b:
             ux, uy, w = d[0] / n, d[1] / n, 8.5    # the tip outlined as a separate ring read as a rude finger; Power
-            tip = (cx + ux * 50, cy + uy * 50)     # Crime Action's shorter, slimmer finger: the house finger since Job G)
+            tip = (cx + ux * 50 * k, cy + uy * 50 * k)   # Crime Action's shorter, slimmer finger: the house finger)
             p.poly([(cx - uy * w, cy + ux * w), (tip[0] - uy * w, tip[1] + ux * w), (tip[0] + uy * w, tip[1] - ux * w),
                     (cx + uy * w, cy - ux * w)], skin, OUT, 2.2)
             p.ell(tip[0], tip[1], w, w, skin, OUT, 2.2)
@@ -106,6 +111,14 @@ def install_circle_hands(B, r=26):
         if shape == 'phone':
             p.poly([(cx - 26, cy - 90), (cx + 26, cy - 90), (cx + 26, cy + 10), (cx - 26, cy + 10)], (52, 58, 72), OUT, 2.2)
         p.ell(cx, cy, r, r, skin, OUT, 2.4)
+        if shape == 'point' and k < 0.6:         # at us: the fingertip in front of the fist, its knuckle line
+            fx, fy = cx + ux * (r * 0.2 + 30 * k), cy + uy * (r * 0.2 + 30 * k)
+            fr = w * 1.55                          # nearer than the fist: drawn a little bigger
+            p.line([(cx - uy * r * 0.7 - ux * r * 0.25, cy + ux * r * 0.7 - uy * r * 0.25),
+                    (cx + uy * r * 0.7 - ux * r * 0.25, cy - ux * r * 0.7 - uy * r * 0.25)], OUT, 1.8)   # knuckles
+            p.ell(fx, fy, fr, fr, skin, OUT, 2.4)
+            nail = tuple(min(255, int(c_ * 0.55 + 255 * 0.45)) for c_ in skin[:3])
+            p.ell(fx, fy - fr * 0.1, fr * 0.55, fr * 0.45, nail, OUT, 1.4)
     gesture_hand.point_finger = True
     B.gesture_hand = gesture_hand
 

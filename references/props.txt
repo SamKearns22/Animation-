@@ -13,3 +13,5 @@ chiller / baguette: references/coplifting/bakes/greggs-baguettes-sam.jpg
 # Dumbsday (build chat 1, 18 Dec: source/dumbsday_props.py; both at real size)
 mjolnir: references/props/dumbsday/mjolnir-replica.jpg
 shield: references/props/dumbsday/shield-replica.jpg
+Mjolnir (Steve): references/props/dumbsday/mjolnir-replica.jpg
+The shield (Sam Wilson): references/props/dumbsday/shield-replica.jpg

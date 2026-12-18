@@ -31,6 +31,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+TILT_HARD = 60.0      # degrees: past this (a camera looking almost straight down or up) the room is not read at all
 TILT_MAX = 8.0        # degrees: a camera looking up or down more than this is not a level camera (said, not guessed)
 FLOOR_MAX = 0.6       # m: a projected point this low (a floor point, or a float's lift) can be a person's feet
 NEAR_PX = 2.5         # px: how close the soles must be to that point's projection
@@ -157,17 +158,41 @@ def _basis(cam):
 def level(cam):
     """(the solid room's camera dict, None) or (None, why)."""
     pitch = math.degrees(math.asin(max(-1.0, min(1.0, cam.f[1]))))
-    if abs(pitch) > TILT_MAX:
+    if abs(pitch) > TILT_HARD:
         return None, f'its camera looks {"down" if pitch < 0 else "up"} {abs(pitch):.0f} degrees (the solid room ' \
-                     f'reads level cameras, up to {TILT_MAX:.0f})'
+                     f'reads cameras tilted up to {TILT_HARD:.0f})'
     if getattr(cam, 'roll', 0.0):
         return None, 'its camera is rolled (the solid room reads level cameras)'
     fh, _ = _basis(cam)
     far = (cam.pos[0] + fh[0] * 1000.0, cam.pos[1], cam.pos[2] + fh[2] * 1000.0)
     hz = cam.project(far)[0][1]
     sh = getattr(cam, 'shake', (0.0, 0.0))
-    return dict(up=float(cam.pos[1]), horizon=float(hz), lens=float(cam.focal), centre=540.0 + float(sh[0]),
-                at=(0.0, 0.0), facing=0.0, sets_cam=True), None
+    # Dumbsday animatic chat 1 (Sam's close-ups look down 23-26 degrees, from Doom's side and above: his framing, so
+    # the tool learns it): the room keeps true heights and depths along the level ground; a tilted camera carries its
+    # tilt (radians, + looking up) and its picture's middle, and world._screen turns the level point by the tilt
+    # before projecting (level_screen). Level cameras (tilt under TILT_MAX) read exactly as before.
+    out = dict(up=float(cam.pos[1]), horizon=float(hz), lens=float(cam.focal), centre=540.0 + float(sh[0]),
+               at=(0.0, 0.0), facing=0.0, sets_cam=True)
+    if abs(pitch) > TILT_MAX:
+        out.update(tilt=math.radians(pitch), middle=960.0 + float(sh[1]))
+    return out, None
+
+
+def level_screen(c, p):
+    """Screen point of a level-room point p (across, height, ahead along the ground) for camera dict c, tilt and
+    all; None behind the lens."""
+    lens, up, cen = float(c['lens']), float(c['up']), float(c.get('centre', 540.0))
+    if 'tilt' not in c:
+        if p[2] < 0.05:
+            return None
+        return cen + p[0] * lens / p[2], float(c['horizon']) - (p[1] - up) * lens / p[2]
+    a = float(c['tilt'])
+    dy, dz = p[1] - up, p[2]
+    zc = dz * math.cos(a) + dy * math.sin(a)
+    yc = dy * math.cos(a) - dz * math.sin(a)
+    if zc < 0.05:
+        return None
+    return cen + p[0] * lens / zc, float(c['middle']) - yc * lens / zc
 
 
 def to_level(cam, p):
@@ -192,7 +217,13 @@ def _test():
     sy = cd['horizon'] + (cd['up'] - Y3) * cd['lens'] / Z3
     assert abs(sx - X) < 4 and abs(sy - Y) < 12, (sx, X, sy, Y)
     hi = sets.Cam((-1.5, 4.9, -2.6), (0.3, 0.2, 1.4), focal=520)
-    assert level(hi)[0] is None
+    hc, _ = level(hi)                                 # looking down 47 degrees: read with its tilt, to the pixel
+    assert hc is not None and 'tilt' in hc
+    for q in ((0.3, 0.0, 1.4), (0.0, 1.5, 0.5), (1.0, 0.8, 2.5)):
+        (X2, Y2), _ = hi.project(q)
+        sx2, sy2 = level_screen(hc, to_level(hi, q))
+        assert abs(sx2 - X2) < 0.5 and abs(sy2 - Y2) < 0.5, (q, sx2, X2, sy2, Y2)
+    assert level(sets.Cam((0.0, 9.0, 0.0), (0.1, 0.0, 0.5), focal=520))[0] is None     # straight down: not read
     print('placed: test passed (match, level camera within', round(abs(sy - Y), 1), 'px of the true one)')
 
 

@@ -1,0 +1,187 @@
+# Dumbsday's moves, from the acting list (notes/dumbsday.md, rule 74; the moves kit: source/acting.py, its MAP).
+# One block per acting-list row and person; the kit's 'shots' are the film's 11 shots (s1 .. s11, SHOTS by number).
+# Stand-in timing until Sam records (dumbsday.word_at). Faces and gestures from the passed set (actingset.py); the NEW
+# gestures (rule 102: Doom's arms dropping, slapping his sides and waving off; Cyclops touching his visor; Sam Wilson's
+# shield arm lowering) are hand places below, planned and judged by numbers in source/dumbsday_moves.py.
+# Silent heroes (Sam's Q4 Y): a small habit each (idle life) and a glance at whoever speaks.
+
+place grand: sw+326, 282, 32, out, palm              # Doom's poster pose (dumbsday_doom.arms_out, measured)
+place hang fwd: sw+8, 430, 70, down, palm            # arms falling past rest, a little forward (the swing)
+place arms up: sw+150, -110, 60, out, palm            # Doom's big shrug: both hands above the shoulders, open
+place slap: sw-12, 468, 4, down, palm                # the palm flat on the outside of the thigh
+place wave in: 0.2sw+0, 170, 150, down, palm         # the wave-off: hand up in front of the chest
+place wave out: sw-30, 90, 230, out, palm          # ... flicked out and away
+place arms open: sw-50, 220, 260, down, palm         # inviting, wide and forward
+place visor: hw+18, -165, 70, out, point             # two fingers to the side of Cyclops's visor
+place shield up: 0.4sw+0, 300, 150, down, fist       # Sam Wilson's shield arm held ready, forearm forward
+place jab: sw+30, 60, 330, down, point          # a point at Doom, a little off the lens so the finger shows
+place hammer point: sw+60, 60, 230, out, fist        # Steve aims Mjolnir at Doom: the fist at shoulder height
+
+
+## s1: steve, line 1, lands on "stop"
+row: 1 "Hey, Doomsday. We're here to stop you..." | proud (clear), grin as in the still | point (with the hammer, toward Doom), then shrug slight
+face: proud clear
+R: rest at start | rest at "here" | hammer point at "stop" | hammer point at "everything" | rest at "everything" +0.6
+L: rest at start | rest at "some" -0.2 | palm open at "reason" | rest at "reason" +0.8
+body: lean 3 from "stop" -0.2 to "everything" +0.4, rise 0.3, fall 0.4
+keys shoulders: 0 at "some" -0.3 | -22 at "reason" | -22 at "reason" +0.3 | 0 at "reason" +0.8
+idle: roll 1 shifts 81 1.0 1.8
+
+## s1: thor, line 1
+row: 1 (listening): the other 10 | proud (clear) | poster poses, habits; heads turn to Steve on "Hey" then back to Doom
+face: proud clear
+keys head_yaw: 0 at start | -24 at "Hey" +0.15 | -24 at "here" | 0 at "stop"
+idle: roll 1 shifts 82 1.0 1.8
+
+## s1: cyclops, line 1
+row: 1 (listening) | proud (clear) | still; glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | 22 at "Hey" +0.2 | 22 at "here" | 0 at "stop"
+
+## s1: reed, line 1
+row: 1 (listening) | proud (clear) | folds and unfolds his arms (habit: lean shifts); glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | -26 at "Hey" +0.25 | -26 at "here" +0.1 | 0 at "stop" +0.1
+idle: lean 1.5 shifts 84 1.2 2.0
+
+## s1: samw, line 1
+row: 1 (listening) | proud (clear) | shield arm settles; glance at Steve
+face: proud clear
+L: shield up at start | shield up at "Hey" | rest at "here"
+keys head_yaw: 0 at start | -26 at "Hey" +0.2 | -26 at "here" | 0 at "stop"
+
+## s1: gambit, line 1
+row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | 26 at "Hey" +0.2 | 26 at "here" | 0 at "stop"
+idle: roll 2 shifts 85 0.9 1.6
+
+## s1: nightcrawler, line 1
+row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | 20 at "Hey" +0.3 | 20 at "here" +0.1 | 0 at "stop" +0.1
+idle: roll 1.5 shifts 86 0.8 1.5
+
+## s1: mystique, line 1
+row: 1 (listening) | proud (clear) | shifts her weight (habit); glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | 18 at "Hey" +0.2 | 18 at "here" | 0 at "stop"
+idle: roll 2.5 shifts 87 1.1 2.0
+
+## s1: yelena, line 1
+row: 1 (listening) | proud (clear) | weight shifts; glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | -22 at "Hey" +0.15 | -22 at "here" | 0 at "stop"
+idle: roll 1.5 shifts 88 1.0 1.9
+
+## s1: shangchi, line 1
+row: 1 (listening) | proud (clear) | wrist rings glow (habit); glance at Steve
+face: proud clear
+keys head_yaw: 0 at start | -24 at "Hey" +0.25 | -24 at "here" +0.1 | 0 at "stop" +0.1
+idle: roll 1 shifts 89 1.0 1.8
+
+## s2: doom, line 2, lands on "Um"
+row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out as the still; NEW gesture: arms drop from the pose; then palms up; floats, slow bob
+both: grand at start | grand at "Um" -0.1 | hang fwd at "Um" +0.3 | rest at "Um" +0.75
+body: slump 0.6 from "Um" -0.05 over 0.5
+gesture: palms up from "didn't" -0.5
+
+## s3: thor, line 3, lands on "lie"
+row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point (jabbing finger); lightning flare in the other hand (effect)
+face: furious slight | irritated slight from "know"
+R: rest at start | jab at "lie" | rest at "lie" +0.3 | jab at "us" +0.1 | rest at "know" +0.3 | jab at "turd" | rest at "turd" +0.7
+body: lean 4 from "lie" -0.2 to "us" +0.4, rise 0.25, fall 0.35
+idle: roll 1 shifts 91 1.0 1.8
+
+## s4: cyclops, line 4, lands on "everything"
+row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | NEW gesture: touches his visor; head shake (small)
+face: irritated slight
+R: rest at start | visor at "everything" | visor at "cheap" | rest at "muddy" +0.2
+gesture: head shake slight from "muddy" -0.7
+
+## s5: reed, line 5, lands on "millions"
+row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening wider), then point
+face: smug slight
+R: rest at start | palm up at "millions" | palm open at "millions and millions" +0.9 | palm open at "playstation" -0.6 | jab at "cutscene" | rest at "cutscene" +0.9
+L: rest at start | palm up at "millions" | rest at "playstation" -0.3
+idle: roll 1 shifts 92 1.0 1.8
+
+## s6: doom, line 6, lands on "know"
+row: 6 "I literally don't know what to tell you..." | mask (none) | palms up (both, elbows low); hand to chest
+both: rest at start | rest at "don't" -0.3 | palms out near at "know" | palms out near at "disney" | rest at "films"
+R: rest at "nothing" -0.4 | g chest at "nothing" | g chest at "it" +0.3 | rest at "it" +0.8
+
+## s7: samw, line 7, lands on "why are you here"
+row: 7 "Then... then why are you here? Why are we here?" | hopeful slight -> sad slight | NEW gesture: the shield arm lowers a little; head turns left then right
+face: hopeful slight | sad slight from "why are we"
+L: shield up at start | shield up at "why are you" -0.2 | rest at "why are you" +0.5
+keys head_yaw: 0 at start | 0 at "why are we" | -28 at "why are we" +0.4 | 28 at "we here" +0.2 | 0 at "we here" +0.7
+
+## s8: doom, line 8, lands on "terrible"
+row: 8 "The script is terrible! I honestly couldn't tell you!" | mask (none) | shrug big (both arms up, palms open); NEW gesture: arms drop and slap his sides
+both: rest at start | arms up at "terrible" | arms up at "couldn't" | slap at "tell" | slap at "tell" +0.15 | rest at "tell" +0.6
+body: dip 0.5 from "tell" -0.05 to "tell" +0.25, rise 0.08, fall 0.3
+keys shoulders: 0 at start | -18 at "terrible" | -18 at "couldn't" | 6 at "tell" | 0 at "tell" +0.5
+
+## s9: thor, line 9, lands on "really"
+row: 9 "The script is really bad, guys." | defeated (clear) | slump (slight); lightning dies down
+face: defeated clear
+body: slump 0.8 from "really" -0.1 over 0.8
+keys shoulders: 0 at start | 0 at "really" -0.1 | 10 at "bad" | 10 at cut
+
+## s9: reed, line 10, lands on "so"
+row: 10 "Literally so bad." | sheepish (clear) | nod
+face: sheepish clear
+gesture: nod from "so" -0.6
+
+## s9: steve, line 9
+row: 9 (listening): the other 10 | defeated / sheepish (clear) | nod (slow), poster poses loosening
+face: defeated clear
+gesture: nod from "bad" -0.4
+body: slump 0.4 from "really" over 1.0
+
+## s9: cyclops, line 9
+row: 9 (listening) | defeated (clear) | nod (slow)
+face: defeated clear
+gesture: nod from "bad" -0.2
+
+## s9: samw, line 9
+row: 9 (listening) | sheepish (clear) | nod, the shield arm hangs
+face: sheepish clear
+gesture: nod from "bad" +0.4
+
+## s9: gambit, line 9
+row: 9 (listening) | defeated (clear) | poster pose loosening
+face: defeated clear
+body: slump 0.5 from "bad" over 1.0
+idle: roll 1 shifts 93 1.0 1.8
+
+## s9: nightcrawler, line 9
+row: 9 (listening) | sheepish (clear) | nod
+face: sheepish clear
+gesture: nod from "bad"
+
+## s9: mystique, line 9
+row: 9 (listening) | defeated (clear) | poster pose loosening
+face: defeated clear
+body: slump 0.4 from "really" +0.3 over 1.0
+
+## s9: yelena, line 9
+row: 9 (listening) | sheepish (clear) | nod
+face: sheepish clear
+gesture: nod from "bad" +0.2
+
+## s9: shangchi, line 9
+row: 9 (listening) | defeated (clear) | poster pose loosening; rings dim
+face: defeated clear
+body: slump 0.4 from "bad" +0.2 over 1.0
+
+## s10: doom, line 11, lands on "fuck"
+row: 11 "Fuck this. Let's go on a rollercoaster." | mask (none) | NEW gesture: a wave-off hand; then palms up big (arms open, inviting)
+R: rest at start | wave in at "fuck" -0.1 | wave out at "this" +0.1 | rest at "let's" +0.1 | arms open at "rollercoaster" | arms open at "rollercoaster" +1.2
+L: rest at start | rest at "let's" +0.1 | arms open at "rollercoaster" | arms open at "rollercoaster" +1.2
+body: lean -3 from "rollercoaster" -0.2 over 0.5
+
+## s11: doom, line 12, lands on "drop"
+row: 12 (screams) | all: proud big / startled big, mouths open, screaming with joy | arms up; jolted by bumps; hair and capes blown back
+code: the riders (dumbsday_coaster: the passed ride's arms up, bumps and wind; every hero seated in the cars)

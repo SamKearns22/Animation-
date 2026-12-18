@@ -59,6 +59,7 @@ G = 9.81
 RHO = 1.2                   # air, kg/m3
 ITER = 24                   # thread solving rounds per step
 SUB = 10                    # steps per drawing at 24 a second (1/240 s): stiff threads, no explosions
+STRAIN_CAP = 0.035          # no thread solved past 3.5% over its length (_limit), under STRETCH_MAX's fault line
 STRETCH_MAX = 0.06          # a thread drawn more than 6% over its length is a fault (rubber or tearing)
 CONTACT_KEEP = 0.3          # the share of a body's push on the cloth kept as the cloth's own speed
 SQUEEZE = 0.3               # a thread squeezed pushes back this share as hard as one stretched (cloth bunches)
@@ -238,6 +239,33 @@ def _solve(X, W, I, J, L, S, C, iters):
 
 
 @njit(cache=True)
+def _limit(X, W, I, J, L, cap, iters):
+    """The strain limit (Dumbsday animatic chat 1: Doom's hood stretched 9-10% in the coaster's 18 m/s wind; the
+    solving rounds share out a strong pull rather than refuse it): any thread still over `cap` of its length is put
+    straight back to that length, by the two ends' inverse masses, so cloth never reads as rubber however hard the
+    wind. Acts only on threads already over the cap: cloth that never stretched is untouched."""
+    for _ in range(iters):
+        for c in range(I.shape[0]):
+            a, b = I[c], J[c]
+            wa, wb = W[a], W[b]
+            ws = wa + wb
+            if ws <= 0.0:
+                continue
+            dx, dy, dz = X[b, 0] - X[a, 0], X[b, 1] - X[a, 1], X[b, 2] - X[a, 2]
+            d = math.sqrt(dx * dx + dy * dy + dz * dz)
+            lim = L[c] * (1.0 + cap)
+            if d <= lim:
+                continue
+            k = (d - lim) / (d * ws)
+            X[a, 0] += wa * k * dx
+            X[a, 1] += wa * k * dy
+            X[a, 2] += wa * k * dz
+            X[b, 0] -= wb * k * dx
+            X[b, 1] -= wb * k * dy
+            X[b, 2] -= wb * k * dz
+
+
+@njit(cache=True)
 def _tether(X, TI, TP, TL):
     """Long-range tethers: no point further from its pin than the cloth between them allows (a heavy cape never
     stretches like rubber under its own weight, however few solving rounds)."""
@@ -392,6 +420,7 @@ class Cloth:
         free = self.W > 0
         for _ in range(2):
             _solve(Xn, self.W, self.I, self.J, self.L, self.S, self.C, ITER // 2)
+            _limit(Xn, self.W, self.I, self.J, self.L, STRAIN_CAP, 6)
             if len(self.TI):
                 _tether(Xn, self.TI, self.TP, self.TL)
             U = frame.to_body(Xn)
@@ -413,6 +442,7 @@ class Cloth:
             # walk flung the cape 75 cm back and stretched it 18%); CONTACT_KEEP of it stays as speed
             self.Xp[moved] += (1.0 - CONTACT_KEEP) * (Xn[moved] - X0[moved])
             Xn[self.pins] = frame.to_world(self.pin_at(j))
+            _limit(Xn, self.W, self.I, self.J, self.L, STRAIN_CAP, 6)   # after the body's push too
         self.X = Xn
 
     def run(self, frame_at, t0, t1, wind=(0, 0, 0), gravity=(0, -G, 0), fps=24, sub=SUB, keep=True):

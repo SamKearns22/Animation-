@@ -193,14 +193,113 @@ def cam_for(t):
     return dumbsday_set.cam(s)
 
 
-def state(who, t):
-    """One hero at time t: their people-file look, mouth (lip sync), blink, eyes on whom LOOKS_AT names (Doom by
-    default). Poses are the board's: standing (the acting list's gestures are the animatic's job)."""
+# ================================================================================================ the acting
+# The moves kit (source/acting.py) reads story/dumbsday-moves.txt: one block per acting-list row and person (rule 74).
+# Its "shots" are the film's 11 shots (s1 .. s11, SHOTS by number); stand-in timing until Sam records: the words spread
+# over each line by their length (word_at), as the lips are. Beats lN / eN: line N's start and end.
+ACT_ID = [f's{i}' for i in range(1, len(SHOTS) + 1)]
+ACT_SPAN = {f's{i}': (a, b) for i, (_, a, b) in enumerate(SHOTS, 1)}
+T = {}
+for _ln in LINES:
+    T[f"l{_ln['n']}"], T[f"e{_ln['n']}"] = _ln['start'], _ln['end']
+
+
+def act_of(t):
+    return next((k for k in ACT_ID if ACT_SPAN[k][0] <= t < ACT_SPAN[k][1]), ACT_ID[-1])
+
+
+def word_at(n, words, k=1):
+    """When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its
+    letters, as mouths.track spreads the lips); Sam's takes replace this."""
+    import re
+    ln = LINES[n - 1]
+    raw = ln['text'].replace('\u2026', ' ').split()
+    ws = [re.sub(r"[^a-z']", '', w.lower()) for w in raw]
+    lens = [len(w) + 1 for w in raw]
+    tot, acc, at = float(sum(lens)), 0.0, []
+    for L_ in lens:
+        at.append(ln['start'] + (ln['end'] - ln['start']) * acc / tot)
+        acc += L_
+    want = [re.sub(r"[^a-z']", '', w.lower()) for w in words.split()]
+    seen = 0
+    for i in range(len(ws)):
+        if ws[i:i + len(want)] == want:
+            seen += 1
+            if seen == k:
+                return at[i]
+    raise KeyError(f'line {n} has no {words!r}')
+
+
+def face_sp(shot, who, t, mood=None, shades=None):
+    """The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit).
+    Doom: his own drawing's build (a mask: no lips, no blinks)."""
+    if who == 'doom':
+        import dumbsday_doom as DD
+        return dict(DD.DOOM)
     sp = dict(CAST[who], full=True, pose='custom', name=who)
     shape = mouths.at(TRACK.get(who, []), t)
     sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     sp['blink'] = F.blinking(t, BLINKS[who])
     return sp
+
+
+def screen_s(shot, who, t):
+    """views.person's scale for who in the shot's camera (the moves kit sizes head moves from it)."""
+    import dumbsday_set as DS
+    c = DS.cam(SHOTS[ACT_ID.index(shot)][0]) if SHOTS[ACT_ID.index(shot)][0] != 'coaster' else None
+    if c is None:
+        return 1.0
+    x, z = DOOM_AT if who == 'doom' else _at(who)
+    y0 = PLAN['PEOPLE']['doom'].get('y', 0.0) if who == 'doom' else 0.0
+    (_, Yf), _ = c.project((x, y0, z))
+    (_, Yn), _ = c.project((x, y0 + 928 * V.M_PER_UNIT * (HEIGHTS.get(who, CAST.get(who, {}).get('height', 1.75))
+                                                         / 1.75), z))
+    return max(1e-3, (Yf - Yn) / 928.0)
+
+
+def _acting_side():
+    import dumbsday as M
+    return dict(
+        module=M, T=M.T, word_at=M.word_at, line_end=lambda n: M.LINES[n - 1]['end'],
+        line_start=lambda n: M.LINES[n - 1]['start'], span=lambda shot: M.ACT_SPAN[shot],
+        ground=lambda on, x, d: None, props={}, extras={}, seats={},
+        sp=M.face_sp, mark=lambda shot, who: None, people=set(), acting_list='notes/dumbsday.md', hooks={},
+        stands_in={}, screen_s=M.screen_s, shot_names=M.ACT_ID)
+
+
+import acting as _AC       # noqa: E402  the kit holds no film: each film hands it its own side
+_AC.register(NAME, _acting_side)
+_MOVES = {}
+
+
+def acted(who, t):
+    """(sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them."""
+    if not _MOVES:
+        _MOVES.update(desc=_AC.load(NAME), film=_AC.film_side(NAME))
+    m = _MOVES
+    key = _AC.block_key(act_of(t), who, m['desc']['shots'])
+    if key not in m['desc']['shots'] or m['desc']['shots'][key]['who'] != who:
+        return None
+    sp, _, _, j, hy = _AC.person(m['desc'], m['film'], key, t)
+    return sp, j, hy
+
+
+def state(who, t):
+    """One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
+    from the passed set) where the shot has a block for them."""
+    got = acted(who, t)
+    return got[0] if got else face_sp(None, who, t)
+
+
+def pose_of(who, t, sp=None):
+    """(joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose)."""
+    got = acted(who, t)
+    if got:
+        return got[1], got[2]
+    if who == 'doom':
+        import dumbsday_doom as DD
+        return DD.arms_out(1.0), None
+    return V.standing(sp or face_sp(None, who, t)), None
 
 
 def _at(who):
@@ -238,15 +337,17 @@ def _hero_item(who, t, cam):
         s = max(1e-3, (Yf - Yn) / 928.0)
         aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
-        j = V.standing(sp)
+        j, hy = pose_of(who, t, sp)
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL
                 import people_heroes as PH
                 _CAPE.setdefault('thor', PH.thor_cape(sp, j))
-                pts = CL.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, _CAPE['thor'])
+                pts = CL.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, _CAPE['thor'], head_yaw=hy)
             else:
-                pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j)
+                pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, head_yaw=hy)
+        if who == 'thor' and isinstance(pts, dict):
+            lightning(img, TC.hand_point(TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who), 'L'), s, t)
         if who not in ('steve', 'samw') or not isinstance(pts, dict):
             return
         pl = TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who)
@@ -257,7 +358,12 @@ def _hero_item(who, t, cam):
         k = c.focal / d
         g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
         if who == 'steve':
-            DP.mjolnir(img, c, tuple(g), shaft=(0, -1, 0), face=(1, 0, 0))   # hanging from his hand, head down
+            # the handle runs on along his forearm (hanging at rest, aimed at Doom on "stop"): the pose's elbow to
+            # wrist, turned from his body's frame (x to his right, y down, z forward) into the world
+            fx, fz = aim[0] / math.hypot(*aim), aim[1] / math.hypot(*aim)
+            fa = np.subtract(j['wrR'], j['elR'])
+            sh = (fa[0] * fz + fa[2] * fx, -fa[1], -fa[0] * fx + fa[2] * fz)
+            DP.mjolnir(img, c, tuple(g), shaft=sh, face=(fz, 0.0, -fx))
         else:
             DP.shield(img, c, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
@@ -267,11 +373,56 @@ def _hero_item(who, t, cam):
 _CAPE = {}
 
 
+def lightning_level(t):
+    """How strong Thor's crackle is at t (0-1): a small crackle while he stands (Sam's Q4: his habit), the flare on
+    "turd" (line 3), dying away from "really bad" (line 9, the team melting)."""
+    base = 0.35
+    f = word_at(3, 'turd')
+    flare = max(0.0, 1.0 - abs(t - (f + 0.15)) / 0.7)
+    if t >= T['l9']:
+        base *= max(0.0, 1.0 - (t - word_at(9, 'really')) / 1.4)
+    return min(1.0, base + 0.75 * flare)
+
+
+def lightning(img, at, s, t):
+    """Thor's lightning round his free hand (picture px at the hand, s the person's scale): jagged white-blue bolts,
+    a fresh shape every drawing (12 a second), their reach and number from lightning_level."""
+    import random
+    from PIL import ImageDraw, ImageFilter
+    lv = lightning_level(t)
+    if lv <= 0.02:
+        return
+    rnd = random.Random(int(t * FPS) * 7 + 3)
+    hx, hy = at[0] * B.SS, at[1] * B.SS
+    k = s * B.SS
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    bolts = []
+    for _ in range(2 + int(4 * lv)):
+        a = rnd.uniform(0, 2 * math.pi)
+        reach = (40 + 150 * lv) * rnd.uniform(0.6, 1.0)
+        pts, (x, y) = [(hx, hy)], (hx, hy)
+        for i in range(1, 6):
+            x = hx + math.cos(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
+            y = hy + math.sin(a) * reach * i / 5 * k + rnd.uniform(-14, 14) * k
+            pts.append((x, y))
+        bolts.append(pts)
+    for pts in bolts:
+        g.line(pts, fill=(120, 190, 255, int(150 * min(1.0, lv + 0.3))), width=max(2, int(12 * k)))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1.0, 5 * k)))
+    g = ImageDraw.Draw(lay)
+    for pts in bolts:
+        g.line(pts, fill=(240, 248, 255, 255), width=max(1, int(4 * k)))
+    r = (18 + 30 * lv) * k
+    g.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(200, 230, 255, int(90 * lv)))
+    img.alpha_composite(lay)
+
+
 def _doom_item(t):
     import dumbsday_doom as DD
     x, z = DOOM_AT
     return ((x, 1.5, z), lambda img, c: (cover.at('doom', c.depth((x, 2.0, z))),
-                                         DD.put(img, c, x, z, DD.arms_out(1.0), t))[1])
+                                         DD.put(img, c, x, z, pose_of('doom', t)[0], t))[1])
 
 
 def people_at(t):
@@ -301,7 +452,10 @@ def picture(t):
         import dumbsday_coaster as DC
         return DC.frame(t - SHOTS[-1][1])
     img = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 255))
-    sag = 1.0 if shot_of(t) == 'D' and t >= SHOTS[7][1] else 0.0      # shot 8: the Sentinels behind Doom sag
+    sag = 0.0
+    if shot_of(t) == 'D' and t >= SHOTS[7][1]:     # shot 8: the Sentinels behind Doom sag on "terrible", heavy and slow
+        u = min(1.0, max(0.0, (t - word_at(8, 'terrible')) / 1.1))
+        sag = u * u * (3 - 2 * u)
     DS.render(img, cam_for(t), t, sag, people_at(t))
     return img
 
@@ -384,76 +538,63 @@ def checks():
 
 
 # ------------------------------------------------------------------------------------------------ the audit
-# audit.py: rule 5 (nothing passes through anything) and rule 6 (nothing pops in or out). This template's film is flat
-# (everyone at one distance, on the floor line), so its world is the frame in metres. scene(t) gives the people and
-# props; the set (every wall, door frame, door and THING in PLAN) joins the audit by itself (sets.solids, rule 5):
-# list only what to leave out, SET_EXCLUDE = [(name, why)]. A film with a 3D set and a
-# camera (Cam3) instead runs its own picture(t) with the drawing switched off and records where everyone is put:
-# copy power_crime.scene(), which gets every person and prop exactly as drawn (props too: a card with .quad, a
-# long thing with .along).
+# audit.py: rule 5 (nothing passes through anything) and rule 6 (nothing pops in or out). Dumbsday is a 3D film: the
+# battlefield and everyone in it go through each shot's camera (dumbsday_set.render, people_at), and the solid room
+# reads them as drawn (placed.py; tilted cameras too since animatic chat 1). The checks below draw each person ALONE
+# through the shot's own camera, exactly as the picture draws them (the template's flat A/B people are gone).
+
+
+def alone(who, t):
+    """who drawn alone at t through the shot's camera (the battlefield shots; the coaster's riders are its own)."""
+    lay = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 0))
+    if shot_of(t) == 'coaster' or t >= BLACK_AT:
+        return lay
+    import burnham
+    burnham.SS = B.SS
+    c = cam_for(t)
+    item = _doom_item(t) if who == 'doom' else _hero_item(who, t, c)
+    item[1](lay, c)
+    return lay
 
 
 def title_check():
-    """The title must not cover anyone: the title and each person alone, on a frame where the title shows."""
+    """The title must not cover a face: the title and each person in shot 1 alone, on a frame where it shows."""
     t = 1.0
-    title = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
+    title = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 0))
     B.title_lines(title, TITLE, **TITLE_AT)
-    people = {}
-    for who in 'AB':
-        if visible(who, cam_for(t)):
-            lay = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
-            B.person(lay, cam_for(t), XS[who], NECK_Y, S, state(who, t), t)
-            people[who] = lay
-    return filmkit.title_clear(title, people)
+    return filmkit.title_clear(title, {w: alone(w, t) for w in in_shot(t)})
 
 
-def audits():
-    """The general audit: each person alone over every frame they are on screen, the actions on every frame,
-    the eyelines. Returns faults."""
-    def alone(who):
-        def draw(t):
-            lay = Image.new('RGBA', (B.W * B.SS, B.H * B.SS), (0, 0, 0, 0))
-            B.person(lay, cam_for(t), XS[who], NECK_Y, S, state(who, t), t)
-            return lay
-        return draw
+def audits(step=2):
+    """The general audit: each person alone over every frame (every `step`th drawing) they are on screen, the
+    eyelines; then the moves library's own checks and the NEW gestures' records (dumbsday_moves). Returns faults."""
     actors = {}
-    for who in 'AB':
+    for who in HEROES_ALL + ['doom']:
         for shot, a, b in SHOTS:
-            ts = [i / FPS for i in range(int(a * FPS), int(b * FPS)) if visible(who, cam_for(i / FPS))]
+            if shot == 'coaster':
+                continue
+            ts = [i / FPS for i in range(int(a * FPS), int(b * FPS), step) if who in in_shot(i / FPS)]
             if ts:
-                actors[f'{who} [{shot}]'] = (ts, alone(who))
+                actors[f'{who} [{shot}]'] = (ts, lambda t, who=who: alone(who, t))
     filmkit.EYES.clear()
-    faults = filmkit.silhouette_audit(actors, fps=FPS, still_ok=())
+    faults = filmkit.silhouette_audit(actors, fps=FPS / step, still_ok=())
     faults += filmkit.check_eyelines()
-    rig = F.Rig(dict(CAST['A'], full=True, pose='custom'))
-
-    def arm_rule(target):
-        el, wr = rig.arm('R', target, 'grip', 'out', strict=False)[:2]
-        return filmkit.check_joints({'sh': rig.shoulder('R'), 'el': el, 'wr': wr, 'head': (0, -150)},
-                                    [('angle', 'sh', 'el', 'wr', 25, 180), ('apart', 'wr', 'head', 90),
-                                     ('side', 'el', 'sh', 0)])
-    faults += THUMP.audit(arm_rule, label='A thumps the table')
     faults += moves.audit()                                  # the movement library's own checks (gaits, poses)
+    import json
+    rec = os.path.join(HERE, '..', 'notes', 'moves', 'dumbsday.json')
+    done = json.load(open(rec)) if os.path.exists(rec) else {}
+    import dumbsday_moves as DM
+    faults += [f'NEW gesture {m[0]!r} has no numbers record (python3 source/dumbsday_moves.py)'
+               for m in DM.MOVES if m[0] not in done]
     return faults
 
 
 def cast_sheet(out):
-    """Everyone side by side, with the body landmarks (waist, hips, knee) drawn across to check the clothes against,
-    and a 1.75 m person and a 1 m ruler for scale (sizes.scale_ref). Add every OTHER view each character appears in
-    (from above, a close-up, mid-action), any new prop beside the scale person, and for the film's key reaction a
-    numbered strength sheet (1 = slight, 6 = huge) for Sam to pick from."""
-    import landmarks
-    import sizes
-    from PIL import ImageDraw
-    img = Image.new('RGBA', (1080, 1080), (230, 226, 220, 255))
-    for i, who in enumerate('AB'):
-        sp = dict(CAST[who], full=True, pose='custom')
-        sp['arms'] = F.Rig(sp).pose('sides')
-        B.person(img, B.Cam(1.0, 540, 960), 300 + 480 * i, 260, 0.62, sp, 0.0)
-    d = ImageDraw.Draw(img)
-    landmarks.draw(d, 540, 260, 0.62, 1000)
-    sizes.scale_ref(d, 520, 260 + 928 * 0.62, 0.62 / landmarks.V.M_PER_UNIT)
-    img.convert('RGB').save(out)
+    """Dumbsday's cast sheet is the costume sheet (front and turned, every hero): source/dumbsday_costume_sheet.py
+    (PAPER=1 python3 source/dumbsday_costume_sheet.py OUT all 260); the template's A/B sheet is gone."""
+    import runpy
+    sys.argv = ['dumbsday_costume_sheet.py', out, 'all', '260']
+    runpy.run_path(os.path.join(HERE, 'dumbsday_costume_sheet.py'), run_name='__main__')
 
 
 def LINE_SUBJECTS():

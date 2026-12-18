@@ -148,6 +148,11 @@ def bracers(p, sh, el, wr, w, side, sp):
     n = math.hypot(dx, dy) or 1.0
     ux, uy, nx, ny = dx / n, dy / n, -dy / n, dx / n
     a, b = (el[0] + dx * 0.3, el[1] + dy * 0.3), (wr[0] - ux * 4, wr[1] - uy * 4)
+    if n < 0.6 * 168:          # a forearm aimed at the lens (Dumbsday, Thor's jab): the fist is nearer than the guard and
+        cut = n - 22           # hides its end (the hand circle reaches 14 back from the wrist): stop it at the fist's edge
+        if cut <= n * 0.3 + 4:
+            return
+        b = (el[0] + ux * cut, el[1] + uy * cut)
     wa, wb = w * 0.98, w * 0.86
     p.poly([(a[0] + nx * wa, a[1] + ny * wa), (b[0] + nx * wb, b[1] + ny * wb), (b[0] - nx * wb, b[1] - ny * wb),
             (a[0] - nx * wa, a[1] - ny * wa)], (34, 30, 30), INK, 2.0)

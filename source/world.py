@@ -276,7 +276,7 @@ def _tap_world(r, stage, img, kw):
         up, hz, lens, cen = float(c['up']), float(c['horizon']), float(c['lens']), float(c.get('centre', 540.0))
         import views as V
         by_size = lens * V.M_PER_UNIT * float(sp.get('height', 1.75)) / 1.75 / s   # depth from the drawn size
-        by_feet = up * lens / (sole - hz) if sole - hz > 4.0 and not j.get('seated') else None
+        by_feet = up * lens / (sole - hz) if sole - hz > 4.0 and not j.get('seated') and 'tilt' not in c else None
         cd = by_feet if by_feet is not None else by_size  # the soles on the floor: depth from where they meet it
         cx = (sx - cen) * cd / lens
         staged = sp.get('_plan_at') or staged3                       # R19 (Sam's Y, 9 Dec: one set of numbers): a film that hands
@@ -848,11 +848,8 @@ def _collides_solid(r, frame, items, who, s, at, entered):
 
 
 def _screen(r, p):
-    c = r.cam
-    lens, hz, up, cen = float(c['lens']), float(c['horizon']), float(c['up']), float(c.get('centre', 540.0))
-    if p[2] < 0.05:
-        return None
-    return cen + p[0] * lens / p[2], hz - (p[1] - up) * lens / p[2]
+    import placed
+    return placed.level_screen(r.cam, p)          # a tilted camera's tilt too (placed.level, Dumbsday 18 Dec)
 
 
 def _shows(items, frame, who, xy, piece=False):
