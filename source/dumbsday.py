@@ -307,6 +307,40 @@ def _at(who):
     return PLAN['PEOPLE'][who]['at']
 
 
+# The line-up's action stance (Sam, 18 Dec: "in 'action pose' like they are in the trailer"): knees bent, feet wide and
+# one forward, leaning in, the body turned a little off Doom with the head still on him; arms up as guarded fists
+# unless the hero holds Mjolnir or the shield (those arms stay as drawn). (yaw turn in degrees, crouch units, lean).
+ACTION = {'gambit': (-45, 150, 14), 'steve': (30, 85, 8), 'samw': (-35, 80, 8), 'nightcrawler': (40, 170, 16),
+          'thor': (-30, 60, 7), 'reed': (-40, 100, 10), 'mystique': (35, 75, 8), 'cyclops': (45, 100, 10),
+          'shangchi': (-40, 110, 12), 'yelena': (38, 115, 10)}
+_ARMS_KEPT = ('steve', 'samw', 'thor')
+
+
+def action_pose(who, j, hy, acted):
+    """The line-up's joints in the action stance (the moves file's arm gesture, if any, is kept)."""
+    turn, crouch, lean = ACTION[who]
+    j = dict(j)
+    j['hand'] = dict(j.get('hand', {}))
+    j['bob'] = j.get('bob', 0.0) + crouch
+    j['lean'] = j.get('lean', 0.0) + lean
+    for k, side in enumerate('LR'):
+        sg = -1 if side == 'L' else 1
+        fx, fy, fz = j['foot' + side]
+        fwd = 70 if (side == 'R') == (turn > 0) else -35         # the back foot behind, the front foot ahead
+        j['foot' + side] = (fx * 1.55, fy - crouch, fz + fwd)
+    if not acted and who not in _ARMS_KEPT:
+        for side in 'LR':
+            sg = -1 if side == 'L' else 1
+            sh = j['sh' + side]
+            el = (sh[0] + sg * 70, sh[1] + 150, sh[2] + 95)          # elbow out and down, forearm up and in: a guard
+            wr = (sh[0] + sg * 10, sh[1] + 40, sh[2] + 215)
+            j['el' + side], j['wr' + side] = el, wr
+            j['hand'][side] = 'fist'
+    return j, (hy or 0.0) - turn * 0.8
+
+
+
+
 def in_shot(t):
     """Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera)."""
     s = shot_of(t)
@@ -339,6 +373,9 @@ def _hero_item(who, t, cam):
         aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
         yaw = c.yaw_of((x, 0, z), aim)
         j, hy = pose_of(who, t, sp)
+        if shot_of(t) == 'L':                           # the line-up stands in the action stance
+            j, hy = action_pose(who, j, hy, acted(who, t) is not None)
+            yaw += ACTION[who][0]
         with cover.person(img, who, c.depth((x, 1.0, z))):
             if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
                 import cloth as CL

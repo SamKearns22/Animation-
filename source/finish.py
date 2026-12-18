@@ -219,6 +219,7 @@ def main():
     if take(rest, '--centre', 0) is not None:
         extra.append('--centre')
     named = take(rest, '--faults-named', 0) is not None
+    nosign = take(rest, '--no-signoff', 0) is not None    # Sam, 18 Dec: no CranbriJoos sign-off on our videos any more
     nocaps = take(rest, '--no-captions', 0) is not None   # only when Sam says the film needs no added captions
     name = take(rest, '--film')
     if not name:
@@ -304,7 +305,7 @@ def main():
         for f in freeze.copy_faults(name[0], src):
             __import__('override').refuse('finish REFUSED (finished film kept safe): ' + f)
     import follow_line                            # rule 52: the film's follow line on the sign-off (story/follow-lines.md)
-    story = name[0].endswith('_story')            # rule 96 (Sam, 2 Dec): a story post carries no sign-off and takes no follow line
+    story = nosign or name[0].endswith('_story')   # Sam, 18 Dec: --no-signoff; rule 96 (Sam, 2 Dec): a story post carries no sign-off and takes no follow line
     follow = None if story else follow_line.line_for(name[0])
     with tempfile.TemporaryDirectory() as tmp:
         step = src

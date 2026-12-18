@@ -17,17 +17,17 @@ Plan view: x east, z north, y up; facings in degrees (0 = north, 90 = east).
 """
 LIFT = 1.0                       # Doom floats this far up (m)
 DOOM_AT = (0.0, 14.0)
-HEROES = {                       # (x, z): screen left to right in the line-up camera (tight for the tall frame)
-    'gambit':       (1.85, 0.45),
-    'mystique':     (1.55, -2.70),
-    'nightcrawler': (1.05, -1.50),
-    'steve':        (0.65, 0.80),
-    'cyclops':      (0.35, -2.45),
-    'thor':         (-0.20, -0.55),
-    'yelena':       (-0.75, -2.95),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
-    'shangchi':     (-0.85, -1.65),
-    'samw':         (-1.40, -0.35),
-    'reed':         (-1.85, -2.10),
+HEROES = {                       # (x, z): spread evenly in three staggered rows (Sam, 18 Dec: "spread evenly ... a bit too bunched")
+    'gambit':       (1.55, 0.70),
+    'steve':        (0.75, 0.85),
+    'samw':         (-1.00, 0.65),
+    'nightcrawler': (0.95, -0.75),
+    'thor':         (-0.35, -0.65),
+    'reed':         (-1.95, -0.80),
+    'mystique':     (1.60, -2.15),
+    'cyclops':      (0.55, -2.20),
+    'shangchi':     (-0.75, -2.15),
+    'yelena':       (-1.60, -2.25),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
 }
 SPEAKERS = ('steve', 'thor', 'cyclops', 'reed', 'samw')
 SENTINELS = {                    # (x, z, facing): 18 m tall, all turned towards the middle of the field
@@ -57,7 +57,7 @@ def _single(who, dist=2.4, eye=2.25, west=0.2):
 
 
 CAMS = {
-    'L': dict(pos=(-0.25, 1.6, 5.7), look=(0.0, 2.15, -1.0), focal=960.0),              # the line-up, wide (shots 1, 9)
+    'L': dict(pos=(0.0, 3.5, 3.9), look=(0.0, 0.7, -1.0), focal=1150.0),             # the line-up, close and angled down (Sam, 18 Dec) (shots 1, 9)
     'D': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1100.0),       # Doom, wide: all of him (shot 8)
     'D1': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1500.0),      # shot 2: closer (Sam, 18 Dec, option 2)
     # Doom's closer shots: the lens sized so the frame shows what the shot list says (waist up 1.9 m, chest up 1.15 m
