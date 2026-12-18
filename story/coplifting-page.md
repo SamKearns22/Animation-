@@ -3,99 +3,103 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## coplifting.py (1032 lines)
-- 26: HERE (data)
-- 33: FILM (data)
-- 34: NAME (data)
-- 35: HAS (data)
-- 36: TITLE (data)
-- 42: STAND (data)
-- 55: IN_VIEW (data)
-- 59: BENCHMARK (data)
-- 72: _S (data)
-- 75: `_setup` 
-- 90: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
-- 99: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
-- 106: `frame` 
-- 189: COUNTER_HANDS (data)
-- 192: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
-- 205: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case
-- 250: FRONT_CASE_D (data)
-- 251: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
-- 270: KEEP_CLEAR (data)
-- 272: WORK_TOUCH (data)
-- 273: GRAB_TOUCH (data)
-- 276: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
-- 373: YANK_POLE (data)
-- 377: `_mix` 
-- 381: STEP_LIFT (data)
-- 384: `_rest_feet` The room points of his two soles as the ordinary drawing puts them, standing at depth dd (so a sidestep starts
-- 421: `robber_step` Chat 15: his sidestep along the fridge between grab spots (coplifting_grab.spot), drawn with stepup: each sole
-- 457: STEP_ANKLES (data)
-- 460: LOOK_LEAD (data)
-- 461: HEAD_TURN (data)
-- 462: NOD_RANGE (data)
-- 465: `_look_at_product` Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just
-- 518: OUTSIDE (data)
-- 519: STREET_END (data)
-- 520: _WALK (data)
-- 523: `walk_route` 
-- 530: `door_x` Where his route crosses the shop front's plane (x).
-- 538: WALK_V (data)
-- 539: LOWER (data)
-- 540: TURN (data)
-- 541: FRONT_D (data)
-- 543: DOOR_MAX (data)
-- 546: PALM_LEAD (data)
-- 550: `_ang` 
-- 555: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down)
-- 590: STREET_START (data)
-- 591: _IN (data)
-- 594: `arrive_route` 
-- 601: `_route_len` Metres along pts; with upto_d, only till the walk first crosses that depth.
-- 612: FRONT_END (data)
-- 618: `_arrive_times` (t0 he sets off, t1 his last step lands, phase, v): v the walking speed that puts him at the front's end at
-- 630: `robber_arrive` Where the robber is as he comes in: dict(x, d, facing, walk, lower=1.0, arriving=True); walk None before he se
-- 655: `_door_in` 0..1 the door swung IN as he comes through (as door_open's push out, mirrored).
-- 681: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as 
-- 706: `_ease_c` 
-- 711: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
-- 719: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
-- 764: _SCRIPT (data)
-- 779: ROWS (data)
-- 785: DUR (data)
-- 788: SHOT_VIEW (data)
-- 789: SHOTS (data)
-- 801: _L (data)
-- 802: T (data)
-- 812: SHOT_CAST (data)
-- 819: SHOT_MARKS (data)
-- 820: DOOR (data)
-- 825: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
-- 831: `shot_of` 
-- 835: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
-- 855: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
-- 868: LOOKS_AT (data)
-- 869: LOOK_AWAY (data)
-- 881: WHO (data)
-- 882: ACT_ID (data)
-- 883: ACT_SPAN (data)
-- 893: `act_of` 
-- 897: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
-- 912: TRACK (data)
-- 918: HEAD_LIFE (data)
-- 921: `head_life` 
-- 935: _CODE (data)
-- 936: BLINKS (data)
-- 940: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
-- 953: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
-- 961: DRAWN (data)
-- 962: _MOVES (data)
-- 965: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
-- 982: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
-- 996: `stills` 
-- 1008: PIECE_FIX (data)
-- 1011: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
+## coplifting.py (1067 lines)
+- 27: HERE (data)
+- 34: FILM (data)
+- 35: NAME (data)
+- 36: HAS (data)
+- 37: TITLE (data)
+- 38: HOOK (data)
+- 44: STAND (data)
+- 57: IN_VIEW (data)
+- 61: BENCHMARK (data)
+- 74: _S (data)
+- 77: `_setup` 
+- 92: `cam_xd` A plan point as the view's camera sees it: (across, depth from the lens), as places.Piece.cam_xd.
+- 101: `turn_in` A plan facing as views.person's turn in this view (0 = facing the lens).
+- 108: `frame` 
+- 193: COUNTER_HANDS (data)
+- 196: `manager_hands` (joints, (placed, [(side, picture point)])): her hands laid flat on the counter top.
+- 209: `_hands_over` An actor (distance, draw, box) laying her hands and the forearm below the counter's back edge over the case
+- 254: FRONT_CASE_D (data)
+- 255: `face_box` The picture box (x0, y0, x1, y1) of who's head at t in the shot's camera, or None when they are not in it
+- 274: KEEP_CLEAR (data)
+- 276: WORK_TOUCH (data)
+- 277: GRAB_TOUCH (data)
+- 280: `robber_pose` The robber at t (coplifting_grab, its MAP): (sp with his scowl, joints, touch) where touch is (placed, the
+- 377: YANK_POLE (data)
+- 381: `_mix` 
+- 385: STEP_LIFT (data)
+- 388: `_rest_feet` The room points of his two soles as the ordinary drawing puts them, standing at depth dd (so a sidestep starts
+- 425: `robber_step` Chat 15: his sidestep along the fridge between grab spots (coplifting_grab.spot), drawn with stepup: each sole
+- 461: STEP_ANKLES (data)
+- 464: LOOK_LEAD (data)
+- 465: HEAD_TURN (data)
+- 466: NOD_RANGE (data)
+- 469: `_look_at_product` Chat 14 (Sam, 8 Dec: he "does not change where he is looking to adapt to that item's position"): from just
+- 522: OUTSIDE (data)
+- 523: STREET_END (data)
+- 524: _WALK (data)
+- 527: `walk_route` 
+- 534: `door_x` Where his route crosses the shop front's plane (x).
+- 542: WALK_V (data)
+- 543: LOWER (data)
+- 544: TURN (data)
+- 545: FRONT_D (data)
+- 547: DOOR_MAX (data)
+- 550: PALM_LEAD (data)
+- 554: `_ang` 
+- 559: `robber_walk` Where the robber is as he leaves: dict(x, d, facing, walk = s into the gait, lower = 0..1 the bag coming down)
+- 594: STREET_START (data)
+- 595: _IN (data)
+- 598: `arrive_route` 
+- 605: `_route_len` Metres along pts; with upto_d, only till the walk first crosses that depth.
+- 616: FRONT_END (data)
+- 622: `_arrive_times` (t0 he sets off, t1 his last step lands, phase, v): v the walking speed that puts him at the front's end at
+- 634: `robber_arrive` Where the robber is as he comes in: dict(x, d, facing, walk, lower=1.0, arriving=True); walk None before he se
+- 659: `_door_in` 0..1 the door swung IN as he comes through (as door_open's push out, mirrored).
+- 685: `door_open` The shop door (its 'open': 0 shut, -1 swung out flat): pushed by his right palm, the leaf kept at his palm as 
+- 710: `_ease_c` 
+- 715: `_push` 0..1: his right hand up on the door from 0.7 m before it till his body is through.
+- 723: `robber_leaving` His pose from "That's crazy" on: the bag lowered to his side, then the walk (moves.gait), the bag arm hanging
+- 770: _SCRIPT (data)
+- 786: ROWS (data)
+- 787: SOUNDS (data)
+- 798: DUR (data)
+- 801: SHOT_VIEW (data)
+- 802: SHOTS (data)
+- 814: _L (data)
+- 815: T (data)
+- 825: SHOT_CAST (data)
+- 832: SHOT_MARKS (data)
+- 833: DOOR (data)
+- 838: `employee_at` (x, depth, facing) of the employee at t (coplifting_work.at: walking side-on between her places).
+- 844: `shot_of` 
+- 848: `stand_at` Where everyone stands at t (the board's positions; the moves stage replaces the robber's slide with his walk):
+- 868: `picture` The frame at t without captions: the shot's view with whoever is in it, acting (story/coplifting-moves.txt).
+- 881: LOOKS_AT (data)
+- 882: LOOK_AWAY (data)
+- 894: WHO (data)
+- 895: ACT_ID (data)
+- 896: ACT_SPAN (data)
+- 906: `act_of` 
+- 910: `word_at` When line n (1-32) reaches `words` (the k-th time) on the stand-in timing: the words spread over the line by
+- 926: TRACK (data)
+- 932: HEAD_LIFE (data)
+- 935: `head_life` 
+- 949: _CODE (data)
+- 950: BLINKS (data)
+- 954: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks; the face's feeling is laid over it by the
+- 967: `screen_s` views.person's scale for who in the row's shot (the moves kit sizes head moves from it).
+- 975: DRAWN (data)
+- 976: _MOVES (data)
+- 979: `_acting_side` Coplifting's side of the kit: stand-in timing; everyone standing where stand_at puts them (the film places
+- 996: `state` (sp, joints, head yaw) for who at t from the moves file, or None when the row has no block for them (the
+- 1010: `stills` 
+- 1022: PIECE_FIX (data)
+- 1025: `caption_at` The subtitle at t (rule 62): the script's words on the stand-in times, until Sam's takes arrive.
+- 1030: `overlay` 
+- 1037: `soundtrack` 
 
 ## coplifting_cast.py (95 lines)
 - 19: HERE (data)
@@ -268,7 +272,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 11: row: 17 "Hey, we heard there was, uh, shoplifting." | curious slight
 ### r officer
 - 12: face: curious slight
-- 13: body: tilt uh uh
+- 13: body: tilt shoplifting shoplifting
 - 14: keys focus: start
 - 15: both: rest start
 - 16: idle: roll shifts
@@ -538,4 +542,4 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 280: both: rest start
 - 281: idle: roll shifts
 
-(The shared code this film uses, 377 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 389 files, is mapped in story/coplifting-page-shared.md: show and find search it too; do not read it whole.)
