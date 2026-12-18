@@ -434,7 +434,13 @@ import json, os, sys
 root, mod, out = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.join(root, 'source')); os.chdir(root)
 import importlib; F = importlib.import_module(mod)
-shots = [(n, float(a), float(b)) for n, a, b in F.SHOTS if float(b) > float(a)]
+shots, _seen, _num = [], {}, {}
+for _i, (n, a, b) in enumerate(F.SHOTS):         # a camera used twice (Dumbsday: L, D) is two rows: 'L' and 'L 2'
+    if float(b) > float(a):
+        _seen[n] = _seen.get(n, 0) + 1
+        nm = n if _seen[n] == 1 else f'{n} {_seen[n]}'
+        shots.append((nm, float(a), float(b)))
+        _num[nm] = _i + 1
 only = [x for x in os.environ.get('BOARD_ONLY', '').split(',') if x]   # --shots: a re-staged shot's own board
 beats = {k: float(v) for k, v in vars(F).items() if k.isupper() and isinstance(v, (int, float))
          and not isinstance(v, bool) and k not in ('FPS', 'SR', 'W', 'H', 'DUR', 'BLACK_AT')}
@@ -476,7 +482,8 @@ for n, lst in (getattr(F, 'BOARD_BEATS', None) or {}).items():   # and pistol mo
         extra[n].append((lab, round(float(t), 2), f, cache[f]))
 cast = getattr(F, 'SHOT_CAST', {})
 shots = [s for s in shots if not only or s[0] in only]
-print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra, cast={n: cast.get(n) for n, _, _ in shots})))
+print('BOARD' + json.dumps(dict(shots=shots, frames=done, extra=extra,
+                                 cast={n: cast.get(n) or cast.get(_num[n]) for n, _, _ in shots})))   # by name or number
 """
 
 
@@ -492,7 +499,7 @@ def board_rows(film, root=ROOT):
     p = os.path.join(root, 'story', f'{film.replace("_", "-")}-board.txt')
     rows = {}
     if os.path.exists(p):
-        for name, text in _blocks(open(p).read(), r'^shot\s+(\S+)'):
+        for name, text in _blocks(open(p).read(), r'^shot\s+(\S+(?: \d+)?)\s*$'):
             rows[name] = {k.strip().lower(): v.strip() for k, v in
                           (ln.split(':', 1) for ln in text.splitlines()[1:] if ':' in ln)}
     return rows
@@ -552,7 +559,7 @@ def board(film, out, root=ROOT, only=()):
             d.text((x, y + th + 2), f'{lab} {t:.1f}s'[:30], font=font(13), fill=(60, 60, 60))
         if True:
             x = 20 + 4 * (tw + gap) + 50
-            plan = rows.get(n, {})
+            plan = rows.get(n) or rows.get(n.rsplit(' ', 1)[0], {})
             yy = 50
             for k in BOARD_FIELDS:
                 v = plan.get(k)
@@ -728,7 +735,7 @@ def board_gate(film_mod, name, notes_text='', root=ROOT):
     if cast is None:
         out.append('the film has no SHOT_CAST (rule 11): the board must show who is in every shot')
     else:
-        empty = [n for n in shots if not cast.get(n)]
+        empty = [n for i, n in enumerate(shots) if not (cast.get(n) or cast.get(i + 1))]   # by name or shot number
         if empty:
             out.append(f'{len(empty)} shot(s) with nobody in SHOT_CAST (rule 11): {", ".join(empty[:8])}')
     first = boards[0]
