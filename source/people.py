@@ -980,6 +980,9 @@ def _house(d):
         sp['sleeve'] = tuple(d['sleeve'])                                                    # of their own colour
     if 'trousers' in d:                           # the line's trousers (a suit with a tie: the jacket's cloth, chat 38)
         sp['trousers'] = tuple(d['trousers'])
+    for k in ('short_sleeve', 'sleeve_up', 'sleeve_w', 'sleeve_taper', 'bangles'):   # Dumbsday costumes (18 Dec):
+        if k in d:                                # Steve's T-shirt came out long-sleeved (`sleeves short` dropped)
+            sp[k] = d[k]
     if 'shoe' in d:                               # Patriots 5 (Danny): the line's shoes were dropped for a face tool
         sp['shoe'] = tuple(d['shoe'])             # person (his white trainers came out black)
     if 'skin' in d:                               # replay test 2 (Sam's Y, 27 Nov): the file's skin, lips and beard
@@ -1204,7 +1207,23 @@ def _extras():
             'workwear': ('torso', PP.workwear_torso), 'pattern': ('torso', PP.pattern_torso),
             'leather': ('torso', PF.leather_top),
             'polo': ('torso', PW.polo_torso), 'badge': ('torso', PW.badge_torso),       # Coplifting (7 Dec):
-            'police': ('torso', PW.police_torso), 'hoodie': ('torso', PW.hoodie_torso)}  # people_work.py
+            'police': ('torso', PW.police_torso), 'hoodie': ('torso', PW.hoodie_torso),  # people_work.py
+            **_hero_extras()}
+
+
+def _hero_extras():
+    """Dumbsday's superhero costumes (people_heroes.py, 18 Dec): torso pieces, and arm pieces ('arm': drawn over the
+    sleeve, under the hand, by views_b.sleeved_arm through arm_pieces below)."""
+    import people_heroes as PH
+    return {**{k: ('torso', f) for k, (f, _) in PH.TORSO.items()}, **{k: ('arm', f) for k, f in PH.ARM.items()}}
+
+
+def arm_pieces(p, sh, el, wr, w, side, sp):
+    """The look's arm pieces (people_heroes.ARM: bracers, stripes, rings), in the order the people file names them."""
+    ex = _extras()
+    for e in sp.get('kit_extras', ()):
+        if ex.get(e, ('',))[0] == 'arm':
+            ex[e][1](p, sh, el, wr, w, side, sp)
 
 
 def turned():
@@ -1223,7 +1242,8 @@ def turned():
             'tank': dict(back=PP.vest_back, own={'side': PP.vest_side}),
             'workwear': dict(back=PP.workwear_torso), 'pattern': dict(back=None), 'leather': dict(back=PF.leather_back),
             'polo': dict(back=PW.polo_back), 'badge': dict(back=None), 'police': dict(back=PW.police_back, own={'side': PW.police_side}),
-            'hoodie': dict(back=PW.hoodie_back)}
+            'hoodie': dict(back=PW.hoodie_back),
+            **{k: dict(back=b) for k, (_, b) in __import__('people_heroes').TORSO.items()}}
 
 
 def pieces(sp):
@@ -1283,7 +1303,8 @@ def _head_parts():
 
 EXTRAS = ('wig', 'robe', 'officer', 'open shirt', 'crucifix', 'scarf', 'zip', 'tracksuit', 'flowers', 'crest', 'skirt', 'palms',
           'biker', 'unicorn', 'scoop', 'headphones', 'vest', 'tank', 'workwear', 'pattern', 'lanyard', 'leather',
-          'polo', 'badge', 'police', 'hoodie')
+          'polo', 'badge', 'police', 'hoodie') + ('tee_belt', 'thor', 'cyclops', 'reed', 'cap', 'gambit', 'shangchi',
+          'mystique', 'tactical', 'bracers', 'stripes', 'rings')   # Dumbsday costumes (people_heroes.py, 18 Dec)
 HEAD_PARTS = ('walliams',)        # a bespoke head too much its own for lines (TEST ONLY: never in a film)
 
 

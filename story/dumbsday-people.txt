@@ -20,11 +20,11 @@ hair colour: 128 92 62
 lips: 176 112 100
 beard: short 104 74 50
 body: 1.83 m, man
-outfit: jumper 44 60 112, shirt 44 60 112, no tie, trousers 40 48 76, shoes 96 64 42   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 26 26 30, sleeves short, trousers 74 56 42, shoes 36 28 24 | extras: tee_belt
 
 # thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
 # Character look (character-thor-poster.jpg): brown hair swept back off the face, short full beard.
-
 head: house hemsworth, hair swept, look detail
 house: cut dd_thor_b, face_k 1.15, jaw_k 1.12, lip_k 0.6, mouth_max 0.72, brow_c 84 58 40
 hair colour: 98 70 48
@@ -32,16 +32,17 @@ skin: 214 160 130
 lips: 180 108 92
 beard: short 102 72 50
 body: 1.90 m, man, neck 1.35
-outfit: jumper 40 40 46, shirt 40 40 46, no tie, trousers 36 36 42, shoes 30 30 34   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 46 48 54, sleeves 214 160 130, trousers 34 34 38, shoes 34 30 30 | extras: thor, bracers
 
 # cyclops: Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).
 # Character look (character-cyclops-poster.jpg, trailer-42): dark brown hair, the ruby visor over both eyes.
-
 head: house marsden, hair swept, look detail
 house: cut side_part, visor
 hair colour: 50 38 32
 body: 1.78 m, man
-outfit: jumper 34 36 48, shirt 34 36 48, no tie, trousers 34 36 48, shoes 28 28 32   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 34 46 86, trousers 28 38 72, shoes 30 32 44 | extras: cyclops, stripes
 
 # reed: Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still 15).
 # Character look (character-reed-poster.jpg, trailer-15): dark hair swept back, grey at the temples, moustache.
@@ -49,7 +50,6 @@ outfit: jumper 34 36 48, shirt 34 36 48, no tie, trousers 34 36 48, shoes 28 28 
 # sad or diminished is that the face tool measured him from 5 photos, 4 in glasses, head down or smiling; now 6 new
 # glasses-free, neutral fronts (references/faces/pascal-v2, likeness 79%, first in the line-up), and his cut has short
 # sides (hair3d dd_reed). No settings over the measures.
-
 head: house pascal, hair back, look detail
 house: cut dd_reed_b, age_boost 0.2, mouth_max 0.72, lip_k 0.6, brow_c 46 34 28, set_brow_slope 0, lid 0.04, tash_droop 0.012, tash_thick 1.5, jaw_k 1.12, eye_scale 1.25
 hair colour: 42 34 32
@@ -57,58 +57,59 @@ skin: 200 150 122
 lips: 178 116 102
 beard: moustache 40 32 30
 body: 1.73 m, man
-outfit: suit 236 234 226, shirt 54 70 120, no tie, trousers 54 70 120, shoes 30 30 34   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 236 236 230, trousers 46 112 140, shoes 236 236 232 | extras: reed
 
 # samwilson: Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still 35).
 # Character look (character-samwilson-poster.jpg, trailer-35): black hair cropped close, thin moustache and goatee.
-
 head: house mackie, hair swept, look detail
 house: cut crop
 hair colour: 26 22 22
 beard: goatee 34 28 28
 body: 1.78 m, man
-outfit: jumper 52 70 132, shirt 52 70 132, no tie, trousers 52 70 132, shoes 230 230 232   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 34 44 78, trousers 28 34 58, shoes 70 30 32 | extras: cap
 
 # gambit: Gambit (Channing Tatum): line-up only, front on, silent.
 # Character look (character-gambit-poster.jpg): brown hair under a black cloth headband over the hairline, stubble.
-
 head: house tatum, hair swept, look detail
 house: cut dd_gambit_b, headband 30 28 30, band_over
 hair colour: 92 62 44
 skin: 224 168 138
 body: 1.85 m, man
-outfit: suit 118 80 52, shirt 70 46 80, no tie, trousers 52 46 64, shoes 40 30 26   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 112 72 44, trousers 40 34 36, shoes 50 36 28 | extras: gambit
 
 # shangchi: Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.
 # Character look (character-shangchi-poster.jpg): black hair, clean-shaven.
-
 head: house simu-liu, hair swept, look detail
 house: cut dd_shangchi_b, age_boost 0.25, rest_frown 0.035
 hair colour: 28 24 24
 body: 1.80 m, man
-outfit: jumper 132 34 36, shirt 132 34 36, no tie, trousers 34 30 32, shoes 30 28 28   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 124 32 36, sleeves 40 32 34, trousers 30 28 30, shoes 26 24 26 | extras: shangchi, rings
 
 # mystique: Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.
 # Character look (character-mystique-poster.jpg): blue skin, orange-red hair swept back with height, yellow eyes.
 # Likeness chat 4: the scales (`scales 1`), the tiara V, no brows (thin dark scale ridges), yellow eyes.
-
 head: house romijn, hair back, look detail
 house: cut dd_mystique_b, iris_c 236 196 40, brow_c 40 56 112, brow_thick 0.02, scales 1, tiara 214 170 60
 skin: 62 92 158 | hair colour: 196 84 40
 lips: 92 104 156
 body: 1.80 m, woman
-outfit: jumper 62 92 158, shirt 62 92 158, no tie, trousers 62 92 158, shoes 62 92 158   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 224 214 194, trousers 200 190 172, shoes 210 200 180 | extras: mystique
 
 # nightcrawler: Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.
 # Character look (character-nightcrawler-poster.jpg; crouched at the front of still 01): blue skin, silver-grey hair
 # swept back, yellow eyes. Likeness chat 4: raised markings, pointed ears, yellow eyes with only a pinpoint pupil.
-
 head: house cumming, hair swept, look detail
 house: cut dd_nightcrawler_b, iris_c 240 204 46, iris_r 1.15, pupil_r 0.18, brow_c 46 62 120, beard 0, markings 1, ear_point 0.9
 skin: 66 90 156 | hair colour: 178 180 190
 lips: 96 100 150
 body: 1.73 m, man
-outfit: jumper 40 40 52, shirt 40 40 52, no tie, trousers 40 40 52, shoes 26 26 30   # costume colours (board chat 1, 18 Dec): pieces, logos and capes are the costume build
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 40 38 52, trousers 72 34 40, shoes 30 28 30
 
 # yelena: Yelena Belova (Florence Pugh), in Beast's place (Sam, 18 Dec: "I also feel like Florence Pugh's character
 # should be here over, say, Beast"); line-up only, silent. Character look (character-yelena-01..06, Thunderbolts*
@@ -120,4 +121,5 @@ hair colour: 222 208 176
 skin: 236 192 170
 lips: 196 118 108
 body: 1.63 m, woman
-outfit: jumper 74 78 56, shirt 74 78 56, no tie, trousers 60 64 46, shoes 30 28 26   # costume colours (board chat 1): dark olive tactical suit
+# costume (costumes chat 1, 18 Dec; people_heroes.py): from the film's own pictures
+outfit: jumper 68 72 52, trousers 58 62 44, shoes 34 32 28 | extras: tactical
