@@ -597,7 +597,7 @@ def outline(p, f, view, skin, lw=2.6, fill=True, ink=True):
 
 
 # ------------------------------------------------------------------------------------------------ features
-def ear(p, f, skin, v=0.42, deg=-91):
+def ear(p, f, skin, v=0.42, deg=-91, point=0.0):
     """The near ear, on the side of the head (the far ear is hidden from 30 degrees round)."""
     x, z = f.ring(deg, v)
     if f.tipped:                                       # tipped: the ear rides the side of the head, turned with it
@@ -610,18 +610,22 @@ def ear(p, f, skin, v=0.42, deg=-91):
         a = math.atan2(-(X2 - X), Y2 - Y)
         J = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
         with carried(p, (ex, ey), J):
-            return _ear_at(p, f, skin, ex, ey, deg)
+            return _ear_at(p, f, skin, ex, ey, deg, point)
     X, Z = f.view(float(x), float(z))
     if Z < -0.05:
         return
     ex, ey = f.cx + X * H, f.top + v * H
-    return _ear_at(p, f, skin, ex, ey, deg)
+    return _ear_at(p, f, skin, ex, ey, deg, point)
 
 
-def _ear_at(p, f, skin, ex, ey, deg):
+def _ear_at(p, f, skin, ex, ey, deg, point=0.0):
     face = max(0.45, abs(math.sin(math.radians(deg)) * f.s - math.cos(math.radians(deg)) * 0))   # side on: full
     rx, ry = 11 + 8 * face, 24
-    p.poly(oval(ex, ey, rx, ry, 20), skin, INK, 2.4)
+    if point:                                              # Dumbsday: the tip up and back, away from the face
+        import facehouse as FHo
+        p.poly(FHo.ear_shape(ex, ey, rx, ry, -1 if f.s > 0 else 1, float(point)), skin, INK, 2.4)
+    else:
+        p.poly(oval(ex, ey, rx, ry, 20), skin, INK, 2.4)
     p.line(open_curve([(ex + rx * 0.35, ey - ry * 0.6), (ex - rx * 0.35, ey - ry * 0.45), (ex - rx * 0.45, ey + ry * 0.1),
                   (ex - rx * 0.1, ey + ry * 0.55)], 3), INK, 1.4)
     p.line([(ex + rx * 0.05, ey - ry * 0.1), (ex + rx * 0.3, ey + ry * 0.12)], tuple(int(c * 0.7) for c in skin), 1.6)
@@ -1194,9 +1198,10 @@ def draw_head(img, p, sp, t, view, hx, hy):
         import faces as FA
         cheek_swell(img, p, f, CHEEK_OUT * min(far_k, FA.SMIRK_TOP), skin)
     if not sp.get('ears_hidden'):                             # long hair falls over them (Sam, 11 Nov: ears
-        ear(p, f, skin)                                       # drawn on top of the hair)
+        pt = (sp.get('kit_house') or {}).get('ear_point', 0.0)   # Dumbsday: pointed ears (Nightcrawler, Beast)
+        ear(p, f, skin, point=pt)                             # drawn on top of the hair)
         if view == 'back':                                    # straight from behind: both ears
-            ear(p, f, skin, deg=91)
+            ear(p, f, skin, deg=91, point=pt)
     return fx
 
 

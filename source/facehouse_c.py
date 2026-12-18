@@ -517,7 +517,7 @@ def _turn_mood(sp, f):
             st[k] = kh[k]
     if 'eye_scale' in kh:                     # his eye's size as the front draws it (note 46: turned, the Patriot's
         st['scale'] = kh['eye_scale']         # eyes came back 1.4x the front's: "doll-like, a bit chibi")
-    return st, up, sp.get('frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
+    return st, up, sp.get('frown', 0.0) + kh.get('rest_frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
 
 
 def _turn_mouth(p, f, L, sp, fx, my):
@@ -536,6 +536,10 @@ def _turn_mouth(p, f, L, sp, fx, my):
 def _turn_face(pen, f, L, sp):
     kh = sp['kit_house']
     age_lines(pen, f, L, sp['skin'], kh['age'], LOOKS[kh['look']])
+    if kh.get('scales'):                                  # Dumbsday: Mystique's scales, Nightcrawler's markings
+        scales(pen, f, L, sp['skin'], kh['scales'])
+    if kh.get('markings'):
+        markings(pen, f, L, sp['skin'], kh['markings'])
     if kh.get('beard'):                                   # chat 14: the stubble carried round (as Vance's goatee)
         beard(pen, f, L, sp['skin'], kh['beard'], ink=False)   # B1: the solid short beard where the pick says so
 
@@ -550,7 +554,11 @@ def _turn_hair(img, p, f, L, sp):
     _turn_hair0(img, p, f, L, sp)
     kh = sp['kit_house']
     if kh.get('headband'):                                # Dumbsday: Gambit's band carried round
-        headband(p, f, L, kh)
+        headband(p, f, L, kh, sp['hair_c'])
+    if kh.get('tiara'):                                   # Dumbsday: Mystique's tiara, Beast's fur, carried round
+        tiara(p, f, L, kh)
+    if kh.get('fur'):
+        fur(p, f, L, sp['skin'], kh)
     if kh.get('visor') and abs(math.degrees(f.th)) < 112:   # Dumbsday: the visor carried round, drawn after the eyes,
         visor(p, f, L, kh)                                # brows and nose (turnhead draws them after `over`), f.k
         #                                                   drops the far side
