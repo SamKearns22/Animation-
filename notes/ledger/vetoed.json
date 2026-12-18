@@ -16662,6 +16662,327 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "80b23736",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.33,
+   "src": "estimate",
+   "sid": "session_01U3pKR1GrdZTZn5pqSyVYLH",
+   "steps": 25,
+   "hist_k": 83,
+   "kinds": {
+    "film-file search": 0.8,
+    "tool search": 30.8,
+    "whole-file .py read": 1.3,
+    "reading chat records": 0.5,
+    "git and saving": 0.3,
+    "app tools (chats, files sent)": 1.2,
+    "start-up reading": 37.2,
+    "Claude's words (thinking and writing)": 24.6,
+    "messages and reminders": 3.2
+   },
+   "calls": {
+    "film-file search": 1,
+    "tool search": 18,
+    "whole-file .py read": 1,
+    "page.py": 0,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 0,
+    "other": 4
+   },
+   "split": {
+    "usd": 1.226,
+    "total": 1.226,
+    "floor_k": 45,
+    "blocks": {
+     "start-up floor": 45.2,
+     "new writes": 24.8,
+     "Claude's words": 21.9,
+     "carried history": 8.1
+    },
+    "origins": {
+     "start-up floor": 45.2,
+     "Claude's words": 29.9,
+     "result: tool search": 18.3,
+     "messages and reminders": 3.9,
+     "result: whole-file .py read": 1.6,
+     "result: other": 0.8,
+     "result: film-file search": 0.2
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 45.2,
+     "thinking": 11.7,
+     "commands": 8.5,
+     "reading kit code": 8.0,
+     "start-up and handover tools": 5.9,
+     "reading notes": 5.8,
+     "writing code": 4.2,
+     "our hooks (start-up, checks after each step)": 3.8,
+     "writing notes": 3.1,
+     "messages to Sam": 1.4,
+     "helper and chat prompts": 1.0,
+     "reading chat records": 0.8,
+     "reading guides": 0.2,
+     "git and saving": 0.1,
+     "the app's notices and reminders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 45,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/propsheet.py",
+      4.4,
+      0.0495
+     ],
+     [
+      "notes/_template.md",
+      0.9,
+      0.0093
+     ],
+     [
+      "notes/vetoed.md",
+      0.7,
+      0.0078
+     ],
+     [
+      "notes/coplifting.md",
+      0.7,
+      0.0078
+     ],
+     [
+      "notes/huangderful.md",
+      0.7,
+      0.0067
+     ],
+     [
+      "notes/dwpd.md",
+      0.7,
+      0.0067
+     ],
+     [
+      "source/humancheck.py",
+      0.5,
+      0.005
+     ],
+     [
+      "source/kittests_proposals.py",
+      0.5,
+      0.005
+     ],
+     [
+      "guides/job-packs.md",
+      0.2,
+      0.0029
+     ],
+     [
+      "notes/props/coplifting/record.json",
+      0.2,
+      0.0017
+     ]
+    ],
+    "base_pct": 15.9
+   },
+   "search": {
+    "show": 0,
+    "film": {
+     "no show": 1
+    },
+    "other": {
+     "shared:handover.py": 1,
+     "guides": 2,
+     "shared:propsheet.py": 4,
+     "other": 3,
+     "film notes": 7,
+     "shared:ledger.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKQz1imyi8EDHnZ7c8DS --film vetoed ",
+      "",
+      15450
+     ],
+     [
+      1,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      684
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "git status | head -5; sed -n 129,136p guides/job-packs.md; git fetch origin clau",
+      "",
+      981
+     ],
+     [
+      3,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/*.py",
+      "propsheet",
+      "",
+      898
+     ],
+     [
+      5,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '71,250p' source/propsheet.py # all",
+      "",
+      6741
+     ],
+     [
+      6,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py",
+      "sed -n '250,345p' source/propsheet.py # all",
+      "",
+      4081
+     ],
+     [
+      7,
+      "other",
+      "shared:propsheet.py",
+      "source/propsheet.py source/humancheck.py source/kittests_proposals.py",
+      "sed -n '345,378p' source/propsheet.py # all sed -n 515,540p source/humancheck.py",
+      "",
+      5562
+     ],
+     [
+      8,
+      "other",
+      "other",
+      "",
+      "plan extras\\|KNOWN or NEW\\|KNOWN/NEW\\|| *NEW *|",
+      "",
+      772
+     ],
+     [
+      9,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/coplifting.md",
+      "sed -n 25,60p notes/vetoed.md; echo ====; sed -n 109,135p notes/coplifting.md",
+      "",
+      5944
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/huangderful.md notes/dwpd.md",
+      "sed -n 17,50p notes/huangderful.md; echo ====; sed -n 75,100p notes/dwpd.md",
+      "",
+      5204
+     ],
+     [
+      11,
+      "other",
+      "film notes",
+      "notes/vetoed.md notes/archive/vetoed*.md",
+      "KNOWN (where) or NEW",
+      "",
+      2608
+     ],
+     [
+      12,
+      "other",
+      "film notes",
+      "notes/_template.md notes/props/",
+      "prop sheet\\|propsheet\\|rule 100",
+      "",
+      2653
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "notes/_template.md source/vetoed_props.py",
+      "^def \\|^[A-Z_]* = ",
+      "",
+      1090
+     ],
+     [
+      14,
+      "other",
+      "film notes",
+      "notes/ledger/ notes/coplifting.md notes/props/coplifting/record.json",
+      "prop sheet\\|propsheet",
+      "",
+      694
+     ],
+     [
+      15,
+      "other",
+      "other",
+      "",
+      "a reference photo line",
+      "",
+      702
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "",
+      "axe|bottle|kerosene|match|vetoed",
+      "",
+      19
+     ],
+     [
+      17,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "rule 100\\|prop sheet\\|propsheet",
+      "",
+      1354
+     ],
+     [
+      18,
+      "other",
+      "shared:ledger.py",
+      "source/ledger.py",
+      "appcost",
+      "",
+      569
+     ],
+     [
+      20,
+      "other",
+      "film notes",
+      "notes/learn/process/propsheet-plan-reach-demo.py notes/next-jobs.md notes/FILM.m",
+      "cp /tmp/claude-0/s/971513553533/scratchpad/plan_props_demo.py notes/learn/proces",
+      "",
+      222
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {
