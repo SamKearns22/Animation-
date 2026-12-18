@@ -108,3 +108,6 @@ A new chat's start and re-learning cost 25% of the film (8.45% of a week over 19
 
 ## Checks (runs, faults, by kind)
 - pre-flight: 6 runs, 46 faults (solid room COULD NOT TEST 10, other 10, drawing 9, rule 38 5, house style 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1, clipcheck 1)
+
+## After the film
+vetoed: 33.62% of a week, against the last 3 films' average 25.2% (dwpd 24.67, right-first-time 15.96, huangderful 34.96): 1.3x.
