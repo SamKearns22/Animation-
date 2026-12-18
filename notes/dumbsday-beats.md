@@ -1,6 +1,6 @@
 # Dumbsday: beat sheet (guides/beat-sheet-template.md)
 
-Beat sheet agreed by Sam: (not yet)
+Beat sheet agreed by Sam: 18 Dec 2026
 
 **Shot 1: wide, the heroes lined up, robots in the smoke behind** (as Sam's still)
 Steve: "Hey, Doomsday. We're here to stop you from making everything look like shit for some reason."
