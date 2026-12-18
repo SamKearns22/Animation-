@@ -186,3 +186,22 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - Next: Sam's picks -> copy each into references/faces/NAME/pick/ (see mackie, marsden) with 'picked' (this also
   clears kittest kit_people_never_generic, marked known with this chat as owner); the cut named by the pick
   (dd_WHO_a/b/c) goes on the people file's `house: cut` line; then tell the build chat the heads are ready.
+
+## Sam's answer on heads v3 (18 Dec) -> likeness chat 5 does this first
+- Sam: "Before we proceed, fix the extremely long and off-putting mouth on Steve and Thor. Also re-attempt Pedro
+  Pascal who is a classically handsome man and has here been drawn in a diminished fashion."
+- No picks yet: picks come after these three are fixed and a new sheet is sent.
+- Mouths (Steve, Thor): chat 4 only cut the lips' HEIGHT (`lip_k`) and muted the colour; the mouth's WIDTH is the face
+  tool's measure pushed (card mouth_wide 0.91 and 1.03), and inside a full beard the line reads long. Add a width
+  setting (e.g. `house: mouth_k 0.7` scaling meas['mouth_wide'] in facehouse_b.face_layout, so front and turned views
+  both follow), compare with Sam's pictures (character-steve-06/07, character-thor-07/08: the mouth is narrow, set
+  in the beard, lips barely showing), check all three of A, B, C and the turned view.
+- Reed (Pedro Pascal, "classically handsome", drawn "diminished"): today he reads puffy, sleepy (heavy lids), small
+  and sad. Rebuild from his references (character-reed-*): a lean face with a strong, defined jaw (`face_k` under 1,
+  `jaw_k` for squareness), open, intense eyes (lid lighter), strong straight brows, the thick moustache, hair with the
+  lifted front wave and grey at the temples. Rule 30: look first at why chats 2 and 4 both left him "puffy"/"sad"
+  (the face tool's measured face for Pascal, its push, the lid line) and fix it in the people file or the tool.
+- Then: phone size, then full size; resend the whole sheet (`python3 source/dumbsday_heads.py sheet
+  animations/dumbsday-heads-v4.jpg steve thor reed gambit shangchi mystique nightcrawler beast`); ask Sam for picks.
+- Cost: the film was about 12.9% of a week before chat 4; chat 4 cost about 2.5%, so about 15.4% now, just over the
+  15% budget: be lean (three heads only, one sheet).
