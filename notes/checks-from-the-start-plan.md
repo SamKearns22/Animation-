@@ -70,3 +70,28 @@ from the picture.
 | G | proof: run on Vetoed and two finished films, report what each check now sees (advice only) | 1 |
 Total about 10% of a week (one process chat, Opus). Risk: the beat sheet is prose; step D reads the Plan extras
 table and names in the Move lines, and says NOT READY for any thing it cannot place, never guesses.
+
+## Built (18 Dec, on Sam's answers: 1 Y, 2 option 1, 3 now, 4 Y)
+- A-B `source/placed.py`: while a check records a frame, sets.Cam.project is watched; the people kit's soles are
+  matched to the floor point a 3D set's tool projected, giving the true camera and place. cover.py reads the true
+  distance from it; world.py levels that camera (said, not guessed, past 8 degrees of tilt) and takes every
+  sets.draw_parts piece as solid panels. Films finished before 17 Dec (cover.finished_before, the project's one list) keep the
+  old reading (their saved results never move); `PLACED_ALL=1` reads one as new (advice runs). Vetoed reads as new.
+- C-D `source/permanence.py`: no LEAVES needed. A thing may go only by a cut, by another part still drawing the same
+  beat-sheet thing, by the frame's edge (drawn alone on its last frame), under a fire covering 80% of it, as a
+  self-ending effect, or when the beat sheet (and the brief's rows) says it goes. Each excuse is printed (pre-flight's
+  Checks line). Not built: shot cast and effects lists from the beat sheet (the existing SHOT_CAST / EFFECTS stay).
+- E `hookcheck.drawn_keep_clear`: with no KEEP_CLEAR, every face, held thing and piece with words drawn in the Hook
+  Text's time. `placed.frame_camera_fault` in the drawing pass (pre-flight probe, so the animatic and final renders'
+  every frame): a frame drawn through another camera than cam_for(t) is a fault. Not built: a set piece jumping
+  mid-shot (the desk chair at 17.08 s) is not yet checked.
+- F `source/ready.py FILM`: READY / NOT READY per check, read from what the film has; `handover.py end` prints its
+  NOT READY lines for a film being built (advice, rule 93).
+- G proof: frames hashed before and after, with and without the recorders on: identical (Vetoed 2/9/21/33 s,
+  MidTerminal 3/12 s, Coplifting 4/20 s). Kit tests: kittests_ready.py (5, each failing on the old kit); true_distance_not_guessed updated (a
+  placed person is no longer a guess: the old opt-in cover.at still wins); --changed: no new red (3 known reds:
+  soundfile missing, the Patriots 5 boat record, Milburn inputs).
+- Vetoed read as new (advice only, nothing changed): pre-flight 20 -> 12 lines. Both solid-room COULD NOT TESTs, the
+  KEEP_CLEAR line and the false desk-over-Trump lines are gone; the solid room now finds Trump 6-11 cm inside the
+  desk top whenever he stands at his mark (9.75-30.25 s: body, thighs, forearms, hands): the known "belly ~12 cm
+  inside the desk" note, hidden from the lens. The bottle cut-off is caught with no list.
