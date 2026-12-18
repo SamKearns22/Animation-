@@ -1246,16 +1246,23 @@ for k, lock in {'a': 0.0, 'b': 0.05, 'c': -0.04}.items():
 # front; differs: top height
 _E_FADE = [(0, -0.09), (22, -0.1), (38, -0.13), (50, -0.15), (58, -0.13), (66, -0.06), (74, 0.03), (88, 0.08),
            (102, 0.1), (118, 0.2), (145, 0.36), (180, 0.44)]
+# Likeness chat 5 (Sam, 18 Dec: "Reattempt Thor ... from scratch"): the top was 0.15 high at the front, a tall block
+# over a wide face; his film pictures show a short top swept back, only a little lift. Now 0.09.
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
-    CUTS['dd_thor_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.04 * h, 0.15 * h),
+    CUTS['dd_thor_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.03 * h, 0.09 * h),
                                 low=[(0, 0.04), (40, 0.02), (70, 0.005), (100, 0.004), (140, 0.006), (180, 0.008)],
                                 edge=_E_FADE, tufts=(0.12, 0.012, 5), smooth=200,
                                 wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
 # Reed: side part on his right, combed back, a lifted front wave; differs: front height
+# Likeness chat 5 (Sam, 18 Dec: "re-attempt Pedro ... from scratch"; the THIRD note on Reed, rule 30): his cut was
+# the one short cut with no `wedge`, so the top's thickness ran far down the sides (the dark helmet chat 4 learned
+# about). Now: short tidy sides (wedge), a side parting on his right, combed back, a low neat front (the film's
+# pictures: Fantastic Four stills, trailer 15); differs: front height
 for k, h in {'a': 1.0, 'b': 0.7, 'c': 1.35}.items():
-    CUTS['dd_reed_' + k] = _cut('swept_side_v5', lean=0.0, top=_lift(0.05, 0.13 * h),
-                                low=[(0, 0.04), (40, 0.035), (70, 0.03), (100, 0.028), (140, 0.022), (180, 0.02)],
-                                loose=(3, 0.04, 7), tufts=(0.1, 0.015, 7))
+    CUTS['dd_reed_' + k] = _cut('swept_side_v5', lean=0.0, top=_lift(0.03, 0.085 * h),
+                                low=[(0, 0.03), (40, 0.022), (70, 0.012), (100, 0.01), (140, 0.012), (180, 0.012)],
+                                tufts=(0.04, 0.006, 7), loose=(0, 0.0, 7), bumps=[], smooth=220,
+                                wedge=dict(face=(0.3, 0.85), front=1.2, below=0.04))
 # Gambit: thick, longer on top, standing over the headband; differs: how much stands above it
 for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
     CUTS['dd_gambit_' + k] = _cut('swept_side_v5', lean=0.04, top=_lift(0.08 * h, 0.15 * h), part=(-0.17, 0.0, 0.03),

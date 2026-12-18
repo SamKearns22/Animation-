@@ -10,8 +10,8 @@ The satire: the Avengers blame Doom for making everything look like shit; Doom i
 - **Next:** the shot board (rule 11) once the likeness chat's heads land: replace the template's picture() with dumbsday_set.render + people (Vetoed's way); propsheet sheets once film frames exist.
 - **Practice (18 Dec):** capes/cloak (cloth.py) and the coaster ride (coaster.py) PASSED by Sam; details in notes/archive/dumbsday-handovers.md. Long hair blowing (Thor) waits for his haircut.
 - **Likeness chat 4 (18 Dec):** heads v3 sent (animations/dumbsday-heads-v3.jpg): Steve redone from scratch and Thor broadened on Sam's notes and pictures; Mystique's scales, Nightcrawler's markings and ears, Beast's fur built; waiting for Sam's A/B/C picks (notes/dumbsday-likeness-handover.md "Likeness chat 4").
-- **Likeness chat 5 (18 Dec):** Sam's v3 notes fixed in tools: Steve's and Thor's long mouths (new `house: mouth_max`), Reed rebuilt handsome (new `house: set_MEASURE`; why he was puffy and sad: his photo measures were copied). Sheet v4 sent (animations/dumbsday-heads-v4.jpg).
-- **Needs Sam:** his head picks (sheet v4). Sam passed the build sheet, 18 Dec ("Looks good!"): Doom, the Sentinel, the battlefield from both cameras, the shield and hammer, all as drawn.
+- **Likeness chat 5 (18 Dec):** Sam's v3 notes fixed in tools: Steve's and Thor's long mouths (new `house: mouth_max`), Reed rebuilt handsome (new `house: set_MEASURE`; why he was puffy and sad: his photo measures were copied). Sheet v4 sent; Sam: redo Thor and Reed from scratch: Reed re-measured from glasses-free photos, both recut; sheet v5 sent (animations/dumbsday-heads-v5.jpg).
+- **Needs Sam:** his head picks (sheet v5). Sam passed the build sheet, 18 Dec ("Looks good!"): Doom, the Sentinel, the battlefield from both cameras, the shield and hammer, all as drawn.
 - **Read:** guides/job-packs.md Build; this file's plan rows.
 - **Lost / Added:** Added: Doom's shadow on the ground under him (shows the float). Changed (my plan, not Sam's): the heroes stand closer together than the first plan (5.5 m to 3.7 m) so faces are bigger in the tall frame.
 - **Open rule requests:** none.

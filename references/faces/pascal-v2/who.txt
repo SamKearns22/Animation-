@@ -1,0 +1,9 @@
+name: Pedro Pascal
+# likeness chat 5: glasses-free, neutral fronts (the first set was 4 of 5 in glasses, head down, smiling)
+13-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image 9VYK7oxcqhjd5LAH6ZFJ3XzOlID.jpg; no glasses, front, neutral)
+19-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image a9YXk6TCe77JDXiz5k91OI8gu9p.jpg; no glasses, front, neutral)
+35-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image hoP3vT6OBMNCUFTqlTDcd2X3y77.jpg; no glasses, front, neutral)
+43-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image kpaBw1oyfu2vGS2t9gGBz1Pz7vk.jpg; no glasses, front, neutral)
+58-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image qmn0YWkmm39cpU4O3YlJoD9EZlT.jpg; no glasses, front, neutral)
+64-front-tmdb.jpg: "Pedro Pascal" (The Movie Database profile images, https://www.themoviedb.org/person/1253360-pedro-pascal/images/profiles, image wROJBhRvazeFl1SIWfzwMcKrYYn.jpg; no glasses, front, neutral; the same picture as 58 at another size, found after the run)
+07-front-reedrichards-deadline.jpg: "Pedro Pascal On 'Fantastic Four' Casting Backlash" (Deadline, Pedro Pascal as Reed Richards, Jun 2025)

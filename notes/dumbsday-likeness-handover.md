@@ -220,4 +220,16 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - Learned: a people-file comment line that starts `# word:` starts a new person (`people.parse`); it silently cut
   Reed's lines once. Keep comments from starting with a word and a colon.
 - Looked: phone size, then full size, all three plus the turned view. Sheet: `animations/dumbsday-heads-v4.jpg`
-  (the other five as on v3). Next: Sam's picks, then the steps under "Likeness chat 4" Next.
+  (the other five as on v3).
+- Sam on v4: "Reattempt Thor and Pedro", then "From scratch". Done (sheet `animations/dumbsday-heads-v5.jpg`):
+  - Reed, rule 30 (third note): the real cause was the photos: 4 of the 5 measured were in glasses, head down or
+    smiling. New set `references/faces/pascal-v2/` (TMDB profile pictures, glasses-free, neutral, plus the Deadline
+    Reed still; 58 and 64 turned out to be one picture at two sizes); facepick run again: A 73%, B 79%, both first in
+    the line-up (was 75%, not first). Chat 5's settings over the measures were all removed. His cut `dd_reed` had no
+    `wedge` (the dark helmet): now short tidy sides, low front, no loose locks or bumps. Skin, lips, brows set by eye
+    (the white-backed photos read pale; brow colour goes on `house: brow_c`, the `brows:` line does not reach a
+    face-tool head).
+  - Thor: his photos were fine (front, neutral). The cut's top was 0.15 high, a tall block: now 0.09. Face width eased
+    (`face_k 1.15, jaw_k 1.12`, was 1.3, 1.18), skin less orange, brows dark brown (`brow_c`).
+  - Not drawn yet (no tool): Reed's grey temples; his moustache is thinner than the film's.
+- Next: Sam's picks, then the steps under "Likeness chat 4" Next.
