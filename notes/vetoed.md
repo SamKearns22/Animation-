@@ -223,3 +223,5 @@ Cost line (recorded every handover; shown to Sam only on a problem): film so far
 Posted (Sam, 17 Dec). Lessons not yet acted on: notes/vetoed-lessons.md (8, sent to Sam). End-of-film kit tests: 36 red, named in notes/vetoed-end-reds.md (9 are this container's).
 
 | not kit | vetoed_sound.py | this film's own sound mix: Sam's sound effects placed on Vetoed's beats (pour flow, shots, fire) |
+
+- 18 Dec (tool-health job): `freeze/vetoed` is the film's saved-copy branch (tag film/vetoed, save 41a13c321). It holds no work of its own: it points at a save already on the main line (0 commits ahead), so nothing to merge; it stays apart on purpose (source/freeze.py). The body check on `animations/vetoed/moves-2-pistol.mp4` was run by redrawing the clip (BODYCHECK=1, 9.5-17.0 s): clean, no faults. But the redraw from today's code is framed tighter than the saved clip (same people and moves, different zoom), so its record does not belong to the saved file. The saved clip is untouched (sha1 65f9121d). Record NOT filed for it; the untracked redraw record was left out of the commit. Open: Sam to choose whether the clip is replaced by the tighter redraw.

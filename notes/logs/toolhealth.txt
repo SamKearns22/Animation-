@@ -1,16 +1,16 @@
-Tool health (17 Dec 22:27): 14 of 16 working
+Tool health (18 Dec 13:08): 14 of 16 working
 The handover: working.
 The cost watch: working.
 The model guard: working.
 The chain guard: working.
 The code finder: working.
 The finder reminder: working.
-The kit list search: partly working – 3 rows point at a file that is not there (catalogue: Axe chopping a desk (practice) - FAILED, Sam 17 Dec: notes/learn/veto).
+The kit list search: working.
 The film page: working.
 The job packs: working.
 Kit tests only when needed: working.
 The cost records: working.
-Saving to GitHub: working.
+Saving to GitHub: broken – 1 branch (separate copies a chat saved to) hold work that is neither on the main copy nor named in the notes (e.g. freeze/vetoed); cannot judge: this copy of the project holds less than a week of history and could not fetch more.
 The body check on finished films: partly working – 1 finished film first saved this week have no body check record (e.g. animations/vetoed/moves-2-pistol.mp4).
 The cast check: working.
 Printout and picture limits: working.
