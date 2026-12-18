@@ -1,7 +1,973 @@
 {
  "film": "commons",
  "estimate": null,
- "chats": [],
+ "chats": [
+  {
+   "date": "2026-12-18",
+   "chat": "2a921805",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.62,
+   "src": "estimate",
+   "sid": "session_01U3pKQyDuUWbQk81QLCQEnz",
+   "steps": 145,
+   "hist_k": 272,
+   "kinds": {
+    "film-file search": 14.3,
+    "tool search": 12.6,
+    "whole-file .py read": 2.0,
+    "page.py": 0.5,
+    "renders": 0.2,
+    "pictures": 7.5,
+    "reading chat records": 0.2,
+    "small shell commands (listing, moving, copying)": 5.4,
+    "reading notes": 0.8,
+    "running checks and tools": 1.8,
+    "reading kit code": 0.2,
+    "helper results": 0.3,
+    "app tools (chats, files sent)": 0.5,
+    "Claude's words (thinking and writing)": 39.8,
+    "start-up reading": 9.8,
+    "messages and reminders": 4.2
+   },
+   "calls": {
+    "film-file search": 30,
+    "tool search": 58,
+    "whole-file .py read": 4,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 1,
+    "pictures": 26,
+    "other": 26
+   },
+   "split": {
+    "usd": 9.2884,
+    "total": 9.2884,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 37.0,
+     "Claude's words": 29.6,
+     "new writes": 19.7,
+     "start-up floor": 13.7
+    },
+    "origins": {
+     "Claude's words": 55.5,
+     "start-up floor": 13.7,
+     "result: pictures": 11.2,
+     "result: tool search": 7.7,
+     "messages and reminders": 5.8,
+     "result: film-file search": 5.3,
+     "result: other": 0.5,
+     "result: page.py": 0.1,
+     "result: whole-file .py read": 0.1
+    },
+    "named": {
+     "thinking": 26.2,
+     "writing code": 19.2,
+     "start-up reading (rules, tools, first files)": 13.7,
+     "looking at pictures": 11.2,
+     "commands": 6.3,
+     "our hooks (start-up, checks after each step)": 5.1,
+     "reading film code": 4.0,
+     "reading notes": 3.7,
+     "writing notes": 2.2,
+     "reading kit code": 2.1,
+     "messages to Sam": 1.1,
+     "running checks and tools": 1.1,
+     "start-up and handover tools": 0.9,
+     "reading guides": 0.8,
+     "small shell commands (listing, moving, copying)": 0.7,
+     "background-job notices": 0.5,
+     "helper and chat prompts": 0.5,
+     "reading chat records": 0.2,
+     "helper results": 0.1,
+     "the app's notices and reminders": 0.1,
+     "renders": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 29,
+    "work_pct": 0.45,
+    "reads": [
+     [
+      "source/commons_set.py",
+      7.0,
+      0.2192
+     ],
+     [
+      "/tmp/claude-0/s/727759601402/scratchpad/lu/g115400.jpg",
+      1.8,
+      0.0534
+     ],
+     [
+      "/tmp/claude-0/s/727759601402/scratchpad/lu/c1.jpg",
+      1.8,
+      0.0523
+     ],
+     [
+      "/tmp/claude-0/s/727759601402/scratchpad/lu/c9.jpg",
+      1.8,
+      0.0512
+     ],
+     [
+      "/home/user/Animation-/references/commons/stills-hd/115100.jpg",
+      1.6,
+      0.0494
+     ],
+     [
+      "guides/job-packs.md",
+      0.5,
+      0.0168
+     ],
+     [
+      "notes/commons/lineup/landmarks.json",
+      0.5,
+      0.0166
+     ],
+     [
+      "source/handover.py",
+      0.5,
+      0.015
+     ],
+     [
+      "/home/user/Animation-/references/commons/stills-hd/115400.jpg",
+      0.2,
+      0.005
+     ]
+    ],
+    "base_pct": 12.4
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 14,
+     "miss": 4,
+     "after show": 12
+    },
+    "other": {
+     "other": 13,
+     "shared:handover.py": 9,
+     "film notes": 4,
+     "guides": 4,
+     "shared:limits.py": 3,
+     "shared:dearest.py": 1,
+     "shared:costline.py": 2,
+     "shared:critique.py": 6,
+     "shared:sets.py": 3,
+     "shared:power_crime_set.py": 1,
+     "shared:stepup.py": 1,
+     "shared:power_crime_cast.py": 1,
+     "shared:stepcost.py": 3,
+     "shared:costwatch.py": 1,
+     "shared:newsdesk_set.py": 2,
+     "shared:people.py": 3,
+     "shared:kittests_body.py": 1
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git log --oneline -1 && git fetch origin claude/cre",
+      "",
+      255
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1 | tail -1 && gi",
+      "",
+      2563
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01U3pKR2kByQZKYbUhVCJgBb 2>&1 | head -4",
+      "",
+      2717
+     ],
+     [
+      4,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "dump",
+      "",
+      557
+     ],
+     [
+      5,
+      "other",
+      "shared:handover.py",
+      "source/handover.py /root/.claude/projects/-home-user-Animation-/2a921805-c23e-51",
+      "sed -n 40,60p source/handover.py; python3 source/handover.py dump /root/.claude/",
+      "",
+      1820
+     ],
+     [
+      6,
+      "other",
+      "film notes",
+      "notes/next-jobs.md notes/commons/construction-plan.md",
+      "^#",
+      "",
+      9795
+     ],
+     [
+      7,
+      "other",
+      "film notes",
+      "notes/commons/construction-plan.md",
+      "sed -n '77,128p;164,178p;215,400p' notes/commons/construction-plan.md",
+      "",
+      9493
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^## ",
+      "",
+      457
+     ],
+     [
+      9,
+      "film",
+      "before show",
+      "guides/job-packs.md source/commons_set.py notes/commons/ notes/commons/lineup",
+      "sed -n 62,74p guides/job-packs.md; wc -l source/commons_set.py; ls notes/commons",
+      "",
+      2084
+     ],
+     [
+      10,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 1,200p source/commons_set.py",
+      "",
+      7020
+     ],
+     [
+      11,
+      "other",
+      "other",
+      "",
+      "sed -n '71,170p' /tmp/claude-limits/print-1152-2509.txt",
+      "",
+      4935
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 200,320p source/commons_set.py",
+      "",
+      4935
+     ],
+     [
+      13,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n '71,91p' /tmp/claude-limits/print-1192-15467.txt; sed -n 320,440p source/",
+      "",
+      6467
+     ],
+     [
+      14,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n '71,112p' /tmp/claude-limits/print-1212-30240.txt; sed -n 440,560p source",
+      "",
+      5177
+     ],
+     [
+      15,
+      "film",
+      "before show",
+      "source/commons_set.py notes/commons/lineup/landmarks.json",
+      "sed -n '71,133p' /tmp/claude-limits/print-1233-15068.txt; sed -n 560,678p source",
+      "",
+      4264
+     ],
+     [
+      16,
+      "other",
+      "other",
+      "notes/commons/lineup/landmarks.json",
+      "python3 -c \" import json;d=json.load(open('notes/commons/lineup/landmarks.json')",
+      "",
+      800
+     ],
+     [
+      28,
+      "film",
+      "before show",
+      "notes/commons/lineup/landmarks.json source/commons_set.py",
+      "CAM_LO\\|CAM_HI\\|HAND_CAMS\\|def solve_all",
+      "",
+      2620
+     ],
+     [
+      29,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n 625,678p source/commons_set.py",
+      "",
+      2126
+     ],
+     [
+      30,
+      "film",
+      "before show",
+      "source/commons_set.py notes/commons/lineup/landmarks.json",
+      "'bar crowd feet': (-0.3",
+      "",
+      110
+     ],
+     [
+      33,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg references/co",
+      "",
+      28
+     ],
+     [
+      35,
+      "other",
+      "other",
+      "",
+      "^ *box\\|^ *mace\\|^ *clerk",
+      "",
+      409
+     ],
+     [
+      37,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "sed -n '/^ROOM_KEYS/,/^CAM_LO/p;/^def solve_room/,/^def solve_close/p' source/co",
+      "",
+      1570
+     ],
+     [
+      39,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/C.RANGE.update(box_w/C.RANGE['chair_z']=(5.0,11.0); C.RANGE.update(box",
+      "",
+      745
+     ],
+     [
+      40,
+      "other",
+      "other",
+      "",
+      "sed -i \"s/C.ROOM_KEYS=('table_w','table_l','clerk_l','chair_z',/C.ROOM_KEYS=('ta",
+      "",
+      675
+     ],
+     [
+      42,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "CAM_Z.get(n, CAM_LO",
+      "",
+      131
+     ],
+     [
+      44,
+      "film",
+      "before show",
+      "notes/commons/lineup/landmarks.json source/commons_set.py",
+      "head.: (-1.65\\|1.25)",
+      "",
+      865
+     ],
+     [
+      46,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "python3 - <<'EOF' import sys,re;sys.path.insert(0,'source') import commons_set a",
+      "",
+      1806
+     ],
+     [
+      50,
+      "film",
+      "before show",
+      "source/commons_set.py",
+      "camera  6",
+      "",
+      126
+     ],
+     [
+      54,
+      "other",
+      "shared:dearest.py",
+      "source/dearest.py",
+      "cost|usage|spend|budget",
+      "",
+      447
+     ],
+     [
+      55,
+      "other",
+      "shared:costline.py",
+      "source/costline.py",
+      "sed -n 1,30p source/costline.py | head -30; python3 source/costline.py 2>&1 | ta",
+      "",
+      1772
+     ],
+     [
+      56,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "sed -n 1,45p source/critique.py",
+      "",
+      3988
+     ],
+     [
+      57,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "\"stage\": *\"sets\"",
+      "",
+      769
+     ],
+     [
+      58,
+      "other",
+      "other",
+      "source/data/protest-tiers-sets/spec.json",
+      "cat source/data/protest-tiers-sets/spec.json | head -50",
+      "",
+      2196
+     ],
+     [
+      61,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "^def obox\\|^def cylinder\\|^class Face\\|def poly\\|def line\\|def seen",
+      "",
+      1971
+     ],
+     [
+      62,
+      "film",
+      "miss",
+      "source/commons_set.py",
+      "_arches_z(L - S\\['clerk_l'\\]\\|'back': OAK},\\|extras={'front': _arches_z(z - 0.25",
+      "",
+      352
+     ],
+     [
+      63,
+      "film",
+      "miss",
+      "source/commons_set.py",
+      ": _tracery(",
+      "",
+      294
+     ],
+     [
+      64,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "python3 - <<'EOF' p='source/commons_set.py'; s=open(p).read() s=s.replace(\" cx, ",
+      "",
+      59
+     ],
+     [
+      65,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "python3 - <<'EOF' p='source/commons_set.py'; s=open(p).read() add=''' PIECES = {",
+      "",
+      59
+     ],
+     [
+      66,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg /tmp/claude-0",
+      "",
+      28
+     ],
+     [
+      74,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "sed -n '/^def cylinder/,/^def /p' source/sets.py | head -40",
+      "",
+      1019
+     ],
+     [
+      75,
+      "film",
+      "after show",
+      "source/commons_set.py",
+      "'mace head'",
+      "",
+      49
+     ],
+     [
+      79,
+      "other",
+      "shared:critique.py",
+      "source/data/commons-sets/ source/critique.py source/data/commons-sets/spec.json",
+      ",parts=",
+      "",
+      1096
+     ],
+     [
+      80,
+      "other",
+      "other",
+      "source/data/critique/commons/r0-p1/",
+      "ls source/data/critique/commons/r0-p1/ | head -20",
+      "",
+      72
+     ],
+     [
+      82,
+      "film",
+      "after show",
+      "source/commons_set.py notes/commons/lineup/landmarks.json source/data/commons-se",
+      "git checkout -B claude/commons-build-3 2>&1 | tail -1 && git add source/commons_",
+      "",
+      487
+     ],
+     [
+      84,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^## \\|^### ",
+      "",
+      6672
+     ],
+     [
+      86,
+      "other",
+      "shared:power_crime_set.py",
+      "source/power_crime_set.py",
+      "^def ",
+      "",
+      5280
+     ],
+     [
+      87,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/commons/r0-p1",
+      "python3 source/critique.py record commons source/data/critique/commons/r0-p1 2>&",
+      "",
+      1766
+     ],
+     [
+      88,
+      "other",
+      "other",
+      "source/data/critique/commons/r0-p1/brief.md source/data/critique/commons/r0-p1/l",
+      "panel [0-9]\\|^[0-9]\\.",
+      "",
+      623
+     ],
+     [
+      89,
+      "film",
+      "miss",
+      "source/commons_set.py",
+      "all",
+      "",
+      114
+     ],
+     [
+      95,
+      "film",
+      "miss",
+      "source/commons_set.py source/data/commons-sets/pieces.jpg source/data/commons-se",
+      "python3 - <<'EOF' p='source/commons_set.py'; s=open(p).read() old=\"\"\" cy, cz = y",
+      "",
+      602
+     ],
+     [
+      97,
+      "other",
+      "shared:stepup.py",
+      "source/stepup.py",
+      "sed -n 1,40p source/stepup.py",
+      "",
+      2195
+     ],
+     [
+      98,
+      "other",
+      "shared:power_crime_cast.py",
+      "source/power_crime_cast.py",
+      "def \\|crowd",
+      "",
+      1765
+     ],
+     [
+      99,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py",
+      "sed -n 1,25p source/stepcost.py | head -25",
+      "",
+      2358
+     ],
+     [
+      100,
+      "other",
+      "shared:stepcost.py",
+      "source/stepcost.py source/costbook.py",
+      "python3 source/stepcost.py",
+      "",
+      1211
+     ],
+     [
+      101,
+      "other",
+      "shared:stepcost.py",
+      "notes/process-breakdown.md /root/.claude/projects/-home-user-Animation-/*.jsonl ",
+      "^??",
+      "",
+      708
+     ],
+     [
+      102,
+      "other",
+      "shared:costline.py",
+      "source/costline.py source/stepcost.py source/costbook.py",
+      "WEEK_USD\\|week_usd\\|USD_WEEK\\|per week",
+      "",
+      203
+     ],
+     [
+      103,
+      "other",
+      "shared:costwatch.py",
+      "source/costwatch.py",
+      "^WEEK_USD",
+      "",
+      64
+     ],
+     [
+      104,
+      "other",
+      "shared:critique.py",
+      "source/critique.py source/data/critique/commons/r0-p2",
+      "python3 source/critique.py record commons source/data/critique/commons/r0-p2 2>&",
+      "",
+      1471
+     ],
+     [
+      105,
+      "film",
+      "after show",
+      "source/commons_set.py source/data/commons-sets/pieces.jpg",
+      ": GREEN}, lw=2.2,\",\n            \"    parts.append(box(-0.61, 0.61, 0.30, 2.6, z ",
+      "",
+      43
+     ],
+     [
+      106,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py source/data/commons-sets/pieces.jpg",
+      "python3 .claude/hooks/limits.py sheet /tmp/claude-limits/sheet.jpg source/data/c",
+      "",
+      28
+     ],
+     [
+      108,
+      "other",
+      "shared:critique.py",
+      "source/critique.py",
+      "python3 source/critique.py false commons S8 \"the real carpet is plain green and ",
+      "",
+      638
+     ],
+     [
+      109,
+      "other",
+      "other",
+      "notes/commons/empty-chamber-12-cameras.jpg source/data/commons-sets/pieces.jpg n",
+      "^WEEK_USD",
+      "",
+      31
+     ],
+     [
+      111,
+      "film",
+      "after show",
+      ".claude/hooks source/commons_set.py notes/commons/empty-chamber-12-cameras.jpg n",
+      "WEEK_USD *=",
+      "",
+      203
+     ],
+     [
+      112,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "seated",
+      "",
+      4794
+     ],
+     [
+      113,
+      "other",
+      "shared:newsdesk_set.py",
+      "source/newsdesk_set.py",
+      "def put_seated\\|def put\\b\\|def put(",
+      "",
+      1749
+     ],
+     [
+      114,
+      "other",
+      "shared:newsdesk_set.py",
+      "source/newsdesk_set.py source/people.py",
+      "^def render",
+      "",
+      2301
+     ],
+     [
+      115,
+      "film",
+      "after show",
+      "source/commons_set.py source/commons_crowd.py",
+      "\n    S = SPEC\n    parts = []\n    for s in (-1, 1):\n        for k in range(5):'''",
+      "",
+      265
+     ],
+     [
+      116,
+      "other",
+      "shared:people.py",
+      "source/people.py source/*.py",
+      "^def install",
+      "",
+      1425
+     ],
+     [
+      117,
+      "other",
+      "shared:kittests_body.py",
+      "source/kittests_body.py",
+      "sed -n 649,655p source/kittests_body.py",
+      "",
+      637
+     ],
+     [
+      118,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "python3 - <<'EOF' p='source/commons_crowd.py'; s=open(p).read() s=s.replace(\"\"\" ",
+      "",
+      115
+     ],
+     [
+      119,
+      "film",
+      "after show",
+      "source/commons_crowd.py",
+      "time python3 source/commons_crowd.py still /tmp/claude-0/s/727759601402/scratchp",
+      "",
+      117
+     ],
+     [
+      121,
+      "other",
+      "film notes",
+      "story/*-people.txt story/blessed-people.txt",
+      "^crowd:",
+      "",
+      1167
+     ],
+     [
+      122,
+      "other",
+      "shared:people.py",
+      "story/blessed-people.txt source/people.py",
+      "def crowd_person\\|def crowds\\|def load\\b\\|def load(",
+      "",
+      1724
+     ],
+     [
+      128,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1310,1345p source/people.py",
+      "",
+      1856
+     ],
+     [
+      129,
+      "film",
+      "after show",
+      "source/commons_crowd.py story/commons-people.txt",
+      "python3 - <<'EOF' p='source/commons_crowd.py'; s=open(p).read() s=s.replace(\"\"\" ",
+      "",
+      73
+     ],
+     [
+      131,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "def yaw_of",
+      "",
+      816
+     ],
+     [
+      132,
+      "other",
+      "guides",
+      "notes/commons/practice-full-room-cam2.jpg notes/commons/practice-full-room-cam2-",
+      "Passed the critique",
+      "",
+      90
+     ],
+     [
+      134,
+      "film",
+      "after show",
+      "notes/commons/construction-plan.md source/commons_set.py source/data/commons-set",
+      "cat >> notes/commons/construction-plan.md <<'EOF' ## Build chat 3 (18 Dec, sessi",
+      "",
+      86
+     ],
+     [
+      135,
+      "other",
+      "shared:handover.py",
+      "source/handover.py notes/commons/construction-plan.md",
+      "python3 source/handover.py end --film commons --notes notes/commons/construction",
+      "",
+      370
+     ],
+     [
+      136,
+      "other",
+      "other",
+      "notes/logs",
+      "git log --oneline -12 origin/claude/create-claude-md-oe8z4g | head -12; ls notes",
+      "",
+      1004
+     ],
+     [
+      137,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "commons",
+      "",
+      121
+     ],
+     [
+      138,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "notes table",
+      "",
+      553
+     ],
+     [
+      139,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "for its notes table",
+      "",
+      589
+     ],
+     [
+      140,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 435,466p source/handover.py | head -20",
+      "",
+      1226
+     ],
+     [
+      141,
+      "other",
+      "shared:handover.py",
+      "notes/commons.md notes/commons/construction-plan.md. notes/next-jobs.md source/h",
+      "cat > notes/commons.md <<'EOF' # House of Commons (set and practice; no script y",
+      "",
+      52
+     ],
+     [
+      142,
+      "film",
+      "after show",
+      "notes/commons.md notes/logs story/commons-page.md story/commons-page-shared.md n",
+      "git add -A notes/commons.md notes/logs story/commons-page.md story/commons-page-",
+      "",
+      270
+     ],
+     [
+      143,
+      "other",
+      "film notes",
+      "notes/next-jobs.md",
+      "git diff --name-only --diff-filter=U; git diff notes/next-jobs.md | head -40",
+      "",
+      27
+     ],
+     [
+      144,
+      "other",
+      "other",
+      "notes/logs/handover-end.log",
+      "<<<<<<<\\|>>>>>>>",
+      "",
+      57
+     ]
+    ]
+   },
+   "notes_auto": 0
+  }
+ ],
  "checks": {},
  "critique": {
   "passes": [
