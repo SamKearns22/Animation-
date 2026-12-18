@@ -15116,20 +15116,21 @@
  ],
  "checks": {
   "pre-flight": {
-   "runs": 5,
-   "faults": 34,
+   "runs": 6,
+   "faults": 46,
    "kinds": {
     "ACTING": 1,
     "EFFECT SHAPES": 2,
     "S7": 1,
     "drawing": 9,
     "house style": 3,
-    "rule 38": 3,
+    "rule 38": 5,
     "rule 75": 1,
     "seenchecks COULD NOT TEST": 2,
     "solid room COULD NOT TEST": 10,
     "rule 57": 1,
-    "clipcheck": 1
+    "clipcheck": 1,
+    "other": 10
    }
   }
  },

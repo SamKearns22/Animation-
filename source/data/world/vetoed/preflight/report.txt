@@ -1,10 +1,35 @@
 The solid room: vetoed 0.00-38.00 s, 153 frames at 12 a second
-  THROUGH: DID NOT RUN (no person could be placed in the room)
-  SEEN: DID NOT RUN (no person could be placed in the room)
+  THROUGH: RAN on 153 frames of 153; 1403 touches hidden from the lens not listed (behind a body or a solid panel)
+  SEEN: RAN on 153 frames of 153
   ITEMS: DID NOT RUN (nobody carries a product in this span)
-  LOOK: DID NOT RUN (nobody reaches or takes anything in this span)
+  LOOK: RAN on 40 frames of 153
   SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
-  LAYER: DID NOT RUN (fewer than two people placed in the room)
-  BLIND: aide could not be placed in the room (no pose or no places camera)
-  BLIND: trump could not be placed in the room (no pose or no places camera)
-  nothing found
+  LAYER: RAN on 137 frames of 153
+  DEPTH: aide placed by the feet (or the staging); the other agrees within 3 cm (worst 12 cm, 153 frames)
+  DEPTH: trump placed by the feet (or the staging); the other agrees within 3 cm (worst 3 cm, 134 frames)
+  9.75-9.75 s  THROUGH  trump armL into desk's panel 1.90 m wide, 0.70-0.76 m up by 4 cm (worst at 9.75 s)  [world-01.jpg]
+  10.00-10.00 s  THROUGH  trump body into desk's panel 1.90 m wide, 0.70-0.76 m up by 1 cm (worst at 10.00 s)  [world-02.jpg]
+  10.00-10.00 s  THROUGH  trump forearmL into desk's level panel at 0.70 m by 4 cm (worst at 10.00 s)  [world-03.jpg]
+  10.00-10.00 s  THROUGH  trump forearmR into desk's level panel at 0.70 m by 4 cm (worst at 10.00 s)  [world-04.jpg]
+  10.25-10.25 s  THROUGH  trump body into desk's level panel at 0.70 m by 6 cm (worst at 10.25 s)  [world-05.jpg]
+  10.25-10.25 s  THROUGH  trump forearmL into desk's level panel at 0.76 m by 4 cm (worst at 10.25 s)  [world-06.jpg]
+  10.25-10.25 s  THROUGH  trump handL into desk's level panel at 0.70 m by 3 cm (worst at 10.25 s)  [world-07.jpg]
+  10.25-10.25 s  THROUGH  trump handR into desk's level panel at 0.70 m by 3 cm (worst at 10.25 s)  [world-08.jpg]
+  10.50-15.75 s  THROUGH  trump body into desk's level panel at 0.76 m by 11 cm (worst at 15.75 s)  [world-09.jpg]
+  10.50-10.50 s  THROUGH  trump handL into desk's level panel at 0.76 m by 2 cm (worst at 10.50 s)  [world-10.jpg]
+  10.50-10.50 s  THROUGH  trump thighL into desk's panel 1.83 m wide, 0.00-0.70 m up by 6 cm (worst at 10.50 s)  [world-11.jpg]
+  10.75-15.50 s  THROUGH  trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 10.75 s)  [world-12.jpg]
+  15.50-15.50 s  THROUGH  trump thighR into desk's level panel at 0.70 m by 6 cm (worst at 15.50 s)  [world-13.jpg]
+  17.75-23.25 s  THROUGH  trump body into desk's level panel at 0.76 m by 10 cm (worst at 20.50 s)  [world-14.jpg]
+  17.75-18.75 s  THROUGH  trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 17.75 s)  [world-15.jpg]
+  18.00-18.00 s  THROUGH  trump thighR into desk's level panel at 0.70 m by 6 cm (worst at 18.00 s)  [world-16.jpg]
+  19.25-20.25 s  THROUGH  trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 19.25 s)  [world-17.jpg]
+  23.25-23.25 s  THROUGH  trump handR into desk's level panel at 0.82 m by 2 cm (worst at 23.25 s)  [world-18.jpg]
+  23.25-23.25 s  THROUGH  trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 23.25 s)  [world-19.jpg]
+  23.25-23.25 s  THROUGH  trump thighR into desk's level panel at 0.70 m by 6 cm (worst at 23.25 s)  [world-20.jpg]
+  23.50-23.50 s  THROUGH  trump body into desk's level panel at 0.70 m by 11 cm (worst at 23.50 s)  [world-21.jpg]
+  23.50-23.50 s  THROUGH  trump forearmR into desk's level panel at 0.76 m by 4 cm (worst at 23.50 s)  [world-22.jpg]
+  23.50-23.50 s  THROUGH  trump handR into desk's level panel at 0.70 m by 3 cm (worst at 23.50 s)  [world-23.jpg]
+  23.75-23.75 s  THROUGH  trump body into desk's level panel at 0.76 m by 9 cm (worst at 23.75 s)  [world-24.jpg]
+  25.75-30.25 s  THROUGH  trump body into desk's level panel at 0.76 m by 11 cm (worst at 25.75 s)  [world-25.jpg]
+  26.00-26.00 s  THROUGH  trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 26.00 s)  [world-26.jpg]

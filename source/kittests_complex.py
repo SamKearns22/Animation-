@@ -143,25 +143,36 @@ def _blank():
 @test
 def true_distance_not_guessed():
     """Fault 2b: people not in a places view had their depth GUESSED from drawn size (Trump read 4.2 m, truly 6.4 m),
-    so real faults were called false alarms. On a strict film with 3D marks a guess is COULD NOT TEST; cover.at gives
-    the true distance in one line. A film finished before 17 Dec keeps its old reading."""
+    so real faults were called false alarms. Since 18 Dec (Sam: "none of these tools should be opt-in") a person a 3D
+    set's tool placed on a floor point is read at the true distance with nothing given (placed.py); drawn with no
+    floor point seen, a strict film's guess is still COULD NOT TEST; cover.at still wins. A film finished before
+    17 Dec keeps its old reading."""
     import cover
+    import placed
     import views as V
     cam, x, z, h, place, sp = _scene()
-    out = {}
-    for name, film, give in (('guessed', 'kittest-new-film', False), ('given', 'kittest-new-film', True),
-                              ('finished film', 'midterminal', False)):
+    out, dist = {}, {}
+    for name, film, give, hide in (('placed', 'kittest-new-film', False, False),
+                                   ('guessed', 'kittest-new-film', False, True),
+                                   ('given', 'kittest-new-film', True, True),
+                                   ('finished film', 'midterminal', False, True)):
         r = _rec(film)
+        keep = placed.match
         try:
+            if hide:
+                placed.match = lambda *a: None          # no floor point seen: as a film's own drawing would be
             if give:
                 cover.at('trump', 6.4)
             _draw(V.standing(sp), img=_blank())
         finally:
+            placed.match = keep
             cover.end()
         out[name] = any('guessed' in b for b in r.blind)
-    ok = out['guessed'] and not out['given'] and not out['finished film']
-    return ok, f'guess named: new film {out["guessed"]}, with cover.at {out["given"]}, finished film ' \
-               f'{out["finished film"]}'
+        dist[name] = [round(d['d'], 2) for d in r.drawn if d.get('d')]
+    ok = not out['placed'] and dist['placed'] and 6.0 < dist['placed'][0] < 6.8 and out['guessed'] and \
+        not out['given'] and not out['finished film']
+    return ok, f'placed with nothing given at {dist["placed"]} m (guess named {out["placed"]}); no floor point: ' \
+               f'guess named {out["guessed"]}; with cover.at {out["given"]}; finished film {out["finished film"]}'
 
 
 @test

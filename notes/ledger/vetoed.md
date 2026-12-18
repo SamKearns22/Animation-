@@ -107,4 +107,4 @@ A new chat's start and re-learning cost 27% of the film (8.45% of a week over 19
 - 2026-12-17 fd74f68b: step-1 context 56k; first real work at step 26 (0.4% of a week); read before it: notes/ledger/vetoed.md 3.1k, notes/vetoed-handover-final.md 2.5k, notes/vetoed.md 2.5k, notes/learn/vetoed-props/handover.md 1.9k, notes/process-breakdown.md 1.7k, guides/job-packs.md 1.4k
 
 ## Checks (runs, faults, by kind)
-- pre-flight: 5 runs, 34 faults (solid room COULD NOT TEST 10, drawing 9, house style 3, rule 38 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1, clipcheck 1)
+- pre-flight: 6 runs, 46 faults (solid room COULD NOT TEST 10, other 10, drawing 9, rule 38 5, house style 3, EFFECT SHAPES 2, seenchecks COULD NOT TEST 2, ACTING 1, S7 1, rule 75 1, rule 57 1, clipcheck 1)
