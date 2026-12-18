@@ -7,3 +7,6 @@ Produce a full cost audit of our last four productions. Analyse what can be done
 Check your answers for overconfidence.
 Verify your fixes are actionable and would produce the promised savings.
 
+### 2026-12-18T11:26:26
+We have worked on the finder many times over the past month. Explain what you previously said the finder delivered and what the operational gap is.
+
