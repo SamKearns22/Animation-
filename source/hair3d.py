@@ -1238,7 +1238,7 @@ _E_LONG = [(0, -0.07), (22, -0.06), (34, 0.0), (44, 0.06), (52, 0.12), (60, 0.28
 # to the jaw, parted just left of centre, pushed back off the forehead; differs: how much falls over the temples
 for k, lock in {'a': 0.0, 'b': 0.05, 'c': -0.04}.items():
     CUTS['dd_steve_' + k] = _cut('swept_back', lean=0.0, top=_flat(0.016),
-                                 low=[(0, 0.018), (40, 0.022), (70, 0.03), (100, 0.032), (140, 0.03), (180, 0.026)],
+                                 low=[(0, 0.018), (40, 0.034), (70, 0.064), (100, 0.066), (140, 0.045), (180, 0.03)],
                                  edge=[(d, v + (lock if 26 <= d <= 56 else 0.0)) for d, v in _E_LONG],
                                  part=(-0.05, 0.012, 0.03), sweep=0.0, tufts=(0.45, 0.03, 11), loose=(8, 0.05, 11),
                                  smooth=170, ramp=0.03, fall=1.5)

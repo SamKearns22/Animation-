@@ -198,6 +198,9 @@ def face_layout(kh):
         meas['lip_top'] *= kh['lip_k']                     # lips' height scaled (a grinning photo measured them tall)
         meas['lip_low'] *= kh['lip_k']
     hd = None
+    if not (kh.get('head') and kh.get('head_m')):          # (face_k / jaw_k below) on a head drawn from the pick's
+        meas['face_wide'] *= kh.get('face_k', 1.0)         # measures alone: the face's width, the jaw's share of it
+        meas['jaw_wide'] = min(0.98, meas['jaw_wide'] * kh.get('jaw_k', 1.0))
     if kh.get('head') and kh.get('head_m'):                # chat 16: the whole head as measured (measure_head())
         hd = drawn_head(kh['head_m'], kh.get('shape_push', SHAPE_PUSH), kh.get('card'))
         if kh.get('face_k') or kh.get('jaw_k'):            # Dumbsday (Sam on Thor, 18 Dec: "face too thin ... one of
@@ -212,6 +215,8 @@ def face_layout(kh):
         r = [(q[0], q[1]) for q in hd['rows'] if q[1] is not None]
         w = lambda v: 2 * float(np.interp(v, *zip(*r)))   # noqa: E731
         L.update(fw=2 * _cheek(r), jw=w(PROP_ROWS[1]), fhw=w(0.1))
+    if kh.get('crown') is not None:                        # the skull's top where the people file sets it
+        L['crown_set'] = kh['crown']
     L['brow_y'] += L['eh'] / 1.8 * (kh.get('lid', LID0) - LID0)
     if (kh.get('brow') or {}).get('high'):                 # browcheck() measured the photos: the brows sit as hers
         L['brow_y'] += (_brow_gap(L, kh) - kh['brow']['high']) * L['ew']

@@ -27,13 +27,13 @@ NOT_YET = {}
 # Likeness chat 4 (18 Dec): A, B and C differ in what the in-film pictures disagree on (character-looks.txt
 # "differs:"): each version its own fitted cut (hair3d dd_WHO_a/b/c) on the face tool's matching face.
 REDO = ('steve', 'thor', 'reed', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'beast')
-REFS = {'steve': ('steve-05-wdwnt-conceptart', 'steve-02-comicbookmovie-EWstill', 'steve-poster', 'steve-03-kotaku-trailerstill'),
-        'thor': ('thor-05-wdwnt-conceptart', 'thor-03-fictionhorizon-promo', 'thor-04-thedirect-poster', 'thor-02-bleedingcool-trailerstill'),
+REFS = {'steve': ('steve-07-sam-trailer', 'steve-06-sam-trailer', 'steve-05-wdwnt-conceptart', 'steve-02-comicbookmovie-EWstill'),
+        'thor': ('thor-07-sam-trailer', 'thor-08-sam-trailer', 'thor-05-wdwnt-conceptart', 'thor-03-fictionhorizon-promo'),
         'reed': ('reed-05-wdwnt-conceptart', 'reed-03-fictionhorizon-promo', 'reed-04-thedirect-poster', 'reed-02-bleedingcool-trailerstill'),
         'gambit': ('gambit-03-wdwnt-conceptart', 'gambit-04-kotaku-trailerstill', 'gambit-05-thedirect-hexposter', 'gambit-poster'),
         'shangchi': ('shangchi-05-wdwnt-conceptart', 'shangchi-poster', 'shangchi-07-thedirect-trailerframe', 'shangchi-02-bleedingcool-trailerstill'),
         'mystique': ('mystique-02-thedirect-trailerframe', 'mystique-05-wdwnt-conceptart', 'mystique-poster', 'mystique-03-thedirect-trailerframe'),
-        'nightcrawler': ('nightcrawler-poster', 'nightcrawler-03-wdwnt-conceptart', 'nightcrawler-still01'),
+        'nightcrawler': ('nightcrawler-04-ironstudios-figure-sam', 'nightcrawler-poster', 'nightcrawler-03-wdwnt-conceptart', 'nightcrawler-x2-sam-features-only'),
         'beast': ('beast-03-thedirect-figure', 'beast-04-thedirect-figure', 'beast-05-wdwnt-conceptart', 'beast-07-kotaku-trailerstill')}
 
 

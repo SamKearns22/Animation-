@@ -162,3 +162,27 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
    eyes. Nightcrawler: markings, pointed ears, yellow eyes, curly white hair. Beast: the fur head (mane, sideburn
    flare, brow ridge, fangs) if it fits the budget; otherwise say plainly what is missing.
 3. Phone size, then full size; one sheet: references beside heads A, B, C per hero; Sam picks.
+
+## Likeness chat 4 (18 Dec): heads v3 sent, waiting for Sam's picks
+- Branch `claude/dumbsday-likeness-4` (merged with the main line, pushed to both). Sheet sent:
+  `animations/dumbsday-heads-v3.jpg` (`python3 source/dumbsday_heads.py sheet OUT.jpg steve thor reed gambit shangchi
+  mystique nightcrawler beast`): up to four of the film's pictures per hero (Sam's own first), heads A, B, C, A turned.
+- Sam's notes during the chat, both fixed in tools: Steve "still has massive hair and massive lips, you may want to
+  redo him from scratch" (the SECOND hair note, rule 30: why the first fix failed: it thinned the top but kept the old
+  cut's thick sides and the long-hair piece's curtain behind the neck, and the skull top sat 0.6 brow-to-chin above
+  the brow; now a flat close cut, the piece `back`, `crown -0.29` lowers the skull top, `lip_k 0.4` and muted lips);
+  Thor "face too thin ... one of the world's most recognisable beefcakes" (`face_k 1.3, jaw_k 1.18`, muted lips).
+  Sam's pictures filed: character-steve-06/07-sam-trailer, character-thor-07/08-sam-trailer (what they show: end of
+  character-looks.txt).
+- Tools (all opt-in by people-file `house:` words; no earlier film reads them): hair3d cuts `dd_WHO_a/b/c` (each hero,
+  A/B/C differ where the pictures differ), `curls` in a cut (Nightcrawler, Beast); facehouse `scales D` (Mystique),
+  `markings D` and `ear_point K` (Nightcrawler, Beast; turnhead draws the turned ear pointed), `tiara C`, `fur C`
+  (Beast: brow shade, flaring sideburns, lower fangs), `band_over` (Gambit's hair over his band), `rest_frown`
+  (Reed, Shang-Chi: not sad), `lip_k`, `face_k`, `jaw_k`, `crown`. Learned: a cut without `wedge` keeps the top's
+  thickness far down the sides (the "helmet"): short sides need `wedge`.
+- Not done / known: Thor's `neck 1.35` only widens an open collar (the jumper on the sheet ignores it): the build chat's
+  costume. Beast is a first try (mane and sideburns still read a little like a hood): said to Sam. The sheet's paper
+  look is on each head, not on the reference pictures (send check: grain); the clipping check did not run.
+- Next: Sam's picks -> copy each into references/faces/NAME/pick/ (see mackie, marsden) with 'picked' (this also
+  clears kittest kit_people_never_generic, marked known with this chat as owner); the cut named by the pick
+  (dd_WHO_a/b/c) goes on the people file's `house: cut` line; then tell the build chat the heads are ready.

@@ -95,6 +95,8 @@ def face_outline(L, crown=-0.42):
     hd = L.get('head')
     if hd:                                                # chat 16: the measured head; under the hair, just inside
         top = hd['crown'] + 0.035                         # the hair's edge (no white between hair and face)
+        if L.get('crown_set') is not None:                # Dumbsday (Steve, Sam: "massive hair"): the photos' crown
+            top = max(top, L['crown_set'] + 0.035)        # is the actor's own hair: the skull's top set lower
         bare = L.get('round_top')                         # bald (McFadden): the photos' dome reads as hair, so
         if bare:                                          # the skull is the silhouette's own top and edge
             top = max(min(v for v, s, b in hd['rows'] if b is not None) + 0.01, L.get('dome', -0.44))
@@ -953,7 +955,8 @@ def _turn_widths(L):
     """The face's half widths the turned views go round on: the measured head's drawn outline (chat 17: the turned
     views carried the house outline's widths, so the head changed shape as it turned), else the house outline's."""
     import turnhead as TH
-    return TH.half_widths(face_outline(L) if L.get('head') else FA.outline_uv(L, 0.4, crown=-0.42))
+    cr = L.get('crown_set', -0.42)                        # Dumbsday (Steve): the skull's top set lower
+    return TH.half_widths(face_outline(L, cr) if L.get('head') else FA.outline_uv(L, 0.4, crown=cr))
 
 
 def _turn_person(sp):
