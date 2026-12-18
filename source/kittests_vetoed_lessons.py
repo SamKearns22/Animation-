@@ -200,3 +200,38 @@ def vetoed_notes_all_in_its_table():
     ok = not now and len(before) >= 10
     return ok, (f'{rows} rows; Sam\'s notes without a full row: {len(now)} now, {len(before)} in the old table'
                 + ('' if not now else ': ' + now[0][:120]))
+
+
+@test
+def approved_vetoed_parts_catalogued():
+    """Fixes 8 and 9 (Sam's Y, 18 Dec): the parts Sam approved in Vetoed could not be reused: the catalogue led a
+    search for an axe swing, a pour or a fire to the FAILED practice row, had no row for the front-on walk, and said
+    Vetoed's props were "sized up for a phone". Now the approved axe swing (vetoed_axe), pour and match (pourmatch),
+    front walk (moves.front_walk) and floor fire (vetoed.floor_fire_item) come first, every file they name exists, the
+    FAILED rows point at them, and no row sizes a prop up. The catalogue as it stood (866c255) fails each."""
+    import subprocess
+    import catalogue as C
+    root = os.path.join(HERE, '..')
+    tmp = tempfile.mkdtemp(prefix='kt-cat-')
+    old = os.path.join(tmp, 'kit-catalogue.md')
+    with open(old, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', root, 'show', '866c255:guides/kit-catalogue.md'], capture_output=True,
+                                text=True).stdout)
+    asks = {'axe swing chopping a desk': 'vetoed_axe', 'pour kerosene from a bottle and strike a match': 'pourmatch',
+            'someone walking towards the camera': 'front_walk', 'fire spreading across the floor rug': 'floor_fire_item'}
+
+    def misses(path):
+        out = []
+        for q, want in asks.items():
+            top = C.find(q, n=1, path=path)
+            if not top or 'FAILED' in top[0][1] or want not in top[0][2] + top[0][1]:
+                out.append(f'"{q}" -> {top[0][1][:40] if top else "nothing"}')
+        txt = open(path or C.CATALOGUE).read()
+        if 'sized up for a phone' in txt:
+            out.append('props sized up for a phone')
+        return out
+    now, before = misses(None), misses(old)
+    bad = now + C.faults()
+    if not before:
+        bad.append('the old catalogue showed no fault')
+    return not bad, '; '.join(bad) or f'all four approved parts found first; the old catalogue missed {len(before)}'
