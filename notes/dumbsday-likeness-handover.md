@@ -244,3 +244,10 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   wedge like Shang-Chi's). The lesson is in guides/job-packs.md Plan ("A handsome hero, not satire") and at
   facepick.GAIN. Sheet `animations/dumbsday-heads-v6.jpg`.
 - Next: Sam's picks, then the steps under "Likeness chat 4" Next.
+
+## Sam's picks (18 Dec, on sheet v6): "Otherwise use B for the rest" -> B for all eight
+- Stored: references/faces/NAME/pick/ (NAME-pick.json with picked B and picked_by, NAME-B.png) for evans, hemsworth,
+  pascal, tatum, simu-liu, romijn, cumming, grammer; the people file's `house: cut` is each hero's `dd_WHO_b`.
+  Checked: the people file alone (no sheet src or variant) draws all eight as on sheet B.
+- The heads are READY for the build chat (the board: rule 11). Still open from earlier: Mackie (Sam Wilson) and
+  Marsden (Cyclops) were picked before (A).
