@@ -114,3 +114,26 @@
   rule 38 (drawn angle): 33.10 s: shot desk: trump is seen three-quarter (face 30 degrees off the lens): draw th -> chosen, Trump looks across at the aide while lighting the fire (beat (looked: source/data/vetoed-sheet.jpg (; owner none (Sam's framing, 17 Dec))
   rule 75: the film has HOOK but no KEEP_CLEAR, so nothing checks what the Hook Text covers: list the faces, act -> real, no KEEP_CLEAR yet; the Hook Text and captions over faces/act (looked: animations/vetoed-vertical.mp4; owner next film: add KEEP_CLEAR to the film template)
 
+== pre-flight (vetoed) (2026-12-18): 12 fault(s)
+- 9.75-9.75 s: solid room THROUGH: trump armL into desk's panel 1.90 m wide, 0.70-0.76 m up by 4 cm (worst at 9.75 s)
+- 10.00-10.00 s: solid room THROUGH: trump body into desk's panel 1.90 m wide, 0.70-0.76 m up by 1 cm (worst at 10.00 s)
+- 10.00-10.00 s: solid room THROUGH: trump forearmL into desk's level panel at 0.70 m by 4 cm (worst at 10.00 s)  [2 like it: shot desk, 10.00-10.25 s]
+- 10.00-10.00 s: solid room THROUGH: trump forearmR into desk's level panel at 0.70 m by 4 cm (worst at 10.00 s)  [2 like it: shot desk, 10.00-23.50 s]
+- 10.25-10.25 s: solid room THROUGH: trump body into desk's level panel at 0.70 m by 6 cm (worst at 10.25 s)  [6 like it: shot desk, 10.25-30.25 s]
+- 10.25-10.25 s: solid room THROUGH: trump handL into desk's level panel at 0.70 m by 3 cm (worst at 10.25 s)  [2 like it: shot desk, 10.25-10.50 s]
+- 10.25-10.25 s: solid room THROUGH: trump handR into desk's level panel at 0.70 m by 3 cm (worst at 10.25 s)  [3 like it: shot desk, 10.25-23.50 s]
+- 10.50-10.50 s: solid room THROUGH: trump thighL into desk's panel 1.83 m wide, 0.00-0.70 m up by 6 cm (worst at 10.50 s)
+- 10.75-15.50 s: solid room THROUGH: trump thighL into desk's level panel at 0.70 m by 6 cm (worst at 10.75 s)  [5 like it: shot desk, 10.75-26.00 s]
+- 15.50-15.50 s: solid room THROUGH: trump thighR into desk's level panel at 0.70 m by 6 cm (worst at 15.50 s)  [3 like it: shot desk, 15.50-23.25 s]
+- rule 38 (drawn angle): 0.57 s: shot door: aide is seen side (face 76 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 32 more sampled frame(s))
+- rule 38 (drawn angle): 9.00 s: shot desk: aide is seen side (face 76 degrees off the lens): draw them front on and show where they look with focus (focus, not turn), or list it in THREE_QUARTER_OK with the reason (a walk, exit or back) (and 10 more sampled frame(s))
+  The figure guard (allowed drawings, how often):
+  figure: 121 x  an arm: arm squashed to 207/61 (shorter than 40%: no real arm looks like that) (allowed: a skeleton arm, checked in 3D (check_arm3); on screen it may be foreshortened)
+  figure: 20 x  an arm: elbow folded tighter than 25 degrees (allowed: a skeleton arm, checked in 3D (check_arm3); on screen it may be foreshortened)
+  Answered warnings (5; rule 59, named-lines):
+  ACTING: vetoed has talking lines but no moves file (story/vetoed-moves.txt): its faces and head moves are neve -> chosen, the moves are set by numbers in notes/moves/vetoed.json (rul (looked: clips 1-2 and animatics 2-3, s; owner none)
+  S7: the film lays the house look itself; the engine does it (it would go on twice) -> chosen, this film renders with its own clip/final (no engine), so th (looked: source/data/vetoed-sheet.jpg (; owner none)
+  4.00 s (shot desk): credenza part 1 (7.54 m away) is drawn over credenza part 2 (7.79 m, nearer): passes throu -> real, false: the check misreads the Resolute desk and credenza dep (looked: source/data/vetoed-sheet.jpg (; owner process job (the check, not the drawing): the clipping check on this set)
+  4.00 s (shot desk): desk part 2 (5.52 m away) is drawn over desk part 3 (6.36 m, nearer): passes through it on -> real, false: the check misreads the Resolute desk and credenza dep (looked: source/data/vetoed-sheet.jpg (; owner process job (the check, not the drawing): the clipping check on this set)
+  rule 38 (drawn angle): 33.10 s: shot desk: trump is seen three-quarter (face 30 degrees off the lens): draw th -> chosen, Trump looks across at the aide while lighting the fire (beat (looked: source/data/vetoed-sheet.jpg (; owner none (Sam's framing, 17 Dec))
+

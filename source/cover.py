@@ -124,7 +124,13 @@ def unseen():
 
 
 def begin(mode='cover'):
+    if REC[0] is not None and getattr(REC[0], 'watch', False):
+        import placed
+        placed.stop()                         # a begin with no end before it: its watch is closed here
     REC[0] = _Rec(mode)
+    import placed                             # the 3D-set tools' placings read as they draw (placed.py: a person's
+    placed.start()                            # true floor point and camera, no film list needed)
+    REC[0].watch = True
     import views
     views.TAP[0] = _tap if mode in ('cover', 'survey') else None
     if mode == 'cover' and _ORIG_ARM[0] is None:
@@ -136,6 +142,10 @@ def begin(mode='cover'):
 def end():
     r = REC[0]
     REC[0] = None
+    if r is not None and getattr(r, 'watch', False):
+        import placed
+        placed.stop()
+        r.watch = False
     try:
         import views
         views.TAP[0] = None
@@ -390,6 +400,12 @@ def _tap(stage, img, **kw):
             import views as V
             mu = V.M_PER_UNIT
         est = False
+        import placed
+        if d is None and kw.get('s') and placed.new_film(getattr(r, 'film', None)):   # a 3D set's tool put them on
+            m = placed.match(*placed.soles(kw))   # a floor point: their true distance from that camera (placed.py;
+            if m is not None:                     # Vetoed's Trump read 3.8 m by size, truly 6.4 m; finished films keep
+                #                                   their old reading)
+                d = placed.chest_distance(*m)
         if d is None and kw.get('s'):          # named-lines change 3: no places view lists them, so their depth is
             lens = float(r.view['camera']['lens']) if r.view is not None else LENS   # read from their drawn size (a
             d, est = lens * mu / float(kw['s']), True          # level camera: pixels per metre = lens / depth)
