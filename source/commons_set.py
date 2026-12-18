@@ -67,7 +67,7 @@ OAK, OAK_D, OAK_L = (128, 84, 46), (98, 62, 32), (156, 108, 64)
 PANEL, PANEL_D = (120, 82, 48), (92, 62, 34)
 TABLE_TOP = (70, 92, 80)
 BRASS, BRASS_D = (212, 170, 70), (160, 120, 40)
-GOLD, GOLD_D = (226, 186, 72), (176, 132, 40)
+GOLD, GOLD_D = (222, 180, 92), (170, 128, 52)   # gilt as the stills show it (buff, not lemon)
 BOOK_R, BOOK_G = (150, 40, 36), (200, 164, 80)
 WHITE = (240, 238, 230)
 SHADOW = (56, 40, 26)
@@ -200,10 +200,16 @@ def table_parts():
         top = H + S['box_h']
         parts.append(quad([(xa, top + 0.01, zc - 0.17), (xa, top + 0.01, zc + 0.17),
                            (xb, top + 0.09, zc + 0.17), (xb, top + 0.09, zc - 0.17)], OAK_L, lw=1.4))
-        # the microphone: a thin stalk on the speaker's side of the box
-        mx = s * (W / 2 + 0.02)
-        parts.append(quad([(mx, H, S['box_z'] - 0.01), (mx, H + 0.55, S['box_z'] - 0.01),
-                           (mx, H + 0.55, S['box_z'] + 0.01), (mx, H, S['box_z'] + 0.01)], (30, 30, 32), lw=1.6))
+        # a brass rim round the box's top
+        parts.append(box(cx - S['box_w'] / 2 - 0.012, cx + S['box_w'] / 2 + 0.012, H + S['box_h'] - 0.035,
+                         H + S['box_h'] + 0.005, z0 - 0.012, z1 + 0.012, {'all': BRASS, 'top': OAK_L}, lw=1.2))
+        # the microphone: a small black base on the table, a slim stalk, a head leaning towards the speaker
+        mx, mz = s * (W / 2 - 0.06), z0 - 0.10
+        parts.append(box(mx - 0.04, mx + 0.04, H, H + 0.02, mz - 0.04, mz + 0.04, {'all': (30, 30, 32)}, lw=1.0))
+        parts.append(quad([(mx - 0.006, H, mz), (mx + 0.006, H, mz), (mx + 0.006, H + 0.36, mz),
+                           (mx - 0.006, H + 0.36, mz)], (30, 30, 32), lw=1.0))
+        parts.append(box(mx + s * 0.01 - 0.012, mx + s * 0.06 + 0.012, H + 0.345, H + 0.375, mz - 0.012, mz + 0.012,
+                         {'all': (24, 24, 26), 'top': (60, 60, 64)}, lw=1.0))
     # the books: long rows of red and gold bound volumes standing on the spine (the stills show two rows running
     # most of the table's length), and order papers by each box
     parts += table_dressing()
@@ -241,16 +247,26 @@ def mace_parts():
     y = S['table_h'] + 0.16
     z = 0.16
     parts = []
-    for bx in (-0.3, 0.45):                       # the two brass brackets
-        parts.append(box(bx - 0.02, bx + 0.02, S['table_h'], y - 0.02, z - 0.04, z + 0.04, {'all': BRASS_D}, lw=1.0))
-    parts += rod(-0.40, 0.74, y, z, 0.022, GOLD)                       # the staff
-    for kx in (-0.12, 0.22, 0.52):                                      # knops along it
-        parts += rod(kx - 0.03, kx + 0.03, y, z, 0.04, GOLD_D)
+    for bx in (-0.3, 0.45):                       # the two brass brackets: forked cradles the staff rests in
+        for dz in (-0.045, 0.045):
+            parts.append(box(bx - 0.02, bx + 0.02, S['table_h'], y + 0.02, z + dz - 0.012, z + dz + 0.012,
+                             {'all': BRASS_D, 'top': BRASS}, lw=1.0))
+        parts.append(box(bx - 0.03, bx + 0.03, S['table_h'], S['table_h'] + 0.03, z - 0.07, z + 0.07, {'all': BRASS_D}, lw=1.0))
+    parts += rod(-0.40, 0.74, y, z, 0.032, GOLD)                       # the staff
+    for kx in (-0.25, -0.08, 0.08, 0.24, 0.40, 0.56):                  # knops all along it
+        parts += rod(kx - 0.025, kx + 0.025, y, z, 0.048, GOLD_D)
     parts += rod(0.72, 0.78, y, z, 0.036, GOLD_D)                       # the foot
     parts += rod(-0.44, -0.40, y, z, 0.05, GOLD_D)                      # the collar under the head
-    parts += rod(-0.62, -0.44, y, z, 0.085, GOLD)                       # the head
-    parts += rod(-0.70, -0.62, y, z, 0.065, GOLD_D)                     # the crown's arches
-    parts += rod(-0.75, -0.70, y, z, 0.028, GOLD)                       # the orb
+    parts += rod(-0.50, -0.44, y, z, 0.07, GOLD_D)                      # the bowl's foot
+    parts += rod(-0.64, -0.50, y, z, 0.10, GOLD)                        # the head's bowl
+    parts += rod(-0.66, -0.64, y, z, 0.105, GOLD_D)                     # its rim
+    for k in range(6):                                                  # the crown: arches rising from the rim
+        a = k * math.pi / 3
+        for xa, xb, rr in ((-0.69, -0.66, 0.088), (-0.72, -0.69, 0.078), (-0.75, -0.72, 0.058), (-0.77, -0.75, 0.034)):
+            parts += rod(xa, xb, y + rr * math.sin(a), z + rr * math.cos(a), 0.013, GOLD)   # curving in to the orb
+    parts += rod(-0.80, -0.76, y, z, 0.04, GOLD)                        # the orb where the arches meet
+    parts += rod(-0.86, -0.80, y, z, 0.012, GOLD_D)                     # and its cross
+    parts.append(box(-0.85, -0.83, y - 0.035, y + 0.035, z - 0.008, z + 0.008, {'all': GOLD_D}, lw=1.0))
     return parts
 
 
@@ -323,7 +339,12 @@ def _tracery(axis, c, u0, u1, y0, y1, n, fill=None, lw=1.0):
                 ang = math.pi * 2 / 3 + t * math.pi / 3
                 pts.append(_P3(axis, c, b + d * math.cos(ang), spring + rise / 0.866 * math.sin(ang)))
             cam.poly(p, pts, fill, INK, lw)
-            cam.line(p, [_P3(axis, c, m, y0), _P3(axis, c, m, spring + rise * 0.25)], cut, lw)
+            for la, lb in ((a + d * 0.08, m - d * 0.04), (m + d * 0.04, b - d * 0.08)):   # two lancets under it
+                ld, ls = lb - la, spring + rise * 0.05
+                lp = [_P3(axis, c, la, y0 + (y1 - y0) * 0.06), _P3(axis, c, lb, y0 + (y1 - y0) * 0.06), _P3(axis, c, lb, ls)]
+                lp.append(_P3(axis, c, (la + lb) / 2, ls + 0.8 * ld))
+                lp.append(_P3(axis, c, la, ls))
+                cam.poly(p, lp, cut, INK, lw * 0.8)
             r, cy = d * 0.18, spring + rise * 0.48
             ring = [_P3(axis, c, m + r * math.cos(k * math.pi / 5), cy + r * math.sin(k * math.pi / 5)) for k in range(10)]
             cam.poly(p, ring, cut, INK, lw * 0.8)
@@ -407,7 +428,9 @@ def bench_papers():
     S = SPEC
     parts = []
     spots = [(-1, 0, -5.5), (-1, 0, 3.2), (-1, 1, 1.0), (-1, 2, -4.0), (-1, 3, 5.1), (1, 0, -1.2), (1, 0, 4.4),
-             (1, 1, -6.0), (1, 2, 2.3), (1, 3, -3.4), (1, 4, 6.2), (-1, 4, -0.8)]
+             (1, 1, -6.0), (1, 2, 2.3), (1, 3, -3.4), (1, 4, 6.2), (-1, 4, -0.8), (-1, 0, -1.4), (-1, 1, 6.0),
+             (-1, 2, 4.4), (-1, 3, -6.2), (1, 0, 1.6), (1, 1, 3.0), (1, 2, -5.0), (1, 3, 0.4), (1, 4, -1.9),
+             (-1, 0, 6.8), (1, 0, -6.6), (-1, 2, -2.0)]
     for s, k, z in spots:
         xf = S['bench_x'] + k * S['row_d'] + 0.12
         y = S['step0'] + k * S['rise'] + S['seat_h'] + 0.004
@@ -422,9 +445,12 @@ def canopy_parts(z):
     parts = []
     zf = z - 0.25                                           # the hood's face, towards the room (south)
     for s in (-1, 1):
-        parts.append(box(s * 0.62, s * 0.76, 0.30, 3.0, z + 0.60, z + 0.74, {'all': OAK_D, 'top': OAK},
-                         extras={'back': _tracery('z', z + 0.595, min(s * 0.62, s * 0.76), max(s * 0.62, s * 0.76),
-                                                  1.2, 2.8, 1, lw=0.8)}))
+        # the canopy's sides: solid carved oak screens from the dais up to the hood, either side of the chair
+        x0, x1 = sorted((s * 0.62, s * 0.78))
+        parts.append(box(x0, x1, 0.30, 2.9, zf + 0.05, z + 0.80, {'all': OAK_D, 'back': OAK, 'top': OAK},
+                         extras={('left' if s > 0 else 'right'): _tracery('x', s * 0.615, zf + 0.10, z + 0.75, 0.5, 2.8, 2, lw=0.8),
+                                 ('right' if s > 0 else 'left'): _tracery('x', s * 0.785, zf + 0.10, z + 0.75, 0.5, 2.8, 2, lw=0.8)}))
+        # and the front post of each screen, carved, rising into a pinnacle
         # pinnacles at the hood's front corners
         px = s * 0.85
         parts.append(box(px - 0.06, px + 0.06, 2.9, 3.75, zf - 0.06, zf + 0.06, {'all': OAK, 'top': OAK_L}, lw=1.4))
@@ -499,10 +525,11 @@ def speaker_parts():
     # the dais
     parts.append(box(-1.3, 1.3, 0.0, 0.30, z - 0.6, z + 1.2, {'all': OAK_D, 'top': CARPET_D}))
     # the chair: a green leather seat and tall back with oak arms
-    parts.append(box(-0.45, 0.45, 0.30, 0.78, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
-    parts.append(box(-0.52, 0.52, 0.30, 2.35, z + 0.62, z + 0.80, {'all': OAK, 'back': GREEN}, lw=2.2))
+    parts.append(box(-0.50, 0.50, 0.30, 0.80, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
+    parts.append(box(-0.61, 0.61, 0.30, 2.6, z + 0.62, z + 0.80, {'all': OAK, 'back': GREEN}, lw=2.2,
+                     extras={'back': _tracery('z', z + 0.615, -0.45, 0.45, 2.15, 2.55, 3, fill=OAK, lw=0.8)}))
     for s in (-1, 1):
-        parts.append(box(s * 0.45, s * 0.58, 0.30, 1.05, z, z + 0.62, {'all': OAK, 'top': OAK_L}))
+        parts.append(box(s * 0.50, s * 0.61, 0.30, 1.10, z - 0.05, z + 0.62, {'all': GREEN, 'top': GREEN_L}))   # padded green arms
     parts += canopy_parts(z)
     # the Speaker's small desk in front of the chair
     parts.append(box(-0.6, 0.6, 0.30, 0.95, z - 0.55, z - 0.15, {'all': OAK, 'top': TABLE_TOP}))
@@ -550,8 +577,10 @@ def shell_parts():
     for s in (-1, 1):
         x = s * X
         parts.append(quad([(x, 0, zs), (x, 0, zn), (x, top, zn), (x, top, zs)], PANEL, (-s, 0, 0), lw=2.0,
-                          extra=_tracery('x', x - s * 0.01, zs, zn, S['step0'] + 4 * S['rise'] + 1.1, S['gal_y'] - 0.4,
-                                         int((zn - zs) / 0.55), fill=PANEL_D)))
+                          extra=_both(_tracery('x', x - s * 0.01, zs, zn, S['step0'] + 4 * S['rise'] + 1.1, S['gal_y'] - 0.4,
+                                               int((zn - zs) / 0.55), fill=PANEL_D),
+                                      _tracery('x', x - s * 0.01, zs, zn, S['gal_y'] + 1.4, top - 0.3,
+                                               int((zn - zs) / 0.7), fill=PANEL_D))))
         # the gallery: a deep overhang above the back rows, its carved front facing the floor
         gx = s * (X - S['gal_d'])
         parts.append(box(gx, x, S['gal_y'], S['gal_y'] + 0.25, zs, zn, {'all': OAK_D, 'bottom': SHADOW}, lw=1.8))
@@ -572,7 +601,9 @@ def shell_parts():
     # north wall (behind the Speaker) with the press gallery above; south wall (the Bar end) with the doors
     for zw, n, label in ((zn, (0, 0, -1), 'north'), (zs, (0, 0, 1), 'south')):
         parts.append(quad([(-X, 0, zw), (X, 0, zw), (X, top, zw), (-X, top, zw)], PANEL, n, lw=2.0,
-                          extra=_tracery('z', zw + n[2] * 0.01, -X + 0.2, X - 0.2, 0.2, S['gal_y'] - 0.4, 24, fill=PANEL_D)))
+                          extra=_both(_tracery('z', zw + n[2] * 0.01, -X + 0.2, X - 0.2, 0.2, S['gal_y'] - 0.4, 24, fill=PANEL_D),
+                                      _tracery('z', zw + n[2] * 0.01, -X + 0.2, X - 0.2, S['gal_y'] + 1.4, top - 0.3, 20,
+                                               fill=PANEL_D))))
         gz = zw + n[2] * S['gal_d']
         parts.append(box(-X, X, S['gal_y'], S['gal_y'] + 0.25, min(gz, zw), max(gz, zw), {'all': OAK_D, 'bottom': SHADOW}))
         parts.append(quad([(-X, S['gal_y'], gz), (X, S['gal_y'], gz), (X, S['gal_y'] + 1.05, gz),
@@ -917,7 +948,7 @@ PIECES = {   # each new piece drawn alone (rule 89): its parts, camera place, ai
     'table': (lambda: table_parts(), (3.2, 2.2, -2.2), (0.0, 0.6, 1.6), 1500),
     'bench end posts': (lambda: bench_rows() + bench_end_posts() + bench_papers(),
                         (-0.8, 1.9, -3.9), (-3.4, 1.3, -2.6), 1400),
-    'mace': (lambda: mace_parts(), (0.6, 1.5, -0.9), (-0.1, 0.96, 0.16), 2600),
+    'mace': (lambda: mace_parts(), (0.0, 1.5, -1.5), (-0.05, 0.96, 0.16), 1000),
     'canopy': (lambda: speaker_parts(), (0.0, 2.4, 2.6), (0.0, 2.6, 7.4), 1500),
     'gallery front': (lambda: shell_parts() + gallery_dressing(), (2.0, 3.0, 1.0), (-5.2, 4.6, 5.0), 1300),
 }
