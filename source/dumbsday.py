@@ -240,7 +240,13 @@ def _hero_item(who, t, cam):
         yaw = c.yaw_of((x, 0, z), aim)
         j = V.standing(sp)
         with cover.person(img, who, c.depth((x, 1.0, z))):
-            pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j)
+            if who == 'thor':                         # his red cape (cloth.py, settled; people_heroes.thor_cape)
+                import cloth as CL
+                import people_heroes as PH
+                _CAPE.setdefault('thor', PH.thor_cape(sp, j))
+                pts = CL.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j, _CAPE['thor'])
+            else:
+                pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j)
         if who not in ('steve', 'samw') or not isinstance(pts, dict):
             return
         pl = TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who)
@@ -256,6 +262,9 @@ def _hero_item(who, t, cam):
             DP.shield(img, c, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
         TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
     return ((x, 1.0, z), draw)
+
+
+_CAPE = {}
 
 
 def _doom_item(t):

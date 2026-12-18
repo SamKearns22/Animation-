@@ -9117,7 +9117,7 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.48,
+   "cost": 1.75,
    "src": "estimate",
    "sid": "session_01U3pKR3EUpXiaGtV2JGRhJT",
    "steps": 108,
@@ -11525,7 +11525,11 @@
   {
    "name": "board",
    "pct": 1.5,
-   "done": null
+   "done": {
+    "date": "2026-12-18",
+    "spent": 26.43,
+    "steps": 122
+   }
   },
   {
    "name": "moves",

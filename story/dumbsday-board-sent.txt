@@ -1,0 +1,14 @@
+# The shot boards that reached Sam (rule 11; source/rough.py sent FILM OUT.jpg --delivered --board).
+# board FILE delivered=EPOCH drawn=EPOCH commit=C moves=N (move blocks when drawn); then one line per shot: shot NAME FRAMES-DIGEST CAST
+board dumbsday-board2.jpg delivered=1797617731 drawn=1797617715 commit=f2cb13d41 moves=0 (18 Dec 18:15)
+shot L 0e4c0472b8 steve,thor,cyclops,reed,samw,gambit,nightcrawler,mystique,yelena,shangchi
+shot D1 ca3e6510fc doom
+shot thor 1ee8ae1cee thor
+shot cyclops b8cc5fbd32 cyclops
+shot reed 7377013654 reed
+shot Dmid 1f8d07f1d3 doom
+shot samw 59a3e4a7a6 samw
+shot D 6b4e0d4612 doom
+shot L 2 a4e7ecee38 thor,reed,steve,cyclops,samw,gambit,nightcrawler,mystique,yelena,shangchi
+shot Dclose b1bc64be2b doom
+shot coaster 5ef76b0e3b doom,steve
