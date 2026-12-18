@@ -5,7 +5,9 @@ subtitle: "18 December 2026 · process work, kept apart from any film's cost"
 
 # The short answer
 
-The last four films cost **36% of a week on average**, against your aim of 15–20%. To reach it, the average has to fall by about **45–55%**. The easy savings I can see add up to roughly **10–12 points per film**, which takes an average film to about 24–26%. Reaching 20% or below also needs fewer redraws of faults after the storyboard. That means the tools must catch more before you see it.
+The last four films cost **36% of a week on average**, against your aim of 15–20%. That needs a cut of about 45–55%.
+
+**Correction (same day):** my first version promised 10–12 points a film from easy fixes. That was overconfident. Checked against earlier measurements, the fixes I can actually support are worth **about 3–7 points, none proven**. An earlier job (R16, 29 Nov) had already reached the same conclusion: token savings alone cannot reach 15%. The rest has to come from fewer chats and fewer redraws.
 
 # 1. What each film cost
 
@@ -19,7 +21,7 @@ The last four films cost **36% of a week on average**, against your aim of 15–
 
 - Two things are wrong, not one: the **plans** were already above 15–20% for two films (27 and 22), and **every film then overran its plan**.
 - Left out: "Right First Time" is a tool job, so it is not counted as a film. Two chats run after Vetoed was posted (lessons and tool fixes) are still in Vetoed's total (about 4 points). Taking them out, Vetoed is about 29%.
-- How sure are the figures? Vetoed's are all estimates, not the app's own figures. On the chats since 9 December where both exist, the estimate has been within about 10% of the app's figure. On early-December chats it ran up to a quarter high. So Vetoed is probably 30–34%, not 20.
+- How sure are the figures? Vetoed's are all estimates, not the app's own figures. Where both exist for 9–17 December, the estimate was off by 0–27% (one chat by far more), so Vetoed could be anywhere from about 25% to 34%. It is likely still above 20%, but I can't say by how much until the app's figures are imported.
 
 # 2. Where the money goes
 
@@ -56,34 +58,34 @@ Stage marks exist for only three films (dwpd, Coplifting, Vetoed), and most chat
 - Vetoed's own record shows the kind of thing that came back: the pistol drawn 1.8x too big, the match not at real size, the chair jumping on the axe's return, four wrong frames in the final, and the bottle vanishing. Each was caught after the build, not before it.
 - **I cannot yet price this rework.** The records show 0 rounds and 0 notes for Vetoed and Huangderful, and 1 note for Coplifting. A note table for every note of yours was added on 18 December (Vetoed fix 4), so the next film will show it.
 
-# 4. What would bring the cost down
+# 4. What would bring the cost down (corrected)
 
-Savings are my estimates, per film, in points of a week. None of them cuts quality.
+Savings are guesses, per film, in points of a week. Overlaps are not removed, so they cannot simply be added. None cuts quality.
 
-| # | Change | What I found | Saving per film |
+| # | Change | What I found, and what I could not show | Saving per film |
 |---|---|---|---|
-| 1 | Stop hunting by hand; use the code finder | 4,651 hand hunts against 143 uses of the finder (3%). Today only a reminder appears after each step, and the reminders cost too (about 5 points over the four films). | 2–4 |
-| 2 | Run routine work on Sonnet, as the rulebook already says | Vetoed had 1 Sonnet chat in 19, yet it re-rendered the animatic three times, ran the final, and did the logs. Coplifting had 9 of 30. | 3–5 |
-| 3 | Cut the start-up reading back to about 30,000 | It is 12% of cost and did not shrink after the trim. Find what was added. | 1.5–2.5 |
-| 4 | Hand over before 140 steps, never past 150 | 23 chats ran over and carry 38% of the cost. | 1–2 |
-| 5 | Never leave a chat idle over an hour | About 1 point per film is lost to re-reading after gaps. The rule exists; make the tool end the chat with the handover first. | about 1 |
-| 6 | Stop faults reaching the animatic | The fixes from the Vetoed lessons (props at life size, vanishing-things check, the 4-frame engine fix, the approved-parts catalogue) are the first of these. Their saving can only be measured on the next film. | unknown yet; this is the lever that gets below 20% |
+| 1 | Use the code finder instead of hand hunting | I counted 4,651 hand hunts against 143 finder uses. But the finder only reaches the shared tool code. About half the hunts were over notes, guides and other files (2,037 of 3,914 I could sort), which it cannot answer. | 1–2, unproven |
+| 2 | Routine work on Sonnet, as the rulebook says | Sonnet looks half the price per step, but its chats were also shorter and simpler. R16 measured routine Sonnet chats at 2.7% of a film. I don't know how many Opus steps were really routine. | 0.5–2, unproven |
+| 3 | Shorter chats (about 75–100 steps) | R16 worked out about 75 steps is cheapest, but did not prove it. 23 of 80 chats ran over 140 steps. | 1–2, unproven |
+| 4 | Never leave a chat idle over an hour | About 1 point per film is lost, but the gaps depend on when you answer. | up to 1 |
+| 5 | Stop faults reaching the animatic | The Vetoed lessons fixes (props at life size, vanishing-things check, 4-frame fix, approved-parts catalogue) can only be measured on the next film. | unknown; the only lever big enough |
 
-Total of 1 to 5: about **9–14 points**, so an average film of about 36% would land near **24–26%**.
+**Withdrawn:** cutting the start-up reading. R16 already cut it from about 95,000 to about 55,000, and 94% of what is left belongs to the app and account, not to us. My claim that it "did not fall after the trim" was wrong.
+
+Total of 1–4: about **3–7 points**, so an average film lands near **29–33%**, not 24–26%.
 
 # 5. Honest limits
 
-- Reaching 15–20% **is not guaranteed** by the above. Levers 1–5 alone stop at about 24%. The last 5 points have to come from fewer redraws (lever 6) and from reusing finished parts.
-- The planned numbers are also too high for two films; plans of 22–27% cannot meet a 15–20% aim.
-- Stage marks and note counts are missing on most chats, so I cannot say how much each round cost. The note table added on 18 December starts to fix this.
-- A film's cost here is the ledger's figure. Where the app's own figure was not imported, it is an estimate.
+- Levers 1–4 will not reach 15–20%. R16 estimated that token savings leave a gap of about 24 points. Only lever 5 (fewer redraws) and reusing finished parts could close it, and neither is proven.
+- Plans of 22–27% cannot meet a 15–20% aim, and a plan of 20% or less needs the kit to cover more of the film first.
+- Stage marks and note counts are missing on most chats. The "82–88% after the storyboard" figure assumes the ledger's "spent at its end" is the running total. I did not verify that.
+- Vetoed's figures are estimates, so its cost may be lower than shown.
 
-# 6. Decisions needed
+# 6. Decisions needed (revised)
 
-1. Y or N: the tools refuse a plain hand search of the shared tool code and give the finder's answer instead (lever 1).
-2. Y or N: animatic re-renders, final render, saving and logs always start as their own Sonnet chat, and the handover refuses to carry them on in Opus (lever 2).
-3. Y or N: open a tool job to find why the start-up reading did not fall, and cut it to about 30,000 (lever 3).
-4. Y or N: set the next film's plan at 20% or below, with the later stages planned at what they really cost.
+1. Y or N: test the finder on the next film before forcing it. Count how many searches it saves, then decide on refusing hand searches.
+2. Y or N: tag each stage's chat as routine or building in the ledger, so the next audit can show how much could have run on Sonnet.
+3. Y or N: plan the next film's cost honestly at 25–30% and aim for 20%, with later stages planned at what they really cost.
 
 # This audit's own cost
 
