@@ -990,12 +990,19 @@ def install_turned():
     if 'kit_house' in V.TURNED_HEADS:
         return
 
+    def _cut_covers_ears(cut):                  # (Dumbsday, Yelena) a solid cut down over the ears hides them
+        if not cut:
+            return False
+        import hair3d
+        return hair3d.covers_ears(cut)
+
     def head_view(img, p, sp, t, view, hx=0.0, hy=-150.0):
         kh = sp.get('kit_house')
         if kh and view in TH.YAW:
             key = _turn_person(sp)
             with PP._Big():
-                return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')) or bool(kh.get('balaclava'))),
+                return TH.draw(img, p, dict(sp, who=key, ears_hidden=(kh['hair'] in ('braids', 'long') and not kh.get('ears')) or bool(kh.get('balaclava'))
+                               or (not kh.get('ears') and _cut_covers_ears(kh.get('cut')))),
                                t, view, hx, PP._lift(hy) - kh.get('neck_up', 0.0) * 172.0)   # note 20, as the front
         return V.NOT_MINE
     V.TURNED_HEADS['kit_house'] = head_view     # one list of turned heads in views.py, newest tried first

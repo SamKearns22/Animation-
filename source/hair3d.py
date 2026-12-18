@@ -230,6 +230,11 @@ class Solid:
             #                                                  the locks' tips reach lower: over the temples, the
             edge = edge + tufts[1] * _locks(sg * psi, tufts[2]) * side   # ears, less at the nape (tidy); the forehead's
             #                                                  edge is the wave's own, rolled: never ragged
+        chop = cut.get('chop')
+        if chop:                                             # (Dumbsday, Yelena) a choppy cut: big uneven locks at the
+            jag, n_l, seed = chop                            # ends, longer and fewer than tufts' (sides and back)
+            side = np.clip((np.abs(psi) - 40) / 15, 0, 1) * (1 - 0.7 * np.clip((np.abs(psi) - 110) / 40, 0, 1))
+            edge = edge + jag * (_locks(sg * psi, seed, n_l) - 0.2) * side   # (the back tidier: there they dripped)
         self.vs = vs = np.arange(v_top, float(edge.max()) + 1e-9, STEP_V)
         X, Z = np.zeros((len(vs), len(psi))), np.zeros((len(vs), len(psi)))
         for i, v in enumerate(vs):
@@ -305,6 +310,7 @@ class Solid:
         self.on_top = on_top
         self.n = n                                          # (the skull's outward way: the flat light and dark areas)
         self.t, self.edge = t, edge
+        self.V, self.v_top = V, v_top
         self.X, self.Z, self.z0, self.w = X, Z, z0, w
         self.extra, self.extra_paths, self.extra_kinds = np.zeros((0, 3)), [], []
         if cut.get('tail'):
@@ -948,6 +954,8 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
     img.paste(Image.new('RGBA', img.size, tuple(hc) + (255,)), (0, 0), fill)
     if cut.get('tones'):
         _tones(img, base, f, S, x0, y0, fill, tuple(hc), cut['tones'])
+    if cut.get('roots'):
+        _roots(img, base, f, S, fill, tuple(hc), cut['roots'])
     if strands:
         _strands(img, base, f, S, hz, fill, x0, y0, tuple(hc))
     if cut.get('curls'):
@@ -1036,6 +1044,38 @@ def _tones(img, base, f, S, x0, y0, fill, hc, tones):
         m = (cv2.GaussianBlur(m, (0, 0), r) > 127).astype(np.uint8) * 255
         col = tuple(int(min(255, c * k)) for c in hc) + (255,)
         img.paste(Image.new('RGBA', img.size, col), (0, 0), Image.fromarray(m))
+
+
+def _roots(img, base, f, S, fill, hc, roots):
+    """Darker roots (Dumbsday, Yelena's bleached hair): `roots` (colour, depth, part_w): one flat darker area where the
+    hair leaves the skull, over the crown down to `depth` (face heights from the top) and along the side parting
+    (its half width part_w), its lower edge uneven (it grows out); read off the solid, so it turns with the head."""
+    from PIL import Image
+    col, depth, pw = roots
+    sg = -1.0 if S.cut.get('mirrored') else 1.0
+    q = 1 - np.clip((S.V - S.v_top) / depth, 0, 1)
+    q = q * (1 + 0.6 * _lumps(sg * np.broadcast_to(S.psi[None, :], S.V.shape), S.V, 5, sdeg=14.0, sv=0.05))
+    if 'part' in S.cut and pw:
+        xp = S.cut['part'][0]
+        q = np.maximum(q, np.exp(-((S.X - xp) / pw) ** 2) * np.clip(S.w * 3.0, 0, 1))
+    P = S.outer[S.inside]
+    val = q[S.inside]
+    gx, gy, Z = _screen(base.cam, f, P)
+    W, H = img.size
+    ix, iy = np.round(gx).astype(int), np.round(gy).astype(int)
+    ok = (ix >= 0) & (ix < W) & (iy >= 0) & (iy < H)
+    order = np.argsort(Z[ok])
+    vmap = np.full((H, W), np.nan, np.float32)
+    vmap[iy[ok][order], ix[ok][order]] = val[ok][order]
+    _, sc = _box(img.size, base.cam, f)
+    r = max(2, int(round(sc * 0.008)))
+    known = np.isfinite(vmap)
+    wgt = cv2.GaussianBlur(known.astype(np.float32), (0, 0), 3 * r)
+    sm = cv2.GaussianBlur(np.where(known, vmap, 0).astype(np.float32), (0, 0), 3 * r) / np.maximum(wgt, 1e-3)
+    inside = np.asarray(fill) > 0
+    m = ((sm > 0.5) & inside & (wgt > 0.05)).astype(np.uint8) * 255
+    m = (cv2.GaussianBlur(m, (0, 0), r) > 127).astype(np.uint8) * 255
+    img.paste(Image.new('RGBA', img.size, tuple(col) + (255,)), (0, 0), Image.fromarray(m))
 
 
 def _light_in_head(f, Lw):
@@ -1148,6 +1188,18 @@ def faults(sp, yaws=CHECK_YAWS):
 # films whose people were drawn before rule 97 (3 Dec): they keep their hair as it was passed
 BEFORE_SOLID_HAIR = ('blessed', 'brexit-is-done', 'disgraced', 'dwpd', 'facetool', 'grand-theft-autism', 'milburn',
                      'patriots5', 'protest-tiers')
+
+
+def covers_ears(cut, below=0.5):
+    """(Dumbsday likeness chat 6, Yelena's turned heads drew her ears on top of her hair) True when the solid cut
+    comes down over the ears on both sides (its edge at the ears lower than `below`, face heights): the turned head
+    then draws no ears, as for long hair."""
+    c = CUTS.get(cut) if isinstance(cut, str) else cut
+    if not c:
+        return False
+    return all(float(_table(c['edge'], np.array([p], float))[0]) +
+               (float(_signed(c['edge_side'], np.array([p], float))[0]) if 'edge_side' in c else 0.0) >= below
+               for p in (-90.0, 90.0))
 
 
 def flat_hair(film, people_=None):
@@ -1292,15 +1344,25 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
 # Yelena Belova (Sam, 18 Dec: "Florence Pugh's character should be here over, say, Beast"): platinum, darker at the
 # roots, a choppy cut just above the shoulders, parted well to one side, a fringe swept across the forehead from the
 # parting (Thunderbolts* stills, references/dumbsday/character-yelena-*); from Steve's flat cut, longer and choppier.
-# differs: A the fringe across the forehead, B swept back off the face, C longer to the shoulders
-for k, (fr, ln) in {'a': (0.16, 0.0), 'b': (0.0, 0.0), 'c': (0.12, 0.08)}.items():
-    CUTS['dd_yelena_' + k] = _cut('swept_back', lean=-0.05, top=_flat(0.03),
-                                  low=[(0, 0.03), (40, 0.05), (70, 0.075), (100, 0.08), (140, 0.07), (180, 0.06)],
-                                  edge=[(d, v + (ln if d >= 60 else 0.0)) for d, v in _E_LONG],
-                                  edge_side=[(-60, 0.0), (-20, 0.0), (0, fr * 0.5), (20, fr), (40, fr * 0.6), (60, 0.0),
+# Likeness chat 6 (the first cut read as a smooth helmet ending at the jaw): the hair now lies close on the crown and
+# flares out to its ends (thickest low at the sides), the ends cut choppy in big uneven locks ('chop'), the roots a
+# darker honey ('roots'), the parting well to her right and the fringe a diagonal sweep from it across the forehead
+# to the far temple. differs (the stills disagree): A the fringe down to the far brow, B the fringe lifted off the
+# brow (more forehead), C messier (bigger uneven locks, more loose ends)
+_Y_EDGE = [(0, -0.09), (22, -0.08), (34, -0.02), (44, 0.06), (52, 0.16), (60, 0.34), (68, 0.56), (76, 0.66), (88, 0.7),
+           (102, 0.72), (118, 0.74), (145, 0.76), (180, 0.78)]
+for k, (fr, ln, jag) in {'a': (0.25, 0.0, 0.26), 'b': (0.16, 0.0, 0.26), 'c': (0.23, 0.05, 0.36)}.items():
+    CUTS['dd_yelena_' + k] = _cut('swept_back', lean=-0.06, top=_flat(0.035),
+                                  low=[(0, 0.04), (40, 0.07), (70, 0.12), (100, 0.13), (140, 0.11), (180, 0.09)],
+                                  edge=[(d, v + (ln if d >= 60 else 0.0)) for d, v in _Y_EDGE],
+                                  edge_side=[(-70, 0.0), (-40, -0.03), (-24, -0.04), (-12, fr * 0.15), (0, fr * 0.5),
+                                             (12, fr * 0.8), (26, fr), (40, fr * 0.85), (55, fr * 0.35), (70, 0.0),
                                              (180, 0.0)],
-                                  part=(-0.12, 0.012, 0.03), sweep=0.4, tufts=(0.5, 0.04, 9), loose=(10, 0.05, 9),
-                                  smooth=170, ramp=0.03, fall=1.5)
+                                  part=(-0.13, 0.03, 0.025), sweep=0.6, tufts=(0.45, 0.07, 9), loose=(22, 0.07, 9),
+                                  chop=(jag, 44, 4), roots=((158, 132, 96), 0.06, 0.05),
+                                  bumps=[(18, -0.02, 0.3 * fr, 26, 0.09), (-40, 0.0, 0.03, 20, 0.1)],
+                                  smooth=420, ramp=0.03, fall=1.2)
+CUTS['dd_yelena_c'].update(tufts=(0.8, 0.1, 9), loose=(40, 0.1, 9))   # C: messier, more loose ends
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),

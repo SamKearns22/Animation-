@@ -734,6 +734,9 @@ def sleeved_arm(p, j2, side, sp, shape=None):
               **({'w': sp['arm_w'], 'bulge': sp.get('arm_bulge', 0.0)} if 'arm_w' in sp else {}))
     if sp.get('bangles') and not PROBE:
         bangles(p, el, wr, sp.get('arm_w', 30), side)
+    if sp.get('kit_extras') and not PROBE:     # a look's arm pieces (Dumbsday: Thor's bracers, Shang-Chi's rings)
+        import people as _PE
+        _PE.arm_pieces(p, sh, el, wr, sp.get('arm_w', 30), side, sp)
     if shape != 'none' and not far:
         hand(p, j2, side, sp, shape)
 

@@ -1,0 +1,79 @@
+== critique, round 1 pass 1 (2026-12-18): 7 fault(s), 4 can't tell
+-- look.md --
+1: "Steve Rogers 0", "Steve Rogers 45": bearded man, black tee, brown trousers, standing front and angled.
+2: "Thor 0", "Thor 45": bearded man, dark armour, red cape, front and angled views.
+3: "Cyclops 0", "Cyclops 45": man, red visor, navy suit, yellow straps, front and angled.
+4: "Reed Richards 0", "Reed Richards 45": mustached man, white top, blue collar, teal trousers, two views.
+5: "Sam Wilson 0", "Sam Wilson 45": goateed man, navy top, white star, red-white stripes, two views.
+6: "Gambit 0", "Gambit 45": young man, long brown coat, maroon shirt, two views.
+7: "Shang-Chi 0", "Shang-Chi 45": young man, black and red jacket, gold cuffs, black trousers, two views.
+8: "Mystique 0", "Mystique 45": blue-skinned figure, orange hair, cream long dress, blue collar, two views.
+9: "Nightcrawler 0", "Nightcrawler 45": blue figure, grey hair, dark top, maroon trousers, two views.
+10: "Yelena Belova 0", "Yelena Belova 45", "(head: being built)": headless olive-green outfit, straps, two views.
+-- result.md --
+## Faults
+FAULT P4 A2 P2 [8]: Mystique hair - flat orange cap like a hard hat; reference is a red-crimson bob with length and sweep.
+FAULT P4 [6]: Gambit - bowl-cut brown fringe, no dark headband; reference has dark swept hair and a band.
+FAULT P4 [9]: Nightcrawler - smooth grey hair, old-man look; reference has dark curly hair.
+FAULT P4 [4]: Reed Richards - flat dark hair; reference is swept up. Blue roll-neck from the brief is not readable.
+FAULT P4 [1, 2]: Steve Rogers and Thor - hair too short or flat and the wrong tone; references are swept back (Steve longer, Thor short at the sides and lighter on top).
+FAULT P11 [5, 8]: chin sits straight on the collar or yoke, no neck.
+FAULT A2 [10]: chest rig reads, but belt pouches are not readable; the head is a text label standing in for the head (allowed by brief).
+CAN'T TELL P11 [1, 2, 6]: a full-size head and neck crop would show whether a neck exists.
+CAN'T TELL P14 [1-9]: Thor 0 eyes look like closed lines; full-size face crops would show whether the pupils and shine stay inside the eyes.
+CAN'T TELL A2 [3]: the yellow belt from the brief is not clearly visible; a full-size crop of the waist would show it.
+CAN'T TELL P5 [2]: bare arms leave the armour at the shoulder; a full-size shoulder crop would show a clean join.
+
+## Checked
+1-10
+
+## Cold look
+I named correctly: every costume's main colours, the beards, the visor, the red cape, the blue skin, and the labels. I missed: belts (Steve, Cyclops), the X on the harness (I wrote "straps"), Sam's red shoulders, Reed's roll-neck, Mystique's belt and pouch, and Yelena's pouches. I said "headless" for panel 10, which the brief allows. Mystique's hair I called "orange hair" but it reads as a hard hat. I also could not tell Steve from Thor except by the cape.
+
+## Not on the list
+All faces share one template, so the people look alike and unlike their references. Suggested line: each face shows the reference's age, jaw and expression, not just the hair and beard.
+Hand and skin colour differ from the sleeve on some panels (blue balls, pink balls). Suggested line: hand colour matches the character's skin in every panel.
+Label text stands where the head should be in panel 10. Suggested line: no placeholder text on a sheet that goes to the director.
+Hair colour and style differ from the references. Suggested line: hair colour and shape match the reference to the eye at phone size.
+
+== critique, round 1 pass 2 (2026-12-18): 9 fault(s), 4 can't tell
+-- look.md --
+1: Bearded man, black tee, brown trousers, front and side views; labels "Steve Rogers 0", "Steve Rogers 45".
+2: Bearded man, dark armor, red cape; labels "Thor 0", "Thor 45".
+3: Man, red visor, navy suit, yellow straps; labels "Cyclops 0", "Cyclops 45".
+4: Mustached man, white jacket, blue collar, teal trousers; labels "Reed Richards 0", "Reed Richards 45".
+5: Man, goatee, star and striped shirt, navy; labels "Sam Wilson 0", "Sam Wilson 45".
+6: Young man, brown long coat, maroon shirt; labels "Gambit 0", "Gambit 45".
+7: Man, black hair, dark red jacket, gold trim; labels "Shang-Chi 0", "Shang-Chi 45".
+8: Blue-skinned figure, orange hair, cream robe, belt; labels "Mystique 0", "Mystique 45".
+9: Blue-faced figure, grey hair, dark top, maroon trousers; labels "Nightcrawler 0", "Nightcrawler 45".
+10: Headless olive-green outfit; text "(head: being built)", labels "Yelena Belova 0", "Yelena Belova 45".
+-- result.md --
+## Faults
+FAULT P4 P8 [9]: Nightcrawler - grey straight hair; reference is dark, curly, swept up.
+FAULT P4 [8]: Mystique - hair is a hard orange cap like a helmet; reference is a red-magenta swept bob.
+FAULT P4 [6]: Gambit - fringe hangs over the eyes, no headband; reference has a band and spiky hair.
+FAULT P4 [2]: Thor - hair is a flat brown slab, not short swept-up dark hair; beard too light.
+FAULT P11 [1, 5, 6, 8, 9]: head sits straight on the shoulders, almost no neck, heads small for wide shoulders.
+FAULT P5 [1, 2, 5, 10]: shoulders are square boxes; the arm starts as a step below the corner, worst at three-quarter.
+FAULT A1 A2 [5]: striped panel is a hard rectangle with a belt under it; reads as a held shield or apron.
+FAULT P13 [4]: Reed Richards - pale-blue side strip and collar do not carry onto the sleeves; blue roll-neck is a small blob.
+FAULT A2 [10]: Yelena - bare pink ball hands; references show dark gloves and forearm guards.
+CAN'T TELL A1 P2 [10]: no head, so no feeling or gaze; the finished head would show it.
+CAN'T TELL P4 P11 P14 P15 [10]: no head, so face, neck, eyes and profile eye cannot be checked.
+CAN'T TELL P14 P15 [1-9]: eyes are a few pixels; a full-size face crop, front and side, would show them.
+CAN'T TELL P6 [5, 6, 9]: hands hidden or tiny at front view; a full-size hand crop would show them.
+
+## Checked
+1-10
+
+## Cold look
+look.md named every costume piece. Missed: Mystique's hair reads as a hard hat, Sam's stripes read as a held shield, Gambit's eyes hidden, Nightcrawler's hair colour wrong, Yelena's bare hands.
+
+## Not on the list
+1. Placeholder text "(head: being built)" shows on a delivered sheet; suggested line: no placeholder text or headless figure on a delivered sheet.
+2. Faces too small to judge at phone size; suggested line: each face phone-readable on the sheet.
+3. Colours differ from the references on every panel; suggested line: skin and hair colours match references within a stated tolerance.
+
+critique, pass 2: faults fixed as one list: costumes: Sam Wilson's stripes now run side to side of the body; left open: ['9 P4 P8: Nightcrawler - grey straight hair; reference is dark, curly, swept up.', '8 P4: Mystique - hair is a hard orange cap like a helmet; reference is a red-magenta swept bob.', '6 P4: Gambit - fringe hangs over the eyes, no headband; reference has a band and spiky hair.', '2 P4: Thor - hair is a flat brown slab, not short swept-up dark hair; beard too light.', '1,5-6,8-9 P11: head sits straight on the shoulders, almost no neck, heads small for wide shoulders.', '4 P13: Reed Richards - pale-blue side strip and collar do not carry onto the sleeves; blue roll-neck is a small blob.']
+
