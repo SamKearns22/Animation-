@@ -42,6 +42,28 @@ I have not estimated savings in points, because I can't support them yet. Each i
 
 **Not recommended yet:** token savings (the code finder, more Sonnet, shorter chats). My earlier numbers for these were wrong or unproven, and an earlier job (R16, 29 November) measured about 10% for the start-up floor cut, which was already made. I would revisit them only after the rounds are understood.
 
+# What the notes show, and how to build better solutions to them
+
+I read the notes tables that exist: Huangderful (34 notes) and Vetoed (16). Coplifting and dwpd have no such table, so I could not sort their notes.
+
+- **About half are Sam's own choices** (13 of 34 and 9 of 16). Rounds caused by choices are the work, not waste. The rest are mistakes (8 and 7), plus 13 Huangderful notes never sorted.
+- **The picture check (critique) saw none of the 15 mistakes** before Sam did.
+- **Why Vetoed's 7 mistakes got through** (each is recorded with the tool that should have caught it):
+  - *The check existed but was not run on the finished film:* the chair jump and the freak-out pictures at 15–16 s. The finder for these only ran on parts. It now runs on every finished video (fix 1, 18 Dec).
+  - *The check could not see:* the axe was never recorded, so it passed through his body; the bottle's grip was lost; nothing watched for the bottle vanishing. Fixed after the fact (fix 10, rule 105).
+  - *A warning was passed over:* the size check flagged the pistol, and a chat answered "chosen" without Sam's words. The bottle sheet was looked at and passed.
+
+**A gap I verified in the tools.** After seven rounds on Coplifting's bakes (7 Dec), Sam said Y to rule 100: every new prop is drawn from its own photo and looked at alone before any picture goes out. The rule triggers only for pieces in the places kit. Vetoed's bottle, axe and matchbox are drawn in the film's own prop file, which never calls it, so the rule never applied. Vetoed's notes on the flat bottle and the oversized pistol are the failure it was written to prevent.
+
+**Repeats come from fixing the one path that was looked at.** Huangderful's hand note (61) repeated note 27: the first fix put the hand at the shoulder joint, not the drawn outline. Coplifting's ear note on 14 Dec came back because the 11 Dec fix touched a different drawing path from the one that lost the ear.
+
+**Four ways to build solutions more intelligently.** Each rests on the evidence above. None is built yet.
+
+1. **Attach a guard to the thing, not to the place it is drawn.** The film's plan already lists every NEW prop. The prop sheet should be required for each of those, wherever its code lives. I have not yet checked that every film's plan table can be read by the tool.
+2. **Before fixing a note, list every path that draws the thing, and test all of them.** This would have caught the hand and ear repeats.
+3. **Sort each note when it arrives**, as a mistake or a choice, with the tool that should have caught it and why it did not (not run, could not see, or passed over). The table does this since 18 Dec; Huangderful's 13 unsorted notes and Coplifting's missing table show the gap.
+4. **Run checks on the finished clip as it is sent, not on parts.** Done for the pop finder.
+
 # What I got wrong in the earlier versions
 
 - I priced savings in points before checking them. None held up.
