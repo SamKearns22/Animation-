@@ -1,0 +1,5 @@
+# Sam's messages, chat cse_01U3pKQz1imyi8EDHnZ7c8DS (handover.py log)
+
+### 2026-12-18T10:59:01
+Produce a full cost audit of our last four productions. Analyse what can be done to bring us closer to our target of 15-20%.
+
