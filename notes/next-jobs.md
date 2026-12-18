@@ -51,6 +51,16 @@ Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .cl
 - Limits (said to Sam): the words check proves Sam said them, not what they mean; a prop drawn with no row at all is
   not found; a plain "1x" is trusted when the row names no code setting.
 
+## Prop drawn with no plan row (Sam's Y to PRICE only, 18 Dec; not built, waits on Sam's Y to build)
+- Tried (read-only, 13 Vetoed frames): every person's held props pass through views._person's j['props']; a wrap
+  there found all six of Vetoed's props by their drawing functions (held_paper, prepper_cast.glock, trump_axe,
+  bottle_prop, box_prop, match_prop), the pistol included. Places-kit pieces are already listed (propsheet.uses).
+- Would build: sample the film's frames, list held-prop functions + places-kit kinds, advise on any with no plan row
+  (rule 93). Misses: things never held that a film draws itself (DWP'd's monitor, keyboard, phone, bin; Huang-derful's
+  cash on the furniture); those still rely on the plan row.
+- Price: one tool chat, about 1.5-2% of a week (like r19-true-sizes $5.70, plan-gate $6.17; week = $366); per new
+  film nothing extra unless it finds a missing row (one line to add). Removed: nothing.
+
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
 - DONE 17 Dec (in the kit, guides/acting-set.md "Uncanny guards"): head shake pupils ride with the face (no
