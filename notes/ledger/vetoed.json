@@ -15098,79 +15098,79 @@
    "notes": 0,
    "repeats": [],
    "model": "opus",
-   "cost": 1.89,
+   "cost": 2.16,
    "src": "estimate",
    "sid": "session_01GznaAVFtKYCQejDS85dEJR",
-   "steps": 100,
-   "hist_k": 208,
+   "steps": 117,
+   "hist_k": 222,
    "kinds": {
-    "film-file search": 2.1,
-    "tool search": 21.0,
+    "film-file search": 1.9,
+    "tool search": 21.9,
     "page.py": 0.7,
     "renders": 0.3,
     "pictures": 1.9,
     "running checks and tools": 0.1,
     "small shell commands (listing, moving, copying)": 0.9,
     "reading chat records": 2.1,
-    "app tools (chats, files sent)": 0.6,
-    "edit results": 1.8,
-    "git and saving": 0.1,
-    "memory lapses (re-paying for the whole chat after a gap)": 21.9,
-    "Claude's words (thinking and writing)": 21.3,
-    "start-up reading": 19.1,
-    "messages and reminders": 6.1
+    "app tools (chats, files sent)": 1.2,
+    "edit results": 1.6,
+    "Claude's words (thinking and writing)": 23.3,
+    "memory lapses (re-paying for the whole chat after a gap)": 19.1,
+    "start-up reading": 18.6,
+    "messages and reminders": 6.5
    },
    "calls": {
     "film-file search": 9,
-    "tool search": 70,
+    "tool search": 79,
     "whole-file .py read": 0,
     "page.py": 4,
     "routine": 0,
     "renders": 2,
     "pictures": 5,
-    "other": 11
+    "other": 15
    },
    "split": {
-    "usd": 6.9291,
-    "total": 6.9291,
+    "usd": 7.9019,
+    "total": 7.9019,
     "floor_k": 56,
     "blocks": {
-     "new writes": 41.5,
-     "carried history": 23.0,
-     "start-up floor": 20.8,
-     "Claude's words": 14.8
+     "new writes": 37.7,
+     "carried history": 26.3,
+     "start-up floor": 20.4,
+     "Claude's words": 15.6
     },
     "origins": {
-     "cache re-write": 23.9,
-     "Claude's words": 23.2,
-     "start-up floor": 20.8,
-     "result: tool search": 19.0,
-     "messages and reminders": 6.7,
-     "result: pictures": 3.2,
-     "result: other": 2.2,
+     "Claude's words": 25.6,
+     "cache re-write": 21.0,
+     "start-up floor": 20.4,
+     "result: tool search": 19.4,
+     "messages and reminders": 7.1,
+     "result: pictures": 3.3,
+     "result: other": 2.3,
      "result: film-file search": 0.6,
      "Claude's edits": 0.3,
      "result: page.py": 0.2
     },
     "named": {
-     "memory lapses (re-paying for the whole chat)": 23.9,
-     "start-up reading (rules, tools, first files)": 20.8,
+     "memory lapses (re-paying for the whole chat)": 21.0,
+     "start-up reading (rules, tools, first files)": 20.4,
      "thinking": 11.4,
-     "reading notes": 9.8,
-     "commands": 7.2,
-     "our hooks (start-up, checks after each step)": 6.5,
-     "small shell commands (listing, moving, copying)": 3.8,
-     "looking at pictures": 3.2,
+     "reading notes": 9.7,
+     "commands": 7.4,
+     "our hooks (start-up, checks after each step)": 6.9,
+     "small shell commands (listing, moving, copying)": 4.0,
+     "looking at pictures": 3.3,
+     "writing notes": 2.4,
+     "messages to Sam": 2.2,
      "reading kit code": 2.1,
-     "writing code": 1.9,
-     "reading chat records": 1.6,
-     "messages to Sam": 1.6,
+     "writing code": 1.7,
+     "reading chat records": 1.7,
      "git and saving": 1.6,
-     "writing notes": 1.5,
-     "reading guides": 1.4,
+     "reading guides": 1.5,
+     "helper and chat prompts": 0.8,
      "start-up and handover tools": 0.5,
-     "running checks and tools": 0.4,
-     "app tools (chats, files sent)": 0.4,
+     "app tools (chats, files sent)": 0.5,
+     "running checks and tools": 0.5,
      "renders": 0.3,
      "the app's notices and reminders": 0.1,
      "background-job notices": 0.1
@@ -15185,55 +15185,55 @@
      [
       "notes/ledger/vetoed.md",
       3.1,
-      0.0739
+      0.0833
      ],
      [
       "notes/vetoed-handover-final.md",
       2.5,
-      0.0624
+      0.0702
      ],
      [
       "notes/vetoed.md",
       2.5,
-      0.0624
+      0.0702
      ],
      [
       "notes/learn/vetoed-props/handover.md",
       1.9,
-      0.0399
+      0.0456
      ],
      [
       "notes/process-breakdown.md",
       1.7,
-      0.0398
+      0.0451
      ],
      [
       "guides/job-packs.md",
       1.4,
-      0.0349
+      0.0392
      ],
      [
       "source/kitfilm.py",
       1.1,
-      0.0275
+      0.0309
      ],
      [
       "source/stepcost.py",
       0.6,
-      0.0139
+      0.0157
      ],
      [
       "notes/next-chat-prompt.md",
       0.3,
-      0.007
+      0.0078
      ],
      [
       "notes/logs/vetoed-show.log",
       0.2,
-      0.004
+      0.0046
      ]
     ],
-    "base_pct": 14.4
+    "base_pct": 14.8
    },
    "search": {
     "show": 4,
@@ -15244,9 +15244,9 @@
     },
     "other": {
      "shared:branches.py": 1,
-     "guides": 10,
-     "other": 18,
-     "film notes": 20,
+     "guides": 12,
+     "other": 21,
+     "film notes": 23,
      "shared:kitfilm.py": 3,
      "shared:ledger.py": 2,
      "shared:stepcost.py": 1,
@@ -15259,7 +15259,7 @@
      "shared:satire_template.py": 1,
      "shared:freeze.py": 3,
      "shared:finderwarn.py": 1,
-     "shared:handover.py": 2,
+     "shared:handover.py": 3,
      "shared:permanence.py": 1
     },
     "ticked": 0,
@@ -15975,6 +15975,87 @@
       "cd /home/user/Animation-; git add -A guides/kit-catalogue.md notes/vetoed.md; gi",
       "",
       272
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git status -sb | head -3; git log --oneline origin/cla",
+      "",
+      268
+     ],
+     [
+      102,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; for i in 1 2 3; do git push -q -u origin claude/quirky",
+      "",
+      540
+     ],
+     [
+      103,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; git push -q origin claude/quirky-bohr-ga6w4r 2>&1 | ta",
+      "",
+      76
+     ],
+     [
+      104,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "open the next chat\\|For the end of every chat",
+      "",
+      358
+     ],
+     [
+      105,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "cd /home/user/Animation-; git merge -q --no-edit FETCH_HEAD 2>/dev/null; git fet",
+      "",
+      1698
+     ],
+     [
+      106,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/vetoed-lessons.md. notes/vetoed-end-reds.md. n",
+      "cd /home/user/Animation-; cat > notes/vetoed-lessons-job.md <<'E' # Job: Vetoed'",
+      "",
+      11
+     ],
+     [
+      107,
+      "other",
+      "shared:handover.py",
+      "notes/vetoed-lessons.md source/handover.py",
+      "^Y: 1",
+      "",
+      278
+     ],
+     [
+      110,
+      "other",
+      "film notes",
+      "notes/vetoed-lessons-job.md notes/vetoed-lessons.md",
+      "pending",
+      "",
+      4
+     ],
+     [
+      112,
+      "other",
+      "film notes",
+      "notes/vetoed-end-reds.md",
+      "cd /home/user/Animation-; git fetch -q origin claude/create-claude-md-oe8z4g; gi",
+      "",
+      4417
      ]
     ]
    },
