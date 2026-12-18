@@ -191,6 +191,15 @@ galleries, gothic panelling: nothing in our kit has these); the Speaker's gown.
 - The Spectator (Steerpike), "Watch: Badenoch blasts Burnham's Ten-Year Plan"; Evening Standard via Yahoo, "'Gowth in
   every postcode'"; The Independent live blog via Yahoo; Express Gazette; Free Malaysia Today (AFP).
 
+## Sam's answers (18 Dec 2026)
+- Q1 (statement order or PMQs order): Sam asked "Explain". Explained: the set, people and moves serve both; the
+  choice only shapes a script (statement = long set speeches then one question each from every side; PMQs = six
+  short jabs from the Opposition leader, two from the Lib Dem leader, quick cuts between cameras 3 and 4). No answer
+  needed until a script; the build does not wait for it.
+- Q2 Y: confirm who sits beside Burnham (besides Healey) and beside Badenoch from named photos before drawing faces.
+- Q3 Y: learn long hair first (the solid long cut), costed on its own line, not in a film's.
+- Q4 Y: build the empty room in 3D, then the practice shot of the full room from high up (camera 2).
+
 ---
 
 ### For Claude (the build chat)
