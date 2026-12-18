@@ -130,3 +130,35 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 3. Phone size, then full size, before sending; one sheet with ALL the new references per hero beside its heads.
 - Still open with Sam: question 2 (practise Beast's fur, Mystique's scales, Nightcrawler's markings first: my pick 1)
   and question 3 (the walking-move fix as a separate job, Y).
+
+## Likeness chat 3 (18 Dec): the broader references (step 1 DONE); heads not yet redrawn
+- Sam's words carried (relayed 18 Dec): "None other are good enough to be used." (only Sam Wilson and Cyclops A pass);
+  "If you truly get stuck and can't find any, then come and ask me specifically for which characters you need.";
+  "I'm not convinced that you need an entire practice chat in order to get Nightcrawler Mystique correct." (so: their
+  scales, markings, pointed ears and yellow eyes are built in the heads chat, no practice chat); on the walking fix:
+  "I don't know what the walking faults are," "sure, you can fix those as well." and "If there's any other work that
+  can be done while we're waiting for the pictures to come through in t[he meantime, do it]" (the walking-move fix is
+  a Y: a separate job, after the heads).
+- **Done:** 5+ in-film face pictures per hero from 4+ sources (Nightcrawler: only 3, Sam asked), duplicates of one
+  artwork removed, older films' looks left out. Files `references/dumbsday/character-NAME-NN-WHERE.jpg`; what they
+  agree on, hero by hero, at the end of `references/dumbsday/character-looks.txt`. Sheet sent to Sam:
+  `animations/dumbsday-references-v2.jpg`.
+- **Tool:** `source/dumbsday_hairfit.py` fits a hero's solid haircut to these pictures (hairfit's gaps + a small
+  search). Learned: the beard is hair-coloured and was counted as hair (now drawn green while measuring); crops that
+  cut through the top of the hair read it low (use pictures with headroom for the top); the long cut drawn at 45
+  degrees reads as only 11-15.
+- **Steve's first fit (not kept in hair3d yet):** the pictures say his hair LIES FLAT on top and falls to the jaw and
+  over the collar; the old cut stands too tall. The search moved top_k 0.48, low_k 1.18, side_dv 0.12, back_dv 0.1,
+  line_dv 0.04 (score 0.63 to 0.52) but the top barely dropped: the drawn skull itself sits above the pictures' hair
+  top on the uncut concept art. Next chat: check whether the cartoon's cranium is too tall for Evans (face tool head
+  height) before more search.
+- Beast in `character-beast-still01.jpg` is doubtful (may be Nightcrawler's glowing eyes): do not fit to it.
+
+## Next chat (heads), in order
+1. Haircuts fitted per hero with `dumbsday_hairfit.py` (pictures with headroom; front plus both three-quarters), new
+   cuts written into hair3d's Dumbsday section; A, B, C differ in what the pictures disagree on (character-looks.txt
+   "differs:").
+2. Mystique: scale patches as dark raised mottling on the face frame (so they turn), the tiara V, no brows, yellow
+   eyes. Nightcrawler: markings, pointed ears, yellow eyes, curly white hair. Beast: the fur head (mane, sideburn
+   flare, brow ridge, fangs) if it fits the budget; otherwise say plainly what is missing.
+3. Phone size, then full size; one sheet: references beside heads A, B, C per hero; Sam picks.
