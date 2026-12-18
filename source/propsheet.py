@@ -16,13 +16,17 @@ The send guard (humancheck.sendgate) advises (rule 93) on a picture of a film wh
 Wider reach (Sam's Y, 18 Dec): every "NEW prop" row of the film's plan (notes/FILM.md), wherever it is drawn; the
 row names its drawing functions ("NEW prop, drawn in MODULE.function, ..."), and its sheet is the prop cut from the
 film's own frames (each drawn with it and without it). Its photo line, sheet and look are as above.
+Every prop's real size (Sam's Y, 18 Dec, Vetoed note 10, the pistol; NEW films: plans with the template's "real size;
+drawn at" column): every prop row, NEW or KNOWN, gives its real size and drawn size; another size than life needs
+Sam's own words in the row (found in his saved messages), and a KNOWN prop at another size is held like a new one.
 
     python3 source/propsheet.py status FILM            every new prop kind the film uses, and what it lacks
     python3 source/propsheet.py sheet FILM [NAME ...]  draw the sheets (all the film's new kinds when none named)
     python3 source/propsheet.py looked FILM NAME "what I saw, against the photo"
     python3 source/propsheet.py all FILM               the sheets of EVERY kind the film uses (old ones too: a look)
 
-Map: names, photos 44 | the refusal 97 | which cameras see it 114 | the sheet 171 | props named in the plan 315 | records, the gate 563 | main 642
+Map: names, photos 48 | the refusal 101 | which cameras see it 118 | the sheet 175 | props named in the plan 319 |
+every prop's real size 385 | records, the gate 703 | main 783
 """
 import hashlib
 import inspect
@@ -329,11 +333,14 @@ def _cells(line):
     return [c.strip() for c in line.strip().strip('|').split('|')]
 
 
-def plan_table(film):
-    """(header cells, [(thing, KNOWN-or-NEW cell)]) of the film's plan table; (None, []) if it has none."""
-    path = os.path.join(ROOT, 'notes', film + '.md')
+PLAN_AT = {}            # film: plan file, for the kit tests only (default notes/FILM.md)
+
+
+def _plan(film):
+    """(header cells, [row cells], KNOWN-or-NEW column, size column or None) of the film's plan table."""
+    path = PLAN_AT.get(film) or os.path.join(ROOT, 'notes', film + '.md')
     if not os.path.isfile(path):
-        return None, []
+        return None, [], None, None
     lines = open(path, encoding='utf-8').read().splitlines()
     for i, ln in enumerate(lines):
         if not ln.lstrip().startswith('|'):
@@ -342,18 +349,25 @@ def plan_table(film):
         col = next((k for k, c in enumerate(head) if _KN.search(c)), None)
         if col is None:
             continue
+        sz = next((k for k, c in enumerate(head) if _SZCOL.search(c)), None)
         rows = []
         for r in lines[i + 2:]:
             if not r.lstrip().startswith('|'):
                 break
-            rc = _cells(r)
-            rows.append((rc[0].strip('*').strip(), rc[col] if col < len(rc) else ''))
-        return head, rows
-    return None, []
+            rows.append(_cells(r))
+        return head, rows, col, sz
+    return None, [], None, None
+
+
+def plan_table(film):
+    """(header cells, [(thing, KNOWN-or-NEW cell)]) of the film's plan table; (None, []) if it has none."""
+    head, rows, col, _ = _plan(film)
+    return head, [(rc[0].strip('*').strip(), rc[col] if col < len(rc) else '') for rc in rows]
 
 
 def plan_props(film):
-    """{prop name: [drawing functions 'MODULE.function']} for each "NEW prop" row of the film's plan."""
+    """{prop name: [drawing functions 'MODULE.function']} for each "NEW prop" row of the film's plan, and (plans with
+    the size column) each "KNOWN prop" row drawn at another size than life: it is held like a new one."""
     key = ('plan', film)
     if key not in _CACHE:
         out = {}
@@ -361,8 +375,133 @@ def plan_props(film):
             if thing and _NEWPROP.match(cell):
                 m = _DRAWN.search(cell)
                 out[thing] = [q.strip() for q in re.split(r'[,;]', m.group(1)) if q.strip()] if m else []
+        for thing, d in plan_sizes(film).items():
+            if d['known'] and off_life(d):
+                out[thing] = d['drawers']
         _CACHE[key] = out
     return _CACHE[key]
+
+
+# ------------------------------------------------------------------------------------------- every prop's real size
+# Sam's Y (18 Dec, Vetoed note 10: "the pistol so absurd looking", props drawn 1.5-1.8x life size; the pistol was a
+# reused prop, prepper_cast.glock, so the NEW prop rows never saw it, and a chat answered the real-size check
+# "chosen" without his words). NEW films only: a plan table with the "real size; drawn at" column (the template's)
+# gives EVERY prop row, NEW or KNOWN, its real size (a sizes.SIZES kind) and the size it is drawn at: "N x" or the
+# code setting that sizes it (MODULE.NAME or MODULE.NAME['key'], read from the file, so the row follows the code).
+# Another size than life needs Sam's own words in the row (Sam: "..."), found in his saved messages (rule 7); a
+# KNOWN prop at another size also needs the photo line, sheet and look of a new one. Plans before the column: as before.
+LIFE = 0.05                      # within 5% of 1x is life size
+SAMLOG = os.path.join(ROOT, 'notes', 'ledger', 'sam')
+_SZCOL = re.compile(r'real size', re.I)
+_PROPCELL = re.compile(r'^\W*(NEW|KNOWN) prop\b')
+_KNOWNPROP = re.compile(r'^\W*KNOWN prop\b')
+_DOTTED = re.compile(r'\b([A-Za-z_]\w*\.[A-Za-z_]\w*)\b')
+_SAMSAID = re.compile(r'Sam\b[^:";]*:\s*["\u201c]([^"\u201d]+)["\u201d]')
+_TIMES = re.compile(r'^\s*(\d+(?:\.\d+)?)\s*x\b', re.I)
+_SETTING = re.compile(r'^\s*(\w+)\.(\w+)\s*(?:\[\s*[\'"]?(\w+)[\'"]?\s*\])?\s*$')
+
+
+def _setting(film, mod, name, key):
+    """The number a film's code sets, MODULE.NAME or MODULE.NAME['key'], read from its file (not run)."""
+    import ast
+    tree = ast.parse(open(_mod_file(film, mod), encoding='utf-8').read())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
+            v = node.value
+            if isinstance(v, ast.Call) and getattr(v.func, 'id', '') == 'dict':
+                val = {kw.arg: ast.literal_eval(kw.value) for kw in v.keywords}
+            else:
+                val = ast.literal_eval(v)
+            if key is not None:
+                val = val[key]
+            if not isinstance(val, (int, float)):
+                raise ValueError(f'{mod}.{name} is not a number')
+            return float(val)
+    raise ValueError(f'{mod}.{name} is not set in {mod}')
+
+
+def _norm(s):
+    return ' '.join(re.sub(r"[^a-z0-9']+", ' ', s.lower().replace('\u2019', "'")).split())
+
+
+def sam_said(words):
+    """True when these words are in Sam's saved messages (his, not a chat's). It cannot judge what they mean."""
+    import glob
+    w = _norm(words)
+    if len(w) < 8:
+        return False
+    if 'samlog' not in _CACHE:
+        _CACHE['samlog'] = [_norm(open(p, encoding='utf-8').read()) for p in glob.glob(os.path.join(SAMLOG, '*.md'))]
+    return any(w in t for t in _CACHE['samlog'])
+
+
+def parse_size(film, cell):
+    """{kind, real, times, said, ok, err} from a size cell: 'KIND; DRAWN AT' and, for another size, 'Sam: "words"'."""
+    import sizes
+    out = {'kind': None, 'real': None, 'times': None, 'said': None, 'ok': False, 'err': None}
+    m = _SAMSAID.search(cell)
+    if m:
+        out['said'] = m.group(1).strip()
+        out['ok'] = sam_said(out['said'])
+        cell = cell[:m.start()] + cell[m.end():]
+    parts = [p.strip() for p in cell.split(';') if p.strip() and p.strip() != '-']
+    if len(parts) < 2:
+        out['err'] = 'its real size and the size it is drawn at ("KIND; MODULE.SETTING" or "KIND; 1x")'
+        return out
+    out['kind'], out['real'] = parts[0], sizes.SIZES.get(parts[0])
+    drawn = re.sub(r'^drawn at\s*:?\s*', '', parts[1], flags=re.I)
+    t, s = _TIMES.match(drawn), _SETTING.match(drawn)
+    try:
+        out['times'] = float(t.group(1)) if t else _setting(film, *s.groups()) if s else None
+    except (ValueError, OSError, KeyError, SyntaxError) as e:
+        out['err'] = f'the size it is drawn at, read from "{drawn}" ({e})'
+    if out['times'] is None and not out['err']:
+        out['err'] = f'the size it is drawn at as "N x" or its code setting (MODULE.NAME[\'key\']), not "{drawn}"'
+    return out
+
+
+def plan_sizes(film):
+    """{prop name: parse_size + known, drawers} for every prop row of a plan with the size column; {} before it."""
+    key = ('sizes', film)
+    if key not in _CACHE:
+        head, rows, col, sz = _plan(film)
+        out = {}
+        for rc in (rows if sz is not None else []):
+            cell = rc[col] if col < len(rc) else ''
+            if _PROPCELL.match(cell):
+                d = parse_size(film, rc[sz] if sz < len(rc) else '')
+                d['known'] = bool(_KNOWNPROP.match(cell))
+                m = _DRAWN.search(cell)
+                d['drawers'] = ([q.strip() for q in re.split(r'[,;]', m.group(1)) if q.strip()] if m else
+                                _DOTTED.findall(cell.split(';')[0]))
+                out[rc[0].strip('*').strip()] = d
+        _CACHE[key] = out
+    return _CACHE[key]
+
+
+def off_life(d):
+    return d['times'] is not None and abs(d['times'] - 1.0) > LIFE
+
+
+def size_faults(film):
+    """One line per prop row whose real size or drawn size is missing, or drawn at another size without Sam's words."""
+    out = []
+    for name, d in sorted(plan_sizes(film).items()):
+        tag = f'prop "{name}" ({film})'
+        if d['err']:
+            out.append(f'{tag}: its plan row lacks {d["err"]}')
+        elif not d['real']:
+            out.append(f'{tag}: no real size for "{d["kind"]}": look it up and add it to source/sizes.py SIZES')
+        elif off_life(d) and not d['ok']:
+            rw, rh, k = d['real'][0], d['real'][1], d['times']
+            what = (f'drawn at {k:g}x life size: a real {d["kind"]} is {rw * 100:.1f} x {rh * 100:.1f} cm, this one '
+                    f'{rw * k * 100:.1f} x {rh * k * 100:.1f} cm')
+            out.append(f'{tag}: {what}; ' + (
+                'every prop is drawn at its real size (Sam, Vetoed note 10): put it back to 1x, or ask Sam and put '
+                'his own words in its row (Sam: "...", rule 7)' if not d['said'] else
+                'the words given as Sam\'s are not in his saved messages (notes/ledger/sam): a chat\'s "chosen" is '
+                'not his choice (rule 7)'))
+    return out
 
 
 def _mod_file(film, mod):
@@ -609,6 +748,7 @@ def faults(film):
         if not isinstance(e, FileNotFoundError):
             out.append(f'{film}: places unreadable ({e})')
     rec = _record(film)
+    out += [f + ' (real sizes, Sam\'s Y 18 Dec)' for f in size_faults(film)]
     names = used + [n for n in sorted(plan_props(film)) if is_new(n) and n not in used]
     for name in names:
         lack = lacks(film, name, rec)
@@ -655,6 +795,13 @@ def main(a):
         print(f'{film}: plan table ' + (f'read, {len(rows)} rows, {len(pp)} "NEW prop" rows' if head else
                                         'NOT FOUND (no "KNOWN (where) or NEW" column in notes/FILM.md)'))
         new += [n for n in pp if is_new(n)]
+        ps = plan_sizes(film)
+        if ps:
+            print(f'{film}: {len(ps)} prop rows with a real size and drawn size' + ''.join(
+                f'\n  {n}: {d["kind"]}, drawn at {d["times"]:g}x' + (' (Sam\'s words)' if d['ok'] else '')
+                for n, d in sorted(ps.items()) if d['times'] is not None))
+            for f in size_faults(film):
+                print('  ' + f)
         for n in new:
             lack = lacks(film, n)
             print(f'  {n}: ' + ('ready' if not lack else 'lacks ' + '; '.join(lack)))
