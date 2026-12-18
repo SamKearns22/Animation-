@@ -1156,3 +1156,34 @@ def sheet(out, film='huang', who='huang', yaws=CHECK_YAWS):
         return bob3d.sheet(out, film, who, yaws)
     finally:
         bob3d._tiles = tiles
+
+
+# ---------------------------------------------------------------------------------------------- Dumbsday's cuts
+# (likeness chat 2, 18 Dec; Sam: "characters, not actors": each hero's hair as seen in the scene's own stills,
+# references/dumbsday/character-*.jpg; rule 97: one solid cut per head). Made from Huang's proven cuts.
+def _cut(base, top_k=1.0, low_k=1.0, **kw):
+    c = dict(CUTS[base])
+    c['top'] = [(w, t * top_k) for w, t in c['top']]
+    c['low'] = [(d, t * low_k) for d, t in c['low']]
+    c.update(kw)
+    return c
+
+
+# combed straight back off the forehead (Thor, Reed, Beast): Huang's swept-back, lower and level
+CUTS['back_slick'] = _cut('swept_back', 0.5, 0.7, lean=0.0,
+                          edge=[(0, -0.08), (22, -0.09), (38, -0.12), (50, -0.07), (58, 0.02), (66, 0.1), (74, 0.16),
+                                (88, 0.18), (102, 0.22), (118, 0.36), (145, 0.55), (180, 0.62)])
+# slicked flat back to the skull (Mystique's red hair)
+CUTS['back_flat'] = _cut('swept_back', 0.4, 0.6, lean=0.0)
+# cropped close all over (Sam Wilson)
+CUTS['crop'] = _cut('swept_back', 0.22, 0.45, lean=0.0, edge=[(0, -0.1), (22, -0.1), (38, -0.12), (50, -0.07),
+                                                                  (58, 0.03), (66, 0.14), (74, 0.24), (88, 0.27),
+                                                                  (102, 0.29), (118, 0.4), (145, 0.55), (180, 0.6)])
+# short with a side parting (Cyclops, Shang-Chi, Gambit, Nightcrawler): Huang's v5 parting, the lean evened
+CUTS['side_part'] = _cut('swept_side_v5', 0.85, 1.0, lean=0.0, loose=(3, 0.04, 7), tufts=(0.1, 0.015, 7))
+# Steve: swept back from the forehead, wavy, down over the ears to the collar (the edge lowered at the sides and
+# back; the waves as lumps on the solid)
+CUTS['back_long'] = _cut('swept_back', 0.9, 1.6, lean=0.0,
+                         edge=[(0, -0.08), (22, -0.09), (38, -0.12), (50, -0.06), (58, 0.06), (66, 0.3), (74, 0.55),
+                               (88, 0.6), (102, 0.64), (118, 0.7), (145, 0.76), (180, 0.8)],
+                         tufts=(0.16, 0.02, 11), loose=(10, 0.07, 11), smooth=200)

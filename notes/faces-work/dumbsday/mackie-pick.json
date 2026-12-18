@@ -1,0 +1,208 @@
+{
+ "title": "mackie",
+ "fronts": [
+  "references/faces/mackie/01-front-doomsdaypress-yahoo.jpg",
+  "references/faces/mackie/02-front-2025-abcnews.jpg",
+  "references/faces/mackie/03-front-doomsdaypremiere-usatoday.jpg",
+  "references/faces/mackie/04-front-doomsdayfans-apnews.jpg"
+ ],
+ "tq": [
+  "references/faces/mackie/05-threequarter-headshot-uta.jpg"
+ ],
+ "unsure": [
+  "lip_low",
+  "brow_high",
+  "mouth_wide"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": {
+  "colour": [
+   43,
+   55,
+   58
+  ],
+  "moustache": [
+   43,
+   55,
+   58
+  ],
+  "coverage": 0.252,
+  "word": "ash"
+ },
+ "age": null,
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.74,
+  "sock": 0.64,
+  "iris_r": 1.29,
+  "pupil_r": 0.56,
+  "iris": [
+   44,
+   25,
+   13
+  ],
+  "shade": 0.0
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   148,
+   102,
+   75
+  ],
+  "hair": [
+   25,
+   22,
+   17
+  ],
+  "lip": [
+   128,
+   77,
+   61
+  ],
+  "brow": [
+   32,
+   23,
+   13
+  ],
+  "cloth": [
+   50,
+   33,
+   35
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a full lower lip, brows set high above the eyes, a small mouth (as the photo)",
+   "measures": {
+    "face_wide": 0.7644020382017223,
+    "jaw_wide": 0.7317392543954575,
+    "forehead_wide": 0.9869866805435807,
+    "eyes_apart": 1.4157526148246766,
+    "eye_size": 0.21413484215407838,
+    "eye_open": 0.24073046568974918,
+    "eye_tilt": -0.16526391001333351,
+    "brow_high": 0.7805222386460642,
+    "brow_slope": -9.265700003864788,
+    "nose_long": 0.35453278889825585,
+    "nose_wide": 0.5853076864889369,
+    "mouth_wide": 0.5512597684562681,
+    "lip_top": 0.14122443946594943,
+    "lip_low": 0.2821521418564253,
+    "philtrum": 0.14119388521271709,
+    "chin_long": 0.2778429069405005
+   },
+   "score": 87.1598677544514,
+   "good": 9,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "lip low half as far, brow high half as far, mouth wide half as far",
+   "measures": {
+    "face_wide": 0.6570535928161835,
+    "jaw_wide": 0.7378477333076704,
+    "forehead_wide": 1.0330540087586007,
+    "eyes_apart": 1.2517915413668712,
+    "eye_size": 0.219375343932542,
+    "eye_open": 0.05248458146827317,
+    "eye_tilt": 2.050083138505304,
+    "brow_high": 0.7514885312366879,
+    "brow_slope": -11.334720768974023,
+    "nose_long": 0.36750297634641255,
+    "nose_wide": 0.5597409443438279,
+    "mouth_wide": 0.7613848767017776,
+    "lip_top": 0.1734632769220495,
+    "lip_low": 0.1550070521290306,
+    "philtrum": 0.16188171190967598,
+    "chin_long": 0.24997525514498709
+   },
+   "score": 95.96049057613355,
+   "good": 10,
+   "timid": 0,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "lip low further, brow high further, mouth wide further",
+   "measures": {
+    "face_wide": 0.7258397467609983,
+    "jaw_wide": 0.763069132513138,
+    "forehead_wide": 1.0132107260252619,
+    "eyes_apart": 1.6285473328839684,
+    "eye_size": 0.19766013145889902,
+    "eye_open": 0.14726448115188182,
+    "eye_tilt": 1.2715157349918056,
+    "brow_high": 0.8171431405030738,
+    "brow_slope": -7.661707848872943,
+    "nose_long": 0.3404352164440616,
+    "nose_wide": 0.6212881078992586,
+    "mouth_wide": 0.5087964938693506,
+    "lip_top": 0.1389884483346296,
+    "lip_low": 0.3003434264136787,
+    "philtrum": 0.15504029302146954,
+    "chin_long": 0.17370727691665028
+   },
+   "score": 87.33249843105611,
+   "good": 10,
+   "timid": 0,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -0.13,
+  "jaw_wide": -1.41,
+  "forehead_wide": 2.55,
+  "eyes_apart": 0.27,
+  "eye_size": 1.4,
+  "eye_open": -0.71,
+  "eye_tilt": -0.34,
+  "brow_high": 0.67,
+  "brow_slope": 0.03,
+  "nose_long": 0.27,
+  "nose_wide": -0.33,
+  "mouth_wide": -1.17,
+  "lip_top": 0.25,
+  "lip_low": 1.54,
+  "philtrum": 0.38,
+  "chin_long": 0.34
+ },
+ "shapes_card": {
+  "hair_top": 0.33908033397066406,
+  "hair_wide": 1.1553281422976416,
+  "hairline": 0.22383542213271349,
+  "fringe": 0.01644100580270793,
+  "hair_rgb": [
+   21,
+   19,
+   15
+  ],
+  "hair_below_ears": -0.12663553490489782,
+  "skin_rgb": [
+   195,
+   133,
+   100
+  ],
+  "beard": 0.55,
+  "moustache": 0.34,
+  "glasses": 0.0,
+  "skin_face": [
+   148,
+   95,
+   64
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face"
+}

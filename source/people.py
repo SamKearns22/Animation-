@@ -662,7 +662,8 @@ def _fact(d, key, val, people):
         for q in parts:
             w, _, v = q.partition(' ')
             n = re.findall(r'-?\d*\.?\d+', v)
-            h[w] = True if not v.strip() else (float(n[0]) if len(n) == 1 else tuple(int(float(x)) for x in n))
+            h[w] = True if not v.strip() else (float(n[0]) if len(n) == 1 else tuple(int(float(x)) for x in n)) \
+                if n or not v.strip() else v.strip()  # a name (Dumbsday: `house: cut back_slick`, a hair3d.CUTS cut)
     elif key == 'tune':
         d.setdefault('tune', {}).update({w: float(v) for w, v in (q.rsplit(' ', 1) for q in parts)})
     elif key.startswith('mood '):
@@ -789,6 +790,9 @@ def _fact(d, key, val, people):
         elif kind == 'short':                      # B1 (27 Nov): a house head's solid short full beard, colour C
             d['beard'] = colour(rest or 'black')
             d['beard_style'] = 'short'
+        elif kind in ('goatee', 'moustache'):      # Dumbsday (18 Dec): a house head's solid moustache (and goatee)
+            d['beard'] = colour(rest or 'black')
+            d['beard_style'] = kind
         elif kind == 'pencil':                     # Milburn (17 Nov): a thin pencil moustache, nothing else
             d['pencil'] = colour(rest or 'black')
         elif kind == 'full':                       # people_famous: moustache, cheeks, chin, grain colours
@@ -796,7 +800,7 @@ def _fact(d, key, val, people):
             if set(d['full_beard']) != {'moustache', 'cheeks', 'chin', 'grain'}:
                 raise DescriptionError('beard full: moustache C, cheeks C, chin C, grain C')
         else:
-            raise DescriptionError(f'beard {kind!r}: stubble, boxed, short, pencil or full')
+            raise DescriptionError(f'beard {kind!r}: stubble, boxed, short, goatee, moustache, pencil or full')
     elif key == 'glasses':
         d['glasses'] = colour(parts[0] if parts and parts[0] else 'black')
         if 'thick' in parts[1:]:                   # Milburn (17 Nov): thick rectangular frames, the first thing seen
@@ -963,6 +967,8 @@ def _house(d):
             kw[k] = d[k]
     if 'neck_w' in d:
         kw['neck_w'] = d['neck_w']
+    if 'hair_c' in d:                             # Dumbsday (18 Dec): the file's hair colour was dropped for a face tool
+        kw['hair_c'] = tuple(d['hair_c'])         # person (Mystique's red, a character's colour, not the actor's)
     sp = FH.person(h['name'], h.get('look', 'detail'), hair, outfit=out, **kw)
     sp.update(who=d.get('person', d['who']), name=d['name'], kit_extras=list(d.get('extras', ())))
     if d.get('sex') or d.get('_new'):             # Open Wounds (chat 4): a new film's face-tool person keeps the body
@@ -980,6 +986,8 @@ def _house(d):
         sp['skin'] = tuple(d['skin'])             # lines were dropped for a face tool person, so a pale-measured
     if 'lips' in d:                               # El-Sayed could not be put right; they now win over the pick's
         sp['lips'] = tuple(d['lips'])
+        if sp.get('kit_house'):                   # Dumbsday (18 Dec): the house head draws kit_house's lip, so the
+            sp['kit_house'] = dict(sp['kit_house'], lip=tuple(d['lips']))   # line never reached it (Mystique's pink)
     kh = sp.get('kit_house') or {}
     if d.get('beard') and (kh.get('beard') or d.get('beard_style')):
         bd = dict(kh.get('beard') or {}, colour=list(d['beard']), moustache=list(d['beard']))

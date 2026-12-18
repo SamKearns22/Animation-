@@ -400,8 +400,12 @@ def _head(img, p, sp, t, hx, hy):
     if kh.get('hat'):
         cr = _hair(L, kh)['crown'] if curtains else -0.46
         hard_hat(p, f, L, kh, cr, max(_face_u(L, 0.0) + 0.1, L['fw'] * 0.5 + 0.08))
+    if kh.get('headband'):                                # Dumbsday: Gambit's band over the hair
+        headband(p, f, L, kh)
     if kh.get('glasses'):
         glasses(p, FF.lens, L, kh['glasses'])
+    if kh.get('visor'):                                   # Dumbsday: Cyclops' ruby visor over both eyes
+        visor(p, FF.lens, L, kh)
     if kh.get('balaclava'):                               # Patriots 5: the knit over it all but the eyes
         balaclava_front(img, p, f, L, kh, sp)
         if kh.get('niqab'):                               # (the disguise, brief row 17: a veil, a prayer cap)
@@ -516,7 +520,42 @@ SHORT_BEARD = 0.4    # B1 (Sam's Y, 27 Nov): beardkit's coverage from which a ne
 def beard(p, f, L, skin, bd, ink=True):
     """The pick's beard: a solid short full beard where its lines say style 'short' (new picks since B1), else the
     house stubble (every face picked before keeps exactly its drawing)."""
+    if bd.get('style') in ('goatee', 'moustache'):       # Dumbsday: Sam Wilson's moustache and goatee, Reed's moustache
+        return goatee(p, f, L, skin, bd, ink=ink)
     (short_beard if bd.get('style') == 'short' else stubble)(p, f, L, skin, bd, ink=ink)
+
+
+def goatee(p, f, L, skin, bd, ink=True):
+    """Dumbsday (likeness chat 2; posters 5 and doo17): a trimmed moustache over the upper lip, down past the mouth's
+    corners; with style 'goatee' also a chin patch under the lower lip joined to it by a thin line each side (Sam
+    Wilson's); style 'moustache' the moustache alone (Reed's). Solid, in the beard's colour, in face units through
+    `f` so it turns with the head (the far side dropped). Lips are drawn over it."""
+    col = tuple(int(c) for c in bd['colour'])
+    ny, l0, l13, l17, hm = L['nose_y'], L['lip0'], L['lip13'], L['lip17'], L['mw'] * 0.5
+    edge = (INK if ink else None, 1.4)
+    if bd.get('style') == 'moustache':                    # a full moustache is wider than a narrow mouth: it spans
+        hm = max(hm * 1.2, L['nw'] * 0.72)                # past the nose's wings (Reed, doo17; a narrow one read as
+    #                                                       a toothbrush blob)
+    mt = max(ny + 0.03, l0 - 0.05)                        # the moustache fills the lip's top up under the nose
+    mt2 = (mt + l0) / 2
+    tip = l13 + (0.045 if bd.get('style') == 'moustache' else 0.006)   # Reed's droops past the corners (doo17)
+    top = [(-hm * 1.05, tip), (-hm * 0.98, l0 + 0.002), (-hm * 0.6, mt2), (-hm * 0.15, mt),
+           (0.0, mt + 0.006), (hm * 0.15, mt), (hm * 0.6, mt2), (hm * 0.98, l0 + 0.002), (hm * 1.05, tip)]
+    low = [(hm * 0.9, tip - 0.004), (hm * 0.75, l0 + 0.004), (0.0, l0 + 0.002), (-hm * 0.75, l0 + 0.004),
+           (-hm * 0.9, tip - 0.004)]
+    shapes = [top + low]
+    if bd.get('style') == 'goatee':                       # short and neat (poster 5), not a long point
+        cb = l17 + (1.0 - l17) * 0.62
+        chin = [(-hm * 0.42, l17 + 0.014), (0.0, l17 + 0.02), (hm * 0.42, l17 + 0.014), (hm * 0.46, cb - 0.03),
+                (hm * 0.25, cb), (0.0, cb + 0.006), (-hm * 0.25, cb), (-hm * 0.46, cb - 0.03)]
+        shapes.append(chin)
+        for sgn in (-1, 1):                               # a fine line down from each corner to the chin patch
+            shapes.append([(sgn * hm * 1.0, l13 + 0.004), (sgn * hm * 1.02, l17), (sgn * hm * 0.5, cb - 0.02),
+                           (sgn * hm * 0.44, cb - 0.03), (sgn * hm * 0.94, l17), (sgn * hm * 0.94, l13 + 0.006)])
+    for sh in shapes:
+        pts = _seen(f, sh)
+        if len(pts) >= 3:
+            p.poly(curve(f.pts(pts), 2), col, edge[0], edge[1])
 
 
 def short_beard(p, f, L, skin, bd, seed=67, ink=True):
@@ -1008,3 +1047,68 @@ def back(p, f, L, hc, kh, lk):
     _back_strokes(p, f, hc, sh)
 
 
+
+
+# ---------------------------------------------------------------------------------------- headgear on the face
+# Dumbsday (likeness chat 2, 18 Dec; Sam: "characters, not actors"): two pieces worn over a measured house head, in
+# face units through the face frame `f`, so the same code draws them front on and on every turned head (f.k: the
+# part facing us; the far side is left off). Visor: Cyclops' ruby band over both eyes (people file
+# `house: visor`); headband: Gambit's cloth band over the hairline (`house: headband 34 30 32`).
+def _seen(f, uvs, least=0.04):
+    """The run of points facing us (a turned head's far side dropped); front on, all of them."""
+    if not hasattr(f, 'k'):
+        return list(uvs)
+    out = [q for q in uvs if f.k(q[0], q[1]) > least]
+    return out
+
+
+def visor(p, f, L, kh):
+    """Cyclops' visor: one ruby lens wrapped across both eyes from temple to temple, a dark metal frame round it,
+    a lighter glint along the top, the strap back over each ear. Hides the eyes (they are drawn first, under it)."""
+    col = tuple(kh.get('visor_c', (200, 28, 44)))
+    frame = (70, 66, 74)
+    ew, ey = L['ew'], L['eye_y']
+    y0, y1 = L['brow_y'] - 0.06, ey + 1.0 * ew         # from over the brows down to the cheekbones (poster 5)
+    W = L['fw'] * 0.5 + 0.02
+    us = np.linspace(-W, W, 25)
+    top = [(u, y0 + 0.10 * ew * (abs(u) / W) ** 2) for u in us]             # the ends taper towards the temples
+    bot = [(u, y1 - 0.22 * ew * (abs(u) / W) ** 2 - 0.08 * ew * math.cos(u / W * math.pi / 2)) for u in us]
+    top, bot = _seen(f, top), _seen(f, bot)
+    if len(top) < 3 or len(bot) < 3:
+        return
+    band = f.pts(top) + f.pts(bot[::-1])
+    p.poly(band, frame, INK, 2.6)                       # the frame, then the lens inset inside it
+    inset = [(u, v + 0.09 * ew) for u, v in top[1:-1]] + [(u, v - 0.09 * ew) for u, v in bot[1:-1][::-1]]
+    if len(inset) >= 6:
+        p.poly(f.pts(inset), col, dk(col, 0.6), 1.2)
+        glint = [(u, v + 0.2 * ew) for u, v in top[2:-2]]
+        if len(glint) >= 2:
+            p.line(f.pts(glint), blend(col, (255, 236, 236), 0.55), max(1.5, 0.14 * ew * FA.H))
+    for end in (top[0], top[-1]):                       # the strap from each end back over the ear
+        if abs(end[0]) > W * 0.9:
+            sgn = math.copysign(1.0, end[0])
+            strap = _seen(f, [(end[0], (y0 + y1) / 2), (sgn * (W + 0.05), (y0 + y1) / 2 - 0.01)])
+            if len(strap) == 2:
+                p.line(f.pts(strap), INK, 0.22 * ew * FA.H + 2.0)
+                p.line(f.pts(strap), frame, 0.22 * ew * FA.H)
+
+
+def headband(p, f, L, kh):
+    """Gambit's headband: a cloth band laid over the hairline, a little lower at the middle (round the brow), knotted
+    out of sight behind; drawn over the hair (poster 3: the hair stands up over it)."""
+    col = tuple(kh['headband'])
+    v1 = L['brow_y'] - 0.045                            # low across the forehead, just over the brows (poster 3)
+    v0 = v1 - 0.105
+    W = _face_u(L, v1) + 0.012                          # to the head's own edge: it wraps round, no square ends
+    us = np.linspace(-W, W, 25)
+    sag = lambda u: 0.012 * math.cos(u / W * math.pi / 2)            # noqa: E731
+    pinch = lambda u: 0.02 * (abs(u) / W) ** 6                         # noqa: E731  the ends round off at the sides
+    top = _seen(f, [(u, v0 + sag(u) + pinch(u)) for u in us])
+    bot = _seen(f, [(u, v1 + sag(u) - pinch(u)) for u in us])
+    if len(top) < 3 or len(bot) < 3:
+        return
+    p.poly(f.pts(top) + f.pts(bot[::-1]), col, INK, 2.4)
+    for k in (0.35, 0.65):                              # two soft folds along the cloth
+        fold = [(u, v0 + (v1 - v0) * k + sag(u)) for u, _ in top[3:-3]]
+        if len(fold) >= 2:
+            p.line(f.pts(fold), dk(col, 0.8) if sum(col) > 150 else blend(col, (120, 116, 120), 0.35), 1.2)

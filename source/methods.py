@@ -59,9 +59,13 @@ METHODS = [
            "Sam's pass, 18 Dec (notes/learn/capes/capes-practice.mp4)"),
     Method('likeness', "A real person's face (likeness)", r'',
            'the face tool from 4+ front or three-quarter photos found myself from 6+ sources; the likeness check; then '
-           "the house head ('head: house NAME, hair PIECE, look detail'); the blind name test before the cast sheet",
+           "the house head ('head: house NAME, hair PIECE, look detail'); the blind name test before the cast sheet. "
+           "An actor in a role (Sam, 18 Dec): the character, not the actor: the look (hair, beard, makeup, skin, "
+           "headgear) from the film's own in-character stills, filed as references/FILM/character-NAME-WHERE.jpg; "
+           "real photos only for the face measures",
            'facepick.py (make, tune, verdict); nametest.py; people.colour_faults',
-           "a head drawn by eye, or from one photo (The Patriot 5 notes 5, 12; Open Wounds 5, 7, 21)",
+           "a head drawn by eye, or from one photo (The Patriot 5 notes 5, 12; Open Wounds 5, 7, 21); an actor's "
+           "red-carpet hair and beard on a character (Dumbsday likeness sheet 1, Sam twice)",
            'kittest start_lookups (the face tool started at begin)'),
     Method('woman_build', "A woman's build", r'\bwoman\b|\bwomen\b|\bgirl\b|\blady\b',
            "people file 'body: H m, woman, build woman': the woman's figure learned from her own photos (waist and hip "

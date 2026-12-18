@@ -77,3 +77,25 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - Beast's fur, Mystique's scales, Nightcrawler's markings: 1 practise them first in the practice chat (my pick);
   2 blue skin and hair only for now.
 - Y/N: add the in-character line to the photo-finding step (step 4).
+
+## Likeness chat 2 (18 Dec): head sheet v2 sent
+- Branch: `claude/relaxed-edison-q6uxf1` (merged to the main line at the end). Sheet: `animations/dumbsday-heads-v2.jpg`
+  (`python3 source/dumbsday_heads.py sheet OUT.jpg`): each hero's poster crop, heads A, B, C as the film draws them
+  (people.py from `story/dumbsday-people.txt`), A turned. Waiting for Sam's picks; then copy each pick into
+  `references/faces/NAME/pick/` (see burnham's) and set `'picked'`.
+- In-character references (Sam's tip, "look at character stills from posters"): Marvel's team-up posters via
+  thedirect.com, `references/dumbsday/poster-*.jpg`, head crops `character-NAME-poster.jpg`, the looks in words in
+  `references/dumbsday/character-looks.txt`. Correction: in Sam's still 01 the crouched grey-haired figure at the front
+  is NIGHTCRAWLER (silver hair, yellow eyes); the dark figure seen from behind is BEAST.
+- Face tool re-run on all ten (`notes/faces-work/dumbsday/`): every head passes, first in every line-up. Pascal re-run
+  with a lit premiere photo first (the blue-lit Reed still gave him near-black skin).
+- Tool changes (all opt-in by people-file lines; no earlier film reads them; kittests listed below pass):
+  hair3d cuts back_slick, back_flat, crop, side_part, back_long (rule 97: every hero has a solid cut);
+  facehouse visor (`house: visor`), headband (`house: headband C`), beard styles goatee and moustache
+  (`beard: goatee C`, `beard: moustache C`), all drawn through the face frame so they turn; people.py: a house head
+  now takes the file's hair colour and lips, and a `house:` word value (`cut NAME`).
+- Method row for likeness and job-packs Plan now say: an actor in a role takes the character's look from the film's own
+  stills (Sam's direction, step 4 done).
+- NOT yet (said to Sam): Beast's fur head (NEW, practise first); Mystique's scales; Nightcrawler's markings and pointed
+  ears; Steve's hair is the new back_long cut (to the jaw), not yet waved like the poster.
+- Next: Sam's picks -> pick folders -> tell the build chat the heads are ready for the shot board.

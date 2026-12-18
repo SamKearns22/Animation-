@@ -549,6 +549,11 @@ def _turn_over(img, p, f, L, sp, view):
 def _turn_hair(img, p, f, L, sp):
     _turn_hair0(img, p, f, L, sp)
     kh = sp['kit_house']
+    if kh.get('headband'):                                # Dumbsday: Gambit's band carried round
+        headband(p, f, L, kh)
+    if kh.get('visor') and abs(math.degrees(f.th)) < 112:   # Dumbsday: the visor carried round, drawn after the eyes,
+        visor(p, f, L, kh)                                # brows and nose (turnhead draws them after `over`), f.k
+        #                                                   drops the far side
     if kh.get('hat'):
         turned_hat(p, f, kh, _hair(L, kh)['crown'] if kh['hair'] in ('braids', 'long') else -0.46)
     if kh.get('balaclava'):                               # Patriots 5: the knit over the turned head

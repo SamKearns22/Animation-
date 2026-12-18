@@ -1,0 +1,236 @@
+{
+ "title": "evans",
+ "fronts": [
+  "references/faces/evans/01-front-gqmagazine2024.jpg",
+  "references/faces/evans/02-front-doomsdaypremiere-pretavoir.jpg",
+  "references/faces/evans/03-front-doomsdaypremiere-usatoday.jpg",
+  "references/faces/evans/04-front-doomsdaypremiere-abcnews.jpg",
+  "references/faces/evans/06-front-redone-justjared.jpg"
+ ],
+ "tq": [
+  "references/faces/evans/05-threequarter-captainamerica-marieclaire.jpg"
+ ],
+ "unsure": [
+  "philtrum"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": {
+  "colour": [
+   36,
+   25,
+   20
+  ],
+  "moustache": [
+   36,
+   25,
+   20
+  ],
+  "coverage": 0.531,
+  "word": "dark",
+  "style": "short"
+ },
+ "age": {
+  "depth": {
+   "nasolabial": 0.0727,
+   "crows_feet": 0.0338,
+   "eye_bags": 0.0978,
+   "forehead": 0.0168,
+   "marionette": 0.1316,
+   "cheek_hollow": 0.0447
+  },
+  "strength": {
+   "nasolabial": 0.35,
+   "crows_feet": 0.17,
+   "eye_bags": 0.08,
+   "forehead": 0.0,
+   "marionette": 0.93,
+   "cheek_hollow": 0.37
+  },
+  "rank": {
+   "nasolabial": "4 of 13",
+   "crows_feet": "4 of 13",
+   "eye_bags": "7 of 13",
+   "forehead": "6 of 13",
+   "marionette": "13 of 13",
+   "cheek_hollow": "10 of 13"
+  },
+  "age": "45",
+  "age_factor": 0.75,
+  "fold_out": 0.107
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.46,
+  "sock": 0.69,
+  "iris_r": 0.95,
+  "pupil_r": 0.42,
+  "iris": [
+   90,
+   69,
+   71
+  ],
+  "shade": 0.0
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   227,
+   179,
+   155
+  ],
+  "hair": [
+   36,
+   25,
+   20
+  ],
+  "lip": [
+   235,
+   133,
+   133
+  ],
+  "brow": [
+   102,
+   60,
+   41
+  ],
+  "cloth": [
+   11,
+   9,
+   11
+  ],
+  "rim": [
+   98,
+   52,
+   41
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a long gap from nose to lip (as the photo)",
+   "measures": {
+    "face_wide": 0.8725752887226258,
+    "jaw_wide": 0.8071938550199169,
+    "forehead_wide": 0.8568756595357183,
+    "eyes_apart": 2.0563856489326264,
+    "eye_size": 0.1167464543607354,
+    "eye_open": 0.17276821247784038,
+    "eye_tilt": -2.664081644410567,
+    "brow_high": 0.5233643089191682,
+    "brow_slope": -9.651034630655486,
+    "nose_long": 0.36815678507912614,
+    "nose_wide": 0.6512637048932972,
+    "mouth_wide": 1.3093266404027233,
+    "lip_top": 0.04674166497832391,
+    "lip_low": 0.17723193837327303,
+    "philtrum": 0.1597504437013423,
+    "chin_long": 0.4098869943827827
+   },
+   "score": 83.01197068906053,
+   "good": 8,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "philtrum half as far",
+   "measures": {
+    "face_wide": 0.8707905564269589,
+    "jaw_wide": 0.8825499084182972,
+    "forehead_wide": 0.9426103756932247,
+    "eyes_apart": 1.7789444330741193,
+    "eye_size": 0.12345756385243054,
+    "eye_open": 0.11584074781575013,
+    "eye_tilt": -0.20202209640469349,
+    "brow_high": 0.5331842109001212,
+    "brow_slope": -11.20943292217272,
+    "nose_long": 0.3678177820151233,
+    "nose_wide": 0.7193111646611716,
+    "mouth_wide": 1.3093266404027233,
+    "lip_top": -0.014588381571126102,
+    "lip_low": 0.2486822424002168,
+    "philtrum": 0.1362740854807929,
+    "chin_long": 0.33456568118853647
+   },
+   "score": 75.75985554685889,
+   "good": 8,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "philtrum further",
+   "measures": {
+    "face_wide": 0.9655433059669563,
+    "jaw_wide": 0.8464336597317095,
+    "forehead_wide": 0.8932440496026985,
+    "eyes_apart": 1.6206866845026164,
+    "eye_size": 0.14398640221886544,
+    "eye_open": 0.27188446508348546,
+    "eye_tilt": 0.5953146612188769,
+    "brow_high": 0.516293903198649,
+    "brow_slope": -8.21203981789968,
+    "nose_long": 0.3867599930825139,
+    "nose_wide": 0.641332505842846,
+    "mouth_wide": 0.9057138740268246,
+    "lip_top": -0.029379348720930093,
+    "lip_low": 0.09540482530070504,
+    "philtrum": 0.20764949547426087,
+    "chin_long": 0.3420893466826688
+   },
+   "score": 92.76139614282627,
+   "good": 8,
+   "timid": 2,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": -0.46,
+  "jaw_wide": 0.7,
+  "forehead_wide": -0.76,
+  "eyes_apart": 0.9,
+  "eye_size": -1.11,
+  "eye_open": -0.36,
+  "eye_tilt": 0.03,
+  "brow_high": -1.13,
+  "brow_slope": -0.11,
+  "nose_long": -1.21,
+  "nose_wide": 0.76,
+  "mouth_wide": 0.91,
+  "lip_top": -1.22,
+  "lip_low": -0.42,
+  "philtrum": 0.64,
+  "chin_long": 1.12
+ },
+ "shapes_card": {
+  "hair_top": 0.43698402920281654,
+  "hair_wide": 1.4475911736829419,
+  "hairline": 0.1391738078157953,
+  "fringe": 0.09745564892623716,
+  "hair_rgb": [
+   30,
+   18,
+   13
+  ],
+  "hair_below_ears": 0.34180342347771747,
+  "skin_rgb": [
+   247,
+   194,
+   171
+  ],
+  "beard": 0.47,
+  "moustache": 0.28,
+  "glasses": 0.09,
+  "skin_face": [
+   223,
+   168,
+   140
+  ]
+ },
+ "hair_piece": "bob",
+ "skin_way": "face"
+}
