@@ -62,3 +62,6 @@ new check for things that disappear, and rule 105).
    over the bottle it holds. Lesson 1 is the same pattern again (its own render, not the engine's).
    **Fix:** this is covered by fixes 1 and 5. Practice work calls the shared parts. Where a part doesn't exist
    yet, the practice builds it into the shared kit, not into a one-off file.
+
+## Sam's answers (18 Dec)
+Y: 1, 3, 4, 5, 8, 9, 10, 11, 12. N: 7 (the face-size number on the shot board, lesson 4). 2 and 6: Y after the explanation (18 Dec). The job: notes/vetoed-lessons-job.md.
