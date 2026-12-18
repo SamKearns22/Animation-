@@ -139,7 +139,7 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   "I don't know what the walking faults are," "sure, you can fix those as well." and "If there's any other work that
   can be done while we're waiting for the pictures to come through in t[he meantime, do it]" (the walking-move fix is
   a Y: a separate job, after the heads).
-- **Done:** 5+ in-film face pictures per hero from 4+ sources (Nightcrawler: only 3, Sam asked), duplicates of one
+- **Done:** 5+ in-film face pictures per hero from 4+ sources (Nightcrawler: 3, then Sam sent the Iron Studios figure and two X2 pictures for ears, markings and eyes only), duplicates of one
   artwork removed, older films' looks left out. Files `references/dumbsday/character-NAME-NN-WHERE.jpg`; what they
   agree on, hero by hero, at the end of `references/dumbsday/character-looks.txt`. Sheet sent to Sam:
   `animations/dumbsday-references-v2.jpg`.

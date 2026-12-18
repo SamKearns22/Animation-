@@ -83,6 +83,18 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 254: `put` Doom floating at plan point (x, z), `lift` metres up (dumbsday_plan.LIFT), through the camera: the cloak behin
 - 281: `sheet` Doom alone at full size (no set: plain grey), hanging and in the grand pose, beside the trailer stills at the
 
+## dumbsday_heads.py (102 lines)
+- 15: HERE (data)
+- 16: ROOT (data)
+- 18: SRC (data)
+- 19: REF (data)
+- 20: ORDER (data)
+- 21: SHOWN (data)
+- 26: NOT_YET (data)
+- 31: `cast` The people file's heroes with facepick's head `variant` (before Sam picks).
+- 46: `tile` Head and shoulders as the film draws them.
+- 59: `sheet` 
+
 ## dumbsday_plan.py (70 lines)
 - 18: LIFT (data)
 - 19: DOOM_AT (data)
@@ -187,15 +199,15 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 506: `sheet` The empty battlefield from each camera, side by side (full frames at half size).
 
 ## dumbsday-people.txt (10 people; a note on a person changes their lines)
-- 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair long, look detail; beard: short ; body: , man
-- 20: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; body: , man
-- 24: cyclops (Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).): head: house marsden, hair swept, look detail; body: , man
-- 28: reed (Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still ).): head: house pascal, hair back, look detail; body: , man
-- 32: samwilson (Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still ).): head: house mackie, hair swept, look detail; body: , man
-- 36: gambit (Gambit (Channing Tatum): line-up only, front on, silent.): head: house tatum, hair swept, look detail; body: , man
-- 40: shangchi (Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.): head: house simu-liu, hair swept, look detail; body: , man
-- 44: mystique (Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.): head: house romijn, hair back, look detail; skin: hair colour: ; body: , woman
-- 49: nightcrawler (Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.): head: house cumming, hair swept, look detail; skin: hair colour: ; body: , man
-- 54: beast (Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.): head: house grammer, hair swept, look detail; skin: hair colour: ; body: , man
+- 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair long, look detail; house: cut back_long; hair colour: ; beard: short ; body: , man
+- 23: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; house: cut back_slick; hair colour: ; beard: short ; body: , man
+- 31: cyclops (Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).): head: house marsden, hair swept, look detail; house: cut side_part, visor; hair colour: ; body: , man
+- 38: reed (Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still ).): head: house pascal, hair back, look detail; house: cut back_slick, age_boost ; hair colour: ; beard: moustache ; body: , man
+- 46: samwilson (Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still ).): head: house mackie, hair swept, look detail; house: cut crop; hair colour: ; beard: goatee ; body: , man
+- 54: gambit (Gambit (Channing Tatum): line-up only, front on, silent.): head: house tatum, hair swept, look detail; house: cut side_part, headband ; hair colour: ; skin: ; body: , man
+- 62: shangchi (Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.): head: house simu-liu, hair swept, look detail; house: cut side_part, age_boost ; hair colour: ; body: , man
+- 69: mystique (Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.): head: house romijn, hair back, look detail; house: cut back_slick, iris_c , brow_c , brow_thick ; skin: hair colour: ; lips: ; body: , woman
+- 78: nightcrawler (Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.): head: house cumming, hair swept, look detail; house: cut back_slick, iris_c , brow_c , beard ; skin: hair colour: ; lips: ; body: , man
+- 87: beast (Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.): head: house grammer, hair back, look detail; house: cut back_slick; skin: hair colour: ; body: , man
 
-(The shared code this film uses, 398 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+(The shared code this film uses, 433 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)

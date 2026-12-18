@@ -24,7 +24,7 @@ legs). Drawn through the kit's own view, the part behind the body before the per
 8. The walk itself: 1.25 m/s at 1.9 steps a second made 0.66 m steps; the kit's legs dropped the hips 11 cm a step
    and threw the cape over his shoulders. Fixed in the clip (0.42 m steps).
 
-## Found in the shared kit, not fixed here (finished films use it; freeze rule)
+## Found in the shared kit (FIXED 18 Dec, front-walk tool job: notes/learn/front-walk/README.md)
 - `moves.front_walk` / `gait`: the hips drop about 4 cm in one instant at each heel strike (51 units of bob at a
   0.5 m step, 37 at 0.42 m). A hitch in every kit walk.
 - `views.knee_of`: the knee flips its bend mid-stride, jumping 14 cm in a 240th of a second (invisible front on).

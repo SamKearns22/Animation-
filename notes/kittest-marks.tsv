@@ -42,3 +42,9 @@
 2026-12-18T09:59+00:00	people_from_a_description	known	other work (stand-in head refusal, 5 Dec)	2026-12-25	01GznaAT2vuFqhXusMyRnKJ7	red on the main line before R1 step 2 (checked 18 Dec): Walliams test person drawn on the retired plain head
 2026-12-18T09:59+00:00	old_sides_only_for_finished_films	known	other work (tool audit, 3 Dec)	2026-12-25	01GznaAT2vuFqhXusMyRnKJ7	red on the main line before R1 step 2 (checked 18 Dec): BEFORE_BODY still in people.py
 2026-12-18T12:51+00:00	override_word	out-of-date	process: rule 93 (9 Dec)		01U3pKR1GrdZTZn5pqSyVYLH	expects the send guard to refuse without Override; since rule 93 (9 Dec) every send check advises, so 'refused False' is right; red before the 18 Dec prop sheet change too (checked on the untouched code)
+2026-12-18T15:12+00:00	kit_people_never_generic	known	Dumbsday likeness chat 4	2026-12-25	01J1JB7ZcveQWRaHSY93JWrX	dumbsday's people file names face-tool heads whose picks are not filed yet (only mackie, marsden picked); clears when Sam picks the rest
+2026-12-18T15:12+00:00	finder_reaches_whole_project	known	process (finder)	2026-12-25	01J1JB7ZcveQWRaHSY93JWrX	21 of 27 building questions in the top 3 (want 22+); not touched by the Dumbsday heads chat
+2026-12-18T15:12+00:00	santa_hat_one_size	out-of-date	environment		01J1JB7ZcveQWRaHSY93JWrX	this container lacks the soundfile module (crash on import), not a drawing fault
+2026-12-18T15:12+00:00	arm_round_shoulders_rests_on_top	out-of-date	environment		01J1JB7ZcveQWRaHSY93JWrX	this container lacks the soundfile module (crash on import), not a drawing fault
+2026-12-18T15:12+00:00	far_collar_wing_turned	out-of-date	environment		01J1JB7ZcveQWRaHSY93JWrX	this container lacks the soundfile module (crash on import), not a drawing fault
+2026-12-18T15:12+00:00	hair_fits_photos	known	Huang hair (hairfit)	2026-12-25	01J1JB7ZcveQWRaHSY93JWrX	fails the same on da9414b, before this chat's changes (0.188 / 0.116): pre-existing

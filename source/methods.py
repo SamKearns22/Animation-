@@ -57,6 +57,18 @@ METHODS = [
            'a cape drawn as a stiff flat shape that never moves (first try: a cone; then a tissue-light cape that blew '
            'about: the weight is in the tool now)',
            "Sam's pass, 18 Dec (notes/learn/capes/capes-practice.mp4)"),
+    Method('coaster_ride', 'A ride on a rollercoaster (riders in a moving car: drops, bumps, the wind)',
+           r'roller ?coaster|\bcoaster\b|\bride\b.*\b(drop|loop)',
+           'the track built from the forces it should give (lift, a near-weightless crest, the drop, a 3 g pull-out), '
+           'speed from height; the camera on a rig ahead of the train in the car\'s smooth frame, a little above the '
+           'riders (bumps shake the train in frame); riders seated with the kit\'s seated tools, arms up in a wide V, '
+           'their body, head and arms on springs driven by the felt load; capes, cloaks and hoods in the world in still '
+           'air (cloth.py) so the wind and weightlessness come from the ride; mouths v:O over the crest then v:AI with '
+           'sing_smile; car sides drawn before the riders, the nose and lap bars after',
+           'coaster.py (track, car, camera, rider_motion); worked example coaster_practice.py; cloth.py',
+           'hair locks on short hair read as spikes (none on short hair; long hair waits for its own haircut); the car '
+           'drawn over the raised arms (sides now first); open/shout mouths barely opened a house head',
+           "Sam's pass, 18 Dec (notes/learn/coaster/coaster-practice.mp4: \"Haha that's funny. Love it.\")"),
     Method('likeness', "A real person's face (likeness)", r'',
            'the face tool from 4+ front or three-quarter photos found myself from 6+ sources; the likeness check; then '
            "the house head ('head: house NAME, hair PIECE, look detail'); the blind name test before the cast sheet. "
