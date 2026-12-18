@@ -212,3 +212,53 @@ galleries, gothic panelling: nothing in our kit has these); the Speaker's gown.
 - Rules that bite: 9 Perspective (camera in metres, eyes on the horizon), rule 94 crowd variety offered before crowd
   moves, rule 89 new pieces drawn alone and critiqued, methods: long hair = NO PROVEN WAY.
 - Hansard timecodes run about 4 minutes behind Parliament TV's clock; use Parliament TV's.
+
+## Build chat 2 (18 Dec, session from the plan chat's handover)
+### (a) Who sat beside the leaders (Q2)
+No news photo of 17 Dec names anyone beside either leader (Spectator, City AM, Independent live blog, HuffPost,
+Yahoo/BBC, GOV.UK checked; captions only name the leaders). So each face in the 17 Dec Parliament TV stills (1920
+wide, thumbnail service) was matched against Parliament's official named portraits of every Cabinet and Shadow
+Cabinet member (members-api Posts/GovernmentPosts and OppositionPosts, portraits `Members/ID/Portrait`).
+Sheet: notes/commons/front-benchers.jpg (sent to Sam). Directions checked by the Mace (door end of the table).
+| Seat | Name | How sure |
+|---|---|---|
+| PM's door-end side | John Healey (Chancellor) | named in that day's reports |
+| PM's Speaker-end side, 1st | Ellie Reeves (Attorney General; red jacket) | not sure |
+| 2nd | Angela Rayner (Housing; white suit, glasses) | sure |
+| 3rd | Shabana Mahmood (Home Secretary; black, purple) | sure |
+| 4th | Lucy Powell (Education; brown) | likely |
+| Badenoch's Speaker-end side | Alex Burghart (glasses, navy) | sure |
+| Badenoch's door-end side | Helen Whately or Laura Trott (patterned purple dress) | not sure: Sam asked |
+Faces are not drawn until Sam confirms (step 5 of the build order).
+
+### (b) The empty chamber in 3D (built 18 Dec, chat 2)
+- Built: `source/commons_set.py`, one room in metres (x east = Opposition, z north = Speaker, origin at the table's
+  door end). Sizes: room 13.9 x 20.7 m (published); red lines 3.7 m apart; table 2.62 m wide (solved from camera 2:
+  red-line gap / table width = 1.53 on the still), 5.5 m long with a 1.4 m clerks' raised end; Speaker's chair 7.4 m
+  north of the table's door end; five rows each side, 0.92 m deep, 0.30 m rise; gangway 2.6 m south of the table.
+- Lined up (`notes/commons/lineup/landmarks.json`, `solve_all()`): camera 2 from 8 picked points and 2 lines (7 px off),
+  camera 8 from 2 points and 3 lines (13 px off): their outlines sit on the real table, benches and red lines.
+  Cameras 3-7 and 9-12: placed where a gallery or floor camera can stand, the aim and lens from the subject's head
+  (place and size on the still). **Camera 1 is NOT lined up**: its picked points disagree with the room by 88 px
+  from every start (`HAND_CAMS`, a hand guess); camera 9's view does not yet resemble its still.
+- Correction to section 4: camera 2 is high above the DOORS (the Bar end), looking at the Speaker's chair, not above
+  the chair (the still shows the chair at the far end).
+- Film frame (vertical): each camera keeps the still's height and crops the sides (`film_cam`): nothing is drawn
+  above the galleries or below the still's edge, where no still shows the room (rule 3). The full width would need a
+  lens over 130 degrees tall for camera 2.
+- Seen at phone size (sheet `notes/commons/empty-chamber-12-cameras.jpg`, sent to Sam): 2, 6 and 8 read as the
+  Commons; the close cameras (3, 4, 5, 7, 10-12) show only bench backs, the chair or walls (they are framed on a
+  person, and nobody is in yet). Plain: no carving yet on bench ends, table, canopy or panelling (the real room is
+  densely carved), no papers, no screens, no hanging microphones visible at this size.
+- Not done: rule 89 critique of the room (not run: cost); (c) the practice shot; (d) long hair.
+- Kit lesson: `sets.B` is not the `burnham` module a set file imports itself; set `sets.B.SS` (commons_set uses
+  `B = sets.B`), or the pen draws at twice the size (cost this chat about 8 steps).
+
+### Next chat (build chat 3; Opus high)
+1. Camera 1: find what its still shows (where the crowd stands, which box is bottom-left) and line it up; camera 9
+   the same.
+2. The carving and dressing the wide views need (bench-end tops, table's carved sides, the canopy, gallery fronts,
+   papers on benches, the small TV screens on the gallery fronts), each new piece drawn alone and critiqued once
+   (rule 89).
+3. (c) the practice shot from camera 2: the room full (hundreds seated in stepped rows), people kit crowds.
+4. (d) long hair, the solid long cut, on its own cost line (learning).
