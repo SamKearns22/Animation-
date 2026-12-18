@@ -269,6 +269,7 @@ def _acting_side():
 
 import acting as _AC       # noqa: E402  the kit holds no film: each film hands it its own side
 _AC.register(NAME, _acting_side)
+_AC.RAISED.add('visor')    # Cyclops's two fingers at his visor: bent on purpose, aimed at no target (handcheck)
 _MOVES = {}
 
 

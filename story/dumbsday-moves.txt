@@ -14,15 +14,16 @@ place wave out: sw-30, 90, 230, out, palm          # ... flicked out and away
 place arms open: sw-50, 220, 260, down, palm         # inviting, wide and forward
 place visor: hw+18, -165, 70, out, point             # two fingers to the side of Cyclops's visor
 place shield up: 0.4sw+0, 300, 150, down, fist       # Sam Wilson's shield arm held ready, forearm forward
-place jab: sw+30, 60, 330, down, point          # a point at Doom, a little off the lens so the finger shows
-place hammer point: sw+60, 60, 230, out, fist        # Steve aims Mjolnir at Doom: the fist at shoulder height
+place jab: sw+216, 40, 368, down, point         # a straight-armed point at Doom, 32 deg off the lens so the forearm reads (handcheck READ 45%, BENT 40)
+place palm wide: sw+130, 190, 190, down, palm        # Reed's hand opening wider, out to his side (palm open aimed its forearm at the lens)
+place hammer point: sw+200, 50, 370, out, fist       # Steve aims Mjolnir at Doom, arm out straight a little off the lens (the forearm at the lens hid the hand)
 
 
 ## s1: steve, line 1, lands on "stop"
 row: 1 "Hey, Doomsday. We're here to stop you..." | proud (clear), grin as in the still | point (with the hammer, toward Doom), then shrug slight
 face: proud clear
 R: rest at start | rest at "here" | hammer point at "stop" | hammer point at "everything" | rest at "everything" +0.6
-L: rest at start | rest at "some" -0.2 | palm open at "reason" | rest at "reason" +0.8
+L: rest at start | rest at "some" -0.2 | palm open at "reason" | palm open at cut | rest at cut +0.4   # held through the cut (rule 72)
 body: lean 3 from "stop" -0.2 to "everything" +0.4, rise 0.3, fall 0.4
 keys shoulders: 0 at "some" -0.3 | -22 at "reason" | -22 at "reason" +0.3 | 0 at "reason" +0.8
 idle: roll 1 shifts 81 1.0 1.8
@@ -84,25 +85,26 @@ idle: roll 1 shifts 89 1.0 1.8
 row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out as the still; NEW gesture: arms drop from the pose; then palms up; floats, slow bob
 both: grand at start | grand at "Um" -0.1 | hang fwd at "Um" +0.3 | rest at "Um" +0.75
 body: slump 0.6 from "Um" -0.05 over 0.5
-gesture: palms up from "didn't" -0.5
+gesture: palms up from "do" -0.3                 # its settle falls after the cut (rule 72)
 
 ## s3: thor, line 3, lands on "lie"
 row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point (jabbing finger); lightning flare in the other hand (effect)
 face: furious slight | irritated slight from "know"
-R: rest at start | jab at "lie" | rest at "lie" +0.3 | jab at "us" +0.1 | rest at "know" +0.3 | jab at "turd" | rest at "turd" +0.7
+R: rest at start | rest at "lie" -0.35 | jab fist at "lie" -0.1 | jab at "lie" | jab at "us" +0.1 | jab fist at "us" +0.22 | rest at "know" +0.3 | rest at "turd" -0.4 | jab fist at "turd" -0.1 | jab at "turd" | jab at cut | rest at cut +0.4
+# each jab rises as a fist and the finger snaps out at the end (a bent point in passing reads as a thumbs-up)
 body: lean 4 from "lie" -0.2 to "us" +0.4, rise 0.25, fall 0.35
 idle: roll 1 shifts 91 1.0 1.8
 
 ## s4: cyclops, line 4, lands on "everything"
 row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | NEW gesture: touches his visor; head shake (small)
 face: irritated slight
-R: rest at start | visor at "everything" | visor at "cheap" | rest at "muddy" +0.2
+R: rest at start | visor at "everything" | visor at "cheap" | rest at "muddy" -0.15   # back down well before the cut (rule 72)
 gesture: head shake slight from "muddy" -0.7
 
 ## s5: reed, line 5, lands on "millions"
 row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening wider), then point
 face: smug slight
-R: rest at start | palm up at "millions" | palm open at "millions and millions" +0.9 | palm open at "playstation" -0.6 | jab at "cutscene" | rest at "cutscene" +0.9
+R: rest at start | palm up at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
 L: rest at start | palm up at "millions" | rest at "playstation" -0.3
 idle: roll 1 shifts 92 1.0 1.8
 
@@ -119,7 +121,7 @@ keys head_yaw: 0 at start | 0 at "why are we" | -28 at "why are we" +0.4 | 28 at
 
 ## s8: doom, line 8, lands on "terrible"
 row: 8 "The script is terrible! I honestly couldn't tell you!" | mask (none) | shrug big (both arms up, palms open); NEW gesture: arms drop and slap his sides
-both: rest at start | arms up at "terrible" | arms up at "couldn't" | slap at "tell" | slap at "tell" +0.15 | rest at "tell" +0.6
+both: rest at start | arms up at "terrible" | arms up at "couldn't" | slap at "tell" | slap at cut | rest at cut +0.3   # held on his thighs through the cut (rule 72)
 body: dip 0.5 from "tell" -0.05 to "tell" +0.25, rise 0.08, fall 0.3
 keys shoulders: 0 at start | -18 at "terrible" | -18 at "couldn't" | 6 at "tell" | 0 at "tell" +0.5
 
@@ -165,6 +167,7 @@ gesture: nod from "bad"
 row: 9 (listening) | defeated (clear) | poster pose loosening
 face: defeated clear
 body: slump 0.4 from "really" +0.3 over 1.0
+idle: roll 2.5 shifts 87 1.1 2.0                 # her habit carries on (frozen 2.5 s without it)
 
 ## s9: yelena, line 9
 row: 9 (listening) | sheepish (clear) | nod

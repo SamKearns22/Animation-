@@ -612,7 +612,8 @@ def install():
 
     def person(img, cam, x, y, s, sp, t, yaw, joints=None, head_yaw=None, tilt=None):
         j2 = real(img, cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt=tilt)
-        if ACTIVE[0] and not V.PROBE:
+        hidden = getattr(sys.modules.get('cover'), 'HIDDEN', [0])[0]    # a measuring draw (cover.unseen)
+        if ACTIVE[0] and not V.PROBE and not hidden:
             got = probe(img, (cam, x, y, s, sp, t, yaw, joints, head_yaw, tilt))
             if got:
                 FRAME.append(got)

@@ -110,19 +110,6 @@ def held_depth(draw, near, far=None):
     return draw
 
 
-@contextlib.contextmanager
-def unseen():
-    """A drawing made only to measure (the acting kit's hidden figure that sizes a head move: Coplifting chat 6) is
-    not part of the picture: the recording is paused round it, or it was counted as a person drawn over the cast."""
-    import views
-    keep, tap = REC[0], views.TAP[0]
-    REC[0], views.TAP[0] = None, None
-    try:
-        yield
-    finally:
-        REC[0], views.TAP[0] = keep, tap
-
-
 def begin(mode='cover'):
     if REC[0] is not None and getattr(REC[0], 'watch', False):
         import placed
@@ -222,13 +209,22 @@ def repaint_since(n, img, before):
 def unseen():
     """Whatever is drawn inside never reaches the picture (a scratch layer: a shadow's shape, a measuring pass), so it
     is not recorded (patriots5 chat 17: the Patriot drawn again for his moonlight shadow was judged as drawn over Danny's
-    head)."""
-    was = REC[0]
-    REC[0] = None
+    head; Coplifting chat 6: the acting kit's hidden figure that sizes a head move, counted as a person drawn over the
+    cast). The views tap is paused too, and HIDDEN tells the hand check (Dumbsday animatic chat 2: the measuring figure
+    of each nod was probed 27 times and read as hands over the whole line-up). This was two functions of one name; the
+    second hid the first, so the tap was never paused."""
+    import views
+    was, tap = REC[0], views.TAP[0]
+    REC[0], views.TAP[0] = None, None
+    HIDDEN[0] += 1
     try:
         yield
     finally:
-        REC[0] = was
+        REC[0], views.TAP[0] = was, tap
+        HIDDEN[0] -= 1
+
+
+HIDDEN = [0]                                  # inside unseen(): a drawing that never reaches the picture
 
 
 def mark():
