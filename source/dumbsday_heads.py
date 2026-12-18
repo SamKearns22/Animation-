@@ -51,6 +51,8 @@ def tile(sp, yaw=0.0, T=360):
     B.SS = 1
     im = Image.new('RGBA', (1080, 1920), (255, 255, 255, 255))
     V.person(im, B.Cam(1.0, 540, 960), 540, 900, 1.6, dict(sp), 0.0, yaw)
+    import house_look                                # rule S7: the paper look on the whole frame, then the crop
+    im = house_look.for_sam(im.convert('RGB'))
     return im.crop((170, 260, 910, 1000)).convert('RGB').resize((T, T))
 
 
