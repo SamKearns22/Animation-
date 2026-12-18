@@ -95,3 +95,5 @@ table and names in the Move lines, and says NOT READY for any thing it cannot pl
   KEEP_CLEAR line and the false desk-over-Trump lines are gone; the solid room now finds Trump 6-11 cm inside the
   desk top whenever he stands at his mark (9.75-30.25 s: body, thighs, forearms, hands): the known "belly ~12 cm
   inside the desk" note, hidden from the lens. The bottle cut-off is caught with no list.
+- Sam, 18 Dec: "Vetoed is finished and posted. No changes can be made to it." The desk finding stays a lesson
+  only: the solid room now sees it at blocking, so the next film is told before any move is built.
