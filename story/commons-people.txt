@@ -1,0 +1,23 @@
+# The House of Commons: the people kit's lines (notes/commons/construction-plan.md). Faces of named front-benchers
+# wait for Sam's answers (the plan's "(a)" table); this file holds only the crowd of MPs for now.
+
+# mps: Member of Parliament (a crowd: member i fills a bench seat; dress from the 17 Dec stills: dark suits, white or
+# pale shirts, ties for the men; the women's jackets darker on the whole with red, white, purple and pink among them)
+crowd: mps
+mix: london
+hats: 0
+body: 1.76 m, head 66 x 96
+outfit (5i+s): suit, shirt white, tie 150 30 40, shoes 24 20 18; suit, shirt white, tie 40 70 150, shoes 24 20 18; suit, shirt 220 230 244, tie 120 40 90, shoes 24 20 18; suit, shirt white, tie 160 40 40, shoes 24 20 18; suit, shirt white, tie 60 110 80, shoes 24 20 18; suit, shirt 236 236 240, tie 180 140 60, shoes 24 20 18
+eyes: 80 60 44 | brows: darker hair 0.8
+seed: 900 + i
+hair (i+2s): short; side; bob; crop; bald; receding; long; short; side; pony
+face (i+2s): face_wide 0.05, jaw_wide 0.06; face_wide -0.04, chin_long 0.02; ; jaw_wide 0.08; face_wide 0.06; face_wide -0.02; face_wide -0.05, jaw_wide -0.05; jaw_wide 0.03
+hair seed (i+2s): 700; 701; 702; 703; 704; 705; 706; 707
+hair colour (i+s): 58 44 36; 30 24 22; 150 110 70; 170 166 162; 110 70 46; 196 196 192; 90 64 44
+skin (i): pale; pink; pale; olive; brown; pale; pink
+jacket (3i+s): navy; charcoal; 30 32 40; 46 54 74; 60 62 70; navy; 36 40 52
+trousers (i): darker jacket 0.6
+body (i): shoulders 150; shoulders 156; shoulders 162
+taller (7i+s): 0; 0.05; 0.1
+when hair bob; pony; long: body: 1.64 m, shoulders 138, head 62 x 96 | outfit: suit, shirt 240 238 232, no tie | jacket (i): 170 40 46; navy; 236 234 228; 30 30 34; 110 50 110; 200 70 120; 60 62 70
+when hair bald: hair colour: 128 120 114

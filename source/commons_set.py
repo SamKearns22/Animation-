@@ -94,13 +94,15 @@ def _segments():
     return [(S['bench_s'], g0), (g1, S['bench_n'])]
 
 
-def bench_rows():
-    """Five stepped rows each side. Each row: a platform (its riser faces the floor), a green leather seat, a green
+def bench_rows(only=None):
+    """Five stepped rows each side (only: a set of (side, row) to build just those). Each row: a platform (its riser faces the floor), a green leather seat, a green
     buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts."""
     S = SPEC
     parts = []
     for s in (-1, 1):
         for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
             xf = S['bench_x'] + k * S['row_d']           # this row's front (distance from the centre line)
             xb = xf + S['row_d']
             yp = S['step0'] + k * S['rise']               # its platform's top
@@ -130,6 +132,8 @@ def bench_rows():
         # the gangway steps: the cut through the rows, stepping up to the wall
         g0, g1 = S['gangway_z'] - S['gangway_w'] / 2, S['gangway_z'] + S['gangway_w'] / 2
         for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
             xf = S['bench_x'] + k * S['row_d']
             yp = S['step0'] + k * S['rise']
             parts.append(box(s * xf, s * min(xf + S['row_d'], S['wall_x']), 0.0, yp, g0, g1,
@@ -380,12 +384,14 @@ def finial(x, y, z, k=1.0):
     return parts
 
 
-def bench_end_posts():
+def bench_end_posts(only=None):
     """At each end of every bench segment, the oak end post rises above the back rail and carries a carved crown."""
     S = SPEC
     parts = []
     for s in (-1, 1):
         for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
             xf = S['bench_x'] + k * S['row_d']
             yp = S['step0'] + k * S['rise']
             xp = xf + 0.04 + S['seat_d'] + 0.07

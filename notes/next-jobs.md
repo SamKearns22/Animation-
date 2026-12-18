@@ -8,6 +8,10 @@ Parliament's official portraits; sheet notes/commons/front-benchers.jpg sent; su
 likely Powell; unsure: Reeves (red jacket), Whately or Trott (purple dress): asked Sam. (b) BUILT, partly lined up:
 source/commons_set.py; sheet notes/commons/empty-chamber-12-cameras.jpg sent; camera 1 not lined up, camera 9 off, no
 carving yet, no critique yet. (c) and (d) NOT STARTED. Next: the plan file's "Next chat (build chat 3)".
+Chat 3 (18 Dec, session_01U3pKQyDuUWbQk81QLCQEnz): (1) DONE cameras 1 and 9 lined up (room sizes solved with four
+cameras; the Mace's crown points to the government side). (2) DONE carving and dressing, critique two hunts, fixed;
+sheets sent. (3) DONE practice shot from camera 2, 240 MPs (story/commons-people.txt, source/commons_crowd.py), sent;
+limit: people drawn as seen from level. (4) long hair NOT STARTED. Next: the plan file's "Next chat (build chat 4)".
 
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
