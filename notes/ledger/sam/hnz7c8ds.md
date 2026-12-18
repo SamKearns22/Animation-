@@ -3,3 +3,7 @@
 ### 2026-12-18T10:59:01
 Produce a full cost audit of our last four productions. Analyse what can be done to bring us closer to our target of 15-20%.
 
+### 2026-12-18T11:23:59
+Check your answers for overconfidence.
+Verify your fixes are actionable and would produce the promised savings.
+
