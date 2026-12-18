@@ -44,3 +44,9 @@ All of these checks should be built in a manner where I don't have to worry abou
 ### 2026-12-17T22:14:58
 No, I don't want a new rule. I want the existing tools and checks to assemble what they need in order to work the first time. None of these tools should be opt-in, they should be being built from the screenplay and planning stage. Pass over to an opus chat and plan an elegant solution whereby all this is ready to go at key early stages of a Build. For example, it is madness that the clipping checks and the solid rooms and items check were not filled in for this movie, totally unacceptable
 
+### 2026-12-18T09:03:44
+Y
+1
+1
+Y
+
