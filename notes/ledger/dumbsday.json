@@ -2841,6 +2841,506 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "1fd3168a",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 0.64,
+   "src": "estimate",
+   "sid": "session_01GznaAVMaNBzj15oVVq9buL",
+   "steps": 47,
+   "hist_k": 142,
+   "kinds": {
+    "tool search": 38.4,
+    "whole-file .py read": 0.9,
+    "page.py": 0.4,
+    "pictures": 2.2,
+    "reading kit code": 0.9,
+    "small shell commands (listing, moving, copying)": 0.3,
+    "edit results": 2.0,
+    "app tools (chats, files sent)": 1.1,
+    "Claude's words (thinking and writing)": 28.9,
+    "start-up reading": 21.0,
+    "messages and reminders": 3.8
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 35,
+    "whole-file .py read": 1,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 0,
+    "pictures": 3,
+    "other": 7
+   },
+   "split": {
+    "usd": 2.3387,
+    "total": 2.3387,
+    "floor_k": 59,
+    "blocks": {
+     "start-up floor": 28.4,
+     "new writes": 27.9,
+     "Claude's words": 27.5,
+     "carried history": 16.2
+    },
+    "origins": {
+     "Claude's words": 39.1,
+     "start-up floor": 28.4,
+     "result: tool search": 23.4,
+     "messages and reminders": 5.2,
+     "result: pictures": 2.0,
+     "result: whole-file .py read": 1.1,
+     "Claude's edits": 0.4,
+     "result: page.py": 0.2,
+     "result: other": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 28.4,
+     "thinking": 24.5,
+     "reading kit code": 17.2,
+     "commands": 7.8,
+     "our hooks (start-up, checks after each step)": 5.0,
+     "writing notes": 3.8,
+     "start-up and handover tools": 3.2,
+     "looking at pictures": 2.0,
+     "writing code": 1.9,
+     "reading guides": 1.9,
+     "small shell commands (listing, moving, copying)": 1.1,
+     "messages to Sam": 1.1,
+     "reading notes": 0.9,
+     "helper and chat prompts": 0.5,
+     "git and saving": 0.5,
+     "the app's notices and reminders": 0.2
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": null,
+    "work_pct": null,
+    "reads": [
+     [
+      "source/cloth.py",
+      7.1,
+      0.1035
+     ],
+     [
+      "/tmp/claude-0/s/643413862237/scratchpad/c/p1.png",
+      3.2,
+      0.0394
+     ],
+     [
+      "source/sitting_b.py",
+      2.7,
+      0.0356
+     ],
+     [
+      "guides/pose-kits.md",
+      2.0,
+      0.0313
+     ],
+     [
+      "source/sitting.py",
+      1.7,
+      0.0236
+     ],
+     [
+      "/tmp/claude-0/s/643413862237/scratchpad/c/p1c.png",
+      1.6,
+      0.0183
+     ],
+     [
+      "source/moveplan.py",
+      1.6,
+      0.0179
+     ],
+     [
+      "source/cloth_practice.py",
+      1.1,
+      0.017
+     ],
+     [
+      "notes/learn/capes/README.md",
+      1.0,
+      0.0155
+     ],
+     [
+      "source/views_d.py",
+      1.4,
+      0.015
+     ],
+     [
+      "source/dwpd.py",
+      0.7,
+      0.0086
+     ],
+     [
+      "source/actingset.py",
+      0.8,
+      0.0074
+     ],
+     [
+      "source/sets.py",
+      0.7,
+      0.0068
+     ],
+     [
+      "source/lying_c.py",
+      0.6,
+      0.0062
+     ]
+    ],
+    "base_pct": 21.2
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 6,
+     "shared:handover.py": 1,
+     "film notes": 5,
+     "guides": 1,
+     "shared:cloth.py": 6,
+     "shared:sitting.py": 1,
+     "shared:sitting_b.py": 3,
+     "shared:dwpd.py": 1,
+     "shared:views_d.py": 6,
+     "shared:moveplan.py": 1,
+     "shared:lying.py": 1,
+     "shared:lying_c.py": 1,
+     "shared:views.py": 1,
+     "shared:actingset.py": 1
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git branch --show-current; git fetch origin claude/cr",
+      "",
+      235
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "",
+      "git log --oneline -1; git checkout -q --detach origin/claude/create-claude-md-oe",
+      "",
+      266
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git merge-base --is-ancestor 0929d98 HEAD && echo ok-ancestor; python3 source/ha",
+      "",
+      12505
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/learn/capes/README.md guides/job-packs.md",
+      "A pose kit job",
+      "",
+      3996
+     ],
+     [
+      4,
+      "other",
+      "guides",
+      "guides/job-packs.md guides/pose-kits.md",
+      "Learn",
+      "",
+      8128
+     ],
+     [
+      6,
+      "other",
+      "other",
+      "",
+      "sed -n '71,234p' /tmp/claude-limits/print-932-14099.txt",
+      "",
+      4125
+     ],
+     [
+      7,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "^def \\|^class \\|^    def ",
+      "",
+      7334
+     ],
+     [
+      8,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "sed -n 300,460p source/cloth.py; sed -n 600,660p source/cloth.py; sed -n 880,929",
+      "",
+      4956
+     ],
+     [
+      9,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "sed -n '71,134p' /tmp/claude-limits/print-957-9007.txt; cd /home/user/Animation-",
+      "",
+      4207
+     ],
+     [
+      10,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "cd /home/user/Animation-; sed -n 98,250p source/cloth.py",
+      "",
+      4548
+     ],
+     [
+      11,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "box\\|Frame\\|def ",
+      "",
+      1981
+     ],
+     [
+      12,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "cd /home/user/Animation-; sed -n 372,440p source/cloth.py; sed -n 610,652p sourc",
+      "",
+      5277
+     ],
+     [
+      14,
+      "other",
+      "shared:sitting.py",
+      "source/sitting.py",
+      "^def ",
+      "",
+      6853
+     ],
+     [
+      15,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py",
+      "^def \\|^    def \\|^[A-Z_]* = ",
+      "",
+      2333
+     ],
+     [
+      16,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py",
+      "cd /home/user/Animation-; sed -n 58,66p source/sitting_b.py; sed -n 156,166p sou",
+      "",
+      5627
+     ],
+     [
+      17,
+      "other",
+      "shared:sitting_b.py",
+      "source/sitting_b.py source/*.py",
+      "realize(",
+      "",
+      5074
+     ],
+     [
+      18,
+      "other",
+      "shared:dwpd.py",
+      "source/dwpd.py source/views*.py source/views.py source/figure.py",
+      "def person",
+      "",
+      2653
+     ],
+     [
+      19,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; mkdir -p /tmp/claude-0/s/643413862237/scratchpad/c; ca",
+      "",
+      806
+     ],
+     [
+      20,
+      "other",
+      "other",
+      "",
+      "cd /home/user/Animation-; cd /tmp/claude-0/s/643413862237/scratchpad/c && sed -i",
+      "",
+      946
+     ],
+     [
+      24,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/people_parts.py source/base*.py",
+      "class Cam",
+      "",
+      1424
+     ],
+     [
+      28,
+      "other",
+      "shared:moveplan.py",
+      "source/moveplan.py",
+      "^def ",
+      "",
+      6371
+     ],
+     [
+      29,
+      "other",
+      "shared:lying.py",
+      "source/views*.py source/lying.py",
+      "^ELEV\\|^HIGH\\|_E = \\|^_E\\b\\|ELEV =",
+      "",
+      387
+     ],
+     [
+      30,
+      "other",
+      "other",
+      "source/*.py",
+      "tilt=(",
+      "",
+      527
+     ],
+     [
+      31,
+      "other",
+      "shared:lying_c.py",
+      "source/lying_c.py",
+      "cd /home/user/Animation-; sed -n 100,136p source/lying_c.py",
+      "",
+      2335
+     ],
+     [
+      32,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/sets.py",
+      "chair",
+      "",
+      634
+     ],
+     [
+      33,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/sets.py",
+      "cd /home/user/Animation-; sed -n 590,630p source/views_d.py; sed -n 125,175p sou",
+      "",
+      5299
+     ],
+     [
+      34,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_d.py",
+      "def leaned",
+      "",
+      1417
+     ],
+     [
+      35,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/actingset.py",
+      "j.get('mouth\\|j.get('face\\|'jaw'\\|j.get('expr",
+      "",
+      1499
+     ],
+     [
+      36,
+      "other",
+      "shared:actingset.py",
+      "source/actingset.py",
+      "'delight\\|'joy\\|'thrill\\|'excite\\|'scream\\|'terror\\|'fear",
+      "",
+      3019
+     ],
+     [
+      37,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "'jaw'\\|mouth_open\\|'open'",
+      "",
+      362
+     ],
+     [
+      38,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/people_parts.py source/views.py",
+      "\\['mouth'\\]\\|get('mouth'",
+      "",
+      1666
+     ],
+     [
+      39,
+      "other",
+      "film notes",
+      "notes/learn/coaster notes/learn/coaster/rider_test.py notes/learn/coaster/riders",
+      "Practice chat (18 Dec)",
+      "",
+      401
+     ],
+     [
+      41,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/learn/coaster/README.md notes/learn/coaster",
+      "cd /home/user/Animation-; python3 - <<'EOF' p='notes/dumbsday.md'; s=open(p).rea",
+      "",
+      196
+     ],
+     [
+      42,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "cd /home/user/Animation-; git diff --name-only --diff-filter=U; git diff notes/d",
+      "",
+      3252
+     ],
+     [
+      43,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/learn/coaster/README.md",
+      "<<<<\\|>>>>",
+      "",
+      155
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
