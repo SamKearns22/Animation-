@@ -14,19 +14,21 @@
 # The face tool read his premiere hair as 'bob'; the film needs 'long'. Long hair is proven front on only (flat piece,
 # rule 97 guard); turns need the solid long cut practised first (guides/methods.md).
 # Character look (references/dumbsday/character-steve-poster.jpg): light brown hair, sun-streaked; full beard a shade darker.
-head: house evans, hair long, look detail
-house: cut back_long
+head: house evans, hair back, look detail
+house: cut back_long, lip_k 0.4, crown -0.29
 hair colour: 128 92 62
+lips: 176 112 100
 beard: short 104 74 50
 body: 1.83 m, man
 
 # thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
 # Character look (character-thor-poster.jpg): brown hair swept back off the face, short full beard.
 head: house hemsworth, hair swept, look detail
-house: cut back_slick
+house: cut back_slick, face_k 1.3, jaw_k 1.18, lip_k 0.6
 hair colour: 98 70 48
+lips: 180 108 92
 beard: short 102 72 50
-body: 1.90 m, man
+body: 1.90 m, man, neck 1.35
 
 # cyclops: Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).
 # Character look (character-cyclops-poster.jpg, trailer-42): dark brown hair, the ruby visor over both eyes.
@@ -38,7 +40,7 @@ body: 1.78 m, man
 # reed: Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still 15).
 # Character look (character-reed-poster.jpg, trailer-15): dark hair swept back, grey at the temples, moustache.
 head: house pascal, hair back, look detail
-house: cut back_slick, age_boost 0.5
+house: cut back_slick, age_boost 0.5, rest_frown 0.04, lid 0.06
 hair colour: 42 34 32
 beard: moustache 40 32 30
 body: 1.73 m, man
@@ -54,7 +56,7 @@ body: 1.78 m, man
 # gambit: Gambit (Channing Tatum): line-up only, front on, silent.
 # Character look (character-gambit-poster.jpg): brown hair under a black cloth headband over the hairline, stubble.
 head: house tatum, hair swept, look detail
-house: cut side_part, headband 30 28 30
+house: cut side_part, headband 30 28 30, band_over
 hair colour: 92 62 44
 skin: 224 168 138
 body: 1.85 m, man
@@ -62,32 +64,33 @@ body: 1.85 m, man
 # shangchi: Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.
 # Character look (character-shangchi-poster.jpg): black hair, clean-shaven.
 head: house simu-liu, hair swept, look detail
-house: cut side_part, age_boost 0.25
+house: cut side_part, age_boost 0.25, rest_frown 0.035
 hair colour: 28 24 24
 body: 1.80 m, man
 
 # mystique: Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.
 # Character look (character-mystique-poster.jpg): blue skin, orange-red hair swept back with height, yellow eyes.
-# NOT yet: the raised scales and their pattern.
+# Likeness chat 4: the scales (`scales 1`), the tiara V, no brows (thin dark scale ridges), yellow eyes.
 head: house romijn, hair back, look detail
-house: cut back_slick, iris_c 236 196 40, brow_c 44 62 124, brow_thick 0.03
+house: cut back_slick, iris_c 236 196 40, brow_c 40 56 112, brow_thick 0.02, scales 1, tiara 214 170 60
 skin: 62 92 158 | hair colour: 196 84 40
 lips: 92 104 156
 body: 1.80 m, woman
 
 # nightcrawler: Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.
 # Character look (character-nightcrawler-poster.jpg; crouched at the front of still 01): blue skin, silver-grey hair
-# swept back, yellow eyes. NOT yet: face markings, pointed ears.
+# swept back, yellow eyes. Likeness chat 4: raised markings, pointed ears, yellow eyes with only a pinpoint pupil.
 head: house cumming, hair swept, look detail
-house: cut back_slick, iris_c 236 196 40, brow_c 46 62 120, beard 0
+house: cut back_slick, iris_c 240 204 46, iris_r 1.15, pupil_r 0.18, brow_c 46 62 120, beard 0, markings 1, ear_point 0.9
 skin: 66 90 156 | hair colour: 178 180 190
 lips: 96 100 150
 body: 1.73 m, man
 
 # beast: Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.
 # Character look (character-beast-poster.jpg; the figure seen from behind in still 01): blue-grey fur over the
-# whole head, big brow, swept-back mane, fangs. NOT possible with the face tool: a fur head is NEW (practise first).
+# whole head, big brow, swept-back mane, fangs. Likeness chat 4: the fur head drawn over Grammer's measured face
+# (`fur C`: brow ridge, flaring sideburns, lower fangs; the mane is the cut, the jaw fur the short beard).
 head: house grammer, hair back, look detail
-house: cut back_slick
-skin: 64 84 150 | hair colour: 118 126 150
+house: cut back_slick, fur 66 82 138, ear_point 0.6, eye_scale 0.85, iris_c 200 170 60, brow_c 58 72 122, brow_thick 0.085
+skin: 92 120 190 | hair colour: 70 86 142
 body: 1.83 m, man

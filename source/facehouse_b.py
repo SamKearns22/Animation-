@@ -194,9 +194,20 @@ def face_layout(kh):
     meas = dict(kh['meas'])
     lo = EYE_OPEN_HEAD if kh.get('head') and kh.get('head_m') else EYE_OPEN_MIN
     meas['eye_open'] = max(meas.get('eye_open', lo), lo)
+    if kh.get('lip_k'):                                    # Dumbsday (Sam on Steve, 18 Dec: "massive lips"): the
+        meas['lip_top'] *= kh['lip_k']                     # lips' height scaled (a grinning photo measured them tall)
+        meas['lip_low'] *= kh['lip_k']
     hd = None
+    if not (kh.get('head') and kh.get('head_m')):          # (face_k / jaw_k below) on a head drawn from the pick's
+        meas['face_wide'] *= kh.get('face_k', 1.0)         # measures alone: the face's width, the jaw's share of it
+        meas['jaw_wide'] = min(0.98, meas['jaw_wide'] * kh.get('jaw_k', 1.0))
     if kh.get('head') and kh.get('head_m'):                # chat 16: the whole head as measured (measure_head())
         hd = drawn_head(kh['head_m'], kh.get('shape_push', SHAPE_PUSH), kh.get('card'))
+        if kh.get('face_k') or kh.get('jaw_k'):            # Dumbsday (Sam on Thor, 18 Dec: "face too thin ... one of
+            fk, jk = kh.get('face_k', 1.0), kh.get('jaw_k', 1.0)   # the world's most recognisable beefcakes"): the
+            hd = dict(hd, rows=[(v, None if a is None else a * fk * (1 + (jk - 1) * _smooth((v - 0.3) / 0.5)),   # face
+                                 None if b is None else b * fk * (1 + (jk - 1) * _smooth((v - 0.3) / 0.5)))   # wider,
+                                for v, a, b in hd['rows']])                                   # the jaw wider again
         meas['face_wide'] *= feature_scale(kh, hd, meas, kh.get('shape_push', SHAPE_PUSH))
     L = FA.layout(meas)
     if hd:                                                 # chat 17: the widths every part reads (ears, age lines,
@@ -204,6 +215,8 @@ def face_layout(kh):
         r = [(q[0], q[1]) for q in hd['rows'] if q[1] is not None]
         w = lambda v: 2 * float(np.interp(v, *zip(*r)))   # noqa: E731
         L.update(fw=2 * _cheek(r), jw=w(PROP_ROWS[1]), fhw=w(0.1))
+    if kh.get('crown') is not None:                        # the skull's top where the people file sets it
+        L['crown_set'] = kh['crown']
     L['brow_y'] += L['eh'] / 1.8 * (kh.get('lid', LID0) - LID0)
     if (kh.get('brow') or {}).get('high'):                 # browcheck() measured the photos: the brows sit as hers
         L['brow_y'] += (_brow_gap(L, kh) - kh['brow']['high']) * L['ew']
@@ -348,13 +361,17 @@ def _head(img, p, sp, t, hx, hy):
     if curtains:
         braids_behind(p, f, L, hc, kh, sp)
     if not curtains:                                      # her plaits cover the ears
-        ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0), sp.get('_ear_turn', 0.0))
-    o = curve(f.pts(face_outline(L, -0.42 if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
+        ears(p, FF.ears, _ear_L(L), skin, kh.get('ear_k', 1.0), sp.get('_ear_turn', 0.0), kh.get('ear_point', 0.0))
+    o = curve(f.pts(face_outline(L, kh.get('crown', -0.42) if not curtains else _hair(L, kh)['crown'] + 0.06)), 4)
     if tf is not None:                                    # tipped: the outline is the solid head's own edge
         import turnhead as TH
         o = [(x, y) for x, y, _, _ in TH.silhouette(tf)]
         tf.drawn_outline = o
     p.poly(o, skin, INK, 2.6)
+    if kh.get('scales'):                                  # Dumbsday: Mystique's scales, Nightcrawler's markings,
+        scales(p, f, L, skin, kh['scales'])               # on the skin, under the eyes
+    if kh.get('markings'):
+        markings(p, f, L, skin, kh['markings'])
     if lk['sockets'] and kh['eyes'].get('shade', 0) >= 0.1:
         sockets(p, FF.eyes, L, skin, kh['eyes']['shade'])
     ey = kh['eyes']
@@ -364,7 +381,8 @@ def _head(img, p, sp, t, hx, hy):
             wide=sp.get('wide', 0.0))   # Sam, 29 Nov (The Patriot 5): "wide eyes as he suddenly pops up": the stare (0..1)
     if kh.get('lashes'):
         lashes(p, FF.eyes, L, sp, kh['lashes'], _eye(kh, 'eye_scale', 1.0))
-    FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0), sp.get('frown', 0.0),
+    FA.brows(p, FF.brows, L, sp['brow_c'], kh.get('brow_thick', 0.05), sp.get('brow_up', 0.0),
+             sp.get('frown', 0.0) + kh.get('rest_frown', 0.0),   # Dumbsday (Reed): a firmer resting brow
              kh.get('brow_arch', 0.0), kh.get('brow_taper', 0.0), _peak(kh))
     hide = (lambda v, least: tf.hidden_by_tip(0.0, v, least)) if tf is not None else (lambda v, least: False)
     if not hide(L['nose_y'], 0.12):                       # tipped far down, the nose and mouth go under the head
@@ -401,7 +419,11 @@ def _head(img, p, sp, t, hx, hy):
         cr = _hair(L, kh)['crown'] if curtains else -0.46
         hard_hat(p, f, L, kh, cr, max(_face_u(L, 0.0) + 0.1, L['fw'] * 0.5 + 0.08))
     if kh.get('headband'):                                # Dumbsday: Gambit's band over the hair
-        headband(p, f, L, kh)
+        headband(p, f, L, kh, hc)
+    if kh.get('tiara'):                                   # Dumbsday: Mystique's tiara; Beast's fur pieces
+        tiara(p, f, L, kh)
+    if kh.get('fur'):
+        fur(p, f, L, skin, kh)
     if kh.get('glasses'):
         glasses(p, FF.lens, L, kh['glasses'])
     if kh.get('visor'):                                   # Dumbsday: Cyclops' ruby visor over both eyes
@@ -443,12 +465,12 @@ def _focus_room(L, kh):
     return _face_u(L, L['eye_y']) - outer - 0.012
 
 
-def ears(p, f, L, skin, k=1.0, turn=0.0):
+def ears(p, f, L, skin, k=1.0, turn=0.0, point=0.0):
     """The house ears (FA.ears); `ear_k` in the person's lines (Milburn chat 5, McFadden's): bigger, standing out
     from the head by as much again. `turn` (-1..1, Sam 10 Dec: "her ear vanishes when she turns"): the head's leftover
     turn in the front drawing as a share of the 22.5 degrees where views.snap swaps to the turned drawing (which has
     only the near ear); the far ear (our left for a turn to the right, + ) narrows and slides in to nothing by then."""
-    if k == 1.0:
+    if k == 1.0 and not point:
         return FA.ears(p, f, L, skin, turn)
     far = -1 if turn > 0 else 1
     w = min(1.0, abs(turn))
@@ -461,7 +483,8 @@ def ears(p, f, L, skin, k=1.0, turn=0.0):
         ex, ey = f(sgn * (L['fw'] * 0.5 + 0.01 + 0.03 * (k - 1)), 0.42)
         if kx < 1.0:
             ex -= sgn * 11 * k * (1.0 - kx)           # slides in behind the cheek as it narrows
-        p.poly(oval(ex, ey, 11 * k * 1.15 * kx, 24 * k, 20), skin, INK, 2.4)
+        p.poly(ear_shape(ex, ey, 11 * k * 1.15 * kx, 24 * k, sgn, float(point)) if point else
+               oval(ex, ey, 11 * k * 1.15 * kx, 24 * k, 20), skin, INK, 2.4)
         p.line([(ex - sgn * 2 * k * kx, ey - 10 * k), (ex + sgn * 3 * k * kx, ey), (ex - sgn * 1 * k * kx, ey + 10 * k)], dk(skin, 0.7), 1.4)
 
 
@@ -1093,13 +1116,16 @@ def visor(p, f, L, kh):
                 p.line(f.pts(strap), frame, 0.22 * ew * FA.H)
 
 
-def headband(p, f, L, kh):
+def headband(p, f, L, kh, hc=None):
     """Gambit's headband: a cloth band laid over the hairline, a little lower at the middle (round the brow), knotted
     out of sight behind; drawn over the hair (poster 3: the hair stands up over it)."""
     col = tuple(kh['headband'])
     v1 = L['brow_y'] - 0.045                            # low across the forehead, just over the brows (poster 3)
     v0 = v1 - 0.105
     W = _face_u(L, v1) + 0.012                          # to the head's own edge: it wraps round, no square ends
+    if kh.get('band_over'):                             # likeness chat 4: the ends under the side hair, and the
+        W -= 0.03                                       # band as wide as the pictures' (a third of the forehead)
+        v0 = v1 - 0.15
     us = np.linspace(-W, W, 25)
     sag = lambda u: 0.012 * math.cos(u / W * math.pi / 2)            # noqa: E731
     pinch = lambda u: 0.02 * (abs(u) / W) ** 6                         # noqa: E731  the ends round off at the sides
@@ -1112,3 +1138,170 @@ def headband(p, f, L, kh):
         fold = [(u, v0 + (v1 - v0) * k + sag(u)) for u, _ in top[3:-3]]
         if len(fold) >= 2:
             p.line(f.pts(fold), dk(col, 0.8) if sum(col) > 150 else blend(col, (120, 116, 120), 0.35), 1.2)
+    if kh.get('band_over') and hc is not None:          # likeness chat 4 (Gambit's 5 pictures): the hair spills OVER
+        rng = _rand(21)                                 # the band: locks hang over its top edge, the ends are covered,
+        hcol = tuple(int(c) for c in hc)                # one lock falls over it on his right (our left)
+        locks = []
+        for u0, w, k in ((-0.2, 0.09, 0.45), (0.04, 0.08, 0.3), (0.22, 0.08, 0.38)):   # three locks over its top edge
+            u0 += rng.uniform(-0.01, 0.01)
+            drop = (v1 - v0) * k
+            locks.append([(u0 - w, v0 - 0.04), (u0 + w, v0 - 0.04)] +
+                         [(u0 + w * math.cos(a), v0 + sag(u0) + drop * math.sin(a)) for a in np.linspace(0.2, math.pi - 0.2, 6)])
+        locks.append([(-0.27, v0 - 0.04), (-0.12, v0 - 0.04), (-0.15, v1 + 0.07), (-0.2, v1 + 0.04), (-0.25, v1 - 0.01)])
+        for lk in locks:
+            s_ = _seen(f, lk, 0.05)
+            if len(s_) == len(lk):
+                p.poly(f.pts(lk), hcol, INK, 1.6)
+
+
+# Dumbsday (likeness chat 4, 18 Dec; Sam: Mystique's scales and Nightcrawler's markings built here, no practice chat).
+# Skin pieces drawn ON the face (front: after the outline, under the eyes; turned: _turn_face, on the face's own
+# surface), and pieces worn over it (after the hair), all in face units through the face frame so they turn:
+#   `house: scales D`   Mystique: dark raised scale patches (leopard-like mottling, a light rim on the upper side)
+#                       over forehead, round the eyes, cheeks, jaw and chin; the nose bridge and lips left clear
+#                       (character-looks.txt); D the density (1 as the references, more is denser)
+#   `house: markings D` Nightcrawler: fainter raised lines: arcs over the brows, curves down each cheek, one on the chin
+#   `house: tiara C`    Mystique: the small gold V at the middle of the hairline, its point down the forehead
+#   `house: ear_point K` pointed ears (Nightcrawler, Beast): the ear's top drawn out to a tip, up and back
+#   `house: fur C`      Beast: the heavy brow ridge, fur sideburns flaring out and down the cheeks, lower fangs
+def _rand(seed):
+    import random
+    return random.Random(seed)
+
+
+def _clear(L, u, v):
+    """True where the references leave the blue skin clear of scales: the eyes, the nose bridge, the lips."""
+    au = abs(u)
+    if ((au - L['ecx']) / (L['ew'] * 0.78)) ** 2 + ((v - L['eye_y']) / (L['eh'] + 0.045)) ** 2 < 1.0:
+        return True
+    if au < L['nw'] * 0.32 and L['eye_y'] - 0.02 < v < L['nose_y'] + 0.04:
+        return True
+    if au < L['mw'] * 0.62 and L['lip0'] - 0.035 < v < L['lip17'] + 0.03:
+        return True
+    return False
+
+
+def scales(p, f, L, skin, d=1.0):
+    """Mystique's raised scale patches (character-looks.txt: dark raised patches over forehead, round the eyes, cheeks
+    and chin, leopard-like; the nose bridge and lips clearer). Each patch a small irregular blob in a dark blue, a
+    light rim on its upper edge (raised, lit from above); some are rings with a lighter middle (the rosettes)."""
+    d = 1.0 if d is True else float(d)
+    rng = _rand(11)
+    dark, rim = dk(skin, 0.62), blend(skin, (236, 244, 255), 0.18)
+    step = 0.04 / max(0.4, d) ** 0.5                    # close set: the thin blue gaps between read as a net
+    for v in np.arange(-0.34, 0.96, step):
+        for u in np.arange(-0.45, 0.45 + 1e-6, step):
+            uu = u + rng.uniform(-0.4, 0.4) * step + (step / 2 if int(v / step) % 2 else 0.0)
+            vv = v + rng.uniform(-0.4, 0.4) * step
+            if abs(uu) > _face_u(L, vv) - 0.035 or _clear(L, uu, vv):
+                continue
+            mid = abs(uu) < 0.09 and vv > L['eye_y']        # the middle of the face below the eyes: sparser
+            if mid and rng.random() < 0.45:
+                continue
+            r = step * rng.uniform(0.5, 0.66)
+            n = 7
+            blob = [(uu + r * rng.uniform(0.75, 1.2) * math.cos(a), vv + r * 0.8 * rng.uniform(0.75, 1.2) * math.sin(a))
+                    for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+            seen = _seen(f, blob, 0.12)
+            if len(seen) < n:
+                continue
+            p.poly(f.pts(blob), dark, None, 0)
+            if rng.random() < 0.35:                         # a rosette: the middle lighter
+                p.poly(f.pts([(uu + 0.45 * (a - uu), vv + 0.45 * (b - vv)) for a, b in blob]), dk(skin, 0.8), None, 0)
+            top = [q for q in blob if q[1] <= vv][:4]
+            if len(top) >= 2:
+                p.line(f.pts(sorted(top)), rim, 1.0)
+
+
+def markings(p, f, L, skin, d=1.0):
+    """Nightcrawler's raised markings (character-looks.txt: darker raised lines on forehead and cheeks, fainter than
+    Mystique's): three arcs over each brow towards the middle, two curves down each cheek from under the eye, one
+    mark on the chin. Each a dark line with a light line just under it (raised)."""
+    d = 1.0 if d is True else float(d)
+    dark, rim = dk(skin, 0.6), blend(skin, (236, 244, 255), 0.3)
+    w = 2.2 * d
+    ex, ew, ey, by = L['ecx'], L['ew'], L['eye_y'], L['brow_y']
+    lines = []
+    for sgn in (-1, 1):
+        for k in range(3):                                  # the forehead: arcs rising from the brow's outer end
+            v0 = by - 0.07 - 0.07 * k
+            lines.append([(sgn * (ex + ew * (0.55 - 0.15 * k) - 0.012 * j * 0), v0 + 0.0) for j in range(1)] +
+                         [(sgn * (ex + ew * (0.55 - 0.15 * k) - (ex + ew * 0.4) * t), v0 - 0.05 * math.sin(t * math.pi))
+                          for t in np.linspace(0.08, 0.72, 8)])
+        for k in range(2):                                  # the cheeks: curves from under the eye down and in
+            u0 = sgn * (ex + ew * (0.1 + 0.35 * k))
+            lines.append([(u0 - sgn * 0.05 * t * t, ey + ew * 0.75 + (0.22 - 0.04 * k) * t) for t in np.linspace(0, 1, 8)])
+    lines.append([(0.06 * math.cos(a), L['lip17'] + 0.09 + 0.025 * math.sin(a)) for a in np.linspace(0.3, math.pi - 0.3, 7)])
+    for ln in lines:
+        s = _seen(f, ln, 0.12)
+        if len(s) >= 3:
+            p.line(f.pts([(u, v + 0.012) for u, v in s]), rim, w * 0.8)
+            p.line(f.pts(s), dark, w)
+
+
+def tiara(p, f, L, kh):
+    """Mystique's small gold tiara: a V at the middle of the hairline, its point down the forehead (references 02-05)."""
+    col = tuple(kh['tiara']) if isinstance(kh['tiara'], tuple) else (214, 170, 60)
+    by = L['brow_y']
+    v0, v1 = by - 0.21, by - 0.045
+    V = [(-0.075, v0), (-0.045, v0), (0.0, v1 - 0.04), (0.045, v0), (0.075, v0), (0.0, v1)]
+    if len(_seen(f, V, 0.1)) == len(V):
+        p.poly(f.pts(V), col, INK, 1.8)
+        p.poly(f.pts(oval_uv(0.0, v1 - 0.06, 0.016, 0.02)), (240, 220, 150), dk(col, 0.6), 1.0)   # the small jewel
+
+
+def oval_uv(u, v, ru, rv, n=12):
+    return [(u + ru * math.cos(a), v + rv * math.sin(a)) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+
+
+def ear_shape(ex, ey, rx, ry, sgn, k):
+    """An ear's outline drawn out to a point at its top, up and back (sgn: +1 the ear on our right, the tip leans that
+    way, away from the face); k 0 is the house oval."""
+    out = []
+    for a in np.linspace(0, 2 * math.pi, 28, endpoint=False):
+        x, y = rx * math.cos(a), ry * math.sin(a)
+        up = max(0.0, -math.sin(a)) ** 5                    # the top of the ear only
+        out.append((ex + x * (1 - 0.35 * up) + sgn * k * rx * 1.1 * up, ey + y - k * ry * 0.75 * up))
+    return out
+
+
+def fur(p, f, L, skin, kh):
+    """Beast's fur head over the measured face (character-looks.txt, 7 pictures): fur sideburns flaring out past the
+    cheeks and down into the collar, a very heavy brow ridge shading small deep eyes, two lower fangs. The mane is the
+    hair cut; the fur on the jaw is the solid short beard, both in the fur's colour."""
+    col = tuple(kh['fur'])
+    rng = _rand(5)
+    by, ey, ew, ex = L['brow_y'], L['eye_y'], L['ew'], L['ecx']
+    for sgn in (-1, 1):                                     # the sideburns: from the temple, out and down, tufted
+        v0 = ey - 0.04                                      # from the temple, beside the eye, down past the jaw
+        inner = [(sgn * (_face_u(L, v) - 0.015 - 0.06 * math.sin(math.pi * (v - v0) / (0.9 - v0))), v)
+                 for v in np.linspace(v0, 0.9, 9)]
+        inner = FA.tufts(inner, 0.016, 0.04, out=sgn, seed=7 + sgn)
+        outer = [(sgn * (_face_u(L, v) + 0.02 + 0.14 * ((v - v0) / (0.98 - v0)) ** 0.8), v)
+                 for v in np.linspace(v0, 0.98, 9)]
+        outer = FA.tufts(outer, 0.028, 0.045, out=-sgn, seed=3 + sgn)
+        shape = inner + outer[::-1]
+        s = _seen(f, shape, -0.6)
+        if len(s) >= 6:
+            p.poly(f.pts(s), col, None, 0)                  # filled; inked along the outer, tufted edge only
+            so = _seen(f, outer, -0.6)                      # (an inked inner edge read as an ear flap)
+            if len(so) >= 2:
+                p.line(f.pts(so), INK, 2.2)
+            for t in range(5):                              # a few strokes along the fur, down and out
+                v = by + 0.08 + 0.12 * t
+                u = sgn * (_face_u(L, v) - 0.01)
+                st = _seen(f, [(u, v), (u + sgn * 0.05, v + 0.07)], -0.6)
+                if len(st) == 2:
+                    p.line(f.pts(st), dk(col, 0.72), 1.4)
+    ridge_t = [(u, by - 0.055 - 0.02 * math.cos(u / (ex + ew) * math.pi / 2)) for u in np.linspace(-(ex + ew * 0.8), ex + ew * 0.8, 15)]
+    ridge_b = [(u, by + 0.03 + 0.018 * math.cos(u / ex * math.pi) + 0.03 * (abs(u) < 0.05)) for u, _ in ridge_t]
+    sr_t, sr_b = _seen(f, ridge_t, 0.05), _seen(f, ridge_b, 0.05)
+    if len(sr_t) >= 3 and len(sr_b) >= 3:
+        p.line(f.pts([(u, v + 0.02) for u, v in sr_b]), dk(skin, 0.7), 4.0)    # the shelf's shadow over the eyes
+        #                                                   (the brows themselves: thick, fur-coloured, people file)
+    my = L['lip17'] - 0.02
+    for sgn in (-1, 1):                                     # the lower fangs, up over the top lip
+        u = sgn * L['mw'] * 0.26
+        fang = [(u - 0.022, my), (u + 0.022, my), (u + sgn * 0.004, my - 0.07)]
+        if len(_seen(f, fang, 0.1)) == 3:
+            p.poly(f.pts(fang), (246, 242, 230), INK, 1.4)

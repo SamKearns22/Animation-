@@ -52,3 +52,12 @@ beast        7: blue fur over the whole head; a mane of long blue-grey hair swep
              wave; fur sideburns flaring out and down the cheeks into a fur collar; a very heavy brow ridge, a broad
              flat nose, a wide mouth with lower fangs showing; small eyes deep under the brow; pointed ears.
              differs: mane height; how far the sideburns flare.
+# Sam's two Steve pictures (18 Dec, likeness chat 4: character-steve-06/07-sam-trailer.jpg; Sam's note: "still has
+# massive hair and massive lips, you may want to redo him from scratch"). They show: the hair parted just off the
+# middle and combed straight back off the forehead, lying FLAT and close on top (the head's own shape, no height),
+# falling straight down the sides past the ears to just under the jaw, the ends flicking out a little; ears hidden.
+# Beard full but short and neat, darker than the hair; the lips thin, mostly hidden in the beard.
+# Sam's two Thor pictures (18 Dec, likeness chat 4: character-thor-07/08-sam-trailer.jpg; Sam's note: "face too thin
+# -- Chris Hemsworth one of the world's most recognisable beefcakes"). They show: a BROAD face and square jaw, a thick
+# neck as wide as the jaw, huge shoulders; the sides cut very short (faded), the top short, brushed up and back with
+# a little height at the front; a full short beard and moustache, reddish brown, a shade warmer than the hair.

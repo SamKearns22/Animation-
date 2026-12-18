@@ -950,10 +950,38 @@ def draw(img, p, f, cut, hc, head_poly, lw=2.4, strands=True):
         _tones(img, base, f, S, x0, y0, fill, tuple(hc), cut['tones'])
     if strands:
         _strands(img, base, f, S, hz, fill, x0, y0, tuple(hc))
+    if cut.get('curls'):
+        _curls(img, base, fill, tuple(hc), cut['curls'])
     dd = ImageDraw.Draw(img)
     for q in loops:
         dd.line(q + q[:1], fill=INK, width=base.w(lw), joint='curve')
     return np.asarray(fill) > 0
+
+
+def _curls(img, base, fill, hc, curls):
+    """Likeness chat 4 (Nightcrawler's curly hair, Beast's fur): `curls` (n, size): n small open curls, darker than the
+    hair, scattered inside its fill (size in face heights of the drawn hair's height), each a three-quarter ring."""
+    from PIL import ImageDraw
+    import random
+    a = np.asarray(fill) > 0
+    ys, xs = np.nonzero(a)
+    if len(xs) < 50:
+        return
+    n, size = curls
+    hgt = ys.max() - ys.min()
+    r = max(3, int(size * hgt))
+    rng = random.Random(len(xs) % 9973)
+    dd = ImageDraw.Draw(img)
+    col = tuple(int(c * 0.72) for c in hc)
+    lit = tuple(min(255, int(c * 1.12 + 18)) for c in hc)
+    for _ in range(int(n)):
+        i = rng.randrange(len(xs))
+        x, y = int(xs[i]), int(ys[i])
+        if not (a[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1].all()):
+            continue                                       # whole inside the hair only
+        s0 = rng.uniform(0, 360)
+        dd.arc((x - r, y - r, x + r, y + r), s0, s0 + 260, fill=col, width=max(1, base.w(1.6)))
+        dd.arc((x - r + 2, y - r + 2, x + r - 2, y + r - 2), s0 + 20, s0 + 160, fill=lit, width=1)
 
 
 def _tones(img, base, f, S, x0, y0, fill, hc, tones):
@@ -1187,3 +1215,87 @@ CUTS['back_long'] = _cut('swept_back', 0.9, 1.6, lean=0.0,
                          edge=[(0, -0.08), (22, -0.09), (38, -0.12), (50, -0.06), (58, 0.06), (66, 0.3), (74, 0.55),
                                (88, 0.6), (102, 0.64), (118, 0.7), (145, 0.76), (180, 0.8)],
                          tufts=(0.16, 0.02, 11), loose=(10, 0.07, 11), smooth=200)
+
+
+# Likeness chat 4 (18 Dec): each hero's cut from what his 5+ in-film pictures AGREE on
+# (references/dumbsday/character-looks.txt), three versions a, b, c differing in what they DISAGREE on ("differs:").
+# Read with hairfit through source/dumbsday_hairfit.py (the drawn skull sits a little above the pictures' hair top
+# on these heads: tops kept thin where the hair lies flat).
+def _flat(t):
+    return [(-1.0, t * 0.8), (-0.5, t), (0.0, t), (0.5, t), (1.0, t * 0.9)]
+
+
+def _lift(t0, t1):
+    """A top rising from t0 at the crown's back to t1 over the forehead (swept up and back)."""
+    return [(-1.0, t0 * 0.6), (-0.5, t0), (0.0, (t0 + t1) / 2), (0.5, t1 * 0.92), (0.8, t1), (1.0, t1 * 0.94)]
+
+
+_E_LONG = [(0, -0.07), (22, -0.06), (34, 0.0), (44, 0.06), (52, 0.12), (60, 0.28), (68, 0.48), (76, 0.56), (88, 0.6),
+           (102, 0.6), (118, 0.62), (145, 0.64), (180, 0.66)]
+# Steve, redone from scratch (Sam, 18 Dec: "still has massive hair"; the second note on it, rule 30: the first
+# fix thinned the top but kept Huang's thick sides and a curtain behind the neck, so the outline stayed wide and
+# tall). Now: the hair LIES FLAT on the skull (top thin everywhere), the sides close to the face, wavy (lumps), down
+# to the jaw, parted just left of centre, pushed back off the forehead; differs: how much falls over the temples
+for k, lock in {'a': 0.0, 'b': 0.05, 'c': -0.04}.items():
+    CUTS['dd_steve_' + k] = _cut('swept_back', lean=0.0, top=_flat(0.016),
+                                 low=[(0, 0.018), (40, 0.034), (70, 0.064), (100, 0.066), (140, 0.045), (180, 0.03)],
+                                 edge=[(d, v + (lock if 26 <= d <= 56 else 0.0)) for d, v in _E_LONG],
+                                 part=(-0.05, 0.012, 0.03), sweep=0.0, tufts=(0.45, 0.03, 11), loose=(8, 0.05, 11),
+                                 smooth=170, ramp=0.03, fall=1.5)
+# Thor: sides cut very short (faded above the ears), top 5-8 cm swept up and back with a little height at the
+# front; differs: top height
+_E_FADE = [(0, -0.09), (22, -0.1), (38, -0.13), (50, -0.15), (58, -0.13), (66, -0.06), (74, 0.03), (88, 0.08),
+           (102, 0.1), (118, 0.2), (145, 0.36), (180, 0.44)]
+for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
+    CUTS['dd_thor_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.04 * h, 0.15 * h),
+                                low=[(0, 0.04), (40, 0.02), (70, 0.005), (100, 0.004), (140, 0.006), (180, 0.008)],
+                                edge=_E_FADE, tufts=(0.12, 0.012, 5), smooth=200,
+                                wedge=dict(face=(0.3, 0.85), front=1.3, below=0.02))
+# Reed: side part on his right, combed back, a lifted front wave; differs: front height
+for k, h in {'a': 1.0, 'b': 0.7, 'c': 1.35}.items():
+    CUTS['dd_reed_' + k] = _cut('swept_side_v5', lean=0.0, top=_lift(0.05, 0.13 * h),
+                                low=[(0, 0.04), (40, 0.035), (70, 0.03), (100, 0.028), (140, 0.022), (180, 0.02)],
+                                loose=(3, 0.04, 7), tufts=(0.1, 0.015, 7))
+# Gambit: thick, longer on top, standing over the headband; differs: how much stands above it
+for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
+    CUTS['dd_gambit_' + k] = _cut('swept_side_v5', lean=0.04, top=_lift(0.08 * h, 0.15 * h), part=(-0.17, 0.0, 0.03),
+                                  edge=[(0, 0.1), (22, 0.1), (38, 0.1), (50, 0.12), (58, 0.16), (66, 0.22), (74, 0.3),
+                                        (88, 0.34), (102, 0.36), (118, 0.44), (145, 0.58), (180, 0.64)],
+                                  low=[(0, 0.06), (40, 0.06), (70, 0.055), (100, 0.05), (140, 0.04), (180, 0.03)],
+                                  loose=(10, 0.06, 7), tufts=(0.2, 0.025, 7),
+                                  wedge=dict(face=(0.1, 0.7), front=1.0, outer=0.8, below=0.25))
+# Shang-Chi: short sides, top longer swept up and a little to one side with volume over the forehead;
+# differs: top volume
+for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
+    CUTS['dd_shangchi_' + k] = _cut('swept_side_v5', lean=0.06, top=_lift(0.07 * h, 0.17 * h),
+                                    low=[(0, 0.05), (40, 0.04), (70, 0.02), (100, 0.018), (140, 0.018), (180, 0.016)],
+                                    edge=_E_FADE, loose=(6, 0.05, 7), tufts=(0.14, 0.018, 7),
+                                    wedge=dict(face=(0.25, 0.8), front=1.3, outer=0.7, below=0.05))
+# Mystique: short at the nape, a big quiff swept up and back off the forehead, a lock at one side;
+# differs: quiff height
+for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
+    CUTS['dd_mystique_' + k] = _cut('swept_back', lean=0.06, top=_lift(0.05 * h, 0.3 * h),
+                                    low=[(0, 0.06), (40, 0.05), (70, 0.03), (100, 0.025), (140, 0.02), (180, 0.02)],
+                                    edge=[(0, -0.08), (22, -0.08), (38, -0.1), (50, -0.1), (58, -0.06), (66, 0.0),
+                                          (74, 0.06), (88, 0.1), (102, 0.14), (118, 0.24), (145, 0.38), (180, 0.44)],
+                                    tufts=(0.2, 0.03, 4), loose=(6, 0.08, 4), smooth=200,
+                                    bumps=[(8, -0.3, 0.09 * h, 45, 0.12), (-40, -0.1, 0.03, 20, 0.12)],
+                                    across=[(-1.0, 0.45), (-0.5, 0.8), (0.0, 1.0), (0.5, 0.85), (1.0, 0.5)],
+                                    wedge=dict(face=(0.2, 0.8), front=1.4, below=0.1))
+# Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
+for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
+    CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),
+                                        low=[(d, t * h) for d, t in [(0, 0.08), (40, 0.08), (70, 0.08), (100, 0.07),
+                                                                     (140, 0.06), (180, 0.05)]],
+                                        edge=[(0, -0.06), (22, -0.07), (38, -0.1), (50, -0.08), (58, -0.02),
+                                              (66, 0.04), (74, 0.1), (88, 0.14), (102, 0.2), (118, 0.36), (145, 0.56),
+                                              (180, 0.62)],
+                                        tufts=(0.45, 0.045, 3), loose=(16, 0.06, 3), smooth=400, curls=(70, 0.035))
+# Beast's mane: long blue-grey hair swept up and back from the brow in one big wave; differs: mane height
+for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
+    CUTS['dd_beast_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.06 * h, 0.2 * h), curls=(40, 0.05),
+                                 wedge=dict(face=(0.1, 0.7), front=1.6, below=0.2),
+                                 low=[(0, 0.05), (40, 0.04), (70, 0.03), (100, 0.04), (140, 0.06), (180, 0.07)],
+                                 edge=[(0, -0.1), (22, -0.1), (38, -0.1), (50, -0.06), (58, 0.0), (66, 0.06),
+                                       (74, 0.12), (88, 0.2), (102, 0.4), (118, 0.6), (145, 0.78), (180, 0.82)],
+                                 tufts=(0.3, 0.04, 8), loose=(12, 0.09, 8), smooth=160)

@@ -23,9 +23,18 @@ SHOWN = {'steve': 'Steve Rogers', 'thor': 'Thor', 'cyclops': 'Cyclops', 'reed': 
          'nightcrawler': 'Nightcrawler', 'beast': 'Beast'}
 
 
-NOT_YET = {'beast': 'Not drawn yet: his whole head is blue fur (big brow, mane, fangs).\n'
-                   'No tool draws fur yet: it needs practising first.\n'
-                   'His face measures are ready underneath.'}
+NOT_YET = {}
+# Likeness chat 4 (18 Dec): A, B and C differ in what the in-film pictures disagree on (character-looks.txt
+# "differs:"): each version its own fitted cut (hair3d dd_WHO_a/b/c) on the face tool's matching face.
+REDO = ('steve', 'thor', 'reed', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'beast')
+REFS = {'steve': ('steve-07-sam-trailer', 'steve-06-sam-trailer', 'steve-05-wdwnt-conceptart', 'steve-02-comicbookmovie-EWstill'),
+        'thor': ('thor-07-sam-trailer', 'thor-08-sam-trailer', 'thor-05-wdwnt-conceptart', 'thor-03-fictionhorizon-promo'),
+        'reed': ('reed-05-wdwnt-conceptart', 'reed-03-fictionhorizon-promo', 'reed-04-thedirect-poster', 'reed-02-bleedingcool-trailerstill'),
+        'gambit': ('gambit-03-wdwnt-conceptart', 'gambit-04-kotaku-trailerstill', 'gambit-05-thedirect-hexposter', 'gambit-poster'),
+        'shangchi': ('shangchi-05-wdwnt-conceptart', 'shangchi-poster', 'shangchi-07-thedirect-trailerframe', 'shangchi-02-bleedingcool-trailerstill'),
+        'mystique': ('mystique-02-thedirect-trailerframe', 'mystique-05-wdwnt-conceptart', 'mystique-poster', 'mystique-03-thedirect-trailerframe'),
+        'nightcrawler': ('nightcrawler-04-ironstudios-figure-sam', 'nightcrawler-poster', 'nightcrawler-03-wdwnt-conceptart', 'nightcrawler-x2-sam-features-only'),
+        'beast': ('beast-03-thedirect-figure', 'beast-04-thedirect-figure', 'beast-05-wdwnt-conceptart', 'beast-07-kotaku-trailerstill')}
 
 
 def cast(variant, who=ORDER):
@@ -38,6 +47,8 @@ def cast(variant, who=ORDER):
             continue
         e = dict(d[n])
         e['house_kw'] = dict(e.get('house_kw', {}), src=SRC, variant=variant)
+        if n in REDO:
+            e['house_kw']['cut'] = 'dd_{}_{}'.format(n, variant.lower())
         e['outfit'], e['jacket'] = 'jumper', (40, 44, 56)
         out[n] = people.person(e)
     return out
@@ -71,15 +82,20 @@ def sheet(out, who=ORDER, T=360):
     W, RH = 20 + cols * (T + 14), T + 54
     img = Image.new('RGB', (W, 70 + len(who) * RH), (236, 232, 226))
     d = ImageDraw.Draw(img)
-    d.text((20, 18), 'Dumbsday heroes: the character in the scene, then heads A, B, C, then A turned',
+    d.text((20, 18), 'Dumbsday heroes: heads A, B, C (A, B, C differ where the pictures differ)',
            font=font, fill=(30, 30, 30))
     for i, n in enumerate(who):
         y = 70 + i * RH
-        d.text((20, y), SHOWN[n], font=font, fill=(30, 30, 30))
-        ref = Image.open(REF.format(n)).convert('RGB')
-        k = min(T / ref.width, T / ref.height)
-        ref = ref.resize((int(ref.width * k), int(ref.height * k)))
-        img.paste(ref, (20 + (T - ref.width) // 2, y + 40 + (T - ref.height) // 2))
+        d.text((20, y), SHOWN[n] + ': the film\'s pictures, then A, B, C, then A turned', font=font, fill=(30, 30, 30))
+        refs = [os.path.join(ROOT, 'references', 'dumbsday', 'character-%s.jpg' % r) for r in REFS.get(n, ())]
+        if not refs:
+            refs = [REF.format(n)]
+        h = T // 2 - 2                                # up to four of the film's own pictures, 2 x 2, square crops
+        for q, rp in enumerate(refs[:4]):
+            ref = Image.open(rp).convert('RGB')
+            m = min(ref.size)
+            ref = ref.crop(((ref.width - m) // 2, 0, (ref.width - m) // 2 + m, m)).resize((h, h))
+            img.paste(ref, (20 + (q % 2) * (h + 4), y + 40 + (q // 2) * (h + 4)))
         if n in NOT_YET:                              # no tool can draw this head yet: said, not faked
             d.multiline_text((20 + T + 14 + 10, y + 60), NOT_YET[n], font=font, fill=(150, 40, 20), spacing=10)
             continue

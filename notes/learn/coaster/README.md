@@ -1,6 +1,6 @@
 # Rollercoaster ride, front on: grey practice (Dumbsday practice chats 2 and 3, 18 Dec)
 
-**State (chat 3): the grey clip is made, `coaster-practice.mp4`, sent to Sam for pass or fail.** Chat 2 stopped on
+**State (chat 3): the grey clip `coaster-practice.mp4` PASSED by Sam, 18 Dec ("Haha that's funny. Love it."); proven method methods.py coaster_ride.** Chat 2 stopped on
 request before any clip; chat 3 built it from the plan below. Seed: parent chat session_01GznaASpZFvFz1FsfcUcLhc, Sam's Y (18 Dec,
 Q7 option 1), part (b) of the practice.
 

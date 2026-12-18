@@ -95,6 +95,8 @@ def face_outline(L, crown=-0.42):
     hd = L.get('head')
     if hd:                                                # chat 16: the measured head; under the hair, just inside
         top = hd['crown'] + 0.035                         # the hair's edge (no white between hair and face)
+        if L.get('crown_set') is not None:                # Dumbsday (Steve, Sam: "massive hair"): the photos' crown
+            top = max(top, L['crown_set'] + 0.035)        # is the actor's own hair: the skull's top set lower
         bare = L.get('round_top')                         # bald (McFadden): the photos' dome reads as hair, so
         if bare:                                          # the skull is the silhouette's own top and edge
             top = max(min(v for v, s, b in hd['rows'] if b is not None) + 0.01, L.get('dome', -0.44))
@@ -517,7 +519,7 @@ def _turn_mood(sp, f):
             st[k] = kh[k]
     if 'eye_scale' in kh:                     # his eye's size as the front draws it (note 46: turned, the Patriot's
         st['scale'] = kh['eye_scale']         # eyes came back 1.4x the front's: "doll-like, a bit chibi")
-    return st, up, sp.get('frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
+    return st, up, sp.get('frown', 0.0) + kh.get('rest_frown', 0.0)     # a pair stays a pair: one brow up (turnhead.brows reads it; Disgraced round 3)
 
 
 def _turn_mouth(p, f, L, sp, fx, my):
@@ -536,6 +538,10 @@ def _turn_mouth(p, f, L, sp, fx, my):
 def _turn_face(pen, f, L, sp):
     kh = sp['kit_house']
     age_lines(pen, f, L, sp['skin'], kh['age'], LOOKS[kh['look']])
+    if kh.get('scales'):                                  # Dumbsday: Mystique's scales, Nightcrawler's markings
+        scales(pen, f, L, sp['skin'], kh['scales'])
+    if kh.get('markings'):
+        markings(pen, f, L, sp['skin'], kh['markings'])
     if kh.get('beard'):                                   # chat 14: the stubble carried round (as Vance's goatee)
         beard(pen, f, L, sp['skin'], kh['beard'], ink=False)   # B1: the solid short beard where the pick says so
 
@@ -550,7 +556,11 @@ def _turn_hair(img, p, f, L, sp):
     _turn_hair0(img, p, f, L, sp)
     kh = sp['kit_house']
     if kh.get('headband'):                                # Dumbsday: Gambit's band carried round
-        headband(p, f, L, kh)
+        headband(p, f, L, kh, sp['hair_c'])
+    if kh.get('tiara'):                                   # Dumbsday: Mystique's tiara, Beast's fur, carried round
+        tiara(p, f, L, kh)
+    if kh.get('fur'):
+        fur(p, f, L, sp['skin'], kh)
     if kh.get('visor') and abs(math.degrees(f.th)) < 112:   # Dumbsday: the visor carried round, drawn after the eyes,
         visor(p, f, L, kh)                                # brows and nose (turnhead draws them after `over`), f.k
         #                                                   drops the far side
@@ -945,7 +955,8 @@ def _turn_widths(L):
     """The face's half widths the turned views go round on: the measured head's drawn outline (chat 17: the turned
     views carried the house outline's widths, so the head changed shape as it turned), else the house outline's."""
     import turnhead as TH
-    return TH.half_widths(face_outline(L) if L.get('head') else FA.outline_uv(L, 0.4, crown=-0.42))
+    cr = L.get('crown_set', -0.42)                        # Dumbsday (Steve): the skull's top set lower
+    return TH.half_widths(face_outline(L, cr) if L.get('head') else FA.outline_uv(L, 0.4, crown=cr))
 
 
 def _turn_person(sp):
@@ -954,12 +965,13 @@ def _turn_person(sp):
     key = _turn_key(kh)
     if key not in TH.PEOPLE:
         L = face_layout(kh)
-        prof = TH.fitted(L, -0.42, 1.06, **TURN_PROF[kh['hair']])
+        cr = kh.get('crown', -0.42)                                 # Dumbsday (Steve, Sam: "massive hair"): a
+        prof = TH.fitted(L, cr, 1.06, **TURN_PROF[kh['hair']])      # lower skull top where the pictures' is lower
         w = _turn_widths(L)                                         # the house outline's rows are few: between the
         wv = lambda v: float(np.interp(v, [q[0] for q in w], [q[1] for q in w]))   # crown's end and the temples
         c0 = prof['crown'][-1][1]                                   # the skull stepped in (a notch, spikes in the
         prof['crown'] = prof['crown'] + [(v, max(c0, wv(v))) for v in (0.15, 0.3, 0.43)]   # hair); held round here
-        TH.register(TH.Person(key, lambda sp2, _kh=kh: face_layout(_kh), -0.42, 0.4, lambda L, _p=prof: _p,
+        TH.register(TH.Person(key, lambda sp2, _kh=kh: face_layout(_kh), cr, 0.4, lambda L, _p=prof: _p,
                               sp['skin'], tuple(kh.get('iris_c') or kh['eyes'].get('iris') or (66, 46, 34)),
                               sp['brow_c'], kh['lip'], _turn_mood, _turn_mouth, _turn_hair, face=_turn_face,
                               over=_turn_over, brow_thick=kh.get('brow_thick', 0.05), widths=_turn_widths))
