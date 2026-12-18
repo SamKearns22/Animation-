@@ -367,6 +367,33 @@ def torso_shape(sp, view):
     return out
 
 
+def _BS():
+    import bodyshape
+    return bodyshape
+
+
+SHAPE_TOL = 0.06    # a described shape's drawn torso width (front, back) within this share of its description's
+
+
+def shape_faults(w, sp, desc):
+    """R1 step 2: a person on a described shape: drawn on a shape of the other sex (Sam's note 5: a woman on a man's
+    body), or a front or back torso whose chest, waist or hip width is not the description's (body.fig_half)."""
+    import body as B
+    import views as V
+    out = []
+    if desc['sex'] != sp.get('sex'):
+        out.append(f"BUILD {w} ({sp.get('sex')}) drawn on a {desc['sex']}'s shape {sp.get('figure')!r} (Sam's note 5)")
+    sw, bottom = sp.get('shoulders', 150), sp.get('bottom', V.JACKET)
+    for view in ('front', 'back'):
+        m = torso_shape(sp, view)
+        for k, (a, b, f) in BANDS.items():
+            want = f(2 * B.fig_half(sp.get('figure'), y, sw, bottom, B.seat_hem(sp))
+                     for y in range(a, int(b or bottom - 6), 4))
+            if abs(m[k] - want) > SHAPE_TOL * want:
+                out.append(f'BUILD {w} {view}: {k} drawn {m[k]:.0f}, its shape {want:.0f} (bodyshape.SHAPES)')
+    return out
+
+
 def reads_as(m):
     return 'woman' if m['hip'] >= WOMAN_HIP_WAIST * m['waist'] else 'man'
 
@@ -457,7 +484,11 @@ def build_faults(film, who=None, cast=None, measured=None):
         sex = sp.get('sex')
         if sex not in ('woman', 'man'):
             continue
-        for view in SHAPE_VIEWS:
+        desc = _BS().of(sp)
+        if desc and desc.get('r1'):               # R1 step 2: a described shape (bodyshape.SHAPES). Hip over waist
+            out += shape_faults(w, sp, desc)      # cannot tell a heavy or older man's low belly from hips, nor a
+        for view in () if desc and desc.get('r1') else SHAPE_VIEWS:   # full woman's straight sides (8 of the 15
+            #                                       tripped it): the guard is the shape's own sex and widths
             m = torso_shape(sp, view)
             if reads_as(m) != sex:
                 out.append(f"BUILD {w} ({sex}) reads as a {reads_as(m)} {view}: hip {m['hip'] / m['waist']:.2f} of "

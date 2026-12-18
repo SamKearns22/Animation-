@@ -1134,6 +1134,11 @@ def main(argv):
         if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
             import catalogue                                            # a film's new build with no kit list row
             checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
+        if film and os.path.exists(os.path.join(ROOT, 'source', film.replace('-', '_') + '.py')) and \
+                os.path.exists(os.path.join(ROOT, 'notes', film + '.md')):   # a film being built: is every check
+            import ready                                                    # filled in at this stage? (advice,
+            checks.append(('ready', lambda: [x for x in ready.card(film.replace('-', '_'))   # rule 93; Sam, 17 Dec)
+                                             if x.startswith('NOT READY')]))
         faults = [f for name, fn in checks for f in _safe(name, fn)]   # lesson 7 step 3: a crash is a STOP
         end_stamp(rec, [f for f in faults if f.startswith('STOP:')])
         return report(faults, f'(end of chat, {film})')

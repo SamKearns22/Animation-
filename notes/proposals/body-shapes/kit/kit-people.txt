@@ -1,0 +1,74 @@
+# m_slim: Slim
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build slim
+
+# m_average: Average
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build average
+
+# m_athletic: Athletic
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build athletic
+
+# m_jacked: Jacked
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build jacked
+
+# m_stocky: Stocky
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build stocky
+
+# m_heavy: Heavy
+skin: pink | hair: crop, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build heavy
+
+# m_older: Older
+skin: pink | hair: receding, 70 52 40
+outfit: suit 66 72 84, shirt white, tie 150 40 46
+body: 1.8 m, man, build older
+
+# w_slim: Slim
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build slim
+
+# w_hourglass: Hourglass
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build hourglass
+
+# w_straight: Straight
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build straight
+
+# w_athletic: Athletic
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build athletic
+
+# w_jacked: Jacked
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build jacked
+
+# w_pear: Pear
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build pear
+
+# w_full: Full
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build full
+
+# w_heavy: Heavy
+skin: pink | hair: bob, 70 52 40
+outfit: suit 112 50 86, shirt white, no tie, open collar
+body: 1.68 m, woman, build heavy

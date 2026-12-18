@@ -282,6 +282,11 @@ BEFORE_REAL_TIE = BEFORE_KNEE_CLOTH + ('coplifting',)
 # film's arm is sized from the measured body per view and shows whole from the shoulder's top (limbs.R22,
 # limbs.r22_arm_w); every film with a cast before then keeps its arms as drawn.
 BEFORE_ARM_R22 = BEFORE_REAL_TIE + ('vetoed',)
+# R1 body shapes, step 2 (Sam's "Y", 18 Dec; notes/plans/r1-body-shapes.md): a new film's described body is drawn
+# by bodyshape's own tools (arms round the body in any pose, men's legs out to the hem, turned from width and depth,
+# seated legs and seat from the description, 'arms N muscle' at bodyshape.MUSCLE_R22 on the R22 arm); every film
+# with a cast before then keeps its drawing.
+BEFORE_BODY_R1 = BEFORE_ARM_R22
 BEFORE_BODY = ('blessed', 'brexit-is-done', 'facetool', 'grand-theft-autism', 'milburn', 'patriots5', 'protest-tiers')
 BODY_SPEC = dict(seat_solid='body', turned_curves=0.0, turned_bust=0.6)   # the spec Sam passed on the c15 sheets
 STAND_BODY = {'brexit-is-done': ('kemi',)}      # standing on the body tool (the pose test's spec: stand_solid,
@@ -697,9 +702,10 @@ def _fact(d, key, val, people):
                     a, b = re.findall(r'\d+', v)
                     d['hw'], d['hh'] = int(a), int(b)
                 elif w == 'build':                 # GTA (20 Nov): 'build man' (a broad chest's taper) or 'build woman'
-                    if v not in ('man', 'woman', 'female', 'straight', 'stout'):   # (a waist and hips): body.FIGS.
-                        raise DescriptionError(f'build {v!r}: man, woman, female, straight or stout')   # Wounds chat 6:
-                    d['figure'] = v                # 'straight', a woman's straighter build measured from Kemi's photos
+                    import bodyshape as BS         # (a waist and hips); Wounds chat 6: 'straight', a woman's
+                    if v not in BS.OLD and v not in BS.WORDS:   # straighter build measured from Kemi's photos;
+                        raise DescriptionError(f'build {v!r}: one of {", ".join(list(BS.OLD) + BS.WORDS)}')
+                    d['build_word'] = v            # R1 step 2: the fifteen shapes by word (bodyshape.SHAPES)
                 elif w == 'jacket':                # Open Wounds chat 7: 'jacket 440' ends the jacket there (her photos:
                     d['jacket_hem'] = int(v)       # above the hip); below it, the trousers' seat (body.trouser_seat)
                 elif w == 'arms':                  # 'arms 35' (the house arm is 30); 'arms 35 muscle' swells them
@@ -710,6 +716,14 @@ def _fact(d, key, val, people):
                 else:
                     d[{'shoulders': 'shoulders', 'neck': 'neck_w', 'hem': 'bottom', 'legs': 'leg_k'}[w]] = \
                         float(v) if '.' in v else int(v)
+        if d.get('build_word'):                    # R1 step 2: the shape for this sex, and what its description
+            import bodyshape as BS                 # gives that the line leaves unsaid (shoulders, arms, legs)
+            try:
+                d['figure'] = BS.resolve(d.pop('build_word'), d.get('sex'))
+            except KeyError as e:
+                raise DescriptionError(f"build {e.args[0]!r}: no such shape for a {d.get('sex') or 'man'}")
+            for k, v in BS.line_defaults(d['figure']).items():
+                d.setdefault(k, v)
     elif key == 'skin':
         d['skin'] = colour(val)
     elif key == 'hair':
@@ -1070,13 +1084,19 @@ def load(film):
         if sp.get('kit_face', {}).get('hair') == 'bob':   # the same haircut from every side
             sp['kit_face']['hair_solid'] = True
     nf = new_film_flags(film)                     # note 62: ONE list of the new-film switches, shared with crowds()
-    for sp in out.values():                       # limbs.ONE_LINE: the shoulder join as one part; views_d: arms
+    for w, sp in out.items():                     # limbs.ONE_LINE: the shoulder join as one part; views_d: arms
         for k in NEW_FILM_KEYS:                   # against the head by depth; solid_seat: the trousers one shape
             if nf.get(k):                         # over the knee (each: new films only)
                 sp[k] = True
+        if sp.get('body_r1'):                     # R1 step 2: the older builds mapped to their shape (May's
+            import bodyshape as BS                # 'female' is the Hourglass, Kemi's 'straight' the Straight)
+            BS.upgrade(sp, ds[w])
         if sp.get('arm_r22'):                     # R22: the arm's width from the shoulders and clothes
             import limbs
             sp['arm_w'] = limbs.r22_arm_w(sp)
+        if sp.get('body_r1') and sp.get('arm_r22') and sp.get('arm_bulge') == 0.28:   # R1: the muscle swell
+            import bodyshape as BS                # set on the old arm doubled up on the R22 arm (step 1)
+            sp['arm_bulge'] = BS.MUSCLE_R22
     if film in BEFORE_BODY:                       # posted films keep the old flat seated legs, by name (views_b
         for sp in out.values():                   # seated_lower refuses them without this stamp; DWP'd, 2 Dec)
             if not sp.get('seat_solid'):
@@ -1094,7 +1114,7 @@ def crowds(film):
     return out
 
 
-NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22')   # the person switches a new film's people all carry; the
+NEW_FILM_KEYS = ('one_line', 'arm_depth', 'knee_cloth', 'real_tie', 'turned_r6', 'arm_r22', 'body_r1')   # the person switches a new film's people all carry; the
 #                 films drawn before each (BEFORE_ONE_LINE, BEFORE_ARM_DEPTH, BEFORE_KNEE_CLOTH) are named there, by
 #                 film, and nowhere else: a film not named gets the new drawing on every route (kittest
 #                 new_film_people_all_new)
@@ -1120,6 +1140,8 @@ def new_film_flags(film):
         out['real_tie'] = True
     if film not in BEFORE_ARM_R22:
         out['arm_r22'] = True
+    if film not in BEFORE_BODY_R1:
+        out['body_r1'] = True
     if film not in hair3d.BEFORE_SOLID_HAIR:
         out['grin_scaled'] = True
     out['hair_solid'] = True
@@ -1141,6 +1163,9 @@ def crowd_person(d, i, s=0, job=None):
     if sp.get('arm_r22'):                          # R22: the arm's width from the shoulders and clothes
         import limbs
         sp['arm_w'] = limbs.r22_arm_w(sp)
+    if sp.get('body_r1') and sp.get('arm_r22') and sp.get('arm_bulge') == 0.28:   # R1: as load()
+        import bodyshape as BS
+        sp['arm_bulge'] = BS.MUSCLE_R22
     if nf.get('grin_scaled') and sp.get('kit_house') is not None:
         sp['kit_house']['grin_scaled'] = True
     if nf.get('hair_solid') and sp.get('kit_face', {}).get('hair') == 'bob':
