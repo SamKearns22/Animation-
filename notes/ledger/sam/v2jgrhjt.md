@@ -1,0 +1,7 @@
+# Sam's messages, chat cse_01U3pKR3EUpXiaGtV2JGRhJT (handover.py log)
+
+### 2026-12-18T17:46:55
+The close ups are too close. And maybe we want to be looking at them from Doomsday's perspective, so slightly from above.
+
+A little bit closer on Doom, please, in that first shot
+
