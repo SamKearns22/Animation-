@@ -3471,6 +3471,1104 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "7f757d56",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.2,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZcveQWRaHSY93JWrX",
+   "steps": 146,
+   "hist_k": 252,
+   "kinds": {
+    "film-file search": 5.0,
+    "tool search": 24.5,
+    "page.py": 0.2,
+    "renders": 1.5,
+    "pictures": 8.3,
+    "app tools (chats, files sent)": 1.1,
+    "running checks and tools": 1.0,
+    "small shell commands (listing, moving, copying)": 1.7,
+    "tool lookups": 0.1,
+    "edit results": 0.7,
+    "helper results": 0.2,
+    "reading notes": 0.1,
+    "Claude's words (thinking and writing)": 33.7,
+    "start-up reading": 15.3,
+    "messages and reminders": 6.4
+   },
+   "calls": {
+    "film-file search": 16,
+    "tool search": 84,
+    "whole-file .py read": 0,
+    "page.py": 1,
+    "routine": 0,
+    "renders": 8,
+    "pictures": 33,
+    "other": 21
+   },
+   "split": {
+    "usd": 7.9339,
+    "total": 7.9339,
+    "floor_k": 42,
+    "blocks": {
+     "carried history": 37.6,
+     "Claude's words": 23.0,
+     "new writes": 20.9,
+     "start-up floor": 18.5
+    },
+    "origins": {
+     "Claude's words": 40.8,
+     "result: tool search": 20.5,
+     "start-up floor": 18.5,
+     "result: pictures": 9.0,
+     "messages and reminders": 7.7,
+     "result: other": 1.8,
+     "result: film-file search": 1.2,
+     "Claude's edits": 0.3,
+     "result: page.py": 0.1
+    },
+    "named": {
+     "start-up reading (rules, tools, first files)": 18.5,
+     "thinking": 15.5,
+     "writing code": 9.9,
+     "reading kit code": 9.8,
+     "looking at pictures": 9.0,
+     "reading notes": 7.3,
+     "writing notes": 6.9,
+     "commands": 6.8,
+     "our hooks (start-up, checks after each step)": 6.4,
+     "reading guides": 2.0,
+     "messages to Sam": 1.7,
+     "start-up and handover tools": 1.6,
+     "app tools (chats, files sent)": 1.3,
+     "running checks and tools": 1.0,
+     "background-job notices": 1.0,
+     "helper and chat prompts": 0.3,
+     "the app's notices and reminders": 0.3,
+     "tool lookups": 0.2,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "git and saving": 0.1,
+     "reading files outside the project (scratch, logs)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 42,
+    "work_step": 27,
+    "work_pct": 0.35,
+    "reads": [
+     [
+      "notes/dumbsday.md",
+      4.0,
+      0.135
+     ],
+     [
+      "guides/job-packs.md",
+      2.4,
+      0.0767
+     ],
+     [
+      "notes/dumbsday-likeness-handover.md",
+      2.1,
+      0.0705
+     ],
+     [
+      "/tmp/crops.jpg",
+      1.8,
+      0.0544
+     ],
+     [
+      "notes/ledger/dumbsday.md",
+      1.6,
+      0.0513
+     ],
+     [
+      "/home/user/Animation-/references/dumbsday/01-sam-heroes-together.jpg",
+      1.6,
+      0.0505
+     ],
+     [
+      "source/facepick.py",
+      1.6,
+      0.0497
+     ],
+     [
+      "/tmp/s1.jpg",
+      1.6,
+      0.0491
+     ],
+     [
+      "story/dumbsday-people.txt",
+      1.3,
+      0.0415
+     ],
+     [
+      "source/methods.py",
+      0.4,
+      0.0111
+     ],
+     [
+      "notes/ledger/sam/sy93jwrx.md",
+      0.3,
+      0.0089
+     ],
+     [
+      "notes/faces-work/dumbsday/progress.txt",
+      0.0,
+      0.0001
+     ],
+     [
+      "notes/faces-work/dumbsday/evans.log",
+      0.0,
+      0.0001
+     ],
+     [
+      "notes/faces-work/dumbsday/hemsworth.log",
+      0.0,
+      0.0001
+     ]
+    ],
+    "base_pct": 14.1
+   },
+   "search": {
+    "show": 1,
+    "film": {
+     "before show": 1,
+     "miss": 0,
+     "after show": 15
+    },
+    "other": {
+     "shared:branches.py": 3,
+     "other": 20,
+     "film notes": 5,
+     "guides": 7,
+     "shared:facepick.py": 2,
+     "shared:limits.py": 2,
+     "shared:methods.py": 2,
+     "shared:people.py": 11,
+     "shared:facehouse.py": 2,
+     "shared:facehouse_c.py": 6,
+     "shared:hat.py": 1,
+     "shared:facehouse_b.py": 7,
+     "shared:turnhead.py": 4,
+     "shared:hair3d.py": 5,
+     "shared:faces.py": 1,
+     "shared:kittests.py": 3,
+     "shared:house_look.py": 1,
+     "shared:handover.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "git status | head -5 && git log --oneline -5 && ls && python3 source/branches.py",
+      "",
+      685
+     ],
+     [
+      1,
+      "other",
+      "other",
+      "/home/user/Animation-",
+      "Dumbsday",
+      "",
+      626
+     ],
+     [
+      2,
+      "other",
+      "film notes",
+      "notes/ledger/sam/sy93jwrx.md story/status.md",
+      "handover",
+      "",
+      1051
+     ],
+     [
+      3,
+      "other",
+      "film notes",
+      "notes/dumbsday.md notes/dumbsday-likeness-handover.md notes/dumbsday-beats.md",
+      "^#",
+      "",
+      984
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "notes/dumbsday.md",
+      "sed -n 1,35p notes/dumbsday.md && sed -n 120,191p notes/dumbsday.md",
+      "",
+      16178
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/dumbsday-likeness-handover.md",
+      "cat notes/dumbsday-likeness-handover.md; git fetch origin 2>&1 | tail -3; git br",
+      "",
+      8491
+     ],
+     [
+      6,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | tail -20; git log --oneline -1 origin/cla",
+      "",
+      3507
+     ],
+     [
+      7,
+      "other",
+      "shared:branches.py",
+      "source/branches.py",
+      "python3 source/branches.py scan 2>&1 | head -25; echo ---; git rev-list --count ",
+      "",
+      4126
+     ],
+     [
+      8,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "^#",
+      "",
+      586
+     ],
+     [
+      9,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "sed -n 1,75p guides/job-packs.md",
+      "",
+      9450
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "notes/ledger/dumbsday.md",
+      "cat notes/ledger/dumbsday.md | tail -30; ls references/dumbsday/ references/face",
+      "",
+      6350
+     ],
+     [
+      12,
+      "film",
+      "before show",
+      "story/dumbsday-people.txt",
+      "for d in evans hemsworth marsden pascal mackie tatum simu-liu romijn cumming gra",
+      "",
+      5165
+     ],
+     [
+      13,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "^import",
+      "",
+      6229
+     ],
+     [
+      20,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/s1.jpg references/dumbsday/trailer-02",
+      "",
+      28
+     ],
+     [
+      25,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/progress.txt notes/faces-work/dumbsday/evans.log notes",
+      "python3 -c \" from PIL import Image im=Image.open('references/dumbsday/01-sam-her",
+      "",
+      56
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/",
+      "for f in evans hemsworth; do echo \"== $f\"; tail -n 4 notes/faces-work/dumbsday/$",
+      "",
+      1037
+     ],
+     [
+      27,
+      "other",
+      "shared:methods.py",
+      "source/methods.py",
+      "likeness",
+      "",
+      400
+     ],
+     [
+      28,
+      "other",
+      "shared:methods.py",
+      "source/methods.py",
+      "sed -n 55,70p source/methods.py",
+      "",
+      1510
+     ],
+     [
+      31,
+      "other",
+      "other",
+      "source/*.py notes/dumbsday*.md",
+      "dumbsday-heads\\|heads sheet\\|head sheet",
+      "",
+      372
+     ],
+     [
+      32,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "pick",
+      "",
+      2731
+     ],
+     [
+      33,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facehouse*.py",
+      "def pick_file",
+      "",
+      3904
+     ],
+     [
+      34,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facehouse.py",
+      "^def person",
+      "",
+      1450
+     ],
+     [
+      35,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/facehouse*.py",
+      "^def person",
+      "",
+      1124
+     ],
+     [
+      36,
+      "other",
+      "shared:facehouse.py",
+      "source/facehouse.py source/facehouse*.py",
+      "def person",
+      "",
+      4258
+     ],
+     [
+      37,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py notes/faces-work/dumbsday/progress.txt",
+      "sed -n 996,1010p source/facehouse_c.py; cat notes/faces-work/dumbsday/progress.t",
+      "",
+      1057
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/ notes/faces-work/dumbsday/evans.log",
+      "ls -la notes/faces-work/dumbsday/ | head; grep -v WARN notes/faces-work/dumbsday",
+      "",
+      1394
+     ],
+     [
+      39,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "sed -n 1183,1240p source/people.py; sed -n 1265,1366p source/people.py",
+      "",
+      6146
+     ],
+     [
+      40,
+      "other",
+      "shared:people.py",
+      "source/people.py source/people_parts.py source/*.py",
+      "def wig_head",
+      "",
+      3179
+     ],
+     [
+      41,
+      "other",
+      "shared:hat.py",
+      "source/hat.py",
+      "^def ",
+      "",
+      1536
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "source/facehouse*.py source/turnhead*.py",
+      "glasses",
+      "",
+      2950
+     ],
+     [
+      43,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 334,400p source/facehouse_c.py",
+      "",
+      3887
+     ],
+     [
+      44,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse_c.py",
+      "sed -n 360,430p source/facehouse_b.py; sed -n 535,552p source/facehouse_c.py",
+      "",
+      4735
+     ],
+     [
+      45,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/facehouse*.py",
+      "^def hard_hat",
+      "",
+      6047
+     ],
+     [
+      46,
+      "other",
+      "shared:facehouse_b.py",
+      "source/turnhead*.py source/facehouse*.py source/faceframe*.py source/facehouse_b",
+      "def visible\\|def _face_u\\|def pts",
+      "",
+      300
+     ],
+     [
+      47,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py source/facehouse_c.py source/facehouse_b.py",
+      "hairline",
+      "",
+      3187
+     ],
+     [
+      48,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "def facing\\|def psi",
+      "",
+      2035
+     ],
+     [
+      49,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse*.py",
+      "\n    col = tuple(kh.get('visor_c', (200, 28, 44)))\n    frame = (70, 66, 74)\n    ",
+      "",
+      593
+     ],
+     [
+      50,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/facehouse_c.py notes/faces-work/dumbsday/progress.t",
+      "FF = \\|FF\\.lens\\b",
+      "",
+      237
+     ],
+     [
+      51,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/evans.log notes/faces-work/dumbsday/hemsworth.log note",
+      "check\\|average\\|clean",
+      "",
+      2078
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "source/facepick*.py source/facehouse*.py",
+      "house.png\\|def house_png\\|def _house_head\\|def bust",
+      "",
+      83
+     ],
+     [
+      53,
+      "other",
+      "shared:facepick.py",
+      "source/facepick.py",
+      "sed -n 725,760p source/facepick.py",
+      "",
+      2031
+     ],
+     [
+      54,
+      "other",
+      "other",
+      "source/facehouse*.py",
+      "^def draw",
+      "",
+      3958
+     ],
+     [
+      55,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py",
+      "sed -n 1184,1225p source/facehouse_c.py",
+      "",
+      1944
+     ],
+     [
+      56,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/progress.txt notes/faces-work/dumbsday/*.log notes/fac",
+      "hair piece\\|NEW:\\|piece",
+      "",
+      700
+     ],
+     [
+      57,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "),\n(",
+      "",
+      108
+     ],
+     [
+      58,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt source/people.py",
+      "'hair colour'\\|hair_c",
+      "",
+      2403
+     ],
+     [
+      60,
+      "other",
+      "shared:people.py",
+      "source/people.py source/facehouse_c.py",
+      "hair_c\\b\\|'hair'\\]\\|col\\['hair'\\]",
+      "",
+      1002
+     ],
+     [
+      64,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      ":",
+      "",
+      31
+     ],
+     [
+      67,
+      "other",
+      "guides",
+      "source/hair3d*.py guides/methods.md",
+      "^CUTS\\|CUTS = \\|CUTS\\[",
+      "",
+      2781
+     ],
+     [
+      68,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py source/people.py source/facehouse*.py",
+      "hair_cut",
+      "",
+      3130
+     ],
+     [
+      69,
+      "other",
+      "shared:people.py",
+      "story/*people*.txt source/people.py source/facehouse*.py",
+      "cut\\b\\|cut ",
+      "",
+      925
+     ],
+     [
+      70,
+      "other",
+      "shared:hair3d.py",
+      "source/*.py source/hair3d.py",
+      "cut='swept\\|cut=\\",
+      "",
+      1071
+     ],
+     [
+      71,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1125,1160p source/hair3d.py; python3 -c \" import sys;sys.path.insert(0,'s",
+      "",
+      2150
+     ],
+     [
+      72,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      "sed -n 1,39p source/hair3d.py | head -39; sed -n 53,119p source/hair3d.py",
+      "",
+      9374
+     ],
+     [
+      73,
+      "other",
+      "shared:people.py",
+      "source/people.py source/hair3d.py",
+      "^import huang_hair3d\\|huang_hair3d",
+      "",
+      125
+     ],
+     [
+      74,
+      "film",
+      "after show",
+      "source/hair3d.py story/dumbsday-people.txt",
+      "s swept-back, lower and level\nCUTS[",
+      "",
+      1127
+     ],
+     [
+      75,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "^house:",
+      "",
+      183
+     ],
+     [
+      76,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/progress.txt",
+      "cat notes/faces-work/dumbsday/progress.txt; python3 /tmp/try.py /tmp/t2.jpg stev",
+      "",
+      58
+     ],
+     [
+      78,
+      "other",
+      "shared:hair3d.py",
+      "source/hair3d.py",
+      ", 0.75, 1.0, lean=0.0)\"\nnew=\"\"\"CUTS[",
+      "",
+      317
+     ],
+     [
+      79,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/try.py /tmp/t3.jpg steve:long thor:back:brow_c=84,58,42 reed:back c",
+      "",
+      31
+     ],
+     [
+      82,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/ notes/faces-work/dumbsday/pascal.log",
+      "colour\\|skin",
+      "",
+      2675
+     ],
+     [
+      86,
+      "other",
+      "shared:limits.py",
+      ".claude/hooks/limits.py",
+      "python3 .claude/hooks/limits.py sheet /tmp/posters/sheet.jpg /tmp/posters/doo8.j",
+      "",
+      22
+     ],
+     [
+      94,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday/progress.txt",
+      "python3 -I - <<'EOF' from PIL import Image P='/tmp/posters/' for n,f,b in [('sha",
+      "",
+      85
+     ],
+     [
+      96,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "house tatum",
+      "",
+      134
+     ],
+     [
+      97,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      ",\n ",
+      "",
+      2
+     ],
+     [
+      98,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "python3 - <<'EOF' p='source/facehouse_b.py'; s=open(p).read() old=\" y0, y1 = ey ",
+      "",
+      214
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/try.py /tmp/t4.jpg cyclops:swept gambit:swept thor:back samwilson:s",
+      "",
+      31
+     ],
+     [
+      101,
+      "other",
+      "shared:people.py",
+      "source/facehouse*.py source/people.py source/beardkit.py",
+      "goatee",
+      "",
+      1166
+     ],
+     [
+      102,
+      "film",
+      "after show",
+      "source/facehouse_b.py source/hair3d.py story/dumbsday-people.txt notes/faces-wor",
+      "python3 - <<'EOF' p='source/facehouse_b.py'; s=open(p).read() old=\" y0, y1 = L['",
+      "",
+      323
+     ],
+     [
+      104,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "sed -i 's/^beard: 30 24 24$/beard: stubble 30 24 24/' story/dumbsday-people.txt ",
+      "",
+      31
+     ],
+     [
+      106,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "sed -i 's/^beard: stubble 30 24 24$/beard: pencil 30 24 24/' story/dumbsday-peop",
+      "",
+      31
+     ],
+     [
+      109,
+      "other",
+      "shared:facehouse_c.py",
+      "source/*.py source/facehouse_c.py",
+      "_turn_over\\|_turn_face\\|turn_over\\b",
+      "",
+      362
+     ],
+     [
+      110,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "self.over\\|\\.over(\\|over=",
+      "",
+      243
+     ],
+     [
+      111,
+      "other",
+      "shared:turnhead.py",
+      "source/turnhead.py",
+      "sed -n 1140,1200p source/turnhead.py",
+      "",
+      4070
+     ],
+     [
+      112,
+      "other",
+      "shared:facehouse_c.py",
+      "source/facehouse_c.py source/turnhead.py",
+      "def _turn_hair(",
+      "",
+      310
+     ],
+     [
+      113,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py source/people.py",
+      "^def beard",
+      "",
+      2794
+     ],
+     [
+      114,
+      "other",
+      "shared:people.py",
+      "source/people.py notes/faces-work/dumbsday",
+      "sed -n 770,800p source/people.py; python3 -c \" import sys,json;sys.path.insert(0",
+      "",
+      2060
+     ],
+     [
+      115,
+      "other",
+      "shared:faces.py",
+      "source/faces.py",
+      "lip0\\b\\|'lip0'",
+      "",
+      424
+     ],
+     [
+      116,
+      "film",
+      "after show",
+      "source/facehouse_b.py source/people.py story/dumbsday-people.txt source/facehous",
+      ")\n            d[",
+      "",
+      390
+     ],
+     [
+      117,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/try.py /tmp/t7.jpg samwilson:swept cyclops:swept gambit:swept shang",
+      "",
+      31
+     ],
+     [
+      119,
+      "film",
+      "after show",
+      "source/facehouse_b.py story/dumbsday-people.txt",
+      "house simu-liu",
+      "",
+      134
+     ],
+     [
+      126,
+      "film",
+      "after show",
+      "story/dumbsday-people.txt",
+      "house pascal",
+      "",
+      589
+     ],
+     [
+      127,
+      "film",
+      "after show",
+      "source/facehouse_b.py source/hair3d.py story/dumbsday-people.txt",
+      ",",
+      "",
+      31
+     ],
+     [
+      130,
+      "other",
+      "shared:facehouse_b.py",
+      "source/facehouse_b.py",
+      "python3 - <<'EOF' p='source/facehouse_b.py'; s=open(p).read() old=\"\"\" mt = max(n",
+      "",
+      31
+     ],
+     [
+      135,
+      "other",
+      "shared:people.py",
+      "source/people.py",
+      "key == 'lips'\\|'lips':",
+      "",
+      105
+     ],
+     [
+      136,
+      "film",
+      "after show",
+      "source/people.py story/dumbsday-people.txt",
+      "key == 'lips'\\|elif key == 'lip",
+      "",
+      31
+     ],
+     [
+      142,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 900 python3 source/kittests.py facehouse_whole_head solid_haircut short_",
+      "",
+      77
+     ],
+     [
+      143,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "for t in solid_haircut short_beard_solid colour_against_photo tied_hair_solid ha",
+      "",
+      219
+     ],
+     [
+      144,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --changed > /tmp/kt-changed.log 2>&1; tail -n 15 /tmp",
+      "",
+      267
+     ],
+     [
+      146,
+      "other",
+      "other",
+      "notes/faces-work/dumbsday",
+      "du -sh notes/faces-work/dumbsday; git push -u origin claude/relaxed-edison-q6uxf",
+      "",
+      231
+     ],
+     [
+      147,
+      "other",
+      "other",
+      "",
+      "git merge --no-edit origin/claude/create-claude-md-oe8z4g 2>&1 | tail -2 && git ",
+      "",
+      260
+     ],
+     [
+      149,
+      "other",
+      "shared:house_look.py",
+      "source/house_look.py",
+      "^def for_sam",
+      "",
+      531
+     ],
+     [
+      152,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Dumbsday heads v2: paper look on the drawn heads",
+      "",
+      68
+     ],
+     [
+      154,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      1234
+     ],
+     [
+      155,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py 2>&1 | head -15",
+      "",
+      1317
+     ],
+     [
+      156,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 300 python3 source/handover.py end dumbsday 2>&1 | grep -v WARN | tail -",
+      "",
+      3049
+     ],
+     [
+      157,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md notes/*.md",
+      "^## \\|^| ",
+      "",
+      2343
+     ],
+     [
+      158,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "^## ",
+      "",
+      664
+     ],
+     [
+      159,
+      "other",
+      "guides",
+      "guides/kit-catalogue.md",
+      "sed -n 44,46p guides/kit-catalogue.md; sed -n 97,98p guides/kit-catalogue.md; se",
+      "",
+      6219
+     ],
+     [
+      161,
+      "other",
+      "other",
+      "",
+      "git add -A && git commit -q -m \"Dumbsday: catalogue rows for the film's kit and ",
+      "",
+      93
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
