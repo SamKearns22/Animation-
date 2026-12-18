@@ -1,0 +1,205 @@
+# The House of Commons set: construction plan
+
+Researched 18 Dec 2026 from one event only: the Prime Minister's statement on his ten-year plan, "Hope for Britain",
+in the Commons on Thursday 17 December 2026 (the last day before Christmas). Sources: the official record of every
+word said (Hansard), Parliament TV's own recording of the sitting (36 stills kept, times below), and the news
+reports of that day. Nothing about the people or the room comes from older material. Two reference sheets go with
+this plan: **the camera angles** and **the people and their moves**.
+
+---
+
+## 1. What happened yesterday, and how it differs from PMQs
+
+**Yesterday was not Prime Minister's Questions.** PMQs is every Wednesday at noon. Yesterday was a **Prime Minister's
+statement**: the PM reads out an announcement, the Opposition leader replies, then MPs from every side ask one
+question each until everyone who wants to has been called. It ran 3¼ hours ("all three and a quarter hours of it",
+the Deputy Speaker said at the end). The room, the people and the moves are the same as PMQs; only the running
+order differs.
+
+**Yesterday's running order (Parliament TV's clock):**
+
+| Time | What happened |
+|---|---|
+| 11:51 | The Speaker, before the PM starts, tells him off for briefing the press before telling MPs: "you just might find yourself on Santa's naughty list this Christmas". |
+| 11:52 | The PM reads his statement from the despatch box (about 17 minutes). |
+| 12:02 | The Speaker interrupts the jeering: "I expect the Prime Minister to be heard, and I also expect the Leader of the Opposition to be heard." |
+| 12:10 | Kemi Badenoch replies (about 10 minutes): the misspelt "growth" on page 41, "Hope is just a vibe", "Tax for Britain", two questions (power cuts, tax rises). The PM heckles from his seat: "Point scoring!" She answers: "Yes, Mr Speaker, I am scoring points." |
+| 12:20 | The PM answers her: "That was a shallow rant." He holds up a letter from her own MP (Jack Rankin, "sitting right behind her"). |
+| 12:26 | The Speaker stands: "Order. We do not use props." The PM keeps talking ("It's a letter!"). The Speaker: "When I stand up, you sit down, please." Labour MPs: "Hear, hear!" The Speaker: "I do not need any help." |
+| 12:27 | Many MPs leave once the big exchange is over; the chamber goes from packed to half empty. |
+| 12:28 | Ed Davey, Liberal Democrat leader (the Speaker calls him by title). |
+| 12:35 on | MPs called one at a time, swapping between the government and opposition sides. The Father of the House (Sir Edward Leigh) asks the shortest question of the day: "How will this all be paid for?" |
+| 13:14 | Kirsty Blackman (SNP). Earlier she had shouted from her seat: "We do it already!" |
+| 13:20 | Richard Tice (Reform UK). He shakes his head at the PM's answer. |
+| 13:23 | Liz Saville Roberts (Plaid Cymru). |
+| 13:29 | Jim Shannon (DUP). |
+| 13:42 | Dr Ellie Chowns (Green). |
+| ~13:00 | The Deputy Speaker, Caroline Nokes, takes the chair (one MP thanked the wrong one: "Thank you, Madam Deputy Speaker... Sorry, Mr Speaker!"). |
+| 14:00 | Lara Bird (SNP). Several MPs rise at once; the Deputy Speaker asks for shorter questions. |
+| 14:16 | Iqbal Mohamed (Independent). |
+| 15:10 | The end. |
+
+**PMQs, for when a film needs it (standing practice, not from yesterday):** Wednesdays, starting at noon, about half
+an hour. The first question is always the same ("If he will list his official engagements for today"), and the PM
+gives the same opening answer every week. The Opposition leader gets six questions, all from the despatch box; the
+Liberal Democrat leader gets two, from their bench. Everyone else is called by the Speaker, swapping sides, one
+question each. Same rules as yesterday: no props, speak to the Speaker ("Mr Speaker"), name nobody (it's "the right
+honourable Lady"), sit down when the Speaker stands.
+
+## 2. Who was there, and where they sat (all from yesterday)
+
+The Speaker sits at the north end. **The government sits on his right, the Opposition on his left.** Each side has
+five rows of green benches, split part-way along by a gap (the gangway). Ministers sit on the front row nearest the
+Speaker; the shadow ministers face them. The smaller parties sit on the Opposition side, beyond the gangway.
+
+| Who | Role | Where, and what they wore yesterday |
+|---|---|---|
+| Sir Lindsay Hoyle | Speaker | The big green chair. Black gown over a dark waistcoat, blue tie, green lanyard, glasses low on the nose; reads names from loose papers. |
+| Caroline Nokes | Deputy Speaker (from about 1pm) | Same chair; black dress, glasses, no gown. |
+| Andy Burnham | Prime Minister | Government despatch box. Black suit, light blue shirt, dark red tie, black-rimmed glasses. |
+| John Healey | Chancellor (named in that day's reports) | Right next to the PM, on his door-end side. Navy suit, bright red tie; listens with his chin on his hand. |
+| Three women on the PM's Speaker-end side | Cabinet | Red jacket; white suit with glasses; black with purple. I recognise them but no source from yesterday names them: to confirm before drawing faces (question 2). |
+| Labour backbenchers | | Packed rows behind the PM; many red ties and purple or burgundy clothes. |
+| Kemi Badenoch | Leader of the Opposition | Opposition despatch box. Rust-red suit, cream blouse, braids pulled back. |
+| A man in glasses, and a woman in a patterned purple dress | Shadow Cabinet, either side of her | Not named in any of yesterday's sources: to confirm (question 2). |
+| Jack Rankin | Her own MP, "sitting right behind her" (the PM's words) | The row behind her. |
+| Sir Ed Davey | Liberal Democrat leader | Opposition side, beyond the gangway, front of the Lib Dem rows; his MPs wore orange ties and pocket squares. |
+| Kirsty Blackman, Lara Bird | Spoke for the SNP | Opposition side, beyond the gangway. |
+| Richard Tice | Spoke for Reform UK | Opposition side, beyond the gangway; navy suit, pale tie. |
+| Liz Saville Roberts | Plaid Cymru | Same benches (cream blouse, black waistcoat). |
+| Jim Shannon | DUP | Same side; grey jacket, striped tie, badges on the lapel. |
+| Dr Ellie Chowns | Green | Teal jacket. |
+| Iqbal Mohamed | Independent | |
+| Sir Edward Leigh | Father of the House | Opposition back rows, white hair. |
+
+No Christmas jumpers or hats were seen in the stills; nearly everyone said "Merry Christmas" before their question.
+
+## 3. The room: what to build
+
+One room, built once in true 3D in metres, so every camera sees the same chamber and every shot matches (the way the
+Prepper Minister's house was built). Sizes start from the room's published size (about 21 m long and 14 m wide)
+and are then checked by lining up our cameras with the Parliament TV stills: nothing is guessed by eye.
+
+**Floor and benches**
+- Green carpet down the middle, with a **red line** along each side in front of the front benches (speakers may not
+  step over it).
+- **Five rows of benches each side**, stepping up towards the walls; green buttoned leather, oak ends with small
+  carved tops; the gangway gap with steps; papers, order papers and folders on the benches.
+- **The Bar of the House** at the south end, by the doors: MPs stand behind it when the room is full (seen at the
+  start yesterday).
+
+**The table** (between the front benches, the most-seen thing in the room)
+- A long oak table with a sloped green top. **Two despatch boxes** on it, one facing each front bench: carved wooden
+  boxes with brass bands, a leaning stand for notes on top, a slim microphone in front.
+- **The Mace**: a long gold staff lying across brackets at the door end of the table; it must be there for the House
+  to sit.
+- Stacks of red and gold bound books at the ends; glasses of water and a jug; the clerks' chairs at the Speaker's end.
+
+**The Speaker's end**
+- **The Speaker's chair**: tall, green leather back and arms, under a dark oak canopy carved with the royal arms;
+  a small desk in front with his papers.
+- Above and behind it: the press gallery.
+
+**Walls and above**
+- Dark oak panelling all round, carved in tall gothic arches.
+- Galleries running above the benches on both sides, and the public gallery at the door end.
+- Thin black microphones hanging on cables over the benches; small TV screens on the gallery fronts.
+- Light: even, warm, from above (no windows are seen at floor level). The room's light is the same in every shot.
+
+## 4. The cameras (see the camera angles sheet; every one is a real camera Parliament TV used yesterday)
+
+| # | Shot | What it shows | Used for |
+|---|---|---|---|
+| 1 | The big opening | From the Speaker's end towards the door: packed benches, MPs standing at the Bar, the PM walking to the box | the start, the packed room |
+| 2 | Down the whole chamber | High above the Speaker's chair: both sides, the table, the aisle, the doors | scale; MPs leaving; laughter or uproar on both sides |
+| 3 | The PM at the despatch box | Straight across the table from the Opposition side: the PM, the Chancellor at his side, two rows of backbenchers behind | most of the PM's speaking |
+| 4 | The Opposition leader | The mirror of 3, from the government side | most of Badenoch's speaking |
+| 5 | The Speaker | Straight on, sitting or standing in the chair | every "Order", every name called |
+| 6 | Government front bench, wide | Low across the table, the Mace in front | the PM sat among his ministers; reactions |
+| 7 | Opposition front bench, three-quarter | From the government side, across the floor | Badenoch with her bench reacting |
+| 8 | High corner over the table | Both front benches and the table at once | the two leaders facing off in one picture |
+| 9 | Along the government bench | Side-on: the PM at the box, ministers in a row beside him | the PM turning to his own side |
+| 10 | PM from low at the side | From the floor, the table edge in front | the long Q&A part |
+| 11 | A party leader on his bench | Medium shot of a standing MP with their party around them | Davey, SNP, Reform, Plaid, DUP, Green |
+| 12 | A backbencher standing | Medium shot, panelling or benches behind | any MP who is called |
+
+All twelve are level or gently high views that the flat house style already carries. The two highest (2 and 8) show
+hundreds of seated people at once: see section 6.
+
+## 5. The moves (see the people and moves sheet; each seen yesterday on screen or written in the record)
+
+**The Prime Minister**
+- Walks in from the front bench to the box with a folder; lays it on the stand.
+- Reads with his head down, then looks up across at the Opposition to land a line.
+- Leans on the box with both hands; one finger raised for a point; a hand swept across at Badenoch; both palms open
+  ("what is wrong with that?").
+- Turns to his own backbenchers when answering one of them.
+- Holds up a letter (the prop the Speaker stopped). Sits when the Speaker stands.
+- Heckles from his seat while she speaks ("Point scoring!").
+- Late on, tired: rubs his eyes, chin in hand.
+
+**The Leader of the Opposition**
+- Reads, leaning in to the box; looks up and smiles at her own jokes; sends MPs to the page in the plan ("Page 41, Labour Members can have a look").
+- Arm out towards the PM; her front bench grins and laughs beside her.
+- Heckles from her seat later ("They are represented here!").
+
+**The Speaker**
+- Sits reading names from his papers; looks over his glasses.
+- Stands to stop someone: open hand out ("Order"); flat hand pushed down ("sit down"); while he stands, everyone
+  else sits.
+- Calls the next person by name or title ("I call the Leader of the Opposition").
+
+**Front benches**
+- Listening: chin on hand, arms folded, writing notes, whispering to the next seat; nodding, or shaking the head.
+- Laughing together at a good line from their own side.
+
+**Backbenchers and the room**
+- **Bobbing**: after each answer, many MPs half-rise to catch the Speaker's eye; only the one named stays up.
+- Standing to speak with a paper in one hand, the other hand making the point; sitting straight back down.
+- Shouting from their seats: "Hear, hear!", "More!", jeers and groans as a wave across one side.
+- Head shakes and nods at the answer (the record notes both).
+- Coming and going: packed at the start, MPs standing at the Bar; a stream of people leaving after the big exchange;
+  half-empty rows later, someone on a phone, legs crossed.
+
+## 6. What is ready, and what must be learned first
+
+**Ready (proven in our kit):** seated and standing people on benches (getting up and sitting down); crowds varied
+person by person; real faces from photos; nods and head shakes; a held letter or document turned with the hands;
+panelled rooms with benches and rails from Blessed's courtroom; a room built once in 3D for many cameras.
+
+**New, to build and price:** the chamber itself (Speaker's chair and canopy, the table, despatch boxes, the Mace,
+galleries, gothic panelling: nothing in our kit has these); the Speaker's gown.
+
+**No proven way yet (say it plainly):**
+- **Long hair past the shoulders**: several of yesterday's front-bench women and the Deputy Speaker have it. Our kit
+  has no solid long cut yet. It needs learning first (costed on its own line, not in the film's).
+- **A packed chamber from high up** (cameras 1, 2 and 8): hundreds of seated people in stepped rows. Our crowds are
+  proven, but not this many seated, seen from above. One practice shot first, before any film uses those cameras.
+
+## 7. Build order
+
+1. Line our cameras up with the twelve stills to fix the room's sizes.
+2. Build the room in 3D, empty; look at it through all twelve cameras at phone size.
+3. The practice shot: the full room seen from camera 2.
+4. The long-hair cut, if you say yes.
+5. The cast: faces from photos for each named person (four or more photos each, from six or more sources).
+6. The Speaker's chair moves and the PM / Opposition leader at the box: one short test each.
+
+## Sources (all 17 December 2026)
+- Hansard, "Government 10-year Plan", House of Commons, 17 Dec 2026, vol. 795 (full text kept with the references).
+- Parliament TV, House of Commons, 17 Dec 2026 (stills at 11:51 to 15:10 kept with the references).
+- The Spectator (Steerpike), "Watch: Badenoch blasts Burnham's Ten-Year Plan"; Evening Standard via Yahoo, "'Gowth in
+  every postcode'"; The Independent live blog via Yahoo; Express Gazette; Free Malaysia Today (AFP).
+
+---
+
+### For Claude (the build chat)
+- References: `references/commons/` (stills/HHMMSS.jpg, Parliament TV clock; `hansard-17dec-statement.txt`;
+  `parliamenttv-17dec-timeline.txt`; sheet specs `cams.json`, `moves.json`, `refsheet.py`). More stills on demand:
+  the thumbnail service in `references/commons/sources.txt`.
+- Kit to start from: places kit (Blessed courtroom pieces), the solid room (`source/world.py`), the Prepper house
+  pattern (`source/prepper_set.py`, built once in 3D, seen through cameras), sitting kit (`sitting.py`), people kit
+  crowds, held props (`through`/`hold`), nods (`turnhead.TurnFace(pitch=)`).
+- Rules that bite: 9 Perspective (camera in metres, eyes on the horizon), rule 94 crowd variety offered before crowd
+  moves, rule 89 new pieces drawn alone and critiqued, methods: long hair = NO PROVEN WAY.
+- Hansard timecodes run about 4 minutes behind Parliament TV's clock; use Parliament TV's.
