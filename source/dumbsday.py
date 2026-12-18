@@ -181,8 +181,11 @@ def shot_of(t):
 
 
 def cam_for(t):
+    """The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster's comes from the
+    practice chat (None until then)."""
+    import dumbsday_set
     s = shot_of(t)
-    return B.Cam(1.0, 540, 960) if s == 'two' else B.Cam(2.0, XS[s], NECK_Y - 150 * S + 80)
+    return dumbsday_set.cam(s) if s in dumbsday_set.P.CAMS else None
 
 
 def state(who, t):

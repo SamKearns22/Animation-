@@ -12,7 +12,7 @@ The satire: the Avengers blame Doom for making everything look like shit; Doom i
 - **Read:** guides/job-packs.md Build; this file's plan rows.
 - **Lost / Added:** Added: Doom's shadow on the ground under him (shows the float). Changed (my plan, not Sam's): the heroes stand closer together than the first plan (5.5 m to 3.7 m) so faces are bigger in the tall frame.
 - **Open rule requests:** none.
-- **For Claude:** stand-in framing look: `python3 source/dumbsday_set.py framing OUT.jpg L D ...`; Sam's sheet script is in the build chat (tiles: Doom, Sentinel, props, L, D, Doom in D). Not yet run: critique pack (rule 89), propsheet sheets (need film frames), the template's `check` (picture() still the template's).
+- **For Claude:** stand-in framing look: `python3 source/dumbsday_set.py framing OUT.jpg L D ...`; Sam's sheet script is in the build chat (tiles: Doom, Sentinel, props, L, D, Doom in D). Not yet run: critique pack (rule 89), propsheet sheets (need film frames), the template's `check`. Handover end (18 Dec) named: the board's solid-room check cannot place shots (picture() and scene() are still the template's: the board chat's job), and no coaster camera (the practice chat's). cam_for now reads the plan.
 
 ## Questions sent 18 Dec; Sam's answers 18 Dec: 1 Y, 2 Y (all), 3 "Some closer shots too, mix them up", 4 Y (1), 5 Y (1), 6 Y, 7 Y (1), 8 Y "I can find that" (Sam finds the coaster sound), 9 Y (Vetoed body check and side copy: separate job)
 1. "Richard Reed" is Reed Richards (Pedro Pascal, the white jacket at the far right of Sam's still). Y/N
