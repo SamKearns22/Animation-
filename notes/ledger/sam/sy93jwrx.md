@@ -11,3 +11,6 @@ I accept A for mackie's character and Cyclops.
 
 None other are good enough to be used.
 
+### 2026-12-18T14:38:39
+I recommend you Google the character's face Doomsday, or search those terms somehow and select a broader range of references, because there are going to be more stills showing these characters' faces from promotional material, from stills from the film. I think you've limited yourself a little bit in terms of the references you're finding, and you can go back and find some more before the next attempt, rather than trying to blunt force your way through the problem.
+
