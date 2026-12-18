@@ -183,3 +183,5 @@ unfolds his arms; Cyclops still; Steve grips the hammer.
 Acting notes sent to Sam: 18 Dec 2026
 NEW gestures (not in the passed set; built by numbers, rule 102, and shown in clips first): arms drop from a pose,
 touching a visor, shield arm lowering, slapping the sides, a wave-off hand, Sentinels sagging.
+
+Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes/; clip sent, Sam's pass or fail asked in that chat); practice (b) the coaster ride moved to session_01GznaAVMaNBzj15oVVq9buL. Kit faults the practice chat found, not fixed: moves.front_walk drops the hips 4 cm at each heel strike; knee_of flips mid-stride (a process job, offered to Sam). Branches not on the main line, named: claude/dumbsday-likeness (the likeness chat's work in progress; it merges its own); claude/vetoed-lessons-repair-2 (not this film's).
