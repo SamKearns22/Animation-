@@ -122,7 +122,8 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
    images, posters, set photos, interviews in costume. Aim for 5+ in-character pictures each, front and three-quarter,
    from 4+ sources (news galleries, entertainment sites, image search, the trailers; a refused site: one try then the
    next, ask Sam for a permission only after that). File as `references/dumbsday/character-NAME-NN-WHERE.jpg`, with a
-   line each in `references/dumbsday/character-looks.txt`: what the pictures AGREE on (hair shape and length, parting,
+   line each (Sam, 18 Dec: "If you truly get stuck and can't find any, then come and ask me specifically for which
+   characters you need": ask only after every source fails, one numbered list of characters and missing angles) in `references/dumbsday/character-looks.txt`: what the pictures AGREE on (hair shape and length, parting,
    beard, brows, makeup, headgear).
 2. Then rebuild each head from what they agree on: fit the haircut to the pictures (hairfit), not a scaled cut;
    make A, B and C differ in what the pictures disagree on (hair, beard, face push), so the three are real choices.
