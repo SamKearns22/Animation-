@@ -11,3 +11,6 @@ A little bit closer on Doom, please, in that first shot
 ### 2026-12-18T18:17:42
 I was wondering what the circular thing is behind the characters in the close ups?
 
+### 2026-12-18T18:18:19
+Ah okay. Well sure, I approve this and you can move on.
+
