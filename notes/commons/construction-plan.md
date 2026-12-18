@@ -261,3 +261,7 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
    (rule 89).
 3. (c) the practice shot from camera 2: the room full (hundreds seated in stepped rows), people kit crowds.
 4. (d) long hair, the solid long cut, on its own cost line (learning).
+- Sam's Q1 answer (18 Dec, relayed by the plan chat): "It will entirely depend on the screenplay, which will usually be
+  a video of less than sixty seconds. The more important aspect is that we understand how people behave and move so
+  that we can parody it effectively." Commons films are under 60 s; the order follows each script. Read
+  notes/commons/behaviour-study.md (the plan chat's) before building any person's moves.
