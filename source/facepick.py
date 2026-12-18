@@ -380,6 +380,7 @@ def _ink_edge(mask, w=2.4):
 
 def _paint(img, mask, colr, ink=True, w=2.4):
     a = np.asarray(img).copy()
+    colr = tuple(int(min(255, max(0, c))) for c in colr)   # a near-black coat's shading went below 0 (Dumbsday, Pascal)
     a[mask] = colr + (255,) if len(a.shape) == 3 and a.shape[2] == 4 else colr
     if ink:
         a[_ink_edge(mask, w)] = INK + (255,) if a.shape[2] == 4 else INK
@@ -972,6 +973,10 @@ def _beard_word(beard, hair=None, says=None):
         out['style'] = 'short'
         if hair is not None and w != 'grey':
             out['colour'] = out['moustache'] = [int(c) for c in hair]
+    elif hair is not None and w != 'grey' and sum(out['colour']) > sum(hair) + 150:
+        # thin stubble on dark hair measured as skin and light showing through (Dumbsday: Mackie's black goatee
+        # came out pale blue, Simu Liu's ginger): dark hair, dark beard, unless the photos say grey
+        out['colour'] = out['moustache'] = [int(c) for c in hair]
     return out
 
 
