@@ -1,0 +1,7 @@
+name: Florence Pugh
+14-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image mY8oXEblek4scXejTVBRFyyRWTM.jpg; front, neutral)
+20-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image tg4Pe5rikfGLPIHb3sp25uo4hnx.jpg; front, neutral)
+26-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image fTApdWccPhvkor8nL8Qw4wYVP1K.jpg; front, neutral)
+41-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image hhm72WIbKVMtjTZu2v8QymOKCDf.jpg; front, neutral)
+02-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image 32bSZwIdTnq60JuJk8o9rbJewF5.jpg; front, neutral)
+21-front-tmdb.jpg: "Florence Pugh" (The Movie Database profile images, https://www.themoviedb.org/person/1373737-florence-pugh/images/profiles, image dm0QSZgaNsD2wXBQQcgCJtVcTa7.jpg; front, neutral)

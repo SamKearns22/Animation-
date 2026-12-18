@@ -93,11 +93,13 @@ skin: 66 90 156 | hair colour: 178 180 190
 lips: 96 100 150
 body: 1.73 m, man
 
-# beast: Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.
-# Character look (character-beast-poster.jpg; the figure seen from behind in still 01): blue-grey fur over the
-# whole head, big brow, swept-back mane, fangs. Likeness chat 4: the fur head drawn over Grammer's measured face
-# (`fur C`: brow ridge, flaring sideburns, lower fangs; the mane is the cut, the jaw fur the short beard).
-head: house grammer, hair back, look detail
-house: cut dd_beast_b, fur 66 82 138, ear_point 0.6, eye_scale 0.85, iris_c 200 170 60, brow_c 58 72 122, brow_thick 0.085
-skin: 92 120 190 | hair colour: 70 86 142
-body: 1.83 m, man
+# yelena: Yelena Belova (Florence Pugh), in Beast's place (Sam, 18 Dec: "I also feel like Florence Pugh's character
+# should be here over, say, Beast"); line-up only, silent. Character look (character-yelena-01..06, Thunderbolts*
+# stills, no Doomsday picture of her found yet): platinum hair darker at the roots, a choppy cut above the shoulders
+# parted to one side, a fringe swept across; dark olive tactical suit. Face: facepick --gain 0.7 (a hero, not satire).
+head: house pugh, hair swept, look detail
+house: cut dd_yelena_b, mouth_max 0.85, brow_c 150 120 90
+hair colour: 222 208 176
+skin: 236 192 170
+lips: 196 118 108
+body: 1.63 m, woman
