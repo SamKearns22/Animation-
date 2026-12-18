@@ -434,10 +434,11 @@ def check(tr, lines, old=None):
 # asked. Every chat on a film (side chats too: practice, final, tie) writes each note of Sam's as a ROW of that film's
 # one notes table (notes/FILM.md, "## Notes"), with both answered; the end check stops until it has.
 NOTE_SIGN = re.compile(r'(?i)\b\d+(\.\d+)?\s*(-\s*\d+(\.\d+)?\s*)?(s|secs?|seconds)\b|\bseconds?\s+\d|\b(glitch\w*|'
-                       r'pops? (in|out|up)|popping|vanish\w*|disappear\w*|clipping|(goes|went|going|cuts?) through|'
+                       r'pops? (in|out|up)|popping|vanish\w*|disappear\w*|clipping(?! checks?)|(goes|went|going|cuts?) through|'
                        r'jump(s|ed|ing)?|small(er)?|bigger|far away|too (big|small|far|close|fast|slow|high|low|stiff)|'
                        r'wrong|odd|weird|strange|freak\w*|fish|stiff|floating|cut off|out of (frame|shot)|backwards|'
                        r'upside down)\b')
+SEED = re.compile(r'Read CLAUDE\.md|handover\.py start|READ THIS FIRST')   # a parent chat's opening prompt, not Sam
 GIVEN = re.compile(r'(?i)\b(new kind|seen before|given before|said before|choice)\b')
 
 
@@ -477,23 +478,24 @@ def table_faults(tr, film, old=None, path=None):
     rows = table_rows(p)
     lines = [' | '.join(r) for r in rows]
     by_line = dict(zip(lines, rows))
+    by_norm = {_norm(k): v for k, v in by_line.items()}
     faults = []
     for t, who, text, _ in tr:
         text = '\n'.join(x for x in text.splitlines() if not x.startswith('(handover log:'))
-        if who != 'sam' or not is_note(text):
+        if who != 'sam' or not is_note(text) or SEED.search(text):
             continue
         o = old(t) if callable(old) else old
         new = None if o is None else set(lines) - set(o)
         for note, a in asks(text):
             if not is_note(a) and len(asks(text)) > 1:
                 continue
-            ln = carried(a, lines, note, new)
+            ln = carried(a, lines, None, new)        # Sam's own numbering (his "1." answers) is not the table's
             tag = f'note {note}' if note else t[11:16]
             if not ln or ln == 'no words':
                 faults.append(f'STOP: NO NOTES ROW {tag}: "{a[:90]}" (add its row to the "## Notes" table of '
                               f'notes/{film}.md: should have caught, given before; Vetoed lessons fix 4)')
                 continue
-            cells = by_line.get(ln, [])
+            cells = by_line.get(ln) or by_norm.get(_norm(ln), [])
             caught = cells[5] if len(cells) > 5 else ''
             if not caught or not GIVEN.search(ln):
                 faults.append(f'STOP: NOTES ROW HALF {tag}: row "{ln[:60]}" needs "should have caught" and "new kind" / '

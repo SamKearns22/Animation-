@@ -172,3 +172,31 @@ def every_note_gets_a_table_row():
     if left:
         bad.append(f'full rows still stopped: {left[0][:80]}')
     return not bad, '; '.join(bad) or f'old check: no stop; new: {len(new)} stop(s) until each note has a full row'
+
+
+VETOED_CHATS = ('erhenvmc', 'tvvgjee2', 'fur4mpok', '4yzzuqjn', 'nxtzghzw', 'chf1q7t5', '94ps7nba', 'yfkwxwfy',
+                'zeqjsxb9', '78wxyalu', 'rg6osfgp', 'zxxpd3fs')   # Sam's saved words from Vetoed's chats, side chats too
+
+
+@test
+def vetoed_notes_all_in_its_table():
+    """Fix 5 (Sam's Y, 18 Dec): Vetoed's notes table held 2 rows (the tie) while Sam gave about 15 notes across its
+    chats. Backfilled: every note in Sam's saved words from Vetoed's chats has a full row (should have caught, given
+    before). The table as it stood (866c255) fails the same check."""
+    import subprocess
+    import handover as H
+    root = os.path.join(HERE, '..')
+    tmp = tempfile.mkdtemp(prefix='kt-backfill-')
+    old = os.path.join(tmp, 'vetoed.md')
+    with open(old, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', root, 'show', '866c255:notes/vetoed.md'], capture_output=True,
+                                text=True).stdout)
+    now, before = [], []
+    for c in VETOED_CHATS:
+        tr = H.turns(os.path.join(root, 'notes', 'ledger', 'sam', c + '.md'))
+        now += H.table_faults(tr, 'vetoed')
+        before += H.table_faults(tr, 'vetoed', path=old)
+    rows = len(H.table_rows(os.path.join(root, 'notes', 'vetoed.md')))
+    ok = not now and len(before) >= 10
+    return ok, (f'{rows} rows; Sam\'s notes without a full row: {len(now)} now, {len(before)} in the old table'
+                + ('' if not now else ': ' + now[0][:120]))
