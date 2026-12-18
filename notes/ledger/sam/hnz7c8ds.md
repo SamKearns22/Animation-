@@ -10,3 +10,8 @@ Verify your fixes are actionable and would produce the promised savings.
 ### 2026-12-18T11:26:26
 We have worked on the finder many times over the past month. Explain what you previously said the finder delivered and what the operational gap is.
 
+### 2026-12-18T11:30:02
+You need to verify your suggestions before making them to me.
+So far, just by asking you to check again, you have disproved all your points.
+I suggest you go back to the original question and then follow it through with a more mindful and elegant approach.
+
