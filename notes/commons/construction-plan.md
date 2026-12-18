@@ -192,10 +192,9 @@ galleries, gothic panelling: nothing in our kit has these); the Speaker's gown.
   every postcode'"; The Independent live blog via Yahoo; Express Gazette; Free Malaysia Today (AFP).
 
 ## Sam's answers (18 Dec 2026)
-- Q1 (statement order or PMQs order): Sam asked "Explain". Explained: the set, people and moves serve both; the
-  choice only shapes a script (statement = long set speeches then one question each from every side; PMQs = six
-  short jabs from the Opposition leader, two from the Lib Dem leader, quick cuts between cameras 3 and 4). No answer
-  needed until a script; the build does not wait for it.
+- Q1: Sam: "It will entirely depend on the screenplay, which will usually be a video of less than sixty seconds. The
+  more important aspect is that we understand how people behave and move so that we can parody it effectively."
+  Done: notes/commons/behaviour-study.md (each person's real habits, the one to push hardest first).
 - Q2 Y: confirm who sits beside Burnham (besides Healey) and beside Badenoch from named photos before drawing faces.
 - Q3 Y: learn long hair first (the solid long cut), costed on its own line, not in a film's.
 - Q4 Y: build the empty room in 3D, then the practice shot of the full room from high up (camera 2).
