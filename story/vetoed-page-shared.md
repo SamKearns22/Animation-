@@ -137,6 +137,400 @@
 - 101: `track` 
 - 111: `mix` 
 
+## notes/learn/vetoed-props/axe.py (1331 lines)
+- 1: (the file) Vetoed practice, chat 2 (17 Dec): the axe, rebuilt by moves by numbers (rule 102, source/moveplan.py's order). Chat 1's axe was rejected (handover.md): the axe passed through his head and body on every swing, because nothing ever asked what crosses what. Here every pose is judged in the solid room BEFORE it is drawn: 1 the room ....... the film's desk camera and Trump's place (source/vetoed.py CAMS['desk'], his mark), the desk as solids, his body as the shared solids (clipcheck.person_solids), the axe as solids (haft and head) 2 the tries ...... moveplan.sweep: every bite point on the desk from every standing spot; every top of the swing 3 the judge ...... judge(): the figure guard (his arms drawn by the kit), then THROUGH (axe vs every part of him and the desk; his arms and hands vs his own head and body; him vs the desk), LAYER for the prop (where the axe covers him on screen it must be nearer the lens there), the FACE test (no arm over his face on screen), SEEN (the blade's face turned to us by at least half) 4 the plan ....... the passing bite and top nearest the bill, the swing between them; timeline below 5 the body ....... both hands on the haft (held3d.body_point: where the camera sees the grip), elbows by moveplan.arm_to; lean back at the top, forward and down at the bite; out of breath between 6 the check ...... moveplan.scan every 12th of a second (48th round a fault) with the same judge 7 the record ..... moveplan.record('vetoed', ...) python3 notes/learn/vetoed-props/axe.py plan the tries, the plan, the scan, the record python3 notes/learn/vetoed-props/axe.py still T OUT one frame python3 notes/learn/vetoed-props/axe.py clip OUT the clip (12 drawings a second, as the film)
+- 32: HERE (data)
+- 33: ROOT (data)
+- 48: FILM (data)
+- 49: FPS (data)
+- 50: CAM (data)
+- 52: H (data)
+- 53: UNIT (data)
+- 54: SP (data)
+- 55: FACE (data)
+- 56: HEAD_FACING (data)
+- 57: TOP (data)
+- 58: DESK_TOP (data)
+- 59: DESK_BODY (data)
+- 60: TOUCH (data)
+- 64: BITE (data)
+- 66: X_MARK (data)
+- 67: CLEAR_PX (data)
+- 71: `place` 
+- 75: `facing_at` Front on at every step (rule 38): turned to the lens as he is on his mark, a hair off square there (chat 1's ¦ trap b: dead square, the kit mirrors his sides but held3d's aim does not).
+- 88: `yaw_at` 
+- 92: `axe_geom` The axe from its butt along u (unit), the blade pointing b (made square to u): picture parts and solids.
+- 104: `desk_solids` 
+- 109: `hold` Both hands on the haft where the camera sees the grips: the cross hand (kit R, screen right shoulder) at the ¦ butt, the near hand (kit L) `slide` m up. Elbows: 'lvl' moveplan.arm_to (out to the side), or a kit pole.
+- 123: `pole_vec` An elbow pole as views.arm_to takes it: 'lvl' (moveplan.arm_to), a kit name, or ('mix', a, b, w): the two ¦ blended (so an elbow turns between two poses, never jumps).
+- 134: `pose` A state -> (j, axe parts, axe solids, edge's lowest point, grips). st: dict(z, butt, u, b, slide, lean, bob, ¦ poles, t, walk).
+- 157: `body_solids` 
+- 168: `_scr` 
+- 173: `_pt_seg2` 
+- 179: `_seg_seg2` 
+- 183: `axe_points` Points along the axe's solids (world), for the screen tests.
+- 193: FIST (data)
+- 196: `_outside_fist` The haft's pieces beyond the fist that holds it at `grip` (where the hand wraps it, the forearm may meet it).
+- 210: WRIST (data)
+- 211: WRIST_DEEP (data)
+- 219: `_forearm_overlap` How far the haft (beyond the fist) passes into the forearm, the wrist end allowed WRIST_DEEP - TOUCH more.
+- 236: `solid_faults` THROUGH in metres: the axe vs every part of him and the desk; his arms vs his own head and body; him vs the ¦ desk. bite_ok: the head may sit BITE m into the top (and no deeper).
+- 310: _HEADBOX (data)
+- 313: `head_box` The drawn head WITH its hair, off the kit's own drawing of him on his mark: (left, top, right, bottom) in px ¦ from the head solid's centre on screen. The head solid is a ball the size of the face; his quiff stands out past it (chat 2: the haft crossed the hair, 20-80 cm in front of him, drawn under it, with the ball test passing).
+- 335: `_in_head` 
+- 340: `_seg_in_head` 
+- 344: `screen_faults` On screen: FACE (no arm or hand over his face; the axe may cross it, Sam 17 Dec) and LAYER for the prop (where ¦ the axe covers him, it is nearer the lens there, so drawing it over him is true).
+- 394: GRIP_TOL (data)
+- 397: `grip_faults` REACH: each fist's contact point (as the kit drew it, views.arm_to) on the point the camera sees as its grip, ¦ measured in the drawing's own frame (held3d.body_point), so no solid's rounding enters it.
+- 413: `seen_share` How much of the blade's face turns to the lens (0 edge on, 1 flat to us).
+- 421: `figure_check` The kit's own figure guard on his arms: draw him (small layer) with the guard on; raises when refused.
+- 434: CARRY_HEAD_MAX (data)
+- 439: `carry_high` The carried axe's head above his chest (at his neck or face while he walks): a carry fault.
+- 445: `drawing_refused` The kit's figure guard on this state, on or off screen: its refusal, or ''.
+- 455: `judge_state` moveplan.judge_with over one state: ('ok', seen) or (why, seen).
+- 480: `faults_of` 
+- 486: UP (data)
+- 487: POLES (data)
+- 490: `plane_dir` The swing's direction across the floor: alpha degrees from straight at the lens towards screen right.
+- 496: `swing_ub` Haft u and blade b at swing angle phi (0: haft straight up; 90: level, pointing along the swing).
+- 502: `bite_state` The state with the edge's lowest point BITE m into the top at target (x, z on the desk).
+- 510: BITE_GRID (data)
+- 513: `best_bite` The bite pose for this target from this spot: every swing angle, plane, grip and elbow tried; the passing one ¦ showing most of the blade, or the fault of the nearest miss.
+- 532: `judge_bite` moveplan's judge for sweep: (verdict, seen share).
+- 542: BITE_TARGETS (data)
+- 543: SPOTS (data)
+- 548: _TARGET (data)
+- 549: BILL (data)
+- 550: BILL_WH (data)
+- 553: `draw_bill` 
+- 568: `draw_him` Him with the axe over the room: the desk hides his body; his arms and the axe show over its top.
+- 602: `still_of` 
+- 611: POLES (data)
+- 615: `bite_from_hands` The state whose fists' middle is at M (world) with the swing turned alpha, the haft dipped until the edge ¦ sits BITE m into the desk top; None when it never reaches the top within a level-to-steep haft.
+- 640: `landed` 
+- 645: HAND_GRID (data)
+- 648: ALPHAS (data)
+- 649: SLIDES (data)
+- 652: `judge_hands` moveplan judge: hands' middle (x, y, metres in front of his body) from spot z -> the best passing bite.
+- 681: `best_for` 
+- 697: HAND_TARGETS (data)
+- 701: `top_state` Fists' middle at M, the haft at swing angle phi (negative: cocked back past upright).
+- 709: TOP_GRID (data)
+- 711: TOP_PHI (data)
+- 712: TOP_ALPHA (data)
+- 713: TOP_SLIDE (data)
+- 716: `best_tops` 
+- 733: `judge_top` 
+- 744: TOP_TARGETS (data)
+- 748: `fists` 
+- 752: `between` The state s (0-1) of the way from a to b: the fists' middle eased along a bowed line, the swing's plane and ¦ angle turning with it, lean and bob too. bow: metres added at the middle (x, y, z).
+- 768: PATH_S (data)
+- 769: BOWS (data)
+- 772: `path_faults` 
+- 782: `judge_path` 
+- 788: `keyed` s (0-1) along a chain of key states, each leg as long as its swing angle's turn; elbows blended.
+- 799: `chain_faults` 
+- 811: `via_state` 
+- 816: VIA_GRID (data)
+- 824: `via_alphas` The via's swing directions: the top's, the bite's and half way (one swing plane, turning only as it falls).
+- 830: `judge_via_alone` 
+- 835: `judge_via` 
+- 844: WALK (data)
+- 845: X_OFF (data)
+- 846: BITES (data)
+- 847: FALL (data)
+- 848: HOLD_TOP (data)
+- 849: STUCK (data)
+- 850: PULL (data)
+- 851: RELEASE (data)
+- 852: END (data)
+- 853: TIRE (data)
+- 856: `ease` 
+- 860: `ease_in` 
+- 865: `class Plan` The planned states (from plan()): carry, top, via, bite; the chain top -> via -> bite.
+- 875: S_PULL (data)
+- 876: S_THROW (data)
+- 878: LEG_BOWS (data)
+- 882: `leg_faults` 
+- 891: `plan_leg` The first bow (moveplan's tries, cheapest first) whose whole leg from a to b passes; (bow, faults).
+- 903: `on_swing` 
+- 907: `segments` [(t0, t1, fn(u) -> state)]: the whole move, in order. Every raise, fall and pull runs along the planned swing ¦ (top -> via -> bite, judged as a whole); only the first lift and the throw are their own legs (plan_leg).
+- 937: `state_at` (state, extras) at clip time t. extras: cut (bites done), shake (px), fly (the axe in flight).
+- 958: V_REST (data)
+- 959: G (data)
+- 960: SPIN (data)
+- 961: THROW_V (data)
+- 964: `flight` The axe after he lets go: its middle on a falling arc (gravity), turning steadily; (butt, u, b).
+- 980: CARRY_GRID (data)
+- 983: CARRY_SLIDE (data)
+- 984: STRIDE_T (data)
+- 987: `judge_carry` 
+- 1000: CARRY_KEYS (data)
+- 1006: THROW_GRID (data)
+- 1007: THROW_KEYS (data)
+- 1012: `judge_throw` 
+- 1019: PLAN_FILE (data)
+- 1020: AFTER (data)
+- 1021: LET_GO (data)
+- 1025: `_js` 
+- 1029: `_st` 
+- 1039: `load_plan` 
+- 1055: `state_full` 
+- 1064: `bite_now` 
+- 1068: `gash_line` 
+- 1075: `frame` One finished frame at clip time t (RGB 1080 x 1920).
+- 1102: `picture` For the shared checks (clipstamp, seeing): the frame at t.
+- 1108: `faults_at` Every test of the judge at clip time t, plus the flying axe against him and the desk.
+- 1137: `scan` 
+- 1142: `in_frame` Is any of him or the axe inside the picture (R18: a fault the viewer cannot see is not listed)?
+- 1150: `plan` Moves by numbers, start to end: bites, tops, the swing between, the carry, the throw; the scan; the record.
+- 1169: SWING_FILE (data)
+- 1170: REUSE (data)
+- 1173: `_plan_swing` 
+- 1215: `_plan_rest` 
+- 1303: `_render_one` 
+- 1309: `clip` Every drawing (12 a second) to PNGs beside `out`, then the mp4 (each drawing held two 24ths, as the film).
+
+## notes/learn/vetoed-props/pourmatch.py (1345 lines)
+- 1: (the file) Vetoed practice (pour-and-match chat, 17 Dec): the kerosene pour, the matchbox, the strike, the drop and the fire, by moves by numbers (rule 102, source/moveplan.py's order), keyed on the film's own timeline (vetoed.T), hooked into source/vetoed.py: trump_pose (the kerosene and match beats), people_at (items), paper_item (the wet patch) and fire_item (the fire). 1 the room ....... the film's locked desk camera (vetoed.CAMS['desk']), Trump on his film mark (vetoed.MARKS 'trump_stand', 3.45: the moves chat's), the desk as solids, his body as the shared solids (clipcheck.person_solids, mirrored as the kit draws him: his R hand is on screen LEFT), the bottle, box and match as solids AT THE SIZE THEY ARE DRAWN (1.5x / 2.2x life, vetoed.PROP_K) 2 the tries ...... moveplan.sweep over the pour (where the hand is, how far he leans, how far the bottle tips) and the drop (where the lit match is let go): every try judged, the passing ones kept 3 the judge ...... judge(): figure guard, REACH (each hand within its arm, not stretched), THROUGH (props vs him and the desk; his arms vs his own head and body and the desk), FACE (no arm, hand or prop over his head and hair on screen), LAYER (a prop drawn over him is nearer the lens there), ON (rule 5: every drop of kerosene lands on the desk top, the first on the bill; the match lands on the wet) 4 the plan ....... the passing pour nearest the bill and widest across the desk; the drop nearest the bill 5 the body ....... both hands put where the camera sees their world points (held3d.body_point, through the film's own drawing scale: midterminal_set.put); elbows by moveplan.arm_to; the free hand braced ON the desk top (moveplan.rest_on) while he leans over it 6 the check ...... moveplan.scan over the film's own trump_pose (the hook as the film runs it), every 12th of a second, 48th round a fault 7 the record ..... moveplan.record('vetoed', ...) Physics (rule 5): kerosene leaves the mouth once the bottle is tipped past FLOW_AT, at EXIT m/s along the neck plus the hand's own speed, and falls under gravity onto the desk top; each drop that lands spreads into a disk; the patch stays. The bottle is let go at his side and falls behind the desk. The match is struck along the box's strip (a flare, then a steady flame), let go over the wet patch, falls still alight; where it lands the fire starts and runs out across the wet only (SPREAD m/s), each cell growing to its height in about half a second. python3 notes/learn/vetoed-props/pourmatch.py plan tries, plan, scan, record python3 notes/learn/vetoed-props/pourmatch.py scan the scan only python3 notes/learn/vetoed-props/pourmatch.py still T OUT one film frame (paper look) python3 notes/learn/vetoed-props/pourmatch.py near T OUT one frame cropped round his hands, full size
+- 45: HERE (data)
+- 46: ROOT (data)
+- 53: G (data)
+- 54: TOP (data)
+- 56: DESK_TOP (data)
+- 57: DESK_BODY (data)
+- 58: FLOW_AT (data)
+- 60: EXIT (data)
+- 61: SPREAD (data)
+- 62: CELL (data)
+- 63: BOTTLE_MOUTH (data)
+- 64: BOTTLE_BASE (data)
+- 65: BOTTLE_HW (data)
+- 66: MATCH_L (data)
+- 67: TOUCH (data)
+- 68: CLEAR_PX (data)
+- 69: WRIST (data)
+- 70: REACH_MAX (data)
+- 71: AFTER (data)
+- 72: PLAN_FILE (data)
+- 75: `film` 
+- 83: `ease` 
+- 90: `cam` 
+- 96: `spot` 
+- 101: `sp` 
+- 106: `height` 
+- 110: `unit` 
+- 114: `place` midterminal_set.put's own drawing frame (no camera tilt: views.ELEV, c 1) as held3d.body_point takes it.
+- 123: `yaw` 
+- 127: `kit` A world point -> the hand target in his frame the camera sees on the same screen point. MEASURED (17 Dec, ¦ drawn fists against held3d's aim): through midterminal_set.put the kit draws his x+ (his R hand) on screen RIGHT, not mirrored, although views.snap calls his -2.7 degree yaw mirrored; held3d then aims every hand the wrong way (a fist meant for x -0.42 drew at +0.33). So his drawing frame is given the unmirrored yaw.
+- 136: `mirrored` 
+- 140: `body_solids` His solids (his x+ is world x+, as the kit draws him through midterminal_set.put: measured, see kit()).
+- 154: `desk_solids` 
+- 158: `scr` 
+- 163: `unscreen` The world point at the depth of H that sits (dX, dY) px from it on screen.
+- 173: DEFAULT (data)
+- 182: CARRY (data)
+- 183: POCKET (data)
+- 184: SIDE_R (data)
+- 187: OVERRIDE (data)
+- 191: `_plan_file` 
+- 197: `P` 
+- 201: `set_try` Puts a try's numbers in (and forgets everything worked out from the last).
+- 209: `drop_fall` The lit head's fall (the hand is still at the let-go: the ease ends at rest): from the head, a match's ¦ length above the fist as match_prop draws it, to the desk top.
+- 215: `times` 
+- 232: `keys` The hands' keys, in order: (t, lean, R, L, tilt, R prop, L prop).
+- 260: `_at` (u, a, b) between the two keys round t (u eased).
+- 271: `_lean_u` The body's share of a lean change: bending over LEADS the hands (he leans, then the hand reaches the desk) and ¦ straightening LAGS them (the hand leaves the desk, then he stands up): a hand on a far key while the body is still upright stretched the arm past its length (scan, 18 Dec: 0.97-1.00 between keys).
+- 285: `lean_at` 
+- 290: `tilt_at` 
+- 295: `world_hand` Where a hand is in the room (None while it is given in his own frame).
+- 304: `_tgt` 
+- 318: `_pole` 
+- 324: `hands` Puts both arms on their keys at t (the body's lean set first). Returns {side: (target, kind)}.
+- 354: FLAME_M (data)
+- 355: REC (data)
+- 358: `_k` 
+- 365: `fill_at` How full the held bottle is at t: full until tipped right over, drained to FILL_LEFT across the sweep.
+- 372: `_clip` The part of a polygon where n . p <= c (one half-plane, Sutherland-Hodgman).
+- 386: `_area` 
+- 390: `_fuel` The fuel inside the bottle (local metres) at tilt a: the share `fill` of the inside, lying where gravity ¦ sends it (local 'down' is (-sin a, -cos a)), its surface level across the world.
+- 406: `_bottle_hw` The bottle's half width (m) at height y (m from the fist): a rounded base, straight sides, round shoulders ¦ into a narrow neck (Sam's note 5, 18 Dec: it read as a flat yellow rectangle).
+- 421: `_bottle_side` Points up the right side x_of(y) then down the left (-x_of), from y0 to y1.
+- 427: `bottle_shapes` The open kerosene bottle's shapes (metres from the fist, Q -> the pen's points), for the held, falling and ¦ standing bottle alike: a round-shouldered plastic bottle (amber fuel showing through, its level falling with the tilt), a shade down its right side and a shine down its left, a cap ring below the threaded open neck, and a wrapped label (red band, a flammable diamond, print lines) curving round the body.
+- 468: `class FramePen` A pen on frame pixels (1080 wide units, scaled to the frame) for items drawn outside the kit.
+- 484: `bottle_prop` The kerosene bottle (vetoed_props.bottle's look) with its cap OFF: an open neck (a capped bottle cannot pour).
+- 506: `box_prop` A kitchen matchbox in the left fist, its striking strip on the end towards his right hand (our right).
+- 526: `flame` A match flame standing up from `at` (pen units), flickering; size in pen units.
+- 538: `match_state` ('none'|'unlit'|'flare'|'lit'), flare share 0-1.
+- 547: `match_prop` The kitchen match in the right fist, held by its end, head up; struck: a flare and sparks, then a flame.
+- 576: `pose` The hook for vetoed.trump_pose (T['in2'] .. T['fire'] + AFTER): (j, forward). j comes in as the film made it ¦ (standing, or the gait while he walks in).
+- 618: `mouth_world` The bottle's mouth in the room: the drawn bottle (1.5x, tilted in the screen plane) unprojected at the hand's ¦ depth (H: the drawn hand; default the hand's room key, None while that is given in his own frame).
+- 637: `pour_drops` Every drop the pour lets out: (t out, mouth point, velocity, t landed, landing point).
+- 660: `on_bill` 
+- 669: `on_desk` 
+- 673: `wet_disks` [(x, z, r)] the patch at t: each landed drop spreading to WET_R over about 0.6 s.
+- 679: `wet_on_bill` 
+- 684: `draw_wet` The patch: dark wet wood on the top; on the bill, a grey soak (drawn after the bill).
+- 699: `stream_item` The falling kerosene: one line through the drops in the air, in order (broken where the flow stopped).
+- 736: `bottle_fall_item` Let go low at his right side (k['let']), the bottle drops straight down behind the desk: drawn as held (its ¦ look and its 1.5x size), and only where the desk does not hide it (above the desk top's far edge on screen).
+- 760: `bottle_desk_item` The bottle stood upright on the desk where he let it go (P()['put']: its fist point), for the rest of the film ¦ .
+- 777: `put_px` The drawn fist's frame point (1080 wide) the frame before the let-go: the standing bottle starts exactly where ¦ the held one was drawn (the room point drew it a few cm off: a jump at the let-go, 18 Dec look).
+- 786: `match_fall` (release point, velocity, landing time, landing point) of the dropped match: let go with the hand's speed.
+- 801: `match_fall_item` 
+- 840: `fire_cells_base` The wet patch in CELL cells, each with the time the flame front reaches it from where the match landed.
+- 859: `fire_item` The kerosene alight from where the match landed (the hook for vetoed.fire_item).
+- 881: `items` Everything the pour and match leave in the room at t, for vetoed.people_at (not the fire: fire_item).
+- 897: _HEADBOX (data)
+- 900: `head_box` The drawn head WITH its hair (MS.put, as the film draws him): (left, top, right, bottom) px from the head ¦ solid's centre on screen.
+- 928: `_in_head` 
+- 933: `_pt_seg2` 
+- 939: `prop_solids` The props in his hands as solids, at their DRAWN size, where the camera sees them (the hand's depth).
+- 958: `faults` Every test on the pose the film draws at t (the hook as vetoed.trump_pose runs it).
+- 1072: `physics_faults` ON (rule 5): every drop lands on the desk top, the first on the bill, most of the pour over the bill or the ¦ desk round it; the match lands on the wet; the bottle is let go below where the desk hides it.
+- 1101: `span` 
+- 1106: `scan` 
+- 1115: POUR_TRIES (data)
+- 1120: CARRY_TRIES (data)
+- 1122: PUT_TRIES (data)
+- 1125: `pour_try` 
+- 1130: `judge_carry` The bottle carried in at his side (the walk's held pose, the same arm at his mark): bottle vs his arm and body ¦ .
+- 1137: `judge_put` The bottle stood on the desk after the pour: tipped back, carried there, let go, the hand away.
+- 1150: `judge_pour` One pour: the body at the tip, across the sweep and tipped back; the kerosene's landing (ON).
+- 1172: `drop_tries` Where the lit match is let go: over the wet (each 6 cm cell's middle), at two heights, three leans.
+- 1178: `aim_drop` The fist's let-go point whose falling HEAD lands on (x, z) (the try names where it lands, not the fist).
+- 1192: `judge_drop` 
+- 1206: BOX_TRIES (data)
+- 1209: `judge_box` Where the left hand holds the matchbox (the right takes a match, strikes on its strip, holds it up): every ¦ 24th of a second from the bottle's let-go to the match's.
+- 1222: `plan` 
+- 1318: `still` 
+- 1324: `near` One frame at full size, cropped round his hands and the desk top (the look, rule 102 step 8).
+
+## notes/learn/vetoed-props/practice.py (1117 lines)
+- 1: (the file) Vetoed practice (Kind: practice; Sam's Y 17 Dec: "run these on the side so the rest of the project isn't delayed"). Grey practice clips of the film's three new moves, Trump standing behind the Resolute desk seen straight on, eyes on the aide (to screen right) the whole time. No film checks, no critique: sent as made. python3 notes/learn/vetoed-props/practice.py axe OUT.mp4 walk in with the axe, three feeble chops, throw it python3 notes/learn/vetoed-props/practice.py pour OUT.mp4 tip the kerosene over the desk, stream, wet patch python3 notes/learn/vetoed-props/practice.py match OUT.mp4 matchbox out, strike, drop, the desk catches python3 notes/learn/vetoed-props/practice.py still WHICH T OUT.png one frame at full size Tools (the default ones): the Oval Office in metres (midterminal_set), Trump from midterminal_cast, the flat person through the real camera (lying.stand), the hands put on the prop's grips where the camera sees them (held3d.hold), the MidTerminal flame tongues (midterminal_moves.flames). Every prop, the stream and the match are in metres and move by plain physics (gravity 9.8 m/s2); nothing is placed by eye on the screen. How the desk hides him (the one new idea): he is drawn twice, once with the prop and his arms on it, once with his arms hanging and no prop. Where the two differ is the arms and the prop: they are hidden only by the desk's front and ends; the rest of him (behind the desk) is hidden by the whole desk. The blade stops at the desk top (the axe is clipped at the top's surface in 3D), and where it bit a gash stays. TRAP found (17 Dec): sets.py draws with body.py's picture scale (body.SS), not burnham's; a script that sets only burnham.SS = 1 (midterminal_moves.sheet and reel do) draws the room's furniture and people at twice the size, off the frame. Set both.
+- 34: HERE (data)
+- 35: ROOT (data)
+- 53: FPS (data)
+- 54: G (data)
+- 56: CAM (data)
+- 57: HEIGHT (data)
+- 59: TOP (data)
+- 61: FACE (data)
+- 63: SP (data)
+- 66: RED (data)
+- 67: PAPER (data)
+- 68: WOOD_CUT (data)
+- 71: `ease` 
+- 76: `lerp` 
+- 80: `unit` 
+- 85: `P` 
+- 89: `ppm` 
+- 93: `hull` 
+- 110: `clip_above` A 3D polygon cut at the plane y = y0, keeping what is above (the blade stops at the desk top).
+- 125: `over_top` 
+- 129: `lw_at` 
+- 133: `poly3` 
+- 145: _ROOM (data)
+- 148: `room` 
+- 166: _PROBE (data)
+- 169: `_alpha_probe` 
+- 175: `place` 
+- 179: `body_target` 
+- 184: `draw_person` 
+- 190: `compose` Him drawn over the room: his body hidden by the whole desk; his arms and what he holds only by its front.
+- 204: `breathe` Out of breath: the chest heaves (the whole upper body rises and falls a little), quicker as he tires.
+- 210: `copy_j` 
+- 215: `hands_on` 
+- 222: REACH (data)
+- 223: FOLD (data)
+- 226: `arm_len` 
+- 230: `sides_for` Each grip to the hand whose shoulder is nearer (two grips: the pairing with the shorter total reach).
+- 242: DIRS (data)
+- 246: `in_reach` The nearest hold to the planned one (the axe moved, never turned) with every hand on it between FOLD and REACH ¦ of the arm: an in-between of two good holds can pass out of reach or fold an elbow shut. Shells of 1 cm out to 40 cm, 26 directions each; the first that passes.
+- 269: `hold_sides` held3d.hold, with every grip checked against the arm's reach (a grip out of reach raises: the hand would float ¦ short of the prop, as it did at the first try's strike, 70 cm in front of him).
+- 300: `hand_to` 
+- 308: `paper_pieces` The bill on the desk: one sheet, then two halves pushed a little apart by each chop.
+- 318: `draw_paper` 
+- 329: `draw_gash` Where the blade bit: a dark split in the top along the edge's line, its lips lighter (fresh wood).
+- 342: AXE_L (data)
+- 345: `axe_parts` The axe as 3D polygons: haft from the butt along `up`; the head at the top, its edge pointing `blade`.
+- 369: `draw_axe` 
+- 395: SWING_YAW (data)
+- 398: `swing_dir` The haft's direction at angle phi (0: straight up; 90: pointing at us; 180: straight down), its plane turned ¦ SWING_YAW about the vertical (so its top leans to screen left, his right, when raised).
+- 405: `local` A point or direction in his own frame (right, up, forward) put into the room.
+- 413: `carry` Carrying the axe across his body (port arms): the haft's end by his right hip, the head up by his left ¦ shoulder, a hand's width out in front.
+- 419: PUSH (data)
+- 422: IMPACT (data)
+- 423: _STRIKE (data)
+- 426: `PHI` 
+- 430: `strike_phi` The haft's angle at the bite, by numbers: of every angle 100-175 degrees, the one that keeps both hands ¦ furthest inside their reach (the hands at 7 and 36 cm up the haft).
+- 449: SIDE_B (data)
+- 450: SIDE_U (data)
+- 451: RAISED (data)
+- 452: HEAD_TOP (data)
+- 455: `raised` The top of raise i, by numbers: the haft's end over the middle of his head; of every haft angle (-85 to 0 ¦ degrees, leaning back) and height, the one with both hands highest while inside REACH, so his arms frame his face and never cross it; each raise 4 cm lower than the last (he tires).
+- 479: `strike_pose` The lower hand where the head's edge, at angle phi, touches IMPACT (bite metres into the wood).
+- 489: `axe_frame` The axe clip's state at time t: (his x, facing, j_full, j_plain, axe parts or None, cut?, flying axe).
+- 626: _TARGET (data)
+- 628: THROW_WIND (data)
+- 630: LAND (data)
+- 631: FLIGHT (data)
+- 634: `thrown_axe` The axe after he lets go: its middle on a falling arc (9.8 m/s2) from his hand to the floor, turning over once ¦ head first; it lands flat, skids a little and stops.
+- 656: `render_axe` 
+- 683: `_person_with_prop` 
+- 701: `_shake` 
+- 714: KERO (data)
+- 716: BOT (data)
+- 717: GRIP_AT (data)
+- 720: `ring` 
+- 727: `draw_bottle` 
+- 750: POUR_KEYS (data)
+- 754: POUR_HAND (data)
+- 755: FLOW_AT (data)
+- 756: EXIT (data)
+- 759: `pour_state` 
+- 767: `bottle_at` (base, axis) of the bottle: the grip in the hand, tipped about the hand towards screen right (a little to us).
+- 775: `mouth_at` 
+- 780: `drops` Every drop let out so far: (time out, where it is now or None, where and when it landed or None). A drop ¦ leaves the mouth along the bottle at EXIT m/s plus the hand's own speed, then falls (9.8 m/s2) until it meets the desk top.
+- 805: `on_paper` 
+- 809: `_inside` 
+- 818: `wet_disks` The wet patch: each landed drop a disk that spreads (fast, then slower) to about 6 cm across.
+- 827: `draw_wet` 
+- 849: `draw_stream` The falling kerosene: one line through the drops in the air, in order (a break where the flow stopped).
+- 870: `pour_frame` 
+- 882: `render_pour` 
+- 896: BOX (data)
+- 898: MATCH_L (data)
+- 899: SPREAD (data)
+- 903: `mkeys` 
+- 910: POCKET (data)
+- 911: BOX_KEYS (data)
+- 913: MHAND_KEYS (data)
+- 919: `box_at` 
+- 923: `match_at` (head point, direction from the head to the end held) or None; after the drop it falls (9.8 m/s2), turning.
+- 944: `landed_match` 
+- 949: `draw_box` 
+- 970: `draw_flame` A match flame: a teardrop standing up from `at`, orange with a yellow heart, flickering.
+- 986: `draw_match` 
+- 997: `match_lit` 
+- 1001: `wet_now` The desk as the pour left it: the drops' disks, fully spread.
+- 1009: `fire_cells` The kerosene alight: the wet patch in 6 cm cells; each catches when the flame front (running out from where ¦ the match landed at SPREAD m/s) reaches it, then its flames grow to their height over about half a second.
+- 1033: `draw_fire` 
+- 1041: `match_frame` 
+- 1066: `render_match` 
+- 1096: `clip` 
+- 1106: RENDERS (data)
+
+## notes/learn/vetoed-props/vetoed_axe.py (189 lines)
+- 1: (the file) Vetoed: the axe swing (axe.py's plan, judged by numbers) on the film's own clock, for source/vetoed.py. The film's hook (agreed with the moves chat, 17 Dec): trump_pose: elif T['in1'] <= t < T['out2']: return AXE.trump_axe(t, j, f, walking, T) people_at: desk shot: out += AXE.axe_items(t, T) (the axe flying after he lets go) Timing is keyed only on the film's names (T['in1'], T['mark1'], T['chop1..3'], T['drop_axe'], T['out2']): each is an anchor of axe.py's clip clock (WALK, BITES, RELEASE), stretched piecewise between them, so a retimed film keeps every bite on its beat. His body is the film's (moves.gait / views.standing, drawn by midterminal_set.put); only his arms, lean, bob and the axe come from here. The axe is axe.py's own solid axe, drawn through the film's camera (CAMS['desk'], the same numbers axe.py judges through), so what was judged is what is drawn.
+- 21: HERE (data)
+- 33: `clip_time` Film seconds -> axe.py's clip seconds, by the film's own beat names.
+- 47: `_blade_rng` The blade's depth range from the lens (m), for the picture check.
+- 54: `_draw_axe_on` axe.py's axe (world solids) through the film's camera onto img (any SS: drawn at 1080 wide, scaled). The blade ¦ is recorded for the picture check (source/cover.py) at its real depth (Sam, 17 Dec, axe chat 5: the blade was drawn under his head and under the bill's cut and no check could see it: the axe was never recorded). mask: an alpha (1080 x 1920, L) cut out of both layers (his fists over the haft).
+- 74: `_over_desk` True when every axe point that the desk's back edge would hide on screen is really above the desk top (so the ¦ film draws the axe and arms over the desk: trump_items' `fwd`).
+- 88: `trump_axe` (j, fwd) for the film at t: his arms on the haft where axe.py's plan holds it, lean and bob, the axe as a held ¦ prop drawn through the film's camera; after he lets go, the arms swing down to his sides (axe.py's `after`).
+- 140: `axe_items` The axe in flight after he lets go (axe.py's falling arc), as a people_at item: (x, z, draw(im, cam)).
+- 158: `held_axe_items` The held axe drawn again over him (Sam, 17 Dec, axe chat 5: "Clipping through neck as he swings, clips through ¦ desk line as it lands"). As a held prop the kit draws it BEFORE his head, and the bill's cuts are drawn after him, so his head and the cut covered a blade that is really 40-60 cm nearer us (axe.py measures it: the LAYER test). This item is sorted by the axe's nearest point, so it is drawn over him and the bill; only his fists stay over the haft (cut out of this layer where they grip).
+
 ## actcheck.py (311 lines)
 - 1: (the file) actcheck: does the drawn acting carry the acting list? (Sam, 29 Nov, Patriots 5 notes on animatic 6: "the acting notes you provided earlier in the build have not been convincingly implemented in many scenes. Often, you describe the acting required in context very well in your plan but only get it right when I ask you to take a look at those same notes a second time.") Why it was missed: rule 74's checks proved the acting list was written and sent, and that a talking head moves at all (preflight.head_life_faults); nothing measured the drawing against the list. A head that bobs 2 px passed, so shots 3, 5, 6 and 10 of Patriots 5 went to Sam with the list's "eager", "sincerely touched", "big hand gestures" and "startles" barely visible. This check measures, from the recorded drawing (cover.py splits every person into body, arms and head), how much each acting person moves, at phone size, in head-heights, and compares it with Sam's own good example: the Patriot's "Jesus Christ, lads" in Patriots 3 (a new big arm pose about twice a second, eyes darting). MAP sample 40 ........ track(film, who, t0, t1, fps): per time, each part's box, centre and far point (the hand end of an arm: hand_end, the arm pixel furthest from the body's centre, or from the frame edge cutting it) and a small grey copy of the head (the face) measure 90 ....... energy(track): hand beats a second (a hand moving more than BEAT_HH head-heights in a third of a second, counted once per move), hand travel a second, head travel, face changes (the head's own drawing changing inside its box: eyes, brows, mouth) rows 150 ......... ROWS in the film (ACT_ROWS: (shot, who, kind, t0, t1) shot-relative, kind 'talk' or 'react'); face_step(), face_faults() .. the face from the settings the drawing used (views_d.face_settings, recorded by cover): a change is the settings moving FACE_UNIT; saucer eyes (WIDE_MAX) where Sam did not ask for them (the film's FACE_ASKED), and wide eyes then a half-shut droop (Sam's notes 36, 44) faults(film): each row against FLOOR[kind]; prints PASS / FAULT / COULD NOT TEST (rule 19) example .......... notes/learn/acting-weak/ (Sam's 29 Nov words; the measured numbers of the good and weak shots) python3 source/actcheck.py FILM every ACT_ROWS row of the film python3 source/actcheck.py FILM SHOT WHO [KIND] one row (the whole shot) gate ............. gate(name): finish.py stops an animatic unless the last full run was on this code, all PASS
 - 38: HERE (data)
@@ -2116,97 +2510,97 @@
 - 760: `run` Every Nth frame of the film (or of span), on all processor cores; returns the summary rows.
 - 781: `main` 
 
-## handover.py (1243 lines)
-- 1: (the file) The handover check (Job Q, Sam 13 Nov): nothing Sam says in a chat is dropped between chats. Why: on Blessed, notes N8-N10 sat unread when chat 5 broke before writing them (chat 6 read only the notes file), and note 47's second half ("his face still needs work") was marked done with the first half and fell out of two handovers. Closest before it: CLAUDE.md "Fresh chats and the handover", rule 30, ledger.py; nothing checked a handover. MAP log .............. UserPromptSubmit hook: each message Sam types is saved to notes/ledger/sam/CHAT.md (a background step waits up to 20 s for the chat record to drop seeds and notices), committed and pushed at once (in the background), so a chat that breaks mid-turn still leaves his words on GitHub for the next chat. Costs nothing in the chat. end .............. before a chat hands over: reads this chat's own record (free, no list_events) and flags (1) a message of Sam's with no reply after it, (2) an ask in his message that the film's notes do not carry (asks(): each sentence of a message is one ask; carried(): a notes line holds most of its words, and its note number when it has one: note 47's 'face' half), (3) "clip sent" with no file sent, (4) an 'override' Sam never typed (chat 5 read "don't stop for any Y" as one) table ............ in end (Vetoed lessons fix 4, Sam's Y 18 Dec): each NOTE of Sam's (a time, or a word for what looked wrong: is_note) needs its own row in the film's one notes table, "should have caught" and "given before" filled (table_faults; STOP lines), side chats included start ............ first thing in the next chat: `start PARENT_SESSION` reads the saved log from (1) and runs (2) against the notes as they stand; a chat with no log falls back to `dump` open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which the chat reads in place of the notes file start_card() ..... in start (R16 C2, 29 Nov): the pack section and notes sections the Read line names, and the file:lines of each code name on "For Claude" (touch.py index); kittest start_card_steps floor ............ R16 C1, PAUSED (29 Nov): floor_faults is built and kit-tested but not run at the end until Sam's wider plan routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults) acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults) crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults) beats ............ in end (R10, Sam 5 Dec): a new film drawn before Sam agreed its beat sheet (beat_sheet_faults) branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main line, last 7 days) must be merged or named in the notes reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search for that film (a blind spot), or one no show call pointed to (reach_faults); a chat with no show call is the live reminder's (.claude/hooks/finderwarn.py) nextmodel ........ (Sam, 10 Dec) `handover.py nextmodel --film NAME` prints the model the NEWEST Next line names: run it BEFORE create_session and open the chat on that model; more than one Next line is flagged at start model ............ in end and start: the Next line may not join Opus work with Sonnet work (render, finish.py, sending, filing) nor give Sonnet a fix or build (Sam, 15 Nov: chat 30 rendered on Opus) watcher .......... in start: the watcher's standing BROKEN list, any unwired tool, the kit-test marks (source/watcher.py; R21) shared ........... in end (named-lines change 3): a check fix written in one film's code stops the handover until moved to the shared tools or Sam says it stays (shared_faults, film_check_fixes) kittest .......... in end (named-lines change 4, on chain A's gate): a kit test red at two handovers in a row, or unable to run, stops the handover (kittest_gate_faults; notes/logs/kittest-reds.log). Rule 90 (source/kitfilm.py): only a film's first chat runs the stale tests here; other chats run only a never-passed (new) test and print the "suggest a full check to Sam" line after a big change; start (kitfilm.at_start) starts the first chat's background run dump ............. list_events results saved to files (kinds ["user"], only when there is no log; never page a whole chat: the newest pages, back to the last handover commit's time) sam_messages() ... Sam's own typed messages from any of the three sources (no tool results, task or system notices, seed prompts from a parent chat, Stop-hook feedback, image stubs) python3 source/handover.py end [--film blessed] (prints faults only; exit 1 if any) python3 source/handover.py start session_01ABC... [--film blessed] python3 source/handover.py dump FILE1 [FILE2 ...] --film blessed [--notes notes/blessed.md]
-- 61: ROOT (data)
-- 62: LOGDIR (data)
-- 63: NOT_SAM (data)
-- 68: CHAIN_RE (data)
-- 71: STOP (data)
-- 80: `_text` 
-- 88: `_is_sam` 
-- 93: `sam_messages` [(iso time, text)] of Sam's typed messages in one source: a chat record (.jsonl), a list_events result saved ¦ to a file, or a saved log (notes/ledger/sam/CHAT.md). Also [(time, 'claude', text, sent files)] for replies when the source has them (chat records only): see turns().
-- 100: `turns` 
-- 159: `_stem` 
-- 166: `_num` 
-- 170: `words` Content words (stemmed) and number tokens (times, ranges: they count double, as anchors).
-- 178: `asks` Each sentence of Sam's message (and each half of a 'but') with 2+ content words is one ask; short answers ¦ (Y, N, numbers) are no asks. Returns [(note number or None, ask text)].
-- 192: DONE (data)
-- 195: `_norm` 
-- 199: `carried` The notes line that carries this ask, or None. It names the note's number (when it has one) and holds half the ¦ ask's weight: each content word weighs by how rare it is in the notes (head, shot, check weigh little; pool, table, journalists a lot), a time or range double. Unnumbered asks need 2+ words. A line that marks the note done must carry the ask in its own words, not by quoting Sam (note 47: 'answered' while his face was still open); a question is carried by 'answered' on its numbered line.
-- 235: `note_lines` The notes file (a path, .gz too) as lines to search: each bullet or table row, continuation lines joined on.
-- 251: TICKED (data)
-- 254: `open_notes` startup-fixes 3 (Sam, 16 Nov): what a chat reads of the notes at start, in place of the whole file (~3.6k ¦ tokens a chat): the "Where things stand" section word for word, then every unticked note: a '- [ ]' line, or a table row (under a 'done?' or 'status' column) whose last cell is blank or not done. carried() still checks the whole file.
-- 292: CARD_LINES (data)
-- 293: STAND_CHARS (data)
-- 294: CARD_NAMES (data)
-- 297: `_sections` {heading text: body} for every heading of a markdown file (level 2 and 3).
-- 311: `_stand_line` The text of one Where-things-stand line ('Read', 'For Claude'), joined over its wrapped lines.
-- 318: `_code_names` 'stepcost.py split(); facehouse.hair_fit/stubble, handover.py start' -> [(module, name or path, kind)]; ¦ kind 'def' (look it up), 'cmd' (a word after FILE.py: its def, else its branch in main), 'file' (a path or glob). Only modules that are files in source/ count, so plain words are never taken for code.
-- 335: `start_card` R16 C2, the start card (Sam's "Okay", 29 Nov): in the one start step, the job pack's section and the notes' ¦ sections the handover's Read line names, word for word, and for each code name on its "For Claude" line the file and line numbers to open (from touch.py's index), so the next chat's first real step is the work itself. A name not found is said, never dropped. Returns the card's lines.
-- 414: `check` Faults, one line each, for a chat's turns tr against the film's notes lines. old: the notes lines as they were ¦ when Sam said it (a list, or a function of the message's time): only lines written since carry his message.
-- 436: NOTE_SIGN (data)
-- 441: SEED (data)
-- 442: GIVEN (data)
-- 445: `is_note` Sam's message remarks on what he saw (a time, or a word for what looked wrong): a note, not an answer.
-- 450: `the_film` A film's name when it is a film (its story file exists), else None (a process job, a tool job).
-- 455: `table_rows` The rows of the film's one notes table (under "## Notes"), each a list of its cells; header and rule left out.
-- 469: `table_faults` STOP lines: each note of Sam's in this chat with no row in the film's one notes table, or a row with ¦ "should have caught" or "given before" (new kind / seen before / choice) left blank.
-- 506: `_table_run` 
-- 513: `_rows_before` The table's rows as they stood just before `when`, from git (None: git has no copy).
-- 526: `_film_notes` 
-- 533: `notes_before` The film's notes lines as they stood just before `when` (ISO time), from git; None if git has no copy.
-- 546: `_run` 
-- 552: ROUTINE (data)
-- 554: BUILDING (data)
-- 557: `model_faults` Each job on its own model (Sam, 15 Nov: chat 30 ran a fix AND the animatic render on Opus; the 10 Nov rule ¦ guarded only the step up to a stronger model, and nothing checked it). The handover's Next line must not join Opus work with Sonnet work (render, finish.py, sending, filing) or give Sonnet a fix or a build.
-- 579: `kept_report_faults` Chat 22 (Sam, 26 Nov): a clean render was pushed without its body-check report, so the next chat's send gate ¦ refused the animatic and a whole chat was spent. Every kept video of the film in animations/drafts has its report (VIDEO.bodycheck.json) next to it AND committed; a missing one is a fault at the start and at the end of a chat. Also says, once the film is kept, whether the fresh critique (rule 89) is still to do.
-- 622: NUMS (data)
-- 623: PEOPLE (data)
-- 624: GROUP (data)
-- 633: BEATS_FROM (data)
-- 638: `changed_films` Film modules (source/NAME.py with SHOTS) whose code this chat changed: uncommitted, or committed on this branc ¦ h and not yet on the main line (so `end` runs before the main-line push, as the handover order says).
-- 657: `end_stamp` `end` ran in this chat: one line in notes/logs/handover-end.log, so the next chat's `start` can tell. With ¦ closed faults still open (lesson 7 step 3) the line says REFUSED and the next chat's start stops on it.
-- 672: CHECK_FIX (data)
-- 676: KITREDS (data)
-- 677: KITLOG (data)
-- 680: `_film_prefixes` Each film's code-file prefixes: its name (grand_theft_autism) and its initials (gta), from its notes file.
-- 696: `film_check_fixes` [(file, film, line)]: added lines of a unified diff that write a check's input or a check in one film's code.
-- 715: `_keep_notes` The film's notes file, live or archived (a finished film's code can still be changed), or None.
-- 726: `_since_last_end` The time of the last handover end by another chat (shared_faults' window), else '1 day ago'.
-- 735: `_edited_source` source/*.py files THIS chat changed since then: its own commits (the Claude-Session line names the chat; work ¦ merged in from other chats is theirs) and what is not yet committed.
-- 751: REACH_FREE (data)
-- 756: `_kit_stale` 
-- 763: `_kit_run` Run only these kit tests now, on this chat's final code; the result to kitlog. False when it could not finish.
-- 774: `_kit_busy` 
-- 780: CASTSTAMPS (data)
-- 785: `_safe` Lesson 7 step 3, fail closed: a handover check that cannot run stops the handover; it is never skipped.
-- 796: TAG (data)
-- 797: SAW (data)
-- 800: `note_tags` check-catches change 2 (Sam's Y, 20 Nov): Sam's numbered notes (the "## Notes" table) as {number: tag}, the ¦ tag being the "should have caught" cell (a check's name, or "none"); None when the table has no such column. Only rows with words in their note cell count (the template's empty row 1 does not).
-- 829: `class _NoFilm` 
-- 841: FLOOR_K (data)
-- 842: FLOOR_DENY (data)
-- 845: `floor_faults` R16 C1: the two add-ons no film uses (a web fetcher and a documents tool) are blocked in this project only ¦ (.claude/settings.json permissions.deny; Sam keeps them elsewhere in the app). A FLOOR line when the block is gone, or when this chat's start-up reading is over FLOOR_K (an add-on came back, perhaps under a new name).
-- 876: `freeze_faults` One route to the kit (Sam's Y, 20 Nov): old-film files loaded, steps swapped and the like may never rise; ¦ every finished film keeps its bookmark (source/freeze.py).
-- 888: `report` 
-- 902: `this_record` 
-- 908: `_not_typed` True when the chat record shows this prompt came from a parent chat's seed, a task notice or a peer.
-- 932: TYPED (data)
-- 933: ROBOT (data)
-- 936: `log_hook` UserPromptSubmit: hand Sam's message to a background step that saves it to notes/ledger/sam/CHAT.md and ¦ commits and pushes it. The hook runs before the chat record holds the prompt, so a parent chat's seed or a task notice can only be told apart a moment later: the background step waits for the record (up to 20 s).
-- 953: `_late` 
-- 988: POSE_JOB (data)
-- 989: POSE_SAY (data)
-- 994: `pose_job_lines` pose-kit-format C3 as Sam changed it (26 Nov: "No hard stop on handover. Just tell me you're using the default ¦ tool when you start unless I say otherwise"): a film whose Where things stand names a pose kit, a new pose or a pose job gets the line to say; no refusal anywhere.
-- 1009: LEARN_FIRST (data)
-- 1014: `pose_families` The families in guides/pose-kits.md, The Learn-First rule: (name, proven, words, to learn).
-- 1028: `learn_first_lines` Rule 91 (the Learn-First rule): every pose family the job names (the film's brief checklist, Where things ¦ stand and moves file, or `text`) that the default pose tool is not proven on gets the rule and what must be learned. Never refuses (Sam: no hard stop on handover). Kittest learn_first.
-- 1056: `next_lines` Every 'Next' line of a film's notes, oldest first. Sam, 10 Dec: a stale 'Next (Sonnet)' line left above newer ¦ 'Next (Opus)' lines made two new chats read the wrong model and open chats of their own (about 91 cents wasted). The NEWEST Next line is the one that counts everywhere (next_model, model_faults); more than one is flagged.
-- 1066: `next_model` The model the film notes' Next line gives the next chat: the first model named on it ('' when none).
-- 1076: `chain_model_lines` Cost-spike fix 6 (Sam's Y, 27 Nov; the animatic chat that switched to Opus partway): this chat should run on ¦ the model its handover names (--model, else the notes' Next line). Says STOP at once when it does not, and leaves the expectation for the chain guard hook (.claude/hooks/chainguard.py), which says it again if the model switches partway.
-- 1099: FIXING (data)
-- 1110: `main` 
+## handover.py (1246 lines)
+- 1: (the file) The handover check (Job Q, Sam 13 Nov): nothing Sam says in a chat is dropped between chats. Why: on Blessed, notes N8-N10 sat unread when chat 5 broke before writing them (chat 6 read only the notes file), and note 47's second half ("his face still needs work") was marked done with the first half and fell out of two handovers. Closest before it: CLAUDE.md "Fresh chats and the handover", rule 30, ledger.py; nothing checked a handover. MAP log .............. UserPromptSubmit hook: each message Sam types is saved to notes/ledger/sam/CHAT.md (a background step waits up to 20 s for the chat record to drop seeds and notices), committed and pushed at once (in the background), so a chat that breaks mid-turn still leaves his words on GitHub for the next chat. Costs nothing in the chat. end .............. before a chat hands over: reads this chat's own record (free, no list_events) and flags (1) a message of Sam's with no reply after it, (2) an ask in his message that the film's notes do not carry (asks(): each sentence of a message is one ask; carried(): a notes line holds most of its words, and its note number when it has one: note 47's 'face' half), (3) "clip sent" with no file sent, (4) an 'override' Sam never typed (chat 5 read "don't stop for any Y" as one) table ............ in end (Vetoed lessons fix 4, Sam's Y 18 Dec): each NOTE of Sam's (a time, or a word for what looked wrong: is_note) needs its own row in the film's one notes table, "should have caught" and "given before" filled (table_faults; STOP lines), side chats included kit reuse ........ in end (Vetoed lessons fix 10, Sam's Y 18 Dec): practice code this chat changed calls the shared parts (held3d holds, moveplan, film_engine) and never makes its own (kitreuse.end_faults; STOP) start ............ first thing in the next chat: `start PARENT_SESSION` reads the saved log from (1) and runs (2) against the notes as they stand; a chat with no log falls back to `dump` open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which the chat reads in place of the notes file start_card() ..... in start (R16 C2, 29 Nov): the pack section and notes sections the Read line names, and the file:lines of each code name on "For Claude" (touch.py index); kittest start_card_steps floor ............ R16 C1, PAUSED (29 Nov): floor_faults is built and kit-tested but not run at the end until Sam's wider plan routine .......... in end (R16 C3): a Sonnet chat whose own words are over 1.25 x the Sonnet median (routine_faults) acting ........... in end (rule 74, Sam 28 Nov): an acting list never sent to Sam (acting_sent_faults) crowd ............ in end (rule 94, Sam 28 Nov): a group in the brief with no variety offered to Sam (crowd_offer_faults) beats ............ in end (R10, Sam 5 Dec): a new film drawn before Sam agreed its beat sheet (beat_sheet_faults) branches ......... in end (startup-fixes 2, 16 Nov): every branch source/branches.py lists (work never on the main line, last 7 days) must be merged or named in the notes reach ............ in end (R12, 26 Nov): a chat that used the code finder edited a file the finder does not search for that film (a blind spot), or one no show call pointed to (reach_faults); a chat with no show call is the live reminder's (.claude/hooks/finderwarn.py) nextmodel ........ (Sam, 10 Dec) `handover.py nextmodel --film NAME` prints the model the NEWEST Next line names: run it BEFORE create_session and open the chat on that model; more than one Next line is flagged at start model ............ in end and start: the Next line may not join Opus work with Sonnet work (render, finish.py, sending, filing) nor give Sonnet a fix or build (Sam, 15 Nov: chat 30 rendered on Opus) watcher .......... in start: the watcher's standing BROKEN list, any unwired tool, the kit-test marks (source/watcher.py; R21) shared ........... in end (named-lines change 3): a check fix written in one film's code stops the handover until moved to the shared tools or Sam says it stays (shared_faults, film_check_fixes) kittest .......... in end (named-lines change 4, on chain A's gate): a kit test red at two handovers in a row, or unable to run, stops the handover (kittest_gate_faults; notes/logs/kittest-reds.log). Rule 90 (source/kitfilm.py): only a film's first chat runs the stale tests here; other chats run only a never-passed (new) test and print the "suggest a full check to Sam" line after a big change; start (kitfilm.at_start) starts the first chat's background run dump ............. list_events results saved to files (kinds ["user"], only when there is no log; never page a whole chat: the newest pages, back to the last handover commit's time) sam_messages() ... Sam's own typed messages from any of the three sources (no tool results, task or system notices, seed prompts from a parent chat, Stop-hook feedback, image stubs) python3 source/handover.py end [--film blessed] (prints faults only; exit 1 if any) python3 source/handover.py start session_01ABC... [--film blessed] python3 source/handover.py dump FILE1 [FILE2 ...] --film blessed [--notes notes/blessed.md]
+- 63: ROOT (data)
+- 64: LOGDIR (data)
+- 65: NOT_SAM (data)
+- 70: CHAIN_RE (data)
+- 73: STOP (data)
+- 82: `_text` 
+- 90: `_is_sam` 
+- 95: `sam_messages` [(iso time, text)] of Sam's typed messages in one source: a chat record (.jsonl), a list_events result saved ¦ to a file, or a saved log (notes/ledger/sam/CHAT.md). Also [(time, 'claude', text, sent files)] for replies when the source has them (chat records only): see turns().
+- 102: `turns` 
+- 161: `_stem` 
+- 168: `_num` 
+- 172: `words` Content words (stemmed) and number tokens (times, ranges: they count double, as anchors).
+- 180: `asks` Each sentence of Sam's message (and each half of a 'but') with 2+ content words is one ask; short answers ¦ (Y, N, numbers) are no asks. Returns [(note number or None, ask text)].
+- 194: DONE (data)
+- 197: `_norm` 
+- 201: `carried` The notes line that carries this ask, or None. It names the note's number (when it has one) and holds half the ¦ ask's weight: each content word weighs by how rare it is in the notes (head, shot, check weigh little; pool, table, journalists a lot), a time or range double. Unnumbered asks need 2+ words. A line that marks the note done must carry the ask in its own words, not by quoting Sam (note 47: 'answered' while his face was still open); a question is carried by 'answered' on its numbered line.
+- 237: `note_lines` The notes file (a path, .gz too) as lines to search: each bullet or table row, continuation lines joined on.
+- 253: TICKED (data)
+- 256: `open_notes` startup-fixes 3 (Sam, 16 Nov): what a chat reads of the notes at start, in place of the whole file (~3.6k ¦ tokens a chat): the "Where things stand" section word for word, then every unticked note: a '- [ ]' line, or a table row (under a 'done?' or 'status' column) whose last cell is blank or not done. carried() still checks the whole file.
+- 294: CARD_LINES (data)
+- 295: STAND_CHARS (data)
+- 296: CARD_NAMES (data)
+- 299: `_sections` {heading text: body} for every heading of a markdown file (level 2 and 3).
+- 313: `_stand_line` The text of one Where-things-stand line ('Read', 'For Claude'), joined over its wrapped lines.
+- 320: `_code_names` 'stepcost.py split(); facehouse.hair_fit/stubble, handover.py start' -> [(module, name or path, kind)]; ¦ kind 'def' (look it up), 'cmd' (a word after FILE.py: its def, else its branch in main), 'file' (a path or glob). Only modules that are files in source/ count, so plain words are never taken for code.
+- 337: `start_card` R16 C2, the start card (Sam's "Okay", 29 Nov): in the one start step, the job pack's section and the notes' ¦ sections the handover's Read line names, word for word, and for each code name on its "For Claude" line the file and line numbers to open (from touch.py's index), so the next chat's first real step is the work itself. A name not found is said, never dropped. Returns the card's lines.
+- 416: `check` Faults, one line each, for a chat's turns tr against the film's notes lines. old: the notes lines as they were ¦ when Sam said it (a list, or a function of the message's time): only lines written since carry his message.
+- 438: NOTE_SIGN (data)
+- 443: SEED (data)
+- 444: GIVEN (data)
+- 447: `is_note` Sam's message remarks on what he saw (a time, or a word for what looked wrong): a note, not an answer.
+- 452: `the_film` A film's name when it is a film (its story file exists), else None (a process job, a tool job).
+- 457: `table_rows` The rows of the film's one notes table (under "## Notes"), each a list of its cells; header and rule left out.
+- 471: `table_faults` STOP lines: each note of Sam's in this chat with no row in the film's one notes table, or a row with ¦ "should have caught" or "given before" (new kind / seen before / choice) left blank.
+- 508: `_table_run` 
+- 515: `_rows_before` The table's rows as they stood just before `when`, from git (None: git has no copy).
+- 528: `_film_notes` 
+- 535: `notes_before` The film's notes lines as they stood just before `when` (ISO time), from git; None if git has no copy.
+- 548: `_run` 
+- 554: ROUTINE (data)
+- 556: BUILDING (data)
+- 559: `model_faults` Each job on its own model (Sam, 15 Nov: chat 30 ran a fix AND the animatic render on Opus; the 10 Nov rule ¦ guarded only the step up to a stronger model, and nothing checked it). The handover's Next line must not join Opus work with Sonnet work (render, finish.py, sending, filing) or give Sonnet a fix or a build.
+- 581: `kept_report_faults` Chat 22 (Sam, 26 Nov): a clean render was pushed without its body-check report, so the next chat's send gate ¦ refused the animatic and a whole chat was spent. Every kept video of the film in animations/drafts has its report (VIDEO.bodycheck.json) next to it AND committed; a missing one is a fault at the start and at the end of a chat. Also says, once the film is kept, whether the fresh critique (rule 89) is still to do.
+- 624: NUMS (data)
+- 625: PEOPLE (data)
+- 626: GROUP (data)
+- 635: BEATS_FROM (data)
+- 640: `changed_films` Film modules (source/NAME.py with SHOTS) whose code this chat changed: uncommitted, or committed on this branc ¦ h and not yet on the main line (so `end` runs before the main-line push, as the handover order says).
+- 659: `end_stamp` `end` ran in this chat: one line in notes/logs/handover-end.log, so the next chat's `start` can tell. With ¦ closed faults still open (lesson 7 step 3) the line says REFUSED and the next chat's start stops on it.
+- 674: CHECK_FIX (data)
+- 678: KITREDS (data)
+- 679: KITLOG (data)
+- 682: `_film_prefixes` Each film's code-file prefixes: its name (grand_theft_autism) and its initials (gta), from its notes file.
+- 698: `film_check_fixes` [(file, film, line)]: added lines of a unified diff that write a check's input or a check in one film's code.
+- 717: `_keep_notes` The film's notes file, live or archived (a finished film's code can still be changed), or None.
+- 728: `_since_last_end` The time of the last handover end by another chat (shared_faults' window), else '1 day ago'.
+- 737: `_edited_source` source/*.py files THIS chat changed since then: its own commits (the Claude-Session line names the chat; work ¦ merged in from other chats is theirs) and what is not yet committed.
+- 753: REACH_FREE (data)
+- 758: `_kit_stale` 
+- 765: `_kit_run` Run only these kit tests now, on this chat's final code; the result to kitlog. False when it could not finish.
+- 776: `_kit_busy` 
+- 782: CASTSTAMPS (data)
+- 787: `_safe` Lesson 7 step 3, fail closed: a handover check that cannot run stops the handover; it is never skipped.
+- 798: TAG (data)
+- 799: SAW (data)
+- 802: `note_tags` check-catches change 2 (Sam's Y, 20 Nov): Sam's numbered notes (the "## Notes" table) as {number: tag}, the ¦ tag being the "should have caught" cell (a check's name, or "none"); None when the table has no such column. Only rows with words in their note cell count (the template's empty row 1 does not).
+- 831: `class _NoFilm` 
+- 843: FLOOR_K (data)
+- 844: FLOOR_DENY (data)
+- 847: `floor_faults` R16 C1: the two add-ons no film uses (a web fetcher and a documents tool) are blocked in this project only ¦ (.claude/settings.json permissions.deny; Sam keeps them elsewhere in the app). A FLOOR line when the block is gone, or when this chat's start-up reading is over FLOOR_K (an add-on came back, perhaps under a new name).
+- 878: `freeze_faults` One route to the kit (Sam's Y, 20 Nov): old-film files loaded, steps swapped and the like may never rise; ¦ every finished film keeps its bookmark (source/freeze.py).
+- 890: `report` 
+- 904: `this_record` 
+- 910: `_not_typed` True when the chat record shows this prompt came from a parent chat's seed, a task notice or a peer.
+- 934: TYPED (data)
+- 935: ROBOT (data)
+- 938: `log_hook` UserPromptSubmit: hand Sam's message to a background step that saves it to notes/ledger/sam/CHAT.md and ¦ commits and pushes it. The hook runs before the chat record holds the prompt, so a parent chat's seed or a task notice can only be told apart a moment later: the background step waits for the record (up to 20 s).
+- 955: `_late` 
+- 990: POSE_JOB (data)
+- 991: POSE_SAY (data)
+- 996: `pose_job_lines` pose-kit-format C3 as Sam changed it (26 Nov: "No hard stop on handover. Just tell me you're using the default ¦ tool when you start unless I say otherwise"): a film whose Where things stand names a pose kit, a new pose or a pose job gets the line to say; no refusal anywhere.
+- 1011: LEARN_FIRST (data)
+- 1016: `pose_families` The families in guides/pose-kits.md, The Learn-First rule: (name, proven, words, to learn).
+- 1030: `learn_first_lines` Rule 91 (the Learn-First rule): every pose family the job names (the film's brief checklist, Where things ¦ stand and moves file, or `text`) that the default pose tool is not proven on gets the rule and what must be learned. Never refuses (Sam: no hard stop on handover). Kittest learn_first.
+- 1058: `next_lines` Every 'Next' line of a film's notes, oldest first. Sam, 10 Dec: a stale 'Next (Sonnet)' line left above newer ¦ 'Next (Opus)' lines made two new chats read the wrong model and open chats of their own (about 91 cents wasted). The NEWEST Next line is the one that counts everywhere (next_model, model_faults); more than one is flagged.
+- 1068: `next_model` The model the film notes' Next line gives the next chat: the first model named on it ('' when none).
+- 1078: `chain_model_lines` Cost-spike fix 6 (Sam's Y, 27 Nov; the animatic chat that switched to Opus partway): this chat should run on ¦ the model its handover names (--model, else the notes' Next line). Says STOP at once when it does not, and leaves the expectation for the chain guard hook (.claude/hooks/chainguard.py), which says it again if the model switches partway.
+- 1101: FIXING (data)
+- 1112: `main` 
 
 ## hands3d.py (563 lines)
 - 1: (the file) Hands for the flat cartoon films, built on MakeHuman's real hand (CC0) and drawn in our flat style. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) body() ............ part_faces() ...... Faces of the body moved mostly by the given bones on one side. finger_pose() ..... x: 8 finger bends (base, middle for fingers 2-5; the tip joint follows the middle at palm_frame() ...... The palm's frame in MakeHuman space: x along the middle metacarpal (towards the fing place() ........... The rigid move taking the palm frame onto the prop frame: palm_x (fingers' direction bone_points() ..... Sample points along the finger and thumb bones, moved into the prop frame (metres). solve() ........... Bend the fingers and thumb to hold a box-shaped prop (prop_box = (half w, half h, ba hand_mesh() ....... The posed hand and forearm, subdivided, in the prop frame (metres). Returns (V, tris nail_meshes() ..... The nails (MakeHuman's mesh has none: they are only painted on its skin texture). Ea render() .......... Draw meshes [(V, tris, colours per kind, id)] in our flat style onto an RGBA layer o _no_specks() ...... Drop ink bits too short to be a line: a lone dot or dash no longer than 3 line width kind_of() ......... mesh_entry() ...... A mesh for render(): the colour of each triangle comes from its vertices' kind (skin box_mesh() ........ A box with rounded corners seen from the front (the phone): a rounded rectangle extr cached() .......... Solved poses are kept in source/data/hands3d_cache.json (small), keyed by everything phone_grip() ...... One hand holding the phone from below, as people type with both thumbs: the palm und phone_hands() ..... Both hands holding the phone, as an RGBA layer (the phone itself is not drawn: it on phone_hand() ...... One hand of the phone grip, drawn whole on its own layer. relax (0-1): the grip lett phone_hand_back() .. One hand of the same phone grip as phone_hand, seen from the other side: from in fro slab_mesh() ....... A plain box from corner to corner (a podium's top, a table edge), for hiding what is edge_grab() ....... A hand slapped flat on the front of a panel (a podium), the fingers hooked over its mic_fist() ........ A hand closed round a hand microphone, the forearm ending in a clean cartoon cut `cu tables: INK, HAND_BONES, ARM_BONES, WOMAN, _KIND, _FIELD, PHONE, SKIN, CACHE, RELAXED Hands are the hardest thing to invent in flat shapes: drawn freehand from circles and sausages they come out as claws, mittens or worse (Russiadent Evil, 6 Oct 2026). So, like the bodies in the trailer (character-anatomy.md), hands start from MakeHuman's measured hand with its real bones: the fingers are bent by the skeleton, a solver finds the bends that make the hand hold the prop (the fingers rest on it without passing through it, the thumb lands where it should), and a small renderer draws the result as flat skin with one shadow tone and clean black outlines (silhouette, the edges where one finger crosses another, and the knuckle creases). The prop itself (a phone, a cup) is in the render too, so whatever is behind it is hidden. Units: metres. The prop's frame: X to the right, Y up, Z towards the viewer. import hands3d lay = hands3d.phone_hands(size, to_px, tap=0.0) # an RGBA layer: both hands holding a phone python3 hands3d.py phone OUT.png # a test picture Everything slow (the shaped body, the solved poses) is cached in memory for the run.
@@ -2437,7 +2831,7 @@
 - 784: `cut_rests` Rule 72 (Job L; was by hand on the check sheet): from the drawing pass, a standing person's arm that is clearl ¦ y posed (wrist over FAR_REST arm lengths from hanging) and then hangs at rest (under NEAR_REST) within the last CUT_TAIL s of a shot: the shot shows the pose dropping back; cut before the return. People seated (their pose knows a seat or desk) are left out: their rest is on the lap or desk. CUT_RESTS_OK = [(name, shot, why)] lets one through (a shrug meant to land).
 - 824: `main` 
 
-## kitfilm.py (413 lines)
+## kitfilm.py (418 lines)
 - 1: (the file) kitfilm: the kit tests at each film's start and end, not in every chat (rule 90; Sam, 25 Nov: "Make the kit check happen at the beginning and the end of every film. If something major changes in the kits, then you can manually suggest making one to me. Currently, it is wasting usage and time to do this with every chat."; proposal notes/proposals/kit-tests-per-film.md, the judged pick V2). FILMS ............. notes/kittest-films.tsv (committed; merge=union): one row per kit run point of a film: film, kind (start | final), when, chat. A film with no 'start' row has not had its first chat. started_here() .... handover end: this chat wrote a start row (it is a film's first chat) first_chat() ...... True when this chat is the film's first (no start row yet, or the start row is this chat's) begun(), begin(), lessons(): where a film starts and ends (Sam, 26 Nov): the screenplay and title; the lessons. _health() ......... R14: the tool health report (source/toolhealth.py), one plain line per tool, printed with the kit tests at a film's start (at_start's first chat, begin) and end (lessons) AT_START .......... False (Sam, 5 Dec): no kit run at a film's start; only lessons (the end) runs them, JOBS at once at_start() ........ handover.py start --film NAME: once the film has begun (its notes say so), in its first chat, writes the start row and starts the stale kit tests in the background (watcher.py kittests-bg); in every chat, saves which tests are stale now (local file), so the end can tell what THIS chat's changes made stale. Tool jobs (no --film) start no run. never_green() ..... tests with no stamp at all: a new tool's own kit test, run once at the handover in any chat major_line() ...... handover end: when this chat's own changes made more than MAJOR tests stale, one plain line to put to Sam (a full kit check, run only on his Y). Never a stop. setup_faults() .... the check: the start-up hook (setup.sh) starts no kit run final_row() ....... finish.py: a final (not an animatic) that passed the kit gate leaves the film's 'final' row The setup hook no longer starts any kit run (setup.sh); finish.py's gate before an animatic or final is unchanged (Change 2, keeping it before animatics: Sam's Y, 25 Nov; ANIMATIC_GATE). python3 source/kitfilm.py begin FILM Sam gave the screenplay and title: the film's start (run in that chat); also the kit found for it (B3: lookups) python3 source/kitfilm.py lookups FILM the catalogue's rows per brief line, the face tool per filed person python3 source/kitfilm.py lessons FILM Sam asked for the film's lessons: the film's end (the stale tests) python3 source/kitfilm.py status [FILM] the films' start / end rows
 - 40: HERE (data)
 - 41: ROOT (data)
@@ -2467,14 +2861,14 @@
 - 280: `_face_bg` 
 - 285: `face_result` The background face tool run (B3): facepick on the person's front photos, then one line in the notes: the ¦ hair piece that fits (or NEW: a priced row in the estimate), the beard, the sheet to send Sam.
 - 302: `lessons` Sam asked for the film's lessons (the film's end): run the stale kit tests now and write the 'end' row.
-- 323: `practice` A practice job (a test clip, a learn job): its notes file has a line 'Kind: practice' (Sam, 26 Nov). No kit ¦ tests at its start or end; a never-passed test of a tool it builds still runs once (always test what is built).
-- 333: `_launch` 
-- 338: `never_green` Tests with no stamp line at all: a new tool's own kit test (run once at its chat's handover).
-- 347: `made_stale` The tests stale now that were not stale at this chat's start (None when the start list is not this chat's).
-- 361: `major_line` handover end: '' or one plain line suggesting a full kit check to Sam (his Y runs it).
-- 375: `setup_faults` Rule 90's check on the start-up hook: no kit run when a machine starts (the old fault: every chat ran them).
-- 383: `final_row` 
-- 388: `main` 
+- 328: `practice` A practice job (a test clip, a learn job): its notes file has a line 'Kind: practice' (Sam, 26 Nov). No kit ¦ tests at its start or end; a never-passed test of a tool it builds still runs once (always test what is built).
+- 338: `_launch` 
+- 343: `never_green` Tests with no stamp line at all: a new tool's own kit test (run once at its chat's handover).
+- 352: `made_stale` The tests stale now that were not stale at this chat's start (None when the start list is not this chat's).
+- 366: `major_line` handover end: '' or one plain line suggesting a full kit check to Sam (his Y runs it).
+- 380: `setup_faults` Rule 90's check on the start-up hook: no kit run when a machine starts (the old fault: every chat ran them).
+- 388: `final_row` 
+- 393: `main` 
 
 ## kitinputs.py (522 lines)
 - 1: (the file) kitinputs: the shared kits hand every check what it needs (named-lines change 3, Sam's Y 23 Nov). Why: 37 of Milburn's 61 pre-flight lines were checks that could not see the film, because the film never handed them their inputs (who is in each shot, cameras, facings, lists), and Blessed only got a short, real list after its own code built those inputs (7 check fixes inside one film). Milburn was drawn with the places kit (story/FILM-places.txt) and the people kit (views.person), which already know where everyone is: this reads it from the drawing itself, so a new film starts with it and no film code is written for the checks. How: survey(film) draws the film at SURVEY_FPS with cover.py's tap on (cover.survey_record): every person the people kit draws (who, screen box, scale, which way they face, depth: from the places view, or from their drawn size), the places view painted, every piece with words on it, and a small grey copy of the frame. fill(film) then gives the checks, ONLY where the film has not given its own (the film's always wins), and says each one out loud: roster ........ {shot: who is on screen}: the shot cast check (rule 14), in place of the collision audit's roster pop_faults .... rule 6 from the drawing: someone appearing or vanishing mid-shot away from the frame's edge PLAN .......... the film's plan with: a camera for each shot painted from one places view (its height, horizon, lens: a level camera); the facing of each person seen through a level camera (from their drawn yaw); the film's own SHOT_MARKS (module level) when the plan has none, else who the shot draws cam_for(t) .... the camera's movement MEASURED from the frames (the picture's shift and zoom between samples), for the camera-feel check (rule 72) EFFECTS ....... [] when the film's HAS says it has no effects (said, not assumed) JOKE_PROPS .... every places piece with words on it, measured where drawn (its box on screen, rule 18) LINE_SUBJECTS . each person of the film's CAST (people kit) drawn alone, large (the line-work check) PROP_SIZES .... each places piece whose kind has a real size (sizes.SIZES), in metres from the places file OUTFIT ........ each kit person's top hem (the description's `hem`) as the clothes check reads it Not given yet (named, so it stays a line): audits (each body alone on every frame: needs the render's drawing pass to keep each person's own drawing; see the lessons report), and anyone the film draws outside the people kit (Milburn's tiny figures in shot 2b are drawn by its own set code, so no shared tool can see them). MAP survey 70 | roster and pops 140 | plan 185 | camera 250 | lists 300 | fill and Film 345 | main 410 python3 source/kitinputs.py FILM what the kits hand the checks for this film (and what they cannot) python3 source/kitinputs.py test the shared parts on made-up surveys (kittest kit_inputs)
@@ -5504,64 +5898,69 @@
 - 250: `_film_shots` 
 - 259: `main` 
 
-## stepcost.py (1040 lines)
-- 1: (the file) stepcost: what each kind of step cost a chat (history-and-search Learn, Sam's 1 on 16 Nov; chat 6b). MAP KINDS ........ film-file search, tool search, whole-file .py read, page.py, routine (modelguard.routine), renders, pictures, other (+ helpers, the chat's critique and other agents, kept apart so they are not hidden in "other") kind_of() .... one tool call -> its kind. A search is Grep/Glob, a Read with offset/limit, or a shell grep/rg/ find/awk/sed -n/head/tail; it is a film-file search when it names the film's own files (source/FILM*.py, story/FILM*), a tool search otherwise. page.py first, so `page.py show` is never counted as a search measure() .... a transcript -> steps (API calls of the main chat), history at the end (tokens), and each kind's share of the chat's cost (%). F4 checked 16 Nov: every assistant line carries its own usage, so cost is read, not guessed. Each tool call is charged what it added (its result, written to the cache once at the write price) plus re-reading it at every later step until a compaction, plus the output that asked for it. What no call explains (the start-up reading, Claude's own words, reminders) is "other" split() ...... cost-other change 1 (Sam's Y, 19 Nov): every dollar by block (start-up floor, carried history, new writes, Claude's words, helpers) and by origin (which kind of tool result, Claude's own words or edits, messages and reminders, cache re-write, the floor), exact: the parts add to the chat's bill; messages and reminders are named by source (_msg_source, R16 C4: Sam, the opening message, our hooks, background-job notices, the app's notices; the app's own records are not counted); 'unexplained' (leftover) is only growth with nothing arriving. Number to beat: leftover under 5% on every chat of the next film; three chats within 5% of the app's figure thing_of() / wrote_of() cost audit (Sam, 21 Nov): every call's result and every piece of Claude's output gets a plain name (reading notes, reading film code, writing code, thinking (exact, from the usage), messages to Sam, critique helpers ...); split() returns them as 'named', adding up to the bill. source/dearest.py ranks them per film and per week start() ...... cold-start change (Sam's Y, 19 Nov): four start figures per chat: step-1 context, steps and % of a week to the first real work, the files read before it (with sizes and cost), base share. ledger.py coldstart FILM turns them into the film-end line (start + re-learning as % of the film) test ......... `python3 source/stepcost.py test`: on tests/stepcost-transcript.jsonl (a real chat's transcript, trimmed to usage and tool calls) and on this chat's own transcript when there is one python3 source/stepcost.py TRANSCRIPT.jsonl [--film FILM] (prints the measure) python3 source/stepcost.py test Called by ledger.py auto (the Stop hook) on every chat; the figures go into the chat's ledger row.
-- 41: ROOT (data)
-- 45: KINDS (data)
-- 49: SEARCH_CMDS (data)
-- 50: IMG (data)
-- 51: RENDER (data)
-- 52: COMPACT (data)
-- 55: `_film_paths` 
-- 70: THINGS_START (data)
-- 71: START_RE (data)
-- 74: `_where` 
-- 84: `thing_of` What one tool call's RESULT was, in plain words (the thing it put into the chat).
-- 124: `wrote_of` What one tool call's INPUT was, i.e. what Claude wrote to make it.
-- 141: `_segments` The commands in a shell line (split on && ; || | and newlines), each as its words.
-- 156: `kind_of` One tool call -> its kind.
-- 192: `_result_tokens` Rough tokens a tool result adds: text at 4 characters a token, a picture ~1,600.
-- 206: `_has_image` 
-- 211: `measure` steps, history at the end (tokens), total $ (main chat + helpers) and each kind's share (% of that total).
-- 318: EDIT_TOOLS (data)
-- 321: OTHER_NAMES (data)
-- 324: BLOCKS (data)
-- 330: RECORDS (data)
-- 331: SOURCES (data)
-- 334: _JOB (data)
-- 335: _HOOK (data)
-- 336: _APP (data)
-- 339: `_msg_source` (source, rough tokens) a non-tool line adds to the chat, 4 characters a token; source is a SOURCES key. ¦ first: no message from a person yet, so a plain one is the opening message (Sam's, or the chat before's handover).
-- 375: `_msg_tokens` Rough tokens a non-tool line adds to the chat (Sam's message, a reminder, a hook's output): 4 characters each.
-- 380: NAMED_COARSE (data)
-- 384: `_words_parts` One step's output by what it was: thinking (exact, from the usage), then the visible output shared by the ¦ size of what was written (messages to Sam, code, notes, commands, prompts).
-- 404: `_shares` Spread an amount over named parts: {'coarse|part': amount x share}.
-- 414: `_helper_name` A helper's kind (critic, namer, general-purpose...) from the record beside it, else 'helpers'.
-- 439: `split` cost-other change 1 (Sam's Y, 19 Nov): every dollar of the main chat by block AND by origin, exactly. ¦ Each step's bill is read x read price + write x write price + input x input price + output x output price. Blocks: start-up floor (the step-1 context, written once, then re-read at every later step until a compaction; after one, the summary is that part's floor), carried history (the rest of each re-read), new writes (what each step adds, and history written again after a cache miss), Claude's words (output). Origins: what put the tokens there: a tool call's result (by kind), Claude's own words or edits (its earlier output, carried), messages and reminders, cache re-write, the floor. A step's new tokens are its context minus the step before's, so each origin's share is scaled to what really arrived; 'unexplained' is only growth with nothing arriving (leftover). Returns usd (main chat), floor_k (step-1 context), blocks and origins in $ and %, leftover %.
-- 600: WORDS (data)
-- 601: ROUTINE_MARGIN (data)
-- 604: `words_share` % of a chat's bill that is Claude's own words (WORDS), from split()['named'].
-- 609: `routine_rows` [(film, chat, words share)] for every Sonnet chat on record with a named split.
-- 624: `routine_words_fault` One line if a routine chat's words share is over ROUTINE_MARGIN x the Sonnet median, else ''.
-- 639: `split_line` One line: blocks, then the three biggest origins, then the leftover.
-- 648: FILE_RE (data)
-- 649: CHECK_RE (data)
-- 652: `_real_work` cold-start, figure 2: the chat's first real work: an edit or write outside notes/ (and outside the scratchpad) ¦ , or a render or check on the film's own files. A rule of thumb (F6): some chats start differently.
-- 669: `_read_files` The files one call reads in (a Read, or a shell cat / sed -n / head / tail): repo paths, short.
-- 686: `start` cold-start change (Sam's Y, 19 Nov): what it cost this chat to get going. ¦ 1 floor_k: the context at step 1 (k tokens). 2 work_step / work_pct: steps, and % of a week, up to the first real work (None if there was none). 3 reads: the files read before the first real work, [file, k tokens, $ to read and carry them]; re-learning is worked out at the film level (ledger.coldstart) against the previous chat's list. 4 base_pct: step-1 context x steps x re-read price, as % of the chat's own cost.
-- 757: SHOW (data)
-- 758: WHY (data)
-- 759: MISS (data)
-- 760: NOTES_RE (data)
-- 763: `_target` Where a search that is not on the film's code looks: 'shared:FILE.py', 'film notes', 'guides', 'other'.
-- 776: `_what` finder-first Learn, step 4 (Sam's Option 1, 18 Nov): the file and the pattern one search asked about, short ¦ enough to keep on the ledger row. A shell line gives its first quoted pattern and the files it names.
-- 791: `_edits_film` 
-- 799: `_ticked` '[x]' lines a call adds to a notes file (approximate: Edit new vs old text; a shell line naming notes/).
-- 810: `search_record` finder-use Learn (Sam's 1, 17 Nov): per chat, in call order: show calls; film-code searches split into before ¦ the first show / a miss (within MISS calls after a show) / later after a show / in a chat with no show; other searches by target (shared tools named per file); notes ticked; whether the chat edited the film's code.
-- 869: `line` One line for the ledger page.
-- 877: `test` Checks on a real transcript (trimmed) and on this chat's own, when there is one.
-- 1006: `_watch_usd` 
-- 1020: `_load_fixture_facts` 
+## stepcost.py (1114 lines)
+- 1: (the file) stepcost: what each kind of step cost a chat (history-and-search Learn, Sam's 1 on 16 Nov; chat 6b). MAP KINDS ........ film-file search, tool search, whole-file .py read, page.py, routine (modelguard.routine), renders, pictures, other (+ helpers, the chat's critique and other agents, kept apart so they are not hidden in "other") kind_of() .... one tool call -> its kind. A search is Grep/Glob, a Read with offset/limit, or a shell grep/rg/ find/awk/sed -n/head/tail; it is a film-file search when it names the film's own files (source/FILM*.py, story/FILM*), a tool search otherwise. page.py first, so `page.py show` is never counted as a search measure() .... a transcript -> steps (API calls of the main chat), history at the end (tokens), and each kind's share of the chat's cost (%). F4 checked 16 Nov: every assistant line carries its own usage, so cost is read, not guessed. Each tool call is charged what it added (its result, written to the cache once at the write price) plus re-reading it at every later step until a compaction, plus the output that asked for it. What no call explains (the start-up reading, Claude's own words, reminders) is "other" split() ...... cost-other change 1 (Sam's Y, 19 Nov): every dollar by block (start-up floor, carried history, new writes, Claude's words, helpers) and by origin (which kind of tool result, Claude's own words or edits, messages and reminders, cache re-write, the floor), exact: the parts add to the chat's bill; messages and reminders are named by source (_msg_source, R16 C4: Sam, the opening message, our hooks, background-job notices, the app's notices; the app's own records are not counted); 'unexplained' (leftover) is only growth with nothing arriving. Number to beat: leftover under 5% on every chat of the next film; three chats within 5% of the app's figure thing_of() / wrote_of() cost audit (Sam, 21 Nov): every call's result and every piece of Claude's output gets a plain name (reading notes, reading film code, writing code, thinking (exact, from the usage), messages to Sam, critique helpers ...); split() returns them as 'named', adding up to the bill. source/dearest.py ranks them per film and per week start() ...... cold-start change (Sam's Y, 19 Nov): four start figures per chat: step-1 context, steps and % of a week to the first real work, the files read before it (with sizes and cost), base share. ledger.py coldstart FILM turns them into the film-end line (start + re-learning as % of the film) test ......... `python3 source/stepcost.py test`: on tests/stepcost-transcript.jsonl (a real chat's transcript, trimmed to usage and tool calls) and on this chat's own transcript when there is one python3 source/stepcost.py TRANSCRIPT.jsonl [--film FILM] (prints the measure) python3 source/stepcost.py searched FILM (fix 11: what its hand searches looked for, against Vetoed's 26%) python3 source/stepcost.py test Called by ledger.py auto (the Stop hook) on every chat; the figures go into the chat's ledger row.
+- 42: ROOT (data)
+- 46: KINDS (data)
+- 50: SEARCH_CMDS (data)
+- 51: IMG (data)
+- 52: RENDER (data)
+- 53: COMPACT (data)
+- 56: `_film_paths` 
+- 71: THINGS_START (data)
+- 72: START_RE (data)
+- 75: `_where` 
+- 85: `thing_of` What one tool call's RESULT was, in plain words (the thing it put into the chat).
+- 125: `wrote_of` What one tool call's INPUT was, i.e. what Claude wrote to make it.
+- 142: `_segments` The commands in a shell line (split on && ; || | and newlines), each as its words.
+- 157: `kind_of` One tool call -> its kind.
+- 193: `_result_tokens` Rough tokens a tool result adds: text at 4 characters a token, a picture ~1,600.
+- 207: `_has_image` 
+- 212: `measure` steps, history at the end (tokens), total $ (main chat + helpers) and each kind's share (% of that total).
+- 319: EDIT_TOOLS (data)
+- 322: OTHER_NAMES (data)
+- 325: BLOCKS (data)
+- 331: RECORDS (data)
+- 332: SOURCES (data)
+- 335: _JOB (data)
+- 336: _HOOK (data)
+- 337: _APP (data)
+- 340: `_msg_source` (source, rough tokens) a non-tool line adds to the chat, 4 characters a token; source is a SOURCES key. ¦ first: no message from a person yet, so a plain one is the opening message (Sam's, or the chat before's handover).
+- 376: `_msg_tokens` Rough tokens a non-tool line adds to the chat (Sam's message, a reminder, a hook's output): 4 characters each.
+- 381: NAMED_COARSE (data)
+- 385: `_words_parts` One step's output by what it was: thinking (exact, from the usage), then the visible output shared by the ¦ size of what was written (messages to Sam, code, notes, commands, prompts).
+- 405: `_shares` Spread an amount over named parts: {'coarse|part': amount x share}.
+- 415: `_helper_name` A helper's kind (critic, namer, general-purpose...) from the record beside it, else 'helpers'.
+- 440: `split` cost-other change 1 (Sam's Y, 19 Nov): every dollar of the main chat by block AND by origin, exactly. ¦ Each step's bill is read x read price + write x write price + input x input price + output x output price. Blocks: start-up floor (the step-1 context, written once, then re-read at every later step until a compaction; after one, the summary is that part's floor), carried history (the rest of each re-read), new writes (what each step adds, and history written again after a cache miss), Claude's words (output). Origins: what put the tokens there: a tool call's result (by kind), Claude's own words or edits (its earlier output, carried), messages and reminders, cache re-write, the floor. A step's new tokens are its context minus the step before's, so each origin's share is scaled to what really arrived; 'unexplained' is only growth with nothing arriving (leftover). Returns usd (main chat), floor_k (step-1 context), blocks and origins in $ and %, leftover %.
+- 601: WORDS (data)
+- 602: ROUTINE_MARGIN (data)
+- 605: `words_share` % of a chat's bill that is Claude's own words (WORDS), from split()['named'].
+- 610: `routine_rows` [(film, chat, words share)] for every Sonnet chat on record with a named split.
+- 625: `routine_words_fault` One line if a routine chat's words share is over ROUTINE_MARGIN x the Sonnet median, else ''.
+- 640: `split_line` One line: blocks, then the three biggest origins, then the leftover.
+- 649: FILE_RE (data)
+- 650: CHECK_RE (data)
+- 653: `_real_work` cold-start, figure 2: the chat's first real work: an edit or write outside notes/ (and outside the scratchpad) ¦ , or a render or check on the film's own files. A rule of thumb (F6): some chats start differently.
+- 670: `_read_files` The files one call reads in (a Read, or a shell cat / sed -n / head / tail): repo paths, short.
+- 687: `start` cold-start change (Sam's Y, 19 Nov): what it cost this chat to get going. ¦ 1 floor_k: the context at step 1 (k tokens). 2 work_step / work_pct: steps, and % of a week, up to the first real work (None if there was none). 3 reads: the files read before the first real work, [file, k tokens, $ to read and carry them]; re-learning is worked out at the film level (ledger.coldstart) against the previous chat's list. 4 base_pct: step-1 context x steps x re-read price, as % of the chat's own cost.
+- 758: SHOW (data)
+- 759: WHY (data)
+- 760: MISS (data)
+- 761: NOTES_RE (data)
+- 764: `_target` Where a search that is not on the film's code looks: 'shared:FILE.py', 'film notes', 'guides', 'other'.
+- 777: `_what` finder-first Learn, step 4 (Sam's Option 1, 18 Nov): the file and the pattern one search asked about, short ¦ enough to keep on the ledger row. A shell line gives its first quoted pattern and the files it names.
+- 792: `_edits_film` 
+- 800: `_ticked` '[x]' lines a call adds to a notes file (approximate: Edit new vs old text; a shell line naming notes/).
+- 811: `search_record` finder-use Learn (Sam's 1, 17 Nov): per chat, in call order: show calls; film-code searches split into before ¦ the first show / a miss (within MISS calls after a show) / later after a show / in a chat with no show; other searches by target (shared tools named per file); notes ticked; whether the chat edited the film's code.
+- 870: `line` One line for the ledger page.
+- 878: `test` Checks on a real transcript (trimmed) and on this chat's own, when there is one.
+- 1007: `_watch_usd` 
+- 1021: `_load_fixture_facts` 
+- 1036: BASELINE (data)
+- 1037: OWN_OUTPUT (data)
+- 1041: `look_for` One search_record list entry -> what it looked for: 'practice code', 'film code', 'film notes', 'guides', ¦ 'shared:FILE.py', 'own output' (a command's own printout, git, the cut printouts: not a project search), 'other files'.
+- 1058: `searched` Fix 11: a film's hand searches by what they looked for: {look: [searches, % of the film's cost]}, plus ¦ '_tool search' (the old figure: 'tool search' % of the film) and '_real' (without own output).
+- 1086: `searched_lines` The film-end lines (kitfilm.lessons): the old figure against Vetoed's, and what the searches looked for.
 
 ## still.py (130 lines)
 - 1: (the file) still (savings 1, Sam's go, 27 Nov: "Why do you redraw the still rather than taking the one you had already drawn?"). A fixing chat's look at a note: the BEFORE picture is cut straight from the film's latest render (the clean render beside the animatic) (what Sam saw when he wrote the note: one step, nothing to get wrong; the replay test spent 3 of 19 steps redrawing a shot and drew the wrong layer first); the AFTER picture is drawn fresh by the film's frame_image, the same crop beside it. before(film, t) ......... the animatic's frame at t (animations/drafts/FILM-animatic.mp4, else -clean.mp4) after(film, t) .......... the film's frame_image(t) as the code draws it now, at the video's size sheet(film, ts, box, ...) one labelled strip: before (and after) per time, cropped to box, written to OUT python3 source/still.py FILM T [T2 ...] [--box X0,Y0,X1,Y1 in full-size frame dots] [--after] [--out PATH]
@@ -6750,59 +7149,6 @@
 - 1: (the file) A map of a big film file: every top-level def and class with its line number and first docstring line, so a note can be answered by reading the right 40 lines instead of searching 3,000. Usage: python3 source/codemap.py FILE (a path, or just the name: `whale`, `whale.py` and `source/whale.py` all work, from any folder).
 - 11: HERE (data)
 
-## commons_set.py (678 lines)
-- 1: (the file) The House of Commons chamber: built once in 3D in metres (the Prepper house pattern; guides/satire.md 'One set, one plan') and seen through the twelve Parliament TV cameras of 17 Dec 2026 (notes/commons/construction-plan.md section 4). Sizes from the room's published size (68 ft x 45 ft 6 in) and then fixed by lining our cameras up with the stills (`lineup`): each camera is solved from points picked on its still, and the room's sizes are the ones that make all the stills agree. MAP SPEC ............. every size of the room (metres), one place bench_rows() ..... five stepped rows each side, split by the gangway; green leather seats and backs, oak rails table_parts() .... the Table of the House: oak body, green top, the clerks' raised end, despatch boxes, books, Mace speaker_parts() .. the Speaker's chair under its carved oak canopy; the clerks' chairs shell_parts() .... floor (carpet, red lines, the Bar's white line), panelled walls with gothic arches, galleries parts() .......... all of it (cached) CAMS ............. the twelve cameras, solved from the stills (pos, at, focal at 1920 x 1080; see `lineup`) film_cam() ....... a camera as the vertical film frame sees it (wide shots keep the still's width, the extra height below; close shots keep the still's height) draw() ........... the empty chamber through a film camera LANDMARKS ........ points picked on each still (pixels at 1920 x 1080) and their place in the room lineup ........... `python3 source/commons_set.py lineup OUTDIR`: solve each camera, draw the room's outline over its still, print how far off each point is sheet ............ `python3 source/commons_set.py sheet OUT.jpg`: the empty chamber through all twelve cameras at phone size Plan view: x east (the Opposition side), z north (the Speaker's end), y up; origin on the floor's centre line at the table's south (door) end. The government sits on the Speaker's right, which is the west (x < 0).
-- 35: HERE (data)
-- 38: B (data)
-- 43: SPEC (data)
-- 64: RED_LINE (data)
-- 68: TABLE_TOP (data)
-- 72: WHITE (data)
-- 73: SHADOW (data)
-- 76: `_q` An axis box's corners helper: returns obox args for a box between the given planes.
-- 81: `box` 
-- 86: `quad` 
-- 91: `_segments` 
-- 97: `bench_rows` Five stepped rows each side. Each row: a platform (its riser faces the floor), a green leather seat, a green ¦ buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts.
-- 139: `_buttons_side` 
-- 143: `_tufts` The buttoned leather: a row of vertical seams down the back's front, every 0.5 m.
-- 153: `table_parts` 
-- 212: `mace_parts` 
-- 227: `_bands` 
-- 234: `_arches_z` Gothic arched panels carved on a face standing across the room (constant z).
-- 250: `_arches_x` Tall gothic arched panels carved along a side wall (constant x), each `w` wide.
-- 269: `speaker_parts` 
-- 297: `_royal_arms` 
-- 310: `shell_parts` 
-- 360: _PARTS (data)
-- 363: `parts` 
-- 370: `class TVCam` The same lens maths as the film's camera, on a 1920 x 1080 picture (for lining up with the TV stills).
-- 382: `cam_from` v = (x, y, z, yaw deg, pitch deg, focal): yaw 0 looks north, 90 east; pitch negative looks down.
-- 391: CAMS (data)
-- 408: `tv_cam` 
-- 413: `film_cam` The camera as the vertical film (1080 x 1920) sees it: the same place, aim and picture height as the still (th ¦ e lens x 1920/1080), the sides cropped to the frame's width. Nothing appears above or below what the still shows (the room above the galleries is in no still), so nothing there is drawn from memory (rule 3). A still's whole width in a vertical frame would need a lens wider than any of these cameras (camera 2's is already 95 degrees across).
-- 423: `draw` 
-- 432: `_P` 
-- 452: `_line` A line in the room (two points) for points picked anywhere along it.
-- 468: `W_` 
-- 472: LANDMARKS (data)
-- 475: `_load_landmarks` 
-- 482: `_residuals` 
-- 500: `solve` 
-- 517: `outline` The room's edges drawn as thin lines over a picture (for lining up).
-- 532: `lineup` 
-- 559: `sheet` 
-- 575: ROOM_KEYS (data)
-- 576: RANGE (data)
-- 577: CAM_LO (data)
-- 578: CAM_HI (data)
-- 582: `solve_room` Solve the room's free sizes (ROOM_KEYS) and the given cameras together, so the stills agree.
-- 608: HEAD (data)
-- 611: `solve_close` A close shot: the camera stands where Parliament's camera for it stands (on the gallery front or the floor); ¦ the lens is set from the subject's head size on the still, and the aim puts the head where the still has it.
-- 631: HAND_CAMS (data)
-- 634: `solve_all` 
-- 647: `sam_sheet` For Sam: each camera's TV still (top) over the empty chamber through the same camera in the film's vertical ¦ frame (house look on every whole frame first, then scaled: rule S7).
-
 ## compare.py (51 lines)
 - 1: (the file) Side by side with the reference, before Sam sees it (Sam, 18 Oct: the scooters took three goes, Farage several). Puts a reference photo and our drawing next to each other at the same height on one sheet, with faint guide lines across both every 5% of the height (bolder every 25%), so heights (hairline, brows, eyes, nose, mouth, chin; a scooter's seat and handlebars) can be compared straight across. Optional crops pick the matching part of each. python3 source/compare.py REF.jpg OURS.png OUT.jpg [--ref-crop x0,y0,x1,y1] [--ours-crop x0,y0,x1,y1] [--h 900] Then write down, before sending anything: what the reference shows (how many, colours, positions, which way they face, brands, proportions as measured on the guides) and, for each, whether ours matches. Fix every mismatch first.
 - 17: `sheet` 
@@ -7446,14 +7792,16 @@
 - 23: POM (data)
 - 26: `front_box` The flat hat seen from the front, in face heights from the band's middle row (up is negative).
 
-## held3d.py (118 lines)
-- 1: (the file) held3d: a 3D prop held by a flat person, through the real camera (kit lesson, Patriots 3, 27 Oct: the MG42 was drawn through the person's own flat frame, so in shot 9 it lay sideways and below the Patriot; drawn through the real camera, with the hands put on the grip points where the camera sees them, it sat in true perspective in every shot). - `through(cam)`: while drawing the prop, views.project is the real camera (world metres in, screen pixels out), so a prop built from 3D points (a gun, a shovel, a steering wheel) is drawn in true perspective from any camera. - `body_point(cam, x, z, yaw, j, place, height)`: a function turning a world point into the hand target in that person's own frame (views' torso frame, before the lean) that lands on the very screen point the camera sees. - `hold(j, cam, x, z, yaw, place, grips, draw, ...)`: both hands (or one) onto the grips, nearest shoulder to nearest grip; the prop drawn with them (`draw(p, j2)`, its hands over it); when the prop is nearer the lens than the shoulders, the arms go behind it and only the hands over (views' 'wrap', Patriots 3 note 12). `place` is lying.place(cam, x, z, ground, height): (Xf, Yf, s, e, c), the same numbers views.person is drawn with. Use it with lying.stand (same camera, same place) or a film's own call of views.person(..., tilt=(e, c)).
-- 24: HERE (data)
-- 29: M (data)
-- 33: `through` views.project swapped for the real camera while a 3D prop draws (its points are world metres).
-- 43: `body_point` world point -> the hand target in this person's frame that the camera sees on the same screen point.
-- 64: `hold` Hands on a 3D prop's grips (world points) where the camera sees them; the prop drawn with the hands over it. ¦ one_hand: only the hand nearest the last grip (resting on it); reach (0-1): part way there from where the hand was; centre: a world point in the prop's middle (default the grips' mean), tested against the shoulders' distance from the lens (`shoulders` metres up) for 'wrap'. points: the prop's own world points as drawn (complex-move faults 1 and 2): the prop is recorded for the picture check at their depth, and drawn again over the head where it is nearer the lens than the face (prop_marks). Returns [(side, target)].
-- 102: `prop_marks` Marks a held prop's draw from its world points: draw.depth (nearest and farthest from the lens, for the pictur ¦ e check: cover.py records it as drawn) and draw.over_head (some point lies over the head on screen and every such point is nearer the lens than the head's front: views_d draws it again after the head). Returns draw.
+## held3d.py (145 lines)
+- 1: (the file) held3d: a 3D prop held by a flat person, through the real camera (kit lesson, Patriots 3, 27 Oct: the MG42 was drawn through the person's own flat frame, so in shot 9 it lay sideways and below the Patriot; drawn through the real camera, with the hands put on the grip points where the camera sees them, it sat in true perspective in every shot). - `through(cam)`: while drawing the prop, views.project is the real camera (world metres in, screen pixels out), so a prop built from 3D points (a gun, a shovel, a steering wheel) is drawn in true perspective from any camera. - `body_point(cam, x, z, yaw, j, place, height)`: a function turning a world point into the hand target in that person's own frame (views' torso frame, before the lean) that lands on the very screen point the camera sees. - `hold(j, cam, x, z, yaw, place, grips, draw, ...)`: both hands (or one) onto the grips, nearest shoulder to nearest grip; the prop drawn with them (`draw(p, j2)`, its hands over it); when the prop is nearer the lens than the shoulders, the arms go behind it and only the hands over (views' 'wrap', Patriots 3 note 12). - `carried(j, cam, x, z, props)`: the same marks for hands a move puts by its own keys (a pour, a carry): j's props, 'grip' and 'wrap' from the camera, by hold's one rule (Vetoed lessons fix 10: the pour practice set its own grip and lost 'wrap', so the arm was drawn over the bottle it held, as on Patriots 3 before note 12). `place` is lying.place(cam, x, z, ground, height): (Xf, Yf, s, e, c), the same numbers views.person is drawn with. Use it with lying.stand (same camera, same place) or a film's own call of views.person(..., tilt=(e, c)).
+- 27: HERE (data)
+- 32: M (data)
+- 36: `through` views.project swapped for the real camera while a 3D prop draws (its points are world metres).
+- 46: `body_point` world point -> the hand target in this person's frame that the camera sees on the same screen point.
+- 67: `hold` Hands on a 3D prop's grips (world points) where the camera sees them; the prop drawn with the hands over it. ¦ one_hand: only the hand nearest the last grip (resting on it); reach (0-1): part way there from where the hand was; centre: a world point in the prop's middle (default the grips' mean), tested against the shoulders' distance from the lens (`shoulders` metres up) for 'wrap'. points: the prop's own world points as drawn (complex-move faults 1 and 2): the prop is recorded for the picture check at their depth, and drawn again over the head where it is nearer the lens than the face (prop_marks). Returns [(side, target)].
+- 102: `wraps` hold's one rule for 'wrap': the prop's middle (a world point) is nearer the lens than the shoulders (`shoulder ¦ s` metres up at x, z) by more than 15 cm, so the arm goes behind it and only the hand over.
+- 108: `carried` Marks props held in hands a move has already put by its own keys (a pour, a carry, a throw): props is ¦ {side: (draw, centre)}: draw None for an empty hand; centre the prop's middle in the world (metres), required, since the camera decides 'wrap' (a held prop without it raises). Sets j['props'] (each draw marked held), j['grip'] (the sides holding something) and j['wrap'] (those whose prop is nearer the lens than the shoulders: hold's rule, `wraps`). The shared part for any hold not on hold()'s grips; a practice that sets j['grip'] itself skips 'wrap' (Vetoed lessons fix 10). Returns j.
+- 129: `prop_marks` Marks a held prop's draw from its world points: draw.depth (nearest and farthest from the lens, for the pictur ¦ e check: cover.py records it as drawn) and draw.over_head (some point lies over the head on screen and every such point is nearer the lens than the head's front: views_d draws it again after the head). Returns draw.
 
 ## huang_hair3d.py (944 lines)
 - 1: (the file) FROZEN COPY for the film 'huang' (frozen.py; rule 97, Sam 3 Dec): hair3d.py as it was on 2026-12-03 (shared fingerprint 982b642206be). The film's own: never edited for another film; the shared original may move on. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _pushed() ....... (chat 4, Sam: "worth learning how other satirical animators handle it") a cartoonist _table() ........ A (deg, value) table read at angle psi (the same both sides: |psi|). _signed() ....... A (deg, value) table read at the signed angle psi (-180..180, round the back joined _lumps() ........ A fixed pattern of soft lumps over the skull (-1..1 about 0), a function of where a _locks() ........ Points along the edge (0..1): locks of hair ending in tips, at fixed angles round th mirror_cut() .... The same haircut seen in a mirror (every signed angle, the lean, the parting and the class Solid ..... The haircut as a solid: the skull's surface (the head's own rings) from the crown do _splat() ........ Screen pixels (in box) and depth of points (x, z, v) in frame f: the nearest per pix _grow() ......... Fill the gaps between splatted points (the nearest depth wins). _outline_of() ... front_frame() ... A TurnFace at 0 degrees laid exactly on the front head's frame (same middle, same to _box() .......... _screen() ....... Points (x, v, z) to screen (sx, sy) and depth Z (larger = nearer), as bob3d._splat p _mirrored() ..... The person drawn flipped (views.snap: a turn to our left is the right turn drawn mir seen_mask() ..... The haircut's visible shape on screen: hair wherever it is nearer than the head or o _strand_paths() .. Strands on the outer surface as 3D paths, combed back ('back' flow): over the top, e _arc() .......... How far each point of the even surface lies from the front hairline, along the head _level_paths() .. The top's strands as level lines (chat 4, note 20: the lines must follow the sweep): _swept_paths() .. The top's strands with a sweep: each in an upright plane turned across the head (X + _loose_paths() .. Loose ends (chat 3): short strands springing out of the top and sides, as 3D curves _strands() ...... draw() .......... The solid haircut on the head (drawn after the face and ears): one filled shape inke _tones() ........ Flat light and dark areas on the hair (chat 4, what cartoonists do: hair as a few bi _flicks() ....... The loose ends added to the hair's seen shape before its one outline is found (chat _hair_px() ...... measure() ....... Each view's hair read off the drawn pixels: {yaw: dict(top, low, ink, bits)} in face faults() ........ Rule 97's check: one haircut seen from every side. Faults: ink lines inside the hair flat_hair() ..... Rule 97's guard (Sam, 3 Dec, on Jensen's cast v1: "you are clearly using the wrong t sheet() ......... For Sam: the head close up at each turn and the full figure at the same turns (bob3d tables: CUTS, STEP_V, STEP_PSI, CHECK_YAWS, DEBUG, BEFORE_SOLID_HAIR
@@ -7558,6 +7906,25 @@
 - 257: RIM (data)
 - 260: `shadow_maps` The shadow maps the kitchen's light needs: a fine one round the action (`focus`) and a coarse one for ¦ the whole room, for the sun and for the back light. (light, centre, extent, resolution, softness, bias)
 - 269: `light_rows` The lights: sun (shadow maps 0-1), back light (maps 2-3), the pendant lamps, candle flames, and the warm ¦ glow from the next room.
+
+## kitreuse.py (160 lines)
+- 1: (the file) kitreuse: practice work calls the shared parts (Vetoed lessons fix 10; Sam's Y, 18 Dec). Vetoed's first axe and pour practice were built around the proven movement tools and Sam rejected all of them; the pour practice then set its own grip and lost held3d's 'wrap', so the arm was drawn over the bottle it held (a fault the kit had fixed on The Patriot 3). A part the kit lacks is built INTO the kit (held3d, moveplan, film_engine), never into a one-off file. This check reads the practice code a chat changed and says where it went around the kit: own hold ....... a function sets j['grip'] or j['wrap'] itself and never calls held3d.hold / held3d.carried (carried: the marks for hands put by a move's own keys; it sets 'wrap' from the camera) own copy ....... a function named as a shared kit part (held3d's, moveplan's arm/plan parts, film_engine's render) that does not call that part own render ..... a parallel render of its own (a Pool: Vetoed's split render drew 4 frames from the wrong camera, fix 3); a practice clip draws through film_engine.render (span=..., lock=False for practice) handover.py end runs `end_faults()`: STOP lines for practice files this chat changed (notes/learn/**.py and source/*practice*.py). Old practice files are read only when a chat changes them. python3 source/kitreuse.py FILE... the faults in those files python3 source/kitreuse.py the practice files this chat changed
+- 28: HERE (data)
+- 29: ROOT (data)
+- 30: MAIN (data)
+- 33: PARTS (data)
+- 36: HOLD_CALLS (data)
+- 37: MARKS (data)
+- 40: `_public` 
+- 48: `shared_parts` 
+- 54: `_calls` (module alias or '', name) of every call inside fn.
+- 68: `_aliases` {alias: module} for `import held3d`, `import moveplan as MP`, `import film_engine as E` anywhere in the file.
+- 78: `_sets_mark` Lines where fn assigns X['grip'] / X['wrap'] (also in a tuple: j['grip'], j['wrap'] = ...).
+- 91: `faults` Where one practice file goes around the shared kit (plain lines; [] when it calls the kit).
+- 128: `is_practice` 
+- 134: `changed` Practice .py files this chat changed: uncommitted, or committed on this branch and not on the main line.
+- 144: `end_faults` handover end: STOP lines for the practice files this chat changed that go around the shared kit.
+- 149: `main` 
 
 ## kitsaved.py (149 lines)
 - 1: (the file) kitsaved: the kit's own drawing of the kit test casts (story/blessed-*.txt), saved once, for the kit tests to hold it to (tool audit chat 4, 3 Dec 2026). Until 3 Dec the people, places and moves kits were tested by swapping them into Blessed's own film code and comparing with its frames (people.replicate, places.replicate, acting.replicate). With the finished films' code going to the store and the kits on one way only, those comparisons are stored with it (store/source/kit_replicate.py), and the tests hold the kits to these saved pictures and numbers instead, made by the kits alone from the same three description files: people the 'blessed' people sheet (every person at five turns, the press pack's first 8) blessed-people.png and the 31 journalists' looks blessed-press.json places each of the 12 views painted by places.picture (half size) blessed-place-VIEW.png moves every block's joints on rough.py's draft clock, each twelfth of a second blessed-moves.json python3 source/kitsaved.py make [people|places|moves] draw them again (only when a kit change is MEANT to change them: say so in the commit, as for any held picture)
@@ -9367,61 +9734,44 @@
 - 207: `class PastryPlate` A white plate of little cherry tartlets cooling on the worktop: crimped golden pastry cases, glossy ¦ cherry filling with a few cherry halves, each topped with an iced mistletoe sprig - two green leaves and white berries.
 - 257: `class StepStool` A child's wooden step stool (she stands on it to reach the worktop).
 
-## propsheet.py (700 lines)
-- 1: (the file) propsheet: every NEW prop kind is drawn from its own reference photo, and looked at alone, close up, from every camera that sees it, beside that photo, before any picture goes to Sam (Sam's Y, Coplifting, 7 Dec: the shop took seven rounds of notes on its bakes and fridge; asked how to get that accuracy first time, he said Y to this). A prop kind is a piece kind of the places kit (places_parts.KINDS: `chiller`, `till`) or an item a kind draws many of (`display counter / sausage roll`, `chiller / baguette`: the kind's `items` list). Kinds that stood before the rule (references/props-before.txt, written once on 7 Dec) are free; every other kind: 1. refuses to draw without its photo (places.Piece calls `need_photo`): a line in references/props.txt KIND: path; path or KIND / ITEM: path 2. needs a sheet: the kind alone (no room, no other piece) drawn from each film camera that sees it, along the same line of sight but close up, beside the photo (notes/props/FILM/NAME.jpg), drawn from the code as it is now (a change to the kind's file makes the sheet old), and 3. a look: the sheet opened and compared with the photo, in words (`looked`). The send guard (humancheck.sendgate) advises (rule 93) on a picture of a film while any new kind in it lacks 1-3. Wider reach (Sam's Y, 18 Dec): every "NEW prop" row of the film's plan (notes/FILM.md), wherever it is drawn; the row names its drawing functions ("NEW prop, drawn in MODULE.function, ..."), and its sheet is the prop cut from the film's own frames (each drawn with it and without it). Its photo line, sheet and look are as above. python3 source/propsheet.py status FILM every new prop kind the film uses, and what it lacks python3 source/propsheet.py sheet FILM [NAME ...] draw the sheets (all the film's new kinds when none named) python3 source/propsheet.py looked FILM NAME "what I saw, against the photo" python3 source/propsheet.py all FILM the sheets of EVERY kind the film uses (old ones too: a look) Map: names, photos 44 | the refusal 97 | which cameras see it 114 | the sheet 171 | props named in the plan 315 | records, the gate 563 | main 642
-- 35: HERE (data)
-- 37: ROOT (data)
-- 38: REGISTER (data)
-- 39: BEFORE (data)
-- 40: FONT (data)
-- 41: SEP (data)
-- 45: `_lines` 
-- 52: _CACHE (data)
-- 55: `before` The kinds (and kind / item names) that stood before the rule: free of it.
-- 62: `register` {name: [photo paths]} from references/props.txt.
-- 73: `photos` 
-- 77: `items_of` 
-- 83: `names_of` The kind and each of its items, as prop names.
-- 88: `is_new` 
-- 92: `all_names` 
-- 98: `class NoPhoto` 
-- 103: `need_photo` places.Piece: a new kind (or a new item of it) is not drawn without its own reference photo.
-- 115: `_film_desc` 
-- 121: `uses` {prop name: [(view, item)]} for every kind (and its items) the film's places draw.
-- 132: `_focus` (x, z, d, width m) on the plan: what the close-up centres on.
-- 141: `_lens_dist` 
-- 151: `seen_from` Whether the view's camera sees any of the piece (a corner in front of the lens and inside the frame).
-- 172: `_close_view` The view's camera moved in along its line of sight to the prop (same height ratio, same angle onto it), lens ¦ and horizon set so the prop fills the middle of the frame. A camera in the view's own metres (not a plan piece) keeps its place: the sheet then shows its frame cut round the piece (said on the sheet).
-- 193: `_paint_alone` 
-- 219: `_ink_box` 
-- 230: `_fit` 
-- 240: `code_key` The kind's drawing code as it is now: a hash of the file that draws it (a change there makes a sheet old).
-- 249: `sheet` Draw NAME's sheet: its photo(s), then the prop alone from each camera that sees it. Returns the path.
-- 284: `_compose` 
-- 323: _KN (data)
-- 324: _NEWPROP (data)
-- 325: _DRAWN (data)
-- 328: `_cells` 
-- 332: `plan_table` (header cells, [(thing, KNOWN-or-NEW cell)]) of the film's plan table; (None, []) if it has none.
-- 355: `plan_props` {prop name: [drawing functions 'MODULE.function']} for each "NEW prop" row of the film's plan.
-- 368: `_mod_file` The file of a drawing module: source/MOD.py, else notes/learn/**/MOD.py (the film's own folder first).
-- 381: `plan_code_key` The prop's drawing code as it is now: a hash of every file that holds one of its drawing functions.
-- 390: `_code_of` 
-- 396: `_load` Import a drawing module; any kit setting it changes on import is put back (vetoed._practice's way).
-- 414: `class _Watch` Wraps a prop's drawing functions: notes when any of them draws, and can draw the frame without them.
-- 479: `_film_frames` (frame(t) -> picture, [(shot, t0, t1)]) of a film's own code (source/FILM.py: frame_at or picture, SHOTS, DUR) ¦ .
-- 489: `_alone` The pixels that differ between the frame with the prop and without it, on white, cropped close round them.
-- 510: SHEET_SS (data)
-- 513: `class _drawn_at` The drawing kits' size (burnham.SS, body.SS) set for a moment, and put back.
-- 530: `plan_panels` [(picture, label)]: the prop alone, close up, at up to `per_shot` times in each shot where it shows.
-- 565: `_rec_path` 
-- 569: `_record` 
-- 574: `_save` 
-- 579: `lacks` What a new prop kind still lacks (empty: ready).
-- 602: `faults` One line per new prop the film uses that is not ready: places-kit kinds, and the plan's "NEW prop" rows.
-- 620: `film_of` The film a picture belongs to: animations/FILM/... or a file named FILM-..., with a places file.
-- 635: `send_faults` humancheck.sendgate: reasons a picture of a film may not go to Sam yet (its new prop kinds).
-- 644: `main` 
+## propsheet.py (407 lines)
+- 1: (the file) propsheet: every NEW prop kind is drawn from its own reference photo, and looked at alone, close up, from every camera that sees it, beside that photo, before any picture goes to Sam (Sam's Y, Coplifting, 7 Dec: the shop took seven rounds of notes on its bakes and fridge; asked how to get that accuracy first time, he said Y to this). A prop kind is a piece kind of the places kit (places_parts.KINDS: `chiller`, `till`) or an item a kind draws many of (`display counter / sausage roll`, `chiller / baguette`: the kind's `items` list). Kinds that stood before the rule (references/props-before.txt, written once on 7 Dec) are free; every other kind: 1. refuses to draw without its photo (places.Piece calls `need_photo`): a line in references/props.txt KIND: path; path or KIND / ITEM: path 2. needs a sheet: the kind alone (no room, no other piece) drawn from each film camera that sees it, along the same line of sight but close up, beside the photo (notes/props/FILM/NAME.jpg), drawn from the code as it is now (a change to the kind's file makes the sheet old), and 3. a look: the sheet opened and compared with the photo, in words (`looked`). The send guard (humancheck.sendgate) refuses a picture of a film while any new kind in it lacks 1-3. python3 source/propsheet.py status FILM every new prop kind the film uses, and what it lacks python3 source/propsheet.py sheet FILM [NAME ...] draw the sheets (all the film's new kinds when none named) python3 source/propsheet.py looked FILM NAME "what I saw, against the photo" python3 source/propsheet.py all FILM the sheets of EVERY kind the film uses (old ones too: a look) Map: names, photos 40 | the refusal 95 | which cameras see it 115 | the sheet 140 | records, the gate 230 | main 280
+- 31: HERE (data)
+- 33: ROOT (data)
+- 34: REGISTER (data)
+- 35: BEFORE (data)
+- 36: FONT (data)
+- 37: SEP (data)
+- 41: `_lines` 
+- 48: _CACHE (data)
+- 51: `before` The kinds (and kind / item names) that stood before the rule: free of it.
+- 58: `register` {name: [photo paths]} from references/props.txt.
+- 69: `photos` 
+- 73: `items_of` 
+- 79: `names_of` The kind and each of its items, as prop names.
+- 84: `is_new` 
+- 88: `all_names` 
+- 94: `class NoPhoto` 
+- 99: `need_photo` places.Piece: a new kind (or a new item of it) is not drawn without its own reference photo.
+- 111: `_film_desc` 
+- 117: `uses` {prop name: [(view, item)]} for every kind (and its items) the film's places draw.
+- 128: `_focus` (x, z, d, width m) on the plan: what the close-up centres on.
+- 137: `_lens_dist` 
+- 147: `seen_from` Whether the view's camera sees any of the piece (a corner in front of the lens and inside the frame).
+- 168: `_close_view` The view's camera moved in along its line of sight to the prop (same height ratio, same angle onto it), lens ¦ and horizon set so the prop fills the middle of the frame. A camera in the view's own metres (not a plan piece) keeps its place: the sheet then shows its frame cut round the piece (said on the sheet).
+- 189: `_paint_alone` 
+- 215: `_ink_box` 
+- 226: `_fit` 
+- 235: `code_key` The kind's drawing code as it is now: a hash of the file that draws it (a change there makes a sheet old).
+- 244: `sheet` Draw NAME's sheet: its photo(s), then the prop alone from each camera that sees it. Returns the path.
+- 292: `_rec_path` 
+- 296: `_record` 
+- 301: `_save` 
+- 306: `lacks` What a new prop kind still lacks (empty: ready).
+- 323: `faults` One line per new prop kind the film uses that is not ready.
+- 339: `film_of` The film a picture belongs to: animations/FILM/... or a file named FILM-..., with a places file.
+- 354: `send_faults` humancheck.sendgate: reasons a picture of a film may not go to Sam yet (its new prop kinds).
+- 363: `main` 
 
 ## reel.py (307 lines)
 - 1: (the file) reel: the movement system's test reel for Sam (and a pose sheet to check it on one picture). MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) cast() ....... tile() ....... sheet() ...... section() .... _room() ...... gaits() ...... angles() ..... pacing() ..... _cycle() ..... Held poses, one to the next with a single in-between drawing (limited animation). styles() ..... holding() .... sitting() .... combat() ..... car() ........ reel_frame() .. reel() ....... tables: HERE, BG, SECTIONS, STYLES, PROPS, HOLD python3 source/reel.py sheet OUT.jpg every pose and key frame on one sheet python3 source/reel.py reel OUT.mp4 the moving test reel (540 x 960, silent)
@@ -10245,6 +10595,215 @@
 - 1176: KIT_CELLS (data)
 - 1202: `kit_sheet` The kit's test sheet: every pose alone, on a dirt line, with its shadow (and the house look).
 - 1262: `sheet` Cry Minister's own test sheet (side(), front(): as that film drew them).
+
+## notes/learn/acting-library/browsheet.py (39 lines)
+- 1: (the file) Acting chat 9: side-on brows before and after (worried, cross), both test heads at a medium shot (the picture sent to Sam). python3 notes/learn/acting-library/browsheet.py OUT.png SCALE
+- 5: HERE (data)
+
+## notes/learn/acting-library/cheeksheet.py (40 lines)
+- 1: (the file) Acting chat 9: the far cheek's swell, before and after, both test heads turned at a medium shot (the picture sent to Sam). python3 notes/learn/acting-library/cheeksheet.py OUT.png SCALE (0.8 sent; 0.44 phone size).
+- 5: HERE (data)
+
+## notes/learn/acting-library/facerange.py (172 lines)
+- 1: (the file) Face-part range test (acting learning job, step 3): how far each face part moves on screen, close and wide. Draws one cast head front-on at a known size on the 1080 x 1920 frame, once at rest and once with one setting changed, and measures how far the changed part moved (the largest distance any changed ink moved, read from the two pictures). MIN_PX (movesize): 10 px on the frame is the least a viewer sees on a phone (about 5 phone dots). python3 notes/learn/acting-library/facerange.py [PART ...] the two test heads; only the parts named (all if none) python3 notes/learn/acting-library/facerange.py --sheet OUT.png the phone-size sheet
+- 16: ROOT (data)
+- 22: BG (data)
+- 25: `draw` 
+- 34: `face_px` 
+- 41: `moved` The most any ink moved between two pictures: dark pixels of b not near dark pixels of a (distance transform).
+- 54: FACE_UNITS (data)
+- 55: MIN_PX (data)
+- 56: SIZES (data)
+- 57: TESTS (data)
+- 71: REST (data)
+- 75: `head_at` view: 'front' or 'three' (the turned face, three-quarter; chat 3).
+- 85: `run` 
+- 94: SHEET (data)
+- 97: TOPS (data)
+- 102: `sheet` Each person, each size: the face at rest, then each part at its 'clear' setting, as a phone shows it ¦ (the 1920 frame at about 844 points tall: x0.44), labelled.
+- 140: `person` 
+- 147: HEADS (data)
+- 150: `main` 
+
+## notes/learn/acting-library/feelings.py (189 lines)
+- 1: (the file) The shared acting set's face settings, three strengths each (acting learning job; how-tos in README.md here). Nothing here is passed yet: Sam passes or fails each on the emotion sheets; passed rows move to the shared kit. Each row starts from a setting Sam already passed where there is one (disgraced.MOODS), named in its note. python3 notes/learn/acting-library/feelings.py OUT_DIR [FEELING ...] the sheets (close and medium, phone size) python3 notes/learn/acting-library/feelings.py OUT_DIR 2 sheet 2, front and turned (chat 3) python3 notes/learn/acting-library/feelings.py OUT_DIR 3 sheet 3, front and turned (chat 4) python3 notes/learn/acting-library/feelings.py OUT_DIR patriot [F ...] the Patriot's eyes-only rows (chat 6) python3 notes/learn/acting-library/feelings.py OUT_DIR pairs [turned] the look-alike pairs, clear (chat 6; turned chat 7) Channels (faces.py; README "The face parts our drawings have"): brow_up (a pair = each brow), frown (+ cross, - worried), lid4 (top lids down), wide (the stare), squint (lower lids and cheeks up), look (eyes across), gaze_dy (eyes down +, a share of the eye: -1 .. 1; chat 4), corners (both mouth corners), smirk (one corner). Never 'smile' (half a dot a unit).
+- 20: HERE (data)
+- 27: FEELINGS (data)
+- 29: SHEETS (data)
+- 32: STRENGTH (data)
+- 33: ALL (data)
+- 36: `patriot` The Patriot under his balaclava (job step 5: eyes only), his head as his film draws it (patriots5_cast).
+- 45: MASK_SMILE (data)
+- 49: PHONE (data)
+- 52: `font` 
+- 56: `tile` top: the share of the head kept from its crown down (the Patriot: the knit's lower half hides nothing to act).
+- 65: `photo` 
+- 73: `sheet` One page: a row per feeling and person (a real face photo first where there is one), at rest then slight, ¦ clear, big, as a phone shows the shot (size 'close' or 'medium'). who_only 'patriot': his rows alone.
+- 120: PAIRS (data)
+- 126: `pairs_sheet` Job step 7: each look-alike pair side by side at one strength (k: 0 slight, 1 clear, 2 big), on the man, the ¦ woman and the Patriot, front, as a phone shows the shot. If Sam cannot tell a pair apart, both go back.
+
+## notes/learn/acting-library/gestures.py (164 lines)
+- 1: (the file) The ten gestures as short moving clips (acting learning job, step 6; chat 7, 3 Dec). Nothing here is passed yet: Sam passes or fails each clip; passed gestures move into the shared kit (acting.py's BODY and PLACES, the acting language) for every film's acting list. python3 notes/learn/acting-library/gestures.py OUT_DIR [--who man|woman|patriot] [GESTURE ...] one clip per gesture, then all joined Every gesture has the four parts the sources agree on (README "The ten gestures": S9, S10, S11 and Sam): BEFORE (a small opposite move, about 4 frames at 24 a second), MAIN (eased, about 7 frames), HOLD (long enough to read), SETTLE (a small overshoot back, about 7 frames). Drawn at 12 a second (each drawing held two frames), the file at 24. Built only from kit pieces films already use (Statement Two: nothing new that only looks like it works): - the head: views' nod (a turn about the top of the neck, never a slide; note 26), head roll, head_dx (the face's slide inside the head, acting.BODY 'head shake'), head_dy; sized by the eyes' travel on screen (acting.screen_amount: the nod Sam passed; never under the 10-dot floor, never the old snaps: acting.HEAD_MIN); - the body: lean, bob, the shoulders (the arms ride, as acting.pose does); - the hands: acting.arm_keys through named hand places (acting.PLACES and the few added here, GPLACES); - the face: the feelings rows (feelings.py) eased in and out. Arms are still flat and drawn over the body (rule 91's learn-first item "arms beyond the lap"): what that limits is said plainly in the README, gesture by gesture.
+- 29: HERE (data)
+- 30: ROOT (data)
+- 41: S (data)
+- 42: NECK (data)
+- 45: PLACES (data)
+- 48: `ease` 
+- 52: `keyed` A value through timed keys [(t, v)], eased between each pair (the before, main, hold and settle are the keys).
+- 67: `face_at` The face through timed keys [(t, feelings setting)], each channel eased between the keys.
+- 84: F (data)
+- 87: G (data)
+- 88: ORDER (data)
+- 91: `pose` (joints, face extras) for gesture g at t seconds from its start (the shared kit's actingset.pose).
+- 96: `frame` 
+- 116: WHO (data)
+- 120: `clip` One gesture: LEAD s at rest, the gesture, TAIL s at rest; drawn at DRAW a second, written at FPS.
+- 141: `join` 
+
+## notes/learn/acting-library/talkstrip.py (107 lines)
+- 1: (the file) The talking strip (uncanny analysis, Sam's Y to all, 17 Dec): every gesture in the shared set played the way films use it, on a TALKING face with a mood on, the gesture's face laid over the mood by the kit's own rule (actingset.lay: added, cut at what Sam passed), its jaw left out while he talks (as acting.pose does), the pupils held where the block put them unless the gesture moves them (as acting.pose does). Each frame shows him at a medium close-up (big) and, top right, the same moment at wide-shot size (his face about 100 dots tall), so a move that only reads close up shows. python3 notes/learn/acting-library/talkstrip.py OUT_DIR [GESTURE ...] one clip per gesture, then all joined Startle and sigh are silent moves (actingset.USE): he talks after them, not during.
+- 18: HERE (data)
+- 27: PLAN (data)
+- 31: TALK (data)
+- 32: FONT (data)
+- 33: WIDE (data)
+- 34: EYES (data)
+- 37: `face_for` The face the kit would draw: the mood, the gesture's face laid over it, the mouth talking or at rest.
+- 53: `frame` 
+- 73: `clip` 
+
+## notes/learn/head-tip/locked.py (49 lines)
+- 1: (the file) Note 32's locked proof: heads drawn WITHOUT the tip switch (every locked film) are pixel-identical before and after the head-tip kit. Draws a fixed set of heads (nods, leans, three-quarter and side turns, the flat Santa hat, May of a posted film) and prints one fingerprint per picture. python3 notes/learn/head-tip/locked.py [SOURCE_DIR] > out.json (SOURCE_DIR: a copy of source/ to draw with)
+- 9: HERE (data)
+- 10: SRC (data)
+- 16: V (data)
+- 19: `case` 
+- 32: `may` 
+
+## notes/learn/head-tip/practice.py (42 lines)
+- 1: (the file) Head-tip practice sheet (Huang-derful note 32): Jensen's solid head tipped down and up from the front, the three-quarter and the side, the trunk upright (nod only) and in a bow. Run: python3 notes/learn/head-tip/practice.py OUT [hat]
+- 5: HERE (data)
+- 14: `tile` 
+
+## notes/learn/kemi-build/grid.py (14 lines)
+- 1: (the file) Draw a labelled pixel grid over a reference photo, enlarged, so measurements can be read off it (Open Wounds chat 6).
+
+## notes/learn/kemi-build/judge.py (48 lines)
+- 1: (the file) The blind judge's sheet for cast v3 (Open Wounds chat 6): May, Kemi and Blair headless, black, front / 3/4 / back / seated 3/4, shuffled, numbered, at phone size (each figure about 300 px tall). Key: judge_key.json.
+- 9: HERE (data)
+- 39: W (data)
+
+## notes/learn/kemi-build/measure.py (179 lines)
+- 1: (the file) Kemi's build MEASURED from Sam's three photos (Open Wounds chat 6, 24 Nov; Sam's note 7). Every reading below was taken off a pixel grid laid over the photo (grid.py) and, where the clothes stand out from the background, checked by a row scan of the white top's runs. Widths are over each photo's own OUTER SHOULDER (the arm tops, as the drawing's: 2 (sw + 20.5) body units), depths below the collar base over the same width, so a photo and a drawing compare at any size. Heights as shares of her height use her head (crown to chin) and a stature of 7.4 heads (her knee height in photo 2, 2.07 heads with heels, is 0.28 of stature on the standard tables). python3 notes/learn/kemi-build/measure.py OUT.jpg the sheet: each photo with its lines, beside the drawings python3 notes/learn/kemi-build/measure.py --json the numbers (written to measures.json)
+- 16: HERE (data)
+- 17: ROOT (data)
+- 18: REF (data)
+- 21: PHOTOS (data)
+- 36: STATURE_HEADS (data)
+- 39: DRAWN_Y (data)
+- 42: `numbers` 
+- 67: `build_from` The body.FIGS 'straight' numbers: each width over the outer shoulder, turned into half width over sw.
+- 75: `drawn_widths` 
+- 82: `sheet` 
+
+## notes/learn/kit-finder/kitfind_proto.py (38 lines)
+- 3: STOP (data)
+- 4: `stem` 
+- 8: `words` 
+- 10: `is_film` 
+- 29: N (data)
+- 30: `find` 
+
+## notes/learn/kit-finder/qs.py (33 lines)
+- 1: Q1 (data)
+- 21: Q2 (data)
+- 24: Q3 (data)
+
+## notes/learn/kit-finder/replay2.py (10 lines)
+
+
+## notes/learn/kit-finder/replay_find.py (29 lines)
+- 2: Q (data)
+
+## notes/learn/kit-finder/replay_page.py (16 lines)
+
+
+## notes/learn/nod/practice.py (92 lines)
+- 1: (the file) Kind: practice. The nod as a pitch (Open Wounds chat 39, Sam's note 26: "It's not a nod, it's a head-bob"). Grey heads (the film's cast, drawn as the film does, shown in grey), front / three-quarter / side; top row the old kit's bob (the whole head slid down and up), bottom row the new nod (views.Pitched). Two nods at the film's 12 fps, each down in 0.25 s, up in 0.3 s. python3 notes/learn/nod/practice.py OUT.mp4 [WHO] [--still OUT.jpg]
+- 23: `nod_at` Two nods: 0.25 s down (eased), 0.3 s up (eased), 0.35 s apart.
+- 34: `class Life` 
+- 42: `class Bob` 
+- 54: NEW (data)
+- 58: `frame` 
+
+## notes/learn/perch/practice.py (190 lines)
+- 1: (the file) Perch practice (Huang-derful note 37, rule 91, Sam's Y 5 Dec): Jensen perched on the corner of a desk, both legs hanging over its front edge and swinging in turn on the beat, hands flat on the desk top beside him, singing his held "year" to the lens (voice 23.6-27.5 s). The default pose tool: the sitting kit's body (seat_solid 'body') posed by its joints, his outfit on top; his head the solid tipping head (tip3d). Reference: refs/ (the Resolute desk photo). python3 notes/learn/perch/practice.py sheet OUT.jpg four views at two swing moments, faults printed python3 notes/learn/perch/practice.py clip OUT.mp4 [T0 T1] the grey practice clip with the song Measured: the desk 0.76 m (500 body units at 1.52 mm); hips on its top (the thigh's half-thickness, 40, above it); the front edge just behind the knee (the thigh 228 long, the edge at 175: the knee 50 past it), so the shin swings free: back to -12 degrees (the heel would meet the desk's face at -13) and forward to +38.
+- 20: HERE (data)
+- 21: ROOT (data)
+- 28: DESK_H (data)
+- 29: EDGE (data)
+- 30: SIDE_X (data)
+- 32: SWING (data)
+- 33: HAND_U (data)
+- 36: `class DeskTop` The desk as a seat: a solid block, its corner by his right hip; the rest runs away to his left and behind.
+- 58: SEAT (data)
+- 61: `swing_of` The shin's angle at t: a pendulum on the beat, each leg kicking forward on alternate beats (one cycle every ¦ two beats), the forward kick quicker than the fall back (a jovial kick, not a metronome).
+- 70: `spec` The perch at t: legs by the knee (the thigh flat on the desk, straight forward), the shins at their swing; the ¦ hands flat on the desk top beside the hips; a small bounce of the trunk with each kick.
+- 90: `pose` (joints, mouth, face) at voice time t.
+- 102: `faults` The kit's checks, and each hand reaching its rest on the thigh (rule 78: never sinks, never floats).
+- 115: `draw` 
+- 122: `sheet` 
+- 145: `clip` The grey practice clip, phone shape: big, the way the shot will see him (body turned 30 degrees, head to the ¦ lens); below, small, from the side (the swing) and the front. Plain grey, the song under it.
+
+## notes/learn/pose-kit/learn_sheet.py (30 lines)
+- 6: OUT (data)
+- 8: VIEWS (data)
+
+## notes/learn/seated/judge_r7.py (68 lines)
+- 1: (the file) R7's blind judges (chat 2, 25 Nov): two sheets of May, Kemi and Blair seated on R7's lower body (new films), at phone size, shuffled and numbered. outlines: headless, black (the woman/man judge, as notes/learn/kemi-build/judge.py for cast v3). look: in colour, whole (the cold look: anything wrong below the waist). Key: judge/key-r7.json. python3 notes/learn/seated/judge_r7.py
+- 11: HERE (data)
+- 14: VIEWS (data)
+- 18: `figure` 
+- 46: `sheet` 
+
+## notes/learn/seated/judge_whole.py (40 lines)
+- 1: (the file) R7 chat 8 (Sam's pick, option 2): blind judges for the WHOLE solid person. May only (the one test person), four views in mode 'whole' beside the same four in mode 'legs' (chat 6/7's solid legs under the flat torso, the best before), shuffled and numbered: outlines (headless, black: woman/man) and look (colour: the whole person). python3 notes/learn/seated/judge_whole.py TAG -> judge/outlines-TAG.jpg, judge/look-TAG.jpg, judge/key-TAG.json
+- 11: `sheet` 
+
+## notes/learn/seated/sheet_r7.py (45 lines)
+- 1: (the file) R7's before/after sheet for Sam (chat 2; v3 chat 3; v4 chat 4): his marked frame (BEFORE) beside May, Kemi and Blair seated on R7's lower body (front, three-quarter, side), waist to feet, at the size a phone shows. python3 notes/learn/seated/sheet_r7.py OUT
+- 8: HERE (data)
+- 11: F (data)
+- 15: `tile` 
+- 27: W (data)
+- 28: H (data)
+
+## notes/learn/seated/sheet_r7_cross.py (51 lines)
+- 1: (the file) R7 chat 18's before/after sheet for Sam (legs crossed): chat 17's drawing beside the fix, May, Kemi and Blair, the knees close up (3x) with the old fault ringed, and the whole frame at phone size. Every tile's checks printed, and a red corner on any tile a check flags. python3 notes/learn/seated/sheet_r7_cross.py OUT
+- 10: F (data)
+- 14: CLOSE (data)
+- 15: RING (data)
+- 18: `shots` 
+
+## notes/learn/seated/solid/may_sheet.py (19 lines)
+- 16: W (data)
+
+## notes/learn/seated/solid/sheet_solid.py (74 lines)
+- 1: (the file) R7 chat 6 (proposal seated-legs-3d, Learn 2): sheet v4's twelve tiles with the solid legs (solid_seat), same camera, poses and crop as sheet_r7.py. python3 notes/learn/seated/solid/sheet_solid.py OUT [legs|whole]
+- 11: MODE (data)
+- 12: INNER (data)
+- 13: VIEWS (data)
+- 17: `tile` 
+
+## notes/learn/womans-build/draw.py (41 lines)
+- 9: OUT (data)
+- 10: `one` 
+
+## notes/learn/womans-build/sheet.py (26 lines)
+- 6: `crop` 
+- 10: H (data)
+- 10: W (data)
 
 ## ad_vanced_notice.py (1046 lines)
 - 1: (the file) Ad-Vanced Notice (notes/archive/ad-vanced-notice.md): JD Vance's campaign ad. He swivels round in his study to say hello, walks calmly at us along a cliff over the Strait of Hormuz while a missile turns the tanker behind him into an oil fire, tells us in close-up none of this is his fault, then puts his arm round a furious driver at a Midwest gas station. Built from the satire template (guides/satire.md); every place is a flat painting, one per camera (ad_vanced_notice_sets), the explosion is ad_vanced_notice_fx, the cast ad_vanced_notice_cast. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) _at() ........... word_at() ....... When line n reaches `words`: the share of the text before them, spread over the take cut_of() ........ _ramp() ......... _ease() ......... _bump() ......... beat() .......... face() .......... outrage_eyes() .. Note 49 (Sam, 8 Nov): his eyes in the fake outrage: rolled up in disbelief on "belie vance_mood() .... Acting list: warm half-smile (1), sincere walking (2-4), calm with a small smile (5) _head() ......... The acting beats on the head, plus idle life: never frozen; held poses with small qu _in_study() ..... The kit chair drawn, the kit desk not (the set paints its own); the painted desk top study_j() ....... (joints, yaw, head_yaw): the swivel round to us (0.8 s) with his hands already folde study() ......... cliff_at() ...... (world x, y, joints): walking slowly at the lens from CLIFF_FROM (already mid-stride cliff() ......... close() ......... gas_vance() ..... (world x, yaw, joints): walking in from the right, side on, turning front-on at his gas_man() ....... The driver: glaring up and left at the board, shaking his free fist at it, 50% angri _nozzle() ....... The pump's nozzle in the driver's hand (brief 23): its black hose sagging from the p _top() .......... The first drawn pixel going down column x from y_from (the top of the driver's shoul _arm_over() ..... His arm round the driver's shoulders (notes 34, 36: never through his chest): one sl vance_d() ....... His distance from the lens: a touch behind the driver, then forward with the side st gas() ........... street_cam() .... The slow push in on his face through line 9 (brief 32, Q19): a zoom about his face, street_j() ...... Vance in the street (acting 9a, 9b): standing front on, grinning at us; a hand to hi street() ........ ending_j() ...... Vance (acting 10-11): grinning at us at the cut; his eyes go down to the man as he b _lerp3() ........ ending_eyes() ... His eyes slide down to the man on "help me" and stay on him through his own line. ending_cam() .... The ending's medium shot (Sam, 9 Nov): closer than the opening wide, framing Vance a ending() ........ picture() ....... The frame WITHOUT captions (they go on last, so wording notes never re-render a pict vance_front() ... Vance is in front of the driver once he has stepped forward and out for "This guy." draw_order() .... caption_at() .... overlay() ....... frame_image() ... soundtrack() .... Voices only until Sam's takes and the sounds he OK'd (question 9: the crackle, the e checks() ........ Plan checks: raises on the first batch of faults; prints the subtitles to proofread. cam_for() ....... Every shot is a flat painting through its own camera (ad_vanced_notice_sets): the au scene() ......... Everyone solid, where they stand in their shot's own metres (the audit's contact tes mouths_seen() ... LINE_SUBJECTS() .. keys() .......... main() .......... _point_hand() ... Power Crime Action's pointing finger (Sam, 8 Nov, note 39: ours read as something ru tables: HERE, NAME, HAS, TITLE, TITLE_AT, CAST, WHO, LINES, L, ANCHORS, T, GAP, CLEAR, SWIVEL, WALK_IN, DUR tables: BLACK_AT, SHOTS, SHOT_CAST, LOOKS_AT, STROLL, CLIFF_V, CLIFF_FROM, GAS_IN, PLAN, SCRIPT_CONFIRMED tables: BENCHMARK, HOOK, KEEP_CLEAR, HEIGHTS, THREE_QUARTER_OK, ALLOWED_CONTACTS, ALLOWED_POPS, SET_EXCLUDE tables: TOUCHES, RESTS, EFFECTS, JOKE_PROPS, ORDER_SWAPS, _W, HANDS_OK, LINE_OK, TRACK, BLINKS, BEATS, SEAT tables: WALK_ACTING, MAN_X, STEP_OUT, STEP_FWD, ARM_ROUND, THUMBS, SHAKE, NOZZLE, HOSE, STREET_Z, STREET_TO tables: ENDING_Z, DRAW, KEYS python3 source/ad_vanced_notice.py stills OUT_DIR T [T ...] stills at these times (seconds) python3 source/ad_vanced_notice.py keys OUT.jpg one labelled still per beat (the check sheet) python3 source/ad_vanced_notice.py shots the timeline in numbers python3 source/ad_vanced_notice.py check every check and the audit (also run by preflight.py) python3 source/ad_vanced_notice.py final OUT.mp4 [--small] [--reuse --redo SHOT,SHOT] [--span T0 T1] [--nostamp]
@@ -15208,39 +15767,38 @@
 - 1909: `glow_shows_hidden_arm` Note 61 (Sam, 6 Dec: "that glow tool really helped you out. You wanna build that into the project and make ¦ sure it's used for similar layering situations?"). A made-up picture: a red arm drawn behind a grey body, only its two ends showing; touching.glow tints and outlines the hidden middle, and leaves the seen ends and the background alone. And the touch sheet shows a touch logged with the drawing twice (as drawn, then the glow).
 - 1942: `checks_advise_never_lock` Rule 93 (Sam, 26 Nov; built 9 Dec after 36 Overrides): nothing on the animatic route stops an animatic or its ¦ send. The send hook exits 0 with a clean-looking and a faulty video; the finishing step calls refuse only for the finished-film-kept-safe case; a caption never stops a send.
 
-## kittests_proposals.py (1200 lines)
-- 1: (the file) kittests_proposals: kit tests on the proposal route and the code finder. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) proposal_route_hook() ....... The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a takes_loads_no_film() ....... takes.py (the shared voice clean-up for every film) loads no finished film's file: i plain_check_fields() ........ CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check C touching_lands_or_refuses() .. Sam's Y (5 Dec, Huang-derful note 27: Jensen's hand floated on Barlow's chest, paste touching_lands_on_things() .. Right first time, limit 2 (Sam, 5 Dec: the touching tool and the arms job should com touching_two_hands_apart_and_side() .. Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Woun pounce_lands_on_the_body() .. Right first time, cause and effect (Open Wounds note 13, Sam 26 Nov: the wolves jump pounce_victim_falls_by_the_hit() .. Right first time, cause and effect, the victim's side (Open Wounds note 13; Sam 5 De blows_move_the_victim_by_weight() .. Right first time, cause and effect, punches and kicks (Sam 5 Dec Y: fold in moves.ch thrown_back_not_squatting() .. Right first time, cause and effect (5 Dec, Sam's list item 2: "learn a hard throw ba attack_drawn_from_the_tools() .. Right first time, cause and effect (5 Dec item 2: the leap and knock-down tool used tipped_hair_kept() .......... Right first time (5 Dec, seen on the wolf attack: Huang thrown onto his back lay bal methods_read_at_start() ..... Right first time, step 2 (5 Dec, Sam's list item 3: "a list of the right way to draw phone_picture_as_each_piece_is_made() .. Right first time, step 3 (5 Dec, Sam's list item 4: "a small phone-size picture from heads_stay_clear_of_the_app() .. Right first time, places and light (Disgraced N2: "Huw is currently hidden by the Ti straight_edges_read_level() .. Right first time, sitting (The Patriot 5 note 23, second set: "the line of the bed w places_keep_one_light() ..... Right first time, places and light (The Patriot 5 notes 44 and 47: the cell lit diff bars_leave_a_face_between_them() .. Right first time, places (The Patriot 5 note 31, "move location of bars so we get to short_sleeve_has_no_bar_at_its_root() .. Right first time, limit 1 (5 Dec, the arms sheet on the Huang-derful cast: Mei's sho code_finder_replay() ........ The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py sh finder_reaches_shared_nod() .. R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the co finder_reach_end_check() .... R12 part 2: handover end flags a chat that used the finder and then edited code it c acting_notes_sent() ......... Rule 74 (Sam, 28 Nov, The Patriot 5): "Please make sure acting notes are provided af acting_carries_list() ....... Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in t acting_hand_in_closeup() .... Chat 25 (The Patriot 5, shot 3's close-up): an arm cut by the frame's edge was measu acting_stops_animatic() ..... Sam was told (29 Nov, The Patriot 5) that weak acting stops an animatic: finish.py's crowd_variety_offered() ..... Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of beat_sheet_agreed() ......... R10 (Sam, 26 Nov "just the beat sheet"; 5 Dec "start it"): a new film gets a beat sh notes_choice_or_mistake() ... Sam, 3 Dec: "I make notes in two broad categories: artistic choice and mistake fixin plan_gate_refuses_habit_plan() .. The plan gate (Sam's Y, 6 Dec: "How do we prevent you from forgetting again? It does _neck_splits() .............. {view: columns where a line crosses the skin between the neck and the chest} for a H neck_flows_into_torso() ..... Sam, 6 Dec (after Huang-derful was posted): "Make sure all human characters have a n prop_sheet_plan_reach() ..... Sam's Y (18 Dec, Vetoed note 9: a plan's NEW prop is held by rule 100 wherever it is drawn prop_sheet_rule() ........... Sam's Y (7 Dec, Coplifting: seven rounds of notes on the shop's bakes and fridge; "h Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
-- 53: `proposal_route_hook` The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a judge's verdict, passes o ¦ ne with it, passes routine Y/N, never blocks twice.
-- 187: `takes_loads_no_film` takes.py (the shared voice clean-up for every film) loads no finished film's file: its cleaning comes from the ¦ shared audiokit.py (23 Nov, chain B chat 3; freeze count 21 -> 20).
-- 200: `plain_check_fields` CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check Change 1, his answer 2): ¦ checker A (the fixed fields, no code names) fails all 10 Milburn lessons as they were sent (Sam: "Explain" on 2 and 6, "don't know what you mean by brow cap" on 9), passes the same lesson rewritten in the fields, and the review's lesson check (`propose.py plain`) agrees; the blind reader's saved answers (Step 0, reader3) read as advice: L09's list names the brow cap, and every saved answer parses.
-- 234: `touching_lands_or_refuses` Sam's Y (5 Dec, Huang-derful note 27: Jensen's hand floated on Barlow's chest, pasted by the scene's own code) ¦ : the touching tool puts one person's hand on another's drawn shoulder, wherever they stand; a hand off its spot or out of reach is refused (TouchFault), never drawn; a place it cannot do yet raises NeedsLearning with a plain sentence (Sam: "advise me when it is time to learn something new"); rule 98: a logged touch holds every video at the send gate until its sheet is made and looked at.
-- 296: `touching_lands_on_things` Right first time, limit 2 (Sam, 5 Dec: the touching tool and the arms job should combine): the same tool puts  ¦ a hand on a THING in the set (an armrest's front edge, a ledge, paper), given as where it is drawn. The hand lands in the middle third of the edge and passes the check; a hand asked for at the very end of an edge is refused; an edge that is not where the hand went (a hand that floats beside the paper) is refused, never drawn silently.
-- 337: `touching_lands_from_behind` Coplifting chat 8: the employee, her back to camera A, reached the tray with both hands and each landed on the ¦ MIRROR spot (6-7 hand widths off; the check stopped the frame): Placed.body flipped the picture for a person seen straight from behind, while the kit draws the back view unflipped. Seen from behind (180 and -180) and from in front, a hand sent to a point left or right of the body lands on it.
-- 367: `touching_lands_turned_left` Coplifting chat 9 (Sam's buttons note: the robber moved to face left): views.person draws a left-facing person ¦ through a flipped frame but returns its points unflipped, so the touch check read his reaching hand 10 hand widths from the product it was drawn on. Placed now flips the points (turned left or right, 45 and 90 degrees), so a hand sent to a spot left or right of the body lands on it and the check passes.
-- 398: `touching_two_hands_apart_and_side` Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Wounds 27): two hands sent to  ¦ one target are staggered, not mirrored on one dot (a pose with both on one dot is refused); a contact on the wrong side of its mark, as the camera sees it, is refused.
-- 446: `pounce_lands_on_the_body` Right first time, cause and effect (Open Wounds note 13, Sam 26 Nov: the wolves jumped over the man and went p ¦ ast him, yet he fell; Sam 4 Dec: the job is ALL pouncing, leaping and animal attack, not just wolves). pounce.plan builds a leap that ends on the target's strike spot; pounce.check refuses: a strike aimed past where the victim stands (the old fault), a victim who reacts before contact, a leap longer than its animal can make, a riding strike that floats off the body, and passes a wolf, a big cat and a man leaping each onto the body.
-- 488: `pounce_victim_falls_by_the_hit` Right first time, cause and effect, the victim's side (Open Wounds note 13; Sam 5 Dec Y). pounce.knock gives t ¦ he person struck a shove from the shared momentum and says whether they topple; pounce.check_fall refuses: a reaction before contact, a throw faster than the attacker came, a man stood up after a wolf's full leap, a man knocked down by a small bird, and a fall quicker than gravity; and passes a wolf's leap that topples a man in about 0.7 s.
-- 519: `blows_move_the_victim_by_weight` Right first time, cause and effect, punches and kicks (Sam 5 Dec Y: fold in moves.check_strike / check_reactio ¦ n). pounce.blow builds a punch, haymaker, kick or flying kick that ends on the target; refuses one from further than a reach or too fast, and an unknown blow in words. pounce.knock: a punch only staggers a standing man, a flying kick, a punch to the head or a punch at a man caught off balance floors him, a jab to the head does not.
-- 550: `thrown_back_not_squatting` Right first time, cause and effect (5 Dec, Sam's list item 2: "learn a hard throw backwards (for now it's the  ¦ old squat and fall)"). pounce.knock now says when a hit THROWS (a shove faster than a step can catch: a wolf's leap) and moves.thrown draws it: the trunk goes back at once with the hips barely lower (the old fall had dropped 160 units into a squat first), the feet never go through the floor, the hips fall no quicker than gravity, the feet are up above the hips as the back lands, and it ends on the old fall's own lying pose (no pop). A knock-out (a haymaker to the head) is still the old collapse.
-- 596: `attack_drawn_from_the_tools` Right first time, cause and effect (5 Dec item 2: the leap and knock-down tool used in a film's drawing). atta ¦ ck.Attack builds the wolf's path (pounce.plan) and his fall (pounce.knock) and draws both: its own checks pass on what it draws (the paws land on his drawn chest at the hit and ride it down; he moves only after contact); a frame draws; an attacker the drawing has no animal for (a cat) and a leap too long for a wolf are refused in words.
-- 627: `tipped_hair_kept` Right first time (5 Dec, seen on the wolf attack: Huang thrown onto his back lay bald). The solid haircut was ¦ worked out in a box sized by the head's width along the screen's x, so a head turned with a leaning trunk shrank the box and cut the hair off square from about 60 degrees, gone by 80. Saved fault: Huang side on, leaning back 40 and 80 degrees: the hair drawn at 80 must be at least 70% of that at 40 (it was a small square); upright, the box is exactly as before.
-- 671: `methods_read_at_start` Right first time, step 2 (5 Dec, Sam's list item 3: "a list of the right way to draw each kind of thing, read ¦ before a film starts (hair by style, likeness, sitting, seen from behind, crowds)"). methods.for_film picks the proven way for each kind a film has, from its brief, people and places; kitfilm.lookups writes them into the notes. Saved notes: Open Wounds' wrong-method notes (2, 3, 4 hair turned by flat pieces; 5, 7, 21 likeness and a woman's build; a crowd of workers) each get their row, and Kemi's braids a NO PROVEN WAY line; a made-up brief (a dog leaps at a postman sitting on a bench, seen from behind) gets attack, sitting and behind rows and says the dog has no drawing yet; a finished film's notes are never written.
-- 699: `phone_picture_as_each_piece_is_made` Right first time, step 3 (5 Dec, Sam's list item 4: "a small phone-size picture from each tool as it makes a ¦ piece"). phonelook.made gives a new or changed person, place or pose ONE picture (the second load says nothing; a changed description draws again); the person picture is six phone screens (360 x 640) with the person inside each and not cut at its sides; a pose's five views likewise; every finished film's people and places are in the record as they stand now, so loading them draws nothing.
-- 755: `heads_stay_clear_of_the_app` Right first time, places and light (Disgraced N2: "Huw is currently hidden by the TikTok buttons"; the sort fo ¦ und no check that a person stays clear of them). appsafe reads each recorded head against the safe area (x 60-900, y 310-1500 at 1080 x 1920) and refuses a head under the buttons on the right (Huw's head ended at x 989), under the tabs, or under the bottom bar; one inside it passes; a frame of another size is scaled.
-- 792: `straight_edges_read_level` Right first time, sitting (The Patriot 5 note 23, second set: "the line of the bed where he is sat is not on t ¦ he same level on left and right"). levelcheck reads the top edge of each named piece column by column: a bed whose right half sags 20 px is refused and told where; a level one (with rounded corners) passes; a piece nobody named is never judged.
-- 817: `places_keep_one_light` Right first time, places and light (The Patriot 5 notes 44 and 47: the cell lit differently from shot to shot) ¦ . The one-light rule is now general: lightcheck takes each view of a place and holds the first as the main style. The saved faults, rebuilt: a view 70% brighter (light landing behind the lens) and one a grey night (blue over red 1.17 against 1.52) are refused and named; a view 8% brighter passes; a masked-out window does not count; a film that names no views is not judged.
-- 848: `bars_leave_a_face_between_them` Right first time, places (The Patriot 5 note 31, "move location of bars so we get to see more of DT"; Sam 5 De ¦ c Y: the bars spaced wide enough by default that we always see the person's face). places_rooms.bar_count / bar_x: in a new film's window every gap between bars and to the frame is at least FACE_GAP (fewer bars in a narrow opening, never none); a spread never carries a bar into the frame; 'face gap 0' gives exactly the old bars (The Patriot 5's two bars at +-0.2, spread 2), and the Patriot's places file names it on every window and moonbeam.
-- 879: `short_sleeve_has_no_bar_at_its_root` Right first time, limit 1 (5 Dec, the arms sheet on the Huang-derful cast: Mei's short sleeve was a box with a ¦ black bar across its root, lying on her own dress). In a new film (sp['one_line']) the sleeve is filled with no outline and inked on its two sides and its cuff only (a 4-point open line); a film made before keeps the closed outlined box.
-- 922: `code_finder_replay` The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py show, given each note's word ¦ s, shot and time, must keep at least 25/26 loose, 14/14 strict, every answer under 45 lines (code-finder change 2).
-- 934: `finder_reaches_shared_nod` R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the code finder searches the sha ¦ red kit a film imports, not only the film's own files: chat 39's note 26, "It's not a nod, it's a head-bob", must show views.py's nod drawing (Pitched / NOD_DEG) with its lines; other films' code stays out of the film's own reach (the part a round of notes ranks first). R16 (Sam, 29 Nov): the whole project is searched too, after that reach.
-- 951: `acting_carries_list` Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in the build have not been ¦ convincingly implemented". Saved example notes/learn/acting-weak/: the Patriot in shot 3 and Danny in shot 5 of animatic 6, as drawn, are stopped by actcheck's talking floor; Sam's own good example (Patriots 3, "Jesus Christ, lads") passes it.
-- 968: `acting_hand_in_closeup` Chat 25 (The Patriot 5, shot 3's close-up): an arm cut by the frame's edge was measured at the edge, so the ¦ Patriot's fists on the bars never moved for actcheck. hand_end finds the hand away from the edge (a made arm from the left edge to a fist at x 300), keeps the old far-from-body rule for a whole arm; and moves.word_beat lifts a hand on each word and is still between words.
-- 986: `acting_stops_animatic` Sam was told (29 Nov, The Patriot 5) that weak acting stops an animatic: finish.py's gate (actcheck.gate) ¦ stops a film with ACT_ROWS when the acting check never ran, ran on older code, or left a FAULT or COULD NOT TEST (the saved example: animatic 6's shot 3 line); a full PASS on this code lets it through.
-- 1016: `plan_gate_refuses_habit_plan` The plan gate (Sam's Y, 6 Dec: "How do we prevent you from forgetting again? It doesn't work if you don't use ¦ it."): a plan for a build or fix is refused unless it answers Statement One and the seven Right First Time points, one line apiece, and a drawing point (1-5) answered with a check alone is refused. Saved example: the first neck plan of 6 Dec, written from habit with a checker as the fix (notes/plangate/neck-plan-6dec.md: as written, and with a habit block whose point 2 is the checker); both must be refused, the same plan with the fix put into the drawing passes, the hook (Edit and Write) refuses a plan added to the job list and lets other edits through, and the hooks are wired (PreToolUse on Edit/Write, and the end-of-turn catch for plans written by a shell command).
-- 1056: `_neck_splits` {view: columns where a line crosses the skin between the neck and the chest} for a Huang-derful dancer drawn ¦ alone, close up (scale 2.4, the neck's foot at 540, 1060), plus {view: skin runs on below the neck's foot}.
-- 1093: `neck_flows_into_torso` Sam, 6 Dec (after Huang-derful was posted): "Make sure all human characters have a neck that flows into the ¦ torso like our arms flow into the shoulders and torso. No bifurcated segments, from any angle." Saved example: the Huang-derful dancers (the 8 s close-up: a thin dark line where the neck met the dress). Drawn alone, close up, front, three-quarter, side, three-quarter back and back: no line may cross the skin between the neck and the chest (front, three-quarter, side), and from behind the skin runs on below the neck's foot into the dress's scoop (no flat cut). The old drawing (the join switched off: body.skin_foot False) must fail the same measure (front: the line across, as at 8 s; from behind: the flat cut). The fix is in the drawing (body.neck_flow, views_c._back_scoop), run for every person whose neck meets skin.
-- 1119: `prop_sheet_rule` Sam's Y (7 Dec, Coplifting: seven rounds of notes on the shop's bakes and fridge; "how do we get that accuracy ¦ first time?"): a NEW prop kind refuses to draw without its own reference photo; with one, the send guard still refuses a picture of the film until the kind's sheet (alone, close up, from each camera that sees it, beside the photo) is drawn from the current code and looked at. Kinds from before the rule are free.
-- 1163: `prop_sheet_plan_reach` Sam's Y (18 Dec, Vetoed note 9: the kerosene bottle read as a flat yellow block; rule 100 was written for exac ¦ tly that, and never ran, because Vetoed draws its props in its own files and the rule only reached the places kit): every "NEW prop" row of a film's plan is held by the prop sheet rule wherever it is drawn. The old reach (a film with a places file) does not see Vetoed at all; now the send step names the bottle until it has a photo line, a sheet from its current drawing code and a look; then it passes. A prop listed as before the rule stays free.
+## kittests_proposals.py (1158 lines)
+- 1: (the file) kittests_proposals: kit tests on the proposal route and the code finder. MAP (generated by source/maps.py; make again with: python3 source/maps.py add FILE) proposal_route_hook() ....... The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a takes_loads_no_film() ....... takes.py (the shared voice clean-up for every film) loads no finished film's file: i plain_check_fields() ........ CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check C touching_lands_or_refuses() .. Sam's Y (5 Dec, Huang-derful note 27: Jensen's hand floated on Barlow's chest, paste touching_lands_on_things() .. Right first time, limit 2 (Sam, 5 Dec: the touching tool and the arms job should com touching_two_hands_apart_and_side() .. Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Woun pounce_lands_on_the_body() .. Right first time, cause and effect (Open Wounds note 13, Sam 26 Nov: the wolves jump pounce_victim_falls_by_the_hit() .. Right first time, cause and effect, the victim's side (Open Wounds note 13; Sam 5 De blows_move_the_victim_by_weight() .. Right first time, cause and effect, punches and kicks (Sam 5 Dec Y: fold in moves.ch thrown_back_not_squatting() .. Right first time, cause and effect (5 Dec, Sam's list item 2: "learn a hard throw ba attack_drawn_from_the_tools() .. Right first time, cause and effect (5 Dec item 2: the leap and knock-down tool used tipped_hair_kept() .......... Right first time (5 Dec, seen on the wolf attack: Huang thrown onto his back lay bal methods_read_at_start() ..... Right first time, step 2 (5 Dec, Sam's list item 3: "a list of the right way to draw phone_picture_as_each_piece_is_made() .. Right first time, step 3 (5 Dec, Sam's list item 4: "a small phone-size picture from heads_stay_clear_of_the_app() .. Right first time, places and light (Disgraced N2: "Huw is currently hidden by the Ti straight_edges_read_level() .. Right first time, sitting (The Patriot 5 note 23, second set: "the line of the bed w places_keep_one_light() ..... Right first time, places and light (The Patriot 5 notes 44 and 47: the cell lit diff bars_leave_a_face_between_them() .. Right first time, places (The Patriot 5 note 31, "move location of bars so we get to short_sleeve_has_no_bar_at_its_root() .. Right first time, limit 1 (5 Dec, the arms sheet on the Huang-derful cast: Mei's sho code_finder_replay() ........ The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py sh finder_reaches_shared_nod() .. R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the co finder_reach_end_check() .... R12 part 2: handover end flags a chat that used the finder and then edited code it c acting_notes_sent() ......... Rule 74 (Sam, 28 Nov, The Patriot 5): "Please make sure acting notes are provided af acting_carries_list() ....... Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in t acting_hand_in_closeup() .... Chat 25 (The Patriot 5, shot 3's close-up): an arm cut by the frame's edge was measu acting_stops_animatic() ..... Sam was told (29 Nov, The Patriot 5) that weak acting stops an animatic: finish.py's crowd_variety_offered() ..... Rule 94 (Sam's Y, 28 Nov, The Patriot 5): a group on screen gets an offer to Sam of beat_sheet_agreed() ......... R10 (Sam, 26 Nov "just the beat sheet"; 5 Dec "start it"): a new film gets a beat sh notes_choice_or_mistake() ... Sam, 3 Dec: "I make notes in two broad categories: artistic choice and mistake fixin plan_gate_refuses_habit_plan() .. The plan gate (Sam's Y, 6 Dec: "How do we prevent you from forgetting again? It does _neck_splits() .............. {view: columns where a line crosses the skin between the neck and the chest} for a H neck_flows_into_torso() ..... Sam, 6 Dec (after Huang-derful was posted): "Make sure all human characters have a n prop_sheet_rule() ........... Sam's Y (7 Dec, Coplifting: seven rounds of notes on the shop's bakes and fridge; "h Split out of kittests.py by topic (cost-spike fix 5, Sam's Y, 27 Nov); they run from there, in the same order as before: python3 source/kittests.py [WORD] [--names a,b].
+- 52: `proposal_route_hook` The proposal route (Sam, 15 Nov): the Stop hook blocks a change put to Sam without a judge's verdict, passes o ¦ ne with it, passes routine Y/N, never blocks twice.
+- 186: `takes_loads_no_film` takes.py (the shared voice clean-up for every film) loads no finished film's file: its cleaning comes from the ¦ shared audiokit.py (23 Nov, chain B chat 3; freeze count 21 -> 20).
+- 199: `plain_check_fields` CLAUDE.md "Back-end proposals are explained plainly" (Sam's Y, 23 Nov; plain-check Change 1, his answer 2): ¦ checker A (the fixed fields, no code names) fails all 10 Milburn lessons as they were sent (Sam: "Explain" on 2 and 6, "don't know what you mean by brow cap" on 9), passes the same lesson rewritten in the fields, and the review's lesson check (`propose.py plain`) agrees; the blind reader's saved answers (Step 0, reader3) read as advice: L09's list names the brow cap, and every saved answer parses.
+- 233: `touching_lands_or_refuses` Sam's Y (5 Dec, Huang-derful note 27: Jensen's hand floated on Barlow's chest, pasted by the scene's own code) ¦ : the touching tool puts one person's hand on another's drawn shoulder, wherever they stand; a hand off its spot or out of reach is refused (TouchFault), never drawn; a place it cannot do yet raises NeedsLearning with a plain sentence (Sam: "advise me when it is time to learn something new"); rule 98: a logged touch holds every video at the send gate until its sheet is made and looked at.
+- 295: `touching_lands_on_things` Right first time, limit 2 (Sam, 5 Dec: the touching tool and the arms job should combine): the same tool puts  ¦ a hand on a THING in the set (an armrest's front edge, a ledge, paper), given as where it is drawn. The hand lands in the middle third of the edge and passes the check; a hand asked for at the very end of an edge is refused; an edge that is not where the hand went (a hand that floats beside the paper) is refused, never drawn silently.
+- 336: `touching_lands_from_behind` Coplifting chat 8: the employee, her back to camera A, reached the tray with both hands and each landed on the ¦ MIRROR spot (6-7 hand widths off; the check stopped the frame): Placed.body flipped the picture for a person seen straight from behind, while the kit draws the back view unflipped. Seen from behind (180 and -180) and from in front, a hand sent to a point left or right of the body lands on it.
+- 366: `touching_lands_turned_left` Coplifting chat 9 (Sam's buttons note: the robber moved to face left): views.person draws a left-facing person ¦ through a flipped frame but returns its points unflipped, so the touch check read his reaching hand 10 hand widths from the product it was drawn on. Placed now flips the points (turned left or right, 45 and 90 degrees), so a hand sent to a spot left or right of the body lands on it and the check passes.
+- 397: `touching_two_hands_apart_and_side` Right first time, limit 2 items 3 and 4 (Patriot 5 notes 38 and 45 second; Open Wounds 27): two hands sent to  ¦ one target are staggered, not mirrored on one dot (a pose with both on one dot is refused); a contact on the wrong side of its mark, as the camera sees it, is refused.
+- 445: `pounce_lands_on_the_body` Right first time, cause and effect (Open Wounds note 13, Sam 26 Nov: the wolves jumped over the man and went p ¦ ast him, yet he fell; Sam 4 Dec: the job is ALL pouncing, leaping and animal attack, not just wolves). pounce.plan builds a leap that ends on the target's strike spot; pounce.check refuses: a strike aimed past where the victim stands (the old fault), a victim who reacts before contact, a leap longer than its animal can make, a riding strike that floats off the body, and passes a wolf, a big cat and a man leaping each onto the body.
+- 487: `pounce_victim_falls_by_the_hit` Right first time, cause and effect, the victim's side (Open Wounds note 13; Sam 5 Dec Y). pounce.knock gives t ¦ he person struck a shove from the shared momentum and says whether they topple; pounce.check_fall refuses: a reaction before contact, a throw faster than the attacker came, a man stood up after a wolf's full leap, a man knocked down by a small bird, and a fall quicker than gravity; and passes a wolf's leap that topples a man in about 0.7 s.
+- 518: `blows_move_the_victim_by_weight` Right first time, cause and effect, punches and kicks (Sam 5 Dec Y: fold in moves.check_strike / check_reactio ¦ n). pounce.blow builds a punch, haymaker, kick or flying kick that ends on the target; refuses one from further than a reach or too fast, and an unknown blow in words. pounce.knock: a punch only staggers a standing man, a flying kick, a punch to the head or a punch at a man caught off balance floors him, a jab to the head does not.
+- 549: `thrown_back_not_squatting` Right first time, cause and effect (5 Dec, Sam's list item 2: "learn a hard throw backwards (for now it's the  ¦ old squat and fall)"). pounce.knock now says when a hit THROWS (a shove faster than a step can catch: a wolf's leap) and moves.thrown draws it: the trunk goes back at once with the hips barely lower (the old fall had dropped 160 units into a squat first), the feet never go through the floor, the hips fall no quicker than gravity, the feet are up above the hips as the back lands, and it ends on the old fall's own lying pose (no pop). A knock-out (a haymaker to the head) is still the old collapse.
+- 595: `attack_drawn_from_the_tools` Right first time, cause and effect (5 Dec item 2: the leap and knock-down tool used in a film's drawing). atta ¦ ck.Attack builds the wolf's path (pounce.plan) and his fall (pounce.knock) and draws both: its own checks pass on what it draws (the paws land on his drawn chest at the hit and ride it down; he moves only after contact); a frame draws; an attacker the drawing has no animal for (a cat) and a leap too long for a wolf are refused in words.
+- 626: `tipped_hair_kept` Right first time (5 Dec, seen on the wolf attack: Huang thrown onto his back lay bald). The solid haircut was ¦ worked out in a box sized by the head's width along the screen's x, so a head turned with a leaning trunk shrank the box and cut the hair off square from about 60 degrees, gone by 80. Saved fault: Huang side on, leaning back 40 and 80 degrees: the hair drawn at 80 must be at least 70% of that at 40 (it was a small square); upright, the box is exactly as before.
+- 670: `methods_read_at_start` Right first time, step 2 (5 Dec, Sam's list item 3: "a list of the right way to draw each kind of thing, read ¦ before a film starts (hair by style, likeness, sitting, seen from behind, crowds)"). methods.for_film picks the proven way for each kind a film has, from its brief, people and places; kitfilm.lookups writes them into the notes. Saved notes: Open Wounds' wrong-method notes (2, 3, 4 hair turned by flat pieces; 5, 7, 21 likeness and a woman's build; a crowd of workers) each get their row, and Kemi's braids a NO PROVEN WAY line; a made-up brief (a dog leaps at a postman sitting on a bench, seen from behind) gets attack, sitting and behind rows and says the dog has no drawing yet; a finished film's notes are never written.
+- 698: `phone_picture_as_each_piece_is_made` Right first time, step 3 (5 Dec, Sam's list item 4: "a small phone-size picture from each tool as it makes a ¦ piece"). phonelook.made gives a new or changed person, place or pose ONE picture (the second load says nothing; a changed description draws again); the person picture is six phone screens (360 x 640) with the person inside each and not cut at its sides; a pose's five views likewise; every finished film's people and places are in the record as they stand now, so loading them draws nothing.
+- 754: `heads_stay_clear_of_the_app` Right first time, places and light (Disgraced N2: "Huw is currently hidden by the TikTok buttons"; the sort fo ¦ und no check that a person stays clear of them). appsafe reads each recorded head against the safe area (x 60-900, y 310-1500 at 1080 x 1920) and refuses a head under the buttons on the right (Huw's head ended at x 989), under the tabs, or under the bottom bar; one inside it passes; a frame of another size is scaled.
+- 791: `straight_edges_read_level` Right first time, sitting (The Patriot 5 note 23, second set: "the line of the bed where he is sat is not on t ¦ he same level on left and right"). levelcheck reads the top edge of each named piece column by column: a bed whose right half sags 20 px is refused and told where; a level one (with rounded corners) passes; a piece nobody named is never judged.
+- 816: `places_keep_one_light` Right first time, places and light (The Patriot 5 notes 44 and 47: the cell lit differently from shot to shot) ¦ . The one-light rule is now general: lightcheck takes each view of a place and holds the first as the main style. The saved faults, rebuilt: a view 70% brighter (light landing behind the lens) and one a grey night (blue over red 1.17 against 1.52) are refused and named; a view 8% brighter passes; a masked-out window does not count; a film that names no views is not judged.
+- 847: `bars_leave_a_face_between_them` Right first time, places (The Patriot 5 note 31, "move location of bars so we get to see more of DT"; Sam 5 De ¦ c Y: the bars spaced wide enough by default that we always see the person's face). places_rooms.bar_count / bar_x: in a new film's window every gap between bars and to the frame is at least FACE_GAP (fewer bars in a narrow opening, never none); a spread never carries a bar into the frame; 'face gap 0' gives exactly the old bars (The Patriot 5's two bars at +-0.2, spread 2), and the Patriot's places file names it on every window and moonbeam.
+- 878: `short_sleeve_has_no_bar_at_its_root` Right first time, limit 1 (5 Dec, the arms sheet on the Huang-derful cast: Mei's short sleeve was a box with a ¦ black bar across its root, lying on her own dress). In a new film (sp['one_line']) the sleeve is filled with no outline and inked on its two sides and its cuff only (a 4-point open line); a film made before keeps the closed outlined box.
+- 921: `code_finder_replay` The frozen 26-note Blessed replay (notes/proposals/learn/replay-show.py): page.py show, given each note's word ¦ s, shot and time, must keep at least 25/26 loose, 14/14 strict, every answer under 45 lines (code-finder change 2).
+- 933: `finder_reaches_shared_nod` R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the code finder searches the sha ¦ red kit a film imports, not only the film's own files: chat 39's note 26, "It's not a nod, it's a head-bob", must show views.py's nod drawing (Pitched / NOD_DEG) with its lines; other films' code stays out of the film's own reach (the part a round of notes ranks first). R16 (Sam, 29 Nov): the whole project is searched too, after that reach.
+- 950: `acting_carries_list` Sam, 29 Nov (The Patriot 5, animatic 6): "the acting notes you provided earlier in the build have not been ¦ convincingly implemented". Saved example notes/learn/acting-weak/: the Patriot in shot 3 and Danny in shot 5 of animatic 6, as drawn, are stopped by actcheck's talking floor; Sam's own good example (Patriots 3, "Jesus Christ, lads") passes it.
+- 967: `acting_hand_in_closeup` Chat 25 (The Patriot 5, shot 3's close-up): an arm cut by the frame's edge was measured at the edge, so the ¦ Patriot's fists on the bars never moved for actcheck. hand_end finds the hand away from the edge (a made arm from the left edge to a fist at x 300), keeps the old far-from-body rule for a whole arm; and moves.word_beat lifts a hand on each word and is still between words.
+- 985: `acting_stops_animatic` Sam was told (29 Nov, The Patriot 5) that weak acting stops an animatic: finish.py's gate (actcheck.gate) ¦ stops a film with ACT_ROWS when the acting check never ran, ran on older code, or left a FAULT or COULD NOT TEST (the saved example: animatic 6's shot 3 line); a full PASS on this code lets it through.
+- 1015: `plan_gate_refuses_habit_plan` The plan gate (Sam's Y, 6 Dec: "How do we prevent you from forgetting again? It doesn't work if you don't use ¦ it."): a plan for a build or fix is refused unless it answers Statement One and the seven Right First Time points, one line apiece, and a drawing point (1-5) answered with a check alone is refused. Saved example: the first neck plan of 6 Dec, written from habit with a checker as the fix (notes/plangate/neck-plan-6dec.md: as written, and with a habit block whose point 2 is the checker); both must be refused, the same plan with the fix put into the drawing passes, the hook (Edit and Write) refuses a plan added to the job list and lets other edits through, and the hooks are wired (PreToolUse on Edit/Write, and the end-of-turn catch for plans written by a shell command).
+- 1055: `_neck_splits` {view: columns where a line crosses the skin between the neck and the chest} for a Huang-derful dancer drawn ¦ alone, close up (scale 2.4, the neck's foot at 540, 1060), plus {view: skin runs on below the neck's foot}.
+- 1092: `neck_flows_into_torso` Sam, 6 Dec (after Huang-derful was posted): "Make sure all human characters have a neck that flows into the ¦ torso like our arms flow into the shoulders and torso. No bifurcated segments, from any angle." Saved example: the Huang-derful dancers (the 8 s close-up: a thin dark line where the neck met the dress). Drawn alone, close up, front, three-quarter, side, three-quarter back and back: no line may cross the skin between the neck and the chest (front, three-quarter, side), and from behind the skin runs on below the neck's foot into the dress's scoop (no flat cut). The old drawing (the join switched off: body.skin_foot False) must fail the same measure (front: the line across, as at 8 s; from behind: the flat cut). The fix is in the drawing (body.neck_flow, views_c._back_scoop), run for every person whose neck meets skin.
+- 1118: `prop_sheet_rule` Sam's Y (7 Dec, Coplifting: seven rounds of notes on the shop's bakes and fridge; "how do we get that accuracy ¦ first time?"): a NEW prop kind refuses to draw without its own reference photo; with one, the send guard still refuses a picture of the film until the kind's sheet (alone, close up, from each camera that sees it, beside the photo) is drawn from the current code and looked at. Kinds from before the rule are free.
 
 ## kittests_ready.py (112 lines)
 - 1: (the file) kittests_ready: the checks fill themselves in from the drawing and the beat sheet (Sam, 17 Dec, after Vetoed's vanishing bottle: "None of these tools should be opt-in ... It is madness that the clipping checks and the solid rooms and items check were not filled in for this movie"; notes/checks-from-the-start-plan.md). Each test fails on the kit as it was before. MAP sets_cam_placed() ........... the solid room places people a 3D set's tool (sets.Cam, put) drew: Vetoed had none true_distance_from_set() .... the clipping check reads a 3D set's person at their true distance, not drawn size bottle_vanish_caught() ...... the bottle cut off 2 s after the fire is a fault with no LEAVES listed hook_reads_drawn_faces() .... the Hook Text check reads faces from the drawing when the film lists no KEEP_CLEAR camera_of_frame() ........... a frame drawn through another camera than its shot's is named
@@ -15340,58 +15898,63 @@
 - 261: `_bald_ring` From behind, down the middle of the back of the head: (the hair ring's depth as a share of crown to chin, how ¦ far its colour lies from the hair's toward the skin's, 0 the hair's own, 1 the skin's; the front's side patch pixels in that same colour, within 6).
 - 277: `bald_ring_close_cut` R6 fix chat 3 (Sam's Y, 17 Dec: the ring round a bald man's head from behind "still reads as a band or ¦ blindfold": too thick, too solid, darker than a fringe): from behind the ring is close-cut hair, at most 0.26 of crown to chin deep down the middle, outline included (the old ring 0.35 and more), a shade toward the skin (0.2 to 0.45 of the way from the hair's colour), and the same colour as the side patches seen from the front (at least 200 of their pixels), for Huang-derful's Dunmore (grey) and Blessed's inmate 2 (black).
 
-## kittests_vetoed_lessons.py (237 lines)
+## kittests_vetoed_lessons.py (350 lines)
 - 1: (the file) kittests_vetoed_lessons: the repairs from Vetoed's lessons (Sam's answers, 18 Dec; notes/vetoed-lessons-job.md). Each test puts the old behaviour back for a moment and passes only if the old one fails and the new one holds. python3 source/kittests.py --names NAME
-- 14: HERE (data)
-- 18: `film_run_directly_draws_steady` Fix 3 (Sam's Y, 18 Dec): Vetoed's final drew 4 frames (17.08-17.5 s) as a wide room view. Cause, proven: the ¦ film ran as `python3 source/vetoed.py final`, so it was the module __main__; the axe's code then said `import vetoed`, which loaded a SECOND copy of the film, whose top line `B.SS = body.SS = 1` put the drawing size back to half in the middle of the first axe frame of each of the four workers (the final draws at 2). Here a made-up film does the same: (a) through film_engine.one_copy the import finds the running film and the size holds; the old way it drops to 1; (b) a frame whose drawing size changes while it is drawn is drawn again (film_engine._frame).
-- 87: `pop_finder_on_every_finished_video` Fix 1 (Sam's Y, 18 Dec): the bottle vanished from the posted Vetoed at 29.21 s and no tool watched the finishe ¦ d video. finish.py now runs the pop finder (popcheck.stamp) over the clean render of every video it makes, records it beside the video with a sheet, and prints its "Checks:" line; the send gate carries it (advice only, rule 93). A made-up film whose white box vanishes at 1.5 s (1.36 s delivered at 1.1x): the old finish (no finder) lists nothing; the new one names the vanishing box, and a smoothly moving box is not called a pop. Also the real case: on the posted Vetoed between 28.0 and 29.8 s the only pop is the bottle at 29.21 s.
-- 129: `every_note_gets_a_table_row` Fix 4 (Sam's Y, 18 Dec): Vetoed's notes from the side chats never reached its notes table (2 rows, both the ¦ tie), so no note was asked "what should have caught it?" or "has Sam said it before?". Sam's own words from the final chat (15-16 s glitch, Trump small, THE BOTTLE JUST DISAPPEARS) against the notes as they stood after it (866c255): the old end check stopped nothing (its lines were advice); the new one stops on each note with no row, stops on a row with "should have caught" or "given before" blank, and is clean once full rows are written. Answers and process asks (a Y, "pass over to an Opus chat") are not notes.
-- 177: VETOED_CHATS (data)
-- 182: `vetoed_notes_all_in_its_table` Fix 5 (Sam's Y, 18 Dec): Vetoed's notes table held 2 rows (the tie) while Sam gave about 15 notes across its ¦ chats. Backfilled: every note in Sam's saved words from Vetoed's chats has a full row (should have caught, given before). The table as it stood (866c255) fails the same check.
-- 206: `approved_vetoed_parts_catalogued` Fixes 8 and 9 (Sam's Y, 18 Dec): the parts Sam approved in Vetoed could not be reused: the catalogue led a ¦ search for an axe swing, a pour or a fire to the FAILED practice row, had no row for the front-on walk, and said Vetoed's props were "sized up for a phone". Now the approved axe swing (vetoed_axe), pour and match (pourmatch), front walk (moves.front_walk) and floor fire (vetoed.floor_fire_item) come first, every file they name exists, the FAILED rows point at them, and no row sizes a prop up. The catalogue as it stood (866c255) fails each.
+- 15: HERE (data)
+- 19: `film_run_directly_draws_steady` Fix 3 (Sam's Y, 18 Dec): Vetoed's final drew 4 frames (17.08-17.5 s) as a wide room view. Cause, proven: the ¦ film ran as `python3 source/vetoed.py final`, so it was the module __main__; the axe's code then said `import vetoed`, which loaded a SECOND copy of the film, whose top line `B.SS = body.SS = 1` put the drawing size back to half in the middle of the first axe frame of each of the four workers (the final draws at 2). Here a made-up film does the same: (a) through film_engine.one_copy the import finds the running film and the size holds; the old way it drops to 1; (b) a frame whose drawing size changes while it is drawn is drawn again (film_engine._frame).
+- 88: `pop_finder_on_every_finished_video` Fix 1 (Sam's Y, 18 Dec): the bottle vanished from the posted Vetoed at 29.21 s and no tool watched the finishe ¦ d video. finish.py now runs the pop finder (popcheck.stamp) over the clean render of every video it makes, records it beside the video with a sheet, and prints its "Checks:" line; the send gate carries it (advice only, rule 93). A made-up film whose white box vanishes at 1.5 s (1.36 s delivered at 1.1x): the old finish (no finder) lists nothing; the new one names the vanishing box, and a smoothly moving box is not called a pop. Also the real case: on the posted Vetoed between 28.0 and 29.8 s the only pop is the bottle at 29.21 s.
+- 130: `every_note_gets_a_table_row` Fix 4 (Sam's Y, 18 Dec): Vetoed's notes from the side chats never reached its notes table (2 rows, both the ¦ tie), so no note was asked "what should have caught it?" or "has Sam said it before?". Sam's own words from the final chat (15-16 s glitch, Trump small, THE BOTTLE JUST DISAPPEARS) against the notes as they stood after it (866c255): the old end check stopped nothing (its lines were advice); the new one stops on each note with no row, stops on a row with "should have caught" or "given before" blank, and is clean once full rows are written. Answers and process asks (a Y, "pass over to an Opus chat") are not notes.
+- 178: VETOED_CHATS (data)
+- 183: `vetoed_notes_all_in_its_table` Fix 5 (Sam's Y, 18 Dec): Vetoed's notes table held 2 rows (the tie) while Sam gave about 15 notes across its ¦ chats. Backfilled: every note in Sam's saved words from Vetoed's chats has a full row (should have caught, given before). The table as it stood (866c255) fails the same check.
+- 207: `approved_vetoed_parts_catalogued` Fixes 8 and 9 (Sam's Y, 18 Dec): the parts Sam approved in Vetoed could not be reused: the catalogue led a ¦ search for an axe swing, a pour or a fire to the FAILED practice row, had no row for the front-on walk, and said Vetoed's props were "sized up for a phone". Now the approved axe swing (vetoed_axe), pour and match (pourmatch), front walk (moves.front_walk) and floor fire (vetoed.floor_fire_item) come first, every file they name exists, the FAILED rows point at them, and no row sizes a prop up. The catalogue as it stood (866c255) fails each.
+- 242: `practice_calls_the_shared_kit` Fix 10 (Sam's Y, 18 Dec): Vetoed's pour practice set its own grip and lost held3d's 'wrap', so the arm was dra ¦ wn over the bottle it held (fixed on The Patriot 3). Now (a) the shared kit has the missing part: held3d.carried marks a hold whose hands a move keys itself, with hold's one 'wrap' rule (a prop nearer the lens than the shoulders), and refuses a held prop with no place in the world; (b) kitreuse flags the pour practice as it stood (377ea3feb: own grip, no wrap) and the failed axe's own hold() and Pool render, and passes the same pose put through held3d.carried; (c) handover end runs it on the practice files a chat changed.
+- 302: `hand_searches_measured_and_practice_found` Fix 11 (Sam's Y, 18 Dec): hand searches were 25-26% of Vetoed (16-19% before) and the once-a-chat finder line  ¦ had not lowered them. Measured (stepcost.searched, from the ledger's search lists): the rise over Coplifting is the practice code in notes/learn (7.3% of Vetoed), which the one-step finder could not reach; about a fifth of the searches were not project searches at all (a command's own printout). Now page.py reaches the practice code (the film's own first), the finder line names it, and every film's end prints its hand-search share against Vetoed's. The old finder (only source/) fails the reach.
 
-## page.py (700 lines)
+## page.py (723 lines)
 - 1: (the file) page: a notes round reads a page, not a film (ranking item 6, overnight chat 3, 14 Nov). MAP build() .... story/FILM-page.md: each of the film's files (source/FILM*.py) with its size and its codemap (every def with its line and first docstring line); about a tenth of the code's words (Blessed: 6.7k tokens against ~60k). A round chat reads this page, then only the lines a note points to (rule 61). files() .... R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the film's own files plus every shared file they import, followed through (views, body, limbs, people, solid_seat, the checks; ~110 files), other films' code left out. Their map is story/FILM-page-shared.md (never read whole); find and show search both. A shared hit gives up show.shared points, so a tie goes to the film. handover.py end (reach_faults) flags edits the finder cannot see or never pointed to. find() ..... a note's words against the page: the defs whose name or docstring hold most of them, best first, as FILE:LINE, so the chat opens 40 lines, not a file. Words of 3+ letters; plurals folded. tokens() ... rough size (characters / 4), printed so the saving is seen. show() ..... THE ONE STEP A ROUND TAKES PER NOTE (Sam's Y, 15 Nov; chats 29/31 spent a third of their steps on greps and sed ranges): the note's words -> the code itself, ~40 numbered lines: the best def whole (or its head plus every line holding the note's words), then the runners-up' heads, then FILE:LINE for the rest. Rebuilds a stale page first. Words also count inside a def's comments and names. shots() .... the film's shots and times (its SHOTS list), saved to story/FILM-shots.json beside the page (importing a big film takes ~20 s, so once per code change); shot names are also read from `shot ==`/`in` lines. --shot/--at code-finder change 1 (Sam's 1, 16 Nov; notes/proposals/code-finder.md): the notes table's shot and time go in apart from the note's words. Defs named for the shot and lines naming it in quotes score as a second count, so a shot the code does not know ("cast sheet") cannot push out a word hit; an unknown shot falls to the shot playing at --at, else the nearest name, said so. change 2 ... (Sam's yes, 16 Nov) module-level tables and constants are found like defs; any def or table whose one line holds 2+ of the note's words joins; tables whose keys name the note's thing are lifted (chin -> chin_long); the best line is shown before the head. --who (the notes table's who column) lifts a def or table named for them. Files are parsed once and kept until they change (the replay: 52 s -> 0.5 s). SAME ....... savings 2 (Sam's go, 27 Nov): Sam's everyday words bring the code's words with them (wrinkles -> age lines, crease; hover -> rest; overlap -> order, depth), a note's words only; page.py never searches itself. With --at, show prints a LOOK line: still.py cuts Sam's frame from the last render (savings 1). log ........ every show call writes one line to notes/logs/FILM-show.log; handover.py end flags a chat that changed the film's code today with no show call. film names . `protest-tiers` and `protest_tiers` both work (code files use _, story files use -). python3 source/page.py FILM show "note words" --shot SHOT --at SECONDS --who WHO [-n 40] (one look per note; shot, time and who from the notes table; any may be left out) python3 source/page.py FILM (writes story/FILM-page.md; prints its size against the code's) python3 source/page.py FILM find "the officer's arms clip the van" [-n 5] People (item 4, 14 Nov): the page carries each person's description from story/FILM-people.txt (people.lines), so `find` points a note on a person at their block. Places (item 5, chat 5d): one line per piece from story/FILM-places.txt (its line number, view, kind and name), so a note on a place finds its line. Moves (item 7, chat 7): one line per move from story/FILM-moves.txt (shot, who, the line), so a note on a move finds its line.
 - 50: HERE (data)
 - 51: ROOT (data)
 - 54: `names` (code name, story name): code files are protest_tiers*.py, story files protest-tiers-*.txt; either works.
 - 59: `own_files` The film's own files (source/FILM*.py): what the page opens with and what a tie goes to.
-- 65: `_film_mods` Every film's own modules (source/NAME*.py for each notes/NAME.md, as finderwarn.film_re): another film's code  ¦ is never part of this film's reach, even when a shared file imports it for a test or an old fix.
-- 78: `_imports` The source/ modules one file imports, at the top or inside a def (the kit imports lazily: `import people`).
-- 93: `files` R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the film's own files, then every ¦ shared file they reach by import, followed through (the drawing kit: views, body, limbs, people, solid_seat...; the checks), other films' own code left out. Own files first; the shared ones by name.
-- 119: `tokens` 
-- 123: `build` 
-- 163: `_codemap` codemap.py's lines, made here (one process for ~110 files): every top-level def and class with its line and ¦ first docstring line, and each UPPER-CASE table.
-- 183: `_group` Rows (line, text) as '### head' once, then '- line: rest' under it: the shared start of neighbouring lines is ¦ said once (find counts the head's words too). split(text) -> (head, rest).
-- 195: `_bare` A person's line without its numbers (sizes, colours, seeds): the words a note would name stay.
-- 202: SAME (data)
-- 213: BUILD_SAME (data)
-- 218: IRREG (data)
-- 222: `_stem` R16 chat 5: one form for a word's endings, so stepping/step/stepped, planted/plant, feet/foot meet. Applied ¦ the same to the note and the code (whole-project find only), so an odd stem on both sides still matches.
-- 239: `_stems` 
-- 243: `_build_words` A building question's words for the whole-project find: Sam's SAME, endings folded, then BUILD_SAME.
-- 255: HEAD_BOB (data)
-- 258: `_note_words` A note's words plus the code's words for the same things (SAME).
-- 264: `_words` 
-- 268: STOP (data)
-- 274: _BUILD_GROUPS (data)
-- 277: `page_path` 
-- 281: `shared_path` R12: the shared code's map, kept apart so a round that reads the page pays only for the film's own code.
-- 286: `stale` True when the page is missing or older than any film file or story list it is made from.
-- 296: TAIL (data)
-- 299: `_head` The part of a map line read at full weight: a file's first 600 characters, a def's first 240 (the cut before ¦ R16 chat 5); the rest is read too, at TAIL.
-- 310: `find` A note's words against the map: [(score, FILE:LINE, what)], best first. ¦ scope 'film' (show, a round of Sam's notes): the film's own files, the kit they import and its story lists, scored as before R16 (how many of the note's words a def's first doc line holds), so a round finds what it did. scope 'all' (R16, Sam 29 Nov: the lookup must reach 100% of the project): every file in source/; rarer words count more, a word in the def's or the file's name counts double, each file's whole MAP and each whole docstring are searched (past the old cut at half weight), word endings are folded (_stem) and building words widened (BUILD_SAME); outside the film's reach a hit counts 1 (the kit; 0.7 lost 2 of 27 building questions), 0.5 (other films), 0.4 (tests).
-- 383: _CACHE (data)
-- 386: `_parsed` (lines, defs, blocks, line words) for a file, kept until it changes. blocks: the module-level statements outsi ¦ de any def (tables, constants, X['k'] = ...): {start: (end, name)} (code-finder change 2).
-- 406: `_defs` {start line: (end line, name)} for the file's top-level defs and classes (and methods inside classes); with ¦ show.deep (change 2) the module-level tables and constants too.
-- 414: SIZE (data)
-- 418: `_deep` Change 2: every def and table, scored by its best single line (the note's words met on one line: a comment ¦ naming the fix, a key like chin_long). A def or table joins the hits when one line holds 2+ of the note's words, or, when the note asks for more or less of something, a table's key holds one of its words. -> [(0, where, name)].
-- 438: `_line_score` The best single line's count of the note's words (change 2), and its line number.
-- 444: `shots` [(name, start, end)] from the film's SHOTS list, cached in story/FILM-shots.json until a code file is newer.
-- 472: `_shot_of` The code's shot names the notes table's shot text means: ([names], message or '').
-- 490: `_at` The notes table's time column ('49.45-53.6', '36.8', 'all', '-') -> one second or None.
-- 496: `_log` 
-- 514: GONE (data)
-- 517: `_layer_callers` [(FILE:LINE, name)] the defs in the film's reach that call a drawing named for one of the note's things ¦ (ear -> ears(...)), best first by the note's words in their body.
-- 559: `show` A note's words -> the code to read: [(header, [(line number, text)])], at most ~budget code lines in all. ¦ The best hit gets the lion's share: the whole def if it fits, else its first lines plus every line holding the note's words (one line either side). Runners-up get their first lines; the rest are listed as FILE:LINE. shot/at (the notes table's columns) add a second count: defs named for the shot, lines naming it in quotes.
-- 663: `main` 
+- 65: `label` How the page names a file: its bare name in source/, else its path from the project root (practice code in ¦ notes/learn: Vetoed lessons fix 11, the commonest hand search was practice code the finder could not reach).
+- 71: `path_of` A page name back to its file: a path from the root, a bare .py in source/, else a story list.
+- 77: `practice_files` Practice code (notes/learn/**/*.py): the film's own (a folder named for it: notes/learn/vetoed-props for vetoe ¦ d) when film is given, else every one.
+- 88: `_film_mods` Every film's own modules (source/NAME*.py for each notes/NAME.md, as finderwarn.film_re): another film's code  ¦ is never part of this film's reach, even when a shared file imports it for a test or an old fix.
+- 101: `_imports` The source/ modules one file imports, at the top or inside a def (the kit imports lazily: `import people`).
+- 116: `files` R12 (Sam, 26 Nov: "It should cover everything in the project that we use!!"): the film's own files, then every ¦ shared file they reach by import, followed through (the drawing kit: views, body, limbs, people, solid_seat...; the checks), other films' own code left out. Own files first; the shared ones by name.
+- 142: `tokens` 
+- 146: `build` 
+- 186: `_codemap` codemap.py's lines, made here (one process for ~110 files): every top-level def and class with its line and ¦ first docstring line, and each UPPER-CASE table.
+- 206: `_group` Rows (line, text) as '### head' once, then '- line: rest' under it: the shared start of neighbouring lines is ¦ said once (find counts the head's words too). split(text) -> (head, rest).
+- 218: `_bare` A person's line without its numbers (sizes, colours, seeds): the words a note would name stay.
+- 225: SAME (data)
+- 236: BUILD_SAME (data)
+- 241: IRREG (data)
+- 245: `_stem` R16 chat 5: one form for a word's endings, so stepping/step/stepped, planted/plant, feet/foot meet. Applied ¦ the same to the note and the code (whole-project find only), so an odd stem on both sides still matches.
+- 262: `_stems` 
+- 266: `_build_words` A building question's words for the whole-project find: Sam's SAME, endings folded, then BUILD_SAME.
+- 278: HEAD_BOB (data)
+- 281: `_note_words` A note's words plus the code's words for the same things (SAME).
+- 287: `_words` 
+- 291: STOP (data)
+- 297: _BUILD_GROUPS (data)
+- 300: `page_path` 
+- 304: `shared_path` R12: the shared code's map, kept apart so a round that reads the page pays only for the film's own code.
+- 309: `stale` True when the page is missing or older than any film file or story list it is made from.
+- 319: TAIL (data)
+- 322: `_head` The part of a map line read at full weight: a file's first 600 characters, a def's first 240 (the cut before ¦ R16 chat 5); the rest is read too, at TAIL.
+- 333: `find` A note's words against the map: [(score, FILE:LINE, what)], best first. ¦ scope 'film' (show, a round of Sam's notes): the film's own files, the kit they import and its story lists, scored as before R16 (how many of the note's words a def's first doc line holds), so a round finds what it did. scope 'all' (R16, Sam 29 Nov: the lookup must reach 100% of the project): every file in source/; rarer words count more, a word in the def's or the file's name counts double, each file's whole MAP and each whole docstring are searched (past the old cut at half weight), word endings are folded (_stem) and building words widened (BUILD_SAME); outside the film's reach a hit counts 1 (the kit; 0.7 lost 2 of 27 building questions), 0.5 (other films), 0.4 (tests).
+- 406: _CACHE (data)
+- 409: `_parsed` (lines, defs, blocks, line words) for a file, kept until it changes. blocks: the module-level statements outsi ¦ de any def (tables, constants, X['k'] = ...): {start: (end, name)} (code-finder change 2).
+- 429: `_defs` {start line: (end line, name)} for the file's top-level defs and classes (and methods inside classes); with ¦ show.deep (change 2) the module-level tables and constants too.
+- 437: SIZE (data)
+- 441: `_deep` Change 2: every def and table, scored by its best single line (the note's words met on one line: a comment ¦ naming the fix, a key like chin_long). A def or table joins the hits when one line holds 2+ of the note's words, or, when the note asks for more or less of something, a table's key holds one of its words. -> [(0, where, name)].
+- 461: `_line_score` The best single line's count of the note's words (change 2), and its line number.
+- 467: `shots` [(name, start, end)] from the film's SHOTS list, cached in story/FILM-shots.json until a code file is newer.
+- 495: `_shot_of` The code's shot names the notes table's shot text means: ([names], message or '').
+- 513: `_at` The notes table's time column ('49.45-53.6', '36.8', 'all', '-') -> one second or None.
+- 519: `_log` 
+- 537: GONE (data)
+- 540: `_layer_callers` [(FILE:LINE, name)] the defs in the film's reach that call a drawing named for one of the note's things ¦ (ear -> ears(...)), best first by the note's words in their body.
+- 582: `show` A note's words -> the code to read: [(header, [(line number, text)])], at most ~budget code lines in all. ¦ The best hit gets the lion's share: the whole def if it fits, else its first lines plus every line holding the note's words (one line either side). Runners-up get their first lines; the rest are listed as FILE:LINE. shot/at (the notes table's columns) add a second count: defs named for the shot, lines naming it in quotes.
+- 686: `main` 

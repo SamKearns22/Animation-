@@ -27,7 +27,7 @@ SAY = ("FINDER: this is a hand search of {film}'s code and this chat has not use
 # R16 (Sam, 29 Nov: hand searching should no longer be necessary): the finder now reaches every file in source/, so a
 # hand search of the shared kit or checks gets its own one line too (once a chat), pointing at the same one step
 SAY_KIT = ("FINDER: this is a hand search of the shared code and this chat has not used the code finder yet. It reaches "
-           "every file in source/ (kit, checks, other films, tests): python3 source/page.py FILM find \"what you "
+           "every file in source/ (kit, checks, other films, tests) and the practice code in notes/learn: python3 source/page.py FILM find \"what you "
            "need, in plain words\" (FILM: the film you work on, or any new name before a film has code) gives FILE:LINE "
            "best first; `show` instead of `find` prints the code itself. Then open only those lines.")
 
@@ -81,7 +81,7 @@ def decide(inp, state_dir=STATE):
     kind = stepcost.kind_of(name, tin, fr)
     where = ' '.join(str(tin.get(k, '')) for k in ('command', 'path', 'glob', 'pattern', 'file_path'))
     if not st['shown'] and not st.get('warned_kit') and kind == 'tool search' and (
-            re.search(r'source/\w*', where) or str(tin.get('path', '')).rstrip('/').endswith('source')):
+            re.search(r'source/\w*|notes/learn/', where) or str(tin.get('path', '')).rstrip('/').endswith('source')):
         st['warned_kit'] = True
         out = {'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': SAY_KIT}}
     elif not st['shown'] and not st['warned'] and kind == 'film-file search':
