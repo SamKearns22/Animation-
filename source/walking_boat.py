@@ -63,8 +63,9 @@ AMP = 2.6                     # each man's push at mid-step, times the gait's ow
 CROTCH = 40.0                 # the floor's top sits this far below the shortest man's hip joints (person units)
 ROW_GAP = 0.70                # m between the two rows (the near row 0.35 m in from the near tube)
 SPACING = 0.56                # m between men in a row; the far row sits half a place further forward
-HOLE = 0.23                   # m: each hole's half width along the boat: both thighs through the whole stride (0.15 m
-#                             let the thigh through the floor at the stride's ends: the check measured 0.22 needed)
+HOLE = 0.24  # m: each hole's half width along the boat: both thighs through the whole stride (0.15 m
+#                             let the thigh through the floor at the stride's ends: the check measured 0.22 needed; 0.24 since
+#                             18 Dec: the walk's foot now leaves the floor at rest, so the thigh swings a touch further back)
 SHIFT = 0.0                   # m: the crew sits this far back of the boat's middle (the bow sweeps up; the floor
 #                             ends before it, so the front man's legs come out of the floor, never under the tube)
 PHASES = (0.00, 0.41, 0.77, 0.18, 0.58, 0.93, 0.29, 0.66)   # each man's moment in his step: out of step
@@ -407,10 +408,14 @@ def faults(bt, t, dt=1.0 / 48):
             if d > (V.THIGH + V.SHIN) * 0.995:
                 out.append(f'{t:.2f}s man {i + 1}: {sd} leg stretched ({d:.0f} of {V.THIGH + V.SHIN})')
             if j['planted'][sd] and js2[i]['planted'][sd]:
-                slide = math.dist(feet[i][sd], feet2[i][sd])
+                # a planted foot rolls heel to toe (front-walk tool job, 18 Dec): its ankle rises by the roll's
+                # MV.sole_rise while the heel or toe stays on the floor; measure that floor point
+                f1 = (feet[i][sd][0], feet[i][sd][1] + MV.sole_rise(j.get('toe' + sd, 0.0)) * k)
+                f2 = (feet2[i][sd][0], feet2[i][sd][1] + MV.sole_rise(js2[i].get('toe' + sd, 0.0)) * bt.k[i])
+                slide = math.dist(f1, f2)
                 if slide > 0.6:
                     out.append(f'{t:.2f}s man {i + 1}: planted {sd} foot slides {slide:.1f} px')
-                if abs(feet[i][sd][1] - (bt.G - (928 - V.ANKLE_Y) * k)) > 0.6:
+                if abs(f1[1] - (bt.G - (928 - V.ANKLE_Y) * k)) > 0.6:
                     out.append(f'{t:.2f}s man {i + 1}: planted {sd} foot off the ground')
             # the thigh where it crosses the floor's lowest edge, in the boat's own frame: inside the hole
             hip = frames[i].W((j['hip' + sd][2], j['hip' + sd][1]))
