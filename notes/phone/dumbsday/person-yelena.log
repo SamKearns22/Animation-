@@ -20,7 +20,7 @@ Traceback (most recent call last):
     sp = _house(d)
   File "/home/user/Animation-/source/people.py", line 972, in _house
     sp = FH.person(h['name'], h.get('look', 'detail'), hair, outfit=out, **kw)
-  File "/home/user/Animation-/source/facehouse_c.py", line 1018, in person
+  File "/home/user/Animation-/source/facehouse_c.py", line 1025, in person
     pk = load(name, src, variant)
   File "/home/user/Animation-/source/facehouse.py", line 131, in load
     d = json.load(open(pick_file(name, src)))

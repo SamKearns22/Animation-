@@ -286,3 +286,9 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - Known, faint: hair lines bunch into a grey fold where the fringe sweeps round (side views); hair3d.faults still
   reports "lines inside the hair" from 45-180 degrees for her and for Steve's approved head alike (not new).
 - Board chat: SHOT_CAST / dumbsday_plan line-up 'beast' -> 'yelena' still theirs.
+- Provisional pick B written to references/faces/pugh/pick (picked_by says provisional) so the film loads; Sam's pick
+  replaces it (copy notes/faces-work/dumbsday/pugh-<X>.png there, 'picked' X, people file cut dd_yelena_<x>).
+- Handover end: 2 left, both the board chat's (the solid room and clipping checks cannot place doom, reed, steve,
+  thor: no pose or places camera yet).
+- The sheet's own grain reads 0 to the send check (each tile already carries the paper look; the white tiles
+  dilute it): same as the earlier head sheets.
