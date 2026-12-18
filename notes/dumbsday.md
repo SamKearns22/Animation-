@@ -7,8 +7,8 @@ The satire: the Avengers blame Doom for making everything look like shit; Doom i
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 74 (beat sheet, then acting notes), 11 (shot board before movement), 86 (learn first: capes, the coaster ride)
 - **Done (plan chat 1, 18 Dec):** brief checklist; trailer references found and filed (references/dumbsday/: 60-still 4K gallery of the final trailer via the tweet thread's syndication feed, 13 kept); reference sheet sent (animations/dumbsday-references.jpg); shot proposal, cast list, estimate; first questions sent.
-- **Next:** on Sam's Y to the beats: acting notes (rule 74) from the agreed beats, then the shot board (rule 11). Opened 18 Dec: a practice chat (capes and the coaster ride as grey clips, rule 86, Sam's Y), a likeness chat (photos and heads for the 11 heroes), and a separate Vetoed job (body check and side copy, Sam's Y to Q9).
-- **Needs Sam:** Y to the shot list and beat sheet (notes/dumbsday-beats.md), sent 18 Dec.
+- **Next:** build chat opened 18 Dec (Opus high), in parallel with the likeness and practice chats: copy satire_template to source/dumbsday.py, the battlefield and two cameras (PLAN, rule 1), costumes beside photos (rule 104), props (Mjolnir, shield: rule 100), then the shot board (rule 11). Acting list is below (rule 74). Opened 18 Dec: a practice chat (capes and the coaster ride as grey clips, rule 86, Sam's Y), a likeness chat (photos and heads for the 11 heroes), and a separate Vetoed job (body check and side copy, Sam's Y to Q9).
+- **Needs Sam:** nothing in this chat (beat sheet agreed 18 Dec; acting notes sent 18 Dec). The side chats ask their own.
 - **Read:** guides/job-packs.md Plan; guides/beat-sheet-template.md.
 - **Lost / Added:** Added: the battlefield drawn deliberately murky, the coaster bright and colourful (Q5).
 - **Open rule requests:** none.
@@ -149,3 +149,35 @@ Decisions made:
 (methods.py at the film's start: the proven way for each kind of thing this film has; plan every person, place and move with these; a NO PROVEN WAY line is practised first or said to Sam plainly)
 - One person touching another, or a hand on a thing (brief: "hug"): the touching tool on the other person's own drawing (or the thing's), never pasted by a film's own code; a touch it can't do yet is said to Sam plainly. Tool: touching.py (Placed, spot, reach, check); figure.HAND grip. Not: a hand floating on Barlow's chest (Huang-derful 27). Proof: rule 98; kittests touching_lands_on_things, touching_lands_or_refuses.
 - Staging Sam gave a reference for (brief: "reference"): stage from Sam's reference first, then fit the shot (Fix the drawing, never the shot). Tool: the plan's staging notes. Not: two-shot staging that ignored his reference (DWP'd).
+
+## The acting list (rule 74; written from the agreed beat sheet, 18 Dec; feelings and gestures from the passed set, NEW where not)
+Cameras: L = the line-up (wide, all 11 heroes, robots behind); D = Doom (wide: floating, robots behind; or closer);
+singles (close, chest up) for Thor, Cyclops, Reed, Sam Wilson. In the wide line-up the faces are small: "clear" faces
+only (acting-set rule), the body carries it. Doom's face is a mask: no face acting; his body carries everything
+(exception row to add: acting.face_faults, Doom). Heroes look at Doom (above the lens, camera left in L); Doom looks
+down at the heroes. Silent heroes in L (Sam's Q4 Y): each keeps one small habit and glances at whoever speaks:
+Gambit's staff glows and pulses; Nightcrawler's tail flicks; Mystique shifts her weight; Beast flexes his fingers;
+Shang-Chi's wrist rings glow; Thor's lightning crackles in his hand; Sam Wilson's shield arm settles; Reed folds and
+unfolds his arms; Cyclops still; Steve grips the hammer.
+
+| line | who | shot and why | face | body | lands on |
+|---|---|---|---|---|---|
+| 1 "Hey, Doomsday. We're here to stop you..." | Steve | L (shot 1): the poster line-up is the setup | proud (clear), grin as in the still, eyes on Doom | point (with the hammer, toward Doom), then shrug slight | "stop you" (point); "for some reason" (shrug) |
+| 1 (listening) | the other 10 | L (shot 1) | proud (clear) | poster poses, habits; heads turn to Steve on "Hey" then back to Doom | "Hey" (glance) |
+| 2 "Um. That wasn't me. I didn't do that." | Doom | D wide (shot 2): the grand pose deflating is the joke | mask (none) | starts arms out as the still; NEW gesture: arms drop from the pose; then palms up; floats, slow bob | "Um" (arms drop); "didn't do that" (palms up) |
+| 3 "Don't lie to us. We know..." | Thor | single (shot 3): his serious face is the joke | furious slight → irritated, eyes on Doom | point (jabbing finger); lightning flare in the other hand (effect) | "lie" (point); "turd" (flare) |
+| 4 "Everything looks flat and cheap and muddy." | Cyclops | single (shot 4): the muddy background behind him | irritated slight (mouth sour), visor hides eyes: brows and mouth carry it | NEW gesture: touches his visor; head shake (small) | "everything" (visor); "muddy" (shake) |
+| 5 "Only a villain would turn millions..." | Reed | single (shot 5) | smug slight, eyes on Doom | palms up (one hand opening wider), then point | "millions and millions" (open); "cutscene" (point) |
+| 6 "I literally don't know what to tell you..." | Doom | D closer (shot 6): the mask saying something reasonable | mask (none) | palms up (both, elbows low); hand to chest | "don't know" (palms); "nothing to do with it" (chest) |
+| 7 "Then... then why are you here? Why are we here?" | Sam Wilson | single (shot 7): it dawns on him | hopeful slight → sad slight, eyes on Doom then to his left and right | NEW gesture: the shield arm lowers a little; head turns left then right | "why are you here" (shield); "why are we here" (look round) |
+| 8 "The script is terrible! I honestly couldn't tell you!" | Doom | D wide (shot 8) | mask (none) | shrug big (both arms up, palms open); NEW gesture: arms drop and slap his sides | "terrible" (arms up); "tell you" (slap) |
+| 8 (behind) | two Sentinels | D wide (shot 8) | none | NEW: shoulders sag, heads tip down | "terrible" |
+| 9 "The script is really bad, guys." | Thor | L (shot 9): the whole team melting | defeated (clear) | slump (slight); lightning dies down | "really bad" |
+| 9 (listening) | the other 10 | L (shot 9) | defeated / sheepish (clear) | nod (slow), poster poses loosening | "bad" |
+| 10 "Literally so bad." | Reed | L (shot 9) | sheepish (clear) | nod | "so bad" |
+| 11 "Fuck this. Let's go on a rollercoaster." | Doom | D close (shot 10) | mask (none) | NEW gesture: a wave-off hand; then palms up big (arms open, inviting) | "Fuck this" (wave); "rollercoaster" (arms open) |
+| 12 (screams) | Doom, Steve front row; the rest behind | coaster (shot 11): the bright cut is the joke | all: proud big / startled big mouths open, screaming with joy (Doom: mask) | arms up (Doom, Steve, others varied); jolted by bumps; hair and capes blown back (practice chat) | the drop |
+
+Acting notes sent to Sam: 18 Dec 2026
+NEW gestures (not in the passed set; built by numbers, rule 102, and shown in clips first): arms drop from a pose,
+touching a visor, shield arm lowering, slapping the sides, a wave-off hand, Sentinels sagging.
