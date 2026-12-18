@@ -20,15 +20,20 @@ Every person, set, prop, pose and move in the brief gets a row: KNOWN (its kit-c
 "Passed the critique" row: almost free) or NEW (priced; drawn alone and critiqued before the cast sheet, rule 89).
 A prop's cell starts "NEW prop" or "KNOWN prop", one prop per row (Sam's Y, 18 Dec); once built, a NEW prop's cell
 names every function that draws it: "NEW prop, drawn in MODULE.function, ..." (rule 100: its sheet beside a photo).
+EVERY prop the film draws gets a row, reused ones too (Sam's Y, 18 Dec, Vetoed note 10: the reused pistol drawn 1.8x),
+and its "real size; drawn at" cell: the real-size kind (source/sizes.py SIZES; look it up and add it if missing) and the
+size it is drawn at, as the code setting that sizes it (MODULE.NAME['key']) or "1x"; "-" on rows that are not props.
+Another size than life needs Sam's own words in the cell (Sam: "..."); a KNOWN prop at another size gets the sheet and
+look of a new one (propsheet.py status FILM).
 
 First line: how much of the total is unmeasured. Each cost is the nearest measured past cost in `notes/ledger/`
 (name the film and row), or 'unmeasured'; no padding, no multipliers. Each row names its stage (cast, sets, board, moves,
 animatic1, round, final; board: the shot board of rule 11, ended by `rough.py sent FILM OUT.jpg --delivered --board`; one 'round' row per notes round, priced from past films' real rounds); the stage totals go
 into `ledger.py estimate FILM PCT --stages "cast 2, sets 2.5, ..."` and each stage's end runs `ledger.py stage FILM NAME`.
 
-| thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
-|---|---|---|---|---|---|---|
-|   |   |   |   |   |   |   |
+| thing, build or risky move | KNOWN (where) or NEW | real size; drawn at (props) | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
+|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |
 
 ## The world (rule 1): the film's `PLAN` in metres (`python3 source/plan.py FILM sketch OUT.jpg`); places
 benchmarked against references in `BENCHMARK` (rule 3, `python3 source/benchmark.py FILM OUT.jpg`)

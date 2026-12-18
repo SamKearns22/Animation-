@@ -1,0 +1,57 @@
+# Dumbsday's people (18 Dec, likeness chat): the ten heroes' heads from the face tool (references/faces/NAME, Sam picks
+# A, B or C on animations/dumbsday-heads.jpg; the pick goes in references/faces/NAME/pick). Heads only here: costumes,
+# props, poses and moves belong to the build chat (notes/dumbsday.md). Doctor Doom wears a mask: no likeness, built
+# from the trailer stills. Heights are the actors' own.
+# What the face tool can and cannot do for the costumed and blue heroes (also in the notes):
+#   - for Cyclops, the face is drawn and checked bare; the visor is a costume piece drawn over the eyes (build chat). With
+#            the eyes hidden the likeness rests on hair, jaw, nose and mouth.
+#   - for Mystique and Nightcrawler, the face shape is the actor's; blue skin is the `skin:` line. NOT in any tool yet:
+#            Mystique's raised scales, Nightcrawler's face markings, pointed ears, yellow eyes without pupils.
+#   - for Beast, NOT possible with the face tool: Grammer's face under a blue fur prosthetic is a different shape. The
+#            tool gives his eyes, nose and mouth; the furry head, big brow and mane need a new way of drawing (fur).
+
+# steve: Steve Rogers (Chris Evans). Film look (trailer stills 55, 56): wavy hair to about the shoulders, full beard.
+# The face tool read his premiere hair as 'bob'; the film needs 'long'. Long hair is proven front on only (flat piece,
+# rule 97 guard); turns need the solid long cut practised first (guides/methods.md).
+head: house evans, hair long, look detail
+beard: short 92 64 44
+body: 1.83 m, man
+
+# thor: Thor (Chris Hemsworth): short swept hair, short full beard (trailer still 02).
+head: house hemsworth, hair swept, look detail
+body: 1.90 m, man
+
+# cyclops: Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).
+head: house marsden, hair swept, look detail
+body: 1.78 m, man
+
+# reed: Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still 15).
+head: house pascal, hair back, look detail
+body: 1.73 m, man
+
+# samwilson: Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still 35).
+head: house mackie, hair swept, look detail
+body: 1.78 m, man
+
+# gambit: Gambit (Channing Tatum): line-up only, front on, silent.
+head: house tatum, hair swept, look detail
+body: 1.85 m, man
+
+# shangchi: Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.
+head: house simu-liu, hair swept, look detail
+body: 1.80 m, man
+
+# mystique: Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.
+head: house romijn, hair back, look detail
+skin: 62 92 158 | hair colour: 172 44 30
+body: 1.80 m, woman
+
+# nightcrawler: Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.
+head: house cumming, hair swept, look detail
+skin: 44 54 112 | hair colour: 26 26 52
+body: 1.73 m, man
+
+# beast: Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.
+head: house grammer, hair swept, look detail
+skin: 64 84 150 | hair colour: 52 66 128
+body: 1.83 m, man

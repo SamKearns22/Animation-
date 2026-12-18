@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 import sets                                                                           # noqa: E402
 B = sets.B           # the same burnham module the set's pen draws with (its SS is the one that counts)
 from ed import INK                                                                    # noqa: E402
-from sets import Cam, Face, obox, cylinder, draw_parts, dk, lt, _add, _sub            # noqa: E402,F401
+from sets import Cam, Face, obox, cylinder, draw_parts, dk, lt, _add, _sub, _hull            # noqa: E402,F401
 
 # ------------------------------------------------------------------------------------------------ sizes (metres)
 SPEC = dict(
@@ -51,9 +51,9 @@ SPEC = dict(
     seat_h=0.44, seat_d=0.52, back_h=0.92,
     bench_s=-7.6, bench_n=8.6,     # the rows run from the Bar end to the Speaker's end
     gangway_z=-2.6, gangway_w=0.9, # the gangway: a cross aisle through every row
-    table_w=2.62, table_l=5.5, table_h=0.80,
-    clerk_l=1.4, clerk_h=0.45,   # the clerks' raised end of the table (its north part) and how far it rises
-    box_z=1.25, box_l=0.80, box_w=0.42, box_h=0.30,
+    table_w=2.655, table_l=4.56, table_h=0.80,   # table, boxes and clerks' desk: solve_room, cameras 1, 2, 8, 9
+    clerk_l=1.94, clerk_h=0.56,   # the clerks' raised end of the table (its north part) and how far it rises
+    box_z=0.705, box_l=0.96, box_w=0.48, box_h=0.30,   # box_w from cameras 1 and 9 (face 1.85x its height)
     chair_z=7.4,          # the Speaker's chair (front of its seat)
     bar_z=-7.4,           # the Bar of the House: a white line across the floor
     gal_y=4.6, gal_d=1.7, # the galleries: their front's underside height, how far they stand out from the wall
@@ -67,7 +67,7 @@ OAK, OAK_D, OAK_L = (128, 84, 46), (98, 62, 32), (156, 108, 64)
 PANEL, PANEL_D = (120, 82, 48), (92, 62, 34)
 TABLE_TOP = (70, 92, 80)
 BRASS, BRASS_D = (212, 170, 70), (160, 120, 40)
-GOLD, GOLD_D = (226, 186, 72), (176, 132, 40)
+GOLD, GOLD_D = (222, 180, 92), (170, 128, 52)   # gilt as the stills show it (buff, not lemon)
 BOOK_R, BOOK_G = (150, 40, 36), (200, 164, 80)
 WHITE = (240, 238, 230)
 SHADOW = (56, 40, 26)
@@ -94,13 +94,15 @@ def _segments():
     return [(S['bench_s'], g0), (g1, S['bench_n'])]
 
 
-def bench_rows():
-    """Five stepped rows each side. Each row: a platform (its riser faces the floor), a green leather seat, a green
+def bench_rows(only=None):
+    """Five stepped rows each side (only: a set of (side, row) to build just those). Each row: a platform (its riser faces the floor), a green leather seat, a green
     buttoned back topped with an oak rail; oak end panels at the gangway and the ends. Returns parts."""
     S = SPEC
     parts = []
     for s in (-1, 1):
         for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
             xf = S['bench_x'] + k * S['row_d']           # this row's front (distance from the centre line)
             xb = xf + S['row_d']
             yp = S['step0'] + k * S['rise']               # its platform's top
@@ -121,14 +123,17 @@ def bench_rows():
                 # the oak rail along the back's top (the carved rail seen behind every front-bencher)
                 parts.append(box(s * (xb0 - 0.02), s * (xb0 + 0.16), yp + S['back_h'], yp + S['back_h'] + 0.09,
                                  z0, z1, {'all': OAK, 'top': OAK_L}, lw=1.8))
-                # oak end panels at both ends of the segment, with a small carved top
+                # oak ends at both ends of the segment: a low arm at seat-arm height (the post behind it carries
+                # the carved crown: bench_end_posts)
                 for ze in (z0, z1):
                     t = 0.05 if ze == z1 else -0.05
-                    parts.append(box(s * xf, s * (xb0 + 0.16), yp, yp + S['back_h'] + 0.16, ze - t, ze,
+                    parts.append(box(s * xf, s * (xb0 + 0.10), yp, ys + 0.20, ze - t, ze,
                                      {'all': OAK, 'top': OAK_L}, lw=1.8))
         # the gangway steps: the cut through the rows, stepping up to the wall
         g0, g1 = S['gangway_z'] - S['gangway_w'] / 2, S['gangway_z'] + S['gangway_w'] / 2
         for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
             xf = S['bench_x'] + k * S['row_d']
             yp = S['step0'] + k * S['rise']
             parts.append(box(s * xf, s * min(xf + S['row_d'], S['wall_x']), 0.0, yp, g0, g1,
@@ -164,11 +169,16 @@ def table_parts():
                 cam.poly(p, [(face_x, y0 + 0.12, a), (face_x, y0 + 0.12, b), (face_x, y1 - 0.12, b),
                              (face_x, y1 - 0.12, a)], OAK_D, INK, 1.0)
         return ex
-    # the body: oak, carved panels on its long sides
-    parts.append(box(-W / 2 + 0.12, W / 2 - 0.12, 0.0, H - 0.06, 0.12, L - S['clerk_l'],
-                     {'all': OAK, 'top': OAK_L},
-                     extras={'left': carved(-W / 2 + 0.12, 0.12, L - S['clerk_l'], 0.0, H - 0.06, -1),
-                             'right': carved(W / 2 - 0.12, 0.12, L - S['clerk_l'], 0.0, H - 0.06, 1)}))
+    # the body: oak, gothic tracery grilles on its long sides and its door end (cameras 2, 6, 8)
+    zb0, zb1 = 0.12, L - S['clerk_l']
+    xb = W / 2 - 0.12
+    nb = max(2, int(round((zb1 - zb0) / 0.75)))
+    parts.append(box(-xb, xb, 0.0, H - 0.06, zb0, zb1, {'all': OAK, 'top': OAK_L},
+                     extras={'left': _tracery('x', -xb - 0.005, zb0 + 0.08, zb1 - 0.08, 0.10, H - 0.14, nb),
+                             'right': _tracery('x', xb + 0.005, zb0 + 0.08, zb1 - 0.08, 0.10, H - 0.14, nb),
+                             'back': _tracery('z', zb0 - 0.005, -xb + 0.08, xb - 0.08, 0.10, H - 0.14, 3)}))
+    # a plinth round its foot
+    parts.append(box(-xb - 0.03, xb + 0.03, 0.0, 0.07, zb0 - 0.03, zb1, {'all': OAK_D}, lw=1.4))
     # the top: an oak frame with the green top, overhanging the body
     parts.append(box(-W / 2, W / 2, H - 0.06, H, 0.0, L - S['clerk_l'], {'all': OAK_D, 'top': TABLE_TOP}, lw=2.2))
     # the central spine on the top, where the books and papers stand
@@ -188,19 +198,25 @@ def table_parts():
         for zz in (z0 + 0.04, z1 - 0.10):        # brass corner bands
             parts.append(box(cx - S['box_w'] / 2 - 0.01, cx + S['box_w'] / 2 + 0.01, H, H + S['box_h'] + 0.01,
                              zz, zz + 0.06, {'all': BRASS, 'top': BRASS}, lw=1.2))
-        # the leaning stand: a sloped board on the box
-        xa, xb = cx + s * 0.16, cx - s * 0.12
-        parts.append(quad([(xa, H + S['box_h'] + 0.02, z0 + 0.1), (xa, H + S['box_h'] + 0.02, z1 - 0.1),
-                           (xb, H + S['box_h'] + 0.22, z1 - 0.1), (xb, H + S['box_h'] + 0.22, z0 + 0.1)],
-                          OAK_L, lw=1.6))
-        # the microphone: a thin stalk on the speaker's side of the box
-        mx = s * (W / 2 + 0.02)
-        parts.append(quad([(mx, H, S['box_z'] - 0.01), (mx, H + 0.55, S['box_z'] - 0.01),
-                           (mx, H + 0.55, S['box_z'] + 0.01), (mx, H, S['box_z'] + 0.01)], (30, 30, 32), lw=1.6))
-    # the books: red and gold bound volumes in two stacks on the spine, near the boxes
-    for zc in (0.65, 1.9):
-        parts.append(box(-0.24, 0.24, H + 0.10, H + 0.30, zc - 0.25, zc + 0.25,
-                         {'all': BOOK_R, 'top': BOOK_G, 'front': BOOK_G, 'back': BOOK_G}, lw=1.6))
+        # the leaning stand: a small sloped reading board on the box's top, towards the speaker's side
+        xa, xb = cx + s * 0.14, cx - s * 0.06
+        zc = S['box_z']
+        top = H + S['box_h']
+        parts.append(quad([(xa, top + 0.01, zc - 0.17), (xa, top + 0.01, zc + 0.17),
+                           (xb, top + 0.09, zc + 0.17), (xb, top + 0.09, zc - 0.17)], OAK_L, lw=1.4))
+        # a brass rim round the box's top
+        parts.append(box(cx - S['box_w'] / 2 - 0.012, cx + S['box_w'] / 2 + 0.012, H + S['box_h'] - 0.035,
+                         H + S['box_h'] + 0.005, z0 - 0.012, z1 + 0.012, {'all': BRASS, 'top': OAK_L}, lw=1.2))
+        # the microphone: a small black base on the table, a slim stalk, a head leaning towards the speaker
+        mx, mz = s * (W / 2 - 0.06), z0 - 0.10
+        parts.append(box(mx - 0.04, mx + 0.04, H, H + 0.02, mz - 0.04, mz + 0.04, {'all': (30, 30, 32)}, lw=1.0))
+        parts.append(quad([(mx - 0.006, H, mz), (mx + 0.006, H, mz), (mx + 0.006, H + 0.36, mz),
+                           (mx - 0.006, H + 0.36, mz)], (30, 30, 32), lw=1.0))
+        parts.append(box(mx + s * 0.01 - 0.012, mx + s * 0.06 + 0.012, H + 0.345, H + 0.375, mz - 0.012, mz + 0.012,
+                         {'all': (24, 24, 26), 'top': (60, 60, 64)}, lw=1.0))
+    # the books: long rows of red and gold bound volumes standing on the spine (the stills show two rows running
+    # most of the table's length), and order papers by each box
+    parts += table_dressing()
     # the Mace: a gold staff on brackets across the table's south end, its crown to the east
     parts += mace_parts()
     # glasses and a jug of water by each box
@@ -209,18 +225,52 @@ def table_parts():
     return parts
 
 
+def rod(x0, x1, y, z, r, col, lw=1.2):
+    """A round rod lying west-east (the Mace's staff and knops): the outline of its two end rings, filled, with a
+    light line along its top."""
+    n = 10
+    ring = lambda x: [(x, y + r * math.sin(t), z + r * math.cos(t)) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    r0, r1 = ring(x0), ring(x1)
+
+    def side(img, cam, p):
+        hull = _hull([cam.project(v)[0] for v in r0 + r1])
+        if len(hull) >= 3:
+            p.poly(hull, col, INK, lw)
+            cam.line(p, [(x0, y + r * 0.6, z - r * 0.3), (x1, y + r * 0.6, z - r * 0.3)], lt(col, 1.18), max(1.0, lw))
+    f = Face([r0[0], r0[n // 2], r1[n // 3]], None, None, None, 0, None)
+    f.draw = side
+    f.radius = r
+    return [[f]]           # one part of one face
+
+
 def mace_parts():
+    """The Mace on its brackets at the table's door end, its crown to the WEST (towards the government benches, the
+    Speaker's right; cameras 1, 6, 8 and 9 all show it so): a gilt staff with knops, a bowl-shaped head, and the crown
+    at the very end with an orb."""
     S = SPEC
     y = S['table_h'] + 0.16
     z = 0.16
     parts = []
-    for bx in (-0.5, 0.5):                        # the two brass brackets
-        parts.append(box(bx - 0.03, bx + 0.03, S['table_h'], y, z - 0.05, z + 0.05, {'all': BRASS_D}, lw=1.2))
-    # the staff: a slim box, gold, west to east
-    parts.append(box(-0.75, 0.55, y - 0.025, y + 0.025, z - 0.025, z + 0.025, {'all': GOLD, 'top': lt(GOLD, 1.1)}, lw=1.4))
-    # the head: a crowned bulb at the east end
-    parts.append(cylinder((0.55, y - 0.07, z), 0.09, 0.14, {'side': GOLD, 'top': GOLD_D}, n=12, lw=1.6))
-    parts.append(box(0.50, 0.60, y + 0.07, y + 0.15, z - 0.04, z + 0.04, {'all': GOLD_D, 'top': GOLD}, lw=1.2))
+    for bx in (-0.3, 0.45):                       # the two brass brackets: forked cradles the staff rests in
+        for dz in (-0.045, 0.045):
+            parts.append(box(bx - 0.02, bx + 0.02, S['table_h'], y + 0.02, z + dz - 0.012, z + dz + 0.012,
+                             {'all': BRASS_D, 'top': BRASS}, lw=1.0))
+        parts.append(box(bx - 0.03, bx + 0.03, S['table_h'], S['table_h'] + 0.03, z - 0.07, z + 0.07, {'all': BRASS_D}, lw=1.0))
+    parts += rod(-0.40, 0.74, y, z, 0.032, GOLD)                       # the staff
+    for kx in (-0.25, -0.08, 0.08, 0.24, 0.40, 0.56):                  # knops all along it
+        parts += rod(kx - 0.025, kx + 0.025, y, z, 0.048, GOLD_D)
+    parts += rod(0.72, 0.78, y, z, 0.036, GOLD_D)                       # the foot
+    parts += rod(-0.44, -0.40, y, z, 0.05, GOLD_D)                      # the collar under the head
+    parts += rod(-0.50, -0.44, y, z, 0.07, GOLD_D)                      # the bowl's foot
+    parts += rod(-0.64, -0.50, y, z, 0.10, GOLD)                        # the head's bowl
+    parts += rod(-0.66, -0.64, y, z, 0.105, GOLD_D)                     # its rim
+    for k in range(6):                                                  # the crown: arches rising from the rim
+        a = k * math.pi / 3
+        for xa, xb, rr in ((-0.69, -0.66, 0.088), (-0.72, -0.69, 0.078), (-0.75, -0.72, 0.058), (-0.77, -0.75, 0.034)):
+            parts += rod(xa, xb, y + rr * math.sin(a), z + rr * math.cos(a), 0.013, GOLD)   # curving in to the orb
+    parts += rod(-0.80, -0.76, y, z, 0.04, GOLD)                        # the orb where the arches meet
+    parts += rod(-0.86, -0.80, y, z, 0.012, GOLD_D)                     # and its cross
+    parts.append(box(-0.85, -0.83, y - 0.035, y + 0.035, z - 0.008, z + 0.008, {'all': GOLD_D}, lw=1.0))
     return parts
 
 
@@ -265,6 +315,214 @@ def _arches_x(x, z0, z1, y0, y1, w, col):
     return ex
 
 
+
+# ------------------------------------------------------------------------------------------------ carving and dressing
+def _P3(axis, c, u, y):
+    """A point on a flat face: axis 'x' is a face standing at x = c (u runs along z); 'z' at z = c (u along x)."""
+    return (c, y, u) if axis == 'x' else (u, y, c)
+
+
+def _tracery(axis, c, u0, u1, y0, y1, n, fill=None, lw=1.0):
+    """Gothic tracery carved on a flat face: n bays, each a dark recess under an equilateral pointed arch, split by
+    a mullion and topped by a round eye (the grilles on the Table, the canopy and the panelling)."""
+    fill = fill or dk(OAK, 0.58)
+    cut = dk(OAK, 0.42)
+
+    def ex(img, cam, p):
+        w = (u1 - u0) / n
+        for i in range(n):
+            a, b = u0 + i * w + w * 0.10, u0 + (i + 1) * w - w * 0.10
+            m, d = (a + b) / 2, b - a
+            spring = max(y0 + 0.2 * (y1 - y0), y1 - 0.866 * d)
+            rise = y1 - spring
+            pts = [_P3(axis, c, a, y0), _P3(axis, c, b, y0), _P3(axis, c, b, spring)]
+            for t in np.linspace(0, 1, 6)[1:]:                    # right half, centred on the left springer
+                ang = t * math.pi / 3
+                pts.append(_P3(axis, c, a + d * math.cos(ang), spring + rise / 0.866 * math.sin(ang)))
+            for t in np.linspace(0, 1, 6)[1:]:                    # left half, centred on the right springer
+                ang = math.pi * 2 / 3 + t * math.pi / 3
+                pts.append(_P3(axis, c, b + d * math.cos(ang), spring + rise / 0.866 * math.sin(ang)))
+            cam.poly(p, pts, fill, INK, lw)
+            for la, lb in ((a + d * 0.08, m - d * 0.04), (m + d * 0.04, b - d * 0.08)):   # two lancets under it
+                ld, ls = lb - la, spring + rise * 0.05
+                lp = [_P3(axis, c, la, y0 + (y1 - y0) * 0.06), _P3(axis, c, lb, y0 + (y1 - y0) * 0.06), _P3(axis, c, lb, ls)]
+                lp.append(_P3(axis, c, (la + lb) / 2, ls + 0.8 * ld))
+                lp.append(_P3(axis, c, la, ls))
+                cam.poly(p, lp, cut, INK, lw * 0.8)
+            r, cy = d * 0.18, spring + rise * 0.48
+            ring = [_P3(axis, c, m + r * math.cos(k * math.pi / 5), cy + r * math.sin(k * math.pi / 5)) for k in range(10)]
+            cam.poly(p, ring, cut, INK, lw * 0.8)
+    return ex
+
+
+def _slats(axis, c, u0, u1, y0, y1, gap, col):
+    """An open balustrade: thin upright slats every `gap` (the gallery fronts' top band)."""
+    def ex(img, cam, p):
+        for u in np.arange(u0 + gap / 2, u1, gap):
+            cam.line(p, [_P3(axis, c, u, y0), _P3(axis, c, u, y1)], col, 1.2)
+        cam.line(p, [_P3(axis, c, u0, y0), _P3(axis, c, u1, y0)], col, 1.4)
+    return ex
+
+
+def _both(*fs):
+    def ex(img, cam, p):
+        for f in fs:
+            f(img, cam, p)
+    return ex
+
+
+def finial(x, y, z, k=1.0):
+    """A carved oak crown on a post top (the bench ends in camera 1): a collar, a bulb and four points."""
+    parts = [box(x - 0.07 * k, x + 0.07 * k, y, y + 0.04 * k, z - 0.07 * k, z + 0.07 * k, {'all': OAK_D, 'top': OAK}, lw=1.2),
+             cylinder((x, y + 0.04 * k, z), 0.055 * k, 0.07 * k, {'side': OAK, 'top': OAK_L}, n=8, lw=1.2)]
+    yt = y + 0.11 * k
+    for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        bx, bz = x + dx * 0.045 * k, z + dz * 0.045 * k
+        parts.append(quad([(bx - 0.02 * k * (dz != 0) - 0.0, yt, bz - 0.02 * k * (dx != 0)),
+                           (bx + 0.02 * k * (dz != 0), yt, bz + 0.02 * k * (dx != 0)),
+                           (bx, yt + 0.06 * k, bz)], OAK_L, None, lw=1.0))
+    return parts
+
+
+def bench_end_posts(only=None):
+    """At each end of every bench segment, the oak end post rises above the back rail and carries a carved crown."""
+    S = SPEC
+    parts = []
+    for s in (-1, 1):
+        for k in range(5):
+            if only is not None and (s, k) not in only:
+                continue
+            xf = S['bench_x'] + k * S['row_d']
+            yp = S['step0'] + k * S['rise']
+            xp = xf + 0.04 + S['seat_d'] + 0.07
+            ytop = yp + S['back_h'] + 0.30
+            for z0, z1 in _segments():
+                for ze, t in ((z0, 1), (z1, -1)):
+                    zc = ze + t * 0.05
+                    parts.append(box(s * xp - 0.05, s * xp + 0.05, yp, ytop, zc - 0.05, zc + 0.05,
+                                     {'all': OAK, 'top': OAK_L}, lw=1.4))
+                    parts += finial(s * xp, ytop, zc)
+    return parts
+
+
+def table_dressing():
+    S = SPEC
+    W, L, H = S['table_w'], S['table_l'], S['table_h']
+    zb1 = L - S['clerk_l']
+    parts = []
+    y0 = H + 0.10
+    for x0, x1 in ((-0.27, -0.02), (0.02, 0.27)):               # two long rows of bound volumes, spines out
+        z = 1.25
+        while z < zb1 - 0.35:
+            w = 0.055
+            col = BOOK_R if int(z * 100) % 3 else BOOK_G
+            parts.append(box(x0, x1, y0, y0 + 0.26, z, z + w, {'all': BOOK_G, 'left': col, 'right': col, 'top': lt(BOOK_G, 1.05)},
+                             lw=0.8))
+            z += w
+    for s in (-1, 1):                                            # papers by each box: a white sheaf, a red folder
+        cx = s * (W / 2 - 0.34)
+        z1 = S['box_z'] + S['box_l'] / 2
+        parts.append(quad([(cx - 0.18, H + 0.002, z1 + 0.10), (cx + 0.18, H + 0.002, z1 + 0.10),
+                           (cx + 0.18, H + 0.002, z1 + 0.40), (cx - 0.18, H + 0.002, z1 + 0.40)], WHITE, (0, 1, 0), lw=1.0))
+        parts.append(quad([(cx - 0.12, H + 0.004, z1 + 0.5), (cx + 0.14, H + 0.004, z1 + 0.5),
+                           (cx + 0.14, H + 0.004, z1 + 0.82), (cx - 0.12, H + 0.004, z1 + 0.82)], BOOK_R, (0, 1, 0), lw=1.0))
+    return parts
+
+
+def bench_papers():
+    """Order papers left on the benches: a few white sheets on the seats and on the back rails (fixed, not random)."""
+    S = SPEC
+    parts = []
+    spots = [(-1, 0, -5.5), (-1, 0, 3.2), (-1, 1, 1.0), (-1, 2, -4.0), (-1, 3, 5.1), (1, 0, -1.2), (1, 0, 4.4),
+             (1, 1, -6.0), (1, 2, 2.3), (1, 3, -3.4), (1, 4, 6.2), (-1, 4, -0.8), (-1, 0, -1.4), (-1, 1, 6.0),
+             (-1, 2, 4.4), (-1, 3, -6.2), (1, 0, 1.6), (1, 1, 3.0), (1, 2, -5.0), (1, 3, 0.4), (1, 4, -1.9),
+             (-1, 0, 6.8), (1, 0, -6.6), (-1, 2, -2.0)]
+    for s, k, z in spots:
+        xf = S['bench_x'] + k * S['row_d'] + 0.12
+        y = S['step0'] + k * S['rise'] + S['seat_h'] + 0.004
+        parts.append(quad([(s * xf, y, z), (s * (xf + 0.21), y, z + 0.03), (s * (xf + 0.20), y, z + 0.33),
+                           (s * xf, y, z + 0.30)], WHITE, (0, 1, 0), lw=1.0))
+    return parts
+
+
+def canopy_parts(z):
+    """The Speaker's canopy: two carved posts with pinnacles, a deep hood with tracery on the face the room sees, a
+    pierced cresting, and the royal arms in gold above it all (camera 2 looks straight at it)."""
+    parts = []
+    zf = z - 0.25                                           # the hood's face, towards the room (south)
+    for s in (-1, 1):
+        # the canopy's sides: solid carved oak screens from the dais up to the hood, either side of the chair
+        x0, x1 = sorted((s * 0.62, s * 0.78))
+        parts.append(box(x0, x1, 0.30, 2.9, zf + 0.05, z + 0.80, {'all': OAK_D, 'back': OAK, 'top': OAK},
+                         extras={('left' if s > 0 else 'right'): _tracery('x', s * 0.615, zf + 0.10, z + 0.75, 0.5, 2.8, 2, lw=0.8),
+                                 ('right' if s > 0 else 'left'): _tracery('x', s * 0.785, zf + 0.10, z + 0.75, 0.5, 2.8, 2, lw=0.8)}))
+        # and the front post of each screen, carved, rising into a pinnacle
+        # pinnacles at the hood's front corners
+        px = s * 0.85
+        parts.append(box(px - 0.06, px + 0.06, 2.9, 3.75, zf - 0.06, zf + 0.06, {'all': OAK, 'top': OAK_L}, lw=1.4))
+        parts.append(quad([(px - 0.06, 3.75, zf - 0.06), (px + 0.06, 3.75, zf - 0.06), (px, 4.05, zf)], OAK_L,
+                          None, lw=1.2))
+        parts.append(quad([(px - 0.06, 3.75, zf - 0.06), (px - 0.06, 3.75, zf + 0.06), (px, 4.05, zf)], OAK,
+                          None, lw=1.2))
+    # the hood: south face carved with four tracery bays
+    parts.append(box(-0.85, 0.85, 2.9, 3.45, zf, z + 0.80, {'all': OAK_D, 'back': OAK, 'bottom': SHADOW},
+                     extras={'back': _tracery('z', zf - 0.005, -0.80, 0.80, 2.95, 3.42, 4)}))
+    # the cresting: a pierced band of slats on top of the hood
+    parts.append(box(-0.80, 0.80, 3.45, 3.62, zf + 0.04, zf + 0.10, {'all': OAK, 'top': OAK_L},
+                     extras={'back': _slats('z', zf + 0.035, -0.80, 0.80, 3.47, 3.60, 0.08, dk(OAK, 0.5))}))
+    # the royal arms on a carved board above the crest: shield, supporters, crown
+    parts.append(box(-0.55, 0.55, 3.62, 4.3, zf + 0.10, zf + 0.20, {'all': OAK, 'back': OAK_L},
+                     extras={'back': _royal_arms(zf + 0.095)}))
+    return parts
+
+
+def gallery_dressing():
+    """The gallery fronts' clock and the small screens Parliament TV shows hanging from them (camera 2's top)."""
+    S = SPEC
+    X, zn = S['wall_x'], S['north']
+    parts = []
+    gz = zn - S['gal_d']
+    # the clock on the press gallery's front, above the Speaker: a white face in an oak ring
+    cy = S['gal_y'] + 0.62
+    ring = [(0.28 * math.cos(a), cy + 0.28 * math.sin(a), gz - 0.03) for a in np.linspace(0, 2 * math.pi, 17)[:-1]]
+    face = [(0.21 * math.cos(a), cy + 0.21 * math.sin(a), gz - 0.04) for a in np.linspace(0, 2 * math.pi, 17)[:-1]]
+    parts.append(quad(ring, OAK_D, (0, 0, -1), lw=1.4))
+    parts.append(quad(face, WHITE, (0, 0, -1), lw=1.2, extra=_hands(gz - 0.05, cy)))
+    # small screens hanging under the side galleries near the Speaker's end: one green clock, one black
+    # annunciator, each side
+    for s in (-1, 1):
+        gx = s * (X - S['gal_d']) - s * 0.05
+        for zc, col, txt in ((6.4, (30, 120, 70), (190, 240, 200)), (4.6, (22, 22, 26), (80, 130, 220))):
+            y1, y0 = S['gal_y'] - 0.05, S['gal_y'] - 0.45
+            pts = [(gx, y0, zc - 0.30), (gx, y0, zc + 0.30), (gx, y1, zc + 0.30), (gx, y1, zc - 0.30)]
+            parts.append(quad(pts, col, (-s, 0, 0), lw=1.4, extra=_screen_text(gx - s * 0.005, y0, y1, zc, txt)))
+    return parts
+
+
+def _hands(z, cy):
+    def ex(img, cam, p):
+        cam.line(p, [(0, cy, z), (0.0, cy + 0.15, z)], INK, 1.6)
+        cam.line(p, [(0, cy, z), (0.10, cy - 0.04, z)], INK, 1.6)
+    return ex
+
+
+def _screen_text(x, y0, y1, zc, col):
+    def ex(img, cam, p):
+        for i in range(2):
+            y = y0 + (y1 - y0) * (0.35 + 0.3 * i)
+            cam.line(p, [(x, y, zc - 0.20), (x, y, zc + 0.16 - 0.1 * i)], col, 2.0)
+    return ex
+
+
+def _frieze(axis, c, u0, u1, y, col):
+    """A carved band under the gallery: a row of small blocks."""
+    def ex(img, cam, p):
+        for u in np.arange(u0 + 0.15, u1, 0.30):
+            cam.poly(p, [_P3(axis, c, u - 0.07, y - 0.10), _P3(axis, c, u + 0.07, y - 0.10),
+                         _P3(axis, c, u + 0.07, y), _P3(axis, c, u - 0.07, y)], col, INK, 0.8)
+    return ex
+
+
 # ------------------------------------------------------------------------------------------------ the Speaker's end
 def speaker_parts():
     S = SPEC
@@ -273,17 +531,12 @@ def speaker_parts():
     # the dais
     parts.append(box(-1.3, 1.3, 0.0, 0.30, z - 0.6, z + 1.2, {'all': OAK_D, 'top': CARPET_D}))
     # the chair: a green leather seat and tall back with oak arms
-    parts.append(box(-0.45, 0.45, 0.30, 0.78, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
-    parts.append(box(-0.52, 0.52, 0.30, 2.35, z + 0.62, z + 0.80, {'all': OAK, 'back': GREEN}, lw=2.2))
+    parts.append(box(-0.50, 0.50, 0.30, 0.80, z, z + 0.62, {'all': GREEN, 'top': GREEN_L}))
+    parts.append(box(-0.61, 0.61, 0.30, 2.6, z + 0.62, z + 0.80, {'all': OAK, 'back': GREEN}, lw=2.2,
+                     extras={'back': _tracery('z', z + 0.615, -0.45, 0.45, 2.15, 2.55, 3, fill=OAK, lw=0.8)}))
     for s in (-1, 1):
-        parts.append(box(s * 0.45, s * 0.58, 0.30, 1.05, z, z + 0.62, {'all': OAK, 'top': OAK_L}))
-    # the canopy: a dark oak hood on two posts, carved, with the royal arms on its crest
-    for s in (-1, 1):
-        parts.append(box(s * 0.62, s * 0.74, 0.30, 2.9, z + 0.62, z + 0.74, {'all': OAK_D}))
-    parts.append(box(-0.85, 0.85, 2.9, 3.4, z - 0.25, z + 0.80, {'all': OAK_D, 'front': OAK},
-                     extras={'front': _arches_z(z - 0.25, -0.8, 0.8, 2.92, 3.38, 4, -1)}))
-    parts.append(box(-0.55, 0.55, 3.4, 4.2, z - 0.10, z + 0.05, {'all': OAK, 'front': OAK_L},
-                     extras={'front': _royal_arms(z - 0.10)}))
+        parts.append(box(s * 0.50, s * 0.61, 0.30, 1.10, z - 0.05, z + 0.62, {'all': GREEN, 'top': GREEN_L}))   # padded green arms
+    parts += canopy_parts(z)
     # the Speaker's small desk in front of the chair
     parts.append(box(-0.6, 0.6, 0.30, 0.95, z - 0.55, z - 0.15, {'all': OAK, 'top': TABLE_TOP}))
     # the clerks' chairs at the table's north end (green backs, facing the room)
@@ -297,7 +550,10 @@ def speaker_parts():
 def _royal_arms(z):
     def ex(img, cam, p):
         # a shield with two supporters, in gold, small: read as the arms at a distance
-        cx, cy = 0.0, 3.78
+        cx, cy = 0.0, 3.92
+        cam.poly(p, [(cx - 0.12, cy + 0.26, z - 0.01), (cx + 0.12, cy + 0.26, z - 0.01), (cx + 0.14, cy + 0.36, z - 0.01),
+                     (cx + 0.05, cy + 0.31, z - 0.01), (cx, cy + 0.40, z - 0.01), (cx - 0.05, cy + 0.31, z - 0.01),
+                     (cx - 0.14, cy + 0.36, z - 0.01)], GOLD, INK, 1.0)      # the crown over the shield
         cam.poly(p, [(cx - 0.16, cy + 0.22, z - 0.01), (cx + 0.16, cy + 0.22, z - 0.01), (cx + 0.16, cy, z - 0.01),
                      (cx, cy - 0.18, z - 0.01), (cx - 0.16, cy, z - 0.01)], GOLD, INK, 1.2)
         for s in (-1, 1):
@@ -327,14 +583,22 @@ def shell_parts():
     for s in (-1, 1):
         x = s * X
         parts.append(quad([(x, 0, zs), (x, 0, zn), (x, top, zn), (x, top, zs)], PANEL, (-s, 0, 0), lw=2.0,
-                          extra=_arches_x(x - s * 0.01, zs, zn, S['step0'] + 4 * S['rise'] + 1.1, S['gal_y'] - 0.1,
-                                          1.05, PANEL_D)))
+                          extra=_both(_tracery('x', x - s * 0.01, zs, zn, S['step0'] + 4 * S['rise'] + 1.1, S['gal_y'] - 0.4,
+                                               int((zn - zs) / 0.55), fill=PANEL_D),
+                                      _tracery('x', x - s * 0.01, zs, zn, S['gal_y'] + 1.4, top - 0.3,
+                                               int((zn - zs) / 0.7), fill=PANEL_D))))
         # the gallery: a deep overhang above the back rows, its carved front facing the floor
         gx = s * (X - S['gal_d'])
         parts.append(box(gx, x, S['gal_y'], S['gal_y'] + 0.25, zs, zn, {'all': OAK_D, 'bottom': SHADOW}, lw=1.8))
         parts.append(quad([(gx, S['gal_y'], zs), (gx, S['gal_y'], zn), (gx, S['gal_y'] + 1.05, zn),
                            (gx, S['gal_y'] + 1.05, zs)], OAK, (-s, 0, 0), lw=2.0,
-                          extra=_arches_x(gx - s * 0.01, zs, zn, S['gal_y'] + 0.12, S['gal_y'] + 0.98, 0.6, OAK_D)))
+                          extra=_both(_arches_x(gx - s * 0.01, zs, zn, S['gal_y'] + 0.12, S['gal_y'] + 0.64, 0.6, OAK_D),
+                                      _slats('x', gx - s * 0.01, zs, zn, S['gal_y'] + 0.70, S['gal_y'] + 1.0, 0.09,
+                                             dk(OAK, 0.5)))))
+        # a carved frieze along the wall just under the gallery
+        parts.append(quad([(x - s * 0.02, S['gal_y'] - 0.32, zs), (x - s * 0.02, S['gal_y'] - 0.32, zn),
+                           (x - s * 0.02, S['gal_y'], zn), (x - s * 0.02, S['gal_y'], zs)], PANEL_D, (-s, 0, 0), lw=1.2,
+                          extra=_frieze('x', x - s * 0.03, zs, zn, S['gal_y'] - 0.06, OAK)))
         # the hanging microphones: thin cables over the benches
         for z in np.arange(S['bench_s'] + 1.5, S['bench_n'], 3.0):
             mx = s * (S['bench_x'] + 2.0)
@@ -343,12 +607,16 @@ def shell_parts():
     # north wall (behind the Speaker) with the press gallery above; south wall (the Bar end) with the doors
     for zw, n, label in ((zn, (0, 0, -1), 'north'), (zs, (0, 0, 1), 'south')):
         parts.append(quad([(-X, 0, zw), (X, 0, zw), (X, top, zw), (-X, top, zw)], PANEL, n, lw=2.0,
-                          extra=_arches_z(zw + n[2] * 0.01, -X + 0.2, X - 0.2, 0.2, S['gal_y'] - 0.1, 12, n[2])))
+                          extra=_both(_tracery('z', zw + n[2] * 0.01, -X + 0.2, X - 0.2, 0.2, S['gal_y'] - 0.4, 24, fill=PANEL_D),
+                                      _tracery('z', zw + n[2] * 0.01, -X + 0.2, X - 0.2, S['gal_y'] + 1.4, top - 0.3, 20,
+                                               fill=PANEL_D))))
         gz = zw + n[2] * S['gal_d']
         parts.append(box(-X, X, S['gal_y'], S['gal_y'] + 0.25, min(gz, zw), max(gz, zw), {'all': OAK_D, 'bottom': SHADOW}))
         parts.append(quad([(-X, S['gal_y'], gz), (X, S['gal_y'], gz), (X, S['gal_y'] + 1.05, gz),
                            (-X, S['gal_y'] + 1.05, gz)], OAK, n, lw=2.0,
-                          extra=_arches_z(gz + n[2] * 0.01, -X + 0.2, X - 0.2, S['gal_y'] + 0.12, S['gal_y'] + 0.98, 20, n[2])))
+                          extra=_both(_arches_z(gz + n[2] * 0.01, -X + 0.2, X - 0.2, S['gal_y'] + 0.12, S['gal_y'] + 0.64, 20, n[2]),
+                                      _slats('z', gz + n[2] * 0.01, -X + 0.2, X - 0.2, S['gal_y'] + 0.70, S['gal_y'] + 1.0,
+                                             0.09, dk(OAK, 0.5)))))
     # the main doors at the Bar end
     parts.append(quad([(-0.9, 0, zs + 0.02), (0.9, 0, zs + 0.02), (0.9, 2.9, zs + 0.02), (-0.9, 2.9, zs + 0.02)],
                       OAK_D, (0, 0, 1), lw=2.2))
@@ -362,7 +630,8 @@ _PARTS = [None]
 
 def parts():
     if _PARTS[0] is None:
-        _PARTS[0] = shell_parts() + bench_rows() + table_parts() + speaker_parts()
+        _PARTS[0] = (shell_parts() + bench_rows() + bench_end_posts() + bench_papers() + table_parts() +
+                     speaker_parts() + gallery_dressing())
     return _PARTS[0]
 
 
@@ -388,18 +657,18 @@ def cam_from(v):
 
 
 # Solved by `lineup` (see LANDMARKS); (x, y, z, yaw, pitch, focal at 1920 wide). Seeds until solved.
-CAMS = {   # solved 18 Dec by solve_all() (2, 6... see below: 2 and 8 from picked points; 1 by hand; the rest from where the camera stands and the
+CAMS = {   # solved 18 Dec (chat 3) by solve_room() + solve_all(): 1, 2, 8, 9 from picked points; the rest from where the camera stands and the
             # subject's place and size on the still); notes/commons/lineup/
-    1: (2.5, 5.0, 9.0, 191.6, -13.8, 2400.0),
-    2: (-0.06, 4.273, -9.0, 0.991, -35.607, 670.601),
-    3: (5.2, 4.4, 1.0, -88.57, -23.636, 10291.3),
-    4: (-5.2, 4.4, 1.0, 87.711, -23.999, 9336.0),
+    1: (-1.932, 2.646, 11.2, 182.024, -6.268, 4785.039),
+    2: (-0.029, 3.819, -7.4, 0.992, -40.951, 532.608),
+    3: (5.2, 4.4, 1.0, -93.126, -23.63, 10293.6),
+    4: (-5.2, 4.4, 1.0, 92.267, -23.993, 9338.1),
     5: (0.0, 4.4, -7.3, -0.088, -10.439, 19899.4),
-    6: (3.0, 1.6, -0.5, -66.212, -0.205, 1746.9),
-    7: (-5.2, 4.4, -1.5, 68.484, -21.775, 5148.7),
-    8: (3.644, 2.877, -4.62, -24.962, -11.93, 1579.558),
-    9: (-3.0, 3.5, -4.5, 11.682, -21.113, 4311.9),
-    10: (-1.2, 1.3, -2.5, -5.643, 0.954, 4779.2),
+    6: (3.0, 1.6, -0.5, -73.116, -0.218, 1671.5),
+    7: (-5.2, 4.4, -1.5, 72.523, -22.285, 5035.9),
+    8: (3.685, 2.898, -4.66, -24.982, -11.914, 1574.357),
+    9: (0.907, 3.76, -9.0, -14.629, -13.361, 7211.097),
+    10: (-1.2, 1.3, -2.5, -6.593, 1.117, 4100.6),
     11: (-5.2, 4.4, -4.0, 93.492, -20.304, 11922.9),
     12: (5.2, 4.4, 2.0, -84.967, -8.514, 15221.9),
 }
@@ -442,7 +711,11 @@ def _P():
         'canopy crest top': (0.0, 4.2, S['chair_z'] - 0.02),
         'box W top S': (-(W / 2 - 0.34) + 0.0, H + S['box_h'], S['box_z'] - S['box_l'] / 2),
         'box E top S': ((W / 2 - 0.34), H + S['box_h'], S['box_z'] - S['box_l'] / 2),
-        'mace head': (0.55, H + 0.16, 0.16),
+        'mace head': (-0.55, H + 0.16, 0.16),
+        'box W top SW': (-(W / 2 - 0.34) - S['box_w'] / 2, H + S['box_h'], S['box_z'] - S['box_l'] / 2),
+        'box W top SE': (-(W / 2 - 0.34) + S['box_w'] / 2, H + S['box_h'], S['box_z'] - S['box_l'] / 2),
+        'box W top NW': (-(W / 2 - 0.34) - S['box_w'] / 2, H + S['box_h'], S['box_z'] + S['box_l'] / 2),
+        'box W top NE': (-(W / 2 - 0.34) + S['box_w'] / 2, H + S['box_h'], S['box_z'] + S['box_l'] / 2),
         'box E top': ((W / 2 - 0.34), H + S['box_h'], S['box_z']),
         'box W top': (-(W / 2 - 0.34), H + S['box_h'], S['box_z']),
         'bar crowd feet': (-0.3, 0.0, S['bar_z'] + 0.3), 'bar crowd head': (-0.3, 1.75, S['bar_z'] + 0.3),
@@ -462,6 +735,9 @@ def _line(name):
         'table W top edge': ((-W_(), SPEC['table_h'], 0), (-W_(), SPEC['table_h'], 5)),
         'table E top edge': ((W_(), SPEC['table_h'], 0), (W_(), SPEC['table_h'], 5)),
         'table S top edge': ((-W_(), SPEC['table_h'], 0), (W_(), SPEC['table_h'], 0)),
+        # the standing crowd behind the Bar (camera 1): feet on the floor, heads about 1.72 m up
+        'bar crowd feet': ((-3, 0.0, S['bar_z'] - 0.4), (3, 0.0, S['bar_z'] - 0.4)),
+        'bar crowd heads': ((-3, 1.72, S['bar_z'] - 0.4), (3, 1.72, S['bar_z'] - 0.4)),
     }[name]
 
 
@@ -508,8 +784,10 @@ def solve(n):
                           bounds=([-400, -70, 400], [400, 30, 30000]))
         return ((fixed[0], fixed[1], fixed[2]) + tuple(float(round(x, 3)) for x in r.x),
                 float(np.sqrt(np.mean(np.square(r.fun)))))
-    v0 = np.clip(v0, np.array(CAM_LO) + 1e-6, np.array(CAM_HI) - 1e-6)
-    r = least_squares(lambda v: _residuals(n, v), v0, x_scale=[1, 1, 1, 10, 10, 300], bounds=(CAM_LO, CAM_HI),
+    lo, hi = list(CAM_LO), list(CAM_HI)
+    lo[2], hi[2] = CAM_Z.get(n, (lo[2], hi[2]))
+    v0 = np.clip(v0, np.array(lo) + 1e-6, np.array(hi) - 1e-6)
+    r = least_squares(lambda v: _residuals(n, v), v0, x_scale=[1, 1, 1, 10, 10, 300], bounds=(lo, hi),
                       loss='soft_l1', f_scale=8)
     return tuple(float(round(x, 3)) for x in r.x), float(np.sqrt(np.mean(np.square(r.fun))))
 
@@ -537,7 +815,7 @@ def lineup(outdir, solve_them=True):
     names = {i + 1: c[0] for i, c in enumerate(json.load(open(os.path.join(HERE, '..', 'references', 'commons', 'cams.json'))))}
     for n in sorted(names):
         rms = None
-        if solve_them and n in LANDMARKS:
+        if solve_them and n in LANDMARKS and str(n) not in LANDMARKS.get('close', {}):   # as solve_all
             v, rms = solve(n)
             CAMS[n] = v
         p = os.path.join(stills, names[n])
@@ -572,14 +850,18 @@ def sheet(out, w=270):
     print('saved', out)
 
 
-ROOM_KEYS = ('table_w', 'table_l', 'clerk_l', 'chair_z')
-RANGE = dict(table_w=(1.8, 3.2), table_l=(4.0, 8.0), clerk_l=(0.8, 2.5), chair_z=(6.0, 11.0))
+ROOM_KEYS = ('table_w', 'table_l', 'clerk_l', 'box_w', 'box_l', 'box_z', 'clerk_h')   # the chair stays at 7.4 (alone it
+# runs to its bound: the chair's and canopy's heights are not known)
+RANGE = dict(table_w=(1.8, 3.2), table_l=(4.0, 8.0), clerk_l=(0.8, 2.5), chair_z=(6.0, 11.0), box_w=(0.3, 0.9),
+             box_l=(0.3, 1.2), box_z=(0.5, 2.5), clerk_h=(0.2, 1.4))
+CAM_Z = {2: (-9.0, -7.4)}   # camera 2 stands over the doors (the Bar-end gallery), not in front of it
 CAM_LO = [-7.5, 0.4, -12.0, -400.0, -70.0, 400.0]
 CAM_HI = [7.5, 10.0, 12.5, 400.0, 30.0, 8000.0]
 CAM_LO[2] = -9.0     # no camera stands behind the Bar-end wall
+CAM_HI[2] = 11.2     # nor behind the wall at the Speaker's end
 
 
-def solve_room(cams=(2, 8)):
+def solve_room(cams=(1, 2, 8, 9)):
     """Solve the room's free sizes (ROOM_KEYS) and the given cameras together, so the stills agree."""
     from scipy.optimize import least_squares
     _load_landmarks()
@@ -593,8 +875,8 @@ def solve_room(cams=(2, 8)):
             out += _residuals(n, v[len(ROOM_KEYS) + 6 * j: len(ROOM_KEYS) + 6 * j + 6])
         return out
     sc = [0.2] * len(ROOM_KEYS) + [1, 1, 1, 10, 10, 300] * len(cams)
-    lo = [RANGE[k][0] for k in ROOM_KEYS] + CAM_LO * len(cams)
-    hi = [RANGE[k][1] for k in ROOM_KEYS] + CAM_HI * len(cams)
+    lo = [RANGE[k][0] for k in ROOM_KEYS] + [x for n in cams for x in CAM_LO[:2] + [CAM_Z.get(n, CAM_LO[2:3])[0]] + CAM_LO[3:]]
+    hi = [RANGE[k][1] for k in ROOM_KEYS] + [x for n in cams for x in CAM_HI[:2] + [CAM_Z.get(n, (0, CAM_HI[2]))[1]] + CAM_HI[3:]]
     v0 = np.clip(np.array(v0, float), np.array(lo) + 1e-6, np.array(hi) - 1e-6)
     r = least_squares(res, v0, x_scale=sc, bounds=(lo, hi), loss='soft_l1', f_scale=8)
     res(r.x)
@@ -628,7 +910,7 @@ def solve_close(n):
     return (pos[0], pos[1], pos[2], float(round(r.x[0], 3)), float(round(r.x[1], 3)), float(round(f, 1)))
 
 
-HAND_CAMS = {1: (2.5, 5.0, 9.0, 191.6, -13.8, 2400.0)}   # camera 1: not lined up yet (its points disagree)
+HAND_CAMS = {}   # camera 1 lined up 18 Dec (chat 3): its old points named the wrong box and missed the rail
 
 
 def solve_all():
@@ -668,9 +950,41 @@ def sam_sheet(out, w=270):
     print('saved', out)
 
 
+PIECES = {   # each new piece drawn alone (rule 89): its parts, camera place, aim point, lens (film frame)
+    'table': (lambda: table_parts(), (3.2, 2.2, -2.2), (0.0, 0.6, 1.6), 1500),
+    'bench end posts': (lambda: bench_rows() + bench_end_posts() + bench_papers(),
+                        (-0.8, 1.9, -3.9), (-3.4, 1.3, -2.6), 1400),
+    'mace': (lambda: mace_parts(), (0.0, 1.5, -1.5), (-0.05, 0.96, 0.16), 1000),
+    'canopy': (lambda: speaker_parts(), (0.0, 2.4, 2.6), (0.0, 2.6, 7.4), 1500),
+    'gallery front': (lambda: shell_parts() + gallery_dressing(), (2.0, 3.0, 1.0), (-5.2, 4.6, 5.0), 1300),
+}
+
+
+def piece_sheet(out, names=None):
+    """Each new piece alone through a near camera, at phone size (the film frame scaled to 270 wide) and full size."""
+    import house_look
+    B.SS = 1
+    names = names or list(PIECES)
+    tiles = []
+    for nm in names:
+        fn, pos, at, f = PIECES[nm]
+        img = B.canvas((255, 255, 255))
+        draw_parts(img, Cam(pos, at, f), fn(), per_pixel=True)
+        fr = house_look.for_sam(img.convert('RGB'))
+        fr.save(os.path.join(os.path.dirname(out), 'piece-' + nm.replace(' ', '-') + '.png'))
+        tiles.append(fr.resize((540, 960)))
+    sh = Image.new('RGB', (550 * len(tiles), 960), 'white')
+    for i, t in enumerate(tiles):
+        sh.paste(t, (i * 550, 0))
+    sh.save(out, quality=88)
+    print('saved', out)
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['lineup']:
         lineup(sys.argv[2])
+    elif sys.argv[1:2] == ['pieces']:
+        piece_sheet(sys.argv[2])
     elif sys.argv[1:2] == ['samsheet']:
         sam_sheet(sys.argv[2])
     elif sys.argv[1:2] == ['sheet']:

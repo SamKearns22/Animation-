@@ -8,6 +8,10 @@ Parliament's official portraits; sheet notes/commons/front-benchers.jpg sent; su
 likely Powell; unsure: Reeves (red jacket), Whately or Trott (purple dress): asked Sam. (b) BUILT, partly lined up:
 source/commons_set.py; sheet notes/commons/empty-chamber-12-cameras.jpg sent; camera 1 not lined up, camera 9 off, no
 carving yet, no critique yet. (c) and (d) NOT STARTED. Next: the plan file's "Next chat (build chat 3)".
+Chat 3 (18 Dec, session_01U3pKQyDuUWbQk81QLCQEnz): (1) DONE cameras 1 and 9 lined up (room sizes solved with four
+cameras; the Mace's crown points to the government side). (2) DONE carving and dressing, critique two hunts, fixed;
+sheets sent. (3) DONE practice shot from camera 2, 240 MPs (story/commons-people.txt, source/commons_crowd.py), sent;
+limit: people drawn as seen from level. (4) long hair NOT STARTED. Next: the plan file's "Next chat (build chat 4)".
 
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
@@ -29,8 +33,33 @@ Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .cl
 - Vetoed: 5 rows marked (Axe, Kerosene bottle, Matchbox, Match, The bill; "Matchbox and match" split); all 5 sheets
   drawn (notes/props/vetoed/), none has a photo line or a look yet: the Vetoed chat's job (about 0.1% of a week each).
   The sheets show the matchbox almost wholly hidden in the fist and the match as a red dot, then a thin line.
-- Limit: KNOWN reused props (the pistol, note 10) are outside the rule, as before.
+- Limit: KNOWN reused props (the pistol, note 10) were outside the rule: closed for NEW films ("Every prop's real size", below).
 - Branch not merged, named (start rule): claude/vetoed-lessons-repair-2 (another chat's work, 18 Dec).
+
+## Every prop's real size (Sam's Y, 18 Dec; tool job, process cost; this chat a child of session_01U3pKQz1imyi8EDHnZ7c8DS): BUILT
+- Why: Vetoed note 10, the reused pistol (prepper_cast.glock) drawn 1.8x; rule 100 saw only NEW prop rows.
+- Count first (from code): props a row would list: DWP'd 7 (monitor, keyboard, mouse, forms, desk phone, bin, the
+  note; no plan table), Coplifting about 16 (11 bakes and fridge products, till, coffee machine, cup, oven tray, bag),
+  Huang-derful 3 (phones, cash, Santa hat), Vetoed 6 (bill, pistol, axe, bottle, matchbox, match; 6 rows already).
+- Shown on Vetoed (scratch copy of its plan with the column, the pistol at 1.8x): named; a chat's "chosen" refused;
+  free at 1x. Then built: template column "real size; drawn at (props)"; propsheet.plan_sizes / size_faults; a KNOWN
+  prop off life size joins plan_props (photo, sheet, look). Kittest prop_size_every_row (red on the old tool, green).
+  NEW films only: the four finished films' answers unchanged (compared old and new tool).
+- Cost per new film (unmeasured estimate): one short cell per prop row, plus a one-line real size where sizes.SIZES
+  lacks the kind (axe, match, matchbox, banknote, hat, bag, tray, bin, mouse, desk phone, bakes are missing).
+  Removed: nothing (no step replaced). A reused prop at another size Sam chose costs a sheet and look (about 0.1%).
+- Limits (said to Sam): the words check proves Sam said them, not what they mean; a prop drawn with no row at all is
+  not found; a plain "1x" is trusted when the row names no code setting.
+
+## Prop drawn with no plan row (Sam's Y to PRICE only, 18 Dec; not built, waits on Sam's Y to build)
+- Tried (read-only, 13 Vetoed frames): every person's held props pass through views._person's j['props']; a wrap
+  there found all six of Vetoed's props by their drawing functions (held_paper, prepper_cast.glock, trump_axe,
+  bottle_prop, box_prop, match_prop), the pistol included. Places-kit pieces are already listed (propsheet.uses).
+- Would build: sample the film's frames, list held-prop functions + places-kit kinds, advise on any with no plan row
+  (rule 93). Misses: things never held that a film draws itself (DWP'd's monitor, keyboard, phone, bin; Huang-derful's
+  cash on the furniture); those still rely on the plan row.
+- Price: one tool chat, about 1.5-2% of a week (like r19-true-sizes $5.70, plan-gate $6.17; week = $366); per new
+  film nothing extra unless it finds a missing row (one line to add). Removed: nothing.
 
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.

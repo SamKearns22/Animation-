@@ -227,7 +227,7 @@ Sheet: notes/commons/front-benchers.jpg (sent to Sam). Directions checked by the
 | 3rd | Shabana Mahmood (Home Secretary; black, purple) | sure |
 | 4th | Lucy Powell (Education; brown) | likely |
 | Badenoch's Speaker-end side | Alex Burghart (glasses, navy) | sure |
-| Badenoch's door-end side | Helen Whately or Laura Trott (patterned purple dress) | not sure: Sam asked |
+| Badenoch's door-end side | Helen Whately (patterned purple dress) | Sam, 18 Dec: "go with your guesses and if it becomes important we can go from there" |
 Faces are not drawn until Sam confirms (step 5 of the build order).
 
 ### (b) The empty chamber in 3D (built 18 Dec, chat 2)
@@ -265,3 +265,51 @@ Faces are not drawn until Sam confirms (step 5 of the build order).
   a video of less than sixty seconds. The more important aspect is that we understand how people behave and move so
   that we can parody it effectively." Commons films are under 60 s; the order follows each script. Read
   notes/commons/behaviour-study.md (the plan chat's) before building any person's moves.
+
+## Build chat 3 (18 Dec, session_01U3pKQyDuUWbQk81QLCQEnz)
+### (1) Cameras 1 and 9 lined up
+- Chat 2's camera 1 points named the wrong despatch box (it is the GOVERNMENT box, bottom-left) and its bench-rail
+  points were 55 px off. Re-picked on gridded 2x crops: box W top NE/NW, Mace head, lines table W top edge, red W,
+  front bench W rail, bar crowd feet and heads (new lines in `_line`).
+- **The Mace's crown points to the government side (west)**: cameras 1, 6, 8 and 9 all show it. Model flipped;
+  camera 6's old "mace head" pick was on the butt end (moved to the crown, 665,770).
+- The room's uncertain sizes are now solved with four cameras at once (`solve_room()`, cameras 1, 2, 8, 9):
+  table 2.655 x 4.56 m, clerks' raised end 1.94 m long and 0.56 m above the top, despatch boxes 0.48 wide x 0.96
+  long x 0.30 high centred 0.705 m from the table's door end. The Speaker's chair stays at 7.4 m (solved alone it ran
+  to its bound: its height is unknown). Camera 2 is held over the doors (`CAM_Z`, z -9.0..-7.4); no camera behind
+  the Speaker's wall (z <= 11.2).
+- Result (rms): camera 1 22 px (its box corners 45-58 px off: the real box is ornate), camera 2 7 px, camera 8 13 px,
+  camera 9 7 px. Camera 9 is a LONG lens from the Bar-end gallery (z -9, 3.8 m up), not a floor camera.
+- `lineup` now uses the close-shot solve first, as `solve_all` does (camera 6 stays a close camera).
+### (2) Carving and dressing (critique: two hunts, then `fixed`)
+- New: `_tracery` (pointed bays, two lancets, a round eye) on the table's sides and door end, the walls below and
+  above the galleries, the canopy's side screens; `_slats` open band on every gallery front; a frieze under the side
+  galleries; bench end posts with carved crowns (`bench_end_posts`, `finial`), low oak arm ends; the canopy rebuilt
+  (`canopy_parts`: solid carved side screens, pinnacles, pierced cresting, royal arms with crown ON THE FACE THE ROOM
+  SEES: chat 2 painted them on the wall side, so no camera saw them); chair as wide as its canopy, padded green arms;
+  the Mace as rounded gilt parts (`rod`: staff, six knops, bowl head, curved crown arches, orb and cross, forked
+  brass cradles); despatch boxes with a brass rim, small reading stand, a microphone with base and head; long rows of
+  bound volumes; papers by the boxes and on the benches; the press gallery clock; green clock and black annunciator
+  screens under the side galleries (`gallery_dressing`). Gilt toned to the stills (buff, not lemon).
+- `piece_sheet` / `python3 source/commons_set.py pieces OUT.jpg`: each new piece alone (PIECES).
+- Critique (source/data/commons-sets/spec.json; packs r0-p1, r0-p2): fixed as two lists; false alarms marked (pieces
+  on white on purpose, plain carpet, cameras lined up). LEFT OPEN: empty benches read as green steps (people fill them).
+- Sent to Sam: notes/commons/empty-chamber-12-cameras.jpg (redrawn), notes/commons/carved-pieces.jpg.
+### (3) The practice shot: the full room from camera 2 (DONE, sent)
+- `source/commons_crowd.py`: 240 seats (0.62 m each, gangway clear), the MPs crowd from `story/commons-people.txt`
+  (new: dark suits, ties, women's jackets incl. red, white, purple, pink; no hats); each row drawn back row first, then
+  the bench in front drawn again over its legs. About 72 s a frame at film size.
+- Sent: notes/commons/practice-full-room-cam2.jpg (still left, ours right); frame alone
+  notes/commons/practice-full-room-cam2-frame.jpg.
+- Limit, said plainly: the people are drawn as seen from level; camera 2 looks down about 41 degrees, so the near rows
+  show full faces and whole bodies where the still shows tops of heads and laps. At phone size it reads as a packed
+  Commons. To draw them truly from above the kit would need a seated person seen from high (a new view), not built.
+- The turns are right by the plan (near MPs face almost straight at a camera over the doors; far ones turn to profile).
+### (4) Long hair: NOT STARTED (cost: this chat stopped at about 2.5% of a week to hand over cleanly).
+
+### Next chat (build chat 4; Opus high)
+1. (d) long hair, the solid long cut, on its own cost line (learning, not a film): read guides/job-packs.md "A pose
+   kit job" and the kit catalogue's long-hair lines first.
+2. If Sam answers the front-bench questions (red jacket: Reeves?; patterned purple dress: Whately or Trott?), record
+   them in "(a)" above; faces after that.
+3. Optional, ask Sam first: a "seen from high" seated person for cameras 1, 2 and 8 (the practice shot's limit).

@@ -9,3 +9,7 @@ display counter / steak bake: references/coplifting/bakes/steak-bake.png
 display counter / pink jammie: references/coplifting/bakes/pink-doughnut.png
 display counter / yum yum: references/coplifting/bakes/yum-yum.jpg
 chiller / baguette: references/coplifting/bakes/greggs-baguettes-sam.jpg
+
+# Dumbsday (build chat 1, 18 Dec: source/dumbsday_props.py; both at real size)
+mjolnir: references/props/dumbsday/mjolnir-replica.jpg
+shield: references/props/dumbsday/shield-replica.jpg

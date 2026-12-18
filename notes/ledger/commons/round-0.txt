@@ -1,0 +1,78 @@
+== critique, round 0 pass 1 (2026-12-18): 10 fault(s), 1 can't tell
+-- look.md --
+1: Floating wooden table block with books, gold mace, tilted, on white; no text.
+2: Close gold mace on white, cropped at both edges; no text.
+3: Green benches with carved posts, steep tilted angle, white sky; no text.
+4: Gold-crest wooden throne chair, green seat back, green benches below; no text.
+5: Tilted brown wall with arches, small dark sign, green item; no readable text.
+6: Long hall, green benches both sides, red-lined floor, table, throne at far end.
+7: Table with books and mace in front of throne wall, tilted; no text.
+8: Close gold mace beside wooden boxes, tall arched wall, green benches behind; no text.
+-- result.md --
+## Faults
+FAULT A2 O3 P2 [1, 6, 7, 8]: Mace - no bowl head, crown or orb; reads as a plain yellow pipe on two blocks, not the gilt Mace with knops. In 2 it is cropped at both ends, so the head is never shown.
+FAULT S5 P1 [2, 3, 4]: white void behind the set; no floor, no walls, no ground. Table and Mace float on white.
+FAULT A2 P1 [7, 8]: Table - flat top not sloped; grilles are plain arches, not tracery; despatch boxes are plain brown boxes with no reading stands, sitting mid-top; no papers; red bands only slabs.
+FAULT A2 O5 P4 [6, 7]: Speaker's chair - reads as a throne on tall stilts, canopy floats on two poles, no pinnacles or pierced cresting, no tracery bays, no clerks' chairs in front (only green blocks). In 6 and 7 it hangs on the wall with no dais.
+FAULT A2 P3 [6, 8]: benches - no clear gangway split, no order papers, five rows not countable; crowned end posts are only on one side. In 8 benches are flat green stripes with no arm ends.
+FAULT A2 P5 [8]: gallery - no open slatted top band, clock and annunciator tiny, cables are hairlines; wall is a blank brown mass.
+FAULT S8 P5 [6]: one unbroken mass over half the frame: brown wall/ceiling in 5, flat grey-green carpet in 6.
+FAULT O5 P1 [7, 8]: thin black vertical stick rises from the despatch box into air (microphone with no stand or base); reads as a pin.
+FAULT S5 P6 [3, 5, 7]: floor and carpet flat colour, no texture; walls flat brown with no grain or wear.
+FAULT S6 P6 [7, 8]: Table in 6 is tiny against the hall and far from the chair; hall width and Table size do not match 7 and 8.
+CAN'T TELL P6: vertical film frame - a picture at 9:16 would show it; this panel is square.
+CAN'T TELL S7 P6 [7, 8]: "high" camera heights - no plan height given; 6 and 7 look level, not high.
+CAN'T TELL S4 [all]: camera moves not shown; first and last frames needed.
+
+## Checked
+1-8 for every line except those marked CAN'T TELL. A4: no Hook Text frame given.
+
+## Cold look
+Named right: mace, benches, hall. Wrong or missed: I called the Speaker's chair a "throne" (A1, wrong); panel 5 I did not read as a gallery; the despatch boxes I called "wooden boxes"; panel 3 I could not name as government benches; no hint these are empty-room set pieces.
+
+## Not on the list
+Panels 5 and 7 tilt hard (sloped verticals): suggested line: verticals stay upright unless the plan says tilt.
+Flat colour with no light or shadow: suggested line: every set piece has one light side and a shadow.
+Cropping cuts the main object (2, 8): suggested line: the named subject sits whole inside the frame.
+White void edges on 1-4: suggested line: no blank background behind a set piece.
+Crown/arms badge on chair not matching reference: suggested line: emblems match the reference shape.
+
+== critique, round 0 pass 2 (2026-12-18): 10 fault(s), 0 can't tell
+-- look.md --
+1: Table block with gothic arches, books, golden mace, microphone; cropped at left edge; no words.
+2: Golden ornate mace floating on white; no words.
+3: Tilted view of green benches, wooden dividers with spired posts; cut off at edges; no words.
+4: Frontal ornate wooden throne with gold crest, green seat, green bench tops below; no words.
+5: Dim wall of gothic arched windows, tilted wide view, small dark and green plaques; no words.
+6: Symmetrical hall view down red-striped aisle, benches both sides, table and throne far end; no words.
+7: Close view of table with books, mace, microphone, throne behind; benches left; no words.
+8: Close low view of golden mace and wooden boxes on table, arched walls behind; no words.
+-- result.md --
+## Faults
+FAULT S5 P1 [2, 4]: panel floats on a white void, no floor or room; the single pieces have no ground or back layer.
+FAULT A2 P2 [1, 7, 8]: the Mace is a thin stick with a lumpy head; no bowl head, crown or orb reads, and no two brackets (small legs only). Reference Mace is a thick gilt staff angled on brackets.
+FAULT O3 P8 [1, 7]: Mace head is a cluster of gold balls and the microphone a black wedge; neither can be named at phone size.
+FAULT O2 P8 [7]: black microphone wedge clips into the right despatch box; right box is chopped off by the frame.
+FAULT A2 P3 [6, 7, 8]: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps.
+FAULT S8 P3 [5, 8]: green or brown unbroken mass fills over half the frame (P3 green, P5 brown top half, P8 green benches).
+FAULT A2 P4 [7]: the chair reads as a tall doorway or throne frame; no wide green leather chair, no clerks' chairs in front (only green blocks), no pierced cresting.
+FAULT A2 P5: gallery has no open slatted band, no hanging cables; clock and annunciator screens are tiny dark specks; wall reads as plain arcade.
+FAULT S7 P5 [3]: camera is tilted (horizon rolled) and dark; reads as a wrong-angle wall.
+FAULT S7 P6 [7]: not high above the doors; looks near eye level down the aisle. Floor carpet is a blank grey-green fill over half the frame (S8) with no texture.
+FAULT S6 P6 [1, 7]: Table and benches are tiny and thin compared with P1/P7; carpet colour is paler than in P3.
+CAN'T TELL P1 [7]: whether the Table's sloped top and clerks' raised end exist; a straight-on side view would show it.
+CAN'T TELL O1: no words appear in any panel; nothing to check.
+
+## Checked
+1-8
+
+## Cold look
+I called P1 and P7 "table block", P4 a "throne" and P5 an unidentified "wall": the chair, the gallery and the Table did not read as what the brief names. I missed the Speaker's chair identity and the gallery entirely.
+
+## Not on the list
+- Panels cropped at the frame edge (P1 left, P3, P8 right) with the key object cut off; suggested line: the named object sits whole inside the frame unless the brief says close.
+- Flat colour and no shading make oak, brass and leather look alike; suggested line: materials read as different at phone size.
+- Single-object panels have no scale cue; suggested line: a size cue beside each lone prop.
+
+critique, pass 2: faults fixed as one list: Mace: thicker staff, knops all along, forked brass cradles, curved crown arches with orb and cross; Speaker's chair as wide as its canopy, padded green arms; smaller microphone heads; left open: ['6-8 A2 P3: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps.']
+

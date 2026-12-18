@@ -49,6 +49,14 @@ METHODS = [
            'nothing to cut: the bare skull, a clipped band round the back where the photos show one',
            'facehouse_c._turn_hair0 (bald); people \'hair: bald\'', 'a shine that read as a balloon lying down (Sam, 10 Nov)',
            ''),
+    Method('cloth_capes', 'A cape, cloak or hood (anything worn that hangs and swings)', r'\bcape|\bcloak|\bhood\b|mantle',
+           'cloth by weight: worked out in numbers first (weighted points and threads pinned to the body, gravity, '
+           'the wind it meets, kept out of the body and seat), then drawn through the kit\'s own view, the part behind '
+           'the body before the person and the rest after; cloth checks (stretch, inside the body, jumps) before drawing',
+           'cloth.py (cape, cloak, hood, locks, Frame, person, faults); worked example cloth_practice.py',
+           'a cape drawn as a stiff flat shape that never moves (first try: a cone; then a tissue-light cape that blew '
+           'about: the weight is in the tool now)',
+           "Sam's pass, 18 Dec (notes/learn/capes/capes-practice.mp4)"),
     Method('likeness', "A real person's face (likeness)", r'',
            'the face tool from 4+ front or three-quarter photos found myself from 6+ sources; the likeness check; then '
            "the house head ('head: house NAME, hair PIECE, look detail'); the blind name test before the cast sheet",
