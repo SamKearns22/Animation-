@@ -7039,6 +7039,1052 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "12dff446",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 1.92,
+   "src": "estimate",
+   "sid": "session_01J1JB7ZcNeMGdR4b5M5pprA",
+   "steps": 128,
+   "hist_k": 217,
+   "kinds": {
+    "tool search": 30.9,
+    "whole-file .py read": 6.5,
+    "page.py": 1.5,
+    "routine": 0.3,
+    "renders": 0.6,
+    "pictures": 2.0,
+    "edit results": 1.1,
+    "reading kit code": 0.6,
+    "small shell commands (listing, moving, copying)": 0.4,
+    "running checks and tools": 0.6,
+    "tool lookups": 0.1,
+    "app tools (chats, files sent)": 0.4,
+    "Claude's words (thinking and writing)": 38.6,
+    "start-up reading": 11.2,
+    "messages and reminders": 5.3
+   },
+   "calls": {
+    "film-file search": 0,
+    "tool search": 99,
+    "whole-file .py read": 7,
+    "page.py": 4,
+    "routine": 1,
+    "renders": 2,
+    "pictures": 8,
+    "other": 13
+   },
+   "split": {
+    "usd": 7.0193,
+    "total": 7.0193,
+    "floor_k": 44,
+    "blocks": {
+     "carried history": 33.3,
+     "Claude's words": 30.8,
+     "new writes": 19.7,
+     "start-up floor": 16.2
+    },
+    "origins": {
+     "Claude's words": 56.1,
+     "start-up floor": 16.2,
+     "result: tool search": 15.4,
+     "messages and reminders": 7.7,
+     "result: pictures": 1.8,
+     "result: other": 1.0,
+     "result: whole-file .py read": 0.8,
+     "Claude's edits": 0.6,
+     "result: page.py": 0.3
+    },
+    "named": {
+     "thinking": 26.0,
+     "writing code": 16.3,
+     "start-up reading (rules, tools, first files)": 16.2,
+     "commands": 11.6,
+     "reading kit code": 10.2,
+     "our hooks (start-up, checks after each step)": 7.1,
+     "start-up and handover tools": 3.2,
+     "looking at pictures": 1.8,
+     "messages to Sam": 1.6,
+     "reading notes": 1.5,
+     "running checks and tools": 1.2,
+     "writing notes": 0.9,
+     "tool lookups": 0.6,
+     "background-job notices": 0.5,
+     "reading guides": 0.4,
+     "small shell commands (listing, moving, copying)": 0.2,
+     "helper and chat prompts": 0.2,
+     "git and saving": 0.2,
+     "the app's notices and reminders": 0.1,
+     "app tools (chats, files sent)": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 44,
+    "work_step": 19,
+    "work_pct": 0.26,
+    "reads": [
+     [
+      "source/moves.py",
+      4.0,
+      0.1159
+     ],
+     [
+      "source/freeze.py",
+      1.3,
+      0.037
+     ],
+     [
+      "source/cloth.py",
+      1.0,
+      0.0297
+     ],
+     [
+      "notes/learn/capes/README.md",
+      0.7,
+      0.0215
+     ],
+     [
+      "story/vetoed-page.md",
+      0.3,
+      0.0088
+     ]
+    ],
+    "base_pct": 14.5
+   },
+   "search": {
+    "show": 4,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 0
+    },
+    "other": {
+     "other": 23,
+     "shared:handover.py": 4,
+     "guides": 2,
+     "film notes": 12,
+     "shared:moves.py": 11,
+     "shared:views.py": 3,
+     "shared:freeze.py": 4,
+     "shared:vetoed.py": 3,
+     "shared:cloth.py": 1,
+     "shared:views_b.py": 2,
+     "shared:views_d.py": 1,
+     "shared:cloth_practice.py": 4,
+     "shared:blessed.py": 1,
+     "shared:kittests_running.py": 2,
+     "shared:kittests_bob.py": 1,
+     "shared:kittests_vetoed_lessons.py": 1,
+     "shared:kittests.py": 9,
+     "shared:kittests_walk.py": 4,
+     "shared:kitsaved.py": 2,
+     "shared:walking_boat.py": 7,
+     "shared:kitmarks.py": 2
+    },
+    "ticked": 0,
+    "edited film code": false,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status --short | head && git fetch -q origin claude/create-claude-md-oe8z4g ",
+      "",
+      93
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01J1JB7ZcveQWRaHSY93JWrX --film dumbsda",
+      "",
+      17585
+     ],
+     [
+      2,
+      "other",
+      "guides",
+      "guides/job-packs.md",
+      "awk '/^#+ .*A tool job/{f=1} f&&/^## /&&!/A tool job/{exit} f' guides/job-packs.",
+      "",
+      1251
+     ],
+     [
+      3,
+      "other",
+      "other",
+      "",
+      "git checkout -q -b claude/front-walk-fix-$(date +%s) && git merge --no-edit orig",
+      "",
+      427
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "story/vetoed-page.md",
+      "git diff story/vetoed-page.md | head -40; head -5 story/vetoed-page.md",
+      "",
+      1175
+     ],
+     [
+      7,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/cloth.py",
+      "sed -n 150,380p source/moves.py; sed -n 120,175p source/cloth.py",
+      "",
+      5615
+     ],
+     [
+      8,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "sed -n 218,300p source/moves.py # all",
+      "",
+      5637
+     ],
+     [
+      9,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "sed -n 300,420p source/moves.py # all",
+      "",
+      7400
+     ],
+     [
+      10,
+      "other",
+      "film notes",
+      "source/*.py notes/learn/capes/ notes/dumbsday.md notes/next-jobs.md",
+      "def knee_of",
+      "",
+      4164
+     ],
+     [
+      11,
+      "other",
+      "shared:views.py",
+      "notes/learn/capes/README.md source/views.py",
+      "def ik3",
+      "",
+      2981
+     ],
+     [
+      13,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "sed -n 1,40p source/freeze.py; sed -n 195,240p source/freeze.py",
+      "",
+      5189
+     ],
+     [
+      14,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/vetoed.py",
+      "front_walk",
+      "",
+      834
+     ],
+     [
+      15,
+      "other",
+      "shared:views.py",
+      "source/views.py source/vetoed.py",
+      "def standing",
+      "",
+      2424
+     ],
+     [
+      16,
+      "other",
+      "shared:vetoed.py",
+      "source/vetoed.py",
+      "^WALK\\|^WALK2",
+      "",
+      822
+     ],
+     [
+      18,
+      "other",
+      "shared:cloth.py",
+      "source/cloth.py",
+      "sed -n 130,160p source/cloth.py # all",
+      "",
+      1307
+     ],
+     [
+      24,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/views.py",
+      "^import\\|^from",
+      "",
+      312
+     ],
+     [
+      25,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "s lift is 0 as it lands\n    # and as it leaves, so its need runs on unbroken thr",
+      "",
+      124
+     ],
+     [
+      26,
+      "other",
+      "other",
+      "",
+      "python3 /tmp/claude-0/s/209437238335/scratchpad/measure2.py > /tmp/claude-0/s/20",
+      "",
+      3331
+     ],
+     [
+      28,
+      "other",
+      "shared:views.py",
+      "source/views.py source/figure.py",
+      "'toe' *+\\|\\['toe'\\|get('toe'",
+      "",
+      31
+     ],
+     [
+      29,
+      "other",
+      "other",
+      "source/views*.py source/figure*.py source/shoes*.py",
+      "toe' + \\|'toe' +\\|\\",
+      "",
+      137
+     ],
+     [
+      30,
+      "other",
+      "shared:views_b.py",
+      "source/views_b.py",
+      "sed -n 470,500p source/views_b.py; sed -n 590,615p source/views_b.py",
+      "",
+      3352
+     ],
+     [
+      32,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/vetoed.py",
+      "front_walk\\|V.person\\|_aide_sp\\|def aide",
+      "",
+      2297
+     ],
+     [
+      33,
+      "other",
+      "film notes",
+      "notes/learn/front-walk/ notes/learn/front-walk/README.md source/*front_walk* sou",
+      "ls notes/learn/front-walk/ && sed -n 1,40p notes/learn/front-walk/README.md | cu",
+      "",
+      2226
+     ],
+     [
+      34,
+      "other",
+      "shared:cloth_practice.py",
+      "source/cloth_practice.py",
+      "V.person\\|views.person\\|def frame\\|Image.new\\|cam *=",
+      "",
+      131
+     ],
+     [
+      35,
+      "other",
+      "shared:cloth_practice.py",
+      "source/cloth_practice.py",
+      "sed -n 100,230p source/cloth_practice.py # all",
+      "",
+      4878
+     ],
+     [
+      36,
+      "other",
+      "shared:cloth_practice.py",
+      "source/cloth_practice.py",
+      "^import\\|^from\\|^def people\\|^def men\\|people(\\|^NECK\\|^W, H\\|^BG\\|^FLOOR\\|^LINE",
+      "",
+      698
+     ],
+     [
+      37,
+      "other",
+      "shared:cloth_practice.py",
+      "source/cloth_practice.py",
+      "sed -n 24,66p source/cloth_practice.py",
+      "",
+      1816
+     ],
+     [
+      38,
+      "other",
+      "other",
+      "",
+      "mkdir -p /tmp/claude-0/s/209437238335/scratchpad/clip && cat > /tmp/claude-0/s/2",
+      "",
+      17
+     ],
+     [
+      40,
+      "other",
+      "shared:blessed.py",
+      "source/blessed.py",
+      "^class Cam",
+      "",
+      395
+     ],
+     [
+      41,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/209437238335/scratchpad && sed -i 's/^W, H, FPS = 1080, 960, ",
+      "",
+      44
+     ],
+     [
+      43,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; python3 $S/walkclip.py /home/user/Ani",
+      "",
+      17
+     ],
+     [
+      45,
+      "other",
+      "other",
+      "source/views*.py",
+      "_r7_frame(\\|shoe_frame(",
+      "",
+      696
+     ],
+     [
+      46,
+      "other",
+      "other",
+      "",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import people_parts as P; ",
+      "",
+      138
+     ],
+     [
+      47,
+      "other",
+      "shared:views_b.py",
+      "source/*.py source/views_b.py source/moves.py",
+      "\\['toe' *+\\|'toe' *+ *s\\|'toeL'\\|'toeR'\\|\\",
+      "",
+      1537
+     ],
+     [
+      48,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "def _walk_swing",
+      "",
+      985
+     ],
+     [
+      49,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "python3 - <<'EOF' p='source/moves.py'; s=open(p).read() old_helper=s[s.index('de",
+      "",
+      2273
+     ],
+     [
+      50,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "^def _ease",
+      "",
+      2357
+     ],
+     [
+      52,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; rm -rf $S/clip/*; (python3 $S/walkcli",
+      "",
+      59
+     ],
+     [
+      57,
+      "other",
+      "shared:kittests_running.py",
+      "source/kittests_running.py",
+      "^def \\|^@",
+      "",
+      4015
+     ],
+     [
+      58,
+      "other",
+      "shared:kittests_running.py",
+      "source/kittests_running.py source/kittests.py source/kittests*.py",
+      "kittests_running\\|kittests_vetoed_lessons\\|^SPLIT\\|import kittests_",
+      "",
+      3006
+     ],
+     [
+      59,
+      "other",
+      "shared:kittests_bob.py",
+      "source/kittests_bob.py",
+      "sed -n 1,12p source/kittests_bob.py | cut -c1-160; wc -l source/kittests_bob.py;",
+      "",
+      1442
+     ],
+     [
+      60,
+      "other",
+      "shared:kittests_vetoed_lessons.py",
+      "source/kittests_vetoed_lessons.py guides/film-quality-rules.md guides/kit-catalo",
+      "front_walk\\|front-walk",
+      "",
+      1844
+     ],
+     [
+      62,
+      "other",
+      "shared:moves.py",
+      "source/moves.py",
+      "s speed at both ends, then\n    speeds forward between (front-walk tool job, 18 D",
+      "",
+      2057
+     ],
+     [
+      65,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 580 python3 source/kittests.py --changed 2>&1 | tail -30",
+      "",
+      24
+     ],
+     [
+      66,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "python3 source/kittests.py --help 2>&1 | head -20; python3 source/kittests.py --",
+      "",
+      203
+     ],
+     [
+      69,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "kittests_walk",
+      "",
+      664
+     ],
+     [
+      70,
+      "other",
+      "shared:kittests_walk.py",
+      "source/kittests_walk.py source/kittests.py",
+      "sed -i 's/if not floor - 3 <= low <= floor + 0.5:/if not floor - 3 <= low <= flo",
+      "",
+      395
+     ],
+     [
+      71,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "timeout 300 python3 source/kittests.py --names walk_feet_roll_heel_to_toe 2>&1 |",
+      "",
+      307
+     ],
+     [
+      72,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/kittests.py",
+      "^     ",
+      "",
+      128
+     ],
+     [
+      73,
+      "other",
+      "shared:kittests_walk.py",
+      "/home/user/Animation-/source/kittests_walk.py S/before/source/kittests_walk.py",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; cp /home/user/Animation-/source/kitte",
+      "",
+      496
+     ],
+     [
+      74,
+      "other",
+      "shared:kittests_walk.py",
+      "notes/X/ source/kittests_walk.py S/before/source/kittests_walk.py",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; cd /home/user/Animation- && sed -i '/",
+      "",
+      434
+     ],
+     [
+      75,
+      "other",
+      "shared:kittests_walk.py",
+      "source/kittests_walk.py",
+      "import moves",
+      "",
+      123
+     ],
+     [
+      76,
+      "other",
+      "shared:vetoed.py",
+      "source/vetoed.py source/freeze.py",
+      "^T = \\|'cut2'\\|'arrive'\\|'shot1'",
+      "",
+      912
+     ],
+     [
+      77,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py",
+      "python3 -c \" import sys; sys.path.insert(0,'source'); import vetoed as F print('",
+      "",
+      193
+     ],
+     [
+      78,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/vetoed.py",
+      "^def still\\|^def frame\\|^def picture\\|'still'\\|sys.argv\\[1\\] ==",
+      "",
+      235
+     ],
+     [
+      79,
+      "other",
+      "shared:vetoed.py",
+      "source/vetoed.py",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; sed -n 933,975p source/vetoed.py | he",
+      "",
+      1411
+     ],
+     [
+      83,
+      "other",
+      "other",
+      "",
+      "S=/tmp/claude-0/s/209437238335/scratchpad; rm -rf $S/clip/before $S/clip/after; ",
+      "",
+      5
+     ],
+     [
+      87,
+      "other",
+      "other",
+      "",
+      "^PASS\\|^ok\\|passed",
+      "",
+      730
+     ],
+     [
+      88,
+      "other",
+      "film notes",
+      "notes/learn/front-walk/README.md notes/learn/front-walk/front-walk-fix-before-af",
+      "Kit faults the practice chat found",
+      "",
+      80
+     ],
+     [
+      89,
+      "other",
+      "shared:handover.py",
+      "notes/dumbsday.md notes/learn/front-walk/README.md source/handover.py",
+      "end\\b\\|end ",
+      "",
+      611
+     ],
+     [
+      90,
+      "other",
+      "shared:moves.py",
+      "source/moves.py source/views.py source/kittests_walk.py source/kittests.py notes",
+      "s need (walk_drop_curve);\nthe swinging foot leaves and lands at rest; knee_of ea",
+      "",
+      492
+     ],
+     [
+      91,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      517
+     ],
+     [
+      92,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "For the end of every chat",
+      "",
+      1460
+     ],
+     [
+      93,
+      "other",
+      "shared:handover.py",
+      "source/handover.py guides/*.md",
+      "python3 source/handover.py end",
+      "",
+      534
+     ],
+     [
+      94,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "timeout 600 python3 source/handover.py end --film dumbsday 2>&1 | cut -c1-330 | ",
+      "",
+      557
+     ],
+     [
+      97,
+      "other",
+      "other",
+      "",
+      "B=$(git branch --show-current); git push -q -u origin $B 2>&1 | tail -1; git pus",
+      "",
+      83
+     ],
+     [
+      98,
+      "other",
+      "film notes",
+      "notes/kittest-stamps.tsv notes/logs/modelguard.log",
+      "git stash -q -- notes/kittest-stamps.tsv notes/logs/modelguard.log story/ 2>/dev",
+      "",
+      40
+     ],
+     [
+      99,
+      "other",
+      "other",
+      "",
+      "git status --short | head; git stash list | head -3",
+      "",
+      187
+     ],
+     [
+      100,
+      "other",
+      "film notes",
+      "notes/logs notes/kittest-stamps.tsv",
+      "git stash pop -q; git add notes/logs notes/kittest-stamps.tsv story/ && git comm",
+      "",
+      491
+     ],
+     [
+      101,
+      "other",
+      "film notes",
+      "notes/logs/handover-end.log",
+      "git checkout --theirs story/ && git show :2:notes/logs/handover-end.log > /tmp/c",
+      "",
+      391
+     ],
+     [
+      102,
+      "other",
+      "film notes",
+      "story/* notes/logs/* notes/kittest-stamps.tsv",
+      "for i in 1 2 3 4; do git fetch -q origin claude/create-claude-md-oe8z4g; if ! gi",
+      "",
+      159
+     ],
+     [
+      103,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests",
+      "",
+      163
+     ],
+     [
+      104,
+      "other",
+      "other",
+      "",
+      "^Traceback",
+      "",
+      1505
+     ],
+     [
+      105,
+      "other",
+      "other",
+      "",
+      "^kittests: .*run in",
+      "",
+      651
+     ],
+     [
+      106,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def moves_from_the_acting_list",
+      "",
+      2869
+     ],
+     [
+      107,
+      "other",
+      "shared:kitsaved.py",
+      "source/kitsaved.py source/kittests*.py",
+      "def boat_not_in_unison",
+      "",
+      4219
+     ],
+     [
+      108,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py",
+      "^def faults",
+      "",
+      2029
+     ],
+     [
+      109,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py source/freeze.py",
+      "^import\\|^from\\|feet\\[i\\]\\[sd\\]\\|feet2\\[i\\]\\[sd\\]",
+      "",
+      675
+     ],
+     [
+      110,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py",
+      "python3 - <<'EOF' p='source/walking_boat.py'; s=open(p).read() old=''' if j['pla",
+      "",
+      357
+     ],
+     [
+      111,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py source/patriots5_cast.py",
+      "hole",
+      "",
+      2322
+     ],
+     [
+      112,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py",
+      "sed -n 66,68p source/walking_boat.py; for h in 0.235 0.24; do sed -i \"s/^HOLE = ",
+      "",
+      375
+     ],
+     [
+      113,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py source/kittests.py",
+      ")\nopen(p,'w').write(s)\nEOF\nsed -n 66,68p source/walking_boat.py; timeout 900 pyt",
+      "",
+      847
+     ],
+     [
+      114,
+      "other",
+      "film notes",
+      "story/blessed-moves.txt",
+      "^## \\|gait\\|walk",
+      "",
+      1357
+     ],
+     [
+      115,
+      "other",
+      "film notes",
+      "story/blessed-moves.txt",
+      "## gates",
+      "",
+      1756
+     ],
+     [
+      116,
+      "other",
+      "shared:kitsaved.py",
+      "source/kitsaved.py source/kittests.py",
+      "^kittests",
+      "",
+      1051
+     ],
+     [
+      117,
+      "other",
+      "film notes",
+      "source/*.py story/*.txt",
+      "evans-pick",
+      "",
+      277
+     ],
+     [
+      118,
+      "other",
+      "shared:walking_boat.py",
+      "source/walking_boat.py source/data/kit-saved",
+      "^??",
+      "",
+      219
+     ],
+     [
+      119,
+      "other",
+      "other",
+      "",
+      "^kittests: .*run in",
+      "",
+      651
+     ],
+     [
+      120,
+      "other",
+      "other",
+      "",
+      "^ok \\|^PASS\\|^  ok",
+      "",
+      387
+     ],
+     [
+      121,
+      "other",
+      "other",
+      "",
+      "pip install -q soundfile 2>&1 | tail -1; python3 -c \"import soundfile; print('ok",
+      "",
+      224
+     ],
+     [
+      122,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests\\|^FAIL",
+      "",
+      179
+     ],
+     [
+      123,
+      "other",
+      "other",
+      "source/kittests*.py",
+      "def arm_round_shoulders_rests_on_top",
+      "",
+      1804
+     ],
+     [
+      124,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests\\|^FAIL",
+      "",
+      195
+     ],
+     [
+      125,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py source/kitmarks.py",
+      "^kittests\\|^FAIL",
+      "",
+      213
+     ],
+     [
+      126,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py",
+      "^kittests: .*run in",
+      "",
+      613
+     ],
+     [
+      127,
+      "other",
+      "other",
+      "",
+      "^FAIL",
+      "",
+      2004
+     ],
+     [
+      128,
+      "other",
+      "shared:kitmarks.py",
+      "source/kitmarks.py notes/kittest-stamps.tsv notes/kit-marks* source/data",
+      "^??",
+      "",
+      181
+     ],
+     [
+      129,
+      "other",
+      "film notes",
+      "notes/kittest-marks.tsv notes/kittest-stamps.tsv notes/logs story/* notes/logs/*",
+      "git add notes/kittest-marks.tsv notes/kittest-stamps.tsv notes/logs 2>/dev/null;",
+      "",
+      128
+     ],
+     [
+      130,
+      "other",
+      "shared:kittests.py",
+      "source/kittests.py",
+      "^kittests",
+      "",
+      204
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
