@@ -5,14 +5,15 @@ given by Sam, 18 Dec 2026 (the release day of Avengers: Doomsday; the film is be
 The satire: the Avengers blame Doom for making everything look like shit; Doom insists that's not his plan.
 
 ## Where things stand (the ONE handover, 15 lines at most)
-- **Rules that bite next:** 74 (beat sheet, then acting notes), 11 (shot board before movement), 86 (learn first: capes, the coaster ride)
-- **Done (plan chat 1, 18 Dec):** brief checklist; trailer references found and filed (references/dumbsday/: 60-still 4K gallery of the final trailer via the tweet thread's syndication feed, 13 kept); reference sheet sent (animations/dumbsday-references.jpg); shot proposal, cast list, estimate; first questions sent.
-- **Next:** build chat opened 18 Dec (Opus high), in parallel with the likeness and practice chats: copy satire_template to source/dumbsday.py, the battlefield and two cameras (PLAN, rule 1), costumes beside photos (rule 104), props (Mjolnir, shield: rule 100), then the shot board (rule 11). Acting list is below (rule 74). Opened 18 Dec: a practice chat (capes and the coaster ride as grey clips, rule 86, Sam's Y), a likeness chat (photos and heads for the 11 heroes), and a separate Vetoed job (body check and side copy, Sam's Y to Q9).
-- **Needs Sam:** nothing in this chat (beat sheet agreed 18 Dec; acting notes sent 18 Dec). The side chats ask their own.
-- **Read:** guides/job-packs.md Plan; guides/beat-sheet-template.md.
-- **Lost / Added:** Added: the battlefield drawn deliberately murky, the coaster bright and colourful (Q5).
+- **Rules that bite next:** 11 (shot board before movement), 86 (learn first: capes, the coaster ride), 89 (critique pack for Doom, Sentinels, set)
+- **Done (build chat 1, 18 Dec):** source/dumbsday.py from the template (STORY: 12 lines by number, 11 locked shots, HAS); the world in metres (source/dumbsday_plan.py: heroes tightened to 3.7 m wide for the tall frame, Doom 14 m off floating 1 m, cameras L, D, Dmid, Dclose and four singles, all on the west side of the line); the murky battlefield (dumbsday_set.py, rule 3 list in BENCHMARK); Sentinels (dumbsday_sentinel.py, copied from prepper_robot: sway, sag); Doom (dumbsday_doom.py on the people engine: hood, mask, plate, brooches, chain, mantle, gauntlets, plain cloak, ground shadow; garmentcheck "doom costume" looked); Mjolnir and the shield (dumbsday_props.py, photos in references/props/dumbsday/, props.txt lines). Sheet sent: animations/dumbsday-build1-sheet.jpg.
+- **Practice chat (18 Dec):** capes and a hooded cloak by weight: shared tool source/cloth.py (cape, cloak, hood, hair locks; cloth.person draws them on any kit person), clip notes/learn/capes/capes-practice.mp4 PASSED by Sam (Y, 18 Dec); now a proven method (methods.py cloth_capes). The coaster ride practice handed to a fresh chat (cost: this one at about 100 steps). Doom's plain cloak can move to cloth.cloak once Sam passes the clip.
+- **Next:** the shot board (rule 11) once the likeness chat's heads land: replace the template's picture() with dumbsday_set.render + people (Vetoed's way); propsheet sheets once film frames exist.
+- **Needs Sam:** nothing. Sam passed the build sheet, 18 Dec ("Looks good!"): Doom, the Sentinel, the battlefield from both cameras, the shield and hammer, all as drawn.
+- **Read:** guides/job-packs.md Build; this file's plan rows.
+- **Lost / Added:** Added: Doom's shadow on the ground under him (shows the float). Changed (my plan, not Sam's): the heroes stand closer together than the first plan (5.5 m to 3.7 m) so faces are bigger in the tall frame.
 - **Open rule requests:** none.
-- **For Claude:** trailer stills: references/dumbsday/trailer-NN-*.jpg (NN = place in the 4K thread); /tmp lists are gone, the thread is tweet 2124875123207377194 and its three replies.
+- **For Claude:** stand-in framing look: `python3 source/dumbsday_set.py framing OUT.jpg L D ...`; Sam's sheet script is in the build chat (tiles: Doom, Sentinel, props, L, D, Doom in D). Not yet run: critique pack (rule 89), propsheet sheets (need film frames), the template's `check`. Handover end (18 Dec) named: the board's solid-room check cannot place shots (picture() and scene() are still the template's: the board chat's job), and no coaster camera (the practice chat's). cam_for now reads the plan.
 
 ## Questions sent 18 Dec; Sam's answers 18 Dec: 1 Y, 2 Y (all), 3 "Some closer shots too, mix them up", 4 Y (1), 5 Y (1), 6 Y, 7 Y (1), 8 Y "I can find that" (Sam finds the coaster sound), 9 Y (Vetoed body check and side copy: separate job)
 1. "Richard Reed" is Reed Richards (Pedro Pascal, the white jacket at the far right of Sam's still). Y/N
@@ -60,8 +61,8 @@ Shot list (Sam, 18 Dec: "Some closer shots too, mix them up"; proposed with the 
 | Sam Wilson (Anthony Mackie): Captain America suit | NEW person + NEW suit | | cast | 1.0 | coplifting cast | |
 | Doctor Doom: mask, hood, cloak, armour, floating | NEW (no face: a metal mask) | front on only | cast | 1.5 | unmeasured | |
 | Silent heroes x5 (Gambit, Nightcrawler, Mystique, Beast, Shang-Chi) | NEW people (Q2) | line-up only, front on | cast | 3.0 | coplifting cast | |
-| Mjolnir (Steve) | NEW prop (held3d) | glowing head | cast | 0.2 | vetoed props (unmeasured) | |
-| The shield (Sam Wilson) | NEW prop (held3d) | | cast | 0.2 | unmeasured | |
+| Mjolnir (Steve) | NEW prop, drawn in dumbsday_props.mjolnir (held3d); real size 0.20 x 0.12 x 0.10 m head, 0.23 m handle; drawn at real size | glowing head | cast | 0.2 | vetoed props (unmeasured) | |
+| The shield (Sam Wilson) | NEW prop, drawn in dumbsday_props.shield (held3d); real size 0.76 m across; drawn at real size | | cast | 0.2 | unmeasured | |
 | Thor's lightning, Gambit's staff glow | NEW effect (fxsprites style) | | cast | 0.3 | unmeasured | |
 | Sentinels (giant robots), background | KNOWN start: prepper_robot (Chrome Centurion) restyled | silhouettes in smoke, glowing eyes and hands; slight sway | sets | 1.0 | unmeasured | |
 | Battlefield (dark plain, smoke, ruined fountain) | NEW set | two cameras facing each other (rule 1 plan) | sets | 1.5 | coplifting sets | |
@@ -79,9 +80,10 @@ Eyelines and holds: line-up looks up and ahead at Doom (camera-left of the lens)
 speaker holds ~0.3 s before speaking. Sound effects: Q8. Bleeped words: shit (2), turd, wank, fuck.
 
 ## The world (rule 1)
-Battlefield: heroes in a loose arc ~8 m wide at z 0; Doom 14 m in front of them, floating 1 m up; Sentinels 30-60 m
-behind each side. Camera A (line-up) behind Doom's shoulder height, looking at the heroes; camera B (Doom) from the
-heroes' line, looking at Doom. Coaster: a separate place, camera on the track ahead of the train.
+In source/dumbsday_plan.py (build chat 1): heroes staggered 3.7 m wide, 3.8 m deep round z -1 (the still's order);
+Doom 14 m north, floating 1 m up; the fountain 9 m behind the heroes; eight 18 m Sentinels 38-82 m out, two flanking
+Doom. Cameras (all west of the Doom-heroes line): L (line-up, 6 m from the front row), D (Doom whole, 3.7 m), Dmid,
+Dclose, and chest-up singles for Thor, Cyclops, Reed, Sam Wilson from Doom's side. Coaster: the practice chat's.
 
 Rehearsal clips sent: none yet (Q7).
 Shot board sent: not yet.
@@ -181,3 +183,5 @@ unfolds his arms; Cyclops still; Steve grips the hammer.
 Acting notes sent to Sam: 18 Dec 2026
 NEW gestures (not in the passed set; built by numbers, rule 102, and shown in clips first): arms drop from a pose,
 touching a visor, shield arm lowering, slapping the sides, a wave-off hand, Sentinels sagging.
+
+Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes/; clip sent, Sam's pass or fail asked in that chat); practice (b) the coaster ride moved to session_01GznaAVMaNBzj15oVVq9buL. Kit faults the practice chat found, not fixed: moves.front_walk drops the hips 4 cm at each heel strike; knee_of flips mid-stride (a process job, offered to Sam). Branches not on the main line, named: claude/dumbsday-likeness (the likeness chat's work in progress; it merges its own); claude/vetoed-lessons-repair-2 (not this film's).

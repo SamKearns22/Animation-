@@ -1,0 +1,98 @@
+{
+ "round": 0,
+ "stage": "sets",
+ "panels": [
+  {
+   "img": "source/data/commons-sets/piece-table.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "table",
+   "refs": [
+    "references/commons/stills-hd/121000.jpg",
+    "references/commons/stills-hd/115500.jpg"
+   ],
+   "is": "The Table of the House alone: oak body with gothic tracery grilles, sloped green top, the clerks' raised carved end, two despatch boxes with brass bands and reading stands, rows of red and gold bound volumes, the gilt Mace on brackets at the door end, papers",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/piece-mace.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "mace",
+   "refs": [
+    "references/commons/stills-hd/115500.jpg",
+    "references/commons/stills-hd/115400.jpg"
+   ],
+   "is": "The Mace alone, close: a gilt staff with knops, a bowl-shaped head and crown with an orb, lying on two brass brackets",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/piece-bench-end-posts.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "benches",
+   "refs": [
+    "references/commons/stills-hd/115100.jpg",
+    "references/commons/stills-hd/122624.jpg"
+   ],
+   "is": "The government benches alone: five stepped rows of green leather benches split by the gangway, low oak arm ends, oak end posts topped with small carved crowns, order papers on the seats",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/piece-canopy.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "canopy",
+   "refs": [
+    "references/commons/stills-hd/122624.jpg",
+    "references/commons/stills-hd/120100.jpg"
+   ],
+   "is": "The Speaker's chair alone: green leather chair on a dais under a carved dark oak canopy (tracery bays, pinnacles, a pierced cresting) with the gold royal arms on top; the clerks' chairs in front",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/piece-gallery-front.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "gallery",
+   "refs": [
+    "references/commons/stills-hd/122624.jpg"
+   ],
+   "is": "A side gallery alone: carved arched front with an open slatted top band, a carved frieze under it, tracery panelling on the wall, a small green clock screen and a black annunciator screen hanging under it, hanging microphone cables",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/cam2.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "cam2",
+   "refs": [
+    "references/commons/stills-hd/122624.jpg"
+   ],
+   "is": "The empty chamber from high above the doors, down its whole length (vertical film frame): carpet with two red lines, stepped green benches both sides, the Table with the Mace, the Speaker's chair and canopy at the far end, galleries above",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/cam8.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "cam8",
+   "refs": [
+    "references/commons/stills-hd/121000.jpg"
+   ],
+   "is": "The empty chamber from a high corner over the Table: the Table with boxes, books and Mace, the clerks' end, the Speaker's canopy beyond, benches",
+   "beat": "empty chamber, set only (no people yet)"
+  },
+  {
+   "img": "source/data/commons-sets/cam6.png",
+   "crop": null,
+   "parts": "SO",
+   "set": "cam6",
+   "refs": [
+    "references/commons/stills-hd/115500.jpg"
+   ],
+   "is": "The empty chamber low across the Table towards the government front bench: the Mace and a despatch box close in front, the stepped benches and carved wall behind",
+   "beat": "empty chamber, set only (no people yet)"
+  }
+ ]
+}

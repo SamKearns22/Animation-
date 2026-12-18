@@ -32,6 +32,9 @@ RECORD = os.path.join(ROOT, 'notes', 'garments', 'record.json')
 GARMENTS = {
     'real tie': (('body.real_tie', 'body.tie_sizes', 'body._real_tie_front', 'views_c._real_tie_three',
                   'views_c._real_tie_side'), 'references/garments/tie'),
+    'doom costume': (('dumbsday_doom.mask', 'dumbsday_doom.hood_back', 'dumbsday_doom.doom_torso',
+                      'dumbsday_doom.brooches', 'dumbsday_doom.mantle', 'dumbsday_doom.gauntlets',
+                      'dumbsday_doom.cloak_back'), 'references/garments/doom'),   # Dumbsday build chat 1, 18 Dec
 }
 
 
