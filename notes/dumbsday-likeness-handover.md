@@ -251,3 +251,22 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
   Checked: the people file alone (no sheet src or variant) draws all eight as on sheet B.
 - The heads are READY for the build chat (the board: rule 11). Still open from earlier: Mackie (Sam Wilson) and
   Marsden (Cyclops) were picked before (A).
+
+## Yelena Belova in Beast's place (Sam, 18 Dec) -> likeness chat 6 does this
+- Sam's words: "The shot board is working currently and a lot of the outfits are either wrong or half built. Is that
+  intentional for this stage?" (answered: the board uses plain colour stand-ins; the costumes are the plan's NEW cast
+  rows, not built yet; the board chat was told to say so on its sheet) and "I also feel like Florence Pugh's character
+  should be here over, say, Beast." (a choice, made as asked: Beast out, Yelena in, line-up only, silent).
+- Done: Pugh's photos `references/faces/pugh/` (6 TMDB profile fronts, one source: widen to more sources if the face
+  stays weak); in-character pictures `references/dumbsday/character-yelena-01..06-tmdb-thunderbolts.jpg` (Thunderbolts*
+  stills, one film and one site; no Doomsday picture of her found yet: look for one); facepick `--gain 0.7` (A x0.5,
+  B x0.7, C x0.9): likeness only 30-42% though first in the line-up (it stopped after one round each); a first cut
+  `hair3d dd_yelena_a/b/c` from Steve's; the people file's `yelena` entry replaces `beast` (Beast's lines are in git);
+  dumbsday_heads.py lists her.
+- First try NOT sent to Sam (/tmp only): the hair is a smooth helmet ending at the jaw (needs: choppy ends just above the
+  shoulders, darker roots, the side fringe across the forehead, more volume at the sides); the face is plain (brows too
+  thick and mid-brown for her fair brows; try `lashes`; the likeness is weak: look at facepick's pick sheet
+  notes/faces-work/dumbsday/pugh-sheet.jpg first, maybe gain 1.0 for her if 0.7 loses her).
+- The board chat owns source/dumbsday.py (SHOT_CAST) and dumbsday_plan.py (the line-up places): it was asked to swap
+  'beast' for 'yelena' there.
+- Then: phone size, full size; send Sam a sheet with Yelena's row (her A, B, C); ask for his pick.

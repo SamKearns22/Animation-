@@ -17,16 +17,16 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 SRC = os.path.join(ROOT, 'notes', 'faces-work', 'dumbsday')
 REF = os.path.join(ROOT, 'references', 'dumbsday', 'character-{}-poster.jpg')
-ORDER = ('steve', 'thor', 'cyclops', 'reed', 'samwilson', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'beast')
+ORDER = ('steve', 'thor', 'cyclops', 'reed', 'samwilson', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'yelena')
 SHOWN = {'steve': 'Steve Rogers', 'thor': 'Thor', 'cyclops': 'Cyclops', 'reed': 'Reed Richards',
          'samwilson': 'Sam Wilson', 'gambit': 'Gambit', 'shangchi': 'Shang-Chi', 'mystique': 'Mystique',
-         'nightcrawler': 'Nightcrawler', 'beast': 'Beast'}
+         'nightcrawler': 'Nightcrawler', 'beast': 'Beast', 'yelena': 'Yelena Belova'}
 
 
 NOT_YET = {}
 # Likeness chat 4 (18 Dec): A, B and C differ in what the in-film pictures disagree on (character-looks.txt
 # "differs:"): each version its own fitted cut (hair3d dd_WHO_a/b/c) on the face tool's matching face.
-REDO = ('steve', 'thor', 'reed', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'beast')
+REDO = ('steve', 'thor', 'reed', 'gambit', 'shangchi', 'mystique', 'nightcrawler', 'beast', 'yelena')
 REFS = {'steve': ('steve-07-sam-trailer', 'steve-06-sam-trailer', 'steve-05-wdwnt-conceptart', 'steve-02-comicbookmovie-EWstill'),
         'thor': ('thor-07-sam-trailer', 'thor-08-sam-trailer', 'thor-05-wdwnt-conceptart', 'thor-03-fictionhorizon-promo'),
         'reed': ('reed-05-wdwnt-conceptart', 'reed-03-fictionhorizon-promo', 'reed-04-thedirect-poster', 'reed-02-bleedingcool-trailerstill'),
@@ -34,6 +34,7 @@ REFS = {'steve': ('steve-07-sam-trailer', 'steve-06-sam-trailer', 'steve-05-wdwn
         'shangchi': ('shangchi-05-wdwnt-conceptart', 'shangchi-poster', 'shangchi-07-thedirect-trailerframe', 'shangchi-02-bleedingcool-trailerstill'),
         'mystique': ('mystique-02-thedirect-trailerframe', 'mystique-05-wdwnt-conceptart', 'mystique-poster', 'mystique-03-thedirect-trailerframe'),
         'nightcrawler': ('nightcrawler-04-ironstudios-figure-sam', 'nightcrawler-poster', 'nightcrawler-03-wdwnt-conceptart', 'nightcrawler-x2-sam-features-only'),
+        'yelena': ('yelena-03-tmdb-thunderbolts', 'yelena-02-tmdb-thunderbolts', 'yelena-05-tmdb-thunderbolts', 'yelena-06-tmdb-thunderbolts'),
         'beast': ('beast-03-thedirect-figure', 'beast-04-thedirect-figure', 'beast-05-wdwnt-conceptart', 'beast-07-kotaku-trailerstill')}
 
 

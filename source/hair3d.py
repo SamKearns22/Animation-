@@ -1289,6 +1289,18 @@ for k, h in {'a': 1.0, 'b': 0.75, 'c': 1.3}.items():
                                     bumps=[(8, -0.3, 0.09 * h, 45, 0.12), (-40, -0.1, 0.03, 20, 0.12)],
                                     across=[(-1.0, 0.45), (-0.5, 0.8), (0.0, 1.0), (0.5, 0.85), (1.0, 0.5)],
                                     wedge=dict(face=(0.2, 0.8), front=1.4, below=0.1))
+# Yelena Belova (Sam, 18 Dec: "Florence Pugh's character should be here over, say, Beast"): platinum, darker at the
+# roots, a choppy cut just above the shoulders, parted well to one side, a fringe swept across the forehead from the
+# parting (Thunderbolts* stills, references/dumbsday/character-yelena-*); from Steve's flat cut, longer and choppier.
+# differs: A the fringe across the forehead, B swept back off the face, C longer to the shoulders
+for k, (fr, ln) in {'a': (0.16, 0.0), 'b': (0.0, 0.0), 'c': (0.12, 0.08)}.items():
+    CUTS['dd_yelena_' + k] = _cut('swept_back', lean=-0.05, top=_flat(0.03),
+                                  low=[(0, 0.03), (40, 0.05), (70, 0.075), (100, 0.08), (140, 0.07), (180, 0.06)],
+                                  edge=[(d, v + (ln if d >= 60 else 0.0)) for d, v in _E_LONG],
+                                  edge_side=[(-60, 0.0), (-20, 0.0), (0, fr * 0.5), (20, fr), (40, fr * 0.6), (60, 0.0),
+                                             (180, 0.0)],
+                                  part=(-0.12, 0.012, 0.03), sweep=0.4, tufts=(0.5, 0.04, 9), loose=(10, 0.05, 9),
+                                  smooth=170, ramp=0.03, fall=1.5)
 # Nightcrawler: silver-white curly hair, fluffy, swept back with volume (3 pictures only)
 for k, h in {'a': 1.0, 'b': 0.8, 'c': 1.25}.items():
     CUTS['dd_nightcrawler_' + k] = _cut('swept_back', lean=0.0, top=_lift(0.09 * h, 0.15 * h),
