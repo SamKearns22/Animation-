@@ -8,8 +8,8 @@ next focus: Doom floating in the middle of the frame
 match: heroes look up and camera-left at Doom; Doom looks down camera-right (both cameras west of the line)
 choices: everyone stands still in poster poses; small habits come at the animatic
 
-shot D
-camera: Doom wide, all of him floating, two Sentinels flanking behind (plan cam D)
+shot D1
+camera: Doom wide but closer (Sam's framing 2, 18 Dec), all of him floating, Sentinels behind (plan cam D1)
 lead: Doom, arms out in the grand pose
 focus: the grand pose, the gap under his hem and his shadow (the float)
 next focus: Thor's face, centre frame
@@ -17,7 +17,7 @@ match: Doom faces us a little camera-right, towards the heroes
 choices: arms drop on "Um" (animatic)
 
 shot thor
-camera: Thor close, chest up, from Doom's side (single)
+camera: Thor close, knees up, from Doom's side and a little above (Sam's framing 1)
 lead: Thor
 focus: his face, eyes to Doom (above the lens, camera left)
 next focus: Cyclops's visor, centre
@@ -25,7 +25,7 @@ match: eyeline up and camera-left in every hero single
 choices: heroes standing behind him stay in, soft in the haze
 
 shot cyclops
-camera: Cyclops close, chest up (single)
+camera: Cyclops close, knees up, from Doom's side and above
 lead: Cyclops
 focus: his visor and sour mouth; the muddy field behind him
 next focus: Reed's face
@@ -33,7 +33,7 @@ match: eyeline up and camera-left
 choices: as Thor's single
 
 shot reed
-camera: Reed close, chest up (single)
+camera: Reed close, knees up, from Doom's side and above
 lead: Reed (the white jacket)
 focus: his face, the fountain behind him
 next focus: Doom's mask, waist up
@@ -49,14 +49,14 @@ match: Doom looks down camera-right
 choices: arms in for this line (palms up, hand to chest)
 
 shot samw
-camera: Sam Wilson close, chest up (single)
+camera: Sam Wilson close, knees up, from Doom's side and above (Sam's framing 1)
 lead: Sam Wilson with the shield
 focus: his face as it dawns on him; shield at his side
 next focus: Doom wide again
 match: eyeline up and camera-left; turns left and right on "why are we here"
 choices: shield held at his left side, face out
 
-shot D 2
+shot D
 camera: Doom wide again (plan cam D)
 lead: Doom
 focus: the big shrug; the two Sentinels behind him sag

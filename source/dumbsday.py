@@ -106,7 +106,7 @@ LINES = [
 ]
 # The 11 locked shots (notes/dumbsday.md shot list): (camera, start, end); camera names are dumbsday_plan.CAMS
 # ('coaster' is the practice chat's place).
-SHOTS = [('L', 0.0, 6.0), ('D', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
+SHOTS = [('L', 0.0, 6.0), ('D1', 6.0, 9.8), ('thor', 9.8, 17.5), ('cyclops', 17.5, 20.4), ('reed', 20.4, 25.4),
          ('Dmid', 25.4, 33.4), ('samw', 33.4, 37.4), ('D', 37.4, 40.7), ('L', 40.7, 44.6), ('Dclose', 44.6, 47.6),
          ('coaster', 47.6, 52.6)]
 # Rule 1: the world in metres (source/dumbsday_plan.py: the heroes, Doom 14 m away floating 1 m up, the fountain,
@@ -212,7 +212,7 @@ def in_shot(t):
     s = shot_of(t)
     if s == 'coaster':
         return []
-    if s in ('D', 'Dmid', 'Dclose'):
+    if s in ('D', 'D1', 'Dmid', 'Dclose'):
         return ['doom']
     if s == 'L':
         return list(HEROES_ALL)
