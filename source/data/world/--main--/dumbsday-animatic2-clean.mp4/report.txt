@@ -1,0 +1,30 @@
+The solid room: __main__ 0.00-52.50 s, 211 frames at 12 a second
+  THROUGH: RAN on 191 frames of 211
+  SEEN: RAN on 191 frames of 211
+  ITEMS: DID NOT RUN (nobody carries a product in this span)
+  LOOK: RAN on 40 frames of 211
+  SIZE: DID NOT RUN (nothing is taken, put, appears or vanishes in this span)
+  LAYER: RAN on 118 frames of 211
+  BLIND: cyclops could not be placed in the room (no pose or no places camera)
+  BLIND: doom could not be placed in the room (no pose or no places camera)
+  BLIND: gambit could not be placed in the room (no pose or no places camera)
+  BLIND: mystique could not be placed in the room (no pose or no places camera)
+  BLIND: nightcrawler could not be placed in the room (no pose or no places camera)
+  BLIND: reed could not be placed in the room (no pose or no places camera)
+  BLIND: samw could not be placed in the room (no pose or no places camera)
+  BLIND: shangchi could not be placed in the room (no pose or no places camera)
+  BLIND: steve could not be placed in the room (no pose or no places camera)
+  BLIND: thor could not be placed in the room (no pose or no places camera)
+  BLIND: yelena could not be placed in the room (no pose or no places camera)
+  DEPTH: cyclops placed by the feet (or the staging); the other agrees within 18 cm (worst 18 cm, 40 frames)
+  DEPTH: doom placed by the feet (or the staging); the other agrees within 210 cm (worst 698 cm, 73 frames)
+  DEPTH: gambit placed by the feet (or the staging); the other agrees within 17 cm (worst 17 cm, 40 frames)
+  DEPTH: mystique placed by the feet (or the staging); the other agrees within 19 cm (worst 19 cm, 40 frames)
+  DEPTH: nightcrawler placed by the feet (or the staging); the other agrees within 18 cm (worst 18 cm, 40 frames)
+  DEPTH: reed placed by the feet (or the staging); the other agrees within 18 cm (worst 18 cm, 40 frames)
+  DEPTH: samw placed by the feet (or the staging); the other agrees within 17 cm (worst 17 cm, 40 frames)
+  DEPTH: shangchi placed by the feet (or the staging); the other agrees within 18 cm (worst 18 cm, 40 frames)
+  DEPTH: steve placed by the feet (or the staging); the other agrees within 16 cm (worst 16 cm, 40 frames)
+  DEPTH: thor placed by the feet (or the staging); the other agrees within 17 cm (worst 17 cm, 40 frames)
+  DEPTH: yelena placed by the feet (or the staging); the other agrees within 19 cm (worst 19 cm, 40 frames)
+  nothing found

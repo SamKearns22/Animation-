@@ -18,5 +18,5 @@ views film by film in `story/metrics.md`.
 - [x] Follow or the beaver cries 👉 — huangderful (06 Dec)
 - [x] Follow for weekly chaos 👉 — coplifting (08 Dec)
 - [x] One tap. Zero regrets 👉 — vetoed (17 Dec)
-- [ ] Definitely don't follow 👉
+- [x] Definitely don't follow 👉 — dumbsday (18 Dec)
 - [ ] Your mum would follow 👉
