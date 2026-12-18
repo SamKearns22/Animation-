@@ -125,3 +125,4 @@ joins: heavy man, stocky man, pear, jacked woman; front, turned, seated).
 - Step 2 price: about 3.5% of a week (one description read by the eight hand-set places, the arm and leg tools above
   moved into the kit behind the new-film switch, old build names mapped, finished films' bookmark kept; the arm tool
   touches every pose, so a bit over the 3% planned). Step 1 itself: about the 2.5% planned.
+- Sam, 18 Dec: "Y" to step 2. Opened as a fresh chat (Opus high) from this handover.
