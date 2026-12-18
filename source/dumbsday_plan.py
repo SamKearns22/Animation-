@@ -24,7 +24,7 @@ HEROES = {                       # (x, z): screen left to right in the line-up c
     'steve':        (0.65, 0.80),
     'cyclops':      (0.35, -2.45),
     'thor':         (-0.20, -0.55),
-    'beast':        (-0.75, -2.95),
+    'yelena':       (-0.75, -2.95),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
     'shangchi':     (-0.85, -1.65),
     'samw':         (-1.40, -0.35),
     'reed':         (-1.85, -2.10),
