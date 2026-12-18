@@ -432,6 +432,11 @@ def draw_head(meas, fr, shapes, col, out, extras=True, beard=None, glasses=None)
     xs = np.arange(CW * SC)[None, :] / SC
     column = (np.abs(xs - f.cx) < 0.37 * L['jw'] * FA.H) & (rows > f.top + 0.7 * FA.H)   # the neck under the jaw
     neck = (_warp(fr, L, shapes['skin2']) & below_chin) | (column & ~below_chin)
+    # a thick beard hides the throat in the photo, so no skin is traced between chin and collar and the head floated
+    # over a white gap (Dumbsday, Steve: "a neck detached from the head"): the neck column runs down to the clothes
+    in_col = clothes & column
+    collar = rows[:, 0][in_col.any(1)].min() if in_col.any() else f.top + 1.3 * FA.H
+    neck |= column & (rows < collar) & ~clothes
     near = (np.abs(xs - f.cx) < 0.6 * L['fw'] * FA.H) & (rows > f.top + 0.78 * FA.H)
     wedge = ndimage.binary_closing(face | clothes | neck, iterations=8 * SC) & near   # jaw-to-shoulder slivers
     neck = (neck | wedge) & ~face & ~clothes
@@ -864,6 +869,7 @@ def make(name, out_dir, fronts, tq=(), lineup=(), gain=GAIN, says=None, log=prin
         if beard and not (says.get('beard') in ('yes', 'full', 'short', 'grey', 'stubble') or hint or beard.get('coverage', 0) >= BEARD_MIN):
             beard = None
         log(f'   beard: {"yes, coverage %.2f" % beard["coverage"] if beard else "no"}')
+    beard = _dark_stubble(beard, col, says)
     ref = _devs(F[0][0]) if F[0][1] is None else {r['key']: r['dev'] for r in LK.analyse([F[0][0]], [F[0][1]])['diffs']}
     others = _others(name, fronts)
     shapes['braids'] = says.get('hair') == 'braids' or (says.get('hair') is None and braided(fr, shapes))
@@ -953,6 +959,24 @@ def _find(p, out_dir):
     raise SystemExit(f'facepick redraw: photo not found: {p}')
 
 
+def _dark_stubble(beard, col, says):
+    """Thin stubble on dark hair is measured as the skin and light showing through (Dumbsday: Mackie's black goatee
+    drawn pale blue, Sam: "no idea what you've put all over his face"). beardkit keeps colours as shares of the
+    skin's; when the beard comes out much lighter than the hair, it takes the hair's colour, shade and grain too,
+    unless the photos say grey."""
+    if not beard or says.get('beard') == 'grey' or col.get('hair') is None:
+        return beard
+    skin, hair = col['skin'], col['hair']
+    if sum(b * c for b, c in zip(beard['base'], skin)) <= sum(hair) + 150:
+        return beard
+    share = [h / max(1, c) for h, c in zip(hair, skin)]
+    beard['base'] = beard['moustache'] = share
+    beard['dark'] = [x * 0.75 for x in share]
+    if beard.get('grain'):
+        beard['grain'] = [min(255, h + 20) / max(1, c) for h, c in zip(hair, skin)]
+    return beard
+
+
 BEARD_MIN = 0.2      # beardkit's coverage of the lower face that counts as a beard without the face finder's hint
 
 
@@ -1010,7 +1034,7 @@ def redraw(out_dir, name):
     shapes['eyes'] = meta['eyes'] = eye_look(F)
     beard = None
     if meta.get('beard'):
-        beard = _beard(name, F, out_dir)
+        beard = _dark_stubble(_beard(name, F, out_dir), col, meta.get('says') or {})
     for v, h in meta['heads'].items():
         draw_head(h['measures'], fr, shapes, col, os.path.join(out_dir, f'{name}-{v}.png'), extras=True, beard=beard,
                   glasses=meta.get('glasses'))
