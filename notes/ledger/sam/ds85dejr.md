@@ -5,3 +5,6 @@ Consider Vetoed posted and done.
 
 What unaddressed quality and cost lessons can be learned from this production?
 
+### 2026-12-18T09:06:02
+Break this down for me further so I can y or n each point
+
