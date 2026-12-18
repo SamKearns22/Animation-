@@ -15,3 +15,6 @@ Otherwise use B for the rest
 ### 2026-12-18T17:17:23
 open the next chat for the shot board
 
+### 2026-12-18T17:31:48
+The shot board is working currently and a lot of the outfits are either wrong or half built. Is that intentional for this stage?
+
