@@ -1,3 +1,4 @@
+- **Ceiling cameras fix (Sonnet, 18 Dec, Sam Y):** domes were painted under the tile joints (places._box3 now hangs a ceiling dome below the ceiling; kittest dome_painted_over_the_ceiling_tiles). animations/coplifting.mp4 redrawn in full (6.3 MB, 51.8 s), both views looked at. Checks: same false LAYER flag at 26.75 s (officer 1 hand is in front); critique (rule 89) not run.
 - **Final render (Sonnet, 17 Dec):** animations/coplifting.mp4 (6.3 MB, 51.8 s) made from a full-size clean render; Hook Text "Attending A Shoplifting Call Out" (Sam 17 Dec) at y 330 on the ceiling, clear of faces. Checks: one solid-room LAYER flag at 26.75 s (officer 2 thigh over officer 1 hand) looked at: his hand is drawn in front, false. Awaiting Sam: post it, then add to freeze films.json.
 # Notes for Coplifting (one file, numbered; mark each done as it is fixed)
 
