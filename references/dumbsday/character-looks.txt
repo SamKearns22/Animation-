@@ -11,3 +11,44 @@ shangchi     black hair swept up off the forehead; clean-shaven (poster 11)
 mystique     orange-red hair swept back with height; blue scaled skin, a pattern of raised scales; yellow eyes; a small jewel on the forehead (poster 8)
 nightcrawler silver-grey curly hair; blue skin; yellow eyes (poster 12). Crouched at the front of Sam's still 01 (glowing eyes).
 beast        blue-grey fur all over the head: a big brow, a mane swept back, fangs (doo20, doo18). In still 01 he is the dark figure seen from behind.
+
+# ---- Likeness chat 3 (18 Dec): the broader set (Sam: "select a broader range of references ... rather than trying
+# to blunt force your way through"). Files: character-NAME-NN-WHERE.jpg (NN 02 on; poster and still01 as before).
+# Sources: official trailer stills (bleedingcool.com), trailer frames and posters (thedirect.com), an Entertainment
+# Weekly still (comicbookmovie.com), trailer stills and poster art (kotaku.com), the official concept art at full size
+# (wdwnt.com, Andy Park), the Nightcrawler poster (screencrush.com), the team posters (fictionhorizon.com).
+# Left out on purpose: pictures from older films (X-Men 2006/2014, The Marvels' Beast, Shang-Chi 2021), fan art, the
+# clean-shaven Steve (another time in the film). Several sites showed the SAME artwork: kept once.
+# WHAT THEY AGREE ON (each line: how many pictures, then the agreement; "differs:" what A, B, C can vary)
+steve        5: mid-brown hair, wavy, to the jaw at the sides and over the collar at the back; parted just left of
+             centre and pushed back off the forehead, two locks falling at the temples; LIES FLAT ON TOP (no height);
+             ears covered. Full short beard, a shade darker, joined to the moustache, cheek line high and straight.
+             differs: how much falls forward over the temples; beard length (trimmed to fuller).
+thor         6: dark-blond to brown; sides cut very short (faded above the ears), top 5-8 cm swept up and back with a
+             little height at the front, NOT a helmet; full short beard with a grey-flecked chin; heavy straight brows,
+             deep-set eyes. differs: top height; beard close (stubble-heavy) or fuller.
+reed         6: dark brown hair greying at the temples, side part on his right, combed back with a lifted front wave;
+             thick moustache down past the mouth corners; stubble shadow on the jaw (trailer, promo); thick brows
+             lifted at the inner ends (worried); a LEAN face, not puffy. differs: stubble or clean jaw; front height.
+gambit       5: brown hair, thick, longer on top, spilling OVER a wide black cloth headband at the front and sides
+             (the band sits just above the brows, hair stands above it and covers its ends); light stubble; square
+             jaw; high coat collar. differs: how much hair stands above the band.
+shangchi     5: black hair, short at the sides, top longer, swept up and a little to one side with volume over the
+             forehead; clean-shaven; straight brows, calm eyes. differs: top volume.
+mystique     6: orange-red hair, short at the nape, a big quiff swept up and back off the forehead with a lock falling
+             at one side; a small gold tiara at the centre of the hairline making a V down the forehead; blue skin
+             with DARK RAISED SCALE PATCHES over forehead, around the eyes, cheeks and chin (leopard-like mottling and
+             ridges; the nose bridge and lips clearer); no eyebrows (scale ridges); yellow-amber eyes; blue lips.
+             differs: quiff height; how dense the scales.
+nightcrawler 4 (his poster, the concept art, Sam's still 01, and Sam's Iron Studios Doomsday figure, 18 Dec; Sam also sent two
+             X2 (2003) pictures, filed as -x2-...-features-only: use them ONLY for the ear shape, the carved markings and
+             the yellow eyes, never the hair, which is dark there): silver-white curly hair, fluffy, swept back
+             with volume; blue skin with darker raised markings on forehead and cheeks (fainter than Mystique's);
+             yellow eyes; pointed ears; fangs in the art. Ten sites tried (posters, D23 costume on a blank head,
+             behind-the-scenes posts as embeds only); Sam answered with his pictures. The figure agrees: grey-white
+             curls, markings, a wide grin. From X2: tall pointed ears swept back, markings as raised curved lines over
+             the brow, cheeks and chin, yellow eyes with no white.
+beast        7: blue fur over the whole head; a mane of long blue-grey hair swept up and back from the brow in one big
+             wave; fur sideburns flaring out and down the cheeks into a fur collar; a very heavy brow ridge, a broad
+             flat nose, a wide mouth with lower fangs showing; small eyes deep under the brow; pointed ears.
+             differs: mane height; how far the sideburns flare.
