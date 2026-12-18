@@ -127,10 +127,10 @@ BENCHMARK = [dict(place='battlefield', at=1.0, refs=['references/dumbsday/01-sam
                          ('rocks, broken slabs and wreckage on the ground', 'dumbsday_set.rocks, slabs'),
                          ('bare dead trees and dark scrub at the edges', 'dumbsday_set.trees, scrub'),
                          ('dead grass in tufts', 'dumbsday_set.tufts')])]
-SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'beast',
+SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena',
                  'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'], 7: ['samw'],
              8: ['doom'], 9: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler', 'mystique',
-                              'beast', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
+                              'yelena', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
 DUR = 52.6
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
