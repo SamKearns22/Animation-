@@ -579,6 +579,710 @@
     ]
    },
    "notes_auto": 0
+  },
+  {
+   "date": "2026-12-18",
+   "chat": "a65315f0",
+   "stage": "auto",
+   "round": null,
+   "notes": 0,
+   "repeats": [],
+   "model": "opus",
+   "cost": 2.28,
+   "src": "estimate",
+   "sid": "session_01GznaARjsTDwaNfQK8MexNv",
+   "steps": 111,
+   "hist_k": 294,
+   "kinds": {
+    "film-file search": 2.6,
+    "tool search": 16.8,
+    "page.py": 1.9,
+    "renders": 5.4,
+    "pictures": 6.2,
+    "reading kit code": 0.4,
+    "small shell commands (listing, moving, copying)": 0.5,
+    "app tools (chats, files sent)": 1.2,
+    "edit results": 12.2,
+    "running checks and tools": 3.3,
+    "Claude's words (thinking and writing)": 35.0,
+    "start-up reading": 11.3,
+    "messages and reminders": 3.1
+   },
+   "calls": {
+    "film-file search": 6,
+    "tool search": 47,
+    "whole-file .py read": 0,
+    "page.py": 3,
+    "routine": 0,
+    "renders": 15,
+    "pictures": 24,
+    "other": 20
+   },
+   "split": {
+    "usd": 8.335,
+    "total": 8.335,
+    "floor_k": 59,
+    "blocks": {
+     "Claude's words": 32.7,
+     "carried history": 28.5,
+     "new writes": 22.5,
+     "start-up floor": 16.2
+    },
+    "origins": {
+     "Claude's words": 50.0,
+     "start-up floor": 16.2,
+     "result: tool search": 16.2,
+     "result: pictures": 7.4,
+     "messages and reminders": 4.5,
+     "Claude's edits": 3.5,
+     "result: other": 1.7,
+     "result: page.py": 0.4,
+     "result: film-file search": 0.1
+    },
+    "named": {
+     "writing code": 24.9,
+     "thinking": 17.3,
+     "start-up reading (rules, tools, first files)": 16.2,
+     "reading kit code": 8.6,
+     "looking at pictures": 7.4,
+     "commands": 5.3,
+     "messages to Sam": 4.9,
+     "our hooks (start-up, checks after each step)": 4.2,
+     "reading notes": 2.5,
+     "start-up and handover tools": 2.0,
+     "small shell commands (listing, moving, copying)": 1.7,
+     "reading guides": 1.4,
+     "app tools (chats, files sent)": 1.4,
+     "writing notes": 0.9,
+     "renders": 0.4,
+     "running checks and tools": 0.3,
+     "helper and chat prompts": 0.3,
+     "the app's notices and reminders": 0.2,
+     "background-job notices": 0.1
+    },
+    "leftover": 0.0
+   },
+   "start": {
+    "floor_k": 59,
+    "work_step": 50,
+    "work_pct": 0.7,
+    "reads": [
+     [
+      "source/prepper_robot.py",
+      3.7,
+      0.0922
+     ],
+     [
+      "source/satire_template.py",
+      2.8,
+      0.0657
+     ],
+     [
+      "source/sets.py",
+      2.4,
+      0.0596
+     ],
+     [
+      "notes/dumbsday-beats.md",
+      1.9,
+      0.051
+     ],
+     [
+      "source/views_d.py",
+      2.3,
+      0.0487
+     ],
+     [
+      "/home/user/Animation-/references/dumbsday/02-sam-doom-sentinels.jpg",
+      1.6,
+      0.0425
+     ],
+     [
+      "notes/dumbsday.md",
+      1.6,
+      0.0422
+     ],
+     [
+      "/tmp/claude-limits/sheet.jpg",
+      1.6,
+      0.0419
+     ],
+     [
+      "guides/job-packs.md",
+      1.5,
+      0.0403
+     ],
+     [
+      "source/body.py",
+      1.9,
+      0.0391
+     ],
+     [
+      "source/midterminal_cast.py",
+      1.5,
+      0.0325
+     ],
+     [
+      "/tmp/claude-limits/props.jpg",
+      1.6,
+      0.0315
+     ],
+     [
+      "source/plan.py",
+      0.9,
+      0.018
+     ],
+     [
+      "guides/figure-rig.md",
+      0.7,
+      0.016
+     ],
+     [
+      "source/vetoed.py",
+      0.7,
+      0.016
+     ],
+     [
+      "source/held3d.py",
+      0.7,
+      0.0143
+     ],
+     [
+      "source/propsheet.py",
+      0.6,
+      0.0137
+     ],
+     [
+      "source/garmentcheck.py",
+      0.6,
+      0.0137
+     ],
+     [
+      "source/page.py",
+      0.5,
+      0.0114
+     ],
+     [
+      "/home/user/Animation-/references/dumbsday/01-sam-heroes-together.jpg",
+      0.2,
+      0.0044
+     ]
+    ],
+    "base_pct": 14.2
+   },
+   "search": {
+    "show": 3,
+    "film": {
+     "before show": 0,
+     "miss": 0,
+     "after show": 6
+    },
+    "other": {
+     "other": 5,
+     "shared:handover.py": 4,
+     "shared:branches.py": 1,
+     "film notes": 2,
+     "shared:satire_template.py": 3,
+     "shared:prepper_robot.py": 3,
+     "shared:sets.py": 2,
+     "guides": 3,
+     "shared:propsheet.py": 1,
+     "shared:catalogue.py": 1,
+     "shared:vetoed.py": 2,
+     "shared:midterminal_set.py": 1,
+     "shared:midterminal_cast.py": 4,
+     "shared:body.py": 3,
+     "shared:views.py": 2,
+     "shared:views_d.py": 2,
+     "shared:freeze.py": 1,
+     "shared:notesteps.py": 3,
+     "shared:held3d.py": 1,
+     "shared:plan.py": 1,
+     "shared:garmentcheck.py": 2
+    },
+    "ticked": 0,
+    "edited film code": true,
+    "list": [
+     [
+      0,
+      "other",
+      "other",
+      "",
+      "git status | head -5 && git branch --show-current && git fetch origin claude/cre",
+      "",
+      412
+     ],
+     [
+      1,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git checkout --detach origin/claude/create-claude-md-oe8z4g 2>&1|tail -1 && git ",
+      "",
+      11670
+     ],
+     [
+      2,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "python3 source/handover.py start session_01GznaASVG9EBLGmbcnRJaKY --film dumbsda",
+      "",
+      1390
+     ],
+     [
+      3,
+      "other",
+      "shared:branches.py",
+      "guides/job-packs.md notes/dumbsday.md notes/dumbsday-beats.md source/branches.py",
+      "^#",
+      "",
+      564
+     ],
+     [
+      4,
+      "other",
+      "film notes",
+      "guides/job-packs.md notes/dumbsday.md",
+      "sed -n 62,75p guides/job-packs.md; cat notes/dumbsday.md",
+      "",
+      11989
+     ],
+     [
+      5,
+      "other",
+      "film notes",
+      "notes/dumbsday-beats.md",
+      "sed -n '71,120p' /tmp/claude-limits/print-1023-8433.txt; cat notes/dumbsday-beat",
+      "",
+      7355
+     ],
+     [
+      10,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py source/prepper_robot.py",
+      "^[A-Z_]* *=\\|^def \\|^class ",
+      "",
+      4336
+     ],
+     [
+      11,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "sed -n 1,160p source/satire_template.py",
+      "",
+      7181
+     ],
+     [
+      12,
+      "other",
+      "other",
+      "",
+      "sed -n '71,130p' /tmp/claude-limits/print-1139-23568.txt",
+      "",
+      5725
+     ],
+     [
+      14,
+      "other",
+      "shared:prepper_robot.py",
+      "source/prepper_robot.py",
+      "^def \\|^class \\|^[A-Z_]* = ",
+      "",
+      5483
+     ],
+     [
+      15,
+      "other",
+      "shared:prepper_robot.py",
+      "source/prepper_robot.py",
+      "sed -n 60,70p source/prepper_robot.py; sed -n 109,177p source/prepper_robot.py",
+      "",
+      3683
+     ],
+     [
+      16,
+      "other",
+      "shared:prepper_robot.py",
+      "source/prepper_robot.py",
+      "sed -n 220,465p source/prepper_robot.py",
+      "",
+      5485
+     ],
+     [
+      17,
+      "other",
+      "other",
+      "",
+      "sed -n '71,180p' /tmp/claude-limits/print-1250-14714.txt",
+      "",
+      5576
+     ],
+     [
+      19,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "^def \\|^class \\|NEAR",
+      "",
+      4974
+     ],
+     [
+      20,
+      "other",
+      "shared:sets.py",
+      "source/sets.py",
+      "sed -n 126,200p source/sets.py; sed -n 223,295p source/sets.py",
+      "",
+      4771
+     ],
+     [
+      21,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^\\*?\\*?(1|3|100|104|97|28)\\. ",
+      "",
+      1366
+     ],
+     [
+      22,
+      "other",
+      "guides",
+      "guides/film-quality-rules.md",
+      "^\\| (1|3|100|97|28|102|96|78) \\|",
+      "",
+      3459
+     ],
+     [
+      23,
+      "other",
+      "shared:propsheet.py",
+      "guides/film-quality-rules.md source/propsheet.py source/garmentcheck.py",
+      "^| 100 |",
+      "",
+      4604
+     ],
+     [
+      24,
+      "other",
+      "shared:catalogue.py",
+      "source/catalogue.py",
+      "python3 source/catalogue.py find \"hooded cloaked figure with a metal mask, armou",
+      "",
+      433
+     ],
+     [
+      25,
+      "other",
+      "guides",
+      "guides/figure-rig.md",
+      "^#",
+      "",
+      826
+     ],
+     [
+      26,
+      "other",
+      "shared:vetoed.py",
+      "guides/figure-rig.md source/vetoed.py",
+      "sed -n 26,58p guides/figure-rig.md; sed -n 1,50p source/vetoed.py | cut -c1-200",
+      "",
+      5502
+     ],
+     [
+      27,
+      "other",
+      "shared:vetoed.py",
+      "source/vetoed.py",
+      "^def picture",
+      "",
+      2417
+     ],
+     [
+      28,
+      "other",
+      "shared:midterminal_set.py",
+      "source/midterminal_set.py",
+      "^def render",
+      "",
+      3427
+     ],
+     [
+      29,
+      "other",
+      "shared:midterminal_cast.py",
+      "source/midterminal_cast.py",
+      "SATAN\\b\\|SATAN =",
+      "",
+      2825
+     ],
+     [
+      30,
+      "other",
+      "shared:midterminal_cast.py",
+      "source/midterminal_cast.py",
+      "def \\|wings\\|horns",
+      "",
+      3018
+     ],
+     [
+      31,
+      "other",
+      "shared:midterminal_cast.py",
+      "source/midterminal_cast.py",
+      "sed -n 350,392p source/midterminal_cast.py; sed -n 124,135p source/midterminal_c",
+      "",
+      5809
+     ],
+     [
+      32,
+      "other",
+      "shared:midterminal_cast.py",
+      "source/midterminal_cast.py source/views.py source/burnham.py source/body.py",
+      "satan_head\\b\\|satan_torso\\|HEADS\\[\\|TORSOS\\[\\|\\.HEADS\\|\\.TORSOS",
+      "",
+      549
+     ],
+     [
+      33,
+      "other",
+      "shared:body.py",
+      "source/body.py source/views.py source/traitors_cast.py",
+      "HEADS\\|TORSOS",
+      "",
+      2076
+     ],
+     [
+      34,
+      "other",
+      "shared:body.py",
+      "source/body.py source/views.py",
+      "^def person",
+      "",
+      3241
+     ],
+     [
+      35,
+      "other",
+      "shared:views.py",
+      "source/views.py source/views_*.py source/*.py source/body.py",
+      "def person\\|^person\\|def _person",
+      "",
+      463
+     ],
+     [
+      36,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py",
+      "sed -n 280,300p source/views_d.py; sed -n 529,620p source/views_d.py | cut -c1-1",
+      "",
+      9054
+     ],
+     [
+      37,
+      "other",
+      "shared:freeze.py",
+      "source/freeze.py source/body.py",
+      "'bottom'",
+      "",
+      572
+     ],
+     [
+      38,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/body.py",
+      "python3 source/notesteps.py note \"1: build the battlefield set, two cameras, Sen",
+      "",
+      1605
+     ],
+     [
+      40,
+      "other",
+      "shared:held3d.py",
+      "source/held3d.py",
+      "sed -n 1,23p source/held3d.py; sed -n 33,42p source/held3d.py; sed -n 64,75p sou",
+      "",
+      2750
+     ],
+     [
+      42,
+      "other",
+      "other",
+      "",
+      "cd /tmp/claude-0/s/010119644655/scratchpad && curl -s -A \"animation-research-bot",
+      "",
+      319
+     ],
+     [
+      48,
+      "other",
+      "shared:satire_template.py",
+      "source/satire_template.py",
+      "cd /home/user/Animation- && sed -n 160,240p source/satire_template.py",
+      "",
+      3964
+     ],
+     [
+      49,
+      "other",
+      "shared:plan.py",
+      "source/plan.py",
+      "sed -n 1,60p source/plan.py | cut -c1-200",
+      "",
+      3721
+     ],
+     [
+      50,
+      "other",
+      "shared:views_d.py",
+      "source/views_d.py source/midterminal_set.py",
+      "j.get('pre'\\|j.get('post'\\|j.get('after'\\|j.get('over_body'\\|j.get('top'",
+      "",
+      503
+     ],
+     [
+      51,
+      "other",
+      "shared:body.py",
+      "source/body.py source/views_d.py",
+      "head(img, p\\|HEADS\\b",
+      "",
+      2718
+     ],
+     [
+      58,
+      "film",
+      "after show",
+      "source/dumbsday_sentinel.py",
+      "def hand_parts",
+      "",
+      1554
+     ],
+     [
+      60,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py",
+      "python3 source/notesteps.py note \"2: the Sentinels (giant robots) beside the tra",
+      "",
+      95
+     ],
+     [
+      62,
+      "film",
+      "after show",
+      "source/dumbsday_sentinel.py source/burnham.py",
+      "def poly\\|def line\\|def ell",
+      "",
+      927
+     ],
+     [
+      75,
+      "film",
+      "after show",
+      "source/dumbsday_plan.py source/dumbsday_set.py",
+      "'L':",
+      "",
+      229
+     ],
+     [
+      77,
+      "other",
+      "shared:notesteps.py",
+      "source/notesteps.py source/views*.py",
+      "def standing\\b\\|^def standing",
+      "",
+      306
+     ],
+     [
+      78,
+      "other",
+      "shared:views.py",
+      "source/views.py",
+      "sed -n 215,245p source/views.py",
+      "",
+      2584
+     ],
+     [
+      90,
+      "film",
+      "after show",
+      "source/dumbsday_doom.py source/notesteps.py",
+      "python3 - <<'EOF' p='source/dumbsday_doom.py' s=open(p).read() for a,b in [(\" p.",
+      "",
+      106
+     ],
+     [
+      97,
+      "other",
+      "shared:garmentcheck.py",
+      "source/garmentcheck.py",
+      ", ",
+      "",
+      203
+     ],
+     [
+      101,
+      "other",
+      "other",
+      "source/fonts/DejaVuSans-Bold.ttf",
+      "cat > /tmp/claude-0/s/010119644655/scratchpad/dd/mksheet.py <<'EOF' import sys, ",
+      "",
+      31
+     ],
+     [
+      107,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "sed -n 1110,1135p source/handover.py",
+      "",
+      1224
+     ],
+     [
+      108,
+      "other",
+      "shared:garmentcheck.py",
+      "source/dumbsday*.py source/garmentcheck.py",
+      "git add -A source/dumbsday*.py source/garmentcheck.py notes/ references/ animati",
+      "",
+      918
+     ],
+     [
+      109,
+      "other",
+      "shared:handover.py",
+      "source/handover.py",
+      "git status -sb | head -2; git log --oneline -1 origin/claude/create-claude-md-oe",
+      "",
+      865
+     ],
+     [
+      110,
+      "film",
+      "after show",
+      "source/dumbsday.py notes/dumbsday.md source/handover.py",
+      "s `check` (picture() still the template",
+      "",
+      590
+     ],
+     [
+      111,
+      "film",
+      "after show",
+      "source/dumbsday.py notes/dumbsday.md notes/logs",
+      "git add source/dumbsday.py notes/dumbsday.md notes/logs 2>/dev/null; git commit ",
+      "",
+      62
+     ]
+    ]
+   },
+   "notes_auto": 0
   }
  ],
  "checks": {},
