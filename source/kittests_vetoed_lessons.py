@@ -123,3 +123,52 @@ def pop_finder_on_every_finished_video():
     if [round(t, 1) for t, _, _ in real] != [29.2]:
         bad.append(f'posted Vetoed 28.0-29.8 s: {real} (wanted the bottle at 29.21 s alone)')
     return not bad, '; '.join(bad) or f'{line[:150]}; old: {got["old"][0][:60]}; Vetoed: {real}'
+
+
+@test
+def every_note_gets_a_table_row():
+    """Fix 4 (Sam's Y, 18 Dec): Vetoed's notes from the side chats never reached its notes table (2 rows, both the
+    tie), so no note was asked "what should have caught it?" or "has Sam said it before?". Sam's own words from the
+    final chat (15-16 s glitch, Trump small, THE BOTTLE JUST DISAPPEARS) against the notes as they stood after it
+    (866c255): the old end check stopped nothing (its lines were advice); the new one stops on each note with no row,
+    stops on a row with "should have caught" or "given before" blank, and is clean once full rows are written. Answers
+    and process asks (a Y, "pass over to an Opus chat") are not notes."""
+    import subprocess
+    import handover as H
+    bad = []
+    tr = H.turns(os.path.join(HERE, '..', 'notes', 'ledger', 'sam', 'zxxpd3fs.md'))
+    tmp = tempfile.mkdtemp(prefix='kt-table-')
+    p = os.path.join(tmp, 'vetoed.md')
+    with open(p, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', os.path.join(HERE, '..'), 'show', '866c255:notes/vetoed.md'],
+                                capture_output=True, text=True).stdout)
+    old_stops = [f for f in H.check(tr, H.note_lines(p)) if f.startswith('STOP:')]
+    if old_stops:
+        bad.append('the old check already stopped')
+    new = H.table_faults(tr, 'vetoed', path=p)
+    for want in ('seconds 15-16', 'BOTTLE JUST DISAPPEARS', 'looks a bit small'):
+        if not any(want in f and f.startswith('STOP: NO NOTES ROW') for f in new):
+            bad.append(f'no stop for "{want}"')
+    if any('Opus chat' in f or 'opt-in' in f for f in new):
+        bad.append('a process ask was called a note')
+    if H.is_note('Y') or H.is_note('1 Y, 2 N'):
+        bad.append('an answer called a note')
+    txt = open(p).read()
+    half = '| 3 | desk | 15-16 s | seconds 15-16: a bunch of new pictures that freak out | | | no critique | open |\n'
+    full = ('| 3 | desk | 15-16 s | seconds 15-16: a bunch of new pictures that freak out; new pictures | new kind | pop finder '
+            '(not run on the finished video) | no critique | fixed |\n'
+            '| 4 | desk | 29.2 s | THE BOTTLE JUST DISAPPEARS as the fires start to spread | seen before (permanence) | '
+            'permanence | no critique | fixed |\n'
+            '| 5 | desk | - | Trump still looks a bit small, smaller than he did in MidTerminal; time to fix; why | '
+            'seen before (too far away x3) | none | no critique | open |\n')
+    anchor = '|---|------|------|------|------|--------------------|------------------|--------|\n'
+    i = txt.index(anchor, txt.index('## Notes')) + len(anchor)
+    rows_end = txt.index('\n\n', i) + 1
+    open(p, 'w').write(txt[:rows_end] + half + txt[rows_end:])
+    if not any('NOTES ROW HALF' in f for f in H.table_faults(tr, 'vetoed', path=p)):
+        bad.append('a half row passed')
+    open(p, 'w').write(txt[:rows_end] + full + txt[rows_end:])
+    left = H.table_faults(tr, 'vetoed', path=p)
+    if left:
+        bad.append(f'full rows still stopped: {left[0][:80]}')
+    return not bad, '; '.join(bad) or f'old check: no stop; new: {len(new)} stop(s) until each note has a full row'
