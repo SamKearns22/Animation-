@@ -10,6 +10,9 @@ with the hands put on the grip points where the camera sees them, it sat in true
 - `hold(j, cam, x, z, yaw, place, grips, draw, ...)`: both hands (or one) onto the grips, nearest shoulder to nearest
   grip; the prop drawn with them (`draw(p, j2)`, its hands over it); when the prop is nearer the lens than the
   shoulders, the arms go behind it and only the hands over (views' 'wrap', Patriots 3 note 12).
+- `carried(j, cam, x, z, props)`: the same marks for hands a move puts by its own keys (a pour, a carry): j's props,
+  'grip' and 'wrap' from the camera, by hold's one rule (Vetoed lessons fix 10: the pour practice set its own grip
+  and lost 'wrap', so the arm was drawn over the bottle it held, as on Patriots 3 before note 12).
 
 `place` is lying.place(cam, x, z, ground, height): (Xf, Yf, s, e, c), the same numbers views.person is drawn with.
 Use it with lying.stand (same camera, same place) or a film's own call of views.person(..., tilt=(e, c)).
@@ -89,11 +92,35 @@ def hold(j, cam, x, z, yaw, place, grips, draw, height=1.75, one_hand=False, rea
     j['props'] = [draw]
     j['grip'] = {sd for sd, _ in pairs}
     W = centre if centre is not None else tuple(np.mean(np.asarray(grips, float), 0))
-    if math.dist(cam.pos, W) < math.dist(cam.pos, (x, shoulders, z)) - 0.15:
+    if wraps(cam, W, x, z, shoulders):
         j['wrap'] = set(j['grip'])
     if points is not None:
         prop_marks(draw, cam, x, z, points, height)
     return pairs
+
+
+def wraps(cam, centre, x, z, shoulders=1.35):
+    """hold's one rule for 'wrap': the prop's middle (a world point) is nearer the lens than the shoulders (`shoulders`
+    metres up at x, z) by more than 15 cm, so the arm goes behind it and only the hand over."""
+    return math.dist(cam.pos, centre) < math.dist(cam.pos, (x, shoulders, z)) - 0.15
+
+
+def carried(j, cam, x, z, props, shoulders=1.35):
+    """Marks props held in hands a move has already put by its own keys (a pour, a carry, a throw): props is
+    {side: (draw, centre)}: draw None for an empty hand; centre the prop's middle in the world (metres), required,
+    since the camera decides 'wrap' (a held prop without it raises). Sets
+    j['props'] (each draw marked held), j['grip'] (the sides holding something) and j['wrap'] (those whose prop is
+    nearer the lens than the shoulders: hold's rule, `wraps`). The shared part for any hold not on hold()'s grips;
+    a practice that sets j['grip'] itself skips 'wrap' (Vetoed lessons fix 10). Returns j."""
+    held = [(sd, d, c) for sd, (d, c) in sorted(props.items()) if d is not None]
+    if any(c is None for _sd, _d, c in held):
+        raise ValueError("held3d.carried: a held prop needs its middle in the world (the camera decides 'wrap')")
+    for _, d, _c in held:
+        d.held = True
+    j['props'] = [d for _, d, _c in held]
+    j['grip'] = {sd for sd, _d, _c in held}
+    j['wrap'] = {sd for sd, _d, c in held if wraps(cam, tuple(c), x, z, shoulders)}
+    return j
 
 
 HEAD_UP, HEAD_R = 1.62, 0.11      # m for a 1.75 m person: the head's middle above the floor, and its half width

@@ -4,6 +4,7 @@ Each test puts the old behaviour back for a moment and passes only if the old on
     python3 source/kittests.py --names NAME
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -235,3 +236,63 @@ def approved_vetoed_parts_catalogued():
     if not before:
         bad.append('the old catalogue showed no fault')
     return not bad, '; '.join(bad) or f'all four approved parts found first; the old catalogue missed {len(before)}'
+
+
+@test
+def practice_calls_the_shared_kit():
+    """Fix 10 (Sam's Y, 18 Dec): Vetoed's pour practice set its own grip and lost held3d's 'wrap', so the arm was drawn
+    over the bottle it held (fixed on The Patriot 3). Now (a) the shared kit has the missing part: held3d.carried marks a
+    hold whose hands a move keys itself, with hold's one 'wrap' rule (a prop nearer the lens than the shoulders), and
+    refuses a held prop with no place in the world; (b) kitreuse flags the pour practice as it stood (377ea3feb: own
+    grip, no wrap) and the failed axe's own hold() and Pool render, and passes the same pose put through
+    held3d.carried; (c) handover end runs it on the practice files a chat changed."""
+    import subprocess
+    import types
+    import held3d
+    import kitreuse
+    import handover
+    root = os.path.join(HERE, '..')
+    bad = []
+    cam = types.SimpleNamespace(pos=(0.0, 1.5, 4.0))                    # a lens 4 m in front of him
+    draw = lambda p, j2: None
+    j = {}
+    held3d.carried(j, cam, 0.0, 0.0, {'R': (draw, (0.1, 1.1, 0.5)), 'L': (None, None)})
+    if j.get('grip') != {'R'} or j.get('wrap') != {'R'} or not getattr(j['props'][0], 'held', False):
+        bad.append(f'carried: a bottle 50 cm in front of him gave grip {j.get("grip")} wrap {j.get("wrap")}')
+    j = {}
+    held3d.carried(j, cam, 0.0, 0.0, {'R': (draw, (0.3, 1.0, -0.1))})
+    if j.get('wrap'):
+        bad.append('carried: a prop at his side was marked wrap')
+    for c in ((0.1, 1.1, 0.5), (0.3, 1.0, -0.1)):                       # one rule with hold
+        if held3d.wraps(cam, c, 0.0, 0.0) != (math.dist(cam.pos, c) < math.dist(cam.pos, (0.0, 1.35, 0.0)) - 0.15):
+            bad.append(f'wraps differs from hold\'s rule at {c}')
+    try:
+        held3d.carried({}, cam, 0.0, 0.0, {'R': (draw, None)})
+        bad.append('carried took a held prop with no place in the world')
+    except ValueError:
+        pass
+    old = subprocess.run(['git', '-C', root, 'show', '377ea3feb:notes/learn/vetoed-props/pourmatch.py'],
+                         capture_output=True, text=True).stdout
+    if not old:
+        return False, 'the old pour practice (377ea3feb) is not in this copy\'s history: fetch the full history'
+    p = os.path.join(root, 'notes', 'learn', 'vetoed-props', 'pourmatch.py')
+    if not any('own hold in pose()' in f for f in kitreuse.faults(p, old)):
+        bad.append('kitreuse missed the old pour practice\'s own grip')
+    fixed = '\n'.join(ln for ln in old.splitlines()) + '''
+
+def pose(j, t):
+    import held3d
+    held3d.carried(j, cam(), 0.0, 0.0, {'R': (bottle_prop(0.0), (0.0, 1.1, 0.4))})
+'''
+    tree_old = [f for f in kitreuse.faults(p, fixed) if 'pose()' in f]
+    if len(tree_old) != 1:      # the old pose() still flagged, the new one (same name, through carried) is not
+        bad.append(f'kitreuse on a pose through held3d.carried: {tree_old}')
+    axe = kitreuse.faults(os.path.join(root, 'notes', 'learn', 'vetoed-props', 'axe.py'))
+    for want in ('own copy of held3d.hold', 'own render'):
+        if not any(want in f for f in axe):
+            bad.append(f'kitreuse missed the failed axe\'s {want}')
+    if not kitreuse.is_practice('notes/learn/x/y.py') or kitreuse.is_practice('source/vetoed.py'):
+        bad.append('practice files misjudged')
+    if 'kitreuse' not in open(handover.__file__, encoding='utf-8').read():
+        bad.append('handover end does not run kitreuse')
+    return not bad, '; '.join(bad) or 'carried sets wrap by the camera; the old pour and the axe flagged, carried passes'
