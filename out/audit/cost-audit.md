@@ -44,10 +44,10 @@ I have not estimated savings in points, because I can't support them yet. Each i
 
 # What the notes show, and how to build better solutions to them
 
-I read the notes tables that exist: Huangderful (34 notes) and Vetoed (16). Coplifting and dwpd have no such table, so I could not sort their notes.
+I read the notes tables that exist: Huangderful (34 notes) and Vetoed (16). Coplifting and dwpd did record Sam's notes, but as prose in their handovers and note files, not in a sorted table, so I have not sorted them.
 
 - **About half are Sam's own choices** (13 of 34 and 9 of 16). Rounds caused by choices are the work, not waste. The rest are mistakes (8 and 7), plus 13 Huangderful notes never sorted.
-- **The picture check (critique) saw none of the 15 mistakes** before Sam did.
+- **The picture check (critique) caught none of the 15 mistakes**, but for most it was never asked: the tables record it as not run for 10 and as unrecorded for 5. Huangderful's table was written on 9 December, after the film, so its columns are partly reconstructed.
 - **Why Vetoed's 7 mistakes got through** (each is recorded with the tool that should have caught it):
   - *The check existed but was not run on the finished film:* the chair jump and the freak-out pictures at 15–16 s. The finder for these only ran on parts. It now runs on every finished video (fix 1, 18 Dec).
   - *The check could not see:* the axe was never recorded, so it passed through his body; the bottle's grip was lost; nothing watched for the bottle vanishing. Fixed after the fact (fix 10, rule 105).
