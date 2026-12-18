@@ -17,6 +17,7 @@ Office kit. Screenplay and title given by Sam, 17 Dec 2026.
 - **Sam's Y (18 Dec, pour-and-match chat 3):** the pour and match (animations/vetoed/pour-and-match.mp4, the new bottle) goes into the animatic as it is.
 - **Needs Sam:** Y to board 2. (Tie and collar, note 2: Sam, 17 Dec: "Phenomenal work. This was way more what I was hoping for originally." Done; pocket welt and button kept.)
 - **Complex-move fixes (process job, 17 Dec):** the axe's 10 faults now held by the shared kit (rule 102 (a)-(f); notes/learn/process/complex-move-fixes.md). For Vetoed: seated/rising Trump now gets his true distance (cover.at), the whole axe is recorded at its depth; axe, pour and pistol clips rechecked: no new fault lines. Any NEW move here: moveplan.record needs span, judged poses, held keys and a clean every-frame gate, or the clip will not send.
+- **Prop sheets (rule 100 wider, Sam's Y 18 Dec):** every send of Vetoed now advises on 5 props (axe, kerosene bottle, matchbox, match, bill): each needs a photo line in references/props.txt and a look at its sheet (notes/props/vetoed/; `propsheet.py status vetoed`). The sheets show the matchbox almost wholly hidden in the fist.
 - **Read:** source/vetoed.py MAP; guides/satire.md Movement.
 - **Lost / Added:** Lost: the two chairs before the desk (Sam: Y). Added: props drawn bigger than life (gun 1.8x, bottle 1.5x, match 2.2x) to read on a phone; a flag pin on the aide (not drawn yet).
 - **Open rule requests:** none.
@@ -33,11 +34,12 @@ Unmeasured share of the total: about a third (the axe, pour and match moves have
 | Trump, seated then standing | KNOWN: midterminal_cast.TRUMP; huangderful_s4 seated at the desk; sitting.py stand_up | front view at the desk | cast | 0.2 | reuse | |
 | Trump walking out left and back (side / three-quarter view) | NEW: his face is front-on only (Sam, 5 Dec, Huang-derful note 44) | his own measured face turned | cast | 2.0 | pose-kits 'turned' about 2% | |
 | Republican aide | NEW (people kit, no likeness) | young man, suit; front, side, back on the cast sheet | cast | 1.0 | coplifting cast 2.5 (four people) | |
-| The bill (a sheet of paper) | NEW, small | shows 4 bullet holes, then chopped into pieces, wet, burning | cast | 0.3 | unmeasured | |
-| Pistol | KNOWN: prepper_cast.glock; prepper_fx muzzle flash | held one-handed, aimed down at the desk | cast | 0.2 | reuse | |
-| Axe | NEW prop | wood handle, steel head; side view only | cast | 0.4 | unmeasured | |
-| Kerosene bottle | NEW prop | side view, tips to pour; stream of liquid | cast | 0.4 | unmeasured | |
-| Matchbox and match | NEW prop | tiny: strike, flame | cast | 0.3 | unmeasured | |
+| The bill | NEW prop, drawn in vetoed.paper_item, vetoed_props.held_paper (a sheet of paper; Sam, 18 Dec: it counts as a prop) | shows 4 bullet holes, then chopped into pieces, wet, burning | cast | 0.3 | unmeasured | |
+| Pistol | KNOWN prop: prepper_cast.glock; prepper_fx muzzle flash | held one-handed, aimed down at the desk | cast | 0.2 | reuse | |
+| Axe | NEW prop, drawn in vetoed_axe._draw_axe_on | wood handle, steel head; side view only | cast | 0.4 | unmeasured | |
+| Kerosene bottle | NEW prop, drawn in pourmatch.bottle_prop, pourmatch.bottle_desk_item | side view, tips to pour; stream of liquid | cast | 0.4 | unmeasured | |
+| Matchbox | NEW prop, drawn in pourmatch.box_prop | tiny (one prop per row: Sam, 18 Dec) | cast | 0.15 | unmeasured | |
+| Match | NEW prop, drawn in pourmatch.match_prop, pourmatch.match_fall_item | tiny: strike, flame | cast | 0.15 | unmeasured | |
 | Desk on fire, flames to the end | KNOWN: fxsprites fire_sprite | whole desk top burning, they stare across it | moves | 1.0 | MidTerminal flames (unmeasured) | |
 | Move: aide walks in, lays paper down | KNOWN walk-in; NEW lay-down (moveplan) | hand to desk top | moves | 0.6 | coplifting moves 4.6 / 8 | |
 | Move: Trump stands, draws pistol, 4 shots, eyes on aide | NEW (moveplan) | arm down to paper, head up; recoil x4 | moves | 1.0 | coplifting moves | |

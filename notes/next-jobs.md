@@ -3,6 +3,11 @@
 ## House of Commons set (Sam, 18 Dec: Q2 Y, Q3 Y, Q4 Y; plan chat session_01U3pKR1rafkLyt4q8xV6mey, Opus high)
 Plan: notes/commons/construction-plan.md (read its sections 3, 4, 6, 7, "Sam's answers" and "For Claude" only). References: references/commons/.
 Order: (a) name the front-benchers beside Burnham (besides Healey) and beside Badenoch from named photos of 17 Dec 2026 (Parliament TV stills + captioned news photos; Q2); (b) fix the room's sizes by lining our cameras up with the 12 stills on notes/commons/camera-angles.jpg; build the chamber once in 3D in metres (places kit + solid room + the Prepper house pattern), empty, looked at through all 12 cameras at phone size, new pieces critiqued alone (rule 89); (c) the practice shot: the full room from camera 2 (hundreds seated, stepped rows); (d) long hair, the solid long cut (Q3; costed on its own line: learning, not a film). Q1 needs no answer until a script.
+Chat 2 (18 Dec, session_01U3pKR2kByQZKYbUhVCJgBb): (a) DONE: no news photo names them, so faces matched to
+Parliament's official portraits; sheet notes/commons/front-benchers.jpg sent; sure: Rayner, Mahmood, Burghart;
+likely Powell; unsure: Reeves (red jacket), Whately or Trott (purple dress): asked Sam. (b) BUILT, partly lined up:
+source/commons_set.py; sheet notes/commons/empty-chamber-12-cameras.jpg sent; camera 1 not lined up, camera 9 off, no
+carving yet, no critique yet. (c) and (d) NOT STARTED. Next: the plan file's "Next chat (build chat 3)".
 
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
@@ -14,12 +19,18 @@ For Claude (6 Dec end check, not this chat's, left named): FREEZE dwpd-final.mp4
 Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .claude/hooks/limits.py, source/stagelabel.py, notes/model-test/, notes/known-fixes.md.
 
 
-## Rule 100's wider reach (Sam's Y, 18 Dec; tool job, process cost; chat session_01U3pKR1GrdZTZn5pqSyVYLH): steps 1-2 done, WAITING on Sam
-- Step 1 (read-only): all four plan tables read (vetoed 23 rows, coplifting 12, huangderful 12, dwpd 8: dwpd's is the older 4-column "Estimate" table). Only Vetoed marks props ("NEW prop": Axe, Kerosene bottle, Matchbox and match = 3). The bill ("NEW, small"), Coplifting's bag for life (in a cast row) and DWP'd's note and bin (no row) are props the tool cannot tell apart: the format is too loose outside Vetoed.
-- Proposed (asked Sam, not changed): every prop row's KNOWN/NEW cell starts "NEW prop" or "KNOWN prop", one prop per row; the template line says so.
-- Step 2: notes/learn/process/propsheet-plan-reach-demo.py (read-only): today the send gate passes a Vetoed picture (propsheet.film_of finds no places file, so faults() never runs); the wider reach refuses it for all three props (no photo line, no sheet).
-- Honest limit: note 10 (pistol) was a KNOWN reused prop and a size choice; the wider reach (NEW only) would not have caught it. It covers note 9.
-- Step 3 on Sam's Y: plan rows feed propsheet.uses/faults; code_key for a plan prop = hash of its drawing file (named in the row once built); send_faults finds films by notes/FILM.md too; kittest plan_props_reach (old reach misses a plan prop drawn in a film's own file); Vetoed's three are NEW (not added to props-before.txt). Estimated cost: one photo line, one sheet, one look per new prop (unmeasured; about 0.1% of a week each).
+## Rule 100's wider reach (Sam's Y to 1-3, 18 Dec; tool job, process cost; chat session_01U3pKR1GrdZTZn5pqSyVYLH): BUILT
+- Sam's Y: 1 plans mark "NEW prop" / "KNOWN prop", one per row (template says so); 2 the bill is a new prop; 3 build.
+- Built in source/propsheet.py ("props named in the plan"): plan_props reads the plan table; a NEW prop row names its
+  drawing functions ("NEW prop, drawn in MODULE.function, ..."); the sheet cuts the prop from the film's own frames
+  (sampled every 0.5 s; up to 3 per shot drawn at 2x with and without it). send_faults finds films by their plan too.
+  Kittest prop_sheet_plan_reach (red on the old tool: the send step said nothing about Vetoed; green now);
+  prop_sheet_rule still green. override_word was red before this change (rule 93 made sends advise): marked out-of-date.
+- Vetoed: 5 rows marked (Axe, Kerosene bottle, Matchbox, Match, The bill; "Matchbox and match" split); all 5 sheets
+  drawn (notes/props/vetoed/), none has a photo line or a look yet: the Vetoed chat's job (about 0.1% of a week each).
+  The sheets show the matchbox almost wholly hidden in the fist and the match as a red dot, then a thin line.
+- Limit: KNOWN reused props (the pistol, note 10) are outside the rule, as before.
+- Branch not merged, named (start rule): claude/vetoed-lessons-repair-2 (another chat's work, 18 Dec).
 
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
