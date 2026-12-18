@@ -1,0 +1,237 @@
+"""kittests_vetoed_lessons: the repairs from Vetoed's lessons (Sam's answers, 18 Dec; notes/vetoed-lessons-job.md).
+Each test puts the old behaviour back for a moment and passes only if the old one fails and the new one holds.
+
+    python3 source/kittests.py --names NAME
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+from kittests import test  # noqa: F401  (the shared helpers stay in kittests.py)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+@test
+def film_run_directly_draws_steady():
+    """Fix 3 (Sam's Y, 18 Dec): Vetoed's final drew 4 frames (17.08-17.5 s) as a wide room view. Cause, proven: the
+    film ran as `python3 source/vetoed.py final`, so it was the module __main__; the axe's code then said `import
+    vetoed`, which loaded a SECOND copy of the film, whose top line `B.SS = body.SS = 1` put the drawing size back to
+    half in the middle of the first axe frame of each of the four workers (the final draws at 2). Here a made-up film
+    does the same: (a) through film_engine.one_copy the import finds the running film and the size holds; the old
+    way it drops to 1; (b) a frame whose drawing size changes while it is drawn is drawn again (film_engine._frame)."""
+    import film_engine as E
+    bad = []
+    tmp = tempfile.mkdtemp(prefix='kt-steady-')
+    with open(os.path.join(tmp, 'steadyfilm.py'), 'w') as fh:
+        fh.write(f'''import sys
+sys.path.insert(0, {HERE!r})
+import burnham as B
+B.SS = 1                      # a film's top-level setting, as Vetoed's
+def picture(t):
+    import steadyhelper       # kit or practice code that imports the film by name
+    return steadyhelper.draw(t)
+if __name__ == '__main__':
+    import film_engine as E
+    if sys.argv[1] == 'new':
+        E.one_copy(sys.modules['__main__'])
+    B.SS = 2                  # the final: drawn at twice the size
+    print('SIZE', picture(17.08))
+''')
+    with open(os.path.join(tmp, 'steadyhelper.py'), 'w') as fh:
+        fh.write('def draw(t):\n    import steadyfilm\n    import burnham\n    return burnham.SS\n')
+    got = {}
+    for how in ('old', 'new'):
+        r = subprocess.run([sys.executable, os.path.join(tmp, 'steadyfilm.py'), how], capture_output=True, text=True,
+                           cwd=tmp, timeout=300)
+        got[how] = next((ln.split()[1] for ln in r.stdout.splitlines() if ln.startswith('SIZE')), 'crashed: ' + r.stderr[-200:])
+    if got['old'] != '1':
+        bad.append(f'the old way did not show the fault (size {got["old"]})')
+    if got['new'] != '2':
+        bad.append(f'one_copy: the size still dropped mid-frame ({got["new"]})')
+    # (b) the steady frame: a drawing that changes the size part way (first time only) is drawn again
+    import burnham
+    keep_job, keep_once, keep_ss = dict(E._JOB), E._frame_once, burnham.SS
+    calls = []
+
+    def once(args):
+        calls.append(args)
+        if len(calls) == 1:
+            burnham.SS = 1                        # an import mid-frame putting the size back
+        return burnham.SS
+    try:
+        E._JOB.clear()
+        E._JOB.update(fps=12, ss=2, set_ss=lambda s: setattr(burnham, 'SS', s))
+        E._frame_once = once
+        burnham.SS = 2
+        old = once((205, True))                   # the old _frame: drawn once, whatever happened
+        calls.clear()
+        E._JOB['set_ss'](2)
+        new = E._frame((205, True))
+    finally:
+        E._JOB.clear()
+        E._JOB.update(keep_job)
+        E._frame_once = keep_once
+        burnham.SS = keep_ss
+    if old != 1:
+        bad.append('the old single draw did not show the fault')
+    if new != 2 or len(calls) != 2 or calls[1][1] is not False:
+        bad.append(f'steady frame: size {new}, drawn {len(calls)} time(s)')
+    return not bad, '; '.join(bad) or (f'run directly: size {got["old"]} the old way, {got["new"]} through one_copy; '
+                                       f'a frame whose size changed mid-draw drawn again at {new}')
+
+
+@test
+def pop_finder_on_every_finished_video():
+    """Fix 1 (Sam's Y, 18 Dec): the bottle vanished from the posted Vetoed at 29.21 s and no tool watched the finished
+    video. finish.py now runs the pop finder (popcheck.stamp) over the clean render of every video it makes, records
+    it beside the video with a sheet, and prints its "Checks:" line; the send gate carries it (advice only, rule 93).
+    A made-up film whose white box vanishes at 1.5 s (1.36 s delivered at 1.1x): the old finish (no finder) lists
+    nothing; the new one names the vanishing box, and a smoothly moving box is not called a pop. Also the real case:
+    on the posted Vetoed between 28.0 and 29.8 s the only pop is the bottle at 29.21 s."""
+    import tempfile
+    import popcheck
+    from kittests import _finish_fake
+    bad = []
+    box = "drawbox=x=200:y=400:w=60:h=120:color=white:t=fill:enable='lt(t,1.5)',drawbox=x='40+40*t':y=700:w=50:h=50:color=yellow:t=fill"
+    got = {}
+    for how in ('old', 'new'):
+        tmp = tempfile.mkdtemp(prefix=f'kt-pops-{how}-')
+        keep = popcheck.stamp
+        if how == 'old':
+            popcheck.stamp = lambda clean, dst, speed=1.0: 'Checks: (the old finish ran no pop finder)'
+        try:
+            out, why = _finish_fake(tmp, vf=box)
+        finally:
+            popcheck.stamp = keep
+        if not out:
+            return False, f'{how} finish refused: {why}'
+        got[how] = (popcheck.checks_line(out), popcheck.send_faults(out),
+                    os.path.exists(out + popcheck.SIDE) and json.load(open(out + popcheck.SIDE))['pops'])
+    line, concern, pops = got['new']
+    if not pops or not any(abs(t - 1.5 / 1.1) < 0.15 and 'middle' in w for t, w, _ in pops):
+        bad.append(f'the vanishing box not found: {pops}')
+    if pops and any(w.startswith('bottom') for _, w, _ in pops):
+        bad.append(f'the moving box called a pop: {pops}')
+    if not concern or 'one frame' not in concern[0]:
+        bad.append(f'the send gate did not carry it: {concern}')
+    if got['old'][2] or 'DID NOT RUN' not in got['old'][0]:
+        bad.append('the old finish did not show the gap')
+    real, _ = popcheck.video(os.path.join(HERE, '..', 'animations', 'vetoed-vertical.mp4'), 28.0, 29.8)
+    if [round(t, 1) for t, _, _ in real] != [29.2]:
+        bad.append(f'posted Vetoed 28.0-29.8 s: {real} (wanted the bottle at 29.21 s alone)')
+    return not bad, '; '.join(bad) or f'{line[:150]}; old: {got["old"][0][:60]}; Vetoed: {real}'
+
+
+@test
+def every_note_gets_a_table_row():
+    """Fix 4 (Sam's Y, 18 Dec): Vetoed's notes from the side chats never reached its notes table (2 rows, both the
+    tie), so no note was asked "what should have caught it?" or "has Sam said it before?". Sam's own words from the
+    final chat (15-16 s glitch, Trump small, THE BOTTLE JUST DISAPPEARS) against the notes as they stood after it
+    (866c255): the old end check stopped nothing (its lines were advice); the new one stops on each note with no row,
+    stops on a row with "should have caught" or "given before" blank, and is clean once full rows are written. Answers
+    and process asks (a Y, "pass over to an Opus chat") are not notes."""
+    import subprocess
+    import handover as H
+    bad = []
+    tr = H.turns(os.path.join(HERE, '..', 'notes', 'ledger', 'sam', 'zxxpd3fs.md'))
+    tmp = tempfile.mkdtemp(prefix='kt-table-')
+    p = os.path.join(tmp, 'vetoed.md')
+    with open(p, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', os.path.join(HERE, '..'), 'show', '866c255:notes/vetoed.md'],
+                                capture_output=True, text=True).stdout)
+    old_stops = [f for f in H.check(tr, H.note_lines(p)) if f.startswith('STOP:')]
+    if old_stops:
+        bad.append('the old check already stopped')
+    new = H.table_faults(tr, 'vetoed', path=p)
+    for want in ('seconds 15-16', 'BOTTLE JUST DISAPPEARS', 'looks a bit small'):
+        if not any(want in f and f.startswith('STOP: NO NOTES ROW') for f in new):
+            bad.append(f'no stop for "{want}"')
+    if any('Opus chat' in f or 'opt-in' in f for f in new):
+        bad.append('a process ask was called a note')
+    if H.is_note('Y') or H.is_note('1 Y, 2 N'):
+        bad.append('an answer called a note')
+    txt = open(p).read()
+    half = '| 3 | desk | 15-16 s | seconds 15-16: a bunch of new pictures that freak out | | | no critique | open |\n'
+    full = ('| 3 | desk | 15-16 s | seconds 15-16: a bunch of new pictures that freak out; new pictures | new kind | pop finder '
+            '(not run on the finished video) | no critique | fixed |\n'
+            '| 4 | desk | 29.2 s | THE BOTTLE JUST DISAPPEARS as the fires start to spread | seen before (permanence) | '
+            'permanence | no critique | fixed |\n'
+            '| 5 | desk | - | Trump still looks a bit small, smaller than he did in MidTerminal; time to fix; why | '
+            'seen before (too far away x3) | none | no critique | open |\n')
+    anchor = '|---|------|------|------|------|--------------------|------------------|--------|\n'
+    i = txt.index(anchor, txt.index('## Notes')) + len(anchor)
+    rows_end = txt.index('\n\n', i) + 1
+    open(p, 'w').write(txt[:rows_end] + half + txt[rows_end:])
+    if not any('NOTES ROW HALF' in f for f in H.table_faults(tr, 'vetoed', path=p)):
+        bad.append('a half row passed')
+    open(p, 'w').write(txt[:rows_end] + full + txt[rows_end:])
+    left = H.table_faults(tr, 'vetoed', path=p)
+    if left:
+        bad.append(f'full rows still stopped: {left[0][:80]}')
+    return not bad, '; '.join(bad) or f'old check: no stop; new: {len(new)} stop(s) until each note has a full row'
+
+
+VETOED_CHATS = ('erhenvmc', 'tvvgjee2', 'fur4mpok', '4yzzuqjn', 'nxtzghzw', 'chf1q7t5', '94ps7nba', 'yfkwxwfy',
+                'zeqjsxb9', '78wxyalu', 'rg6osfgp', 'zxxpd3fs')   # Sam's saved words from Vetoed's chats, side chats too
+
+
+@test
+def vetoed_notes_all_in_its_table():
+    """Fix 5 (Sam's Y, 18 Dec): Vetoed's notes table held 2 rows (the tie) while Sam gave about 15 notes across its
+    chats. Backfilled: every note in Sam's saved words from Vetoed's chats has a full row (should have caught, given
+    before). The table as it stood (866c255) fails the same check."""
+    import subprocess
+    import handover as H
+    root = os.path.join(HERE, '..')
+    tmp = tempfile.mkdtemp(prefix='kt-backfill-')
+    old = os.path.join(tmp, 'vetoed.md')
+    with open(old, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', root, 'show', '866c255:notes/vetoed.md'], capture_output=True,
+                                text=True).stdout)
+    now, before = [], []
+    for c in VETOED_CHATS:
+        tr = H.turns(os.path.join(root, 'notes', 'ledger', 'sam', c + '.md'))
+        now += H.table_faults(tr, 'vetoed')
+        before += H.table_faults(tr, 'vetoed', path=old)
+    rows = len(H.table_rows(os.path.join(root, 'notes', 'vetoed.md')))
+    ok = not now and len(before) >= 10
+    return ok, (f'{rows} rows; Sam\'s notes without a full row: {len(now)} now, {len(before)} in the old table'
+                + ('' if not now else ': ' + now[0][:120]))
+
+
+@test
+def approved_vetoed_parts_catalogued():
+    """Fixes 8 and 9 (Sam's Y, 18 Dec): the parts Sam approved in Vetoed could not be reused: the catalogue led a
+    search for an axe swing, a pour or a fire to the FAILED practice row, had no row for the front-on walk, and said
+    Vetoed's props were "sized up for a phone". Now the approved axe swing (vetoed_axe), pour and match (pourmatch),
+    front walk (moves.front_walk) and floor fire (vetoed.floor_fire_item) come first, every file they name exists, the
+    FAILED rows point at them, and no row sizes a prop up. The catalogue as it stood (866c255) fails each."""
+    import subprocess
+    import catalogue as C
+    root = os.path.join(HERE, '..')
+    tmp = tempfile.mkdtemp(prefix='kt-cat-')
+    old = os.path.join(tmp, 'kit-catalogue.md')
+    with open(old, 'w') as fh:
+        fh.write(subprocess.run(['git', '-C', root, 'show', '866c255:guides/kit-catalogue.md'], capture_output=True,
+                                text=True).stdout)
+    asks = {'axe swing chopping a desk': 'vetoed_axe', 'pour kerosene from a bottle and strike a match': 'pourmatch',
+            'someone walking towards the camera': 'front_walk', 'fire spreading across the floor rug': 'floor_fire_item'}
+
+    def misses(path):
+        out = []
+        for q, want in asks.items():
+            top = C.find(q, n=1, path=path)
+            if not top or 'FAILED' in top[0][1] or want not in top[0][2] + top[0][1]:
+                out.append(f'"{q}" -> {top[0][1][:40] if top else "nothing"}')
+        txt = open(path or C.CATALOGUE).read()
+        if 'sized up for a phone' in txt:
+            out.append('props sized up for a phone')
+        return out
+    now, before = misses(None), misses(old)
+    bad = now + C.faults()
+    if not before:
+        bad.append('the old catalogue showed no fault')
+    return not bad, '; '.join(bad) or f'all four approved parts found first; the old catalogue missed {len(before)}'
