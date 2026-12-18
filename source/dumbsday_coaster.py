@@ -76,6 +76,27 @@ def _frame_of(k, t, j=None):
 CP.frame_of = _frame_of
 
 
+def _simulate(secs=SECS):
+    """coaster_practice.simulate, but one job after another inside a render worker (animatic chat 1: the engine's
+    workers are daemon processes, which may not start a pool of their own; the ride's frames came out black)."""
+    import multiprocessing as mp
+    if not mp.current_process().daemon:
+        return _SIM_POOL(secs)
+    CP.setup(secs)
+    jobs = [(k, c) for k in range(len(CP.SEATS)) for c in range(len(CP.make_cloths(k, CP._RUN['poses'][k][0])))]
+    sims, faults = {}, []
+    for k, c, s_, f in map(CP._sim_one, jobs):
+        sims[(k, c)] = s_
+        faults += f
+    CP._RUN['sims'] = sims
+    CP._RUN['cloths'] = {(k, c): CP.make_cloths(k, CP._RUN['poses'][k][0])[c] for k, c in jobs}
+    return sims, faults
+
+
+_SIM_POOL = CP.simulate
+CP.simulate = _simulate
+
+
 def _ready():
     if not _SIM:
         CP.setup(SECS)
