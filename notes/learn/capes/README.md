@@ -1,6 +1,6 @@
 # Capes and a hooded cloak that hang and swing with weight (Dumbsday practice chat, 18 Dec)
 
-Sam's Y (Q7 option 1): practise capes and a cloak as grey clips before any film drawing. Clip:
+**Passed by Sam: 18 Dec (Y).** Sam's Y (Q7 option 1): practise capes and a cloak as grey clips before any film drawing. Clip:
 `capes-practice.mp4` (9 s, front on): a grey man with a red cape walks in three steps and stops; a grey man in a
 green hooded cloak floats, bobs, rises 0.35 m and stops; from 5.2 s a gust from the left that dies away.
 Stills: `still-stopped.png` (4.2 s, the cape swinging on after the stop), `still-gust.png` (6.3 s).
