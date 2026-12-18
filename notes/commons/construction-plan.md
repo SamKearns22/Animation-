@@ -227,7 +227,7 @@ Sheet: notes/commons/front-benchers.jpg (sent to Sam). Directions checked by the
 | 3rd | Shabana Mahmood (Home Secretary; black, purple) | sure |
 | 4th | Lucy Powell (Education; brown) | likely |
 | Badenoch's Speaker-end side | Alex Burghart (glasses, navy) | sure |
-| Badenoch's door-end side | Helen Whately or Laura Trott (patterned purple dress) | not sure: Sam asked |
+| Badenoch's door-end side | Helen Whately (patterned purple dress) | Sam, 18 Dec: "go with your guesses and if it becomes important we can go from there" |
 Faces are not drawn until Sam confirms (step 5 of the build order).
 
 ### (b) The empty chamber in 3D (built 18 Dec, chat 2)
