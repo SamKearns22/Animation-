@@ -200,3 +200,10 @@ the film ends is a fault unless the film's LEAVES names it. Checked on the old c
 Open: the thrown axe leaves the drawing at 23.42 s (it falls below the floor in the flight code); not in LEAVES, so the
 next Vetoed pre-flight stops on it until someone checks where it lands.
 Also found in the final: 4 frames (17.08-17.5 s) came out as a wide room view in the parallel render only; re-drawn singly.
+
+Cost line (recorded every handover; shown to Sam only on a problem): film so far 28.73% of a week (2026-12-17)
+
+## Lessons (18 Dec, kitfilm.py lessons vetoed)
+Posted (Sam, 17 Dec). Lessons not yet acted on: notes/vetoed-lessons.md (8, sent to Sam). End-of-film kit tests: 36 red, named in notes/vetoed-end-reds.md (9 are this container's).
+
+| not kit | vetoed_sound.py | this film's own sound mix: Sam's sound effects placed on Vetoed's beats (pour flow, shots, fire) |
