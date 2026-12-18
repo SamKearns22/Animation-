@@ -71,6 +71,22 @@ def turned_parts_kept():
 
 
 @test
+def dome_painted_over_the_ceiling_tiles():
+    """Coplifting (Sam, 18 Dec: "cameras are clipped by roof details", both angles): a ceiling dome's box sat at the
+    ceiling's own height, so from below the tile joints (a flat piece at 2.998) were painted OVER it. Its box now hangs
+    below the ceiling: from a lens under the ceiling the dome is painted after the tiles."""
+    import places as PL
+
+    class P:
+        def __init__(s, kind, x0, x1, z0, z1, d0, d1, **a):
+            s.it, s.args, s.x0, s.x1, s.z0, s.z1, s.d0, s.d1 = {'kind': kind}, a, x0, x1, z0, z1, d0, d1
+    tiles = PL._box3(P('floor tiles', -2.4, 2.4, 2.998, 2.998, 1.0, 8.4))
+    dome = PL._box3(P('ceiling dome', 0.3, 0.3, 3.0, 3.0, 6.3, 6.3, r=0.07))
+    s_ = PL._behind(tiles, dome, (0.0, 1.2, 0.0))              # +1: tiles further, painted first
+    return s_ == 1 and dome[2] < tiles[2], f'tiles-behind-dome vote {s_}, dome z0 {dome[2]}'
+
+
+@test
 def far_ear_fades_before_the_swap():
     """Coplifting (Sam, 10 Dec: "her ear vanishes when she turns"): the front head has both ears, the turned drawing
     (views.snap, 22.5 degrees) only the near one, so the far ear popped out at the swap. Now it narrows to nothing over

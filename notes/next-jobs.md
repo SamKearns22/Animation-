@@ -3,6 +3,11 @@
 ## House of Commons set (Sam, 18 Dec: Q2 Y, Q3 Y, Q4 Y; plan chat session_01U3pKR1rafkLyt4q8xV6mey, Opus high)
 Plan: notes/commons/construction-plan.md (read its sections 3, 4, 6, 7, "Sam's answers" and "For Claude" only). References: references/commons/.
 Order: (a) name the front-benchers beside Burnham (besides Healey) and beside Badenoch from named photos of 17 Dec 2026 (Parliament TV stills + captioned news photos; Q2); (b) fix the room's sizes by lining our cameras up with the 12 stills on notes/commons/camera-angles.jpg; build the chamber once in 3D in metres (places kit + solid room + the Prepper house pattern), empty, looked at through all 12 cameras at phone size, new pieces critiqued alone (rule 89); (c) the practice shot: the full room from camera 2 (hundreds seated, stepped rows); (d) long hair, the solid long cut (Q3; costed on its own line: learning, not a film). Q1 needs no answer until a script.
+Chat 2 (18 Dec, session_01U3pKR2kByQZKYbUhVCJgBb): (a) DONE: no news photo names them, so faces matched to
+Parliament's official portraits; sheet notes/commons/front-benchers.jpg sent; sure: Rayner, Mahmood, Burghart;
+likely Powell; unsure: Reeves (red jacket), Whately or Trott (purple dress): asked Sam. (b) BUILT, partly lined up:
+source/commons_set.py; sheet notes/commons/empty-chamber-12-cameras.jpg sent; camera 1 not lined up, camera 9 off, no
+carving yet, no critique yet. (c) and (d) NOT STARTED. Next: the plan file's "Next chat (build chat 3)".
 
 ## Where things stand: body shapes returned to reserves (6 Dec, chat session_01GznaASXb3jugqGyFSiAkTm, Opus)
 Rules that bite next: 15 (cost), 74 (acting list), Statement Two (say what must be learned first).
