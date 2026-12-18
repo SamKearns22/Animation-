@@ -40,7 +40,7 @@ it. `guides/rule-history.md` is read only when a rule is being changed.
   multipliers; the plan's stages go in with `ledger.py estimate FILM PCT --stages`, and each stage's end runs
   `ledger.py stage FILM NAME`, whose forecast line opens that reply (rule 24).
 - **Find the kit by words first** (replay test 2, Sam's Y, 27 Nov): `python3 source/catalogue.py find "what the film
-  needs"` per person, set, prop and move: the catalogue's best rows. **An actor in a role** (Sam, 18 Dec: "characters, not actors"): take the look (hair, beard, makeup, skin, headgear) from the film's own in-character stills (`references/FILM/character-NAME-WHERE.jpg`); real photos only for the face measures. **A real person:** `facepick.py NAME OUT FRONT.jpg ...
+  needs"` per person, set, prop and move: the catalogue's best rows. **An actor in a role** (Sam, 18 Dec: "characters, not actors"): take the look (hair, beard, makeup, skin, headgear) from a broad set of the film's own in-character pictures (Sam, 18 Dec: 5+ per character from 4+ sources: film stills, trailer frames, promo images, posters; never one poster; `references/FILM/character-NAME-NN-WHERE.jpg`), what they agree on; real photos only for the face measures. **A real person:** `facepick.py NAME OUT FRONT.jpg ...
   --says "beard=.., glasses=.., age=N"` (about 2 min), then a people-file block (`head: house NAME, hair PIECE, look
   detail`, copy May's in `story/brexit-is-done-people.txt`). facepick prints the hair piece that fits, or **NEW: no hair
   piece fits**: that is a NEW row in the estimate, priced. Pieces: swept, back, bob, bald, braids, long (straight, middle

@@ -99,3 +99,33 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - NOT yet (said to Sam): Beast's fur head (NEW, practise first); Mystique's scales; Nightcrawler's markings and pointed
   ears; Steve's hair is the new back_long cut (to the jaw), not yet waved like the poster.
 - Next: Sam's picks -> pick folders -> tell the build chat the heads are ready for the shot board.
+
+## Sam's verdict on sheet v2 (18 Dec) and what comes next
+- Sam: "I accept A for Mackie's character and Cyclops. None other are good enough to be used." Picks filed:
+  `references/faces/mackie/pick/` and `references/faces/marsden/pick/` (picked A; people.py draws them without src).
+- Sam's direction (binding): "Google the character's face Doomsday, or search those terms somehow and select a broader
+  range of references, because there are going to be more stills showing these characters' faces from promotional
+  material, from stills from the film. I think you've limited yourself a little bit in terms of the references you're
+  finding, and you can go back and find some more before the next attempt, rather than trying to blunt force your way
+  through the problem."
+- Why chat 2 fell short (my own reading, to check against the new references): each character rested on ONE poster
+  crop; the haircuts were Huang's cuts scaled, not fitted to each character's hair (methods: hair fitted from the
+  pictures, hairfit.cut_points); A, B and C differed only in small face measures, so the three choices looked alike.
+  Seen: Steve's hair straight, not waved, block under the jaw; Thor's hair a tall helmet (poster: short sides, swept
+  top), sleepy eyes; Reed puffy, sad heavy brows; Gambit's band a bar on the hair (poster: hair spills over it), no
+  stubble; Shang-Chi round and sad, hair flat (poster: swept up with height); Mystique and Nightcrawler helmet hair,
+  their scales and markings missing.
+
+## Next chat, in order (Sam's direction first)
+1. **References before any drawing:** for each of the seven (Steve, Thor, Reed, Gambit, Shang-Chi, Mystique,
+   Nightcrawler; Beast too), search "NAME face Avengers Doomsday" and the like: film stills, trailer frames, promo
+   images, posters, set photos, interviews in costume. Aim for 5+ in-character pictures each, front and three-quarter,
+   from 4+ sources (news galleries, entertainment sites, image search, the trailers; a refused site: one try then the
+   next, ask Sam for a permission only after that). File as `references/dumbsday/character-NAME-NN-WHERE.jpg`, with a
+   line each in `references/dumbsday/character-looks.txt`: what the pictures AGREE on (hair shape and length, parting,
+   beard, brows, makeup, headgear).
+2. Then rebuild each head from what they agree on: fit the haircut to the pictures (hairfit), not a scaled cut;
+   make A, B and C differ in what the pictures disagree on (hair, beard, face push), so the three are real choices.
+3. Phone size, then full size, before sending; one sheet with ALL the new references per hero beside its heads.
+- Still open with Sam: question 2 (practise Beast's fur, Mystique's scales, Nightcrawler's markings first: my pick 1)
+  and question 3 (the walking-move fix as a separate job, Y).

@@ -1,0 +1,224 @@
+{
+ "title": "marsden",
+ "fronts": [
+  "references/faces/marsden/01-front-doomsdaypremiere-usatoday.jpg",
+  "references/faces/marsden/02-front-emmys2025-people.jpg",
+  "references/faces/marsden/03-front-paradise2025-alamy.jpg",
+  "references/faces/marsden/04-front-newsweek2025.jpg",
+  "references/faces/marsden/05-front-vanityfair2025-getty.jpg"
+ ],
+ "tq": [],
+ "unsure": [
+  "lip_low",
+  "forehead_wide",
+  "mouth_wide"
+ ],
+ "gain": 1.6,
+ "glasses": null,
+ "beard": false,
+ "age": {
+  "depth": {
+   "nasolabial": 0.0811,
+   "crows_feet": 0.1148,
+   "eye_bags": 0.1785,
+   "forehead": 0.0292,
+   "marionette": 0.091,
+   "cheek_hollow": 0.0411
+  },
+  "strength": {
+   "nasolabial": 0.53,
+   "crows_feet": 1.16,
+   "eye_bags": 0.54,
+   "forehead": 0.09,
+   "marionette": 0.71,
+   "cheek_hollow": 0.39
+  },
+  "rank": {
+   "nasolabial": "5 of 13",
+   "crows_feet": "13 of 13",
+   "eye_bags": "11 of 13",
+   "forehead": "8 of 13",
+   "marionette": "10 of 13",
+   "cheek_hollow": "11 of 13"
+  },
+  "age": "53",
+  "age_factor": 0.93,
+  "fold_out": 0.157
+ },
+ "eyes": {
+  "scale": 1.0,
+  "dark": 0.54,
+  "sock": 0.55,
+  "iris_r": 1.0,
+  "pupil_r": 0.44,
+  "iris": [
+   77,
+   67,
+   52
+  ],
+  "shade": 0.26
+ },
+ "braids": false,
+ "colours": {
+  "skin": [
+   243,
+   185,
+   162
+  ],
+  "hair": [
+   58,
+   46,
+   36
+  ],
+  "lip": [
+   240,
+   144,
+   138
+  ],
+  "brow": [
+   76,
+   52,
+   37
+  ],
+  "cloth": [
+   11,
+   17,
+   30
+  ],
+  "rim": [
+   30,
+   28,
+   30
+  ]
+ },
+ "heads": {
+  "A": {
+   "what": "a thin lower lip, a narrow forehead, a wide mouth (as the photo)",
+   "measures": {
+    "face_wide": 0.7248060697752685,
+    "jaw_wide": 0.7682342158920743,
+    "forehead_wide": 0.8317838158584242,
+    "eyes_apart": 0.9272030497271188,
+    "eye_size": 0.19759693873464604,
+    "eye_open": 0.17086255965948952,
+    "eye_tilt": 12.702359964805627,
+    "brow_high": 0.31329140364279523,
+    "brow_slope": -12.632635993819907,
+    "nose_long": 0.38040712651798664,
+    "nose_wide": 0.8376759694499017,
+    "mouth_wide": 1.0345923758654423,
+    "lip_top": 0.11391136583475811,
+    "lip_low": 0.13622987655186636,
+    "philtrum": 0.12437184031854782,
+    "chin_long": 0.36298386072815997
+   },
+   "score": 91.07439745130776,
+   "good": 6,
+   "timid": 0,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "B": {
+   "what": "lip low half as far, forehead wide half as far, mouth wide half as far",
+   "measures": {
+    "face_wide": 0.7237788040870563,
+    "jaw_wide": 0.7997772568093112,
+    "forehead_wide": 0.9053525479440547,
+    "eyes_apart": 1.045370137312846,
+    "eye_size": 0.1875445696886889,
+    "eye_open": 0.24186232652986145,
+    "eye_tilt": 3.3659319256712887,
+    "brow_high": 0.24419028155471478,
+    "brow_slope": -12.435667737561046,
+    "nose_long": 0.37221082836559427,
+    "nose_wide": 0.8504238570499314,
+    "mouth_wide": 0.9302025408967064,
+    "lip_top": 0.09253205073089277,
+    "lip_low": 0.10860205982154819,
+    "philtrum": 0.14823297868427213,
+    "chin_long": 0.40581799163448395
+   },
+   "score": 90.15867004211796,
+   "good": 5,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  },
+  "C": {
+   "what": "lip low the other way, forehead wide further, mouth wide further",
+   "measures": {
+    "face_wide": 0.6451049351789035,
+    "jaw_wide": 0.8495688271633559,
+    "forehead_wide": 0.884360115371764,
+    "eyes_apart": 1.0785404539844734,
+    "eye_size": 0.17981352077180449,
+    "eye_open": 0.10482446970285952,
+    "eye_tilt": 3.3351322362502303,
+    "brow_high": 0.10291334298760196,
+    "brow_slope": -16.869797551374212,
+    "nose_long": 0.35074906418776153,
+    "nose_wide": 0.9334206791494812,
+    "mouth_wide": 1.3093266404027233,
+    "lip_top": 0.07567177530089661,
+    "lip_low": 0.11989687949880266,
+    "philtrum": 0.11222766105751847,
+    "chin_long": 0.31223145464083935
+   },
+   "score": 84.75333210733696,
+   "good": 5,
+   "timid": 1,
+   "wrong": 0,
+   "rank": "1 of 14",
+   "pass": true
+  }
+ },
+ "card": {
+  "face_wide": 0.21,
+  "jaw_wide": 0.05,
+  "forehead_wide": -1.11,
+  "eyes_apart": -0.1,
+  "eye_size": -0.1,
+  "eye_open": -0.51,
+  "eye_tilt": 0.41,
+  "brow_high": -1.05,
+  "brow_slope": 0.27,
+  "nose_long": -0.66,
+  "nose_wide": 0.54,
+  "mouth_wide": 0.63,
+  "lip_top": -0.6,
+  "lip_low": -1.15,
+  "philtrum": 0.62,
+  "chin_long": 1.13
+ },
+ "shapes_card": {
+  "hair_top": 0.5195580171663673,
+  "hair_wide": 1.2980531947454859,
+  "hairline": 0.18426326797675857,
+  "fringe": 0.14358974358974358,
+  "hair_rgb": [
+   52,
+   40,
+   27
+  ],
+  "hair_below_ears": 0.07714492213359644,
+  "skin_rgb": [
+   250,
+   179,
+   154
+  ],
+  "beard": 0.12,
+  "moustache": 0.09,
+  "glasses": 0.0,
+  "skin_face": [
+   239,
+   173,
+   146
+  ]
+ },
+ "hair_piece": "swept",
+ "skin_way": "face",
+ "picked": "A",
+ "picked_by": "Sam, 18 Dec (Dumbsday heads v2: Sam Wilson and Cyclops)"
+}

@@ -61,8 +61,9 @@ METHODS = [
            'the face tool from 4+ front or three-quarter photos found myself from 6+ sources; the likeness check; then '
            "the house head ('head: house NAME, hair PIECE, look detail'); the blind name test before the cast sheet. "
            "An actor in a role (Sam, 18 Dec): the character, not the actor: the look (hair, beard, makeup, skin, "
-           "headgear) from the film's own in-character stills, filed as references/FILM/character-NAME-WHERE.jpg; "
-           "real photos only for the face measures",
+           "headgear) from the film's own in-character pictures, a broad set (Sam, 18 Dec: 5+ per character from "
+           "4+ sources: film stills, trailer frames, promo images, posters), filed as references/FILM/character-NAME-NN-WHERE.jpg; "
+           "what they agree on is the look; real photos only for the face measures",
            'facepick.py (make, tune, verdict); nametest.py; people.colour_faults',
            "a head drawn by eye, or from one photo (The Patriot 5 notes 5, 12; Open Wounds 5, 7, 21); an actor's "
            "red-carpet hair and beard on a character (Dumbsday likeness sheet 1, Sam twice)",
