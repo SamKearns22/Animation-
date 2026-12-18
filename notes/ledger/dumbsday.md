@@ -9,6 +9,7 @@ Written by `source/ledger.py` (do not edit by hand; the record is the .json besi
 | stage | planned % | done | spent at its end | steps |
 |---|---|---|---|---|
 | plan | 2 | 2026-12-18 | 0 | 50 |
+| costumes (unplanned) | 0 | 2026-12-18 | 23.21 | 110 |
 | cast | 10.5 |  |  |  |
 | sets | 4 |  |  |  |
 | board | 1.5 |  |  |  |

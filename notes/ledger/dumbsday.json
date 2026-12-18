@@ -9931,6 +9931,16 @@
    }
   },
   {
+   "name": "costumes",
+   "pct": 0.0,
+   "done": {
+    "date": "2026-12-18",
+    "spent": 23.21,
+    "steps": 110
+   },
+   "unplanned": true
+  },
+  {
    "name": "cast",
    "pct": 10.5,
    "done": null
@@ -9965,5 +9975,98 @@
    "pct": 1.5,
    "done": null
   }
- ]
+ ],
+ "critique": {
+  "passes": [
+   {
+    "round": 1,
+    "pass": 1,
+    "stage": "cast",
+    "date": "2026-12-18",
+    "hunt": 1,
+    "faults": 7,
+    "cant_tell": 4,
+    "open": [
+     "8 P4 A2 P2: Mystique hair - flat orange cap like a hard hat; reference is a red-crimson bob with length and sweep.",
+     "6 P4: Gambit - bowl-cut brown fringe, no dark headband; reference has dark swept hair and a band.",
+     "9 P4: Nightcrawler - smooth grey hair, old-man look; reference has dark curly hair.",
+     "4 P4: Reed Richards - flat dark hair; reference is swept up. Blue roll-neck from the brief is not readable.",
+     "1-2 P4: Steve Rogers and Thor - hair too short or flat and the wrong tone; references are swept back (Steve longer, Thor short at the sides and lighter on top).",
+     "5,8 P11: chin sits straight on the collar or yoke, no neck.",
+     "10 A2: chest rig reads, but belt pouches are not readable; the head is a text label standing in for the head (allowed by brief).",
+     "1-2,6 P11: a full-size head and neck crop would show whether a neck exists.",
+     "1-9 P14: Thor 0 eyes look like closed lines; full-size face crops would show whether the pupils and shine stay inside the eyes.",
+     "3 A2: the yellow belt from the brief is not clearly visible; a full-size crop of the waist would show it.",
+     "2 P5: bare arms leave the armour at the shoulder; a full-size shoulder crop would show a clean join."
+    ]
+   },
+   {
+    "round": 1,
+    "pass": 2,
+    "stage": "cast",
+    "date": "2026-12-18",
+    "hunt": 2,
+    "faults": 9,
+    "cant_tell": 4,
+    "open": [
+     "9 P4 P8: Nightcrawler - grey straight hair; reference is dark, curly, swept up.",
+     "8 P4: Mystique - hair is a hard orange cap like a helmet; reference is a red-magenta swept bob.",
+     "6 P4: Gambit - fringe hangs over the eyes, no headband; reference has a band and spiky hair.",
+     "2 P4: Thor - hair is a flat brown slab, not short swept-up dark hair; beard too light.",
+     "1,5-6,8-9 P11: head sits straight on the shoulders, almost no neck, heads small for wide shoulders.",
+     "1-2,5,10 P5: shoulders are square boxes; the arm starts as a step below the corner, worst at three-quarter.",
+     "5 A1 A2: striped panel is a hard rectangle with a belt under it; reads as a held shield or apron.",
+     "4 P13: Reed Richards - pale-blue side strip and collar do not carry onto the sleeves; blue roll-neck is a small blob.",
+     "10 A2: Yelena - bare pink ball hands; references show dark gloves and forearm guards.",
+     "10 A1 P2: no head, so no feeling or gaze; the finished head would show it.",
+     "10 P4 P11 P14 P15: no head, so face, neck, eyes and profile eye cannot be checked.",
+     "1-9 P14 P15: eyes are a few pixels; a full-size face crop, front and side, would show them.",
+     "5-6,9 P6: hands hidden or tiny at front view; a full-size hand crop would show them."
+    ],
+    "fixed": "costumes: Sam Wilson's stripes now run side to side of the body",
+    "left": [
+     "9 P4 P8: Nightcrawler - grey straight hair; reference is dark, curly, swept up.",
+     "8 P4: Mystique - hair is a hard orange cap like a helmet; reference is a red-magenta swept bob.",
+     "6 P4: Gambit - fringe hangs over the eyes, no headband; reference has a band and spiky hair.",
+     "2 P4: Thor - hair is a flat brown slab, not short swept-up dark hair; beard too light.",
+     "1,5-6,8-9 P11: head sits straight on the shoulders, almost no neck, heads small for wide shoulders.",
+     "4 P13: Reed Richards - pale-blue side strip and collar do not carry onto the sleeves; blue roll-neck is a small blob."
+    ]
+   }
+  ],
+  "lines": {
+   "P4": {
+    "faults": 9,
+    "false": 0
+   },
+   "A2": {
+    "faults": 4,
+    "false": 0
+   },
+   "P2": {
+    "faults": 1,
+    "false": 0
+   },
+   "P11": {
+    "faults": 2,
+    "false": 0
+   },
+   "P8": {
+    "faults": 1,
+    "false": 0
+   },
+   "P5": {
+    "faults": 1,
+    "false": 0
+   },
+   "A1": {
+    "faults": 1,
+    "false": 0
+   },
+   "P13": {
+    "faults": 1,
+    "false": 0
+   }
+  }
+ }
 }

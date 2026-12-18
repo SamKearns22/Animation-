@@ -204,8 +204,9 @@ def reed(img, p, sp, t):
         del x
     p.line([(0, 30), (0, bottom - 4)], (150, 152, 158), 2.2)                 # the zip
     p.poly([(-8, 34), (8, 34), (8, 52), (-8, 52)], SILVER, INK, 1.0)
-    p.poly(curve([(-40, -14), (40, -14), (44, 20), (0, 34), (-44, 20)], 3), ROLL_BLUE, INK, 2.0)   # the roll-neck
-    p.line(open_curve([(-38, 6), (0, 18), (38, 6)], 3), dk(ROLL_BLUE, 0.7), 1.4)
+    p.poly(curve([(-42, -26), (42, -26), (50, 26), (0, 50), (-50, 26)], 3), ROLL_BLUE, INK, 2.2)   # the roll-neck
+    for yy in (-10, 8):
+        p.line(open_curve([(-44, yy), (0, yy + 14), (44, yy)], 3), dk(ROLL_BLUE, 0.7), 1.6)
     for sg in (-1, 1):                                                       # the collar's two pointed halves
         p.poly(curve([(sg * 42, -12), (sg * 64, -10), (sg * (sw * 0.86), 10), (sg * (sw * 0.74), 46),
                       (sg * 74, 58), (sg * 30, 98), (sg * 14, 44), (sg * 40, 20)], 2), REED_BLUE, INK, 2.0)
@@ -225,15 +226,16 @@ def cap(img, p, sp, t):
     chest, red and white stripes down the belly to the belt."""
     sw, bottom, out, edge = _outline(sp)
     for sg in (-1, 1):                                                       # the red shoulder panels
-        p.poly(curve([(sg * 50, -4), (sg * sw * 0.92, 4), (sg * edge(140) * 0.98, 140), (sg * edge(150) * 0.7, 150),
-                      (sg * 66, 46)], 2), CAP_RED, INK, 1.8)
-    top, hem = 205, bottom - 34                                              # the stripes
-    n = 7
-    xl = edge(top) * 0.78
+        p.poly(PW._inside(out, edge, curve([(sg * 46, 2), (sg * sw * 0.98, 10), (sg * edge(140), 140),
+                                            (sg * edge(150) * 0.7, 150), (sg * 64, 48)], 2)), CAP_RED, INK, 1.8)
+    top, hem = 205, bottom - 34                                              # the stripes, side to side of the
+    n = 9                                                                    # body (critique 2: narrower, they read
+    xt, xh = edge(top) - 0.5, edge(hem) - 0.5                                # as an apron held in front)
     for i in range(n):
-        x0, x1 = -xl + 2 * xl * i / n, -xl + 2 * xl * (i + 1) / n
-        k0, k1 = edge(hem) / edge(top), edge(hem) / edge(top)
-        p.poly([(x0, top), (x1, top), (x1 * k1, hem), (x0 * k0, hem)], CAP_RED if i % 2 == 0 else CAP_WHITE, INK, 1.2)
+        u0, u1 = -1 + 2 * i / n, -1 + 2 * (i + 1) / n
+        p.poly([(u0 * xt, top), (u1 * xt, top), (u1 * xh, hem), (u0 * xh, hem)], CAP_RED if i % 2 == 0 else CAP_WHITE,
+               None)
+    p.line([(-xt, top), (xt, top)], INK, 1.6)
     p.poly(_star(0, 118, 48), CAP_WHITE, INK, 2.0)
     p.poly(_star(0, 118, 30), (214, 216, 220), None)
     _belt(p, edge, bottom, (88, 56, 38), SILVER)
@@ -337,9 +339,9 @@ def mystique(img, p, sp, t):
                   (-xe - 26, hem), (-xe - 30, hem - 20)], 2), cream, INK, 2.4)
     for u in (-0.5, 0.1, 0.6):
         p.line(open_curve([(u * xe, bottom + 10), (u * (xe + 16), hem - 20)], 2), dk(cream, 0.82), 1.4)
-    p.poly(curve([(-sw * 0.9, 2), (-46, -8), (46, -8), (sw * 0.9, 2), (sw * 0.74, 40), (0, 196), (-sw * 0.74, 40)], 2),
-           YOKE_BLUE, INK, 2.0)
-    p.poly(curve([(-40, -4), (40, -4), (36, 18), (0, 30), (-36, 18)], 3), cream, INK, 1.6)      # the high neck
+    p.poly(PW._inside(out, edge, curve([(-sw * 0.95, 8), (-44, 2), (44, 2), (sw * 0.95, 8), (sw * 0.74, 44), (0, 196),
+                                        (-sw * 0.74, 44)], 2)), YOKE_BLUE, INK, 2.0)
+    p.poly(curve([(-38, 0), (38, 0), (34, 18), (0, 28), (-34, 18)], 3), cream, INK, 1.6)        # the high neck
     _belt(p, edge, bottom, (44, 40, 44), SILVER_D)
     px = -edge(bottom) * 0.62
     p.poly(curve([(px - 26, bottom - 30), (px + 26, bottom - 30), (px + 24, bottom + 34), (px - 24, bottom + 34)], 2),
@@ -377,8 +379,10 @@ def tactical(img, p, sp, t):
     _belt(p, edge, bottom, (34, 34, 30), SILVER_D)
     for sg in (-1, 1):
         x = sg * edge(bottom) * 0.7
-        p.poly([(x - 18, bottom - 30), (x + 18, bottom - 30), (x + 18, bottom + 16), (x - 18, bottom + 16)],
-               dk(suit, 0.6), INK, 1.4)
+        p.poly([(x - 26, bottom - 40), (x + 26, bottom - 40), (x + 26, bottom + 30), (x - 26, bottom + 30)],
+               lt(suit, 22), INK, 1.8)
+        p.poly([(x - 28, bottom - 40), (x + 28, bottom - 40), (x + 28, bottom - 20), (x - 28, bottom - 20)],
+               dk(suit, 0.7), INK, 1.4)
 
 
 def tactical_back(img, p, sp, t):
