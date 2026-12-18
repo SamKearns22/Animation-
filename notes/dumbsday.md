@@ -7,14 +7,14 @@ The satire: the Avengers blame Doom for making everything look like shit; Doom i
 ## Where things stand (the ONE handover, 15 lines at most)
 - **Rules that bite next:** 74 (beat sheet, then acting notes), 11 (shot board before movement), 86 (learn first: capes, the coaster ride)
 - **Done (plan chat 1, 18 Dec):** brief checklist; trailer references found and filed (references/dumbsday/: 60-still 4K gallery of the final trailer via the tweet thread's syndication feed, 13 kept); reference sheet sent (animations/dumbsday-references.jpg); shot proposal, cast list, estimate; first questions sent.
-- **Next:** on Sam's answers: Opus high, plan chat 2: lock shots, beat sheet (notes/dumbsday-beats.md) sent, acting notes, likeness photos for the 6 to 11 real people (6+ sources each, references/faces/NAME/), facepick per person.
-- **Needs Sam:** answers 1-8 of the first message (below, "Questions sent 18 Dec").
+- **Next:** on Sam's Y to the beats: acting notes (rule 74) from the agreed beats, then the shot board (rule 11). Opened 18 Dec: a practice chat (capes and the coaster ride as grey clips, rule 86, Sam's Y), a likeness chat (photos and heads for the 11 heroes), and a separate Vetoed job (body check and side copy, Sam's Y to Q9).
+- **Needs Sam:** Y to the shot list and beat sheet (notes/dumbsday-beats.md), sent 18 Dec.
 - **Read:** guides/job-packs.md Plan; guides/beat-sheet-template.md.
 - **Lost / Added:** Added: the battlefield drawn deliberately murky, the coaster bright and colourful (Q5).
 - **Open rule requests:** none.
 - **For Claude:** trailer stills: references/dumbsday/trailer-NN-*.jpg (NN = place in the 4K thread); /tmp lists are gone, the thread is tweet 2124875123207377194 and its three replies.
 
-## Questions sent 18 Dec (Sam's answers go here)
+## Questions sent 18 Dec; Sam's answers 18 Dec: 1 Y, 2 Y (all), 3 "Some closer shots too, mix them up", 4 Y (1), 5 Y (1), 6 Y, 7 Y (1), 8 Y "I can find that" (Sam finds the coaster sound), 9 Y (Vetoed body check and side copy: separate job)
 1. "Richard Reed" is Reed Richards (Pedro Pascal, the white jacket at the far right of Sam's still). Y/N
 2. The silent heroes in the line-up: 1 all of them as in Sam's still (Gambit, Nightcrawler, Mystique, Beast, Shang-Chi) (my pick); 2 only the six who speak.
 3. Cameras: 1 two cameras facing each other, the line-up for every hero line and Doom's for his (my pick); 2 a closer shot of each hero as they speak.
@@ -36,18 +36,20 @@ Bleeped words: shit (x2), turd, wank, fuck (Sam says them; I bleep over each).
 Unmeasured share of the total: about half (Doom, the robots, capes, the coaster and its ride have no past cost).
 Length: 126 words at Sam's 3.3 a second is ~38 s, plus pauses ~7 s, plus the coaster ~5 s: about 50 s.
 
-Proposed shots (locked only on Sam's answers to Q3, Q6):
+Shot list (Sam, 18 Dec: "Some closer shots too, mix them up"; proposed with the beat sheet, locked on his Y). All front on (rule 38).
 | shot | camera | who | lines |
 |---|---|---|---|
-| 1 | line-up, front on, wide as Sam's still (heroes face the lens, robots in the smoke behind) | all heroes | Steve: "Hey, Doomsday..." |
-| 2 | Doom, front on, floating about a metre up, arms out, two robots behind, sun burst | Doom | "Um. That wasn't me..." |
-| 3 | line-up | Thor, Cyclops, Reed | Thor, Cyclops, Reed lines |
-| 4 | Doom | Doom | "I literally don't know..." |
-| 5 | line-up | Sam Wilson | "Then...then why are you here?" |
-| 6 | Doom | Doom | "The script is terrible!..." |
-| 7 | line-up | Thor, Reed | "The script is really bad, guys." / "Literally so bad." |
-| 8 | Doom | Doom | "Fuck this. Let's go on a rollercoaster." |
-| 9 | coaster, front of the train coming at us | Doom, Steve front row, the rest behind | screams |
+| 1 | line-up wide, as Sam's still; robots in the smoke behind | all 11 heroes | Steve: "Hey, Doomsday..." |
+| 2 | Doom wide, floating ~1 m up, arms out, two robots behind (Sam's still 2) | Doom | "Um. That wasn't me..." |
+| 3 | Thor close (chest up) | Thor | "Don't lie to us..." |
+| 4 | Cyclops close | Cyclops | "Everything looks flat..." |
+| 5 | Reed close | Reed | "Only a villain..." |
+| 6 | Doom closer (waist up) | Doom | "I literally don't know..." |
+| 7 | Sam Wilson close, shield | Sam Wilson | "Then...then why are you here?..." |
+| 8 | Doom wide | Doom | "The script is terrible!..." |
+| 9 | line-up wide | Thor, Reed, all | "The script is really bad, guys." / "Literally so bad." |
+| 10 | Doom close | Doom | "Fuck this. Let's go on a rollercoaster." |
+| 11 | coaster, front of the train coming at us down a drop, sunny park | Doom, Steve front row, the rest behind | screams |
 
 | thing, build or risky move | KNOWN (where) or NEW | why (3D? parts the camera sees) | stage | estimate (% of a week) | measured from | spent |
 |---|---|---|---|---|---|---|
