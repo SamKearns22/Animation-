@@ -188,3 +188,4 @@ Side chats (18 Dec): practice (a) capes done (source/cloth.py; notes/learn/capes
 
 ## Likeness chat (stopped 18 Dec by Sam, out of usage)
 - Heads are NOT done. Carry on from `notes/dumbsday-likeness-handover.md` (Sam: build the characters from in-character references, not the actors).
+Open question to Sam (18 Dec): fix moves.front_walk's hip dip and knee flip as a separate job, then recheck Vetoed's walk-in? (my pick Y). Sam stopped all Dumbsday chats 18 Dec (out of usage): no new chats opened from here; next starts from notes/dumbsday-likeness-handover.md.
