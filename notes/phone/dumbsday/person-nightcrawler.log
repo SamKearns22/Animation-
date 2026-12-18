@@ -13,16 +13,16 @@ Traceback (most recent call last):
   File "/home/user/Animation-/source/phonelook_draw.py", line 51, in draw_person
     cast = people.install(people.load(film))
                           ~~~~~~~~~~~^^^^^^
-  File "/home/user/Animation-/source/people.py", line 1073, in load
+  File "/home/user/Animation-/source/people.py", line 1080, in load
     out = {w: person(d) for w, d in ds.items()}
               ~~~~~~^^^
-  File "/home/user/Animation-/source/people.py", line 890, in person
+  File "/home/user/Animation-/source/people.py", line 894, in person
     sp = _house(d)
-  File "/home/user/Animation-/source/people.py", line 968, in _house
+  File "/home/user/Animation-/source/people.py", line 972, in _house
     sp = FH.person(h['name'], h.get('look', 'detail'), hair, outfit=out, **kw)
-  File "/home/user/Animation-/source/facehouse_c.py", line 1005, in person
+  File "/home/user/Animation-/source/facehouse_c.py", line 1018, in person
     pk = load(name, src, variant)
   File "/home/user/Animation-/source/facehouse.py", line 131, in load
     d = json.load(open(pick_file(name, src)))
                   ~~~~^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Animation-/references/faces/evans/pick/evans-pick.json'
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Animation-/references/faces/pugh/pick/pugh-pick.json'

@@ -270,3 +270,19 @@ owns beats and acting). Do not draw costumes, sets or moves (the build chat's jo
 - The board chat owns source/dumbsday.py (SHOT_CAST) and dumbsday_plan.py (the line-up places): it was asked to swap
   'beast' for 'yelena' there.
 - Then: phone size, full size; send Sam a sheet with Yelena's row (her A, B, C); ask for his pick.
+
+## Likeness chat 6 (18 Dec): Yelena built, sheet sent, waiting for Sam's pick
+- Sent: animations/dumbsday-heads-yelena.jpg (her stills, A, B, C, A turned). My pick A. Sam's pick goes in
+  references/faces/pugh/pick and the people file's `cut dd_yelena_<pick>`.
+- Hair (hair3d dd_yelena_a/b/c, rebuilt): lies close on the crown, flares to the ends; NEW cut keys `chop` (big uneven
+  locks at the ends, tidier at the back) and `roots` (a flat darker honey on the crown and along the parting, read off
+  the solid so it turns); the fringe a diagonal sweep from a parting on her right down to the far brow. A: fringe to
+  the far brow; B: fringe lifted (more forehead); C: messier (bigger locks, more loose ends).
+- Face: brows pale and thinner (brow_c 182 154 116, brow_thick 0.03, taper), lashes 0.6, green-hazel eyes; facepick's
+  line-up still first of 14 (A x0.5, B x0.7, C x0.9).
+- Tool fix (right first time 2): a solid cut whose edge at the ears is below 0.5 now hides the ears in turned views
+  (hair3d.covers_ears, used by facehouse_c's turned head); before, her ears (and Steve's) were drawn ON the hair.
+  Steve's turned head changes only there.
+- Known, faint: hair lines bunch into a grey fold where the fringe sweeps round (side views); hair3d.faults still
+  reports "lines inside the hair" from 45-180 degrees for her and for Steve's approved head alike (not new).
+- Board chat: SHOT_CAST / dumbsday_plan line-up 'beast' -> 'yelena' still theirs.
