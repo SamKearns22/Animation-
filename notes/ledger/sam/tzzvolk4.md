@@ -21,3 +21,9 @@ The shot board is working currently and a lot of the outfits are either wrong or
 ### 2026-12-18T17:31:59
 I also feel like Florence Pugh's character should be here over, say, Beast.
 
+### 2026-12-18T17:40:03
+Build the costumes after the shot board
+
+### 2026-12-18T17:41:34
+Actually, stop the board and do the costumes now
+
