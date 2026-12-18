@@ -126,3 +126,27 @@ joins: heavy man, stocky man, pear, jacked woman; front, turned, seated).
   moved into the kit behind the new-film switch, old build names mapped, finished films' bookmark kept; the arm tool
   touches every pose, so a bit over the 3% planned). Step 1 itself: about the 2.5% planned.
 - Sam, 18 Dec: "Y" to step 2. Opened as a fresh chat (Opus high) from this handover.
+
+## Step 2 build (18 Dec, session_01GznaAVZxzyzyfEdjSgj7gV chat 4, Opus high; in the kit, new films only)
+- ONE description per shape: source/bodyshape.py SHAPES (the fifteen, plus the five older builds man, woman, female,
+  straight, stout word for word). Read by: body.FIGS/FIG_HEM/WOMEN_FIGS and seat_hem; views_c's side outline
+  (side_points) and turned outline (old builds: TURNED_* tables now made from the descriptions; new shapes:
+  turned_oval, width and depth); views.WOMAN_LEGS (every description with a woman's legs); standing's arm hang
+  (the description's arm_hang); sitting_b's knees (through WOMAN_LEGS); solid_seat.build and rest (route T:
+  seat_scale/seat_rest; the jacked shapes' own 3D muscle). The old comments by name: notes/archive/body-figs.md.
+- Moved in from learn.py: arms round the body in any pose (clear_arms; a placed hand keeps its place, a hand on the
+  body is the pose's, only a seated hand on the thigh slides to the knee), men's legs out to the hem (legs_out),
+  turned oval, seated table. Run from views_d.person (fit_pose) only for a person with the switch 'body_r1'.
+- Switch: people.NEW_FILM_KEYS + 'body_r1'; BEFORE_BODY_R1 = every film cast before (all 13). 'arms N muscle' on the
+  R22 arm: 0.14 (new films). Body line: `build slim|average|athletic|jacked|stocky|heavy|older` (man),
+  `slim|hourglass|straight|athletic|jacked|pear|full|heavy` (woman); the shape gives shoulders, arms, legs unless
+  the line says them. In a new film 'female' is drawn as the Hourglass and 'straight' as the Straight (bodyshape.MAPPED).
+- Fixed on the way: model_body cached the seated 3D body by build only, so every woman sat on the first one's body
+  (step 1's seated pictures: jagged jacket hems and chair "flaps" by the pear and heavy woman); now keyed by the
+  shape's seat too. Kit sheet: the seated pear and heavy woman read a little slimmer at the hips than step 1's.
+- Proven: pixel lock of 196 drawings of nine finished films (6 views + seated) identical before and after;
+  kittest one_body_description; sheet notes/proposals/body-shapes/kit/k1-k5 (kit_sheet.py, nothing patched),
+  close-1/2 (arm meets body, full size), muscle.jpg (jacked seated: the 3D muscle number barely shows; kept on).
+- Still named, not fixed: heavy man's seated arms over his belly sides; the chair showing by the pear's seated waist;
+  far shoulder bump turned (the kit's own). Crowds and the size check are step 4; clothes over the shape step 3.
+- Sam, 18 Dec: "Y" to step 3. Opened as a fresh chat (Opus high) from this handover.

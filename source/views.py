@@ -63,6 +63,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import body as B             # noqa: E402  the people engine
+import bodyshape as BS       # noqa: E402  R1: each build's one description (bodyshape.SHAPES)
 import limbs                 # noqa: E402  the arms join the body each torso hands them (limbs.hand_body)
 import figure as F           # noqa: E402
 from ink import INK, curve, oval, open_curve  # noqa: E402
@@ -227,9 +228,10 @@ def standing(sp):
         sh = j['sh' + side]
         up = _unit((sg * 0.12, 0.99, -0.04))     # Sam's four rest references (8 Nov, references/figure-rig/):
         fo = _unit((sg * -0.04, 0.99, 0.13))     # elbow at the waist, forearm back in, hands beside the upper thigh
-        if sp.get('figure') in ('female', 'straight'):   # Open Wounds (chat 4; notes/learn/womans-build): the
-            up = _unit((sg * 0.16, 0.99, -0.14))  # upper arm a little further out and the forearm straight under it,
-            fo = _unit((sg * 0.02, 0.99, 0.21))   # so the waist and the hip's curve show between arm and body (the
+        hang = (BS.of(sp) or {}).get('arm_hang')   # R1 step 2: the description's hang (bodyshape.WOMAN_HANG)
+        if hang:                                  # Open Wounds (chat 4; notes/learn/womans-build): the
+            up = _unit((sg * hang[0][0], hang[0][1], hang[0][2]))   # upper arm a little further out and the forearm
+            fo = _unit((sg * hang[1][0], hang[1][1], hang[1][2]))   # straight under it, so the waist and the hip's curve show between arm and body (the
             #                                       judge: arms hugging the sides hid them; tucked in, a column).
             # Chat 7: the upper arm a little further back (z -0.14; was -0.04, a man's): turned, the far arm hung in front
             # of her whole front edge, so the bust never showed (the judge: "straight side-on body"); her walking
@@ -317,7 +319,7 @@ def knee_of(j, side):
 # judge on our straight trouser tubes, wide apart: "straight body ... could also be a man"). The thigh full at the
 # top, so the hip runs on down into it (one line from the waist over the hip, in to the knee), the trousers slim
 # to the ankle, the feet closer. Only the new women's builds ('female', 'straight': no finished film has them).
-WOMAN_LEGS = ('female', 'straight')
+WOMAN_LEGS = BS.women_legs()   # R1 step 2: every description with a woman's legs ('female', 'straight' and the new)
 WOMAN_LEG = (64, 34, 24)        # half widths at the hip joint, the knee, the ankle (a man's: 48, 38, 27)
 WOMAN_THIGH_IN = 0.25           # the thigh full from this far down it (above, narrower, hidden in the hips)
 WOMAN_HIP_OUT = 12.0            # the thigh's top drawn this far out from the hip joint (front, back), so the legs part

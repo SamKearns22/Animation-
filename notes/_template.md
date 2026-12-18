@@ -55,6 +55,9 @@ rule 14)
 
 ## Notes
 Send all notes in ONE message, each with the shot and the time, e.g. "shot 2, 10.3 s, left: the man never looks at the zombie".
+Every chat on this film (side chats too: practice, final, a garment) writes each of Sam's notes as a ROW here, with
+"should have caught" and "given before" (new kind / seen before / choice) filled; `handover.py end` stops until it has
+(Vetoed lessons fix 4, Sam's Y 18 Dec).
 
 Kind first (Sam, 3 Dec): every note is an ARTISTIC CHOICE (taste and direction: Sam's instructions change, or he
 only knew what he wanted once he saw it) or a MISTAKE (what was described did not come out right: drawing, body,

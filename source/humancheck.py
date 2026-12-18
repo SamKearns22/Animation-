@@ -524,6 +524,10 @@ def sendgate():
             why += send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += paper_faults(f if os.path.isabs(f) else os.path.join(root, f))
         why += __import__('clipstamp').send_faults(f if os.path.isabs(f) else os.path.join(root, f))   # rule 99
+        try:                                     # Vetoed lessons fix 1 (Sam's Y, 18 Dec): the pop finder's line
+            why += __import__('popcheck').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
+        except Exception as e:
+            why.append(f'pop record unreadable ({type(e).__name__}): python3 source/popcheck.py stamp CLEAN.mp4 VIDEO.mp4 1.1')
         try:                                     # the prop sheet rule (Sam's Y, 7 Dec): new prop kinds looked at first
             why += __import__('propsheet').send_faults(f if os.path.isabs(f) else os.path.join(root, f))
         except Exception as e:
