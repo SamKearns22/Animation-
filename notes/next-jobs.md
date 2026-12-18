@@ -29,8 +29,23 @@ Read: guides/job-packs.md tool-job section; the R-bullets below. For Claude: .cl
 - Vetoed: 5 rows marked (Axe, Kerosene bottle, Matchbox, Match, The bill; "Matchbox and match" split); all 5 sheets
   drawn (notes/props/vetoed/), none has a photo line or a look yet: the Vetoed chat's job (about 0.1% of a week each).
   The sheets show the matchbox almost wholly hidden in the fist and the match as a red dot, then a thin line.
-- Limit: KNOWN reused props (the pistol, note 10) are outside the rule, as before.
+- Limit: KNOWN reused props (the pistol, note 10) were outside the rule: closed for NEW films ("Every prop's real size", below).
 - Branch not merged, named (start rule): claude/vetoed-lessons-repair-2 (another chat's work, 18 Dec).
+
+## Every prop's real size (Sam's Y, 18 Dec; tool job, process cost; this chat a child of session_01U3pKQz1imyi8EDHnZ7c8DS): BUILT
+- Why: Vetoed note 10, the reused pistol (prepper_cast.glock) drawn 1.8x; rule 100 saw only NEW prop rows.
+- Count first (from code): props a row would list: DWP'd 7 (monitor, keyboard, mouse, forms, desk phone, bin, the
+  note; no plan table), Coplifting about 16 (11 bakes and fridge products, till, coffee machine, cup, oven tray, bag),
+  Huang-derful 3 (phones, cash, Santa hat), Vetoed 6 (bill, pistol, axe, bottle, matchbox, match; 6 rows already).
+- Shown on Vetoed (scratch copy of its plan with the column, the pistol at 1.8x): named; a chat's "chosen" refused;
+  free at 1x. Then built: template column "real size; drawn at (props)"; propsheet.plan_sizes / size_faults; a KNOWN
+  prop off life size joins plan_props (photo, sheet, look). Kittest prop_size_every_row (red on the old tool, green).
+  NEW films only: the four finished films' answers unchanged (compared old and new tool).
+- Cost per new film (unmeasured estimate): one short cell per prop row, plus a one-line real size where sizes.SIZES
+  lacks the kind (axe, match, matchbox, banknote, hat, bag, tray, bin, mouse, desk phone, bakes are missing).
+  Removed: nothing (no step replaced). A reused prop at another size Sam chose costs a sheet and look (about 0.1%).
+- Limits (said to Sam): the words check proves Sam said them, not what they mean; a prop drawn with no row at all is
+  not found; a plain "1x" is trusted when the row names no code setting.
 
 ## Uncanny guards (Sam: "Y to all, follow your highest confidence plan", 17 Dec; tool job, process cost)
 Why: notes/acting-uncanny-analysis.md (Coplifting animatic 1's gasp and head shakes). Chat session_01U3pKQzGmA6feuuCqqK9GrS.
