@@ -5,3 +5,6 @@ The close ups are too close. And maybe we want to be looking at them from Doomsd
 
 A little bit closer on Doom, please, in that first shot
 
+### 2026-12-18T18:08:11
+1 and 2
+
