@@ -39,3 +39,5 @@
 2026-12-17T16:08+00:00	named_lines_shared_inputs_milburn	known	other work	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	fails the same on the kit before the 17 Dec complex-move fixes (checked side by side)
 2026-12-17T16:08+00:00	neck_flows_into_torso	known	container setup	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	this machine has no soundfile library; not a kit fault
 2026-12-17T16:08+00:00	borrowed_head_hung	known	container setup	2026-12-24	01U3pKQypBkLUxuiyTHEKv4q	this machine has no soundfile library; not a kit fault
+2026-12-18T09:59+00:00	people_from_a_description	known	other work (stand-in head refusal, 5 Dec)	2026-12-25	01GznaAT2vuFqhXusMyRnKJ7	red on the main line before R1 step 2 (checked 18 Dec): Walliams test person drawn on the retired plain head
+2026-12-18T09:59+00:00	old_sides_only_for_finished_films	known	other work (tool audit, 3 Dec)	2026-12-25	01GznaAT2vuFqhXusMyRnKJ7	red on the main line before R1 step 2 (checked 18 Dec): BEFORE_BODY still in people.py
