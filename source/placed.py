@@ -33,7 +33,8 @@ sys.path.insert(0, HERE)
 
 TILT_HARD = 60.0      # degrees: past this (a camera looking almost straight down or up) the room is not read at all
 TILT_MAX = 8.0        # degrees: a camera looking up or down more than this is not a level camera (said, not guessed)
-FLOOR_MAX = 0.6       # m: a projected point this low (a floor point, or a float's lift) can be a person's feet
+FLOOR_MAX = 1.6       # m: a projected point this low (a floor point, or a float's lift) can be a person's feet
+#                       (0.6 until Dumbsday animatic chat 2: Doom floats 1 m up with a bob and was never placed)
 NEAR_PX = 2.5         # px: how close the soles must be to that point's projection
 RING = 96             # the last projections kept
 

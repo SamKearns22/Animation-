@@ -104,8 +104,8 @@ gesture: head shake slight from "muddy" -0.7
 ## s5: reed, line 5, lands on "millions"
 row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening wider), then point
 face: smug slight
-R: rest at start | palm up at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
-L: rest at start | palm up at "millions" | rest at "playstation" -0.3
+R: rest at start | palm up chest at "millions" | palm wide at "millions and millions" +0.9 | jab fist at "cutscene" -0.12 | jab at "cutscene" | jab at cut | rest at cut +0.4
+L: rest at start | palm up chest at "millions" | rest at "playstation" -0.3   # at chest height: the low palm read as a reach he never looks at (solid room LOOK)
 idle: roll 1 shifts 92 1.0 1.8
 
 ## s6: doom, line 6, lands on "know"
