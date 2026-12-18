@@ -296,6 +296,9 @@ def _hull(pts):
     return lo[:-1] + hi[:-1]
 
 
+KNEE_LOCK = (0.90, 0.985)      # share of full reach: the knee eases onto the hip-ankle line between these
+
+
 def knee_of(j, side):
     hip, foot = j['hip' + side], j['foot' + side]
     sg = -1 if side == 'L' else 1
@@ -303,10 +306,11 @@ def knee_of(j, side):
     # Standing, the leg is a few units short of full reach, and the solver bent every standing knee ~36 units forward:
     # in side views everyone stood with bent knees (Sam, Ad-Vanced Notice note 15). Near full reach the knee now locks
     # onto the hip-ankle line, eased in (no pop as a walking leg straightens); a real bend (seated, kneeling,
-    # mid-stride) is untouched.
+    # mid-stride) is untouched. Eased in from 0.90 of full reach, not 0.95 (front-walk tool job, 18 Dec, Sam's Y: over
+    # the narrow band a swinging leg's knee snapped between bent and straight at up to 14 m/s, 'flipping' mid-stride).
     d = _sub(foot, hip)
     dist = math.sqrt(_dot(d, d))
-    u = min(1.0, max(0.0, (dist / (THIGH + SHIN) - 0.95) / 0.035))
+    u = min(1.0, max(0.0, (dist / (THIGH + SHIN) - KNEE_LOCK[0]) / (KNEE_LOCK[1] - KNEE_LOCK[0])))
     lock = u * u * (3 - 2 * u)
     if lock > 0:
         line = _add(hip, _mul(d, THIGH / (THIGH + SHIN)))

@@ -359,3 +359,6 @@ Removed: `source/plainwords.py` (the after-reply stop check, the caption/notific
 
 ## Change of 17 Dec 2026 (Sam, Vetoed: "THE BOTTLE JUST DISAPPEARS ... investigate why a fundamental project rule was broken about object permanence and ensure it doesn't happen again")
 | Object permanence | Nothing the film has put in the room goes missing on its own: every drawn thing on screen stays to the end unless the film lists it (LEAVES) as leaving on purpose. | `permanence.faults` (preflight; any film with people_at) | Vetoed bottle: the item list was cut off 2 s after the fire; the old pop-in test could not read the film. |
+
+## Change of 18 Dec 2026 (Vetoed lessons fix 10, Sam's Y: "practice work calls the shared parts")
+- Rule 86 gained: practice calls the shared parts (held3d, moveplan, film_engine); a missing part is built into the kit. Check: `kitreuse.end_faults` in `handover.py end` (STOP for practice files the chat changed); new shared part `held3d.carried` (the pour practice set its own grip and lost 'wrap'). Kittest `practice_calls_the_shared_kit`.

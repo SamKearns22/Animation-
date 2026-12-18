@@ -24,3 +24,21 @@ The turned-head kit carried the front eye round the head and squashed it: still 
 so it stared out of the side of the skull. A profile eye is a wedge opening towards the nose (back corner a point,
 upper lid sloping back to it, short lower lid), the iris seen edge-on as a tall narrow oval at the very front of the
 opening, the white only behind it. Tool: `faces.profile_eye`, used by `turnhead.eyes` for every side-on face.
+
+# The shared walk's hitches (18 Dec, tool job; Sam's Y; found by the Dumbsday capes practice)
+Measured every 2000th of a second on the old code; the kit tests `kittests_walk.py` hold each limit.
+1. **The hips dropped in an instant at each heel strike** (1.9 cm at 0.6 m/s, 4 cm at 1 m/s, 9 cm brisk): a limp.
+   Cause: `gait` set the hips from the planted feet only, so the height switched as a foot landed or left. Fix:
+   `moves.walk_drop_curve`: what every foot needs (lift included), the most over a window, smoothed twice; never higher
+   than a foot needs, so planted feet stay down. Now under 0.05 cm per 2000th.
+2. **The knee "flip"**: the standing knee snapped straight as the back foot left (the hips jumped up), the swinging
+   foot changed direction in an instant at toe-off (`1 - (1 - k) ** 1.6` left at full speed), and `views.knee_of`
+   straightened a nearly straight leg over a narrow band (0.95-0.985 of reach). Up to 34 m/s. Fixes: the smooth hips;
+   the swing leaves and lands at rest (`_walk_swing`, a Hermite curve); `knee_of` eases in from 0.90 (`KNEE_LOCK`).
+   Now 2-3.4 m/s (a real knee: 1-3).
+3. **The foot rolled the wrong way** (found doing 2): the gait's toe angle had the drawn shoe's sign reversed (+ = toes
+   up), so toes lifted at push-off and pointed down at heel strike, and the toes sank into the floor; the ankle never
+   rose as the heel peeled, so the leg stayed full length until toe-off. Fix: `stance_toe`, `swing_toe`, `sole_rise`.
+Runs (`run`, `front_run`, `sprint`) still jump 3-5 cm at the start and end of each leap (their float): not changed.
+Before/after clip: `notes/learn/front-walk/front-walk-fix-before-after.mp4`. Vetoed's posted film is untouched (its
+saved copy draws the old walk); a redraw from today's kit moves the aide's legs and hips slightly (about 1% of pixels).

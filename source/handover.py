@@ -18,6 +18,8 @@ MAP
   table ............ in end (Vetoed lessons fix 4, Sam's Y 18 Dec): each NOTE of Sam's (a time, or a word for what looked
                      wrong: is_note) needs its own row in the film's one notes table, "should have caught" and "given
                      before" filled (table_faults; STOP lines), side chats included
+  kit reuse ........ in end (Vetoed lessons fix 10, Sam's Y 18 Dec): practice code this chat changed calls the shared
+                     parts (held3d holds, moveplan, film_engine) and never makes its own (kitreuse.end_faults; STOP)
   start ............ first thing in the next chat: `start PARENT_SESSION` reads the saved log from (1) and runs (2)
                      against the notes as they stand; a chat with no log falls back to `dump`
   open_notes() ..... in start (startup-fixes 3, 16 Nov): prints "Where things stand" and the unticked notes, which
@@ -1130,7 +1132,8 @@ def main(argv):
             film = ledger.film_of(rec)
         nf = opt('--notes')
         checks = [('notes', lambda: _run(turns(rec), film, nf)),     # Sam, 7 Dec: only this one stays
-                  ('notes table', lambda: _table_run(turns(rec), film))]   # Vetoed lessons fix 4 (Sam's Y, 18 Dec)
+                  ('notes table', lambda: _table_run(turns(rec), film)),   # Vetoed lessons fix 4 (Sam's Y, 18 Dec)
+                  ('kit reuse', lambda: __import__('kitreuse').end_faults())]   # fix 10: practice calls the kit
         if film and glob.glob(os.path.join(ROOT, 'story', film + '-*.txt')):   # Sam's Y, 17 Dec (tool-health-fix 2):
             import catalogue                                            # a film's new build with no kit list row
             checks.append(('catalogue', lambda: catalogue.stage_faults(film, 'end')))   # stops the chat's end again
