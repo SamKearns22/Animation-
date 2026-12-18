@@ -3,66 +3,92 @@
 Read this, then only the lines a note points to (`page.py FILM find "note words"`).
 
 
-## dumbsday.py (486 lines)
+## dumbsday.py (624 lines)
 - 57: HERE (data)
 - 76: NAME (data)
 - 77: HAS (data)
 - 78: TITLE (data)
 - 79: TITLE_AT (data)
-- 80: CAST (data)
-- 81: LOOKS_AT (data)
-- 82: FAMOUS (data)
-- 84: CUT_RESTS_OK (data)
-- 87: LINES (data)
-- 107: SHOTS (data)
-- 114: BENCHMARK (data)
-- 128: SHOT_CAST (data)
-- 132: DUR (data)
-- 133: THUMP (data)
-- 134: HOOK (data)
-- 135: SUBS_IN_PICTURE (data)
-- 136: PIECE_FIX (data)
-- 137: KEEP_CLEAR (data)
-- 138: PROP_SIZES (data)
-- 139: OUTFIT (data)
-- 140: HEIGHTS (data)
-- 142: ALLOWED_CONTACTS (data)
-- 143: ALLOWED_POPS (data)
-- 144: SET_EXCLUDE (data)
-- 145: TOUCHES (data)
-- 146: FREE_MOVES (data)
-- 147: RESTS (data)
-- 148: SOUND_SOURCES (data)
-- 154: EFFECTS (data)
-- 155: JOKE_PROPS (data)
-- 156: ORDER_SWAPS (data)
-- 163: NECK_Y (data)
-- 164: PX_M (data)
-- 165: XS (data)
-- 166: BLACK_AT (data)
-- 174: TRACK (data)
-- 176: BLINKS (data)
-- 179: `shot_of` 
-- 183: `cam_for` The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster's comes from the
-- 191: `state` Everything about one person at time t: look, arms, mouth, blink. Logs their eyeline for the check.
-- 210: `mouths_seen` Every face on screen at t with its mouth as drawn, for the script and mouth audit (voices.py, rule 7):
-- 218: `visible` 
-- 222: `background` The set, in Satire style: flat colour, one outline, hand-cut corners (never ruler-straight clip-art).
-- 244: `picture` The frame WITHOUT captions or title (those go on last, so wording notes never re-render a picture).
-- 259: _T (data)
-- 262: `draw_order` Rule 57: the names picture(t) draws, back to front (keep it in step with picture: sort effects, smoke and peop
-- 271: `caption_at` 
-- 275: `overlay` 
-- 285: `frame_image` 
-- 289: `soundtrack` 
-- 309: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
-- 343: `project` 
-- 349: `scene` 
-- 365: `title_check` The title must not cover anyone: the title and each person alone, on a frame where the title shows.
-- 379: `audits` The general audit: each person alone over every frame they are on screen, the actions on every frame,
-- 409: `cast_sheet` Everyone side by side, with the body landmarks (waist, hips, knee) drawn across to check the clothes against,
-- 428: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
-- 439: `main` 
+- 81: CAST (data)
+- 82: HEROES_ALL (data)
+- 83: LOOKS_AT (data)
+- 84: FAMOUS (data)
+- 86: CUT_RESTS_OK (data)
+- 89: LINES (data)
+- 109: SHOTS (data)
+- 116: BENCHMARK (data)
+- 130: SHOT_CAST (data)
+- 134: DUR (data)
+- 135: THUMP (data)
+- 136: HOOK (data)
+- 137: SUBS_IN_PICTURE (data)
+- 138: PIECE_FIX (data)
+- 139: KEEP_CLEAR (data)
+- 140: PROP_SIZES (data)
+- 141: OUTFIT (data)
+- 142: HEIGHTS (data)
+- 144: ALLOWED_CONTACTS (data)
+- 145: ALLOWED_POPS (data)
+- 146: SET_EXCLUDE (data)
+- 147: TOUCHES (data)
+- 148: FREE_MOVES (data)
+- 149: RESTS (data)
+- 150: SOUND_SOURCES (data)
+- 156: EFFECTS (data)
+- 157: JOKE_PROPS (data)
+- 158: ORDER_SWAPS (data)
+- 165: NECK_Y (data)
+- 166: PX_M (data)
+- 167: XS (data)
+- 168: BLACK_AT (data)
+- 176: TRACK (data)
+- 178: BLINKS (data)
+- 181: `shot_of` 
+- 185: `cam_for` The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster shot's is the ride
+- 200: ACT_ID (data)
+- 201: ACT_SPAN (data)
+- 202: T (data)
+- 207: `act_of` 
+- 211: `word_at` When line n reaches `words` (the k-th time) on the stand-in timing (each word's share of the line by its
+- 233: `face_sp` The moves kit's seam: who's build, lips on their own lines, blinks (the feeling is laid over it by the kit).
+- 246: `screen_s` views.person's scale for who in the shot's camera (the moves kit sizes head moves from it).
+- 260: `_acting_side` 
+- 272: _MOVES (data)
+- 275: `acted` (sp, joints, head yaw) for who at t from the moves file, or None when the shot has no block for them.
+- 287: `state` One hero at time t: their people-file look, mouth (lip sync), blink, and the moves file's face (the feeling
+- 294: `pose_of` (joints, head yaw) for who at t: the moves file's, else standing (Doom: his grand pose).
+- 305: `_at` 
+- 309: `in_shot` Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera).
+- 321: `_hero_item` A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
+- 371: _CAPE (data)
+- 374: `_doom_item` 
+- 381: `people_at` 
+- 391: `mouths_seen` Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth.
+- 396: `picture` The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth orde
+- 413: _T (data)
+- 416: `draw_order` Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera.
+- 428: `caption_at` 
+- 432: `overlay` 
+- 442: `frame_image` 
+- 446: `soundtrack` 
+- 466: `checks` Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread.
+- 500: `title_check` The title must not cover anyone: the title and each person alone, on a frame where the title shows.
+- 514: `audits` The general audit: each person alone over every frame they are on screen, the actions on every frame,
+- 544: `cast_sheet` Everyone side by side, with the body landmarks (waist, hips, knee) drawn across to check the clothes against,
+- 563: `LINE_SUBJECTS` Each of the cast alone, large, for the line-work check (linecheck.py).
+- 574: `main` 
+
+## dumbsday_coaster.py (72 lines)
+- 12: HERE (data)
+- 17: SECS (data)
+- 29: `riders` 
+- 40: _SIM (data)
+- 43: `_ready` 
+- 51: `camera` 
+- 55: `frame` The shot's frame at shot time tc (s), RGBA 1080 x 1920.
+
+## dumbsday_costume_sheet.py (64 lines)
+- 24: HEADLESS (data)
 
 ## dumbsday_doom.py (311 lines)
 - 34: HERE (data)
@@ -91,7 +117,7 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 33: `build` 
 - 42: `ev` 
 
-## dumbsday_heads.py (118 lines)
+## dumbsday_heads.py (119 lines)
 - 15: HERE (data)
 - 16: ROOT (data)
 - 18: SRC (data)
@@ -101,11 +127,11 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 26: NOT_YET (data)
 - 29: REDO (data)
 - 30: REFS (data)
-- 40: `cast` The people file's heroes with facepick's head `variant` (before Sam picks).
-- 57: `tile` Head and shoulders as the film draws them.
-- 70: `sheet` 
+- 41: `cast` The people file's heroes with facepick's head `variant` (before Sam picks).
+- 58: `tile` Head and shoulders as the film draws them.
+- 71: `sheet` 
 
-## dumbsday_plan.py (70 lines)
+## dumbsday_plan.py (83 lines)
 - 18: LIFT (data)
 - 19: DOOM_AT (data)
 - 20: HEROES (data)
@@ -113,9 +139,11 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 33: SENTINELS (data)
 - 39: SENTINEL_H (data)
 - 40: FOUNTAIN (data)
-- 43: `_single` A chest-up close single of a hero, from Doom's side of them, the same side of the line as the wide cameras.
-- 49: CAMS (data)
-- 60: PLAN (data)
+- 43: TALL (data)
+- 44: SEEN (data)
+- 48: `_single` A close single of a hero seen from Doom's side and a little above (Sam's option 1): on the line from the hero
+- 59: CAMS (data)
+- 73: PLAN (data)
 
 ## dumbsday_props.py (243 lines)
 - 22: HERE (data)
@@ -209,15 +237,185 @@ Read this, then only the lines a note points to (`page.py FILM find "note words"
 - 506: `sheet` The empty battlefield from each camera, side by side (full frames at half size).
 
 ## dumbsday-people.txt (10 people; a note on a person changes their lines)
-- 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair back, look detail; house: cut dd_steve_b, lip_k , crown , mouth_max ; hair colour: ; lips: ; beard: short ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
-- 25: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; house: cut dd_thor_b, face_k , jaw_k , lip_k , mouth_max , brow_c ; hair colour: ; skin: ; lips: ; beard: short ; body: , man, neck ; outfit: jumper , shirt , no tie, trousers , shoes
-- 37: cyclops (Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).): head: house marsden, hair swept, look detail; house: cut side_part, visor; hair colour: ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
-- 46: reed (Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still ).): head: house pascal, hair back, look detail; house: cut dd_reed_b, age_boost , mouth_max , lip_k , brow_c , set_brow_slope , lid , tash_droop , tash_thick , jaw_k , eye_scale ; hair colour: ; skin: ; lips: ; beard: moustache ; body: , man; outfit: suit , shirt , no tie, trousers , shoes
-- 62: samwilson (Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still ).): head: house mackie, hair swept, look detail; house: cut crop; hair colour: ; beard: goatee ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
-- 72: gambit (Gambit (Channing Tatum): line-up only, front on, silent.): head: house tatum, hair swept, look detail; house: cut dd_gambit_b, headband , band_over; hair colour: ; skin: ; body: , man; outfit: suit , shirt , no tie, trousers , shoes
-- 82: shangchi (Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.): head: house simu-liu, hair swept, look detail; house: cut dd_shangchi_b, age_boost , rest_frown ; hair colour: ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
-- 91: mystique (Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.): head: house romijn, hair back, look detail; house: cut dd_mystique_b, iris_c , brow_c , brow_thick , scales , tiara ; skin: hair colour: ; lips: ; body: , woman; outfit: jumper , shirt , no tie, trousers , shoes
-- 102: nightcrawler (Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.): head: house cumming, hair swept, look detail; house: cut dd_nightcrawler_b, iris_c , iris_r , pupil_r , brow_c , beard , markings , ear_point ; skin: hair colour: ; lips: ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
-- 113: beast (Beast (Kelsey Grammer): blue fur all over (the fur head is NEW, see above); line-up only, silent.): head: house grammer, hair back, look detail; house: cut dd_beast_b, fur , ear_point , eye_scale , iris_c , brow_c , brow_thick ; skin: hair colour: ; body: , man; outfit: jumper , shirt , no tie, trousers , shoes
+- 13: steve (Steve Rogers (Chris Evans). Film look (trailer stills , ): wavy hair to about the shoulders, full beard.): head: house evans, hair back, look detail; house: cut dd_steve_b, lip_k , crown , mouth_max ; hair colour: ; lips: ; beard: short ; body: , man; outfit: jumper , sleeves short, trousers , shoes extras: tee_belt
+- 26: thor (Thor (Chris Hemsworth): short swept hair, short full beard (trailer still ).): head: house hemsworth, hair swept, look detail; house: cut dd_thor_b, face_k , jaw_k , lip_k , mouth_max , brow_c ; hair colour: ; skin: ; lips: ; beard: short ; body: , man, neck ; outfit: jumper , sleeves , trousers , shoes extras: thor, bracers
+- 38: cyclops (Cyclops (James Marsden): short swept hair; the ruby visor over the eyes (build chat).): head: house marsden, hair swept, look detail; house: cut side_part, visor; hair colour: ; body: , man; outfit: jumper , trousers , shoes extras: cyclops, stripes
+- 47: reed (Reed Richards (Pedro Pascal): swept-back greying hair, moustache (trailer still ).): head: house pascal, hair back, look detail; house: cut dd_reed_b, age_boost , mouth_max , lip_k , brow_c , set_brow_slope , lid , tash_droop , tash_thick , jaw_k , eye_scale ; hair colour: ; skin: ; lips: ; beard: moustache ; body: , man; outfit: jumper , trousers , shoes extras: reed
+- 63: samwilson (Sam Wilson (Anthony Mackie): close-cropped hair, thin moustache and goatee (trailer still ).): head: house mackie, hair swept, look detail; house: cut crop; hair colour: ; beard: goatee ; body: , man; outfit: jumper , trousers , shoes extras: cap
+- 73: gambit (Gambit (Channing Tatum): line-up only, front on, silent.): head: house tatum, hair swept, look detail; house: cut dd_gambit_b, headband , band_over; hair colour: ; skin: ; body: , man; outfit: jumper , trousers , shoes extras: gambit
+- 83: shangchi (Shang-Chi (Simu Liu): clean-shaven in the film; line-up only, silent.): head: house simu-liu, hair swept, look detail; house: cut dd_shangchi_b, age_boost , rest_frown ; hair colour: ; body: , man; outfit: jumper , sleeves , trousers , shoes extras: shangchi, rings
+- 92: mystique (Mystique (Rebecca Romijn): blue skin, red hair slicked straight back; line-up only, silent.): head: house romijn, hair back, look detail; house: cut dd_mystique_b, iris_c , brow_c , brow_thick , scales , tiara ; skin: hair colour: ; lips: ; body: , woman; outfit: jumper , trousers , shoes extras: mystique
+- 103: nightcrawler (Nightcrawler (Alan Cumming): deep blue skin, near-black blue hair; crouched in the line-up, silent.): head: house cumming, hair swept, look detail; house: cut dd_nightcrawler_b, iris_c , iris_r , pupil_r , brow_c , beard , markings , ear_point ; skin: hair colour: ; lips: ; body: , man; outfit: jumper , trousers , shoes
+- 114: yelena (Yelena Belova (Florence Pugh), in Beast's place (Sam, Dec: "I also feel like Florence Pugh's character): head: house pugh, hair swept, look detail; house: cut dd_yelena_a, mouth_max , brow_c , brow_thick , brow_taper , lashes , iris_c ; hair colour: ; skin: ; lips: ; body: , woman; outfit: jumper , trousers , shoes extras: tactical
 
-(The shared code this film uses, 437 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
+## dumbsday-moves.txt (110 lines; a note on a move changes its line: open that line)
+### s1 (steve)
+- 21: row: 1 "Hey, Doomsday. We're here to stop you..." | proud (clear), grin as in the still 
+### s steve
+- 22: face: proud clear
+- 23: R: rest start | rest here | hammer point stop | hammer point everything | rest everything
+- 24: L: rest start | rest some | palm open reason | rest reason
+- 25: body: lean stop everything
+- 26: keys shoulders: some | reason | reason | reason
+- 27: idle: roll shifts
+### s1 (thor)
+- 30: row: 1 (listening): the other 10 | proud (clear) | poster poses, habits; heads turn to St
+### s thor
+- 31: face: proud clear
+- 32: keys head_yaw: start | Hey | here | stop
+- 33: idle: roll shifts
+### s1 (cyclops)
+- 36: row: 1 (listening) | proud (clear) | still; glance at Steve
+### s cyclops
+- 37: face: proud clear
+- 38: keys head_yaw: start | Hey | here | stop
+### s1 (reed)
+- 41: row: 1 (listening) | proud (clear) | folds and unfolds his arms (habit: lean shifts); gla
+### s reed
+- 42: face: proud clear
+- 43: keys head_yaw: start | Hey | here | stop
+- 44: idle: lean shifts
+### s1 (samw)
+- 47: row: 1 (listening) | proud (clear) | shield arm settles; glance at Steve
+### s samw
+- 48: face: proud clear
+- 49: L: shield up start | shield up Hey | rest here
+- 50: keys head_yaw: start | Hey | here | stop
+### s1 (gambit)
+- 53: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+### s gambit
+- 54: face: proud clear
+- 55: keys head_yaw: start | Hey | here | stop
+- 56: idle: roll shifts
+### s1 (nightcrawler)
+- 59: row: 1 (listening) | proud (clear) | weight shifts (habit); glance at Steve
+### s nightcrawler
+- 60: face: proud clear
+- 61: keys head_yaw: start | Hey | here | stop
+- 62: idle: roll shifts
+### s1 (mystique)
+- 65: row: 1 (listening) | proud (clear) | shifts her weight (habit); glance at Steve
+### s mystique
+- 66: face: proud clear
+- 67: keys head_yaw: start | Hey | here | stop
+- 68: idle: roll shifts
+### s1 (yelena)
+- 71: row: 1 (listening) | proud (clear) | weight shifts; glance at Steve
+### s yelena
+- 72: face: proud clear
+- 73: keys head_yaw: start | Hey | here | stop
+- 74: idle: roll shifts
+### s1 (shangchi)
+- 77: row: 1 (listening) | proud (clear) | wrist rings glow (habit); glance at Steve
+### s shangchi
+- 78: face: proud clear
+- 79: keys head_yaw: start | Hey | here | stop
+- 80: idle: roll shifts
+### s2 (doom)
+- 83: row: 2 "Um. That wasn't me. I didn't do that." | mask (none) | starts arms out as the sti
+### s doom
+- 84: both: grand start | grand Um | hang fwd Um | rest Um
+- 85: body: slump Um
+- 86: gesture: palms up didn't
+### s3 (thor)
+- 89: row: 3 "Don't lie to us. We know..." | furious slight -> irritated, eyes on Doom | point 
+### s thor
+- 90: face: furious slight | irritated slight know
+- 91: R: rest start | point lie | rest lie | point us | rest know | point turd | rest turd
+- 92: body: lean lie us
+- 93: idle: roll shifts
+### s4 (cyclops)
+- 96: row: 4 "Everything looks flat and cheap and muddy." | irritated slight (mouth sour) | 
+### s cyclops
+- 97: face: irritated slight
+- 98: R: rest start | visor everything | visor cheap | rest muddy
+- 99: gesture: head shake slight muddy
+### s5 (reed)
+- 102: row: 5 "Only a villain would turn millions..." | smug slight | palms up (one hand opening
+### s reed
+- 103: face: smug slight
+- 104: R: rest start | palm up millions | palm open millions millions | palm open playstation | point cutsce
+- 105: L: rest start | palm up millions | rest playstation
+- 106: idle: roll shifts
+### s6 (doom)
+- 109: row: 6 "I literally don't know what to tell you..." | mask (none) | palms up (both, elbow
+### s doom
+- 110: both: rest start | rest don't | palms out near know | palms out near disney | rest films
+- 111: R: rest nothing | g chest nothing | g chest it | rest it
+### s7 (samw)
+- 114: row: 7 "Then... then why are you here? Why are we here?" | hopeful slight -> sad slight |
+### s samw
+- 115: face: hopeful slight | sad slight why are we
+- 116: L: shield up start | shield up why are you | rest why are you
+- 117: keys head_yaw: start | why are we | why are we | we here | we here
+### s8 (doom)
+- 120: row: 8 "The script is terrible! I honestly couldn't tell you!" | mask (none) | shrug big 
+### s doom
+- 121: both: rest start | arms up terrible | arms up couldn't | slap tell | slap tell | rest tell
+- 122: body: dip tell tell
+- 123: keys shoulders: start | terrible | couldn't | tell | tell
+### s9 (thor)
+- 126: row: 9 "The script is really bad, guys." | defeated (clear) | slump (slight); lightning d
+### s thor
+- 127: face: defeated clear
+- 128: body: slump really
+- 129: keys shoulders: start | really | bad | cut
+### s9 (reed)
+- 132: row: 10 "Literally so bad." | sheepish (clear) | nod
+### s reed
+- 133: face: sheepish clear
+- 134: gesture: nod so
+### s9 (steve)
+- 137: row: 9 (listening): the other 10 | defeated / sheepish (clear) | nod (slow), poster pose
+### s steve
+- 138: face: defeated clear
+- 139: gesture: nod bad
+- 140: body: slump really
+### s9 (cyclops)
+- 143: row: 9 (listening) | defeated (clear) | nod (slow)
+### s cyclops
+- 144: face: defeated clear
+- 145: gesture: nod bad
+### s9 (samw)
+- 148: row: 9 (listening) | sheepish (clear) | nod, the shield arm hangs
+### s samw
+- 149: face: sheepish clear
+- 150: gesture: nod bad
+### s9 (gambit)
+- 153: row: 9 (listening) | defeated (clear) | poster pose loosening
+### s gambit
+- 154: face: defeated clear
+- 155: body: slump bad
+- 156: idle: roll shifts
+### s9 (nightcrawler)
+- 159: row: 9 (listening) | sheepish (clear) | nod
+### s nightcrawler
+- 160: face: sheepish clear
+- 161: gesture: nod bad
+### s9 (mystique)
+- 164: row: 9 (listening) | defeated (clear) | poster pose loosening
+### s mystique
+- 165: face: defeated clear
+- 166: body: slump really
+### s9 (yelena)
+- 169: row: 9 (listening) | sheepish (clear) | nod
+### s yelena
+- 170: face: sheepish clear
+- 171: gesture: nod bad
+### s9 (shangchi)
+- 174: row: 9 (listening) | defeated (clear) | poster pose loosening; rings dim
+### s shangchi
+- 175: face: defeated clear
+- 176: body: slump bad
+### s10 (doom)
+- 179: row: 11 "Fuck this. Let's go on a rollercoaster." | mask (none) | NEW gesture: a wave-of
+### s doom
+- 180: R: rest start | wave in fuck | wave out this | rest let's | arms open rollercoaster | arms open rolle
+- 181: L: rest start | rest let's | arms open rollercoaster | arms open rollercoaster
+- 182: body: lean rollercoaster
+### s11 (doom)
+- 185: row: 12 (screams) | all: proud big / startled big, mouths open, screaming with joy | arm
+### s doom
+- 186: code: the riders dumbsday_coaster: the passed ride's arms up bumps wind; every hero seated in the car
+
+(The shared code this film uses, 440 files, is mapped in story/dumbsday-page-shared.md: show and find search it too; do not read it whole.)
