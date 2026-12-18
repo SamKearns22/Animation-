@@ -18,6 +18,8 @@ break; eyelines and holds per shot; every sound effect (what, when, needed by); 
 
 Every person, set, prop, pose and move in the brief gets a row: KNOWN (its kit-catalogue line, pose-gallery row or
 "Passed the critique" row: almost free) or NEW (priced; drawn alone and critiqued before the cast sheet, rule 89).
+A prop's cell starts "NEW prop" or "KNOWN prop", one prop per row (Sam's Y, 18 Dec); once built, a NEW prop's cell
+names every function that draws it: "NEW prop, drawn in MODULE.function, ..." (rule 100: its sheet beside a photo).
 
 First line: how much of the total is unmeasured. Each cost is the nearest measured past cost in `notes/ledger/`
 (name the film and row), or 'unmeasured'; no padding, no multipliers. Each row names its stage (cast, sets, board, moves,

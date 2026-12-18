@@ -12,20 +12,24 @@ A prop kind is a piece kind of the places kit (places_parts.KINDS: `chiller`, `t
      line of sight but close up, beside the photo (notes/props/FILM/NAME.jpg), drawn from the code as it is now (a
      change to the kind's file makes the sheet old), and
   3. a look: the sheet opened and compared with the photo, in words (`looked`).
-The send guard (humancheck.sendgate) refuses a picture of a film while any new kind in it lacks 1-3.
+The send guard (humancheck.sendgate) advises (rule 93) on a picture of a film while any new kind in it lacks 1-3.
+Wider reach (Sam's Y, 18 Dec): every "NEW prop" row of the film's plan (notes/FILM.md), wherever it is drawn; the
+row names its drawing functions ("NEW prop, drawn in MODULE.function, ..."), and its sheet is the prop cut from the
+film's own frames (each drawn with it and without it). Its photo line, sheet and look are as above.
 
     python3 source/propsheet.py status FILM            every new prop kind the film uses, and what it lacks
     python3 source/propsheet.py sheet FILM [NAME ...]  draw the sheets (all the film's new kinds when none named)
     python3 source/propsheet.py looked FILM NAME "what I saw, against the photo"
     python3 source/propsheet.py all FILM               the sheets of EVERY kind the film uses (old ones too: a look)
 
-Map: names, photos 40 | the refusal 95 | which cameras see it 115 | the sheet 140 | records, the gate 230 | main 280
+Map: names, photos 44 | the refusal 97 | which cameras see it 114 | the sheet 171 | props named in the plan 315 | records, the gate 563 | main 642
 """
 import hashlib
 import inspect
 import json
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -226,7 +230,8 @@ def _ink_box(img, pad=40):
 def _fit(img, size):
     from PIL import Image
     im = img.copy()
-    im.thumbnail((size, size), Image.LANCZOS)
+    k = size / max(im.width, im.height)
+    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     out = Image.new('RGB', (size, size), (255, 255, 255))
     out.paste(im, ((size - im.width) // 2, (size - im.height) // 2))
     return out
@@ -243,31 +248,50 @@ def code_key(kind_name):
 
 def sheet(film, name, desc=None):
     """Draw NAME's sheet: its photo(s), then the prop alone from each camera that sees it. Returns the path."""
-    from PIL import Image, ImageDraw, ImageFont
-    import phonelook
-    desc = desc or _film_desc(film)
-    kind_name, _, item = name.partition(SEP)
-    found = uses(film, desc).get(name)
-    if not found:
-        raise SystemExit(f'propsheet: {film} does not use "{name}"')
-    panels, S = [], 640
+    from PIL import Image
+    S = 640
+    item = name.partition(SEP)[2]
+    plan = name in plan_props(film)
+    found = None
+    if not plan:
+        desc = desc or _film_desc(film)
+        found = uses(film, desc).get(name)
+        if not found:
+            raise SystemExit(f'propsheet: {film} does not use "{name}"')
+    panels = []
     for p in photos(name) or []:
         panels.append((_fit(Image.open(os.path.join(ROOT, p)).convert('RGB'), S), 'photo: ' + os.path.basename(p)))
     if not panels:
-        panels.append((Image.new('RGB', (S, S), (250, 236, 236)), 'NO PHOTO (old kind: drawn as it stands)'))
-    done = set()                                       # one panel per camera: the nearest copy it sees
-    for view, it in sorted(found, key=lambda q: _lens_dist(desc, *q)):
-        if view in done or not seen_from(desc, view, it):
-            continue
-        done.add(view)
-        pic, close = _paint_alone(desc, view, it, item or None)
-        panels.append((_fit(pic, S), f'{view}: {it["name"]}' + ('' if close else ' (cut from its frame)')))
+        panels.append((Image.new('RGB', (S, S), (250, 236, 236)),
+                       'NO PHOTO (a line in references/props.txt)' if plan or is_new(name) else
+                       'NO PHOTO (old kind: drawn as it stands)'))
+    if plan:
+        try:
+            panels += [(_fit(pic, S), label) for pic, label in plan_panels(film, name)]
+        except ValueError as e:
+            raise SystemExit(f'propsheet: {name}: {e}')
+    else:
+        done = set()                                   # one panel per camera: the nearest copy it sees
+        for view, it in sorted(found, key=lambda q: _lens_dist(desc, *q)):
+            if view in done or not seen_from(desc, view, it):
+                continue
+            done.add(view)
+            pic, close = _paint_alone(desc, view, it, item or None)
+            panels.append((_fit(pic, S), f'{view}: {it["name"]}' + ('' if close else ' (cut from its frame)')))
+    return _compose(film, name, panels, S)
+
+
+def _compose(film, name, panels, S):
+    from PIL import Image, ImageDraw, ImageFont
+    import phonelook
     font = ImageFont.truetype(FONT, 22)
     big = ImageFont.truetype(FONT, 30)
     W = len(panels) * (S + 20) + 20
     out = Image.new('RGB', (W, S + 110), (255, 255, 255))
     dr = ImageDraw.Draw(out)
-    dr.text((20, 14), f'{name}  (prop sheet, {film}: photo, then each camera close up)', fill=(20, 20, 20), font=big)
+    how = ('photo, then the prop alone in the film\'s own frames; white gaps: a hand or fire in front of it'
+           if name in plan_props(film) else 'photo, then each camera close up')
+    dr.text((20, 14), f'{name}  (prop sheet, {film}: {how})', fill=(20, 20, 20), font=big)
     for k, (im, label) in enumerate(panels):
         x = 20 + k * (S + 20)
         out.paste(im, (x, 60))
@@ -278,7 +302,7 @@ def sheet(film, name, desc=None):
     path = os.path.join(d, name.replace(SEP, '--').replace(' ', '-') + '.jpg')
     out.save(path, quality=90)
     rec = _record(film)
-    rec[name] = {'code': code_key(kind_name), 'sheet': os.path.relpath(path, ROOT), 'photos': photos(name),
+    rec[name] = {'code': _code_of(film, name), 'sheet': os.path.relpath(path, ROOT), 'photos': photos(name),
                  'looked': None}
     _save(film, rec)
     try:
@@ -286,6 +310,255 @@ def sheet(film, name, desc=None):
     except Exception:
         pass
     return path
+
+
+# ================================================================================================ props named in the plan
+# Sam's Y (18 Dec, the Vetoed lessons: the flat yellow bottle was the failure this rule was written for, and the rule
+# never ran, because Vetoed draws its props in its own files, not in the places kit). The same rule, wider: every row
+# of a film's plan table (notes/FILM.md, the table with the "KNOWN (where) or NEW" column) whose cell starts
+# "NEW prop" is a new prop, wherever it is drawn. One prop per row (Sam's Y). Once built, the cell names the code
+# that draws it: "NEW prop, drawn in MODULE.function, MODULE.function" (every function that draws it, in any shot).
+# Its sheet is drawn from the film's own frames: each frame where it shows, drawn with it and without it; the pixels
+# that differ are the prop alone, as the viewer sees it, close up (the up-to-three times per shot it shows).
+_KN = re.compile(r'KNOWN.*NEW')
+_NEWPROP = re.compile(r'^\W*NEW prop\b')
+_DRAWN = re.compile(r'drawn in\s+([\w.]+(?:\s*[,;]\s*[\w.]+)*)', re.I)
+
+
+def _cells(line):
+    return [c.strip() for c in line.strip().strip('|').split('|')]
+
+
+def plan_table(film):
+    """(header cells, [(thing, KNOWN-or-NEW cell)]) of the film's plan table; (None, []) if it has none."""
+    path = os.path.join(ROOT, 'notes', film + '.md')
+    if not os.path.isfile(path):
+        return None, []
+    lines = open(path, encoding='utf-8').read().splitlines()
+    for i, ln in enumerate(lines):
+        if not ln.lstrip().startswith('|'):
+            continue
+        head = _cells(ln)
+        col = next((k for k, c in enumerate(head) if _KN.search(c)), None)
+        if col is None:
+            continue
+        rows = []
+        for r in lines[i + 2:]:
+            if not r.lstrip().startswith('|'):
+                break
+            rc = _cells(r)
+            rows.append((rc[0].strip('*').strip(), rc[col] if col < len(rc) else ''))
+        return head, rows
+    return None, []
+
+
+def plan_props(film):
+    """{prop name: [drawing functions 'MODULE.function']} for each "NEW prop" row of the film's plan."""
+    key = ('plan', film)
+    if key not in _CACHE:
+        out = {}
+        for thing, cell in plan_table(film)[1]:
+            if thing and _NEWPROP.match(cell):
+                m = _DRAWN.search(cell)
+                out[thing] = [q.strip() for q in re.split(r'[,;]', m.group(1)) if q.strip()] if m else []
+        _CACHE[key] = out
+    return _CACHE[key]
+
+
+def _mod_file(film, mod):
+    """The file of a drawing module: source/MOD.py, else notes/learn/**/MOD.py (the film's own folder first)."""
+    p = os.path.join(HERE, mod + '.py')
+    if os.path.exists(p):
+        return p
+    import glob
+    hits = sorted(glob.glob(os.path.join(ROOT, 'notes', 'learn', '**', mod + '.py'), recursive=True))
+    own = [h for h in hits if os.path.basename(os.path.dirname(h)).startswith(film)]
+    if len(own) == 1 or len(hits) == 1:
+        return (own or hits)[0]
+    raise ValueError(f'drawing module "{mod}" ' + ('not found' if not hits else f'is in {len(hits)} places'))
+
+
+def plan_code_key(film, name):
+    """The prop's drawing code as it is now: a hash of every file that holds one of its drawing functions."""
+    drawers = plan_props(film).get(name) or []
+    h = hashlib.sha1()
+    for f in sorted({_mod_file(film, d.rpartition('.')[0]) for d in drawers}):
+        h.update(open(f, 'rb').read())
+    return h.hexdigest()[:12]
+
+
+def _code_of(film, name):
+    if film and name in plan_props(film):
+        return plan_code_key(film, name)
+    return code_key(name.partition(SEP)[0])
+
+
+def _load(film, mod):
+    """Import a drawing module; any kit setting it changes on import is put back (vetoed._practice's way)."""
+    import importlib
+    if mod in sys.modules:
+        return sys.modules[mod]
+    f = _mod_file(film, mod)
+    if os.path.dirname(f) not in sys.path:
+        sys.path.insert(0, os.path.dirname(f))
+    kits = [m for m in list(sys.modules.values())
+            if os.path.abspath(getattr(m, '__file__', None) or '/').startswith(HERE)]
+    keep = [(m, k, getattr(m, k)) for m in kits for k in dir(m) if k.isupper() or k == 'SS']
+    m = importlib.import_module(mod)
+    for km, k, v in keep:
+        if getattr(km, k, None) is not v:
+            setattr(km, k, v)
+    return m
+
+
+class _Watch:
+    """Wraps a prop's drawing functions: notes when any of them draws, and can draw the frame without them."""
+    def __init__(self, film, drawers):
+        self.film, self.drawers, self.hit, self.hide, self.shape, self._keep = film, drawers, False, False, {}, []
+
+    def _noop(self, d):
+        def none(*a, **k):
+            return None
+        none.__dict__.update(getattr(d, '__dict__', {}))
+        none.__name__, none.__qualname__ = getattr(d, '__name__', 'none'), getattr(d, '__qualname__', 'none')
+        return none
+
+    def _seen(self, d):
+        def drew(*a, **k):
+            self.hit = True
+            return d(*a, **k)
+        drew.__dict__.update(getattr(d, '__dict__', {}))
+        drew.__name__, drew.__qualname__ = getattr(d, '__name__', 'drew'), getattr(d, '__qualname__', 'drew')
+        return drew
+
+    def _wrap(self, name, fn):
+        from PIL import Image
+
+        def outer(*a, **k):
+            onto = any(isinstance(q, Image.Image) for q in list(a) + list(k.values()))   # draws straight onto it
+            if onto:
+                self.shape[name] = 'draws'
+                if self.hide:
+                    return None
+                self.hit = True
+                return fn(*a, **k)
+            r = fn(*a, **k)
+            if r is None or (isinstance(r, list) and not r):
+                return r                                   # nothing to draw at this moment
+            shape = ('callable' if callable(r) else
+                     'item' if isinstance(r, tuple) and r and callable(r[-1]) else
+                     'items' if isinstance(r, list) and all(isinstance(q, tuple) and q and callable(q[-1]) for q in r)
+                     else type(r).__name__)
+            self.shape[name] = shape
+            fix = self._noop if self.hide else self._seen
+            if shape == 'callable':
+                return fix(r)
+            if shape == 'item':
+                return r[:-1] + (fix(r[-1]),)
+            if shape == 'items':
+                return [q[:-1] + (fix(q[-1]),) for q in r]
+            raise ValueError(f'{name} returns a {shape}: name the function that draws the prop (a drawing, an item '
+                             f'(x, z, draw), a list of items, or one that draws straight onto the picture)')
+        return outer
+
+    def __enter__(self):
+        for d in self.drawers:
+            mod, _, fn = d.rpartition('.')
+            m = _load(self.film, mod)
+            if not hasattr(m, fn):
+                raise ValueError(f'the plan says the prop is drawn in {d}, which does not exist')
+            self._keep.append((m, fn, getattr(m, fn)))
+            setattr(m, fn, self._wrap(d, getattr(m, fn)))
+        return self
+
+    def __exit__(self, *e):
+        for m, fn, f in reversed(self._keep):
+            setattr(m, fn, f)
+
+
+def _film_frames(film):
+    """(frame(t) -> picture, [(shot, t0, t1)]) of a film's own code (source/FILM.py: frame_at or picture, SHOTS, DUR)."""
+    F = _load(film, film)
+    frame = getattr(F, 'frame_at', None) or getattr(F, 'picture', None)
+    if frame is None or not hasattr(F, 'DUR'):
+        raise ValueError(f'source/{film}.py has no frame_at (or picture) and DUR: the sheet cannot draw its frames')
+    shots = [(s[0], float(s[1]), float(s[2])) for s in getattr(F, 'SHOTS', [])] or [('film', 0.0, float(F.DUR))]
+    return frame, shots
+
+
+def _alone(with_im, without_im, pad=12):
+    """The pixels that differ between the frame with the prop and without it, on white, cropped close round them."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(with_im.convert('RGB'), dtype=np.int16)
+    b = np.asarray(without_im.convert('RGB'), dtype=np.int16)
+    m = np.abs(a - b).max(axis=2) > 6
+    if not m.any():
+        return None
+    ys, xs = np.nonzero(m)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    out = np.full_like(a, 255)
+    out[m] = a[m]
+    pic = Image.fromarray(out[y0:y1, x0:x1].astype('uint8'))
+    big = max(x1 - x0, y1 - y0)
+    side = big + 2 * max(pad, int(0.12 * big))   # a white square close round it (never past the frame's edge)
+    sq = Image.new('RGB', (side, side), (255, 255, 255))
+    sq.paste(pic, ((side - pic.width) // 2, (side - pic.height) // 2))
+    return sq
+
+
+SHEET_SS = 2          # the chosen frames are drawn at twice the size (as the final is), so the close-up is sharp
+
+
+class _drawn_at:
+    """The drawing kits' size (burnham.SS, body.SS) set for a moment, and put back."""
+    def __init__(self, ss):
+        self.ss, self.keep = ss, []
+
+    def __enter__(self):
+        for name in ('burnham', 'body'):
+            m = sys.modules.get(name)
+            if m is not None and hasattr(m, 'SS'):
+                self.keep.append((m, m.SS))
+                m.SS = self.ss
+
+    def __exit__(self, *e):
+        for m, v in self.keep:
+            m.SS = v
+
+
+def plan_panels(film, name, step=0.5, per_shot=3):
+    """[(picture, label)]: the prop alone, close up, at up to `per_shot` times in each shot where it shows."""
+    drawers = plan_props(film).get(name)
+    if not drawers:
+        raise ValueError(f'the plan row "{name}" does not say where it is drawn ("NEW prop, drawn in MODULE.function")')
+    frame, shots = _film_frames(film)
+    out = []
+    with _Watch(film, drawers) as w:
+        for shot, t0, t1 in shots:
+            seen, t = [], t0 + step / 2
+            while t < t1:
+                w.hit = False
+                frame(t)
+                if w.hit:
+                    seen.append(round(t, 3))
+                t += step
+            if not seen:
+                continue
+            pick = sorted({seen[0], seen[len(seen) // 2], seen[-1]})[:per_shot]
+            for t in pick:
+                with _drawn_at(SHEET_SS):
+                    w.hide = False
+                    a = frame(t)
+                    w.hide = True
+                    b = frame(t)
+                    w.hide = False
+                pic = _alone(a, b, pad=6 * SHEET_SS)
+                if pic is not None:
+                    out.append((pic, f'{shot} at {t:.1f} s (from the film\'s frame)'))
+    if not out:
+        raise ValueError(f'"{name}" is not seen in any frame of {film} (sampled every {step} s)')
+    return out
 
 
 # ================================================================================================ records, the gate
@@ -306,14 +579,20 @@ def _save(film, rec):
 def lacks(film, name, rec=None):
     """What a new prop kind still lacks (empty: ready)."""
     rec = _record(film) if rec is None else rec
-    kind_name = name.partition(SEP)[0]
     out = []
+    if name in plan_props(film) and not plan_props(film)[name]:
+        out.append('where it is drawn, in its plan row ("NEW prop, drawn in MODULE.function, ...")')
     if not photos(name):
         out.append('a reference photo (references/props.txt)')
     r = rec.get(name)
+    try:
+        code = _code_of(film, name)
+    except (ValueError, OSError) as e:
+        code = None
+        out.append(f'drawing code it can find ({e})')
     if not r:
         out.append(f'its sheet (python3 source/propsheet.py sheet {film} "{name}")')
-    elif r.get('code') != code_key(kind_name) or sorted(r.get('photos') or []) != sorted(photos(name)):
+    elif r.get('code') != code or sorted(r.get('photos') or []) != sorted(photos(name)):
         out.append(f'a new sheet: its drawing or photo changed (python3 source/propsheet.py sheet {film} "{name}")')
     elif not r.get('looked'):
         out.append(f'a look at its sheet beside the photo (python3 source/propsheet.py looked {film} "{name}" "...")')
@@ -321,18 +600,20 @@ def lacks(film, name, rec=None):
 
 
 def faults(film):
-    """One line per new prop kind the film uses that is not ready."""
-    try:
-        used = uses(film)
-    except (OSError, ValueError) as e:
-        return [] if isinstance(e, FileNotFoundError) else [f'{film}: places unreadable ({e})']
-    rec = _record(film)
+    """One line per new prop the film uses that is not ready: places-kit kinds, and the plan's "NEW prop" rows."""
     out = []
-    for name in sorted(used):
-        if is_new(name):
-            lack = lacks(film, name, rec)
-            if lack:
-                out.append(f'prop "{name}" ({film}) lacks: ' + '; '.join(lack))
+    try:
+        used = [n for n in sorted(uses(film)) if is_new(n)]
+    except (OSError, ValueError) as e:
+        used = []
+        if not isinstance(e, FileNotFoundError):
+            out.append(f'{film}: places unreadable ({e})')
+    rec = _record(film)
+    names = used + [n for n in sorted(plan_props(film)) if is_new(n) and n not in used]
+    for name in names:
+        lack = lacks(film, name, rec)
+        if lack:
+            out.append(f'prop "{name}" ({film}) lacks: ' + '; '.join(lack))
     return out
 
 
@@ -346,7 +627,7 @@ def film_of(path):
     base = os.path.basename(path)
     cands += [base.split('-')[0], os.path.splitext(base)[0].split('_')[0]]
     for c in cands:
-        if c and os.path.exists(PL.places_file(c)):
+        if c and (os.path.exists(PL.places_file(c)) or plan_props(c)):
             return c
     return None
 
@@ -363,18 +644,30 @@ def send_faults(path):
 def main(a):
     if len(a) >= 2 and a[0] == 'status':
         film = a[1]
-        used = uses(film)
+        try:
+            used = uses(film)
+        except FileNotFoundError:
+            used = {}
         new = [n for n in sorted(used) if is_new(n)]
-        print(f'{film}: {len(used)} prop kinds used, {len(new)} new since the rule')
+        print(f'{film}: {len(used)} places-kit prop kinds used, {len(new)} new since the rule')
+        head, rows = plan_table(film)
+        pp = [n for n in sorted(plan_props(film)) if n not in used]
+        print(f'{film}: plan table ' + (f'read, {len(rows)} rows, {len(pp)} "NEW prop" rows' if head else
+                                        'NOT FOUND (no "KNOWN (where) or NEW" column in notes/FILM.md)'))
+        new += [n for n in pp if is_new(n)]
         for n in new:
             lack = lacks(film, n)
             print(f'  {n}: ' + ('ready' if not lack else 'lacks ' + '; '.join(lack)))
         return 0
     if len(a) >= 2 and a[0] in ('sheet', 'all'):
         film = a[1]
-        desc = _film_desc(film)
-        used = uses(film, desc)
-        names = a[2:] or [n for n in sorted(used) if a[0] == 'all' or is_new(n)]
+        try:
+            desc = _film_desc(film)
+            used = uses(film, desc)
+        except FileNotFoundError:
+            desc, used = None, {}
+        plan = [n for n in sorted(plan_props(film)) if n not in used]
+        names = a[2:] or [n for n in sorted(used) + plan if a[0] == 'all' or is_new(n)]
         for n in names:
             print(sheet(film, n, desc))
         if not names:
@@ -387,7 +680,7 @@ def main(a):
             raise SystemExit(f'propsheet: no sheet of "{name}" yet: python3 source/propsheet.py sheet {film} "{name}"')
         if len(words.split()) < 8:
             raise SystemExit('propsheet: say what the sheet shows against the photo (eight words or more)')
-        if rec[name].get('code') != code_key(name.partition(SEP)[0]):
+        if rec[name].get('code') != _code_of(film, name):
             raise SystemExit('propsheet: the sheet is older than the drawing code: draw it again first')
         rec[name]['looked'] = words
         _save(film, rec)
