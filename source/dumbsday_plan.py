@@ -24,7 +24,7 @@ HEROES = {                       # (x, z): screen left to right in the line-up c
     'steve':        (0.65, 0.80),
     'cyclops':      (0.35, -2.45),
     'thor':         (-0.20, -0.55),
-    'beast':        (-0.75, -2.95),
+    'yelena':       (-0.75, -2.95),   # Beast's mark (Sam, 18 Dec: Yelena in Beast's place)
     'shangchi':     (-0.85, -1.65),
     'samw':         (-1.40, -0.35),
     'reed':         (-1.85, -2.10),
@@ -40,21 +40,29 @@ SENTINEL_H = 18.0
 FOUNTAIN = (-0.8, -9.0)
 
 
+TALL = {'thor': 1.90, 'cyclops': 1.78, 'reed': 1.73, 'samw': 1.78}   # the people file's heights (the singles' framing)
+SEEN = 1.15                      # m of the person a chest-up single shows, top to bottom (board chat 1: the build's
+#                                  focal 1100 at 1.9 m showed 3.3 m, the whole body: not the chest-up the shot list locks)
+
+
 def _single(who, dist=1.9, eye=1.6, side=-0.25):
-    """A chest-up close single of a hero, from Doom's side of them, the same side of the line as the wide cameras."""
+    """A chest-up close single of a hero, from Doom's side of them, the same side of the line as the wide cameras:
+    the frame from mid-chest to a little above the head (the house heads are bigger than real)."""
     x, z = HEROES[who]
-    return dict(pos=(x + side, eye, z + dist), look=(x, eye - 0.22, z))
+    return dict(pos=(x + side, eye, z + dist), look=(x, TALL[who] - 0.34, z), focal=1920.0 * dist / SEEN)
 
 
 CAMS = {
     'L': dict(pos=(-0.25, 1.6, 5.7), look=(0.0, 2.15, -1.0), focal=960.0),              # the line-up, wide (shots 1, 9)
     'D': dict(pos=(-0.45, 1.55, 10.3), look=(0.0, 2.05, 14.0), focal=1100.0),       # Doom, wide: all of him (2, 8)
-    'Dmid': dict(pos=(-0.35, 2.25, 11.5), look=(0.0, 2.3, 14.0), focal=1100.0),     # Doom, waist up (shot 6)
-    'Dclose': dict(pos=(-0.25, 2.6, 12.3), look=(0.0, 2.52, 14.0), focal=1100.0),   # Doom, chest up (shot 10)
-    'thor': dict(_single('thor'), focal=1100.0),                                   # shot 3
-    'cyclops': dict(_single('cyclops'), focal=1100.0),                             # shot 4
-    'reed': dict(_single('reed'), focal=1100.0),                                   # shot 5
-    'samw': dict(_single('samw'), focal=1100.0),                                   # shot 7
+    # Doom's closer shots: the lens sized so the frame shows what the shot list says (waist up 1.9 m, chest up 1.15 m
+    # of the frame's height: the house heads are big; board chat 1: at focal 1100 both showed all of him)
+    'Dmid': dict(pos=(-0.35, 2.25, 11.5), look=(0.0, 2.25, 14.0), focal=1920.0 * 2.5 / 1.9),    # waist up (shot 6)
+    'Dclose': dict(pos=(-0.25, 2.6, 12.3), look=(0.0, 2.42, 14.0), focal=1920.0 * 1.7 / 1.15),  # chest up (shot 10)
+    'thor': _single('thor'),                                                        # shot 3
+    'cyclops': _single('cyclops'),                                                  # shot 4
+    'reed': _single('reed'),                                                        # shot 5
+    'samw': _single('samw'),                                                        # shot 7
 }
 
 PLAN = dict(

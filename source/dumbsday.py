@@ -77,7 +77,9 @@ NAME = 'dumbsday'
 HAS = {'people', 'voices', 'effects', 'props'}      # outdoors: no rooms
 TITLE = ('DUMBSDAY',)                              # Cranberry Title style, on for 2 s
 TITLE_AT = dict(cap=116, top=310)
-CAST = {}            # the heroes' looks come from the likeness chat (people kit); Doom: dumbsday_doom.DOOM
+import people                    # noqa: E402  the heroes (story/dumbsday-people.txt: heads, costume colours)
+CAST = {('samw' if k == 'samwilson' else k): v for k, v in people.install(people.load(NAME)).items()}
+HEROES_ALL = list(CAST)          # Doom: dumbsday_doom.DOOM (his own drawing)
 LOOKS_AT = {'steve': 'doom', 'thor': 'doom', 'cyclops': 'doom', 'reed': 'doom', 'samw': 'doom', 'doom': 'steve'}
 FAMOUS = ['Steve Rogers', 'Thor', 'Cyclops', 'Reed Richards', 'Sam Wilson', 'Gambit', 'Nightcrawler', 'Mystique',
           'Beast', 'Shang-Chi']
@@ -125,10 +127,10 @@ BENCHMARK = [dict(place='battlefield', at=1.0, refs=['references/dumbsday/01-sam
                          ('rocks, broken slabs and wreckage on the ground', 'dumbsday_set.rocks, slabs'),
                          ('bare dead trees and dark scrub at the edges', 'dumbsday_set.trees, scrub'),
                          ('dead grass in tufts', 'dumbsday_set.tufts')])]
-SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'beast',
+SHOT_CAST = {1: ['steve', 'thor', 'cyclops', 'reed', 'samw', 'gambit', 'nightcrawler', 'mystique', 'yelena',
                  'shangchi'], 2: ['doom'], 3: ['thor'], 4: ['cyclops'], 5: ['reed'], 6: ['doom'], 7: ['samw'],
              8: ['doom'], 9: ['thor', 'reed', 'steve', 'cyclops', 'samw', 'gambit', 'nightcrawler', 'mystique',
-                              'beast', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
+                              'yelena', 'shangchi'], 10: ['doom'], 11: ['doom', 'steve']}
 DUR = 52.6
 THUMP = filmkit.Beats([(1.0, 'set-up', (150, 300)), (1.6, 'settle', (150, 310), 'slow')])   # (template; unused)
 HOOK = None                                         # Sam's own (never suggested)
@@ -172,8 +174,8 @@ for ln in LINES:                                  # time each line to its record
         ln['_stretches'] = MA.pauses(v, 0.12)
     ln['_dur'] = ln['end'] - ln['start']           # (subtitles.py times each piece from this and the recording)
 TRACK = {w: [(a + ln['start'], b + ln['start'], sh) for ln in LINES if ln['who'] == w
-             for a, b, sh in mouths.track(ln['text'], ln['_stretches'])] for w in 'AB'}
-BLINKS = {w: F.blinks(7 if w == 'A' else 11, 0.5, DUR, talking=True) for w in 'AB'}
+             for a, b, sh in mouths.track(ln['text'], ln['_stretches'])] for w in HEROES_ALL + ['doom']}
+BLINKS = {w: F.blinks(7 + i, 0.5, DUR, talking=True) for i, w in enumerate(HEROES_ALL)}
 
 
 def shot_of(t):
@@ -181,78 +183,117 @@ def shot_of(t):
 
 
 def cam_for(t):
-    """The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster's comes from the
-    practice chat (None until then)."""
+    """The shot's camera from the plan (dumbsday_plan.CAMS, through dumbsday_set.cam); the coaster shot's is the ride's
+    own rig ahead of the train (coaster.camera, proven in the practice chat)."""
     import dumbsday_set
     s = shot_of(t)
-    return dumbsday_set.cam(s) if s in dumbsday_set.P.CAMS else None
+    if s == 'coaster':
+        import dumbsday_coaster as DC
+        return DC.camera(t - SHOTS[-1][1])
+    return dumbsday_set.cam(s)
 
 
 def state(who, t):
-    """Everything about one person at time t: look, arms, mouth, blink. Logs their eyeline for the check."""
-    c = CAST[who]
-    sp = dict(c, full=True, pose='custom', name=who)
-    rig = F.Rig(sp)
-    sp['arms'] = rig.pose('sides')
-    if who == 'A' and THUMP.b[0][0] <= t <= THUMP.b[-1][0]:
-        sp['arms']['R'] = rig.arm('R', THUMP.at(t), 'grip', 'out', strict=False)
-    shape = mouths.at(TRACK[who], t)
+    """One hero at time t: their people-file look, mouth (lip sync), blink, eyes on whom LOOKS_AT names (Doom by
+    default). Poses are the board's: standing (the acting list's gestures are the animatic's job)."""
+    sp = dict(CAST[who], full=True, pose='custom', name=who)
+    shape = mouths.at(TRACK.get(who, []), t)
     sp['mouth'] = 'set' if shape == 'rest' else 'v:' + shape
     sp['blink'] = F.blinking(t, BLINKS[who])
-    sp['look'] = F.look_at(XS[who], XS[LOOKS_AT[who]])
-    sp['breath'] = F.breath(t, 4.0, 1.5, 0.0 if who == 'A' else 0.4)
-    sp['tilt'] = filmkit.shifts(t, seed=1 if who == 'A' else 2)   # never frozen: held poses, small quick shifts (no sway)
-    eye = (XS[who], NECK_Y - 150 * S)
-    filmkit.eyeline(who, t, eye, (sp['look'], 0.0), (XS[LOOKS_AT[who]], eye[1]))
     return sp
 
 
-def mouths_seen(t):
-    """Every face on screen at t with its mouth as drawn, for the script and mouth audit (voices.py, rule 7):
-    (name, mouth, view in degrees (0 facing us), head height in pixels). Add anyone else drawn with a face."""
+def _at(who):
+    return PLAN['PEOPLE'][who]['at']
+
+
+def in_shot(t):
+    """Who the shot shows (SHOT_CAST by shot number; the line-up and Doom shots by camera)."""
+    s = shot_of(t)
+    if s == 'coaster':
+        return []
+    if s in ('D', 'Dmid', 'Dclose'):
+        return ['doom']
+    if s == 'L':
+        return list(HEROES_ALL)
+    return [s]                                    # a single: that hero alone in frame (the others are behind the lens)
+
+
+def _hero_item(who, t, cam):
+    """A hero standing at their plan mark facing Doom (north), drawn through the 3D camera at their true distance;
+    Steve holds Mjolnir and Sam Wilson the shield (each placed at the hand as drawn, checked by the touching tool)."""
+    import dumbsday_props as DP
+    import touching as TC
+    x, z = _at(who)
+    sp = state(who, t)
+    f = sp.get('height', 1.75) / 1.75
+    m = V.M_PER_UNIT * f
+    neck = 928 * m
+
+    def draw(img, c):
+        if c.depth((x, neck, z)) < 0.3:
+            return
+        (Xf, Yf), _ = c.project((x, 0.0, z))
+        (Xn, Yn), _ = c.project((x, neck, z))
+        s = max(1e-3, (Yf - Yn) / 928.0)
+        aim = (DOOM_AT[0] - x, DOOM_AT[1] - z)
+        yaw = c.yaw_of((x, 0, z), aim)
+        j = V.standing(sp)
+        with cover.person(img, who, c.depth((x, 1.0, z))):
+            pts = V.person(img, SFLAT, Xf, Yf - 928 * s, s, sp, t, yaw, j)
+        if who not in ('steve', 'samw') or not isinstance(pts, dict):
+            return
+        pl = TC.Placed(Xf, Yf, s, yaw, pts=pts, name=who)
+        side = 'R' if who == 'steve' else 'L'
+        hx, hy = TC.hand_point(pl, side)
+        d = c.depth((x, neck, z))
+        # the hand's picture point back into the world at the hero's depth (the camera's own maths)
+        k = c.focal / d
+        g = np.asarray(c.pos) + np.asarray(c.f) * d + np.asarray(c.r) * ((hx - 540) / k) - np.asarray(c.u) * ((hy - 960) / k)
+        if who == 'steve':
+            DP.mjolnir(img, c, tuple(g), shaft=(0, -1, 0), face=(1, 0, 0))   # hanging from his hand, head down
+        else:
+            DP.shield(img, c, (g[0] - 0.12, g[1] + 0.12, g[2] + 0.05), normal=(-1.0, 0.0, 0.35))   # at his left side
+        TC.check_thing(pl, side, c.project(tuple(g))[0], who=f"{who}'s prop")
+    return ((x, 1.0, z), draw)
+
+
+def _doom_item(t):
+    import dumbsday_doom as DD
+    x, z = DOOM_AT
+    return ((x, 1.5, z), lambda img, c: (cover.at('doom', c.depth((x, 2.0, z))),
+                                         DD.put(img, c, x, z, DD.arms_out(1.0), t))[1])
+
+
+def people_at(t):
     cam = cam_for(t)
-    return [(who, state(who, t)['mouth'], 0.0, 2 * CAST[who].get('hh', 90) * S * cam.z)
-            for who in 'AB' if visible(who, cam)]
+    out = []
+    if shot_of(t) == 'coaster':
+        return out
+    for w in HEROES_ALL + ["doom"]:               # everyone, every battlefield shot (object permanence): the set culls
+        out.append(_doom_item(t) if w == 'doom' else _hero_item(w, t, cam))
+    return out
 
 
-def visible(who, cam):
-    return abs(XS[who] - cam.cx) * cam.z <= 540 + 130 * S * cam.z
-
-
-def background(img, cam):
-    """The set, in Satire style: flat colour, one outline, hand-cut corners (never ruler-straight clip-art)."""
-    p = B.Pen(img, cam)
-    box = lambda x0, y0, x1, y1, f, sd: p.poly(rough([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 6, sd), f, (24, 20, 22), 3)
-    d = lambda z: z - PLAN['CAMS'][shot_of(_T[0])]['pos'][2]     # metres from the lens, from the plan (rule 1)
-    # could-not-test (23 Nov): each piece drawn inside cover.thing at its depth, so the clipping check sees it as its
-    # own layer (cover.py); people inside cover.person in picture(t). Without them pre-flight stops: COULD NOT TEST.
-    with cover.thing(img, 'the back wall', d(PLAN['ROOMS']['room'][3])):
-        box(-600, -600, 1700, FY - 40, (214, 200, 168), 1)
-        box(110, 470, 430, 840, (150, 190, 214), 2)                          # the window (PLAN: to 'the street'):
-        box(110, 600, 430, 840, (168, 108, 84), 5)                           # the street seen through it, never a flat
-        for wx in (150, 290):                                                # fill (rule 2): the building opposite,
-            box(wx, 640, wx + 90, 720, (96, 112, 128), 6 + wx)               # its windows, the pavement
-        box(110, 800, 430, 840, (176, 174, 168), 7)
-        box(262, 470, 278, 840, (236, 232, 222), 8)                          # the window's middle bar
-    with cover.thing(img, 'the floor', 0.3, d(PLAN['ROOMS']['room'][3]), flat=True, surface=0.0, bottom=0.0):
-        box(-600, FY - 40, 1700, 2600, (140, 104, 76), 3)
-    tz, tsz = PLAN['THINGS']['table']['at'][1], PLAN['THINGS']['table']['size'][1]
-    with cover.thing(img, 'the table', d(tz - tsz / 2), d(tz + tsz / 2), bottom=0.0):
-        box(380, NECK_Y + 390 * S, 700, FY - 30, (120, 84, 60), 4)      # the table A thumps
+def mouths_seen(t):
+    """Every face on screen at t with its mouth as drawn (voices.py, rule 7). Doom wears a mask: no mouth."""
+    return [(w, state(w, t)['mouth'], 0.0, 120.0) for w in in_shot(t) if w != 'doom']
 
 
 def picture(t):
-    """The frame WITHOUT captions or title (those go on last, so wording notes never re-render a picture)."""
+    """The frame WITHOUT captions or title: the battlefield in 3D (dumbsday_set.render) with the people in depth order
+    (Vetoed's way); the coaster shot from dumbsday_coaster (the practice chat's ride, heroes as the riders)."""
+    import dumbsday_set as DS
+    import burnham
+    burnham.SS = B.SS                          # the set draws at burnham's size, the people at body's: one size
     if t >= BLACK_AT:
-        return B.canvas((0, 0, 0))
-    cam = cam_for(t)
-    img = B.canvas()
-    _T[0] = t
-    background(img, cam)
-    for who in 'AB':
-        if visible(who, cam):
-            with cover.person(img, who, PLAN['PEOPLE'][who]['at'][1] - PLAN['CAMS'][shot_of(t)]['pos'][2]):
-                B.person(img, cam, XS[who], NECK_Y, S, state(who, t), t)
+        return Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 255))
+    if shot_of(t) == 'coaster':
+        import dumbsday_coaster as DC
+        return DC.frame(t - SHOTS[-1][1])
+    img = Image.new('RGBA', (1080 * B.SS, 1920 * B.SS), (0, 0, 0, 255))
+    sag = 1.0 if shot_of(t) == 'D' and t >= SHOTS[7][1] else 0.0      # shot 8: the Sentinels behind Doom sag
+    DS.render(img, cam_for(t), t, sag, people_at(t))
     return img
 
 
@@ -260,12 +301,15 @@ _T = [0.0]
 
 
 def draw_order(t):
-    """Rule 57: the names picture(t) draws, back to front (keep it in step with picture: sort effects, smoke and people
-    here the same way). Nothing may swap places in one frame within a shot unless it is in ORDER_SWAPS."""
+    """Rule 57: back to front, as dumbsday_set.render sorts by distance from the camera."""
     if t >= BLACK_AT:
         return []
-    cam = cam_for(t)
-    return ['background'] + [w for w in 'AB' if visible(w, cam)]
+    c = cam_for(t)
+    if c is None or shot_of(t) == 'coaster':
+        return ['background']
+    pos = {w: ((DOOM_AT if w == 'doom' else _at(w))) for w in HEROES_ALL + ['doom']}
+    pos = {w: p for w, p in pos.items() if c.depth((p[0], 1.0, p[1])) > 0.3}
+    return ['background'] + sorted(pos, key=lambda w: -c.depth((pos[w][0], 1.0, pos[w][1])))
 
 
 def caption_at(t):
@@ -310,7 +354,7 @@ def checks():
     """Plan checks: seconds. Raises on the first batch of faults; prints the subtitles to proofread."""
     E.print_subtitles(caption_at, BLACK_AT, FPS)
     windows = [(ln['start'] + a, ln['start'] + b) for ln in LINES for a, b in ln['_stretches']]
-    faults = E.check_mouths(sorted(x for w in 'AB' for x in TRACK[w]), windows)
+    faults = E.check_mouths(sorted(x for w in TRACK for x in TRACK[w]), windows)
     if any(ln['_voice'] is not None for ln in LINES):
         _, voice, rest = soundtrack(stems=True)
         faults += filmkit.voice_balance(voice, rest, SR, windows)
@@ -338,28 +382,6 @@ def checks():
 # camera (Cam3) instead runs its own picture(t) with the drawing switched off and records where everyone is put:
 # copy power_crime.scene(), which gets every person and prop exactly as drawn (props too: a card with .quad, a
 # long thing with .along).
-
-
-def project(cam, P):
-    X = P[:, 0] / PX_M + 540
-    Y = FY - P[:, 1] / PX_M
-    return (X - cam.cx) * cam.z + 540, (Y - cam.cy) * cam.z + 960, np.full(len(P), 5.0)
-
-
-def scene(t):
-    import audit
-    import clipcheck as CC
-    cam = cam_for(t)
-    out = []
-    for who in 'AB':
-        if visible(who, cam):
-            x = (XS[who] - 540) * PX_M
-            sol = audit.simple(who, x, 0.0)
-            if who == 'A':                                # his thumping hand (its target is in his own units)
-                hx, hy = THUMP.at(t)
-                sol.append(CC.sphere('A', 'handR', (x + hx * S * PX_M, (FY - NECK_Y - hy * S) * PX_M, 0.35), 0.05))
-            out.append(audit.Thing(who, sol))
-    return out                                            # the walls, the table and every THING: from PLAN (rule 5)
 
 
 def title_check():
@@ -478,6 +500,9 @@ limbs.install(B)                 # natural arms and legs: one outline at the sho
 #   Poses: pick from guides/pose-gallery.md (rule 42); hands: handcheck.py runs in pre-flight (rule 41); looks with
 #   views.person: filmkit.eyeline(who, t, eye, look, target, aim=YAW_TO_TARGET, drawn=j2, at=NAME) (rule 43).
 import views                     # noqa: E402,F401
+import views as V                # noqa: E402
+from sets import FLAT as SFLAT   # noqa: E402
+from dumbsday_plan import DOOM_AT   # noqa: E402
 import moves                     # noqa: E402,F401
 import stage                     # noqa: E402,F401
 import perform                   # noqa: E402,F401  natural performance: follow-through, beat bounce, varied faces
