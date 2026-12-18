@@ -6,3 +6,18 @@ Animatic 2? What happened to animatic 1?
 ### 2026-12-18T21:52:12
 Oh I see, ok
 
+### 2026-12-18T23:13:05
+We need the shot with all the avengers to be a lot closer, angled slightly down towards them, we can barely see them.
+
+Thor's cape seems to be on his front, not his back
+
+There's a weird red blob at Richard's feet 
+
+The environment around the roller coaster needs filling in, a lot.
+
+Doctor doom's face is covered by his clothes on the roller coaster 
+
+We don't put cranberry titles on our videos anymore, weird that you put one in.
+
+The avengers should be spread evenly around the shot when they're together, they're a bit too bunched up, and it would be good if they were in 'action pose' like they are in the trailer.
+
