@@ -1,0 +1,119 @@
+{
+ "film": "commons",
+ "estimate": null,
+ "chats": [],
+ "checks": {},
+ "critique": {
+  "passes": [
+   {
+    "round": 0,
+    "pass": 1,
+    "stage": "sets",
+    "date": "2026-12-18",
+    "hunt": 1,
+    "faults": 10,
+    "cant_tell": 1,
+    "open": [
+     "1,6-8 A2 O3 P2: Mace - no bowl head, crown or orb; reads as a plain yellow pipe on two blocks, not the gilt Mace with knops. In 2 it is cropped at both ends, so",
+     "2-4 S5 P1: white void behind the set; no floor, no walls, no ground. Table and Mace float on white.",
+     "7-8 A2 P1: Table - flat top not sloped; grilles are plain arches, not tracery; despatch boxes are plain brown boxes with no reading stands, sitting mid-top; no ",
+     "6-7 A2 O5 P4: Speaker's chair - reads as a throne on tall stilts, canopy floats on two poles, no pinnacles or pierced cresting, no tracery bays, no clerks' chai",
+     "6,8 A2 P3: benches - no clear gangway split, no order papers, five rows not countable; crowned end posts are only on one side. In 8 benches are flat green strip",
+     "8 A2 P5: gallery - no open slatted top band, clock and annunciator tiny, cables are hairlines; wall is a blank brown mass.",
+     "6 S8 P5: one unbroken mass over half the frame: brown wall/ceiling in 5, flat grey-green carpet in 6.",
+     "7-8 O5 P1: thin black vertical stick rises from the despatch box into air (microphone with no stand or base); reads as a pin.",
+     "3,5,7 S5 P6: floor and carpet flat colour, no texture; walls flat brown with no grain or wear.",
+     "7-8 S6 P6: Table in 6 is tiny against the hall and far from the chair; hall width and Table size do not match 7 and 8.",
+     "7-8 S7 P6: \"high\" camera heights - no plan height given; 6 and 7 look level, not high."
+    ]
+   },
+   {
+    "round": 0,
+    "pass": 2,
+    "stage": "sets",
+    "date": "2026-12-18",
+    "hunt": 2,
+    "faults": 10,
+    "cant_tell": 0,
+    "open": [
+     "2,4 S5 P1: panel floats on a white void, no floor or room; the single pieces have no ground or back layer.",
+     "1,7-8 A2 P2: the Mace is a thin stick with a lumpy head; no bowl head, crown or orb reads, and no two brackets (small legs only). Reference Mace is a thick gilt",
+     "1,7 O3 P8: Mace head is a cluster of gold balls and the microphone a black wedge; neither can be named at phone size.",
+     "7 O2 P8: black microphone wedge clips into the right despatch box; right box is chopped off by the frame.",
+     "6-8 A2 P3: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps.",
+     "5,8 S8 P3: green or brown unbroken mass fills over half the frame (P3 green, P5 brown top half, P8 green benches).",
+     "7 A2 P4: the chair reads as a tall doorway or throne frame; no wide green leather chair, no clerks' chairs in front (only green blocks), no pierced cresting.",
+     "3 S7 P5: camera is tilted (horizon rolled) and dark; reads as a wrong-angle wall.",
+     "7 S7 P6: not high above the doors; looks near eye level down the aisle. Floor carpet is a blank grey-green fill over half the frame (S8) with no texture.",
+     "1,7 S6 P6: Table and benches are tiny and thin compared with P1/P7; carpet colour is paler than in P3."
+    ],
+    "fixed": "Mace: thicker staff, knops all along, forked brass cradles, curved crown arches with orb and cross; Speaker's chair as wide as its canopy, padded green arms; smaller microphone heads",
+    "left": [
+     "6-8 A2 P3: benches are flat green slabs with no gangway split, no order papers, no clear five rows; spired posts are tiny. Reads as green steps."
+    ]
+   }
+  ],
+  "lines": {
+   "A2": {
+    "faults": 8,
+    "false": 0
+   },
+   "O3": {
+    "faults": 2,
+    "false": 0
+   },
+   "P2": {
+    "faults": 2,
+    "false": 0
+   },
+   "S5": {
+    "faults": 3,
+    "false": 1
+   },
+   "P1": {
+    "faults": 4,
+    "false": 0
+   },
+   "O5": {
+    "faults": 2,
+    "false": 0
+   },
+   "P4": {
+    "faults": 2,
+    "false": 0
+   },
+   "P3": {
+    "faults": 3,
+    "false": 0
+   },
+   "P5": {
+    "faults": 3,
+    "false": 0
+   },
+   "S8": {
+    "faults": 2,
+    "false": 1
+   },
+   "P6": {
+    "faults": 4,
+    "false": 0
+   },
+   "S6": {
+    "faults": 2,
+    "false": 1
+   },
+   "P8": {
+    "faults": 2,
+    "false": 0
+   },
+   "O2": {
+    "faults": 1,
+    "false": 0
+   },
+   "S7": {
+    "faults": 2,
+    "false": 1
+   }
+  }
+ }
+}
