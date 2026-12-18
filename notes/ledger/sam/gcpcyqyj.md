@@ -17,3 +17,6 @@ Chris Evans.
 What I suggest you do is find a reference for each of them in character in this scene, and then build from that. Feel free to use what you've already done to help you, but obviously a lot of them are in heavy makeup and headgear and things like that, so that's what you need to base everything around.
 (handover log: not found in the chat record after 20 s; saved as Sam's)
 
+### 2026-12-18T14:01:39
+Forgive me, we're running out of usage. Please stop here on all Doomsday work, check in with all of the other chats, write a handover for one of my other accounts to continue precisely where you've left off.
+
